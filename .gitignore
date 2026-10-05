@@ -17,3 +17,10 @@ vendor/
 
 # Research scratch
 .firecrawl/
+
+# Generated build files
+build.ninja
+compile_commands.json
+.ninja_deps
+.ninja_log
+objdiff.json

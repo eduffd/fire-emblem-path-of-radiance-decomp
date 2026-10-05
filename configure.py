@@ -254,6 +254,10 @@ config.linker_version = "GC/1.3.2"
 
 # FE9 is statically linked into main.dol; no REL modules are configured.
 
+# wibo cannot load sjiswrap.exe (PeLoaderErr GetProcAddressFail); skip the
+# UTF-8 to Shift JIS wrapper until a source actually needs it.
+config.shift_jis = False
+
 Matching = True                   # Object matches and should be linked
 NonMatching = False               # Object does not match and should not be linked
 Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
@@ -273,6 +277,7 @@ config.libs = [
         "cflags": cflags_runtime,
         "progress_category": "sdk",  # str | List[str]
         "objects": [
+            Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
             Object(NonMatching, "Runtime.PPCEABI.H/global_destructor_chain.c"),
             Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
         ],
