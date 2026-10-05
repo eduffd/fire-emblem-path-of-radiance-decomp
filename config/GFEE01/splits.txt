@@ -13,8 +13,20 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
-MetroTRK/TRKInterruptVectorTable.c:
-	.init       start:0x800034AC end:0x800053E0
+Runtime.PPCEABI.H/__check_pad3.s:
+	.init       start:0x80003100 end:0x80003154
+
+Runtime.PPCEABI.H/__start.s:
+	.init       start:0x80003154 end:0x800032B0
+
+Runtime.PPCEABI.H/__init_registers.s:
+	.init       start:0x800032B0 end:0x80003400
+
+Runtime.PPCEABI.H/__init_hardware.s:
+	.init       start:0x80003400 end:0x800034AC
+
+MetroTRK/TRKInterruptVectorTable.s:
+	.init       start:0x800034AC end:0x8000540C
 
 Runtime.PPCEABI.H/__mem.c:
 	.init       start:0x8000540C end:0x80005544

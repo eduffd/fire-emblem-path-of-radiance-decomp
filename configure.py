@@ -277,7 +277,12 @@ config.libs = [
         "cflags": cflags_runtime,
         "progress_category": "sdk",  # str | List[str]
         "objects": [
+            Object(Matching, "Runtime.PPCEABI.H/__check_pad3.s"),
+            Object(Matching, "Runtime.PPCEABI.H/__start.s"),
+            Object(Matching, "Runtime.PPCEABI.H/__init_registers.s"),
+            Object(Matching, "Runtime.PPCEABI.H/__init_hardware.s"),
             Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
+            Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
             Object(NonMatching, "Runtime.PPCEABI.H/global_destructor_chain.c"),
             Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
         ],
