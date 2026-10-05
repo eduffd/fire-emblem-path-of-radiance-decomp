@@ -320,9 +320,11 @@ config.libs = [
             Object(Matching, "DolphinSDK/AI.c"),
             Object(Matching, "DolphinSDK/AR.c"),
             Object(Matching, "DolphinSDK/ARQ.c"),
-            Object(Matching, "DolphinSDK/VI.c"),
+            Object(Matching, "DolphinSDK/vi.c"),
             Object(Matching, "DolphinSDK/Padclamp.c"),
             Object(Matching, "DolphinSDK/PAD.c"),
+            Object(Matching, "DolphinSDK/SIBios.c"),
+            Object(Matching, "DolphinSDK/SISamplingRate.c"),
         ],
     },
 ]

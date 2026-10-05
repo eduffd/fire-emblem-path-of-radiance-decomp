@@ -25,7 +25,7 @@ Runtime.PPCEABI.H/__init_user.s:
 DolphinSDK/DVD.c:
 	.text       start:0x8020B52C end:0x8020FD50
 
-DolphinSDK/VI.c:
+DolphinSDK/vi.c:
 	.text       start:0x8020FD50 end:0x80211B90
 	.data       start:0x8029D2C8 end:0x8029D6B0
 	.bss        start:0x8033A068 end:0x8033A1B0
@@ -84,8 +84,17 @@ Runtime.PPCEABI.H/msl.s:
 DolphinSDK/EXI.c:
 	.text       start:0x80238B20 end:0x8023ABD4
 
-DolphinSDK/SI.c:
-	.text       start:0x8023ABD4 end:0x8023C56C
+DolphinSDK/SIBios.c:
+	.text       start:0x8023ABD4 end:0x8023C434
+	.data       start:0x8029EF68 end:0x8029F080
+	.bss        start:0x8033E248 end:0x8033E448
+	.sdata      start:0x803670A8 end:0x803670AC
+	.sbss       start:0x80368818 end:0x80368824
+
+DolphinSDK/SISamplingRate.c:
+	.text       start:0x8023C434 end:0x8023C53C
+	.data       start:0x8029F080 end:0x8029F118
+	.sbss       start:0x80368828 end:0x8036882C
 
 DolphinSDK/THP.c:
 	.text       start:0x8023C56C end:0x80265430
