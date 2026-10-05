@@ -1,0 +1,19 @@
+# User-provided game dumps
+orig/
+extracted/
+Fire Emblem - Path of Radiance (USA)/
+Legend of Zelda, The - Twilight Princess (USA)/
+
+# Build artifacts
+build/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Downloaded tools (fetched by tools/download_tool.py)
+build/tools/
+tools/*/vendor/
+vendor/
+
+# Research scratch
+.firecrawl/

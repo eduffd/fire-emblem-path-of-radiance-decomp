@@ -1,0 +1,9 @@
+# Fire Emblem: Path of Radiance (USA) - GFEE01
+# See config.example.yml in the dtk-template repository for documentation.
+object_base: orig/GFEE01
+object: sys/main.dol
+hash: 6c03eb837fdd77c3382e899a532d3225604f0005
+symbols: config/GFEE01/symbols.txt
+splits: config/GFEE01/splits.txt
+# GC linker version to refine once analysis identifies the CodeWarrior link order.
+mw_comment_version: 11
