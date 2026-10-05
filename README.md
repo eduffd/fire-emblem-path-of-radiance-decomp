@@ -53,9 +53,6 @@ no Docker or Wine is needed.
 - The disc's file system (FST and data files) is scrambled; the game's
   apploader descrambles at boot. This matters for asset research and a
   future reimplementation, not for the DOL decompilation.
-- A prior FE9 decomp project by FE7Dragon went private; see the feuniverse
-  thread on FE9 Rehash for contact. Reaching out may avoid duplicated
-  symbol work.
 
 ## Credits
 
