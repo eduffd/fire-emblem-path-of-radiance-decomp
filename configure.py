@@ -240,6 +240,30 @@ cflags_runtime = [
     "-inline auto",
 ]
 
+# Dolphin SDK flags, from the dolsdk2004 SDK build. SDK modules were compiled
+# separately from the game with MWCC GC/1.2.5n; proven by the AI pilot unit.
+cflags_sdk = [
+    "-nodefaults",
+    "-proc gekko",
+    "-nosyspath",
+    "-char unsigned",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-enum int",
+    "-O4,p",
+    "-inline auto",
+    '-pragma "cats off"',
+    "-maxerrors 1",
+    "-RTTI off",
+    "-i include",
+    "-i include/libc",
+    "-ir src",
+    f"-i build/{config.version}/include",
+    f"-DBUILD_VERSION={version_num}",
+    "-DSDK_REVISION=2",
+    "-DNDEBUG=1",
+]
+
 # REL flags
 # Unused while FE9 has no REL modules.
 cflags_rel = [
@@ -285,6 +309,15 @@ config.libs = [
             Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
             Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", source="Runtime.PPCEABI.H/__init_cpp_exceptions.s"),
             Object(NonMatching, "Runtime.PPCEABI.H/global_destructor_chain.c"),
+        ],
+    },
+    {
+        "lib": "DolphinSDK",
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_sdk,
+        "progress_category": "sdk",
+        "objects": [
+            Object(Matching, "DolphinSDK/AI.c"),
         ],
     },
 ]

@@ -33,6 +33,9 @@ DolphinSDK/PAD.c:
 
 DolphinSDK/AI.c:
 	.text       start:0x8021371C end:0x80214014
+	.data       start:0x8029D708 end:0x8029D74C
+	.sdata      start:0x80366FC0 end:0x80366FC4
+	.sbss       start:0x80368698 end:0x803686D8
 
 DolphinSDK/AR.c:
 	.text       start:0x80214014 end:0x80215B5C
