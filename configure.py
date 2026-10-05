@@ -325,6 +325,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/PAD.c"),
             Object(Matching, "DolphinSDK/SIBios.c"),
             Object(Matching, "DolphinSDK/SISamplingRate.c"),
+            Object(Matching, "DolphinSDK/EXIUart.c"),
         ],
     },
 ]
