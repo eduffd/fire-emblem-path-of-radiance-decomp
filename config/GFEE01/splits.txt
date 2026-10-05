@@ -13,6 +13,14 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
+Runtime.PPCEABI.H/global_destructor_chain.c:
+	.dtors      start:0x80267B40 end:0x80267B44
+
+Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
+	.text       start:0x8022CCF8 end:0x8022CDD0
+	.ctors      start:0x80267A80 end:0x80267A84
+	.dtors      start:0x80267B44 end:0x80267B48
+
 Runtime.PPCEABI.H/__check_pad3.s:
 	.init       start:0x80003100 end:0x80003154
 
