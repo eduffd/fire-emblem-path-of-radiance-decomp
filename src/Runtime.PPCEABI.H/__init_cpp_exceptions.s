@@ -100,6 +100,3 @@
 .obj __fini_cpp_exceptions_reference, global
 	.4byte __fini_cpp_exceptions
 .endobj __fini_cpp_exceptions_reference
-
-# .dtors:0x8 | 0x80267B48 | size: 0x4
-	.4byte 0x0

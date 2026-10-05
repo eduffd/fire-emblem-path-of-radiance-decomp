@@ -78,6 +78,9 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 Runtime.PPCEABI.H/msl.s:
 	.text       start:0x8022CDD0 end:0x80238B20
 
+DolphinSDK/EXI.c:
+	.text       start:0x80238B20 end:0x8023A61C
+
 DolphinSDK/EXIUart.c:
 	.text       start:0x8023A61C end:0x8023ABD4
 	.sbss       start:0x80368808 end:0x80368818
@@ -93,6 +96,9 @@ DolphinSDK/SISamplingRate.c:
 	.text       start:0x8023C434 end:0x8023C53C
 	.data       start:0x8029F080 end:0x8029F118
 	.sbss       start:0x80368828 end:0x8036882C
+
+DolphinSDK/AmcExi2Stubs.c:
+	.text       start:0x8023C53C end:0x8023C56C
 
 DolphinSDK/THP.c:
 	.text       start:0x8023C56C end:0x80265430
