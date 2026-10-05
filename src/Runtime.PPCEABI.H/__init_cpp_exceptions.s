@@ -87,11 +87,19 @@
 	.4byte __init_cpp_exceptions
 .endobj __init_cpp_exceptions_reference
 
-# 0x80267B44..0x80267B48 | size: 0x4
+# 0x80267B40..0x80267B48 | size: 0x8
 .section .dtors, "a"
 .balign 4
 
-# .dtors:0x0 | 0x80267B44 | size: 0x4
+# .dtors:0x0 | 0x80267B40 | size: 0x4
+.obj __destroy_global_chain_reference, global
+	.4byte __destroy_global_chain
+.endobj __destroy_global_chain_reference
+
+# .dtors:0x4 | 0x80267B44 | size: 0x4
 .obj __fini_cpp_exceptions_reference, global
 	.4byte __fini_cpp_exceptions
 .endobj __fini_cpp_exceptions_reference
+
+# .dtors:0x8 | 0x80267B48 | size: 0x4
+	.4byte 0x0

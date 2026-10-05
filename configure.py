@@ -308,7 +308,6 @@ config.libs = [
             Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
             Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
             Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", source="Runtime.PPCEABI.H/__init_cpp_exceptions.s"),
-            Object(NonMatching, "Runtime.PPCEABI.H/global_destructor_chain.c"),
         ],
     },
     {
