@@ -318,6 +318,8 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(Matching, "DolphinSDK/AI.c"),
+            Object(Matching, "DolphinSDK/AR.c"),
+            Object(Matching, "DolphinSDK/ARQ.c"),
         ],
     },
 ]
