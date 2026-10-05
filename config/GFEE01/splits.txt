@@ -16,10 +16,61 @@ Sections:
 Runtime.PPCEABI.H/global_destructor_chain.c:
 	.dtors      start:0x80267B40 end:0x80267B44
 
+DolphinSDK/OS.c:
+	.text       start:0x80203778 end:0x8020B498
+
+Runtime.PPCEABI.H/__init_user.s:
+	.text       start:0x8020B498 end:0x8020B52C
+
+DolphinSDK/DVD.c:
+	.text       start:0x8020B52C end:0x8020FD50
+
+DolphinSDK/VI.c:
+	.text       start:0x8020FD50 end:0x80211914
+
+DolphinSDK/PAD.c:
+	.text       start:0x80211914 end:0x8021371C
+
+DolphinSDK/AI.c:
+	.text       start:0x8021371C end:0x80214014
+
+DolphinSDK/AR.c:
+	.text       start:0x80214014 end:0x80215B5C
+
+DolphinSDK/ARQ.c:
+	.text       start:0x80215B5C end:0x80215F40
+
+DolphinSDK/DSP.c:
+	.text       start:0x80215F40 end:0x80216994
+
+DolphinSDK/CARD.c:
+	.text       start:0x80216994 end:0x8021D91C
+
+DolphinSDK/GX.c:
+	.text       start:0x8021D91C end:0x80225E30
+
+MetroTRK/metrotrk.s:
+	.text       start:0x80225E30 end:0x8022C038
+
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x8022CCF8 end:0x8022CDD0
 	.ctors      start:0x80267A80 end:0x80267A84
 	.dtors      start:0x80267B44 end:0x80267B48
+
+Runtime.PPCEABI.H/msl.s:
+	.text       start:0x8022CDD0 end:0x80238B20
+
+DolphinSDK/EXI.c:
+	.text       start:0x80238B20 end:0x8023ABD4
+
+DolphinSDK/SI.c:
+	.text       start:0x8023ABD4 end:0x8023C56C
+
+DolphinSDK/THP.c:
+	.text       start:0x8023C56C end:0x80265430
+
+DolphinSDK/GBA.c:
+	.text       start:0x80265430 end:0x80267A7C
 
 Runtime.PPCEABI.H/__check_pad3.s:
 	.init       start:0x80003100 end:0x80003154
