@@ -200,7 +200,18 @@ DolphinSDK/ARQ.c:
 	.sbss       start:0x803686F8 end:0x80368720
 
 DolphinSDK/DSP.c:
-	.text       start:0x80215F40 end:0x80216994
+	.text       start:0x80215F40 end:0x802160C0
+	.data       start:0x8029D7E0 end:0x8029D860
+	.sdata      start:0x80366FD8 end:0x80366FE0
+	.sbss       start:0x80368720 end:0x80368724
+
+DolphinSDK/DSPDebug.c:
+	.text       start:0x802160C0 end:0x80216110
+
+DolphinSDK/DSPTask.c:
+	.text       start:0x80216110 end:0x80216994
+	.data       start:0x8029D860 end:0x8029D9A0
+	.sbss       start:0x80368728 end:0x80368740
 
 DolphinSDK/CARDBios.c:
 	.text       start:0x80216994 end:0x80217D68
@@ -335,8 +346,11 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 Runtime.PPCEABI.H/msl.s:
 	.text       start:0x8022CDD0 end:0x80238B20
 
+DolphinSDK/Odemustubs.c:
+	.text       start:0x80238B20 end:0x80238B28
+
 DolphinSDK/EXI.c:
-	.text       start:0x80238B20 end:0x8023A61C
+	.text       start:0x80238B28 end:0x8023A61C
 
 DolphinSDK/EXIUart.c:
 	.text       start:0x8023A61C end:0x8023ABD4
