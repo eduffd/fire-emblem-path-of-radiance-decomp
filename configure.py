@@ -384,6 +384,15 @@ config.libs = [
         ],
     },
     {
+        "lib": "DolphinSDK-OS",
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_card,
+        "progress_category": "sdk",
+        "objects": [
+            Object(Matching, "DolphinSDK/PPCArch.c"),
+        ],
+    },
+    {
         "lib": "DolphinSDK-DVD",
         "mw_version": "GC/1.2.5n",
         "cflags": cflags_dvd,
