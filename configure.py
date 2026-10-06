@@ -428,6 +428,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/mem_funcs.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/critical_regions.c", cflags=cflags_msl),
             ],
         },
         {

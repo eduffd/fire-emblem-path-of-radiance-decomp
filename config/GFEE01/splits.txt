@@ -346,6 +346,9 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 Runtime.PPCEABI.H/buffer_io.c:
 	.text       start:0x80230BDC end:0x80230CD4
 
+Runtime.PPCEABI.H/critical_regions.c:
+	.text       start:0x80230CD4 end:0x80230CE0
+
 Runtime.PPCEABI.H/ctype.c:
 	.text       start:0x80230CE0 end:0x80230D04
 	.data       start:0x8029E8A8 end:0x8029EBA8
