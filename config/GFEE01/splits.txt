@@ -16,8 +16,12 @@ Sections:
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
 
+DolphinSDK/db.s:
+	.text       start:0x80203898 end:0x80203984
+	.sbss       start:0x80368450 end:0x80368458
+
 DolphinSDK/OS.c:
-	.text       start:0x80203898 end:0x8020B498
+	.text       start:0x80203984 end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C

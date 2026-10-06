@@ -390,6 +390,7 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(Matching, "DolphinSDK/PPCArch.c"),
+            Object(Matching, "DolphinSDK/db.s"),
         ],
     },
     {
