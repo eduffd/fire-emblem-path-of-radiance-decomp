@@ -132,459 +132,475 @@ parser.add_argument(
     action="store_false",
     help="disable progress calculation",
 )
-args = parser.parse_args()
-
-config = ProjectConfig()
-config.version = str(args.version)
-version_num = VERSIONS.index(config.version)
-
-# Apply arguments
-config.build_dir = args.build_dir
-config.dtk_path = args.dtk
-config.objdiff_path = args.objdiff
-config.binutils_path = args.binutils
-config.compilers_path = args.compilers
-config.generate_map = args.map
-config.non_matching = args.non_matching
-config.sjiswrap_path = args.sjiswrap
-config.ninja_path = args.ninja
-config.progress = args.progress
-if not is_windows():
-    config.wrapper = args.wrapper
-# Don't build asm unless we're --non-matching
-if not config.non_matching:
-    config.asm_dir = None
-
-# Tool versions
-config.binutils_tag = "2.42-2"
-config.compilers_tag = "20251118"
-config.dtk_tag = "v1.8.4"
-config.objdiff_tag = "v3.8.2"
-config.sjiswrap_tag = "v1.2.2"
-config.wibo_tag = "1.2.0"
-
-# Project
-config.config_path = Path("config") / config.version / "config.yml"
-config.check_sha_path = Path("config") / config.version / "build.sha1"
-config.asflags = [
-    "-mgekko",
-    "--strip-local-absolute",
-    "-I include",
-    f"-I build/{config.version}/include",
-    f"--defsym BUILD_VERSION={version_num}",
-]
-config.ldflags = [
-    "-fp hardware",
-    "-nodefaults",
-]
-if args.debug:
-    config.ldflags.append("-g")  # Or -gdwarf-2 for Wii linkers
-if args.map:
-    config.ldflags.append("-mapunused")
-    # config.ldflags.append("-listclosure") # For Wii linkers
-
-# Use for any additional files that should cause a re-configure when modified
-config.reconfig_deps = []
-
-# Optional numeric ID for decomp.me preset
-# Can be overridden in libraries or objects
-config.scratch_preset_id = None
-
-# Base flags, common to most GC/Wii games.
-# Generally leave untouched, with overrides added below.
-cflags_base = [
-    "-nodefaults",
-    "-proc gekko",
-    "-align powerpc",
-    "-enum int",
-    "-fp hardware",
-    "-Cpp_exceptions off",
-    "-O4,p",
-    "-inline auto",
-    '-pragma "cats off"',
-    '-pragma "warn_notinlined off"',
-    "-maxerrors 1",
-    "-nosyspath",
-    "-RTTI off",
-    "-fp_contract on",
-    "-str reuse",
-    "-multibyte",  # For Wii compilers, replace with `-enc SJIS`
-    "-i include",
-    f"-i build/{config.version}/include",
-    f"-DBUILD_VERSION={version_num}",
-    f"-DVERSION_{config.version}",
-]
-
-# Debug flags
-if args.debug:
-    # Or -sym dwarf-2 for Wii compilers
-    cflags_base.extend(["-sym on", "-DDEBUG=1"])
-else:
-    cflags_base.append("-DNDEBUG=1")
-
-# Warning flags
-if args.warn == "all":
-    cflags_base.append("-W all")
-elif args.warn == "off":
-    cflags_base.append("-W off")
-elif args.warn == "error":
-    cflags_base.append("-W error")
-
-# Metrowerks library flags
-cflags_runtime = [
-    *cflags_base,
-    "-use_lmw_stmw on",
-    "-str reuse,pool,readonly",
-    "-gccinc",
-    "-common off",
-    "-inline auto",
-]
-
-# Dolphin SDK flags, from the dolsdk2004 SDK build. SDK modules were compiled
-# separately from the game with MWCC GC/1.2.5n; proven by the AI pilot unit.
-cflags_sdk = [
-    "-nodefaults",
-    "-proc gekko",
-    "-nosyspath",
-    "-char unsigned",
-    "-fp hardware",
-    "-Cpp_exceptions off",
-    "-enum int",
-    "-O4,p",
-    "-inline auto",
-    '-pragma "cats off"',
-    "-maxerrors 1",
-    "-RTTI off",
-    "-i include",
-    "-i include/libc",
-    "-ir src",
-    f"-i build/{config.version}/include",
-    f"-DBUILD_VERSION={version_num}",
-    "-DSDK_REVISION=2",
-    "-DNDEBUG=1",
-]
-
-# DVD flags. dolsdk2004 builds the DVD module with -char signed (Makefile
-# per-dir override); FE9's global SDK flags are -char unsigned, which changes
-# codegen. Also carries the -warn pragmas/-requireprotos/-DRELEASE set the
-# 2004 DVD objects were built with.
-cflags_dvd = [
-    "-nodefaults",
-    "-proc gekko",
-    "-nosyspath",
-    "-char signed",
-    "-fp hard",
-    "-Cpp_exceptions off",
-    "-enum int",
-    "-warn pragmas",
-    "-requireprotos",
-    '-pragma "cats off"',
-    "-O4,p",
-    "-inline auto",
-    "-D__GEKKO__",
-    "-DSDK_REVISION=2",
-    "-DRELEASE",
-    "-i include",
-    "-i include/libc",
-    "-ir src",
-    f"-i build/{config.version}/include",
-]
-
-# CARD flags. dolsdk2004 builds CARD with the default -char unsigned except
-# CARDOpen.c and CARDRename.c, which carry -char signed (Makefile overrides).
-# CARDRename.c is fully dead in FE9 and is not registered.
-cflags_card = [
-    "-nodefaults",
-    "-proc gekko",
-    "-nosyspath",
-    "-char unsigned",
-    "-fp hard",
-    "-Cpp_exceptions off",
-    "-enum int",
-    "-warn pragmas",
-    "-requireprotos",
-    '-pragma "cats off"',
-    "-O4,p",
-    "-inline auto",
-    "-D__GEKKO__",
-    "-DSDK_REVISION=2",
-    "-DRELEASE",
-    "-i include",
-    "-i include/libc",
-    "-ir src/DolphinSDK",
-    f"-i build/{config.version}/include",
-]
-cflags_card_signed = [
-    "-char signed" if f == "-char unsigned" else f for f in cflags_card
-]
-
-# GBA flags. The FE9 GBA lib was compiled with -inline all and small-data
-# pool strings (proven by the AC-decomp GBA byte comparison); everything else
-# matches the card set.
-cflags_gba = [
-    "-nodefaults",
-    "-proc gekko",
-    "-nosyspath",
-    "-char signed",
-    "-fp hard",
-    "-Cpp_exceptions off",
-    "-enum int",
-    "-warn pragmas",
-    "-requireprotos",
-    '-pragma "cats off"',
-    "-O4,p",
-    "-inline all",
-    "-use_lmw_stmw on",
-    "-common off",
-    "-D__GEKKO__",
-    "-DSDK_REVISION=2",
-    "-DRELEASE",
-    "-i include",
-    "-i include/libc",
-    "-i src/DolphinSDK",
-    f"-i build/{config.version}/include",
-]
-
-# MSL C library flags. FE9's MSL_C.PPCEABI.bare.H matches the AC-decomp MSL
-# vintage (GC/1.3, -inline auto,deferred, -char signed); proven by the
-# string/buffer_io/ctype/wchar_io/direct_io byte comparison.
-cflags_msl = [
-    "-nodefaults",
-    "-proc gekko",
-    "-align powerpc",
-    "-enum int",
-    "-multibyte",
-    "-fp hardware",
-    "-Cpp_exceptions off",
-    '-pragma "cats off"',
-    '-pragma "warn_notinlined off"',
-    "-maxerrors 1",
-    "-nosyspath",
-    "-O4,p",
-    "-inline auto,deferred",
-    "-use_lmw_stmw on",
-    "-char signed",
-    "-fp_contract on",
-    "-str pool,readonly",
-    "-common off",
-    "-i include",
-    "-i include/libc",
-    f"-i build/{config.version}/include",
-]
-
-# REL flags
-# Unused while FE9 has no REL modules.
-cflags_rel = [
-    *cflags_base,
-    "-sdata 0",
-    "-sdata2 0",
-]
-
-# Refine once analysis identifies the exact CodeWarrior toolchain version.
-config.linker_version = "GC/1.3.2"
 
 
-# FE9 is statically linked into main.dol; no REL modules are configured.
+def build_config(args=None) -> ProjectConfig:
+    """Construct the ProjectConfig. args=None parses sys.argv[1:];
+    pass parser.parse_args([]) to import with defaults (no argv read)."""
+    if args is None:
+        args = parser.parse_args()
 
-# wibo cannot load sjiswrap.exe (PeLoaderErr GetProcAddressFail); skip the
-# UTF-8 to Shift JIS wrapper until a source actually needs it.
-config.shift_jis = False
+    config = ProjectConfig()
+    config.version = str(args.version)
+    version_num = VERSIONS.index(config.version)
 
-Matching = True                   # Object matches and should be linked
-NonMatching = False               # Object does not match and should not be linked
-Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
-
-
-# Object is only matching for specific versions
-def MatchingFor(*versions):
-    return config.version in versions
-
-
-config.warn_missing_config = True
-config.warn_missing_source = False
-config.libs = [
-    {
-        "lib": "Runtime.PPCEABI.H",
-        "mw_version": config.linker_version,
-        "cflags": cflags_runtime,
-        "progress_category": "sdk",  # str | List[str]
-        "objects": [
-            Object(Matching, "Runtime.PPCEABI.H/__check_pad3.s"),
-            Object(Matching, "Runtime.PPCEABI.H/__start.s"),
-            Object(Matching, "Runtime.PPCEABI.H/__init_registers.s"),
-            Object(Matching, "Runtime.PPCEABI.H/__init_hardware.s"),
-            Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
-            Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
-            Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", source="Runtime.PPCEABI.H/__init_cpp_exceptions.s"),
-            Object(Matching, "Runtime.PPCEABI.H/direct_io.c", cflags=cflags_msl),
-            Object(Matching, "Runtime.PPCEABI.H/buffer_io.c", cflags=cflags_msl),
-            Object(Matching, "Runtime.PPCEABI.H/ctype.c", cflags=cflags_msl),
-            Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
-            Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
-        ],
-    },
-    {
-        "lib": "DolphinSDK",
-        "mw_version": "GC/1.2.5n",
-        "cflags": cflags_sdk,
-        "progress_category": "sdk",
-        "objects": [
-            Object(Matching, "DolphinSDK/AI.c"),
-            Object(Matching, "DolphinSDK/AR.c"),
-            Object(Matching, "DolphinSDK/ARQ.c"),
-            Object(Matching, "DolphinSDK/DSP.c"),
-            Object(Matching, "DolphinSDK/DSPDebug.c"),
-            Object(Matching, "DolphinSDK/DSPTask.c"),
-            Object(Matching, "DolphinSDK/vi.c"),
-            Object(Matching, "DolphinSDK/Padclamp.c"),
-            Object(Matching, "DolphinSDK/PAD.c"),
-            Object(Matching, "DolphinSDK/SIBios.c"),
-            Object(Matching, "DolphinSDK/SISamplingRate.c"),
-            Object(Matching, "DolphinSDK/EXIUart.c"),
-            Object(Matching, "DolphinSDK/AmcExi2Stubs.c"),
-            Object(Matching, "DolphinSDK/THPDec.c"),
-            Object(Matching, "DolphinSDK/THPAudio.c"),
-            Object(Matching, "DolphinSDK/GBA.c", cflags=cflags_gba),
-            Object(Matching, "DolphinSDK/GBAGetProcessStatus.c", cflags=cflags_gba),
-            Object(Matching, "DolphinSDK/GBAJoyBoot.c", cflags=cflags_gba),
-            Object(Matching, "DolphinSDK/GBARead.c", cflags=cflags_gba),
-            Object(Matching, "DolphinSDK/GBAWrite.c", cflags=cflags_gba),
-            Object(Matching, "DolphinSDK/GBAXfer.c", cflags=cflags_gba),
-        ],
-    },
-    {
-        "lib": "DolphinSDK-OS",
-        "mw_version": "GC/1.2.5n",
-        "cflags": cflags_card,
-        "progress_category": "sdk",
-        "objects": [
-            Object(Matching, "DolphinSDK/PPCArch.c"),
-            Object(Matching, "DolphinSDK/db.s"),
-            Object(Matching, "DolphinSDK/OS.c"),
-            Object(Matching, "DolphinSDK/OSAlarm.c"),
-            Object(Matching, "DolphinSDK/OSAlloc.c"),
-            Object(Matching, "DolphinSDK/OSArena.c"),
-            Object(Matching, "DolphinSDK/OSAudioSystem.c"),
-            Object(Matching, "DolphinSDK/OSCache.c"),
-            Object(Matching, "DolphinSDK/OSContext.c"),
-            Object(Matching, "DolphinSDK/OSError.c"),
-            Object(Matching, "DolphinSDK/OSExec.c"),
-            Object(Matching, "DolphinSDK/OSFont.c"),
-            Object(Matching, "DolphinSDK/OSInterrupt.c"),
-            Object(Matching, "DolphinSDK/OSLink.c"),
-            Object(Matching, "DolphinSDK/OSMemory.c"),
-            Object(Matching, "DolphinSDK/OSMutex.c"),
-            Object(Matching, "DolphinSDK/OSReboot.c"),
-            Object(Matching, "DolphinSDK/OSReset.c"),
-            Object(Matching, "DolphinSDK/OSResetSW.c"),
-            Object(Matching, "DolphinSDK/OSRtc.c"),
-            Object(Matching, "DolphinSDK/OSSync.c"),
-            Object(Matching, "DolphinSDK/OSThread.c"),
-            Object(Matching, "DolphinSDK/OSTime.c"),
-        ],
-    },
-    {
-        "lib": "DolphinSDK-DVD",
-        "mw_version": "GC/1.2.5n",
-        "cflags": cflags_dvd,
-        "progress_category": "sdk",
-        "objects": [
-            Object(Matching, "DolphinSDK/dvdlow.c"),
-            Object(Matching, "DolphinSDK/dvdfs.c"),
-            Object(Matching, "DolphinSDK/dvd.c"),
-            Object(Matching, "DolphinSDK/dvdqueue.c"),
-            Object(Matching, "DolphinSDK/dvderror.c"),
-            Object(Matching, "DolphinSDK/dvdidutils.c"),
-            Object(Matching, "DolphinSDK/dvdFatal.c"),
-            Object(Matching, "DolphinSDK/fstload.c"),
-        ],
-    },
-    {
-        "lib": "DolphinSDK-CARD",
-        "mw_version": "GC/1.2.5n",
-        "cflags": cflags_card,
-        "progress_category": "sdk",
-        "objects": [
-            Object(Matching, "DolphinSDK/CARDBios.c"),
-            Object(Matching, "DolphinSDK/CARDUnlock.c"),
-            Object(Matching, "DolphinSDK/CARDRdwr.c"),
-            Object(Matching, "DolphinSDK/CARDBlock.c"),
-            Object(Matching, "DolphinSDK/CARDDir.c"),
-            Object(Matching, "DolphinSDK/CARDCheck.c"),
-            Object(Matching, "DolphinSDK/CARDMount.c"),
-            Object(Matching, "DolphinSDK/CARDFormat.c"),
-            Object(Matching, "DolphinSDK/CARDOpen.c", cflags=cflags_card_signed),
-            Object(Matching, "DolphinSDK/CARDCreate.c"),
-            Object(Matching, "DolphinSDK/CARDRead.c"),
-            Object(Matching, "DolphinSDK/CARDWrite.c"),
-            Object(Matching, "DolphinSDK/CARDDelete.c"),
-            Object(Matching, "DolphinSDK/CARDStat.c"),
-            Object(Matching, "DolphinSDK/CARDStatEx.c"),
-            Object(Matching, "DolphinSDK/CARDNet.c"),
-        ],
-    },
-    {
-        "lib": "DolphinSDK-GX",
-        "mw_version": "GC/1.2.5n",
-        "cflags": cflags_card,
-        "progress_category": "sdk",
-        "objects": [
-            Object(Matching, "DolphinSDK/GXInit.c"),
-            Object(Matching, "DolphinSDK/GXFifo.c"),
-            Object(Matching, "DolphinSDK/GXAttr.c"),
-            Object(Matching, "DolphinSDK/GXMisc.c"),
-            Object(Matching, "DolphinSDK/GXGeometry.c"),
-            Object(Matching, "DolphinSDK/GXFrameBuf.c"),
-            Object(Matching, "DolphinSDK/GXLight.c"),
-            Object(Matching, "DolphinSDK/GXTexture.c"),
-            Object(Matching, "DolphinSDK/GXBump.c"),
-            Object(Matching, "DolphinSDK/GXTev.c"),
-            Object(Matching, "DolphinSDK/GXPixel.c"),
-            Object(Matching, "DolphinSDK/GXDisplayList.c"),
-            Object(Matching, "DolphinSDK/GXTransform.c"),
-            Object(Matching, "DolphinSDK/GXPerf.c"),
-        ],
-    },
-]
-
-
-# Optional callback to adjust link order. This can be used to add, remove, or reorder objects.
-# This is called once per module, with the module ID and the current link order.
-#
-# For example, this adds "dummy.c" to the end of the DOL link order if configured with --non-matching.
-# "dummy.c" *must* be configured as a Matching (or Equivalent) object in order to be linked.
-def link_order_callback(module_id: int, objects: List[str]) -> List[str]:
-    # Don't modify the link order for matching builds
+    # Apply arguments
+    config.build_dir = args.build_dir
+    config.dtk_path = args.dtk
+    config.objdiff_path = args.objdiff
+    config.binutils_path = args.binutils
+    config.compilers_path = args.compilers
+    config.generate_map = args.map
+    config.non_matching = args.non_matching
+    config.sjiswrap_path = args.sjiswrap
+    config.ninja_path = args.ninja
+    config.progress = args.progress
+    if not is_windows():
+        config.wrapper = args.wrapper
+    # Don't build asm unless we're --non-matching
     if not config.non_matching:
+        config.asm_dir = None
+
+    # Tool versions
+    config.binutils_tag = "2.42-2"
+    config.compilers_tag = "20251118"
+    config.dtk_tag = "v1.8.4"
+    config.objdiff_tag = "v3.8.2"
+    config.sjiswrap_tag = "v1.2.2"
+    config.wibo_tag = "1.2.0"
+
+    # Project
+    config.config_path = Path("config") / config.version / "config.yml"
+    config.check_sha_path = Path("config") / config.version / "build.sha1"
+    config.asflags = [
+        "-mgekko",
+        "--strip-local-absolute",
+        "-I include",
+        f"-I build/{config.version}/include",
+        f"--defsym BUILD_VERSION={version_num}",
+    ]
+    config.ldflags = [
+        "-fp hardware",
+        "-nodefaults",
+    ]
+    if args.debug:
+        config.ldflags.append("-g")  # Or -gdwarf-2 for Wii linkers
+    if args.map:
+        config.ldflags.append("-mapunused")
+        # config.ldflags.append("-listclosure") # For Wii linkers
+
+    # Use for any additional files that should cause a re-configure when modified
+    config.reconfig_deps = [Path("config") / config.version / "units.toml"]
+
+    # Optional numeric ID for decomp.me preset
+    # Can be overridden in libraries or objects
+    config.scratch_preset_id = None
+
+    # Base flags, common to most GC/Wii games.
+    # Generally leave untouched, with overrides added below.
+    cflags_base = [
+        "-nodefaults",
+        "-proc gekko",
+        "-align powerpc",
+        "-enum int",
+        "-fp hardware",
+        "-Cpp_exceptions off",
+        "-O4,p",
+        "-inline auto",
+        '-pragma "cats off"',
+        '-pragma "warn_notinlined off"',
+        "-maxerrors 1",
+        "-nosyspath",
+        "-RTTI off",
+        "-fp_contract on",
+        "-str reuse",
+        "-multibyte",  # For Wii compilers, replace with `-enc SJIS`
+        "-i include",
+        f"-i build/{config.version}/include",
+        f"-DBUILD_VERSION={version_num}",
+        f"-DVERSION_{config.version}",
+    ]
+
+    # Debug flags
+    if args.debug:
+        # Or -sym dwarf-2 for Wii compilers
+        cflags_base.extend(["-sym on", "-DDEBUG=1"])
+    else:
+        cflags_base.append("-DNDEBUG=1")
+
+    # Warning flags
+    if args.warn == "all":
+        cflags_base.append("-W all")
+    elif args.warn == "off":
+        cflags_base.append("-W off")
+    elif args.warn == "error":
+        cflags_base.append("-W error")
+
+    # Metrowerks library flags
+    cflags_runtime = [
+        *cflags_base,
+        "-use_lmw_stmw on",
+        "-str reuse,pool,readonly",
+        "-gccinc",
+        "-common off",
+        "-inline auto",
+    ]
+
+    # Dolphin SDK flags, from the dolsdk2004 SDK build. SDK modules were compiled
+    # separately from the game with MWCC GC/1.2.5n; proven by the AI pilot unit.
+    cflags_sdk = [
+        "-nodefaults",
+        "-proc gekko",
+        "-nosyspath",
+        "-char unsigned",
+        "-fp hardware",
+        "-Cpp_exceptions off",
+        "-enum int",
+        "-O4,p",
+        "-inline auto",
+        '-pragma "cats off"',
+        "-maxerrors 1",
+        "-RTTI off",
+        "-i include",
+        "-i include/libc",
+        "-ir src",
+        f"-i build/{config.version}/include",
+        f"-DBUILD_VERSION={version_num}",
+        "-DSDK_REVISION=2",
+        "-DNDEBUG=1",
+    ]
+
+    # DVD flags. dolsdk2004 builds the DVD module with -char signed (Makefile
+    # per-dir override); FE9's global SDK flags are -char unsigned, which changes
+    # codegen. Also carries the -warn pragmas/-requireprotos/-DRELEASE set the
+    # 2004 DVD objects were built with.
+    cflags_dvd = [
+        "-nodefaults",
+        "-proc gekko",
+        "-nosyspath",
+        "-char signed",
+        "-fp hard",
+        "-Cpp_exceptions off",
+        "-enum int",
+        "-warn pragmas",
+        "-requireprotos",
+        '-pragma "cats off"',
+        "-O4,p",
+        "-inline auto",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=2",
+        "-DRELEASE",
+        "-i include",
+        "-i include/libc",
+        "-ir src",
+        f"-i build/{config.version}/include",
+    ]
+
+    # CARD flags. dolsdk2004 builds CARD with the default -char unsigned except
+    # CARDOpen.c and CARDRename.c, which carry -char signed (Makefile overrides).
+    # CARDRename.c is fully dead in FE9 and is not registered.
+    cflags_card = [
+        "-nodefaults",
+        "-proc gekko",
+        "-nosyspath",
+        "-char unsigned",
+        "-fp hard",
+        "-Cpp_exceptions off",
+        "-enum int",
+        "-warn pragmas",
+        "-requireprotos",
+        '-pragma "cats off"',
+        "-O4,p",
+        "-inline auto",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=2",
+        "-DRELEASE",
+        "-i include",
+        "-i include/libc",
+        "-ir src/DolphinSDK",
+        f"-i build/{config.version}/include",
+    ]
+    cflags_card_signed = [
+        "-char signed" if f == "-char unsigned" else f for f in cflags_card
+    ]
+
+    # GBA flags. The FE9 GBA lib was compiled with -inline all and small-data
+    # pool strings (proven by the AC-decomp GBA byte comparison); everything else
+    # matches the card set.
+    cflags_gba = [
+        "-nodefaults",
+        "-proc gekko",
+        "-nosyspath",
+        "-char signed",
+        "-fp hard",
+        "-Cpp_exceptions off",
+        "-enum int",
+        "-warn pragmas",
+        "-requireprotos",
+        '-pragma "cats off"',
+        "-O4,p",
+        "-inline all",
+        "-use_lmw_stmw on",
+        "-common off",
+        "-D__GEKKO__",
+        "-DSDK_REVISION=2",
+        "-DRELEASE",
+        "-i include",
+        "-i include/libc",
+        "-i src/DolphinSDK",
+        f"-i build/{config.version}/include",
+    ]
+
+    # MSL C library flags. FE9's MSL_C.PPCEABI.bare.H matches the AC-decomp MSL
+    # vintage (GC/1.3, -inline auto,deferred, -char signed); proven by the
+    # string/buffer_io/ctype/wchar_io/direct_io byte comparison.
+    cflags_msl = [
+        "-nodefaults",
+        "-proc gekko",
+        "-align powerpc",
+        "-enum int",
+        "-multibyte",
+        "-fp hardware",
+        "-Cpp_exceptions off",
+        '-pragma "cats off"',
+        '-pragma "warn_notinlined off"',
+        "-maxerrors 1",
+        "-nosyspath",
+        "-O4,p",
+        "-inline auto,deferred",
+        "-use_lmw_stmw on",
+        "-char signed",
+        "-fp_contract on",
+        "-str pool,readonly",
+        "-common off",
+        "-i include",
+        "-i include/libc",
+        f"-i build/{config.version}/include",
+    ]
+
+    # REL flags
+    # Unused while FE9 has no REL modules.
+    cflags_rel = [
+        *cflags_base,
+        "-sdata 0",
+        "-sdata2 0",
+    ]
+
+    # Refine once analysis identifies the exact CodeWarrior toolchain version.
+    config.linker_version = "GC/1.3.2"
+
+
+    # FE9 is statically linked into main.dol; no REL modules are configured.
+
+    # wibo cannot load sjiswrap.exe (PeLoaderErr GetProcAddressFail); skip the
+    # UTF-8 to Shift JIS wrapper until a source actually needs it.
+    config.shift_jis = False
+
+    Matching = True                   # Object matches and should be linked
+    NonMatching = False               # Object does not match and should not be linked
+    Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
+
+
+    # Object is only matching for specific versions
+    def MatchingFor(*versions):
+        return config.version in versions
+
+
+    config.warn_missing_config = True
+    config.warn_missing_source = False
+    config.libs = [
+        {
+            "lib": "Runtime.PPCEABI.H",
+            "mw_version": config.linker_version,
+            "cflags": cflags_runtime,
+            "progress_category": "sdk",  # str | List[str]
+            "objects": [
+                Object(Matching, "Runtime.PPCEABI.H/__check_pad3.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__start.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__init_registers.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__init_hardware.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
+                Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", source="Runtime.PPCEABI.H/__init_cpp_exceptions.s"),
+                Object(Matching, "Runtime.PPCEABI.H/direct_io.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/buffer_io.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/ctype.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
+            ],
+        },
+        {
+            "lib": "DolphinSDK",
+            "mw_version": "GC/1.2.5n",
+            "cflags": cflags_sdk,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "DolphinSDK/AI.c"),
+                Object(Matching, "DolphinSDK/AR.c"),
+                Object(Matching, "DolphinSDK/ARQ.c"),
+                Object(Matching, "DolphinSDK/DSP.c"),
+                Object(Matching, "DolphinSDK/DSPDebug.c"),
+                Object(Matching, "DolphinSDK/DSPTask.c"),
+                Object(Matching, "DolphinSDK/vi.c"),
+                Object(Matching, "DolphinSDK/Padclamp.c"),
+                Object(Matching, "DolphinSDK/PAD.c"),
+                Object(Matching, "DolphinSDK/SIBios.c"),
+                Object(Matching, "DolphinSDK/SISamplingRate.c"),
+                Object(Matching, "DolphinSDK/EXIUart.c"),
+                Object(Matching, "DolphinSDK/AmcExi2Stubs.c"),
+                Object(Matching, "DolphinSDK/THPDec.c"),
+                Object(Matching, "DolphinSDK/THPAudio.c"),
+                Object(Matching, "DolphinSDK/GBA.c", cflags=cflags_gba),
+                Object(Matching, "DolphinSDK/GBAGetProcessStatus.c", cflags=cflags_gba),
+                Object(Matching, "DolphinSDK/GBAJoyBoot.c", cflags=cflags_gba),
+                Object(Matching, "DolphinSDK/GBARead.c", cflags=cflags_gba),
+                Object(Matching, "DolphinSDK/GBAWrite.c", cflags=cflags_gba),
+                Object(Matching, "DolphinSDK/GBAXfer.c", cflags=cflags_gba),
+            ],
+        },
+        {
+            "lib": "DolphinSDK-OS",
+            "mw_version": "GC/1.2.5n",
+            "cflags": cflags_card,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "DolphinSDK/PPCArch.c"),
+                Object(Matching, "DolphinSDK/db.s"),
+                Object(Matching, "DolphinSDK/OS.c"),
+                Object(Matching, "DolphinSDK/OSAlarm.c"),
+                Object(Matching, "DolphinSDK/OSAlloc.c"),
+                Object(Matching, "DolphinSDK/OSArena.c"),
+                Object(Matching, "DolphinSDK/OSAudioSystem.c"),
+                Object(Matching, "DolphinSDK/OSCache.c"),
+                Object(Matching, "DolphinSDK/OSContext.c"),
+                Object(Matching, "DolphinSDK/OSError.c"),
+                Object(Matching, "DolphinSDK/OSExec.c"),
+                Object(Matching, "DolphinSDK/OSFont.c"),
+                Object(Matching, "DolphinSDK/OSInterrupt.c"),
+                Object(Matching, "DolphinSDK/OSLink.c"),
+                Object(Matching, "DolphinSDK/OSMemory.c"),
+                Object(Matching, "DolphinSDK/OSMutex.c"),
+                Object(Matching, "DolphinSDK/OSReboot.c"),
+                Object(Matching, "DolphinSDK/OSReset.c"),
+                Object(Matching, "DolphinSDK/OSResetSW.c"),
+                Object(Matching, "DolphinSDK/OSRtc.c"),
+                Object(Matching, "DolphinSDK/OSSync.c"),
+                Object(Matching, "DolphinSDK/OSThread.c"),
+                Object(Matching, "DolphinSDK/OSTime.c"),
+            ],
+        },
+        {
+            "lib": "DolphinSDK-DVD",
+            "mw_version": "GC/1.2.5n",
+            "cflags": cflags_dvd,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "DolphinSDK/dvdlow.c"),
+                Object(Matching, "DolphinSDK/dvdfs.c"),
+                Object(Matching, "DolphinSDK/dvd.c"),
+                Object(Matching, "DolphinSDK/dvdqueue.c"),
+                Object(Matching, "DolphinSDK/dvderror.c"),
+                Object(Matching, "DolphinSDK/dvdidutils.c"),
+                Object(Matching, "DolphinSDK/dvdFatal.c"),
+                Object(Matching, "DolphinSDK/fstload.c"),
+            ],
+        },
+        {
+            "lib": "DolphinSDK-CARD",
+            "mw_version": "GC/1.2.5n",
+            "cflags": cflags_card,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "DolphinSDK/CARDBios.c"),
+                Object(Matching, "DolphinSDK/CARDUnlock.c"),
+                Object(Matching, "DolphinSDK/CARDRdwr.c"),
+                Object(Matching, "DolphinSDK/CARDBlock.c"),
+                Object(Matching, "DolphinSDK/CARDDir.c"),
+                Object(Matching, "DolphinSDK/CARDCheck.c"),
+                Object(Matching, "DolphinSDK/CARDMount.c"),
+                Object(Matching, "DolphinSDK/CARDFormat.c"),
+                Object(Matching, "DolphinSDK/CARDOpen.c", cflags=cflags_card_signed),
+                Object(Matching, "DolphinSDK/CARDCreate.c"),
+                Object(Matching, "DolphinSDK/CARDRead.c"),
+                Object(Matching, "DolphinSDK/CARDWrite.c"),
+                Object(Matching, "DolphinSDK/CARDDelete.c"),
+                Object(Matching, "DolphinSDK/CARDStat.c"),
+                Object(Matching, "DolphinSDK/CARDStatEx.c"),
+                Object(Matching, "DolphinSDK/CARDNet.c"),
+            ],
+        },
+        {
+            "lib": "DolphinSDK-GX",
+            "mw_version": "GC/1.2.5n",
+            "cflags": cflags_card,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "DolphinSDK/GXInit.c"),
+                Object(Matching, "DolphinSDK/GXFifo.c"),
+                Object(Matching, "DolphinSDK/GXAttr.c"),
+                Object(Matching, "DolphinSDK/GXMisc.c"),
+                Object(Matching, "DolphinSDK/GXGeometry.c"),
+                Object(Matching, "DolphinSDK/GXFrameBuf.c"),
+                Object(Matching, "DolphinSDK/GXLight.c"),
+                Object(Matching, "DolphinSDK/GXTexture.c"),
+                Object(Matching, "DolphinSDK/GXBump.c"),
+                Object(Matching, "DolphinSDK/GXTev.c"),
+                Object(Matching, "DolphinSDK/GXPixel.c"),
+                Object(Matching, "DolphinSDK/GXDisplayList.c"),
+                Object(Matching, "DolphinSDK/GXTransform.c"),
+                Object(Matching, "DolphinSDK/GXPerf.c"),
+            ],
+        },
+    ]
+
+
+    # Optional callback to adjust link order. This can be used to add, remove, or reorder objects.
+    # This is called once per module, with the module ID and the current link order.
+    #
+    # For example, this adds "dummy.c" to the end of the DOL link order if configured with --non-matching.
+    # "dummy.c" *must* be configured as a Matching (or Equivalent) object in order to be linked.
+    def link_order_callback(module_id: int, objects: List[str]) -> List[str]:
+        # Don't modify the link order for matching builds
+        if not config.non_matching:
+            return objects
+        if module_id == 0:  # DOL
+            return objects + ["dummy.c"]
         return objects
-    if module_id == 0:  # DOL
-        return objects + ["dummy.c"]
-    return objects
 
 
-# Uncomment to enable the link order callback.
-# config.link_order_callback = link_order_callback
+    # Uncomment to enable the link order callback.
+    # config.link_order_callback = link_order_callback
 
 
-# Optional extra categories for progress tracking
-# Adjust as desired for your project
-config.progress_categories = [
-    ProgressCategory("game", "Game Code"),
-    ProgressCategory("sdk", "SDK Code"),
-]
-config.progress_each_module = args.verbose
-# Optional extra arguments to `objdiff-cli report generate`
-config.progress_report_args = [
-    # Marks relocations as mismatching if the target value is different
-    # Default is "functionRelocDiffs=none", which is most lenient
-    # "--config functionRelocDiffs=data_value",
-]
+    # Optional extra categories for progress tracking
+    # Adjust as desired for your project
+    config.progress_categories = [
+        ProgressCategory("game", "Game Code"),
+        ProgressCategory("sdk", "SDK Code"),
+    ]
+    config.progress_each_module = args.verbose
+    # Optional extra arguments to `objdiff-cli report generate`
+    config.progress_report_args = [
+        # Marks relocations as mismatching if the target value is different
+        # Default is "functionRelocDiffs=none", which is most lenient
+        # "--config functionRelocDiffs=data_value",
+    ]
 
-if args.mode == "configure":
-    # Write build.ninja and objdiff.json
-    generate_build(config)
-elif args.mode == "progress":
-    # Print progress information
-    calculate_progress(config)
-else:
-    sys.exit("Unknown mode: " + args.mode)
+    return config
+
+
+if __name__ == "__main__":
+    args = parser.parse_args()
+    config = build_config(args)
+    if args.mode == "configure":
+        # Write build.ninja and objdiff.json
+        generate_build(config)
+        # Edit-time validation of splits/registry state (tools/fe9/check.py):
+        # hard-fails with a named fix instead of surfacing as relink drift.
+        from tools.fe9 import check
+        check.validate(config, Path("."))
+    elif args.mode == "progress":
+        # Print progress information
+        calculate_progress(config)
+    else:
+        sys.exit("Unknown mode: " + args.mode)

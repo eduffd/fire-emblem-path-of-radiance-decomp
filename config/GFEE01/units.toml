@@ -1,0 +1,48 @@
+# config/GFEE01/units.toml
+# NON-DERIVABLE unit facts only (see docs/units-toml.md). Claimed regions,
+# measured progress, and unit membership in the DOL are derived from
+# splits.txt + configure.py + build/GFEE01/report.json — never recorded here.
+# Unit keys are the exact path form used in splits.txt / configure.py.
+# Every entry carries an evidence pointer into DECISIONS.tsv (row numbers
+# refer to DECISIONS.tsv line numbers).
+
+["DolphinSDK/THPAudio.c"]
+status = "partial"
+documented_diffs = [0x240B62, 0x240B63, 0x240B86, 0x240B87,
+                    0x240C76, 0x240C77, 0x240D7E, 0x240D7F]
+diff_note = "li r?,0 vs li r?,-1 clamp tail (MWCC 1.2.5n); expected until claimed"
+evidence = "DECISIONS row 45 (99.98, 8 parked bytes); row 77 (file/VMA offsets)"
+
+["DolphinSDK/THPMovieEngine.c"]
+status = "parked"
+reason = "game-side ARAM movie engine, not SDK THP; calls AI DMA/ARQ/DC/OS thread APIs; only callers are game code 0x800AF194-0x800B4930"
+evidence = "DECISIONS row 46 (reclassified 0x80243F50-0x80265430)"
+
+["DolphinSDK/EXI.c"]
+status = "parked"
+reason = "divergent vintage: all 25 function sizes match dolsdk2004 EXIBios.c but bodies differ up to 353B; CompleteTransfer prologue absent from DOL"
+evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never staged)"
+
+["DolphinSDK/Odemustubs.c"]
+status = "parked"
+reason = "Odemu stub block 0x8023C53C-0x8023C56C predecessor claim; renamed from aggregate with EXI.c"
+evidence = "DECISIONS row 74 (split renamed Odemustubs.c + EXI.c); row 41 (claim restored)"
+
+["MetroTRK/metrotrk.s"]
+status = "parked"
+reason = "no public source at FE9 vintage; melee TRK structurally smaller (18764B vs 25080B) and lacks custconn layer; Wii TRK sizes diverge"
+evidence = "DECISIONS row 75 (parked 25096B; recon metrotrk/recon.md)"
+
+# Dead in the DOL: sources kept in tree, never registered. Group tables name
+# individual units that must resolve to NOTHING in splits.txt/configure.py.
+[CARDRaws]
+status = "dead"
+units = ["CARDErase", "CARDProgram", "CARDRename", "CARDRaw"]
+reason = "no functions appear in the DOL CARD range and none are referenced; linker strips under the same reference graph"
+evidence = "DECISIONS row 53 (CARDErase CARDProgram CARDRename CARDRaw fully dead)"
+
+[GXDead]
+status = "dead"
+units = ["GXDraw", "GXSave", "GXStubs", "GXVerifRAS", "GXVerifXF", "GXVerify", "GXVert"]
+reason = "none of their functions appear in the DOL GX range; GXVerify entry points compiled out under non-DEBUG builds; sources kept unregistered"
+evidence = "DECISIONS row 63 (GX dead modules; only four IntDf render modes live)"

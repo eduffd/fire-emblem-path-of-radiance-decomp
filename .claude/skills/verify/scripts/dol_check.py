@@ -21,15 +21,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from tools.fe9 import dol, report  # noqa: E402 — repo root, not a default sys.path entry
+from tools.fe9 import dol, registry, report  # noqa: E402 — repo root, not a default sys.path entry
 
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
 BUILD = ROOT / "build/GFEE01/main.dol"
 ORIG_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
-# Documented THP delta: li r?, 0 (build) vs li r?, -1 (orig), 2 bytes per
-# instruction, inside the parked THP text region. See DECISIONS.tsv.
-DOC_DIFFS = frozenset({0x240B62, 0x240B63, 0x240B86, 0x240B87,
-                       0x240C76, 0x240C77, 0x240D7E, 0x240D7F})
+# Documented deltas come from config/GFEE01/units.toml (via the registry):
+# THPAudio li r?, 0 (build) vs li r?, -1 (orig), 2 bytes per instruction,
+# inside the parked THP text region. See DECISIONS.tsv rows 45/77.
+DOC_DIFFS = registry.documented_diffs(ROOT)
 REPORT = ROOT / "build/GFEE01/report.json"
 EVIDENCE = ROOT / ".verify"
 
