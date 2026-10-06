@@ -21,7 +21,10 @@ DolphinSDK/db.s:
 	.sbss       start:0x80368450 end:0x80368458
 
 DolphinSDK/OS.c:
-	.text       start:0x80203984 end:0x8020B498
+	.text       start:0x80203984 end:0x80204450
+
+DolphinSDK/OSRest.c:
+	.text       start:0x80204450 end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C

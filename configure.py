@@ -391,6 +391,7 @@ config.libs = [
         "objects": [
             Object(Matching, "DolphinSDK/PPCArch.c"),
             Object(Matching, "DolphinSDK/db.s"),
+            Object(Matching, "DolphinSDK/OS.c"),
         ],
     },
     {
