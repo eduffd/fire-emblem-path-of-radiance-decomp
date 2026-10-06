@@ -401,6 +401,10 @@ DolphinSDK/THPMovieEngine.c:
 
 DolphinSDK/GBA.c:
 	.text       start:0x80265430 end:0x8026573C
+	.data       start:0x802A4D90 end:0x802A4DE8
+	.bss        start:0x803668A0 end:0x80366DA0
+	.sdata      start:0x803670D8 end:0x803670DC
+	.sbss       start:0x80368B28 end:0x80368B30
 
 DolphinSDK/GBAGetProcessStatus.c:
 	.text       start:0x8026573C end:0x802658B0
