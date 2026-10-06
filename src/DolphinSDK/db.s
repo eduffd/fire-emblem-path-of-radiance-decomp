@@ -88,6 +88,14 @@
 /* 80203980 00000110  4E 80 00 20 */	blr
 .endfn DBPrintf
 
+.section .data, "wa"
+
+# .data:0x8029B910 | size: 0x18
+.obj lbl_8029B910, global
+	.asciz "DBExceptionDestination\n"
+	.balign 4
+.endobj lbl_8029B910
+
 .section .sbss, "wa", @nobits
 
 # .sbss:0x80368450 | size: 0x4

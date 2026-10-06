@@ -404,6 +404,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSInterrupt.c"),
             Object(Matching, "DolphinSDK/OSLink.c"),
             Object(Matching, "DolphinSDK/OSMemory.c"),
+            Object(Matching, "DolphinSDK/OSMutex.c"),
             Object(Matching, "DolphinSDK/OSReboot.c"),
             Object(Matching, "DolphinSDK/OSReset.c"),
             Object(Matching, "DolphinSDK/OSResetSW.c"),

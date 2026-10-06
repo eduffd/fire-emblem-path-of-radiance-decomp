@@ -18,67 +18,106 @@ DolphinSDK/PPCArch.c:
 
 DolphinSDK/db.s:
 	.text       start:0x80203898 end:0x80203984
+	.data       start:0x8029B910 end:0x8029B928
 	.sbss       start:0x80368450 end:0x80368458
 
 DolphinSDK/OS.c:
 	.text       start:0x80203984 end:0x80204450
+	.data       start:0x8029B928 end:0x8029BB20
+	.bss        start:0x80339360 end:0x803393D0
+	.sdata      start:0x80366F18 end:0x80366F28
+	.sbss       start:0x80368458 end:0x80368490
 
 DolphinSDK/OSAlarm.c:
 	.text       start:0x80204450 end:0x80204BAC
+	.data       start:0x8029BB20 end:0x8029BB30
+	.sbss       start:0x80368490 end:0x80368498
 
 DolphinSDK/OSAlloc.c:
 	.text       start:0x80204BAC end:0x80204DC0
+	.sdata      start:0x80366F28 end:0x80366F2C
+	.sbss       start:0x80368498 end:0x803684A8
 
 DolphinSDK/OSArena.c:
 	.text       start:0x80204DC0 end:0x80204E0C
+	.sdata      start:0x80366F30 end:0x80366F34
+	.sbss       start:0x803684A8 end:0x803684AC
 
 DolphinSDK/OSAudioSystem.c:
 	.text       start:0x80204E0C end:0x802050A0
+	.data       start:0x8029BB30 end:0x8029BBB0
 
 DolphinSDK/OSCache.c:
 	.text       start:0x802050A0 end:0x8020573C
+	.data       start:0x8029BBB0 end:0x8029BDE0
 
 DolphinSDK/OSContext.c:
 	.text       start:0x8020573C end:0x80205FAC
+	.data       start:0x8029BDE0 end:0x8029BFB8
 
 DolphinSDK/OSError.c:
 	.text       start:0x80205FAC end:0x80206658
+	.data       start:0x8029BFB8 end:0x8029C2D4
+	.bss        start:0x803393D0 end:0x80339414
+	.sdata      start:0x80366F38 end:0x80366F3E
 
 DolphinSDK/OSExec.c:
 	.text       start:0x80206658 end:0x80206FB8
+	.data       start:0x8029C2D8 end:0x8029C2E8
+	.sdata      start:0x80366F40 end:0x80366F43
+	.sbss       start:0x803684B0 end:0x803684B8
 
 DolphinSDK/OSFont.c:
 	.text       start:0x80206FB8 end:0x80207B44
+	.data       start:0x8029C2E8 end:0x8029CDF8
+	.sdata      start:0x80366F44 end:0x80366F50
+	.sbss       start:0x803684B8 end:0x803684C8
+	.sdata2     start:0x8036BCA0 end:0x8036BCA8
 
 DolphinSDK/OSInterrupt.c:
 	.text       start:0x80207B44 end:0x802083B0
+	.data       start:0x8029CDF8 end:0x8029CE24
+	.sbss       start:0x803684C8 end:0x803684E0
 
 DolphinSDK/OSLink.c:
 	.text       start:0x802083B0 end:0x802083C8
 
 DolphinSDK/OSMemory.c:
-	.text       start:0x802083C8 end:0x80208710
+	.text       start:0x802083C8 end:0x802086A0
+
+DolphinSDK/OSMutex.c:
+	.text       start:0x802086A0 end:0x80208710
+	.data       start:0x8029CE28 end:0x8029CE38
 
 DolphinSDK/OSReboot.c:
 	.text       start:0x80208710 end:0x802087A0
+	.sbss       start:0x803684E0 end:0x803684E8
 
 DolphinSDK/OSReset.c:
 	.text       start:0x802087A0 end:0x80208C24
+	.data       start:0x8029CE38 end:0x8029CE88
+	.sbss       start:0x803684E8 end:0x803684F4
 
 DolphinSDK/OSResetSW.c:
 	.text       start:0x80208C24 end:0x80209128
+	.sbss       start:0x803684F8 end:0x80368518
 
 DolphinSDK/OSRtc.c:
 	.text       start:0x80209128 end:0x80209E04
+	.bss        start:0x80339420 end:0x80339474
 
 DolphinSDK/OSSync.c:
 	.text       start:0x80209E04 end:0x80209E6C
 
 DolphinSDK/OSThread.c:
 	.text       start:0x80209E6C end:0x8020B074
+	.bss        start:0x80339478 end:0x80339E70
+	.sdata      start:0x80366F50 end:0x80366F58
+	.sbss       start:0x80368518 end:0x80368524
 
 DolphinSDK/OSTime.c:
 	.text       start:0x8020B074 end:0x8020B498
+	.data       start:0x8029CE88 end:0x8029CEE8
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C
