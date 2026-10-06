@@ -353,6 +353,12 @@ Runtime.PPCEABI.H/ctype.c:
 Runtime.PPCEABI.H/direct_io.c:
 	.text       start:0x80230D04 end:0x80231010
 
+Runtime.PPCEABI.H/mem.c:
+	.text       start:0x80231944 end:0x80231AB4
+
+Runtime.PPCEABI.H/mem_funcs.c:
+	.text       start:0x80231AB4 end:0x80231D84
+
 Runtime.PPCEABI.H/string.c:
 	.text       start:0x80234198 end:0x80234524
 

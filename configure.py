@@ -410,7 +410,7 @@ def build_config(args=None) -> ProjectConfig:
     config.libs = [
         {
             "lib": "Runtime.PPCEABI.H",
-            "mw_version": config.linker_version,
+            "mw_version": "GC/2.0",
             "cflags": cflags_runtime,
             "progress_category": "sdk",  # str | List[str]
             "objects": [
@@ -424,6 +424,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/direct_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/buffer_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/ctype.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/mem.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/mem_funcs.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
             ],
