@@ -1,27 +1,27 @@
-"""Job 3: the batch gate — the ten-lane ritual as code, plus lane 11 (staging).
+"""Job 3: the batch gate: the ten-lane ritual as code, plus lane 11 (staging).
 
 The lane definitions live HERE, not in prose (class M: milestone gates kept
 redefining lanes, and milestone 5 passed lane 7 vacuously). A lane may be
-SKIPPED only with an explicit recorded reason — a skipped lane is never a
+SKIPPED only with an explicit recorded reason: a skipped lane is never a
 silent pass.
 
   1  base build reproduces     --base ref builds clean in a worktree
                                (orig/ + build/tools + build/compilers
                                symlinked; falls back to copy if wibo rejects
-                               the symlinked paths — the trial compile
+                               the symlinked paths: the trial compile
                                decides, and the mode is recorded)
   2  whole-DOL identity        fresh relink + byte-compare vs orig, exactly
                                the documented units.toml deltas
   3  claimed units 100%        report.json claimed units; documented partials
                                excepted; parked/auto claims carry no measure
   4  no regressions            per-unit matched_code vs the base report
-  5  clean rebuild             rm build/GFEE01/src ONLY (NEVER obj — those
+  5  clean rebuild             rm build/GFEE01/src ONLY (NEVER obj: those
                                are dtk reference objects) reproduces totals
   6  link symbol-clean         relink log free of undefined/duplicate/error
   7  coverage delta            report.json matched_code head vs base;
                                SKIPPED (with reason) when no build inputs
-                               changed vs base — tooling-only stacks have a
-                               legitimate 0 delta; FAIL when content changed
+                               changed vs base (tooling-only stacks have a
+                               legitimate 0 delta); FAIL when content changed
                                but delta is 0 (the milestone-5 lesson)
   8  section headers           all 18 DOL section rows identical to orig
   9  BSS identical             bss addr/size identical to orig
@@ -32,7 +32,7 @@ Build inputs for lane 7 = src/**, include/**, config/GFEE01/splits.txt.
 symbols.txt renames and flag/config edits do not move matched_code; flags
 are DECISIONS-gated and judged by lane 2.
 
-The gate never writes DECISIONS.tsv — it prints a ready-to-paste row.
+The gate never writes DECISIONS.tsv: it prints a ready-to-paste row.
 
 Usage: python3 -m tools.fe9.gate --base <ref> [--name label]
 """
@@ -86,11 +86,6 @@ def sh(cmd, cwd=None) -> tuple[int, str]:
     r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True,
                        cwd=str(cwd) if cwd else None)
     return r.returncode, (r.stdout + r.stderr).strip()
-
-
-def stem(unit_name: str) -> str:
-    """splits.txt/configure.py path+ext -> report unit name (main/<stem>)."""
-    return "main/" + unit_name.rsplit(".", 1)[0]
 
 
 def first_mwcc_target(build_ninja: Path) -> str | None:
@@ -204,7 +199,7 @@ def lane2_dol_identity(ctx) -> Lane:
 
 def lane3_claimed_units(ctx) -> Lane:
     rep = ctx["report"]
-    statuses = {stem(u.name): u.status for u in registry.load(ROOT).units}
+    statuses = {report.stem(u.name): u.status for u in registry.load(ROOT).units}
     at_100, partials, unmeasured, below = [], [], [], []
     for u in rep.claimed:
         if u.fuzzy_match_percent is None:
@@ -228,10 +223,9 @@ def lane3_claimed_units(ctx) -> Lane:
             f"{u.name}: {u.fuzzy_match_percent:.2f}%" for u in below)
         return Lane(3, "FAIL", f"{len(below)} claimed units below 100% "
                                "without a documented partial annotation", ev)
-    if any(s in ("matched",) for s in
-           (statuses.get(u.name) for u in unmeasured)):
+    if any(statuses.get(u.name) == "matched" for u in unmeasured):
         return Lane(3, "FAIL", "registered matched units with no measure "
-                               "(stale report — run ninja)", ev)
+                               "(stale report: run ninja)", ev)
     return Lane(3, "PASS", f"{len(at_100)} at 100%, {len(partials)} "
                            f"documented partial(s), {len(unmeasured)} "
                            "unmeasured by design", ev)
@@ -255,7 +249,7 @@ def lane4_no_regressions(ctx) -> Lane:
 def lane5_clean_rebuild(ctx) -> Lane:
     before = ctx["report"]
     if not SRC_OBJECTS.exists():
-        return Lane(5, "FAIL", f"{SRC_OBJECTS} missing — nothing to clean")
+        return Lane(5, "FAIL", f"{SRC_OBJECTS} missing: nothing to clean")
     shutil.rmtree(SRC_OBJECTS)  # src objects ONLY; build/GFEE01/obj untouched
     rc, out = sh(["ninja", "build/GFEE01/main.dol", "build/GFEE01/report.json"])
     if rc != 0:
@@ -267,7 +261,7 @@ def lane5_clean_rebuild(ctx) -> Lane:
     keys = ("matched_code", "total_code", "total_units", "total_functions")
     delta = {k: int(after.measures.get(k) or 0) - int(before.measures.get(k) or 0)
              for k in keys}
-    ev = ("deleted build/GFEE01/src (never obj — dtk reference objects); "
+    ev = ("deleted build/GFEE01/src (never obj: dtk reference objects); "
           f"report deltas: {delta}")
     if any(delta[k] != 0 for k in keys):
         return Lane(5, "FAIL", "report totals did not reproduce after clean "
@@ -310,7 +304,7 @@ def lane7_coverage(ctx) -> Lane:
     if not content:
         return Lane(7, "SKIPPED",
                     f"no build inputs changed vs {ctx['base']} "
-                    f"({len(changed)} tooling/doc files) — 0 delta is "
+                    f"({len(changed)} tooling/doc files): 0 delta is "
                     "legitimate; recorded SKIPPED, never a silent PASS", ev)
     if delta <= 0:
         return Lane(7, "FAIL",
@@ -390,7 +384,7 @@ def main() -> int:
 
     for p in (ORIG, BUILD_DOL, REPORT_PATH, DOL_CHECK):
         if not p.exists():
-            sys.exit(f"gate: missing {p} — build first (ninja), then re-run")
+            sys.exit(f"gate: missing {p}: build first (ninja), then re-run")
 
     ctx = {"base": args.base, "wt": None, "wt_parent": None, "wt_mode": None,
            "report": report.Report.load(REPORT_PATH), "relink_log": ""}
@@ -422,7 +416,7 @@ def main() -> int:
     skipped = [l for l in lanes if l.status == "SKIPPED"]
     skip_txt = "; ".join(f"lane {l.num}: {l.detail}" for l in skipped)
     row = (f"{time.strftime('%Y-%m-%d')}\tGate {name}"
-           f" (base {args.base or 'none'}): {verdict} — "
+           f" (base {args.base or 'none'}): {verdict}: "
            f"{sum(1 for l in lanes if l.status == 'PASS')} pass, "
            f"{len(skipped)} skipped, {len(failed)} fail"
            + (f" ({skip_txt})" if skipped else "") + "\t"

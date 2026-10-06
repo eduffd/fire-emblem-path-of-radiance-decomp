@@ -1,7 +1,7 @@
 """The one DOL binary parser for the FE9 decomp.
 
 Header layout, all big-endian u32 in three parallel arrays (NOT interleaved
-triplets — DECISIONS row 15): textOff[7] @0x00, dataOff[11] @0x1C,
+triplets; DECISIONS row 15): textOff[7] @0x00, dataOff[11] @0x1C,
 textAddr[7] @0x48, dataAddr[11] @0x64, textSize[7] @0x90, dataSize[11] @0xAC,
 bssAddr @0xD8, bssSize @0xDC, entry @0xE0. Text 0 is .init, text 1..6 .text,
 data rows .data0.... The layout constants live here and nowhere else.
@@ -53,12 +53,6 @@ class Dol:
         for s in self.sections:
             if s.size and s.offset <= file_offset < s.offset + s.size:
                 return s.addr + (file_offset - s.offset)
-        return None
-
-    def file_offset(self, vma: int) -> int | None:
-        for s in self.sections:
-            if s.size and s.addr <= vma < s.addr + s.size:
-                return s.offset + (vma - s.addr)
         return None
 
     @property

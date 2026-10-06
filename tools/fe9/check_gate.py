@@ -1,10 +1,10 @@
 """Ninja CHECK rule wrapper: plain SHA-1 compare with a named fix on drift.
 
-Why this exists: `dtk shasum -c` output cannot carry a repair message — it
-prints only `path: FAILED` and a WARNING line. Verified empirically (U4):
+Why this exists: `dtk shasum -c` output cannot carry a repair message (it
+prints only `path: FAILED` and a WARNING line). Verified empirically (U4):
 a non-DOL text file passes `dtk shasum -c`, so dtk performs a plain SHA-1
 compare with no DOL structure validation to adapt to. This wrapper keeps the
-exact same semantics — compare each `<sha1>  <path>` line of the checkfile —
+exact same semantics (compare each `<sha1>  <path>` line of the checkfile)
 and on mismatch names the fix. Checkfile *generation* still happens via
 `dtk shasum <dol> -o` in tools/fe9/seal.py.
 
@@ -50,10 +50,14 @@ def main(argv: list[str]) -> int:
         print(f"usage: {argv[0]} <checkfile> <ok-marker>", file=sys.stderr)
         return 2
     checkfile, ok_marker = Path(argv[1]), Path(argv[2])
+    if not checkfile.exists():
+        print(f"usage: {argv[0]} <checkfile> <ok-marker> "
+              f"(checkfile {checkfile} not found)", file=sys.stderr)
+        return 2
     failures = check(checkfile)
     if failures:
         print("\n".join(failures))
-        print(f"ninja: CHECK failed — {NAMED_FIX}")
+        print(f"ninja: CHECK failed: {NAMED_FIX}")
         return 1
     ok_marker.write_text("")  # touch on success (dtk -o behavior)
     return 0

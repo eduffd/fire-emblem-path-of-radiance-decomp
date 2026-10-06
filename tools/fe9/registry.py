@@ -66,7 +66,7 @@ class UnitSet:
         total = sum(r.end - r.start for r in self.unclaimed)
         out.append(f"  UNCLAIMED: {len(self.unclaimed)} ranges / {total}B "
                    f"inside DOL section rows")
-        for r in sorted(self.unclaimed, key=lambda r: r.start - r.end):
+        for r in sorted(self.unclaimed, key=lambda r: -(r.end - r.start)):
             out.append(f"    {r.section} 0x{r.start:X}-0x{r.end:X} "
                        f"({r.end - r.start}B)")
         return "\n".join(out)
@@ -124,12 +124,14 @@ def documented_diffs(root: Path) -> frozenset[int]:
     return frozenset(diffs)
 
 
-# Auto units from dtk's build/GFEE01/config.json: names embed the section
-# index and start VMA (auto_<idx>_<vma>_<sec>); idx 0 (.init) and 3 (.text)
-# are code, everything else data. Their regions exist only where splits.txt
+# Auto units from dtk's build/GFEE01/config.json. dtk emits three name
+# forms: auto_<idx>_<vma>_<sec>, plus the fn-fragment and dtor-fragment
+# forms auto_fn_<vma>_<sec> / auto_dtor_<vma>_<sec> that the old
+# ^auto_(\d+)_... pattern rejected (DECISIONS row 70: fn fragments
+# double-emit). The section suffix decides code vs data: text -> code_size,
+# everything else -> data_size. Their regions exist only where splits.txt
 # has no claim, so claims overlapping them are an edit-time inconsistency.
-_CODE_SECTIONS = {0, 3}
-_AUTO_NAME = re.compile(r"^auto_(\d+)_([0-9A-Fa-f]+)_(\S+)$")
+_AUTO_NAME = re.compile(r"^auto_(?:fn_|dtor_)?(?:(\d+)_)?([0-9A-Fa-f]+)_(\S+)$")
 
 
 def auto_regions(root: Path) -> tuple[Region, ...]:
@@ -144,8 +146,8 @@ def auto_regions(root: Path) -> tuple[Region, ...]:
         m = _AUTO_NAME.match(u["name"])
         if not m:
             continue
-        idx, start, sec = int(m.group(1)), int(m.group(2), 16), m.group(3)
-        size = u["code_size"] if idx in _CODE_SECTIONS else u["data_size"]
+        start, sec = int(m.group(2), 16), m.group(3)
+        size = u["code_size"] if sec == "text" else u["data_size"]
         if size:
             out.append(Region(f".{sec}", start, start + size))
     return tuple(out)

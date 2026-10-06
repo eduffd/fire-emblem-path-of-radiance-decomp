@@ -12,7 +12,7 @@ assembly; you must provide your own dump of the game.
 
 Matched code: **197,220B / 2,508,816B (7.86%)** of the DOL (`build/GFEE01/report.json`).
 
-93 matched units, 1 partial (DolphinSDK/THPAudio.c, 8 documented bytes), 4 parked (DolphinSDK/EXI.c, DolphinSDK/Odemustubs.c, DolphinSDK/THPMovieEngine.c, MetroTRK/metrotrk.s — 168,420B claimed), 11 dead, and 2,142,292B unclaimed across 9 ranges (largest .text 0x800056A0-0x80203778, 2,089,176B).
+93 matched units, 1 partial (DolphinSDK/THPAudio.c, 8 documented bytes), 4 parked (DolphinSDK/EXI.c, DolphinSDK/Odemustubs.c, DolphinSDK/THPMovieEngine.c, MetroTRK/metrotrk.s: 168,420B claimed), 11 dead, and 2,142,292B unclaimed across 9 ranges (largest .text 0x800056A0-0x80203778, 2,089,176B).
 
 Live breakdown: `python3 configure.py progress`.
 <!-- status:end -->

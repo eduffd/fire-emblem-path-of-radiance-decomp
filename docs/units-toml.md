@@ -1,4 +1,4 @@
-# units.toml — non-derivable unit facts only
+# units.toml: non-derivable unit facts only
 
 `config/GFEE01/units.toml` holds exactly the facts that cannot be derived
 from other sources, each with an evidence pointer into `DECISIONS.tsv`
@@ -13,26 +13,26 @@ from other sources, each with an evidence pointer into `DECISIONS.tsv`
 
 ## What belongs here
 
-- `status = "partial"` with `documented_diffs` — byte offsets in the orig
+- `status = "partial"` with `documented_diffs`: byte offsets in the orig
   DOL file that the relink probe must treat as expected (consumed by
   `dol_check.py` and validated by `tools/fe9/check.py` to sit inside the
   unit's claimed regions).
-- `status = "parked"` with `reason` — a claim exists in `splits.txt` but is
+- `status = "parked"` with `reason`: a claim exists in `splits.txt` but is
   deliberately unregistered, and the reason is a finding, not derivable.
-- `status = "dead"` group tables — sources kept in tree that are absent
+- `status = "dead"` group tables: sources kept in tree that are absent
   from the DOL by design. Members must resolve to nothing in
   `splits.txt`/`configure.py`; check.py enforces that.
-- `evidence` — mandatory on every entry.
+- `evidence`: mandatory on every entry.
 
 Keys are the exact path form used in `splits.txt`/`configure.py`
 (`["DolphinSDK/EXI.c"]`, quoted because bare keys treat `.` as nesting).
 
 ## What does NOT belong here
 
-- Claimed regions or section bounds — that is `splits.txt`'s job; encoding
+- Claimed regions or section bounds: that is `splits.txt`'s job; encoding
   them here creates a third registry that will drift.
-- Sizes, percentages, function counts — `report.json` owns measurements.
-- Registration state — `configure.py` owns it; registry.py derives status
+- Sizes, percentages, function counts: `report.json` owns measurements.
+- Registration state: `configure.py` owns it; registry.py derives status
   from the join, never from this file.
 - Anything without an evidence pointer.
 

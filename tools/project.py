@@ -1316,7 +1316,7 @@ def generate_build_ninja(
         # Repo customization (U4 seal): upstream `dtk shasum -c` output cannot
         # carry the named fix, so the check runs through the repo-owned
         # wrapper (plain SHA-1 compare; dtk -c semantics verified empirically
-        # to be a plain compare — a non-DOL file passes). Checkfile
+        # to be a plain compare: a non-DOL file passes). Checkfile
         # *generation* stays with `dtk shasum <dol> -o` in tools/fe9/seal.py.
         ok_path = build_path / "ok"
         n.rule(
