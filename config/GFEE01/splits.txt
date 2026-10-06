@@ -71,8 +71,11 @@ DolphinSDK/OSResetSW.c:
 DolphinSDK/OSRtc.c:
 	.text       start:0x80209128 end:0x80209E04
 
+DolphinSDK/OSSync.c:
+	.text       start:0x80209E04 end:0x80209E6C
+
 DolphinSDK/OSRest.c:
-	.text       start:0x80209E04 end:0x8020B498
+	.text       start:0x80209E6C end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C
