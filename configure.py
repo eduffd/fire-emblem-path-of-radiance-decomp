@@ -346,6 +346,33 @@ cflags_gba = [
     f"-i build/{config.version}/include",
 ]
 
+# MSL C library flags. FE9's MSL_C.PPCEABI.bare.H matches the AC-decomp MSL
+# vintage (GC/1.3, -inline auto,deferred, -char signed); proven by the
+# string/buffer_io/ctype/wchar_io/direct_io byte comparison.
+cflags_msl = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-multibyte",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    '-pragma "cats off"',
+    '-pragma "warn_notinlined off"',
+    "-maxerrors 1",
+    "-nosyspath",
+    "-O4,p",
+    "-inline auto,deferred",
+    "-use_lmw_stmw on",
+    "-char signed",
+    "-fp_contract on",
+    "-str pool,readonly",
+    "-common off",
+    "-i include",
+    "-i include/libc",
+    f"-i build/{config.version}/include",
+]
+
 # REL flags
 # Unused while FE9 has no REL modules.
 cflags_rel = [
@@ -390,6 +417,11 @@ config.libs = [
             Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
             Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
             Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", source="Runtime.PPCEABI.H/__init_cpp_exceptions.s"),
+            Object(Matching, "Runtime.PPCEABI.H/direct_io.c", cflags=cflags_msl),
+            Object(Matching, "Runtime.PPCEABI.H/buffer_io.c", cflags=cflags_msl),
+            Object(Matching, "Runtime.PPCEABI.H/ctype.c", cflags=cflags_msl),
+            Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
+            Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
         ],
     },
     {
