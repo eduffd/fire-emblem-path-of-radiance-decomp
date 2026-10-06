@@ -402,6 +402,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSExec.c"),
             Object(Matching, "DolphinSDK/OSFont.c"),
             Object(Matching, "DolphinSDK/OSInterrupt.c"),
+            Object(Matching, "DolphinSDK/OSLink.c"),
         ],
     },
     {

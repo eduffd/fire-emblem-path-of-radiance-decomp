@@ -53,8 +53,11 @@ DolphinSDK/OSFont.c:
 DolphinSDK/OSInterrupt.c:
 	.text       start:0x80207B44 end:0x802083B0
 
+DolphinSDK/OSLink.c:
+	.text       start:0x802083B0 end:0x802083C8
+
 DolphinSDK/OSRest.c:
-	.text       start:0x802083B0 end:0x8020B498
+	.text       start:0x802083C8 end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C
