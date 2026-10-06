@@ -325,6 +325,8 @@ config.libs = [
             Object(Matching, "DolphinSDK/SIBios.c"),
             Object(Matching, "DolphinSDK/SISamplingRate.c"),
             Object(Matching, "DolphinSDK/EXIUart.c"),
+            Object(Matching, "DolphinSDK/THPDec.c"),
+            Object(Matching, "DolphinSDK/THPAudio.c"),
         ],
     },
 ]

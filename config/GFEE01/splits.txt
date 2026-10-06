@@ -100,8 +100,20 @@ DolphinSDK/SISamplingRate.c:
 DolphinSDK/AmcExi2Stubs.c:
 	.text       start:0x8023C53C end:0x8023C56C
 
-DolphinSDK/THP.c:
-	.text       start:0x8023C56C end:0x80265430
+DolphinSDK/THPDec.c:
+	.text       start:0x8023C56C end:0x80243AD4
+	.rodata     start:0x80282FD8 end:0x80283068
+	.data       start:0x8029F118 end:0x8029F160
+	.bss        start:0x8033E460 end:0x8033E590
+	.sdata      start:0x803670B0 end:0x803670B4
+	.sbss       start:0x80368840 end:0x80368958
+	.sdata2     start:0x8036C190 end:0x8036C1AC
+
+DolphinSDK/THPAudio.c:
+	.text       start:0x80243AD4 end:0x80243F50
+
+DolphinSDK/THPMovieEngine.c:
+	.text       start:0x80243F50 end:0x80265430
 
 DolphinSDK/GBA.c:
 	.text       start:0x80265430 end:0x80267A7C
