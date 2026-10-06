@@ -29,8 +29,11 @@ DolphinSDK/OSAlarm.c:
 DolphinSDK/OSAlloc.c:
 	.text       start:0x80204BAC end:0x80204DC0
 
+DolphinSDK/OSArena.c:
+	.text       start:0x80204DC0 end:0x80204E0C
+
 DolphinSDK/OSRest.c:
-	.text       start:0x80204DC0 end:0x8020B498
+	.text       start:0x80204E0C end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C
