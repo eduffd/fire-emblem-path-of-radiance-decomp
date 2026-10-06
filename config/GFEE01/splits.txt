@@ -41,8 +41,11 @@ DolphinSDK/OSCache.c:
 DolphinSDK/OSContext.c:
 	.text       start:0x8020573C end:0x80205FAC
 
+DolphinSDK/OSError.c:
+	.text       start:0x80205FAC end:0x80206658
+
 DolphinSDK/OSRest.c:
-	.text       start:0x80205FAC end:0x8020B498
+	.text       start:0x80206658 end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C

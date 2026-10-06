@@ -398,6 +398,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSAudioSystem.c"),
             Object(Matching, "DolphinSDK/OSCache.c"),
             Object(Matching, "DolphinSDK/OSContext.c"),
+            Object(Matching, "DolphinSDK/OSError.c"),
         ],
     },
     {
