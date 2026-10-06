@@ -19,8 +19,46 @@ DolphinSDK/OS.c:
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C
 
-DolphinSDK/DVD.c:
-	.text       start:0x8020B52C end:0x8020FD50
+DolphinSDK/dvdlow.c:
+	.text       start:0x8020B52C end:0x8020C3A8
+	.bss        start:0x80339E70 end:0x80339F28
+	.sdata      start:0x80366F58 end:0x80366F5C
+	.sbss       start:0x80368530 end:0x80368578
+
+DolphinSDK/dvdfs.c:
+	.text       start:0x8020C3A8 end:0x8020CED0
+	.data       start:0x8029CEE8 end:0x8029D088
+	.sdata      start:0x80366F5C end:0x80366F68
+	.sbss       start:0x80368578 end:0x80368598
+
+DolphinSDK/dvd.c:
+	.text       start:0x8020CED0 end:0x8020F658
+	.data       start:0x8029D088 end:0x8029D210
+	.bss        start:0x80339F28 end:0x80339FD8
+	.sdata      start:0x80366F68 end:0x80366F84
+	.sbss       start:0x80368598 end:0x803685E4
+
+DolphinSDK/dvdqueue.c:
+	.text       start:0x8020F658 end:0x8020F850
+	.bss        start:0x80339FD8 end:0x80339FF8
+
+DolphinSDK/dvderror.c:
+	.text       start:0x8020F850 end:0x8020F9E8
+	.data       start:0x8029D210 end:0x8029D258
+
+DolphinSDK/dvdidutils.c:
+	.text       start:0x8020F9E8 end:0x8020FAE0
+
+DolphinSDK/dvdFatal.c:
+	.text       start:0x8020FAE0 end:0x8020FB10
+	.sbss       start:0x803685E4 end:0x803685EC
+
+DolphinSDK/fstload.c:
+	.text       start:0x8020FB10 end:0x8020FD50
+	.data       start:0x8029D258 end:0x8029D2C8
+	.bss        start:0x80339FF8 end:0x8033A068
+	.sdata      start:0x80366F84 end:0x80366F90
+	.sbss       start:0x803685EC end:0x80368600
 
 DolphinSDK/vi.c:
 	.text       start:0x8020FD50 end:0x80211B90

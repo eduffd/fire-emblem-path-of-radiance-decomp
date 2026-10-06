@@ -264,6 +264,32 @@ cflags_sdk = [
     "-DNDEBUG=1",
 ]
 
+# DVD flags. dolsdk2004 builds the DVD module with -char signed (Makefile
+# per-dir override); FE9's global SDK flags are -char unsigned, which changes
+# codegen. Also carries the -warn pragmas/-requireprotos/-DRELEASE set the
+# 2004 DVD objects were built with.
+cflags_dvd = [
+    "-nodefaults",
+    "-proc gekko",
+    "-nosyspath",
+    "-char signed",
+    "-fp hard",
+    "-Cpp_exceptions off",
+    "-enum int",
+    "-warn pragmas",
+    "-requireprotos",
+    '-pragma "cats off"',
+    "-O4,p",
+    "-inline auto",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=2",
+    "-DRELEASE",
+    "-i include",
+    "-i include/libc",
+    "-ir src",
+    f"-i build/{config.version}/include",
+]
+
 # REL flags
 # Unused while FE9 has no REL modules.
 cflags_rel = [
@@ -327,6 +353,22 @@ config.libs = [
             Object(Matching, "DolphinSDK/EXIUart.c"),
             Object(Matching, "DolphinSDK/THPDec.c"),
             Object(Matching, "DolphinSDK/THPAudio.c"),
+        ],
+    },
+    {
+        "lib": "DolphinSDK-DVD",
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_dvd,
+        "progress_category": "sdk",
+        "objects": [
+            Object(Matching, "DolphinSDK/dvdlow.c"),
+            Object(Matching, "DolphinSDK/dvdfs.c"),
+            Object(Matching, "DolphinSDK/dvd.c"),
+            Object(Matching, "DolphinSDK/dvdqueue.c"),
+            Object(Matching, "DolphinSDK/dvderror.c"),
+            Object(Matching, "DolphinSDK/dvdidutils.c"),
+            Object(Matching, "DolphinSDK/dvdFatal.c"),
+            Object(Matching, "DolphinSDK/fstload.c"),
         ],
     },
 ]
