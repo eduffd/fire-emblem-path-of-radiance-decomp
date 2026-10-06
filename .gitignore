@@ -24,3 +24,6 @@ compile_commands.json
 .ninja_deps
 .ninja_log
 objdiff.json
+
+# verify-skill evidence
+.verify/
