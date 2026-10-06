@@ -19,6 +19,7 @@ class Unit:
     auto_generated: bool
     source_path: str | None
     fuzzy_match_percent: float | None  # None = unmeasured
+    matched_code: int  # bytes in fully-matched functions (objdiff matched_code)
 
 
 @dataclass(frozen=True)
@@ -48,6 +49,8 @@ class Report:
                 source_path=meta.get("source_path"),
                 fuzzy_match_percent=(u.get("measures") or {})
                 .get("fuzzy_match_percent"),
+                matched_code=int((u.get("measures") or {})
+                                 .get("matched_code", 0)),
             ))
         return cls(measures=data["measures"], units=tuple(units))
 

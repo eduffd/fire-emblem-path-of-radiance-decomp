@@ -4,6 +4,12 @@ Working attribution of `main.dol` to libraries. Every range below carries its
 evidence. Rows marked measured come from a disassembly or a verified build
 result. Rows marked inferred come from adjacency and can move.
 
+> Live state is derived, not static: run `python3 configure.py progress`
+> (or `python3 -m tools.fe9.status`) for current totals. This file is a
+> measured attribution snapshot and drifts as matching lands; boundaries
+> corrected after the sweep below carry their DECISIONS row inline
+> (rows 28, 46, 52).
+
 ## Section table
 
 From the DOL header, cross-checked against dtk.
@@ -80,27 +86,32 @@ Ranges are half-open. Boundaries flagged below carry the named uncertainty.
 | OS | 0x80203778-0x8020B498 | 32,032 | high. starts at PPCMfmsr; OSInit xrefs banner; named OS funcs throughout |
 | CW runtime init bits | 0x8020B498-0x8020B52C | 148 | high. __init_user, __init_cpp, _ExitProcess |
 | DVD | 0x8020B52C-0x8020FD50 | 18,468 | high. __DVDInitWA through __fstLoad; DI mmio 0xCC006000 band |
-| VI | 0x8020FD50-0x80211914 | 7,108 | medium-high. start inferred, ±0x274 |
-| PAD | 0x80211914-0x8021371C | 7,688 | medium-high. PADInit xrefs version ptr; calls SI |
+| VI | 0x8020FD50-0x80211B90 | 7,744 | high. start inferred ±0x274, settled by trial-latch compare (DECISIONS row 28) |
+| PAD | 0x80211B90-0x8021371C | 7,052 | high. PADInit xrefs version ptr; calls SI; boundary corrected per DECISIONS row 28 |
 | AI | 0x8021371C-0x80214014 | 2,296 | medium. start boundary uncertain by one 68-byte function |
 | AR | 0x80214014-0x80215B5C | 6,984 | medium-high. ARInit xrefs version ptr; ARAM via DSP mailbox regs |
 | ARQ | 0x80215B5C-0x80215F40 | 996 | medium-high |
 | DSP | 0x80215F40-0x80216994 | 2,644 | high. DSPInit xrefs banner |
-| CARD | 0x80216994-0x8021D91C | 28,552 | high. CARDInit xrefs version ptr; 0x110-byte slot structs |
-| GX | 0x8021D91C-0x80225E30 | 34,068 | high. GXInit, __GXInitGX xrefs banner |
+| CARD | 0x80216994-0x8021D7FC | 28,264 | high. CARDInit xrefs version ptr; 0x110-byte slot structs; end corrected from 0x8021D91C, the last 0x120 bytes are GX functions (DECISIONS row 52) |
+| GX | 0x8021D7FC-0x80225E30 | 34,356 | high. GXInit, __GXInitGX xrefs banner; start corrected per DECISIONS row 52 |
 | MetroTRK v2.6 | 0x80225E30-0x8022C038 | 25,096 | high. TRKNubWelcome xrefs version string; also owns gTRKInterruptVectorTable in .init |
 | MSL / CW runtime | 0x8022C038-0x8022CCF8, 0x8022CDD0-0x80238B20, plus 0x8020B498-0x8020B52C | 52,092 | high. __va_arg, exit, __pformatter, parse_format, ctype tables |
 | EXI | 0x80238B20-0x8023ABD4 | 8,372 | high start; SI boundary inferred, ±0x170 |
 | SI | 0x8023ABD4-0x8023C56C | 6,552 | high. SIInit, SIGetType |
-| THP | 0x8023C56C-0x80265430 | 167,620 | high. THPInit called by game at four measured sites; solid bracket |
+| THP (SDK) | 0x8023C56C-0x80243F50 | 31,204 | high. THPInit called by game at four measured sites; solid bracket; range ends where THPMovieEngine begins (DECISIONS row 46) |
+| THPMovieEngine (game-side) | 0x80243F50-0x80265430 | 136,160 | DECISIONS row 46: game-side ARAM movie engine, not SDK THP; calls AI DMA/ARQ/DC/OS thread APIs; only callers are game code 0x800AF194-0x800B4930; deferred to phase-4 game work |
 | GBA | 0x80265430-0x80267A80 | 9,808 | medium-high. GBAInit xrefs version ptr; start ±84 B |
 
 Shares, measured.
 
-- SDK total 410,376 bytes = 16.42 percent of .text, uncertainty ±0.2.
+- SDK total 274,216 bytes = 10.97 percent of .text, uncertainty ±0.2.
+  The THPMovieEngine reclassification (DECISIONS row 46) moved 136,160
+  bytes out of the SDK column; it is 5.45 percent of .text and counts as
+  game-side.
 - Game 2,089,176 bytes = 83.58 percent.
-- THP alone is 167,620 bytes, 40.9 percent of all SDK text. It is the
-  largest single matching target in the SDK sprint.
+- SDK THP is 31,204 bytes. The largest SDK matching target is now GX at
+  34,356 bytes; the THP task closed with THPDec matched and THPAudio 8
+  bytes parked (DECISIONS row 46).
 - Key correction. The dtk split at 0x801FC634 is not a module boundary.
   fn_801FC634 is game code. The real game/SDK boundary is 0x80203778.
 

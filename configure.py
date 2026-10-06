@@ -21,7 +21,6 @@ from tools.project import (
     Object,
     ProgressCategory,
     ProjectConfig,
-    calculate_progress,
     generate_build,
     is_windows,
 )
@@ -600,7 +599,9 @@ if __name__ == "__main__":
         from tools.fe9 import check
         check.validate(config, Path("."))
     elif args.mode == "progress":
-        # Print progress information
-        calculate_progress(config)
+        # Honest "what's left" status (tools/fe9/status.py) — replaces the
+        # objdiff file-count print that read 100.00% on unclaimed code.
+        from tools.fe9 import status
+        status.run(Path("."))
     else:
         sys.exit("Unknown mode: " + args.mode)
