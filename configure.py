@@ -395,6 +395,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSAlarm.c"),
             Object(Matching, "DolphinSDK/OSAlloc.c"),
             Object(Matching, "DolphinSDK/OSArena.c"),
+            Object(Matching, "DolphinSDK/OSAudioSystem.c"),
         ],
     },
     {
