@@ -62,8 +62,11 @@ DolphinSDK/OSMemory.c:
 DolphinSDK/OSReboot.c:
 	.text       start:0x80208710 end:0x802087A0
 
+DolphinSDK/OSReset.c:
+	.text       start:0x802087A0 end:0x80208C24
+
 DolphinSDK/OSRest.c:
-	.text       start:0x802087A0 end:0x8020B498
+	.text       start:0x80208C24 end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C

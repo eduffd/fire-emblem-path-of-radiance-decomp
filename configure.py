@@ -405,6 +405,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSLink.c"),
             Object(Matching, "DolphinSDK/OSMemory.c"),
             Object(Matching, "DolphinSDK/OSReboot.c"),
+            Object(Matching, "DolphinSDK/OSReset.c"),
         ],
     },
     {
