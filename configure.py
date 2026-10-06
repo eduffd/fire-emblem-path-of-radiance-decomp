@@ -409,6 +409,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSResetSW.c"),
             Object(Matching, "DolphinSDK/OSRtc.c"),
             Object(Matching, "DolphinSDK/OSSync.c"),
+            Object(Matching, "DolphinSDK/OSThread.c"),
         ],
     },
     {
