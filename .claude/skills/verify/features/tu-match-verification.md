@@ -9,34 +9,31 @@
 
 After matching a TU (the `/match` skill loop), the matcher asks "did it hit
 100%?" The answer is per-unit data in `build/GFEE01/report.json`, generated
-by objdiff-cli during `ninja` (progress target). The objdiff desktop app
-reads `objdiff.json` at repo root for the interactive view.
+by objdiff-cli during `ninja`. The objdiff desktop app reads `objdiff.json`
+at repo root for the interactive view.
 
 ## Driving it with shell + ninja
 
 ```sh
-ninja   # regenerates report.json
-python3 - <<'EOF'
-import json
-r = json.load(open('build/GFEE01/report.json'))
-for u in r['units']:
-    if u['metadata'].get('auto_generated'): continue
-    pct = u['measures'].get('fuzzy_match_percent')
-    if pct is not None and pct < 100: print(f"{u['name']}: {pct:.2f}%")
-EOF
+python3 -m tools.fe9.status            # per-unit state, derived via tools/fe9/report.py
 ```
 
+The report.json schema is owned by `tools/fe9/report.py`; do not hand-parse
+it with inline scripts. Import `tools.fe9.report` for custom reads.
+
 Observable end state: no claimed unit below 100% (units with no measure at
-all are unmeasured, not failing — regenerate report with `ninja`). The single
-historical exception is the documented THPAudio partial (~99.99%).
+all are unmeasured, not failing; regenerate report with `ninja`). The single
+historical exception is the documented THPAudio partial (8 parked bytes,
+`config/GFEE01/units.toml`).
 
 ## Gotchas
 
 - objdiff compares **objects only** — it misses link packing. A TU at 100%
   does not prove the DOL is unchanged; follow with
   [dol-relink-identity.md](dol-relink-identity.md) whenever claims or data
-  regions moved.
-- report.json only updates when the progress target runs; a bare
-  `ninja build/GFEE01/main.dol` relink does not refresh it.
+  regions moved. The relink probe is the only accept verdict.
+- report.json is a link output: it regenerates after any relink, and a bare
+  `ninja build/GFEE01/main.dol` relink refreshes it. Status reports staleness
+  when report.json is older than main.dol.
 - A claimed unit below 100 means the source no longer matches — fix the C,
   do not adjust the split to hide it.

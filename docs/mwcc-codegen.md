@@ -1,0 +1,93 @@
+# mwcc codegen and the DOL link: source-shape rules
+
+These rules decide whether C source compiles to the DOL's exact bytes. No
+lint can check them without breaking byte-exact matching, so they live here
+and are applied at the write-C step of the `/match` loop. Each rule cites
+its evidence: a row number is a line in `DECISIONS.tsv`, "transcript"
+points into the mined session corpus under `~/.claude/projects/`. Read this
+file before writing C, not after the first mismatch.
+
+## 1. Function emission order is a per-flag-set property
+
+mwcc does not have one fixed emission order. It depends on the lib's flag
+set, so never assume an order; compile a trial object and check where each
+function lands (`tools/o2dol.py`), then order the source to match.
+
+- Under `cflags_msl` a TU's functions are emitted in REVERSE source order
+  (rows 78, 39). `strrchr` had to sit between `strchr` and `strstr` in the
+  source to land at its DOL address (row 78).
+- Under `cflags_gba` the order is FORWARD (row 80). `GBAVersion` is declared
+  before `ResetFunctionInfo` so the string lands at the head of `.data`.
+
+## 2. static flips sbss order
+
+mwcc emits sbss locals in forward-declaration order and globals in
+reverse-declaration order (row 60). Making the GXFifo-family globals static
+reproduced the DOL layout; leaving them non-static shifted 32 r13
+displacements across `GXFifo`. Decide static vs extern from the DOL's
+layout, not from style.
+
+## 3. Dead-stripped externs become static
+
+The original link stripped unreferenced SDK code and data, so the DOL lacks
+functions and globals the upstream source defines (row 22). Model
+absent-from-DOL externs as `static` and expect the pattern per module; tile
+each module by DOL presence, not by the upstream file.
+
+## 4. Fully-inlined functions become static inline
+
+When the original link inlined a helper at every call site and stripped the
+standalone copy, the source needs `static inline` so our link strips it the
+same way (`__ARQPopTaskQueueHi`, row 25).
+
+## 5. Keep the DOL's object boundaries
+
+Merging source TUs changes inlining: a merged SI TU inlined `SISetXY` into
+`SISetSamplingRate` and sized `CompleteTransfer` differently (row 34). One
+source TU per original object, in the DOL's link order, every time.
+
+## 6. Data claims tile the owning object's full fragment
+
+A claimed byte range must cover the object's entire section fragment,
+including trailing alignment padding (rows 69, 70). Auto-labeled padding
+windows (`ff ff` fills or pointer content) must be absorbed into the
+neighboring claim; leaving them auto double-emits pad bytes and shifts every
+section after it.
+
+## 7. REL24 relocs set .init asm split boundaries
+
+gas resolves intra-object branches statically, while the original mwasm
+objects carry `R_PPC_REL24` relocs for cross-object calls. Split `.init`
+asm so boundaries follow the original object layout; otherwise objdiff
+flags 5-byte branch diffs (row 16).
+
+## 8. mwld appends the .dtors NULL terminator itself
+
+Do not hand-add the `.4byte 0` to `.dtors`. mwld appends the terminator, and
+a hand-added one grows `.dtors` by 4 bytes and moves the linker extent
+table (row 42).
+
+## 9. Masked compares: mask both sides; SDA21 ignores the pre-link rA byte
+
+- When comparing a trial object against the DOL with relocs masked, mask the
+  relocatable fields on BOTH sides. Masking one side only produces false
+  diffs and false equals (transcript; see the DVD and CARD masked-compare
+  batches, rows 47, 55).
+- SDA21 words (reloc type 109) carry `r0` pre-link and are patched to `r13`
+  by mwld, so the rA byte must be ignored at type-109 words (row 80; the
+  GBA batch, row 76).
+
+## 10. Shell quirks around the compiler
+
+- wibo needs `-nosyspath` for include directories: angle includes only
+  search `-i` directories when it is set (row 24).
+- zsh `eval` mangles quoted pragma flags (quoted `-pragma "..."` strings get
+  re-parsed and arguments arrive mangled at mwcceppc; transcript, session
+  `7b2c49a0`). Run trial compiles from a small bash script, not an inline
+  zsh `eval`.
+
+## Changing flags
+
+Per-lib cflags live in `configure.py` and fully replace the lib list. A flag
+change is a codegen change; it needs a `DECISIONS.tsv` row (rows 48, 76, 78,
+80 each record one).

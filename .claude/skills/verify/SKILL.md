@@ -4,9 +4,8 @@ description: >
   Verify the Fire Emblem: Path of Radiance decomp (GFEE01). The "app" is the
   relinked DOL: build/GFEE01/main.dol must be byte-identical to the original
   (orig/GFEE01/sys/main.dol) except 8 documented THP bytes. Use when asked to
-  verify, prove, or check a match, a build, or the overall decomp state —
-  after matching a TU, after config/symbol changes, or before declaring any
-  claim done. Replaces the bundled /verify for this repo.
+  verify, prove, or check a match, a build, or the overall decomp state, or
+  before declaring any claim done. Replaces the bundled /verify for this repo.
 ---
 
 # Verify the FE9 decomp
@@ -19,30 +18,39 @@ the original. The gold standard is **byte-identity of the relinked DOL**,
 because objdiff compares objects only and misses link packing (see
 `DECISIONS.tsv`, 2026-10-06 data-claim entry).
 
-## Launch
+## The verdict
 
-Build is the only "launch". Nothing stays alive afterward — there is no
-process to keep and no port to own.
-
-```sh
-python3 configure.py        # required after any splits.txt / symbols.txt / configure.py change
-ninja                       # full build + progress report; fails at build.sha1 until the DOL fully matches (expected, not an error)
-ninja build/GFEE01/main.dol # relink only, skips the failing build.sha1 gate
-```
-
-Ready signal: ninja exits and `build/GFEE01/main.dol` is newer than the
-inputs. Never delete `build/GFEE01/obj` (holds dtk-extracted reference
-objects, regenerated only by `dtk dol split`) or `build/GFEE01/src` — for a
-clean-relink probe remove only `build/GFEE01/config.json`:
+One command is the only accept verdict:
 
 ```sh
-rm -f build/GFEE01/config.json && ninja build/GFEE01/config.json && ninja build/GFEE01/main.dol
+.claude/skills/verify/scripts/dol_check.py --relink
 ```
 
-**Isolation:** the build directory is shared state. Never run two build
-sessions in the same checkout; use a git worktree for parallel work.
+It does a clean relink (removes only `build/GFEE01/config.json`, regenerates
+it, relinks the DOL) and byte-compares the whole image against
+`orig/GFEE01/sys/main.dol`. Verdict logic:
 
-## Doctor
+- **PASS**: DOL headers identical (all sections, bss, entry), and the only
+  differing bytes are the documented THPAudio partial bytes (`li r?, 0` vs
+  `li r?, -1`, 8 bytes). The offset list is data, owned by
+  `config/GFEE01/units.toml` `documented_diffs`; do not hardcode it.
+- **FAIL**: any other diff. The helper prints the first offending offsets
+  mapped to virtual addresses. A diff at address X means everything from X
+  onward moved; find the first moved symbol (delta-trace per
+  `DECISIONS.tsv`), not a byte patch.
+- **Known benign artifact**: the original DOL is 131,904 bytes longer than
+  the relinked one: trailing data after the last section (file end 0x2C6100
+  vs last-section end 0x2A5DC0), outside the loaded image. Not a diff; the
+  helper reports it but does not fail on it.
+
+Without `--relink`, the helper is the fast probe (byte-compare the current
+DOL, no relink). It answers "is the current build DOL clean", never "did my
+change land". Evidence per unit lives in `build/GFEE01/report.json`; its
+schema is owned by `tools/fe9/report.py`. Do not hand-parse report.json with
+inline scripts: import `tools.fe9.report`, or read per-unit status from
+`python3 -m tools.fe9.status`.
+
+## Doctor and build-state triage
 
 Run when anything looks off, before trusting a build result:
 
@@ -50,79 +58,67 @@ Run when anything looks off, before trusting a build result:
 .claude/skills/verify/scripts/dol_check.py --doctor
 ```
 
-Checks, read-only: disc dump present at `orig/GFEE01/` with SHA-1
-`6c03eb837fdd77c3382e899a532d3225604f0005`; `build/GFEE01/main.dol` exists and
-is current; `build/GFEE01/report.json` parses; toolchain present under
+Read-only checks: disc dump present at `orig/GFEE01/` with SHA-1
+`6c03eb837fdd77c3382e899a532d3225604f0005`; `build/GFEE01/main.dol` exists
+and is current; `build/GFEE01/report.json` parses; toolchain present under
 `build/tools/` (dtk, GC/mwcc, objdiff-cli, wibo). Exit 0 = worth driving,
 2 = fix the environment first.
 
-## Drive
+Build-state rules:
 
-Two probes, both in the helper. Run the DOL identity probe for any claim of
-"it matches"; run the per-TU probe to see *which* unit broke.
+- **Never delete `build/GFEE01/obj`** (holds dtk-extracted reference objects,
+  regenerated only by `dtk dol split`) **or `build/GFEE01/src`**. For a
+  clean-relink probe remove only `build/GFEE01/config.json`:
 
-```sh
-.claude/skills/verify/scripts/dol_check.py --relink  # clean relink + full byte-compare (the gold standard)
-.claude/skills/verify/scripts/dol_check.py           # fast: byte-compare the current DOL, no relink
-```
+  ```sh
+  rm -f build/GFEE01/config.json && ninja build/GFEE01/config.json && ninja build/GFEE01/main.dol
+  ```
 
-The helper prints a PASS/FAIL verdict with every differing offset mapped to
-its virtual address, and writes evidence (see below). Verdict logic:
+- `build.ninja` older than `configure.py`: run `python3 configure.py`.
+- The build directory is shared state. Never run two build sessions in the
+  same checkout; use a git worktree for parallel work.
 
-- **PASS** — DOL headers identical (all sections, bss, entry), and the only
-  differing bytes in the file overlap are the 8 documented THPAudio partial
-  bytes at file offsets `0x240B62–63, 0x240B86–87, 0x240C76–77, 0x240D7E–F`
-  (VMA 0x80243C02/C03, 0x80243C26/C27, 0x80243D16/D17, 0x80243E1E/E1F;
-  `li r?, 0` vs `li r?, -1`) inside the claimed THPAudio.c text region
-  0x80243AD4–0x80243F50.
-- **FAIL** — any other diff. The helper prints the first offending offsets so
-  you can trace which claim shifted (a diff at address X means everything
-  from X onward moved; find the first moved symbol, per the DECISIONS.tsv
-  delta-trace lesson).
-- **Known benign artifact** — the original DOL is 131,904 bytes longer than
-  the relinked one: trailing data after the last section (file end 0x2C6100
-  vs last-section end 0x2A5DC0), outside the loaded image. Not a diff;
-  the relink does not emit it. The helper reports it but does not fail on it.
+## The sealed gate
 
-Per-TU probe (read report.json directly, no objdiff-cli needed):
-
-```sh
-python3 - <<'EOF'
-import json
-r = json.load(open('build/GFEE01/report.json'))
-for u in r['units']:
-    if u['metadata'].get('auto_generated'): continue
-    pct = u['measures']['fuzzy_match_percent']
-    if pct < 100: print(f"{u['name']}: {pct:.2f}%")
-EOF
-```
-
-Every claimed (non-autogenerated) unit must be 100% — the only historical
-exception is the documented THPAudio partial. A claimed unit below 100 means
-the C source no longer matches; fix it, do not adjust the split around it.
+`config/GFEE01/build.sha1` is **sealed**: it pins the SHA-1 of the relinked
+DOL at the last documented delta, written by `python3 -m tools.fe9.seal`
+after a relink PASS. Bare `ninja` is green on an unchanged tree. When the DOL
+drifts (a batch changed objects), the CHECK step fails with a message naming
+the fix: run `dol_check.py --relink`; if PASS, re-seal with
+`python3 -m tools.fe9.seal`. A CHECK failure is expected right after landing
+a batch, and it is the moment to verify and re-seal. Batch verdicts come from
+the gate, not from ninja: `python3 -m tools.fe9.gate --base <ref>`
+(`docs/gate.md`).
 
 ## Evidence
 
 The helper writes full results to `.verify/` (gitignored): a timestamped
 `dol-check-<date>.txt` plus `latest.txt`. Proof standards for this repo:
 
-- A claim is proven by the **relink probe**, not by objdiff output — objdiff
+- A claim is proven by the **relink probe**, not by objdiff output. objdiff
   misses link packing. If you only ran the fast probe on a changed DOL,
   say so.
 - Capture the action and the result: the ninja tail (or the relink command
   sequence) plus the verdict file, not just "PASS".
-- Milestone/batch gates follow the repo's ten-lane format; prior evidence
-  lives in `~/.claude/orchestrate/fe9-decomp/evidence/` — mirror that shape
-  for new gates.
+- Batch gates follow the ten-lane ritual as code (`docs/gate.md`); prior
+  evidence lives in `~/.claude/orchestrate/fe9-decomp/evidence/`. Mirror
+  that shape for new gates.
 - Record pass/fail in `DECISIONS.tsv` per repo convention.
+
+The maintained verification source is `features/` here:
+[build-and-progress.md](features/build-and-progress.md),
+[tu-match-verification.md](features/tu-match-verification.md),
+[dol-relink-identity.md](features/dol-relink-identity.md),
+[emulator-boot.md](features/emulator-boot.md). A proof that only runs one
+probe is incomplete when the map lists the DOL identity probe too.
 
 ## Cleanup
 
-Nothing is started, so nothing is killed — never kill by process name; there
+Nothing is started, so nothing is killed. Never kill by process name; there
 are no processes of ours. Cleanup is: remove scratch files you created
 outside `.verify/`, and never remove `.verify/` (evidence), `build/GFEE01/obj`
 (reference objects), or `orig/` (the disc dump). A failed verify run still
-writes its evidence to `.verify/` — that is by design.
+writes its evidence to `.verify/`. That is by design.
 
 ## Emulator boot (not available)
 
@@ -134,7 +130,7 @@ If Dolphin gets installed later, add the recipe to
 
 ## Helpers
 
-`scripts/dol_check.py` — the only helper. Shown in Doctor and Drive above.
-Flags: `--doctor` (environment only), `--relink` (clean relink first, then
-compare), default compares the current DOL. Writes `.verify/` evidence and
-exits 0 (PASS/doctor OK), 1 (FAIL), 2 (environment broken).
+`scripts/dol_check.py` is the only helper. Shown in Doctor and The verdict
+above. Flags: `--doctor` (environment only), `--relink` (clean relink first,
+then compare), default compares the current DOL. Writes `.verify/` evidence
+and exits 0 (PASS/doctor OK), 1 (FAIL), 2 (environment broken).
