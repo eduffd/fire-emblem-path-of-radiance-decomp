@@ -1313,11 +1313,15 @@ def generate_build_ninja(
         # Check hash
         ###
         n.comment("Check hash")
+        # Repo customization (U4 seal): upstream `dtk shasum -c` output cannot
+        # carry the named fix, so the check runs through the repo-owned
+        # wrapper (plain SHA-1 compare; dtk -c semantics verified empirically
+        # to be a plain compare — a non-DOL file passes). Checkfile
+        # *generation* stays with `dtk shasum <dol> -o` in tools/fe9/seal.py.
         ok_path = build_path / "ok"
-        quiet = "-q " if len(link_steps) > 3 else ""
         n.rule(
             name="check",
-            command=f"{dtk} shasum {quiet} -c $in -o $out",
+            command=f"$python {python_lib_dir / 'fe9' / 'check_gate.py'} $in $out",
             description="CHECK $in",
         )
         n.build(
