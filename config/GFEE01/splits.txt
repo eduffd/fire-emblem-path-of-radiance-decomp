@@ -387,7 +387,23 @@ DolphinSDK/THPMovieEngine.c:
 	.text       start:0x80243F50 end:0x80265430
 
 DolphinSDK/GBA.c:
-	.text       start:0x80265430 end:0x80267A7C
+	.text       start:0x80265430 end:0x8026573C
+
+DolphinSDK/GBAGetProcessStatus.c:
+	.text       start:0x8026573C end:0x802658B0
+
+DolphinSDK/GBAJoyBoot.c:
+	.text       start:0x802658B0 end:0x80266774
+	.data       start:0x802A4DE8 end:0x802A4E18
+
+DolphinSDK/GBARead.c:
+	.text       start:0x80266774 end:0x802668D4
+
+DolphinSDK/GBAWrite.c:
+	.text       start:0x802668D4 end:0x80266A5C
+
+DolphinSDK/GBAXfer.c:
+	.text       start:0x80266A5C end:0x80266D94
 
 Runtime.PPCEABI.H/__check_pad3.s:
 	.init       start:0x80003100 end:0x80003154

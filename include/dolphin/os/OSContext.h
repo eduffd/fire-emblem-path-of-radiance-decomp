@@ -159,6 +159,7 @@ u32 OSSaveContext(OSContext* context);
 void OSClearContext(OSContext* context);
 OSContext* OSGetCurrentContext(void);
 void OSSetCurrentContext(OSContext* context);
+void __OSReschedule(void);
 void OSLoadFPUContext(OSContext* fpucontext);
 void OSSaveFPUContext(OSContext* fpucontext);
 u32 OSSwitchStack(u32 newsp);

@@ -318,6 +318,34 @@ cflags_card_signed = [
     "-char signed" if f == "-char unsigned" else f for f in cflags_card
 ]
 
+# GBA flags. The FE9 GBA lib was compiled with -inline all and small-data
+# pool strings (proven by the AC-decomp GBA byte comparison); everything else
+# matches the card set.
+cflags_gba = [
+    "-nodefaults",
+    "-proc gekko",
+    "-nosyspath",
+    "-char signed",
+    "-fp hard",
+    "-Cpp_exceptions off",
+    "-enum int",
+    "-warn pragmas",
+    "-requireprotos",
+    '-pragma "cats off"',
+    "-O4,p",
+    "-inline all",
+    "-use_lmw_stmw on",
+    "-str pool,readonly",
+    "-common off",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=2",
+    "-DRELEASE",
+    "-i include",
+    "-i include/libc",
+    "-i src/DolphinSDK",
+    f"-i build/{config.version}/include",
+]
+
 # REL flags
 # Unused while FE9 has no REL modules.
 cflags_rel = [
@@ -385,6 +413,11 @@ config.libs = [
             Object(Matching, "DolphinSDK/AmcExi2Stubs.c"),
             Object(Matching, "DolphinSDK/THPDec.c"),
             Object(Matching, "DolphinSDK/THPAudio.c"),
+            Object(Matching, "DolphinSDK/GBAGetProcessStatus.c", cflags=cflags_gba),
+            Object(Matching, "DolphinSDK/GBAJoyBoot.c", cflags=cflags_gba),
+            Object(Matching, "DolphinSDK/GBARead.c", cflags=cflags_gba),
+            Object(Matching, "DolphinSDK/GBAWrite.c", cflags=cflags_gba),
+            Object(Matching, "DolphinSDK/GBAXfer.c", cflags=cflags_gba),
         ],
     },
     {
