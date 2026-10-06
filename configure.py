@@ -290,6 +290,34 @@ cflags_dvd = [
     f"-i build/{config.version}/include",
 ]
 
+# CARD flags. dolsdk2004 builds CARD with the default -char unsigned except
+# CARDOpen.c and CARDRename.c, which carry -char signed (Makefile overrides).
+# CARDRename.c is fully dead in FE9 and is not registered.
+cflags_card = [
+    "-nodefaults",
+    "-proc gekko",
+    "-nosyspath",
+    "-char unsigned",
+    "-fp hard",
+    "-Cpp_exceptions off",
+    "-enum int",
+    "-warn pragmas",
+    "-requireprotos",
+    '-pragma "cats off"',
+    "-O4,p",
+    "-inline auto",
+    "-D__GEKKO__",
+    "-DSDK_REVISION=2",
+    "-DRELEASE",
+    "-i include",
+    "-i include/libc",
+    "-ir src/DolphinSDK",
+    f"-i build/{config.version}/include",
+]
+cflags_card_signed = [
+    "-char signed" if f == "-char unsigned" else f for f in cflags_card
+]
+
 # REL flags
 # Unused while FE9 has no REL modules.
 cflags_rel = [
@@ -369,6 +397,30 @@ config.libs = [
             Object(Matching, "DolphinSDK/dvdidutils.c"),
             Object(Matching, "DolphinSDK/dvdFatal.c"),
             Object(Matching, "DolphinSDK/fstload.c"),
+        ],
+    },
+    {
+        "lib": "DolphinSDK-CARD",
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_card,
+        "progress_category": "sdk",
+        "objects": [
+            Object(Matching, "DolphinSDK/CARDBios.c"),
+            Object(Matching, "DolphinSDK/CARDUnlock.c"),
+            Object(Matching, "DolphinSDK/CARDRdwr.c"),
+            Object(Matching, "DolphinSDK/CARDBlock.c"),
+            Object(Matching, "DolphinSDK/CARDDir.c"),
+            Object(Matching, "DolphinSDK/CARDCheck.c"),
+            Object(Matching, "DolphinSDK/CARDMount.c"),
+            Object(Matching, "DolphinSDK/CARDFormat.c"),
+            Object(Matching, "DolphinSDK/CARDOpen.c", cflags=cflags_card_signed),
+            Object(Matching, "DolphinSDK/CARDCreate.c"),
+            Object(Matching, "DolphinSDK/CARDRead.c"),
+            Object(Matching, "DolphinSDK/CARDWrite.c"),
+            Object(Matching, "DolphinSDK/CARDDelete.c"),
+            Object(Matching, "DolphinSDK/CARDStat.c"),
+            Object(Matching, "DolphinSDK/CARDStatEx.c"),
+            Object(Matching, "DolphinSDK/CARDNet.c"),
         ],
     },
 ]

@@ -99,11 +99,64 @@ DolphinSDK/ARQ.c:
 DolphinSDK/DSP.c:
 	.text       start:0x80215F40 end:0x80216994
 
-DolphinSDK/CARD.c:
-	.text       start:0x80216994 end:0x8021D91C
+DolphinSDK/CARDBios.c:
+	.text       start:0x80216994 end:0x80217D68
+	.data       start:0x8029D9A0 end:0x8029D9F8
+	.bss        start:0x8033A200 end:0x8033A440
+	.sdata      start:0x80366FE0 end:0x80366FE8
+	.sbss       start:0x80368740 end:0x80368744
+
+DolphinSDK/CARDUnlock.c:
+	.text       start:0x80217D68 end:0x80218FC8
+	.data       start:0x8029D9F8 end:0x8029DB60
+	.sdata      start:0x80366FE8 end:0x80366FEC
+
+DolphinSDK/CARDRdwr.c:
+	.text       start:0x80218FC8 end:0x80219258
+
+DolphinSDK/CARDBlock.c:
+	.text       start:0x80219258 end:0x8021965C
+
+DolphinSDK/CARDDir.c:
+	.text       start:0x8021965C end:0x802198C0
+
+DolphinSDK/CARDCheck.c:
+	.text       start:0x802198C0 end:0x8021A7FC
+
+DolphinSDK/CARDMount.c:
+	.text       start:0x8021A7FC end:0x8021B2B8
+	.data       start:0x8029DB60 end:0x8029DBA0
+
+DolphinSDK/CARDFormat.c:
+	.text       start:0x8021B2B8 end:0x8021BA9C
+
+DolphinSDK/CARDOpen.c:
+	.text       start:0x8021BA9C end:0x8021C088
+
+DolphinSDK/CARDCreate.c:
+	.text       start:0x8021C088 end:0x8021C420
+
+DolphinSDK/CARDRead.c:
+	.text       start:0x8021C420 end:0x8021C894
+
+DolphinSDK/CARDWrite.c:
+	.text       start:0x8021C894 end:0x8021CC10
+
+DolphinSDK/CARDDelete.c:
+	.text       start:0x8021CC10 end:0x8021CE0C
+
+DolphinSDK/CARDStat.c:
+	.text       start:0x8021CE0C end:0x8021D2D4
+
+DolphinSDK/CARDStatEx.c:
+	.text       start:0x8021D2D4 end:0x8021D614
+
+DolphinSDK/CARDNet.c:
+	.text       start:0x8021D614 end:0x8021D7FC
+	.sdata      start:0x80366FF0 end:0x80366FF4
 
 DolphinSDK/GX.c:
-	.text       start:0x8021D91C end:0x80225E30
+	.text       start:0x8021D7FC end:0x80225E30
 
 MetroTRK/metrotrk.s:
 	.text       start:0x80225E30 end:0x8022C038
