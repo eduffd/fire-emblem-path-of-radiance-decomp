@@ -13,6 +13,10 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
+game/fn_80055C70.c:
+	.text       start:0x80055C70 end:0x80055C74
+	.ctors      start:0x80267AA0 end:0x80267AA4
+
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
 

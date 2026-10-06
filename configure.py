@@ -405,9 +405,25 @@ def build_config(args=None) -> ProjectConfig:
         return config.version in versions
 
 
+    # Game code flags. FE9's game objects carry .comment version 11 (0x0b) with
+    # version 2.4.7, which only the installed GC/2.7 compiler emits (all other
+    # GC versions emit 0x0a); byte-verified on a probe of the 0x800056A0 band.
+    cflags_game = [
+        *cflags_base,
+    ]
+
     config.warn_missing_config = True
     config.warn_missing_source = False
     config.libs = [
+        {
+            "lib": "game",
+            "mw_version": "GC/2.7",
+            "cflags": cflags_game,
+            "progress_category": "game",
+            "objects": [
+                Object(Matching, "game/fn_80055C70.c"),
+            ],
+        },
         {
             "lib": "Runtime.PPCEABI.H",
             "mw_version": "GC/2.0",
