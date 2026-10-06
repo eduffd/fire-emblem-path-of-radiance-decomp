@@ -72,7 +72,9 @@ def derive(root: Path) -> dict:
     stale = None
     dol_path = root / "build/GFEE01/main.dol"
     if dol_path.exists():
-        if rep_path.stat().st_mtime < dol_path.stat().st_mtime:
+        # Second granularity: the report is written from the DOL, so its
+        # sub-second mtime always trails; only a whole-second gap is stale.
+        if int(rep_path.stat().st_mtime) < int(dol_path.stat().st_mtime):
             stale = {
                 "report_mtime": datetime.fromtimestamp(
                     rep_path.stat().st_mtime).isoformat(timespec="minutes"),
