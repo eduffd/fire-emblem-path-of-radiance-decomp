@@ -67,8 +67,10 @@ and is current; `build/GFEE01/report.json` parses; toolchain present under
 Build-state rules:
 
 - **Never delete `build/GFEE01/obj`** (holds dtk-extracted reference objects,
-  regenerated only by `dtk dol split`) **or `build/GFEE01/src`**. For a
-  clean-relink probe remove only `build/GFEE01/config.json`:
+  regenerated only by `dtk dol split`). `build/GFEE01/src` is a build
+  artifact: only the gate's clean-rebuild lane deletes it, programmatically
+  (docs/gate.md lane 5). For a clean-relink probe remove only
+  `build/GFEE01/config.json`:
 
   ```sh
   rm -f build/GFEE01/config.json && ninja build/GFEE01/config.json && ninja build/GFEE01/main.dol

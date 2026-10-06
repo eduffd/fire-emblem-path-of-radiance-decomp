@@ -23,17 +23,17 @@ it with inline scripts. Import `tools.fe9.report` for custom reads.
 
 Observable end state: no claimed unit below 100% (units with no measure at
 all are unmeasured, not failing; regenerate report with `ninja`). The single
-historical exception is the documented THPAudio partial (8 parked bytes,
-`config/GFEE01/units.toml`).
+historical exception is the documented THPAudio partial (8 bytes, listed in
+`documented_diffs` in `config/GFEE01/units.toml`).
 
 ## Gotchas
 
-- objdiff compares **objects only** — it misses link packing. A TU at 100%
+- objdiff compares **objects only** and misses link packing. A TU at 100%
   does not prove the DOL is unchanged; follow with
   [dol-relink-identity.md](dol-relink-identity.md) whenever claims or data
   regions moved. The relink probe is the only accept verdict.
 - report.json is a link output: it regenerates after any relink, and a bare
   `ninja build/GFEE01/main.dol` relink refreshes it. Status reports staleness
   when report.json is older than main.dol.
-- A claimed unit below 100 means the source no longer matches — fix the C,
+- A claimed unit below 100 means the source no longer matches. Fix the C,
   do not adjust the split to hide it.

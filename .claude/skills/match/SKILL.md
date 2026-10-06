@@ -45,9 +45,10 @@ immediately (overlap, straddle, dangling refs) and fails with a named fix.
 ## 5. Iterate, then accept
 
 - Iterate per-function with objdiff (`objdiff.json` in the desktop app) and
-  `tools/o2dol.py` until report.json shows the unit at 100%. Common levers:
-  exact cast/pointer arithmetic, `register` placement, inline vs noinline,
-  per-lib flags in `configure.py`.
+  `tools/o2dol.py` until the unit reads 100% via `python3 -m tools.fe9.status`
+  (per-unit state; the report.json schema is owned by `tools/fe9/report.py`).
+  Common levers: exact cast/pointer arithmetic, `register` placement, inline
+  vs noinline, per-lib flags in `configure.py`.
 - Accept only with `.claude/skills/verify/scripts/dol_check.py --relink`; a
   PASS is the only verdict. See the `/verify` skill.
 
@@ -55,5 +56,6 @@ immediately (overlap, straddle, dangling refs) and fails with a named fix.
 
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
 - Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together.
-- After a batch: `python3 -m tools.fe9.gate --base <landed-base>` then
-  `python3 -m tools.fe9.seal`. See `docs/gate.md`.
+- After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`
+  green, then gate (`python3 -m tools.fe9.gate --base <landed-base>`).
+  See `docs/gate.md`.

@@ -20,6 +20,9 @@ See [Dependencies](dependencies.md) first.
     dtk shasum orig/[GAMEID]/sys/main.dol orig/[GAMEID]/files/*.rel -o config/[GAMEID]/build.sha1
     ```
 
+    In this repo the file is sealed, not hand-generated: after a relink PASS,
+    `python3 -m tools.fe9.seal` writes it (see `docs/gate.md`).
+
 6. Modify the paths in `config/[GAMEID]/build.sha1` to point to the `build` directory instead of `orig`. The DOL will be built at `build/[GAMEID]/main.dol`, and modules will be built at `build/[GAMEID]/[module_name]/[module_name].rel`.
 
 7. Update `VERSIONS` in [`configure.py`](/configure.py) with the game ID.

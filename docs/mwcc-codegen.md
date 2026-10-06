@@ -90,4 +90,7 @@ table (row 42).
 
 Per-lib cflags live in `configure.py` and fully replace the lib list. A flag
 change is a codegen change; it needs a `DECISIONS.tsv` row (rows 48, 76, 78,
-80 each record one).
+80 each record one). The established profile is MWCC GC/1.2.5n: banner-second
+checks against the upstream source decide the vintage per module (rows 21,
+45, 58, 65), and flag sets diverge per lib (`cflags_sdk`, `cflags_dvd`,
+`cflags_card`, `cflags_gba`, `cflags_msl`).

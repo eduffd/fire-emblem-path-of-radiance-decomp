@@ -39,8 +39,9 @@ Requirements: python3, ninja (`brew install ninja`).
    ninja
    ```
 
-   The `build.sha1` check fails until the DOL matches; that is expected
-   while the project is incomplete.
+   `config/GFEE01/build.sha1` is sealed: bare `ninja` is green on an
+   unchanged tree. After a batch changes the DOL, the CHECK step fails with
+   a message naming the fix (verify, then re-seal). See `docs/gate.md`.
 
 3. Diff objects with the objdiff desktop app (opens `objdiff.json`), or
    print progress:
