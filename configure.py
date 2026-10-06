@@ -399,6 +399,7 @@ config.libs = [
             Object(Matching, "DolphinSDK/OSCache.c"),
             Object(Matching, "DolphinSDK/OSContext.c"),
             Object(Matching, "DolphinSDK/OSError.c"),
+            Object(Matching, "DolphinSDK/OSExec.c"),
         ],
     },
     {
