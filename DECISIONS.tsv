@@ -89,3 +89,7 @@ Matched MSL_C mem.c + mem_funcs.c (8 functions 1088B, 80231944-80231D84) at 100 
 Game band probe: GC/2.7 is the game compiler (.comment 0x0b ver 2.4.7, only 2.7 emits 0x0b); cflags_game = cflags_base byte-exact on probe of 0x800056A0 band; .ctors entries reproducible via __declspec(section ".ctors") static fn-pointer initializer
 o2dol EXACT; dol_check --relink PASS sha1 858aff88532e56d7ac8be18c2ff01ed313f42812
 VERIFIED 100
+2026-10-06	Landed 4 game TUs at 100: fn_80006258, fn_8005A29C, fn_80028864, fn_8005ADE4 (112B .text + 16B .ctors)
+Masked-reloc compare against dtk-extracted reference objects (build/GFEE01/obj/auto_*.o .rela.text) is the fast per-TU check; register-numbering follows VR creation order so source statement grouping per target matters (fn_8005ADE4 grouped per-base matched, interleaved did not)
+report.json 100 all 4; dol_check --relink PASS sha1 858aff88532e56d7ac8be18c2ff01ed313f42812
+VERIFIED 100
