@@ -47,8 +47,11 @@ DolphinSDK/OSError.c:
 DolphinSDK/OSExec.c:
 	.text       start:0x80206658 end:0x80206FB8
 
+DolphinSDK/OSFont.c:
+	.text       start:0x80206FB8 end:0x80207B44
+
 DolphinSDK/OSRest.c:
-	.text       start:0x80206FB8 end:0x8020B498
+	.text       start:0x80207B44 end:0x8020B498
 
 Runtime.PPCEABI.H/__init_user.s:
 	.text       start:0x8020B498 end:0x8020B52C
