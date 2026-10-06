@@ -155,8 +155,71 @@ DolphinSDK/CARDNet.c:
 	.text       start:0x8021D614 end:0x8021D7FC
 	.sdata      start:0x80366FF0 end:0x80366FF4
 
-DolphinSDK/GX.c:
-	.text       start:0x8021D7FC end:0x80225E30
+DolphinSDK/GXInit.c:
+	.text       start:0x8021D7FC end:0x8021EB88
+	.data       start:0x8029DBA0 end:0x8029DDDC
+	.bss        start:0x8033A440 end:0x8033AA70
+	.sdata      start:0x80366FF8 end:0x80366FFC
+	.sbss       start:0x80368748 end:0x80368770
+	.sdata2     start:0x8036BCA8 end:0x8036BCD0
+
+DolphinSDK/GXFifo.c:
+	.text       start:0x8021EB88 end:0x8021F4E4
+	.sbss       start:0x80368770 end:0x80368790
+
+DolphinSDK/GXAttr.c:
+	.text       start:0x8021F4E4 end:0x80220464
+	.data       start:0x8029DDE0 end:0x8029DFA8
+	.sdata      start:0x80367000 end:0x8036700C
+
+DolphinSDK/GXMisc.c:
+	.text       start:0x80220464 end:0x80220D6C
+	.sbss       start:0x80368790 end:0x803687A4
+
+DolphinSDK/GXGeometry.c:
+	.text       start:0x80220D6C end:0x8022108C
+
+DolphinSDK/GXFrameBuf.c:
+	.text       start:0x8022108C end:0x80221D6C
+	.data       start:0x8029DFA8 end:0x8029E098
+	.sdata2     start:0x8036BCD0 end:0x8036BCE0
+
+DolphinSDK/GXLight.c:
+	.text       start:0x80221D6C end:0x80222420
+	.data       start:0x8029E098 end:0x8029E0B4
+	.sdata2     start:0x8036BCE0 end:0x8036BD24
+
+DolphinSDK/GXTexture.c:
+	.text       start:0x80222420 end:0x80223494
+	.data       start:0x8029E0B8 end:0x8029E2DC
+	.sdata      start:0x80367010 end:0x80367058
+	.sdata2     start:0x8036BD28 end:0x8036BD50
+
+DolphinSDK/GXBump.c:
+	.text       start:0x80223494 end:0x802239D0
+	.sdata2     start:0x8036BD50 end:0x8036BD5C
+
+DolphinSDK/GXTev.c:
+	.text       start:0x802239D0 end:0x802240F0
+	.data       start:0x8029E2E0 end:0x8029E354
+
+DolphinSDK/GXPixel.c:
+	.text       start:0x802240F0 end:0x802248D8
+	.data       start:0x8029E358 end:0x8029E378
+	.sdata2     start:0x8036BD5C end:0x8036BDB8
+
+DolphinSDK/GXDisplayList.c:
+	.text       start:0x802248D8 end:0x80224AD8
+	.bss        start:0x8033AA70 end:0x8033B044
+	.sbss       start:0x803687A8 end:0x803687AC
+
+DolphinSDK/GXTransform.c:
+	.text       start:0x80224AD8 end:0x80225204
+	.sdata2     start:0x8036BDB8 end:0x8036BDC8
+
+DolphinSDK/GXPerf.c:
+	.text       start:0x80225204 end:0x80225E30
+	.data       start:0x8029E378 end:0x8029E4C0
 
 MetroTRK/metrotrk.s:
 	.text       start:0x80225E30 end:0x8022C038

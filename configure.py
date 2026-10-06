@@ -423,6 +423,28 @@ config.libs = [
             Object(Matching, "DolphinSDK/CARDNet.c"),
         ],
     },
+    {
+        "lib": "DolphinSDK-GX",
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_card,
+        "progress_category": "sdk",
+        "objects": [
+            Object(Matching, "DolphinSDK/GXInit.c"),
+            Object(Matching, "DolphinSDK/GXFifo.c"),
+            Object(Matching, "DolphinSDK/GXAttr.c"),
+            Object(Matching, "DolphinSDK/GXMisc.c"),
+            Object(Matching, "DolphinSDK/GXGeometry.c"),
+            Object(Matching, "DolphinSDK/GXFrameBuf.c"),
+            Object(Matching, "DolphinSDK/GXLight.c"),
+            Object(Matching, "DolphinSDK/GXTexture.c"),
+            Object(Matching, "DolphinSDK/GXBump.c"),
+            Object(Matching, "DolphinSDK/GXTev.c"),
+            Object(Matching, "DolphinSDK/GXPixel.c"),
+            Object(Matching, "DolphinSDK/GXDisplayList.c"),
+            Object(Matching, "DolphinSDK/GXTransform.c"),
+            Object(Matching, "DolphinSDK/GXPerf.c"),
+        ],
+    },
 ]
 
 
