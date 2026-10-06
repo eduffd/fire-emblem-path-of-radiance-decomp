@@ -14,42 +14,28 @@ Evidence: .verify/dol-check-<timestamp>.txt and .verify/latest.txt (survive clea
 """
 import argparse
 import hashlib
-import json
-import struct
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+from tools.fe9 import dol, report  # noqa: E402 — repo root, not a default sys.path entry
+
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
 BUILD = ROOT / "build/GFEE01/main.dol"
 ORIG_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
 # Documented THP delta: li r?, 0 (build) vs li r?, -1 (orig), 2 bytes per
 # instruction, inside the parked THP text region. See DECISIONS.tsv.
-DOC_DIFFS = {0x240B62, 0x240B63, 0x240B86, 0x240B87,
-             0x240C76, 0x240C77, 0x240D7E, 0x240D7F}
+DOC_DIFFS = frozenset({0x240B62, 0x240B63, 0x240B86, 0x240B87,
+                       0x240C76, 0x240C77, 0x240D7E, 0x240D7F})
 REPORT = ROOT / "build/GFEE01/report.json"
 EVIDENCE = ROOT / ".verify"
 
 
 def sha1(path):
     return hashlib.sha1(path.read_bytes()).hexdigest()
-
-
-def sections(data):
-    """(offset, addr, size) for all 18 DOL sections."""
-    off = struct.unpack(">18I", data[0x00:0x48])
-    addr = struct.unpack(">18I", data[0x48:0x90])
-    size = struct.unpack(">18I", data[0x90:0xD8])
-    return list(zip(off, addr, size))
-
-
-def file_off_to_vma(offs, offset):
-    for o, a, s in offs:
-        if o <= offset < o + s:
-            return a + (offset - o)
-    return None
 
 
 def doctor(out):
@@ -72,8 +58,7 @@ def doctor(out):
         out.append(f"{'ok' if good else 'FAIL'} {name}: {p.relative_to(ROOT)}")
     if REPORT.exists():
         try:
-            r = json.loads(REPORT.read_text())
-            m = r["measures"]
+            m = report.Report.load(REPORT).measures
             out.append(f"ok report.json: {m['matched_functions']}/{m['total_functions']} "
                        f"functions ({m['matched_functions_percent']:.2f}%), "
                        f"{m['complete_units']}/{m['total_units']} units complete")
@@ -86,7 +71,9 @@ def doctor(out):
 def compare(out):
     b = BUILD.read_bytes()
     o = ORIG.read_bytes()
-    bo, oo = sections(b), sections(o)
+    db, do = dol.Dol.parse(b), dol.Dol.parse(o)
+    bo = [(s.offset, s.addr, s.size) for s in db.sections]
+    oo = [(s.offset, s.addr, s.size) for s in do.sections]
     hdr_same = bo == oo
     out.append(f"{'ok' if hdr_same else 'FAIL'} DOL headers identical"
                + ("" if hdr_same else " (sections/bss/entry differ)"))
@@ -94,15 +81,14 @@ def compare(out):
         for i, (x, y) in enumerate(zip(bo, oo)):
             if x != y:
                 out.append(f"  sec{i}: build {x} vs orig {y}")
-    bss_b = struct.unpack(">2I", b[0xD8:0xE0])
-    bss_o = struct.unpack(">2I", o[0xD8:0xE0])
+    bss_b = (db.bss_addr, db.bss_size)
+    bss_o = (do.bss_addr, do.bss_size)
     if bss_b == bss_o:
         out.append(f"ok bss 0x{bss_b[0]:X}+0x{bss_b[1]:X} matches orig")
     else:
         out.append(f"FAIL bss build 0x{bss_b[0]:X}+0x{bss_b[1]:X} vs orig 0x{bss_o[0]:X}+0x{bss_o[1]:X}")
 
-    end_b = max((o_ + s_ for o_, a, s_ in bo if s_), default=0)
-    end_o = max((o_ + s_ for o_, a, s_ in oo if s_), default=0)
+    end_b, end_o = db.loaded_end, do.loaded_end
     if end_o > len(o) or end_b > len(b):
         out.append("FAIL section table extends past file end")
     tail = len(o) - end_o
@@ -112,8 +98,8 @@ def compare(out):
     if len(b) != end_b:
         out.append(f"FAIL build DOL size 0x{len(b):X} != last-section end 0x{end_b:X}")
 
-    diffs = [i for i in range(min(len(b), len(o))) if b[i] != o[i]]
-    extra = [d for d in diffs if d not in DOC_DIFFS]
+    diffs = dol.overlap_diff(b, o)
+    extra = dol.overlap_diff(b, o, DOC_DIFFS) if diffs else []
     if not diffs:
         out.append("PASS: relinked DOL is byte-identical to the original (0 differing bytes)")
         return 0
@@ -121,13 +107,13 @@ def compare(out):
         out.append(f"PASS: only the {len(diffs)} documented THP bytes differ "
                    f"(li r?, 0 vs li r?, -1):")
         for d in diffs:
-            out.append(f"  file 0x{d:X} -> vma 0x{file_off_to_vma(bo, d) or 0:X}: "
+            out.append(f"  file 0x{d:X} -> vma 0x{db.vma(d) or 0:X}: "
                        f"build 0x{b[d]:02X} orig 0x{o[d]:02X}")
         out.append("  (expected until the THP text region is claimed)")
         return 0
     out.append(f"FAIL: {len(diffs)} differing bytes, {len(extra)} outside the documented THP set")
     for d in (extra or diffs)[:20]:
-        out.append(f"  file 0x{d:X} -> vma 0x{file_off_to_vma(bo, d) or 0:X}: "
+        out.append(f"  file 0x{d:X} -> vma 0x{db.vma(d) or 0:X}: "
                    f"build 0x{b[d]:02X} orig 0x{o[d]:02X}")
     if len(extra) > 20:
         out.append(f"  ... and {len(extra) - 20} more")
@@ -139,29 +125,24 @@ def report_summary(out):
         out.append("(report.json missing — run `ninja` to generate)")
         return
     try:
-        r = json.loads(REPORT.read_text())
+        r = report.Report.load(REPORT)
     except Exception as e:
         out.append(f"(report.json unreadable: {e})")
         return
-    def pct(u):
-        return u.get("measures", {}).get("fuzzy_match_percent")
-
-    bad = [u for u in r["units"]
-           if not u.get("metadata", {}).get("auto_generated")
-           and pct(u) is not None and pct(u) < 100]
-    unmeasured = [u for u in r["units"]
-                  if not u.get("metadata", {}).get("auto_generated")
-                  and pct(u) is None]
+    claimed = r.claimed
+    bad = [u for u in claimed
+           if u.fuzzy_match_percent is not None and u.fuzzy_match_percent < 100]
+    unmeasured = [u for u in claimed if u.fuzzy_match_percent is None]
     if bad:
         out.append(f"claimed units below 100%: {len(bad)}")
         for u in bad:
-            out.append(f"  {u['name']}: {pct(u):.2f}%"
-                       f" ({u.get('metadata', {}).get('source_path', '?')})")
+            out.append(f"  {u.name}: {u.fuzzy_match_percent:.2f}%"
+                       f" ({u.source_path if u.source_path is not None else '?'})")
     if unmeasured:
         out.append(f"claimed units with no match measure (report may be stale; "
                    f"run `ninja`): {len(unmeasured)}")
         for u in unmeasured:
-            out.append(f"  {u['name']}")
+            out.append(f"  {u.name}")
     if not bad and not unmeasured:
         out.append("all claimed (non-autogenerated) units at 100%")
 

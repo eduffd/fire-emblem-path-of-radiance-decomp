@@ -11,6 +11,9 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from tools.fe9 import dol  # noqa: E402 — repo root, not a default sys.path entry
+
 DOL = REPO / "orig/GFEE01/sys/main.dol"
 
 
@@ -54,9 +57,8 @@ def main():
     hi = int(sys.argv[3], 16) if len(sys.argv) > 3 else 0x81000000
     tblob, funcs = load_object(obj)
     d = DOL.read_bytes()
-    off1 = struct.unpack_from(">I", d, 0x04)[0]
-    addr1 = struct.unpack_from(">I", d, 0x4C)[0]
-    window = d[off1 + (lo - addr1): off1 + (hi - addr1)]
+    text1 = dol.Dol.parse(d).sections[1]  # header text row 1 is .text
+    window = d[text1.offset + (lo - text1.addr): text1.offset + (hi - text1.addr)]
     hit = 0
     for val, nm, sz in funcs:
         idx = window.find(tblob[val: val + sz])

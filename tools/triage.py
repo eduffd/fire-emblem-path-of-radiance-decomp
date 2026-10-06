@@ -7,11 +7,13 @@ name is a placeholder. The summary counts functions and bytes per section so
 docs/triage.md can attribute regions to libraries.
 """
 import csv
-import struct
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from tools.fe9 import dol  # noqa: E402 — repo root, not a default sys.path entry
+
 SYMBOLS = REPO / "config/GFEE01/symbols.txt"
 DOL = REPO / "orig/GFEE01/sys/main.dol"
 OUT = REPO / "build/GFEE01/triage_symbols.csv"
@@ -20,24 +22,15 @@ PLACEHOLDER = "fn_XXXXXXXX"
 
 
 def dol_sections(path):
-    """Return [(name, vaddr, size)] for the loaded sections of a DOL.
+    """Return [(name, vaddr, size)] for the loaded sections of a DOL, bss last.
 
-    Header layout: textOff[7] at 0x00, dataOff[11] at 0x1C, textAddr[7] at
-    0x48, dataAddr[11] at 0x64, textSize[7] at 0x90, dataSize[11] at 0xAC.
-    Text index 0 is .init, text index 1 is .text on this DOL.
+    Names and layout come from the one DOL parser (tools/fe9/dol.py); text
+    index 0 is .init, text index 1 is .text on this DOL.
     """
-    data = path.read_bytes()
-    u32 = lambda a: struct.unpack_from(">I", data, a)[0]
-    secs = []
-    for i in range(7):
-        if u32(0x90 + i * 4):
-            secs.append((".init" if i == 0 else ".text", u32(0x48 + i * 4), u32(0x90 + i * 4)))
-    for i in range(11):
-        if u32(0xAC + i * 4):
-            secs.append((f".data{i}", u32(0x64 + i * 4), u32(0xAC + i * 4)))
-    bss_addr, bss_size = u32(0xD8), u32(0xDC)
-    if bss_size:
-        secs.append((".bss", bss_addr, bss_size))
+    d = dol.load(path)
+    secs = [(s.name, s.addr, s.size) for s in d.sections if s.size]
+    if d.bss_size:
+        secs.append((".bss", d.bss_addr, d.bss_size))
     return secs
 
 
