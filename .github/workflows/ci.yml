@@ -99,7 +99,12 @@ jobs:
             mkdir -p orig
             cp -r /orig/GFEE01 orig/
             python3 configure.py --binutils /binutils --compilers /compilers
-            ninja build/GFEE01/main.dol build/GFEE01/report.json
+            # dol_check expects the compiler tree at the same path a
+            # local install uses (build/tools/GC); ninja stages
+            # dtk/objdiff-cli/wibo itself but not the compilers.
+            mkdir -p build/tools
+            cp -r /compilers/GC build/tools/GC
+            ninja
             python3 .claude/skills/verify/scripts/dol_check.py --relink
           '
 
