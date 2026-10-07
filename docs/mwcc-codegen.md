@@ -94,3 +94,10 @@ change is a codegen change; it needs a `DECISIONS.tsv` row (rows 48, 76, 78,
 checks against the upstream source decide the vintage per module (rows 21,
 45, 58, 65), and flag sets diverge per lib (`cflags_sdk`, `cflags_dvd`,
 `cflags_card`, `cflags_gba`, `cflags_msl`).
+
+The mechanical form of the banner-second check is
+`python3 -m tools.fe9.vintage <MODULE>` (banner at second resolution,
+units.toml data; `--canary` probes the sealed toolchain against a pinned
+object). After a trial compile, `python3 -m tools.fe9.shape_check
+<object.o> <unit-name>` catches the same wrong-vintage/wrong-flags class
+by function sizes. Rows 113-115 are what a missed vintage costs.

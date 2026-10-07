@@ -13,9 +13,10 @@ iteration and debugging tools; they never prove a unit landed. References:
 
 ## 1. Pick the target
 
-- Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions.
+- Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions; read its HEAD verdict and HANDOFF block before building on a picked-up branch.
 - Find the function in `config/GFEE01/symbols.txt`; note its section, address, size, and scope.
 - Check `DECISIONS.tsv` and `config/GFEE01/units.toml` for prior research and parked reasons.
+- If the unit belongs to an SDK/MSL module with a banner, pre-flight `python3 -m tools.fe9.vintage <MODULE>` (seconds): a MISMATCH means investigate the vintage first, never sweep. `python3 -m tools.fe9.vintage --canary` verifies the toolchain itself.
 
 ## 2. Split
 
@@ -41,6 +42,10 @@ immediately (overlap, straddle, dangling refs) and fails with a named fix.
   changes need a `DECISIONS.tsv` row.
 - Run `python3 configure.py && ninja`. Green is the normal state; a CHECK
   failure names its fix (verify, then re-seal with `python3 -m tools.fe9.seal`).
+- After the first trial object compiles, probe its shape:
+  `python3 -m tools.fe9.shape_check build/GFEE01/src/<path>.o <unit-name>`.
+  `off` names the first unmatched DOL function — wrong vintage or flags
+  (docs/mwcc-codegen.md); stop and fix before burning variants.
 
 ## 5. Iterate, then accept
 
@@ -55,7 +60,7 @@ immediately (overlap, straddle, dangling refs) and fails with a named fix.
 ## 6. Record
 
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
-- Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together.
+- Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
 - After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`
   green, then gate (`python3 -m tools.fe9.gate --base <landed-base>`).
   See `docs/gate.md`.

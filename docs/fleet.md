@@ -1,0 +1,56 @@
+# The fleet: PR flow, worktrees, remote agents
+
+Short recipes for parallel and remote work on the decomp. The tools own
+their rules; this page is the map, not the law.
+
+## PR flow
+
+1. Branch, match per the `/match` loop, commit with a verdict trailer:
+   `Verdict: pass (<evidence>)` (the commit-msg hook re-runs ninja,
+   seconds) or `Verdict: wip <reason>` (honest WIP, instant). Hooks:
+   `python3 -m tools.fe9.commits install`, once per clone.
+2. Push. CI (`.github/workflows/ci.yml`) runs the verify job in the
+   `fe9-build` container — configure, ninja, `dol_check.py --relink` — on
+   the PR, and uploads `.verify/` as an artifact. That check is the
+   independent verdict; merge on green.
+3. The ten-lane gate (`docs/gate.md`) stays a local batch ritual, not a
+   merge check.
+
+## Worktrees
+
+```sh
+python3 -m tools.fe9.worktree new <name>     # + list / remove <name>
+```
+
+Sha-validates the dump before linking `orig`, symlinks `build/tools` +
+`build/compilers`, keeps `build/GFEE01` private (never share a build
+dir), and records one gitignored `.fe9-worktree.json`. `worktree list`
+derives the inventory from those records. Never hand-create the `orig`
+symlink: a committed one self-looped the dump once (DECISIONS row 129).
+
+## Remote / dumpless agents
+
+A machine with no dump cannot build: dtk split derives the reference
+objects from the dump (CI-measured 2026-10-07). If you have the one file
+the toolchain reads, stage it and build:
+
+```sh
+python3 -m tools.fe9.worktree provision --dol <path/to/main.dol>
+```
+
+Without it, only `python3 configure.py` validation runs; match work is
+still possible, but commits carry `Verdict: wip (dumpless)` and CI
+produces the verdict at push.
+
+## Fresh-agent handoff
+
+`python3 -m tools.fe9.status` prints the HEAD commit's verdict and a
+HANDOFF block listing unverified commits beneath main (wip or missing
+verdicts on build inputs). Read it before building on a picked-up
+branch; do not inherit silence.
+
+## Container setup
+
+The private `fe9-build` package (holds exactly one file,
+`orig/GFEE01/sys/main.dol`) and the workflow that consumes it:
+`docs/github_actions.md`.
