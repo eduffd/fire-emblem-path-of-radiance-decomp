@@ -20,13 +20,18 @@ This is the daily loop from CLAUDE.md: edit `src/`, run
 python3 configure.py && ninja
 ```
 
-Ready: ninja completes. `config/GFEE01/build.sha1` is sealed to the relinked
-DOL's SHA-1, so ninja is green on an unchanged tree. After a batch changes
+`python3 configure.py` also validates the registry edit-time and hard-fails
+with a named fix (overlapping claims, a claim straddling a dtk auto region,
+`documented_diffs` outside the claimed region) instead of letting it surface
+as relink drift. Ready: ninja completes. `config/GFEE01/build.sha1` is
+sealed to the relinked DOL's SHA-1, so ninja is green on an unchanged tree.
+After a batch changes
 the DOL, the CHECK step fails with a message naming the fix: run
 `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`
 (see `docs/gate.md`). Confirm the DOL itself relinked:
 `ninja build/GFEE01/main.dol` exits with "no work to do" when current.
-Category progress lives in `python3 -m tools.fe9.status`; per-TU detail in
+Category progress lives in `python3 -m tools.fe9.status` (alias:
+`python3 configure.py progress`); per-TU detail in
 `build/GFEE01/report.json`.
 
 ## Gotchas
