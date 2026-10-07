@@ -34,7 +34,7 @@ The core loop for matching new code (details in the `/match` skill):
 
 1. Pick a target with `python3 -m tools.fe9.status`. For an SDK/MSL unit, run `python3 -m tools.fe9.vintage <MODULE>` first: a MISMATCH means investigate, not sweep.
 2. Add a split in `config/GFEE01/splits.txt`; `python3 configure.py` validates the edit immediately.
-3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`. A data claim must absorb the owning object's whole auto fragment, including trailing padding — dtk rejects partial absorption, and under-covered footprints are the most common failure.
+3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`. A claim (code or data) must absorb the owning object's whole auto fragment, including trailing padding — dtk rejects partial absorption (`configure.py` names the fragment), and under-covered footprints are the most common failure. Status lists unclaimed ranges, not auto-object boundaries: a small-looking function inside a big unclaimed range may not be claimable on its own.
 4. Register it in `configure.py` as `Object(Matching, "<path>.c")` in `config.libs`; then `python3 configure.py && ninja`. After the first trial object, run `python3 -m tools.fe9.shape_check <object.o> <unit-name>`: `off` means wrong vintage or flags — stop before burning variants.
 5. Iterate with objdiff (`objdiff.json` desktop app, `build/GFEE01/report.json`, `tools/o2dol.py`); those are debugging tools. Accept only with `dol_check.py --relink` PASS.
 6. Record durable findings in `DECISIONS.tsv`; commit with a verdict trailer (above). After a batch, re-seal, confirm `ninja` green, then gate (`docs/gate.md`).
@@ -48,6 +48,7 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 - On Apple Silicon, mwcc runs under wibo via Rosetta. Do not use wine or Docker. wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh `eval` (it mangles quoted pragmas).
 - `config.shift_jis = False` is deliberate: sjiswrap crashes under wibo on macOS. Re-enabling it breaks the build.
 - Create worktrees only with `python3 -m tools.fe9.worktree new <name>` (sha-validates the dump link, refuses a tracked `orig`, keeps `build/GFEE01` private); on a dumpless machine, `python3 -m tools.fe9.worktree provision --dol <file>`. Never commit a symlink named `orig`: a committed one merged once replaced the real dump dir with a self-loop (DECISIONS row 129). `.gitignore` lists bare `orig` because `orig/` doesn't match symlinks.
+- `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected, not an error (exit 0 is the verdict).
 - The disc's FST/data files are scrambled; don't read game data files directly from the dump.
 - `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only `linker_version "GC/1.3.2"` (in `config/GFEE01/config.yml`) remains provisional.
 
