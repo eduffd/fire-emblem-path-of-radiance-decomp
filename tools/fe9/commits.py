@@ -21,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.fe9 import inputs
+from tools.fe9 import decisions, inputs
 
 TRAILER_KEY = "Verdict"
 _SEAL_FIX = "dol_check.py --relink; if PASS, re-seal (python3 -m tools.fe9.seal)"
@@ -113,31 +113,30 @@ def hook(root: Path, msg_file: str) -> int:
     if shutil.which("ninja") is None or not (root / "build").is_dir():
         return skip("ninja or build/ absent on this machine")
 
-    from tools.fe9 import decisions as dec
 
-    if dec.DECISIONS in staged:
-        text = staged_file(root, dec.DECISIONS)
+    if decisions.DECISIONS in staged:
+        text = staged_file(root, decisions.DECISIONS)
         if text is not None:
             lines = text.split("\n")
             if lines and lines[-1] == "":
                 lines.pop()
             added = _added_row_lines(root)
-            rows = tuple(dec.Row(i, tuple(l.split("\t")))
+            rows = tuple(decisions.Row(i, tuple(l.split("\t")))
                          for i, l in enumerate(lines[1:], start=2)
                          if i in added)
-            for err in dec.shape_errors(rows):
+            for err in decisions.shape_errors(rows):
                 print(f"commit-msg hook: {err}", file=sys.stderr)
                 return 1
 
     if "config/GFEE01/build.sha1" in staged:
         sha = (staged_file(root, "config/GFEE01/build.sha1") or "").strip()
-        text = staged_file(root, dec.DECISIONS) or head_file(root, dec.DECISIONS) or ""
+        text = staged_file(root, decisions.DECISIONS) or head_file(root, decisions.DECISIONS) or ""
         lines = text.split("\n")
         if lines and lines[-1] == "":
             lines.pop()
-        rows = tuple(dec.Row(i, tuple(l.split("\t")))
+        rows = tuple(decisions.Row(i, tuple(l.split("\t")))
                      for i, l in enumerate(lines[1:], start=2))
-        if not dec.rows_naming_sha(rows, sha):
+        if not decisions.rows_naming_sha(rows, sha):
             print("commit-msg hook: config/GFEE01/build.sha1 staged with no "
                   f"DECISIONS row naming the new seal ({sha})\n"
                   "    fix: add a DECISIONS row naming the new seal",
