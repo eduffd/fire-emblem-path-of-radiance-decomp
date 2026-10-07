@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  workflow_dispatch:
+
+# W2 stub: real verify job lands after the fe9-build container exists.
+# TODO(W2): verify job on the fe9-build container (configure && ninja &&
+# dol_check.py --relink), gate job calling repo tools, artifact upload.
+# See docs/github_actions.md and the wave-2 design.
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stub
+        run: echo "W2 CI keystone not yet wired; see PR description."
