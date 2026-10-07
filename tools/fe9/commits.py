@@ -1,6 +1,6 @@
 """The verdict carrier: one owner of the trailer grammar and its honesty
 rules. A build-input commit carries either a fresh verified verdict or an
-explicit label (the wave-2 synthesis: silence is the only forbidden state).
+explicit label; silence is the only forbidden state.
 
 Grammar, exactly two forms:
 
@@ -71,7 +71,7 @@ def verify_pass_claim(root: Path) -> str | None:
     """An honest-but-cheap check of a `pass` claim: the staged tree must
     build green via incremental ninja, including the sealed CHECK. Returns
     None on green, else the rejection message (naming the fix per
-    CLAUDE.md). The relink probe stays with dol_check/CI."""
+    CLAUDE.md)."""
     r = subprocess.run(["ninja"], capture_output=True, text=True, cwd=str(root))
     if r.returncode == 0:
         return None
