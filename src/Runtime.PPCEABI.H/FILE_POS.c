@@ -7,9 +7,11 @@
 #define SEEK_CUR (1)
 #define SEEK_END (2)
 
-int _ftell(FILE* file) {
+static inline int _ftell(FILE* file) {
 	int charsInUndoBuffer = 0;
 	int position;
+	int count;
+	unsigned char* p;
 
 	unsigned char tmp_kind = file->file_mode.file_kind;
 	if (!(tmp_kind == __disk_file || tmp_kind == __console_file) || file->file_state.error) {
@@ -27,20 +29,34 @@ int _ftell(FILE* file) {
 		position -= charsInUndoBuffer;
 	}
 
+	if (!file->file_mode.binary_io) {
+		count = (file->buffer_ptr - file->buffer) - charsInUndoBuffer;
+		p = file->buffer;
+		while (count-- != 0) {
+			if (*p++ == '\n')
+				position++;
+		}
+	}
+
 	return (position);
 }
 
 int ftell(FILE* stream) {
 	int retval;
 
-	retval = (int)_ftell(stream);
+	__begin_critical_region(stdin_access);
+	retval = _ftell(stream);
+	__end_critical_region(stdin_access);
+
 	return retval;
 }
 
 int _fseek(FILE* file, unsigned long offset, int whence) {
+    int pos;
     int adjust;
     unsigned int state;
     int buffLen;
+    unsigned char* ptr;
 
     if (file->file_mode.file_kind != 1 || file->file_state.error != 0) {
         errno = 0x28;
@@ -58,21 +74,37 @@ int _fseek(FILE* file, unsigned long offset, int whence) {
 
     if (whence == SEEK_CUR) {
         whence = SEEK_SET;
+        adjust = 0;
         if ((file->file_mode.file_kind != 1 && file->file_mode.file_kind != 2) || file->file_state.error != 0) {
             errno = 0x28;
-            adjust = -1;
+            pos = -1;
         } else {
             state = file->file_state.io_state;
             if (state == 0) {
-                adjust = file->position;
+                pos = file->position;
             } else {
-                adjust = file->buffer_position + (unsigned int)(file->buffer_ptr - file->buffer);
+                pos = file->buffer_position;
+                ptr = file->buffer;
+                buffLen = (file->buffer_ptr - ptr);
+                pos += buffLen;
                 if ((state >= 3)) {
-                    adjust -= (state - 2);
+                    adjust = (state - 2);
+                    pos -= adjust;
+                }
+
+                if (file->file_mode.binary_io == 0) {
+                    int i;
+                    for (i = (buffLen - adjust); i != 0; i--) {
+                        unsigned char c = *ptr;
+                        ptr++;
+                        if (c == 10) {
+                            pos++;
+                        }
+                    }
                 }
             }
         }
-        offset += adjust;
+        offset += pos;
     }
 
     if ((whence != SEEK_END) &&
@@ -109,7 +141,7 @@ int fseek(FILE* stream, unsigned long offset, int whence) {
 	int code;
 
 	__begin_critical_region(stdin_access);
-	code = _fseek(stream, offset, whence); // 0 if successful, -1 if error
+	code = _fseek(stream, offset, whence);
 	__end_critical_region(stdin_access);
 	return code;
 }

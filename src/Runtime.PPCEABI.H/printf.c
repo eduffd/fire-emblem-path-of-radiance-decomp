@@ -1220,14 +1220,31 @@ int vprintf(const char* format, va_list arg) {
     return ret;
 }
 
-static int vsnprintf(char* s, size_t n, const char* format, va_list arg) {
+int vsprintf(char* s, const char* format, va_list arg) {
     int end;
     __OutStrCtrl osc;
+    osc.CharStr = s;
+    osc.MaxCharCount = 0xFFFFFFFF;
+    osc.CharsWritten = 0;
+
+    end = __pformatter(&__StringWrite, &osc, format, arg);
+
+    if (s)
+        s[(end < 0xFFFFFFFF) ? end : 0xFFFFFFFF - 1] = '\0';
+
+    return end;
+}
+
+int snprintf(char* s, size_t n, const char* format, ...) {
+    int end;
+    va_list args;
+    __OutStrCtrl osc;
+    va_start(args, format);
     osc.CharStr = s;
     osc.MaxCharCount = n;
     osc.CharsWritten = 0;
 
-    end = __pformatter(&__StringWrite, &osc, format, arg);
+    end = __pformatter(&__StringWrite, &osc, format, args);
 
     if (s)
         s[(end < n) ? end : n - 1] = '\0';
@@ -1235,18 +1252,19 @@ static int vsnprintf(char* s, size_t n, const char* format, va_list arg) {
     return end;
 }
 
-int vsprintf(char* s, const char* format, va_list arg) {
-    return vsnprintf(s, 0xFFFFFFFF, format, arg);
-}
-
-int snprintf(char* s, size_t n, const char* format, ...) {
-    va_list args;
-    va_start(args, format);
-    return vsnprintf(s, n, format, args);
-}
-
 int sprintf(char* s, const char* format, ...) {
+    int end;
     va_list args;
+    __OutStrCtrl osc;
     va_start(args, format);
-    return vsnprintf(s, 0xFFFFFFFF, format, args);
+    osc.CharStr = s;
+    osc.MaxCharCount = 0xFFFFFFFF;
+    osc.CharsWritten = 0;
+
+    end = __pformatter(&__StringWrite, &osc, format, args);
+
+    if (s)
+        s[(end < 0xFFFFFFFF) ? end : 0xFFFFFFFF - 1] = '\0';
+
+    return end;
 }

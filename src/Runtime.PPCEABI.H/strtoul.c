@@ -154,44 +154,16 @@ unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void*, int, int
     return value;
 }
 
-unsigned long strtoul(const char* str, char** end, int base) {
-    unsigned long value;
-    int count, negative, overflow;
-
-    __InStrCtrl isc;
-    isc.NextChar = (char*)str;
-    isc.NullCharDetected = 0;
-
-    value = __strtoul(base, 0x7FFFFFFF, &__StringRead, (void*)&isc, &count, &negative, &overflow);
-
-    if (end) {
-        *end = (char*)str + count;
-    }
-
-    if (overflow) {
-        value = ULONG_MAX;
-        errno = 0x22;
-    } else if (negative) {
-        value = -value;
-    }
-
-    return value;
-}
-
-long strtol(const char* str, char** end, int base) {
+int atoi(const char* str) {
     unsigned long uvalue;
     long svalue;
-    int count, negative, overflow;
+    int overflow, negative, count;
 
     __InStrCtrl isc;
     isc.NextChar = (char*)str;
     isc.NullCharDetected = 0;
 
-    uvalue = __strtoul(base, 0x7FFFFFFF, &__StringRead, (void*)&isc, &count, &negative, &overflow);
-
-    if (end) {
-        *end = (char*)str + count;
-    }
+    uvalue = __strtoul(10, 0x7FFFFFFF, &__StringRead, (void*)&isc, &count, &negative, &overflow);
 
     if (overflow || (!negative && uvalue > LONG_MAX) || (negative && uvalue > -LONG_MIN)) {
         svalue = (negative ? -LONG_MIN : LONG_MAX);
@@ -201,8 +173,4 @@ long strtol(const char* str, char** end, int base) {
     }
 
     return svalue;
-}
-
-int atoi(const char* str) {
-    return strtol(str, NULL, 10);
 }
