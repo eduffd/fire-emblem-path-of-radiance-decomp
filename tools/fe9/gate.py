@@ -33,17 +33,15 @@ The gate never writes DECISIONS.tsv: it prints a ready-to-paste row.
 Usage: python3 -m tools.fe9.gate --base <ref> [--name label]
 """
 import argparse
-import os
 import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import dol, inputs, registry, report
+from tools.fe9 import dol, inputs, registry, report, worktree
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
@@ -86,76 +84,6 @@ def first_mwcc_target(build_ninja: Path) -> str | None:
         if m:
             return m.group(1)
     return None
-
-
-def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
-    """Worktree of <ref> with orig/ and the tool dirs linked in.
-
-    The spec's unknown was whether wibo accepts compiling through symlinked
-    paths, so the gate TRIES a trial compile first and falls back to copying
-    build/tools + build/compilers (~400MB) only if it rejects them. The mode
-    and trial log land in the evidence dir either way.
-    """
-    parent = Path(tempfile.mkdtemp(prefix="fe9-gate-"))
-    wt = parent / "wt"
-    rc, out = sh(["git", "-C", root, "worktree", "add", "--detach", wt, ref])
-    if rc != 0:
-        shutil.rmtree(parent, ignore_errors=True)
-        sys.exit(f"gate: git worktree add {ref} failed:\n{out}")
-    (wt / "build").mkdir()
-    for link, target in (("orig", root / "orig"),
-                         ("build/tools", root / "build/tools"),
-                         ("build/compilers", root / "build/compilers")):
-        os.symlink(target, wt / link)
-
-    def trial() -> tuple[int, str]:
-        # First-pass build.ninja has no compile edges until dtk dol split
-        # emits build/GFEE01/config.json: configure -> split -> configure.
-        logs = []
-        rc, out = sh([sys.executable, "configure.py"], cwd=wt)
-        logs.append(f"$ configure.py\n{out}")
-        if rc != 0:
-            return rc, "\n\n".join(logs)
-        rc, out = sh(["ninja", "build/GFEE01/config.json"], cwd=wt)
-        logs.append(f"$ ninja build/GFEE01/config.json\n{out}")
-        if rc != 0:
-            return rc, "\n\n".join(logs)
-        rc, out = sh([sys.executable, "configure.py"], cwd=wt)
-        logs.append(f"$ configure.py (post-split)\n{out}")
-        if rc != 0:
-            return rc, "\n\n".join(logs)
-        target = first_mwcc_target(wt / "build.ninja")
-        if target is None:
-            return 1, "\n\n".join(logs) + "\nno mwcc object edge in build.ninja"
-        rc, out = sh(["ninja", target], cwd=wt)
-        logs.append(f"$ ninja {target}\n{out}")
-        return rc, "\n\n".join(logs)
-
-    rc, log = trial()
-    mode = "symlink"
-    if rc != 0:
-        # wibo rejected the symlinked tool paths (or the trial failed for
-        # another reason): copy the tool dirs and retry once.
-        mode = "copy"
-        os.unlink(wt / "build/tools")
-        os.unlink(wt / "build/compilers")
-        shutil.copytree(root / "build/tools", wt / "build/tools", symlinks=True)
-        shutil.copytree(root / "build/compilers", wt / "build/compilers",
-                        symlinks=True)
-        rc, log2 = trial()
-        log = (f"symlink trial failed; copied build/tools + build/compilers:\n"
-               f"{log}\n\ncopy-mode retry:\n{log2}")
-        if rc != 0:
-            cleanup_worktree(wt, parent)
-            sys.exit(f"gate: trial compile failed in the worktree even in "
-                     f"copy mode:\n{log2}")
-    (ev / "worktree-trial.txt").write_text(f"mode: {mode}\n\n{log}\n")
-    return wt, parent, mode
-
-
-def cleanup_worktree(wt: Path, parent: Path) -> None:
-    sh(["git", "-C", ROOT, "worktree", "remove", "--force", wt])
-    shutil.rmtree(parent, ignore_errors=True)
 
 
 # --- lanes (each returns a Lane) -------------------------------------------
@@ -382,13 +310,14 @@ def main() -> int:
     wt = parent = None
     try:
         if args.base:
-            wt, parent, ctx["wt_mode"] = prepare_base(ROOT, args.base, ev)
+            wt, parent, ctx["wt_mode"] = worktree.prepare_base(
+                ROOT, args.base, ev)
             ctx["wt"], ctx["wt_parent"] = wt, parent
 
         lanes = [fn(ctx) for fn in LANES]
     finally:
         if wt:
-            cleanup_worktree(wt, parent)
+            worktree.cleanup_worktree(wt, parent)
 
     for l in lanes:
         (ev / f"lane-{l.num}.txt").write_text(

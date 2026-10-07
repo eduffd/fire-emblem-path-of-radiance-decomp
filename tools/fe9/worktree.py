@@ -1,0 +1,384 @@
+"""The worktree recipe, owned once. Nothing hand-writes this recipe again:
+the hand-written one produced DECISIONS row 129 (a committed `orig` symlink
+replaced the dump dir with a self-loop) and the R8 sharing of one build dir.
+
+Ownership: gate.py's proven prepare_base lives HERE (gate delegates; the
+copy-mode trial and worktree-trial.txt evidence are unchanged). `new` is the
+fleet entry: it sha-validates the dump BEFORE linking it, refuses a tracked
+path named `orig`, keeps build/GFEE01 private, and writes one gitignored
+.fe9-worktree.json record per worktree. `list` derives the inventory by
+globbing those records; there is no parent-side registry.
+
+Usage:
+  python3 -m tools.fe9.worktree new <name> [--base REF] [--warm] [--detach]
+  python3 -m tools.fe9.worktree list
+  python3 -m tools.fe9.worktree remove <name> [--discard]
+  python3 -m tools.fe9.worktree provision --dol <path/to/main.dol>
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FLEET = ".claude/worktrees"
+RECORD = ".fe9-worktree.json"
+DUMP = "orig/GFEE01/sys/main.dol"
+DUMP_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
+# build/GFEE01/obj is never deleted (dtk reference objects); the recipe only
+# ever adds symlinks, so a repair can never touch it.
+TOOL_LINKS = ("orig", "build/tools", "build/compilers")
+
+
+def sh(cmd, cwd=None) -> tuple[int, str]:
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True,
+                       cwd=str(cwd) if cwd else None)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def sha1(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def refuse(msg: str):
+    sys.exit(f"worktree: {msg}")
+
+
+def validate_dump(dol: Path) -> str:
+    """The row-129 kill: no dump is linked (or staged) without this check."""
+    if not dol.exists():
+        refuse(f"no dump at {dol}: pass --dol to provision "
+               f"(expected sha1 {DUMP_SHA})")
+    got = sha1(dol)
+    if got != DUMP_SHA:
+        refuse(f"dump {dol} sha1 {got} != expected {DUMP_SHA}: refusing to "
+               "link a wrong dump (DECISIONS row 129)")
+    return got
+
+
+def tracked_orig(root: Path, ref: str | None = None) -> bool:
+    """True if a TRACKED path named exactly `orig` exists in the index (or,
+    with a ref given, in that ref's tree). A tracked `orig` would make the
+    recipe's symlink a tracked-file collision: the row-129 mechanism."""
+    if ref:
+        rc, out = sh(["git", "-C", root, "ls-tree", "-r", "--name-only", ref])
+        if rc != 0:
+            refuse(f"cannot inspect {ref}: {out[:200]}")
+        return "orig" in out.splitlines()
+    rc, out = sh(["git", "-C", root, "ls-files", "--", "orig"])
+    return rc == 0 and bool(out.strip())
+
+
+def _link_tools(wt: Path, root: Path) -> None:
+    """Same three links the gate proved: orig + build/tools + build/compilers.
+    build/GFEE01 is left alone (private to this worktree)."""
+    (wt / "build").mkdir(exist_ok=True)
+    for link in TOOL_LINKS:
+        target = root / link
+        dest = wt / link
+        if dest.is_symlink():
+            if os.readlink(dest) == str(target):
+                continue
+            dest.unlink()
+        if link == "orig" and not target.exists():
+            continue  # dumpless machine: provision --dol is the entry
+        if dest.exists():
+            continue  # never clobber real content on repair
+        os.symlink(target, dest)
+
+
+def _record(wt: Path, root: Path, name: str, branch: str, base: str,
+            dump_mode: str) -> dict:
+    rec = {"name": name, "branch": branch, "base": base,
+           "dump_mode": dump_mode,
+           "dump_sha": DUMP_SHA if dump_mode == "symlink" else None,
+           "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+           "host": os.uname().nodename}
+    (wt / RECORD).write_text(json.dumps(rec, indent=2) + "\n")
+    return rec
+
+
+def _read_record(wt: Path) -> dict | None:
+    p = wt / RECORD
+    if not p.exists():
+        return None
+    try:
+        return json.loads(p.read_text())
+    except json.JSONDecodeError:
+        return None
+
+
+def warm(root: Path) -> None:
+    """Configure and build once so commit-time checks are seconds. The double
+    configure is the dtk order: first-pass build.ninja has no compile edges
+    until dtk dol split emits build/GFEE01/config.json."""
+    for label, cmd in (
+            ("configure.py", [sys.executable, "configure.py"]),
+            ("ninja build/GFEE01/config.json", ["ninja", "build/GFEE01/config.json"]),
+            ("configure.py (post-split)", [sys.executable, "configure.py"]),
+            ("ninja", ["ninja"])):
+        rc, out = sh(cmd, cwd=root)
+        if rc != 0:
+            refuse(f"warm build failed at {label}:\n{out[-2000:]}")
+
+
+def new(name: str, base: str = "HEAD", warm_build: bool = False,
+        detach: bool = False, root: Path = ROOT) -> Path:
+    if "/" in name or name in ("", ".", ".."):
+        refuse(f"invalid worktree name {name!r}")
+    if tracked_orig(root) or tracked_orig(root, base):
+        refuse("a TRACKED path named `orig` exists: worktree refused "
+               "(DECISIONS row 129: a staged orig symlink self-looped the "
+               "dump); git rm it or pick another base")
+    wt = root / FLEET / name
+    branch = "" if detach else f"fleet/{name}"
+    fresh = not wt.exists()
+    if fresh:
+        (root / FLEET).mkdir(parents=True, exist_ok=True)
+        if detach:
+            cmd = ["git", "-C", root, "worktree", "add", "--detach", wt, base]
+        elif sh(["git", "-C", root, "rev-parse", "--verify", "--quiet",
+                 branch])[0] == 0:
+            cmd = ["git", "-C", root, "worktree", "add", wt, branch]
+        else:
+            cmd = ["git", "-C", root, "worktree", "add", "-b", branch,
+                   wt, base]
+        rc, out = sh(cmd)
+        if rc != 0:
+            refuse(f"git worktree add failed:\n{out}")
+    elif sh(["git", "-C", root, "worktree", "list",
+             "--porcelain"])[1].find(str(wt)) < 0:
+        refuse(f"{wt} exists but is not a registered git worktree; refusing "
+               "to clobber it")
+
+    dump_mode = "none"
+    dump = root / DUMP
+    if (root / "orig").is_symlink() or dump.exists():
+        dump_mode = "symlink"
+        validate_dump(dump)
+    _link_tools(wt, root)
+    rec = _record(wt, root, name, branch or "(detached)", base, dump_mode)
+    if warm_build:
+        warm(wt)
+    _print_brief(wt, rec, fresh)
+    return wt
+
+
+def _print_brief(wt: Path, rec: dict, fresh: bool) -> None:
+    verb = "created" if fresh else "repaired"
+    dump = ("symlinked to the source checkout dump, sha1 "
+            f"{rec['dump_sha'][:8]}... verified before link"
+            if rec["dump_mode"] == "symlink" else
+            "NONE on this machine: run provision --dol <file> for one")
+    print(f"worktree {verb}: {wt} on {rec['branch']} (base {rec['base']})")
+    print(f"  orig: {dump}")
+    print("  build/tools + build/compilers: symlinked "
+          "(gate-proven recipe; copy fallback only if wibo rejects them)")
+    print("  build/GFEE01: private to this worktree (never share a build dir)")
+    print(f"  record: {wt / RECORD}")
+    print("  rules: never commit the orig symlink; never delete "
+          "build/GFEE01/obj (dtk reference objects)")
+
+
+def list_worktrees(root: Path = ROOT) -> list[dict]:
+    out = []
+    for rec_path in sorted((root / FLEET).glob(f"*/{RECORD}")):
+        rec = _read_record(rec_path.parent) or {}
+        rec["path"] = str(rec_path.parent)
+        rec["present"] = (rec_path.parent / ".git").exists()
+        out.append(rec)
+    return out
+
+
+def remove(name: str, discard: bool = False, root: Path = ROOT) -> None:
+    wt = root / FLEET / name
+    if not wt.is_dir() or _read_record(wt) is None:
+        refuse(f"{wt} is not a fleet worktree (no {RECORD}); refusing to "
+               "remove something this tool did not create")
+    if not discard:
+        rc, out = sh(["git", "-C", wt, "status", "--porcelain",
+                      "--untracked-files=no"])
+        if rc != 0:
+            refuse(f"cannot check {wt} for uncommitted changes: {out[:200]}")
+        if out.strip():
+            refuse(f"{name} has uncommitted changes:\n{out}\n"
+                   f"named fix: re-run with --discard to abandon them")
+    rc, out = sh(["git", "-C", root, "worktree", "remove", "--force", wt])
+    if rc != 0:
+        refuse(f"git worktree remove failed:\n{out}")
+    print(f"removed {wt}")
+
+
+def provision(dol_file: Path, root: Path = ROOT) -> None:
+    """Dumpless machine entry: stage orig/GFEE01/sys/main.dol from one file.
+    No hooksPath changes here: `python3 -m tools.fe9.commits install` owns
+    that, and CI owns the independent verdict."""
+    target = root / DUMP
+    if (root / "orig").is_symlink():
+        got = validate_dump(target)
+        print(f"orig is already a symlink; dump sha1 {got} verified: nothing "
+              "to stage")
+        return
+    got = sha1(dol_file) if dol_file.exists() else refuse(
+        f"{dol_file} does not exist (expected sha1 {DUMP_SHA})")
+    if got != DUMP_SHA:
+        refuse(f"{dol_file} sha1 {got} != expected {DUMP_SHA}: refusing to "
+               "stage a wrong dump (every verdict it feeds would be false)")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(dol_file, target)
+    print(f"staged {target} (sha1 {got} verified)")
+    print("next steps:")
+    print("  python3 configure.py && ninja        # sealed CHECK green")
+    print("  .claude/skills/verify/scripts/dol_check.py --relink")
+    print("  python3 -m tools.fe9.commits install  # hooks (owned by commits.py)")
+
+
+# --- the gate's lane-1 recipe, owned here (gate.py delegates) ---------------
+
+def first_mwcc_target(build_ninja: Path) -> str | None:
+    for line in build_ninja.read_text().splitlines():
+        m = re.match(r"^build (\S+\.o): (mwcc\S*)\b", line)
+        if m:
+            return m.group(1)
+    return None
+
+
+def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
+    """Worktree of <ref> with orig/ and the tool dirs linked in.
+
+    The spec's unknown was whether wibo accepts compiling through symlinked
+    paths, so the gate TRIES a trial compile first and falls back to copying
+    build/tools + build/compilers (~400MB) only if it rejects them. The mode
+    and trial log land in the evidence dir either way.
+    """
+    if (root / DUMP).exists():
+        validate_dump(root / DUMP)
+    parent = Path(tempfile.mkdtemp(prefix="fe9-gate-"))
+    wt = parent / "wt"
+    rc, out = sh(["git", "-C", root, "worktree", "add", "--detach", wt, ref])
+    if rc != 0:
+        shutil.rmtree(parent, ignore_errors=True)
+        sys.exit(f"gate: git worktree add {ref} failed:\n{out}")
+    (wt / "build").mkdir()
+    for link, target in (("orig", root / "orig"),
+                         ("build/tools", root / "build/tools"),
+                         ("build/compilers", root / "build/compilers")):
+        os.symlink(target, wt / link)
+
+    def trial() -> tuple[int, str]:
+        # First-pass build.ninja has no compile edges until dtk dol split
+        # emits build/GFEE01/config.json: configure -> split -> configure.
+        logs = []
+        rc, out = sh([sys.executable, "configure.py"], cwd=wt)
+        logs.append(f"$ configure.py\n{out}")
+        if rc != 0:
+            return rc, "\n\n".join(logs)
+        rc, out = sh(["ninja", "build/GFEE01/config.json"], cwd=wt)
+        logs.append(f"$ ninja build/GFEE01/config.json\n{out}")
+        if rc != 0:
+            return rc, "\n\n".join(logs)
+        rc, out = sh([sys.executable, "configure.py"], cwd=wt)
+        logs.append(f"$ configure.py (post-split)\n{out}")
+        if rc != 0:
+            return rc, "\n\n".join(logs)
+        target = first_mwcc_target(wt / "build.ninja")
+        if target is None:
+            return 1, "\n\n".join(logs) + "\nno mwcc object edge in build.ninja"
+        rc, out = sh(["ninja", target], cwd=wt)
+        logs.append(f"$ ninja {target}\n{out}")
+        return rc, "\n\n".join(logs)
+
+    rc, log = trial()
+    mode = "symlink"
+    if rc != 0:
+        # wibo rejected the symlinked tool paths (or the trial failed for
+        # another reason): copy the tool dirs and retry once.
+        mode = "copy"
+        os.unlink(wt / "build/tools")
+        os.unlink(wt / "build/compilers")
+        shutil.copytree(root / "build/tools", wt / "build/tools", symlinks=True)
+        shutil.copytree(root / "build/compilers", wt / "build/compilers",
+                        symlinks=True)
+        rc, log2 = trial()
+        log = (f"symlink trial failed; copied build/tools + build/compilers:\n"
+               f"{log}\n\ncopy-mode retry:\n{log2}")
+        if rc != 0:
+            cleanup_worktree(wt, parent)
+            sys.exit(f"gate: trial compile failed in the worktree even in "
+                     f"copy mode:\n{log2}")
+    (ev / "worktree-trial.txt").write_text(f"mode: {mode}\n\n{log}\n")
+    return wt, parent, mode
+
+
+def cleanup_worktree(wt: Path, parent: Path) -> None:
+    sh(["git", "-C", ROOT, "worktree", "remove", "--force", wt])
+    shutil.rmtree(parent, ignore_errors=True)
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 2 if not argv else 0
+    cmd, rest = argv[0], argv[1:]
+    if cmd == "new":
+        name, base, warm_build, detach = "fleet", "HEAD", False, False
+        it = iter(rest)
+        for a in it:
+            if a == "--base":
+                base = next(it)
+            elif a == "--warm":
+                warm_build = True
+            elif a == "--detach":
+                detach = True
+            else:
+                name = a
+        new(name, base, warm_build, detach)
+        return 0
+    if cmd == "list":
+        rows = list_worktrees()
+        if not rows:
+            print(f"no fleet worktrees (no */{RECORD} under {FLEET}/)")
+            return 0
+        for r in rows:
+            state = "" if r.get("present") else "  [MISSING worktree]"
+            print(f"  {r['name']:<16} {r.get('branch',''):<24} base "
+                  f"{r.get('base','')}  dump={r.get('dump_mode')}  "
+                  f"{r['path']}{state}")
+        return 0
+    if cmd == "remove":
+        name, discard = None, False
+        for a in rest:
+            if a == "--discard":
+                discard = True
+            else:
+                name = a
+        if not name:
+            refuse("usage: worktree remove <name> [--discard]")
+        remove(name, discard)
+        return 0
+    if cmd == "provision":
+        dol = None
+        it = iter(rest)
+        for a in it:
+            if a == "--dol":
+                dol = Path(next(it))
+        if dol is None:
+            refuse("usage: worktree provision --dol <path/to/main.dol>")
+        provision(dol)
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
