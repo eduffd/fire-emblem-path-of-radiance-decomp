@@ -1,4 +1,18 @@
 #include "MSL_C/direct_io.h"
+#include "MSL_C/critical_regions.h"
+
+size_t __fwrite(const void* buffer, size_t size, size_t count, FILE* stream);
+
+size_t fwrite(const void* buffer, size_t size, size_t count, FILE* stream) {
+    size_t retval;
+
+    __begin_critical_region(stdin_access);
+    retval = __fwrite(buffer, size, count, stream);
+    __end_critical_region(stdin_access);
+
+    return (retval);
+}
+
 #include "MSL_C/buffer_io.h"
 #include "MSL_C/string.h"
 #include "MSL_C/wchar_io.h"
