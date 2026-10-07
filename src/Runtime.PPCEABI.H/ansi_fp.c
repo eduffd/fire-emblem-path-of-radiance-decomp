@@ -21,11 +21,11 @@
  *
  * Math helpers are referenced by their placeholder symbol names until the
  * owning regions are matched:
- *   fn_80238378 = ldexp, fn_8023853C = modf, fn_802382EC = frexp,
+ *   ldexp = ldexp, fn_8023853C = modf, fn_802382EC = frexp,
  *   fn_8022CC2C = (ull)double.
  */
 
-extern double fn_80238378(double, int);
+extern double ldexp(double, int);
 extern double fn_8023853C(double, double *);
 extern double fn_802382EC(double, int *);
 extern unsigned long long fn_8022CC2C(double);
@@ -543,7 +543,7 @@ void __num2dec_internal(decimal *d, double x)
 		decimal int_d, pow2_d;
 
 		__two_exp(&pow2_d, exp - num_bits_extract);
-		fn_8023853C(fn_80238378(frac, num_bits_extract), &integer);
+		fn_8023853C(ldexp(frac, num_bits_extract), &integer);
 		__ull2dec(&int_d, fn_8022CC2C(integer));
 		__timesdec(d, &int_d, &pow2_d);
 		d->sign = sign;

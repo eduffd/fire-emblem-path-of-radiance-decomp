@@ -3,7 +3,7 @@ void __destroy_global_chain();
 void __kill_critical_regions();
 void __begin_critical_region(int level);
 void __end_critical_region(int level);
-extern void fn_802340D8(int sig);
+extern void raise(int sig);
 
 extern int __aborting;
 extern void (*__atexit_funcs[64])(void);
@@ -13,7 +13,7 @@ extern void (*__console_exit)(void);
 extern void (*_dtors[])(void);
 
 void fn_8022CF78(void) {
-    fn_802340D8(1);
+    raise(1);
     __aborting = 1;
     __begin_critical_region(0);
 

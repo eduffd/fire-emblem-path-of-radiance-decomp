@@ -16,7 +16,7 @@
  * __str2dec into __two_exp.
  *
  * Placeholder externs (owning regions not yet matched):
- *   fn_802380A8 = copysign, fn_80238378 = ldexp, fn_802387C8 = pow.
+ *   copysign = copysign, ldexp = ldexp, pow = pow.
  * lbl_8036706C = (float)INF and lbl_80367078 = DBL_MAX live in a shared
  * .sdata object referenced from outside this file, so they stay extern.
  *
@@ -37,9 +37,9 @@
  *     xoris+2^52+2^31 and the UNSIGNED one is plain stw+2^52.
  */
 
-extern double fn_802380A8(double, double);
-extern double fn_80238378(double, int);
-extern double fn_802387C8(double, double);
+extern double copysign(double, double);
+extern double ldexp(double, int);
+extern double pow(double, double);
 
 extern float lbl_8036706C[];
 extern double lbl_80367078[];
@@ -186,14 +186,14 @@ double __dec2num(const decimal *d)
 	static double pow_10[8] = { 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8 };
 
 	if (d->sig.length <= 0) {
-		return fn_802380A8(lbl_8036BDC8, d->sign == 0 ? 1.0 : -1.0);
+		return copysign(lbl_8036BDC8, d->sign == 0 ? 1.0 : -1.0);
 	}
 
 	switch (d->sig.text[0]) {
 	case '0':
-		return fn_802380A8(lbl_8036BDC8, d->sign == 0 ? 1.0 : -1.0);
+		return copysign(lbl_8036BDC8, d->sign == 0 ? 1.0 : -1.0);
 	case 'I':
-		return fn_802380A8(lbl_8036706C[0], d->sign == 0 ? 1.0 : -1.0);
+		return copysign(lbl_8036706C[0], d->sign == 0 ? 1.0 : -1.0);
 	case 'N': {
 		long long *ll = (long long *)&result;
 
@@ -284,12 +284,12 @@ double __dec2num(const decimal *d)
 	}
 
 	if (exponent < 0) {
-		first_guess /= fn_802387C8(5.0, -exponent);
+		first_guess /= pow(5.0, -exponent);
 	} else {
-		first_guess *= fn_802387C8(5.0, exponent);
+		first_guess *= pow(5.0, exponent);
 	}
 
-	first_guess = fn_80238378(first_guess, exponent);
+	first_guess = ldexp(first_guess, exponent);
 
 	if (fpclassify(first_guess) == 2) {
 		__str2dec(&max, lbl_80282B78, 308);

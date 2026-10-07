@@ -1,4 +1,6 @@
 # User-provided game dumps
+# bare `orig` also matches a symlink named orig, which `orig/` does not
+orig
 orig/
 extracted/
 Fire Emblem - Path of Radiance (USA)/
@@ -6,6 +8,7 @@ Legend of Zelda, The - Twilight Princess (USA)/
 
 # Build artifacts
 build/
+.claude/worktrees/
 .DS_Store
 __pycache__/
 *.pyc

@@ -1,7 +1,7 @@
 #include "MSL_C/ansi_files.h"
 
-extern int fn_80231178(FILE* file);
-extern int fn_802312B0(FILE* file);
+extern int fflush(FILE* file);
+extern int fclose(FILE* file);
 void free(void* ptr);
 void __begin_critical_region(int level);
 void __end_critical_region(int level);
@@ -14,7 +14,7 @@ void __close_all(void) {
 
     while (p != NULL) {
         if (p->file_mode.file_kind != __closed_file) {
-            fn_802312B0(p);
+            fclose(p);
         }
 
         plast = p;
@@ -42,7 +42,7 @@ unsigned int __flush_all(void) {
     __stream = &__files._stdin;
 
     while (__stream) {
-        if ((__stream->file_mode.file_kind != __closed_file) && (fn_80231178(__stream))) {
+        if ((__stream->file_mode.file_kind != __closed_file) && (fflush(__stream))) {
             code = -1;
         }
 
