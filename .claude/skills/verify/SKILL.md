@@ -78,7 +78,9 @@ Build-state rules:
 
 - `build.ninja` older than `configure.py`: run `python3 configure.py`.
 - The build directory is shared state. Never run two build sessions in the
-  same checkout; use a git worktree for parallel work.
+  same checkout; create a worktree instead:
+  `python3 -m tools.fe9.worktree new <name>` (sha-validates the dump link,
+  keeps `build/GFEE01` private).
 
 ## The sealed gate
 
@@ -91,6 +93,20 @@ the fix: run `dol_check.py --relink`; if PASS, re-seal with
 a batch, and it is the moment to verify and re-seal. Batch verdicts come from
 the gate, not from ninja: `python3 -m tools.fe9.gate --base <ref>`
 (`docs/gate.md`).
+
+## The independent remote verdict
+
+CI (`.github/workflows/ci.yml`) re-runs configure + ninja + the relink
+probe in the private `fe9-build` container on every push/PR that touches
+build inputs; the workflow artifact carries `.verify/` and `report.json`.
+Treat the green verify check as the independent reviewer of your local
+PASS: it is the only full verdict a runner without dump access cannot
+produce (forks and container-less runs degrade to build-only configure
+validation; a cold dumpless machine cannot build at all — dtk split needs
+the dump). The commit-msg hook (`python3 -m tools.fe9.commits install`)
+is the local, cheaper sibling: on a `Verdict: pass` trailer it re-runs
+ninja (seconds, not the relink), and on a machine that cannot build it
+skips loudly and defers to CI. Fleet recipes: `docs/fleet.md`.
 
 ## Evidence
 
