@@ -3,11 +3,6 @@
 extern unsigned char __lower_map[256];
 extern int fn_8023108C(int value, char* string, int radix);
 
-int fn_80238ABC(int value, char* string, int radix)
-{
-    return fn_8023108C(value, string, radix);
-}
-
 char* fn_80238ADC(char* str)
 {
     char* p;
@@ -25,3 +20,9 @@ char* fn_80238ADC(char* str)
     }
     return str;
 }
+
+int fn_80238ABC(int value, char* string, int radix)
+{
+    return fn_8023108C(value, string, radix);
+}
+

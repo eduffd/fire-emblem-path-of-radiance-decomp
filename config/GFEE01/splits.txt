@@ -395,6 +395,9 @@ Runtime.PPCEABI.H/e_acos.c:
 	.text       start:0x80235B4C end:0x80235D88
 	.sdata2     start:0x8036BE20 end:0x8036BEA8
 
+Runtime.PPCEABI.H/e_fmod.c:
+	.text       start:0x80235D88 end:0x802360C4
+
 Runtime.PPCEABI.H/e_pow.c:
 	.text       start:0x802360C4 end:0x802368F4
 	.rodata     start:0x80282CD0 end:0x80282D00
@@ -461,7 +464,7 @@ Runtime.PPCEABI.H/s_tan.c:
 Runtime.PPCEABI.H/w_acos.c:
 	.text       start:0x80238788 end:0x802387A8
 
-Runtime.PPCEABI.H/w_atan2.c:
+Runtime.PPCEABI.H/w_fmod.c:
 	.text       start:0x802387A8 end:0x802387C8
 
 Runtime.PPCEABI.H/w_pow.c:

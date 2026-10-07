@@ -1,6 +1,80 @@
 .include "macros.inc"
 .file "CPlusLibPPC"
 
+.section extab, "a"
+.balign 4
+
+# extab:0x80005600 | fn_8022C1E8
+.obj "@etb_80005600", local
+.hidden "@etb_80005600"
+	.4byte 0x20080000
+	.4byte 0x00000000
+.endobj "@etb_80005600"
+
+# extab:0x80005608 | fn_8022C260
+.obj "@etb_80005608", local
+.hidden "@etb_80005608"
+	.4byte 0x20080000
+	.4byte 0x00000060
+	.4byte 0x00000010
+	.4byte 0x00000000
+	.4byte 0x82000008
+	.4byte dtor_8022C35C
+.endobj "@etb_80005608"
+
+# extab:0x80005620 | dtor_8022C35C
+.obj "@etb_80005620", local
+.hidden "@etb_80005620"
+	.4byte 0x18080000
+	.4byte 0x00000000
+.endobj "@etb_80005620"
+
+# extab:0x80005628 | fn_8022C414
+.obj "@etb_80005628", local
+.hidden "@etb_80005628"
+	.4byte 0x28080000
+	.4byte 0x00000070
+	.4byte 0x00000010
+	.4byte 0x00000000
+	.4byte 0x82000008
+	.4byte dtor_8022C35C
+.endobj "@etb_80005628"
+
+.section extabindex, "a"
+.balign 4
+
+# extabindex:0x80005640 | fn_8022C1E8
+.obj "@eti_80005640", local
+.hidden "@eti_80005640"
+	.4byte fn_8022C1E8
+	.4byte 0x00000078
+	.4byte "@etb_80005600"
+.endobj "@eti_80005640"
+
+# extabindex:0x8000564C | fn_8022C260
+.obj "@eti_8000564C", local
+.hidden "@eti_8000564C"
+	.4byte fn_8022C260
+	.4byte 0x000000FC
+	.4byte "@etb_80005608"
+.endobj "@eti_8000564C"
+
+# extabindex:0x80005658 | dtor_8022C35C
+.obj "@eti_80005658", local
+.hidden "@eti_80005658"
+	.4byte dtor_8022C35C
+	.4byte 0x000000B8
+	.4byte "@etb_80005620"
+.endobj "@eti_80005658"
+
+# extabindex:0x80005664 | fn_8022C414
+.obj "@eti_80005664", local
+.hidden "@eti_80005664"
+	.4byte fn_8022C414
+	.4byte 0x00000104
+	.4byte "@etb_80005628"
+.endobj "@eti_80005664"
+
 .text
 .balign 4
 
