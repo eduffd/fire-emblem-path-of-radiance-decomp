@@ -10,8 +10,11 @@ come from symbols.txt (explicit size: attributes); the object's from its
 symtab, parsed the same way tools/o2dol.py parses one, extended to the
 .init section (__mem.o keeps code there).
 
-P4 false-positive gate (137 landed objects swept): named DOL functions
-always appear in the correct-vintage object with equal sizes; fn_XXXXXXXX
+P4 false-positive gate, verified by sweep (re-runnable: run `check` over
+every registered matched/partial unit's build/GFEE01/src object): every
+built object tiles its claim — 152 tile, 1 n/a (a data-only unit), 0
+named-miss false positives. Named DOL functions always appear in the
+correct-vintage object with equal sizes; fn_XXXXXXXX
 placeholders in a claim may legitimately be absent from the object
 (linker-placed or split-boundary bytes on verified units). Named misses
 are the verdict; placeholder misses are counted and reported.

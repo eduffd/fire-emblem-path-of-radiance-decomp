@@ -21,11 +21,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from tools.fe9 import dol, registry, report  # noqa: E402 (repo root, not a default sys.path entry)
+from tools.fe9 import dol, registry, report, worktree  # noqa: E402 (repo root, not a default sys.path entry)
 
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
 BUILD = ROOT / "build/GFEE01/main.dol"
-ORIG_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
+# One owner for the dump SHA-1 (tools/fe9/worktree.py); config.yml carries
+# dtk's own copy of the same fact and is not touched (dtk-owned format).
+ORIG_SHA = worktree.DUMP_SHA
 # Documented deltas come from config/GFEE01/units.toml (via the registry):
 # THPAudio li r?, 0 (build) vs li r?, -1 (orig), 2 bytes per instruction,
 # inside the parked THP text region. See DECISIONS.tsv rows 45/77.
