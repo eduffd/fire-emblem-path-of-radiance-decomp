@@ -338,6 +338,28 @@ DolphinSDK/GXPerf.c:
 MetroTRK/metrotrk.s:
 	.text       start:0x80225E30 end:0x8022C038
 
+Runtime.PPCEABI.H/mutex_TRK.c:
+	.text       start:0x8022C038 end:0x8022C090
+
+Runtime.PPCEABI.H/__va_arg.c:
+	.text       start:0x8022C090 end:0x8022C158
+
+Runtime.PPCEABI.H/global_destructor_chain.c:
+	.text       start:0x8022C158 end:0x8022C1B8
+	.sbss       start:0x803687C8 end:0x803687CC
+
+Runtime.PPCEABI.H/CPlusLibPPC.s:
+	extab       start:0x80005600 end:0x80005640
+	extabindex  start:0x80005640 end:0x80005670
+	.text       start:0x8022C1B8 end:0x8022C518
+
+Runtime.PPCEABI.H/ptmf.s:
+	.text       start:0x8022C518 end:0x8022C568
+
+Runtime.PPCEABI.H/runtime.s:
+	.text       start:0x8022C568 end:0x8022CCF8
+	.rodata     start:0x80282AD0 end:0x80282AE8
+
 Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.text       start:0x8022CCF8 end:0x8022CDD0
 	.ctors      start:0x80267A80 end:0x80267A84
@@ -364,6 +386,99 @@ Runtime.PPCEABI.H/string.c:
 
 Runtime.PPCEABI.H/wchar_io.c:
 	.text       start:0x802359F4 end:0x80235A7C
+
+Runtime.PPCEABI.H/uart_console_io.c:
+	.text       start:0x80235A7C end:0x80235B4C
+	.sbss       start:0x803687F8 end:0x803687FC
+
+Runtime.PPCEABI.H/e_acos.c:
+	.text       start:0x80235B4C end:0x80235D88
+	.sdata2     start:0x8036BE20 end:0x8036BEA8
+
+Runtime.PPCEABI.H/e_pow.c:
+	.text       start:0x802360C4 end:0x802368F4
+	.rodata     start:0x80282CD0 end:0x80282D00
+	.sdata2     start:0x8036BEA8 end:0x8036BFB8
+
+Runtime.PPCEABI.H/e_rem_pio2.c:
+	.text       start:0x802368F4 end:0x80236C94
+	.rodata     start:0x80282D00 end:0x80282E88
+	.sdata2     start:0x8036BFB8 end:0x8036C010
+
+Runtime.PPCEABI.H/k_cos.c:
+	.text       start:0x80236C94 end:0x80236D88
+	.sdata2     start:0x8036C010 end:0x8036C058
+
+Runtime.PPCEABI.H/k_rem_pio2.c:
+	.text       start:0x80236D88 end:0x80237BDC
+	.rodata     start:0x80282E88 end:0x80282ED8
+	.sdata2     start:0x8036C058 end:0x8036C098
+
+Runtime.PPCEABI.H/k_sin.c:
+	.text       start:0x80237BDC end:0x80237C7C
+	.sdata2     start:0x8036C098 end:0x8036C0D0
+
+Runtime.PPCEABI.H/k_tan.c:
+	.text       start:0x80237C7C end:0x80237E90
+	.rodata     start:0x80282ED8 end:0x80282F40
+	.sdata2     start:0x8036C0D0 end:0x8036C108
+
+Runtime.PPCEABI.H/s_atan.c:
+	.text       start:0x80237E90 end:0x802380A8
+	.rodata     start:0x80282F40 end:0x80282FD8
+	.sdata2     start:0x8036C108 end:0x8036C130
+
+Runtime.PPCEABI.H/s_copysign.c:
+	.text       start:0x802380A8 end:0x802380D0
+
+Runtime.PPCEABI.H/s_cos.c:
+	.text       start:0x802380D0 end:0x802381A4
+	.sdata2     start:0x8036C130 end:0x8036C138
+
+Runtime.PPCEABI.H/s_floor.c:
+	.text       start:0x802381A4 end:0x802382EC
+	.sdata2     start:0x8036C138 end:0x8036C148
+
+Runtime.PPCEABI.H/s_frexp.c:
+	.text       start:0x802382EC end:0x80238378
+	.sdata2     start:0x8036C148 end:0x8036C150
+
+Runtime.PPCEABI.H/s_ldexp.c:
+	.text       start:0x80238378 end:0x8023853C
+	.sdata2     start:0x8036C150 end:0x8036C178
+
+Runtime.PPCEABI.H/s_modf.c:
+	.text       start:0x8023853C end:0x80238638
+
+Runtime.PPCEABI.H/s_sin.c:
+	.text       start:0x80238638 end:0x80238710
+	.sdata2     start:0x8036C178 end:0x8036C180
+
+Runtime.PPCEABI.H/s_tan.c:
+	.text       start:0x80238710 end:0x80238788
+	.sdata2     start:0x8036C180 end:0x8036C188
+
+Runtime.PPCEABI.H/w_acos.c:
+	.text       start:0x80238788 end:0x802387A8
+
+Runtime.PPCEABI.H/w_atan2.c:
+	.text       start:0x802387A8 end:0x802387C8
+
+Runtime.PPCEABI.H/w_pow.c:
+	.text       start:0x802387C8 end:0x802387E8
+
+Runtime.PPCEABI.H/e_sqrt.c:
+	.text       start:0x802387E8 end:0x80238A0C
+	.sdata2     start:0x8036C188 end:0x8036C190
+
+Runtime.PPCEABI.H/math_ppc.c:
+	.text       start:0x80238A0C end:0x80238A9C
+
+Runtime.PPCEABI.H/w_sqrt.c:
+	.text       start:0x80238A9C end:0x80238ABC
+
+Runtime.PPCEABI.H/strlower.c:
+	.text       start:0x80238ABC end:0x80238B20
 
 DolphinSDK/Odemustubs.c:
 	.text       start:0x80238B20 end:0x80238B28
@@ -445,3 +560,6 @@ MetroTRK/TRKInterruptVectorTable.s:
 
 Runtime.PPCEABI.H/__mem.c:
 	.init       start:0x8000540C end:0x80005544
+
+Runtime.PPCEABI.H/__copy_info.s:
+	.init       start:0x80005544 end:0x80005544
