@@ -42,8 +42,6 @@ from pathlib import Path
 
 from tools.fe9 import dol, inputs, registry, report, worktree
 
-# One owner each (worktree.py): gate carried a second copy of the subprocess
-# runner and the mwcc-edge regex helper (the hand-synced-list class).
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
 

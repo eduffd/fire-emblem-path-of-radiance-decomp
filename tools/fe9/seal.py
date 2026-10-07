@@ -30,7 +30,6 @@ EXPECTED_LINE_SUFFIX = "  build/GFEE01/main.dol\n"
 
 
 def sh(cmd: list) -> tuple[int, str]:
-    # worktree.py owns the runner; the seal always runs at the repo root.
     return worktree.sh(cmd, cwd=ROOT)
 
 
