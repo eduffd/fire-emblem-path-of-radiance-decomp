@@ -21,8 +21,11 @@ iteration and debugging tools; they never prove a unit landed. References:
 ## 2. Split
 
 Add a split entry to `config/GFEE01/splits.txt` covering the unit's full
-section footprint. Then run `python3 configure.py`; it validates the edit
-immediately (overlap, straddle, dangling refs) and fails with a named fix.
+section footprint — the WHOLE auto fragment it belongs to, never a
+straddle (status's unclaimed ranges are not auto-object boundaries; check
+`build/GFEE01/config.json` for the fragment edges). Then run
+`python3 configure.py`; it validates the edit immediately (overlap,
+straddle, dangling refs) and fails with a named fix.
 
 ## 3. Write the C
 
@@ -45,7 +48,9 @@ immediately (overlap, straddle, dangling refs) and fails with a named fix.
 - After the first trial object compiles, probe its shape:
   `python3 -m tools.fe9.shape_check build/GFEE01/src/<path>.o <unit-name>`.
   `off` names the first unmatched DOL function — wrong vintage or flags
-  (docs/mwcc-codegen.md); stop and fix before burning variants.
+  (docs/mwcc-codegen.md); stop and fix before burning variants. Vacuous
+  for placeholder-only claims (nothing named to fail): `tiles` with 0
+  named functions proves nothing there.
 
 ## 5. Iterate, then accept
 
@@ -53,7 +58,9 @@ immediately (overlap, straddle, dangling refs) and fails with a named fix.
   `tools/o2dol.py` until the unit reads 100% via `python3 -m tools.fe9.status`
   (per-unit state; the report.json schema is owned by `tools/fe9/report.py`).
   Common levers: exact cast/pointer arithmetic, `register` placement, inline
-  vs noinline, per-lib flags in `configure.py`.
+  vs noinline, per-lib flags in `configure.py`. o2dol's quick compare does
+  not mask relocations: it can false-miss on reloc-carrying functions
+  (ADDR16 etc.) — judge those by the relink probe, not by o2dol.
 - Accept only with `.claude/skills/verify/scripts/dol_check.py --relink`; a
   PASS is the only verdict. See the `/verify` skill.
 
