@@ -138,14 +138,10 @@ source = "src/DolphinSDK/vi.c"
 source_banner = "<< Dolphin SDK - VI\trelease build: Apr  7 2004 04:13:59 (0x2301) >>"
 evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
 
-# Canary compile probe (tools/fe9/vintage.py --canary). The expected SHA-1
-# is the sealed vintage's object, pinned from P3: GC/2.7 + cflags_game is
-# 13421787..., while GC/2.5 gives be4989a4... and GC/2.7 with cflags_runtime
-# gives b07da986... (both differ; see .w5-trail.tsv). The source path is
-# passed to mwcceppc relative to the repo root and -o is not embedded, so
-# the SHA-1 is reproducible across worktrees.
+# Canary compile probe (tools/fe9/vintage.py --canary); the pin and its
+# measured discriminators are DECISIONS row 130.
 [vintage.canary]
 source = "config/GFEE01/vintage/canary.c"
 mw_version = "GC/2.7"
 expected_sha1 = "13421787ebe19b90174b35249a60f197b7610926"
-evidence = "DECISIONS rows 15, 20 (banner-second vintage rule); row 87 (compiler version changes codegen and .comment)"
+evidence = "DECISIONS row 130 (canary pin and measured discriminators); rows 15, 20 (banner-second vintage rule)"

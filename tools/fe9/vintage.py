@@ -20,6 +20,9 @@ vintage (GC/2.7 + cflags_game) and compares the object SHA-1 to the
 error (same banner, wrong flags); the canary can, because codegen and
 .comment change with the compiler (DECISIONS row 87: 1.3.2 vs 2.0 differ
 in .comment). A mismatch means the toolchain is not the sealed vintage.
+The pin is reproducible across worktrees: the source path is passed to
+mwcceppc relative to the repo root and the output path is not embedded in
+the object (DECISIONS row 130).
 
 Usage:
   python3 -m tools.fe9.vintage [MODULE]     banner check; all modules if
@@ -28,6 +31,7 @@ Usage:
   python3 -m tools.fe9.vintage --canary     canary compile probe
 """
 import hashlib
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -63,12 +67,13 @@ def _string_at(dol: bytes, vma: int, limit: int = 128) -> str | None:
 
 
 def _source_carries_banner(root: Path, source: str, banner: str) -> str | None:
-    """The date and time tokens must appear in the vendored source. Macro
-    built banners (OS.c BUILD_DATE/RBUILD_TIME) satisfy this without the
-    full literal being present (returns None) or the record is stale
+    """The build-date tail of the banner must appear in the vendored source.
+    Macro-built banners (OS.c BUILD_DATE/RBUILD_TIME) satisfy this without
+    the full literal being present (returns None) or the record is stale
     (returns the reason)."""
     text = (root / source).read_text(errors="replace")
-    missing = [t for t in banner.split() if len(t) >= 8 and t not in text]
+    tail = banner.split("build:", 1)[1].split() if "build:" in banner else []
+    missing = [t for t in tail if len(t) >= 3 and t not in text]
     if missing:
         return (f"{source} no longer carries banner token(s) "
                 f"{' '.join(missing)!r}; re-seed units.toml [vintage] or "
@@ -99,7 +104,7 @@ def banner_check(root: Path, modules: list[str]) -> tuple[int, int]:
         expected = g.get("source_banner")
         found = _string_at(dol, int(g["banner_vma"]))
         if found == expected:
-            line = f"OK (banner matches at second resolution)"
+            line = "OK (banner matches at second resolution)"
         else:
             line = (f"MISMATCH: expected {expected!r}, found {found!r}\n"
                     f"    see {_RULE2}")
@@ -148,7 +153,6 @@ def canary_check(root: Path) -> int:
     out = Path(tempfile.mkdtemp(prefix="fe9-canary-")) / "canary.o"
     # dtk stores cflags as "flag value" elements ("-proc gekko"); shlex
     # expands them (and the quoted pragmas) into real argv tokens.
-    import shlex
     flags = [tok for f in lib["cflags"] for tok in shlex.split(f)]
     cmd = (["build/tools/wibo",
             f"build/compilers/{g['mw_version']}/mwcceppc.exe",
@@ -174,7 +178,7 @@ def canary_check(root: Path) -> int:
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "--canary":
         return canary_check(_ROOT)
-    return banner_check(_ROOT, list(argv))[0] and 1 or 0
+    return 1 if banner_check(_ROOT, list(argv))[0] else 0
 
 
 if __name__ == "__main__":

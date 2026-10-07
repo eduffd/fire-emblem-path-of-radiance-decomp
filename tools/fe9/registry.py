@@ -106,10 +106,7 @@ def load_annotations(root: Path) -> dict[str, dict]:
         if not isinstance(entry, dict):
             raise CheckError(f"units.toml [{key}]: expected a table")
         if key == "vintage":
-            # [vintage.X] groups are pre-flight facts for tools/fe9/vintage.py,
-            # not units: they never resolve to a split or registration, so
-            # they are keyed "vintage.X" and skipped by check.py's unit
-            # resolution while their evidence fields still get validated.
+            # not units; see is_vintage
             for name, member in entry.items():
                 if not isinstance(member, dict):
                     raise CheckError(
@@ -124,6 +121,14 @@ def load_annotations(root: Path) -> dict[str, dict]:
         else:
             out[key] = entry
     return out
+
+
+def is_vintage(entry: dict) -> bool:
+    """True for [vintage.X] pre-flight facts (tools/fe9/vintage.py). These
+    are not units: they never resolve to a split or registration, so
+    check.py skips them in unit resolution while their evidence citations
+    stay validated (decisions.validate sees every annotation)."""
+    return entry.get("group") == "vintage"
 
 
 def documented_diffs(root: Path) -> frozenset[int]:
