@@ -79,6 +79,10 @@ def validate(config, root: Path) -> None:
             f"shifts the relink) or drop the Object registration")
 
     for name, entry in sorted(ann.items()):
+        if entry.get("group") == "vintage":
+            # [vintage.X] pre-flight facts are not units (registry.py); only
+            # their evidence citations are validated, via decisions.validate
+            continue
         resolves = name in splits or name in registered
         if entry.get("status") == "dead":
             if resolves:

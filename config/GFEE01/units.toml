@@ -46,3 +46,106 @@ status = "dead"
 units = ["GXDraw", "GXSave", "GXStubs", "GXVerifRAS", "GXVerifXF", "GXVerify", "GXVert"]
 reason = "none of their functions appear in the DOL GX range; GXVerify entry points compiled out under non-DEBUG builds; sources kept unregistered"
 evidence = "DECISIONS row 63 (GX dead modules; only four IntDf render modes live)"
+
+# Vintage pre-flight facts, read by tools/fe9/vintage.py. banner_vma is
+# where the orig DOL carries the module's SDK banner string (docs/triage.md
+# "SDK banner strings, measured", corrected per DECISIONS row 15).
+# source_banner is what the vendored dolsdk2004 source emits, compared at
+# second resolution per DECISIONS row 20 and docs/mwcc-codegen.md
+# ("Changing flags"). EXI has no staged source: the module is parked on a
+# divergent vintage (DECISIONS row 74, corrected row 81).
+
+[vintage.AI]
+banner_vma = 0x8029D708
+source = "src/DolphinSDK/AI.c"
+source_banner = "<< Dolphin SDK - AI\trelease build: Apr  5 2004 04:15:02 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check); row 21 (AI pilot vintage)"
+
+[vintage.AR]
+banner_vma = 0x8029D750
+source = "src/DolphinSDK/AR.c"
+source_banner = "<< Dolphin SDK - AR\trelease build: Apr  5 2004 04:15:03 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.ARQ]
+banner_vma = 0x8029D798
+source = "src/DolphinSDK/ARQ.c"
+source_banner = "<< Dolphin SDK - ARQ\trelease build: Apr  5 2004 04:15:04 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.CARD]
+banner_vma = 0x8029D9A0
+source = "src/DolphinSDK/CARDBios.c"
+source_banner = "<< Dolphin SDK - CARD\trelease build: Apr  5 2004 04:15:35 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.DSP]
+banner_vma = 0x8029D7E0
+source = "src/DolphinSDK/DSP.c"
+source_banner = "<< Dolphin SDK - DSP\trelease build: Apr  5 2004 04:15:32 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.DVD]
+banner_vma = 0x8029D088
+source = "src/DolphinSDK/dvd.c"
+source_banner = "<< Dolphin SDK - DVD\trelease build: Apr  5 2004 04:14:51 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.EXI]
+banner_vma = 0x8029EE58
+source_banner = "<< Dolphin SDK - EXI\trelease build: Apr  5 2004 04:14:14 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses); rows 74, 81 (parked divergent vintage; sources never staged)"
+
+[vintage.GBA]
+banner_vma = 0x802A4D90
+source = "src/DolphinSDK/GBA.c"
+source_banner = "<< Dolphin SDK - GBA\trelease build: Dec  3 2003 18:41:55 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.GX]
+banner_vma = 0x8029DBA0
+source = "src/DolphinSDK/GXInit.c"
+source_banner = "<< Dolphin SDK - GX\trelease build: Nov 10 2004 06:27:12 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check); row 58 (GX vintage)"
+
+[vintage.OS]
+banner_vma = 0x8029B928
+source = "src/DolphinSDK/OS.c"
+source_banner = "<< Dolphin SDK - OS\trelease build: Nov 10 2004 06:26:41 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check); row 65 (OS module toolchain)"
+
+[vintage.PAD]
+banner_vma = 0x8029D6B0
+source = "src/DolphinSDK/PAD.c"
+source_banner = "<< Dolphin SDK - PAD\trelease build: Apr  5 2004 04:14:49 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+[vintage.SI]
+banner_vma = 0x8029EF68
+source = "src/DolphinSDK/SIBios.c"
+source_banner = "<< Dolphin SDK - SI\trelease build: Apr  5 2004 04:14:16 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check); row 34 (SI matched as SIBios.c + SISamplingRate.c)"
+
+[vintage.THP]
+banner_vma = 0x8029F118
+source = "src/DolphinSDK/THPDec.c"
+source_banner = "<< Dolphin SDK - THP\trelease build: Jan  9 2004 13:06:55 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check); row 45 (THPAudio vintage)"
+
+[vintage.VI]
+banner_vma = 0x8029D2C8
+source = "src/DolphinSDK/vi.c"
+source_banner = "<< Dolphin SDK - VI\trelease build: Apr  7 2004 04:13:59 (0x2301) >>"
+evidence = "DECISIONS rows 15, 20 (banner addresses; banner-second vendor check)"
+
+# Canary compile probe (tools/fe9/vintage.py --canary). The expected SHA-1
+# is the sealed vintage's object, pinned from P3: GC/2.7 + cflags_game is
+# 13421787..., while GC/2.5 gives be4989a4... and GC/2.7 with cflags_runtime
+# gives b07da986... (both differ; see .w5-trail.tsv). The source path is
+# passed to mwcceppc relative to the repo root and -o is not embedded, so
+# the SHA-1 is reproducible across worktrees.
+[vintage.canary]
+source = "config/GFEE01/vintage/canary.c"
+mw_version = "GC/2.7"
+expected_sha1 = "13421787ebe19b90174b35249a60f197b7610926"
+evidence = "DECISIONS rows 15, 20 (banner-second vintage rule); row 87 (compiler version changes codegen and .comment)"

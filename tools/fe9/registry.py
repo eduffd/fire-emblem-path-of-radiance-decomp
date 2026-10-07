@@ -105,7 +105,18 @@ def load_annotations(root: Path) -> dict[str, dict]:
     for key, entry in raw.items():
         if not isinstance(entry, dict):
             raise CheckError(f"units.toml [{key}]: expected a table")
-        if "units" in entry:
+        if key == "vintage":
+            # [vintage.X] groups are pre-flight facts for tools/fe9/vintage.py,
+            # not units: they never resolve to a split or registration, so
+            # they are keyed "vintage.X" and skipped by check.py's unit
+            # resolution while their evidence fields still get validated.
+            for name, member in entry.items():
+                if not isinstance(member, dict):
+                    raise CheckError(
+                        f"units.toml [vintage.{name}]: expected a table")
+                member["group"] = "vintage"
+                out[f"vintage.{name}"] = member
+        elif "units" in entry:
             for name in entry["units"]:
                 member = {k: v for k, v in entry.items() if k != "units"}
                 member["group"] = key
