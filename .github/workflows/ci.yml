@@ -83,8 +83,8 @@ jobs:
         run: |
           # Fork PRs, and this repo until the fe9-build package grants it
           # Actions read access, cannot pull the private image. Those runs
-          # degrade to build-only (no dump): configure + ninja, no relink
-          # probe, labeled as such.
+          # degrade to build-only (no dump): configure validation, no
+          # relink probe, labeled as such.
           if docker pull "$BUILD_IMAGE"; then
             echo "mode=container" >> "$GITHUB_OUTPUT"
           else
