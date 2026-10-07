@@ -2,7 +2,7 @@
 human-curated (the gate and seal print paste-ready rows and exit; nothing
 appends).
 
-Row convention, pinned empirically (design prototype P6): row N is file
+Row convention, pinned empirically: row N is file
 line N, 1-indexed, and line 1 is the header. The file itself proves it —
 line 81 is "Correction to row 74: EXI.c sources were never staged", the
 row units.toml cites as "row 81 correction (sources never staged)".
@@ -15,7 +15,7 @@ Validations (each error names the row or field it came from):
                      name a path that exists on disk (row 81's other
                      shape: claiming sources that were never staged)
   - shape_errors:    rows whose column count is not four. Query API only
-                     for now: the current log carries 74 legacy rows in
+                     for now: the current log carries legacy rows in
                      other shapes, so enforcing at configure would break
                      the green tree; the W3 commit check enforces it on
                      rows a change adds
@@ -23,8 +23,6 @@ Validations (each error names the row or field it came from):
                      staged build.sha1 change needs a DECISIONS row
                      naming the new sha)
 """
-from __future__ import annotations
-
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -76,7 +74,7 @@ def shape_errors(rows: tuple[Row, ...]) -> list[str]:
     return out
 
 
-def evidence_refs(root: Path, rows: tuple[Row, ...], ann: dict) -> list[str]:
+def evidence_refs(rows: tuple[Row, ...], ann: dict) -> list[str]:
     """Every "row N" in a units.toml evidence field must resolve."""
     last = max_row(rows)
     out = []
@@ -128,4 +126,4 @@ def validate(root: Path, ann: dict, rows: tuple[Row, ...] | None = None
     cited-path existence. Column shape stays a query API (see module doc)."""
     if rows is None:
         rows = load(root)
-    return evidence_refs(root, rows, ann) + cited_paths(root, ann)
+    return evidence_refs(rows, ann) + cited_paths(root, ann)

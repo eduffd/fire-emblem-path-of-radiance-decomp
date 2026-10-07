@@ -28,10 +28,6 @@ silent pass.
   10 entry region zero-diff    text0 (.init row 0) bytes identical to orig
   11 staging hygiene           git index free of generated/scratch paths
 
-Build inputs for lane 7 = src/**, include/**, config/GFEE01/splits.txt.
-symbols.txt renames and flag/config edits do not move matched_code; flags
-are DECISIONS-gated and judged by lane 2.
-
 The gate never writes DECISIONS.tsv: it prints a ready-to-paste row.
 
 Usage: python3 -m tools.fe9.gate --base <ref> [--name label]

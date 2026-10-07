@@ -7,7 +7,7 @@ from pathlib import Path
 from tools.fe9 import decisions, dol, registry
 from tools.fe9.registry import Region
 
-SYMBOLS = "config/GFEE01/symbols.txt"
+_SYMBOLS = "config/GFEE01/symbols.txt"
 _COMMENT_LINE = ("#", "//")
 
 
@@ -24,14 +24,14 @@ def symbols_comment_lines(root: Path) -> list[str]:
     but drops them on regenerate). Trailing `// type:...` attribute blocks
     are symbol syntax, not comments, and are untouched."""
     errors = []
-    path = root / SYMBOLS
+    path = root / _SYMBOLS
     if not path.exists():
         return errors
     for i, line in enumerate(path.read_text().splitlines(), start=1):
         stripped = line.lstrip()
         if stripped.startswith(_COMMENT_LINE):
             errors.append(
-                f"{SYMBOLS} line {i} is a comment line: {stripped[:60]!r}\n"
+                f"{_SYMBOLS} line {i} is a comment line: {stripped[:60]!r}\n"
                 f"    fix: dtk drops comments on regenerate; record the "
                 f"fact in units.toml")
     return errors

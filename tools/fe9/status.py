@@ -209,7 +209,7 @@ def render_text(m: dict) -> str:
         s = m["stale"]
         out.append("")
         out.append(f"STALE: build/GFEE01/report.json is out of date per the "
-                   f"build-graph oracle ({s.get('oracle', 'ninja -n')}; "
+                   f"build-graph oracle ({s['oracle']}; "
                    f"report {s.get('report_mtime', '?')}"
                    + (f", dol {s['dol_mtime']}" if 'dol_mtime' in s else "")
                    + (f", {s['pending']} edges pending" if 'pending' in s else "")

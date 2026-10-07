@@ -1,10 +1,8 @@
 """The single path classifier: which paths are build inputs, which are
-never-stage scratch. Every consumer (gate lanes 7/11, the W3 commit check,
-CI path classification) imports from here; no tool keeps its own copy
+never-stage scratch. Every consumer (gate lanes 7/11 today, the W3
+commit check next) imports from here; no tool keeps its own copy
 (the hand-synced-list class: gate.py's local CONTENT_PATHS/STAGING_*
 constants were deleted in favor of this module).
-
-Two tiers, because two questions exist:
 
   - does this path move matched_code?  -> is_content_input (gate lane 7:
     src/**, include/**, splits.txt; flag and symbols.txt changes carry no
@@ -16,8 +14,6 @@ Two tiers, because two questions exist:
     a staged orig symlink once replaced the dump dir with a self-loop,
     and the old "orig/" prefix did not match a bare symlink)
 """
-from __future__ import annotations
-
 CONTENT_DIRS = ("src/", "include/")
 CONTENT_FILES = ("config/GFEE01/splits.txt",)
 
