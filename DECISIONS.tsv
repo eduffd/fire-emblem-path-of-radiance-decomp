@@ -97,3 +97,11 @@ VERIFIED 100
 Game flags need -use_lmw_stmw on (fn_800732BC original uses inline stmw/lmw; without the flag mwcc emits _savegpr_26 calls); maskcmp must compare reloc SYMBOL targets, not just masked immediates - a register-swap with swapped reloc targets passes byte-compare and drifts the DOL (fn_8007C534 r31/r12 case)
 dol_check --relink PASS sha1 858aff88532e56d7ac8be18c2ff01ed313f42812
 VERIFIED 100 (fn_8007C534); FLAG CHANGE (cflags_game += -use_lmw_stmw on)
+2026-10-06	Landed 3 more game TUs at 100: fn_80011968 (88B), fn_80016EE8 (88B), fn_8007C534 already counted; net new this commit fn_80011968 + fn_80016EE8
+__register_global_object sinit functions are writable as plain C: literal store sequence + extern decl of __register_global_object(void*, void*, void*); mwcc char bitfields pack MSB-first so to place a 6-bit field at byte bits 26-31 declare the 1-bit fields BEFORE it (fn_8001EE58 lesson, unit itself still parked)
+dol_check --relink PASS sha1 858aff88532e56d7ac8be18c2ff01ed313f42812
+VERIFIED 100
+2026-10-06	Parked 4 game-band units after real effort: fn_80019558 (100B), fn_8001EE58 (148B), fn_80033080 (120B), fn_800732BC (216B)
+fn_80019558: original materializes 4 address regs (addi r8-r11 incl. addi r8,r4,0) where every C shape tried folds to single-base displacements; 4th target is base+0x16C not array stride 0x168, so not a plain array; fn_8001EE58: 13 diffs remain, all register-numbering (r4/r5, r3/r0) - VR allocation order not reproduced; fn_80033080: ref keeps base ptr live across call in r31 with +4(r6)/+4(r7) addressing, source shape not found; fn_800732BC: 20+ diffs, ref reuses r0/r3/r6 for 3 values across non-adjacent statements
+maskcmp.py /tmp/game1_probe/maskcmp.py masked compare; trial objects in /tmp/game1_probe/v58
+PARKED
