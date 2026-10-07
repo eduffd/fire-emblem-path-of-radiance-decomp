@@ -4,16 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`), statically linked into `sys/main.dol`. Built on decomp-toolkit (dtk) and the encounter/dtk-template structure (`configure.py` + ninja + objdiff). Compiler is CodeWarrior GC/1.3.2 (profiled per lib as MWCC GC/1.2.5n; see `docs/mwcc-codegen.md`).
+Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`), statically linked into `sys/main.dol`. Built on decomp-toolkit (dtk) and the encounter/dtk-template structure (`configure.py` + ninja + objdiff). Compiler is CodeWarrior GC, per lib: game `GC/2.7`, Runtime.PPCEABI.H `GC/2.5`, SDK libs `GC/1.2.5n` — pick via per-lib `mw_version` in `configure.py` (see `docs/mwcc-codegen.md`). Linker is `GC/1.3.2`.
+
+Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`); `gh` CLI is authenticated for PRs/issues.
 
 ## Build / verify
 
 ```sh
 python3 configure.py                                 # regenerate build.ninja + objdiff.json; validates splits + units.toml edits
+python3 configure.py progress                        # live progress breakdown
 ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed regions (--json for agents)
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
-python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate, evidence in .verify/ (see docs/gate.md)
+python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
 ```
 
 `config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL at the last documented delta (the 8 THPAudio bytes). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The gate, the seal, and the workflow live in `docs/gate.md`.
@@ -24,7 +27,7 @@ The core loop for matching new code (details in the `/match` skill):
 
 1. Pick a target with `python3 -m tools.fe9.status`.
 2. Add a split in `config/GFEE01/splits.txt`; `python3 configure.py` validates the edit immediately.
-3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`.
+3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`. A data claim must absorb the owning object's whole auto fragment, including trailing padding — dtk rejects partial absorption, and under-covered footprints are the most common failure.
 4. Register it in `configure.py` as `Object(Matching, "<path>.c")` in `config.libs`; then `python3 configure.py && ninja`.
 5. Iterate with objdiff (`objdiff.json` desktop app, `build/GFEE01/report.json`, `tools/o2dol.py`); those are debugging tools. Accept only with `dol_check.py --relink` PASS.
 6. Record durable findings in `DECISIONS.tsv`; after a batch, re-seal, confirm `ninja` green, then gate (`docs/gate.md`).
@@ -37,8 +40,9 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 - Never delete `build/GFEE01/obj` (dtk-extracted reference objects) or `build/GFEE01/src` for a clean probe; remove only `build/GFEE01/config.json`.
 - On Apple Silicon, mwcc runs under wibo via Rosetta. Do not use wine or Docker. wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh `eval` (it mangles quoted pragmas).
 - `config.shift_jis = False` is deliberate: sjiswrap crashes under wibo on macOS. Re-enabling it breaks the build.
+- In worktrees, make `orig` an *uncommitted* symlink to the main checkout's dump. Never commit a symlink named `orig`: a committed one merged once replaced the real dump dir with a self-loop (DECISIONS row 129). `.gitignore` lists bare `orig` because `orig/` doesn't match symlinks.
 - The disc's FST/data files are scrambled; don't read game data files directly from the dump.
-- `mw_comment_version: 11` and `linker_version "GC/1.3.2"` are provisional. Refine once the exact toolchain version is confirmed.
+- `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only `linker_version "GC/1.3.2"` (in `config/GFEE01/config.yml`) remains provisional.
 
 ## Conventions
 

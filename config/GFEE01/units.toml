@@ -31,7 +31,7 @@ evidence = "DECISIONS row 74 (split renamed Odemustubs.c + EXI.c); row 41 (claim
 ["MetroTRK/metrotrk.s"]
 status = "parked"
 reason = "no public source at FE9 vintage; melee TRK structurally smaller (18764B vs 25080B) and lacks custconn layer; Wii TRK sizes diverge"
-evidence = "DECISIONS row 75 (parked 25096B; recon metrotrk/recon.md)"
+evidence = "DECISIONS row 75 (parked 25096B; recon at ~/.claude/orchestrate/fe9-decomp/evidence/metrotrk/recon.md, outside the repo)"
 
 # Dead in the DOL: sources kept in tree, never registered. Group tables name
 # individual units that must resolve to NOTHING in splits.txt/configure.py.
