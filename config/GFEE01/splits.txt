@@ -349,6 +349,9 @@ Runtime.PPCEABI.H/abort_exit.c:
 Runtime.PPCEABI.H/ansi_files.c:
 	.text       start:0x8022D4C8 end:0x8022D5E0
 
+Runtime.PPCEABI.H/abs.c:
+	.text       start:0x80230BBC end:0x80230BDC
+
 Runtime.PPCEABI.H/buffer_io.c:
 	.text       start:0x80230BDC end:0x80230CD4
 
