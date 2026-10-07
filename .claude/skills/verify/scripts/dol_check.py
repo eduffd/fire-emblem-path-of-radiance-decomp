@@ -25,8 +25,8 @@ from tools.fe9 import dol, registry, report, worktree  # noqa: E402 (repo root, 
 
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
 BUILD = ROOT / "build/GFEE01/main.dol"
-# One owner for the dump SHA-1 (tools/fe9/worktree.py); config.yml carries
-# dtk's own copy of the same fact and is not touched (dtk-owned format).
+# config/GFEE01/config.yml carries dtk's own copy of this SHA-1; dtk owns
+# that format, so the duplication stays.
 ORIG_SHA = worktree.DUMP_SHA
 # Documented deltas come from config/GFEE01/units.toml (via the registry):
 # THPAudio li r?, 0 (build) vs li r?, -1 (orig), 2 bytes per instruction,
