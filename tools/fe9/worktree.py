@@ -10,10 +10,17 @@ path named `orig`, keeps build/GFEE01 private, and writes one gitignored
 globbing those records; there is no parent-side registry.
 
 Usage:
-  python3 -m tools.fe9.worktree new <name> [--base REF] [--warm] [--detach]
+  python3 -m tools.fe9.worktree new <name> [--base REF] [--no-warm] [--detach]
   python3 -m tools.fe9.worktree list
   python3 -m tools.fe9.worktree remove <name> [--discard]
   python3 -m tools.fe9.worktree provision --dol <path/to/main.dol>
+
+Warm default (P5, measured on a 16 GB / 10-core MacBook Air): a full cold
+build is 8.6-13.2 s wall, so `new` warms by default and --no-warm skips it.
+Two cold builds run IN PARALLEL interfere at the resource-heavy edges (one
+link or dtk split of the pair was SIGKILLed in both trials; compiles never
+failed) — provision serially, or rerun: warm is idempotent and the rerun
+is green in 4.5-8.1 s. Every completed DOL was byte-identical (858aff88...).
 """
 import hashlib
 import json
@@ -132,7 +139,7 @@ def warm(root: Path) -> None:
             refuse(f"warm build failed at {label}:\n{out[-2000:]}")
 
 
-def new(name: str, base: str = "HEAD", warm_build: bool = False,
+def new(name: str, base: str = "HEAD", warm_build: bool = True,
         detach: bool = False, root: Path = ROOT) -> Path:
     if "/" in name or name in ("", ".", ".."):
         refuse(f"invalid worktree name {name!r}")
@@ -331,13 +338,15 @@ def main(argv: list[str]) -> int:
         return 2 if not argv else 0
     cmd, rest = argv[0], argv[1:]
     if cmd == "new":
-        name, base, warm_build, detach = "fleet", "HEAD", False, False
+        name, base, warm_build, detach = "fleet", "HEAD", True, False
         it = iter(rest)
         for a in it:
             if a == "--base":
                 base = next(it)
             elif a == "--warm":
                 warm_build = True
+            elif a == "--no-warm":
+                warm_build = False
             elif a == "--detach":
                 detach = True
             else:
