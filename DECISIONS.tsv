@@ -93,3 +93,7 @@ VERIFIED 100
 Masked-reloc compare against dtk-extracted reference objects (build/GFEE01/obj/auto_*.o .rela.text) is the fast per-TU check; register-numbering follows VR creation order so source statement grouping per target matters (fn_8005ADE4 grouped per-base matched, interleaved did not)
 report.json 100 all 4; dol_check --relink PASS sha1 858aff88532e56d7ac8be18c2ff01ed313f42812
 VERIFIED 100
+2026-10-06	Landed game/fn_8007C534.c at 100 (176B sinit-style table fill + .ctors)
+Game flags need -use_lmw_stmw on (fn_800732BC original uses inline stmw/lmw; without the flag mwcc emits _savegpr_26 calls); maskcmp must compare reloc SYMBOL targets, not just masked immediates - a register-swap with swapped reloc targets passes byte-compare and drifts the DOL (fn_8007C534 r31/r12 case)
+dol_check --relink PASS sha1 858aff88532e56d7ac8be18c2ff01ed313f42812
+VERIFIED 100 (fn_8007C534); FLAG CHANGE (cflags_game += -use_lmw_stmw on)
