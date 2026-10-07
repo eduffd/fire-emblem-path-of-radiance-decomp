@@ -412,7 +412,20 @@ Runtime.PPCEABI.H/ctype.c:
 	.data       start:0x8029E8A8 end:0x8029EBA8
 
 Runtime.PPCEABI.H/direct_io.c:
-	.text       start:0x80230D04 end:0x80231010
+	.text       start:0x80230D04 end:0x8023108C
+
+Runtime.PPCEABI.H/num2str.c:
+	.text       start:0x8023108C end:0x80231178
+
+Runtime.PPCEABI.H/file_io.c:
+	.text       start:0x80231178 end:0x8023146C
+
+Runtime.PPCEABI.H/FILE_POS.c:
+	.text       start:0x8023146C end:0x8023182C
+
+Runtime.PPCEABI.H/mbstring.c:
+	.text       start:0x8023182C end:0x80231944
+	.sdata2     start:0x8036BDF8 end:0x8036BDFC
 
 Runtime.PPCEABI.H/mem.c:
 	.text       start:0x80231944 end:0x80231AB4
@@ -420,8 +433,29 @@ Runtime.PPCEABI.H/mem.c:
 Runtime.PPCEABI.H/mem_funcs.c:
 	.text       start:0x80231AB4 end:0x80231D84
 
+Runtime.PPCEABI.H/misc_io.c:
+	.text       start:0x80231D84 end:0x80231D94
+
+Runtime.PPCEABI.H/printf.c:
+	.text       start:0x80231D94 end:0x80234048
+	.rodata     start:0x80282C60 end:0x80282C88
+	.data       start:0x8029EBE0 end:0x8029EE0C
+	.sdata      start:0x80367060 end:0x80367068
+	.sdata2     start:0x8036BE00 end:0x8036BE08
+
+Runtime.PPCEABI.H/scanf.c:
+	.text       start:0x80234048 end:0x802340D8
+
+Runtime.PPCEABI.H/signal.c:
+	.text       start:0x802340D8 end:0x80234198
+	.bss        start:0x8033E170 end:0x8033E188
+
 Runtime.PPCEABI.H/string.c:
 	.text       start:0x80234198 end:0x80234524
+
+Runtime.PPCEABI.H/strtoul.c:
+	.text       start:0x802355BC end:0x802359F4
+	.data       start:0x8029EE10 end:0x8029EE54
 
 Runtime.PPCEABI.H/wchar_io.c:
 	.text       start:0x802359F4 end:0x80235A7C

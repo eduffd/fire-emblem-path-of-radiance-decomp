@@ -441,7 +441,7 @@ def build_config(args=None) -> ProjectConfig:
         },
         {
             "lib": "Runtime.PPCEABI.H",
-            "mw_version": "GC/2.0",
+            "mw_version": "GC/2.5",
             "cflags": cflags_runtime,
             "progress_category": "sdk",  # str | List[str]
             "objects": [
@@ -457,7 +457,16 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/ctype.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/mem.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/mem_funcs.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/num2str.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/file_io.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/FILE_POS.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/mbstring.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/misc_io.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/printf.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/scanf.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/signal.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/strtoul.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/critical_regions.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/abort_exit.c", cflags=cflags_msl),
