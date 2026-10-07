@@ -30,3 +30,6 @@ objdiff.json
 
 # verify-skill evidence
 .verify/
+
+# Fleet worktree records (tools/fe9/worktree.py)
+.fe9-worktree.json

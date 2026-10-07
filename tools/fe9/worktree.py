@@ -220,7 +220,14 @@ def remove(name: str, discard: bool = False, root: Path = ROOT) -> None:
     rc, out = sh(["git", "-C", root, "worktree", "remove", "--force", wt])
     if rc != 0:
         refuse(f"git worktree remove failed:\n{out}")
-    print(f"removed {wt}")
+    if not discard:
+        print(f"removed {wt}")
+        return
+    branch = f"fleet/{name}"
+    rc, out = sh(["git", "-C", root, "branch", "-D", branch])
+    if rc != 0:
+        refuse(f"removed {wt} but failed to delete branch {branch}:\n{out}")
+    print(f"removed {wt} and branch {branch}")
 
 
 def provision(dol_file: Path, root: Path = ROOT) -> None:
