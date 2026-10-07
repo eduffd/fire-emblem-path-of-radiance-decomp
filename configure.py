@@ -371,6 +371,7 @@ def build_config(args=None) -> ProjectConfig:
         "-char signed",
         "-fp_contract on",
         "-str pool,readonly",
+        "-sdatathreshold 8",
         "-common off",
         "-i include",
         "-i include/libc",
@@ -429,6 +430,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/critical_regions.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/abort_exit.c", cflags=cflags_msl),
             ],
         },
         {
