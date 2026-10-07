@@ -150,19 +150,20 @@ def canary_check(root: Path) -> int:
                  f"configure.py builds game with {lib['mw_version']}: "
                  f"re-pin the canary (P3) or fix the lib")
     src = root / g["source"]
-    out = Path(tempfile.mkdtemp(prefix="fe9-canary-")) / "canary.o"
-    # dtk stores cflags as "flag value" elements ("-proc gekko"); shlex
-    # expands them (and the quoted pragmas) into real argv tokens.
-    flags = [tok for f in lib["cflags"] for tok in shlex.split(f)]
-    cmd = (["build/tools/wibo",
-            f"build/compilers/{g['mw_version']}/mwcceppc.exe",
-            *flags, "-c", str(src.relative_to(root)), "-o", str(out)])
-    t0 = time.monotonic()
-    rc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
-    if rc.returncode != 0 or not out.exists():
-        sys.exit(f"canary compile failed under {g['mw_version']}:\n"
-                 f"{rc.stdout}\n{rc.stderr}")
-    got = hashlib.sha1(out.read_bytes()).hexdigest()
+    with tempfile.TemporaryDirectory(prefix="fe9-canary-") as tmpdir:
+        out = Path(tmpdir) / "canary.o"
+        # dtk stores cflags as "flag value" elements ("-proc gekko"); shlex
+        # expands them (and the quoted pragmas) into real argv tokens.
+        flags = [tok for f in lib["cflags"] for tok in shlex.split(f)]
+        cmd = (["build/tools/wibo",
+                f"build/compilers/{g['mw_version']}/mwcceppc.exe",
+                *flags, "-c", str(src.relative_to(root)), "-o", str(out)])
+        t0 = time.monotonic()
+        rc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+        if rc.returncode != 0 or not out.exists():
+            sys.exit(f"canary compile failed under {g['mw_version']}:\n"
+                     f"{rc.stdout}\n{rc.stderr}")
+        got = hashlib.sha1(out.read_bytes()).hexdigest()
     dt = time.monotonic() - t0
     if got == g["expected_sha1"]:
         print(f"canary OK: {g['mw_version']} object SHA-1 matches the pin "
@@ -178,7 +179,9 @@ def canary_check(root: Path) -> int:
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "--canary":
         return canary_check(_ROOT)
-    return 1 if banner_check(_ROOT, list(argv))[0] else 0
+    mismatches, checked = banner_check(_ROOT, list(argv))
+    print(f"{checked} module(s) checked, {mismatches} mismatch(es)")
+    return 1 if mismatches else 0
 
 
 if __name__ == "__main__":

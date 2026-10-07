@@ -14,10 +14,11 @@ prints a ready-to-paste row.
 
 Usage: python3 -m tools.fe9.seal
 """
-import subprocess
 import sys
 import time
 from pathlib import Path
+
+from tools.fe9 import worktree
 
 ROOT = Path(__file__).resolve().parents[2]
 DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
@@ -29,9 +30,8 @@ EXPECTED_LINE_SUFFIX = "  build/GFEE01/main.dol\n"
 
 
 def sh(cmd: list) -> tuple[int, str]:
-    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True,
-                       cwd=str(ROOT))
-    return r.returncode, (r.stdout + r.stderr).strip()
+    # worktree.py owns the runner; the seal always runs at the repo root.
+    return worktree.sh(cmd, cwd=ROOT)
 
 
 def main() -> int:

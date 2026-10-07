@@ -35,13 +35,17 @@ Usage: python3 -m tools.fe9.gate --base <ref> [--name label]
 import argparse
 import re
 import shutil
-import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from tools.fe9 import dol, inputs, registry, report, worktree
+
+# One owner each (worktree.py): gate carried a second copy of the subprocess
+# runner and the mwcc-edge regex helper (the hand-synced-list class).
+sh = worktree.sh
+first_mwcc_target = worktree.first_mwcc_target
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
@@ -70,20 +74,6 @@ class Lane:
     status: str  # PASS | FAIL | SKIPPED
     detail: str
     evidence: str = ""
-
-
-def sh(cmd, cwd=None) -> tuple[int, str]:
-    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True,
-                       cwd=str(cwd) if cwd else None)
-    return r.returncode, (r.stdout + r.stderr).strip()
-
-
-def first_mwcc_target(build_ninja: Path) -> str | None:
-    for line in build_ninja.read_text().splitlines():
-        m = re.match(r"^build (\S+\.o): (mwcc\S*)\b", line)
-        if m:
-            return m.group(1)
-    return None
 
 
 # --- lanes (each returns a Lane) -------------------------------------------
