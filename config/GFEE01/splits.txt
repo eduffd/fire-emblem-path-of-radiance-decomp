@@ -343,6 +343,10 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.ctors      start:0x80267A80 end:0x80267A84
 	.dtors      start:0x80267B40 end:0x80267B48
 
+Runtime.PPCEABI.H/GCN_mem_alloc.c:
+	.text       start:0x8022CDD0 end:0x8022CE88
+	.rodata     start:0x80282AE8 end:0x80282B60
+
 Runtime.PPCEABI.H/abort_exit.c:
 	.text       start:0x8022CE88 end:0x8022D014
 

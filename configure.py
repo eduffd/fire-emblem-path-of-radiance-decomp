@@ -378,6 +378,12 @@ def build_config(args=None) -> ProjectConfig:
         f"-i build/{config.version}/include",
     ]
 
+    # GCN_mem_alloc.c needs unpooled strings (.rodata separates the two
+    # InitDefaultHeap literals with 4-byte alignment, no pool blob) but the
+    # same codegen otherwise; -rostr keeps literals in .rodata without pooling.
+    cflags_msl_rostr = [x for x in cflags_msl if x != "-str pool,readonly"]
+    cflags_msl_rostr.append("-rostr")
+
     # REL flags
     # Unused while FE9 has no REL modules.
     cflags_rel = [
@@ -433,6 +439,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/abort_exit.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/ansi_files.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/abs.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/GCN_mem_alloc.c", cflags=cflags_msl_rostr),
             ],
         },
         {
