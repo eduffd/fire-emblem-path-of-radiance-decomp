@@ -47,7 +47,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import dol, registry, report
+from tools.fe9 import dol, inputs, registry, report
 
 ROOT = Path(__file__).resolve().parents[2]
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
@@ -55,10 +55,6 @@ BUILD_DOL = ROOT / "build/GFEE01/main.dol"
 REPORT_PATH = ROOT / "build/GFEE01/report.json"
 SRC_OBJECTS = ROOT / "build/GFEE01/src"  # compiled-from-src objects ONLY
 DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
-CONTENT_PATHS = ("src/", "include/")
-CONTENT_FILES = ("config/GFEE01/splits.txt",)
-STAGING_EXACT = ("build.ninja", "objdiff.json", "compile_commands.json")
-STAGING_PREFIX = (".firecrawl/", ".verify/", "extracted/", "orig/")
 LANE_RULES = {
     1: "base build reproduces (clean worktree, report totals)",
     2: "whole-DOL identity vs orig with exactly the documented deltas",
@@ -291,8 +287,7 @@ def lane7_coverage(ctx) -> Lane:
     if rc != 0:
         return Lane(7, "SKIPPED", f"git diff vs {ctx['base']} failed: {out[:200]}")
     changed = [l for l in out.splitlines() if l.strip()]
-    content = [p for p in changed
-               if p.startswith(CONTENT_PATHS) or p in CONTENT_FILES]
+    content = [p for p in changed if inputs.is_content_input(p)]
     base_rep = report.Report.load(ctx["wt"] / "build/GFEE01/report.json")
     delta = ctx["report"].matched_code - base_rep.matched_code
     ev = (f"changed files vs {ctx['base']}: {len(changed)}\n"
@@ -357,8 +352,8 @@ def lane11_staging(ctx) -> Lane:
     rc, out = sh(["git", "-C", ROOT, "diff", "--cached", "--name-only"])
     if rc != 0:
         return Lane(11, "FAIL", f"git diff --cached failed: {out[:200]}")
-    bad = [p for p in (l.strip() for l in out.splitlines()) if p and (
-        p in STAGING_EXACT or p.startswith(STAGING_PREFIX))]
+    bad = [p for p in (l.strip() for l in out.splitlines())
+           if p and inputs.is_never_stage(p)]
     if bad:
         return Lane(11, "FAIL", f"{len(bad)} generated/scratch path(s) staged",
                     "\n".join(bad))

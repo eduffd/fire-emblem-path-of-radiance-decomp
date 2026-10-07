@@ -12,7 +12,9 @@ Usage: python3 -m tools.fe9.status [--json | --update-readme]
        configure.py progress delegates here (same output).
 """
 import argparse
+import hashlib
 import json
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -64,19 +66,11 @@ def derive(root: Path) -> dict:
                 "evidence": entry.get("evidence", ""),
             })
 
-    stale = None
+    stale = _stale_oracle(root, rep_path)
+    dol_sha = None
     dol_path = root / "build/GFEE01/main.dol"
     if dol_path.exists():
-        # Second granularity: the report is written from the DOL, so its
-        # sub-second mtime always trails; only a whole-second gap is stale.
-        if int(rep_path.stat().st_mtime) < int(dol_path.stat().st_mtime):
-            stale = {
-                "report_mtime": datetime.fromtimestamp(
-                    rep_path.stat().st_mtime).isoformat(timespec="minutes"),
-                "dol_mtime": datetime.fromtimestamp(
-                    dol_path.stat().st_mtime).isoformat(timespec="minutes"),
-                "fix": "ninja build/GFEE01/report.json",
-            }
+        dol_sha = hashlib.sha1(dol_path.read_bytes()).hexdigest()
 
     unclaimed = [{"section": r.section, "start": f"0x{r.start:X}",
                   "end": f"0x{r.end:X}", "size": r.end - r.start}
@@ -105,8 +99,45 @@ def derive(root: Path) -> dict:
         "documented_deltas": deltas,
         "unclaimed": unclaimed,
         "stale": stale,
+        "dol_sha": dol_sha,
         "caveat": SIZE_CAVEAT,
     }
+
+
+def _stale_oracle(root: Path, rep_path: Path) -> dict | None:
+    """Asks the build graph, not the clock: `ninja -n` plans the rebuild of
+    report.json and prints work iff the report is out of date. The former
+    whole-second mtime heuristic blessed a stale report after a branch
+    switch (mtimes are meaningless there); the dry-run oracle answers the
+    same question correctly. The mtimes stay in the payload as evidence."""
+    if not (root / "build.ninja").exists():
+        return None
+    r = subprocess.run(["ninja", "-n", "build/GFEE01/report.json"],
+                       capture_output=True, text=True, cwd=str(root))
+    mtimes = {
+        "report_mtime": datetime.fromtimestamp(
+            rep_path.stat().st_mtime).isoformat(timespec="minutes"),
+    }
+    dol = root / "build/GFEE01/main.dol"
+    if dol.exists():
+        mtimes["dol_mtime"] = datetime.fromtimestamp(
+            dol.stat().st_mtime).isoformat(timespec="minutes")
+    if r.returncode != 0:
+        return {**mtimes,
+                "oracle": "ninja -n build/GFEE01/report.json",
+                "oracle_error": (r.stdout + r.stderr).strip()[:500],
+                "fix": "python3 configure.py && ninja "
+                       "build/GFEE01/report.json"}
+    # ninja's own informational lines ("ninja: no work to do.") ride on
+    # stdout; real pending edges are the planned command lines.
+    pending = [l for l in r.stdout.splitlines()
+               if l.strip() and not l.strip().startswith("ninja:")]
+    if pending:
+        return {**mtimes,
+                "oracle": "ninja -n build/GFEE01/report.json",
+                "pending": len(pending),
+                "fix": "ninja build/GFEE01/report.json"}
+    return None
 
 
 def _b(n: int) -> str:
@@ -135,9 +166,13 @@ def render_text(m: dict) -> str:
                f"{_b(c['tiled_code_bytes'])} "
                f"(objdiff total_code differs by {c['objdiff_total_delta']}B)")
     if c["report_delta"]:
-        out.append(f"WARNING: claimed units' matched_code sums to "
-                   f"{_b(c['measured_matched'])}, {c['report_delta']:+d} vs the "
-                   f"report global: the join is out of sync")
+        out.append(f"!!! CONSISTENCY WARNING: claimed units' matched_code "
+                   f"sums to {_b(c['measured_matched'])}, "
+                   f"{c['report_delta']:+d} vs the report global "
+                   f"({_b(m['matched_code'])}): the join is out of sync")
+        out.append("    Do not trust the per-unit numbers on this screen "
+                   "until the report is rebuilt; fix: "
+                   "ninja build/GFEE01/report.json, then re-run status")
     out.append("")
     out.append("Breakdown:")
     for status in STATUS_ORDER:
@@ -169,11 +204,18 @@ def render_text(m: dict) -> str:
         out.append(f"  {_region(r)}")
     if len(m["unclaimed"]) > 5:
         out.append(f"  ... and {len(m['unclaimed']) - 5} more")
+    out.append(f"DOL sha1: {m['dol_sha'] or '(build/GFEE01/main.dol absent)'}")
     if m["stale"]:
+        s = m["stale"]
         out.append("")
-        out.append(f"STALE: build/GFEE01/report.json ({m['stale']['report_mtime']}) "
-                   f"is older than build/GFEE01/main.dol "
-                   f"({m['stale']['dol_mtime']}): run: {m['stale']['fix']}")
+        out.append(f"STALE: build/GFEE01/report.json is out of date per the "
+                   f"build-graph oracle ({s.get('oracle', 'ninja -n')}; "
+                   f"report {s.get('report_mtime', '?')}"
+                   + (f", dol {s['dol_mtime']}" if 'dol_mtime' in s else "")
+                   + (f", {s['pending']} edges pending" if 'pending' in s else "")
+                   + (f"; oracle error: {s['oracle_error']}"
+                      if 'oracle_error' in s else "")
+                   + f"): run: {s['fix']}")
     return "\n".join(out)
 
 

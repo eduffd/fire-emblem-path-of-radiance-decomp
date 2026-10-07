@@ -4,8 +4,11 @@ lessons surface here, at edit time, instead of at a milestone gate)."""
 import sys
 from pathlib import Path
 
-from tools.fe9 import dol, registry
+from tools.fe9 import decisions, dol, registry
 from tools.fe9.registry import Region
+
+SYMBOLS = "config/GFEE01/symbols.txt"
+_COMMENT_LINE = ("#", "//")
 
 
 def _fmt(r: Region) -> str:
@@ -16,17 +19,39 @@ def _overlaps(a: Region, b: Region) -> bool:
     return a.start < b.end and b.start < a.end
 
 
+def symbols_comment_lines(root: Path) -> list[str]:
+    """Whole-line comments in symbols.txt (docs/symbols.md: dtk permits them
+    but drops them on regenerate). Trailing `// type:...` attribute blocks
+    are symbol syntax, not comments, and are untouched."""
+    errors = []
+    path = root / SYMBOLS
+    if not path.exists():
+        return errors
+    for i, line in enumerate(path.read_text().splitlines(), start=1):
+        stripped = line.lstrip()
+        if stripped.startswith(_COMMENT_LINE):
+            errors.append(
+                f"{SYMBOLS} line {i} is a comment line: {stripped[:60]!r}\n"
+                f"    fix: dtk drops comments on regenerate; record the "
+                f"fact in units.toml")
+    return errors
+
+
 def validate(config, root: Path) -> None:
     """Fails configure on: (1) overlapping claimed regions, (2) a claim
     partially straddling a dtk auto region: absorb the whole fragment or
     none (rows 69/70), (3) a registered object with no split region,
     (4) a units.toml name resolving to nothing (dead names must resolve to
-    nothing), (5) documented_diffs outside the unit's claimed region (row 41).
+    nothing), (5) documented_diffs outside the unit's claimed region (row 41),
+    (6) a comment line in symbols.txt (dtk drops them on regenerate),
+    (7) a units.toml evidence field citing a DECISIONS row that does not
+    resolve, (8) units.toml text citing a src/ or include/ path that does
+    not exist (DECISIONS row 81's shape).
     """
     splits = registry.parse_splits(root)
     ann = registry.load_annotations(root)
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
-    errors = []
+    errors = symbols_comment_lines(root) + decisions.validate(root, ann)
 
     all_claims = [(name, r) for name, rs in splits.items() for r in rs]
     for i, (n1, r1) in enumerate(all_claims):
