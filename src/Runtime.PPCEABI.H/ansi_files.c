@@ -2,7 +2,7 @@
 
 extern int fn_80231178(FILE* file);
 extern int fn_802312B0(FILE* file);
-extern void fn_8022D014(void* ptr);
+void free(void* ptr);
 void __begin_critical_region(int level);
 void __end_critical_region(int level);
 
@@ -21,7 +21,7 @@ void __close_all(void) {
         p = (FILE*)p->next;
 
         if (plast->char_buffer) {
-            fn_8022D014(plast);
+            free(plast);
         } else {
             plast->file_mode.file_kind = __unavailable_file;
 

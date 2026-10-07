@@ -440,6 +440,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/ansi_files.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/abs.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/GCN_mem_alloc.c", cflags=cflags_msl_rostr),
+                Object(Matching, "Runtime.PPCEABI.H/malloc.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/alloc.c", cflags=cflags_msl),
             ],
         },
         {

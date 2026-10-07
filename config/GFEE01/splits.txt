@@ -350,6 +350,13 @@ Runtime.PPCEABI.H/GCN_mem_alloc.c:
 Runtime.PPCEABI.H/abort_exit.c:
 	.text       start:0x8022CE88 end:0x8022D014
 
+Runtime.PPCEABI.H/malloc.c:
+	.text       start:0x8022D014 end:0x8022D084
+
+Runtime.PPCEABI.H/alloc.c:
+	.text       start:0x8022D084 end:0x8022D4C8
+	.rodata     start:0x80282B60 end:0x80282B78
+
 Runtime.PPCEABI.H/ansi_files.c:
 	.text       start:0x8022D4C8 end:0x8022D5E0
 
