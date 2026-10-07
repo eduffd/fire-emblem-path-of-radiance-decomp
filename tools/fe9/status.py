@@ -19,7 +19,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from tools.fe9 import registry, report
+from tools.fe9 import commits, registry, report
+
+_HOOKS_HINT = ("hooks not installed (run: python3 -m tools.fe9.commits "
+               "install)")
 
 CODE_SECTIONS = (".init", ".text")
 README_START = "<!-- status:start -->"
@@ -72,6 +75,9 @@ def derive(root: Path) -> dict:
     if dol_path.exists():
         dol_sha = hashlib.sha1(dol_path.read_bytes()).hexdigest()
 
+    handoff = commits.handoff(root, "main")
+    head_v = commits.head_verdict(root)
+
     unclaimed = [{"section": r.section, "start": f"0x{r.start:X}",
                   "end": f"0x{r.end:X}", "size": r.end - r.start}
                  for r in sorted(us.unclaimed, key=lambda r: -(r.end - r.start))]
@@ -100,6 +106,9 @@ def derive(root: Path) -> dict:
         "unclaimed": unclaimed,
         "stale": stale,
         "dol_sha": dol_sha,
+        "handoff": handoff,
+        "head_verdict": head_v,
+        "hooks_installed": commits.hooks_installed(root),
         "caveat": SIZE_CAVEAT,
     }
 
@@ -157,6 +166,16 @@ def render_text(m: dict) -> str:
     out.append("FE9 decomp status")
     out.append("Derived from configure.py + config/GFEE01/splits.txt + "
                "config/GFEE01/units.toml + build/GFEE01/report.json.")
+    hv = m["head_verdict"]
+    out.append(f"HEAD verdict: {hv['sha']}  {hv['verdict']}")
+    if not m["hooks_installed"]:
+        out.append(_HOOKS_HINT)
+    if m["handoff"]:
+        out.append("")
+        out.append(f"HANDOFF: {len(m['handoff'])} unverified commit(s) "
+                   "beneath main (wip or no verdict on build inputs):")
+        for h in m["handoff"]:
+            out.append(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
     out.append("")
     out.append(f"Matched code: {_b(m['matched_code'])} / {_b(m['total_code'])} "
                f"({m['matched_percent']:.2f}%)  [build/GFEE01/report.json]")
