@@ -15,12 +15,9 @@ Usage:
   python3 -m tools.fe9.worktree remove <name> [--discard]
   python3 -m tools.fe9.worktree provision --dol <path/to/main.dol>
 
-Warm default (P5, measured on a 16 GB / 10-core MacBook Air): a full cold
-build is 8.6-13.2 s wall, so `new` warms by default and --no-warm skips it.
-Two cold builds run IN PARALLEL interfere at the resource-heavy edges (one
-link or dtk split of the pair was SIGKILLed in both trials; compiles never
-failed): provision serially, or rerun. Warm is idempotent and the rerun
-is green in 4.5-8.1 s. Every completed DOL was byte-identical (858aff88...).
+`new` warms by default (--no-warm skips): a cold build is seconds, and
+commit-time checks want a warm tree. Two parallel warm runs can trip a
+resource-heavy edge (link or dtk split); warm is idempotent, so rerun.
 """
 import hashlib
 import json
