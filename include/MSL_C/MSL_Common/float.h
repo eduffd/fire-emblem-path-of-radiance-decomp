@@ -1,6 +1,8 @@
 #ifndef _MSL_COMMON_FLOAT_H
 #define _MSL_COMMON_FLOAT_H
 
+#include "MSL_C/MSL_Common_Embedded/Math/fdlibm.h"
+
 #define FP_SNAN      0
 #define FP_QNAN      1
 #define FP_INFINITE  2
@@ -9,9 +11,6 @@
 #define FP_SUBNORMAL 5
 
 #define FP_NAN FP_QNAN
-
-#define __HI(x) (*(int *)&(x))
-#define __LO(x) (*(1 + (int *)&(x)))
 
 #define fpclassify(x)                                                          \
 	((sizeof(x) == sizeof(float)) ? __fpclassifyf(x) : __fpclassifyd(x))
@@ -22,11 +21,18 @@
 #define isinf(x)    ((fpclassify(x) == FP_INFINITE))
 
 #define __signbitf(x) ((int)(__HI(x) & 0x80000000))
+
+// TODO: OK?
 #define __signbitd(x) ((int)(__HI(x) & 0x80000000))
+
+extern unsigned long __float_nan[];
+extern unsigned long __float_huge[];
+extern unsigned long __float_max[];
+extern unsigned long __float_epsilon[];
 
 inline int __fpclassifyf(float __value)
 {
-	unsigned long integer = *(unsigned long *)&__value;
+	unsigned long integer = *(unsigned long*)&__value;
 
 	switch (integer & 0x7f800000) {
 	case 0x7f800000:
@@ -66,6 +72,21 @@ inline int __fpclassifyd(double __value)
 	return FP_NORMAL;
 }
 
-#define DBL_MANT_DIG 53
+#define FLT_MANT_DIG   24
+#define FLT_DIG        6
+#define FLT_MIN_EXP    (-125)
+#define FLT_MIN_10_EXP (-37)
+#define FLT_MAX_EXP    128
+#define FLT_MAX_10_EXP 38
 
-#endif
+//#define FLT_MAX     3.40282346638528860e+38f
+#define FLT_EPSILON 1.1920928955078125e-07f
+
+#define DBL_MANT_DIG   53
+#define DBL_DIG        15
+#define DBL_MIN_EXP    (-1021)
+#define DBL_MIN_10_EXP (-308)
+#define DBL_MAX_EXP    1024
+#define DBL_MAX_10_EXP 308
+
+#endif /* _MSL_COMMON_FLOAT_H */
