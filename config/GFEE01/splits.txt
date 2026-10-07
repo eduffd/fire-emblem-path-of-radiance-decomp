@@ -375,8 +375,37 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.ctors      start:0x80267A80 end:0x80267A84
 	.dtors      start:0x80267B40 end:0x80267B48
 
+Runtime.PPCEABI.H/GCN_mem_alloc.c:
+	.text       start:0x8022CDD0 end:0x8022CE88
+	.rodata     start:0x80282AE8 end:0x80282B60
+
+Runtime.PPCEABI.H/abort_exit.c:
+	.text       start:0x8022CE88 end:0x8022D014
+
+Runtime.PPCEABI.H/malloc.c:
+	.text       start:0x8022D014 end:0x8022D084
+
+Runtime.PPCEABI.H/alloc.c:
+	.text       start:0x8022D084 end:0x8022D4C8
+	.rodata     start:0x80282B60 end:0x80282B78
+
+Runtime.PPCEABI.H/ansi_files.c:
+	.text       start:0x8022D4C8 end:0x8022D5E0
+
+Runtime.PPCEABI.H/dec2num.c:
+	.text       start:0x8022D5E0 end:0x8022E660
+	.rodata     start:0x80282B78 end:0x80282C58
+	.data       start:0x8029E740 end:0x8029E780
+	.sdata2     start:0x8036BDD0 end:0x8036BDF8
+
+Runtime.PPCEABI.H/abs.c:
+	.text       start:0x80230BBC end:0x80230BDC
+
 Runtime.PPCEABI.H/buffer_io.c:
 	.text       start:0x80230BDC end:0x80230CD4
+
+Runtime.PPCEABI.H/critical_regions.c:
+	.text       start:0x80230CD4 end:0x80230CE0
 
 Runtime.PPCEABI.H/ctype.c:
 	.text       start:0x80230CE0 end:0x80230D04

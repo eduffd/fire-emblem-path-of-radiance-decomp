@@ -371,11 +371,18 @@ def build_config(args=None) -> ProjectConfig:
         "-char signed",
         "-fp_contract on",
         "-str pool,readonly",
+        "-sdatathreshold 8",
         "-common off",
         "-i include",
         "-i include/libc",
         f"-i build/{config.version}/include",
     ]
+
+    # GCN_mem_alloc.c needs unpooled strings (.rodata separates the two
+    # InitDefaultHeap literals with 4-byte alignment, no pool blob) but the
+    # same codegen otherwise; -rostr keeps literals in .rodata without pooling.
+    cflags_msl_rostr = [x for x in cflags_msl if x != "-str pool,readonly"]
+    cflags_msl_rostr.append("-rostr")
 
     # REL flags
     # Unused while FE9 has no REL modules.
@@ -452,6 +459,14 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/mem_funcs.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/critical_regions.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/abort_exit.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/ansi_files.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/dec2num.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/abs.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/GCN_mem_alloc.c", cflags=cflags_msl_rostr),
+                Object(Matching, "Runtime.PPCEABI.H/malloc.c", cflags=cflags_msl),
+                Object(Matching, "Runtime.PPCEABI.H/alloc.c", cflags=cflags_msl),
             ],
         },
         {
