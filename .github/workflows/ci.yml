@@ -14,8 +14,6 @@ env:
 
 jobs:
   changes:
-    # Docs-only PRs skip the build. Classification lives in tools.fe9.inputs;
-    # this workflow never keeps its own copy of the path lists.
     runs-on: ubuntu-latest
     outputs:
       build: ${{ steps.classify.outputs.build }}
