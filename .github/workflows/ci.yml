@@ -1,15 +1,129 @@
 name: CI
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
 
-# W2 stub: real verify job lands after the fe9-build container exists.
-# TODO(W2): verify job on the fe9-build container (configure && ninja &&
-# dol_check.py --relink), gate job calling repo tools, artifact upload.
-# See docs/github_actions.md and the wave-2 design.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILD_IMAGE: ghcr.io/eduffd/fe9-build:main
+  # Kept in sync with configure.py's binutils_tag / compilers_tag for the
+  # build-only fallback; the container pins the same versions.
+  BINUTILS_URL: https://github.com/encounter/gc-wii-binutils/releases/download/2.42-2/linux-x86_64.zip
+  COMPILERS_URL: https://files.decomp.dev/compilers_20251118.zip
+
 jobs:
-  placeholder:
+  changes:
+    # Docs-only PRs skip the build. Classification lives in tools.fe9.inputs;
+    # this workflow never keeps its own copy of the path lists.
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.classify.outputs.build }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed paths
+        id: classify
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          zero=0000000000000000000000000000000000000000
+          case "$EVENT_NAME" in
+            pull_request)
+              git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+              base="$(git merge-base "refs/remotes/origin/$BASE_REF" "$SHA")"
+              verdict="$(git diff --name-only "$base" "$SHA" | python3 -m tools.fe9.inputs --classify)"
+              ;;
+            push)
+              if [ "$BEFORE" = "$zero" ]; then
+                verdict=build
+              else
+                verdict="$(git diff --name-only "$BEFORE" "$SHA" | python3 -m tools.fe9.inputs --classify)"
+              fi
+              ;;
+            *)
+              verdict=build
+              ;;
+          esac
+          if [ "$verdict" = build ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Stub
-        run: echo "W2 CI keystone not yet wired; see PR description."
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Resolve mode
+        id: mode
+        run: |
+          # Fork PRs, and this repo until the fe9-build package grants it
+          # Actions read access, cannot pull the private image. Those runs
+          # degrade to build-only (no dump): configure + ninja, no relink
+          # probe, labeled as such.
+          if docker pull "$BUILD_IMAGE"; then
+            echo "mode=container" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=build-only" >> "$GITHUB_OUTPUT"
+            echo "::notice::Container pull failed; running build-only (no dump)"
+          fi
+
+      - name: Verify in build container
+        if: steps.mode.outputs.mode == 'container'
+        run: |
+          docker run --rm -v "$PWD":/src -w /src "$BUILD_IMAGE" sh -c '
+            set -eux
+            git config --global --add safe.directory /src
+            mkdir -p orig
+            cp -r /orig/GFEE01 orig/
+            python3 configure.py --binutils /binutils --compilers /compilers
+            ninja build/GFEE01/main.dol build/GFEE01/report.json
+            python3 .claude/skills/verify/scripts/dol_check.py --relink
+          '
+
+      - name: build-only (no dump)
+        if: steps.mode.outputs.mode == 'build-only'
+        run: |
+          set -eux
+          mkdir -p build/binutils build/compilers
+          curl -L "$BINUTILS_URL" -o /tmp/binutils.zip
+          curl -L "$COMPILERS_URL" -o /tmp/compilers.zip
+          unzip -q -o /tmp/binutils.zip -d build/binutils
+          unzip -q -o /tmp/compilers.zip -d build/compilers
+          python3 configure.py --binutils build/binutils --compilers build/compilers
+          ninja build/GFEE01/main.dol build/GFEE01/report.json
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-evidence
+          path: |
+            .verify/
+            build/GFEE01/report.json
+          if-no-files-found: ignore

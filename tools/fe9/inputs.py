@@ -14,6 +14,8 @@ constants were deleted in favor of this module).
     a staged orig symlink once replaced the dump dir with a self-loop,
     and the old "orig/" prefix did not match a bare symlink)
 """
+import sys
+
 CONTENT_DIRS = ("src/", "include/")
 CONTENT_FILES = ("config/GFEE01/splits.txt",)
 
@@ -39,3 +41,19 @@ def is_build_input(path: str) -> bool:
 
 def is_never_stage(path: str) -> bool:
     return path in STAGING_EXACT or path.startswith(STAGING_PREFIX)
+
+
+def _classify_cli(argv: list[str]) -> int:
+    """CI boundary: changed paths on stdin (one per line), one-word verdict
+    on stdout. `--classify` maps the verdict for the workflow's outputs;
+    consumers that need the predicate import the functions above."""
+    if "--classify" not in argv:
+        print(__doc__)
+        return 2
+    paths = [line.strip() for line in sys.stdin if line.strip()]
+    print("build" if any(is_build_input(p) for p in paths) else "docs-only")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_classify_cli(sys.argv[1:]))
