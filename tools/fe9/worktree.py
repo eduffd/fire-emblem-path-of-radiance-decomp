@@ -19,7 +19,7 @@ Warm default (P5, measured on a 16 GB / 10-core MacBook Air): a full cold
 build is 8.6-13.2 s wall, so `new` warms by default and --no-warm skips it.
 Two cold builds run IN PARALLEL interfere at the resource-heavy edges (one
 link or dtk split of the pair was SIGKILLed in both trials; compiles never
-failed) — provision serially, or rerun: warm is idempotent and the rerun
+failed): provision serially, or rerun. Warm is idempotent and the rerun
 is green in 4.5-8.1 s. Every completed DOL was byte-identical (858aff88...).
 """
 import hashlib
@@ -104,7 +104,7 @@ def _link_tools(wt: Path, root: Path) -> None:
         os.symlink(target, dest)
 
 
-def _record(wt: Path, root: Path, name: str, branch: str, base: str,
+def _record(wt: Path, name: str, branch: str, base: str,
             dump_mode: str) -> dict:
     rec = {"name": name, "branch": branch, "base": base,
            "dump_mode": dump_mode,
@@ -174,7 +174,7 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         dump_mode = "symlink"
         validate_dump(dump)
     _link_tools(wt, root)
-    rec = _record(wt, root, name, branch or "(detached)", base, dump_mode)
+    rec = _record(wt, name, branch or "(detached)", base, dump_mode)
     if warm_build:
         warm(wt)
     _print_brief(wt, rec, fresh)
@@ -236,8 +236,9 @@ def provision(dol_file: Path, root: Path = ROOT) -> None:
         print(f"orig is already a symlink; dump sha1 {got} verified: nothing "
               "to stage")
         return
-    got = sha1(dol_file) if dol_file.exists() else refuse(
-        f"{dol_file} does not exist (expected sha1 {DUMP_SHA})")
+    if not dol_file.exists():
+        refuse(f"{dol_file} does not exist (expected sha1 {DUMP_SHA})")
+    got = sha1(dol_file)
     if got != DUMP_SHA:
         refuse(f"{dol_file} sha1 {got} != expected {DUMP_SHA}: refusing to "
                "stage a wrong dump (every verdict it feeds would be false)")
