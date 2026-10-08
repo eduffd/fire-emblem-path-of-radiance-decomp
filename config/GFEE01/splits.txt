@@ -28,6 +28,9 @@ game/fn_80016EE8.c:
 game/status_80016F40.s:
 	.text       start:0x80016F40 end:0x80019558
 
+game/item_800195BC.s:
+	.text       start:0x800195BC end:0x8001EE58
+
 game/fn_80028864.c:
 	.text       start:0x80028864 end:0x8002887C
 	.ctors      start:0x80267A98 end:0x80267A9C
