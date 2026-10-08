@@ -27,14 +27,12 @@ extern void* lbl_80367370;
 extern void* lbl_80367374;
 extern void* lbl_80367378;
 extern void* lbl_80367384;
-extern void* lbl_80366DF0;
+extern TwoPtr lbl_80366DF0;
 
-void fn_800732BC(void) {
+void InitBMapHandlerTables(void) {
     lbl_8036737C.field04 = lbl_802845E8;
     lbl_80367388.field04 = lbl_802845E8;
     lbl_80367390.field04 = lbl_802845E8;
-    lbl_8036737C.field04 = lbl_80286664;
-    lbl_80367388.field04 = lbl_80286664;
     lbl_80367360 = lbl_802871BC;
     lbl_80367364 = lbl_80287168;
     lbl_80367368 = lbl_80287114;
@@ -43,9 +41,11 @@ void fn_800732BC(void) {
     lbl_80367374 = lbl_80287018;
     lbl_80367378 = lbl_80286FC4;
     lbl_8036737C.field00 = lbl_80286F40;
+    lbl_8036737C.field04 = lbl_80286664;
+    lbl_80367388.field04 = lbl_80286664;
     lbl_8036737C.field04 = lbl_80286590;
     lbl_80367384 = lbl_80286F70;
-    lbl_80367388.field00 = lbl_80366DF0;
+    lbl_80367388.field00 = &lbl_80366DF0;
     lbl_80367388.field04 = lbl_80286590;
     lbl_80367390.field00 = lbl_80286F58;
     lbl_80367390.field04 = lbl_80286664;
@@ -53,4 +53,4 @@ void fn_800732BC(void) {
 
 typedef void (*TInitFunc)(void);
 
-__declspec(section ".ctors") static TInitFunc sinit_fn_800732BC = fn_800732BC;
+__declspec(section ".ctors") static TInitFunc sinit_fn_800732BC = InitBMapHandlerTables;
