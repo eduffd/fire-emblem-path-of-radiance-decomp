@@ -459,6 +459,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_80149FB8.c"),
                 Object(Matching, "game/debug_800A39F8.s"),
                 Object(Matching, "game/btlanm_800330F8.s"),
+                Object(Matching, "game/map_8002887C.s"),
                 Object(Matching, "game/autoproc_80055C74.s"),
                 Object(Matching, "game/monster_8014A25C.s"),
             ],
