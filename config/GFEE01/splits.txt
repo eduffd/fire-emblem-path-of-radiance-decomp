@@ -71,6 +71,9 @@ game/monster_800A9384.s:
 	.text       start:0x800A9384 end:0x800C40F4
 	.ctors      start:0x80267AC8 end:0x80267AD4
 
+game/monster_800C40F4.s:
+	.text       start:0x800C40F4 end:0x801035C8
+
 game/fn_80149FB8.c:
 	.text       start:0x80149FB8 end:0x8014A25C
 
