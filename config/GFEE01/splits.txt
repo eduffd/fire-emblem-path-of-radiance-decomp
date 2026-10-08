@@ -13,6 +13,9 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
+game/main_800056A0.s:
+	.text       start:0x800056A0 end:0x80006258
+
 game/fn_80006258.c:
 	.text       start:0x80006258 end:0x80006264
 	.ctors      start:0x80267A84 end:0x80267A88
@@ -57,6 +60,9 @@ game/autoproc_80055C74.s:
 game/fn_8005A29C.c:
 	.text       start:0x8005A29C end:0x8005A2A8
 	.ctors      start:0x80267AA4 end:0x80267AA8
+
+game/getters_8005A2A8.s:
+	.text       start:0x8005A2A8 end:0x8005ADE4
 
 game/fn_8005ADE4.c:
 	.text       start:0x8005ADE4 end:0x8005AE20
@@ -719,6 +725,9 @@ DolphinSDK/GBAWrite.c:
 
 DolphinSDK/GBAXfer.c:
 	.text       start:0x80266A5C end:0x80266D94
+
+DolphinSDK/GBAKey.s:
+	.text       start:0x80266D94 end:0x80267A7C
 
 Runtime.PPCEABI.H/__check_pad3.s:
 	.init       start:0x80003100 end:0x80003154
