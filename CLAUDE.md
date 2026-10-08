@@ -48,7 +48,7 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 - On Apple Silicon, mwcc runs under wibo via Rosetta. Do not use wine or Docker. wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh `eval` (it mangles quoted pragmas).
 - `config.shift_jis = False` is deliberate: sjiswrap crashes under wibo on macOS. Re-enabling it breaks the build.
 - Create worktrees only with `python3 -m tools.fe9.worktree new <name>` (sha-validates the dump link, refuses a tracked `orig`, keeps `build/GFEE01` private); on a dumpless machine, `python3 -m tools.fe9.worktree provision --dol <file>`. Never commit a symlink named `orig`: a committed one merged once replaced the real dump dir with a self-loop (DECISIONS row 129). `.gitignore` lists bare `orig` because `orig/` doesn't match symlinks.
-- `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected, not an error (exit 0 is the verdict).
+- `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected, not an error (exit 0 is the verdict). These lines appear only once the link plan exists: on a fresh tree (no `build/GFEE01/config.json`) the first configure prints none, the second prints them; a warm tree always does.
 - The disc's FST/data files are scrambled; don't read game data files directly from the dump.
 - `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only `linker_version "GC/1.3.2"` (in `config/GFEE01/config.yml`) remains provisional.
 
