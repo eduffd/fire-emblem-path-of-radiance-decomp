@@ -27,7 +27,7 @@ extern void* lbl_80367370;
 extern void* lbl_80367374;
 extern void* lbl_80367378;
 extern void* lbl_80367384;
-extern void* lbl_80366DF0;
+extern TwoPtr lbl_80366DF0;
 
 void InitBMapHandlerTables(void) {
     lbl_8036737C.field04 = lbl_80367388.field04 = lbl_80367390.field04 = lbl_802845E8;
@@ -43,7 +43,7 @@ void InitBMapHandlerTables(void) {
     lbl_8036737C.field00 = lbl_80286F40;
     lbl_8036737C.field04 = lbl_80367388.field04 = lbl_80286590;
     lbl_80367384 = lbl_80286F70;
-    lbl_80367388.field00 = lbl_80366DF0;
+    lbl_80367388.field00 = &lbl_80366DF0;
     lbl_80367390.field00 = lbl_80286F58;
     lbl_80367390.field04 = lbl_80286664;
 }
