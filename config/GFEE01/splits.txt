@@ -539,6 +539,9 @@ Runtime.PPCEABI.H/signal.c:
 Runtime.PPCEABI.H/string.c:
 	.text       start:0x80234198 end:0x80234524
 
+Runtime.PPCEABI.H/strtold.s:
+	.text       start:0x80234524 end:0x802355BC
+
 Runtime.PPCEABI.H/strtoul.c:
 	.text       start:0x802355BC end:0x802359F4
 	.data       start:0x8029EE10 end:0x8029EE54
