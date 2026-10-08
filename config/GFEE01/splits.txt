@@ -62,6 +62,10 @@ game/fn_8005ADE4.c:
 	.text       start:0x8005ADE4 end:0x8005AE20
 	.ctors      start:0x80267AA8 end:0x80267AAC
 
+game/fn_800732BC.c:
+	.text       start:0x800732BC end:0x80073394
+	.ctors      start:0x80267AB0 end:0x80267AB4
+
 game/fn_8007C534.c:
 	.text       start:0x8007C534 end:0x8007C5E4
 	.ctors      start:0x80267AB8 end:0x80267ABC
