@@ -559,6 +559,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "DolphinSDK/GBARead.c", cflags=cflags_gba),
                 Object(Matching, "DolphinSDK/GBAWrite.c", cflags=cflags_gba),
                 Object(Matching, "DolphinSDK/GBAXfer.c", cflags=cflags_gba),
+                Object(Matching, "DolphinSDK/GBAKey.s", cflags=cflags_gba),
             ],
         },
         {

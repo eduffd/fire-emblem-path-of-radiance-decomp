@@ -712,6 +712,9 @@ DolphinSDK/GBAWrite.c:
 DolphinSDK/GBAXfer.c:
 	.text       start:0x80266A5C end:0x80266D94
 
+DolphinSDK/GBAKey.s:
+	.text       start:0x80266D94 end:0x80267A7C
+
 Runtime.PPCEABI.H/__check_pad3.s:
 	.init       start:0x80003100 end:0x80003154
 
