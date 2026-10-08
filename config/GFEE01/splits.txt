@@ -31,9 +31,15 @@ game/status_80016F40.s:
 game/item_800195BC.s:
 	.text       start:0x800195BC end:0x8001EE58
 
+game/item_8001EEEC.s:
+	.text       start:0x8001EEEC end:0x80028864
+
 game/fn_80028864.c:
 	.text       start:0x80028864 end:0x8002887C
 	.ctors      start:0x80267A98 end:0x80267A9C
+
+game/btlanm_800330F8.s:
+	.text       start:0x800330F8 end:0x80055C70
 
 game/fn_80055C70.c:
 	.text       start:0x80055C70 end:0x80055C74
@@ -51,8 +57,22 @@ game/fn_8007C534.c:
 	.text       start:0x8007C534 end:0x8007C5E4
 	.ctors      start:0x80267AB8 end:0x80267ABC
 
+game/monster_8007C5E4.s:
+	.text       start:0x8007C5E4 end:0x800A39AC
+	.ctors      start:0x80267ABC end:0x80267AC4
+
 game/fn_800A39AC.c:
 	.text       start:0x800A39AC end:0x800A39C4
+
+game/debug_800A39F8.s:
+	.text       start:0x800A39F8 end:0x800A9384
+
+game/monster_800A9384.s:
+	.text       start:0x800A9384 end:0x800C40F4
+	.ctors      start:0x80267AC8 end:0x80267AD4
+
+game/fn_80149FB8.c:
+	.text       start:0x80149FB8 end:0x8014A25C
 
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
