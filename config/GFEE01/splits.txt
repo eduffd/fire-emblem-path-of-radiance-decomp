@@ -67,6 +67,10 @@ game/fn_800A39AC.c:
 game/debug_800A39F8.s:
 	.text       start:0x800A39F8 end:0x800A9384
 
+game/monster_800A9384.s:
+	.text       start:0x800A9384 end:0x800C40F4
+	.ctors      start:0x80267AC8 end:0x80267AD4
+
 game/fn_80149FB8.c:
 	.text       start:0x80149FB8 end:0x8014A25C
 
