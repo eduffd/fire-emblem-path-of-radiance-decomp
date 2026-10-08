@@ -88,6 +88,10 @@ game/monster_80105504.s:
 	.text       start:0x80105504 end:0x8010554C
 	.ctors      start:0x80267AD8 end:0x80267ADC
 
+game/monster_8010554C.s:
+	.text       start:0x8010554C end:0x80149FB8
+	.ctors      start:0x80267ADC end:0x80267AF4
+
 game/fn_80149FB8.c:
 	.text       start:0x80149FB8 end:0x8014A25C
 
