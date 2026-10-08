@@ -54,6 +54,10 @@ game/fn_8007C534.c:
 	.text       start:0x8007C534 end:0x8007C5E4
 	.ctors      start:0x80267AB8 end:0x80267ABC
 
+game/monster_8007C5E4.s:
+	.text       start:0x8007C5E4 end:0x800A39AC
+	.ctors      start:0x80267ABC end:0x80267AC4
+
 game/fn_800A39AC.c:
 	.text       start:0x800A39AC end:0x800A39C4
 
