@@ -9,6 +9,7 @@ typedef struct SWork {
     unsigned char pad194[0xA];
     signed char field19E;
     signed char field19F;
+    unsigned long field1A0;
 } SWork;
 
 extern SWork* fn_800AA794(void);
@@ -101,16 +102,10 @@ extern void fn_800F214C(void);
 extern void fn_800F20E0(void);
 extern unsigned char fn_800AA188(void);
 
-typedef struct {
-    unsigned long pad : 24;
-    unsigned long flag : 1;
-    unsigned long rest : 7;
-} SFlags;
-
-extern volatile SFlags lbl_80367110;
+extern unsigned long lbl_80367110[2];
 
 void fn_80029784(void) {
-    if (fn_800AA188() != 0 && lbl_80367110.flag == 0) {
+    if (fn_800AA188() != 0 && (lbl_80367110[0] & 0x80) == 0) {
         fn_800F214C();
         fn_800F20E0();
     }
@@ -169,5 +164,155 @@ void fn_80028B94(unsigned long arg) {
             fn_8000C070(arg, 3);
         }
         break;
+    }
+}
+
+extern unsigned long fn_800AA5F0(unsigned long arg);
+extern void fn_80027038(void* arg);
+extern void fn_80027F98(void* arg, unsigned long flag);
+extern void fn_800280C8(void* arg, int b, int c);
+extern void fn_801475FC(void* arg, unsigned long size);
+extern void fn_800725F8(unsigned long arg);
+extern void fn_800C4588(void* arg);
+extern void fn_800C428C(void* arg);
+extern unsigned char lbl_80284C98[];
+extern unsigned char lbl_802842A4[];
+
+typedef struct S297C0 {
+    void* field0;
+    unsigned char pad04[8];
+    unsigned char fieldC;
+    unsigned char pad0D[3];
+    void* field10;
+} S297C0;
+
+void fn_80028C90(unsigned long arg) {
+    SWork* work = ((SWork**)lbl_802EF4C8)[0];
+
+    work->field1A0 |= 1;
+    if ((unsigned char)((lbl_80330708[0x9E] >> 5) & 1) != 1 && fn_800AA5F0(0) == 0) {
+        fn_8018DC18();
+        fn_8000C60C(arg);
+    }
+}
+
+void fn_80028D04(unsigned long arg) {
+    int state = lbl_802EF4C8[8];
+
+    switch (state) {
+    case 0x32:
+    case 0x33:
+        fn_8000C070(arg, 6);
+        return;
+    default:
+        break;
+    }
+    fn_80027038(lbl_802EF4C8);
+    fn_80027F98(lbl_802EF4C8, 1);
+    fn_8014CBD8(&lbl_80330708, (signed char)lbl_802EF4C8[0xD],
+                (signed char)lbl_802EF4C8[0xE]);
+}
+
+void fn_80028EC8(unsigned long arg) {
+    if (lbl_802EF4C8[8] != 0x24 && lbl_802EF4C8[8] != 0x2D) {
+        fn_801475FC(lbl_80269070_audio + 0xF0, 0x64);
+        fn_800725F8(arg);
+    }
+}
+
+void fn_80028F28(void) {
+    fn_800280C8(lbl_802EF4C8, lbl_80330708_f[0x149], lbl_80330708_f[0x14A]);
+    fn_8014CBD8(&lbl_80330708, (signed char)lbl_80330708_f[0x149],
+                (signed char)lbl_80330708_f[0x14A]);
+}
+
+void* fn_800297C0(void* arg0, signed short arg1) {
+    if (arg0 != 0) {
+        ((S297C0*)arg0)->field10 = &lbl_80284C98;
+        if (arg0 != 0) {
+            ((S297C0*)arg0)->field10 = &lbl_802842A4;
+            if (((S297C0*)arg0)->fieldC != 0) {
+                fn_800C4588(((S297C0*)arg0)->field0);
+                ((S297C0*)arg0)->field0 = 0;
+                ((S297C0*)arg0)->fieldC = 0;
+            }
+        }
+        if (arg1 > 0) {
+            fn_800C428C(arg0);
+        }
+    }
+    return arg0;
+}
+
+extern void* fn_8010FF24(void* arg, int a, int b, int c);
+extern unsigned char fn_80015610(SSub* a, SSub* b);
+extern void fn_8002F6E8(void* dst, unsigned char a, unsigned char b,
+                        unsigned char c, int d);
+extern unsigned char lbl_8032BB58[];
+extern unsigned char lbl_802EF4E0[];
+
+void fn_800294E8(void) {
+    if (fn_800AA794() != 0) {
+        lbl_80330708[0x51D] = 0xB;
+    } else {
+        lbl_80330708[0x51D] = 9;
+    }
+    if ((signed char)lbl_802EF4C8[0x12] != 0) {
+        switch (lbl_80330708[0x51D]) {
+        case 9:
+            lbl_80330708[0x51D] = 0xC;
+            break;
+        case 0xA:
+            lbl_80330708[0x51D] = 0xD;
+            break;
+        case 0xB:
+            lbl_80330708[0x51D] = 0xE;
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+void fn_8002C8E0(void) {
+    int x;
+    int y;
+    unsigned char* p = fn_8010FF24(lbl_8032BB58, x, y, 4);
+
+    if (p != 0 && p[4] != 0) {
+        fn_8002F6E8(&lbl_802EF4E0, p[0], p[1], 0, 4);
+    }
+}
+
+void fn_8002C940(void* arg0, SWork* arg1) {
+    SWork* owner = *(SWork**)((unsigned char*)arg0 + 4);
+
+    if (fn_80015610(owner->field190, arg1->field190) == 1) {
+        fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
+                    ((unsigned char*)arg1)[0x19F],
+                    ((unsigned char*)arg1)[0x198], 0);
+    }
+}
+
+extern unsigned char fn_8003DD7C(void* arg, SWork* work);
+extern int fn_8002134C(void* arg);
+
+void fn_8002CB50(void* arg0, SWork* arg1) {
+    if (fn_80015610((*(SWork**)((unsigned char*)arg0 + 4))->field190,
+                    arg1->field190) != 1) {
+        if (fn_8003DD7C(*(SWork**)((unsigned char*)arg0 + 4), arg1) != 0) {
+            if ((arg1->field1A0 & 0x06) == 0) {
+                fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
+                            ((unsigned char*)arg1)[0x19F],
+                            ((unsigned char*)arg1)[0x198], 0);
+            }
+        }
+    }
+}
+
+void fn_8002CBDC(void* arg0, unsigned char arg1, unsigned char arg2) {
+    if (lbl_802CA518[(signed char)arg1 + ((signed char)arg2 << 6) + 0xD] == 0 &&
+        (short)fn_8002134C(lbl_802CA518) <= 0x7530) {
+        fn_8002F6E8(&lbl_802EF4E0, arg1, arg2, 0, 0);
     }
 }
