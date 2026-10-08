@@ -17562,3 +17562,4 @@ lbl_8036C522 = .sbss2:0x8036C522; // type:object size:0x6 data:byte
 lbl_8036C528 = .sbss2:0x8036C528; // type:object size:0x4 data:4byte
 lbl_8036C52C = .sbss2:0x8036C52C; // type:object size:0x4 data:4byte
 lbl_8036C530 = .sbss2:0x8036C530; // type:object size:0x4 data:4byte
+lbl_80269070_audio = .rodata:0x80269070; // type:object size:0xCE
