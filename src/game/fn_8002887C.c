@@ -29,6 +29,7 @@ extern unsigned char lbl_802EF4C8[0x20];
 extern void fn_8018DC18(void);
 extern void fn_8000C60C(unsigned long arg);
 extern unsigned char lbl_80330708[0x600];
+extern float lbl_80330708_f[];
 extern void fn_8014CBD8(void* a, float x, float y);
 
 void fn_8002887C(void) {
@@ -94,6 +95,39 @@ void fn_800289D0(unsigned long arg) {
         break;
     }
     fn_80183F30(work, arg);
+}
+
+extern void fn_800F214C(void);
+extern void fn_800F20E0(void);
+extern unsigned char fn_800AA188(void);
+
+typedef struct {
+    unsigned long pad : 24;
+    unsigned long flag : 1;
+    unsigned long rest : 7;
+} SFlags;
+
+extern volatile SFlags lbl_80367110;
+
+void fn_80029784(void) {
+    if (fn_800AA188() != 0 && lbl_80367110.flag == 0) {
+        fn_800F214C();
+        fn_800F20E0();
+    }
+}
+
+extern void fn_800F0BFC(int a, int b);
+extern void fn_800F0BC8(void);
+
+void fn_80029730(void) {
+    fn_800F214C();
+    fn_800F20E0();
+    fn_800F0BFC(lbl_80330708_f[0x149], lbl_80330708_f[0x14A]);
+    fn_800F0BC8();
+}
+
+unsigned long fn_80029848(unsigned long* arg) {
+    return arg[1] - arg[0];
 }
 
 void fn_80028B4C(unsigned long arg) {
