@@ -243,3 +243,76 @@ void* fn_800297C0(void* arg0, signed short arg1) {
     }
     return arg0;
 }
+
+extern void* fn_8010FF24(void* arg, int a, int b, int c);
+extern unsigned char fn_80015610(SSub* a, SSub* b);
+extern void fn_8002F6E8(void* dst, unsigned char a, unsigned char b,
+                        unsigned char c, int d);
+extern unsigned char lbl_8032BB58[];
+extern unsigned char lbl_802EF4E0[];
+
+void fn_800294E8(void) {
+    if (fn_800AA794() != 0) {
+        lbl_80330708[0x51D] = 0xB;
+    } else {
+        lbl_80330708[0x51D] = 9;
+    }
+    if ((signed char)lbl_802EF4C8[0x12] != 0) {
+        switch (lbl_80330708[0x51D]) {
+        case 9:
+            lbl_80330708[0x51D] = 0xC;
+            break;
+        case 0xA:
+            lbl_80330708[0x51D] = 0xD;
+            break;
+        case 0xB:
+            lbl_80330708[0x51D] = 0xE;
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+void fn_8002C8E0(void) {
+    int x;
+    int y;
+    unsigned char* p = fn_8010FF24(lbl_8032BB58, x, y, 4);
+
+    if (p != 0 && p[4] != 0) {
+        fn_8002F6E8(&lbl_802EF4E0, p[0], p[1], 0, 4);
+    }
+}
+
+void fn_8002C940(void* arg0, SWork* arg1) {
+    SWork* owner = *(SWork**)((unsigned char*)arg0 + 4);
+
+    if (fn_80015610(owner->field190, arg1->field190) == 1) {
+        fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
+                    ((unsigned char*)arg1)[0x19F],
+                    ((unsigned char*)arg1)[0x198], 0);
+    }
+}
+
+extern unsigned char fn_8003DD7C(void* arg, SWork* work);
+extern int fn_8002134C(void* arg);
+
+void fn_8002CB50(void* arg0, SWork* arg1) {
+    if (fn_80015610((*(SWork**)((unsigned char*)arg0 + 4))->field190,
+                    arg1->field190) != 1) {
+        if (fn_8003DD7C(*(SWork**)((unsigned char*)arg0 + 4), arg1) != 0) {
+            if ((arg1->field1A0 & 0x06) == 0) {
+                fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
+                            ((unsigned char*)arg1)[0x19F],
+                            ((unsigned char*)arg1)[0x198], 0);
+            }
+        }
+    }
+}
+
+void fn_8002CBDC(void* arg0, unsigned char arg1, unsigned char arg2) {
+    if (lbl_802CA518[(signed char)arg1 + ((signed char)arg2 << 6) + 0xD] == 0 &&
+        (short)fn_8002134C(lbl_802CA518) <= 0x7530) {
+        fn_8002F6E8(&lbl_802EF4E0, arg1, arg2, 0, 0);
+    }
+}
