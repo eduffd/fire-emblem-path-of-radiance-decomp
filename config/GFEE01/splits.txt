@@ -48,6 +48,9 @@ game/fn_8007C534.c:
 	.text       start:0x8007C534 end:0x8007C5E4
 	.ctors      start:0x80267AB8 end:0x80267ABC
 
+game/fn_800A39AC.c:
+	.text       start:0x800A39AC end:0x800A39C4
+
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
 
