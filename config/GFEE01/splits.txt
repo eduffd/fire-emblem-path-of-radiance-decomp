@@ -13,6 +13,9 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
+game/main_800056A0.s:
+	.text       start:0x800056A0 end:0x80006258
+
 game/fn_80006258.c:
 	.text       start:0x80006258 end:0x80006264
 	.ctors      start:0x80267A84 end:0x80267A88
