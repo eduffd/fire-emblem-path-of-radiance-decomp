@@ -94,6 +94,10 @@ game/monster_8007C5E4.s:
 game/fn_800A39AC.c:
 	.text       start:0x800A39AC end:0x800A39C4
 
+game/menu_800A39C4.s:
+	.text       start:0x800A39C4 end:0x800A39F8
+	.ctors      start:0x80267AC4 end:0x80267AC8
+
 game/debug_800A39F8.s:
 	.text       start:0x800A39F8 end:0x800A9384
 
