@@ -48,6 +48,9 @@ game/fn_80055C70.c:
 	.text       start:0x80055C70 end:0x80055C74
 	.ctors      start:0x80267AA0 end:0x80267AA4
 
+game/autoproc_80055C74.s:
+	.text       start:0x80055C74 end:0x8005A29C
+
 game/fn_8005A29C.c:
 	.text       start:0x8005A29C end:0x8005A2A8
 	.ctors      start:0x80267AA4 end:0x80267AA8
