@@ -51,12 +51,17 @@ def load_object(path):
             rtype = r_info & 0xFF
             if rtype == 10:  # R_PPC_REL24 (bl/b)
                 mask = 0x03FFFFFC
-            elif rtype == 109:  # R_PPC_EMB_SDA21 — rA byte ignored pre-link
-                mask = 0x001F0000
+            elif rtype == 109:  # R_PPC_EMB_SDA21 — rA AND displacement are
+                # linker-computed from r13; ignore both pre-link
+                mask = 0x001FFFFF
             elif rtype in (1, 4, 5, 6, 7):  # ADDR32/ADDR16/HA/LO/HI
                 mask = 0xFFFF if rtype != 1 else 0xFFFFFFFF
             else:
                 continue
+            if rtype != 1:
+                # halfword relocs: r_offset points at the 16-bit immediate
+                # field INSIDE the word (big-endian), not at the word start
+                r_off &= ~3
             relocs[r_off] = mask
     funcs = []
     for i in range(symtab["size"] // 16):
