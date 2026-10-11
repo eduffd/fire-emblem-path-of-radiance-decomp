@@ -978,7 +978,37 @@ DolphinSDK/THPMovieEngine/mov_80260174.c:
 	.text       start:0x80260174 end:0x802601EC
 
 DolphinSDK/THPMovieEngine_p3n7.c:
-	.text       start:0x802601EC end:0x80262290
+	.text       start:0x802601EC end:0x8026068C
+
+DolphinSDK/THPMovieEngine/mov_8026068C.c:
+	.text       start:0x8026068C end:0x80260A7C
+
+DolphinSDK/THPMovieEngine_p3n8.c:
+	.text       start:0x80260A7C end:0x802611F8
+
+DolphinSDK/THPMovieEngine/mov_802611F8.c:
+	.text       start:0x802611F8 end:0x80261344
+
+DolphinSDK/THPMovieEngine_p3n9.c:
+	.text       start:0x80261344 end:0x8026146C
+
+DolphinSDK/THPMovieEngine/mov_8026146C.c:
+	.text       start:0x8026146C end:0x80261C98
+
+DolphinSDK/THPMovieEngine_p3n10.c:
+	.text       start:0x80261C98 end:0x80261D90
+
+DolphinSDK/THPMovieEngine/mov_80261D90.c:
+	.text       start:0x80261D90 end:0x80261E6C
+
+DolphinSDK/THPMovieEngine_p3n11.c:
+	.text       start:0x80261E6C end:0x8026212C
+
+DolphinSDK/THPMovieEngine/mov_8026212C.c:
+	.text       start:0x8026212C end:0x80262154
+
+DolphinSDK/THPMovieEngine_p3n12.c:
+	.text       start:0x80262154 end:0x80262290
 
 DolphinSDK/THPMovieEngine/mov_80262290.c:
 	.text       start:0x80262290 end:0x802622F8
