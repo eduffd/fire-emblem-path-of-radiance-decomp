@@ -23,7 +23,37 @@ status = "parked"
 reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
 evidence = "DECISIONS row 46"
 
-["DolphinSDK/THPMovieEngine_p3.c"]
+["DolphinSDK/THPMovieEngine_p3a.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3b.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3c.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3d.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3f.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3g.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3h.c"]
 status = "parked"
 reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
 evidence = "DECISIONS row 46"

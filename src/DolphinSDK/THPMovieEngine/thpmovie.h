@@ -131,7 +131,7 @@ extern u16 lbl_8029F9F8[];    /* .data u16 fade table (fn_80257998 case 3) */
 /* ---- fn_802555A0 callees ---- */
 void* fn_802506A8(u32 handle);  /* handle lookup: (handle>>16)&0x3FF group, bsearch */
 u16 fn_8024B594(u32 a, u32 b);
-u32 fn_80256628(u32, u32, u32, u32);
+u32 fn_80256628(u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 void fn_80255B20(THPRun* run);
 u32 fn_802616F4(u32 arg);
 void fn_8025FB74(u8, u32, u32);
