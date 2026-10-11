@@ -113,7 +113,7 @@ extern f32 lbl_8036C278;
 /* ---- extern callees (outside batch / SDK) ---- */
 void fn_8025539C(THPRun* run);
 void fn_80253F6C(THPRun* run);
-u32 fn_802616F4(u32 arg);
+u32 fn_802616F4(s32 arg);
 void fn_80262410(void);
 s32 fn_80257998(THPRun* run);
 void fn_80249DD0(THPRun* run);
@@ -133,11 +133,11 @@ void* fn_802506A8(u32 handle);  /* handle lookup: (handle>>16)&0x3FF group, bsea
 u16 fn_8024B594(u32 a, u32 b);
 u32 fn_80256628(u32 arg1, u32 arg2, u32 arg3, u32 arg4);
 void fn_80255B20(THPRun* run);
-u32 fn_802616F4(u32 arg);
-void fn_8025FB74(u8, u32, u32);
-void fn_8025FF6C(u8, u32);
+u32 fn_802616F4(s32 arg);
+void fn_8025FB74(u32, u32, u32);
+void fn_8025FF6C(s32, u32);
 u32 fn_80255E9C(THPRun* run, u32 arg2);
-void fn_802618E4(u32 arg);
+void fn_802618E4(s32 arg);
 void fn_80256054(THPRun* run, u16 arg2, u32, u32, u32, u32, u32, u32);
 void fn_8026171c(u32, u32);
 void fn_802567B0(THPRun* run);
