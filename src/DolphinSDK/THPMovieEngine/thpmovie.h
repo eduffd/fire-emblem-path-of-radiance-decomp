@@ -85,7 +85,7 @@ typedef struct THPRun {
 } THPRun;
 
 /* ---- sbss/sdata externs (SDA-relative) ---- */
-extern u32 lbl_8034C110[0x85]; /* .bss 0x214 multi-owner; first word = counter */
+extern u8 lbl_8034C110[];      /* .bss 0x214 multi-owner; first word = counter */
 extern u8* lbl_80368A94;       /* .sbss pointer to 256B buffer */
 extern THPRun* lbl_80368A30;   /* list A head (next@0x44) */
 extern THPRun* lbl_80368A34;   /* list B head (next@0x3C) */
@@ -130,7 +130,7 @@ extern u16 lbl_8029F9F8[];    /* .data u16 fade table (fn_80257998 case 3) */
 
 /* ---- fn_802555A0 callees ---- */
 u32 fn_802506A8(u32, u32, u32, u32, u32, u32, u32, u32);
-u32 fn_8024B594(u8, u32);
+u16 fn_8024B594(u32 a, u32 b);
 u32 fn_80256628(u32, u32, u32, u32);
 void fn_80255B20(THPRun* run);
 u32 fn_802616F4(u32 arg);
