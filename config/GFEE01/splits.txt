@@ -707,8 +707,20 @@ DolphinSDK/THPDec.c:
 DolphinSDK/THPAudio.c:
 	.text       start:0x80243AD4 end:0x80243F50
 
-DolphinSDK/THPMovieEngine.c:
-	.text       start:0x80243F50 end:0x80265430
+DolphinSDK/THPMovieEngine_p1.c:
+	.text       start:0x80243F50 end:0x80254F00
+
+DolphinSDK/THPMovieEngine/mov_80254F00.c:
+	.text       start:0x80254F00 end:0x802555A0
+
+DolphinSDK/THPMovieEngine_p2.c:
+	.text       start:0x802555A0 end:0x802559D8
+
+DolphinSDK/THPMovieEngine/mov_802559D8.c:
+	.text       start:0x802559D8 end:0x80255E9C
+
+DolphinSDK/THPMovieEngine_p3.c:
+	.text       start:0x80255E9C end:0x80265430
 
 DolphinSDK/GBA.c:
 	.text       start:0x80265430 end:0x8026573C

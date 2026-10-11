@@ -421,6 +421,40 @@ def build_config(args=None) -> ProjectConfig:
         "-use_lmw_stmw on",
     ]
 
+    # THPMovieEngine flags. The parked unit 0x80243F50-0x80265430 carries
+    # GC/2.7 codegen (.comment 0x0b) but no stmw in any prologue — the DOL
+    # calls _savegpr_/_restgpr_ helpers — and links against the SDK-style
+    # include/small-data environment. Written in the exact order the probes
+    # used; see DECISIONS row for the evidence trail.
+    cflags_thpmovie = [
+        "-nodefaults",
+        "-proc gekko",
+        "-align powerpc",
+        "-enum int",
+        "-fp hardware",
+        "-Cpp_exceptions off",
+        "-O4,p",
+        "-inline auto",
+        '-pragma "cats off"',
+        '-pragma "warn_notinlined off"',
+        "-maxerrors 1",
+        "-nosyspath",
+        "-RTTI off",
+        "-fp_contract on",
+        "-str reuse,pool,readonly",
+        "-common off",
+        "-multibyte",
+        "-i include",
+        "-i include/libc",
+        "-ir src",
+        f"-i build/{config.version}/include",
+        f"-DBUILD_VERSION={version_num}",
+        "-DSDK_REVISION=2",
+        f"-DVERSION_{config.version}",
+        "-DNDEBUG=1",
+        "-lang=c",
+    ]
+
     config.warn_missing_config = True
     config.warn_missing_source = False
     config.libs = [
@@ -536,6 +570,16 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/math_ppc.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/w_sqrt.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/strlower.c", cflags=cflags_msl),
+            ],
+        },
+        {
+            "lib": "DolphinSDK THPMovieEngine",
+            "mw_version": "GC/2.7",
+            "cflags": cflags_thpmovie,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "DolphinSDK/THPMovieEngine/mov_80254F00.c"),
+                Object(Matching, "DolphinSDK/THPMovieEngine/mov_802559D8.c"),
             ],
         },
         {

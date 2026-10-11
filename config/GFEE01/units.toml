@@ -13,10 +13,20 @@ documented_diffs = [0x240B62, 0x240B63, 0x240B86, 0x240B87,
 diff_note = "li r?,0 vs li r?,-1 clamp tail (MWCC 1.2.5n); expected until claimed"
 evidence = "DECISIONS row 45 (99.98, 8 parked bytes); row 77 (file/VMA offsets)"
 
-["DolphinSDK/THPMovieEngine.c"]
+["DolphinSDK/THPMovieEngine_p1.c"]
 status = "parked"
-reason = "game-side ARAM movie engine, not SDK THP; calls AI DMA/ARQ/DC/OS thread APIs; only callers are game code 0x800AF194-0x800B4930"
+reason = "game-side ARAM movie engine, not SDK THP; calls AI DMA/ARQ/DC/OS thread APIs; only callers are game code 0x800AF194-0x800B4930; verified chunks are being carved out into DolphinSDK/THPMovieEngine/ progressively"
 evidence = "DECISIONS row 46 (reclassified 0x80243F50-0x80265430)"
+
+["DolphinSDK/THPMovieEngine_p2.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+evidence = "DECISIONS row 46"
 
 ["DolphinSDK/EXI.c"]
 status = "parked"
