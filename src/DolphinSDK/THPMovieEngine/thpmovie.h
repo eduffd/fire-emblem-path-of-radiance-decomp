@@ -129,7 +129,7 @@ extern u8 lbl_8035A510[];     /* .data ChanEnt table (fn_80256C14) */
 extern u16 lbl_8029F9F8[];    /* .data u16 fade table (fn_80257998 case 3) */
 
 /* ---- fn_802555A0 callees ---- */
-u32 fn_802506A8(u32, u32, u32, u32, u32, u32, u32, u32);
+void* fn_802506A8(u32 handle);  /* handle lookup: (handle>>16)&0x3FF group, bsearch */
 u16 fn_8024B594(u32 a, u32 b);
 u32 fn_80256628(u32, u32, u32, u32);
 void fn_80255B20(THPRun* run);
