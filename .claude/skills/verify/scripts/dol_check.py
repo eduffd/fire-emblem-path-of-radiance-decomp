@@ -32,9 +32,6 @@ ORIG_SHA = worktree.DUMP_SHA
 # including the PASS narrative: the per-unit diff_note is the description,
 # so a second documented-delta unit cannot be mislabeled (B4/PT3). See
 # DECISIONS.tsv rows 45/77.
-DOC_DIFFS = registry.documented_diffs(ROOT)
-
-
 def _diff_owners(root):
     """orig-DOL file offset -> (unit name, units.toml diff_note)."""
     owners = {}
@@ -45,7 +42,10 @@ def _diff_owners(root):
     return owners
 
 
+# One parse owns both the ignore set and the PASS labels, so they cannot
+# disagree.
 DIFF_OWNERS = _diff_owners(ROOT)
+DOC_DIFFS = frozenset(DIFF_OWNERS)
 REPORT = ROOT / "build/GFEE01/report.json"
 EVIDENCE = ROOT / ".verify"
 

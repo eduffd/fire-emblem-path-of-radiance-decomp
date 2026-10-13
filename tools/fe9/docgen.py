@@ -112,8 +112,10 @@ SLOTS = [("documented-deltas", _deltas_slot),
          ("o2dol-behavior", _o2dol_slot)]
 
 
-def slots_current(root: Path) -> tuple[list[str], list[str], list[str]]:
-    """(changed slot names, skipped (name, reason), current count)."""
+def _refresh(root: Path, write: bool) -> tuple[list[str], list[str]]:
+    """Compute every slot; write the file when write is set. One code path
+    for the check and the fix so they can never disagree. Returns
+    (changed slot names, skipped slot names)."""
     path = root / FEATURE
     text = path.read_text()
     changed, skipped = [], []
@@ -122,28 +124,12 @@ def slots_current(root: Path) -> tuple[list[str], list[str], list[str]]:
         if content is None:
             skipped.append(slot)
             continue
-        new, differs = _apply(text, slot, content)
-        if differs:
-            changed.append(slot)
-        text = new
-    return changed, skipped, len(SLOTS) - len(changed) - len(skipped)
-
-
-def regenerate(root: Path) -> list[str]:
-    path = root / FEATURE
-    text = path.read_text()
-    changed = []
-    for slot, gen in SLOTS:
-        content = gen(root)
-        if content is None:
-            print(f"docgen: {slot} skipped (no {ORIG}; dumpless tree)")
-            continue
         text, differs = _apply(text, slot, content)
         if differs:
             changed.append(slot)
-    if changed:
+    if write and changed:
         path.write_text(text)
-    return changed
+    return changed, skipped
 
 
 def validate(root: Path) -> None:
@@ -151,12 +137,13 @@ def validate(root: Path) -> None:
     generated slot is stale (V2's dumpless-skip precedent applies to the
     documented-deltas slot, which needs the orig DOL)."""
     t0 = time.perf_counter()
-    changed, skipped, current = slots_current(root)
+    changed, skipped = _refresh(root, write=False)
     dt = time.perf_counter() - t0
     if changed:
         sys.exit(f"configure validation failed: generated doc slots stale in "
                  f"{FEATURE}: {', '.join(changed)}\n"
                  f"    fix: python3 -m tools.fe9.docgen")
+    current = len(SLOTS) - len(skipped)
     if skipped:
         why = "; ".join(f"{s} skipped (no {ORIG}; dumpless tree)" for s in skipped)
         print(f"docgen freshness: {why}, {current} slots current in {dt:.2f}s")
@@ -169,6 +156,8 @@ if __name__ == "__main__":
     if "--check" in sys.argv[1:]:
         validate(root)
     else:
-        changed = regenerate(root)
+        changed, skipped = _refresh(root, write=True)
+        for slot in skipped:
+            print(f"docgen: {slot} skipped (no {ORIG}; dumpless tree)")
         print(f"docgen: {len(changed)} slot(s) regenerated"
               + (f": {', '.join(changed)}" if changed else " (all current)"))
