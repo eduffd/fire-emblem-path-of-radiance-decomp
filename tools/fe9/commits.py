@@ -194,33 +194,81 @@ def handoff(root: Path, base: str) -> list[dict]:
         return []
     out = []
     for sha in r.stdout.split():
+        cv = commit_verdict(root, sha)
+        if cv["verdict"].startswith("pass"):
+            continue
+        if cv["verdict"] == "no verdict":
+            files = subprocess.run(
+                ["git", "diff-tree", "--no-commit-id", "--name-only", "-r",
+                 sha],
+                capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+            if not any(inputs.is_build_input(f) for f in files):
+                continue
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
                              capture_output=True, text=True,
                              cwd=str(root)).stdout
         subject = msg.splitlines()[0] if msg.splitlines() else sha[:8]
-        verdict = parse(msg)
-        files = subprocess.run(
-            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha],
-            capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
-        if verdict and verdict[0] == "pass":
-            continue
-        if verdict is None and not any(inputs.is_build_input(f)
-                                       for f in files):
-            continue
         out.append({"sha": sha[:8], "subject": subject,
-                    "verdict": f"{verdict[0]}: {verdict[1]}"
-                    if verdict else "no verdict"})
+                    "verdict": cv["verdict"]})
     return out
 
 
+def _rev(root: Path, sha: str) -> tuple[str, list[str]]:
+    """(full sha, parents) for a ref or sha."""
+    r = subprocess.run(["git", "rev-list", "--parents", "-n", "1", sha],
+                       capture_output=True, text=True, cwd=str(root))
+    parts = r.stdout.split()
+    return parts[0], parts[1:]
+
+
+def commit_verdict(root: Path, sha: str) -> dict:
+    """Verdict for one commit. A merge never carries a trailer (fleet PR
+    merges, docs/fleet.md "merge on green"), so its verdict is the merged
+    range's (first-parent walk sha^1..sha^2): pass only when every
+    build-input commit in the range carries a pass trailer. A merge of a
+    range with no build inputs passes vacuously; anything else that is not
+    fully verified shows an explicit mixed marker (B1: a bare "no verdict"
+    on a verified merge misleads the pickup surface)."""
+    full, parents = _rev(root, sha)
+    short = full[:8]
+    if len(parents) < 2:
+        msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
+                             capture_output=True, text=True,
+                             cwd=str(root)).stdout
+        v = parse(msg)
+        return {"sha": short,
+                "verdict": f"{v[0]}: {v[1]}" if v else "no verdict"}
+    r = subprocess.run(
+        ["git", "log", "--no-merges", "--format=%H%x00%B%x00",
+         f"{sha}^1..{sha}^2"],
+        capture_output=True, text=True, cwd=str(root))
+    parts = r.stdout.split("\0")
+    total = verified = 0
+    for i in range(0, len(parts) - 1, 2):
+        csha, body = parts[i], parts[i + 1]
+        files = subprocess.run(
+            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", csha],
+            capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+        if not any(inputs.is_build_input(f) for f in files):
+            continue
+        total += 1
+        v = parse(body)
+        if v and v[0] == "pass":
+            verified += 1
+    if total == 0:
+        return {"sha": short,
+                "verdict": "pass (merge: no build-input commits in range)"}
+    if verified == total:
+        return {"sha": short,
+                "verdict": f"pass (merge: {total} build-input commits "
+                           f"verified)"}
+    return {"sha": short,
+            "verdict": f"mixed (merge: {verified}/{total} build-input "
+                       f"commits verified)"}
+
+
 def head_verdict(root: Path) -> dict:
-    msg = subprocess.run(["git", "log", "-1", "--format=%B"],
-                         capture_output=True, text=True, cwd=str(root)).stdout
-    v = parse(msg)
-    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"],
-                         capture_output=True, text=True, cwd=str(root)).stdout.strip()
-    return {"sha": sha,
-            "verdict": f"{v[0]}: {v[1]}" if v else "no verdict"}
+    return commit_verdict(root, "HEAD")
 
 
 def hooks_installed(root: Path) -> bool:
