@@ -707,6 +707,9 @@ DolphinSDK/THPDec.c:
 DolphinSDK/THPMovieEngine_sd1.sdata2:
 	.sdata2     start:0x8036C1C0 end:0x8036C220
 
+DolphinSDK/THPMovieEngine/dt_sdata.s:
+	.sdata      start:0x803670B4 end:0x803670D8 align:4
+
 DolphinSDK/THPMovieEngine_dat1.data:
 	.data       start:0x8029F160 end:0x802A1E44
 
