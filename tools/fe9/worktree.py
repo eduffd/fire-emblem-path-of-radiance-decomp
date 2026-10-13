@@ -176,7 +176,11 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
     _link_tools(wt, root)
     # C5: a warm worktree invites an immediate commit; hooks are not a
     # hint. commits.install is idempotent and prints its own line.
-    commits.install(wt)
+    try:
+        commits.install(wt)
+    except subprocess.CalledProcessError:
+        refuse("could not install commit hooks; run "
+               "python3 -m tools.fe9.commits install in the worktree")
     if not commits.hooks_installed(wt):
         refuse("could not install commit hooks; run "
                "python3 -m tools.fe9.commits install in the worktree")
