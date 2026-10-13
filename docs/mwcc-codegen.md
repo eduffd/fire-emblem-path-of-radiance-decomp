@@ -78,9 +78,10 @@ table (row 42).
   relocatable fields on BOTH sides. Masking one side only produces false
   diffs and false equals (transcript; see the DVD and CARD masked-compare
   batches, rows 47, 55).
-- SDA21 words (reloc type 109) carry `r0` pre-link and are patched to `r13`
-  by mwld, so the rA byte must be ignored at type-109 words (row 80; the
-  GBA batch, row 76).
+- SDA21 words (reloc type 109) patch all 21 bits, rA bits 6-10 and the
+  displacement halfword bits 16-31. Mask byte 0 to `0xFC` and zero bytes
+  1-3 at type-109 words; masking rA only false-diffs on every sdata2 load
+  (row 142, correcting the row-80 and row-134 recipe).
 
 ## 10. Shell quirks around the compiler
 
@@ -95,10 +96,12 @@ table (row 42).
 
 Per-lib cflags live in `configure.py` and fully replace the lib list. A flag
 change is a codegen change; it needs a `DECISIONS.tsv` row (rows 48, 76, 78,
-80 each record one). The established profile is MWCC GC/1.2.5n: banner-second
-checks against the upstream source decide the vintage per module (rows 21,
-45, 58, 65), and flag sets diverge per lib (`cflags_sdk`, `cflags_dvd`,
-`cflags_card`, `cflags_gba`, `cflags_msl`).
+80 each record one). The vintage is per-lib, not one compiler for the whole
+DOL. Runtime.PPCEABI.H was built with a GC/2.x mwcc (row 87) and the game
+band is GC/2.7 (row 89). Banner-second checks against the upstream source
+decide the vintage per module (rows 21, 45, 58, 65), and flag sets diverge
+per lib (`cflags_sdk`, `cflags_dvd`, `cflags_card`, `cflags_gba`,
+`cflags_msl`).
 
 The mechanical form of the banner-second check is
 `python3 -m tools.fe9.vintage <MODULE>` (banner at second resolution,
