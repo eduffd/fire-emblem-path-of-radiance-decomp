@@ -153,15 +153,15 @@ def validate(root: Path) -> None:
     t0 = time.perf_counter()
     changed, skipped, current = slots_current(root)
     dt = time.perf_counter() - t0
+    if changed:
+        sys.exit(f"configure validation failed: generated doc slots stale in "
+                 f"{FEATURE}: {', '.join(changed)}\n"
+                 f"    fix: python3 -m tools.fe9.docgen")
     if skipped:
         why = "; ".join(f"{s} skipped (no {ORIG}; dumpless tree)" for s in skipped)
         print(f"docgen freshness: {why}, {current} slots current in {dt:.2f}s")
     else:
         print(f"docgen freshness: {len(SLOTS)} slots current in {dt:.2f}s")
-    if changed:
-        sys.exit(f"configure validation failed: generated doc slots stale in "
-                 f"{FEATURE}: {', '.join(changed)}\n"
-                 f"    fix: python3 -m tools.fe9.docgen")
 
 
 if __name__ == "__main__":
