@@ -7,17 +7,22 @@ its evidence: a row number is a line in `DECISIONS.tsv`, "transcript"
 points into the mined session corpus under `~/.claude/projects/`. Read this
 file before writing C, not after the first mismatch.
 
-## 1. Function emission order is a per-flag-set property
+## 1. Function emission order is per-TU empirical
 
-mwcc does not have one fixed emission order. It depends on the lib's flag
-set, so never assume an order; compile a trial object and check where each
-function lands (`tools/o2dol.py`), then order the source to match.
+mwcc has no fixed emission order, and the order is not a per-flag-set
+constant either. Each TU's order is an empirical fact. Compile a trial
+object and check where each function lands (`tools/o2dol.py`), then order
+the source to match.
 
-- Under `cflags_msl` a TU's functions are emitted in REVERSE source order
-  (rows 78, 39). `strrchr` had to sit between `strchr` and `strstr` in the
-  source to land at its DOL address (row 78).
-- Under `cflags_gba` the order is FORWARD (row 80). `GBAVersion` is declared
-  before `ResetFunctionInfo` so the string lands at the head of `.data`.
+- `global_destructor_chain` and `mutex_TRK` emit in source definition
+  order, while `strlower` emits in reverse definition order; all three
+  were corrected from DOL `bl` targets (row 125).
+- Row 78's reverse-order observation holds for the string.c batch, where
+  `strrchr` had to sit between `strchr` and `strstr` to land at its DOL
+  address, and must not be applied blindly (row 125).
+- `GBA.c` emits forward under `cflags_gba` (row 80); `GBAVersion` is
+  declared before `ResetFunctionInfo` so the string lands at the head of
+  `.data`. `__mem.c` fragments emit in definition order (row 39).
 
 ## 2. static flips sbss order
 

@@ -1,10 +1,25 @@
 #!/usr/bin/env python3
-"""Count how many functions of a MWCC object appear byte-exact in main.dol.
+"""Compare the functions of a MWCC object against main.dol.
 
-Usage: o2dol.py <object.o> [va_lo] [va_hi]
+Usage: o2dol.py <object.o> [va_lo] [va_hi] [--mask]
+
+Each function defined in the object is looked up by name in
+config/GFEE01/symbols.txt. A name found in .text is compared word by word
+at its recorded VMA with the object's relocation fields masked on both
+sides (REL24, SDA21 with rA and displacement ignored pre-link, ADDR16 and
+friends). That masking is unconditional, so `--mask` is accepted for
+compatibility and changes nothing.
+
+Relocation symbol targets are not compared, only the masked immediates,
+so a register swap with swapped reloc targets can false-PASS (DECISIONS
+row 96, fn_8007C534 r31/r12); judge accepts by the relink probe.
+
+A function absent from symbols.txt falls back to a raw unmasked byte
+search in the given window, which false-misses reloc-carrying functions.
+
 Prints one line per function: name, DOL address when found, and a summary
-of exact matches vs total functions. Used to hunt compiler flags by diffing
-a trial compile against the DOL.
+of exact matches vs total functions. Used to hunt compiler flags by
+diffing a trial compile against the DOL.
 """
 import struct
 import sys
