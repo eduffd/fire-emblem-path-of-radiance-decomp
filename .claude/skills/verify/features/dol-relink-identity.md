@@ -9,17 +9,49 @@ in the repo agrees on that one verdict.
 - `.claude/skills/verify/scripts/dol_check.py --relink` is the only
   accept verdict. It removes only `build/GFEE01/config.json`, relinks,
   and byte-compares against the dump allowing exactly the
-  `documented_diffs` set in `config/GFEE01/units.toml` (currently the 8
-  THPAudio bytes at 0x80243C02-0x80243E1F). Evidence lands in `.verify/`.
+  `documented_diffs` set in `config/GFEE01/units.toml`.
+  <!-- docgen:documented-deltas:start -->
+  Currently documented: the 8 THPAudio bytes at 0x80243C02-0x80243E1F.
+  <!-- docgen:documented-deltas:end -->
+  Evidence lands in `.verify/`.
 - `config/GFEE01/build.sha1` is the seal. Bare `ninja` runs a CHECK edge
   against it on every build; a failure names the fix (relink, then
   re-seal with `python3 -m tools.fe9.seal`).
 - `python3 -m tools.fe9.gate --base <ref>` runs the eleven lanes as code,
   including the vacuous-pass guard (lane 7) and the staging lane (lane
-  11). Evidence to `.verify/gate-<name>-<timestamp>/`.
+  11).
+  <!-- docgen:gate-evidence-dir:start -->
+  Evidence to `.verify/gate-<name>-<timestamp>/`.
+  <!-- docgen:gate-evidence-dir:end -->
+- `tools/o2dol.py` hunts compiler flags by diffing a trial object
+  against the DOL; the relink probe above stays the only accept
+  verdict.
+  <!-- docgen:o2dol-behavior:start -->
+  o2dol masks relocation fields on both sides before comparing:
+  - R_PPC_REL24 (bl/b)
+  - R_PPC_EMB_SDA21 — rA AND displacement are linker-computed from r13; ignore both pre-link
+  - ADDR32/ADDR16/HA/LO/HI
+
+  `--mask` is accepted for compatibility and changes nothing.
+  <!-- docgen:o2dol-behavior:end -->
 - CI (`.github/workflows/ci.yml`) re-runs the same relink probe in the
   private `fe9-build` container on every push/PR touching build inputs.
   The green check is a reviewer, not a second kind of verdict.
+
+### o2dol comparison
+
+`tools/o2dol.py` hunts compiler flags by diffing a trial object against
+the DOL; the relink probe above stays the only accept verdict. Its
+comparison behavior, from the tool:
+
+<!-- docgen:o2dol-behavior:start -->
+o2dol masks relocation fields on both sides before comparing:
+- R_PPC_REL24 (bl/b)
+- R_PPC_EMB_SDA21 — rA AND displacement are linker-computed from r13; ignore both pre-link
+- ADDR32/ADDR16/HA/LO/HI
+
+`--mask` is accepted for compatibility and changes nothing.
+<!-- docgen:o2dol-behavior:end -->
 
 ## How to verify live
 
