@@ -159,9 +159,9 @@ blt L_80245704
 b L_802459d0
 L_8024573c:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r4, r0, 0x1888
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 li r0, 0
 add r4, r3, r4
 lbz r3, 0xefa(r4)
@@ -239,9 +239,9 @@ blt L_80245818
 b L_802459d0
 L_80245850:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r4, r0, 0x1888
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 li r0, 0
 add r4, r3, r4
 lbz r3, 0xefa(r4)
@@ -317,10 +317,10 @@ blt L_80245924
 b L_802459d0
 L_8024595c:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r0, r0, 0x1888
 li r4, 0
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 add r3, r3, r0
 stw r4, 0xefc(r3)
 b L_802459d0
@@ -461,9 +461,9 @@ stb r0, 8(r4)
 b L_80245b60
 L_80245b40:
 clrlwi r0, r4, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r0, r0, 0x1888
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 add r3, r3, r0
 lbz r0, 0xefa(r3)
 rlwinm r0, r0, 0, 0x1d, 0x1b
@@ -540,9 +540,9 @@ blt L_80245c18
 b L_80245c68
 L_80245c50:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r0, r0, 0x1888
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 add r3, r3, r0
 stb r28, 0xeec(r3)
 L_80245c68:
@@ -803,9 +803,9 @@ stw r4, 0x120(r3)
 b L_80246058
 L_80245fe4:
 clrlwi r0, r4, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r4, r0, 0x1888
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 li r0, 0
 add r4, r3, r4
 lbz r3, 0xefa(r4)

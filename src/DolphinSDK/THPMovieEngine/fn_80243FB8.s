@@ -616,10 +616,10 @@ L_80244884:
 li r0, 0
 cmpwi r0, 0x10
 bge L_802448e8
-lis r4, -0x7fcb
+lis r4, lbl_8034BDD0@ha
 lis r3, 1
 slwi r5, r26, 5
-addi r4, r4, -0x4230
+addi r4, r4, lbl_8034BDD0@l
 addi r0, r3, -1
 add r3, r4, r5
 sth r0, 0(r3)
@@ -744,8 +744,8 @@ addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_802449e8
 mulli r0, r26, 0x1888
-lis r4, -0x7fcc
-addi r4, r4, -0x670
+lis r4, lbl_8033F990@ha
+addi r4, r4, lbl_8033F990@l
 add r4, r4, r0
 stw r3, 0xc(r4)
 L_80244a6c:

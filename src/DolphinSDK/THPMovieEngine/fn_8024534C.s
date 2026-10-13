@@ -90,18 +90,18 @@ bge L_80245500
 b L_802454dc
 L_80245478:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r0, r0, 0x1888
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 add r3, r3, r0
 stb r30, 0xeec(r3)
 b L_80245500
 L_80245494:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r0, r0, 0x1888
 li r4, 0
-addi r3, r3, -0x670
+addi r3, r3, lbl_8033F990@l
 add r3, r3, r0
 stw r4, 0xefc(r3)
 b L_80245500

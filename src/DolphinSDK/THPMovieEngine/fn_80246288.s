@@ -256,11 +256,11 @@ bge L_80246620
 b L_80246710
 L_80246620:
 lwz r0, -0x6440(r13)
-lis r3, -0x7fcb
+lis r3, lbl_8034BDD0@ha
 lis r6, 1
 cmplwi r10, 9
 slwi r4, r0, 5
-addi r3, r3, -0x4230
+addi r3, r3, lbl_8034BDD0@l
 addi r6, r6, -1
 rlwinm r0, r10, 1, 0x17, 0x1e
 add r3, r3, r4
@@ -325,9 +325,9 @@ clrlwi r3, r0, 0x19
 addi r0, r3, -0x68
 cmplwi r0, 0x13
 bgt L_80246870
-lis r4, -0x7fd6
+lis r4, jumptable_8029F160@ha
 slwi r0, r0, 2
-addi r4, r4, -0xea0
+addi r4, r4, jumptable_8029F160@l
 lwzx r0, r4, r0
 mtctr r0
 bctr
@@ -344,8 +344,8 @@ li r0, 0
 stb r0, 0xf00(r3)
 b L_80246d28
 lwz r0, -0x6440(r13)
-lis r3, -0x7fcb
-addi r3, r3, -0x4230
+lis r3, lbl_8034BDD0@ha
+addi r3, r3, lbl_8034BDD0@l
 clrlwi r5, r5, 0x19
 slwi r4, r0, 5
 rlwinm r0, r10, 1, 0x17, 0x1e
@@ -353,11 +353,11 @@ add r3, r3, r4
 sthx r5, r3, r0
 b L_80246d28
 lwz r4, -0x6440(r13)
-lis r3, -0x7fcb
+lis r3, lbl_8034BDD0@ha
 clrlwi r5, r5, 0x19
 rlwinm r0, r10, 1, 0x17, 0x1e
 slwi r4, r4, 5
-addi r3, r3, -0x4230
+addi r3, r3, lbl_8034BDD0@l
 addi r5, r5, 0x80
 add r3, r3, r4
 sthx r5, r3, r0

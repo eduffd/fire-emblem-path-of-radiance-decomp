@@ -54,9 +54,9 @@ sth r3, 0x1e(r8)
 addi r8, r8, 0x20
 bdnz L_80247da4
 mulli r4, r9, 0x1888
-lis r5, -0x7fcc
+lis r5, lbl_8033F990@ha
 lis r3, -0x7fcc
-addi r5, r5, -0x670
+addi r5, r5, lbl_8033F990@l
 addi r7, r3, -0x1a70
 li r0, 0x20
 add r3, r5, r4
