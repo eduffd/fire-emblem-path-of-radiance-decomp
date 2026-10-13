@@ -789,7 +789,7 @@ DolphinSDK/THPMovieEngine/mov_8024B654.c:
 	.text       start:0x8024B654 end:0x8024BA38
 	.sdata2     start:0x8036C220 end:0x8036C228
 
-DolphinSDK/THPMovieEngine_sd2.sdata2:
+DolphinSDK/THPMovieEngine/dt_sd2.c:
 	.sdata2     start:0x8036C228 end:0x8036C35C
 
 DolphinSDK/THPMovieEngine/mov_8024BA38.c:

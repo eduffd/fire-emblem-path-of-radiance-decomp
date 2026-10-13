@@ -668,6 +668,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "DolphinSDK/THPMovieEngine/dt_dat2.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/dt_rodata.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/dt_sbss.c"),
+                Object(Matching, "DolphinSDK/THPMovieEngine/dt_sd2.c"),
             ],
         },
         {
