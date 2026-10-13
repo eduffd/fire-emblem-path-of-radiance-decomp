@@ -28,6 +28,9 @@ compile_commands.json
 .ninja_log
 objdiff.json
 
+# clangd index cache (IDE tooling)
+.cache/
+
 # verify-skill evidence
 .verify/
 
