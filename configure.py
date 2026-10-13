@@ -664,6 +664,7 @@ def build_config(args=None) -> ProjectConfig:
                        extra_asflags=["-mregnames"]),
                 Object(Matching, "DolphinSDK/THPMovieEngine/dt_sd2b.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/dt_sd1.c"),
+                Object(Matching, "DolphinSDK/THPMovieEngine/dt_dat1.c"),
             ],
         },
         {
