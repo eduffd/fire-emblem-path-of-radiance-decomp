@@ -1,6 +1,6 @@
 """The single path classifier: which paths are build inputs, which are
-never-stage scratch. Every consumer (gate lanes 7/11 today, the W3
-commit check next) imports from here; no tool keeps its own copy
+never-stage scratch. Every consumer (gate lanes 7/11 and the commit-msg
+hook) imports from here; no tool keeps its own copy
 (the hand-synced-list class: gate.py's local CONTENT_PATHS/STAGING_*
 constants were deleted in favor of this module).
 

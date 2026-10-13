@@ -14,6 +14,20 @@ re-declares the key or the forms.
 The hook does NOT run the relink probe (minutes); it runs incremental
 ninja, which is seconds on an iteration commit. CI is the independent
 verdict (the W2 verify job).
+
+Three refusals beyond the trailer grammar, all named with their fix:
+
+  - a staged never-stage path (inputs.is_never_stage) is rejected before
+    anything else, build machine or not (DECISIONS row 129: a committed
+    orig symlink self-looped the dump; the .gitignore `orig/` entry does
+    not match a bare symlink)
+  - a `pass` claim whose staged diff moves config/GFEE01/build.sha1 must
+    cite a .verify/ record holding a dol_check or gate PASS newer than
+    the base ref (the P8 class: the gate skipped at a large landing)
+  - the `pass` check itself verifies the STAGED tree: ninja builds the
+    working tree, so a staged build input that differs from disk -- or a
+    disk change left unstaged -- means the green run attests a tree the
+    commit does not contain
 """
 import re
 import shutil
@@ -68,17 +82,129 @@ def head_file(root: Path, path: str) -> str | None:
 
 
 def verify_pass_claim(root: Path) -> str | None:
-    """An honest-but-cheap check of a `pass` claim: the staged tree must
-    build green via incremental ninja, including the sealed CHECK. Returns
-    None on green, else the rejection message (naming the fix per
-    CLAUDE.md)."""
+    """An honest-but-cheap check of a `pass` claim against the STAGED tree.
+
+    ninja builds the working tree, never the index, so the staged content
+    is verified by identity: any build input that differs between the
+    staged tree and the working tree -- staged content the disk lacks, or
+    a disk change left unstaged -- means the ninja run below would attest
+    a tree the commit does not contain, and the claim is rejected with
+    the mismatch named. An untracked file under src/ or include/ is the
+    same hole for new-TU commits: the staged tree would lack it. When
+    every build input is identical in both trees, ninja green on the
+    working tree IS green for the staged build inputs (non-build inputs
+    cannot move the build). The refusal names the tree that was checked.
+
+    Cheaper by minutes than verifying via a throwaway index worktree
+    build. The honest limit, stated rather than hidden: this proves the
+    staged build inputs match a tree ninja verified, not that the staged
+    tree itself was built from scratch."""
+    diverged = subprocess.run(["git", "diff", "--name-only"],
+                              capture_output=True, text=True, cwd=str(root))
+    mismatch = sorted(p for p in diverged.stdout.splitlines()
+                      if p and inputs.is_build_input(p))
+    if not mismatch:
+        untracked = subprocess.run(
+            ["git", "ls-files", "--others", "--exclude-standard", "--",
+             "src", "include"],
+            capture_output=True, text=True, cwd=str(root))
+        mismatch = sorted(u for u in untracked.stdout.splitlines() if u)
+        if mismatch:
+            return ("Verdict: pass rejected: checked the staged tree "
+                    "(index); it lacks untracked build inputs the working "
+                    "tree has\n    " + "\n    ".join(mismatch) + "\n"
+                    "    fix: git add them, or move scratch out of src/ "
+                    "and include/")
+    else:
+        staged_set = set(staged_paths(root))
+        restaged = [p for p in mismatch if p in staged_set]
+        missing = [p for p in mismatch if p not in staged_set]
+        parts = ["Verdict: pass rejected: checked the staged tree (index); "
+                 "its build inputs do not match the working tree ninja "
+                 "verifies"]
+        if restaged:
+            parts.append("    staged content differs from the working "
+                         "tree: " + ", ".join(restaged))
+        if missing:
+            parts.append("    working-tree changes missing from the "
+                         "staged tree: " + ", ".join(missing))
+        parts.append("    fix: git add <paths> so the staged tree carries "
+                     "the verified content, or commit as Verdict: wip")
+        return "\n".join(parts)
+
     r = subprocess.run(["ninja"], capture_output=True, text=True, cwd=str(root))
     if r.returncode == 0:
         return None
     tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-10:])
-    return (f"Verdict: pass rejected: ninja is red on the staged tree\n"
-            f"{tail}\n"
+    return ("Verdict: pass rejected: ninja is red on the working tree; the "
+            "staged build inputs are identical to it, so the staged tree "
+            f"is red too\n{tail}\n"
             f"    fix: {_SEAL_FIX}")
+
+
+# The two dol_check PASS strings (dol_check.py compare) and the gate's
+# verdict line (gate.py). A record is evidence when it holds one verbatim.
+_EVIDENCE_MARKERS = ("PASS: relinked DOL", "PASS: only the", "VERDICT: PASS")
+
+
+def gate_evidence_error(root: Path, evidence: str,
+                        base_time: int | None) -> str | None:
+    """The P8 class: a `pass` claim that moves the seal must cite .verify/
+    evidence for the relink it claims. The cited path must exist, hold a
+    dol_check or gate PASS record, and that record must be newer than the
+    base ref (file mtime vs the base's commit time; a record for this
+    change cannot predate the change's base). Deliberately cheap -- the
+    hook never re-runs dol_check (minutes) -- so the record's authenticity
+    is the reviewer's and CI's to judge, not the hook's."""
+    cites = re.findall(r"\.verify/[^\s)\],]+", evidence)
+    if not cites:
+        return ("Verdict: pass rejected: config/GFEE01/build.sha1 is "
+                "staged and the trailer evidence cites no .verify/ record\n"
+                "    fix: run .claude/skills/verify/scripts/dol_check.py "
+                "--relink (or the gate, docs/gate.md); if PASS, cite the "
+                ".verify/ record path in the trailer evidence")
+    best: tuple[float, str] | None = None
+    for cite in cites:
+        p = root / cite
+        if not p.exists():
+            continue
+        for f in ([p] if p.is_file() else sorted(p.iterdir())):
+            if not f.is_file():
+                continue
+            try:
+                text = f.read_text(errors="replace")
+            except OSError:
+                continue
+            if any(m in text for m in _EVIDENCE_MARKERS):
+                m = f.stat().st_mtime
+                if best is None or m > best[0]:
+                    best = (m, str(f.relative_to(root)))
+    if best is None:
+        return ("Verdict: pass rejected: the cited .verify/ record ("
+                + ", ".join(cites) + ") holds no dol_check PASS (neither '"
+                + "', '".join(_EVIDENCE_MARKERS[:2]) + "' nor a gate "
+                "'VERDICT: PASS')\n"
+                "    fix: run .claude/skills/verify/scripts/dol_check.py "
+                "--relink; if PASS, cite the .verify/ record it writes")
+    if base_time is not None and best[0] <= base_time:
+        return ("Verdict: pass rejected: the cited .verify/ PASS record ("
+                f"{best[1]}) predates the base ref\n"
+                "    fix: run .claude/skills/verify/scripts/dol_check.py "
+                "--relink on this change; if PASS, cite the new record")
+    return None
+
+
+def _staged_symlinks(root: Path, paths: list[str]) -> set[str]:
+    """Which of these paths are staged as symlinks (index mode 120000):
+    the row-129 mechanism was exactly a committed symlink named orig."""
+    out = set()
+    for p in paths:
+        r = subprocess.run(["git", "ls-files", "-s", "--", p],
+                           capture_output=True, text=True, cwd=str(root))
+        if any(line.startswith("120000 ")
+               for line in r.stdout.splitlines()):
+            out.add(p)
+    return out
 
 
 def _added_row_lines(root: Path) -> set[int]:
@@ -105,6 +231,24 @@ def hook(root: Path, msg_file: str) -> int:
     to CI)."""
     staged = staged_paths(root)
     build_inputs = [p for p in staged if inputs.is_build_input(p)]
+
+    # Never-stage boundary first: pure git, enforced even where this
+    # machine cannot build. The row-129 class needs no ninja to refuse.
+    never = [p for p in staged if inputs.is_never_stage(p)]
+    if never:
+        syms = _staged_symlinks(root, never)
+        detail = ", ".join(f"{p} (symlink)" if p in syms else p
+                           for p in never)
+        print("commit-msg hook: never-stage path staged: " + detail + "\n"
+              "    DECISIONS row 129: a committed orig symlink once "
+              "replaced the dump dir with a self-loop (the .gitignore "
+              "`orig/` entry does not match a bare symlink); .verify/, "
+              "extracted/ and .firecrawl/ are machine-local, not tree "
+              "content\n"
+              "    fix: git restore --staged <path> (git rm --cached "
+              "<path> if it was already tracked), then delete the path",
+              file=sys.stderr)
+        return 1
 
     def skip(msg: str) -> int:
         print(f"commit-msg hook: {msg}; deferring the verdict to CI")
@@ -157,12 +301,22 @@ def hook(root: Path, msg_file: str) -> int:
         print(f"commit-msg hook: verdict wip accepted ({detail}); "
               "unverified by declaration")
         return 0
+    if "config/GFEE01/build.sha1" in staged:
+        base = subprocess.run(["git", "log", "-1", "--format=%ct", "HEAD"],
+                              capture_output=True, text=True, cwd=str(root))
+        base_time = (int(base.stdout.strip())
+                     if base.returncode == 0 and base.stdout.strip().isdigit()
+                     else None)
+        err = gate_evidence_error(root, detail, base_time)
+        if err:
+            print(f"commit-msg hook: {err}", file=sys.stderr)
+            return 1
     err = verify_pass_claim(root)
     if err:
         print(f"commit-msg hook: {err}", file=sys.stderr)
         return 1
     print(f"commit-msg hook: verdict pass accepted ({detail}); "
-          "ninja green incl. sealed CHECK")
+          "staged tree verified (ninja green incl. sealed CHECK)")
     return 0
 
 
