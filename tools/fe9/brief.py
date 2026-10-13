@@ -23,7 +23,7 @@ import json
 import sys
 from pathlib import Path
 
-from tools.fe9 import registry, status
+from tools.fe9 import registry, report, status
 
 
 def _sz(n: int) -> str:
@@ -113,8 +113,8 @@ def brief(root: Path, query: str) -> dict:
            "claims": regions,
            "claimed_bytes": sum(r["size"] for r in regions)}
     if m is not None:
-        r = status.report.Report.load(root / "build/GFEE01/report.json")
-        mu = r.unit(status.report.stem(u.name))
+        r = report.Report.load(root / "build/GFEE01/report.json")
+        mu = r.unit(report.stem(u.name))
         if mu is not None and mu.fuzzy_match_percent is not None:
             out["measured"] = {"percent": mu.fuzzy_match_percent,
                                "matched_code": mu.matched_code}
@@ -155,7 +155,7 @@ def render(o: dict) -> str:
     return "\n".join(lines)
 
 
-def render_list(root: Path, m: dict | None, us: registry.UnitSet) -> str:
+def render_list(m: dict | None, us: registry.UnitSet) -> str:
     lines = ["UNITS (dispatch-relevant lists; details: status --json)"]
     if m is not None and "breakdown" in m:
         for sname in ("matched", "partial", "parked", "auto", "dead",
@@ -205,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(args.root)
     if args.list:
         m, us = _load(root)
-        out = render_list(root, m, us)
+        out = render_list(m, us)
         print(out)
         return 0
     o = brief(root, args.target)
