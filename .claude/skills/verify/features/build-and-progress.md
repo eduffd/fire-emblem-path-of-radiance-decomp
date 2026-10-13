@@ -17,7 +17,8 @@ build graph, not by clocks.
 ## How to verify live
 
 1. Run `python3 -m tools.fe9.status`. The claim to check is the headline
-   percent against the objdiff `total_code` line it prints.
+   `Matched code:` percent; its total (`total_code`) also appears in the
+   consistency line (`objdiff total_code differs by ...`).
 2. Make the report stale (touch a `src/` file without building) and
    confirm the STALE line names `ninja build/GFEE01/report.json`. The old
    mtime heuristic is gone; the `ninja -n` oracle is the only staleness

@@ -16,7 +16,7 @@ in the repo agrees on that one verdict.
   re-seal with `python3 -m tools.fe9.seal`).
 - `python3 -m tools.fe9.gate --base <ref>` runs the eleven lanes as code,
   including the vacuous-pass guard (lane 7) and the staging lane (lane
-  11). Evidence to `.verify/gate-<name>/`.
+  11). Evidence to `.verify/gate-<name>-<timestamp>/`.
 - CI (`.github/workflows/ci.yml`) re-runs the same relink probe in the
   private `fe9-build` container on every push/PR touching build inputs.
   The green check is a reviewer, not a second kind of verdict.
