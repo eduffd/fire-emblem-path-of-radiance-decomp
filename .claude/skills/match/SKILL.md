@@ -22,10 +22,14 @@ iteration and debugging tools; they never prove a unit landed. References:
 
 Add a split entry to `config/GFEE01/splits.txt` covering the unit's full
 section footprint — the WHOLE auto fragment it belongs to, never a
-straddle (status's unclaimed ranges are not auto-object boundaries; check
-`build/GFEE01/config.json` for the fragment edges). Then run
-`python3 configure.py`; it validates the edit immediately (overlap,
-straddle, dangling refs) and fails with a named fix.
+straddle (status's unclaimed ranges are not auto-object boundaries). Then
+run `python3 configure.py`; it validates the edit immediately and fails
+with a named fix. Overlapping and straddling claims fail at edit time,
+and so do dangling references: a name referenced in a live dtk auto
+fragment or a claimed .s TU with no `symbols.txt` row — a stale dtk copy
+after a rename (dtk does not regenerate unchanged fragments) or a guessed
+sda21/sbss label — is rejected in seconds with the fragment and name, not
+at link time.
 
 ## 3. Write the C
 

@@ -1,7 +1,12 @@
 """Edit-time validation of the unit registry, run by configure.py after
 generate_build. Hard-fails with a named fix (DECISIONS rows 41/69/70 class B
 lessons surface here, at edit time, instead of at a milestone gate)."""
+import multiprocessing
+import os
+import re
 import sys
+import time
+from collections import Counter
 from pathlib import Path
 
 from tools.fe9 import decisions, dol, registry
@@ -9,6 +14,9 @@ from tools.fe9.registry import Region
 
 _SYMBOLS = "config/GFEE01/symbols.txt"
 _COMMENT_LINE = ("#", "//")
+_REF_NAME = re.compile(r"\b(fn_\w+|lbl_\w+)\b")
+_FRAG_VMA = re.compile(r"_(?:fn_|dtor_)?([0-9A-Fa-f]{8})_\S+\.s$")
+_SYM_DEF = re.compile(r"^(\w+) =", re.M)
 
 
 def _fmt(r: Region) -> str:
@@ -17,6 +25,14 @@ def _fmt(r: Region) -> str:
 
 def _overlaps(a: Region, b: Region) -> bool:
     return a.start < b.end and b.start < a.end
+
+
+def _dol_path(root: Path) -> Path | None:
+    for cand in (root / "orig/GFEE01/sys/main.dol",
+                 root / "build/GFEE01/main.dol"):
+        if cand.exists():
+            return cand
+    return None
 
 
 def symbols_comment_lines(root: Path) -> list[str]:
@@ -37,6 +53,132 @@ def symbols_comment_lines(root: Path) -> list[str]:
     return errors
 
 
+def _ref_scan(text: str) -> list[str]:
+    """fn_/lbl_ names on non-comment lines. dtk comment blocks and hand-TU
+    # headers name symbols narratively (DECISIONS row 189's TU assembler
+    caveats); a name in a comment is not a reference. The '_' probe skips
+    most lines before any allocation; \\b keeps .file auto_fn_X strings
+    from counting as references."""
+    out = []
+    for line in text.split("\n"):
+        if "_" in line and ("fn_" in line or "lbl_" in line):
+            s = line.strip()
+            if s.startswith(_COMMENT_LINE):
+                continue
+            out.extend(_REF_NAME.findall(s))
+    return out
+
+
+_DEFINED: frozenset[str] = frozenset()
+
+
+def _scan_file(path: str) -> list[str]:
+    """Pool worker: the file's fn_/lbl_ names missing from symbols.txt."""
+    return [n for n in _ref_scan(Path(path).read_text()) if n not in _DEFINED]
+
+
+def _scan_dangling(jobs: list[tuple[str, Path]]) -> list[list[str]]:
+    """Undefined names per .s file, one result per job in order. The claimed
+    TUs alone are ~600k lines, so above a handful of files the scan forks
+    (workers inherit _DEFINED and return only dangling names — near-nothing
+    to pickle). Serial fallback when fork is unavailable."""
+    def serial() -> list[list[str]]:
+        return [_scan_file(str(path)) for _, path in jobs]
+
+    if len(jobs) < 16:
+        return serial()
+    try:
+        ctx = multiprocessing.get_context("fork")
+    except ValueError:
+        return serial()
+    try:
+        with ctx.Pool(min(8, os.cpu_count() or 2)) as pool:
+            return pool.map(_scan_file, [str(path) for _, path in jobs])
+    except OSError:
+        return serial()
+
+
+def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]:
+    """Post-generate referential check (PT2). Every fn_/lbl_ name referenced
+    in a live dtk auto fragment or a claimed .s TU must resolve in
+    symbols.txt. Live = the fragment's filename VMA is not covered by a
+    splits.txt claim: superseded fragments of claimed regions are the
+    false-positive class. Flags the stale-dtk-copy trap (dtk does not
+    regenerate unchanged fragments on a symbol rename, DECISIONS rows
+    137/148/150/153/160) and guessed sda21/sbss label names (row 189's
+    mov_80250A74 class) at edit time in ~0.05s, not at link time."""
+    errors: list[str] = []
+    t0 = time.perf_counter()
+    sym_path = root / _SYMBOLS
+    if not sym_path.exists():
+        return errors, "referential check: skipped (no config/GFEE01/symbols.txt)"
+    defined = frozenset(_SYM_DEF.findall(sym_path.read_text()))
+    claims = [r for rs in splits.values() for r in rs]
+
+    frag_jobs: list[tuple[str, Path]] = []
+    asm_dir = root / "build/GFEE01/asm"
+    dumpless = not asm_dir.is_dir()
+    if not dumpless:
+        for path in sorted(asm_dir.glob("auto_*.s")):
+            m = _FRAG_VMA.search(path.name)
+            if m and any(c.start <= int(m.group(1), 16) < c.end
+                         for c in claims):
+                continue
+            frag_jobs.append((path.name, path))
+
+    tu_jobs: list[tuple[str, Path]] = []
+    for lib in config.libs:
+        for obj in lib["objects"]:
+            src = obj.options["source"]
+            if not src.endswith(".s"):
+                continue
+            path = root / "src" / src
+            if path.exists():
+                tu_jobs.append((f"src/{src}", path))
+
+    global _DEFINED
+    _DEFINED = defined
+    frag_labels = {label for label, _ in frag_jobs}
+    results = _scan_dangling(frag_jobs + tu_jobs)
+    stale: dict[str, dict[str, int]] = {}
+    missed: dict[str, dict[str, int]] = {}
+    for (label, _), names in zip(frag_jobs + tu_jobs, results):
+        bucket = stale if label in frag_labels else missed
+        for name, count in Counter(names).items():
+            per = bucket.setdefault(name, {})
+            per[label] = count
+
+    for name, frags in sorted(stale.items()):
+        where = ", ".join(f"{f} ({n} refs)" for f, n in sorted(frags.items()))
+        errors.append(
+            f"stale auto fragment(s) reference {name}, absent from "
+            f"{_SYMBOLS}: {where}\n"
+            f"    fix: dtk does not regenerate unchanged fragments on a "
+            f"symbol rename (DECISIONS rows 137/148/150/153/160); delete "
+            f"the stale fragment and build/GFEE01/config.json, then re-run "
+            f"configure.py — do not patch dtk's generated files by hand")
+
+    for name, tus in sorted(missed.items()):
+        where = ", ".join(f"{t} ({n} refs)" for t, n in sorted(tus.items()))
+        errors.append(
+            f"{_SYMBOLS} has no row for {name}, referenced by claimed .s "
+            f"TU(s): {where}\n"
+            f"    fix: take the label name from the DOL auto disassembly at "
+            f"that address, or add the missing row — never guess lbl_ names "
+            f"(mov_80250A74 class, DECISIONS row 189)")
+
+    dt = time.perf_counter() - t0
+    if dumpless:
+        summary = (f"referential check: auto-fragment join skipped (no "
+                   f"build/GFEE01/asm; dumpless tree), {len(missed)} dangling "
+                   f"in {len(tu_jobs)} claimed .s TUs in {dt:.2f}s")
+    else:
+        summary = (f"referential check: {len(stale) + len(missed)} dangling "
+                   f"references ({len(frag_jobs)} auto fragments, "
+                   f"{len(tu_jobs)} claimed .s TUs) in {dt:.2f}s")
+    return errors, summary
+
+
 def validate(config, root: Path) -> None:
     """Fails configure on: (1) overlapping claimed regions, (2) a claim
     partially straddling a dtk auto region: absorb the whole fragment or
@@ -46,7 +188,11 @@ def validate(config, root: Path) -> None:
     (6) a comment line in symbols.txt (dtk drops them on regenerate),
     (7) a units.toml evidence field citing a DECISIONS row that does not
     resolve, (8) units.toml text citing a src/ or include/ path that does
-    not exist (DECISIONS row 81's shape).
+    not exist (DECISIONS row 81's shape), (9) a fn_/lbl_ name referenced in
+    a live auto fragment or claimed .s TU with no symbols.txt row (PT2:
+    stale dtk copies, guessed sda21/sbss names), (10) an unclaimable entry
+    resolving to a claim or lying outside a DOL section row (V1 routed the
+    resolve branch here; row 183).
     """
     splits = registry.parse_splits(root)
     ann = registry.load_annotations(root)
@@ -97,10 +243,8 @@ def validate(config, root: Path) -> None:
     diffs = {name: entry["documented_diffs"]
              for name, entry in ann.items() if entry.get("documented_diffs")}
     if diffs:
-        dol_path = root / "orig/GFEE01/sys/main.dol"
-        if not dol_path.exists():
-            dol_path = root / "build/GFEE01/main.dol"
-        if dol_path.exists():
+        dol_path = _dol_path(root)
+        if dol_path is not None:
             d = dol.load(dol_path)
             for name, offsets in diffs.items():
                 regions = splits.get(name, ())
@@ -115,6 +259,46 @@ def validate(config, root: Path) -> None:
                             f"({where}) is outside its claimed regions\n"
                             f"    fix: claim the bytes the delta lives in, "
                             f"or move the annotation (DECISIONS row 41)")
+
+    # V1 routed the unclaimable resolve branch here (registry docstring):
+    # mirrors dead — the name must resolve to nothing, and the range must
+    # stay unclaimed and cite a real DOL section row (row 183). registry
+    # owns the range grammar; this owns the configure-time enforcement.
+    unclaimable = registry.unclaimable_annotations(root)
+    if unclaimable:
+        d = None
+        dol_path = _dol_path(root)
+        if dol_path is not None:
+            d = dol.load(dol_path)
+        for name, entry in sorted(unclaimable.items()):
+            r = registry._parse_unclaimable_range(name, entry)
+            if name in splits or name in registered:
+                errors.append(
+                    f"units.toml unclaimable entry {name} resolves to a "
+                    f"split or registration\n    fix: an unclaimable range "
+                    f"must stay unclaimed — dtk rewrites any claim there "
+                    f"back to empty (DECISIONS row 183); remove the claim "
+                    f"or the entry")
+            covered = sorted(f"{n} {_fmt(cr)}" for n, rs in splits.items()
+                             for cr in rs if _overlaps(cr, r))
+            if covered:
+                errors.append(
+                    f"units.toml unclaimable range {name} {_fmt(r)} "
+                    f"overlaps claim(s): {', '.join(covered)}\n"
+                    f"    fix: unclaimable bytes are landed or padding by "
+                    f"design (DECISIONS row 183); withdraw the overlapping "
+                    f"claim or correct the range")
+            if d is not None and not any(
+                    s.name == r.section and s.addr <= r.start
+                    and r.end <= s.addr + s.size for s in d.sections):
+                errors.append(
+                    f"units.toml unclaimable range {name} {_fmt(r)} lies "
+                    f"inside no DOL section row\n    fix: correct the range "
+                    f"against the DOL section table or delete the entry")
+
+    ref_errors, ref_summary = referential_check(root, splits, config)
+    print(ref_summary)
+    errors += ref_errors
 
     if errors:
         sys.exit(f"configure validation failed ({len(errors)}):\n  "
