@@ -15,8 +15,9 @@ iteration and debugging tools; they never prove a unit landed. References:
 
 - Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions; read its HEAD verdict and HANDOFF block before building on a picked-up branch.
 - Find the function in `config/GFEE01/symbols.txt`; note its section, address, size, and scope.
-- Check `DECISIONS.tsv` and `config/GFEE01/units.toml` for prior research and parked reasons.
+- Surface prior research with `python3 -m tools.fe9.status --unit <symbol|VMA>`: it prints the unit's state, claimed bytes, and every DECISIONS row that names it — recorded walls (failed variants, flag findings) surface at pick time, not after a re-burn (fn_800732BC variants were burned in four separate sessions because this check was a prose judgment call; DECISIONS rows 165-168). Also check `config/GFEE01/units.toml` for parked reasons.
 - If the unit belongs to an SDK/MSL module with a banner, pre-flight `python3 -m tools.fe9.vintage <MODULE>` (seconds): a MISMATCH means investigate the vintage first, never sweep. `python3 -m tools.fe9.vintage --canary` verifies the toolchain itself.
+- A vintage pin is dispatchable only when its probe discriminates: the probe must separate the candidate vintages. If two candidates compile the probe identically, the pin is unproven — do not dispatch a sweep on it; record the non-discriminating result and change the probe shape. (P7: DECISIONS row 4 pinned a vintage from a probe both candidates compiled identically; row 10 corrected it only after every batch's first round ran the wrong flags.)
 
 ## 2. Split
 
