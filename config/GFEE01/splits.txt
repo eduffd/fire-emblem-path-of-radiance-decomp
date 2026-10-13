@@ -704,7 +704,7 @@ DolphinSDK/THPDec.c:
 	.sbss       start:0x80368840 end:0x80368958
 	.sdata2     start:0x8036C190 end:0x8036C1AC
 
-DolphinSDK/THPMovieEngine_sd1.sdata2:
+DolphinSDK/THPMovieEngine/dt_sd1.c:
 	.sdata2     start:0x8036C1C0 end:0x8036C220
 
 DolphinSDK/THPMovieEngine/dt_sdata.s:
