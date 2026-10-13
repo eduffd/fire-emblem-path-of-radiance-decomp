@@ -713,6 +713,9 @@ DolphinSDK/THPMovieEngine/dt_sbss.c:
 DolphinSDK/THPMovieEngine/dt_sdata.s:
 	.sdata      start:0x803670B4 end:0x803670D8 align:4
 
+DolphinSDK/THPMovieEngine/dt_bss.c:
+	.bss        start:0x8033E590 end:0x803668A0
+
 DolphinSDK/THPMovieEngine/dt_dat1.c:
 	.data       start:0x8029F160 end:0x802A1E44
 

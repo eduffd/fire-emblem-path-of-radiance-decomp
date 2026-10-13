@@ -1,0 +1,62 @@
+/* dt_bss.c - THPMovieEngine data absorption: .bss 0x8033E590-0x803668A0 (0x28310). Generated from auto_08_8033E590_bss.s + DOL bytes; layout reproduced with explicit pads. */
+
+#pragma force_active on  // labels referenced only from parked asm literal encodings; mwld would dead-strip the section otherwise
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+typedef double f64;
+
+u8 lbl_803648A0[8192];
+u8 lbl_80364840[96];
+u8 lbl_80364430[1040];
+u8 lbl_803641AC[644];
+u8 lbl_80363F28[644];
+u8 lbl_80363F18[16];
+u8 lbl_80363ED8[64];
+u8 lbl_80363E58[128];
+u8 lbl_80363C18[576];
+u8 lbl_80361A98[8576];
+u8 lbl_80361618[1152];
+u8 lbl_8035D318[17152];
+u8 lbl_8035D118[512];
+u8 lbl_8035C918[2048];
+u8 lbl_8035C318[1536];
+u8 lbl_8035BF18[1024];
+u8 lbl_8035BE18[256];
+u8 lbl_8035B838[1504];
+u8 lbl_8035B220[1560];
+u8 lbl_8035A6D0[2896];
+u8 lbl_8035A650[128];
+u8 lbl_8035A610[64];
+u8 lbl_8035A510[256];
+u8 lbl_80359710[3584];
+u8 lbl_803596F0[32];
+u8 lbl_803596E4[12];
+u8 lbl_803596D8[12];
+u8 lbl_803596B8[32];
+u8 lbl_803556B8[16384];
+u8 lbl_80354EB8[2048];
+u8 lbl_803548B8[1536];
+u8 lbl_803542B8[1536];
+u8 lbl_803502B8[16384];
+u8 lbl_8034F6B8[3072];
+u8 lbl_8034EEB8[2048];
+u8 lbl_8034D4B8[6656];
+u8 lbl_8034D034[1156];
+u8 lbl_8034CBB4[1152];
+u8 lbl_8034CB74[64];
+u8 lbl_8034CB64[16];
+u8 lbl_8034CB44[32];
+u8 lbl_8034CB24[32];
+u8 lbl_8034CB04[32];
+u8 lbl_8034CAE4[32];
+u8 lbl_8034C964[384];
+u8 lbl_8034C924[64];
+u8 lbl_8034C324[1536];
+u8 lbl_8034C110[532];
+u8 lbl_8034BED0[576];
+u8 lbl_8034BDD0[256];
+u8 lbl_8033F990[50240];
+u8 lbl_8033E590[5120];
