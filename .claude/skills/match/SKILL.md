@@ -55,8 +55,11 @@ straddle, dangling refs) and fails with a named fix.
 ## 5. Iterate, then accept
 
 - Iterate per-function with objdiff (`objdiff.json` in the desktop app) and
-  `tools/o2dol.py` until the unit reads 100% via `python3 -m tools.fe9.status`
-  (per-unit state; the report.json schema is owned by `tools/fe9/report.py`).
+  `tools/o2dol.py` until the unit reads 100% via
+  `python3 -m tools.fe9.status --unit <name|VMA|symbol>` (state, bytes, and
+  DECISIONS pointers for one unit; a symbol name resolves to its owning
+  claim via its VMA; the report.json schema is owned by
+  `tools/fe9/report.py`).
   Common levers: exact cast/pointer arithmetic, `register` placement, inline
   vs noinline, per-lib flags in `configure.py`. `o2dol` compares each
   function named in `symbols.txt` at its recorded VMA word by word,

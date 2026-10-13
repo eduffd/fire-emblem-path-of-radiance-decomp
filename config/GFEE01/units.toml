@@ -140,3 +140,11 @@ source = "config/GFEE01/vintage/canary.c"
 mw_version = "GC/2.7"
 expected_sha1 = "13421787ebe19b90174b35249a60f197b7610926"
 evidence = "DECISIONS row 130 (canary pin and measured discriminators); rows 15, 20 (banner-second vintage rule)"
+
+# Unclaimable: ranges inside DOL section rows that must stay unclaimed.
+# They resolve to nothing by design (registry.py), so status stops listing
+# them as open gaps and agents stop retrying them. DECISIONS row 183.
+[unclaimable.init_tail_80005544]
+range = ".init 0x80005544-0x80005600"
+reason = "not claimable and needs no claim: the object-backed bytes are landed by src/Runtime.PPCEABI.H/__copy_info.s (_rom_copy_info 0x84 + _bss_init_info 0x20 = 0xA4, rows 42/123) and the trailing 24B 0x800055E8-0x80005600 is DOL-level alignment padding owning no object"
+evidence = "DECISIONS row 183 (dtk rewrites any claim here back to empty; dol_check --relink PASS with the claim left dtk-empty)"
