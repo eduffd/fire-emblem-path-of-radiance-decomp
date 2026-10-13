@@ -23,17 +23,6 @@ in the repo agrees on that one verdict.
   <!-- docgen:gate-evidence-dir:start -->
   Evidence to `.verify/gate-<name>-<timestamp>/`.
   <!-- docgen:gate-evidence-dir:end -->
-- `tools/o2dol.py` hunts compiler flags by diffing a trial object
-  against the DOL; the relink probe above stays the only accept
-  verdict.
-  <!-- docgen:o2dol-behavior:start -->
-  o2dol masks relocation fields on both sides before comparing:
-  - R_PPC_REL24 (bl/b)
-  - R_PPC_EMB_SDA21 — rA AND displacement are linker-computed from r13; ignore both pre-link
-  - ADDR32/ADDR16/HA/LO/HI
-
-  `--mask` is accepted for compatibility and changes nothing.
-  <!-- docgen:o2dol-behavior:end -->
 - CI (`.github/workflows/ci.yml`) re-runs the same relink probe in the
   private `fe9-build` container on every push/PR touching build inputs.
   The green check is a reviewer, not a second kind of verdict.

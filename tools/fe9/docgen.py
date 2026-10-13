@@ -35,10 +35,14 @@ def _apply(text: str, slot: str, content: str) -> tuple[str, bool]:
     end = f"<!-- docgen:{slot}:end -->"
     pat = re.compile(r"([ \t]*)" + re.escape(start) + r"\n(.*?)\n[ \t]*"
                      + re.escape(end), re.DOTALL)
-    m = pat.search(text)
-    if not m:
+    hits = pat.findall(text)
+    if len(hits) > 1:
+        sys.exit(f"docgen: {FEATURE} has {len(hits)} {slot} marker pairs; one "
+                 f"slot, one owner — delete the duplicate block")
+    if not hits:
         sys.exit(f"docgen: {FEATURE} has no {slot} markers; docgen owns the "
                  f"text between '{start}' and '{end}' — restore them")
+    m = pat.search(text)
     indent = m.group(1)
     indented = "\n".join(indent + line if line else line
                          for line in content.splitlines())
