@@ -1055,7 +1055,7 @@ DolphinSDK/THPMovieEngine/mov_80261E6C.s:
 DolphinSDK/THPMovieEngine/dt_sd2b.c:
 	.sdata2     start:0x8036C360 end:0x8036C368
 
-DolphinSDK/THPMovieEngine_sd3.sdata2:
+DolphinSDK/THPMovieEngine/dt_sd3.c:
 	.sdata2     start:0x8036C368 end:0x8036C3F8
 
 DolphinSDK/THPMovieEngine/mov_8026212C.c:
