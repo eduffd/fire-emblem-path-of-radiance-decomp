@@ -27,7 +27,7 @@ from tools.fe9 import registry, status
 
 
 def _sz(n: int) -> str:
-    return f"{n:,} B (0x{n:X})"
+    return f"{n} B (0x{n:X})"
 
 
 def _load(root: Path) -> tuple[dict | None, registry.UnitSet]:
@@ -41,7 +41,7 @@ def _load(root: Path) -> tuple[dict | None, registry.UnitSet]:
 
 
 def _unclaimed_list(m: dict | None, us: registry.UnitSet) -> list[dict]:
-    if m is not None:
+    if m is not None and "unclaimed" in m:
         return m["unclaimed"]
     regions = sorted(us.unclaimed, key=lambda r: -(r.end - r.start))
     return [{"section": r.section, "start": f"0x{r.start:X}",
@@ -118,7 +118,8 @@ def brief(root: Path, query: str) -> dict:
         if mu is not None and mu.fuzzy_match_percent is not None:
             out["measured"] = {"percent": mu.fuzzy_match_percent,
                                "matched_code": mu.matched_code}
-        out.update({k: m[k] for k in ("dol_sha", "seal", "caveat")})
+        out.update({k: m[k] for k in ("dol_sha", "seal", "caveat")
+                    if k in m})
     else:
         out["note"] = ("build/GFEE01/report.json absent: measured fields "
                        "omitted; run ninja build/GFEE01/report.json")
@@ -142,10 +143,10 @@ def render(o: dict) -> str:
     if "measured" in o:
         mu = o["measured"]
         lines.append(f"  measured {mu['percent']:.3f}% "
-                     f"({mu['matched_code']:,} matched bytes) "
+                     f"({mu['matched_code']} matched bytes) "
                      "[build/GFEE01/report.json]")
     if "dol_sha" in o:
-        state = o["seal"]["state"]
+        state = o.get("seal", {}).get("state", "unknown")
         lines.append(f"  dol sha1 {o['dol_sha']}  (seal: {state})")
     if "caveat" in o:
         lines.append(f"  caveat: {o['caveat']}")
@@ -156,7 +157,7 @@ def render(o: dict) -> str:
 
 def render_list(root: Path, m: dict | None, us: registry.UnitSet) -> str:
     lines = ["UNITS (dispatch-relevant lists; details: status --json)"]
-    if m is not None:
+    if m is not None and "breakdown" in m:
         for sname in ("matched", "partial", "parked", "auto", "dead",
                       "unclaimable"):
             names = [u["unit"] for u in m["parked"]] if sname == "parked" \
