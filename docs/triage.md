@@ -24,11 +24,17 @@ From the DOL header, cross-checked against dtk.
 | .dtors      | 0x80267B40-0x80267B60| 0x20    |
 | .rodata     | 0x80267B60-0x802832E0| 0x1B780 |
 | .data       | 0x802832E0-0x802A51C0| 0x21EE0 |
-| .bss        | 0x802A51C0-0x8036C534| 0xC7374 |
+| .bss        | 0x802A51C0-0x80366DA0| 0xC1BE0 |
 | .sdata      | 0x80366DA0-0x80367100| 0x360   |
 | .sbss       | 0x80367100-0x80368B60| 0x1A60  |
 | .sdata2     | 0x80368B60-0x8036C400| 0x38A0  |
 | .sbss2      | 0x8036C400-0x8036C534| 0x134   |
+
+The DOL header's `bss` field records 0x802A51C0 + 0xC7374, a span that
+covers the file-backed tail sections in this table; the zero-init
+`.bss` ends where `.sdata` begins. The header field itself is verified
+byte-identical between build and orig (`dol_check.py --relink`, DECISIONS
+rows 5, 8, 77); the row above is the non-overlapping zero-init span.
 
 ## .init region, matched
 
