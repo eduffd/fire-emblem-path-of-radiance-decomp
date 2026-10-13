@@ -38,9 +38,14 @@ status = "parked"
 reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
 evidence = "DECISIONS row 46"
 
-["DolphinSDK/THPMovieEngine_p3d.c"]
+["DolphinSDK/THPMovieEngine_p3d_head.c"]
 status = "parked"
-reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1)"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1); carved around mov_80257820.s"
+evidence = "DECISIONS row 46"
+
+["DolphinSDK/THPMovieEngine_p3d_tail.c"]
+status = "parked"
+reason = "THPMovieEngine parked remainder (see THPMovieEngine_p1); carved around mov_80257820.s"
 evidence = "DECISIONS row 46"
 
 ["DolphinSDK/THPMovieEngine_p3f.c"]
