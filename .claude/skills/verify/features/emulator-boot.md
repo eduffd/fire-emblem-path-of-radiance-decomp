@@ -8,8 +8,8 @@
 ## How to get to it (user POV)
 
 Not reachable today. No emulator is installed on this machine, and the
-disc's data files are scrambled in the dump (CLAUDE.md), so the DOL alone
-cannot be driven even with an emulator present without a proper disc image.
+only disc image on hand (`extracted/gfee01.iso`) has a scrambled FST
+(CLAUDE.md), so it is not bootable as-is; the DOL alone cannot be driven.
 
 ## Driving it with <harness>
 
