@@ -6,9 +6,14 @@ their rules; this page is the map, not the law.
 ## PR flow
 
 1. Branch, match per the `/match` loop, commit with a verdict trailer:
-   `Verdict: pass (<evidence>)` (the commit-msg hook re-runs ninja,
-   seconds) or `Verdict: wip <reason>` (honest WIP, instant). Hooks:
-   `python3 -m tools.fe9.commits install`, once per clone.
+   `Verdict: pass (<evidence>)` (the commit-msg hook verifies the staged
+   tree via incremental ninja, seconds) or `Verdict: wip <reason>`
+   (honest WIP, instant). Hooks: `python3 -m tools.fe9.commits install`,
+   once per clone; `worktree new` installs them for you. A `pass` claim
+   that moves `config/GFEE01/build.sha1` must cite a `.verify/` record
+   with a dol_check PASS newer than the base ref, and the hook rejects
+   staged never-stage paths (`orig`, `orig/`, `extracted/`,
+   `.firecrawl/`) outright.
 2. Push. CI (`.github/workflows/ci.yml`) runs the verify job in the
    `fe9-build` container — configure, ninja, `dol_check.py --relink` — on
    the PR, and uploads `.verify/` as an artifact. That check is the
@@ -23,10 +28,13 @@ python3 -m tools.fe9.worktree new <name>     # + list / remove <name>
 ```
 
 Sha-validates the dump before linking `orig`, symlinks `build/tools` +
-`build/compilers`, keeps `build/GFEE01` private (never share a build
-dir), and records one gitignored `.fe9-worktree.json`. `worktree list`
-derives the inventory from those records. Never hand-create the `orig`
-symlink: a committed one self-looped the dump once (DECISIONS row 129).
+`build/compilers`, installs the commit hooks (verdicts enforced in the
+worktree; if that fails it refuses with the install command), keeps
+`build/GFEE01` private (never share a build dir), and records one
+gitignored `.fe9-worktree.json`. `worktree list` derives the inventory
+from those records. Never hand-create the `orig` symlink: a committed
+one self-looped the dump once (DECISIONS row 129), and the commit hook
+now rejects any staged `orig` path.
 
 ## Remote / dumpless agents
 
