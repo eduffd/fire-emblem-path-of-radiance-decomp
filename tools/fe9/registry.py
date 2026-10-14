@@ -9,9 +9,11 @@ Three inputs, one owner each:
 Statuses: MATCHED (registered, no documented diffs), PARTIAL (registered +
 documented_diffs), PARKED (split claim, deliberately unregistered, annotated),
 DEAD (dead in the DOL; resolves to nothing by design), AUTO (split claim with
-no registration and no annotation). UNCLAIMED is not a unit: VMA ranges inside
-DOL section rows that no split claim covers (e.g. the GBAKey 3304B gap after
-the last .text claim, DECISIONS row 76).
+no registration and no annotation), UNCLAIMABLE (a range inside a DOL section
+row that must stay unclaimed; resolves to nothing by design, DECISIONS row
+183). UNCLAIMED is not a unit: VMA ranges inside DOL section rows that no
+split claim covers (e.g. the GBAKey 3304B gap after the last .text claim,
+DECISIONS row 76) minus the declared unclaimable ranges.
 """
 import json
 import re
@@ -37,7 +39,7 @@ class Region:
 @dataclass(frozen=True)
 class Unit:
     name: str
-    status: str  # matched | partial | parked | dead | auto
+    status: str  # matched | partial | parked | dead | auto | unclaimable
     regions: tuple[Region, ...]
     note: str
     evidence: str
@@ -52,11 +54,14 @@ class UnitSet:
         return tuple(u for u in self.units if u.status == status)
 
     def summary(self) -> str:
-        n_split = len(self.units) - len(self.by_status("dead"))
+        n_unclaimable = len(self.by_status("unclaimable"))
+        n_split = len(self.units) - len(self.by_status("dead")) - n_unclaimable
         out = [f"UnitSet: {len(self.units)} units "
                f"({n_split} with split claims, "
-               f"{len(self.by_status('dead'))} dead)"]
-        for status in ("matched", "partial", "parked", "dead", "auto"):
+               f"{len(self.by_status('dead'))} dead, "
+               f"{n_unclaimable} unclaimable)"]
+        for status in ("matched", "partial", "parked", "dead", "auto",
+                       "unclaimable"):
             us = self.by_status(status)
             names = ", ".join(u.name for u in us if status != "matched")
             line = f"  {status.upper()}: {len(us)}"
@@ -96,7 +101,9 @@ def parse_splits(root: Path) -> dict[str, tuple[Region, ...]]:
 
 def load_annotations(root: Path) -> dict[str, dict]:
     """units.toml entries keyed by unit name; group tables (with a `units`
-    list) expand to one entry per member sharing the group's facts."""
+    list) expand to one entry per member sharing the group's facts.
+    [unclaimable.X] tables are not units and are excluded here; see
+    unclaimable_annotations."""
     path = root / "config/GFEE01/units.toml"
     if not path.exists():
         return {}
@@ -113,6 +120,13 @@ def load_annotations(root: Path) -> dict[str, dict]:
                         f"units.toml [vintage.{name}]: expected a table")
                 member["group"] = "vintage"
                 out[f"vintage.{name}"] = member
+        elif key == "unclaimable":
+            # not units; see unclaimable_annotations
+            for name, member in entry.items():
+                if not isinstance(member, dict):
+                    raise CheckError(
+                        f"units.toml [unclaimable.{name}]: expected a table")
+                _parse_unclaimable_range(name, member)
         elif "units" in entry:
             for name in entry["units"]:
                 member = {k: v for k, v in entry.items() if k != "units"}
@@ -129,6 +143,42 @@ def is_vintage(entry: dict) -> bool:
     check.py skips them in unit resolution while their evidence citations
     stay validated (decisions.validate sees every annotation)."""
     return entry.get("group") == "vintage"
+
+
+def unclaimable_annotations(root: Path) -> dict[str, dict]:
+    """[unclaimable.X] entries: ranges inside DOL section rows that must
+    stay unclaimed (DECISIONS row 183: dtk rewrites any claim there back to
+    empty, so a claim is the wrong fix and "resolves to nothing" is the
+    right state). They ride outside load_annotations because check.py's
+    unit-resolution loop requires every annotation to resolve to a split or
+    registration — PT1: the generic resolves-to-nothing fix is wrong for
+    this state. V2 owns the check.py branch; until then the range shape is
+    validated here (_parse_unclaimable_range) and at load() time, not at
+    configure time."""
+    path = root / "config/GFEE01/units.toml"
+    if not path.exists():
+        return {}
+    raw = tomllib.loads(path.read_text())
+    out = {}
+    for name, member in raw.get("unclaimable", {}).items():
+        if not isinstance(member, dict):
+            raise CheckError(
+                f"units.toml [unclaimable.{name}]: expected a table")
+        member["group"] = "unclaimable"
+        out[name] = member
+    return out
+
+
+def _parse_unclaimable_range(name: str, entry: dict) -> Region:
+    m = re.match(r"^(\.\w+)\s+0x([0-9A-Fa-f]+)-0x([0-9A-Fa-f]+)$",
+                 str(entry.get("range", "")))
+    if not m:
+        raise CheckError(
+            f"units.toml [unclaimable.{name}]: range "
+            f"{entry.get('range', '')!r} is not '<section> 0xSTART-0xEND'\n"
+            f"    fix: cite the exact DOL range, e.g. "
+            f"\".init 0x80005544-0x80005600\" (DECISIONS row 183)")
+    return Region(m.group(1), int(m.group(2), 16), int(m.group(3), 16))
 
 
 def documented_diffs(root: Path) -> frozenset[int]:
@@ -169,7 +219,8 @@ def auto_regions(root: Path) -> tuple[Region, ...]:
     return tuple(out)
 
 
-def _unclaimed(root: Path, splits: dict) -> tuple[Region, ...]:
+def _unclaimed(root: Path, splits: dict,
+               unclaimable: tuple[Region, ...]) -> tuple[Region, ...]:
     for cand in (root / "orig/GFEE01/sys/main.dol",
                  root / "build/GFEE01/main.dol"):
         if cand.exists():
@@ -177,6 +228,17 @@ def _unclaimed(root: Path, splits: dict) -> tuple[Region, ...]:
             break
     else:
         return ()
+    # A declaration must cite a real DOL section row, or it is a typo
+    # masquerading as an exemption (PT1: reject fake ranges). check.py will
+    # own this branch in V2; until then load()-time is the enforcement point.
+    for r in unclaimable:
+        if not any(s.name == r.section and s.addr <= r.start
+                   and r.end <= s.addr + s.size for s in d.sections):
+            raise CheckError(
+                f"units.toml unclaimable range {r.section} "
+                f"0x{r.start:X}-0x{r.end:X} lies inside no DOL section row\n"
+                f"    fix: correct the range against the DOL section table "
+                f"(orig/GFEE01/sys/main.dol) or delete the entry")
     # Code rows only: the DOL's single bss blob overlaps the packed data
     # rows (.sdata/.sdata2 live inside its address window), which would
     # double-count. Data-region gaps are a data-pass concern, not unit gaps.
@@ -194,7 +256,25 @@ def _unclaimed(root: Path, splits: dict) -> tuple[Region, ...]:
             pos = max(pos, r.end)
         if pos < row.addr + row.size:
             out.append(Region(row.name, pos, row.addr + row.size))
-    return tuple(out)
+    # Declared-unclaimable ranges are not open gaps: subtract them.
+    final = []
+    for g in out:
+        pieces = [g]
+        for dcl in unclaimable:
+            if dcl.section != g.section:
+                continue
+            nxt = []
+            for p in pieces:
+                if p.end <= dcl.start or p.start >= dcl.end:
+                    nxt.append(p)
+                    continue
+                if p.start < dcl.start:
+                    nxt.append(Region(p.section, p.start, dcl.start))
+                if dcl.end < p.end:
+                    nxt.append(Region(p.section, dcl.end, p.end))
+            pieces = nxt
+        final.extend(pieces)
+    return tuple(final)
 
 
 def load(root: Path) -> UnitSet:
@@ -224,4 +304,13 @@ def load(root: Path) -> UnitSet:
         if entry.get("status") == "dead" and name not in splits:
             units.append(Unit(name, "dead", (), entry.get("reason", ""),
                               entry.get("evidence", "")))
-    return UnitSet(tuple(units), _unclaimed(root, splits))
+    # Mirrors the dead branch: bare entries that resolve to nothing by
+    # design, so agents stop retrying them (DECISIONS row 183 / B5).
+    unclaimable_regions = []
+    for name, entry in unclaimable_annotations(root).items():
+        r = _parse_unclaimable_range(name, entry)
+        unclaimable_regions.append(r)
+        units.append(Unit(name, "unclaimable", (r,), entry.get("reason", ""),
+                          entry.get("evidence", "")))
+    return UnitSet(tuple(units),
+                   _unclaimed(root, splits, tuple(unclaimable_regions)))
