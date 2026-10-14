@@ -9,7 +9,7 @@
 ["DolphinSDK/EXI.c"]
 status = "parked"
 reason = "divergent vintage: all 25 function sizes match dolsdk2004 EXIBios.c but bodies differ up to 353B; CompleteTransfer prologue absent from DOL"
-evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never staged)"
+evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never staged); row 206 (dolsdk2004 probe, o2dol 1/29); row 207 (banner-exact dusklight probe, o2dol 1/29, park final)"
 
 ["DolphinSDK/Odemustubs.c"]
 status = "parked"
