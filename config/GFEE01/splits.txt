@@ -37,6 +37,10 @@ game/fn_80016EE8.c:
 game/status_80016F40.s:
 	.text       start:0x80016F40 end:0x80019558
 
+game/fn_80019558.s:
+	.text       start:0x80019558 end:0x800195BC
+	.ctors      start:0x80267A90 end:0x80267A94
+
 game/item_800195BC.s:
 	.text       start:0x800195BC end:0x8001EE58
 
@@ -53,6 +57,10 @@ game/fn_80028864.c:
 
 game/map_8002887C.s:
 	.text       start:0x8002887C end:0x80033080
+
+game/fn_80033080.s:
+	.text       start:0x80033080 end:0x800330F8
+	.ctors      start:0x80267A9C end:0x80267AA0
 
 game/btlanm_800330F8.s:
 	.text       start:0x800330F8 end:0x80055C70
