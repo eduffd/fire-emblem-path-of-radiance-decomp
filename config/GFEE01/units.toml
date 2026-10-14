@@ -6,13 +6,6 @@
 # Every entry carries an evidence pointer into DECISIONS.tsv (row numbers
 # refer to DECISIONS.tsv line numbers).
 
-["DolphinSDK/THPAudio.c"]
-status = "partial"
-documented_diffs = [0x240B62, 0x240B63, 0x240B86, 0x240B87,
-                    0x240C76, 0x240C77, 0x240D7E, 0x240D7F]
-diff_note = "li r?,0 vs li r?,-1 clamp tail (MWCC 1.2.5n); expected until claimed"
-evidence = "DECISIONS row 45 (99.98, 8 parked bytes); row 77 (file/VMA offsets)"
-
 ["DolphinSDK/EXI.c"]
 status = "parked"
 reason = "divergent vintage: all 25 function sizes match dolsdk2004 EXIBios.c but bodies differ up to 353B; CompleteTransfer prologue absent from DOL"
