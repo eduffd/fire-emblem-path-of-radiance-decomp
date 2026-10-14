@@ -40,6 +40,10 @@ game/status_80016F40.s:
 game/item_800195BC.s:
 	.text       start:0x800195BC end:0x8001EE58
 
+game/fn_8001EE58.s:
+	.text       start:0x8001EE58 end:0x8001EEEC
+	.ctors      start:0x80267A94 end:0x80267A98
+
 game/item_8001EEEC.s:
 	.text       start:0x8001EEEC end:0x80028864
 
