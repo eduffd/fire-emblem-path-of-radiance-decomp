@@ -74,7 +74,7 @@
 /* 800035A0 000005A0  00 00 00 00 */	.4byte 0x00000000 /* invalid */
 /* 800035A4 000005A4  00 00 00 00 */	.4byte 0x00000000 /* invalid */
 /* 800035A8 000005A8  00 00 00 00 */	.4byte 0x00000000 /* invalid */
-/* 800035AC 000005AC  48 00 1E 34 */	b fn_800053E0
+/* 800035AC 000005AC  48 00 1E 34 */	b __TRK_reset
 /* 800035B0 000005B0  00 00 00 00 */	.4byte 0x00000000 /* invalid */
 /* 800035B4 000005B4  00 00 00 00 */	.4byte 0x00000000 /* invalid */
 /* 800035B8 000005B8  00 00 00 00 */	.4byte 0x00000000 /* invalid */
@@ -2014,7 +2014,7 @@
 .endfn pad_00_800034AC_init
 
 # .init:0x1F34 | 0x800053E0 | size: 0x2C
-.fn fn_800053E0, global
+.fn __TRK_reset, global
 # .init:0x1F34 | 0x800053E0 | size: 0x0
 .sym gTRKInterruptVectorTableEnd, global
 /* 800053E0 000023E0  94 21 FF F0 */	stwu r1, -0x10(r1)
@@ -2028,4 +2028,4 @@
 /* 80005400 00002400  7C 08 03 A6 */	mtlr r0
 /* 80005404 00002404  38 21 00 10 */	addi r1, r1, 0x10
 /* 80005408 00002408  4E 80 00 20 */	blr
-.endfn fn_800053E0
+.endfn __TRK_reset

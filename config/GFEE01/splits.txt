@@ -464,8 +464,121 @@ DolphinSDK/GXPerf.c:
 	.text       start:0x80225204 end:0x80225E30
 	.data       start:0x8029E378 end:0x8029E4C0
 
-MetroTRK/metrotrk.s:
-	.text       start:0x80225E30 end:0x8022C038
+MetroTRK/mainloop.c:
+	.text       start:0x80225E30 end:0x80225F28
+
+MetroTRK/nubevent.c:
+	.text       start:0x80225F28 end:0x80226150
+	.bss        start:0x8033B048 end:0x8033B070
+
+MetroTRK/nubinit.c:
+	.text       start:0x80226150 end:0x802262E8
+	.rodata     start:0x80282278 end:0x802822A8
+	.bss        start:0x8033B070 end:0x8033B078
+
+MetroTRK/msg.c:
+	.text       start:0x802262E8 end:0x8022632C
+	.rodata     start:0x802822A8 end:0x802822D0
+
+MetroTRK/msgbuf.c:
+	.text       start:0x8022632C end:0x80226B68
+	.rodata     start:0x802822D0 end:0x802822F0
+	.bss        start:0x8033B078 end:0x8033CA28
+
+MetroTRK/serpoll.c:
+	.text       start:0x80226B68 end:0x80226E20
+	.rodata     start:0x802822F0 end:0x80282480
+	.bss        start:0x8033CA28 end:0x8033CA40
+	.sbss       start:0x803687B0 end:0x803687B8
+
+MetroTRK/usr_put.c:
+	.text       start:0x80226E20 end:0x80226EAC
+
+MetroTRK/dispatch.c:
+	.text       start:0x80226EAC end:0x80227024
+	.rodata     start:0x80282480 end:0x802824C0
+	.data       start:0x8029E4C0 end:0x8029E530
+
+MetroTRK/msghndlr.c:
+	.text       start:0x80227024 end:0x80228094
+	.rodata     start:0x802824C0 end:0x802826A8
+	.data       start:0x8029E530 end:0x8029E568
+	.bss        start:0x8033CA40 end:0x8033CA48
+
+MetroTRK/support.c:
+	.text       start:0x80228094 end:0x802287A8
+	.rodata     start:0x802826A8 end:0x80282750
+
+MetroTRK/mutex_TRK.c:
+	.text       start:0x802287A8 end:0x802287C0
+
+MetroTRK/notify.c:
+	.text       start:0x802287C0 end:0x80228858
+
+MetroTRK/flush_cache.c:
+	.text       start:0x80228858 end:0x80228890
+
+MetroTRK/mem_TRK.c:
+	.text       start:0x80228890 end:0x80228948
+
+MetroTRK/targimpl.c:
+	.text       start:0x80228948 end:0x8022A4E0
+	.rodata     start:0x80282750 end:0x802827E8
+	.data       start:0x8029E568 end:0x8029E598
+	.bss        start:0x8033CA48 end:0x8033CFC8
+
+MetroTRK/targsupp.c:
+	.text       start:0x8022A4E0 end:0x8022A500
+
+MetroTRK/mpc_7xx_603e.c:
+	.text       start:0x8022A500 end:0x8022A908
+
+MetroTRK/dolphin_trk.c:
+	.text       start:0x8022A908 end:0x8022AEAC
+	.data       start:0x8029E598 end:0x8029E5D8
+	.bss        start:0x8033CFC8 end:0x8033CFD0
+
+MetroTRK/main_TRK.c:
+	.text       start:0x8022AEAC end:0x8022AF04
+	.rodata     start:0x802827E8 end:0x802827F8
+	.bss        start:0x8033CFD0 end:0x8033CFD8
+
+MetroTRK/dolphin_trk_glue.c:
+	.text       start:0x8022AF04 end:0x8022B45C
+	.rodata     start:0x802827F8 end:0x80282900
+	.data       start:0x8029E5D8 end:0x8029E600
+	.bss        start:0x8033CFD8 end:0x8033CFE0
+
+MetroTRK/targcont.c:
+	.text       start:0x8022B45C end:0x8022B490
+
+MetroTRK/target_options.c:
+	.text       start:0x8022B490 end:0x8022B4AC
+	.bss        start:0x8033CFE0 end:0x8033CFE8
+
+MetroTRK/mslsupp.c:
+	.text       start:0x8022B4AC end:0x8022B6A8
+
+MetroTRK/UDP_Stubs.c:
+	.text       start:0x8022B6A8 end:0x8022B6F0
+
+MetroTRK/ddh/main.c:
+	.text       start:0x8022B6F0 end:0x8022BA34
+	.rodata     start:0x80282900 end:0x802829E0
+	.bss        start:0x8033CFE8 end:0x8033D808
+	.sbss       start:0x803687B8 end:0x803687C0
+
+MetroTRK/CircleBuffer.c:
+	.text       start:0x8022BA34 end:0x8022BC9C
+
+MetroTRK/gdev/main.c:
+	.text       start:0x8022BC9C end:0x8022BFE8
+	.rodata     start:0x802829E0 end:0x80282AC0
+	.bss        start:0x8033D808 end:0x8033DD28
+	.sbss       start:0x803687C0 end:0x803687C8
+
+MetroTRK/MWTrace.c:
+	.text       start:0x8022BFE8 end:0x8022C038
 
 Runtime.PPCEABI.H/mutex_TRK.c:
 	.text       start:0x8022C038 end:0x8022C090

@@ -7,3 +7,8 @@ symbols: config/GFEE01/symbols.txt
 splits: config/GFEE01/splits.txt
 # GC linker version to refine once analysis identifies the CodeWarrior link order.
 mw_comment_version: 11
+# FE9's nub kept the dead MWTRACE string from TRKDoFlushCache (deadstripped
+# function, string survived the orig link); force our pooled literal to survive
+# the same way.
+force_active:
+  - "@235"
