@@ -79,8 +79,56 @@ game/fn_8005A29C.c:
 game/fn_8005A2A8.c:
 	.text       start:0x8005A2A8 end:0x8005A2B0
 
+game/returns_one.c:
+	.text       start:0x8005A2B0 end:0x8005A2B8
+
+game/fn_8005A2B8.c:
+	.text       start:0x8005A2B8 end:0x8005A2C0
+
+game/fn_8005A2C0.c:
+	.text       start:0x8005A2C0 end:0x8005A2C8
+
+game/fn_8005A2C8.c:
+	.text       start:0x8005A2C8 end:0x8005A2D0
+
+game/fn_8005A2D0.c:
+	.text       start:0x8005A2D0 end:0x8005A2D8
+
+game/fn_8005A2D8.c:
+	.text       start:0x8005A2D8 end:0x8005A2E0
+
+game/fn_8005A2E0.c:
+	.text       start:0x8005A2E0 end:0x8005A2E8
+
+game/fn_8005A2E8.c:
+	.text       start:0x8005A2E8 end:0x8005A2F0
+
+game/fn_8005A2F0.c:
+	.text       start:0x8005A2F0 end:0x8005A2F8
+
+game/fn_8005A2F8.c:
+	.text       start:0x8005A2F8 end:0x8005A300
+
+game/fn_8005A300.c:
+	.text       start:0x8005A300 end:0x8005A308
+
+game/fn_8005A308.c:
+	.text       start:0x8005A308 end:0x8005A310
+
 game/getters_8005A2A8.s:
-	.text       start:0x8005A2B0 end:0x8005ADE4
+	.text       start:0x8005A310 end:0x8005AC24
+
+game/fn_8005AC24.c:
+	.text       start:0x8005AC24 end:0x8005AC5C
+
+game/fn_8005AC5C.c:
+	.text       start:0x8005AC5C end:0x8005AC88
+
+game/getters_8005AC88.s:
+	.text       start:0x8005AC88 end:0x8005ADB4
+
+game/fn_8005ADB4.c:
+	.text       start:0x8005ADB4 end:0x8005ADE4
 
 game/fn_8005ADE4.c:
 	.text       start:0x8005ADE4 end:0x8005AE20

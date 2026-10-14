@@ -13,78 +13,18 @@
 .balign 4
 
 # sliced fn_8005A2A8 (.text 0x8005A2A8-0x8005A2B0) -> game/fn_8005A2A8.c
-# .text:0x8 | 0x8005A2B0 | size: 0x8
-.fn returns_one, global
-/* 8005A2B0 00057210  38 60 00 01 */	li r3, 0x1
-/* 8005A2B4 00057214  4E 80 00 20 */	blr
-.endfn returns_one
-
-# .text:0x10 | 0x8005A2B8 | size: 0x8
-.fn fn_8005A2B8, global
-/* 8005A2B8 00057218  38 60 00 02 */	li r3, 0x2
-/* 8005A2BC 0005721C  4E 80 00 20 */	blr
-.endfn fn_8005A2B8
-
-# .text:0x18 | 0x8005A2C0 | size: 0x8
-.fn fn_8005A2C0, global
-/* 8005A2C0 00057220  38 60 00 06 */	li r3, 0x6
-/* 8005A2C4 00057224  4E 80 00 20 */	blr
-.endfn fn_8005A2C0
-
-# .text:0x20 | 0x8005A2C8 | size: 0x8
-.fn fn_8005A2C8, global
-/* 8005A2C8 00057228  38 60 00 07 */	li r3, 0x7
-/* 8005A2CC 0005722C  4E 80 00 20 */	blr
-.endfn fn_8005A2C8
-
-# .text:0x28 | 0x8005A2D0 | size: 0x8
-.fn fn_8005A2D0, global
-/* 8005A2D0 00057230  38 60 00 08 */	li r3, 0x8
-/* 8005A2D4 00057234  4E 80 00 20 */	blr
-.endfn fn_8005A2D0
-
-# .text:0x30 | 0x8005A2D8 | size: 0x8
-.fn fn_8005A2D8, global
-/* 8005A2D8 00057238  38 60 00 00 */	li r3, 0x0
-/* 8005A2DC 0005723C  4E 80 00 20 */	blr
-.endfn fn_8005A2D8
-
-# .text:0x38 | 0x8005A2E0 | size: 0x8
-.fn fn_8005A2E0, global
-/* 8005A2E0 00057240  38 60 03 00 */	li r3, 0x300
-/* 8005A2E4 00057244  4E 80 00 20 */	blr
-.endfn fn_8005A2E0
-
-# .text:0x40 | 0x8005A2E8 | size: 0x8
-.fn fn_8005A2E8, global
-/* 8005A2E8 00057248  38 60 00 F0 */	li r3, 0xf0
-/* 8005A2EC 0005724C  4E 80 00 20 */	blr
-.endfn fn_8005A2E8
-
-# .text:0x48 | 0x8005A2F0 | size: 0x8
-.fn fn_8005A2F0, global
-/* 8005A2F0 00057250  38 60 00 20 */	li r3, 0x20
-/* 8005A2F4 00057254  4E 80 00 20 */	blr
-.endfn fn_8005A2F0
-
-# .text:0x50 | 0x8005A2F8 | size: 0x8
-.fn fn_8005A2F8, global
-/* 8005A2F8 00057258  38 60 00 0A */	li r3, 0xa
-/* 8005A2FC 0005725C  4E 80 00 20 */	blr
-.endfn fn_8005A2F8
-
-# .text:0x58 | 0x8005A300 | size: 0x8
-.fn fn_8005A300, global
-/* 8005A300 00057260  38 60 00 18 */	li r3, 0x18
-/* 8005A304 00057264  4E 80 00 20 */	blr
-.endfn fn_8005A300
-
-# .text:0x60 | 0x8005A308 | size: 0x8
-.fn fn_8005A308, global
-/* 8005A308 00057268  38 60 00 18 */	li r3, 0x18
-/* 8005A30C 0005726C  4E 80 00 20 */	blr
-.endfn fn_8005A308
-
+# sliced returns_one (.text 0x8005A2B0-0x8005A2B8) -> game/returns_one.c
+# sliced fn_8005A2B8 (.text 0x8005A2B8-0x8005A2C0) -> game/fn_8005A2B8.c
+# sliced fn_8005A2C0 (.text 0x8005A2C0-0x8005A2C8) -> game/fn_8005A2C0.c
+# sliced fn_8005A2C8 (.text 0x8005A2C8-0x8005A2D0) -> game/fn_8005A2C8.c
+# sliced fn_8005A2D0 (.text 0x8005A2D0-0x8005A2D8) -> game/fn_8005A2D0.c
+# sliced fn_8005A2D8 (.text 0x8005A2D8-0x8005A2E0) -> game/fn_8005A2D8.c
+# sliced fn_8005A2E0 (.text 0x8005A2E0-0x8005A2E8) -> game/fn_8005A2E0.c
+# sliced fn_8005A2E8 (.text 0x8005A2E8-0x8005A2F0) -> game/fn_8005A2E8.c
+# sliced fn_8005A2F0 (.text 0x8005A2F0-0x8005A2F8) -> game/fn_8005A2F0.c
+# sliced fn_8005A2F8 (.text 0x8005A2F8-0x8005A300) -> game/fn_8005A2F8.c
+# sliced fn_8005A300 (.text 0x8005A300-0x8005A308) -> game/fn_8005A300.c
+# sliced fn_8005A308 (.text 0x8005A308-0x8005A310) -> game/fn_8005A308.c
 # .text:0x68 | 0x8005A310 | size: 0x78
 .fn fn_8005A310, global
 /* 8005A310 00057270  54 80 06 3E */	clrlwi r0, r4, 24
@@ -607,6 +547,11 @@
 /* 8005AAB8 00057A18  4E 80 00 20 */	blr
 .endfn fn_8005A79C
 
+# fn_8005AABC: parked back into residual after 6 variants — C++ virtual-call r12-fusion
+# vs C register allocation wall (see DECISIONS.tsv)
+# sliced fn_8005AC24 (.text 0x8005AC24-0x8005AC5C) -> game/fn_8005AC24.c
+# sliced fn_8005AC5C (.text 0x8005AC5C-0x8005AC88) -> game/fn_8005AC5C.c
+
 # .text:0x814 | 0x8005AABC | size: 0x168
 .fn fn_8005AABC, global
 /* 8005AABC 00057A1C  94 21 FF C0 */	stwu r1, -0x40(r1)
@@ -704,134 +649,3 @@
 /* 8005AC1C 00057B7C  38 21 00 40 */	addi r1, r1, 0x40
 /* 8005AC20 00057B80  4E 80 00 20 */	blr
 .endfn fn_8005AABC
-
-# .text:0x97C | 0x8005AC24 | size: 0x38
-.fn fn_8005AC24, global
-/* 8005AC24 00057B84  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005AC28 00057B88  7C 08 02 A6 */	mflr r0
-/* 8005AC2C 00057B8C  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005AC30 00057B90  38 E1 00 08 */	addi r7, r1, 0x8
-/* 8005AC34 00057B94  80 02 B8 D8 */	lwz r0, lbl_8036C438@sda21(r0)
-/* 8005AC38 00057B98  90 01 00 08 */	stw r0, 0x8(r1)
-/* 8005AC3C 00057B9C  81 83 00 44 */	lwz r12, 0x44(r3)
-/* 8005AC40 00057BA0  81 8C 00 1C */	lwz r12, 0x1c(r12)
-/* 8005AC44 00057BA4  7D 89 03 A6 */	mtctr r12
-/* 8005AC48 00057BA8  4E 80 04 21 */	bctrl
-/* 8005AC4C 00057BAC  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005AC50 00057BB0  7C 08 03 A6 */	mtlr r0
-/* 8005AC54 00057BB4  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005AC58 00057BB8  4E 80 00 20 */	blr
-.endfn fn_8005AC24
-
-# .text:0x9B4 | 0x8005AC5C | size: 0x2C
-.fn fn_8005AC5C, global
-/* 8005AC5C 00057BBC  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005AC60 00057BC0  7C 08 02 A6 */	mflr r0
-/* 8005AC64 00057BC4  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005AC68 00057BC8  80 03 00 00 */	lwz r0, 0x0(r3)
-/* 8005AC6C 00057BCC  28 00 00 00 */	cmplwi r0, 0x0
-/* 8005AC70 00057BD0  41 82 00 08 */	beq .L_8005AC78
-/* 8005AC74 00057BD4  48 01 41 2D */	bl fn_8006EDA0
-.L_8005AC78:
-/* 8005AC78 00057BD8  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005AC7C 00057BDC  7C 08 03 A6 */	mtlr r0
-/* 8005AC80 00057BE0  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005AC84 00057BE4  4E 80 00 20 */	blr
-.endfn fn_8005AC5C
-
-# .text:0x9E0 | 0x8005AC88 | size: 0x12C
-.fn fn_8005AC88, global
-/* 8005AC88 00057BE8  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005AC8C 00057BEC  7C 08 02 A6 */	mflr r0
-/* 8005AC90 00057BF0  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005AC94 00057BF4  93 E1 00 0C */	stw r31, 0xc(r1)
-/* 8005AC98 00057BF8  93 C1 00 08 */	stw r30, 0x8(r1)
-/* 8005AC9C 00057BFC  7C 7E 1B 78 */	mr r30, r3
-/* 8005ACA0 00057C00  80 03 00 00 */	lwz r0, 0x0(r3)
-/* 8005ACA4 00057C04  28 00 00 00 */	cmplwi r0, 0x0
-/* 8005ACA8 00057C08  40 82 00 F4 */	bne .L_8005AD9C
-/* 8005ACAC 00057C0C  81 83 00 44 */	lwz r12, 0x44(r3)
-/* 8005ACB0 00057C10  81 8C 00 28 */	lwz r12, 0x28(r12)
-/* 8005ACB4 00057C14  7D 89 03 A6 */	mtctr r12
-/* 8005ACB8 00057C18  4E 80 04 21 */	bctrl
-/* 8005ACBC 00057C1C  7C 64 1B 78 */	mr r4, r3
-/* 8005ACC0 00057C20  7F C3 F3 78 */	mr r3, r30
-/* 8005ACC4 00057C24  48 01 42 39 */	bl fn_8006EEFC
-/* 8005ACC8 00057C28  7F C3 F3 78 */	mr r3, r30
-/* 8005ACCC 00057C2C  81 9E 00 44 */	lwz r12, 0x44(r30)
-/* 8005ACD0 00057C30  81 8C 00 2C */	lwz r12, 0x2c(r12)
-/* 8005ACD4 00057C34  7D 89 03 A6 */	mtctr r12
-/* 8005ACD8 00057C38  4E 80 04 21 */	bctrl
-/* 8005ACDC 00057C3C  7C 64 1B 78 */	mr r4, r3
-/* 8005ACE0 00057C40  80 7E 00 00 */	lwz r3, 0x0(r30)
-/* 8005ACE4 00057C44  48 01 40 F5 */	bl fn_8006EDD8
-/* 8005ACE8 00057C48  80 03 00 04 */	lwz r0, 0x4(r3)
-/* 8005ACEC 00057C4C  28 00 00 00 */	cmplwi r0, 0x0
-/* 8005ACF0 00057C50  41 82 00 80 */	beq .L_8005AD70
-/* 8005ACF4 00057C54  38 00 00 01 */	li r0, 0x1
-/* 8005ACF8 00057C58  7F C3 F3 78 */	mr r3, r30
-/* 8005ACFC 00057C5C  98 1E 00 40 */	stb r0, 0x40(r30)
-/* 8005AD00 00057C60  81 9E 00 44 */	lwz r12, 0x44(r30)
-/* 8005AD04 00057C64  81 8C 00 2C */	lwz r12, 0x2c(r12)
-/* 8005AD08 00057C68  7D 89 03 A6 */	mtctr r12
-/* 8005AD0C 00057C6C  4E 80 04 21 */	bctrl
-/* 8005AD10 00057C70  7C 67 1B 78 */	mr r7, r3
-/* 8005AD14 00057C74  80 7E 00 00 */	lwz r3, 0x0(r30)
-/* 8005AD18 00057C78  38 9E 00 04 */	addi r4, r30, 0x4
-/* 8005AD1C 00057C7C  38 BE 00 24 */	addi r5, r30, 0x24
-/* 8005AD20 00057C80  38 C0 00 00 */	li r6, 0x0
-/* 8005AD24 00057C84  48 01 3E A1 */	bl fn_8006EBC4
-/* 8005AD28 00057C88  38 7E 00 24 */	addi r3, r30, 0x24
-/* 8005AD2C 00057C8C  48 1C 7F B1 */	bl GXGetTlutObjData
-/* 8005AD30 00057C90  38 7E 00 24 */	addi r3, r30, 0x24
-/* 8005AD34 00057C94  48 1C 7F B5 */	bl GXGetTlutObjNumEntries
-/* 8005AD38 00057C98  3C 80 80 27 */	lis r4, lbl_8026AE88@ha
-/* 8005AD3C 00057C9C  7C 7F 1B 78 */	mr r31, r3
-/* 8005AD40 00057CA0  38 84 AE 88 */	addi r4, r4, lbl_8026AE88@l
-/* 8005AD44 00057CA4  38 A0 00 00 */	li r5, 0x0
-/* 8005AD48 00057CA8  54 63 0B FC */	clrlslwi r3, r3, 16, 1
-/* 8005AD4C 00057CAC  38 84 00 08 */	addi r4, r4, 0x8
-/* 8005AD50 00057CB0  48 06 98 E9 */	bl fn_800C4638
-/* 8005AD54 00057CB4  90 7E 00 3C */	stw r3, 0x3c(r30)
-/* 8005AD58 00057CB8  7F E6 FB 78 */	mr r6, r31
-/* 8005AD5C 00057CBC  38 7E 00 30 */	addi r3, r30, 0x30
-/* 8005AD60 00057CC0  38 A0 00 02 */	li r5, 0x2
-/* 8005AD64 00057CC4  80 9E 00 3C */	lwz r4, 0x3c(r30)
-/* 8005AD68 00057CC8  48 1C 7F 3D */	bl GXInitTlutObj
-/* 8005AD6C 00057CCC  48 00 00 30 */	b .L_8005AD9C
-.L_8005AD70:
-/* 8005AD70 00057CD0  38 00 00 00 */	li r0, 0x0
-/* 8005AD74 00057CD4  7F C3 F3 78 */	mr r3, r30
-/* 8005AD78 00057CD8  98 1E 00 40 */	stb r0, 0x40(r30)
-/* 8005AD7C 00057CDC  81 9E 00 44 */	lwz r12, 0x44(r30)
-/* 8005AD80 00057CE0  81 8C 00 2C */	lwz r12, 0x2c(r12)
-/* 8005AD84 00057CE4  7D 89 03 A6 */	mtctr r12
-/* 8005AD88 00057CE8  4E 80 04 21 */	bctrl
-/* 8005AD8C 00057CEC  7C 65 1B 78 */	mr r5, r3
-/* 8005AD90 00057CF0  80 7E 00 00 */	lwz r3, 0x0(r30)
-/* 8005AD94 00057CF4  38 9E 00 04 */	addi r4, r30, 0x4
-/* 8005AD98 00057CF8  48 01 3F 35 */	bl fn_8006ECCC
-.L_8005AD9C:
-/* 8005AD9C 00057CFC  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005ADA0 00057D00  83 E1 00 0C */	lwz r31, 0xc(r1)
-/* 8005ADA4 00057D04  83 C1 00 08 */	lwz r30, 0x8(r1)
-/* 8005ADA8 00057D08  7C 08 03 A6 */	mtlr r0
-/* 8005ADAC 00057D0C  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005ADB0 00057D10  4E 80 00 20 */	blr
-.endfn fn_8005AC88
-
-# .text:0xB0C | 0x8005ADB4 | size: 0x30
-.fn fn_8005ADB4, global
-/* 8005ADB4 00057D14  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005ADB8 00057D18  7C 08 02 A6 */	mflr r0
-/* 8005ADBC 00057D1C  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005ADC0 00057D20  81 83 00 44 */	lwz r12, 0x44(r3)
-/* 8005ADC4 00057D24  81 8C 00 28 */	lwz r12, 0x28(r12)
-/* 8005ADC8 00057D28  7D 89 03 A6 */	mtctr r12
-/* 8005ADCC 00057D2C  4E 80 04 21 */	bctrl
-/* 8005ADD0 00057D30  48 00 1A E5 */	bl fn_8005C8B4
-/* 8005ADD4 00057D34  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005ADD8 00057D38  7C 08 03 A6 */	mtlr r0
-/* 8005ADDC 00057D3C  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005ADE0 00057D40  4E 80 00 20 */	blr
-.endfn fn_8005ADB4
