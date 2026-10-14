@@ -106,7 +106,7 @@ game/monster_8007C5E4.s:
 game/fn_800A39AC.c:
 	.text       start:0x800A39AC end:0x800A39C4
 
-game/menu_800A39C4.s:
+game/menu_800A39C4.c:
 	.text       start:0x800A39C4 end:0x800A39F8
 	.ctors      start:0x80267AC4 end:0x80267AC8
 
@@ -127,7 +127,7 @@ game/monster_801035C8.s:
 game/monster_80103748.s:
 	.text       start:0x80103748 end:0x80105504
 
-game/monster_80105504.s:
+game/monster_80105504.c:
 	.text       start:0x80105504 end:0x8010554C
 	.ctors      start:0x80267AD8 end:0x80267ADC
 
