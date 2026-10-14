@@ -581,7 +581,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/ptmf.s"),
                 Object(Matching, "Runtime.PPCEABI.H/runtime.s"),
                 Object(Matching, "MetroTRK/TRKInterruptVectorTable.s"),
-                Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", source="Runtime.PPCEABI.H/__init_cpp_exceptions.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
                 Object(Matching, "Runtime.PPCEABI.H/direct_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/buffer_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/ctype.c", cflags=cflags_msl),
