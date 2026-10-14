@@ -1,6 +1,6 @@
 ---
 name: match
-description: Match a new function or translation unit in this FE9 decomp: the full split → write C → configure → build → verify-100% loop. Use when asked to match, decompile, or port a function/TU, or when build results need checking against the original DOL.
+description: "Match a new function or translation unit in this FE9 decomp: the full split → write C → configure → build → verify-100% loop. Use when asked to match, decompile, or port a function/TU, or when build results need checking against the original DOL."
 ---
 
 # Match a function / TU
