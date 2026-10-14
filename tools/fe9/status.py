@@ -402,6 +402,11 @@ def render_readme(m: dict) -> str:
     delta_bytes = sum(d["bytes"] for d in m["documented_deltas"])
     parked = ", ".join(p["unit"] for p in m["parked"])
     parked_b = b["parked"]["claimed_code_bytes"]
+    if m["documented_deltas"]:
+        partial_clause = (f"{b['partial']['units']} partial ({partial}, "
+                          f"{delta_bytes} documented bytes)")
+    else:
+        partial_clause = f"{b['partial']['units']} partial"
     unclaimable = ", ".join(p["unit"] for p in m["unclaimable"])
     unclaimed = f"{_b(c['unclaimed_code_bytes'])} unclaimed across " \
         f"{len(m['unclaimed'])} ranges"
@@ -416,8 +421,7 @@ def render_readme(m: dict) -> str:
            f"(`build/GFEE01/report.json`).",
            "",
            f"{b['matched']['units']} matched units, "
-           f"{b['partial']['units']} partial ({partial}, {delta_bytes} "
-           f"documented bytes), {b['parked']['units']} parked ({parked}: "
+           f"{partial_clause}, {b['parked']['units']} parked ({parked}: "
            f"{_b(parked_b)} claimed), {b['unclaimable']['units']} "
            f"unclaimable ({unclaimable}), {b['dead']['units']} dead, and "
            f"{unclaimed}.",
