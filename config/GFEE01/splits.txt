@@ -1485,11 +1485,11 @@ Runtime.PPCEABI.H/__init_registers.s:
 Runtime.PPCEABI.H/__init_hardware.s:
 	.init       start:0x80003400 end:0x800034AC
 
-MetroTRK/TRKInterruptVectorTable.s:
+MetroTRK/TRKInterruptVectorTable.c:
 	.init       start:0x800034AC end:0x8000540C
 
 Runtime.PPCEABI.H/__mem.c:
 	.init       start:0x8000540C end:0x80005544
 
-Runtime.PPCEABI.H/__copy_info.s:
+Runtime.PPCEABI.H/__copy_info.c:
 	.init       start:0x80005544 end:0x80005544
