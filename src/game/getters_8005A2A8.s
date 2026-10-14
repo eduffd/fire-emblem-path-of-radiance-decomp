@@ -12,12 +12,7 @@
 .text
 .balign 4
 
-# .text:0x0 | 0x8005A2A8 | size: 0x8
-.fn fn_8005A2A8, global
-/* 8005A2A8 00057208  38 60 00 00 */	li r3, 0x0
-/* 8005A2AC 0005720C  4E 80 00 20 */	blr
-.endfn fn_8005A2A8
-
+# sliced fn_8005A2A8 (.text 0x8005A2A8-0x8005A2B0) -> game/fn_8005A2A8.c
 # .text:0x8 | 0x8005A2B0 | size: 0x8
 .fn returns_one, global
 /* 8005A2B0 00057210  38 60 00 01 */	li r3, 0x1
