@@ -5,9 +5,10 @@ replaced the dump dir with a self-loop) and the R8 sharing of one build dir.
 Ownership: gate.py's proven prepare_base lives HERE (gate delegates; the
 copy-mode trial and worktree-trial.txt evidence are unchanged). `new` is the
 fleet entry: it sha-validates the dump BEFORE linking it, refuses a tracked
-path named `orig`, keeps build/GFEE01 private, and writes one gitignored
-.fe9-worktree.json record per worktree. `list` derives the inventory by
-globbing those records; there is no parent-side registry.
+path named `orig`, installs the commit hooks (refusing with the install
+command if that fails), keeps build/GFEE01 private, and writes one
+gitignored .fe9-worktree.json record per worktree. `list` derives the
+inventory by globbing those records; there is no parent-side registry.
 
 Usage:
   python3 -m tools.fe9.worktree new <name> [--base REF] [--no-warm] [--detach]
@@ -29,6 +30,8 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+from tools.fe9 import commits
 
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ".claude/worktrees"
@@ -171,6 +174,16 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         dump_mode = "symlink"
         validate_dump(dump)
     _link_tools(wt, root)
+    # C5: a warm worktree invites an immediate commit; hooks are not a
+    # hint. commits.install is idempotent and prints its own line.
+    try:
+        commits.install(wt)
+    except subprocess.CalledProcessError:
+        refuse("could not install commit hooks; run "
+               "python3 -m tools.fe9.commits install in the worktree")
+    if not commits.hooks_installed(wt):
+        refuse("could not install commit hooks; run "
+               "python3 -m tools.fe9.commits install in the worktree")
     rec = _record(wt, name, branch or "(detached)", base, dump_mode)
     if warm_build:
         warm(wt)
@@ -190,6 +203,8 @@ def _print_brief(wt: Path, rec: dict, fresh: bool) -> None:
           "(gate-proven recipe; copy fallback only if wibo rejects them)")
     print("  build/GFEE01: private to this worktree (never share a build dir)")
     print(f"  record: {wt / RECORD}")
+    print("  hooks: installed (commit verdicts enforced here; "
+          "commits.py owns the mechanism)")
     print("  rules: never commit the orig symlink; never delete "
           "build/GFEE01/obj (dtk reference objects)")
 
