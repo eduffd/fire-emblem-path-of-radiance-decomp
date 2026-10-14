@@ -15,6 +15,7 @@ python3 configure.py                                 # regenerate build.ninja + 
 python3 configure.py progress                        # live progress breakdown
 ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
+python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: state, bytes, DECISIONS rows — read before burning variants (recorded walls)
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
 python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
 python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banner at second resolution; --canary probes the toolchain vintage
@@ -32,7 +33,7 @@ A commit touching build inputs (`src/`, `include/`, `config/GFEE01/*`, `configur
 
 The core loop for matching new code (details in the `/match` skill):
 
-1. Pick a target with `python3 -m tools.fe9.status`. For an SDK/MSL unit, run `python3 -m tools.fe9.vintage <MODULE>` first: a MISMATCH means investigate, not sweep.
+1. Pick a target with `python3 -m tools.fe9.status`, and read `python3 -m tools.fe9.status --unit <symbol>` for its recorded walls before writing anything. For an SDK/MSL unit, run `python3 -m tools.fe9.vintage <MODULE>` first: a MISMATCH means investigate, not sweep. A vintage pin only counts when its probe separates the candidate vintages; if two compile the probe identically, the pin is unproven and must not be dispatched on (see /match).
 2. Add a split in `config/GFEE01/splits.txt`; `python3 configure.py` validates the edit immediately.
 3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`. A claim (code or data) must absorb the owning object's whole auto fragment, including trailing padding — dtk rejects partial absorption (`configure.py` names the fragment), and under-covered footprints are the most common failure. Status lists unclaimed ranges, not auto-object boundaries: a small-looking function inside a big unclaimed range may not be claimable on its own.
 4. Register it in `configure.py` as `Object(Matching, "<path>.c")` in `config.libs`; then `python3 configure.py && ninja`. After the first trial object, run `python3 -m tools.fe9.shape_check <object.o> <unit-name>`: `off` means wrong vintage or flags — stop before burning variants.
