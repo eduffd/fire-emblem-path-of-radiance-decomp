@@ -512,6 +512,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/__start.s"),
                 Object(Matching, "Runtime.PPCEABI.H/__init_registers.s"),
                 Object(Matching, "Runtime.PPCEABI.H/__init_hardware.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__init_user.s"),
                 Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
                 Object(Matching, "Runtime.PPCEABI.H/__copy_info.s"),
                 Object(Matching, "Runtime.PPCEABI.H/mutex_TRK.c"),
