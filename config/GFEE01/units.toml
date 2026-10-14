@@ -20,8 +20,8 @@ evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never st
 
 ["DolphinSDK/Odemustubs.c"]
 status = "parked"
-reason = "Odemu stub block 0x8023C53C-0x8023C56C predecessor claim; renamed from aggregate with EXI.c"
-evidence = "DECISIONS row 74 (split renamed Odemustubs.c + EXI.c); row 41 (claim restored)"
+reason = "Hu_IsStub claim .text 0x80238B20-0x80238B28 (8B); split renamed from aggregate with EXI.c"
+evidence = "DECISIONS row 74 (region splits as Odemustubs.c Hu_IsStub 0x80238B20-0x80238B28 plus EXI.c)"
 
 ["MetroTRK/metrotrk.s"]
 status = "parked"

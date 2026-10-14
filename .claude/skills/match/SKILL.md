@@ -58,9 +58,17 @@ straddle, dangling refs) and fails with a named fix.
   `tools/o2dol.py` until the unit reads 100% via `python3 -m tools.fe9.status`
   (per-unit state; the report.json schema is owned by `tools/fe9/report.py`).
   Common levers: exact cast/pointer arithmetic, `register` placement, inline
-  vs noinline, per-lib flags in `configure.py`. o2dol's quick compare does
-  not mask relocations: it can false-miss on reloc-carrying functions
-  (ADDR16 etc.) — judge those by the relink probe, not by o2dol.
+  vs noinline, per-lib flags in `configure.py`. `o2dol` compares each
+  function named in `symbols.txt` at its recorded VMA word by word,
+  masking relocatable fields on both sides from the object's own
+  relocation table (REL24, SDA21 with rA and displacement ignored
+  pre-link, ADDR16 and friends). `--mask` is accepted but has no effect;
+  that masking is unconditional. o2dol does not compare relocation symbol
+  targets, only the masked immediates, so a register swap with swapped
+  reloc targets can false-PASS (DECISIONS row 96, fn_8007C534 r31/r12).
+  Judge every accept by the relink probe, not by o2dol. A function absent
+  from `symbols.txt` falls back to a raw unmasked byte search, which
+  false-misses reloc-carrying functions.
 - Accept only with `.claude/skills/verify/scripts/dol_check.py --relink`; a
   PASS is the only verdict. See the `/verify` skill.
 
