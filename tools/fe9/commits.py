@@ -273,7 +273,9 @@ def hook(root: Path, msg_file: str) -> int:
                 return 1
 
     if "config/GFEE01/build.sha1" in staged:
-        sha = (staged_file(root, "config/GFEE01/build.sha1") or "").strip()
+        # dtk owns the checkfile format ("<sha>  <path>"); the row names the sha token
+        raw = (staged_file(root, "config/GFEE01/build.sha1") or "").strip()
+        sha = raw.split()[0] if raw else ""
         text = staged_file(root, decisions.DECISIONS) or head_file(root, decisions.DECISIONS) or ""
         lines = text.split("\n")
         if lines and lines[-1] == "":
