@@ -985,6 +985,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "DolphinSDK/SISamplingRate.c"),
                 Object(Matching, "DolphinSDK/EXIUart.c"),
                 Object(Matching, "DolphinSDK/AmcExi2Stubs.c"),
+                Object(Matching, "DolphinSDK/Odemustubs.c"),
                 Object(Matching, "DolphinSDK/THPDec.c"),
                 Object(Matching, "DolphinSDK/THPAudio.c"),
                 Object(Matching, "DolphinSDK/GBA.c", cflags=cflags_gba),

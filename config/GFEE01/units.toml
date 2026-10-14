@@ -11,11 +11,6 @@ status = "parked"
 reason = "divergent vintage: all 25 function sizes match dolsdk2004 EXIBios.c but bodies differ up to 353B; CompleteTransfer prologue absent from DOL"
 evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never staged); row 206 (dolsdk2004 probe, o2dol 1/29); row 207 (banner-exact dusklight probe, o2dol 1/29, park final)"
 
-["DolphinSDK/Odemustubs.c"]
-status = "parked"
-reason = "Hu_IsStub claim .text 0x80238B20-0x80238B28 (8B); split renamed from aggregate with EXI.c"
-evidence = "DECISIONS row 74 (region splits as Odemustubs.c Hu_IsStub 0x80238B20-0x80238B28 plus EXI.c)"
-
 # Dead in the DOL: sources kept in tree, never registered. Group tables name
 # individual units that must resolve to NOTHING in splits.txt/configure.py.
 [CARDRaws]
