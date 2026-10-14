@@ -1074,6 +1074,11 @@ if __name__ == "__main__":
         # hard-fails with a named fix instead of surfacing as relink drift.
         from tools.fe9 import check
         check.validate(config, Path("."))
+        # Generated doc slots (tools/fe9/docgen.py, PT3): fail configure with
+        # the docgen fix command when a slot is stale; skips the DOL-derived
+        # slot on a dumpless tree, like check.py's degrade.
+        from tools.fe9 import docgen
+        docgen.validate(Path("."))
     elif args.mode == "progress":
         # Honest "what's left" status (tools/fe9/status.py) — replaces the
         # objdiff file-count print that read 100.00% on unclaimed code.

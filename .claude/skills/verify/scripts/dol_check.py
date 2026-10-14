@@ -28,10 +28,24 @@ BUILD = ROOT / "build/GFEE01/main.dol"
 # config/GFEE01/config.yml carries dtk's own copy of this SHA-1; dtk owns
 # that format, so the duplication stays.
 ORIG_SHA = worktree.DUMP_SHA
-# Documented deltas come from config/GFEE01/units.toml (via the registry):
-# THPAudio li r?, 0 (build) vs li r?, -1 (orig), 2 bytes per instruction,
-# inside the parked THP text region. See DECISIONS.tsv rows 45/77.
-DOC_DIFFS = registry.documented_diffs(ROOT)
+# Documented deltas come from config/GFEE01/units.toml (via the registry),
+# including the PASS narrative: the per-unit diff_note is the description,
+# so a second documented-delta unit cannot be mislabeled (B4/PT3). See
+# DECISIONS.tsv rows 45/77.
+def _diff_owners(root):
+    """orig-DOL file offset -> (unit name, units.toml diff_note)."""
+    owners = {}
+    for name, entry in registry.load_annotations(root).items():
+        note = entry.get("diff_note", "")
+        for d in entry.get("documented_diffs", []):
+            owners[int(d, 16) if isinstance(d, str) else d] = (name, note)
+    return owners
+
+
+# One parse owns both the ignore set and the PASS labels, so they cannot
+# disagree.
+DIFF_OWNERS = _diff_owners(ROOT)
+DOC_DIFFS = frozenset(DIFF_OWNERS)
 REPORT = ROOT / "build/GFEE01/report.json"
 EVIDENCE = ROOT / ".verify"
 
@@ -108,14 +122,19 @@ def compare(out):
         out.append("PASS: relinked DOL is byte-identical to the original (0 differing bytes)")
         return 0
     if not extra and hdr_same and bss_b == bss_o:
-        out.append(f"PASS: only the {len(diffs)} documented THP bytes differ "
-                   f"(li r?, 0 vs li r?, -1):")
+        out.append(f"PASS: only the {len(diffs)} documented bytes differ "
+                   f"(config/GFEE01/units.toml documented_diffs):")
+        notes = {}
         for d in diffs:
+            name, note = DIFF_OWNERS.get(d, ("(unattributed)", ""))
+            if name != "(unattributed)":
+                notes.setdefault(name, note)
             out.append(f"  file 0x{d:X} -> vma 0x{db.vma(d) or 0:X}: "
-                       f"build 0x{b[d]:02X} orig 0x{o[d]:02X}")
-        out.append("  (expected until the THP text region is claimed)")
+                       f"build 0x{b[d]:02X} orig 0x{o[d]:02X} ({name})")
+        for name, note in notes.items():
+            out.append(f"  {name}: {note}" if note else f"  {name}")
         return 0
-    out.append(f"FAIL: {len(diffs)} differing bytes, {len(extra)} outside the documented THP set")
+    out.append(f"FAIL: {len(diffs)} differing bytes, {len(extra)} outside the documented set")
     for d in (extra or diffs)[:20]:
         out.append(f"  file 0x{d:X} -> vma 0x{db.vma(d) or 0:X}: "
                    f"build 0x{b[d]:02X} orig 0x{o[d]:02X}")
