@@ -593,7 +593,7 @@ Runtime.PPCEABI.H/global_destructor_chain.c:
 	.text       start:0x8022C158 end:0x8022C1B8
 	.sbss       start:0x803687C8 end:0x803687CC
 
-Runtime.PPCEABI.H/CPlusLibPPC.s:
+Runtime.PPCEABI.H/CPlusLibPPC.cpp:
 	extab       start:0x80005600 end:0x80005640
 	extabindex  start:0x80005640 end:0x80005670
 	.text       start:0x8022C1B8 end:0x8022C518
@@ -601,7 +601,7 @@ Runtime.PPCEABI.H/CPlusLibPPC.s:
 Runtime.PPCEABI.H/ptmf.c:
 	.text       start:0x8022C518 end:0x8022C568
 
-Runtime.PPCEABI.H/runtime.s:
+Runtime.PPCEABI.H/runtime.c:
 	.text       start:0x8022C568 end:0x8022CCF8
 	.rodata     start:0x80282AD0 end:0x80282AE8
 
