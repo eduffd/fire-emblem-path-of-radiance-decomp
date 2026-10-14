@@ -81,6 +81,8 @@ at link time.
 
 ## 6. Record
 
+- Dispatch briefs carry tool-derived figures only (`python3 -m tools.fe9.brief <unit|gap:N|0xVMA>`): claim ranges and sizes in decimal AND hex, DOL sha1, and the unit lists (`--list`). Never type a figure into a brief by hand — a hex-decimal slip (DECISIONS row 150: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what this replaces. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `--verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
+- Before crediting a batch's claimed EXACTs, re-verify them: `python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>` runs `o2dol --mask` over each claimed object and exits nonzero naming every claim its artifacts contradict (missing object, miss with diff detail, function not in the object). A claim whose object is not in the corpus counts as an overclaim. This is the P1 fix (.audit/thpmovie-engine.tsv rows 30/34/100): re-verification is a command, not a prose POLICY line.
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
 - Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
 - After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`
