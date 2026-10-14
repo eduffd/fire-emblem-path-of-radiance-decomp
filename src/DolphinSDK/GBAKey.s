@@ -188,17 +188,17 @@
 .endfn __GBAX02
 
 # .text:0x268 | 0x80266FFC | size: 0x4
-.fn fn_80266FFC, global
+.fn DBClose, global
 /* 80266FFC 00263F5C  4E 80 00 20 */	blr
-.endfn fn_80266FFC
+.endfn DBClose
 
 # .text:0x26C | 0x80267000 | size: 0x4
-.fn fn_80267000, global
+.fn DBOpen, global
 /* 80267000 00263F60  4E 80 00 20 */	blr
-.endfn fn_80267000
+.endfn DBOpen
 
 # .text:0x270 | 0x80267004 | size: 0x260
-.fn fn_80267004, global
+.fn DBWrite, global
 /* 80267004 00263F64  7C 08 02 A6 */	mflr r0
 /* 80267008 00263F68  90 01 00 04 */	stw r0, 0x4(r1)
 /* 8026700C 00263F6C  94 21 FF 88 */	stwu r1, -0x78(r1)
@@ -365,10 +365,10 @@
 /* 80267258 002641B8  38 21 00 78 */	addi r1, r1, 0x78
 /* 8026725C 002641BC  7C 08 03 A6 */	mtlr r0
 /* 80267260 002641C0  4E 80 00 20 */	blr
-.endfn fn_80267004
+.endfn DBWrite
 
 # .text:0x4D0 | 0x80267264 | size: 0x8C
-.fn fn_80267264, global
+.fn DBRead, global
 /* 80267264 002641C4  7C 08 02 A6 */	mflr r0
 /* 80267268 002641C8  90 01 00 04 */	stw r0, 0x4(r1)
 /* 8026726C 002641CC  94 21 FF E0 */	stwu r1, -0x20(r1)
@@ -406,10 +406,10 @@
 /* 802672E4 00264244  38 21 00 20 */	addi r1, r1, 0x20
 /* 802672E8 00264248  7C 08 03 A6 */	mtlr r0
 /* 802672EC 0026424C  4E 80 00 20 */	blr
-.endfn fn_80267264
+.endfn DBRead
 
 # .text:0x55C | 0x802672F0 | size: 0x9C
-.fn fn_802672F0, global
+.fn DBQueryData, global
 /* 802672F0 00264250  7C 08 02 A6 */	mflr r0
 /* 802672F4 00264254  38 60 00 00 */	li r3, 0x0
 /* 802672F8 00264258  90 01 00 04 */	stw r0, 0x4(r1)
@@ -451,10 +451,10 @@
 /* 80267380 002642E0  38 21 00 18 */	addi r1, r1, 0x18
 /* 80267384 002642E4  7C 08 03 A6 */	mtlr r0
 /* 80267388 002642E8  4E 80 00 20 */	blr
-.endfn fn_802672F0
+.endfn DBQueryData
 
 # .text:0x5F8 | 0x8026738C | size: 0x54
-.fn fn_8026738C, global
+.fn DBInitInterrupts, global
 /* 8026738C 002642EC  7C 08 02 A6 */	mflr r0
 /* 80267390 002642F0  3C 60 00 02 */	lis r3, 0x2
 /* 80267394 002642F4  90 01 00 04 */	stw r0, 0x4(r1)
@@ -476,10 +476,10 @@
 /* 802673D4 00264334  38 21 00 08 */	addi r1, r1, 0x8
 /* 802673D8 00264338  7C 08 03 A6 */	mtlr r0
 /* 802673DC 0026433C  4E 80 00 20 */	blr
-.endfn fn_8026738C
+.endfn DBInitInterrupts
 
 # .text:0x64C | 0x802673E0 | size: 0x78
-.fn fn_802673E0, global
+.fn DBInitComm, global
 /* 802673E0 00264340  7C 08 02 A6 */	mflr r0
 /* 802673E4 00264344  90 01 00 04 */	stw r0, 0x4(r1)
 /* 802673E8 00264348  94 21 FF E0 */	stwu r1, -0x20(r1)
@@ -510,7 +510,7 @@
 /* 8026744C 002643AC  38 21 00 20 */	addi r1, r1, 0x20
 /* 80267450 002643B0  7C 08 03 A6 */	mtlr r0
 /* 80267454 002643B4  4E 80 00 20 */	blr
-.endfn fn_802673E0
+.endfn DBInitComm
 
 # .text:0x6C4 | 0x80267458 | size: 0x40
 .fn fn_80267458, global

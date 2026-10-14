@@ -41,6 +41,8 @@ typedef struct ARQRequest ARQRequest;
 // AR
 ARQCallback ARRegisterDMACallback(ARQCallback callback);
 u32 ARGetDMAStatus(void);
+u16 __ARGetInterruptStatus(void);
+void __ARClearInterrupt(void);
 void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length);
 u32 ARAlloc(u32 length);
 u32 ARFree(u32* length);

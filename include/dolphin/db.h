@@ -12,6 +12,8 @@ extern "C" {
 
 BOOL DBIsDebuggerPresent(void);
 void DBPrintf(char* str, ...);
+s32 DBQueryData(void);
+u32 DBRead(u8*, u32);
 
 #ifdef __cplusplus
 }

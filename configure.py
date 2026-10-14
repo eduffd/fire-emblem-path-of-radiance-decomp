@@ -269,6 +269,25 @@ def build_config(args=None) -> ProjectConfig:
         "-DNDEBUG=1",
     ]
 
+    # MetroTRK (CodeWarrior AppTRK) flags, from the GC/2.7 custconn-era TRK
+    # source in zeldaret/tp (cflags_trk there compiles the same nub vintage).
+    cflags_trk = [
+        *cflags_base,
+        "-use_lmw_stmw on",
+        "-rostr",
+        "-str reuse",
+        # No -gccinc: it makes <stddef.h> resolve to include/libc/stddef.h
+        # (size_t = unsigned int) and the msgbuf inlined compares canonicalize
+        # to cmplwi; the DOL nub was built against include/stddef.h
+        # (size_t = unsigned long), so the libc dir is searched last instead.
+        "-i include/libc",
+        "-common off",
+        "-inline deferred,auto",
+        "-char signed",
+        "-sdata 0",
+        "-sdata2 0",
+    ]
+
     # DVD flags. dolsdk2004 builds the DVD module with -char signed (Makefile
     # per-dir override); FE9's global SDK flags are -char unsigned, which changes
     # codegen. Also carries the -warn pragmas/-requireprotos/-DRELEASE set the
@@ -500,6 +519,46 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_80033080.s"),
                 Object(Matching, "game/autoproc_80055C74.s"),
                 Object(Matching, "game/monster_8014A25C.s"),
+            ],
+        },
+        {
+            # CodeWarrior-shipped AppTRK nub ("MetroTRK for GAMECUBE v2.6"
+            # string in the DOL). Flags match the GC/2.7 TRK source matched in
+            # zeldaret/tp and projectPiki/pikmin2; sizes are 70/71 identical vs
+            # TP (only InitMetroTRK differs by 4B).
+            "lib": "MetroTRK",
+            "mw_version": "GC/2.7",
+            "cflags": cflags_trk,
+            "progress_category": "sdk",
+            "objects": [
+                Object(Matching, "MetroTRK/mainloop.c"),
+                Object(Matching, "MetroTRK/nubevent.c"),
+                Object(Matching, "MetroTRK/nubinit.c"),
+                Object(Matching, "MetroTRK/msg.c"),
+                Object(Matching, "MetroTRK/msgbuf.c"),
+                Object(Matching, "MetroTRK/serpoll.c", extra_cflags=["-sdata 8"]),
+                Object(Matching, "MetroTRK/usr_put.c"),
+                Object(Matching, "MetroTRK/dispatch.c"),
+                Object(Matching, "MetroTRK/msghndlr.c"),
+                Object(Matching, "MetroTRK/support.c"),
+                Object(Matching, "MetroTRK/mutex_TRK.c"),
+                Object(Matching, "MetroTRK/notify.c"),
+                Object(Matching, "MetroTRK/flush_cache.c"),
+                Object(Matching, "MetroTRK/mem_TRK.c"),
+                Object(Matching, "MetroTRK/targimpl.c"),
+                Object(Matching, "MetroTRK/targsupp.c", source="MetroTRK/targsupp.s"),
+                Object(Matching, "MetroTRK/mpc_7xx_603e.c"),
+                Object(Matching, "MetroTRK/dolphin_trk.c"),
+                Object(Matching, "MetroTRK/main_TRK.c"),
+                Object(Matching, "MetroTRK/dolphin_trk_glue.c"),
+                Object(Matching, "MetroTRK/targcont.c"),
+                Object(Matching, "MetroTRK/target_options.c"),
+                Object(Matching, "MetroTRK/mslsupp.c"),
+                Object(Matching, "MetroTRK/UDP_Stubs.c"),
+                Object(Matching, "MetroTRK/ddh/main.c", extra_cflags=["-sdata 8"]),
+                Object(Matching, "MetroTRK/CircleBuffer.c"),
+                Object(Matching, "MetroTRK/gdev/main.c", extra_cflags=["-sdata 8"]),
+                Object(Matching, "MetroTRK/MWTrace.c"),
             ],
         },
         {

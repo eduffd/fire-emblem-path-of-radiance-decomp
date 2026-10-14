@@ -3,7 +3,7 @@
 extern int OSGetConsoleType(void);
 extern int InitializeUART(unsigned long baudRate);
 extern int WriteUARTN(void* buf, unsigned long len);
-extern void fn_8022B530(int param_0, unsigned char* data, size_t* size, int param_3);
+extern void __TRK_write_console(int param_0, unsigned char* data, size_t* size, int param_3);
 
 static int lbl_803687F8;
 
@@ -26,6 +26,6 @@ int __write_console(int param_0, unsigned char* data, size_t* size, int param_3)
         }
     }
 
-    fn_8022B530(param_0, data, size, param_3);
+    __TRK_write_console(param_0, data, size, param_3);
     return 0;
 }

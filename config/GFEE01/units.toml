@@ -16,11 +16,6 @@ status = "parked"
 reason = "Hu_IsStub claim .text 0x80238B20-0x80238B28 (8B); split renamed from aggregate with EXI.c"
 evidence = "DECISIONS row 74 (region splits as Odemustubs.c Hu_IsStub 0x80238B20-0x80238B28 plus EXI.c)"
 
-["MetroTRK/metrotrk.s"]
-status = "parked"
-reason = "no public source at FE9 vintage; melee TRK structurally smaller (18764B vs 25080B) and lacks custconn layer; Wii TRK sizes diverge"
-evidence = "DECISIONS row 75 (parked 25096B; recon at ~/.claude/orchestrate/fe9-decomp/evidence/metrotrk/recon.md, outside the repo)"
-
 # Dead in the DOL: sources kept in tree, never registered. Group tables name
 # individual units that must resolve to NOTHING in splits.txt/configure.py.
 [CARDRaws]
