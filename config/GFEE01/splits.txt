@@ -262,7 +262,162 @@ game/fn_80055DB0.c:
 	.text       start:0x80055DB0 end:0x80055DC0
 
 game/autoproc_80055C74.s:
-	.text       start:0x80055DC0 end:0x80059EB8
+	.text       start:0x80055DC0 end:0x800561A8
+
+game/fn_800561A8.c:
+	.text       start:0x800561A8 end:0x800561C8
+
+game/fn_800561C8.c:
+	.text       start:0x800561C8 end:0x800561EC
+
+game/autoproc_800561C8.s:
+	.text       start:0x800561EC end:0x80056580
+
+game/fn_80056580.c:
+	.text       start:0x80056580 end:0x800565B8
+
+game/autoproc_800565B8.s:
+	.text       start:0x800565B8 end:0x80056698
+
+game/fn_80056698.c:
+	.text       start:0x80056698 end:0x800566D4
+
+game/autoproc_800566D4.s:
+	.text       start:0x800566D4 end:0x80056A04
+
+game/fn_80056A04.c:
+	.text       start:0x80056A04 end:0x80056A60
+
+game/autoproc_80056A60.s:
+	.text       start:0x80056A60 end:0x80056AE0
+
+game/fn_80056AE0.c:
+	.text       start:0x80056AE0 end:0x80056B0C
+
+game/autoproc_80056B0C.s:
+	.text       start:0x80056B0C end:0x800576D4
+
+game/fn_800576D4.c:
+	.text       start:0x800576D4 end:0x80057860
+
+game/fn_80057860.c:
+	.text       start:0x80057860 end:0x80057880
+
+game/fn_80057880.c:
+	.text       start:0x80057880 end:0x80057898
+
+game/fn_80057898.c:
+	.text       start:0x80057898 end:0x800578A0
+
+game/fn_800578A0.c:
+	.text       start:0x800578A0 end:0x800578A8
+
+game/autoproc_80057860.s:
+	.text       start:0x800578A8 end:0x800578F0
+
+game/fn_800578F0.c:
+	.text       start:0x800578F0 end:0x80057998
+
+game/autoproc_80057998.s:
+	.text       start:0x80057998 end:0x80057A10
+
+game/fn_80057A10.c:
+	.text       start:0x80057A10 end:0x80057A64
+
+game/fn_80057A64.c:
+	.text       start:0x80057A64 end:0x80057AE0
+
+game/autoproc_80057A64.s:
+	.text       start:0x80057AE0 end:0x80057E54
+
+game/fn_80057E54.c:
+	.text       start:0x80057E54 end:0x80057E5C
+
+game/fn_80057E5C.c:
+	.text       start:0x80057E5C end:0x80057E64
+
+game/fn_80057E64.c:
+	.text       start:0x80057E64 end:0x80057E6C
+
+game/fn_80057E6C.c:
+	.text       start:0x80057E6C end:0x80057E90
+
+game/fn_80057E90.c:
+	.text       start:0x80057E90 end:0x80057E98
+
+game/autoproc_80057E5C.s:
+	.text       start:0x80057E98 end:0x80057EDC
+
+game/fn_80057EDC.c:
+	.text       start:0x80057EDC end:0x80057F04
+
+game/fn_80057F04.c:
+	.text       start:0x80057F04 end:0x80057FD4
+
+game/fn_80057FD4.c:
+	.text       start:0x80057FD4 end:0x80058008
+
+game/fn_80058008.c:
+	.text       start:0x80058008 end:0x8005806C
+
+game/autoproc_80057F04.s:
+	.text       start:0x8005806C end:0x800588EC
+
+game/fn_800588EC.c:
+	.text       start:0x800588EC end:0x80058910
+
+game/fn_80058910.c:
+	.text       start:0x80058910 end:0x80058970
+
+game/autoproc_80058910.s:
+	.text       start:0x80058970 end:0x80058C6C
+
+game/fn_80058C6C.c:
+	.text       start:0x80058C6C end:0x80058D84
+
+game/autoproc_80058C6C.s:
+	.text       start:0x80058D84 end:0x8005902C
+
+game/fn_8005902C.c:
+	.text       start:0x8005902C end:0x8005906C
+
+game/fn_8005906C.c:
+	.text       start:0x8005906C end:0x800590CC
+
+game/fn_800590CC.c:
+	.text       start:0x800590CC end:0x800590D8
+
+game/fn_800590D8.c:
+	.text       start:0x800590D8 end:0x80059138
+
+game/fn_80059138.c:
+	.text       start:0x80059138 end:0x800591A0
+
+game/fn_800591A0.c:
+	.text       start:0x800591A0 end:0x800591CC
+
+game/fn_800591CC.c:
+	.text       start:0x800591CC end:0x80059208
+
+game/fn_80059208.c:
+	.text       start:0x80059208 end:0x80059240
+
+game/fn_80059240.c:
+	.text       start:0x80059240 end:0x8005926C
+
+game/autoproc_800590D8.s:
+	.text       start:0x8005926C end:0x8005956C
+
+game/autoproc_8005956C.s:
+	.text       start:0x8005956C end:0x800599D0
+
+game/fn_800599D0.c:
+	.text       start:0x800599D0 end:0x80059A4C
+
+game/autoproc_80059A4C.s:
+	.text       start:0x80059A4C end:0x80059EB8
+
+game/autoproc_80059EB8.s:
 	.text       start:0x80059EB8 end:0x80059F64
 
 game/fn_80059F64.c:

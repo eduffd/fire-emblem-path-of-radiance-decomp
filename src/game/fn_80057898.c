@@ -1,0 +1,3 @@
+void fn_80057898(void* arg0, int arg1) {
+    *(int*)((char*)arg0 + 0x14) = arg1;
+}

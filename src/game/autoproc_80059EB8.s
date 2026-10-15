@@ -1,0 +1,52 @@
+# re-parked fn_80059EB8 (.text 0x80059EB8-0x80059F64) — pun user, restored after the carve chain dropped the second .text range
+.include "macros.inc"
+.file "autoproc_80055C74.s"
+.text
+.balign 4
+
+.fn fn_80059EB8, global
+/* 80059EB8 00056E18  7C 04 1B D6 */	divw r0, r4, r3
+/* 80059EBC 00056E1C  7C 65 0E 70 */	srawi r5, r3, 1
+/* 80059EC0 00056E20  94 21 FF D0 */	stwu r1, -0x30(r1)
+/* 80059EC4 00056E24  7C 00 19 D6 */	mullw r0, r0, r3
+/* 80059EC8 00056E28  7C 00 20 50 */	subf r0, r0, r4
+/* 80059ECC 00056E2C  7C 00 28 00 */	cmpw r0, r5
+/* 80059ED0 00056E30  40 80 00 48 */	bge .L_80059F18
+/* 80059ED4 00056E34  3C 60 43 30 */	lis r3, 0x4330
+/* 80059ED8 00056E38  6C 00 80 00 */	xoris r0, r0, 0x8000
+/* 80059EDC 00056E3C  90 01 00 0C */	stw r0, 0xc(r1)
+/* 80059EE0 00056E40  6C A0 80 00 */	xoris r0, r5, 0x8000
+/* 80059EE4 00056E44  C8 82 85 B8 */	lfd f4, lbl_80369118@sda21(r0)
+/* 80059EE8 00056E48  EC 42 08 28 */	fsubs f2, f2, f1
+/* 80059EEC 00056E4C  90 61 00 08 */	stw r3, 0x8(r1)
+/* 80059EF0 00056E50  C8 01 00 08 */	lfd f0, 0x8(r1)
+/* 80059EF4 00056E54  90 01 00 14 */	stw r0, 0x14(r1)
+/* 80059EF8 00056E58  EC 60 20 28 */	fsubs f3, f0, f4
+/* 80059EFC 00056E5C  90 61 00 10 */	stw r3, 0x10(r1)
+/* 80059F00 00056E60  C8 01 00 10 */	lfd f0, 0x10(r1)
+/* 80059F04 00056E64  EC 43 00 B2 */	fmuls f2, f3, f2
+/* 80059F08 00056E68  EC 00 20 28 */	fsubs f0, f0, f4
+/* 80059F0C 00056E6C  EC 02 00 24 */	fdivs f0, f2, f0
+/* 80059F10 00056E70  EC 21 00 2A */	fadds f1, f1, f0
+/* 80059F14 00056E74  48 00 00 48 */	b .L_80059F5C
+.L_80059F18:
+/* 80059F18 00056E78  7C 05 00 50 */	subf r0, r5, r0
+/* 80059F1C 00056E7C  3C 60 43 30 */	lis r3, 0x4330
+/* 80059F20 00056E80  6C 04 80 00 */	xoris r4, r0, 0x8000
+/* 80059F24 00056E84  6C A0 80 00 */	xoris r0, r5, 0x8000
+/* 80059F28 00056E88  90 81 00 1C */	stw r4, 0x1c(r1)
+/* 80059F2C 00056E8C  EC 21 10 28 */	fsubs f1, f1, f2
+/* 80059F30 00056E90  C8 82 85 B8 */	lfd f4, lbl_80369118@sda21(r0)
+/* 80059F34 00056E94  90 61 00 18 */	stw r3, 0x18(r1)
+/* 80059F38 00056E98  C8 01 00 18 */	lfd f0, 0x18(r1)
+/* 80059F3C 00056E9C  90 01 00 24 */	stw r0, 0x24(r1)
+/* 80059F40 00056EA0  EC 60 20 28 */	fsubs f3, f0, f4
+/* 80059F44 00056EA4  90 61 00 20 */	stw r3, 0x20(r1)
+/* 80059F48 00056EA8  C8 01 00 20 */	lfd f0, 0x20(r1)
+/* 80059F4C 00056EAC  EC 23 00 72 */	fmuls f1, f3, f1
+/* 80059F50 00056EB0  EC 00 20 28 */	fsubs f0, f0, f4
+/* 80059F54 00056EB4  EC 01 00 24 */	fdivs f0, f1, f0
+/* 80059F58 00056EB8  EC 22 00 2A */	fadds f1, f2, f0
+.L_80059F5C:
+/* 80059F5C 00056EBC  38 21 00 30 */	addi r1, r1, 0x30
+/* 80059F60 00056EC0  4E 80 00 20 */	blr
