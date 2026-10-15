@@ -536,7 +536,28 @@ game/fn_80104944.c:
 	.text       start:0x80104944 end:0x8010494C
 
 game/monster_8010494C.s:
-	.text       start:0x8010494C end:0x80105504
+	.text       start:0x8010494C end:0x801049E0
+
+game/monster_801049E0.s:
+	.text       start:0x801049E0 end:0x80104E40
+
+game/fn_80104E40.c:
+	.text       start:0x80104E40 end:0x80104E58
+
+game/fn_80104E58.c:
+	.text       start:0x80104E58 end:0x80104E68
+
+game/monster_80104E58.s:
+	.text       start:0x80104E68 end:0x801053CC
+
+game/fn_801053CC.c:
+	.text       start:0x801053CC end:0x801053E4
+
+game/fn_801053E4.c:
+	.text       start:0x801053E4 end:0x80105474
+
+game/monster_801053E4.s:
+	.text       start:0x80105474 end:0x80105504
 
 game/monster_80105504.c:
 	.text       start:0x80105504 end:0x8010554C
