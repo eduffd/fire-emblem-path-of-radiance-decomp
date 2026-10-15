@@ -109,7 +109,16 @@ game/fn_800119E0.c:
 	.text       start:0x800119E0 end:0x80011A5C
 
 game/main_800119C0.s:
-	.text       start:0x80011A5C end:0x80016A9C
+	.text       start:0x80011A5C end:0x800167E4
+
+game/fn_800167E4.c:
+	.text       start:0x800167E4 end:0x800169A8
+
+game/fn_800169A8.c:
+	.text       start:0x800169A8 end:0x80016A3C
+
+game/fn_80016A3C.c:
+	.text       start:0x80016A3C end:0x80016A9C
 
 game/fn_80016A9C.c:
 	.text       start:0x80016A9C end:0x80016ADC
