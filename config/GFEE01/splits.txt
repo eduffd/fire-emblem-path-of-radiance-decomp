@@ -467,7 +467,19 @@ game/fn_80103D74.c:
 	.text       start:0x80103D74 end:0x80103D7C
 
 game/monster_80103BA4.s:
-	.text       start:0x80103D7C end:0x80105504
+	.text       start:0x80103D7C end:0x80103E30
+
+game/fn_80103E30.c:
+	.text       start:0x80103E30 end:0x80103E38
+
+game/fn_80103E38.c:
+	.text       start:0x80103E38 end:0x80103E48
+
+game/fn_80103E48.c:
+	.text       start:0x80103E48 end:0x80103E50
+
+game/monster_80103E38.s:
+	.text       start:0x80103E50 end:0x80105504
 
 game/monster_80105504.c:
 	.text       start:0x80105504 end:0x8010554C
