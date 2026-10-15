@@ -162,7 +162,11 @@ def _carve_attribution(ctx, base_rep):
     smaller head units is not a regression if the head units inside its
     claim conserve the bytes. Base regions come from the base ref's own
     splits.txt (the current tree's ranges already name the residual).
-    Returns a list of (base_unit, covered).
+    Asm cover units are credited at their clipped claim size, not their
+    fuzzy matched_code (row 200: relocated words are not counted by
+    objdiff, but the bytes are proven identical by lane 2). Returns a list
+    of (base_unit, covered, residual, fuzzy) where fuzzy is the asm
+    matched_code deficit the credit absorbed (row 200).
     """
     from tools.fe9.registry import parse_splits
     base_src = ctx["wt"] if ctx["wt"] else ROOT
@@ -170,28 +174,40 @@ def _carve_attribution(ctx, base_rep):
                     for name, regions in parse_splits(base_src).items()}
     head_regions = {report.stem(name): regions
                     for name, regions in parse_splits(ROOT).items()}
+    src_ext = _registered_source_ext()
     head_by_stem = {}
     for u in ctx["report"].units:
-        head_by_stem.setdefault(report.stem(u.name), []).append(u)
+        head_by_stem.setdefault(u.name, []).append(u)  # report names are already stemmed
+
+    def credited(hstem, breg):
+        """(bytes, fuzzy) credited to head unit(s) hstem inside breg."""
+        hreg = head_regions.get(hstem, ())
+        clip = sum(min(hr.end, br.end) - max(hr.start, br.start)
+                   for hr in hreg for br in breg
+                   if hr.section == br.section
+                   and hr.start < br.end and hr.end > br.start)
+        if clip <= 0:
+            return 0, 0
+        if src_ext.get(hstem) == ".c":
+            return sum(u.matched_code for u in head_by_stem.get(hstem, [])), 0
+        matched = sum(u.matched_code for u in head_by_stem.get(hstem, []))
+        return clip, max(0, clip - matched)
+
     drops = []
     for bu in base_rep.units:
-        stem = report.stem(bu.name)
+        stem = bu.name  # report names are already stemmed (main/game/...)
         head_units = head_by_stem.get(stem, [])
         if sum(u.matched_code for u in head_units) >= bu.matched_code:
             continue
         breg = base_regions.get(stem, ())
         if not breg:
             continue
-        covered = 0
-        for hstem, hus in head_by_stem.items():
-            if hstem == stem:
-                continue
-            hreg = head_regions.get(hstem, ())
-            if any(hr.section == br.section and hr.start >= br.start
-                   and hr.end <= br.end
-                   for hr in hreg for br in breg):
-                covered += sum(u.matched_code for u in hus)
-        drops.append((bu, covered))
+        cov_fuz = [credited(hstem, breg) for hstem in head_by_stem
+                   if hstem != stem]
+        covered = sum(c for c, _ in cov_fuz)
+        fuzzy = sum(f for _, f in cov_fuz)
+        residual, rfz = credited(stem, breg)
+        drops.append((bu, covered, residual, fuzzy + rfz))
     return drops
 
 
@@ -205,11 +221,11 @@ def lane4_no_regressions(ctx) -> Lane:
     head = {u.name: u.matched_code for u in ctx["report"].units}
     common = [u for u in base.units if u.name in head]
     raw_drops = [u for u in common if head[u.name] < u.matched_code]
-    carved = {bu.name: cov for bu, cov in _carve_attribution(ctx, base)}
+    carved = {bu.name: (cov, res) for bu, cov, res, _ in _carve_attribution(ctx, base)}
     real_drops, conserved = [], []
     for bu in raw_drops:
-        cov = carved.get(bu.name)
-        if cov is not None and cov >= bu.matched_code:
+        cov, res = carved.get(bu.name, (None, 0))
+        if cov is not None and cov + res >= bu.matched_code:
             conserved.append((bu, cov))
         else:
             real_drops.append(bu)
@@ -281,14 +297,20 @@ def lane7_coverage(ctx) -> Lane:
     # Carve attribution: a base unit sliced into smaller head units shows a
     # per-name matched_code drop, but the bytes are conserved if the head
     # units inside its claim cover them. Losses BEYOND the carve are real.
-    loss = sum(bu.matched_code - cov for bu, cov in _carve_attribution(ctx, base_rep)
-               if cov < bu.matched_code)
-    delta = raw_delta + loss
+    loss = 0
+    fuzzy_addback = 0
+    for bu, cov, res, fz in _carve_attribution(ctx, base_rep):
+        if cov + res < bu.matched_code:
+            loss += bu.matched_code - cov - res
+        else:
+            fuzzy_addback += fz
+    delta = raw_delta + loss + fuzzy_addback
     ev = (f"changed files vs {ctx['base']}: {len(changed)}\n"
           f"build-input files (src/, include/, splits.txt): {len(content)}"
           + ("\n  " + "\n  ".join(content) if content else "")
           + f"\nmatched_code delta: {raw_delta:+d} raw, {delta:+d} after "
-          f"carve attribution ({loss:+d} unconserved carve bytes)")
+          f"carve attribution ({loss:+d} unconserved carve bytes, "
+          f"{fuzzy_addback:+d} asm fuzzy deficit credited, row 200)")
     if not content:
         return Lane(7, "SKIPPED",
                     f"no build inputs changed vs {ctx['base']} "
