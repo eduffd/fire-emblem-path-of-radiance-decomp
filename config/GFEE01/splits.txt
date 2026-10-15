@@ -13,8 +13,77 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
+game/fn_800056A0.c:
+	.text       start:0x800056A0 end:0x800056AC
+
+game/fn_800056AC.c:
+	.text       start:0x800056AC end:0x800056CC
+
+game/fn_800056CC.c:
+	.text       start:0x800056CC end:0x80005720
+
 game/main_800056A0.s:
-	.text       start:0x800056A0 end:0x80006258
+	.text       start:0x80005720 end:0x800059FC
+
+game/fn_800059FC.c:
+	.text       start:0x800059FC end:0x80005A84
+
+game/main_80005A84.s:
+	.text       start:0x80005A84 end:0x80005C18
+
+game/fn_80005C18.c:
+	.text       start:0x80005C18 end:0x80005C40
+
+game/fn_80005C40.c:
+	.text       start:0x80005C40 end:0x80005C60
+
+game/fn_80005C60.c:
+	.text       start:0x80005C60 end:0x80005C8C
+
+game/fn_80005C8C.c:
+	.text       start:0x80005C8C end:0x80005D88
+
+game/fn_80005D88.c:
+	.text       start:0x80005D88 end:0x80005DC8
+
+game/u64_accumulator_add.c:
+	.text       start:0x80005DC8 end:0x80005E2C
+
+game/fn_80005E2C.c:
+	.text       start:0x80005E2C end:0x80005E98
+
+game/fn_80005E98.c:
+	.text       start:0x80005E98 end:0x80005EB4
+
+game/fn_80005EB4.c:
+	.text       start:0x80005EB4 end:0x80005ED4
+
+game/fn_80005ED4.c:
+	.text       start:0x80005ED4 end:0x80005F04
+
+game/main_80005E2C.s:
+	.text       start:0x80005F04 end:0x800060F8
+
+game/fn_800060F8.c:
+	.text       start:0x800060F8 end:0x80006118
+
+game/fn_80006118.c:
+	.text       start:0x80006118 end:0x80006160
+
+game/fn_80006160.c:
+	.text       start:0x80006160 end:0x80006198
+
+game/fn_80006198.c:
+	.text       start:0x80006198 end:0x800061CC
+
+game/fn_800061CC.c:
+	.text       start:0x800061CC end:0x800061F4
+
+game/fn_800061F4.c:
+	.text       start:0x800061F4 end:0x80006220
+
+game/fn_80006220.c:
+	.text       start:0x80006220 end:0x80006258
 
 game/fn_80006258.c:
 	.text       start:0x80006258 end:0x80006264
