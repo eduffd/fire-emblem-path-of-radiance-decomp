@@ -103,8 +103,89 @@ game/fn_80016EE8.c:
 	.text       start:0x80016EE8 end:0x80016F40
 	.ctors      start:0x80267A8C end:0x80267A90
 
+game/fn_80016F40.c:
+	.text       start:0x80016F40 end:0x80016F78
+
+game/fn_80016F78.c:
+	.text       start:0x80016F78 end:0x80017010
+
 game/status_80016F40.s:
-	.text       start:0x80016F40 end:0x80019558
+	.text       start:0x80017010 end:0x80017240
+
+game/fn_80017240.c:
+	.text       start:0x80017240 end:0x80017290
+
+game/fn_80017290.c:
+	.text       start:0x80017290 end:0x800172D4
+
+game/fn_800172D4.c:
+	.text       start:0x800172D4 end:0x80017318
+
+game/fn_80017318.c:
+	.text       start:0x80017318 end:0x800173B4
+
+game/fn_800173B4.c:
+	.text       start:0x800173B4 end:0x80017414
+
+game/fn_80017414.c:
+	.text       start:0x80017414 end:0x800174A8
+
+game/fn_800174A8.c:
+	.text       start:0x800174A8 end:0x8001753C
+
+game/fn_8001753C.c:
+	.text       start:0x8001753C end:0x80017570
+
+game/status_80017570.s:
+	.text       start:0x80017570 end:0x8001772C
+
+game/fn_8001772C.c:
+	.text       start:0x8001772C end:0x80017774
+
+game/fn_80017774.c:
+	.text       start:0x80017774 end:0x8001779C
+
+game/fn_8001779C.c:
+	.text       start:0x8001779C end:0x800177E0
+
+game/fn_800177E0.c:
+	.text       start:0x800177E0 end:0x80017840
+
+game/status_8001779C.s:
+	.text       start:0x80017840 end:0x80018A08
+
+game/fn_80018A08.c:
+	.text       start:0x80018A08 end:0x80018AAC
+
+game/fn_80018AAC.c:
+	.text       start:0x80018AAC end:0x80018ADC
+
+game/fn_80018ADC.c:
+	.text       start:0x80018ADC end:0x80018AE4
+
+game/fn_80018AE4.c:
+	.text       start:0x80018AE4 end:0x80018AF4
+
+game/fn_80018AF4.c:
+	.text       start:0x80018AF4 end:0x80018B04
+
+game/fn_80018B04.c:
+	.text       start:0x80018B04 end:0x80018B18
+
+game/fn_80018B18.c:
+	.text       start:0x80018B18 end:0x80018B24
+
+game/status_80018B24.s:
+	.text       start:0x80018B24 end:0x80019384
+
+game/fn_80019384.c:
+	.text       start:0x80019384 end:0x800193CC
+
+game/fn_800193CC.c:
+	.text       start:0x800193CC end:0x800193D8
+
+game/status_800193D8.s:
+	.text       start:0x800193D8 end:0x80019558
 
 game/fn_80019558.s:
 	.text       start:0x80019558 end:0x800195BC
