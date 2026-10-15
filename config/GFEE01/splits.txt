@@ -517,8 +517,26 @@ game/fn_801044E0.c:
 game/fn_801044FC.c:
 	.text       start:0x801044FC end:0x8010455C
 
+game/fn_8010455C.c:
+	.text       start:0x8010455C end:0x80104628
+
+game/fn_80104628.c:
+	.text       start:0x80104628 end:0x801047D0
+
+game/fn_801047D0.c:
+	.text       start:0x801047D0 end:0x801047DC
+
 game/monster_80104410.s:
-	.text       start:0x8010455C end:0x80105504
+	.text       start:0x801047DC end:0x80104930
+
+game/u16_less_than_halfword.c:
+	.text       start:0x80104930 end:0x80104944
+
+game/fn_80104944.c:
+	.text       start:0x80104944 end:0x8010494C
+
+game/monster_8010494C.s:
+	.text       start:0x8010494C end:0x80105504
 
 game/monster_80105504.c:
 	.text       start:0x80105504 end:0x8010554C
