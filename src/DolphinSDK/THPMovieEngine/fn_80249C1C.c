@@ -1,4 +1,9 @@
-/* PARKED (asm2c-t7): 21 word diffs, size-exact - see DECISIONS row dated 2026-10-15 "fn_80249C1C park confirmation". NOT registered; the unit is still fn_80249C1C.s. */
+/* PARKED (asm2c-t8): 6 word diffs, size-exact - see DECISIONS row dated
+ * 2026-10-15 "fn_80249C1C re-park (asm2c-t8)". NOT registered; the unit is
+ * still fn_80249C1C.s. Progress from v10's 21 diffs: case 0's unlink block
+ * is byte-exact (accesses spelled through the s parameter, n assigned for
+ * the shared tail). Remaining 6 diffs are all in case 1's head-store block
+ * (temp register allocation only; instruction shapes/order identical). */
 #include "thpmovie.h"
 
 /* fn_80249C1C: re-link one of the three 0xC-byte list nodes embedded in *s
@@ -40,17 +45,17 @@ void fn_80249C1C(void* s, s32 a, u32 b)
     switch (a) {
     case 0:
         n = (LNode*)s;
-        if (n->type != 0xFF) {
-            if (n->type == idx) {
+        if (((LNode*)s)->type != 0xFF) {
+            if (((LNode*)s)->type == idx) {
                 return;
             }
-            if (n->next != NULL) {
-                n->next->prev = n->prev;
+            if (((LNode*)s)->next != NULL) {
+                ((LNode*)s)->next->prev = ((LNode*)s)->prev;
             }
-            if (n->prev != NULL) {
-                n->prev->next = n->next;
+            if (((LNode*)s)->prev != NULL) {
+                ((LNode*)s)->prev->next = ((LNode*)s)->next;
             } else {
-                *(LNode**)(lbl_8034C964 + n->type * 0xC) = n->next;
+                *(LNode**)(lbl_8034C964 + ((LNode*)s)->type * 0xC) = ((LNode*)s)->next;
             }
         }
         list = &entry->h0;
