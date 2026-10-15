@@ -539,7 +539,10 @@ game/monster_8010494C.s:
 	.text       start:0x8010494C end:0x801049E0
 
 game/monster_801049E0.s:
-	.text       start:0x801049E0 end:0x80104E40
+	.text       start:0x801049E0 end:0x80104D90
+
+game/fn_80104D90.c:
+	.text       start:0x80104D90 end:0x80104E40
 
 game/fn_80104E40.c:
 	.text       start:0x80104E40 end:0x80104E58
