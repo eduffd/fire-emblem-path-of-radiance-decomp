@@ -109,7 +109,25 @@ game/fn_800119E0.c:
 	.text       start:0x800119E0 end:0x80011A5C
 
 game/main_800119C0.s:
-	.text       start:0x80011A5C end:0x800167E4
+	.text       start:0x80011A5C end:0x8001621C
+
+game/fn_8001621C.c:
+	.text       start:0x8001621C end:0x800162B8
+
+game/fn_800162B8.c:
+	.text       start:0x800162B8 end:0x80016358
+
+game/fn_80016358.c:
+	.text       start:0x80016358 end:0x800163F8
+
+game/fn_800163F8.c:
+	.text       start:0x800163F8 end:0x80016498
+
+game/fn_80016498.c:
+	.text       start:0x80016498 end:0x80016538
+
+game/main_80016538.s:
+	.text       start:0x80016538 end:0x800167E4
 
 game/fn_800167E4.c:
 	.text       start:0x800167E4 end:0x800169A8
