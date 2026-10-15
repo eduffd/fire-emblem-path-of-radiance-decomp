@@ -109,7 +109,7 @@ game/fn_80016F40.c:
 game/fn_80016F78.c:
 	.text       start:0x80016F78 end:0x80017010
 
-game/status_80016F40.s:
+game/unit_state_string.c:
 	.text       start:0x80017010 end:0x80017240
 
 game/fn_80017240.c:
