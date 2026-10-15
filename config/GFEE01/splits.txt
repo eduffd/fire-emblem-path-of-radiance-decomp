@@ -152,7 +152,22 @@ game/fn_800177E0.c:
 	.text       start:0x800177E0 end:0x80017840
 
 game/status_8001779C.s:
-	.text       start:0x80017840 end:0x80018A08
+	.text       start:0x80017840 end:0x80017BFC
+
+game/fn_80017BFC.c:
+	.text       start:0x80017BFC end:0x80017C1C
+
+game/status_80017C1C.s:
+	.text       start:0x80017C1C end:0x800187F0
+
+game/fn_800187F0.c:
+	.text       start:0x800187F0 end:0x8001885C
+
+game/fn_8001885C.c:
+	.text       start:0x8001885C end:0x800188A4
+
+game/status_8001885C.s:
+	.text       start:0x800188A4 end:0x80018A08
 
 game/fn_80018A08.c:
 	.text       start:0x80018A08 end:0x80018AAC
