@@ -150,15 +150,14 @@ def lane3_claimed_units(ctx) -> Lane:
 
 
 def _registered_source_ext() -> dict[str, str]:
-    """unit name (splits stem) -> source file suffix, from configure.py."""
+    """report unit stem -> source file suffix, from configure.py."""
     import configure  # lazy, same as registry.load
 
     config = configure.build_config(configure.parser.parse_args([]))
     out = {}
     for lib in config.libs:
         for obj in lib["objects"]:
-            out[obj.name] = Path(obj.source).suffix if hasattr(obj, "source") \
-                else Path(obj.name).suffix
+            out[report.stem(obj.name)] = Path(obj.name).suffix
     return out
 
 
@@ -169,7 +168,8 @@ def _carve_attribution(ctx, base_rep):
     smaller head units is not a regression if the head units inside its
     claim conserve the bytes. Returns a list of (base_unit, covered).
     """
-    regions = {u.name: u.regions for u in registry.load(ROOT).units}
+    regions = {report.stem(u.name): u.regions
+               for u in registry.load(ROOT).units}
     head_by_stem = {}
     for u in ctx["report"].units:
         head_by_stem.setdefault(report.stem(u.name), []).append(u)
