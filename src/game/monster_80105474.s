@@ -1,11 +1,9 @@
-# sliced from game/monster_80104E58.s (.text 0x801053E4-0x80105504)
+# sliced from game/monster_8010494C.s (.text 0x80105474-0x80105504)
 .include "macros.inc"
-.file "monster_80103BA4.s"
+.file "monster_801053E4.s"
 .text
 .balign 4
 
-# sliced fn_801053E4 (.text 0x801053E4-0x80105474) -> game/fn_801053E4.c
-# .text:0x1D2C | 0x80105474 | size: 0x90
 .fn fn_80105474, global
 /* 80105474 001023D4  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 80105478 001023D8  7C 08 02 A6 */	mflr r0
