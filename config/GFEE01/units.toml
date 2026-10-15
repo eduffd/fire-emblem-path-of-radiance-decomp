@@ -136,3 +136,15 @@ evidence = "DECISIONS row 183 (dtk rewrites any claim here back to empty; dol_ch
 range = ".text 0x80267A7C-0x80267A80"
 reason = "not claimable and needs no claim: 4B of zeros after GBAKey's final blr (0x80267A7C is 0x4e800020), DOL section-alignment padding that ends .text at the 0x20-aligned 0x80267A80; no dtk auto fragment owns it and a TU cannot claim bytes with no owning object fragment"
 evidence = "DECISIONS row 185 (documented as the last of 5 unclaimed ranges, bounded by row 174 GBAKey end 0x80267A7C and the row-17 cpp .ctors claim at 0x80267A80); DOL bytes read 00000000"
+
+# Fleet g11 (asm->c): parked function-level residuals inside the
+# monster_800C40F4 band; the surrounding slices landed byte-exact.
+["game/monster_800C418C.s"]
+status = "parked"
+reason = "fn_800C418C (180B, nested list-walk calling varargs no-op shim): every C shape buffers the @ha/@l materialization of the extern-string local through r0 plus a trailing mr (obj 184B vs dol 180B) whenever the string local is not the only NV; 10 decl-order/statement/struct-shape variants tried, colors and all loop-body words exact"
+evidence = "DECISIONS row (fleet g11 2026-10-15): o2dol --mask 0/1 with single 4B prologue delta across all variants"
+
+["game/monster_800C40F4.s"]
+status = "partial"
+reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted"
+evidence = "DECISIONS row (fleet g11 2026-10-15)"
