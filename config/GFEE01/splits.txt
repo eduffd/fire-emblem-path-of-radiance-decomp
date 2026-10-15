@@ -234,8 +234,35 @@ game/fn_80055C70.c:
 	.text       start:0x80055C70 end:0x80055C74
 	.ctors      start:0x80267AA0 end:0x80267AA4
 
+game/fn_80055C74.c:
+	.text       start:0x80055C74 end:0x80055C7C
+
+game/fn_80055C7C.c:
+	.text       start:0x80055C7C end:0x80055C84
+
+game/fn_80055C84.c:
+	.text       start:0x80055C84 end:0x80055C8C
+
+game/fn_80055C8C.c:
+	.text       start:0x80055C8C end:0x80055CE4
+
+game/fn_80055CE4.c:
+	.text       start:0x80055CE4 end:0x80055D68
+
+game/fn_80055D68.c:
+	.text       start:0x80055D68 end:0x80055D94
+
+game/fn_80055D94.c:
+	.text       start:0x80055D94 end:0x80055D9C
+
+game/fn_80055D9C.c:
+	.text       start:0x80055D9C end:0x80055DB0
+
+game/fn_80055DB0.c:
+	.text       start:0x80055DB0 end:0x80055DC0
+
 game/autoproc_80055C74.s:
-	.text       start:0x80055C74 end:0x8005A29C
+	.text       start:0x80055DC0 end:0x8005A29C
 
 game/fn_8005A29C.c:
 	.text       start:0x8005A29C end:0x8005A2A8
