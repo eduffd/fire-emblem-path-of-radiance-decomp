@@ -1,4 +1,19 @@
-/* PARKED (asm2c-t7): 342/349 instructions, 7 words short in three base-materialization clusters - see DECISIONS row dated 2026-10-15 "fn_8024ADFC full decode + park". NOT registered; the unit is still fn_8024ADFC.s. Do not register until the walls close. */
+/* fn_8024ADFC real-C base v26 (asm2c-t9): SIZE-EXACT 1396B vs DOL 1396B.
+ * Breakthrough: the parked 7-word gap was call-argument CSE. The callees'
+ * true prototypes take (mostly unused) pointer args; the caller materializes
+ * each arg def once (r31-relative addi) and reuses it for nearby stores:
+ *   fn_802637A4(bytes, cfg)   -> cfg copy addi r4,r31,0 + f200 store via r4
+ *   fn_80260BE4(0, ch)        -> li r3,0 (hoisted arg) + ch base addi r4,r31,0x454
+ *   fn_802559D8(nb,pb,na,pa,pu) -> 5 arg defs incl. na/nb as sda21-candidate li
+ *   fn_802576DC(st->zero16)   -> zero16 base addi r3,r31,0xca4 (reused by 16 stw)
+ * Remaining: 73 reg rows, one phenomenon - DOL stores reuse the member-derived
+ * arg defs (stw r8, 4(r6)); our obj folds member-store addresses into r31
+ * disps (stw r8, 0xc38(r31)) even though the defs dominate. sda21 arg defs
+ * (na/nb) ARE reused in both. Not yet reproduced by: member form, symbol
+ * form (gives independent lis/addi), explicit (u8*)st+off arithmetic,
+ * spelled or def'd accesses, loop-counter forms, file-scope statics.
+ * NOT registered; the unit is still fn_8024ADFC.s (configure.py registers
+ * the .s). Do not register until the walls close. */
 #include "thpmovie.h"
 #include <string.h>
 
@@ -73,10 +88,10 @@ typedef struct AdfcRun {
     u8 pad144[0x158 - 0x144];
     u32 f158;             /* 0x158 */
     u8 pad15C[0x174 - 0x15C];
-    u32 f174;             /* 0x174: 0x40000000 */
+    u32 f174;             /* 0x174: 0x400000 */
     u32 f178;             /* 0x178 */
     u8 pad17C[0x184 - 0x17C];
-    u32 f184;             /* 0x184: 0x40000000 */
+    u32 f184;             /* 0x184: 0x400000 */
     u32 f188;             /* 0x188 */
     u8 pad18C[0x194 - 0x18C];
     u8 f194;              /* 0x194: 0x80 */
@@ -139,12 +154,12 @@ extern u8 lbl_80368979;    /* head-table counter (fn_80249C1C) */
 __declspec(section ".sdata2") extern f32 lbl_8036C208;  /* 0.0f */
 __declspec(section ".sdata2") extern f32 lbl_8036C1E0;  /* 1.0f */
 
-u32 fn_802637A4(u32 size);  /* allocator (returns pointer in r3) */
-void fn_80260BE4(void);
-void fn_802559D8(void);
+u32 fn_802637A4(u32 size, void* cfg);  /* allocator (returns pointer in r3) */
+void fn_80260BE4(void* arg, Channel* ch);
+void fn_802559D8(u8* nb, u32* pb, u8* na, u32* pa, u8* pu);
 void fn_80255A40(void);
 void fn_80256974(void);
-void fn_802576DC(void);
+void fn_802576DC(u32* zero16);
 void fn_80261714(void* cb);
 s32 fn_8024AD2C(s32 op, u32 key);
 
@@ -179,7 +194,7 @@ void fn_8024ADFC(u32 arg1, u32 count)
     lbl_803689A4 = 0;
     lbl_803689AC = 0;
 
-    lbl_803689A8 = (u8*)fn_802637A4(bytes);
+    lbl_803689A8 = (u8*)fn_802637A4(bytes, cfg);
     memset(lbl_803689A8, 0, bytes);
 
     for (i = 0; i < count; i++) {
@@ -192,8 +207,8 @@ void fn_8024ADFC(u32 arg1, u32 count)
         RUN[i].f196 = 0;
         RUN[i].f194 = 0x80;
         RUN[i].f195 = 0;
-        RUN[i].f184 = 0x40000000;
-        RUN[i].f174 = 0x40000000;
+        RUN[i].f184 = 0x400000;
+        RUN[i].f174 = 0x400000;
         RUN[i].f188 = 0;
         RUN[i].f178 = 0;
         RUN[i].f1A4 = 0;
@@ -298,7 +313,7 @@ void fn_8024ADFC(u32 arg1, u32 count)
     }
     ch[21].unk00 = lbl_8036C1E0;
     ch[22].unk00 = lbl_8036C1E0;
-    fn_80260BE4();
+    fn_80260BE4(0, ch);
 
     pa = st->arrA;
     na = lbl_80368994;
@@ -314,7 +329,7 @@ void fn_8024ADFC(u32 arg1, u32 count)
         pu[i * 2] = 0;
     }
 
-    fn_802559D8();
+    fn_802559D8(nb, pb, na, pa, pu);
     fn_80255A40();
     fn_80256974();
 
@@ -335,7 +350,7 @@ void fn_8024ADFC(u32 arg1, u32 count)
     z[13] = 0;
     z[14] = 0;
     z[15] = 0;
-    fn_802576DC();
+    fn_802576DC(st->zero16);
 
     for (j = 0; j < 0x20; j += 8) {
         w = st->u.nodew;
