@@ -287,8 +287,6 @@ def lane7_coverage(ctx) -> Lane:
           + ("\n  " + "\n  ".join(content) if content else "")
           + f"\nmatched_code delta: {raw_delta:+d} raw, {delta:+d} after "
           f"carve attribution ({loss:+d} unconserved carve bytes)")
-          f"(base {base_rep.matched_code:,} -> head "
-          f"{ctx['report'].matched_code:,})")
     if not content:
         return Lane(7, "SKIPPED",
                     f"no build inputs changed vs {ctx['base']} "
