@@ -199,7 +199,7 @@ def _resolve_unit(us, symbols: dict, query: str):
     """A query resolves as: exact unit name or path stem, then a VMA
     literal, then a symbol name via its VMA. The symbol fallback is the
     /match pick-time need: fn_8002CBDC has no unit of its own, it lives
-    inside the landed claim game/map_8002887C.s (DECISIONS row 181).
+    inside the landed claim game/map_8002887C.s (auto_03_8002887C, DECISIONS row 116).
     Returns (unit, how, vma)."""
     for u in us.units:
         if query in (u.name, u.name.rsplit("/", 1)[-1],

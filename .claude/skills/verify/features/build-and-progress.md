@@ -35,7 +35,7 @@ build graph, not by clocks.
 
 ## Known history
 
-DECISIONS row 82 records the U0–U5 adoption; the misleading pre-wave-1
+DECISIONS row 82 records the U0–U5 adoption (opus base, fable seal, sonnet guard); the misleading pre-wave-1
 `configure.py progress` print ("100.00% (0/0 files)" — objdiff's file
 count over mostly-unclaimed code) is attested in `configure.py`'s
 progress-mode comment. The current percent is derived, not stored; any

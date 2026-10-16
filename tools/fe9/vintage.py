@@ -18,11 +18,11 @@ reported as NO SOURCE, which is a known gap, not a MISMATCH.
 vintage (GC/2.7 + cflags_game) and compares the object SHA-1 to the
 [vintage.canary] pin. The banner check cannot see flag-level vintage
 error (same banner, wrong flags); the canary can, because codegen and
-.comment change with the compiler (DECISIONS row 87: 1.3.2 vs 2.0 differ
-in .comment). A mismatch means the toolchain is not the sealed vintage.
+.comment change with the compiler (DECISIONS row 87: the MSL was built
+with a GC/2.x mwcc, not GC/1.3.2). A mismatch means the toolchain is not the sealed vintage.
 The pin is reproducible across worktrees: the source path is passed to
 mwcceppc relative to the repo root and the output path is not embedded in
-the object (DECISIONS row 130).
+the object (DECISIONS row 114).
 
 Usage:
   python3 -m tools.fe9.vintage [MODULE]     banner check; all modules if

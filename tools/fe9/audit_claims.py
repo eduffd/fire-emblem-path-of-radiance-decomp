@@ -12,7 +12,7 @@ on the named object in the objects directory. A claim is an overclaim when
 its object is absent from the corpus, o2dol reports a miss (named with the
 diff detail), or the function is not defined in the object at all — the
 three ways a finishing agent's "EXACT" contradicts its own artifacts
-(.audit/thpmovie-engine.tsv rows 30, 34, 100). Exit 0 only when every
+(.audit/thpmovie-engine.tsv rows 30,34,91). Exit 0 only when every
 EXACT claim is honored; each bad claim is named on its own line. Rows
 claiming anything else are counted as recorded and skipped.
 

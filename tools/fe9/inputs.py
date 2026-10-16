@@ -10,7 +10,7 @@ constants were deleted in favor of this module).
   - does this path change the build?   -> is_build_input (lane 7's set
     plus symbols.txt, units.toml, build.sha1, configure.py)
   - may this path never be staged?     -> is_never_stage (generated or
-    machine-local scratch; bare `orig` included after DECISIONS row 129:
+    machine-local scratch; bare `orig` included after DECISIONS row 113:
     a staged orig symlink once replaced the dump dir with a self-loop,
     and the old "orig/" prefix did not match a bare symlink)
 """

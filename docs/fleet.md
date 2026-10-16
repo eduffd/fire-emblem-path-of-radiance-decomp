@@ -33,7 +33,7 @@ worktree; if that fails it refuses with the install command), keeps
 `build/GFEE01` private (never share a build dir), and records one
 gitignored `.fe9-worktree.json`. `worktree list` derives the inventory
 from those records. Never hand-create the `orig` symlink: a committed
-one self-looped the dump once (DECISIONS row 129), and the commit hook
+one self-looped the dump once (DECISIONS row 113), and the commit hook
 now rejects any staged `orig` path.
 
 ## Remote / dumpless agents
@@ -62,7 +62,7 @@ branch; do not inherit silence.
 A coordinator dispatches with figures from `python3 -m tools.fe9.brief
 <unit|gap:N|0xVMA>` output pasted verbatim — claim ranges, sizes in
 decimal and hex, sha1s, unit lists — never hand-typed decimals
-(DECISIONS row 150). Staged files ride through `--verify-staged` so a
+(DECISIONS row 135). Staged files ride through `--verify-staged` so a
 guessed label name fails before ninja. Before crediting a batch's
 claimed EXACTs, run `python3 -m tools.fe9.audit_claims <verdicts.tsv>
 <objects-dir>`: nonzero names every claim the corpus contradicts. Both

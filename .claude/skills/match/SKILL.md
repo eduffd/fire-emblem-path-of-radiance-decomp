@@ -15,9 +15,9 @@ iteration and debugging tools; they never prove a unit landed. References:
 
 - Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions; read its HEAD verdict and HANDOFF block before building on a picked-up branch.
 - Find the function in `config/GFEE01/symbols.txt`; note its section, address, size, and scope.
-- Surface prior research with `python3 -m tools.fe9.status --unit <symbol|VMA>`: it prints the unit's state, claimed bytes, and every DECISIONS row that names it — recorded walls (failed variants, flag findings) surface at pick time, not after a re-burn (fn_800732BC variants were burned in four separate sessions because this check was a prose judgment call; DECISIONS rows 165-168). Also check `config/GFEE01/units.toml` for parked reasons.
+- Surface prior research with `python3 -m tools.fe9.status --unit <symbol|VMA>`: it prints the unit's state, claimed bytes, and every DECISIONS row that names it — recorded walls (failed variants, flag findings) surface at pick time, not after a re-burn (fn_800732BC variants were burned in four separate sessions because this check was a prose judgment call; DECISIONS rows 150-153). Also check `config/GFEE01/units.toml` for parked reasons.
 - If the unit belongs to an SDK/MSL module with a banner, pre-flight `python3 -m tools.fe9.vintage <MODULE>` (seconds): a MISMATCH means investigate the vintage first, never sweep. `python3 -m tools.fe9.vintage --canary` verifies the toolchain itself.
-- A vintage pin is dispatchable only when its probe discriminates: the probe must separate the candidate vintages. If two candidates compile the probe identically, the pin is unproven — do not dispatch a sweep on it; record the non-discriminating result and change the probe shape. (P7: DECISIONS row 4 pinned a vintage from a probe both candidates compiled identically; row 10 corrected it only after every batch's first round ran the wrong flags.)
+- A vintage pin is dispatchable only when its probe discriminates: the probe must separate the candidate vintages. If two candidates compile the probe identically, the pin is unproven — do not dispatch a sweep on it; record the non-discriminating result and change the probe shape. (P7: a vintage was once pinned from a probe both candidates compiled identically, and was corrected only after every batch's first round had run the wrong flags.)
 
 ## 2. Split
 
@@ -76,13 +76,12 @@ at link time.
   pre-link, ADDR16 and friends). `--mask` is accepted but has no effect;
   that masking is unconditional. o2dol does not compare relocation symbol
   targets, only the masked immediates, so a register swap with swapped
-  reloc targets can false-PASS (DECISIONS row 96, fn_8007C534 r31/r12).
+  reloc targets can false-PASS (DECISIONS row 90, fn_8007C534 r31/r12).
   And an object that emits any non-.text payload (.sdata2/.data/.sbss2,
   sda21 reloc targets) no longer prints EXACT at all: o2dol exits 2 with
   `relink required (emits N bytes of ...)` because those bytes and their
   constant identity are decided at link time — masked-EXACT on such objects
-  failed the relink repeatedly (DECISIONS rows 216, 227, 228, 239, 260,
-  276, 277, 296). A function absent from `symbols.txt` falls back to a raw
+  failed the relink repeatedly (DECISIONS rows 203,214,215,226,247,263,264,282). A function absent from `symbols.txt` falls back to a raw
   unmasked byte search, which false-misses reloc-carrying functions.
 - Accept only with `.claude/skills/verify/scripts/dol_check.py --relink`;
   a PASS is the sole accept criterion and the only verdict. See the
@@ -90,8 +89,8 @@ at link time.
 
 ## 6. Record
 
-- Dispatch briefs carry tool-derived figures only (`python3 -m tools.fe9.brief <unit|gap:N|0xVMA>`): claim ranges and sizes in decimal AND hex, DOL sha1, and the unit lists (`--list`). Never type a figure into a brief by hand — a hex-decimal slip (DECISIONS row 150: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what this replaces. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `--verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
-- Before crediting a batch's claimed EXACTs, re-verify them: `python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>` runs `o2dol --mask` over each claimed object and exits nonzero naming every claim its artifacts contradict (missing object, miss with diff detail, function not in the object). A claim whose object is not in the corpus counts as an overclaim. This is the P1 fix (.audit/thpmovie-engine.tsv rows 30/34/100): re-verification is a command, not a prose POLICY line.
+- Dispatch briefs carry tool-derived figures only (`python3 -m tools.fe9.brief <unit|gap:N|0xVMA>`): claim ranges and sizes in decimal AND hex, DOL sha1, and the unit lists (`--list`). Never type a figure into a brief by hand — a hex-decimal slip (DECISIONS row 135, the monster landing: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what this replaces. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `--verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
+- Before crediting a batch's claimed EXACTs, re-verify them: `python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>` runs `o2dol --mask` over each claimed object and exits nonzero naming every claim its artifacts contradict (missing object, miss with diff detail, function not in the object). A claim whose object is not in the corpus counts as an overclaim. This is the P1 fix (.audit/thpmovie-engine.tsv rows 30/34/91): re-verification is a command, not a prose POLICY line.
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
 - Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
 - After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`

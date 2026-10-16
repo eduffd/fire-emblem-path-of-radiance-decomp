@@ -16,13 +16,13 @@ the source to match.
 
 - `global_destructor_chain` and `mutex_TRK` emit in source definition
   order, while `strlower` emits in reverse definition order; all three
-  were corrected from DOL `bl` targets (row 125).
+  were corrected from DOL `bl` targets (row 110).
 - Row 78's reverse-order observation holds for the string.c batch, where
   `strrchr` had to sit between `strchr` and `strstr` to land at its DOL
-  address, and must not be applied blindly (row 125).
+  address, and must not be applied blindly (row 110; the orig-layout correction).
 - `GBA.c` emits forward under `cflags_gba` (row 80); `GBAVersion` is
   declared before `ResetFunctionInfo` so the string lands at the head of
-  `.data`. `__mem.c` fragments emit in definition order (row 39).
+  `.data`. `__mem.c` fragments emit in definition order (row 39: the lane-2 orig-order fix).
 
 ## 2. static flips sbss order
 
@@ -54,7 +54,7 @@ source TU per original object, in the DOL's link order, every time.
 ## 6. Data claims tile the owning object's full fragment
 
 A claimed byte range must cover the object's entire section fragment,
-including trailing alignment padding (rows 69, 70). Auto-labeled padding
+including trailing alignment padding (rows 69,70). Auto-labeled padding
 windows (`ff ff` fills or pointer content) must be absorbed into the
 neighboring claim; leaving them auto double-emits pad bytes and shifts every
 section after it.
@@ -77,11 +77,11 @@ table (row 42).
 - When comparing a trial object against the DOL with relocs masked, mask the
   relocatable fields on BOTH sides. Masking one side only produces false
   diffs and false equals (transcript; see the DVD and CARD masked-compare
-  batches, rows 47, 55).
+  batches, rows 47,55).
 - SDA21 words (reloc type 109) patch all 21 bits, rA bits 6-10 and the
   displacement halfword bits 16-31. Mask byte 0 to `0xFC` and zero bytes
   1-3 at type-109 words; masking rA only false-diffs on every sdata2 load
-  (row 142, correcting the row-80 and row-134 recipe).
+  (row 129, correcting the row-80 and row-121 recipe).
 
 ## 10. Shell quirks around the compiler
 
@@ -95,11 +95,10 @@ table (row 42).
 ## Changing flags
 
 Per-lib cflags live in `configure.py` and fully replace the lib list. A flag
-change is a codegen change; it needs a `DECISIONS.tsv` row (rows 48, 76, 78,
-80 each record one). The vintage is per-lib, not one compiler for the whole
+change is a codegen change; it needs a `DECISIONS.tsv` row (rows 48,76,78,80 each record one). The vintage is per-lib, not one compiler for the whole
 DOL. Runtime.PPCEABI.H was built with a GC/2.x mwcc (row 87) and the game
-band is GC/2.7 (row 89). Banner-second checks against the upstream source
-decide the vintage per module (rows 21, 45, 58, 65), and flag sets diverge
+band is GC/2.7 (row 88). Banner-second checks against the upstream source
+decide the vintage per module (rows 21, 45, 58, 65: the AI, THPAudio, GX and OS vintage profiles), and flag sets diverge
 per lib (`cflags_sdk`, `cflags_dvd`, `cflags_card`, `cflags_gba`,
 `cflags_msl`).
 
@@ -108,4 +107,4 @@ The mechanical form of the banner-second check is
 units.toml data; `--canary` probes the sealed toolchain against a pinned
 object). After a trial compile, `python3 -m tools.fe9.shape_check
 <object.o> <unit-name>` catches the same wrong-vintage/wrong-flags class
-by function sizes. Rows 113-115 are what a missed vintage costs.
+by function sizes. Row 114 records what a missed vintage costs.

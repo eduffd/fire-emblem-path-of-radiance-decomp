@@ -147,7 +147,7 @@ def is_vintage(entry: dict) -> bool:
 
 def unclaimable_annotations(root: Path) -> dict[str, dict]:
     """[unclaimable.X] entries: ranges inside DOL section rows that must
-    stay unclaimed (DECISIONS row 183: dtk rewrites any claim there back to
+    stay unclaimed (DECISIONS row 167: dtk rewrites any claim there back to
     empty, so a claim is the wrong fix and "resolves to nothing" is the
     right state). They ride outside load_annotations because check.py's
     unit-resolution loop requires every annotation to resolve to a split or
@@ -177,7 +177,7 @@ def _parse_unclaimable_range(name: str, entry: dict) -> Region:
             f"units.toml [unclaimable.{name}]: range "
             f"{entry.get('range', '')!r} is not '<section> 0xSTART-0xEND'\n"
             f"    fix: cite the exact DOL range, e.g. "
-            f"\".init 0x80005544-0x80005600\" (DECISIONS row 183)")
+            f"\".init 0x80005544-0x80005600\" (DECISIONS row 167)")
     return Region(m.group(1), int(m.group(2), 16), int(m.group(3), 16))
 
 
@@ -193,8 +193,8 @@ def documented_diffs(root: Path) -> frozenset[int]:
 # Auto units from dtk's build/GFEE01/config.json. dtk emits three name
 # forms: auto_<idx>_<vma>_<sec>, plus the fn-fragment and dtor-fragment
 # forms auto_fn_<vma>_<sec> / auto_dtor_<vma>_<sec> that the old
-# ^auto_(\d+)_... pattern rejected (DECISIONS row 70: fn fragments
-# double-emit). The section suffix decides code vs data: text -> code_size,
+# ^auto_(\d+)_... pattern rejected (DECISIONS row 70: auto fragments
+# double-emit; objdiff compares objects only and misses link packing). The section suffix decides code vs data: text -> code_size,
 # everything else -> data_size. Their regions exist only where splits.txt
 # has no claim, so claims overlapping them are an edit-time inconsistency.
 _AUTO_NAME = re.compile(r"^auto_(?:fn_|dtor_)?(?:(\d+)_)?([0-9A-Fa-f]+)_(\S+)$")
@@ -305,7 +305,7 @@ def load(root: Path) -> UnitSet:
             units.append(Unit(name, "dead", (), entry.get("reason", ""),
                               entry.get("evidence", "")))
     # Mirrors the dead branch: bare entries that resolve to nothing by
-    # design, so agents stop retrying them (DECISIONS row 183 / B5).
+    # design, so agents stop retrying them (DECISIONS row 167 / B5).
     unclaimable_regions = []
     for name, entry in unclaimable_annotations(root).items():
         r = _parse_unclaimable_range(name, entry)

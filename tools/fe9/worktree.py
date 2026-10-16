@@ -1,5 +1,5 @@
 """The worktree recipe, owned once. Nothing hand-writes this recipe again:
-the hand-written one produced DECISIONS row 129 (a committed `orig` symlink
+the hand-written one produced DECISIONS row 113 (a committed `orig` symlink
 replaced the dump dir with a self-loop) and the R8 sharing of one build dir.
 
 Ownership: gate.py's proven prepare_base lives HERE (gate delegates; the
@@ -62,21 +62,21 @@ def refuse(msg: str):
 
 
 def validate_dump(dol: Path) -> str:
-    """The row-129 kill: no dump is linked (or staged) without this check."""
+    """The row-116 kill: no dump is linked (or staged) without this check."""
     if not dol.exists():
         refuse(f"no dump at {dol}: pass --dol to provision "
                f"(expected sha1 {DUMP_SHA})")
     got = sha1(dol)
     if got != DUMP_SHA:
         refuse(f"dump {dol} sha1 {got} != expected {DUMP_SHA}: refusing to "
-               "link a wrong dump (DECISIONS row 129)")
+               "link a wrong dump (DECISIONS row 113)")
     return got
 
 
 def tracked_orig(root: Path, ref: str | None = None) -> bool:
     """True if a TRACKED path named exactly `orig` exists in the index (or,
     with a ref given, in that ref's tree). A tracked `orig` would make the
-    recipe's symlink a tracked-file collision: the row-129 mechanism."""
+    recipe's symlink a tracked-file collision: the row-113 mechanism."""
     if ref:
         rc, out = sh(["git", "-C", root, "ls-tree", "-r", "--name-only", ref])
         if rc != 0:
@@ -145,7 +145,7 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         refuse(f"invalid worktree name {name!r}")
     if tracked_orig(root) or tracked_orig(root, base):
         refuse("a TRACKED path named `orig` exists: worktree refused "
-               "(DECISIONS row 129: a staged orig symlink self-looped the "
+               "(DECISIONS row 113: a staged orig symlink self-looped the "
                "dump); git rm it or pick another base")
     wt = root / FLEET / name
     branch = "" if detach else f"fleet/{name}"

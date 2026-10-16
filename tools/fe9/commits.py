@@ -18,7 +18,7 @@ verdict (the W2 verify job).
 Three refusals beyond the trailer grammar, all named with their fix:
 
   - a staged never-stage path (inputs.is_never_stage) is rejected before
-    anything else, build machine or not (DECISIONS row 129: a committed
+    anything else, build machine or not (DECISIONS row 113: a committed
     orig symlink self-looped the dump; the .gitignore `orig/` entry does
     not match a bare symlink)
   - a `pass` claim whose staged diff moves config/GFEE01/build.sha1 must
@@ -196,7 +196,7 @@ def gate_evidence_error(root: Path, evidence: str,
 
 def _staged_symlinks(root: Path, paths: list[str]) -> set[str]:
     """Which of these paths are staged as symlinks (index mode 120000):
-    the row-129 mechanism was exactly a committed symlink named orig."""
+    the row-113 mechanism was exactly a committed symlink named orig."""
     out = set()
     for p in paths:
         r = subprocess.run(["git", "ls-files", "-s", "--", p],
@@ -227,20 +227,21 @@ def _added_row_lines(root: Path) -> set[int]:
 
 def hook(root: Path, msg_file: str) -> int:
     """commit-msg entry. Returns 0 to allow, 1 to reject (message names the
-    fix). Skips loudly when this machine cannot build (remote agents defer
-    to CI)."""
+    fix). The never-stage and DECISIONS checks are pure git and run even
+    where this machine cannot build; everything else skips loudly there
+    (remote agents defer to CI)."""
     staged = staged_paths(root)
     build_inputs = [p for p in staged if inputs.is_build_input(p)]
 
     # Never-stage boundary first: pure git, enforced even where this
-    # machine cannot build. The row-129 class needs no ninja to refuse.
+    # machine cannot build. The row-113 (tracked orig) class needs no ninja to refuse.
     never = [p for p in staged if inputs.is_never_stage(p)]
     if never:
         syms = _staged_symlinks(root, never)
         detail = ", ".join(f"{p} (symlink)" if p in syms else p
                            for p in never)
         print("commit-msg hook: never-stage path staged: " + detail + "\n"
-              "    DECISIONS row 129: a committed orig symlink once "
+              "    DECISIONS row 113: a committed orig symlink once "
               "replaced the dump dir with a self-loop (the .gitignore "
               "`orig/` entry does not match a bare symlink); .verify/, "
               "extracted/ and .firecrawl/ are machine-local, not tree "
@@ -254,23 +255,67 @@ def hook(root: Path, msg_file: str) -> int:
         print(f"commit-msg hook: {msg}; deferring the verdict to CI")
         return 0
 
-    if shutil.which("ninja") is None or not (root / "build").is_dir():
-        return skip("ninja or build/ absent on this machine")
-
-
+    # DECISIONS checks are pure git and run before the build skip: row N
+    # is line N of the file, so the log's integrity does not need ninja.
     if decisions.DECISIONS in staged:
         text = staged_file(root, decisions.DECISIONS)
         if text is not None:
             lines = text.split("\n")
             if lines and lines[-1] == "":
                 lines.pop()
-            added = _added_row_lines(root)
             rows = tuple(decisions.Row(i, tuple(l.split("\t")))
-                         for i, l in enumerate(lines[1:], start=2)
-                         if i in added)
-            for err in decisions.shape_errors(rows):
+                         for i, l in enumerate(lines[1:], start=2))
+            head_text = head_file(root, decisions.DECISIONS) or ""
+            hlines = head_text.split("\n")
+            if hlines and hlines[-1] == "":
+                hlines.pop()
+            pure_append = (len(lines) >= len(hlines)
+                           and lines[:len(hlines)] == hlines)
+            # Citations are judged against the staged tree either way:
+            # the log and the files that cite it must move together.
+            texts = {}
+            for rel in decisions.cite_paths(root):
+                st = staged_file(root, rel)
+                if st is not None:
+                    texts[rel] = st
+                elif (root / rel).is_file():
+                    head = head_file(root, rel)
+                    if head is not None:
+                        texts[rel] = head
+            cite_errs = decisions.citation_errors(root, rows, texts)
+            if not pure_append:
+                # A mid-file edit or deletion renumbers every row after
+                # it. Admitted only when the rewritten log is fully valid
+                # and every citation moved in the same commit (the
+                # one-time repair path); otherwise refused with the
+                # shifted range named.
+                i = 0
+                while (i < min(len(lines), len(hlines))
+                       and lines[i] == hlines[i]):
+                    i += 1
+                errs = decisions.field_errors(rows) + cite_errs
+                if errs:
+                    print("commit-msg hook: DECISIONS.tsv rewritten "
+                          "mid-file; the append-only log refuses it\n"
+                          f"    rows {i + 1}..{max(len(hlines), len(lines))} "
+                          "shift (row N is line N of the file): every "
+                          "citation to them must be updated in the same "
+                          "commit", file=sys.stderr)
+                    for err in errs[:10]:
+                        print(f"    {err}", file=sys.stderr)
+                    return 1
+            else:
+                added = _added_row_lines(root)
+                for err in decisions.field_errors(
+                        tuple(r for r in rows if r.line in added)):
+                    print(f"commit-msg hook: {err}", file=sys.stderr)
+                    return 1
+            for err in cite_errs:
                 print(f"commit-msg hook: {err}", file=sys.stderr)
                 return 1
+
+    if shutil.which("ninja") is None or not (root / "build").is_dir():
+        return skip("ninja or build/ absent on this machine")
 
     if "config/GFEE01/build.sha1" in staged:
         # dtk owns the checkfile format ("<sha>  <path>"); the row names the sha token
@@ -342,7 +387,7 @@ def install(root: Path) -> None:
 def handoff(root: Path, base: str) -> list[dict]:
     """Commits beneath <base> that a fresh agent inherits unverified: wip
     verdicts, and build-input commits with no verdict. The status.py
-    pickup surface (row 121: defects inherited silently)."""
+    pickup surface (row 109: defects inherited silently)."""
     r = subprocess.run(
         ["git", "log", "--format=%H", f"{base}..HEAD"],
         capture_output=True, text=True, cwd=str(root))

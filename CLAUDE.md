@@ -23,7 +23,7 @@ python3 -m tools.fe9.shape_check <object.o> <unit>   # size-tiling probe after t
 python3 -m tools.fe9.worktree new <name>             # fleet worktree: sha-validated dump link, private build/GFEE01 (docs/fleet.md)
 ```
 
-`config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL (byte-identical to orig as of the THPAudio completion, DECISIONS row 193). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The gate, the seal, and the workflow live in `docs/gate.md`.
+`config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL (byte-identical to orig as of the THPAudio completion, DECISIONS row 178). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The gate, the seal, and the workflow live in `docs/gate.md`.
 
 ## Commits and CI
 
@@ -48,7 +48,7 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 - Never delete `build/GFEE01/obj` (dtk-extracted reference objects) or `build/GFEE01/src` for a clean probe; remove only `build/GFEE01/config.json`.
 - On Apple Silicon, mwcc runs under wibo via Rosetta. Do not use wine or Docker. wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh `eval` (it mangles quoted pragmas).
 - `config.shift_jis = False` is deliberate: sjiswrap crashes under wibo on macOS. Re-enabling it breaks the build.
-- Create worktrees only with `python3 -m tools.fe9.worktree new <name>` (sha-validates the dump link, refuses a tracked `orig`, keeps `build/GFEE01` private); on a dumpless machine, `python3 -m tools.fe9.worktree provision --dol <file>`. Never commit a symlink named `orig`: a committed one merged once replaced the real dump dir with a self-loop (DECISIONS row 129). `.gitignore` lists bare `orig` because `orig/` doesn't match symlinks.
+- Create worktrees only with `python3 -m tools.fe9.worktree new <name>` (sha-validates the dump link, refuses a tracked `orig`, keeps `build/GFEE01` private); on a dumpless machine, `python3 -m tools.fe9.worktree provision --dol <file>`. Never commit a symlink named `orig`: a committed one merged once replaced the real dump dir with a self-loop (DECISIONS row 113). `.gitignore` lists bare `orig` because `orig/` doesn't match symlinks.
 - `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected, not an error (exit 0 is the verdict). These lines appear only once the link plan exists: on a fresh tree (no `build/GFEE01/config.json`) the first configure prints none, the second prints them; a warm tree always does.
 - The disc's FST/data files are scrambled; don't read game data files directly from the dump.
 - `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only `linker_version "GC/1.3.2"` (in `config/GFEE01/config.yml`) remains provisional.

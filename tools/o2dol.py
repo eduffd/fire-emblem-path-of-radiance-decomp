@@ -23,7 +23,7 @@ the only accept path is dol_check.py --relink (the /verify skill).
 
 Relocation symbol targets are not compared, only the masked immediates,
 so a register swap with swapped reloc targets can false-PASS (DECISIONS
-row 96, fn_8007C534 r31/r12); judge accepts by the relink probe.
+row 90, fn_8007C534 r31/r12); judge accepts by the relink probe.
 
 A function absent from symbols.txt falls back to a raw unmasked byte
 search in the given window, which false-misses reloc-carrying functions.
