@@ -60,10 +60,13 @@ at link time.
 ## 5. Iterate, then accept
 
 - Iterate per-function with objdiff (`objdiff.json` in the desktop app) and
-  `tools/o2dol.py` until the unit reads 100% via
-  `python3 -m tools.fe9.status --unit <name|VMA|symbol>` (state, bytes, and
-  DECISIONS pointers for one unit; a symbol name resolves to its owning
-  claim via its VMA; the report.json schema is owned by
+  `tools/o2dol.py`. Both are iteration tools; neither output is an accept
+  verdict, and "100% via status --unit" is not the target either — status
+  prints "98.741% (0 matched bytes)" for relink-exact asm TUs (gate lane 3
+  and dol_check output both show sub-100 relink-exact units), so a
+  percentage is not a verdict. `status --unit <name|VMA|symbol>` is still
+  the read for state, bytes, and DECISIONS pointers (a symbol name resolves
+  to its owning claim via its VMA; the report.json schema is owned by
   `tools/fe9/report.py`).
   Common levers: exact cast/pointer arithmetic, `register` placement, inline
   vs noinline, per-lib flags in `configure.py`. `o2dol` compares each
@@ -74,11 +77,16 @@ at link time.
   that masking is unconditional. o2dol does not compare relocation symbol
   targets, only the masked immediates, so a register swap with swapped
   reloc targets can false-PASS (DECISIONS row 96, fn_8007C534 r31/r12).
-  Judge every accept by the relink probe, not by o2dol. A function absent
-  from `symbols.txt` falls back to a raw unmasked byte search, which
-  false-misses reloc-carrying functions.
-- Accept only with `.claude/skills/verify/scripts/dol_check.py --relink`; a
-  PASS is the only verdict. See the `/verify` skill.
+  And an object that emits any non-.text payload (.sdata2/.data/.sbss2,
+  sda21 reloc targets) no longer prints EXACT at all: o2dol exits 2 with
+  `relink required (emits N bytes of ...)` because those bytes and their
+  constant identity are decided at link time — masked-EXACT on such objects
+  failed the relink repeatedly (DECISIONS rows 216, 227, 228, 239, 260,
+  276, 277, 296). A function absent from `symbols.txt` falls back to a raw
+  unmasked byte search, which false-misses reloc-carrying functions.
+- Accept only with `.claude/skills/verify/scripts/dol_check.py --relink`;
+  a PASS is the sole accept criterion and the only verdict. See the
+  `/verify` skill.
 
 ## 6. Record
 
