@@ -3119,11 +3119,4 @@
 /* 800DA318 000D7278  4E 80 00 20 */	blr
 .endfn fn_800DA2CC
 
-# .text:0x16228 | 0x800DA31C | size: 0x14
-.fn fn_800DA31C, global
-/* 800DA31C 000D727C  38 60 00 01 */	li r3, 0x1
-/* 800DA320 000D7280  38 00 00 00 */	li r0, 0x0
-/* 800DA324 000D7284  98 6D 8B 1E */	stb r3, lbl_803678BE@sda21(r0)
-/* 800DA328 000D7288  98 0D 8B 1F */	stb r0, lbl_803678BF@sda21(r0)
-/* 800DA32C 000D728C  4E 80 00 20 */	blr
-.endfn fn_800DA31C
+# sliced fn_800DA31C (.text 0x800DA31C-0x800DA330) -> game/fn_800DA31C.c

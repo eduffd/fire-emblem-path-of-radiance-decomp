@@ -4,15 +4,7 @@
 .text
 .balign 4
 
-# .text:0x3425C | 0x800F8350 | size: 0x14
-.fn fn_800F8350, global
-/* 800F8350 000F52B0  80 63 00 00 */	lwz r3, 0x0(r3)
-/* 800F8354 000F52B4  7C 03 00 D0 */	neg r0, r3
-/* 800F8358 000F52B8  7C 00 1B 78 */	or r0, r0, r3
-/* 800F835C 000F52BC  54 03 0F FE */	srwi r3, r0, 31
-/* 800F8360 000F52C0  4E 80 00 20 */	blr
-.endfn fn_800F8350
-
+# sliced fn_800F8350 (.text 0x800F8350-0x800F8364) -> game/fn_800F8350.c
 # .text:0x34270 | 0x800F8364 | size: 0x2C
 .fn fn_800F8364, global
 /* 800F8364 000F52C4  80 0D 8B 54 */	lwz r0, lbl_803678F4@sda21(r0)

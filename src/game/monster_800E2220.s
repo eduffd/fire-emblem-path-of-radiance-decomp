@@ -524,20 +524,4 @@
 /* 800E29B4 000DF914  4E 80 00 20 */	blr
 .endfn fn_800E2884
 
-# .text:0x1E8C4 | 0x800E29B8 | size: 0x14
-.fn fn_800E29B8, global
-/* 800E29B8 000DF918  98 83 00 50 */	stb r4, 0x50(r3)
-/* 800E29BC 000DF91C  98 A3 00 51 */	stb r5, 0x51(r3)
-/* 800E29C0 000DF920  98 C3 00 52 */	stb r6, 0x52(r3)
-/* 800E29C4 000DF924  98 E3 00 53 */	stb r7, 0x53(r3)
-/* 800E29C8 000DF928  4E 80 00 20 */	blr
-.endfn fn_800E29B8
-
-# .text:0x1E8D8 | 0x800E29CC | size: 0x14
-.fn fn_800E29CC, global
-/* 800E29CC 000DF92C  80 A4 00 4C */	lwz r5, 0x4c(r4)
-/* 800E29D0 000DF930  80 04 00 48 */	lwz r0, 0x48(r4)
-/* 800E29D4 000DF934  90 03 00 00 */	stw r0, 0x0(r3)
-/* 800E29D8 000DF938  90 A3 00 04 */	stw r5, 0x4(r3)
-/* 800E29DC 000DF93C  4E 80 00 20 */	blr
-.endfn fn_800E29CC
+# sliced band fn_800E29B8..fn_800E29CC (.text 0x800E29B8-0x800E29E0) -> game/800E29B8_band.c

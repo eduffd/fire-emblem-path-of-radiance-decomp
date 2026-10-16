@@ -4,15 +4,7 @@
 .text
 .balign 4
 
-# .text:0x1E8F8 | 0x800E29EC | size: 0x14
-.fn fn_800E29EC, global
-/* 800E29EC 000DF94C  80 A4 00 00 */	lwz r5, 0x0(r4)
-/* 800E29F0 000DF950  80 04 00 04 */	lwz r0, 0x4(r4)
-/* 800E29F4 000DF954  90 A3 00 48 */	stw r5, 0x48(r3)
-/* 800E29F8 000DF958  90 03 00 4C */	stw r0, 0x4c(r3)
-/* 800E29FC 000DF95C  4E 80 00 20 */	blr
-.endfn fn_800E29EC
-
+# sliced fn_800E29EC (.text 0x800E29EC-0x800E2A00) -> game/fn_800E29EC.c
 # .text:0x1E90C | 0x800E2A00 | size: 0x110
 .fn fn_800E2A00, global
 /* 800E2A00 000DF960  94 21 FF A0 */	stwu r1, -0x60(r1)
