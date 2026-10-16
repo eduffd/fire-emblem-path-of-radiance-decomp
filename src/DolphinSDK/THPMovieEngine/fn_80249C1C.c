@@ -1,9 +1,11 @@
-/* PARKED (asm2c-t8): 6 word diffs, size-exact - see DECISIONS row dated
- * 2026-10-15 "fn_80249C1C re-park (asm2c-t8)". NOT registered; the unit is
- * still fn_80249C1C.s. Progress from v10's 21 diffs: case 0's unlink block
- * is byte-exact (accesses spelled through the s parameter, n assigned for
- * the shared tail). Remaining 6 diffs are all in case 1's head-store block
- * (temp register allocation only; instruction shapes/order identical). */
+/* PARKED (asm2c-t9): 4 word diffs, size-exact - see DECISIONS row dated
+ * 2026-10-15 "fn_80249C1C permutation sweep (asm2c-t9)". NOT registered; the
+ * unit is still fn_80249C1C.s. Progress from v12's 6: case 0 byte-exact;
+ * case 1's add operand order fixed by parenthesizing the address sum
+ * (lbl + (type*0xC + 8) -> add r3, r3, r0 base-first). Remaining 4 words are
+ * pure temp coloring in case 1's head-store block (type load r6 vs DOL r0,
+ * next load r7 vs DOL r6); 15 spelling permutations tried, all IR-equivalent
+ * or worse. */
 #include "thpmovie.h"
 
 /* fn_80249C1C: re-link one of the three 0xC-byte list nodes embedded in *s
@@ -72,7 +74,7 @@ void fn_80249C1C(void* s, s32 a, u32 b)
             if (n->prev != NULL) {
                 n->prev->next = n->next;
             } else {
-                *(LNode**)(lbl_8034C964 + n->type * 0xC + 8) = n->next;
+                *(LNode**)(lbl_8034C964 + (n->type * 0xC + 8)) = n->next;
             }
         }
         list = &entry->h1;
