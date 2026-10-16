@@ -475,7 +475,6 @@ def build_config(args=None) -> ProjectConfig:
     ]
 
     config.warn_missing_config = True
-    config.warn_missing_source = False
     config.libs = [
         {
             "lib": "game",

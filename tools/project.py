@@ -1125,6 +1125,8 @@ def generate_build_ninja(
 
             return obj_path
 
+        missing_matching_sources: List[str] = []
+
         def add_unit(build_obj: BuildConfigUnit, link_step: LinkStep):
             obj_path, obj_name = build_obj["object"], build_obj["name"]
             obj = objects.get(obj_name)
@@ -1148,6 +1150,11 @@ def generate_build_ninja(
                 else:
                     sys.exit(f"Unknown source file type {obj.src_path}")
             else:
+                has_carved_s = obj.asm_path is not None and obj.asm_path.exists()
+                if obj.completed and not has_carved_s:
+                    missing_matching_sources.append(
+                        f"{obj.name}: stage {obj.src_path} or register a carved .s"
+                    )
                 if config.warn_missing_source or obj.completed:
                     print(f"Missing source file {obj.src_path}")
                 link_built_obj = False
@@ -1194,6 +1201,12 @@ def generate_build_ninja(
                         module_link_step,
                     )
                 link_steps.append(module_link_step)
+        if missing_matching_sources:
+            sys.exit(
+                "Missing source files for matching objects; linking would "
+                "silently fall back to extracted objects:\n  "
+                + "\n  ".join(missing_matching_sources)
+            )
         n.newline()
 
         # Check if all compiler versions exist
