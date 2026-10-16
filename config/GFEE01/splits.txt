@@ -228,7 +228,13 @@ game/fn_80033080.s:
 	.ctors      start:0x80267A9C end:0x80267AA0
 
 game/btlanm_800330F8.s:
-	.text       start:0x800330F8 end:0x80055C70
+	.text       start:0x800330F8 end:0x800331D4
+
+game/btlanm_800331D4_band.c:
+	.text       start:0x800331D4 end:0x80033418
+
+game/btlanm_80033418.s:
+	.text       start:0x80033418 end:0x80055C70
 
 game/fn_80055C70.c:
 	.text       start:0x80055C70 end:0x80055C74
