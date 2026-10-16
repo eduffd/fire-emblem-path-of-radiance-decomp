@@ -618,7 +618,7 @@ game/monster_800C9758.s:
 game/fn_800C984C.c:
 	.text       start:0x800C984C end:0x800C9874
 
-game/monster_800C9874.s:
+game/fn_800C9874.c:
 	.text       start:0x800C9874 end:0x800C992C
 
 game/fn_800C992C.c:
@@ -651,8 +651,11 @@ game/fn_800CA664.c:
 game/fn_800CA6C8.c:
 	.text       start:0x800CA6C8 end:0x800CA728
 
+game/fn_800CA728.c:
+	.text       start:0x800CA728 end:0x800CA7F4
+
 game/monster_800CA5FC.s:
-	.text       start:0x800CA728 end:0x800CA91C
+	.text       start:0x800CA7F4 end:0x800CA91C
 
 game/fn_800CA91C.c:
 	.text       start:0x800CA91C end:0x800CA990

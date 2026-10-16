@@ -168,3 +168,13 @@ evidence = "DECISIONS row (fleet g11 2026-10-16)"
 status = "parked"
 reason = "contains fn_800C9B6C (88B) walled on prologue schedule + CSE temp coloring: DOL hoists lwz r8,0x8(r4) (the f8 load) above the LR save and colors f8->r8, f0->r5, arg1 stays r4; all 11 source shapes tried (named temp first/decl-init/register qualifier, inline dup exprs, call-first statement order, struct decl-order swaps, addend swaps) put f8 in r4/r5 with an arg1 copy to r5, or split arg0 across r30+r31; instruction sequence otherwise exact (v9 differs only in colors)"
 evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C99A0.s"]
+status = "parked"
+reason = "fn_800C99A0 (88B): the DOL spills arg3 (r6) to a stack slot at entry and lowers a min(f0-arg1, arg3) ternary as store-computed-arm-to-slot + select-between-slot-addresses + single load (the stack-select idiom); every plain-C form tried (value ternary, if/else, named locals, volatile, const) register-selects (li/cmp/mr) instead"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): o2dol --mask 0/1 across 8+ variants"
+
+["game/monster_800CA5FC.s"]
+status = "parked"
+reason = "fn_800CA7F4 (296B, stream reserve: error-check, grow cap = max(*(arg0+4),3) via stack-select, cap = cap*2+3-(cap&1)*2 loop, realloc via fn_800C42D8, memcpy old data, fill byte lbl_80366E42 at base[arg1]): the DOL stores the 3 to a stack slot, re-loads the field for the ternary condition, selects between &slot and &arg0+4 and loads once; ~14 variants - value ternaries register-select, pointer-select forms (p = cond ? &field : &three) precompute the arm address in a register (+4B, obj 300B) or mr-copy it; compound literal matches size (296B) but loads the literal from .data; the same idiom blocks fn_800C99A0 and appears at 0x800c9478/0x800c9550/0x800c97b8 (fn_800C9400 region)"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): best shapes obj 300B vs dol 296B"
