@@ -517,7 +517,13 @@ game/8007C5E4_band.c:
 	.text       start:0x8007C5E4 end:0x8007C76C
 
 game/monster_8007C5E4.s:
-	.text       start:0x8007C76C end:0x8009E574
+	.text       start:0x8007C76C end:0x80099BF8
+
+game/80099BF8_band.c:
+	.text       start:0x80099BF8 end:0x80099FAC
+
+game/monster_80099FAC.s:
+	.text       start:0x80099FAC end:0x8009E574
 
 game/8009E574_band.c:
 	.text       start:0x8009E574 end:0x8009E870
