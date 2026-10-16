@@ -3,7 +3,8 @@ name: verify
 description: >
   Verify the Fire Emblem: Path of Radiance decomp (GFEE01). The "app" is the
   relinked DOL: build/GFEE01/main.dol must be byte-identical to the original
-  (orig/GFEE01/sys/main.dol) except 8 documented THP bytes. Use when asked to
+  (orig/GFEE01/sys/main.dol) apart from any documented_diffs entries in
+  config/GFEE01/units.toml — currently none (fully identical). Use when asked to
   verify, prove, or check a match, a build, or the overall decomp state, or
   before declaring any claim done. Replaces the bundled /verify for this repo.
 ---
@@ -31,9 +32,11 @@ it, relinks the DOL) and byte-compares the whole image against
 `orig/GFEE01/sys/main.dol`. Verdict logic:
 
 - **PASS**: DOL headers identical (all sections, bss, entry), and the only
-  differing bytes are the documented THPAudio partial bytes (`li r?, 0` vs
-  `li r?, -1`, 8 bytes). The offset list is data, owned by
-  `config/GFEE01/units.toml` `documented_diffs`; do not hardcode it.
+  differing bytes — if any — are the documented deltas listed by
+  `config/GFEE01/units.toml` `documented_diffs` (data; do not hardcode it).
+  With the set empty the verdict reads `PASS: relinked DOL is
+  byte-identical to the original (0 differing bytes)` — the current state
+  since the THPAudio delta was resolved (e08462c).
 - **FAIL**: any other diff. The helper prints the first offending offsets
   mapped to virtual addresses. A diff at address X means everything from X
   onward moved; find the first moved symbol (delta-trace per
