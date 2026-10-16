@@ -234,7 +234,13 @@ game/btlanm_800331D4_band.c:
 	.text       start:0x800331D4 end:0x80033418
 
 game/btlanm_80033418.s:
-	.text       start:0x80033418 end:0x80049A3C
+	.text       start:0x80033418 end:0x8003F1AC
+
+game/btlanm_8003F1AC.c:
+	.text       start:0x8003F1AC end:0x8003F224
+
+game/btlanm_8003F224.s:
+	.text       start:0x8003F224 end:0x80049A3C
 
 game/btlanm_80049A3C_band.c:
 	.text       start:0x80049A3C end:0x80049D84
