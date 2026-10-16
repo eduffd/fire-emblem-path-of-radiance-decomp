@@ -696,7 +696,7 @@ game/monster_800D5894.s:
 game/800D67E4_band.c:
 	.text       start:0x800D67E4 end:0x800D67EC
 
-game/monster_800D67EC.s:
+game/fn_800D67EC.c:
 	.text       start:0x800D67EC end:0x800D6810
 
 game/fn_800D6810.c:
@@ -709,13 +709,25 @@ game/fn_800D6874.c:
 	.text       start:0x800D6874 end:0x800D6878
 
 game/monster_800D6878.s:
-	.text       start:0x800D6878 end:0x800D7588
+	.text       start:0x800D6878 end:0x800D7540
+
+game/fn_800D7540.c:
+	.text       start:0x800D7540 end:0x800D7564
+
+game/fn_800D7564.c:
+	.text       start:0x800D7564 end:0x800D7588
 
 game/fn_800D7588.c:
 	.text       start:0x800D7588 end:0x800D758C
 
 game/monster_800D758C.s:
-	.text       start:0x800D758C end:0x800DA31C
+	.text       start:0x800D758C end:0x800D77B0
+
+game/fn_800D77B0.c:
+	.text       start:0x800D77B0 end:0x800D77D4
+
+game/monster_800D77D4.s:
+	.text       start:0x800D77D4 end:0x800DA31C
 
 game/fn_800DA31C.c:
 	.text       start:0x800DA31C end:0x800DA330
@@ -772,7 +784,10 @@ game/800DC010_band.c:
 	.text       start:0x800DC010 end:0x800DC020
 
 game/monster_800DC020.s:
-	.text       start:0x800DC020 end:0x800DC3B0
+	.text       start:0x800DC020 end:0x800DC38C
+
+game/fn_800DC38C.c:
+	.text       start:0x800DC38C end:0x800DC3B0
 
 game/800DC3B0_band.c:
 	.text       start:0x800DC3B0 end:0x800DC3C0
@@ -795,7 +810,7 @@ game/monster_800DC5AC.s:
 game/800DEE90_band.c:
 	.text       start:0x800DEE90 end:0x800DEE98
 
-game/monster_800DEE98.s:
+game/fn_800DEE98.c:
 	.text       start:0x800DEE98 end:0x800DEEBC
 
 game/fn_800DEEBC.c:
@@ -834,7 +849,7 @@ game/monster_800DF67C.s:
 game/800DF6A8_band.c:
 	.text       start:0x800DF6A8 end:0x800DF6B8
 
-game/monster_800DF6B8.s:
+game/fn_800DF6B8.c:
 	.text       start:0x800DF6B8 end:0x800DF6DC
 
 game/800DF6DC_band.c:
@@ -844,7 +859,13 @@ game/fn_800DF724.c:
 	.text       start:0x800DF724 end:0x800DF7A0
 
 game/monster_800DF724.s:
-	.text       start:0x800DF7A0 end:0x800E2168
+	.text       start:0x800DF7A0 end:0x800E01C8
+
+game/fn_800E01C8.c:
+	.text       start:0x800E01C8 end:0x800E01EC
+
+game/monster_800E01EC.s:
+	.text       start:0x800E01EC end:0x800E2168
 
 game/fn_800E2168.c:
 	.text       start:0x800E2168 end:0x800E2180
@@ -928,7 +949,16 @@ game/800E4E3C_band.c:
 	.text       start:0x800E4E3C end:0x800E4E7C
 
 game/monster_800E4E7C.s:
-	.text       start:0x800E4E7C end:0x800E5068
+	.text       start:0x800E4E7C end:0x800E4F0C
+
+game/fn_800E4F0C.c:
+	.text       start:0x800E4F0C end:0x800E4F30
+
+game/monster_800E4F30.s:
+	.text       start:0x800E4F30 end:0x800E5044
+
+game/fn_800E5044.c:
+	.text       start:0x800E5044 end:0x800E5068
 
 game/fn_800E5068.c:
 	.text       start:0x800E5068 end:0x800E5070
@@ -942,7 +972,7 @@ game/fn_800E5674.c:
 game/fn_800E5690.c:
 	.text       start:0x800E5690 end:0x800E5698
 
-game/monster_800E5698.s:
+game/fn_800E5698.c:
 	.text       start:0x800E5698 end:0x800E56BC
 
 game/800E56BC_band.c:
@@ -955,7 +985,13 @@ game/800E76D0_band.c:
 	.text       start:0x800E76D0 end:0x800E76E0
 
 game/monster_800E76E0.s:
-	.text       start:0x800E76E0 end:0x800E78DC
+	.text       start:0x800E76E0 end:0x800E788C
+
+game/fn_800E788C.c:
+	.text       start:0x800E788C end:0x800E78B0
+
+game/monster_800E78B0.s:
+	.text       start:0x800E78B0 end:0x800E78DC
 
 game/fn_800E78DC.c:
 	.text       start:0x800E78DC end:0x800E78E0
@@ -1036,13 +1072,25 @@ game/fn_800EE090.c:
 	.text       start:0x800EE090 end:0x800EE0B0
 
 game/monster_800EE0B0.s:
-	.text       start:0x800EE0B0 end:0x800F2E50
+	.text       start:0x800EE0B0 end:0x800F0C30
+
+game/fn_800F0C30.c:
+	.text       start:0x800F0C30 end:0x800F0C54
+
+game/monster_800F0C54.s:
+	.text       start:0x800F0C54 end:0x800F2E50
 
 game/800F2E50_band.c:
 	.text       start:0x800F2E50 end:0x800F2E70
 
 game/monster_800F2E70.s:
-	.text       start:0x800F2E70 end:0x800F8308
+	.text       start:0x800F2E70 end:0x800F7E78
+
+game/fn_800F7E78.c:
+	.text       start:0x800F7E78 end:0x800F7E9C
+
+game/monster_800F7E9C.s:
+	.text       start:0x800F7E9C end:0x800F8308
 
 game/800F8308_band.c:
 	.text       start:0x800F8308 end:0x800F8328
