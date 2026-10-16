@@ -183,3 +183,13 @@ evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): best shapes obj 300B vs
 status = "parked"
 reason = "holds unconverted fn_800C4664 (56B, see monster_800C40F4.s entry) and fn_800C469C (140B, 16-entry name search setting lbl_80367870): DOL keeps the walking table pointer in r30 and the counter in r31; every source form tried (entry local, dup indexed exprs, explicit p+i loop, while, do-while, decl-order swaps) assigns them swapped (7 word diffs, all other words exact); the found-branch must also store a fresh lbl_80320B88[i] load, not the entry register"
 evidence = "DECISIONS row (fleet g11 2026-10-16, run-F): o2dol --mask 0/1 across 7 shapes, best 140B/7 diffs"
+
+["game/monster_800DB9E8.s"]
+status = "parked"
+reason = "residual of 4 walled 28B functions (fn_800DBB58, fn_800DBB74, fn_800DBBC8: 3-float batched copies src+0x60/0x54/0x48 -> dst+0..8; fn_800DBB90, fn_800DBBAC: same with the middle dst member a const): the DOL issues all lfs loads in reverse store order into f2/f1/f0 then stores forward; every source shape tried (plain forward/reversed assigns, 3 temps in every decl order, float[3] array temp, src pointer temp, struct assign, unrolled loop) either compiles serial 1-deep (like the matching fn_800DB9BC) or assigns issue1->f1/issue2->f2 instead of f2/f1 (6 word diffs); the f-reg scheduling is the same wall family as DECISIONS fn_800DF50C const coloring"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 8+ shapes per function, best 28B/6 diffs"
+
+["game/monster_800E9020.s"]
+status = "parked"
+reason = "fn_800E9020 (28B, 3-float copy src+0..8 -> dst+0xe4..0xec): the DOL is 1-deep pipelined (lfs f0 +0 / lfs f1 +4 / stfs f0 0xe4 / lfs f0 +8 / stfs f1 / stfs f0 - z reuses f0 after x is stored); plain assigns compile fully serial, 3-temps/loop/pointer-temp compile 2-deep batched with reversed regs - no shape produced the interleaved pipeline (5 word diffs)"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 4 shapes"

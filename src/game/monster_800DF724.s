@@ -3009,14 +3009,5 @@
 /* 800E2164 000DF0C4  4E 80 00 20 */	blr
 .endfn fn_800E2138
 
-# .text:0x1E074 | 0x800E2168 | size: 0x18
-.fn fn_800E2168, global
-/* 800E2168 000DF0C8  80 84 00 00 */	lwz r4, 0x0(r4)
-/* 800E216C 000DF0CC  80 03 00 00 */	lwz r0, 0x0(r3)
-/* 800E2170 000DF0D0  7C 04 00 50 */	subf r0, r4, r0
-/* 800E2174 000DF0D4  7C 00 16 70 */	srawi r0, r0, 2
-/* 800E2178 000DF0D8  7C 60 01 94 */	addze r3, r0
-/* 800E217C 000DF0DC  4E 80 00 20 */	blr
-.endfn fn_800E2168
-
+# sliced fn_800E2168 (.text 0x800E2168-0x800E2180) -> game/fn_800E2168.c
 # sliced fn_800E2180 (.text 0x800E2180-0x800E2194) -> game/fn_800E2180.c
