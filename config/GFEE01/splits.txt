@@ -246,7 +246,25 @@ game/btlanm_80049DA4_band.c:
 	.text       start:0x80049DA4 end:0x80049E24
 
 game/btlanm_80049E24.s:
-	.text       start:0x80049E24 end:0x80055C70
+	.text       start:0x80049E24 end:0x800535B0
+
+game/btlanm_800535B0.c:
+	.text       start:0x800535B0 end:0x80053680
+
+game/btlanm_80053680.s:
+	.text       start:0x80053680 end:0x800536B0
+
+game/btlanm_800536B0.c:
+	.text       start:0x800536B0 end:0x8005381C
+
+game/btlanm_8005381C.s:
+	.text       start:0x8005381C end:0x80053D84
+
+game/btlanm_80053D84.c:
+	.text       start:0x80053D84 end:0x80053F68
+
+game/btlanm_80053F68.s:
+	.text       start:0x80053F68 end:0x80055C70
 
 game/fn_80055C70.c:
 	.text       start:0x80055C70 end:0x80055C74
