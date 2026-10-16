@@ -1,0 +1,22 @@
+{
+  "defect": "drain24 3: lanes 4/7 had no missing-report guard; a base worktree without report.json raised instead of a named SKIP",
+  "fix": "b93fa59",
+  "wt": "wt",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane4_no_regressions",
+      "status": "SKIPPED",
+      "detail_contains": [
+        "base build produced no report (lane 1 failed)"
+      ]
+    },
+    {
+      "lane": "lane7_coverage",
+      "status": "SKIPPED",
+      "detail_contains": [
+        "base build produced no report (lane 1 failed)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "defect": "drain24 5: a .c whose claim does not overlap the dropped base region was credited anyway, silently passing a real regression",
+  "fix": "490b706",
+  "wt": "wt",
+  "changed_paths": [
+    "src/game/leaky.s",
+    "src/game/elsewhere.c"
+  ],
+  "expect": [
+    {
+      "lane": "lane4_no_regressions",
+      "status": "FAIL",
+      "detail_contains": [
+        "1 regressions"
+      ],
+      "evidence_contains": [
+        "REGRESSION: main/game/leaky"
+      ]
+    }
+  ]
+}

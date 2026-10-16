@@ -1,0 +1,20 @@
+{
+  "measures": {
+    "matched_code": "256",
+    "total_code": "32905780",
+    "total_units": "4375"
+  },
+  "units": [
+    {
+      "name": "main/game/carved",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/carved.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code": "256"
+      }
+    }
+  ]
+}

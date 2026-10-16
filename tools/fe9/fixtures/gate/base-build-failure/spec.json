@@ -1,0 +1,32 @@
+{
+  "defect": "drain24 2: a failed base build crashed lane 4 with a traceback; the verdict file died with it and lane 1's named FAIL was lost",
+  "fix": "b93fa59",
+  "wt": "wt",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane1_base_build",
+      "status": "FAIL",
+      "detail_contains": [
+        "build failed"
+      ],
+      "evidence_contains": [
+        "base worktree build failed"
+      ]
+    },
+    {
+      "lane": "lane4_no_regressions",
+      "status": "SKIPPED",
+      "detail_contains": [
+        "base build produced no report"
+      ]
+    },
+    {
+      "lane": "lane7_coverage",
+      "status": "SKIPPED",
+      "detail_contains": [
+        "base build produced no report"
+      ]
+    }
+  ]
+}

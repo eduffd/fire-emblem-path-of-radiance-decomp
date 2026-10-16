@@ -37,6 +37,7 @@ import re
 import shutil
 import sys
 import time
+import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -72,6 +73,24 @@ class Lane:
     status: str  # PASS | FAIL | SKIPPED
     detail: str
     evidence: str = ""
+
+
+def _run_lane(fn, ctx) -> Lane:
+    """A raising lane must not destroy the other lanes' evidence.
+
+    Drain24 defect 2: after a lane-1 base-build failure, lane 4 raised on
+    the missing report and the traceback cost the whole verdict file, lane
+    1's named FAIL included. A lane bug is a named FAIL with the traceback
+    as evidence, never a dead run.
+    """
+    num = int(re.match(r"lane(\d+)_", fn.__name__).group(1))
+    try:
+        return fn(ctx)
+    except Exception as e:
+        return Lane(num, "FAIL",
+                    f"lane raised {type(e).__name__}: {e} (gate bug, not a "
+                    "batch verdict; other lanes' evidence preserved)",
+                    traceback.format_exc())
 
 
 # --- lanes (each returns a Lane) -------------------------------------------
@@ -390,7 +409,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="the ten-lane gate + staging")
     ap.add_argument("--base", help="git ref to gate against (worktree-built)")
     ap.add_argument("--name", default="gate", help="label for the evidence dir")
+    ap.add_argument("--fixtures", action="store_true",
+                    help="replay the recorded drain24 gate-defect fixtures "
+                         "(synthetic trees; no build or dump needed)")
     args = ap.parse_args()
+    if args.fixtures:
+        from tools.fe9 import gate_fixtures
+        return gate_fixtures.run_fixtures()
     name = args.name.replace("/", "-")
     ts = time.strftime("%Y%m%d-%H%M%S")
     ev = ROOT / ".verify" / f"gate-{name}-{ts}"
@@ -409,7 +434,7 @@ def main() -> int:
                 ROOT, args.base, ev)
             ctx["wt"], ctx["wt_parent"] = wt, parent
 
-        lanes = [fn(ctx) for fn in LANES]
+        lanes = [_run_lane(fn, ctx) for fn in LANES]
     finally:
         if wt:
             worktree.cleanup_worktree(wt, parent)
