@@ -192,6 +192,14 @@ def find_ctors_slot(lines, fn_name):
 
 
 def main():
+    cwd = Path.cwd().resolve()
+    if cwd != REPO and REPO not in cwd.parents:
+        raise SliceError(
+            f"refusing to run: cwd {cwd} is not the tree of the loaded "
+            f"tools.fe9 package ({REPO})\n"
+            "the shell cwd resets between tool calls; cd into the tree "
+            "above (absolute path) before carving")
+
     ap = argparse.ArgumentParser(
         description="Extract one .fn block from a tracked .s fragment "
                     "into its own .c claim.")

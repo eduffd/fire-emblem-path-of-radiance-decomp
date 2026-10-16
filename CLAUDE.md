@@ -21,6 +21,9 @@ python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + sta
 python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banner at second resolution; --canary probes the toolchain vintage
 python3 -m tools.fe9.shape_check <object.o> <unit>   # size-tiling probe after the first trial compile
 python3 -m tools.fe9.worktree new <name>             # fleet worktree: sha-validated dump link, private build/GFEE01 (docs/fleet.md)
+python3 -m tools.fe9.slice <fragment.s> --fn <name>  # carve one .fn into its own .c TU; --dry-run previews, --apply-config edits splits+configure
+python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # dispatch figures: claim ranges, sizes, sha1s, pasted verbatim, never hand-typed
+python3 -m tools.fe9.audit_claims <tsv> <obj-dir>    # cross-judge a batch's claimed EXACTs; nonzero names the contradicted claims
 ```
 
 `config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL (byte-identical to orig as of the THPAudio completion, DECISIONS row 178). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The gate, the seal, and the workflow live in `docs/gate.md`.
