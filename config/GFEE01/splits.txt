@@ -109,7 +109,55 @@ game/fn_800119E0.c:
 	.text       start:0x800119E0 end:0x80011A5C
 
 game/main_800119C0.s:
-	.text       start:0x80011A5C end:0x80015CBC
+	.text       start:0x80011A5C end:0x80015234
+
+game/fn_80015234.c:
+	.text       start:0x80015234 end:0x800152F8
+
+game/fn_800152F8.c:
+	.text       start:0x800152F8 end:0x80015320
+
+game/main_800152F8.s:
+	.text       start:0x80015320 end:0x80015610
+
+game/fn_80015610.c:
+	.text       start:0x80015610 end:0x80015648
+
+game/fn_80015648.c:
+	.text       start:0x80015648 end:0x80015680
+
+game/fn_80015680.c:
+	.text       start:0x80015680 end:0x800156A0
+
+game/fn_800156A0.c:
+	.text       start:0x800156A0 end:0x80015718
+
+game/fn_80015718.c:
+	.text       start:0x80015718 end:0x800157DC
+
+game/fn_800157DC.c:
+	.text       start:0x800157DC end:0x800158A0
+
+game/fn_800158A0.c:
+	.text       start:0x800158A0 end:0x8001594C
+
+game/fn_8001594C.c:
+	.text       start:0x8001594C end:0x80015960
+
+game/fn_80015960.c:
+	.text       start:0x80015960 end:0x8001598C
+
+game/fn_8001598C.c:
+	.text       start:0x8001598C end:0x80015A2C
+
+game/fn_80015A2C.c:
+	.text       start:0x80015A2C end:0x80015B00
+
+game/fn_80015B00.c:
+	.text       start:0x80015B00 end:0x80015C18
+
+game/fn_80015C18.c:
+	.text       start:0x80015C18 end:0x80015CBC
 
 game/fn_80015CBC.c:
 	.text       start:0x80015CBC end:0x80015D54
