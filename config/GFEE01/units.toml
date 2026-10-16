@@ -146,8 +146,8 @@ evidence = "DECISIONS row (fleet g11 2026-10-15): o2dol --mask 0/1 with single 4
 
 ["game/monster_800C40F4.s"]
 status = "partial"
-reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted"
-evidence = "DECISIONS row (fleet g11 2026-10-15)"
+reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted; run-F walls: fn_800C4588 (48B) - DOL computes the 2nd call arg (addi r4, r3, -0x20) before the 1st arg load clobbers r3 with no arg0 copy, every source form copies arg0 via or.-record and evaluates the load first (3 word diffs); fn_800C4664 (56B) - DOL keeps the lbl_80367868 pointer in r5 and the walked node in r4, every form swaps them (8 word diffs)"
+evidence = "DECISIONS rows (fleet g11 2026-10-15 bucket 1; 2026-10-16 run-F)"
 
 ["game/monster_800DF41C.s"]
 status = "parked"
@@ -178,3 +178,8 @@ evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): o2dol --mask 0/1 across
 status = "parked"
 reason = "fn_800CA7F4 (296B, stream reserve: error-check, grow cap = max(*(arg0+4),3) via stack-select, cap = cap*2+3-(cap&1)*2 loop, realloc via fn_800C42D8, memcpy old data, fill byte lbl_80366E42 at base[arg1]): the DOL stores the 3 to a stack slot, re-loads the field for the ternary condition, selects between &slot and &arg0+4 and loads once; ~14 variants - value ternaries register-select, pointer-select forms (p = cond ? &field : &three) precompute the arm address in a register (+4B, obj 300B) or mr-copy it; compound literal matches size (296B) but loads the literal from .data; the same idiom blocks fn_800C99A0 and appears at 0x800c9478/0x800c9550/0x800c97b8 (fn_800C9400 region)"
 evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): best shapes obj 300B vs dol 296B"
+
+["game/monster_800C4604.s"]
+status = "parked"
+reason = "holds unconverted fn_800C4664 (56B, see monster_800C40F4.s entry) and fn_800C469C (140B, 16-entry name search setting lbl_80367870): DOL keeps the walking table pointer in r30 and the counter in r31; every source form tried (entry local, dup indexed exprs, explicit p+i loop, while, do-while, decl-order swaps) assigns them swapped (7 word diffs, all other words exact); the found-branch must also store a fresh lbl_80320B88[i] load, not the entry register"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-F): o2dol --mask 0/1 across 7 shapes, best 140B/7 diffs"
