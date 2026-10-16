@@ -202,16 +202,4 @@
 /* 800DB960 000D88C0  4E 80 00 20 */	blr
 .endfn fn_800DB7A4
 
-# .text:0x17870 | 0x800DB964 | size: 0x28
-.fn fn_800DB964, global
-/* 800DB964 000D88C4  C0 03 00 48 */	lfs f0, 0x48(r3)
-/* 800DB968 000D88C8  EC 00 08 2A */	fadds f0, f0, f1
-/* 800DB96C 000D88CC  D0 03 00 48 */	stfs f0, 0x48(r3)
-/* 800DB970 000D88D0  C0 03 00 4C */	lfs f0, 0x4c(r3)
-/* 800DB974 000D88D4  EC 00 10 2A */	fadds f0, f0, f2
-/* 800DB978 000D88D8  D0 03 00 4C */	stfs f0, 0x4c(r3)
-/* 800DB97C 000D88DC  C0 03 00 50 */	lfs f0, 0x50(r3)
-/* 800DB980 000D88E0  EC 00 18 2A */	fadds f0, f0, f3
-/* 800DB984 000D88E4  D0 03 00 50 */	stfs f0, 0x50(r3)
-/* 800DB988 000D88E8  4E 80 00 20 */	blr
-.endfn fn_800DB964
+# sliced fn_800DB964 (.text 0x800DB964-0x800DB98C) -> game/fn_800DB964.c
