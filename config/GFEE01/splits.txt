@@ -240,7 +240,13 @@ game/btlanm_8003C56C.c:
 	.text       start:0x8003C56C end:0x8003C6BC
 
 game/btlanm_8003C6BC.s:
-	.text       start:0x8003C6BC end:0x8003DAC4
+	.text       start:0x8003C6BC end:0x8003D538
+
+game/btlanm_8003D538.c:
+	.text       start:0x8003D538 end:0x8003D70C
+
+game/btlanm_8003D70C.s:
+	.text       start:0x8003D70C end:0x8003DAC4
 
 game/btlanm_8003DAC4.s:
 	.text       start:0x8003DAC4 end:0x8003DC80
