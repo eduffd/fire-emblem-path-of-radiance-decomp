@@ -9,9 +9,16 @@ in the repo agrees on that one verdict.
 - `.claude/skills/verify/scripts/dol_check.py --relink` is the only
   accept verdict. It removes only `build/GFEE01/config.json`, relinks,
   and byte-compares against the dump allowing exactly the
-  `documented_diffs` set in `config/GFEE01/units.toml`.
+  `documented_diffs` set in `config/GFEE01/units.toml` (data; currently
+  empty). After the compare it also prints per-unit fuzzy-match health
+  (claimed units below 100%, stale-report warnings, parked/auto units
+  unmeasured by design) — an evidence channel, not a second verdict.
   <!-- docgen:documented-deltas:start -->
-  Currently documented: the 8 THPAudio bytes at 0x80243C02-0x80243E1F.
+  Currently documented: none — the relinked DOL is byte-identical with 0
+  differing bytes (the THPAudio partial-byte delta was resolved and its
+  `documented_diffs` entry removed in e08462c). This sentence is
+  hand-maintained while the set is empty: docgen skips the slot instead of
+  emitting an empty list.
   <!-- docgen:documented-deltas:end -->
   Evidence lands in `.verify/`.
 - `config/GFEE01/build.sha1` is the seal. Bare `ninja` runs a CHECK edge
@@ -44,10 +51,13 @@ o2dol masks relocation fields on both sides before comparing:
 
 ## How to verify live
 
-1. `dol_check.py --relink` on an unchanged tree: PASS naming exactly the
-   documented bytes, nothing else.
-2. `python3 -m tools.fe9.gate --base <last-verified-sha>`: 11/11 PASS,
-   lane counts matching the recorded evidence for that base.
+1. `dol_check.py --relink` on an unchanged tree: PASS — with the
+   documented-delta set empty, `PASS: relinked DOL is byte-identical to
+   the original (0 differing bytes)`, and no documented-byte lines.
+2. `python3 -m tools.fe9.gate --base <last-verified-sha>`: VERDICT PASS.
+   With no build inputs changed vs the base, lane 7 is a recorded
+   SKIPPED (never a silent pass) — 10 PASS + 1 SKIPPED; with build
+   inputs changed, 11/11 PASS.
 
 ## Known history
 
