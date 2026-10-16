@@ -530,7 +530,16 @@ game/800A0568_band.c:
 	.text       start:0x800A0568 end:0x800A0828
 
 game/monster_800A0828.s:
-	.text       start:0x800A0828 end:0x800A39AC
+	.text       start:0x800A0828 end:0x800A3490
+
+game/800A3490_band.c:
+	.text       start:0x800A3490 end:0x800A3770
+
+game/monster_800A3770.s:
+	.text       start:0x800A3770 end:0x800A3808
+
+game/800A3808_band.c:
+	.text       start:0x800A3808 end:0x800A39AC
 	.ctors      start:0x80267AC0 end:0x80267AC4
 
 game/fn_800A39AC.c:
