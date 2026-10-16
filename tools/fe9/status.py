@@ -424,6 +424,8 @@ def render_text(m: dict) -> str:
 
 
 def render_readme(m: dict) -> str:
+    """The README status-block body, between the markers (the markers
+    themselves are update_readme's / docgen's)."""
     b = m["breakdown"]
     c = m["consistency"]
     partial = ", ".join(d["unit"] for d in m["documented_deltas"])
@@ -443,7 +445,7 @@ def render_readme(m: dict) -> str:
         unclaimed += (f" (largest {largest['section']} "
                       f"{largest['start']}-{largest['end']}, "
                       f"{_b(largest['size'])})")
-    out = [README_START, README_RULE, "",
+    out = [README_RULE, "",
            f"Matched code: **{_b(m['matched_code'])} / {_b(m['total_code'])} "
            f"({m['matched_percent']:.2f}%)** of the DOL "
            f"(`build/GFEE01/report.json`).",
@@ -454,15 +456,14 @@ def render_readme(m: dict) -> str:
            f"unclaimable ({unclaimable}), {b['dead']['units']} dead, and "
            f"{unclaimed}.",
            "",
-           "Live breakdown: `python3 configure.py progress`.",
-           README_END]
+           "Live breakdown: `python3 configure.py progress`."]
     return "\n".join(out)
 
 
 def update_readme(m: dict, root: Path) -> None:
     path = root / "README.md"
     text = path.read_text()
-    block = render_readme(m)
+    block = "\n".join([README_START, render_readme(m), README_END])
     has_start = README_START in text
     has_end = README_END in text
     if has_start and has_end:

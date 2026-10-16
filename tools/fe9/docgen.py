@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Regenerate the volatile doc slots of dol-relink-identity.md (PT3/V4).
+"""Regenerate the volatile doc slots of dol-relink-identity.md and the
+README.md status block (PT3/V4).
 
 One owner per fact: the documented-delta slot comes from units.toml plus
 the DOL section table, the gate evidence-dir slot from gate.py's own
-format string, and the o2dol behavior slot from o2dol.py's mask table.
-Only text between `<!-- docgen:<slot>:start/end -->` markers is rewritten;
-narrative prose (emulator-boot, section intros) is never touched.
+format string, the o2dol behavior slot from o2dol.py's mask table, and
+the README status block from the status model (tools.fe9.status
+render_readme — the same generator `status --update-readme` uses, so
+both regen paths agree by construction). Only text between a slot's
+markers is rewritten; narrative prose is never touched.
 
 Usage:
   python3 -m tools.fe9.docgen           # regenerate slots in place
   python3 -m tools.fe9.docgen --check   # exit 1 naming the fix if stale
 
 configure.py calls validate() after check.validate(), so a stale slot
-fails configure at edit time with the fix command in the message.
+fails configure at edit time with the fix command in the message; CI
+runs --check after ninja for the same guarantee on the remote side.
 """
 import re
 import sys
@@ -25,22 +29,21 @@ FEATURE = Path(".claude/skills/verify/features/dol-relink-identity.md")
 ORIG = Path("orig/GFEE01/sys/main.dol")
 
 
-def _apply(text: str, slot: str, content: str) -> tuple[str, bool]:
+def _apply(text: str, start: str, end: str, label: str,
+           content: str) -> tuple[str, bool]:
     """Replace the text between a slot's markers; False if unchanged.
 
     The markers' indentation is the slot's block indent: generated lines
     inherit it so the slot can live inside a bulleted list or at column
     zero without the generator knowing the layout."""
-    start = f"<!-- docgen:{slot}:start -->"
-    end = f"<!-- docgen:{slot}:end -->"
     pat = re.compile(r"([ \t]*)" + re.escape(start) + r"\n(.*?)\n[ \t]*"
                      + re.escape(end), re.DOTALL)
     hits = pat.findall(text)
     if len(hits) > 1:
-        sys.exit(f"docgen: {FEATURE} has {len(hits)} {slot} marker pairs; one "
-                 f"slot, one owner — delete the duplicate block")
+        sys.exit(f"docgen: {label} has {len(hits)} '{start}' marker pairs; "
+                 f"one slot, one owner — delete the duplicate block")
     if not hits:
-        sys.exit(f"docgen: {FEATURE} has no {slot} markers; docgen owns the "
+        sys.exit(f"docgen: {label} has no '{start}' markers; docgen owns the "
                  f"text between '{start}' and '{end}' — restore them")
     m = pat.search(text)
     indent = m.group(1)
@@ -52,13 +55,15 @@ def _apply(text: str, slot: str, content: str) -> tuple[str, bool]:
             + "\n" + indent + end + text[m.end():], True)
 
 
-def _deltas_slot(root: Path) -> str | None:
+def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
     """The documented-delta list, VMA form, from units.toml documented_diffs.
 
-    None on a dumpless tree: the file-offset -> VMA conversion needs the
-    orig DOL, matching check.py's dumpless degrade."""
+    (None, reason) on a dumpless tree (the file-offset -> VMA conversion
+    needs the orig DOL, matching check.py's dumpless degrade) and when
+    there are no deltas to generate; the reason is what validate prints,
+    never a guessed one."""
     if not (root / ORIG).exists():
-        return None
+        return None, f"no {ORIG} (dumpless tree)"
     d = dol.load(root / ORIG)
     lines = []
     for name, entry in sorted(registry.load_annotations(root).items()):
@@ -74,10 +79,13 @@ def _deltas_slot(root: Path) -> str | None:
         plural = "s" if len(offsets) != 1 else ""
         lines.append(f"Currently documented: the {len(offsets)} {unit} "
                      f"byte{plural} at 0x{vmas[0]:X}-0x{vmas[-1]:X}.")
-    return "\n".join(lines) or None
+    if not lines:
+        return None, ("no documented_deltas in config/GFEE01/units.toml "
+                      "(none to generate)")
+    return "\n".join(lines), None
 
 
-def _gate_slot(root: Path) -> str:
+def _gate_slot(root: Path) -> tuple[str | None, str | None]:
     """The gate evidence-dir pattern, from gate.py's own format string."""
     src = (root / "tools/fe9/gate.py").read_text()
     m = re.search(r'"\.verify"\s*/\s*f"([A-Za-z0-9_]+)-\{name\}-\{ts\}"', src)
@@ -85,10 +93,10 @@ def _gate_slot(root: Path) -> str:
         sys.exit("docgen: could not derive the gate evidence-dir pattern from "
                  "tools/fe9/gate.py (the '.verify' / f'gate-{name}-{ts}' line "
                  "moved) — update the gate-evidence-dir slot by hand")
-    return f"Evidence to `.verify/{m.group(1)}-<name>-<timestamp>/`."
+    return f"Evidence to `.verify/{m.group(1)}-<name>-<timestamp>/`.", None
 
 
-def _o2dol_slot(root: Path) -> str:
+def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
     """The o2dol masking behavior, from o2dol.py's own reloc table."""
     src = (root / "tools/o2dol.py").read_text()
     names = []
@@ -108,51 +116,99 @@ def _o2dol_slot(root: Path) -> str:
                  "update the o2dol-behavior slot by hand")
     return ("o2dol masks relocation fields on both sides before comparing:\n"
             + "\n".join(f"- {n}" for n in names)
-            + "\n\n`--mask` is accepted for compatibility and changes nothing.")
+            + "\n\n`--mask` is accepted for compatibility and changes "
+              "nothing."), None
 
 
-SLOTS = [("documented-deltas", _deltas_slot),
-         ("gate-evidence-dir", _gate_slot),
-         ("o2dol-behavior", _o2dol_slot)]
+def _readme_status_slot(root: Path) -> tuple[str | None, str | None]:
+    """The README.md status block, from the status model (render_readme).
+    Skipped while report.json is absent: there is nothing to check
+    against on a tree that has never been built."""
+    from tools.fe9 import status
+    rep = root / "build/GFEE01/report.json"
+    if not rep.exists():
+        return None, f"no {rep} (build first: ninja build/GFEE01/report.json)"
+    return status.render_readme(status.derive(root)), None
 
 
-def _refresh(root: Path, write: bool) -> tuple[list[str], list[str]]:
-    """Compute every slot; write the file when write is set. One code path
-    for the check and the fix so they can never disagree. Returns
-    (changed slot names, skipped slot names)."""
-    path = root / FEATURE
-    text = path.read_text()
-    changed, skipped = [], []
-    for slot, gen in SLOTS:
-        content = gen(root)
-        if content is None:
-            skipped.append(slot)
-            continue
-        text, differs = _apply(text, slot, content)
-        if differs:
-            changed.append(slot)
-    if write and changed:
-        path.write_text(text)
-    return changed, skipped
+def _slot(slot: str) -> tuple[str, str]:
+    return (f"<!-- docgen:{slot}:start -->", f"<!-- docgen:{slot}:end -->")
+
+
+# (path, [(label, start marker, end marker, generator)], fix command).
+# The README status slot keeps the historical status:start/end markers —
+# update_readme (status --update-readme) and this module share one
+# generator (status.render_readme), so both regen paths agree by
+# construction; --check names the documented regen command.
+TARGETS = [
+    (FEATURE,
+     [("documented-deltas", *_slot("documented-deltas"), _deltas_slot),
+      ("gate-evidence-dir", *_slot("gate-evidence-dir"), _gate_slot),
+      ("o2dol-behavior", *_slot("o2dol-behavior"), _o2dol_slot)],
+     "python3 -m tools.fe9.docgen"),
+    (Path("README.md"),
+     [("status", "<!-- status:start -->", "<!-- status:end -->",
+       _readme_status_slot)],
+     "python3 -m tools.fe9.status --update-readme"),
+]
+
+
+def _refresh(root: Path,
+             write: bool) -> tuple[list[str], list[str], int, int]:
+    """Compute every slot; write each file when write is set. One code
+    path for the check and the fix so they can never disagree. Returns
+    (changed 'file: slot' labels, skipped (label, reason) pairs, total
+    slots, current slots)."""
+    changed: list[str] = []
+    skipped: list[tuple[str, str]] = []
+    total = current = 0
+    for rel, slots, _fix in TARGETS:
+        path = root / rel
+        text = path.read_text()
+        file_changed = False
+        for label, start, end, gen in slots:
+            total += 1
+            name = f"{rel}: {label}"
+            content, reason = gen(root)
+            if content is None:
+                skipped.append((name, reason))
+                continue
+            current += 1
+            text, differs = _apply(text, start, end, rel, content)
+            if differs:
+                changed.append(name)
+                file_changed = True
+        if write and file_changed:
+            path.write_text(text)
+    return changed, skipped, total, current
+
+
+def _fix_for(name: str) -> str:
+    """The regen command for one 'file: slot' label, from TARGETS."""
+    for rel, slots, fix in TARGETS:
+        if any(name == f"{rel}: {label}" for label, *_ in slots):
+            return fix
+    return "python3 -m tools.fe9.docgen"
 
 
 def validate(root: Path) -> None:
     """configure-time freshness check: fail naming the fix when a
-    generated slot is stale (V2's dumpless-skip precedent applies to the
-    documented-deltas slot, which needs the orig DOL)."""
+    generated slot is stale."""
     t0 = time.perf_counter()
-    changed, skipped = _refresh(root, write=False)
+    changed, skipped, total, current = _refresh(root, write=False)
     dt = time.perf_counter() - t0
     if changed:
-        sys.exit(f"configure validation failed: generated doc slots stale in "
-                 f"{FEATURE}: {', '.join(changed)}\n"
-                 f"    fix: python3 -m tools.fe9.docgen")
-    current = len(SLOTS) - len(skipped)
+        fixes = "; ".join(f"{name} -> fix: {_fix_for(name)}"
+                          for name in changed)
+        sys.exit(f"configure validation failed: generated doc slots stale: "
+                 f"{', '.join(changed)}\n    {fixes}")
     if skipped:
-        why = "; ".join(f"{s} skipped (no {ORIG}; dumpless tree)" for s in skipped)
-        print(f"docgen freshness: {why}, {current} slots current in {dt:.2f}s")
+        why = "; ".join(f"{name} skipped ({reason})"
+                        for name, reason in skipped)
+        print(f"docgen freshness: {why}, {current} slot(s) current in "
+              f"{dt:.2f}s")
     else:
-        print(f"docgen freshness: {len(SLOTS)} slots current in {dt:.2f}s")
+        print(f"docgen freshness: {total} slot(s) current in {dt:.2f}s")
 
 
 if __name__ == "__main__":
@@ -160,8 +216,8 @@ if __name__ == "__main__":
     if "--check" in sys.argv[1:]:
         validate(root)
     else:
-        changed, skipped = _refresh(root, write=True)
-        for slot in skipped:
-            print(f"docgen: {slot} skipped (no {ORIG}; dumpless tree)")
+        changed, skipped, _total, _current = _refresh(root, write=True)
+        for name, reason in skipped:
+            print(f"docgen: {name} skipped ({reason})")
         print(f"docgen: {len(changed)} slot(s) regenerated"
               + (f": {', '.join(changed)}" if changed else " (all current)"))
