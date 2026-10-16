@@ -976,8 +976,14 @@ game/monster_8014A25C_b4.c:
 game/monster_8014A25C_b5.c:
 	.text       start:0x8014A910 end:0x8014AA18
 
+game/monster_8014A25C_fn_8014AA18.s:
+	.text       start:0x8014AA18 end:0x8014AAC8
+
+game/monster_8014A25C_fn_8014AAC8.s:
+	.text       start:0x8014AAC8 end:0x8014AC68
+
 game/monster_8014A25C.s:
-	.text       start:0x8014AA18 end:0x80203778
+	.text       start:0x8014AC68 end:0x80203778
 	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
