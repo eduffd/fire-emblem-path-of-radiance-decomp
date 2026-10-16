@@ -794,6 +794,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/monster_8014A25C_b5.c"),
                 Object(Matching, "game/monster_8014A25C_fn_8014AA18.s"),
                 Object(Matching, "game/monster_8014A25C_fn_8014AAC8.s"),
+                Object(Matching, "game/monster_8014A25C_fn_8014AC68.s"),
+                Object(Matching, "game/monster_8014A25C_b7.c"),
                 Object(Matching, "game/monster_8014A25C.s"),
             ],
         },
