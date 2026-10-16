@@ -25,6 +25,7 @@ their rules; this page is the map, not the law.
 
 ```sh
 python3 -m tools.fe9.worktree new <name>     # + list / remove <name>
+python3 -m tools.fe9.worktree remove --purge # clear gone-dir registrations
 ```
 
 Sha-validates the dump before linking `orig`, symlinks `build/tools` +
@@ -32,9 +33,17 @@ Sha-validates the dump before linking `orig`, symlinks `build/tools` +
 worktree; if that fails it refuses with the install command), keeps
 `build/GFEE01` private (never share a build dir), and records one
 gitignored `.fe9-worktree.json`. `worktree list` derives the inventory
-from those records. Never hand-create the `orig` symlink: a committed
-one self-looped the dump once (DECISIONS row 113), and the commit hook
-now rejects any staged `orig` path.
+from those records plus the git registrations under the fleet dir, and
+per row prints age (from the record's `created`; `unknown` on recordless
+rows), base ref, tracked-change dirty/clean, and a `[GONE]` /
+`[UNREGISTERED]` / `[no record]` flag when the row is not a healthy
+registered worktree. Because the record lives inside the worktree, a
+`rm -rf`-deleted one leaves only the git registration behind;
+`remove --purge` clears exactly those — it prints every registration it
+removes and never touches a worktree whose directory exists. Never
+hand-create the `orig` symlink: a committed one self-looped the dump
+once (DECISIONS row 113), and the commit hook now rejects any staged
+`orig` path.
 
 Tool cwd resets between Bash calls — a `cd` lives for one command only.
 A worker whose shell cwd reset to the main checkout mid-carve edited
