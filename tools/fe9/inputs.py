@@ -8,7 +8,8 @@ constants were deleted in favor of this module).
     src/**, include/**, splits.txt; flag and symbols.txt changes carry no
     measure and are judged by lane 2)
   - does this path change the build?   -> is_build_input (lane 7's set
-    plus symbols.txt, units.toml, build.sha1, configure.py)
+    plus symbols.txt, units.toml, config.yml (the provisional
+    linker_version pin), build.sha1, configure.py)
   - may this path never be staged?     -> is_never_stage (generated or
     machine-local scratch; bare `orig` included after DECISIONS row 113:
     a staged orig symlink once replaced the dump dir with a self-loop,
@@ -22,6 +23,7 @@ CONTENT_FILES = ("config/GFEE01/splits.txt",)
 BUILD_INPUT_FILES = CONTENT_FILES + (
     "config/GFEE01/symbols.txt",
     "config/GFEE01/units.toml",
+    "config/GFEE01/config.yml",
     "config/GFEE01/build.sha1",
     "configure.py",
 )
