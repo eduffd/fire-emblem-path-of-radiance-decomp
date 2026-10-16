@@ -151,10 +151,20 @@ evidence = "DECISIONS row (fleet g11 2026-10-15)"
 
 ["game/monster_800DF41C.s"]
 status = "parked"
-reason = "residual of three walled functions (fn_800DF494 120B, fn_800DF50C 120B, fn_800DF584 92B): DF494/DF50C const-freg coloring - DOL keeps 4 sdata float consts live in distinct f-regs (DF494 f6/f5/f4/f0 with loads scheduled between stores; DF50C f3/f2/f1/f0 front-loaded) but every source form tried (decl orders, init-vs-assign, split head/tail locals) pins the most-used const to f0; DF584 guarded vtable call: the 0x38-load pointer temp is r5 in DOL, r4 in every placement of the temp (register local, plain local, unused param, decl-order variants)"
+reason = "residual of two walled functions (fn_800DF50C 120B, fn_800DF584 92B): DF50C const-freg coloring - DOL keeps 4 sdata float consts live in distinct f-regs (f3/f2/f1/f0 front-loaded) but every source form tried (decl orders, init-vs-assign, split head/tail locals) pins the most-used const to f0; DF584 guarded vtable call: the 0x38-load pointer temp is r5 in DOL, r4 in every placement of the temp (register local, plain local, unused param, decl-order variants). fn_800DF494 (120B) was cracked after this entry was written (const-assign statements interleaved between stores + reversed decl order) and landed as fn_800DF494.c"
 evidence = "DECISIONS row (fleet g11 2026-10-16)"
 
 ["game/monster_800C8D58.s"]
 status = "parked"
 reason = "fn_800C8D58 (116B, table-index element copy): the element-pointer sum (base + idx*0x38) lands in r5 (the table ptr's reg) in the DOL but in r4 in every source shape tried (separate src var, src-first decl, tbl reuse, off temp, base temp) - allocator reuses the idx/base reg instead of the table reg"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C8F70.s"]
+status = "parked"
+reason = "fn_800C908C (148B, strcpy + 32B struct copy at +0x40 + fn_800C802C(arg0,0)): the 8-word copy is scheduled 1-deep pipelined in the DOL (lwz r5/lwz r0 alternating with the next load hoisted between stores) but every source form compiles 2-deep batched (load,load,store,store) or 8B larger: 32B struct assign (int[8] and 8 named ints), two 16B assigns, memcpy inline, and an unrolled loop - per-function code is otherwise exact (obj 404B vs claim 396B in the same TU; also do NOT put fn_800CA5FC/fn_800CA61C in one TU: mwcc inlines the 32B callee and grows the caller by 8B, so these landed as separate TUs)"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C9ABC.s"]
+status = "parked"
+reason = "contains fn_800C9B6C (88B) walled on prologue schedule + CSE temp coloring: DOL hoists lwz r8,0x8(r4) (the f8 load) above the LR save and colors f8->r8, f0->r5, arg1 stays r4; all 11 source shapes tried (named temp first/decl-init/register qualifier, inline dup exprs, call-first statement order, struct decl-order swaps, addend swaps) put f8 in r4/r5 with an arg1 copy to r5, or split arg0 across r30+r31; instruction sequence otherwise exact (v9 differs only in colors)"
 evidence = "DECISIONS row (fleet g11 2026-10-16)"

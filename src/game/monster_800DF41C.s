@@ -5,40 +5,7 @@
 .balign 4
 
 # sliced band fn_800DF41C..fn_800DF478 (.text 0x800DF41C-0x800DF494) -> game/800DF41C_band.c
-# .text:0x1B3A0 | 0x800DF494 | size: 0x78
-.fn fn_800DF494, global
-/* 800DF494 000DC3F4  D0 23 00 0C */	stfs f1, 0xc(r3)
-/* 800DF498 000DC3F8  38 00 00 00 */	li r0, 0x0
-/* 800DF49C 000DC3FC  C0 C2 93 40 */	lfs f6, lbl_80369EA0@sda21(r0)
-/* 800DF4A0 000DC400  D0 23 00 00 */	stfs f1, 0x0(r3)
-/* 800DF4A4 000DC404  C0 A2 93 50 */	lfs f5, lbl_80369EB0@sda21(r0)
-/* 800DF4A8 000DC408  D0 43 00 10 */	stfs f2, 0x10(r3)
-/* 800DF4AC 000DC40C  C0 82 93 54 */	lfs f4, lbl_80369EB4@sda21(r0)
-/* 800DF4B0 000DC410  D0 43 00 04 */	stfs f2, 0x4(r3)
-/* 800DF4B4 000DC414  C0 02 93 58 */	lfs f0, lbl_80369EB8@sda21(r0)
-/* 800DF4B8 000DC418  D0 63 00 14 */	stfs f3, 0x14(r3)
-/* 800DF4BC 000DC41C  D0 63 00 08 */	stfs f3, 0x8(r3)
-/* 800DF4C0 000DC420  D0 C3 00 18 */	stfs f6, 0x18(r3)
-/* 800DF4C4 000DC424  D0 C3 00 1C */	stfs f6, 0x1c(r3)
-/* 800DF4C8 000DC428  D0 A3 00 20 */	stfs f5, 0x20(r3)
-/* 800DF4CC 000DC42C  D0 83 00 24 */	stfs f4, 0x24(r3)
-/* 800DF4D0 000DC430  D0 03 00 28 */	stfs f0, 0x28(r3)
-/* 800DF4D4 000DC434  90 03 00 2C */	stw r0, 0x2c(r3)
-/* 800DF4D8 000DC438  D0 23 00 54 */	stfs f1, 0x54(r3)
-/* 800DF4DC 000DC43C  D0 23 00 48 */	stfs f1, 0x48(r3)
-/* 800DF4E0 000DC440  D0 23 00 3C */	stfs f1, 0x3c(r3)
-/* 800DF4E4 000DC444  D0 23 00 30 */	stfs f1, 0x30(r3)
-/* 800DF4E8 000DC448  D0 43 00 58 */	stfs f2, 0x58(r3)
-/* 800DF4EC 000DC44C  D0 43 00 4C */	stfs f2, 0x4c(r3)
-/* 800DF4F0 000DC450  D0 43 00 40 */	stfs f2, 0x40(r3)
-/* 800DF4F4 000DC454  D0 43 00 34 */	stfs f2, 0x34(r3)
-/* 800DF4F8 000DC458  D0 63 00 5C */	stfs f3, 0x5c(r3)
-/* 800DF4FC 000DC45C  D0 63 00 50 */	stfs f3, 0x50(r3)
-/* 800DF500 000DC460  D0 63 00 44 */	stfs f3, 0x44(r3)
-/* 800DF504 000DC464  D0 63 00 38 */	stfs f3, 0x38(r3)
-/* 800DF508 000DC468  4E 80 00 20 */	blr
-.endfn fn_800DF494
-
+# sliced fn_800DF494 (.text 0x800DF494-0x800DF50C) -> game/fn_800DF494.c
 # .text:0x1B418 | 0x800DF50C | size: 0x78
 .fn fn_800DF50C, global
 /* 800DF50C 000DC46C  C0 62 93 40 */	lfs f3, lbl_80369EA0@sda21(r0)
