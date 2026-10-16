@@ -148,3 +148,8 @@ evidence = "DECISIONS row (fleet g11 2026-10-15): o2dol --mask 0/1 with single 4
 status = "partial"
 reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted"
 evidence = "DECISIONS row (fleet g11 2026-10-15)"
+
+["game/monster_800DF41C.s"]
+status = "parked"
+reason = "residual of three walled functions (fn_800DF494 120B, fn_800DF50C 120B, fn_800DF584 92B): DF494/DF50C const-freg coloring - DOL keeps 4 sdata float consts live in distinct f-regs (DF494 f6/f5/f4/f0 with loads scheduled between stores; DF50C f3/f2/f1/f0 front-loaded) but every source form tried (decl orders, init-vs-assign, split head/tail locals) pins the most-used const to f0; DF584 guarded vtable call: the 0x38-load pointer temp is r5 in DOL, r4 in every placement of the temp (register local, plain local, unused param, decl-order variants)"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"

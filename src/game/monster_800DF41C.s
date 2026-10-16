@@ -4,52 +4,7 @@
 .text
 .balign 4
 
-# .text:0x1B328 | 0x800DF41C | size: 0x14
-.fn fn_800DF41C, global
-/* 800DF41C 000DC37C  C0 03 00 00 */	lfs f0, 0x0(r3)
-/* 800DF420 000DC380  D0 04 00 00 */	stfs f0, 0x0(r4)
-/* 800DF424 000DC384  C0 03 00 04 */	lfs f0, 0x4(r3)
-/* 800DF428 000DC388  D0 05 00 00 */	stfs f0, 0x0(r5)
-/* 800DF42C 000DC38C  4E 80 00 20 */	blr
-.endfn fn_800DF41C
-
-# .text:0x1B33C | 0x800DF430 | size: 0x1C
-.fn fn_800DF430, global
-/* 800DF430 000DC390  C0 03 00 00 */	lfs f0, 0x0(r3)
-/* 800DF434 000DC394  D0 04 00 00 */	stfs f0, 0x0(r4)
-/* 800DF438 000DC398  C0 03 00 04 */	lfs f0, 0x4(r3)
-/* 800DF43C 000DC39C  D0 04 00 04 */	stfs f0, 0x4(r4)
-/* 800DF440 000DC3A0  C0 03 00 08 */	lfs f0, 0x8(r3)
-/* 800DF444 000DC3A4  D0 04 00 08 */	stfs f0, 0x8(r4)
-/* 800DF448 000DC3A8  4E 80 00 20 */	blr
-.endfn fn_800DF430
-
-# .text:0x1B358 | 0x800DF44C | size: 0x2C
-.fn fn_800DF44C, global
-/* 800DF44C 000DC3AC  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800DF450 000DC3B0  7C 08 02 A6 */	mflr r0
-/* 800DF454 000DC3B4  FC 80 08 90 */	fmr f4, f1
-/* 800DF458 000DC3B8  FC A0 10 90 */	fmr f5, f2
-/* 800DF45C 000DC3BC  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800DF460 000DC3C0  FC C0 18 90 */	fmr f6, f3
-/* 800DF464 000DC3C4  4B FF FC AD */	bl fn_800DF110
-/* 800DF468 000DC3C8  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800DF46C 000DC3CC  7C 08 03 A6 */	mtlr r0
-/* 800DF470 000DC3D0  38 21 00 10 */	addi r1, r1, 0x10
-/* 800DF474 000DC3D4  4E 80 00 20 */	blr
-.endfn fn_800DF44C
-
-# .text:0x1B384 | 0x800DF478 | size: 0x1C
-.fn fn_800DF478, global
-/* 800DF478 000DC3D8  D0 23 00 0C */	stfs f1, 0xc(r3)
-/* 800DF47C 000DC3DC  D0 43 00 10 */	stfs f2, 0x10(r3)
-/* 800DF480 000DC3E0  D0 63 00 14 */	stfs f3, 0x14(r3)
-/* 800DF484 000DC3E4  D0 23 00 00 */	stfs f1, 0x0(r3)
-/* 800DF488 000DC3E8  D0 43 00 04 */	stfs f2, 0x4(r3)
-/* 800DF48C 000DC3EC  D0 63 00 08 */	stfs f3, 0x8(r3)
-/* 800DF490 000DC3F0  4E 80 00 20 */	blr
-.endfn fn_800DF478
-
+# sliced band fn_800DF41C..fn_800DF478 (.text 0x800DF41C-0x800DF494) -> game/800DF41C_band.c
 # .text:0x1B3A0 | 0x800DF494 | size: 0x78
 .fn fn_800DF494, global
 /* 800DF494 000DC3F4  D0 23 00 0C */	stfs f1, 0xc(r3)
@@ -146,47 +101,4 @@
 /* 800DF5DC 000DC53C  4E 80 00 20 */	blr
 .endfn fn_800DF584
 
-# .text:0x1B4EC | 0x800DF5E0 | size: 0x2C
-.fn fn_800DF5E0, global
-/* 800DF5E0 000DC540  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800DF5E4 000DC544  7C 08 02 A6 */	mflr r0
-/* 800DF5E8 000DC548  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800DF5EC 000DC54C  81 83 00 40 */	lwz r12, 0x40(r3)
-/* 800DF5F0 000DC550  81 8C 00 10 */	lwz r12, 0x10(r12)
-/* 800DF5F4 000DC554  7D 89 03 A6 */	mtctr r12
-/* 800DF5F8 000DC558  4E 80 04 21 */	bctrl
-/* 800DF5FC 000DC55C  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800DF600 000DC560  7C 08 03 A6 */	mtlr r0
-/* 800DF604 000DC564  38 21 00 10 */	addi r1, r1, 0x10
-/* 800DF608 000DC568  4E 80 00 20 */	blr
-.endfn fn_800DF5E0
-
-# .text:0x1B518 | 0x800DF60C | size: 0x2C
-.fn fn_800DF60C, global
-/* 800DF60C 000DC56C  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800DF610 000DC570  7C 08 02 A6 */	mflr r0
-/* 800DF614 000DC574  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800DF618 000DC578  81 83 00 40 */	lwz r12, 0x40(r3)
-/* 800DF61C 000DC57C  81 8C 00 0C */	lwz r12, 0xc(r12)
-/* 800DF620 000DC580  7D 89 03 A6 */	mtctr r12
-/* 800DF624 000DC584  4E 80 04 21 */	bctrl
-/* 800DF628 000DC588  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800DF62C 000DC58C  7C 08 03 A6 */	mtlr r0
-/* 800DF630 000DC590  38 21 00 10 */	addi r1, r1, 0x10
-/* 800DF634 000DC594  4E 80 00 20 */	blr
-.endfn fn_800DF60C
-
-# .text:0x1B544 | 0x800DF638 | size: 0x2C
-.fn fn_800DF638, global
-/* 800DF638 000DC598  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800DF63C 000DC59C  7C 08 02 A6 */	mflr r0
-/* 800DF640 000DC5A0  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800DF644 000DC5A4  81 83 00 40 */	lwz r12, 0x40(r3)
-/* 800DF648 000DC5A8  81 8C 00 08 */	lwz r12, 0x8(r12)
-/* 800DF64C 000DC5AC  7D 89 03 A6 */	mtctr r12
-/* 800DF650 000DC5B0  4E 80 04 21 */	bctrl
-/* 800DF654 000DC5B4  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800DF658 000DC5B8  7C 08 03 A6 */	mtlr r0
-/* 800DF65C 000DC5BC  38 21 00 10 */	addi r1, r1, 0x10
-/* 800DF660 000DC5C0  4E 80 00 20 */	blr
-.endfn fn_800DF638
+# sliced band fn_800DF5E0..fn_800DF638 (.text 0x800DF5E0-0x800DF664) -> game/800DF5E0_band.c
