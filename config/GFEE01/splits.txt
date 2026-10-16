@@ -958,8 +958,17 @@ game/monster_8014A25C_head.s:
 	.text       start:0x8014A25C end:0x8014A370
 	.ctors      start:0x80267AF4 end:0x80267AF8
 
+game/monster_8014A25C_b1.c:
+	.text       start:0x8014A370 end:0x8014A3A8
+
+game/monster_8014A25C_fn_8014A3A8.s:
+	.text       start:0x8014A3A8 end:0x8014A4C8
+
+game/monster_8014A25C_b2.c:
+	.text       start:0x8014A4C8 end:0x8014A4F8
+
 game/monster_8014A25C.s:
-	.text       start:0x8014A370 end:0x80203778
+	.text       start:0x8014A4F8 end:0x80203778
 	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
