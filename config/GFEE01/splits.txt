@@ -809,8 +809,20 @@ game/fn_80105A5C.s:
 game/fn_80105BC0.c:
 	.text       start:0x80105BC0 end:0x80105C5C
 
+game/fn_80105C5C.c:
+	.text       start:0x80105C5C end:0x80105CEC
+
+game/fn_80105CEC.c:
+	.text       start:0x80105CEC end:0x80105D4C
+
+game/fn_80105D4C.c:
+	.text       start:0x80105D4C end:0x80105DAC
+
+game/fn_80105DAC.s:
+	.text       start:0x80105DAC end:0x80105E88
+
 game/monster_8010554C.s:
-	.text       start:0x80105C5C end:0x80149FB8
+	.text       start:0x80105E88 end:0x80149FB8
 	.ctors      start:0x80267ADC end:0x80267AF4
 
 game/fn_80149FB8.c:
