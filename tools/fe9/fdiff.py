@@ -49,15 +49,15 @@ def main():
     if dol_va is None:
         raise SystemExit(f"no VA given and {fnname} not in symbols.txt")
 
-    tblob, funcs, _relocs = load_object(obj)
-    val, nm, sz = next(f for f in funcs if f[1] == fnname)
+    code, funcs, _relocs, _payloads, _sda = load_object(obj)
+    val, nm, sz, _shndx = next(f for f in funcs if f[1] == fnname)
 
     from tools.fe9 import dol as dold
 
     d = dold.load(DOLPATH)
     raw = DOLPATH.read_bytes()
     dolcode = _read_va(d, raw, dol_va, sz)
-    objcode = bytes(tblob)[val:val + sz]
+    objcode = bytes(code[_shndx])[val:val + sz]
 
     md = capstone.Cs(capstone.CS_ARCH_PPC, capstone.CS_MODE_32
                      | capstone.CS_MODE_BIG_ENDIAN)
