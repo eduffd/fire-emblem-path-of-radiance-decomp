@@ -1251,7 +1251,7 @@ game/monster_800FC170.s:
 game/fn_800FC490.c:
 	.text       start:0x800FC490 end:0x800FC49C
 
-game/monster_800FC49C.s:
+game/monster_800FC49C.c:
 	.text       start:0x800FC49C end:0x800FC504
 
 game/fn_800FC504.c:
@@ -1269,7 +1269,7 @@ game/monster_800FC560.s:
 game/fn_800FC5F8.c:
 	.text       start:0x800FC5F8 end:0x800FC600
 
-game/monster_800FC600.s:
+game/monster_800FC600.c:
 	.text       start:0x800FC600 end:0x800FC63C
 
 game/fn_800FC63C.c:
