@@ -354,7 +354,106 @@ game/fn_80033080.s:
 	.ctors      start:0x80267A9C end:0x80267AA0
 
 game/btlanm_800330F8.s:
-	.text       start:0x800330F8 end:0x80055C70
+	.text       start:0x800330F8 end:0x800331D4
+
+game/btlanm_800331D4_band.c:
+	.text       start:0x800331D4 end:0x80033418
+
+game/btlanm_80033418.s:
+	.text       start:0x80033418 end:0x80034068
+
+game/btlanm_80034068.c:
+	.text       start:0x80034068 end:0x80034130
+
+game/btlanm_80034130.s:
+	.text       start:0x80034130 end:0x80036984
+
+game/fn_80036984.c:
+	.text       start:0x80036984 end:0x80036998
+
+game/btlanm_80036998.s:
+	.text       start:0x80036998 end:0x80036FC4
+
+game/fn_80036FC4.c:
+	.text       start:0x80036FC4 end:0x80036FD0
+
+game/btlanm_80036FD0.s:
+	.text       start:0x80036FD0 end:0x80037814
+
+game/fn_80037814.c:
+	.text       start:0x80037814 end:0x80037818
+
+game/btlanm_80037818.s:
+	.text       start:0x80037818 end:0x80037BBC
+
+game/fn_80037BBC.c:
+	.text       start:0x80037BBC end:0x80037BD0
+
+game/btlanm_80037BD0.s:
+	.text       start:0x80037BD0 end:0x8003C56C
+
+game/btlanm_8003C56C.c:
+	.text       start:0x8003C56C end:0x8003C6BC
+
+game/btlanm_8003C6BC.s:
+	.text       start:0x8003C6BC end:0x8003D538
+
+game/btlanm_8003D538.c:
+	.text       start:0x8003D538 end:0x8003D70C
+
+game/btlanm_8003D70C.s:
+	.text       start:0x8003D70C end:0x8003DAC4
+
+game/btlanm_8003DAC4.s:
+	.text       start:0x8003DAC4 end:0x8003DC80
+
+game/btlanm_8003DC80.c:
+	.text       start:0x8003DC80 end:0x8003DDF8
+
+game/btlanm_8003DDF8.s:
+	.text       start:0x8003DDF8 end:0x8003EA24
+
+game/fn_8003EA24.c:
+	.text       start:0x8003EA24 end:0x8003EA84
+
+game/btlanm_8003EA84.s:
+	.text       start:0x8003EA84 end:0x8003F1AC
+
+game/btlanm_8003F1AC.c:
+	.text       start:0x8003F1AC end:0x8003F224
+
+game/btlanm_8003F224.s:
+	.text       start:0x8003F224 end:0x80049A3C
+
+game/btlanm_80049A3C_band.c:
+	.text       start:0x80049A3C end:0x80049D84
+
+game/fn_80049D84.s:
+	.text       start:0x80049D84 end:0x80049DA4
+
+game/btlanm_80049DA4_band.c:
+	.text       start:0x80049DA4 end:0x80049E24
+
+game/btlanm_80049E24.s:
+	.text       start:0x80049E24 end:0x800535B0
+
+game/btlanm_800535B0.c:
+	.text       start:0x800535B0 end:0x80053680
+
+game/btlanm_80053680.s:
+	.text       start:0x80053680 end:0x800536B0
+
+game/btlanm_800536B0.c:
+	.text       start:0x800536B0 end:0x8005381C
+
+game/btlanm_8005381C.s:
+	.text       start:0x8005381C end:0x80053D84
+
+game/btlanm_80053D84.c:
+	.text       start:0x80053D84 end:0x80053F68
+
+game/btlanm_80053F68.s:
+	.text       start:0x80053F68 end:0x80055C70
 
 game/fn_80055C70.c:
 	.text       start:0x80055C70 end:0x80055C74
