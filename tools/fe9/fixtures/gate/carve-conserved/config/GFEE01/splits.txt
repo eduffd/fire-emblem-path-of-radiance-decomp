@@ -1,0 +1,9 @@
+game/carved_a.s:
+	.text       start:0x80010000 end:0x80010060
+
+game/carved_b.c:
+	.text       start:0x80010060 end:0x800100C0
+
+game/carved.c:
+	.text       start:0x800100C0 end:0x80010100
+

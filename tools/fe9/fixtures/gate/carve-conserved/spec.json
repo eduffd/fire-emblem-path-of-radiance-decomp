@@ -1,0 +1,27 @@
+{
+  "defect": "drain24 1: double report.stem prefixing mangled carve keys, false-FAILing a conserved carve on lanes 4/7",
+  "fix": "e675958 490b706",
+  "wt": "wt",
+  "changed_paths": [
+    "src/game/carved_a.s",
+    "src/game/carved_b.c",
+    "src/game/carved.c"
+  ],
+  "expect": [
+    {
+      "lane": "lane4_no_regressions",
+      "status": "PASS",
+      "detail_contains": [
+        "0 regressions",
+        "1 carve-conserved"
+      ]
+    },
+    {
+      "lane": "lane7_coverage",
+      "status": "PASS",
+      "detail_contains": [
+        "conserved/gained"
+      ]
+    }
+  ]
+}

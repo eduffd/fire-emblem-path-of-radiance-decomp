@@ -1,0 +1,31 @@
+{
+  "measures": {
+    "matched_code": "800",
+    "total_code": "32905780",
+    "total_units": "4375"
+  },
+  "units": [
+    {
+      "name": "main/game/big_a",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/big_a.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 78.12,
+        "matched_code": "600"
+      }
+    },
+    {
+      "name": "main/game/big",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/big.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 78.12,
+        "matched_code": "200"
+      }
+    }
+  ]
+}

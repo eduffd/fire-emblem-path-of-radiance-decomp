@@ -1,0 +1,42 @@
+{
+  "measures": {
+    "matched_code": "206",
+    "total_code": "32905780",
+    "total_units": "4375"
+  },
+  "units": [
+    {
+      "name": "main/game/carved_a",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/carved_a.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 62.5,
+        "matched_code": "60"
+      }
+    },
+    {
+      "name": "main/game/carved_b",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/carved_b.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "matched_code": "96"
+      }
+    },
+    {
+      "name": "main/game/carved",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/carved.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 78.12,
+        "matched_code": "50"
+      }
+    }
+  ]
+}

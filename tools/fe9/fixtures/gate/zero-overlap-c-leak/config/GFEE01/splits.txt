@@ -1,0 +1,6 @@
+game/leaky.s:
+	.text       start:0x80030300 end:0x80030400
+
+game/elsewhere.c:
+	.text       start:0x80030800 end:0x80030B00
+

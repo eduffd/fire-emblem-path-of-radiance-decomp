@@ -1,0 +1,6 @@
+game/big_a.s:
+	.text       start:0x80020000 end:0x80020300
+
+game/big.s:
+	.text       start:0x80020300 end:0x80020400
+
