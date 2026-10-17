@@ -8,13 +8,21 @@ fleet entry: it sha-validates the dump BEFORE linking it, refuses a tracked
 path named `orig`, installs the commit hooks (refusing with the install
 command if that fails), keeps build/GFEE01 private, and writes one
 gitignored .fe9-worktree.json record per worktree. `list` derives the
-inventory by globbing those records; there is no parent-side registry.
+inventory from those records plus the git-side registrations under the
+fleet dir (a registration whose directory is gone has no record left to
+read, since the record lives inside the worktree); there is no
+parent-side registry.
 
 Usage:
   python3 -m tools.fe9.worktree new <name> [--base REF] [--no-warm] [--detach]
   python3 -m tools.fe9.worktree list
   python3 -m tools.fe9.worktree remove <name> [--discard]
+  python3 -m tools.fe9.worktree remove --purge
   python3 -m tools.fe9.worktree provision --dol <path/to/main.dol>
+
+`remove --purge` clears every fleet registration whose directory no
+longer exists and prints each one it removed; it never touches a
+worktree whose directory exists.
 
 `new` warms by default (--no-warm skips): a cold build is seconds, and
 commit-time checks want a warm tree. Two parallel warm runs can trip a
@@ -209,21 +217,123 @@ def _print_brief(wt: Path, rec: dict, fresh: bool) -> None:
           "build/GFEE01/obj (dtk reference objects)")
 
 
+def _registered(root: Path) -> dict[str, str]:
+    """Every git-registered worktree: path -> branch ("(detached)" if bare
+    HEAD). The git-side half of the inventory, kept in sync by git itself."""
+    rc, out = sh(["git", "-C", root, "worktree", "list", "--porcelain"])
+    if rc != 0:
+        refuse(f"cannot list git worktrees: {out[:200]}")
+    reg: dict[str, str] = {}
+    path = None
+    for line in out.splitlines():
+        if line.startswith("worktree "):
+            path = line[len("worktree "):]
+            reg[path] = "(detached)"
+        elif line.startswith("branch ") and path:
+            reg[path] = line[len("branch "):].removeprefix("refs/heads/")
+    return reg
+
+
+def _age(created) -> str:
+    if not created:
+        return "unknown"
+    try:
+        then = time.mktime(time.strptime(created, "%Y-%m-%dT%H:%M:%S"))
+    except ValueError:
+        return "unknown"
+    secs = max(0, int(time.time() - then))
+    for unit, div in (("d", 86400), ("h", 3600), ("m", 60)):
+        if secs >= div:
+            return f"{secs // div}{unit}"
+    return f"{secs}s"
+
+
+def _dirty_state(wt: Path) -> str:
+    """Tracked-change dirtiness, same check `remove` gates on."""
+    rc, out = sh(["git", "-C", wt, "status", "--porcelain",
+                  "--untracked-files=no"])
+    if rc != 0:
+        return "unknown"
+    return "dirty" if out.strip() else "clean"
+
+
 def list_worktrees(root: Path = ROOT) -> list[dict]:
-    out = []
+    """One row per fleet worktree, from two stores: the in-dir record (has
+    age/base/dump) and the git registration (has existence; survives the
+    directory itself being deleted). Rows are keyed by realpath so the two
+    sources join."""
+    registered = _registered(root)
+    reg_real = {os.path.realpath(p): (p, b) for p, b in registered.items()}
+    fleet_prefix = str((root / FLEET).resolve()) + os.sep
+    rows: list[dict] = []
+    seen: set[str] = set()
     for rec_path in sorted((root / FLEET).glob(f"*/{RECORD}")):
         rec = _read_record(rec_path.parent) or {}
-        rec["path"] = str(rec_path.parent)
-        rec["present"] = (rec_path.parent / ".git").exists()
-        out.append(rec)
-    return out
+        rp = os.path.realpath(rec_path.parent)
+        seen.add(rp)
+        rows.append({
+            "name": rec.get("name", rec_path.parent.name),
+            "branch": rec.get("branch", ""),
+            "base": rec.get("base", ""),
+            "dump_mode": rec.get("dump_mode", "unknown"),
+            "created": rec.get("created"),
+            "record": True,
+            "path": str(rec_path.parent),
+            "exists": os.path.lexists(rec_path.parent),
+            "registered": rp in reg_real,
+        })
+    for rp, (rpath, branch) in sorted(reg_real.items()):
+        if rp in seen or not rp.startswith(fleet_prefix):
+            continue
+        # nested fleet worktrees (a worktree inside a worktree) keep their
+        # record at their own root; the depth-1 glob never reaches it
+        rec = _read_record(Path(rpath)) or {}
+        rows.append({
+            "name": rec.get("name", Path(rpath).name),
+            "branch": rec.get("branch", branch),
+            "base": rec.get("base", ""),
+            "dump_mode": rec.get("dump_mode", "unknown"),
+            "created": rec.get("created"),
+            "record": bool(rec),
+            "path": rpath, "exists": os.path.lexists(rpath),
+            "registered": True,
+        })
+    return rows
+
+
+def purge(root: Path = ROOT) -> None:
+    """Remove registrations whose directory is gone. The record lives inside
+    the worktree, so a deleted directory leaves only the git-side
+    registration behind; deleting that here is the store-side half. A
+    directory that exists is never touched."""
+    registered = _registered(root)
+    fleet_prefix = str((root / FLEET).resolve()) + os.sep
+    stale = []
+    for p in registered:
+        if os.path.realpath(p).startswith(fleet_prefix) \
+                and not os.path.lexists(p):
+            stale.append(p)
+    stale.sort()
+    if not stale:
+        print("nothing to purge: every fleet worktree directory exists")
+        return
+    for path in stale:
+        rc, out = sh(["git", "-C", root, "worktree", "remove", "--force",
+                      path])
+        if rc != 0:
+            refuse(f"could not purge {path}:\n{out}")
+        print(f"purged {path} (registration removed: directory gone)")
 
 
 def remove(name: str, discard: bool = False, root: Path = ROOT) -> None:
     wt = root / FLEET / name
     if not wt.is_dir() or _read_record(wt) is None:
+        gone = not wt.is_dir()
         refuse(f"{wt} is not a fleet worktree (no {RECORD}); refusing to "
-               "remove something this tool did not create")
+               "remove something this tool did not create"
+               + ("" if not gone else
+                  "\nif the directory was deleted, `remove --purge` clears "
+                  "the leftover registration"))
     if not discard:
         rc, out = sh(["git", "-C", wt, "status", "--porcelain",
                       "--untracked-files=no"])
@@ -379,20 +489,37 @@ def main(argv: list[str]) -> int:
             print(f"no fleet worktrees (no */{RECORD} under {FLEET}/)")
             return 0
         for r in rows:
-            state = "" if r.get("present") else "  [MISSING worktree]"
+            if not r["exists"]:
+                state = "  [GONE]"
+            elif not r["registered"]:
+                state = "  [UNREGISTERED]"
+            elif not r["record"]:
+                state = "  [no record]"
+            else:
+                state = ""
+            dirty = (_dirty_state(Path(r["path"]))
+                     if r["exists"] and r["registered"] else "unknown")
             print(f"  {r['name']:<16} {r.get('branch',''):<24} base "
-                  f"{r.get('base','')}  dump={r.get('dump_mode')}  "
-                  f"{r['path']}{state}")
+                  f"{r.get('base','') or '?'}  age {_age(r.get('created'))}"
+                  f"  {dirty}  dump={r.get('dump_mode')}  {r['path']}{state}")
         return 0
     if cmd == "remove":
-        name, discard = None, False
+        name, discard, do_purge = None, False, False
         for a in rest:
             if a == "--discard":
                 discard = True
+            elif a == "--purge":
+                do_purge = True
             else:
                 name = a
+        if do_purge:
+            if name:
+                refuse("usage: worktree remove --purge  (or: "
+                       "worktree remove <name> [--discard])")
+            return purge()
         if not name:
-            refuse("usage: worktree remove <name> [--discard]")
+            refuse("usage: worktree remove <name> [--discard]  |  "
+                   "worktree remove --purge")
         remove(name, discard)
         return 0
     if cmd == "provision":
