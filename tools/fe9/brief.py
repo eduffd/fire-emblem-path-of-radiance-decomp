@@ -1,8 +1,8 @@
 """Derive a dispatch brief's figures (PT4): the coordinator pastes tool output.
 
-Usage: python3 -m tools.fe9.brief [root] <target> [--json]
+Usage: python3 -m tools.fe9.brief <target> [--json]
                        [--verify-staged FILE ...]
-       python3 -m tools.fe9.brief [root] --list
+       python3 -m tools.fe9.brief --list
 
 <target> is a unit name (or its path stem), a gap index "gap:N" (1-based,
 largest-first, the same order status --json prints), or a 0xVMA. --list
@@ -188,8 +188,6 @@ def render_list(m: dict | None, us: registry.UnitSet) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="python3 -m tools.fe9.brief", description=__doc__.splitlines()[0])
-    ap.add_argument("root", nargs="?", default=".",
-                    help="repo root (default: cwd)")
     ap.add_argument("target", nargs="?",
                     help="unit name | gap:N | 0xVMA")
     ap.add_argument("--json", action="store_true")
@@ -202,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.target is None and not args.list and not args.verify_staged:
         ap.print_usage(sys.stderr)
         return 2
-    root = Path(args.root)
+    root = Path(__file__).resolve().parent.parent.parent
     if args.list:
         m, us = _load(root)
         out = render_list(m, us)

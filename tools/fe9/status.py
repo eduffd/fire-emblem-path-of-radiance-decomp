@@ -8,9 +8,13 @@ Everything is derived; nothing here is hand-synced:
 The global report.json total is the headline byte truth; the claims join is
 the self-consistency check (sum of claimed units' matched_code must equal it).
 
-Usage: python3 -m tools.fe9.status [--json | --update-readme |
-                                   --unit NAME|VMA|SYMBOL]
-       configure.py progress delegates here (same output).
+Usage: python3 -m tools.fe9.status [--json] [--update-readme]
+       python3 -m tools.fe9.status --unit NAME|VMA|SYMBOL [--json]
+
+An unresolved --unit query exits 2 naming the query (a scripted caller
+must never read a 0 that answered nothing); --json with --unit prints
+that unit's payload as JSON. configure.py progress delegates here (same
+output).
 """
 import argparse
 import hashlib
@@ -247,52 +251,69 @@ def _decisions_mentions(root: Path, needles) -> list:
             if any(n in r.text.lower() for n in low)]
 
 
-def render_unit(root: Path, query: str) -> str:
+def unit_payload(root: Path, query: str) -> dict | None:
+    """The --unit payload: resolution, claims, measurement, DECISIONS rows.
+    None when the query resolves to nothing; the caller owns that exit."""
     us, rep = _load_model(root)
     sym_path = root / "config/GFEE01/symbols.txt"
     symbols = load_symbols(sym_path) if sym_path.exists() else {}
     u, how, vma = _resolve_unit(us, symbols, query)
     if u is None:
-        return (f"{query!r} resolves to nothing: try a unit name from "
-                f"status, a VMA (0x...), or a symbol name from "
-                f"config/GFEE01/symbols.txt")
-    lines = [f"Unit: {u.name}",
-             f"  state: {u.status}  (resolved via {how})"]
-    total = 0
-    for r in u.regions:
-        size = r.end - r.start
-        total += size
-        lines.append("  " + _region({"section": r.section,
-                                     "start": f"0x{r.start:X}",
-                                     "end": f"0x{r.end:X}", "size": size}))
-    if total:
-        lines.append(f"  bytes: {_b(total)} claimed")
+        return None
+    regions = [{"section": r.section, "start": f"0x{r.start:X}",
+                "end": f"0x{r.end:X}", "size": r.end - r.start}
+               for r in u.regions]
+    p = {"unit": u.name, "state": u.status, "resolved_via": how,
+         "regions": regions,
+         "claimed_bytes": sum(r["size"] for r in regions)}
     m = rep.unit(report.stem(u.name))
     if m is not None and u.status in ("matched", "partial") \
             and m.fuzzy_match_percent is not None:
-        lines.append(f"  measured: {m.fuzzy_match_percent:.3f}% "
-                     f"({m.matched_code} matched bytes; "
-                     f"build/GFEE01/report.json)")
+        p["measured"] = {"percent": m.fuzzy_match_percent,
+                         "matched_code": m.matched_code,
+                         "source": "build/GFEE01/report.json"}
     ann = registry.load_annotations(root).get(u.name, {})
     if ann.get("documented_diffs"):
         offs = ann["documented_diffs"]
-        vmas = _delta_vmas(root, offs)
-        lines.append(
-            f"  documented delta: {len(offs)} bytes (DOL file offsets "
-            f"{', '.join(f'0x{o:X}' for o in offs)}"
-            + (f"; VMAs {', '.join(f'0x{v:X}' for v in vmas)}"
-               if vmas else "")
-            + f"): {ann.get('diff_note', '')}")
+        p["documented_delta"] = {
+            "bytes": len(offs),
+            "file_offsets": [f"0x{o:X}" for o in offs],
+            "vmas": [f"0x{v:X}" for v in _delta_vmas(root, offs)],
+            "note": ann.get("diff_note", "")}
     needles = [query, u.name, report.stem(u.name)]
     if vma is not None:
         needles.append(f"0x{vma:X}")
-    hits = _decisions_mentions(root, needles)
-    if hits:
+    p["decisions_rows"] = [{"row": n, "text": what}
+                           for n, what in _decisions_mentions(root, needles)]
+    return p
+
+
+def render_unit(p: dict) -> str:
+    lines = [f"Unit: {p['unit']}",
+             f"  state: {p['state']}  (resolved via {p['resolved_via']})"]
+    for r in p["regions"]:
+        lines.append("  " + _region(r))
+    if p["claimed_bytes"]:
+        lines.append(f"  bytes: {_b(p['claimed_bytes'])} claimed")
+    if "measured" in p:
+        m = p["measured"]
+        lines.append(f"  measured: {m['percent']:.3f}% "
+                     f"({m['matched_code']} matched bytes; "
+                     f"{m['source']})")
+    if "documented_delta" in p:
+        d = p["documented_delta"]
+        lines.append(
+            f"  documented delta: {d['bytes']} bytes (DOL file offsets "
+            f"{', '.join(d['file_offsets'])}"
+            + (f"; VMAs {', '.join(d['vmas'])}" if d['vmas'] else "")
+            + f"): {d['note']}")
+    if p["decisions_rows"]:
+        hits = p["decisions_rows"]
         lines.append("  DECISIONS rows mentioning it: "
-                     + ", ".join(str(n) for n, _ in hits))
-        for n, what in hits[:6]:
-            what = what[:110].replace("\t", " ")
-            lines.append(f"    row {n}: {what}")
+                     + ", ".join(str(h["row"]) for h in hits))
+        for h in hits[:6]:
+            what = h["text"][:110].replace("\t", " ")
+            lines.append(f"    row {h['row']}: {what}")
         if len(hits) > 6:
             lines.append(f"    ... and {len(hits) - 6} more")
     return "\n".join(lines)
@@ -316,11 +337,27 @@ def render_text(m: dict) -> str:
     out.append("")
     out.append(f"Matched code: {_b(m['matched_code'])} / {_b(m['total_code'])} "
                f"({m['matched_percent']:.2f}%)  [build/GFEE01/report.json]")
+    if m["stale"]:
+        s = m["stale"]
+        out.append(f"STALE: the headline percent above is invalidated: "
+                   f"build/GFEE01/report.json is out of date per the "
+                   f"build-graph oracle ({s['oracle']}; "
+                   f"report {s.get('report_mtime', '?')}"
+                   + (f", dol {s['dol_mtime']}" if 'dol_mtime' in s else "")
+                   + (f", {s['pending']} edges pending" if 'pending' in s else "")
+                   + (f"; oracle error: {s['oracle_error']}"
+                      if 'oracle_error' in s else "")
+                   + f"): run: {s['fix']}")
     c = m["consistency"]
-    out.append(f"Claims tile the DOL code rows: {_b(c['claimed_code_bytes'])} "
-               f"claimed + {_b(c['unclaimed_code_bytes'])} unclaimed = "
-               f"{_b(c['tiled_code_bytes'])} "
-               f"(objdiff total_code differs by {c['objdiff_total_delta']}B)")
+    tile = (f"Claims tile the DOL code rows: {_b(c['claimed_code_bytes'])} "
+            f"claimed + {_b(c['unclaimed_code_bytes'])} unclaimed + "
+            f"{_b(c['unclaimable_code_bytes'])} unclaimable = "
+            f"{_b(c['tiled_code_bytes'])}")
+    if c["objdiff_total_delta"]:
+        tile += (f" (objdiff total_code differs by "
+                 f"{c['objdiff_total_delta']:+d}B: objdiff counts "
+                 f"relocated words, not bytes; the relink owns byte truth)")
+    out.append(tile)
     if c["report_delta"]:
         out.append(f"!!! CONSISTENCY WARNING: claimed units' matched_code "
                    f"sums to {_b(c['measured_matched'])}, "
@@ -377,25 +414,18 @@ def render_text(m: dict) -> str:
     if seal["state"] == "match":
         out.append("seal: match")
     elif seal["state"] == "drifted":
-        out.append("seal: drifted (run dol_check.py --relink)")
+        out.append("seal: drifted (run "
+                   ".claude/skills/verify/scripts/dol_check.py --relink; "
+                   "if PASS, re-seal with python3 -m tools.fe9.seal)")
     else:
         out.append("seal: unknown (config/GFEE01/build.sha1 or the built DOL "
                    "is absent)")
-    if m["stale"]:
-        s = m["stale"]
-        out.append("")
-        out.append(f"STALE: build/GFEE01/report.json is out of date per the "
-                   f"build-graph oracle ({s['oracle']}; "
-                   f"report {s.get('report_mtime', '?')}"
-                   + (f", dol {s['dol_mtime']}" if 'dol_mtime' in s else "")
-                   + (f", {s['pending']} edges pending" if 'pending' in s else "")
-                   + (f"; oracle error: {s['oracle_error']}"
-                      if 'oracle_error' in s else "")
-                   + f"): run: {s['fix']}")
     return "\n".join(out)
 
 
 def render_readme(m: dict) -> str:
+    """The README status-block body, between the markers (the markers
+    themselves are update_readme's / docgen's)."""
     b = m["breakdown"]
     c = m["consistency"]
     partial = ", ".join(d["unit"] for d in m["documented_deltas"])
@@ -415,7 +445,7 @@ def render_readme(m: dict) -> str:
         unclaimed += (f" (largest {largest['section']} "
                       f"{largest['start']}-{largest['end']}, "
                       f"{_b(largest['size'])})")
-    out = [README_START, README_RULE, "",
+    out = [README_RULE, "",
            f"Matched code: **{_b(m['matched_code'])} / {_b(m['total_code'])} "
            f"({m['matched_percent']:.2f}%)** of the DOL "
            f"(`build/GFEE01/report.json`).",
@@ -426,15 +456,14 @@ def render_readme(m: dict) -> str:
            f"unclaimable ({unclaimable}), {b['dead']['units']} dead, and "
            f"{unclaimed}.",
            "",
-           "Live breakdown: `python3 configure.py progress`.",
-           README_END]
+           "Live breakdown: `python3 configure.py progress`."]
     return "\n".join(out)
 
 
 def update_readme(m: dict, root: Path) -> None:
     path = root / "README.md"
     text = path.read_text()
-    block = render_readme(m)
+    block = "\n".join([README_START, render_readme(m), README_END])
     has_start = README_START in text
     has_end = README_END in text
     if has_start and has_end:
@@ -455,7 +484,13 @@ def update_readme(m: dict, root: Path) -> None:
 def run(root: Path, json_out: bool = False, update: bool = False,
         unit: str | None = None) -> None:
     if unit:
-        print(render_unit(root, unit))
+        p = unit_payload(root, unit)
+        if p is None:
+            print(f"status: {unit!r} resolves to nothing: try a unit name "
+                  f"from status, a VMA (0x...), or a symbol name from "
+                  f"config/GFEE01/symbols.txt", file=sys.stderr)
+            raise SystemExit(2)
+        print(json.dumps(p, indent=2) if json_out else render_unit(p))
         return
     m = derive(root)
     if update:
@@ -470,14 +505,14 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".",
                     help="repo root (default: cwd)")
-    group = ap.add_mutually_exclusive_group()
-    group.add_argument("--json", action="store_true",
-                       help="print the status model as JSON")
-    group.add_argument("--update-readme", action="store_true",
-                       help="rewrite the README.md status block")
-    group.add_argument("--unit", metavar="NAME|VMA|SYMBOL",
-                       help="resolve one unit: its claim, state, bytes, "
-                            "and DECISIONS rows that mention it")
+    ap.add_argument("--json", action="store_true",
+                    help="print the status model as JSON")
+    ap.add_argument("--update-readme", action="store_true",
+                    help="rewrite the README.md status block")
+    ap.add_argument("--unit", metavar="NAME|VMA|SYMBOL",
+                    help="resolve one unit: its claim, state, bytes, "
+                         "and DECISIONS rows that mention it (exits 2 "
+                         "naming the query when it resolves to nothing)")
     args = ap.parse_args(argv)
     run(Path(args.root), json_out=args.json, update=args.update_readme,
         unit=args.unit)

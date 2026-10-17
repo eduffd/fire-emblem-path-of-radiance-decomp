@@ -1,6 +1,6 @@
 """Re-verify a batch's claimed EXACTs (P1 structural fix).
 
-Usage: python3 -m tools.fe9.audit_claims [root] <verdicts.tsv> <objects-dir>
+Usage: python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>
                                         [--o2dol PATH]
 
 The verdicts TSV has one claim per row, whitespace-split:
@@ -16,10 +16,17 @@ three ways a finishing agent's "EXACT" contradicts its own artifacts
 EXACT claim is honored; each bad claim is named on its own line. Rows
 claiming anything else are counted as recorded and skipped.
 
+A relink-required refusal (o2dol exit 2) is none of those: o2dol is
+saying it cannot own the verdict at all, not that the claim is wrong.
+The row prints as RELINK-REQUIRED with the refusal reason and the audit
+continues; the accept path for such a claim is
+.claude/skills/verify/scripts/dol_check.py --relink.
+
 This replaces the trail's prose POLICY line: re-verification is a command
 the coordinator runs, not a paragraph it rereads.
 """
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -48,11 +55,22 @@ def _parse_tsv(path: Path) -> list[tuple[str, str, str]]:
     return rows
 
 
-def _run_o2dol(o2dol: Path, obj: Path, root: Path) -> dict[str, str]:
-    """name -> 'EXACT' or the miss detail, from one o2dol run."""
+def _run_o2dol(o2dol: Path, obj: Path,
+               root: Path) -> tuple[dict[str, str], str | None]:
+    """(name -> 'EXACT' or the miss detail) from one o2dol run, plus the
+    relink-required refusal detail when o2dol exits 2 (it owns no verdict
+    for this object)."""
     r = subprocess.run(
         [sys.executable, str(o2dol), str(obj), "--mask"],
         capture_output=True, text=True, cwd=str(root))
+    if r.returncode == 2:
+        for line in r.stdout.splitlines():
+            m = re.search(r"relink required \((.*)\);", line)
+            if m:
+                return {}, m.group(1)
+        raise InputError(
+            f"o2dol refused {obj.name} (rc=2) without a 'relink required "
+            f"(...)' line: {(r.stdout or r.stderr).strip()[:300]}")
     if r.returncode != 0 or not r.stdout.strip():
         raise InputError(
             f"o2dol failed on {obj.name} (rc={r.returncode}): "
@@ -63,11 +81,11 @@ def _run_o2dol(o2dol: Path, obj: Path, root: Path) -> dict[str, str]:
         if len(parts) >= 2 and parts[0] in ("EXACT", "miss"):
             out[parts[1]] = _VERIFIED if parts[0] == "EXACT" \
                 else line.strip()
-    return out
+    return out, None
 
 
 def audit(root: Path, tsv: Path, objects_dir: Path,
-          o2dol: Path) -> tuple[list[str], int, int]:
+          o2dol: Path) -> tuple[list[str], int, int, list[str]]:
     if not tsv.exists():
         raise InputError(f"verdicts TSV {tsv} does not exist")
     if not objects_dir.is_dir():
@@ -77,9 +95,10 @@ def audit(root: Path, tsv: Path, objects_dir: Path,
     if not o2dol.exists():
         raise InputError(f"o2dol not found at {o2dol}")
     rows = _parse_tsv(tsv)
-    cache: dict[str, dict[str, str]] = {}
+    cache: dict[str, tuple[dict[str, str], str | None]] = {}
     overclaims = []
-    verified = skipped = 0
+    refusals = []
+    verified = skipped = refused = 0
     for fn, obj_name, verdict in rows:
         if verdict != _VERIFIED:
             skipped += 1
@@ -92,8 +111,15 @@ def audit(root: Path, tsv: Path, objects_dir: Path,
             continue
         if obj_name not in cache:
             cache[obj_name] = _run_o2dol(o2dol, obj, root)
-        result = cache[obj_name]
-        if fn not in result:
+        result, refusal = cache[obj_name]
+        if refusal is not None:
+            refusals.append(
+                f"RELINK-REQUIRED {fn}: {obj_name}: o2dol refused "
+                f"({refusal}); not an overclaim, but o2dol owns no verdict "
+                f"here — accept via "
+                f".claude/skills/verify/scripts/dol_check.py --relink")
+            refused += 1
+        elif fn not in result:
             overclaims.append(
                 f"OVERCLAIM {fn}: claimed {_VERIFIED} but {obj_name} does "
                 f"not define it (o2dol saw: "
@@ -104,21 +130,19 @@ def audit(root: Path, tsv: Path, objects_dir: Path,
                 f"{result[fn]}")
         else:
             verified += 1
-    return overclaims, verified, skipped
+    return overclaims, verified, skipped, refusals
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="python3 -m tools.fe9.audit_claims",
         description=__doc__.splitlines()[0])
-    ap.add_argument("root", nargs="?", default=".",
-                    help="repo root (default: cwd)")
     ap.add_argument("tsv", help="verdicts TSV: '<function> <object> <verdict>'")
     ap.add_argument("objects_dir", help="directory holding the batch's .o files")
     ap.add_argument("--o2dol", default="tools/o2dol.py",
                     help="path to tools/o2dol.py (default: repo tool)")
     args = ap.parse_args(argv)
-    root = Path(args.root)
+    root = Path(__file__).resolve().parent.parent.parent
     try:
         return _run(args, root)
     except InputError as e:
@@ -130,12 +154,19 @@ def _run(args, root: Path) -> int:
     o2dol = Path(args.o2dol)
     if not o2dol.is_absolute():
         o2dol = root / o2dol
-    overclaims, verified, skipped = audit(
-        root, Path(args.tsv), Path(args.objects_dir), o2dol)
-    for o in overclaims:
+    tsv = Path(args.tsv)
+    if not tsv.is_absolute():
+        tsv = root / tsv
+    objects_dir = Path(args.objects_dir)
+    if not objects_dir.is_absolute():
+        objects_dir = root / objects_dir
+    overclaims, verified, skipped, refusals = audit(
+        root, tsv, objects_dir, o2dol)
+    for o in refusals + overclaims:
         print(o)
     print(f"{verified} EXACT claim(s) verified, {skipped} non-EXACT row(s) "
-          f"recorded, {len(overclaims)} overclaim(s)")
+          f"recorded, {len(refusals)} relink-required refusal(s), "
+          f"{len(overclaims)} overclaim(s)")
     return 1 if overclaims else 0
 
 
