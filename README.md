@@ -17,7 +17,7 @@ assembly; you must provide your own dump of the game.
 
 Matched code: **2,265,208B / 2,508,816B (90.29%)** of the DOL (`build/GFEE01/report.json`).
 
-1036 matched units, 0 partial, 1 parked (DolphinSDK/EXI.c: 6,900B claimed), 2 unclaimable (init_tail_80005544, text_tail_80267A7C), 11 dead, and 0B unclaimed across 0 ranges.
+1042 matched units, 0 partial, 1 parked (DolphinSDK/EXI.c: 6,900B claimed), 2 unclaimable (init_tail_80005544, text_tail_80267A7C), 11 dead, and 0B unclaimed across 0 ranges.
 
 Live breakdown: `python3 configure.py progress`.
 <!-- status:end -->
