@@ -2133,7 +2133,13 @@ game/fn_8014CF10.c:
 	.text       start:0x8014CF10 end:0x8014CF48
 
 game/monster_8014CF10.s:
-	.text       start:0x8014CF48 end:0x80203778
+	.text       start:0x8014CF48 end:0x8014D204
+
+game/monster_8014CF10_d20.c:
+	.text       start:0x8014D204 end:0x8014D2CC
+
+game/monster_8014D2CC.s:
+	.text       start:0x8014D2CC end:0x80203778
 	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
