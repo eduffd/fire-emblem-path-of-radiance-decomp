@@ -1,0 +1,12 @@
+void fn_800C40F4(unsigned char* arg0) {
+    arg0[0x00] = 0;
+    arg0[0x01] = 0;
+    arg0[0x13] = 0;
+    arg0[0x12] = 0;
+    arg0[0x11] = 0;
+    arg0[0x10] = 0;
+    arg0[0x16] = 0x80;
+    arg0[0x15] = 0x80;
+    arg0[0x14] = 0x80;
+    arg0[0x17] = 0xFF;
+}

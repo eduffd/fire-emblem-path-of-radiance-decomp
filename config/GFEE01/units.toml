@@ -136,3 +136,70 @@ evidence = "DECISIONS row 167 (dtk rewrites any claim here back to empty; dol_ch
 range = ".text 0x80267A7C-0x80267A80"
 reason = "not claimable and needs no claim: 4B of zeros after GBAKey's final blr (0x80267A7C is 0x4e800020), DOL section-alignment padding that ends .text at the 0x20-aligned 0x80267A80; no dtk auto fragment owns it and a TU cannot claim bytes with no owning object fragment"
 evidence = "DECISIONS row 169 (documented as the last of 5 unclaimed ranges, bounded by row 158 GBAKey end 0x80267A7C and the row-17 cpp .ctors claim at 0x80267A80); DOL bytes read 00000000"
+
+# Fleet g11 (asm->c): parked function-level residuals inside the
+# monster_800C40F4 band; the surrounding slices landed byte-exact.
+["game/monster_800C418C.s"]
+status = "parked"
+reason = "fn_800C418C (180B, nested list-walk calling varargs no-op shim): every C shape buffers the @ha/@l materialization of the extern-string local through r0 plus a trailing mr (obj 184B vs dol 180B) whenever the string local is not the only NV; 10 decl-order/statement/struct-shape variants tried, colors and all loop-body words exact"
+evidence = "DECISIONS row (fleet g11 2026-10-15): o2dol --mask 0/1 with single 4B prologue delta across all variants"
+
+["game/monster_800C40F4.s"]
+status = "partial"
+reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted; run-F walls: fn_800C4588 (48B) - DOL computes the 2nd call arg (addi r4, r3, -0x20) before the 1st arg load clobbers r3 with no arg0 copy, every source form copies arg0 via or.-record and evaluates the load first (3 word diffs); fn_800C4664 (56B) - DOL keeps the lbl_80367868 pointer in r5 and the walked node in r4, every form swaps them (8 word diffs)"
+evidence = "DECISIONS rows (fleet g11 2026-10-15 bucket 1; 2026-10-16 run-F)"
+
+["game/monster_800DF41C.s"]
+status = "parked"
+reason = "residual of two walled functions (fn_800DF50C 120B, fn_800DF584 92B): DF50C const-freg coloring - DOL keeps 4 sdata float consts live in distinct f-regs (f3/f2/f1/f0 front-loaded) but every source form tried (decl orders, init-vs-assign, split head/tail locals) pins the most-used const to f0; DF584 guarded vtable call: the 0x38-load pointer temp is r5 in DOL, r4 in every placement of the temp (register local, plain local, unused param, decl-order variants). fn_800DF494 (120B) was cracked after this entry was written (const-assign statements interleaved between stores + reversed decl order) and landed as fn_800DF494.c"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C8D58.s"]
+status = "parked"
+reason = "fn_800C8D58 (116B, table-index element copy): the element-pointer sum (base + idx*0x38) lands in r5 (the table ptr's reg) in the DOL but in r4 in every source shape tried (separate src var, src-first decl, tbl reuse, off temp, base temp) - allocator reuses the idx/base reg instead of the table reg"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C8F70.s"]
+status = "parked"
+reason = "fn_800C908C (148B, strcpy + 32B struct copy at +0x40 + fn_800C802C(arg0,0)): the 8-word copy is scheduled 1-deep pipelined in the DOL (lwz r5/lwz r0 alternating with the next load hoisted between stores) but every source form compiles 2-deep batched (load,load,store,store) or 8B larger: 32B struct assign (int[8] and 8 named ints), two 16B assigns, memcpy inline, and an unrolled loop - per-function code is otherwise exact (obj 404B vs claim 396B in the same TU; also do NOT put fn_800CA5FC/fn_800CA61C in one TU: mwcc inlines the 32B callee and grows the caller by 8B, so these landed as separate TUs)"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C9ABC.s"]
+status = "parked"
+reason = "contains fn_800C9B6C (88B) walled on prologue schedule + CSE temp coloring: DOL hoists lwz r8,0x8(r4) (the f8 load) above the LR save and colors f8->r8, f0->r5, arg1 stays r4; all 11 source shapes tried (named temp first/decl-init/register qualifier, inline dup exprs, call-first statement order, struct decl-order swaps, addend swaps) put f8 in r4/r5 with an arg1 copy to r5, or split arg0 across r30+r31; instruction sequence otherwise exact (v9 differs only in colors)"
+evidence = "DECISIONS row (fleet g11 2026-10-16)"
+
+["game/monster_800C99A0.s"]
+status = "parked"
+reason = "fn_800C99A0 (88B): the DOL spills arg3 (r6) to a stack slot at entry and lowers a min(f0-arg1, arg3) ternary as store-computed-arm-to-slot + select-between-slot-addresses + single load (the stack-select idiom); every plain-C form tried (value ternary, if/else, named locals, volatile, const) register-selects (li/cmp/mr) instead"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): o2dol --mask 0/1 across 8+ variants"
+
+["game/monster_800CA5FC.s"]
+status = "parked"
+reason = "fn_800CA7F4 (296B, stream reserve: error-check, grow cap = max(*(arg0+4),3) via stack-select, cap = cap*2+3-(cap&1)*2 loop, realloc via fn_800C42D8, memcpy old data, fill byte lbl_80366E42 at base[arg1]): the DOL stores the 3 to a stack slot, re-loads the field for the ternary condition, selects between &slot and &arg0+4 and loads once; ~14 variants - value ternaries register-select, pointer-select forms (p = cond ? &field : &three) precompute the arm address in a register (+4B, obj 300B) or mr-copy it; compound literal matches size (296B) but loads the literal from .data; the same idiom blocks fn_800C99A0 and appears at 0x800c9478/0x800c9550/0x800c97b8 (fn_800C9400 region)"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): best shapes obj 300B vs dol 296B"
+
+["game/monster_800C4604.s"]
+status = "parked"
+reason = "holds unconverted fn_800C4664 (56B, see monster_800C40F4.s entry) and fn_800C469C (140B, 16-entry name search setting lbl_80367870): DOL keeps the walking table pointer in r30 and the counter in r31; every source form tried (entry local, dup indexed exprs, explicit p+i loop, while, do-while, decl-order swaps) assigns them swapped (7 word diffs, all other words exact); the found-branch must also store a fresh lbl_80320B88[i] load, not the entry register"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-F): o2dol --mask 0/1 across 7 shapes, best 140B/7 diffs"
+
+["game/monster_800DB9E8.s"]
+status = "parked"
+reason = "residual of 4 walled 28B functions (fn_800DBB58, fn_800DBB74, fn_800DBBC8: 3-float batched copies src+0x60/0x54/0x48 -> dst+0..8; fn_800DBB90, fn_800DBBAC: same with the middle dst member a const): the DOL issues all lfs loads in reverse store order into f2/f1/f0 then stores forward; every source shape tried (plain forward/reversed assigns, 3 temps in every decl order, float[3] array temp, src pointer temp, struct assign, unrolled loop) either compiles serial 1-deep (like the matching fn_800DB9BC) or assigns issue1->f1/issue2->f2 instead of f2/f1 (6 word diffs); the f-reg scheduling is the same wall family as DECISIONS fn_800DF50C const coloring"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 8+ shapes per function, best 28B/6 diffs"
+
+["game/monster_800E9020.s"]
+status = "parked"
+reason = "fn_800E9020 (28B, 3-float copy src+0..8 -> dst+0xe4..0xec): the DOL is 1-deep pipelined (lfs f0 +0 / lfs f1 +4 / stfs f0 0xe4 / lfs f0 +8 / stfs f1 / stfs f0 - z reuses f0 after x is stored); plain assigns compile fully serial, 3-temps/loop/pointer-temp compile 2-deep batched with reversed regs - no shape produced the interleaved pipeline (5 word diffs)"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 4 shapes"
+
+["game/monster_800D6878.s"]
+status = "parked"
+reason = "fn_800D6878 (32B, init block: *(a+0)=0, *(a+8)=*arg1 byte, *(a+4)=0, *(a+0xc)=a+4 self-pointer): the DOL schedule is li zero / lbz byte / stw 0 / addi ptr / stw 4 / stb 8 / stw 0xc - the byte load is hoisted to slot 2 and the self-pointer computed only at slot 4 into r0, with zero in r5; every source order tried (stores 0,4,8,0xc; byte-store 2nd; byte temp 1st/2nd; ptr temp interleaved) computes the pointer at slot 2 or puts zero in r0 (5 word diffs); 5 shapes tried"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-I): o2dol --mask 0/1, best 32B/5 diffs"
+
+["game/monster_800DEF00.s"]
+status = "parked"
+reason = "fn_800DEF4C (32B): identical body and identical wall to fn_800D6878 (see that entry)"
+evidence = "DECISIONS row (fleet g11 2026-10-16, run-I)"
