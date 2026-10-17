@@ -1263,7 +1263,7 @@ game/fn_800FC540.c:
 game/fn_800FC560.c:
 	.text       start:0x800FC560 end:0x800FC580
 
-game/monster_800FC560.s:
+game/monster_800FC560.c:
 	.text       start:0x800FC580 end:0x800FC5F8
 
 game/fn_800FC5F8.c:
