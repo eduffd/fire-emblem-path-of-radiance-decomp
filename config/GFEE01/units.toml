@@ -249,3 +249,28 @@ evidence = "DECISIONS row 379 (asm2c-g12 r2 parks) and row 385 (asm2c-g12 r3 pro
 status = "parked"
 reason = "4 residual fns walled (fn_8005A310 0x78 structural switch-jumptable wall, row 223; fn_8005AABC 0x168 virtual-call r12-fusion wall, row 222; fn_8005A388 0x1FC + fn_8005A584 0x218 + fn_8005A79C 0x320 vcall/draw-helper family): draft v1 of fn_8005A388 reproduces the whole skeleton byte-shape (stwu -0x70, stfd+psq_st x3 save pairs via union-dance PS trigger, r28-r31 saves, all 6 vcalls as bctrl, all 5 explicit 0x4330/xoris dances referencing shared lbl_80369190 without private sdata2, epilogue psq_l/lfd pairs) but 3 walls block exact: (1) dance subtraction emits fsub+frsp in every plain-C spelling (direct assign to float param/local/pointer deref, float-returning helper, inlined static helper) vs DOL bare lfd+lfd+fsubs — the float-typed-expr with double-typed lfd operands shape is unreachable from strict C, matching the row-288/330 STRONG dance wall and the THP full-asm precedent; (2) vtable load allocates an intermediate caller-saved reg (lwz r4,0x44(r30); lwz r12,0x40(r4)) vs DOL chained r12 (lwz r12,0x44; lwz r12,0x40(r12)) — same temp-reg wall as row 222(c), survives volatile; (3) FP param spill colors rotate (x->f29/z->f31) vs DOL x->f31/z->f29"
 evidence = "DECISIONS row 386 (asm2c-g12 r3 getters probe); draft v1/v2 at /tmp/fe9g12/p3/g388_v1.c g388_v2.c; DOL truth src/game/getters_8005A2A8.s lines 63-192 (fn_8005A388), 195-334 (fn_8005A584), 336-548 (fn_8005A79C); probe probes sub_probe/sub_probe2/dance_probe at /tmp/fe9g12/p3/"
+# Parked single-fn .s residuals from the monster_800DB9E8 band run-4
+# (asm2c-g11 r2): fn_800DB9E8 + fn_800DBA50 landed as exact C; the three
+# below stay assembler at their best word-diff counts. The .c attempts are
+# kept unregistered on disk (src/game/fn_800DBAB8.c, fn_800DBBE4.c,
+# fn_800DBE34.c) per the row-165 precedent. Do not re-carve without a new
+# source-shape insight.
+["game/fn_800DBAB8.s"]
+status = "parked"
+reason = "fn_800DBAB8 (0xA0) best 13 word diffs: epilogue reload order obj r31/r30/r0 vs DOL r31/r0/r30 plus an @ha address-temp register swap; ~8 variants (split epilogue via early return, statement orders, temp spellings) all worse"
+evidence = "DECISIONS row 387 (variants /tmp/fe9g11/dbab8)"
+
+["game/fn_800DBBE4.s"]
+status = "parked"
+reason = "fn_800DBBE4 (0x250, 592B size-exact) best 7 word diffs: DOL puts lbl_8028DED0 @ha in r4 and lbl_80271658 @ha in r3, natural C reverses them, plus arg-addi issue-position ties; frame layout follows the size-ascending/last-declared-lowest law (); 5+ variants"
+evidence = "DECISIONS rows 387-388 (variants /tmp/fe9g11/bbe4v*)"
+
+["game/fn_800DBE34.s"]
+status = "parked"
+reason = "fn_800DBE34 (0x94, 148B size-exact) best 6 word diffs: DOL address temp r0 vs obj r4 around the lbl_8028DED0 stw, and li r0,0 issues after the mr r3,r31 instead of before; array-element float v[2] shape is otherwise exact"
+evidence = "DECISIONS row 387 (variants /tmp/fe9g11/dbe34)"
+
+["game/fn_801136EC.s"]
+status = "parked"
+reason = "fn_801136EC (0xC0) structural twin of fn_800E4E7C; PROVES the separate-epilogue-block retry lever (DECISIONS row 373): natural-C if/else with a join block reproduces the LR-first epilogue (r0/r31/r30) with 3 trailing stfs. Cannot reach EXACT: the recorded C++ vcall r12-fusion wall (vtbl load straddles arg setup) plus the DOL loading loc.x straight into p's home f2 where C emits a compare-temp f1 + fmr f2,f1 (+1 instr, 196 vs 192B); 3 source shapes tried"
+evidence = "DECISIONS row 389 (27 word diffs; dis via /tmp/fe9g11/ppcdis.py)"
