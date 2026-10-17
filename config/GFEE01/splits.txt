@@ -1888,9 +1888,61 @@ game/monster_8010554C.s:
 game/fn_80149FB8.c:
 	.text       start:0x80149FB8 end:0x8014A25C
 
+game/monster_8014A25C_head.s:
+	.text       start:0x8014A25C end:0x8014A370
+	.ctors      start:0x80267AF4 end:0x80267AF8
+
+game/monster_8014A25C_b1.c:
+	.text       start:0x8014A370 end:0x8014A3A8
+
+game/monster_8014A25C_fn_8014A3A8.s:
+	.text       start:0x8014A3A8 end:0x8014A4C8
+
+game/monster_8014A25C_b2.c:
+	.text       start:0x8014A4C8 end:0x8014A4F8
+
+game/monster_8014A25C_b3.c:
+	.text       start:0x8014A4F8 end:0x8014A6FC
+
+game/monster_8014A25C_b4.c:
+	.text       start:0x8014A6FC end:0x8014A910
+
+game/monster_8014A25C_b5.c:
+	.text       start:0x8014A910 end:0x8014AA18
+
+game/monster_8014A25C_fn_8014AA18.s:
+	.text       start:0x8014AA18 end:0x8014AAC8
+
+game/monster_8014A25C_fn_8014AAC8.s:
+	.text       start:0x8014AAC8 end:0x8014AC68
+
+game/monster_8014A25C_fn_8014AC68.s:
+	.text       start:0x8014AC68 end:0x8014ACE8
+
+game/monster_8014A25C_b7.c:
+	.text       start:0x8014ACE8 end:0x8014AE50
+
+game/monster_8014A25C_fn_8014AE50.s:
+	.text       start:0x8014AE50 end:0x8014B20C
+
+game/monster_8014A25C_b8.c:
+	.text       start:0x8014B20C end:0x8014B388
+
+game/monster_8014A25C_fn_8014B388.s:
+	.text       start:0x8014B388 end:0x8014BC10
+
+game/monster_8014A25C_fn_8014BC10.s:
+	.text       start:0x8014BC10 end:0x8014BEE0
+
+game/monster_8014A25C_b9.c:
+	.text       start:0x8014BEE0 end:0x8014C1B8
+
+game/monster_8014A25C_b10.c:
+	.text       start:0x8014C1B8 end:0x8014C5A8
+
 game/monster_8014A25C.s:
-	.text       start:0x8014A25C end:0x80203778
-	.ctors      start:0x80267AF4 end:0x80267B24
+	.text       start:0x8014C5A8 end:0x80203778
+	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898

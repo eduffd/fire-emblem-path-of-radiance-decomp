@@ -32,6 +32,9 @@ def main():
     ap.add_argument("--name", required=True, help="claim path, e.g. game/foo_band.c")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--apply-config", action="store_true")
+    ap.add_argument("--allow-ctors-named", action="store_true",
+                    help="permit .ctors-named fns; the slot stays in the "
+                         "residual .s (cross-TU symbol resolution)")
     args = ap.parse_args()
 
     frag = args.fragment
@@ -60,9 +63,10 @@ def main():
                             "claim .s->.c instead of band-slicing")
     if gap_names:
         raise sl.SliceError("emitted content between blocks (unowned data?)")
-    for b in sel:
-        if sl.find_ctors_slot(lines, b.name):
-            raise sl.SliceError(f"{b.name} is named by a .ctors slot; "
+    if not args.allow_ctors_named:
+        for b in sel:
+            if sl.find_ctors_slot(lines, b.name):
+                raise sl.SliceError(f"{b.name} is named by a .ctors slot; "
                                 "not automated")
 
     splits_text, hdr_i, rows = sl.find_claim(unit_path)
@@ -147,6 +151,9 @@ def main():
         print(f"\nwrote         {frag} and {tail_path}")
 
     if args.apply_config:
+        # rows_txt replaces only the carved section's rows; every other row of
+        # this unit block (e.g. the residual .s's .ctors row) must survive.
+        rows_txt = rows_txt + [sl.claim_line(r[1], r[2], r[3]) for r in keep_rows]
         sl.apply_splits(splits_text, hdr_i, rows_txt)
         sl.apply_configure(args.name, unit_path, at_head)
         print("wrote         config/GFEE01/splits.txt, configure.py")
