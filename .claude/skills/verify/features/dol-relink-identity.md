@@ -63,7 +63,6 @@ o2dol masks relocation fields on both sides before comparing:
 
 Rows 83-84: `build.sha1` once pinned an unreachable sha so bare ninja was
 structurally red and every session misread the CHECK failure. The seal
-made the failure impossible instead of explaining it eleven times. Row
-131: the CHECK edge cannot capture a failed link's log (ninja never
+made the failure impossible instead of explaining it eleven times. Row 115: the CHECK edge cannot capture a failed link's log (ninja never
 schedules CHECK after a failed LINK), so the union's dangling-symbol
 signal lives in CI's link log and in ninja's own output, by design.

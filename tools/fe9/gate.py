@@ -121,7 +121,7 @@ def lane3_claimed_units(ctx) -> Lane:
             at_100.append(u)
         else:
             # Sub-100 fuzzy is informational: objdiff counts relocated
-            # words (DECISIONS row 200) and pre-seal C units score 90-99.9
+            # words (DECISIONS row 185) and pre-seal C units score 90-99.9
             # while relink-exact. Any real byte mismatch fails lane 2
             # first, so this lane's teeth are the no-measure check below.
             asm_ok.append(u)
@@ -163,10 +163,10 @@ def _carve_attribution(ctx, base_rep):
     claim conserve the bytes. Base regions come from the base ref's own
     splits.txt (the current tree's ranges already name the residual).
     Asm cover units are credited at their clipped claim size, not their
-    fuzzy matched_code (row 200: relocated words are not counted by
+    fuzzy matched_code (row 185: relocated words are not counted by
     objdiff, but the bytes are proven identical by lane 2). Returns a list
     of (base_unit, covered, residual, fuzzy) where fuzzy is the asm
-    matched_code deficit the credit absorbed (row 200).
+    matched_code deficit the credit absorbed (row 185).
     """
     from tools.fe9.registry import parse_splits
     base_src = ctx["wt"] if ctx["wt"] else ROOT
@@ -310,7 +310,7 @@ def lane7_coverage(ctx) -> Lane:
           + ("\n  " + "\n  ".join(content) if content else "")
           + f"\nmatched_code delta: {raw_delta:+d} raw, {delta:+d} after "
           f"carve attribution ({loss:+d} unconserved carve bytes, "
-          f"{fuzzy_addback:+d} asm fuzzy deficit credited, row 200)")
+          f"{fuzzy_addback:+d} asm fuzzy deficit credited, row 185)")
     if not content:
         return Lane(7, "SKIPPED",
                     f"no build inputs changed vs {ctx['base']} "

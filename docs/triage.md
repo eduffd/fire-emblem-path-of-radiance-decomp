@@ -8,7 +8,7 @@ result. Rows marked inferred come from adjacency and can move.
 > (or `python3 -m tools.fe9.status`) for current totals. This file is a
 > measured attribution snapshot and drifts as matching lands; boundaries
 > corrected after the sweep below carry their DECISIONS row inline
-> (rows 28, 46, 52).
+> (rows 28,46,52).
 
 ## Section table
 
@@ -34,7 +34,7 @@ The DOL header's `bss` field records 0x802A51C0 + 0xC7374, a span that
 covers the file-backed tail sections in this table; the zero-init
 `.bss` ends where `.sdata` begins. The header field itself is verified
 byte-identical between build and orig (`dol_check.py --relink`, DECISIONS
-rows 5, 8, 77); the row above is the non-overlapping zero-init span.
+rows 5,8,77); the row above is the non-overlapping zero-init span.
 
 ## .init region, matched
 

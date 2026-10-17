@@ -7,8 +7,8 @@ Usage: python3 -m tools.fe9.brief [root] <target> [--json]
 <target> is a unit name (or its path stem), a gap index "gap:N" (1-based,
 largest-first, the same order status --json prints), or a 0xVMA. --list
 prints the dispatch-relevant unit lists. Every size prints in decimal AND
-hex, so a hex-decimal slip cannot survive the paste (DECISIONS row 150: a
-brief said 142196 where the claim row says 142200 = 0x22B78).
+hex, so a hex-decimal slip cannot survive the paste (DECISIONS row 135: a
+brief said 142196 where the monster claim row says 142200 = 0x22B78).
 
 Global figures come from tools.fe9.status's model (one source of truth, so
 brief output agrees with status --json field for field); when report.json
@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  staged {s['file']}: {len(s['dangling'])} "
                       f"unresolved name(s): {', '.join(sorted(set(s['dangling'])))}"
                       "\n    fix: take label names from the DOL auto "
-                      "disassembly, never guess (DECISIONS row 189)")
+                      "disassembly, never guess (DECISIONS row 173)")
             else:
                 print(f"  staged {s['file']}: all fn_/lbl_ references "
                       f"resolve in symbols.txt")

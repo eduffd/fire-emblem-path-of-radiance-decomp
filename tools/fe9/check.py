@@ -55,7 +55,7 @@ def symbols_comment_lines(root: Path) -> list[str]:
 
 def _ref_scan(text: str) -> list[str]:
     """fn_/lbl_ names on non-comment lines. dtk comment blocks and hand-TU
-    # headers name symbols narratively (DECISIONS row 189's TU assembler
+    # headers name symbols narratively (DECISIONS row 173's mov_80250A74-class TU assembler
     caveats); a name in a comment is not a reference. The '_' probe skips
     most lines before any allocation; \\b keeps .file auto_fn_X strings
     from counting as references."""
@@ -105,7 +105,7 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
     splits.txt claim: superseded fragments of claimed regions are the
     false-positive class. Flags the stale-dtk-copy trap (dtk does not
     regenerate unchanged fragments on a symbol rename, DECISIONS rows
-    137/148/150/153/160) and guessed sda21/sbss label names (row 189's
+    137/148/150/153/160) and guessed sda21/sbss label names (row 173's
     mov_80250A74 class) at edit time in ~0.05s, not at link time."""
     errors: list[str] = []
     t0 = time.perf_counter()
@@ -154,7 +154,7 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
             f"stale auto fragment(s) reference {name}, absent from "
             f"{_SYMBOLS}: {where}\n"
             f"    fix: dtk does not regenerate unchanged fragments on a "
-            f"symbol rename (DECISIONS rows 137/148/150/153/160); delete "
+            f"symbol rename (DECISIONS rows 124/135/137/140/147); delete "
             f"the stale fragment and build/GFEE01/config.json, then re-run "
             f"configure.py — do not patch dtk's generated files by hand")
 
@@ -165,7 +165,7 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
             f"TU(s): {where}\n"
             f"    fix: take the label name from the DOL auto disassembly at "
             f"that address, or add the missing row — never guess lbl_ names "
-            f"(mov_80250A74 class, DECISIONS row 189)")
+            f"(mov_80250A74 class, DECISIONS row 173)")
 
     dt = time.perf_counter() - t0
     if dumpless:
@@ -184,20 +184,27 @@ def validate(config, root: Path) -> None:
     partially straddling a dtk auto region: absorb the whole fragment or
     none (rows 69/70), (3) a registered object with no split region,
     (4) a units.toml name resolving to nothing (dead names must resolve to
-    nothing), (5) documented_diffs outside the unit's claimed region (row 41),
+    nothing), (5) documented_diffs outside the unit's claimed region,
     (6) a comment line in symbols.txt (dtk drops them on regenerate),
     (7) a units.toml evidence field citing a DECISIONS row that does not
     resolve, (8) units.toml text citing a src/ or include/ path that does
-    not exist (DECISIONS row 81's shape), (9) a fn_/lbl_ name referenced in
+    not exist (DECISIONS row 81's shape: EXI.c sources claimed as staged that never were), (9) a fn_/lbl_ name referenced in
     a live auto fragment or claimed .s TU with no symbols.txt row (PT2:
     stale dtk copies, guessed sda21/sbss names), (10) an unclaimable entry
     resolving to a claim or lying outside a DOL section row (V1 routed the
-    resolve branch here; row 183).
+    resolve branch here; row 167), (11) a DECISIONS.tsv row that is not
+    four columns, (12) a "row N" citation in CLAUDE.md, docs/, skills or
+    tools whose row shares no unit token with the citing context
+    (citation rot).
     """
     splits = registry.parse_splits(root)
     ann = registry.load_annotations(root)
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
-    errors = symbols_comment_lines(root) + decisions.validate(root, ann)
+    rows = decisions.load(root)
+    errors = symbols_comment_lines(root) + decisions.full_errors(root, ann,
+                                                                 rows)
+    for w in decisions.near_dup_warnings(rows):
+        print(f"WARNING: {w}")
 
     all_claims = [(name, r) for name, rs in splits.items() for r in rs]
     for i, (n1, r1) in enumerate(all_claims):
@@ -262,7 +269,7 @@ def validate(config, root: Path) -> None:
 
     # V1 routed the unclaimable resolve branch here (registry docstring):
     # mirrors dead — the name must resolve to nothing, and the range must
-    # stay unclaimed and cite a real DOL section row (row 183). registry
+    # stay unclaimed and cite a real DOL section row (row 167). registry
     # owns the range grammar; this owns the configure-time enforcement.
     unclaimable = registry.unclaimable_annotations(root)
     if unclaimable:
@@ -277,7 +284,7 @@ def validate(config, root: Path) -> None:
                     f"units.toml unclaimable entry {name} resolves to a "
                     f"split or registration\n    fix: an unclaimable range "
                     f"must stay unclaimed — dtk rewrites any claim there "
-                    f"back to empty (DECISIONS row 183); remove the claim "
+                    f"back to empty (DECISIONS row 167); remove the claim "
                     f"or the entry")
             covered = sorted(f"{n} {_fmt(cr)}" for n, rs in splits.items()
                              for cr in rs if _overlaps(cr, r))
@@ -286,7 +293,7 @@ def validate(config, root: Path) -> None:
                     f"units.toml unclaimable range {name} {_fmt(r)} "
                     f"overlaps claim(s): {', '.join(covered)}\n"
                     f"    fix: unclaimable bytes are landed or padding by "
-                    f"design (DECISIONS row 183); withdraw the overlapping "
+                    f"design (DECISIONS row 167); withdraw the overlapping "
                     f"claim or correct the range")
             if d is not None and not any(
                     s.name == r.section and s.addr <= r.start

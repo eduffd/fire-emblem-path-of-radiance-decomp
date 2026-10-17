@@ -40,7 +40,8 @@ from tools.fe9 import registry
 _ROOT = Path(__file__).resolve().parents[2]
 _SYMBOLS = "config/GFEE01/symbols.txt"
 _RULE = ("docs/mwcc-codegen.md \"Changing flags\": a wrong vintage or flag "
-         "set changes codegen, so sizes do not tile (DECISIONS rows 113-115)")
+         "set changes codegen, so sizes do not tile (DECISIONS row 114: "
+         "the canary discriminates GC/2.5 and wrong-flag builds)")
 _CODE_SECTIONS = (".init", ".text")
 
 _SYM = re.compile(

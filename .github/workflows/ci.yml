@@ -56,6 +56,18 @@ jobs:
             echo "build=false" >> "$GITHUB_OUTPUT"
           fi
 
+  # Cheap and dump-independent: the decision log's shape, its citation
+  # graph, and its near-duplicate warnings. Runs on every event even when
+  # the changed-path classifier skips the build job.
+  decisions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: DECISIONS log checks
+        run: python3 -m tools.fe9.decisions
+
   verify:
     needs: changes
     if: needs.changes.outputs.build == 'true'
