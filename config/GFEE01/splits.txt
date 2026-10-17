@@ -2229,8 +2229,20 @@ game/monster_8014D2CC.s:
 game/monster_8014D2CC_b16.c:
 	.text       start:0x8014D3B4 end:0x8014D698
 
-game/monster_8014D698.s:
-	.text       start:0x8014D698 end:0x80203778
+game/fn_8014D698.c:
+	.text       start:0x8014D698 end:0x8014D8BC
+
+game/fn_8014D8BC.c:
+	.text       start:0x8014D8BC end:0x8014D8DC
+
+game/fn_8014D8DC.c:
+	.text       start:0x8014D8DC end:0x8014D8FC
+
+game/fn_8014D8FC.c:
+	.text       start:0x8014D8FC end:0x8014D920
+
+game/monster_8014D920.s:
+	.text       start:0x8014D920 end:0x80203778
 	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
