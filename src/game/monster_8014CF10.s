@@ -4,24 +4,7 @@
 .text
 .balign 4
 
-# .text:0x2BA0 | 0x8014CF10 | size: 0x38
-.fn fn_8014CF10, global
-/* 8014CF10 00149E70  88 03 05 44 */	lbz r0, 0x544(r3)
-/* 8014CF14 00149E74  7C 00 07 74 */	extsb r0, r0
-/* 8014CF18 00149E78  54 00 08 3C */	slwi r0, r0, 1
-/* 8014CF1C 00149E7C  7C C3 02 14 */	add r6, r3, r0
-/* 8014CF20 00149E80  98 86 05 45 */	stb r4, 0x545(r6)
-/* 8014CF24 00149E84  88 03 05 44 */	lbz r0, 0x544(r3)
-/* 8014CF28 00149E88  7C 00 07 74 */	extsb r0, r0
-/* 8014CF2C 00149E8C  54 00 08 3C */	slwi r0, r0, 1
-/* 8014CF30 00149E90  7C 83 02 14 */	add r4, r3, r0
-/* 8014CF34 00149E94  98 A4 05 46 */	stb r5, 0x546(r4)
-/* 8014CF38 00149E98  88 83 05 44 */	lbz r4, 0x544(r3)
-/* 8014CF3C 00149E9C  38 04 00 01 */	addi r0, r4, 0x1
-/* 8014CF40 00149EA0  98 03 05 44 */	stb r0, 0x544(r3)
-/* 8014CF44 00149EA4  4E 80 00 20 */	blr
-.endfn fn_8014CF10
-
+# sliced fn_8014CF10 (.text 0x8014CF10-0x8014CF48) -> game/fn_8014CF10.c
 # .text:0x2BD8 | 0x8014CF48 | size: 0x2BC
 .fn fn_8014CF48, global
 /* 8014CF48 00149EA8  94 21 FF 70 */	stwu r1, -0x90(r1)
