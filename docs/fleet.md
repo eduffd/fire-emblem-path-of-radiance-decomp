@@ -36,6 +36,13 @@ from those records. Never hand-create the `orig` symlink: a committed
 one self-looped the dump once (DECISIONS row 113), and the commit hook
 now rejects any staged `orig` path.
 
+Tool cwd resets between Bash calls — a `cd` lives for one command only.
+A worker whose shell cwd reset to the main checkout mid-carve edited
+`monster_8010554C.s` and DECISIONS in the wrong tree (DECISIONS row 274).
+`slice.py` now refuses to run when its cwd is not the tree holding the
+loaded `tools.fe9` package, naming both paths. Treat every Bash call as
+a cwd reset: absolute paths, or a fresh `cd` in every command.
+
 ## Remote / dumpless agents
 
 A machine with no dump cannot build: dtk split derives the reference

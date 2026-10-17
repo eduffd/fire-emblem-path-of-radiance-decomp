@@ -11,6 +11,7 @@ from pathlib import Path
 
 from tools.fe9 import decisions, dol, registry
 from tools.fe9.registry import Region
+from tools.fe9.slice import _FN_HDR
 
 _SYMBOLS = "config/GFEE01/symbols.txt"
 _COMMENT_LINE = ("#", "//")
@@ -179,6 +180,93 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
     return errors, summary
 
 
+def _gaps(lo: int, hi: int,
+          spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Sub-ranges of [lo, hi) covered by none of the sorted disjoint
+    spans."""
+    out = []
+    cur = lo
+    for s, e in spans:
+        if e <= cur:
+            continue
+        if s > cur:
+            out.append((cur, min(s, hi)))
+        cur = max(cur, e)
+        if cur >= hi:
+            return out
+    if cur < hi:
+        out.append((cur, hi))
+    return out
+
+
+def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], str]:
+    """Post-carve coverage. Every .fn block in a registered .s fragment
+    must be owned by exactly one claim: a carve applied against a stale
+    splits claim drops the blocks beyond it (DECISIONS row 270, carving
+    fn_80059240 against the pre-59208 claim lost the blocks from an
+    untracked .s, and the same chain left fn_80059EB8's
+    0x80059EB8-0x80059F64 range unowned). Overlapping claims are validate's
+    check (1). Needs no dump — block headers come from src/ text, claims
+    from splits.txt — so the dumpless lane and CI run it too."""
+    t0 = time.perf_counter()
+    errors: list[str] = []
+    frags: list[tuple[str, Path]] = []
+    for lib in config.libs:
+        for obj in lib["objects"]:
+            src = obj.options["source"]
+            if src.endswith(".s") and (root / "src" / src).is_file():
+                frags.append((src, root / "src" / src))
+
+    raw: dict[str, list[tuple[int, int]]] = {}
+    for rs in splits.values():
+        for r in rs:
+            raw.setdefault(r.section, []).append((r.start, r.end))
+    claims: dict[str, list[tuple[int, int]]] = {}
+    for sect, spans in raw.items():
+        spans.sort()
+        merged: list[tuple[int, int]] = []
+        for s, e in spans:
+            if merged and s <= merged[-1][1]:
+                if e > merged[-1][1]:
+                    merged[-1] = (merged[-1][0], e)
+            else:
+                merged.append((s, e))
+        claims[sect] = merged
+
+    nblocks = 0
+    for src, path in frags:
+        blocks = []
+        for line in path.read_text(errors="replace").splitlines():
+            m = _FN_HDR.match(line)
+            if m:
+                blocks.append((m.group(1), int(m.group(3), 16),
+                               int(m.group(3), 16) + int(m.group(4), 16)))
+        nblocks += len(blocks)
+        runs: list[tuple[str, int, int]] = []
+        for sect, start, end in sorted(blocks):
+            if runs and runs[-1][0] == sect and runs[-1][2] == start:
+                runs[-1] = (sect, runs[-1][1], end)
+            else:
+                runs.append((sect, start, end))
+        for sect, start, end in runs:
+            for gs, ge in _gaps(start, end, claims.get(sect, [])):
+                errors.append(
+                    f"src/{src} has .fn block bytes owned by no claim: "
+                    f"{sect} 0x{gs:X}-0x{ge:X}\n"
+                    f"    fix: a carve against a stale claim drops the "
+                    f"blocks beyond it (DECISIONS row 270, fn_80059240); "
+                    f"re-derive the fragment's claim bounds from its block "
+                    f"headers so every block byte has exactly one owner")
+
+    dt = time.perf_counter() - t0
+    if not frags:
+        return errors, "carve coverage: no registered .s fragments"
+    summary = (f"carve coverage: {nblocks} .fn blocks across "
+               f"{len(frags)} registered .s fragments, {len(errors)} "
+               f"unowned in {dt:.2f}s")
+    return errors, summary
+
+
 def validate(config, root: Path) -> None:
     """Fails configure on: (1) overlapping claimed regions, (2) a claim
     partially straddling a dtk auto region: absorb the whole fragment or
@@ -195,7 +283,9 @@ def validate(config, root: Path) -> None:
     resolve branch here; row 167), (11) a DECISIONS.tsv row that is not
     four columns, (12) a "row N" citation in CLAUDE.md, docs/, skills or
     tools whose row shares no unit token with the citing context
-    (citation rot).
+    (citation rot), (13) a registered .s fragment with .fn block bytes
+    owned by no claim — a stale-claim carve dropping blocks from a
+    residual fragment (row 270, fn_80059240).
     """
     splits = registry.parse_splits(root)
     ann = registry.load_annotations(root)
@@ -302,6 +392,10 @@ def validate(config, root: Path) -> None:
                     f"units.toml unclaimable range {name} {_fmt(r)} lies "
                     f"inside no DOL section row\n    fix: correct the range "
                     f"against the DOL section table or delete the entry")
+
+    cov_errors, cov_summary = carve_coverage_check(root, splits, config)
+    print(cov_summary)
+    errors += cov_errors
 
     ref_errors, ref_summary = referential_check(root, splits, config)
     print(ref_summary)
