@@ -915,7 +915,7 @@ game/fn_800E2168.c:
 game/fn_800E2180.c:
 	.text       start:0x800E2180 end:0x800E2194
 
-game/monster_800E2194.s:
+game/monster_800E2194.c:
 	.text       start:0x800E2194 end:0x800E2218
 
 game/fn_800E2218.c:
