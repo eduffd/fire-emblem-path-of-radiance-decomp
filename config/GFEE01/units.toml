@@ -136,3 +136,17 @@ evidence = "DECISIONS row 183 (dtk rewrites any claim here back to empty; dol_ch
 range = ".text 0x80267A7C-0x80267A80"
 reason = "not claimable and needs no claim: 4B of zeros after GBAKey's final blr (0x80267A7C is 0x4e800020), DOL section-alignment padding that ends .text at the 0x20-aligned 0x80267A80; no dtk auto fragment owns it and a TU cannot claim bytes with no owning object fragment"
 evidence = "DECISIONS row 185 (documented as the last of 5 unclaimed ranges, bounded by row 174 GBAKey end 0x80267A7C and the row-17 cpp .ctors claim at 0x80267A80); DOL bytes read 00000000"
+
+# Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
+# drain (bucket 19): the fn stays assembler because every C shape tried
+# emits a different register allocation. Do not re-carve these into .c
+# without a new source-shape insight, not more spellings of the same one.
+["game/monster_800A0E74.s"]
+status = "parked"
+reason = "fn_800A0E74 (0x1A8) lim/p reg-alloc wall: ~18 variants of the 5-iteration unrolled stb loop (split lim -= 1, reassociated lim-1, named temps, u8/i casts) all misallocate the loop bound vs pointer registers; rest of the former unit (0x800A101C-0x800A14A4) is exact C in game/800A0E74_band.c"
+evidence = "DECISIONS row 314 (bucket 19 parks; probe path row 303)"
+
+["game/monster_800A1658.s"]
+status = "parked"
+reason = "fn_800A1658 (0xB8) register-color permutation: DOL allocates b->r4 q->r5 w->r4 m->r6 w2->r5 while every shape emits b->r6 q->r4 w->r5 m->r4 w2->r6; a->r7/v1->r8 matched via hoisted int v1 = v+1, mask2 pre-mask matched via w2 = (unsigned char)w2 + 1; 16 shape variants (inline b/q, int* p, int w2, statement orders) give an identical 18-word diff; rest of the former range (0x800A1728-0x800A1AB0) is exact C in game/800A1658_band.c"
+evidence = "DECISIONS row 314 (bucket 19 parks; probe TUs /tmp/fe9var/dance/p2*.o)"
