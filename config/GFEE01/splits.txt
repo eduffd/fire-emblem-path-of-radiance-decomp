@@ -701,7 +701,13 @@ game/800A0AA8_band.c:
 	.text       start:0x800A0AA8 end:0x800A0E74
 
 game/monster_800A0E74.s:
-	.text       start:0x800A0E74 end:0x800A1AB0
+	.text       start:0x800A0E74 end:0x800A14A4
+
+game/monster_800A14A4.s:
+	.text       start:0x800A14A4 end:0x800A1658
+
+game/monster_800A1658.s:
+	.text       start:0x800A1658 end:0x800A1AB0
 
 game/800A1AB0_band.c:
 	.text       start:0x800A1AB0 end:0x800A1D28
