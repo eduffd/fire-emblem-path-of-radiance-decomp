@@ -1519,7 +1519,7 @@ game/fn_801053CC.c:
 game/fn_801053E4.c:
 	.text       start:0x801053E4 end:0x80105474
 
-game/monster_80105474.s:
+game/monster_80105474.c:
 	.text       start:0x80105474 end:0x80105504
 
 game/monster_80105504.c:
