@@ -1298,7 +1298,22 @@ game/fn_800DB9D8.c:
 	.text       start:0x800DB9D8 end:0x800DB9E8
 
 game/monster_800DB9E8.s:
-	.text       start:0x800DB9E8 end:0x800DBEC8
+	.text       start:0x800DB9E8 end:0x800DBB58
+
+game/fn_800DBB58.c:
+	.text       start:0x800DBB58 end:0x800DBB74
+
+game/fn_800DBB74.c:
+	.text       start:0x800DBB74 end:0x800DBB90
+
+game/monster_800DBB74.s:
+	.text       start:0x800DBB90 end:0x800DBBC8
+
+game/fn_800DBBC8.c:
+	.text       start:0x800DBBC8 end:0x800DBBE4
+
+game/monster_800DBBE4.s:
+	.text       start:0x800DBBE4 end:0x800DBEC8
 
 game/800DBEC8_band.c:
 	.text       start:0x800DBEC8 end:0x800DBED8
