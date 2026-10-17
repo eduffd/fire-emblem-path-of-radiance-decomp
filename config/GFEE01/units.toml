@@ -203,3 +203,8 @@ evidence = "DECISIONS row (fleet g11 2026-10-16, run-I): o2dol --mask 0/1, best 
 status = "parked"
 reason = "fn_800DEF4C (32B): identical body and identical wall to fn_800D6878 (see that entry)"
 evidence = "DECISIONS row (fleet g11 2026-10-16, run-I)"
+
+["game/monster_800E4E7C.s"]
+status = "parked"
+reason = "fn_800E4E7C (144B, guarded 3-float result writer): fn_80060F70 fills a 3-float local; if s[0] in (lbl_80369F5C, lbl_80369F60) copy s[0..2] to arg0+0/4/8 else all lbl_80369F3C. The DOL loads s[0] directly into x's final color f2 (lfs f2, 8(r1)), so the if-branch needs no copy insn (just lfs f1=y, lfs f0=z, b); every C89 shape tried (inline stores, 3 temps in all 6 decl orders, hoisted cond var x=s[0], separate cond temp v, reversed assign order z/y/x, struct Vec3 copy) either assigns the compare load to f1 and emits one extra fmr f2,f1 (148B, correct x=f2/y=f1/z=f0 colors otherwise) or shifts the whole color map; struct-copy shape bloats to 176B (v kept in memory). The one-instruction gap is the compare-operand load color, same f-reg allocator-order wall family as monster_800DB9E8/800E9020"
+evidence = "DECISIONS row (fleet g11 2026-10-17): o2dol 0/1 across 12 shapes, best 148B/1 extra fmr (two shapes at 144B but full color-map rotation, 11-14 word diffs)"

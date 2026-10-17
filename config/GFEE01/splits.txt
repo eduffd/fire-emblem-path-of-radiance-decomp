@@ -1300,7 +1300,7 @@ game/fn_800DC38C.c:
 game/800DC3B0_band.c:
 	.text       start:0x800DC3B0 end:0x800DC3C0
 
-game/monster_800DC3C0.s:
+game/monster_800DC3C0.c:
 	.text       start:0x800DC3C0 end:0x800DC44C
 
 game/fn_800DC44C.c:
@@ -1387,7 +1387,7 @@ game/fn_800E2168.c:
 game/fn_800E2180.c:
 	.text       start:0x800E2180 end:0x800E2194
 
-game/monster_800E2194.s:
+game/monster_800E2194.c:
 	.text       start:0x800E2194 end:0x800E2218
 
 game/fn_800E2218.c:
@@ -1735,7 +1735,7 @@ game/fn_800FC540.c:
 game/fn_800FC560.c:
 	.text       start:0x800FC560 end:0x800FC580
 
-game/monster_800FC560.s:
+game/monster_800FC560.c:
 	.text       start:0x800FC580 end:0x800FC5F8
 
 game/fn_800FC5F8.c:
