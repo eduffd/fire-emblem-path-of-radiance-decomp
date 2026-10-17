@@ -240,7 +240,31 @@ game/btlanm_80034068.c:
 	.text       start:0x80034068 end:0x80034130
 
 game/btlanm_80034130.s:
-	.text       start:0x80034130 end:0x8003C56C
+	.text       start:0x80034130 end:0x80036984
+
+game/fn_80036984.c:
+	.text       start:0x80036984 end:0x80036998
+
+game/btlanm_80036998.s:
+	.text       start:0x80036998 end:0x80036FC4
+
+game/fn_80036FC4.c:
+	.text       start:0x80036FC4 end:0x80036FD0
+
+game/btlanm_80036FD0.s:
+	.text       start:0x80036FD0 end:0x80037814
+
+game/fn_80037814.c:
+	.text       start:0x80037814 end:0x80037818
+
+game/btlanm_80037818.s:
+	.text       start:0x80037818 end:0x80037BBC
+
+game/fn_80037BBC.c:
+	.text       start:0x80037BBC end:0x80037BD0
+
+game/btlanm_80037BD0.s:
+	.text       start:0x80037BD0 end:0x8003C56C
 
 game/btlanm_8003C56C.c:
 	.text       start:0x8003C56C end:0x8003C6BC
