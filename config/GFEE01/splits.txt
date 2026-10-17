@@ -828,7 +828,7 @@ game/fn_800DC38C.c:
 game/800DC3B0_band.c:
 	.text       start:0x800DC3B0 end:0x800DC3C0
 
-game/monster_800DC3C0.s:
+game/monster_800DC3C0.c:
 	.text       start:0x800DC3C0 end:0x800DC44C
 
 game/fn_800DC44C.c:
