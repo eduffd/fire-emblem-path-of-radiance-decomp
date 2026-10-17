@@ -184,10 +184,10 @@ status = "parked"
 reason = "holds unconverted fn_800C4664 (56B, see monster_800C40F4.s entry) and fn_800C469C (140B, 16-entry name search setting lbl_80367870): DOL keeps the walking table pointer in r30 and the counter in r31; every source form tried (entry local, dup indexed exprs, explicit p+i loop, while, do-while, decl-order swaps) assigns them swapped (7 word diffs, all other words exact); the found-branch must also store a fresh lbl_80320B88[i] load, not the entry register"
 evidence = "DECISIONS row (fleet g11 2026-10-16, run-F): o2dol --mask 0/1 across 7 shapes, best 140B/7 diffs"
 
-["game/monster_800DB9E8.s"]
+["game/monster_800DBB74.s"]
 status = "parked"
-reason = "residual of 4 walled 28B functions (fn_800DBB58, fn_800DBB74, fn_800DBBC8: 3-float batched copies src+0x60/0x54/0x48 -> dst+0..8; fn_800DBB90, fn_800DBBAC: same with the middle dst member a const): the DOL issues all lfs loads in reverse store order into f2/f1/f0 then stores forward; every source shape tried (plain forward/reversed assigns, 3 temps in every decl order, float[3] array temp, src pointer temp, struct assign, unrolled loop) either compiles serial 1-deep (like the matching fn_800DB9BC) or assigns issue1->f1/issue2->f2 instead of f2/f1 (6 word diffs); the f-reg scheduling is the same wall family as DECISIONS fn_800DF50C const coloring"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 8+ shapes per function, best 28B/6 diffs"
+reason = "residual 2 identical twin fns fn_800DBB90 + fn_800DBBAC (28B each, dst[0]=src+0x48, dst[1]=const lbl_80369E70, dst[2]=src+0x50): the all-load siblings of this family (fn_800DBB58/fn_800DBB74/fn_800DBBC8, landed 2026-10-17) convert with decl z,y,x + reverse-decl assigns (colors ascend f0/f1/f2, issue f2-first), but with an sdata2/sda21 load in the mix the color mapping scrambles: every decl order tried (all 6) gives the const var f1-or-f2 instead of the DOL's f0, and the const load issues 2nd instead of 3rd (obj f2=+0x50/f1=const/f0=+0x48 vs DOL f2=+0x50/f1=+0x48/f0=const, 3 word diffs); direct stores go serial 1-deep; assignment-expression store and decl-init const shapes also miss"
+evidence = "DECISIONS row (fleet g11 2026-10-17 run-3): o2dol 0/1 across 14 shapes on fn_800DBB90 (twin DBBAC identical); best 28B/3 word diffs"
 
 ["game/monster_800E9020.s"]
 status = "parked"
