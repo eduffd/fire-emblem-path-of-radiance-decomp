@@ -858,7 +858,7 @@ game/fn_800DEE98.c:
 game/fn_800DEEBC.c:
 	.text       start:0x800DEEBC end:0x800DEEC4
 
-game/monster_800DEEC4.s:
+game/fn_800DEEC4.c:
 	.text       start:0x800DEEC4 end:0x800DEEFC
 
 game/fn_800DEEFC.c:
@@ -885,7 +885,7 @@ game/800DF5E0_band.c:
 game/800DF664_band.c:
 	.text       start:0x800DF664 end:0x800DF67C
 
-game/monster_800DF67C.s:
+game/fn_800DF67C.c:
 	.text       start:0x800DF67C end:0x800DF6A8
 
 game/800DF6A8_band.c:
@@ -972,7 +972,7 @@ game/monster_800E45D8.s:
 game/800E4B44_band.c:
 	.text       start:0x800E4B44 end:0x800E4BA4
 
-game/monster_800E4BA4.s:
+game/fn_800E4BA4.c:
 	.text       start:0x800E4BA4 end:0x800E4BD8
 
 game/fn_800E4BD8.c:
@@ -1038,7 +1038,7 @@ game/monster_800E76E0.s:
 game/fn_800E788C.c:
 	.text       start:0x800E788C end:0x800E78B0
 
-game/monster_800E78B0.s:
+game/fn_800E78B0.c:
 	.text       start:0x800E78B0 end:0x800E78DC
 
 game/fn_800E78DC.c:
@@ -1119,7 +1119,7 @@ game/monster_800EB788.s:
 game/fn_800EB7E4.c:
 	.text       start:0x800EB7E4 end:0x800EB80C
 
-game/monster_800EB80C.s:
+game/fn_800EB80C.c:
 	.text       start:0x800EB80C end:0x800EB854
 
 game/fn_800EB854.c:
