@@ -260,8 +260,14 @@ game/fn_80037004.c:
 game/fn_8003701C.c:
 	.text       start:0x8003701C end:0x80037040
 
+game/fn_80037040.c:
+	.text       start:0x80037040 end:0x8003708C
+
+game/fn_8003708C.c:
+	.text       start:0x8003708C end:0x8003712C
+
 game/btlanm_80036FD0.s:
-	.text       start:0x80037040 end:0x80037814
+	.text       start:0x8003712C end:0x80037814
 
 game/fn_80037814.c:
 	.text       start:0x80037814 end:0x80037818
@@ -278,8 +284,11 @@ game/btlanm_80037BD0.s:
 game/fn_8003868C.c:
 	.text       start:0x8003868C end:0x800386B0
 
+game/fn_800386B0.c:
+	.text       start:0x800386B0 end:0x800386E0
+
 game/btlanm_800386B0.s:
-	.text       start:0x800386B0 end:0x8003A1C4
+	.text       start:0x800386E0 end:0x8003A1C4
 
 game/fn_8003A1C4.c:
 	.text       start:0x8003A1C4 end:0x8003A1E0
