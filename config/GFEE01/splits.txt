@@ -707,12 +707,15 @@ game/800A1AB0_band.c:
 	.text       start:0x800A1AB0 end:0x800A1D28
 
 game/monster_800A1D28.s:
-	.text       start:0x800A1D28 end:0x800A2660
+	.text       start:0x800A1D28 end:0x800A2624
+
+game/fn_800A2624.c:
+	.text       start:0x800A2624 end:0x800A2660
 
 game/800A2660_band.c:
 	.text       start:0x800A2660 end:0x800A279C
 
-game/monster_800A279C.s:
+game/fn_800A279C.c:
 	.text       start:0x800A279C end:0x800A27D8
 
 game/800A27D8_band.c:
