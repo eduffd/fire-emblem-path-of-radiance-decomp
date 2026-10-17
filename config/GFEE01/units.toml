@@ -208,3 +208,10 @@ evidence = "DECISIONS row (fleet g11 2026-10-16, run-I)"
 status = "parked"
 reason = "fn_800E4E7C (144B, guarded 3-float result writer): compare-operand CSE is SOLVED (fleet g11 2026-10-17 run-2): assignment-expression compare if((x = s[0]) > lo && x < hi) + decl order z,y,x (floats ascend by decl) reproduces the exact DOL body incl compare load into x final color f2, else-branch lfs f0 + fmr f1/f2, stores f2/f1/f0. REMAINING WALL (3 word diffs): epilogue LR reload position - DOL reloads LR first (lwz r0 0x24 / r31 / r30), every source shape emits r31/r30 then LR last; prologue, frame, call seq, all float colors otherwise EXACT at 144B. LR-first vs LR-last both occur in landed TUs with identical save geometry (fn_800599D0 vs fn_800590D8); -lang=c++ probe added a crclr and kept LR-last (148B)"
 evidence = "DECISIONS row (fleet g11 2026-10-17): o2dol 0/1 across 12 shapes, best 148B/1 extra fmr (two shapes at 144B but full color-map rotation, 11-14 word diffs)"
+
+# fn_8003A1E0 (440B, head of btlanm_8003A1E0.s): 6-diff near-miss on the
+# fn_80038748 gate-family shape. Rest of unit unprobed.
+["game/btlanm_8003A1E0.s"]
+status = "parked"
+reason = "fn_8003A1E0 best shape (a1) is byte-exact except 6 words: DOL gate-1 sel copies the acc zero-reg (mr r4, r6) where every spelling emits li r4, 0, and the tail byte load lands in r3 (arg reuse) with both extsb temps in r0 and temp-first in-place adds (add r5, r0, r5) where ours loads r0 / extsbs r3 / total-first adds; 12+ variants (sel s8, acc int, operand orders, early load) all worse (a10 100 diffs)"
+evidence = "DECISIONS row 367"
