@@ -1345,8 +1345,14 @@ game/fn_800DB9BC.c:
 game/fn_800DB9D8.c:
 	.text       start:0x800DB9D8 end:0x800DB9E8
 
-game/monster_800DB9E8.s:
-	.text       start:0x800DB9E8 end:0x800DBB58
+game/fn_800DB9E8.c:
+	.text       start:0x800DB9E8 end:0x800DBA50
+
+game/fn_800DBA50.c:
+	.text       start:0x800DBA50 end:0x800DBAB8
+
+game/fn_800DBAB8.s:
+	.text       start:0x800DBAB8 end:0x800DBB58
 
 game/fn_800DBB58.c:
 	.text       start:0x800DBB58 end:0x800DBB74
@@ -1360,8 +1366,11 @@ game/monster_800DBB74.s:
 game/fn_800DBBC8.c:
 	.text       start:0x800DBBC8 end:0x800DBBE4
 
-game/monster_800DBBE4.s:
-	.text       start:0x800DBBE4 end:0x800DBEC8
+game/fn_800DBBE4.s:
+	.text       start:0x800DBBE4 end:0x800DBE34
+
+game/fn_800DBE34.s:
+	.text       start:0x800DBE34 end:0x800DBEC8
 
 game/800DBEC8_band.c:
 	.text       start:0x800DBEC8 end:0x800DBED8
@@ -2131,8 +2140,15 @@ game/fn_80105DAC.s:
 	.text       start:0x80105DAC end:0x80105E88
 
 game/monster_8010554C.s:
-	.text       start:0x80105E88 end:0x80149FB8
-	.ctors      start:0x80267ADC end:0x80267AF4
+	.text       start:0x80105E88 end:0x801136EC
+	.ctors      start:0x80267ADC end:0x80267AE0
+
+game/fn_801136EC.s:
+	.text       start:0x801136EC end:0x801137AC
+
+game/monster_801137AC.s:
+	.text       start:0x801137AC end:0x80149FB8
+	.ctors      start:0x80267AE0 end:0x80267AF4
 
 game/fn_80149FB8.c:
 	.text       start:0x80149FB8 end:0x8014A25C
@@ -2219,8 +2235,20 @@ game/monster_8014D2CC.s:
 game/monster_8014D2CC_b16.c:
 	.text       start:0x8014D3B4 end:0x8014D698
 
-game/monster_8014D698.s:
-	.text       start:0x8014D698 end:0x80203778
+game/fn_8014D698.c:
+	.text       start:0x8014D698 end:0x8014D8BC
+
+game/fn_8014D8BC.c:
+	.text       start:0x8014D8BC end:0x8014D8DC
+
+game/fn_8014D8DC.c:
+	.text       start:0x8014D8DC end:0x8014D8FC
+
+game/fn_8014D8FC.c:
+	.text       start:0x8014D8FC end:0x8014D920
+
+game/monster_8014D920.s:
+	.text       start:0x8014D920 end:0x80203778
 	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
