@@ -791,8 +791,11 @@ game/fn_8005ADE4.c:
 	.text       start:0x8005ADE4 end:0x8005AE20
 	.ctors      start:0x80267AA8 end:0x80267AAC
 
+game/gutil_8005AE20_band.c:
+	.text       start:0x8005AE20 end:0x8005B010
+
 game/gutil_8005AE20.s:
-	.text       start:0x8005AE20 end:0x800732BC
+	.text       start:0x8005B010 end:0x800732BC
 	.ctors      start:0x80267AAC end:0x80267AB0
 
 game/fn_800732BC.c:
