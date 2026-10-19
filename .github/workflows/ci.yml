@@ -174,3 +174,22 @@ jobs:
 
       - name: Replay carve registration fixtures
         run: python3 -m tools.fe9.slice_fixtures
+
+  # Cheap dumpless lane: replays the .ctors routing fixtures (issue 61).
+  slice-ctors-fixtures:
+    name: .ctors routing fixture replay
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Replay .ctors routing fixtures
+        run: python3 -m tools.fe9.slice_ctors_fixtures
+
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slice-ctors-fixture-evidence
+          path: .verify/
+          if-no-files-found: ignore
