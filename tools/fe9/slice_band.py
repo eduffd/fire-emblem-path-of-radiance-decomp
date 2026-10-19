@@ -85,8 +85,10 @@ def main():
 
     at_head = start == cstart
     at_tail = end == cend
+    tail_rel = None
     if not (at_head or at_tail):
         tail_name = f"{sl.split_stem(src_rel.stem)[0]}_{end:08X}.s"
+        tail_rel = f"game/{tail_name}"
 
     keep_rows = [r for r in rows if r[0] != ci]
     res_s = f"{unit_path}:"
@@ -117,6 +119,9 @@ def main():
               + ", ".join(f"{r[1]} 0x{r[2]:X}-0x{r[3]:X}" for r in keep_rows) + ")")
     print("configure.py  insert Object next to the fragment's line "
           f'("{("before" if at_head else "after")}" the {unit_path} line)')
+    if tail_rel is not None:
+        print(f'  Object(Matching, "{tail_rel}"),   '
+              f"(after the {args.name} line)")
 
     if args.dry_run:
         return
@@ -155,7 +160,7 @@ def main():
         # this unit block (e.g. the residual .s's .ctors row) must survive.
         rows_txt = rows_txt + [sl.claim_line(r[1], r[2], r[3]) for r in keep_rows]
         sl.apply_splits(splits_text, hdr_i, rows_txt)
-        sl.apply_configure(args.name, unit_path, at_head)
+        sl.apply_configure(args.name, unit_path, at_head, tail_rel)
         print("wrote         config/GFEE01/splits.txt, configure.py")
 
 
