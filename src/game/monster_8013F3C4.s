@@ -4,21 +4,9 @@
 .text
 .balign 4
 
-# .text:0xCBC4 | 0x8013F3C4 | size: 0x4
-.fn fn_8013F3C4, global
-/* 8013F3C4 0013C324  4E 80 00 20 */	blr
-.endfn fn_8013F3C4
-
-# .text:0xCBC8 | 0x8013F3C8 | size: 0x4
-.fn fn_8013F3C8, global
-/* 8013F3C8 0013C328  4E 80 00 20 */	blr
-.endfn fn_8013F3C8
-
-# .text:0xCBCC | 0x8013F3CC | size: 0x4
-.fn fn_8013F3CC, global
-/* 8013F3CC 0013C32C  4E 80 00 20 */	blr
-.endfn fn_8013F3CC
-
+# sliced fn_8013F3C4 (.text 0x8013F3C4-0x8013F3C8) -> game/fn_8013F3C4.c
+# sliced fn_8013F3C8 (.text 0x8013F3C8-0x8013F3CC) -> game/fn_8013F3C8.c
+# sliced fn_8013F3CC (.text 0x8013F3CC-0x8013F3D0) -> game/fn_8013F3CC.c
 # .text:0xCBD0 | 0x8013F3D0 | size: 0x17C
 .fn fn_8013F3D0, global
 /* 8013F3D0 0013C330  94 21 FF A0 */	stwu r1, -0x60(r1)
