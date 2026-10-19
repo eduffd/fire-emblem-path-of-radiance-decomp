@@ -2348,7 +2348,13 @@ game/fn_80144D80.c:
 	.text       start:0x80144D80 end:0x80144D84
 
 game/monster_80144D80.s:
-	.text       start:0x80144D84 end:0x80149E50
+	.text       start:0x80144D84 end:0x80149DB0
+
+game/fn_80149DB0.c:
+	.text       start:0x80149DB0 end:0x80149DB4
+
+game/monster_80149DB4.s:
+	.text       start:0x80149DB4 end:0x80149E50
 
 game/fn_80149E50.c:
 	.text       start:0x80149E50 end:0x80149E54
@@ -2372,7 +2378,13 @@ game/fn_80149E68.c:
 	.text       start:0x80149E68 end:0x80149E6C
 
 game/monster_80149E54.s:
-	.text       start:0x80149E6C end:0x80149ECC
+	.text       start:0x80149E6C end:0x80149E74
+
+game/fn_80149E74.c:
+	.text       start:0x80149E74 end:0x80149E78
+
+game/monster_80149E78.s:
+	.text       start:0x80149E78 end:0x80149ECC
 
 game/fn_80149ECC.c:
 	.text       start:0x80149ECC end:0x80149ED0
