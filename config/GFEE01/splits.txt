@@ -2514,8 +2514,31 @@ game/fn_801B1C60.c:
 	.text       start:0x801B1C60 end:0x801B1C64
 
 game/monster_801B1C64.s:
-	.text       start:0x801B1C64 end:0x80203778
-	.ctors      start:0x80267B10 end:0x80267B24
+	.text       start:0x801B1C64 end:0x801EBFA0
+	.ctors      start:0x80267B10 end:0x80267B1C
+
+game/fn_801EBFA0.c:
+	.text       start:0x801EBFA0 end:0x801EBFA4
+
+game/fn_801EBFA4.c:
+	.text       start:0x801EBFA4 end:0x801EBFA8
+
+game/monster_801EBFA4.s:
+	.text       start:0x801EBFA8 end:0x801EC7B4
+
+game/fn_801EC7B4.c:
+	.text       start:0x801EC7B4 end:0x801EC7B8
+
+game/monster_801EC7B8.s:
+	.text       start:0x801EC7B8 end:0x801F5BAC
+	.ctors      start:0x80267B1C end:0x80267B20
+
+game/fn_801F5BAC.c:
+	.text       start:0x801F5BAC end:0x801F5BB0
+
+game/monster_801F5BB0.s:
+	.text       start:0x801F5BB0 end:0x80203778
+	.ctors      start:0x80267B20 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
