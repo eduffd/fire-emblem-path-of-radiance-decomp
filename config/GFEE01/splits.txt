@@ -1072,8 +1072,15 @@ game/debug_800A39F8.s:
 	.text       start:0x800A39F8 end:0x800A9384
 
 game/monster_800A9384.s:
-	.text       start:0x800A9384 end:0x800C40F4
-	.ctors      start:0x80267AC8 end:0x80267AD4
+	.text       start:0x800A9384 end:0x800A9488
+	.ctors      start:0x80267AC8 end:0x80267ACC
+
+game/fn_800A9488.c:
+	.text       start:0x800A9488 end:0x800A94C0
+
+game/monster_800A94C0.s:
+	.text       start:0x800A94C0 end:0x800C40F4
+	.ctors      start:0x80267ACC end:0x80267AD4
 
 game/fn_800C40F4.c:
 	.text       start:0x800C40F4 end:0x800C412C
