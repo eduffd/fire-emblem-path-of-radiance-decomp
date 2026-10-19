@@ -2599,7 +2599,13 @@ game/fn_80193E58.c:
 	.text       start:0x80193E58 end:0x80193E5C
 
 game/monster_80193E5C.s:
-	.text       start:0x80193E5C end:0x80196840
+	.text       start:0x80193E5C end:0x80194174
+
+game/fn_80194174.c:
+	.text       start:0x80194174 end:0x80194178
+
+game/monster_80194178.s:
+	.text       start:0x80194178 end:0x80196840
 
 game/fn_80196840.c:
 	.text       start:0x80196840 end:0x80196844
@@ -2622,8 +2628,61 @@ game/fn_801B1C60.c:
 	.text       start:0x801B1C60 end:0x801B1C64
 
 game/monster_801B1C64.s:
-	.text       start:0x801B1C64 end:0x80203778
-	.ctors      start:0x80267B10 end:0x80267B24
+	.text       start:0x801B1C64 end:0x801EBFA0
+	.ctors      start:0x80267B10 end:0x80267B1C
+
+game/fn_801EBFA0.c:
+	.text       start:0x801EBFA0 end:0x801EBFA4
+
+game/fn_801EBFA4.c:
+	.text       start:0x801EBFA4 end:0x801EBFA8
+
+game/monster_801EBFA4.s:
+	.text       start:0x801EBFA8 end:0x801EC7B4
+
+game/fn_801EC7B4.c:
+	.text       start:0x801EC7B4 end:0x801EC7B8
+
+game/monster_801EC7B8.s:
+	.text       start:0x801EC7B8 end:0x801F5BAC
+	.ctors      start:0x80267B1C end:0x80267B20
+
+game/fn_801F5BAC.c:
+	.text       start:0x801F5BAC end:0x801F5BB0
+
+game/monster_801F5BB0.s:
+	.text       start:0x801F5BB0 end:0x801FC400
+
+game/fn_801FC400.c:
+	.text       start:0x801FC400 end:0x801FC404
+
+game/fn_801FC404.c:
+	.text       start:0x801FC404 end:0x801FC408
+
+game/monster_801FC404.s:
+	.text       start:0x801FC408 end:0x801FC434
+
+game/fn_801FC434.c:
+	.text       start:0x801FC434 end:0x801FC438
+
+game/fn_801FC438.c:
+	.text       start:0x801FC438 end:0x801FC43C
+
+game/monster_801FC438.s:
+	.text       start:0x801FC43C end:0x801FF33C
+	.ctors      start:0x80267B20 end:0x80267B24
+
+game/fn_801FF33C.c:
+	.text       start:0x801FF33C end:0x801FF340
+
+game/monster_801FF340.s:
+	.text       start:0x801FF340 end:0x802015A0
+
+game/fn_802015A0.c:
+	.text       start:0x802015A0 end:0x802015A4
+
+game/monster_802015A4.s:
+	.text       start:0x802015A4 end:0x80203778
 
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
