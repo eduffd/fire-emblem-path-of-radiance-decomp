@@ -63295,3 +63295,12 @@
 /* 80149FB4 00146F14  4E 80 00 20 */	blr
 .endfn fn_80149F38
 
+
+# 0x80267AE0..0x80267AF4 | size: 0x14
+.section .ctors, "a"
+.balign 4
+	.4byte fn_80120CC0
+	.4byte fn_80127D80
+	.4byte fn_8012C368
+	.4byte fn_8013275C
+	.4byte fn_80149F38
