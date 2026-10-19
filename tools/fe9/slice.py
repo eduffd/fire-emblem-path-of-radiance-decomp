@@ -260,10 +260,12 @@ def main():
 
     at_head = target.vma == cstart
     at_tail = target.end == cend
+    tail_rel = None
     if not (at_head or at_tail):
         second_start = target.end
         desc, _old = split_stem(src_rel.stem)
         tail_name = f"{desc}_{second_start:08X}.s"
+        tail_rel = f"game/{tail_name}"
 
     c_rel = unit_path[:unit_path.rindex("/") + 1] + f"{target.name}.c"
     missing = check_symbols(lines, [target])
@@ -316,6 +318,9 @@ def main():
     print("\nconfigure.py  insert next to the fragment's Object line:")
     print(f'  Object(Matching, "{c_rel}"),   '
           f'({("before" if at_head else "after")} the {unit_path} line)')
+    if tail_rel is not None:
+        print(f'  Object(Matching, "{tail_rel}"),   '
+              f"(after the {c_rel} line)")
 
     if args.dry_run:
         return
@@ -352,7 +357,7 @@ def main():
 
     if args.apply_config:
         apply_splits(splits_text, hdr_i, rows_txt)
-        apply_configure(c_rel, unit_path, at_head)
+        apply_configure(c_rel, unit_path, at_head, tail_rel)
         print("wrote         config/GFEE01/splits.txt, configure.py")
     else:
         print("config        re-run with --apply-config to edit "
@@ -368,15 +373,18 @@ def apply_splits(text, hdr_i, rows_txt):
     SPLITS.write_text("\n".join(text) + "\n")
 
 
-def apply_configure(c_rel, unit_path, before):
+def apply_configure(c_rel, unit_path, before, tail_rel=None):
     text = CONFIGURE.read_text().splitlines()
     anchor = f'Object(Matching, "{unit_path}"),'
     hits = [i for i, l in enumerate(text) if anchor in l]
     if len(hits) != 1:
         raise SliceError(f"configure.py: expected one '{anchor}' line, "
                          f"found {len(hits)}")
-    text.insert(hits[0] if before else hits[0] + 1,
-                f'                Object(Matching, "{c_rel}"),')
+    at = hits[0] if before else hits[0] + 1
+    new = [f'                Object(Matching, "{c_rel}"),']
+    if tail_rel is not None:
+        new.append(f'                Object(Matching, "{tail_rel}"),')
+    text[at:at] = new
     CONFIGURE.write_text("\n".join(text) + "\n")
 
 
