@@ -446,8 +446,11 @@ game/fn_800386E0.c:
 game/fn_80038748.c:
 	.text       start:0x80038748 end:0x800388C8
 
+game/fn_800388C8.c:
+	.text       start:0x800388C8 end:0x80038A48
+
 game/btlanm_800386B0.s:
-	.text       start:0x800388C8 end:0x800398B0
+	.text       start:0x80038A48 end:0x800398B0
 
 game/fn_800398B0.s:
 	.text       start:0x800398B0 end:0x8003A064
@@ -2259,8 +2262,11 @@ game/monster_8014D920.s:
 game/fn_8014DA68.c:
 	.text       start:0x8014DA68 end:0x8014DA88
 
+game/8014DA88_band.c:
+	.text       start:0x8014DA88 end:0x8014DD10
+
 game/monster_8014DA88.s:
-	.text       start:0x8014DA88 end:0x80203778
+	.text       start:0x8014DD10 end:0x80203778
 	.ctors      start:0x80267AF8 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
