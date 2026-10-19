@@ -2278,9 +2278,13 @@ game/monster_8014DA88.s:
 game/8014DE70_band.c:
 	.text       start:0x8014DE70 end:0x8014E350
 
+game/8014E350_band.c:
+	.text       start:0x8014E350 end:0x8014E568
+	.ctors      start:0x80267AF8 end:0x80267AFC
+
 game/monster_8014E350.s:
-	.text       start:0x8014E350 end:0x80203778
-	.ctors      start:0x80267AF8 end:0x80267B24
+	.text       start:0x8014E568 end:0x80203778
+	.ctors      start:0x80267AFC end:0x80267B24
 
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
