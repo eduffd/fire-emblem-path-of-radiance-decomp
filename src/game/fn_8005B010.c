@@ -1,3 +1,5 @@
+#pragma opt_loop_invariants off
+
 extern char lbl_8026AEA8[];
 
 extern unsigned int lbl_803672D8;
@@ -60,22 +62,30 @@ extern void OSResetSystem(int, unsigned int, int);
 
 void fn_8005B010(const char* file, int line, const char* func, const char* fmt, ...) {
     va_list marker;
-    unsigned int i;
     unsigned int* p;
+    unsigned int i;
+    SymbolTable* table;
     char buf[0x200];
+    unsigned short pad;
 
-    fn_800056CC(&lbl_8026AEA8[0x212]);
-    fn_800056CC(&lbl_8026AEA8[0x231]);
-    for (i = 0, p = (unsigned int*)OSGetStackPointer();
-         p && (unsigned int)p != 0xffffffff && i++ < 16; p = (unsigned int*)*p) {
+    fn_800056CC((char*)lbl_8026AEA8 + 0x212);
+    fn_800056CC((char*)lbl_8026AEA8 + 0x231);
+    i = 0;
+    p = (unsigned int*)OSGetStackPointer();
+    table = &lbl_802F0398;
+    while (p && (unsigned int)p != 0xffffffff && i++ < 16) {
         unsigned int key = p[1];
         SymbolEntry* sym;
 
         if (!lbl_803672D8) {
             sym = 0;
         } else {
-            SymbolEntry* base = lbl_802F0398.entries;
-            SymbolEntry* end = base + lbl_802F0398.count;
+            SymbolEntry* end;
+            SymbolEntry* base;
+            unsigned int count = lbl_802F0398.count;
+
+            base = table->entries;
+            end = base + count;
 
             sym = (SymbolEntry*)fn_8005B448(base, end, &key, fn_8005B42C);
             if (sym == base || sym == end) {
@@ -85,20 +95,20 @@ void fn_8005B010(const char* file, int line, const char* func, const char* fmt, 
             }
         }
         if (sym == 0) {
-            fn_800056CC(&lbl_8026AEA8[0x247], p, p[1]);
+            fn_800056CC((char*)lbl_8026AEA8 + 0x247, p, p[1]);
         } else {
-            fn_800056CC(&lbl_8026AEA8[0x257], p, p[1], sym->name, p[1] - sym->addr);
+            fn_800056CC((char*)lbl_8026AEA8 + 0x257, p, p[1], sym->name, p[1] - sym->addr);
         }
+        p = (unsigned int*)*p;
     }
     __builtin_va_info(&marker);
     vsprintf(buf, fmt, marker);
-    fn_800056CC(&lbl_8026AEA8[0x26e]);
-    fn_800056CC(&lbl_8026AEA8[0x29b], buf);
-    fn_800056CC(&lbl_8026AEA8[0x2a1], file, line, func);
+    fn_800056CC((char*)lbl_8026AEA8 + 0x26e);
+    fn_800056CC((char*)lbl_8026AEA8 + 0x29b, buf);
+    fn_800056CC((char*)lbl_8026AEA8 + 0x2a1, file, line, func);
     fn_800056AC();
     for (;;) {
         unsigned int count = VIGetRetraceCount();
-        unsigned short pad;
 
         fn_80025970();
         pad = fn_8002595C(0)[1];
