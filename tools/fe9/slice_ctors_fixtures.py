@@ -5,7 +5,7 @@ modules at it, runs the tool, and checks three things: the residual files
 carry exactly the .ctors entries of the functions they still own, the splits
 rows tile the original .text and .ctors ranges once, and the carved unit is
 claimed under its own header. The last fixture runs the real
-monster_8014E864.s 10-entry block.
+monster_801B1C64.s 5-entry block, split three ways by a middle band.
 
 Usage: python3 -m tools.fe9.slice_ctors_fixtures [name ...]
 """
@@ -183,10 +183,10 @@ def check_fixture(spec):
     tmp = Path(tempfile.mkdtemp(prefix=f"slice-fx-{spec['name']}-")).resolve()
     try:
         if spec.get("source"):
-            (tmp / "src/game").mkdir(parents=True)
+            dest = tmp / spec["source"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
             (tmp / "config/GFEE01").mkdir(parents=True)
-            (tmp / "src/game/monster_8014E864.s").write_text(
-                (REPO / spec["source"]).read_text())
+            dest.write_text((REPO / spec["source"]).read_text())
             (tmp / "config/GFEE01/symbols.txt").write_text(
                 (REPO / "config/GFEE01/symbols.txt").read_text())
             (tmp / "config/GFEE01/splits.txt").write_text(spec["splits"])
@@ -222,10 +222,9 @@ def slice_argv(fn):
                         "--fn", fn, "--apply-config"]
 
 
-def real_argv(tmp):
-    return [str(tmp / "src/game/monster_8014E864.s"),
-            "--range", "0x8014EFB8:0x801502EC", "--name",
-            "game/real_band.c", "--apply-config"]
+def real_argv(source, rng, name):
+    return lambda tmp: [str(tmp / source), "--range", rng, "--name", name,
+                        "--apply-config"]
 
 
 FIXTURES = [
@@ -374,28 +373,34 @@ FIXTURES = [
         "physical": {},
     },
     {
-        "name": "real_monster_8014E864",
+        "name": "real_monster_801B1C64",
         "tool": "band",
         "entries": [],
-        "source": "src/game/monster_8014E864.s",
+        "source": "src/game/monster_801B1C64.s",
         "splits": ("Sections:\n\t.text       type:code align:4\n"
                    "\t.ctors      type:rodata align:8\n\n"
-                   "game/monster_8014E864.s:\n"
-                   "\t.text       start:0x8014E864 end:0x80203778\n"
-                   "\t.ctors      start:0x80267AFC end:0x80267B24\n"),
+                   "game/monster_801B1C64.s:\n"
+                   "\t.text       start:0x801B1C64 end:0x80203778\n"
+                   "\t.ctors      start:0x80267B10 end:0x80267B24\n"),
         "configure": ('from tools.project import Object, Matching\n\n'
                       'config = [\n'
-                      '    Object(Matching, "game/monster_8014E864.s"),\n]\n'),
-        "argv": real_argv,
-        "text_range": (0x8014E864, 0x80203778),
-        "ctors_range": (0x80267AFC, 0x80267B24),
+                      '    Object(Matching, "game/monster_801B1C64.s"),\n]\n'),
+        "argv": real_argv("src/game/monster_801B1C64.s",
+                          "0x801E4380:0x801EAA2C", "game/real_band.c"),
+        "text_range": (0x801B1C64, 0x80203778),
+        "ctors_range": (0x80267B10, 0x80267B24),
         "physical": {
-            "src/game/monster_8014E864.s": [],
-            "src/game/monster_801502EC.s": [
-                "fn_801620BC", "fn_80183374", "fn_801A2AB4", "fn_801A7D3C",
-                "fn_801AE2D4", "fn_801B3220", "fn_801E4380", "fn_801EA8C0",
-                "fn_801F18D4", "fn_801FC620"],
+            "src/game/monster_801B1C64.s": ["fn_801B3220"],
+            "src/game/monster_801EAA2C.s": ["fn_801F18D4", "fn_801FC620"],
         },
+        "extra": lambda tmp, units: _expect_units(units, {
+            "game/monster_801B1C64.s": [(".text", 0x801B1C64, 0x801E4380),
+                                        (".ctors", 0x80267B10, 0x80267B14)],
+            "game/real_band.c": [(".text", 0x801E4380, 0x801EAA2C),
+                                 (".ctors", 0x80267B14, 0x80267B1C)],
+            "game/monster_801EAA2C.s": [(".text", 0x801EAA2C, 0x80203778),
+                                        (".ctors", 0x80267B1C, 0x80267B24)],
+        }),
     },
 ]
 
