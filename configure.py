@@ -1205,6 +1205,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/8014DE70_band.c", extra_cflags=["-opt", "noloop"]),
                 Object(Matching, "game/8014E350_band.c"),
                 Object(Matching, "game/monster_8014E350.s"),
+                Object(Matching, "game/8014E7F8_band.c"),
+                Object(Matching, "game/monster_8014E864.s"),
             ],
         },
         {
