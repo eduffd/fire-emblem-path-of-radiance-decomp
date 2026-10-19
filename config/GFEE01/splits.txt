@@ -2441,8 +2441,27 @@ game/8014E7F8_band.c:
 	.text       start:0x8014E7F8 end:0x8014E864
 
 game/monster_8014E864.s:
-	.text       start:0x8014E864 end:0x80203778
-	.ctors      start:0x80267AFC end:0x80267B24
+	.text       start:0x8014E864 end:0x80169640
+	.ctors      start:0x80267AFC end:0x80267B00
+
+game/fn_80169640.c:
+	.text       start:0x80169640 end:0x80169644
+
+game/monster_80169644.s:
+	.text       start:0x80169644 end:0x80169AF0
+
+game/fn_80169AF0.c:
+	.text       start:0x80169AF0 end:0x80169AF4
+
+game/monster_80169AF4.s:
+	.text       start:0x80169AF4 end:0x8016EC70
+
+game/fn_8016EC70.c:
+	.text       start:0x8016EC70 end:0x8016EC74
+
+game/monster_8016EC74.s:
+	.text       start:0x8016EC74 end:0x80203778
+	.ctors      start:0x80267B00 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
