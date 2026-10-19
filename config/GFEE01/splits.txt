@@ -2537,7 +2537,25 @@ game/fn_801F5BAC.c:
 	.text       start:0x801F5BAC end:0x801F5BB0
 
 game/monster_801F5BB0.s:
-	.text       start:0x801F5BB0 end:0x80203778
+	.text       start:0x801F5BB0 end:0x801FC400
+
+game/fn_801FC400.c:
+	.text       start:0x801FC400 end:0x801FC404
+
+game/fn_801FC404.c:
+	.text       start:0x801FC404 end:0x801FC408
+
+game/monster_801FC404.s:
+	.text       start:0x801FC408 end:0x801FC434
+
+game/fn_801FC434.c:
+	.text       start:0x801FC434 end:0x801FC438
+
+game/fn_801FC438.c:
+	.text       start:0x801FC438 end:0x801FC43C
+
+game/monster_801FC438.s:
+	.text       start:0x801FC43C end:0x80203778
 	.ctors      start:0x80267B20 end:0x80267B24
 
 DolphinSDK/PPCArch.c:
