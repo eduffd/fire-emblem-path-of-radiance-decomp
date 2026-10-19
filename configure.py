@@ -1102,6 +1102,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/map_8002887C_bandA.c", extra_cflags=["-opt", "level=4,peep,schedule,nocse"]),
                 Object(Matching, "game/map_8002887C.s"),
                 Object(Matching, "game/map_8002887C_bandB.c", extra_cflags=["-opt", "level=4,peep,schedule,nocse"]),
+                Object(Matching, "game/map_80028C90_band.c"),
                 Object(Matching, "game/map_80028C90.s"),
                 Object(Matching, "game/fn_80033080.s"),
                 Object(Matching, "game/fn_80055C74.c"),

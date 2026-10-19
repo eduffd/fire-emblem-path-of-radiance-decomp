@@ -355,8 +355,11 @@ game/map_8002887C.s:
 game/map_8002887C_bandB.c:
 	.text       start:0x80028B4C end:0x80028C90
 
+game/map_80028C90_band.c:
+	.text       start:0x80028C90 end:0x80028D04
+
 game/map_80028C90.s:
-	.text       start:0x80028C90 end:0x80033080
+	.text       start:0x80028D04 end:0x80033080
 
 game/fn_80033080.s:
 	.text       start:0x80033080 end:0x800330F8
