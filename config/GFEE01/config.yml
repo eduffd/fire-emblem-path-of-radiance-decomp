@@ -54,6 +54,8 @@ force_active:
   - fn_80149ED4
   - fn_80149ED8
   - fn_80149EDC
+  - fn_80149F28
+  - fn_80149F2C
   - fn_80169640
   - fn_80169AF0
   - fn_8016EC70
