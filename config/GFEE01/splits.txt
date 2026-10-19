@@ -346,7 +346,25 @@ game/fn_8001EF7C.c:
 	.text       start:0x8001EF7C end:0x8001EF80
 
 game/item_8001EF80.s:
-	.text       start:0x8001EF80 end:0x80028864
+	.text       start:0x8001EF80 end:0x800255B8
+
+game/fn_800255B8.c:
+	.text       start:0x800255B8 end:0x800255BC
+
+game/item_800255BC.s:
+	.text       start:0x800255BC end:0x800255D4
+
+game/fn_800255D4.c:
+	.text       start:0x800255D4 end:0x800255D8
+
+game/item_800255D8.s:
+	.text       start:0x800255D8 end:0x800255E8
+
+game/fn_800255E8.c:
+	.text       start:0x800255E8 end:0x800255EC
+
+game/item_800255EC.s:
+	.text       start:0x800255EC end:0x80028864
 
 game/fn_80028864.c:
 	.text       start:0x80028864 end:0x8002887C
