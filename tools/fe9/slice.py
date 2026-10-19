@@ -9,9 +9,9 @@ extraction splits the residual into two .s TUs), edits splits.txt and
 configure.py, and prints the extraction plan.
 
 Cross-object references are fine as long as every referenced name has a
-symbols.txt row (checked here; configure.py rejects dangling names too). A
-fn named by a .ctors slot in this fragment is refused: the slot must move
-with the fn and that is not automated.
+symbols.txt row (checked here; configure.py rejects dangling names too).
+A .ctors entry is routed to the fragment that owns the function it names,
+as dtk requires; the carved .c must emit the entry, which the plan prints.
 
 Usage:
   python3 -m tools.fe9.slice src/game/foo.s --fn NAME [--dry-run]
@@ -43,6 +43,14 @@ _EMIT_DIRECTIVE = re.compile(r"^\.(4byte|2byte|byte|ascii|asciz|string|"
                              "float|double|short|long|word|incbin)")
 _EXT_REF = re.compile(r"\b((?:fn|lbl)_[0-9A-Fa-f]{8})\b|"
                       r"\b([A-Za-z_]\w*)@sda21")
+_CTORS_SECTION = re.compile(r"^\.section\s+\.ctors\b")
+_DATA_HEADER = re.compile(
+    r"^#\s+0x([0-9A-Fa-f]+)(?:\.\.|-)0x([0-9A-Fa-f]+)\s+\|\s+"
+    r"size:\s+0x([0-9A-Fa-f]+)")
+_WORD_ENTRY = re.compile(r"^\s*\.(?:4byte|long|word)\s+(\S+?)\s*(?:#.*)?$")
+_SECTION_START = re.compile(
+    r"^(?:\.section\b|\.(?:text|data|rodata|sdata|sdata2|bss|sbss|init)"
+    r"(?:\s|$))")
 
 
 class SliceError(Exception):
@@ -178,17 +186,219 @@ def find_claim(unit_path: str):
     return text, h, rows
 
 
-def find_ctors_slot(lines, fn_name):
-    """True if a .ctors section in this fragment names fn_name."""
-    in_ctors = False
-    for line in lines:
-        if line.startswith(".section") and "ctors" in line:
-            in_ctors = True
-        elif _SECT.match(line) or line.startswith(".include"):
-            in_ctors = False
-        elif in_ctors and re.search(r"\b" + re.escape(fn_name) + r"\b", line):
-            return True
-    return False
+class CtorsEntry:
+    __slots__ = ("symbol", "vma", "block")
+
+    def __init__(self, symbol, vma, block):
+        self.symbol = symbol
+        self.vma = vma
+        self.block = block
+
+
+def find_ctors_section(lines):
+    """(header, end, symbols) for the .ctors section, or None.
+
+    header is the topmost `# 0x..0x.. | size:` line above the section,
+    across blank lines and stale headers; end is inclusive.
+    """
+    start = next((i for i, line in enumerate(lines)
+                  if _CTORS_SECTION.match(line)), None)
+    if start is None:
+        return None
+    header = start
+    j = start - 1
+    while j >= 0:
+        if not lines[j].strip():
+            j -= 1
+            continue
+        if _DATA_HEADER.match(lines[j]):
+            header = j
+            j -= 1
+            continue
+        break
+    symbols = []
+    end = start
+    for i in range(start + 1, len(lines)):
+        line = lines[i]
+        if _SECTION_START.match(line):
+            break
+        if line.strip():
+            end = i
+        m = _WORD_ENTRY.match(line)
+        if m:
+            symbols.append(m.group(1))
+    return header, end, symbols
+
+
+def ctors_entries(lines, blocks, rows, unit_path):
+    """Route-ready .ctors entries, or [] when the fragment has none.
+
+    The unit's .ctors splits row fixes the entry addresses: entry k is at
+    row start + 4k. Every entry must name a .fn block in this fragment, or
+    there is no fragment that can own it under dtk's entry-follows-target
+    rule.
+    """
+    found = find_ctors_section(lines)
+    ctors_rows = [r for r in rows if r[1] == ".ctors"]
+    if found is None:
+        if ctors_rows:
+            raise SliceError(
+                f"splits.txt: {unit_path} has a .ctors row but the fragment "
+                "has no .ctors section")
+        return []
+    if len(ctors_rows) != 1:
+        raise SliceError(
+            f"splits.txt: {unit_path} needs exactly one .ctors row to route "
+            f"entries, found {len(ctors_rows)}")
+    _, _, cstart, cend = ctors_rows[0]
+    _, _, symbols = found
+    if cend - cstart != 4 * len(symbols):
+        raise SliceError(
+            f"splits.txt: {unit_path} .ctors 0x{cstart:X}-0x{cend:X} covers "
+            f"{cend - cstart} bytes but the fragment has {len(symbols)} "
+            "entries")
+    index = {b.name: i for i, b in enumerate(blocks)}
+    entries = []
+    for k, symbol in enumerate(symbols):
+        if symbol not in index:
+            raise SliceError(
+                f"{unit_path}: .ctors entry {symbol} names no .fn block in "
+                "this fragment; route it by hand")
+        entries.append(CtorsEntry(symbol, cstart + 4 * k, index[symbol]))
+    return entries
+
+
+def route_ctors(entries, head_count, band_count):
+    """(head, band, tail) entries; dtk requires an entry to follow its fn."""
+    order = [e.block for e in entries]
+    if order != sorted(order):
+        raise SliceError(
+            ".ctors entries are not in target-function order; "
+            "route them by hand")
+    head = [e for e in entries if e.block < head_count]
+    band = [e for e in entries
+            if head_count <= e.block < head_count + band_count]
+    tail = [e for e in entries if e.block >= head_count + band_count]
+    return head, band, tail
+
+
+def ctors_text(entries):
+    if not entries:
+        return []
+    first = entries[0].vma
+    end = entries[-1].vma + 4
+    out = [f"# 0x{first:X}..0x{end:X} | size: 0x{4 * len(entries):X}",
+           '.section .ctors, "a"', ".balign 4"]
+    out.extend(f"\t.4byte {e.symbol}" for e in entries)
+    return out
+
+
+def replace_ctors_section(lines, entries):
+    text = ctors_text(entries)
+    found = find_ctors_section(lines)
+    if found is None:
+        if not text:
+            return lines
+        out = list(lines)
+        if out and out[-1].strip():
+            out.append("")
+        return out + text
+    header, end, _ = found
+    gap = [""] if text and any(not l.strip()
+                               for l in lines[header:end + 1]) else []
+    return lines[:header] + gap + text + lines[end + 1:]
+
+
+def carve_pieces(lines, blocks, rows, ci, section, cstart, cend,
+                 head_blocks, band_blocks, tail_blocks, unit_path,
+                 band_path, tail_path, note):
+    """Split one claim into residuals plus the carved unit.
+
+    Returns (residual, head, tail, rows_txt, band_ctors). residual is the one
+    .s of a head/tail carve; head and tail are the two .s files of a middle
+    carve. rows_txt replaces the unit's splits block; every .ctors entry is
+    claimed exactly once, under the unit that owns the function it names.
+    """
+    sect_rows = [r for r in rows if r[1] == section]
+    if len(sect_rows) != 1:
+        raise SliceError(
+            f"splits.txt: {unit_path} needs exactly one {section} row to "
+            f"carve, found {len(sect_rows)}")
+    entries = ctors_entries(lines, blocks, rows, unit_path)
+    head_ctors, band_ctors, tail_ctors = route_ctors(
+        entries, len(head_blocks), len(band_blocks))
+
+    at_head = not head_blocks
+    at_tail = not tail_blocks
+    residual = head = tail = None
+
+    if at_head or at_tail:
+        drop_hi = band_blocks[-1].last + 1
+        if drop_hi < len(lines) and not lines[drop_hi].strip():
+            drop_hi += 1
+        residual = lines[:band_blocks[0].first] + [note] + lines[drop_hi:]
+        residual = replace_ctors_section(residual, head_ctors + tail_ctors)
+    else:
+        head = lines[:band_blocks[0].first] + [note]
+        head = replace_ctors_section(head, head_ctors)
+
+        pre = []
+        for line in lines[:band_blocks[0].first]:
+            if line.startswith(".include") or line.startswith(".file"):
+                pre.append(line)
+            if _SECT.match(line):
+                pre.append(line)
+                pre.append(".balign 4")
+                break
+        tail = [f"# sliced from {unit_path} ({section} "
+                f"0x{band_blocks[-1].end:X}-0x{cend:X})", *pre]
+        for b in tail_blocks:
+            tail.append("")
+            tail.extend(block_text(lines, b))
+        tail.extend(lines[blocks[-1].last + 1:])
+        tail = replace_ctors_section(tail, tail_ctors)
+
+    other = [r for r in rows
+             if r[0] != ci and r[1] not in (section, ".ctors")]
+    other_lines = [claim_line(r[1], r[2], r[3]) for r in other]
+
+    def unit(path, lo, hi, ctors):
+        out = [f"{path}:", claim_line(section, lo, hi)]
+        if ctors:
+            out.append(claim_line(".ctors", ctors[0].vma,
+                                  ctors[-1].vma + 4))
+        return out
+
+    if at_head:
+        rows_txt = unit(band_path, band_blocks[0].vma, band_blocks[-1].end,
+                        band_ctors)
+        rows_txt += [""] + unit(unit_path, band_blocks[-1].end, cend,
+                                tail_ctors) + other_lines
+    elif at_tail:
+        rows_txt = unit(unit_path, cstart, band_blocks[0].vma, head_ctors)
+        rows_txt += other_lines
+        rows_txt += [""] + unit(band_path, band_blocks[0].vma,
+                                band_blocks[-1].end, band_ctors)
+    else:
+        rows_txt = unit(unit_path, cstart, band_blocks[0].vma, head_ctors)
+        rows_txt += [""] + unit(band_path, band_blocks[0].vma,
+                                band_blocks[-1].end, band_ctors)
+        rows_txt += [""] + unit(tail_path, band_blocks[-1].end, cend,
+                                tail_ctors) + other_lines
+    return residual, head, tail, rows_txt, band_ctors
+
+
+def print_ctors(path, entries):
+    if not entries:
+        return
+    word = "entry" if len(entries) == 1 else "entries"
+    print(f"ctors         {path} must emit {len(entries)} .ctors {word} "
+          "(dtk: entry follows its function):")
+    for e in entries:
+        print(f"  .4byte {e.symbol}  # 0x{e.vma:X}-0x{e.vma + 4:X}")
+        if path.endswith(".c"):
+            print(f'  __declspec(section ".ctors") static TInitFunc '
+                  f"sinit_{e.symbol} = {e.symbol};")
 
 
 def main():
@@ -243,11 +453,6 @@ def main():
     if gap_names:
         raise SliceError("emitted content between blocks (unowned data?):\n  "
                          + "\n  ".join(gap_names))
-    if find_ctors_slot(lines, target.name):
-        raise SliceError(
-            f"{target.name} is named by a .ctors slot in this fragment; "
-            "the slot must move with the fn (not automated)")
-
     splits_text, hdr_i, rows = find_claim(unit_path)
     claim = next((r for r in rows if r[1] == target.section), None)
     if claim is None:
@@ -258,20 +463,30 @@ def main():
         raise SliceError(f"{target} outside its claim "
                          f"0x{cstart:X}-0x{cend:X}")
 
-    at_head = target.vma == cstart
-    at_tail = target.end == cend
-    tail_rel = None
+    target_i = blocks.index(target)
+    head_blocks = blocks[:target_i]
+    tail_blocks = blocks[target_i + 1:]
+    at_head = not head_blocks
+    at_tail = not tail_blocks
+    tail_path = None
     if not (at_head or at_tail):
         second_start = target.end
         desc, _old = split_stem(src_rel.stem)
         tail_name = f"{desc}_{second_start:08X}.s"
-        tail_rel = f"game/{tail_name}"
+        tail_path = f"game/{tail_name}"
 
     c_rel = unit_path[:unit_path.rindex("/") + 1] + f"{target.name}.c"
     missing = check_symbols(lines, [target])
     if missing:
         raise SliceError("references with no symbols.txt row:\n  "
                          + "\n  ".join(missing))
+
+    note = (f"# sliced {target.name} ({section} 0x{target.vma:X}-"
+            f"0x{target.end:X}) -> {c_rel}")
+    residual, head, tail, rows_txt, band_ctors = carve_pieces(
+        lines, blocks, rows, ci, section, cstart, cend,
+        head_blocks, [target], tail_blocks,
+        unit_path, c_rel, tail_path, note)
 
     # ---- plan ----------------------------------------------------------
     print(f"fragment      {unit_path}  ({len(blocks)} blocks)")
@@ -292,72 +507,34 @@ def main():
               f"0x{second_start:X}-0x{cend:X} (new .s TU)")
         print("position      middle: residual splits into two .s TUs")
     print("references    all external names have symbols.txt rows")
+    print_ctors(c_rel, band_ctors)
 
     print("\nsplits.txt    replace the block with:")
-    keep_rows = [r for r in rows if r[0] != ci]
-    res_s = f"{unit_path}:"
-    res_c = f"{c_rel}:"
-    if at_head:
-        rows_txt = [res_c, claim_line(section, target.vma, target.end), "",
-                    res_s, claim_line(section, target.end, cend)]
-    elif at_tail:
-        rows_txt = [res_s, claim_line(section, cstart, target.vma), "",
-                    res_c, claim_line(section, target.vma, target.end)]
-    else:
-        rows_txt = [res_s, claim_line(section, cstart, target.vma), "",
-                    res_c, claim_line(section, target.vma, target.end), "",
-                    f"game/{tail_name}:",
-                    claim_line(section, second_start, cend)]
     for line in rows_txt:
         print("  " + line)
-    if keep_rows:
-        print("  (other rows unchanged: "
-              + ", ".join(f"{r[1]} 0x{r[2]:X}-0x{r[3]:X}" for r in keep_rows)
-              + ")")
 
     print("\nconfigure.py  insert next to the fragment's Object line:")
     print(f'  Object(Matching, "{c_rel}"),   '
           f'({("before" if at_head else "after")} the {unit_path} line)')
-    if tail_rel is not None:
-        print(f'  Object(Matching, "{tail_rel}"),   '
+    if tail_path is not None:
+        print(f'  Object(Matching, "{tail_path}"),   '
               f"(after the {c_rel} line)")
 
     if args.dry_run:
         return
 
-    # ---- rewrite -------------------------------------------------------
-    note = (f"# sliced {target.name} ({section} 0x{target.vma:X}-"
-            f"0x{target.end:X}) -> {c_rel}")
-    if at_head or at_tail:
-        drop_hi = target.last + 1
-        if drop_hi < len(lines) and not lines[drop_hi].strip():
-            drop_hi += 1
-        frag.write_text("\n".join(lines[:target.first] + [note]
-                                  + lines[drop_hi:]) + "\n")
+    if residual is not None:
+        frag.write_text("\n".join(residual) + "\n")
         print(f"\nwrote         {frag}  (residual {len(blocks) - 1} blocks)")
     else:
-        pre = []
-        for line in lines[:target.first]:
-            if line.startswith(".include") or line.startswith(".file"):
-                pre.append(line)
-            if _SECT.match(line):
-                pre.append(line)
-                pre.append(".balign 4")
-                break
-        tail_lines = [f"# sliced from {unit_path} ({section} "
-                      f"0x{second_start:X}-0x{cend:X})", *pre]
-        for b in blocks:
-            if b.vma >= second_start:
-                tail_lines.append("")
-                tail_lines.extend(block_text(lines, b))
-        tail_path = REPO / "src/game" / tail_name
-        tail_path.write_text("\n".join(tail_lines) + "\n")
-        frag.write_text("\n".join(lines[:target.first] + [note]) + "\n")
-        print(f"\nwrote         {frag} and {tail_path}")
+        tail_file = REPO / "src" / tail_path
+        tail_file.write_text("\n".join(tail) + "\n")
+        frag.write_text("\n".join(head) + "\n")
+        print(f"\nwrote         {frag} and {tail_file}")
 
     if args.apply_config:
         apply_splits(splits_text, hdr_i, rows_txt)
-        apply_configure(c_rel, unit_path, at_head, tail_rel)
+        apply_configure(c_rel, unit_path, at_head, tail_path)
         print("wrote         config/GFEE01/splits.txt, configure.py")
     else:
         print("config        re-run with --apply-config to edit "
