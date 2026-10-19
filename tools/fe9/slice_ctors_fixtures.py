@@ -4,8 +4,11 @@ Each fixture builds a small temp tree, points the real slice/slice_band
 modules at it, runs the tool, and checks three things: the residual files
 carry exactly the .ctors entries of the functions they still own, the splits
 rows tile the original .text and .ctors ranges once, and the carved unit is
-claimed under its own header. The last fixture runs the real
-monster_801B1C64.s 5-entry block, split three ways by a middle band.
+claimed under its own header. The last fixture derives its fragment from the
+live tree: it scans config/GFEE01/splits.txt for the .s unit with the largest
+multi-entry .ctors block, reads that fragment's source, bands one interior
+.ctors target, and computes the expected ownership from those inputs. A later
+carve therefore moves the case instead of invalidating it.
 
 Usage: python3 -m tools.fe9.slice_ctors_fixtures [name ...]
 """
@@ -204,7 +207,15 @@ def check_fixture(spec):
         check_physical(tmp, spec["physical"])
         if spec.get("extra"):
             spec["extra"](tmp, units)
-        return True, "ok"
+        live = spec.get("live")
+        if not live:
+            return True, "ok"
+        return True, (
+            f"ok; live {live['unit']} .text 0x{live['text'][0]:X}-"
+            f"0x{live['text'][1]:X}, .ctors 0x{live['ctors'][0]:X}-"
+            f"0x{live['ctors'][1]:X}; band 0x{live['band'][0]:X}-"
+            f"0x{live['band'][1]:X} -> head {live['head']}, "
+            f"band {live['band_ctors']}, tail {live['tail']}")
     except Exception as e:
         tail = "\n".join(out.splitlines()[-12:])
         return False, f"{type(e).__name__}: {e}\n{tail}"
@@ -225,6 +236,179 @@ def slice_argv(fn):
 def real_argv(source, rng, name):
     return lambda tmp: [str(tmp / source), "--range", rng, "--name", name,
                         "--apply-config"]
+
+
+REAL_NAME = "real_live_ctors"
+
+
+def real_candidates():
+    """Live .s units with a multi-entry .ctors row, largest block first.
+
+    Ties break on the wider .text row, then the path, so the pick is stable
+    for a given tree and a carve that renames the winner falls through to the
+    next live fragment.
+    """
+    units = parse_splits((REPO / "config/GFEE01/splits.txt").read_text())
+    out = []
+    for unit, rows in units.items():
+        if not unit.endswith(".s"):
+            continue
+        ctors = [r for r in rows if r[0] == ".ctors"]
+        texts = [r for r in rows if r[0] == ".text"]
+        if len(ctors) != 1 or len(texts) != 1:
+            continue
+        entries = (ctors[0][2] - ctors[0][1]) // 4
+        if entries > 1:
+            out.append((entries, texts[0][2] - texts[0][1], unit))
+    out.sort(key=lambda c: (-c[0], -c[1], c[2]))
+    return [unit for _, _, unit in out]
+
+
+def derive_real_spec(unit):
+    """Real-case spec derived from the live splits row and source file.
+
+    The .text/.ctors rows, the carve band, the per-fragment ownership and the
+    physical output all come from config/GFEE01/splits.txt and src/<unit> as
+    they stand when the lane runs; only the band path is a fixture choice.
+    """
+    rows = parse_splits((REPO / "config/GFEE01/splits.txt").read_text())[unit]
+    text_rows = [r for r in rows if r[0] == ".text"]
+    ctors_rows = [r for r in rows if r[0] == ".ctors"]
+    if len(text_rows) != 1 or len(ctors_rows) != 1:
+        raise AssertionError(f"{unit}: needs one .text and one .ctors row")
+    tstart, tend = text_rows[0][1], text_rows[0][2]
+    cstart, cend = ctors_rows[0][1], ctors_rows[0][2]
+
+    source = f"src/{unit}"
+    lines, blocks, gaps = sl.parse(REPO / source)
+    if gaps:
+        raise AssertionError(f"{unit}: emitted content between .fn blocks "
+                             f"({gaps[0]})")
+    if blocks[0].vma != tstart or blocks[-1].end != tend:
+        raise AssertionError(
+            f"{unit}: .fn blocks 0x{blocks[0].vma:X}-0x{blocks[-1].end:X} "
+            f"do not match the live .text row 0x{tstart:X}-0x{tend:X}")
+
+    found = sl.find_ctors_section(lines)
+    symbols = found[2] if found else []
+    if cend - cstart != 4 * len(symbols):
+        raise AssertionError(
+            f"{unit}: live .ctors row 0x{cstart:X}-0x{cend:X} covers "
+            f"{cend - cstart} bytes but the fragment has {len(symbols)} "
+            "entries")
+    index = {b.name: i for i, b in enumerate(blocks)}
+    entries = []
+    for k, symbol in enumerate(symbols):
+        if symbol not in index:
+            raise AssertionError(
+                f"{unit}: .ctors entry {symbol} names no .fn block")
+        entries.append(sl.CtorsEntry(symbol, cstart + 4 * k, index[symbol]))
+    order = [e.block for e in entries]
+    if order != sorted(order):
+        raise AssertionError(
+            f"{unit}: .ctors entries are not in target-function order")
+
+    band_i = next((e.block for e in entries[1:]
+                   if 0 < e.block < len(blocks) - 1), None)
+    if band_i is None:
+        raise AssertionError(f"{unit}: no interior .ctors target to band")
+    head_ctors = [e for e in entries if e.block < band_i]
+    band_ctors = [e for e in entries if e.block == band_i]
+    tail_ctors = [e for e in entries if e.block > band_i]
+
+    # The derived rows must tile the live .ctors block exactly once.
+    at = cstart
+    for group in (head_ctors, band_ctors, tail_ctors):
+        if not group:
+            continue
+        if group[0].vma != at:
+            raise AssertionError(
+                f"{unit}: derived .ctors rows do not tile "
+                f"0x{cstart:X}-0x{cend:X} once (next 0x{group[0].vma:X}, "
+                f"want 0x{at:X})")
+        at = group[-1].vma + 4
+    if at != cend:
+        raise AssertionError(
+            f"{unit}: derived .ctors rows stop at 0x{at:X}, want 0x{cend:X}")
+
+    band_start, band_end = blocks[band_i].vma, blocks[band_i].end
+    stem = Path(source).stem
+    m = re.match(r"^(.*?)[_]?([0-9A-Fa-f]{8})$", stem)
+    tail_path = f"game/{(m.group(1).rstrip('_') if m else stem)}_" \
+                f"{band_end:08X}.s"
+    band_path = "game/real_band.c"
+
+    def unit_rows(lo, hi, ctors):
+        out = [(".text", lo, hi)]
+        if ctors:
+            out.append((".ctors", ctors[0].vma, ctors[-1].vma + 4))
+        return out
+
+    other = [(s, a, b) for s, a, b in rows
+             if s not in (".text", ".ctors")]
+    want = {
+        unit: unit_rows(tstart, band_start, head_ctors),
+        band_path: unit_rows(band_start, band_end, band_ctors),
+        tail_path: unit_rows(band_end, tend, tail_ctors) + other,
+    }
+    physical = {
+        source: [e.symbol for e in head_ctors],
+        f"src/{tail_path}": [e.symbol for e in tail_ctors],
+    }
+    splits = ("Sections:\n\t.text       type:code align:32\n"
+              "\t.ctors      type:rodata align:8\n\n"
+              f"{unit}:\n"
+              + "".join(sl.claim_line(s, lo, hi) + "\n"
+                        for s, lo, hi in rows))
+    configure = ('from tools.project import Object, Matching\n\n'
+                 'config = [\n'
+                 f'    Object(Matching, "{unit}"),\n]\n')
+    return {
+        "name": REAL_NAME,
+        "tool": "band",
+        "entries": [],
+        "source": source,
+        "splits": splits,
+        "configure": configure,
+        "argv": real_argv(source, f"0x{band_start:X}:0x{band_end:X}",
+                          band_path),
+        "text_range": (tstart, tend),
+        "ctors_range": (cstart, cend),
+        "physical": physical,
+        "extra": lambda tmp, units, want=want: _expect_units(units, want),
+        "live": {
+            "unit": unit,
+            "text": (tstart, tend),
+            "ctors": (cstart, cend),
+            "band": (band_start, band_end),
+            "band_path": band_path,
+            "tail_path": tail_path,
+            "head": [e.symbol for e in head_ctors],
+            "band_ctors": [e.symbol for e in band_ctors],
+            "tail": [e.symbol for e in tail_ctors],
+        },
+    }
+
+
+def real_case():
+    """(spec, skip_reason): exactly one is set.
+
+    A skip is legitimate only when no live fragment has a multi-entry .ctors
+    block; the synthetic cases then carry multi-entry routing on their own.
+    A candidate that has one but cannot be exercised is a fixture failure.
+    """
+    candidates = real_candidates()
+    if not candidates:
+        return None, ("no live .s fragment has a multi-entry .ctors block; "
+                      "synthetic cases cover multi-entry routing")
+    failures = []
+    for unit in candidates:
+        try:
+            return derive_real_spec(unit), None
+        except Exception as e:
+            failures.append(f"{unit}: {e}")
+    raise AssertionError("no live .ctors fragment could back the real case: "
+                         + "; ".join(failures))
 
 
 FIXTURES = [
@@ -372,36 +556,6 @@ FIXTURES = [
         "ctors_range": None,
         "physical": {},
     },
-    {
-        "name": "real_monster_801B1C64",
-        "tool": "band",
-        "entries": [],
-        "source": "src/game/monster_801B1C64.s",
-        "splits": ("Sections:\n\t.text       type:code align:4\n"
-                   "\t.ctors      type:rodata align:8\n\n"
-                   "game/monster_801B1C64.s:\n"
-                   "\t.text       start:0x801B1C64 end:0x80203778\n"
-                   "\t.ctors      start:0x80267B10 end:0x80267B24\n"),
-        "configure": ('from tools.project import Object, Matching\n\n'
-                      'config = [\n'
-                      '    Object(Matching, "game/monster_801B1C64.s"),\n]\n'),
-        "argv": real_argv("src/game/monster_801B1C64.s",
-                          "0x801E4380:0x801EAA2C", "game/real_band.c"),
-        "text_range": (0x801B1C64, 0x80203778),
-        "ctors_range": (0x80267B10, 0x80267B24),
-        "physical": {
-            "src/game/monster_801B1C64.s": ["fn_801B3220"],
-            "src/game/monster_801EAA2C.s": ["fn_801F18D4", "fn_801FC620"],
-        },
-        "extra": lambda tmp, units: _expect_units(units, {
-            "game/monster_801B1C64.s": [(".text", 0x801B1C64, 0x801E4380),
-                                        (".ctors", 0x80267B10, 0x80267B14)],
-            "game/real_band.c": [(".text", 0x801E4380, 0x801EAA2C),
-                                 (".ctors", 0x80267B14, 0x80267B1C)],
-            "game/monster_801EAA2C.s": [(".text", 0x801EAA2C, 0x80203778),
-                                        (".ctors", 0x80267B1C, 0x80267B24)],
-        }),
-    },
 ]
 
 
@@ -417,10 +571,18 @@ def _require(ok, msg):
 
 
 def run(names=None):
-    fixtures = FIXTURES
+    fixtures = list(FIXTURES)
+    try:
+        spec, skip = real_case()
+        fixtures.append(spec if spec is not None
+                        else {"name": REAL_NAME, "skip": skip})
+    except Exception as e:
+        fixtures.append({"name": REAL_NAME,
+                         "error": f"{type(e).__name__}: {e}"})
     if names:
-        fixtures = [f for f in FIXTURES if f["name"] in names]
-        missing = set(names) - {f["name"] for f in fixtures}
+        known = {f["name"] for f in fixtures}
+        fixtures = [f for f in fixtures if f["name"] in names]
+        missing = set(names) - known
         if missing:
             print(f"slice-ctors-fixtures: no such fixture(s): "
                   f"{', '.join(sorted(missing))}")
@@ -430,7 +592,12 @@ def run(names=None):
     ok_all = True
     summary = []
     for spec in fixtures:
-        ok, msg = check_fixture(spec)
+        if "skip" in spec:
+            ok, msg = True, f"skip: {spec['skip']}"
+        elif "error" in spec:
+            ok, msg = False, spec["error"]
+        else:
+            ok, msg = check_fixture(spec)
         ok_all = ok_all and ok
         line = f"{'GREEN' if ok else 'RED'}  {spec['name']}: {msg}"
         print(line)
