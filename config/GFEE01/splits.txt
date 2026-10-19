@@ -346,8 +346,20 @@ game/fn_80028864.c:
 	.text       start:0x80028864 end:0x8002887C
 	.ctors      start:0x80267A98 end:0x80267A9C
 
+game/map_8002887C_bandA.c:
+	.text       start:0x8002887C end:0x80028950
+
 game/map_8002887C.s:
-	.text       start:0x8002887C end:0x80033080
+	.text       start:0x80028950 end:0x80028B4C
+
+game/map_8002887C_bandB.c:
+	.text       start:0x80028B4C end:0x80028C90
+
+game/map_80028C90_band.c:
+	.text       start:0x80028C90 end:0x80028D04
+
+game/map_80028C90.s:
+	.text       start:0x80028D04 end:0x80033080
 
 game/fn_80033080.s:
 	.text       start:0x80033080 end:0x800330F8
