@@ -2329,8 +2329,17 @@ game/fn_80149E58.c:
 game/fn_80149E5C.c:
 	.text       start:0x80149E5C end:0x80149E60
 
+game/fn_80149E60.c:
+	.text       start:0x80149E60 end:0x80149E64
+
+game/fn_80149E64.c:
+	.text       start:0x80149E64 end:0x80149E68
+
+game/fn_80149E68.c:
+	.text       start:0x80149E68 end:0x80149E6C
+
 game/monster_80149E54.s:
-	.text       start:0x80149E60 end:0x80149FB8
+	.text       start:0x80149E6C end:0x80149FB8
 	.ctors      start:0x80267AF0 end:0x80267AF4
 
 game/fn_80149FB8.c:

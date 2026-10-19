@@ -7,21 +7,9 @@
 # sliced fn_80149E54 (.text 0x80149E54-0x80149E58) -> game/fn_80149E54.c
 # sliced fn_80149E58 (.text 0x80149E58-0x80149E5C) -> game/fn_80149E58.c
 # sliced fn_80149E5C (.text 0x80149E5C-0x80149E60) -> game/fn_80149E5C.c
-# .text:0x17660 | 0x80149E60 | size: 0x4
-.fn fn_80149E60, global
-/* 80149E60 00146DC0  4E 80 00 20 */	blr
-.endfn fn_80149E60
-
-# .text:0x17664 | 0x80149E64 | size: 0x4
-.fn fn_80149E64, global
-/* 80149E64 00146DC4  4E 80 00 20 */	blr
-.endfn fn_80149E64
-
-# .text:0x17668 | 0x80149E68 | size: 0x4
-.fn fn_80149E68, global
-/* 80149E68 00146DC8  4E 80 00 20 */	blr
-.endfn fn_80149E68
-
+# sliced fn_80149E60 (.text 0x80149E60-0x80149E64) -> game/fn_80149E60.c
+# sliced fn_80149E64 (.text 0x80149E64-0x80149E68) -> game/fn_80149E64.c
+# sliced fn_80149E68 (.text 0x80149E68-0x80149E6C) -> game/fn_80149E68.c
 # .text:0x1766C | 0x80149E6C | size: 0x8
 .fn fn_80149E6C, global
 /* 80149E6C 00146DCC  38 60 00 00 */	li r3, 0x0
