@@ -163,3 +163,14 @@ jobs:
           name: gate-fixture-evidence
           path: .verify/
           if-no-files-found: ignore
+
+  # Cheap dumpless lane: replays the carve-registration fixtures (issue 62).
+  slice-fixtures:
+    name: carve registration fixture replay
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Replay carve registration fixtures
+        run: python3 -m tools.fe9.slice_fixtures
