@@ -40,14 +40,15 @@ void fn_8005B820(void) {
     char* base;
     char* p;
     int i;
-    int h;
+    unsigned int h;
 
     base = fn_80019DBC(0);
     for (i = 0; i < 0x4d; i++) {
         p = *(char**)base;
         h = 0;
         while (*p != 0) {
-            h = (h + (unsigned char)*p) << 4;
+            h += (unsigned char)*p;
+            h <<= 4;
             p++;
         }
         lbl_802F03A8[i] = h;
@@ -111,39 +112,42 @@ void fn_8005BA08(char x) {
 }
 
 int fn_8005BA10(char* name) {
-    char* p;
     unsigned int h;
+    char* p;
     Entry* entry;
     int i;
     unsigned int flags;
+    unsigned short f;
 
     if (*name == '/')
         name++;
     p = name;
     h = 0;
-    while (*p != 0) {
-        if (*p >= 'A' && *p <= 'Z')
-            *p += 0x20;
-        h = h * 37 + *p;
-        p++;
+    while (*name != 0) {
+        if (*name >= 'A' && *name <= 'Z')
+            *name += 0x20;
+        h = h * 37 + *name;
+        name++;
     }
     for (i = 0; i < 0x400; i++) {
         if (h == lbl_802F04E0[i].hash &&
-            strcmp(name, lbl_802F04E0[i].name) == 0) {
+            strcmp(p, lbl_802F04E0[i].name) == 0) {
             entry = &lbl_802F04E0[i];
-            break;
+            goto found;
         }
     }
-    if (i == 0x400)
-        entry = 0;
+    entry = 0;
+found:
     if (entry == 0)
         flags = 0x8000;
     else
         flags = entry->flags;
+    f = flags;
     if (flags & 0x2000)
         return 1;
-    return (unsigned short)flags >> 15 & 1;
+    return f >> 15 & 1;
 }
+
 
 int fn_8005BB2C(void) {
     unsigned int now;
