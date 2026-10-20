@@ -482,13 +482,13 @@ game/fn_80037BBC.c:
 game/fn_80037BD0.c:
 	.text       start:0x80037BD0 end:0x80037C20
 
-game/btlanm_80037BD0.s:
+game/btlanm_80037BD0.c:
 	.text       start:0x80037C20 end:0x80037CCC
 
 game/fn_80037CCC.c:
 	.text       start:0x80037CCC end:0x80037D54
 
-game/btlanm_80037D54.s:
+game/btlanm_80037D54.c:
 	.text       start:0x80037D54 end:0x80037E00
 
 game/fn_80037E00.c:
@@ -875,7 +875,7 @@ game/gutil_8005AE20_band.c:
 game/fn_8005B010.c:
 	.text       start:0x8005B010 end:0x8005B42C
 
-game/gutil_8005AE20.s:
+game/gutil_8005AE20.c:
 	.text       start:0x8005B42C end:0x8005B448
 
 game/gutil_8005B448_band.c:
