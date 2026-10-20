@@ -551,7 +551,7 @@ game/btlanm_8003D538.c:
 game/btlanm_8003D70C.s:
 	.text       start:0x8003D70C end:0x8003DAC4
 
-game/btlanm_8003DAC4.s:
+game/btlanm_8003DAC4.c:
 	.text       start:0x8003DAC4 end:0x8003DC80
 
 game/btlanm_8003DC80.c:
