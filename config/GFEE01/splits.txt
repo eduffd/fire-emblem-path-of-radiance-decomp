@@ -890,8 +890,32 @@ game/fn_8005B73C.c:
 game/gutil_8005B760.s:
 	.text       start:0x8005B760 end:0x8005B820
 
-game/gutil_8005B820_band.c:
-	.text       start:0x8005B820 end:0x8005BC8C
+game/gutil_8005B820.s:
+	.text       start:0x8005B820 end:0x8005B888
+
+game/fn_8005B888.c:
+	.text       start:0x8005B888 end:0x8005B8AC
+
+game/fn_8005B8AC.c:
+	.text       start:0x8005B8AC end:0x8005B8CC
+
+game/fn_8005B8CC.c:
+	.text       start:0x8005B8CC end:0x8005B8E8
+
+game/fn_8005B8E8.c:
+	.text       start:0x8005B8E8 end:0x8005B918
+
+game/gutil_8005B8AC.s:
+	.text       start:0x8005B918 end:0x8005BA00
+
+game/fn_8005BA00.c:
+	.text       start:0x8005BA00 end:0x8005BA08
+
+game/fn_8005BA08.c:
+	.text       start:0x8005BA08 end:0x8005BA10
+
+game/gutil_8005BA08.s:
+	.text       start:0x8005BA10 end:0x8005BC8C
 
 game/gutil_8005BC8C.s:
 	.text       start:0x8005BC8C end:0x800732BC
