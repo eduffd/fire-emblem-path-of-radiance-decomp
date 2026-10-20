@@ -535,7 +535,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_8005ADE4.c"),
                 Object(Matching, "game/gutil_8005AE20_band.c"),
                 Object(Matching, "game/fn_8005B010.c"),
-                Object(Matching, "game/gutil_8005AE20.s"),
+                Object(Matching, "game/gutil_8005AE20.c"),
                 Object(Matching, "game/gutil_8005B448_band.c", extra_cflags=["-opt", "level=4,peep,schedule,nocse"]),
                 Object(Matching, "game/gutil_8005B580.s"),
                 Object(Matching, "game/fn_8005B73C.c"),
