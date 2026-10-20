@@ -888,7 +888,13 @@ game/fn_8005B73C.c:
 	.text       start:0x8005B73C end:0x8005B760
 
 game/gutil_8005B760.s:
-	.text       start:0x8005B760 end:0x800732BC
+	.text       start:0x8005B760 end:0x8005B820
+
+game/gutil_8005B820_band.c:
+	.text       start:0x8005B820 end:0x8005BC8C
+
+game/gutil_8005BC8C.s:
+	.text       start:0x8005BC8C end:0x800732BC
 	.ctors      start:0x80267AAC end:0x80267AB0
 
 game/fn_800732BC.c:
