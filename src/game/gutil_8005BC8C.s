@@ -4,43 +4,9 @@
 .text
 .balign 4
 
-# .text:0xE6C | 0x8005BC8C | size: 0x20
-.fn fn_8005BC8C, global
-/* 8005BC8C 00058BEC  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005BC90 00058BF0  7C 08 02 A6 */	mflr r0
-/* 8005BC94 00058BF4  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005BC98 00058BF8  48 00 0C 41 */	bl fn_8005C8D8
-/* 8005BC9C 00058BFC  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005BCA0 00058C00  7C 08 03 A6 */	mtlr r0
-/* 8005BCA4 00058C04  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005BCA8 00058C08  4E 80 00 20 */	blr
-.endfn fn_8005BC8C
-
-# .text:0xE8C | 0x8005BCAC | size: 0x24
-.fn fn_8005BCAC, global
-/* 8005BCAC 00058C0C  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005BCB0 00058C10  7C 08 02 A6 */	mflr r0
-/* 8005BCB4 00058C14  38 60 FF FF */	li r3, -0x1
-/* 8005BCB8 00058C18  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005BCBC 00058C1C  48 00 0C 1D */	bl fn_8005C8D8
-/* 8005BCC0 00058C20  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005BCC4 00058C24  7C 08 03 A6 */	mtlr r0
-/* 8005BCC8 00058C28  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005BCCC 00058C2C  4E 80 00 20 */	blr
-.endfn fn_8005BCAC
-
-# .text:0xEB0 | 0x8005BCD0 | size: 0x20
-.fn fn_8005BCD0, global
-/* 8005BCD0 00058C30  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8005BCD4 00058C34  7C 08 02 A6 */	mflr r0
-/* 8005BCD8 00058C38  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8005BCDC 00058C3C  48 00 0E ED */	bl fn_8005CBC8
-/* 8005BCE0 00058C40  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8005BCE4 00058C44  7C 08 03 A6 */	mtlr r0
-/* 8005BCE8 00058C48  38 21 00 10 */	addi r1, r1, 0x10
-/* 8005BCEC 00058C4C  4E 80 00 20 */	blr
-.endfn fn_8005BCD0
-
+# sliced fn_8005BC8C (.text 0x8005BC8C-0x8005BCAC) -> game/fn_8005BC8C.c
+# sliced fn_8005BCAC (.text 0x8005BCAC-0x8005BCD0) -> game/fn_8005BCAC.c
+# sliced fn_8005BCD0 (.text 0x8005BCD0-0x8005BCF0) -> game/fn_8005BCD0.c
 # .text:0xED0 | 0x8005BCF0 | size: 0x158
 .fn fn_8005BCF0, global
 /* 8005BCF0 00058C50  94 21 FF F0 */	stwu r1, -0x10(r1)

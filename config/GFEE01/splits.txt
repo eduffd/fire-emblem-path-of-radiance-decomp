@@ -917,8 +917,17 @@ game/fn_8005BA08.c:
 game/gutil_8005BA08.s:
 	.text       start:0x8005BA10 end:0x8005BC8C
 
+game/fn_8005BC8C.c:
+	.text       start:0x8005BC8C end:0x8005BCAC
+
+game/fn_8005BCAC.c:
+	.text       start:0x8005BCAC end:0x8005BCD0
+
+game/fn_8005BCD0.c:
+	.text       start:0x8005BCD0 end:0x8005BCF0
+
 game/gutil_8005BC8C.s:
-	.text       start:0x8005BC8C end:0x800732BC
+	.text       start:0x8005BCF0 end:0x800732BC
 	.ctors      start:0x80267AAC end:0x80267AB0
 
 game/fn_800732BC.c:
