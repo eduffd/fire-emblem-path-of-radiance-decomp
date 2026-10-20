@@ -2542,8 +2542,9 @@ game/8014E350_band.c:
 	.text       start:0x8014E350 end:0x8014E568
 	.ctors      start:0x80267AF8 end:0x80267AFC
 
-game/monster_8014E350.s:
+game/fn_8014E568.cpp:
 	.text       start:0x8014E568 end:0x8014E7F8
+	.sdata2     start:0x8036A810 end:0x8036A818
 
 game/8014E7F8_band.c:
 	.text       start:0x8014E7F8 end:0x8014E864
