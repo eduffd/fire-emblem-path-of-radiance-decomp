@@ -87,8 +87,8 @@ def progress_lines(progress: Progress, stale: dict | None = None) -> list[str]:
     m = progress.classes
     out.append(
         f"  Measures over registered units: {m.exact:,} exact, "
-        f"{m.partial:,} partial (fuzzy <100; byte truth is "
-        f"dol_check.py --relink), {m.data_only:,} data-only")
+        f"{m.partial:,} partial ({m.partial_proven:,} relink-proven), "
+        f"{m.data_only:,} data-only")
     out.append(
         f"  AUTO backlog: {progress.auto_units} units / "
         f"{_b(progress.auto_bytes)} claimed")
@@ -116,8 +116,8 @@ def readme_block(progress: Progress) -> str:
         f"Registered source: **{c.files + cpp.files:,} C/C++ units** and "
         f"**{asm.files:,} assembly units** "
         f"(`configure.py` source option). Measures: {m.exact:,} exact, "
-        f"{m.partial:,} partial (fuzzy <100; byte truth is "
-        f"`dol_check.py --relink`), {m.data_only:,} data-only.",
+        f"{m.partial:,} partial ({m.partial_proven:,} relink-proven), "
+        f"{m.data_only:,} data-only.",
         "",
         f"AUTO backlog: **{progress.auto_units} units / "
         f"{_b(progress.auto_bytes)} claimed**. " + _tiling_line(progress),

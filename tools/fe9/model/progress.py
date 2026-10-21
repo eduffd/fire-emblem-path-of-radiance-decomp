@@ -22,6 +22,7 @@ from tools.fe9.model.measure import (
     Partial,
     matched_bytes,
 )
+from tools.fe9.model.verdict import UnitVerdict
 
 
 @dataclass(frozen=True)
@@ -77,11 +78,18 @@ class MeasureClasses:
     partial: int
     data_only: int
     unmeasured: int
+    # Partial units whose bytes the seal proves (the 78 sub-100 units that
+    # read as a contradiction when the verdict is not printed).
+    partial_proven: int = 0
 
     def __post_init__(self) -> None:
         if min(self.exact, self.partial, self.data_only,
-               self.unmeasured) < 0:
+               self.unmeasured, self.partial_proven) < 0:
             raise ValueError("measure class counts cannot be negative")
+        if not 0 <= self.partial_proven <= self.partial:
+            raise ValueError(
+                f"partial_proven {self.partial_proven} outside "
+                f"0..{self.partial}")
 
 
 @dataclass(frozen=True)
@@ -134,7 +142,8 @@ def build(units, rep) -> Progress:
     model.unit.UnitSet, ``rep`` is report.Report (its DOL totals)."""
     registered = units.by_disposition(Disposition.REGISTERED)
     by_lang: dict[Language, dict[str, int]] = {}
-    classes = {"exact": 0, "partial": 0, "data_only": 0, "unmeasured": 0}
+    classes = {"exact": 0, "partial": 0, "data_only": 0, "unmeasured": 0,
+               "partial_proven": 0}
     for u in registered:
         if u.source is None:
             raise ValueError(f"registered unit {u.name!r} has no source option")
@@ -147,6 +156,8 @@ def build(units, rep) -> Progress:
             classes["exact"] += 1
         elif isinstance(u.measure, Partial):
             classes["partial"] += 1
+            if u.verdict is UnitVerdict.RELINK_PROVEN:
+                classes["partial_proven"] += 1
         elif isinstance(u.measure, DataOnly):
             classes["data_only"] += 1
         else:
@@ -210,6 +221,7 @@ def as_dict(progress: Progress) -> dict:
         "classes": {
             "exact": progress.classes.exact,
             "partial": progress.classes.partial,
+            "partial_proven": progress.classes.partial_proven,
             "data_only": progress.classes.data_only,
             "unmeasured": progress.classes.unmeasured,
         },

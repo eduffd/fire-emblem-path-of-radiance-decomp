@@ -12,8 +12,8 @@ silent pass.
                                decides, and the mode is recorded)
   2  whole-DOL identity        fresh relink + byte-compare vs orig, exactly
                                the documented units.toml deltas
-  3  claimed units 100%        report.json claimed units; documented partials
-                               excepted; parked/auto claims carry no measure
+  3  registered units measured units by measure class and verdict; sub-100
+                               is informational (the seal owns bytes)
   4  no regressions            per-unit matched_code vs the base report
   5  clean rebuild             rm build/GFEE01/src ONLY (NEVER obj: those
                                are dtk reference objects) reproduces totals
@@ -46,10 +46,9 @@ from tools.fe9.model import unit as unit_model
 from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
 from tools.fe9.model.measure import DataOnly, Exact, Partial, Unmeasured
-from tools.fe9.model.parse import (
-    read_splits,
-    registered_sources as _registered_sources,
-)
+from tools.fe9.model.parse import read_splits
+from tools.fe9.model.parse import registered_sources as _registered_sources
+from tools.fe9.model.verdict import UnitVerdict
 
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
@@ -63,11 +62,11 @@ DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
 LANE_RULES = {
     1: "base build reproduces (clean worktree, report totals)",
     2: "whole-DOL identity vs orig with exactly the documented deltas",
-    3: "all claimed units 100% except documented partials",
+    3: "registered units measured and relink-proven",
     4: "no regressions vs base report (per-unit matched_code)",
     5: "clean rebuild (src objects ONLY, never obj) reproduces totals",
     6: "link symbol-clean (no undefined/duplicate diagnostics)",
-    7: "coverage delta on report.json matched_code (vacuous 0 = FAIL)",
+    7: "coverage delta on matched_code (content loss FAILs; tooling-only 0 SKIPPED)",
     8: "DOL section headers identical to orig",
     9: "BSS address/size identical to orig",
     10: "entry region (text0) zero-diff vs orig",
@@ -139,40 +138,37 @@ def _percent(measure) -> str:
 
 
 def lane3_claimed_units(ctx) -> Lane:
-    """Registered units by measure class. Sub-100 fuzzy is informational:
-    objdiff counts relocated words (DECISIONS row 185) and pre-seal C units
-    score 90-99.9 while relink-exact. Any real byte mismatch fails lane 2
-    first, so this lane's teeth are the no-measure check below."""
+    """Registered units by measure class and verdict. A sub-100 fuzzy percent
+    is not a failure: objdiff counts relocated words (DECISIONS row 185) and
+    the seal proves the bytes, so every partial carries its verdict."""
     us = unit_model.load(ROOT, ctx["report"])
-    at_100, partials, data_only, unmeasured, sub_100 = [], [], [], [], []
-    for u in us.by_disposition(Disposition.REGISTERED):
-        if isinstance(u.measure, Unmeasured):
-            unmeasured.append(u)
-        elif u.documented_diffs:
-            partials.append(u)
-        elif isinstance(u.measure, DataOnly):
-            data_only.append(u)
-        elif isinstance(u.measure, Exact):
-            at_100.append(u)
-        else:
-            sub_100.append(u)
-    lines = [f"{len(at_100)} registered units exact"]
-    lines += [f"documented partial: {u.name} {_percent(u.measure)} "
-              f"(units.toml documented_diffs)" for u in partials]
+    registered = us.by_disposition(Disposition.REGISTERED)
+    exact = [u for u in registered if isinstance(u.measure, Exact)]
+    partial = [u for u in registered if isinstance(u.measure, Partial)]
+    data_only = [u for u in registered if isinstance(u.measure, DataOnly)]
+    unmeasured = [u for u in registered if isinstance(u.measure, Unmeasured)]
+    proven = [u for u in partial if u.verdict is UnitVerdict.RELINK_PROVEN]
+    not_proven = [u for u in registered
+                  if u.verdict is UnitVerdict.NOT_PROVEN]
+    lines = [(f"{len(exact):,} exact, {len(partial)} partial "
+              f"({len(proven)} relink-proven), {len(data_only)} data-only")]
     lines += [f"data-only (no code bytes): {u.name}" for u in data_only]
     lines += [f"no measure (report.json has no unit): {u.name}"
               for u in unmeasured]
-    lines += [f"sub-100 (informational, objdiff counting; "
-              f"bytes proven by lane 2): {u.name} "
-              f"{_percent(u.measure)}" for u in sub_100]
+    lines += [(f"partial (objdiff counting; {u.verdict.value}"
+               f"{'; documented' if u.documented_diffs else ''}): "
+               f"{u.name} {_percent(u.measure)}") for u in partial]
     ev = "\n".join(lines)
     if unmeasured:
         return Lane(3, "FAIL", "registered units with no measure "
                                "(stale report: run ninja)", ev)
-    return Lane(3, "PASS", f"{len(at_100)} exact, {len(partials)} "
-                           f"documented partial(s), {len(data_only)} "
-                           f"data-only, {len(sub_100)} sub-100 informational "
-                           "(objdiff counting)", ev)
+    if not_proven:
+        return Lane(3, "FAIL",
+                    f"{len(not_proven)} registered units not relink-proven "
+                    f"(seal drifted: run dol_check.py --relink)", ev)
+    return Lane(3, "PASS", f"{len(exact):,} exact, {len(partial)} partial "
+                           f"({len(proven)} relink-proven), "
+                           f"{len(data_only)} data-only", ev)
 
 
 def _carve_attribution(ctx, base_rep):

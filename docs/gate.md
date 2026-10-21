@@ -25,19 +25,13 @@ Evidence lands in `.verify/gate-<name>-<timestamp>/` (`lane-*.txt` +
 
 ## The lanes
 
-| # | Rule | Notes |
-|---|------|-------|
-| 1 | base build reproduces | base ref builds clean in a worktree; report totals sane |
-| 2 | whole-DOL identity | fresh relink + byte-compare vs orig; only documented deltas (units.toml) may differ |
-| 3 | claimed units 100% | report.json claimed units; units.toml `documented_diffs` partials excepted; parked/auto claims carry no measure |
-| 4 | no regressions | per-unit `matched_code` vs the base report |
-| 5 | clean rebuild | deletes `build/GFEE01/src` ONLY (**never `build/GFEE01/obj`**, dtk reference objects), then totals must reproduce exactly |
-| 6 | link symbol-clean | relink log free of undefined/duplicate/error diagnostics |
-| 7 | coverage delta | `matched_code` head vs base. **SKIPPED with an explicit reason when no build inputs changed** (tooling-only stacks legitimately have 0 delta: a skipped lane is never a silent PASS); **FAIL when content changed but delta is 0**. Build inputs = `src/**`, `include/**`, `config/GFEE01/splits.txt`; flag and symbols.txt changes are DECISIONS-gated and judged by lane 2 |
-| 8 | section headers | all 18 DOL section rows identical to orig |
-| 9 | BSS | bss addr/size identical to orig |
-| 10 | entry region | text0 (.init row 0) zero-diff |
-| 11 | staging hygiene | `git diff --cached --name-only` free of `build.ninja`, `objdiff.json`, `compile_commands.json`, `.firecrawl/`, `.verify/`, `extracted/`, `orig/` |
+`LANE_RULES` in `gate.py` is the only lane list. Each lane's rule string sits
+beside the function that enforces it, so a prose copy cannot drift from the
+code. Read a lane's definition with:
+
+```sh
+python3 -c "from tools.fe9 import gate; print(gate.LANE_RULES[7])"
+```
 
 ## The seal
 

@@ -24,7 +24,9 @@ sys.path.insert(0, str(ROOT))
 from tools.fe9 import dol, report, worktree  # noqa: E402 (repo root, not a default sys.path entry)
 from tools.fe9.model import unit  # noqa: E402
 from tools.fe9.model.claim import Disposition  # noqa: E402
-from tools.fe9.model.measure import Partial, Unmeasured  # noqa: E402
+from tools.fe9.model.measure import (  # noqa: E402
+    DataOnly, Exact, Partial, Unmeasured)
+from tools.fe9.model.verdict import UnitVerdict  # noqa: E402
 from tools.fe9.model.parse import load_annotations  # noqa: E402
 
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
@@ -163,23 +165,31 @@ def report_summary(out):
         out.append(f"(unit join failed: {e})")
         return
     registered = us.by_disposition(Disposition.REGISTERED)
+    exact = [u for u in registered if isinstance(u.measure, Exact)]
     partial = [u for u in registered if isinstance(u.measure, Partial)]
+    data_only = [u for u in registered if isinstance(u.measure, DataOnly)]
     unmeasured = [u for u in registered if isinstance(u.measure, Unmeasured)]
-    if partial:
-        out.append(f"registered units below 100%: {len(partial)}")
-        for u in partial:
-            out.append(f"  {u.name}: {u.measure.percent:.2f}%"
-                       f" ({u.source.path if u.source is not None else '?'})")
+    proven = [u for u in partial if u.verdict is UnitVerdict.RELINK_PROVEN]
+    out.append(f"registered units: {len(exact):,} exact, {len(partial)} "
+               f"partial ({len(proven)} relink-proven), {len(data_only)} "
+               f"data-only")
     if unmeasured:
         out.append(f"registered units with no match measure (report may be "
                    f"stale; run `ninja`): {len(unmeasured)}")
         for u in unmeasured:
             out.append(f"  {u.name}")
+    not_proven = [u for u in registered
+                  if u.verdict is UnitVerdict.NOT_PROVEN]
+    if not_proven:
+        out.append(f"{len(not_proven)} registered units not relink-proven "
+                   f"(seal drifted; run `dol_check.py --relink`):")
+        for u in not_proven[:10]:
+            out.append(f"  {u.name}")
+        if len(not_proven) > 10:
+            out.append(f"  ... and {len(not_proven) - 10} more")
     by_design = len(us.units) - len(registered)
     if by_design:
         out.append(f"{by_design} parked/auto/dead/unclaimable units by design")
-    if not partial and not unmeasured:
-        out.append(f"all {len(registered)} registered units measured")
 
 
 def relink(out):

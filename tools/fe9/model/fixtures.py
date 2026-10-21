@@ -21,17 +21,17 @@ axes on the live contradiction: fn_80243FB8 is registered, measures partial
 98.741% with 0 of 2,764 bytes, and is relink-proven.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,progress,render,unit]
+       [--only ids,language,splits,measure,progress,render,unit,gate]
 """
 import argparse
 import sys
 import time
-from pathlib import Path
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.ids import (
     Region,
     ReportStem,
@@ -42,8 +42,8 @@ from tools.fe9.model.ids import (
 )
 from tools.fe9.model.language import (
     AsmSource,
-    CSource,
     CppSource,
+    CSource,
     Language,
     NoSource,
     is_compiled,
@@ -63,10 +63,11 @@ from tools.fe9.model.parse import (
     read_splits,
     registered_sources,
 )
-from tools.fe9.model.claim import Claim, Disposition
-from tools.fe9.model.progress import as_dict, build as build_progress
+from tools.fe9.model.progress import as_dict
+from tools.fe9.model.progress import build as build_progress
 from tools.fe9.model.render import progress_lines, readme_block
-from tools.fe9.model.unit import load as load_units, resolve
+from tools.fe9.model.unit import load as load_units
+from tools.fe9.model.unit import resolve
 from tools.fe9.model.verdict import (
     Seal,
     SealState,
@@ -328,6 +329,8 @@ def check_progress():
              "a live measure class is empty; the split lost a case")
     _require(p.classes.exact + p.classes.partial + p.classes.data_only
              == p.registered_units, "measure classes do not sum to registered")
+    _require(p.classes.partial_proven == p.classes.partial,
+             "a partial measure is not relink-proven under a matching seal")
     _require(p.auto_units > 0 and p.auto_bytes > 0,
              "AUTO backlog is empty")
     _require(p.tiling.measured_total == p.dol.whole,
@@ -356,6 +359,9 @@ def check_render():
              and "counts C/C++ and assembly alike" in text,
              "DOL measure is not labeled as counting assembly")
     _require("AUTO backlog" in text, "AUTO backlog missing")
+    _require(f"{p.classes.partial:,} partial "
+             f"({p.classes.partial_proven:,} relink-proven)" in text,
+             "the measure line does not dispose the partial class by verdict")
     for line in lines:
         if "%" in line:
             _require("basis" in line, f"bare percent in status: {line}")
@@ -372,6 +378,9 @@ def check_render():
     _require("C/C++ predicate share" in block and "basis" in block,
              "README block has no predicate share with a basis")
     _require("AUTO backlog" in block, "README block has no AUTO backlog")
+    _require(f"{p.classes.partial:,} partial "
+             f"({p.classes.partial_proven:,} relink-proven)" in block,
+             "README does not dispose the partial class by verdict")
     _require("Matched code:" not in block,
              "README reintroduced the DOL headline")
     for line in block.splitlines():
@@ -450,6 +459,50 @@ def check_unit():
             "unclaimable by-design; one resolver reaches it five ways")
 
 
+def check_gate():
+    """Lane 3 disposes registered units by measure and verdict: a
+    relink-proven partial PASSes, a drifted seal FAILs naming the relink
+    fix, and a registered unit with no measure FAILs naming the stale
+    report."""
+    from tools.fe9 import gate
+    from tools.fe9.model.unit import Unit, UnitSet
+
+    claim = Claim(Disposition.REGISTERED,
+                  (Region(".text", 0x80004000, 0x80004010),))
+    src = parse_source("game/probe.c")
+    match = Seal(SealState.MATCH, Sha1("0" * 40), Sha1("0" * 40))
+    drift = Seal(SealState.DRIFTED, Sha1("0" * 40), Sha1("1" * 40))
+
+    def lane(seal, measure, verdict):
+        us = UnitSet((Unit(UnitId("game/probe.c"), claim, src, measure,
+                           verdict),), (), seal)
+        saved = gate.unit_model.load
+        gate.unit_model.load = lambda root, rep: us
+        try:
+            return gate.lane3_claimed_units({"report": None})
+        finally:
+            gate.unit_model.load = saved
+
+    ok = lane(match, Partial(98.0, 0, 16), UnitVerdict.RELINK_PROVEN)
+    _require(ok.status == "PASS"
+             and "1 partial (1 relink-proven)" in ok.detail,
+             f"a relink-proven partial is not PASS: {ok.status} {ok.detail}")
+    drifted = lane(drift, Partial(98.0, 0, 16), UnitVerdict.NOT_PROVEN)
+    _require(drifted.status == "FAIL"
+             and "not relink-proven" in drifted.detail
+             and "dol_check.py --relink" in drifted.detail,
+             f"a drifted seal is not FAIL naming the fix: "
+             f"{drifted.status} {drifted.detail}")
+    unmeasured = lane(match, Unmeasured(UnmeasuredReason.NO_REPORT_UNIT),
+                      UnitVerdict.RELINK_PROVEN)
+    _require(unmeasured.status == "FAIL"
+             and "no measure" in unmeasured.detail,
+             f"an unmeasured registered unit is not FAIL: "
+             f"{unmeasured.status} {unmeasured.detail}")
+    return ("lane 3 disposes by measure and verdict: a relink-proven partial "
+            "PASSes; a drifted seal and a missing measure FAIL naming the fix")
+
+
 FIXTURES = [
     ("ids", check_ids),
     ("language", check_language),
@@ -458,6 +511,7 @@ FIXTURES = [
     ("progress", check_progress),
     ("render", check_render),
     ("unit", check_unit),
+    ("gate", check_gate),
 ]
 
 

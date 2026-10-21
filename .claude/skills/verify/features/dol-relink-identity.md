@@ -11,8 +11,9 @@ in the repo agrees on that one verdict.
   and byte-compares against the dump allowing exactly the
   `documented_diffs` set in `config/GFEE01/units.toml` (data; currently
   empty). After the compare it also prints per-unit fuzzy-match health
-  (claimed units below 100%, stale-report warnings, parked/auto units
-  unmeasured by design) — an evidence channel, not a second verdict.
+  (registered units by measure class with their verdict, stale-report
+  warnings, parked/auto units by design) — an evidence channel, not a
+  second verdict.
   <!-- docgen:documented-deltas:start -->
   Currently documented: none — the relinked DOL is byte-identical with 0
   differing bytes (the THPAudio partial-byte delta was resolved and its
