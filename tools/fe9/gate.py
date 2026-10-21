@@ -42,6 +42,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.fe9 import dol, inputs, registry, report, worktree
+from tools.fe9.model.language import Source, is_compiled, parse_source
 
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
@@ -162,15 +163,19 @@ def lane3_claimed_units(ctx) -> Lane:
                            "informational (objdiff counting)", ev)
 
 
-def _registered_source_ext() -> dict[str, str]:
-    """report unit stem -> source file suffix, from configure.py."""
+def _registered_sources() -> dict[str, Source]:
+    """report unit stem -> language owner, from configure.py's source option.
+
+    The object name is not the owner: two live registrations build a .s
+    name from a .c source and vice versa (configure.py lines 1383/1834).
+    """
     import configure  # lazy, same as registry.load
 
     config = configure.build_config(configure.parser.parse_args([]))
     out = {}
     for lib in config.libs:
         for obj in lib["objects"]:
-            out[report.stem(obj.name)] = Path(obj.name).suffix
+            out[report.stem(obj.name)] = parse_source(obj.options["source"])
     return out
 
 
@@ -193,7 +198,7 @@ def _carve_attribution(ctx, base_rep):
                     for name, regions in parse_splits(base_src).items()}
     head_regions = {report.stem(name): regions
                     for name, regions in parse_splits(ROOT).items()}
-    src_ext = _registered_source_ext()
+    sources = _registered_sources()
     head_by_stem = {}
     for u in ctx["report"].units:
         head_by_stem.setdefault(u.name, []).append(u)  # report names are already stemmed
@@ -207,7 +212,7 @@ def _carve_attribution(ctx, base_rep):
                    and hr.start < br.end and hr.end > br.start)
         if clip <= 0:
             return 0, 0
-        if src_ext.get(hstem) == ".c":
+        if is_compiled(sources.get(hstem)):
             return sum(u.matched_code for u in head_by_stem.get(hstem, [])), 0
         matched = sum(u.matched_code for u in head_by_stem.get(hstem, []))
         return clip, max(0, clip - matched)

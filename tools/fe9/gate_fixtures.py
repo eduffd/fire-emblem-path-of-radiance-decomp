@@ -6,9 +6,10 @@ to run and the verdict each must give. The runner copies the tree to a temp
 dir, points the gate module at the copy, and runs the real lane code: no
 build, no dump, sub-second, cheap CI lane.
 
-One seam is stood in: _registered_source_ext reads the unit->extension map
+One seam is stood in: _registered_sources reads the unit->language map
 from configure.py registrations, which only exist in a real repo. Fixtures
-carry src_ext.tsv (report stem -> extension) and the runner binds it.
+carry src_ext.tsv (report stem -> extension) and the runner parses each
+extension into the same Source type.
 Everything downstream (carve math, claim-range crediting, lane verdicts)
 is production code. Fixture report.json files are force-added (git add -f):
 the global build/ ignore would otherwise drop them from fresh checkouts.
@@ -42,6 +43,7 @@ import time
 from pathlib import Path
 
 from tools.fe9 import gate, report
+from tools.fe9.model.language import Source, parse_source
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "gate"
 _REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -74,6 +76,11 @@ def _src_ext(tmp: Path) -> dict[str, str]:
     return out
 
 
+def _sources(tmp: Path) -> dict[str, Source]:
+    return {stem: parse_source("unit" + ext)
+            for stem, ext in _src_ext(tmp).items()}
+
+
 def _materialize(fx: Path) -> Path:
     """Copy the fixture to a scratch dir; give lane 7 a real base..HEAD."""
     spec = json.loads((fx / "spec.json").read_text())
@@ -98,22 +105,22 @@ def _materialize(fx: Path) -> Path:
 
 def _patch_gate(tmp: Path) -> dict:
     saved = {k: getattr(gate, k) for k in GATE_GLOBALS}
-    saved["_rse"] = gate.__dict__.get("_registered_source_ext")
+    saved["_rs"] = gate.__dict__.get("_registered_sources")
     gate.ROOT = tmp
     for k, rel in GATE_RELPATHS.items():
         setattr(gate, k, tmp / rel)
-    gate._registered_source_ext = lambda: _src_ext(tmp)
+    gate._registered_sources = lambda: _sources(tmp)
     return saved
 
 
 def _unpatch_gate(saved: dict) -> None:
     for k in GATE_GLOBALS:
         setattr(gate, k, saved[k])
-    rse = saved["_rse"]
-    if rse is None:
-        gate.__dict__.pop("_registered_source_ext", None)
+    rs = saved["_rs"]
+    if rs is None:
+        gate.__dict__.pop("_registered_sources", None)
     else:
-        gate._registered_source_ext = rse
+        gate._registered_sources = rs
 
 
 def _check(exp: dict, lane) -> tuple[bool, str]:

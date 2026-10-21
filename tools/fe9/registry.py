@@ -18,22 +18,16 @@ DECISIONS row 76) minus the declared unclaimable ranges.
 import json
 import re
 import tomllib
-from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
 from tools.fe9 import dol
+from tools.fe9.model.ids import Region
+from tools.fe9.model.parse import read_splits
 
 
 class CheckError(Exception):
     pass
-
-
-@dataclass(frozen=True)
-class Region:
-    section: str
-    start: int  # VMA, inclusive
-    end: int    # VMA, exclusive
 
 
 @dataclass(frozen=True)
@@ -77,26 +71,9 @@ class UnitSet:
         return "\n".join(out)
 
 
-# splits.txt: "Unit:" headers with "\t<sec> start:0xA end:0xB" rows; the
-# leading "Sections:" block defines section types and is not a unit.
-_UNIT_HDR = re.compile(r"^(\S+):$")
-_REGION_ROW = re.compile(
-    r"^\t(\S+)\s+start:0x([0-9A-Fa-f]+) end:0x([0-9A-Fa-f]+)")
-
-
 def parse_splits(root: Path) -> dict[str, tuple[Region, ...]]:
-    units: dict[str, list[Region]] = defaultdict(list)
-    cur = None
-    for line in (root / "config/GFEE01/splits.txt").read_text().splitlines():
-        if not line.startswith("\t"):
-            m = _UNIT_HDR.match(line)
-            cur = m.group(1) if m and m.group(1) != "Sections" else None
-            continue
-        m = _REGION_ROW.match(line)
-        if m and cur:
-            units[cur].append(Region(m.group(1), int(m.group(2), 16),
-                                     int(m.group(3), 16)))
-    return {k: tuple(v) for k, v in units.items()}
+    """The strict splits parser; the grammar lives in model/parse.py."""
+    return read_splits(root / "config/GFEE01/splits.txt")
 
 
 def load_annotations(root: Path) -> dict[str, dict]:

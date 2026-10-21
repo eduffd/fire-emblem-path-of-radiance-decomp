@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from tools.fe9 import decisions, dol, registry
+from tools.fe9.model.parse import ParseError
 from tools.fe9.registry import Region
 from tools.fe9.slice import _FN_HDR
 
@@ -287,7 +288,10 @@ def validate(config, root: Path) -> None:
     owned by no claim — a stale-claim carve dropping blocks from a
     residual fragment (row 270, fn_80059240).
     """
-    splits = registry.parse_splits(root)
+    try:
+        splits = registry.parse_splits(root)
+    except ParseError as e:
+        sys.exit(f"configure validation failed (1):\n  {e}")
     ann = registry.load_annotations(root)
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
     rows = decisions.load(root)
