@@ -111,14 +111,8 @@ def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
         sys.exit("docgen: could not derive the o2dol mask table from "
                  "tools/o2dol.py (the rtype/mask block moved) — update the "
                  "o2dol-behavior slot by hand")
-    compat = re.search(r'if a != "--mask"', src)
-    if not compat:
-        sys.exit("docgen: tools/o2dol.py no longer strips a --mask argument; "
-                 "update the o2dol-behavior slot by hand")
     return ("o2dol masks relocation fields on both sides before comparing:\n"
-            + "\n".join(f"- {n}" for n in names)
-            + "\n\n`--mask` is accepted for compatibility and changes "
-              "nothing."), None
+            + "\n".join(f"- {n}" for n in names)), None
 
 
 def _readme_status_slot(root: Path) -> tuple[str | None, str | None]:

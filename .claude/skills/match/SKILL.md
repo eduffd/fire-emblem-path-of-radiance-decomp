@@ -73,8 +73,10 @@ at link time.
   function named in `symbols.txt` at its recorded VMA word by word,
   masking relocatable fields on both sides from the object's own
   relocation table (REL24, SDA21 with rA and displacement ignored
-  pre-link, ADDR16 and friends). `--mask` is accepted but has no effect;
-  that masking is unconditional. o2dol does not compare relocation symbol
+  pre-link, ADDR16 and friends). That masking is unconditional. A miss
+  exits 4, so a scripted probe cannot read a miss as success; `--diff`
+  prints the word diff of each miss with both sides disassembled, and it
+  is the only diff entry point. o2dol does not compare relocation symbol
   targets, only the masked immediates, so a register swap with swapped
   reloc targets can false-PASS (DECISIONS row 90, fn_8007C534 r31/r12).
   And an object that emits any non-.text payload (.sdata2/.data/.sbss2,
@@ -90,7 +92,7 @@ at link time.
 ## 6. Record
 
 - Dispatch briefs carry tool-derived figures only (`python3 -m tools.fe9.brief <unit|gap:N|0xVMA>`): claim ranges and sizes in decimal AND hex, DOL sha1, and the unit lists (`--list`). Never type a figure into a brief by hand — a hex-decimal slip (DECISIONS row 135, the monster landing: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what this replaces. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `--verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
-- Before crediting a batch's claimed EXACTs, re-verify them: `python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>` runs `o2dol --mask` over each claimed object and exits nonzero naming every claim its artifacts contradict (missing object, miss with diff detail, function not in the object). A claim whose object is not in the corpus counts as an overclaim. This is the P1 fix (.audit/thpmovie-engine.tsv rows 30/34/91): re-verification is a command, not a prose POLICY line.
+- Before crediting a batch's claimed EXACTs, re-measure them: `python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>` runs `o2dol` over each claimed object and exits nonzero naming every claim its artifacts contradict (missing object, miss with diff detail, function not in the object). A claim whose object is not in the corpus counts as an overclaim. This is the P1 fix (.audit/thpmovie-engine.tsv rows 30/34/91): re-verification is a command, not a prose POLICY line. The audit is a re-measurement, not an accept verdict; only `dol_check.py --relink` accepts.
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
 - Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
 - After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`

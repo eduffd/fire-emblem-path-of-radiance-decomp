@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
 """Compare the functions of a MWCC object against main.dol.
 
-Usage: o2dol.py <object.o> [va_lo] [va_hi] [--mask]
+Usage: o2dol.py <object.o> [va_lo] [va_hi] [--diff]
 
 Each function defined in the object is looked up by name in
 config/GFEE01/symbols.txt. A name found in a code section (.text or
 .init) is compared word by word at its recorded VMA with the object's
 relocation fields masked on both sides (REL24, SDA21 with rA and
-displacement ignored pre-link, ADDR16 and friends). That masking is
-unconditional, so `--mask` is accepted for compatibility and changes
-nothing. The comparison reads every loaded DOL header row, so .init
-objects compare against the .init text row.
+displacement ignored pre-link, ADDR16 and friends). The comparison reads
+every loaded DOL header row, so .init objects compare against the .init
+text row.
+
+`--diff` prints the raw word diff of every compared function that
+differs: each differing word with a capstone disassembly of both sides,
+capped at 40 words per function. It compares raw words, so reloc slots
+show as diffs even when the masked compare says EXACT, which is expected
+pre-link. A function whose size disagrees is named but not diffed. This
+is the one diff entry point; `--diff` is a view, so the exit code still
+reports the masked verdict.
 
 o2dol sees .text words only. An object that emits any other payload
 (.sdata2/.data/.sbss2/.rodata/.ctors/...) or carries SDA21 relocs whose
@@ -21,6 +28,10 @@ EXACTs on such objects have failed the relink before (DECISIONS rows
 `relink required (...)` and exits 2 without printing any EXACT;
 the only accept path is dol_check.py --relink (the /verify skill).
 
+The object path must be a compiled object. build/GFEE01/obj/ holds
+dtk-extracted reference objects, which report EXACT against the DOL they
+were cut from; such a path is refused (DECISIONS row 306).
+
 Relocation symbol targets are not compared, only the masked immediates,
 so a register swap with swapped reloc targets can false-PASS (DECISIONS
 row 90, fn_8007C534 r31/r12); judge accepts by the relink probe.
@@ -28,8 +39,10 @@ row 90, fn_8007C534 r31/r12); judge accepts by the relink probe.
 A function absent from symbols.txt falls back to a raw unmasked byte
 search in the given window, which false-misses reloc-carrying functions.
 
-Exit codes: 0 comparison ran; 2 relink required (no EXACT printed);
-3 an unusable symbols.txt row (named on stderr).
+Exit codes: 0 every function compared EXACT; 1 usage or unreadable
+input; 2 refused (relink required, or a dtk-extracted object path);
+3 an unusable symbols.txt row (named on stderr); 4 differences (at least
+one function missed).
 
 Prints one line per function: name, DOL address when found, and a summary
 of exact matches vs total functions. Used to hunt compiler flags by
@@ -38,16 +51,34 @@ diffing a trial compile against the DOL.
 import re
 import struct
 import sys
+from enum import IntEnum
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from tools.fe9 import dol  # noqa: E402 — repo root, not a default sys.path entry
+from tools.fe9 import dol  # repo root, not a default sys.path entry
 
 DOL = REPO / "orig/GFEE01/sys/main.dol"
 
 CODE_SECTIONS = {".text", ".init"}
 META_SECTIONS = {".symtab", ".strtab", ".shstrtab", ".comment", ".note.split"}
+
+USAGE = "o2dol.py <object.o> [va_lo] [va_hi] [--diff]"
+DIFF_CAP = 40  # differing words printed per missing function
+
+
+class Exit(IntEnum):
+    """o2dol's exit contract: 0 exact, 4 differences, 2 refused."""
+
+    OK = 0
+    USAGE = 1
+    REFUSED = 2
+    SYMBOLS = 3
+    DIFF = 4
+
+
+class UsageError(Exception):
+    """Bad argv or unreadable input (exit 1, not a comparison verdict)."""
 
 
 def load_object(path):
@@ -59,10 +90,11 @@ def load_object(path):
     secs = []
     for i in range(e_shnum):
         off = e_shoff + i * e_shentsize
-        nm, typ, fl, addr, offset, size = struct.unpack_from(">IIIIII", o, off)
+        nm, typ, _fl, _addr, offset, size = struct.unpack_from(
+            ">IIIIII", o, off)
         link, info = struct.unpack_from(">II", o, off + 24)
-        secs.append(dict(nm=nm, typ=typ, off=offset, size=size, link=link,
-                         info=info, idx=i))
+        secs.append({"nm": nm, "typ": typ, "off": offset, "size": size,
+                     "link": link, "info": info, "idx": i})
     sh = secs[e_shstrndx]
 
     def sn(n):
@@ -109,7 +141,7 @@ def load_object(path):
     funcs = []
     for i in range(symtab["size"] // 16):
         off = symtab["off"] + i * 16
-        nmo, val, sz, inf, oth, shndx = struct.unpack_from(">IIIBBH", o, off)
+        nmo, val, sz, inf, _oth, shndx = struct.unpack_from(">IIIBBH", o, off)
         raw = o[strtab["off"] + nmo:]
         nm = raw[: raw.index(b"\0")].decode()
         if inf & 0xF == 2 and sz:
@@ -148,11 +180,78 @@ def load_symbols(path):
     return by_name
 
 
-def main():
-    args = [a for a in sys.argv[1:] if a != "--mask"]
-    obj = Path(args[0])
-    lo = int(args[1], 16) if len(args) > 1 else 0x80000000
-    hi = int(args[2], 16) if len(args) > 2 else 0x81000000
+def _parse_args(argv):
+    """(object path, lo, hi, diff) from argv. One option, `--diff`."""
+    diff = False
+    pos = []
+    for a in argv:
+        if a == "--diff":
+            diff = True
+        elif a.startswith("-"):
+            raise UsageError(f"unknown option {a!r}")
+        else:
+            pos.append(a)
+    if not pos:
+        raise UsageError("missing <object.o>")
+    if len(pos) > 3:
+        raise UsageError(f"too many arguments: {pos[3:]!r}")
+    try:
+        lo = int(pos[1], 16) if len(pos) > 1 else 0x80000000
+        hi = int(pos[2], 16) if len(pos) > 2 else 0x81000000
+    except ValueError as e:
+        raise UsageError(f"va_lo/va_hi must be hex: {e}") from e
+    return Path(pos[0]), lo, hi, diff
+
+
+def _is_extracted(obj: Path) -> bool:
+    """True when the path sits under build/GFEE01/obj/ (row 306)."""
+    parts = obj.resolve().parts
+    return any(parts[i:i + 3] == ("build", "GFEE01", "obj")
+               for i in range(len(parts) - 2))
+
+
+def _word_diff(nm, blob, val, sz, dol_at, vma):
+    """The raw word diff of one compared function, with disassembly.
+    Reloc slots differ here even when the masked compare says EXACT;
+    that is expected pre-link. Prints nothing when the words agree."""
+    import capstone
+
+    md = capstone.Cs(capstone.CS_ARCH_PPC, capstone.CS_MODE_32
+                     | capstone.CS_MODE_BIG_ENDIAN)
+
+    def dis(w):
+        ins = next(md.disasm(w, 0, count=1), None)
+        return f"{ins.mnemonic} {ins.op_str}" if ins else ".word"
+
+    ndiff = 0
+    for off in range(0, sz, 4):
+        dw = dol_at(vma + off, 4)
+        ow = bytes(blob[val + off: val + off + 4])
+        if dw != ow:
+            ndiff += 1
+            if ndiff <= DIFF_CAP:
+                print(f"** +{off:03x} dol {dw.hex()} {dis(dw):22s} "
+                      f"obj {ow.hex()} {dis(ow)}")
+    if ndiff:
+        print(f"  {nm}: {ndiff} differing words of {sz // 4}")
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    try:
+        obj, lo, hi, diff = _parse_args(argv)
+    except UsageError as e:
+        print(f"o2dol: {e}; usage: {USAGE}", file=sys.stderr)
+        return Exit.USAGE
+    if not obj.is_file():
+        print(f"o2dol: {obj} is not a file; usage: {USAGE}", file=sys.stderr)
+        return Exit.USAGE
+    if _is_extracted(obj):
+        print(f"o2dol: {obj} is a dtk-EXTRACTED reference object under "
+              f"build/GFEE01/obj/; it reports EXACT against the DOL it was "
+              f"cut from. Point o2dol at the compiled object under "
+              f"build/GFEE01/src/ (DECISIONS row 306)", file=sys.stderr)
+        return Exit.REFUSED
     code, funcs, relocs, payload, sda21 = load_object(obj)
     d = DOL.read_bytes()
     rows = [s for s in dol.Dol.parse(d).sections if s.size]
@@ -167,15 +266,14 @@ def main():
     refused = bool(refusals)
     verdict = "relink" if refused else "EXACT"
 
-    def dol_word(vma):
+    def dol_at(vma, n):
         for s in rows:
             if s.addr <= vma < s.addr + s.size:
-                return int.from_bytes(
-                    d[s.offset + (vma - s.addr): s.offset + (vma - s.addr) + 4],
-                    "big")
+                off = s.offset + (vma - s.addr)
+                return d[off: off + n]
         raise LookupError(f"VMA {vma:#010x} is in no loaded DOL section")
 
-    hit = 0
+    hit = missed = 0
     for val, nm, sz, shndx in funcs:
         blob = code.get(shndx)
         entry = symmap.get(nm)
@@ -185,6 +283,7 @@ def main():
                   f"last row", file=sys.stderr)
         if blob is None:
             print(f"  miss   {nm:40s} ({sz}B) (defined outside .text/.init)")
+            missed += 1
             continue
         if entry is None or entry[0] not in ("text", "init"):
             # fall back to a plain search on unmasked bytes
@@ -203,6 +302,7 @@ def main():
                     break
             if not found:
                 print(f"  miss   {nm:40s} ({sz}B) (not in symbols.txt)")
+                missed += 1
             continue
         vma = entry[1]
         dol_sz = entry[2]
@@ -210,14 +310,15 @@ def main():
             print(f"o2dol: symbols.txt row for {nm} has no size (or size 0); "
                   f"refusing a vacuous compare — add size:0x... to the row",
                   file=sys.stderr)
-            return 3
+            return Exit.SYMBOLS
         if dol_sz != sz:
             print(f"  miss   {nm:40s} {vma:08X} (size obj {sz} vs dol {dol_sz})")
+            missed += 1
             continue
         diffs = []
         for off in range(0, sz, 4):
             a = int.from_bytes(blob[val + off: val + off + 4], "big")
-            b = dol_word(vma + off)
+            b = int.from_bytes(dol_at(vma + off, 4), "big")
             m = relocs.get((shndx, val + off))
             if m:
                 a &= ~m
@@ -232,13 +333,16 @@ def main():
             print(f"  miss   {nm:40s} {vma:08X} ({sz}B) first diff +{off:#06x}: "
                   f"obj {a:08x} vs dol {b:08x}{' (reloc)' if rel else ''} "
                   f"({len(diffs)} word diffs)")
+            missed += 1
+        if diff:
+            _word_diff(nm, blob, val, sz, dol_at, vma)
     if refused:
         print(f"{obj.name}: relink required ({'; '.join(refusals)}); o2dol "
               f"cannot own this verdict — accept only via "
               f".claude/skills/verify/scripts/dol_check.py --relink")
-        return 2
+        return Exit.REFUSED
     print(f"{obj.name}: {hit}/{len(funcs)} exact")
-    return 0
+    return Exit.DIFF if missed else Exit.OK
 
 
 if __name__ == "__main__":

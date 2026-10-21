@@ -46,8 +46,6 @@ o2dol masks relocation fields on both sides before comparing:
 - R_PPC_REL24 (bl/b)
 - R_PPC_EMB_SDA21 — rA AND displacement are linker-computed from r13; ignore both pre-link. The target lives in another TU's small data either way.
 - ADDR32/ADDR16/HA/LO/HI
-
-`--mask` is accepted for compatibility and changes nothing.
 <!-- docgen:o2dol-behavior:end -->
 
 ## How to verify live
