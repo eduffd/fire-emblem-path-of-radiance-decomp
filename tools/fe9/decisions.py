@@ -38,6 +38,7 @@ CLI: `python3 -m tools.fe9.decisions` runs every check against the
 working tree and exits nonzero on errors (warnings print, never fail).
 """
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -211,15 +212,20 @@ def _expand(token: str) -> list[int]:
 
 
 def cite_paths(root: Path) -> list[str]:
-    """Every file whose 'row N' tokens are treated as DECISIONS citations."""
+    """Every file whose 'row N' tokens are treated as DECISIONS citations.
+    A `*_fixtures.py` module builds synthetic logs, so its row tokens name
+    lab rows; it is not a citer."""
     out = [f for f in _CITE_FILES if (root / f).is_file()]
     for d in _CITE_DIRS:
         base = root / d
         if not base.is_dir():
             continue
         for p in sorted(base.rglob("*")):
-            if p.suffix in (".md", ".py") and p.is_file():
-                out.append(str(p.relative_to(root)))
+            if p.suffix not in (".md", ".py") or not p.is_file():
+                continue
+            if p.name.endswith("_fixtures.py"):
+                continue
+            out.append(str(p.relative_to(root)))
     return out
 
 
@@ -309,6 +315,53 @@ def citation_errors(root: Path, rows: tuple[Row, ...],
     return out
 
 
+_POSSESSIVE = re.compile(
+    r"\brows?\s+(\d+)['\u2019]s\s+([A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,3})")
+# Words that name no fact: articles, prepositions, auxiliaries, and the
+# log's own vocabulary ("recipe", "lever", "fix"). The check joins on what
+# remains, so "row 359's static-helper recipe" joins on static/helper.
+_STOP = frozenset([
+    "a", "an", "the", "of", "for", "to", "in", "on", "at", "by", "with",
+    "from", "and", "or", "as", "is", "was", "be", "been", "this", "that",
+    "these", "those", "its", "their", "our", "your", "his", "her", "it",
+    "we", "you", "they", "i", "row", "rows", "recipe", "recipes", "lever",
+    "levers", "fix", "shape", "rule",
+])
+
+
+def self_citation_errors(rows: tuple[Row, ...]) -> list[str]:
+    """A row's `row N's <phrase>` asserts that row N owns <phrase>; at
+    least one content word of <phrase> must appear in row N. Only the
+    possessive form is checked: a general scan of internal citations with
+    the unit-token rule flags 37 legitimate rows (a row's subject differs
+    from the row it builds on by design), while the possessive names the
+    fact it attributes, so a paraphrase is the signal. Row 366
+    (fn_80038748) cites a census row for a static-helper recipe that row
+    359 owns."""
+    by_line = {r.line: r.text for r in rows}
+    out = []
+    for r in rows:
+        for m in _POSSESSIVE.finditer(r.text):
+            n = int(m.group(1))
+            if n == r.line or n not in by_line:
+                continue
+            phrase = m.group(2).strip()
+            words = [w.lower() for w in re.split(r"[^0-9A-Za-z_]+", phrase)
+                     if w]
+            content = [w for w in words if w not in _STOP and len(w) > 2]
+            if not content:
+                continue
+            target = by_line[n].lower()
+            if any(w in target for w in content):
+                continue
+            out.append(
+                f"{DECISIONS} row {r.line} cites row {n}'s {phrase!r}, but "
+                f"row {n} contains none of: {', '.join(content)}\n"
+                f"    fix: repoint the citation at the row that owns the "
+                f"fact, or name the fact in the cited row's own words")
+    return out
+
+
 def full_errors(root: Path, ann: dict, rows: tuple[Row, ...] | None = None,
                 texts: dict[str, str] | None = None) -> list[str]:
     """Everything configure and the commit hook hard-fail on."""
@@ -316,11 +369,20 @@ def full_errors(root: Path, ann: dict, rows: tuple[Row, ...] | None = None,
         rows = load(root)
     return (field_errors(rows) + evidence_refs(rows, ann)
             + cited_paths(root, ann)
-            + citation_errors(root, rows, texts))
+            + citation_errors(root, rows, texts)
+            + self_citation_errors(rows))
 
 
 def main(argv: list[str]) -> int:
     root = Path.cwd()
+    if argv[:1] == ["merge-driver"]:
+        return merge_driver(argv[1:])
+    if argv[:1] == ["merge-fix"]:
+        return merge_fix(root)
+    if argv[:1] == ["merge-hook"]:
+        return merge_hook(root)
+    if argv[:1] == ["merge-post"]:
+        return merge_post(root)
     rows = load(root)
     errors = full_errors(root, {}, rows)
     warnings = near_dup_warnings(rows)
@@ -380,6 +442,255 @@ def rows_naming_sha(rows: tuple[Row, ...], sha: str) -> tuple[Row, ...]:
     sha is rejected at commit time."""
     return tuple(r for r in rows
                  if any(s.lower() == sha.lower() for s in _SHA.findall(r.text)))
+
+
+
+# --------------------------------------------------------------- merges
+#
+# Row N is line N, so a merge that interleaves two branches renumbers rows
+# and rots every citation. The driver makes the log's merge deterministic:
+# the trunk's rows keep their numbers and the other side's rows append
+# after them, with the appended rows' own citations shifted. The trunk is
+# the side whose tip is the trunk ref, so the result is the same whichever
+# direction the merge runs (the fleet merges main into the branch; a PR
+# author may merge the branch into main). Citations in the moved side's
+# other files are rewritten by merge_fix, which the pre-commit hook runs
+# for a manual merge and the post-merge hook amends into an automatic one.
+
+TRUNK_REFS = ("refs/heads/main", "refs/remotes/origin/main")
+_CITE_SUFFIXES = (".md", ".py", ".toml", ".tsv", ".c", ".h", ".sh", ".yml")
+
+
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], capture_output=True, text=True,
+                          cwd=str(root), check=False)
+
+
+def _git_text(root: Path, *args: str) -> str | None:
+    r = _git(root, *args)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _data_rows(text: str) -> list[str]:
+    return text.splitlines()[1:]
+
+
+def _is_append(base: list[str], side: list[str]) -> bool:
+    return len(side) >= len(base) and side[:len(base)] == base
+
+
+def _trunk_is_ours(root: Path) -> bool:
+    """The driver runs before git writes MERGE_HEAD, so it knows only HEAD
+    and the trunk refs: ours is the trunk iff HEAD is a trunk ref's tip. A
+    merge between two non-trunk branches treats theirs as the trunk."""
+    head = (_git_text(root, "rev-parse", "HEAD") or "").strip()
+    for ref in TRUNK_REFS:
+        tip = (_git_text(root, "rev-parse", "--verify", "--quiet", ref)
+               or "").strip()
+        if tip and tip == head:
+            return True
+    return False
+
+
+def _shift_numbers(token: str, base_len: int, offset: int) -> str:
+    """Shift only citations to rows the moved side added; a citation to a
+    merge-base row keeps its number (the trunk kept those rows)."""
+    return re.sub(
+        r"\d+",
+        lambda m: (str(int(m.group(0)) + offset)
+                   if int(m.group(0)) > base_len else m.group(0)),
+        token)
+
+
+def _shift_citations(text: str, base_len: int, offset: int) -> str:
+    """Shift every DECISIONS citation in text to a moved side's row."""
+    if offset == 0:
+        return text
+    out = []
+    for line in text.split("\n"):
+        def sub(m, line=line):
+            if _OTHER_TSV.search(line[:m.start()]):
+                return m.group(0)  # a different log's rows
+            return m.group(0).replace(
+                m.group(1),
+                _shift_numbers(m.group(1), base_len, offset), 1)
+        out.append(_ROW_TOKEN.sub(sub, line))
+    return "\n".join(out)
+
+
+def merge_driver(argv: list[str]) -> int:
+    """git merge driver: argv is %O %A %B %L %P. Writes the merged log to
+    %A and exits 0, or exits 1 to leave the conflict for a human."""
+    if len(argv) < 5:
+        print("merge-driver: expected %O %A %B %L %P", file=sys.stderr)
+        return 2
+    ours_path, theirs_path = Path(argv[1]), Path(argv[2])
+    try:
+        base_text = Path(argv[0]).read_text()
+        ours_text, theirs_text = ours_path.read_text(), theirs_path.read_text()
+    except OSError as e:
+        print(f"merge-driver: {e}", file=sys.stderr)
+        return 1
+    base, ours = _data_rows(base_text), _data_rows(ours_text)
+    theirs = _data_rows(theirs_text)
+    trunk, other = (ours, theirs) if _trunk_is_ours(Path.cwd()) else (theirs,
+                                                                    ours)
+    if not (_is_append(base, trunk) and _is_append(base, other)):
+        print("merge-driver: a side rewrote rows the merge base owns; "
+              "resolve DECISIONS.tsv by hand (row N is line N)",
+              file=sys.stderr)
+        return 1
+    offset = len(trunk) - len(base)
+    new = [_shift_citations(r, len(base), offset) for r in other[len(base):]]
+    header = (ours_text if trunk is ours else theirs_text).splitlines()[0]
+    ours_path.write_text(header + "\n" + "\n".join(trunk + new) + "\n")
+    print(f"merge-driver: trunk {len(trunk)} rows, {len(new)} appended "
+          f"(offset {offset:+d})", file=sys.stderr)
+    return 0
+
+
+@dataclass(frozen=True)
+class MergeState:
+    """One merge: the trunk parent, the moved parent, and the row shift."""
+    base_rev: str
+    trunk_rev: str
+    moved_rev: str
+    base_len: int
+    offset: int
+    in_progress: bool
+
+
+def _rev(root: Path, spec: str) -> str | None:
+    return ((_git_text(root, "rev-parse", "--verify", "--quiet", spec)
+             or "").strip()) or None
+
+
+def _log_rows(root: Path, rev: str) -> list[str] | None:
+    text = _git_text(root, "show", f"{rev}:{DECISIONS}")
+    return None if text is None else _data_rows(text)
+
+
+def merge_state(root: Path, post: bool = False) -> MergeState | None:
+    """The merge being committed (MERGE_HEAD) or the merge commit at HEAD
+    (post-merge, where git still has MERGE_HEAD set). The trunk is the
+    parent whose rows prefix the merged log, which is how the driver
+    ordered it, so no ref lookup is involved."""
+    if post:
+        if _rev(root, "HEAD^2") is None:
+            return None
+        p1, p2 = "HEAD^1", "HEAD^2"
+        merged_text = _git_text(root, "show", f"HEAD:{DECISIONS}")
+        in_progress = False
+    else:
+        if _rev(root, "MERGE_HEAD") is None:
+            return None
+        p1, p2 = "HEAD", "MERGE_HEAD"
+        path = root / DECISIONS
+        merged_text = path.read_text() if path.exists() else None
+        in_progress = True
+    if merged_text is None:
+        return None
+    merged = _data_rows(merged_text)
+    base_rev = (_git_text(root, "merge-base", p1, p2) or "").strip()
+    if not base_rev:
+        return None
+    base = _log_rows(root, base_rev)
+    l1, l2 = _log_rows(root, p1), _log_rows(root, p2)
+    if base is None or l1 is None or l2 is None:
+        return None
+    if merged[:len(l1)] == l1:
+        trunk_rev, moved_rev, trunk_rows = p1, p2, l1
+    elif merged[:len(l2)] == l2:
+        trunk_rev, moved_rev, trunk_rows = p2, p1, l2
+    else:
+        return None
+    if not _is_append(base, trunk_rows):
+        return None
+    return MergeState(base_rev, trunk_rev, moved_rev, len(base),
+                      len(trunk_rows) - len(base), in_progress)
+
+
+def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
+    """Shift the moved side's row citations in every file only that side
+    changed. Idempotent: the expected text comes from the moved side's own
+    blob, so a second run writes nothing."""
+    st = st or merge_state(root)
+    if st is None or st.offset == 0:
+        return []
+    changed_moved = set((_git_text(root, "diff", "--name-only",
+                                   f"{st.base_rev}..{st.moved_rev}")
+                         or "").split())
+    changed_trunk = set((_git_text(root, "diff", "--name-only",
+                                   f"{st.base_rev}..{st.trunk_rev}")
+                         or "").split())
+    rewritten = []
+    for rel in sorted(changed_moved):
+        if rel == DECISIONS or not rel.endswith(_CITE_SUFFIXES):
+            continue
+        if rel in changed_trunk:
+            print(f"merge-fix: {rel} changed on both sides; its citations "
+                  f"need a hand check")
+            continue
+        blob = _git_text(root, "show", f"{st.moved_rev}:{rel}")
+        if blob is None:
+            continue
+        expected = _shift_citations(blob, st.base_len, st.offset)
+        p = root / rel
+        if not p.is_file() or p.read_text() == expected:
+            continue
+        p.write_text(expected)
+        _git(root, "add", rel)
+        rewritten.append(rel)
+    return rewritten
+
+
+def merge_hook(root: Path) -> int:
+    """pre-commit entry: a merge in progress converges before the commit is
+    built. The log must pass every check or the commit is refused."""
+    st = merge_state(root)
+    if st is None or not st.in_progress:
+        return 0
+    rewritten = merge_fix(root)
+    if rewritten:
+        print(f"merge-hook: shifted citations in {', '.join(rewritten)}")
+    errs = full_errors(root, {}, load(root))
+    for e in errs:
+        print(f"merge-hook: {e}", file=sys.stderr)
+    if errs:
+        print("merge-hook: the merge leaves the log red; fix the rows above "
+              "before committing", file=sys.stderr)
+        return 1
+    return 0
+
+
+def merge_post(root: Path) -> int:
+    """post-merge entry: an automatic merge already made the commit, so the
+    citation shifts are staged and amended into it. The index holds exactly
+    the merge tree at this point, so the amend adds only those files."""
+    st = merge_state(root, post=True)
+    if st is None:
+        return 0
+    rewritten = merge_fix(root, st)
+    if not rewritten:
+        return 0
+    # git refuses --amend while MERGE_HEAD exists, and post-merge still has
+    # it; the merge commit exists at this point, so the file is stale.
+    git_dir = Path((_git_text(root, "rev-parse", "--absolute-git-dir")
+                    or ".git").strip())
+    merge_head = git_dir / "MERGE_HEAD"
+    saved = merge_head.read_bytes() if merge_head.exists() else None
+    if saved is not None:
+        merge_head.unlink()
+    r = _git(root, "commit", "--amend", "--no-edit", "--quiet")
+    if r.returncode != 0:
+        if saved is not None:
+            merge_head.write_bytes(saved)
+        print("merge-post: shifted citations are staged but the amend "
+              "failed; run: git commit --amend --no-edit", file=sys.stderr)
+        return 1
+    print(f"merge-post: amended the merge commit "
+          f"({', '.join(rewritten)})")
+    return 0
 
 
 def validate(root: Path, ann: dict, rows: tuple[Row, ...] | None = None

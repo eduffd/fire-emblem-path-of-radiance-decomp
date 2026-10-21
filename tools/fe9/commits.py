@@ -12,8 +12,9 @@ Last trailer wins; any other `Verdict:` line is not a verdict. Consumers
 re-declares the key or the forms.
 
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
-incremental ninja, then replays CI's cheap dumpless lanes (decisions,
-configure, docgen, slice fixtures, ctors fixtures, gate fixtures), so a
+incremental ninja, then replays CI's cheap lanes (decisions, configure,
+docgen, slice fixtures, ctors fixtures, gate fixtures, model fixtures,
+merge fixtures), so a
 claim CI would reject is rejected here first. A `wip` claim runs
 configure only: the absent-source guard, not a verdict. CI stays the
 independent remote verdict (the W2 verify job).
@@ -31,9 +32,9 @@ The refusals beyond the trailer grammar, all named with their fix:
     and the lanes read the working tree, so any tracked path whose disk
     content differs from the index means the run attests a tree the
     commit does not contain
-  - a red CI lane (decisions, configure, docgen, slice/ctors/gate
+  - a red CI lane (decisions, configure, docgen, slice/ctors/gate/model
     fixtures) rejects a `pass` claim and a `wip` claim alike: the lanes
-    are cheap and dumpless, and CI runs the same set
+    are cheap, and CI runs the same set
 """
 import re
 import shutil
@@ -71,20 +72,20 @@ def parse(message: str) -> tuple[str, str] | None:
 
 def staged_paths(root: Path) -> list[str]:
     r = subprocess.run(["git", "diff", "--cached", "--name-only"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return [l for l in r.stdout.splitlines() if l]
 
 
 def staged_file(root: Path, path: str) -> str | None:
     """The index version of a file (the commit's content, not the tree's)."""
     r = subprocess.run(["git", "show", f":{path}"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return r.stdout if r.returncode == 0 else None
 
 
 def head_file(root: Path, path: str) -> str | None:
     r = subprocess.run(["git", "show", f"HEAD:{path}"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return r.stdout if r.returncode == 0 else None
 
 
@@ -116,6 +117,12 @@ HOOK_CHECKS = (
     Check("gate-fixtures",
           (sys.executable, "-m", "tools.fe9.gate", "--fixtures"),
           "fix the gate lane the fixture names"),
+    Check("model-fixtures",
+          (sys.executable, "-m", "tools.fe9.model.fixtures"),
+          "fix the model fact the fixture names"),
+    Check("merge-fixtures",
+          (sys.executable, "-m", "tools.fe9.merge_fixtures"),
+          "fix the merge case the fixture names"),
 )
 
 
@@ -137,7 +144,7 @@ def run_checks(root: Path, checks: tuple[Check, ...]) -> str | None:
 def _diverged(root: Path) -> list[str]:
     """Tracked paths whose working-tree content differs from the index."""
     r = subprocess.run(["git", "diff", "--name-only"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return sorted(p for p in r.stdout.splitlines() if p)
 
 
@@ -145,7 +152,7 @@ def _untracked_build_inputs(root: Path) -> list[str]:
     r = subprocess.run(
         ["git", "ls-files", "--others", "--exclude-standard", "--",
          "src", "include"],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     return sorted(u for u in r.stdout.splitlines() if u)
 
 
@@ -162,9 +169,9 @@ def identity_error(root: Path, label: str) -> str | None:
     mismatch = _diverged(root)
     if mismatch:
         shown = mismatch[:20]
-        lines = [f"Verdict: {label} rejected: checked the staged tree "
-                 "(index); the working tree the hook verified differs from "
-                 "it",
+        lines = [(f"Verdict: {label} rejected: checked the staged tree "
+                  "(index); the working tree the hook verified differs from "
+                  "it"),
                  *("    " + p for p in shown)]
         if len(mismatch) > len(shown):
             lines.append(f"    ... and {len(mismatch) - len(shown)} more")
@@ -262,7 +269,7 @@ def _staged_symlinks(root: Path, paths: list[str]) -> set[str]:
     out = set()
     for p in paths:
         r = subprocess.run(["git", "ls-files", "-s", "--", p],
-                           capture_output=True, text=True, cwd=str(root))
+                           capture_output=True, text=True, cwd=str(root), check=False)
         if any(line.startswith("120000 ")
                for line in r.stdout.splitlines()):
             out.add(p)
@@ -275,7 +282,7 @@ def _added_row_lines(root: Path) -> set[int]:
     enforced only on rows a change adds, never rewritten."""
     r = subprocess.run(
         ["git", "diff", "--cached", "-U0", "--", decisions.DECISIONS],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     added = set()
     lineno = None
     for line in r.stdout.splitlines():
@@ -344,7 +351,8 @@ def hook(root: Path, msg_file: str) -> int:
                     head = head_file(root, rel)
                     if head is not None:
                         texts[rel] = head
-            cite_errs = decisions.citation_errors(root, rows, texts)
+            cite_errs = (decisions.citation_errors(root, rows, texts)
+                         + decisions.self_citation_errors(rows))
             if not pure_append:
                 # A mid-file edit or deletion renumbers every row after
                 # it. Admitted only when the rewritten log is fully valid
@@ -425,7 +433,7 @@ def hook(root: Path, msg_file: str) -> int:
 
     if "config/GFEE01/build.sha1" in staged:
         base = subprocess.run(["git", "log", "-1", "--format=%ct", "HEAD"],
-                              capture_output=True, text=True, cwd=str(root))
+                              capture_output=True, text=True, cwd=str(root), check=False)
         base_time = (int(base.stdout.strip())
                      if base.returncode == 0 and base.stdout.strip().isdigit()
                      else None)
@@ -447,21 +455,36 @@ def hook(root: Path, msg_file: str) -> int:
     return 0
 
 
+MERGE_DRIVER = (f'"{sys.executable}" -m tools.fe9.decisions '
+                'merge-driver %O %A %B %L %P')
+
+
 def install(root: Path) -> None:
-    """Write core.hooksPath -> .githooks. Idempotent: re-runs converge."""
+    """Write core.hooksPath -> .githooks and point git's decisions merge
+    driver at this module. Idempotent: re-runs converge."""
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     current = r.stdout.strip()
     if current == ".githooks":
         print("hooks: core.hooksPath already .githooks")
-        return
-    subprocess.run(["git", "config", "core.hooksPath", ".githooks"],
-                   check=True, cwd=str(root))
-    if current:
-        print(f"hooks: core.hooksPath {current} -> .githooks")
     else:
-        print("hooks: core.hooksPath -> .githooks "
-              "(commit verdicts are now enforced)")
+        subprocess.run(["git", "config", "core.hooksPath", ".githooks"],
+                       check=True, cwd=str(root))
+        if current:
+            print(f"hooks: core.hooksPath {current} -> .githooks")
+        else:
+            print("hooks: core.hooksPath -> .githooks "
+                  "(commit verdicts are now enforced)")
+    r = subprocess.run(["git", "config", "--get", "merge.decisions.driver"],
+                       capture_output=True, text=True, check=False,
+                       cwd=str(root))
+    if r.stdout.strip() == MERGE_DRIVER:
+        print("hooks: merge.decisions.driver already set")
+    else:
+        subprocess.run(["git", "config", "merge.decisions.driver",
+                        MERGE_DRIVER], check=True, cwd=str(root))
+        print("hooks: merge.decisions.driver -> the decisions merge driver "
+              "(trunk-first rows, shifted citations)")
 
 
 def handoff(root: Path, base: str) -> list[dict]:
@@ -470,7 +493,7 @@ def handoff(root: Path, base: str) -> list[dict]:
     pickup surface (row 109: defects inherited silently)."""
     r = subprocess.run(
         ["git", "log", "--format=%H", f"{base}..HEAD"],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     if r.returncode != 0:
         return []
     out = []
@@ -482,12 +505,12 @@ def handoff(root: Path, base: str) -> list[dict]:
             files = subprocess.run(
                 ["git", "diff-tree", "--no-commit-id", "--name-only", "-r",
                  sha],
-                capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+                capture_output=True, text=True, cwd=str(root), check=False).stdout.splitlines()
             if not any(inputs.is_build_input(f) for f in files):
                 continue
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
                              capture_output=True, text=True,
-                             cwd=str(root)).stdout
+                             cwd=str(root), check=False).stdout
         subject = msg.splitlines()[0] if msg.splitlines() else sha[:8]
         out.append({"sha": sha[:8], "subject": subject,
                     "verdict": cv["verdict"]})
@@ -497,7 +520,7 @@ def handoff(root: Path, base: str) -> list[dict]:
 def _rev(root: Path, sha: str) -> tuple[str, list[str]]:
     """(full sha, parents) for a ref or sha."""
     r = subprocess.run(["git", "rev-list", "--parents", "-n", "1", sha],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     parts = r.stdout.split()
     return parts[0], parts[1:]
 
@@ -515,21 +538,21 @@ def commit_verdict(root: Path, sha: str) -> dict:
     if len(parents) < 2:
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
                              capture_output=True, text=True,
-                             cwd=str(root)).stdout
+                             cwd=str(root), check=False).stdout
         v = parse(msg)
         return {"sha": short,
                 "verdict": f"{v[0]}: {v[1]}" if v else "no verdict"}
     r = subprocess.run(
         ["git", "log", "--no-merges", "--format=%H%x00%B%x00",
          f"{sha}^1..{sha}^2"],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     parts = r.stdout.split("\0")
     total = verified = 0
     for i in range(0, len(parts) - 1, 2):
         csha, body = parts[i], parts[i + 1]
         files = subprocess.run(
             ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", csha],
-            capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+            capture_output=True, text=True, cwd=str(root), check=False).stdout.splitlines()
         if not any(inputs.is_build_input(f) for f in files):
             continue
         total += 1
@@ -554,7 +577,7 @@ def head_verdict(root: Path) -> dict:
 
 def hooks_installed(root: Path) -> bool:
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return r.returncode == 0 and r.stdout.strip() == ".githooks"
 
 

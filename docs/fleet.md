@@ -21,6 +21,29 @@ their rules; this page is the map, not the law.
 3. The ten-lane gate (`docs/gate.md`) stays a local batch ritual, not a
    merge check.
 
+## Decision-log merges
+
+`DECISIONS.tsv` rows are identities: row N is line N, and every citation
+counts on that. A plain merge interleaves both sides' new rows and leaves
+their citations pointing at the wrong row. The repo ships a merge driver
+(`.gitattributes` maps `DECISIONS.tsv` to `merge=decisions`; `commits
+install` sets `merge.decisions.driver`, so `worktree new` sets it too). It
+keeps the trunk's rows verbatim and appends the other side's rows below
+them, shifting citations into the moved rows by the offset, so both merge
+directions produce the same log. If a side rewrote rows the merge base
+owns, the driver exits 1 and leaves the conflict for a hand resolution.
+
+The moved side's other files (docs, tools, `units.toml`) need the same
+shift. `pre-commit` rewrites them for a manual merge; `post-merge`
+rewrites and amends them into an automatic merge commit. Run
+`python3 -m tools.fe9.decisions merge-fix` to apply the shift by hand.
+The decisions lane then re-checks the merged log, including the
+possessive rule (`row N's <phrase>` must share a content word with row
+N), so a shift that lands on the wrong row fails with the row named.
+`python3 -m tools.fe9.merge_fixtures` replays both directions in a
+throwaway repo, plus a control case that shows the union merge mispointing
+a citation.
+
 ## Worktrees
 
 ```sh
