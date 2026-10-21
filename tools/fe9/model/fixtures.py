@@ -10,6 +10,11 @@ and an undeclared section each raise naming the line, while the live tree
 (including its zero-length ``__copy_info.c`` claim and three ``align:``
 rows) parses clean.
 
+The policy case pins the dispatch file as the brief's only number source:
+a policy carrying an endpoint or model id is refused, a missing or
+non-positive field is refused, routes render in STANDING, and the rendered
+brief's timebox follows the file rather than a prompt.
+
 The measure case pins the class split (an exact code unit, a partial with
 zero matched bytes, a data-only unit, and the unmeasured parked/auto
 cases). The progress case pins the live join's invariants: the predicate
@@ -21,7 +26,7 @@ axes on the live contradiction: fn_80243FB8 is registered, measures partial
 98.741% with 0 of 2,764 bytes, and is relink-proven.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,progress,render,unit,gate,json]
+       [--only ids,language,splits,measure,progress,render,unit,gate,policy,json]
 """
 import sys
 import time
@@ -63,9 +68,22 @@ from tools.fe9.model.parse import (
     read_splits,
     registered_sources,
 )
+from tools.fe9.model.policy import (
+    POLICY_PATH,
+    PolicyError,
+    load_routes,
+    parse,
+    standing_line,
+)
 from tools.fe9.model.progress import as_dict
 from tools.fe9.model.progress import build as build_progress
-from tools.fe9.model.render import progress_lines, readme_block
+from tools.fe9.model.render import (
+    BRIEF_SECTIONS,
+    brief_sections,
+    dispatch_brief,
+    progress_lines,
+    readme_block,
+)
 from tools.fe9.model.unit import load as load_units
 from tools.fe9.model.unit import resolve
 from tools.fe9.model.verdict import (
@@ -503,6 +521,78 @@ def check_gate():
             "PASSes; a drifted seal and a missing measure FAIL naming the fix")
 
 
+def check_policy():
+    """The dispatch policy: repo facts live in config/GFEE01/dispatch.toml,
+    a policy carrying an endpoint is refused, and the rendered brief takes
+    every number from that file, so a hand-typed figure has no place to
+    enter."""
+    import tempfile
+
+    text = (REPO / POLICY_PATH).read_text()
+    p = parse(text)
+    _require((p.cap, p.timebox_min, p.variant_budget) == (4, 45, 8),
+             f"live policy numbers are {p.cap}/{p.timebox_min}/"
+             f"{p.variant_budget}")
+    _require(p.acceptance.startswith("dol_check.py --relink prints PASS"),
+             f"acceptance does not lead with the relink verdict: "
+             f"{p.acceptance!r}")
+    _require(any("dol_check.py --relink" in step for step in p.verify),
+             "no verify step runs the relink")
+    _raises(PolicyError, lambda: parse(text + '\nendpoint = "http://x"\n'),
+            ["carries local data", "routes file"])
+    _raises(PolicyError, lambda: parse('[local]\nmodel = "m"\n' + text),
+            ["local.model"])
+    _raises(PolicyError, lambda: parse(text.replace("cap = 4\n", "")),
+            ["missing cap"])
+    for bad in ("cap = 0", "cap = true", 'cap = "4"'):
+        _raises(PolicyError,
+                lambda bad=bad: parse(text.replace("cap = 4", bad)),
+                ["positive integer"])
+
+    with tempfile.TemporaryDirectory() as d:
+        rp = Path(d) / "routes.toml"
+        rp.write_text('[[backends]]\nname = "a"\n'
+                      'endpoint = "http://127.0.0.1:1"\nmodel = "m"\n'
+                      "slots = 2\n")
+        routes = load_routes(rp)
+        line = standing_line(p, routes)
+        _require("http://127.0.0.1:1" in line and "2 slot(s)" in line,
+                 f"standing line lost the routes: {line}")
+        rp.write_text('[[backends]]\nname = "a"\nendpoint = "e"\n'
+                      'model = "m"\nslots = 0\n')
+        _raises(PolicyError, lambda: load_routes(rp), ["positive integer"])
+
+        from tools.fe9 import brief as brief_mod
+        from tools.fe9 import status
+
+        o = brief_mod.brief(REPO, "game/main_80016538.s")
+        unit = status.unit_payload(REPO, o["unit"])
+        live = dispatch_brief(o["unit"], brief_mod.render(o),
+                              status.render_unit(unit), p, routes)
+        for needle in ("684 B (0x2AC)", "row 465", p.acceptance,
+                       p.forbidden[0], "45 minutes", "cap 4",
+                       "http://127.0.0.1:1"):
+            _require(needle in live,
+                     f"live brief for main_80016538 lacks {needle!r}")
+
+    brief = dispatch_brief("game/probe.s", "FIG-PROBE", None, p, None)
+    _require(brief_sections(brief) == set(BRIEF_SECTIONS),
+             f"brief sections {sorted(brief_sections(brief))}, "
+             f"want {sorted(BRIEF_SECTIONS)}")
+    _require("FIG-PROBE" in brief, "the brief dropped its figures block")
+    _require("no unit resolved" in brief,
+             "a context-less brief does not say the unit is unresolved")
+    _require("endpoints are never committed" in brief,
+             "a route-less brief does not say endpoints stay local")
+    tweaked = parse(text.replace("timebox_min = 45", "timebox_min = 30"))
+    edited = dispatch_brief("u", "f", None, tweaked, None)
+    _require("30 minutes" in edited and "45 minutes" not in edited,
+             "the brief's timebox does not follow the policy file")
+    return ("policy 4/45/8, acceptance leads with the relink; endpoint, "
+            "nested model, missing key, and non-positive numbers refused; "
+            "routes render in STANDING; the brief's timebox follows the file")
+
+
 def check_json():
     """Schema 2 of status --json: one progress block, the non-registered
     units, the seal and head verdict, and the per-claim name lists. Every
@@ -567,6 +657,7 @@ FIXTURES = [
     ("render", check_render),
     ("unit", check_unit),
     ("gate", check_gate),
+    ("policy", check_policy),
     ("json", check_json),
 ]
 

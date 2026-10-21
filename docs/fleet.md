@@ -98,14 +98,20 @@ branch; do not inherit silence.
 
 ## Briefs and verdict audits
 
-A coordinator dispatches with figures from `python3 -m tools.fe9.brief
-<unit|gap:N|0xVMA>` output pasted verbatim — claim ranges, sizes in
-decimal and hex, sha1s, unit lists — never hand-typed decimals
-(DECISIONS row 135). Staged files ride through `--verify-staged` so a
-guessed label name fails before ninja. Before crediting a batch's
-claimed EXACTs, run `python3 -m tools.fe9.audit_claims <verdicts.tsv>
-<objects-dir>`: nonzero names every claim the corpus contradicts. Both
-run clean under `python3 -I` from the repo root (via
+`python3 -m tools.fe9.brief <unit|gap:N|0xVMA>` prints the dispatch
+brief: nine sections (GOAL, SCOPE, CONTEXT, ACCEPTANCE, VERIFY, TIMEBOX,
+FORBIDDEN, REPORT, STANDING). SCOPE is the model join and CONTEXT is
+`status --unit` output, so claim ranges, sizes in decimal and hex, the
+sha1, and recorded walls are generated, never typed (DECISIONS row 135).
+The policy numbers and rules come from `config/GFEE01/dispatch.toml`;
+`brief --check` validates that file and the section set. Endpoints and
+model ids stay local: pass `--routes <file>` and keep the file outside
+the repo, because a policy that carries an endpoint is refused. Staged
+files ride through `--verify-staged` so a guessed label name fails
+before ninja. Before crediting a batch's claimed EXACTs, run
+`python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>`:
+nonzero names every claim the corpus contradicts. Both run clean under
+`python3 -I` from the repo root (via
 `python3 -I -c "import sys; sys.path.insert(0, '.'); ..."` — `-I` drops
 cwd from `sys.path`).
 

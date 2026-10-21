@@ -225,7 +225,7 @@ def cite_paths(root: Path) -> list[str]:
         for p in sorted(base.rglob("*")):
             if p.suffix not in (".md", ".py") or not p.is_file():
                 continue
-            if p.name.endswith("_fixtures.py"):
+            if p.stem == "fixtures" or p.stem.endswith("_fixtures"):
                 continue
             out.append(str(p.relative_to(root)))
     return out

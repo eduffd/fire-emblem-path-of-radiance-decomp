@@ -1,13 +1,20 @@
-"""Derive a dispatch brief's figures (PT4): the coordinator pastes tool output.
+"""Emit the dispatch brief (PT4/U10): the nine sections a coordinator hands
+to a worker, generated from the model and the policy file.
 
-Usage: python3 -m tools.fe9.brief <target> [--json]
+Usage: python3 -m tools.fe9.brief <target> [--json] [--routes FILE]
                        [--verify-staged FILE ...]
+       python3 -m tools.fe9.brief --check [--routes FILE]
 
 <target> is a unit name (or its path stem), a gap index "gap:N" (1-based,
 largest-first, the same order status --json prints), or a 0xVMA.
-Every size prints in decimal AND
-hex, so a hex-decimal slip cannot survive the paste (DECISIONS row 135: a
-brief said 142196 where the monster claim row says 142200 = 0x22B78).
+
+Every SCOPE figure comes from the model join, and CONTEXT is status --unit's
+own output, so a hand-typed number has no place to enter (DECISIONS row 135:
+a brief said 142196 where the monster claim row says 142200 = 0x22B78).
+Policy numbers and rules come from config/GFEE01/dispatch.toml; endpoints
+and model ids live in a local routes file passed with --routes and are never
+committed. --check validates the policy and the renderer's nine sections;
+--json prints the derived payload instead of the brief.
 
 Global figures come from tools.fe9.status's model (one source of truth, so
 brief output agrees with status --json field for field); when report.json
@@ -24,6 +31,8 @@ from pathlib import Path
 from tools.fe9 import cli, report, status
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.measure import as_dict as measure_dict
+from tools.fe9.model.policy import DispatchPolicy, PolicyError, load_routes
+from tools.fe9.model.render import BRIEF_SECTIONS, brief_sections, dispatch_brief
 
 
 def _sz(n: int) -> str:
@@ -109,7 +118,9 @@ def brief(root: Path, query: str) -> dict:
 
 
 def render(o: dict) -> str:
-    lines = ["BRIEF (derived; paste this block, never typed figures)"]
+    """The figures block a brief embeds; the section frame is
+    model.render.dispatch_brief's."""
+    lines = []
     if o["kind"] == "gap":
         g = o["gap"]
         lines.append(f"  gap {o['index']} (largest first): "
@@ -143,32 +154,88 @@ def render(o: dict) -> str:
     return "\n".join(lines)
 
 
+def _policy(root: Path, routes_path: str | None):
+    """The policy plus optional local routes, or PolicyError naming the fix."""
+    policy = DispatchPolicy.load(root)
+    routes = load_routes(Path(routes_path)) if routes_path else None
+    return policy, routes
+
+
+def check(root: Path, routes_path: str | None) -> int:
+    """Validate the policy file and that the renderer emits its sections."""
+    try:
+        policy, routes = _policy(root, routes_path)
+    except PolicyError as e:
+        print(f"brief --check: {e}", file=sys.stderr)
+        return 1
+    probe = dispatch_brief("check", "SCOPE-PROBE", "CONTEXT-PROBE",
+                           policy, routes)
+    present = brief_sections(probe)
+    missing = [s for s in BRIEF_SECTIONS if s not in present]
+    if missing:
+        print(f"brief --check: renderer is missing section(s): "
+              f"{', '.join(missing)}", file=sys.stderr)
+        return 1
+    print(f"brief --check: policy OK: cap {policy.cap}, timebox "
+          f"{policy.timebox_min} min, variant budget {policy.variant_budget}, "
+          f"{len(policy.verify)} verify step(s), {len(policy.forbidden)} "
+          f"forbidden rule(s); routes "
+          f"{'from ' + routes_path if routes else 'local only (none passed)'}")
+    return 0
+
+
+def _print_staged(o: dict) -> None:
+    for s in o.get("staged", []):
+        if s["dangling"]:
+            print(f"  staged {s['file']}: {len(s['dangling'])} "
+                  f"unresolved name(s): "
+                  f"{', '.join(sorted(set(s['dangling'])))}"
+                  "\n    fix: take label names from the DOL auto "
+                  "disassembly, never guess (DECISIONS row 173)")
+        else:
+            print(f"  staged {s['file']}: all fn_/lbl_ references "
+                  f"resolve in symbols.txt")
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     ap = cli.parser("brief", __doc__.splitlines()[0])
-    ap.add_argument("target", help="unit name | gap:N | 0xVMA")
-    ap.add_argument("--json", action="store_true")
+    ap.add_argument("target", nargs="?", help="unit name | gap:N | 0xVMA")
+    ap.add_argument("--json", action="store_true",
+                    help="print the derived payload instead of the brief")
+    ap.add_argument("--check", action="store_true",
+                    help="validate the dispatch policy and the renderer's "
+                         "nine sections")
+    ap.add_argument("--routes", metavar="FILE",
+                    help="local routes file (endpoints and model ids; never "
+                         "committed)")
     ap.add_argument("--verify-staged", metavar="FILE", nargs="+",
                     help="check staged files' fn_/lbl_ references against "
                          "symbols.txt (V2 referential join)")
     args = ap.parse_args(argv)
     root = Path(__file__).resolve().parents[2]
+    if args.check:
+        return check(root, args.routes)
+    if not args.target:
+        ap.error("brief needs a <target> (or --check)")
+    try:
+        policy, routes = _policy(root, args.routes)
+    except PolicyError as e:
+        print(f"brief: {e}", file=sys.stderr)
+        return 1
     o = brief(root, args.target)
     if args.verify_staged:
         o["staged"] = _check_staged(root, args.verify_staged)
     if args.json:
         print(json.dumps(o, indent=2))
     else:
-        print(render(o))
-        for s in o.get("staged", []):
-            if s["dangling"]:
-                print(f"  staged {s['file']}: {len(s['dangling'])} "
-                      f"unresolved name(s): {', '.join(sorted(set(s['dangling'])))}"
-                      "\n    fix: take label names from the DOL auto "
-                      "disassembly, never guess (DECISIONS row 173)")
-            else:
-                print(f"  staged {s['file']}: all fn_/lbl_ references "
-                      f"resolve in symbols.txt")
+        unit = (status.unit_payload(root, o["unit"])
+                if o["kind"] == "unit" else None)
+        subject = o["unit"] if o["kind"] == "unit" else args.target
+        print(dispatch_brief(subject, render(o),
+                             status.render_unit(unit) if unit else None,
+                             policy, routes))
+        _print_staged(o)
     return 1 if any(s["dangling"] for s in o.get("staged", [])) else 0
 
 

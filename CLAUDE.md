@@ -22,7 +22,7 @@ python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banne
 python3 -m tools.fe9.shape_check <object.o> <unit>   # size-tiling probe after the first trial compile
 python3 -m tools.fe9.worktree new <name>             # fleet worktree: sha-validated dump link, private build/GFEE01 (docs/fleet.md)
 python3 -m tools.fe9.slice <fragment.s> --fn <name>  # carve one .fn into its own .c TU; --dry-run previews, --apply-config edits splits+configure
-python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # dispatch figures: claim ranges, sizes, sha1s, pasted verbatim, never hand-typed
+python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # the nine-section dispatch brief, generated from the model + config/GFEE01/dispatch.toml (--check validates; --routes FILE adds local endpoints)
 python3 -m tools.fe9.audit_claims <tsv> <obj-dir>    # cross-judge a batch's claimed EXACTs; nonzero names the contradicted claims
 ```
 
