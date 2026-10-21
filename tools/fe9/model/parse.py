@@ -54,7 +54,37 @@ def _units_toml(root: Path) -> dict:
     path = Path(root) / _UNIT_PATH
     if not path.exists():
         return {}
-    return tomllib.loads(path.read_text())
+    try:
+        return tomllib.loads(path.read_text())
+    except tomllib.TOMLDecodeError as e:
+        raise ConfigError(
+            f"{_UNIT_NAME}: not valid TOML: {e}\n    fix: correct the line "
+            f"tomllib names; configure validates this file at edit time") from e
+
+
+# The status values docs/units-toml.md defines. A typo used to be accepted
+# and silently changed a parked claim to auto (F21(c)), so the parser owns
+# the enum and every consumer fails with the same named error.
+_STATUSES = frozenset(("partial", "parked", "dead"))
+
+
+def _unit_fields(label: str, entry: dict) -> None:
+    """The required fields of one units.toml entry, named when absent."""
+    status = entry.get("status")
+    if status is not None and status not in _STATUSES:
+        raise ConfigError(
+            f"{label}: status {status!r} is not one of "
+            f"{', '.join(sorted(_STATUSES))}\n"
+            f"    fix: use the documented status or delete it; a typo used "
+            f"to make a parked claim read as auto")
+    if not str(entry.get("evidence", "")).strip():
+        raise ConfigError(
+            f"{label}: evidence is mandatory (docs/units-toml.md)\n"
+            f"    fix: cite the DECISIONS row(s) the fact came from")
+    if status == "parked" and not str(entry.get("reason", "")).strip():
+        raise ConfigError(
+            f"{label}: a parked entry needs a reason\n"
+            f"    fix: name the measured wall; status prints it")
 
 
 def load_annotations(root: Path) -> dict[str, dict]:
@@ -73,6 +103,7 @@ def load_annotations(root: Path) -> dict[str, dict]:
                 if not isinstance(member, dict):
                     raise ConfigError(
                         f"{_UNIT_NAME} [vintage.{name}]: expected a table")
+                _unit_fields(f"{_UNIT_NAME} [vintage.{name}]", member)
                 member["group"] = "vintage"
                 out[f"vintage.{name}"] = member
         elif key == "unclaimable":
@@ -81,13 +112,16 @@ def load_annotations(root: Path) -> dict[str, dict]:
                 if not isinstance(member, dict):
                     raise ConfigError(
                         f"{_UNIT_NAME} [unclaimable.{name}]: expected a table")
+                _unit_fields(f"{_UNIT_NAME} [unclaimable.{name}]", member)
                 parse_unclaimable_range(name, member)
         elif "units" in entry:
             for name in entry["units"]:
                 member = {k: v for k, v in entry.items() if k != "units"}
+                _unit_fields(f"{_UNIT_NAME} [{key}] {name}", member)
                 member["group"] = key
                 out[name] = member
         else:
+            _unit_fields(f"{_UNIT_NAME} [{key}]", entry)
             out[key] = entry
     return out
 
@@ -112,6 +146,7 @@ def unclaimable_annotations(root: Path) -> dict[str, dict]:
         if not isinstance(member, dict):
             raise ConfigError(
                 f"{_UNIT_NAME} [unclaimable.{name}]: expected a table")
+        _unit_fields(f"{_UNIT_NAME} [unclaimable.{name}]", member)
         member["group"] = "unclaimable"
         out[name] = member
     return out
@@ -252,6 +287,75 @@ def parse_splits_text(text: str,
         cur = name
 
     return {name: tuple(regions) for name, regions in units.items()}
+
+
+_YML_KEY = re.compile(r"^([A-Za-z_][\w-]*):(?:[ \t]+(\S.*))?$")
+_YML_ITEM = re.compile(r"^  - (\S.*)$")
+
+
+def _unquote(value: str) -> str:
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+        return value[1:-1]
+    return value
+
+
+def parse_config_yml_text(text: str,
+                          origin: str = "config/GFEE01/config.yml") -> dict:
+    """The dtk config subset this file uses: top-level ``key: value`` rows,
+    one list key whose items are ``  - value``, and ``#`` comments.
+
+    dtk's full YAML is not reimplemented; a construct outside this subset is
+    refused by name so a hand edit cannot pass configure and fail later in
+    dtk (F21(f): config.yml was never read at edit time). Duplicate keys,
+    tab indentation, an item with no open list, an unexpected indent, and a
+    junk row are the mistakes this grammar makes impossible to miss."""
+    out: dict = {}
+    open_list: str | None = None
+    for i, raw in enumerate(text.splitlines(), start=1):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        if raw.startswith("\t"):
+            raise ConfigError(
+                f"{origin}:{i}: tab indentation\n    fix: use two spaces "
+                f"(dtk reads YAML; a tab is not a YAML indent)")
+        m = _YML_ITEM.match(raw)
+        if m:
+            if open_list is None:
+                raise ConfigError(
+                    f"{origin}:{i}: list item with no open list\n"
+                    f"    fix: put it under a '<key>:' row at column zero")
+            out[open_list].append(_unquote(m.group(1)))
+            continue
+        if raw[0] in " \t":
+            raise ConfigError(
+                f"{origin}:{i}: unexpected indentation\n    fix: this file "
+                f"uses top-level rows and two-space list items only")
+        m = _YML_KEY.match(raw)
+        if not m:
+            raise ConfigError(
+                f"{origin}:{i}: not a 'key: value' row\n    fix: restore "
+                f"the dtk config row (config.example.yml documents them)")
+        key, value = m.group(1), (m.group(2) or "").strip()
+        if key in out:
+            raise ConfigError(
+                f"{origin}:{i}: duplicate key {key!r}\n    fix: one row per "
+                f"key; dtk keeps one and the other silently loses")
+        if value:
+            out[key] = _unquote(value)
+            open_list = None
+        else:
+            out[key] = []
+            open_list = key
+    return out
+
+
+def read_config_yml(root: Path) -> dict:
+    path = Path(root) / "config/GFEE01/config.yml"
+    if not path.exists():
+        raise ConfigError(
+            f"{path}: missing\n    fix: dtk reads it to split the DOL; "
+            f"restore the file")
+    return parse_config_yml_text(path.read_text(), str(path))
 
 
 def read_splits(path: Path) -> dict[str, tuple[Region, ...]]:

@@ -1,0 +1,302 @@
+"""Edit-time validation fixtures (U11): every hand-edited config file fails
+configure with a named line, and the live tree stays green.
+
+The cases replay the pass-4 ground findings F21 and the .ctors losses the
+header-only carve scan could not see (DECISIONS rows 390/400/405/406):
+
+  units    a status typo (parkd) used to read as auto; a missing evidence
+           pointer and a parked entry without a reason are refused
+  symbols  a malformed row passed configure and crashed status --unit with
+           a traceback; the grammar o2dol and status parse now owns it
+  config   config.yml was never read at edit time; the supported grammar
+           and the repo facts it must carry (dump sha1, four paths,
+           .comment version 11) are checked
+  ctors    carve coverage scanned only .fn headers, so a dropped .ctors
+           block escaped it; block bytes must equal the unit's .ctors rows,
+           and a non-code section with no row is refused
+  resolve  a duplicated symbol name (OnReset, four rows) used to resolve to
+           the last row silently; the resolver now refuses and lists every
+           candidate
+
+Each case asserts the live tree is clean too, so a stricter check cannot
+be shipped while the real config fails it.
+
+Usage: python3 -m tools.fe9.check_fixtures [name ...]
+"""
+import sys
+import tempfile
+import time
+from pathlib import Path
+from types import SimpleNamespace
+
+if __package__ is None or not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from tools.fe9 import check, cli, status
+from tools.fe9.model.parse import (
+    ConfigError,
+    load_annotations,
+    parse_config_yml_text,
+    parse_splits_text,
+)
+
+REPO = Path(__file__).resolve().parents[2]
+SPLITS = "config/GFEE01/splits.txt"
+SYMBOLS = "config/GFEE01/symbols.txt"
+CONFIG = "config/GFEE01/config.yml"
+UNITS = "config/GFEE01/units.toml"
+
+
+def _require(ok, msg):
+    if not ok:
+        raise AssertionError(msg)
+
+
+def _raises(exc, fn, needles):
+    try:
+        fn()
+    except exc as e:
+        text = str(e)
+        for needle in needles:
+            _require(needle in text,
+                     f"{exc.__name__} message lacks {needle!r}: {text}")
+        return text
+    raise AssertionError(f"{exc.__name__} not raised")
+
+
+def _root(tmp: Path, splits: str | None = None, symbols: str | None = None,
+          config: str | None = None, units: str | None = None,
+          frag: tuple[str, str] | None = None) -> Path:
+    cfg = tmp / "config/GFEE01"
+    cfg.mkdir(parents=True, exist_ok=True)
+    for rel, text in ((SPLITS, splits), (SYMBOLS, symbols),
+                      (CONFIG, config), (UNITS, units)):
+        if text is not None:
+            (tmp / rel).write_text(text)
+    if frag is not None:
+        src, body = frag
+        path = tmp / "src" / src
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body)
+    return tmp
+
+
+def _cfg(**over) -> str:
+    rows = {"object_base": "orig/GFEE01", "object": "sys/main.dol",
+            "hash": "6c03eb837fdd77c3382e899a532d3225604f0005",
+            "symbols": SYMBOLS, "splits": SPLITS,
+            "mw_comment_version": "11"}
+    rows.update(over)
+    return "".join(f"{k}: {v}\n" for k, v in rows.items())
+
+
+def check_units():
+    good = ('["game/probe.c"]\nstatus = "parked"\nreason = "a wall"\n'
+            'evidence = "DECISIONS row 465"\n')
+    with tempfile.TemporaryDirectory() as d:
+        root = _root(Path(d), units=good)
+        _require("game/probe.c" in load_annotations(root),
+                 "a valid parked entry did not load")
+        bad = good.replace('"parked"', '"parkd"')
+        _root(root, units=bad)
+        _raises(ConfigError, lambda: load_annotations(root),
+                ["status 'parkd' is not one of"])
+        _root(root, units=good.replace('evidence = "DECISIONS row 465"\n', ""))
+        _raises(ConfigError, lambda: load_annotations(root),
+                ["evidence is mandatory"])
+        _root(root, units=good.replace('reason = "a wall"\n', ""))
+        _raises(ConfigError, lambda: load_annotations(root),
+                ["parked entry needs a reason"])
+        _root(root, units="[game/probe.c\n")
+        _raises(ConfigError, lambda: load_annotations(root),
+                ["not valid TOML"])
+    _require(len(load_annotations(REPO)) > 40, "the live units.toml lost rows")
+    return ("parkd, missing evidence, parked without reason, and malformed "
+            "TOML refused by name; the live units.toml loads")
+
+
+def check_symbols():
+    with tempfile.TemporaryDirectory() as d:
+        root = _root(Path(d), symbols="THIS IS NOT A SYMBOLS ROW\n")
+        errors = check.symbols_grammar_check(root)
+        _require(len(errors) == 1 and "line 1" in errors[0],
+                 f"a malformed symbols row was not named: {errors}")
+        _root(root, symbols="fn_80001000 = .text:0x80001000; "
+                            "// type:function size:0x4\n")
+        _require(not check.symbols_grammar_check(root),
+                 "a valid symbols row was refused")
+    _require(not check.symbols_grammar_check(REPO),
+             "the live symbols.txt fails its own grammar")
+    return ("a malformed row is named by line at edit time; the live "
+            "symbols.txt parses")
+
+
+def check_config():
+    live = (REPO / CONFIG).read_text()
+    with tempfile.TemporaryDirectory() as d:
+        root = _root(Path(d), config=_cfg(hash="0" * 40))
+        errors = check.config_yml_check(root)
+        _require(any("hash" in e and "dump sha1" in e for e in errors),
+                 f"a wrong dump sha1 was accepted: {errors}")
+        _root(root, config=_cfg(mw_comment_version="10"))
+        errors = check.config_yml_check(root)
+        _require(any("mw_comment_version" in e for e in errors),
+                 f"a wrong .comment version was accepted: {errors}")
+        _root(root, config=_cfg(splits="config/GFEE01/other.txt"))
+        errors = check.config_yml_check(root)
+        _require(any("splits" in e for e in errors),
+                 f"a wrong splits path was accepted: {errors}")
+    for bad, needle in (
+            ("\tobject_base: orig/GFEE01\n", "tab indentation"),
+            ("object_base: a\nobject_base: b\n", "duplicate key"),
+            ("  - orphan\n", "no open list"),
+            ("not a row\n", "not a 'key: value' row")):
+        _raises(ConfigError, lambda bad=bad: parse_config_yml_text(bad),
+                [needle])
+    _require(not check.config_yml_check(REPO),
+             f"the live config.yml fails its own check: "
+             f"{check.config_yml_check(REPO)}")
+    _require("force_active" in parse_config_yml_text(live),
+             "the live config.yml list key did not parse")
+    return ("tab indent, duplicate key, orphan item, and a junk row refused "
+            "by name; wrong sha1/version/path refused; the live config.yml "
+            "is clean")
+
+
+def _frag(ctors: str, extra: str = "") -> str:
+    return ("# .text:0x0 | 0x80001000 | size: 0x10\n"
+            ".fn fn_80001000, global\n"
+            "\tblr\n"
+            ".endfn fn_80001000\n" + extra + ctors)
+
+
+def _fake_config(src: str):
+    obj = SimpleNamespace(name=src, options={"source": src})
+    return SimpleNamespace(libs=[{"objects": [obj]}])
+
+
+def check_ctors():
+    src = "game/probe.s"
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        splits_text = (f"{src}:\n"
+                       "\t.text       start:0x80001000 end:0x80001010\n"
+                       "\t.ctors      start:0x80200000 end:0x80200004\n")
+        block = ('\n.section .ctors, "a"\n.balign 4\n\t.4byte fn_80001000\n')
+        root = _root(root, splits=splits_text,
+                     frag=(src, _frag(block)))
+        splits = parse_splits_text(splits_text, SPLITS)
+        errors, summary = check.carve_coverage_check(
+            root, splits, _fake_config(src))
+        _require(not errors, f"a matching .ctors row was refused: {errors}")
+        _require("1 .ctors entries" in summary, summary)
+
+        wide = splits_text.replace("end:0x80200004", "end:0x80200028")
+        splits = parse_splits_text(wide, SPLITS)
+        errors, _ = check.carve_coverage_check(
+            root, splits, _fake_config(src))
+        _require(len(errors) == 1 and "40B" in errors[0],
+                 f"a 4B block against a 40B row was not flagged: {errors}")
+
+        dropped = splits_text.replace(
+            "\t.ctors      start:0x80200000 end:0x80200004\n", "")
+        splits = parse_splits_text(dropped, SPLITS)
+        errors, _ = check.carve_coverage_check(
+            root, splits, _fake_config(src))
+        _require(any(".ctors blocks hold 4B" in e and "0B" in e
+                     for e in errors),
+                 f"a dropped .ctors row was not flagged: {errors}")
+
+        sdata = _frag(block, '\n.section .sdata, "a"\n\t.4byte 1\n')
+        root = _root(Path(d), splits=splits_text, frag=(src, sdata))
+        errors, _ = check.carve_coverage_check(
+            root, parse_splits_text(splits_text, SPLITS),
+            _fake_config(src))
+        _require(any(".sdata" in e and "no split row" in e for e in errors),
+                 f"an unclaimed .sdata block was not flagged: {errors}")
+
+    live_splits = (REPO / SPLITS).read_text()
+    splits = parse_splits_text(live_splits, SPLITS)
+    errors, summary = check.carve_coverage_check(
+        REPO, splits, _live_config())
+    _require(not errors, f"the live tree has carve coverage errors: {errors}")
+    return f"{summary}; block/row mismatch, dropped row, and unclaimed section flagged"
+
+
+def _live_config():
+    import configure
+
+    return configure.build_config(configure.parser.parse_args([]))
+
+
+def check_resolve():
+    p = status.unit_payload(REPO, "fn_8002CBDC")
+    _require(p is not None and p["unit"] == "game/map_80028C90.s",
+             f"a unique symbol stopped resolving: {None if p is None else p['unit']}")
+    try:
+        status.unit_payload(REPO, "OnReset")
+    except status.AmbiguousSymbol as e:
+        text = str(e)
+        _require("defined on 4 symbols.txt rows" in text
+                 and text.count("config/GFEE01/symbols.txt:") == 4,
+                 f"the ambiguity does not list four rows: {text}")
+        _require("DolphinSDK/CARDBios.c" in text,
+                 "the ambiguity does not name the candidate units")
+    else:
+        raise AssertionError("a duplicated symbol resolved instead of refusing")
+    return ("OnReset names four rows and four units; fn_8002CBDC still "
+            "resolves uniquely")
+
+
+FIXTURES = [
+    ("units", check_units),
+    ("symbols", check_symbols),
+    ("config", check_config),
+    ("ctors", check_ctors),
+    ("resolve", check_resolve),
+]
+
+
+def run(names=None):
+    fixtures = list(FIXTURES)
+    if names:
+        known = {name for name, _ in fixtures}
+        missing = set(names) - known
+        if missing:
+            print(f"check-fixtures: no such fixture(s): "
+                  f"{', '.join(sorted(missing))}")
+            return 2
+        fixtures = [f for f in fixtures if f[0] in names]
+    ev = REPO / ".verify" / f"check-fixtures-{time.strftime('%Y%m%d-%H%M%S')}"
+    ev.mkdir(parents=True, exist_ok=True)
+    ok_all = True
+    summary = []
+    for name, fn in fixtures:
+        try:
+            ok, msg = True, fn()
+        except Exception as e:  # noqa: BLE001 - a fixture asserts by raising
+            ok, msg = False, f"{type(e).__name__}: {e}"
+        ok_all = ok_all and ok
+        line = f"{'GREEN' if ok else 'RED'}  {name}: {msg}"
+        print(line)
+        (ev / f"fixture-{name}.txt").write_text(msg + "\n")
+        summary.append(line)
+    ran = ", ".join(name for name, _ in fixtures)
+    verdict = (f"check-fixtures GREEN {len(fixtures)}/{len(fixtures)}: {ran}"
+               if ok_all else f"check-fixtures RED: {ran}")
+    print(verdict)
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    print(f"evidence: {ev.relative_to(REPO)}")
+    return 0 if ok_all else 1
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("check_fixtures", __doc__.splitlines()[0])
+    ap.add_argument("names", nargs="*", help="fixture names (default: all)")
+    args = ap.parse_args(argv)
+    return run(args.names or None)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

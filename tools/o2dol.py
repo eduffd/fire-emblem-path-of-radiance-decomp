@@ -181,6 +181,13 @@ def load_symbols(path):
     return by_name
 
 
+def duplicate_lines() -> dict[str, list[int]]:
+    """Names defined on more than one symbols.txt row, from the last
+    load_symbols call. A local static can legitimately repeat; a query by
+    that name is ambiguous, so callers must refuse to guess (U11)."""
+    return {n: list(ls) for n, ls in _dups.items()}
+
+
 def _parse_args(argv):
     """(object path, lo, hi, diff) from argv. One option, `--diff`; every
     usage error becomes UsageError so it exits 1, never argparse's 2."""

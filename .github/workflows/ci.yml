@@ -215,3 +215,23 @@ jobs:
           name: slice-ctors-fixture-evidence
           path: .verify/
           if-no-files-found: ignore
+
+  # Cheap dumpless lane: replays the edit-time validation cases (F21 and
+  # the .ctors losses) against synthetic roots and the live tree.
+  check-fixtures:
+    name: edit-time check replay
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Replay edit-time check fixtures
+        run: python3 -m tools.fe9.check_fixtures
+
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-fixture-evidence
+          path: .verify/
+          if-no-files-found: ignore

@@ -16,10 +16,13 @@ Usage: python3 -m tools.fe9.status [--json]
        python3 -m tools.fe9.status --unit NAME|VMA|SYMBOL [--json]
 
 An unresolved --unit query exits 2 naming the query (a scripted caller
-must never read a 0 that answered nothing); --json with --unit prints
-that unit's payload as JSON.
+must never read a 0 that answered nothing); a symbol name defined on
+several symbols.txt rows also exits 2 and lists every candidate row with
+its VMA and unit, because resolving to the last row silently reached the
+wrong unit. --json with --unit prints that unit's payload as JSON.
 """
 import json
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -34,10 +37,16 @@ from tools.fe9.model.claim import Disposition
 from tools.fe9.model.ids import report_stem
 from tools.fe9.model.measure import as_dict as measure_dict
 from tools.fe9.model.progress import Progress
-from tools.o2dol import load_symbols
+from tools.o2dol import SymbolsError, duplicate_lines, load_symbols
 
+_SYM_ROW = re.compile(
+    r"^(\S+) = \.?(\w+):0x([0-9A-Fa-f]+);.*?size:0x([0-9A-Fa-f]+)")
 _HOOKS_HINT = ("hooks not installed (run: python3 -m tools.fe9.commits "
                "install)")
+
+
+class AmbiguousSymbol(Exception):
+    """A symbol name defined on several symbols.txt rows; never guess."""
 
 SIZE_CAVEAT = ("claim sizes derive from splits.txt (dtk-owned); dtk sizes are "
                "unreliable in the THP region (DECISIONS row 24): measure with "
@@ -222,12 +231,46 @@ def _decisions_mentions(root: Path, needles) -> list:
             if any(n in r.text.lower() for n in low)]
 
 
+def _ambiguity(root: Path, name: str, us, lines) -> AmbiguousSymbol:
+    """Every row a duplicated name is defined on, with the unit each VMA
+    lands in. Picking the last row silently was the F21(e) mistake: a local
+    static name reached the wrong unit with no warning."""
+    sym_path = root / "config/GFEE01/symbols.txt"
+    out = [(f"status: symbol {name!r} is defined on {len(lines)} "
+            f"symbols.txt rows; pass one VMA instead:")]
+    for i, line in enumerate(sym_path.read_text().splitlines(), 1):
+        if i not in lines:
+            continue
+        m = _SYM_ROW.match(line)
+        if not m:
+            out.append(f"  config/GFEE01/symbols.txt:{i}  {line.strip()}")
+            continue
+        section, vma, size = m.group(2), int(m.group(3), 16), \
+            int(m.group(4), 16)
+        res = unit_model.resolve(us, f"0x{vma:08X}")
+        where = str(res.unit.name) if res else "(no unit claim)"
+        out.append(f"  config/GFEE01/symbols.txt:{i}  .{section} "
+                   f"0x{vma:08X} (0x{size:X} = {size}B)  -> {where}")
+    return AmbiguousSymbol("\n".join(out))
+
+
 def unit_payload(root: Path, query: str) -> dict | None:
     """The --unit payload: the three axes, claims, and DECISIONS rows.
-    None when the query resolves to nothing; the caller owns that exit."""
+    None when the query resolves to nothing; the caller owns that exit.
+    A symbol name defined on several rows raises AmbiguousSymbol instead
+    of resolving to the last row."""
     us, _ = _load_model(root)
     sym_path = root / "config/GFEE01/symbols.txt"
-    symbols = load_symbols(sym_path) if sym_path.exists() else {}
+    symbols: dict = {}
+    dups: dict[str, list[int]] = {}
+    if sym_path.exists():
+        try:
+            symbols = load_symbols(sym_path)
+        except SymbolsError as e:
+            raise SystemExit(f"status: {e}") from e
+        dups = duplicate_lines()
+    if query in dups:
+        raise _ambiguity(root, query, us, set(dups[query]))
     res = unit_model.resolve(us, query, symbols)
     if res is None:
         return None
@@ -388,7 +431,11 @@ def render_readme(model: Status) -> str:
 def run(root: Path, json_out: bool = False,
         unit: str | None = None) -> None:
     if unit:
-        p = unit_payload(root, unit)
+        try:
+            p = unit_payload(root, unit)
+        except AmbiguousSymbol as e:
+            print(str(e), file=sys.stderr)
+            raise SystemExit(2) from None
         if p is None:
             print(f"status: {unit!r} resolves to nothing: try a unit name "
                   f"from status, a VMA (0x...), or a symbol name from "

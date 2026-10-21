@@ -15,7 +15,7 @@ python3 configure.py                                 # regenerate build.ninja + 
 python3 -m tools.fe9.cli --check                     # every command's --help exits 0 and creates nothing (hook + CI lane)
 ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
-python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls)
+python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls); a duplicated symbol name exits 2 listing its rows
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
 python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
 python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banner at second resolution; --canary probes the toolchain vintage
@@ -55,12 +55,12 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 - `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected, not an error (exit 0 is the verdict). These lines appear only once the link plan exists: on a fresh tree (no `build/GFEE01/config.json`) the first configure prints none, the second prints them; a warm tree always does.
 - `DECISIONS.tsv` rows are identities: row N is line N. Never renumber or delete a row, and repoint a rotten citation by editing it in place. Merges run the driver (`.gitattributes`, installed by `commits install`) that keeps trunk's rows and appends the branch's, shifting the branch's own citations; a side that rewrote base rows is left as a conflict. The decisions lane rejects a possessive citation (`row N's <phrase>`) whose phrase shares no content word with row N, and a citation naming a unit row N does not mention.
 - The disc's FST/data files are scrambled; don't read game data files directly from the dump.
-- `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only `linker_version "GC/1.3.2"` (in `config/GFEE01/config.yml`) remains provisional.
+- `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only the linker pin `GC/1.3.2` (set in `configure.py`, not `config.yml`) remains provisional.
 
 ## Conventions
 
 - Decomp C: 4-space indent, K&R braces, `-nodefaults`/`-nostdinc` (no stdlib includes; `size_t` comes from `include/stddef.h`), section placement via `__declspec(section ".init")`.
 - CLI: a command with `__main__` builds its parser with `tools.fe9.cli.parser` before it touches the tree, so `--help` exits 0 and creates nothing; `python3 -m tools.fe9.cli --check` enforces it. Delete an alias rather than keeping a second way to run one command (`configure.py progress`, `status --update-readme`, `brief --list` are gone).
 - `DECISIONS.tsv` is the decision log (what/why/evidence/result). Read it for grounding before revisiting scaffolding decisions; append a row for durable toolchain facts and any flag change.
-- Non-derivable unit facts (parked reasons, dead modules, documented byte deltas) live in `config/GFEE01/units.toml` (see `docs/units-toml.md`); everything else is derived.
+- Non-derivable unit facts (parked reasons, dead modules, documented byte deltas) live in `config/GFEE01/units.toml` (see `docs/units-toml.md`); everything else is derived. Every hand-edited config file is validated by `configure.py` (`tools/fe9/check.py` + `model/parse.py`): splits grammar and range, the units.toml status enum and required fields, the symbols.txt row grammar, config.yml's rows and pins, and `.ctors`/section carve coverage.
 - Upstream dtk-template docs live in `docs/` (`splits.md`, `symbols.md`, `getting_started.md`).

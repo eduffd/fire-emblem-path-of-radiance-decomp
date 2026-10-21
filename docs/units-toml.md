@@ -22,7 +22,10 @@ from other sources, each with an evidence pointer into `DECISIONS.tsv`
 - `status = "dead"` group tables: sources kept in tree that are absent
   from the DOL by design. Members must resolve to nothing in
   `splits.txt`/`configure.py`; check.py enforces that.
-- `evidence`: mandatory on every entry.
+- `evidence`: mandatory on every entry. `python3 configure.py`
+  (`tools/fe9/model/parse.py`) rejects an entry with no evidence, a
+  `status` outside `partial`/`parked`/`dead`, and a parked entry with
+  no `reason`, naming the table and key.
 
 Keys are the exact path form used in `splits.txt`/`configure.py`
 (`["DolphinSDK/EXI.c"]`, quoted because bare keys treat `.` as nesting).
