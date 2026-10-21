@@ -25,7 +25,7 @@ import json
 import subprocess
 import sys
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from tools.fe9 import commits, decisions, dol, report
@@ -75,11 +75,21 @@ def derive(root: Path) -> Status:
     rep_path = root / "build/GFEE01/report.json"
     progress = progress_model.build(us, rep)
 
-    breakdown = {s: {"units": 0, "claimed_code_bytes": 0} for s in STATUS_ORDER}
+    breakdown = {s: {"units": 0, "claimed_code_bytes": 0, "names": []}
+                 for s in STATUS_ORDER}
     for u in us.units:
         row = breakdown[u.claim.disposition.value]
         row["units"] += 1
         row["claimed_code_bytes"] += u.claim.code_bytes
+        row["names"].append((u.claim.code_bytes, str(u.name)))
+    for status in STATUS_ORDER:
+        row = breakdown[status]
+        if status == "auto":
+            # The refill rule: smallest AUTO unit first.
+            row["names"].sort()
+        else:
+            row["names"].sort(key=lambda t: t[1])
+        row["names"] = [name for _, name in row["names"]]
 
     measured_matched = sum(lb.matched for lb in progress.by_language)
     deltas = [{"unit": str(u.name), "bytes": len(u.documented_diffs),
@@ -97,7 +107,29 @@ def derive(root: Path) -> Status:
                   "end": f"0x{r.end:X}", "size": r.size}
                  for r in sorted(us.unclaimed, key=lambda r: -r.size)]
 
+    # Schema 2: the non-registered claims in one list (parked, auto, dead,
+    # unclaimable) with their regions and notes; registered units are
+    # summarized in breakdown.registered and served by --unit.
+    order = {s: i for i, s in enumerate(STATUS_ORDER)}
+    open_units = sorted(
+        (u for u in us.units
+         if u.claim.disposition is not Disposition.REGISTERED),
+        key=lambda u: (order[u.claim.disposition.value],
+                       u.claim.code_bytes if
+                       u.claim.disposition is Disposition.AUTO else 0,
+                       str(u.name)))
+    unit_rows = [{"name": str(u.name),
+                  "claim": u.claim.disposition.value,
+                  "verdict": u.verdict.value,
+                  "regions": _regions(u.claim.regions),
+                  "claimed_bytes": u.claim.code_bytes,
+                  "measure": measure_dict(u.measure),
+                  "reason": u.claim.note,
+                  "evidence": u.claim.evidence}
+                 for u in open_units]
+
     payload = {
+        "schema": 2,
         "matched_code": rep.matched_code,
         "total_code": rep.total_code,
         "progress": progress_model.as_dict(progress),
@@ -111,26 +143,25 @@ def derive(root: Path) -> Status:
             "objdiff_total_delta": tiling.delta,
         },
         "breakdown": breakdown,
-        "parked": [{"unit": str(u.name),
-                    "regions": _regions(u.claim.regions),
-                    "reason": u.claim.note, "evidence": u.claim.evidence}
-                   for u in us.by_disposition(Disposition.PARKED)],
-        "unclaimable": [{"unit": str(u.name),
-                         "regions": _regions(u.claim.regions),
-                         "reason": u.claim.note, "evidence": u.claim.evidence}
-                        for u in us.by_disposition(Disposition.UNCLAIMABLE)],
+        "units": unit_rows,
         "documented_deltas": deltas,
         "unclaimed": unclaimed,
         "stale": stale,
-        "dol_sha": str(seal.dol_sha1) if seal.dol_sha1 else None,
         "seal": {"state": seal.state.value,
-                 "build_sha1": str(seal.build_sha1) if seal.build_sha1 else None},
+                 "build_sha1": str(seal.build_sha1) if seal.build_sha1 else None,
+                 "dol_sha1": str(seal.dol_sha1) if seal.dol_sha1 else None},
+        "head": head_v,
         "handoff": handoff,
-        "head_verdict": head_v,
         "hooks_installed": commits.hooks_installed(root),
         "caveat": SIZE_CAVEAT,
     }
     return Status(progress, payload)
+
+
+def _mtime(path: Path) -> str:
+    """Local wall time of the file, offset included."""
+    t = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
+    return t.astimezone().isoformat(timespec="minutes")
 
 
 def _stale_oracle(root: Path, rep_path: Path) -> dict | None:
@@ -142,15 +173,12 @@ def _stale_oracle(root: Path, rep_path: Path) -> dict | None:
     if not (root / "build.ninja").exists():
         return None
     r = subprocess.run(["ninja", "-n", "build/GFEE01/report.json"],
-                       capture_output=True, text=True, cwd=str(root))
-    mtimes = {
-        "report_mtime": datetime.fromtimestamp(
-            rep_path.stat().st_mtime).isoformat(timespec="minutes"),
-    }
+                       capture_output=True, text=True, cwd=str(root),
+                       check=False)
+    mtimes = {"report_mtime": _mtime(rep_path)}
     dol = root / "build/GFEE01/main.dol"
     if dol.exists():
-        mtimes["dol_mtime"] = datetime.fromtimestamp(
-            dol.stat().st_mtime).isoformat(timespec="minutes")
+        mtimes["dol_mtime"] = _mtime(dol)
     if r.returncode != 0:
         return {**mtimes,
                 "oracle": "ninja -n build/GFEE01/report.json",
@@ -243,10 +271,10 @@ def _measure_text(m: dict) -> str:
 def render_unit(p: dict) -> str:
     lines = [f"Unit: {p['unit']}",
              f"  claim: {p['claim']}  (resolved via {p['resolved_via']})",
-             f"  measure: {_measure_text(p['measure'])}  "
-             f"[basis: {p['measure']['basis']}]",
-             f"  verdict: {p['verdict']['state']}  "
-             f"[basis: {p['verdict']['basis']}]"]
+             (f"  measure: {_measure_text(p['measure'])}  "
+              f"[basis: {p['measure']['basis']}]"),
+             (f"  verdict: {p['verdict']['state']}  "
+              f"[basis: {p['verdict']['basis']}]")]
     for r in p["regions"]:
         lines.append("  " + _region(r))
     if p["claimed_bytes"]:
@@ -276,7 +304,7 @@ def render_text(model: Status) -> str:
     out.append("FE9 decomp status")
     out.append("Derived from configure.py + config/GFEE01/splits.txt + "
                "config/GFEE01/units.toml + build/GFEE01/report.json.")
-    hv = m["head_verdict"]
+    hv = m["head"]
     out.append(f"HEAD verdict: {hv['sha']}  {hv['verdict']}")
     if not m["hooks_installed"]:
         out.append(_HOOKS_HINT)
@@ -313,11 +341,13 @@ def render_text(model: Status) -> str:
                f"{m['consistency']['unclaimed_code_bytes']:>12,} "
                "(no split claim covers; inside DOL .init/.text rows)")
     out.append("")
-    if m["parked"]:
+    parked = [u for u in m["units"] if u["claim"] == "parked"]
+    unclaimable = [u for u in m["units"] if u["claim"] == "unclaimable"]
+    if parked:
         out.append("Parked (claims present, deliberately unregistered). " + m["caveat"])
-        for p in m["parked"]:
+        for p in parked:
             for r in p["regions"]:
-                out.append(f"  {p['unit']}  {_region(r)}")
+                out.append(f"  {p['name']}  {_region(r)}")
             out.append(f"    {p['reason']}  [{p['evidence']}]")
         out.append("")
     if m["documented_deltas"]:
@@ -327,12 +357,12 @@ def render_text(model: Status) -> str:
             out.append(f"  {d['unit']}: {d['bytes']} bytes: {d['note']}"
                        f"  [{d['evidence']}]")
         out.append("")
-    if m["unclaimable"]:
+    if unclaimable:
         out.append("Unclaimable (ranges that must stay unclaimed; not open "
                    "gaps):")
-        for p in m["unclaimable"]:
+        for p in unclaimable:
             for r in p["regions"]:
-                out.append(f"  {p['unit']}  {_region(r)}")
+                out.append(f"  {p['name']}  {_region(r)}")
             out.append(f"    {p['reason']}  [{p['evidence']}]")
         out.append("")
     out.append("Largest unclaimed regions:")
@@ -340,8 +370,8 @@ def render_text(model: Status) -> str:
         out.append(f"  {_region(r)}")
     if len(m["unclaimed"]) > 5:
         out.append(f"  ... and {len(m['unclaimed']) - 5} more")
-    out.append(f"DOL sha1: {m['dol_sha'] or '(build/GFEE01/main.dol absent)'}")
     seal = m["seal"]
+    out.append(f"DOL sha1: {seal['dol_sha1'] or '(build/GFEE01/main.dol absent)'}")
     if seal["state"] == "match":
         out.append("seal: match")
     elif seal["state"] == "drifted":

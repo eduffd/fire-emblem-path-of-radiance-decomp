@@ -21,7 +21,7 @@ axes on the live contradiction: fn_80243FB8 is registered, measures partial
 98.741% with 0 of 2,764 bytes, and is relink-proven.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,progress,render,unit,gate]
+       [--only ids,language,splits,measure,progress,render,unit,gate,json]
 """
 import argparse
 import sys
@@ -503,6 +503,61 @@ def check_gate():
             "PASSes; a drifted seal and a missing measure FAIL naming the fix")
 
 
+def check_json():
+    """Schema 2 of status --json: one progress block, the non-registered
+    units, the seal and head verdict, and the per-claim name lists. Every
+    list here is cross-checked against the registry, so a count typed by
+    hand cannot disagree with the units it claims to list, and the AUTO
+    list is the refill order (smallest first)."""
+    from tools.fe9 import status
+    from tools.fe9.model import unit as unit_model
+    from tools.fe9.model.claim import Disposition
+
+    m = status.derive(REPO).payload
+    _require(m.get("schema") == 2, f"status JSON schema {m.get('schema')}")
+    for key in ("progress", "units", "seal", "head", "breakdown"):
+        _require(key in m, f"status JSON has no {key}")
+    for gone in ("parked", "unclaimable", "head_verdict", "dol_sha"):
+        _require(gone not in m,
+                 f"schema 2 kept the superseded top-level key {gone}")
+
+    us = unit_model.load(REPO)
+    rows = {u["name"]: u for u in m["units"]}
+    want_open = {str(u.name) for u in us.units
+                 if u.claim.disposition is not Disposition.REGISTERED}
+    _require(set(rows) == want_open,
+             f"units rows {len(rows)} != the {len(want_open)} non-registered "
+             "claims in the registry")
+    for d, b in m["breakdown"].items():
+        want = {str(u.name) for u in us.by_disposition(Disposition(d))}
+        _require(len(b["names"]) == b["units"] == len(want),
+                 f"breakdown.{d}: {len(b['names'])} names, {b['units']} "
+                 f"units, {len(want)} in the registry")
+        _require(set(b["names"]) == want,
+                 f"breakdown.{d} names differ from the registry")
+
+    auto = m["breakdown"]["auto"]
+    sizes = [rows[n]["claimed_bytes"] for n in auto["names"]]
+    _require(sizes == sorted(sizes),
+             "AUTO names are not sorted smallest first")
+    _require(sum(sizes) == auto["claimed_code_bytes"],
+             f"AUTO sizes sum {sum(sizes)} != claimed_code_bytes "
+             f"{auto['claimed_code_bytes']}")
+    auto_rows = [u for u in m["units"] if u["claim"] == "auto"]
+    _require([u["claimed_bytes"] for u in auto_rows] == sizes,
+             "units lists AUTO rows in a different order than breakdown.auto")
+
+    name = str(next(u.name for u in us.by_disposition(Disposition.REGISTERED)))
+    u = status.unit_payload(REPO, name)
+    _require(u is not None and u["claim"] == "registered"
+             and {"state", "basis"} <= set(u["verdict"])
+             and "basis" in u["measure"],
+             f"--unit --json payload for {name} lost the three axes")
+    return (f"schema 2: progress, units ({len(rows)} non-registered), seal, "
+            f"head, breakdown names; AUTO {auto['units']} names "
+            f"{sizes[0]}B..{sizes[-1]}B = {sum(sizes)}B, sorted")
+
+
 FIXTURES = [
     ("ids", check_ids),
     ("language", check_language),
@@ -512,6 +567,7 @@ FIXTURES = [
     ("render", check_render),
     ("unit", check_unit),
     ("gate", check_gate),
+    ("json", check_json),
 ]
 
 
@@ -532,17 +588,16 @@ def run(names=None):
     for name, fn in fixtures:
         try:
             ok, msg = True, fn()
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - a fixture asserts by raising
             ok, msg = False, f"{type(e).__name__}: {e}"
         ok_all = ok_all and ok
         line = f"{'GREEN' if ok else 'RED'}  {name}: {msg}"
         print(line)
         (ev / f"fixture-{name}.txt").write_text(msg + "\n")
         summary.append(line)
-    verdict = ("model-fixtures GREEN: typed ids, source-owned language, "
-               "strict splits, measure classes, predicate progress, "
-               "one unit join"
-               if ok_all else "model-fixtures RED")
+    ran = ", ".join(name for name, _ in fixtures)
+    verdict = (f"model-fixtures GREEN {len(fixtures)}/{len(fixtures)}: {ran}"
+               if ok_all else f"model-fixtures RED: {ran}")
     print(verdict)
     (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
     print(f"evidence: {ev.relative_to(REPO)}")

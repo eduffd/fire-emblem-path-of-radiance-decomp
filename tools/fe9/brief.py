@@ -102,8 +102,7 @@ def brief(root: Path, query: str) -> dict:
            "measure": measure_dict(u.measure),
            "verdict": u.verdict.value}
     if m is not None:
-        out.update({k: m[k] for k in ("dol_sha", "seal", "caveat")
-                    if k in m})
+        out.update({k: m[k] for k in ("seal", "caveat") if k in m})
     else:
         out["note"] = ("build/GFEE01/report.json absent: measured fields "
                        "omitted; run ninja build/GFEE01/report.json")
@@ -134,9 +133,10 @@ def render(o: dict) -> str:
         measure = f"unmeasured ({mu['reason']})"
     lines.append(f"  measure: {measure}  [basis: {mu['basis']}]")
     lines.append(f"  verdict: {o['verdict']}")
-    if "dol_sha" in o:
-        state = o.get("seal", {}).get("state", "unknown")
-        lines.append(f"  dol sha1 {o['dol_sha']}  (seal: {state})")
+    seal = o.get("seal") or {}
+    if seal.get("dol_sha1"):
+        lines.append(f"  dol sha1 {seal['dol_sha1']}  "
+                     f"(seal: {seal.get('state', 'unknown')})")
     if "caveat" in o:
         lines.append(f"  caveat: {o['caveat']}")
     if "note" in o:
@@ -149,8 +149,9 @@ def render_list(m: dict | None, us: unit_model.UnitSet) -> str:
     if m is not None and "breakdown" in m:
         for sname in ("registered", "parked", "auto", "dead",
                       "unclaimable"):
-            names = [u["unit"] for u in m["parked"]] if sname == "parked" \
-                else None
+            names = ([u["name"] for u in m["units"]
+                      if u["claim"] == "parked"]
+                     if sname == "parked" else None)
             b = m["breakdown"][sname]
             line = f"  {sname.upper():<12} {b['units']:>4}"
             if sname == "parked" and names:
