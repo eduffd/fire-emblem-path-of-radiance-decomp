@@ -42,7 +42,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.fe9 import dol, inputs, registry, report, worktree
-from tools.fe9.model.language import Source, is_compiled, parse_source
+from tools.fe9.model.language import is_compiled
+from tools.fe9.model.parse import registered_sources as _registered_sources
 
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
@@ -161,22 +162,6 @@ def lane3_claimed_units(ctx) -> Lane:
                            f"documented partial(s), {len(unmeasured)} "
                            f"unmeasured by design, {len(asm_ok)} sub-100 "
                            "informational (objdiff counting)", ev)
-
-
-def _registered_sources() -> dict[str, Source]:
-    """report unit stem -> language owner, from configure.py's source option.
-
-    The object name is not the owner: two live registrations build a .s
-    name from a .c source and vice versa (configure.py lines 1383/1834).
-    """
-    import configure  # lazy, same as registry.load
-
-    config = configure.build_config(configure.parser.parse_args([]))
-    out = {}
-    for lib in config.libs:
-        for obj in lib["objects"]:
-            out[report.stem(obj.name)] = parse_source(obj.options["source"])
-    return out
 
 
 def _carve_attribution(ctx, base_rep):

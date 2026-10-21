@@ -62,9 +62,9 @@ at link time.
 - Iterate per-function with objdiff (`objdiff.json` in the desktop app) and
   `tools/o2dol.py`. Both are iteration tools; neither output is an accept
   verdict, and "100% via status --unit" is not the target either — status
-  prints "98.741% (0 matched bytes)" for relink-exact asm TUs (gate lane 3
-  and dol_check output both show sub-100 relink-exact units), so a
-  percentage is not a verdict. `status --unit <name|VMA|symbol>` is still
+  prints a sub-100 fuzzy percent with 0 matched bytes for relink-exact asm
+  TUs (gate lane 3 and dol_check output both show sub-100 relink-exact
+  units), so a percentage is not a verdict. `status --unit <name|VMA|symbol>` is still
   the read for state, bytes, and DECISIONS pointers (a symbol name resolves
   to its owning claim via its VMA; the report.json schema is owned by
   `tools/fe9/report.py`).

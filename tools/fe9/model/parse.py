@@ -14,7 +14,8 @@ need to exist" contract.
 import re
 from pathlib import Path
 
-from tools.fe9.model.ids import Region, UnitId, Vma
+from tools.fe9.model.ids import Region, UnitId, Vma, report_stem
+from tools.fe9.model.language import Source, parse_source
 
 _UNIT_HDR = re.compile(r"^(\S+):(?:\s+(?:comment:\d+|order:\d+))?$")
 _REGION_ROW = re.compile(
@@ -139,3 +140,22 @@ def parse_splits_text(text: str,
 def read_splits(path: Path) -> dict[str, tuple[Region, ...]]:
     path = Path(path)
     return parse_splits_text(path.read_text(), str(path))
+
+
+def registered_sources(config=None) -> dict[str, Source]:
+    """report unit stem -> language owner, from configure.py's source option.
+
+    The object name is not the owner: two live registrations build a .s
+    name from a .c source and vice versa (configure.py lines 1383/1834).
+    ``config`` is for callers that already built it (fixtures); None builds
+    the default matching config.
+    """
+    if config is None:
+        import configure  # lazy: only surfaces that need language pay for it
+
+        config = configure.build_config(configure.parser.parse_args([]))
+    out = {}
+    for lib in config.libs:
+        for obj in lib["objects"]:
+            out[report_stem(obj.name)] = parse_source(obj.options["source"])
+    return out

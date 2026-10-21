@@ -51,6 +51,11 @@ class ReportStem(str):
         return str.__new__(cls, text)
 
 
+def report_stem(unit_name: str) -> ReportStem:
+    """splits.txt/configure.py path+ext -> report unit name (main/<stem>)."""
+    return ReportStem("main/" + unit_name.rsplit(".", 1)[0])
+
+
 class SourcePath(str):
     """A source file path as configure.py records it."""
 

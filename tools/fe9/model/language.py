@@ -7,7 +7,15 @@ puts both on the wrong side of the C/assembly predicate (configure.py
 lines 1383 and 1834; DECISIONS rows 76/200).
 """
 from dataclasses import dataclass
+from enum import Enum
 from pathlib import PurePosixPath
+
+
+class Language(Enum):
+    C = "C"
+    CPP = "C++"
+    ASM = "assembly"
+    NONE = "none"
 
 
 @dataclass(frozen=True)
@@ -55,11 +63,15 @@ def is_compiled(source: Source | None) -> bool:
     return isinstance(source, (CSource, CppSource))
 
 
-def label(source: Source) -> str:
+def language_of(source: Source) -> Language:
     if isinstance(source, CSource):
-        return "C"
+        return Language.C
     if isinstance(source, CppSource):
-        return "C++"
+        return Language.CPP
     if isinstance(source, AsmSource):
-        return "assembly"
-    return "none"
+        return Language.ASM
+    return Language.NONE
+
+
+def label(source: Source) -> str:
+    return language_of(source).value

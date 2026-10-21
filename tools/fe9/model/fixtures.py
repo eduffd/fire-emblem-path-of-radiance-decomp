@@ -10,7 +10,16 @@ and an undeclared section each raise naming the line, while the live tree
 (including its zero-length ``__copy_info.c`` claim and three ``align:``
 rows) parses clean.
 
-Usage: python3 -m tools.fe9.model.fixtures [--only ids,language,splits]
+The measure case pins the class split (an exact code unit, a partial with
+zero matched bytes, a data-only unit, and the unmeasured parked/auto
+cases). The progress case pins the live join's invariants: the predicate
+share is smaller than the DOL objdiff measure because assembly contributes
+matched bytes, the classes sum to the registered units, and the tiling
+delta is the relocated-word difference. The render case pins one labeled
+progress block with a basis on every percent.
+
+Usage: python3 -m tools.fe9.model.fixtures
+       [--only ids,language,splits,measure,progress,render]
 """
 import argparse
 import sys
@@ -33,14 +42,41 @@ from tools.fe9.model.language import (
     AsmSource,
     CSource,
     CppSource,
+    Language,
     NoSource,
     is_compiled,
     parse_source,
 )
-from tools.fe9.model.parse import ParseError, parse_splits_text, read_splits
+from tools.fe9.model.measure import (
+    DataOnly,
+    Exact,
+    Partial,
+    Unmeasured,
+    UnmeasuredReason,
+    measure_of,
+)
+from tools.fe9.model.parse import (
+    ParseError,
+    parse_splits_text,
+    read_splits,
+    registered_sources,
+)
+from tools.fe9.model.progress import as_dict, build as build_progress
+from tools.fe9.model.render import progress_lines, readme_block
 
 REPO = Path(__file__).resolve().parents[3]
 SPLITS = REPO / "config/GFEE01/splits.txt"
+REPORT = REPO / "build/GFEE01/report.json"
+
+_CONFIG = None
+
+
+def _config():
+    global _CONFIG
+    if _CONFIG is None:
+        import configure
+        _CONFIG = configure.build_config(configure.parser.parse_args([]))
+    return _CONFIG
 
 
 def _require(ok, msg):
@@ -109,9 +145,7 @@ def check_language():
     _raises(ValueError, lambda: parse_source("a.h"),
             ["unrecognized source extension"])
 
-    import configure  # lazy: only the language case needs registrations
-
-    config = configure.build_config(configure.parser.parse_args([]))
+    config = _config()
     objs = {obj.name: obj for lib in config.libs for obj in lib["objects"]}
     gba = objs["DolphinSDK/GBAKey.s"]
     targ = objs["MetroTRK/targsupp.c"]
@@ -130,6 +164,11 @@ def check_language():
              "GBAKey's .c source is not CSource")
     _require(isinstance(parse_source(targ.options["source"]), AsmSource),
              "targsupp's .s source is not AsmSource")
+    sources = registered_sources(config)
+    _require(isinstance(sources["main/DolphinSDK/GBAKey"], CSource),
+             "registered source map puts GBAKey in the wrong language")
+    _require(isinstance(sources["main/MetroTRK/targsupp"], AsmSource),
+             "registered source map puts targsupp in the wrong language")
 
     splits = read_splits(SPLITS)
     _require(splits["DolphinSDK/GBAKey.s"][0].size == 3304,
@@ -216,10 +255,124 @@ def check_splits():
             f"claim accepted")
 
 
+def _report_unit(fuzzy, matched, total, auto=False, source="src/a.c"):
+    from types import SimpleNamespace
+    return SimpleNamespace(
+        fuzzy_match_percent=fuzzy, matched_code=matched, total_code=total,
+        auto_generated=auto, source_path=source)
+
+
+def check_measure():
+    exact = measure_of(_report_unit(100.0, 12, 12))
+    _require(isinstance(exact, Exact) and exact.matched == 12
+             and exact.total == 12, f"exact classified as {exact!r}")
+    partial = measure_of(_report_unit(98.74, 0, 2764))
+    _require(isinstance(partial, Partial) and partial.matched == 0
+             and partial.total == 2764,
+             f"relink-exact asm classified as {partial!r}")
+    data = measure_of(_report_unit(100.0, 0, 0))
+    _require(isinstance(data, DataOnly), f"data-only classified as {data!r}")
+    unmeasured = measure_of(_report_unit(None, 0, 0, auto=True, source=None))
+    _require(isinstance(unmeasured, Unmeasured)
+             and unmeasured.reason is UnmeasuredReason.NOT_REGISTERED,
+             f"auto classified as {unmeasured!r}")
+    _require(measure_of(_report_unit(None, 0, 0, source=None)).reason
+             is UnmeasuredReason.NO_SOURCE, "parked is not NO_SOURCE")
+
+    _raises(ValueError, lambda: Exact(99.0, 1, 1), ["fuzzy 100"])
+    _raises(ValueError, lambda: Exact(100.0, 1, 2), ["total == matched"])
+    _raises(ValueError, lambda: Partial(100.0, 0, 1), ["fuzzy < 100"])
+    _raises(ValueError, lambda: Partial(50.0, 2, 1), ["matched <= total"])
+    return ("exact/partial/data-only/unmeasured split; a partial may carry "
+            "0 matched bytes of 2,764")
+
+
+def _live_progress():
+    from tools.fe9 import registry, report
+    return build_progress(registry.load(REPO), report.Report.load(REPORT),
+                          registered_sources(_config()))
+
+
+def check_progress():
+    p = _live_progress()
+    _require(p.predicate.dol_total == p.dol.whole,
+             "predicate denominator is not the DOL total")
+    _require(abs(p.predicate.percent + p.predicate.asm_percent - 100.0) < 1e-9,
+             "predicate and remainder shares do not sum to 100")
+    _require(p.predicate.asm_remaining
+             == p.dol.whole - p.predicate.source_matched,
+             "assembly remainder is not DOL minus C/C++ matched")
+    _require(p.predicate.source_matched < p.dol.part,
+             "assembly contributes matched bytes: the predicate share must "
+             "be smaller than the DOL objdiff measure")
+    _require(p.predicate.percent < p.dol.percent,
+             "predicate share reused the DOL objdiff percent")
+    _require(p.classes.unmeasured == 0,
+             "a registered unit has no measure")
+    _require(p.classes.exact and p.classes.partial and p.classes.data_only,
+             "a live measure class is empty; the split lost a case")
+    _require(p.classes.exact + p.classes.partial + p.classes.data_only
+             == p.registered_units, "measure classes do not sum to registered")
+    _require(p.auto_units > 0 and p.auto_bytes > 0,
+             "AUTO backlog is empty")
+    _require(p.tiling.measured_total == p.dol.whole,
+             "tiling denominator is not the DOL total")
+    _require(p.tiling.delta == p.tiling.tiled - p.tiling.measured_total,
+             "tiling delta is inconsistent")
+    _require(p.language(Language.NONE).files == 0,
+             "a registered unit has no source language")
+    d = as_dict(p)
+    _require("matched_percent" not in d, "JSON reintroduced a bare percent")
+    for key in ("dol", "predicate", "tiling"):
+        _require("basis" in d[key], f"JSON {key} has no basis")
+    return (f"predicate {p.predicate.percent:.2f}% of {p.dol.whole:,}B; "
+            f"DOL objdiff {p.dol.percent:.2f}%; classes "
+            f"{p.classes.exact}/{p.classes.partial}/{p.classes.data_only}; "
+            f"AUTO {p.auto_units}/{p.auto_bytes:,}B; tiling delta "
+            f"{p.tiling.delta:+d}B")
+
+
+def check_render():
+    p = _live_progress()
+    lines = progress_lines(p)
+    text = "\n".join(lines)
+    _require("C/C++ predicate share" in text, "predicate share missing")
+    _require("DOL objdiff measure" in text
+             and "counts C/C++ and assembly alike" in text,
+             "DOL measure is not labeled as counting assembly")
+    _require("AUTO backlog" in text, "AUTO backlog missing")
+    for line in lines:
+        if "%" in line:
+            _require("basis" in line, f"bare percent in status: {line}")
+
+    stale = {"oracle": "ninja -n build/GFEE01/report.json",
+             "report_mtime": "2026-01-01T00:00", "pending": 1,
+             "fix": "ninja build/GFEE01/report.json"}
+    stale_lines = progress_lines(p, stale)
+    _require(any("REPORT STALE" in line and "1 edges pending" in line
+                 for line in stale_lines),
+             "stale report is not named with its oracle evidence")
+
+    block = readme_block(p)
+    _require("C/C++ predicate share" in block and "basis" in block,
+             "README block has no predicate share with a basis")
+    _require("AUTO backlog" in block, "README block has no AUTO backlog")
+    _require("Matched code:" not in block,
+             "README reintroduced the DOL headline")
+    for line in block.splitlines():
+        if "%" in line:
+            _require("basis" in line, f"bare percent in README: {line}")
+    return ("one labeled progress block; every percent carries its basis; "
+            "README has the predicate, C share, and AUTO backlog")
+
+
 FIXTURES = [
     ("ids", check_ids),
     ("language", check_language),
     ("splits", check_splits),
+    ("measure", check_measure),
+    ("progress", check_progress),
+    ("render", check_render),
 ]
 
 
@@ -248,7 +401,8 @@ def run(names=None):
         (ev / f"fixture-{name}.txt").write_text(msg + "\n")
         summary.append(line)
     verdict = ("model-fixtures GREEN: typed ids, source-owned language, "
-               "strict splits" if ok_all else "model-fixtures RED")
+               "strict splits, measure classes, predicate progress"
+               if ok_all else "model-fixtures RED")
     print(verdict)
     (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
     print(f"evidence: {ev.relative_to(REPO)}")

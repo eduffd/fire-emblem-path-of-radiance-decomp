@@ -34,7 +34,7 @@ def _load(root: Path) -> tuple[dict | None, registry.UnitSet]:
     """The status model when its measurements exist, else None, plus the
     registry join (claim rows, statuses) which stands alone."""
     try:
-        m = status.derive(root)
+        m = status.derive(root).payload
     except SystemExit:
         m = None
     return m, registry.load(root)

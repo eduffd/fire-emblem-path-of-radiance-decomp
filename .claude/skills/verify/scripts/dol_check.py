@@ -75,9 +75,10 @@ def doctor(out):
     if REPORT.exists():
         try:
             m = report.Report.load(REPORT).measures
-            out.append(f"ok report.json: {m['matched_functions']}/{m['total_functions']} "
-                       f"functions ({m['matched_functions_percent']:.2f}%), "
-                       f"{m['complete_units']}/{m['total_units']} units complete")
+            out.append(f"ok report.json: schema readable "
+                       f"({m['total_units']} units, "
+                       f"{m['total_functions']} functions); progress is "
+                       f"python3 -m tools.fe9.status")
         except Exception as e:
             ok = False
             out.append(f"FAIL report.json unparseable: {e}")
