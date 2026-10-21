@@ -12,15 +12,13 @@ the registered source split, the measure classes, and the claim tiling.
 The claims join is the self-consistency check (sum of registered units'
 matched_code must equal the report global).
 
-Usage: python3 -m tools.fe9.status [--json] [--update-readme]
+Usage: python3 -m tools.fe9.status [--json]
        python3 -m tools.fe9.status --unit NAME|VMA|SYMBOL [--json]
 
 An unresolved --unit query exits 2 naming the query (a scripted caller
 must never read a 0 that answered nothing); --json with --unit prints
-that unit's payload as JSON. configure.py progress delegates here (same
-output).
+that unit's payload as JSON.
 """
-import argparse
 import json
 import subprocess
 import sys
@@ -28,7 +26,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.fe9 import commits, decisions, dol, report
+from tools.fe9 import cli, commits, decisions, dol, report
 from tools.fe9.model import progress as progress_model
 from tools.fe9.model import render
 from tools.fe9.model import unit as unit_model
@@ -41,8 +39,6 @@ from tools.o2dol import load_symbols
 _HOOKS_HINT = ("hooks not installed (run: python3 -m tools.fe9.commits "
                "install)")
 
-README_START = "<!-- status:start -->"
-README_END = "<!-- status:end -->"
 SIZE_CAVEAT = ("claim sizes derive from splits.txt (dtk-owned); dtk sizes are "
                "unreliable in the THP region (DECISIONS row 24): measure with "
                "o2dol.py")
@@ -385,33 +381,11 @@ def render_text(model: Status) -> str:
 
 
 def render_readme(model: Status) -> str:
-    """The README status-block body, between the markers (the markers
-    themselves are update_readme's / docgen's)."""
+    """The README status-block body, between the docgen markers."""
     return render.readme_block(model.progress)
 
 
-def update_readme(m: Status, root: Path) -> None:
-    path = root / "README.md"
-    text = path.read_text()
-    block = "\n".join([README_START, render_readme(m), README_END])
-    has_start = README_START in text
-    has_end = README_END in text
-    if has_start and has_end:
-        head = text[:text.index(README_START)].rstrip("\n") + "\n\n"
-        tail = "\n\n" + text[text.index(README_END) + len(README_END):].lstrip("\n")
-        new = head + block + tail
-    elif not has_start and not has_end:
-        marker = "\n\n## Setup"
-        if marker not in text:
-            raise SystemExit("README.md has no status markers and no blank line "
-                             "before '## Setup' to insert the block before")
-        new = text.replace(marker, "\n\n" + block + marker, 1)
-    else:
-        raise SystemExit("README.md has only one of the two status markers")
-    path.write_text(new)
-
-
-def run(root: Path, json_out: bool = False, update: bool = False,
+def run(root: Path, json_out: bool = False,
         unit: str | None = None) -> None:
     if unit:
         p = unit_payload(root, unit)
@@ -423,30 +397,27 @@ def run(root: Path, json_out: bool = False, update: bool = False,
         print(json.dumps(p, indent=2) if json_out else render_unit(p))
         return
     m = derive(root)
-    if update:
-        update_readme(m, root)
-    elif json_out:
+    if json_out:
         print(json.dumps(m.payload, indent=2))
     else:
         print(render_text(m))
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("status", __doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", default=".",
                     help="repo root (default: cwd)")
     ap.add_argument("--json", action="store_true",
                     help="print the status model as JSON")
-    ap.add_argument("--update-readme", action="store_true",
-                    help="rewrite the README.md status block")
     ap.add_argument("--unit", metavar="NAME|VMA|SYMBOL",
                     help="resolve one unit: claim, measure, verdict, bytes, "
                          "and DECISIONS rows that mention it (exits 2 "
                          "naming the query when it resolves to nothing)")
     args = ap.parse_args(argv)
-    run(Path(args.root), json_out=args.json, update=args.update_readme,
-        unit=args.unit)
+    run(Path(args.root), json_out=args.json, unit=args.unit)
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

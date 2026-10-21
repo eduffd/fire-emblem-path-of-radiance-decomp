@@ -39,7 +39,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import commits
+from tools.fe9 import cli, commits
 
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ".claude/worktrees"
@@ -462,78 +462,72 @@ def cleanup_worktree(wt: Path, parent: Path) -> None:
     shutil.rmtree(parent, ignore_errors=True)
 
 
-def main(argv: list[str]) -> int:
-    if not argv or argv[0] in ("-h", "--help"):
-        print(__doc__)
-        return 2 if not argv else 0
-    cmd, rest = argv[0], argv[1:]
-    if cmd == "new":
-        name, base, warm_build, detach = "fleet", "HEAD", True, False
-        it = iter(rest)
-        for a in it:
-            if a == "--base":
-                base = next(it)
-            elif a == "--warm":
-                warm_build = True
-            elif a == "--no-warm":
-                warm_build = False
-            elif a == "--detach":
-                detach = True
-            else:
-                name = a
-        new(name, base, warm_build, detach)
+def _print_list() -> int:
+    rows = list_worktrees()
+    if not rows:
+        print(f"no fleet worktrees (no */{RECORD} under {FLEET}/)")
         return 0
-    if cmd == "list":
-        rows = list_worktrees()
-        if not rows:
-            print(f"no fleet worktrees (no */{RECORD} under {FLEET}/)")
+    for r in rows:
+        if not r["exists"]:
+            state = "  [GONE]"
+        elif not r["registered"]:
+            state = "  [UNREGISTERED]"
+        elif not r["record"]:
+            state = "  [no record]"
+        else:
+            state = ""
+        dirty = (_dirty_state(Path(r["path"]))
+                 if r["exists"] and r["registered"] else "unknown")
+        print(f"  {r['name']:<16} {r.get('branch',''):<24} base "
+              f"{r.get('base','') or '?'}  age {_age(r.get('created'))}"
+              f"  {dirty}  dump={r.get('dump_mode')}  {r['path']}{state}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("worktree", __doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_new = sub.add_parser("new", help="create or repair a fleet worktree")
+    p_new.add_argument("name")
+    p_new.add_argument("--base", default="HEAD", help="git ref to branch from")
+    p_new.add_argument("--no-warm", dest="warm_build", action="store_false",
+                       help="skip the warm configure + build")
+    p_new.add_argument("--detach", action="store_true",
+                       help="detached HEAD instead of a fleet/<name> branch")
+
+    sub.add_parser("list", help="inventory: records plus git registrations")
+
+    p_rm = sub.add_parser("remove", help="remove a fleet worktree")
+    p_rm.add_argument("name", nargs="?")
+    p_rm.add_argument("--discard", action="store_true",
+                      help="abandon uncommitted tracked changes")
+    p_rm.add_argument("--purge", action="store_true",
+                      help="clear every registration whose directory is gone")
+
+    p_prov = sub.add_parser("provision", help="stage the dump from one file")
+    p_prov.add_argument("--dol", type=Path, required=True,
+                        help="path to a main.dol with the sealed sha1")
+
+    args = ap.parse_args(argv)
+    if args.cmd == "new":
+        new(args.name, args.base, args.warm_build, args.detach)
+        return 0
+    if args.cmd == "list":
+        return _print_list()
+    if args.cmd == "remove":
+        if args.purge:
+            if args.name or args.discard:
+                p_rm.error("--purge takes no name and no --discard")
+            purge()
             return 0
-        for r in rows:
-            if not r["exists"]:
-                state = "  [GONE]"
-            elif not r["registered"]:
-                state = "  [UNREGISTERED]"
-            elif not r["record"]:
-                state = "  [no record]"
-            else:
-                state = ""
-            dirty = (_dirty_state(Path(r["path"]))
-                     if r["exists"] and r["registered"] else "unknown")
-            print(f"  {r['name']:<16} {r.get('branch',''):<24} base "
-                  f"{r.get('base','') or '?'}  age {_age(r.get('created'))}"
-                  f"  {dirty}  dump={r.get('dump_mode')}  {r['path']}{state}")
+        if not args.name:
+            p_rm.error("remove needs a name (or --purge)")
+        remove(args.name, args.discard)
         return 0
-    if cmd == "remove":
-        name, discard, do_purge = None, False, False
-        for a in rest:
-            if a == "--discard":
-                discard = True
-            elif a == "--purge":
-                do_purge = True
-            else:
-                name = a
-        if do_purge:
-            if name:
-                refuse("usage: worktree remove --purge  (or: "
-                       "worktree remove <name> [--discard])")
-            return purge()
-        if not name:
-            refuse("usage: worktree remove <name> [--discard]  |  "
-                   "worktree remove --purge")
-        remove(name, discard)
-        return 0
-    if cmd == "provision":
-        dol = None
-        it = iter(rest)
-        for a in it:
-            if a == "--dol":
-                dol = Path(next(it))
-        if dol is None:
-            refuse("usage: worktree provision --dol <path/to/main.dol>")
-        provision(dol)
-        return 0
-    print(__doc__)
-    return 2
+    provision(args.dol)
+    return 0
 
 
 if __name__ == "__main__":

@@ -23,7 +23,6 @@ axes on the live contradiction: fn_80243FB8 is registered, measures partial
 Usage: python3 -m tools.fe9.model.fixtures
        [--only ids,language,splits,measure,progress,render,unit,gate,json]
 """
-import argparse
 import sys
 import time
 from pathlib import Path, PurePosixPath
@@ -31,6 +30,7 @@ from pathlib import Path, PurePosixPath
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from tools.fe9 import cli
 from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.ids import (
     Region,
@@ -605,14 +605,16 @@ def run(names=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="model-fixtures")
-    parser.add_argument("--only", metavar="NAMES",
-                        help="comma-separated fixture names")
-    parser.add_argument("names", nargs="*")
-    args = parser.parse_args(argv)
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("model.fixtures", __doc__.splitlines()[0])
+    ap.add_argument("--only", metavar="NAMES",
+                    help="comma-separated fixture names")
+    ap.add_argument("names", nargs="*",
+                    help="fixture names to run (default: every fixture)")
+    args = ap.parse_args(argv)
     names = [n for n in (args.only or "").split(",") if n] + args.names
     return run(names or None)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

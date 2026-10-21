@@ -18,10 +18,11 @@ Usage:
                                             [--apply-config]
   python3 tools/fe9/slice.py ...          (same flags; path bootstraps)
 """
-import argparse
 import re
 import sys
 from pathlib import Path
+
+from tools.fe9 import cli
 
 if __package__ is None or not __package__:  # run as a plain file under -I
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
@@ -401,18 +402,11 @@ def print_ctors(path, entries):
                   f"sinit_{e.symbol} = {e.symbol};")
 
 
-def main():
-    cwd = Path.cwd().resolve()
-    if cwd != REPO and REPO not in cwd.parents:
-        raise SliceError(
-            f"refusing to run: cwd {cwd} is not the tree of the loaded "
-            f"tools.fe9 package ({REPO})\n"
-            "the shell cwd resets between tool calls; cd into the tree "
-            "above (absolute path) before carving")
-
-    ap = argparse.ArgumentParser(
-        description="Extract one .fn block from a tracked .s fragment "
-                    "into its own .c claim.")
+def main(argv: list[str] | None = None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser(
+        "slice", "Extract one .fn block from a tracked .s fragment "
+                 "into its own .c claim.")
     ap.add_argument("fragment", type=Path, help="src/game/<unit>.s")
     sel = ap.add_mutually_exclusive_group(required=True)
     sel.add_argument("--fn", help="function name (must be a whole block)")
@@ -422,7 +416,15 @@ def main():
                     help="print the plan without touching any file")
     ap.add_argument("--apply-config", action="store_true",
                     help="edit splits.txt and configure.py (default: print)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+
+    cwd = Path.cwd().resolve()
+    if cwd != REPO and REPO not in cwd.parents:
+        raise SliceError(
+            f"refusing to run: cwd {cwd} is not the tree of the loaded "
+            f"tools.fe9 package ({REPO})\n"
+            "the shell cwd resets between tool calls; cd into the tree "
+            "above (absolute path) before carving")
 
     frag = args.fragment
     if not frag.is_absolute():
@@ -567,7 +569,7 @@ def apply_configure(c_rel, unit_path, before, tail_rel=None):
 
 if __name__ == "__main__":
     try:
-        main()
+        main(sys.argv[1:])
     except SliceError as e:
         print(f"slice: {e}", file=sys.stderr)
         sys.exit(1)

@@ -35,6 +35,7 @@ import struct
 import sys
 from pathlib import Path
 
+from tools.fe9 import cli
 from tools.fe9.model.parse import read_splits
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -151,14 +152,16 @@ def check(obj_path: Path, unit: str, root: Path) -> tuple[str, str]:
                    f"sizes do not tile the claim. {_RULE}")
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print(__doc__)
-        return 2
-    obj_path, unit = Path(argv[0]), argv[1]
-    if not obj_path.exists():
-        sys.exit(f"no such object: {obj_path}")
-    verdict, msg = check(obj_path, unit, _ROOT)
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("shape_check", __doc__.splitlines()[0])
+    ap.add_argument("object", type=Path, help="trial-compiled object")
+    ap.add_argument("unit", help="unit name the claim belongs to")
+    args = ap.parse_args(argv)
+    if not args.object.exists():
+        print(f"shape_check: no such object: {args.object}", file=sys.stderr)
+        return 1
+    verdict, msg = check(args.object, args.unit, _ROOT)
     print(msg)
     return 0 if verdict in ("tiles", "n/a") else 1
 

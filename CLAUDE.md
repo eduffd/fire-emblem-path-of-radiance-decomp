@@ -12,7 +12,7 @@ Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`); `gh` CLI is authentic
 
 ```sh
 python3 configure.py                                 # regenerate build.ninja + objdiff.json; validates splits + units.toml edits
-python3 configure.py progress                        # live progress breakdown
+python3 -m tools.fe9.cli --check                     # every command's --help exits 0 and creates nothing (hook + CI lane)
 ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
 python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls)
@@ -60,6 +60,7 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 ## Conventions
 
 - Decomp C: 4-space indent, K&R braces, `-nodefaults`/`-nostdinc` (no stdlib includes; `size_t` comes from `include/stddef.h`), section placement via `__declspec(section ".init")`.
+- CLI: a command with `__main__` builds its parser with `tools.fe9.cli.parser` before it touches the tree, so `--help` exits 0 and creates nothing; `python3 -m tools.fe9.cli --check` enforces it. Delete an alias rather than keeping a second way to run one command (`configure.py progress`, `status --update-readme`, `brief --list` are gone).
 - `DECISIONS.tsv` is the decision log (what/why/evidence/result). Read it for grounding before revisiting scaffolding decisions; append a row for durable toolchain facts and any flag change.
 - Non-derivable unit facts (parked reasons, dead modules, documented byte deltas) live in `config/GFEE01/units.toml` (see `docs/units-toml.md`); everything else is derived.
 - Upstream dtk-template docs live in `docs/` (`splits.md`, `symbols.md`, `getting_started.md`).

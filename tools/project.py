@@ -1352,7 +1352,9 @@ def generate_build_ninja(
         n.comment("Calculate progress")
         n.rule(
             name="progress",
-            command=f"$python {configure_script} $configure_args progress",
+            # The status model owns progress output; configure.py has no
+            # mode (U9: one supported way to see what's left).
+            command="$python -m tools.fe9.status",
             description="PROGRESS",
         )
         n.build(

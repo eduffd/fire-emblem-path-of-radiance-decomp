@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import worktree
+from tools.fe9 import cli, worktree
 
 ROOT = Path(__file__).resolve().parents[2]
 DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
@@ -33,7 +33,9 @@ def sh(cmd: list) -> tuple[int, str]:
     return worktree.sh(cmd, cwd=ROOT)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    cli.parser("seal", __doc__.splitlines()[0]).parse_args(argv)
     if not BUILD_DOL.exists():
         print(f"refusing to seal: {BUILD_DOL.relative_to(ROOT)} missing: run ninja",
               file=sys.stderr)
@@ -101,4 +103,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

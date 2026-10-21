@@ -48,6 +48,7 @@ Prints one line per function: name, DOL address when found, and a summary
 of exact matches vs total functions. Used to hunt compiler flags by
 diffing a trial compile against the DOL.
 """
+import argparse
 import re
 import struct
 import sys
@@ -56,7 +57,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
-from tools.fe9 import dol  # repo root, not a default sys.path entry
+from tools.fe9 import cli, dol  # repo root, not a default sys.path entry
 
 DOL = REPO / "orig/GFEE01/sys/main.dol"
 
@@ -181,26 +182,26 @@ def load_symbols(path):
 
 
 def _parse_args(argv):
-    """(object path, lo, hi, diff) from argv. One option, `--diff`."""
-    diff = False
-    pos = []
-    for a in argv:
-        if a == "--diff":
-            diff = True
-        elif a.startswith("-"):
-            raise UsageError(f"unknown option {a!r}")
-        else:
-            pos.append(a)
-    if not pos:
-        raise UsageError("missing <object.o>")
-    if len(pos) > 3:
-        raise UsageError(f"too many arguments: {pos[3:]!r}")
+    """(object path, lo, hi, diff) from argv. One option, `--diff`; every
+    usage error becomes UsageError so it exits 1, never argparse's 2."""
+    ap = cli.parser("o2dol", __doc__.splitlines()[0],
+                    prog="python3 tools/o2dol.py", exit_on_error=False)
+    ap.add_argument("object", type=Path, help="compiled MWCC object")
+    ap.add_argument("va_lo", nargs="?", default="80000000",
+                    help="search window low VMA, hex (default 80000000)")
+    ap.add_argument("va_hi", nargs="?", default="81000000",
+                    help="search window high VMA, hex (default 81000000)")
+    ap.add_argument("--diff", action="store_true",
+                    help="print the raw word diff of each differing function")
     try:
-        lo = int(pos[1], 16) if len(pos) > 1 else 0x80000000
-        hi = int(pos[2], 16) if len(pos) > 2 else 0x81000000
+        a = ap.parse_args(argv)
+    except argparse.ArgumentError as e:
+        raise UsageError(str(e)) from e
+    try:
+        lo, hi = int(a.va_lo, 16), int(a.va_hi, 16)
     except ValueError as e:
         raise UsageError(f"va_lo/va_hi must be hex: {e}") from e
-    return Path(pos[0]), lo, hi, diff
+    return a.object, lo, hi, a.diff
 
 
 def _is_extracted(obj: Path) -> bool:
@@ -346,4 +347,4 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

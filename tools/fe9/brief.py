@@ -2,11 +2,10 @@
 
 Usage: python3 -m tools.fe9.brief <target> [--json]
                        [--verify-staged FILE ...]
-       python3 -m tools.fe9.brief --list
 
 <target> is a unit name (or its path stem), a gap index "gap:N" (1-based,
-largest-first, the same order status --json prints), or a 0xVMA. --list
-prints the dispatch-relevant unit lists. Every size prints in decimal AND
+largest-first, the same order status --json prints), or a 0xVMA.
+Every size prints in decimal AND
 hex, so a hex-decimal slip cannot survive the paste (DECISIONS row 135: a
 brief said 142196 where the monster claim row says 142200 = 0x22B78).
 
@@ -18,12 +17,11 @@ the V2 referential join in tools.fe9.check — guessed sda21/sbss names are
 a research result a generator cannot produce, but their wrongness is
 mechanically detectable (PT4).
 """
-import argparse
 import json
 import sys
 from pathlib import Path
 
-from tools.fe9 import report, status
+from tools.fe9 import cli, report, status
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.measure import as_dict as measure_dict
 
@@ -85,13 +83,14 @@ def brief(root: Path, query: str) -> dict:
             n = -1
         if not 1 <= n <= len(gaps):
             raise SystemExit(f"brief: {query} indexes 1..{len(gaps)} "
-                             f"(largest first); run --list")
+                             f"(largest first); see status --json")
         g = gaps[n - 1]
         return {"kind": "gap", "index": n, "gap": g}
     res = unit_model.resolve(us, query)
     if res is None:
         raise SystemExit(
-            f"brief: {query!r} resolves to no unit or gap; try --list")
+            f"brief: {query!r} resolves to no unit or gap; try a unit name "
+            f"from status, gap:N, or a 0xVMA")
     u = res.unit
     regions = [{"section": r.section, "start": f"0x{r.start:X}",
                 "end": f"0x{r.end:X}", "size": r.size}
@@ -144,59 +143,16 @@ def render(o: dict) -> str:
     return "\n".join(lines)
 
 
-def render_list(m: dict | None, us: unit_model.UnitSet) -> str:
-    lines = ["UNITS (dispatch-relevant lists; details: status --json)"]
-    if m is not None and "breakdown" in m:
-        for sname in ("registered", "parked", "auto", "dead",
-                      "unclaimable"):
-            names = ([u["name"] for u in m["units"]
-                      if u["claim"] == "parked"]
-                     if sname == "parked" else None)
-            b = m["breakdown"][sname]
-            line = f"  {sname.upper():<12} {b['units']:>4}"
-            if sname == "parked" and names:
-                line += f"  ({', '.join(names)})"
-            lines.append(line)
-        lines.append(f"  UNCLAIMED {len(m['unclaimed'])} ranges, largest "
-                     f"first:")
-        for i, g in enumerate(m["unclaimed"], start=1):
-            lines.append(f"    gap:{i} {g['section']} {g['start']}-"
-                         f"{g['end']}  size {_sz(g['size'])}")
-    else:
-        counts: dict[str, int] = {}
-        for u in us.units:
-            key = u.claim.disposition.value
-            counts[key] = counts.get(key, 0) + 1
-        for sname, n in sorted(counts.items()):
-            lines.append(f"  {sname.upper():<12} {n:>4}")
-        for i, r in enumerate(sorted(us.unclaimed,
-                                     key=lambda r: -r.size), 1):
-            lines.append(f"    gap:{i} {r.section} 0x{r.start:X}-0x{r.end:X}"
-                         f"  size {_sz(r.end - r.start)}")
-    return "\n".join(lines)
-
-
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(
-        prog="python3 -m tools.fe9.brief", description=__doc__.splitlines()[0])
-    ap.add_argument("target", nargs="?",
-                    help="unit name | gap:N | 0xVMA")
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("brief", __doc__.splitlines()[0])
+    ap.add_argument("target", help="unit name | gap:N | 0xVMA")
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--list", action="store_true",
-                    help="print the dispatch-relevant unit lists")
     ap.add_argument("--verify-staged", metavar="FILE", nargs="+",
                     help="check staged files' fn_/lbl_ references against "
                          "symbols.txt (V2 referential join)")
     args = ap.parse_args(argv)
-    if args.target is None and not args.list and not args.verify_staged:
-        ap.print_usage(sys.stderr)
-        return 2
-    root = Path(__file__).resolve().parent.parent.parent
-    if args.list:
-        m, us = _load(root)
-        out = render_list(m, us)
-        print(out)
-        return 0
+    root = Path(__file__).resolve().parents[2]
     o = brief(root, args.target)
     if args.verify_staged:
         o["staged"] = _check_staged(root, args.verify_staged)

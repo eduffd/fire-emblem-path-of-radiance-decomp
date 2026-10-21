@@ -15,6 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from tools.fe9 import cli
 from tools.fe9.decisions import DECISIONS, citation_errors, load, self_citation_errors
 
 _LAB_HEADER = "what\twhy\tevidence\tresult"
@@ -172,5 +173,11 @@ def run() -> int:
     return 0 if ok else 1
 
 
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    cli.parser("merge_fixtures", __doc__.splitlines()[0]).parse_args(argv)
+    return run()
+
+
 if __name__ == "__main__":
-    sys.exit(run())
+    sys.exit(main(sys.argv[1:]))

@@ -42,7 +42,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import gate, report
+from tools.fe9 import cli, gate, report
 from tools.fe9.model.language import Source, parse_source
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "gate"
@@ -200,5 +200,14 @@ def run_fixtures(names: list[str] | None = None) -> int:
     return 0 if all_ok else 1
 
 
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("gate_fixtures", __doc__.splitlines()[0])
+    ap.add_argument("names", nargs="*",
+                    help="fixture names to run (default: every fixture)")
+    args = ap.parse_args(argv)
+    return run_fixtures(args.names or None)
+
+
 if __name__ == "__main__":
-    sys.exit(run_fixtures(sys.argv[1:] or None))
+    sys.exit(main(sys.argv[1:]))

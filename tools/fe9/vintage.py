@@ -39,6 +39,7 @@ import time
 import tomllib
 from pathlib import Path
 
+from tools.fe9 import cli
 from tools.fe9.model.parse import load_annotations
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -176,10 +177,17 @@ def canary_check(root: Path) -> int:
     return 1
 
 
-def main(argv: list[str]) -> int:
-    if argv and argv[0] == "--canary":
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("vintage", __doc__.splitlines()[0])
+    ap.add_argument("modules", nargs="*",
+                    help="SDK/MSL modules to banner-check (default: all)")
+    ap.add_argument("--canary", action="store_true",
+                    help="compile the canary probe and compare its SHA-1")
+    args = ap.parse_args(argv)
+    if args.canary:
         return canary_check(_ROOT)
-    mismatches, checked = banner_check(_ROOT, list(argv))
+    mismatches, checked = banner_check(_ROOT, args.modules)
     print(f"{checked} module(s) checked, {mismatches} mismatch(es)")
     return 1 if mismatches else 0
 

@@ -24,8 +24,8 @@ build graph, not by clocks.
   still `verdict: relink-proven` under a matching seal. All of these
   resolve: the TU-path key (`DolphinSDK/AI.c` or its bare stem `AI`), a
   VMA (`0x8021371C`), or a symbol name (`AIInit`).
-- `python3 -m tools.fe9.status --update-readme` regenerates the README
-  status block through `render.readme_block`. Never hand-edit that block.
+- `python3 -m tools.fe9.docgen` regenerates the README status block
+  through `render.readme_block`. Never hand-edit that block.
 
 ## How to verify live
 
@@ -51,8 +51,8 @@ build graph, not by clocks.
 DECISIONS row 82 records the U0–U5 adoption (opus base, fable seal, sonnet
 guard). The old 90.90% headline counted 1,914,232B of assembly as matched;
 the predicate share replaced it (14.60% of DOL code bytes when the model
-landed). The
-misleading pre-wave-1 `configure.py progress` print ("100.00% (0/0
-files)") is attested in `configure.py`'s progress-mode comment. Progress
-is derived, never stored; any hand-synced progress surface is a
+landed). The misleading pre-wave-1 progress print ("100.00% (0/0
+files)") was deleted with the `configure.py progress` mode; DECISIONS row
+82 records the adoption that replaced it with the derived status surface.
+Progress is derived, never stored; any hand-synced progress surface is a
 regression.

@@ -26,11 +26,12 @@ continues; the accept path for such a claim is
 This replaces the trail's prose POLICY line: re-verification is a command
 the coordinator runs, not a paragraph it rereads.
 """
-import argparse
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from tools.fe9 import cli
 
 _VERIFIED = "EXACT"
 
@@ -136,9 +137,7 @@ def audit(root: Path, tsv: Path, objects_dir: Path,
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(
-        prog="python3 -m tools.fe9.audit_claims",
-        description=__doc__.splitlines()[0])
+    ap = cli.parser("audit_claims", __doc__.splitlines()[0])
     ap.add_argument("tsv", help="verdicts TSV: '<function> <object> <verdict>'")
     ap.add_argument("objects_dir", help="directory holding the batch's .o files")
     ap.add_argument("--o2dol", default="tools/o2dol.py",

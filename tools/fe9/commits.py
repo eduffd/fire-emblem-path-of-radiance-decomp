@@ -13,8 +13,8 @@ re-declares the key or the forms.
 
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
 incremental ninja, then replays CI's cheap lanes (decisions, configure,
-docgen, slice fixtures, ctors fixtures, gate fixtures, model fixtures,
-merge fixtures), so a
+docgen, cli help, slice fixtures, ctors fixtures, gate fixtures, model
+fixtures, merge fixtures), so a
 claim CI would reject is rejected here first. A `wip` claim runs
 configure only: the absent-source guard, not a verdict. CI stays the
 independent remote verdict (the W2 verify job).
@@ -43,7 +43,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import decisions, inputs
+from tools.fe9 import cli, decisions, inputs
 
 TRAILER_KEY = "Verdict"
 _SEAL_FIX = "dol_check.py --relink; if PASS, re-seal (python3 -m tools.fe9.seal)"
@@ -107,8 +107,10 @@ HOOK_CHECKS = (
           "fix the DECISIONS.tsv row or citation the message names"),
     CONFIGURE_CHECK,
     Check("docgen", (sys.executable, "-m", "tools.fe9.docgen", "--check"),
-          "run the regen command the message names (status --update-readme "
-          "or the feature slot)"),
+          "run python3 -m tools.fe9.docgen (the message names each stale "
+          "slot)"),
+    Check("cli-help", (sys.executable, "-m", "tools.fe9.cli", "--check"),
+          "fix the command python3 -m tools.fe9.cli --check names"),
     Check("slice-fixtures", (sys.executable, "-m", "tools.fe9.slice_fixtures"),
           "fix the carve registration the fixture names"),
     Check("ctors-fixtures",
@@ -581,20 +583,31 @@ def hooks_installed(root: Path) -> bool:
     return r.returncode == 0 and r.stdout.strip() == ".githooks"
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("commits", __doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_hook = sub.add_parser("hook", help="commit-msg entry: allow or reject")
+    p_hook.add_argument("msg_file", help="path git passes to commit-msg")
+
+    sub.add_parser("install", help="point git at .githooks and the merge "
+                                   "driver (idempotent)")
+
+    p_hand = sub.add_parser("handoff", help="print the handoff block")
+    p_hand.add_argument("base", nargs="?", default="main",
+                        help="git ref to range from (default: main)")
+
+    args = ap.parse_args(argv)
     root = Path.cwd()
-    if argv[:1] == ["hook"]:
-        return hook(root, argv[1])
-    if argv[:1] == ["install"]:
+    if args.cmd == "hook":
+        return hook(root, args.msg_file)
+    if args.cmd == "install":
         install(root)
         return 0
-    if argv[:1] == ["handoff"]:
-        base = argv[1] if len(argv) > 1 else "main"
-        for h in handoff(root, base):
-            print(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
-        return 0
-    print(__doc__)
-    return 2
+    for h in handoff(root, args.base):
+        print(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
+    return 0
 
 
 if __name__ == "__main__":

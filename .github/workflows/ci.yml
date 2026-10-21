@@ -153,6 +153,19 @@ jobs:
             build/GFEE01/report.json
           if-no-files-found: ignore
 
+  # Cheap dumpless lane: every command's --help exits 0, prints something,
+  # and changes no tracked path, worktree, or evidence dir (U9: a `--help`
+  # once created a worktree named --help).
+  cli-help:
+    name: CLI help contract
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Every command's --help
+        run: python3 -m tools.fe9.cli --check
+
   # Cheap dumpless lane: replays the recorded drain24 gate defects
   # (DECISIONS row 285) against the real lane code. No build, no container.
   gate-fixtures:

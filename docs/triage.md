@@ -4,8 +4,8 @@ Working attribution of `main.dol` to libraries. Every range below carries its
 evidence. Rows marked measured come from a disassembly or a verified build
 result. Rows marked inferred come from adjacency and can move.
 
-> Live state is derived, not static: run `python3 configure.py progress`
-> (or `python3 -m tools.fe9.status`) for current totals. This file is a
+> Live state is derived, not static: run `python3 -m tools.fe9.status`
+> for current totals. This file is a
 > measured attribution snapshot and drifts as matching lands; boundaries
 > corrected after the sweep below carry their DECISIONS row inline
 > (rows 28,46,52).

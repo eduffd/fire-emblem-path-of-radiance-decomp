@@ -43,6 +43,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from tools.fe9 import cli
+
 DECISIONS = "DECISIONS.tsv"
 HEADER = ("what", "why", "evidence", "result")
 _ROW_REF = re.compile(r"row\s+(\d+)", re.IGNORECASE)
@@ -373,15 +375,34 @@ def full_errors(root: Path, ann: dict, rows: tuple[Row, ...] | None = None,
             + self_citation_errors(rows))
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("decisions", __doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd")
+
+    p_drv = sub.add_parser("merge-driver",
+                           help="git merge driver (%%O %%A %%B %%L %%P)")
+    p_drv.add_argument("base_file", metavar="O")
+    p_drv.add_argument("ours_file", metavar="A")
+    p_drv.add_argument("theirs_file", metavar="B")
+    p_drv.add_argument("marker_size", metavar="L")
+    p_drv.add_argument("merged_path", metavar="P")
+
+    sub.add_parser("merge-fix", help="repoint citations in a merged log")
+    sub.add_parser("merge-hook", help="pre-commit: converge a merge")
+    sub.add_parser("merge-post", help="post-merge: converge the commit")
+
+    args = ap.parse_args(argv)
     root = Path.cwd()
-    if argv[:1] == ["merge-driver"]:
-        return merge_driver(argv[1:])
-    if argv[:1] == ["merge-fix"]:
+    if args.cmd == "merge-driver":
+        return merge_driver([args.base_file, args.ours_file,
+                             args.theirs_file, args.marker_size,
+                             args.merged_path])
+    if args.cmd == "merge-fix":
         return merge_fix(root)
-    if argv[:1] == ["merge-hook"]:
+    if args.cmd == "merge-hook":
         return merge_hook(root)
-    if argv[:1] == ["merge-post"]:
+    if args.cmd == "merge-post":
         return merge_post(root)
     rows = load(root)
     errors = full_errors(root, {}, rows)

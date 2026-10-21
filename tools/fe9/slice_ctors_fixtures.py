@@ -25,6 +25,7 @@ from pathlib import Path
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
+from tools.fe9 import cli
 from tools.fe9 import slice as sl
 from tools.fe9 import slice_band as sb
 
@@ -153,21 +154,18 @@ def write_tree(tmp, source, entries, data=False):
 def run_tool(module, tmp, argv):
     old_cwd = os.getcwd()
     old_globals = (sl.REPO, sl.SPLITS, sl.CONFIGURE, sl.SYMBOLS, sb.REPO)
-    old_argv = sys.argv
     sl.REPO = tmp
     sb.REPO = tmp
     sl.SPLITS = tmp / "config/GFEE01/splits.txt"
     sl.CONFIGURE = tmp / "configure.py"
     sl.SYMBOLS = tmp / "config/GFEE01/symbols.txt"
-    sys.argv = [module.__name__, *argv]
     os.chdir(tmp)
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
-            module.main()
+            module.main(argv)
     finally:
         os.chdir(old_cwd)
-        sys.argv = old_argv
         (sl.REPO, sl.SPLITS, sl.CONFIGURE, sl.SYMBOLS, sb.REPO) = old_globals
     return buf.getvalue()
 
@@ -611,5 +609,14 @@ def run(names=None):
     return 0 if ok_all else 1
 
 
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("slice_ctors_fixtures", __doc__.splitlines()[0])
+    ap.add_argument("names", nargs="*",
+                    help="fixture names to run (default: every fixture)")
+    args = ap.parse_args(argv)
+    return run(args.names or None)
+
+
 if __name__ == "__main__":
-    sys.exit(run(sys.argv[1:] or None))
+    sys.exit(main(sys.argv[1:]))

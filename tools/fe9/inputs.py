@@ -17,6 +17,8 @@ constants were deleted in favor of this module).
 """
 import sys
 
+from tools.fe9 import cli
+
 CONTENT_DIRS = ("src/", "include/")
 CONTENT_FILES = ("config/GFEE01/splits.txt",)
 
@@ -45,17 +47,19 @@ def is_never_stage(path: str) -> bool:
     return path in STAGING_EXACT or path.startswith(STAGING_PREFIX)
 
 
-def _classify_cli(argv: list[str]) -> int:
+def main(argv: list[str] | None = None) -> int:
     """CI boundary: changed paths on stdin (one per line), one-word verdict
-    on stdout. `--classify` maps the verdict for the workflow's outputs;
-    consumers that need the predicate import the functions above."""
-    if "--classify" not in argv:
-        print(__doc__)
-        return 2
+    on stdout. Consumers that need the predicate import the functions
+    above."""
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("inputs", __doc__.splitlines()[0])
+    ap.add_argument("--classify", action="store_true", required=True,
+                    help="print 'build' or 'docs-only' for stdin paths")
+    ap.parse_args(argv)
     paths = [line.strip() for line in sys.stdin if line.strip()]
     print("build" if any(is_build_input(p) for p in paths) else "docs-only")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(_classify_cli(sys.argv[1:]))
+    raise SystemExit(main(sys.argv[1:]))

@@ -32,7 +32,6 @@ The gate never writes DECISIONS.tsv: it prints a ready-to-paste row.
 
 Usage: python3 -m tools.fe9.gate --base <ref> [--name label]
 """
-import argparse
 import re
 import shutil
 import sys
@@ -41,7 +40,7 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import dol, inputs, report, worktree
+from tools.fe9 import cli, dol, inputs, report, worktree
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
@@ -401,14 +400,15 @@ LANES = (lane1_base_build, lane2_dol_identity, lane3_claimed_units,
          lane11_staging)
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="the ten-lane gate + staging")
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("gate", "the ten-lane gate + staging")
     ap.add_argument("--base", help="git ref to gate against (worktree-built)")
     ap.add_argument("--name", default="gate", help="label for the evidence dir")
     ap.add_argument("--fixtures", action="store_true",
                     help="replay the recorded drain24 gate-defect fixtures "
                          "(synthetic trees; no build or dump needed)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     if args.fixtures:
         from tools.fe9 import gate_fixtures
         return gate_fixtures.run_fixtures()
@@ -470,4 +470,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
