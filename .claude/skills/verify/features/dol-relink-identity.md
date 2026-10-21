@@ -51,8 +51,10 @@ o2dol masks relocation fields on both sides before comparing:
 ## How to verify live
 
 1. `dol_check.py --relink` on an unchanged tree: PASS — with the
-   documented-delta set empty, `PASS: relinked DOL is byte-identical to
-   the original (0 differing bytes)`, and no documented-byte lines.
+   documented-delta set empty, the verdict names the loaded image, both
+   sha1s, and the trailing-data disposition (`0 differing bytes of
+   <loaded size>`; the sha1s differ only by the original's trailing
+   bytes outside the image), and no documented-byte lines.
 2. `python3 -m tools.fe9.gate --base <last-verified-sha>`: VERDICT PASS.
    With no build inputs changed vs the base, lane 7 is a recorded
    SKIPPED (never a silent pass) — 10 PASS + 1 SKIPPED; with build

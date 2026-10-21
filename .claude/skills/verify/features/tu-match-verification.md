@@ -19,8 +19,9 @@ the proof travels through the whole pipeline to the DOL.
   `tiles`, `off` (wrong vintage, flags, or a source shape that doesn't
   tile are the likely causes; stop before burning variants), and `n/a`
   (code-only probe: data-only claims and placeholder-only claims are
-  vacuous — judged by the relink probe instead). Exit 0 on `tiles`/`n/a`,
-  1 on `off`.
+  vacuous — judged by the relink probe instead). Exit 0 on `tiles`, 1 on
+  `off`, 2 on `n/a` or a missing object: `n/a` cannot answer and is not a
+  pass, so a scripted probe can tell the two apart.
 - `python3 -m tools.fe9.vintage <MODULE>`: banner-second pre-flight for
   the Dolphin SDK modules (the `[vintage.*]` SDK groups, AI…VI, plus the
   `[vintage.canary]` probe pin; there is no MSL group — MSL vintage is

@@ -34,8 +34,12 @@ it, relinks the DOL) and byte-compares the whole image against
 - **PASS**: DOL headers identical (all sections, bss, entry), and the only
   differing bytes — if any — are the documented deltas listed by
   `config/GFEE01/units.toml` `documented_diffs` (data; do not hardcode it).
-  With the set empty the verdict reads `PASS: relinked DOL is
-  byte-identical to the original (0 differing bytes)` — the current state
+  With the set empty the verdict names the loaded image and both files'
+  sha1s: `PASS: relinked DOL is byte-identical to the original loaded
+  image (0 differing bytes of <loaded size>; build sha1 <relinked>, orig
+  sha1 <orig>; orig's <tail>B after <loaded end> is trailing data outside
+  the loaded image)`. The two sha1s differ by construction, because the
+  original carries trailing bytes outside the image — the current state
   since the THPAudio delta was resolved (e08462c).
 - **FAIL**: any other diff. The helper prints the first offending offsets
   mapped to virtual addresses. A diff at address X means everything from X

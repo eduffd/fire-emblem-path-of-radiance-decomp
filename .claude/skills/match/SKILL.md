@@ -55,7 +55,9 @@ at link time.
   `off` names the first unmatched DOL function — wrong vintage or flags
   (docs/mwcc-codegen.md); stop and fix before burning variants. Vacuous
   for placeholder-only claims (nothing named to fail): `tiles` with 0
-  named functions proves nothing there.
+  named functions proves nothing there. Exit codes: 0 tiles, 1 off, 2
+  `n/a` (no code claim, or no function symbols) or a missing object; `n/a`
+  is not a pass.
 
 ## 5. Iterate, then accept
 

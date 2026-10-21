@@ -26,6 +26,11 @@ Verdicts:
   off          N of M named DOL functions unmatched, first at <addr>;
                wrong vintage or flags is the likely cause
                (docs/mwcc-codegen.md, "Changing flags")
+  n/a          the unit has no named DOL functions, so sizes cannot
+               answer; this is not a pass
+
+Exit: 0 tiles, 1 off, 2 n/a or a missing object (U12: n/a shared 0 with
+tiles, so a scripted probe read "cannot answer" as "tiles").
 
 Usage:
   python3 -m tools.fe9.shape_check <object.o> <unit-name>
@@ -160,10 +165,10 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if not args.object.exists():
         print(f"shape_check: no such object: {args.object}", file=sys.stderr)
-        return 1
+        return 2
     verdict, msg = check(args.object, args.unit, _ROOT)
     print(msg)
-    return 0 if verdict in ("tiles", "n/a") else 1
+    return {"tiles": 0, "off": 1}.get(verdict, 2)
 
 
 if __name__ == "__main__":

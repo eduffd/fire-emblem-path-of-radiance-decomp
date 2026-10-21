@@ -126,10 +126,18 @@ def compare(out):
     diffs = dol.overlap_diff(b, o)
     extra = dol.overlap_diff(b, o, DOC_DIFFS) if diffs else []
     if not diffs:
-        out.append("PASS: relinked DOL is byte-identical to the original (0 differing bytes)")
+        # Name the loaded image and both files' sha1s, and say where the
+        # file-level difference lives: the two sha1s differ only because the
+        # original carries trailing data past the loaded image (U12).
+        out.append(
+            f"PASS: relinked DOL is byte-identical to the original loaded "
+            f"image (0 differing bytes of 0x{end_b:X}; build sha1 "
+            f"{sha1(BUILD)}, orig sha1 {sha1(ORIG)}; orig's {tail}B after "
+            f"0x{end_o:X} is trailing data outside the loaded image)")
         return 0
     if not extra and hdr_same and bss_b == bss_o:
         out.append(f"PASS: only the {len(diffs)} documented bytes differ "
+                   f"of 0x{end_b:X} loaded bytes "
                    f"(config/GFEE01/units.toml documented_diffs):")
         notes = {}
         for d in diffs:

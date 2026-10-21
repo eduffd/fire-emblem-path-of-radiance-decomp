@@ -58,9 +58,13 @@ worktree; if that fails it refuses with the install command), keeps
 gitignored `.fe9-worktree.json`. `worktree list` derives the inventory
 from those records plus the git registrations under the fleet dir, and
 per row prints age (from the record's `created`; `unknown` on recordless
-rows), base ref, tracked-change dirty/clean, and a `[GONE]` /
-`[UNREGISTERED]` / `[no record]` flag when the row is not a healthy
-registered worktree. Because the record lives inside the worktree, a
+rows), base ref and fork SHA, ahead/behind counts against `main`,
+tracked-change dirty/clean, and a `[GONE]` / `[UNREGISTERED]` /
+`[no record]` flag when the row is not a healthy registered worktree.
+`new` records `base_sha` at creation; a record older than that falls back
+to the merge base with `main`, so no row answers with a moving ref alone.
+`worktree list --json` prints the same rows plus `main`'s SHA for
+machine callers. Because the record lives inside the worktree, a
 `rm -rf`-deleted one leaves only the git registration behind;
 `remove --purge` clears exactly those — it prints every registration it
 removes and never touches a worktree whose directory exists. Never
