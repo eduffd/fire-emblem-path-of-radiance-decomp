@@ -19,10 +19,11 @@ build graph, not by clocks.
 - `python3 -m tools.fe9.status --json` prints the same model. Every share
   in `progress` sits beside its `basis`.
 - `python3 -m tools.fe9.status --unit <unit|VMA|symbol>`: one unit's
-  state, claim regions, measured percent, documented-delta VMAs, and
-  DECISIONS rows. All of these resolve: the TU-path key (`DolphinSDK/AI.c`
-  or its bare stem `AI`), a VMA (`0x8021371C`), or a symbol name
-  (`AIInit`).
+  three axes (claim, measure, verdict), claim regions, documented-delta
+  VMAs, and DECISIONS rows. A registered unit whose measure is sub-100 is
+  still `verdict: relink-proven` under a matching seal. All of these
+  resolve: the TU-path key (`DolphinSDK/AI.c` or its bare stem `AI`), a
+  VMA (`0x8021371C`), or a symbol name (`AIInit`).
 - `python3 -m tools.fe9.status --update-readme` regenerates the README
   status block through `render.readme_block`. Never hand-edit that block.
 
@@ -38,6 +39,12 @@ build graph, not by clocks.
    staleness signal (falsified the mtime bless-a-stale-report case, W1).
 3. Confirm the README block and the status screen agree. Both render the
    same `Progress` value; disagreement is a defect.
+4. Run `python3 -m tools.fe9.status --unit DolphinSDK/THPMovieEngine/fn_80243FB8.s`.
+   It must print `claim: registered`, `measure: partial 98.741% (0 of
+   2,764)`, and `verdict: relink-proven`; no surface prints `state:` or
+   `measured:` beside a claim. Run
+   `python3 -m tools.fe9.model.fixtures --only unit` for the same facts
+   against the live join.
 
 ## Known history
 

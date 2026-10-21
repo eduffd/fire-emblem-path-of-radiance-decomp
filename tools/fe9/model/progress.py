@@ -13,19 +13,15 @@ relink owns byte truth.
 """
 from dataclasses import dataclass
 
-from tools.fe9.model.ids import report_stem
+from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import Language, language_of
 from tools.fe9.model.measure import (
     DataOnly,
     Exact,
     MeasureBasis,
     Partial,
-    measure_of,
+    matched_bytes,
 )
-
-CODE_SECTIONS = (".init", ".text")
-CLAIMED_STATUSES = ("matched", "partial", "parked", "auto")
-REGISTERED_STATUSES = ("matched", "partial")
 
 
 @dataclass(frozen=True)
@@ -133,42 +129,29 @@ class Progress:
                     LanguageBytes(language, 0, 0, 0))
 
 
-def _code_bytes(unit) -> int:
-    return sum(r.size for r in unit.regions if r.section in CODE_SECTIONS)
-
-
-def build(units, rep, sources) -> Progress:
-    """Join the registry's claims, the report's measures, and the language
-    owner. ``units`` is registry.UnitSet, ``rep`` is report.Report,
-    ``sources`` maps report stems to model.language.Source."""
-    registered = [u for u in units.units if u.status in REGISTERED_STATUSES]
+def build(units, rep) -> Progress:
+    """Join the unit set's claims, sources, and measures. ``units`` is
+    model.unit.UnitSet, ``rep`` is report.Report (its DOL totals)."""
+    registered = units.by_disposition(Disposition.REGISTERED)
     by_lang: dict[Language, dict[str, int]] = {}
     classes = {"exact": 0, "partial": 0, "data_only": 0, "unmeasured": 0}
     for u in registered:
-        stem = report_stem(u.name)
-        source = sources.get(stem)
-        if source is None:
+        if u.source is None:
             raise ValueError(f"registered unit {u.name!r} has no source option")
-        lang = language_of(source)
+        lang = language_of(u.source)
         row = by_lang.setdefault(lang, {"files": 0, "matched": 0,
                                         "claimed": 0})
         row["files"] += 1
-        row["claimed"] += _code_bytes(u)
-        measured = rep.unit(stem)
-        if measured is None:
-            classes["unmeasured"] += 1
-            continue
-        measure = measure_of(measured)
-        if isinstance(measure, Exact):
+        row["claimed"] += u.claim.code_bytes
+        if isinstance(u.measure, Exact):
             classes["exact"] += 1
-            row["matched"] += measure.matched
-        elif isinstance(measure, Partial):
+        elif isinstance(u.measure, Partial):
             classes["partial"] += 1
-            row["matched"] += measure.matched
-        elif isinstance(measure, DataOnly):
+        elif isinstance(u.measure, DataOnly):
             classes["data_only"] += 1
         else:
             classes["unmeasured"] += 1
+        row["matched"] += matched_bytes(u.measure)
 
     order = (Language.C, Language.CPP, Language.ASM, Language.NONE)
     by_language = tuple(
@@ -177,15 +160,17 @@ def build(units, rep, sources) -> Progress:
         for lang in order if lang in by_lang
     )
 
-    claimed = sum(_code_bytes(u) for u in units.units
-                  if u.status in CLAIMED_STATUSES)
-    unclaimed = sum(r.size for r in units.unclaimed
-                    if r.section in CODE_SECTIONS)
-    unclaimable = sum(
-        _code_bytes(u) for u in units.units if u.status == "unclaimable")
-    auto_units = sum(1 for u in units.units if u.status == "auto")
-    auto_bytes = sum(_code_bytes(u) for u in units.units
-                     if u.status == "auto")
+    claimed = sum(u.claim.code_bytes for u in units.units
+                  if u.claim.disposition in (Disposition.REGISTERED,
+                                             Disposition.PARKED,
+                                             Disposition.AUTO))
+    unclaimed = sum(r.size for r in units.unclaimed)
+    unclaimable = sum(u.claim.code_bytes for u in units.units
+                      if u.claim.disposition is Disposition.UNCLAIMABLE)
+    auto_units = sum(1 for u in units.units
+                     if u.claim.disposition is Disposition.AUTO)
+    auto_bytes = sum(u.claim.code_bytes for u in units.units
+                     if u.claim.disposition is Disposition.AUTO)
 
     dol_total = rep.total_code
     source_matched = sum(

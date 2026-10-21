@@ -14,6 +14,10 @@ _SECTION = re.compile(r"^\.?[A-Za-z_]\w*$")
 _SHA1 = re.compile(r"^[0-9A-Fa-f]{40}$")
 _MAX_VMA = 0xFFFFFFFF
 
+# The sections that hold executable code. Every byte-counting surface reads
+# this tuple; a data claim is never counted as code (progress, claim tiling).
+CODE_SECTIONS = (".init", ".text")
+
 
 class Vma(int):
     """A DOL virtual address."""

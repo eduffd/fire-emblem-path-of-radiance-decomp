@@ -23,7 +23,8 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import dol, registry
+from tools.fe9 import dol
+from tools.fe9.model.parse import load_annotations
 
 FEATURE = Path(".claude/skills/verify/features/dol-relink-identity.md")
 ORIG = Path("orig/GFEE01/sys/main.dol")
@@ -66,7 +67,7 @@ def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
         return None, f"no {ORIG} (dumpless tree)"
     d = dol.load(root / ORIG)
     lines = []
-    for name, entry in sorted(registry.load_annotations(root).items()):
+    for name, entry in sorted(load_annotations(root).items()):
         offsets = [int(x, 16) if isinstance(x, str) else x
                    for x in entry.get("documented_diffs", [])]
         if not offsets:

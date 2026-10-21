@@ -1,4 +1,4 @@
-"""Edit-time validation of the unit registry, run by configure.py after
+"""Edit-time validation of the unit claims, run by configure.py after
 generate_build. Hard-fails with a named fix (DECISIONS rows 41/69/70 class B
 lessons surface here, at edit time, instead of at a milestone gate)."""
 import multiprocessing
@@ -9,9 +9,17 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from tools.fe9 import decisions, dol, registry
-from tools.fe9.model.parse import ParseError
-from tools.fe9.registry import Region
+from tools.fe9 import decisions, dol
+from tools.fe9.model.ids import Region
+from tools.fe9.model.parse import (
+    ParseError,
+    auto_regions,
+    is_vintage,
+    load_annotations,
+    parse_unclaimable_range,
+    read_splits,
+    unclaimable_annotations,
+)
 from tools.fe9.slice import _FN_HDR
 
 _SYMBOLS = "config/GFEE01/symbols.txt"
@@ -289,10 +297,10 @@ def validate(config, root: Path) -> None:
     residual fragment (row 270, fn_80059240).
     """
     try:
-        splits = registry.parse_splits(root)
+        splits = read_splits(root / "config/GFEE01/splits.txt")
     except ParseError as e:
         sys.exit(f"configure validation failed (1):\n  {e}")
-    ann = registry.load_annotations(root)
+    ann = load_annotations(root)
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
     rows = decisions.load(root)
     errors = symbols_comment_lines(root) + decisions.full_errors(root, ann,
@@ -309,7 +317,7 @@ def validate(config, root: Path) -> None:
                     f"{n2} {_fmt(r2)}\n    fix: adjust the claim bounds so "
                     f"each region tiles exactly (one owner per byte)")
 
-    autos = registry.auto_regions(root)
+    autos = auto_regions(root)
     if autos:
         for name, r in all_claims:
             for a in autos:
@@ -326,7 +334,7 @@ def validate(config, root: Path) -> None:
             f"shifts the relink) or drop the Object registration")
 
     for name, entry in sorted(ann.items()):
-        if registry.is_vintage(entry):
+        if is_vintage(entry):
             continue
         resolves = name in splits or name in registered
         if entry.get("status") == "dead":
@@ -361,18 +369,18 @@ def validate(config, root: Path) -> None:
                             f"    fix: claim the bytes the delta lives in, "
                             f"or move the annotation (DECISIONS row 41)")
 
-    # V1 routed the unclaimable resolve branch here (registry docstring):
+    # V1 routed the unclaimable resolve branch here (model/parse.py):
     # mirrors dead — the name must resolve to nothing, and the range must
-    # stay unclaimed and cite a real DOL section row (row 167). registry
+    # stay unclaimed and cite a real DOL section row (row 167). parse.py
     # owns the range grammar; this owns the configure-time enforcement.
-    unclaimable = registry.unclaimable_annotations(root)
+    unclaimable = unclaimable_annotations(root)
     if unclaimable:
         d = None
         dol_path = _dol_path(root)
         if dol_path is not None:
             d = dol.load(dol_path)
         for name, entry in sorted(unclaimable.items()):
-            r = registry._parse_unclaimable_range(name, entry)
+            r = parse_unclaimable_range(name, entry)
             if name in splits or name in registered:
                 errors.append(
                     f"units.toml unclaimable entry {name} resolves to a "

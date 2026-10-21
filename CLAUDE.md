@@ -15,7 +15,7 @@ python3 configure.py                                 # regenerate build.ninja + 
 python3 configure.py progress                        # live progress breakdown
 ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
-python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: state, bytes, DECISIONS rows — read before burning variants (recorded walls)
+python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls)
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
 python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
 python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banner at second resolution; --canary probes the toolchain vintage

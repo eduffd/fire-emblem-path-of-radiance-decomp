@@ -15,14 +15,15 @@ from enum import Enum
 
 
 class MeasureBasis(Enum):
-    OBJDIFF = "objdiff matched_code (build/GFEE01/report.json)"
-    OBJDIFF_TOTAL = "objdiff total_code (build/GFEE01/report.json)"
+    OBJDIFF = "objdiff matched_code, build/GFEE01/report.json"
+    OBJDIFF_TOTAL = "objdiff total_code, build/GFEE01/report.json"
 
 
 class UnmeasuredReason(Enum):
     NOT_REGISTERED = "not registered"
     NO_SOURCE = "no source file"
     NO_PERCENT = "report.json has no fuzzy_match_percent"
+    NO_REPORT_UNIT = "report.json has no unit"
 
 
 @dataclass(frozen=True)
@@ -95,3 +96,21 @@ def measure_of(unit) -> Measure:
     if unit.total_code == 0:
         return DataOnly()
     return Exact(unit.fuzzy_match_percent, unit.matched_code, unit.total_code)
+
+
+def matched_bytes(measure: Measure) -> int:
+    """The bytes this measure counts as matched; 0 for data-only/unmeasured."""
+    return measure.matched if isinstance(measure, (Exact, Partial)) else 0
+
+
+def as_dict(measure: Measure) -> dict:
+    """The JSON form; every variant carries its basis."""
+    if isinstance(measure, (Exact, Partial)):
+        kind = "exact" if isinstance(measure, Exact) else "partial"
+        return {"kind": kind, "percent": measure.percent,
+                "matched": measure.matched, "total": measure.total,
+                "basis": measure.basis.value}
+    if isinstance(measure, DataOnly):
+        return {"kind": "data-only", "basis": measure.basis.value}
+    return {"kind": "unmeasured", "reason": measure.reason.value,
+            "basis": measure.basis.value}

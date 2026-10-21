@@ -1,14 +1,15 @@
-"""Job 1: the "what's left" surface, derived from the registry join.
+"""Job 1: the "what's left" surface, derived from the unit join.
 
 Everything is derived; nothing here is hand-synced:
-  registry.load()   claims (configure.py + splits.txt), parked/dead (units.toml),
-                    unclaimed ranges (DOL .init/.text rows via dol.py)
-  report.Report     measurements (objdiff); report.py owns the schema
+  model.unit.load()  claims (configure.py + splits.txt), parked/dead
+                     (units.toml), measures (report.json), verdict (seal),
+                     unclaimed ranges (DOL .init/.text rows)
+  report.Report      objdiff measurements; report.py owns the schema
 
 Progress is one block from model.progress: the C/C++ predicate share with
 its objdiff basis, the DOL objdiff measure labeled as counting assembly,
 the registered source split, the measure classes, and the claim tiling.
-The claims join is the self-consistency check (sum of claimed units'
+The claims join is the self-consistency check (sum of registered units'
 matched_code must equal the report global).
 
 Usage: python3 -m tools.fe9.status [--json] [--update-readme]
@@ -20,7 +21,6 @@ that unit's payload as JSON. configure.py progress delegates here (same
 output).
 """
 import argparse
-import hashlib
 import json
 import subprocess
 import sys
@@ -28,36 +28,35 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from tools.fe9 import commits, decisions, dol, registry, report
+from tools.fe9 import commits, decisions, dol, report
 from tools.fe9.model import progress as progress_model
 from tools.fe9.model import render
-from tools.fe9.model.parse import registered_sources
+from tools.fe9.model import unit as unit_model
+from tools.fe9.model.claim import Disposition
+from tools.fe9.model.ids import report_stem
+from tools.fe9.model.measure import as_dict as measure_dict
 from tools.fe9.model.progress import Progress
 from tools.o2dol import load_symbols
 
 _HOOKS_HINT = ("hooks not installed (run: python3 -m tools.fe9.commits "
                "install)")
 
-CODE_SECTIONS = (".init", ".text")
 README_START = "<!-- status:start -->"
 README_END = "<!-- status:end -->"
 SIZE_CAVEAT = ("claim sizes derive from splits.txt (dtk-owned); dtk sizes are "
                "unreliable in the THP region (DECISIONS row 24): measure with "
                "o2dol.py")
-STATUS_ORDER = ("matched", "partial", "parked", "auto", "dead", "unclaimable")
-_CLAIMED_STATUSES = ("matched", "partial", "parked", "auto")
+STATUS_ORDER = tuple(d.value for d in Disposition)
 
 
 def _load_model(root: Path) -> tuple:
-    """The two owners of the surface: registry.load() (claims + annotations)
-    and report.Report (objdiff measurements). Both --json and --unit read
-    through this one loader."""
-    us = registry.load(root)
+    """The one join: model.unit.load() over the report's measures. Both
+    --json and --unit read through this loader."""
     rep_path = root / "build/GFEE01/report.json"
     if not rep_path.exists():
         raise SystemExit(f"missing {rep_path}: run: ninja build/GFEE01/report.json")
     rep = report.Report.load(rep_path)
-    return us, rep
+    return unit_model.load(root, rep), rep
 
 
 @dataclass(frozen=True)
@@ -66,98 +65,66 @@ class Status:
     payload: dict
 
 
+def _regions(regions) -> list[dict]:
+    return [{"section": r.section, "start": f"0x{r.start:X}",
+             "end": f"0x{r.end:X}", "size": r.size} for r in regions]
+
+
 def derive(root: Path) -> Status:
     us, rep = _load_model(root)
     rep_path = root / "build/GFEE01/report.json"
-    progress = progress_model.build(us, rep, registered_sources())
+    progress = progress_model.build(us, rep)
 
     breakdown = {s: {"units": 0, "claimed_code_bytes": 0} for s in STATUS_ORDER}
-    measured_matched = 0
     for u in us.units:
-        breakdown[u.status]["units"] += 1
-        if u.status in _CLAIMED_STATUSES:
-            breakdown[u.status]["claimed_code_bytes"] += sum(
-                r.end - r.start for r in u.regions if r.section in CODE_SECTIONS)
-        if u.status in ("matched", "partial"):
-            r = rep.unit(report.stem(u.name))
-            if r is not None and r.fuzzy_match_percent is not None:
-                measured_matched += r.matched_code
+        row = breakdown[u.claim.disposition.value]
+        row["units"] += 1
+        row["claimed_code_bytes"] += u.claim.code_bytes
 
-    claimed = sum(breakdown[s]["claimed_code_bytes"] for s in _CLAIMED_STATUSES)
-    unclaimed_bytes = sum(r.end - r.start for r in us.unclaimed)
-    unclaimable_bytes = sum(r.end - r.start
-                            for u in us.by_status("unclaimable")
-                            for r in u.regions if r.section in CODE_SECTIONS)
-    g = rep.measures
-
-    deltas = []
-    for name, entry in registry.load_annotations(root).items():
-        if entry.get("documented_diffs"):
-            deltas.append({
-                "unit": name,
-                "bytes": len(entry["documented_diffs"]),
-                "note": entry.get("diff_note", ""),
-                "evidence": entry.get("evidence", ""),
-            })
+    measured_matched = sum(lb.matched for lb in progress.by_language)
+    deltas = [{"unit": str(u.name), "bytes": len(u.documented_diffs),
+               "note": u.diff_note, "evidence": u.claim.evidence}
+              for u in us.units if u.documented_diffs]
 
     stale = _stale_oracle(root, rep_path)
-    dol_sha = None
-    dol_path = root / "build/GFEE01/main.dol"
-    if dol_path.exists():
-        dol_sha = hashlib.sha1(dol_path.read_bytes()).hexdigest()
-
-    seal_path = root / "config/GFEE01/build.sha1"
-    # sha1sum-style line: "<sha1>  build/GFEE01/main.dol"; the token is the
-    # sha, the rest is the pinned path.
-    build_sha = seal_path.read_text().split()[0] if seal_path.exists() \
-        else None
-    if dol_sha and build_sha:
-        seal = {"state": "match" if dol_sha == build_sha else "drifted",
-                "build_sha1": build_sha}
-    else:
-        seal = {"state": "unknown", "build_sha1": build_sha}
+    seal = us.seal
+    tiling = progress.tiling
 
     handoff = commits.handoff(root, "main")
     head_v = commits.head_verdict(root)
 
     unclaimed = [{"section": r.section, "start": f"0x{r.start:X}",
-                  "end": f"0x{r.end:X}", "size": r.end - r.start}
-                 for r in sorted(us.unclaimed, key=lambda r: -(r.end - r.start))]
+                  "end": f"0x{r.end:X}", "size": r.size}
+                 for r in sorted(us.unclaimed, key=lambda r: -r.size)]
 
     payload = {
-        "matched_code": int(g.get("matched_code", 0)),
-        "total_code": int(g.get("total_code", 0)),
+        "matched_code": rep.matched_code,
+        "total_code": rep.total_code,
         "progress": progress_model.as_dict(progress),
         "consistency": {
             "measured_matched": measured_matched,
-            "report_delta": measured_matched - int(g.get("matched_code", 0)),
-            "claimed_code_bytes": claimed,
-            "unclaimed_code_bytes": unclaimed_bytes,
-            "unclaimable_code_bytes": unclaimable_bytes,
-            "tiled_code_bytes": claimed + unclaimed_bytes + unclaimable_bytes,
-            "objdiff_total_delta": claimed + unclaimed_bytes
-            + unclaimable_bytes - int(g.get("total_code", 0)),
+            "report_delta": measured_matched - rep.matched_code,
+            "claimed_code_bytes": tiling.claimed,
+            "unclaimed_code_bytes": tiling.unclaimed,
+            "unclaimable_code_bytes": tiling.unclaimable,
+            "tiled_code_bytes": tiling.tiled,
+            "objdiff_total_delta": tiling.delta,
         },
         "breakdown": breakdown,
-        "parked": [{"unit": u.name,
-                    "regions": [{"section": r.section, "start": f"0x{r.start:X}",
-                                 "end": f"0x{r.end:X}", "size": r.end - r.start}
-                                for r in u.regions],
-                    "reason": u.note, "evidence": u.evidence}
-                   for u in us.by_status("parked")],
-        "unclaimable": [{"unit": u.name,
-                         "regions": [{"section": r.section,
-                                      "start": f"0x{r.start:X}",
-                                      "end": f"0x{r.end:X}",
-                                      "size": r.end - r.start}
-                                     for r in u.regions],
-                         "reason": u.note, "evidence": u.evidence}
-                        for u in us.by_status("unclaimable")],
+        "parked": [{"unit": str(u.name),
+                    "regions": _regions(u.claim.regions),
+                    "reason": u.claim.note, "evidence": u.claim.evidence}
+                   for u in us.by_disposition(Disposition.PARKED)],
+        "unclaimable": [{"unit": str(u.name),
+                         "regions": _regions(u.claim.regions),
+                         "reason": u.claim.note, "evidence": u.claim.evidence}
+                        for u in us.by_disposition(Disposition.UNCLAIMABLE)],
         "documented_deltas": deltas,
         "unclaimed": unclaimed,
         "stale": stale,
-        "dol_sha": dol_sha,
-        "seal": seal,
+        "dol_sha": str(seal.dol_sha1) if seal.dol_sha1 else None,
+        "seal": {"state": seal.state.value,
+                 "build_sha1": str(seal.build_sha1) if seal.build_sha1 else None},
         "handoff": handoff,
         "head_verdict": head_v,
         "hooks_installed": commits.hooks_installed(root),
@@ -206,43 +173,8 @@ def _b(n: int) -> str:
     return f"{n:,}B"
 
 
-def _units(n: int) -> str:
-    return f"{n} unit" + ("" if n == 1 else "s")
-
-
 def _region(r: dict) -> str:
     return (f"{r['section']} {r['start']}-{r['end']}  {_b(r['size']).rjust(10)}")
-
-
-def _resolve_unit(us, symbols: dict, query: str):
-    """A query resolves as: exact unit name or path stem, then a VMA
-    literal, then a symbol name via its VMA. The symbol fallback is the
-    /match pick-time need: fn_8002CBDC has no unit of its own, it lives
-    inside the landed claim game/map_8002887C.s (auto_03_8002887C, DECISIONS row 116).
-    Returns (unit, how, vma)."""
-    for u in us.units:
-        if query in (u.name, u.name.rsplit("/", 1)[-1],
-                     report.stem(u.name),
-                     report.stem(u.name).rsplit("/", 1)[-1]):
-            return u, "exact name", None
-    vma = None
-    how = None
-    if query.lower().startswith("0x"):
-        try:
-            vma = int(query, 16)
-            how = f"VMA 0x{vma:X}"
-        except ValueError:
-            return None, None, None
-    if vma is None and query in symbols:
-        section, sym_vma, size = symbols[query]
-        vma = sym_vma
-        how = f"symbol {query} = .{section}:0x{sym_vma:X} (size 0x{size:X})"
-    if vma is None:
-        return None, None, None
-    for u in us.units:
-        if any(r.start <= vma < r.end for r in u.regions):
-            return u, how, vma
-    return None, how, vma
 
 
 def _delta_vmas(root: Path, offsets) -> list[int]:
@@ -267,54 +199,58 @@ def _decisions_mentions(root: Path, needles) -> list:
 
 
 def unit_payload(root: Path, query: str) -> dict | None:
-    """The --unit payload: resolution, claims, measurement, DECISIONS rows.
+    """The --unit payload: the three axes, claims, and DECISIONS rows.
     None when the query resolves to nothing; the caller owns that exit."""
-    us, rep = _load_model(root)
+    us, _ = _load_model(root)
     sym_path = root / "config/GFEE01/symbols.txt"
     symbols = load_symbols(sym_path) if sym_path.exists() else {}
-    u, how, vma = _resolve_unit(us, symbols, query)
-    if u is None:
+    res = unit_model.resolve(us, query, symbols)
+    if res is None:
         return None
-    regions = [{"section": r.section, "start": f"0x{r.start:X}",
-                "end": f"0x{r.end:X}", "size": r.end - r.start}
-               for r in u.regions]
-    p = {"unit": u.name, "state": u.status, "resolved_via": how,
-         "regions": regions,
-         "claimed_bytes": sum(r["size"] for r in regions)}
-    m = rep.unit(report.stem(u.name))
-    if m is not None and u.status in ("matched", "partial") \
-            and m.fuzzy_match_percent is not None:
-        p["measured"] = {"percent": m.fuzzy_match_percent,
-                         "matched_code": m.matched_code,
-                         "source": "build/GFEE01/report.json"}
-    ann = registry.load_annotations(root).get(u.name, {})
-    if ann.get("documented_diffs"):
-        offs = ann["documented_diffs"]
+    u = res.unit
+    p = {"unit": str(u.name),
+         "claim": u.claim.disposition.value,
+         "resolved_via": res.how,
+         "regions": _regions(u.claim.regions),
+         "claimed_bytes": u.claim.code_bytes,
+         "measure": measure_dict(u.measure),
+         "verdict": {"state": u.verdict.value,
+                     "basis": render.verdict_basis(us.seal)}}
+    if u.documented_diffs:
         p["documented_delta"] = {
-            "bytes": len(offs),
-            "file_offsets": [f"0x{o:X}" for o in offs],
-            "vmas": [f"0x{v:X}" for v in _delta_vmas(root, offs)],
-            "note": ann.get("diff_note", "")}
-    needles = [query, u.name, report.stem(u.name)]
-    if vma is not None:
-        needles.append(f"0x{vma:X}")
+            "bytes": len(u.documented_diffs),
+            "file_offsets": [f"0x{o:X}" for o in u.documented_diffs],
+            "vmas": [f"0x{v:X}"
+                     for v in _delta_vmas(root, u.documented_diffs)],
+            "note": u.diff_note}
+    needles = [query, str(u.name), str(report_stem(u.name))]
+    if res.vma is not None:
+        needles.append(f"0x{res.vma:X}")
     p["decisions_rows"] = [{"row": n, "text": what}
                            for n, what in _decisions_mentions(root, needles)]
     return p
 
 
+def _measure_text(m: dict) -> str:
+    if m["kind"] in ("exact", "partial"):
+        return (f"{m['kind']} {m['percent']:.3f}% "
+                f"({m['matched']:,} of {m['total']:,})")
+    if m["kind"] == "data-only":
+        return "data-only (no code bytes)"
+    return f"unmeasured ({m['reason']})"
+
+
 def render_unit(p: dict) -> str:
     lines = [f"Unit: {p['unit']}",
-             f"  state: {p['state']}  (resolved via {p['resolved_via']})"]
+             f"  claim: {p['claim']}  (resolved via {p['resolved_via']})",
+             f"  measure: {_measure_text(p['measure'])}  "
+             f"[basis: {p['measure']['basis']}]",
+             f"  verdict: {p['verdict']['state']}  "
+             f"[basis: {p['verdict']['basis']}]"]
     for r in p["regions"]:
         lines.append("  " + _region(r))
     if p["claimed_bytes"]:
         lines.append(f"  bytes: {_b(p['claimed_bytes'])} claimed")
-    if "measured" in p:
-        m = p["measured"]
-        lines.append(f"  measured: {m['percent']:.3f}% "
-                     f"({m['matched_code']} matched bytes; "
-                     f"{m['source']})")
     if "documented_delta" in p:
         d = p["documented_delta"]
         lines.append(
@@ -365,7 +301,7 @@ def render_text(model: Status) -> str:
     out.append("Breakdown:")
     for status in STATUS_ORDER:
         b = m["breakdown"][status]
-        line = f"  {status.upper():<8} {_units(b['units']):>9}"
+        line = f"  {status.upper():<11} {b['units']:>4} units"
         if status == "dead":
             line += "  (absent from the DOL by design)"
         elif status == "unclaimable":
@@ -474,7 +410,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--update-readme", action="store_true",
                     help="rewrite the README.md status block")
     ap.add_argument("--unit", metavar="NAME|VMA|SYMBOL",
-                    help="resolve one unit: its claim, state, bytes, "
+                    help="resolve one unit: claim, measure, verdict, bytes, "
                          "and DECISIONS rows that mention it (exits 2 "
                          "naming the query when it resolves to nothing)")
     args = ap.parse_args(argv)

@@ -41,9 +41,15 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import dol, inputs, registry, report, worktree
+from tools.fe9 import dol, inputs, report, worktree
+from tools.fe9.model import unit as unit_model
+from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
-from tools.fe9.model.parse import registered_sources as _registered_sources
+from tools.fe9.model.measure import DataOnly, Exact, Partial, Unmeasured
+from tools.fe9.model.parse import (
+    read_splits,
+    registered_sources as _registered_sources,
+)
 
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
@@ -126,42 +132,47 @@ def lane2_dol_identity(ctx) -> Lane:
                 if rc == 0 else "relink verdict FAILED", out)
 
 
+def _percent(measure) -> str:
+    if isinstance(measure, (Exact, Partial)):
+        return f"{measure.percent:.2f}%"
+    return "no code measure"
+
+
 def lane3_claimed_units(ctx) -> Lane:
-    rep = ctx["report"]
-    statuses = {report.stem(u.name): u.status for u in registry.load(ROOT).units}
-    src_ext = _registered_source_ext()
-    at_100, partials, unmeasured, asm_ok = [], [], [], []
-    for u in rep.claimed:
-        if u.fuzzy_match_percent is None:
+    """Registered units by measure class. Sub-100 fuzzy is informational:
+    objdiff counts relocated words (DECISIONS row 185) and pre-seal C units
+    score 90-99.9 while relink-exact. Any real byte mismatch fails lane 2
+    first, so this lane's teeth are the no-measure check below."""
+    us = unit_model.load(ROOT, ctx["report"])
+    at_100, partials, data_only, unmeasured, sub_100 = [], [], [], [], []
+    for u in us.by_disposition(Disposition.REGISTERED):
+        if isinstance(u.measure, Unmeasured):
             unmeasured.append(u)
-            continue
-        st = statuses.get(u.name)
-        if st == "partial":
+        elif u.documented_diffs:
             partials.append(u)
-        elif u.fuzzy_match_percent == 100.0:
+        elif isinstance(u.measure, DataOnly):
+            data_only.append(u)
+        elif isinstance(u.measure, Exact):
             at_100.append(u)
         else:
-            # Sub-100 fuzzy is informational: objdiff counts relocated
-            # words (DECISIONS row 185) and pre-seal C units score 90-99.9
-            # while relink-exact. Any real byte mismatch fails lane 2
-            # first, so this lane's teeth are the no-measure check below.
-            asm_ok.append(u)
-    lines = [f"{len(at_100)} claimed units at 100%"]
-    lines += [f"documented partial: {u.name} {u.fuzzy_match_percent:.2f}% "
+            sub_100.append(u)
+    lines = [f"{len(at_100)} registered units exact"]
+    lines += [f"documented partial: {u.name} {_percent(u.measure)} "
               f"(units.toml documented_diffs)" for u in partials]
-    lines += [f"no measure (parked/auto claim, by design): {u.name}"
+    lines += [f"data-only (no code bytes): {u.name}" for u in data_only]
+    lines += [f"no measure (report.json has no unit): {u.name}"
               for u in unmeasured]
     lines += [f"sub-100 (informational, objdiff counting; "
               f"bytes proven by lane 2): {u.name} "
-              f"{u.fuzzy_match_percent:.2f}%" for u in asm_ok]
+              f"{_percent(u.measure)}" for u in sub_100]
     ev = "\n".join(lines)
-    if any(statuses.get(u.name) == "matched" for u in unmeasured):
-        return Lane(3, "FAIL", "registered matched units with no measure "
+    if unmeasured:
+        return Lane(3, "FAIL", "registered units with no measure "
                                "(stale report: run ninja)", ev)
-    return Lane(3, "PASS", f"{len(at_100)} at 100%, {len(partials)} "
-                           f"documented partial(s), {len(unmeasured)} "
-                           f"unmeasured by design, {len(asm_ok)} sub-100 "
-                           "informational (objdiff counting)", ev)
+    return Lane(3, "PASS", f"{len(at_100)} exact, {len(partials)} "
+                           f"documented partial(s), {len(data_only)} "
+                           f"data-only, {len(sub_100)} sub-100 informational "
+                           "(objdiff counting)", ev)
 
 
 def _carve_attribution(ctx, base_rep):
@@ -177,12 +188,11 @@ def _carve_attribution(ctx, base_rep):
     of (base_unit, covered, residual, fuzzy) where fuzzy is the asm
     matched_code deficit the credit absorbed (row 185).
     """
-    from tools.fe9.registry import parse_splits
     base_src = ctx["wt"] if ctx["wt"] else ROOT
-    base_regions = {report.stem(name): regions
-                    for name, regions in parse_splits(base_src).items()}
-    head_regions = {report.stem(name): regions
-                    for name, regions in parse_splits(ROOT).items()}
+    base_regions = {report.stem(name): regions for name, regions in
+                    read_splits(base_src / "config/GFEE01/splits.txt").items()}
+    head_regions = {report.stem(name): regions for name, regions in
+                    read_splits(ROOT / "config/GFEE01/splits.txt").items()}
     sources = _registered_sources()
     head_by_stem = {}
     for u in ctx["report"].units:

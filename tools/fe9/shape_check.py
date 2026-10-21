@@ -35,7 +35,7 @@ import struct
 import sys
 from pathlib import Path
 
-from tools.fe9 import registry
+from tools.fe9.model.parse import read_splits
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SYMBOLS = "config/GFEE01/symbols.txt"
@@ -71,7 +71,6 @@ def object_functions(obj_path: Path) -> dict[str, list[int]]:
     symtab = next((s for s in secs if s["sname"] == ".symtab"), None)
     if symtab is None:
         return {}
-    strtab = secs[symtab["link"]]
     out: dict[str, list[tuple[int, int]]] = {}
     for i in range(symtab["size"] // 16):
         off = symtab["off"] + i * 16
@@ -110,7 +109,7 @@ def dol_functions(root: Path, unit: str,
 
 
 def check(obj_path: Path, unit: str, root: Path) -> tuple[str, str]:
-    splits = registry.parse_splits(root)
+    splits = read_splits(root / "config/GFEE01/splits.txt")
     code_regions = [r for r in splits.get(unit, ())
                     if r.section in _CODE_SECTIONS]
     if not code_regions:

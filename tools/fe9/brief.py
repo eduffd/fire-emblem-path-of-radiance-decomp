@@ -23,48 +23,34 @@ import json
 import sys
 from pathlib import Path
 
-from tools.fe9 import registry, report, status
+from tools.fe9 import report, status
+from tools.fe9.model import unit as unit_model
+from tools.fe9.model.measure import as_dict as measure_dict
 
 
 def _sz(n: int) -> str:
     return f"{n} B (0x{n:X})"
 
 
-def _load(root: Path) -> tuple[dict | None, registry.UnitSet]:
+def _load(root: Path) -> tuple[dict | None, unit_model.UnitSet]:
     """The status model when its measurements exist, else None, plus the
-    registry join (claim rows, statuses) which stands alone."""
+    unit join (claims, measures, verdicts) which stands alone."""
     try:
         m = status.derive(root).payload
     except SystemExit:
         m = None
-    return m, registry.load(root)
+    rep_path = root / "build/GFEE01/report.json"
+    rep = report.Report.load(rep_path) if rep_path.exists() else None
+    return m, unit_model.load(root, rep)
 
 
-def _unclaimed_list(m: dict | None, us: registry.UnitSet) -> list[dict]:
+def _unclaimed_list(m: dict | None, us: unit_model.UnitSet) -> list[dict]:
     if m is not None and "unclaimed" in m:
         return m["unclaimed"]
-    regions = sorted(us.unclaimed, key=lambda r: -(r.end - r.start))
+    regions = sorted(us.unclaimed, key=lambda r: -r.size)
     return [{"section": r.section, "start": f"0x{r.start:X}",
              "end": f"0x{r.end:X}", "size": r.end - r.start}
             for r in regions]
-
-
-def _resolve(us: registry.UnitSet, query: str):
-    """Unit by name or path stem, else 0xVMA inside one of its claims."""
-    for u in us.units:
-        if query in (u.name, u.name.rsplit("/", 1)[-1],
-                     u.name.rsplit(".", 1)[0],
-                     u.name.rsplit("/", 1)[-1].rsplit(".", 1)[0]):
-            return u
-    if query.lower().startswith("0x"):
-        try:
-            vma = int(query, 16)
-        except ValueError:
-            return None
-        for u in us.units:
-            if any(r.start <= vma < r.end for r in u.regions):
-                return u
-    return None
 
 
 def _check_staged(root: Path, paths: list[str]) -> list[dict]:
@@ -102,22 +88,20 @@ def brief(root: Path, query: str) -> dict:
                              f"(largest first); run --list")
         g = gaps[n - 1]
         return {"kind": "gap", "index": n, "gap": g}
-    u = _resolve(us, query)
-    if u is None:
+    res = unit_model.resolve(us, query)
+    if res is None:
         raise SystemExit(
             f"brief: {query!r} resolves to no unit or gap; try --list")
+    u = res.unit
     regions = [{"section": r.section, "start": f"0x{r.start:X}",
-                "end": f"0x{r.end:X}", "size": r.end - r.start}
-               for r in u.regions]
-    out = {"kind": "unit", "unit": u.name, "status": u.status,
-           "claims": regions,
-           "claimed_bytes": sum(r["size"] for r in regions)}
+                "end": f"0x{r.end:X}", "size": r.size}
+               for r in u.claim.regions]
+    out = {"kind": "unit", "unit": str(u.name),
+           "claim": u.claim.disposition.value,
+           "claims": regions, "claimed_bytes": u.claim.code_bytes,
+           "measure": measure_dict(u.measure),
+           "verdict": u.verdict.value}
     if m is not None:
-        r = report.Report.load(root / "build/GFEE01/report.json")
-        mu = r.unit(report.stem(u.name))
-        if mu is not None and mu.fuzzy_match_percent is not None:
-            out["measured"] = {"percent": mu.fuzzy_match_percent,
-                               "matched_code": mu.matched_code}
         out.update({k: m[k] for k in ("dol_sha", "seal", "caveat")
                     if k in m})
     else:
@@ -134,17 +118,22 @@ def render(o: dict) -> str:
                      f"{g['section']} {g['start']}-{g['end']}")
         lines.append(f"  size {_sz(g['size'])}")
         return "\n".join(lines)
-    lines.append(f"  unit: {o['unit']}  status: {o['status']}")
+    lines.append(f"  unit: {o['unit']}  claim: {o['claim']}")
     for r in o["claims"]:
         lines.append(f"  claim {r['section']} {r['start']}-{r['end']}"
                      f"  size {_sz(r['size'])}")
     if o["claims"]:
         lines.append(f"  total claimed {_sz(o['claimed_bytes'])}")
-    if "measured" in o:
-        mu = o["measured"]
-        lines.append(f"  measured {mu['percent']:.3f}% "
-                     f"({mu['matched_code']} matched bytes) "
-                     "[build/GFEE01/report.json]")
+    mu = o["measure"]
+    if mu["kind"] in ("exact", "partial"):
+        measure = (f"{mu['kind']} {mu['percent']:.3f}% "
+                   f"({mu['matched']:,} of {mu['total']:,})")
+    elif mu["kind"] == "data-only":
+        measure = "data-only (no code bytes)"
+    else:
+        measure = f"unmeasured ({mu['reason']})"
+    lines.append(f"  measure: {measure}  [basis: {mu['basis']}]")
+    lines.append(f"  verdict: {o['verdict']}")
     if "dol_sha" in o:
         state = o.get("seal", {}).get("state", "unknown")
         lines.append(f"  dol sha1 {o['dol_sha']}  (seal: {state})")
@@ -155,10 +144,10 @@ def render(o: dict) -> str:
     return "\n".join(lines)
 
 
-def render_list(m: dict | None, us: registry.UnitSet) -> str:
+def render_list(m: dict | None, us: unit_model.UnitSet) -> str:
     lines = ["UNITS (dispatch-relevant lists; details: status --json)"]
     if m is not None and "breakdown" in m:
-        for sname in ("matched", "partial", "parked", "auto", "dead",
+        for sname in ("registered", "parked", "auto", "dead",
                       "unclaimable"):
             names = [u["unit"] for u in m["parked"]] if sname == "parked" \
                 else None
@@ -175,11 +164,12 @@ def render_list(m: dict | None, us: registry.UnitSet) -> str:
     else:
         counts: dict[str, int] = {}
         for u in us.units:
-            counts[u.status] = counts.get(u.status, 0) + 1
+            key = u.claim.disposition.value
+            counts[key] = counts.get(key, 0) + 1
         for sname, n in sorted(counts.items()):
             lines.append(f"  {sname.upper():<12} {n:>4}")
         for i, r in enumerate(sorted(us.unclaimed,
-                                     key=lambda r: -(r.end - r.start)), 1):
+                                     key=lambda r: -r.size), 1):
             lines.append(f"    gap:{i} {r.section} 0x{r.start:X}-0x{r.end:X}"
                          f"  size {_sz(r.end - r.start)}")
     return "\n".join(lines)

@@ -71,7 +71,3 @@ def language_of(source: Source) -> Language:
     if isinstance(source, AsmSource):
         return Language.ASM
     return Language.NONE
-
-
-def label(source: Source) -> str:
-    return language_of(source).value

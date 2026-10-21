@@ -39,7 +39,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from tools.fe9 import registry
+from tools.fe9.model.parse import load_annotations
 
 _ROOT = Path(__file__).resolve().parents[2]
 _DOL = "orig/GFEE01/sys/main.dol"
@@ -83,7 +83,7 @@ def _source_carries_banner(root: Path, source: str, banner: str) -> str | None:
 
 def banner_check(root: Path, modules: list[str]) -> tuple[int, int]:
     """Prints one verdict line per module. Returns (mismatches, checked)."""
-    ann = registry.load_annotations(root)
+    ann = load_annotations(root)
     groups = {k[len("vintage."):]: e for k, e in ann.items()
               if e.get("group") == "vintage" and "banner_vma" in e}
     if modules:

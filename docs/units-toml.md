@@ -30,10 +30,10 @@ Keys are the exact path form used in `splits.txt`/`configure.py`
 ## What does NOT belong here
 
 - Claimed regions or section bounds: that is `splits.txt`'s job; encoding
-  them here creates a third registry that will drift.
+  them here creates a second claim owner that will drift.
 - Sizes, percentages, function counts: `report.json` owns measurements.
-- Registration state: `configure.py` owns it; registry.py derives status
-  from the join, never from this file.
+- Registration state: `configure.py` owns it; `tools/fe9/model/unit.py`
+  derives the claim from the join, never from this file.
 - Anything without an evidence pointer.
 
 If you are about to add a region or a number to this file, stop: derive it

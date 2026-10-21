@@ -16,10 +16,12 @@ cases). The progress case pins the live join's invariants: the predicate
 share is smaller than the DOL objdiff measure because assembly contributes
 matched bytes, the classes sum to the registered units, and the tiling
 delta is the relocated-word difference. The render case pins one labeled
-progress block with a basis on every percent.
+progress block with a basis on every percent. The unit case pins the three
+axes on the live contradiction: fn_80243FB8 is registered, measures partial
+98.741% with 0 of 2,764 bytes, and is relink-proven.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,progress,render]
+       [--only ids,language,splits,measure,progress,render,unit]
 """
 import argparse
 import sys
@@ -61,8 +63,16 @@ from tools.fe9.model.parse import (
     read_splits,
     registered_sources,
 )
+from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.progress import as_dict, build as build_progress
 from tools.fe9.model.render import progress_lines, readme_block
+from tools.fe9.model.unit import load as load_units, resolve
+from tools.fe9.model.verdict import (
+    Seal,
+    SealState,
+    UnitVerdict,
+    verdict_of,
+)
 
 REPO = Path(__file__).resolve().parents[3]
 SPLITS = REPO / "config/GFEE01/splits.txt"
@@ -287,10 +297,15 @@ def check_measure():
             "0 matched bytes of 2,764")
 
 
+def _live_units():
+    from tools.fe9 import report
+    rep = report.Report.load(REPORT)
+    return load_units(REPO, rep), rep
+
+
 def _live_progress():
-    from tools.fe9 import registry, report
-    return build_progress(registry.load(REPO), report.Report.load(REPORT),
-                          registered_sources(_config()))
+    us, rep = _live_units()
+    return build_progress(us, rep)
 
 
 def check_progress():
@@ -366,6 +381,75 @@ def check_render():
             "README has the predicate, C share, and AUTO backlog")
 
 
+def check_unit():
+    us, rep = _live_units()
+    registered = us.by_disposition(Disposition.REGISTERED)
+    _require(len(registered) == 1253,
+             f"registered units {len(registered)}, want 1,253")
+    _require(not hasattr(rep, "claimed"),
+             "report.claimed is back; the unit join is the claim owner")
+    for disposition, want in ((Disposition.AUTO, 20), (Disposition.PARKED, 2),
+                              (Disposition.DEAD, 11),
+                              (Disposition.UNCLAIMABLE, 2)):
+        got = len(us.by_disposition(disposition))
+        _require(got == want,
+                 f"{disposition.value} units {got}, want {want}")
+
+    by = {str(u.name): u for u in us.units}
+    u = by["DolphinSDK/THPMovieEngine/fn_80243FB8.s"]
+    _require(u.claim.disposition is Disposition.REGISTERED,
+             f"fn_80243FB8 claim is {u.claim.disposition}")
+    _require(isinstance(u.measure, Partial)
+             and abs(u.measure.percent - 98.741) < 0.0005
+             and u.measure.matched == 0 and u.measure.total == 2764,
+             f"fn_80243FB8 measure is {u.measure!r}")
+    _require(u.verdict is UnitVerdict.RELINK_PROVEN,
+             f"fn_80243FB8 verdict is {u.verdict}")
+
+    _require(all(u.source is not None for u in registered),
+             "a registered unit has no source option")
+    _require(all(u.verdict is UnitVerdict.RELINK_PROVEN
+                 for u in registered),
+             "a registered unit is not relink-proven under a matching seal")
+    _require(all(u.verdict is UnitVerdict.BY_DESIGN
+                 for u in us.units
+                 if u.claim.disposition is not Disposition.REGISTERED),
+             "a non-registered claim is not by-design")
+
+    drift = Seal(SealState.DRIFTED, Sha1("0" * 40), Sha1("1" * 40))
+    _require(verdict_of(u.claim, drift) is UnitVerdict.NOT_PROVEN,
+             "a registered unit under a drifted seal is not not-proven")
+
+    _raises(ValueError, lambda: Claim(Disposition.DEAD, (u.claim.regions[0],)),
+            ["dead unit claims no regions"])
+    _raises(ValueError, lambda: Claim(Disposition.REGISTERED), ["needs a claim"])
+    _raises(ValueError,
+            lambda: Claim(Disposition.UNCLAIMABLE,
+                          (u.claim.regions[0], u.claim.regions[0])),
+            ["exactly one region"])
+
+    for query in ("DolphinSDK/THPMovieEngine/fn_80243FB8.s",
+                  "DolphinSDK/THPMovieEngine/fn_80243FB8",
+                  "fn_80243FB8.s", "main/DolphinSDK/THPMovieEngine/fn_80243FB8",
+                  "0x80243FB8"):
+        res = resolve(us, query)
+        _require(res is not None and res.unit is u,
+                 f"resolve({query!r}) did not reach fn_80243FB8")
+    from tools.o2dol import load_symbols
+    syms = load_symbols(REPO / "config/GFEE01/symbols.txt")
+    res = resolve(us, "fn_8002CBDC", syms)
+    _require(res is not None
+             and res.how.startswith("symbol fn_8002CBDC")
+             and str(res.unit.name) == "game/map_80028C90.s",
+             f"symbol fn_8002CBDC resolved to "
+             f"{None if res is None else (res.unit.name, res.how)}")
+    _require(resolve(us, "fn_8002CBDC", {}) is None,
+             "a symbol name resolved without a symbols table")
+    return ("1,253 registered relink-proven; fn_80243FB8 registered, "
+            "partial 98.741% (0 of 2,764), relink-proven; parked/dead/"
+            "unclaimable by-design; one resolver reaches it five ways")
+
+
 FIXTURES = [
     ("ids", check_ids),
     ("language", check_language),
@@ -373,6 +457,7 @@ FIXTURES = [
     ("measure", check_measure),
     ("progress", check_progress),
     ("render", check_render),
+    ("unit", check_unit),
 ]
 
 
@@ -401,7 +486,8 @@ def run(names=None):
         (ev / f"fixture-{name}.txt").write_text(msg + "\n")
         summary.append(line)
     verdict = ("model-fixtures GREEN: typed ids, source-owned language, "
-               "strict splits, measure classes, predicate progress"
+               "strict splits, measure classes, predicate progress, "
+               "one unit join"
                if ok_all else "model-fixtures RED")
     print(verdict)
     (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
