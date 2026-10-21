@@ -13,8 +13,9 @@ need to exist" contract.
 """
 import json
 import re
-import tomllib
 from pathlib import Path
+
+import tomllib
 
 from tools.fe9.model.ids import Region, UnitId, Vma, report_stem
 from tools.fe9.model.language import Source, parse_source

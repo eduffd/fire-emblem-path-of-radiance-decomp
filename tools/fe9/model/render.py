@@ -106,18 +106,18 @@ def readme_block(progress: Progress) -> str:
     out = [
         README_RULE,
         "",
-        f"C/C++ predicate share: **{_b(p.source_matched)} / "
-        f"{_b(p.dol_total)} DOL code bytes ({p.percent:.2f}%)**, basis "
-        f"objdiff `matched_code` (`build/GFEE01/report.json`). "
-        f"Assembly-side remainder: **{_b(p.asm_remaining)} "
-        f"({p.asm_percent:.2f}%)**, basis DOL code bytes minus C/C++ "
-        f"matched.",
+        (f"C/C++ predicate share: **{_b(p.source_matched)} / "
+         f"{_b(p.dol_total)} DOL code bytes ({p.percent:.2f}%)**, basis "
+         f"objdiff `matched_code` (`build/GFEE01/report.json`). "
+         f"Assembly-side remainder: **{_b(p.asm_remaining)} "
+         f"({p.asm_percent:.2f}%)**, basis DOL code bytes minus C/C++ "
+         f"matched."),
         "",
-        f"Registered source: **{c.files + cpp.files:,} C/C++ units** and "
-        f"**{asm.files:,} assembly units** "
-        f"(`configure.py` source option). Measures: {m.exact:,} exact, "
-        f"{m.partial:,} partial ({m.partial_proven:,} relink-proven), "
-        f"{m.data_only:,} data-only.",
+        (f"Registered source: **{c.files + cpp.files:,} C/C++ units** and "
+         f"**{asm.files:,} assembly units** "
+         f"(`configure.py` source option). Measures: {m.exact:,} exact, "
+         f"{m.partial:,} partial ({m.partial_proven:,} relink-proven), "
+         f"{m.data_only:,} data-only."),
         "",
         f"AUTO backlog: **{progress.auto_units} units / "
         f"{_b(progress.auto_bytes)} claimed**. " + _tiling_line(progress),

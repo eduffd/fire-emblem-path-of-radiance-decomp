@@ -18,8 +18,8 @@ from tools.fe9.model.ids import (
 )
 from tools.fe9.model.language import (
     AsmSource,
-    CSource,
     CppSource,
+    CSource,
     Language,
     NoSource,
     Source,
@@ -35,9 +35,11 @@ from tools.fe9.model.measure import (
     Partial,
     Unmeasured,
     UnmeasuredReason,
-    as_dict as measure_dict,
     matched_bytes,
     measure_of,
+)
+from tools.fe9.model.measure import (
+    as_dict as measure_dict,
 )
 from tools.fe9.model.parse import (
     ConfigError,
@@ -61,8 +63,8 @@ from tools.fe9.model.verdict import (
 )
 
 __all__ = [
-    "AsmSource",
     "CODE_SECTIONS",
+    "AsmSource",
     "CSource",
     "Claim",
     "ConfigError",

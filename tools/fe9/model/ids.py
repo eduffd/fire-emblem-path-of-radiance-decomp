@@ -9,6 +9,7 @@ zero-length claim (``start == end``) is legal: the live tree has one at
 """
 import re
 from dataclasses import dataclass
+from typing import Self
 
 _SECTION = re.compile(r"^\.?[A-Za-z_]\w*$")
 _SHA1 = re.compile(r"^[0-9A-Fa-f]{40}$")
@@ -22,7 +23,7 @@ CODE_SECTIONS = (".init", ".text")
 class Vma(int):
     """A DOL virtual address."""
 
-    def __new__(cls, value: int) -> "Vma":
+    def __new__(cls, value: int) -> Self:
         if isinstance(value, bool) or not isinstance(value, int):
             raise TypeError(f"VMA must be an int, got {type(value).__name__}")
         if not 0 <= value <= _MAX_VMA:
@@ -36,7 +37,7 @@ class Vma(int):
 class UnitId(str):
     """A splits.txt unit name, without its header colon."""
 
-    def __new__(cls, text: str) -> "UnitId":
+    def __new__(cls, text: str) -> Self:
         if not isinstance(text, str) or not text:
             raise ValueError("unit id must be a non-empty string")
         if any(c.isspace() for c in text):
@@ -49,7 +50,7 @@ class UnitId(str):
 class ReportStem(str):
     """A report.json unit name (``main/<path without extension>``)."""
 
-    def __new__(cls, text: str) -> "ReportStem":
+    def __new__(cls, text: str) -> Self:
         if not isinstance(text, str) or not text.startswith("main/"):
             raise ValueError(f"report stem {text!r} must start with 'main/'")
         return str.__new__(cls, text)
@@ -63,7 +64,7 @@ def report_stem(unit_name: str) -> ReportStem:
 class SourcePath(str):
     """A source file path as configure.py records it."""
 
-    def __new__(cls, text: str) -> "SourcePath":
+    def __new__(cls, text: str) -> Self:
         if not isinstance(text, str) or not text:
             raise ValueError("source path must be a non-empty string")
         if "\n" in text or "\r" in text:
@@ -74,7 +75,7 @@ class SourcePath(str):
 class Sha1(str):
     """A 40-hex-digit SHA-1."""
 
-    def __new__(cls, text: str) -> "Sha1":
+    def __new__(cls, text: str) -> Self:
         if not isinstance(text, str) or not _SHA1.fullmatch(text):
             raise ValueError(f"sha1 {text!r} is not 40 hex digits")
         return str.__new__(cls, text)
