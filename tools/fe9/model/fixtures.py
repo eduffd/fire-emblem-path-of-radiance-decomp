@@ -411,8 +411,8 @@ def check_render():
 def check_unit():
     us, rep = _live_units()
     registered = us.by_disposition(Disposition.REGISTERED)
-    _require(len(registered) == 1298,
-             f"registered units {len(registered)}, want 1,298")
+    _require(len(registered) == 1299,
+             f"registered units {len(registered)}, want 1,299")
     _require(not hasattr(rep, "claimed"),
              "report.claimed is back; the unit join is the claim owner")
     for disposition, want in ((Disposition.AUTO, 17), (Disposition.PARKED, 3),
@@ -472,7 +472,7 @@ def check_unit():
              f"{None if res is None else (res.unit.name, res.how)}")
     _require(resolve(us, "fn_8002CBDC", {}) is None,
              "a symbol name resolved without a symbols table")
-    return ("1,298 registered relink-proven; fn_80243FB8 registered, "
+    return ("1,299 registered relink-proven; fn_80243FB8 registered, "
             "partial 98.741% fuzzy (0 of 2,764 matched_code bytes), "
             "relink-proven; parked/dead/"
             "unclaimable by-design; one resolver reaches it five ways")

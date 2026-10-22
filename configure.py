@@ -474,6 +474,7 @@ def build_config(args=None) -> ProjectConfig:
             "cflags": cflags_game,
             "progress_category": "game",
             "objects": [
+                Object(Matching, "game/data_802832E0.s"),
                 Object(Matching, "game/fn_80055C70.c"),
                 Object(Matching, "game/fn_80006258.c"),
                 Object(Matching, "game/fn_800056A0.c"),
