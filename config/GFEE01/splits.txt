@@ -476,7 +476,7 @@ game/btlanm_80036998.s:
 game/fn_80036EAC.c:
 	.text       start:0x80036EAC end:0x80036F5C
 
-game/btlanm_80036F5C.s:
+game/btlanm_80036F5C.c:
 	.text       start:0x80036F5C end:0x80036FC4
 
 game/fn_80036FC4.c:
