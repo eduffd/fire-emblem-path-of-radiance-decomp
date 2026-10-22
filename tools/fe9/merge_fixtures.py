@@ -10,6 +10,7 @@ rows, not this log; citation_errors skips `*_fixtures.py` for that reason.
 
 Usage: python3 -m tools.fe9.merge_fixtures
 """
+import os
 import subprocess
 import sys
 import tempfile

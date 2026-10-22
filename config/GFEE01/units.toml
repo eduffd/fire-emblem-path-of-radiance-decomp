@@ -11,6 +11,11 @@ status = "parked"
 reason = "divergent vintage: all 25 function sizes match dolsdk2004 EXIBios.c but bodies differ up to 353B; CompleteTransfer prologue absent from DOL"
 evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never staged); row 190 (dolsdk2004 probe, o2dol 1/29); row 191 (banner-exact dusklight probe, o2dol 1/29, park final)"
 
+["game/btlanm_80037818.s"]
+status = "parked"
+reason = "fn_80037818 alone carries the row-247 (float)int 2^52 wall; its unit-private 5-constant .sdata2 pool at 0x80368EA8-0x80368EC0 cannot be carved without straddling the band claim; the other 4 fns are wall-free and slice-ready"
+evidence = "DECISIONS row 475 (park 932B, straddle validation failure named the band, carve reverted clean)"
+
 # Dead in the DOL: sources kept in tree, never registered. Group tables name
 # individual units that must resolve to NOTHING in splits.txt/configure.py.
 [CARDRaws]

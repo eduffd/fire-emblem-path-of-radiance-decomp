@@ -60,8 +60,11 @@ GATE_RELPATHS = {
 
 
 def _git(tmp: Path, *args: str) -> str:
+    # commit hooks export GIT_DIR/GIT_WORK_TREE; nested fixture repos must
+    # not inherit them (DECISIONS row 476)
     r = subprocess.run(["git", "-C", str(tmp), *args],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True,
+                       env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
     if r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
     return r.stdout
