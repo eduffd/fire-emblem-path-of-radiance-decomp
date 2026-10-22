@@ -578,8 +578,11 @@ game/btlanm_8003DDF8.s:
 game/fn_8003EA24.c:
 	.text       start:0x8003EA24 end:0x8003EA84
 
+game/fn_8003EA84.c:
+	.text       start:0x8003EA84 end:0x8003EAE8
+
 game/btlanm_8003EA84.s:
-	.text       start:0x8003EA84 end:0x8003F1AC
+	.text       start:0x8003EAE8 end:0x8003F1AC
 
 game/btlanm_8003F1AC.c:
 	.text       start:0x8003F1AC end:0x8003F224
