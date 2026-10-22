@@ -548,8 +548,17 @@ game/btlanm_8003A1E0.s:
 game/btlanm_8003C56C.c:
 	.text       start:0x8003C56C end:0x8003C6BC
 
-game/btlanm_8003C6BC.s:
-	.text       start:0x8003C6BC end:0x8003D538
+game/btlanm_8003C6BC.c:
+	.text       start:0x8003C6BC end:0x8003CA94
+
+game/btlanm_8003CA94.s:
+	.text       start:0x8003CA94 end:0x8003D094
+
+game/btlanm_8003D094.c:
+	.text       start:0x8003D094 end:0x8003D13C
+
+game/btlanm_8003D13C.s:
+	.text       start:0x8003D13C end:0x8003D538
 
 game/btlanm_8003D538.c:
 	.text       start:0x8003D538 end:0x8003D70C
