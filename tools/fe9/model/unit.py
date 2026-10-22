@@ -60,7 +60,7 @@ class Resolution:
 
 def _measure(rep, name: str) -> Measure:
     if rep is None:
-        return Unmeasured(UnmeasuredReason.NO_REPORT_UNIT)
+        return Unmeasured(UnmeasuredReason.NO_REPORT)
     found = rep.unit(report_stem(name))
     if found is None:
         return Unmeasured(UnmeasuredReason.NO_REPORT_UNIT)
@@ -83,7 +83,8 @@ def load(root: Path, rep=None) -> UnitSet:
     """Join configure.py, splits.txt, units.toml, the seal, and the report.
 
     ``rep`` is a report.Report, or None when report.json is absent (brief
-    degrades, status refuses earlier)."""
+    and status --unit report an unmeasured axis; the status screen refuses
+    earlier because its progress block needs the measures)."""
     root = Path(root)
     seal = seal_of(root)
     registered = registered_sources()

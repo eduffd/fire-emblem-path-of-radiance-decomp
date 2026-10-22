@@ -22,6 +22,7 @@ class MeasureBasis(Enum):
 class UnmeasuredReason(Enum):
     NOT_REGISTERED = "not registered"
     NO_SOURCE = "no source file"
+    NO_REPORT = "report.json absent (run: ninja build/GFEE01/report.json)"
     NO_PERCENT = "report.json has no fuzzy_match_percent"
     NO_REPORT_UNIT = "report.json has no unit"
 

@@ -258,8 +258,15 @@ def unit_payload(root: Path, query: str) -> dict | None:
     """The --unit payload: the three axes, claims, and DECISIONS rows.
     None when the query resolves to nothing; the caller owns that exit.
     A symbol name defined on several rows raises AmbiguousSymbol instead
-    of resolving to the last row."""
-    us, _ = _load_model(root)
+    of resolving to the last row.
+
+    The report is optional: claim, verdict, and the DECISIONS rows stand
+    without a build, so an edit-time query still answers on a cold tree
+    (the measure axis names the missing report). The status screen keeps
+    refusing, because its progress block needs the measures."""
+    rep_path = root / "build/GFEE01/report.json"
+    rep = report.Report.load(rep_path) if rep_path.exists() else None
+    us = unit_model.load(root, rep)
     sym_path = root / "config/GFEE01/symbols.txt"
     symbols: dict = {}
     dups: dict[str, list[int]] = {}
@@ -290,9 +297,10 @@ def unit_payload(root: Path, query: str) -> dict | None:
             "vmas": [f"0x{v:X}"
                      for v in _delta_vmas(root, u.documented_diffs)],
             "note": u.diff_note}
-    stale = _stale_oracle(root, root / "build/GFEE01/report.json")
-    if stale:
-        p["stale"] = stale
+    if rep is not None:
+        stale = _stale_oracle(root, rep_path)
+        if stale:
+            p["stale"] = stale
     needles = [query, str(u.name), str(report_stem(u.name))]
     if res.vma is not None:
         needles.append(f"0x{res.vma:X}")

@@ -16,7 +16,8 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            and a non-code section with no row is refused
   resolve  a duplicated symbol name (OnReset, four rows) used to resolve to
            the last row silently; the resolver now refuses and lists every
-           candidate
+           candidate. This is an edit-time read: it must answer without a
+           built report.json, which is how CI's dumpless lane runs it
 
 Each case asserts the live tree is clean too, so a stricter check cannot
 be shipped while the real config fails it.
