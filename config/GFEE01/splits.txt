@@ -1039,7 +1039,13 @@ game/80092F38_band.c:
 	.text       start:0x80092F38 end:0x80093088
 
 game/monster_80093088.s:
-	.text       start:0x80093088 end:0x800958A4
+	.text       start:0x80093088 end:0x80095678
+
+game/fn_80095678.c:
+	.text       start:0x80095678 end:0x800956A0
+
+game/monster_800956A0.s:
+	.text       start:0x800956A0 end:0x800958A4
 
 game/fn_800958A4.c:
 	.text       start:0x800958A4 end:0x800958C4
