@@ -1071,8 +1071,11 @@ game/fn_800931B0.c:
 game/fn_800931E4.c:
 	.text       start:0x800931E4 end:0x80093218
 
+game/fn_80093218.c:
+	.text       start:0x80093218 end:0x8009326C
+
 game/monster_800931E4.s:
-	.text       start:0x80093218 end:0x80095678
+	.text       start:0x8009326C end:0x80095678
 
 game/fn_80095678.c:
 	.text       start:0x80095678 end:0x800956A0
