@@ -21,21 +21,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from tools.fe9 import dol, registry, report, worktree  # noqa: E402 (repo root, not a default sys.path entry)
+from tools.fe9 import dol, report, worktree  # noqa: E402 (repo root, not a default sys.path entry)
+from tools.fe9.model import unit  # noqa: E402
+from tools.fe9.model.claim import Disposition  # noqa: E402
+from tools.fe9.model.measure import (  # noqa: E402
+    DataOnly, Exact, Partial, Unmeasured)
+from tools.fe9.model.verdict import UnitVerdict  # noqa: E402
+from tools.fe9.model.parse import load_annotations  # noqa: E402
 
 ORIG = ROOT / "orig/GFEE01/sys/main.dol"
 BUILD = ROOT / "build/GFEE01/main.dol"
 # config/GFEE01/config.yml carries dtk's own copy of this SHA-1; dtk owns
 # that format, so the duplication stays.
 ORIG_SHA = worktree.DUMP_SHA
-# Documented deltas come from config/GFEE01/units.toml (via the registry),
+# Documented deltas come from config/GFEE01/units.toml (via the parser),
 # including the PASS narrative: the per-unit diff_note is the description,
 # so a second documented-delta unit cannot be mislabeled (B4/PT3). See
 # DECISIONS.tsv rows 45/77.
 def _diff_owners(root):
     """orig-DOL file offset -> (unit name, units.toml diff_note)."""
     owners = {}
-    for name, entry in registry.load_annotations(root).items():
+    for name, entry in load_annotations(root).items():
         note = entry.get("diff_note", "")
         for d in entry.get("documented_diffs", []):
             owners[int(d, 16) if isinstance(d, str) else d] = (name, note)
@@ -75,9 +81,10 @@ def doctor(out):
     if REPORT.exists():
         try:
             m = report.Report.load(REPORT).measures
-            out.append(f"ok report.json: {m['matched_functions']}/{m['total_functions']} "
-                       f"functions ({m['matched_functions_percent']:.2f}%), "
-                       f"{m['complete_units']}/{m['total_units']} units complete")
+            out.append(f"ok report.json: schema readable "
+                       f"({m['total_units']} units, "
+                       f"{m['total_functions']} functions); progress is "
+                       f"python3 -m tools.fe9.status")
         except Exception as e:
             ok = False
             out.append(f"FAIL report.json unparseable: {e}")
@@ -119,10 +126,19 @@ def compare(out):
     diffs = dol.overlap_diff(b, o)
     extra = dol.overlap_diff(b, o, DOC_DIFFS) if diffs else []
     if not diffs:
-        out.append("PASS: relinked DOL is byte-identical to the original (0 differing bytes)")
+        # Name the loaded image and both files' sha1s, and say where the
+        # file-level difference lives: the two sha1s differ only because the
+        # original carries trailing data past the loaded image (U12).
+        out.append(
+            f"PASS: relinked DOL is byte-identical to the original loaded "
+            f"image (0 differing bytes of 0x{end_b:X}; build sha1 "
+            f"{sha1(BUILD)}, orig sha1 {sha1(ORIG)}; the two sha1s differ "
+            f"because orig's {tail}B after 0x{end_o:X} is trailing data "
+            f"outside the loaded image)")
         return 0
     if not extra and hdr_same and bss_b == bss_o:
         out.append(f"PASS: only the {len(diffs)} documented bytes differ "
+                   f"of 0x{end_b:X} loaded bytes "
                    f"(config/GFEE01/units.toml documented_diffs):")
         notes = {}
         for d in diffs:
@@ -152,32 +168,37 @@ def report_summary(out):
     except Exception as e:
         out.append(f"(report.json unreadable: {e})")
         return
-    claimed = r.claimed
-    bad = [u for u in claimed
-           if u.fuzzy_match_percent is not None and u.fuzzy_match_percent < 100]
-    unmeasured = [u for u in claimed if u.fuzzy_match_percent is None]
-    if bad:
-        out.append(f"claimed units below 100%: {len(bad)}")
-        for u in bad:
-            out.append(f"  {u.name}: {u.fuzzy_match_percent:.2f}%"
-                       f" ({u.source_path if u.source_path is not None else '?'})")
+    try:
+        us = unit.load(ROOT, r)
+    except Exception as e:
+        out.append(f"(unit join failed: {e})")
+        return
+    registered = us.by_disposition(Disposition.REGISTERED)
+    exact = [u for u in registered if isinstance(u.measure, Exact)]
+    partial = [u for u in registered if isinstance(u.measure, Partial)]
+    data_only = [u for u in registered if isinstance(u.measure, DataOnly)]
+    unmeasured = [u for u in registered if isinstance(u.measure, Unmeasured)]
+    proven = [u for u in partial if u.verdict is UnitVerdict.RELINK_PROVEN]
+    out.append(f"registered units: {len(exact):,} exact, {len(partial)} "
+               f"partial ({len(proven)} relink-proven), {len(data_only)} "
+               f"data-only")
     if unmeasured:
-        # Registry statuses gate the stale-report warning: parked/auto/dead
-        # units carry no measure by design, only matched/partial ones do.
-        statuses = {report.stem(u.name): u.status
-                    for u in registry.load(ROOT).units}
-        stale = [u for u in unmeasured
-                 if statuses.get(u.name) in ("matched", "partial")]
-        by_design = len(unmeasured) - len(stale)
-        if stale:
-            out.append(f"claimed units with no match measure (report may be stale; "
-                       f"run `ninja`): {len(stale)}")
-            for u in stale:
-                out.append(f"  {u.name}")
-        elif by_design:
-            out.append(f"{by_design} parked/auto units unmeasured by design")
-    if not bad and not unmeasured:
-        out.append("all claimed (non-autogenerated) units at 100%")
+        out.append(f"registered units with no match measure (report may be "
+                   f"stale; run `ninja`): {len(unmeasured)}")
+        for u in unmeasured:
+            out.append(f"  {u.name}")
+    not_proven = [u for u in registered
+                  if u.verdict is UnitVerdict.NOT_PROVEN]
+    if not_proven:
+        out.append(f"{len(not_proven)} registered units not relink-proven "
+                   f"(seal drifted; run `dol_check.py --relink`):")
+        for u in not_proven[:10]:
+            out.append(f"  {u.name}")
+        if len(not_proven) > 10:
+            out.append(f"  ... and {len(not_proven) - 10} more")
+    by_design = len(us.units) - len(registered)
+    if by_design:
+        out.append(f"{by_design} parked/auto/dead/unclaimable units by design")
 
 
 def relink(out):
@@ -191,7 +212,12 @@ def relink(out):
         if r.stderr.strip():
             out.append(r.stderr.strip())
         if r.returncode != 0:
-            out.append(f"FAIL relink step exited {r.returncode}: {cmd[0]}")
+            out.append(
+                f"FAIL relink step exited {r.returncode}: {' '.join(cmd)} "
+                f"— a build failure, not a byte diff; the failing edge and "
+                f"its command are printed above. Fix that edge (a transient "
+                f"MWCC dep-file miss passes on one rerun); a FAIL naming "
+                f"differing offsets is the identity verdict.")
             return False
     return True
 

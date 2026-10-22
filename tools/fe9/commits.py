@@ -5,17 +5,21 @@ explicit label; silence is the only forbidden state.
 Grammar, exactly two forms:
 
   Verdict: pass (<evidence pointer>)   claims green; the hook verifies it
-  Verdict: wip <one-line reason>       self-declared unverified, instant
+  Verdict: wip <one-line reason>       self-declared unverified; configure only
 
 Last trailer wins; any other `Verdict:` line is not a verdict. Consumers
 (the commit-msg hook, status.py handoff) import from here; nothing
 re-declares the key or the forms.
 
-The hook does NOT run the relink probe (minutes); it runs incremental
-ninja, which is seconds on an iteration commit. CI is the independent
-verdict (the W2 verify job).
+The hook does NOT run the relink probe (minutes). A `pass` claim runs
+incremental ninja, then replays CI's cheap lanes (decisions, configure,
+docgen, cli help, slice fixtures, ctors fixtures, gate fixtures, model
+fixtures, merge fixtures), so a
+claim CI would reject is rejected here first. A `wip` claim runs
+configure only: the absent-source guard, not a verdict. CI stays the
+independent remote verdict (the W2 verify job).
 
-Three refusals beyond the trailer grammar, all named with their fix:
+The refusals beyond the trailer grammar, all named with their fix:
 
   - a staged never-stage path (inputs.is_never_stage) is rejected before
     anything else, build machine or not (DECISIONS row 113: a committed
@@ -24,18 +28,22 @@ Three refusals beyond the trailer grammar, all named with their fix:
   - a `pass` claim whose staged diff moves config/GFEE01/build.sha1 must
     cite a .verify/ record holding a dol_check or gate PASS newer than
     the base ref (the P8 class: the gate skipped at a large landing)
-  - the `pass` check itself verifies the STAGED tree: ninja builds the
-    working tree, so a staged build input that differs from disk -- or a
-    disk change left unstaged -- means the green run attests a tree the
+  - the `pass` and `wip` checks verify the STAGED tree: ninja, configure,
+    and the lanes read the working tree, so any tracked path whose disk
+    content differs from the index means the run attests a tree the
     commit does not contain
+  - a red CI lane (decisions, configure, docgen, slice/ctors/gate/model
+    fixtures) rejects a `pass` claim and a `wip` claim alike: the lanes
+    are cheap, and CI runs the same set
 """
 import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import decisions, inputs
+from tools.fe9 import cli, decisions, inputs
 
 TRAILER_KEY = "Verdict"
 _SEAL_FIX = "dol_check.py --relink; if PASS, re-seal (python3 -m tools.fe9.seal)"
@@ -64,82 +72,148 @@ def parse(message: str) -> tuple[str, str] | None:
 
 def staged_paths(root: Path) -> list[str]:
     r = subprocess.run(["git", "diff", "--cached", "--name-only"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return [l for l in r.stdout.splitlines() if l]
 
 
 def staged_file(root: Path, path: str) -> str | None:
     """The index version of a file (the commit's content, not the tree's)."""
     r = subprocess.run(["git", "show", f":{path}"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return r.stdout if r.returncode == 0 else None
 
 
 def head_file(root: Path, path: str) -> str | None:
     r = subprocess.run(["git", "show", f"HEAD:{path}"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return r.stdout if r.returncode == 0 else None
 
 
-def verify_pass_claim(root: Path) -> str | None:
-    """An honest-but-cheap check of a `pass` claim against the STAGED tree.
+@dataclass(frozen=True)
+class Check:
+    """One cheap lane CI runs, replayed by the commit hook."""
 
-    ninja builds the working tree, never the index, so the staged content
-    is verified by identity: any build input that differs between the
-    staged tree and the working tree -- staged content the disk lacks, or
-    a disk change left unstaged -- means the ninja run below would attest
-    a tree the commit does not contain, and the claim is rejected with
-    the mismatch named. An untracked file under src/ or include/ is the
-    same hole for new-TU commits: the staged tree would lack it. When
-    every build input is identical in both trees, ninja green on the
-    working tree IS green for the staged build inputs (non-build inputs
-    cannot move the build). The refusal names the tree that was checked.
+    name: str
+    argv: tuple[str, ...]
+    fix: str
+
+
+CONFIGURE_CHECK = Check(
+    "configure", (sys.executable, "configure.py"),
+    "fix the error above; a stale doc slot names its regen command")
+
+HOOK_CHECKS = (
+    Check("decisions", (sys.executable, "-m", "tools.fe9.decisions"),
+          "fix the DECISIONS.tsv row or citation the message names"),
+    CONFIGURE_CHECK,
+    Check("docgen", (sys.executable, "-m", "tools.fe9.docgen", "--check"),
+          "run python3 -m tools.fe9.docgen (the message names each stale "
+          "slot)"),
+    Check("cli-help", (sys.executable, "-m", "tools.fe9.cli", "--check"),
+          "fix the command python3 -m tools.fe9.cli --check names"),
+    Check("slice-fixtures", (sys.executable, "-m", "tools.fe9.slice_fixtures"),
+          "fix the carve registration the fixture names"),
+    Check("ctors-fixtures",
+          (sys.executable, "-m", "tools.fe9.slice_ctors_fixtures"),
+          "fix the .ctors routing the fixture names"),
+    Check("gate-fixtures",
+          (sys.executable, "-m", "tools.fe9.gate", "--fixtures"),
+          "fix the gate lane the fixture names"),
+    Check("model-fixtures",
+          (sys.executable, "-m", "tools.fe9.model.fixtures"),
+          "fix the model fact the fixture names"),
+    Check("check-fixtures",
+          (sys.executable, "-m", "tools.fe9.check_fixtures"),
+          "fix the edit-time check the fixture names"),
+    Check("merge-fixtures",
+          (sys.executable, "-m", "tools.fe9.merge_fixtures"),
+          "fix the merge case the fixture names"),
+)
+
+
+def run_checks(root: Path, checks: tuple[Check, ...]) -> str | None:
+    """Replay cheap CI lanes against the working tree. The caller has
+    proven the working tree matches the index. Returns the first red lane
+    with its tail and fix, or None."""
+    for check in checks:
+        r = subprocess.run(check.argv, capture_output=True, text=True,
+                           cwd=str(root), check=False)
+        if r.returncode == 0:
+            continue
+        tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-12:])
+        return (f"the {check.name} lane is red (CI runs it too)\n{tail}\n"
+                f"    fix: {check.fix}")
+    return None
+
+
+def _diverged(root: Path) -> list[str]:
+    """Tracked paths whose working-tree content differs from the index."""
+    r = subprocess.run(["git", "diff", "--name-only"],
+                       capture_output=True, text=True, cwd=str(root), check=False)
+    return sorted(p for p in r.stdout.splitlines() if p)
+
+
+def _untracked_build_inputs(root: Path) -> list[str]:
+    r = subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard", "--",
+         "src", "include"],
+        capture_output=True, text=True, cwd=str(root), check=False)
+    return sorted(u for u in r.stdout.splitlines() if u)
+
+
+def identity_error(root: Path, label: str) -> str | None:
+    """The staged tree (index) must be the tree the hook verified.
+
+    ninja and the hook lanes read the working tree, never the index, so any
+    tracked path whose disk content differs from the index -- staged content
+    the disk lacks, or a disk change left unstaged -- means the run would
+    attest a tree the commit does not contain. The lanes read docs, tools,
+    and config too, so this covers every tracked path, not only build
+    inputs. An untracked file under src/ or include/ is the same hole for
+    new-TU commits."""
+    mismatch = _diverged(root)
+    if mismatch:
+        shown = mismatch[:20]
+        lines = [(f"Verdict: {label} rejected: checked the staged tree "
+                  "(index); the working tree the hook verified differs from "
+                  "it"),
+                 *("    " + p for p in shown)]
+        if len(mismatch) > len(shown):
+            lines.append(f"    ... and {len(mismatch) - len(shown)} more")
+        lines.append("    fix: git add <paths> so the index carries the "
+                     "verified content, or git restore <paths> to drop the "
+                     "working-tree edit")
+        return "\n".join(lines)
+    untracked = _untracked_build_inputs(root)
+    if untracked:
+        return (f"Verdict: {label} rejected: checked the staged tree "
+                "(index); it lacks untracked build inputs the working tree "
+                "has\n    " + "\n    ".join(untracked) + "\n"
+                "    fix: git add them, or move scratch out of src/ and "
+                "include/")
+    return None
+
+
+def verify_pass_claim(root: Path) -> str | None:
+    """An honest-but-cheap check of a `pass` claim against the STAGED tree:
+    the tree identity above, then ninja, then the CI lanes (hook()).
 
     Cheaper by minutes than verifying via a throwaway index worktree
     build. The honest limit, stated rather than hidden: this proves the
-    staged build inputs match a tree ninja verified, not that the staged
-    tree itself was built from scratch."""
-    diverged = subprocess.run(["git", "diff", "--name-only"],
-                              capture_output=True, text=True, cwd=str(root))
-    mismatch = sorted(p for p in diverged.stdout.splitlines()
-                      if p and inputs.is_build_input(p))
-    if not mismatch:
-        untracked = subprocess.run(
-            ["git", "ls-files", "--others", "--exclude-standard", "--",
-             "src", "include"],
-            capture_output=True, text=True, cwd=str(root))
-        mismatch = sorted(u for u in untracked.stdout.splitlines() if u)
-        if mismatch:
-            return ("Verdict: pass rejected: checked the staged tree "
-                    "(index); it lacks untracked build inputs the working "
-                    "tree has\n    " + "\n    ".join(mismatch) + "\n"
-                    "    fix: git add them, or move scratch out of src/ "
-                    "and include/")
-    else:
-        staged_set = set(staged_paths(root))
-        restaged = [p for p in mismatch if p in staged_set]
-        missing = [p for p in mismatch if p not in staged_set]
-        parts = ["Verdict: pass rejected: checked the staged tree (index); "
-                 "its build inputs do not match the working tree ninja "
-                 "verifies"]
-        if restaged:
-            parts.append("    staged content differs from the working "
-                         "tree: " + ", ".join(restaged))
-        if missing:
-            parts.append("    working-tree changes missing from the "
-                         "staged tree: " + ", ".join(missing))
-        parts.append("    fix: git add <paths> so the staged tree carries "
-                     "the verified content, or commit as Verdict: wip")
-        return "\n".join(parts)
-
-    r = subprocess.run(["ninja"], capture_output=True, text=True, cwd=str(root))
+    staged tree matches a tree ninja and the lanes verified, not that the
+    staged tree was built from scratch."""
+    err = identity_error(root, "pass")
+    if err:
+        return err
+    r = subprocess.run(["ninja"], capture_output=True, text=True,
+                       cwd=str(root), check=False)
     if r.returncode == 0:
         return None
     tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-10:])
     return ("Verdict: pass rejected: ninja is red on the working tree; the "
-            "staged build inputs are identical to it, so the staged tree "
-            f"is red too\n{tail}\n"
-            f"    fix: {_SEAL_FIX}")
+            "staged tree is identical to it, so the staged tree is red too\n"
+            f"{tail}\n    fix: the failure above names its own fix; the "
+            f"CHECK edge's fix is {_SEAL_FIX}")
 
 
 # The two dol_check PASS strings (dol_check.py compare) and the gate's
@@ -200,7 +274,7 @@ def _staged_symlinks(root: Path, paths: list[str]) -> set[str]:
     out = set()
     for p in paths:
         r = subprocess.run(["git", "ls-files", "-s", "--", p],
-                           capture_output=True, text=True, cwd=str(root))
+                           capture_output=True, text=True, cwd=str(root), check=False)
         if any(line.startswith("120000 ")
                for line in r.stdout.splitlines()):
             out.add(p)
@@ -213,7 +287,7 @@ def _added_row_lines(root: Path) -> set[int]:
     enforced only on rows a change adds, never rewritten."""
     r = subprocess.run(
         ["git", "diff", "--cached", "-U0", "--", decisions.DECISIONS],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     added = set()
     lineno = None
     for line in r.stdout.splitlines():
@@ -282,7 +356,8 @@ def hook(root: Path, msg_file: str) -> int:
                     head = head_file(root, rel)
                     if head is not None:
                         texts[rel] = head
-            cite_errs = decisions.citation_errors(root, rows, texts)
+            cite_errs = (decisions.citation_errors(root, rows, texts)
+                         + decisions.self_citation_errors(rows))
             if not pure_append:
                 # A mid-file edit or deletion renumbers every row after
                 # it. Admitted only when the rewritten log is fully valid
@@ -314,6 +389,33 @@ def hook(root: Path, msg_file: str) -> int:
                 print(f"commit-msg hook: {err}", file=sys.stderr)
                 return 1
 
+    if not build_inputs:
+        return 0
+
+    message = Path(msg_file).read_text()
+    verdict = parse(message)
+    if verdict is None:
+        print("commit-msg hook: staged build inputs with no verdict\n"
+              f"    fix: {NO_VERDICT_FIX}", file=sys.stderr)
+        return 1
+    kind, detail = verdict
+    if kind == "wip":
+        # configure is dumpless, so the absent-source guard runs even where
+        # this machine cannot build (89b635e7 registered a .c that was never
+        # staged and left the tree unbuildable).
+        err = identity_error(root, "wip")
+        if err:
+            print(f"commit-msg hook: {err}", file=sys.stderr)
+            return 1
+        err = run_checks(root, (CONFIGURE_CHECK,))
+        if err:
+            print(f"commit-msg hook: Verdict: wip rejected: {err}",
+                  file=sys.stderr)
+            return 1
+        print(f"commit-msg hook: verdict wip accepted ({detail}); configure "
+              "green, otherwise unverified by declaration")
+        return 0
+
     if shutil.which("ninja") is None or not (root / "build").is_dir():
         return skip("ninja or build/ absent on this machine")
 
@@ -334,23 +436,9 @@ def hook(root: Path, msg_file: str) -> int:
                   file=sys.stderr)
             return 1
 
-    if not build_inputs:
-        return 0
-
-    message = Path(msg_file).read_text()
-    verdict = parse(message)
-    if verdict is None:
-        print("commit-msg hook: staged build inputs with no verdict\n"
-              f"    fix: {NO_VERDICT_FIX}", file=sys.stderr)
-        return 1
-    kind, detail = verdict
-    if kind == "wip":
-        print(f"commit-msg hook: verdict wip accepted ({detail}); "
-              "unverified by declaration")
-        return 0
     if "config/GFEE01/build.sha1" in staged:
         base = subprocess.run(["git", "log", "-1", "--format=%ct", "HEAD"],
-                              capture_output=True, text=True, cwd=str(root))
+                              capture_output=True, text=True, cwd=str(root), check=False)
         base_time = (int(base.stdout.strip())
                      if base.returncode == 0 and base.stdout.strip().isdigit()
                      else None)
@@ -362,26 +450,46 @@ def hook(root: Path, msg_file: str) -> int:
     if err:
         print(f"commit-msg hook: {err}", file=sys.stderr)
         return 1
-    print(f"commit-msg hook: verdict pass accepted ({detail}); "
-          "staged tree verified (ninja green incl. sealed CHECK)")
+    err = run_checks(root, HOOK_CHECKS)
+    if err:
+        print(f"commit-msg hook: Verdict: pass rejected: {err}",
+              file=sys.stderr)
+        return 1
+    print(f"commit-msg hook: verdict pass accepted ({detail}); staged tree "
+          "verified (ninja green, CI lanes green)")
     return 0
 
 
+MERGE_DRIVER = (f'"{sys.executable}" -m tools.fe9.decisions '
+                'merge-driver %O %A %B %L %P')
+
+
 def install(root: Path) -> None:
-    """Write core.hooksPath -> .githooks. Idempotent: re-runs converge."""
+    """Write core.hooksPath -> .githooks and point git's decisions merge
+    driver at this module. Idempotent: re-runs converge."""
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     current = r.stdout.strip()
     if current == ".githooks":
         print("hooks: core.hooksPath already .githooks")
-        return
-    subprocess.run(["git", "config", "core.hooksPath", ".githooks"],
-                   check=True, cwd=str(root))
-    if current:
-        print(f"hooks: core.hooksPath {current} -> .githooks")
     else:
-        print("hooks: core.hooksPath -> .githooks "
-              "(commit verdicts are now enforced)")
+        subprocess.run(["git", "config", "core.hooksPath", ".githooks"],
+                       check=True, cwd=str(root))
+        if current:
+            print(f"hooks: core.hooksPath {current} -> .githooks")
+        else:
+            print("hooks: core.hooksPath -> .githooks "
+                  "(commit verdicts are now enforced)")
+    r = subprocess.run(["git", "config", "--get", "merge.decisions.driver"],
+                       capture_output=True, text=True, check=False,
+                       cwd=str(root))
+    if r.stdout.strip() == MERGE_DRIVER:
+        print("hooks: merge.decisions.driver already set")
+    else:
+        subprocess.run(["git", "config", "merge.decisions.driver",
+                        MERGE_DRIVER], check=True, cwd=str(root))
+        print("hooks: merge.decisions.driver -> the decisions merge driver "
+              "(trunk-first rows, shifted citations)")
 
 
 def handoff(root: Path, base: str) -> list[dict]:
@@ -390,7 +498,7 @@ def handoff(root: Path, base: str) -> list[dict]:
     pickup surface (row 109: defects inherited silently)."""
     r = subprocess.run(
         ["git", "log", "--format=%H", f"{base}..HEAD"],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     if r.returncode != 0:
         return []
     out = []
@@ -402,12 +510,12 @@ def handoff(root: Path, base: str) -> list[dict]:
             files = subprocess.run(
                 ["git", "diff-tree", "--no-commit-id", "--name-only", "-r",
                  sha],
-                capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+                capture_output=True, text=True, cwd=str(root), check=False).stdout.splitlines()
             if not any(inputs.is_build_input(f) for f in files):
                 continue
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
                              capture_output=True, text=True,
-                             cwd=str(root)).stdout
+                             cwd=str(root), check=False).stdout
         subject = msg.splitlines()[0] if msg.splitlines() else sha[:8]
         out.append({"sha": sha[:8], "subject": subject,
                     "verdict": cv["verdict"]})
@@ -417,7 +525,7 @@ def handoff(root: Path, base: str) -> list[dict]:
 def _rev(root: Path, sha: str) -> tuple[str, list[str]]:
     """(full sha, parents) for a ref or sha."""
     r = subprocess.run(["git", "rev-list", "--parents", "-n", "1", sha],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     parts = r.stdout.split()
     return parts[0], parts[1:]
 
@@ -435,21 +543,21 @@ def commit_verdict(root: Path, sha: str) -> dict:
     if len(parents) < 2:
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
                              capture_output=True, text=True,
-                             cwd=str(root)).stdout
+                             cwd=str(root), check=False).stdout
         v = parse(msg)
         return {"sha": short,
                 "verdict": f"{v[0]}: {v[1]}" if v else "no verdict"}
     r = subprocess.run(
         ["git", "log", "--no-merges", "--format=%H%x00%B%x00",
          f"{sha}^1..{sha}^2"],
-        capture_output=True, text=True, cwd=str(root))
+        capture_output=True, text=True, cwd=str(root), check=False)
     parts = r.stdout.split("\0")
     total = verified = 0
     for i in range(0, len(parts) - 1, 2):
         csha, body = parts[i], parts[i + 1]
         files = subprocess.run(
             ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", csha],
-            capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+            capture_output=True, text=True, cwd=str(root), check=False).stdout.splitlines()
         if not any(inputs.is_build_input(f) for f in files):
             continue
         total += 1
@@ -474,24 +582,35 @@ def head_verdict(root: Path) -> dict:
 
 def hooks_installed(root: Path) -> bool:
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, cwd=str(root))
+                       capture_output=True, text=True, cwd=str(root), check=False)
     return r.returncode == 0 and r.stdout.strip() == ".githooks"
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("commits", __doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_hook = sub.add_parser("hook", help="commit-msg entry: allow or reject")
+    p_hook.add_argument("msg_file", help="path git passes to commit-msg")
+
+    sub.add_parser("install", help="point git at .githooks and the merge "
+                                   "driver (idempotent)")
+
+    p_hand = sub.add_parser("handoff", help="print the handoff block")
+    p_hand.add_argument("base", nargs="?", default="main",
+                        help="git ref to range from (default: main)")
+
+    args = ap.parse_args(argv)
     root = Path.cwd()
-    if argv[:1] == ["hook"]:
-        return hook(root, argv[1])
-    if argv[:1] == ["install"]:
+    if args.cmd == "hook":
+        return hook(root, args.msg_file)
+    if args.cmd == "install":
         install(root)
         return 0
-    if argv[:1] == ["handoff"]:
-        base = argv[1] if len(argv) > 1 else "main"
-        for h in handoff(root, base):
-            print(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
-        return 0
-    print(__doc__)
-    return 2
+    for h in handoff(root, args.base):
+        print(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
+    return 0
 
 
 if __name__ == "__main__":

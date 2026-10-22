@@ -6,9 +6,8 @@ One owner per fact: the documented-delta slot comes from units.toml plus
 the DOL section table, the gate evidence-dir slot from gate.py's own
 format string, the o2dol behavior slot from o2dol.py's mask table, and
 the README status block from the status model (tools.fe9.status
-render_readme — the same generator `status --update-readme` uses, so
-both regen paths agree by construction). Only text between a slot's
-markers is rewritten; narrative prose is never touched.
+render_readme). Only text between a slot's markers is rewritten;
+narrative prose is never touched.
 
 Usage:
   python3 -m tools.fe9.docgen           # regenerate slots in place
@@ -23,7 +22,8 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import dol, registry
+from tools.fe9 import cli, dol
+from tools.fe9.model.parse import load_annotations
 
 FEATURE = Path(".claude/skills/verify/features/dol-relink-identity.md")
 ORIG = Path("orig/GFEE01/sys/main.dol")
@@ -66,7 +66,7 @@ def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
         return None, f"no {ORIG} (dumpless tree)"
     d = dol.load(root / ORIG)
     lines = []
-    for name, entry in sorted(registry.load_annotations(root).items()):
+    for name, entry in sorted(load_annotations(root).items()):
         offsets = [int(x, 16) if isinstance(x, str) else x
                    for x in entry.get("documented_diffs", [])]
         if not offsets:
@@ -110,14 +110,8 @@ def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
         sys.exit("docgen: could not derive the o2dol mask table from "
                  "tools/o2dol.py (the rtype/mask block moved) — update the "
                  "o2dol-behavior slot by hand")
-    compat = re.search(r'if a != "--mask"', src)
-    if not compat:
-        sys.exit("docgen: tools/o2dol.py no longer strips a --mask argument; "
-                 "update the o2dol-behavior slot by hand")
     return ("o2dol masks relocation fields on both sides before comparing:\n"
-            + "\n".join(f"- {n}" for n in names)
-            + "\n\n`--mask` is accepted for compatibility and changes "
-              "nothing."), None
+            + "\n".join(f"- {n}" for n in names)), None
 
 
 def _readme_status_slot(root: Path) -> tuple[str | None, str | None]:
@@ -136,10 +130,8 @@ def _slot(slot: str) -> tuple[str, str]:
 
 
 # (path, [(label, start marker, end marker, generator)], fix command).
-# The README status slot keeps the historical status:start/end markers —
-# update_readme (status --update-readme) and this module share one
-# generator (status.render_readme), so both regen paths agree by
-# construction; --check names the documented regen command.
+# The README status slot keeps the historical status:start/end markers;
+# --check names the regen command for each stale slot.
 TARGETS = [
     (FEATURE,
      [("documented-deltas", *_slot("documented-deltas"), _deltas_slot),
@@ -149,7 +141,7 @@ TARGETS = [
     (Path("README.md"),
      [("status", "<!-- status:start -->", "<!-- status:end -->",
        _readme_status_slot)],
-     "python3 -m tools.fe9.status --update-readme"),
+     "python3 -m tools.fe9.docgen"),
 ]
 
 
@@ -211,13 +203,23 @@ def validate(root: Path) -> None:
         print(f"docgen freshness: {total} slot(s) current in {dt:.2f}s")
 
 
-if __name__ == "__main__":
-    root = Path(__file__).resolve().parent.parent.parent
-    if "--check" in sys.argv[1:]:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("docgen", __doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true",
+                    help="exit 1 naming the fix if a generated slot is stale")
+    args = ap.parse_args(argv)
+    root = Path(__file__).resolve().parents[2]
+    if args.check:
         validate(root)
-    else:
-        changed, skipped, _total, _current = _refresh(root, write=True)
-        for name, reason in skipped:
-            print(f"docgen: {name} skipped ({reason})")
-        print(f"docgen: {len(changed)} slot(s) regenerated"
-              + (f": {', '.join(changed)}" if changed else " (all current)"))
+        return 0
+    changed, skipped, _total, _current = _refresh(root, write=True)
+    for name, reason in skipped:
+        print(f"docgen: {name} skipped ({reason})")
+    print(f"docgen: {len(changed)} slot(s) regenerated"
+          + (f": {', '.join(changed)}" if changed else " (all current)"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -4,8 +4,8 @@ Working attribution of `main.dol` to libraries. Every range below carries its
 evidence. Rows marked measured come from a disassembly or a verified build
 result. Rows marked inferred come from adjacency and can move.
 
-> Live state is derived, not static: run `python3 configure.py progress`
-> (or `python3 -m tools.fe9.status`) for current totals. This file is a
+> Live state is derived, not static: run `python3 -m tools.fe9.status`
+> for current totals. This file is a
 > measured attribution snapshot and drifts as matching lands; boundaries
 > corrected after the sweep below carry their DECISIONS row inline
 > (rows 28,46,52).
@@ -38,7 +38,7 @@ rows 5,8,77); the row above is the non-overlapping zero-init span.
 
 ## .init region, matched
 
-All of .init is attributed and matched to 100 percent as of 2026-10-05.
+All of .init is attributed and matched as of 2026-10-05.
 
 | Range                    | Unit                        | Evidence |
 |--------------------------|-----------------------------|----------|
@@ -110,11 +110,10 @@ Ranges are half-open. Boundaries flagged below carry the named uncertainty.
 
 Shares, measured.
 
-- SDK total 274,216 bytes = 10.97 percent of .text, uncertainty ±0.2.
-  The THPMovieEngine reclassification (DECISIONS row 46) moved 136,160
-  bytes out of the SDK column; it is 5.45 percent of .text and counts as
+- SDK total 274,216 bytes. The THPMovieEngine reclassification (DECISIONS
+  row 46) moved 136,160 bytes out of the SDK column; it counts as
   game-side.
-- Game 2,089,176 bytes = 83.58 percent.
+- Game 2,089,176 bytes.
 - SDK THP is 31,204 bytes. The largest SDK matching target is now GX at
   34,356 bytes; the THP task closed with THPDec matched and THPAudio 8
   bytes parked (DECISIONS row 46).

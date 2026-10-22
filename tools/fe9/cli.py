@@ -1,0 +1,99 @@
+"""The fe9 CLI contract, owned once.
+
+Every command builds its parser before it touches the tree, so `--help`
+exits 0 and prints usage without creating a file, a worktree, or a build.
+argparse exits 2 on a bad argument, which is the suite's usage code; a
+command returns its own verdict code from `main`.
+
+    if __name__ == "__main__":
+        sys.exit(main(sys.argv[1:]))
+
+`python3 -m tools.fe9.cli --check` runs every command's `--help` and
+fails naming the command that exits nonzero, prints nothing, or changes
+the tree (a `--help` once created a worktree named `--help`).
+"""
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def parser(module: str, description: str, *,
+           prog: str | None = None, **kw) -> argparse.ArgumentParser:
+    """A parser whose usage names the module as the repo invokes it."""
+    return argparse.ArgumentParser(
+        prog=prog or f"python3 -m tools.fe9.{module}",
+        description=description, **kw)
+
+
+def _commands(root: Path) -> list[tuple[str, list[str]]]:
+    """Every command with a __main__ block: one supported invocation each."""
+    out = []
+    for p in sorted((root / "tools/fe9").rglob("*.py")):
+        if p.name.startswith("_") or "__main__" not in p.read_text():
+            continue
+        rel = p.relative_to(root)
+        module = ".".join(rel.with_suffix("").parts)
+        out.append((f"python3 -m {module}",
+                    [sys.executable, "-m", module, "--help"]))
+    out.append(("python3 tools/o2dol.py",
+                [sys.executable, "tools/o2dol.py", "--help"]))
+    out.append(("python3 configure.py",
+                [sys.executable, "configure.py", "--help"]))
+    out.append(("python3 .claude/skills/verify/scripts/dol_check.py",
+                [sys.executable, ".claude/skills/verify/scripts/dol_check.py",
+                 "--help"]))
+    return out
+
+
+def _surface(root: Path) -> tuple[str, list[str], list[str]]:
+    """The tree state a `--help` must not change: tracked/untracked paths,
+    the fleet worktree names, and the evidence dir names."""
+    st = subprocess.run(["git", "status", "--porcelain"], cwd=str(root),
+                        capture_output=True, text=True, check=False)
+    def names(rel: str) -> list[str]:
+        d = root / rel
+        return sorted(x.name for x in d.iterdir()) if d.is_dir() else []
+    return (st.stdout, names(".claude/worktrees"), names(".verify"))
+
+
+def check_help(root: Path = ROOT) -> int:
+    """Every command's --help: rc0, non-empty output, no tree change."""
+    before = _surface(root)
+    bad = []
+    for label, argv in _commands(root):
+        r = subprocess.run(argv, cwd=str(root), capture_output=True,
+                           text=True, check=False, timeout=60)
+        if r.returncode != 0:
+            tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
+            bad.append(f"RED  {label} --help exits {r.returncode}: "
+                       f"{' | '.join(tail)}")
+        elif not (r.stdout + r.stderr).strip():
+            bad.append(f"RED  {label} --help prints nothing")
+        elif _surface(root) != before:
+            bad.append(f"RED  {label} --help changed the tree")
+            before = _surface(root)
+    for line in bad:
+        print(line)
+    print(f"cli-help: {'RED' if bad else 'GREEN'}: "
+          f"{len(_commands(root)) - len(bad)} command(s) clean, {len(bad)} bad")
+    return 1 if bad else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = parser("cli", __doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true",
+                    help="run every command's --help and assert rc0 and no "
+                         "tree change")
+    args = ap.parse_args(argv)
+    if args.check:
+        return check_help()
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

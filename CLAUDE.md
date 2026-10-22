@@ -12,17 +12,17 @@ Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`); `gh` CLI is authentic
 
 ```sh
 python3 configure.py                                 # regenerate build.ninja + objdiff.json; validates splits + units.toml edits
-python3 configure.py progress                        # live progress breakdown
+python3 -m tools.fe9.cli --check                     # every command's --help exits 0 and creates nothing (hook + CI lane)
 ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
-python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: state, bytes, DECISIONS rows — read before burning variants (recorded walls)
+python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls); a duplicated symbol name exits 2 listing its rows
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
 python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
 python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banner at second resolution; --canary probes the toolchain vintage
 python3 -m tools.fe9.shape_check <object.o> <unit>   # size-tiling probe after the first trial compile
 python3 -m tools.fe9.worktree new <name>             # fleet worktree: sha-validated dump link, private build/GFEE01 (docs/fleet.md)
 python3 -m tools.fe9.slice <fragment.s> --fn <name>  # carve one .fn into its own .c TU; --dry-run previews, --apply-config edits splits+configure
-python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # dispatch figures: claim ranges, sizes, sha1s, pasted verbatim, never hand-typed
+python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # the nine-section dispatch brief, generated from the model + config/GFEE01/dispatch.toml (--check validates; --routes FILE adds local endpoints)
 python3 -m tools.fe9.audit_claims <tsv> <obj-dir>    # cross-judge a batch's claimed EXACTs; nonzero names the contradicted claims
 ```
 
@@ -30,7 +30,7 @@ python3 -m tools.fe9.audit_claims <tsv> <obj-dir>    # cross-judge a batch's cla
 
 ## Commits and CI
 
-A commit touching build inputs (`src/`, `include/`, `config/GFEE01/*`, `configure.py`) carries a verdict trailer: `Verdict: pass (<evidence>)` — the commit-msg hook re-runs ninja (seconds) to verify the claim — or `Verdict: wip <reason>` for honest unverified work. Install hooks once per clone: `python3 -m tools.fe9.commits install`. Every push/PR to build-input paths runs CI (`.github/workflows/ci.yml`): the private `fe9-build` container (holds only `orig/GFEE01/sys/main.dol`) runs configure + ninja + `dol_check.py --relink`; the artifact carries `.verify/`. A runner that cannot pull the container degrades to build-only configure validation — a cold dumpless machine cannot build (dtk split needs the dump). CI is the independent remote verdict; the local relink PASS is evidence, the green check is the reviewer. Fleet recipes: `docs/fleet.md`.
+A commit touching build inputs (`src/`, `include/`, `config/GFEE01/*`, `configure.py`) carries a verdict trailer: `Verdict: pass (<evidence>)` — the commit-msg hook re-runs ninja and CI's cheap lanes (decisions, configure, docgen, slice/ctors/gate fixtures, seconds) against the staged tree — or `Verdict: wip <reason>` for honest unverified work, which still runs configure (the absent-source guard). Both forms are rejected while a tracked file has unstaged changes: the hook verifies the working tree, the commit carries the index. Install hooks once per clone: `python3 -m tools.fe9.commits install`. Every push/PR to build-input paths runs CI (`.github/workflows/ci.yml`): the private `fe9-build` container (holds only `orig/GFEE01/sys/main.dol`) runs configure + ninja + `dol_check.py --relink`; the artifact carries `.verify/`. A runner that cannot pull the container degrades to build-only configure validation — a cold dumpless machine cannot build (dtk split needs the dump). CI is the independent remote verdict; the local relink PASS is evidence, the green check is the reviewer. Fleet recipes: `docs/fleet.md`.
 
 ## Matching workflow
 
@@ -39,7 +39,7 @@ The core loop for matching new code (details in the `/match` skill):
 1. Pick a target with `python3 -m tools.fe9.status`, and read `python3 -m tools.fe9.status --unit <symbol>` for its recorded walls before writing anything. For an SDK/MSL unit, run `python3 -m tools.fe9.vintage <MODULE>` first: a MISMATCH means investigate, not sweep. A vintage pin only counts when its probe separates the candidate vintages; if two compile the probe identically, the pin is unproven and must not be dispatched on (see /match).
 2. Add a split in `config/GFEE01/splits.txt`; `python3 configure.py` validates the edit immediately.
 3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`. A claim (code or data) must absorb the owning object's whole auto fragment, including trailing padding — dtk rejects partial absorption (`configure.py` names the fragment), and under-covered footprints are the most common failure. Status lists unclaimed ranges, not auto-object boundaries: a small-looking function inside a big unclaimed range may not be claimable on its own.
-4. Register it in `configure.py` as `Object(Matching, "<path>.c")` in `config.libs`; then `python3 configure.py && ninja`. After the first trial object, run `python3 -m tools.fe9.shape_check <object.o> <unit-name>`: `off` means wrong vintage or flags — stop before burning variants.
+4. Register it in `configure.py` as `Object(Matching, "<path>.c")` in `config.libs`; then `python3 configure.py && ninja`. After the first trial object, run `python3 -m tools.fe9.shape_check <object.o> <unit-name>`: exit 0 tiles, 1 `off` (wrong vintage or flags — stop before burning variants), 2 `n/a` (no code claim or no function symbols; not a pass).
 5. Iterate with objdiff (`objdiff.json` desktop app, `build/GFEE01/report.json`, `tools/o2dol.py`); those are debugging tools. Accept only with `dol_check.py --relink` PASS.
 6. Record durable findings in `DECISIONS.tsv`; commit with a verdict trailer (above). After a batch, re-seal, confirm `ninja` green, then gate (`docs/gate.md`).
 
@@ -53,12 +53,14 @@ Only TUs registered `Matching` are compiled from `src/` and linked; everything e
 - `config.shift_jis = False` is deliberate: sjiswrap crashes under wibo on macOS. Re-enabling it breaks the build.
 - Create worktrees only with `python3 -m tools.fe9.worktree new <name>` (sha-validates the dump link, refuses a tracked `orig`, keeps `build/GFEE01` private); on a dumpless machine, `python3 -m tools.fe9.worktree provision --dol <file>`. Never commit a symlink named `orig`: a committed one merged once replaced the real dump dir with a self-loop (DECISIONS row 113). `.gitignore` lists bare `orig` because `orig/` doesn't match symlinks.
 - `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected, not an error (exit 0 is the verdict). These lines appear only once the link plan exists: on a fresh tree (no `build/GFEE01/config.json`) the first configure prints none, the second prints them; a warm tree always does.
+- `DECISIONS.tsv` rows are identities: row N is line N. Never renumber or delete a row, and repoint a rotten citation by editing it in place. Merges run the driver (`.gitattributes`, installed by `commits install`) that keeps trunk's rows and appends the branch's, shifting the branch's own citations; a side that rewrote base rows is left as a conflict. The decisions lane rejects a possessive citation (`row N's <phrase>`) whose phrase shares no content word with row N, and a citation naming a unit row N does not mention.
 - The disc's FST/data files are scrambled; don't read game data files directly from the dump.
-- `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only `linker_version "GC/1.3.2"` (in `config/GFEE01/config.yml`) remains provisional.
+- `mw_comment_version: 11` is byte-verified (only GC/2.7 emits `.comment` 0x0b). Only the linker pin `GC/1.3.2` (set in `configure.py`, not `config.yml`) remains provisional.
 
 ## Conventions
 
 - Decomp C: 4-space indent, K&R braces, `-nodefaults`/`-nostdinc` (no stdlib includes; `size_t` comes from `include/stddef.h`), section placement via `__declspec(section ".init")`.
+- CLI: a command with `__main__` builds its parser with `tools.fe9.cli.parser` before it touches the tree, so `--help` exits 0 and creates nothing; `python3 -m tools.fe9.cli --check` enforces it. Delete an alias rather than keeping a second way to run one command (`configure.py progress`, `status --update-readme`, `brief --list` are gone).
 - `DECISIONS.tsv` is the decision log (what/why/evidence/result). Read it for grounding before revisiting scaffolding decisions; append a row for durable toolchain facts and any flag change.
-- Non-derivable unit facts (parked reasons, dead modules, documented byte deltas) live in `config/GFEE01/units.toml` (see `docs/units-toml.md`); everything else is derived.
+- Non-derivable unit facts (parked reasons, dead modules, documented byte deltas) live in `config/GFEE01/units.toml` (see `docs/units-toml.md`); everything else is derived. Every hand-edited config file is validated by `configure.py` (`tools/fe9/check.py` + `model/parse.py`): splits grammar and range, the units.toml status enum and required fields, the symbols.txt row grammar, config.yml's rows and pins, and `.ctors`/section carve coverage.
 - Upstream dtk-template docs live in `docs/` (`splits.md`, `symbols.md`, `getting_started.md`).

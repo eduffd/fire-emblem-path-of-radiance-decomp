@@ -34,13 +34,22 @@ it, relinks the DOL) and byte-compares the whole image against
 - **PASS**: DOL headers identical (all sections, bss, entry), and the only
   differing bytes — if any — are the documented deltas listed by
   `config/GFEE01/units.toml` `documented_diffs` (data; do not hardcode it).
-  With the set empty the verdict reads `PASS: relinked DOL is
-  byte-identical to the original (0 differing bytes)` — the current state
-  since the THPAudio delta was resolved (e08462c).
+  With the set empty the verdict names the loaded image and both files'
+  sha1s: `PASS: relinked DOL is byte-identical to the original loaded
+  image (0 differing bytes of <loaded size>; build sha1 <relinked>, orig
+  sha1 <orig>; the two sha1s differ because orig's <tail>B after <loaded
+  end> is trailing data outside the loaded image)`. The original carries
+  trailing bytes outside the image — the current state since the THPAudio
+  delta was resolved (e08462c).
 - **FAIL**: any other diff. The helper prints the first offending offsets
   mapped to virtual addresses. A diff at address X means everything from X
   onward moved; find the first moved symbol (delta-trace per
   `DECISIONS.tsv`), not a byte patch.
+- **FAIL relink step exited N**: a build failure, not a byte diff. The
+  failing edge and its command are printed above the FAIL line. Fix that
+  edge; a transient MWCC dep-file miss (the compile writes the object but
+  no `.d`, so `transform_dep.py` fails) passes on one rerun, and the rule
+  already retries it once. A recurring miss is a real defect.
 - **Known benign artifact**: the original DOL is 131,904 bytes longer than
   the relinked one: trailing data after the last section (file end 0x2C6100
   vs last-section end 0x2A5DC0), outside the loaded image. Not a diff; the
@@ -48,9 +57,12 @@ it, relinks the DOL) and byte-compares the whole image against
 
 Without `--relink`, the helper is the fast probe (byte-compare the current
 DOL, no relink). It answers "is the current build DOL clean", never "did my
-change land". Evidence per unit lives in `build/GFEE01/report.json`; its
-schema is owned by `tools/fe9/report.py`. Do not hand-parse report.json with
-inline scripts: import `tools.fe9.report`, or read per-unit status from
+change land". The relink rebuilds the DOL, not `report.json`: run
+`ninja build/GFEE01/report.json` before quoting measures, or `status` names
+the pending edges as `REPORT STALE` with that fix. Evidence per unit lives
+in `build/GFEE01/report.json`; its schema is owned by `tools/fe9/report.py`.
+Do not hand-parse report.json with inline scripts: import
+`tools.fe9.report`, or read per-unit status from
 `python3 -m tools.fe9.status`.
 
 ## Doctor and build-state triage

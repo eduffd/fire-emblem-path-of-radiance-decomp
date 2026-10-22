@@ -16,6 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from tools.fe9 import cli
 from tools.fe9 import slice as sl
 from tools.fe9 import slice_band as sb
 
@@ -81,14 +82,13 @@ def run(root: Path, argv: list[str]) -> tuple[int, str]:
         sl.CONFIGURE = root / "configure.py"
         sl.SYMBOLS = root / "config/GFEE01/symbols.txt"
         os.chdir(root)
-        sys.argv = argv
         try:
             with contextlib.redirect_stdout(out), \
                     contextlib.redirect_stderr(out):
                 if argv[0] == "slice_band":
-                    sb.main()
+                    sb.main(argv[1:])
                 else:
-                    sl.main()
+                    sl.main(argv[1:])
             return 0, out.getvalue()
         except sl.SliceError as e:
             return 1, f"{e}\n{out.getvalue()}"
@@ -203,7 +203,9 @@ CASES = {
 }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    cli.parser("slice_fixtures", __doc__.splitlines()[0]).parse_args(argv)
     failed = 0
     for name, case in CASES.items():
         try:
@@ -219,4 +221,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

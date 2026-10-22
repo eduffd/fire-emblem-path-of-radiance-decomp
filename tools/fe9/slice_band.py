@@ -14,7 +14,6 @@ Usage:
   python3 -m tools.fe9.slice_band src/game/foo.s --range 0xSTART:0xEND \
       --name game/fn_XXXXXXXX_band.c [--dry-run] [--apply-config]
 """
-import argparse
 import re
 import sys
 from pathlib import Path
@@ -22,20 +21,25 @@ from pathlib import Path
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
+from tools.fe9 import cli
 from tools.fe9 import slice as sl
 
 REPO = Path(__file__).resolve().parent.parent.parent
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("fragment", type=Path)
+def main(argv: list[str] | None = None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("slice_band", __doc__.splitlines()[0])
+    ap.add_argument("fragment", type=Path, help="src/game/<unit>.s")
     ap.add_argument("--range", dest="rng", required=True,
                     help="VMA range 0xSTART:0xEND spanning whole .fn blocks")
-    ap.add_argument("--name", required=True, help="claim path, e.g. game/foo_band.c")
-    ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--apply-config", action="store_true")
-    args = ap.parse_args()
+    ap.add_argument("--name", required=True,
+                    help="claim path, e.g. game/foo_band.c")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print the plan without touching any file")
+    ap.add_argument("--apply-config", action="store_true",
+                    help="edit splits.txt and configure.py (default: print)")
+    args = ap.parse_args(argv)
 
     frag = args.fragment
     if not frag.is_absolute():
@@ -134,7 +138,7 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        main(sys.argv[1:])
     except sl.SliceError as e:
         print(f"slice_band: {e}", file=sys.stderr)
         sys.exit(1)

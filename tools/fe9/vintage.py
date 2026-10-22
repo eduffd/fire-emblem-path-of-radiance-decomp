@@ -39,7 +39,8 @@ import time
 import tomllib
 from pathlib import Path
 
-from tools.fe9 import registry
+from tools.fe9 import cli
+from tools.fe9.model.parse import load_annotations
 
 _ROOT = Path(__file__).resolve().parents[2]
 _DOL = "orig/GFEE01/sys/main.dol"
@@ -83,7 +84,7 @@ def _source_carries_banner(root: Path, source: str, banner: str) -> str | None:
 
 def banner_check(root: Path, modules: list[str]) -> tuple[int, int]:
     """Prints one verdict line per module. Returns (mismatches, checked)."""
-    ann = registry.load_annotations(root)
+    ann = load_annotations(root)
     groups = {k[len("vintage."):]: e for k, e in ann.items()
               if e.get("group") == "vintage" and "banner_vma" in e}
     if modules:
@@ -176,10 +177,17 @@ def canary_check(root: Path) -> int:
     return 1
 
 
-def main(argv: list[str]) -> int:
-    if argv and argv[0] == "--canary":
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("vintage", __doc__.splitlines()[0])
+    ap.add_argument("modules", nargs="*",
+                    help="SDK/MSL modules to banner-check (default: all)")
+    ap.add_argument("--canary", action="store_true",
+                    help="compile the canary probe and compare its SHA-1")
+    args = ap.parse_args(argv)
+    if args.canary:
         return canary_check(_ROOT)
-    mismatches, checked = banner_check(_ROOT, list(argv))
+    mismatches, checked = banner_check(_ROOT, args.modules)
     print(f"{checked} module(s) checked, {mismatches} mismatch(es)")
     return 1 if mismatches else 0
 

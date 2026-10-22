@@ -1,4 +1,4 @@
-"""Edit-time validation of the unit registry, run by configure.py after
+"""Edit-time validation of the unit claims, run by configure.py after
 generate_build. Hard-fails with a named fix (DECISIONS rows 41/69/70 class B
 lessons surface here, at edit time, instead of at a milestone gate)."""
 import multiprocessing
@@ -9,15 +9,26 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from tools.fe9 import decisions, dol, registry
-from tools.fe9.registry import Region
+from tools.fe9 import decisions, dol
+from tools.fe9.model.ids import Region
+from tools.fe9.model.parse import (
+    ConfigError,
+    ParseError,
+    auto_regions,
+    is_vintage,
+    load_annotations,
+    parse_unclaimable_range,
+    read_config_yml,
+    read_splits,
+    unclaimable_annotations,
+)
 from tools.fe9.slice import _FN_HDR
 
 _SYMBOLS = "config/GFEE01/symbols.txt"
 _COMMENT_LINE = ("#", "//")
 _REF_NAME = re.compile(r"\b(fn_\w+|lbl_\w+)\b")
 _FRAG_VMA = re.compile(r"_(?:fn_|dtor_)?([0-9A-Fa-f]{8})_\S+\.s$")
-_SYM_DEF = re.compile(r"^(\w+) =", re.M)
+_SYM_DEF = re.compile(r"^(\w+) =", re.MULTILINE)
 
 
 def _fmt(r: Region) -> str:
@@ -52,6 +63,68 @@ def symbols_comment_lines(root: Path) -> list[str]:
                 f"    fix: dtk drops comments on regenerate; record the "
                 f"fact in units.toml")
     return errors
+
+
+_CONFIG_ROWS = {
+    "object_base": "orig/GFEE01",
+    "object": "sys/main.dol",
+    "symbols": "config/GFEE01/symbols.txt",
+    "splits": "config/GFEE01/splits.txt",
+}
+
+
+def config_yml_check(root: Path) -> list[str]:
+    """The dtk config, read at edit time. The grammar is model.parse's; this
+    owns the repo facts the file must carry: the dump sha1, the four paths
+    dtk reads, and the byte-verified .comment version (only GC/2.7 emits
+    0x0b, DECISIONS row 88)."""
+    try:
+        cfg = read_config_yml(root)
+    except ConfigError as e:
+        return [str(e)]
+    errors = []
+    from tools.fe9 import worktree
+
+    for key, want in _CONFIG_ROWS.items():
+        got = str(cfg.get(key, "")).strip()
+        if got != want:
+            errors.append(
+                f"config/GFEE01/config.yml {key}: {got or '(missing)'!r} != "
+                f"{want!r}\n    fix: dtk reads this row to split the DOL; "
+                f"restore the repo value")
+    got = str(cfg.get("hash", "")).strip()
+    if got != worktree.DUMP_SHA:
+        errors.append(
+            f"config/GFEE01/config.yml hash: {got or '(missing)'!r} != the "
+            f"dump sha1 {worktree.DUMP_SHA}\n    fix: the hash pins the "
+            f"original DOL; a wrong one makes dtk read a different image")
+    got = str(cfg.get("mw_comment_version", "")).strip()
+    if got != "11":
+        errors.append(
+            f"config/GFEE01/config.yml mw_comment_version: "
+            f"{got or '(missing)'!r} != '11'\n    fix: only GC/2.7 emits "
+            f".comment 0x0b, so the version is byte-verified (DECISIONS "
+            f"row 88); restore it")
+    return errors
+
+
+def symbols_grammar_check(root: Path) -> list[str]:
+    """symbols.txt parsed by the same reader o2dol and status use, at edit
+    time: a malformed row used to pass configure and crash status --unit
+    with a traceback (F21(d)). Duplicate names are legal dtk output and are
+    not an error here; the resolver refuses to guess one (status)."""
+    path = root / _SYMBOLS
+    if not path.exists():
+        return []
+    from tools.o2dol import SymbolsError, load_symbols
+
+    try:
+        load_symbols(path)
+    except SymbolsError as e:
+        return [(f"{e}\n    fix: restore the row grammar "
+                 f"'<name> = .<section>:0x<VMA>; ...' "
+                 f"(docs/symbols.md)")]
+    return []
 
 
 def _ref_scan(text: str) -> list[str]:
@@ -210,12 +283,12 @@ def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], s
     from splits.txt — so the dumpless lane and CI run it too."""
     t0 = time.perf_counter()
     errors: list[str] = []
-    frags: list[tuple[str, Path]] = []
+    frags: list[tuple[str, str, Path]] = []
     for lib in config.libs:
         for obj in lib["objects"]:
             src = obj.options["source"]
             if src.endswith(".s") and (root / "src" / src).is_file():
-                frags.append((src, root / "src" / src))
+                frags.append((obj.name, src, root / "src" / src))
 
     raw: dict[str, list[tuple[int, int]]] = {}
     for rs in splits.values():
@@ -233,10 +306,12 @@ def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], s
                 merged.append((s, e))
         claims[sect] = merged
 
-    nblocks = 0
-    for src, path in frags:
+    nblocks = nctors = 0
+    for name, src, path in frags:
+        text = path.read_text(errors="replace")
+        lines = text.splitlines()
         blocks = []
-        for line in path.read_text(errors="replace").splitlines():
+        for line in lines:
             m = _FN_HDR.match(line)
             if m:
                 blocks.append((m.group(1), int(m.group(3), 16),
@@ -258,12 +333,46 @@ def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], s
                     f"re-derive the fragment's claim bounds from its block "
                     f"headers so every block byte has exactly one owner")
 
+        # .ctors sits outside every .fn block, so the header scan above
+        # cannot see it. Each .4byte entry is one 4-byte pointer and dtk
+        # splits it into its own row; a carve that dropped the block (or
+        # left the row behind) is the row-390 family.
+        bodies = re.findall(r"^\.section\s+\.ctors[^\n]*\n(.*?)"
+                            r"(?=^\.section|\Z)", text,
+                            re.MULTILINE | re.DOTALL)
+        entries = sum(len(re.findall(r"^\s*\.4byte\s+", body, re.MULTILINE))
+                      for body in bodies)
+        nctors += entries
+        block_bytes = entries * 4
+        row_bytes = sum(r.end - r.start for r in splits.get(name, ())
+                        if r.section == ".ctors")
+        if block_bytes != row_bytes:
+            errors.append(
+                f"src/{src}: .ctors blocks hold {block_bytes}B "
+                f"({entries} entries) but splits claims {row_bytes}B\n"
+                f"    fix: the .ctors row and the block must name the same "
+                f"bytes; a carve that dropped the block left its row behind "
+                f"(the tools.fe9.slice trap, DECISIONS rows 390/400/405/406: "
+                f"monster_8010554C.s and monster_8014DA88.s both lost "
+                f".ctors blocks this way)")
+
+        emitted = {m.group(1) for m in
+                   (re.match(r"^\.section\s+(\.[\w.]+)", line)
+                    for line in lines) if m}
+        owned = {r.section for r in splits.get(name, ())}
+        for sect in sorted(emitted - owned - {".text", ".init", ".ctors"}):
+            errors.append(
+                f"src/{src} emits {sect} but no split row claims it\n"
+                f"    fix: add the {sect} row dtk wrote for this fragment, "
+                f"or delete the block; an unclaimed section shifts the "
+                f"relink the same way a dropped .ctors block does")
+
     dt = time.perf_counter() - t0
     if not frags:
         return errors, "carve coverage: no registered .s fragments"
-    summary = (f"carve coverage: {nblocks} .fn blocks across "
-               f"{len(frags)} registered .s fragments, {len(errors)} "
-               f"unowned in {dt:.2f}s")
+    summary = (f"carve coverage: {nblocks} .fn blocks + {nctors} .ctors "
+               f"entries across {len(frags)} registered .s fragments, "
+               f"{len(errors)} unowned in {dt:.2f}s")
     return errors, summary
 
 
@@ -285,14 +394,29 @@ def validate(config, root: Path) -> None:
     tools whose row shares no unit token with the citing context
     (citation rot), (13) a registered .s fragment with .fn block bytes
     owned by no claim — a stale-claim carve dropping blocks from a
-    residual fragment (row 270, fn_80059240).
+    residual fragment (row 270, fn_80059240) — or with a .ctors block
+    whose byte count disagrees with its .ctors rows (the row-390 family),
+    or emitting a non-code section no row claims, (14) a units.toml status
+    outside partial/parked/dead, an entry with no evidence, or a parked
+    entry with no reason (F21(c): a typo made a parked claim read as auto),
+    (15) a config.yml row outside the supported grammar or a repo fact it
+    must carry (dump sha1, the four paths, .comment version 11; F21(f)),
+    (16) a symbols.txt row outside the grammar o2dol and status parse
+    (F21(d)).
     """
-    splits = registry.parse_splits(root)
-    ann = registry.load_annotations(root)
+    try:
+        splits = read_splits(root / "config/GFEE01/splits.txt")
+    except ParseError as e:
+        sys.exit(f"configure validation failed (1):\n  {e}")
+    try:
+        ann = load_annotations(root)
+    except ConfigError as e:
+        sys.exit(f"configure validation failed (units.toml):\n  {e}")
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
     rows = decisions.load(root)
-    errors = symbols_comment_lines(root) + decisions.full_errors(root, ann,
-                                                                 rows)
+    errors = (symbols_comment_lines(root) + symbols_grammar_check(root)
+              + config_yml_check(root)
+              + decisions.full_errors(root, ann, rows))
     for w in decisions.near_dup_warnings(rows):
         print(f"WARNING: {w}")
 
@@ -305,7 +429,7 @@ def validate(config, root: Path) -> None:
                     f"{n2} {_fmt(r2)}\n    fix: adjust the claim bounds so "
                     f"each region tiles exactly (one owner per byte)")
 
-    autos = registry.auto_regions(root)
+    autos = auto_regions(root)
     if autos:
         for name, r in all_claims:
             for a in autos:
@@ -322,7 +446,7 @@ def validate(config, root: Path) -> None:
             f"shifts the relink) or drop the Object registration")
 
     for name, entry in sorted(ann.items()):
-        if registry.is_vintage(entry):
+        if is_vintage(entry):
             continue
         resolves = name in splits or name in registered
         if entry.get("status") == "dead":
@@ -357,18 +481,21 @@ def validate(config, root: Path) -> None:
                             f"    fix: claim the bytes the delta lives in, "
                             f"or move the annotation (DECISIONS row 41)")
 
-    # V1 routed the unclaimable resolve branch here (registry docstring):
+    # V1 routed the unclaimable resolve branch here (model/parse.py):
     # mirrors dead — the name must resolve to nothing, and the range must
-    # stay unclaimed and cite a real DOL section row (row 167). registry
+    # stay unclaimed and cite a real DOL section row (row 167). parse.py
     # owns the range grammar; this owns the configure-time enforcement.
-    unclaimable = registry.unclaimable_annotations(root)
+    try:
+        unclaimable = unclaimable_annotations(root)
+    except ConfigError as e:
+        sys.exit(f"configure validation failed (units.toml):\n  {e}")
     if unclaimable:
         d = None
         dol_path = _dol_path(root)
         if dol_path is not None:
             d = dol.load(dol_path)
         for name, entry in sorted(unclaimable.items()):
-            r = registry._parse_unclaimable_range(name, entry)
+            r = parse_unclaimable_range(name, entry)
             if name in splits or name in registered:
                 errors.append(
                     f"units.toml unclaimable entry {name} resolves to a "

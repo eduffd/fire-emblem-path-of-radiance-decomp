@@ -7,14 +7,15 @@ The verdicts TSV has one claim per row, whitespace-split:
   # comment
   fn_80243FB8  fn_80243FB8.o  EXACT
 
-Every row claiming EXACT is re-verified by running tools/o2dol.py --mask
-on the named object in the objects directory. A claim is an overclaim when
-its object is absent from the corpus, o2dol reports a miss (named with the
-diff detail), or the function is not defined in the object at all — the
-three ways a finishing agent's "EXACT" contradicts its own artifacts
-(.audit/thpmovie-engine.tsv rows 30,34,91). Exit 0 only when every
-EXACT claim is honored; each bad claim is named on its own line. Rows
-claiming anything else are counted as recorded and skipped.
+Every row claiming EXACT is re-measured by running tools/o2dol.py on the
+named object in the objects directory. This is a re-measurement, not an
+accept verdict: only dol_check.py --relink accepts. A claim is an
+overclaim when its object is absent from the corpus, o2dol reports a miss
+(named with the diff detail), or the function is not defined in the
+object at all — the three ways a finishing agent's "EXACT" contradicts
+its own artifacts (.audit/thpmovie-engine.tsv rows 30,34,91). Exit 0 only
+when every EXACT claim is honored; each bad claim is named on its own
+line. Rows claiming anything else are counted as recorded and skipped.
 
 A relink-required refusal (o2dol exit 2) is none of those: o2dol is
 saying it cannot own the verdict at all, not that the claim is wrong.
@@ -25,11 +26,12 @@ continues; the accept path for such a claim is
 This replaces the trail's prose POLICY line: re-verification is a command
 the coordinator runs, not a paragraph it rereads.
 """
-import argparse
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+from tools.fe9 import cli
 
 _VERIFIED = "EXACT"
 
@@ -61,8 +63,8 @@ def _run_o2dol(o2dol: Path, obj: Path,
     relink-required refusal detail when o2dol exits 2 (it owns no verdict
     for this object)."""
     r = subprocess.run(
-        [sys.executable, str(o2dol), str(obj), "--mask"],
-        capture_output=True, text=True, cwd=str(root))
+        [sys.executable, str(o2dol), str(obj)],
+        capture_output=True, text=True, cwd=str(root), check=False)
     if r.returncode == 2:
         for line in r.stdout.splitlines():
             m = re.search(r"relink required \((.*)\);", line)
@@ -71,7 +73,8 @@ def _run_o2dol(o2dol: Path, obj: Path,
         raise InputError(
             f"o2dol refused {obj.name} (rc=2) without a 'relink required "
             f"(...)' line: {(r.stdout or r.stderr).strip()[:300]}")
-    if r.returncode != 0 or not r.stdout.strip():
+    # rc0 is all-exact, rc4 is differences: both are completed compares.
+    if r.returncode not in (0, 4) or not r.stdout.strip():
         raise InputError(
             f"o2dol failed on {obj.name} (rc={r.returncode}): "
             f"{(r.stderr or r.stdout).strip()[:300]}")
@@ -134,9 +137,7 @@ def audit(root: Path, tsv: Path, objects_dir: Path,
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(
-        prog="python3 -m tools.fe9.audit_claims",
-        description=__doc__.splitlines()[0])
+    ap = cli.parser("audit_claims", __doc__.splitlines()[0])
     ap.add_argument("tsv", help="verdicts TSV: '<function> <object> <verdict>'")
     ap.add_argument("objects_dir", help="directory holding the batch's .o files")
     ap.add_argument("--o2dol", default="tools/o2dol.py",
@@ -164,8 +165,9 @@ def _run(args, root: Path) -> int:
         root, tsv, objects_dir, o2dol)
     for o in refusals + overclaims:
         print(o)
-    print(f"{verified} EXACT claim(s) verified, {skipped} non-EXACT row(s) "
-          f"recorded, {len(refusals)} relink-required refusal(s), "
+    print(f"{verified} EXACT claim(s) re-measured (not an accept verdict), "
+          f"{skipped} non-EXACT row(s) recorded, "
+          f"{len(refusals)} relink-required refusal(s), "
           f"{len(overclaims)} overclaim(s)")
     return 1 if overclaims else 0
 

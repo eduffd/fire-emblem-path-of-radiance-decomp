@@ -681,6 +681,27 @@ def generate_build_ninja(
     mwcc_pch_sjis_cmd = f"{wrapper_cmd}{sjiswrap} {mwcc} $cflags -MMD -c $in -o $basedir -precompile $basefilestem.mch"
     mwcc_pch_sjis_implicit: List[Optional[Path]] = [*mwcc_implicit, sjiswrap]
 
+    if os.name != "nt":
+        transform_dep = config.tools_dir / "transform_dep.py"
+
+        def dep(cmd: str) -> str:
+            """cmd plus the dep-file transform, retrying once when MWCC
+            leaves no .d. A 1,127-edge rebuild failed six edges inside
+            transform_dep with the object written and the dep file absent;
+            a retry recompiles the same TU, and a persistent miss still
+            fails loudly at transform_dep."""
+            return (f"{cmd} && if [ ! -f $basefile.d ]; then rm -f $out; "
+                    f"{cmd}; fi && $python {transform_dep} "
+                    f"$basefile.d $basefile.d")
+
+        mwcc_cmd = dep(mwcc_cmd)
+        mwcc_sjis_cmd = dep(mwcc_sjis_cmd)
+        mwcc_pch_cmd = dep(mwcc_pch_cmd)
+        mwcc_pch_sjis_cmd = dep(mwcc_pch_sjis_cmd)
+        for implicit in (mwcc_implicit, mwcc_sjis_implicit,
+                         mwcc_pch_implicit, mwcc_pch_sjis_implicit):
+            implicit.append(transform_dep)
+
     # MWCC with extab post-processing
     mwcc_extab_cmd = (
         f'{CHAIN}{mwcc_cmd} && {dtk} extab clean --padding "$extab_padding" $out $out'
@@ -703,21 +724,6 @@ def generate_build_ninja(
     # As a workaround for https://github.com/encounter/dtk-template/issues/51
     # include macros.inc directly as an implicit dependency
     gnu_as_implicit.append(build_path / "include" / "macros.inc")
-
-    if os.name != "nt":
-        transform_dep = config.tools_dir / "transform_dep.py"
-        mwcc_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
-        mwcc_sjis_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
-        mwcc_pch_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
-        mwcc_pch_sjis_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
-        mwcc_extab_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
-        mwcc_sjis_extab_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
-        mwcc_implicit.append(transform_dep)
-        mwcc_sjis_implicit.append(transform_dep)
-        mwcc_pch_implicit.append(transform_dep)
-        mwcc_pch_sjis_implicit.append(transform_dep)
-        mwcc_extab_implicit.append(transform_dep)
-        mwcc_sjis_extab_implicit.append(transform_dep)
 
     n.comment("Link ELF file")
     n.rule(
@@ -1352,7 +1358,9 @@ def generate_build_ninja(
         n.comment("Calculate progress")
         n.rule(
             name="progress",
-            command=f"$python {configure_script} $configure_args progress",
+            # The status model owns progress output; configure.py has no
+            # mode (U9: one supported way to see what's left).
+            command="$python -m tools.fe9.status",
             description="PROGRESS",
         )
         n.build(

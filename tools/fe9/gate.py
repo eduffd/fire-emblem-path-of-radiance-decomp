@@ -12,8 +12,8 @@ silent pass.
                                decides, and the mode is recorded)
   2  whole-DOL identity        fresh relink + byte-compare vs orig, exactly
                                the documented units.toml deltas
-  3  claimed units 100%        report.json claimed units; documented partials
-                               excepted; parked/auto claims carry no measure
+  3  registered units measured units by measure class and verdict; sub-100
+                               is informational (the seal owns bytes)
   4  no regressions            per-unit matched_code vs the base report
   5  clean rebuild             rm build/GFEE01/src ONLY (NEVER obj: those
                                are dtk reference objects) reproduces totals
@@ -32,7 +32,6 @@ The gate never writes DECISIONS.tsv: it prints a ready-to-paste row.
 
 Usage: python3 -m tools.fe9.gate --base <ref> [--name label]
 """
-import argparse
 import re
 import shutil
 import sys
@@ -41,7 +40,14 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import dol, inputs, registry, report, worktree
+from tools.fe9 import cli, dol, inputs, report, worktree
+from tools.fe9.model import unit as unit_model
+from tools.fe9.model.claim import Disposition
+from tools.fe9.model.language import is_compiled
+from tools.fe9.model.measure import DataOnly, Exact, Partial, Unmeasured
+from tools.fe9.model.parse import read_splits
+from tools.fe9.model.parse import registered_sources as _registered_sources
+from tools.fe9.model.verdict import UnitVerdict
 
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
@@ -55,11 +61,11 @@ DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
 LANE_RULES = {
     1: "base build reproduces (clean worktree, report totals)",
     2: "whole-DOL identity vs orig with exactly the documented deltas",
-    3: "all claimed units 100% except documented partials",
+    3: "registered units measured and relink-proven",
     4: "no regressions vs base report (per-unit matched_code)",
     5: "clean rebuild (src objects ONLY, never obj) reproduces totals",
     6: "link symbol-clean (no undefined/duplicate diagnostics)",
-    7: "coverage delta on report.json matched_code (vacuous 0 = FAIL)",
+    7: "coverage delta on matched_code (content loss FAILs; tooling-only 0 SKIPPED)",
     8: "DOL section headers identical to orig",
     9: "BSS address/size identical to orig",
     10: "entry region (text0) zero-diff vs orig",
@@ -124,54 +130,44 @@ def lane2_dol_identity(ctx) -> Lane:
                 if rc == 0 else "relink verdict FAILED", out)
 
 
+def _percent(measure) -> str:
+    if isinstance(measure, (Exact, Partial)):
+        return f"{measure.percent:.2f}%"
+    return "no code measure"
+
+
 def lane3_claimed_units(ctx) -> Lane:
-    rep = ctx["report"]
-    statuses = {report.stem(u.name): u.status for u in registry.load(ROOT).units}
-    src_ext = _registered_source_ext()
-    at_100, partials, unmeasured, asm_ok = [], [], [], []
-    for u in rep.claimed:
-        if u.fuzzy_match_percent is None:
-            unmeasured.append(u)
-            continue
-        st = statuses.get(u.name)
-        if st == "partial":
-            partials.append(u)
-        elif u.fuzzy_match_percent == 100.0:
-            at_100.append(u)
-        else:
-            # Sub-100 fuzzy is informational: objdiff counts relocated
-            # words (DECISIONS row 185) and pre-seal C units score 90-99.9
-            # while relink-exact. Any real byte mismatch fails lane 2
-            # first, so this lane's teeth are the no-measure check below.
-            asm_ok.append(u)
-    lines = [f"{len(at_100)} claimed units at 100%"]
-    lines += [f"documented partial: {u.name} {u.fuzzy_match_percent:.2f}% "
-              f"(units.toml documented_diffs)" for u in partials]
-    lines += [f"no measure (parked/auto claim, by design): {u.name}"
+    """Registered units by measure class and verdict. A sub-100 fuzzy percent
+    is not a failure: objdiff counts relocated words (DECISIONS row 185) and
+    the seal proves the bytes, so every partial carries its verdict."""
+    us = unit_model.load(ROOT, ctx["report"])
+    registered = us.by_disposition(Disposition.REGISTERED)
+    exact = [u for u in registered if isinstance(u.measure, Exact)]
+    partial = [u for u in registered if isinstance(u.measure, Partial)]
+    data_only = [u for u in registered if isinstance(u.measure, DataOnly)]
+    unmeasured = [u for u in registered if isinstance(u.measure, Unmeasured)]
+    proven = [u for u in partial if u.verdict is UnitVerdict.RELINK_PROVEN]
+    not_proven = [u for u in registered
+                  if u.verdict is UnitVerdict.NOT_PROVEN]
+    lines = [(f"{len(exact):,} exact, {len(partial)} partial "
+              f"({len(proven)} relink-proven), {len(data_only)} data-only")]
+    lines += [f"data-only (no code bytes): {u.name}" for u in data_only]
+    lines += [f"no measure (report.json has no unit): {u.name}"
               for u in unmeasured]
-    lines += [f"sub-100 (informational, objdiff counting; "
-              f"bytes proven by lane 2): {u.name} "
-              f"{u.fuzzy_match_percent:.2f}%" for u in asm_ok]
+    lines += [(f"partial (objdiff counting; {u.verdict.value}"
+               f"{'; documented' if u.documented_diffs else ''}): "
+               f"{u.name} {_percent(u.measure)}") for u in partial]
     ev = "\n".join(lines)
-    if any(statuses.get(u.name) == "matched" for u in unmeasured):
-        return Lane(3, "FAIL", "registered matched units with no measure "
+    if unmeasured:
+        return Lane(3, "FAIL", "registered units with no measure "
                                "(stale report: run ninja)", ev)
-    return Lane(3, "PASS", f"{len(at_100)} at 100%, {len(partials)} "
-                           f"documented partial(s), {len(unmeasured)} "
-                           f"unmeasured by design, {len(asm_ok)} sub-100 "
-                           "informational (objdiff counting)", ev)
-
-
-def _registered_source_ext() -> dict[str, str]:
-    """report unit stem -> source file suffix, from configure.py."""
-    import configure  # lazy, same as registry.load
-
-    config = configure.build_config(configure.parser.parse_args([]))
-    out = {}
-    for lib in config.libs:
-        for obj in lib["objects"]:
-            out[report.stem(obj.name)] = Path(obj.name).suffix
-    return out
+    if not_proven:
+        return Lane(3, "FAIL",
+                    f"{len(not_proven)} registered units not relink-proven "
+                    f"(seal drifted: run dol_check.py --relink)", ev)
+    return Lane(3, "PASS", f"{len(exact):,} exact, {len(partial)} partial "
+                           f"({len(proven)} relink-proven), "
+                           f"{len(data_only)} data-only", ev)
 
 
 def _carve_attribution(ctx, base_rep):
@@ -187,13 +183,12 @@ def _carve_attribution(ctx, base_rep):
     of (base_unit, covered, residual, fuzzy) where fuzzy is the asm
     matched_code deficit the credit absorbed (row 185).
     """
-    from tools.fe9.registry import parse_splits
     base_src = ctx["wt"] if ctx["wt"] else ROOT
-    base_regions = {report.stem(name): regions
-                    for name, regions in parse_splits(base_src).items()}
-    head_regions = {report.stem(name): regions
-                    for name, regions in parse_splits(ROOT).items()}
-    src_ext = _registered_source_ext()
+    base_regions = {report.stem(name): regions for name, regions in
+                    read_splits(base_src / "config/GFEE01/splits.txt").items()}
+    head_regions = {report.stem(name): regions for name, regions in
+                    read_splits(ROOT / "config/GFEE01/splits.txt").items()}
+    sources = _registered_sources()
     head_by_stem = {}
     for u in ctx["report"].units:
         head_by_stem.setdefault(u.name, []).append(u)  # report names are already stemmed
@@ -207,7 +202,7 @@ def _carve_attribution(ctx, base_rep):
                    and hr.start < br.end and hr.end > br.start)
         if clip <= 0:
             return 0, 0
-        if src_ext.get(hstem) == ".c":
+        if is_compiled(sources.get(hstem)):
             return sum(u.matched_code for u in head_by_stem.get(hstem, [])), 0
         matched = sum(u.matched_code for u in head_by_stem.get(hstem, []))
         return clip, max(0, clip - matched)
@@ -405,14 +400,15 @@ LANES = (lane1_base_build, lane2_dol_identity, lane3_claimed_units,
          lane11_staging)
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="the ten-lane gate + staging")
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("gate", "the ten-lane gate + staging")
     ap.add_argument("--base", help="git ref to gate against (worktree-built)")
     ap.add_argument("--name", default="gate", help="label for the evidence dir")
     ap.add_argument("--fixtures", action="store_true",
                     help="replay the recorded drain24 gate-defect fixtures "
                          "(synthetic trees; no build or dump needed)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     if args.fixtures:
         from tools.fe9 import gate_fixtures
         return gate_fixtures.run_fixtures()
@@ -474,4 +470,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

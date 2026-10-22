@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 -m tools.fe9.decisions merge-hook

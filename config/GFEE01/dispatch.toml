@@ -1,0 +1,35 @@
+# The stable dispatch policy: what every generated brief promises and
+# forbids. `python3 -m tools.fe9.brief <target>` renders it; `--check`
+# validates this file.
+#
+# Local routes (endpoints, model ids, slots) never live here: pass
+# `--routes <file>` to the brief, and keep that file outside the repo.
+# A policy that carries an endpoint is refused.
+
+cap = 4
+timebox_min = 45
+variant_budget = 8
+
+acceptance = "dol_check.py --relink prints PASS with 0 differing bytes and config/GFEE01/build.sha1 is unchanged; nothing else is an accept verdict"
+
+verify = [
+  "python3 configure.py && ninja",
+  "python3 -m tools.fe9.shape_check build/GFEE01/src/<tu>.o <unit>",
+  ".claude/skills/verify/scripts/dol_check.py --relink",
+  "python3 -m tools.fe9.gate --base <landed-base>",
+]
+
+forbidden = [
+  "push, rebase, force-push, merge into main, or open a PR",
+  "subagents beyond the cap (nested helpers count)",
+  "staging orig, extracted/, .firecrawl/, build/GFEE01/obj, or .verify",
+  "a registered Matching source that is absent, or a partial claim left behind",
+]
+
+report_sections = [
+  "state (landed, parked, or negative)",
+  "relink result",
+  "files changed",
+  "DECISIONS row",
+  "next lever (or none)",
+]

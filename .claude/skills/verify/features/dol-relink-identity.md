@@ -11,8 +11,9 @@ in the repo agrees on that one verdict.
   and byte-compares against the dump allowing exactly the
   `documented_diffs` set in `config/GFEE01/units.toml` (data; currently
   empty). After the compare it also prints per-unit fuzzy-match health
-  (claimed units below 100%, stale-report warnings, parked/auto units
-  unmeasured by design) — an evidence channel, not a second verdict.
+  (registered units by measure class with their verdict, stale-report
+  warnings, parked/auto units by design) — an evidence channel, not a
+  second verdict.
   <!-- docgen:documented-deltas:start -->
   Currently documented: none — the relinked DOL is byte-identical with 0
   differing bytes (the THPAudio partial-byte delta was resolved and its
@@ -45,15 +46,15 @@ o2dol masks relocation fields on both sides before comparing:
 - R_PPC_REL24 (bl/b)
 - R_PPC_EMB_SDA21 — rA AND displacement are linker-computed from r13; ignore both pre-link. The target lives in another TU's small data either way.
 - ADDR32/ADDR16/HA/LO/HI
-
-`--mask` is accepted for compatibility and changes nothing.
 <!-- docgen:o2dol-behavior:end -->
 
 ## How to verify live
 
 1. `dol_check.py --relink` on an unchanged tree: PASS — with the
-   documented-delta set empty, `PASS: relinked DOL is byte-identical to
-   the original (0 differing bytes)`, and no documented-byte lines.
+   documented-delta set empty, the verdict names the loaded image, both
+   sha1s, and the trailing-data disposition (`0 differing bytes of
+   <loaded size>`; the sha1s differ only by the original's trailing
+   bytes outside the image), and no documented-byte lines.
 2. `python3 -m tools.fe9.gate --base <last-verified-sha>`: VERDICT PASS.
    With no build inputs changed vs the base, lane 7 is a recorded
    SKIPPED (never a silent pass) — 10 PASS + 1 SKIPPED; with build

@@ -13,7 +13,6 @@
 ###
 
 import argparse
-import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -32,13 +31,6 @@ VERSIONS = [
 ]
 
 parser = argparse.ArgumentParser()
-parser.add_argument(
-    "mode",
-    choices=["configure", "progress"],
-    default="configure",
-    help="script mode (default: configure)",
-    nargs="?",
-)
 parser.add_argument(
     "-v",
     "--version",
@@ -1968,22 +1960,14 @@ def build_config(args=None) -> ProjectConfig:
 if __name__ == "__main__":
     args = parser.parse_args()
     config = build_config(args)
-    if args.mode == "configure":
-        # Write build.ninja and objdiff.json
-        generate_build(config)
-        # Edit-time validation of splits/registry state (tools/fe9/check.py):
-        # hard-fails with a named fix instead of surfacing as relink drift.
-        from tools.fe9 import check
-        check.validate(config, Path("."))
-        # Generated doc slots (tools/fe9/docgen.py, PT3): fail configure with
-        # the docgen fix command when a slot is stale; skips the DOL-derived
-        # slot on a dumpless tree, like check.py's degrade.
-        from tools.fe9 import docgen
-        docgen.validate(Path("."))
-    elif args.mode == "progress":
-        # Honest "what's left" status (tools/fe9/status.py) — replaces the
-        # objdiff file-count print that read 100.00% on unclaimed code.
-        from tools.fe9 import status
-        status.run(Path("."))
-    else:
-        sys.exit("Unknown mode: " + args.mode)
+    # Write build.ninja and objdiff.json
+    generate_build(config)
+    # Edit-time validation of splits/registry state (tools/fe9/check.py):
+    # hard-fails with a named fix instead of surfacing as relink drift.
+    from tools.fe9 import check
+    check.validate(config, Path("."))
+    # Generated doc slots (tools/fe9/docgen.py, PT3): fail configure with
+    # the docgen fix command when a slot is stale; skips the DOL-derived
+    # slot on a dumpless tree, like check.py's degrade.
+    from tools.fe9 import docgen
+    docgen.validate(Path("."))
