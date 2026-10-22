@@ -40,8 +40,9 @@ build graph, not by clocks.
 3. Confirm the README block and the status screen agree. Both render the
    same `Progress` value; disagreement is a defect.
 4. Run `python3 -m tools.fe9.status --unit DolphinSDK/THPMovieEngine/fn_80243FB8.s`.
-   It must print `claim: registered`, `measure: partial 98.741% (0 of
-   2,764)`, and `verdict: relink-proven`; no surface prints `state:` or
+   It must print `claim: registered`, `measure: partial 98.741% fuzzy
+   (0 of 2,764 matched_code bytes)`, and `verdict: relink-proven`; no
+   surface prints `state:` or
    `measured:` beside a claim. Run
    `python3 -m tools.fe9.model.fixtures --only unit` for the same facts
    against the live join.

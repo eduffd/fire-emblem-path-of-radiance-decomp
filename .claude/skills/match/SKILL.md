@@ -13,7 +13,7 @@ iteration and debugging tools; they never prove a unit landed. References:
 
 ## 1. Pick the target
 
-- Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions; read its HEAD verdict and HANDOFF block before building on a picked-up branch.
+- Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions; read its HEAD verdict and HANDOFF block before building on a picked-up branch. The AUTO backlog's unit names are in the JSON (`breakdown.auto.names`), not the text screen, so pick from `--json` when the text only prints the count.
 - Find the function in `config/GFEE01/symbols.txt`; note its section, address, size, and scope.
 - Surface prior research with `python3 -m tools.fe9.status --unit <symbol|VMA>`: it prints the unit's claim, measure, verdict, claimed bytes, and every DECISIONS row that names it — recorded walls (failed variants, flag findings) surface at pick time, not after a re-burn (fn_800732BC variants were burned in four separate sessions because this check was a prose judgment call; DECISIONS rows 150-153). Also check `config/GFEE01/units.toml` for parked reasons.
 - If the unit belongs to an SDK/MSL module with a banner, pre-flight `python3 -m tools.fe9.vintage <MODULE>` (seconds): a MISMATCH means investigate the vintage first, never sweep. `python3 -m tools.fe9.vintage --canary` verifies the toolchain itself.
@@ -25,7 +25,10 @@ Add a split entry to `config/GFEE01/splits.txt` covering the unit's full
 section footprint — the WHOLE auto fragment it belongs to, never a
 straddle (status's unclaimed ranges are not auto-object boundaries). Then
 run `python3 configure.py`; it validates the edit immediately and fails
-with a named fix. Overlapping and straddling claims fail at edit time,
+with a named fix. A split or registration that changes progress leaves
+the README status block stale, and configure exits 1 naming
+`python3 -m tools.fe9.docgen`; run it before the build. Overlapping and
+straddling claims fail at edit time,
 and so do dangling references: a name referenced in a live dtk auto
 fragment or a claimed .s TU with no `symbols.txt` row — a stale dtk copy
 after a rename (dtk does not regenerate unchanged fragments) or a guessed
@@ -78,7 +81,9 @@ at link time.
   pre-link, ADDR16 and friends). That masking is unconditional. A miss
   exits 4, so a scripted probe cannot read a miss as success; `--diff`
   prints the word diff of each miss with both sides disassembled, and it
-  is the only diff entry point. o2dol does not compare relocation symbol
+  is the only diff entry point. A size mismatch is diffed over the
+  overlapping words, so the first draft's diff is never silent; the raw
+  count includes reloc slots, and the masked verdict owns the result. o2dol does not compare relocation symbol
   targets, only the masked immediates, so a register swap with swapped
   reloc targets can false-PASS (DECISIONS row 90, fn_8007C534 r31/r12).
   And an object that emits any non-.text payload (.sdata2/.data/.sbss2,
@@ -96,7 +101,7 @@ at link time.
 - Take the dispatch brief from `python3 -m tools.fe9.brief <unit|gap:N|0xVMA>`, which generates all nine sections (SCOPE figures from the model, CONTEXT from `status --unit`, policy from `config/GFEE01/dispatch.toml`). Do not assemble a brief by hand: a hex-decimal slip (DECISIONS row 135, the monster landing: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what the generator replaces. For the dispatch-relevant unit lists, use `python3 -m tools.fe9.status --json`. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `--verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
 - Before crediting a batch's claimed EXACTs, re-measure them: `python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>` runs `o2dol` over each claimed object and exits nonzero naming every claim its artifacts contradict (missing object, miss with diff detail, function not in the object). A claim whose object is not in the corpus counts as an overclaim. This is the P1 fix (.audit/thpmovie-engine.tsv rows 30/34/91): re-verification is a command, not a prose POLICY line. The audit is a re-measurement, not an accept verdict; only `dol_check.py --relink` accepts.
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
-- Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
+- Commit: the split, the new source, the `configure.py` change, the regenerated README/doc slots, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
 - After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`
   green, then gate (`python3 -m tools.fe9.gate --base <landed-base>`).
   See `docs/gate.md`.

@@ -40,7 +40,7 @@ def _b(n: int) -> str:
     return f"{n:,}B"
 
 
-def _stale_line(stale: dict) -> str:
+def stale_line(stale: dict) -> str:
     line = ("REPORT STALE: build/GFEE01/report.json is out of date per the "
             "build-graph oracle")
     evidence = [stale.get("oracle", "ninja -n build/GFEE01/report.json")]
@@ -71,7 +71,7 @@ def progress_lines(progress: Progress, stale: dict | None = None) -> list[str]:
     the shipped code is C/C++, so that share is the progress number."""
     out = []
     if stale:
-        out.append(_stale_line(stale))
+        out.append(stale_line(stale))
     c = progress.language(Language.C)
     cpp = progress.language(Language.CPP)
     asm = progress.language(Language.ASM)

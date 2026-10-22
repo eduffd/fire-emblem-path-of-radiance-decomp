@@ -132,8 +132,9 @@ def compare(out):
         out.append(
             f"PASS: relinked DOL is byte-identical to the original loaded "
             f"image (0 differing bytes of 0x{end_b:X}; build sha1 "
-            f"{sha1(BUILD)}, orig sha1 {sha1(ORIG)}; orig's {tail}B after "
-            f"0x{end_o:X} is trailing data outside the loaded image)")
+            f"{sha1(BUILD)}, orig sha1 {sha1(ORIG)}; the two sha1s differ "
+            f"because orig's {tail}B after 0x{end_o:X} is trailing data "
+            f"outside the loaded image)")
         return 0
     if not extra and hdr_same and bss_b == bss_o:
         out.append(f"PASS: only the {len(diffs)} documented bytes differ "
@@ -211,7 +212,12 @@ def relink(out):
         if r.stderr.strip():
             out.append(r.stderr.strip())
         if r.returncode != 0:
-            out.append(f"FAIL relink step exited {r.returncode}: {cmd[0]}")
+            out.append(
+                f"FAIL relink step exited {r.returncode}: {' '.join(cmd)} "
+                f"— a build failure, not a byte diff; the failing edge and "
+                f"its command are printed above. Fix that edge (a transient "
+                f"MWCC dep-file miss passes on one rerun); a FAIL naming "
+                f"differing offsets is the identity verdict.")
             return False
     return True
 

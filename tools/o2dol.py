@@ -15,9 +15,11 @@ text row.
 differs: each differing word with a capstone disassembly of both sides,
 capped at 40 words per function. It compares raw words, so reloc slots
 show as diffs even when the masked compare says EXACT, which is expected
-pre-link. A function whose size disagrees is named but not diffed. This
-is the one diff entry point; `--diff` is a view, so the exit code still
-reports the masked verdict.
+pre-link. A function whose size disagrees is named, and `--diff` compares
+the overlapping words: the first draft usually has the wrong size, so the
+overlap is the only diff an agent can act on. This is the one diff entry
+point; `--diff` is a view, so the exit code still reports the masked
+verdict.
 
 o2dol sees .text words only. An object that emits any other payload
 (.sdata2/.data/.sbss2/.rodata/.ctors/...) or carries SDA21 relocs whose
@@ -241,7 +243,9 @@ def _word_diff(nm, blob, val, sz, dol_at, vma):
                 print(f"** +{off:03x} dol {dw.hex()} {dis(dw):22s} "
                       f"obj {ow.hex()} {dis(ow)}")
     if ndiff:
-        print(f"  {nm}: {ndiff} differing words of {sz // 4}")
+        print(f"  {nm}: {ndiff} raw differing words of {sz // 4} (unmasked; "
+              f"reloc slots differ by design, the masked verdict owns the "
+              f"result)")
 
 
 def main(argv=None):
@@ -322,6 +326,10 @@ def main(argv=None):
         if dol_sz != sz:
             print(f"  miss   {nm:40s} {vma:08X} (size obj {sz} vs dol {dol_sz})")
             missed += 1
+            # The first draft usually has the wrong size; the overlapping
+            # words are still the only diff an agent can act on.
+            if diff:
+                _word_diff(nm, blob, val, min(sz, dol_sz), dol_at, vma)
             continue
         diffs = []
         for off in range(0, sz, 4):

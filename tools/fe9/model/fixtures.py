@@ -473,7 +473,8 @@ def check_unit():
     _require(resolve(us, "fn_8002CBDC", {}) is None,
              "a symbol name resolved without a symbols table")
     return ("1,253 registered relink-proven; fn_80243FB8 registered, "
-            "partial 98.741% (0 of 2,764), relink-proven; parked/dead/"
+            "partial 98.741% fuzzy (0 of 2,764 matched_code bytes), "
+            "relink-proven; parked/dead/"
             "unclaimable by-design; one resolver reaches it five ways")
 
 

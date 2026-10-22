@@ -290,9 +290,18 @@ def unit_payload(root: Path, query: str) -> dict | None:
             "vmas": [f"0x{v:X}"
                      for v in _delta_vmas(root, u.documented_diffs)],
             "note": u.diff_note}
+    stale = _stale_oracle(root, root / "build/GFEE01/report.json")
+    if stale:
+        p["stale"] = stale
     needles = [query, str(u.name), str(report_stem(u.name))]
     if res.vma is not None:
         needles.append(f"0x{res.vma:X}")
+    # A DECISIONS row usually names the function file (fn_X.s), not the band
+    # unit that contains it, so a unit-name-only search missed recorded walls
+    # (the brief's CONTEXT dropped row 336 that status --unit fn_80053680
+    # found). Every symbol inside the claim is a name the log may use.
+    needles.extend(nm for nm, (_sect, vma, _sz) in symbols.items()
+                   if any(r.start <= vma < r.end for r in u.claim.regions))
     p["decisions_rows"] = [{"row": n, "text": what}
                            for n, what in _decisions_mentions(root, needles)]
     return p
@@ -300,15 +309,18 @@ def unit_payload(root: Path, query: str) -> dict | None:
 
 def _measure_text(m: dict) -> str:
     if m["kind"] in ("exact", "partial"):
-        return (f"{m['kind']} {m['percent']:.3f}% "
-                f"({m['matched']:,} of {m['total']:,})")
+        return (f"{m['kind']} {m['percent']:.3f}% fuzzy "
+                f"({m['matched']:,} of {m['total']:,} matched_code bytes)")
     if m["kind"] == "data-only":
         return "data-only (no code bytes)"
     return f"unmeasured ({m['reason']})"
 
 
 def render_unit(p: dict) -> str:
-    lines = [f"Unit: {p['unit']}",
+    lines = []
+    if p.get("stale"):
+        lines.append(render.stale_line(p["stale"]))
+    lines += [f"Unit: {p['unit']}",
              f"  claim: {p['claim']}  (resolved via {p['resolved_via']})",
              (f"  measure: {_measure_text(p['measure'])}  "
               f"[basis: {p['measure']['basis']}]"),
@@ -404,11 +416,12 @@ def render_text(model: Status) -> str:
                 out.append(f"  {p['name']}  {_region(r)}")
             out.append(f"    {p['reason']}  [{p['evidence']}]")
         out.append("")
-    out.append("Largest unclaimed regions:")
-    for r in m["unclaimed"][:5]:
-        out.append(f"  {_region(r)}")
-    if len(m["unclaimed"]) > 5:
-        out.append(f"  ... and {len(m['unclaimed']) - 5} more")
+    if m["unclaimed"]:
+        out.append("Largest unclaimed regions:")
+        for r in m["unclaimed"][:5]:
+            out.append(f"  {_region(r)}")
+        if len(m["unclaimed"]) > 5:
+            out.append(f"  ... and {len(m['unclaimed']) - 5} more")
     seal = m["seal"]
     out.append(f"DOL sha1: {seal['dol_sha1'] or '(build/GFEE01/main.dol absent)'}")
     if seal["state"] == "match":
