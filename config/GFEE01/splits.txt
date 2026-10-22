@@ -641,8 +641,11 @@ game/btlanm_80053F68.s:
 game/fn_80054808.c:
 	.text       start:0x80054808 end:0x80054850
 
+game/fn_80054850.c:
+	.text       start:0x80054850 end:0x800548E8
+
 game/btlanm_80054850.s:
-	.text       start:0x80054850 end:0x80055204
+	.text       start:0x800548E8 end:0x80055204
 
 game/fn_80055204.c:
 	.text       start:0x80055204 end:0x80055248
