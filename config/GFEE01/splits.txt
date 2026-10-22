@@ -513,7 +513,10 @@ game/fn_80037814.c:
 	.text       start:0x80037814 end:0x80037818
 
 game/btlanm_80037818.s:
-	.text       start:0x80037818 end:0x80037BBC
+	.text       start:0x80037818 end:0x800378CC
+
+game/fn_800378CC.c:
+	.text       start:0x800378CC end:0x80037BBC
 
 game/fn_80037BBC.c:
 	.text       start:0x80037BBC end:0x80037BD0
