@@ -30,6 +30,15 @@ against the pre-fix commits b93fa59^ and 8d4317d for defects 1-4 (defect 5
 lived inside 490b706's own development window, so its red side is the
 toggle only).
 
+The issue #67 cases are not fixture dirs: the suite replays _materialize,
+and then a whole fixture (lanes included), while the process carries the
+env a linked-worktree commit hook exports (GIT_DIR/GIT_WORK_TREE aimed at
+a throwaway victim repo standing in for the live worktree). The victim's
+HEAD, refs, and .git/config bytes must never move, and the lane verdicts
+must not shift. Red when _git stops scrubbing the child env, or when
+_run_fixture stops neutralizing the inherited GIT_* for the lane run
+(gate's own git calls run through worktree.sh, not the fixture _git).
+
 Usage: python3 -m tools.fe9.gate --fixtures            (whole suite)
        python3 -m tools.fe9.gate_fixtures [name ...]   (subset, proofs)
 """
@@ -59,12 +68,17 @@ GATE_RELPATHS = {
 }
 
 
+def _clean_env() -> dict[str, str]:
+    # a commit in a linked worktree exports GIT_DIR/GIT_WORK_TREE into the
+    # hook env; nested fixture repos must not inherit them (issue #67,
+    # DECISIONS row 476)
+    return {k: v for k, v in os.environ.items()
+            if not k.startswith("GIT_")}
+
+
 def _git(tmp: Path, *args: str) -> str:
-    # commit hooks export GIT_DIR/GIT_WORK_TREE; nested fixture repos must
-    # not inherit them (DECISIONS row 476)
     r = subprocess.run(["git", "-C", str(tmp), *args],
-                       capture_output=True, text=True,
-                       env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+                       capture_output=True, text=True, env=_clean_env())
     if r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
     return r.stdout
@@ -106,6 +120,128 @@ def _materialize(fx: Path) -> Path:
     return tmp
 
 
+def _repo_state(root: Path) -> tuple[str, tuple[str, ...], bytes]:
+    """What a lane must leave alone in a repo outside its own temp dir:
+    HEAD, the ref list, and the raw .git/config bytes."""
+    return (_git(root, "rev-parse", "HEAD").strip(),
+            tuple(sorted(_git(root, "show-ref").splitlines())),
+            (root / ".git" / "config").read_bytes())
+
+
+def _state_diff(before: tuple, after: tuple) -> list[str]:
+    problems = []
+    if before[0] != after[0]:
+        problems.append(f"HEAD moved {before[0][:12]} -> {after[0][:12]}")
+    gained = sorted(set(after[1]) - set(before[1]))
+    lost = sorted(set(before[1]) - set(after[1]))
+    if gained:
+        problems.append(f"refs gained {gained}")
+    if lost:
+        problems.append(f"refs lost {lost}")
+    if before[2] != after[2]:
+        problems.append(".git/config rewritten "
+                        f"({len(before[2])} -> {len(after[2])} bytes)")
+    return problems
+
+
+def _victim_repo() -> Path:
+    """A throwaway repo standing in for the live worktree whose gitdir a
+    linked-worktree commit hook exports as GIT_DIR/GIT_WORK_TREE."""
+    victim = Path(tempfile.mkdtemp(prefix="gate-fixture-victim-"))
+    _git(victim, "init", "-q", "-b", "main")
+    _git(victim, "config", "user.email", "victim@example.invalid")
+    _git(victim, "config", "user.name", "victim")
+    (victim / "work").write_text("live worktree state\n")
+    _git(victim, "add", "-A")
+    _git(victim, "commit", "-qm", "victim work")
+    return victim
+
+
+def _export_hook_env(victim: Path) -> dict[str, str | None]:
+    """Point the process env at the victim the way a worktree hook does;
+    returns the saved values for the caller to restore."""
+    hook = {"GIT_DIR": str(victim / ".git"), "GIT_WORK_TREE": str(victim)}
+    saved = {k: os.environ.get(k) for k in hook}
+    os.environ.update(hook)
+    return saved
+
+
+def _restore_env(saved: dict[str, str | None]) -> None:
+    for k, v in saved.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+
+
+def _hostile_replay(fx: Path) -> tuple[bool, str]:
+    """issue #67 regression: replay _materialize while the process carries
+    the env a linked-worktree commit hook exports — GIT_DIR/GIT_WORK_TREE
+    aimed at a throwaway victim repo standing in for the live worktree.
+    Red when _git stops scrubbing: the victim then takes the fixture's
+    init/config/commits instead of the temp repo."""
+    victim = _victim_repo()
+    try:
+        before = _repo_state(victim)
+        saved = _export_hook_env(victim)
+        tmp, raised = None, None
+        try:
+            tmp = _materialize(fx)
+        except Exception as e:
+            raised = f"{type(e).__name__}: {e}"
+        finally:
+            _restore_env(saved)
+        problems = _state_diff(before, _repo_state(victim))
+        if raised is not None:
+            problems.append(f"lane died under the hook env: {raised}")
+        if tmp is not None:
+            try:
+                _git(tmp, "rev-parse", "--verify", "-q", BASE_REF)
+            except RuntimeError as e:
+                problems.append(f"fixture repo never built {BASE_REF}: {e}")
+            shutil.rmtree(tmp, ignore_errors=True)
+        if problems:
+            return False, ("RED  hook-env replay (issue #67) on "
+                           f"{fx.name}: " + "; ".join(problems))
+        return True, ("ok  hook-env replay (issue #67): victim HEAD/refs/"
+                      "config byte-stable through "
+                      f"{fx.name}'s materialize under exported GIT_DIR/"
+                      f"GIT_WORK_TREE; {BASE_REF} present")
+    finally:
+        shutil.rmtree(victim, ignore_errors=True)
+
+
+def _hostile_lanes(fx: Path) -> tuple[bool, str]:
+    """issue #67's second vector: replay a whole fixture (lanes included)
+    under the same synthetic hook env. The lane functions run gate's own
+    git calls through worktree.sh, which is not the fixture _git: at
+    ec0d40b a clean fleet worktree showed lane 7 dying on
+    'fixture-base..HEAD unknown revision' and lane 1's base build
+    leaving no report.json. Red when _run_fixture stops neutralizing the
+    inherited GIT_* for the lane run."""
+    victim = _victim_repo()
+    try:
+        before = _repo_state(victim)
+        saved = _export_hook_env(victim)
+        try:
+            ok, text = _run_fixture(fx)
+        finally:
+            _restore_env(saved)
+        problems = _state_diff(before, _repo_state(victim))
+        if not ok:
+            verdicts = [l.strip() for l in text.splitlines()[1:]]
+            problems.append("fixture verdicts changed: "
+                            + "; ".join(verdicts)[:400])
+        if problems:
+            return False, ("RED  hook-env lanes (issue #67) on "
+                           f"{fx.name}: " + "; ".join(problems))
+        return True, ("ok  hook-env lanes (issue #67): "
+                      f"{fx.name}'s lane verdicts hold and the victim stays "
+                      "byte-stable with GIT_DIR/GIT_WORK_TREE exported")
+    finally:
+        shutil.rmtree(victim, ignore_errors=True)
+
+
 def _patch_gate(tmp: Path) -> dict:
     saved = {k: getattr(gate, k) for k in GATE_GLOBALS}
     saved["_rs"] = gate.__dict__.get("_registered_sources")
@@ -145,6 +281,14 @@ def _run_fixture(fx: Path) -> tuple[bool, str]:
     tmp = _materialize(fx)
     saved = None
     old_path = os.environ.get("PATH", "")
+    # the fixture context repoints gate.ROOT at the temp tree, but git also
+    # resolves through the process env: a linked-worktree commit hook
+    # exports GIT_DIR/GIT_WORK_TREE, and the lanes' own git calls (gate's
+    # sh -> worktree.sh) would then answer from the live repo (issue #67,
+    # DECISIONS row 477). Strip them for the lane run; the production gate
+    # runs outside this path and keeps its env.
+    hook_saved = {k: os.environ.pop(k) for k in list(os.environ)
+                  if k.startswith("GIT_")}
     try:
         saved = _patch_gate(tmp)
         if (tmp / "bin").is_dir():
@@ -169,6 +313,7 @@ def _run_fixture(fx: Path) -> tuple[bool, str]:
         return ok, "\n".join(lines)
     finally:
         os.environ["PATH"] = old_path
+        os.environ.update(hook_saved)
         if saved is not None:
             _unpatch_gate(saved)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -195,8 +340,22 @@ def run_fixtures(names: list[str] | None = None) -> int:
         (ev / f"fixture-{fx.name}.txt").write_text(text + "\n")
         summary.append(f"{'GREEN' if ok else 'RED'}  {fx.name}")
         print(text)
-    verdict = ("GREEN: every recorded drain24 defect is flagged correctly"
-               if all_ok else "RED: a fixture regressed")
+    ok, text = _hostile_replay(fx_dirs[0])
+    all_ok = all_ok and ok
+    (ev / "hook-env-replay.txt").write_text(text + "\n")
+    summary.append(f"{'GREEN' if ok else 'RED'}  hook-env-replay")
+    print(text)
+    lane_fx = next((d for d in fx_dirs
+                    if "lane7_coverage" in (d / "spec.json").read_text()),
+                   fx_dirs[0])
+    ok, text = _hostile_lanes(lane_fx)
+    all_ok = all_ok and ok
+    (ev / "hook-env-lanes.txt").write_text(text + "\n")
+    summary.append(f"{'GREEN' if ok else 'RED'}  hook-env-lanes")
+    print(text)
+    verdict = ("GREEN: every recorded drain24 defect is flagged correctly "
+               "and the hook-env replay holds"
+               if all_ok else "RED: a fixture or the hook-env replay regressed")
     print("\n".join(summary))
     print(f"gate-fixtures {verdict}  evidence: {ev.relative_to(_REPO_ROOT)}")
     (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")

@@ -8,12 +8,20 @@ post-merge hook and amends. A control case resolves the same merge by hand
 The lab writes synthetic DECISIONS rows, so its "row N" strings name lab
 rows, not this log; citation_errors skips `*_fixtures.py` for that reason.
 
+The issue #67 case replays the lab's own _lab_run spawn sequence under a
+synthetic hook env: GIT_DIR/GIT_WORK_TREE aimed at a throwaway victim
+repo standing in for the live worktree a commit hook would export. The
+victim's HEAD, refs, and .git/config bytes must never move and the lab
+repo must still be built. Red when _lab_run stops scrubbing the child
+env.
+
 Usage: python3 -m tools.fe9.merge_fixtures
 """
 import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from tools.fe9 import cli
@@ -27,9 +35,17 @@ def _lab_row(date: str, what: str, why: str) -> str:
     return f"{date} {what}\t{why}\tevidence\tdone"
 
 
+def _clean_env() -> dict[str, str]:
+    # a commit in a linked worktree exports GIT_DIR/GIT_WORK_TREE into the
+    # hook env; the lab's throwaway repos must not inherit them (issue
+    # #67, DECISIONS row 476)
+    return {k: v for k, v in os.environ.items()
+            if not k.startswith("GIT_")}
+
+
 def _lab_run(root: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(root), capture_output=True,
-                          text=True, check=False)
+                          text=True, check=False, env=_clean_env())
 
 
 def _lab_repo(tmp: Path) -> Path:
@@ -71,6 +87,77 @@ def _lab_repo(tmp: Path) -> Path:
     _lab_run(root, "add", "-A")
     _lab_run(root, "commit", "-qm", "main row")
     return root
+
+
+def _lab_state(root: Path) -> tuple[str, tuple[str, ...], bytes]:
+    """What a lane must leave alone in a repo outside its own temp dir:
+    HEAD, the ref list, and the raw .git/config bytes."""
+    r = _lab_run(root, "rev-parse", "HEAD")
+    head = r.stdout.strip() if r.returncode == 0 else "<no HEAD>"
+    refs = tuple(sorted(_lab_run(root, "show-ref").stdout.splitlines()))
+    return head, refs, (root / ".git" / "config").read_bytes()
+
+
+def _state_diff(before: tuple, after: tuple) -> list[str]:
+    problems = []
+    if before[0] != after[0]:
+        problems.append(f"HEAD moved {before[0][:12]} -> {after[0][:12]}")
+    gained = sorted(set(after[1]) - set(before[1]))
+    lost = sorted(set(before[1]) - set(after[1]))
+    if gained:
+        problems.append(f"refs gained {gained}")
+    if lost:
+        problems.append(f"refs lost {lost}")
+    if before[2] != after[2]:
+        problems.append(".git/config rewritten "
+                        f"({len(before[2])} -> {len(after[2])} bytes)")
+    return problems
+
+
+def _hostile_case() -> tuple[bool, str]:
+    """issue #67 regression: replay _lab_repo (the lab's init/config/commit
+    spawn sequence) while the process carries the env a linked-worktree
+    commit hook exports — GIT_DIR/GIT_WORK_TREE aimed at a throwaway victim
+    repo standing in for the live worktree. Red when _lab_run stops
+    scrubbing: the lab's commits then land on the victim's branch and the
+    lab repo never gets its own refs."""
+    tmp = Path(tempfile.mkdtemp(prefix="fe9-merge-lab-victim-"))
+    try:
+        victim = tmp / "victim"
+        victim.mkdir()
+        _lab_run(victim, "init", "-q", "-b", "main")
+        _lab_run(victim, "config", "user.email", "victim@example.invalid")
+        _lab_run(victim, "config", "user.name", "victim")
+        (victim / "work").write_text("live worktree state\n")
+        _lab_run(victim, "add", "-A")
+        _lab_run(victim, "commit", "-qm", "victim work")
+        before = _lab_state(victim)
+        hook = {"GIT_DIR": str(victim / ".git"),
+                "GIT_WORK_TREE": str(victim)}
+        saved = {k: os.environ.get(k) for k in hook}
+        os.environ.update(hook)
+        try:
+            root = _lab_repo(tmp)
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+        problems = _state_diff(before, _lab_state(victim))
+        if not (root / ".git").is_dir():
+            problems.append("lab repo never initialized under the hook env")
+        else:
+            for b in ("main", "side"):
+                if _lab_run(root, "rev-parse", "--verify", "-q", b).returncode:
+                    problems.append(f"lab repo missing branch {b}")
+        if problems:
+            return False, "RED  hook-env replay (issue #67): " + "; ".join(problems)
+        return True, ("ok  hook-env replay (issue #67): victim HEAD/refs/"
+                      "config byte-stable through _lab_repo under exported "
+                      "GIT_DIR/GIT_WORK_TREE; lab main and side built")
+    finally:
+        subprocess.run(["rm", "-rf", str(tmp)], check=False)
 
 
 def _lab_install(tmp: Path, root: Path) -> None:
@@ -123,8 +210,17 @@ def _lab_merged(root: Path, label: str) -> str:
 def run() -> int:
     """The merge lab: union merge mispoints a citation (the C4-6 failure),
     and the driver plus hooks converge both merge directions to one log."""
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    ev = _REPO / ".verify" / f"merge-fixtures-{ts}"
+    ev.mkdir(parents=True, exist_ok=True)
     ok = True
     results = []
+    lines = []
+
+    def say(msg: str) -> None:
+        lines.append(msg)
+        print(msg)
+
     for label in ("merge-into-main", "merge-into-side"):
         tmp = Path(tempfile.mkdtemp(prefix="fe9-merge-lab-"))
         try:
@@ -141,8 +237,8 @@ def run() -> int:
                 errs = _lab_errors(root)
                 _lab_run(root, "merge", "--abort")
                 caught = any("docs/main.md" in e for e in errs)
-                print(f"{'GREEN' if caught else 'RED'}  control: union "
-                      f"merge mispoints docs/main.md ({len(errs)} error(s))")
+                say(f"{'GREEN' if caught else 'RED'}  control: union "
+                    f"merge mispoints docs/main.md ({len(errs)} error(s))")
                 ok = ok and caught
             _lab_install(tmp, root)
             if label == "merge-into-main":
@@ -155,22 +251,29 @@ def run() -> int:
                 r = _lab_run(root, "merge", "-m", f"merge ({label})", "main")
             if r.returncode != 0:
                 ok = False
-                print(f"RED    {label}: merge failed: {r.stderr[-300:]}")
+                say(f"RED    {label}: merge failed: {r.stderr[-300:]}")
                 continue
             try:
                 results.append(_lab_merged(root, label))
-                print(f"GREEN  {results[-1]}")
+                say(f"GREEN  {results[-1]}")
             except AssertionError as e:
                 ok = False
-                print(f"RED    {e}")
+                say(f"RED    {e}")
         finally:
             subprocess.run(["rm", "-rf", str(tmp)], check=False)
     if len(results) == 2:
         same = results[0].split(": ", 1)[1] == results[1].split(": ", 1)[1]
         ok = ok and same
-        print(f"{'GREEN' if same else 'RED'}  both directions produce the "
-              f"same log and citations")
-    print("merge-fixtures GREEN" if ok else "merge-fixtures RED")
+        say(f"{'GREEN' if same else 'RED'}  both directions produce the "
+            f"same log and citations")
+    host_ok, host_text = _hostile_case()
+    ok = ok and host_ok
+    say(host_text)
+    (ev / "hook-env-replay.txt").write_text(host_text + "\n")
+    verdict = "merge-fixtures GREEN" if ok else "merge-fixtures RED"
+    say(verdict)
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    print(f"merge-fixtures evidence: {ev.relative_to(_REPO)}")
     return 0 if ok else 1
 
 
