@@ -14,7 +14,13 @@ Sections:
 	.sbss2      type:bss align:16
 
 game/data_802832E0.s:
-	.data       start:0x802832E0 end:0x80285A50
+	.data       start:0x802832E0 end:0x80284108
+
+game/data_80284108.s:
+	.data       start:0x80284108 end:0x80284124
+
+game/data_802832E0_head2.s:
+	.data       start:0x80284124 end:0x80285A50
 
 game/data_80285A50.s:
 	.data       start:0x80285A50 end:0x80285ACC
