@@ -663,7 +663,22 @@ game/fn_8003FF90.c:
 	.text       start:0x8003FF90 end:0x8003FFD8
 
 game/btlanm_8003FFD8.s:
-	.text       start:0x8003FFD8 end:0x80049A3C
+	.text       start:0x8003FFD8 end:0x80040824
+
+game/fn_80040824.c:
+	.text       start:0x80040824 end:0x80040844
+
+game/fn_80040844.c:
+	.text       start:0x80040844 end:0x8004084C
+
+game/fn_8004084C.c:
+	.text       start:0x8004084C end:0x80040854
+
+game/fn_80040854.c:
+	.text       start:0x80040854 end:0x800408A8
+
+game/btlanm_80040844.s:
+	.text       start:0x800408A8 end:0x80049A3C
 
 game/btlanm_80049A3C_band.c:
 	.text       start:0x80049A3C end:0x80049D84
