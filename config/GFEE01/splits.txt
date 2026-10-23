@@ -23,13 +23,7 @@ game/data_80284108.s:
 	.data       start:0x80284108 end:0x80284124
 
 game/data_802832E0_head2.s:
-	.data       start:0x80284124 end:0x80285A50
-
-game/data_80285A50.s:
-	.data       start:0x80285A50 end:0x80285ACC
-
-game/data_802832E0_tail.s:
-	.data       start:0x80285ACC end:0x8029B910
+	.data       start:0x80284124 end:0x80285490
 
 game/fn_800056A0.c:
 	.text       start:0x800056A0 end:0x800056AC
@@ -458,8 +452,18 @@ game/btlanm_80033418.s:
 game/btlanm_80033E70_band.c:
 	.text       start:0x80033E70 end:0x80033F18
 
-game/btlanm_80033F18.s:
+game/btlanm_80033F18.c:
 	.text       start:0x80033F18 end:0x80034068
+	.data       start:0x80285490 end:0x80285654
+
+game/data_802832E0_head2b.s:
+	.data       start:0x80285654 end:0x80285A50
+
+game/data_80285A50.s:
+	.data       start:0x80285A50 end:0x80285ACC
+
+game/data_802832E0_tail.s:
+	.data       start:0x80285ACC end:0x8029B910
 
 game/btlanm_80034068.c:
 	.text       start:0x80034068 end:0x80034130
