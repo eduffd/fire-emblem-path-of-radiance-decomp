@@ -81,4 +81,16 @@
 /* 800A2CBC 0009FC1C  4E 80 00 20 */	blr
 .endfn fn_800A2BA8
 
+# 0x803699F0..0x803699F8 | size: 0x8
+# the shared (float)int dance magic 0x43300000_80000000, carved out of the
+# game .sdata2 band so a dance-bearing C TU can reference the claimed copy
+# instead of emitting a private literal (DECISIONS rows 240/577).
+.section .sdata2, "a"
+.balign 8
+
+# .sdata2:0x0 | 0x803699F0 | size: 0x8
+.obj lbl_803699F0, global
+	.double 4503601774854144
+.endobj lbl_803699F0
+
 # sliced band fn_800A2CC0..fn_800A2CD0 (.text 0x800A2CC0-0x800A2D78) -> game/800A2CC0_band.c

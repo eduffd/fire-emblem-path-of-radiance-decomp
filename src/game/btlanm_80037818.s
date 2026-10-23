@@ -57,5 +57,36 @@
 /* 800378C8 00034828  4E 80 00 20 */	blr
 .endfn fn_80037818
 
+# 0x80368EA8..0x80368EC0 | size: 0x18
+# the unit-private 5-constant float pool, carved from the game .sdata2 auto
+# band so this unit can own it (DECISIONS rows 475/576).
+.section .sdata2, "a"
+.balign 8
+
+# .sdata2:0x0 | 0x80368EA8 | size: 0x4
+.obj lbl_80368EA8, global
+	.float 0
+.endobj lbl_80368EA8
+
+# .sdata2:0x4 | 0x80368EAC | size: 0x4
+.obj lbl_80368EAC, global
+	.float 1.2
+.endobj lbl_80368EAC
+
+# .sdata2:0x8 | 0x80368EB0 | size: 0x4
+.obj lbl_80368EB0, global
+	.float 0.025
+.endobj lbl_80368EB0
+
+# .sdata2:0xC | 0x80368EB4 | size: 0x4
+.obj lbl_80368EB4, global
+	.float 0.0001
+.endobj lbl_80368EB4
+
+# .sdata2:0x10 | 0x80368EB8 | size: 0x8
+.obj lbl_80368EB8, global
+	.double 4503599627370496
+.endobj lbl_80368EB8
+
 # sliced fn_80037BBC (.text 0x80037BBC-0x80037BD0) -> game/fn_80037BBC.c
 # sliced fn_800378CC, fn_80037904, fn_80037960, fn_80037AB8 (.text 0x800378CC-0x80037BBC) -> game/fn_800378CC.c

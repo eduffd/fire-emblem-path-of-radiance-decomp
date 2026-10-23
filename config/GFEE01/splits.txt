@@ -13,6 +13,9 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
+game/data_80368B60.s:
+	.sdata2     start:0x80368B60 end:0x80368EA8
+
 game/data_802832E0.s:
 	.data       start:0x802832E0 end:0x80284108
 
@@ -535,6 +538,10 @@ game/fn_80037814.c:
 
 game/btlanm_80037818.s:
 	.text       start:0x80037818 end:0x800378CC
+	.sdata2     start:0x80368EA8 end:0x80368EC0
+
+game/data_80368EC0.s:
+	.sdata2     start:0x80368EC0 end:0x803699F0
 
 game/fn_800378CC.c:
 	.text       start:0x800378CC end:0x80037BBC
@@ -1344,6 +1351,10 @@ game/800A2A7C_band.c:
 
 game/monster_800A2A7C.s:
 	.text       start:0x800A2BA8 end:0x800A2CC0
+	.sdata2     start:0x803699F0 end:0x803699F8
+
+game/data_803699F8.s:
+	.sdata2     start:0x803699F8 end:0x8036BCA0
 
 game/800A2CC0_band.c:
 	.text       start:0x800A2CC0 end:0x800A2D78
