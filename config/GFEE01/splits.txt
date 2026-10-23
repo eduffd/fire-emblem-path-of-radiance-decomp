@@ -673,8 +673,11 @@ game/btlanm_8003FCF0.s:
 game/fn_8003FF90.c:
 	.text       start:0x8003FF90 end:0x8003FFD8
 
+game/btlanm_8003FFD8_pair.c:
+	.text       start:0x8003FFD8 end:0x80040028
+
 game/btlanm_8003FFD8.s:
-	.text       start:0x8003FFD8 end:0x80040824
+	.text       start:0x80040028 end:0x80040824
 
 game/fn_80040824.c:
 	.text       start:0x80040824 end:0x80040844

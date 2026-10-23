@@ -4,34 +4,7 @@
 .text
 .balign 4
 
-# .text:0xCEE0 | 0x8003FFD8 | size: 0x20
-.fn fn_8003FFD8, global
-/* 8003FFD8 0003CF38  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8003FFDC 0003CF3C  7C 08 02 A6 */	mflr r0
-/* 8003FFE0 0003CF40  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8003FFE4 0003CF44  48 00 00 15 */	bl fn_8003FFF8
-/* 8003FFE8 0003CF48  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8003FFEC 0003CF4C  7C 08 03 A6 */	mtlr r0
-/* 8003FFF0 0003CF50  38 21 00 10 */	addi r1, r1, 0x10
-/* 8003FFF4 0003CF54  4E 80 00 20 */	blr
-.endfn fn_8003FFD8
-
-# .text:0xCF00 | 0x8003FFF8 | size: 0x30
-.fn fn_8003FFF8, global
-/* 8003FFF8 0003CF58  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8003FFFC 0003CF5C  7C 08 02 A6 */	mflr r0
-/* 80040000 0003CF60  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80040004 0003CF64  80 6D 85 0C */	lwz r3, lbl_803672AC@sda21(r0)
-/* 80040008 0003CF68  28 03 00 00 */	cmplwi r3, 0x0
-/* 8004000C 0003CF6C  41 82 00 0C */	beq .L_80040018
-/* 80040010 0003CF70  38 80 00 00 */	li r4, 0x0
-/* 80040014 0003CF74  48 00 44 3D */	bl fn_80044450
-.L_80040018:
-/* 80040018 0003CF78  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8004001C 0003CF7C  7C 08 03 A6 */	mtlr r0
-/* 80040020 0003CF80  38 21 00 10 */	addi r1, r1, 0x10
-/* 80040024 0003CF84  4E 80 00 20 */	blr
-.endfn fn_8003FFF8
+# sliced fn_8003FFD8 + fn_8003FFF8 (.text 0x8003FFD8-0x80040028) -> game/btlanm_8003FFD8_pair.c
 
 # .text:0xCF30 | 0x80040028 | size: 0x204
 .fn fn_80040028, global
