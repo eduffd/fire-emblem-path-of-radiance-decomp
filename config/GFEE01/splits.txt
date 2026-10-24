@@ -474,7 +474,7 @@ game/btlanm_80034130.s:
 game/fn_80034A8C.c:
 	.text       start:0x80034A8C end:0x80034BA8
 
-game/btlanm_80034BA8.s:
+game/fn_80034BA8.c:
 	.text       start:0x80034BA8 end:0x80034F40
 
 game/fn_80034F40.c:
