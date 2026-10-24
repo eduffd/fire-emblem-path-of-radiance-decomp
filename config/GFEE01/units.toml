@@ -221,6 +221,13 @@ status = "parked"
 reason = "fn_8003A1E0 best shape (a1) is byte-exact except 6 words: DOL gate-1 sel copies the acc zero-reg (mr r4, r6) where every spelling emits li r4, 0, and the tail byte load lands in r3 (arg reuse) with both extsb temps in r0 and temp-first in-place adds (add r5, r0, r5) where ours loads r0 / extsbs r3 / total-first adds; 12+ variants (sel s8, acc int, operand orders, early load) all worse (a10 100 diffs)"
 evidence = "DECISIONS row 367"
 
+# fn_800498A4 (408B, the whole residual after the row-594 fn_8004983C carve):
+# two-sided row-247 (float)(int) literal-ownership wall.
+["game/btlanm_800498A4.s"]
+status = "parked"
+reason = "fn_800498A4 (408B, bit-21/22 flag test + switch(arg2) cascades over arg0+0x14 with fn_8000CA64/fn_8005FEE8 calls) carries the row-247 (float)(int) literal-ownership wall twice over: the casts (float)((s8)arg0->x4+(s8)arg0->x6) and (float)((s8)arg0->x5+(s8)arg0->x7) make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL's copy is lbl_80368EF8, the original mega-TU's shared pool constant that 46 residual sda21 refs resolve to, and the manual dance spelling against the extern flips the fp ops to op-63 fsub/fmul vs the DOL's op-59 fsubs/fmuls"
+evidence = "DECISIONS row 594"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c
