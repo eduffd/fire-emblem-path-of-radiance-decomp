@@ -692,7 +692,13 @@ game/fn_80040854.c:
 	.text       start:0x80040854 end:0x800408A8
 
 game/btlanm_80040844.s:
-	.text       start:0x800408A8 end:0x80049A3C
+	.text       start:0x800408A8 end:0x800431E4
+
+game/btlanm_800431E4_micro.c:
+	.text       start:0x800431E4 end:0x800432D8
+
+game/btlanm_800432D8.s:
+	.text       start:0x800432D8 end:0x80049A3C
 
 game/btlanm_80049A3C_band.c:
 	.text       start:0x80049A3C end:0x80049D84
