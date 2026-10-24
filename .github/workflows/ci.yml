@@ -129,7 +129,8 @@ jobs:
         run: |
           set -eux
           rm -rf orig
-          cp -r "$HOME/$DUMP_STORE" orig
+          mkdir orig
+          cp -r "$HOME/$DUMP_STORE" orig/
           python3 configure.py
           ninja
           # Generated doc surfaces (README status block, feature slots)
