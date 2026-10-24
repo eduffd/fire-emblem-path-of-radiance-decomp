@@ -24,7 +24,11 @@ verify lane runs the build **natively on the host**, not in a container:
   wrapper, so ninja itself builds the loader the rules invoke. It must be
   ninja that produces it: ninja distrusts outputs it did not build (an output
   with no build-log entry is always dirty), so a wrapper created outside the
-  build gets clobbered by the `download_tool` edge on every run.
+  build gets clobbered by the `download_tool` edge on every run. The wrapper
+  also retries one transient wibo startup failure: under box64, wibo's
+  low-2GB gap reservations (`MAP_FIXED_NOREPLACE` in `heap.cpp`) race box64's
+  own ASLR-dependent mappings and intermittently fail with EPERM — measured
+  ~1 in 20 parallel compiler starts, silent on retry.
 - The disc dump lives in a machine-local store at `$HOME/fe9-dump/GFEE01`
   (outside git, like `orig/` locally). A host without it degrades to the
   build-only configure validation, same as before.

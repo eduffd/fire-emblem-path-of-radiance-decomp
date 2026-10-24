@@ -129,7 +129,24 @@ def wibo_linux_aarch64(tag: str, output: Path) -> None:
         download(url, response, real)
     output.write_text(
         "#!/bin/sh\n"
-        'exec /usr/local/bin/box64 "$(dirname "$0")/wibo-x86_64" "$@"\n'
+        "# wibo's startup reserves the address-space gaps below 2GB with\n"
+        "# MAP_FIXED_NOREPLACE; under box64 those mmaps intermittently fail\n"
+        "# with EPERM racing box64's own reservations (ASLR-dependent, per\n"
+        "# process). Retry that one transient error, pass everything else\n"
+        "# through untouched.\n"
+        'dir=$(dirname "$0")\n'
+        'err=$(mktemp)\n'
+        "trap 'rm -f \"$err\"' EXIT\n"
+        "n=0\n"
+        "while :; do\n"
+        '  /usr/local/bin/box64 "$dir/wibo-x86_64" "$@" 2>"$err"\n'
+        "  rc=$?\n"
+        '  if [ $rc -eq 0 ] || ! grep -q "failed reserve memory" "$err" || [ $n -ge 4 ]; then\n'
+        '    cat "$err" >&2\n'
+        "    exit $rc\n"
+        "  fi\n"
+        "  n=$((n + 1))\n"
+        "done\n"
     )
     output.chmod(0o755)
 
