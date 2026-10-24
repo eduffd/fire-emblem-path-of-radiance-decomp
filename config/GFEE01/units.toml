@@ -244,6 +244,13 @@ status = "parked"
 reason = "fn_80053F68 (940B, cond chain over arg0+0x8 bits 0x30/0x10/0x20, ten-field float copy from arg+0x18->x30, fctiwz/fctiwz dances, two bctrl sites, fn_80059F64/fn_80009D74 float calls) carries the row-594 (float)(int) literal-ownership wall twice over: the casts (float)(s8)(arg0->x3 after decrement) and (float)(int)arg0->x1c make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (lfd f3, 0(r2) in the trial object; +8 shift -> relink FAIL) while the DOL's copy is lbl_80369090, the shared pool double read as the dance subtrahend at 0x800540E4 and 0x8005425C, and the manual dance spelling against the extern flips the fp ops to op-63 fsub vs the DOL's op-59 fsubs; residual additionally includes a 12-byte stack bounce in the x0c/x10/x14 float-trio copy (DOL spills the three lfs loads to sp+0xc..0x14, word-copies them to sp+0x18..0x20, reads them back as floats into arg0->x30) whose struct-copy source spelling is unresolved"
 evidence = "DECISIONS row 595"
 
+# fn_80054394 (1,140B tail residual of the same row-605 carve, probed before
+# any C): one (float)(int) dance at the fn_8005FEE8 call, same wall as the head.
+["game/btlanm_80054394.s"]
+status = "parked"
+reason = "fn_80054394 (0x80054394-0x80054808, 1,140B/285 words; sprintf/fn_8005C82C flag-bit cond chains over arg0+0x8, five lbl_8026AC0C sprintf blocks, lbl_80369080/84/88/8C pool floats (plain externs), fn_8000CAF0/fn_800C42D8 block alloc + field init, float-trio stack bounce, one plain divwu) carries exactly ONE (float)(int) dance of the row-605-confirmed wall class at 0x800547C0-0x800547EC: lis r0,0x4330 + stw 0x68(r1), xoris r0,r0,0x8000 + stw 0x6c(r1), lfd f1,lbl_80369090@sda21 (0x800547CC), lfd f0,0x68(r1), fsubs f1,f0,f1 (op-59, 0x800547EC) feeding fn_8005FEE8 - the DOL reads the SAME shared pool double lbl_80369090 the head fn_80053F68's dances read, whose row-605 trial 1 confirmed the wall on this very fragment: the cast spelling emits a TU-local 8B 0x4330000080000000 sdata2 literal (row-599 law: never unifies with a same-value extern global; the magic home 0x80369090-0x80369098 is claimed by game/data_80368EC0.s (the registered data-band TU), untouchable) and the manual extern dance flips op-59 fsubs to op-63 fsub+frsp"
+evidence = "DECISIONS row 611"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c

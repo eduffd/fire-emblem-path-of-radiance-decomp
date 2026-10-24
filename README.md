@@ -19,7 +19,7 @@ C/C++ predicate share: **379,720B / 2,508,816B DOL code bytes (15.14%)**, basis 
 
 Registered source: **919 C/C++ units** and **404 assembly units** (`configure.py` source option). Measures: 1,228 exact, 78 partial (78 relink-proven), 17 data-only.
 
-AUTO backlog: **28 units / 97,216B claimed**. Claims tile the DOL code rows: 2,508,832B claimed + 0B unclaimed + 192B unclaimable = 2,509,024B  [objdiff total_code 2,508,816B differs by +208B: relocated words; the relink owns byte truth]
+AUTO backlog: **27 units / 96,076B claimed**. Claims tile the DOL code rows: 2,508,832B claimed + 0B unclaimed + 192B unclaimable = 2,509,024B  [objdiff total_code 2,508,816B differs by +208B: relocated words; the relink owns byte truth]
 
 Live breakdown: `python3 -m tools.fe9.status`.
 <!-- status:end -->
