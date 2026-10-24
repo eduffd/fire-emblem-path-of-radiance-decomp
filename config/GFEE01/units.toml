@@ -228,6 +228,14 @@ status = "parked"
 reason = "fn_800498A4 (408B, bit-21/22 flag test + switch(arg2) cascades over arg0+0x14 with fn_8000CA64/fn_8005FEE8 calls) carries the row-247 (float)(int) literal-ownership wall twice over: the casts (float)((s8)arg0->x4+(s8)arg0->x6) and (float)((s8)arg0->x5+(s8)arg0->x7) make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL's copy is lbl_80368EF8, the original mega-TU's shared pool constant that 46 residual sda21 refs resolve to, and the manual dance spelling against the extern flips the fp ops to op-63 fsub/fmul vs the DOL's op-59 fsubs/fmuls"
 evidence = "DECISIONS row 594"
 
+# fn_80053F68 (940B head residual after the row-595 fn_80054314 middle carve):
+# the same row-594 (float)(int) literal-ownership wall twice over, plus an
+# unresolved 12-byte stack bounce in the float-trio copy.
+["game/btlanm_80053F68.s"]
+status = "parked"
+reason = "fn_80053F68 (940B, cond chain over arg0+0x8 bits 0x30/0x10/0x20, ten-field float copy from arg+0x18->x30, fctiwz/fctiwz dances, two bctrl sites, fn_80059F64/fn_80009D74 float calls) carries the row-594 (float)(int) literal-ownership wall twice over: the casts (float)(s8)(arg0->x3 after decrement) and (float)(int)arg0->x1c make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (lfd f3, 0(r2) in the trial object; +8 shift -> relink FAIL) while the DOL's copy is lbl_80369090, the shared pool double read as the dance subtrahend at 0x800540E4 and 0x8005425C, and the manual dance spelling against the extern flips the fp ops to op-63 fsub vs the DOL's op-59 fsubs; residual additionally includes a 12-byte stack bounce in the x0c/x10/x14 float-trio copy (DOL spills the three lfs loads to sp+0xc..0x14, word-copies them to sp+0x18..0x20, reads them back as floats into arg0->x30) whose struct-copy source spelling is unresolved"
+evidence = "DECISIONS row 595"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c
