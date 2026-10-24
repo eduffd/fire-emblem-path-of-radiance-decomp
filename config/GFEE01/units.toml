@@ -287,6 +287,14 @@ status = "parked"
 reason = "residual tail fn_8003EAE8 (1,732B) after the row-488 head carve: row 485 rebuilt it as size-exact C at 45 register-colour word diffs and PARKED - the same colour/permutation ceiling family as the btlanm colour chapter parks; fn_8003EA84 head itself is landed byte-exact (row 488); no untried source-shape axis named; re-dispatch only with a named mechanism outside the banked classes"
 evidence = "DECISIONS rows 342, 485, 488"
 
+# Both fns of this fragment are now individually walled (head 6 variants,
+# middle param-rank wall); the guards were prose-only so the AUTO backlog
+# re-advertised the fragment - this entry closes that gap (lesson 24).
+["game/btlanm_80034130.s"]
+status = "parked"
+reason = "head fn_80034130 (.text 0x80034130-0x80034864, 1,844B/461 words) PARKED at the constant-store-remat / counter-unification wall (row 621, 6/6 variants): the prologue + vals machinery and the t-helper + fn_80034068 tail blocks match the DOL positionally, the sole residue is the zero-store/counter-init split (DOL one li r28,0 serving both the 8 stb zero-stores and c0's evolution with later inits re-materializing alternating r28/r27; every C spelling keeps the mwcc constant-fold split, obj 1848B vs DOL 1844B with r27/r28 exactly swapped) - row-606/612 rank-wall family, not exact-size; middle fn_80034864 is walled at the param-rank class (its own park row names it); source-shape axis closed on both fns, re-dispatch only with a dtk-side or vintage lever (bank /tmp/ds1h34130)"
+evidence = "DECISIONS row 621"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c
