@@ -83,9 +83,10 @@ jobs:
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
-  # host box64 via the build/tools/wibo wrapper installed below. The dump
-  # comes from the machine-local store, so no private container pull is
-  # involved at all.
+  # host's FEX emulator via the build/tools/wibo wrapper installed below
+  # (box64 is not bit-exact for the x87-era GC/2.5 compiler; see
+  # docs/spark-runners.md). The dump comes from the machine-local store,
+  # so no private container pull is involved at all.
   verify:
     needs: changes
     if: needs.changes.outputs.build == 'true'

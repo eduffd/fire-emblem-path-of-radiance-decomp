@@ -116,10 +116,15 @@ def download(url, response, output) -> None:
 
 
 def wibo_linux_aarch64(tag: str, output: Path) -> None:
-    # wibo publishes no aarch64 build; the x86_64 loader runs under the
-    # host's box64 (docs/spark-runners.md). Fetch the real loader beside
-    # the output and make the output the wrapper the build invokes, so
-    # ninja itself produces a build/tools/wibo it will not rebuild.
+    # wibo publishes no aarch64 build; the statically-linked x86_64 loader
+    # runs under the host's FEX emulator (docs/spark-runners.md). Fetch the
+    # real loader beside the output and make the output the wrapper the
+    # build invokes, so ninja itself produces a build/tools/wibo it will
+    # not rebuild. FEX, not box64: the x87-era GC/2.5 mwcceppc.exe
+    # evaluates constants with x87 arithmetic, and box64's approximate
+    # 80-bit emulation changes the folded values (10 MSL math objects
+    # drift, byte identity lost - DECISIONS row 623). FEX is bit-exact and
+    # wibo's static link means no rootfs or FEX config is needed.
     url = f"https://github.com/decompals/wibo/releases/download/{tag}/wibo-x86_64"
     real = output.parent / "wibo-x86_64"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -129,27 +134,7 @@ def wibo_linux_aarch64(tag: str, output: Path) -> None:
         download(url, response, real)
     output.write_text(
         "#!/bin/sh\n"
-        "# Two transient wibo-under-box64 startup failures, both from the\n"
-        "# emulators' ASLR-dependent address-space reservations racing each\n"
-        "# other per process:\n"
-        "#  - wibo's low-2GB gap reserves (MAP_FIXED_NOREPLACE) intermittently\n"
-        "#    fail with EPERM ('heap: failed reserve memory'),\n"
-        "#  - box64 intermittently cannot map the wibo ELF at its fixed base\n"
-        "#    0x70000000 and the relocated non-PIE image segfaults.\n"
-        "# Retry those, pass everything else through untouched.\n"
-        'dir=$(dirname "$0")\n'
-        'err=$(mktemp)\n'
-        "trap 'rm -f \"$err\"' EXIT\n"
-        "n=0\n"
-        "while :; do\n"
-        '  /usr/local/bin/box64 "$dir/wibo-x86_64" "$@" 2>"$err"\n'
-        "  rc=$?\n"
-        "  if [ $rc -eq 0 ] || { [ $rc -ne 139 ] && ! grep -q \"failed reserve memory\" \"$err\"; } || [ $n -ge 4 ]; then\n"
-        '    cat "$err" >&2\n'
-        "    exit $rc\n"
-        "  fi\n"
-        "  n=$((n + 1))\n"
-        "done\n"
+        'exec /usr/bin/FEX "$(dirname "$0")/wibo-x86_64" "$@"\n'
     )
     output.chmod(0o755)
 
