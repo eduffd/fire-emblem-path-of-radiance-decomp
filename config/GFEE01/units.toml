@@ -242,11 +242,6 @@ status = "parked"
 reason = "fn_800A1658 (0xB8) register-color permutation: DOL allocates b->r4 q->r5 w->r4 m->r6 w2->r5 while every shape emits b->r6 q->r4 w->r5 m->r4 w2->r6; a->r7/v1->r8 matched via hoisted int v1 = v+1, mask2 pre-mask matched via w2 = (unsigned char)w2 + 1; 16 shape variants (inline b/q, int* p, int w2, statement orders) give an identical 18-word diff; rest of the former range (0x800A1728-0x800A1AB0) is exact C in game/800A1658_band.c"
 evidence = "DECISIONS row 371 (bucket 19 parks; probe TUs /tmp/fe9var/dance/p2*.o)"
 
-["game/monster_800A2A7C.s"]
-status = "parked"
-reason = "fn_800A2BA8 (0x118) is a dance-bearing fn: implicit (float)int / lbl_803699F0 0x43300000_80000000 magic emits a TU-local .sdata2 literal, which would grow the DOL (order 19/22 two-sided wall); stays .s until a pool re-carve run"
-evidence = "DECISIONS row 379 (asm2c-g12 r2 parks); residual range 0x800A2BA8-0x800A2CC0"
-
 ["game/monster_800A2D78.s"]
 status = "parked"
 reason = "fn_800A2D78 (0x24C) dance-bearing .sdata2 wall (same as monster_800A2A7C.s row); fn_800A2FC4 (0x114) register-color + count-fold wall: DOL allocates work->r30 rec->r29 a->r31 b->r28 idx->r27 while 12 shape variants (decl orders incl. idx-first/a-first/uchar a/b, e-pointer vs array-index vs cast-struct count access, flat +14 vs split +8/+6) misallocate colors and keep either the count load CSEd (256B obj) or re-derive (idx+1) before the shift (280B obj) vs DOL 276B; closest variants had the cross-call args (E48(work, *(rec+0x188)) / E48(rec, *(work+0x188))), arr[]-member stores (add+stb 0x214), and cnt->r6 correct"
