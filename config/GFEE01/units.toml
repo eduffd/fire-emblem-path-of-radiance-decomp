@@ -223,6 +223,14 @@ evidence = "DECISIONS row 367"
 
 # fn_800498A4 (408B, the whole residual after the row-594 fn_8004983C carve):
 # two-sided row-247 (float)(int) literal-ownership wall.
+# fn_80043A00 (200B tail residual left by the row-607 fn_80043838 carve):
+# the row-247 (float)int literal-ownership wall, same shared pool constant as
+# the sibling btlanm_800498A4.s park below.
+["game/btlanm_80043A00.s"]
+status = "parked"
+reason = "fn_80043A00 (200B/50 words, six int->float conversion dances composing 0x43300000|int^0x8000 stack pairs read back by lfd, the first two scaled by the pool float 0.5f, then calling the landed fn_80043838 with two GPRs and six FPRs) carries the row-247 (float)int literal-ownership wall: the six conversions make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL reads the bias as lbl_80368EF8 at op-59 fsubs - the very shared pool double that row 594 proved unreclaimable for the sibling btlanm_800498A4.s in this same residual band - and the manual dance spelling against that extern flips the DOL op-59 fsubs/fmuls to op-63 fsub/fmul; unblock path is the sdata2 band re-split that gives a unit its own magic HOME"
+evidence = "DECISIONS row 607"
+
 ["game/btlanm_800498A4.s"]
 status = "parked"
 reason = "fn_800498A4 (408B, bit-21/22 flag test + switch(arg2) cascades over arg0+0x14 with fn_8000CA64/fn_8005FEE8 calls) carries the row-247 (float)(int) literal-ownership wall twice over: the casts (float)((s8)arg0->x4+(s8)arg0->x6) and (float)((s8)arg0->x5+(s8)arg0->x7) make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL's copy is lbl_80368EF8, the original mega-TU's shared pool constant that 46 residual sda21 refs resolve to, and the manual dance spelling against the extern flips the fp ops to op-63 fsub/fmul vs the DOL's op-59 fsubs/fmuls"
