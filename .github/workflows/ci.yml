@@ -110,20 +110,6 @@ jobs:
             echo "::notice::Dump store not found at $HOME/$DUMP_STORE; running build-only (no dump)"
           fi
 
-      # mwcc is an x86 PE binary; wibo is the only Linux loader for it and
-      # is itself x86-only. The host box64 (aarch64 dynarec, see
-      # docs/spark-runners.md) runs wibo through this wrapper, which ninja
-      # invokes as build/tools/wibo exactly like a native install. It must
-      # be (re)created after checkout so ninja's download rule sees it as
-      # newer than tools/download_tool.py and skips the 404-prone
-      # wibo-aarch64 fetch.
-      - name: Install wibo wrapper
-        if: steps.mode.outputs.mode == 'dump'
-        run: |
-          mkdir -p build/tools
-          printf '#!/bin/sh\nexec /usr/local/bin/box64 /usr/local/bin/wibo "$@"\n' > build/tools/wibo
-          chmod +x build/tools/wibo
-
       - name: Verify on the runner host
         if: steps.mode.outputs.mode == 'dump'
         run: |

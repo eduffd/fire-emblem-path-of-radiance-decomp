@@ -19,10 +19,12 @@ verify lane runs the build **natively on the host**, not in a container:
   `mwcceppc.exe` (x86 PE). wibo does not run under qemu-user (segfault), so the
   hosts run it under **box64** (aarch64 dynarec, built from
   `github.com/ptitSeb/box64` source; apt's box64 0.2.6 lacks the `sysinfo`
-  syscall wibo needs). The workflow installs a wrapper at `build/tools/wibo`
-  (`exec /usr/local/bin/box64 /usr/local/bin/wibo "$@"`) before ninja runs;
-  ninja's `download_tool` edge then skips the wibo fetch, whose URL
-  (`wibo-aarch64`) does not exist.
+  syscall wibo needs). On aarch64 Linux `tools/download_tool.py` fetches
+  `wibo-x86_64` beside the output and emits `build/tools/wibo` as a box64
+  wrapper, so ninja itself builds the loader the rules invoke. It must be
+  ninja that produces it: ninja distrusts outputs it did not build (an output
+  with no build-log entry is always dirty), so a wrapper created outside the
+  build gets clobbered by the `download_tool` edge on every run.
 - The disc dump lives in a machine-local store at `$HOME/fe9-dump/GFEE01`
   (outside git, like `orig/` locally). A host without it degrades to the
   build-only configure validation, same as before.

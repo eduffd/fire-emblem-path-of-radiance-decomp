@@ -115,12 +115,39 @@ def download(url, response, output) -> None:
         os.chmod(output, st.st_mode | stat.S_IEXEC)
 
 
+def wibo_linux_aarch64(tag: str, output: Path) -> None:
+    # wibo publishes no aarch64 build; the x86_64 loader runs under the
+    # host's box64 (docs/spark-runners.md). Fetch the real loader beside
+    # the output and make the output the wrapper the build invokes, so
+    # ninja itself produces a build/tools/wibo it will not rebuild.
+    url = f"https://github.com/decompals/wibo/releases/download/{tag}/wibo-x86_64"
+    real = output.parent / "wibo-x86_64"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    print(f"Downloading {url} to {real}")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req) as response:
+        download(url, response, real)
+    output.write_text(
+        "#!/bin/sh\n"
+        'exec /usr/local/bin/box64 "$(dirname "$0")/wibo-x86_64" "$@"\n'
+    )
+    output.chmod(0o755)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("tool", help="Tool name")
     parser.add_argument("output", type=Path, help="output file path")
     parser.add_argument("--tag", help="GitHub tag", required=True)
     args = parser.parse_args()
+
+    if (
+        args.tool == "wibo"
+        and platform.system() == "Linux"
+        and platform.machine() == "aarch64"
+    ):
+        wibo_linux_aarch64(args.tag, Path(args.output))
+        return
 
     url = TOOLS[args.tool](args.tag)
     output = Path(args.output)
