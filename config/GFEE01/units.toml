@@ -251,6 +251,13 @@ status = "parked"
 reason = "fn_80054394 (0x80054394-0x80054808, 1,140B/285 words; sprintf/fn_8005C82C flag-bit cond chains over arg0+0x8, five lbl_8026AC0C sprintf blocks, lbl_80369080/84/88/8C pool floats (plain externs), fn_8000CAF0/fn_800C42D8 block alloc + field init, float-trio stack bounce, one plain divwu) carries exactly ONE (float)(int) dance of the row-605-confirmed wall class at 0x800547C0-0x800547EC: lis r0,0x4330 + stw 0x68(r1), xoris r0,r0,0x8000 + stw 0x6c(r1), lfd f1,lbl_80369090@sda21 (0x800547CC), lfd f0,0x68(r1), fsubs f1,f0,f1 (op-59, 0x800547EC) feeding fn_8005FEE8 - the DOL reads the SAME shared pool double lbl_80369090 the head fn_80053F68's dances read, whose row-605 trial 1 confirmed the wall on this very fragment: the cast spelling emits a TU-local 8B 0x4330000080000000 sdata2 literal (row-599 law: never unifies with a same-value extern global; the magic home 0x80369090-0x80369098 is claimed by game/data_80368EC0.s (the registered data-band TU), untouchable) and the manual extern dance flips op-59 fsubs to op-63 fsub+frsp"
 evidence = "DECISIONS row 611"
 
+# Row 581 already guarded this pair inside DECISIONS only, which is how a
+# later scan re-advertised it as fresh; this entry closes that gap.
+["game/btlanm_8003FCF0.s"]
+status = "parked"
+reason = "fn_8003FCF0 (488B/122w) + fn_8003FED8 (184B/46w) tile the whole fragment (.text 0x8003FCF0-0x8003FF90, .text-only, no padding); the row-581 two-fn DEEP-PARK GUARD stands: the two-register colour swap (FCF0) and the add-then-addi fold association (FED8, row 568 always-reassociates law) are the btlanm family ceiling. Row 617 re-audited at ZERO compiles and found the only untried row-578 corner (creation order: name-byte web before hoisted global web) is exactly the axis rows 602/604 tested and closed, with FCF0 already carrying a byte-identical GC/2.5 control (578) and opt pragmas measured destructive (526). Re-dispatch only with a named mechanism outside spelling (row 581)"
+evidence = "DECISIONS rows 569, 578, 581, 617"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c
