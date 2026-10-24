@@ -10,11 +10,14 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BUILD_IMAGE: ghcr.io/eduffd/fe9-build:main
+  # Machine-local store for the gitignored disc dump. Each runner host
+  # keeps a copy at $HOME/fe9-dump/GFEE01 (provisioned once, outside git);
+  # see docs/spark-runners.md.
+  DUMP_STORE: fe9-dump/GFEE01
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     outputs:
       build: ${{ steps.classify.outputs.build }}
     steps:
@@ -60,7 +63,7 @@ jobs:
   # graph, and its near-duplicate warnings. Runs on every event even when
   # the changed-path classifier skips the build job.
   decisions:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -74,68 +77,75 @@ jobs:
       - name: DECISIONS merge fixtures
         run: python3 -m tools.fe9.merge_fixtures
 
+  # The full verdict lane. Runs natively on the runner host (aarch64):
+  # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
+  # builds, and the x86-only piece (wibo loading mwcc) goes through the
+  # host box64 via the build/tools/wibo wrapper installed below. The dump
+  # comes from the machine-local store, so no private container pull is
+  # involved at all.
   verify:
     needs: changes
     if: needs.changes.outputs.build == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
+    # clean: false keeps build/ (toolchain downloads, objects) warm across
+    # runs; configure.py + ninja re-derive everything tracked from them.
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          # GHCR_TOKEN (a PAT with read:packages) unblocks the container
-          # path without the package-settings grant; falls back to the
-          # workflow token when unset.
-          password: ${{ secrets.GHCR_TOKEN || github.token }}
+          clean: false
 
       - name: Resolve mode
         id: mode
         run: |
-          # Fork PRs, and this repo until the fe9-build package grants it
-          # Actions read access, cannot pull the private image. Those runs
-          # degrade to build-only (no dump): configure validation, no
-          # relink probe, labeled as such.
-          if docker pull "$BUILD_IMAGE"; then
-            echo "mode=container" >> "$GITHUB_OUTPUT"
+          # A runner host without the dump store cannot build: dtk split
+          # derives the reference objects from the dump (CI-measured
+          # 2026-10-07). The honest fallback is the edit-time validation
+          # configure.py runs.
+          if [ -f "$HOME/$DUMP_STORE/sys/main.dol" ]; then
+            echo "mode=dump" >> "$GITHUB_OUTPUT"
           else
             echo "mode=build-only" >> "$GITHUB_OUTPUT"
-            echo "::notice::Container pull failed; running build-only (no dump)"
+            echo "::notice::Dump store not found at $HOME/$DUMP_STORE; running build-only (no dump)"
           fi
 
-      - name: Verify in build container
-        if: steps.mode.outputs.mode == 'container'
+      # mwcc is an x86 PE binary; wibo is the only Linux loader for it and
+      # is itself x86-only. The host box64 (aarch64 dynarec, see
+      # docs/spark-runners.md) runs wibo through this wrapper, which ninja
+      # invokes as build/tools/wibo exactly like a native install. It must
+      # be (re)created after checkout so ninja's download rule sees it as
+      # newer than tools/download_tool.py and skips the 404-prone
+      # wibo-aarch64 fetch.
+      - name: Install wibo wrapper
+        if: steps.mode.outputs.mode == 'dump'
         run: |
-          docker run --rm -v "$PWD":/src -w /src "$BUILD_IMAGE" sh -c '
-            set -eux
-            git config --global --add safe.directory /src
-            mkdir -p orig
-            cp -r /orig/GFEE01 orig/
-            python3 configure.py --binutils /binutils --compilers /compilers
-            # dol_check expects the compiler tree at the same path a
-            # local install uses (build/tools/GC); ninja stages
-            # dtk/objdiff-cli/wibo itself but not the compilers.
-            mkdir -p build/tools
-            cp -r /compilers/GC build/tools/GC
-            ninja
-            # Generated doc surfaces (README status block, feature slots)
-            # must match their owners; a stale one fails CI with the
-            # regen command in the message.
-            python3 -m tools.fe9.docgen --check
-            # The model fixtures read the built report, so this lane runs
-            # here and not on a dumpless runner.
-            python3 -m tools.fe9.model.fixtures
-            python3 .claude/skills/verify/scripts/dol_check.py --relink
-          '
+          mkdir -p build/tools
+          printf '#!/bin/sh\nexec /usr/local/bin/box64 /usr/local/bin/wibo "$@"\n' > build/tools/wibo
+          chmod +x build/tools/wibo
 
-      # A cold dumpless runner cannot build: dtk split derives the
-      # reference objects from the dump (CI-measured 2026-10-07). The
-      # honest fallback is the edit-time validation configure.py runs.
+      - name: Verify on the runner host
+        if: steps.mode.outputs.mode == 'dump'
+        run: |
+          set -eux
+          rm -rf orig
+          cp -r "$HOME/$DUMP_STORE" orig
+          python3 configure.py
+          ninja
+          # Generated doc surfaces (README status block, feature slots)
+          # must match their owners; a stale one fails CI with the
+          # regen command in the message.
+          python3 -m tools.fe9.docgen --check
+          # The model fixtures read the built report, so this lane runs
+          # here and not on a dumpless runner.
+          python3 -m tools.fe9.model.fixtures
+          # dol_check expects the compiler tree at the same path a local
+          # install uses (build/tools/GC); ninja downloads build/compilers
+          # itself but not this copy.
+          rm -rf build/tools/GC
+          cp -r build/compilers/GC build/tools/GC
+          python3 .claude/skills/verify/scripts/dol_check.py --relink
+
       - name: build-only (no dump)
         if: steps.mode.outputs.mode == 'build-only'
         run: |
@@ -158,7 +168,7 @@ jobs:
   # once created a worktree named --help).
   cli-help:
     name: CLI help contract
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -170,7 +180,7 @@ jobs:
   # (DECISIONS row 285) against the real lane code. No build, no container.
   gate-fixtures:
     name: gate fixture replay (drain24 defects)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -189,7 +199,7 @@ jobs:
   # Cheap dumpless lane: replays the carve-registration fixtures (issue 62).
   slice-fixtures:
     name: carve registration fixture replay
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -200,7 +210,7 @@ jobs:
   # Cheap dumpless lane: replays the .ctors routing fixtures (issue 61).
   slice-ctors-fixtures:
     name: .ctors routing fixture replay
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -220,7 +230,7 @@ jobs:
   # the .ctors losses) against synthetic roots and the live tree.
   check-fixtures:
     name: edit-time check replay
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
