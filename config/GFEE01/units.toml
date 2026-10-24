@@ -273,6 +273,13 @@ status = "parked"
 reason = "fn_80016538 (240B) + fn_80016628 (444B), 684B/171w whole-fragment flip: the row-575 DEEP-PARK GUARD (fourteenth) stands; re-running the banked row-567 control reproduced the ceiling with zero drift (residue 12+36 of 48 words pure colour permutation, sizes exact, instruction order exact); NEW (row 619): the opt-level axis is measured DEAD two-sided - -O3,p structurally worse (prologue reschedule, per-use address remat replacing CSE @ha-sharing), -O2,p sizes blow up; vintage side byte-closed (.comment 0x0b GC/2.7). Future retries need dtk-side capability or original-build forensics, not dispatches"
 evidence = "DECISIONS rows 567, 574, 575, 619"
 
+# Rows 545 and 549 spent 9 + 5 variants with both named levers measured DEAD;
+# the park existed only as prose, so the AUTO backlog kept re-advertising it.
+["game/btlanm_80053680.s"]
+status = "parked"
+reason = "fn_80053680 (.text 0x80053680-0x800536B0, 48B/12 words): whole-unit flip parked twice (row 545: 8-variant direct budget after 9 compiles; row 549: retry #2 parked after the 5-variant lever budget, BOTH row-545 levers measured DEAD). No source-shape axis remains for the 12-word body; re-dispatch only with a named mechanism outside the banked classes"
+evidence = "DECISIONS rows 545, 549"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c
