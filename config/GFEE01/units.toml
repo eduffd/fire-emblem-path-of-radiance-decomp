@@ -265,6 +265,14 @@ status = "parked"
 reason = "fn_80036998 (.text 0x80036998-0x80036A24, 140B/35 words, one fn): the row-539 standing wall holds - the DOL materializes the single-use offset node (addi/add/lbz trio) where at -O4,p mwcc propagates any single-use named offset into its consumer; new datum (row 618): the propagation law also inlines named struct element-pointer locals, not only int step. v1 124B (row-536 T1 CSE class), v2/v3 136B identical to each other (row-539 v1 class): 34/35 words, the one residue word same-class. 16 prior compiles on rows 536/539 plus 3 more; prologue, param colour, guard, store pair and epilogue byte-exact every trial"
 evidence = "DECISIONS rows 511, 536, 539, 553, 554, 558, 559, 561, 618"
 
+# Row 575's fourteenth deep-park guard re-entered structurally after a
+# wave-19 re-dispatch closed the flag axis: no untried source-shape or
+# opt-level axis remains on this machine for this pair.
+["game/main_80016538.s"]
+status = "parked"
+reason = "fn_80016538 (240B) + fn_80016628 (444B), 684B/171w whole-fragment flip: the row-575 DEEP-PARK GUARD (fourteenth) stands; re-running the banked row-567 control reproduced the ceiling with zero drift (residue 12+36 of 48 words pure colour permutation, sizes exact, instruction order exact); NEW (row 619): the opt-level axis is measured DEAD two-sided - -O3,p structurally worse (prologue reschedule, per-use address remat replacing CSE @ha-sharing), -O2,p sizes blow up; vintage side byte-closed (.comment 0x0b GC/2.7). Future retries need dtk-side capability or original-build forensics, not dispatches"
+evidence = "DECISIONS rows 567, 574, 575, 619"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c
