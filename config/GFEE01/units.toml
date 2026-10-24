@@ -258,6 +258,13 @@ status = "parked"
 reason = "fn_8003FCF0 (488B/122w) + fn_8003FED8 (184B/46w) tile the whole fragment (.text 0x8003FCF0-0x8003FF90, .text-only, no padding); the row-581 two-fn DEEP-PARK GUARD stands: the two-register colour swap (FCF0) and the add-then-addi fold association (FED8, row 568 always-reassociates law) are the btlanm family ceiling. Row 617 re-audited at ZERO compiles and found the only untried row-578 corner (creation order: name-byte web before hoisted global web) is exactly the axis rows 602/604 tested and closed, with FCF0 already carrying a byte-identical GC/2.5 control (578) and opt pragmas measured destructive (526). Re-dispatch only with a named mechanism outside spelling (row 581)"
 evidence = "DECISIONS rows 569, 578, 581, 617"
 
+# Row 539's standing wall reconfirmed by a wave-19 re-dispatch that the
+# AUTO backlog re-advertised (the guard was prose-only); now parked here.
+["game/btlanm_80036998.s"]
+status = "parked"
+reason = "fn_80036998 (.text 0x80036998-0x80036A24, 140B/35 words, one fn): the row-539 standing wall holds - the DOL materializes the single-use offset node (addi/add/lbz trio) where at -O4,p mwcc propagates any single-use named offset into its consumer; new datum (row 618): the propagation law also inlines named struct element-pointer locals, not only int step. v1 124B (row-536 T1 CSE class), v2/v3 136B identical to each other (row-539 v1 class): 34/35 words, the one residue word same-class. 16 prior compiles on rows 536/539 plus 3 more; prologue, param colour, guard, store pair and epilogue byte-exact every trial"
+evidence = "DECISIONS rows 511, 536, 539, 553, 554, 558, 559, 561, 618"
+
 # Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
 # drain (bucket 19): the fn stays assembler because every C shape tried
 # emits a different register allocation. Do not re-carve these into .c

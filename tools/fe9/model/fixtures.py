@@ -415,7 +415,7 @@ def check_unit():
              f"registered units {len(registered)}, want 1,325")
     _require(not hasattr(rep, "claimed"),
              "report.claimed is back; the unit join is the claim owner")
-    for disposition, want in ((Disposition.AUTO, 25), (Disposition.PARKED, 8),
+    for disposition, want in ((Disposition.AUTO, 24), (Disposition.PARKED, 9),
                               (Disposition.DEAD, 11),
                               (Disposition.UNCLAIMABLE, 2)):
         got = len(us.by_disposition(disposition))
