@@ -819,8 +819,14 @@ game/fn_8004B218.c:
 game/fn_8004B3DC.c:
 	.text       start:0x8004B3DC end:0x8004B588
 
-game/btlanm_8004B110.s:
-	.text       start:0x8004B588 end:0x800535B0
+game/btlanm_8004B588.s:
+	.text       start:0x8004B588 end:0x8004C0F0
+
+game/fn_8004C0F0.c:
+	.text       start:0x8004C0F0 end:0x8004C108
+
+game/btlanm_8004C108.s:
+	.text       start:0x8004C108 end:0x800535B0
 
 game/btlanm_800535B0.c:
 	.text       start:0x800535B0 end:0x80053680
