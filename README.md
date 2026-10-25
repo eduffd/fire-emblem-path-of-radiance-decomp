@@ -17,9 +17,9 @@ must provide your own dump of the game.
 
 C/C++ predicate share: **382,608B / 2,508,816B DOL code bytes (15.25%)**, basis objdiff `matched_code` (`build/GFEE01/report.json`). Assembly-side remainder: **2,126,208B (84.75%)**, basis DOL code bytes minus C/C++ matched.
 
-Registered source: **931 C/C++ units** and **403 assembly units** (`configure.py` source option). Measures: 1,239 exact, 78 partial (78 relink-proven), 17 data-only.
+Registered source: **932 C/C++ units** and **403 assembly units** (`configure.py` source option). Measures: 1,239 exact, 78 partial (78 relink-proven), 18 data-only.
 
-AUTO backlog: **10 units / 53,704B claimed**. Claims tile the DOL code rows: 2,508,832B claimed + 0B unclaimed + 192B unclaimable = 2,509,024B  [objdiff total_code 2,508,816B differs by +208B: relocated words; the relink owns byte truth]
+AUTO backlog: **9 units / 53,704B claimed**. Claims tile the DOL code rows: 2,508,832B claimed + 0B unclaimed + 192B unclaimable = 2,509,024B  [objdiff total_code 2,508,816B differs by +208B: relocated words; the relink owns byte truth]
 
 Live breakdown: `python3 -m tools.fe9.status`.
 <!-- status:end -->

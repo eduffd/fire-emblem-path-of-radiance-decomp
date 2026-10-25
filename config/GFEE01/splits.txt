@@ -13,7 +13,7 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:16
 
-game/data_80368B60.s:
+game/data_80368B60.c:
 	.sdata2     start:0x80368B60 end:0x80368EA8
 
 game/data_802832E0.s:
