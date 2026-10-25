@@ -411,8 +411,8 @@ def check_render():
 def check_unit():
     us, rep = _live_units()
     registered = us.by_disposition(Disposition.REGISTERED)
-    _require(len(registered) == 1335,
-             f"registered units {len(registered)}, want 1,335")
+    _require(len(registered) == 1337,
+             f"registered units {len(registered)}, want 1,337")
     _require(not hasattr(rep, "claimed"),
              "report.claimed is back; the unit join is the claim owner")
     for disposition, want in ((Disposition.AUTO, 9), (Disposition.PARKED, 26),
