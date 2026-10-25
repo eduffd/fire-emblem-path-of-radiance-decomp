@@ -1,0 +1,15 @@
+extern void* fn_8000CAA0(void*);
+extern void* fn_8000CAF0(void*, int);
+extern unsigned char lbl_802856E8[];
+
+void fn_80049520(void* obj, unsigned int flag, float value, void* arg) {
+    void* result;
+    if (flag != 0) {
+        result = fn_8000CAA0(&lbl_802856E8);
+    } else {
+        result = fn_8000CAF0(&lbl_802856E8, 3);
+    }
+    *(float*)((char*)result + 0x38) = value;
+    *(void**)((char*)result + 0x3c) = arg;
+    *(void**)((char*)result + 0x30) = obj;
+}

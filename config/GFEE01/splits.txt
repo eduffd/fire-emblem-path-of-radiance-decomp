@@ -753,7 +753,22 @@ game/fn_800490F0_pair.c:
 	.text       start:0x800490F0 end:0x80049174
 
 game/btlanm_80049174.s:
-	.text       start:0x80049174 end:0x8004983C
+	.text       start:0x80049174 end:0x8004949C
+
+game/fn_8004949C.c:
+	.text       start:0x8004949C end:0x800494F0
+
+game/fn_800494F0.c:
+	.text       start:0x800494F0 end:0x80049520
+
+game/fn_80049520.c:
+	.text       start:0x80049520 end:0x80049594
+
+game/btlanm_800494F0.s:
+	.text       start:0x80049594 end:0x8004982C
+
+game/fn_8004982C.c:
+	.text       start:0x8004982C end:0x8004983C
 
 game/fn_8004983C.c:
 	.text       start:0x8004983C end:0x800498A4
