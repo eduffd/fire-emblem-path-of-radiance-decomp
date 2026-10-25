@@ -178,6 +178,11 @@ status = "parked"
 reason = "head fn_80040028 (516B/129 words) parked at the fourth dispatch (rows 624/629/631/643): both standing walls FELL this run - the li/li chain-join probe spelling hits the DOL 4-word clz-materialized zero-test word-for-word, and found[outOff / 4] (true divide of the live byte counter) hits the per-store base-remat stwx form; fG is 129/129 SIZE-EXACT first time, residue ~21 words pure RA colour (bits/entry/off/i register roles); whole key parked pending the colour axis at the fG bank shape; tail fn_8004022C (688B) never attempted"
 evidence = "DECISIONS rows 624, 629, 631, 643"
 
+["game/btlanm_80040844.s"]
+status = "parked"
+reason = "head fn_80040844 pair region: the wave-23 struct-copy relay lever measured dead at 8A8 in 4 compiles (struct extern materializes lis/addi, never the sealed direct-sda21 copy; v2 union-fill hits the load stack but stores stay wrong) while B1C reconfirmed masked-word-exact with its gate-polarity and setcc spelling recorded; RETRY-3 named by the bank datum: per-field global-struct stores through r13, no local copy (rows 594, 648)"
+evidence = "DECISIONS rows 594, 648; bank /tmp/qw1h40844 v1-v4 + wdiff; fleet/qw1 wave-24 kill at 08:36 with the row uncommitted"
+
 ["game/btlanm_800432D8.s"]
 status = "parked"
 reason = "head fn_800432D8 (0x560 = 1,376B/344 words, ONE fn) dispatched as a whole-key flip and PARKED at the mandated float-dance pre-check (row 608); the band's half-converted state stands from row 607; no unattempted interior remains behind the head"
