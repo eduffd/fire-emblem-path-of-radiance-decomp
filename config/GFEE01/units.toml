@@ -190,8 +190,8 @@ evidence = "DECISIONS row 608"
 
 ["game/btlanm_80046424.s"]
 status = "parked"
-reason = "fn_80046424 (2708B/677 words, the row-661 head monster) PARKED: the wave-31 third-carry whole-key flip (one recursive fn + two inlined 0xB4-stride scan helpers, transport/ds4w30 5606f69) objdiffed FIRST per the resume mechanism and measured obj 2664B vs dol 2708B, 650 of 666 raw words differing (90.24% fuzzy) - near-total register recolouring: the DOL keeps the count arg in incoming r6 across the outer dedup scans and returns it straight from r6 (mr r3,r6 tail) while recolouring the scan idx into r6 inside the loop, and the compile instead hoists count to r25 at entry and regroups h/entry/list differently - the row-676 register-colour wall class at 650/666 scale. The window holds exactly one symbols.txt function, so no interior fn exists to slice; the only path is a full RA match of the 2708B recursion. Flip reverted, key stays asm, pair history in rows 598, 600, 601 stands"
-evidence = "DECISIONS rows 598, 600, 601, 616, 661, 685; bank /tmp/ds480046424 (v1_flip.c, v1.o, v1.wdiff, STATE.txt)"
+reason = "fn_80046424 (2708B/677 words, the row-661 head monster) PARKED after the wave-32 ds3 RA grind: the row-685 count-in-r6 lever CONFIRMED - spelling the first recursion arg through the named chain local n = count + 1 breaks the temp<->count coalescing that copied count into callee-saved r25 at entry, so count stays live in incoming r6 with no copy and the raw diffs fall 650/666 -> 40; naming the find-loop lo/hi args as locals computed before mask_a pins the preheader scheduler order; walls still standing: the find-loop offs/base register swap (r4<->r7, unbroken by declared-offs and compiler-created-induction spellings), the found-guard bne+b trampoline branch shape (unbroken by the inverted goto spelling), and the block-D chain/mask_b swap; key stays asm, zero tree edits"
+evidence = "DECISIONS rows 598, 600, 601, 616, 661, 685, 690; bank /tmp/ds480046424 (v1-v6 .c/.o/.wdiff, STATE.txt, dol.asm, cc.sh)"
 
 ["game/btlanm_80046F14.s"]
 status = "parked"
