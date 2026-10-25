@@ -796,7 +796,10 @@ game/btlanm_80049DA4_band.c:
 	.text       start:0x80049DA4 end:0x80049E24
 
 game/btlanm_80049E24.s:
-	.text       start:0x80049E24 end:0x8004B0C8
+	.text       start:0x80049E24 end:0x8004AF30
+
+game/btlanm_8004AF30_band.c:
+	.text       start:0x8004AF30 end:0x8004B0C8
 
 game/fn_8004B0C8.c:
 	.text       start:0x8004B0C8 end:0x8004B110
