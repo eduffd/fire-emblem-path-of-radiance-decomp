@@ -175,8 +175,8 @@ evidence = "DECISIONS rows 569, 586, 592"
 
 ["game/btlanm_8003FFD8.s"]
 status = "parked"
-reason = "head fn_80040028 (516B/129 words) PARKED FINAL at the fifth dispatch (rows 624/629/631/643/650): the fG/c3 bank shape is 129/129 SIZE-EXACT at a 21-diff residue (2 bank-only reloc slots); the residue is ONE coupled r6-r9 home/scratch RA rotation (outOff/off/entry/x+scratch/bits roles), word-identical under nine decl-order/init-order/mr-seed/register spellings; the named colour move i->r5 fired (23 to 21) but bits->r7, entry->r8 and the mr r9,r6 zero-seed never fire - the zero copy-props to a second li and the rotation is RA-invariant at this pressure (colour-class chapter join); tail fn_8004022C (688B) never attempted"
-evidence = "DECISIONS rows 624, 629, 631, 643, 650"
+reason = "head fn_80040028 (516B/129 words) PARKED FINAL at the fifth dispatch (rows 624/629/631/643/650): the fG/c3 bank shape is 129/129 SIZE-EXACT at a 21-diff residue (2 bank-only reloc slots); the residue is ONE coupled r6-r9 home/scratch RA rotation (outOff/off/entry/x+scratch/bits roles), word-identical under nine decl-order/init-order/mr-seed/register spellings; the named colour move i->r5 fired (23 to 21) but bits->r7, entry->r8 and the mr r9,r6 zero-seed never fire - the zero copy-props to a second li and the rotation is RA-invariant at this pressure (colour-class chapter join); tail fn_8004022C (688B/172 words) wave-26 first shot PARKED at 2 of 8 variants: bank v2 is 688B/172 words SIZE-EXACT, wall = GC/2.7 allocated a 2-reg callee-saved window where the DOL keeps six (r26 pb / r27 btn / r28 sub=pat+0x14 / r29 i / r30 pat / r31 flag); externs for lbl_80368EE4..EF4 + double lbl_80368EF8 with a hand-dance union clear the row-645 magic-pool pre-check, no data-band re-split needed (row 656)"
+evidence = "DECISIONS rows 624, 629, 631, 643, 650, 656"
 
 ["game/btlanm_80040844.s"]
 status = "parked"
