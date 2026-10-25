@@ -231,12 +231,17 @@ status = "parked"
 reason = "fn_80043A00 (200B/50 words, six int->float conversion dances composing 0x43300000|int^0x8000 stack pairs read back by lfd, the first two scaled by the pool float 0.5f, then calling the landed fn_80043838 with two GPRs and six FPRs) carries the row-247 (float)int literal-ownership wall: the six conversions make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL reads the bias as lbl_80368EF8 at op-59 fsubs - the very shared pool double that row 594 proved unreclaimable for the sibling btlanm_800498A4.s in this same residual band - and the manual dance spelling against that extern flips the DOL op-59 fsubs/fmuls to op-63 fsub/fmul; unblock path is the sdata2 band re-split that gives a unit its own magic HOME"
 evidence = "DECISIONS row 607"
 
-# game/btlanm_80037E88.s (1,096B residual after the row-380 fn_80037E88 head carve):
-# three fns, three different walls; the middle one is one data claim from landing.
+# game/btlanm_80037E88.s (68B head residual) + game/btlanm_800381EC.s (900B tail residual):
+# the row-632 middle carve landed fn_8003816C + its 16B .sdata2 pool; two fns, two walls remain.
 ["game/btlanm_80037E88.s"]
 status = "parked"
-reason = "fn_8003816C (128B, two (float)(signed char) dance casts + 0.5f + bl fn_80050C50(p, f1, f2) with the live 0x194 pointer as first arg) is .text masked-EXACT at 0/32 words zero-variant (row 381 wall a extsb-hoist falls to the param-rank coupling) but carries the row-247 (float)int literal-ownership wall: the TU-private 16B .sdata2 (0.5f+pad+4330000080000000 magic) is byte-identical to the DOL hole 0x80368EC0-0x80368ED0 and must land there, which is the claimed head of the data_80368EC0.s key - the row-599 absorb needs that range freed first; fn_80038128 (68B branchful abs-sum pair) if-converts every spelling to the srawi/xor branchless idiom; fn_800381EC (900B gate-family double-chain recompute) carries the row-382 register-color cascade (best 189/223) with the s8x->r0 pin open and the gate-0 zero-reg remat artifact closed-negative (row 383)"
-evidence = "DECISIONS rows 381, 382, 625"
+reason = "fn_80038128 (68B branchful abs-sum pair) if-converts every spelling to the srawi/xor branchless idiom (row 376); the middle fn_8003816C carve + its TU-private 16B .sdata2 0x80368EC0-0x80368ED0 landed as game/fn_8003816C.c (row 632, row-599 absorb off the row-626/627 data_80368EC0.c home)"
+evidence = "DECISIONS rows 376, 625, 632"
+
+["game/btlanm_800381EC.s"]
+status = "parked"
+reason = "fn_800381EC (900B gate-family double-chain recompute) carries the row-382 register-color cascade (best 189/223) with the s8x->r0 pin open and the gate-0 zero-reg remat artifact closed-negative (row 383); row-625 plan-B draft 225/225 worse than the row-382 baseline - must first reach the baseline with a zero-frame no-base-var literal-offset chain spelling, then hunt the s8x->r0 pin"
+evidence = "DECISIONS rows 382, 383, 625"
 
 # fn_80043B44 (468B head of the row-591 660B residual band): callee-save
 # allocation wall - the DOL keeps the lbl_8026A590 pun base in r30 hoisted
