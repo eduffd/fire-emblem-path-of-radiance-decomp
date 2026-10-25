@@ -178,6 +178,11 @@ status = "parked"
 reason = "head fn_800432D8 (0x560 = 1,376B/344 words, ONE fn) dispatched as a whole-key flip and PARKED at the mandated float-dance pre-check (row 608); the band's half-converted state stands from row 607; no unattempted interior remains behind the head"
 evidence = "DECISIONS row 608"
 
+["game/btlanm_800472D4.s"]
+status = "parked"
+reason = "12-fn 7,708B band PARKED at the mandated edge pre-check, zero variants spent: the only two carvable positions (head-edge fn_800472D4 0x548, tail-edge fn_80048ECC 0x224; any mid-band carve would split the parent into two AUTO keys) are both dance-bearing - fn_800472D4 runs the lis 0x4330/xoris 0x8000 int-to-float dance at 0x800473E4 and 0x80047618 (plus the lha/srawi half-block variants at 0x8004745C and 0x80047690) with subtrahend lfd lbl_80368EF8, fn_80048ECC runs the fctiwz dance with magic lfd lbl_80368F08; both magics are interior 8B entries of data_80368EC0.c's contiguous .sdata2 claim 0x80368ED0-0x803699F0 (row 632) referenced by 10 units incl. 8 still-asm siblings, so owning one means splitting the data TU's claim - the row-599 fn_800A2BA8 no-owned-magic-pool wall; fn_80048A90 and fn_80048C5C are dance-bearing too; the eight clean mid-band fns (fn_8004781C fn_80047AF8 fn_80047B00 fn_80048478 fn_80048518 fn_80048A3C fn_80048A70 fn_80048E08) have zero dance and zero sdata2 refs and no probe idiom exists anywhere in the band; unblock path: the game/btlanm_80037818.s-entry style whole .sdata2 band re-split into per-unit claims so a dance TU can own lbl_80368EF8/lbl_80368F08 (row-599/632 whole-pool precedent), which would also open the clean mid-band fns via a two-key split"
+evidence = "DECISIONS row 645"
+
 ["game/main_80016C58.s"]
 status = "parked"
 reason = "fn_80016C58 (392B/98 words, one fn: lbl_802CA264 list walks + a lbl_802B14E4[0x9F] guarded scan) COLOUR CEILING CONFIRMED, PARKED FINAL for the colour-class chapter: the row-602 named next lever (creation-order axis) was spelled as named and moved nothing"
