@@ -11,6 +11,12 @@ status = "parked"
 reason = "divergent vintage: all 25 function sizes match dolsdk2004 EXIBios.c but bodies differ up to 353B; CompleteTransfer prologue absent from DOL"
 evidence = "DECISIONS row 74 (parked 6900B); row 81 correction (sources never staged); row 190 (dolsdk2004 probe, o2dol 1/29); row 191 (banner-exact dusklight probe, o2dol 1/29, park final)"
 
+# formalizes the row-478 prose park per lesson 24: the key stayed in the AUTO backlog and kept re-advertising.
+["game/autoproc_80057F04.s"]
+status = "parked"
+reason = "the key's two fns fn_8005806C (312B) + fn_800581A4 (1,864B) are both dance-bearing (the float-dance wall class), parked as one .s claim on the dance-family wall; no carve and no config edit; the unit stays asm"
+evidence = "DECISIONS row 478"
+
 ["game/btlanm_80037818.s"]
 status = "parked"
 reason = "residual 180B after the row-552 four-fn carve: fn_80037818 alone carries the row-247 (float)int 2^52 wall; its unit-private 5-constant .sdata2 pool at 0x80368EA8-0x80368EC0 cannot be carved without straddling the band claim; unblock path (2) - re-splitting the game .sdata2 band into per-unit claims - stays open"
@@ -144,6 +150,26 @@ evidence = "DECISIONS row 169 (documented as the last of 5 unclaimed ranges, bou
 
 # Fleet g11 (asm->c): parked function-level residuals inside the
 # monster_800C40F4 band; the surrounding slices landed byte-exact.
+["game/btlanm_8003CA94.s"]
+status = "parked"
+reason = "head fn_8003CA94 (540B/135 words) parked on the row-606 retry: 4 direct compiles, zero tree edits, the allocation-law probe TUs negative; the tail trio (remaining fns of the key) burned two fleet dispatch slots (2026-10-25 waves 21/22) with zero bank material and zero recorded mechanism; whole key parked pending a named lever"
+evidence = "DECISIONS row 606"
+
+["game/btlanm_8003F224.s"]
+status = "parked"
+reason = "the head-band wall chapter is long and closed; the tail fn_8003F87C (1,104B/276 words) slice carve was PARKED twice (row 586 at 7/10 compiles, row 592 retry-2 at 4/4 hard budget, two-word residue unbroken); 11 recorded wall rows with no live mechanism"
+evidence = "DECISIONS rows 569, 586, 592"
+
+["game/btlanm_800432D8.s"]
+status = "parked"
+reason = "head fn_800432D8 (0x560 = 1,376B/344 words, ONE fn) dispatched as a whole-key flip and PARKED at the mandated float-dance pre-check (row 608); the band's half-converted state stands from row 607; no unattempted interior remains behind the head"
+evidence = "DECISIONS row 608"
+
+["game/main_80016C58.s"]
+status = "parked"
+reason = "fn_80016C58 (392B/98 words, one fn: lbl_802CA264 list walks + a lbl_802B14E4[0x9F] guarded scan) COLOUR CEILING CONFIRMED, PARKED FINAL for the colour-class chapter: the row-602 named next lever (creation-order axis) was spelled as named and moved nothing"
+evidence = "DECISIONS rows 602, 604"
+
 ["game/monster_800C418C.s"]
 status = "parked"
 reason = "fn_800C418C (180B, nested list-walk calling varargs no-op shim): every C shape buffers the @ha/@l materialization of the extern-string local through r0 plus a trailing mr (obj 184B vs dol 180B) whenever the string local is not the only NV; 10 decl-order/statement/struct-shape variants tried, colors and all loop-body words exact"
