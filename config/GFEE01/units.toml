@@ -175,8 +175,8 @@ evidence = "DECISIONS rows 569, 586, 592"
 
 ["game/btlanm_8003FFD8.s"]
 status = "parked"
-reason = "head fn_80040028 (516B/129 words) parked at the fourth dispatch (rows 624/629/631/643): both standing walls FELL this run - the li/li chain-join probe spelling hits the DOL 4-word clz-materialized zero-test word-for-word, and found[outOff / 4] (true divide of the live byte counter) hits the per-store base-remat stwx form; fG is 129/129 SIZE-EXACT first time, residue ~21 words pure RA colour (bits/entry/off/i register roles); whole key parked pending the colour axis at the fG bank shape; tail fn_8004022C (688B) never attempted"
-evidence = "DECISIONS rows 624, 629, 631, 643"
+reason = "head fn_80040028 (516B/129 words) PARKED FINAL at the fifth dispatch (rows 624/629/631/643/650): the fG/c3 bank shape is 129/129 SIZE-EXACT at a 21-diff residue (2 bank-only reloc slots); the residue is ONE coupled r6-r9 home/scratch RA rotation (outOff/off/entry/x+scratch/bits roles), word-identical under nine decl-order/init-order/mr-seed/register spellings; the named colour move i->r5 fired (23 to 21) but bits->r7, entry->r8 and the mr r9,r6 zero-seed never fire - the zero copy-props to a second li and the rotation is RA-invariant at this pressure (colour-class chapter join); tail fn_8004022C (688B) never attempted"
+evidence = "DECISIONS rows 624, 629, 631, 643, 650"
 
 ["game/btlanm_80040844.s"]
 status = "parked"
