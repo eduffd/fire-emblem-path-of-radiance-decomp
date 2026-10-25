@@ -294,8 +294,8 @@ evidence = "DECISIONS rows 376, 625, 632"
 
 ["game/btlanm_800381EC.s"]
 status = "parked"
-reason = "fn_800381EC (900B gate-family double-chain recompute) row-642 rebase: the zero-frame literal-offset structure is FULLY reproduced (best 178/225 masked, 908B, only 2 extra words: recompute cap-remat extsb + tail mr r4,r0); s8x->r0 pin SOLVED (named signed char s8x live in r0 through the chains into the recompute) via volatile recompute byte/gate loads (breaks the row-382 recompute CSE) and int-typed x1/s with if/else chain-2; remaining wall = register-color cascade (a/b/sum-dest/chain-scratch placement, cap extsb in-place r7) and the 2 extra words; gate-0 zero-reg remat stays closed-negative (row 383: recompute arm0 emits mr from sel = 0 under volatile gates, block1 arm0 folds sel = x1 to li)"
-evidence = "DECISIONS rows 382, 383, 625, 646"
+reason = "fn_800381EC (900B gate-family double-chain recompute) row-649 update: structure fully reproduced, best 141/225 masked diffs at 904B with ONE extra word (the tail mr r4,r0): int cap kills the recompute cap-remat extsb (DOL keeps cap sign-extended in r7 in place and cmpw uses it there), and writing the sums in-place into int a/b (a = a + s8x; a = b + a; block 1 a = s8x + a) lands both sum dests like the DOL; s8x->r0 pin stays SOLVED via volatile recompute byte/gate loads; the residue is ONE GPR permutation per block (block-0 obj a-home r9 vs DOL r8 drives the t/x1/chain-byte/s/tp cascade; block-1 t-home r0 vs DOL r5 = the dying b home) plus the tail extsb r0,r0 + mr r4,r0 where DOL emits extsb r4,r0 direct; declaration order, top-of-block declaration initializers, and the chain-2 x1-reuse spelling all compile WORD-IDENTICAL to the 141-diff map (row 649) - at -O4,p the leaf zero-frame GPR map is not steerable by decl/init order; int t CLOSED (folds the (t < 0) clamp test to cmpwi); gate-0 zero-reg remat stays closed-negative (row 383)"
+evidence = "DECISIONS rows 382, 383, 625, 646, 649"
 
 # fn_80043B44 (468B head of the row-591 660B residual band): callee-save
 # allocation wall - the DOL keeps the lbl_8026A590 pun base in r30 hoisted
