@@ -1,10 +1,11 @@
-# sliced from game/btlanm_800432D8.s (.text 0x80043A00-0x80043AC8)
 .include "macros.inc"
-.file "btlanm_8003F224.s"
+.file "btlanm_80043A00.s"
+
+# 0x80043A00..0x80043AC8 | size: 0xC8
 .text
 .balign 4
 
-# .text:0x10908 | 0x80043A00 | size: 0xC8
+# .text:0x0 | 0x80043A00 | size: 0xC8
 .fn fn_80043A00, global
 /* 80043A00 00040960  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 80043A04 00040964  7C 08 02 A6 */	mflr r0

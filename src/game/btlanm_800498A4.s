@@ -1,10 +1,11 @@
-# sliced from game/btlanm_80043E88.s (.text 0x800498A4-0x80049A3C); fn_800498A4 PARKED (row 594): two-sided (float)(int) literal-ownership wall
 .include "macros.inc"
-.file "btlanm_80040844.s"
+.file "btlanm_800498A4.s"
+
+# 0x800498A4..0x80049A3C | size: 0x198
 .text
 .balign 4
 
-# .text:0x167AC | 0x800498A4 | size: 0x198
+# .text:0x0 | 0x800498A4 | size: 0x198
 .fn fn_800498A4, global
 /* 800498A4 00046804  94 21 FF D0 */	stwu r1, -0x30(r1)
 /* 800498A8 00046808  7C 08 02 A6 */	mflr r0

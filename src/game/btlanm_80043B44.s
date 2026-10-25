@@ -1,10 +1,11 @@
-# sliced from game/btlanm_800432D8.s (.text 0x80043B44-0x80049A3C)
 .include "macros.inc"
-.file "btlanm_8003F224.s"
+.file "btlanm_80043B44.s"
+
+# 0x80043B44..0x80043DD8 | size: 0x294
 .text
 .balign 4
 
-# .text:0x10A4C | 0x80043B44 | size: 0x1D4
+# .text:0x0 | 0x80043B44 | size: 0x1D4
 .fn fn_80043B44, global
 /* 80043B44 00040AA4  94 21 FF 80 */	stwu r1, -0x80(r1)
 /* 80043B48 00040AA8  7C 08 02 A6 */	mflr r0
@@ -125,7 +126,7 @@
 /* 80043D14 00040C74  4E 80 00 20 */	blr
 .endfn fn_80043B44
 
-# .text:0x10C20 | 0x80043D18 | size: 0xC0
+# .text:0x1D4 | 0x80043D18 | size: 0xC0
 .fn fn_80043D18, global
 /* 80043D18 00040C78  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 80043D1C 00040C7C  3C 60 43 30 */	lis r3, 0x4330
@@ -179,5 +180,3 @@
 /* 80043DD0 00040D30  38 21 00 20 */	addi r1, r1, 0x20
 /* 80043DD4 00040D34  4E 80 00 20 */	blr
 .endfn fn_80043D18
-
-# sliced fn_80043DD8 + fn_80043DEC (.text 0x80043DD8-0x80043E88) -> game/btlanm_80043DD8_micro.c
