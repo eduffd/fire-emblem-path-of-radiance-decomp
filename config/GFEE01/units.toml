@@ -155,6 +155,14 @@ status = "parked"
 reason = "head fn_8003CA94 (540B/135 words) parked on the row-606 retry: 4 direct compiles, zero tree edits, the allocation-law probe TUs negative; the tail trio (remaining fns of the key) burned two fleet dispatch slots (2026-10-25 waves 21/22) with zero bank material and zero recorded mechanism; whole key parked pending a named lever"
 evidence = "DECISIONS row 606"
 
+# whole-key rank park per lesson 24: the key's head was at a 12-diff banked
+# baseline and both retry-3 levers measured dead; the 628B tail is on the
+# row-487 unroll wall, so the 1,020B key cannot land as one TU.
+["game/btlanm_8003D13C.s"]
+status = "parked"
+reason = "head fn_8003D13C (392B/98 words) parked at 12 diffs (5 masked: 4-word prologue scheduling residue + 1 add-operand word) with every named lever measured dead - row 615 six variants, row 622 four, row 642 bank v11/v12 closing both retry-3 levers (g inlined: addi still adjacent in r4; named sum temp: add operand unchanged) and the row-622 byte-hoist candidate refuted by inspection (DOL reads 0x19a twice); the key's other fn_8003D2C4 (628B/157 words) stands on the row-487 8-way-half-loop unroll wall (564 vs 628B); whole key parked, stays asm"
+evidence = "DECISIONS rows 487, 615, 622, 642"
+
 ["game/btlanm_8003F224.s"]
 status = "parked"
 reason = "the head-band wall chapter is long and closed; the tail fn_8003F87C (1,104B/276 words) slice carve was PARKED twice (row 586 at 7/10 compiles, row 592 retry-2 at 4/4 hard budget, two-word residue unbroken); 11 recorded wall rows with no live mechanism"
