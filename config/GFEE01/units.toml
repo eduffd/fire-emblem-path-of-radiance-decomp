@@ -381,6 +381,14 @@ status = "parked"
 reason = "fn_80053680 (.text 0x80053680-0x800536B0, 48B/12 words): whole-unit flip parked twice (row 545: 8-variant direct budget after 9 compiles; row 549: retry #2 parked after the 5-variant lever budget, BOTH row-545 levers measured DEAD). No source-shape axis remains for the 12-word body; re-dispatch only with a named mechanism outside the banked classes"
 evidence = "DECISIONS rows 545, 549"
 
+# Rows 664/665 carved fn_80053AE8 out (landed) and spent 5 variants on the
+# entry result-copy hop; wave-30 spent the remaining 3 on the named
+# declaration-form levers, all INERT. The row-665 park was prose-only.
+["game/btlanm_8005381C.s"]
+status = "parked"
+reason = "fn_8005381C (352B, .text 0x8005381C-0x8005397C) + fn_8005397C (364B, 0x8005397C-0x80053AE8) residue of the landed fn_80053AE8/fn_80053C30 carves: the row-665 entry result-copy hop stands at 8 of 8 variants - the obj compile copies the fn_8000CAA0 result through r0 (mr r0,r3 / li r3,0x60 / mr r31,r0) while the DOL binds obj to r31 directly at the def point (mr r31,r3 before the li); the wave-30 named declaration-form levers are each INERT at 81 raw diffs identical to v4: v9 obj declared-with-initializer, v10 the 0x60 call arg as a declaration-initialized constant local, v11 both combined - mwcc normalizes every initializer form to the same r0-shuttle schedule. The landed fn_80053AE8.c (row 664) compiles the IDENTICAL entry source to the shuttle and is EXACT, so the DOL's direct binding in fn_8005381C is not reachable from entry-block source shape; v4 is otherwise DOL + 1 word - the wdiff tail cascade is pure one-slot shift, the body and tail are word-identical once the shuttle is absorbed"
+evidence = "DECISIONS rows 479, 664, 665, 686"
+
 # Row 488 carved the byte-exact head to game/fn_8003EA84.c; the residual
 # tail carries row 485's size-exact-but-colour park. Guard was prose-only.
 ["game/btlanm_8003EA84.s"]
