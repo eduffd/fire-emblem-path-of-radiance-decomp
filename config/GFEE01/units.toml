@@ -17,6 +17,11 @@ status = "parked"
 reason = "the key's two fns fn_8005806C (312B) + fn_800581A4 (1,864B) are both dance-bearing (the float-dance wall class), parked as one .s claim on the dance-family wall; no carve and no config edit; the unit stays asm"
 evidence = "DECISIONS row 478"
 
+["game/btlanm_80033418.s"]
+status = "parked"
+reason = "ONE 2,648B function (not decomposable); whole-key flip with jumptable transfer to .data 0x80285490-0x80285654 builds green through DOL and report but ceilings at 42.9% fuzzy with zero exact bytes after three dispatches (rows 134, 484, 584, 647); no named mechanism remains"
+evidence = "DECISIONS rows 134, 484, 584, 647; fleet/ds3 commit bf56959 WIP flip; banks /tmp/ds3e and /tmp/w24harvest/ds3"
+
 ["game/btlanm_80037818.s"]
 status = "parked"
 reason = "residual 180B after the row-552 four-fn carve: fn_80037818 alone carries the row-247 (float)int 2^52 wall; its unit-private 5-constant .sdata2 pool at 0x80368EA8-0x80368EC0 cannot be carved without straddling the band claim; unblock path (2) - re-splitting the game .sdata2 band into per-unit claims - stays open"
