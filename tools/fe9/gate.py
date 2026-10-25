@@ -451,7 +451,7 @@ def main(argv: list[str] | None = None) -> int:
 
     skipped = [l for l in lanes if l.status == "SKIPPED"]
     skip_txt = "; ".join(f"lane {l.num}: {l.detail}" for l in skipped)
-    row = (f"{time.strftime('%Y-%m-%d')}\tGate {name}"
+    row = (f"{time.strftime('%Y-%m-%d')} Gate {name}"
            f" (base {args.base or 'none'}): {verdict}: "
            f"{sum(1 for l in lanes if l.status == 'PASS')} pass, "
            f"{len(skipped)} skipped, {len(failed)} fail"
