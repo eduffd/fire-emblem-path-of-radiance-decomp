@@ -475,7 +475,7 @@ def build_config(args=None) -> ProjectConfig:
             "progress_category": "game",
             "objects": [
                 Object(Matching, "game/data_802832E0.s"),
-                Object(Matching, "game/data_80284108.s"),
+                Object(Matching, "game/main_800152F8.c"),
                 Object(Matching, "game/data_802832E0_head2.s"),
                 Object(Matching, "game/data_802832E0_head2b.s"),
                 Object(Matching, "game/data_80285A50.s"),
