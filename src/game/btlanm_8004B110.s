@@ -4,50 +4,8 @@
 .text
 .balign 4
 
-# .text:0x18018 | 0x8004B110 | size: 0x48
-.fn fn_8004B110, global
-/* 8004B110 00048070  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8004B114 00048074  7C 08 02 A6 */	mflr r0
-/* 8004B118 00048078  3C 80 80 27 */	lis r4, lbl_8026A9B0@ha
-/* 8004B11C 0004807C  3C E0 80 2F */	lis r7, lbl_802EFFC8@ha
-/* 8004B120 00048080  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8004B124 00048084  38 A4 A9 B0 */	addi r5, r4, lbl_8026A9B0@l
-/* 8004B128 00048088  38 85 00 CB */	addi r4, r5, 0xcb
-/* 8004B12C 0004808C  80 C3 00 04 */	lwz r6, 0x4(r3)
-/* 8004B130 00048090  38 67 FF C8 */	addi r3, r7, lbl_802EFFC8@l
-/* 8004B134 00048094  38 A5 00 A8 */	addi r5, r5, 0xa8
-/* 8004B138 00048098  4C C6 31 82 */	crclr cr1eq
-/* 8004B13C 0004809C  48 1E 6C 59 */	bl sprintf
-/* 8004B140 000480A0  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8004B144 000480A4  3C 60 80 2F */	lis r3, lbl_802EFFC8@ha
-/* 8004B148 000480A8  38 63 FF C8 */	addi r3, r3, lbl_802EFFC8@l
-/* 8004B14C 000480AC  7C 08 03 A6 */	mtlr r0
-/* 8004B150 000480B0  38 21 00 10 */	addi r1, r1, 0x10
-/* 8004B154 000480B4  4E 80 00 20 */	blr
-.endfn fn_8004B110
-
-# .text:0x18060 | 0x8004B158 | size: 0x48
-.fn fn_8004B158, global
-/* 8004B158 000480B8  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8004B15C 000480BC  7C 08 02 A6 */	mflr r0
-/* 8004B160 000480C0  3C 80 80 27 */	lis r4, lbl_8026A9B0@ha
-/* 8004B164 000480C4  3C E0 80 2F */	lis r7, lbl_802EFFC8@ha
-/* 8004B168 000480C8  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8004B16C 000480CC  38 A4 A9 B0 */	addi r5, r4, lbl_8026A9B0@l
-/* 8004B170 000480D0  38 85 00 D7 */	addi r4, r5, 0xd7
-/* 8004B174 000480D4  80 C3 00 04 */	lwz r6, 0x4(r3)
-/* 8004B178 000480D8  38 67 FF C8 */	addi r3, r7, lbl_802EFFC8@l
-/* 8004B17C 000480DC  38 A5 00 A8 */	addi r5, r5, 0xa8
-/* 8004B180 000480E0  4C C6 31 82 */	crclr cr1eq
-/* 8004B184 000480E4  48 1E 6C 11 */	bl sprintf
-/* 8004B188 000480E8  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8004B18C 000480EC  3C 60 80 2F */	lis r3, lbl_802EFFC8@ha
-/* 8004B190 000480F0  38 63 FF C8 */	addi r3, r3, lbl_802EFFC8@l
-/* 8004B194 000480F4  7C 08 03 A6 */	mtlr r0
-/* 8004B198 000480F8  38 21 00 10 */	addi r1, r1, 0x10
-/* 8004B19C 000480FC  4E 80 00 20 */	blr
-.endfn fn_8004B158
-
+# sliced fn_8004B110 (.text 0x8004B110-0x8004B158) -> game/fn_8004B110.c
+# sliced fn_8004B158 (.text 0x8004B158-0x8004B1A0) -> game/fn_8004B158.c
 # .text:0x180A8 | 0x8004B1A0 | size: 0x14
 .fn fn_8004B1A0, global
 /* 8004B1A0 00048100  3C 80 80 28 */	lis r4, lbl_802858C4@ha
