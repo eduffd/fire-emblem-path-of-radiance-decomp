@@ -168,6 +168,11 @@ status = "parked"
 reason = "the head-band wall chapter is long and closed; the tail fn_8003F87C (1,104B/276 words) slice carve was PARKED twice (row 586 at 7/10 compiles, row 592 retry-2 at 4/4 hard budget, two-word residue unbroken); 11 recorded wall rows with no live mechanism"
 evidence = "DECISIONS rows 569, 586, 592"
 
+["game/btlanm_8003FFD8.s"]
+status = "parked"
+reason = "head fn_80040028 (516B/129 words) parked at the fourth dispatch (rows 624/629/631/643): both standing walls FELL this run - the li/li chain-join probe spelling hits the DOL 4-word clz-materialized zero-test word-for-word, and found[outOff / 4] (true divide of the live byte counter) hits the per-store base-remat stwx form; fG is 129/129 SIZE-EXACT first time, residue ~21 words pure RA colour (bits/entry/off/i register roles); whole key parked pending the colour axis at the fG bank shape; tail fn_8004022C (688B) never attempted"
+evidence = "DECISIONS rows 624, 629, 631, 643"
+
 ["game/btlanm_800432D8.s"]
 status = "parked"
 reason = "head fn_800432D8 (0x560 = 1,376B/344 words, ONE fn) dispatched as a whole-key flip and PARKED at the mandated float-dance pre-check (row 608); the band's half-converted state stands from row 607; no unattempted interior remains behind the head"
