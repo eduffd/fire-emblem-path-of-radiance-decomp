@@ -727,7 +727,13 @@ game/btlanm_80043DD8_micro.c:
 	.text       start:0x80043DD8 end:0x80043E88
 
 game/btlanm_80043E88.s:
-	.text       start:0x80043E88 end:0x8004496C
+	.text       start:0x80043E88 end:0x8004434C
+
+game/fn_8004434C.c:
+	.text       start:0x8004434C end:0x80044450
+
+game/btlanm_80044450.s:
+	.text       start:0x80044450 end:0x8004496C
 
 game/fn_8004496C.c:
 	.text       start:0x8004496C end:0x800449C8
