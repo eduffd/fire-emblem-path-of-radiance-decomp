@@ -72,18 +72,41 @@ _CONFIG_ROWS = {
     "splits": "config/GFEE01/splits.txt",
 }
 
+# The closed top-level key set. linker_version is the one sanctioned
+# exception: allowed but deliberately unvalidated, because the GC/1.3.2
+# linker pin is provisional (the CLAUDE.md gotcha); the closed set is what
+# makes that exception visible instead of ambient.
+_CONFIG_KEYS = frozenset(_CONFIG_ROWS) | {"hash", "mw_comment_version",
+                                          "force_active", "linker_version"}
+
 
 def config_yml_check(root: Path) -> list[str]:
     """The dtk config, read at edit time. The grammar is model.parse's; this
     owns the repo facts the file must carry: the dump sha1, the four paths
     dtk reads, and the byte-verified .comment version (only GC/2.7 emits
-    0x0b, DECISIONS row 88)."""
+    0x0b, DECISIONS row 88). The top-level key set is closed: an unknown key
+    is refused by name instead of passing configure silently."""
     try:
         cfg = read_config_yml(root)
     except ConfigError as e:
         return [str(e)]
     errors = []
     from tools.fe9 import worktree
+
+    unknown = sorted(set(cfg) - _CONFIG_KEYS)
+    if unknown:
+        text = (root / "config/GFEE01/config.yml").read_text()
+        for key in unknown:
+            line = next((i for i, l in enumerate(text.splitlines(), start=1)
+                         if l.startswith(f"{key}:")), None)
+            errors.append(
+                f"config/GFEE01/config.yml line {line}: unknown key "
+                f"{key!r}\n    known keys: "
+                f"{', '.join(sorted(_CONFIG_KEYS))}\n"
+                f"    fix: dtk ignores unknown keys and configure validates "
+                f"only the ones above, so a typo or a stray setting passes "
+                f"silently and breaks later; delete the row, or add it to "
+                f"_CONFIG_KEYS in tools/fe9/check.py with the check it needs")
 
     for key, want in _CONFIG_ROWS.items():
         got = str(cfg.get(key, "")).strip()
@@ -399,8 +422,10 @@ def validate(config, root: Path) -> None:
     or emitting a non-code section no row claims, (14) a units.toml status
     outside partial/parked/dead, an entry with no evidence, or a parked
     entry with no reason (F21(c): a typo made a parked claim read as auto),
-    (15) a config.yml row outside the supported grammar or a repo fact it
-    must carry (dump sha1, the four paths, .comment version 11; F21(f)),
+    (15) a config.yml row outside the supported grammar, an unknown
+    top-level key (the key set is closed; linker_version is the sanctioned
+    unvalidated exception), or a repo fact it must carry (dump sha1, the
+    four paths, .comment version 11; F21(f)),
     (16) a symbols.txt row outside the grammar o2dol and status parse
     (F21(d)).
     """

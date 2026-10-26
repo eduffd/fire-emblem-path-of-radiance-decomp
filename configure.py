@@ -413,6 +413,13 @@ def build_config(args=None) -> ProjectConfig:
     # wibo cannot load sjiswrap.exe (PeLoaderErr GetProcAddressFail); skip the
     # UTF-8 to Shift JIS wrapper until a source actually needs it.
     config.shift_jis = False
+    # Editing or deleting the line above is the only way shift_jis stops
+    # being False; the guard sits on the flip site so either edit dies named.
+    assert config.shift_jis is False, (
+        "config.shift_jis is not False: wibo cannot load sjiswrap.exe "
+        "(PeLoaderErr GetProcAddressFail), so a shift_jis build dies in the "
+        "wrapper on macOS/Apple Silicon (CLAUDE.md gotcha); re-enable only "
+        "on a host that can run sjiswrap")
 
     Matching = True                   # Object matches and should be linked
     NonMatching = False               # Object does not match and should not be linked
