@@ -13,8 +13,8 @@ re-declares the key or the forms.
 
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
 incremental ninja, then replays CI's cheap lanes (decisions, configure,
-docgen, cli help, slice fixtures, ctors fixtures, gate fixtures, model
-fixtures, merge fixtures), so a
+docgen, cli help, slice fixtures, ctors fixtures, gate fixtures, o2dol
+fixtures, model fixtures, merge fixtures), so a
 claim CI would reject is rejected here first. A `wip` claim runs
 configure only: the absent-source guard, not a verdict. CI stays the
 independent remote verdict (the W2 verify job).
@@ -32,9 +32,9 @@ The refusals beyond the trailer grammar, all named with their fix:
     and the lanes read the working tree, so any tracked path whose disk
     content differs from the index means the run attests a tree the
     commit does not contain
-  - a red CI lane (decisions, configure, docgen, slice/ctors/gate/model
-    fixtures) rejects a `pass` claim and a `wip` claim alike: the lanes
-    are cheap, and CI runs the same set
+  - a red CI lane (decisions, configure, docgen, slice/ctors/gate/o2dol/
+    model fixtures) rejects a `pass` claim and a `wip` claim alike: the
+    lanes are cheap, and CI runs the same set
 """
 import re
 import shutil
@@ -119,6 +119,9 @@ HOOK_CHECKS = (
     Check("gate-fixtures",
           (sys.executable, "-m", "tools.fe9.gate", "--fixtures"),
           "fix the gate lane the fixture names"),
+    Check("o2dol-fixtures",
+          (sys.executable, "-m", "tools.fe9.o2dol_fixtures"),
+          "fix the o2dol diff listing the fixture names"),
     Check("model-fixtures",
           (sys.executable, "-m", "tools.fe9.model.fixtures"),
           "fix the model fact the fixture names"),

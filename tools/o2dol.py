@@ -13,13 +13,22 @@ text row.
 
 `--diff` prints the raw word diff of every compared function that
 differs: each differing word with a capstone disassembly of both sides,
-capped at 40 words per function. It compares raw words, so reloc slots
-show as diffs even when the masked compare says EXACT, which is expected
-pre-link. A function whose size disagrees is named, and `--diff` compares
-the overlapping words: the first draft usually has the wrong size, so the
-overlap is the only diff an agent can act on. This is the one diff entry
-point; `--diff` is a view, so the exit code still reports the masked
-verdict.
+every one of them — the listing is never capped (DECISIONS rows
+690/695: o2dol's 40-word printout cap was recorded as the total, then
+corrected). It compares raw words, so reloc slots show as diffs even
+when the masked compare says EXACT, which is expected pre-link. A
+function whose size disagrees is named, and `--diff` compares the
+overlapping words: the first draft usually has the wrong size, so the
+overlap is the only diff an agent can act on.
+
+`--diff-out PATH` writes the complete listing to PATH with a header
+carrying argv, the DOL and object SHA-1s, and the run's "N of M words,
+COMPLETE LISTING" total; the summary line names the path next to the
+true total. A DECISIONS row citing a diff count cites the artifact
+path, never a stdout printout. Nothing is written when o2dol refuses
+the object (exit 2): that verdict is not o2dol's to own. This is the
+one diff entry point; `--diff`/`--diff-out` are views, so the exit
+code still reports the masked verdict.
 
 o2dol sees .text words only. An object that emits any other payload
 (.sdata2/.data/.sbss2/.rodata/.ctors/...) or carries SDA21 relocs whose
@@ -51,6 +60,7 @@ of exact matches vs total functions. Used to hunt compiler flags by
 diffing a trial compile against the DOL.
 """
 import argparse
+import hashlib
 import re
 import struct
 import sys
@@ -66,8 +76,7 @@ DOL = REPO / "orig/GFEE01/sys/main.dol"
 CODE_SECTIONS = {".text", ".init"}
 META_SECTIONS = {".symtab", ".strtab", ".shstrtab", ".comment", ".note.split"}
 
-USAGE = "o2dol.py <object.o> [va_lo] [va_hi] [--diff]"
-DIFF_CAP = 40  # differing words printed per missing function
+USAGE = "o2dol.py <object.o> [va_lo] [va_hi] [--diff] [--diff-out PATH]"
 
 
 class Exit(IntEnum):
@@ -191,8 +200,9 @@ def duplicate_lines() -> dict[str, list[int]]:
 
 
 def _parse_args(argv):
-    """(object path, lo, hi, diff) from argv. One option, `--diff`; every
-    usage error becomes UsageError so it exits 1, never argparse's 2."""
+    """(object path, lo, hi, diff, diff-out path) from argv. Two options,
+    `--diff` and `--diff-out`; every usage error becomes UsageError so it
+    exits 1, never argparse's 2."""
     ap = cli.parser("o2dol", __doc__.splitlines()[0],
                     prog="python3 tools/o2dol.py", exit_on_error=False)
     ap.add_argument("object", type=Path, help="compiled MWCC object")
@@ -202,6 +212,9 @@ def _parse_args(argv):
                     help="search window high VMA, hex (default 81000000)")
     ap.add_argument("--diff", action="store_true",
                     help="print the raw word diff of each differing function")
+    ap.add_argument("--diff-out", type=Path, default=None,
+                    help="write the complete diff listing with a COMPLETE "
+                         "header to this path")
     try:
         a = ap.parse_args(argv)
     except argparse.ArgumentError as e:
@@ -210,7 +223,7 @@ def _parse_args(argv):
         lo, hi = int(a.va_lo, 16), int(a.va_hi, 16)
     except ValueError as e:
         raise UsageError(f"va_lo/va_hi must be hex: {e}") from e
-    return a.object, lo, hi, a.diff
+    return a.object, lo, hi, a.diff, a.diff_out
 
 
 def _is_extracted(obj: Path) -> bool:
@@ -220,10 +233,23 @@ def _is_extracted(obj: Path) -> bool:
                for i in range(len(parts) - 2))
 
 
-def _word_diff(nm, blob, val, sz, dol_at, vma):
-    """The raw word diff of one compared function, with disassembly.
-    Reloc slots differ here even when the masked compare says EXACT;
-    that is expected pre-link. Prints nothing when the words agree."""
+def diff_rows(obj_bytes, dol_bytes):
+    """Every word the two sides disagree on, as (byte offset, dol word,
+    obj word), unmasked, in address order. Pure: canned word lists in,
+    rows out — no DOL, no capstone — so o2dol_fixtures replays it. The
+    printed listing, the --diff-out artifact, and every printed total
+    come from this one list, so they cannot disagree (DECISIONS rows
+    690/695: o2dol's printout cap was recorded as the total)."""
+    rows = []
+    for off in range(0, min(len(obj_bytes), len(dol_bytes)), 4):
+        dw = dol_bytes[off:off + 4]
+        ow = obj_bytes[off:off + 4]
+        if dw != ow:
+            rows.append((off, dw, ow))
+    return rows
+
+
+def _disassembler():
     import capstone
 
     md = capstone.Cs(capstone.CS_ARCH_PPC, capstone.CS_MODE_32
@@ -233,25 +259,51 @@ def _word_diff(nm, blob, val, sz, dol_at, vma):
         ins = next(md.disasm(w, 0, count=1), None)
         return f"{ins.mnemonic} {ins.op_str}" if ins else ".word"
 
-    ndiff = 0
-    for off in range(0, sz, 4):
-        dw = dol_at(vma + off, 4)
-        ow = bytes(blob[val + off: val + off + 4])
-        if dw != ow:
-            ndiff += 1
-            if ndiff <= DIFF_CAP:
-                print(f"** +{off:03x} dol {dw.hex()} {dis(dw):22s} "
-                      f"obj {ow.hex()} {dis(ow)}")
-    if ndiff:
-        print(f"  {nm}: {ndiff} raw differing words of {sz // 4} (unmasked; "
-              f"reloc slots differ by design, the masked verdict owns the "
-              f"result)")
+    return dis
+
+
+def _function_diff(nm, obj_bytes, dol_bytes, dis):
+    """One compared function's complete diff view as its printed lines:
+    one `**` row per differing word, then the function's total line.
+    The total is len(rows) from the same list the rows came from.
+    Prints nothing when the words agree; reloc slots differ here even
+    when the masked compare says EXACT, expected pre-link."""
+    rows = diff_rows(obj_bytes, dol_bytes)
+    lines = [f"** +{off:03x} dol {dw.hex()} {dis(dw):22s} "
+             f"obj {ow.hex()} {dis(ow)}" for off, dw, ow in rows]
+    if rows:
+        lines.append(f"  {nm}: {len(rows)} raw differing words of "
+                     f"{len(dol_bytes) // 4} (unmasked; reloc slots differ "
+                     f"by design, the masked verdict owns the result)")
+    return lines, len(rows)
+
+
+def write_diff_artifact(path, argv_str, dol_sha, obj_sha, obj_name, total,
+                        compared, fns):
+    """The complete diff artifact at path: a header carrying argv, both
+    SHAs, and the run's total, then every function's listing. A row
+    citing a diff count cites this path (rows 690/695: o2dol's capped
+    printout was recorded as the total). fns is (name, vma, size, lines)
+    per compared function that had diffs."""
+    header = [
+        "o2dol complete diff listing",
+        f"argv: {argv_str}",
+        f"dol sha1: {dol_sha} (orig/GFEE01/sys/main.dol)",
+        f"object sha1: {obj_sha} ({obj_name})",
+        f"{total} of {compared} words, COMPLETE LISTING",
+        "",
+    ]
+    body = []
+    for nm, vma, size, lines in fns:
+        body.append(f"=== {nm} {vma:08X} ({size}B)")
+        body.extend(lines)
+    path.write_text("\n".join(header + body) + "\n")
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     try:
-        obj, lo, hi, diff = _parse_args(argv)
+        obj, lo, hi, diff, diff_out = _parse_args(argv)
     except UsageError as e:
         print(f"o2dol: {e}; usage: {USAGE}", file=sys.stderr)
         return Exit.USAGE
@@ -284,6 +336,23 @@ def main(argv=None):
                 off = s.offset + (vma - s.addr)
                 return d[off: off + n]
         raise LookupError(f"VMA {vma:#010x} is in no loaded DOL section")
+
+    show_diff = diff or diff_out is not None
+    dis = _disassembler() if show_diff else None
+    run_diff = run_words = 0
+    fns = []
+
+    def emit_diff(nm, obj_bytes, dol_bytes, vma):
+        """Print one function's complete diff view and bank it for the
+        artifact; the run total comes from the same rows."""
+        nonlocal run_diff, run_words
+        lines, ndiff = _function_diff(nm, obj_bytes, dol_bytes, dis)
+        run_diff += ndiff
+        run_words += len(obj_bytes) // 4
+        if lines:
+            fns.append((nm, vma, len(obj_bytes), lines))
+        for line in lines:
+            print(line)
 
     hit = missed = 0
     for val, nm, sz, shndx in funcs:
@@ -328,8 +397,9 @@ def main(argv=None):
             missed += 1
             # The first draft usually has the wrong size; the overlapping
             # words are still the only diff an agent can act on.
-            if diff:
-                _word_diff(nm, blob, val, min(sz, dol_sz), dol_at, vma)
+            if show_diff:
+                n = min(sz, dol_sz)
+                emit_diff(nm, blob[val:val + n], dol_at(vma, n), vma)
             continue
         diffs = []
         for off in range(0, sz, 4):
@@ -350,14 +420,25 @@ def main(argv=None):
                   f"obj {a:08x} vs dol {b:08x}{' (reloc)' if rel else ''} "
                   f"({len(diffs)} word diffs)")
             missed += 1
-        if diff:
-            _word_diff(nm, blob, val, sz, dol_at, vma)
+        if show_diff:
+            emit_diff(nm, blob[val:val + sz], dol_at(vma, sz), vma)
     if refused:
         print(f"{obj.name}: relink required ({'; '.join(refusals)}); o2dol "
               f"cannot own this verdict — accept only via "
               f".claude/skills/verify/scripts/dol_check.py --relink")
         return Exit.REFUSED
-    print(f"{obj.name}: {hit}/{len(funcs)} exact")
+    if diff_out is not None:
+        write_diff_artifact(
+            diff_out, f"python3 tools/o2dol.py {' '.join(argv)}",
+            hashlib.sha1(d).hexdigest(),
+            hashlib.sha1(obj.read_bytes()).hexdigest(), obj.name,
+            run_diff, run_words, fns)
+    summary = f"{obj.name}: {hit}/{len(funcs)} exact"
+    if run_words:
+        summary += f"; {run_diff} of {run_words} compared words differ"
+        if diff_out is not None:
+            summary += f", complete listing: {diff_out}"
+    print(summary)
     return Exit.DIFF if missed else Exit.OK
 
 
