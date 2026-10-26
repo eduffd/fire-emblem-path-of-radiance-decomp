@@ -21,6 +21,25 @@ their rules; this page is the map, not the law.
 3. The ten-lane gate (`docs/gate.md`) stays a local batch ritual, not a
    merge check.
 
+## Landing and rewriting history
+
+`python3 -m tools.fe9.commits land <branch>` replays a branch onto HEAD
+as fresh commits, never an amend: it refuses while a sequencer is
+mid-flight or when HEAD does not descend from origin/main (the
+.audit/decomp-fleet-2026-10-25.tsv row-39 rewind), runs the real
+commit-msg hook per pick, and verifies each picked subject. The
+commit-msg hook also refuses an `--amend --no-edit` that would fold new
+content into a `Verdict: pass` HEAD (the
+.audit/decomp-fleet-2026-10-25.tsv row-34 amend-fold): commit fresh, or
+`git reset --hard <sha>` to recover; amending a wip or trailer-less
+commit stays legal. `.githooks/post-rewrite` and `.githooks/pre-push`
+are the net for rewrites outside `land` (raw rebase, raw amend,
+force-push): they name every dropped commit that is reachable from
+origin/main or carried a pass trailer, print `git reset --hard <sha>`
+per commit, and name DECISIONS rows the mutation dropped.
+`python3 -m tools.fe9.commit_fixtures` replays all of it in throwaway
+repos.
+
 ## Decision-log merges
 
 `DECISIONS.tsv` rows are identities: row N is line N, and every citation

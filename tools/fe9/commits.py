@@ -14,7 +14,8 @@ re-declares the key or the forms.
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
 incremental ninja, then replays CI's cheap lanes (decisions, configure,
 docgen, cli help, slice fixtures, ctors fixtures, gate fixtures, o2dol
-fixtures, fleet fixtures, model fixtures, merge fixtures), so a
+fixtures, fleet fixtures, model fixtures, check fixtures, merge
+fixtures, commit fixtures), so a
 claim CI would reject is rejected here first. A `wip` claim runs
 configure only: the absent-source guard, not a verdict. CI stays the
 independent remote verdict (the W2 verify job).
@@ -25,6 +26,14 @@ The refusals beyond the trailer grammar, all named with their fix:
     anything else, build machine or not (DECISIONS row 113: a committed
     orig symlink self-looped the dump; the .gitignore `orig/` entry does
     not match a bare symlink)
+  - the fold shape: an amend whose message is unchanged folding new
+    content into a `Verdict: pass` HEAD is refused (the
+    .audit/decomp-fleet-2026-10-25.tsv row-34 amend-fold, lesson 37: the
+    amend destroyed a landed commit's identity). GIT_REFLOG_ACTION is not
+    exported to hooks on this git (2.54.0, probed 2026-10-26), so amend
+    detection is the observable shape only; an amend with an edited
+    message is the post-rewrite guard's net instead. Amending a wip or
+    trailer-less HEAD stays legal
   - a `pass` claim whose staged diff moves config/GFEE01/build.sha1 must
     cite a .verify/ record holding a dol_check or gate PASS newer than
     the base ref (the P8 class: the gate skipped at a large landing)
@@ -35,6 +44,16 @@ The refusals beyond the trailer grammar, all named with their fix:
   - a red CI lane (decisions, configure, docgen, slice/ctors/gate/o2dol/
     fleet/model fixtures) rejects a `pass` claim and a `wip` claim alike: the
     lanes are cheap, and CI runs the same set
+
+`commits land <branch>` owns the multi-commit landing (the
+.audit/decomp-fleet-2026-10-25.tsv row-39 flow): sequencer clear, HEAD a
+descendant of origin/main, then per commit cherry-pick -n, the real
+commit-msg hook, a FRESH commit, and the picked subject verified --
+never an amend. `.githooks/post-rewrite` (rewrite-guard) and
+`.githooks/pre-push` are the detection net for the raw-git path land
+cannot cover: a rewrite that drops a commit reachable from origin/main
+or carrying `Verdict: pass` prints `git reset --hard <sha>` per dropped
+commit, and pre-push refuses the push outright.
 """
 import re
 import shutil
@@ -53,6 +72,16 @@ _WIP = re.compile(rf"^{TRAILER_KEY}: wip (.+)\s*$")
 NO_VERDICT_FIX = (f"add `{TRAILER_KEY}: wip <reason>` to commit for honest "
                   f"unverified work, or verify first "
                   f"(ninja green, then `{TRAILER_KEY}: pass (<evidence>)`)")
+
+# Audit-trail citations carry the .tsv name in the same literal so the
+# decisions lane reads them as the audit log, not this one.
+FOLD_ROW = ".audit/decomp-fleet-2026-10-25.tsv row 34"
+REWIND_ROW = ".audit/decomp-fleet-2026-10-25.tsv row 39"
+
+HOOK_FILES = ("commit-msg", "pre-commit", "post-merge", "post-rewrite",
+              "pre-push")
+
+_ZERO = "0" * 40
 
 
 def parse(message: str) -> tuple[str, str] | None:
@@ -137,6 +166,9 @@ HOOK_CHECKS = (
     Check("lesson-fixtures",
           (sys.executable, "-m", "tools.fe9.lesson_fixtures"),
           "fix the lesson citation the fixture names"),
+    Check("commit-fixtures",
+          (sys.executable, "-m", "tools.fe9.commit_fixtures"),
+          "fix the git-mechanics case the fixture names"),
 )
 
 
@@ -308,6 +340,39 @@ def _added_row_lines(root: Path) -> set[int]:
     return added
 
 
+def _git(root: Path, *args: str, stdin: str | None = None
+         ) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], capture_output=True, text=True,
+                          cwd=str(root), check=False, input=stdin)
+
+
+def fold_amend_error(root: Path, message: str) -> str | None:
+    """The one prevention chokepoint git offers for the amend-fold: the
+    commit-msg hook still sees HEAD as the pre-amend commit. The refusal
+    shape is observable, not env-based (GIT_REFLOG_ACTION is not exported
+    to hooks on git 2.54.0): HEAD carries `Verdict: pass`, the incoming
+    message equals HEAD's (the `--amend --no-edit` shape), and the staged
+    tree differs from HEAD's, so the amend would fold new content into
+    the landed commit and destroy its identity."""
+    r = _git(root, "rev-parse", "-q", "--verify", "HEAD")
+    if r.returncode != 0:
+        return None
+    head_msg = _git(root, "log", "-1", "--format=%B", "HEAD").stdout
+    verdict = parse(head_msg)
+    if not verdict or verdict[0] != "pass":
+        return None
+    if message.rstrip() != head_msg.rstrip():
+        return None
+    if _git(root, "diff", "--cached", "--quiet", "HEAD").returncode == 0:
+        return None
+    sha = r.stdout.strip()
+    return (f"commit-msg hook: amend would fold this landing into HEAD "
+            f"{sha[:8]} ({FOLD_ROW}, lesson 37: the amend destroyed a "
+            "landed commit's identity)\n"
+            f"    fix: commit fresh, or `git reset --hard {sha}` to "
+            "recover HEAD")
+
+
 def hook(root: Path, msg_file: str) -> int:
     """commit-msg entry. Returns 0 to allow, 1 to reject (message names the
     fix). The never-stage and DECISIONS checks are pure git and run even
@@ -332,6 +397,14 @@ def hook(root: Path, msg_file: str) -> int:
               "    fix: git restore --staged <path> (git rm --cached "
               "<path> if it was already tracked), then delete the path",
               file=sys.stderr)
+        return 1
+
+    # The fold refusal runs before the build-input early return: amending
+    # is a state mutation, not a content check, and must fire on every
+    # commit.
+    err = fold_amend_error(root, Path(msg_file).read_text())
+    if err:
+        print(err, file=sys.stderr)
         return 1
 
     def skip(msg: str) -> int:
@@ -470,13 +543,233 @@ def hook(root: Path, msg_file: str) -> int:
     return 0
 
 
+def land(root: Path, branch: str) -> int:
+    """Replay <branch>'s commits onto HEAD as fresh commits (the
+    .audit/decomp-fleet-2026-10-25.tsv row-39 landing flow, owned):
+    sequencer clear, HEAD a descendant of origin/main, then per commit
+    cherry-pick -n, the real commit-msg hook (it runs at the fresh `git
+    commit`), and the picked subject verified. Never an amend: a hook
+    rejection leaves the pick staged for a FRESH commit (lesson 37), and
+    every refusal names its recovery."""
+    for state, unwind in (
+            ("sequencer/head",
+             "git cherry-pick --continue or --abort; git rebase --continue "
+             "or --abort"),
+            ("CHERRY_PICK_HEAD", "git cherry-pick --abort")):
+        p = _git(root, "rev-parse", "--git-path", state)
+        rel = p.stdout.strip() if p.returncode == 0 else ""
+        if rel and (root / rel).exists():
+            print(f"land: a sequencer is mid-flight ({state} exists); "
+                  f"landing would join it ({REWIND_ROW}: a mid-flight "
+                  "cherry-pick -n plus a later unrelated cherry-pick "
+                  "--abort rewound main and dropped two pushed commits)\n"
+                  f"    fix: finish or unwind it first ({unwind}), then "
+                  "re-run land", file=sys.stderr)
+            return 1
+    r = _git(root, "rev-parse", "--verify", "-q", "origin/main")
+    if r.returncode != 0:
+        print("land: origin/main is unknown here; the descent preflight "
+              "cannot run\n    fix: git fetch origin main", file=sys.stderr)
+        return 1
+    if _git(root, "merge-base", "--is-ancestor", "origin/main",
+            "HEAD").returncode != 0:
+        print(f"land: HEAD does not descend from origin/main; landing "
+              f"would replay onto a stale or rewound base ({REWIND_ROW})\n"
+              "    fix: salvage staged work, then `git fetch origin && "
+              "git reset --hard origin/main`, then re-run land",
+              file=sys.stderr)
+        return 1
+    if _git(root, "status", "--porcelain").stdout.strip():
+        print("land: the working tree is dirty; cherry-pick -n needs a "
+              "clean tree\n"
+              "    fix: commit or stash the working tree first",
+              file=sys.stderr)
+        return 1
+    r = _git(root, "rev-list", "--reverse", f"HEAD..{branch}")
+    if r.returncode != 0:
+        print(f"land: unknown branch {branch}", file=sys.stderr)
+        return 1
+    picks = r.stdout.split()
+    if not picks:
+        print(f"land: {branch} has no commits beyond HEAD; nothing to land")
+        return 0
+    pre = _git(root, "rev-parse", "HEAD").stdout.strip()
+    p = _git(root, "rev-parse", "--git-path", "fe9-land-msg")
+    msgfile = Path(p.stdout.strip())
+    if not msgfile.is_absolute():
+        msgfile = root / msgfile
+    for sha in picks:
+        subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
+        msgfile.write_text(_git(root, "log", "-1", "--format=%B", sha).stdout)
+        r = _git(root, "cherry-pick", "-n", sha)
+        if r.returncode != 0:
+            print(f"land: cherry-pick of {sha[:8]} ({subject}) did not "
+                  "apply cleanly; whatever applied stays staged\n"
+                  f"    fix: resolve and `git commit -F {msgfile}` FRESH "
+                  "(never amend -- lesson 37), or `git cherry-pick "
+                  "--abort`, then re-run land", file=sys.stderr)
+            return 1
+        r = _git(root, "commit", "-F", str(msgfile))
+        if r.returncode != 0:
+            print(f"land: the commit-msg hook rejected the staged pick "
+                  f"{sha[:8]} (above); it stays staged\n"
+                  f"    fix: address what the hook named, then `git commit "
+                  f"-F {msgfile}` FRESH (never amend -- lesson 37), or "
+                  f"`git reset --hard {pre}`, then re-run land",
+                  file=sys.stderr)
+            return 1
+        got = _git(root, "log", "-1", "--format=%s").stdout.strip()
+        if got != subject:
+            print(f"land: landed subject {got!r} does not match the picked "
+                  f"{subject!r} (lesson 38: verify git log -1 after every "
+                  "landing step)\n"
+                  f"    fix: `git reset --hard {pre}` (the branch still "
+                  "holds every pick), then re-run land", file=sys.stderr)
+            return 1
+        print(f"land: {sha[:8]} -> {got}")
+    print(f"land: {len(picks)} commit(s) landed fresh (HEAD was {pre[:8]})")
+    return 0
+
+
+def _patch_ids(root: Path, shas: list[str]) -> set[str]:
+    """Patch-ids for a commit list (empty diffs, including merges, yield
+    none): a rebased copy of a commit is not a dropped commit."""
+    out = set()
+    for sha in shas:
+        r = _git(root, "diff-tree", "-p", "--root", "--no-commit-id", sha)
+        if r.returncode != 0 or not r.stdout.strip():
+            continue
+        pid = _git(root, "patch-id", "--stable", stdin=r.stdout)
+        if pid.returncode == 0 and pid.stdout.strip():
+            out.add(pid.stdout.split()[0])
+    return out
+
+
+def rewrite_damage(root: Path, old: str, new: str,
+                   upstream: str | None) -> list[str]:
+    """Commits reachable from <old> but not <new> whose patch the rewrite
+    did not preserve, and that are reachable from <upstream> (pushed
+    history others build on) or carry `Verdict: pass` (a landing whose
+    identity the rewrite destroyed). A patch-equivalent replay is not
+    damage; patch-id equivalence decides."""
+    r = _git(root, "rev-list", old, f"^{new}")
+    if r.returncode != 0 or not r.stdout.strip():
+        return []
+    dropped = r.stdout.split()
+    kept = _git(root, "rev-list", new, f"^{old}")
+    kept_ids = (_patch_ids(root, kept.stdout.split())
+                if kept.returncode == 0 else set())
+    damage = []
+    for sha in reversed(dropped):
+        if _patch_ids(root, [sha]) & kept_ids:
+            continue
+        pushed = (upstream is not None
+                  and _git(root, "merge-base", "--is-ancestor", sha,
+                           upstream).returncode == 0)
+        if not pushed:
+            v = parse(_git(root, "log", "-1", "--format=%B", sha).stdout)
+            if not v or v[0] != "pass":
+                continue
+        damage.append(sha)
+    return damage
+
+
+def rewrite_guard(root: Path, reason: str | None) -> int:
+    """post-rewrite entry: the detection net for rewrites land cannot
+    cover (raw rebase, raw amend). stdin carries `old new` pairs and is
+    the source of the pre-rewrite commit (amend sets no ORIG_HEAD on
+    this git, probed 2026-10-26, 2.54.0); ORIG_HEAD is the fallback.
+    Prints one recovery line per dropped commit plus the decisions replay
+    for rows the mutation dropped. Detection only: post-rewrite cannot
+    block."""
+    pairs = [ln.split() for ln in sys.stdin.read().splitlines() if ln.strip()]
+    old = pairs[0][0] if pairs else ""
+    if not old:
+        r = _git(root, "rev-parse", "-q", "--verify", "ORIG_HEAD")
+        old = r.stdout.strip() if r.returncode == 0 else ""
+    if not old:
+        return 0
+    new = _git(root, "rev-parse", "HEAD").stdout.strip()
+    up = _git(root, "rev-parse", "-q", "--verify", "origin/main")
+    upstream = "origin/main" if up.returncode == 0 else None
+    what = reason or "rewrite"
+    for sha in rewrite_damage(root, old, new, upstream):
+        subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
+        print(f"rewrite-guard: the {what} dropped {sha[:8]} {subject}\n"
+              f"    recover it: git reset --hard {sha}")
+    oldd = _git(root, "show", f"{old}:{decisions.DECISIONS}")
+    if oldd.returncode == 0:
+        newd = _git(root, "show", f"HEAD:{decisions.DECISIONS}")
+        kept = set(newd.stdout.splitlines()) if newd.returncode == 0 else set()
+        for i, line in enumerate(oldd.stdout.splitlines(), start=1):
+            if i >= 2 and line and line not in kept:
+                print(f"rewrite-guard: the {what} dropped DECISIONS row "
+                      f"{i}: {line[:100]}\n"
+                      "    fix: re-append it (row N is line N of "
+                      "DECISIONS.tsv)")
+    return 0
+
+
+def pre_push(root: Path) -> int:
+    """pre-push entry: refuse a non-fast-forward push whose rewrite drops
+    a commit carrying `Verdict: pass` (the raw-git sibling of the fold
+    refusal; the dropped commits live on the remote, so the recovery is
+    fetch-and-rebase, not reset). `--no-verify` overrides deliberately."""
+    refused = []
+    for ln in sys.stdin.read().splitlines():
+        parts = ln.split()
+        if len(parts) != 4:
+            continue
+        _, local_sha, remote_ref, remote_sha = parts
+        if remote_sha == _ZERO:
+            continue
+        if local_sha == _ZERO:
+            damage = []
+            for s in _git(root, "rev-list", remote_sha).stdout.split():
+                v = parse(_git(root, "log", "-1", "--format=%B", s).stdout)
+                if v and v[0] == "pass":
+                    damage.append(s)
+        elif _git(root, "merge-base", "--is-ancestor", remote_sha,
+                  local_sha).returncode == 0:
+            continue
+        else:
+            damage = rewrite_damage(root, remote_sha, local_sha, None)
+        if damage:
+            refused.append((remote_ref, damage))
+    if not refused:
+        return 0
+    print(f"pre-push hook: refusing non-fast-forward push: the rewrite "
+          f"would drop pass-carrying commits ({REWIND_ROW})",
+          file=sys.stderr)
+    for remote_ref, damage in refused:
+        branch = remote_ref[len("refs/heads/"):]
+        for sha in damage:
+            subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
+            print(f"    {sha[:8]} {subject} would leave {remote_ref}",
+                  file=sys.stderr)
+        print(f"    fix: git fetch origin && git rebase origin/{branch} "
+              "(push --no-verify to override deliberately)", file=sys.stderr)
+    return 1
+
+
 MERGE_DRIVER = (f'"{sys.executable}" -m tools.fe9.decisions '
                 'merge-driver %O %A %B %L %P')
 
 
-def install(root: Path) -> None:
+def install(root: Path) -> int:
     """Write core.hooksPath -> .githooks and point git's decisions merge
-    driver at this module. Idempotent: re-runs converge."""
+    driver at this module. The hook scripts are tracked files under
+    .githooks/, so pointing core.hooksPath there installs the whole set
+    (verdict hook, merge hooks, post-rewrite and pre-push rewrite
+    guards); a missing file refuses, so the guard set is all-or-nothing.
+    Idempotent: re-runs converge."""
+    missing = [h for h in HOOK_FILES if not (root / ".githooks" / h).is_file()]
+    if missing:
+        print("hooks: .githooks lacks " + ", ".join(missing) + "\n"
+              "    fix: git checkout -- .githooks (the hook scripts are "
+              "tracked files); install refused so the guard set cannot "
+              "degrade silently", file=sys.stderr)
+        return 1
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
                        capture_output=True, text=True, cwd=str(root), check=False)
     current = r.stdout.strip()
@@ -500,6 +793,7 @@ def install(root: Path) -> None:
                         MERGE_DRIVER], check=True, cwd=str(root))
         print("hooks: merge.decisions.driver -> the decisions merge driver "
               "(trunk-first rows, shifted citations)")
+    return 0
 
 
 def handoff(root: Path, base: str) -> list[dict]:
@@ -607,6 +901,19 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("install", help="point git at .githooks and the merge "
                                    "driver (idempotent)")
 
+    p_land = sub.add_parser("land", help="replay a branch onto HEAD as "
+                                         "fresh commits (never amend)")
+    p_land.add_argument("branch", help="branch whose commits land")
+
+    p_guard = sub.add_parser("rewrite-guard", help="post-rewrite entry: "
+                             "name commits and DECISIONS rows a rewrite "
+                             "dropped")
+    p_guard.add_argument("reason", nargs="?", default=None,
+                         help="amend or rebase, as git passes it")
+
+    sub.add_parser("pre-push", help="pre-push entry: refuse a "
+                   "non-fast-forward push dropping pass-carrying commits")
+
     p_hand = sub.add_parser("handoff", help="print the handoff block")
     p_hand.add_argument("base", nargs="?", default="main",
                         help="git ref to range from (default: main)")
@@ -616,8 +923,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "hook":
         return hook(root, args.msg_file)
     if args.cmd == "install":
-        install(root)
-        return 0
+        return install(root)
+    if args.cmd == "land":
+        return land(root, args.branch)
+    if args.cmd == "rewrite-guard":
+        return rewrite_guard(root, args.reason)
+    if args.cmd == "pre-push":
+        return pre_push(root)
     for h in handoff(root, args.base):
         print(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
     return 0
