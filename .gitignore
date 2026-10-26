@@ -36,3 +36,7 @@ objdiff.json
 
 # Fleet worktree records (tools/fe9/worktree.py)
 .fe9-worktree.json
+
+# Fleet slot state (tools/fe9/fleet.py): per-slot records, worker logs,
+# frozen watchdog timers, snapshots, banks.
+.fleet/

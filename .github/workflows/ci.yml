@@ -273,3 +273,26 @@ jobs:
           name: check-fixture-evidence
           path: .verify/
           if-no-files-found: ignore
+
+  # Cheap dumpless lane: replays the fleet liveness incidents (watchdog
+  # exec bit, zombie timer, duplicate writers, dead-at-birth launches)
+  # against the real refusal code. No build, no dump.
+  fleet-fixtures:
+    name: fleet fixture replay (class-3 liveness incidents)
+    runs-on: [self-hosted, ARM64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Replay fleet liveness fixtures
+        run: python3 -m tools.fe9.fleet_fixtures
+
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fleet-fixture-evidence
+          path: .verify/
+          if-no-files-found: ignore

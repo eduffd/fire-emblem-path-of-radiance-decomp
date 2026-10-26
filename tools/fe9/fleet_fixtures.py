@@ -1,0 +1,405 @@
+"""Fixture replay: the fleet liveness incidents as regression fixtures.
+
+Each case rebuilds one recorded incident synthetically (sleep and echo
+workers standing in for claude, real ps probes, throwaway git roots) and
+asserts the named refusal: the module must refuse what the /tmp era let
+happen. Subprocess work stays cheap -- probe_after 0 everywhere, no
+endpoint, no build, every spawned process killed in teardown.
+
+Cases (incident -> assertion):
+
+  arm-exec-bit        .audit/decomp-fleet-2026-10-25.tsv row 7: a
+                      template without the exec bit, or a timer that dies
+                      at spawn, is never claimed armed
+  arm-zombie-timer    .audit/decomp-fleet-2026-10-25.tsv row 9: arming
+                      retires the slot's prior timer before the new one
+  launch-duplicate    .audit/decomp-fleet-2026-10-22.tsv row 18: a live
+                      recorded pid refuses a second writer
+  dispatch-dead-birth .audit/decomp-fleet-2026-10-25.tsv rows 2048-2049:
+                      an alive-but-silent worker is declared dead at
+                      birth (snapshot + kill + nonzero)
+  dispatch-live       control: an alive worker with log output is LIVE
+  kill-reason         kill without --reason refused; with a reason the
+                      snapshot precedes the signal
+  close-dispositions  COMMIT / BANK / SNAPSHOT / NO-ARTIFACT derived from
+                      the worktree, bank dir, and snapshots; a
+                      DECISIONS-carrying commit names the merge-driver
+                      recovery (row 2045)
+
+Usage: python3 -m tools.fe9.fleet_fixtures [name ...]
+"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from tools.fe9 import cli, fleet
+
+REPO = Path(__file__).resolve().parents[2]
+TEMPLATE = REPO / "tools/fe9/fleet_watchdog.sh"
+
+
+def _git(root: Path, *args: str) -> tuple[int, str]:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    r = subprocess.run(["git", "-C", str(root), *args], capture_output=True,
+                       text=True, check=False, env=env)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+class Case:
+    """One fixture's throwaway root: a git repo with the fleet template
+    planted, plus teardown that kills every process the case spawned."""
+
+    def __init__(self, name: str):
+        self.name = name
+        self.root = Path(tempfile.mkdtemp(prefix=f"fleet-fx-{name}-"))
+
+    def setup(self, template_mode: int = 0o755) -> None:
+        tools = self.root / "tools/fe9"
+        tools.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(TEMPLATE, tools / "fleet_watchdog.sh")
+        os.chmod(tools / "fleet_watchdog.sh", template_mode)
+        _git(self.root, "init", "-q")
+        _git(self.root, "config", "user.email", "fixture@example.invalid")
+        _git(self.root, "config", "user.name", "fixture")
+        (self.root / "DECISIONS.tsv").write_text(
+            "what\twhy\tevidence\tresult\n")
+        (self.root / "README").write_text("fixture\n")
+        _git(self.root, "add", "-A")
+        _git(self.root, "commit", "-qm", "fixture base")
+
+    def spawn_pids(self) -> list[int]:
+        out = []
+        fleet_dir = self.root / ".fleet"
+        if not fleet_dir.is_dir():
+            return out
+        for p in sorted(fleet_dir.glob("*.json")):
+            d = json.loads(p.read_text())
+            out += [d[k] for k in ("pid", "timer_pid") if d.get(k)]
+        return out
+
+    def cleanup(self) -> None:
+        for pid in self.spawn_pids():
+            try:
+                os.killpg(pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                pass
+        shutil.rmtree(self.root, ignore_errors=True)
+
+
+def _gitroot(prefix: str) -> Path:
+    root = Path(tempfile.mkdtemp(prefix=prefix))
+    _git(root, "init", "-q")
+    _git(root, "config", "user.email", "fixture@example.invalid")
+    _git(root, "config", "user.name", "fixture")
+    (root / "README").write_text("fixture\n")
+    (root / "DECISIONS.tsv").write_text("what\twhy\tevidence\tresult\n")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "base")
+    return root
+
+
+def _call(fn, *args, **kw) -> tuple[int, str, str]:
+    """Run an ops function; Refusal becomes rc 1 with its message."""
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = fn(*args, **kw)
+    except fleet.Refusal as e:
+        return 1, out.getvalue(), str(e)
+    return rc, out.getvalue(), err.getvalue()
+
+
+def _check(problems: list[str], cond: bool, msg: str) -> None:
+    if not cond:
+        problems.append(msg)
+
+
+def _rec(case: Case, slot: str) -> fleet.SlotRecord:
+    rec = fleet.load_slot(case.root, slot)
+    assert rec is not None, f"no state recorded for {slot}"
+    return rec
+
+
+def fx_arm_exec_bit() -> tuple[bool, str]:
+    problems = []
+    case = Case("arm-exec-bit")
+    try:
+        case.setup(template_mode=0o644)
+        rc, out, err = _call(fleet.arm, case.root, "ds1", 120)
+        _check(problems, rc == 1, f"non-executable template: rc {rc}")
+        _check(problems, "row 7" in err and "chmod +x" in err,
+               f"refusal does not name the incident and fix: {err[:300]}")
+        _check(problems, not (case.root / ".fleet/timers").exists(),
+               "a refused arm still wrote a frozen timer")
+
+        case.setup()
+        template = case.root / "tools/fe9/fleet_watchdog.sh"
+        template.write_text("#!/bin/sh\nexit 3\n")
+        os.chmod(template, 0o755)
+        rc, out, err = _call(fleet.arm, case.root, "ds1", 120)
+        _check(problems, rc == 1, f"instant-exit timer: rc {rc}")
+        _check(problems, "live ps line" in err or "exited immediately" in err,
+               f"refusal does not demand the ps artifact: {err[:300]}")
+        _check(problems, not (case.root / ".fleet/ds1.json").exists(),
+               "a dead timer was recorded as armed state")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  arm-exec-bit: no exec bit and an instant-exit timer are both "
+        "refused, nothing recorded as armed")
+
+
+def fx_arm_zombie_timer() -> tuple[bool, str]:
+    problems = []
+    case = Case("arm-zombie-timer")
+    try:
+        case.setup()
+        rc, out, _ = _call(fleet.arm, case.root, "qw3", 120)
+        _check(problems, rc == 0, f"first arm failed: {out}")
+        first = _rec(case, "qw3").timer_pid
+        _check(problems, fleet._ps(first) is not None,
+               f"first timer pid {first} not live after arm")
+        rc, out, _ = _call(fleet.arm, case.root, "qw3", 120)
+        _check(problems, rc == 0, f"re-arm failed: {out}")
+        _check(problems, f"retired prior timer pid {first}" in out,
+               f"re-arm did not retire the prior timer: {out}")
+        _check(problems, fleet._ps(first) is None,
+               f"prior timer pid {first} survived the re-arm")
+        second = _rec(case, "qw3").timer_pid
+        _check(problems, second != first and fleet._ps(second) is not None,
+               f"replacement timer pid {second} not live")
+        _check(problems, f"ps -p {second}:" in out
+               and "fleet/timers/qw3.sh" in out,
+               f"arm did not print the new timer's live ps line: {out}")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  arm-zombie-timer: the re-arm retired the prior timer and the "
+        "new timer carries a live ps line")
+
+
+def fx_launch_duplicate() -> tuple[bool, str]:
+    problems = []
+    case = Case("launch-duplicate")
+    try:
+        case.setup()
+        rc, out, _ = _call(fleet.launch, case.root, "ds2", ["sleep", "60"],
+                           str(case.root))
+        _check(problems, rc == 0, f"first launch failed: {out}")
+        elder = _rec(case, "ds2").pid
+        _check(problems, fleet._ps(elder) is not None,
+               f"elder worker pid {elder} not live")
+        rc, out, err = _call(fleet.launch, case.root, "ds2",
+                             ["sleep", "60"], str(case.root))
+        _check(problems, rc == 1, f"duplicate launch not refused: rc {rc}")
+        _check(problems, "row 18" in err and "kill" in err,
+               f"refusal does not name the incident and recovery: "
+               f"{err[:300]}")
+        _check(problems, fleet._ps(elder) is not None,
+               "the refusal killed the elder worker")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  launch-duplicate: a live recorded pid refuses a second writer "
+        "without touching the elder")
+
+
+def fx_dispatch_dead_birth() -> tuple[bool, str]:
+    problems = []
+    case = Case("dispatch-dead-birth")
+    try:
+        case.setup()
+        rc, out, err = _call(fleet.dispatch, case.root, "ds1",
+                             ["sleep", "60"], 0, str(case.root))
+        _check(problems, rc == 1, f"silent worker not refused: rc {rc}")
+        _check(problems, "DEAD AT BIRTH" in err and "rows 2048-2049" in err,
+               f"refusal does not name dead-at-birth and the incident: "
+               f"{err[:300]}")
+        _check(problems, "fix:" in err,
+               f"refusal carries no recovery: {err[-200:]}")
+        snaps = sorted((case.root / ".fleet/snapshots").glob("ds1-*.txt"))
+        _check(problems, bool(snaps), "no snapshot written before the kill")
+        rec = _rec(case, "ds1")
+        _check(problems, fleet._ps(rec.pid) is None,
+               f"worker pid {rec.pid} survived the dead-at-birth kill")
+        _check(problems, "log tail" in err,
+               "refusal does not include the log tail")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  dispatch-dead-birth: an alive-but-silent worker is named dead "
+        "at birth, snapshotted, killed, nonzero")
+
+
+def fx_dispatch_live() -> tuple[bool, str]:
+    problems = []
+    case = Case("dispatch-live")
+    try:
+        case.setup()
+        rc, out, err = _call(fleet.dispatch, case.root, "gl5",
+                             ["sh", "-c", "echo alive; sleep 60"], 0,
+                             str(case.root))
+        _check(problems, rc == 0, f"live dispatch failed: {err or out}")
+        rec = _rec(case, "gl5")
+        _check(problems, fleet._ps(rec.pid) is not None,
+               f"worker pid {rec.pid} not live after a LIVE verdict")
+        _check(problems, os.path.getsize(rec.log) > 0,
+               "LIVE declared with an empty log")
+        _check(problems, "LIVE gl5" in out,
+               f"verdict line missing: {out}")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  dispatch-live: alive worker with log output is declared LIVE")
+
+
+def fx_kill_reason() -> tuple[bool, str]:
+    problems = []
+    case = Case("kill-reason")
+    try:
+        case.setup()
+        rc, out, _ = _call(fleet.launch, case.root, "qw2", ["sleep", "60"],
+                           str(case.root))
+        _check(problems, rc == 0, f"launch failed: {out}")
+        pid = _rec(case, "qw2").pid
+        rc, out, err = _call(fleet.kill, case.root, "qw2", None, None)
+        _check(problems, rc == 1, f"kill without --reason not refused: "
+                                  f"rc {rc}")
+        _check(problems, "--reason is required" in err,
+               f"refusal does not name the requirement: {err[:300]}")
+        _check(problems, fleet._ps(pid) is not None,
+               "the refusal killed the worker anyway")
+        rc, out, _ = _call(fleet.kill, case.root, "qw2", "fixture drain",
+                           None)
+        _check(problems, rc == 0, f"kill with reason failed: {out}")
+        snaps = sorted((case.root / ".fleet/snapshots").glob("qw2-*.txt"))
+        _check(problems, bool(snaps), "no snapshot written by the kill")
+        if snaps:
+            text = snaps[-1].read_text()
+            _check(problems, "kill: fixture drain" in text,
+                   "snapshot does not record the reason")
+            _check(problems, "sleep" in text,
+                   "snapshot lacks the pre-signal worker ps line "
+                   "(snapshot must precede the signal)")
+        _check(problems, fleet._ps(pid) is None,
+               f"worker pid {pid} survived the kill")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  kill-reason: --reason required, and the snapshot with the "
+        "pre-signal ps line precedes the signal")
+
+
+def fx_close_dispositions() -> tuple[bool, str]:
+    problems = []
+    case = Case("close-dispositions")
+    wts = {}
+    try:
+        case.setup()
+        # COMMIT: ahead of base, diff carries DECISIONS rows
+        wt = _gitroot("fleet-fx-wt-commit-")
+        wts["s-commit"] = wt
+        base = _git(wt, "rev-parse", "HEAD")[1].strip()
+        fleet.save_slot(case.root, fleet.SlotRecord(
+            slot="s-commit", base=base,
+            log=str(case.root / ".fleet/logs/s-commit.log")))
+        (wt / "DECISIONS.tsv").write_text(
+            "what\twhy\tevidence\tresult\nfixture row\n")
+        _git(wt, "add", "-A")
+        _git(wt, "commit", "-qm", "worker rows")
+        rc, out, _ = _call(fleet.close, case.root, ["s-commit"], str(wt))
+        _check(problems, rc == 0 and "COMMIT" in out and
+               "1 commit(s) ahead" in out, f"COMMIT wrong: {out}")
+        _check(problems, "merge-fix" in out and "row 2045" in out,
+               f"DECISIONS-carrying commit names no merge-driver "
+               f"recovery: {out}")
+        # BANK: dirty worktree
+        wt = _gitroot("fleet-fx-wt-bank-")
+        wts["s-bank"] = wt
+        fleet.save_slot(case.root, fleet.SlotRecord(
+            slot="s-bank", base=_git(wt, "rev-parse", "HEAD")[1].strip()))
+        (wt / "scratch.c").write_text("authored work\n")
+        rc, out, _ = _call(fleet.close, case.root, ["s-bank"], str(wt))
+        _check(problems, rc == 0 and "BANK" in out and "dirty" in out,
+               f"BANK wrong: {out}")
+        # SNAPSHOT: clean tree, a snapshot on file
+        snaps = case.root / ".fleet/snapshots"
+        snaps.mkdir(parents=True, exist_ok=True)
+        (snaps / "s-snap-1.txt").write_text("fleet snapshot s-snap\n")
+        rc, out, _ = _call(fleet.close, case.root, ["s-snap"], None)
+        _check(problems, rc == 0 and "SNAPSHOT" in out and
+               "s-snap-1.txt" in out, f"SNAPSHOT wrong: {out}")
+        # NO-ARTIFACT: clean tree, no commit, no bank, no snapshot
+        wt = _gitroot("fleet-fx-wt-none-")
+        wts["s-none"] = wt
+        fleet.save_slot(case.root, fleet.SlotRecord(
+            slot="s-none", base=_git(wt, "rev-parse", "HEAD")[1].strip()))
+        rc, out, _ = _call(fleet.close, case.root, ["s-none"], str(wt))
+        _check(problems, rc == 0 and "NO-ARTIFACT" in out and
+               "rows 2048-2049" in out, f"NO-ARTIFACT wrong: {out}")
+    finally:
+        case.cleanup()
+        for p in wts.values():
+            shutil.rmtree(p, ignore_errors=True)
+    return not problems, "\n".join(problems) or (
+        "ok  close-dispositions: COMMIT/BANK/SNAPSHOT/NO-ARTIFACT derived, "
+        "and the DECISIONS-carrying commit names the merge-driver recovery")
+
+
+CASES = {
+    "arm-exec-bit": fx_arm_exec_bit,
+    "arm-zombie-timer": fx_arm_zombie_timer,
+    "launch-duplicate": fx_launch_duplicate,
+    "dispatch-dead-birth": fx_dispatch_dead_birth,
+    "dispatch-live": fx_dispatch_live,
+    "kill-reason": fx_kill_reason,
+    "close-dispositions": fx_close_dispositions,
+}
+
+
+def run_fixtures(names: list[str] | None = None) -> int:
+    if names:
+        missing = set(names) - set(CASES)
+        if missing:
+            print(f"fleet-fixtures: no such case(s): "
+                  f"{', '.join(sorted(missing))}")
+            return 2
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    ev = REPO / ".verify" / f"fleet-fixtures-{ts}"
+    ev.mkdir(parents=True, exist_ok=True)
+    all_ok = True
+    summary = []
+    for name in names or list(CASES):
+        ok, text = CASES[name]()
+        all_ok = all_ok and ok
+        (ev / f"case-{name}.txt").write_text(text + "\n")
+        summary.append(f"{'GREEN' if ok else 'RED'}  {name}")
+        print(f"{name}: {text}")
+    verdict = ("GREEN: every fleet liveness incident is refused the way "
+               "its trail row demands"
+               if all_ok else "RED: a fleet refusal regressed")
+    print("\n".join(summary))
+    print(f"fleet-fixtures {verdict}  evidence: {ev.relative_to(REPO)}")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    return 0 if all_ok else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("fleet_fixtures", __doc__.splitlines()[0])
+    ap.add_argument("names", nargs="*",
+                    help="case names to run (default: every case)")
+    args = ap.parse_args(argv)
+    return run_fixtures(args.names or None)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

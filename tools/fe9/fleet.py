@@ -1,0 +1,622 @@
+"""Fleet slot operations: arm, launch, dispatch, snap, kill, close, verify.
+
+The fleet's liveness rules used to live in /tmp scripts and coordinator
+prefs lines that nothing in the repo owned, so none of them failed when
+skipped. The incidents this module refuses to repeat, each citing its
+trail row:
+
+  .audit/decomp-fleet-2026-10-25.tsv row 7   watchdogs armed without the
+      exec bit: every nohup died with Permission denied and the trail
+      still claimed 65-80 min guards on all eleven slots
+  .audit/decomp-fleet-2026-10-25.tsv row 9   a stale timer from the prior
+      dispatch nearly SIGKILLed the fresh worker 7 minutes in
+  .audit/decomp-fleet-2026-10-22.tsv row 18  two workers ran one worktree
+      for 17 minutes; the elder's carve was killed by mistake
+  .audit/decomp-fleet-2026-10-25.tsv rows 2048-2049  wave-32 ds4 and
+      wave-33 ds1 ran to their watchdogs at zero yield because the
+      launches were already dead (unrecognized_model banner, silent
+      client retries, log-capture gap)
+
+The contract: arm prints the timer's live ps line or exits 1; launch
+refuses a slot that already holds a live worker pid; dispatch records the
+T+5 log-size probe and declares the slot live only when the worker pid is
+alive AND its log is non-empty, else snapshot + kill + nonzero exit with
+the log tail; kill requires --reason and snapshots BEFORE the signal;
+close derives and names each slot's disposition (COMMIT / BANK / SNAPSHOT
+/ NO-ARTIFACT). Every refusal names its incident row and prints the exact
+recovery command.
+
+State is per-slot JSON under .fleet/ (gitignored): one file per actor,
+written atomically, read back by verify/close. Workers and timers are
+spawned with start_new_session, so their process group is the recorded
+pid and retiring a timer takes its sleep child with it.
+
+Usage: python3 -m tools.fe9.fleet <command> ...
+"""
+import argparse
+import json
+import os
+import re
+import shlex
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from dataclasses import asdict, dataclass, fields, replace
+from pathlib import Path
+
+from tools.fe9 import cli
+from tools.fe9 import worktree as wtmod
+
+ROOT = Path(__file__).resolve().parents[2]
+FLEET = ".fleet"
+TIMER_TOKEN = "fleet/timers"  # the frozen timer's path token in a ps line
+DEFAULT_WATCHDOG_SECS = 3900
+DEFAULT_PROBE_MIN = 5
+SNAP_TAIL_LINES = 40
+_KILL_GRACE = 2.0
+
+
+class Refusal(Exception):
+    """A named refusal: the message carries the incident row and the
+    recovery command."""
+
+
+@dataclass(frozen=True)
+class SlotRecord:
+    """One slot's fleet state. Frozen: mutations build a new record."""
+
+    slot: str
+    pid: int = 0          # worker pid; 0 = none recorded
+    cmd: tuple[str, ...] = ()
+    log: str = ""
+    base: str = ""        # worktree HEAD at launch
+    bank: str = ""        # bank dir the close step checks
+    timer_pid: int = 0    # watchdog timer pid; 0 = none
+    timer_secs: int = 0
+    probe_after: int = 0  # minutes; the dispatch log-size probe
+    dispatched: str = ""
+
+
+def _slot_path(root: Path, slot: str) -> Path:
+    return root / FLEET / f"{slot}.json"
+
+
+def _check_slot(slot: str) -> None:
+    if not re.fullmatch(r"[\w][\w.-]*", slot):
+        raise Refusal(f"slot name {slot!r} is not a worktree name; refusing "
+                      f"to build a state path from it")
+
+
+def load_slot(root: Path, slot: str) -> SlotRecord | None:
+    p = _slot_path(root, slot)
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text())
+    d["cmd"] = tuple(d.get("cmd") or ())
+    known = {f.name for f in fields(SlotRecord)}
+    return SlotRecord(**{k: v for k, v in d.items() if k in known})
+
+
+def save_slot(root: Path, rec: SlotRecord) -> Path:
+    d = asdict(rec)
+    d["cmd"] = list(rec.cmd)
+    p = _slot_path(root, rec.slot)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n")
+    tmp.replace(p)
+    return p
+
+
+def _ps(pid: int) -> str | None:
+    """The live process's ps args line, or None. The args form is load-
+    bearing: Linux `ps -p` prints the process name only, so a match on
+    the default line never sees a command path. A defunct line is dead:
+    the process exited and only its exit status is left."""
+    r = subprocess.run(["ps", "-p", str(pid), "-o", "args="],
+                       capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        return None
+    line = next((l.strip() for l in r.stdout.splitlines() if l.strip()), "")
+    return None if not line or "defunct" in line else line
+
+
+def _git(wt: Path, *args: str) -> tuple[int, str]:
+    # a commit hook exports GIT_DIR/GIT_WORK_TREE into child lanes; a
+    # nested git call must answer from the path it is given (gate
+    # fixtures hit this as issue #67)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    r = subprocess.run(["git", "-C", str(wt), *args], capture_output=True,
+                       text=True, check=False, env=env)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def resolve_wt(root: Path, slot: str, override: str | None) -> Path:
+    if override:
+        p = Path(override)
+        if p.is_dir():
+            return p
+        raise Refusal(f"--wt {override} is not a directory\n"
+                      f"    fix: pass the slot's worktree path, or register "
+                      f"the slot with "
+                      f"python3 -m tools.fe9.worktree new {slot}")
+    for row in wtmod.list_worktrees(root):
+        if row["name"] == slot and row["exists"]:
+            return Path(row["path"])
+    raise Refusal(
+        f"slot {slot} is not a live fleet worktree\n"
+        f"    fix: python3 -m tools.fe9.worktree new {slot}   (or pass "
+        f"--wt <dir> for a slot outside the registration)")
+
+
+def _terminate(pid: int, grace: float = _KILL_GRACE) -> None:
+    """TERM the process group, KILL after the grace window. Workers and
+    timers are spawned with start_new_session, so the group id is the
+    recorded pid and the children (sleep, claude) die with the leader."""
+    try:
+        os.killpg(pid, signal.SIGTERM)
+    except (ProcessLookupError, PermissionError):
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            return
+    deadline = time.monotonic() + grace
+    while time.monotonic() < deadline:
+        if _ps(pid) is None:
+            return
+        time.sleep(0.1)
+    try:
+        os.killpg(pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+
+def retire_timer(root: Path, slot: str) -> list[str]:
+    """Kill the slot's prior watchdog timer before arming a new one. The
+    recorded pid dies only when its ps line still names this slot's frozen
+    timer, so a reused pid is left alone; the slash-anchored pkill backstop
+    catches timers the state file never recorded."""
+    out = []
+    rec = load_slot(root, slot)
+    if rec and rec.timer_pid:
+        line = _ps(rec.timer_pid)
+        if line and f"{TIMER_TOKEN}/{slot}.sh" in line:
+            _terminate(rec.timer_pid)
+            out.append(f"retired prior timer pid {rec.timer_pid}: {line}")
+        elif line:
+            out.append(f"NOT retired: recorded timer pid {rec.timer_pid} is "
+                       f"live but its ps line names a different process "
+                       f"(pid reuse?); left alone: {line}")
+    pat = rf"{TIMER_TOKEN}/{re.escape(slot)}\.sh( |$)"
+    r = subprocess.run(["pkill", "-f", pat], capture_output=True,
+                       text=True, check=False)
+    if r.returncode == 0:
+        out.append(f"retired unrecorded timer(s) matching /{pat}/")
+    return out
+
+
+def arm(root: Path, slot: str, seconds: int) -> int:
+    """Arm the slot's watchdog: freeze the template, assert the exec bit,
+    retire any prior timer, and print the live ps line or refuse."""
+    _check_slot(slot)
+    template = root / "tools/fe9/fleet_watchdog.sh"
+    if not template.exists() or not os.access(template, os.X_OK):
+        raise Refusal(
+            f"watchdog template {template} is missing or not executable; "
+            f"refusing to claim {slot} armed ("
+            f".audit/decomp-fleet-2026-10-25.tsv row 7: eleven wave-21 "
+            f"arms were created without the exec bit, every nohup "
+            f"died with Permission denied, and the trail still claimed "
+            f"65-80 min guards on all slots)\n"
+            f"    fix: chmod +x tools/fe9/fleet_watchdog.sh")
+    for line in retire_timer(root, slot):
+        print(line)
+    timers = root / FLEET / "timers"
+    timers.mkdir(parents=True, exist_ok=True)
+    frozen = timers / f"{slot}.sh"
+    shutil.copy2(template, frozen)
+    frozen.chmod(0o755)
+    if not os.access(frozen, os.X_OK):
+        raise Refusal(
+            f"the frozen copy {frozen} is not executable even after chmod; "
+            f"refusing to claim {slot} armed ("
+            f".audit/decomp-fleet-2026-10-25.tsv row 7)\n"
+            f"    fix: check the filesystem holding {timers}")
+    tlog = timers / f"{slot}.log"
+    try:
+        with open(tlog, "ab") as f:
+            proc = subprocess.Popen(
+                [str(frozen), slot, str(seconds), str(root)],
+                stdout=f, stderr=subprocess.STDOUT,
+                stdin=subprocess.DEVNULL, start_new_session=True)
+    except OSError as e:
+        raise Refusal(
+            f"watchdog spawn failed: {e} ("
+            f".audit/decomp-fleet-2026-10-25.tsv row 7: an armed claim "
+            f"was verified by nothing and every guard was dead on "
+            f"arrival)\n    fix: read {tlog}, then re-run arm")
+    # the armed claim needs a timer that survives its spawn window: an
+    # instant-exit timer (bad template, bad interpreter) is caught here,
+    # not at fire time. One check races the exec under load, so the
+    # window is probed at three points.
+    for settle in (0.2, 0.5, 0.5):
+        time.sleep(settle)
+        if proc.poll() is not None:
+            raise Refusal(
+                f"armed claim refused: the timer exited immediately (rc "
+                f"{proc.returncode}); an armed claim carries a live ps "
+                f"line (.audit/decomp-fleet-2026-10-25.tsv row 7: the ps "
+                f"artifact is the only acceptable evidence of an armed "
+                f"guard)\n"
+                f"    fix: read {tlog} for the timer's error, then re-run "
+                f"arm")
+    line = _ps(proc.pid)
+    if line is None:
+        raise Refusal(
+            f"armed claim refused: timer pid {proc.pid} has no live ps "
+            f"line (.audit/decomp-fleet-2026-10-25.tsv row 7: the ps "
+            f"artifact is the only acceptable evidence of an armed "
+            f"guard)\n"
+            f"    fix: read {tlog} for the spawn error, then re-run arm")
+    rec = load_slot(root, slot) or SlotRecord(slot=slot)
+    save_slot(root, replace(rec, timer_pid=proc.pid, timer_secs=seconds))
+    print(f"armed {slot}: watchdog {seconds}s, timer pid {proc.pid}")
+    print(f"  ps -p {proc.pid}: {line}")
+    return 0
+
+
+def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
+           bank: str = "", probe_after: int = 0) -> int:
+    """Start the slot's worker with output to its log, recording the slot
+    state. One writer per slot: a live recorded pid refuses."""
+    _check_slot(slot)
+    if not cmd:
+        raise Refusal(
+            "launch needs a worker command after --\n"
+            "    fix: python3 -m tools.fe9.fleet launch <slot> -- "
+            "<command...>")
+    worktree = resolve_wt(root, slot, wt)
+    rec = load_slot(root, slot)
+    if rec and rec.pid and _ps(rec.pid):
+        raise Refusal(
+            f"launch refused: slot {slot} already holds live worker pid "
+            f"{rec.pid} (.audit/decomp-fleet-2026-10-22.tsv row 18: two "
+            f"writers ran one worktree for 17 minutes and the elder's "
+            f"carve was killed by mistake)\n"
+            f"    fix: python3 -m tools.fe9.fleet verify   (see who is "
+            f"live), then retire the stale one: python3 -m tools.fe9.fleet "
+            f"kill {slot} --reason duplicate")
+    rc, out = _git(worktree, "rev-parse", "HEAD")
+    if rc != 0:
+        raise Refusal(f"launch refused: {worktree} is not a git worktree: "
+                      f"{out[:200]}")
+    logs = root / FLEET / "logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    log = logs / f"{slot}.log"
+    try:
+        with open(log, "wb") as f:
+            proc = subprocess.Popen(
+                cmd, stdout=f, stderr=subprocess.STDOUT,
+                stdin=subprocess.DEVNULL, cwd=str(worktree),
+                start_new_session=True)
+    except OSError as e:
+        raise Refusal(f"worker spawn failed: {e}\n"
+                      f"    fix: check the command: {shlex.join(cmd)}")
+    bank_dir = bank or str(root / FLEET / "banks" / slot)
+    rec = SlotRecord(slot=slot, pid=proc.pid, cmd=tuple(cmd), log=str(log),
+                     base=out, bank=bank_dir, probe_after=probe_after,
+                     dispatched=time.strftime("%Y-%m-%dT%H:%M:%S"),
+                     timer_pid=rec.timer_pid if rec else 0,
+                     timer_secs=rec.timer_secs if rec else 0)
+    save_slot(root, rec)
+    print(f"launched {slot}: pid {proc.pid} cmd {shlex.join(cmd)}")
+    print(f"  log {log} base {out[:12]} bank {bank_dir}")
+    return 0
+
+
+def dispatch(root: Path, slot: str, cmd: list[str], probe_after: int,
+             wt: str | None = None, bank: str = "") -> int:
+    """Launch, then the log-size probe: the slot is declared live only
+    when the worker pid is alive AND its log is non-empty at T+probe."""
+    rc = launch(root, slot, cmd, wt, bank, probe_after=probe_after)
+    if rc:
+        return rc
+    rec = load_slot(root, slot)
+    if probe_after > 0:
+        print(f"probe scheduled T+{probe_after}m: pid live AND log "
+              f"non-empty, or the slot is declared dead at birth")
+        time.sleep(probe_after * 60)
+    else:
+        # a T+0 probe still settles: without it the log-size check races
+        # the worker's first output at fork-instant
+        time.sleep(0.5)
+    line = _ps(rec.pid)
+    size = os.path.getsize(rec.log) if os.path.exists(rec.log) else 0
+    if line is not None and size > 0:
+        print(f"LIVE {slot}: worker pid {rec.pid}")
+        print(f"  ps: {line}")
+        print(f"  log {rec.log}: {size} bytes at T+{probe_after}m")
+        return 0
+    snap = snapshot(root, slot, f"dead-at-birth probe at T+{probe_after}m",
+                    wt)
+    _terminate(rec.pid, grace=0.5)
+    raise Refusal(
+        f"slot {slot} DEAD AT BIRTH: worker pid {rec.pid} is "
+        f"{'live' if line else 'gone'} and log {rec.log} is {size} bytes "
+        f"at T+{probe_after}m ("
+        f".audit/decomp-fleet-2026-10-25.tsv rows 2048-2049: wave-32 ds4 "
+        f"and wave-33 ds1 ran to their watchdogs at zero yield because "
+        f"the "
+        f"launch was already dead - unrecognized_model banner, silent "
+        f"client retries, log-capture gap)\n"
+        f"    snapshot: {snap}\n"
+        f"    log tail:\n{_tail(rec.log)}\n"
+        f"    fix: probe the endpoint's /v1/models for the exact model id, "
+        f"then re-dispatch")
+
+
+def _tail(path: str | Path, lines: int = SNAP_TAIL_LINES) -> str:
+    try:
+        text = Path(path).read_text(errors="replace")
+    except OSError:
+        return "(log unreadable)"
+    tail = text.splitlines()[-lines:]
+    return "\n".join(tail) if tail else "(log empty)"
+
+
+def snapshot(root: Path, slot: str, reason: str,
+             wt: str | None = None) -> Path:
+    """Write the kill-instant state (log tail, ps lines, git state) to the
+    slot's snapshot file. Called BEFORE any signal."""
+    rec = load_slot(root, slot) or SlotRecord(slot=slot)
+    snaps = root / FLEET / "snapshots"
+    snaps.mkdir(parents=True, exist_ok=True)
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    path = snaps / f"{slot}-{ts}.txt"
+    lines = [f"fleet snapshot {slot} {ts}", f"reason: {reason}"]
+    for label, pid in (("worker", rec.pid), ("timer", rec.timer_pid)):
+        if pid:
+            lines.append(f"{label} pid {pid}: {_ps(pid) or 'not live'}")
+        else:
+            lines.append(f"{label}: none recorded")
+    if rec.log:
+        size = os.path.getsize(rec.log) if os.path.exists(rec.log) else 0
+        lines.append(f"log {rec.log}: {size} bytes, tail:")
+        lines += [f"  | {l}" for l in _tail(rec.log).splitlines()]
+    try:
+        worktree = resolve_wt(root, slot, wt)
+    except Refusal:
+        lines.append("worktree: unresolved (no registration, no --wt)")
+    else:
+        _rc, branch = _git(worktree, "rev-parse", "--abbrev-ref", "HEAD")
+        lines.append(f"git ({worktree}): branch {branch.strip()}")
+        if rec.base:
+            _rc, ahead = _git(worktree, "rev-list", "--count",
+                              f"{rec.base}..HEAD")
+            lines.append(f"  ahead of base {rec.base[:12]}: "
+                         f"{ahead.strip() if _rc == 0 else 'unknown'}")
+        _rc, st = _git(worktree, "status", "--porcelain")
+        lines.append("  status: " + (st.replace("\n", "\n  ")
+                                     if st.strip() else "(clean)"))
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def _snap_cmd(root: Path, slot: str, wt: str | None) -> int:
+    path = snapshot(root, slot, "manual snap", wt)
+    print(f"snapshot {slot}: {path}")
+    return 0
+
+
+def kill(root: Path, slot: str, reason: str | None,
+         wt: str | None = None) -> int:
+    """Snapshot the slot, then retire the timer and signal the worker.
+    The snapshot ALWAYS precedes the signal."""
+    _check_slot(slot)
+    if not reason:
+        raise Refusal(
+            f"kill {slot} refused: --reason is required; the snapshot must "
+            f"record why the worker died ("
+            f".audit/decomp-fleet-2026-10-25.tsv row 27: snapshot-before-"
+            f"kill is the only reason every wave-26 death was "
+            f"bankable)\n"
+            f"    fix: python3 -m tools.fe9.fleet kill {slot} "
+            f"--reason '<why>'")
+    rec = load_slot(root, slot)
+    if not rec or (not rec.pid and not rec.timer_pid):
+        raise Refusal(
+            f"kill {slot} refused: no recorded worker or timer; killing "
+            f"nothing would fabricate a drain event\n"
+            f"    fix: python3 -m tools.fe9.fleet verify   (the live slots "
+            f"are named there)")
+    snap = snapshot(root, slot, f"kill: {reason}", wt)
+    reports = retire_timer(root, slot)
+    if rec.pid:
+        if _ps(rec.pid):
+            _terminate(rec.pid)
+            reports.append(f"worker pid {rec.pid} signaled "
+                           f"(TERM, KILL after {_KILL_GRACE}s)")
+        else:
+            reports.append(f"worker pid {rec.pid} already gone")
+    print(f"killed {slot} (reason: {reason})")
+    print(f"  snapshot {snap}")
+    for line in reports:
+        print(f"  {line}")
+    return 0
+
+
+def _close_slot(root: Path, slot: str, rec: SlotRecord,
+                wt: str | None) -> tuple[str, str, list[str]]:
+    log_size = (os.path.getsize(rec.log)
+                if rec.log and os.path.exists(rec.log) else 0)
+    try:
+        worktree = resolve_wt(root, slot, wt)
+    except Refusal:
+        worktree = None
+    dirty, ahead, changed = [], 0, []
+    if worktree:
+        _rc, out = _git(worktree, "status", "--porcelain")
+        dirty = [l for l in out.splitlines() if l.strip()]
+        if rec.base:
+            _rc, n = _git(worktree, "rev-list", "--count",
+                          f"{rec.base}..HEAD")
+            ahead = int(n) if _rc == 0 and n.strip().isdigit() else 0
+            _rc, out = _git(worktree, "diff", "--name-only",
+                            f"{rec.base}..HEAD")
+            changed = out.splitlines()
+    warns = []
+    decisions = ("DECISIONS.tsv" in changed
+                 or any("DECISIONS.tsv" in l for l in dirty))
+    if ahead:
+        if decisions:
+            warns.append(
+                f"this slot's diff carries DECISIONS rows; the landing "
+                f"merge can drop or shift them ("
+                f".audit/decomp-fleet-2026-10-25.tsv row 2045: the "
+                f"wave-33 landing needed the driver re-run for dropped "
+                f"worker rows)\n"
+                f"    fix: after the merge lands, python3 -m "
+                f"tools.fe9.decisions merge-fix")
+        return ("COMMIT",
+                f"{ahead} commit(s) ahead of base {rec.base[:12]}", warns)
+    bank = Path(rec.bank) if rec.bank else root / FLEET / "banks" / slot
+    if dirty:
+        return ("BANK",
+                f"dirty worktree ({len(dirty)} paths): the staged/dirty "
+                f"state is authored work; bank it before any reset", warns)
+    if bank.is_dir() and any(bank.iterdir()):
+        return "BANK", f"bank dir {bank} non-empty", warns
+    snaps = sorted((root / FLEET / "snapshots").glob(f"{slot}-*.txt"))
+    if snaps:
+        return "SNAPSHOT", f"latest {snaps[-1].name}", warns
+    return ("NO-ARTIFACT",
+            f"clean tree at {rec.base[:12] or '?'}, no commit, no bank, "
+            f"log {log_size} bytes ("
+            f".audit/decomp-fleet-2026-10-25.tsv rows 2048-2049: this is "
+            f"the ds1 zero-yield shape - read the log before "
+            f"re-dispatching)",
+            warns)
+
+
+def close(root: Path, slots: list[str], wt: str | None = None) -> int:
+    """Name each dispatched slot's disposition: COMMIT / BANK / SNAPSHOT /
+    NO-ARTIFACT, derived from the worktree, bank dir, and snapshots."""
+    names = slots or sorted(p.stem for p in (root / FLEET).glob("*.json"))
+    if not names:
+        print("close: no slot records under .fleet/ (nothing dispatched)")
+        return 0
+    for slot in names:
+        _check_slot(slot)
+        rec = load_slot(root, slot) or SlotRecord(slot=slot)
+        status, evidence, warns = _close_slot(root, slot, rec, wt)
+        print(f"{slot}  {status}  {evidence}")
+        for w in warns:
+            print(f"    {w}")
+    return 0
+
+
+def verify(root: Path) -> int:
+    """Ps probe of every recorded slot: the pickup read. Never mutates."""
+    paths = sorted((root / FLEET).glob("*.json"))
+    if not paths:
+        print("verify: no slot records under .fleet/")
+        return 0
+    print("pickup law: ps probe first, never assume a wave ended clean")
+    warns = 0
+    for p in paths:
+        rec = load_slot(root, p.stem)
+        if rec is None:
+            continue
+        size = (os.path.getsize(rec.log)
+                if rec.log and os.path.exists(rec.log) else 0)
+        line = _ps(rec.pid) if rec.pid else None
+        tline = _ps(rec.timer_pid) if rec.timer_pid else None
+        print(f"{rec.slot}  worker pid {rec.pid}: "
+              f"{'live' if line else 'DEAD'}"
+              + (f"  [{line}]" if line else ""))
+        print(f"  timer pid {rec.timer_pid}: "
+              f"{'live' if tline else 'dead'}  log {size}B  "
+              f"dispatched {rec.dispatched or 'unknown'}")
+        if rec.pid and not line:
+            print("  WARN worker recorded but not live (died or was "
+                  "killed; check .fleet/snapshots before re-dispatching)")
+            warns += 1
+    print(f"verify: {len(paths)} slot(s), {warns} warn(s)")
+    return 0
+
+
+def _op(fn, *args, **kw) -> int:
+    try:
+        return fn(*args, **kw)
+    except Refusal as e:
+        print(f"fleet: REFUSED: {e}", file=sys.stderr)
+        return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("fleet", __doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("arm", help="arm the slot's watchdog timer")
+    p.add_argument("slot")
+    p.add_argument("--seconds", type=int, default=DEFAULT_WATCHDOG_SECS,
+                   help="countdown before the watchdog fires (default 3900)")
+
+    p = sub.add_parser("launch", help="start the slot's worker")
+    p.add_argument("slot")
+    p.add_argument("--wt", help="worktree override (default: registration)")
+    p.add_argument("--bank", help="bank dir for close (default: "
+                                  ".fleet/banks/<slot>)")
+    p.add_argument("cmd", nargs="+", help="worker command, after --")
+
+    p = sub.add_parser("dispatch",
+                       help="launch + the T+5 log-size probe")
+    p.add_argument("slot")
+    p.add_argument("--probe-after", type=int, default=DEFAULT_PROBE_MIN,
+                   help="minutes before the liveness probe (0 = immediate)")
+    p.add_argument("--wt", help="worktree override (default: registration)")
+    p.add_argument("--bank", help="bank dir for close (default: "
+                                  ".fleet/banks/<slot>)")
+    p.add_argument("cmd", nargs="+", help="worker command, after --")
+
+    p = sub.add_parser("snap", help="snapshot the slot's kill-instant state")
+    p.add_argument("slot")
+    p.add_argument("--wt", help="worktree override (default: registration)")
+
+    p = sub.add_parser("kill",
+                       help="snapshot, then retire timer + signal worker")
+    p.add_argument("slot")
+    p.add_argument("--reason", help="why the worker dies (required)")
+    p.add_argument("--wt", help="worktree override (default: registration)")
+
+    p = sub.add_parser("close", help="name each slot's disposition")
+    p.add_argument("slots", nargs="*", help="slots (default: every record)")
+    p.add_argument("--wt", help="worktree override (one slot only)")
+
+    sub.add_parser("verify", help="ps probe of every recorded slot")
+
+    args = ap.parse_args(argv)
+    if args.command == "arm":
+        return _op(arm, ROOT, args.slot, args.seconds)
+    if args.command == "launch":
+        return _op(launch, ROOT, args.slot, args.cmd, args.wt, args.bank)
+    if args.command == "dispatch":
+        return _op(dispatch, ROOT, args.slot, args.cmd, args.probe_after,
+                   args.wt, args.bank)
+    if args.command == "snap":
+        return _op(_snap_cmd, ROOT, args.slot, args.wt)
+    if args.command == "kill":
+        return _op(kill, ROOT, args.slot, args.reason, args.wt)
+    if args.command == "close":
+        if args.wt and len(args.slots) != 1:
+            print("fleet: --wt applies to exactly one slot", file=sys.stderr)
+            return 2
+        return _op(close, ROOT, args.slots, args.wt)
+    return _op(verify, ROOT)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
