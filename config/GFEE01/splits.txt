@@ -580,7 +580,7 @@ game/fn_8003816C.c:
 	.sdata2     start:0x80368EC0 end:0x80368ED0
 
 game/data_80368EC0.c:
-	.sdata2     start:0x80368ED0 end:0x803699F0
+	.sdata2     start:0x80368ED0 end:0x80368EF8
 
 game/btlanm_800381EC.s:
 	.text       start:0x800381EC end:0x80038570
@@ -739,7 +739,17 @@ game/fn_8004496C.c:
 	.text       start:0x8004496C end:0x800449C8
 
 game/btlanm_800449C8.s:
-	.text       start:0x800449C8 end:0x800462FC
+	.text       start:0x800449C8 end:0x80045B9C
+
+game/fn_80045B9C.c:
+	.text       start:0x80045B9C end:0x80045C68
+	.sdata2     start:0x80368EF8 end:0x80368F00
+
+game/data_80368F00.c:
+	.sdata2     start:0x80368F00 end:0x803699F0
+
+game/btlanm_80045C68.s:
+	.text       start:0x80045C68 end:0x800462FC
 
 game/btlanm_800462FC_micro.c:
 	.text       start:0x800462FC end:0x80046424
