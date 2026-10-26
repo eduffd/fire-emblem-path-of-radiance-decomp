@@ -1,16 +1,17 @@
-/* data_80368F00.c - game .sdata2 band tail: .sdata2 0x80368F00-0x803699F0 (0xAF0).
+/* data_80368F00.c - game .sdata2 band tail: .sdata2 0x80368F10-0x803699F0 (0xAE0).
    Split out of game/data_80368EC0.c by the wave-35 pool-home carve (row-671 three-way
    recipe): the 8B lbl_80368EF8 dance-magic home moves to game/fn_80045B9C.c, whose
    compiler-emitted pool literal lands exactly there; this TU keeps every later constant
-   at its unchanged address. Layout and pads inherited from the data_80368EC0.c split. */
+   at its unchanged address. The contiguous head 16B (lbl_80368F00 0.5f, gap_80368F04,
+   the lbl_80368F08 dance-magic home) moved to game/fn_80048ECC.s (wave-35 second home
+   carve, DECISIONS row 722) - an object's section emits once contiguously, so the
+   interior 8B trim the dispatch sketched cannot link. Layout and pads inherited from
+   the data_80368EC0.c split. */
 
 #pragma force_active on  // labels referenced from asm; mwld would dead-strip otherwise
 
 typedef unsigned char u8;
 
-__declspec(section ".sdata2") u8 lbl_80368F00[4] __attribute__((aligned(4))) = {0x3F, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 gap_80368F04[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80368F08[8] __attribute__((aligned(8))) = {0x43, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80368F10[4] __attribute__((aligned(4))) = {0x3F, 0x80, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80368F14[4] __attribute__((aligned(4))) = {0x43, 0x48, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80368F18[4] __attribute__((aligned(4))) = {0x40, 0x96, 0xCB, 0xE4};
