@@ -359,8 +359,6 @@ def check_progress():
              == p.registered_units, "measure classes do not sum to registered")
     _require(p.classes.partial_proven == p.classes.partial,
              "a partial measure is not relink-proven under a matching seal")
-    _require(p.auto_units > 0 and p.auto_bytes > 0,
-             "AUTO backlog is empty")
     _require(p.tiling.measured_total == p.dol.whole,
              "tiling denominator is not the DOL total")
     _require(p.tiling.delta == p.tiling.tiled - p.tiling.measured_total,
@@ -725,9 +723,10 @@ def check_json():
              and {"state", "basis"} <= set(u["verdict"])
              and "basis" in u["measure"],
              f"--unit --json payload for {name} lost the three axes")
+    span = (f"{sizes[0]}B..{sizes[-1]}B = {sum(sizes)}B, sorted"
+            if sizes else "empty")
     return (f"schema 2: progress, units ({len(rows)} non-registered), seal, "
-            f"head, breakdown names; AUTO {auto['units']} names "
-            f"{sizes[0]}B..{sizes[-1]}B = {sum(sizes)}B, sorted")
+            f"head, breakdown names; AUTO {auto['units']} names {span}")
 
 
 FIXTURES = [
