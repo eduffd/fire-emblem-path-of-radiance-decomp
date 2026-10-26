@@ -100,7 +100,7 @@ HANDOFF block listing unverified commits beneath main (wip or missing
 verdicts on build inputs). Read it before building on a picked-up
 branch; do not inherit silence.
 
-## Briefs and verdict audits
+## Briefs
 
 `python3 -m tools.fe9.brief <unit|gap:N|0xVMA>` prints the dispatch
 brief: nine sections (GOAL, SCOPE, CONTEXT, ACCEPTANCE, VERIFY, TIMEBOX,
@@ -112,9 +112,7 @@ The policy numbers and rules come from `config/GFEE01/dispatch.toml`;
 model ids stay local: pass `--routes <file>` and keep the file outside
 the repo, because a policy that carries an endpoint is refused. Staged
 files ride through `--verify-staged` so a guessed label name fails
-before ninja. Before crediting a batch's claimed EXACTs, run
-`python3 -m tools.fe9.audit_claims <verdicts.tsv> <objects-dir>`:
-nonzero names every claim the corpus contradicts. Both run clean under
+before ninja. It runs clean under
 `python3 -I` from the repo root (via
 `python3 -I -c "import sys; sys.path.insert(0, '.'); ..."` — `-I` drops
 cwd from `sys.path`).
