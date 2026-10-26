@@ -1,6 +1,7 @@
 """Edit-time validation of the unit claims, run by configure.py after
 generate_build. Hard-fails with a named fix (DECISIONS rows 41/69/70 class B
 lessons surface here, at edit time, instead of at a milestone gate)."""
+import json
 import multiprocessing
 import os
 import re
@@ -129,6 +130,41 @@ def config_yml_check(root: Path) -> list[str]:
             f".comment 0x0b, so the version is byte-verified (DECISIONS "
             f"row 88); restore it")
     return errors
+
+
+def obj_reference_error(root: Path) -> str | None:
+    """build/GFEE01/config.json present but the obj tree it names is gone or
+    incomplete (class 7). The never-delete rule is prose (verify SKILL.md);
+    deleting obj does NOT re-split: the split rule keys on config.json, not
+    obj (`build build/GFEE01/config.json: split config/GFEE01/config.yml`),
+    so the loss surfaces later, unnamed. Named here instead, with the
+    restore recipe. No config.json = a fresh or never-split tree:
+    legitimate, ninja splits it."""
+    path = root / "build/GFEE01/config.json"
+    if not path.exists():
+        return None
+    try:
+        units = json.loads(path.read_text())["units"]
+    except (ValueError, KeyError) as e:
+        return (f"{path} is unreadable ({e}): the unit objects it names "
+                f"cannot be checked\n    fix: restore with rm "
+                f"build/GFEE01/config.json && ninja "
+                f"build/GFEE01/config.json")
+    missing = [o for o in (u.get("object", "") for u in units)
+               if not o or not (root / o).exists()]
+    if not missing:
+        return None
+    shown = ", ".join(missing[:5])
+    if len(missing) > 5:
+        shown += f", +{len(missing) - 5} more"
+    return (f"build/GFEE01/config.json names {len(units)} unit object(s) "
+            f"but {len(missing)} are missing from build/GFEE01/obj: {shown}\n"
+            f"    fix: deleting build/GFEE01/obj does NOT re-split: the "
+            f"split rule keys on config.json, not obj (build.ninja `build "
+            f"build/GFEE01/config.json: split config/GFEE01/config.yml`; "
+            f"never-delete rule, verify SKILL.md). Restore the reference "
+            f"objects: rm build/GFEE01/config.json && ninja "
+            f"build/GFEE01/config.json")
 
 
 def symbols_grammar_check(root: Path) -> list[str]:

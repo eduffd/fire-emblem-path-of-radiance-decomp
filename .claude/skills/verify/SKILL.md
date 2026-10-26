@@ -91,6 +91,10 @@ Build-state rules:
   rm -f build/GFEE01/config.json && ninja build/GFEE01/config.json && ninja build/GFEE01/main.dol
   ```
 
+  Deleting obj alone never re-splits (the split rule keys on config.json):
+  the always-on obj preflight (`tools/fe9/check.py obj_reference_error`,
+  ninja CHECK step and gate lane 2) names the shape and this recipe.
+
 - `build.ninja` older than `configure.py`: run `python3 configure.py`.
 - The build directory is shared state. Never run two build sessions in the
   same checkout; create a worktree instead:
