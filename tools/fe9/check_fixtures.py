@@ -25,6 +25,9 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
   obj      build/GFEE01/obj is deletable and nothing re-splits it: the split
            rule keys on config.json, so an obj-only deletion is named with
            the restore recipe instead of surfacing later, unnamed
+  vintage  a pin both candidates compile identically (the P7 incident) was
+           prose-only since pass 2 V6; the refusal is a pure verdict, so
+           equal SHA-1s exit 2 named with no toolchain on the lane
 
 Each case asserts the live tree is clean too, so a stricter check cannot
 be shipped while the real config fails it.
@@ -326,6 +329,52 @@ def check_obj():
     return ("obj-only deletion named with the split-rule shape and the "
             "restore recipe; a complete obj tree and a config.json-less "
             "tree pass; the live obj tree is complete")
+def check_vintage():
+    import tomllib
+
+    from tools.fe9 import vintage
+
+    raw = tomllib.loads((REPO / UNITS).read_text())
+    g = raw.get("vintage", {}).get("canary")
+    _require(g is not None, "units.toml lost [vintage.canary]")
+    for field in ("source", "mw_version", "expected_sha1"):
+        _require(field in g, f"[vintage.canary] lost {field}")
+    _require((REPO / g["source"]).exists(), "the canary probe source is gone")
+    g2, lib, _ = vintage._canary_lib(REPO)
+    _require(lib["mw_version"] == g2["mw_version"],
+             f"the pin ({g2['mw_version']}) and the game lib "
+             f"({lib['mw_version']}) disagree")
+    # The P7 refusal is pure verdict logic, so the lane proves it with no
+    # toolchain (CI is dumpless; wibo is x86-only): two equal object SHA-1s
+    # mean the pin separates nothing and must not be dispatched on.
+    code, msg = vintage._discriminate_verdict("a" * 40, "a" * 40,
+                                              "GC/2.5 + game flags",
+                                              "GC/2.6 + game flags")
+    _require(code == 2, f"equal object SHA-1s did not refuse: exit {code}")
+    for needle in ("a" * 40, "GC/2.5", "GC/2.6", "must not be dispatched on"):
+        _require(needle in msg, f"the refusal lacks {needle!r}: {msg}")
+    code, msg = vintage._discriminate_verdict("a" * 40, "b" * 40,
+                                              "GC/2.7 + game flags",
+                                              "GC/2.5 + game flags")
+    _require(code == 0 and "DISCRIMINATES" in msg,
+             f"differing object SHA-1s were not dispatchable: {code} {msg}")
+    import configure
+
+    config = configure.build_config(configure.parser.parse_args([]))
+    mw, _, label = vintage._candidate_vintage(REPO, config, "GC/2.5")
+    _require(mw == "GC/2.5" and label == "GC/2.5 + game flags",
+             f"a bare mw_version did not resolve to the game flags: "
+             f"{mw} {label}")
+    try:
+        vintage._candidate_vintage(REPO, config, "GC/2.5@nosuchlib")
+    except SystemExit as e:
+        _require("nosuchlib" in str(e),
+                 f"an unknown candidate lib was not named: {e}")
+    else:
+        raise AssertionError("an unknown candidate lib was accepted")
+    return ("equal SHA-1s refuse named (exit 2, both vintages + the SHA-1), "
+            "differing SHA-1s dispatch; the live pin, probe, and candidate "
+            "grammar hold")
 
 
 FIXTURES = [
@@ -336,6 +385,7 @@ FIXTURES = [
     ("ctors", check_ctors),
     ("obj", check_obj),
     ("resolve", check_resolve),
+    ("vintage", check_vintage),
 ]
 
 
