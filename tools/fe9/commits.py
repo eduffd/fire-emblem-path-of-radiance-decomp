@@ -14,8 +14,8 @@ re-declares the key or the forms.
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
 incremental ninja, then replays CI's cheap lanes (decisions, configure,
 docgen, cli help, slice fixtures, ctors fixtures, gate fixtures, o2dol
-fixtures, fleet fixtures, model fixtures, check fixtures, merge
-fixtures, commit fixtures), so a
+fixtures, model fixtures, check fixtures, fleet fixtures, merge
+fixtures, lesson fixtures, commit fixtures), so a
 claim CI would reject is rejected here first. A `wip` claim runs
 configure only: the absent-source guard, not a verdict. CI stays the
 independent remote verdict (the W2 verify job).

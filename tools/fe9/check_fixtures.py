@@ -329,6 +329,8 @@ def check_obj():
     return ("obj-only deletion named with the split-rule shape and the "
             "restore recipe; a complete obj tree and a config.json-less "
             "tree pass; the live obj tree is complete")
+
+
 def check_vintage():
     import tomllib
 
