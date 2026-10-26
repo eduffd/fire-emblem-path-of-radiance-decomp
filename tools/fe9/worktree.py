@@ -192,6 +192,15 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         dump_mode = "symlink"
         validate_dump(dump)
     _link_tools(wt, root)
+    # A reused worktree carries a stale build/GFEE01/config.json from its
+    # previous base; dtk only regenerates it when absent, so units registered
+    # since then silently vanish from build.ninja (row 723). Delete it and
+    # let warm() re-split; build/GFEE01/obj is never touched (dtk reference
+    # objects). A fresh worktree has no config.json yet, so this is a no-op.
+    stale_config = wt / "build" / "GFEE01" / "config.json"
+    if stale_config.exists():
+        stale_config.unlink()
+        print("  dropped stale build/GFEE01/config.json (regenerates on warm)")
     # C5: a warm worktree invites an immediate commit; hooks are not a
     # hint. commits.install is idempotent and prints its own line.
     try:
