@@ -24,11 +24,20 @@ The pin is reproducible across worktrees: the source path is passed to
 mwcceppc relative to the repo root and the output path is not embedded in
 the object (DECISIONS row 114).
 
+`--discriminate CANDIDATE` compiles the probe under the pinned vintage
+and the candidate and refuses (exit 2) when the two object SHA-1s are
+equal: a pin whose candidates compile identically does not separate
+anything and must not be dispatched on (the P7 incident, prose-only
+since pass 2 V6). A candidate is `mw_version` (the pin's own flags) or
+`mw_version@lib` (another lib's flag set), so both row-114 axes —
+wrong compiler and wrong flags — are expressible.
+
 Usage:
   python3 -m tools.fe9.vintage [MODULE]     banner check; all modules if
                                             omitted; exit 0 only if no
                                             MISMATCH
   python3 -m tools.fe9.vintage --canary     canary compile probe
+  python3 -m tools.fe9.vintage --discriminate CANDIDATE
 """
 import hashlib
 import shlex
@@ -140,7 +149,25 @@ def _canary_config(root: Path) -> dict:
     return g
 
 
-def canary_check(root: Path) -> int:
+def _compile_probe(root: Path, mw_version: str, cflags: list,
+                   src: Path) -> tuple[str, float]:
+    with tempfile.TemporaryDirectory(prefix="fe9-canary-") as tmpdir:
+        out = Path(tmpdir) / "canary.o"
+        # dtk stores cflags as "flag value" elements ("-proc gekko"); shlex
+        # expands them (and the quoted pragmas) into real argv tokens.
+        flags = [tok for f in cflags for tok in shlex.split(f)]
+        cmd = (["build/tools/wibo",
+                f"build/compilers/{mw_version}/mwcceppc.exe",
+                *flags, "-c", str(src.relative_to(root)), "-o", str(out)])
+        t0 = time.monotonic()
+        rc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+        if rc.returncode != 0 or not out.exists():
+            sys.exit(f"canary compile failed under {mw_version}:\n"
+                     f"{rc.stdout}\n{rc.stderr}")
+        return hashlib.sha1(out.read_bytes()).hexdigest(), time.monotonic() - t0
+
+
+def _canary_lib(root: Path) -> tuple[dict, dict]:
     g = _canary_config(root)
     import configure
 
@@ -150,22 +177,53 @@ def canary_check(root: Path) -> int:
         sys.exit(f"units.toml pins canary mw_version {g['mw_version']} but "
                  f"configure.py builds game with {lib['mw_version']}: "
                  f"re-pin the canary (P3) or fix the lib")
+    return g, lib, config
+
+
+def _candidate_vintage(root: Path, config, spec: str) -> tuple[str, list, str]:
+    """A candidate is `mw_version` (the pin's own flags) or `mw_version@lib`
+    (another lib's flag set). Row 114 measured a wrong-compiler and a
+    wrong-flags discriminator, so a candidate must reach both axes."""
+    mw, _, libname = spec.partition("@")
+    if not mw:
+        sys.exit(f"empty mw_version in candidate {spec!r}: use "
+                 f"mw_version or mw_version@lib")
+    if libname:
+        lib = next((l for l in config.libs if l["lib"] == libname), None)
+        if lib is None:
+            names = ", ".join(sorted({l["lib"] for l in config.libs}))
+            sys.exit(f"no lib named {libname!r} in configure.py "
+                     f"(have: {names})")
+        label = f"{mw} + {libname} flags"
+    else:
+        lib = _game_lib(config)
+        label = f"{mw} + game flags"
+    if not (root / f"build/compilers/{mw}/mwcceppc.exe").exists():
+        have = sorted(p.name for p in (root / "build/compilers").iterdir())
+        sys.exit(f"no compiler at build/compilers/{mw}/mwcceppc.exe "
+                 f"(have: {', '.join(have)})")
+    return mw, lib["cflags"], label
+
+
+def _discriminate_verdict(pinned_sha: str, cand_sha: str, pinned_v: str,
+                          cand_v: str) -> tuple[int, str]:
+    """The pure verdict, so the check-fixtures lane can prove the P7
+    refusal without a toolchain (CI is dumpless; wibo is x86-only)."""
+    if pinned_sha == cand_sha:
+        return 2, (f"NOT DISPATCHABLE: {pinned_v} and {cand_v} compile the "
+                   f"probe to the same object (both SHA-1 {pinned_sha}): "
+                   f"the pin does not separate the candidates and must not "
+                   f"be dispatched on; change the probe shape and record "
+                   f"the non-discriminating result")
+    return 0, (f"DISCRIMINATES: {pinned_v} = {pinned_sha}, {cand_v} = "
+               f"{cand_sha}: the pin separates the candidates and is "
+               f"dispatchable")
+
+
+def canary_check(root: Path) -> int:
+    g, lib, _ = _canary_lib(root)
     src = root / g["source"]
-    with tempfile.TemporaryDirectory(prefix="fe9-canary-") as tmpdir:
-        out = Path(tmpdir) / "canary.o"
-        # dtk stores cflags as "flag value" elements ("-proc gekko"); shlex
-        # expands them (and the quoted pragmas) into real argv tokens.
-        flags = [tok for f in lib["cflags"] for tok in shlex.split(f)]
-        cmd = (["build/tools/wibo",
-                f"build/compilers/{g['mw_version']}/mwcceppc.exe",
-                *flags, "-c", str(src.relative_to(root)), "-o", str(out)])
-        t0 = time.monotonic()
-        rc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
-        if rc.returncode != 0 or not out.exists():
-            sys.exit(f"canary compile failed under {g['mw_version']}:\n"
-                     f"{rc.stdout}\n{rc.stderr}")
-        got = hashlib.sha1(out.read_bytes()).hexdigest()
-    dt = time.monotonic() - t0
+    got, dt = _compile_probe(root, lib["mw_version"], lib["cflags"], src)
     if got == g["expected_sha1"]:
         print(f"canary OK: {g['mw_version']} object SHA-1 matches the pin "
               f"({got}) in {dt:.1f}s")
@@ -177,6 +235,28 @@ def canary_check(root: Path) -> int:
     return 1
 
 
+def discriminate_check(root: Path, candidate: str) -> int:
+    g, lib, config = _canary_lib(root)
+    cand_mw, cand_flags, cand_label = _candidate_vintage(root, config,
+                                                         candidate)
+    src = root / g["source"]
+    pinned_sha, dt1 = _compile_probe(root, lib["mw_version"], lib["cflags"],
+                                     src)
+    if pinned_sha != g["expected_sha1"]:
+        print(f"canary MISMATCH: compiled {pinned_sha}, expected "
+              f"{g['expected_sha1']}")
+        print("    the toolchain is not the sealed vintage: the pin cannot "
+              "be discriminated until --canary passes")
+        return 1
+    cand_sha, dt2 = _compile_probe(root, cand_mw, cand_flags, src)
+    code, msg = _discriminate_verdict(pinned_sha, cand_sha,
+                                      f"{lib['mw_version']} + game flags",
+                                      cand_label)
+    print(msg)
+    print(f"    probe compiles: {dt1 + dt2:.1f}s total")
+    return code
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     ap = cli.parser("vintage", __doc__.splitlines()[0])
@@ -184,7 +264,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="SDK/MSL modules to banner-check (default: all)")
     ap.add_argument("--canary", action="store_true",
                     help="compile the canary probe and compare its SHA-1")
+    ap.add_argument("--discriminate", metavar="CANDIDATE",
+                    help="compile the probe under the pin and CANDIDATE "
+                         "(mw_version or mw_version@lib); exit 2 when both "
+                         "objects match")
     args = ap.parse_args(argv)
+    if args.discriminate:
+        return discriminate_check(_ROOT, args.discriminate)
     if args.canary:
         return canary_check(_ROOT)
     mismatches, checked = banner_check(_ROOT, args.modules)
