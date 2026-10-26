@@ -1,0 +1,5 @@
+game/cover.s:
+	.text       start:0x80030000 end:0x80030200
+
+game/cover_a.s:
+	.text       start:0x80030200 end:0x80030400

@@ -27,7 +27,11 @@ Evidence lands in `.verify/gate-<name>-<timestamp>/` (`lane-*.txt` +
 
 `LANE_RULES` in `gate.py` is the only lane list. Each lane's rule string sits
 beside the function that enforces it, so a prose copy cannot drift from the
-code. Read a lane's definition with:
+code. A PASS is a verdict only over what the lane examined: the runner
+carries each lane's `observed` input count and converts a PASS with zero
+examined inputs into a named vacuous FAIL, so an empty relink log or an
+empty model join cannot ride through as a pass. Read a lane's definition
+with:
 
 ```sh
 python3 -c "from tools.fe9 import gate; print(gate.LANE_RULES[7])"

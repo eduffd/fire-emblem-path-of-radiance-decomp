@@ -1,0 +1,2 @@
+game/carved.c:
+	.text       start:0x80010000 end:0x80010100

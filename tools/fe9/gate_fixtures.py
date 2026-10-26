@@ -6,23 +6,40 @@ to run and the verdict each must give. The runner copies the tree to a temp
 dir, points the gate module at the copy, and runs the real lane code: no
 build, no dump, sub-second, cheap CI lane.
 
-One seam is stood in: _registered_sources reads the unit->language map
-from configure.py registrations, which only exist in a real repo. Fixtures
-carry src_ext.tsv (report stem -> extension) and the runner parses each
-extension into the same Source type.
+Two seams are stood in, both reading what only exists in a real repo:
+_registered_sources (and its second import site, model.unit's
+registered_sources, which the lane-3 model join calls) read the
+unit->language map from configure.py registrations. Fixtures carry
+src_ext.tsv (report stem -> extension) and the runner parses each
+extension into the same Source type; an empty src_ext.tsv is the
+zero-registered join. A fixture that needs registered asm claims to
+carry a verdict adds the synthetic seal pair build/GFEE01/main.dol +
+config/GFEE01/build.sha1 (matching = relink-proven, mismatched = not
+proven); a spec's "relink_log" seeds lane 6's context ("absent" drops
+the key the way a raised lane 2 does).
 Everything downstream (carve math, claim-range crediting, lane verdicts)
 is production code. Fixture report.json files are force-added (git add -f):
 the global build/ ignore would otherwise drop them from fresh checkouts.
 
 The defect list (DECISIONS row 285; fixes 229332a b93fa59 e675958 8d4317d
-490b706) and the fixture pinning each:
+490b706; pass5 U8) and the fixture pinning each:
 
   carve-conserved      1 double report.stem prefixing (lane 4/7 false FAIL)
   base-build-failure   2 lane-1 failure destroyed the verdict (crash)
   missing-report       3 no named SKIP on lanes 4/7 (traceback instead)
-  claim-size-credit    4 matched_code vs claim-size metric mix (row 200)
+  claim-size-credit    4 matched_code vs claim-size metric mix (row 200);
+                         also pins the verdict line surfacing the
+                         absorbed asm-fuzzy total
   zero-overlap-c-leak  5 a .c with a non-overlapping claim silently
                          rescued a real regression
+  relink-evidence-missing  6 a missing relink log scanned as "" and
+                         PASSed (lane 2 raised, gate.py:285)
+  vacuous-empty-log    runner: a PASS that examined 0 inputs (Lane.observed)
+                         is a named vacuous FAIL, never a verdict
+  zero-registered-units  3 a model join with zero registered units
+                         printed all-zero counts and passed
+  unproven-asm-credit  4 carve credit without RELINK_PROVEN: a drifted
+                         seal's asm claim absorbed a real loss
 
 Proof protocol: with the production fix toggled back out, the target
 fixture goes red; green on the pristine tree. The suite also runs red
@@ -52,6 +69,7 @@ import time
 from pathlib import Path
 
 from tools.fe9 import cli, gate, report
+from tools.fe9.model import unit as unit_model
 from tools.fe9.model.language import Source, parse_source
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "gate"
@@ -245,10 +263,12 @@ def _hostile_lanes(fx: Path) -> tuple[bool, str]:
 def _patch_gate(tmp: Path) -> dict:
     saved = {k: getattr(gate, k) for k in GATE_GLOBALS}
     saved["_rs"] = gate.__dict__.get("_registered_sources")
+    saved["_unit_rs"] = unit_model.registered_sources
     gate.ROOT = tmp
     for k, rel in GATE_RELPATHS.items():
         setattr(gate, k, tmp / rel)
     gate._registered_sources = lambda: _sources(tmp)
+    unit_model.registered_sources = lambda: _sources(tmp)
     return saved
 
 
@@ -260,6 +280,7 @@ def _unpatch_gate(saved: dict) -> None:
         gate.__dict__.pop("_registered_sources", None)
     else:
         gate._registered_sources = rs
+    unit_model.registered_sources = saved["_unit_rs"]
 
 
 def _check(exp: dict, lane) -> tuple[bool, str]:
@@ -296,13 +317,15 @@ def _run_fixture(fx: Path) -> tuple[bool, str]:
         ctx = {"base": BASE_REF, "wt": tmp / spec["wt"],
                "wt_mode": "fixture",
                "report": report.Report.load(tmp / "build/GFEE01/report.json"),
-               "relink_log": ""}
+               "relink_log": spec.get("relink_log", "")}
+        if ctx["relink_log"] == "absent":
+            ctx.pop("relink_log")
         lines = [f"fixture {fx.name}: {spec['defect']}"]
         ok = True
         for exp in spec["expect"]:
             lane = None
             try:
-                lane = getattr(gate, exp["lane"])(ctx)
+                lane = gate._observed_check(getattr(gate, exp["lane"])(ctx))
                 good, msg = _check(exp, lane)
             except Exception as e:
                 good, msg = False, f"RAISED {type(e).__name__}: {e}"
