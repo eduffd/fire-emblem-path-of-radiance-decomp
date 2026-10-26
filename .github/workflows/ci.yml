@@ -199,6 +199,29 @@ jobs:
           path: .verify/
           if-no-files-found: ignore
 
+  # Cheap dumpless lane: replays the row-690 o2dol misread (a capped diff
+  # printout recorded as the total) against the real diff code. No build,
+  # no dump.
+  o2dol-fixtures:
+    name: o2dol fixture replay (row-690 misread)
+    runs-on: [self-hosted, ARM64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Replay o2dol diff fixtures
+        run: python3 -m tools.fe9.o2dol_fixtures
+
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: o2dol-fixture-evidence
+          path: .verify/
+          if-no-files-found: ignore
+
   # Cheap dumpless lane: replays the carve-registration fixtures (issue 62).
   slice-fixtures:
     name: carve registration fixture replay
