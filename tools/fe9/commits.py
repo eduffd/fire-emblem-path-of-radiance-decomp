@@ -134,6 +134,9 @@ HOOK_CHECKS = (
     Check("merge-fixtures",
           (sys.executable, "-m", "tools.fe9.merge_fixtures"),
           "fix the merge case the fixture names"),
+    Check("lesson-fixtures",
+          (sys.executable, "-m", "tools.fe9.lesson_fixtures"),
+          "fix the lesson citation the fixture names"),
 )
 
 
@@ -363,7 +366,8 @@ def hook(root: Path, msg_file: str) -> int:
                     if head is not None:
                         texts[rel] = head
             cite_errs = (decisions.citation_errors(root, rows, texts)
-                         + decisions.self_citation_errors(rows))
+                         + decisions.self_citation_errors(rows)
+                         + decisions.lesson_errors(root, rows, texts))
             if not pure_append:
                 # A mid-file edit or deletion renumbers every row after
                 # it. Admitted only when the rewritten log is fully valid
