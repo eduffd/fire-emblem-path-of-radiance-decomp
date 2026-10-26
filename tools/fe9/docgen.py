@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Regenerate the volatile doc slots of dol-relink-identity.md and the
-README.md status block (PT3/V4).
+"""Regenerate the volatile doc slots of dol-relink-identity.md (PT3/V4).
 
 One owner per fact: the documented-delta slot comes from units.toml plus
 the DOL section table, the gate evidence-dir slot from gate.py's own
-format string, the o2dol behavior slot from o2dol.py's mask table, and
-the README status block from the status model (tools.fe9.status
-render_readme). Only text between a slot's markers is rewritten;
-narrative prose is never touched.
+format string, and the o2dol behavior slot from o2dol.py's mask table.
+Only text between a slot's markers is rewritten; narrative prose is
+never touched. The README carries no generated slot (the status block
+was deleted in pass-5 U4; a build writing a tracked file collides with
+the commit hook's tree-identity rule).
 
 Usage:
   python3 -m tools.fe9.docgen           # regenerate slots in place
@@ -114,33 +114,17 @@ def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
             + "\n".join(f"- {n}" for n in names)), None
 
 
-def _readme_status_slot(root: Path) -> tuple[str | None, str | None]:
-    """The README.md status block, from the status model (render_readme).
-    Skipped while report.json is absent: there is nothing to check
-    against on a tree that has never been built."""
-    from tools.fe9 import status
-    rep = root / "build/GFEE01/report.json"
-    if not rep.exists():
-        return None, f"no {rep} (build first: ninja build/GFEE01/report.json)"
-    return status.render_readme(status.derive(root)), None
-
-
 def _slot(slot: str) -> tuple[str, str]:
     return (f"<!-- docgen:{slot}:start -->", f"<!-- docgen:{slot}:end -->")
 
 
 # (path, [(label, start marker, end marker, generator)], fix command).
-# The README status slot keeps the historical status:start/end markers;
 # --check names the regen command for each stale slot.
 TARGETS = [
     (FEATURE,
      [("documented-deltas", *_slot("documented-deltas"), _deltas_slot),
       ("gate-evidence-dir", *_slot("gate-evidence-dir"), _gate_slot),
       ("o2dol-behavior", *_slot("o2dol-behavior"), _o2dol_slot)],
-     "python3 -m tools.fe9.docgen"),
-    (Path("README.md"),
-     [("status", "<!-- status:start -->", "<!-- status:end -->",
-       _readme_status_slot)],
      "python3 -m tools.fe9.docgen"),
 ]
 

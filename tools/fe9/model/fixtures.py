@@ -82,7 +82,6 @@ from tools.fe9.model.render import (
     brief_sections,
     dispatch_brief,
     progress_lines,
-    readme_block,
 )
 from tools.fe9.model.unit import load as load_units
 from tools.fe9.model.unit import resolve
@@ -391,21 +390,7 @@ def check_render():
     _require(any("REPORT STALE" in line and "1 edges pending" in line
                  for line in stale_lines),
              "stale report is not named with its oracle evidence")
-
-    block = readme_block(p)
-    _require("C/C++ predicate share" in block and "basis" in block,
-             "README block has no predicate share with a basis")
-    _require("AUTO backlog" in block, "README block has no AUTO backlog")
-    _require(f"{p.classes.partial:,} partial "
-             f"({p.classes.partial_proven:,} relink-proven)" in block,
-             "README does not dispose the partial class by verdict")
-    _require("Matched code:" not in block,
-             "README reintroduced the DOL headline")
-    for line in block.splitlines():
-        if "%" in line:
-            _require("basis" in line, f"bare percent in README: {line}")
-    return ("one labeled progress block; every percent carries its basis; "
-            "README has the predicate, C share, and AUTO backlog")
+    return "one labeled progress block; every percent carries its basis"
 
 
 def check_unit():
