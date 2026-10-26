@@ -24,8 +24,6 @@ build graph, not by clocks.
   still `verdict: relink-proven` under a matching seal. All of these
   resolve: the TU-path key (`DolphinSDK/AI.c` or its bare stem `AI`), a
   VMA (`0x8021371C`), or a symbol name (`AIInit`).
-- `python3 -m tools.fe9.docgen` regenerates the README status block
-  through `render.readme_block`. Never hand-edit that block.
 
 ## How to verify live
 
@@ -37,9 +35,7 @@ build graph, not by clocks.
    confirm the REPORT STALE line names `ninja build/GFEE01/report.json`.
    The old mtime heuristic is gone; the `ninja -n` oracle is the only
    staleness signal (falsified the mtime bless-a-stale-report case, W1).
-3. Confirm the README block and the status screen agree. Both render the
-   same `Progress` value; disagreement is a defect.
-4. Run `python3 -m tools.fe9.status --unit DolphinSDK/THPMovieEngine/fn_80243FB8.s`.
+3. Run `python3 -m tools.fe9.status --unit DolphinSDK/THPMovieEngine/fn_80243FB8.s`.
    It must print `claim: registered`, `measure: partial 98.741% fuzzy
    (0 of 2,764 matched_code bytes)`, and `verdict: relink-proven`; no
    surface prints `state:` or

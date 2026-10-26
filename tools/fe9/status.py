@@ -444,11 +444,6 @@ def render_text(model: Status) -> str:
     return "\n".join(out)
 
 
-def render_readme(model: Status) -> str:
-    """The README status-block body, between the docgen markers."""
-    return render.readme_block(model.progress)
-
-
 def run(root: Path, json_out: bool = False,
         unit: str | None = None) -> None:
     if unit:
