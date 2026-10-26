@@ -40,7 +40,7 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import cli, dol, inputs, report, worktree
+from tools.fe9 import check, cli, dol, inputs, report, worktree
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
@@ -121,6 +121,10 @@ def lane1_base_build(ctx) -> Lane:
 
 
 def lane2_dol_identity(ctx) -> Lane:
+    obj_err = check.obj_reference_error(ROOT)
+    if obj_err is not None:
+        return Lane(2, "FAIL", "obj preflight: build/GFEE01/obj does not "
+                               "match build/GFEE01/config.json", obj_err)
     if not DOL_CHECK.exists():
         return Lane(2, "FAIL", f"missing {DOL_CHECK}")
     rc, out = sh([sys.executable, DOL_CHECK, "--relink"])

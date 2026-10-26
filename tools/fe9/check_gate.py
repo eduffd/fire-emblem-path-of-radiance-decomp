@@ -21,7 +21,9 @@ from pathlib import Path
 # ninja runs this as a script (tools/fe9/ on sys.path), not as a module.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.fe9 import cli
+from tools.fe9.check import obj_reference_error
 
+ROOT = Path(__file__).resolve().parents[2]
 NAMED_FIX = ("build/GFEE01/main.dol changed since seal; "
              "run .claude/skills/verify/scripts/dol_check.py --relink; "
              "if PASS, re-seal with python3 -m tools.fe9.seal")
@@ -59,6 +61,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if not args.checkfile.exists():
         ap.error(f"checkfile {args.checkfile} not found")
+    obj_err = obj_reference_error(ROOT)
+    if obj_err is not None:
+        print(obj_err)
+        print("ninja: CHECK failed: obj preflight (restore recipe above)")
+        return 1
     failures = check(args.checkfile)
     if failures:
         print("\n".join(failures))

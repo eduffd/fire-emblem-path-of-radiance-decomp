@@ -22,6 +22,9 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            the last row silently; the resolver now refuses and lists every
            candidate. This is an edit-time read: it must answer without a
            built report.json, which is how CI's dumpless lane runs it
+  obj      build/GFEE01/obj is deletable and nothing re-splits it: the split
+           rule keys on config.json, so an obj-only deletion is named with
+           the restore recipe instead of surfacing later, unnamed
 
 Each case asserts the live tree is clean too, so a stricter check cannot
 be shipped while the real config fails it.
@@ -29,6 +32,7 @@ be shipped while the real config fails it.
 Usage: python3 -m tools.fe9.check_fixtures [name ...]
 """
 import importlib.util
+import json
 import sys
 import tempfile
 import time
@@ -294,12 +298,43 @@ def check_resolve():
             "resolves uniquely")
 
 
+def check_obj():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        build = root / "build/GFEE01"
+        (build / "obj").mkdir(parents=True)
+        (build / "config.json").write_text(json.dumps(
+            {"units": [{"object": f"build/GFEE01/obj/unit{i}.o"}
+                       for i in range(3)]}))
+        (build / "obj" / "unit0.o").write_bytes(b"\0")
+        err = check.obj_reference_error(root)
+        _require(err is not None and "does NOT re-split" in err
+                 and "keys on config.json" in err
+                 and "rm build/GFEE01/config.json && ninja "
+                     "build/GFEE01/config.json" in err,
+                 f"an obj-only deletion was not named with the restore "
+                 f"recipe: {err}")
+        for i in (1, 2):
+            (build / "obj" / f"unit{i}.o").write_bytes(b"\0")
+        _require(check.obj_reference_error(root) is None,
+                 "a complete obj tree was refused")
+        (build / "config.json").unlink()
+        _require(check.obj_reference_error(root) is None,
+                 "a fresh tree without config.json was refused")
+    live = check.obj_reference_error(REPO)
+    _require(live is None, f"the live obj tree fails its own preflight: {live}")
+    return ("obj-only deletion named with the split-rule shape and the "
+            "restore recipe; a complete obj tree and a config.json-less "
+            "tree pass; the live obj tree is complete")
+
+
 FIXTURES = [
     ("units", check_units),
     ("symbols", check_symbols),
     ("config", check_config),
     ("flip", check_flip),
     ("ctors", check_ctors),
+    ("obj", check_obj),
     ("resolve", check_resolve),
 ]
 
