@@ -23,14 +23,22 @@ matched bytes, the classes sum to the registered units, and the tiling
 delta is the relocated-word difference. The render case pins one labeled
 progress block with a basis on every percent. The unit case pins the three
 axes on the live contradiction: fn_80243FB8 is registered, measures partial
-98.741% with 0 of 2,764 bytes, and is relink-proven.
+98.741% with 0 of 2,764 bytes, and is relink-proven. The counts case
+replaces the moving pins with cross-derivations: each disposition count
+must equal the count its own registry derives (configure.py Object rows,
+units.toml status entries), a mismatch naming old->new counts and the units
+responsible, and a synthetic join whose counts moved but whose registries
+agree stays green. The landing-time repin churn (1c734b9, 0ce02ff,
+ebea793) hand-edited a want-text at every landing, verifying nothing.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,progress,render,unit,gate,policy,json]
+       [--only ids,language,splits,measure,progress,render,unit,counts,gate,policy,json]
 """
 import sys
 import time
+from collections import Counter
 from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
 
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -44,6 +52,7 @@ from tools.fe9.model.ids import (
     SourcePath,
     UnitId,
     Vma,
+    report_stem,
 )
 from tools.fe9.model.language import (
     AsmSource,
@@ -64,9 +73,11 @@ from tools.fe9.model.measure import (
 )
 from tools.fe9.model.parse import (
     ParseError,
+    load_annotations,
     parse_splits_text,
     read_splits,
     registered_sources,
+    unclaimable_annotations,
 )
 from tools.fe9.model.policy import (
     POLICY_PATH,
@@ -83,6 +94,7 @@ from tools.fe9.model.render import (
     dispatch_brief,
     progress_lines,
 )
+from tools.fe9.model.unit import Unit, UnitSet
 from tools.fe9.model.unit import load as load_units
 from tools.fe9.model.unit import resolve
 from tools.fe9.model.verdict import (
@@ -284,7 +296,6 @@ def check_splits():
 
 
 def _report_unit(fuzzy, matched, total, auto=False, source="src/a.c"):
-    from types import SimpleNamespace
     return SimpleNamespace(
         fuzzy_match_percent=fuzzy, matched_code=matched, total_code=total,
         auto_generated=auto, source_path=source)
@@ -396,16 +407,8 @@ def check_render():
 def check_unit():
     us, rep = _live_units()
     registered = us.by_disposition(Disposition.REGISTERED)
-    _require(len(registered) == 1362,
-             f"registered units {len(registered)}, want 1,362")
     _require(not hasattr(rep, "claimed"),
              "report.claimed is back; the unit join is the claim owner")
-    for disposition, want in ((Disposition.AUTO, 2), (Disposition.PARKED, 26),
-                              (Disposition.DEAD, 11),
-                              (Disposition.UNCLAIMABLE, 2)):
-        got = len(us.by_disposition(disposition))
-        _require(got == want,
-                 f"{disposition.value} units {got}, want {want}")
 
     by = {str(u.name): u for u in us.units}
     u = by["DolphinSDK/THPMovieEngine/fn_80243FB8.s"]
@@ -457,10 +460,103 @@ def check_unit():
              f"{None if res is None else (res.unit.name, res.how)}")
     _require(resolve(us, "fn_8002CBDC", {}) is None,
              "a symbol name resolved without a symbols table")
-    return ("1,327 registered relink-proven; fn_80243FB8 registered, "
-            "partial 98.741% fuzzy (0 of 2,764 matched_code bytes), "
-            "relink-proven; parked/dead/"
+    return (f"{len(registered):,} registered relink-proven; fn_80243FB8 "
+            "registered, partial 98.741% fuzzy (0 of 2,764 matched_code "
+            "bytes), relink-proven; parked/dead/"
             "unclaimable by-design; one resolver reaches it five ways")
+
+
+def _count_unit(name, disposition, region):
+    regions = () if disposition is Disposition.DEAD else (region,)
+    return Unit(UnitId(name), Claim(disposition, regions), None,
+                Unmeasured(UnmeasuredReason.NO_SOURCE), UnitVerdict.BY_DESIGN)
+
+
+def _cross_counts(us, splits, config, ann, unclaimable):
+    """The moving count pins as cross-derivations: each join count must
+    equal the count its own registry derives (configure.py Object rows,
+    units.toml status entries), so a registry change moves both sides and
+    no landing can absorb tree movement by editing a want-text. A mismatch
+    names old->new counts and the units responsible."""
+    rows = [report_stem(o.name) for lib in config.libs
+            for o in lib["objects"] if o.completed]
+    registered = set(rows)
+    claimed = {name for name in splits if report_stem(name) in registered}
+    parked = {name for name, e in ann.items()
+              if e.get("status") == "parked" and name in splits
+              and name not in claimed}
+    dead = {name for name, e in ann.items()
+            if e.get("status") == "dead" and name not in splits}
+    auto = set(splits) - claimed - parked
+    want = {
+        "registered": (len(rows), registered, "configure.py"),
+        "parked": (len(parked), parked, "units.toml"),
+        "auto": (len(auto), auto, "splits.txt"),
+        "dead": (len(dead), dead, "units.toml"),
+        "unclaimable": (len(unclaimable), set(unclaimable), "units.toml"),
+    }
+    got = {
+        "registered": {report_stem(str(u.name)) for u in
+                       us.by_disposition(Disposition.REGISTERED)},
+        "parked": {str(u.name) for u in us.by_disposition(Disposition.PARKED)},
+        "auto": {str(u.name) for u in us.by_disposition(Disposition.AUTO)},
+        "dead": {str(u.name) for u in us.by_disposition(Disposition.DEAD)},
+        "unclaimable": {str(u.name) for u in
+                        us.by_disposition(Disposition.UNCLAIMABLE)},
+    }
+    for label, (count, names, src) in want.items():
+        joined = got[label]
+        if count == len(joined) and names == joined:
+            continue
+        parts = [f"{n}: {src} lists it, the join does not claim it"
+                 for n in sorted(names - joined)]
+        parts += [f"{n}: the join claims it, {src} does not list it"
+                  for n in sorted(joined - names)]
+        if not parts:
+            parts = [f"{n}: configure.py declares {c} Object rows for it"
+                     for n, c in sorted(Counter(rows).items()) if c > 1]
+        raise AssertionError(f"{label} {count}->{len(joined)}: "
+                             + "; ".join(parts))
+
+
+def check_counts():
+    """The live join's disposition counts against the registries, plus a
+    synthetic join whose counts moved but whose registries agree: under
+    the hand-typed pins that state was RED at every landing and the fix
+    was the want-text edit itself (1c734b9, 0ce02ff, ebea793)."""
+    us, _ = _live_units()
+    _cross_counts(us, read_splits(SPLITS), _config(),
+                  load_annotations(REPO), unclaimable_annotations(REPO))
+
+    region = Region(".text", 0x80001000, 0x80001010)
+    splits = {"game/a.c": (region,), "game/b.s": (region,),
+              "game/c.s": (region,), "game/d.c": (region,)}
+    config = SimpleNamespace(libs=[{"objects": [
+        SimpleNamespace(name="game/a.c", completed=True),
+        SimpleNamespace(name="game/b.s", completed=True),
+    ]}])
+    ann = {"game/c.s": {"status": "parked"},
+           "game/gone.c": {"status": "dead"}}
+    unclaimable = {".init_gap": {}}
+    units = (_count_unit("game/a.c", Disposition.REGISTERED, region),
+             _count_unit("game/b.s", Disposition.REGISTERED, region),
+             _count_unit("game/c.s", Disposition.PARKED, region),
+             _count_unit("game/d.c", Disposition.AUTO, region),
+             _count_unit("game/gone.c", Disposition.DEAD, region),
+             _count_unit(".init_gap", Disposition.UNCLAIMABLE, region))
+    seal = Seal(SealState.MATCH, Sha1("0" * 40), Sha1("0" * 40))
+    _cross_counts(UnitSet(units, (), seal), splits, config, ann, unclaimable)
+
+    starved = UnitSet(tuple(u for u in units
+                            if u.claim.disposition is not Disposition.PARKED),
+                      (), seal)
+    _raises(AssertionError,
+            lambda: _cross_counts(starved, splits, config, ann, unclaimable),
+            ["parked 1->0", "game/c.s", "units.toml lists it"])
+    return ("live counts agree with configure.py Object rows and units.toml "
+            "statuses; a synthetic join whose counts moved but whose "
+            "registries agree passes; a join that drops one parked unit "
+            "fails named: parked 1->0, game/c.s")
 
 
 def check_gate():
@@ -642,6 +738,7 @@ FIXTURES = [
     ("progress", check_progress),
     ("render", check_render),
     ("unit", check_unit),
+    ("counts", check_counts),
     ("gate", check_gate),
     ("policy", check_policy),
     ("json", check_json),
