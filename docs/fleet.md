@@ -79,6 +79,53 @@ A worker whose shell cwd reset to the main checkout mid-carve edited
 loaded `tools.fe9` package, naming both paths. Treat every Bash call as
 a cwd reset: absolute paths, or a fresh `cd` in every command.
 
+## Watchdogs and slots
+
+The fleet's liveness rules are checked-in commands (`tools.fe9.fleet`),
+not /tmp scripts. Every refusal names the incident row that spawned it
+and prints the recovery command; per-slot state is one gitignored
+`.fleet/<slot>.json` record per actor, read back by `verify` and `close`.
+
+```sh
+python3 -m tools.fe9.fleet arm <slot> [--seconds 3900]   # watchdog timer
+python3 -m tools.fe9.fleet launch <slot> -- <command...>
+python3 -m tools.fe9.fleet dispatch <slot> -- <command...> [--probe-after 5]
+python3 -m tools.fe9.fleet snap <slot>
+python3 -m tools.fe9.fleet kill <slot> --reason <why>
+python3 -m tools.fe9.fleet close [slots...]
+python3 -m tools.fe9.fleet verify                        # pickup read
+```
+
+`arm` freezes the watchdog template into `.fleet/timers/<slot>.sh`
+(outliving repo edits), asserts the exec bit, retires the slot's prior
+timer first, and prints the timer's live `ps` line or exits 1 — an armed
+claim without a ps artifact is exactly how wave-21's eleven dead
+watchdogs were recorded as guards
+(.audit/decomp-fleet-2026-10-25.tsv row 7; the stale-timer near-miss that
+made retirement part of arming is
+.audit/decomp-fleet-2026-10-25.tsv row 9). `launch`
+refuses a slot that already holds a live worker pid — two writers once
+ran one worktree for 17 minutes
+(.audit/decomp-fleet-2026-10-22.tsv row 18). `dispatch` records the
+T+5 log-size probe and declares the slot live only when the worker pid is
+alive AND its log is non-empty; anything else is named dead-at-birth,
+snapshot, killed, exit 1 with the log tail — wave-32 ds4 and wave-33 ds1
+ran to their watchdogs at zero yield this way
+(.audit/decomp-fleet-2026-10-25.tsv rows 2048-2049). `kill` writes the
+snapshot (log tail, ps lines, git state) BEFORE any signal and requires
+`--reason`. `close` derives each slot's disposition from its worktree,
+bank dir, and snapshots — COMMIT (ahead of base), BANK (dirty tree or
+non-empty bank dir), SNAPSHOT, NO-ARTIFACT — and a diff that carries
+DECISIONS rows names the merge-driver recovery, since a landing merge can
+drop or shift worker rows
+(.audit/decomp-fleet-2026-10-25.tsv row 2045; fix afterwards with
+`python3 -m tools.fe9.decisions merge-fix`).
+
+The /tmp fleet script family (arm_watchdog.sh, snap.sh, the run_worker.sh
+pidfile guard) is superseded by these commands and their fixture replay
+(`python3 -m tools.fe9.fleet_fixtures`, a CI lane); the coordinator prefs
+file keeps only routes and secrets.
+
 ## Remote / dumpless agents
 
 A machine with no dump cannot build: dtk split derives the reference
