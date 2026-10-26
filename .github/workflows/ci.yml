@@ -80,6 +80,12 @@ jobs:
       - name: DECISIONS merge fixtures
         run: python3 -m tools.fe9.merge_fixtures
 
+      # Lesson citations resolve against docs/lessons.tsv and off-repo
+      # store lines (prefs/directive) are refused: the store is
+      # provenance, not a dependency.
+      - name: Lesson citation fixtures
+        run: python3 -m tools.fe9.lesson_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the

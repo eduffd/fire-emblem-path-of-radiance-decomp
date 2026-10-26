@@ -30,6 +30,15 @@ Validations (each error names the row or field it came from):
                      Always a warning, never a refusal: two rows about
                      the same unit a day apart are legal, a re-paste is
                      not, and only the reviewer can tell.
+  - lesson_errors:    every "lesson N" token in a DECISIONS row, units.toml
+                     or a cited doc/tool file resolves to a nonempty
+                     docs/lessons.tsv row N (lesson N = row N = line N,
+                     append-only), and every off-repo store citation
+                     ("preferences line N", "prefs line N", "directive N")
+                     is refused: the store is provenance, not a
+                     dependency (a fleet-trail postmortem row shipped
+                     citing the store by line number, and the line it
+                     named is not in the repo)
   - rows_naming_sha: query API for the W3 build.sha1 co-change rule (a
                      staged build.sha1 change needs a DECISIONS row
                      naming the new sha)
@@ -46,10 +55,26 @@ from pathlib import Path
 from tools.fe9 import cli
 
 DECISIONS = "DECISIONS.tsv"
+LESSONS = "docs/lessons.tsv"
 HEADER = ("what", "why", "evidence", "result")
 _ROW_REF = re.compile(r"row\s+(\d+)", re.IGNORECASE)
 _PATH_CITE = re.compile(r"(?:src|include)/[\w./+-]+")
 _SHA = re.compile(r"\b[0-9a-f]{40}\b", re.IGNORECASE)
+# A lesson citation: "lesson <N>", "lesson-<N>", "lessons <N>-<M>",
+# "lessons <N>/<M>/<K>" — same enumeration shapes as row tokens. Not
+# matched inside a word or after a dot ("lessons.tsv"), and the date
+# guard keeps the log's own "Lesson 2026-10-24" dating form out.
+_LESSON_TOKEN = re.compile(
+    r"(?<![\w.\-])lessons?[- ]\s*(?!\d{4}-\d{2}-\d{2})"
+    r"(\d+(?:\s*[-/,]\s*\d+)*)")
+# An off-repo store citation: a line of the coordinator's standing orders,
+# which the repo does not contain. The bare-number forms carry a date
+# guard so quoted prose like "Operator directive 2026-10-24" is not a
+# citation (store directives are single- and double-digit line numbers).
+_EXTERNAL_CITE = re.compile(
+    r"\b(?:(?:preferences?|prefs)\s+lines?\s+\d+"
+    r"|(?:preferences?|prefs|directives?)\s+(?!\d{4}-\d{2}-\d{2})\d+)",
+    re.IGNORECASE)
 
 # A citation token: "row <N>", "row-<N>", "rows <N>-<M>", "rows <N>/<M>",
 # "rows <N>, <M>, ...". Not matched inside a word or after a dot
@@ -372,7 +397,8 @@ def full_errors(root: Path, ann: dict, rows: tuple[Row, ...] | None = None,
     return (field_errors(rows) + evidence_refs(rows, ann)
             + cited_paths(root, ann)
             + citation_errors(root, rows, texts)
-            + self_citation_errors(rows))
+            + self_citation_errors(rows)
+            + lesson_errors(root, rows, texts))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -454,6 +480,78 @@ def cited_paths(root: Path, ann: dict) -> list[str]:
                         f"    fix: stage the path it cites or correct the "
                         f"citation (DECISIONS row 81: sources claimed as "
                         f"staged that never were)")
+    return out
+
+
+def lessons(root: Path) -> dict[int, str]:
+    """The checked-in lesson log: lesson N -> its row text. Lesson N is
+    row N is file line N (1-indexed, no header line: lesson 1 is line 1
+    and its seq column is N), so an insert or reflow shifts every later
+    lesson and is an identity violation, not an edit. A blank line is no
+    lesson: a cited N must resolve to content."""
+    path = root / LESSONS
+    if not path.exists():
+        return {}
+    lines = path.read_text(errors="replace").split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return {i: line for i, line in enumerate(lines, 1) if line.strip()}
+
+
+def lesson_errors(root: Path, rows: tuple[Row, ...] | None = None,
+                  texts: dict[str, str] | None = None) -> list[str]:
+    """Every `lesson N` token in a DECISIONS row, units.toml, or a cited
+    doc/tool file must resolve to a nonempty docs/lessons.tsv row N, and
+    every off-repo store citation (`preferences line N`, `prefs line N`,
+    `directive N`) is refused: the store is provenance, not a dependency
+    (the fleet trail's postmortem rows cite the store by line number,
+    and the line they name is not in the repo). `texts` overrides file
+    content per relative path, the same staged-tree contract
+    citation_errors uses."""
+    if rows is None:
+        rows = load(root)
+    book = lessons(root)
+    last = max(book, default=0)
+    out = []
+    for i, line in book.items():
+        seq = line.split("\t", 1)[0].strip()
+        if seq != str(i):
+            out.append(
+                f"{LESSONS} line {i} carries seq {seq!r}; lesson N is "
+                f"row N (line N) and the log is append-only\n"
+                f"    fix: restore the row to line {seq} or append it "
+                f"at the end; never renumber")
+    surfaces: list[tuple[str, str]] = [
+        (f"{DECISIONS} row {r.line}", r.text) for r in rows]
+    for rel in cite_paths(root):
+        if texts is not None:
+            if rel not in texts:
+                continue
+            text = texts[rel]
+        else:
+            p = root / rel
+            if not p.is_file():
+                continue
+            text = p.read_text(errors="replace")
+        surfaces.extend((f"{rel}:{i}", line)
+                        for i, line in enumerate(text.split("\n"), 1))
+    for label, line in surfaces:
+        for m in _EXTERNAL_CITE.finditer(line):
+            out.append(
+                f"{label} cites {m.group(0)!r}, a line of the off-repo "
+                f"coordinator store, which the repo does not contain\n"
+                f"    fix: repoint to the lesson number in {LESSONS} or "
+                f"restate the fact inline; store lines are provenance, "
+                f"not a dependency")
+        for m in _LESSON_TOKEN.finditer(line):
+            for n in _expand(m.group(1)):
+                if n not in book:
+                    out.append(
+                        f"{label} cites lesson {n}, but {LESSONS} has no "
+                        f"row {n} (the lesson log ends at row {last})\n"
+                        f"    fix: import the lesson into {LESSONS} "
+                        f"(lesson N = row N, append-only) or restate the "
+                        f"fact inline")
     return out
 
 
