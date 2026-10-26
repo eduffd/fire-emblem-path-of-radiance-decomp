@@ -176,8 +176,9 @@ def fx_arm_zombie_timer() -> tuple[bool, str]:
         second = _rec(case, "qw3").timer_pid
         _check(problems, second != first and fleet._ps(second) is not None,
                f"replacement timer pid {second} not live")
-        _check(problems, f"ps: {second}" in out,
-               "arm did not print the new timer's live ps line")
+        _check(problems, f"ps -p {second}:" in out
+               and "fleet/timers/qw3.sh" in out,
+               f"arm did not print the new timer's live ps line: {out}")
     finally:
         case.cleanup()
     return not problems, "\n".join(problems) or (

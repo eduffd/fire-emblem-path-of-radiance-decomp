@@ -111,16 +111,16 @@ def save_slot(root: Path, rec: SlotRecord) -> Path:
 
 
 def _ps(pid: int) -> str | None:
-    """The live `ps -p <pid>` line, or None. A defunct line is dead: the
-    process exited and only its exit status is left."""
-    r = subprocess.run(["ps", "-p", str(pid)], capture_output=True,
-                       text=True, check=False)
+    """The live process's ps args line, or None. The args form is load-
+    bearing: Linux `ps -p` prints the process name only, so a match on
+    the default line never sees a command path. A defunct line is dead:
+    the process exited and only its exit status is left."""
+    r = subprocess.run(["ps", "-p", str(pid), "-o", "args="],
+                       capture_output=True, text=True, check=False)
     if r.returncode != 0:
         return None
-    for line in r.stdout.splitlines():
-        if line.split()[:1] == [str(pid)] and "defunct" not in line:
-            return line.strip()
-    return None
+    line = next((l.strip() for l in r.stdout.splitlines() if l.strip()), "")
+    return None if not line or "defunct" in line else line
 
 
 def _git(wt: Path, *args: str) -> tuple[int, str]:
@@ -263,7 +263,7 @@ def arm(root: Path, slot: str, seconds: int) -> int:
     rec = load_slot(root, slot) or SlotRecord(slot=slot)
     save_slot(root, replace(rec, timer_pid=proc.pid, timer_secs=seconds))
     print(f"armed {slot}: watchdog {seconds}s, timer pid {proc.pid}")
-    print(f"  ps: {line}")
+    print(f"  ps -p {proc.pid}: {line}")
     return 0
 
 
