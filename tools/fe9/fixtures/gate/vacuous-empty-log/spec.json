@@ -1,0 +1,16 @@
+{
+  "defect": "the lane runner converted a PASS that examined zero inputs into a verdict: lane 6 scanned an empty relink log, matched nothing, and passed on no evidence",
+  "fix": "pass5 U8",
+  "wt": "wt",
+  "relink_log": "",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane6_symbols_clean",
+      "status": "FAIL",
+      "detail_contains": [
+        "vacuous: lane 6 examined 0 inputs"
+      ]
+    }
+  ]
+}

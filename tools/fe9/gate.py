@@ -3,7 +3,8 @@
 The lane definitions live HERE, not in prose (class M: milestone gates kept
 redefining lanes, and milestone 5 passed lane 7 vacuously). A lane may be
 SKIPPED only with an explicit recorded reason: a skipped lane is never a
-silent pass.
+silent pass. A PASS is a verdict only over inputs the lane examined
+(Lane.observed): zero examined inputs converts to a named vacuous FAIL.
 
   1  base build reproduces     --base ref builds clean in a worktree
                                (orig/ + build/tools + build/compilers
@@ -21,8 +22,12 @@ silent pass.
   7  coverage delta            report.json matched_code head vs base;
                                SKIPPED (with reason) when no build inputs
                                changed vs base (tooling-only stacks have a
-                               legitimate 0 delta); FAIL when content changed
-                               but delta is 0 (the milestone-5 lesson)
+                               legitimate 0 delta); FAIL when matched_code
+                               is LOST after carve attribution; a 0 delta
+                               with content changed is the asm->C
+                               conservation success (the .s was already
+                               matched), a positive delta is newly claimed
+                               coverage
   8  section headers           all 18 DOL section rows identical to orig
   9  BSS identical             bss addr/size identical to orig
   10 entry region zero-diff    text0 (.init row 0) bytes identical to orig
@@ -47,7 +52,7 @@ from tools.fe9.model.language import is_compiled
 from tools.fe9.model.measure import DataOnly, Exact, Partial, Unmeasured
 from tools.fe9.model.parse import read_splits
 from tools.fe9.model.parse import registered_sources as _registered_sources
-from tools.fe9.model.verdict import UnitVerdict
+from tools.fe9.model.verdict import SealState, UnitVerdict, seal_of
 
 sh = worktree.sh
 first_mwcc_target = worktree.first_mwcc_target
@@ -79,6 +84,18 @@ class Lane:
     status: str  # PASS | FAIL | SKIPPED
     detail: str
     evidence: str = ""
+    observed: int = -1  # inputs examined; -1 = not applicable
+
+
+def _observed_check(lane: Lane) -> Lane:
+    """PASS with zero examined inputs proves nothing (class 5): lane 6
+    scanning an empty relink log, lane 3 joining zero units. The runner
+    names it FAIL, so a vacuous pass never rides through as a verdict."""
+    if lane.status == "PASS" and lane.observed == 0:
+        return Lane(lane.num, "FAIL",
+                    f"vacuous: lane {lane.num} examined 0 inputs",
+                    lane.evidence)
+    return lane
 
 
 def _run_lane(fn, ctx) -> Lane:
@@ -91,7 +108,7 @@ def _run_lane(fn, ctx) -> Lane:
     """
     num = int(re.match(r"lane(\d+)_", fn.__name__).group(1))
     try:
-        return fn(ctx)
+        return _observed_check(fn(ctx))
     except Exception as e:
         return Lane(num, "FAIL",
                     f"lane raised {type(e).__name__}: {e} (gate bug, not a "
@@ -146,6 +163,11 @@ def lane3_claimed_units(ctx) -> Lane:
     the seal proves the bytes, so every partial carries its verdict."""
     us = unit_model.load(ROOT, ctx["report"])
     registered = us.by_disposition(Disposition.REGISTERED)
+    if not registered:
+        return Lane(3, "FAIL", "model join produced zero registered units",
+                    f"join saw {len(us.units)} units, 0 registered: "
+                    "configure.py registers no Matching object any split "
+                    "claims", observed=0)
     exact = [u for u in registered if isinstance(u.measure, Exact)]
     partial = [u for u in registered if isinstance(u.measure, Partial)]
     data_only = [u for u in registered if isinstance(u.measure, DataOnly)]
@@ -164,14 +186,17 @@ def lane3_claimed_units(ctx) -> Lane:
     ev = "\n".join(lines)
     if unmeasured:
         return Lane(3, "FAIL", "registered units with no measure "
-                               "(stale report: run ninja)", ev)
+                               "(stale report: run ninja)", ev,
+                    observed=len(registered))
     if not_proven:
         return Lane(3, "FAIL",
                     f"{len(not_proven)} registered units not relink-proven "
-                    f"(seal drifted: run dol_check.py --relink)", ev)
+                    f"(seal drifted: run dol_check.py --relink)", ev,
+                    observed=len(registered))
     return Lane(3, "PASS", f"{len(exact):,} exact, {len(partial)} partial "
                            f"({len(proven)} relink-proven), "
-                           f"{len(data_only)} data-only", ev)
+                           f"{len(data_only)} data-only", ev,
+                observed=len(registered))
 
 
 def _carve_attribution(ctx, base_rep):
@@ -196,6 +221,13 @@ def _carve_attribution(ctx, base_rep):
     head_by_stem = {}
     for u in ctx["report"].units:
         head_by_stem.setdefault(u.name, []).append(u)  # report names are already stemmed
+    # An asm claim borrows its clipped claim size for matched_code (row
+    # 185: objdiff counts relocated words, the relink proves the bytes).
+    # That borrowing is byte-truth only when the claim's verdict is
+    # RELINK_PROVEN, which for a registered claim is exactly a matching
+    # seal (verdict_of): an unproven asm claim absorbs nothing, so the
+    # loss it would mask stays a named regression.
+    asm_credit = seal_of(ROOT).state is SealState.MATCH
 
     def credited(hstem, breg):
         """(bytes, fuzzy) credited to head unit(s) hstem inside breg."""
@@ -208,6 +240,8 @@ def _carve_attribution(ctx, base_rep):
             return 0, 0
         if is_compiled(sources.get(hstem)):
             return sum(u.matched_code for u in head_by_stem.get(hstem, [])), 0
+        if not asm_credit:
+            return 0, 0
         matched = sum(u.matched_code for u in head_by_stem.get(hstem, []))
         return clip, max(0, clip - matched)
 
@@ -239,12 +273,16 @@ def lane4_no_regressions(ctx) -> Lane:
     head = {u.name: u.matched_code for u in ctx["report"].units}
     common = [u for u in base.units if u.name in head]
     raw_drops = [u for u in common if head[u.name] < u.matched_code]
-    carved = {bu.name: (cov, res) for bu, cov, res, _ in _carve_attribution(ctx, base)}
+    attrib = _carve_attribution(ctx, base)
+    carved = {bu.name: (cov, res) for bu, cov, res, _ in attrib}
+    fuzzy_absorbed = {bu.name: fz for bu, _, _, fz in attrib}
     real_drops, conserved = [], []
+    absorbed = 0
     for bu in raw_drops:
         cov, res = carved.get(bu.name, (None, 0))
         if cov is not None and cov + res >= bu.matched_code:
             conserved.append((bu, cov))
+            absorbed += fuzzy_absorbed.get(bu.name, 0)
         else:
             real_drops.append(bu)
     ev = (f"base units {len(base.units)}, head units {len(ctx['report'].units)}, "
@@ -258,7 +296,8 @@ def lane4_no_regressions(ctx) -> Lane:
         ev += f"\n  REGRESSION: {u.name}: {u.matched_code} -> {head[u.name]}"
     return Lane(4, "FAIL" if real_drops else "PASS",
                 f"{len(common)} common units, {len(real_drops)} regressions "
-                f"({len(conserved)} carve-conserved)", ev)
+                f"({len(conserved)} carve-conserved, {absorbed:,} "
+                f"asm-fuzzy absorbed, row 185)", ev, observed=len(common))
 
 
 def lane5_clean_rebuild(ctx) -> Lane:
@@ -286,16 +325,22 @@ def lane5_clean_rebuild(ctx) -> Lane:
 
 
 def lane6_symbols_clean(ctx) -> Lane:
-    log = ctx.get("relink_log", "")
-    suspicious = [l for l in log.splitlines()
+    log = ctx.get("relink_log")
+    if log is None:
+        return Lane(6, "FAIL", "no relink evidence (lane 2 raised)",
+                    "lane 2 produced no relink log (raised or never ran): "
+                    "no link output to scan")
+    lines = log.splitlines()
+    suspicious = [l for l in lines
                   if re.search(r"\b(undefined|unresolved|duplicate|multiply "
                                r"defined|error)\b", l, re.I)]
     ev = "relink log scan (word-boundary match; OSError.o/dvderror.o do not match)"
     if suspicious:
         return Lane(6, "FAIL", f"{len(suspicious)} suspicious lines in the "
-                               "relink log", ev + "\n" + "\n".join(suspicious[:30]))
+                               "relink log", ev + "\n" + "\n".join(suspicious[:30]),
+                    observed=len(lines))
     return Lane(6, "PASS", "relink log has no undefined/duplicate/error "
-                           "diagnostics", ev)
+                           "diagnostics", ev, observed=len(lines))
 
 
 def lane7_coverage(ctx) -> Lane:
@@ -344,7 +389,7 @@ def lane7_coverage(ctx) -> Lane:
     return Lane(7, "PASS", f"matched_code {delta:+d} conserved/gained vs base "
                            f"({base_rep.matched_code:,} -> "
                            f"{ctx['report'].matched_code:,}, raw {raw_delta:+d})",
-                ev)
+                ev, observed=len(changed))
 
 
 def lane8_sections(ctx) -> Lane:
@@ -426,7 +471,7 @@ def main(argv: list[str] | None = None) -> int:
             sys.exit(f"gate: missing {p}: build first (ninja), then re-run")
 
     ctx = {"base": args.base, "wt": None, "wt_parent": None, "wt_mode": None,
-           "report": report.Report.load(REPORT_PATH), "relink_log": ""}
+           "report": report.Report.load(REPORT_PATH), "relink_log": None}
     wt = parent = None
     try:
         if args.base:

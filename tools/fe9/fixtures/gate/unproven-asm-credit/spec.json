@@ -1,0 +1,21 @@
+{
+  "defect": "carve credit (gate.py:196-208) granted an asm claim's clipped claim size with no verdict check: an asm claim whose seal had drifted absorbed a real matched_code loss and lane 4 passed",
+  "fix": "pass5 U8",
+  "wt": "wt",
+  "changed_paths": [
+    "src/game/cover.s",
+    "src/game/cover_a.s"
+  ],
+  "expect": [
+    {
+      "lane": "lane4_no_regressions",
+      "status": "FAIL",
+      "detail_contains": [
+        "1 regressions"
+      ],
+      "evidence_contains": [
+        "REGRESSION: main/game/cover"
+      ]
+    }
+  ]
+}

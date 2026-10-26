@@ -1,0 +1,16 @@
+{
+  "defect": "gate.py:285 lane 6 read a missing relink log as the empty string and PASSed: when lane 2 raised, no link evidence existed and the symbol scan still passed on ''",
+  "fix": "pass5 U8",
+  "wt": "wt",
+  "relink_log": "absent",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane6_symbols_clean",
+      "status": "FAIL",
+      "detail_contains": [
+        "no relink evidence (lane 2 raised)"
+      ]
+    }
+  ]
+}

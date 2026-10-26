@@ -1,0 +1,15 @@
+{
+  "defect": "lane 3 PASSed on a model join that produced zero registered units: every count it printed was 0 and the empty join rode through as a pass",
+  "fix": "pass5 U8",
+  "wt": "wt",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane3_claimed_units",
+      "status": "FAIL",
+      "detail_contains": [
+        "model join produced zero registered units"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "measures": {
+    "matched_code": "300",
+    "total_code": "32905780",
+    "total_units": "4375"
+  },
+  "units": [
+    {
+      "name": "main/game/cover",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/x.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 39.06,
+        "matched_code": "200"
+      }
+    },
+    {
+      "name": "main/game/cover_a",
+      "metadata": {
+        "auto_generated": false,
+        "source_path": "src/game/x.c"
+      },
+      "measures": {
+        "fuzzy_match_percent": 39.06,
+        "matched_code": "100"
+      }
+    }
+  ]
+}
