@@ -144,6 +144,11 @@ jobs:
           rm -rf build/tools/GC
           cp -r build/compilers/GC build/tools/GC
           python3 .claude/skills/verify/scripts/dol_check.py --relink
+          # The reader-site census reads link truth (main.elf symtab +
+          # DOL bytes, never src/: DECISIONS rows 689, 691) and
+          # cross-attests the two byte sources at every small-data label.
+          python3 -m tools.fe9.census --fixtures
+          python3 -m tools.fe9.census --selfcheck
 
       - name: build-only (no dump)
         if: steps.mode.outputs.mode == 'build-only'

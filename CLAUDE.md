@@ -17,6 +17,7 @@ ninja                                                # green unless the sealed D
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
 python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls); a duplicated symbol name exits 2 listing its rows
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
+python3 -m tools.fe9.census <label>                  # reader-site census from main.elf symtab + DOL bytes, never src/ (rows 689/691); --selfcheck cross-attests ELF vs DOL per small-data label
 python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
 python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banner at second resolution; --canary probes the toolchain vintage
 python3 -m tools.fe9.shape_check <object.o> <unit>   # size-tiling probe after the first trial compile
