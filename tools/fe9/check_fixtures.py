@@ -11,6 +11,10 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
   config   config.yml was never read at edit time; the supported grammar
            and the repo facts it must carry (dump sha1, four paths,
            .comment version 11) are checked
+  flip     an unknown config.yml key passed configure silently, and the
+           shift_jis pin at the configure.py flip site could be flipped or
+           deleted with no refusal (wibo cannot load sjiswrap.exe, so a
+           shift_jis build dies in the wrapper)
   ctors    carve coverage scanned only .fn headers, so a dropped .ctors
            block escaped it; block bytes must equal the unit's .ctors rows,
            and a non-code section with no row is refused
@@ -24,6 +28,7 @@ be shipped while the real config fails it.
 
 Usage: python3 -m tools.fe9.check_fixtures [name ...]
 """
+import importlib.util
 import sys
 import tempfile
 import time
@@ -147,6 +152,14 @@ def check_config():
         errors = check.config_yml_check(root)
         _require(any("splits" in e for e in errors),
                  f"a wrong splits path was accepted: {errors}")
+        _root(root, config=_cfg(shift_jis="True"))
+        errors = check.config_yml_check(root)
+        _require(any("unknown key 'shift_jis'" in e and "force_active" in e
+                     for e in errors),
+                 f"an unknown config key was accepted: {errors}")
+        _root(root, config=_cfg(linker_version="GC/1.3.2"))
+        _require(not check.config_yml_check(root),
+                 "the sanctioned linker_version exception was refused")
     for bad, needle in (
             ("\tobject_base: orig/GFEE01\n", "tab indentation"),
             ("object_base: a\nobject_base: b\n", "duplicate key"),
@@ -162,6 +175,38 @@ def check_config():
     return ("tab indent, duplicate key, orphan item, and a junk row refused "
             "by name; wrong sha1/version/path refused; the live config.yml "
             "is clean")
+
+
+def _mutated_configure(tmp: Path, old: str, new: str):
+    """configure.py with one exact edit, loaded from tmp under its own name
+    so the live module stays cached and untouched."""
+    src = (REPO / "configure.py").read_text()
+    _require(old in src, f"configure.py no longer contains {old!r}")
+    path = tmp / "configure_mutated.py"
+    path.write_text(src.replace(old, new, 1))
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
+    spec = importlib.util.spec_from_file_location("configure_mutated", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def check_flip():
+    pin = "    config.shift_jis = False"
+    with tempfile.TemporaryDirectory() as d:
+        mod = _mutated_configure(Path(d), pin, "    config.shift_jis = True")
+        _raises(AssertionError,
+                lambda: mod.build_config(mod.parser.parse_args([])),
+                ["shift_jis is not False", "wibo", "sjiswrap"])
+        mod = _mutated_configure(Path(d), pin, "")
+        _raises(AssertionError,
+                lambda: mod.build_config(mod.parser.parse_args([])),
+                ["shift_jis is not False", "wibo", "sjiswrap"])
+    _live_config()
+    return ("a shift_jis flip and a deleted pin both die named at the "
+            "configure.py flip site (wibo cannot load sjiswrap.exe); the "
+            "live configure builds")
 
 
 def _frag(ctors: str, extra: str = "") -> str:
@@ -253,6 +298,7 @@ FIXTURES = [
     ("units", check_units),
     ("symbols", check_symbols),
     ("config", check_config),
+    ("flip", check_flip),
     ("ctors", check_ctors),
     ("resolve", check_resolve),
 ]
