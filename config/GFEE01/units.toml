@@ -347,7 +347,7 @@ evidence = "DECISIONS rows 479, 664, 665, 686"
 # tail carries row 485's size-exact-but-colour park. Guard was prose-only.
 ["game/btlanm_8003EA84.s"]
 status = "parked"
-reason = "residual tail fn_8003EAE8 (1,732B) after the row-488 head carve: row 485 rebuilt it as size-exact C at 45 register-colour word diffs and PARKED - the same colour/permutation ceiling family as the btlanm colour chapter parks; fn_8003EA84 head itself is landed byte-exact (row 488); no untried source-shape axis named; re-dispatch only with a named mechanism outside the banked classes"
+reason = "residual tail fn_8003EAE8 (1,732B) after the row-488 head carve: row 485 parked the size-exact C at 45 register-colour word diffs; 2026-10-27 the named-mechanism clause measured (fleet eae8 lane, row 771): the modulo value-identity barrier CRACKED all three address forms (loop-2 load addi+lbzx, both 0x20c stores add+stb-disp) - best spelling size-exact 433/433 at 71 raw (26 non-reloc colour); the residue is four pure colour groups (strcmp cond-2 r3/r4 swap, loop-1 pv r0/r4, loop-2 index-conversion r0/r4 cascade, loop-3 k/p/t1 rotation) with the barrier's extra web consuming a volatile cycle slot and shifting the conversion colour; the plain differently-typed temp does not block the constant-slide, the declaration-order lever is inert, 14 spelling permutations inert or worse, the tier lever REFUTED (level=1 collapses the body 429/433, level=2,noschedule,nocse 363/433); not landable, key stays asm; re-dispatch only with a colour-steering mechanism outside spelling"
 evidence = "DECISIONS rows 342, 485, 488"
 
 # Both fns of this fragment are now individually walled (head 6 variants,
