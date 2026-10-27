@@ -1291,8 +1291,38 @@ game/fn_80060460.c:
 game/fn_80060468.c:
 	.text       start:0x80060468 end:0x80060470
 
+game/fn_80060470.c:
+	.text       start:0x80060470 end:0x8006049C
+
+game/fn_8006049C.c:
+	.text       start:0x8006049C end:0x800604C8
+
+game/fn_800604C8.c:
+	.text       start:0x800604C8 end:0x800604F4
+
+game/fn_800604F4.c:
+	.text       start:0x800604F4 end:0x80060520
+
 game/gutil_80060468.s:
-	.text       start:0x80060470 end:0x80067478
+	.text       start:0x80060520 end:0x800605E0
+
+game/fn_800605E0.c:
+	.text       start:0x800605E0 end:0x8006060C
+
+game/fn_8006060C.c:
+	.text       start:0x8006060C end:0x80060638
+
+game/fn_80060638.c:
+	.text       start:0x80060638 end:0x80060664
+
+game/fn_80060664.c:
+	.text       start:0x80060664 end:0x80060690
+
+game/fn_80060690.c:
+	.text       start:0x80060690 end:0x800606BC
+
+game/gutil_8006060C.s:
+	.text       start:0x800606BC end:0x80067478
 
 game/fn_80067478.c:
 	.text       start:0x80067478 end:0x80067480
