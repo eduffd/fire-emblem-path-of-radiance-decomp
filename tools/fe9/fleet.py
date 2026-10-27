@@ -257,7 +257,18 @@ def arm(root: Path, slot: str, seconds: int) -> int:
                 f"guard)\n"
                 f"    fix: read {tlog} for the timer's error, then re-run "
                 f"arm")
+    # The exec itself races under load the same way the poll window does:
+    # before exec the child's ps args are the spawner's and match nothing,
+    # so a single-shot probe refused a healthy timer (the wave-2026-10-27
+    # arm-zombie-timer fixture RED under three concurrent build lanes).
     line = _ps(proc.pid)
+    for _ in range(8):
+        if line is not None:
+            break
+        if proc.poll() is not None:
+            break
+        time.sleep(0.5)
+        line = _ps(proc.pid)
     if line is None:
         raise Refusal(
             f"armed claim refused: timer pid {proc.pid} has no live ps "
