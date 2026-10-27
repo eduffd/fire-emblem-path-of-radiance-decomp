@@ -1431,7 +1431,37 @@ game/8007C5E4_band.c:
 	.text       start:0x8007C5E4 end:0x8007C76C
 
 game/monster_8007C5E4.s:
-	.text       start:0x8007C76C end:0x800893E0
+	.text       start:0x8007C76C end:0x8007CAC4
+
+game/8007CAC4_band.c:
+	.text       start:0x8007CAC4 end:0x8007CB3C
+
+game/monster_8007CB3C.s:
+	.text       start:0x8007CB3C end:0x8007CCE8
+
+game/fn_8007CCE8.c:
+	.text       start:0x8007CCE8 end:0x8007CD08
+
+game/monster_8007CD08.s:
+	.text       start:0x8007CD08 end:0x8007CF98
+
+game/8007CF98_band.c:
+	.text       start:0x8007CF98 end:0x8007D064
+
+game/monster_8007D0C0.s:
+	.text       start:0x8007D064 end:0x8007DAB4
+
+game/fn_8007DAB4.c:
+	.text       start:0x8007DAB4 end:0x8007DAC4
+
+game/monster_8007DAC4.s:
+	.text       start:0x8007DAC4 end:0x800852BC
+
+game/800852BC_band.c:
+	.text       start:0x800852BC end:0x80085360
+
+game/monster_80085360.s:
+	.text       start:0x80085360 end:0x800893E0
 
 game/800893E0_band.c:
 	.text       start:0x800893E0 end:0x80089490
