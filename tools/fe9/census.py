@@ -61,8 +61,8 @@ SYMBOLS = "config/GFEE01/symbols.txt"
 # at that measurement). Bare `census` runs these; the selfcheck reports
 # each one's live count beside the full comparison. Two home classes
 # live here: named defs (F08 is an asm-form def, EF4 a C-extern def)
-# carry a linker symbol and census as sites; pool-literal homes (EF8
-# row-599, 9090 row-722, F90 row-751) are the owning TU's
+# carry a linker symbol and census as sites; pool-literal homes (EF8,
+# 9090 and F90 rows 599/722/751) are the owning TU's
 # compiler-emitted 4330000080000000 cast-dance constant, so no symbol
 # exists and none can — those attest by magic bytes instead.
 DANCE_HOMES = ("lbl_80368EF8", "lbl_80369090", "lbl_80368F08", "lbl_80368EF4")
