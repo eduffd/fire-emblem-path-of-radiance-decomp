@@ -1330,8 +1330,14 @@ game/gutil_8006060C.s:
 game/fn_80067478.c:
 	.text       start:0x80067478 end:0x80067480
 
+game/fn_80067480.c:
+	.text       start:0x80067480 end:0x80067490
+
 game/gutil_80067480.s:
-	.text       start:0x80067480 end:0x800675E0
+	.text       start:0x80067490 end:0x800675C8
+
+game/fn_800675C8.c:
+	.text       start:0x800675C8 end:0x800675E0
 
 game/fn_800675E0.c:
 	.text       start:0x800675E0 end:0x800675E8
