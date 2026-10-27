@@ -200,8 +200,8 @@ evidence = "DECISIONS rows 616, 661, 666, 672, 676, 752, 753; bank /tmp/f14retry
 
 ["game/main_80016C58.s"]
 status = "parked"
-reason = "fn_80016C58 (392B/98 words, one fn: lbl_802CA264 list walks + a lbl_802B14E4[0x9F] guarded scan) COLOUR CEILING CONFIRMED, PARKED FINAL for the colour-class chapter: the row-602 named next lever (creation-order axis) was spelled as named and moved nothing"
-evidence = "DECISIONS rows 602, 604"
+reason = "fn_80016C58 (392B/98 words, one fn: lbl_802CA264 list walks + a lbl_802B14E4[0x9F] guarded scan) COLOUR CEILING at 7 masked word diffs after the two-new-axis probe: the declaration-order register-pool lever dropped 9 -> 7 (loop-3 chase group closed, five orders converge on one map) and the tier lever -opt level=1,noschedule is REFUTED for this body (392B -> 444B); remaining 7 are the loop-1 chase pair pinned by the row-602 temps-first law and the loop-3 counter pinned by the r30-occupied-at-loop-3-entry requirement, no next lever named at source level"
+evidence = "DECISIONS rows 602, 604, 641, 755"
 
 ["game/monster_800C418C.s"]
 status = "parked"
