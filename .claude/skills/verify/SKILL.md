@@ -116,8 +116,9 @@ the gate, not from ninja: `python3 -m tools.fe9.gate --base <ref>`
 ## The independent remote verdict
 
 CI (`.github/workflows/ci.yml`) re-runs configure + ninja + the relink
-probe in the private `fe9-build` container on every push/PR that touches
-build inputs; the workflow artifact carries `.verify/` and `report.json`.
+probe natively on the self-hosted ARM64 runner host on every push/PR
+that touches build inputs (wibo+mwcc through host FEX-Emu; no container
+pull); the workflow artifact carries `.verify/` and `report.json`.
 Treat the green verify check as the independent reviewer of your local
 PASS: it is the only full verdict a runner without dump access cannot
 produce (forks and container-less runs degrade to build-only configure
