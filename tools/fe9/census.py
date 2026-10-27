@@ -59,8 +59,14 @@ SYMBOLS = "config/GFEE01/symbols.txt"
 
 # The dance homes of DECISIONS row 691 (EF8 49, 9090 14, F08 9, EF4 12
 # at that measurement). Bare `census` runs these; the selfcheck reports
-# each one's live count beside the full comparison.
+# each one's live count beside the full comparison. Two home classes
+# live here: named defs (F08 is an asm-form def, EF4 a C-extern def)
+# carry a linker symbol and census as sites; pool-literal homes (EF8
+# row-599, 9090 row-722, F90 row-751) are the owning TU's
+# compiler-emitted 4330000080000000 cast-dance constant, so no symbol
+# exists and none can — those attest by magic bytes instead.
 DANCE_HOMES = ("lbl_80368EF8", "lbl_80369090", "lbl_80368F08", "lbl_80368EF4")
+DANCE_MAGIC = bytes.fromhex("4330000080000000")
 
 SDA2_SECTIONS = frozenset({".sdata2", ".sbss2"})
 SDA_SECTIONS = frozenset({".sdata", ".sbss"})
@@ -220,6 +226,54 @@ def _resolve(label, syms):
     return v, sec
 
 
+def _read_span(data, secs, vma, size):
+    """Raw bytes at vma from (data, [(name, addr, off, size)]) sections."""
+    for name, addr, off, sz in secs:
+        if addr <= vma and vma + size <= addr + sz:
+            o = off + (vma - addr)
+            return data[o:o + size]
+    raise CensusError(f"no image section covers {vma:#x}")
+
+
+def _attest_home(label, symcfg):
+    """Pool-literal dance home: attest the magic bytes at the symbols.txt
+    address in both images (no linker symbol exists to census)."""
+    if label not in symcfg:
+        raise CensusError(f"{label} is not in the {ELF} symtab and not in "
+                          f"{SYMBOLS}; no address to attest")
+    sec, vma, sz = symcfg[label]
+    if sec != "sdata2" or sz != 8:
+        raise CensusError(f"{label} is {sec}:0x{vma:08X} size {sz:#x}; a "
+                          f"pool-literal home attests an 8B .sdata2 span")
+    elf = (REPO / ELF).read_bytes()
+    e_shoff, = struct.unpack_from(">I", elf, 32)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from(">HHH", elf, 46)
+    secs = []
+    for i in range(e_shnum):
+        o = e_shoff + i * e_shentsize
+        nm, _t, _f, addr, off, size = struct.unpack_from(">IIIIII", elf, o)
+        secs.append((nm, addr, off, size))
+    sh = secs[e_shstrndx]
+    shstr = elf[sh[2]:sh[2] + sh[3]]
+
+    def sn(n):
+        s = shstr[n:]
+        return s[: s.index(b"\0")].decode()
+
+    img_secs = [(sn(nm), addr, off, size) for nm, addr, off, size in secs]
+    dol_img = [(s.name, s.addr, s.offset, s.size)
+               for s in dol.Dol.parse((REPO / DUMP).read_bytes()).sections]
+    eb = _read_span(elf, img_secs, vma, 8)
+    db = _read_span((REPO / DUMP).read_bytes(), dol_img, vma, 8)
+    if eb != DANCE_MAGIC or db != DANCE_MAGIC:
+        raise CensusError(f"{label} at {sec}:0x{vma:08X}: dance magic not "
+                          f"attested (ELF {eb.hex()} / DOL {db.hex()}, "
+                          f"want {DANCE_MAGIC.hex()})")
+    return (f"{label} = {sec}:0x{vma:08X} pool-literal home magic attested "
+            f"(ELF == DOL == {DANCE_MAGIC.hex()}; the owning TU emits it as "
+            f"an anonymous constant, rows 599/722/751)")
+
+
 def _report(label, v, sec, bases, sites, splits, fn_rows, fn_starts, reg,
             with_sites):
     ra = 2 if sec in SDA2_SECTIONS else 13
@@ -254,7 +308,8 @@ def _census(labels, with_sites):
     bases = sda_bases(syms)
     elf_map = scan_image(code, bases)
     splits = read_splits(REPO / SPLITS)
-    fn_rows, fn_starts = _fn_index(load_symbols(REPO / SYMBOLS))
+    symcfg = load_symbols(REPO / SYMBOLS)
+    fn_rows, fn_starts = _fn_index(symcfg)
     reg = registered_sources()
     red = False
     for label in labels:
@@ -263,6 +318,14 @@ def _census(labels, with_sites):
             print(_report(label, v, sec, bases, elf_map.get(v, []),
                           splits, fn_rows, fn_starts, reg, with_sites))
         except CensusError as e:
+            if label in DANCE_HOMES and label not in syms:
+                try:
+                    print(_attest_home(label, symcfg))
+                    continue
+                except CensusError:
+                    pass
+            print(f"census: {e}", file=sys.stderr)
+            red = True
             print(f"census: {e}", file=sys.stderr)
             red = True
     return 1 if red else 0
@@ -281,11 +344,15 @@ def _selfcheck():
               for v, sec in vals.items() if sec in SMALL_DATA]
     bad = compare(labels, elf_map, dol_map)
     homes = []
+    symcfg = load_symbols(REPO / SYMBOLS)
     for nm in DANCE_HOMES:
         vals = syms.get(nm)
         if not vals:
-            bad.append(f"{nm} (dance home, DECISIONS row 691) is absent "
-                       f"from the {ELF} symtab")
+            try:
+                homes.append(_attest_home(nm, symcfg))
+            except CensusError as e:
+                bad.append(f"{nm} (dance home, DECISIONS row 691) is absent "
+                           f"from the {ELF} symtab: {e}")
             continue
         homes.append(f"{nm} {len(elf_map.get(next(iter(vals)), []))} site(s)")
     for line in homes:
