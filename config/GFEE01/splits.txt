@@ -1966,8 +1966,11 @@ game/800DF41C_band.c:
 game/fn_800DF494.c:
 	.text       start:0x800DF494 end:0x800DF50C
 
-game/monster_800DF41C.s:
-	.text       start:0x800DF50C end:0x800DF5E0
+game/fn_800DF50C.c:
+	.text       start:0x800DF50C end:0x800DF584
+
+game/fn_800DF584.c:
+	.text       start:0x800DF584 end:0x800DF5E0
 
 game/800DF5E0_band.c:
 	.text       start:0x800DF5E0 end:0x800DF664

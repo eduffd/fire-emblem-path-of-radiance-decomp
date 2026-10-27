@@ -213,11 +213,6 @@ status = "partial"
 reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted; run-F walls: fn_800C4588 (48B) - DOL computes the 2nd call arg (addi r4, r3, -0x20) before the 1st arg load clobbers r3 with no arg0 copy, every source form copies arg0 via or.-record and evaluates the load first (3 word diffs); fn_800C4664 (56B) - DOL keeps the lbl_80367868 pointer in r5 and the walked node in r4, every form swaps them (8 word diffs)"
 evidence = "DECISIONS rows (fleet g11 2026-10-15 bucket 1; 2026-10-16 run-F)"
 
-["game/monster_800DF41C.s"]
-status = "parked"
-reason = "residual of two walled functions (fn_800DF50C 120B, fn_800DF584 92B): DF50C const-freg coloring - DOL keeps 4 sdata float consts live in distinct f-regs (f3/f2/f1/f0 front-loaded) but every source form tried (decl orders, init-vs-assign, split head/tail locals) pins the most-used const to f0; DF584 guarded vtable call: the 0x38-load pointer temp is r5 in DOL, r4 in every placement of the temp (register local, plain local, unused param, decl-order variants). fn_800DF494 (120B) was cracked after this entry was written (const-assign statements interleaved between stores + reversed decl order) and landed as fn_800DF494.c"
-evidence = "DECISIONS row (fleet g11 2026-10-16)"
-
 ["game/monster_800C8D58.s"]
 status = "parked"
 reason = "fn_800C8D58 (116B, table-index element copy): the element-pointer sum (base + idx*0x38) lands in r5 (the table ptr's reg) in the DOL but in r4 in every source shape tried (separate src var, src-first decl, tbl reuse, off temp, base temp) - allocator reuses the idx/base reg instead of the table reg"
