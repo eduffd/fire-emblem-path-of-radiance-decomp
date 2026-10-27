@@ -258,16 +258,6 @@ status = "parked"
 reason = "fn_800E9020 (28B, 3-float copy src+0..8 -> dst+0xe4..0xec): the DOL is 1-deep pipelined (lfs f0 +0 / lfs f1 +4 / stfs f0 0xe4 / lfs f0 +8 / stfs f1 / stfs f0 - z reuses f0 after x is stored); plain assigns compile fully serial, 3-temps/loop/pointer-temp compile 2-deep batched with reversed regs - no shape produced the interleaved pipeline (5 word diffs)"
 evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 4 shapes"
 
-["game/monster_800D6878.s"]
-status = "parked"
-reason = "fn_800D6878 (32B, init block: *(a+0)=0, *(a+8)=*arg1 byte, *(a+4)=0, *(a+0xc)=a+4 self-pointer): the DOL schedule is li zero / lbz byte / stw 0 / addi ptr / stw 4 / stb 8 / stw 0xc - the byte load is hoisted to slot 2 and the self-pointer computed only at slot 4 into r0, with zero in r5; every source order tried (stores 0,4,8,0xc; byte-store 2nd; byte temp 1st/2nd; ptr temp interleaved) computes the pointer at slot 2 or puts zero in r0 (5 word diffs); 5 shapes tried"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-I): o2dol --mask 0/1, best 32B/5 diffs"
-
-["game/monster_800DEF00.s"]
-status = "parked"
-reason = "fn_800DEF4C (32B): identical body and identical wall to fn_800D6878 (see that entry)"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-I)"
-
 ["game/monster_800E4E7C.s"]
 status = "parked"
 reason = "fn_800E4E7C (144B, guarded 3-float result writer): body EXACT spelling re-derived (fleet qw1 2026-10-26 run-4, the g11 bank was lost): nested-call form fn_80060F70(*(arg1+0xe0), fn_8006135C(*(arg1+0xe0), arg2), &loc) + assignment-expression compare if((x = loc.x) > lo && x < hi) + decl order z,y,x — a separate result var forces mr r0,r3 + mr r4,r0 staging. REMAINING WALL (3 word diffs): epilogue LR reload position - DOL reloads LR first (lwz r0 0x24 / r31 / r30) with a SINGLE-pred epilogue fused to 3 trailing stfs, while this compiler emits r31/r30/r0 for every single-exit 3-stfs shape (17 new probes) and r0-first ONLY when the epilogue block is multi-pred via a SURVIVING branch (twin probes t1/t3/t51); every zero-byte fold that would fake a second pred collapses before scheduling (goto-to-next store splits 2+1 and 1+2, trailing goto label, if(0)/if(1) constant arms, empty asm(\"\") barriers), and mwcc does not tail-merge identical store runs (duplicated-stores probe = 148B, two store blocks, epilogue r0-first but layout wrong)"
