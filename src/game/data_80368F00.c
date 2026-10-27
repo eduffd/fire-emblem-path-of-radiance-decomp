@@ -1,4 +1,4 @@
-/* data_80368F00.c - game .sdata2 band: .sdata2 0x80368F10-0x80368F98 (0x88).
+/* data_80368F00.c - game .sdata2 band: .sdata2 0x80368F10-0x80368F90 (0x80).
    Split out of game/data_80368EC0.c by the wave-35 pool-home carve (row-671 three-way
    recipe): the 8B lbl_80368EF8 dance-magic home moves to game/fn_80045B9C.c, whose
    compiler-emitted pool literal lands exactly there; this TU keeps every later constant
@@ -10,9 +10,10 @@
    lbl_80369090 dance-magic home and the tail band 0x80369098-0x803699F0 moved out -
    the home to game/fn_80053F68.c (whose compiler-emitted pool literal lands exactly
    there), the tail to game/data_80369098.c. Wave-35 F90 lane (rows 728-729): the
-   band was cut again at 0x80368F98 - this TU now ends at the lbl_80368F90 dance-magic
-   home (kept, still read by no one after the A224 repoint) and the band up to the
-   9090 home moved to game/data_80368F98.c. */
+   band was cut again at 0x80368F98 and the band up to the 9090 home moved to
+   game/data_80368F98.c; the tail 8B lbl_80368F90 dance-magic home then moved to
+   game/fn_80049E24.c (fleet f90r lane, row 751), whose compiler-emitted pool
+   literal lands exactly there, so this TU ends at 0x80368F90. */
 
 #pragma force_active on  // labels referenced from asm; mwld would dead-strip otherwise
 
@@ -49,4 +50,3 @@ __declspec(section ".sdata2") u8 lbl_80368F80[4] __attribute__((aligned(4))) = {
 __declspec(section ".sdata2") u8 lbl_80368F84[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80368F88[4] __attribute__((aligned(4))) = {0xBC, 0xA3, 0xD7, 0x0A};
 __declspec(section ".sdata2") u8 lbl_80368F8C[4] __attribute__((aligned(4))) = {0x3F, 0x80, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80368F90[8] __attribute__((aligned(8))) = {0x43, 0x30, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00};

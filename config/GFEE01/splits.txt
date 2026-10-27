@@ -771,10 +771,7 @@ game/fn_80048ECC.s:
 	.sdata2     start:0x80368F00 end:0x80368F10
 
 game/data_80368F00.c:
-	.sdata2     start:0x80368F10 end:0x80368F98
-
-game/data_80368F98.c:
-	.sdata2     start:0x80368F98 end:0x80369090
+	.sdata2     start:0x80368F10 end:0x80368F90
 
 game/fn_800490F0_pair.c:
 	.text       start:0x800490F0 end:0x80049174
@@ -812,8 +809,12 @@ game/fn_80049D84.s:
 game/btlanm_80049DA4_band.c:
 	.text       start:0x80049DA4 end:0x80049E24
 
-game/btlanm_80049E24.s:
+game/fn_80049E24.c:
 	.text       start:0x80049E24 end:0x8004A1F0
+	.sdata2     start:0x80368F90 end:0x80368F98
+
+game/data_80368F98.c:
+	.sdata2     start:0x80368F98 end:0x80369090
 
 game/fn_8004A1F0.c:
 	.text       start:0x8004A1F0 end:0x8004A224
