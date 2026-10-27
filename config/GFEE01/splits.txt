@@ -1601,7 +1601,13 @@ game/monster_800A96D8_band.c:
 	.text       start:0x800A96D8 end:0x800A9728
 
 game/monster_800A96D8.s:
-	.text       start:0x800A9728 end:0x800C40F4
+	.text       start:0x800A9728 end:0x800A9C5C
+
+game/monster_800A9C5C_band.c:
+	.text       start:0x800A9C5C end:0x800A9E10
+
+game/monster_800A9E10.s:
+	.text       start:0x800A9E10 end:0x800C40F4
 	.ctors      start:0x80267ACC end:0x80267AD4
 
 game/fn_800C40F4.c:
