@@ -1769,8 +1769,15 @@ game/fn_800AA76C.c:
 	.text       start:0x800AA76C end:0x800AA794
 
 game/monster_800AA794.s:
-	.text       start:0x800AA794 end:0x800C40F4
-	.ctors      start:0x80267ACC end:0x80267AD4
+	.text       start:0x800AA794 end:0x800BCADC
+	.ctors      start:0x80267ACC end:0x80267AD0
+
+game/800BCADC_band.c:
+	.text       start:0x800BCADC end:0x800BCC88
+
+game/monster_800BCAEC.s:
+	.text       start:0x800BCC88 end:0x800C40F4
+	.ctors      start:0x80267AD0 end:0x80267AD4
 
 game/fn_800C40F4.c:
 	.text       start:0x800C40F4 end:0x800C412C
