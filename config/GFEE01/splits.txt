@@ -1413,7 +1413,16 @@ game/fn_80072ED4.c:
 	.text       start:0x80072ED4 end:0x80072F28
 
 game/gutil_80072CB0.s:
-	.text       start:0x80072F28 end:0x800732BC
+	.text       start:0x80072F28 end:0x80073164
+
+game/fn_80073164.c:
+	.text       start:0x80073164 end:0x80073188
+
+game/fn_80073188.c:
+	.text       start:0x80073188 end:0x80073208
+
+game/gutil_80073208.s:
+	.text       start:0x80073208 end:0x800732BC
 
 game/fn_800732BC.c:
 	.text       start:0x800732BC end:0x80073394
