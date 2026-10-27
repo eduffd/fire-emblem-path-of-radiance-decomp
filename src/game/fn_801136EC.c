@@ -27,8 +27,7 @@ void fn_801136EC(void* arg0, void* arg1) {
         ((TmpVt*)*(void**)((char*)arg1 + 0x40))->fn(arg0, arg1, 0);
     } else {
         fn_80060F70(*(void**)((char*)arg1 + 0xe0), result, &loc);
-        p = loc.x;
-        if (p > lbl_8036A1B4 && p < lbl_8036A1B8) {
+        if ((p = loc.x) > lbl_8036A1B4 && p < lbl_8036A1B8) {
             q = loc.y;
             r = loc.z;
         } else {
