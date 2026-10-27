@@ -62,7 +62,7 @@ SYMBOLS = "config/GFEE01/symbols.txt"
 # each one's live count beside the full comparison. Two home classes
 # live here: named defs (F08 is an asm-form def, EF4 a C-extern def)
 # carry a linker symbol and census as sites; pool-literal homes (EF8,
-# 9090 and F90 rows 599/722/751) are the owning TU's
+# 9090 and F90 rows 599/719/748) are the owning TU's
 # compiler-emitted 4330000080000000 cast-dance constant, so no symbol
 # exists and none can — those attest by magic bytes instead.
 DANCE_HOMES = ("lbl_80368EF8", "lbl_80369090", "lbl_80368F08", "lbl_80368EF4")
@@ -271,7 +271,7 @@ def _attest_home(label, symcfg):
                           f"want {DANCE_MAGIC.hex()})")
     return (f"{label} = {sec}:0x{vma:08X} pool-literal home magic attested "
             f"(ELF == DOL == {DANCE_MAGIC.hex()}; the owning TU emits it as "
-            f"an anonymous constant, rows 599/722/751)")
+            f"an anonymous constant, rows 599/719/748)")
 
 
 def _report(label, v, sec, bases, sites, splits, fn_rows, fn_starts, reg,

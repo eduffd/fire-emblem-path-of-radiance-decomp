@@ -1,0 +1,167 @@
+"""Verbatim-duplicate fixtures: the decisions lane refuses a re-pasted
+row and the dedupe lever prints the repair.
+
+The cases replay the recorded incident: a three-row block was appended a
+second time (every column byte-identical, the same .verify evidence path
+recorded twice) and survived in the tree while the only check that saw
+the shape was a warning (what-column jaccard) that exits 0.
+
+  verbatim  the re-paste shape is a named fatal naming both rows and the
+            dedupe lever (RED on the pre-fix tree: the same bytes passed
+            as a warning)
+  rerun     the legal control: identical what text with a different
+            evidence path is a re-run, not a re-paste, and stays green
+  plan      the dedupe plan deletes the later row, shifts the survivors,
+            and maps every citation token in the log and its citers
+  apply     --apply-citers writes citing files only; the log bytes are
+            never touched by the tool
+  live      the real log carries no verbatim duplicate (the repair is
+            part of the same batch as the check, so CI never sees red)
+
+Usage: python3 -m tools.fe9.decisions_fixtures
+"""
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+if __package__ is None or not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from tools.fe9 import cli, decisions
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _named(errs: list[str], *needles: str) -> str | None:
+    for e in errs:
+        if all(n in e for n in needles):
+            return e
+    return None
+
+
+def _verbatim_case() -> tuple[bool, str]:
+    # the incident shape: a block re-pasted with every column identical
+    block = (("2026-10-25", "Gate gate (base 9d05d15): PASS: 11 pass",
+              ".verify/gate-gate-20261025-191116", "ten lanes green"),)
+    rows = (
+        decisions.Row(2, ("2026-10-25", "park btlanm_x whole-key",
+                          "why", "done")),
+        decisions.Row(3, block[0]),
+        decisions.Row(4, block[0]),
+    )
+    errs = decisions.exact_dup_errors(rows)
+    hit = _named(errs, "rows 3 and 4", "verbatim duplicates", "dedupe")
+    if hit is None:
+        return False, (f"RED  verbatim: the re-paste produced "
+                       f"{len(errs)} error(s), none named both rows and "
+                       "the dedupe lever")
+    return True, f"ok   verbatim: {hit.splitlines()[0]}"
+
+
+def _rerun_case() -> tuple[bool, str]:
+    rows = (
+        decisions.Row(2, ("2026-10-25", "Gate gate (base 9d05d15): PASS",
+                          ".verify/gate-gate-20261025-032853", "green")),
+        decisions.Row(3, ("2026-10-25", "Gate gate (base 9d05d15): PASS",
+                          ".verify/gate-gate-20261025-061013", "green")),
+    )
+    errs = decisions.exact_dup_errors(rows)
+    if errs:
+        return False, f"RED  rerun: a legal re-run was refused: {errs[0]}"
+    return True, ("ok   rerun: identical what text with distinct evidence "
+                  "paths stays green")
+
+
+def _plan_repo(tmp: Path) -> Path:
+    root = tmp / "repo"
+    (root / "docs").mkdir(parents=True, exist_ok=True)
+    rows = [
+        ("2026-10-27", "land fleet/ds1 f557bd5", "why", "done"),
+        ("2026-10-27", "park btlanm_y at the colour wall", "why", "done"),
+        ("2026-10-27", "gate (base 0a1b2c3d): PASS", "ev1", "green"),
+        ("2026-10-27", "gate (base 0a1b2c3d): PASS", "ev1", "green"),
+        ("2026-10-27", "gate (base 0a1b2c3d): PASS", "ev1", "green"),
+        ("2026-10-27", "record the census law", "why", "done"),
+    ]
+    text = "what\twhy\tevidence\tresult\n" + "\n".join(
+        "\t".join(r) for r in rows) + "\n"
+    (root / decisions.DECISIONS).write_text(text)
+    (root / "docs" / "note.md").write_text(
+        "per row 5 and row 7 the key stays asm\n")
+    return root
+
+
+def _plan_case(tmp: Path) -> tuple[bool, str]:
+    root = _plan_repo(tmp)
+    plan = "\n".join(decisions.dedupe_plan(root, decisions.load(root)))
+    for needle in ("delete row 5 (verbatim duplicate of row 4)",
+                   "delete row 6 (verbatim duplicate of row 4)",
+                   "shift: rows 7-7 move to 5-5 (offset -2)",
+                   'docs/note.md:1: "row 5" -> "row 4"',
+                   'docs/note.md:1: "row 7" -> "row 5"',
+                   "never writes"):
+        if needle not in plan:
+            return False, (f"RED  plan: the plan is missing {needle!r}:\n"
+                           f"{plan}")
+    return True, "ok   plan: deletes, shift and citation map all present"
+
+
+def _apply_case(tmp: Path) -> tuple[bool, str]:
+    root = _plan_repo(tmp)
+    log_before = (root / decisions.DECISIONS).read_bytes()
+    rc = decisions.apply_citers(root, decisions.load(root))
+    note = (root / "docs" / "note.md").read_text()
+    if rc != 0 or "row 4 and row 5" not in note:
+        return False, f"RED  apply: rc {rc}, note reads: {note!r}"
+    if (root / decisions.DECISIONS).read_bytes() != log_before:
+        return False, "RED  apply: the tool wrote the log"
+    return True, ("ok   apply: citers shifted, the log bytes untouched")
+
+
+def _live_case() -> tuple[bool, str]:
+    errs = decisions.exact_dup_errors(decisions.load(REPO))
+    if errs:
+        return False, f"RED  live: the real log fails: {errs[0]}"
+    return True, "ok   live: the real log carries no verbatim duplicate"
+
+
+def run() -> int:
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    ev = REPO / ".verify" / f"decisions-fixtures-{ts}"
+    ev.mkdir(parents=True, exist_ok=True)
+    ok = True
+    lines = []
+
+    def say(msg: str) -> None:
+        lines.append(msg)
+        print(msg)
+
+    for case in (_verbatim_case, _rerun_case, _live_case):
+        good, text = case()
+        ok = ok and good
+        say(text)
+    tmp = Path(tempfile.mkdtemp(prefix="fe9-decisions-fixtures-"))
+    try:
+        for case in (_plan_case, _apply_case):
+            good, text = case(tmp)
+            ok = ok and good
+            say(text)
+    finally:
+        subprocess.run(["rm", "-rf", str(tmp)], check=False)
+    verdict = "decisions-fixtures GREEN" if ok else "decisions-fixtures RED"
+    say(verdict)
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    print(f"decisions-fixtures evidence: {ev.relative_to(REPO)}")
+    return 0 if ok else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    cli.parser("decisions_fixtures", __doc__.splitlines()[0]).parse_args(argv)
+    return run()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

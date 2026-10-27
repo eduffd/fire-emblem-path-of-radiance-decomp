@@ -30,6 +30,14 @@ Validations (each error names the row or field it came from):
                      Always a warning, never a refusal: two rows about
                      the same unit a day apart are legal, a re-paste is
                      not, and only the reviewer can tell.
+  - exact_dup_errors:  two data rows whose whole text (all four columns,
+                     evidence included) is byte-identical are a re-paste,
+                     not a re-run — a re-run differs in its evidence
+                     column. A hard error: this class landed and survived
+                     while the only check that saw it was a warning.
+                     `dedupe` prints the paste-ready repair and never
+                     writes the log (--apply-citers shifts citing files
+                     only, under the merge-fix contract).
   - lesson_errors:    every "lesson N" token in a DECISIONS row, units.toml
                      or a cited doc/tool file resolves to a nonempty
                      docs/lessons.tsv row N (lesson N = row N = line N,
@@ -193,9 +201,35 @@ def near_dup_warnings(rows: tuple[Row, ...]) -> list[str]:
                 out.append(
                     f"{DECISIONS} rows {a.line} and {b.line} are near "
                     f"duplicates (what-column jaccard {j:.2f})\n"
-                    f"    fix: if one is a stale re-paste, delete it in a "
-                    f"repair commit that also renumbers the citations; if "
-                    f"both are real, ignore this warning")
+                    f"    fix: if one is a stale re-paste, python3 -m "
+                    f"tools.fe9.decisions dedupe --plan prints the repair; "
+                    f"if both are real, ignore this warning")
+    return out
+
+
+def exact_dup_errors(rows: tuple[Row, ...]) -> list[str]:
+    """Two data rows whose whole text (all four columns, evidence
+    included) is byte-identical are a re-paste, not a re-run: a re-run
+    differs in its evidence column. Hard error, never a warning — the
+    re-paste class landed and survived while the only check that saw it
+    was warning-level. Deliberately not keyed on what-column jaccard:
+    identical what text with distinct evidence paths is the gate's own
+    re-run shape and is legal."""
+    first: dict[str, int] = {}
+    out = []
+    for r in rows:
+        if len(r.columns) != len(HEADER):
+            continue
+        if r.text in first:
+            out.append(
+                f"{DECISIONS} rows {first[r.text]} and {r.line} are "
+                f"verbatim duplicates (all four columns match; a re-paste, "
+                f"not a re-run - a re-run differs in evidence)\n"
+                f"    fix: python3 -m tools.fe9.decisions dedupe --plan "
+                f"prints the paste-ready repair (delete the later row and "
+                f"renumber citations past it; row N is line N)")
+        else:
+            first[r.text] = r.line
     return out
 
 
@@ -398,6 +432,7 @@ def full_errors(root: Path, ann: dict, rows: tuple[Row, ...] | None = None,
             + cited_paths(root, ann)
             + citation_errors(root, rows, texts)
             + self_citation_errors(rows)
+            + exact_dup_errors(rows)
             + lesson_errors(root, rows, texts))
 
 
@@ -417,6 +452,14 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("merge-fix", help="repoint citations in a merged log")
     sub.add_parser("merge-hook", help="pre-commit: converge a merge")
     sub.add_parser("merge-post", help="post-merge: converge the commit")
+    p_ded = sub.add_parser(
+        "dedupe", help="verbatim-duplicate repair plan (read-only)")
+    p_ded.add_argument("--plan", action="store_true",
+                       help="print the plan (the default; the flag makes "
+                            "the documented command explicit)")
+    p_ded.add_argument("--apply-citers", action="store_true",
+                       help="shift citations in citing files (never the "
+                            "log; paste the plan's log edit yourself)")
 
     args = ap.parse_args(argv)
     root = Path.cwd()
@@ -426,6 +469,13 @@ def main(argv: list[str] | None = None) -> int:
                              args.merged_path])
     if args.cmd == "merge-fix":
         return merge_fix(root)
+    if args.cmd == "dedupe":
+        rows = load(root)
+        if args.apply_citers:
+            return apply_citers(root, rows)
+        for line in dedupe_plan(root, rows):
+            print(line)
+        return 0
     if args.cmd == "merge-hook":
         return merge_hook(root)
     if args.cmd == "merge-post":
@@ -661,6 +711,15 @@ def merge_driver(argv: list[str]) -> int:
         return 1
     offset = len(trunk) - len(base)
     new = [_shift_citations(r, len(base), offset) for r in other[len(base):]]
+    seen = set(trunk)
+    for r in new:
+        if r in seen:
+            print("merge-driver: an appended row duplicates an existing "
+                  "row verbatim (a re-paste, not a re-run - a re-run "
+                  "differs in evidence); resolve DECISIONS.tsv by hand "
+                  "(row N is line N)", file=sys.stderr)
+            return 1
+        seen.add(r)
     header = (ours_text if trunk is ours else theirs_text).splitlines()[0]
     ours_path.write_text(header + "\n" + "\n".join(trunk + new) + "\n")
     print(f"merge-driver: trunk {len(trunk)} rows, {len(new)} appended "
@@ -809,6 +868,145 @@ def merge_post(root: Path) -> int:
         return 1
     print(f"merge-post: amended the merge commit "
           f"({', '.join(rewritten)})")
+    return 0
+
+
+def _dup_groups(rows: tuple[Row, ...]) -> dict[str, list[int]]:
+    """Verbatim-duplicate groups: text -> its lines, earliest first, only
+    groups with more than one row."""
+    groups: dict[str, list[int]] = {}
+    for r in rows:
+        if len(r.columns) == len(HEADER):
+            groups.setdefault(r.text, []).append(r.line)
+    return {t: ls for t, ls in groups.items() if len(ls) > 1}
+
+
+def _repair_map(rows: tuple[Row, ...]
+                ) -> tuple[dict[int, int], dict[int, int]]:
+    """(drop_map, shift): drop_map sends each deleted row to its kept
+    twin; shift sends each surviving row to its post-deletion line. The
+    shift is cumulative: a row moves down by the number of deleted rows
+    above it."""
+    groups = _dup_groups(rows)
+    dropped = sorted(l for ls in groups.values() for l in ls[1:])
+    drop_map = {l: ls[0] for ls in groups.values() for l in ls[1:]}
+    shift: dict[int, int] = {}
+    for r in rows:
+        if r.line in drop_map:
+            continue
+        n = sum(1 for d in dropped if d < r.line)
+        if n:
+            shift[r.line] = r.line - n
+    return drop_map, shift
+
+
+def _map_token(token: str, drop_map: dict[int, int],
+               shift: dict[int, int]) -> str:
+    return re.sub(
+        r"\d+",
+        lambda m: str(drop_map.get(int(m.group(0)),
+                                   shift.get(int(m.group(0)),
+                                             int(m.group(0))))),
+        token)
+
+
+def _mapped_tokens(text: str, drop_map: dict[int, int],
+                   shift: dict[int, int]) -> list[tuple[int, str, str]]:
+    """(1-indexed line, old token, new token) for every row token the
+    mapping moves, in the citing file's own token shape. A different
+    log's .tsv rows are not citations."""
+    hits = []
+    for i, line in enumerate(text.split("\n"), 1):
+        for m in _ROW_TOKEN.finditer(line):
+            if _OTHER_TSV.search(line[:m.start()]):
+                continue
+            new = _map_token(m.group(1), drop_map, shift)
+            if new != m.group(1):
+                hits.append((i, m.group(0),
+                             m.group(0).replace(m.group(1), new, 1)))
+    return hits
+
+
+def _mapped_text(text: str, drop_map: dict[int, int],
+                 shift: dict[int, int]) -> str:
+    out = []
+    for line in text.split("\n"):
+        def sub(m, line=line):
+            if _OTHER_TSV.search(line[:m.start()]):
+                return m.group(0)
+            return m.group(0).replace(
+                m.group(1), _map_token(m.group(1), drop_map, shift), 1)
+        out.append(_ROW_TOKEN.sub(sub, line))
+    return "\n".join(out)
+
+
+def dedupe_plan(root: Path, rows: tuple[Row, ...]) -> list[str]:
+    """The paste-ready repair for verbatim duplicates: the deletion set
+    (earliest row of a group is kept), the shift for the surviving rows,
+    and every citation token in the log and its citers that must move.
+    Read-only. A repoint to the kept twin cannot fail the citation join
+    by construction: the twin's text is byte-identical to the dropped
+    row's, so the unit tokens are the same tokens."""
+    drop_map, shift = _repair_map(rows)
+    if not drop_map:
+        return [f"dedupe: no verbatim duplicates ({len(rows)} rows)"]
+    out = [f"dedupe plan (paste-ready; this tool never writes {DECISIONS}):"]
+    for ls in sorted(_dup_groups(rows).values(), key=lambda ls: ls[0]):
+        for l in ls[1:]:
+            out.append(f"  delete row {l} (verbatim duplicate of row "
+                       f"{ls[0]})")
+    if shift:
+        lo, hi = min(shift), max(shift)
+        off = next(iter(shift.values())) - lo
+        if all(v - k == off for k, v in shift.items()):
+            out.append(f"  shift: rows {lo}-{hi} move to "
+                       f"{lo + off}-{hi + off} (offset {off:+d})")
+        else:
+            out.append(f"  shift: {len(shift)} surviving rows renumber "
+                       f"(mixed offsets; apply per the mapped tokens)")
+    for r in rows:
+        for _i, old, new in _mapped_tokens(r.text, drop_map, shift):
+            out.append(f"  in row {r.line}: \"{old}\" -> \"{new}\"")
+    seen_rel: set[str] = set()
+    for rel in cite_paths(root):
+        p = root / rel
+        if not p.is_file() or rel in seen_rel:
+            continue
+        seen_rel.add(rel)
+        for i, old, new in _mapped_tokens(p.read_text(errors="replace"),
+                                          drop_map, shift):
+            out.append(f"  {rel}:{i}: \"{old}\" -> \"{new}\"")
+    out.append(f"apply by hand in one repair commit on trunk: paste the "
+               f"log edit, then python3 -m tools.fe9.decisions dedupe "
+               f"--apply-citers (writes citing files only; the merge "
+               f"driver refuses a branch side that rewrites base rows)")
+    return out
+
+
+def apply_citers(root: Path, rows: tuple[Row, ...]) -> int:
+    """Shift and repoint row citations in every citer file, then stage
+    them. {DECISIONS} is never written: the log paste is the human step,
+    and the commit hook validates the log and its citers together."""
+    drop_map, shift = _repair_map(rows)
+    if not drop_map:
+        print("dedupe: no verbatim duplicates")
+        return 0
+    written = []
+    for rel in cite_paths(root):
+        p = root / rel
+        if not p.is_file():
+            continue
+        text = p.read_text(errors="replace")
+        new = _mapped_text(text, drop_map, shift)
+        if new == text:
+            continue
+        p.write_text(new)
+        _git(root, "add", rel)
+        written.append(rel)
+    for rel in written:
+        print(f"dedupe: shifted citations in {rel}")
+    if not written:
+        print("dedupe: no citing file needs a shift")
     return 0
 
 

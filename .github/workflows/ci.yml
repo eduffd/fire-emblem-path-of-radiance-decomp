@@ -86,6 +86,12 @@ jobs:
       - name: Lesson citation fixtures
         run: python3 -m tools.fe9.lesson_fixtures
 
+      # Verbatim-duplicate rows are a hard error (a re-paste is not a
+      # re-run: a re-run differs in evidence) and the dedupe lever's
+      # plan/apply-citers pair is replayed on synthetic logs.
+      - name: Verbatim-duplicate fixtures
+        run: python3 -m tools.fe9.decisions_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
