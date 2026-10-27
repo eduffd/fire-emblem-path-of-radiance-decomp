@@ -4,34 +4,7 @@
 .text
 .balign 4
 
-# .text:0x250 | 0x800A96D8 | size: 0x38
-.fn fn_800A96D8, global
-/* 800A96D8 000A6638  3C 80 80 33 */	lis r4, lbl_80330708@ha
-/* 800A96DC 000A663C  38 60 00 00 */	li r3, 0x0
-/* 800A96E0 000A6640  38 A4 07 08 */	addi r5, r4, lbl_80330708@l
-/* 800A96E4 000A6644  88 85 00 A6 */	lbz r4, 0xa6(r5)
-/* 800A96E8 000A6648  38 04 00 01 */	addi r0, r4, 0x1
-/* 800A96EC 000A664C  54 04 06 3E */	clrlwi r4, r0, 24
-/* 800A96F0 000A6650  98 05 00 A6 */	stb r0, 0xa6(r5)
-/* 800A96F4 000A6654  54 00 F0 02 */	slwi r0, r0, 30
-/* 800A96F8 000A6658  54 84 0F FE */	srwi r4, r4, 31
-/* 800A96FC 000A665C  7C 04 00 50 */	subf r0, r4, r0
-/* 800A9700 000A6660  54 00 10 3E */	rotlwi r0, r0, 2
-/* 800A9704 000A6664  7C 00 22 14 */	add r0, r0, r4
-/* 800A9708 000A6668  98 05 00 A6 */	stb r0, 0xa6(r5)
-/* 800A970C 000A666C  4E 80 00 20 */	blr
-.endfn fn_800A96D8
-
-# .text:0x288 | 0x800A9710 | size: 0x18
-.fn fn_800A9710, global
-/* 800A9710 000A6670  3C 60 80 33 */	lis r3, lbl_80331FB8@ha
-/* 800A9714 000A6674  38 00 00 02 */	li r0, 0x2
-/* 800A9718 000A6678  38 83 1F B8 */	addi r4, r3, lbl_80331FB8@l
-/* 800A971C 000A667C  38 60 00 00 */	li r3, 0x0
-/* 800A9720 000A6680  98 04 00 44 */	stb r0, 0x44(r4)
-/* 800A9724 000A6684  4E 80 00 20 */	blr
-.endfn fn_800A9710
-
+# sliced band fn_800A96D8..fn_800A9710 (.text 0x800A96D8-0x800A9728) -> game/monster_800A96D8_band.c
 # .text:0x2A0 | 0x800A9728 | size: 0x228
 .fn fn_800A9728, global
 /* 800A9728 000A6688  94 21 FF D0 */	stwu r1, -0x30(r1)
