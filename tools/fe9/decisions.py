@@ -54,6 +54,7 @@ Validations (each error names the row or field it came from):
 CLI: `python3 -m tools.fe9.decisions` runs every check against the
 working tree and exits nonzero on errors (warnings print, never fail).
 """
+import os
 import re
 import subprocess
 import sys
@@ -631,8 +632,13 @@ _CITE_SUFFIXES = (".md", ".py", ".toml", ".tsv", ".c", ".h", ".sh", ".yml")
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
+    # GIT_DIR/GIT_INDEX_FILE inherited from a git hook point at the hook's
+    # own repo; with cwd inside a fixture's throwaway dir, git then treats
+    # that dir as the worktree and stages fixture files into the real
+    # index (the staged docs/note.md sightings, DECISIONS row 787).
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     return subprocess.run(["git", *args], capture_output=True, text=True,
-                          cwd=str(root), check=False)
+                          cwd=str(root), check=False, env=env)
 
 
 def _git_text(root: Path, *args: str) -> str | None:
