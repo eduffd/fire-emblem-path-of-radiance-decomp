@@ -1687,8 +1687,17 @@ game/monster_800A9E10.s:
 game/monster_800AA134_band.c:
 	.text       start:0x800AA134 end:0x800AA268
 
+game/fn_800AA268.c:
+	.text       start:0x800AA268 end:0x800AA27C
+
+game/fn_800AA27C.c:
+	.text       start:0x800AA27C end:0x800AA288
+
+game/fn_800AA288.c:
+	.text       start:0x800AA288 end:0x800AA304
+
 game/monster_800AA268.s:
-	.text       start:0x800AA268 end:0x800C40F4
+	.text       start:0x800AA304 end:0x800C40F4
 	.ctors      start:0x80267ACC end:0x80267AD4
 
 game/fn_800C40F4.c:
