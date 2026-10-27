@@ -218,15 +218,10 @@ status = "parked"
 reason = "fn_800C8D58 (116B, table-index element copy): the element-pointer sum (base + idx*0x38) lands in r5 (the table ptr's reg) in the DOL but in r4 in every source shape tried (separate src var, src-first decl, tbl reuse, off temp, base temp) - allocator reuses the idx/base reg instead of the table reg"
 evidence = "DECISIONS row (fleet g11 2026-10-16)"
 
-["game/monster_800C8F70.s"]
-status = "parked"
-reason = "residual after fn_800C908C carved to game/fn_800C908C.c (fleet tier lane): holds fn_800C8F70 (0x11C, strncpy-zero + 32B copy + table write, per-function code exact per the run-E note)"
-evidence = "DECISIONS rows (fleet g11 2026-10-16 run-E park; fn_800C908C half fell to the per-unit -opt level=1 lever)"
-
 ["game/monster_800C9120.s"]
 status = "parked"
-reason = "residual after fn_800C908C carved to game/fn_800C908C.c (fleet tier lane): holds fn_800C9120 (0xCC, dtor loop over the +0x14 table with three addic. r0, r27, 0xc re-checks) and the tail to 0x800C93EC"
-evidence = "DECISIONS rows (fleet g11 2026-10-16 run-E park; spawned by the fn_800C908C mid-carve)"
+reason = "residual after fn_800C9120 carved to game/fn_800C9120.c (fleet c9res lane): holds fn_800C91EC (0x200, monster-init: zero-store groups with a duplicate +0x4 store, strcpy/strncpy + volatile-b 8-word copy, arg0->f24 = flag store, fn_800C93EC(arg1) chained into 0-arg fn_8005C808, clrlwi. uchar flag test) - the f24 store's operand must stay flag's register but mwcc const-prop rematerializes it into r0 and rotates the 8 t-load colors (DECISIONS row 774)"
+evidence = "DECISIONS rows (fleet g11 2026-10-16 run-E park; fn_800C9120 carved 2026-10-27)"
 
 ["game/monster_800CA5FC.s"]
 status = "parked"
