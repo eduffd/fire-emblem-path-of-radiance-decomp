@@ -3069,8 +3069,11 @@ game/monster_80196844.s:
 game/fn_801985F0.c:
 	.text       start:0x801985F0 end:0x801985F8
 
+game/fn_801985F8.c:
+	.text       start:0x801985F8 end:0x80198640
+
 game/monster_801985F8.s:
-	.text       start:0x801985F8 end:0x801992F0
+	.text       start:0x80198640 end:0x801992F0
 
 game/fn_801992F0.c:
 	.text       start:0x801992F0 end:0x801992F8
