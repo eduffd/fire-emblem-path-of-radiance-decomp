@@ -4,20 +4,7 @@
 .text
 .balign 4
 
-# .text:0xF0E4 | 0x80069F04 | size: 0x28
-.fn fn_80069F04, global
-/* 80069F04 00066E64  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 80069F08 00066E68  7C 08 02 A6 */	mflr r0
-/* 80069F0C 00066E6C  7C 64 1B 78 */	mr r4, r3
-/* 80069F10 00066E70  38 60 FF FF */	li r3, -0x1
-/* 80069F14 00066E74  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80069F18 00066E78  48 00 00 15 */	bl fn_80069F2C
-/* 80069F1C 00066E7C  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 80069F20 00066E80  7C 08 03 A6 */	mtlr r0
-/* 80069F24 00066E84  38 21 00 10 */	addi r1, r1, 0x10
-/* 80069F28 00066E88  4E 80 00 20 */	blr
-.endfn fn_80069F04
-
+# sliced fn_80069F04 (.text 0x80069F04-0x80069F2C) -> game/fn_80069F04.c
 # .text:0xF10C | 0x80069F2C | size: 0x448
 .fn fn_80069F2C, global
 /* 80069F2C 00066E8C  94 21 FF E0 */	stwu r1, -0x20(r1)
