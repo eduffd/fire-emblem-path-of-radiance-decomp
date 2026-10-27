@@ -19,7 +19,8 @@ trail row:
       client retries, log-capture gap)
 
 The contract: arm prints the timer's live ps line or exits 1; launch
-refuses a slot that already holds a live worker pid; dispatch records the
+refuses a slot that already holds a live worker pid and refuses a worker
+aimed at the fleet-owning checkout (DECISIONS row 274); dispatch records the
 T+5 log-size probe and declares the slot live only when the worker pid is
 alive AND its log is non-empty, else snapshot + kill + nonzero exit with
 the log tail; kill requires --reason and snapshots BEFORE the signal;
@@ -385,7 +386,8 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
            bank: str = "", probe_after: int = 0) -> int:
     """Start the slot's worker with output to its log, recording the slot
     state. One writer per slot: a live recorded pid refuses. Global
-    fan-out: live recorded slots may not reach the dispatch.toml cap."""
+    fan-out: live recorded slots may not reach the dispatch.toml cap.
+    A worker never runs in the fleet-owning checkout."""
     _check_slot(slot)
     if not cmd:
         raise Refusal(
@@ -393,6 +395,14 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
             "    fix: python3 -m tools.fe9.fleet launch <slot> -- "
             "<command...>")
     worktree = resolve_wt(root, slot, wt)
+    if worktree.resolve() == ROOT.resolve():
+        raise Refusal(
+            f"launch refused: worker cwd {worktree} is the fleet-owning "
+            f"checkout (DECISIONS row 274: a worker's shell cwd reset into "
+            f"the main checkout and its slicer edits plus two ninja runs "
+            f"landed in the wrong tree)\n"
+            f"    fix: python3 -m tools.fe9.worktree new {slot}, then "
+            f"re-dispatch (or pass --wt <worktree dir>)")
     rec = load_slot(root, slot)
     if rec and rec.pid and _ps(rec.pid):
         raise Refusal(

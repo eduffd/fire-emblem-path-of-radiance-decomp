@@ -30,6 +30,8 @@ Cases (incident -> assertion):
                       no record written, and succeeds once a slot drains
   fanout-advisory     the unrecorded-claude floor note prints on every
                       fanout run, and at-cap fanout exits 1 like launch
+  launch-into-main    DECISIONS row 274: a worker aimed at the
+                      fleet-owning checkout is refused before any spawn
 
 Usage: python3 -m tools.fe9.fleet_fixtures [name ...]
 """
@@ -435,6 +437,32 @@ def fx_fanout_advisory() -> tuple[bool, str]:
         "tested like the refusal), and zero fleet records exit 0")
 
 
+def fx_launch_into_main() -> tuple[bool, str]:
+    problems = []
+    case = Case("launch-into-main")
+    try:
+        case.setup()
+        rc, out, err = _call(fleet.launch, case.root, "ds1", ["sleep", "60"],
+                             str(fleet.ROOT))
+        _check(problems, rc == 1, f"launch into ROOT not refused: rc {rc}")
+        _check(problems, "row 274" in err and "fleet-owning" in err,
+               f"refusal does not name the incident: {err[:300]}")
+        _check(problems, "worktree new" in err,
+               f"refusal carries no fix: {err[-200:]}")
+        _check(problems, not (case.root / ".fleet/ds1.json").exists(),
+               "a refused launch still recorded a slot")
+        # control: a plain throwaway worktree still launches.
+        rc, out, err = _call(fleet.launch, case.root, "ds1", ["sleep", "60"],
+                             str(case.root))
+        _check(problems, rc == 0, f"control launch failed: {err or out}")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  launch-into-main: --wt at the fleet-owning checkout is "
+        "refused with the row-274 message and no record written; a plain "
+        "worktree still launches")
+
+
 CASES = {
     "arm-exec-bit": fx_arm_exec_bit,
     "arm-zombie-timer": fx_arm_zombie_timer,
@@ -445,6 +473,7 @@ CASES = {
     "close-dispositions": fx_close_dispositions,
     "fanout-cap": fx_fanout_cap,
     "fanout-advisory": fx_fanout_advisory,
+    "launch-into-main": fx_launch_into_main,
 }
 
 

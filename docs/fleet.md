@@ -126,7 +126,10 @@ made retirement part of arming is
 .audit/decomp-fleet-2026-10-25.tsv row 9). `launch`
 refuses a slot that already holds a live worker pid — two writers once
 ran one worktree for 17 minutes
-(.audit/decomp-fleet-2026-10-22.tsv row 18). `dispatch` records the
+(.audit/decomp-fleet-2026-10-22.tsv row 18) — and refuses a `--wt` that
+resolves to the fleet-owning checkout, the shape of the row-274 incident
+(a worker's shell cwd reset into the main checkout and its edits landed
+in the wrong tree). `dispatch` records the
 T+5 log-size probe and declares the slot live only when the worker pid is
 alive AND its log is non-empty; anything else is named dead-at-birth,
 snapshot, killed, exit 1 with the log tail — wave-32 ds4 and wave-33 ds1
@@ -211,8 +214,9 @@ anything spawns (`check_topology` in `tools/fe9/model/policy.py` — the
 same rule launch preflights at dispatch time). Fixture replay:
 `python3 -m tools.fe9.kickoff_fixtures`, a CI lane.
 
-## Container setup
+## CI setup
 
-The private `fe9-build` package (holds exactly one file,
-`orig/GFEE01/sys/main.dol`) and the workflow that consumes it:
-`docs/github_actions.md`.
+There is no build container: CI (`.github/workflows/ci.yml`) runs
+natively on the self-hosted ARM64 runners, and the x86-only piece (wibo
+loading mwcc) goes through the host's FEX emulator. Runner provisioning
+and the machine-local dump store: `docs/spark-runners.md`.
