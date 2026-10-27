@@ -3094,7 +3094,13 @@ game/fn_801FC438.c:
 	.text       start:0x801FC438 end:0x801FC43C
 
 game/monster_801FC438.s:
-	.text       start:0x801FC43C end:0x801FF33C
+	.text       start:0x801FC43C end:0x801FC4F8
+
+game/fn_801FC4F8.c:
+	.text       start:0x801FC4F8 end:0x801FC518
+
+game/monster_801FC518.s:
+	.text       start:0x801FC518 end:0x801FF33C
 	.ctors      start:0x80267B20 end:0x80267B24
 
 game/fn_801FF33C.c:
