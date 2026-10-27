@@ -220,18 +220,13 @@ evidence = "DECISIONS row (fleet g11 2026-10-16)"
 
 ["game/monster_800C8F70.s"]
 status = "parked"
-reason = "fn_800C908C (148B, strcpy + 32B struct copy at +0x40 + fn_800C802C(arg0,0)): the 8-word copy is scheduled 1-deep pipelined in the DOL (lwz r5/lwz r0 alternating with the next load hoisted between stores) but every source form compiles 2-deep batched (load,load,store,store) or 8B larger: 32B struct assign (int[8] and 8 named ints), two 16B assigns, memcpy inline, and an unrolled loop - per-function code is otherwise exact (obj 404B vs claim 396B in the same TU; also do NOT put fn_800CA5FC/fn_800CA61C in one TU: mwcc inlines the 32B callee and grows the caller by 8B, so these landed as separate TUs)"
-evidence = "DECISIONS row (fleet g11 2026-10-16)"
+reason = "residual after fn_800C908C carved to game/fn_800C908C.c (fleet tier lane): holds fn_800C8F70 (0x11C, strncpy-zero + 32B copy + table write, per-function code exact per the run-E note)"
+evidence = "DECISIONS rows (fleet g11 2026-10-16 run-E park; fn_800C908C half fell to the per-unit -opt level=1 lever)"
 
-["game/monster_800C9ABC.s"]
+["game/monster_800C9120.s"]
 status = "parked"
-reason = "contains fn_800C9B6C (88B) walled on prologue schedule + CSE temp coloring: DOL hoists lwz r8,0x8(r4) (the f8 load) above the LR save and colors f8->r8, f0->r5, arg1 stays r4; all 11 source shapes tried (named temp first/decl-init/register qualifier, inline dup exprs, call-first statement order, struct decl-order swaps, addend swaps) put f8 in r4/r5 with an arg1 copy to r5, or split arg0 across r30+r31; instruction sequence otherwise exact (v9 differs only in colors)"
-evidence = "DECISIONS row (fleet g11 2026-10-16)"
-
-["game/monster_800C99A0.s"]
-status = "parked"
-reason = "fn_800C99A0 (88B): the DOL spills arg3 (r6) to a stack slot at entry and lowers a min(f0-arg1, arg3) ternary as store-computed-arm-to-slot + select-between-slot-addresses + single load (the stack-select idiom); every plain-C form tried (value ternary, if/else, named locals, volatile, const) register-selects (li/cmp/mr) instead"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): o2dol --mask 0/1 across 8+ variants"
+reason = "residual after fn_800C908C carved to game/fn_800C908C.c (fleet tier lane): holds fn_800C9120 (0xCC, dtor loop over the +0x14 table with three addic. r0, r27, 0xc re-checks) and the tail to 0x800C93EC"
+evidence = "DECISIONS rows (fleet g11 2026-10-16 run-E park; spawned by the fn_800C908C mid-carve)"
 
 ["game/monster_800CA5FC.s"]
 status = "parked"
@@ -247,11 +242,6 @@ evidence = "DECISIONS row (fleet g11 2026-10-16, run-F): o2dol --mask 0/1 across
 status = "parked"
 reason = "residual 2 identical twin fns fn_800DBB90 + fn_800DBBAC (28B each, dst[0]=src+0x48, dst[1]=const lbl_80369E70, dst[2]=src+0x50): the all-load siblings of this family (fn_800DBB58/fn_800DBB74/fn_800DBBC8, landed 2026-10-17) convert with decl z,y,x + reverse-decl assigns (colors ascend f0/f1/f2, issue f2-first), but with an sdata2/sda21 load in the mix the color mapping scrambles: every decl order tried (all 6) gives the const var f1-or-f2 instead of the DOL's f0, and the const load issues 2nd instead of 3rd (obj f2=+0x50/f1=const/f0=+0x48 vs DOL f2=+0x50/f1=+0x48/f0=const, 3 word diffs); direct stores go serial 1-deep; assignment-expression store and decl-init const shapes also miss"
 evidence = "DECISIONS row (fleet g11 2026-10-17 run-3): o2dol 0/1 across 14 shapes on fn_800DBB90 (twin DBBAC identical); best 28B/3 word diffs"
-
-["game/monster_800E9020.s"]
-status = "parked"
-reason = "fn_800E9020 (28B, 3-float copy src+0..8 -> dst+0xe4..0xec): the DOL is 1-deep pipelined (lfs f0 +0 / lfs f1 +4 / stfs f0 0xe4 / lfs f0 +8 / stfs f1 / stfs f0 - z reuses f0 after x is stored); plain assigns compile fully serial, 3-temps/loop/pointer-temp compile 2-deep batched with reversed regs - no shape produced the interleaved pipeline (5 word diffs)"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-H): o2dol --mask 0/1 across 4 shapes"
 
 ["game/monster_800E4E7C.s"]
 status = "parked"
@@ -389,8 +379,8 @@ evidence = "DECISIONS row 379 (asm2c-g12 r2 parks); residual range 0x800A2D78-0x
 
 ["game/monster_800A3278.s"]
 status = "parked"
-reason = "fn_800A3278 (0x9C) subi/slwi scheduling wall (3 word diffs at +0x2c; 18 variants over r2+r3: DOL extsb r0; slwi r0,r0,4; subi r31,r4,1; add r31,r0,r31. r3 probes: expression form globshift+(b-1) always sinks -1 past the add (v2/v8 6 diffs, v3 2 diffs with perfect colors: glob r0/rec r4/base r3/idx r31 but add r31,r4,r0; addi r31,r31,-1); statement form idx=b-1; idx+=globshift materializes subi into dest r31 (v7) but flips temp colors (base chain r4, rec r3), keeps subi before slwi, and commutes the add — the scratch-vs-dest requirements are mutually exclusive in every spelling tried); fn_800A3314 (0x17C) dance-bearing .sdata2 wall (lbl_803699F0 magic)"
-evidence = "DECISIONS row 379 (asm2c-g12 r2 parks) and row 385 (asm2c-g12 r3 probe negative); residual range 0x800A3278-0x800A3490; probe TUs /tmp/fe9g12/p3/"
+reason = "residual after fn_800A3278 carved to game/fn_800A3278.c (fleet tier lane): fn_800A3314 (0x17C) dance-bearing .sdata2 wall (lbl_803699F0 magic)"
+evidence = "DECISIONS rows 379, 385 (asm2c-g12 r2 parks; fn_800A3278 scheduling-wall probe negative); the fn_800A3278 half fell to the new per-unit -opt level=1 lever (fleet tier lane, schedule left ON)"
 
 ["game/getters_8005A2A8.s"]
 status = "parked"
