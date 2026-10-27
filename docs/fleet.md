@@ -112,6 +112,7 @@ python3 -m tools.fe9.fleet dispatch <slot> -- <command...> [--probe-after 5]
 python3 -m tools.fe9.fleet snap <slot>
 python3 -m tools.fe9.fleet kill <slot> --reason <why>
 python3 -m tools.fe9.fleet close [slots...]
+python3 -m tools.fe9.fleet fanout                        # live slots vs cap
 python3 -m tools.fe9.fleet verify                        # pickup read
 ```
 
@@ -139,6 +140,21 @@ DECISIONS rows names the merge-driver recovery, since a landing merge can
 drop or shift worker rows
 (.audit/decomp-fleet-2026-10-25.tsv row 2045; fix afterwards with
 `python3 -m tools.fe9.decisions merge-fix`).
+
+`launch` also counts every live recorded slot against
+`config/GFEE01/dispatch.toml`'s `cap` before spawning: at or over the cap
+the launch is refused with the count, the slot names, and the recovery
+(`verify`, then `kill <slot> --reason` or wait to drain) — rounds of five
+and seven subagents ran past cap 4 repeatedly because the cap was data
+nothing measured (fleet steering record 2026-10-27). `fanout` is the
+standalone read: live slots vs the cap (exit 1 at or over it), plus an
+advisory count of unrecorded `claude` processes. That advisory is a floor,
+not the coordinator's true fan-out: ps cannot see in-process subagents,
+and coordinator chats match the same process signature, so a ps-count
+refusal would false-flag the coordinator — the enforced half of the cap is
+the recorded-slot count, and the invisible half stays a forbidden-line in
+the kickoff brief. `verify` exits 1 when any recorded slot is warned
+dead, so a pickup recipe can chain on it instead of eyeballing the readout.
 
 The /tmp fleet script family (arm_watchdog.sh, snap.sh, the run_worker.sh
 pidfile guard) is superseded by these commands and their fixture replay

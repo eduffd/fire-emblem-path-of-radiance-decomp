@@ -25,6 +25,11 @@ Cases (incident -> assertion):
                       the worktree, bank dir, and snapshots; a
                       DECISIONS-carrying commit names the merge-driver
                       recovery (row 2045)
+  fanout-cap          fleet steering record 2026-10-27: the cap was data
+                      nothing measured - a launch at cap is refused with
+                      no record written, and succeeds once a slot drains
+  fanout-advisory     the unrecorded-claude floor note prints on every
+                      fanout run, and at-cap fanout exits 1 like launch
 
 Usage: python3 -m tools.fe9.fleet_fixtures [name ...]
 """
@@ -61,11 +66,12 @@ class Case:
         self.name = name
         self.root = Path(tempfile.mkdtemp(prefix=f"fleet-fx-{name}-"))
 
-    def setup(self, template_mode: int = 0o755) -> None:
+    def setup(self, template_mode: int = 0o755, cap: int = 8) -> None:
         tools = self.root / "tools/fe9"
         tools.mkdir(parents=True, exist_ok=True)
         shutil.copy2(TEMPLATE, tools / "fleet_watchdog.sh")
         os.chmod(tools / "fleet_watchdog.sh", template_mode)
+        _plant_policy(self.root, cap)
         _git(self.root, "init", "-q")
         _git(self.root, "config", "user.email", "fixture@example.invalid")
         _git(self.root, "config", "user.name", "fixture")
@@ -92,6 +98,22 @@ class Case:
             except (ProcessLookupError, PermissionError):
                 pass
         shutil.rmtree(self.root, ignore_errors=True)
+
+
+def _plant_policy(root: Path, cap: int = 8) -> None:
+    """A minimal dispatch policy so DispatchPolicy.load is exercised end
+    to end on the fixture root (no URLs: the LOCAL_KEYS refusal would
+    reject a policy carrying one)."""
+    p = root / "config/GFEE01"
+    p.mkdir(parents=True, exist_ok=True)
+    (p / "dispatch.toml").write_text(
+        f"cap = {cap}\n"
+        "timebox_min = 45\n"
+        "variant_budget = 8\n"
+        'acceptance = "dol_check.py --relink prints PASS"\n'
+        'verify = ["configure", "shape_check", "relink", "gate"]\n'
+        'forbidden = ["push", "merge into main"]\n'
+        'report_sections = ["state", "relink result"]\n')
 
 
 def _gitroot(prefix: str) -> Path:
@@ -354,6 +376,65 @@ def fx_close_dispositions() -> tuple[bool, str]:
         "and the DECISIONS-carrying commit names the merge-driver recovery")
 
 
+def fx_fanout_cap() -> tuple[bool, str]:
+    problems = []
+    case = Case("fanout-cap")
+    try:
+        case.setup(cap=2)
+        for slot in ("ds1", "ds2"):
+            rc, out, err = _call(fleet.launch, case.root, slot,
+                                 ["sleep", "60"], str(case.root))
+            _check(problems, rc == 0, f"{slot} launch failed: {err or out}")
+        rc, out, err = _call(fleet.launch, case.root, "ds3",
+                             ["sleep", "60"], str(case.root))
+        _check(problems, rc == 1, f"over-cap launch not refused: rc {rc}")
+        _check(problems, "cap is 2" in err and "fan-out is 2" in err,
+               f"refusal does not name the cap and the count: {err[:300]}")
+        _check(problems, "verify" in err and "kill" in err,
+               f"refusal carries no recovery: {err[-200:]}")
+        _check(problems, not (case.root / ".fleet/ds3.json").exists(),
+               "a refused launch still recorded a slot")
+        rc, out, _ = _call(fleet.kill, case.root, "ds1", "freeing a slot")
+        _check(problems, rc == 0, f"kill failed: {out}")
+        rc, out, err = _call(fleet.launch, case.root, "ds3",
+                             ["sleep", "60"], str(case.root))
+        _check(problems, rc == 0,
+               f"launch after freeing a slot failed: {err or out}")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  fanout-cap: the third launch at cap 2 is refused with no "
+        "record written, and succeeds once a live slot is killed - the "
+        "check reads live state, not a launch counter")
+
+
+def fx_fanout_advisory() -> tuple[bool, str]:
+    problems = []
+    case = Case("fanout-advisory")
+    try:
+        case.setup(cap=2)
+        rc, out, err = _call(fleet.fanout, case.root)
+        _check(problems, rc == 0, f"empty-root fanout failed: {err or out}")
+        _check(problems, "0 live fleet slot(s) of cap 2" in out,
+               f"fanout does not report the count vs cap: {out}")
+        _check(problems, "floor" in out and "in-process subagents" in out,
+               f"the floor note is part of the contract: {out}")
+        for slot in ("ds1", "ds2"):
+            _call(fleet.launch, case.root, slot, ["sleep", "60"],
+                  str(case.root))
+        rc, out, err = _call(fleet.fanout, case.root)
+        _check(problems, rc == 1, f"over-cap fanout not nonzero: rc {rc}")
+        _check(problems, "floor" in out and "in-process subagents" in out,
+               f"the floor note must print on every run: {out}")
+        _check(problems, "cap is 2" in err,
+               f"the over-cap refusal is missing: {err[:200]}")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  fanout-advisory: the floor note prints on every run (it is "
+        "tested like the refusal), and zero fleet records exit 0")
+
+
 CASES = {
     "arm-exec-bit": fx_arm_exec_bit,
     "arm-zombie-timer": fx_arm_zombie_timer,
@@ -362,6 +443,8 @@ CASES = {
     "dispatch-live": fx_dispatch_live,
     "kill-reason": fx_kill_reason,
     "close-dispositions": fx_close_dispositions,
+    "fanout-cap": fx_fanout_cap,
+    "fanout-advisory": fx_fanout_advisory,
 }
 
 

@@ -1,4 +1,5 @@
-"""Fleet slot operations: arm, launch, dispatch, snap, kill, close, verify.
+"""Fleet slot operations: arm, launch, dispatch, snap, kill, close,
+verify, fanout.
 
 The fleet's liveness rules used to live in /tmp scripts and coordinator
 prefs lines that nothing in the repo owned, so none of them failed when
@@ -23,8 +24,10 @@ T+5 log-size probe and declares the slot live only when the worker pid is
 alive AND its log is non-empty, else snapshot + kill + nonzero exit with
 the log tail; kill requires --reason and snapshots BEFORE the signal;
 close derives and names each slot's disposition (COMMIT / BANK / SNAPSHOT
-/ NO-ARTIFACT). Every refusal names its incident row and prints the exact
-recovery command.
+/ NO-ARTIFACT); launch preflights the dispatch.toml cap against the live
+recorded slots; fanout is the standalone cap read with the unrecorded
+advisory; verify exits 1 on any warned-dead slot. Every refusal names its
+incident row and prints the exact recovery command.
 
 State is per-slot JSON under .fleet/ (gitignored): one file per actor,
 written atomically, read back by verify/close. Workers and timers are
@@ -48,6 +51,7 @@ from pathlib import Path
 
 from tools.fe9 import cli
 from tools.fe9 import worktree as wtmod
+from tools.fe9.model.policy import DispatchPolicy, PolicyError
 
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ".fleet"
@@ -267,10 +271,121 @@ def arm(root: Path, slot: str, seconds: int) -> int:
     return 0
 
 
+def live_slots(root: Path) -> list[tuple[SlotRecord, str]]:
+    """Every recorded slot whose worker pid has a live ps line, with the
+    line. Pure read: the record pids probed with _ps are the repo-owned
+    truth, the same law verify runs on."""
+    out = []
+    for p in sorted((root / FLEET).glob("*.json")):
+        rec = load_slot(root, p.stem)
+        if rec is None or not rec.pid:
+            continue
+        line = _ps(rec.pid)
+        if line:
+            out.append((rec, line))
+    return out
+
+
+def _cap_refusal(root: Path, live: list[tuple[SlotRecord, str]]) -> Refusal:
+    cap = DispatchPolicy.load(root).cap
+    names = ", ".join(rec.slot for rec, _ in live) or "none"
+    return Refusal(
+        f"launch refused: fleet fan-out is {len(live)} live slot "
+        f"worker(s) ({names}); dispatch.toml cap is {cap} (fleet steering "
+        f"record 2026-10-27: rounds of five and seven subagents ran past "
+        f"cap 4 repeatedly - the cap was data nothing measured)\n"
+        f"    fix: python3 -m tools.fe9.fleet verify   (who is live), "
+        f"then kill a slot --reason '<why>' or wait for it to drain; "
+        f"python3 -m tools.fe9.fleet fanout re-measures")
+
+
+def _cap_preflight(root: Path, exclude_slot: str) -> list[tuple[SlotRecord,
+                                                                 str]]:
+    """The fan-out check lives inside launch (dispatch inherits it), not
+    in a command the coordinator must remember: the whole /tmp era failed
+    as checks the operator had to run. Counts live recorded slots; the
+    in-process subagent half of the cap stays prose (the FORBIDDEN brief
+    line) because no repo tool can see it - the refusal says so via the
+    fanout floor note, never by pretending."""
+    live = [pair for pair in live_slots(root)
+            if pair[0].slot != exclude_slot]
+    try:
+        cap = DispatchPolicy.load(root).cap
+    except PolicyError as e:
+        raise Refusal(
+            f"launch refused: the dispatch policy is unreadable: {e}\n"
+            f"    fix: restore config/GFEE01/dispatch.toml (cap, "
+            f"timebox_min, variant_budget, acceptance, verify, forbidden, "
+            f"report_sections)") from e
+    if len(live) >= cap:
+        raise _cap_refusal(root, live)
+    return live
+
+
+def fanout(root: Path) -> int:
+    """The standalone fan-out read: live recorded slots vs the cap, plus
+    the unrecorded claude processes as an advisory line. The measured
+    number is a floor in both directions and is never enforced on: it
+    under-counts (in-process Agent-tool subagents are invisible to ps)
+    and over-counts (coordinator chats and sibling sessions match the
+    same signature and the cap does not govern them), so a ps-count
+    refusal would false-flag the coordinator's own session and train the
+    operator to bypass the check."""
+    try:
+        cap = DispatchPolicy.load(root).cap
+    except PolicyError as e:
+        print(f"fanout: {e}", file=sys.stderr)
+        return 2
+    live = live_slots(root)
+    for rec, line in live:
+        print(f"{rec.slot}  worker pid {rec.pid}: live  [{line}]")
+    recorded = {rec.pid for rec, _ in live}
+    for p in sorted((root / FLEET).glob("*.json")):
+        rec = load_slot(root, p.stem)
+        if rec is None or rec.pid in recorded:
+            continue
+        print(f"{rec.slot}  worker pid {rec.pid}: "
+              f"{'DEAD' if rec.pid else 'none recorded'}")
+    unrec = _unrecorded_claude(recorded)
+    # At cap is already the state where launch would refuse (>=, the same
+    # boundary _cap_preflight enforces), so the readout signals it too.
+    full = len(live) >= cap
+    print(f"fanout: {len(live)} live fleet slot(s) of cap {cap} "
+          f"(config/GFEE01/dispatch.toml)")
+    print(f"fanout: {len(unrec)} unrecorded claude process(es) (advisory "
+          f"only: ps cannot see in-process subagents and coordinator "
+          f"chats match the same signature - the measured count is a "
+          f"floor, not the coordinator's true fan-out)")
+    if full:
+        print(f"fleet: REFUSED: {_cap_refusal(root, live)}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def _unrecorded_claude(recorded: set[int]) -> list[tuple[int, str]]:
+    """Live claude processes no slot record claims. Advisory input only:
+    the coordinator's own chats are in here by design (see fanout)."""
+    r = subprocess.run(["ps", "-axo", "pid=,args="], capture_output=True,
+                       text=True, check=False)
+    out = []
+    for line in r.stdout.splitlines():
+        pid_s, _, args = line.strip().partition(" ")
+        if not pid_s.isdigit():
+            continue
+        pid = int(pid_s)
+        if pid in recorded or pid == os.getpid():
+            continue
+        toks = args.split()
+        if toks and toks[0].endswith("claude") and "--model" in toks:
+            out.append((pid, args))
+    return out
+
+
 def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
            bank: str = "", probe_after: int = 0) -> int:
     """Start the slot's worker with output to its log, recording the slot
-    state. One writer per slot: a live recorded pid refuses."""
+    state. One writer per slot: a live recorded pid refuses. Global
+    fan-out: live recorded slots may not reach the dispatch.toml cap."""
     _check_slot(slot)
     if not cmd:
         raise Refusal(
@@ -288,6 +403,7 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
             f"    fix: python3 -m tools.fe9.fleet verify   (see who is "
             f"live), then retire the stale one: python3 -m tools.fe9.fleet "
             f"kill {slot} --reason duplicate")
+    _cap_preflight(root, slot)
     rc, out = _git(worktree, "rev-parse", "HEAD")
     if rc != 0:
         raise Refusal(f"launch refused: {worktree} is not a git worktree: "
@@ -544,7 +660,9 @@ def verify(root: Path) -> int:
                   "killed; check .fleet/snapshots before re-dispatching)")
             warns += 1
     print(f"verify: {len(paths)} slot(s), {warns} warn(s)")
-    return 0
+    # A warned pickup is not a clean one: rc 1 makes `verify` the gate a
+    # dispatch recipe can chain on, not just a readout to eyeball.
+    return 1 if warns else 0
 
 
 def _op(fn, *args, **kw) -> int:
@@ -597,6 +715,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--wt", help="worktree override (one slot only)")
 
     sub.add_parser("verify", help="ps probe of every recorded slot")
+    sub.add_parser("fanout",
+                   help="live slots vs the dispatch cap, plus the "
+                        "unrecorded-claude advisory count")
 
     args = ap.parse_args(argv)
     if args.command == "arm":
@@ -615,6 +736,8 @@ def main(argv: list[str] | None = None) -> int:
             print("fleet: --wt applies to exactly one slot", file=sys.stderr)
             return 2
         return _op(close, ROOT, args.slots, args.wt)
+    if args.command == "fanout":
+        return _op(fanout, ROOT)
     return _op(verify, ROOT)
 
 
