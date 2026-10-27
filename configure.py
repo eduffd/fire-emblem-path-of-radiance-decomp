@@ -1191,6 +1191,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_8004A1F0.c"),
                 Object(Matching, "game/fn_8004A224.c"),
                 Object(Matching, "game/btlanm_8004A224.s"),
+                Object(Matching, "game/fn_8004ABD4.c"),
                 Object(Matching, "game/fn_8004AD20.c", extra_cflags=["-opt", "noloop"]),
                 Object(Matching, "game/fn_8004AE28.c", extra_cflags=["-opt", "noloop"]),
                 Object(Matching, "game/btlanm_80043A00.s"),
