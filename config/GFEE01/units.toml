@@ -262,7 +262,7 @@ evidence = "DECISIONS row 739 (probes /tmp/e4e7c, STATE.txt in bank; o2dol 144B 
 # fn_80038748 gate-family shape. Rest of unit unprobed.
 ["game/btlanm_8003A1E0.s"]
 status = "parked"
-reason = "fn_8003A1E0 best shape (a1) is byte-exact except 6 words: DOL gate-1 sel copies the acc zero-reg (mr r4, r6) where every spelling emits li r4, 0, and the tail byte load lands in r3 (arg reuse) with both extsb temps in r0 and temp-first in-place adds (add r5, r0, r5) where ours loads r0 / extsbs r3 / total-first adds; 12+ variants (sel s8, acc int, operand orders, early load) all worse (a10 100 diffs)"
+reason = "fn_8003A1E0 best shape (pb) is byte-exact except 4 words (row 367 a1 was 6): DOL gate-1 sel copies the acc zero-reg (mr r4, r6) where every spelling emits li r4, 0 - hand-unrolled sel = acc (semantically identical, acc==0 there) still folds, provenance route refuted (row 764); tail residue is a mapped tension: the byte load in r3 (arg reuse) requires the byte-add statement first, while the DOL interleaved (extsb, add) pairs with temp-first adds (add r5, r0, r5) require the acc-add first, and acc-first operand spelling re-homes total into the temp register (dest = first source operand rule); named single-use tail temps never take pool homes (the declaration-order lever is inert), the acc barrier is inert (row 764)"
 evidence = "DECISIONS row 367"
 
 # fn_800498A4 (408B, the whole residual after the row-594 fn_8004983C carve):
@@ -327,7 +327,7 @@ evidence = "DECISIONS rows 569, 578, 581, 617, 760"
 # AUTO backlog re-advertised (the guard was prose-only); now parked here.
 ["game/btlanm_80036998.s"]
 status = "parked"
-reason = "fn_80036998 (.text 0x80036998-0x80036A24, 140B/35 words, one fn): the row-539 standing wall holds - the DOL materializes the single-use offset node (addi/add/lbz trio) where at -O4,p mwcc propagates any single-use named offset into its consumer; new datum (row 618): the propagation law also inlines named struct element-pointer locals, not only int step. v1 124B (row-536 T1 CSE class), v2/v3 136B identical to each other (row-539 v1 class): 34/35 words, the one residue word same-class. 16 prior compiles on rows 536/539 plus 3 more; prologue, param colour, guard, store pair and epilogue byte-exact every trial"
+reason = "fn_80036998 (.text 0x80036998-0x80036A24, 140B/35 words, one fn): the row-539 standing wall holds - the DOL materializes the single-use offset node (addi/add/lbz trio) where at -O4,p mwcc propagates any single-use named offset into its consumer; new datum (row 618): the propagation law also inlines named struct element-pointer locals, not only int step. v1 124B (row-536 T1 CSE class), v2/v3 136B identical to each other (row-539 v1 class): 34/35 words, the one residue word same-class. 16 prior compiles on rows 536/539 plus 3 more; prologue, param colour, guard, store pair and epilogue byte-exact every trial; newlaw probe (row 763): the differently-typed SSA barrier law and the per-unit tier lever are both measured dead on this wall (10 zero-tree-edit permutations) - the O4,p address folder sees through every barrier copy (int/pointer to unsigned long, signed long, modulo-2^32 identity, double barrier) and level=1 destroys the 35-word schedule; the barrier law scope is value merge/coalescing, not address re-association"
 evidence = "DECISIONS rows 511, 536, 539, 553, 554, 558, 559, 561, 618"
 
 # Row 575's fourteenth deep-park guard re-entered structurally after a
