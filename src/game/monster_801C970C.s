@@ -5,22 +5,8 @@
 .balign 4
 
 # sliced fn_801C970C (.text 0x801C970C-0x801C9714) -> game/fn_801C970C.c
-# .text:0x164BC | 0x801C9714 | size: 0x10
-.fn fn_801C9714, global
-/* 801C9714 001C6674  80 0D 95 04 */	lwz r0, lbl_803682A4@sda21(r0)
-/* 801C9718 001C6678  54 00 00 3C */	clrrwi r0, r0, 1
-/* 801C971C 001C667C  90 0D 95 04 */	stw r0, lbl_803682A4@sda21(r0)
-/* 801C9720 001C6680  4E 80 00 20 */	blr
-.endfn fn_801C9714
-
-# .text:0x164CC | 0x801C9724 | size: 0x10
-.fn fn_801C9724, global
-/* 801C9724 001C6684  80 0D 95 04 */	lwz r0, lbl_803682A4@sda21(r0)
-/* 801C9728 001C6688  60 00 00 01 */	ori r0, r0, 0x1
-/* 801C972C 001C668C  90 0D 95 04 */	stw r0, lbl_803682A4@sda21(r0)
-/* 801C9730 001C6690  4E 80 00 20 */	blr
-.endfn fn_801C9724
-
+# sliced fn_801C9714 (.text 0x801C9714-0x801C9724) -> game/fn_801C9714.c
+# sliced fn_801C9724 (.text 0x801C9724-0x801C9734) -> game/fn_801C9724.c
 # .text:0x164DC | 0x801C9734 | size: 0x1B8
 .fn fn_801C9734, global
 /* 801C9734 001C6694  94 21 FF B0 */	stwu r1, -0x50(r1)
