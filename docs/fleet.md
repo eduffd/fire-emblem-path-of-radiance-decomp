@@ -199,6 +199,18 @@ before ninja. It runs clean under
 `python3 -I -c "import sys; sys.path.insert(0, '.'); ..."` — `-I` drops
 cwd from `sys.path`).
 
+`python3 -m tools.fe9.brief --kickoff` renders the fleet kickoff brief
+(PREFLIGHT, TOPOLOGY, POLICY, FORBIDDEN, ACCEPTANCE, VERIFY, REPORT): the
+standing prompt seven-plus sessions re-typed verbatim (worker counts,
+endpoints, model names, effort, env vars), generated instead. Routes come
+from `--routes`, else the conventional `~/.fe9/routes.toml`; neither
+existing is a refusal naming both. A backend may carry optional `effort`,
+`env`, and `slot_prefix`; a backend without them renders explicit
+placeholders, never silence. Declared slots above the cap exit 1 before
+anything spawns (`check_topology` in `tools/fe9/model/policy.py` — the
+same rule launch preflights at dispatch time). Fixture replay:
+`python3 -m tools.fe9.kickoff_fixtures`, a CI lane.
+
 ## Container setup
 
 The private `fe9-build` package (holds exactly one file,

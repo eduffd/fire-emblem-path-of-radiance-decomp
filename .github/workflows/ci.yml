@@ -309,6 +309,28 @@ jobs:
           path: .verify/
           if-no-files-found: ignore
 
+  # Cheap dumpless lane: the kickoff standing prompt renders from policy
+  # + routes (never re-typed by hand) and refuses an over-cap topology.
+  kickoff-fixtures:
+    name: kickoff render fixture replay
+    runs-on: [self-hosted, ARM64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Replay kickoff render fixtures
+        run: python3 -m tools.fe9.kickoff_fixtures
+
+      - name: Upload fixture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kickoff-fixture-evidence
+          path: .verify/
+          if-no-files-found: ignore
+
   # Cheap dumpless lane: replays the git-mechanics cases (the amend-fold
   # and sequencer-rewind incidents) against throwaway repos and the real
   # hook and command code.

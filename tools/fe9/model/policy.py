@@ -21,6 +21,8 @@ REQUIRED = ("cap", "timebox_min", "variant_budget", "acceptance",
             "verify", "forbidden", "report_sections")
 LOCAL_KEYS = frozenset(("endpoint", "endpoints", "backend", "backends",
                         "model", "models", "routes"))
+EFFORT_LEVELS = frozenset(("low", "medium", "high", "xhigh", "max",
+                           "session"))
 
 
 class PolicyError(Exception):
@@ -52,6 +54,9 @@ class Backend:
     endpoint: str
     model: str
     slots: int
+    effort: str = "session"            # low..max | session
+    env: tuple[tuple[str, str], ...] = ()   # sorted (key, value) pairs
+    slot_prefix: str = ""              # slot names f"{prefix}{n}"; "" = name
 
 
 @dataclass(frozen=True)
@@ -122,8 +127,9 @@ def parse(text: str, label: str = POLICY_PATH) -> DispatchPolicy:
 
 
 def load_routes(path: Path) -> Routes:
-    """Local routes: [[backends]] with name, endpoint, model, slots.
-    JSON is accepted for a .json file; nothing here is ever committed."""
+    """Local routes: [[backends]] with name, endpoint, model, slots and
+    the optional effort, env, slot_prefix. JSON is accepted for a .json
+    file; nothing here is ever committed."""
     try:
         text = path.read_text()
         raw = json.loads(text) if path.suffix == ".json" else tomllib.loads(text)
@@ -143,12 +149,51 @@ def load_routes(path: Path) -> Routes:
         if missing:
             raise PolicyError(f"{path}: backends[{i}] is missing "
                               f"{', '.join(missing)}")
+        label = f"{path}: backends[{i}]"
+        effort = entry.get("effort", "session")
+        if effort not in EFFORT_LEVELS:
+            raise PolicyError(f"{label}: effort must be one of "
+                              f"{', '.join(sorted(EFFORT_LEVELS))}, "
+                              f"got {effort!r}")
+        env_raw = entry.get("env", {})
+        if not isinstance(env_raw, dict) or not all(
+                isinstance(k, str) and k.strip() and isinstance(v, str)
+                for k, v in env_raw.items()):
+            raise PolicyError(f"{label}: env must be a table of "
+                              f"non-empty string keys to string values")
+        prefix = entry.get("slot_prefix", "")
+        if not isinstance(prefix, str):
+            raise PolicyError(f"{label}: slot_prefix must be a string")
         out.append(Backend(
             name=str(entry["name"]), endpoint=str(entry["endpoint"]),
             model=str(entry["model"]),
-            slots=_positive_int(f"{path}: backends[{i}]", "slots",
-                                entry["slots"])))
+            slots=_positive_int(label, "slots", entry["slots"]),
+            effort=effort,
+            env=tuple(sorted(env_raw.items())),
+            slot_prefix=prefix))
     return Routes(tuple(out))
+
+
+def backend_slots(b: Backend) -> list[str]:
+    """The slot names a backend dispatches to: f"{prefix}{n}" for
+    n in 1..slots, the fleet's ds1..ds4 shape."""
+    return [f"{b.slot_prefix or b.name}{n}" for n in range(1, b.slots + 1)]
+
+
+def check_topology(policy: DispatchPolicy, routes: Routes,
+                   label: str = "the routes file") -> None:
+    """The single home of 'declared topology must fit the cap'. brief
+    --kickoff refuses on it at plan time; the same rule runs at dispatch
+    time as fleet's launch preflight."""
+    total = sum(b.slots for b in routes.backends)
+    if total > policy.cap:
+        detail = ", ".join(f"{b.name} {b.slots}" for b in routes.backends)
+        raise PolicyError(
+            f"{label} declares {total} slot(s) ({detail}) but "
+            f"{POLICY_PATH} cap is {policy.cap}\n"
+            f"    fix: lower slots in {label}, or raise cap in "
+            f"{POLICY_PATH} with a DECISIONS row (a cap change is a "
+            f"policy change, not a per-session edit)")
 
 
 def standing_line(policy: DispatchPolicy, routes: Routes | None) -> str:

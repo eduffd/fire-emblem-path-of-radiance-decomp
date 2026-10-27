@@ -9,13 +9,16 @@ import re
 
 from tools.fe9.model.language import Language
 from tools.fe9.model.measure import MeasureBasis
-from tools.fe9.model.policy import DispatchPolicy, Routes, standing_line
+from tools.fe9.model.policy import (DispatchPolicy, Routes, backend_slots,
+                                    standing_line)
 from tools.fe9.model.progress import Progress
 from tools.fe9.model.verdict import DOL_PATH, SEAL_PATH, Seal, SealState
 
 _BASIS = MeasureBasis.OBJDIFF.value
 BRIEF_SECTIONS = ("GOAL", "SCOPE", "CONTEXT", "ACCEPTANCE", "VERIFY",
                   "TIMEBOX", "FORBIDDEN", "REPORT", "STANDING")
+KICKOFF_SECTIONS = ("PREFLIGHT", "TOPOLOGY", "POLICY", "FORBIDDEN",
+                    "ACCEPTANCE", "VERIFY", "REPORT")
 _SECTION = re.compile(r"^([A-Z]+)(?: \(|$)")
 
 
@@ -109,6 +112,53 @@ def progress_lines(progress: Progress, stale: dict | None = None) -> list[str]:
 def _indent(text: str) -> str:
     return "\n".join(f"  {line}" if line else line
                      for line in text.splitlines())
+
+
+def kickoff_brief(policy: DispatchPolicy, routes: Routes) -> str:
+    """The fleet kickoff brief: the standing prompt a coordinator used to
+    re-type verbatim per session (endpoints, models, effort, env, slot
+    counts), generated from the routes file plus the policy instead. A
+    field absent from routes renders an explicit placeholder, never
+    silence: the coordinator sees the gap instead of assuming coverage."""
+    out = [
+        "=== KICKOFF fleet ===",
+        "",
+        "PREFLIGHT",
+        ("  python3 -m tools.fe9.fleet fanout before dispatching; launch "
+         "preflights the cap and refuses at it, and fanout re-measures on "
+         "demand. The unrecorded-claude count is a floor: ps cannot see "
+         "in-process subagents, so the in-chat half of the cap stays the "
+         "FORBIDDEN line below."),
+        "",
+        "TOPOLOGY (from the local routes file; never committed)",
+    ]
+    for b in routes.backends:
+        out.append(f"  {b.name}: {b.endpoint} ({b.model}, {b.slots} slot(s))")
+        out.append(f"    effort: {b.effort}"
+                   + ("" if b.effort != "session" else
+                      " (session: the chat's own level)"))
+        out.append("    env: " + (" ".join(f"{k}={v}" for k, v in b.env)
+                                  if b.env else "(none in routes file)"))
+        out.append(f"    slots: {', '.join(backend_slots(b))}")
+    out += [
+        "",
+        "POLICY (config/GFEE01/dispatch.toml)",
+        f"  cap {policy.cap}; timebox {policy.timebox_min} min; variant "
+        f"budget {policy.variant_budget}",
+        "",
+        "FORBIDDEN",
+        _indent("\n".join(policy.forbidden)),
+        "",
+        "ACCEPTANCE",
+        _indent(policy.acceptance),
+        "",
+        "VERIFY",
+        _indent("\n".join(policy.verify)),
+        "",
+        "REPORT",
+        f"  Name the {', '.join(policy.report_sections)}.",
+    ]
+    return "\n".join(out)
 
 
 def dispatch_brief(subject: str, figures: str, context: str | None,

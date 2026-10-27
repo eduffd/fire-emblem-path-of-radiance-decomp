@@ -3,8 +3,10 @@
 # validates this file.
 #
 # Local routes (endpoints, model ids, slots) never live here: pass
-# `--routes <file>` to the brief, and keep that file outside the repo.
-# A policy that carries an endpoint is refused.
+# `--routes <file>` to the brief, or keep the file at
+# `~/.fe9/routes.toml` where `--kickoff` finds it by convention; either
+# way it stays outside the repo. A policy that carries an endpoint is
+# refused.
 
 cap = 4
 timebox_min = 45

@@ -3,6 +3,7 @@ to a worker, generated from the model and the policy file.
 
 Usage: python3 -m tools.fe9.brief <target> [--json] [--routes FILE]
                        [--verify-staged FILE ...]
+       python3 -m tools.fe9.brief --kickoff [--routes FILE]
        python3 -m tools.fe9.brief --check [--routes FILE]
 
 <target> is a unit name (or its path stem), a gap index "gap:N" (1-based,
@@ -13,8 +14,11 @@ own output, so a hand-typed number has no place to enter (DECISIONS row 135:
 a brief said 142196 where the monster claim row says 142200 = 0x22B78).
 Policy numbers and rules come from config/GFEE01/dispatch.toml; endpoints
 and model ids live in a local routes file passed with --routes and are never
-committed. --check validates the policy and the renderer's nine sections;
---json prints the derived payload instead of the brief.
+committed. --kickoff renders the fleet kickoff brief (the standing prompt a
+coordinator used to re-type per session) from the policy plus routes, and
+refuses when the declared slots exceed the cap. --check validates the
+policy and the renderer's nine sections; --json prints the derived payload
+instead of the brief.
 
 Global figures come from tools.fe9.status's model (one source of truth, so
 brief output agrees with status --json field for field); when report.json
@@ -31,8 +35,11 @@ from pathlib import Path
 from tools.fe9 import cli, report, status
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.measure import as_dict as measure_dict
-from tools.fe9.model.policy import DispatchPolicy, PolicyError, load_routes
-from tools.fe9.model.render import BRIEF_SECTIONS, brief_sections, dispatch_brief
+from tools.fe9.model.policy import (DispatchPolicy, PolicyError,
+                                    check_topology, load_routes)
+from tools.fe9.model.render import (BRIEF_SECTIONS, KICKOFF_SECTIONS,
+                                    brief_sections, dispatch_brief,
+                                    kickoff_brief)
 
 
 def _sz(n: int) -> str:
@@ -161,6 +168,36 @@ def _policy(root: Path, routes_path: str | None):
     return policy, routes
 
 
+def _resolve_routes(routes_arg: str | None, home: Path) -> Path:
+    """Kickoff routes: --routes wins; else the conventional local path if
+    it exists; else a refusal naming both. Endpoints are never committed,
+    so a kickoff has no repo-owned source for them."""
+    if routes_arg:
+        return Path(routes_arg)
+    default = home / ".fe9/routes.toml"
+    if default.exists():
+        return default
+    raise SystemExit(
+        "--kickoff needs local routes: pass --routes FILE or create "
+        "~/.fe9/routes.toml (endpoints and model ids are never committed, "
+        "so no repo file can carry them)")
+
+
+def kickoff(root: Path, routes_path: str | None, home: Path) -> int:
+    """Render the fleet kickoff brief from the policy plus routes; the
+    topology-vs-cap check refuses before anything can be dispatched."""
+    try:
+        policy = DispatchPolicy.load(root)
+        routes_path = _resolve_routes(routes_path, home)
+        routes = load_routes(routes_path)
+        check_topology(policy, routes, str(routes_path))
+    except (PolicyError, SystemExit) as e:
+        print(f"brief --kickoff: {e}", file=sys.stderr)
+        return 1
+    print(kickoff_brief(policy, routes))
+    return 0
+
+
 def check(root: Path, routes_path: str | None) -> int:
     """Validate the policy file and that the renderer emits its sections."""
     try:
@@ -172,15 +209,20 @@ def check(root: Path, routes_path: str | None) -> int:
                            policy, routes)
     present = brief_sections(probe)
     missing = [s for s in BRIEF_SECTIONS if s not in present]
-    if missing:
-        print(f"brief --check: renderer is missing section(s): "
-              f"{', '.join(missing)}", file=sys.stderr)
+    kick = kickoff_brief(policy, routes) if routes else None
+    kmissing = [s for s in KICKOFF_SECTIONS
+                if kick is not None and s not in brief_sections(kick)]
+    if missing or kmissing:
+        lost = ", ".join(missing + kmissing)
+        print(f"brief --check: renderer is missing section(s): {lost}",
+              file=sys.stderr)
         return 1
     print(f"brief --check: policy OK: cap {policy.cap}, timebox "
           f"{policy.timebox_min} min, variant budget {policy.variant_budget}, "
           f"{len(policy.verify)} verify step(s), {len(policy.forbidden)} "
           f"forbidden rule(s); routes "
-          f"{'from ' + routes_path if routes else 'local only (none passed)'}")
+          f"{'from ' + routes_path if routes else 'local only (none passed)'}"
+          + ("; kickoff sections OK" if routes else ""))
     return 0
 
 
@@ -206,6 +248,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="validate the dispatch policy and the renderer's "
                          "nine sections")
+    ap.add_argument("--kickoff", action="store_true",
+                    help="render the fleet kickoff brief (topology from the "
+                         "local routes file plus the policy; refuses when "
+                         "declared slots exceed the cap)")
     ap.add_argument("--routes", metavar="FILE",
                     help="local routes file (endpoints and model ids; never "
                          "committed)")
@@ -214,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
                          "symbols.txt (V2 referential join)")
     args = ap.parse_args(argv)
     root = Path(__file__).resolve().parents[2]
+    if args.kickoff:
+        return kickoff(root, args.routes, Path.home())
     if args.check:
         return check(root, args.routes)
     if not args.target:
