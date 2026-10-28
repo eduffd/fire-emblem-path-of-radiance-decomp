@@ -3422,8 +3422,11 @@ game/monster_80168D68.s:
 game/80168E90_band.c:
 	.text       start:0x80168E90 end:0x80168F90
 
+game/fn_80168F90.c:
+	.text       start:0x80168F90 end:0x801690B0
+
 game/monster_80168F90.s:
-	.text       start:0x80168F90 end:0x80169414
+	.text       start:0x801690B0 end:0x80169414
 
 game/80169414_band.c:
 	.text       start:0x80169414 end:0x801695BC
