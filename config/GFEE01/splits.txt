@@ -1469,14 +1469,8 @@ game/fn_8007C534.c:
 game/8007C5E4_band.c:
 	.text       start:0x8007C5E4 end:0x8007C76C
 
-game/monster_8007C5E4.s:
-	.text       start:0x8007C76C end:0x8007C8F4
-
-game/fn_8007C8F4.c:
-	.text       start:0x8007C8F4 end:0x8007C968
-
-game/fn_8007C968.c:
-	.text       start:0x8007C968 end:0x8007CAC4
+game/8007C76C_band.c:
+	.text       start:0x8007C76C end:0x8007CAC4
 	.sdata2     start:0x803693C8 end:0x803693D0
 
 game/data_803693D0.c:
