@@ -3500,8 +3500,17 @@ game/80161F7C_band.c:
 	.text       start:0x80161F7C end:0x801620BC
 
 game/monster_801620BC.s:
-	.text       start:0x801620BC end:0x80165B04
+	.text       start:0x801620BC end:0x80163200
 	.ctors      start:0x80267AFC end:0x80267B00
+
+game/fn_80163200.c:
+	.text       start:0x80163200 end:0x80163214
+
+game/fn_80163214.c:
+	.text       start:0x80163214 end:0x80163228
+
+game/monster_80163214.s:
+	.text       start:0x80163228 end:0x80165B04
 
 game/80165B04_band.c:
 	.text       start:0x80165B04 end:0x80165B40
