@@ -4155,6 +4155,7 @@
 
 # .sdata2:0xF78 | 0x8036A970 | size: 0x4
 .obj lbl_8036A970, global
+.sym lbl_8036A970_b, global
 	.float 8
 .endobj lbl_8036A970
 

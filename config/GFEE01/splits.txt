@@ -19,6 +19,15 @@ game/data_80368B60.c:
 game/data_802832E0.s:
 	.data       start:0x802832E0 end:0x80284108
 
+game/data_80267B60_rodata_head.s:
+	.rodata     start:0x80267B60 end:0x80277A20
+
+game/data_80277A20.s:
+	.rodata     start:0x80277A20 end:0x80277B10
+
+game/data_80277B10_rodata_tail.s:
+	.rodata     start:0x80277B10 end:0x80282268
+
 game/fn_800056A0.c:
 	.text       start:0x800056A0 end:0x800056AC
 
@@ -3479,20 +3488,38 @@ game/fn_801519C0.c:
 	.text       start:0x801519C0 end:0x801519EC
 
 game/monster_801519EC.s:
-	.text       start:0x801519EC end:0x80168D3C
+	.text       start:0x801519EC end:0x80161F7C
+
+game/80161F7C_band.c:
+	.text       start:0x80161F7C end:0x801620BC
+
+game/monster_801620BC.s:
+	.text       start:0x801620BC end:0x80165B04
 	.ctors      start:0x80267AFC end:0x80267B00
+
+game/80165B04_band.c:
+	.text       start:0x80165B04 end:0x80165B40
+
+game/monster_80165B40.s:
+	.text       start:0x80165B40 end:0x80168D3C
 
 game/80168D3C_band.c:
 	.text       start:0x80168D3C end:0x80168D68
 
+game/fn_80168D68.c:
+	.text       start:0x80168D68 end:0x80168DE0
+
 game/monster_80168D68.s:
-	.text       start:0x80168D68 end:0x80168E90
+	.text       start:0x80168DE0 end:0x80168E90
 
 game/80168E90_band.c:
 	.text       start:0x80168E90 end:0x80168F90
 
+game/fn_80168F90.c:
+	.text       start:0x80168F90 end:0x801690B0
+
 game/monster_80168F90.s:
-	.text       start:0x80168F90 end:0x80169414
+	.text       start:0x801690B0 end:0x80169414
 
 game/80169414_band.c:
 	.text       start:0x80169414 end:0x801695BC
