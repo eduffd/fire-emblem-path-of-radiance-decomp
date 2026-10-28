@@ -3398,7 +3398,13 @@ game/fn_801519C0.c:
 	.text       start:0x801519C0 end:0x801519EC
 
 game/monster_801519EC.s:
-	.text       start:0x801519EC end:0x80168D3C
+	.text       start:0x801519EC end:0x80161F7C
+
+game/80161F7C_band.c:
+	.text       start:0x80161F7C end:0x801620BC
+
+game/monster_801620BC.s:
+	.text       start:0x801620BC end:0x80168D3C
 	.ctors      start:0x80267AFC end:0x80267B00
 
 game/80168D3C_band.c:
