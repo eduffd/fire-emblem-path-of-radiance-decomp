@@ -3141,10 +3141,10 @@ game/monster_8011BD34.s:
 	.ctors      start:0x80267AE0 end:0x80267AE4
 
 game/fn_80122DEC.c:
-	.text       start:0x80122DEC end:0x80122E34
+	.text       start:0x80122DEC end:0x80122E80
 
 game/monster_80122DFC.s:
-	.text       start:0x80122E34 end:0x80123BE8
+	.text       start:0x80122E80 end:0x80123BE8
 
 game/fn_80123BE8.c:
 	.text       start:0x80123BE8 end:0x80123BEC

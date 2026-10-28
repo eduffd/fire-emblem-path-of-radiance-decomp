@@ -13,7 +13,10 @@ typedef struct {
     unsigned int w5c;
     unsigned short h60;
     unsigned short h62;
+    unsigned int w64;
 } S_80122;
+
+extern int fn_80109180(void*, S_80122*);
 
 void fn_80122DEC(S_80122* s, unsigned int a, unsigned short b, unsigned short c) {
     s->w5c = a;
@@ -45,4 +48,12 @@ void fn_80122E20(S_80122* s, unsigned char v) {
 void fn_80122E28(S_80122* s, unsigned short a, unsigned short b) {
     s->h4c = a;
     s->h4e = b;
+}
+
+void fn_80122E34(S_80122* s, void* p) {
+    if (p != 0) {
+        s->w64 = fn_80109180(p, s);
+    } else {
+        s->w64 = 0;
+    }
 }
