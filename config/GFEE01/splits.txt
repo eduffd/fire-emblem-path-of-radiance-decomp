@@ -3088,8 +3088,11 @@ game/monster_80130950.s:
 game/monster_80132800_band.c:
 	.text       start:0x80132800 end:0x80132A64
 
+game/monster_80132A64_band.c:
+	.text       start:0x80132A64 end:0x80132CFC
+
 game/monster_80132A64.s:
-	.text       start:0x80132A64 end:0x8013B308
+	.text       start:0x80132CFC end:0x8013B308
 
 game/fn_8013B308.c:
 	.text       start:0x8013B308 end:0x8013B30C
