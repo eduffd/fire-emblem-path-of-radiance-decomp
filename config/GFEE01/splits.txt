@@ -3125,7 +3125,13 @@ game/fn_8011B978.c:
 	.text       start:0x8011B978 end:0x8011B9EC
 
 game/monster_8011B9A4.s:
-	.text       start:0x8011B9EC end:0x8011BD08
+	.text       start:0x8011B9EC end:0x8011BAF8
+
+game/fn_8011BAF8.c:
+	.text       start:0x8011BAF8 end:0x8011BBA4
+
+game/monster_8011BB24.s:
+	.text       start:0x8011BBA4 end:0x8011BD08
 
 game/fn_8011BD08.c:
 	.text       start:0x8011BD08 end:0x8011C018
