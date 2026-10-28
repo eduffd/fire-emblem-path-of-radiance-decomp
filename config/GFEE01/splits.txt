@@ -3952,7 +3952,13 @@ game/fn_801EC7B4.c:
 	.text       start:0x801EC7B4 end:0x801EC7B8
 
 game/monster_801EC7B8.s:
-	.text       start:0x801EC7B8 end:0x801F5BAC
+	.text       start:0x801EC7B8 end:0x801ED7D0
+
+game/801ED7D0_band.c:
+	.text       start:0x801ED7D0 end:0x801ED940
+
+game/monster_801ED940.s:
+	.text       start:0x801ED940 end:0x801F5BAC
 	.ctors      start:0x80267B1C end:0x80267B20
 
 game/fn_801F5BAC.c:
