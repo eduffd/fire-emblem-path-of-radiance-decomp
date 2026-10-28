@@ -1498,7 +1498,13 @@ game/fn_8007D7E8.c:
 	.text       start:0x8007D7E8 end:0x8007D7F8
 
 game/monster_8007D7F8.s:
-	.text       start:0x8007D7F8 end:0x8007DAB4
+	.text       start:0x8007D7F8 end:0x8007D924
+
+game/fn_8007D924.c:
+	.text       start:0x8007D924 end:0x8007D988
+
+game/monster_8007D988.s:
+	.text       start:0x8007D988 end:0x8007DAB4
 
 game/fn_8007DAB4.c:
 	.text       start:0x8007DAB4 end:0x8007DAC4
