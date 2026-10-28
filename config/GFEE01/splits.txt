@@ -1467,8 +1467,11 @@ game/fn_8007363C.s:
 game/8007363C_band.c:
 	.text       start:0x800736F0 end:0x80073834
 
+game/fn_80073834.c:
+	.text       start:0x80073834 end:0x8007386C
+
 game/gutil_80073394.s:
-	.text       start:0x80073834 end:0x8007C534
+	.text       start:0x8007386C end:0x8007C534
 	.ctors      start:0x80267AB4 end:0x80267AB8
 
 game/fn_8007C534.c:
