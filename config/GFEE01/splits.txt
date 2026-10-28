@@ -3119,7 +3119,13 @@ game/fn_8011B574.c:
 	.text       start:0x8011B574 end:0x8011B578
 
 game/monster_8011B574.s:
-	.text       start:0x8011B578 end:0x80123BE8
+	.text       start:0x8011B578 end:0x8011BD08
+
+game/fn_8011BD08.c:
+	.text       start:0x8011BD08 end:0x8011C018
+
+game/monster_8011BD34.s:
+	.text       start:0x8011C018 end:0x80123BE8
 	.ctors      start:0x80267AE0 end:0x80267AE4
 
 game/fn_80123BE8.c:
