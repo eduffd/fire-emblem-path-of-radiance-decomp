@@ -1,0 +1,33 @@
+# sliced from game/gutil_80068550.s (.text 0x80069EA8-0x80069F04)
+.include "macros.inc"
+.file "gutil_8005AE20.s"
+.text
+.balign 4
+
+# .text:0xF088 | 0x80069EA8 | size: 0x5C
+.fn fn_80069EA8, global
+/* 80069EA8 00066E08  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 80069EAC 00066E0C  7C 08 02 A6 */	mflr r0
+/* 80069EB0 00066E10  90 01 00 14 */	stw r0, 0x14(r1)
+/* 80069EB4 00066E14  88 0D 85 60 */	lbz r0, lbl_80367300@sda21(r0)
+/* 80069EB8 00066E18  28 00 00 10 */	cmplwi r0, 0x10
+/* 80069EBC 00066E1C  41 80 00 1C */	blt .L_80069ED8
+/* 80069EC0 00066E20  3C 60 80 27 */	lis r3, lbl_8026B7F8@ha
+/* 80069EC4 00066E24  38 80 00 2C */	li r4, 0x2c
+/* 80069EC8 00066E28  38 A3 B7 F8 */	addi r5, r3, lbl_8026B7F8@l
+/* 80069ECC 00066E2C  38 65 00 01 */	addi r3, r5, 0x1
+/* 80069ED0 00066E30  38 A5 00 3F */	addi r5, r5, 0x3f
+/* 80069ED4 00066E34  48 00 3B 91 */	bl fn_8006DA64
+.L_80069ED8:
+/* 80069ED8 00066E38  88 8D 85 60 */	lbz r4, lbl_80367300@sda21(r0)
+/* 80069EDC 00066E3C  3C 60 80 28 */	lis r3, lbl_80285E88@ha
+/* 80069EE0 00066E40  38 63 5E 88 */	addi r3, r3, lbl_80285E88@l
+/* 80069EE4 00066E44  54 80 15 BA */	clrlslwi r0, r4, 24, 2
+/* 80069EE8 00066E48  38 84 00 01 */	addi r4, r4, 0x1
+/* 80069EEC 00066E4C  98 8D 85 60 */	stb r4, lbl_80367300@sda21(r0)
+/* 80069EF0 00066E50  7C 63 00 2E */	lwzx r3, r3, r0
+/* 80069EF4 00066E54  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 80069EF8 00066E58  7C 08 03 A6 */	mtlr r0
+/* 80069EFC 00066E5C  38 21 00 10 */	addi r1, r1, 0x10
+/* 80069F00 00066E60  4E 80 00 20 */	blr
+.endfn fn_80069EA8
