@@ -1,0 +1,51 @@
+typedef struct Mon {
+    /* 0x00 */ char pad00[0x30];
+    /* 0x30 */ void* unk30;
+} Mon;
+
+extern void* fn_8000CAA0(void*, void*);
+extern void* fn_800C4638(int, void*, int);
+extern unsigned char fn_800A5C88(void);
+extern void fn_800A5D1C(void*, int, int);
+extern void fn_8000C188(void*);
+extern void fn_8006EDA0(void*);
+extern void fn_800C4588(void*);
+
+extern void* lbl_80367240;
+extern char lbl_8029A910[];
+extern char lbl_8027F730[];
+extern char lbl_8029A8C8[];
+
+void* fn_801F1D70(void* arg) {
+    Mon* p = fn_8000CAA0(lbl_8029A910, arg);
+    return p->unk30 = fn_800C4638(0xb0, &lbl_8027F730[0xa4], 0);
+}
+
+void fn_801F1DC4(Mon* arg) {
+    *(int*)arg->unk30 &= ~1;
+}
+
+void fn_801F1DD8(void* arg) {
+    void* p = lbl_80367240;
+    int a = *(int*)((char*)p + 4);
+    int b = *(int*)((char*)p + 8);
+    int m = (b ^ a) & a;
+
+    if (fn_800A5C88() == 0 || (m & 0x1000) != 0) {
+        fn_8000C188(arg);
+    }
+}
+
+void fn_801F1E38(Mon* arg) {
+    fn_800A5D1C(*(void**)((char*)lbl_8029A8C8 + *(int*)((char*)arg->unk30 + 4) * 0xc), 0, 1);
+}
+
+void fn_801F1E78(Mon* arg) {
+    *(int*)arg->unk30 |= 1;
+}
+
+void fn_801F1E8C(Mon* arg) {
+    void* p = arg->unk30;
+    fn_8006EDA0((char*)p + 0x4c);
+    fn_800C4588(p);
+}
