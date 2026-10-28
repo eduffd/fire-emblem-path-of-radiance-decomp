@@ -1604,6 +1604,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_80151948.c"),
                 Object(Matching, "game/fn_801519C0.c"),
                 Object(Matching, "game/monster_801519EC.s"),
+                Object(Matching, "game/fn_80151CE0.c"),
+                Object(Matching, "game/monster_80151D50.s"),
                 Object(Matching, "game/data_80267B60_rodata_head.s"),
                 Object(Matching, "game/data_80277A20.s"),
                 Object(Matching, "game/data_80277B10_rodata_tail.s"),
