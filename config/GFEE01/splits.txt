@@ -3516,7 +3516,13 @@ game/80165B04_band.c:
 	.text       start:0x80165B04 end:0x80165B40
 
 game/monster_80165B40.s:
-	.text       start:0x80165B40 end:0x80168D3C
+	.text       start:0x80165B40 end:0x801660A8
+
+game/fn_801660A8.c:
+	.text       start:0x801660A8 end:0x801660C4
+
+game/monster_801660C4.s:
+	.text       start:0x801660C4 end:0x80168D3C
 
 game/80168D3C_band.c:
 	.text       start:0x80168D3C end:0x80168D68
