@@ -1458,8 +1458,11 @@ game/fn_800732BC.c:
 	.text       start:0x800732BC end:0x80073394
 	.ctors      start:0x80267AB0 end:0x80267AB4
 
+game/80073394_band.c:
+	.text       start:0x80073394 end:0x8007363C
+
 game/gutil_80073394.s:
-	.text       start:0x80073394 end:0x8007C534
+	.text       start:0x8007363C end:0x8007C534
 	.ctors      start:0x80267AB4 end:0x80267AB8
 
 game/fn_8007C534.c:
