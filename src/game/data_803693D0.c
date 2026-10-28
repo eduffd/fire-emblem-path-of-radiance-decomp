@@ -1,13 +1,14 @@
-/* data_803693D0.c - game .sdata2 band tail: .sdata2 0x803693D0-0x80369478 (0xA8).
+/* data_803693D0.c - game .sdata2 band tail: .sdata2 0x803693D0-0x80369470 (0xA0).
    Split out of game/data_80369098.c by the wave-5 conversion lane c5e4r
    (row-722 three-way recipe again): the 8B lbl_803693C8 dance-magic home moves
    to game/fn_8007C968.c, whose compiler-emitted pool literal lands exactly
    there; this TU keeps every later constant at its unchanged address. The
    external lbl_803693C8 readers repoint to lbl_803693C0@sda21+8 (row-731).
-   Wave-7 lane c5e4r3: trimmed to 0x80369478; the tail band moved to
+   Wave-7 lane c5e4r3: trimmed to 0x80369470; the tail band moved to
    game/data_80369478.c; lbl_80369470 (the monster_8007C5E4-family dance magic,
-   55 external readers repointed to lbl_80369468@sda21+8) moves to the
-   monster_8007D7F8 band TU next. */
+   55 external readers repointed to lbl_80369468@sda21+8) is now owned by
+   game/8007D7F8_band.c, whose compiler-emitted 4330000080000000 dance literal
+   is the home (row-599 TU-local law). */
 
 #pragma force_active on  // labels referenced from asm; mwld would dead-strip otherwise
 
@@ -53,4 +54,3 @@ __declspec(section ".sdata2") u8 lbl_80369460[4] __attribute__((aligned(4))) = {
 __declspec(section ".sdata2") u8 lbl_80369464[4] __attribute__((aligned(4))) = {0x42, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80369468[4] __attribute__((aligned(4))) = {0x41, 0xF8, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_8036946C[4] __attribute__((aligned(4))) = {0x43, 0x7F, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80369470[8] __attribute__((aligned(8))) = {0x43, 0x30, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00};
