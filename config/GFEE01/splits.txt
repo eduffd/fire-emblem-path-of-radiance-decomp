@@ -2087,7 +2087,40 @@ game/fn_800CA91C.c:
 	.text       start:0x800CA91C end:0x800CA990
 
 game/monster_800CA990.s:
-	.text       start:0x800CA990 end:0x800D3590
+	.text       start:0x800CA990 end:0x800CADF8
+
+game/fn_800CADF8.c:
+	.text       start:0x800CADF8 end:0x800CAE38
+
+game/fn_800CAE38.c:
+	.text       start:0x800CAE38 end:0x800CAE9C
+
+game/monster_800CAE9C.s:
+	.text       start:0x800CAE9C end:0x800CB484
+
+game/fn_800CB484.c:
+	.text       start:0x800CB484 end:0x800CB538
+
+game/fn_800CB538.c:
+	.text       start:0x800CB538 end:0x800CB5CC
+
+game/monster_800CB538.s:
+	.text       start:0x800CB5CC end:0x800CD53C
+
+game/fn_800CD53C.c:
+	.text       start:0x800CD53C end:0x800CD590
+
+game/fn_800CD590.c:
+	.text       start:0x800CD590 end:0x800CD5E4
+
+game/fn_800CD5E4.c:
+	.text       start:0x800CD5E4 end:0x800CD630
+
+game/fn_800CD630.c:
+	.text       start:0x800CD630 end:0x800CD678
+
+game/monster_800CD590.s:
+	.text       start:0x800CD678 end:0x800D3590
 
 game/fn_800D3590.c:
 	.text       start:0x800D3590 end:0x800D35A4
