@@ -1495,7 +1495,10 @@ game/8007C76C_band.c:
 	.sdata2     start:0x803693C8 end:0x803693D0
 
 game/data_803693D0.c:
-	.sdata2     start:0x803693D0 end:0x803699F0
+	.sdata2     start:0x803693D0 end:0x80369478
+
+game/data_80369478.c:
+	.sdata2     start:0x80369478 end:0x803699F0
 
 game/8007CAC4_band.c:
 	.text       start:0x8007CAC4 end:0x8007CB3C
