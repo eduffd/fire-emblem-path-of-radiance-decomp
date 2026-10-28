@@ -111,7 +111,10 @@ game/fn_800065B0.c:
 	.text       start:0x800065B0 end:0x80006608
 
 game/render_80006608.s:
-	.text       start:0x80006608 end:0x80011968
+	.text       start:0x80006608 end:0x8001185C
+
+game/8001185C_band.c:
+	.text       start:0x8001185C end:0x80011968
 
 game/fn_80011968.c:
 	.text       start:0x80011968 end:0x800119C0
