@@ -3622,7 +3622,31 @@ game/fn_80183EAC.s:
 	.text       start:0x80183EAC end:0x80183F30
 
 game/monster_80183F30.s:
-	.text       start:0x80183F30 end:0x8018DAD4
+	.text       start:0x80183F30 end:0x8018548C
+
+game/monster_8018548C_band.c:
+	.text       start:0x8018548C end:0x80185564
+
+game/monster_80185564.s:
+	.text       start:0x80185564 end:0x8018B2C4
+
+game/monster_8018B2C4_band.c:
+	.text       start:0x8018B2C4 end:0x8018B2FC
+
+game/monster_8018B2FC.s:
+	.text       start:0x8018B2FC end:0x8018B3AC
+
+game/monster_8018B3AC_band.c:
+	.text       start:0x8018B3AC end:0x8018B434
+
+game/monster_8018B434.s:
+	.text       start:0x8018B434 end:0x8018B854
+
+game/monster_8018B854_band.c:
+	.text       start:0x8018B854 end:0x8018B934
+
+game/monster_8018B934.s:
+	.text       start:0x8018B934 end:0x8018DAD4
 
 game/monster_8018DAD4_band.c:
 	.text       start:0x8018DAD4 end:0x8018DD3C
