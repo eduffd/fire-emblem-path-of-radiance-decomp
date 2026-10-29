@@ -3855,10 +3855,10 @@ game/monster_801A32F8_band.c:
 	.text       start:0x801A32F8 end:0x801A3668
 
 game/monster_801A3668_band.c:
-	.text       start:0x801A3668 end:0x801A37A4
+	.text       start:0x801A3668 end:0x801A3978
 
 game/monster_801A30C0.s:
-	.text       start:0x801A37A4 end:0x801A949C
+	.text       start:0x801A3978 end:0x801A949C
 	.ctors      start:0x80267B08 end:0x80267B0C
 
 game/fn_801A949C.c:
