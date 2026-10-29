@@ -3824,7 +3824,25 @@ game/8019A01C_band.c:
 	.text       start:0x8019A01C end:0x8019A0C8
 
 game/monster_8019A0C8.s:
-	.text       start:0x8019A0C8 end:0x8019ED74
+	.text       start:0x8019A0C8 end:0x8019C00C
+
+game/8019C00C_band.c:
+	.text       start:0x8019C00C end:0x8019C244
+
+game/monster_8019C244.s:
+	.text       start:0x8019C244 end:0x8019C394
+
+game/8019C394_band.c:
+	.text       start:0x8019C394 end:0x8019C544
+
+game/monster_8019C544.s:
+	.text       start:0x8019C544 end:0x8019C5EC
+
+game/8019C5EC_band.c:
+	.text       start:0x8019C5EC end:0x8019C70C
+
+game/monster_8019C70C.s:
+	.text       start:0x8019C70C end:0x8019ED74
 
 game/fn_8019ED74.c:
 	.text       start:0x8019ED74 end:0x8019ED7C
