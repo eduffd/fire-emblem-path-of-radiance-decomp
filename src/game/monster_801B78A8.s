@@ -1,51 +1,8 @@
-# sliced from game/monster_801B6700.s (.text 0x801B77F0-0x801C4428)
+# sliced from game/monster_801B77F0.s (.text 0x801B78A8-0x801B794C)
 .include "macros.inc"
 .file "monster_8014A25C.s"
 .text
 .balign 4
-
-# sliced fn_801B77F0 (.text 0x801B77F0-0x801B7818) -> game/fn_801B77F0.c
-# .text:0x45C0 | 0x801B7818 | size: 0x90
-.fn fn_801B7818, global
-/* 801B7818 001B4778  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 801B781C 001B477C  7C 08 02 A6 */	mflr r0
-/* 801B7820 001B4780  90 01 00 14 */	stw r0, 0x14(r1)
-/* 801B7824 001B4784  93 E1 00 0C */	stw r31, 0xc(r1)
-/* 801B7828 001B4788  7C 9F 23 78 */	mr r31, r4
-/* 801B782C 001B478C  7C 64 1B 78 */	mr r4, r3
-/* 801B7830 001B4790  80 0D 94 B0 */	lwz r0, lbl_80368250@sda21(r0)
-/* 801B7834 001B4794  80 AD 94 B4 */	lwz r5, lbl_80368254@sda21(r0)
-/* 801B7838 001B4798  54 00 30 32 */	slwi r0, r0, 6
-/* 801B783C 001B479C  7C 65 02 14 */	add r3, r5, r0
-/* 801B7840 001B47A0  48 07 CC 11 */	bl strcpy
-/* 801B7844 001B47A4  3C 60 80 33 */	lis r3, lbl_80330708@ha
-/* 801B7848 001B47A8  38 63 07 08 */	addi r3, r3, lbl_80330708@l
-/* 801B784C 001B47AC  88 63 00 A6 */	lbz r3, 0xa6(r3)
-/* 801B7850 001B47B0  28 03 00 02 */	cmplwi r3, 0x2
-/* 801B7854 001B47B4  40 82 00 10 */	bne .L_801B7864
-/* 801B7858 001B47B8  57 E0 0F FE */	srwi r0, r31, 31
-/* 801B785C 001B47BC  7C 00 FA 14 */	add r0, r0, r31
-/* 801B7860 001B47C0  7C 1F 0E 70 */	srawi r31, r0, 1
-.L_801B7864:
-/* 801B7864 001B47C4  28 03 00 03 */	cmplwi r3, 0x3
-/* 801B7868 001B47C8  40 82 00 14 */	bne .L_801B787C
-/* 801B786C 001B47CC  57 E0 0F FE */	srwi r0, r31, 31
-/* 801B7870 001B47D0  7C 00 FA 14 */	add r0, r0, r31
-/* 801B7874 001B47D4  7C 00 0E 70 */	srawi r0, r0, 1
-/* 801B7878 001B47D8  7F FF 02 14 */	add r31, r31, r0
-.L_801B787C:
-/* 801B787C 001B47DC  80 0D 94 B0 */	lwz r0, lbl_80368250@sda21(r0)
-/* 801B7880 001B47E0  38 60 00 01 */	li r3, 0x1
-/* 801B7884 001B47E4  80 8D 94 B4 */	lwz r4, lbl_80368254@sda21(r0)
-/* 801B7888 001B47E8  54 00 10 3A */	slwi r0, r0, 2
-/* 801B788C 001B47EC  7C 84 02 14 */	add r4, r4, r0
-/* 801B7890 001B47F0  93 E4 02 00 */	stw r31, 0x200(r4)
-/* 801B7894 001B47F4  83 E1 00 0C */	lwz r31, 0xc(r1)
-/* 801B7898 001B47F8  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 801B789C 001B47FC  7C 08 03 A6 */	mtlr r0
-/* 801B78A0 001B4800  38 21 00 10 */	addi r1, r1, 0x10
-/* 801B78A4 001B4804  4E 80 00 20 */	blr
-.endfn fn_801B7818
 
 # .text:0x4650 | 0x801B78A8 | size: 0xA4
 .fn fn_801B78A8, global
@@ -95,5 +52,3 @@
 /* 801B7944 001B48A4  38 21 00 10 */	addi r1, r1, 0x10
 /* 801B7948 001B48A8  4E 80 00 20 */	blr
 .endfn fn_801B78A8
-
-# sliced fn_801B794C (.text 0x801B794C-0x801B79A0) -> game/fn_801B794C.c
