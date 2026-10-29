@@ -17,7 +17,7 @@ game/data_80368B60.c:
 	.sdata2     start:0x80368B60 end:0x80368EA8
 
 game/data_802832E0.s:
-	.data       start:0x802832E0 end:0x80284108
+	.data       start:0x802832E0 end:0x80283778
 
 game/data_80267B60_rodata.s:
 	.rodata     start:0x80267B60 end:0x80282268
@@ -125,8 +125,12 @@ game/fn_80006754.s:
 game/render_80006798_band.c:
 	.text       start:0x80006798 end:0x800067BC
 
-game/fn_800067BC.s:
+game/fn_800067BC.c:
 	.text       start:0x800067BC end:0x80006AC0
+	.data       start:0x80283778 end:0x802837AC
+
+game/data_802832E0_mid.s:
+	.data       start:0x802837AC end:0x80284108
 
 game/render_80006AC0_band.c:
 	.text       start:0x80006AC0 end:0x80006AF4
