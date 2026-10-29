@@ -1954,8 +1954,17 @@ game/800BCADC_band.c:
 game/monster_800BCAEC_band.c:
 	.text       start:0x800BCC88 end:0x800BD0CC
 
+game/monster_800BCAEC_band2.c:
+	.text       start:0x800BD0CC end:0x800BD4C0
+
+game/fn_800BD4C0.s:
+	.text       start:0x800BD4C0 end:0x800BD5AC
+
+game/monster_800BCAEC_band2b.c:
+	.text       start:0x800BD5AC end:0x800BD638
+
 game/monster_800BCAEC.s:
-	.text       start:0x800BD0CC end:0x800C40F4
+	.text       start:0x800BD638 end:0x800C40F4
 	.ctors      start:0x80267AD0 end:0x80267AD4
 
 game/fn_800C40F4.c:
