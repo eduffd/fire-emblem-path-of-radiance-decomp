@@ -24792,6 +24792,7 @@
 
 # .rodata:0x14A88 | 0x8027C5E8 | size: 0x48
 .obj lbl_8027C5E8, global
+.sym alt_8027C5E8, global
 	.4byte 0x82C882B5
 	.4byte 0x00837683
 	.4byte 0x8C834383

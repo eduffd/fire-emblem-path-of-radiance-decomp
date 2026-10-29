@@ -4032,7 +4032,13 @@ game/fn_801B8798.c:
 	.text       start:0x801B8798 end:0x801B87E8
 
 game/monster_801B87E8.s:
-	.text       start:0x801B87E8 end:0x801B94DC
+	.text       start:0x801B87E8 end:0x801B91D8
+
+game/fn_801B91D8.c:
+	.text       start:0x801B91D8 end:0x801B9254
+
+game/monster_801B9254.s:
+	.text       start:0x801B9254 end:0x801B94DC
 
 game/fn_801B94DC.c:
 	.text       start:0x801B94DC end:0x801B9500
