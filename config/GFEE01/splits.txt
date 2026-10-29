@@ -3872,7 +3872,13 @@ game/8019C994_band.c:
 	.text       start:0x8019C994 end:0x8019CAB4
 
 game/monster_8019CAB4.s:
-	.text       start:0x8019CAB4 end:0x8019ED74
+	.text       start:0x8019CAB4 end:0x8019CC04
+
+game/8019CC04_band.c:
+	.text       start:0x8019CC04 end:0x8019CC80
+
+game/monster_8019CC80.s:
+	.text       start:0x8019CC80 end:0x8019ED74
 
 game/fn_8019ED74.c:
 	.text       start:0x8019ED74 end:0x8019ED7C
