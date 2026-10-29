@@ -3775,8 +3775,17 @@ game/fn_801992F8.c:
 game/fn_80199310.c:
 	.text       start:0x80199310 end:0x80199318
 
-game/monster_80199318.s:
-	.text       start:0x80199318 end:0x8019ED74
+game/80199318_band.c:
+	.text       start:0x80199318 end:0x8019933C
+
+game/monster_8019933C.s:
+	.text       start:0x8019933C end:0x801993E0
+
+game/801993E0_band.c:
+	.text       start:0x801993E0 end:0x80199590
+
+game/monster_80199590.s:
+	.text       start:0x80199590 end:0x8019ED74
 
 game/fn_8019ED74.c:
 	.text       start:0x8019ED74 end:0x8019ED7C
