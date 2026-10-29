@@ -52,3 +52,15 @@
 /* 80089A20 00086980  38 21 00 20 */	addi r1, r1, 0x20
 /* 80089A24 00086984  4E 80 00 20 */	blr
 .endfn fn_800899D4
+
+# .sdata2:0x0 | 0x80369688 | size: 0x8
+# the pair's own 2^52+2^31 conversion literal (DECISIONS row 936 wall): the
+# wave-12 data_80369478 split (rows around game/data_80369478.c) gives this
+# TU the DOL copy at claim start; the external lbl_80369688 readers
+# (monster_80088F8C.s, monster_80089A28.s) resolve to this global definition.
+.section .sdata2, "a"
+.balign 8
+
+.obj lbl_80369688, global
+	.double 4503601774854144
+.endobj lbl_80369688
