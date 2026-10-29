@@ -3800,7 +3800,19 @@ game/801993E0_band.c:
 	.text       start:0x801993E0 end:0x80199590
 
 game/monster_80199590.s:
-	.text       start:0x80199590 end:0x8019ED74
+	.text       start:0x80199590 end:0x80199CC0
+
+game/80199CC0_band.c:
+	.text       start:0x80199CC0 end:0x80199D18
+
+game/monster_80199D18.s:
+	.text       start:0x80199D18 end:0x8019A01C
+
+game/8019A01C_band.c:
+	.text       start:0x8019A01C end:0x8019A0C8
+
+game/monster_8019A0C8.s:
+	.text       start:0x8019A0C8 end:0x8019ED74
 
 game/fn_8019ED74.c:
 	.text       start:0x8019ED74 end:0x8019ED7C
