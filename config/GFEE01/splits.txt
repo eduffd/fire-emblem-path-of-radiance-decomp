@@ -4257,7 +4257,10 @@ game/fn_801D322C.c:
 	.text       start:0x801D322C end:0x801D3288
 
 game/monster_801D3288.s:
-	.text       start:0x801D3288 end:0x801D35E0
+	.text       start:0x801D3288 end:0x801D341C
+
+game/monster_801D3288_band.c:
+	.text       start:0x801D341C end:0x801D35E0
 
 game/monster_801D35E0_band.c:
 	.text       start:0x801D35E0 end:0x801D36B8
