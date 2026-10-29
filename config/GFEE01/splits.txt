@@ -122,8 +122,17 @@ game/fn_800066B4.c:
 game/fn_80006754.s:
 	.text       start:0x80006754 end:0x80006798
 
+game/render_80006798_band.c:
+	.text       start:0x80006798 end:0x800067BC
+
+game/fn_800067BC.s:
+	.text       start:0x800067BC end:0x80006AC0
+
+game/render_80006AC0_band.c:
+	.text       start:0x80006AC0 end:0x80006AF4
+
 game/render_80006608.s:
-	.text       start:0x80006798 end:0x8001185C
+	.text       start:0x80006AF4 end:0x8001185C
 
 game/8001185C_band.c:
 	.text       start:0x8001185C end:0x80011968
