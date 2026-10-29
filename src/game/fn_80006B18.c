@@ -1,5 +1,24 @@
+/* fn_80006B18 near-miss draft (wave-14 lane w14-r80006608, unregistered; row-396 salvage
+   pattern). DOL fn .text 0x80006B18-0x80006E8C, 884B (0x374). Trial2 object 916B (0x394),
+   emits 8B of .sdata2 (the (float)(int) dance literal, TU claim .sdata2 0x80368B88-0x80368B90
+   required, row-960 carve lever; carve executed and reverted this wave).
+   First diff: +0x0c (dol li r9,0 vs obj stw r0,0x54(r1)). 182 of 221 raw words differ.
+   DOL register homes: p1 r29, p2 r30, mode r31 (params saved by stmw r22,0x28(r1));
+   len r8, digits r9; p (buf cursor) r6; i r7 in both reversal loops; reversal-loop
+   temps r22-r28 + r10-r12; g held in r8 across the strlen loop into the dst advance;
+   buf r1+0x8; dance spill slots r1+0x18/0x1c/0x20/0x24; lr save r1+0x54.
+   Obj homes: len r6, digits r8, i r9, p r3; g spilled and reloaded across the strlen
+   loop (obj lwz r3,0(0); lwz r3,0(r3); lwz r4,8(r3) vs dol lwz r5,8(r8)), +0x20 text.
+   Wave-14 mechanism: address-of an extern ARRAY lowers to ADDR16_HA/LO lis+addi+mr (3
+   instructions); the DOL single li rX, lbl_80366DA4@sda21 needs the scalar-extern
+   spelling extern char lbl_80366DA4; + src = &lbl_80366DA4 (row-152 scalar-extern recipe
+   extended to address-of references). Applied here: 924B -> 916B.
+   Next lever: register-allocation iteration per the row-925 recipe class with the
+   .sdata2 0x80368B88-0x80368B90 carve re-applied. o2dol listing
+   .verify/w14-r80006608/fn_80006B18_trial2_o2dol.txt. */
+
 extern void* lbl_80367140;
-extern char lbl_80366DA4[];
+extern char lbl_80366DA4;
 extern void fn_80010B78(char* str, int a, float f);
 
 void fn_80006B18(int p1, int p2, int mode, unsigned char pad, int value) {
@@ -76,7 +95,7 @@ tail:
 
     src = buf;
     if (buf == 0) {
-        src = lbl_80366DA4;
+        src = &lbl_80366DA4;
     }
     n = 1;
     while (*src++ != 0) {
