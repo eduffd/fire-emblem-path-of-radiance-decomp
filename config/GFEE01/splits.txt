@@ -1583,7 +1583,16 @@ game/80089634_band.c:
 	.text       start:0x80089634 end:0x80089680
 
 game/monster_80089680.s:
-	.text       start:0x80089680 end:0x80092ADC
+	.text       start:0x80089680 end:0x800898E4
+
+game/800898E4_band.c:
+	.text       start:0x800898E4 end:0x80089980
+
+game/monster_80089980.s:
+	.text       start:0x80089980 end:0x80089A28
+
+game/monster_80089A28.s:
+	.text       start:0x80089A28 end:0x80092ADC
 
 game/80092ADC_twin.c:
 	.text       start:0x80092ADC end:0x80092DC4
