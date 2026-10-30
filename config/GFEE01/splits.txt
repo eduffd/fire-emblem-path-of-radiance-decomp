@@ -3964,7 +3964,7 @@ game/monster_8019DB68.s:
 game/8019E4EC_band.c:
 	.text       start:0x8019E4EC end:0x8019E8B0
 
-game/monster_8019E8B0.s:
+game/8019E8B0_band.c:
 	.text       start:0x8019E8B0 end:0x8019EA48
 
 game/8019EA48_band.c:
