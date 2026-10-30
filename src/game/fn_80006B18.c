@@ -1,21 +1,30 @@
-/* fn_80006B18 near-miss draft (wave-14 lane w14-r80006608, unregistered; row-396 salvage
-   pattern). DOL fn .text 0x80006B18-0x80006E8C, 884B (0x374). Trial2 object 916B (0x394),
-   emits 8B of .sdata2 (the (float)(int) dance literal, TU claim .sdata2 0x80368B88-0x80368B90
-   required, row-960 carve lever; carve executed and reverted this wave).
-   First diff: +0x0c (dol li r9,0 vs obj stw r0,0x54(r1)). 182 of 221 raw words differ.
-   DOL register homes: p1 r29, p2 r30, mode r31 (params saved by stmw r22,0x28(r1));
-   len r8, digits r9; p (buf cursor) r6; i r7 in both reversal loops; reversal-loop
-   temps r22-r28 + r10-r12; g held in r8 across the strlen loop into the dst advance;
-   buf r1+0x8; dance spill slots r1+0x18/0x1c/0x20/0x24; lr save r1+0x54.
-   Obj homes: len r6, digits r8, i r9, p r3; g spilled and reloaded across the strlen
-   loop (obj lwz r3,0(0); lwz r3,0(r3); lwz r4,8(r3) vs dol lwz r5,8(r8)), +0x20 text.
-   Wave-14 mechanism: address-of an extern ARRAY lowers to ADDR16_HA/LO lis+addi+mr (3
-   instructions); the DOL single li rX, lbl_80366DA4@sda21 needs the scalar-extern
-   spelling extern char lbl_80366DA4; + src = &lbl_80366DA4 (row-152 scalar-extern recipe
-   extended to address-of references). Applied here: 924B -> 916B.
-   Next lever: register-allocation iteration per the row-925 recipe class with the
-   .sdata2 0x80368B88-0x80368B90 carve re-applied. o2dol listing
-   .verify/w14-r80006608/fn_80006B18_trial2_o2dol.txt. */
+/* fn_80006B18 near-miss draft (wave-15 lane w15-r80006608, unregistered; row-396 salvage
+   pattern; improves the wave-14 916B bank). DOL fn .text 0x80006B18-0x80006E8C, 884B (0x374).
+   Trial4 object 900B (0x384), emits 8B of .sdata2 (the (float)(int) dance literal; TU claim
+   .sdata2 0x80368B88-0x80368B90 required per the row-960 carve lever; carve proven again
+   this wave on the .s side, DECISIONS row 973).
+   Wave-15 mechanisms measured (o2dol listings .verify/w15-r80006608/, worktree .verify is
+   pruned at merge):
+   - SOURCE-LEVEL g CSE: the draft's four `g = *(char**)lbl_80367140;` sites make mwcc
+     rematerialize the load (916B). Collapsing to ONE load at tail and reusing g drops the
+     reloads: 892B. But g then stays live ACROSS the fn_80010B78 call, so the allocator
+     pins it to a non-volatile (r31) and the three param homes rotate DOWN one: obj
+     mr r28,r3 / mr r29,r4 / mr r30,r5 vs DOL mr r29,r3 / mr r30,r4 / mr r31,r5.
+   - Reloading g once AFTER the call (`g = *(char**)lbl_80367140;` between the call and
+     switch(mode)) restores the DOL param homes r29/r30/r31 exactly: those mr sites and
+     everything before +0x4c drop out of the diff. Object 900B: the restored param homes
+     cost the reload bytes back.
+   REMAINING WALL (row-909 class): digit-loop local homes stay rotated in every variant -
+   obj len r6 / digits r8 / i r9 / p r3 vs DOL len r8 / digits r9 / i r7 / p r6 (first
+   surviving diff +0x0c prologue order: dol li r9,0 before stw r0,0x54(r1), obj stw first;
+   then +0x4c li r8,1 vs li r6,1; +0x74 addi r6,r1,8 vs addi r3,r1,8). The g reload also
+   adds +16B vs the DOL's post-call g held in r8 without a visible second load - the DOL
+   CSEs the post-call g from a single pre-call-load live range that does NOT cross the
+   call, a scheduler/allocator shape source spelling did not reach in this lane.
+   Next lever: digit-loop local home forcing outside the row-909 dead classes (declaration
+   order, register qualification, load-site spelling), or an allocator-context neighbor TU
+   that pre-colors r6-r9 per the row-909 TU-grouping idea. */
+
 
 extern void* lbl_80367140;
 extern char lbl_80366DA4;
@@ -76,6 +85,7 @@ tail:
     s = *(char**)(g + 0xC);
     fn_80010B78(buf, -1, *(float*)(*(char**)(s + 0x4) + 0x1C));
 
+    g = *(char**)lbl_80367140;
     switch (mode) {
     case 0:
         off = p1 - (int)buf;
@@ -88,7 +98,6 @@ tail:
         break;
     }
 
-    g = *(char**)lbl_80367140;
     s = *(char**)(g + 0xC);
     *(float*)(*(char**)(s + 0x4) + 0x10) = (float)off;
     *(float*)(*(char**)(s + 0x4) + 0x14) = (float)p2;
@@ -107,7 +116,6 @@ tail:
         w = 0xD4;
     }
 
-    g = *(char**)lbl_80367140;
     dst = *(char**)(g + 0x8);
     *(char**)(g + 0x8) = dst + w;
     while (*src != 0) {
@@ -115,7 +123,6 @@ tail:
     }
     *dst = 0;
 
-    g = *(char**)lbl_80367140;
     s = *(char**)(g + 0xC);
     dst = *(char**)(s + 0x4);
     *(unsigned char*)(dst + 5) += (unsigned char)w;
