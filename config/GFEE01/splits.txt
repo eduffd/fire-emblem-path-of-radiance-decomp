@@ -2042,7 +2042,13 @@ game/monster_800BDDCC_band1.c:
 	.text       start:0x800BE658 end:0x800BE968
 
 game/monster_800BE968.s:
-	.text       start:0x800BE968 end:0x800C28A0
+	.text       start:0x800BE968 end:0x800C273C
+
+game/monster_800C273C_band.c:
+	.text       start:0x800C273C end:0x800C2750
+
+game/fn_800C2750.s:
+	.text       start:0x800C2750 end:0x800C28A0
 
 game/monster_800C28A0_band.c:
 	.text       start:0x800C28A0 end:0x800C29E8
