@@ -30,8 +30,27 @@
      (above sth r0,8); at or after the -1 store it defers to +0x0078 or
      later, behind addi r5,r4,C@l and li r4,1. Probed every statement
      boundary of the fill plus register-qualified, comma-expression and
-     scoped-block forms. Retry lever: unknown; maybe an asm-block lfs
-     bound to a register float local, or a different first-use order. */
+     scoped-block forms.
+   - WAVE-15 (lane w15-m801b77f0), 3 more variants measured dead, 22 raw
+     words each with the same 4 real diffs unless noted:
+     (a) the row-971 named lever, an asm-block lfs bound to a register
+         float local (asm { lfs f, lbl_8036B2D8(r0); }, row-969 syntax),
+         schedules IDENTICALLY to the plain C def wherever it is placed in
+         the fill - the scheduler floats the asm block across C statements
+         like any def, so the asm block does not pin the load (22 raw);
+     (b) the asm block placed before the -1 store emits the lfs at +0x0068
+         above sth r0,8, byte-identical to the plain-C same-position shape
+         (24 raw); and
+     (c) a triple chain assign
+         *(float*)(v+0x28) = *(float*)(v+0x2c) = *(float*)(v+0x30) = f =
+         lbl_8036B2D8 reorders the three stfs ABOVE the sth 0x22/0x24
+         stores (40 raw) - same-base stores are NOT order-pinned by the
+         scheduler, so the def-pull wall (row 969) extends to float loads
+         vs integer register defs in plain C as well.
+     The scheduler sinks the lfs to the last free slot before its first
+     stfs in every shape that defines f after the -1 store. Remaining
+     lever class: none named in source spelling; needs a scheduling-control
+     probe (row 969's operator-granted pragma/flag class). */
 
 extern void* fn_800C42D8(int arg0);
 extern unsigned int strlen(const char* arg0);
