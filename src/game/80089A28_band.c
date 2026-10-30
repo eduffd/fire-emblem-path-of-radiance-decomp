@@ -1,54 +1,67 @@
 /* fn_80089A28 band (.text 0x80089A28-0x80089ED8, 1200B) carved from
-   game/monster_80089A28.s — PRESERVED UNREGISTERED near-miss (lane
-   w17-m80089680, DECISIONS row 1003). Do not register until the walls below
-   are cleared. Variant 7 measured state: o2dol fn_80089A28 145/292 raw words
-   differ, obj 1168B vs dol 1200B, FIRST DIFF +000 (frame 0x90 vs DOL 0xb0;
-   artifact .verify/w17-m80089680/o2dol_v7.txt, pruned at merge — restate:
-   exit 2 "relink required (emits 8 bytes of .sdata2; 22 sda21 reloc target(s)
-   outside .text)").
+   game/monster_80089A28.s — REGISTERED Matching (lane w18-m80089a28,
+   DECISIONS row 1006). Verdict: .claude/skills/verify/scripts/dol_check.py
+   --relink PASS, 0 differing bytes of 0x2A5DC0, relinked build sha1
+   9d00d7d407750b82cb1cfccc56f8aa8a89cc8851 = the standing seal (artifact
+   .verify/w18-a28/dolcheck_v13.txt). Unit-level o2dol on the object cannot
+   own this verdict (exit 2 "relink required (emits 8 bytes of .sdata2; 22
+   sda21 reloc target(s) outside .text)"); its unmasked listing is
+   .verify/w18-a28/o2dol_v13_nocast.txt: 45 raw differing words of 300, every
+   one a reloc slot (bl targets and sda21 lfs/lfd displacements), size and
+   every non-reloc word equal.
 
-   SOLVED THIS LANES'S SPELLINGS (three of row 991's four walls, all
-   source-spelling mechanisms, measured across variants v1-v7):
-   1. Row-991 wall 1 (the 0x10 stack gap 0x38-0x47) is the projection matrix:
-      mtx is float[16], not float[12]. With mtx[16] the frame lands at 0x90
-      and only the four missing cast slots keep it 0x20 short of the DOL 0xb0.
-   2. Row-991 wall 2 (switch trees): both switches need `case 0: return;`
-      listed FIRST (before case 1). With that order mwcc emits both trees in
-      the DOL order 2/{4,3}/0/1 AND the trailing dead `b` epilogue after the
-      hi subtree that draft 1 dropped. Guarded switch: `case 0: case 2:
-      return;` shared, listed first; main switch: `case 0: return;` first,
-      then 1/2/3. v4 (separate case-0/case-2 returns mid-order) does NOT
-      reproduce the tree; v2 (case 0 first, draft guarded) fixed only the main
-      switch.
-   3. NEW MECHANISM (not in row 991): fn_800067BC's params 4-5 must be
-      declared float, not double. The (double)ushort pack conversion then
-      emits fsubs (single-precision) matching the DOL; with double params
-      mwcc converts straight to double and emits fsub at all 4 sites
-      (v6 vs v7: 149 -> 145 raw). Arg casts stay (float)p->f34/(float)p->f36.
+   THE WALL THAT MATTERED (row 1003 walls 4+5, "cast-slot CSE" coupled to
+   "fifo register homes") was a TYPE-SHAPE wall, not a register-steering one.
+   The four fifo x writes take the float operand with a plain implicit
+   float->u16 conversion, `GXWGFifo.u16 = base;`, with NO integer intermediate
+   cast and no mask:
+     - `(unsigned short)(int)f` is CSE'd: one stfd+lwz per unique float (4
+       slots total), the extracted int held in one GPR across the volatile
+       store chain -> obj 1168B, frame 0x90, 145/292 raw (v7-v11, v14).
+     - the implicit conversion lowers PER USE SITE: 8 conversion slots
+       (block1 0x48,0x50,0x58,0x60; block2 0x68,0x70,0x78,0x80, allocated out
+       of vertex order) with the fctiwz still shared 2 per block -> obj 1200B,
+       frame 0xb0, and the DOL's homes fall out for free (block1 fifo r9, zero
+       r8, 0x1c0 r6, ints r0/r7; block2 fifo r7, zero r6, 0xff r5, 0x1c0 r3,
+       ints r0/r4) along with the stfd-between-stbs interleaving. Row-317
+       declaration-order steering and a row-814 named 0x98 local were
+       therefore unnecessary: the homes were a consequence, not a cause.
+   Dead spellings, all byte-identical to the 1168B CSE'd object: named int
+   locals per vertex (v8), per-vertex compound scopes with their own int
+   local (v9), named u16 locals (v10), two distinct float locals feeding the
+   four casts (v11), mixed (int)/(long) intermediates (v14); dropping the
+   (unsigned short) as well changes nothing (v12 vs v13 objects compare
+   equal, .verify/w18-a28/obj_v12.o .verify/w18-a28/obj_v13.o).
 
-   REMAINING WALLS (v7, coupled):
-   4. Cast-slot CSE (row-991 wall 3) is coupled to fifo register pressure.
-      obj allocates one stfd+lwz per unique cast (4 slots: block1 base 0x50,
-      D4+base 0x48; block2 v2 0x58, B4+v2 0x50) and holds the extracted int
-      in one GPR across the volatile store chain; the DOL spills per SITE
-      (8 slots: block1 base 0x50+0x58, D4+base 0x48+0x60; block2 v2
-      0x68+0x78, B4+v2 0x70+0x80) with the fctiwz shared. Hypothesis: the
-      DOL's tighter register homes force the per-site re-extraction, so
-      cracking wall 5 may cascade wall 4.
-   5. Fifo register homes (row-991 wall 4) unchanged: obj block1 base r7,
-      zero r6, 0x1c0 r0 vs DOL base r9, zero r8, 0x1c0 r6 (0x98 live in r3,
-      colors r30/r31 both sides); obj block2 base r5, zero r4, 0xff r3,
-      0x1c0 r0 vs DOL base r7, zero r6, 0xff r5, 0x1c0 r3. The store-chain
-      interleaving also differs (obj emits all v1 stores then x2; DOL
-      interleaves stfd f0,0x48 between the rgb stbs and the a stb). Untried
-      levers: declaration-order steering of the remat constants (row-317
-      descending rule), a named 0x98 local for the second GXBegin (row-814
-      store-cluster mechanism).
+   SPELLINGS INHERITED FROM ROW 1003 (its walls 1-3, kept):
+   1. The projection matrix is float mtx[16], not float[12] (the 0x38-0x47
+      stack gap).
+   2. Both switches need `case 0: return;` listed FIRST (guarded switch:
+      `case 0: case 2: return;` shared first; main switch: `case 0: return;`
+      then 1/2/3) to emit the DOL trees and the trailing dead `b` epilogue.
+   3. fn_800067BC's params 4-5 are float, not double: the (double)ushort pack
+      then converts with fsubs; with double params mwcc emits fsub at all 4
+      sites.
+
+   CARVE / DATA (pre-granted in the work order): .sdata2 0x80369690-0x803699F0
+   is now three units — game/data_80369690.c (.sdata2 ...-0x803696C0), this TU
+   (.sdata2 0x803696C0-0x803696C8, its own float pool), game/data_803696C8.c
+   (.sdata2 0x803696C8-...). The five readers that addressed the moved floats
+   repoint byte-neutrally to `lbl_803696BC@sda21+4(r0)` (the SDAREL
+   addend-repoint lever of rows 683/688; game/monster_80089680.s line 39 and
+   three sites in game/monster_80089A28.s). The 8B the TU owns is mwcc's own
+   4330000000000000 pool literal for the (float)p->f34/(float)p->f36 pack, so
+   it carries no named symbol in the object (nm `d @33`) and no force_active:
+   row 674's refuted pool-literal *unification* does not block the shape,
+   because the claim itself gives the TU's literal that home.
 
    STRUCTURE (verified against DOL): p=arg in r31; mode in r30 (0 from cases
    1/2, 1 from case 3, unset via >=4 default); base in f31 (fn_800067BC
    result or lbl_803696CC); v2 in f30 (mode 0: D4+base; mode 1: v2=base then
    base=B4+base); c1/c2 bytes r30/r31 in mode 0 {0,0xff}, mode 1 {0xff,0}.
+   Both GXBegin blocks write four POS/RGBA vertices: x = {base, D4+base,
+   base, D4+base} over y = {0,0,0x1c0,0x1c0}, z = 0, rgb = 0, a = {c1,c2};
+   the second block x = {v2, B4+v2, v2, B4+v2} with a = 0xff.
 */
 
 typedef struct {
@@ -176,29 +189,32 @@ void fn_80089A28(T80089A28 *arg)
     } else {
         return;
     }
+    /* POS_16_S / RGBA8_U8-shaped writes: the x operand is the float itself,
+       converted implicitly (mwcc lowers one fctiwz per distinct float and
+       one stfd+lwz slot per write site). */
     GXBegin(0x98, 0, 4);
-    GXWGFifo.u16 = (unsigned short)(int)base;
+    GXWGFifo.u16 = base;
     GXWGFifo.u16 = 0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = c1;
-    GXWGFifo.u16 = (unsigned short)(int)(lbl_803696D4 + base);
+    GXWGFifo.u16 = lbl_803696D4 + base;
     GXWGFifo.u16 = 0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = c2;
-    GXWGFifo.u16 = (unsigned short)(int)base;
+    GXWGFifo.u16 = base;
     GXWGFifo.u16 = 0x1c0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = c1;
-    GXWGFifo.u16 = (unsigned short)(int)(lbl_803696D4 + base);
+    GXWGFifo.u16 = lbl_803696D4 + base;
     GXWGFifo.u16 = 0x1c0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
@@ -206,28 +222,28 @@ void fn_80089A28(T80089A28 *arg)
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = c2;
     GXBegin(0x98, 0, 4);
-    GXWGFifo.u16 = (unsigned short)(int)v2;
+    GXWGFifo.u16 = v2;
     GXWGFifo.u16 = 0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0xff;
-    GXWGFifo.u16 = (unsigned short)(int)(lbl_803696B4 + v2);
+    GXWGFifo.u16 = lbl_803696B4 + v2;
     GXWGFifo.u16 = 0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0xff;
-    GXWGFifo.u16 = (unsigned short)(int)v2;
+    GXWGFifo.u16 = v2;
     GXWGFifo.u16 = 0x1c0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0;
     GXWGFifo.u8 = 0xff;
-    GXWGFifo.u16 = (unsigned short)(int)(lbl_803696B4 + v2);
+    GXWGFifo.u16 = lbl_803696B4 + v2;
     GXWGFifo.u16 = 0x1c0;
     GXWGFifo.u16 = 0;
     GXWGFifo.u8 = 0;
