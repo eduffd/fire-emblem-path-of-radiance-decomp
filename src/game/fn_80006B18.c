@@ -40,7 +40,28 @@
    Next lever: an allocator-context mechanism outside the row-909 dead classes
    (declaration order, register qualification, load-site spelling all measured dead)
    that makes len/digits color before pad's death, or an allocator-context neighbor
-   TU that pre-colors r6-r9. */
+   TU that pre-colors r6-r9.
+   WAVE-17 (lane w17-r80006608) three further dead classes, each reproducing the
+   IDENTICAL 884B object with 166 word diffs, first diff +0x0c (artifact
+   .verify/w17-r80006608/fn_80006B18_trial_v18.txt, pruned at merge; every variant
+   byte-identical to the wave-16 trial4 object):
+   - V-a asm-block register-local def (register int len; asm { li len, 0 }, row-983
+     form): the asm def does NOT pin the home and does not stop the sink - the li
+     still emits as li r6,0 at +0x014, after clrlwi.
+   - V-b init-at-declaration (int len = 0; int digits = 0; in the decl block,
+     assignments removed): identical object.
+   - V-c sink-block candidate: sign stores spelled buf[len] on the pad!=0 path
+     (len==0 dominates, folds to buf[0], semantics unchanged) to make len live
+     across pad's death and block the dead-store sink: identical object, the fold
+     removes the use before liveness.
+   WAVE-17 refined root cause: the obj's allocator colors digits FIRST (r8, while
+   pad is live) and len SECOND, after pad's clrlwi death, into pad's freed r6; the
+   DOL colors len first (fresh r8) then digits (r9), both while pad is live. The
+   home choice drives the schedule (li r6,0 is anti-dependent on clrlwi r0,r6,24),
+   so def-form spellings cannot break the cycle. Second-order divergence any len
+   fix must also explain: DOL reuses mode's r5 for magic-low and p2's r4 for half
+   where the obj takes fresh r9 (magic-low) and value's r7 (half), and off lands
+   r23 (DOL) vs r22 (obj) in the stmw window. */
 
 extern void* lbl_80367140;
 extern char lbl_80366DA4;
