@@ -1,34 +1,51 @@
-/* fn_80006B18 near-miss draft (wave-15 lane w15-r80006608, unregistered; row-396 salvage
-   pattern; improves the wave-14 916B bank). DOL fn .text 0x80006B18-0x80006E8C, 884B (0x374).
-   Trial4 object 900B (0x384), emits 8B of .sdata2 (the (float)(int) dance literal; TU claim
-   .sdata2 0x80368B88-0x80368B90 required per the row-960 carve lever; carve proven again
-   this wave on the .s side, DECISIONS row 974).
-   Wave-15 mechanisms measured (o2dol listings .verify/w15-r80006608/, worktree .verify is
-   pruned at merge):
-   - SOURCE-LEVEL g CSE: the draft's four `g = *(char**)lbl_80367140;` sites make mwcc
-     rematerialize the load (916B). Collapsing to ONE load at tail and reusing g drops the
-     reloads: 892B. But g then stays live ACROSS the fn_80010B78 call, so the allocator
-     pins it to a non-volatile (r31) and the three param homes rotate DOWN one: obj
-     mr r28,r3 / mr r29,r4 / mr r30,r5 vs DOL mr r29,r3 / mr r30,r4 / mr r31,r5.
-   - Reloading g once AFTER the call (`g = *(char**)lbl_80367140;` between the call and
-     switch(mode)) restores the DOL param homes r29/r30/r31 exactly: those mr sites and
-     everything before +0x4c drop out of the diff. Object 900B: the restored param homes
-     cost the reload bytes back.
-   REMAINING WALL (row-909 class): digit-loop local homes stay rotated in every variant -
-   obj len r6 / digits r8 / i r9 / p r3 vs DOL len r8 / digits r9 / i r7 / p r6 (first
-   surviving diff +0x0c prologue order: dol li r9,0 before stw r0,0x54(r1), obj stw first;
-   then +0x4c li r8,1 vs li r6,1; +0x74 addi r6,r1,8 vs addi r3,r1,8). The g reload also
-   adds +16B vs the DOL's post-call g held in r8 without a visible second load - the DOL
-   CSEs the post-call g from a single pre-call-load live range that does NOT cross the
-   call, a scheduler/allocator shape source spelling did not reach in this lane.
-   Next lever: digit-loop local home forcing outside the row-909 dead classes (declaration
-   order, register qualification, load-site spelling), or an allocator-context neighbor TU
-   that pre-colors r6-r9 per the row-909 TU-grouping idea. */
-
+/* fn_80006B18 near-miss draft, wave-16 reland iteration (lane w16-r80006608; wave-15
+   draft + two decode fixes; row-396 salvage pattern, UNREGISTERED). DOL fn .text
+   0x80006B18-0x80006E8C, 884B (0x374). This draft's trial4 object is SIZE-EXACT 884B;
+   first diff +0x0c; all 166 remaining word diffs are register-home assignments
+   (.verify/w16-r80006608/fn_80006B18_trial4.txt; worktree .verify is pruned at merge).
+   Wave-16 decode fixes over the wave-15 draft (both incorporated here):
+   - fn_80010B78 RETURNS (int) of its float arg (fctiwz + lwz r3,0x14(r31) before blr),
+     NOT void, and NOT the buf pointer: the wave-13 decode misread post-call r3 as buf.
+     The DOL switch uses the return value: case 0 subf r23,r3,r29 = p1 - ret, case 2 =
+     p1 - ret/2 (signed /2 fixup); off = p1 (mr r23,r29) is hoisted above the call so
+     off is live ACROSS the call in a callee-saved reg and the default case is empty.
+     Prototype changed to int fn_80010B78(char*, int, float); this also removed the
+     +16B switch-region surplus (obj recomputed buf per case and set the default
+     in-branch).
+   - lbl_80367140 is read DIRECTLY as the context pointer (g = lbl_80367140, one sda21
+     load into the pointer value); the old g = *(char**)lbl_80367140 added a spurious
+     *(g+0) deref at all three sites (+12B, exactly the trial3 surplus). It is an 8B
+     .sbss object at 0x80367140 whose first word is the pointer; every other reader
+     (render_80006E8C.s and parked asm) lwz's it directly too.
+   - The .sdata2 dance literal is the EXTERNAL lbl_80368B88 (2^52+2^31), shared with
+     the render_80006E8C.s site at 0x80008D38. An explicit
+     (double)(unsigned)(x ^ 0x80000000) - lbl_80368B88 spelling compiles to fsub+frsp
+     (double-typed), NOT the DOL's fsubs; only mwcc's builtin (float) conversion emits
+     the fsubs dance with a LOCAL 8B literal. Carve route mapped: shrink
+     data_80368B60.c to .sdata2 0x80368B60-0x80368B88, move its configure.py
+     Object line (currently ~line 1424, AFTER this TU's line ~529) before this TU so
+     the .sdata2 link order puts this TU's literal at 0x80368B88, and register a new
+     game/data_80368B90.s tail unit for .sdata2 0x80368B90-0x80368EA8 (162 labels,
+     referenced by many other units' asm; slice from the auto fragment
+     build/GFEE01/asm/game/data_80368B60.s).
+   REMAINING WALL (row-909 class): register-home assignment only, size already exact.
+   obj homes: len r6 (=pad's dead param home), digits r8, buf r3 (=p1's), magic r4
+   (=p2's), magic-low r9, half r7, i r9, p r10, off r22 vs DOL: len r8, digits r9
+   (fresh volatiles), buf r6 (=pad's), magic r3 (=p1's), magic-low r5 (=mode's),
+   half r4 (=p2's), i r7 (=value's), p r10, off r23. First diff +0x0c prologue order:
+   dol li r9,0 before stw r0,0x54(r1), obj stw first - a consequence of len's home,
+   since li r6,0 cannot hoist above clrlwi. r0,r6,24 (anti-dependence on pad's r6)
+   while the DOL's li r8,0/li r9,0 hoist freely. The obj colors len into pad's dead
+   param home where the DOL colors it into a fresh volatile while pad is still live.
+   Next lever: an allocator-context mechanism outside the row-909 dead classes
+   (declaration order, register qualification, load-site spelling all measured dead)
+   that makes len/digits color before pad's death, or an allocator-context neighbor
+   TU that pre-colors r6-r9. */
 
 extern void* lbl_80367140;
 extern char lbl_80366DA4;
-extern void fn_80010B78(char* str, int a, float f);
+
+int fn_80010B78(char* str, int a, float f);
 
 void fn_80006B18(int p1, int p2, int mode, unsigned char pad, int value) {
     char buf[16];
@@ -36,6 +53,7 @@ void fn_80006B18(int p1, int p2, int mode, unsigned char pad, int value) {
     char c;
     char* src;
     char* dst;
+    char* f4;
     char* g;
     char* s;
     int len;
@@ -44,6 +62,7 @@ void fn_80006B18(int p1, int p2, int mode, unsigned char pad, int value) {
     int i;
     int n;
     int off;
+    int ret;
     unsigned int w;
 
     len = 0;
@@ -81,27 +100,27 @@ void fn_80006B18(int p1, int p2, int mode, unsigned char pad, int value) {
     buf[len + digits] = 0;
 
 tail:
-    g = *(char**)lbl_80367140;
+    g = lbl_80367140;
     s = *(char**)(g + 0xC);
-    fn_80010B78(buf, -1, *(float*)(*(char**)(s + 0x4) + 0x1C));
-
-    g = *(char**)lbl_80367140;
+    off = p1;
+    ret = fn_80010B78(buf, -1, *(float*)(*(char**)(s + 0x4) + 0x1C));
     switch (mode) {
     case 0:
-        off = p1 - (int)buf;
+        off = p1 - ret;
         break;
     case 2:
-        off = p1 - (int)buf / 2;
-        break;
-    default:
-        off = p1;
+        off = p1 - ret / 2;
         break;
     }
 
+    g = lbl_80367140;
     s = *(char**)(g + 0xC);
     *(float*)(*(char**)(s + 0x4) + 0x10) = (float)off;
     *(float*)(*(char**)(s + 0x4) + 0x14) = (float)p2;
 
+    g = lbl_80367140;
+    s = *(char**)(g + 0xC);
+    f4 = *(char**)(s + 0x4);
     src = buf;
     if (buf == 0) {
         src = &lbl_80366DA4;
@@ -123,11 +142,9 @@ tail:
     }
     *dst = 0;
 
-    s = *(char**)(g + 0xC);
-    dst = *(char**)(s + 0x4);
-    *(unsigned char*)(dst + 5) += (unsigned char)w;
-    *(unsigned char*)(dst + 0x18) = *(unsigned char*)(dst + 0xC);
-    *(unsigned char*)(dst + 0x19) = *(unsigned char*)(dst + 0xD);
-    *(unsigned char*)(dst + 0x1A) = *(unsigned char*)(dst + 0xE);
-    *(unsigned char*)(dst + 0x1B) = *(unsigned char*)(dst + 0xF);
+    *(unsigned char*)(f4 + 5) += (unsigned char)w;
+    *(unsigned char*)(f4 + 0x18) = *(unsigned char*)(f4 + 0xC);
+    *(unsigned char*)(f4 + 0x19) = *(unsigned char*)(f4 + 0xD);
+    *(unsigned char*)(f4 + 0x1A) = *(unsigned char*)(f4 + 0xE);
+    *(unsigned char*)(f4 + 0x1B) = *(unsigned char*)(f4 + 0xF);
 }
