@@ -1,6 +1,7 @@
-/* Band of game/monster_801A4714.s: .text 0x801A4714-0x801A4B40
+/* Band of game/monster_801A4714.s: .text 0x801A4714-0x801A4C8C
  * (fn_801A4714 0x9C + fn_801A47B0 0xF4 + fn_801A48A4 0xB4 + fn_801A4958 0x54
- * + fn_801A49AC 0x78 + fn_801A4A24 0x64 + fn_801A4A88 0xB8). */
+ * + fn_801A49AC 0x78 + fn_801A4A24 0x64 + fn_801A4A88 0xB8 + fn_801A4B40 0xA0
+ * + fn_801A4BE0 0xAC). */
 
 extern void fn_801A96FC(void*);
 extern void fn_801A601C(void*, void*, void*, int);
@@ -98,5 +99,46 @@ void fn_801A4A88(char* p, char arg2) {
     fn_80034068(p + 0x8a0, 0x50, 0);
     if (*(signed char*)(p + 0x1a8) <= 0) {
         fn_80034068(p + 0x8a0, 0xb, 0);
+    }
+}
+
+extern void fn_801A9AF8(char*);
+extern void fn_80034F40(char*);
+extern void* fn_8010FF24(void*, unsigned char, unsigned char, int);
+extern void fn_8010FE08(void*, unsigned char, unsigned char, int);
+extern unsigned char lbl_8032BB58[];
+
+void fn_801A4B40(char* p, char arg2) {
+    int u;
+
+    u = *(unsigned char*)(p + 0x488);
+    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p + 0x2e0), arg2);
+    fn_800381EC(p + 0x2e0, arg2 + *(signed char*)(p + 0x488));
+    fn_80034068(p + 0x8a0, 0x20, 0);
+    fn_80034068(p + 0x8a0, 0x15, arg2);
+    fn_80034068(p + 0x8a0, 0x50, 0);
+}
+
+void fn_801A4BE0(char* p) {
+    int w;
+
+    fn_801A9AF8(p);
+    w = *(int*)(p + 0xcac);
+    if ((w & 1) == 0) {
+        fn_801A9AF8(p + 0x2e0);
+    }
+    fn_80034F40(p);
+    w = *(int*)(p + 0xcac);
+    if ((w & 1) == 0) {
+        fn_80034F40(p + 0x2e0);
+    }
+    w = *(int*)(p + 0xcac);
+    if ((w & 0x100) != 0) {
+        unsigned char* q = fn_8010FF24(lbl_8032BB58, *(unsigned char*)(p + 0x47e), *(unsigned char*)(p + 0x47f), 4);
+
+        q[4] = *(unsigned char*)(p + 0x488);
+        if (*(signed char*)(p + 0x488) == 0) {
+            fn_8010FE08(lbl_8032BB58, *(unsigned char*)(p + 0x47e), *(unsigned char*)(p + 0x47f), 4);
+        }
     }
 }
