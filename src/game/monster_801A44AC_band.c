@@ -10,13 +10,26 @@
  * arg CSE (mine addi r30,r31,0x2e0; mr r3,r30 across both calls, DOL re-emits
  * addi r3,r31,0x2e0 per call).
  *
- * Register-home mapping, dance block after the two bl calls:
- *   value  DOL home  mine (v4)
- *   a=q[0] r0        r4
+ * Register-home mapping, dance block after the two bl calls (as spelled
+ * below, or-source (b|a); wave-16 remeasure):
+ *   value  DOL home  this file
+ *   a=q[0] r0        r0
  *   z (=0) r4        r5
- *   b=q[1] r5        r0
+ *   b=q[1] r5        r4
  *   c(0x20)r3        r6
  * xor operand order also differs: mine emits z ^ value, DOL value ^ z.
+ *
+ * Wave-16 matrix (lane w16-m801a30c0, all measured dead, see the wave-16
+ * DECISIONS row): the or source operand order is the only lever that moves
+ * the dance emission order - (b|a) emits b-load,c-li first, (a|b) emits
+ * a-load,z-li first - but the or. dest is always the second-evaluated
+ * side's register, so DOL's combination (a-side emitted first AND or. dest
+ * = a-side r0) is unreachable by or spelling alone. z/c homes stay in
+ * {r5,r6} under every spelling (decl order only permutes them between r5
+ * and r6); statement-form decoupling (named ax/bx results before the if)
+ * does not decouple eval order from the or spelling; inline q[0]/q[1]
+ * loads with no a/b locals change nothing; &((char*)arg0)[0x2e0] spelling
+ * does not kill the else-branch arg CSE (still addi r30 + mr + mr, +4B).
  * Everything else tiles: prologue (stwu -0x10, stw r30/r31), entry
  * cmpwi r4,0 branch, both extrwi./clrlwi. bit gates with the row-966
  * inverted-polarity layout (bne fail / beq good), mr r3,r31 + li r30,1
