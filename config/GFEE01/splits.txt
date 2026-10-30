@@ -3919,8 +3919,11 @@ game/monster_8019CED0.s:
 game/fn_8019D038.c:
 	.text       start:0x8019D038 end:0x8019D068
 
-game/monster_8019D068.s:
-	.text       start:0x8019D068 end:0x8019ED74
+game/8019D068_band.c:
+	.text       start:0x8019D068 end:0x8019D2FC
+
+game/monster_8019D2FC.s:
+	.text       start:0x8019D2FC end:0x8019ED74
 
 game/fn_8019ED74.c:
 	.text       start:0x8019ED74 end:0x8019ED7C
