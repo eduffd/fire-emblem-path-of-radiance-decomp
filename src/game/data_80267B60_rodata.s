@@ -9690,6 +9690,7 @@
 
 # .rodata:0x8118 | 0x8026FC78 | size: 0xCE
 .obj lbl_8026FC78, global
+.sym alt_8026FC78, global
 	.4byte 0x2D004300
 	.4byte 0x42004100
 	.4byte 0x82C882B5
