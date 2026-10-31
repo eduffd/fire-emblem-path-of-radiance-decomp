@@ -46,6 +46,22 @@
  * the li r0,2 materialization above the sda21 load without the extra stb.
  * Artifacts: .verify/w19-g800a02f4/o2dol_v1.txt (canonical 7-word listing),
  * o2dol_v11..v14.txt, probes/*.c + *.o (all 14 variants).
+ *
+ * Wave-21 lane w21-g800a02f4k: the scheduling-control lever (row-1018 knob,
+ * the one that cracked fn_80089980) is DEAD for this wall. Same bank source
+ * under the knob matrix (harness .verify/w21-g800a02f4k/probe.sh, listings
+ * .verify/w21-g800a02f4k/probes/*.o2dol.txt):
+ *   v1 -O4,p (baseline)                  7 of 10, banked wall reproduced
+ *   v2 -opt level=4,noschedule          10 of 10, regressed (extsb tail)
+ *   v3 -O4,p -schedule off               7 of 10, same count, val homes
+ *                                        into r3 — still not the DOL's
+ *                                        val-in-r0 / byte-in-r3 window
+ *   v4 -opt level=4,noschedule -proc 750 10 of 10, regressed
+ * Scheduling control cannot move the coloring window; the merged-stb +
+ * val-first coloring needs the allocator context itself. Remaining named
+ * lever: neighbor-TU r0 pre-coloring (row 992 class) — an object-graph
+ * change a lane cannot do. This closes the scheduling-control lever for
+ * the coloring family.
  */
 extern unsigned char lbl_80367707;
 
