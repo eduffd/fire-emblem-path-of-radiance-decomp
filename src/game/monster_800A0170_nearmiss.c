@@ -1,0 +1,83 @@
+/* PARKED near-miss for game/monster_800A0170.s (.text 0x800A0170-0x800A0198,
+ * 40B, fn_800A0170). Unregistered — the unit stays claimed by the tracked
+ * game/monster_800A0170.s (relink-proven). Wave-20 lane w20-g800a0170.
+ *
+ * Twin of fn_800A02F4 (wave-19 lane w19-g800a02f4,
+ * src/game/monster_800A02F4_nearmiss.c): identical shape, toggles
+ * lbl_80367708 instead of lbl_80367707, and hits the identical wall.
+ *
+ * Decode (confident): toggles the lbl_80367708 byte flag, then stores 2 into
+ * the arg2 struct byte at 0x39 when the NEW flag value is 0 and 0 when it is
+ * nonzero; returns 0 (int). arg0 (r3) and arg1 (r4) are unused; arg2 (r5) is
+ * a byte-addressable struct pointer.
+ *
+ * Best shape (this file, the prev/next two-temp form):
+ *   int fn_800A0170(int arg0, int arg1, char* arg2) {
+ *       unsigned char prev;
+ *       unsigned char next;
+ *       int v;
+ *       prev = lbl_80367708;
+ *       next = prev ^ 1;
+ *       lbl_80367708 = next;
+ *       v = 2;
+ *       if (next != 0) v = 0;
+ *       arg2[0x39] = v;
+ *       return 0;
+ *   }
+ * compiles size-exact 40B with 7 raw differing words of 10, ALL register
+ * homes, first diff +0x0000:
+ *   DOL: lbz r3 / li r0,2 / xori r4,r3,1 / clrlwi. r3,r4,24 / stb r4 /
+ *        beq / li r0,0 / stb r0,0x39(r5) / li r3,0
+ *   OBJ: lbz r0 / li r4,2 / xori r0,r0,1 / clrlwi. r3,r0,24 / stb r0 /
+ *        beq / li r4,0 / stb r4,0x39(r5) / li r3,0
+ * i.e. the DOL colors the val FIRST (r0) and the toggle byte r3/r4 with the
+ * load and xor result in SEPARATE webs (r3 load, r4 xor); every spelling
+ * tried colors the toggle byte r0-first (load and xor coalesced into one
+ * register) and the val r3 or r4. The single-matching non-opcode word is the
+ * test-copy home (r3 in both).
+ *
+ * Dead variant classes tried this lane (.verify/w20-g800a0170/, one compile
+ * each):
+ *   v1 arg-reuse (arg0 = load, arg1 = xor, u8 arg1) — load still coalesced
+ *   into r0 with the xor, val r3 (8 of 10 words);
+ *   v2 prev/next two-temp, int v declared last — best, 7 of 10, banked here;
+ *   v3 prev/next two-temp, u8 v declared first — 7 of 10, val r3 test r4;
+ *   v4 if/else arms on v with single trailing store — mwcc if-converts
+ *   branchless (48B neg/or/srawi/andc), 9 of 10.
+ * The sibling's 14 dead classes (near-miss header of fn_800A02F4) carry over
+ * unchanged: same shape, same allocator behavior.
+ *
+ * Named wall: the DOL's val-in-r0 / load-r3 / xor-r4 coloring needs the
+ * val's live range colored before the sda21 load's temp AND the load result
+ * kept as a separate web from the xor result; constant-assignment val defs
+ * are rematerializable and color last, and every spelling that defeats the
+ * deferral (eager first store) defeats the merged single stb instead (44B).
+ * Dead-end evidence that dead params do not pin their homes: assigning the
+ * load to arg0 did not anchor r3 (v1).
+ *
+ * Next lever: an allocator-context mechanism outside source spelling (same
+ * class as DECISIONS rows 992/1004/969): a scheduling-control pragma/flag
+ * that forces the li r0,2 materialization above the sda21 load without the
+ * extra stb, or a named non-spelling mechanism per standing order 2. A
+ * future lane should also reconcile this file with the twin near-miss — one
+ * mechanism solves both units.
+ *
+ * Artifacts: .verify/w20-g800a0170/v1.diff .. v4.diff (o2dol --diff-out
+ * listings; worktree .verify is pruned at merge).
+ */
+extern unsigned char lbl_80367708;
+
+int fn_800A0170(int arg0, int arg1, char* arg2) {
+    unsigned char prev;
+    unsigned char next;
+    int v;
+    prev = lbl_80367708;
+    next = prev ^ 1;
+    lbl_80367708 = next;
+    v = 2;
+    if (next != 0) {
+        v = 0;
+    }
+    arg2[0x39] = v;
+    return 0;
+}
