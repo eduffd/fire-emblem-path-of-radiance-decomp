@@ -1,126 +1,158 @@
 /*
- * monster_801D3D3C_gen.c -- wave-18 (lane w18-m801d3d3c) register-model body-set probe TU.
+ * monster_801D3D3C_gen.c -- wave-19 (lane w19-m801d3d3c) register-model body-set probe TU.
  * NOT REGISTERED, NOT A CLAIM: 0x801D3D3C-0x801D8840 stays in game/monster_801D3D3C.s.
  *
  * What this is
  *   The whole 19,204B / 4,801-word body of fn_801D3D3C transliterated mechanically from the
- *   tracked .s by gen_full.py (lane bank), then compiled with the wave-17 flags recipe. This
- *   completes the body-set transcription that row 1002 expired on: all 459 DOL basic blocks,
- *   the 115-pivot / 350-node dispatch tree, the 122 case bodies (399 blocks), the one in-body
- *   C switch (jumptable_80299D20), the 3 sprintf varargs sites, and the epilogue.
+ *   tracked .s by gen_full.py (lane bank), then compiled unregistered with the wave-17 flags
+ *   recipe. Wave 18 built the body set (DECISIONS row 1007); wave 19 applies the two levers
+ *   that row names, and re-measures before anything else is touched:
+ *     1. far globals -- the ones outside the sda21 window, reached in the .s by
+ *        `lis r,r,sym@ha` + `addi r,r,sym@l` -- are declared `extern char sym[N]`, with N from
+ *        config/GFEE01/symbols.txt, and referenced by array decay, the way the landed
+ *        src/game/fn_801D3C88.c line 4 spells it. Declared `extern int` and addressed as
+ *        `(char*)&sym`, mwcc emits the sda21 short form instead of the DOL's pair:
+ *        bank/addr_probe2.c shows the declaration, not the expression, is what decides. Three
+ *        far globals here -- lbl_8027E258 (0x50), lbl_80330708 (0x578), lbl_80331FB8 (0x48)
+ *        = 166 of the DOL's 195 lis. The displacement stays folded after the index add, which
+ *        is the DOL's own order.
+ *     2. the rotate/insert mask value when mb > me. mask_mb_me covered PPC bits 0..mb-1
+ *        instead of mb..31, so the 18 sites of `rlwinm r,r,0,31,29` (mask 0xFFFFFFFD, a flag
+ *        clear `& ~2`) were transliterated as `& 0x7FFFFFFF`. bank/maskcheck.py now rebuilds
+ *        the mask from the PPC bit-number rule (bit 0 = MSB, mb > me wraps) at all 103
+ *        mask-bearing sites of the .s and reports 0 mismatches against the closed form.
  *
- * The register model (this is what makes the frame and the prologue come out right)
+ * The register model (what makes the frame and the prologue come out right)
  *   one C label per .s label, statements in .s instruction order, an explicit goto for every
- *   explicit b; per-register CFG liveness over the .s; ONE named local per *connected*
- *   register live range (68 locals: the DOL's register homes), everything else inlined as an
- *   expression, with materialization forced for call results and multiply-used values;
- *   @sda21(r0) refs become direct global reads/writes; lis sym@ha + addi r,r,sym@l becomes a
- *   (&sym) address expression; small-data booleans/cntlzw idioms keep their spellings.
- *   Frame comes out exact: stwu r1,-0x80(r1), stw r0,0x84(r1), stmw r24,0x60(r1), lmw r24.
+ *   explicit b; per-register CFG liveness over the .s; ONE named local per *connected* register
+ *   live range (the DOL's register homes), everything else inlined as an expression, with
+ *   materialization forced for call results and multiply-used values; @sda21(r0) refs become
+ *   direct global reads/writes and keep the `&sym` spelling (that IS the DOL's short form);
+ *   small-data booleans and cntlzw idioms keep their spellings. The frame comes out exact:
+ *   stwu r1,-0x80(r1), stw r0,0x84(r1), stmw r24,0x60(r1), lmw r24.
  *
- * Measured result (all figures from the artifacts named below, never from stdout)
- *   probe object: 4,546 words vs the DOL's 4,801 in .text; compiles rc=0 (GC/2.7, row-1002
- *   flags) with 16 'not initialized before being used' warnings, all path-dependent live-ins.
- *   Alignment-free global measure over the whole .text word stream (branch targets opaque):
- *     longest common in-order word subsequence 3,803 of 4,801 DOL words (79.2%);
- *     998 DOL words absent from the probe stream, 743 probe words the DOL does not have.
- *   Per-block, two independent aligners (difflib anchor / Needleman-Wunsch DP) agree on the
- *   exact-block counts and disagree on per-block diff words, so the stream LCS above is the
- *   headline and the block table is the diagnostic:
- *     branchy-body         blocks 175  word-identical  40 (DP aligner  40)
- *     straight-body        blocks  63  word-identical  13 (DP aligner  12)
- *     leaf-store           blocks  88  word-identical  33 (DP aligner  35)
- *     straight-call-body   blocks  30  word-identical  13 (DP aligner  13)
- *     tree-node            blocks  52  word-identical  28 (DP aligner  33)
- *     call-leaf            blocks   2  word-identical   2 (DP aligner   2)
+ * Measured result (bank/blockmap_final.txt; every figure here is what that artifact prints)
+ *   probe object 4,792 words against the DOL's 4,801 in .text: 686 DOL words absent from the probe
+ *   stream, 677 probe words the DOL does not have. It compiles rc=0 (GC/2.7, row-1002 flags) with
+ *   16 'not initialized before being used' warnings, all path-dependent live-ins.
+ *   Alignment-free measure over the whole .text word stream (branch targets opaque): longest
+ *   common in-order word subsequence 4,115 of 4,801 DOL words. The wave-18 baseline was 3,803 of 4,801
+ *   with 4,546 probe words and 129 word-identical blocks, reproduced byte-for-byte this wave
+ *   (bank/blockmap_committed.txt), so wave 19 buys +312 LCS words.
+ *   Paired DOL/probe blocks 410, DOL blocks with no probe partner 49, extra probe blocks 0,
+ *   word-identical blocks 161, diff words 1,987 over 249 blocks with diffs.
+ *   Two aligners, difflib anchor (blockmap_final.txt) and Needleman-Wunsch over the block
+ *   edit distance (blockmap_final_dp.txt): exact blocks 161 vs 166, shape-exact-homes-differ 29 vs
+ *   52, diff words 1987 vs 1272, of which 614 vs 466 sit in DOL blocks the aligner could not pair at
+ *   all. The stream LCS above is the headline; the per-block table is the diagnostic.
+ *     family                blocks     exact (DP aligner) diff words
+ *     branchy-body             169        73           73        820
+ *     straight-body             66         8            8        465
+ *     leaf-store                89        33           35        456
+ *     straight-call-body        32        14           14        217
+ *     tree-node                 52        31           34         29
+ *     call-leaf                  2         2            2          0
+ *   Mnemonic histogram, largest deltas (bank/mnem_hist_final.txt):
+ *     addi     DOL  621  probe  664  +43
+ *     sth      DOL   63  probe   25  -38
+ *     sthx     DOL    0  probe   38  +38
+ *     mr       DOL  178  probe  211  +33
+ *     add      DOL   93  probe   63  -30
+ *     lha      DOL  155  probe  125  -30
+ *     lhax     DOL   10  probe   40  +30
+ *     subi     DOL   23  probe    0  -23
+ *   Wave-18's two largest deltas, lis -166 / li +162 / addi -137, are closed: lis is now
+ *   195/191 and li 803/800.
  *
- * What is byte-exact already
- *   tree-node blocks (the dispatch tree, .text 0x801D3D84-0x801D4300): 28-33 of 52 paired
- *   blocks word-identical and only 19-40 diff words across the whole family -- the row-1002
- *   if/goto tree spelling holds up inside a full-body TU, including the cmpwi/beq/bge pivot
- *   triplets and the r0 switch value. call-leaf blocks 2/2 exact. The head block is exact
- *   except two words (see first diffs). Small-data reads/writes match everywhere.
+ * Wall accounting after this wave
+ *   1. far-global address materialization: CLEARED by the array-decay declaration -- the
+ *      three far globals now emit 191 of the DOL's 195 `lis`, stream LCS 3,803 -> 4,097,
+ *      word-identical blocks 129 -> 161 (bank/blockmap_fararray.txt, bank/mnem_hist_fararray.txt).
+ *   1b. the mb > me mask value: CLEARED -- stream LCS 4,097 -> 4,115, `rlwinm` now 18/18
+ *      (bank/blockmap_mask.txt, bank/mnem_hist_final.txt, bank/maskcheck_after.txt).
+ *   2. addressing form: OPEN, and now the largest single spelling wall. The DOL keeps the
+ *      struct displacement in the load/store offset field -- `mulli r0,r27,76 / add r4,r31,r0 /
+ *      lha r0,436(r4) / rlwinm r0,r0,0,31,29 / sth r0,436(r4)` -- where the probe folds it into
+ *      an index: lha 155/125 against lhax 10/40, sth 63/25 against sthx 0/38, add 93/63,
+ *      addi 621/664, subi 23/0, mr 178/211.
+ *   3. loop shape: OPEN -- 49 of the 459 DOL blocks get no probe partner at all under the
+ *      difflib aligner and 614 of the 1,987 diff words sit in them; the Needleman-Wunsch pass pairs
+ *      404 of the 459 and still charges 466 words there. The transcribed gotos rebuild each loop in
+ *      a different rotation from mwcc's, so the loop bodies themselves disagree.
+ *   4. register homes over the repeated 76-byte-stride family: 29 blocks are word-exact up
+ *      to GPR numbering (DP aligner: 52) -- `and. r0,r29,r0` vs `and. r0,r28,r0`, `cmpw r27,r0`
+ *      vs `cmpw r28,r0`, `lha r0,[r4+436]` vs `lha r0,[r24+436]`; the artifact's diff-word class
+ *      table counts 196 regs-only words against 141 value-only and 51 mixed.
+ *   5. the 3 sprintf varargs sites still lose `crclr cr1eq` (3 -> 0), and 2 of the 3 cntlzw
+ *      idioms print a different word (3 -> 1). The alignment-free multiset difference over the
+ *      same probe (bank/miss_final.txt) leaves 646 DOL words the probe never emits at all. The head of that
+ *      list is walls 2 and 4 verbatim:
+ *        x28  and. r0 r29 r0
+ *        x28  cmpw r27 r0
+ *        x25  lha r0 [r4+436]
+ *        x25  sth r0 [r4+436]
+ *        x19  rlwinm. r0 r28 I:0 I:23 I:23
  *
- * Which wall each remaining family carries
- *   1. address-materialization colour (dominant; histogram below): the DOL re-derives every
- *      global address per use with lis sym@ha + addi r,r,sym@l (195 lis pairs); naming the
- *      address in a C local lets mwcc hoist/CSE it, so the probe emits only 29 lis and pays
- *      for it with +162 li, -137 addi, +36 mr. Whole-family effect, every body block.
- *   2. addressing-form choice: the DOL folds struct/array offsets into the base (addi
- *      r,r,disp then lha/sth) while the probe spells a pre-offset base and mwcc emits sthx
- *      +20 / lhax +12 instead of sth -38 / lha -30, and drops subi -23 / rlwinm -18.
- *   3. loop shape: the probe's gotos rebuild each loop as a different rotation, so 49-56 of
- *      the 459 DOL blocks (latches, single-b blocks, rotated headers) get no probe
- *      counterpart at all -- 501-591 diff words (aligner-dependent) sit in blocks with no partner.
- *   4. the 3 sprintf varargs sites lose crclr cr1eq (3 -> 0) and 2 of 3 cntlzw bool idioms.
+ * Next named lever, VALIDATED this wave (bank/form_probe.c, one compile)
+ *   One idiom, two spellings. With an int base temp,
+ *     int t = base + (idx * 76); *(unsigned short *)((char *)t + 0x1b4) = ...
+ *   mwcc emits `addi r4,r4,436 / lhax r0,r3,r4 / sthx r0,r3,r4`; with a char* base temp,
+ *     char* t = (char*)(base + (idx * 76)); *(unsigned short *)(t + 0x1b4) = ...
+ *   it emits the DOL's own shape: `mulli r0,r4,76 / add r4,r3,r0 / lha r0,436(r4) /
+ *   rlwinm r0,r0,0,31,29 / sth r0,436(r4)`. Making only the *temporary* address homes
+ *   pointer-typed measured slightly negative (stream LCS 4,115 -> 4,107, addressing counts
+ *   unchanged) and is reverted; the reason is that these sites hang off a NAMED register local,
+ *   and gen_full.py's define() stores `val[r] = I(name)` for a named local, which drops the
+ *   pointer flag. So the lever is to carry pointer-ness through the named address homes
+ *   (declare those locals `char *`) and re-measure. Addressing form is the cheapest remaining
+ *   wall; loop rotation and the register homes both sit behind it.
  *
- * First diffs, biggest blocks (difflib-aligned; word index within the block)
+ * First diffs, biggest blocks (difflib-aligned; wN = word index within the block)
  *   DOL addr  family                dW   dIns   pIns  first differing word (DOL | probe)
- *   801D5B6C branchy-body          44     11     44  w0   DOL mr r4 r25 | PRB li r3 S:lbl_8027E258
- *   801D77A4 leaf-store            44      3     47  w3   DOL - - | PRB li r3 S:lbl_80331FB8
- *   801D7E60 branchy-body          37     37      7  w0   DOL lbz r0 [r31+19] | PRB lis r3 I:1024
- *   801D7E44 straight-body         36      7     36  w0   DOL lbz r3 [r31+19] | PRB lbz r0 [r31+19]
+ *   801D5B6C branchy-body          46     11     46  w0   DOL mr r4 r25 | PRB lis r3 S:lbl_8027E258
+ *   801D77A4 leaf-store            45      3     48  w3   DOL - - | PRB lis r3 S:lbl_80331FB8
+ *   801D4F3C leaf-store            33      3     33  w0   DOL li r0 I:6 | PRB lis r3 S:lbl_8027E258
+ *   801D4AB8 leaf-store            32      1     32  w0   DOL mr r24 r3 | PRB lis r3 S:lbl_8027E258
+ *   801D6FC8 straight-body         31      8     31  w0   DOL lbz r4 [r31+18] | PRB lbz r0 [r31+18]
  *   801D6FE8 branchy-body          31     31     10  w0   DOL lbz r0 [r31+18] | PRB lbz r0 [r31+20]
  *   801D829C branchy-body          31     14     32  w0   DOL lbz r0 [r31+21] | PRB lbz r0 [r31+17]
- *   801D4F3C leaf-store            30      3     30  w0   DOL li r0 I:6 | PRB li r3 S:lbl_8027E258
- *   801D592C straight-call-body    30     30     29  w0   DOL lis r3 S:lbl_8027E258 | PRB li r3 S:lbl_8027E258
- *   801D61FC branchy-body          30     30      7  w0   DOL lbz r0 [r31+18] | PRB lis r3 I:1024
- *   801D62A4 straight-body         30      8     30  w0   DOL lbz r4 [r31+18] | PRB lbz r0 [r31+18]
- *   801D6F20 branchy-body          30     30      7  w0   DOL lbz r0 [r31+18] | PRB lis r3 I:1024
- *   801D6FC8 straight-body         30      8     30  w0   DOL lbz r4 [r31+18] | PRB lbz r0 [r31+18]
- *   801D500C branchy-body          29     18     30  w0   DOL lis r3 S:lbl_8027E258 | PRB li r3 S:lbl_8027E258
- *   801D61E0 straight-body         29      7     29  w0   DOL lbz r4 [r31+18] | PRB lbz r0 [r31+18]
- *   801D6F04 straight-body         29      7     29  w0   DOL lbz r4 [r31+18] | PRB lbz r0 [r31+18]
+ *   801D6F04 straight-body         30      7     30  w0   DOL lbz r4 [r31+18] | PRB lbz r0 [r31+18]
+ *   801D6F20 branchy-body          30     30     12  w0   DOL lbz r0 [r31+18] | PRB lis r3 I:1024
  *   801D7C30 leaf-store            29      3     29  w0   DOL sth r3 [r4+126] | PRB sth r24 [r25+126]
- *   801D46BC straight-call-body    28     19     30  w0   DOL lis r3 S:lbl_8027E258 | PRB li r3 S:lbl_8027E258
- *   801D4AB8 leaf-store            28      1     28  w0   DOL mr r24 r3 | PRB li r3 S:lbl_8027E258
  *   801D4578 straight-call-body    27     21     28  w0   DOL lis r3 S:lbl_80330708 | PRB mr r3 r25
- *   801D4790 branchy-body          27     13     27  w0   DOL lis r3 S:lbl_8027E258 | PRB lbz r0 [r31+20]
- *
- * Head block first diffs (0x801D3D3C, .text +0x00):
- *   +0x0C the probe inserts mr r0,r3 then mr r30,r0 where the DOL has a single mr r30,r3;
- *   +0x24 the fn_800D3590 result lands in r27 where the DOL keeps it in r28 (one-slot
- *   callee-saved slide, the same class as row 1002's home pair).
- *
- * Next named lever, VALIDATED this wave (bank/addr_probe.c -> addr_probe.o, one compile)
- *   A far global (outside the sda21 window; here lbl_8027E258, .rodata, symbols.txt row
- *   10807 type:object size:0x50) addressed as `(char *)&sym + K` with `extern int sym;`
- *   compiles to the sda21 short form -- li r0,0 <R_PPC_EMB_SDA21 sym> + add r3,r0,r3 --
- *   which is what this TU does everywhere and is NOT the DOL. Declare the same global as
- *   an ARRAY and reference it by decay, `sym + K`, exactly as the landed TU
- *   src/game/fn_801D3C88.c line 4 does, and mwcc emits the DOL's form:
- *     lis r4,0 <R_PPC_ADDR16_HA sym> ; addi r0,r4,0 <R_PPC_ADDR16_LO sym> ;
- *     add r3,r0,r3 ; addi r3,r3,K
- *   i.e. the base pair plus the displacement applied after the index add, which is the
- *   DOL's `lis r3,sym@ha / addi r3,r3,sym@l / addi r3,r3,1139` shape. Fixing the
- *   declaration table (far object -> extern char sym[N] from the symbols.txt size, used
- *   by decay) plus the offset folding in gen_full.py should recover most of the -166 lis
- *   / -137 addi / +162 li / +36 mr word deficit and the call-argument colour in the
- *   branchy-body and straight-body families. Then re-measure before touching loop shape.
+ *   801D74C0 straight-body         27     20     27  w0   DOL lis r3 I:1024 | PRB lbz r0 [r31+18]
+ *   801D740C straight-body         26     19     26  w0   DOL lis r3 I:2048 | PRB lbz r0 [r31+18]
+ *   801D7458 branchy-body          26     26     20  w0   DOL lbz r0 [r31+18] | PRB lis r3 I:1024
+ *   801D82D4 straight-body         25     13     25  w0   DOL lbz r0 [r31+17] | PRB li r0 I:1005
+ *   801D8430 leaf-store            25      2     25  w0   DOL li r0 I:17 | PRB li r0 I:1010
  *
  * Park state: the .s unit still owns the range; no split, no Object() entry, no
- *   registration. python3 configure.py rc=0, ninja green, DOL sha1
- *   9d00d7d407750b82cb1cfccc56f8aa8a89cc8851 (seal match) and
- *   dol_check.py --relink PASS 2026-10-30: 0 differing bytes of 0x2A5DC0,
- *   .verify/w18-d3d3c/dolcheck-park.txt.
+ *   registration, nothing of this TU reaches the link.
  *
- * Reproduce
- *   bank/gen_full.py <s-file> > gen_body.c ; bank/compile.sh gen_body.c gen_body.o ;
- *   bank/measure.py gen_body.o <report.txt>        (word-level block map)
- *   bank/mnem_hist.txt                              (mnemonic histogram, DOL vs probe)
- *   bank paths: .verify/w18-m801d3d3c/ in the lane worktree (gen_full.py, measure.py,
- *   measure_dp.py, compile.sh, gen_body.o, blockmap_v5.txt, blockmap_v5_dp.txt,
- *   mnem_hist.txt)
+ * Reproduce (bank: /Users/edufd/code/fire-emblem-decomp/.claude/worktrees/w19-m801d3d3c/.verify/w19-m801d3d3c)
+ *   gen.sh <variant>                 gen_full.py over the tracked .s -> gen_body_<variant>.c
+ *   compile.sh <body.c> <name>.o    the wave-17 GC/2.7 -O4,p recipe, unregistered
+ *   run.sh <variant> <body.c>       compile + measure + measure_dp + hist artifacts
+ *   measure.py <name>.o <out.txt>    difflib block map and the alignment-free stream LCS
+ *   measure_dp.py <name>.o <out.txt> Needleman-Wunsch sensitivity pass
+ *   hist.py / miss.py / subs.py      histogram, whole-stream multiset difference, mnemonic
+ *                                  substitution map; maskcheck.py checks the mask semantics;
+ *                                  addr_probe2.c and form_probe.c are the two validated levers
+ *   write_tu.py <gen_body.c> blockmap_final.txt blockmap_final_dp.txt mnem_hist_final.txt <out.c> miss_final.txt
+ *                                  regenerates this whole TU, header figures and all, from *                                  the artifacts named above
+ *   measured variants: committed (wave-18 baseline recheck), fararray, mask, final
  */
-/* GENERATED by gen_full.py from src/game/monster_801D3D3C.s (wave-18 lane
-   w18-m801d3d3c). UNREGISTERED register-model probe: one C label per .s label,
+/* GENERATED by gen_full.py from src/game/monster_801D3D3C.s (wave-19 lane
+   w19-m801d3d3c). UNREGISTERED register-model probe: one C label per .s label,
    statements in .s order, one named local per register live range (list below),
-   everything else expression-inlined. See the block map below after measuring.
+   everything else expression-inlined. Far (outside-sda21) globals are declared
+   extern char sym[N] and reached by array decay; @sda21 globals stay extern
+   scalars addressed with &sym. See the block map below after measuring.
    registers with named locals: rv0_801D3D3C, rv3_801D3D3C, rv24_801D3D3C, rv25_801D3D3C, rv28_801D3D3C, rv29_801D3D3C, rvself, rv31_801D3D3C, rv3_801D4344, rv24_801D4418, rv25_801D4418, rv26_801D4418, rv28_801D44B4, rv0_801D45CC, rv26_801D4868, rv27_801D4868, rv0_801D49A0, rv3_801D4A38, rv24_801D517C, rv25_801D517C, rv29_801D51A4, rv27_801D53E8, rv24_801D5568, rv25_801D5568, rv3_801D5704, rv27_801D5704, rv26_801D59A4, rv27_801D59A4, rv0_801D5B00, rv26_801D5BF8, rv27_801D5BF8, rv0_801D5D3C, rv3_801D5DD4, rv24_801D6004, rv25_801D6004, rv26_801D6020, rv3_801D61B0, rv27_801D61B0, rv24_801D6480, rv25_801D6480, rv24_801D66DC, rv25_801D66DC, rv24_801D67D8, rv25_801D67D8, rv3_801D68C0, rv27_801D68C0, rv3_801D6AA8, rv27_801D6AA8, rv3_801D6ED4, rv27_801D6ED4, rv3_801D7064, rv24_801D72C0, rv25_801D72C0, rv27_801D740C, rv24_801D7720, rv25_801D7720, rv27_801D79C8, rv5_801D7C20, rv3_801D7C30, rv4_801D7C30, rv24_801D7C74, rv25_801D7C74, rv24_801D7E14, rv27_801D7E14, rv5_801D8168, rv3_801D8178, rv4_801D8178, rv5_801D81D4, rv3_801D81E4, rv4_801D81E4, rv5_801D8280, rv3_801D8290, rv4_801D8290, rv31_801D8308, rv31_801D8314, rv31_801D8320, rv31_801D832C, rv31_801D8338, rv31_801D8344, rv26_801D83B4, rv27_801D83B4, rv0_801D8574, rv26_801D861C, rv27_801D861C, rv0_801D8740
 */
-extern int lbl_8027E258;
-extern int lbl_80330708;
-extern int lbl_80331FB8;
+extern char lbl_8027E258[0x50];
+extern char lbl_80330708[0x578];
+extern char lbl_80331FB8[0x48];
 extern int lbl_80367240;
 extern int lbl_803682E0;
 extern int lbl_803682E8;
@@ -927,17 +959,17 @@ L_801D44C0:
 L_801D44EC:
     rv25_801D4418 = (rv25_801D4418 + 0x1);
     if (rv25_801D4418 < 0x5) goto L_801D44C0;
-    if ((((((int)((unsigned)(fn_801DE3D0((int)(&lbl_80330708))) & 0xFFu))) - 0x2)) < 0x1) goto L_801D4538;
-    *(int*)((char*)(buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)(&lbl_80330708))) & 0xFFu))) - 0x2));
+    if ((((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x2)) < 0x1) goto L_801D4538;
+    *(int*)((char*)(buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x2));
     rv28_801D44B4 = (rv28_801D44B4 + 0x1);
 L_801D4538:
-    if ((((((int)((unsigned)(fn_801DE3D0((int)(&lbl_80330708))) & 0xFFu))) - 0x1)) < 0x1) goto L_801D4578;
-    *(int*)((char*)(buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)(&lbl_80330708))) & 0xFFu))) - 0x1));
+    if ((((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x1)) < 0x1) goto L_801D4578;
+    *(int*)((char*)(buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x1));
     rv28_801D44B4 = (rv28_801D44B4 + 0x1);
 L_801D4578:
     t_801D4588 = (int)(buf8);
     t_801D4590 = (rv28_801D44B4 + 0x1);
-    *(int*)((char*)t_801D4588 + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((int)((unsigned)(fn_801DE3D0((int)(&lbl_80330708))) & 0xFFu)));
+    *(int*)((char*)t_801D4588 + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu)));
     t_801D45A0 = (rv28_801D44B4 + 0x2);
     *(int*)((char*)t_801D4588 + (((int)((unsigned)t_801D4590 << 2)))) = 0x20;
     t_801D45AC = 0x63;
@@ -961,9 +993,9 @@ L_801D4600:
     *(int*)((char*)rv31_801D3D3C) = 0x258;
     goto L_801D882C;
 L_801D460C:
-    t_801D4610 = (int)((&lbl_80331FB8));
+    t_801D4610 = (int)(lbl_80331FB8);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x10) = 0x0;
-    if (((((int)((unsigned)(fn_801E33F4((int)(&lbl_80331FB8))) & 0xFFu)))) == 0) goto L_801D4634;
+    if (((((int)((unsigned)(fn_801E33F4((int)lbl_80331FB8)) & 0xFFu)))) == 0) goto L_801D4634;
     *(int*)((char*)rv31_801D3D3C) = 0x2BC;
     goto L_801D882C;
 L_801D4634:
@@ -979,8 +1011,8 @@ L_801D4658:
     *(int*)((char*)rv31_801D3D3C) = 0x5;
     goto L_801D882C;
 L_801D4664:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x2A4), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x2A4), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D46A4:
@@ -988,15 +1020,15 @@ L_801D46A4:
     *(int*)((char*)rv31_801D3D3C) = 0x2D;
     goto L_801D882C;
 L_801D46BC:
-    t_801D46CC = (int)((&lbl_8027E258));
-    t_801D46D0 = (fn_8000E0E4((int)((&lbl_8027E258) + 0x2CD)));
-    sprintf((rv31_801D3D3C + 0x1A), (int)((&lbl_8027E258) + 0x2B2), (fn_8000E0E4((int)((&lbl_8027E258) + 0x2C3), t_801D46CC)), t_801D46D0);
+    t_801D46CC = (int)(lbl_8027E258);
+    t_801D46D0 = (fn_8000E0E4((int)(lbl_8027E258 + 0x2CD)));
+    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (fn_8000E0E4((int)(lbl_8027E258 + 0x2C3), t_801D46CC)), t_801D46D0);
     *(int*)((char*)rv31_801D3D3C) = 0x7;
 L_801D4708:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D4740;
     fn_801DE3C4((rv31_801D3D3C + 0x330));
     *(int*)((char*)rv31_801D3D3C) = 0x8;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x1a) = 0x0;
     goto L_801D882C;
 L_801D4740:
@@ -1007,17 +1039,17 @@ L_801D4740:
 L_801D4768:
     fn_8000C188(rvself);
     fn_801E2594((int)(&lbl_803682F0));
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D4790:
-    t_801D4798 = (int)((&lbl_8027E258));
+    t_801D4798 = (int)(lbl_8027E258);
     fn_801DC150((t_801D4798 + 0x2F4), 0x1, 0x1, 0x0, (t_801D4798 + 0x2D4), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x9;
     goto L_801D882C;
 L_801D47C4:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D4834;
     *(int*)((char*)rv31_801D3D3C) = 0xA;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)((&lbl_8027E258) + 0x307))), 0x1, 0x0, 0x1);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
     t_801D4804 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D4804, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -1036,7 +1068,7 @@ L_801D4868:
     rv26_801D4868 = 0x0;
     rv27_801D4868 = ((int)(signed char)rv27_801D4868);
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D48C8;
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     t_801D4890 = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     t_801D4894 = 0xB;
     t_801D4898 = 0x0;
@@ -1050,7 +1082,7 @@ L_801D4868:
     goto L_801D882C;
 L_801D48C8:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D4914;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     fn_8008A290(0x3, 0xFA);
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D4904;
     fn_80006220(0x1B);
@@ -1076,7 +1108,7 @@ L_801D498C:
 L_801D49A0:
     rv0_801D49A0 = (((int)((unsigned)rv26_801D4868 & 0xFFu)));
     if (((unsigned)rv0_801D49A0 != (unsigned)0x1)) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x328), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x328), 0x64);
     rv0_801D49A0 = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     rv0_801D49A0 = ((int)(signed char)rv0_801D49A0);
     if (rv0_801D49A0 == 0x1) goto L_801D49F8;
@@ -1102,7 +1134,7 @@ L_801D4A0C:
     fn_801DE3BC((rv31_801D3D3C + 0x330), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
     goto L_801D882C;
 L_801D4A38:
-    rv3_801D4A38 = (int)((&lbl_80331FB8));
+    rv3_801D4A38 = (int)(lbl_80331FB8);
     rv0_801D3D3C = (*(unsigned char*)((char*)rv31_801D3D3C + 0x18));
     rv3_801D4A38 = (((int)((unsigned)(fn_801DE360(rv3_801D4A38)) & 0xFFu)));
     rv3_801D4A38 = 0;
@@ -1143,30 +1175,30 @@ L_801D4AFC:
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D4B10:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x344), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x344), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D4B50:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x351), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x351), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D4B90:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) != (unsigned)0x1)) goto L_801D4BDC;
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x35E), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x35E), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x2D;
     goto L_801D882C;
 L_801D4BDC:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    t_801D4BF8 = (int)((&lbl_8027E258));
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    t_801D4BF8 = (int)(lbl_8027E258);
     fn_801DC150((t_801D4BF8 + 0x36D), 0x1, 0x1, 0x0, (t_801D4BF8 + 0x2D4), 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x10;
     goto L_801D882C;
 L_801D4C24:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D4C64;
-    t_801D4C38 = (int)((&lbl_8027E258));
+    t_801D4C38 = (int)(lbl_8027E258);
     fn_801DC150((t_801D4C38 + 0x37B), 0x1, 0x1, 0x0, (t_801D4C38 + 0x2D4), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x11;
     goto L_801D882C;
@@ -1176,7 +1208,7 @@ L_801D4C64:
 L_801D4C70:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D4CB0;
     fn_800E99E4(rvself);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x38A), 0x0, 0x0, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x38A), 0x0, 0x0, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x12;
     goto L_801D882C;
 L_801D4CB0:
@@ -1190,22 +1222,22 @@ L_801D4CBC:
     goto L_801D882C;
 L_801D4CDC:
     if ((fn_800EB774()) != 0x0) goto L_801D4D1C;
-    fn_801DC150((int)((&lbl_8027E258) + 0x39A), 0x0, 0x0, 0x0, 0x0, 0x0, rvself);
+    fn_801DC150((int)(lbl_8027E258 + 0x39A), 0x0, 0x0, 0x0, 0x0, 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x0;
     goto L_801D882C;
 L_801D4D1C:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x3AB), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x3AB), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D4D5C:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x3BC), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x3BC), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D4D9C:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x3CB), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x3CB), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D4DDC:
@@ -1213,14 +1245,14 @@ L_801D4DDC:
     *(int*)((char*)rv31_801D3D3C) = 0x23;
     goto L_801D882C;
 L_801D4DF4:
-    t_801D4DFC = (int)((&lbl_8027E258));
+    t_801D4DFC = (int)(lbl_8027E258);
     fn_801DC150((t_801D4DFC + 0x3D5), 0x1, 0x0, 0x0, (t_801D4DFC + 0x2D4), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x1A;
     goto L_801D882C;
 L_801D4E28:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D4E6C;
     fn_801E323C((int)(&lbl_803682F0), rvself);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x3E3), 0x0, 0x0, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x3E3), 0x0, 0x0, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x1B;
     goto L_801D882C;
 L_801D4E6C:
@@ -1234,59 +1266,59 @@ L_801D4E78:
     goto L_801D882C;
 L_801D4E98:
     if ((fn_800EB774()) != 0x0) goto L_801D4ED8;
-    fn_801DC150((int)((&lbl_8027E258) + 0x3EF), 0x0, 0x0, 0x0, 0x0, 0x0, rvself);
+    fn_801DC150((int)(lbl_8027E258 + 0x3EF), 0x0, 0x0, 0x0, 0x0, 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x0;
     goto L_801D882C;
 L_801D4ED8:
-    if ((fn_800EB774((fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64)))) != -0x5) goto L_801D4F1C;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x3CB), 0x0, 0x1, 0x0);
+    if ((fn_800EB774((fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64)))) != -0x5) goto L_801D4F1C;
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x3CB), 0x0, 0x1, 0x0);
     goto L_801D4F3C;
 L_801D4F1C:
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x3FD), 0x0, 0x1, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x3FD), 0x0, 0x1, 0x0);
 L_801D4F3C:
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D4F48:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
     fn_801DF5D8((int)(&lbl_803682F0), rvself);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x40B), 0x0, 0x1, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x40B), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x20;
     goto L_801D882C;
 L_801D4F94:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D882C;
     fn_801DE3C4((rv31_801D3D3C + 0x330));
     *(int*)((char*)rv31_801D3D3C) = 0x0;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x1a) = 0x0;
     goto L_801D882C;
 L_801D4FCC:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x417), 0x0, 0x1, 0x0);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x417), 0x0, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x2D;
     goto L_801D882C;
 L_801D500C:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
     fn_801DE378((rv31_801D3D3C + 0x330));
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x428), 0x1, 0x1, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x428), 0x1, 0x1, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x6;
     goto L_801D882C;
 L_801D5054:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) != (unsigned)0x1)) goto L_801D50A8;
-    t_801D5070 = (int)((&lbl_8027E258));
-    t_801D5074 = (fn_8000E0E4((int)((&lbl_8027E258) + 0x43E)));
-    sprintf((rv31_801D3D3C + 0x1A), (int)((&lbl_8027E258) + 0x2B2), (fn_8000E0E4((int)((&lbl_8027E258) + 0x435), t_801D5070)), t_801D5074);
+    t_801D5070 = (int)(lbl_8027E258);
+    t_801D5074 = (fn_8000E0E4((int)(lbl_8027E258 + 0x43E)));
+    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (fn_8000E0E4((int)(lbl_8027E258 + 0x435), t_801D5070)), t_801D5074);
     goto L_801D50EC;
 L_801D50A8:
-    t_801D50B8 = (int)((&lbl_8027E258));
-    t_801D50BC = (fn_8000E0E4((int)((&lbl_8027E258) + 0x2CD)));
-    sprintf((rv31_801D3D3C + 0x1A), (int)((&lbl_8027E258) + 0x2B2), (fn_8000E0E4((int)((&lbl_8027E258) + 0x435), t_801D50B8)), t_801D50BC);
+    t_801D50B8 = (int)(lbl_8027E258);
+    t_801D50BC = (fn_8000E0E4((int)(lbl_8027E258 + 0x2CD)));
+    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (fn_8000E0E4((int)(lbl_8027E258 + 0x435), t_801D50B8)), t_801D50BC);
 L_801D50EC:
     *(int*)((char*)rv31_801D3D3C) = 0x2E;
 L_801D50F4:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D512C;
     fn_801DE3C4((rv31_801D3D3C + 0x330));
     *(int*)((char*)rv31_801D3D3C) = 0x0;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x1a) = 0x0;
     goto L_801D882C;
 L_801D512C:
@@ -1297,7 +1329,7 @@ L_801D512C:
 L_801D5154:
     fn_8000C188(rvself);
     fn_801E2594((int)(&lbl_803682F0));
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D517C:
     rv25_801D517C = 0x0;
@@ -1343,7 +1375,7 @@ L_801D5298:
     fn_801D8C64(((rv31_801D3D3C + (((t_801D52A8 * 52)) + 0x7C))), t_801D52A8, 0x0);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x15) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x15)) + 0x1);
 L_801D52C8:
-    if (((((int)((unsigned)(fn_801E33F4((int)(&lbl_80331FB8))) & 0xFFu)))) == 0) goto L_801D5304;
+    if (((((int)((unsigned)(fn_801E33F4((int)lbl_80331FB8)) & 0xFFu)))) == 0) goto L_801D5304;
     t_801D52E4 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x15)));
     fn_801D8C64(((rv31_801D3D3C + (((t_801D52E4 * 52)) + 0x7C))), t_801D52E4, 0x6);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x15) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x15)) + 0x1);
@@ -1372,18 +1404,18 @@ L_801D5368:
 L_801D5398:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D53C0;
     *(int*)((char*)rv31_801D3D3C) = 0x3DE;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D53C0:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D53E8;
     *(int*)((char*)rv31_801D3D3C) = 0x384;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D53E8:
     if ((((rv29_801D3D3C & (((0x800 << 16)) + 0x8)))) == 0) goto L_801D54A0;
     rv27_801D53E8 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11)));
     t_801D5404 = ((rv31_801D3D3C + ((rv27_801D53E8 * 52))));
-    *(unsigned short*)((char*)t_801D5404 + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D5404 + 0x7c)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D5404 + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D5404 + 0x7c)) & 0xFFFFFFFDu)));
     *(unsigned char*)((char*)rv31_801D3D3C + 0x11) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x11)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11)))) >= 0) goto L_801D5438;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x11) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x15)) - 0x1));
@@ -1396,12 +1428,12 @@ L_801D5438:
     t_801D546C = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11))) * 52))));
     fn_801D8D78(t_801D543C, (*(short*)((char*)t_801D546C + 0x88)), (*(short*)((char*)t_801D546C + 0x8a)), t_801D5440, t_801D5444);
     if (rv27_801D53E8 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11)))) goto L_801D54A0;
-    fn_801475FC((int)((&lbl_8027E258) + 0x446), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x446), 0x64);
 L_801D54A0:
     if ((((rv29_801D3D3C & (((0x400 << 16)) + 0x4)))) == 0) goto L_801D882C;
     rv27_801D53E8 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11)));
     t_801D54BC = ((rv31_801D3D3C + ((rv27_801D53E8 * 52))));
-    *(unsigned short*)((char*)t_801D54BC + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D54BC + 0x7c)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D54BC + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D54BC + 0x7c)) & 0xFFFFFFFDu)));
     *(unsigned char*)((char*)rv31_801D3D3C + 0x11) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x11)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11))) <= ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x15))) - 0x1))) goto L_801D54FC;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x11) = 0x0;
@@ -1414,7 +1446,7 @@ L_801D54FC:
     t_801D5530 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11))) * 52))));
     fn_801D8D78(t_801D5500, (*(short*)((char*)t_801D5530 + 0x88)), (*(short*)((char*)t_801D5530 + 0x8a)), t_801D5504, t_801D5508);
     if (rv27_801D53E8 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x11)))) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x446), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x446), 0x64);
     goto L_801D882C;
 L_801D5568:
     fn_801DBEA8(rv31_801D3D3C, 0x0);
@@ -1455,19 +1487,19 @@ L_801D5624:
 L_801D5660:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D56DC;
     if (((unsigned)(fn_801DC0CC()) == (unsigned)0x0)) goto L_801D56BC;
-    t_801D567C = (int)((&lbl_8027E258));
+    t_801D567C = (int)(lbl_8027E258);
     fn_801DC150((t_801D567C + 0x462), 0x1, 0x1, 0x1, (t_801D567C + 0x2D4), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x6E;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D56BC:
     *(int*)((char*)rv31_801D3D3C) = 0x73;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D56DC:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D5704;
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D5704:
     rv3_801D5704 = ((0x800 << 16));
@@ -1475,7 +1507,7 @@ L_801D5704:
     rv3_801D5704 = 0x4;
     rv27_801D5704 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D5724 = ((rv31_801D3D3C + ((rv27_801D5704 * 76))));
-    *(unsigned short*)((char*)t_801D5724 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D5724 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D5724 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D5724 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D5734:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) >= 0) goto L_801D5750;
@@ -1491,8 +1523,8 @@ L_801D5750:
     t_801D5794 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D5704, (*(short*)((char*)t_801D5794 + 0x1be)), (*(short*)((char*)t_801D5794 + 0x1c0)), t_801D5778, t_801D577C);
     if (rv27_801D5704 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D57C8;
-    rv3_801D5704 = (int)((&lbl_8027E258));
-    rv3_801D5704 = (int)((&lbl_8027E258));
+    rv3_801D5704 = (int)(lbl_8027E258);
+    rv3_801D5704 = (int)(lbl_8027E258);
     rv3_801D5704 = (rv3_801D5704 + 0x473);
     fn_801475FC(rv3_801D5704, 0x64);
 L_801D57C8:
@@ -1501,7 +1533,7 @@ L_801D57C8:
     rv3_801D5704 = 0x0;
     rv27_801D5704 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D57E8 = ((rv31_801D3D3C + ((rv27_801D5704 * 76))));
-    *(unsigned short*)((char*)t_801D57E8 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D57E8 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D57E8 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D57E8 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D57F8:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) <= 0x4) goto L_801D5818;
@@ -1517,8 +1549,8 @@ L_801D5818:
     t_801D585C = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D5704, (*(short*)((char*)t_801D585C + 0x1be)), (*(short*)((char*)t_801D585C + 0x1c0)), t_801D5840, t_801D5844);
     if (rv27_801D5704 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D882C;
-    rv3_801D5704 = (int)((&lbl_8027E258));
-    rv3_801D5704 = (int)((&lbl_8027E258));
+    rv3_801D5704 = (int)(lbl_8027E258);
+    rv3_801D5704 = (int)(lbl_8027E258);
     rv3_801D5704 = (rv3_801D5704 + 0x473);
     fn_801475FC(rv3_801D5704, 0x64);
     goto L_801D882C;
@@ -1537,12 +1569,12 @@ L_801D58C4:
     fn_801D8894(t_801D58D4);
     goto L_801D882C;
 L_801D58E4:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x69;
     goto L_801D882C;
 L_801D592C:
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)((&lbl_8027E258) + 0x307))), 0x1, 0x0, 0x1);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
     t_801D5958 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D5958, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -1555,14 +1587,14 @@ L_801D59A4:
     rv26_801D59A4 = 0x0;
     rv27_801D59A4 = ((int)(signed char)t_801D59A4);
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D5A34;
-    t_801D59B8 = (int)((&lbl_80331FB8));
+    t_801D59B8 = (int)(lbl_80331FB8);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x18) = t_801D59A4;
-    if (((((int)((unsigned)(fn_801E33F4((int)(&lbl_80331FB8), t_801D59A4)) & 0xFFu)))) == 0) goto L_801D59F0;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    if (((((int)((unsigned)(fn_801E33F4((int)lbl_80331FB8, t_801D59A4)) & 0xFFu)))) == 0) goto L_801D59F0;
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     *(int*)((char*)rv31_801D3D3C) = 0x75;
     goto L_801D5A14;
 L_801D59F0:
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     t_801D5A08 = 0x0;
     *(int*)((char*)rv31_801D3D3C) = 0x77;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x19) = t_801D5A08;
@@ -1573,7 +1605,7 @@ L_801D5A14:
     goto L_801D882C;
 L_801D5A34:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D5A74;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     t_801D5A54 = (rv31_801D3D3C + 0x330);
     *(int*)((char*)rv31_801D3D3C) = 0x69;
     fn_801DE3C4(t_801D5A54);
@@ -1598,7 +1630,7 @@ L_801D5AEC:
 L_801D5B00:
     rv0_801D5B00 = (((int)((unsigned)rv26_801D59A4 & 0xFFu)));
     if (((unsigned)rv0_801D5B00 != (unsigned)0x1)) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x328), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x328), 0x64);
     rv0_801D5B00 = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     rv0_801D5B00 = ((int)(signed char)rv0_801D5B00);
     if (rv0_801D5B00 == 0x1) goto L_801D5B58;
@@ -1624,7 +1656,7 @@ L_801D5B6C:
     fn_801DE3BC((rv31_801D3D3C + 0x330), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
     goto L_801D882C;
 L_801D5B98:
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)((&lbl_8027E258) + 0x49B))), 0x1, 0x0, 0x2);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x49B))), 0x1, 0x0, 0x2);
     t_801D5BC4 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D5BC4, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -1635,7 +1667,7 @@ L_801D5BF8:
     rv26_801D5BF8 = 0x0;
     rv27_801D5BF8 = ((int)(signed char)rv27_801D5BF8);
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D5C50;
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     t_801D5C24 = (rv31_801D3D3C + 0x330);
     *(int*)((char*)rv31_801D3D3C) = 0x77;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x19) = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
@@ -1645,13 +1677,13 @@ L_801D5BF8:
     goto L_801D882C;
 L_801D5C50:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D5CB0;
-    if (((((int)((unsigned)(fn_801E33F4((int)(&lbl_80331FB8))) & 0xFFu)))) == 0) goto L_801D5C78;
+    if (((((int)((unsigned)(fn_801E33F4((int)lbl_80331FB8)) & 0xFFu)))) == 0) goto L_801D5C78;
     *(int*)((char*)rv31_801D3D3C) = 0x73;
     goto L_801D5C80;
 L_801D5C78:
     *(int*)((char*)rv31_801D3D3C) = 0x69;
 L_801D5C80:
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     fn_801DE3C4((rv31_801D3D3C + 0x330));
     fn_801D8E08((rv31_801D3D3C + 0x52E));
     fn_801DDDE8(0x5, rvself);
@@ -1674,7 +1706,7 @@ L_801D5D28:
 L_801D5D3C:
     rv0_801D5D3C = (((int)((unsigned)rv26_801D5BF8 & 0xFFu)));
     if (((unsigned)rv0_801D5D3C != (unsigned)0x1)) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x328), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x328), 0x64);
     rv0_801D5D3C = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     rv0_801D5D3C = ((int)(signed char)rv0_801D5D3C);
     if (rv0_801D5D3C == 0x1) goto L_801D5D94;
@@ -1702,7 +1734,7 @@ L_801D5DA8:
 L_801D5DD4:
     rv3_801D5DD4 = (rv31_801D3D3C + 0x5C);
     fn_801D88B0(rv3_801D5DD4, 0x0);
-    rv3_801D5DD4 = (int)((&lbl_80331FB8));
+    rv3_801D5DD4 = (int)(lbl_80331FB8);
     rv0_801D3D3C = (*(unsigned char*)((char*)rv31_801D3D3C + 0x18));
     rv3_801D5DD4 = (((int)((unsigned)(fn_801DE360(rv3_801D5DD4)) & 0xFFu)));
     rv3_801D5DD4 = 0;
@@ -1735,7 +1767,7 @@ L_801D5E60:
 L_801D5E64:
     t_801D5E74 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x19)));
     fn_801E1498((int)(&lbl_803682F0), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))), rv24_801D3D3C, (((int)((unsigned)((((-t_801D5E74)) | t_801D5E74)) >> 31))), rvself);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x4AB), 0x0, 0x0, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x4AB), 0x0, 0x0, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x78;
     goto L_801D882C;
 L_801D5EBC:
@@ -1749,21 +1781,21 @@ L_801D5ED8:
     *(int*)((char*)rv31_801D3D3C) = 0x82;
     goto L_801D882C;
 L_801D5F00:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x4B5), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x4B5), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x69;
     goto L_801D882C;
 L_801D5F48:
     if ((fn_800EB774()) != 0x0) goto L_801D5F90;
     t_801D5F64 = ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76));
-    fn_801D8854(((rv31_801D3D3C + (t_801D5F64 + 0x1B4))), (int)((&lbl_8027E258) + 0x4C1), t_801D5F64);
+    fn_801D8854(((rv31_801D3D3C + (t_801D5F64 + 0x1B4))), (int)(lbl_8027E258 + 0x4C1), t_801D5F64);
     t_801D5F7C = rvself;
     *(int*)((char*)rv31_801D3D3C) = 0x87;
     fn_801DDDE8(0x64, t_801D5F7C);
     goto L_801D882C;
 L_801D5F90:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x4D2), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x4D2), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x69;
     goto L_801D882C;
 L_801D5FD8:
@@ -1784,7 +1816,7 @@ L_801D6020:
     rv24_801D6004 = (rv24_801D6004 + 0x4C);
     if (rv25_801D6004 < 0x5) goto L_801D6020;
     rv25_801D6004 = rv31_801D3D3C;
-    rv24_801D6004 = (int)((&lbl_80331FB8));
+    rv24_801D6004 = (int)(lbl_80331FB8);
     rv26_801D6020 = 0x0;
 L_801D6054:
     fn_801D88B8((rv25_801D6004 + 0x1B4), rv31_801D3D3C, 0x0);
@@ -1813,19 +1845,19 @@ L_801D60DC:
 L_801D610C:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D6188;
     if (((unsigned)(fn_801DC0CC()) == (unsigned)0x0)) goto L_801D6168;
-    t_801D6128 = (int)((&lbl_8027E258));
+    t_801D6128 = (int)(lbl_8027E258);
     fn_801DC150((t_801D6128 + 0x462), 0x1, 0x1, 0x1, (t_801D6128 + 0x318), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0xD2;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D6168:
     *(int*)((char*)rv31_801D3D3C) = 0xD7;
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     goto L_801D882C;
 L_801D6188:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D61B0;
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D61B0:
     rv3_801D61B0 = ((0x800 << 16));
@@ -1833,7 +1865,7 @@ L_801D61B0:
     rv3_801D61B0 = 0x4;
     rv27_801D61B0 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D61D0 = ((rv31_801D3D3C + ((rv27_801D61B0 * 76))));
-    *(unsigned short*)((char*)t_801D61D0 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D61D0 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D61D0 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D61D0 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D61E0:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) >= 0) goto L_801D61FC;
@@ -1849,8 +1881,8 @@ L_801D61FC:
     t_801D6240 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D61B0, (*(short*)((char*)t_801D6240 + 0x1be)), (*(short*)((char*)t_801D6240 + 0x1c0)), t_801D6224, t_801D6228);
     if (rv27_801D61B0 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D6274;
-    rv3_801D61B0 = (int)((&lbl_8027E258));
-    rv3_801D61B0 = (int)((&lbl_8027E258));
+    rv3_801D61B0 = (int)(lbl_8027E258);
+    rv3_801D61B0 = (int)(lbl_8027E258);
     rv3_801D61B0 = (rv3_801D61B0 + 0x473);
     fn_801475FC(rv3_801D61B0, 0x64);
 L_801D6274:
@@ -1859,7 +1891,7 @@ L_801D6274:
     rv3_801D61B0 = 0x0;
     rv27_801D61B0 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D6294 = ((rv31_801D3D3C + ((rv27_801D61B0 * 76))));
-    *(unsigned short*)((char*)t_801D6294 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6294 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D6294 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6294 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D62A4:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) <= 0x4) goto L_801D62C4;
@@ -1875,8 +1907,8 @@ L_801D62C4:
     t_801D6308 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D61B0, (*(short*)((char*)t_801D6308 + 0x1be)), (*(short*)((char*)t_801D6308 + 0x1c0)), t_801D62EC, t_801D62F0);
     if (rv27_801D61B0 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D882C;
-    rv3_801D61B0 = (int)((&lbl_8027E258));
-    rv3_801D61B0 = (int)((&lbl_8027E258));
+    rv3_801D61B0 = (int)(lbl_8027E258);
+    rv3_801D61B0 = (int)(lbl_8027E258);
     rv3_801D61B0 = (rv3_801D61B0 + 0x473);
     fn_801475FC(rv3_801D61B0, 0x64);
     goto L_801D882C;
@@ -1895,8 +1927,8 @@ L_801D6370:
     fn_801D8894(t_801D6380);
     goto L_801D882C;
 L_801D6390:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0xCD;
     goto L_801D882C;
 L_801D63D8:
@@ -1913,8 +1945,8 @@ L_801D6400:
     fn_8000C188(rvself);
     goto L_801D882C;
 L_801D6438:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x4DF), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x4DF), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0xCD;
     goto L_801D882C;
 L_801D6480:
@@ -1955,12 +1987,12 @@ L_801D653C:
 L_801D656C:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D6594;
     *(int*)((char*)rv31_801D3D3C) = 0x136;
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     goto L_801D882C;
 L_801D6594:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D882C;
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D65BC:
     fn_801E080C((int)(&lbl_803682F0));
@@ -1973,8 +2005,8 @@ L_801D65DC:
     *(int*)((char*)rv31_801D3D3C) = 0x140;
     goto L_801D882C;
 L_801D65F4:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x4EB), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x4EB), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x131;
     goto L_801D882C;
 L_801D663C:
@@ -1990,8 +2022,8 @@ L_801D6654:
     fn_8000C188(rvself);
     goto L_801D882C;
 L_801D6694:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x131;
     goto L_801D882C;
 L_801D66DC:
@@ -2053,12 +2085,12 @@ L_801D6824:
     t_801D6868 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) * 76))));
     fn_801D8E18(t_801D6838, (*(short*)((char*)t_801D6868 + 0x1be)), (*(short*)((char*)t_801D6868 + 0x1c0)), t_801D683C, t_801D6840);
     *(int*)((char*)rv31_801D3D3C) = 0x19A;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D6898:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D68C0;
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D68C0:
     rv3_801D68C0 = ((0x800 << 16));
@@ -2066,7 +2098,7 @@ L_801D68C0:
     rv3_801D68C0 = 0x4;
     rv27_801D68C0 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D68E0 = ((rv31_801D3D3C + ((rv27_801D68C0 * 76))));
-    *(unsigned short*)((char*)t_801D68E0 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D68E0 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D68E0 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D68E0 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D68F0:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) >= 0) goto L_801D690C;
@@ -2082,8 +2114,8 @@ L_801D690C:
     t_801D6950 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D68C0, (*(short*)((char*)t_801D6950 + 0x1be)), (*(short*)((char*)t_801D6950 + 0x1c0)), t_801D6934, t_801D6938);
     if (rv27_801D68C0 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D6984;
-    rv3_801D68C0 = (int)((&lbl_8027E258));
-    rv3_801D68C0 = (int)((&lbl_8027E258));
+    rv3_801D68C0 = (int)(lbl_8027E258);
+    rv3_801D68C0 = (int)(lbl_8027E258);
     rv3_801D68C0 = (rv3_801D68C0 + 0x473);
     fn_801475FC(rv3_801D68C0, 0x64);
 L_801D6984:
@@ -2092,7 +2124,7 @@ L_801D6984:
     rv3_801D68C0 = 0x0;
     rv27_801D68C0 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D69A4 = ((rv31_801D3D3C + ((rv27_801D68C0 * 76))));
-    *(unsigned short*)((char*)t_801D69A4 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D69A4 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D69A4 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D69A4 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D69B4:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) <= 0x4) goto L_801D69D4;
@@ -2108,22 +2140,22 @@ L_801D69D4:
     t_801D6A18 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D68C0, (*(short*)((char*)t_801D6A18 + 0x1be)), (*(short*)((char*)t_801D6A18 + 0x1c0)), t_801D69FC, t_801D6A00);
     if (rv27_801D68C0 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D882C;
-    rv3_801D68C0 = (int)((&lbl_8027E258));
-    rv3_801D68C0 = (int)((&lbl_8027E258));
+    rv3_801D68C0 = (int)(lbl_8027E258);
+    rv3_801D68C0 = (int)(lbl_8027E258);
     rv3_801D68C0 = (rv3_801D68C0 + 0x473);
     fn_801475FC(rv3_801D68C0, 0x64);
     goto L_801D882C;
 L_801D6A50:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D6A78;
     *(int*)((char*)rv31_801D3D3C) = 0x19F;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D6A78:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D6AA8;
     t_801D6A84 = (rv31_801D3D3C + 0x52E);
     *(int*)((char*)rv31_801D3D3C) = 0x193;
     fn_801D8E08(t_801D6A84);
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D6AA8:
     rv3_801D6AA8 = ((0x800 << 16));
@@ -2131,7 +2163,7 @@ L_801D6AA8:
     rv3_801D6AA8 = 0x4;
     rv27_801D6AA8 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)));
     t_801D6AC8 = ((rv31_801D3D3C + ((rv27_801D6AA8 * 76))));
-    *(unsigned short*)((char*)t_801D6AC8 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6AC8 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D6AC8 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6AC8 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D6AD8:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x13) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x13)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)))) >= 0) goto L_801D6AF4;
@@ -2147,8 +2179,8 @@ L_801D6AF4:
     t_801D6B38 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) * 76))));
     fn_801D8D78(rv3_801D6AA8, (*(short*)((char*)t_801D6B38 + 0x1be)), (*(short*)((char*)t_801D6B38 + 0x1c0)), t_801D6B1C, t_801D6B20);
     if (rv27_801D6AA8 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)))) goto L_801D6B6C;
-    rv3_801D6AA8 = (int)((&lbl_8027E258));
-    rv3_801D6AA8 = (int)((&lbl_8027E258));
+    rv3_801D6AA8 = (int)(lbl_8027E258);
+    rv3_801D6AA8 = (int)(lbl_8027E258);
     rv3_801D6AA8 = (rv3_801D6AA8 + 0x473);
     fn_801475FC(rv3_801D6AA8, 0x64);
 L_801D6B6C:
@@ -2157,7 +2189,7 @@ L_801D6B6C:
     rv3_801D6AA8 = 0x0;
     rv27_801D6AA8 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)));
     t_801D6B8C = ((rv31_801D3D3C + ((rv27_801D6AA8 * 76))));
-    *(unsigned short*)((char*)t_801D6B8C + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6B8C + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D6B8C + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6B8C + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D6B9C:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x13) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x13)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) <= 0x4) goto L_801D6BBC;
@@ -2173,14 +2205,14 @@ L_801D6BBC:
     t_801D6C00 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) * 76))));
     fn_801D8D78(rv3_801D6AA8, (*(short*)((char*)t_801D6C00 + 0x1be)), (*(short*)((char*)t_801D6C00 + 0x1c0)), t_801D6BE4, t_801D6BE8);
     if (rv27_801D6AA8 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)))) goto L_801D882C;
-    rv3_801D6AA8 = (int)((&lbl_8027E258));
-    rv3_801D6AA8 = (int)((&lbl_8027E258));
+    rv3_801D6AA8 = (int)(lbl_8027E258);
+    rv3_801D6AA8 = (int)(lbl_8027E258);
     rv3_801D6AA8 = (rv3_801D6AA8 + 0x473);
     fn_801475FC(rv3_801D6AA8, 0x64);
     goto L_801D882C;
 L_801D6C38:
     fn_801E0B48((int)(&lbl_803682F0), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))), rvself);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x4FB), 0x0, 0x0, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x4FB), 0x0, 0x0, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x1A1;
     goto L_801D882C;
 L_801D6C80:
@@ -2188,7 +2220,7 @@ L_801D6C80:
     *(int*)((char*)rv31_801D3D3C) = 0x1A4;
     if ((fn_800EB774(t_801D6C84)) != 0x0) goto L_801D6CD0;
     t_801D6CAC = ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) * 76));
-    fn_801D8854(((rv31_801D3D3C + (t_801D6CAC + 0x1B4))), (int)((&lbl_8027E258) + 0x4C1), t_801D6CAC);
+    fn_801D8854(((rv31_801D3D3C + (t_801D6CAC + 0x1B4))), (int)(lbl_8027E258 + 0x4C1), t_801D6CAC);
     fn_801DDDE8(0x64, rvself);
     goto L_801D882C;
 L_801D6CD0:
@@ -2208,8 +2240,8 @@ L_801D6D14:
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
     goto L_801D882C;
 L_801D6D20:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x506), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x506), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x193;
     goto L_801D882C;
 L_801D6D68:
@@ -2249,15 +2281,15 @@ L_801D6E2C:
     *(int*)((char*)rv31_801D3D3C) = 0x1FA;
 L_801D6E5C:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D6EAC;
-    t_801D6E6C = (int)((&lbl_8027E258));
+    t_801D6E6C = (int)(lbl_8027E258);
     fn_801DC150((t_801D6E6C + 0x512), 0x1, 0x1, 0x1, (t_801D6E6C + 0x2D4), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x1FE;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D6EAC:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D6ED4;
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D6ED4:
     rv3_801D6ED4 = ((0x800 << 16));
@@ -2265,7 +2297,7 @@ L_801D6ED4:
     rv3_801D6ED4 = 0x4;
     rv27_801D6ED4 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D6EF4 = ((rv31_801D3D3C + ((rv27_801D6ED4 * 76))));
-    *(unsigned short*)((char*)t_801D6EF4 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6EF4 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D6EF4 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6EF4 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D6F04:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) >= 0) goto L_801D6F20;
@@ -2281,8 +2313,8 @@ L_801D6F20:
     t_801D6F64 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D6ED4, (*(short*)((char*)t_801D6F64 + 0x1be)), (*(short*)((char*)t_801D6F64 + 0x1c0)), t_801D6F48, t_801D6F4C);
     if (rv27_801D6ED4 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D6F98;
-    rv3_801D6ED4 = (int)((&lbl_8027E258));
-    rv3_801D6ED4 = (int)((&lbl_8027E258));
+    rv3_801D6ED4 = (int)(lbl_8027E258);
+    rv3_801D6ED4 = (int)(lbl_8027E258);
     rv3_801D6ED4 = (rv3_801D6ED4 + 0x473);
     fn_801475FC(rv3_801D6ED4, 0x64);
 L_801D6F98:
@@ -2291,7 +2323,7 @@ L_801D6F98:
     rv3_801D6ED4 = 0x0;
     rv27_801D6ED4 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D6FB8 = ((rv31_801D3D3C + ((rv27_801D6ED4 * 76))));
-    *(unsigned short*)((char*)t_801D6FB8 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6FB8 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D6FB8 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D6FB8 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D6FC8:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) <= 0x4) goto L_801D6FE8;
@@ -2307,8 +2339,8 @@ L_801D6FE8:
     t_801D702C = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(rv3_801D6ED4, (*(short*)((char*)t_801D702C + 0x1be)), (*(short*)((char*)t_801D702C + 0x1c0)), t_801D7010, t_801D7014);
     if (rv27_801D6ED4 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D882C;
-    rv3_801D6ED4 = (int)((&lbl_8027E258));
-    rv3_801D6ED4 = (int)((&lbl_8027E258));
+    rv3_801D6ED4 = (int)(lbl_8027E258);
+    rv3_801D6ED4 = (int)(lbl_8027E258);
     rv3_801D6ED4 = (rv3_801D6ED4 + 0x473);
     fn_801475FC(rv3_801D6ED4, 0x64);
     goto L_801D882C;
@@ -2341,12 +2373,12 @@ L_801D70DC:
     fn_801D8894(t_801D70EC);
     goto L_801D882C;
 L_801D70FC:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x1F7;
     goto L_801D882C;
 L_801D7144:
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x523), 0x0, 0x0, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x523), 0x0, 0x0, 0x0);
     fn_801E1018((int)(&lbl_803682F0), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))), rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x208;
     goto L_801D882C;
@@ -2361,7 +2393,7 @@ L_801D71A4:
     *(int*)((char*)rv31_801D3D3C) = 0x20D;
     if ((fn_800EB774(t_801D71A8)) != 0x0) goto L_801D71F4;
     t_801D71D0 = ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76));
-    fn_801D8854(((rv31_801D3D3C + (t_801D71D0 + 0x1B4))), (int)((&lbl_8027E258) + 0x52F), t_801D71D0);
+    fn_801D8854(((rv31_801D3D3C + (t_801D71D0 + 0x1B4))), (int)(lbl_8027E258 + 0x52F), t_801D71D0);
     fn_801DDDE8(0x64, rvself);
     goto L_801D882C;
 L_801D71F4:
@@ -2379,8 +2411,8 @@ L_801D7230:
     *(int*)((char*)rv31_801D3D3C) = 0x3B6;
     goto L_801D882C;
 L_801D723C:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    if ((fn_801DBFF8((fn_801DC150((int)((&lbl_8027E258) + 0x544), 0x0, 0x0, 0x0, 0x0, 0x1, rvself)))) < 0x1) goto L_801D7298;
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    if ((fn_801DBFF8((fn_801DC150((int)(lbl_8027E258 + 0x544), 0x0, 0x0, 0x0, 0x0, 0x1, rvself)))) < 0x1) goto L_801D7298;
     t_801D7288 = 0x1F7;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = -1;
     *(int*)((char*)rv31_801D3D3C) = t_801D7288;
@@ -2395,7 +2427,7 @@ L_801D72A4:
     goto L_801D882C;
 L_801D72C0:
     fn_801DBEA8(rv31_801D3D3C, 0x5);
-    *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (fn_801DE358((int)(&lbl_80331FB8)));
+    *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (fn_801DE358((int)lbl_80331FB8));
     rv24_801D72C0 = rv31_801D3D3C;
     rv25_801D72C0 = 0x0;
 L_801D72E4:
@@ -2426,21 +2458,21 @@ L_801D7364:
     *(int*)((char*)rv31_801D3D3C) = 0x25E;
 L_801D7394:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D73E4;
-    t_801D73A4 = (int)((&lbl_8027E258));
+    t_801D73A4 = (int)(lbl_8027E258);
     fn_801DC150((t_801D73A4 + 0x552), 0x1, 0x1, 0x1, (t_801D73A4 + 0x318), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x262;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D73E4:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D740C;
     *(int*)((char*)rv31_801D3D3C) = 0x28A;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D740C:
     if ((((rv29_801D3D3C & (((0x800 << 16)) + 0x8)))) == 0) goto L_801D74C0;
     rv27_801D740C = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D7428 = ((rv31_801D3D3C + ((rv27_801D740C * 76))));
-    *(unsigned short*)((char*)t_801D7428 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D7428 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D7428 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D7428 + 0x1b4)) & 0xFFFFFFFDu)));
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) >= 0) goto L_801D7458;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = 0x4;
@@ -2453,12 +2485,12 @@ L_801D7458:
     t_801D748C = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(t_801D745C, (*(short*)((char*)t_801D748C + 0x1be)), (*(short*)((char*)t_801D748C + 0x1c0)), t_801D7460, t_801D7464);
     if (rv27_801D740C == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D74C0;
-    fn_801475FC((int)((&lbl_8027E258) + 0x473), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x473), 0x64);
 L_801D74C0:
     if ((((rv29_801D3D3C & (((0x400 << 16)) + 0x4)))) == 0) goto L_801D882C;
     rv27_801D740C = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D74DC = ((rv31_801D3D3C + ((rv27_801D740C * 76))));
-    *(unsigned short*)((char*)t_801D74DC + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D74DC + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D74DC + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D74DC + 0x1b4)) & 0xFFFFFFFDu)));
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) <= 0x4) goto L_801D7510;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = 0x0;
@@ -2471,7 +2503,7 @@ L_801D7510:
     t_801D7544 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76))));
     fn_801D8D78(t_801D7514, (*(short*)((char*)t_801D7544 + 0x1be)), (*(short*)((char*)t_801D7544 + 0x1c0)), t_801D7518, t_801D751C);
     if (rv27_801D740C == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x473), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x473), 0x64);
     goto L_801D882C;
 L_801D757C:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D7594;
@@ -2482,7 +2514,7 @@ L_801D7594:
     goto L_801D882C;
 L_801D75A0:
     fn_801E2014((int)(&lbl_803682F0), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))), rvself);
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)((&lbl_8027E258) + 0x4AB), 0x0, 0x0, 0x0);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (int)(lbl_8027E258 + 0x4AB), 0x0, 0x0, 0x0);
     *(int*)((char*)rv31_801D3D3C) = 0x268;
     goto L_801D882C;
 L_801D75E0:
@@ -2495,13 +2527,13 @@ L_801D75FC:
     *(int*)((char*)rv31_801D3D3C) = 0x269;
     goto L_801D882C;
 L_801D7608:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x417), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x417), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x25D;
     goto L_801D882C;
 L_801D7650:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x4B5), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x4B5), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x25D;
     goto L_801D882C;
 L_801D7698:
@@ -2515,7 +2547,7 @@ L_801D76A4:
     goto L_801D882C;
 L_801D76C4:
     t_801D76D4 = ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 76));
-    fn_801D8854(((rv31_801D3D3C + (t_801D76D4 + 0x1B4))), (int)((&lbl_8027E258) + 0x4C1), t_801D76D4);
+    fn_801D8854(((rv31_801D3D3C + (t_801D76D4 + 0x1B4))), (int)(lbl_8027E258 + 0x4C1), t_801D76D4);
     t_801D76EC = rvself;
     *(int*)((char*)rv31_801D3D3C) = 0x28A;
     fn_801DDDE8(0x64, t_801D76EC);
@@ -2552,7 +2584,7 @@ L_801D77A4:
     rv24_801D7720 = (rv24_801D7720 + 0x1);
     if (rv24_801D7720 < 0x5) goto L_801D7768;
 L_801D77B0:
-    if (((((int)((unsigned)(fn_801E33F4((int)(&lbl_80331FB8))) & 0xFFu)))) == 0) goto L_801D7864;
+    if (((((int)((unsigned)(fn_801E33F4((int)lbl_80331FB8)) & 0xFFu)))) == 0) goto L_801D7864;
     t_801D77CC = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x15)));
     fn_801D8C64(((rv31_801D3D3C + (((t_801D77CC * 52)) + 0x7C))), t_801D77CC, 0x9);
     t_801D77E4 = 0x7;
@@ -2623,18 +2655,18 @@ L_801D7974:
 L_801D7980:
     *(int*)((char*)rv31_801D3D3C) = 0x2F8;
 L_801D7988:
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D79A0:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D79C8;
     *(int*)((char*)rv31_801D3D3C) = 0x3A2;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D79C8:
     if ((((rv29_801D3D3C & (((0x800 << 16)) + 0x8)))) == 0) goto L_801D7A8C;
     rv27_801D79C8 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D79E4 = ((rv31_801D3D3C + ((rv27_801D79C8 * 52))));
-    *(unsigned short*)((char*)t_801D79E4 + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D79E4 + 0x7c)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D79E4 + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D79E4 + 0x7c)) & 0xFFFFFFFDu)));
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) >= 0) goto L_801D7A18;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x15)) - 0x1));
@@ -2647,14 +2679,14 @@ L_801D7A18:
     t_801D7A4C = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 52))));
     fn_801D8D78(t_801D7A1C, (*(short*)((char*)t_801D7A4C + 0x88)), (*(short*)((char*)t_801D7A4C + 0x8a)), t_801D7A20, t_801D7A24);
     if (rv27_801D79C8 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D7A80;
-    fn_801475FC((int)((&lbl_8027E258) + 0x446), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x446), 0x64);
 L_801D7A80:
     lbl_803682E0 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
 L_801D7A8C:
     if ((((rv29_801D3D3C & (((0x400 << 16)) + 0x4)))) == 0) goto L_801D882C;
     rv27_801D79C8 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     t_801D7AA8 = ((rv31_801D3D3C + ((rv27_801D79C8 * 52))));
-    *(unsigned short*)((char*)t_801D7AA8 + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D7AA8 + 0x7c)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D7AA8 + 0x7c) = (((int)((unsigned)(*(short*)((char*)t_801D7AA8 + 0x7c)) & 0xFFFFFFFDu)));
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x12)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) <= ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x15))) - 0x1))) goto L_801D7AE8;
     *(unsigned char*)((char*)rv31_801D3D3C + 0x12) = 0x0;
@@ -2667,7 +2699,7 @@ L_801D7AE8:
     t_801D7B1C = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))) * 52))));
     fn_801D8D78(t_801D7AEC, (*(short*)((char*)t_801D7B1C + 0x88)), (*(short*)((char*)t_801D7B1C + 0x8a)), t_801D7AF0, t_801D7AF4);
     if (rv27_801D79C8 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)))) goto L_801D7B50;
-    fn_801475FC((int)((&lbl_8027E258) + 0x446), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x446), 0x64);
 L_801D7B50:
     lbl_803682E0 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12)));
     goto L_801D882C;
@@ -2759,26 +2791,26 @@ L_801D7D40:
 L_801D7D70:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D7DEC;
     if (((unsigned)(fn_801DC0CC()) == (unsigned)0x0)) goto L_801D7DCC;
-    t_801D7D8C = (int)((&lbl_8027E258));
+    t_801D7D8C = (int)(lbl_8027E258);
     fn_801DC150((t_801D7D8C + 0x462), 0x1, 0x1, 0x1, (t_801D7D8C + 0x318), 0x0, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x32A;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     goto L_801D882C;
 L_801D7DCC:
     *(int*)((char*)rv31_801D3D3C) = 0x32F;
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     goto L_801D882C;
 L_801D7DEC:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D7E14;
     *(int*)((char*)rv31_801D3D3C) = 0x352;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
 L_801D7E14:
     if ((((rv29_801D3D3C & (((0x800 << 16)) + 0x8)))) == 0) goto L_801D7EF4;
     rv24_801D7E14 = 0x4;
     rv27_801D7E14 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)));
     t_801D7E34 = ((rv31_801D3D3C + ((rv27_801D7E14 * 76))));
-    *(unsigned short*)((char*)t_801D7E34 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D7E34 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D7E34 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D7E34 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D7E44:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x13) = (((*(unsigned char*)((char*)rv31_801D3D3C + 0x13)) - 0x1));
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)))) >= 0) goto L_801D7E60;
@@ -2795,13 +2827,13 @@ L_801D7E60:
     t_801D7EC0 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) * 76))));
     fn_801D8D78(t_801D7E90, (*(short*)((char*)t_801D7EC0 + 0x1be)), (*(short*)((char*)t_801D7EC0 + 0x1c0)), t_801D7E94, t_801D7E98);
     if (rv27_801D7E14 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)))) goto L_801D7EF4;
-    fn_801475FC((int)((&lbl_8027E258) + 0x473), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x473), 0x64);
 L_801D7EF4:
     if ((((rv29_801D3D3C & (((0x400 << 16)) + 0x4)))) == 0) goto L_801D882C;
     rv24_801D7E14 = 0x0;
     rv27_801D7E14 = ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)));
     t_801D7F14 = ((rv31_801D3D3C + ((rv27_801D7E14 * 76))));
-    *(unsigned short*)((char*)t_801D7F14 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D7F14 + 0x1b4)) & 0x7FFFFFFFu)));
+    *(unsigned short*)((char*)t_801D7F14 + 0x1b4) = (((int)((unsigned)(*(short*)((char*)t_801D7F14 + 0x1b4)) & 0xFFFFFFFDu)));
 L_801D7F24:
     *(unsigned char*)((char*)rv31_801D3D3C + 0x13) = ((*(unsigned char*)((char*)rv31_801D3D3C + 0x13)) + 0x1);
     if (((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) <= 0x4) goto L_801D7F44;
@@ -2818,7 +2850,7 @@ L_801D7F44:
     t_801D7FA4 = ((rv31_801D3D3C + ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13))) * 76))));
     fn_801D8D78(t_801D7F74, (*(short*)((char*)t_801D7FA4 + 0x1be)), (*(short*)((char*)t_801D7FA4 + 0x1c0)), t_801D7F78, t_801D7F7C);
     if (rv27_801D7E14 == ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x13)))) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x473), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x473), 0x64);
     goto L_801D882C;
 L_801D7FDC:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D8000;
@@ -2835,8 +2867,8 @@ L_801D800C:
     fn_801D8894(t_801D801C);
     goto L_801D882C;
 L_801D802C:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x488), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x325;
     goto L_801D882C;
 L_801D8074:
@@ -2853,8 +2885,8 @@ L_801D809C:
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D80D0:
-    fn_801475FC((int)((&lbl_8027E258) + 0x290), 0x64);
-    fn_801DC150((int)((&lbl_8027E258) + 0x4DF), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
+    fn_801475FC((int)(lbl_8027E258 + 0x290), 0x64);
+    fn_801DC150((int)(lbl_8027E258 + 0x4DF), 0x0, 0x0, 0x0, 0x0, 0x1, rvself);
     *(int*)((char*)rv31_801D3D3C) = 0x325;
     goto L_801D882C;
 L_801D8118:
@@ -2972,7 +3004,7 @@ L_801D8344:
     goto L_801D882C;
 L_801D8350:
     *(int*)((char*)rv31_801D3D3C) = 0x3ED;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)((&lbl_8027E258) + 0x561))), 0x1, 0x0, 0x3);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x561))), 0x1, 0x0, 0x3);
     t_801D8384 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D8384, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -2984,7 +3016,7 @@ L_801D83B4:
     rv26_801D83B4 = 0x0;
     rv27_801D83B4 = ((int)(signed char)rv27_801D83B4);
     if ((rv0_801D3D3C) == 0) goto L_801D849C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2D4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2D4), 0x64);
     rv0_801D3D3C = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     rv0_801D3D3C = ((int)(signed char)rv0_801D3D3C);
     if (rv0_801D3D3C == 0x2) goto L_801D8424;
@@ -3008,7 +3040,7 @@ L_801D8430:
     lbl_803682E8 = 0x11;
 L_801D8438:
     *(int*)((char*)rv31_801D3D3C) = 0x3F2;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)((&lbl_8027E258) + 0x307))), 0x1, 0x0, 0x1);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
     t_801D846C = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D846C, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -3016,7 +3048,7 @@ L_801D8438:
     goto L_801D882C;
 L_801D849C:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D84E8;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     fn_8008A290(0x3, 0xFA);
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D84D8;
     fn_80006220(0x1B);
@@ -3042,7 +3074,7 @@ L_801D8560:
 L_801D8574:
     rv0_801D8574 = (((int)((unsigned)rv26_801D83B4 & 0xFFu)));
     if (((unsigned)rv0_801D8574 != (unsigned)0x1)) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x328), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x328), 0x64);
     rv0_801D8574 = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     rv0_801D8574 = ((int)(signed char)rv0_801D8574);
     if (rv0_801D8574 == 0x2) goto L_801D85DC;
@@ -3078,7 +3110,7 @@ L_801D861C:
     rv27_801D861C = ((int)(signed char)rv27_801D861C);
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D8690;
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x518)))) != 0) goto L_801D8678;
-    fn_801475FC((int)((&lbl_8027E258) + 0x318), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x318), 0x64);
     t_801D8654 = (rv31_801D3D3C + 0x330);
     *(int*)((char*)rv31_801D3D3C) = 0x3F7;
     fn_801DE3C4(t_801D8654);
@@ -3086,11 +3118,11 @@ L_801D861C:
     fn_801DDDE8(0x5, rvself);
     goto L_801D882C;
 L_801D8678:
-    fn_801475FC((int)((&lbl_8027E258) + 0x577), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x577), 0x64);
     goto L_801D882C;
 L_801D8690:
     if (((((int)((unsigned)rv28_801D3D3C & 0x200u)))) == 0) goto L_801D86B4;
-    fn_801475FC((int)((&lbl_8027E258) + 0x2E4), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x2E4), 0x64);
     *(int*)((char*)rv31_801D3D3C) = 0x3E8;
 L_801D86B4:
     if ((((rv29_801D3D3C & (((0x100 << 16)) + 0x1)))) == 0) goto L_801D86F8;
@@ -3111,7 +3143,7 @@ L_801D872C:
 L_801D8740:
     rv0_801D8740 = (((int)((unsigned)rv26_801D861C & 0xFFu)));
     if (((unsigned)rv0_801D8740 != (unsigned)0x1)) goto L_801D882C;
-    fn_801475FC((int)((&lbl_8027E258) + 0x328), 0x64);
+    fn_801475FC((int)(lbl_8027E258 + 0x328), 0x64);
     rv0_801D8740 = (*(unsigned char*)((char*)rv31_801D3D3C + 0x14));
     rv0_801D8740 = ((int)(signed char)rv0_801D8740);
     if (rv0_801D8740 == 0x1) goto L_801D8798;
@@ -3137,9 +3169,9 @@ L_801D87AC:
     fn_801DE3BC((rv31_801D3D3C + 0x330), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
     goto L_801D882C;
 L_801D87D8:
-    fn_801DE338((int)(&lbl_80331FB8));
+    fn_801DE338((int)lbl_80331FB8);
     fn_801E1440((int)(&lbl_803682F0), 0x0, 0x0);
-    fn_8014D2B0((int)(&lbl_80330708), (((int)((unsigned)(lbl_803682E8) & 0xFFu))));
+    fn_8014D2B0((int)lbl_80330708, (((int)((unsigned)(lbl_803682E8) & 0xFFu))));
     fn_80006220(0xA);
     fn_8008A290(0x3, 0xFA);
     fn_8000C188(rvself);
