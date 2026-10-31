@@ -422,17 +422,22 @@ def main(argv=None):
             missed += 1
         if show_diff:
             emit_diff(nm, blob[val:val + sz], dol_at(vma, sz), vma)
-    if refused:
-        print(f"{obj.name}: relink required ({'; '.join(refusals)}); o2dol "
-              f"cannot own this verdict — accept only via "
-              f".claude/skills/verify/scripts/dol_check.py --relink")
-        return Exit.REFUSED
     if diff_out is not None:
+        # Write before the relink-required return: wave-19 measured that a
+        # REFUSED exit skips the artifact, leaving the exit-2 path (the one
+        # bands hit mid-carve) with no file to cite, against row 690.
         write_diff_artifact(
             diff_out, f"python3 tools/o2dol.py {' '.join(argv)}",
             hashlib.sha1(d).hexdigest(),
             hashlib.sha1(obj.read_bytes()).hexdigest(), obj.name,
             run_diff, run_words, fns)
+    if refused:
+        extra = (f"; complete listing: {diff_out}"
+                 if diff_out is not None else "")
+        print(f"{obj.name}: relink required ({'; '.join(refusals)}); o2dol "
+              f"cannot own this verdict — accept only via "
+              f".claude/skills/verify/scripts/dol_check.py --relink{extra}")
+        return Exit.REFUSED
     summary = f"{obj.name}: {hit}/{len(funcs)} exact"
     if run_words:
         summary += f"; {run_diff} of {run_words} compared words differ"
