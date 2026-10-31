@@ -4251,7 +4251,7 @@ game/monster_801C9A90.s:
 game/fn_801CAF50.c:
 	.text       start:0x801CAF50 end:0x801CAF58
 
-game/monster_801CAF58.s:
+game/fn_801CAF58.c:
 	.text       start:0x801CAF58 end:0x801CAF8C
 
 game/fn_801CAF8C.c:
