@@ -1,14 +1,16 @@
 /*
- * monster_801D3D3C_gen.c -- wave-20 (lane w20-m801d3d3c) register-model body-set probe TU.
+ * monster_801D3D3C_gen.c -- wave-21 (lane w21-m801d3d3c) register-model body-set probe TU; the
+ *   body is wave 20's accepted body with ONE change, the variadic-callee prototype of lever 4.
  * NOT REGISTERED, NOT A CLAIM: 0x801D3D3C-0x801D8840 stays in game/monster_801D3D3C.s.
  *
  * What this is
  *   The whole 19,204B / 4,801-word body of fn_801D3D3C transliterated mechanically from the
  *   tracked .s by gen_full.py (lane bank), then compiled unregistered with the wave-17 flags
  *   recipe. Wave 18 built the body set (DECISIONS row 1007); wave 19 applied the two levers
- *   that row names; wave 20 works wall 2 of that row's cost order (DECISIONS rows 1007/1013)
- *   and re-measures the committed body first, so every figure below is a delta on a
- *   reproduction rather than on a memory:
+ *   that row names; wave 20 worked wall 2 of that row's cost order (DECISIONS rows 1007/1013);
+ *   wave 21 probed wall 3 (loop rotation), found it dead, and landed wall 5's crclr half
+ *   (lever 4 below). Each wave re-measures the committed body first, so every figure below is a
+ *   delta on a reproduction rather than on a memory:
  *     1. far globals -- the ones outside the sda21 window, reached in the .s by
  *        `lis r,r,sym@ha` + `addi r,r,sym@l` -- are declared `extern char sym[N]`, with N from
  *        config/GFEE01/symbols.txt, and referenced by array decay, the way the landed
@@ -35,6 +37,22 @@
  *        `add base,idx / lha K(base) / rlwinm / sth K(base)`; inlining the cast with no temp
  *        goes indexed again, so the address value must be materialized in a pointer-typed
  *        local. That is also why wave 19's form variant measured nothing: see the lever note.
+ *     4. wave 21 -- wall 5's crclr half, closed by a DECLARATION. All three `bl sprintf` sites in
+ *        the .s carry `crclr cr1eq` as their last insn before the branch, machine word 4CC63182,
+ *        and mwcc GC/2.7 emits that marker only through a VARIADIC PROTOTYPE: an unprototyped
+ *        `extern int sprintf();` emits nothing there, and a prototype that passes a double emits
+ *        `crset` instead (bank/form_probe5.c, one compile, both cases side by side). gen_full.py
+ *        now reads the marker off the .s itself (a cr1 clear/set whose next insn is a bl) and
+ *        prototypes that callee from a fixed-parameter table -- the fixed/variadic split is a
+ *        source fact, not a machine-code fact -- so a variadic callee the table does not cover
+ *        lands in the generator's unsupported list instead of silently costing three words.
+ *        crclr is now 3/3, and the emitted word is 4CC63182 at all three sites, the same word
+ *        the .s prints (bank/insn_word_diff.txt: the instruction stream of this object against
+ *        wave 20's differs by those 3 words plus branch displacements). One caveat for the reader
+ *        of the figures below: the wave-20 measurement stack renders the .s's `crclr cr1eq` and
+ *        objdump's `crclr 4*cr1+eq` as two different operand tokens, so on THAT stack this body
+ *        still prints LCS 4,245 with 3 more probe-extra words; bank/measure_canon.py normalizes the
+ *        CR field and scores the match, where the same body prints 4,248.
  *
  * The register model (what makes the frame and the prologue come out right)
  *   one C label per .s label, statements in .s instruction order, an explicit goto for every
@@ -45,39 +63,39 @@
  *   small-data booleans and cntlzw idioms keep their spellings. The frame comes out exact:
  *   stwu r1,-0x80(r1), stw r0,0x84(r1), stmw r24,0x60(r1), lmw r24.
  *
- * Measured result (bank/blockmap_ptxh.txt; every figure here is what that artifact prints)
- *   probe object 4,769 words against the DOL's 4,801 in .text: 556 DOL words absent from the probe
- *   stream, 524 probe words the DOL does not have. It compiles rc=0 (GC/2.7, row-1002 flags) with
+ * Measured result (bank/blockmap_ptxhv.txt; every figure here is what that artifact prints)
+ *   probe object 4,772 words against the DOL's 4,801 in .text: 556 DOL words absent from the probe
+ *   stream, 527 probe words the DOL does not have. It compiles rc=0 (GC/2.7, row-1002 flags) with
  *   16 'not initialized before being used' warnings, all path-dependent live-ins.
  *   Alignment-free measure over the whole .text word stream (branch targets opaque): longest
  *   common in-order word subsequence 4,245 of 4,801 DOL words. The wave-19 body, regenerated at
- *   PTR_MODE=0 this wave, comes back byte-identical to the committed source (sha1
+ *   PTR_MODE=0 in wave 20, comes back byte-identical to the committed source (sha1
  *   cc07ff3513d71ffc3d6db5f08638ea46f64d49bb = the sha1 bank/recheck_final.txt records) and
  *   measures 4,115 of 4,801 with 4,792 probe words and 161 word-identical blocks
  *   (bank/blockmap_base.txt): the wave-19 chain over the wave-18 baseline (3,803, row 1013) is
  *   intact, and wave 20 buys +130 LCS words over that reproduction.
  *   Paired DOL/probe blocks 410, DOL blocks with no probe partner 49, extra probe blocks 0,
- *   word-identical blocks 169, diff words 1,958 over 241 blocks with diffs.
- *   Two aligners, difflib anchor (bank/blockmap_ptxh.txt) and Needleman-Wunsch over the block edit
- *   distance (bank/blockmap_ptxh_dp.txt): exact blocks 169 vs 174, shape-exact-homes-differ 31 vs 53,
- *   diff words 1,958 vs 1,366, of which 606 vs 430 sit in DOL blocks the aligner could not pair at all.
+ *   word-identical blocks 169, diff words 1,955 over 241 blocks with diffs.
+ *   Two aligners, difflib anchor (bank/blockmap_ptxhv.txt) and Needleman-Wunsch over the block edit
+ *   distance (bank/blockmap_ptxhv_dp.txt): exact blocks 169 vs 174, shape-exact-homes-differ 31 vs 53,
+ *   diff words 1,955 vs 1,363, of which 606 vs 430 sit in DOL blocks the aligner could not pair at all.
  *   The stream LCS above is the headline; the per-block tables are diagnostics, and this wave the
  *   two disagree, so the reason is worth having. Under difflib every diff-word class is at or
- *   below its wave-19 value except `mnem` +6 and `mixed` +1, while under the DP aligner the
- *   total moves 1,272 -> 1,366 even though its exact blocks move 166 -> 174 and its unpaired charge
- *   466 -> 430, because its `mnem` class alone grows +113.
+ *   below its wave-19 value except `mnem` -2 and `mixed` +5, while under the DP aligner the
+ *   total moves 1,272 -> 1,363 even though its exact blocks move 166 -> 174 and its unpaired charge
+ *   466 -> 430, because its `mnem` class alone grows +105.
  *   Pointer-ness changes which instruction carries the folded add and which is an mr copy, so a
  *   position-by-position aligner charges a mnemonic difference at words the alignment-free stream
- *   now matches. The alignment-free multiset difference (bank/miss_ptxh.txt) moves with the headline:
+ *   now matches. The alignment-free multiset difference (bank/miss_ptxhv.txt) moves with the headline:
  *   646 -> 522 DOL words the probe never emits at all.
  *     family                blocks     exact (DP aligner) diff words
- *     branchy-body             170        81           81        907
+ *     branchy-body             170        81           81        906
  *     leaf-store                89        33           35        455
  *     straight-body             65         8            8        351
- *     straight-call-body        32        14           14        216
+ *     straight-call-body        32        14           14        214
  *     tree-node                 52        31           34         29
  *     call-leaf                  2         2            2          0
- *   Mnemonic histogram, largest deltas (bank/mnem_hist_ptxh.txt):
+ *   Mnemonic histogram, largest deltas (bank/mnem_hist_ptxhv.txt):
  *     mr       DOL  178  probe  213  +35
  *     subi     DOL   23  probe    0  -23
  *     lhax     DOL   10  probe    2  -8
@@ -89,7 +107,7 @@
  *   Wave-18's two largest deltas, lis -166 / li +162 / addi -137, are closed: lis is now
  *   195/189 and li 803/800.
  *
- * Wall accounting after this wave
+ * Wall accounting after wave 21
  *   1. far-global address materialization: CLEARED by the array-decay declaration -- the
  *      three far globals now emit 189 of the DOL's 195 `lis`, stream LCS 3,803 -> 4,097,
  *      word-identical blocks 129 -> 161 (bank/blockmap_fararray.txt, bank/mnem_hist_fararray.txt).
@@ -106,7 +124,7 @@
  *      lhax 10 2 40, sth 63 63 25, sthx 0 0 38, add 93 91 63, addi 621 623 664, mr 178 213 211, and
  *      subi flat at 23 0 0 (measured dead, see the lever note below). Stream LCS 4,115 -> 4,245,
  *      word-identical blocks 161 -> 169, whole-stream multiset difference 646 -> 522
- *      (bank/blockmap_ptxh.txt).
+ *      (bank/blockmap_ptxhv.txt).
  *   2b. what the lever did not reach, and why: OPEN -- the residue is the register-home wall
  *      (wall 4), not a spelling wall. A third spelling that keeps the folded index at the operands
  *      whose .s site really is indexed (`mulli r4,r0,76 / addi r0,r4,436 / lhax r0,r31,r0`;
@@ -119,17 +137,37 @@
  *      itself is indexed, which bank/form_probe3.c p11/p12 show directly. The merged list of both
  *      kinds measures 4,142. So the left-over addressing words are the wrong *homes*, not the wrong
  *      type: mr 178/213 still, and 175 regs-only diff words.
- *   3. loop shape: OPEN -- 49 of the 459 DOL blocks get no probe partner at all under the
- *      difflib aligner and 606 of the 1,958 diff words sit in them; the Needleman-Wunsch pass pairs
- *      405 of the 459 and still charges 430 words there. The transcribed gotos rebuild each loop in
- *      a different rotation from mwcc's, so the loop bodies themselves disagree.
+ *   3. loop rotation: MEASURED DEAD this wave, and the premise behind the unpaired-block count
+ *      was a measurement rule, not a code shape. bank/rot.py rewrote ONE family, the 10 loops whose
+ *      latch is an `addi r,r,0x4C` over the 76-byte record array at lbl_8027E258+0x1b4 (of the 39
+ *      back-edge loops in the unit only 3 contain an unpaired block at all, bank/loops_ptxh.txt),
+ *      into both rotations, do/while and hoisted while/do, with a soundness guard (the latch is the
+ *      label's only goto, and the body carries no nested label, goto, or return). Both objects come
+ *      back with ZERO differing instructions against the accepted one, in .text and in .data, and
+ *      every figure identical (bank/rot_object_compare.txt, bank/blockmap_rot_do.txt,
+ *      bank/blockmap_rot_while.txt): -O4,p puts the test back where the .s has it. Nothing went
+ *      family-wide.
+ *      What DID move the block model is measure.py's own pairing rule. It starts a probe block only
+ *      at a CONDITIONAL-branch target, while the DOL side starts one at every .L label, so the
+ *      DOL's join labels (targets of an unconditional b) can never pair with a probe block.
+ *      bank/measure_sym.py starts a probe block at those too, and 39 of the 49 blocks that had no
+ *      partner pair: word-identical blocks 169 -> 236, diff words 1,955 -> 1,060, of which 100 words in 10
+ *      blocks stay unpaired. The stream LCS does not move at all (4,245), which is what an
+ *      alignment-free measure should do: the whole wall-3 residue picture was an alignment rule.
  *   4. register homes over the repeated 76-byte-stride family: 31 blocks are word-exact up
  *      to GPR numbering (DP aligner: 53) -- `and. r0,r29,r0` vs `and. r0,r28,r0`, `cmpw r27,r0`
  *      vs `cmpw r28,r0`, `lha r0,[r4+436]` vs `lha r0,[r24+436]`; the artifact's diff-word class
- *      table counts 175 regs-only words against 135 value-only and 52 mixed.
- *   5. the 3 sprintf varargs sites still lose `crclr cr1eq` (3 -> 0), and 2 of the 3 cntlzw
- *      idioms print a different word (3 -> 1). The alignment-free multiset difference over this
- *      probe (bank/miss_ptxh.txt) leaves 522 DOL words it never emits, 124 fewer than wave 19's body
+ *      table counts 175 regs-only words against 135 value-only and 56 mixed. Under the corrected
+ *      block model (bank/blockmap_ptxhv_canon.txt) that wall does not shrink -- it just stops being tangled with an
+ *      alignment artifact: 250 regs-only words against mnem 508, len 181, value-only 99, mixed 19,
+ *      and 100 words in the 10 still-unpaired blocks.
+ *   5. CLOSED on its crclr half by lever 4: the 3 sprintf varargs sites now emit the DOL's
+ *      call marker (3 -> 3) at the same machine word, which the wave-20 stack cannot see (LCS
+ *      stays 4,245 there, 4,248 once the CR field is normalized in bank/measure_canon.py). Its cntlzw
+ *      half stays open: 2 of the 3 idioms print a different word (3 -> 1); bank/form_probe5.c
+ *      p5-p10 show the C shapes that do reproduce them, which needs per-site generator work, not a
+ *      knob. The alignment-free multiset difference over this
+ *      probe (bank/miss_ptxhv.txt) leaves 522 DOL words it never emits, 124 fewer than wave 19's body
  *      left there. The head of that list is now walls 4 and 2b verbatim -- homes first, and
  *      `lha r0,[r4+436]` down from 25 because wall 2 now emits that word itself:
  *        x28  and. r0 r29 r0
@@ -138,7 +176,7 @@
  *        x17  rlwinm. r0 r28 I:0 I:22 I:22
  *        x15  subi r0 r3 I:1
  *
- * Wall 2's lever, VALIDATED this wave (bank/form_probe2.c + bank/form_probe3.c, two compiles)
+ * Wall 2's lever, VALIDATED in wave 20 (bank/form_probe2.c + bank/form_probe3.c, two compiles)
  *   One idiom, four spellings, and the wave-19 read of the evidence was wrong in a way that
  *   hid the lever for a wave. Same C shape at one 76-byte-stride site; what decides the emitted
  *   form is the declared type of the address value AND the cast at the use, independently:
@@ -163,17 +201,18 @@
  *   that as one P() value wrapper (a pointer-typed expression) consulted at the def, at the use,
  *   and in the declaration, with no hand edits in the body.
  *
- * Next named lever: the next rung down row 1007's cost order, loop rotation (wall 3)
- *   Wall 3 is now the largest single line item on the artifact: 49 of the 459 DOL blocks get no
- *   probe partner at all and 606 of the 1,958 difflib diff words sit in them (row 1007 put ~614
- *   there; the accepted body charges 606). 31 blocks are word-exact apart from GPR numbering, so
- *   the bodies are not mistranslated -- the transcribed gotos rebuild each loop in the .s's own
- *   rotation while -O4,p rotates the test/latch boundary somewhere else. The probe to run is one
- *   loop family (the 76-byte-stride blocks, already the most-repeated shape here) transliterated
- *   in both rotations and measured against the DOL's own test position, before any of it is
- *   applied body-wide. Behind it sit the wall-4 homes (175 regs-only words) and the wall-5
- *   spellings; `subi` (23/0) is measured dead, not untried -- six spellings in
- *   bank/form_probe4.c all lower to `addi r,r,-1`.
+ * Next named lever: the jump-table residue, then the register homes (wall 4)
+ *   Loop rotation is CLOSED as a lever, and the probe is reusable: bank/rot.py rewrites any
+ *   filter-selected loop family into either rotation behind a soundness guard, so a later wave gets
+ *   the same answer in two minutes. What is left under the corrected block model (bank/blockmap_ptxhv_canon.txt) is 957
+ *   diff words over 213 paired blocks plus 100 words in 10 unpaired blocks, and that unpaired set is
+ *   small enough to name by address: the case bodies of jumptable_80299D20 at 801D8320 / 832C /
+ *   8338 / 8344 / 8350 / 83B4 (56 words; the DOL builds that table itself at 801D82F0 with
+ *   lis / addi / lwzx / mtctr / bctr, so the switch spelling in this body is not what the DOL
+ *   does), then 801D5E60 + 801D5E64 (23) and 801D4ABC + 801D4AFC (21); bank/loops_ptxh.txt gives
+ *   block membership over the .s. Behind those sit the homes (250 regs-only words, the largest
+ *   class after mnem 508) and the cntlzw idioms. `subi` (23/0) is measured dead, not untried -- six
+ *   spellings in bank/form_probe4.c all lower to `addi r,r,-1`.
  *
  * First diffs, biggest blocks (difflib-aligned; wN = word index within the block)
  *   DOL addr  family                dW   dIns   pIns  first differing word (DOL | probe)
@@ -197,9 +236,10 @@
  * Park state: the .s unit still owns the range; no split, no Object() entry, no
  *   registration, nothing of this TU reaches the link.
  *
- * Reproduce (bank: /Users/edufd/code/fire-emblem-decomp/.claude/worktrees/w20-m801d3d3c/.verify/w20-m801d3d3c)
+ * Reproduce (bank: /Users/edufd/code/fire-emblem-decomp/.claude/worktrees/w21-m801d3d3c/.verify/w21-m801d3d3c)
  *   every bank/<file> path above names a file in that directory
- *   accept.sh [ptxh]                 THE accepted wave-20 pipeline: pass 1 generates at
+ *   accept.sh [ptxhv]              THE accepted pipeline (wave 20 addressing + wave 21
+ *                                  variadic prototype): pass 1 generates at
  *                                  PTR_MODE=1 and writes bank/ptr_homes_mode1.txt, pass 2
  *                                  generates at PTR_MODE=2 reading that list, then run.sh
  *                                  measures and write_tu.py rewrites this TU from the
@@ -217,22 +257,38 @@
  *                                  same figures the header prints
  *   measure.py <name>.o <out.txt>    difflib block map and the alignment-free stream LCS
  *   measure_dp.py <name>.o <out.txt> Needleman-Wunsch sensitivity pass
+ *   measure_sym.py / measure_canon.py  measure.py with the join-label pairing rule fixed (a
+ *                                  probe block also starts at a target of an unconditional b, as
+ *                                  every .L label does on the DOL side), and on top of that a
+ *                                  CR-field normalization so `crclr cr1eq` and
+ *                                  `crclr 4*cr1+eq` -- one machine word, 4CC63182 -- compare
+ *                                  equal. The headline stays measure.py's, for continuity with
+ *                                  rows 1013/1019; these two are the diagnostic models.
  *   hist.py / miss.py / subs.py      histogram, whole-stream multiset difference, mnemonic
  *                                  substitution map; maskcheck.py checks the mask semantics
  *   probes: addr_probe.c/_2.c (far-global declaration), form_probe.c (wave-19's addressing
  *                                  probe), form_probe2.c/_3.c (the addressing-form matrix:
  *                                  type at the def vs cast at the use vs no temp vs a char *
- *                                  base), form_probe4.c (six subi spellings, all dead)
+ *                                  base), form_probe4.c (six subi spellings, all dead),
+ *                                  form_probe5.c (the variadic-prototype CR-marker rule, plus the
+ *                                  subfic/cntlzw/srwi and cntlzw/srwi boolean shapes), loops.py
+ *                                  (back-edge inventory over the .s, cross-referenced against a
+ *                                  block map's unpaired rows), rot.py (loop-rotation rewrite of
+ *                                  one filter-selected family, modes as-is/do/while)
  *   write_tu.py <gen_body.c> <blockmap.txt> <blockmap_dp.txt> <mnem_hist.txt> <out.c>
  *                                  [miss.txt] regenerates this whole TU, header figures and
  *                                  all, from the artifacts named there plus this bank's
  *                                  blockmap_base.txt / mnem_hist_base.txt / miss_base.txt,
  *                                  which are the wave-19 body's own measurements
  *   measured variants: committed + fararray + mask + final + form (wave 19), base (wave-19
- *                                  body regenerated at PTR_MODE=0 this wave, byte-identical),
+ *                                  body regenerated at PTR_MODE=0 in wave 20, byte-identical),
  *                                  ptx (mode 1), ptxi (mode 3), ptxh (mode 2 + def-side
  *                                  homes: ACCEPTED), ptxb (mode 2 + use-side homes),
- *                                  ptxm (mode 2 + both lists)
+ *                                  ptxm (mode 2 + both lists), rot_do / rot_while (the wall-3
+ *                                  rotation probe over the 0x4C-stride family, byte-identical
+ *                                  object: dead), ptxhv (ptxh + the variadic prototype:
+ *                                  ACCEPTED, and the variant every *_sym / *_canon artifact here
+ *                                  is measured over)
  */
 /* GENERATED by gen_full.py from src/game/monster_801D3D3C.s (wave-19 lane
    w19-m801d3d3c). UNREGISTERED register-model probe: one C label per .s label,
@@ -244,6 +300,9 @@
    values carry pointer-ness, so the (char*) cast sits at the definition and the
    load/store uses are bare pointer arithmetic; 2 = 1 plus char*-typed named homes;
    3 = 1 but an operand the .s spells INDEXED keeps the folded int spelling).
+   CALLEE PROTOTYPES: a callee the .s marks variadic (a cr1 clear/set as the last insn
+   before its bl) is declared `extern int f(int, int, ...);`, not unprototyped: mwcc
+   only emits the DOL's `crclr cr1eq` call marker through a variadic prototype.
    registers with named locals: rv0_801D3D3C, rv3_801D3D3C, rv24_801D3D3C, rv25_801D3D3C, rv28_801D3D3C, rv29_801D3D3C, rvself, rv31_801D3D3C, rv3_801D4344, rv24_801D4418, rv25_801D4418, rv26_801D4418, rv28_801D44B4, rv0_801D45CC, rv26_801D4868, rv27_801D4868, rv0_801D49A0, rv3_801D4A38, rv24_801D517C, rv25_801D517C, rv29_801D51A4, rv27_801D53E8, rv24_801D5568, rv25_801D5568, rv3_801D5704, rv27_801D5704, rv26_801D59A4, rv27_801D59A4, rv0_801D5B00, rv26_801D5BF8, rv27_801D5BF8, rv0_801D5D3C, rv3_801D5DD4, rv24_801D6004, rv25_801D6004, rv26_801D6020, rv3_801D61B0, rv27_801D61B0, rv24_801D6480, rv25_801D6480, rv24_801D66DC, rv25_801D66DC, rv24_801D67D8, rv25_801D67D8, rv3_801D68C0, rv27_801D68C0, rv3_801D6AA8, rv27_801D6AA8, rv3_801D6ED4, rv27_801D6ED4, rv3_801D7064, rv24_801D72C0, rv25_801D72C0, rv27_801D740C, rv24_801D7720, rv25_801D7720, rv27_801D79C8, rv5_801D7C20, rv3_801D7C30, rv4_801D7C30, rv24_801D7C74, rv25_801D7C74, rv24_801D7E14, rv27_801D7E14, rv5_801D8168, rv3_801D8178, rv4_801D8178, rv5_801D81D4, rv3_801D81E4, rv4_801D81E4, rv5_801D8280, rv3_801D8290, rv4_801D8290, rv31_801D8308, rv31_801D8314, rv31_801D8320, rv31_801D832C, rv31_801D8338, rv31_801D8344, rv26_801D83B4, rv27_801D83B4, rv0_801D8574, rv26_801D861C, rv27_801D861C, rv0_801D8740
 */
 extern char lbl_8027E258[0x50];
@@ -310,7 +369,7 @@ extern int fn_801E2594();
 extern int fn_801E3118();
 extern int fn_801E323C();
 extern int fn_801E33F4();
-extern int sprintf();
+extern int sprintf(int, int, ...);
 
 void fn_801D3D3C(int arg0)
 {
