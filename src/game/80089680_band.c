@@ -1,145 +1,94 @@
-/* fn_80089680 band (.text 0x80089680-0x800898E4, 612B) carved from
-   game/monster_80089680.s — PRESERVED UNREGISTERED, unit stays asm.
-   Wave-21 (lane w21-m80089680) re-measured the wave-19 body below with the
-   wave-20 knob harness and the wave-20 data-home mechanism. It is still the
-   strongest spelling this band has: MASKED-EXACT over the whole claim, object
-   .text exact at 0x264, 0 fixed-word diffs of the 121 words the linker does not
-   touch, all 32 pre-link differing words on relocation slots
-   (.verify/w21-m80089680/bank_base/o2dol.txt: 32 raw of 153;
-   .verify/w21-m80089680/bank_base/masked_check.txt rc 0). Do not register: one
-   of those 32 slots is this TU's own bias pool literal and it has no home.
+/* fn_80089680 + fn_800898E4 + fn_80089948 + fn_80089970 over .text
+   0x80089680-0x80089980 (768B) in ONE all-C TU: the wave-19/21 masked-exact band
+   body, plus the three functions game/800898E4_band.c already lands, merged so
+   that one bias pool serves the whole band.
 
-   THE WALL, re-verified this wave on the post-wave-20 claim graph. The band's
-   int->float dance loads its 4330000000000000 bias double at 0x800896F4, DOL
-   word C8 62 8B 60 = sda21 disp -0x74A0 against _SDA2_BASE_ 0x80370B60, which
-   addresses .sdata2 0x803696C0 and nothing else (disp<->address is a bijection,
-   so "another home" is closed arithmetically — wave 19's
-   .verify/w19-m80089680/census_bias.txt). mwcc GC/2.7 feeds that load from a C
-   expression only through the TU's own synthesized pool literal (row 674), so a
-   C dance means owning .sdata2 0x803696C0-0x803696C8, and wave 18 granted that
-   8-byte home to the registered, relink-proven game/80089A28_band.c, whose own
-   pool sits there (row 1006). Two probes this wave, both reverted:
-     claim it while 80089A28_band.c keeps it — configure.py rc 1,
-       "overlapping claimed regions: game/80089680_band.c .sdata2
-        0x803696C0-0x803696C8 overlaps game/80089A28_band.c .sdata2
-        0x803696C0-0x803696C8" (.verify/w21-m80089680/claim_probe_both.txt):
-       one owner per byte, the single-occupancy law.
-     give the home to this TU only (80089A28_band.c's .sdata2 line dropped) —
-       configure.py rc 0, so the ordering wall is NOT a configure validation;
-       ninja fails one step later at dtk split (.verify/w21-m80089680/
-       claim_probe_ninja.txt): "Cyclic dependency encountered while resolving
-       link order: game/80089680_band.c -> game/800898E4_band.c ->
-       game/80089980_band.c -> game/data_80369690.c". Row 982's cycle is intact
-       after wave 20 retitled the 0x80369688-0x80369690 claim off
-       game/monster_80089980.s onto game/80089980_band.c: that C TU now plays the
-       mixed-unit role (its .text 0x80089980 is after this band's, its .sdata2
-       0x80369688 is before the home this band wants).
+   STATUS: UNREGISTERED PARK. The spelling is done. This TU compiles .text 0x300
+   = the whole claim range with no padding (its four functions come out at
+   +0x000/0x264/0x2c8/0x2f0 in the object, exactly the DOL spacing), it emits
+   .sdata2 0x8 = one 4330000000000000 pool literal and nothing else, and it is
+   masked-exact over all 192 words: 39 differing words of 192, all 39 on object
+   relocations, 0 FIXED-word diffs (.verify/w22-m80089680/v_merged/o2dol.txt +
+   masked_check2.txt, object 9be18bb397a2c7a9706e6df0046ddcb004f58cef). What
+   blocks it is the claim graph, not the C.
 
-   WHAT THE WAVE-20 MECHANISM MOVED. The define-and-load route does dissolve the
-   home requirement, and the addend half of row 726's premise is refuted for
-   inline asm: mwcc GC/2.7 inline asm CAN name a foreign in-link sdata2 label
-   with a nonzero addend. Probe (.verify/w21-m80089680/probeA.c,
-   probeA.disasm.txt): the operand `lfd f3, lbl_803696BC+4(r0)` compiles to
-   object word c8600000 plus one R_PPC_EMB_SDA21 (type 109) against lbl_803696BC
-   with addend 0x4 — byte-for-byte the form src/game/monster_80089680.s line 39
-   already carries at this very site and that mwldeppc is link-proven to fill to
-   C8 62 8B 60 (rows 599/683). lbl_803696BC is defined by game/data_80369690.c,
-   so no data surgery, no new claim, and the TU then emits NO .sdata2 at all. A
-   plain `lfd f4, lbl_803696C0(r0)` also emits the reloc, but lbl_803696C0 has no
-   definition in the link (row 715: symbols.txt pins are inert), so the addend
-   form is the only spelling. Wave 19's probe-A-equivalent never ran: its dead
-   list only ever tried sym@sda21 syntax and C address spellings.
-   A bare asm block with no memory side effect is dropped by mwcc (probe A v1
-   compiled to a lone 4-byte blr; asm volatile is not honoured, row 1015) — the
-   block needs frame stores, exactly like the landed game/80089980_band.c.
+   WHY MERGED: the band's (float)int dance lowers to `lfd f3, <pool>@sda21(r0)`
+   against a TU-local 8-byte pool literal 4330000000000000 (rows 674/726), and in
+   the DOL that pool is lbl_803696C0 at .sdata2 0x803696C0 — the exact home
+   game/80089A28_band.c already owns for its own dance pool (its `lfd f4,
+   lbl_803696C0@sda21(r0)` at 0x80089AE8 and 0x80089B64). Two units cannot own
+   one byte (single-occupancy law), and a C dance can only reach its bias through
+   a pool of its own, so the band and 80089A28 can share that literal only inside
+   one TU (rows 1033/1042 option 1). Merging the landed 800898E4 functions in was
+   this wave's requirement for that: .text 0x800898E4-0x80089980 sits between the
+   band and 80089980, so the merged TU's .text is contiguous over the whole band.
 
-   THE NEW WALL: an inline-asm block in this TU costs the C half of the same
-   function its register colours. The band's masked-exactness comes from mwcc's
-   global colouring of the whole function, and any asm block shifts it. Measured,
-   all counts from o2dol --diff-out artifacts (row 690) and masked_check.py:
-     v1 bank body, branch 2's dance as one asm block, three named dance-temp
-       locals: 55 fixed-word diffs of 121 at -O4,p (a7ebaf0e8bf8), 58 at
-       -opt level=4,noschedule and at -schedule off (both compile to one object
-       cd3a90fbbfcf) — v1_base/, v1_optnosched/, v1_schedoff/
-     v2 same with the temps as one unsigned long long pun[3]: 55 fixed (45e5fb27)
-     v3 v2 with branch 1's conversion tail asm'd too: 39 fixed (e4775f93d461)
-     v5 no named temps: the dance and branch 1's tail asm'd with the DOL's raw
-       frame offsets, frame pinned by sizing the address-taken mtx array to
-       float mtx[22] (col@0x8, mtx@0xc, stwu r1,-0x70(r1), r31@0x6c, lr@0x74 all
-       exact — the frame is then a function-shape fact, not a spill fact):
-       32 fixed at -O4,p (551d7963961e), 30 at -opt level=4,noschedule
-       (bfa5ece31c28), 32 at -proc 750 (7f1eea495f9e, same diff offsets, so
-       -proc 750 moves the object but not the verdict, as row 1018 found)
-     probeB the bank body with ONE two-word raw-register asm block inserted at
-       the GXSetChanMatColor argument store: the function stops being this
-       function at all — .text falls to 0x258 with two extra object functions,
-       115 fixed of 121 (c179d0a4374f) — the poison is not proportional to block
-       size, so "make the asm smaller" is not a route
-   FRAME ALLOCATION, useful beyond this band: naming the dance temps cannot put
-   them where the DOL has them. Three unsigned long long scalars AND one
-   unsigned long long pun[3], both declared after mtx, allocate BELOW the 64-byte
-   mtx array (pun at 0x10-0x27, mtx pushed to 0x28, frame 0x80) — v1/v2/v3
-   compile.txt. The DOL's pun homes 0x50/0x58/0x60 sit above mtx and only
-   mwcc's own anonymous expression temps land there; the frame is pinned instead
-   by the oversized-array trick (v5) and the offsets written raw in asm.
-   KNOBS ON THIS BAND RUN THE OTHER WAY FROM WAVE 20: on this pure-C body
-   -opt level=4,noschedule REGRESSES the bank from 0 to 37 fixed-word diffs
-   (bank_nosched/, 3a3dea268250), because the DOL's fmr argument copies at
-   +0110/+0134 and the epilogue load order at +0250/+0254 are scheduler
-   products. So a mixed body has no clean knob: the C regions need the scheduler
-   ON (v5 at baseline: the scheduler pulls this band's two sda21 loads above
-   their dependent defs, 7 reordered words at +006c/+0070/+0078/+008c/+0090/
-   +0094/+0098), and OFF it costs the four scheduler-produced words above.
-   v5's residual map at -opt level=4,noschedule, the best mixed shape measured:
-   +0014 +0018 +001c (branch-1 compare temps r6/r5 vs the DOL's r3/r0), +0058
-   +005c (branch-2 test temp r5 vs r0), +00cc +00d0 +0148 +014c +0154 (branch-3
-   entry and the colour-word temps), +0110 +0134 (the two fmr copies), +0210
-   through +024c (all 16 fifo-burst words: instruction ORDER identical to the
-   DOL, only the homes shifted — zero r8 vs r5, base r7 vs r4, 0x260 r6 vs r3,
-   0x1c0 r5 vs r0), +0250 +0254 (epilogue reload order).
+   WHAT THIS WAVE LANDED (the prerequisite rows 1033 named): the .sdata2
+   0x80369688-0x80369690 bias double lbl_80369688 moved off the landed
+   game/80089980_band.c onto the data-only owner game/data_80369690.c, whose asm
+   readers now name it across objects (the landed 8019E8B0_band.c / lbl_8036AF78
+   form). That deletes the whole cycle class row 1033 measured for every unit
+   whose .text starts below 0x80089980 (80089680 -> 800898E4 -> 80089980 ->
+   data_80369690): 80089980_band.c now emits no .sdata2 of its own. configure.py
+   rc 0, ninja rc 0 with the seal intact, dol_check.py --relink PASS 0 differing
+   bytes of 0x2A5DC0 (.verify/w22-m80089680/step1_{configure,ninja,dolcheck}.txt).
 
-   BODY FACTS the masked-exact spelling depends on, beyond what the body itself
-   shows: p in r31 from +010, frame 0x70, lr 0x74, r31 0x6c, col at 0x8, mtx at
-   0xc, pun pairs 0x50/0x54, 0x58/0x5c, 0x60/0x64. mtx must be declared float
-   mtx[16] — float mtx[12]
-   comes out 0x10 short of the frame; the colour byte is at struct offset 0x43,
-   NOT 0x47, so the body overlays it with a union over f40 (the wave-15 bank put
-   it at 0x47 and missed every store); lbl_803696BC is read lazily in each branch,
-   not hoisted; this band has exactly one GXSetVtxAttrFmt(0,9,1,3,0) — wave 15's
-   second call was a transcription error; the fifo operands here are all integer
-   constants, so wave 18's implicit float->u16 fifo lever does not apply to this
-   band. Wave 19's own dead spellings: v1 (the wave-15 bank as written) 103
-   fixed-word diffs, v2 (mtx[16] only) 99, v3/v4 (this body) 0. Wave 19's full
-   bank header: fleet/w19-m80089680:src/game/80089680_band.c, body copy at
-   .verify/w21-m80089680/w19_bank_band.c.
+   THE TWO CLAIM SHAPES PROBED, both reverted in this lane, both recorded:
+   - Band takes the pool home, landed 80089A28 keeps it: configure.py rc 1 —
+     "overlapping claimed regions: game/80089680_band.c .sdata2
+     0x803696C0-0x803696C8 overlaps game/80089A28_band.c .sdata2
+     0x803696C0-0x803696C8 / fix: adjust the claim bounds so each region tiles
+     exactly (one owner per byte)" (.verify/w22-m80089680/claims/configure.A.txt).
+     That is now the FIRST wall, where wave 21 hit the dtk-split link-order cycle
+     one step later (row 1033's claim probes): the cycle is gone, the single
+     occupancy at that one 8-byte home is all that is left.
+   - Nobody claims 0x803696C0, so this TU and 80089A28 each carry their own pool:
+     configure.py exits 0 (the carve check owns .fn and .ctors rows, not .sdata2
+     gaps), ninja links, and the DOL drifts — CHECK failed, expected
+     9d00d7d407750b82cb1cfccc56f8aa8a89cc8851, computed
+     56169d122beabcb48ffcefa53ae61704376fcc9e, and dol_check.py --relink FAIL:
+     14,478 differing bytes, sec14 size 14528 vs 14496, bss 0x802A51C0+0xC7384 vs
+     +0xC7374 (.verify/w22-m80089680/claims/{configure.B.txt,ninja.B.txt,dolcheck.B.txt}).
+     Two pools cannot both sit at 0x803696C0, and shifting one moves every later
+     .sdata2 address in the image.
 
-   NEXT LEVERS. (1) The merged-TU route, unchanged from wave 19 and still the
-   only all-C path: mwcc dedups the bias pool per TU (game/80089A28_band.c
-   carries one 8-byte literal for its two bias sites), so ONE C TU over .text
-   0x80089680-0x80089ED8 serves this band's dance and its sibling's from one pool
-   at 0x803696C0. Prerequisite this wave made explicit: the .sdata2
-   0x80369688-0x80369690 claim has to come off game/80089980_band.c and move to a
-   data-only owner (extend game/data_80369690.c down to 0x80369688, or a new
-   data_80369688.c), because that TU's .sdata2 now anchors the cycle; its asm
-   readers then resolve lbl_80369688 as an extern and the object it emits keeps
-   the same words. That move alone does NOT land this split-out band: single
-   occupancy at 0x803696C0 still blocks it while game/80089A28_band.c keeps its
-   pool there. (2) The cheap-but-ugly variant the cycle break opens: this TU
-   defines the bias double at 0x803696C0 and game/80089A28_band.c asm-loads it by
-   name, which moves the colour poison measured above onto a landed 1200B TU —
-   worse risk, and its dance has two sites (0x80089AE8, 0x80089B64) against this
-   band's one. (3) If a mixed spelling is ever taken up again, start from v5
-   (.verify/w21-m80089680/v5.c) at -opt level=4,noschedule, 30 fixed words, and
-   attack the 16-word fifo-burst colour block first: order is already right, so
-   it is one allocation decision, and row 1006's implicit float->u16 fifo lesson
-   is the only recorded lever that has ever moved homes of that class.
-   Re-run this wave's measures from the worktree (the .verify tree is pruned at
-   merge; the copy under the orchestrate evidence store keeps the objects):
-     bash .verify/w21-m80089680/band.sh <tag> <src.c> [mwcc knobs]
-     python3 -I .verify/w21-m80089680/masked_check.py \
-       build/GFEE01/asm/game/monster_80089680.s 80089680 800898E4 <o2dol.txt>
-     python3 -I .verify/w21-m80089680/diffview.py \
-       build/GFEE01/asm/game/monster_80089680.s 80089680 800898E4 <o2dol.txt>
+   MEASURED DEAD, this wave:
+   - Extern-bias all-C dance. Reading the bias as an extern double in C, by hand:
+     mwcc lowers it to fsub + frsp, never the DOL's single fsubs, and the two
+     packed locals allocate at 0x0c and push mtx to 0x1c: .text 0x26c against the
+     DOL's 0x264, 96 fixed-word diffs of 121
+     (.verify/w22-m80089680/v_dance1/{o2dol,masked_check}.txt). The pool is not
+     just a placement fact, it is what makes the instruction sequence right.
+   - The full-range merge. One C TU over .text 0x80089680-0x80089ED8 also has to
+     carry 80089980's two bias functions, whose exact words need a TU-local
+     4330000080000000 pool (rows 947/959) that this DOL puts at 0x80369688 —
+     0x38 away from 0x803696C0, so one TU's .sdata2 would need 0x38 of padding no
+     compiler emits — and its asm blocks need the -opt level=4,noschedule tier,
+     which on this band takes the fixed-word count 0 -> 37 (row 1033, and the
+     tier is per-TU so it would cover the band). Both directions are measured.
+
+   NEXT LEVERS, in order of cost. (1) asm-name the pool at 80089A28's two dance
+   sites (0x80089AE8, 0x80089B64) so this TU can own .sdata2 0x803696C0-0x803696C8
+   and 80089A28 reads it across objects: it moves the inline-asm colouring wall
+   onto a landed 1200B pure-C TU, which row 1033 measured only on THIS band (one
+   two-word raw-register asm block there: 115 fixed of 121, and the function stops
+   being the function — .text falls to 0x258 with two extra object functions) and
+   never on 80089A28. That TU is the one unmeasured case, and this is the only
+   shape that keeps every .text range separate. Probe it on a worktree branch,
+   never on trunk. (2) Take the whole band at once with this body: the minimum
+   claim shape is .text 0x80089680-0x80089980 + .sdata2 0x803696C0-0x803696C8
+   with game/monster_80089680.s and game/800898E4_band.c both retired, which is
+   shape A above — it needs lever (1), or a 80089A28 that gives up the home.
+   (3) Re-run every measure from a worktree:
+     bash .verify/w22-m80089680/band.sh <tag> <src.c> 80089680 80089980 monster_80089680
+     python3 -I .verify/w22-m80089680/masked_check2.py <band.o> 80089680 80089980 <o2dol.txt>
+   masked_check.py (wave 21) indexes each diff word's printed +OFFSET against the
+   range base; tools/o2dol.py prints those offsets per function, so on a range
+   holding more than one unit it reads tail diffs back into the first unit's slot
+   map and reports spurious fixed diffs (6 on this range). masked_check2.py takes
+   the function base from o2dol's own headers and classifies against the object's
+   R_PPC_* relocations instead of dtk's annotation text; both scripts agree
+   (0 fixed) on the single-function 612B range.
 */
 
 typedef struct {
@@ -157,6 +106,11 @@ typedef struct {
     void *f54;
 } T674EC;
 
+typedef struct {
+    unsigned char pad[0x48];
+    void *tex;
+} T48;
+
 typedef union {
     unsigned char u8;
     unsigned short u16;
@@ -164,6 +118,8 @@ typedef union {
 } PPCWGPipe;
 
 volatile PPCWGPipe GXWGFifo : (0xCC008000);
+
+extern T674EC *lbl_803674EC;
 
 extern const float lbl_80369690;
 extern const float lbl_80369694;
@@ -191,6 +147,12 @@ extern void GXSetChanCtrl(int, int, int, int, int, int, int);
 extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetZMode(int, int, int);
 extern void GXBegin(int, int, int);
+
+extern void GXSetTexCopySrc(int left, int top, int wd, int ht);
+extern void GXSetTexCopyDst(int wd, int ht, int fmt, int scale);
+extern void GXCopyTex(void *dest, int clear);
+extern void GXPixModeSync(void);
+extern void GXInvalidateTexAll(void);
 
 void fn_80089680(T674EC *arg)
 {
@@ -244,4 +206,28 @@ void fn_80089680(T674EC *arg)
         GXWGFifo.u16 = 0x1c0;
         GXWGFifo.u16 = 0;
     }
+}
+
+void fn_800898E4(void *arg)
+{
+    T48 *p;
+    p = *(T48 **)((char *)arg + 0x54);
+    GXSetTexCopySrc(0, 0, 0x260, 0x1c0);
+    GXSetTexCopyDst(0x260, 0x1c0, 4, 0);
+    GXCopyTex(p->tex, 0);
+    GXPixModeSync();
+    GXInvalidateTexAll();
+}
+
+int fn_80089948(void)
+{
+    if (lbl_803674EC->f32 == 1 || lbl_803674EC->f32 == 3) {
+        return 1;
+    }
+    return 0;
+}
+
+void fn_80089970(void)
+{
+    lbl_803674EC->f32 = 0;
 }

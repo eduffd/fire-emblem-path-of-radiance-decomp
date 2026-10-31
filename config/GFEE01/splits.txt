@@ -1557,6 +1557,9 @@ game/8007D7F8_band.c:
 game/data_80369478.c:
 	.sdata2     start:0x80369478 end:0x80369688
 
+game/data_80369690.c:
+	.sdata2     start:0x80369688 end:0x803696C0
+
 game/fn_8007DAB4.c:
 	.text       start:0x8007DAB4 end:0x8007DAC4
 
@@ -1604,10 +1607,6 @@ game/800898E4_band.c:
 
 game/80089980_band.c:
 	.text       start:0x80089980 end:0x80089A28
-	.sdata2     start:0x80369688 end:0x80369690
-
-game/data_80369690.c:
-	.sdata2     start:0x80369690 end:0x803696C0
 
 game/80089A28_band.c:
 	.text       start:0x80089A28 end:0x80089ED8

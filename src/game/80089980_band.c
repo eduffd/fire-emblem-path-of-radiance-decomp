@@ -15,18 +15,18 @@
    loads, which no source order undoes (row 969's wall). With scheduling off
    the asm words land in written order and both functions are word-exact.
 
-   The 8-byte .sdata2 claim 0x80369688-0x80369690 is the bias double
-   4330000080000000 the DOL carries as lbl_80369688; defining it here keeps
-   that name for the readers in game/monster_80088F8C.s and
-   game/monster_80089A28.s, which need no addend repoint. */
+   The bias double 4330000080000000 the DOL carries as lbl_80369688 is defined
+   by game/data_80369690.c since the wave-22 lane w22-m80089680 moved that
+   .sdata2 claim to a data-only owner (row 1033's named cycle break), so this TU
+   emits no .sdata2 of its own and its asm conversions name that definition
+   across objects: one R_PPC_EMB_SDA21 against a link-visible symbol, exactly the
+   form the readers in game/monster_80088F8C.s and game/monster_80089A28.s
+   already carry, and the same one the landed 8019E8B0_band.c band uses for
+   lbl_8036AF78. */
 
 extern void* lbl_803674EC;
 extern float lbl_803696C8;
-
-typedef unsigned char u8;
-
-__declspec(section ".sdata2") u8 lbl_80369688[8] __attribute__((aligned(8))) = {
-    0x43, 0x30, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00};
+extern double lbl_80369688;
 
 void fn_80089980(int x) {
     unsigned long long conv;
