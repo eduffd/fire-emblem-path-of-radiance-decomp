@@ -62,6 +62,46 @@
  * lever: neighbor-TU r0 pre-coloring (row 992 class) — an object-graph
  * change a lane cannot do. This closes the scheduling-control lever for
  * the coloring family.
+ *
+ * Wave-23 lane w23-g800a02f4a: the allocation-order shapes and two new
+ * mechanism classes, six compiles, all parked (o2dol --diff-out listings
+ * .verify/w23-g800a02f4a/v1..v6.o2dol.txt, objects probes/v1.o..v6.o):
+ *   v1 register-qualified val (kit (a))      banked object byte-identical
+ *                                            (register alone is inert);
+ *   v2 register + compound-assign in the
+ *      condition (kit (c)+(a))               banked object byte-identical;
+ *   v3 asm-block register-local def (row-983
+ *      mechanism) between load and xor       7/10, li lands at +004 but
+ *                                            load+xor coalesce into r0,
+ *                                            val still r4;
+ *   v4 redundant early store of v            48B, DSE never fires, BUT the
+ *                                            early store's value is
+ *                                            li r0,2 — val-first coloring
+ *                                            IS reachable via an early
+ *                                            use; the late phi temp stays
+ *                                            r4 and the val splits into
+ *                                            per-use materializations;
+ *   v5 two-store form, compound condition    44B, first store's li r0,2
+ *                                            colors r0, stores NOT merged;
+ *   v6 two-store form through a typed
+ *      struct pointer (field store, the
+ *      "true typed prototype" lever)         44B, stores NOT merged.
+ *
+ * Refined model from the six objects: every trial object colors by
+ * END-of-live-range order with freed-register reuse (v1-v6 all fit it), so
+ * the val (dying at the merged store) always colors last. The DOL colors
+ * the val FIRST (r0), which under that model means the DOL's pre-color
+ * stream had the val dying early — i.e. the TWO-STORE form — plus a
+ * post-coloring store merge (two stores -> single join store fed by the
+ * two-def phi, whose "2" arm reuses the early value's r0 and whose li the
+ * scheduler sinks to +004). The merge fired in the original compile and
+ * fires in none of the three two-store spellings tried (constants with the
+ * plain condition [w19 v12], constants with the compound condition [v5],
+ * struct-field store [v6]) at default -O4,p.
+ * Next lever: whatever makes the two-store form merge — the DOL is the
+ * existence proof; probe the two-store spellings under the tier knobs
+ * (untried: the w21 matrix only probed the BANK body), or find the exact
+ * original spelling whose alias view lets the merge fire.
  */
 extern unsigned char lbl_80367707;
 
