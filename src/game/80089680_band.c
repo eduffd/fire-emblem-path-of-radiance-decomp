@@ -10,7 +10,12 @@
    masked-exact over all 192 words: 39 differing words of 192, all 39 on object
    relocations, 0 FIXED-word diffs (.verify/w22-m80089680/v_merged/o2dol.txt +
    masked_check2.txt, object 9be18bb397a2c7a9706e6df0046ddcb004f58cef). What
-   blocks it is the claim graph, not the C.
+   blocks it is the claim graph, not the C. Wave-23 re-attest in a fresh
+   worktree: object 42f5d9b7cbb0671ef2cc2e6f87c0105b05856f10, same 39 of 192
+   masked / 0 fixed, and its .text disassembly and its whole relocation table
+   diff empty against 9be18bb3 (.verify/w23-m80089680b/base_bank/ +
+   base_bank_vs_w22v_merged_{disasm,relocs}.txt), so the sha difference is a
+   .comment file offset, not a byte of the claim.
 
    WHY MERGED: the band's (float)int dance lowers to `lfd f3, <pool>@sda21(r0)`
    against a TU-local 8-byte pool literal 4330000000000000 (rows 674/726), and in
@@ -66,22 +71,43 @@
      compiler emits — and its asm blocks need the -opt level=4,noschedule tier,
      which on this band takes the fixed-word count 0 -> 37 (row 1033, and the
      tier is per-TU so it would cover the band). Both directions are measured.
+   - Asm-biasing game/80089A28_band.c so it gives up the pool home (wave 23 lane
+     w23-m80089680b, whose DECISIONS row carries the artifacts). The pool side
+     works: the operand `lfd f4, -0x74A0(r2)` (home VMA minus _SDA2_BASE_
+     0x80370B60) compiles to the DOL's own word c8828b60 with no relocation, no
+     symbol and no claim, and the TU then emits 0 bytes of .sdata2, so its
+     .sdata2 0x803696C0-0x803696C8 claim can drop and this TU can take the home.
+     The C half cannot survive it, measured twice at the two dance sites
+     (0x80089AE8, 0x80089B64): the dance-as-asm shape costs 256 fixed-word diffs
+     of 300 with .text 0x4c0 against the DOL's 0x4b0 and the frame 0xb0 -> 0xd0,
+     and a control block that writes two words the DOL already has at 0x80089A8C
+     (`li r0, 2` then `sth r0, 0x32(r31)`) and hands no value back to C still
+     recolours the whole function: 159 raw of 300, 114 FIXED, .text 0x4b0 and
+     frame 0xb0 unchanged. mwcc treats an asm block's register operands as
+     taken and re-homes the surrounding C, and this TU's exactness IS that
+     colouring, so row 1033's asm wall is a class wall, not a band wall.
 
-   NEXT LEVERS, in order of cost. (1) asm-name the pool at 80089A28's two dance
-   sites (0x80089AE8, 0x80089B64) so this TU can own .sdata2 0x803696C0-0x803696C8
-   and 80089A28 reads it across objects: it moves the inline-asm colouring wall
-   onto a landed 1200B pure-C TU, which row 1033 measured only on THIS band (one
-   two-word raw-register asm block there: 115 fixed of 121, and the function stops
-   being the function — .text falls to 0x258 with two extra object functions) and
-   never on 80089A28. That TU is the one unmeasured case, and this is the only
-   shape that keeps every .text range separate. Probe it on a worktree branch,
-   never on trunk. (2) Take the whole band at once with this body: the minimum
-   claim shape is .text 0x80089680-0x80089980 + .sdata2 0x803696C0-0x803696C8
-   with game/monster_80089680.s and game/800898E4_band.c both retired, which is
-   shape A above — it needs lever (1), or a 80089A28 that gives up the home.
-   (3) Re-run every measure from a worktree:
-     bash .verify/w22-m80089680/band.sh <tag> <src.c> 80089680 80089980 monster_80089680
-     python3 -I .verify/w22-m80089680/masked_check2.py <band.o> 80089680 80089980 <o2dol.txt>
+   NEXT LEVERS. (1) The 80089A28 asm-bias lever that wave 22 named is DONE and
+   DEAD, see the game/80089A28_band.c bullet under MEASURED DEAD above. The one
+   sub-shape never measured anywhere is an asm block that names no GPR at all
+   (FPRs plus r1/r2 only) and may leave mwcc's colouring alone; a dance pack is
+   GPR work, so it cannot rescue this band, it only decides whether a future
+   all-C TU may carry an asm site at all. (2) Take the whole band at once with
+   this body: the minimum claim shape is .text 0x80089680-0x80089980 + .sdata2
+   0x803696C0-0x803696C8 with game/monster_80089680.s and game/800898E4_band.c
+   both retired, which is shape A above. It needed lever (1) or an 80089A28 that
+   gives up the home, both now measured dead, and the only shape with one pool
+   shared by both dances is the full-range merge over .text 0x80089680-0x80089ED8,
+   measured dead the same way. No unmeasured route is left that keeps every .text
+   range separate: the band waits on a mechanism that lets an asm block live
+   inside a large C function without mwcc re-homing its registers, which nothing
+   in the repo has (rows 969/1033/this lane).
+   (3) Re-run every measure from a worktree: copy band.sh and masked_check2.py
+   out of the orchestrate campaign store (evidence/w23-80089680b/, wave-23 copy;
+   evidence/w22-80089680/ has the wave-22 original) into the new lane's .verify,
+   point band.sh's WT= line at the lane worktree, then
+     bash .verify/<lane>/band.sh <tag> <src.c> 80089680 80089980 monster_80089680
+     python3 -I .verify/<lane>/masked_check2.py <band.o> 80089680 80089980 <o2dol.txt>
    masked_check.py (wave 21) indexes each diff word's printed +OFFSET against the
    range base; tools/o2dol.py prints those offsets per function, so on a range
    holding more than one unit it reads tail diffs back into the first unit's slot
