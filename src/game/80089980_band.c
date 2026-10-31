@@ -1,31 +1,32 @@
-/* fn_80089980 + fn_800899D4 near-miss C, preserved unregistered (wave-14 lane
-   w14-m80089680). The named wave-13 mechanism (DECISIONS row 959) lands here:
-   the inline-asm conversion lfd-loads the external lbl_80369688@sda21
-   DIRECTLY, so the TU emits no .sdata2 literal and game/monster_80089980.s
-   would keep its 8 bytes and name with no repoint. o2dol: 11 of 21 raw words
-   per fn differ, first diff +0x0c (stwu, xoris, lis exact; fctiwz, stfd 0x10,
-   lwz 0x14, sth 0x36, addi, blr tail exact). What resists is the asm-block
-   scheduler: mwcc merges all asm blocks of a function into one scheduling
-   pool (block boundaries are not barriers) and pulls register defs (li r4,
-   li r3) above the sda21 reloc loads (lfd f2, lwz r5) with a def-pull
-   priority no source order reproduces; the source below is already in exact
-   DOL order and still schedules to li r4, stw r3, li r3, lfd f2, stw r0,
-   lfs f0, lfd f1, lwz r5 in the middle. Register homes: raw textual
-   r3/r4/r5/r0 survive as written; the frame locals allocate in REVERSE
-   declaration order, so conv@0x8, pack@0x10 come from declaring conv before
-   pack; one ull per pair (not two u32s) is required, because the scheduler
-   only models the stfd 8-byte write / lfd 8-byte read dependency through a
-   single named object, and name+4 offset arithmetic parses in asm operands.
-   Variant list: v1 single block raw regs (18/21, locals misallocated), v2
-   reversed local order (18/21, addresses right, schedule wrong), v3 this
-   shape (11/21, tail exact), v4 five blocks (identical to v3: blocks merge),
-   v5 named register locals xi/n/g/z (12/21, homes land n->r3 g->r4 z->r5
-   via freed-reg reuse, wrong vs DOL r4/r5/r3). Artifacts:
-   .verify/w14-m80089680/o2dol_band_v3_tail_exact.diff, o2dol_band_v5_namedlocals.diff
-   (worktree .verify is pruned at merge; the counts and order above restate them). */
+/* fn_80089980 + fn_800899D4 (168B, .text 0x80089980-0x80089A28).
+   Both bodies are the (float)(int) bias idiom: pack x with the 2^52+2^31
+   constant, subtract it, divide by lbl_803696C8, fctiwz back through the
+   stack, and store two u16s through the lbl_803674EC pointer. The bodies
+   are inline asm because the idiom's exact single-precision sequence is
+   reachable from the cast spelling only together with a TU-local pool
+   literal this TU must not emit (DECISIONS rows 947/959), and the asm
+   conversion loads the external lbl_80369688 directly (row 959's named
+   mechanism).
+
+   This TU compiles with -opt level=4,noschedule (configure.py extra_cflags,
+   measured identical to -schedule off). Under the game lib's -O4,p mwcc
+   schedules the asm block: it merges every asm block of a function into one
+   scheduling pool and pulls the li register defs above the sda21 reloc
+   loads, which no source order undoes (row 969's wall). With scheduling off
+   the asm words land in written order and both functions are word-exact.
+
+   The 8-byte .sdata2 claim 0x80369688-0x80369690 is the bias double
+   4330000080000000 the DOL carries as lbl_80369688; defining it here keeps
+   that name for the readers in game/monster_80088F8C.s and
+   game/monster_80089A28.s, which need no addend repoint. */
+
 extern void* lbl_803674EC;
 extern float lbl_803696C8;
-extern double lbl_80369688;
+
+typedef unsigned char u8;
+
+__declspec(section ".sdata2") u8 lbl_80369688[8] __attribute__((aligned(8))) = {
+    0x43, 0x30, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00};
 
 void fn_80089980(int x) {
     unsigned long long conv;
