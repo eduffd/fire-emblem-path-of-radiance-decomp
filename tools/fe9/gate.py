@@ -145,10 +145,22 @@ def lane2_dol_identity(ctx) -> Lane:
     if not DOL_CHECK.exists():
         return Lane(2, "FAIL", f"missing {DOL_CHECK}")
     rc, out = sh([sys.executable, DOL_CHECK, "--relink"])
+    retried = ""
+    if rc != 0:
+        # Transient class: mwcceppc under wibo occasionally exits 0 without
+        # emitting the -MMD .d, and the relink's inner ninja stops (about one
+        # edge per full ~1,800-edge rebuild, zero per ~800-edge resume; row
+        # 1008). The tool's own guidance is one rerun, so encode it: one
+        # resumed relink, recorded in the lane detail, never silent.
+        retried = " [retried once after a transient MWCC dep-file miss]"
+        rc2, out2 = sh([sys.executable, DOL_CHECK, "--relink"])
+        out = out + "\n--- relink retry ---\n" + out2
+        rc = rc2
     ctx["relink_log"] = out
     return Lane(2, "PASS" if rc == 0 else "FAIL",
-                "fresh relink byte-identical to orig except documented deltas"
-                if rc == 0 else "relink verdict FAILED", out)
+                ("fresh relink byte-identical to orig except documented "
+                 "deltas" if rc == 0 else "relink verdict FAILED") + retried,
+                out)
 
 
 def _percent(measure) -> str:
@@ -306,6 +318,17 @@ def lane5_clean_rebuild(ctx) -> Lane:
         return Lane(5, "FAIL", f"{SRC_OBJECTS} missing: nothing to clean")
     shutil.rmtree(SRC_OBJECTS)  # src objects ONLY; build/GFEE01/obj untouched
     rc, out = sh(["ninja", "build/GFEE01/main.dol", "build/GFEE01/report.json"])
+    retried = ""
+    if rc != 0:
+        # Same transient class as lane 2's relink (row 1008): one edge per
+        # full rebuild of a deleted tree can exit 0 with no .d. A resumed
+        # ninja recompiles only the dropped edge and does not re-delete, so
+        # the clean-rebuild meaning of this lane is kept.
+        retried = " [resumed once after a transient MWCC dep-file miss]"
+        rc2, out2 = sh(["ninja", "build/GFEE01/main.dol",
+                        "build/GFEE01/report.json"])
+        out = out + "\n--- rebuild retry (resume, no re-delete) ---\n" + out2
+        rc = rc2
     if rc != 0:
         return Lane(5, "FAIL", "rebuild after deleting build/GFEE01/src failed",
                     out[-2000:])
@@ -316,7 +339,7 @@ def lane5_clean_rebuild(ctx) -> Lane:
     delta = {k: int(after.measures.get(k) or 0) - int(before.measures.get(k) or 0)
              for k in keys}
     ev = ("deleted build/GFEE01/src (never obj: dtk reference objects); "
-          f"report deltas: {delta}")
+          f"report deltas: {delta}" + retried)
     if any(delta[k] != 0 for k in keys):
         return Lane(5, "FAIL", "report totals did not reproduce after clean "
                                "rebuild", ev)
