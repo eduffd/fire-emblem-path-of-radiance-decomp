@@ -64,6 +64,29 @@
  *
  * Artifacts: .verify/w20-g800a0170/v1.diff .. v4.diff (o2dol --diff-out
  * listings; worktree .verify is pruned at merge).
+ *
+ * Wave-21 lane w21-g800a0170k scheduling-tier knob matrix (DECISIONS row
+ * 1028): the SAME bank source recompiled per knob, body spellings frozen,
+ * 6 compiles (cap), each measured with o2dol --diff-out in
+ * .verify/w21-g800a0170k/:
+ *   base -O4,p                        7/10 words — reproduces the bank
+ *   -opt level=4,noschedule           5/10 (sha 683df748893c): FIRST
+ *       mechanism to move this shape. +018/+01c now match (val colors r0
+ *       in both halves), but the load and xor coalesce into r0 and the
+ *       li r0,2 lands at +010 instead of the DOL's +004.
+ *   -schedule off                     identical object to noschedule
+ *   -opt level=4,noschedule -proc 750 5/10, different sha (b31a891ea1bf)
+ *   -opt level=4,noprop               byte-identical to base (dead flag)
+ *   -opt level=4,noprop,noschedule    byte-identical to noschedule
+ * Why no knob lands: the DOL's load-r3 / xor-r4 separate webs are the
+ * product of copy propagation NOT merging prev into the xori, while the
+ * DOL's li r0,2 at +004 is scheduling hoisting the rematerialized val
+ * above the load/xor pair. noschedule (which fixed the second half) and
+ * scheduling (which owns the +004 hoist) pull the allocator in opposite
+ * directions; noprop is inert at level=4. No combination in the matrix
+ * holds both. Dead knobs carry over to the twin fn_800A02F4 (same shape,
+ * same wall): one mechanism must solve both. Relink PASS recorded on the
+ * parked tree (dolcheck.txt, seal unchanged 9d00d7d4...).
  */
 extern unsigned char lbl_80367708;
 
