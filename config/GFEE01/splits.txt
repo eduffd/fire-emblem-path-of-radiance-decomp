@@ -938,8 +938,8 @@ game/fn_80053F68.c:
 	.text       start:0x80053F68 end:0x80054314
 	.sdata2     start:0x80369090 end:0x80369098
 
-game/data_80369098.c:
-	.sdata2     start:0x80369098 end:0x803693C8
+game/data_80369098.s:
+	.sdata2     start:0x80369098 end:0x80369118
 
 game/fn_80054314.c:
 	.text       start:0x80054314 end:0x80054394
@@ -1104,8 +1104,12 @@ game/fn_80057E6C.c:
 game/fn_80057E90.c:
 	.text       start:0x80057E90 end:0x80057E98
 
-game/autoproc_80057E5C.s:
+game/fn_80057E98.c:
 	.text       start:0x80057E98 end:0x80057EDC
+	.sdata2     start:0x80369118 end:0x80369120
+
+game/data_80369120.c:
+	.sdata2     start:0x80369120 end:0x803693C8
 
 game/fn_80057EDC.c:
 	.text       start:0x80057EDC end:0x80057F04

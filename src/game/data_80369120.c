@@ -1,49 +1,15 @@
-/* data_80369098.c - game .sdata2 band head: .sdata2 0x80369098-0x803693C8 (0x330).
-   Split out of game/data_80368F00.c by the wave-36 conversion lane 9090
-   (row-722 three-way recipe): the 8B lbl_80369090 dance-magic home moves to
-   game/fn_80053F68.c, whose compiler-emitted pool literal lands exactly there;
-   this TU keeps every later constant at its unchanged address. Layout and pads
-   inherited from the data_80368F00.c split. Re-split by wave-5 lane c5e4r: the
-   8B lbl_803693C8 dance-magic home moves to game/fn_8007C968.c (row-722
-   recipe again) and the tail band 0x803693D0-0x803699F0 moves out to
-   game/data_803693D0.c. */
+/* data_80369120.c - game .sdata2 band tail: .sdata2 0x80369120-0x803693C8
+   (0x2A8). Split out of game/data_80369098.c by the wave-20 lane
+   w20-g80057e5c (row-722 recipe): the 8B lbl_80369118 int-to-float
+   dance-magic home moves to game/fn_80057E98.c, whose compiler-emitted pool
+   literal lands exactly there; this TU keeps every later constant at its
+   unchanged address. Layout and pads inherited from the data_80369098.c
+   split. */
 
 #pragma force_active on  // labels referenced from asm; mwld would dead-strip otherwise
 
 typedef unsigned char u8;
 
-__declspec(section ".sdata2") u8 lbl_80369098[4] __attribute__((aligned(4))) = {0x3F, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_8036909C[4] __attribute__((aligned(4))) = {0xBD, 0x4C, 0xCC, 0xCD};
-__declspec(section ".sdata2") u8 lbl_803690A0[4] __attribute__((aligned(4))) = {0x40, 0x96, 0xCB, 0xE4};
-__declspec(section ".sdata2") u8 lbl_803690A4[4] __attribute__((aligned(4))) = {0x42, 0xC8, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690A8[4] __attribute__((aligned(4))) = {0x43, 0xA0, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690AC[4] __attribute__((aligned(4))) = {0x43, 0x70, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690B0[4] __attribute__((aligned(4))) = {0x3C, 0x8E, 0xFA, 0x35};
-__declspec(section ".sdata2") u8 gap_803690B4[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690B8[8] __attribute__((aligned(8))) = {0x3F, 0xB9, 0x99, 0x99, 0x99, 0x99, 0x99, 0x9A};
-__declspec(section ".sdata2") u8 lbl_803690C0[4] __attribute__((aligned(4))) = {0x43, 0x48, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690C4[4] __attribute__((aligned(4))) = {0x43, 0x7F, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690C8[4] __attribute__((aligned(4))) = {0x41, 0xF0, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690CC[4] __attribute__((aligned(4))) = {0xC6, 0x1C, 0x40, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690D0[4] __attribute__((aligned(4))) = {0x20, 0x20, 0xFF, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690D4[4] __attribute__((aligned(4))) = {0x80, 0x80, 0x80, 0x00};
-__declspec(section ".sdata2") u8 lbl_803690D8[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690DC[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690E0[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690E4[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690E8[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690EC[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690F0[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690F4[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690F8[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803690FC[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0xFF};
-__declspec(section ".sdata2") u8 lbl_80369100[4] __attribute__((aligned(4))) = {0xFF, 0xFF, 0xFF, 0xFF};
-__declspec(section ".sdata2") u8 lbl_80369104[4] __attribute__((aligned(4))) = {0x40, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80369108[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_8036910C[4] __attribute__((aligned(4))) = {0x43, 0x80, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80369110[4] __attribute__((aligned(4))) = {0xC3, 0x80, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80369114[4] __attribute__((aligned(4))) = {0x3B, 0x80, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_80369118[8] __attribute__((aligned(8))) = {0x43, 0x30, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80369120[8] __attribute__((aligned(8))) = {0x43, 0x30, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_80369128[4] __attribute__((aligned(4))) = {0x3F, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_8036912C[4] __attribute__((aligned(4))) = {0x3F, 0x80, 0x00, 0x00};
