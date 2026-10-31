@@ -87,6 +87,65 @@
  * holds both. Dead knobs carry over to the twin fn_800A02F4 (same shape,
  * same wall): one mechanism must solve both. Relink PASS recorded on the
  * parked tree (dolcheck.txt, seal unchanged 9d00d7d4...).
+ *
+ * Wave-23 lane w23-m800a0170a allocation-order mechanism class (DECISIONS
+ * row 1046): 8 compiles (hard stop), one shape per compile, all under the
+ * default -O4,p tier, measured with o2dol --diff-out in
+ * .verify/w23-m800a0170a/ (objects kept beside the listings):
+ *   v1 bank prev/next two-temp           7/10 — reproduces this file
+ *   v2 int v = 2 FIRST + compound-assign 7/10  split webs, NEW pattern
+ *        int fn_800A0170(int arg0, int arg1, char* arg2) {
+ *            int v = 2;
+ *            if ((lbl_80367708 ^= 1) != 0) { v = 0; }
+ *            arg2[0x39] = v;
+ *            return 0;
+ *        }
+ *        words: lbz r0 / li r4,2 / xori r3,r0,1 / clrlwi. r0,r3,24 /
+ *               stb r3 / beq / li r4,0 / stb r4,0x39(r5) / li r3,0
+ *   v3 v2 + register int v               7/10 — byte-identical words to v2
+ *   v4 v2 + extern volatile flag         7/10 — byte-identical words to v2
+ *   v5 v2 + unsigned char v              7/10 — byte-identical words to v2
+ *   v6 v2 + struct arg2 (field at 0x39)  7/10 — byte-identical words to v2
+ *   v7 v2 + extra live temp next         7/10 — byte-identical words to v2
+ *   v8 v2 merged into the landed prefix TU (fn_800A0144 then fn_800A0160
+ *      immediately ahead, the real DOL neighbours) 7/10 — unchanged; the
+ *      two prefix functions stay relink-exact (1 of 7 and 2 of 4 raw
+ *      words, reloc slots only), so mwcc carries NO allocator state across
+ *      functions: the neighbour-TU r0 pre-coloring lever is DEAD.
+ * Measured closed classes now: statement/declaration order, val type,
+ * register qualifier, volatile, struct-typed params, an extra live temp,
+ * compound-assign (splits the webs but rotates the same coloring), merged
+ * TU context, and the whole scheduling-tier knob matrix (row 1028).
+ *
+ * Why no spelling can land (the sharpened wall): the DOL's four webs
+ * (load +000..+008, val +004..+01c, xor +008..+010, test +00c..+014) and
+ * v2..v8's four webs are the SAME interference graph — identical spans,
+ * identical conflicts — colored with the register preference rotated one
+ * step: the DOL gives the two block-local webs r3 and r4 and leaves r0 to
+ * the cross-branch val, every reachable C spelling gives the block-local
+ * webs r0 and r3 and leaves r4 to the val. The val is colored LAST in
+ * every shape (constant defs are rematerialized and colored after the
+ * block-local webs), so which register it inherits is fixed by which
+ * registers the block-local webs took, and no source-visible input moves
+ * that rotation. Two colorings of an isomorphic graph cannot be
+ * separated by spelling: the difference is the allocator's own register
+ * preference, not the CFG.
+ *
+ * Next lever for the whole twin family (fn_800A011C, fn_800A02F4,
+ * fn_800A03F0, fn_800A0260): the only measured mechanism that puts the
+ * val in r0 is the -opt level=4,noschedule tier (row 1028: val colors r0
+ * in both halves), and the compound-assign form is the only measured
+ * spelling that keeps load and xor in separate webs, so the untested
+ * compound-assign + noschedule pair named in the wave-22 row for
+ * monster_800A011C is the one lever left that could hold both halves;
+ * it is PREDICTED NON-LANDING, because the DOL's li r0,2 at +004 AND its
+ * clrlwi. above the stb are both scheduling hoists, which noschedule
+ * removes (it put the li at +010 in the bank shape). Landing this family
+ * needs a mechanism that gets the noschedule-class coloring while keeping
+ * the default scheduler's two hoists — not a spelling.
+ *
+ * Relink PASS recorded on the parked tree (.verify/w23-m800a0170a/
+ * dolcheck.txt, seal unchanged 9d00d7d4...); nothing reached the link.
  */
 extern unsigned char lbl_80367708;
 
