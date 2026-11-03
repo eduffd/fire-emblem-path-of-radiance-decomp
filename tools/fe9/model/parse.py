@@ -13,11 +13,12 @@ need to exist" contract.
 """
 import json
 import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import tomllib
 
-from tools.fe9.model.ids import Region, UnitId, Vma, report_stem
+from tools.fe9.model.ids import Region, Sha1, UnitId, Vma, report_stem
 from tools.fe9.model.language import Source, parse_source
 
 _UNIT_HDR = re.compile(r"^(\S+):(?:\s+(?:comment:\d+|order:\d+))?$")
@@ -356,6 +357,103 @@ def read_config_yml(root: Path) -> dict:
             f"{path}: missing\n    fix: dtk reads it to split the DOL; "
             f"restore the file")
     return parse_config_yml_text(path.read_text(), str(path))
+
+
+# config/GFEE01/build.sha1 is dtk's checkfile, the seal: one line,
+# "<sha1>  <path>". Only tools/fe9/seal.py writes it, and only after a fresh
+# dol_check --relink PASS, so this grammar is the pin's whole boundary and
+# it gets one owner here. The Sha1 brand is hex-case permissive, so the
+# lowercase rule lives in this parser (dtk shasum prints lowercase).
+CHECKFILE_PATH = "config/GFEE01/build.sha1"
+CHECKFILE_TARGET = "build/GFEE01/main.dol"
+_CHECKFILE_SHA = re.compile(r"[0-9a-f]{40}")
+_CHECKFILE_HEX = re.compile(r"[0-9A-Fa-f]{40}")
+_CHECKFILE_LINE = re.compile(r"^(\S+)([ \t]+)(\S+)$")
+
+
+class CheckfileError(ConfigError):
+    """The checkfile (config/GFEE01/build.sha1) is outside its grammar."""
+
+
+@dataclass(frozen=True)
+class Checkfile:
+    sha: Sha1
+    path: str
+
+    def __post_init__(self) -> None:
+        if not _CHECKFILE_SHA.fullmatch(self.sha):
+            raise CheckfileError(
+                f"checkfile sha {self.sha!r} is not 40 lowercase hex "
+                f"characters\n    fix: only python3 -m tools.fe9.seal "
+                f"writes {CHECKFILE_PATH}")
+        if self.path != CHECKFILE_TARGET:
+            raise CheckfileError(
+                f"checkfile path {self.path!r} is not {CHECKFILE_TARGET!r}"
+                f"\n    fix: the seal attests the built DOL and nothing "
+                f"else")
+
+
+def parse_checkfile_text(text: str,
+                         origin: str = CHECKFILE_PATH) -> Checkfile:
+    """The one checkfile grammar: one non-comment line, a lowercase SHA-1,
+    exactly two spaces, then build/GFEE01/main.dol. Every refusal names the
+    mistake it found. A hand-written pin is the failure class (DECISIONS
+    row 84): a reader that compares junk turns the seal green or red on the
+    wrong fact, so grammar violations raise here and never reach a compare.
+    """
+    claim = None
+    for i, raw in enumerate(text.splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if claim is not None:
+            raise CheckfileError(
+                f"{origin}:{i}: second checkfile line (the first is at "
+                f"line {claim[0]})\n    fix: the checkfile carries one "
+                f"line; only python3 -m tools.fe9.seal writes it")
+        claim = (i, line)
+    if claim is None:
+        raise CheckfileError(
+            f"{origin}: no checkfile line\n    fix: restore the seal; only "
+            f"python3 -m tools.fe9.seal writes {CHECKFILE_PATH}, after a "
+            f"fresh dol_check.py --relink PASS")
+    i, line = claim
+    m = _CHECKFILE_LINE.match(line)
+    if not m:
+        raise CheckfileError(
+            f"{origin}:{i}: {line!r} is not '<sha1>  <path>'\n    fix: "
+            f"restore the seal (python3 -m tools.fe9.seal)")
+    sha, sep, path = m.groups()
+    if sep != "  ":
+        raise CheckfileError(
+            f"{origin}:{i}: fields separated by {sep!r}, not exactly two "
+            f"spaces\n    fix: dtk's checkfile format is '<sha1>  <path>'")
+    if _CHECKFILE_HEX.fullmatch(sha) and sha != sha.lower():
+        raise CheckfileError(
+            f"{origin}:{i}: sha1 {sha!r} is not lowercase\n    fix: dtk "
+            f"shasum prints lowercase; restore the seal "
+            f"(python3 -m tools.fe9.seal)")
+    if not _CHECKFILE_SHA.fullmatch(sha):
+        raise CheckfileError(
+            f"{origin}:{i}: sha1 {sha!r} is not 40 lowercase hex "
+            f"characters\n    fix: restore the seal "
+            f"(python3 -m tools.fe9.seal)")
+    if path != CHECKFILE_TARGET:
+        raise CheckfileError(
+            f"{origin}:{i}: path {path!r} is not {CHECKFILE_TARGET!r}\n"
+            f"    fix: the seal attests the built DOL, the only artifact a "
+            f"relink can produce")
+    return Checkfile(Sha1(sha), path)
+
+
+def read_checkfile(root: Path) -> Checkfile | None:
+    """The sealed pin, or None when the file is absent. A malformed file
+    raises CheckfileError; callers decide whether that degrades (the model
+    reads it as an unknown seal) or refuses (the seal writer repairs it)."""
+    path = Path(root) / CHECKFILE_PATH
+    if not path.exists():
+        return None
+    return parse_checkfile_text(path.read_text(), str(path))
 
 
 def read_splits(path: Path) -> dict[str, tuple[Region, ...]]:

@@ -3,10 +3,11 @@
 Why this exists: `dtk shasum -c` output cannot carry a repair message (it
 prints only `path: FAILED` and a WARNING line). Verified empirically (U4):
 a non-DOL text file passes `dtk shasum -c`, so dtk performs a plain SHA-1
-compare with no DOL structure validation to adapt to. This wrapper keeps the
-exact same semantics (compare each `<sha1>  <path>` line of the checkfile)
-and on mismatch names the fix. Checkfile *generation* still happens via
-`dtk shasum <dol> -o` in tools/fe9/seal.py.
+compare with no DOL structure validation to adapt to. This wrapper compares
+the one line the grammar owner in tools/fe9/model/parse.py accepts, and on
+mismatch names the fix; a malformed checkfile fails with its own named fix
+instead of a compare on unreadable text. Checkfile *generation* still
+happens via `dtk shasum <dol> -o` in tools/fe9/seal.py.
 
 Invoked by the `check` rule in tools/project.py (repo-owned patch):
   $python tools/fe9/check_gate.py <checkfile> <ok-marker>
@@ -22,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.fe9 import cli
 from tools.fe9.check import obj_reference_error
+from tools.fe9.model.parse import CheckfileError, parse_checkfile_text
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMED_FIX = ("build/GFEE01/main.dol changed since seal; "
@@ -34,21 +36,19 @@ def sha1_of(path: Path) -> str:
 
 
 def check(checkfile: Path) -> list[str]:
-    failures = []
-    for raw in checkfile.read_text().splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        expected, _, rest = line.partition(" ")
-        path = Path(rest.strip())
-        if not path.exists():
-            failures.append(f"{path}: MISSING (checkfile expects sha {expected})")
-            continue
-        actual = sha1_of(path)
-        if actual != expected:
-            failures.append(
-                f"{path}: FAILED (expected {expected}, computed {actual})")
-    return failures
+    try:
+        claim = parse_checkfile_text(checkfile.read_text(), str(checkfile))
+    except CheckfileError as e:
+        # A malformed checkfile is its own named failure: its message
+        # carries the grammar fix, and no compare runs on unreadable text.
+        return [str(e)]
+    path = Path(claim.path)
+    if not path.exists():
+        return [f"{path}: MISSING (checkfile expects sha {claim.sha})"]
+    actual = sha1_of(path)
+    if actual != claim.sha:
+        return [f"{path}: FAILED (expected {claim.sha}, computed {actual})"]
+    return []
 
 
 def main(argv: list[str] | None = None) -> int:

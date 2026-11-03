@@ -15,9 +15,14 @@ from pathlib import Path
 
 from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.ids import Sha1
+from tools.fe9.model.parse import (
+    CHECKFILE_PATH,
+    CheckfileError,
+    read_checkfile,
+)
 
 DOL_PATH = "build/GFEE01/main.dol"
-SEAL_PATH = "config/GFEE01/build.sha1"
+SEAL_PATH = CHECKFILE_PATH  # parse.py owns the path; render.py uses this name
 
 
 class SealState(Enum):
@@ -54,16 +59,18 @@ class UnitVerdict(Enum):
 
 
 def seal_of(root: Path) -> Seal:
-    """Read the built DOL and the sealed SHA-1. Absent files are UNKNOWN."""
+    """Read the built DOL and the sealed SHA-1. Absent files are UNKNOWN,
+    and so is a checkfile outside its grammar: a pin nobody sealed attests
+    nothing, and the surfaces that print the seal must degrade, not crash
+    on a hand-written value the Sha1 brand happens to accept."""
     dol_path = Path(root) / DOL_PATH
-    seal_path = Path(root) / SEAL_PATH
     dol_sha = (Sha1(hashlib.sha1(dol_path.read_bytes()).hexdigest())
                if dol_path.exists() else None)
-    build_sha = None
-    if seal_path.exists():
-        parts = seal_path.read_text().split()
-        if parts:
-            build_sha = Sha1(parts[0])
+    try:
+        claim = read_checkfile(root)
+    except CheckfileError:
+        claim = None
+    build_sha = claim.sha if claim is not None else None
     if dol_sha is None or build_sha is None:
         return Seal(SealState.UNKNOWN, build_sha, dol_sha)
     state = SealState.MATCH if dol_sha == build_sha else SealState.DRIFTED
