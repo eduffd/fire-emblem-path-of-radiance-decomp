@@ -13,14 +13,24 @@ while allowing one that drops only wip.
 
 The pin lab: a commit that moves config/GFEE01/build.sha1 is refused for
 a grammatical hand sha whose cited record names a different value (the
-fleet/issue85 1ddef61 replay), for the dead values (40 zeros; the dump
-sha from config.yml's hash row), for a wip move, for adding no naming
-DECISIONS row, for a malformed line, and for citing .verify/latest.txt or
-a gate verdict.txt alone. It is accepted for a seal or dol_check record
-naming the staged value, for a gate dir cited through lane-2.txt, when a
-newer non-binding record must not shadow an older binding one, for a
-batch revert, for a merge carrying a branch's pin, and for a land replay
-whose record postdates the pin it replaces but not the HEAD that advanced.
+fleet/issue85 1ddef61 replay), for the dead values (40 zeros; the
+original DOL's own sha even when the commit co-stages a config.yml
+naming a different hash row), for a wip move with or without a staged
+naming row, for adding no naming DECISIONS row, for a malformed line,
+for citing .verify/latest.txt or a gate verdict.txt alone, for a hand
+pin value that appears in the cited record only in its orig sha1 slot
+(the positional slots, never substring matching), and for a merge that
+stages a branch pin move no DECISIONS row names. It is accepted for a
+seal or dol_check record naming the staged value, for a gate dir cited
+through lane-2.txt, when a newer non-binding record must not shadow an
+older binding one, for a batch revert, for a merge carrying a branch's
+pin, and for a land replay whose record postdates the pin it replaces
+but not the HEAD that advanced; every acceptance must print the
+build-absent skip marker, which proves the pin lanes ran and the pass
+path reached it. The recency base is probed directly: the pin-path log
+must name, with --full-history, the TREESAME merge that last wrote the
+pin into HEAD, not the older write the default simplification hides
+behind it.
 
 Every case runs against the real hook and command code through hook
 scripts pointed at this checkout, in throwaway repos (the merge_fixtures
@@ -430,6 +440,19 @@ def _tail(r: subprocess.CompletedProcess) -> str:
     return (r.stdout + r.stderr).strip()[-300:]
 
 
+def _accepted(r: subprocess.CompletedProcess, problems: list[str]) -> None:
+    """An accepted pin commit only means the pin lanes ran and the pass
+    path reached its end: the lab repo has no build/, so every accepted
+    Verdict: pass ends at the build-absent skip, and that marker in the
+    hook output distinguishes the acceptance from a commit the pin
+    lanes never saw (git routes the commit-msg hook's stdout into the
+    commit's stderr, measured at the lab)."""
+    if r.returncode != 0:
+        problems.append(f"the pin commit was refused: {_tail(r)}")
+    elif "deferring the verdict to CI" not in r.stderr:
+        problems.append("no CI-defer skip marker in the hook output")
+
+
 def _pin_pass_unbound(root: Path) -> tuple[bool, str]:
     """1ddef61 replayed: a grammatical hand sha and a naming row, but the
     cited record attests the old sealed value, not the staged one."""
@@ -455,9 +478,13 @@ def _pin_pass_bound_seal(root: Path) -> tuple[bool, str]:
     r = _pin_commit(root, _pin_line(_SEALED),
                     f"seal the lab pin\n\nVerdict: pass ({cite})",
                     _pin_row(f"sealed {_SEALED}"))
-    if r.returncode == 0:
-        return True, "ok  pin pass bound (seal record): accepted"
-    return False, f"RED  pin pass bound (seal record): {_tail(r)}"
+    problems = []
+    _accepted(r, problems)
+    if problems:
+        return False, ("RED  pin pass bound (seal record): "
+                       + "; ".join(problems))
+    return True, ("ok  pin pass bound (seal record): accepted with the "
+                  "CI-defer skip")
 
 
 def _pin_pass_bound_dolcheck(root: Path) -> tuple[bool, str]:
@@ -468,9 +495,13 @@ def _pin_pass_bound_dolcheck(root: Path) -> tuple[bool, str]:
     r = _pin_commit(root, _pin_line(_SEALED),
                     f"seal via a dol_check record\n\nVerdict: pass ({cite})",
                     _pin_row(f"sealed {_SEALED}"))
-    if r.returncode == 0:
-        return True, "ok  pin pass bound (dol_check record): accepted"
-    return False, f"RED  pin pass bound (dol_check record): {_tail(r)}"
+    problems = []
+    _accepted(r, problems)
+    if problems:
+        return False, ("RED  pin pass bound (dol_check record): "
+                       + "; ".join(problems))
+    return True, ("ok  pin pass bound (dol_check record): accepted with "
+                  "the CI-defer skip")
 
 
 def _pin_zero(root: Path) -> tuple[bool, str]:
@@ -488,6 +519,10 @@ def _pin_zero(root: Path) -> tuple[bool, str]:
 
 
 def _pin_wip(root: Path) -> tuple[bool, str]:
+    """Both wip shapes refuse with the wip-rule text: wip with a staged
+    naming row, and wip with no row at all (the naming refusal's fix
+    line would suggest appending a row that can never let wip carry the
+    pin)."""
     _lab_pin(root)
     before = _head(root)
     r = _pin_commit(root, _pin_line(_HAND_PIN),
@@ -495,11 +530,23 @@ def _pin_wip(root: Path) -> tuple[bool, str]:
                     _pin_row(f"sealed {_HAND_PIN}"))
     problems = []
     _refused(r, problems, "wip cannot move")
+    # the refused first attempt leaves its naming row staged; shape two
+    # must carry no naming row at all, in the index or on disk
+    _git(root, "restore", "--staged", "--", "DECISIONS.tsv")
+    _git(root, "restore", "--", "DECISIONS.tsv")
+    r2 = _pin_commit(root, _pin_line(_HAND_PIN),
+                     "scratch the pin with no row\n\n"
+                     "Verdict: wip (lab pin scratch)")
+    _refused(r2, problems, "wip cannot move")
+    if "adds no DECISIONS row" in r2.stdout + r2.stderr:
+        problems.append("the naming lane refused the rowless wip move "
+                        "before the wip rule")
     if _head(root) != before:
         problems.append("HEAD moved despite the refusal")
     if problems:
         return False, "RED  pin wip: " + "; ".join(problems)
-    return True, "ok  pin wip: a wip trailer cannot move the seal"
+    return True, ("ok  pin wip: both wip shapes refused with the wip-rule "
+                  "text, not the naming-lane text")
 
 
 def _pin_no_new_row(root: Path) -> tuple[bool, str]:
@@ -565,11 +612,12 @@ def _pin_gate_dir(root: Path) -> tuple[bool, str]:
     r2 = _pin_commit(
         root, _pin_line(_SEALED),
         "gate dir, binds via lane 2\n\nVerdict: pass (.verify/gate-lab)")
-    if r2.returncode != 0:
-        return False, ("RED  pin gate dir: the dir citation was refused: "
-                       + _tail(r2))
+    _accepted(r2, problems)
+    if problems:
+        return False, "RED  pin gate dir: " + "; ".join(problems)
     return True, ("ok  pin gate dir: verdict.txt alone refused with "
-                  "lane-2.txt named; the dir citation accepted")
+                  "lane-2.txt named; the dir citation accepted with the "
+                  "CI-defer skip")
 
 
 def _pin_shadowing(root: Path) -> tuple[bool, str]:
@@ -584,11 +632,14 @@ def _pin_shadowing(root: Path) -> tuple[bool, str]:
                     "seal under a newer non-binding record\n\n"
                     f"Verdict: pass ({cite_b} {cite_a})",
                     _pin_row(f"sealed {_SEALED}"))
-    if r.returncode != 0:
-        return False, ("RED  pin shadowing: the newer non-binding record "
-                       f"shadowed the binding one: {_tail(r)}")
+    problems = []
+    _accepted(r, problems)
+    if problems:
+        return False, ("RED  pin shadowing: " + "; ".join(problems)
+                       + "; the newer non-binding record may have shadowed "
+                       "the binding one")
     return True, ("ok  pin shadowing: best-by-mtime sees only records that "
-                  "name the value")
+                  "name the value, accepted with the CI-defer skip")
 
 
 def _pin_dead_value(root: Path) -> tuple[bool, str]:
@@ -616,18 +667,22 @@ def _pin_batch_revert(root: Path) -> tuple[bool, str]:
     a = _pin_commit(root, _pin_line(_SEALED),
                     f"seal\n\nVerdict: pass ({cite1})",
                     _pin_row(f"sealed {_SEALED}"))
-    if a.returncode != 0:
-        return False, ("RED  pin batch revert: the first seal was refused: "
-                       + _tail(a))
+    problems = []
+    _accepted(a, problems)
+    if problems:
+        return False, ("RED  pin batch revert: the first seal: "
+                       + "; ".join(problems))
     cite2 = _lab_record(root, "seal-b.txt", _seal_record(_SEALED, _PRIOR))
     b = _pin_commit(root, _pin_line(_PRIOR),
                     "revert the batch: re-seal to the prior value\n\n"
                     f"Verdict: pass ({cite2})",
                     _pin_row(f"reverted to {_PRIOR}"))
-    if b.returncode != 0:
-        return False, f"RED  pin batch revert: {_tail(b)}"
+    _accepted(b, problems)
+    if problems:
+        return False, "RED  pin batch revert: " + "; ".join(problems)
     return True, ("ok  pin batch revert: the prior value re-sealed with a "
-                  "fresh row and record")
+                  "fresh row and record, both accepted with the CI-defer "
+                  "skip")
 
 
 def _pin_forgery_limit(root: Path) -> tuple[bool, str]:
@@ -642,23 +697,29 @@ def _pin_forgery_limit(root: Path) -> tuple[bool, str]:
     r = _pin_commit(root, _pin_line(_SEALED),
                     f"planted evidence\n\nVerdict: pass ({cite})",
                     _pin_row(f"sealed {_SEALED}"))
-    if r.returncode != 0:
-        return False, ("RED  pin forgery limit: the planted record was "
-                       "refused, but no local lane can attest provenance: "
-                       + _tail(r))
-    return True, ("ok  pin forgery limit: a planted record passes locally; "
-                  "attestation stays with CI and reviewers")
+    problems = []
+    _accepted(r, problems)
+    if problems:
+        return False, ("RED  pin forgery limit: a planted record must pass "
+                       "locally, no local lane attests provenance: "
+                       + "; ".join(problems))
+    return True, ("ok  pin forgery limit: a planted record passes locally "
+                  "with the CI-defer skip; attestation stays with CI and "
+                  "reviewers")
 
 
-def _pin_branch_commit(root: Path) -> None:
+def _pin_branch_commit(root: Path) -> subprocess.CompletedProcess:
     """An accepted pin commit on a side branch: the branch author's own
-    machine, record present."""
+    machine, record present. The returned commit is the lab's visible
+    acceptance: land's own replay swallows the commit hook's stdout
+    into land, so this is where a land-replay lab can see the skip."""
     cite = _lab_record(root, "seal-side.txt", _seal_record(_PRIOR, _SEALED))
     _git(root, "checkout", "-q", "-b", "side")
     r = _pin_commit(root, _pin_line(_SEALED),
                     f"seal side pin\n\nVerdict: pass ({cite})",
                     _pin_row(f"sealed {_SEALED}"))
     assert r.returncode == 0, r.stderr
+    return r
 
 
 def _main_moves_ahead(root: Path) -> None:
@@ -680,16 +741,22 @@ def _pin_merge(root: Path) -> tuple[bool, str]:
     first-parent diff, and the branch's appended DECISIONS row must read
     as an added line for the merge."""
     _lab_pin(root)
-    _pin_branch_commit(root)
+    side = _pin_branch_commit(root)
     _git(root, "checkout", "-q", "main")
     _main_moves_ahead(root)
     m = _git(root, "merge", "--no-ff", "-m",
              "merge side: carries the pin\n\nVerdict: pass "
              "(.verify/seal-side.txt)", "side")
     problems = []
+    if "deferring the verdict to CI" not in side.stderr:
+        problems.append("the branch pin acceptance printed no CI-defer "
+                        "skip marker")
     if m.returncode != 0:
         problems.append(f"the merge was refused: {_tail(m)}")
     else:
+        if "deferring the verdict to CI" not in m.stdout + m.stderr:
+            problems.append("the merge acceptance printed no CI-defer "
+                            "skip marker")
         if len(_git(root, "rev-list", "--parents", "-n", "1",
                     "HEAD").stdout.split()) < 3:
             problems.append("HEAD is not a merge commit")
@@ -708,11 +775,14 @@ def _pin_land_replay(root: Path) -> tuple[bool, str]:
     pin being replaced, not HEAD's own commit time; with no pin in HEAD's
     history the leg is vacuous."""
     _lab_pin(root)
-    _pin_branch_commit(root)
+    side = _pin_branch_commit(root)
     _git(root, "checkout", "-q", "main")
     _main_moves_ahead(root)
     lr = _tool(root, "land", "side")
     problems = []
+    if "deferring the verdict to CI" not in side.stderr:
+        problems.append("the branch pin acceptance printed no CI-defer "
+                        "skip marker")
     if lr.returncode != 0:
         problems.append(f"land refused the replayed pin pick: {_tail(lr)}")
     else:
@@ -723,6 +793,148 @@ def _pin_land_replay(root: Path) -> tuple[bool, str]:
         return False, "RED  pin land replay: " + "; ".join(problems)
     return True, ("ok  pin land replay: the record postdates the pin it "
                   "replaces; the later HEAD does not disqualify it")
+
+
+def _pin_substring_trap(root: Path) -> tuple[bool, str]:
+    """The case that forces the positional-slot rule to discriminate end
+    to end: a well-formed hand pin that is no dead value, a fresh naming
+    row, and a dol_check-format record that mentions the staged value
+    only inside its orig sha1 slot, the build sha1 slot naming a
+    different (sealed) value. The evidence lane must refuse naming the
+    staged value; substring matching would have accepted it."""
+    _lab_pin(root)
+    cite = _lab_record(root, "dol-check-lab.txt",
+                       _dolcheck_record(_SEALED, orig_sha=_HAND_PIN))
+    r = _pin_commit(root, _pin_line(_HAND_PIN),
+                    f"pin the orig-slot value\n\nVerdict: pass ({cite})",
+                    _pin_row(f"sealed {_HAND_PIN}"))
+    problems = []
+    _refused(r, problems, _HAND_PIN, "names that value",
+             "no .verify/ record on this machine names it")
+    if problems:
+        return False, "RED  pin substring trap: " + "; ".join(problems)
+    return True, ("ok  pin substring trap: a value named only in the "
+                  "record's orig slot is refused by the evidence lane")
+
+
+def _pin_dead_value_co_staged(root: Path) -> tuple[bool, str]:
+    """The dead-value set does not follow the commit: co-staging a
+    config.yml whose hash row names a different value must not steer the
+    class-L refusal away from the original DOL's own sha (the union
+    carries worktree.DUMP_SHA; a build-less host's pass path never
+    reaches configure, so this hook leg is the only refusal before CI)."""
+    _lab_pin(root)
+    cite = _lab_record(root, "dol-check-lab.txt", _dolcheck_record(_DUMP_SHA))
+    (root / "config/GFEE01/config.yml").write_text(f"hash: {_SEALED}\n")
+    (root / _PIN_PATH).write_text(_pin_line(_DUMP_SHA))
+    with (root / "DECISIONS.tsv").open("a") as f:
+        f.write(_pin_row(f"sealed {_DUMP_SHA}"))
+    _git(root, "add", "--", "DECISIONS.tsv", _PIN_PATH,
+         "config/GFEE01/config.yml")
+    r = _git(root, "commit", "-m",
+             "pin the orig sha while co-staging a steered hash row\n\n"
+             f"Verdict: pass ({cite})")
+    problems = []
+    _refused(r, problems, "original DOL file's own sha")
+    if problems:
+        return False, "RED  pin dead value co-staged: " + "; ".join(problems)
+    return True, ("ok  pin dead value co-staged: the dump sha stays dead "
+                  "while the staged hash row names another value")
+
+
+def _pin_merge_no_row(root: Path) -> tuple[bool, str]:
+    """The refusal side of the merge interaction: a branch moved the pin
+    with no DECISIONS row at all (its machine ran no hook: the
+    per-clone-hooks residual), and main's merge commit staging that pin
+    is refused for the missing naming row."""
+    _lab_pin(root)
+    cite = _lab_record(root, "seal-side.txt", _seal_record(_PRIOR, _SEALED))
+    _git(root, "checkout", "-q", "-b", "side")
+    # --no-verify reproduces the residual class being probed: a pin move
+    # that can only be judged as the merge stages it.
+    (root / _PIN_PATH).write_text(_pin_line(_SEALED))
+    _git(root, "add", "--", _PIN_PATH)
+    s = _git(root, "commit", "-q", "--no-verify",
+             "-m", "side re-pins with no row")
+    assert s.returncode == 0, s.stderr
+    _git(root, "checkout", "-q", "main")
+    before = _head(root)
+    m = _git(root, "merge", "--no-ff", "-m",
+             "merge side: the pin move with no row\n\nVerdict: pass "
+             "(.verify/seal-side.txt)", "side")
+    problems = []
+    _refused(m, problems, "adds no DECISIONS row", _SEALED)
+    if _head(root) != before:
+        problems.append("HEAD moved despite the refusal")
+    if problems:
+        return False, "RED  pin merge no row: " + "; ".join(problems)
+    return True, ("ok  pin merge no row: the merge commit refused; a "
+                  "branch pin move no row names cannot enter main")
+
+
+def _pin_base_time_probe(root: Path) -> int | None:
+    """The hook's recency base computed out of band: no trailer exposes
+    it, and this case is about the log query's writer, not about an
+    acceptance."""
+    r = subprocess.run(
+        [sys.executable, "-c",
+         "from pathlib import Path\n"
+         "from tools.fe9.commits import _pin_base_time\n"
+         "base = _pin_base_time(Path.cwd())\n"
+         "print('' if base is None else base)"],
+        cwd=str(root), capture_output=True, text=True, check=False,
+        env=_env())
+    assert r.returncode == 0, r.stderr
+    return int(r.stdout.strip()) if r.stdout.strip() else None
+
+
+def _pin_base_time_full_history(root: Path) -> tuple[bool, str]:
+    """The recency base names the commit that last wrote the pin into
+    HEAD's history, and default history simplification hides a TREESAME
+    merge: main writes the pin, the branch re-pins it, the merge takes
+    the branch value (TREESAME to the branch side), and the plain query
+    names the branch write while the merge is the last writer into HEAD.
+    Live measurement in the main checkout: the plain query named
+    e08462c8 at ct 1791940327 while --full-history named merge
+    206597d7 at ct 1791940641. The base the hook compares against must
+    be the merge's."""
+    _lab_pin(root)
+    cite_main = _lab_record(root, "seal-lab.txt",
+                            _seal_record(_PRIOR, _SEALED))
+    w = _pin_commit(root, _pin_line(_SEALED),
+                    f"main writes the pin\n\nVerdict: pass ({cite_main})",
+                    _pin_row(f"sealed {_SEALED}"))
+    if w.returncode != 0:
+        return False, ("RED  pin base-time full-history: main's pin write "
+                       "refused: " + _tail(w))
+    cite_side = _lab_record(root, "seal-side.txt",
+                            _seal_record(_SEALED, _HAND_PIN))
+    _git(root, "checkout", "-q", "-b", "side")
+    s = _pin_commit(root, _pin_line(_HAND_PIN),
+                    f"side re-pins\n\nVerdict: pass ({cite_side})",
+                    _pin_row(f"sealed {_HAND_PIN}"))
+    if s.returncode != 0:
+        return False, ("RED  pin base-time full-history: side's re-pin "
+                       "refused: " + _tail(s))
+    side_ct = int(_git(root, "log", "-1", "--format=%ct", "HEAD").stdout)
+    _git(root, "checkout", "-q", "main")
+    time.sleep(1.1)
+    m = _git(root, "merge", "--no-ff", "-m",
+             "merge side: takes the branch pin with its row\n\n"
+             "Verdict: pass (.verify/seal-side.txt)", "side")
+    if m.returncode != 0:
+        return False, ("RED  pin base-time full-history: the merge "
+                       "refused: " + _tail(m))
+    merge_ct = int(_git(root, "log", "-1", "--format=%ct", "HEAD").stdout)
+    _main_moves_ahead(root)
+    got = _pin_base_time_probe(root)
+    if got != merge_ct:
+        return False, (f"RED  pin base-time full-history: the pin-path log "
+                       f"names ct {got}, not the merge's {merge_ct} (the "
+                       f"branch write sat at {side_ct}): the default "
+                       "simplification hid the TREESAME merge")
+    return True, ("ok  pin base-time full-history: --full-history names "
+                  "the merge that last wrote the pin into HEAD")
 
 
 def run() -> int:
@@ -755,6 +967,10 @@ def run() -> int:
         ("pin-forgery-limit", _pin_forgery_limit, ()),
         ("pin-merge", _pin_merge, ()),
         ("pin-land-replay", _pin_land_replay, ()),
+        ("pin-substring-trap", _pin_substring_trap, ()),
+        ("pin-dead-value-co-staged", _pin_dead_value_co_staged, ()),
+        ("pin-merge-no-row", _pin_merge_no_row, ()),
+        ("pin-base-time-full-history", _pin_base_time_full_history, ()),
     )
     ok = True
     lines = []

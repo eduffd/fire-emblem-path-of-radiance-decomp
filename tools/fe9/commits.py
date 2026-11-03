@@ -41,16 +41,22 @@ The refusals beyond the trailer grammar, all named with their fix:
     anyway). The fleet/issue85 probe (1ddef61, 27b335a) ran its whole
     bypass through exactly that skip. The staged line must parse through
     the checkfile grammar owner and avoid the dead values (40 zeros, and
-    config.yml's hash row: the original DOL's own sha, unreachable by any
-    relink, class L, DECISIONS row 84). A wip label cannot move the pin
-    at all. A pass move must add a DECISIONS row naming the staged value
+    the original DOL's own sha, unreachable by any relink, class L,
+    DECISIONS row 84: worktree.py's constant, unioned with the config.yml
+    hash row the commit stages, so co-staging a changed hash row steers
+    nothing). A wip label cannot move the pin at all, judged before the
+    naming lane: no DECISIONS row can ever let wip carry the pin. A pass
+    move must add a DECISIONS row naming the staged value
     (a HEAD row naming it is not enough: the probe re-pinned under rows
     that named old seals), and must cite a .verify/ record that holds a
     PASS marker and names the staged value in a positional slot in the
     same file: dol_check's `build sha1 <sha>` (never the `orig sha1`
     token beside it) or seal's `<old> -> <new>`. The binding record must
-    postdate the commit that wrote the pin being replaced, not HEAD's
-    own commit time (the P8 class: the gate skipped at a large landing;
+    postdate the commit that wrote the pin being replaced (found with
+    git log --full-history: a TREESAME merge that last wrote the value
+    into HEAD is that writer, while the plain query names the older
+    write the simplification hides behind the merge), not HEAD's own
+    commit time (the P8 class: the gate skipped at a large landing;
     a record attests the value it names, not any other)
   - the `pass` and `wip` checks verify the STAGED tree: ninja, configure,
     and the lanes read the working tree, so any tracked path whose disk
@@ -339,20 +345,32 @@ def staged_pin_move(root: Path, staged: list[str]) -> PinMove | None:
 
 
 def _dead_pin_values(root: Path) -> tuple[str, ...]:
-    """The dead-value source for the hook: the config.yml hash row, read
-    from the index when the commit touches it and from HEAD otherwise, so
-    the judge reads the tree the commit carries rather than the disk the
-    machine happens to hold (the same source build_sha1_check parses at
-    configure time). A broken config.yml contributes no dead value;
-    config_yml_check names that separately."""
+    """The dead-value source for the hook: the original DOL's own sha
+    (worktree.py owns that constant, the class L of DECISIONS row 84)
+    unioned with the config.yml hash row, that row read from the index
+    when the commit touches it and from HEAD otherwise, so the judge
+    reads the tree the commit carries rather than the disk the machine
+    happens to hold (the same source build_sha1_check parses at
+    configure time). The union is load-bearing: co-staging a changed
+    hash row must not steer the class-L refusal away from the real dump
+    sha, and a build-less host's pass path never reaches configure, so
+    this hook leg is the only refusal before CI. A broken config.yml
+    contributes only the constant; config_yml_check names that
+    separately."""
+    from tools.fe9 import worktree  # the dump identity's owner;
+    # function-local keeps the import cycle-free (worktree.py imports
+    # commits; the check.py:98 idiom)
     text = (staged_file(root, "config/GFEE01/config.yml")
             or head_file(root, "config/GFEE01/config.yml") or "")
     try:
         yml = parse_config_yml_text(text)
     except ConfigError:
-        return ()
+        return (worktree.DUMP_SHA,)
+    dead = {worktree.DUMP_SHA}
     dump = str(yml.get("hash", "")).strip()
-    return (dump,) if dump else ()
+    if dump:
+        dead.add(dump)
+    return tuple(sorted(dead))
 
 
 def _record_names(text: str, sha: str) -> bool:
@@ -386,11 +404,18 @@ def _pin_base_time(root: Path) -> int | None:
     for a re-seal cannot predate the seal state it replaces; HEAD may
     have advanced for reasons that have nothing to do with the pin, and
     the lab probes pin-land-replay and pin-merge show a truthful record
-    refused under the HEAD-time base. With no pin anywhere in HEAD's
-    history nothing is being replaced and the leg is vacuous (the
-    introduction case, and a replay onto a pin-free main)."""
-    r = _git(root, "log", "-1", "--format=%ct", "HEAD", "--",
-             inputs.PIN_PATH)
+    refused under the HEAD-time base. The query runs --full-history:
+    default history simplification names the write a TREESAME merge
+    hides behind it, while the merge itself is the commit that last
+    wrote the value HEAD carries (measured on main's HEAD: the plain
+    query names e08462c8 at ct 1791940327, --full-history names the
+    merge 206597d7 at ct 1791940641; the lab probe
+    pin-base-time-full-history mirrors that shape). With no pin
+    anywhere in HEAD's history nothing is being replaced and the leg is
+    vacuous (the introduction case, and a replay onto a pin-free
+    main)."""
+    r = _git(root, "log", "--full-history", "-1", "--format=%ct", "HEAD",
+             "--", inputs.PIN_PATH)
     if r.returncode != 0 or not r.stdout.strip().isdigit():
         return None
     return int(r.stdout.strip())
@@ -417,8 +442,10 @@ def naming_row_error(root: Path, new_sha: str) -> str | None:
 def pin_wip_error(new_sha: str) -> str:
     """The wip rule: a self-declared unverified label cannot move the
     seal at all. The probe moved the pin under wip with no evidence, and
-    a pin move needs no build to judge, so this fires on every
-    machine."""
+    a pin move needs no build to judge, so this fires on every machine.
+    The hook judges it before the naming lane: no DECISIONS row can
+    ever make a wip pin move legal, so a naming refusal first would
+    advertise a fix that cannot work."""
     return ("Verdict: wip rejected: wip cannot move "
             f"{inputs.PIN_PATH} to {new_sha}; the seal travels only with "
             f"a cited relink verdict\n    fix: {_SEAL_FIX}, then commit "
@@ -710,13 +737,17 @@ def hook(root: Path, msg_file: str) -> int:
             return 1
         new_sha = move.sha
         assert new_sha is not None  # checkfile_text_errors parsed first
+        if kind == "wip":
+            # before the naming lane: no DECISIONS row can ever let wip
+            # carry the pin, so a naming refusal (whose fix line
+            # suggests appending a row) is the wrong diagnosis for a
+            # wip move
+            print(f"commit-msg hook: {pin_wip_error(new_sha)}",
+                  file=sys.stderr)
+            return 1
         err = naming_row_error(root, new_sha)
         if err:
             print(f"commit-msg hook: {err}", file=sys.stderr)
-            return 1
-        if kind == "wip":
-            print(f"commit-msg hook: {pin_wip_error(new_sha)}",
-                  file=sys.stderr)
             return 1
         err = pin_evidence_error(root, detail, new_sha)
         if err:
