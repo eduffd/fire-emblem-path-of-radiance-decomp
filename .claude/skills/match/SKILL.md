@@ -49,7 +49,10 @@ at link time.
   `config.libs` (runtime code is `"sdk"`, game code `"game"`). Per-lib flag
   changes need a `DECISIONS.tsv` row.
 - Run `python3 configure.py && ninja`. Green is the normal state; a CHECK
-  failure names its fix (verify, then re-seal with `python3 -m tools.fe9.seal`).
+  failure names one fix per half: pin drift since the seal (verify, then
+  re-seal with `python3 -m tools.fe9.seal`), or a linked image that stopped
+  matching orig (the identity half never advises re-seal; a changed dump is
+  re-staged with `python3 -m tools.fe9.worktree provision --dol <file>`).
 - After the first trial object compiles, probe its shape:
   `python3 -m tools.fe9.shape_check build/GFEE01/src/<path>.o <unit-name>`.
   `off` names the first unmatched DOL function — wrong vintage or flags

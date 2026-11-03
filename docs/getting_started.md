@@ -20,8 +20,13 @@ See [Dependencies](dependencies.md) first.
     dtk shasum orig/[GAMEID]/sys/main.dol orig/[GAMEID]/files/*.rel -o config/[GAMEID]/build.sha1
     ```
 
-    In this repo the file is sealed, not hand-generated: after a relink PASS,
-    `python3 -m tools.fe9.seal` writes it (see `docs/gate.md`).
+    In this repo the file is sealed, not hand-generated (issue #85; DECISIONS
+    rows 1054-1055). After a relink PASS, `python3 -m tools.fe9.seal` writes
+    it (see `docs/gate.md`). A hand-written pin cannot pass: `configure.py`
+    refuses values no relink can produce (the dump sha, forty zeros), the
+    CHECK edge compares the linked DOL's loaded image to the dump's image as
+    well as to the pin, and the commit hook binds any pin move to a new
+    DECISIONS row plus a `.verify/` record whose slot names the same value.
 
 6. Modify the paths in `config/[GAMEID]/build.sha1` to point to the `build` directory instead of `orig`. The DOL will be built at `build/[GAMEID]/main.dol`, and modules will be built at `build/[GAMEID]/[module_name]/[module_name].rel`.
 
