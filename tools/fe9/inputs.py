@@ -18,15 +18,21 @@ constants were deleted in favor of this module).
 import sys
 
 from tools.fe9 import cli
+from tools.fe9.model.parse import CHECKFILE_PATH
 
 CONTENT_DIRS = ("src/", "include/")
 CONTENT_FILES = ("config/GFEE01/splits.txt",)
+
+# The seal path, one constant shared with the checkfile grammar owner
+# (the hand-synced literal this folds; configure.py derives the same path
+# from config.version when it generates the ninja check rule).
+PIN_PATH = CHECKFILE_PATH
 
 BUILD_INPUT_FILES = CONTENT_FILES + (
     "config/GFEE01/symbols.txt",
     "config/GFEE01/units.toml",
     "config/GFEE01/config.yml",
-    "config/GFEE01/build.sha1",
+    PIN_PATH,
     "configure.py",
 )
 
