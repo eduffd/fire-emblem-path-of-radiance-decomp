@@ -13,11 +13,14 @@ from pathlib import Path
 from tools.fe9 import decisions, dol
 from tools.fe9.model.ids import Region
 from tools.fe9.model.parse import (
+    CHECKFILE_PATH,
+    CheckfileError,
     ConfigError,
     ParseError,
     auto_regions,
     is_vintage,
     load_annotations,
+    parse_checkfile_text,
     parse_unclaimable_range,
     read_config_yml,
     read_splits,
@@ -130,6 +133,66 @@ def config_yml_check(root: Path) -> list[str]:
             f".comment 0x0b, so the version is byte-verified (DECISIONS "
             f"row 88); restore it")
     return errors
+
+
+_ZERO_SHA = "0" * 40
+
+
+def checkfile_text_errors(text: str,
+                          dead_values: tuple[str, ...] = ()) -> list[str]:
+    """The pin line, text in, errors out. The grammar is model/parse.py's;
+    this adds the dead values: shas no relink can ever write. The dump
+    sha1 is the class L of DECISIONS row 84: the linker emits the loaded
+    image, and the disc tail after it is not linker output, so the
+    original DOL file's own sha is unreachable. Forty zeros is the
+    deleted-pin and probe shape. Two invariants, deliberately negative:
+    this reads no DOL bytes (a perfect never-built sha passes, and the
+    check must not pretend otherwise), and grammar plus a live-looking
+    value is not attestation: provenance closes at the seal's relink
+    precondition and the commit hook's evidence binding, never here.
+    """
+    try:
+        claim = parse_checkfile_text(text)
+    except CheckfileError as e:
+        return [str(e)]
+    errors = []
+    if claim.sha == _ZERO_SHA:
+        errors.append(
+            f"{CHECKFILE_PATH} pins 40 zeros, a sha1 no linked DOL has "
+            f"ever had\n    fix: dol_check.py --relink; if PASS, re-seal "
+            f"(python3 -m tools.fe9.seal)")
+    for dead in dead_values:
+        if claim.sha == dead and claim.sha != _ZERO_SHA:
+            errors.append(
+                f"{CHECKFILE_PATH} pins {dead}, the original DOL file's "
+                f"own sha. A relink can never produce it. The linker "
+                f"emits the loaded image; the disc's tail after it is not "
+                f"linker output (class L, DECISIONS row 84)\n"
+                f"    fix: dol_check.py --relink; if PASS, re-seal "
+                f"(python3 -m tools.fe9.seal)")
+    return errors
+
+
+def build_sha1_check(root: Path) -> list[str]:
+    """config/GFEE01/build.sha1 at edit time: the file must exist, parse,
+    and pin a value a relink could produce. The dead-value source is the
+    root's own config.yml hash row, parsed from the file that carries it
+    rather than imported as a constant, so a synthetic fixture root is
+    self-contained. A broken config.yml is config_yml_check's to name;
+    this check simply runs without that dead value until it reads."""
+    path = root / CHECKFILE_PATH
+    if not path.exists():
+        return [
+            f"{CHECKFILE_PATH}: missing\n    fix: the CHECK edge needs "
+            f"the seal; dol_check.py --relink; if PASS, re-seal (python3 "
+            f"-m tools.fe9.seal)"]
+    try:
+        yml = read_config_yml(root)
+    except ConfigError:
+        yml = {}
+    dump = str(yml.get("hash", "")).strip()
+    dead = (dump,) if dump else ()
+    return checkfile_text_errors(path.read_text(), dead)
 
 
 def obj_reference_error(root: Path) -> str | None:
@@ -463,7 +526,9 @@ def validate(config, root: Path) -> None:
     unvalidated exception), or a repo fact it must carry (dump sha1, the
     four paths, .comment version 11; F21(f)),
     (16) a symbols.txt row outside the grammar o2dol and status parse
-    (F21(d)).
+    (F21(d)),
+    (17) a config/GFEE01/build.sha1 line outside dtk's grammar, or a pin
+    equal to a sha no relink can produce (class L, DECISIONS row 84).
     """
     try:
         splits = read_splits(root / "config/GFEE01/splits.txt")
@@ -476,7 +541,7 @@ def validate(config, root: Path) -> None:
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
     rows = decisions.load(root)
     errors = (symbols_comment_lines(root) + symbols_grammar_check(root)
-              + config_yml_check(root)
+              + config_yml_check(root) + build_sha1_check(root)
               + decisions.full_errors(root, ann, rows))
     for w in decisions.near_dup_warnings(rows):
         print(f"WARNING: {w}")

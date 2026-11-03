@@ -15,6 +15,10 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            shift_jis pin at the configure.py flip site could be flipped or
            deleted with no refusal (wibo cannot load sjiswrap.exe, so a
            shift_jis build dies in the wrapper)
+  checkfile config/GFEE01/build.sha1 was hand-writable to any value and
+           configure stayed green (issue #85). parse owns the line grammar;
+           this refuses a pin no relink can produce (the dump sha, class L
+           DECISIONS row 84; forty zeros) and an absent pin
   ctors    carve coverage scanned only .fn headers, so a dropped .ctors
            block escaped it; block bytes must equal the unit's .ctors rows,
            and a non-code section with no row is refused
@@ -182,6 +186,47 @@ def check_config():
     return ("tab indent, duplicate key, orphan item, and a junk row refused "
             "by name; wrong sha1/version/path refused; the live config.yml "
             "is clean")
+
+
+def check_checkfile():
+    """The pin line joins the edit-time set. The ten grammar shapes are
+    pinned in model-fixtures (parse owns them); this case owns the
+    attestation half: a pin equal to a sha no relink can produce is refused
+    at configure, and the file is never optional. Grammar plus a perfect
+    value is deliberately not attestation: a hand-typed correct sha passes
+    here by design (the provenance legs close at the seal and the commit
+    hook), and this check reads no DOL bytes to pretend otherwise."""
+    from tools.fe9.model.parse import CHECKFILE_PATH, CHECKFILE_TARGET
+
+    dump_sha = "6c03eb837fdd77c3382e899a532d3225604f0005"
+    with tempfile.TemporaryDirectory() as d:
+        root = _root(Path(d), config=_cfg())
+        pin = root / CHECKFILE_PATH
+        errors = check.build_sha1_check(root)
+        _require(any(CHECKFILE_PATH in e and "missing" in e for e in errors),
+                 f"an absent pin was accepted: {errors}")
+        pin.write_text("junk not a line\n")
+        errors = check.build_sha1_check(root)
+        _require(any("not '<sha1>  <path>'" in e for e in errors),
+                 f"a malformed pin was accepted: {errors}")
+        pin.write_text(f"{dump_sha}  {CHECKFILE_TARGET}\n")
+        errors = check.build_sha1_check(root)
+        _require(any(dump_sha in e and "row 84" in e for e in errors),
+                 f"the unreachable orig-dump pin was accepted: {errors}")
+        pin.write_text(f"{'0' * 40}  {CHECKFILE_TARGET}\n")
+        errors = check.build_sha1_check(root)
+        _require(any("40 zeros" in e for e in errors),
+                 f"a zero pin was accepted: {errors}")
+        pin.write_text(f"{'1' * 40}  {CHECKFILE_TARGET}\n")
+        _require(not check.build_sha1_check(root),
+                 f"a perfect pin on a root with no build dir was refused: "
+                 f"{check.build_sha1_check(root)}")
+    live = check.build_sha1_check(REPO)
+    _require(not live, f"the live pin fails its own check: {live}")
+    return ("absent, malformed, dump-sha (class L, row 84), and 40-zero "
+            "pins refused at edit time; a perfect never-built sha passes on "
+            "a synthetic root with no build dir, so the check reads no DOL "
+            "bytes; the live pin is clean")
 
 
 def _mutated_configure(tmp: Path, old: str, new: str):
@@ -383,6 +428,7 @@ FIXTURES = [
     ("units", check_units),
     ("symbols", check_symbols),
     ("config", check_config),
+    ("checkfile", check_checkfile),
     ("flip", check_flip),
     ("ctors", check_ctors),
     ("obj", check_obj),
