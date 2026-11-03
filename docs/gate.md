@@ -60,6 +60,28 @@ python3 -m tools.fe9.seal
 After sealing, bare `ninja` is green on an unchanged tree and fails with the
 named fix on any real DOL drift.
 
+The CHECK edge carries two halves, each failed half printing exactly one fix
+line. The pin half is the SHA-1 compare above: drift of the linked DOL from
+the sealed value. The identity half compares the linked DOL's loaded image
+against `orig/GFEE01/sys/main.dol` through the `documented_diffs` set in
+units.toml; orig's DOL is an implicit input of the edge, so a swapped or
+re-provisioned dump re-runs CHECK. The identity fix never advises re-seal
+(that advice is how class L became permanent red, DECISIONS row 84): it
+names `python3 -m tools.fe9.worktree provision --dol <file>` for a changed
+dump, and `dol_check.py --relink` for the byte diagnostic. Green now means
+the on-disk image equals orig's, not that these sources produced it;
+`dol_check.py --relink` with gate lane 2 stays the only accept verdict
+(issue #85, DECISIONS rows 1054-1055).
+
+A pin move also stops riding commits cheaply. The commit-msg hook judges
+every staged pin move before the wip/pass split and before the
+ninja-or-build-absent skip, so dumpless machines judge it too: the move
+needs a DECISIONS row ADDED by that commit naming the new value, and a
+cited run-stamped `.verify/` record naming the same value in a positional
+slot (`build sha1 <new>` from dol_check, or `<old> -> <new>` from seal).
+`Verdict: wip` can never move `build.sha1`, and `.verify/latest.txt` is
+refused by name.
+
 ## The workflow
 
 1. Land the batch (splits, src, configure.py, symbols).

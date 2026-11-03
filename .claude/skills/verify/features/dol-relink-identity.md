@@ -23,8 +23,14 @@ in the repo agrees on that one verdict.
   <!-- docgen:documented-deltas:end -->
   Evidence lands in `.verify/`.
 - `config/GFEE01/build.sha1` is the seal. Bare `ninja` runs a CHECK edge
-  against it on every build; a failure names the fix (relink, then
-  re-seal with `python3 -m tools.fe9.seal`).
+  against it on every build, and the edge has two halves with one fix
+  line each: the pin compare (drift since the seal: relink, then re-seal
+  with `python3 -m tools.fe9.seal`), and the identity half, which reads
+  no pin and compares the linked DOL's loaded image to
+  `orig/GFEE01/sys/main.dol` through `documented_diffs` (its fix names
+  `python3 -m tools.fe9.worktree provision --dol <file>`, never
+  re-seal). The commit hook binds any pin move to a row that commit
+  adds plus a cited record slot naming the same value.
 - `python3 -m tools.fe9.gate --base <ref>` runs the eleven lanes as code,
   including the staging lane (lane 11). The vacuous-pass guard
   (`Lane.observed`) is lane-wide: a PASS with nothing observed is a named
@@ -72,3 +78,13 @@ structurally red and every session misread the CHECK failure. The seal
 made the failure impossible instead of explaining it eleven times. Row 115: the CHECK edge cannot capture a failed link's log (ninja never
 schedules CHECK after a failed LINK), so the union's dangling-symbol
 signal lives in CI's link log and in ninja's own output, by design.
+Rows 1054-1055: issue #85 class L/U. A hand-pinned `build.sha1` over a
+drifted DOL made bare ninja and the commit hook agree on a green that
+meant nothing: the pin half self-attests. The CHECK edge now carries the
+identity half (linked loaded image vs orig through `documented_diffs`,
+orig's DOL an implicit input of the edge), configure refuses pins no
+relink can produce, and the hook binds every pin move to a row added by
+that commit plus a record slot naming the same value. Green means
+image-equals-orig through documented deltas, never provenance:
+provenance stays the reviewer's and CI's, and `--relink` the only
+accept verdict.

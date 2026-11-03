@@ -10,9 +10,13 @@ their rules; this page is the map, not the law.
    tree via incremental ninja, seconds) or `Verdict: wip <reason>`
    (honest WIP, instant). Hooks: `python3 -m tools.fe9.commits install`,
    once per clone; `worktree new` installs them for you. A `pass` claim
-   that moves `config/GFEE01/build.sha1` must cite a `.verify/` record
-   with a dol_check PASS newer than the base ref, and the hook rejects
-   staged never-stage paths (`orig`, `orig/`, `extracted/`,
+   that moves `config/GFEE01/build.sha1` must add a DECISIONS row naming
+   the new value and cite a run-stamped `.verify/` record whose slot
+   names that value (`build sha1 <new>` or `<old> -> <new>`), newer than
+   the pin it replaces; `.verify/latest.txt` never counts and
+   `Verdict: wip` can never move the pin. These pin lanes run before any
+   build skip, so they fire on dumpless machines too. The hook also
+   rejects staged never-stage paths (`orig`, `orig/`, `extracted/`,
    `.firecrawl/`) outright.
 2. Push. CI (`.github/workflows/ci.yml`) runs the verify job in the
    `fe9-build` container — configure, ninja, `dol_check.py --relink` — on
@@ -176,7 +180,10 @@ python3 -m tools.fe9.worktree provision --dol <path/to/main.dol>
 
 Without it, only `python3 configure.py` validation runs; match work is
 still possible, but commits carry `Verdict: wip (dumpless)` and CI
-produces the verdict at push.
+produces the verdict at push. That wip can never move
+`config/GFEE01/build.sha1` (the hook's pin lanes run before any build
+skip), and configure itself refuses pins no relink can produce: the
+dump sha and forty zeros.
 
 ## Fresh-agent handoff
 

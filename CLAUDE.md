@@ -13,7 +13,7 @@ Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`); `gh` CLI is authentic
 ```sh
 python3 configure.py                                 # regenerate build.ninja + objdiff.json; validates splits + units.toml edits
 python3 -m tools.fe9.cli --check                     # every command's --help exits 0 and creates nothing (hook + CI lane)
-ninja                                                # green unless the sealed DOL drifted; a CHECK failure names its fix
+ninja                                                # green unless the sealed DOL drifted or the linked image stopped matching orig; a CHECK failure names one fix per half
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
 python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls); a duplicated symbol name exits 2 listing its rows
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
@@ -26,7 +26,7 @@ python3 -m tools.fe9.slice <fragment.s> --fn <name>  # carve one .fn into its ow
 python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # the nine-section dispatch brief, generated from the model + config/GFEE01/dispatch.toml (--check validates; --routes FILE adds local endpoints)
 ```
 
-`config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL (byte-identical to orig as of the THPAudio completion, DECISIONS row 178). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The gate, the seal, and the workflow live in `docs/gate.md`.
+`config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL (byte-identical to orig as of the THPAudio completion, DECISIONS row 178). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The CHECK edge carries two halves: the pin compare, and an identity half comparing the linked DOL's loaded image to orig's through `documented_diffs`; the identity fix names `python3 -m tools.fe9.worktree provision --dol` and never advises re-seal (DECISIONS row 84). A staged pin move must add a DECISIONS row naming the new value and cite a run-stamped `.verify/` record whose slot names that same value (`build sha1 <new>` or `<old> -> <new>`); `Verdict: wip` never moves the pin (issue #85, DECISIONS rows 1054-1055). The gate, the seal, and the workflow live in `docs/gate.md`.
 
 ## Commits and CI
 
