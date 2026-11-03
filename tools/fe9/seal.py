@@ -23,6 +23,7 @@ from pathlib import Path
 
 from tools.fe9 import cli, worktree
 from tools.fe9.model.parse import (
+    CHECKFILE_PATH,
     CheckfileError,
     parse_checkfile_text,
     read_checkfile,
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
 DTK = ROOT / "build/tools/dtk"
 BUILD_DOL = ROOT / "build/GFEE01/main.dol"
-CHECK_SHA = ROOT / "config/GFEE01/build.sha1"
+CHECK_SHA = ROOT / CHECKFILE_PATH
 EVIDENCE = ROOT / ".verify"
 
 

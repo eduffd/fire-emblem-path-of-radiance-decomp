@@ -34,9 +34,24 @@ The refusals beyond the trailer grammar, all named with their fix:
     detection is the observable shape only; an amend with an edited
     message is the post-rewrite guard's net instead. Amending a wip or
     trailer-less HEAD stays legal
-  - a `pass` claim whose staged diff moves config/GFEE01/build.sha1 must
-    cite a .verify/ record holding a dol_check or gate PASS newer than
-    the base ref (the P8 class: the gate skipped at a large landing)
+  - a commit whose staged diff moves config/GFEE01/build.sha1 is judged
+    by pin lanes that run before the wip/pass split and before the
+    ninja-or-build-absent skip: pure git and text, so a machine that
+    cannot build cannot move the seal either (seal needs the dump
+    anyway). The fleet/issue85 probe (1ddef61, 27b335a) ran its whole
+    bypass through exactly that skip. The staged line must parse through
+    the checkfile grammar owner and avoid the dead values (40 zeros, and
+    config.yml's hash row: the original DOL's own sha, unreachable by any
+    relink, class L, DECISIONS row 84). A wip label cannot move the pin
+    at all. A pass move must add a DECISIONS row naming the staged value
+    (a HEAD row naming it is not enough: the probe re-pinned under rows
+    that named old seals), and must cite a .verify/ record that holds a
+    PASS marker and names the staged value in a positional slot in the
+    same file: dol_check's `build sha1 <sha>` (never the `orig sha1`
+    token beside it) or seal's `<old> -> <new>`. The binding record must
+    postdate the commit that wrote the pin being replaced, not HEAD's
+    own commit time (the P8 class: the gate skipped at a large landing;
+    a record attests the value it names, not any other)
   - the `pass` and `wip` checks verify the STAGED tree: ninja, configure,
     and the lanes read the working tree, so any tracked path whose disk
     content differs from the index means the run attests a tree the
@@ -63,6 +78,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from tools.fe9 import cli, decisions, inputs
+from tools.fe9.check import checkfile_text_errors
+from tools.fe9.model.parse import (
+    CheckfileError,
+    ConfigError,
+    parse_checkfile_text,
+    parse_config_yml_text,
+)
 
 TRAILER_KEY = "Verdict"
 _SEAL_FIX = "dol_check.py --relink; if PASS, re-seal (python3 -m tools.fe9.seal)"
@@ -264,19 +286,165 @@ def verify_pass_claim(root: Path) -> str | None:
 
 
 # The two dol_check PASS strings (dol_check.py compare) and the gate's
-# verdict line (gate.py). A record is evidence when it holds one verbatim.
+# verdict line (gate.py). A record carries a PASS marker when it holds one
+# verbatim; for a pin move the marker is not enough, see _PIN_SLOTS.
 _EVIDENCE_MARKERS = ("PASS: relinked DOL", "PASS: only the", "VERDICT: PASS")
 
+# The positional slots that name a sealed value, each with its producer.
+# dol_check.py's PASS line prints `build sha1 <sha>`; the `orig sha1`
+# token on the same line names the disc file and is never a sealable
+# value, so only the build slot binds (a pin equal to the orig sha is the
+# dead class L value, refused by name before binding runs at all).
+# seal.py's record prints the transition line `<old> -> <new>`; only the
+# right side names what the seal wrote. dol_check's documented-diffs PASS
+# variant prints no build sha1 at all, so that record kind carries the
+# marker but no slot and cannot bind. A record binds only when one file
+# holds both a marker above and a slot naming the staged value.
+_PIN_SLOTS = (re.compile(r"build sha1 ([0-9a-f]{40})"),
+              re.compile(r"[0-9a-f]{40} -> ([0-9a-f]{40})"))
 
-def gate_evidence_error(root: Path, evidence: str,
-                        base_time: int | None) -> str | None:
-    """The P8 class: a `pass` claim that moves the seal must cite .verify/
-    evidence for the relink it claims. The cited path must exist, hold a
-    dol_check or gate PASS record, and that record must be newer than the
-    base ref (file mtime vs the base's commit time; a record for this
-    change cannot predate the change's base). Deliberately cheap -- the
-    hook never re-runs dol_check (minutes) -- so the record's authenticity
-    is the reviewer's and CI's to judge, not the hook's."""
+
+@dataclass(frozen=True)
+class PinMove:
+    """A commit's claim about the seal: the checkfile text the index
+    stages, None when the commit removes the file. No old side and no
+    HEAD stamp: the naming row and the record binding both face the
+    staged value, and a stored outgoing value only invites judging the
+    wrong half of the move (the fleet/issue85 probe's record named the
+    value being replaced, not the staged one)."""
+
+    staged_text: str | None
+
+    @property
+    def sha(self) -> str | None:
+        if self.staged_text is None:
+            return None
+        try:
+            return parse_checkfile_text(self.staged_text).sha
+        except CheckfileError:
+            return None
+
+
+def staged_pin_move(root: Path, staged: list[str]) -> PinMove | None:
+    """The index's pin against HEAD's, as a move worth judging: a staged
+    build.sha1 whose text differs from HEAD's (a mode-only change or an
+    identical re-add is not a move). Deletion and a malformed line are
+    moves: each gets its own named refusal in the hook, not silence."""
+    if inputs.PIN_PATH not in staged:
+        return None
+    text = staged_file(root, inputs.PIN_PATH)
+    if text is not None and text == head_file(root, inputs.PIN_PATH):
+        return None
+    return PinMove(text)
+
+
+def _dead_pin_values(root: Path) -> tuple[str, ...]:
+    """The dead-value source for the hook: the config.yml hash row, read
+    from the index when the commit touches it and from HEAD otherwise, so
+    the judge reads the tree the commit carries rather than the disk the
+    machine happens to hold (the same source build_sha1_check parses at
+    configure time). A broken config.yml contributes no dead value;
+    config_yml_check names that separately."""
+    text = (staged_file(root, "config/GFEE01/config.yml")
+            or head_file(root, "config/GFEE01/config.yml") or "")
+    try:
+        yml = parse_config_yml_text(text)
+    except ConfigError:
+        return ()
+    dump = str(yml.get("hash", "")).strip()
+    return (dump,) if dump else ()
+
+
+def _record_names(text: str, sha: str) -> bool:
+    return any(sha in rx.findall(text) for rx in _PIN_SLOTS)
+
+
+def _naming_records(root: Path, sha: str) -> list[str]:
+    """The .verify/ records on this machine that name the value, newest
+    first: an author holding the right record under the wrong cite is
+    pointed at the file. The refusal caps the listing, not this."""
+    ev = root / ".verify"
+    if not ev.is_dir():
+        return []
+    found = []
+    for f in sorted(ev.rglob("*")):
+        if not f.is_file():
+            continue
+        try:
+            text = f.read_text(errors="replace")
+        except OSError:
+            continue
+        if _record_names(text, sha):
+            found.append((f.stat().st_mtime, str(f.relative_to(root))))
+    found.sort(key=lambda t: t[0], reverse=True)
+    return [rel for _, rel in found]
+
+
+def _pin_base_time(root: Path) -> int | None:
+    """The recency base: the commit time of the commit that last wrote
+    the pin into HEAD's history, not HEAD's own commit time. A record
+    for a re-seal cannot predate the seal state it replaces; HEAD may
+    have advanced for reasons that have nothing to do with the pin, and
+    the lab probes pin-land-replay and pin-merge show a truthful record
+    refused under the HEAD-time base. With no pin anywhere in HEAD's
+    history nothing is being replaced and the leg is vacuous (the
+    introduction case, and a replay onto a pin-free main)."""
+    r = _git(root, "log", "-1", "--format=%ct", "HEAD", "--",
+             inputs.PIN_PATH)
+    if r.returncode != 0 or not r.stdout.strip().isdigit():
+        return None
+    return int(r.stdout.strip())
+
+
+def naming_row_error(root: Path, new_sha: str) -> str | None:
+    """The added-row rule: the commit moving the pin must itself add a
+    DECISIONS row naming the staged value. The old staged-else-HEAD rows
+    fallback is gone: past seal rows named their era's sealed values, so
+    the fallback let any re-pin to an old value through under a row that
+    was never about this move. Returns the refusal, or None when an
+    added row names the value."""
+    rows = _decisions_rows(staged_file(root, decisions.DECISIONS) or "")
+    added = _added_row_lines(root)
+    if any(r.line in added
+           for r in decisions.rows_naming_sha(rows, new_sha)):
+        return None
+    return (f"{inputs.PIN_PATH} staged and this commit adds no DECISIONS "
+            f"row naming the new seal ({new_sha})\n"
+            "    fix: append the row seal prints, or one naming the "
+            "value; a HEAD row naming an old seal does not count")
+
+
+def pin_wip_error(new_sha: str) -> str:
+    """The wip rule: a self-declared unverified label cannot move the
+    seal at all. The probe moved the pin under wip with no evidence, and
+    a pin move needs no build to judge, so this fires on every
+    machine."""
+    return ("Verdict: wip rejected: wip cannot move "
+            f"{inputs.PIN_PATH} to {new_sha}; the seal travels only with "
+            f"a cited relink verdict\n    fix: {_SEAL_FIX}, then commit "
+            f"with `{TRAILER_KEY}: pass (.verify/<run-stamped record>)`")
+
+
+def pin_evidence_error(root: Path, evidence: str,
+                       new_sha: str) -> str | None:
+    """A pass claim that moves the seal must cite a .verify/ record that
+    attests the staged value. Deliberately cheap: the hook never re-runs
+    dol_check (minutes), so a record's authenticity stays the reviewer's
+    and CI's to judge, the recorded doctrine. What costs nothing and is
+    enforced here is that the cited record speaks about this value.
+    Marker and slot must live in the same file, and best-by-mtime chooses
+    only among records that name the staged value, so a newer non-binding
+    record cannot shadow an older binding one. The binding record must
+    postdate the commit that wrote the pin this move replaces (a record
+    cannot predate the seal state it replaces; the P8 class; HEAD's own
+    commit time is not the base, or a truthful pick replayed by
+    `commits land` onto an advanced main is refused). .verify/latest.txt
+    is refused by name: every
+    later run overwrites the pointer, so citing it promises a durability
+    the file does not have. When nothing binds, the refusal lists the
+    records on this machine that do name the value (newest first, capped
+    at five): a wrong cite is clerical and gets named; a missing
+    attestation gets the recovery."""
     cites = re.findall(r"\.verify/[^\s)\],]+", evidence)
     if not cites:
         return ("Verdict: pass rejected: config/GFEE01/build.sha1 is "
@@ -284,6 +452,12 @@ def gate_evidence_error(root: Path, evidence: str,
                 "    fix: run .claude/skills/verify/scripts/dol_check.py "
                 "--relink (or the gate, docs/gate.md); if PASS, cite the "
                 ".verify/ record path in the trailer evidence")
+    if ".verify/latest.txt" in cites:
+        return ("Verdict: pass rejected: the pin citation "
+                ".verify/latest.txt is a pointer every later run "
+                "overwrites\n"
+                "    fix: cite the run-stamped record the run wrote "
+                "(dol-check-<ts>, seal-<ts>, or the gate dir)")
     best: tuple[float, str] | None = None
     for cite in cites:
         p = root / cite
@@ -296,22 +470,35 @@ def gate_evidence_error(root: Path, evidence: str,
                 text = f.read_text(errors="replace")
             except OSError:
                 continue
-            if any(m in text for m in _EVIDENCE_MARKERS):
-                m = f.stat().st_mtime
-                if best is None or m > best[0]:
-                    best = (m, str(f.relative_to(root)))
+            if not any(m in text for m in _EVIDENCE_MARKERS):
+                continue
+            if not _record_names(text, new_sha):
+                continue
+            mt = f.stat().st_mtime
+            if best is None or mt > best[0]:
+                best = (mt, str(f.relative_to(root)))
     if best is None:
-        return ("Verdict: pass rejected: the cited .verify/ record ("
-                + ", ".join(cites) + ") holds no dol_check PASS (neither '"
-                + "', '".join(_EVIDENCE_MARKERS[:2]) + "' nor a gate "
-                "'VERDICT: PASS')\n"
-                "    fix: run .claude/skills/verify/scripts/dol_check.py "
-                "--relink; if PASS, cite the .verify/ record it writes")
+        lines = [f"Verdict: pass rejected: config/GFEE01/build.sha1 moves "
+                 f"to {new_sha}, and no cited .verify/ record names that "
+                 "value (a PASS marker proves a run happened; the slot "
+                 "proves which value it attests)"]
+        named = _naming_records(root, new_sha)
+        for rel in named[:5]:
+            lines.append(f"    {rel} names it")
+        if len(named) > 5:
+            lines.append(f"    ... and {len(named) - 5} more")
+        if not named:
+            lines.append("    no .verify/ record on this machine names it")
+        lines.append("    fix: run .claude/skills/verify/scripts/"
+                     "dol_check.py --relink or python3 -m tools.fe9.seal; "
+                     f"cite the run-stamped record naming {new_sha}")
+        return "\n".join(lines)
+    base_time = _pin_base_time(root)
     if base_time is not None and best[0] <= base_time:
-        return ("Verdict: pass rejected: the cited .verify/ PASS record ("
-                f"{best[1]}) predates the base ref\n"
+        return ("Verdict: pass rejected: the cited .verify/ record "
+                f"({best[1]}) predates the pin it replaces\n"
                 "    fix: run .claude/skills/verify/scripts/dol_check.py "
-                "--relink on this change; if PASS, cite the new record")
+                "--relink or seal on this change; cite the new record")
     return None
 
 
@@ -326,6 +513,17 @@ def _staged_symlinks(root: Path, paths: list[str]) -> set[str]:
                for line in r.stdout.splitlines()):
             out.add(p)
     return out
+
+
+def _decisions_rows(text: str) -> tuple[decisions.Row, ...]:
+    """DECISIONS.tsv text as rows (row N is line N). One builder for the
+    hook's row consumers: the staged-log checks and the pin naming rule.
+    decisions.load applies the same grammar to a file on disk."""
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return tuple(decisions.Row(i, tuple(l.split("\t")))
+                 for i, l in enumerate(lines[1:], start=2))
 
 
 def _added_row_lines(root: Path) -> set[int]:
@@ -381,9 +579,9 @@ def fold_amend_error(root: Path, message: str) -> str | None:
 
 def hook(root: Path, msg_file: str) -> int:
     """commit-msg entry. Returns 0 to allow, 1 to reject (message names the
-    fix). The never-stage and DECISIONS checks are pure git and run even
-    where this machine cannot build; everything else skips loudly there
-    (remote agents defer to CI)."""
+    fix). The never-stage, DECISIONS, and pin checks are pure git and text
+    and run even where this machine cannot build; everything else skips
+    loudly there (remote agents defer to CI)."""
     staged = staged_paths(root)
     build_inputs = [p for p in staged if inputs.is_build_input(p)]
 
@@ -425,8 +623,7 @@ def hook(root: Path, msg_file: str) -> int:
             lines = text.split("\n")
             if lines and lines[-1] == "":
                 lines.pop()
-            rows = tuple(decisions.Row(i, tuple(l.split("\t")))
-                         for i, l in enumerate(lines[1:], start=2))
+            rows = _decisions_rows(text)
             head_text = head_file(root, decisions.DECISIONS) or ""
             hlines = head_text.split("\n")
             if hlines and hlines[-1] == "":
@@ -488,6 +685,44 @@ def hook(root: Path, msg_file: str) -> int:
               f"    fix: {NO_VERDICT_FIX}", file=sys.stderr)
         return 1
     kind, detail = verdict
+
+    # Pin lanes: pure git and text, so they run before the wip/pass split
+    # and before the ninja-or-build-absent skip below. A pin move needs no
+    # build to judge, so it is refused on every machine; seal already
+    # needs the dump, so a dumpless machine loses nothing it had. The
+    # fleet/issue85 probe ran its bypass through a commit on a machine
+    # that could not build exactly because these lanes used to sit under
+    # that skip.
+    move = staged_pin_move(root, staged)
+    if move is not None:
+        if move.staged_text is None:
+            print(f"commit-msg hook: {inputs.PIN_PATH} deleted: the CHECK "
+                  "edge needs the sealed line\n"
+                  f"    fix: git restore --staged {inputs.PIN_PATH} "
+                  f"&& git restore {inputs.PIN_PATH}, or re-seal: "
+                  f"{_SEAL_FIX}", file=sys.stderr)
+            return 1
+        pin_errs = checkfile_text_errors(move.staged_text,
+                                         _dead_pin_values(root))
+        if pin_errs:
+            print("commit-msg hook: staged checkfile refused\n"
+                  + "\n".join(pin_errs), file=sys.stderr)
+            return 1
+        new_sha = move.sha
+        assert new_sha is not None  # checkfile_text_errors parsed first
+        err = naming_row_error(root, new_sha)
+        if err:
+            print(f"commit-msg hook: {err}", file=sys.stderr)
+            return 1
+        if kind == "wip":
+            print(f"commit-msg hook: {pin_wip_error(new_sha)}",
+                  file=sys.stderr)
+            return 1
+        err = pin_evidence_error(root, detail, new_sha)
+        if err:
+            print(f"commit-msg hook: {err}", file=sys.stderr)
+            return 1
+
     if kind == "wip":
         # configure is dumpless, so the absent-source guard runs even where
         # this machine cannot build (89b635e7 registered a .c that was never
@@ -507,34 +742,6 @@ def hook(root: Path, msg_file: str) -> int:
 
     if shutil.which("ninja") is None or not (root / "build").is_dir():
         return skip("ninja or build/ absent on this machine")
-
-    if "config/GFEE01/build.sha1" in staged:
-        # dtk owns the checkfile format ("<sha>  <path>"); the row names the sha token
-        raw = (staged_file(root, "config/GFEE01/build.sha1") or "").strip()
-        sha = raw.split()[0] if raw else ""
-        text = staged_file(root, decisions.DECISIONS) or head_file(root, decisions.DECISIONS) or ""
-        lines = text.split("\n")
-        if lines and lines[-1] == "":
-            lines.pop()
-        rows = tuple(decisions.Row(i, tuple(l.split("\t")))
-                     for i, l in enumerate(lines[1:], start=2))
-        if not decisions.rows_naming_sha(rows, sha):
-            print("commit-msg hook: config/GFEE01/build.sha1 staged with no "
-                  f"DECISIONS row naming the new seal ({sha})\n"
-                  "    fix: add a DECISIONS row naming the new seal",
-                  file=sys.stderr)
-            return 1
-
-    if "config/GFEE01/build.sha1" in staged:
-        base = subprocess.run(["git", "log", "-1", "--format=%ct", "HEAD"],
-                              capture_output=True, text=True, cwd=str(root), check=False)
-        base_time = (int(base.stdout.strip())
-                     if base.returncode == 0 and base.stdout.strip().isdigit()
-                     else None)
-        err = gate_evidence_error(root, detail, base_time)
-        if err:
-            print(f"commit-msg hook: {err}", file=sys.stderr)
-            return 1
     err = verify_pass_claim(root)
     if err:
         print(f"commit-msg hook: {err}", file=sys.stderr)
