@@ -10,6 +10,12 @@ and an undeclared section each raise naming the line, while the live tree
 (including its zero-length ``__copy_info.c`` claim and three ``align:``
 rows) parses clean.
 
+The checkfile case pins the one reader of the pin line
+(config/GFEE01/build.sha1): the live checkfile parses to 40 lowercase hex
+against build/GFEE01/main.dol under a MATCH seal, ten malformed shapes each
+raise CheckfileError naming the mistake, and a junk pin degrades seal_of to
+UNKNOWN instead of crashing the Sha1 brand.
+
 The policy case pins the dispatch file as the brief's only number source:
 a policy carrying an endpoint or model id is refused, a missing or
 non-positive field is refused, routes render in STANDING, and the rendered
@@ -32,8 +38,9 @@ agree stays green. The landing-time repin churn (1c734b9, 0ce02ff,
 ebea793) hand-edited a want-text at every landing, verifying nothing.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,progress,render,unit,counts,gate,policy,json]
+       [--only ids,language,splits,measure,checkfile,progress,render,unit,counts,gate,policy,json]
 """
+import re
 import sys
 import time
 from collections import Counter
@@ -324,6 +331,64 @@ def check_measure():
     _raises(ValueError, lambda: Partial(50.0, 2, 1), ["matched <= total"])
     return ("exact/partial/data-only/unmeasured split; a partial may carry "
             "0 matched bytes of 2,764")
+
+
+def check_checkfile():
+    """The pin line has one grammar owner (tools/fe9/model/parse.py). The
+    live checkfile parses, ten malformed shapes each refuse by name, and a
+    junk pin reads as an unknown seal: a hand-written pin attests nothing,
+    and reading it must fail with a message that says why."""
+    import tempfile
+
+    from tools.fe9.model.parse import (
+        CHECKFILE_PATH,
+        CHECKFILE_TARGET,
+        CheckfileError,
+        parse_checkfile_text,
+        read_checkfile,
+    )
+    from tools.fe9.model.verdict import seal_of
+
+    live = read_checkfile(REPO)
+    _require(live is not None and live.path == CHECKFILE_TARGET,
+             f"live checkfile is {live!r}")
+    _require(re.fullmatch(r"[0-9a-f]{40}", live.sha),
+             f"live pin {live.sha!r} is not 40 lowercase hex")
+    _require(seal_of(REPO).state is SealState.MATCH,
+             "the live tree is not sealed green; this case needs it")
+
+    good = "0" * 40
+    _require(parse_checkfile_text(f"{good}  {CHECKFILE_TARGET}\n").sha
+             == Sha1("0" * 40), "a good line did not parse")
+    _require(parse_checkfile_text(f"# c\n\n{good}  {CHECKFILE_TARGET}\n"),
+             "a comment line broke the parse")
+
+    def bad(text, needles):
+        _raises(CheckfileError,
+                lambda text=text: parse_checkfile_text(text, "t"), needles)
+
+    bad("", ["no checkfile line"])
+    bad("# only a comment\n", ["no checkfile line"])
+    bad(f"{good}  {CHECKFILE_TARGET}\n{good}  {CHECKFILE_TARGET}\n",
+        ["second checkfile line", "one line"])
+    bad(f"{good} {CHECKFILE_TARGET}\n", ["two spaces"])
+    bad(f"{good}\t{CHECKFILE_TARGET}\n", ["two spaces"])
+    bad(f"{good}  orig/GFEE01/sys/main.dol\n", [CHECKFILE_TARGET])
+    bad(f"{'0' * 39}  {CHECKFILE_TARGET}\n", ["40 lowercase hex"])
+    bad(f"{'0' * 41}  {CHECKFILE_TARGET}\n", ["40 lowercase hex"])
+    bad(f"{'zz' * 20}  {CHECKFILE_TARGET}\n", ["40 lowercase hex"])
+    bad(f"{'A' * 40}  {CHECKFILE_TARGET}\n", ["lowercase"])
+
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / CHECKFILE_PATH).parent.mkdir(parents=True)
+        (root / "build/GFEE01").mkdir(parents=True)
+        (root / "build/GFEE01/main.dol").write_bytes(b"not a real dol")
+        (root / CHECKFILE_PATH).write_text("junk not a checkfile\n")
+        _require(seal_of(root).state is SealState.UNKNOWN,
+                 "a junk pin is not an unknown seal")
+    return ("live checkfile parses under a MATCH seal; 10 malformed shapes "
+            "refused by name; a junk pin reads as UNKNOWN, not a Sha1 crash")
 
 
 def _live_units():
@@ -734,6 +799,7 @@ FIXTURES = [
     ("language", check_language),
     ("splits", check_splits),
     ("measure", check_measure),
+    ("checkfile", check_checkfile),
     ("progress", check_progress),
     ("render", check_render),
     ("unit", check_unit),
