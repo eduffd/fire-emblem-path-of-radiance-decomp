@@ -1347,7 +1347,13 @@ def generate_build_ninja(
             outputs=ok_path,
             rule="check",
             inputs=config.check_sha_path,
-            implicit=[dtk, *link_outputs],
+            # orig's DOL is an input of this edge (the identity half
+            # compares against it; the checkfile plus link outputs alone
+            # never notice a swapped or re-provisioned dump). config.yml's
+            # object_base/object rows name the same path for dtk, and
+            # config_yml_check pins their values at configure time.
+            implicit=[dtk, Path("orig") / config.version / "sys/main.dol",
+                      *link_outputs],
             order_only="post-build",
         )
         n.newline()

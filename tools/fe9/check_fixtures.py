@@ -19,6 +19,14 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            configure stayed green (issue #85). parse owns the line grammar;
            this refuses a pin no relink can produce (the dump sha, class L
            DECISIONS row 84; forty zeros) and an absent pin
+  identity the seal half of the CHECK edge proves only that the linked DOL
+           equals the pin, and a pin is hand-writable (issue #85), so the
+           edge gained an identity half: the built DOL's loaded image must
+           equal orig's through units.toml documented_diffs. This pins the
+           compare on synthetic DOL images built with struct.pack (no
+           committed binaries; obj and vintage are the non-configure
+           precedent), and pins that the identity failure never advises
+           re-seal (the DECISIONS row 84 lesson)
   ctors    carve coverage scanned only .fn headers, so a dropped .ctors
            block escaped it; block bytes must equal the unit's .ctors rows,
            and a non-code section with no row is refused
@@ -229,6 +237,103 @@ def check_checkfile():
             "bytes; the live pin is clean")
 
 
+def _synth_dol(payload: bytes) -> bytes:
+    """A minimal one-section DOL image: 57 big-endian u32 header words
+    (dol.py's layout: 18 offsets, 18 addrs, 18 sizes, bss addr/size,
+    entry), then the payload as text0's bytes."""
+    import struct
+
+    from tools.fe9 import dol
+    hdr = [0] * 57
+    hdr[0] = dol.HEADER_SIZE   # text0 file offset
+    hdr[18] = 0x80003100       # text0 VMA
+    hdr[36] = len(payload)     # text0 size
+    hdr[56] = 0x80003100       # entry
+    return struct.pack(">57I", *hdr) + payload
+
+
+def check_identity():
+    """The identity half (issue #85): a hand-written pin kept bare ninja
+    green against a DOL that no longer matched orig, because the seal half
+    self-attests. The compare itself is dol.identical_through_image;
+    check_gate.identity turns it into named failures plus one fix line."""
+    from tools.fe9 import check_gate, dol
+
+    payload = bytes(range(64))
+    base = _synth_dol(payload)
+    hole = dol.HEADER_SIZE + 3          # file offset of payload byte 3
+    moved = bytearray(base)
+    moved[hole] ^= 0xFF
+    tail = base + b"\0" * 4096          # orig's data outside the loaded image
+
+    _require(dol.identical_through_image(base, base),
+             "an image was not identical to itself")
+    _require(dol.identical_through_image(base, bytes(tail)),
+             "orig trailing data outside the loaded image was counted")
+    _require(not dol.identical_through_image(base, bytes(moved)),
+             "a one-byte image diff read identical")
+    _require(dol.identical_through_image(base, bytes(moved),
+                                         frozenset({hole})),
+             "an ignored offset did not suppress the diff")
+    for ignore in (frozenset(), frozenset({hole}), frozenset({0, hole})):
+        _require(bool(dol.identical_through_image(base, bytes(moved),
+                                                  ignore))
+                 == (not dol.overlap_diff(base, bytes(moved), ignore)),
+                 f"identical_through_image and overlap_diff disagree for "
+                 f"ignore {sorted(ignore)}")
+
+    with tempfile.TemporaryDirectory() as d:
+        root = _root(Path(d))
+        (root / "build/GFEE01").mkdir(parents=True)
+        (root / "orig/GFEE01/sys").mkdir(parents=True)
+        (root / "build/GFEE01/main.dol").write_bytes(base)
+        (root / "orig/GFEE01/sys/main.dol").write_bytes(bytes(tail))
+        fails = check_gate.identity(root)
+        _require(not fails, f"a matching image pair failed: {fails}")
+
+        (root / "build/GFEE01/main.dol").write_bytes(bytes(moved))
+        fails = check_gate.identity(root)
+        _require(fails and "differs from orig/GFEE01/sys/main.dol at 1 byte"
+                 in fails[0], f"a one-byte image diff passed: {fails}")
+        joined = "\n".join(fails) + "\n" + check_gate.IDENTITY_FIX
+        _require("re-seal" not in joined.lower(),
+                 f"the identity half advised re-seal (row 84): {joined}")
+        _require("worktree provision --dol" in check_gate.IDENTITY_FIX,
+                 f"the identity fix lacks the dump recovery: "
+                 f"{check_gate.IDENTITY_FIX}")
+
+        # the same diff, now documented in units.toml, must pass
+        _root(root, units='["game/probe.c"]\n'
+                          f'documented_diffs = ["0x{hole:x}"]\n'
+                          'diff_note = "a planted delta"\n'
+                          'evidence = "DECISIONS row 465"\n')
+        fails = check_gate.identity(root)
+        _require(not fails, f"a documented diff failed the identity half: "
+                            f"{fails}")
+
+        (root / "orig/GFEE01/sys/main.dol").unlink()
+        fails = check_gate.identity(root)
+        _require(fails and "sys/main.dol" in fails[0],
+                 f"a missing orig DOL passed the identity half: {fails}")
+
+    # the built DOL missing is the seal half's MISSING message, not a
+    # second refusal: identity reads no pin and adds nothing
+    with tempfile.TemporaryDirectory() as d:
+        root = _root(Path(d))
+        (root / "orig/GFEE01/sys").mkdir(parents=True)
+        (root / "orig/GFEE01/sys/main.dol").write_bytes(base)
+        _require(not check_gate.identity(root),
+                 f"a never-built root got a second refusal: "
+                 f"{check_gate.identity(root)}")
+
+    live = check_gate.identity(REPO)
+    _require(not live, f"the live image compare is not green: {live}")
+    return ("self/tail/ignore compares hold and agree with overlap_diff; "
+            "one byte apart refuses named, with no re-seal advice and "
+            "provision as the recovery; a units.toml documented diff "
+            "passes; a missing orig refuses; the live tree is green")
+
+
 def _mutated_configure(tmp: Path, old: str, new: str):
     """configure.py with one exact edit, loaded from tmp under its own name
     so the live module stays cached and untouched."""
@@ -429,6 +534,7 @@ FIXTURES = [
     ("symbols", check_symbols),
     ("config", check_config),
     ("checkfile", check_checkfile),
+    ("identity", check_identity),
     ("flip", check_flip),
     ("ctors", check_ctors),
     ("obj", check_obj),
