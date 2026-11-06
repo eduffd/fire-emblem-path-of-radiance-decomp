@@ -1492,7 +1492,7 @@ game/fn_80073164.c:
 game/fn_80073188.c:
 	.text       start:0x80073188 end:0x80073208
 
-game/gutil_80073208.s:
+game/fn_80073208.c:
 	.text       start:0x80073208 end:0x800732BC
 
 game/fn_800732BC.c:
