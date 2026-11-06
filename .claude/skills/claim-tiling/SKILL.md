@@ -131,15 +131,18 @@ in code terms; restate it as the short sequence of claims it shows.
   `/maintain-formal-verification-skill`, rerun, and confirm 5/5
   mutations are caught again.
 
-## Open finding (reported; product code left untouched)
+## Closed finding: `_gaps` on an empty [lo,hi)
 
-`_gaps` invents a zero-width gap when [lo,hi) is empty and the first
-span past lo starts later: `_gaps(0x0, 0x0, [(0x1, 0x1)])` reports
-`0x0-0x0`. The only caller today (carve coverage) passes non-empty
-block ranges, so current flows cannot hit it. The gaps layer runs RED
-by design until it is fixed — that is the finding, not the harness
-being wrong. The fix is to append only when `min(s, hi) > cur`, with a
-DECISIONS row. Recorded at DECISIONS row 1053.
+`_gaps` used to report a zero-width gap when [lo,hi) was empty and the
+first span past lo started later: `_gaps(0x0, 0x0, [(0x1, 0x1)])`
+reported `0x0-0x0`. DECISIONS row 1053 recorded it, and kept the gaps
+layer RED as the evidence that the harness saw it. The guard clamps
+now: a gap is appended only when `min(s, hi) > cur`, so every reported
+gap is positive-width and inside [lo,hi) and an empty or fully covered
+range reports nothing at all. Non-empty ranges behave exactly as
+before, so carve coverage is unchanged (its live lane still reports 0
+unowned blocks). The `gap-invents-zero-gap` mutation pins that clamp —
+loosen it to `>=` and the gaps layer goes RED again.
 
 ## Keeping the verification true to the code
 

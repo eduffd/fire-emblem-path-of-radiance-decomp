@@ -26,9 +26,10 @@ Layers (run names):
              block's declared / undeclared / absent) plus the
              structural refusals, against docs/splits.md accept/reject
   validate   synthetic splits.txt + build/GFEE01/config.json auto
-             fragments run through the real check.validate (the
-             check_fixtures._root pattern): the verdict AND the named
-             fix must match the spec in both directions
+             fragments + build.sha1 pin run through the real
+             check.validate (the check_fixtures._root pattern): the
+             verdict AND the named fix must match the spec in both
+             directions
   live       the spec re-decided on the repo's live splits.txt and
              config.json — the check_fixtures convention that a
              stricter spec can never ship while the real config fails
@@ -60,7 +61,8 @@ if __package__ is None or not __package__:
 from tools.fe9 import check, cli, worktree
 from tools.fe9.model import parse as parse_mod
 from tools.fe9.model.ids import Region
-from tools.fe9.model.parse import auto_regions, parse_splits_text
+from tools.fe9.model.parse import (CHECKFILE_PATH, CHECKFILE_TARGET,
+                                   auto_regions, parse_splits_text)
 
 REPO = Path(__file__).resolve().parents[2]
 SPLITS = "config/GFEE01/splits.txt"
@@ -349,6 +351,11 @@ _CFG = ("object_base: orig/GFEE01\n"
         "splits: config/GFEE01/splits.txt\n"
         "mw_comment_version: 11\n")
 
+# validate refuses a root whose checkfile is absent, so a synthetic root
+# must carry one. Both dead values are refused on purpose: forty zeros,
+# and this root's own config.yml hash row, the dump sha.
+_CHECKFILE = f"{'1' * 40}  {CHECKFILE_TARGET}\n"
+
 # Curated shapes the sweeps would reach too slowly: absorb exact and
 # superset, straddle left / right / both (right-poking is what pins
 # the absorb-test mutation), both-claims-straddle-one-fragment,
@@ -447,6 +454,7 @@ def run_validate(mod, singles_upto, triples_upto, report, small=False):
         root = Path(d)
         (root / "config/GFEE01").mkdir(parents=True)
         (root / "config/GFEE01/config.yml").write_text(_CFG)
+        (root / CHECKFILE_PATH).write_text(_CHECKFILE)
         (root / "build/GFEE01").mkdir(parents=True)
         for c1, c2, autos in configs:
             n += 1
@@ -574,7 +582,7 @@ _MUTATIONS = (
     ("gap-escapes-hi", "tools/fe9/check.py",
      "out.append((cur, min(s, hi)))", "out.append((cur, s))", "gaps"),
     ("gap-invents-zero-gap", "tools/fe9/check.py",
-     "if s > cur:", "if s >= cur:", "gaps"),
+     "if min(s, hi) > cur:", "if min(s, hi) >= cur:", "gaps"),
     ("reversed-range-accepted", "tools/fe9/model/parse.py",
      "            if start > end:", "            if start > end + 1:",
      "grammar"),

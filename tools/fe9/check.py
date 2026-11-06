@@ -378,13 +378,15 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
 def _gaps(lo: int, hi: int,
           spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
     """Sub-ranges of [lo, hi) covered by none of the sorted disjoint
-    spans."""
+    spans. A reported gap is always positive-width and inside [lo, hi):
+    the hi clamp sits on the guard as well as on the append, so an empty
+    or already-covered [lo, hi) reports no gap at all."""
     out = []
     cur = lo
     for s, e in spans:
         if e <= cur:
             continue
-        if s > cur:
+        if min(s, hi) > cur:
             out.append((cur, min(s, hi)))
         cur = max(cur, e)
         if cur >= hi:
