@@ -410,13 +410,13 @@ game/item_8001EF80.s:
 game/fn_800255B8.c:
 	.text       start:0x800255B8 end:0x800255BC
 
-game/item_800255BC.s:
+game/fn_800255BC.c:
 	.text       start:0x800255BC end:0x800255D4
 
 game/fn_800255D4.c:
 	.text       start:0x800255D4 end:0x800255D8
 
-game/item_800255D8.s:
+game/fn_800255D8.c:
 	.text       start:0x800255D8 end:0x800255E8
 
 game/fn_800255E8.c:
