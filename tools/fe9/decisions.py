@@ -287,6 +287,11 @@ def cite_paths(root: Path) -> list[str]:
                 continue
             if p.stem == "fixtures" or p.stem.endswith("_fixtures"):
                 continue
+            # A skill's checker script builds synthetic logs the way a
+            # fixtures module does: its row tokens name lab rows, not this
+            # log. The skill's SKILL.md stays a citer.
+            if d == ".claude/skills" and p.stem.endswith("_check"):
+                continue
             out.append(str(p.relative_to(root)))
     return out
 
@@ -669,11 +674,15 @@ def _trunk_is_ours(root: Path) -> bool:
 
 def _shift_numbers(token: str, base_len: int, offset: int) -> str:
     """Shift only citations to rows the moved side added; a citation to a
-    merge-base row keeps its number (the trunk kept those rows)."""
+    merge-base row keeps its number (the trunk kept those rows). Base rows
+    are file lines 2..base_len+1 (row N is line N, line 1 is the header),
+    so the last base row's number is base_len+1 and the threshold must
+    exclude it too (DECISIONS row 1072: `> base_len` mispointed citations
+    to that row)."""
     return re.sub(
         r"\d+",
         lambda m: (str(int(m.group(0)) + offset)
-                   if int(m.group(0)) > base_len else m.group(0)),
+                   if int(m.group(0)) > base_len + 1 else m.group(0)),
         token)
 
 
@@ -847,10 +856,25 @@ def merge_hook(root: Path) -> int:
     return 0
 
 
+# The marker line merge_post appends when amending a pass-trailer merge.
+# A same-message amend of a pass HEAD re-enters commit-msg and the fold
+# guard (commits.fold_amend_error) refuses it forever — its printed fix
+# names the same amend — so the message must differ for the guard to step
+# aside and let the hook judge the amended tree (DECISIONS row 1071).
+_MERGE_POST_MARKER = ("merge-post: applied the merge-driver citation "
+                      "shifts to the moved side")
+
+
 def merge_post(root: Path) -> int:
     """post-merge entry: an automatic merge already made the commit, so the
     citation shifts are staged and amended into it. The index holds exactly
-    the merge tree at this point, so the amend adds only those files."""
+    the merge tree at this point, so the amend adds only those files.
+
+    A pass-trailer merge is amended with its message plus one marker line,
+    so the fold guard sees a differing message and the hook validates the
+    amend; any other HEAD amends with --no-edit as before. On failure the
+    marker message stays at .git/MERGE_POST_MSG and the printed fix amends
+    with it."""
     st = merge_state(root, post=True)
     if st is None:
         return 0
@@ -865,13 +889,32 @@ def merge_post(root: Path) -> int:
     saved = merge_head.read_bytes() if merge_head.exists() else None
     if saved is not None:
         merge_head.unlink()
-    r = _git(root, "commit", "--amend", "--no-edit", "--quiet")
+    msg_file = git_dir / "MERGE_POST_MSG"
+    head_msg = _git_text(root, "log", "-1", "--format=%B") or ""
+    # Lazy import: commits imports this module at module level, and the
+    # verdict grammar keeps one owner (commits.parse).
+    from tools.fe9.commits import parse
+    edited = False
+    if (verdict := parse(head_msg)) and verdict[0] == "pass":
+        msg_file.write_text(head_msg.rstrip("\n") + "\n"
+                            + _MERGE_POST_MARKER + "\n")
+        edited = True
+        r = _git(root, "commit", "--amend", "-F", str(msg_file), "--quiet")
+    else:
+        r = _git(root, "commit", "--amend", "--no-edit", "--quiet")
     if r.returncode != 0:
         if saved is not None:
             merge_head.write_bytes(saved)
-        print("merge-post: shifted citations are staged but the amend "
-              "failed; run: git commit --amend --no-edit", file=sys.stderr)
+        if edited:
+            print(f"merge-post: shifted citations are staged but the amend "
+                  f"failed; run: git commit --amend -F {msg_file}",
+                  file=sys.stderr)
+        else:
+            print("merge-post: shifted citations are staged but the amend "
+                  "failed; run: git commit --amend --no-edit", file=sys.stderr)
         return 1
+    if edited:
+        msg_file.unlink(missing_ok=True)
     print(f"merge-post: amended the merge commit "
           f"({', '.join(rewritten)})")
     return 0
