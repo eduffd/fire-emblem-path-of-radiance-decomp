@@ -111,7 +111,8 @@ def load(root: Path, rep=None) -> UnitSet:
             disposition = Disposition.AUTO
         claim = Claim(disposition, regions,
                       note=entry.get("reason") or entry.get("diff_note") or "",
-                      evidence=entry.get("evidence", ""))
+                      evidence=entry.get("evidence", ""),
+                      toml_status=entry.get("status", ""))
         units.append(_unit(name, claim, source, rep, seal, entry))
 
     for name, entry in ann.items():

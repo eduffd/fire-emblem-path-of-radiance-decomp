@@ -30,6 +30,10 @@ class Claim:
     regions: tuple[Region, ...] = ()
     note: str = ""
     evidence: str = ""
+    # The raw units.toml status, kept even when the disposition absorbs it
+    # (a REGISTERED claim whose annotation says "parked" is the C-frontier
+    # trap: the build builds it, units.toml forbids the .s -> .c flip).
+    toml_status: str = ""
 
     def __post_init__(self) -> None:
         regions = tuple(self.regions)

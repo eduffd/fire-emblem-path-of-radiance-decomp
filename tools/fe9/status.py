@@ -297,6 +297,10 @@ def unit_payload(root: Path, query: str) -> dict | None:
             "vmas": [f"0x{v:X}"
                      for v in _delta_vmas(root, u.documented_diffs)],
             "note": u.diff_note}
+    if u.claim.note or u.claim.toml_status:
+        p["claim_note"] = {"note": u.claim.note,
+                           "evidence": u.claim.evidence,
+                           "toml_status": u.claim.toml_status}
     if rep is not None:
         stale = _stale_oracle(root, rep_path)
         if stale:
@@ -338,6 +342,15 @@ def render_unit(p: dict) -> str:
         lines.append("  " + _region(r))
     if p["claimed_bytes"]:
         lines.append(f"  bytes: {_b(p['claimed_bytes'])} claimed")
+    cn = p.get("claim_note")
+    if cn:
+        if cn["toml_status"] and cn["toml_status"] != p["claim"]:
+            lines.append(f"  units.toml status: {cn['toml_status']} "
+                         f"(claim is {p['claim']})")
+        if cn["note"]:
+            lines.append(f"  units.toml note: {cn['note']}")
+        if cn["evidence"]:
+            lines.append(f"    units.toml evidence: {cn['evidence']}")
     if "documented_delta" in p:
         d = p["documented_delta"]
         lines.append(
