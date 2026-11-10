@@ -4446,7 +4446,7 @@ game/fn_801E3560.c:
 game/monster_801E3570.s:
 	.text       start:0x801E3570 end:0x801E4194
 
-game/monster_801E4194.s:
+game/monster_801E4194.c:
 	.text       start:0x801E4194 end:0x801E45FC
 	.ctors      start:0x80267B14 end:0x80267B18
 
