@@ -120,6 +120,7 @@ def _stub_window(vma, code_at, dis):
 def analyze(rows, code_at=None, dis=None, obj_stubs=()):
     """One function block (list[Ins]) -> the map dict."""
     m = {"frame": None, "frame_via": "", "window": None, "window_src": "",
+         "bl_seen": False,
          "homes": [], "other_mr": 0, "spills": [], "reloads": [],
          "lr_slot": None, "stub_base": None, "bctr": 0, "insns": rows}
     for i, ins in enumerate(rows):
@@ -160,6 +161,7 @@ def analyze(rows, code_at=None, dis=None, obj_stubs=()):
         elif mn == "bctr":
             m["bctr"] += 1
         elif mn in ("bl", "bcl", "bl+") and m["window"] is None:
+            m["bl_seen"] = True
             tgt = None
             try:
                 # capstone disassembles at address 0, so a printed target is
@@ -174,6 +176,10 @@ def analyze(rows, code_at=None, dis=None, obj_stubs=()):
                     kind, lo_r, hi_r = info
                     m["window"] = f"r{lo_r}-r{hi_r}"
                     m["window_src"] = f"bl 0x{tgt:08x} ({kind}gpr stub)"
+    if m["window"] is None and m["bl_seen"] and code_at is None:
+        m["window_src"] = ("stub call whose relocation is unnamed here: the "
+                           "window is not in the object's bytes "
+                           "(unresolved)")
     if m["window"] is None:
         saved = {r for _, r, _ in m["spills"] if r and r >= 13}
         saved |= {r for _, r, _ in m["reloads"] if r and r >= 13}
@@ -265,7 +271,7 @@ def _fmt(m, label, head, listing):
     fr += f" via {m['frame_via']}" if m["frame_via"] else ""
     out.append(f"  frame  : {fr}   lr_slot: "
                f"{'-' if m['lr_slot'] is None else hex(m['lr_slot'])}")
-    out.append(f"  window : {m['window'] or 'none (leaf)'}"
+    out.append(f"  window : {m['window'] or ('unresolved' if 'unresolved' in m['window_src'] else 'none (leaf)')}"
                f"{'' if not m['window_src'] else '  <- ' + m['window_src']}")
     out.append("  homes  : " + (" | ".join(f"mr r{a},r{b}" for a, b in m["homes"]
                                            if a >= 13) or "-"))
@@ -319,30 +325,83 @@ def _dol_map(lo, hi, dis, head, listing):
     return out
 
 
+def _reloc_names(path):
+    """{byte offset: symbol name} for an object's RELA relocation entries.
+
+    An unresolved stub call (`bl _savegpr_25`) carries the stub's NAME only in
+    its relocation record - the instruction word is `bl 0` - so a stub-form
+    unit's save window is not in its bytes at all. Without this the object
+    column printed `window : none (leaf)` next to a real `_savegpr_25` call and
+    the comparison said `window DIFF`: a parse artifact, not a measured
+    difference (DECISIONS row 1084).
+    """
+    data = Path(path).read_bytes()
+    if data[:4] != b"\x7fELF" or len(data) < 0x34:
+        return {}
+    e = ">" if data[5] == 2 else "<"
+    shoff, = struct.unpack_from(f"{e}I", data, 0x20)
+    shentsize, = struct.unpack_from(f"{e}H", data, 0x2E)
+    shnum, = struct.unpack_from(f"{e}H", data, 0x30)
+    shstrndx, = struct.unpack_from(f"{e}H", data, 0x32)
+    if not shoff or shnum > 200:
+        return {}
+
+    def sh(i):
+        o = shoff + i * shentsize
+        name, typ, _fl, _ad, off, size, link, info, _al, _en = \
+            struct.unpack_from(f"{e}10I", data, o)
+        return dict(name=name, typ=typ, off=off, size=size, link=link,
+                    info=info)
+
+    secs = [sh(i) for i in range(shnum)]
+    if shstrndx >= shnum:
+        return {}
+    shstr = secs[shstrndx]
+
+    def str_of(tbl, n):
+        return data[tbl["off"] + n:].split(b"\0", 1)[0].decode("ascii",
+                                                               "replace")
+
+    symtab = None
+    for s in secs:
+        if s["typ"] == 2:                       # SHT_SYMTAB
+            symtab = s
+            break
+    if symtab is None or symtab["link"] >= shnum:
+        return {}
+    strtab = secs[symtab["link"]]
+
+    def sym_name(k):
+        return str_of(strtab, struct.unpack_from(
+            f"{e}I", data, symtab["off"] + k * 16)[0])
+
+    out = {}
+    for s in secs:
+        if s["typ"] != 4 or not str_of(shstr, s["name"]).startswith(".rela"):
+            continue                            # SHT_RELA only
+        for k in range(s["size"] // 12):
+            off, info, _addend = struct.unpack_from(
+                f"{e}3I", data, s["off"] + k * 12)
+            out[off] = sym_name(info >> 8)      # Elf32_R_sym = r_info >> 8
+    return out
+
+
 def _object_map(path, dis, head, listing):
     p = Path(path)
     if not p.is_file():
         raise OSError(f"no such object: {path}")
     code, funcs, relocs, payload, sda21 = o2dol.load_object(p)
-    stubs = [str(r) for r in relocs if _GPR_STUB.search(str(r))]
-    stubs = [str(r) for r in relocs if _GPR_STUB.search(str(r))]
+    # load_object returns relocations as (shndx, offset) mask keys with no
+    # names; the stub names the window depends on come from the ELF records.
+    rel = _reloc_names(p)
     if isinstance(code, dict):
         code = code.get(".text") or b"".join(code.values())
     names = {}
-    try:
-        seq = funcs.items() if isinstance(funcs, dict) else enumerate(funcs)
-        for _, f in seq:
-            nm = getattr(f, "name", None)
-            off = getattr(f, "offset", None)
-            if off is None:
-                off = getattr(f, "addr", None)
-            if isinstance(f, tuple) and len(f) >= 3:
-                nm = f[0]
-                off = next((x for x in f[1:] if isinstance(x, int)), None)
-            if nm and isinstance(off, int) and off >= 0:
+    for f in funcs:
+        if isinstance(f, tuple) and len(f) >= 3:
+            off, nm = f[0], f[1]
+            if nm and isinstance(off, int):
                 names[off] = str(nm)
-    except Exception:
-        names = {}
     blob = code[: len(code) // 4 * 4]
     words = list(struct.unpack(f">{len(blob) // 4}I", blob))
     out = []
@@ -350,6 +409,8 @@ def _object_map(path, dis, head, listing):
     for blk in _blocks(words, 0, dis, set(names)):
         nm = names.get(blk[0].vma, f"func#{n}")
         n += 1
+        stubs = [v for k, v in rel.items()
+                 if blk[0].vma <= k <= blk[-1].vma + 3 and _GPR_STUB.search(v)]
         m = analyze(blk, None, dis, stubs)
         out.append(_fmt(m, f"{nm}  +0x{blk[0].vma:x}..+0x{blk[-1].vma + 4:x}"
                            f"  [OBJECT {path}]", head, listing))
@@ -358,21 +419,61 @@ def _object_map(path, dis, head, listing):
 
 def _compare(dol_maps, obj_maps):
     out = ["--- comparison (DOL block vs OBJECT block) ---"]
-    for a, b in zip(dol_maps, obj_maps):
+
+    def label(block):
+        """The block's own label line, e.g. `fn_80253BCC  0x80253bcc..  [DOL]`.
+        Pairing positional pairs was wrong: the two sides do not always split
+        the same way, and a shifted pair printed `window DIFF` on a byte-exact
+        landed TU (9 of 46 before this). Pair by function name instead
+        (DECISIONS row 1084)."""
+        return block[0].split()[0] if block else ""
+
+    by_name = {label(b): b for b in obj_maps}
+
+    def val(line, cut):
+        """The measured value only: the `  <- source` / ` via form` annotations
+        legitimately differ between a linked DOL byte and an unlinked object
+        (the DOL resolves the savegpr stub to an address, the object names it in
+        a relocation), and comparing them printed `window DIFF` for two
+        identical windows (row 1084)."""
+        v = line.split(":", 1)[1]
+        for c in cut:
+            v = v.split(c)[0]
+        return v.strip()
+
+    for a in dol_maps:
+        nm = label(a)
+        b = by_name.get(nm)
+        if b is None:
+            out.append(f"  {nm}: no object block of that name to compare "
+                       f"against (object blocks: "
+                       f"{', '.join(sorted(by_name)) or 'none'})")
+            continue
         fa = [x for x in a if x.startswith("  frame")][0]
         fb = [x for x in b if x.startswith("  frame")][0]
         wa = [x for x in a if x.startswith("  window")][0]
         wb = [x for x in b if x.startswith("  window")][0]
         ha = [x for x in a if x.startswith("  homes")][0]
         hb = [x for x in b if x.startswith("  homes")][0]
-        out.append(f"  frame  {'SAME' if fa.split(':')[1] == fb.split(':')[1] else 'DIFF'}"
-                   f" | window {'SAME' if wa.split(':')[1] == wb.split(':')[1] else 'DIFF'}"
-                   f" | homes {'SAME' if ha.split(':')[1] == hb.split(':')[1] else 'DIFF'}")
+        wv = ("UNRESOLVED" if "unresolved" in wa or "unresolved" in wb
+              else "SAME" if val(wa, ["  <- "]) == val(wb, ["  <- "]) else "DIFF")
+        out.append(
+            f"  frame  {'SAME' if val(fa, [' via ', '   lr_slot']) == val(fb, [' via ', '   lr_slot']) else 'DIFF'}"
+            f" | window {wv}"
+            f" | homes {'SAME' if ha.split(':')[1] == hb.split(':')[1] else 'DIFF'}")
+        if wv == "UNRESOLVED":
+            out.append("    the stub relocation is unnamed here, so the "
+                       "window is not in the object's bytes - not comparable")
         if ha.split(":")[1] != hb.split(":")[1]:
             out.append(f"    DOL  {ha.strip()}")
             out.append(f"    OBJ  {hb.strip()}")
-    if len(dol_maps) != len(obj_maps):
-        out.append(f"  block count differs: DOL {len(dol_maps)} vs OBJECT {len(obj_maps)}")
+        if wa.split(":")[1] != wb.split(":")[1] and wv == "DIFF":
+            out.append(f"    DOL  {wa.strip()}")
+            out.append(f"    OBJ  {wb.strip()}")
+    extra = [n for n in by_name if n and n not in {label(x) for x in dol_maps}]
+    if extra:
+        out.append(f"  object blocks with no DOL counterpart: "
+                   f"{', '.join(sorted(extra))}")
     return out
 
 
