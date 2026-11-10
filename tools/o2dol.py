@@ -326,7 +326,11 @@ def aligned_match(obj_bytes, dol_bytes):
     import difflib
 
     def words(b):
-        return [b[i:i + 4] for i in range(0, len(b) - len(b) % 4, 4)]
+        # bytes(), not the slice: o2dol hands the loader's .text blobs over as
+        # bytearray, and a bytearray slice is unhashable, which made difflib's
+        # b2j dict raise (a lane saw `--aligned` die with `unhashable type:
+        # 'bytearray'` instead of a bracketed verdict, DECISIONS row 1086).
+        return [bytes(b[i:i + 4]) for i in range(0, len(b) - len(b) % 4, 4)]
 
     o, dl = words(obj_bytes), words(dol_bytes)
     matched = sum(bl.size for bl in

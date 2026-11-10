@@ -143,8 +143,25 @@ def case_aligned_bounds():
             f"bracket the truth at both sizes")
 
 
+def case_aligned_bytearray():
+    """`aligned_match` takes the loader's blob type, not just `bytes`.
+
+    o2dol hands .text payloads over as `bytearray`, and a bytearray slice is
+    unhashable, so difflib's symbol dict raised `unhashable type: 'bytearray'`
+    inside `--aligned` and a lane got a traceback where it expected a bracketed
+    verdict - the same class of failure as row 1079: a measurement path that
+    dies is not a shape outcome. Fixed by interning each word with bytes(); the
+    numbers must agree with the `bytes` input exactly (DECISIONS row 1086).
+    """
+    _obj2 = b"".join(w.to_bytes(4, "big") for w in _obj)
+    dol_b = o2dol.aligned_match(_obj2, DOL)
+    dol_ba = o2dol.aligned_match(bytearray(_obj2), bytearray(DOL))
+    assert dol_ba == dol_b, f"bytearray {dol_ba} != bytes {dol_b}"
+    return f"bytearray and bytes agree: {dol_ba[0]}/{dol_ba[1]} matched"
+
+
 CASES = (case_rows_equal_total, case_complete_listing, case_artifact,
-         case_exact_run, case_aligned_bounds)
+         case_exact_run, case_aligned_bounds, case_aligned_bytearray)
 
 
 def run_fixtures() -> int:
