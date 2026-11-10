@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""The conversion-pool census: which .s claims pay the most per shape burned.
+
+The repo's predicate (tools/fe9/model/progress.py) counts only C/C++ bytes,
+so the progress share moves exactly by a claim's matched bytes when that
+claim flips to a Matching C TU that measures exact. With hundreds of asm
+claims, the expensive mistake is spending shapes on a unit whose wall is
+already on the record: DECISIONS rows 1068-1070 re-dispatched three units
+whose levers a prior round had already measured dead. This joins every
+registered asm claim with its DECISIONS mentions, its units.toml annotation,
+and a cheap opcode census of its own assembly, then ranks by claimed bytes,
+before any variant is burned. It ranks pools and marks them dead; it never
+proposes a C shape, which stays the matcher's job.
+
+Usage:
+  python3 -m tools.fe9.pool                 # every registered asm code claim
+  python3 -m tools.fe9.pool --untried       # claims no wall row names
+  python3 -m tools.fe9.pool --family monster --top 20
+  python3 -m tools.fe9.pool --json
+  python3 -m tools.fe9.pool --selfcheck     # agree with tools.fe9.status
+  python3 -m tools.fe9.pool --probe 20      # biggest single functions in float-free claims
+"""
+import json
+import re
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+from tools.fe9 import cli, decisions, report
+from tools.fe9.model import progress as progress_model
+from tools.fe9.model import unit as unit_model
+from tools.fe9.model.claim import Disposition
+from tools.fe9.model.language import Language, language_of
+from tools.o2dol import SymbolsError, load_symbols
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Two asm shapes are live in src/. dtk's macro asm opens a function with the
+# macros.inc `.fn <name>[, global]` directive and puts each instruction after
+# its `/* VMA fileoff bytes */` comment, with local labels `.L_<VMA>`. The
+# staged claim shells (the src/DolphinSDK/THPMovieEngine/fn_*.s files) are GNU as:
+# `.globl`, a bare `name:` label, and uncommented instructions. The census
+# reads both, so a shape change in the generator never silently zeroes a row.
+_FN = re.compile(r"^\.fn\s+([A-Za-z_.$][\w.$]*)")
+_GLOBL = re.compile(r"^\.glob?al\s+([A-Za-z_.$][\w.$]*)")
+_LABEL = re.compile(r"^([A-Za-z_.$][\w.$]*):\s*$")
+_AFTER_COMMENT = re.compile(r"\*/\s*(\S+)")
+_MNEM = re.compile(r"^[a-z][a-z0-9]*$")
+
+# A float op is the entry point to the float-dance / register-colour wall
+# class the park rows name (btlanm_800330F8's dance-cast census, DECISIONS
+# row 334; the (float)int cast wall, DECISIONS row 247): a claim dense
+# in them is expensive per shape, and the census says so in a column.
+_FLOAT_PREFIX = "f"
+_FLOAT_LOAD_STORE = {"lfs", "lfsu", "lfd", "lfdu", "stfs", "stfsu", "stfd",
+                     "stfdu", "mffs", "mtfsf", "mtfsfi", "mtfsb0", "mtfsb1"}
+
+# Float-op count that marks a claim dance-class; --dance overrides it.
+DANCE_MIN = 20
+
+
+@dataclass(frozen=True)
+class PoolRow:
+    name: str
+    family: str
+    bytes: int
+    funcs: int
+    named: int
+    float_ops: int
+    wall_rows: tuple[int, ...]
+    toml_status: str
+    asm: str
+    # (.text symbols.txt rows inside the claim) as (name, size); the sizes are
+    # what a shape burns, so the probe list ranks by them.
+    fn_sizes: tuple[tuple[str, int], ...] = ()
+
+    @property
+    def untried(self) -> bool:
+        return not self.wall_rows and not self.toml_status
+
+    def dance(self, dance_min: int) -> bool:
+        return self.float_ops >= dance_min
+
+
+def _is_float(tok: str) -> bool:
+    return (tok.startswith(_FLOAT_PREFIX) and len(tok) > 1
+            or tok in _FLOAT_LOAD_STORE)
+
+
+def _census_asm(path: Path, named: set) -> tuple[int, int, int]:
+    """(entry points, named among them, float op count).
+
+    An entry point is a `.fn` directive, a `.globl` name, or a label that is
+    neither a placeholder nor a local: deduped by name, so the GNU shape's
+    `.globl fn_X` plus `fn_X:` pair counts once.
+    """
+    entries: set[str] = set()
+    floats = 0
+    for line in path.read_text(errors="replace").splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        m = _FN.match(s) or _GLOBL.match(s)
+        if m:
+            entries.add(m.group(1))
+            continue
+        m = _LABEL.match(s)
+        if m:
+            name = m.group(1)
+            if not name.startswith((".L", "L_")):
+                entries.add(name)
+            continue
+        if s[0] in ".#":
+            continue
+        m = _AFTER_COMMENT.search(line)
+        tok = (m.group(1) if m else s.split()[0]).rstrip(",:").lower()
+        if _MNEM.match(tok) and _is_float(tok):
+            floats += 1
+    return (len(entries), sum(1 for n in entries if n in named), floats)
+
+
+def derive(root: Path) -> tuple:
+    """(rows, progress) over the registered asm claims that hold code.
+
+    ``progress`` is None on a reportless tree, where --selfcheck has nothing
+    to agree with; the census itself still answers, since claims and asm do
+    not need a build.
+    """
+    rep_path = root / "build/GFEE01/report.json"
+    rep = report.Report.load(rep_path) if rep_path.exists() else None
+    us = unit_model.load(root, rep)
+    sym_path = root / "config/GFEE01/symbols.txt"
+    try:
+        symbols = load_symbols(sym_path) if sym_path.exists() else {}
+    except SymbolsError as e:
+        raise SystemExit(f"pool: {e}") from e
+    log = decisions.load(root)
+
+    rows: list[PoolRow] = []
+    for u in us.by_disposition(Disposition.REGISTERED):
+        if language_of(u.source) is not Language.ASM:
+            continue
+        if u.claim.code_bytes <= 0:
+            # A data-only .s claim (.rodata/.data/.sdata2) has no code to
+            # convert, so it is not in a code-conversion pool.
+            continue
+        name = str(u.name)
+        stem = name.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        fam = re.match(r"([a-zA-Z.]+)_", stem)
+        family = fam.group(1) if fam else stem
+        inside = {nm: sz for nm, (_sect, vma, sz) in symbols.items()
+                  if any(r.start <= vma < r.end for r in u.claim.regions)}
+        # A DECISIONS row usually names the function file, not the band claim
+        # that contains it (status.py makes the same point), so every symbol
+        # inside the claim is a needle.
+        needles = [name.lower(), stem.lower(), *inside]
+        wall = tuple(r.line for r in log
+                     if any(x in r.text.lower() for x in needles))
+        # The tracked asm source is src/<source.path>; the object *name* lies
+        # about the suffix in two cases (model/language.py), so the path comes
+        # from the source option. dtk's copy is the fallback.
+        asm_path = None
+        for cand in (root / "src" / u.source.path,
+                     root / "build/GFEE01/asm" / u.source.path):
+            if cand.exists():
+                asm_path = cand
+                break
+        if asm_path is None:
+            funcs = named = floats = -1
+            asm = "(no asm source on disk)"
+        else:
+            funcs, named, floats = _census_asm(asm_path, inside)
+            asm = str(asm_path.relative_to(root))
+        rows.append(PoolRow(name, family, u.claim.code_bytes, funcs, named,
+                            floats, wall, u.claim.toml_status or "", asm,
+                            tuple(sorted(((nm, sz) for nm, sz in inside.items()
+                                          if sz > 0),
+                                         key=lambda t: -t[1]))))
+    prog = progress_model.build(us, rep) if rep is not None else None
+    return tuple(rows), prog
+
+
+def _state(r: PoolRow) -> str:
+    if r.toml_status and r.toml_status != "registered":
+        return f"annotated:{r.toml_status}"
+    if not r.wall_rows:
+        return "untried"
+    return f"wall:{len(r.wall_rows)}"
+
+
+def render(rows, prog, dance_min: int) -> str:
+    out = [f"{'bytes':>9}  {'fns':>5}  {'named':>5}  {'float':>6}  "
+           f"{'class':<5}  {'state':<18}  unit"]
+    for r in sorted(rows, key=lambda r: -r.bytes):
+        cls = ("?" if r.float_ops < 0
+               else "dance" if r.dance(dance_min) else "plain")
+        out.append(f"{r.bytes:>9,}  {r.funcs:>5}  {r.named:>5}  "
+                   f"{r.float_ops:>6}  {cls:<5}  {_state(r):<18}  {r.name}")
+    fam: dict[str, list[int]] = {}
+    for r in rows:
+        f = fam.setdefault(r.family, [0, 0, 0, 0])
+        f[0] += 1
+        f[1] += r.bytes
+        if r.untried:
+            f[2] += 1
+            f[3] += r.bytes
+    out += ["", f"{'units':>6}  {'bytes':>11}  {'untried':>8}  "
+                f"{'untried B':>11}  family"]
+    for k, v in sorted(fam.items(), key=lambda kv: -kv[1][1]):
+        out.append(f"{v[0]:>6}  {v[1]:>11,}  {v[2]:>8}  {v[3]:>11,}  {k}")
+    if prog is not None:
+        p = prog.predicate
+        out += ["",
+                f"predicate: {p.source_matched:,}/{p.dol_total:,} = "
+                f"{p.percent:.2f}% C/C++ (assembly remaining "
+                f"{p.asm_remaining:,}B)",
+                f"pool: {len(rows)} asm code claims, "
+                f"{sum(r.bytes for r in rows):,}B claimed, "
+                f"{sum(1 for r in rows if r.untried)} untried, "
+                f"{sum(r.bytes for r in rows if r.untried):,}B untried"]
+    return "\n".join(out)
+
+
+def render_probe(rows, n: int, dance_min: int) -> str:
+    """The dispatch list: the biggest single functions sitting inside claims
+    that contain no float op at all, so no function in them can inherit the
+    float-dance wall class. One shape per function, carveable with
+    tools.fe9.slice, ranked by the bytes that shape would move."""
+    cand = [(sz, nm, r) for r in rows if r.untried and r.float_ops == 0
+            for nm, sz in r.fn_sizes]
+    cand.sort(key=lambda t: -t[0])
+    out = [f"{'fn bytes':>9}  {'claim float':>11}  {'claim B':>8}  "
+           f"{'function':<22}  claim"]
+    for sz, nm, r in cand[:n]:
+        out.append(f"{sz:>9,}  {r.float_ops:>11}  {r.bytes:>8,}  {nm:<22}  "
+                   f"{r.name}")
+    out.append("")
+    out.append(f"probe: {len(cand)} candidate functions in "
+               f"{len({r.name for _, _, r in cand})} float-free untried "
+               f"claims, {sum(sz for sz, _, _ in cand[:n]):,}B in the top "
+               f"{min(n, len(cand))}")
+    return "\n".join(out)
+
+
+def _selfcheck(rows, prog) -> int:
+    """The census must agree with the model it reads through, or its ranking
+    is a different number than the one tools.fe9.status reports."""
+    if prog is None:
+        print("pool selfcheck: RED: no build/GFEE01/report.json "
+              "(run: ninja build/GFEE01/report.json)")
+        return 1
+    asm = prog.language(Language.ASM)
+    bad = []
+    if asm.claimed != sum(r.bytes for r in rows):
+        bad.append(f"asm claimed code bytes: census "
+                   f"{sum(r.bytes for r in rows):,} vs model {asm.claimed:,}")
+    if len(rows) > asm.files:
+        bad.append(f"census rows {len(rows)} exceed model asm units "
+                   f"{asm.files}")
+    if any(r.bytes <= 0 for r in rows):
+        bad.append("a claim reported non-positive code bytes")
+    if any(r.funcs < 0 for r in rows):
+        bad.append("a registered asm claim had no asm source on disk to census")
+    if any(r.funcs == 0 for r in rows):
+        bad.append("a claim's asm reported zero entry points")
+    if any(r.named > r.funcs for r in rows):
+        bad.append("a claim reported more named entry points than entry points")
+    for line in bad:
+        print(f"RED  {line}")
+    print(f"pool selfcheck: {'RED' if bad else 'GREEN'}: {len(rows)} asm code "
+          f"claims of {asm.files} asm units, "
+          f"{sum(r.bytes for r in rows):,}B claimed, model agrees: {not bad}")
+    return 1 if bad else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("pool", __doc__.splitlines()[0])
+    ap.add_argument("--untried", action="store_true",
+                    help="only claims with no DECISIONS wall row naming them "
+                         "and no units.toml park annotation")
+    ap.add_argument("--family", metavar="NAME",
+                    help="only claims whose unit stem prefix matches")
+    ap.add_argument("--min-bytes", type=int, default=0, metavar="N")
+    ap.add_argument("--dance", type=int, default=DANCE_MIN, metavar="N",
+                    help=f"float-op count marking dance class (default "
+                         f"{DANCE_MIN})")
+    ap.add_argument("--top", type=int, default=0, metavar="N",
+                    help="print only the N largest rows (0 prints all)")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--probe", type=int, default=0, metavar="N",
+                    help="print the N biggest single functions inside "
+                         "float-free untried claims (bytes per shape)")
+    ap.add_argument("--selfcheck", action="store_true",
+                    help="assert the census agrees with tools.fe9.status")
+    args = ap.parse_args(argv)
+
+    rows, prog = derive(ROOT)
+    sel = [r for r in rows if r.bytes >= args.min_bytes]
+    if args.untried:
+        sel = [r for r in sel if r.untried]
+    if args.family:
+        sel = [r for r in sel if r.family == args.family]
+    sel.sort(key=lambda r: -r.bytes)
+    if args.top:
+        sel = sel[:args.top]
+
+    if args.selfcheck:
+        return _selfcheck(rows, prog)
+    if args.probe:
+        print(render_probe(rows, args.probe, args.dance))
+        return 0
+    if args.json:
+        print(json.dumps({
+            "dance_min": args.dance,
+            "pool_bytes": sum(r.bytes for r in sel),
+            "predicate": (None if prog is None else
+                          {"source_matched": prog.predicate.source_matched,
+                           "dol_total": prog.predicate.dol_total,
+                           "percent": prog.predicate.percent}),
+            "rows": [{"unit": r.name, "family": r.family, "bytes": r.bytes,
+                      "funcs": r.funcs, "named": r.named,
+                      "float_ops": r.float_ops, "dance": r.dance(args.dance),
+                      "untried": r.untried, "wall_rows": list(r.wall_rows),
+                      "toml_status": r.toml_status, "asm": r.asm}
+                     for r in sel],
+        }, indent=1))
+        return 0
+    print(render(sel, prog, args.dance))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
