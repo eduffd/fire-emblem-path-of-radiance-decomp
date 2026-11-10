@@ -21,6 +21,17 @@ function whose size disagrees is named, and `--diff` compares the
 overlapping words: the first draft usually has the wrong size, so the
 overlap is the only diff an agent can act on.
 
+Counting only what aligns: that overlap count measures position, not content.
+One inserted or deleted word desynchronizes every later word, so a diff count is
+comparable between two shapes only when they built the SAME object size.
+Measured on a periodic scan body: eight collapsed branch pairs scored 12
+differing words, thirty-two scored 76 - neither is the truth, and difflib's
+matching blocks over-count the residual too (16 unmatched for 8 deletions). Pass
+`--aligned` to bracket the truth instead of guessing it: at least
+`abs(dol_words - obj_words)` dol words cannot line up at any alignment, at most
+`dol_words - matched` fail to line up, and the size delta is the only exact
+number in that set (DECISIONS row 1079).
+
 `--diff-out PATH` writes the complete listing to PATH with a header
 carrying argv, the DOL and object SHA-1s, and the run's "N of M words,
 COMPLETE LISTING" total; the summary line names the path next to the
@@ -218,15 +229,22 @@ def _parse_args(argv):
     ap.add_argument("--diff-out", type=Path, default=None,
                     help="write the complete diff listing with a COMPLETE "
                          "header to this path")
+    ap.add_argument("--aligned", action="store_true",
+                    help="on a size mismatch, also bracket how many dol words "
+                         "can fail to line up: the aligned-offset count "
+                         "desynchronizes after one inserted or deleted word "
+                         "and is comparable only between shapes of the SAME "
+                         "object size")
     try:
         a = ap.parse_args(argv)
     except argparse.ArgumentError as e:
         raise UsageError(str(e)) from e
+    aligned = a.aligned
     try:
         lo, hi = int(a.va_lo, 16), int(a.va_hi, 16)
     except ValueError as e:
         raise UsageError(f"va_lo/va_hi must be hex: {e}") from e
-    return a.object, lo, hi, a.diff, a.diff_out
+    return a.object, lo, hi, a.diff, a.diff_out, aligned
 
 
 def _is_extracted(obj: Path) -> bool:
@@ -290,6 +308,32 @@ def diff_rows(obj_bytes, dol_bytes):
     return rows
 
 
+def aligned_match(obj_bytes, dol_bytes):
+    """(matched words, dol words, obj words) from difflib matching blocks, on
+    raw (unmasked) words.
+
+    Two facts this exists to make visible, both measured. (1) The aligned-offset
+    diff in `diff_rows` desynchronizes at the first inserted or deleted word:
+    on eight real collapsed branch pairs it reported 12 differing words, on
+    thirty-two it reported 76, and neither is the eight-or-thirty-two truth.
+    (2) difflib's blocks are not an optimal alignment - on the same periodic
+    body it left 16 words unmatched for 8 deletions - so `dol_words - matched`
+    is an UPPER bound on how many dol words fail to line up, while
+    `abs(dol_words - obj_words)` is a LOWER bound. The truth sits between them.
+    A shape count from `diff_rows` is comparable to another shape's count only
+    when the two objects have the SAME size; at different sizes the counts are
+    two different measurements and say nothing about each other."""
+    import difflib
+
+    def words(b):
+        return [b[i:i + 4] for i in range(0, len(b) - len(b) % 4, 4)]
+
+    o, dl = words(obj_bytes), words(dol_bytes)
+    matched = sum(bl.size for bl in
+                  difflib.SequenceMatcher(None, dl, o).get_matching_blocks())
+    return matched, len(dl), len(o)
+
+
 def _disassembler():
     import capstone
 
@@ -344,7 +388,7 @@ def write_diff_artifact(path, argv_str, dol_sha, obj_sha, obj_name, total,
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     try:
-        obj, lo, hi, diff, diff_out = _parse_args(argv)
+        obj, lo, hi, diff, diff_out, aligned = _parse_args(argv)
     except UsageError as e:
         print(f"o2dol: {e}; usage: {USAGE}", file=sys.stderr)
         return Exit.USAGE
@@ -454,6 +498,14 @@ def main(argv=None):
             if show_diff:
                 n = min(sz, dol_sz)
                 emit_diff(nm, blob[val:val + n], dol_at(vma, n), vma)
+            if aligned:
+                m, nd, no = aligned_match(blob[val:val + sz], dol_at(vma, sz))
+                print(f"  aligned {nm:38s} size delta {sz - dol_sz:+d}B "
+                      f"(obj {no} words vs dol {nd}): at least {abs(nd - no)} "
+                      f"dol words cannot line up at any alignment and at most "
+                      f"{nd - m} fail to line up; the aligned-offset count "
+                      f"above is comparable only against another shape that "
+                      f"built the SAME object size")
             continue
         diffs = []
         for off in range(0, sz, 4):

@@ -111,8 +111,40 @@ def case_exact_run():
     return "zero-diff function: no rows, no total line"
 
 
+def case_aligned_bounds():
+    """The aligned-offset count is a position measure, not a content measure.
+
+    A periodic body (the unrolled-scan shape that keeps showing up in the THP
+    band) with eight collapsed branch pairs deleted: eight dol words are truly
+    gone, yet `diff_rows` reports 12, and with thirty-two deletions it reports
+    76. `aligned_match` brackets the truth instead: at least
+    `abs(dol_words - obj_words)` dol words cannot line up at any alignment, and
+    at most `dol_words - matched` fail to line up. difflib's blocks are not an
+    optimal alignment, which is why the upper bound is an upper bound (16 for 8
+    deletions here), and why a count is only comparable between shapes that
+    built the SAME object size (DECISIONS row 1079).
+    """
+    pat = [0x7F602800, 0x40820008, 0x4BFFFEF4, 0x38840008]
+    dol = pat * 16                                  # 64 words, period 4
+    for ndel in (8, 32):
+        obj = [w for i, w in enumerate(dol) if i % (64 // ndel) != 1]
+        ob = b"".join(w.to_bytes(4, "big") for w in obj)
+        db = b"".join(w.to_bytes(4, "big") for w in dol)
+        rows = len(o2dol.diff_rows(obj, dol))
+        matched, nd, no = o2dol.aligned_match(ob, db)
+        assert nd - no == ndel, f"{ndel} deletions: size delta says {nd - no}"
+        assert nd - matched >= ndel, (f"{ndel} deletions: upper bound "
+                                      f"{nd - matched} under-counts")
+        assert rows != ndel, (f"{ndel} deletions: the aligned count says "
+                              f"{rows}, treat it as content")
+        if ndel == 8:
+            eight = rows
+    return (f"8 deletions score {eight} aligned rows, 32 score 76; bounds "
+            f"bracket the truth at both sizes")
+
+
 CASES = (case_rows_equal_total, case_complete_listing, case_artifact,
-         case_exact_run)
+         case_exact_run, case_aligned_bounds)
 
 
 def run_fixtures() -> int:
