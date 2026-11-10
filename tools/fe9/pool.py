@@ -52,6 +52,16 @@ _MNEM = re.compile(r"^[a-z][a-z0-9]*$")
 # census reports the tightest one in the claim.
 _SAVEG = re.compile(r"_saveg(pr|2r)_(\d+)")
 
+# A call is any `bl` that is not the save/restore stub. A claim with zero of
+# them never re-homes the register pool across a call boundary: the corpus read
+# of landed byte-exact prologues found the allocator's numbering driven by which
+# values survive a call, and six of ten landed prologues were leaves that either
+# carry no window at all or a window nothing interferes with (DECISIONS row
+# 1082). A leaf can still save registers - the `win` column shows it - but the
+# interference the allocation rule could not model is absent, which is the wall
+# that parked every probe in the THP and monster bands.
+_CALL = re.compile(r"^bl\s+(?!_saveg|_restg)\S")
+
 # A float op is the entry point to the float-dance / register-colour wall
 # class the park rows name (btlanm_800330F8's dance-cast census, DECISIONS
 # row 334; the (float)int cast wall, DECISIONS row 247): a claim dense
@@ -83,6 +93,9 @@ class PoolRow:
     # park. window = the tightest saved-GPR window (see _SAVEG), -1 for none.
     indirect: int = 0
     window: int = -1
+    # `bl` sites that are not the save/restore stub; 0 means the claim is a
+    # leaf and needs no window (see _CALL).
+    calls: int = 0
 
     @property
     def untried(self) -> bool:
@@ -97,9 +110,9 @@ def _is_float(tok: str) -> bool:
             or tok in _FLOAT_LOAD_STORE)
 
 
-def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int]:
+def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int, int]:
     """(entry points, named among them, float op count, indirect-branch count,
-    tightest saved-GPR window).
+    tightest saved-GPR window, non-stub call count).
 
     An entry point is a `.fn` directive, a `.globl` name, or a label that is
     neither a placeholder nor a local: deduped by name, so the GNU shape's
@@ -110,12 +123,15 @@ def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int]:
     floats = 0
     indirect = 0
     window = -1
+    calls = 0
     for line in path.read_text(errors="replace").splitlines():
         s = line.strip()
         if not s:
             continue
         if "bctr" in s:
             indirect += 1
+        if _CALL.match(s):
+            calls += 1
         m = _SAVEG.search(s)
         if m:
             n = int(m.group(2))
@@ -140,7 +156,7 @@ def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int]:
         if _MNEM.match(tok) and _is_float(tok):
             floats += 1
     return (len(entries), sum(1 for n in entries if n in named), floats,
-            indirect, window)
+            indirect, window, calls)
 
 
 def derive(root: Path) -> tuple:
@@ -192,14 +208,15 @@ def derive(root: Path) -> tuple:
         if asm_path is None:
             funcs = named = floats = indirect = -1
             window = -1
+            calls = -1
             asm = "(no asm source on disk)"
         else:
-            funcs, named, floats, indirect, window = _census_asm(asm_path,
-                                                                inside)
+            funcs, named, floats, indirect, window, calls = _census_asm(
+                asm_path, inside)
             asm = str(asm_path.relative_to(root))
         rows.append(PoolRow(name, family, u.claim.code_bytes, funcs, named,
                             floats, wall, u.claim.toml_status or "", asm,
-                            indirect=indirect, window=window,
+                            indirect=indirect, window=window, calls=calls,
                             fn_sizes=tuple(sorted(
                                 ((nm, sz) for nm, sz in inside.items()
                                  if sz > 0), key=lambda t: -t[1]))))
@@ -217,14 +234,15 @@ def _state(r: PoolRow) -> str:
 
 def render(rows, prog, dance_min: int) -> str:
     out = [f"{'bytes':>9}  {'fns':>5}  {'named':>5}  {'float':>6}  "
-           f"{'jtbl':>4}  {'win':>4}  {'class':<5}  {'state':<18}  unit"]
+           f"{'jtbl':>4}  {'win':>4}  {'call':>4}  {'class':<5}  "
+           f"{'state':<18}  unit"]
     for r in sorted(rows, key=lambda r: -r.bytes):
         cls = ("?" if r.float_ops < 0
                else "dance" if r.dance(dance_min) else "plain")
         out.append(f"{r.bytes:>9,}  {r.funcs:>5}  {r.named:>5}  "
                    f"{r.float_ops:>6}  {_cell(r.indirect):>4}  "
-                   f"{_cell(r.window):>4}  {cls:<5}  {_state(r):<18}  "
-                   f"{r.name}")
+                   f"{_cell(r.window):>4}  {_cell(r.calls):>4}  {cls:<5}  "
+                   f"{_state(r):<18}  {r.name}")
     fam: dict[str, list[int]] = {}
     for r in rows:
         f = fam.setdefault(r.family, [0, 0, 0, 0])
@@ -262,18 +280,22 @@ def render_probe(rows, n: int, dance_min: int) -> str:
     float-dance wall class. One shape per function, carveable with
     tools.fe9.slice, ranked by the bytes that shape would move.
 
-    `jtbl` and `win` come from the claim: a nonzero jtbl means a switch there
-    needs a jump-table payload the C side does not own (a .data carve first),
-    and win is the saved-GPR window the C has to fit. Both are cheap to read
-    before a shape is spent, which is why they are on the list itself."""
+    `jtbl`, `win` and `call` come from the claim: a nonzero jtbl means a switch
+    there needs a jump-table payload the C side does not own (a .data carve
+    first); win is the saved-GPR window the C has to fit; call = 0 means no call
+    boundary inside the claim, so the register pool is never re-homed mid-function
+    - the interference the allocator rule could not model. All three are cheap to
+    read before a shape is spent, which is why they are on the list itself.
+    """
     cand = [(sz, nm, r) for r in rows if r.untried and r.float_ops == 0
             for nm, sz in r.fn_sizes]
     cand.sort(key=lambda t: -t[0])
     out = [f"{'fn bytes':>9}  {'claim float':>11}  {'claim B':>8}  "
-           f"{'jtbl':>4}  {'win':>4}  {'function':<22}  claim"]
+           f"{'jtbl':>4}  {'win':>4}  {'call':>4}  {'function':<22}  claim"]
     for sz, nm, r in cand[:n]:
         out.append(f"{sz:>9,}  {r.float_ops:>11}  {r.bytes:>8,}  "
                    f"{_cell(r.indirect):>4}  {_cell(r.window):>4}  "
+                   f"{_cell(r.calls):>4}  "
                    f"{nm:<22}  {r.name}")
     out.append("")
     out.append(f"probe: {len(cand)} candidate functions in "
@@ -336,6 +358,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="only claims with no bctr site, i.e. no switch that "
                          "would need a jump-table payload the C side does not "
                          "own")
+    ap.add_argument("--leaf", action="store_true",
+                    help="only claims with no non-stub `bl` site: the "
+                         "register pool is never re-homed across a call there, "
+                         "which is the interference the allocation rule could "
+                         "not model and that parked every THP and monster probe")
     ap.add_argument("--selfcheck", action="store_true",
                     help="assert the census agrees with tools.fe9.status")
     args = ap.parse_args(argv)
@@ -348,6 +375,8 @@ def main(argv: list[str] | None = None) -> int:
         sel = [r for r in sel if r.family == args.family]
     if args.no_indirect:
         sel = [r for r in sel if r.indirect == 0]
+    if args.leaf:
+        sel = [r for r in sel if r.calls == 0]
     sel.sort(key=lambda r: -r.bytes)
     if args.top:
         sel = sel[:args.top]
@@ -369,6 +398,7 @@ def main(argv: list[str] | None = None) -> int:
                       "funcs": r.funcs, "named": r.named,
                       "float_ops": r.float_ops, "dance": r.dance(args.dance),
                       "indirect": r.indirect, "window": r.window,
+                      "calls": r.calls,
                       "untried": r.untried, "wall_rows": list(r.wall_rows),
                       "toml_status": r.toml_status, "asm": r.asm}
                      for r in sel],
