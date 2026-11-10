@@ -46,6 +46,11 @@ _GLOBL = re.compile(r"^\.glob?al\s+([A-Za-z_.$][\w.$]*)")
 _LABEL = re.compile(r"^([A-Za-z_.$][\w.$]*):\s*$")
 _AFTER_COMMENT = re.compile(r"\*/\s*(\S+)")
 _MNEM = re.compile(r"^[a-z][a-z0-9]*$")
+# The prologue helper names the register window the original compile allocated:
+# `bl _savegpr_25` saved r25-r31 (7 GPRs), `_saveg2r_16` every other register
+# from r16, and `stmw` all 32. A C shape has to land the same window, so the
+# census reports the tightest one in the claim.
+_SAVEG = re.compile(r"_saveg(pr|2r)_(\d+)")
 
 # A float op is the entry point to the float-dance / register-colour wall
 # class the park rows name (btlanm_800330F8's dance-cast census, DECISIONS
@@ -73,6 +78,11 @@ class PoolRow:
     # (.text symbols.txt rows inside the claim) as (name, size); the sizes are
     # what a shape burns, so the probe list ranks by them.
     fn_sizes: tuple[tuple[str, int], ...] = ()
+    # `bctr` sites in the claim: a switch there wants a jump table the C side
+    # does not own, so the payload needs a .data carve or it is a structural
+    # park. window = the tightest saved-GPR window (see _SAVEG), -1 for none.
+    indirect: int = 0
+    window: int = -1
 
     @property
     def untried(self) -> bool:
@@ -87,19 +97,32 @@ def _is_float(tok: str) -> bool:
             or tok in _FLOAT_LOAD_STORE)
 
 
-def _census_asm(path: Path, named: set) -> tuple[int, int, int]:
-    """(entry points, named among them, float op count).
+def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int]:
+    """(entry points, named among them, float op count, indirect-branch count,
+    tightest saved-GPR window).
 
     An entry point is a `.fn` directive, a `.globl` name, or a label that is
     neither a placeholder nor a local: deduped by name, so the GNU shape's
-    `.globl fn_X` plus `fn_X:` pair counts once.
+    `.globl fn_X` plus `fn_X:` pair counts once. Both scans run on the raw
+    line, so the dtk comment form and the bare GNU form agree.
     """
     entries: set[str] = set()
     floats = 0
+    indirect = 0
+    window = -1
     for line in path.read_text(errors="replace").splitlines():
         s = line.strip()
         if not s:
             continue
+        if "bctr" in s:
+            indirect += 1
+        m = _SAVEG.search(s)
+        if m:
+            n = int(m.group(2))
+            saved = (32 - n) if m.group(1) == "pr" else (31 - n) // 2 + 1
+            window = saved if window < 0 else min(window, saved)
+        elif "stmw" in s and window < 0:
+            window = 32
         m = _FN.match(s) or _GLOBL.match(s)
         if m:
             entries.add(m.group(1))
@@ -116,7 +139,8 @@ def _census_asm(path: Path, named: set) -> tuple[int, int, int]:
         tok = (m.group(1) if m else s.split()[0]).rstrip(",:").lower()
         if _MNEM.match(tok) and _is_float(tok):
             floats += 1
-    return (len(entries), sum(1 for n in entries if n in named), floats)
+    return (len(entries), sum(1 for n in entries if n in named), floats,
+            indirect, window)
 
 
 def derive(root: Path) -> tuple:
@@ -166,16 +190,19 @@ def derive(root: Path) -> tuple:
                 asm_path = cand
                 break
         if asm_path is None:
-            funcs = named = floats = -1
+            funcs = named = floats = indirect = -1
+            window = -1
             asm = "(no asm source on disk)"
         else:
-            funcs, named, floats = _census_asm(asm_path, inside)
+            funcs, named, floats, indirect, window = _census_asm(asm_path,
+                                                                inside)
             asm = str(asm_path.relative_to(root))
         rows.append(PoolRow(name, family, u.claim.code_bytes, funcs, named,
                             floats, wall, u.claim.toml_status or "", asm,
-                            tuple(sorted(((nm, sz) for nm, sz in inside.items()
-                                          if sz > 0),
-                                         key=lambda t: -t[1]))))
+                            indirect=indirect, window=window,
+                            fn_sizes=tuple(sorted(
+                                ((nm, sz) for nm, sz in inside.items()
+                                 if sz > 0), key=lambda t: -t[1]))))
     prog = progress_model.build(us, rep) if rep is not None else None
     return tuple(rows), prog
 
@@ -190,12 +217,14 @@ def _state(r: PoolRow) -> str:
 
 def render(rows, prog, dance_min: int) -> str:
     out = [f"{'bytes':>9}  {'fns':>5}  {'named':>5}  {'float':>6}  "
-           f"{'class':<5}  {'state':<18}  unit"]
+           f"{'jtbl':>4}  {'win':>4}  {'class':<5}  {'state':<18}  unit"]
     for r in sorted(rows, key=lambda r: -r.bytes):
         cls = ("?" if r.float_ops < 0
                else "dance" if r.dance(dance_min) else "plain")
         out.append(f"{r.bytes:>9,}  {r.funcs:>5}  {r.named:>5}  "
-                   f"{r.float_ops:>6}  {cls:<5}  {_state(r):<18}  {r.name}")
+                   f"{r.float_ops:>6}  {_cell(r.indirect):>4}  "
+                   f"{_cell(r.window):>4}  {cls:<5}  {_state(r):<18}  "
+                   f"{r.name}")
     fam: dict[str, list[int]] = {}
     for r in rows:
         f = fam.setdefault(r.family, [0, 0, 0, 0])
@@ -221,19 +250,31 @@ def render(rows, prog, dance_min: int) -> str:
     return "\n".join(out)
 
 
+def _cell(v: int) -> str:
+    """A census column cell: '?' for unknown (no asm source, or no prologue
+    helper in the claim), the value otherwise."""
+    return "?" if v < 0 else str(v)
+
+
 def render_probe(rows, n: int, dance_min: int) -> str:
     """The dispatch list: the biggest single functions sitting inside claims
     that contain no float op at all, so no function in them can inherit the
     float-dance wall class. One shape per function, carveable with
-    tools.fe9.slice, ranked by the bytes that shape would move."""
+    tools.fe9.slice, ranked by the bytes that shape would move.
+
+    `jtbl` and `win` come from the claim: a nonzero jtbl means a switch there
+    needs a jump-table payload the C side does not own (a .data carve first),
+    and win is the saved-GPR window the C has to fit. Both are cheap to read
+    before a shape is spent, which is why they are on the list itself."""
     cand = [(sz, nm, r) for r in rows if r.untried and r.float_ops == 0
             for nm, sz in r.fn_sizes]
     cand.sort(key=lambda t: -t[0])
     out = [f"{'fn bytes':>9}  {'claim float':>11}  {'claim B':>8}  "
-           f"{'function':<22}  claim"]
+           f"{'jtbl':>4}  {'win':>4}  {'function':<22}  claim"]
     for sz, nm, r in cand[:n]:
-        out.append(f"{sz:>9,}  {r.float_ops:>11}  {r.bytes:>8,}  {nm:<22}  "
-                   f"{r.name}")
+        out.append(f"{sz:>9,}  {r.float_ops:>11}  {r.bytes:>8,}  "
+                   f"{_cell(r.indirect):>4}  {_cell(r.window):>4}  "
+                   f"{nm:<22}  {r.name}")
     out.append("")
     out.append(f"probe: {len(cand)} candidate functions in "
                f"{len({r.name for _, _, r in cand})} float-free untried "
@@ -291,6 +332,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--probe", type=int, default=0, metavar="N",
                     help="print the N biggest single functions inside "
                          "float-free untried claims (bytes per shape)")
+    ap.add_argument("--no-indirect", action="store_true",
+                    help="only claims with no bctr site, i.e. no switch that "
+                         "would need a jump-table payload the C side does not "
+                         "own")
     ap.add_argument("--selfcheck", action="store_true",
                     help="assert the census agrees with tools.fe9.status")
     args = ap.parse_args(argv)
@@ -301,6 +346,8 @@ def main(argv: list[str] | None = None) -> int:
         sel = [r for r in sel if r.untried]
     if args.family:
         sel = [r for r in sel if r.family == args.family]
+    if args.no_indirect:
+        sel = [r for r in sel if r.indirect == 0]
     sel.sort(key=lambda r: -r.bytes)
     if args.top:
         sel = sel[:args.top]
@@ -308,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.selfcheck:
         return _selfcheck(rows, prog)
     if args.probe:
-        print(render_probe(rows, args.probe, args.dance))
+        print(render_probe(sel, args.probe, args.dance))
         return 0
     if args.json:
         print(json.dumps({
@@ -321,6 +368,7 @@ def main(argv: list[str] | None = None) -> int:
             "rows": [{"unit": r.name, "family": r.family, "bytes": r.bytes,
                       "funcs": r.funcs, "named": r.named,
                       "float_ops": r.float_ops, "dance": r.dance(args.dance),
+                      "indirect": r.indirect, "window": r.window,
                       "untried": r.untried, "wall_rows": list(r.wall_rows),
                       "toml_status": r.toml_status, "asm": r.asm}
                      for r in sel],
