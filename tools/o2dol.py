@@ -50,8 +50,10 @@ row 90, fn_8007C534 r31/r12); judge accepts by the relink probe.
 A function absent from symbols.txt falls back to a raw unmasked byte
 search in the given window, which false-misses reloc-carrying functions.
 
-Exit codes: 0 every function compared EXACT; 1 usage or unreadable
-input; 2 refused (relink required, or a dtk-extracted object path);
+Exit codes: 0 every function compared EXACT; 1 usage or unreadable input -
+including a STALE object whose mtime predates the src/ TU it claims to come
+from, which is what a compile that errored under -maxerrors 1 leaves behind;
+2 refused (relink required, or a dtk-extracted object path);
 3 an unusable symbols.txt row (named on stderr); 4 differences (at least
 one function missed).
 
@@ -64,6 +66,7 @@ import hashlib
 import re
 import struct
 import sys
+from datetime import datetime
 from enum import IntEnum
 from pathlib import Path
 
@@ -233,6 +236,44 @@ def _is_extracted(obj: Path) -> bool:
                for i in range(len(parts) - 2))
 
 
+SRC_SUFFIXES = (".c", ".cpp", ".cc", ".s", ".asm")
+
+
+def _source_of(obj: Path):
+    """The `src/` TU a `build/<ver>/src/**.o` object was compiled from, or
+    None when the path is not a from-source object. The build tree mirrors
+    src/, so `build/GFEE01/src/game/fn_x.o` came from `src/game/fn_x.[c s]`.
+    Mirrors the same rule dtk uses; no config read, so the guard works on a
+    tree whose configure has not run."""
+    parts = obj.resolve().parts
+    for i in range(len(parts) - 2):
+        if parts[i:i + 2] != ("build", "GFEE01"):
+            continue
+        rel = parts[i + 2:]
+        if not rel or rel[0] != "src" or obj.suffix != ".o":
+            return None
+        stem = Path(*rel[1:]).with_suffix("")
+        for ext in SRC_SUFFIXES:
+            cand = REPO / "src" / stem.with_suffix(ext)
+            if cand.is_file():
+                return cand
+    return None
+
+
+def stale_object(obj: Path):
+    """(source, obj_mtime, src_mtime) when `obj` predates the TU it claims to
+    come from, else None. A compile that errors under `-maxerrors 1` emits no
+    object, so the previous artifact - often the `.s` object of the claim this
+    TU is replacing - sits at the path a later measure reads, and o2dol then
+    calls a verdict. That is the failure class DECISIONS row 90 warned about in
+    its masked-form (a printed EXACT that no build produced)."""
+    src = _source_of(obj)
+    if src is None:
+        return None
+    o_m, s_m = obj.stat().st_mtime, src.stat().st_mtime
+    return (src, o_m, s_m) if s_m > o_m else None
+
+
 def diff_rows(obj_bytes, dol_bytes):
     """Every word the two sides disagree on, as (byte offset, dol word,
     obj word), unmasked, in address order. Pure: canned word lists in,
@@ -309,6 +350,19 @@ def main(argv=None):
         return Exit.USAGE
     if not obj.is_file():
         print(f"o2dol: {obj} is not a file; usage: {USAGE}", file=sys.stderr)
+        return Exit.USAGE
+    stale = stale_object(obj)
+    if stale:
+        src, o_m, s_m = stale
+        print(f"o2dol: {obj} is STALE: its mtime "
+              f"{datetime.fromtimestamp(o_m):%Y-%m-%d %H:%M:%S.%f} predates "
+              f"{src} at "
+              f"{datetime.fromtimestamp(s_m):%Y-%m-%d %H:%M:%S.%f}, "
+              f"so the build never produced this object (a failed compile "
+              f"under -maxerrors 1 leaves the previous artifact in place, "
+              f"often the .s object of the claim being converted). rm the "
+              f"object and re-run ninja; a verdict read off a stale object "
+              f"is not a verdict", file=sys.stderr)
         return Exit.USAGE
     if _is_extracted(obj):
         print(f"o2dol: {obj} is a dtk-EXTRACTED reference object under "

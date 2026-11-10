@@ -79,7 +79,10 @@ at link time.
   masking relocatable fields on both sides from the object's own
   relocation table (REL24, SDA21 with rA and displacement ignored
   pre-link, ADDR16 and friends). That masking is unconditional. A miss
-  exits 4, so a scripted probe cannot read a miss as success; `--diff`
+  exits 4, so a scripted probe cannot read a miss as success; a STALE object
+  (older than the `src/` TU it claims to come from, which is what a compile
+  that died under `-maxerrors 1` leaves behind) exits 1 naming the fix, so a
+  failed compile is never a 0-diff run; `--diff`
   prints the word diff of each miss with both sides disassembled, and it
   is the only diff entry point. A size mismatch is diffed over the
   overlapping words, so the first draft's diff is never silent; the raw
