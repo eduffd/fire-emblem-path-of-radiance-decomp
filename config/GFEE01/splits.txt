@@ -5711,7 +5711,7 @@ DolphinSDK/THPMovieEngine/fn_8025E4E8.s:
 DolphinSDK/THPMovieEngine/mov_8025EC10.c:
 	.text       start:0x8025EC10 end:0x8025EE34
 
-DolphinSDK/THPMovieEngine/fn_8025EE34.s:
+DolphinSDK/THPMovieEngine/fn_8025EE34.c:
 	.text       start:0x8025EE34 end:0x8025EEE8
 
 DolphinSDK/THPMovieEngine/fn_8025EEE8.c:
