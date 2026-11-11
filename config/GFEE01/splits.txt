@@ -2727,7 +2727,7 @@ game/monster_800EB288.s:
 game/800EB558_band.c:
 	.text       start:0x800EB558 end:0x800EB578
 
-game/monster_800EB578.s:
+game/monster_800EB578.c:
 	.text       start:0x800EB578 end:0x800EB74C
 
 game/800EB74C_band.c:
