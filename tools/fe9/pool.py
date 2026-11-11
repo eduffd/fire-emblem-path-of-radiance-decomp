@@ -44,7 +44,6 @@ ROOT = Path(__file__).resolve().parents[2]
 _FN = re.compile(r"^\.fn\s+([A-Za-z_.$][\w.$]*)")
 _GLOBL = re.compile(r"^\.glob?al\s+([A-Za-z_.$][\w.$]*)")
 _LABEL = re.compile(r"^([A-Za-z_.$][\w.$]*):\s*$")
-_AFTER_COMMENT = re.compile(r"\*/\s*(\S+)")
 _MNEM = re.compile(r"^[a-z][a-z0-9]*$")
 # The prologue helper names the register window the original compile allocated:
 # `bl _savegpr_25` saved r25-r31 (7 GPRs), `_saveg2r_16` every other register
@@ -61,6 +60,13 @@ _SAVEG = re.compile(r"_saveg(pr|2r)_(\d+)")
 # interference the allocation rule could not model is absent, which is the wall
 # that parked every probe in the THP and monster bands.
 _CALL = re.compile(r"^bl\s+(?!_saveg|_restg)\S")
+
+# The dtk generator puts the instruction AFTER its `/* VMA fileoff bytes */`
+# comment, so a call test anchored at the line start matches only the staged
+# GNU shells and reports every generated claim as a leaf. `--leaf` is a
+# dispatch screen, so a false leaf sends a lane to a claim whose register pool
+# IS re-homed across a call. Match on the instruction part of the line.
+_STMT = re.compile(r"\*/\s+(\S.*)$")
 
 # A float op is the entry point to the float-dance / register-colour wall
 # class the park rows name (btlanm_800330F8's dance-cast census, DECISIONS
@@ -111,26 +117,33 @@ def _is_float(tok: str) -> bool:
 
 
 def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int, int]:
+    return _census_lines(path.read_text(errors="replace").splitlines(), named)
+
+
+def _census_lines(lines, named: set) -> tuple[int, int, int, int, int, int]:
     """(entry points, named among them, float op count, indirect-branch count,
     tightest saved-GPR window, non-stub call count).
 
     An entry point is a `.fn` directive, a `.globl` name, or a label that is
     neither a placeholder nor a local: deduped by name, so the GNU shape's
-    `.globl fn_X` plus `fn_X:` pair counts once. Both scans run on the raw
-    line, so the dtk comment form and the bare GNU form agree.
+    `.globl fn_X` plus `fn_X:` pair counts once. Both scans run on the
+    instruction part of the line, so the dtk comment form and the bare GNU
+    form agree.
     """
     entries: set[str] = set()
     floats = 0
     indirect = 0
     window = -1
     calls = 0
-    for line in path.read_text(errors="replace").splitlines():
+    for line in lines:
         s = line.strip()
         if not s:
             continue
-        if "bctr" in s:
+        m = _STMT.search(line)
+        stmt = m.group(1).strip() if m else s
+        if "bctr" in stmt:
             indirect += 1
-        if _CALL.match(s):
+        if _CALL.match(stmt):
             calls += 1
         m = _SAVEG.search(s)
         if m:
@@ -151,8 +164,7 @@ def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int, int]:
             continue
         if s[0] in ".#":
             continue
-        m = _AFTER_COMMENT.search(line)
-        tok = (m.group(1) if m else s.split()[0]).rstrip(",:").lower()
+        tok = (stmt.split()[0] if stmt else "").rstrip(",:").lower()
         if _MNEM.match(tok) and _is_float(tok):
             floats += 1
     return (len(entries), sum(1 for n in entries if n in named), floats,
@@ -305,9 +317,37 @@ def render_probe(rows, n: int, dance_min: int) -> str:
     return "\n".join(out)
 
 
+# The screens this tool offers (--leaf, --no-indirect, --dance) are dispatch
+# filters: a column that silently reads 0 admits claims the screen exists to
+# exclude. Each fixture below plants its signal in both asm shapes the corpus
+# uses - the dtk `/* VMA fileoff bytes */ insn` form and the bare GNU form - so
+# an anchored regex cannot pass, and names what a wrong column would have let
+# a lane burn shapes on.
+_CENSUS_FIXTURES = (
+    ("a generated-form bl is a call", ["/* 800EB738 000E8698  4B F1 9F 95 */\tbl fn_800056CC"], "calls", 1),
+    ("a staged-shell bl is a call", ["bl fn_800056CC"], "calls", 1),
+    ("a save/restore stub is not a call", ["/* 1 2 3 4 */\tbl _savegpr_28", "bl _restgpr_28"], "calls", 0),
+    ("a generated-form bctr is an indirect branch", ["/* 800EB738 0 0 */\tbctr"], "indirect", 1),
+    ("a float load in generated form counts", ["/* 1 2 3 4 */\tlfs f1, lbl_8036B478@sda21(r0)"], "floats", 1),
+)
+_INDEX = {"floats": 2, "indirect": 3, "calls": 5}
+
+
+def _check_census_fixtures() -> list[str]:
+    bad = []
+    for why, lines, column, want in _CENSUS_FIXTURES:
+        got = _census_lines(lines, set())[_INDEX[column]]
+        if got != want:
+            bad.append(f"census column {column} on fixture {why!r}: reads "
+                       f"{got}, must read {want} - a --{column} screen built on "
+                       f"it admits claims it was meant to exclude")
+    return bad
+
+
 def _selfcheck(rows, prog) -> int:
     """The census must agree with the model it reads through, or its ranking
-    is a different number than the one tools.fe9.status reports."""
+    is a different number than the one tools.fe9.status reports. And each
+    screen column must fire on both asm shapes, or it screens nothing."""
     if prog is None:
         print("pool selfcheck: RED: no build/GFEE01/report.json "
               "(run: ninja build/GFEE01/report.json)")
@@ -328,6 +368,7 @@ def _selfcheck(rows, prog) -> int:
         bad.append("a claim's asm reported zero entry points")
     if any(r.named > r.funcs for r in rows):
         bad.append("a claim reported more named entry points than entry points")
+    bad += _check_census_fixtures()
     for line in bad:
         print(f"RED  {line}")
     print(f"pool selfcheck: {'RED' if bad else 'GREEN'}: {len(rows)} asm code "
