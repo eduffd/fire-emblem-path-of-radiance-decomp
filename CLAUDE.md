@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+
 ## Project
 
 Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`), statically linked into `sys/main.dol`. Built on decomp-toolkit (dtk) and the encounter/dtk-template structure (`configure.py` + ninja + objdiff). Compiler is CodeWarrior GC, per lib: game `GC/2.7`, Runtime.PPCEABI.H `GC/2.5`, SDK libs `GC/1.2.5n` — pick via per-lib `mw_version` in `configure.py` (see `docs/mwcc-codegen.md`). Linker is `GC/1.3.2`.
