@@ -4063,7 +4063,7 @@ game/monster_801A9FF0.s:
 game/fn_801AE24C.c:
 	.text       start:0x801AE24C end:0x801AE264
 
-game/monster_801AE264.s:
+game/monster_801AE264.c:
 	.text       start:0x801AE264 end:0x801AE2D0
 
 game/fn_801AE2D0.c:
