@@ -98,8 +98,13 @@ exhaustive to the printed counts and no further.
   its true sha (or seal it), and the CHECK edge is green with no
   relink ever attesting the bytes. The model carries documented_diffs
   as a free input (DOCS=FREE) and exhibits the green state (machine
-  layer exhibit, trace T10). Only a reviewer reading units.toml's diff
-  notes catches it today.
+  layer exhibit, trace T10). Closed for unbounded inflation by the
+  configure-time bounds of DECISIONS row 1145 (per-unit 8, total 16,
+  check 18): the counterexample now dies at configure validation,
+  before the CHECK edge ever reads the list. The model keeps
+  DOCS=FREE as the residual risk the bound leaves: at most 16
+  documented bytes can still be attested without a relink, too small
+  to hide a real diff but not zero.
 - **Identity-half vacuity.** With no build DOL the identity half
   reports nothing (check_gate.py:83-85); the composition guards it
   (the pin half reports MISSING or the edge usage-errors first, and

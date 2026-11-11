@@ -34,6 +34,20 @@ _REF_NAME = re.compile(r"\b(fn_\w+|lbl_\w+)\b")
 _FRAG_VMA = re.compile(r"_(?:fn_|dtor_)?([0-9A-Fa-f]{8})_\S+\.s$")
 _SYM_DEF = re.compile(r"^(\w+) =", re.MULTILINE)
 
+# Documented-delta bounds (issue #87, DECISIONS row 1074): documented_diffs
+# is hand-editable and feeds the CHECK identity half's ignore set, so an
+# inflated list would carry a real byte diff green. The bound is the
+# recorded incident class: the only entry the mechanism has ever carried is
+# THPAudio's 8 clamp bytes (DECISIONS row 45). Raising either constant
+# requires a DECISIONS row recording why.
+MAX_DOCUMENTED_DIFFS_PER_UNIT = 8
+MAX_DOCUMENTED_DIFFS_TOTAL = 16
+_DELTA_BOUND_FIX = ("the documented-delta mechanism exists for codegen "
+                    "walls of a few bytes; a wider delta means the unit "
+                    "does not match, and the bytes belong in src/, not in "
+                    "documented_diffs (an inflated list carries the CHECK "
+                    "identity half green on a real diff, issue #87)")
+
 
 def _fmt(r: Region) -> str:
     return f"{r.section} 0x{r.start:X}-0x{r.end:X}"
@@ -500,6 +514,24 @@ def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], s
     return errors, summary
 
 
+def documented_delta_bound_errors(diffs: dict[str, list]) -> list[str]:
+    """Check (18): the per-unit and total documented-delta bounds."""
+    errors = []
+    for name, offsets in sorted(diffs.items()):
+        if len(offsets) > MAX_DOCUMENTED_DIFFS_PER_UNIT:
+            errors.append(
+                f"{name} documents {len(offsets)} differing bytes; the "
+                f"per-unit bound is {MAX_DOCUMENTED_DIFFS_PER_UNIT}\n"
+                f"    fix: {_DELTA_BOUND_FIX}")
+    total = sum(len(v) for v in diffs.values())
+    if total > MAX_DOCUMENTED_DIFFS_TOTAL:
+        errors.append(
+            f"units.toml documents {total} differing bytes in total; the "
+            f"global bound is {MAX_DOCUMENTED_DIFFS_TOTAL}\n"
+            f"    fix: {_DELTA_BOUND_FIX}")
+    return errors
+
+
 def validate(config, root: Path) -> None:
     """Fails configure on: (1) overlapping claimed regions, (2) a claim
     partially straddling a dtk auto region: absorb the whole fragment or
@@ -530,7 +562,10 @@ def validate(config, root: Path) -> None:
     (16) a symbols.txt row outside the grammar o2dol and status parse
     (F21(d)),
     (17) a config/GFEE01/build.sha1 line outside dtk's grammar, or a pin
-    equal to a sha no relink can produce (class L, DECISIONS row 84).
+    equal to a sha no relink can produce (class L, DECISIONS row 84),
+    (18) documented deltas above the incident-class bound, per unit or in
+    total, so an inflated documented_diffs cannot carry the CHECK identity
+    half green on a real byte diff (issue #87, DECISIONS row 1074).
     """
     try:
         splits = read_splits(root / "config/GFEE01/splits.txt")
@@ -591,6 +626,7 @@ def validate(config, root: Path) -> None:
 
     diffs = {name: entry["documented_diffs"]
              for name, entry in ann.items() if entry.get("documented_diffs")}
+    errors += documented_delta_bound_errors(diffs)
     if diffs:
         dol_path = _dol_path(root)
         if dol_path is not None:

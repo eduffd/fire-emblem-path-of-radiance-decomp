@@ -366,6 +366,35 @@ def check_flip():
             "live configure builds")
 
 
+def check_delta_bounds():
+    """Issue #87: an inflated documented_diffs is refused at edit time."""
+    per, total = (check.MAX_DOCUMENTED_DIFFS_PER_UNIT,
+                  check.MAX_DOCUMENTED_DIFFS_TOTAL)
+    big = {"game/probe.c": [0x100 * (i + 1) for i in range(per + 1)]}
+    errors = check.documented_delta_bound_errors(big)
+    _require(len(errors) == 1 and f"the per-unit bound is {per}" in errors[0],
+             f"a per-unit over-bound was not named: {errors}")
+    errors = check.documented_delta_bound_errors(
+        {"game/a.c": [1] * (total // 2), "game/b.c": [2] * (total // 2)})
+    _require(not errors, "spreading deltas across units dodged the "
+                        "per-unit bound")
+    errors = check.documented_delta_bound_errors(
+        {f"game/{chr(ord('a') + i)}.c": [i] for i in range(total + 1)})
+    _require(len(errors) == 1 and f"the global bound is {total}" in errors[0],
+             f"a global over-bound was not named: {errors}")
+    _require(not check.documented_delta_bound_errors(
+                 {"game/probe.c": [1] * per}),
+             "a delta at the bound was refused")
+    live = {name: entry["documented_diffs"]
+            for name, entry in load_annotations(REPO).items()
+            if entry.get("documented_diffs")}
+    _require(not check.documented_delta_bound_errors(live),
+             "the live units.toml fails its own delta bounds")
+    return (f"per-unit {per} and global {total} bounds refuse an inflated "
+            "documented_diffs by name; spreading across units is named; "
+            "the live units.toml carries none")
+
+
 def _frag(ctors: str, extra: str = "") -> str:
     return ("# .text:0x0 | 0x80001000 | size: 0x10\n"
             ".fn fn_80001000, global\n"
@@ -540,6 +569,7 @@ FIXTURES = [
     ("obj", check_obj),
     ("resolve", check_resolve),
     ("vintage", check_vintage),
+    ("delta-bounds", check_delta_bounds),
 ]
 
 
