@@ -79,6 +79,45 @@ _FLOAT_LOAD_STORE = {"lfs", "lfsu", "lfd", "lfdu", "stfs", "stfsu", "stfd",
 # Float-op count that marks a claim dance-class; --dance overrides it.
 DANCE_MIN = 20
 
+# A sliced fragment's header names the fragment it was carved from. The wall
+# belongs to the parent: the five game/monster_800A03xx-style stubs carry no
+# DECISIONS row of their own, yet the row that parks their parent parks them
+# (their bodies are the same shape), and a screen that reads wall_rows == []
+# sends a lane to re-burn a 25-shape wall.
+_SLICED_FROM = re.compile(r"^#\s*sliced from\s+(\S+)", re.M | re.I)
+
+# A DECISIONS row that merely lists a unit inside a census, a queue, or a
+# tool-plan sentence is not a verdict about that unit - and a row naming a
+# unit anywhere marks it tried, so a dispatch note silently retires the
+# candidates it enumerates. A verdict row says so: it either leads with the
+# unit (the what column) or carries one of these words.
+_WALL_MARK = re.compile(r"\b(park(?:ed|s|ing)?|wall(?:ed)?|unlandable|not "
+                        r"landable|refuted|ceiling|blocked|dead|unclaimable|"
+                        r"stale)\b")
+
+
+def _sliced_parents(asm_text: str) -> tuple:
+    """Unit paths this fragment declares itself carved from."""
+    return tuple(dict.fromkeys(_SLICED_FROM.findall(asm_text)))
+
+
+def _wall_rows(log, needles) -> tuple:
+    """DECISIONS rows that are verdicts about this claim.
+
+    A needle match in the what column always counts (that is where a park
+    names its unit). A match in the other columns counts only when the row
+    carries a verdict word, so a census row that lists a candidate queue does
+    not quietly mark every unit in it tried."""
+    out = []
+    for r in log:
+        low = r.text.lower()
+        if not any(n in low for n in needles):
+            continue
+        what = (r.columns[0] if r.columns else "").lower()
+        if any(n in what for n in needles) or _WALL_MARK.search(low):
+            out.append(r.line)
+    return tuple(out)
+
 
 @dataclass(frozen=True)
 class PoolRow:
@@ -202,12 +241,6 @@ def derive(root: Path) -> tuple:
         family = fam.group(1) if fam else stem
         inside = {nm: sz for nm, (_sect, vma, sz) in symbols.items()
                   if any(r.start <= vma < r.end for r in u.claim.regions)}
-        # A DECISIONS row usually names the function file, not the band claim
-        # that contains it (status.py makes the same point), so every symbol
-        # inside the claim is a needle.
-        needles = [name.lower(), stem.lower(), *inside]
-        wall = tuple(r.line for r in log
-                     if any(x in r.text.lower() for x in needles))
         # The tracked asm source is src/<source.path>; the object *name* lies
         # about the suffix in two cases (model/language.py), so the path comes
         # from the source option. dtk's copy is the fallback.
@@ -217,14 +250,27 @@ def derive(root: Path) -> tuple:
             if cand.exists():
                 asm_path = cand
                 break
+        # A DECISIONS row usually names the function file, not the band claim
+        # that contains it (status.py makes the same point), so every symbol
+        # inside the claim is a needle; so is the parent a sliced fragment
+        # declares in its header.
+        needles = [name.lower(), stem.lower(), *inside]
+        if asm_path is not None:
+            asm_text = asm_path.read_text(errors="replace")
+            for parent in _sliced_parents(asm_text):
+                needles += [parent.lower(),
+                            parent.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()]
+        else:
+            asm_text = ""
+        wall = _wall_rows(log, needles)
         if asm_path is None:
             funcs = named = floats = indirect = -1
             window = -1
             calls = -1
             asm = "(no asm source on disk)"
         else:
-            funcs, named, floats, indirect, window, calls = _census_asm(
-                asm_path, inside)
+            funcs, named, floats, indirect, window, calls = _census_lines(
+                asm_text.splitlines(), inside)
             asm = str(asm_path.relative_to(root))
         rows.append(PoolRow(name, family, u.claim.code_bytes, funcs, named,
                             floats, wall, u.claim.toml_status or "", asm,
@@ -344,10 +390,55 @@ def _check_census_fixtures() -> list[str]:
     return bad
 
 
+class _FakeRow:
+    """The shape decisions.Row exposes to the wall scan: line, columns, text."""
+    def __init__(self, line, columns):
+        self.line = line
+        self.columns = columns
+
+    @property
+    def text(self):
+        return "\t".join(self.columns)
+
+
+# Wall-scan fixtures. Each names game/monster_800A039C.s or its symbol, in a
+# different column with or without a verdict word, plus the sliced-parent case
+# that has no row of its own. A screen that counts every mention as a wall
+# retires the queue it prints; a screen that counts only the what column
+# misses the park recorded in row 314's style.
+_WALL_FIXTURES = (
+    ("a park that leads with the unit", ["PARK game/monster_800A039C.s at the wall", "why", "ev", "res"], True),
+    ("a park whose unit sits in the evidence column", ["11 toggle fns parked", "why", "game/monster_800A039C.s", "res"], True),
+    ("a queue row that only lists the unit", ["queue measured", "why", "game/monster_800A039C.s 40B next", "the screen is 13 claims"], False),
+    ("a verdict word anywhere marks it", ["queue measured", "why", "game/monster_800A039C.s is refuted", "res"], True),
+    ("a symbol needle in the what column", ["fn_800A039C is dead weight", "why", "ev", "res"], True),
+)
+
+
+def _check_wall_fixtures() -> list[str]:
+    bad = []
+    needles = ["game/monster_800a039c.s", "monster_800a039c", "fn_800a039c"]
+    for i, (why, cols, want) in enumerate(_WALL_FIXTURES):
+        got = bool(_wall_rows([_FakeRow(100 + i, cols)], needles))
+        if got != want:
+            bad.append(f"wall scan on fixture {why!r}: reads "
+                       f"{'a wall' if got else 'untried'}, must read "
+                       f"{'a wall' if want else 'untried'} - the queue either "
+                       f"re-burns a parked shape or retires a live candidate")
+    got = _sliced_parents("# sliced from game/monster_8007C5E4.s\n.x\n")
+    if got != ("game/monster_8007C5E4.s",):
+        bad.append("sliced-from provenance unread: a carved fragment inherits "
+                   "no parent wall, so its park row stays invisible (the five "
+                   "40B monster stubs case)")
+    return bad
+
+
 def _selfcheck(rows, prog) -> int:
     """The census must agree with the model it reads through, or its ranking
     is a different number than the one tools.fe9.status reports. And each
-    screen column must fire on both asm shapes, or it screens nothing."""
+    screen column must fire on both asm shapes, or it screens nothing; and
+    the wall scan must neither retire a printed queue nor miss a park whose
+    unit sits outside the what column."""
     if prog is None:
         print("pool selfcheck: RED: no build/GFEE01/report.json "
               "(run: ninja build/GFEE01/report.json)")
@@ -369,6 +460,7 @@ def _selfcheck(rows, prog) -> int:
     if any(r.named > r.funcs for r in rows):
         bad.append("a claim reported more named entry points than entry points")
     bad += _check_census_fixtures()
+    bad += _check_wall_fixtures()
     for line in bad:
         print(f"RED  {line}")
     print(f"pool selfcheck: {'RED' if bad else 'GREEN'}: {len(rows)} asm code "
