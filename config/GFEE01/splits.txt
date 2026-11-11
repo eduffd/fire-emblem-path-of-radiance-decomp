@@ -4389,7 +4389,7 @@ game/fn_801D8D58.c:
 game/fn_801D8D68.c:
 	.text       start:0x801D8D68 end:0x801D8D78
 
-game/monster_801D8D68.s:
+game/monster_801D8D68.c:
 	.text       start:0x801D8D78 end:0x801D8E08
 
 game/fn_801D8E08.c:
