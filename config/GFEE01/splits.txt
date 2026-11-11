@@ -1855,7 +1855,7 @@ game/fn_800A2BA8.c:
 	.sdata2     start:0x803699F0 end:0x803699F8
 
 game/data_803699F8.c:
-	.sdata2     start:0x803699F8 end:0x8036BCA0
+	.sdata2     start:0x803699F8 end:0x8036A0E0
 
 game/800A2CC0_band.c:
 	.text       start:0x800A2CC0 end:0x800A2D78
@@ -3053,7 +3053,17 @@ game/fn_80103E48.c:
 	.text       start:0x80103E48 end:0x80103E50
 
 game/monster_80103E38.s:
-	.text       start:0x80103E50 end:0x80104134
+	.text       start:0x80103E50 end:0x80103EA4
+
+game/fn_80103EA4.c:
+	.text       start:0x80103EA4 end:0x80103FA4
+	.sdata2     start:0x8036A0E0 end:0x8036A0E8
+
+game/data_8036A0E8.c:
+	.sdata2     start:0x8036A0E8 end:0x8036BCA0
+
+game/monster_80103FA4.s:
+	.text       start:0x80103FA4 end:0x80104134
 
 game/fn_80104134.c:
 	.text       start:0x80104134 end:0x80104160
