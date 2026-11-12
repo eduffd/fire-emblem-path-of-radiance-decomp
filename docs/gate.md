@@ -21,8 +21,13 @@ try; the mode is recorded in `worktree-trial.txt`). Without `--base`, lanes
 
 Each lane prints one line carrying its number, its rule, and its verdict.
 Evidence lands in `.verify/gate-<name>-<timestamp>/` (`lane-*.txt` +
-`verdict.txt` + the worktree trial log). Exit 0 = PASS, 1 = FAIL. The run
-also leaves a machine-readable receipt at
+`verdict.txt` + the worktree trial log). Exit 0 = PASS, 1 = FAIL. The last
+stdout statement on every exit path is an `[[answer]]` block
+(tools/fe9/answer.py): tool, exit, verdict, evidence, receipt rid, next
+action — machine-parseable, so a FAIL with a missing precondition cannot
+read as a verdict (row 1128's class). `cli --check`'s answer lane requires
+every main() exit to be a row of the tool's `ANSWER_TABLE`. The run also
+leaves a machine-readable receipt at
 `.verify/receipts/<timestamp>-gate.json` (tools/fe9/receipt.py, schema
 `receipt/v1`: tool, argv, exit, verdict, git head, dol sha1, evidence dir).
 `receipt.attest()` checks a later claim against that content — a claim

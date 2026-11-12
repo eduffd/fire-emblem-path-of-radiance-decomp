@@ -13,7 +13,10 @@ a hand-edited existing pin is repaired, never read.
 After sealing, bare `ninja` is a correct always-on drift gate: the CHECK step
 is green unless the DOL changed, and its failure message names the fix
 (verify --relink, then re-seal). The seal never writes DECISIONS.tsv: it
-prints a ready-to-paste row.
+prints a ready-to-paste row. Every exit path prints an [[answer]] block to
+stdout as the last statement (tools/fe9/answer.py), so a refusal cannot
+read as a verdict (row 1128's class); argparse's exit 2 on a bad argument
+prints usage, not a block.
 
 Usage: python3 -m tools.fe9.seal
 """
@@ -21,7 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, worktree
+from tools.fe9 import answer, cli, worktree
 from tools.fe9.model.parse import (
     CHECKFILE_PATH,
     CheckfileError,
@@ -36,28 +39,46 @@ BUILD_DOL = ROOT / "build/GFEE01/main.dol"
 CHECK_SHA = ROOT / CHECKFILE_PATH
 EVIDENCE = ROOT / ".verify"
 
+# exit -> (verdict, advice). Checked for completeness by
+# `python3 -m tools.fe9.cli --check` (answer.collect_exits over main()).
+ANSWER_TABLE = {
+    0: ("sealed", "build.sha1 is current or was re-pinned; bare ninja is "
+                  "the drift gate now"),
+    1: ("refused", "the fresh relink verdict FAILED; fix the DOL first, "
+                   "never re-pin over a failing relink"),
+    2: ("refused", "a precondition is missing or dtk's output was refused; "
+                   "fix the named condition, then re-run"),
+}
+
 
 def sh(cmd: list) -> tuple[int, str]:
     return worktree.sh(cmd, cwd=ROOT)
+
+
+def emit(code: int, **extra) -> int:
+    """Print the [[answer]] block for this exit and return it: the one
+    exit path every main() return goes through."""
+    v, advice = answer.from_table(ANSWER_TABLE, code)
+    print(answer.render("seal", exit=code, verdict=v, next=advice, **extra))
+    return code
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     cli.parser("seal", __doc__.splitlines()[0]).parse_args(argv)
     if not BUILD_DOL.exists():
-        print(f"refusing to seal: {BUILD_DOL.relative_to(ROOT)} missing: run ninja",
-              file=sys.stderr)
-        return 2
+        print(f"refusing to seal: {BUILD_DOL.relative_to(ROOT)} missing: run ninja")
+        return emit(2, reason="build/GFEE01/main.dol missing")
     if not DTK.exists():
-        print(f"refusing to seal: dtk missing at {DTK}", file=sys.stderr)
-        return 2
+        print(f"refusing to seal: dtk missing at {DTK}")
+        return emit(2, reason="dtk missing")
 
     print("$ dol_check.py --relink   (seal requires a fresh PASS)")
     rc, out = sh([sys.executable, DOL_CHECK, "--relink"])
     if rc != 0:
         print(out)
         print("refusing to seal: relink verdict FAILED: see .verify/latest.txt")
-        return 1
+        return emit(1, reason="relink verdict FAILED")
     pass_line = next((l for l in out.splitlines() if l.startswith("PASS")), "")
     print(f"  {pass_line}")
 
@@ -67,15 +88,15 @@ def main(argv: list[str] | None = None) -> int:
     rc, out = sh([DTK, "shasum", "build/GFEE01/main.dol", "-o", tmp])
     if rc != 0 or not tmp.exists():
         print(f"refusing to seal: dtk shasum generation failed (exit {rc}): {out}")
-        return 2
+        return emit(2, reason="dtk shasum generation failed")
     line = tmp.read_text()
     tmp.unlink(missing_ok=True)
     try:
         claim = parse_checkfile_text(line, "dtk shasum output")
     except CheckfileError as e:
         print(f"refusing to seal: dtk shasum produced a checkfile line the "
-              f"grammar owner refuses:\n{e}", file=sys.stderr)
-        return 2
+              f"grammar owner refuses:\n{e}")
+        return emit(2, reason="dtk shasum line refused by the grammar owner")
     new_sha = claim.sha
 
     try:
@@ -90,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
         old_sha = "<malformed>" if CHECK_SHA.exists() else "<none>"
     if old_sha == new_sha:
         print(f"already sealed at {new_sha}: nothing to do (build.sha1 unchanged)")
-        return 0
+        return emit(0, detail=f"already current at {new_sha}")
     CHECK_SHA.write_text(line)
     print(f"sealed build.sha1: {old_sha} -> {new_sha}  build/GFEE01/main.dol")
 
@@ -98,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     rc, out = sh([DTK, "shasum", "-c", "config/GFEE01/build.sha1"])
     if rc != 0:
         print(f"POST-SEAL CHECK FAILED (unexpected): {out}")
-        return 2
+        return emit(2, reason="post-seal dtk shasum -c failed")
     print("post-seal `dtk shasum -c` OK")
 
     ts = time.strftime("%Y%m%d-%H%M%S")
@@ -119,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         f"writes DECISIONS.tsv):\n{row}\n")
     print("\nDECISIONS row (paste; the seal never writes DECISIONS.tsv):")
     print(row)
-    return 0
+    return emit(0, detail=f"{old_sha} -> {new_sha}")
 
 
 if __name__ == "__main__":

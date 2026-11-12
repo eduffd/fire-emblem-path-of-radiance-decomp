@@ -10,9 +10,13 @@ command returns its own verdict code from `main`.
 
 `python3 -m tools.fe9.cli --check` runs every command's `--help` and
 fails naming the command that exits nonzero, prints nothing, or changes
-the tree (a `--help` once created a worktree named `--help`).
+the tree (a `--help` once created a worktree named `--help`). It also
+checks every ANSWER_TABLE module (tools/fe9/answer.py): each exit main()
+can return has a table row, so an exit code the table does not explain
+cannot reach a caller.
 """
 import argparse
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -59,8 +63,35 @@ def _surface(root: Path) -> tuple[str, list[str], list[str]]:
     return (st.stdout, names(".claude/worktrees"), names(".verify"))
 
 
+def check_answers(root: Path = ROOT) -> list[str]:
+    """Every ANSWER_TABLE module's main() exits are table rows. Imports
+    lazily: gate imports cli, so cli must not import gate at module load."""
+    import importlib
+    from tools.fe9 import answer
+    bad = []
+    for p in sorted((root / "tools/fe9").glob("*.py")):
+        src = p.read_text()
+        if not re.search(r"^ANSWER_TABLE\s*=", src, re.M):
+            continue
+        mod = importlib.import_module(f"tools.fe9.{p.stem}")
+        table = getattr(mod, "ANSWER_TABLE")
+        label = f"python3 -m tools.fe9.{p.stem}"
+        exits = answer.collect_exits(answer.main_body(src))
+        for code in sorted(exits - set(table)):
+            bad.append(f"RED  {label}: exit {code} has no ANSWER_TABLE "
+                       f"row: an exit the table cannot explain reaches "
+                       f"callers (add the row, or fix the return)")
+        for code, entry in sorted(table.items()):
+            if not (isinstance(entry, tuple) and len(entry) == 2
+                    and all(isinstance(x, str) and x.strip() for x in entry)):
+                bad.append(f"RED  {label}: ANSWER_TABLE[{code}] is not "
+                           f"(verdict, advice) nonempty strings")
+    return bad
+
+
 def check_help(root: Path = ROOT) -> int:
-    """Every command's --help: rc0, non-empty output, no tree change."""
+    """Every command's --help: rc0, non-empty output, no tree change;
+    plus the ANSWER_TABLE completeness lane."""
     before = _surface(root)
     bad = []
     for label, argv in _commands(root):
@@ -77,9 +108,14 @@ def check_help(root: Path = ROOT) -> int:
             before = _surface(root)
     for line in bad:
         print(line)
-    print(f"cli-help: {'RED' if bad else 'GREEN'}: "
-          f"{len(_commands(root)) - len(bad)} command(s) clean, {len(bad)} bad")
-    return 1 if bad else 0
+    n = len(_commands(root))
+    answers = check_answers(root)
+    for line in answers:
+        print(line)
+    print(f"cli-help: {'RED' if bad or answers else 'GREEN'}: "
+          f"{n - len(bad)} command(s) clean, {len(bad)} bad; "
+          f"answer lane: {len(answers)} defect(s)")
+    return 1 if (bad or answers) else 0
 
 
 def main(argv: list[str] | None = None) -> int:

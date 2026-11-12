@@ -30,7 +30,11 @@ Verdicts:
                answer; this is not a pass
 
 Exit: 0 tiles, 1 off, 2 n/a or a missing object (U12: n/a shared 0 with
-tiles, so a scripted probe read "cannot answer" as "tiles").
+tiles, so a scripted probe read "cannot answer" as "tiles"). Every exit
+prints an [[answer]] block to stdout as the last statement
+(tools/fe9/answer.py): the verdict and the next action are on the pinned
+stream, so a missing object cannot read as a shape verdict again (row
+1128). argparse's own exit 2 on a bad argument prints usage, not a block.
 
 Usage:
   python3 -m tools.fe9.shape_check <object.o> <unit-name>
@@ -40,7 +44,7 @@ import struct
 import sys
 from pathlib import Path
 
-from tools.fe9 import cli
+from tools.fe9 import answer, cli
 from tools.fe9.model.parse import read_splits
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +53,16 @@ _RULE = ("docs/mwcc-codegen.md \"Changing flags\": a wrong vintage or flag "
          "set changes codegen, so sizes do not tile (DECISIONS row 114: "
          "the canary discriminates GC/2.5 and wrong-flag builds)")
 _CODE_SECTIONS = (".init", ".text")
+
+# exit -> (verdict, advice). Owned here, checked for completeness by
+# `python3 -m tools.fe9.cli --check` (answer.collect_exits over main()).
+ANSWER_TABLE = {
+    0: ("tiles", "sizes tile the claim; safe to record a pass row"),
+    1: ("off", "wrong vintage or flags is the likely cause; stop before "
+               "burning variants"),
+    2: ("n/a", "no code claim or no object; NOT a pass and NOT a shape "
+               "failure; fix the input, do not record a shape verdict"),
+}
 
 _SYM = re.compile(
     r"^(\S+) = \.(\w+):0x([0-9A-Fa-f]+);.* type:function size:0x([0-9A-Fa-f]+)")
@@ -164,11 +178,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("unit", help="unit name the claim belongs to")
     args = ap.parse_args(argv)
     if not args.object.exists():
-        print(f"shape_check: no such object: {args.object}", file=sys.stderr)
-        return 2
-    verdict, msg = check(args.object, args.unit, _ROOT)
+        verdict = "n/a"
+        msg = (f"no such object: {args.object}: the shape probe needs a "
+               f"trial-compiled object; compile one, then re-run")
+    else:
+        verdict, msg = check(args.object, args.unit, _ROOT)
+    code = {"tiles": 0, "off": 1}.get(verdict, 2)
     print(msg)
-    return {"tiles": 0, "off": 1}.get(verdict, 2)
+    print(answer.render("shape_check", exit=code, verdict=verdict,
+                        unit=args.unit, next=ANSWER_TABLE[code][1]))
+    return code
 
 
 if __name__ == "__main__":

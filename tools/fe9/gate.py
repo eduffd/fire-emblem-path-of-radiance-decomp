@@ -45,7 +45,7 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import check, cli, dol, inputs, receipt, report, worktree
+from tools.fe9 import answer, check, cli, dol, inputs, receipt, report, worktree
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
@@ -63,6 +63,16 @@ BUILD_DOL = ROOT / "build/GFEE01/main.dol"
 REPORT_PATH = ROOT / "build/GFEE01/report.json"
 SRC_OBJECTS = ROOT / "build/GFEE01/src"  # compiled-from-src objects ONLY
 DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
+
+# exit -> (verdict, advice). Checked for completeness by
+# `python3 -m tools.fe9.cli --check` (answer.collect_exits over main()).
+ANSWER_TABLE = {
+    0: ("PASS", "the gate passed over the lanes it examined; skipped lanes "
+                "carry recorded reasons; paste the printed DECISIONS row"),
+    1: ("FAIL", "a lane failed or a precondition is missing; read the named "
+                "lane's evidence before the next variant"),
+}
+
 LANE_RULES = {
     1: "base build reproduces (clean worktree, report totals)",
     2: "whole-DOL identity vs orig with exactly the documented deltas",
@@ -485,13 +495,21 @@ def main(argv: list[str] | None = None) -> int:
         from tools.fe9 import gate_fixtures
         return gate_fixtures.run_fixtures()
     name = args.name.replace("/", "-")
+
+    missing = next((p for p in (ORIG, BUILD_DOL, REPORT_PATH, DOL_CHECK)
+                    if not p.exists()), None)
+    if missing is not None:
+        # Refusal before any evidence dir exists: no tree change, and the
+        # verdict + next action are on stdout, not a bare sys.exit on stderr.
+        v, advice = answer.from_table(ANSWER_TABLE, 1)
+        print(answer.render("gate", exit=1, verdict=v,
+                            reason=f"missing {missing}: build first "
+                                   f"(ninja), then re-run", next=advice))
+        return 1
+
     ts = time.strftime("%Y%m%d-%H%M%S")
     ev = ROOT / ".verify" / f"gate-{name}-{ts}"
     ev.mkdir(parents=True, exist_ok=True)
-
-    for p in (ORIG, BUILD_DOL, REPORT_PATH, DOL_CHECK):
-        if not p.exists():
-            sys.exit(f"gate: missing {p}: build first (ninja), then re-run")
 
     ctx = {"base": args.base, "wt": None, "wt_parent": None, "wt_mode": None,
            "report": report.Report.load(REPORT_PATH), "relink_log": None}
@@ -535,21 +553,28 @@ def main(argv: list[str] | None = None) -> int:
     lines.append("\nDECISIONS row (paste; the gate never writes DECISIONS.tsv):")
     lines.append(row)
 
+    exit_code = 1 if failed else 0
     receipt_line = ""
+    rid_text = ""
     try:
-        rp = receipt.write(ROOT, "gate", exit=1 if failed else 0,
+        rp = receipt.write(ROOT, "gate", exit=exit_code,
                            verdict=verdict, evidence=ev.relative_to(ROOT),
                            detail=row.split("\t")[0], argv=sys.argv,
                            dol=BUILD_DOL)
-        receipt_line = f"\nreceipt: {rp.relative_to(ROOT)} ({receipt.rid(rp)})"
+        rid_text = receipt.rid(rp)
+        receipt_line = f"\nreceipt: {rp.relative_to(ROOT)} ({rid_text})"
     except (OSError, ValueError) as e:
         receipt_line = f"\nreceipt: FAILED ({e})"
         print(f"gate: receipt write failed ({e}); the verdict above stands",
               file=sys.stderr)
-    text = "\n".join(lines) + "\n" + receipt_line + "\n"
+    verdict_s, advice = answer.from_table(ANSWER_TABLE, exit_code)
+    block = answer.render("gate", exit=exit_code, verdict=verdict_s,
+                          name=name, evidence=ev.relative_to(ROOT),
+                          receipt=rid_text or None, next=advice)
+    text = "\n".join(lines) + "\n" + receipt_line + "\n" + block + "\n"
     (ev / "verdict.txt").write_text(text)
     print(text)
-    return 0 if not failed else 1
+    return exit_code
 
 
 if __name__ == "__main__":

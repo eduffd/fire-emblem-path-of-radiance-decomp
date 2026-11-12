@@ -99,6 +99,12 @@ jobs:
       - name: Receipt fixtures
         run: python3 -m tools.fe9.receipt_fixtures
 
+      # The [[answer]] contract keeps verdicts on stdout with every exit
+      # tabled: the replay-1128 case re-runs the exact command whose
+      # empty-stdout exit 2 was once read as a shape verdict.
+      - name: Answer fixtures
+        run: python3 -m tools.fe9.answer_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the

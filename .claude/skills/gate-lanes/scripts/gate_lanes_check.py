@@ -114,7 +114,7 @@ def model_settle(out, guards):
                    traceback="Traceback (most recent call last): ...")
     if guards["vacuous"] and out.status == PASS and out.observed == 0:
         return Out(out.num, FAIL,
-                   f"vacuous: lane {out.num} examined 0 inputs")  # gate.py:95-97
+                   f"vacuous: lane {out.num} examined 0 inputs")  # gate.py:105-107
     return out
 
 
@@ -267,42 +267,46 @@ def model_lanes(base, faults, guards, shared):
 
 def model_run(base=None, name="gate", ts="20260101-000000", faults=(),
               guards=None, trace=None):
-    """Transcription of gate.py:487-541. Raises RuntimeError where
-    gate.py propagates (prepare_base, gate.py:501) and GateBug where a
+    """Transcription of gate.py:497-561. Raises RuntimeError where
+    gate.py propagates (prepare_base, gate.py:519) and GateBug where a
     lane raise escapes containment. trace records the run's milestones."""
     guards = GUARDS if guards is None else guards
     trace = [] if trace is None else trace
     r = SimRun(ev=f".verify/gate-{name.replace('/', '-')}-{ts}")
-    trace.append("evidence dir created")     # gate.py:490 — BEFORE preflight
     if "preflight" in faults:
+        # gate.py:499-508 — preflight runs BEFORE the evidence dir exists
+        # (the [[answer]] refusal); no dir, no verdict, exit 1.
         r.aborted = "gate: missing orig/GFEE01/sys/main.dol: build first"
-        return r                              # gate.py:492-494, no verdict
+        r.ev = None
+        r.exit_code = 1
+        return r
+    trace.append("evidence dir created")     # gate.py:512 — AFTER preflight
     try:
         if base and "prepare_base" in faults:
-            raise RuntimeError("worktree.prepare_base failed")   # gate.py:501
+            raise RuntimeError("worktree.prepare_base failed")   # gate.py:519
         shared = {"src_objects": "build/GFEE01/src",
                   "build_dol": "build/GFEE01/main.dol"}          # gate.py:61-64
         raw = model_lanes(base, faults, guards, shared)
         r.shared_after = shared
-        settled = [model_settle(o, guards) for o in raw]         # gate.py:505
+        settled = [model_settle(o, guards) for o in raw]         # gate.py:523
         r.raised = {o.num for o in raw if o.status == RAISED}
     finally:
-        trace.append("worktree cleaned")                         # gate.py:506-508
+        trace.append("worktree cleaned")                         # gate.py:524-526
     r.lanes = tuple(settled)
     for l in settled:
-        r.files[f"lane-{l.num}.txt"] = f"lane {l.num}: {l.status}"  # 510-513
+        r.files[f"lane-{l.num}.txt"] = f"lane {l.num}: {l.status}"  # 528-531
     failed = [l for l in settled if l.status == FAIL]
-    r.verdict = FAIL if failed else PASS                         # gate.py:520-521
+    r.verdict = FAIL if failed else PASS                         # gate.py:538-539
     skipped = [l for l in settled if l.status == SKIPPED]
     skip_txt = "; ".join(f"lane {l.num}: {l.detail}" for l in skipped)
     r.row = (f"Gate {name}: {r.verdict}: "
              f"{sum(1 for l in settled if l.status == PASS)} pass, "
              f"{len(skipped)} skipped, {len(failed)} fail"
              + (f" ({skip_txt})" if skipped and guards["paste_skips"] else "")
-             + f"\tevidence {r.ev}/verdict.txt")                 # gate.py:524-534
-    r.files["verdict.txt"] = f"VERDICT: {r.verdict}   base {base}"  # 515-539
-    trace.append("verdict.txt written")                          # gate.py:539
-    r.exit_code = 0 if not failed else 1                         # gate.py:541
+             + f"\tevidence {r.ev}/verdict.txt")                 # gate.py:542-556
+    r.files["verdict.txt"] = f"VERDICT: {r.verdict}   base {base}"  # 534-559
+    trace.append("verdict.txt written")                          # gate.py:572
+    r.exit_code = 0 if not failed else 1                         # gate.py:559
     return r
 
 
@@ -428,14 +432,15 @@ def run_sequence(problems, guards=None):
     if "3 skipped" not in r.row or "no --base given" not in r.row:
         problems.append("W1 visibility lost: the DECISIONS paste no longer "
                         "carries the skip list (gate.py:524-530)")
-    # W2 — the evidence dir is created before preflight, so a missing-input
-    # abort leaves a bare dir naming a run that never produced a verdict.
+    # W2 — preflight runs before the evidence dir exists (the [[answer]]
+    # refusal reordered it): a missing-input abort creates no dir, prints
+    # the refusal block, and exits 1.
     trace = []
     r = model_run(base="HEAD", faults=("preflight",), trace=trace, guards=guards)
-    if not (r.aborted and r.ev and not r.files and r.verdict is None
-            and trace == ["evidence dir created"]):
-        problems.append("W2 moved: the preflight abort no longer leaves an "
-                        "evidence dir with no verdict.txt")
+    if not (r.aborted and r.ev is None and not r.files
+            and r.verdict is None and r.exit_code == 1 and trace == []):
+        problems.append("W2 moved: the preflight abort no longer refuses "
+                        "before any evidence dir exists")
     # W5a — the uncontained prepare_base raise (report section 5): no
     # verdict.txt, but the finally still cleans the worktree.
     trace = []
@@ -465,10 +470,10 @@ def run_sequence(problems, guards=None):
     if "src_objects" in r.shared_after or "build_dol" not in r.shared_after:
         problems.append("W4 moved: lane 5 no longer deletes the shared src "
                         "tree the other lanes' reads depend on")
-    return ("5 pinned properties over the transcribed run (gate.py:487-541): "
-            "W1 no-base exit-0 PASS, W2 orphan evidence dir, W5a uncontained "
-            "prepare_base, W3 same-second collision, W4 unserialized "
-            "lane-5 rebuild")
+    return ("5 pinned properties over the transcribed run (gate.py:497-561): "
+            "W1 no-base exit-0 PASS, W2 preflight refusal (no dir), W5a "
+            "uncontained prepare_base, W3 same-second collision, W4 "
+            "unserialized lane-5 rebuild")
 
 
 def run_traces(problems, guards=None):
@@ -572,13 +577,13 @@ def run_traces(problems, guards=None):
 
 
 _ANCHORS = (
-    ('if lane.status == "PASS" and lane.observed == 0:', 94),
-    ('f"vacuous: lane {lane.num} examined 0 inputs",', 96),
-    ('(gate bug, not a ', 114),
-    ('"no --base given")', 123),
-    ('shutil.rmtree(SRC_OBJECTS)', 319),
-    ('never a silent PASS', 404),
-    ('verdict = "FAIL" if failed else "PASS"', 521),
+    ('if lane.status == "PASS" and lane.observed == 0:', 104),
+    ('f"vacuous: lane {lane.num} examined 0 inputs",', 106),
+    ('(gate bug, not a ', 124),
+    ('"no --base given")', 133),
+    ('shutil.rmtree(SRC_OBJECTS)', 329),
+    ('never a silent PASS', 414),
+    ('verdict = "FAIL" if failed else "PASS"', 539),
 )
 
 
