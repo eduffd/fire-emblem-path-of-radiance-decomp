@@ -2863,7 +2863,13 @@ game/fn_800FAA50.c:
 	.text       start:0x800FAA50 end:0x800FAA7C
 
 game/monster_800FAA7C.s:
-	.text       start:0x800FAA7C end:0x800FB2DC
+	.text       start:0x800FAA7C end:0x800FAC30
+
+game/fn_800FAC30.c:
+	.text       start:0x800FAC30 end:0x800FAC6C
+
+game/monster_800FAC6C.s:
+	.text       start:0x800FAC6C end:0x800FB2DC
 
 game/800FB2DC_band.c:
 	.text       start:0x800FB2DC end:0x800FB494
