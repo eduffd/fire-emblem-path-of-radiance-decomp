@@ -675,7 +675,7 @@ def check_policy():
 
     text = (REPO / POLICY_PATH).read_text()
     p = parse(text)
-    _require((p.cap, p.timebox_min, p.variant_budget) == (7, 45, 8),
+    _require((p.cap, p.timebox_min, p.variant_budget) == (7, 90, 8),
              f"live policy numbers are {p.cap}/{p.timebox_min}/"
              f"{p.variant_budget}")
     _require(p.acceptance.startswith("dol_check.py --relink prints PASS"),
@@ -715,7 +715,7 @@ def check_policy():
         live = dispatch_brief(o["unit"], state_verb._figures(o, {}),
                               status.render_unit(unit), p, routes)
         for needle in ("684 B (0x2AC)", "row 465", p.acceptance,
-                       p.forbidden[0], "45 minutes", "cap 7",
+                       p.forbidden[0], "90 minutes", "cap 7",
                        "http://127.0.0.1:1"):
             _require(needle in live,
                      f"live brief for main_80016538 lacks {needle!r}")
@@ -729,11 +729,11 @@ def check_policy():
              "a context-less brief does not say the unit is unresolved")
     _require("endpoints are never committed" in brief,
              "a route-less brief does not say endpoints stay local")
-    tweaked = parse(text.replace("timebox_min = 45", "timebox_min = 30"))
+    tweaked = parse(text.replace("timebox_min = 90", "timebox_min = 30"))
     edited = dispatch_brief("u", "f", None, tweaked, None)
     _require("30 minutes" in edited and "45 minutes" not in edited,
              "the brief's timebox does not follow the policy file")
-    return ("policy 7/45/8, acceptance leads with the relink; endpoint, "
+    return ("policy 7/90/8, acceptance leads with the relink; endpoint, "
             "nested model, missing key, and non-positive numbers refused; "
             "routes render in STANDING; the brief's timebox follows the file")
 
