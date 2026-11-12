@@ -102,8 +102,6 @@ at link time.
 ## 6. Record
 
 - Take the dispatch brief from `python3 -m tools.fe9.state <unit|gap:N|0xVMA>`, which generates all nine sections (SCOPE figures from the model, CONTEXT from the unit payload, policy from `config/GFEE01/dispatch.toml`). Do not assemble a brief by hand: a hex-decimal slip (DECISIONS row 135, the monster landing: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what the generator replaces. For the dispatch-relevant unit lists, use `python3 -m tools.fe9.next`. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `state <unit> --verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
-- Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
-- Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
-- After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`
-  green, then gate (`python3 -m tools.fe9.gate --base <landed-base>`).
-  See `docs/gate.md`.
+- Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions) — through `cite`, the sole writer (`python3 -m tools.fe9.porcelain.cite --what ...`); it computes the row number and runs the citation lanes before the hook ever sees the file.
+- Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. `python3 -m tools.fe9.porcelain.land --message <subject> --receipt <path> --go` composes the verdict trailer from attested receipts (the dry run without `--go` prints STAGED/TRAILER/PIN/MERGE first); the trailer grammar and the hook lanes live in CLAUDE.md and `docs/gate.md`. Push runs CI, the independent relink verdict.
+- After a batch that changes the DOL: the CHECK failure names the fix per half (re-seal pin half; never re-seal the identity half, DECISIONS row 84), then gate (`python3 -m tools.fe9.gate --base <landed-base>`). See `docs/gate.md`.

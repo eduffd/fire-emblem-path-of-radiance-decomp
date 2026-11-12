@@ -46,6 +46,13 @@ def _git(root: Path, *args: str) -> str | None:
     return r.stdout if r.returncode == 0 else None
 
 
+def _raw(root: Path, *args: str) -> subprocess.CompletedProcess:
+    """A git call whose stdout/stderr stay on the caller's streams
+    (the commit-msg hook's lane output must be visible to the agent
+    that must fix what it named)."""
+    return subprocess.run(["git", *args], cwd=str(root), check=False)
+
+
 def _git_path(root: Path, name: str) -> Path | None:
     """The resolved git-dir path for `name`, or None when git says so;
     rev-parse --git-path is worktree-correct (.git may be a file) but

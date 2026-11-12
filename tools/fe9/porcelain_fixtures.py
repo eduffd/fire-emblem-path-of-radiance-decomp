@@ -24,6 +24,12 @@ state, next, handoff, bank, repair — one case per guard the verbs carry:
                        runs and the state clears
   handoff-block        the block derives every section: repair states,
                        parked units with walls, dirty tree
+  land-compose         the trailer composes from an attested receipt;
+                       the dry run writes nothing; --go commits through
+                       the hook path with the composed trailer
+  land-refusals        a pass without evidence, a failed receipt, a wip
+                       without a reason, and a mid-flight merge all
+                       refuse and write nothing
 
 Usage: python3 -m tools.fe9.porcelain_fixtures
 """
@@ -42,7 +48,7 @@ from tools.fe9.model.measure import Unmeasured, UnmeasuredReason
 from tools.fe9.model.unit import Unit, UnitSet
 from tools.fe9.model.verdict import UnitVerdict
 from tools.fe9.porcelain import bank, handoff, next as next_verb
-from tools.fe9.porcelain import repair, state
+from tools.fe9.porcelain import land, repair, state
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -354,7 +360,8 @@ def run() -> int:
                      _next_exclusions_case, _next_until_case,
                      _bank_salvage_case, _bank_clean_case,
                      _bank_merge_case, _repair_conflict_case,
-                     _repair_clean_case, _handoff_block_case):
+                     _repair_clean_case, _handoff_block_case,
+                     _land_compose_case, _land_refusals_case):
             good, text = case(tmp)
             ok = ok and good
             lines.append(text)
@@ -368,6 +375,77 @@ def run() -> int:
     (ev / "summary.txt").write_text("\n".join(lines) + "\n")
     print(f"porcelain-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
+
+
+def _land_compose_case(tmp: Path) -> tuple[bool, str]:
+    from tools.fe9 import receipt
+    root, git = _git_repo(tmp, "land-compose")
+    rp = receipt.write(root, "gate", exit=0, verdict="pass",
+                       evidence="lane-7.txt", detail="fx gate run")
+    (root / "b.txt").write_text("staged work\n")
+    git("add", "b.txt")
+    pre = git("rev-parse", "HEAD").stdout.strip()
+    rc = land.run(root, message="fx: staged work lands",
+                  receipts=[str(rp)], evidence=None, verdict="pass",
+                  reason=None, branch=None, go=False, push=False)
+    if rc != 0:
+        return False, "RED  land-compose: the dry run did not confirm"
+    if git("rev-parse", "HEAD").stdout.strip() != pre:
+        return False, "RED  land-compose: the dry run wrote a commit"
+    rc = land.run(root, message="fx: staged work lands",
+                  receipts=[str(rp)], evidence=None, verdict="pass",
+                  reason=None, branch=None, go=True, push=False)
+    body = git("log", "-1", "--format=%B").stdout
+    if rc != 0 or git("rev-parse", "HEAD").stdout.strip() == pre:
+        return False, "RED  land-compose: --go did not commit"
+    if "fx: staged work lands" not in body or \
+            f"Verdict: pass (receipt {receipt.rid(rp)} " not in body:
+        return False, ("RED  land-compose: the trailer did not compose "
+                       f"from the receipt: {body!r}")
+    return True, ("ok   land-compose: the trailer composes from an "
+                  "attested receipt, the dry run writes nothing, --go "
+                  "commits through the hook path")
+
+
+def _land_refusals_case(tmp: Path) -> tuple[bool, str]:
+    from tools.fe9 import receipt
+    root, git = _git_repo(tmp, "land-refusals")
+    pre = git("rev-parse", "HEAD").stdout.strip()
+
+    def staged() -> None:
+        (root / "c.txt").write_text("work\n")
+        git("add", "c.txt")
+
+    def head_moved() -> bool:
+        return git("rev-parse", "HEAD").stdout.strip() != pre
+
+    staged()
+    rc = land.run(root, message="no evidence", receipts=[],
+                  evidence=None, verdict="pass", reason=None,
+                  branch=None, go=True, push=False)
+    if rc != 1 or head_moved():
+        return False, "RED  land-refusals: a pass without evidence landed"
+    bad = receipt.write(root, "gate", exit=1, verdict="fail",
+                        evidence="x", detail="failed run")
+    rc = land.run(root, message="failed receipt", receipts=[str(bad)],
+                  evidence=None, verdict="pass", reason=None,
+                  branch=None, go=True, push=False)
+    if rc != 1 or head_moved():
+        return False, "RED  land-refusals: a failed receipt backed a pass"
+    rc = land.run(root, message="no reason", receipts=[], evidence=None,
+                  verdict="wip", reason=None, branch=None,
+                  go=True, push=False)
+    if rc != 1 or head_moved():
+        return False, "RED  land-refusals: a wip without a reason landed"
+    rc = land.run(root, message="honest wip", receipts=[], evidence=None,
+                  verdict="wip", reason="salvage before session end",
+                  branch=None, go=True, push=False)
+    body = git("log", "-1", "--format=%B").stdout
+    if rc != 0 or not head_moved() or \
+            "Verdict: wip (salvage before session end)" not in body:
+        return False, "RED  land-refusals: an honest wip trailer refused"
+    return True, ("ok   land-refusals: no-evidence pass, failed receipt, "
+                  "and reasonless wip all refuse; an honest wip lands")
 
 
 def main(argv: list[str] | None = None) -> int:

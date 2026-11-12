@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Regenerate the volatile doc slots of dol-relink-identity.md (PT3/V4).
+"""Regenerate the volatile doc slots (PT3/V4 + the W4 verb wave).
 
 One owner per fact: the documented-delta slot comes from units.toml plus
 the DOL section table, the gate evidence-dir slot from gate.py's own
-format string, and the o2dol behavior slot from o2dol.py's mask table.
-Only text between a slot's markers is rewritten; narrative prose is
-never touched. The README carries no generated slot (the status block
-was deleted in pass-5 U4; a build writing a tracked file collides with
-the commit hook's tree-identity rule).
+format string, the o2dol behavior slot from o2dol.py's mask table, and
+the CLAUDE.md slots from the porcelain verbs' docstrings and the hook's
+own verdict parser — the measured duplication families (verb table,
+verdict-trailer grammar, re-seal/CHECK-fix advice) generated with
+markers so a hand edit inside a slot fails the docgen lane (F5:
+measured families only; judgment prose stays authored). Only text
+between a slot's markers is rewritten; narrative prose is never
+touched. The README carries no generated slot (the status block was
+deleted in pass-5 U4; a build writing a tracked file collides with the
+commit hook's tree-identity rule).
 
 Usage:
   python3 -m tools.fe9.docgen           # regenerate slots in place
@@ -22,10 +27,11 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, dol
+from tools.fe9 import cli, commits, dol
 from tools.fe9.model.parse import load_annotations
 
 FEATURE = Path(".claude/skills/verify/features/dol-relink-identity.md")
+CLAUDE = Path("CLAUDE.md")
 ORIG = Path("orig/GFEE01/sys/main.dol")
 
 
@@ -114,6 +120,70 @@ def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
             + "\n".join(f"- {n}" for n in names)), None
 
 
+def _verb_table_slot(root: Path) -> tuple[str | None, str | None]:
+    """The porcelain verb table, from the verbs' own docstrings: the
+    first paragraph, folded, minus the name prefix the bullet already
+    carries. A verb that renames or retunes its summary regenerates; a
+    hand edit inside the slot fails --check."""
+    d = root / "tools/fe9/porcelain"
+    paths = sorted(p for p in d.glob("*.py") if p.stem != "__init__")
+    if not paths:
+        sys.exit("docgen: no verb modules under tools/fe9/porcelain — "
+                 "update the verb-table slot by hand")
+    lines = []
+    for p in paths:
+        doc = p.read_text().split('"""')[1]
+        para = doc.strip().split("\n\n")[0]
+        line = " ".join(para.split())
+        for pre in (f"The {p.stem} verb:", f"{p.stem}:"):
+            if line.lower().startswith(pre.lower()):
+                line = line[len(pre):].strip()
+                break
+        if not line.endswith("."):
+            line += "."
+        line = line[0].upper() + line[1:]
+        lines.append(f"- `{p.stem}` — {line}")
+    return "\n".join(lines), None
+
+
+def _verdict_grammar_slot(root: Path) -> tuple[str | None, str | None]:
+    """The verdict-trailer grammar, from the hook's own parser: the slot
+    renders commits.TRAILER_KEY and --check refuses if the documented
+    forms stop being exactly what commits.parse accepts."""
+    key = commits.TRAILER_KEY
+    if commits.parse(f"{key}: pass (evidence text)") != ("pass",
+                                                         "evidence text") \
+            or commits.parse(f"{key}: wip a named reason") != (
+                "wip", "a named reason") \
+            or commits.parse(f"{key}: pass evidence text") is not None:
+        sys.exit("docgen: the verdict grammar in tools/fe9/commits.py moved "
+                 "off the documented trailer forms — update the "
+                 "verdict-grammar slot by hand")
+    return (f"A commit touching build inputs (`src/`, `include/`, "
+            f"`config/GFEE01/*`, `configure.py`) carries a verdict trailer: "
+            f"`{key}: pass (<evidence>)` — the commit-msg hook re-runs ninja "
+            f"and CI's cheap lanes against the staged tree — or "
+            f"`{key}: wip <reason>` for honest unverified work, which still "
+            f"runs configure (the absent-source guard).", None)
+
+
+def _reseal_slot(root: Path) -> tuple[str | None, str | None]:
+    """The CHECK-failure fix advice (the re-seal family): one canonical
+    sentence; the generator refuses if a named tool path is gone."""
+    dol_check = Path(".claude/skills/verify/scripts/dol_check.py")
+    for p in (dol_check, Path("tools/fe9/seal.py"),
+              Path("tools/fe9/worktree.py")):
+        if not (root / p).exists():
+            sys.exit(f"docgen: {p} is gone — update the re-seal slot by hand")
+    return (f"A CHECK failure names one fix per half. The pin half: run "
+            f"`{dol_check} --relink`; if PASS, re-seal with "
+            f"`python3 -m tools.fe9.seal` (the only writer of "
+            f"`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
+            f"identity half's fix names `python3 -m tools.fe9.worktree "
+            f"provision --dol` and never advises re-seal (DECISIONS row "
+            f"84).", None)
+
+
 def _slot(slot: str) -> tuple[str, str]:
     return (f"<!-- docgen:{slot}:start -->", f"<!-- docgen:{slot}:end -->")
 
@@ -125,6 +195,11 @@ TARGETS = [
      [("documented-deltas", *_slot("documented-deltas"), _deltas_slot),
       ("gate-evidence-dir", *_slot("gate-evidence-dir"), _gate_slot),
       ("o2dol-behavior", *_slot("o2dol-behavior"), _o2dol_slot)],
+     "python3 -m tools.fe9.docgen"),
+    (CLAUDE,
+     [("verb-table", *_slot("verb-table"), _verb_table_slot),
+      ("verdict-grammar", *_slot("verdict-grammar"), _verdict_grammar_slot),
+      ("re-seal", *_slot("re-seal"), _reseal_slot)],
      "python3 -m tools.fe9.docgen"),
 ]
 
