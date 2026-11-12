@@ -2740,7 +2740,10 @@ game/fn_800EA7CC.c:
 	.text       start:0x800EA7CC end:0x800EA808
 
 game/monster_800EA808.s:
-	.text       start:0x800EA808 end:0x800EB258
+	.text       start:0x800EA808 end:0x800EB210
+
+game/fn_800EB210.c:
+	.text       start:0x800EB210 end:0x800EB258
 
 game/fn_800EB258.c:
 	.text       start:0x800EB258 end:0x800EB288
