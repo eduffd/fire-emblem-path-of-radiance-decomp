@@ -4551,7 +4551,13 @@ game/fn_801E9958.c:
 	.text       start:0x801E9958 end:0x801E9978
 
 game/monster_801E9978.s:
-	.text       start:0x801E9978 end:0x801E9D3C
+	.text       start:0x801E9978 end:0x801E9C24
+
+game/fn_801E9C24.c:
+	.text       start:0x801E9C24 end:0x801E9C70
+
+game/monster_801E9C70.s:
+	.text       start:0x801E9C70 end:0x801E9D3C
 
 game/fn_801E9D3C.c:
 	.text       start:0x801E9D3C end:0x801E9D68
