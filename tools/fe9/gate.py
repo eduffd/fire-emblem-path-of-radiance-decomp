@@ -45,7 +45,7 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import check, cli, dol, inputs, report, worktree
+from tools.fe9 import check, cli, dol, inputs, receipt, report, worktree
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
@@ -535,7 +535,18 @@ def main(argv: list[str] | None = None) -> int:
     lines.append("\nDECISIONS row (paste; the gate never writes DECISIONS.tsv):")
     lines.append(row)
 
-    text = "\n".join(lines) + "\n"
+    receipt_line = ""
+    try:
+        rp = receipt.write(ROOT, "gate", exit=1 if failed else 0,
+                           verdict=verdict, evidence=ev.relative_to(ROOT),
+                           detail=row.split("\t")[0], argv=sys.argv,
+                           dol=BUILD_DOL)
+        receipt_line = f"\nreceipt: {rp.relative_to(ROOT)} ({receipt.rid(rp)})"
+    except (OSError, ValueError) as e:
+        receipt_line = f"\nreceipt: FAILED ({e})"
+        print(f"gate: receipt write failed ({e}); the verdict above stands",
+              file=sys.stderr)
+    text = "\n".join(lines) + "\n" + receipt_line + "\n"
     (ev / "verdict.txt").write_text(text)
     print(text)
     return 0 if not failed else 1

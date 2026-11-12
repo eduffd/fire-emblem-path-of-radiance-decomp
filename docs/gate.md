@@ -21,7 +21,17 @@ try; the mode is recorded in `worktree-trial.txt`). Without `--base`, lanes
 
 Each lane prints one line carrying its number, its rule, and its verdict.
 Evidence lands in `.verify/gate-<name>-<timestamp>/` (`lane-*.txt` +
-`verdict.txt` + the worktree trial log). Exit 0 = PASS, 1 = FAIL.
+`verdict.txt` + the worktree trial log). Exit 0 = PASS, 1 = FAIL. The run
+also leaves a machine-readable receipt at
+`.verify/receipts/<timestamp>-gate.json` (tools/fe9/receipt.py, schema
+`receipt/v1`: tool, argv, exit, verdict, git head, dol sha1, evidence dir).
+`receipt.attest()` checks a later claim against that content — a claim
+whose receipt is absent, names another tool, or pins a different dol sha1
+is refused with the fix, so "the gate passed" is checkable, not prose
+(lesson 28's phantom watchdog arms; f94e8650's citation of a .verify file
+another command had produced). A failed receipt write prints a warning and
+never changes the verdict: the receipt records the run, it does not own
+the verdict.
 
 ## The lanes
 

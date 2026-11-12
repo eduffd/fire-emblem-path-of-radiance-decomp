@@ -92,6 +92,13 @@ jobs:
       - name: Verbatim-duplicate fixtures
         run: python3 -m tools.fe9.decisions_fixtures
 
+      # Run receipts are the claim-time evidence contract: attest()
+      # refuses a claim with no receipt (lesson 28), an artifact naming
+      # another tool (f94e8650), and a receipt that verified a different
+      # DOL than the claim pins (row 1122).
+      - name: Receipt fixtures
+        run: python3 -m tools.fe9.receipt_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
