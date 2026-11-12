@@ -65,17 +65,20 @@ def _surface(root: Path) -> tuple[str, list[str], list[str]]:
 
 def check_answers(root: Path = ROOT) -> list[str]:
     """Every ANSWER_TABLE module's main() exits are table rows. Imports
-    lazily: gate imports cli, so cli must not import gate at module load."""
+    lazily: gate imports cli, so cli must not import gate at module load.
+    rglob covers the porcelain verbs too."""
     import importlib
     from tools.fe9 import answer
     bad = []
-    for p in sorted((root / "tools/fe9").glob("*.py")):
+    for p in sorted((root / "tools/fe9").rglob("*.py")):
         src = p.read_text()
         if not re.search(r"^ANSWER_TABLE\s*=", src, re.M):
             continue
-        mod = importlib.import_module(f"tools.fe9.{p.stem}")
+        rel = p.relative_to(root / "tools/fe9")
+        module = ".".join(rel.with_suffix("").parts)
+        mod = importlib.import_module(f"tools.fe9.{module}")
         table = getattr(mod, "ANSWER_TABLE")
-        label = f"python3 -m tools.fe9.{p.stem}"
+        label = f"python3 -m tools.fe9.{module}"
         exits = answer.collect_exits(answer.main_body(src))
         for code in sorted(exits - set(table)):
             bad.append(f"RED  {label}: exit {code} has no ANSWER_TABLE "
@@ -89,9 +92,34 @@ def check_answers(root: Path = ROOT) -> list[str]:
     return bad
 
 
+def check_import_direction(root: Path = ROOT) -> list[str]:
+    """Plumbing must not import porcelain (tools/fe9/porcelain): the
+    verbs sit on top of the plumbing, never underneath it (plan 3.1;
+    receipt.py and answer.py are plumbing contracts for exactly this
+    reason). *_fixtures modules are exempt: they are test scaffolding
+    for the porcelain contracts, not runtime plumbing."""
+    bad = []
+    pat = re.compile(r"^\s*(?:from|import)\s+tools\.fe9\.porcelain\b",
+                     re.M)
+    for p in sorted((root / "tools/fe9").rglob("*.py")):
+        if "porcelain" in p.parts or p.stem.endswith("_fixtures"):
+            continue
+        if pat.search(p.read_text()):
+            bad.append(
+                f"RED  {p.relative_to(root)}: plumbing imports "
+                f"porcelain: the verbs sit on top of the plumbing; "
+                f"move the shared code down into plumbing")
+    cfg = root / "configure.py"
+    if cfg.exists() and pat.search(cfg.read_text()):
+        bad.append("RED  configure.py: imports porcelain: configure is "
+                   "plumbing and must not import the verbs")
+    return bad
+
+
 def check_help(root: Path = ROOT) -> int:
     """Every command's --help: rc0, non-empty output, no tree change;
-    plus the ANSWER_TABLE completeness lane."""
+    plus the ANSWER_TABLE completeness lane and the import-direction
+    lane."""
     before = _surface(root)
     bad = []
     for label, argv in _commands(root):
@@ -112,10 +140,15 @@ def check_help(root: Path = ROOT) -> int:
     answers = check_answers(root)
     for line in answers:
         print(line)
-    print(f"cli-help: {'RED' if bad or answers else 'GREEN'}: "
+    imports = check_import_direction(root)
+    for line in imports:
+        print(line)
+    defects = len(answers) + len(imports)
+    print(f"cli-help: {'RED' if bad or defects else 'GREEN'}: "
           f"{n - len(bad)} command(s) clean, {len(bad)} bad; "
-          f"answer lane: {len(answers)} defect(s)")
-    return 1 if (bad or answers) else 0
+          f"answer lane: {len(answers)} defect(s); "
+          f"import lane: {len(imports)} defect(s)")
+    return 1 if (bad or defects) else 0
 
 
 def main(argv: list[str] | None = None) -> int:

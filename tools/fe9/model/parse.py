@@ -68,6 +68,65 @@ def _units_toml(root: Path) -> dict:
 # the enum and every consumer fails with the same named error.
 _STATUSES = frozenset(("partial", "parked", "dead"))
 
+# The machine-readable unit-state fields (tools/fe9/porcelain/cite.py is
+# their sole writer; DECISIONS.tsv keeps the history, units.toml keeps the
+# state). Key sets are closed: a typo must be refused at load, not
+# silently carried as an unknown field (the F21(c) class again).
+_WALL_KEYS = frozenset(("class", "detail", "rows"))
+_ATTEMPT_KEYS = frozenset(("variant", "verdict", "row"))
+_ATTEMPT_VERDICTS = frozenset(("pass", "fail", "wip"))
+
+
+def _state_field(label: str, entry: dict, field: str, keys: frozenset,
+                 required: tuple[tuple[str, type], ...]) -> None:
+    """One schema'd sub-table (wall/attempt): closed keys, typed values."""
+    sub = entry.get(field)
+    if sub is None:
+        return
+    if not isinstance(sub, dict):
+        raise ConfigError(
+            f"{label}: {field} must be a table\n"
+            f"    fix: {field} = {{ ... }} with the documented keys "
+            f"({', '.join(sorted(keys))})")
+    unknown = sorted(set(sub) - keys)
+    if unknown:
+        raise ConfigError(
+            f"{label}: {field} has unknown key(s) {', '.join(unknown)}\n"
+            f"    fix: the closed key set is {', '.join(sorted(keys))}; "
+            f"cite is the sole writer of this field")
+    for name, typ in required:
+        val = sub.get(name)
+        if isinstance(val, bool) or not isinstance(val, typ):
+            raise ConfigError(
+                f"{label}: {field}.{name} must be {typ.__name__}\n"
+                f"    fix: cite is the sole writer; re-run the cite "
+                f"command that wrote it")
+        if typ is str and not val.strip():
+            raise ConfigError(
+                f"{label}: {field}.{name} is empty\n"
+                f"    fix: name the fact or drop the field")
+    if "rows" in sub:
+        rows = sub["rows"]
+        if not isinstance(rows, list) or not rows or not all(
+                isinstance(r, int) and not isinstance(r, bool) and r >= 2
+                for r in rows):
+            raise ConfigError(
+                f"{label}: {field}.rows must be a nonempty list of "
+                f"DECISIONS row numbers (data rows start at 2)\n"
+                f"    fix: cite is the sole writer; re-run the cite "
+                f"command that wrote it")
+    if "row" in sub and sub["row"] < 2:
+        raise ConfigError(
+            f"{label}: {field}.row must be a DECISIONS data row (>= 2)\n"
+            f"    fix: cite is the sole writer; re-run the cite command "
+            f"that wrote it")
+    if field == "attempt" and sub.get("verdict") not in _ATTEMPT_VERDICTS:
+        raise ConfigError(
+            f"{label}: attempt.verdict {sub.get('verdict')!r} is not one "
+            f"of {', '.join(sorted(_ATTEMPT_VERDICTS))}\n"
+            f"    fix: cite is the sole writer; re-run the cite command "
+            f"that wrote it")
+
 
 def _unit_fields(label: str, entry: dict) -> None:
     """The required fields of one units.toml entry, named when absent."""
@@ -86,14 +145,18 @@ def _unit_fields(label: str, entry: dict) -> None:
         raise ConfigError(
             f"{label}: a parked entry needs a reason\n"
             f"    fix: name the measured wall; status prints it")
+    _state_field(label, entry, "wall", _WALL_KEYS,
+                 (("class", str),))
+    _state_field(label, entry, "attempt", _ATTEMPT_KEYS,
+                 (("variant", str), ("verdict", str), ("row", int)))
 
 
-def load_annotations(root: Path) -> dict[str, dict]:
-    """units.toml entries keyed by unit name; group tables (with a `units`
-    list) expand to one entry per member sharing the group's facts.
+def _expand_annotations(raw: dict) -> dict[str, dict]:
+    """The units.toml entry tables keyed by unit name; group tables (with a
+    `units` list) expand to one entry per member sharing the group's facts.
     [unclaimable.X] tables are not units and are excluded here; see
-    unclaimable_annotations."""
-    raw = _units_toml(root)
+    unclaimable_annotations. Splits out of load_annotations so cite can
+    validate a composed units.toml text before writing it."""
     out = {}
     for key, entry in raw.items():
         if not isinstance(entry, dict):
@@ -125,6 +188,10 @@ def load_annotations(root: Path) -> dict[str, dict]:
             _unit_fields(f"{_UNIT_NAME} [{key}]", entry)
             out[key] = entry
     return out
+
+
+def load_annotations(root: Path) -> dict[str, dict]:
+    return _expand_annotations(_units_toml(root))
 
 
 def is_vintage(entry: dict) -> bool:

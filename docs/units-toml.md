@@ -26,6 +26,23 @@ from other sources, each with an evidence pointer into `DECISIONS.tsv`
   (`tools/fe9/model/parse.py`) rejects an entry with no evidence, a
   `status` outside `partial`/`parked`/`dead`, and a parked entry with
   no `reason`, naming the table and key.
+- `wall` (optional sub-table): the machine-readable wall that blocks
+  the unit. Closed keys: `class` (required string — the wall family
+  name, e.g. `float-dance`), `detail` (string), `rows` (list of
+  DECISIONS row numbers). Consumed by the dispatch tooling instead of
+  re-deriving walls from row prose.
+- `attempt` (optional sub-table): the last variant tried against the
+  unit. Closed keys: `variant` (required string), `verdict` (required,
+  one of `pass`/`fail`/`wip`), `row` (required DECISIONS row number).
+  One attempt of state, not a history: the log keeps every attempt's
+  row; the field names the latest, so a variant is never re-burned
+  from stale memory.
+
+Both sub-tables are written by `tools.fe9.porcelain.cite` and nothing
+else (DECISIONS.tsv keeps the history; units.toml keeps the state).
+`configure.py` refuses unknown keys, wrong types, and a `row` outside
+the data rows (>= 2), naming the field and the fix; a hand edit that
+diverges from what cite wrote fails at the next configure.
 
 Keys are the exact path form used in `splits.txt`/`configure.py`
 (`["DolphinSDK/EXI.c"]`, quoted because bare keys treat `.` as nesting).

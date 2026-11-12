@@ -105,6 +105,13 @@ jobs:
       - name: Answer fixtures
         run: python3 -m tools.fe9.answer_fixtures
 
+      # cite is the sole writer of DECISIONS appends and the units.toml
+      # park/wall/attempt state: computed row numbers, suggest-and-confirm
+      # references (an autonomous resolver measured 32% top-1), and the
+      # two-rendering park written or refused atomically.
+      - name: Cite fixtures
+        run: python3 -m tools.fe9.cite_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
