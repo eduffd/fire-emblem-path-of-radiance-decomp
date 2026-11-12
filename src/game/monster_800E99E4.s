@@ -7,21 +7,7 @@
 # sliced fn_800E99E4 (.text 0x800E99E4-0x800E9A10) -> game/fn_800E99E4.c
 # sliced fn_800E9A10 (.text 0x800E9A10-0x800E9A94) -> game/fn_800E9A10.c
 # sliced fn_800E9A94 (.text 0x800E9A94-0x800E9AE4) -> game/fn_800E9A94.c
-# .text:0x259F0 | 0x800E9AE4 | size: 0x2C
-.fn fn_800E9AE4, global
-/* 800E9AE4 000E6A44  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800E9AE8 000E6A48  7C 08 02 A6 */	mflr r0
-/* 800E9AEC 000E6A4C  3C A0 80 29 */	lis r5, lbl_8028E484@ha
-/* 800E9AF0 000E6A50  7C 64 1B 78 */	mr r4, r3
-/* 800E9AF4 000E6A54  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800E9AF8 000E6A58  38 65 E4 84 */	addi r3, r5, lbl_8028E484@l
-/* 800E9AFC 000E6A5C  4B F2 2F A5 */	bl fn_8000CAA0
-/* 800E9B00 000E6A60  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800E9B04 000E6A64  7C 08 03 A6 */	mtlr r0
-/* 800E9B08 000E6A68  38 21 00 10 */	addi r1, r1, 0x10
-/* 800E9B0C 000E6A6C  4E 80 00 20 */	blr
-.endfn fn_800E9AE4
-
+# sliced fn_800E9AE4 (.text 0x800E9AE4-0x800E9B10) -> game/fn_800E9AE4.c
 # .text:0x25A1C | 0x800E9B10 | size: 0x70
 .fn fn_800E9B10, global
 /* 800E9B10 000E6A70  94 21 FF F0 */	stwu r1, -0x10(r1)
