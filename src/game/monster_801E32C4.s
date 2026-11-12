@@ -4,27 +4,7 @@
 .text
 .balign 4
 
-# .text:0x3006C | 0x801E32C4 | size: 0x44
-.fn fn_801E32C4, global
-/* 801E32C4 001E0224  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 801E32C8 001E0228  7C 08 02 A6 */	mflr r0
-/* 801E32CC 001E022C  3C 60 80 28 */	lis r3, lbl_8027E980@ha
-/* 801E32D0 001E0230  90 01 00 14 */	stw r0, 0x14(r1)
-/* 801E32D4 001E0234  38 63 E9 80 */	addi r3, r3, lbl_8027E980@l
-/* 801E32D8 001E0238  38 63 01 AD */	addi r3, r3, 0x1ad
-/* 801E32DC 001E023C  93 E1 00 0C */	stw r31, 0xc(r1)
-/* 801E32E0 001E0240  7C 9F 23 78 */	mr r31, r4
-/* 801E32E4 001E0244  4C C6 31 82 */	crclr cr1eq
-/* 801E32E8 001E0248  4B E2 23 E5 */	bl fn_800056CC
-/* 801E32EC 001E024C  7F E3 FB 78 */	mr r3, r31
-/* 801E32F0 001E0250  4B F0 67 F5 */	bl fn_800E9AE4
-/* 801E32F4 001E0254  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 801E32F8 001E0258  83 E1 00 0C */	lwz r31, 0xc(r1)
-/* 801E32FC 001E025C  7C 08 03 A6 */	mtlr r0
-/* 801E3300 001E0260  38 21 00 10 */	addi r1, r1, 0x10
-/* 801E3304 001E0264  4E 80 00 20 */	blr
-.endfn fn_801E32C4
-
+# sliced fn_801E32C4 (.text 0x801E32C4-0x801E3308) -> game/fn_801E32C4.c
 # .text:0x300B0 | 0x801E3308 | size: 0xEC
 .fn fn_801E3308, global
 /* 801E3308 001E0268  38 00 00 03 */	li r0, 0x3

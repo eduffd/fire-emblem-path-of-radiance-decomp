@@ -4540,8 +4540,11 @@ game/monster_801E323C.s:
 game/fn_801E329C.c:
 	.text       start:0x801E329C end:0x801E32C4
 
+game/fn_801E32C4.c:
+	.text       start:0x801E32C4 end:0x801E3308
+
 game/monster_801E32C4.s:
-	.text       start:0x801E32C4 end:0x801E33F4
+	.text       start:0x801E3308 end:0x801E33F4
 
 game/fn_801E33F4.c:
 	.text       start:0x801E33F4 end:0x801E3400
