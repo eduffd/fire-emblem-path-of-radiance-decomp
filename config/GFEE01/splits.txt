@@ -2458,7 +2458,10 @@ game/fn_800DDC04.c:
 	.text       start:0x800DDC04 end:0x800DDC2C
 
 game/monster_800DDC2C.s:
-	.text       start:0x800DDC2C end:0x800DE9FC
+	.text       start:0x800DDC2C end:0x800DE99C
+
+game/fn_800DE99C.c:
+	.text       start:0x800DE99C end:0x800DE9FC
 
 game/fn_800DE9FC.c:
 	.text       start:0x800DE9FC end:0x800DEA50
