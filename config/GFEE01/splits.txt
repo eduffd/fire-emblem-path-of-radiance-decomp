@@ -2884,7 +2884,10 @@ game/800FB2DC_band.c:
 	.text       start:0x800FB2DC end:0x800FB494
 
 game/monster_800FB494.s:
-	.text       start:0x800FB494 end:0x800FB5C8
+	.text       start:0x800FB494 end:0x800FB548
+
+game/fn_800FB548.c:
+	.text       start:0x800FB548 end:0x800FB5C8
 
 game/800FB5C8_band.c:
 	.text       start:0x800FB5C8 end:0x800FB64C
