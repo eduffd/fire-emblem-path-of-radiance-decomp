@@ -675,7 +675,7 @@ def check_policy():
 
     text = (REPO / POLICY_PATH).read_text()
     p = parse(text)
-    _require((p.cap, p.timebox_min, p.variant_budget) == (4, 45, 8),
+    _require((p.cap, p.timebox_min, p.variant_budget) == (7, 45, 8),
              f"live policy numbers are {p.cap}/{p.timebox_min}/"
              f"{p.variant_budget}")
     _require(p.acceptance.startswith("dol_check.py --relink prints PASS"),
@@ -687,11 +687,11 @@ def check_policy():
             ["carries local data", "routes file"])
     _raises(PolicyError, lambda: parse('[local]\nmodel = "m"\n' + text),
             ["local.model"])
-    _raises(PolicyError, lambda: parse(text.replace("cap = 4\n", "")),
+    _raises(PolicyError, lambda: parse(text.replace("cap = 7\n", "")),
             ["missing cap"])
     for bad in ("cap = 0", "cap = true", 'cap = "4"'):
         _raises(PolicyError,
-                lambda bad=bad: parse(text.replace("cap = 4", bad)),
+                lambda bad=bad: parse(text.replace("cap = 7", bad)),
                 ["positive integer"])
 
     with tempfile.TemporaryDirectory() as d:
@@ -715,7 +715,7 @@ def check_policy():
         live = dispatch_brief(o["unit"], state_verb._figures(o, {}),
                               status.render_unit(unit), p, routes)
         for needle in ("684 B (0x2AC)", "row 465", p.acceptance,
-                       p.forbidden[0], "45 minutes", "cap 4",
+                       p.forbidden[0], "45 minutes", "cap 7",
                        "http://127.0.0.1:1"):
             _require(needle in live,
                      f"live brief for main_80016538 lacks {needle!r}")
@@ -733,7 +733,7 @@ def check_policy():
     edited = dispatch_brief("u", "f", None, tweaked, None)
     _require("30 minutes" in edited and "45 minutes" not in edited,
              "the brief's timebox does not follow the policy file")
-    return ("policy 4/45/8, acceptance leads with the relink; endpoint, "
+    return ("policy 7/45/8, acceptance leads with the relink; endpoint, "
             "nested model, missing key, and non-positive numbers refused; "
             "routes render in STANDING; the brief's timebox follows the file")
 
