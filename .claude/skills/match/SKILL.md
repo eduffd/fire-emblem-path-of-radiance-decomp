@@ -15,7 +15,7 @@ iteration and debugging tools; they never prove a unit landed. References:
 
 - Run `python3 -m tools.fe9.status` (or `--json`) for parked, partial, and unclaimed regions; read its HEAD verdict and HANDOFF block before building on a picked-up branch. The AUTO backlog's unit names are in the JSON (`breakdown.auto.names`), not the text screen, so pick from `--json` when the text only prints the count.
 - Find the function in `config/GFEE01/symbols.txt`; note its section, address, size, and scope.
-- Surface prior research with `python3 -m tools.fe9.status --unit <symbol|VMA>`: it prints the unit's claim, measure, verdict, claimed bytes, and every DECISIONS row that names it — recorded walls (failed variants, flag findings) surface at pick time, not after a re-burn (fn_800732BC variants were burned in four separate sessions because this check was a prose judgment call; DECISIONS rows 150-153). Also check `config/GFEE01/units.toml` for parked reasons.
+- Surface prior research with `python3 -m tools.fe9.state <symbol|VMA>`: it prints the unit's claim, measure, verdict, claimed bytes, its units.toml wall/attempt state, and every DECISIONS row that names it — recorded walls (failed variants, flag findings) surface at pick time, not after a re-burn (fn_800732BC variants were burned in four separate sessions because this check was a prose judgment call; DECISIONS rows 150-153).
 - If the unit belongs to an SDK/MSL module with a banner, pre-flight `python3 -m tools.fe9.vintage <MODULE>` (seconds): a MISMATCH means investigate the vintage first, never sweep. `python3 -m tools.fe9.vintage --canary` verifies the toolchain itself.
 - A vintage pin is dispatchable only when `python3 -m tools.fe9.vintage --discriminate <candidate>` exits 0 (P7: a pin whose candidates compiled identically was dispatched, and every batch's first round ran the wrong flags before the pin was corrected).
 
@@ -66,10 +66,10 @@ at link time.
 
 - Iterate per-function with objdiff (`objdiff.json` in the desktop app) and
   `tools/o2dol.py`. Both are iteration tools; neither output is an accept
-  verdict, and "100% via status --unit" is not the target either — status
+  verdict, and "100% via state" is not the target either — the measure
   prints a sub-100 fuzzy percent with 0 matched bytes for relink-exact asm
   TUs (gate lane 3 and dol_check output both show sub-100 relink-exact
-  units), so a percentage is not a verdict. `status --unit <name|VMA|symbol>` is still
+  units), so a percentage is not a verdict. `state <name|VMA|symbol>` is still
   the read for state, bytes, and DECISIONS pointers (a symbol name resolves
   to its owning claim via its VMA; the report.json schema is owned by
   `tools/fe9/report.py`).
@@ -101,7 +101,7 @@ at link time.
 
 ## 6. Record
 
-- Take the dispatch brief from `python3 -m tools.fe9.brief <unit|gap:N|0xVMA>`, which generates all nine sections (SCOPE figures from the model, CONTEXT from `status --unit`, policy from `config/GFEE01/dispatch.toml`). Do not assemble a brief by hand: a hex-decimal slip (DECISIONS row 135, the monster landing: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what the generator replaces. For the dispatch-relevant unit lists, use `python3 -m tools.fe9.status --json`. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `--verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
+- Take the dispatch brief from `python3 -m tools.fe9.state <unit|gap:N|0xVMA>`, which generates all nine sections (SCOPE figures from the model, CONTEXT from the unit payload, policy from `config/GFEE01/dispatch.toml`). Do not assemble a brief by hand: a hex-decimal slip (DECISIONS row 135, the monster landing: 142196 typed where the claim row says 142200 = 0x22B78) is exactly what the generator replaces. For the dispatch-relevant unit lists, use `python3 -m tools.fe9.next`. Sizes of staged research results (sbss/sda21 label names) cannot be derived, so check them instead: `state <unit> --verify-staged <files>` runs the V2 referential join over the files and fails naming any fn_/lbl_ reference with no `symbols.txt` row.
 - Append a row to `DECISIONS.tsv` for anything durable (toolchain facts, section layout, flag decisions).
 - Commit: the split, the new source, the `configure.py` change, and renamed symbols in `symbols.txt` together. A build-input commit carries a verdict trailer (hooks: `python3 -m tools.fe9.commits install`, once per clone): `Verdict: pass (<evidence>)` — the hook re-runs ninja, seconds — or `Verdict: wip <reason>` for honest WIP. Push runs CI, the independent relink verdict.
 - After a batch: re-seal (`python3 -m tools.fe9.seal`), confirm `ninja`

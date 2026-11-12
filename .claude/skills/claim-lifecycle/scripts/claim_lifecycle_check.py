@@ -1006,8 +1006,8 @@ def layer_findings(res):
                      f".s->.c flip of a registered claim, not even with "
                      f"toml_status parked (claim.py:33-35 is prose; "
                      f"carve coverage filters to .s, check.py:413-415; "
-                     f"the only signal is display-only, status.py:347-349). "
-                     f"A pick pass that never runs status --unit can burn "
+                     f"the only signal is display-only, status.py:349-351). "
+                     f"A pick pass that never runs state can burn "
                      f"a lane on a walled unit.")
 
     # F2 — a claim beyond every DOL section row is refused by no

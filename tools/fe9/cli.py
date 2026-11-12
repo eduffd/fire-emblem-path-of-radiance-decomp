@@ -102,7 +102,8 @@ def check_import_direction(root: Path = ROOT) -> list[str]:
     pat = re.compile(r"^\s*(?:from|import)\s+tools\.fe9\.porcelain\b",
                      re.M)
     for p in sorted((root / "tools/fe9").rglob("*.py")):
-        if "porcelain" in p.parts or p.stem.endswith("_fixtures"):
+        if "porcelain" in p.parts or p.stem == "fixtures" or \
+                p.stem.endswith("_fixtures"):
             continue
         if pat.search(p.read_text()):
             bad.append(

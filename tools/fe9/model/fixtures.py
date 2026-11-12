@@ -707,12 +707,12 @@ def check_policy():
                       'model = "m"\nslots = 0\n')
         _raises(PolicyError, lambda: load_routes(rp), ["positive integer"])
 
-        from tools.fe9 import brief as brief_mod
+        from tools.fe9.porcelain import state as state_verb
         from tools.fe9 import status
 
-        o = brief_mod.brief(REPO, "game/main_80016538.s")
-        unit = status.unit_payload(REPO, o["unit"])
-        live = dispatch_brief(o["unit"], brief_mod.render(o),
+        o = state_verb.resolve(REPO, "game/main_80016538.s")
+        unit = o if o["kind"] == "unit" else None
+        live = dispatch_brief(o["unit"], state_verb._figures(o, {}),
                               status.render_unit(unit), p, routes)
         for needle in ("684 B (0x2AC)", "row 465", p.acceptance,
                        p.forbidden[0], "45 minutes", "cap 4",

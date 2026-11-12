@@ -194,22 +194,22 @@ branch; do not inherit silence.
 
 ## Briefs
 
-`python3 -m tools.fe9.brief <unit|gap:N|0xVMA>` prints the dispatch
+`python3 -m tools.fe9.state <unit|gap:N|0xVMA>` prints the dispatch
 brief: nine sections (GOAL, SCOPE, CONTEXT, ACCEPTANCE, VERIFY, TIMEBOX,
-FORBIDDEN, REPORT, STANDING). SCOPE is the model join and CONTEXT is
-`status --unit` output, so claim ranges, sizes in decimal and hex, the
+FORBIDDEN, REPORT, STANDING). SCOPE is the model join and CONTEXT is the
+unit payload, so claim ranges, sizes in decimal and hex, the
 sha1, and recorded walls are generated, never typed (DECISIONS row 135).
 The policy numbers and rules come from `config/GFEE01/dispatch.toml`;
-`brief --check` validates that file and the section set. Endpoints and
+`next --check` validates that file and the section set. Endpoints and
 model ids stay local: pass `--routes <file>` and keep the file outside
 the repo, because a policy that carries an endpoint is refused. Staged
-files ride through `--verify-staged` so a guessed label name fails
+files ride through `state <unit> --verify-staged` so a guessed label name fails
 before ninja. It runs clean under
 `python3 -I` from the repo root (via
 `python3 -I -c "import sys; sys.path.insert(0, '.'); ..."` — `-I` drops
 cwd from `sys.path`).
 
-`python3 -m tools.fe9.brief --kickoff` renders the fleet kickoff brief
+`python3 -m tools.fe9.next --kickoff` renders the fleet kickoff brief
 (PREFLIGHT, TOPOLOGY, POLICY, FORBIDDEN, ACCEPTANCE, VERIFY, REPORT): the
 standing prompt seven-plus sessions re-typed verbatim (worker counts,
 endpoints, model names, effort, env vars), generated instead. Routes come

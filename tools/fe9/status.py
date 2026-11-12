@@ -13,13 +13,15 @@ The claims join is the self-consistency check (sum of registered units'
 matched_code must equal the report global).
 
 Usage: python3 -m tools.fe9.status [--json]
-       python3 -m tools.fe9.status --unit NAME|VMA|SYMBOL [--json]
 
-An unresolved --unit query exits 2 naming the query (a scripted caller
+One-unit resolution (claim, measure, verdict, bytes, DECISIONS rows) is
+`python3 -m tools.fe9.state <NAME|VMA|SYMBOL|gap:N>` (porcelain/state);
+status.py owns the plumbing (unit_payload, render_unit) that state
+reads. An unresolved query exits 2 naming the query (a scripted caller
 must never read a 0 that answered nothing); a symbol name defined on
 several symbols.txt rows also exits 2 and lists every candidate row with
 its VMA and unit, because resolving to the last row silently reached the
-wrong unit. --json with --unit prints that unit's payload as JSON.
+wrong unit.
 """
 import json
 import re
@@ -457,21 +459,7 @@ def render_text(model: Status) -> str:
     return "\n".join(out)
 
 
-def run(root: Path, json_out: bool = False,
-        unit: str | None = None) -> None:
-    if unit:
-        try:
-            p = unit_payload(root, unit)
-        except AmbiguousSymbol as e:
-            print(str(e), file=sys.stderr)
-            raise SystemExit(2) from None
-        if p is None:
-            print(f"status: {unit!r} resolves to nothing: try a unit name "
-                  f"from status, a VMA (0x...), or a symbol name from "
-                  f"config/GFEE01/symbols.txt", file=sys.stderr)
-            raise SystemExit(2)
-        print(json.dumps(p, indent=2) if json_out else render_unit(p))
-        return
+def run(root: Path, json_out: bool = False) -> None:
     m = derive(root)
     if json_out:
         print(json.dumps(m.payload, indent=2))
@@ -486,12 +474,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="repo root (default: cwd)")
     ap.add_argument("--json", action="store_true",
                     help="print the status model as JSON")
-    ap.add_argument("--unit", metavar="NAME|VMA|SYMBOL",
-                    help="resolve one unit: claim, measure, verdict, bytes, "
-                         "and DECISIONS rows that mention it (exits 2 "
-                         "naming the query when it resolves to nothing)")
     args = ap.parse_args(argv)
-    run(Path(args.root), json_out=args.json, unit=args.unit)
+    run(Path(args.root), json_out=args.json)
     return 0
 
 

@@ -112,6 +112,13 @@ jobs:
       - name: Cite fixtures
         run: python3 -m tools.fe9.cite_fixtures
 
+      # state/next/handoff/bank/repair carry the guard state machines the
+      # agents used to hand-fight: eligibility from parsed state only
+      # (parked/walled never re-offered), bank's honest wip salvage, and
+      # repair's diagnose-then-option flow on real git states.
+      - name: Porcelain fixtures
+        run: python3 -m tools.fe9.porcelain_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the

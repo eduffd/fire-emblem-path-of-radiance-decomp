@@ -25,7 +25,8 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import brief, cli
+from tools.fe9 import cli, receipt
+from tools.fe9.porcelain import next as next_verb
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -68,6 +69,14 @@ class Case:
         d = self.root / "config/GFEE01"
         d.mkdir(parents=True, exist_ok=True)
         (d / "dispatch.toml").write_text(POLICY.format(cap=cap))
+        # the kickoff receipt records the head it ran at: the case root
+        # is a repo by the time the verb runs
+        import subprocess
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run(["git", "-C", str(self.root), "-c",
+                        "user.email=fx@example.invalid", "-c",
+                        "user.name=fx", "commit", "--allow-empty", "-q",
+                        "-m", "fixture root"], check=True)
 
     def routes(self, **kw) -> Path:
         p = self.root / "routes.toml"
@@ -83,8 +92,8 @@ class Case:
 def _run(case: Case, *routes: str) -> tuple[int, str, str]:
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-        rc = brief.kickoff(case.root, routes[0] if routes else None,
-                           case.home)
+        rc = next_verb.kickoff(case.root, routes[0] if routes else None,
+                               case.home)
     return rc, out.getvalue(), err.getvalue()
 
 
@@ -108,6 +117,15 @@ def _fx_covers() -> tuple[bool, str]:
             if needle not in out:
                 problems.append(f"rendered block omits {needle!r}:\n{out}")
         _check(problems, rc == 0, f"kickoff failed: {err or out}")
+        receipts = sorted((case.root / ".verify" / "receipts").glob("*.json"))
+        if not receipts:
+            problems.append("kickoff wrote no receipt (MC7: the launch "
+                            "pins routes and model ids)")
+        else:
+            r = receipt.load(receipts[-1])
+            if r["verdict"] != "kickoff" or "routes.toml" not in \
+                    r["detail"]:
+                problems.append(f"kickoff receipt mispinned: {r}")
     finally:
         case.cleanup()
     return not problems, "\n".join(problems) or (

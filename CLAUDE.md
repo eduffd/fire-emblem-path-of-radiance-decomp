@@ -17,7 +17,8 @@ python3 configure.py                                 # regenerate build.ninja + 
 python3 -m tools.fe9.cli --check                     # every command's --help exits 0 and creates nothing (hook + CI lane)
 ninja                                                # green unless the sealed DOL drifted or the linked image stopped matching orig; a CHECK failure names one fix per half
 python3 -m tools.fe9.status                          # what's left: parked, partial, unclaimed; HEAD verdict + handoff block (--json for agents)
-python3 -m tools.fe9.status --unit <sym|VMA>         # one unit: claim, measure, verdict, bytes, DECISIONS rows — read before burning variants (recorded walls); a duplicated symbol name exits 2 listing its rows
+python3 -m tools.fe9.state <unit|gap:N|0xVMA>        # one target: claim, measure, verdict, bytes, DECISIONS rows, wall/attempt state, the nine-section brief — read before burning variants; a duplicated symbol name exits 2 listing its rows
+python3 -m tools.fe9.next [--until N|red]            # the dispatch queue from parsed state only: parked/walled never re-offered (--check validates policy; --kickoff pins routes in a receipt)
 .claude/skills/verify/scripts/dol_check.py --relink  # the only accept verdict (see /verify)
 python3 -m tools.fe9.census <label>                  # reader-site census from main.elf symtab + DOL bytes, never src/ (rows 689/691); --selfcheck cross-attests ELF vs DOL per small-data label
 python3 -m tools.fe9.gate --base <ref>               # ten-lane batch gate + staging lane (lane 11), evidence in .verify/ (see docs/gate.md)
@@ -25,7 +26,7 @@ python3 -m tools.fe9.vintage [MODULE]                # SDK/MSL pre-flight: banne
 python3 -m tools.fe9.shape_check <object.o> <unit>   # size-tiling probe after the first trial compile
 python3 -m tools.fe9.worktree new <name>             # fleet worktree: sha-validated dump link, private build/GFEE01 (docs/fleet.md)
 python3 -m tools.fe9.slice <fragment.s> --fn <name>  # carve one .fn into its own .c TU; --dry-run previews, --apply-config edits splits+configure
-python3 -m tools.fe9.brief <unit|gap:N|0xVMA>        # the nine-section dispatch brief, generated from the model + config/GFEE01/dispatch.toml (--check validates; --routes FILE adds local endpoints)
+python3 -m tools.fe9.state <unit> --verify-staged <files>  # staged fn_/lbl_ references against symbols.txt (--routes FILE adds local endpoints to the brief)
 ```
 
 `config/GFEE01/build.sha1` is sealed: it pins the SHA-1 of the relinked DOL (byte-identical to orig as of the THPAudio completion, DECISIONS row 178). Bare `ninja` is green on an unchanged tree. After landing a batch that changes the DOL, the CHECK step fails with a message naming the fix: run `dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal`. The CHECK edge carries two halves: the pin compare, and an identity half comparing the linked DOL's loaded image to orig's through `documented_diffs`; the identity fix names `python3 -m tools.fe9.worktree provision --dol` and never advises re-seal (DECISIONS row 84). A staged pin move must add a DECISIONS row naming the new value and cite a run-stamped `.verify/` record whose slot names that same value (`build sha1 <new>` or `<old> -> <new>`); `Verdict: wip` never moves the pin (issue #85, DECISIONS rows 1054-1055). The gate, the seal, and the workflow live in `docs/gate.md`.
@@ -38,7 +39,7 @@ A commit touching build inputs (`src/`, `include/`, `config/GFEE01/*`, `configur
 
 The core loop for matching new code (details in the `/match` skill):
 
-1. Pick a target with `python3 -m tools.fe9.status`, and read `python3 -m tools.fe9.status --unit <symbol>` for its recorded walls before writing anything. For an SDK/MSL unit, run `python3 -m tools.fe9.vintage <MODULE>` first: a MISMATCH means investigate, not sweep. A vintage pin only counts when `python3 -m tools.fe9.vintage --discriminate <candidate>` exits 0; exit 2 means the candidates compile the probe identically and the pin must not be dispatched on (see /match).
+1. Pick a target with `python3 -m tools.fe9.status`, and read `python3 -m tools.fe9.state <symbol|VMA>` for its recorded walls before writing anything. For an SDK/MSL unit, run `python3 -m tools.fe9.vintage <MODULE>` first: a MISMATCH means investigate, not sweep. A vintage pin only counts when `python3 -m tools.fe9.vintage --discriminate <candidate>` exits 0; exit 2 means the candidates compile the probe identically and the pin must not be dispatched on (see /match).
 2. Add a split in `config/GFEE01/splits.txt`; `python3 configure.py` validates the edit immediately.
 3. Write the source in `src/`, after reading `docs/mwcc-codegen.md`. A claim (code or data) must absorb the owning object's whole auto fragment, including trailing padding — dtk rejects partial absorption (`configure.py` names the fragment), and under-covered footprints are the most common failure. Status lists unclaimed ranges, not auto-object boundaries: a small-looking function inside a big unclaimed range may not be claimable on its own.
 4. Register it in `configure.py` as `Object(Matching, "<path>.c")` in `config.libs`; then `python3 configure.py && ninja`. After the first trial object, run `python3 -m tools.fe9.shape_check <object.o> <unit-name>`: exit 0 tiles, 1 `off` (wrong vintage or flags — stop before burning variants), 2 `n/a` (no code claim or no function symbols; not a pass).

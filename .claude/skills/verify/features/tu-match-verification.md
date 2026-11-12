@@ -20,8 +20,8 @@ the proof travels through the whole pipeline to the DOL.
   verdict there.
 - The loop's shapers: `tools/fe9/slice.py` carves one `.fn` into its own
   `.c` TU (`--dry-run` previews, `--apply-config` edits splits), and
-  `tools/fe9/brief.py` renders the nine-section dispatch brief for a
-  unit or open gap.
+  `tools/fe9/porcelain/state.py` renders the nine-section dispatch brief
+  for a unit or open gap.
 - `python3 -m tools.fe9.shape_check <object.o> <unit>`: after the first
   trial compile, function sizes must tile the claim. `<unit>` is the
   TU-path key from splits.txt (e.g. `DolphinSDK/AI.c`). Verdicts:

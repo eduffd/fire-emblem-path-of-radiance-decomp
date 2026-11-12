@@ -27,7 +27,7 @@ The promise, each in one plain sentence, and the harm when it breaks:
 - The C-frontier trap (a REGISTERED claim whose units.toml annotation
   says parked) is reachable through ordinary edits and nothing refuses
   the .s to .c flip while it holds. A pick pass that never runs
-  `status --unit` can burn a build lane on a walled unit (DECISIONS row
+  `state` can burn a build lane on a walled unit (DECISIONS row
   1067's 23 units; still 23 on the live tree at the sync commit).
 - The lifecycle bookkeeping adds up. Dead claims carry no regions, an
   unclaimable declaration is exactly one range inside a real DOL
