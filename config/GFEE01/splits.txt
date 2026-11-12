@@ -2877,8 +2877,11 @@ game/monster_800FA984.s:
 game/fn_800FAA50.c:
 	.text       start:0x800FAA50 end:0x800FAA7C
 
+game/fn_800FAA7C.c:
+	.text       start:0x800FAA7C end:0x800FAB28
+
 game/monster_800FAA7C.s:
-	.text       start:0x800FAA7C end:0x800FAC30
+	.text       start:0x800FAB28 end:0x800FAC30
 
 game/fn_800FAC30.c:
 	.text       start:0x800FAC30 end:0x800FAC6C
