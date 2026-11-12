@@ -6,30 +6,7 @@
 
 # sliced fn_800E99E4 (.text 0x800E99E4-0x800E9A10) -> game/fn_800E99E4.c
 # sliced fn_800E9A10 (.text 0x800E9A10-0x800E9A94) -> game/fn_800E9A10.c
-# .text:0x259A0 | 0x800E9A94 | size: 0x50
-.fn fn_800E9A94, global
-/* 800E9A94 000E69F4  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800E9A98 000E69F8  7C 08 02 A6 */	mflr r0
-/* 800E9A9C 000E69FC  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800E9AA0 000E6A00  48 00 24 B9 */	bl fn_800EBF58
-/* 800E9AA4 000E6A04  3C 80 80 32 */	lis r4, lbl_80320C20@ha
-/* 800E9AA8 000E6A08  3C 60 80 27 */	lis r3, lbl_802725D8@ha
-/* 800E9AAC 000E6A0C  38 84 0C 20 */	addi r4, r4, lbl_80320C20@l
-/* 800E9AB0 000E6A10  3C A4 00 01 */	addis r5, r4, 0x1
-/* 800E9AB4 000E6A14  38 83 25 D8 */	addi r4, r3, lbl_802725D8@l
-/* 800E9AB8 000E6A18  80 65 A0 00 */	lwz r3, -0x6000(r5)
-/* 800E9ABC 000E6A1C  38 84 00 70 */	addi r4, r4, 0x70
-/* 800E9AC0 000E6A20  48 13 33 05 */	bl CARDDelete
-/* 800E9AC4 000E6A24  3C 80 80 32 */	lis r4, lbl_80320C20@ha
-/* 800E9AC8 000E6A28  38 84 0C 20 */	addi r4, r4, lbl_80320C20@l
-/* 800E9ACC 000E6A2C  3C 84 00 01 */	addis r4, r4, 0x1
-/* 800E9AD0 000E6A30  90 64 A0 04 */	stw r3, -0x5ffc(r4)
-/* 800E9AD4 000E6A34  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800E9AD8 000E6A38  7C 08 03 A6 */	mtlr r0
-/* 800E9ADC 000E6A3C  38 21 00 10 */	addi r1, r1, 0x10
-/* 800E9AE0 000E6A40  4E 80 00 20 */	blr
-.endfn fn_800E9A94
-
+# sliced fn_800E9A94 (.text 0x800E9A94-0x800E9AE4) -> game/fn_800E9A94.c
 # .text:0x259F0 | 0x800E9AE4 | size: 0x2C
 .fn fn_800E9AE4, global
 /* 800E9AE4 000E6A44  94 21 FF F0 */	stwu r1, -0x10(r1)
