@@ -2728,7 +2728,13 @@ game/fn_800E9AE4.c:
 	.text       start:0x800E9AE4 end:0x800E9B10
 
 game/monster_800E99E4.s:
-	.text       start:0x800E9B10 end:0x800EA540
+	.text       start:0x800E9B10 end:0x800E9B80
+
+game/fn_800E9B80.c:
+	.text       start:0x800E9B80 end:0x800E9BCC
+
+game/monster_800E9BCC.s:
+	.text       start:0x800E9BCC end:0x800EA540
 
 game/fn_800EA540.c:
 	.text       start:0x800EA540 end:0x800EA57C
