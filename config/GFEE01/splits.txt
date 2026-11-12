@@ -2845,7 +2845,13 @@ game/fn_800F9924.c:
 	.text       start:0x800F9924 end:0x800F9950
 
 game/monster_800F9950.s:
-	.text       start:0x800F9950 end:0x800FB2DC
+	.text       start:0x800F9950 end:0x800F9E64
+
+game/fn_800F9E64.c:
+	.text       start:0x800F9E64 end:0x800F9E90
+
+game/monster_800F9E90.s:
+	.text       start:0x800F9E90 end:0x800FB2DC
 
 game/800FB2DC_band.c:
 	.text       start:0x800FB2DC end:0x800FB494
