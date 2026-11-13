@@ -415,3 +415,4 @@ wall = { class = "hand-labor-volume", rows = [1174], detail = "next-wave lever: 
 status = "parked"
 reason = "register coloring of {flag,h,res} webs: sit r15-r17, need r31/r30/r29; sizes already byte-equal 1080B; p16/p3work-merge/res2-recycle all correct"
 evidence = "DECISIONS row 1208 (park DolphinSDK/THPMovieEngine/fn_802555A0.s)"
+attempt = { variant = "w6-l2: decl-perm sweep 6/6 + p16early + blockscope + nop3reuse (best fhr: flag15/h16/res17, raw 169, 1080B)", verdict = "fail", row = 1213 }
