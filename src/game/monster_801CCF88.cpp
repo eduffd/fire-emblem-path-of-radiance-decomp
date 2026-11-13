@@ -107,6 +107,9 @@ public:
 
 class Monster : public MHead, public SubA, public SubB {};
 
+struct MHeadV1 { void* vptr; int unk04; };
+struct MHeadV2 { void* vptr; int unk04; short unk08; short unk0A; short unk0C; short unk0E; short unk10; short unk12; short unk14; short unk16; short unk18; short unk1A; short unk1C; unsigned char unk1E; unsigned char unk1F; unsigned char unk20; unsigned char unk21; short unk22; short unk24; float unk28; float unk2C; float unk30; int unk34; int unk38; };
+
 extern "C" {
 extern short fn_801CD548(void* arg0);
 extern short fn_801CD508(void* arg0);
@@ -128,8 +131,6 @@ extern "C" void fn_801CCF88(Monster* mon) {
     short res8;
     short t;
     short s;
-    int m1;
-    int m2;
     float f;
 
     unk8 = fn_801CD548(mon->unk3C);
@@ -137,12 +138,10 @@ extern "C" void fn_801CCF88(Monster* mon) {
     mon->unk40 = unk8;
     mon->unk42 = *((unk8 < lbl_80366EA0[0]) ? &unk8 : lbl_80366EA0);
     mon->unk44 = res8;
-    m1 = mon->unk44 * mon->h9();
-    m2 = mon->unk42 * mon->h10();
-    t = m1 + 0x20;
+    t = mon->unk44 * mon->h9() + 0x20;
+    s = mon->h10() * mon->unk42 + 0x20;
     mon->unk0E = mon->unk0A + t;
     f = lbl_8036B4E0;
-    s = m2 + 0x20;
     mon->unk10 = mon->unk0C + s;
     mon->unk12 = 0x10;
     mon->unk14 = 0x10;
@@ -158,15 +157,16 @@ extern "C" void fn_801CCF88(Monster* mon) {
     mon->unkA8 = f;
 }
 
-extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, void* arg4) {
-    Monster* v;
-    Monster* w;
+static inline void lvl1(void* m) {
+    *(void**)m = lbl_8028FDB0;
+}
 
-    *(void**)mon = lbl_8028FDB0;
-    v = mon;
+static inline void lvl2(MHeadV1* v) {
     v->unk04 = 0;
     *(void**)v = lbl_80292230;
-    w = v;
+}
+
+static inline void lvl3(MHeadV2* w, short arg1, short arg2, short arg3) {
     w->unk08 = -1;
     w->unk0A = arg1;
     w->unk0C = arg2;
@@ -189,6 +189,12 @@ extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, vo
     w->unk30 = lbl_8036B4CC;
     w->unk34 = 0;
     w->unk38 = 0;
+}
+
+extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, void* arg4) {
+    lvl1(mon);
+    lvl2((MHeadV1*)mon);
+    lvl3((MHeadV2*)mon, arg1, arg2, arg3);
     *(void**)mon = lbl_80298448;
     mon->unk3C = arg4;
     mon->unk40 = 0;
@@ -200,6 +206,7 @@ extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, vo
     mon->unk4C = -1;
     mon->unk4E = -1;
     mon->unk58 = lbl_8036B4D0;
+    *(void**)((char*)mon + 0x5c) = lbl_80295478;
     mon->unk60 = 0;
     mon->unk64 = 2;
     mon->unk68 = 1;
@@ -237,28 +244,26 @@ extern "C" void fn_801CD2AC(Monster* mon) {
     fn_80158DD8(0, 0, mon->unk0E - mon->unk0A, mon->unk10 - mon->unk0C, 0xff, 0x10);
 }
 
-extern "C" void* fn_801CD318(void* mon, short mode) {
-    Monster* m = (Monster*)mon;
-
-    if (m != 0) {
-        *(void**)m = lbl_80298448;
-        if ((char*)m + 0x84 != 0) {
-            *(void**)((char*)m + 0x84) = lbl_80295478;
-            m->b2();
+extern "C" void* fn_801CD318(void* mon, int mode) {
+    if (mon != 0) {
+        *(void**)mon = lbl_80298448;
+        if (((int)((Monster*)mon) + 0x84) != 0) {
+            *(void***)((char*)((Monster*)mon) + 0x84) = lbl_80295478;
+            ((Monster*)mon)->b2();
         }
-        if ((char*)m + 0x5c != 0) {
-            *(void**)((char*)m + 0x5c) = lbl_80295478;
-            m->a2();
+        if (((int)((Monster*)mon) + 0x5c) != 0) {
+            *(void***)((char*)((Monster*)mon) + 0x5c) = lbl_80295478;
+            ((Monster*)mon)->a2();
         }
-        if (m != 0) {
-            *(void**)m = lbl_80292230;
+        if (mon != 0) {
+            *(void**)mon = lbl_80292230;
+            if (mon != 0) {
+                *(void**)mon = lbl_8028FDB0;
+            }
         }
-        if (m != 0) {
-            *(void**)m = lbl_8028FDB0;
-        }
-        if (mode > 0) {
-            fn_800C428C(m);
+        if ((short)mode > 0) {
+            fn_800C428C(mon);
         }
     }
-    return m;
+    return mon;
 }
