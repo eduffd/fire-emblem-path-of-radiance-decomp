@@ -1949,16 +1949,7 @@ game/800AD1F4_band.c:
 	.ctors      start:0x80267ACC end:0x80267AD0
 
 game/monster_800AD24C.s:
-	.text       start:0x800AD310 end:0x800AD554
-
-game/monster_800AD24C_band.c:
-	.text       start:0x800AD554 end:0x800AE0D4
-
-game/monster_800AE0D4.s:
-	.text       start:0x800AE0D4 end:0x800AE1FC
-
-game/monster_800AE1FC_band.c:
-	.text       start:0x800AE1FC end:0x800B4794
+	.text       start:0x800AD310 end:0x800B4794
 
 game/800B4794_band.c:
 	.text       start:0x800B4794 end:0x800B47F0

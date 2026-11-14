@@ -41,11 +41,7 @@ typedef struct Unit {
     u32 unk188;
     u8 pad188[4];
     UnitRef* unk190;
-    u8 pad194[4];
-    u8 unk198;
-    u8 pad199[5];
-    u8 unk19E;
-    u8 unk19F;
+    u8 pad190[0xC];
     u32 unk1A0;
     u16 unk1A4;
     u8 pad1A6[0x16];
