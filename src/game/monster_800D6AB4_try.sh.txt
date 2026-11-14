@@ -1,0 +1,17 @@
+#!/bin/bash
+# Trial compile: GC/2.7, game-lib flags. usage: try.sh <src> [src2...]
+# Compiles each src to /tmp/w7l6/obj/<base>.o then o2dol-diffs vs DOL.
+set -u
+cd /Users/edufd/code/fire-emblem-decomp/.claude/worktrees/w7-l6
+mkdir -p /tmp/w7l6/obj
+for src in "$@"; do
+  base=$(basename "$src"); base=${base%.*}
+  echo "=== $src -> $base.o"
+  build/tools/wibo build/compilers/GC/2.7/mwcceppc.exe \
+    -nodefaults -proc gekko -align powerpc -enum int -fp hardware -Cpp_exceptions off \
+    -O4,p -inline auto -pragma "cats off" -pragma "warn_notinlined off" -maxerrors 1 \
+    -nosyspath -RTTI off -fp_contract on -str reuse -multibyte \
+    -i include -i build/GFEE01/include -DBUILD_VERSION=0 -DVERSION_GFEE01 -DNDEBUG=1 \
+    -use_lmw_stmw on -c "$src" -o /tmp/w7l6/obj/ || { echo "COMPILE FAIL $src"; continue; }
+  python3 tools/o2dol.py /tmp/w7l6/obj/$base.o --diff-out /tmp/w7l6/d_$base.txt | head -20
+done
