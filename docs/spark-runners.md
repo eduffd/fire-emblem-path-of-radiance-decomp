@@ -84,6 +84,17 @@ Then on the runner host:
   `/etc/systemd/system/actions.runner.eduffd-fire-emblem-decomp.spark1.service`
   with `ExecStart=/home/edufd/actions-runner/runsvc.sh`, `User=edufd`; then
   `sudo systemctl enable --now <unit>`.
+- KNOWN FAILURE MODE (2026-11-14, both hosts): the runner's auto-update
+  truncated `bin/runsvc.sh` to 0 bytes; the units kept running from the
+  already-loaded process until the next host reboot, then every cold start
+  failed with `status=203/EXEC` ("Exec format error") and both runners sat
+  offline while jobs queued for hours. Diagnosis: `systemctl status` shows
+  203/EXEC; `file ~/actions-runner/bin/runsvc.sh` says empty. Fix: fetch the
+  canonical script from the matching upstream release (x64 tarball,
+  `tar -xzOf actions-runner-linux-x64-<ver>.tar.gz bin/runsvc.sh`), scp it to
+  `~/actions-runner/bin/runsvc.sh`, `chmod +x`, restart the unit. A 0-byte
+  `runsvc.sh` on an arm64 runner is always this: the arm64 tarball never
+  shipped the file, so there is no local copy to restore from.
 - system labels (`self-hosted`, OS, arch) are baked in at registration from the
   host that ran config.sh, so a runner registered from the Mac carries a
   read-only `macOS` label. Label matching is exact and no workflow in this repo
