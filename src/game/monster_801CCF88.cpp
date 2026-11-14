@@ -7,6 +7,8 @@
    (lwz r12, 0x5c(mon)) and materializes the adjusted this (addi r3).
    The ctor stores three vptrs in sequence (lbl_8028FDB0, lbl_80292230,
    lbl_80298448) through mon and two pointer copies (r10/r29 in the DOL).
+   SubB's ctor vptr at mon+0x84 is lbl_80295478 (DOL +144 addi r0,r3,0x5478
+   -> stw r0,0x84(r31); the dtor stores the same table there).
    No vtable is emitted (all virtuals undefined, getters_8005AC88.cpp
    precedent). */
 class MHead {
@@ -221,7 +223,7 @@ extern "C" Monster* fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3
     mon->unk7F = 0xff;
     mon->unk80 = lbl_8036B4D0;
     mon->a1();
-    *(void**)((char*)mon + 0x84) = lbl_80292230;
+    *(void**)((char*)mon + 0x84) = lbl_80295478;
     mon->unk88 = 0;
     mon->unk8C = 3;
     mon->unk90 = 1;
