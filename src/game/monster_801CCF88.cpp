@@ -1,20 +1,19 @@
 /* game/monster_801CCF88.cpp: .text 0x801CCF88-0x801CD3E4 (0x45C, 4 fns).
    Sliced from game/monster_801CAF94.s. Monster-unit update + ctor + dtor
-   family. fn_801CD0D0 is the real MonsterC ctor (symbols.txt renamed to
-   __ct__8MonsterCFsssPv): the vtable-slot forensics (w9-l1) reconstructed
-   the true hierarchy MBase2(2 pure) <- MHead2(8 virt) <- MHeadV2(fields)
-   <- MonsterC(10 new virt), whose mem-init chain inlines the three base
-   ctors and marshals one this-temp per non-trivial stage (DOL keeps r31 /
-   r10 / r29). The derived vptr (lbl_80298448) is stored by the MonsterC
-   body after the primary chain, before the flat Sub blocks. Sub vcalls
-   (slot 3 = +0xc) are spelled manually through the Sub vptr slots 0x5c /
-   0x84; MonsterC's own virtuals m0/m1/m2 land at slots 10/11/12 (+0x28 /
-   +0x2c / +0x30) matching fn_801CCF88's vcalls and the DOL tables
-   lbl_8028FDB0 (4 NULL = 2 reserved + 2 pure) / lbl_80292230 (10) /
-   lbl_80298448 (20). CD2AC/CD318/CCF88 keep the flat Monster1 spelling
-   (declared-index+2 slot rule, row 1190).
-   No vtable is emitted (all virtuals undefined, getters_8005AC88.cpp
-   precedent). */
+   family. w10-l1: the ctor chain classes are spelled NON-virtual with an
+   explicit vptr member so the compiler emits NO local __vt__ tables and NO
+   implicit vptr stores (w9's real-ctor-v2 duplicated every primary store:
+   7 stores to 0(r31) vs DOL's 3, +56B of spurious .data). All five vptr
+   stores are manual (FDB0/2230 via the typed-local chain b->h->v, 8448,
+   5478 x2 via this), the m0/Sub vcalls go through polymorphic stand-ins
+   (MVCall slot 8 = +0x28; SubA/SubB slot 1 = +0xc) matching the DOL's
+   lwz r12/mtctr/bctrl shape. DOL ctor is 476B; this shape reaches 460B:
+   the DOL keeps two ctor-level this temps (mr r10,r31; mr r29,r10 —
+   MHead2-stage stores via r10, MHeadV2 field block via r29) that every
+   tried spelling merges (flat, typed locals, real ctor chain virtual and
+   non-virtual, single-class fold-in, always_inline inert). CCF88 keeps
+   the 16-word masked flip (unk42 reload home r5-vs-r4, row 1202).
+   fn_801CD2AC/fn_801CD318 relink-exact; no vtable is emitted. */
 class MHead {
 public:
     virtual void h0();
@@ -116,22 +115,11 @@ class Monster : public MHead, public SubA, public SubB {};
 namespace {
 
 struct MBase2 {
-    virtual void p0() = 0;
-    virtual void p1() = 0;
-    MBase2();
+    void* vptr;
 };
 
 struct MHead2 : MBase2 {
-    virtual void p0();
-    virtual void p1();
-    virtual void w2();
-    virtual void w3();
-    virtual void w4();
-    virtual void w5();
-    virtual void w6();
-    virtual void w7();
     int unk04;
-    MHead2();
 };
 
 struct MHeadV2 : MHead2 {
@@ -158,22 +146,11 @@ struct MHeadV2 : MHead2 {
     float unk30;
     int unk34;
     int unk38;
-    MHeadV2(short arg1, short arg2, short arg3);
 };
 
 }
 
 struct MonsterC : MHeadV2 {
-    virtual void m0();
-    virtual int m1();
-    virtual int m2();
-    virtual void m3();
-    virtual void m4();
-    virtual void m5();
-    virtual void m6();
-    virtual void m7();
-    virtual void m8();
-    virtual void m9();
     void* unk3C;
     short unk40;
     short unk42;
@@ -239,6 +216,19 @@ extern void* lbl_80295478[];
 extern void* lbl_80298448[];
 }
 
+class MVCall {
+public:
+    virtual void q0();
+    virtual void q1();
+    virtual void q2();
+    virtual void q3();
+    virtual void q4();
+    virtual void q5();
+    virtual void q6();
+    virtual void q7();
+    virtual void m0();
+};
+
 extern "C" void fn_801CCF88(Monster* mon) {
     short unk8;
     short res8;
@@ -272,44 +262,38 @@ extern "C" void fn_801CCF88(Monster* mon) {
 
 namespace {
 
-inline MBase2::MBase2() {
-    *(void**)this = lbl_8028FDB0;
 }
 
-inline MHead2::MHead2() : MBase2() {
-    unk04 = 0;
-    *(void**)this = lbl_80292230;
-}
-
-inline MHeadV2::MHeadV2(short arg1, short arg2, short arg3) : MHead2() {
-    unk08 = -1;
-    unk0A = arg1;
-    unk0C = arg2;
-    unk0E = arg1;
-    unk10 = arg2;
-    unk12 = 0;
-    unk14 = 0;
-    unk16 = 0;
-    unk18 = 0;
-    unk1A = 0;
-    unk1C = 0;
-    unk1E = 0xff;
-    unk1F = 0xff;
-    unk20 = 0xff;
-    unk21 = 0xff;
-    unk22 = arg3;
-    unk24 = 0;
-    unk28 = lbl_8036B4CC;
-    unk2C = lbl_8036B4CC;
-    unk30 = lbl_8036B4CC;
-    unk34 = 0;
-    unk38 = 0;
-}
-
-}
-
-MonsterC::MonsterC(short arg1, short arg2, short arg3, void* arg4) : MHeadV2(arg1, arg2, arg3) {
-    *(void**)this = lbl_80298448;
+MonsterC::MonsterC(short arg1, short arg2, short arg3, void* arg4) {
+    MBase2* b = (MBase2*)this;
+    b->vptr = lbl_8028FDB0;
+    MHead2* h = (MHead2*)b;
+    h->unk04 = 0;
+    h->vptr = lbl_80292230;
+    MHeadV2* v = (MHeadV2*)h;
+    v->unk08 = -1;
+    v->unk0A = arg1;
+    v->unk0C = arg2;
+    v->unk0E = arg1;
+    v->unk10 = arg2;
+    v->unk12 = 0;
+    v->unk14 = 0;
+    v->unk16 = 0;
+    v->unk18 = 0;
+    v->unk1A = 0;
+    v->unk1C = 0;
+    v->unk1E = 0xff;
+    v->unk1F = 0xff;
+    v->unk20 = 0xff;
+    v->unk21 = 0xff;
+    v->unk22 = arg3;
+    v->unk24 = 0;
+    v->unk28 = lbl_8036B4CC;
+    v->unk2C = lbl_8036B4CC;
+    v->unk30 = lbl_8036B4CC;
+    v->unk34 = 0;
+    v->unk38 = 0;
+    this->vptr = lbl_80298448;
     unk3C = arg4;
     unk40 = 0;
     unk42 = 0;
@@ -334,7 +318,7 @@ MonsterC::MonsterC(short arg1, short arg2, short arg3, void* arg4) : MHeadV2(arg
     unk7E = 0xff;
     unk7F = 0xff;
     unk80 = lbl_8036B4D0;
-    ((void (**)(void*))*(void***)((char*)this + 0x5c))[3]((char*)this + 0x5c);
+    ((SubA*)((char*)this + 0x5c))->a1();
     *(void**)((char*)this + 0x84) = lbl_80295478;
     unk88 = 0;
     unk8C = 3;
@@ -349,8 +333,8 @@ MonsterC::MonsterC(short arg1, short arg2, short arg3, void* arg4) : MHeadV2(arg
     unkA6 = 0xff;
     unkA7 = 0xff;
     unkA8 = lbl_8036B4D0;
-    ((void (**)(void*))*(void***)((char*)this + 0x84))[3]((char*)this + 0x84);
-    m0();
+    ((SubB*)((char*)this + 0x84))->b1();
+    ((MVCall*)this)->m0();
 }
 
 extern "C" void fn_801CD2AC(Monster* mon) {
