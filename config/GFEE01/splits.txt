@@ -2373,7 +2373,7 @@ game/monster_800DB228.s:
 game/800DB520_band.c:
 	.text       start:0x800DB520 end:0x800DB52C
 
-game/monster_800DB52C.s:
+game/monster_800DB52C.c:
 	.text       start:0x800DB52C end:0x800DB668
 
 game/fn_800DB668.c:
