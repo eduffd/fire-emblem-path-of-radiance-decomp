@@ -97,22 +97,29 @@ def _corrupt_case(tmp: Path) -> tuple[bool, str]:
 
 
 def _write_contract_case(tmp: Path) -> tuple[bool, str]:
-    for kw, needle in ((dict(exit="0"), "exit must be an int"),
-                       (dict(head="nothex"), "40-hex")):
-        try:
-            _write(tmp, "gate", **kw)
-            return False, f"RED  write-contract: {needle} accepted"
-        except ValueError as e:
-            if needle not in str(e):
-                return False, (f"RED  write-contract: error named "
-                               f"{e!r}, not {needle!r}")
+    import os
+    saved = {k: os.environ.pop(k) for k in ("GIT_DIR", "GIT_INDEX_FILE",
+                                            "GIT_WORK_TREE")
+             if k in os.environ}
     try:
-        receipt.write(tmp, "gate", exit=0, verdict="PASS", evidence=None,
-                      detail="nongit", head=None)
-        return False, "RED  write-contract: head derived outside a git repo"
-    except ValueError as e:
-        if "rev-parse" not in str(e):
-            return False, f"RED  write-contract: {e!r} does not name rev-parse"
+        for kw, needle in ((dict(exit="0"), "exit must be an int"),
+                           (dict(head="nothex"), "40-hex")):
+            try:
+                _write(tmp, "gate", **kw)
+                return False, f"RED  write-contract: {needle} accepted"
+            except ValueError as e:
+                if needle not in str(e):
+                    return False, (f"RED  write-contract: error named "
+                                   f"{e!r}, not {needle!r}")
+        try:
+            receipt.write(tmp, "gate", exit=0, verdict="PASS", evidence=None,
+                          detail="nongit", head=None)
+            return False, "RED  write-contract: head derived outside a git repo"
+        except ValueError as e:
+            if "rev-parse" not in str(e):
+                return False, f"RED  write-contract: {e!r} does not name rev-parse"
+    finally:
+        os.environ.update(saved)
     return True, "ok   write-contract: exit type, head shape, and the " \
                  "git-context requirement all refused with named fixes"
 
