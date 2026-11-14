@@ -411,3 +411,8 @@ status = "parked"
 reason = "m2c-assisted whole-TU pass measured: 85/86 fns auto-decompile (fn_8008A32C alone needs its bctr jump table handed to m2c); assembled TU C cannot compile - m2c emits '?'-typed/void* externs (78 syms) and ->unkN field reads requiring hand-synthesized struct layouts + call-site signatures; wall is hand-labor volume, not a codegen shape wall"
 evidence = "DECISIONS row 1174 (park game/monster_80089A28.s)"
 wall = { class = "hand-labor-volume", rows = [1174], detail = "next-wave lever: build an m2c --context file (typedefs + struct skeletons derived from asm store widths per offset + extern signatures from call sites), then per-fn o2dol iterate; regenerable tooling recipe: clone ethteck/m2c, venv pip install -e, per-fn .s extraction with sda21 addend normalization sym@sda21+N -> sym_pN@sda21 and label retention" }
+["game/monster_801CCF88.cpp"]
+status = "parked"
+reason = "fn_801CD0D0 renamed __ct__8MonsterCFsssPv (row 1201); vtable forensics done; real-ctor-v2 shape reaches frame -0x20 + r29 but stage this-temps still merge and @ha economy differs: 516B vs 476B; CCF88 masked-16 flip open (allocator pick at unk42 reload r5-vs-r4, streams identical to +0x8c)"
+evidence = "DECISIONS row 1200 (park fn_801CD0D0)"
+attempt = { variant = "real-ctor-v2: correct hierarchy MBase2/MHead2/MHeadV2/MonsterC + inline out-of-class defs + __ct__8MonsterCFsssPv rename", verdict = "wip", row = 1201 }
