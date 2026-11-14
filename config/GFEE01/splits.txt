@@ -2640,7 +2640,7 @@ game/monster_800E5070.s:
 game/fn_800E5248.c:
 	.text       start:0x800E5248 end:0x800E5270
 
-game/monster_800E5270.s:
+game/monster_800E5270.c:
 	.text       start:0x800E5270 end:0x800E5674
 
 game/fn_800E5674.c:
