@@ -71,12 +71,18 @@ class Case:
         (d / "dispatch.toml").write_text(POLICY.format(cap=cap))
         # the kickoff receipt records the head it ran at: the case root
         # is a repo by the time the verb runs
+        import os
         import subprocess
-        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
-        subprocess.run(["git", "-C", str(self.root), "-c",
-                        "user.email=fx@example.invalid", "-c",
-                        "user.name=fx", "commit", "--allow-empty", "-q",
-                        "-m", "fixture root"], check=True)
+        saved = {k: os.environ.pop(k) for k in os.environ
+                 if k.startswith("GIT_")}
+        try:
+            subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+            subprocess.run(["git", "-C", str(self.root), "-c",
+                            "user.email=fx@example.invalid", "-c",
+                            "user.name=fx", "commit", "--allow-empty", "-q",
+                            "-m", "fixture root"], check=True)
+        finally:
+            os.environ.update(saved)
 
     def routes(self, **kw) -> Path:
         p = self.root / "routes.toml"

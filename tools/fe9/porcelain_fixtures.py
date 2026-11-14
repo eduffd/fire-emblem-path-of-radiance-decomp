@@ -34,6 +34,7 @@ state, next, handoff, bank, repair — one case per guard the verbs carry:
 Usage: python3 -m tools.fe9.porcelain_fixtures
 """
 import shutil
+import os
 import subprocess
 import sys
 import tempfile
@@ -349,6 +350,18 @@ def _handoff_block_case(tmp: Path) -> tuple[bool, str]:
 
 
 def run() -> int:
+    # Synthetic repos only: scrub inherited hook git env (worktree hooks set
+    # an ABSOLUTE GIT_DIR that would redirect every fixture git call at the
+    # real repo - DECISIONS row 1233).
+    saved_git_env = {k: os.environ.pop(k) for k in os.environ
+                     if k.startswith("GIT_")}
+    try:
+        return _run_scrubbed()
+    finally:
+        os.environ.update(saved_git_env)
+
+
+def _run_scrubbed() -> int:
     ts = time.strftime("%Y%m%d-%H%M%S")
     ev = REPO / ".verify" / f"porcelain-fixtures-{ts}"
     ev.mkdir(parents=True, exist_ok=True)
