@@ -1696,7 +1696,7 @@ game/monster_8009A67C.s:
 game/8009E574_band.c:
 	.text       start:0x8009E574 end:0x8009E870
 
-game/monster_8009E870.s:
+game/monster_8009E870.c:
 	.text       start:0x8009E870 end:0x8009E9A0
 
 game/8009E9A0_band.c:
