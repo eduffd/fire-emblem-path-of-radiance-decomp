@@ -191,7 +191,7 @@ static inline void lvl3(MHeadV2* w, short arg1, short arg2, short arg3) {
     w->unk38 = 0;
 }
 
-extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, void* arg4) {
+extern "C" Monster* fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, void* arg4) {
     lvl1(mon);
     lvl2((MHeadV1*)mon);
     lvl3((MHeadV2*)mon, arg1, arg2, arg3);
@@ -221,7 +221,7 @@ extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, vo
     mon->unk7F = 0xff;
     mon->unk80 = lbl_8036B4D0;
     mon->a1();
-    *(void**)((char*)mon + 0x84) = lbl_80295478;
+    *(void**)((char*)mon + 0x84) = lbl_80292230;
     mon->unk88 = 0;
     mon->unk8C = 3;
     mon->unk90 = 1;
@@ -237,6 +237,7 @@ extern "C" void fn_801CD0D0(Monster* mon, short arg1, short arg2, short arg3, vo
     mon->unkA8 = lbl_8036B4D0;
     mon->b1();
     mon->h8();
+    return mon;
 }
 
 extern "C" void fn_801CD2AC(Monster* mon) {
