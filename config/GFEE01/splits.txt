@@ -2814,7 +2814,7 @@ game/monster_800ED960.s:
 game/800EDF18_band.c:
 	.text       start:0x800EDF18 end:0x800EDF58
 
-game/monster_800EDF58.s:
+game/monster_800EDF58.c:
 	.text       start:0x800EDF58 end:0x800EE090
 
 game/fn_800EE090.c:
