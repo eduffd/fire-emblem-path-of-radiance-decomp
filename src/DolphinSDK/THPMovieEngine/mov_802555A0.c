@@ -2,7 +2,12 @@
 
 /* fn_802555A0 (THPMovieEngine). Self-contained TU: fn_80256628's arg2 is
  * declared THPRun* caller-side only (callee mov_80256628.c keeps u32 def),
- * fn_8025FB74/fn_8025FF6C first params u8 (kit row 1209 shape 4). */
+ * fn_8025FB74/fn_8025FF6C first params u8 (kit row 1209 shape 4).
+ * w9-l2 coloring state (rows 1244->this bank): flag+work are JUMPERS -
+ * non-call-def locals declared after h stack above the param run r31-down
+ * in decl order (w9s3: flag31/work30, params r29..r17, res16, p3+h share
+ * r15). DOL needs res31/flag30/h29/work28; res/h are call-def webs and
+ * never jump (res2 pinned r14 even after the pivot) - open lever. */
 #pragma pack(4)
 typedef struct THPRun {
     u8 pad0[0x34];
@@ -68,10 +73,11 @@ void fn_802567B0(THPRun* run);
 s32 fn_802555A0(u32 p1, u32 p2, THPRun* p3, u32 p4, s32 p5, u32 p6, u32 p7, u32 p8,
                 u8 p9, u8 p10, u16 p11, u16 p12, u8 p13, u8 p14, u8 p15, u32 p16) {
     void* res = fn_802506A8(p1);
-    s32 flag;
     u16 t;
     u32 h;
+    s32 flag;
     u32 res2;
+    THPRun* work;
 
     if (res != 0) {
         flag = p5 & 0x80;
@@ -83,114 +89,114 @@ s32 fn_802555A0(u32 p1, u32 p2, THPRun* p3, u32 p4, s32 p5, u32 p6, u32 p7, u32 
         }
         h = fn_80256628(p2, p3, p4, flag != 0);
         if (h + 0x10000 != 0xFFFF) {
-            p3 = (THPRun*)lbl_803689A8 + h;
-            fn_80255B20(p3);
-            if (p3->f4c != 2) {
-                if (p3->f4c == 0) {
-                    if (p3->f40 == 0) {
-                        lbl_80368A34 = p3->f3c;
+            work = (THPRun*)lbl_803689A8 + h;
+            fn_80255B20(work);
+            if (work->f4c != 2) {
+                if (work->f4c == 0) {
+                    if (work->f40 == 0) {
+                        lbl_80368A34 = work->f3c;
                     } else {
-                        p3->f40->f3c = p3->f3c;
+                        work->f40->f3c = work->f3c;
                     }
-                    if (p3->f3c != 0) {
-                        p3->f3c->f40 = p3->f40;
+                    if (work->f3c != 0) {
+                        work->f3c->f40 = work->f40;
                     }
                 }
-                if (p3->f98 != 0) {
-                    if (p3->f98 != -1) {
-                        if (p3->f48 == 0) {
-                            lbl_80368A30 = p3->f44;
+                if (work->f98 != 0) {
+                    if (work->f98 != -1) {
+                        if (work->f48 == 0) {
+                            lbl_80368A30 = work->f44;
                         } else {
-                            p3->f48->f44 = p3->f44;
+                            work->f48->f44 = work->f44;
                         }
-                        if (p3->f44 != 0) {
-                            p3->f44->f48 = p3->f48;
+                        if (work->f44 != 0) {
+                            work->f44->f48 = work->f48;
                         }
                     }
-                    p3->f98 = 0;
-                    p3->fa0 = lbl_80368A28;
-                    p3->f114 &= 0xFFFFFFFFFFFBFFFBULL;
+                    work->f98 = 0;
+                    work->fa0 = lbl_80368A28;
+                    work->f114 &= 0xFFFFFFFFFFFBFFFBULL;
                 }
-                p3->f4c = 2;
+                work->f4c = 2;
             }
-            p3->f114 = (p3->f114 & 0x10) | 2;
+            work->f114 = (work->f114 & 0x10) | 2;
             if (fn_802616F4(h) != 0) {
-                p3->f114 |= 1;
+                work->f114 |= 1;
             }
-            p3->f98 = 0;
+            work->f98 = 0;
             if (flag != 0) {
                 p5 &= 0x7F;
-                p3->f11d = 1;
+                work->f11d = 1;
                 fn_8025FB74(h, 0xFF, 1);
                 fn_8025FF6C(h, 0xFF);
-                p3->f216 = h;
-                p3->f217 = 0xFF;
-                p3->f218 = 0;
+                work->f216 = h;
+                work->f217 = 0xFF;
+                work->f218 = 0;
             } else {
-                p3->f11d = 0;
-                p3->f216 = p8;
-                p3->f217 = p9;
-                p3->f218 = p10;
+                work->f11d = 0;
+                work->f216 = p8;
+                work->f217 = p9;
+                work->f218 = p10;
             }
-            p3->f104 = p1;
-            p3->f100 = p4;
-            p3->f110 = 0x75300000;
-            p3->f10e = 0x400;
-            p3->f34 = (u32)res;
-            p3->f38 = (u32)res + p11 * 8;
-            p3->f131 = p5;
-            p3->f12e = p5 & 0xFF;
-            p3->f130 = 0;
-            p3->f214 = p6;
-            p3->f215 = p7;
-            p3->f219 = p12;
-            p3->f8c = 0;
-            p3->f8d = 0;
-            p3->fEC = -1;
-            p3->fF0 = -1;
-            p3->f108 = -1;
-            p3->f21a = p14;
-            p3->f21b = p15;
-            p3->f21c = p16 == 0;
-            p3->f442 = 0;
-            p3->f441 = 0;
-            p3->f440 = 0;
-            p3->fF4 = (p1 << 16) | ((p5 & 0xFF) << 8) | h;
-            fn_80256054(p3, p2, (p1 << 16) | ((p5 & 0xFF) << 8) | h, p16 == 0,
+            work->f104 = p1;
+            work->f100 = p4;
+            work->f110 = 0x75300000;
+            work->f10e = 0x400;
+            work->f34 = (u32)res;
+            work->f38 = (u32)res + p11 * 8;
+            work->f131 = p5;
+            work->f12e = p5 & 0xFF;
+            work->f130 = 0;
+            work->f214 = p6;
+            work->f215 = p7;
+            work->f219 = p12;
+            work->f8c = 0;
+            work->f8d = 0;
+            work->fEC = -1;
+            work->fF0 = -1;
+            work->f108 = -1;
+            work->f21a = p14;
+            work->f21b = p15;
+            work->f21c = p16 == 0;
+            work->f442 = 0;
+            work->f441 = 0;
+            work->f440 = 0;
+            work->fF4 = (p1 << 16) | ((p5 & 0xFF) << 8) | h;
+            fn_80256054(work, p2, (p1 << 16) | ((p5 & 0xFF) << 8) | h, p16 == 0,
                         -1, 0, p5 & 0xFF, (u32)res + p11 * 8);
-            res2 = fn_80255E9C(p3, p13);
+            res2 = fn_80255E9C(work, p13);
             if (res2 + 0x10000 != 0xFFFF) {
-                if (p3->f4c != 0) {
-                    if (p3->f98 != 0) {
-                        if (p3->f98 != -1) {
-                            if (p3->f48 == 0) {
-                                lbl_80368A30 = p3->f44;
+                if (work->f4c != 0) {
+                    if (work->f98 != 0) {
+                        if (work->f98 != -1) {
+                            if (work->f48 == 0) {
+                                lbl_80368A30 = work->f44;
                             } else {
-                                p3->f48->f44 = p3->f44;
+                                work->f48->f44 = work->f44;
                             }
-                            if (p3->f44 != 0) {
-                                p3->f44->f48 = p3->f48;
+                            if (work->f44 != 0) {
+                                work->f44->f48 = work->f48;
                             }
                         }
-                        fn_80249DD0(p3);
-                        p3->f98 = 0;
-                        p3->fa0 = lbl_80368A28;
-                        p3->f114 &= 0xFFFFFFFFFFFBFFFBULL;
+                        fn_80249DD0(work);
+                        work->f98 = 0;
+                        work->fa0 = lbl_80368A28;
+                        work->f114 &= 0xFFFFFFFFFFFBFFFBULL;
                     }
-                    p3->f3c = lbl_80368A34;
+                    work->f3c = lbl_80368A34;
                     if (lbl_80368A34 != 0) {
-                        lbl_80368A34->f40 = p3;
+                        lbl_80368A34->f40 = work;
                     }
-                    p3->f40 = 0;
-                    lbl_80368A34 = p3;
-                    p3->f4c = 0;
+                    work->f40 = 0;
+                    lbl_80368A34 = work;
+                    work->f4c = 0;
                 }
                 return res2;
             }
             if (fn_802616F4(h) != 0) {
                 fn_802618E4(h);
             }
-            fn_802567B0(p3);
+            fn_802567B0(work);
         }
     }
     return -1;
