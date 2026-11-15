@@ -33,6 +33,7 @@ state, next, handoff, bank, repair — one case per guard the verbs carry:
 
 Usage: python3 -m tools.fe9.porcelain_fixtures
 """
+import os
 import shutil
 import os
 import subprocess
@@ -368,6 +369,13 @@ def _run_scrubbed() -> int:
     ok = True
     lines = []
     tmp = Path(tempfile.mkdtemp(prefix="fe9-porcelain-fixtures-"))
+    # a linked-worktree commit hook exports GIT_DIR/GIT_WORK_TREE pointing
+    # at the live worktree; the fixtures' synthetic repos (bank-salvage,
+    # land-compose, repair) must resolve their own gitdirs, never the
+    # caller's — neutralize the inherited GIT_* for the lane run (gate
+    # fixtures precedent; the w10-l27 salvage poisoning).
+    saved_env = {k: os.environ.pop(k) for k in list(os.environ)
+                 if k.startswith("GIT_")}
     try:
         for case in (_state_state_fields_case, _state_resolve_case,
                      _next_exclusions_case, _next_until_case,
@@ -380,6 +388,7 @@ def _run_scrubbed() -> int:
             lines.append(text)
             print(text)
     finally:
+        os.environ.update(saved_env)
         shutil.rmtree(tmp, ignore_errors=True)
     verdict = ("porcelain-fixtures GREEN" if ok
                else "porcelain-fixtures RED")

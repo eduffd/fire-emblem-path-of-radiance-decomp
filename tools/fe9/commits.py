@@ -76,6 +76,7 @@ cannot cover: a rewrite that drops a commit reachable from origin/main
 or carrying `Verdict: pass` prints `git reset --hard <sha>` per dropped
 commit, and pre-push refuses the push outright.
 """
+import os
 import re
 import shutil
 import subprocess
@@ -222,9 +223,16 @@ def run_checks(root: Path, checks: tuple[Check, ...]) -> str | None:
     """Replay cheap CI lanes against the working tree. The caller has
     proven the working tree matches the index. Returns the first red lane
     with its tail and fix, or None."""
+    # git exports GIT_DIR/GIT_WORK_TREE (and friends) into hook
+    # environments; the lanes must run in the env CI runs them in, where
+    # every git call resolves its own repo from cwd/-C instead of the
+    # hook's export (the w10-l27 salvage poisoning: fixture lanes'
+    # synthetic tmpdir repos committed onto the live branch).
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith("GIT_")}
     for check in checks:
         r = subprocess.run(check.argv, capture_output=True, text=True,
-                           cwd=str(root), check=False)
+                           cwd=str(root), check=False, env=env)
         if r.returncode == 0:
             continue
         tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-12:])

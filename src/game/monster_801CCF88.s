@@ -92,7 +92,7 @@
 .endfn fn_801CCF88
 
 # .text:0x19E78 | 0x801CD0D0 | size: 0x1DC
-.fn fn_801CD0D0, global
+.fn __ct__8MonsterCFsssPv, global
 /* 801CD0D0 001CA030  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 801CD0D4 001CA034  7C 08 02 A6 */	mflr r0
 /* 801CD0D8 001CA038  3D 20 80 29 */	lis r9, lbl_80292230@ha
@@ -212,7 +212,7 @@
 /* 801CD2A0 001CA200  7C 08 03 A6 */	mtlr r0
 /* 801CD2A4 001CA204  38 21 00 20 */	addi r1, r1, 0x20
 /* 801CD2A8 001CA208  4E 80 00 20 */	blr
-.endfn fn_801CD0D0
+.endfn __ct__8MonsterCFsssPv
 
 # .text:0x1A054 | 0x801CD2AC | size: 0x6C
 .fn fn_801CD2AC, global
