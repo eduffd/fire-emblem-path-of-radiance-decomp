@@ -1564,7 +1564,13 @@ game/fn_8007DAB4.c:
 	.text       start:0x8007DAB4 end:0x8007DAC4
 
 game/monster_8007DAC4.s:
-	.text       start:0x8007DAC4 end:0x800852BC
+	.text       start:0x8007DAC4 end:0x80083278
+
+game/monster_8007DAC4_fn_80083278.c:
+	.text       start:0x80083278 end:0x800832C0
+
+game/monster_800832C0.s:
+	.text       start:0x800832C0 end:0x800852BC
 
 game/800852BC_band.c:
 	.text       start:0x800852BC end:0x80085360
