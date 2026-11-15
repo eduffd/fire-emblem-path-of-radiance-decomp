@@ -3,11 +3,13 @@
 /* fn_802555A0 (THPMovieEngine). Self-contained TU: fn_80256628's arg2 is
  * declared THPRun* caller-side only (callee mov_80256628.c keeps u32 def),
  * fn_8025FB74/fn_8025FF6C first params u8 (kit row 1209 shape 4).
- * w9-l2 coloring state (rows 1244->this bank): flag+work are JUMPERS -
- * non-call-def locals declared after h stack above the param run r31-down
- * in decl order (w9s3: flag31/work30, params r29..r17, res16, p3+h share
- * r15). DOL needs res31/flag30/h29/work28; res/h are call-def webs and
- * never jump (res2 pinned r14 even after the pivot) - open lever. */
+ * w10-l16 state (rows 1293/1294 -> this bank): NO flag local - the three
+ * (p5 & 0x80) uses (t-block test, hhelp arg4, late !=0 test) CSE into one
+ * cross-call temp web that colors flag=r30 DOL-exact; hhelp retval staging
+ * re-queues res+h (res31/h29), work jumper 28. First-ever [XXXX] coloring.
+ * Remaining wall: +8B - fn_80256054 arg5/arg6 (-1/0) literals form separate
+ * arg-class webs (r7/r8 remat) vs DOL single pair r8/r7 shared with the
+ * store constants; node-identity wall (no forwarding, E16/E18/E20/E23). */
 #pragma pack(4)
 typedef struct THPRun {
     u8 pad0[0x34];
@@ -76,20 +78,18 @@ s32 fn_802555A0(u32 p1, u32 p2, THPRun* p3, u32 p4, s32 p5, u32 p6, u32 p7, u32 
                 u8 p9, u8 p10, u16 p11, u16 p12, u8 p13, u8 p14, u8 p15, u32 p16) {
     void* res = fn_802506A8(p1);
     u16 t;
-    s32 flag;
     u32 h;
     u32 res2;
     THPRun* work;
 
     if (res != 0) {
-        flag = p5 & 0x80;
-        if (flag == 0) {
+        if ((p5 & 0x80) == 0) {
             t = fn_8024B594(p9, p8);
             if (t != 0xFFFF) {
                 p2 = t & 0xFF;
             }
         }
-        h = hhelp(p2, p3, p4, flag != 0);
+        h = hhelp(p2, p3, p4, (p5 & 0x80) != 0);
         if (h + 0x10000 != 0xFFFF) {
             work = (THPRun*)lbl_803689A8 + h;
             fn_80255B20(work);
@@ -126,7 +126,7 @@ s32 fn_802555A0(u32 p1, u32 p2, THPRun* p3, u32 p4, s32 p5, u32 p6, u32 p7, u32 
                 work->f114 |= 1;
             }
             work->f98 = 0;
-            if (flag != 0) {
+            if ((p5 & 0x80) != 0) {
                 p5 &= 0x7F;
                 work->f11d = 1;
                 fn_8025FB74(h, 0xFF, 1);
