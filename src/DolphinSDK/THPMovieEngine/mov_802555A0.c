@@ -70,12 +70,14 @@ void fn_80256054(THPRun* run, u32 arg2, u32, u8, u32, u32, u32, u32);
 void fn_80249DD0(THPRun* run);
 void fn_802567B0(THPRun* run);
 
+static __inline u32 hhelp(u32 a, THPRun* b, u32 c, u32 d) { return fn_80256628(a, b, c, d); }
+
 s32 fn_802555A0(u32 p1, u32 p2, THPRun* p3, u32 p4, s32 p5, u32 p6, u32 p7, u32 p8,
                 u8 p9, u8 p10, u16 p11, u16 p12, u8 p13, u8 p14, u8 p15, u32 p16) {
     void* res = fn_802506A8(p1);
     u16 t;
-    u32 h;
     s32 flag;
+    u32 h;
     u32 res2;
     THPRun* work;
 
@@ -87,7 +89,7 @@ s32 fn_802555A0(u32 p1, u32 p2, THPRun* p3, u32 p4, s32 p5, u32 p6, u32 p7, u32 
                 p2 = t & 0xFF;
             }
         }
-        h = fn_80256628(p2, p3, p4, flag != 0);
+        h = hhelp(p2, p3, p4, flag != 0);
         if (h + 0x10000 != 0xFFFF) {
             work = (THPRun*)lbl_803689A8 + h;
             fn_80255B20(work);
