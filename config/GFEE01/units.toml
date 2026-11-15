@@ -415,4 +415,4 @@ wall = { class = "hand-labor-volume", rows = [1174], detail = "next-wave lever: 
 status = "parked"
 reason = "fn_801CD0D0 renamed __ct__8MonsterCFsssPv (row 1201); vtable forensics done; real-ctor-v2 shape reaches frame -0x20 + r29 but stage this-temps still merge and @ha economy differs: 516B vs 476B; CCF88 masked-16 flip open (allocator pick at unk42 reload r5-vs-r4, streams identical to +0x8c)"
 evidence = "DECISIONS row 1200 (park fn_801CD0D0)"
-attempt = { variant = "w10-l1 non-virtual chain + vptr member + manual stores + polymorphic vcalls (460B/476B, temps merged)", verdict = "wip", row = 1205 }
+attempt = { variant = "w11-l1 lane: ctor real-ctor-chain cell closed (row 1206), CCF88 reload-home levers closed (row 1207); best shape unchanged 460B/476B + masked-16", verdict = "wip", row = 1208 }
