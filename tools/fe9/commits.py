@@ -915,17 +915,32 @@ def rewrite_damage(root: Path, old: str, new: str,
     did not preserve, and that are reachable from <upstream> (pushed
     history others build on) or carry `Verdict: pass` (a landing whose
     identity the rewrite destroyed). A patch-equivalent replay is not
-    damage; patch-id equivalence decides."""
+    damage; patch-id equivalence decides. A merge whose replacement
+    keeps its parents and carries the merge-post marker line is the
+    marker amend (row 1074), not damage: patch-id cannot see merges, so
+    the marker line is the only signal naming that replacement (issue
+    #88)."""
     r = _git(root, "rev-list", old, f"^{new}")
     if r.returncode != 0 or not r.stdout.strip():
         return []
     dropped = r.stdout.split()
     kept = _git(root, "rev-list", new, f"^{old}")
-    kept_ids = (_patch_ids(root, kept.stdout.split())
-                if kept.returncode == 0 else set())
+    kept_shas = kept.stdout.split() if kept.returncode == 0 else []
+    kept_ids = _patch_ids(root, kept_shas)
+    # the marker amend's signature: a kept merge with the marker line in
+    # its message, keyed by parents (row 1074, issue #88)
+    marker_parents: set[tuple[str, ...]] = set()
+    for sha in kept_shas:
+        out = _git(root, "log", "-1", "--format=%P%n%B", sha).stdout
+        parents = tuple(out.partition("\n")[0].split())
+        if len(parents) > 1 and decisions._MERGE_POST_MARKER in out:
+            marker_parents.add(parents)
     damage = []
     for sha in reversed(dropped):
         if _patch_ids(root, [sha]) & kept_ids:
+            continue
+        pp = _git(root, "log", "-1", "--format=%P", sha).stdout.split()
+        if tuple(pp) in marker_parents:
             continue
         pushed = (upstream is not None
                   and _git(root, "merge-base", "--is-ancestor", sha,

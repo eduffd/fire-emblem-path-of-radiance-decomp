@@ -46,7 +46,12 @@ The promise, each in one plain sentence, and the harm when it breaks:
 - A landed commit is never folded away: the fold guard refuses the
   amend shape, post-rewrite only detects, pre-push refuses a rewrite
   dropping pass-carrying commits, and land replays fresh, never
-  amending (commits.py:580-604, 845-996).
+  amending (commits.py:580-604, 845-996). One exemption: post-rewrite
+  does not count a dropped merge whose replacement keeps its parents
+  and carries the merge-post marker line — the marker amend (row 1074)
+  is that rewrite, patch-id cannot see merges, and the marker is the
+  only signal naming the replacement (issue #88, trace
+  marker-amend-merge-not-dropped, mutation marker-exemption-removed).
 
 ## Run it (one command, stdlib only, ~0.3 s, deterministic)
 
@@ -162,9 +167,9 @@ This verification describes:
 - tools/fe9/commits.py — parse (115-127), identity_error (239-269),
   verify_pass_claim (272-291), staged_pin_move (334-344),
   fold_amend_error (580-604), hook lane order (607-787), land
-  (790-875), rewrite_damage (892-918), rewrite_guard (921-954),
-  pre_push (957-996), commit_verdict merges (1081-1124),
-  hooks_installed (1131-1134)
+  (790-875), rewrite_damage (912-955), rewrite_guard (958-991),
+  pre_push (994-1039), commit_verdict merges (1118-1161),
+  hooks_installed (1168-1172)
 - tools/fe9/decisions.py — Row/load/field_errors (125-169),
   exact_dup_errors (211-234), citation_errors (324-382),
   self_citation_errors (399-429), _shift_numbers/_shift_citations

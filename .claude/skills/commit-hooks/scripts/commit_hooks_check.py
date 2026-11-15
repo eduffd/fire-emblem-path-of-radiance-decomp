@@ -852,15 +852,25 @@ def _is_ancestor(graph, old, new):
 
 
 def _model_rewrite_damage(graph, old, new, upstream):
-    # commits.py:892-918: dropped = reachable old not new; a
+    # commits.py:912-955: dropped = reachable old not new; a
     # patch-id-preserving replay is not damage; counted only when
-    # reachable from upstream or carrying pass.
+    # reachable from upstream or carrying pass. A dropped merge whose
+    # parent set matches a kept merge carrying the merge-post marker
+    # line is the marker amend (row 1074), not damage (issue #88):
+    # patch-id cannot see merges, so the marker line is the signal
+    # naming the replacement; a marker-less merge rewrite still counts.
     dropped = _reach(graph, old) - _reach(graph, new)
     kept = _reach(graph, new) - _reach(graph, old)
     kept_ids = {graph[x]["pid"] for x in kept if graph[x]["pid"]}
+    marker_parents = {tuple(graph[x]["parents"]) for x in kept
+                      if len(graph[x]["parents"]) > 1
+                      and graph[x].get("marker")}
     damage = []
     for sha in sorted(dropped):
         if graph[sha]["pid"] and graph[sha]["pid"] in kept_ids:
+            continue
+        if len(graph[sha]["parents"]) > 1 and \
+                tuple(graph[sha]["parents"]) in marker_parents:
             continue
         pushed = upstream is not None and sha in _reach(graph, upstream)
         if not pushed:
@@ -1379,6 +1389,21 @@ def _run_traces(deep, report):
     check("post-rewrite-counts-pushed-wip", "B" in dmg_up, str(dmg_up))
     dmg_no = _model_rewrite_damage(g, "X", "X2", None)
     check("pre-push-ignores-pushed-wip", "B" not in dmg_no, str(dmg_no))
+    # T8 issue #88: the marker amend's replacement of a merge is not
+    # damage (same parents, marker line in the replacement message); a
+    # marker-less rewrite of the same merge still counts.
+    mg = {
+        "B": {"parents": [], "pid": "pB", "verdict": "pass"},
+        "S": {"parents": ["B"], "pid": "pS", "verdict": "pass"},
+        "M": {"parents": ["B", "S"], "pid": None, "verdict": "pass"},
+        "M2": {"parents": ["B", "S"], "pid": None, "verdict": "pass",
+               "marker": True},
+        "M3": {"parents": ["B", "S"], "pid": None, "verdict": "pass"},
+    }
+    check("marker-amend-merge-not-dropped",
+          _model_rewrite_damage(mg, "M", "M2", None) == [])
+    check("marker-less-merge-rewrite-still-dropped",
+          _model_rewrite_damage(mg, "M", "M3", None) == ["M"])
     # T7 the marker-amend convergence (473a004): merge-auto with a pass
     # message converges; the shifts land in the amended merge commit.
     st_dl = _lifecycle_seed("plain-pass")
@@ -1504,6 +1529,9 @@ _MUTATIONS = (
     ("pass-amend-noedit-restored",
      'model_hook(amend_state, "pass", False, True)',
      'model_hook(amend_state, "pass", True, True)', "order"),
+    ("marker-exemption-removed",
+     'tuple(graph[sha]["parents"]) in marker_parents',
+     'False', "traces"),
 )
 
 
