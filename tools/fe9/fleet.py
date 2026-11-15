@@ -261,8 +261,12 @@ def arm(root: Path, slot: str, seconds: int) -> int:
     # before exec the child's ps args are the spawner's and match nothing,
     # so a single-shot probe refused a healthy timer (the wave-2026-10-27
     # arm-zombie-timer fixture RED under three concurrent build lanes).
+    # Eight probes (4s) still lost the race once more under the commit-msg
+    # hook, which runs these fixtures against a fresh ninja relink
+    # (wave-2026-11-15 RED, GREEN standalone on an idle machine), so the
+    # window is 24 probes (12s) before the claim is refused.
     line = _ps(proc.pid)
-    for _ in range(8):
+    for _ in range(24):
         if line is not None:
             break
         if proc.poll() is not None:
