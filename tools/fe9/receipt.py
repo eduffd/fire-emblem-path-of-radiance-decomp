@@ -22,6 +22,7 @@ Usage (library; the fixture runner is tools/fe9/receipt_fixtures.py):
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -39,8 +40,14 @@ def _sha1(p: Path) -> str:
 
 
 def _head(root: Path) -> str:
+    # git exports GIT_DIR/GIT_WORK_TREE (et al.) into hook environments;
+    # a receipt records the head of the repo AT root, so an env override
+    # pointing elsewhere (any commit-msg hook's tmpdir fixture) must not
+    # let rev-parse resolve a different repository.
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith("GIT_")}
     r = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
-                       capture_output=True, text=True, check=False)
+                       capture_output=True, text=True, check=False, env=env)
     h = r.stdout.strip()
     if r.returncode != 0 or len(h) != 40 or not set(h) <= _HEX:
         raise ValueError(
