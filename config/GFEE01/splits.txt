@@ -2923,7 +2923,7 @@ game/fn_800FAA50.c:
 game/fn_800FAA7C.c:
 	.text       start:0x800FAA7C end:0x800FAB28
 
-game/monster_800FAA7C.s:
+game/monster_800FAA7C.c:
 	.text       start:0x800FAB28 end:0x800FAC30
 
 game/fn_800FAC30.c:
