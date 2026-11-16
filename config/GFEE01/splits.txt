@@ -2038,7 +2038,7 @@ game/monster_800BCAEC_band4.c:
 	.data       start:0x8028D370 end:0x8028D40C
 
 game/data_8028D40C.s:
-	.data       start:0x8028D40C end:0x8029B910
+	.data       start:0x8028D40C end:0x8028F250
 
 game/fn_800BD704.s:
 	.text       start:0x800BD704 end:0x800BDA9C
@@ -3177,8 +3177,12 @@ game/fn_8010418C.c:
 game/fn_8010424C.c:
 	.text       start:0x8010424C end:0x801042A8
 
-game/monster_80104160.s:
+game/monster_80104160.c:
 	.text       start:0x801042A8 end:0x801043FC
+	.data       start:0x8028F250 end:0x8028F2D0
+
+game/data_8028F2D0.s:
+	.data       start:0x8028F2D0 end:0x8029B910
 
 game/fn_801043FC.c:
 	.text       start:0x801043FC end:0x80104410
