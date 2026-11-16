@@ -2292,7 +2292,7 @@ def build_config(args=None) -> ProjectConfig:
                        extra_asflags=["-mregnames"]),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024F5E4.s",
                        extra_asflags=["-mregnames"]),
-                Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024F964.s",
+                Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024F964.c",
                        extra_asflags=["-mregnames"]),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024FCA8.s",
                        extra_asflags=["-mregnames"]),
