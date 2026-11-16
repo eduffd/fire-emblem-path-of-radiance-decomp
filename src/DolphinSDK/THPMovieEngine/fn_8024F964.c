@@ -34,25 +34,27 @@ s32 fn_8024F964(void* arg1, void* arg2) {
     }
     lbl_80368A14 = arg1;
     if (i == lbl_80368A18) {
-        if (lbl_80368A18 >= 0x80) {
-            return 0;
+        if (lbl_80368A18 < 0x80) {
+            fn_8026372C();
+            j = 0;
+            rec = arg1;
+            while (*rec != 0xFFFF) {
+                j++;
+                rec += 0x10;
+            }
+            rec = arg1;
+            for (k = 0; k < j; k++) {
+                rec[k * 0x10 + 1] = 0;
+            }
+            cnt = lbl_80368A18;
+            lbl_80368A18 = cnt + 1;
+            lbl_803542B8[cnt].records = arg1;
+            lbl_803542B8[cnt].count = j;
+            lbl_803542B8[cnt].param = arg2;
+            fn_802636F4();
+            return 1;
         }
-        fn_8026372C();
-        j = 0;
-        rec = arg1;
-        while (*rec != 0xFFFF) {
-            j++;
-            rec += 0x10;
-        }
-        for (k = 0; k < j; k++) {
-            ((u16*)arg1)[k * 0x10 + 1] = 0;
-        }
-        cnt = lbl_80368A18;
-        lbl_80368A18 = cnt + 1;
-        lbl_803542B8[cnt].records = arg1;
-        lbl_803542B8[cnt].count = j;
-        lbl_803542B8[cnt].param = arg2;
-        fn_802636F4();
+        return 0;
     }
     return 1;
 }

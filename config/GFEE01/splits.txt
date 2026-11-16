@@ -5552,7 +5552,7 @@ DolphinSDK/THPMovieEngine/fn_8024E100.s:
 DolphinSDK/THPMovieEngine/fn_8024E758.s:
 	.text       start:0x8024E758 end:0x8024EE6C
 
-DolphinSDK/THPMovieEngine/fn_8024EE6C.s:
+DolphinSDK/THPMovieEngine/fn_8024EE6C.c:
 	.text       start:0x8024EE6C end:0x8024F05C
 
 DolphinSDK/THPMovieEngine/mov_8024F05C.c:
@@ -5564,7 +5564,7 @@ DolphinSDK/THPMovieEngine/fn_8024F1D8.s:
 DolphinSDK/THPMovieEngine/mov_8024F420.c:
 	.text       start:0x8024F420 end:0x8024F5E4
 
-DolphinSDK/THPMovieEngine/fn_8024F5E4.s:
+DolphinSDK/THPMovieEngine/fn_8024F5E4.c:
 	.text       start:0x8024F5E4 end:0x8024F7E8
 
 DolphinSDK/THPMovieEngine/mov_8024F7E8.c:
