@@ -3269,7 +3269,7 @@ game/fn_801055B0.c:
 game/fn_80105624.c:
 	.text       start:0x80105624 end:0x8010568C
 
-game/fn_8010568C.s:
+game/fn_8010568C.c:
 	.text       start:0x8010568C end:0x80105710
 
 game/fn_80105710.c:
@@ -3693,7 +3693,7 @@ game/fn_801512D8.c:
 game/fn_80151300.c:
 	.text       start:0x80151300 end:0x80151330
 
-game/monster_80151300.s:
+game/monster_80151300.c:
 	.text       start:0x80151330 end:0x801513A0
 
 game/fn_801513A0.c:
@@ -4413,7 +4413,7 @@ game/monster_801CF614.s:
 game/fn_801CFD40.c:
 	.text       start:0x801CFD40 end:0x801CFD60
 
-game/monster_801CFD60.s:
+game/monster_801CFD60.c:
 	.text       start:0x801CFD60 end:0x801CFDBC
 
 game/fn_801CFDBC.c:
