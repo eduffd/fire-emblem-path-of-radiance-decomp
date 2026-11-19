@@ -4040,7 +4040,7 @@ game/monster_8019C544.c:
 game/8019C5EC_band.c:
 	.text       start:0x8019C5EC end:0x8019C70C
 
-game/monster_8019C70C.s:
+game/monster_8019C70C.c:
 	.text       start:0x8019C70C end:0x8019C85C
 
 game/8019C85C_band.c:
@@ -4064,7 +4064,7 @@ game/8019CC80_band.c:
 game/8019CD40_band.c:
 	.text       start:0x8019CD40 end:0x8019CED0
 
-game/monster_8019CED0.s:
+game/monster_8019CED0.c:
 	.text       start:0x8019CED0 end:0x8019D038
 
 game/fn_8019D038.c:
