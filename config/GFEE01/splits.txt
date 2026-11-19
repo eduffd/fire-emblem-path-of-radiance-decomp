@@ -4557,7 +4557,7 @@ game/monster_801E2620.s:
 game/fn_801E3214.c:
 	.text       start:0x801E3214 end:0x801E323C
 
-game/monster_801E323C.s:
+game/monster_801E323C.c:
 	.text       start:0x801E323C end:0x801E329C
 
 game/fn_801E329C.c:
