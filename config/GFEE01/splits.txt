@@ -4545,7 +4545,7 @@ game/fn_801DE3D0.c:
 game/monster_801DE3C4.s:
 	.text       start:0x801DE3D8 end:0x801E2594
 
-game/monster_801E2594.s:
+game/monster_801E2594.c:
 	.text       start:0x801E2594 end:0x801E25EC
 
 game/fn_801E25EC.c:
