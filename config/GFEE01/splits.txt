@@ -2027,7 +2027,7 @@ game/monster_800BCAEC_band.c:
 game/monster_800BCAEC_band2.c:
 	.text       start:0x800BD0CC end:0x800BD4C0
 
-game/fn_800BD4C0.s:
+game/fn_800BD4C0.c:
 	.text       start:0x800BD4C0 end:0x800BD5AC
 
 game/monster_800BCAEC_band2b.c:
