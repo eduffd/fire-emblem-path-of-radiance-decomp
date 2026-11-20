@@ -4052,7 +4052,7 @@ game/monster_8019C8EC.c:
 game/8019C994_band.c:
 	.text       start:0x8019C994 end:0x8019CAB4
 
-game/monster_8019CAB4.s:
+game/monster_8019CAB4.c:
 	.text       start:0x8019CAB4 end:0x8019CC04
 
 game/8019CC04_band.c:
