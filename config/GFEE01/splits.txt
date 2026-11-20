@@ -3608,7 +3608,7 @@ game/monster_8014A25C_b8.c:
 game/monster_8014A25C_fn_8014B388.s:
 	.text       start:0x8014B388 end:0x8014BC10
 
-game/monster_8014A25C_fn_8014BC10.c:
+game/monster_8014A25C_fn_8014BC10.s:
 	.text       start:0x8014BC10 end:0x8014BEE0
 
 game/monster_8014A25C_b9.c:
