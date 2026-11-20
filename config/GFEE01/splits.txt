@@ -14,7 +14,7 @@ Sections:
 	.sbss2      type:bss align:16
 
 game/data_80368B60.c:
-	.sdata2     start:0x80368B60 end:0x80368EA8
+	.sdata2     start:0x80368B60 end:0x80368C80
 
 game/data_802832E0.s:
 	.data       start:0x802832E0 end:0x80283778
@@ -224,8 +224,12 @@ game/fn_80015CBC.c:
 game/fn_80015D54.c:
 	.text       start:0x80015D54 end:0x80015DEC
 
-game/fn_80015DEC.s:
+game/fn_80015DEC.c:
 	.text       start:0x80015DEC end:0x80015ED4
+	.sdata2     start:0x80368C80 end:0x80368C88
+
+game/data_80368C88.c:
+	.sdata2     start:0x80368C88 end:0x80368EA8
 
 game/fn_80015ED4.c:
 	.text       start:0x80015ED4 end:0x80015FA4
