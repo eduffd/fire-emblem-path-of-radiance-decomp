@@ -1,37 +1,26 @@
 /* UNREGISTERED preserved near-miss draft for game/monster_8014E350.s fn_8014E568
-   (.text 0x8014E568-0x8014E7F8, 656B), carve-c4 lane, dance-home grant word
-   0x8036A810 (placeholder game/data_8036A810.c). NOT registered; the .s and its
-   split row are untouched; the claim flip was fully reverted at timebox.
+   (.text 0x8014E568-0x8014E7F8, 656B), carve-c4 + w17-l2 lanes, dance-home grant
+   word 0x8036A810 (placeholder game/data_8036A810.c). NOT registered; the .s and
+   its split row are untouched; the claim flip was fully reverted at timebox.
 
-   Seven shapes, raw diff strictly decreasing 156 -> 115 -> 107 -> 90 -> 75 -> 68 -> 73
-   (the last uptick is a 1-word loop shift, real residue smaller). Landed exactly:
-   splits flip, grant transfer, the three (float)(short) dances (all land on the
-   granted word), the switch cascade (mwcc switch spelling, cases 0,1,2,4 in
-   ascending body order, test cascade cmpwi 2/bge, cmpwi 0/bge, cmpwi 4), the
-   fn_80007290 arg homes (r30/r29/r28), in-place slwi r31, r31 index reuse, the
-   copy loop (while-form with initial jump to bottom test, lbzu via *++src,
-   common src++), and the shared fn_80007124 join call.
+   Eleven shapes total. carve-c4: raw 156 -> 115 -> 107 -> 90 -> 75 -> 68 -> 73.
+   w17-l2 (measured levers applied): row-803 register-fnptr asm spelling at the
+   vtable site (lwz r12,4(obj); lwz method,0x6c(r12); C call) + direct *src tests
+   + volatile copy read + byte-variable loop tests -> 73 -> 13 -> 5 MASKED diffs
+   (o2dol: "5 word diffs", 656B exact size, whole copy loop exact).
 
-   Remaining residue, four real sites (all others are masked reloc slots):
+   Remaining residue, exactly two sites (5 words):
+   1. Entry param copies emit mr r27,r5 THEN mr r26,r4; DOL emits mr r26,r4
+      first. Tried: [a1,a2]/[a2,a1] declaration order, [a1,a2]/[a2,a1] statement
+      order — all four give r27-first.
+   2. i-computation temps: DOL lbz r3,0x3a(r5) + mulli r4,r0; trial lbz r5
+      (load-into-base reuse) + mulli r3. Tried: direct arg2 read, separate byte
+      temp t (regressed: shifted r31 coloring). Hypothesis: the temp allocation
+      is downstream of the param-spill order (row 1459 cascade); fix site 1
+      first and re-check site 2.
 
-   1. Entry param copies emit mr r27,r5 THEN mr r26,r4; the DOL emits mr r26,r4
-      first. Order did not follow declaration order ([a2,a1] and [a1,a2] both
-      gave r27-first).
-   2. The i computation temps: DOL lbz r3, 0x3a(r5) + mulli r4; trial reuses the
-      dead param home r5 for the byte (lbz r5) and r3 for the product. Reading
-      arg2 directly instead of the copied local did not change it.
-   3. The virtual call: DOL chains lwz r12,4(r3); lwz r12,0x6c(r12) (vtbl in
-      r12); trial loads the vtbl into r4 (the dead arg1 home) then the method
-      into r12. Same mechanism class as fn_801B9818_nearmiss.c: mwcc C-mode
-      indirect calls do not chain the vtbl load in r12; retry with an asm-block
-      call spelling (obj is already in r3 at that point) or accept the C++ shape.
-   4. Copy-loop temps: DOL end=r4, loop byte=r5; trial end=r5, byte=r4 (swapped),
-      and the trial CSEs the copy's src[0] load with the test byte (stb r4) where
-      the DOL re-loads (lbz r0, 0(r3); stb r0). Spelling the tests directly on
-      *src without a byte variable is the untried lever.
-
-   The full shape-7 source follows (its raw diff was 68 with the old for-loop;
-   shape 8's while-loop form below is structurally closer). */
+   The full shape-11 source follows. */
+*/
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -64,7 +53,8 @@ void fn_8014E568(void* arg0, void* arg1, void* arg2) {
     register int c0;
     register int c1;
     register int c2;
-    void* obj;
+    register void* obj;
+    register float (*method)(void*);
     char* src;
     char* end;
     u8 b;
@@ -77,9 +67,13 @@ void fn_8014E568(void* arg0, void* arg1, void* arg2) {
     if (i < lbl_80367B78) {
         fn_8000A258();
         obj = *(void**)((char*)a1 + 0x3C);
+        asm {
+            lwz r12, 4(obj);
+            lwz method, 0x6c(r12);
+        }
         fn_80009D74((float)*(short*)((char*)a1 + 0x30),
                     (float)*(short*)((char*)a1 + 0x32),
-                    (*(float (**)(void*))(*(int*)((char*)obj + 4) + 0x6C))(obj) - lbl_8036A800,
+                    method(obj) - lbl_8036A800,
                     lbl_8036A804);
         fn_8000A174(0, 0x13);
         fn_8000A248();
@@ -116,7 +110,7 @@ void fn_8014E568(void* arg0, void* arg1, void* arg2) {
             end = lbl_80330C80 + 0x46;
             while ((signed char)(b = *(u8*)src) != 0) {
                 if ((signed char)b != 0x0A && b >= 0x80) {
-                    a2[0] = *(u8*)src;
+                    a2[0] = *(volatile u8*)src;
                     a2[1] = *++src;
                     a2 += 2;
                     if (a2 >= end) {
