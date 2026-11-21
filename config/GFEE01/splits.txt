@@ -14,7 +14,16 @@ Sections:
 	.sbss2      type:bss align:16
 
 game/data_80368B60.c:
-	.sdata2     start:0x80368B60 end:0x80368C80
+	.sdata2     start:0x80368B60 end:0x80368B68
+
+game/data_80368B68.c:
+	.sdata2     start:0x80368B68 end:0x80368C68
+
+game/data_80368C68.c:
+	.sdata2     start:0x80368C68 end:0x80368C70
+
+game/data_80368C70.c:
+	.sdata2     start:0x80368C70 end:0x80368C80
 
 game/data_802832E0.s:
 	.data       start:0x802832E0 end:0x80283778
@@ -229,7 +238,46 @@ game/fn_80015DEC.c:
 	.sdata2     start:0x80368C80 end:0x80368C88
 
 game/data_80368C88.c:
-	.sdata2     start:0x80368C88 end:0x80368EA8
+	.sdata2     start:0x80368C88 end:0x80368D80
+
+game/data_80368D80.c:
+	.sdata2     start:0x80368D80 end:0x80368D88
+
+game/data_80368D88.c:
+	.sdata2     start:0x80368D88 end:0x80368DB0
+
+game/data_80368DB0.c:
+	.sdata2     start:0x80368DB0 end:0x80368DB8
+
+game/data_80368DB8.c:
+	.sdata2     start:0x80368DB8 end:0x80368DD0
+
+game/data_80368DD0.c:
+	.sdata2     start:0x80368DD0 end:0x80368DD8
+
+game/data_80368DD8.c:
+	.sdata2     start:0x80368DD8 end:0x80368DE0
+
+game/data_80368DE0.c:
+	.sdata2     start:0x80368DE0 end:0x80368DE8
+
+game/data_80368DE8.c:
+	.sdata2     start:0x80368DE8 end:0x80368E00
+
+game/data_80368E00.c:
+	.sdata2     start:0x80368E00 end:0x80368E08
+
+game/data_80368E08.c:
+	.sdata2     start:0x80368E08 end:0x80368E90
+
+game/data_80368E90.c:
+	.sdata2     start:0x80368E90 end:0x80368E98
+
+game/data_80368E98.c:
+	.sdata2     start:0x80368E98 end:0x80368EA0
+
+game/data_80368EA0.c:
+	.sdata2     start:0x80368EA0 end:0x80368EA8
 
 game/fn_80015ED4.c:
 	.text       start:0x80015ED4 end:0x80015FA4
@@ -1113,7 +1161,37 @@ game/fn_80057E98.c:
 	.sdata2     start:0x80369118 end:0x80369120
 
 game/data_80369120.c:
-	.sdata2     start:0x80369120 end:0x803693C8
+	.sdata2     start:0x80369120 end:0x80369190
+
+game/data_80369190.c:
+	.sdata2     start:0x80369190 end:0x80369198
+
+game/data_80369198.c:
+	.sdata2     start:0x80369198 end:0x803691A0
+
+game/data_803691A0.c:
+	.sdata2     start:0x803691A0 end:0x803691A8
+
+game/data_803691A8.c:
+	.sdata2     start:0x803691A8 end:0x80369268
+
+game/data_80369268.c:
+	.sdata2     start:0x80369268 end:0x80369270
+
+game/data_80369270.c:
+	.sdata2     start:0x80369270 end:0x80369290
+
+game/data_80369290.c:
+	.sdata2     start:0x80369290 end:0x80369298
+
+game/data_80369298.c:
+	.sdata2     start:0x80369298 end:0x803693A0
+
+game/data_803693A0.c:
+	.sdata2     start:0x803693A0 end:0x803693A8
+
+game/data_803693A8.c:
+	.sdata2     start:0x803693A8 end:0x803693C8
 
 game/fn_80057EDC.c:
 	.text       start:0x80057EDC end:0x80057F04
@@ -1531,7 +1609,13 @@ game/8007C76C_band.c:
 	.sdata2     start:0x803693C8 end:0x803693D0
 
 game/data_803693D0.c:
-	.sdata2     start:0x803693D0 end:0x80369470
+	.sdata2     start:0x803693D0 end:0x803693F0
+
+game/data_803693F0.c:
+	.sdata2     start:0x803693F0 end:0x803693F8
+
+game/data_803693F8.c:
+	.sdata2     start:0x803693F8 end:0x80369470
 
 game/8007CAC4_band.c:
 	.text       start:0x8007CAC4 end:0x8007CB3C
@@ -1623,7 +1707,28 @@ game/80089A28_band.c:
 	.sdata2     start:0x803696C0 end:0x803696C8
 
 game/data_803696C8.c:
-	.sdata2     start:0x803696C8 end:0x803699F0
+	.sdata2     start:0x803696C8 end:0x803697F0
+
+game/data_803697F0.c:
+	.sdata2     start:0x803697F0 end:0x803697F8
+
+game/data_803697F8.c:
+	.sdata2     start:0x803697F8 end:0x80369848
+
+game/data_80369848.c:
+	.sdata2     start:0x80369848 end:0x80369850
+
+game/data_80369850.c:
+	.sdata2     start:0x80369850 end:0x80369908
+
+game/data_80369908.c:
+	.sdata2     start:0x80369908 end:0x80369910
+
+game/data_80369910.c:
+	.sdata2     start:0x80369910 end:0x80369918
+
+game/data_80369918.c:
+	.sdata2     start:0x80369918 end:0x803699F0
 
 game/monster_80089A28.s:
 	.text       start:0x80089ED8 end:0x80092ADC
@@ -1865,7 +1970,34 @@ game/fn_800A2BA8.c:
 	.sdata2     start:0x803699F0 end:0x803699F8
 
 game/data_803699F8.c:
-	.sdata2     start:0x803699F8 end:0x80369CF8
+	.sdata2     start:0x803699F8 end:0x80369C28
+
+game/data_80369C28.c:
+	.sdata2     start:0x80369C28 end:0x80369C30
+
+game/data_80369C30.c:
+	.sdata2     start:0x80369C30 end:0x80369C60
+
+game/data_80369C60.c:
+	.sdata2     start:0x80369C60 end:0x80369C68
+
+game/data_80369C68.c:
+	.sdata2     start:0x80369C68 end:0x80369C88
+
+game/data_80369C88.c:
+	.sdata2     start:0x80369C88 end:0x80369C90
+
+game/data_80369C90.c:
+	.sdata2     start:0x80369C90 end:0x80369CB8
+
+game/data_80369CB8.c:
+	.sdata2     start:0x80369CB8 end:0x80369CC0
+
+game/data_80369CC0.c:
+	.sdata2     start:0x80369CC0 end:0x80369CC8
+
+game/data_80369CC8.c:
+	.sdata2     start:0x80369CC8 end:0x80369CF8
 
 game/800A2CC0_band.c:
 	.text       start:0x800A2CC0 end:0x800A2D78
@@ -1987,7 +2119,109 @@ game/monster_800B6B94.c:
 	.sdata2     start:0x80369CF8 end:0x80369D00
 
 game/data_80369D00.c:
-	.sdata2     start:0x80369D00 end:0x8036A0E0
+	.sdata2     start:0x80369D00 end:0x80369D68
+
+game/data_80369D68.c:
+	.sdata2     start:0x80369D68 end:0x80369D70
+
+game/data_80369D70.c:
+	.sdata2     start:0x80369D70 end:0x80369DB0
+
+game/data_80369DB0.c:
+	.sdata2     start:0x80369DB0 end:0x80369DB8
+
+game/data_80369DB8.c:
+	.sdata2     start:0x80369DB8 end:0x80369E00
+
+game/data_80369E00.c:
+	.sdata2     start:0x80369E00 end:0x80369E08
+
+game/data_80369E08.c:
+	.sdata2     start:0x80369E08 end:0x80369E50
+
+game/data_80369E50.c:
+	.sdata2     start:0x80369E50 end:0x80369E58
+
+game/data_80369E58.c:
+	.sdata2     start:0x80369E58 end:0x80369E68
+
+game/data_80369E68.c:
+	.sdata2     start:0x80369E68 end:0x80369E70
+
+game/data_80369E70.c:
+	.sdata2     start:0x80369E70 end:0x80369E78
+
+game/data_80369E78.c:
+	.sdata2     start:0x80369E78 end:0x80369E80
+
+game/data_80369E80.c:
+	.sdata2     start:0x80369E80 end:0x80369EA8
+
+game/data_80369EA8.c:
+	.sdata2     start:0x80369EA8 end:0x80369EB0
+
+game/data_80369EB0.c:
+	.sdata2     start:0x80369EB0 end:0x80369ED0
+
+game/data_80369ED0.c:
+	.sdata2     start:0x80369ED0 end:0x80369ED8
+
+game/data_80369ED8.c:
+	.sdata2     start:0x80369ED8 end:0x80369EE0
+
+game/data_80369EE0.c:
+	.sdata2     start:0x80369EE0 end:0x80369EF0
+
+game/data_80369EF0.c:
+	.sdata2     start:0x80369EF0 end:0x80369EF8
+
+game/data_80369EF8.c:
+	.sdata2     start:0x80369EF8 end:0x80369F00
+
+game/data_80369F00.c:
+	.sdata2     start:0x80369F00 end:0x80369F08
+
+game/data_80369F08.c:
+	.sdata2     start:0x80369F08 end:0x80369F10
+
+game/data_80369F10.c:
+	.sdata2     start:0x80369F10 end:0x80369F18
+
+game/data_80369F18.c:
+	.sdata2     start:0x80369F18 end:0x80369F20
+
+game/data_80369F20.c:
+	.sdata2     start:0x80369F20 end:0x80369F28
+
+game/data_80369F28.c:
+	.sdata2     start:0x80369F28 end:0x80369F30
+
+game/data_80369F30.c:
+	.sdata2     start:0x80369F30 end:0x8036A070
+
+game/data_8036A070.c:
+	.sdata2     start:0x8036A070 end:0x8036A078
+
+game/data_8036A078.c:
+	.sdata2     start:0x8036A078 end:0x8036A0A8
+
+game/data_8036A0A8.c:
+	.sdata2     start:0x8036A0A8 end:0x8036A0B0
+
+game/data_8036A0B0.c:
+	.sdata2     start:0x8036A0B0 end:0x8036A0C0
+
+game/data_8036A0C0.c:
+	.sdata2     start:0x8036A0C0 end:0x8036A0C8
+
+game/data_8036A0C8.c:
+	.sdata2     start:0x8036A0C8 end:0x8036A0D0
+
+game/data_8036A0D0.c:
+	.sdata2     start:0x8036A0D0 end:0x8036A0D8
+
+game/data_8036A0D8.c:
+	.sdata2     start:0x8036A0D8 end:0x8036A0E0
 
 game/800B6CD8_band.c:
 	.text       start:0x800B6CD8 end:0x800B6E8C
@@ -3164,7 +3398,424 @@ game/fn_80103EA4.c:
 	.sdata2     start:0x8036A0E0 end:0x8036A0E8
 
 game/data_8036A0E8.c:
-	.sdata2     start:0x8036A0E8 end:0x8036BCA0
+	.sdata2     start:0x8036A0E8 end:0x8036A100
+
+game/data_8036A100.c:
+	.sdata2     start:0x8036A100 end:0x8036A108
+
+game/data_8036A108.c:
+	.sdata2     start:0x8036A108 end:0x8036A110
+
+game/data_8036A110.c:
+	.sdata2     start:0x8036A110 end:0x8036A120
+
+game/data_8036A120.c:
+	.sdata2     start:0x8036A120 end:0x8036A128
+
+game/data_8036A128.c:
+	.sdata2     start:0x8036A128 end:0x8036A130
+
+game/data_8036A130.c:
+	.sdata2     start:0x8036A130 end:0x8036A168
+
+game/data_8036A168.c:
+	.sdata2     start:0x8036A168 end:0x8036A170
+
+game/data_8036A170.c:
+	.sdata2     start:0x8036A170 end:0x8036A178
+
+game/data_8036A178.c:
+	.sdata2     start:0x8036A178 end:0x8036A180
+
+game/data_8036A180.c:
+	.sdata2     start:0x8036A180 end:0x8036A250
+
+game/data_8036A250.c:
+	.sdata2     start:0x8036A250 end:0x8036A258
+
+game/data_8036A258.c:
+	.sdata2     start:0x8036A258 end:0x8036A260
+
+game/data_8036A260.c:
+	.sdata2     start:0x8036A260 end:0x8036A268
+
+game/data_8036A268.c:
+	.sdata2     start:0x8036A268 end:0x8036A2A0
+
+game/data_8036A2A0.c:
+	.sdata2     start:0x8036A2A0 end:0x8036A2A8
+
+game/data_8036A2A8.c:
+	.sdata2     start:0x8036A2A8 end:0x8036A2B0
+
+game/data_8036A2B0.c:
+	.sdata2     start:0x8036A2B0 end:0x8036A2C8
+
+game/data_8036A2C8.c:
+	.sdata2     start:0x8036A2C8 end:0x8036A2D0
+
+game/data_8036A2D0.c:
+	.sdata2     start:0x8036A2D0 end:0x8036A2F0
+
+game/data_8036A2F0.c:
+	.sdata2     start:0x8036A2F0 end:0x8036A2F8
+
+game/data_8036A2F8.c:
+	.sdata2     start:0x8036A2F8 end:0x8036A320
+
+game/data_8036A320.c:
+	.sdata2     start:0x8036A320 end:0x8036A328
+
+game/data_8036A328.c:
+	.sdata2     start:0x8036A328 end:0x8036A330
+
+game/data_8036A330.c:
+	.sdata2     start:0x8036A330 end:0x8036A338
+
+game/data_8036A338.c:
+	.sdata2     start:0x8036A338 end:0x8036A3C8
+
+game/data_8036A3C8.c:
+	.sdata2     start:0x8036A3C8 end:0x8036A3D0
+
+game/data_8036A3D0.c:
+	.sdata2     start:0x8036A3D0 end:0x8036A3F8
+
+game/data_8036A3F8.c:
+	.sdata2     start:0x8036A3F8 end:0x8036A400
+
+game/data_8036A400.c:
+	.sdata2     start:0x8036A400 end:0x8036A418
+
+game/data_8036A418.c:
+	.sdata2     start:0x8036A418 end:0x8036A420
+
+game/data_8036A420.c:
+	.sdata2     start:0x8036A420 end:0x8036A4C8
+
+game/data_8036A4C8.c:
+	.sdata2     start:0x8036A4C8 end:0x8036A4D0
+
+game/data_8036A4D0.c:
+	.sdata2     start:0x8036A4D0 end:0x8036A4D8
+
+game/data_8036A4D8.c:
+	.sdata2     start:0x8036A4D8 end:0x8036A5C0
+
+game/data_8036A5C0.c:
+	.sdata2     start:0x8036A5C0 end:0x8036A5C8
+
+game/data_8036A5C8.c:
+	.sdata2     start:0x8036A5C8 end:0x8036A5D0
+
+game/data_8036A5D0.c:
+	.sdata2     start:0x8036A5D0 end:0x8036A720
+
+game/data_8036A720.c:
+	.sdata2     start:0x8036A720 end:0x8036A728
+
+game/data_8036A728.c:
+	.sdata2     start:0x8036A728 end:0x8036A738
+
+game/data_8036A738.c:
+	.sdata2     start:0x8036A738 end:0x8036A740
+
+game/data_8036A740.c:
+	.sdata2     start:0x8036A740 end:0x8036A750
+
+game/data_8036A750.c:
+	.sdata2     start:0x8036A750 end:0x8036A758
+
+game/data_8036A758.c:
+	.sdata2     start:0x8036A758 end:0x8036A780
+
+game/data_8036A780.c:
+	.sdata2     start:0x8036A780 end:0x8036A788
+
+game/data_8036A788.c:
+	.sdata2     start:0x8036A788 end:0x8036A790
+
+game/data_8036A790.c:
+	.sdata2     start:0x8036A790 end:0x8036A7E8
+
+game/data_8036A7E8.c:
+	.sdata2     start:0x8036A7E8 end:0x8036A7F0
+
+game/data_8036A7F0.c:
+	.sdata2     start:0x8036A7F0 end:0x8036A7F8
+
+game/data_8036A7F8.c:
+	.sdata2     start:0x8036A7F8 end:0x8036A800
+
+game/data_8036A800.c:
+	.sdata2     start:0x8036A800 end:0x8036A810
+
+game/data_8036A810.c:
+	.sdata2     start:0x8036A810 end:0x8036A818
+
+game/data_8036A818.c:
+	.sdata2     start:0x8036A818 end:0x8036A828
+
+game/data_8036A828.c:
+	.sdata2     start:0x8036A828 end:0x8036A830
+
+game/data_8036A830.c:
+	.sdata2     start:0x8036A830 end:0x8036A838
+
+game/data_8036A838.c:
+	.sdata2     start:0x8036A838 end:0x8036A858
+
+game/data_8036A858.c:
+	.sdata2     start:0x8036A858 end:0x8036A860
+
+game/data_8036A860.c:
+	.sdata2     start:0x8036A860 end:0x8036A868
+
+game/data_8036A868.c:
+	.sdata2     start:0x8036A868 end:0x8036A870
+
+game/data_8036A870.c:
+	.sdata2     start:0x8036A870 end:0x8036A8A8
+
+game/data_8036A8A8.c:
+	.sdata2     start:0x8036A8A8 end:0x8036A8B0
+
+game/data_8036A8B0.c:
+	.sdata2     start:0x8036A8B0 end:0x8036A8C0
+
+game/data_8036A8C0.c:
+	.sdata2     start:0x8036A8C0 end:0x8036A8C8
+
+game/data_8036A8C8.c:
+	.sdata2     start:0x8036A8C8 end:0x8036A8E0
+
+game/data_8036A8E0.c:
+	.sdata2     start:0x8036A8E0 end:0x8036A8E8
+
+game/data_8036A8E8.c:
+	.sdata2     start:0x8036A8E8 end:0x8036A8F0
+
+game/data_8036A8F0.c:
+	.sdata2     start:0x8036A8F0 end:0x8036A930
+
+game/data_8036A930.c:
+	.sdata2     start:0x8036A930 end:0x8036A938
+
+game/data_8036A938.c:
+	.sdata2     start:0x8036A938 end:0x8036A998
+
+game/data_8036A998.c:
+	.sdata2     start:0x8036A998 end:0x8036A9A0
+
+game/data_8036A9A0.c:
+	.sdata2     start:0x8036A9A0 end:0x8036ADB0
+
+game/data_8036ADB0.c:
+	.sdata2     start:0x8036ADB0 end:0x8036ADB8
+
+game/data_8036ADB8.c:
+	.sdata2     start:0x8036ADB8 end:0x8036ADE8
+
+game/data_8036ADE8.c:
+	.sdata2     start:0x8036ADE8 end:0x8036ADF0
+
+game/data_8036ADF0.c:
+	.sdata2     start:0x8036ADF0 end:0x8036AE08
+
+game/data_8036AE08.c:
+	.sdata2     start:0x8036AE08 end:0x8036AE10
+
+game/data_8036AE10.c:
+	.sdata2     start:0x8036AE10 end:0x8036AE28
+
+game/data_8036AE28.c:
+	.sdata2     start:0x8036AE28 end:0x8036AE30
+
+game/data_8036AE30.c:
+	.sdata2     start:0x8036AE30 end:0x8036AE38
+
+game/data_8036AE38.c:
+	.sdata2     start:0x8036AE38 end:0x8036AE40
+
+game/data_8036AE40.c:
+	.sdata2     start:0x8036AE40 end:0x8036AE60
+
+game/data_8036AE60.c:
+	.sdata2     start:0x8036AE60 end:0x8036AE68
+
+game/data_8036AE68.c:
+	.sdata2     start:0x8036AE68 end:0x8036AE80
+
+game/data_8036AE80.c:
+	.sdata2     start:0x8036AE80 end:0x8036AE88
+
+game/data_8036AE88.c:
+	.sdata2     start:0x8036AE88 end:0x8036AE90
+
+game/data_8036AE90.c:
+	.sdata2     start:0x8036AE90 end:0x8036AE98
+
+game/data_8036AE98.c:
+	.sdata2     start:0x8036AE98 end:0x8036AEA0
+
+game/data_8036AEA0.c:
+	.sdata2     start:0x8036AEA0 end:0x8036AEE8
+
+game/data_8036AEE8.c:
+	.sdata2     start:0x8036AEE8 end:0x8036AEF0
+
+game/data_8036AEF0.c:
+	.sdata2     start:0x8036AEF0 end:0x8036AFC0
+
+game/data_8036AFC0.c:
+	.sdata2     start:0x8036AFC0 end:0x8036AFC8
+
+game/data_8036AFC8.c:
+	.sdata2     start:0x8036AFC8 end:0x8036AFE0
+
+game/data_8036AFE0.c:
+	.sdata2     start:0x8036AFE0 end:0x8036AFE8
+
+game/data_8036AFE8.c:
+	.sdata2     start:0x8036AFE8 end:0x8036B208
+
+game/data_8036B208.c:
+	.sdata2     start:0x8036B208 end:0x8036B210
+
+game/data_8036B210.c:
+	.sdata2     start:0x8036B210 end:0x8036B270
+
+game/data_8036B270.c:
+	.sdata2     start:0x8036B270 end:0x8036B278
+
+game/data_8036B278.c:
+	.sdata2     start:0x8036B278 end:0x8036B2C0
+
+game/data_8036B2C0.c:
+	.sdata2     start:0x8036B2C0 end:0x8036B2C8
+
+game/data_8036B2C8.c:
+	.sdata2     start:0x8036B2C8 end:0x8036B2D0
+
+game/data_8036B2D0.c:
+	.sdata2     start:0x8036B2D0 end:0x8036B330
+
+game/data_8036B330.c:
+	.sdata2     start:0x8036B330 end:0x8036B338
+
+game/data_8036B338.c:
+	.sdata2     start:0x8036B338 end:0x8036B350
+
+game/data_8036B350.c:
+	.sdata2     start:0x8036B350 end:0x8036B358
+
+game/data_8036B358.c:
+	.sdata2     start:0x8036B358 end:0x8036B390
+
+game/data_8036B390.c:
+	.sdata2     start:0x8036B390 end:0x8036B398
+
+game/data_8036B398.c:
+	.sdata2     start:0x8036B398 end:0x8036B3D8
+
+game/data_8036B3D8.c:
+	.sdata2     start:0x8036B3D8 end:0x8036B3E0
+
+game/data_8036B3E0.c:
+	.sdata2     start:0x8036B3E0 end:0x8036B4C0
+
+game/data_8036B4C0.c:
+	.sdata2     start:0x8036B4C0 end:0x8036B4C8
+
+game/data_8036B4C8.c:
+	.sdata2     start:0x8036B4C8 end:0x8036B4F8
+
+game/data_8036B4F8.c:
+	.sdata2     start:0x8036B4F8 end:0x8036B500
+
+game/data_8036B500.c:
+	.sdata2     start:0x8036B500 end:0x8036B508
+
+game/data_8036B508.c:
+	.sdata2     start:0x8036B508 end:0x8036B670
+
+game/data_8036B670.c:
+	.sdata2     start:0x8036B670 end:0x8036B678
+
+game/data_8036B678.c:
+	.sdata2     start:0x8036B678 end:0x8036B680
+
+game/data_8036B680.c:
+	.sdata2     start:0x8036B680 end:0x8036B6DB
+
+game/data_8036B6E0.c:
+	.sdata2     start:0x8036B6E0 end:0x8036B6E8
+
+game/data_8036B6E8.c:
+	.sdata2     start:0x8036B6E8 end:0x8036B778
+
+game/data_8036B778.c:
+	.sdata2     start:0x8036B778 end:0x8036B780
+
+game/data_8036B780.c:
+	.sdata2     start:0x8036B780 end:0x8036B798
+
+game/data_8036B798.c:
+	.sdata2     start:0x8036B798 end:0x8036B7A0
+
+game/data_8036B7A0.c:
+	.sdata2     start:0x8036B7A0 end:0x8036B840
+
+game/data_8036B840.c:
+	.sdata2     start:0x8036B840 end:0x8036B848
+
+game/data_8036B848.c:
+	.sdata2     start:0x8036B848 end:0x8036B850
+
+game/data_8036B850.c:
+	.sdata2     start:0x8036B850 end:0x8036B8D0
+
+game/data_8036B8D0.c:
+	.sdata2     start:0x8036B8D0 end:0x8036B8D8
+
+game/data_8036B8D8.c:
+	.sdata2     start:0x8036B8D8 end:0x8036B8E0
+
+game/data_8036B8E0.c:
+	.sdata2     start:0x8036B8E0 end:0x8036B900
+
+game/data_8036B900.c:
+	.sdata2     start:0x8036B900 end:0x8036B908
+
+game/data_8036B908.c:
+	.sdata2     start:0x8036B908 end:0x8036B948
+
+game/data_8036B948.c:
+	.sdata2     start:0x8036B948 end:0x8036B950
+
+game/data_8036B950.c:
+	.sdata2     start:0x8036B950 end:0x8036B9A0
+
+game/data_8036B9A0.c:
+	.sdata2     start:0x8036B9A0 end:0x8036B9A8
+
+game/data_8036B9A8.c:
+	.sdata2     start:0x8036B9A8 end:0x8036BA08
+
+game/data_8036BA08.c:
+	.sdata2     start:0x8036BA08 end:0x8036BA10
+
+game/data_8036BA10.c:
+	.sdata2     start:0x8036BA10 end:0x8036BA18
+
+game/data_8036BA18.c:
+	.sdata2     start:0x8036BA18 end:0x8036BAC0
+
+game/data_8036BAC0.c:
+	.sdata2     start:0x8036BAC0 end:0x8036BAC8
+
+game/data_8036BAC8.c:
+	.sdata2     start:0x8036BAC8 end:0x8036BCA0
 
 game/monster_80103FA4.s:
 	.text       start:0x80103FA4 end:0x80104134
