@@ -133,3 +133,19 @@ void fn_801F5E74(struct GbaSave* arg0) {
     fn_8000C188(arg0);
     arg0->f48 = 0;
 }
+
+void fn_801F5F58(struct GbaSave* arg0) {
+    signed char* data;
+    unsigned int var_r6;
+
+    data = (signed char*)lbl_803683F0;
+    var_r6 = arg0->f40;
+    if ((var_r6 >> 24) == data[0] &&
+        ((var_r6 >> 16) & 0xFF) == data[1] &&
+        ((var_r6 >> 8) & 0xFF) == data[2] &&
+        (var_r6 & 0xFF) == data[3]) {
+        arg0->f40 = 0xFFFFFFFF;
+    } else {
+        fn_8000C070(arg0, 2);
+    }
+}
