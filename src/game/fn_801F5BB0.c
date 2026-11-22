@@ -65,7 +65,8 @@ struct GbaSave {
     unsigned char pad3C[4];
     unsigned int f40;
     unsigned int f44;
-    unsigned char pad48[3];
+    short f48;
+    unsigned char pad4A;
     unsigned char b4b;
     unsigned char b4c;
 };
@@ -102,4 +103,33 @@ void fn_801F5DD0(struct GbaSave* arg0) {
             fn_8000C188(arg0);
         }
     }
+}
+
+extern void* lbl_803683F0;
+
+void fn_801F5E74(struct GbaSave* arg0) {
+    signed char* data;
+
+    arg0->f48++;
+    if (arg0->f48 > 0xF0) {
+        fn_8000C070(arg0, 2);
+        return;
+    }
+    if (GBAGetStatus(arg0->f38, &arg0->b4b) != 0) {
+        return;
+    }
+    if (arg0->b4b != 0x20) {
+        return;
+    }
+    if (GBAWrite(arg0->f38, lbl_803683F0, &arg0->b4b) != 0) {
+        return;
+    }
+    GBAGetStatus(arg0->f38, &arg0->b4b);
+    if (arg0->b4b != 0x30) {
+        return;
+    }
+    data = (signed char*)lbl_803683F0;
+    fn_800056CC((char*)&lbl_80280B58[0x149], data[0], data[1], data[2], data[3]);
+    fn_8000C188(arg0);
+    arg0->f48 = 0;
 }
