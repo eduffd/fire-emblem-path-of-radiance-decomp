@@ -4400,7 +4400,19 @@ game/fn_80151CE0.c:
 	.text       start:0x80151CE0 end:0x80151D50
 
 game/monster_80151D50.s:
-	.text       start:0x80151D50 end:0x80161F7C
+	.text       start:0x80151D50 end:0x80154BE4
+
+game/fn_80154BE4.c:
+	.text       start:0x80154BE4 end:0x80154C04
+
+game/monster_80154C04.s:
+	.text       start:0x80154C04 end:0x8015BA88
+
+game/fn_8015BA88.c:
+	.text       start:0x8015BA88 end:0x8015BAA8
+
+game/monster_8015BAA8.s:
+	.text       start:0x8015BAA8 end:0x80161F7C
 
 game/80161F7C_band.c:
 	.text       start:0x80161F7C end:0x801620BC
