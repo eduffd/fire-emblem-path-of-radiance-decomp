@@ -5311,8 +5311,11 @@ game/monster_801F1EC4.s:
 game/fn_801F5BAC.c:
 	.text       start:0x801F5BAC end:0x801F5BB0
 
+game/fn_801F5BB0.c:
+	.text       start:0x801F5BB0 end:0x801F5E74
+
 game/monster_801F5BB0.s:
-	.text       start:0x801F5BB0 end:0x801FC400
+	.text       start:0x801F5E74 end:0x801FC400
 
 game/fn_801FC400.c:
 	.text       start:0x801FC400 end:0x801FC404
