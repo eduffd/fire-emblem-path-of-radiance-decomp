@@ -1,26 +1,59 @@
 /* UNREGISTERED preserved near-miss draft for game/monster_8014E350.s fn_8014E568
-   (.text 0x8014E568-0x8014E7F8, 656B), carve-c4 + w17-l2 lanes, dance-home grant
-   word 0x8036A810 (placeholder game/data_8036A810.c). NOT registered; the .s and
-   its split row are untouched; the claim flip was fully reverted at timebox.
+   (.text 0x8014E568-0x8014E7F8, 656B), carve-c4 + w17-l2 + w18-l1 lanes, dance-home
+   grant word 0x8036A810 (placeholder game/data_8036A810.c). NOT registered; the .s
+   and its split row are untouched; the w18-l1 claim flip was fully reverted at
+   timebox (relink PASS re-verified on the reverted tree).
 
-   Eleven shapes total. carve-c4: raw 156 -> 115 -> 107 -> 90 -> 75 -> 68 -> 73.
-   w17-l2 (measured levers applied): row-803 register-fnptr asm spelling at the
-   vtable site (lwz r12,4(obj); lwz method,0x6c(r12); C call) + direct *src tests
-   + volatile copy read + byte-variable loop tests -> 73 -> 13 -> 5 MASKED diffs
-   (o2dol: "5 word diffs", 656B exact size, whole copy loop exact).
+   Shape history. carve-c4: raw 156 -> 115 -> 107 -> 90 -> 75 -> 68 -> 73.
+   w17-l2: row-803 register-fnptr asm spelling + volatile copy read + byte-var loop
+   tests -> 73 -> 13 -> 5 MASKED (o2dol 42 raw, 656B exact, whole copy loop exact).
+   w18-l1 (8 shapes, best = this file, 41 raw / 4 MASKED, obj size 656 == DOL):
+     s1 baseline (w17-l2 shape 11): 42 raw / 5 masked; obj entry mr r27,r5;
+        mr r26,r4; lbz r5,0x3a(r5) [byte load reuses dead arg2 reg r5 as dest].
+     s2 add operand order byte-left (cast chain): byte-identical to s1 (mwcc
+        canonicalizes commutative order).
+     s3 arg2 typed u8* + arg2[0x3A] direct index: byte-identical to s1.
+     s4 compound i (i = lbl*0x18; i += arg2[0x3A]): 41 raw / 4 masked — byte load
+        becomes lbz r3,0x3a(r5) (DOL-exact); mult folds into i's home r31
+        (mulli r31) instead of DOL's scratch r4; add r31,r31,r3 vs add r31,r4,r3;
+        copies still r27-first.
+     s5 no a1 local (arg1 home allocator-inserted), i computation first: 42 raw —
+        byte reverts to r5; copies still r27-first. Refutes first-use-order and
+        param-order theories for the copy emission.
+     s6 = s4 + copies as declaration initializers (register char* a1 = (char*)arg1;
+        register char* a2 = (char*)arg2;): 41 raw / 4 masked, same entry as s4.
+        BEST. This file.
+     s7 s6 + single-expression i: 42 raw (byte reverts to r5).
+     s8 s6 + named byte temp rb = arg2[0x3A] before i = lbl*0x18 + rb: 42 raw
+        (mwcc re-coalesces rb; byte back in r5). REGRESSION -> monotone gate stop.
 
-   Remaining residue, exactly two sites (5 words):
-   1. Entry param copies emit mr r27,r5 THEN mr r26,r4; DOL emits mr r26,r4
-      first. Tried: [a1,a2]/[a2,a1] declaration order, [a1,a2]/[a2,a1] statement
-      order — all four give r27-first.
-   2. i-computation temps: DOL lbz r3,0x3a(r5) + mulli r4,r0; trial lbz r5
-      (load-into-base reuse) + mulli r3. Tried: direct arg2 read, separate byte
-      temp t (regressed: shifted r31 coloring). Hypothesis: the temp allocation
-      is downstream of the param-spill order (row 1459 cascade); fix site 1
-      first and re-check site 2.
+   Remaining residue, exactly 4 masked words, TWO sites:
+   1. Entry param copies (2 words): obj emits mr r27,r5 THEN mr r26,r4; DOL emits
+      mr r26,r4 first. w18-l1 additions: statement/decl/initializer forms and
+      allocator-inserted homes (s5) ALL give r27-first. Landed-object census: the
+      DOL's r4-first ascending-home pattern (mr r26,r4; mr r27,r5) is the RARE
+      family (fn_80104BF4, fn_8013FF94 pattern); the common mwcc pattern is
+      r5-first descending (mr r31,r5; mr r30,r4, cf. landed monster_80151300.c
+      whose four allocator-inserted homes emit reverse param order). fn_800BE3CC.c
+      (landed draft) emits param order when the first body statement reads the
+      params raw — here the first raw read is arg2's byte load, so first-need
+      order predicts r27-first, matching every obj shape.
+   2. i-comp mult/add temps (2 words): DOL mulli r4,r0,0x18 + add r31,r4,r3 (mult
+      in scratch r4 = dead arg1 reg); obj (s4/s6) mulli r31 + add r31,r31,r3 (mult
+      folded into i's home because the compound form makes it i's def); single-expr
+      form gives mult r3 but reverts the byte to r5. The byte dest (r3 vs r5) and
+      the mult dest (r31 vs r4 vs r3) trade off across the three i-forms; no form
+      gave byte r3 AND mult r4 together. Named byte temp to occupy r3 and force
+      mult into r4 (and force arg1's home copy at that need point) is re-coalesced.
 
-   The full shape-11 source follows. */
-*/
+   Next levers named: (a) find a spelling where the mult temp is allocated while
+   r3 is occupied and r5 still live, so the allocator must take r4 (inserting
+   arg1's home mr r26,r4 at that need point, ahead of arg2's copy); (b) the i-comp
+   and copy order look COUPLED through the dead-param temp pool ([r3, r4, r5] in
+   death order); a probe that changes pool death order (e.g. an early raw arg1
+   read) may move both at once.
+
+   The full shape-6 source follows. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -46,9 +79,9 @@ extern void fn_80007290(int, int, int, int);
 extern void fn_80007884(void);
 extern char* fn_8000E0E4(char*);
 
-void fn_8014E568(void* arg0, void* arg1, void* arg2) {
-    register char* a1;
-    register char* a2;
+void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
+    register char* a1 = (char*)arg1;
+    register char* a2 = (char*)arg2;
     int i;
     register int c0;
     register int c1;
@@ -61,9 +94,8 @@ void fn_8014E568(void* arg0, void* arg1, void* arg2) {
     int t;
     int sel;
 
-    a1 = (char*)arg1;
-    a2 = (char*)arg2;
-    i = lbl_80367B7C * 0x18 + *(u8*)((char*)arg2 + 0x3A);
+    i = lbl_80367B7C * 0x18;
+    i += arg2[0x3A];
     if (i < lbl_80367B78) {
         fn_8000A258();
         obj = *(void**)((char*)a1 + 0x3C);
