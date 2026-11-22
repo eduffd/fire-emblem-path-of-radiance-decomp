@@ -5,7 +5,10 @@ units.toml wall/attempt fields decide, nothing else.
 
   offered    AUTO units (the refill backlog, smallest first — the same
              rule status applies) and REGISTERED units that are not yet
-             exact, smallest first.
+             exact, smallest first. An exact REGISTERED unit whose source
+             is C/C++ is done and never offered; an exact assembly unit
+             stays offered (the asm→C campaign: the bytes match, the
+             language share does not).
   excluded   PARKED (lessons 24/25: a parked unit is never re-offered),
              DEAD, UNCLAIMABLE, walled units (units.toml `wall`; row
              1144: a wall stands until it moves), and the C-frontier
@@ -27,9 +30,10 @@ import json
 import sys
 from pathlib import Path
 
-from tools.fe9 import answer, cli
+from tools.fe9 import answer, cli, report
 from tools.fe9.model import measure as measure_model
 from tools.fe9.model import parse, unit as unit_model
+from tools.fe9.model.language import is_compiled
 from tools.fe9.model.policy import (DispatchPolicy, PolicyError,
                                     check_topology, load_routes)
 from tools.fe9.model.render import (BRIEF_SECTIONS, KICKOFF_SECTIONS,
@@ -84,8 +88,9 @@ def queue(us: unit_model.UnitSet,
                                        "row 1144: the wall stands)"})
             continue
         if d is unit_model.Disposition.REGISTERED:
-            if isinstance(u.measure, measure_model.Exact):
-                continue        # matched; nothing to offer
+            if isinstance(u.measure, measure_model.Exact) and \
+                    is_compiled(u.source):
+                continue        # matched C; nothing to offer
             offered.append({"unit": name, "disposition": "registered",
                             "bytes": u.claim.code_bytes,
                             "attempt": entry.get("attempt")})
@@ -218,7 +223,9 @@ def run(root: Path, *, until: str | None = None, json_out: bool = False,
             if cap < 0:
                 print("next: --until N needs N >= 0", file=sys.stderr)
                 return emit(1, reason="--until")
-    offered, excluded = queue(unit_model.load(root),
+    rep_path = root / "build/GFEE01/report.json"
+    rep = report.Report.load(rep_path) if rep_path.exists() else None
+    offered, excluded = queue(unit_model.load(root, rep),
                               parse.load_annotations(root))
     if json_out:
         print(json.dumps({"offered": offered[:cap] if cap is not None

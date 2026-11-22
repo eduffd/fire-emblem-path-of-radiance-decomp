@@ -155,14 +155,6 @@ def _synthetic(tmp: Path, name: str = "next") -> Path:
     return root
 
 
-def _synthetic(tmp: Path, name: str = "next") -> Path:
-    root = tmp / name
-    (root / "config/GFEE01").mkdir(parents=True)
-    (root / "config/GFEE01/splits.txt").write_text(SPLITS)
-    (root / "config/GFEE01/units.toml").write_text(UNITS)
-    return root
-
-
 def _unit(name: str, disp: Disposition, start: int, end: int) -> Unit:
     return Unit(
         name=name,
@@ -220,6 +212,44 @@ def _next_exclusions_case(tmp: Path) -> tuple[bool, str]:
     return True, ("ok   next-exclusions: parked/walled/frontier excluded "
                   "with named reasons, the burned attempt keeps its "
                   "marker, auto sorts smallest-first")
+
+
+def _next_exact_language_case(tmp: Path) -> tuple[bool, str]:
+    from tools.fe9.model import measure as mm
+    from tools.fe9.model import parse
+    from tools.fe9.model.ids import UnitId, Region
+    from tools.fe9.model.language import AsmSource, CSource
+    root = _synthetic(tmp, "exactlang")
+    ann = parse.load_annotations(root)
+
+    def unit_with(name, measure):
+        return Unit(name=UnitId(name), claim=Claim(Disposition.REGISTERED,
+                                                   (Region(".text",
+                                                           0x80010000,
+                                                           0x80010040),)),
+                    source=CSource(name) if name.endswith(".c")
+                    else AsmSource(name), measure=measure,
+                    verdict=UnitVerdict.RELINK_PROVEN)
+
+    us = UnitSet(units=(
+        unit_with("game/done.c", mm.Exact(100.0, 0x40, 0x40)),
+        unit_with("game/owed.s", mm.Exact(100.0, 0x40, 0x40)),
+        unit_with("game/partial.c", mm.Partial(50.0, 0x20, 0x40)),
+    ), unclaimed=(), seal=None)
+    offered, _ = next_verb.queue(us, ann)
+    by_name = {q["unit"]: q for q in offered}
+    if "game/done.c" in by_name:
+        return False, ("RED  next-exact-language: a matched C unit was "
+                       "offered (the Exact skip never fires)")
+    if "game/owed.s" not in by_name:
+        return False, ("RED  next-exact-language: an exact assembly unit "
+                       "dropped off the queue (the asm→C target class)")
+    if "game/partial.c" not in by_name:
+        return False, ("RED  next-exact-language: a partial C unit was "
+                       "excluded")
+    return True, ("ok   next-exact-language: exact C excluded, exact "
+                  "assembly offered for the asm→C campaign, partial C "
+                  "offered")
 
 
 def _next_until_case(tmp: Path) -> tuple[bool, str]:
@@ -378,7 +408,8 @@ def _run_scrubbed() -> int:
                  if k.startswith("GIT_")}
     try:
         for case in (_state_state_fields_case, _state_resolve_case,
-                     _next_exclusions_case, _next_until_case,
+                     _next_exclusions_case, _next_exact_language_case,
+                 _next_until_case,
                      _bank_salvage_case, _bank_clean_case,
                      _bank_merge_case, _repair_conflict_case,
                      _repair_clean_case, _handoff_block_case,
