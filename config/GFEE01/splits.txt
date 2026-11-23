@@ -5167,7 +5167,7 @@ game/monster_801CFAB8_band.c:
 game/monster_801CF614_tail.c:
 	.text       start:0x801CFC4C end:0x801CFCB4
 
-game/monster_801CFCB4.s:
+game/fn_801CFCB4.c:
 	.text       start:0x801CFCB4 end:0x801CFD40
 
 game/fn_801CFD40.c:
