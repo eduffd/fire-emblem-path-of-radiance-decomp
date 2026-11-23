@@ -2841,7 +2841,7 @@ game/data_8036A0D0.c:
 game/data_8036A0D8.c:
 	.sdata2     start:0x8036A0D8 end:0x8036A0E0
 
-game/monster_800E273C.s:
+game/monster_800E2884_nearmiss.c:
 	.text       start:0x800E2884 end:0x800E29B8
 
 game/800E29B8_band.c:

@@ -9,11 +9,12 @@ typedef struct Buf32 {
     unsigned int w[8];
 } Buf32;
 
-void fn_800E2884(void* arg0, int arg1, void* arg2) {
+void* fn_800E2884(void* arg0, int arg1, void* arg2) {
     Buf32 buf;
     Buf32 x1;
-    unsigned int s1[0xb];
-    unsigned int s2[3];
+    Buf32 x2;
+    char str1[0xc];
+    char str2[0xc];
     int d;
     int c;
     fn_800E2CF4(arg0);
@@ -22,16 +23,17 @@ void fn_800E2884(void* arg0, int arg1, void* arg2) {
     *(int*)((char*)arg0 + 0x5c) = 0;
     *(int*)((char*)arg0 + 0x58) = 0;
     *(int*)((char*)arg0 + 0x54) = 0;
-    fn_800C9ABC((char*)s1, lbl_80271D58, &d);
-    fn_800C8DCC(&x1, arg2, (char*)s1);
+    fn_800C9ABC(str1, lbl_80271D58, &d);
+    fn_800C8DCC(&x1, arg2, str1);
     buf = x1;
-    fn_800C9A60((char*)s1, -1);
-    fn_800C9ABC((char*)s2, lbl_80271D58 + 5, &c);
-    fn_800C8DCC(&s1[3], arg2, (char*)s2);
-    *(unsigned char*)((char*)arg0 + 0x64) = (s1[3] != 0);
-    fn_800C9A60(s2, -1);
+    fn_800C9A60(str1, -1);
+    fn_800C9ABC(str2, lbl_80271D58 + 5, &c);
+    fn_800C8DCC(&x2, arg2, str2);
+    *(unsigned char*)((char*)arg0 + 0x64) = (x2.w[0] != 0);
+    fn_800C9A60(str2, -1);
     *(int*)((char*)arg0 + 0x54) = buf.w[0];
     *(int*)((char*)arg0 + 0x58) = buf.w[1];
     *(int*)((char*)arg0 + 0x5c) = buf.w[2];
     *(int*)((char*)arg0 + 0x60) = buf.w[3];
+    return arg0;
 }
