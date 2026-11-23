@@ -4100,7 +4100,13 @@ game/monster_80134718_band.c:
 	.text       start:0x80134718 end:0x8013475C
 
 game/monster_8013475C.s:
-	.text       start:0x8013475C end:0x80134E40
+	.text       start:0x8013475C end:0x80134BD0
+
+game/fn_80134BD0.c:
+	.text       start:0x80134BD0 end:0x80134C24
+
+game/monster_80134C24.s:
+	.text       start:0x80134C24 end:0x80134E40
 
 game/fn_80134E40.c:
 	.text       start:0x80134E40 end:0x80134E48
