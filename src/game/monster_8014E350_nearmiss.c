@@ -26,30 +26,36 @@
      s7 s6 + single-expression i: 42 raw (byte reverts to r5).
      s8 s6 + named byte temp rb = arg2[0x3A] before i = lbl*0x18 + rb: 42 raw
         (mwcc re-coalesces rb; byte back in r5). REGRESSION -> monotone gate stop.
-     s9 (w23c, IN FLIGHT at the 90-min watchdog kill, UNMEASURED): s4's
-        compound-i spelling with the byte load forced through an inline-asm
-        block (asm { lbz bytev, 0x3a(r5); } then i = lbl*0x18 + bytev) —
-        the only untried mechanism for pinning the byte load's base reg and
-        instruction without letting mwcc re-home it. Measure this first if
-        the lane reopens.
+     s9 (w23c proposed, w24b measured — row 1500): s4's compound-i spelling
+        with the byte load forced through an inline-asm block
+        (asm { lbz bytev, 0x3a(r5); } then i = lbl*0x18 + bytev):
+        39 raw / 2 MASKED, BEST. The asm block ALSO flipped the entry
+        param copies to the DOL r26-first order (both mr's exact now,
+        first diff moved to +0x1c), collapsing the two-site residue to
+        ONE site: bytev colors r4 and the mult temp r3, exactly swapped
+        vs DOL (lbz r3 + mulli r4). Banked draft:
+        .fleet/banks/w23c/monster_8014E350_s9_measured.c.
 
-   Remaining residue, exactly 4 masked words, TWO sites:
-   1. Entry param copies (2 words): obj emits mr r27,r5 THEN mr r26,r4; DOL emits
-      mr r26,r4 first. w18-l1 additions: statement/decl/initializer forms and
-      allocator-inserted homes (s5) ALL give r27-first. Landed-object census: the
+   Remaining residue, exactly 2 masked words, ONE site (s9 basis):
+   SOLVED by s9: the entry param-spill site (site 1 below) — the inline-asm
+      byte-load block flips the copies to DOL r26-first order without any
+      source spelling from row 1464's refuted list. Site 1 is closed.
+   1. (CLOSED by s9, row 1500) Entry param copies: obj emitted mr r27,r5 THEN
+      mr r26,r4; DOL emits mr r26,r4 first. Statement/decl/initializer forms and
+      allocator-inserted homes (s5) ALL gave r27-first (w18-l1). Landed-object census: the
       DOL's r4-first ascending-home pattern (mr r26,r4; mr r27,r5) is the RARE
       family (fn_80104BF4, fn_8013FF94 pattern); the common mwcc pattern is
       r5-first descending (mr r31,r5; mr r30,r4, cf. landed monster_80151300.c
       whose four allocator-inserted homes emit reverse param order). fn_800BE3CC.c
       (landed draft) emits param order when the first body statement reads the
       params raw — here the first raw read is arg2's byte load, so first-need
-      order predicts r27-first, matching every obj shape.
-   2. i-comp mult/add temps (2 words): DOL mulli r4,r0,0x18 + add r31,r4,r3 (mult
-      in scratch r4 = dead arg1 reg); obj (s4/s6) mulli r31 + add r31,r31,r3 (mult
-      folded into i's home because the compound form makes it i's def); single-expr
-      form gives mult r3 but reverts the byte to r5. The byte dest (r3 vs r5) and
-      the mult dest (r31 vs r4 vs r3) trade off across the three i-forms; no form
-      gave byte r3 AND mult r4 together. Named byte temp to occupy r3 and force
+      order predicts r27-first, matching every obj shape. The asm block breaks
+      that prediction: mwcc treats the asm statement as an opaque first raw read
+      and reorders the spill sequence.
+   2. (the ONE remaining site, s9 basis) bytev/mult color swap: obj (s9) lbz r4
+      + mulli r3; DOL lbz r3 + mulli r4. The asm block pins the instruction but
+      not the output color: bytev colors r4 and the mult temp r3, exactly
+      swapped. Named byte temp to occupy r3 and force
       mult into r4 (and force arg1's home copy at that need point) is re-coalesced.
 
    Next levers named: (a) find a spelling where the mult temp is allocated while
