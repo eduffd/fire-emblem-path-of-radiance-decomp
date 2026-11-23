@@ -2838,7 +2838,13 @@ game/fn_800E2218.c:
 	.text       start:0x800E2218 end:0x800E2220
 
 game/monster_800E2220.s:
-	.text       start:0x800E2220 end:0x800E29B8
+	.text       start:0x800E2220 end:0x800E266C
+
+game/800E266C_band.c:
+	.text       start:0x800E266C end:0x800E273C
+
+game/monster_800E273C.s:
+	.text       start:0x800E273C end:0x800E29B8
 
 game/800E29B8_band.c:
 	.text       start:0x800E29B8 end:0x800E29E0
