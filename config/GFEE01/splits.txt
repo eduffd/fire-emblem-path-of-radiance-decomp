@@ -3180,7 +3180,13 @@ game/fn_800FAC30.c:
 	.text       start:0x800FAC30 end:0x800FAC6C
 
 game/monster_800FAC6C.s:
-	.text       start:0x800FAC6C end:0x800FB074
+	.text       start:0x800FAC6C end:0x800FAEA4
+
+game/800FAEA4_band.c:
+	.text       start:0x800FAEA4 end:0x800FAF70
+
+game/monster_800FAF70.s:
+	.text       start:0x800FAF70 end:0x800FB074
 
 game/fn_800FB074.c:
 	.text       start:0x800FB074 end:0x800FB0F0
