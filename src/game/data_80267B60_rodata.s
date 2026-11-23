@@ -27113,6 +27113,7 @@
 
 # .rodata:0x163C0 | 0x8027DF20 | size: 0x1D
 .obj lbl_8027DF20, global
+.sym alt_8027DF20, global
 	.4byte 0x82C882B5
 	.4byte 0x00837683
 	.4byte 0x8C834383

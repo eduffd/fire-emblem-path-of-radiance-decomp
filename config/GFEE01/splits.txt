@@ -5162,7 +5162,7 @@ game/monster_801CF760.s:
 game/monster_801CF8E4_band.c:
 	.text       start:0x801CF8E4 end:0x801CF99C
 
-game/monster_801CF99C.s:
+game/monster_801CF99C_band.c:
 	.text       start:0x801CF99C end:0x801CFA44
 
 game/monster_801CFA44_band.c:
