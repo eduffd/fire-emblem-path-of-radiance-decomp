@@ -2496,7 +2496,10 @@ game/fn_800CAE9C.c:
 	.text       start:0x800CAE9C end:0x800CAF74
 
 game/monster_800CAE9C.s:
-	.text       start:0x800CAF74 end:0x800CB484
+	.text       start:0x800CAF74 end:0x800CB16C
+
+game/monster_800CB16C_band.c:
+	.text       start:0x800CB16C end:0x800CB484
 
 game/fn_800CB484.c:
 	.text       start:0x800CB484 end:0x800CB538
