@@ -4109,7 +4109,10 @@ game/fn_80134BD0.c:
 	.text       start:0x80134BD0 end:0x80134C24
 
 game/monster_80134C24.s:
-	.text       start:0x80134C24 end:0x80134E40
+	.text       start:0x80134C24 end:0x80134DA8
+
+game/fn_80134DA8.c:
+	.text       start:0x80134DA8 end:0x80134E40
 
 game/fn_80134E40.c:
 	.text       start:0x80134E40 end:0x80134E48
