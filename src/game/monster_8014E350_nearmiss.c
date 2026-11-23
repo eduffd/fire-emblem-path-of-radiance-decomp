@@ -26,6 +26,12 @@
      s7 s6 + single-expression i: 42 raw (byte reverts to r5).
      s8 s6 + named byte temp rb = arg2[0x3A] before i = lbl*0x18 + rb: 42 raw
         (mwcc re-coalesces rb; byte back in r5). REGRESSION -> monotone gate stop.
+     s9 (w23c, IN FLIGHT at the 90-min watchdog kill, UNMEASURED): s4's
+        compound-i spelling with the byte load forced through an inline-asm
+        block (asm { lbz bytev, 0x3a(r5); } then i = lbl*0x18 + bytev) —
+        the only untried mechanism for pinning the byte load's base reg and
+        instruction without letting mwcc re-home it. Measure this first if
+        the lane reopens.
 
    Remaining residue, exactly 4 masked words, TWO sites:
    1. Entry param copies (2 words): obj emits mr r27,r5 THEN mr r26,r4; DOL emits
