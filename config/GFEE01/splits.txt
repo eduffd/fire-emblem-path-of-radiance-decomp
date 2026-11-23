@@ -5153,7 +5153,13 @@ game/monster_801CF614_head.c:
 	.text       start:0x801CF614 end:0x801CF62C
 
 game/monster_801CF614.s:
-	.text       start:0x801CF62C end:0x801CF8E4
+	.text       start:0x801CF62C end:0x801CF6F4
+
+game/monster_801CF6F4_band.c:
+	.text       start:0x801CF6F4 end:0x801CF760
+
+game/monster_801CF760.s:
+	.text       start:0x801CF760 end:0x801CF8E4
 
 game/monster_801CF8E4_band.c:
 	.text       start:0x801CF8E4 end:0x801CF99C
