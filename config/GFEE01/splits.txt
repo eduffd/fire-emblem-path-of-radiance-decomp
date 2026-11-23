@@ -2646,7 +2646,10 @@ game/800DAB24_band.c:
 	.text       start:0x800DAB24 end:0x800DAB50
 
 game/monster_800DAB50.s:
-	.text       start:0x800DAB50 end:0x800DB1FC
+	.text       start:0x800DAB50 end:0x800DB110
+
+game/800DB110_band.c:
+	.text       start:0x800DB110 end:0x800DB1FC
 
 game/fn_800DB1FC.c:
 	.text       start:0x800DB1FC end:0x800DB228
