@@ -2634,7 +2634,19 @@ game/fn_800DAA38.c:
 	.text       start:0x800DAA38 end:0x800DAA60
 
 game/monster_800DAA60.s:
-	.text       start:0x800DAA60 end:0x800DB1FC
+	.text       start:0x800DAA60 end:0x800DAA94
+
+game/800DAA94_band.c:
+	.text       start:0x800DAA94 end:0x800DAAF0
+
+game/monster_800DAAF0.s:
+	.text       start:0x800DAAF0 end:0x800DAB24
+
+game/800DAB24_band.c:
+	.text       start:0x800DAB24 end:0x800DAB50
+
+game/monster_800DAB50.s:
+	.text       start:0x800DAB50 end:0x800DB1FC
 
 game/fn_800DB1FC.c:
 	.text       start:0x800DB1FC end:0x800DB228
