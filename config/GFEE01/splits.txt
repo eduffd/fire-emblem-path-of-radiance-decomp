@@ -5189,8 +5189,14 @@ game/monster_801CFD60.c:
 game/fn_801CFDBC.c:
 	.text       start:0x801CFDBC end:0x801CFDD4
 
-game/monster_801CFDD4.s:
-	.text       start:0x801CFDD4 end:0x801D027C
+game/monster_801CFDD4_head.c:
+	.text       start:0x801CFDD4 end:0x801CFEF4
+
+game/monster_801CFDD4_mid.s:
+	.text       start:0x801CFEF4 end:0x801D0200
+
+game/fn_801D0200.c:
+	.text       start:0x801D0200 end:0x801D027C
 
 game/fn_801D027C.c:
 	.text       start:0x801D027C end:0x801D029C
