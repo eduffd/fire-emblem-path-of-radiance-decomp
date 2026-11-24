@@ -1,43 +1,9 @@
-# sliced from game/monster_801B1C64.s (.text 0x801C4430-0x801EBFA0)
+# carved from game/monster_801C4430.s (.text 0x801C44A4-0x801C4564); band fn_801C4440+fn_801C4468 landed as C
 .include "macros.inc"
-.file "monster_8014A25C.s"
+.file "monster_801C4430_tail.s"
+
 .text
 .balign 4
-
-# sliced fn_801C4430 (.text 0x801C4430-0x801C4438) -> game/fn_801C4430.c
-# sliced fn_801C4438 (.text 0x801C4438-0x801C4440) -> game/fn_801C4438.c
-# .text:0x111E8 | 0x801C4440 | size: 0x28
-.fn fn_801C4440, global
-/* 801C4440 001C13A0  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 801C4444 001C13A4  7C 08 02 A6 */	mflr r0
-/* 801C4448 001C13A8  3C 60 80 2A */	lis r3, lbl_8029824C@ha
-/* 801C444C 001C13AC  90 01 00 14 */	stw r0, 0x14(r1)
-/* 801C4450 001C13B0  38 63 82 4C */	addi r3, r3, lbl_8029824C@l
-/* 801C4454 001C13B4  4B E4 7A AD */	bl fn_8000BF00
-/* 801C4458 001C13B8  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 801C445C 001C13BC  7C 08 03 A6 */	mtlr r0
-/* 801C4460 001C13C0  38 21 00 10 */	addi r1, r1, 0x10
-/* 801C4464 001C13C4  4E 80 00 20 */	blr
-.endfn fn_801C4440
-
-# .text:0x11210 | 0x801C4468 | size: 0x3C
-.fn fn_801C4468, global
-/* 801C4468 001C13C8  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 801C446C 001C13CC  7C 08 02 A6 */	mflr r0
-/* 801C4470 001C13D0  3C 80 80 2A */	lis r4, lbl_8029824C@ha
-/* 801C4474 001C13D4  90 01 00 14 */	stw r0, 0x14(r1)
-/* 801C4478 001C13D8  93 E1 00 0C */	stw r31, 0xc(r1)
-/* 801C447C 001C13DC  7C 7F 1B 78 */	mr r31, r3
-/* 801C4480 001C13E0  38 64 82 4C */	addi r3, r4, lbl_8029824C@l
-/* 801C4484 001C13E4  38 80 00 04 */	li r4, 0x4
-/* 801C4488 001C13E8  4B E4 86 69 */	bl fn_8000CAF0
-/* 801C448C 001C13EC  93 E3 00 3C */	stw r31, 0x3c(r3)
-/* 801C4490 001C13F0  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 801C4494 001C13F4  83 E1 00 0C */	lwz r31, 0xc(r1)
-/* 801C4498 001C13F8  7C 08 03 A6 */	mtlr r0
-/* 801C449C 001C13FC  38 21 00 10 */	addi r1, r1, 0x10
-/* 801C44A0 001C1400  4E 80 00 20 */	blr
-.endfn fn_801C4468
 
 # .text:0x1124C | 0x801C44A4 | size: 0xC0
 .fn fn_801C44A4, global
@@ -95,5 +61,3 @@
 /* 801C455C 001C14BC  38 21 00 20 */	addi r1, r1, 0x20
 /* 801C4560 001C14C0  4E 80 00 20 */	blr
 .endfn fn_801C44A4
-
-# sliced fn_801C4564 (.text 0x801C4564-0x801C4584) -> game/fn_801C4564.c

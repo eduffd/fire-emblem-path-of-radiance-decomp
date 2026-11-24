@@ -5045,8 +5045,11 @@ game/fn_801C4430.c:
 game/fn_801C4438.c:
 	.text       start:0x801C4438 end:0x801C4440
 
-game/monster_801C4430.s:
-	.text       start:0x801C4440 end:0x801C4564
+game/monster_801C4430_head.c:
+	.text       start:0x801C4440 end:0x801C44A4
+
+game/monster_801C4430_tail.s:
+	.text       start:0x801C44A4 end:0x801C4564
 
 game/fn_801C4564.c:
 	.text       start:0x801C4564 end:0x801C4584
