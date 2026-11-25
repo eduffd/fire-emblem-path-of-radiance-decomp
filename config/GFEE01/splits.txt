@@ -5228,7 +5228,7 @@ game/monster_801D2C30_head.s:
 game/monster_801D2C30_mid.c:
 	.text       start:0x801D2E40 end:0x801D2ED0
 
-game/monster_801D2C30_tail.s:
+game/monster_801D2C30_tail.cpp:
 	.text       start:0x801D2ED0 end:0x801D2FC0
 
 game/fn_801D2FC0.c:
