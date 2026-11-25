@@ -1,0 +1,20 @@
+/* game/fn_8017FE84.c: .text 0x8017FE84-0x8017FEF8 (0x74, 1 fn). */
+
+extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
+extern void fn_8000C070(void* arg0, int arg1);
+
+extern unsigned char lbl_802EF4C8[];
+
+void fn_8017FE84(void* arg0)
+{
+    fn_8013FF94(arg0, 0x81, 0);
+    fn_8013FF94(arg0, 0x82, 0);
+
+    switch (*(unsigned char*)(lbl_802EF4C8 + 8)) {
+    case 0x80:
+        fn_8000C070(arg0, 5);
+        break;
+    case 0x81:
+        break;
+    }
+}
