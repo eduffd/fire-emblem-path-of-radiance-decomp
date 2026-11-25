@@ -4651,7 +4651,10 @@ game/fn_8017FE84.c:
 	.text       start:0x8017FE84 end:0x8017FEF8
 
 game/monster_8017FEF8.s:
-	.text       start:0x8017FEF8 end:0x80180620
+	.text       start:0x8017FEF8 end:0x8018054C
+
+game/fn_8018054C.c:
+	.text       start:0x8018054C end:0x80180620
 
 game/fn_80180620.c:
 	.text       start:0x80180620 end:0x80180624
