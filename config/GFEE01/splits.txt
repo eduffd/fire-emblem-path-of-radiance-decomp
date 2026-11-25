@@ -579,7 +579,7 @@ game/btlanm_80036248.s:
 game/fn_80036834.c:
 	.text       start:0x80036834 end:0x800368C8
 
-game/btlanm_800368C8.s:
+game/btlanm_800368C8.c:
 	.text       start:0x800368C8 end:0x80036984
 
 game/fn_80036984.c:
