@@ -416,3 +416,8 @@ status = "parked"
 reason = "register coloring of {flag,h,res} webs: sit r15-r17, need r31/r30/r29; sizes already byte-equal 1080B; p16/p3work-merge/res2-recycle all correct"
 evidence = "DECISIONS row 1208 (park DolphinSDK/THPMovieEngine/fn_802555A0.s)"
 attempt = { variant = "w10-l2 y1 hhelp-retval: static __inline hhelp around h's def; res31,h30,flag29,work28+p3merge; raw 148; 1088B", verdict = "wip", row = 1284 }
+["game/gutil_8007386C.s"]
+status = "parked"
+reason = "mwcc always re-loads the byte-5 container between two separate char-bitfield assignments; the DOL's single-load chain (clrlwi+rlwimi into the same r0 with no intervening lbz) is only produced by a source shape where the second store consumes the first store's register home directly - chained assignment extracts the value instead (rlwinm r4), comma and variable-init spellings leave the reload in place; sibling functions in item_800195BC.s/8003A1E0.s/800BBD9C.s show the same two-statement reload pattern, so the DOL chain likely comes from one combined bitfield store expression the C spelling of which is still unknown"
+evidence = "DECISIONS row 1539 (park fn_8007386C)"
+wall = { class = "bitfield-store forwarding wall (register-home chain between paired bitfield assignments; register-assignment class)", rows = [1533], detail = "closest shape v3/v5-v8: 1 masked word diff at +0x38 (obj lbz r0,5(r30) vs dol clrlwi r0,r0,24), 316B, everything else byte-exact incl. loop, dispatch byte8 != 1 inversion, cmplwi word test; parked claim game/gutil_8007386C.s (.text 0x8007386C-0x800739A8); retry levers: single expression setting both bits ((a1->f = 0x00 mask spell via whole-byte store), struct assignment a1->byte5bits = (struct){...}, or a helper returning the container" }
