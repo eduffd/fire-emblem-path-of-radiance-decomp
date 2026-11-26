@@ -3007,7 +3007,13 @@ game/fn_800E8154.cpp:
 	.text       start:0x800E8154 end:0x800E81A0
 
 game/monster_800E7FB4.s:
-	.text       start:0x800E81A0 end:0x800E8888
+	.text       start:0x800E81A0 end:0x800E8488
+
+game/fn_800E8488.cpp:
+	.text       start:0x800E8488 end:0x800E8504
+
+game/monster_800E8504.s:
+	.text       start:0x800E8504 end:0x800E8888
 
 game/fn_800E8888.c:
 	.text       start:0x800E8888 end:0x800E88A8
