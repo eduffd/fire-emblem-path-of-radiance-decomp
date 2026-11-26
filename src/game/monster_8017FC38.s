@@ -4,24 +4,7 @@
 .text
 .balign 4
 
-# .text:0x1CA38 | 0x8017FC38 | size: 0x38
-.fn fn_8017FC38, global
-/* 8017FC38 0017CB98  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8017FC3C 0017CB9C  7C 08 02 A6 */	mflr r0
-/* 8017FC40 0017CBA0  38 80 00 81 */	li r4, 0x81
-/* 8017FC44 0017CBA4  38 A0 00 00 */	li r5, 0x0
-/* 8017FC48 0017CBA8  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8017FC4C 0017CBAC  4B FC 03 49 */	bl fn_8013FF94
-/* 8017FC50 0017CBB0  3C 80 80 33 */	lis r4, lbl_80330708@ha
-/* 8017FC54 0017CBB4  38 84 07 08 */	addi r4, r4, lbl_80330708@l
-/* 8017FC58 0017CBB8  80 84 00 AC */	lwz r4, 0xac(r4)
-/* 8017FC5C 0017CBBC  4B FB B1 15 */	bl fn_8013AD70
-/* 8017FC60 0017CBC0  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8017FC64 0017CBC4  7C 08 03 A6 */	mtlr r0
-/* 8017FC68 0017CBC8  38 21 00 10 */	addi r1, r1, 0x10
-/* 8017FC6C 0017CBCC  4E 80 00 20 */	blr
-.endfn fn_8017FC38
-
+# sliced fn_8017FC38 (.text 0x8017FC38-0x8017FC70) -> game/fn_8017FC38.c
 # .text:0x1CA70 | 0x8017FC70 | size: 0x114
 .fn fn_8017FC70, global
 /* 8017FC70 0017CBD0  94 21 FF E0 */	stwu r1, -0x20(r1)
