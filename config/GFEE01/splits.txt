@@ -151,7 +151,13 @@ game/fn_80006B18.s:
 	.text       start:0x80006B18 end:0x80006E8C
 
 game/render_80006E8C.s:
-	.text       start:0x80006E8C end:0x8001185C
+	.text       start:0x80006E8C end:0x800070C8
+
+game/render_800070C8_band.c:
+	.text       start:0x800070C8 end:0x80007124
+
+game/render_80007124.s:
+	.text       start:0x80007124 end:0x8001185C
 
 game/8001185C_band.c:
 	.text       start:0x8001185C end:0x80011968

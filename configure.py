@@ -528,6 +528,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_80006AF4.s"),
                 Object(Matching, "game/fn_80006B18.s"),
                 Object(Matching, "game/render_80006E8C.s"),
+                Object(Matching, "game/render_800070C8_band.c"),
+                Object(Matching, "game/render_80007124.s"),
                 Object(Matching, "game/8001185C_band.c"),
                 Object(Matching, "game/fn_8005A29C.c"),
                 Object(Matching, "game/fn_8005A2A8.c"),
