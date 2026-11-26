@@ -4097,8 +4097,11 @@ game/monster_8010FBD8.s:
 game/fn_801136EC.s:
 	.text       start:0x801136EC end:0x801137AC
 
+game/monster_801137AC_band.c:
+	.text       start:0x801137AC end:0x80113930
+
 game/monster_801137AC.s:
-	.text       start:0x801137AC end:0x8011B570
+	.text       start:0x80113930 end:0x8011B570
 
 game/fn_8011B570.c:
 	.text       start:0x8011B570 end:0x8011B574
