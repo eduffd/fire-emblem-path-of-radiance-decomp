@@ -4681,7 +4681,13 @@ game/monster_8017F86C_band.c:
 	.text       start:0x8017F86C end:0x8017F9D4
 
 game/monster_8017F9D4.s:
-	.text       start:0x8017F9D4 end:0x80180620
+	.text       start:0x8017F9D4 end:0x8017FC00
+
+game/fn_8017FC00.c:
+	.text       start:0x8017FC00 end:0x8017FC38
+
+game/monster_8017FC38.s:
+	.text       start:0x8017FC38 end:0x80180620
 
 game/fn_80180620.c:
 	.text       start:0x80180620 end:0x80180624
