@@ -151,7 +151,25 @@ game/fn_80006B18.s:
 	.text       start:0x80006B18 end:0x80006E8C
 
 game/render_80006E8C.s:
-	.text       start:0x80006E8C end:0x8001185C
+	.text       start:0x80006E8C end:0x800070C8
+
+game/render_800070C8_band.c:
+	.text       start:0x800070C8 end:0x80007124
+
+game/render_80007124.s:
+	.text       start:0x80007124 end:0x80007268
+
+game/render_80007268_band.c:
+	.text       start:0x80007268 end:0x800072B0
+
+game/render_800072B0.s:
+	.text       start:0x800072B0 end:0x80007340
+
+game/render_80007340_band.c:
+	.text       start:0x80007340 end:0x80007370
+
+game/render_80007370.s:
+	.text       start:0x80007370 end:0x8001185C
 
 game/8001185C_band.c:
 	.text       start:0x8001185C end:0x80011968
