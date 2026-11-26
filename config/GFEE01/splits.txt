@@ -6671,7 +6671,7 @@ DolphinSDK/THPMovieEngine/fn_80258488.s:
 DolphinSDK/THPMovieEngine/mov_80258530.c:
 	.text       start:0x80258530 end:0x80258888
 
-DolphinSDK/THPMovieEngine/fn_80258888.s:
+DolphinSDK/THPMovieEngine/fn_80258888.c:
 	.text       start:0x80258888 end:0x80258A98
 
 DolphinSDK/THPMovieEngine/mov_80258A98.c:
