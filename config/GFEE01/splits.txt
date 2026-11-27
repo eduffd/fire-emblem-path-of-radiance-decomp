@@ -5586,7 +5586,13 @@ game/801F31D0_band.c:
 	.text       start:0x801F31D0 end:0x801F3338
 
 game/monster_801F3338.s:
-	.text       start:0x801F3338 end:0x801F52A8
+	.text       start:0x801F3338 end:0x801F3CB0
+
+game/801F3CB0_band.c:
+	.text       start:0x801F3CB0 end:0x801F3E60
+
+game/monster_801F3E60.s:
+	.text       start:0x801F3E60 end:0x801F52A8
 
 game/801F52A8_band.c:
 	.text       start:0x801F52A8 end:0x801F5544
