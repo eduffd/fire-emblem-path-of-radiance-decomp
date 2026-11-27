@@ -863,6 +863,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/monster_800C9ABC.s"),
                 Object(Matching, "game/fn_800C9B6C.c", extra_cflags=["-opt", "level=2"]),
                 Object(Matching, "game/monster_800C9BC4.s"),
+                Object(Matching, "game/800CA018_band.c"),
+                Object(Matching, "game/monster_800CA18C.s"),
                 Object(Matching, "game/fn_800CA59C.c"),
                 Object(Matching, "game/fn_800CA5FC.c"),
                 Object(Matching, "game/fn_800CA61C.c"),

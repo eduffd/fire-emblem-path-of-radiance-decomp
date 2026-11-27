@@ -2427,7 +2427,13 @@ game/fn_800C9B6C.c:
 	.text       start:0x800C9B6C end:0x800C9BC4
 
 game/monster_800C9BC4.s:
-	.text       start:0x800C9BC4 end:0x800CA59C
+	.text       start:0x800C9BC4 end:0x800CA018
+
+game/800CA018_band.c:
+	.text       start:0x800CA018 end:0x800CA18C
+
+game/monster_800CA18C.s:
+	.text       start:0x800CA18C end:0x800CA59C
 
 game/fn_800CA59C.c:
 	.text       start:0x800CA59C end:0x800CA5FC
