@@ -3003,7 +3003,7 @@ game/800E7C80_band.c:
 game/fn_800E7C94.cpp:
 	.text       start:0x800E7C94 end:0x800E7D10
 
-game/monster_800E7C94.s:
+game/fn_800E7D10.cpp:
 	.text       start:0x800E7D10 end:0x800E7DA4
 
 game/fn_800E7DA4.cpp:
