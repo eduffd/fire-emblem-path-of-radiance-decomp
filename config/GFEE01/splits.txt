@@ -2144,14 +2144,8 @@ game/monster_800B49D0.s:
 game/800B6A30_band.c:
 	.text       start:0x800B6A30 end:0x800B6AA8
 
-game/monster_800B6AA8.s:
-	.text       start:0x800B6AA8 end:0x800B6B20
-
-game/800B6B20_band.c:
-	.text       start:0x800B6B20 end:0x800B6B94
-
 game/monster_800B6B94.c:
-	.text       start:0x800B6B94 end:0x800B6CD8
+	.text       start:0x800B6AA8 end:0x800B6CD8
 	.sdata2     start:0x80369CF8 end:0x80369D00
 
 game/data_80369D00.c:
