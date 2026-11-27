@@ -122,7 +122,7 @@ game/fn_800065B0.c:
 game/fn_80006608.s:
 	.text       start:0x80006608 end:0x80006650
 
-game/fn_80006650.s:
+game/fn_80006650.c:
 	.text       start:0x80006650 end:0x800066B4
 
 game/fn_800066B4.c:
