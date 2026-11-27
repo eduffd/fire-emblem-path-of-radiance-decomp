@@ -3370,7 +3370,10 @@ game/fn_800FE8E8.c:
 	.text       start:0x800FE8E8 end:0x800FE904
 
 game/monster_800FE904.s:
-	.text       start:0x800FE904 end:0x801032F8
+	.text       start:0x800FE904 end:0x8010329C
+
+game/monster_80103200_band.c:
+	.text       start:0x8010329C end:0x801032F8
 
 game/fn_801032F8.c:
 	.text       start:0x801032F8 end:0x80103320
