@@ -2582,7 +2582,7 @@ game/fn_800D7864.c:
 game/monster_800D7894_band.c:
 	.text       start:0x800D7894 end:0x800D7954
 
-game/monster_800D7864.s:
+game/monster_800D7864.c:
 	.text       start:0x800D7954 end:0x800D7C5C
 
 game/monster_800D7C5C_band.c:
