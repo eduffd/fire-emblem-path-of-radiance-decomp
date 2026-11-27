@@ -5252,8 +5252,11 @@ game/fn_801CD404.c:
 game/fn_801CD40C.c:
 	.text       start:0x801CD40C end:0x801CD414
 
+game/fn_801CD414.c:
+	.text       start:0x801CD414 end:0x801CD480
+
 game/monster_801CD3EC.s:
-	.text       start:0x801CD414 end:0x801CF5FC
+	.text       start:0x801CD480 end:0x801CF5FC
 
 game/fn_801CF5FC.c:
 	.text       start:0x801CF5FC end:0x801CF614
