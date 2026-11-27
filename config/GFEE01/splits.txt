@@ -2591,8 +2591,11 @@ game/monster_800D7C5C_band.c:
 game/fn_800D7D04.s:
 	.text       start:0x800D7D04 end:0x800D7E24
 
+game/fn_800D7E24.c:
+	.text       start:0x800D7E24 end:0x800D8030
+
 game/monster_800D7D04.s:
-	.text       start:0x800D7E24 end:0x800D8D94
+	.text       start:0x800D8030 end:0x800D8D94
 
 game/fn_800D8D94.c:
 	.text       start:0x800D8D94 end:0x800D8E14
