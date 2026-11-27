@@ -3261,7 +3261,7 @@ game/fn_800FA254.c:
 game/fn_800FA2B4.c:
 	.text       start:0x800FA2B4 end:0x800FA360
 
-game/monster_800FA2B4.s:
+game/monster_800FA2B4.c:
 	.text       start:0x800FA360 end:0x800FA5D4
 
 game/fn_800FA5D4.c:
