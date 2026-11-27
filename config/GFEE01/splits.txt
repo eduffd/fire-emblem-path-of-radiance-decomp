@@ -4957,7 +4957,7 @@ game/monster_8019D2FC.s:
 game/fn_8019DB28.c:
 	.text       start:0x8019DB28 end:0x8019DB68
 
-game/monster_8019DB68.s:
+game/monster_8019DB68.c:
 	.text       start:0x8019DB68 end:0x8019E4EC
 
 game/8019E4EC_band.c:
