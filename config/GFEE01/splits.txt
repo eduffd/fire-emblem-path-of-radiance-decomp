@@ -3105,7 +3105,7 @@ game/fn_800E9A94.c:
 game/fn_800E9AE4.c:
 	.text       start:0x800E9AE4 end:0x800E9B10
 
-game/monster_800E99E4.s:
+game/fn_800E9B10.c:
 	.text       start:0x800E9B10 end:0x800E9B80
 
 game/fn_800E9B80.c:
