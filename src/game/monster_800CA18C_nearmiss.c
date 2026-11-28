@@ -55,6 +55,36 @@
    between the in-place and grow branches, matching the original template's
    per-branch locals) which changes the interference graph wholesale;
    (b) with the trio flipped, rotate to r=4 via another dataflow split.
+
+   W41A RESULT (lane w41a, variants 1-6): the unshare lever (a) is TESTED and
+   NEGATIVE as a flip knob. Unshared grow trio (end2/src3/dest3) fixes the
+   structure - obj reaches 1040B size-exact and emits the DOL's load-to-
+   scratch + mr rX,r3 + add shape, killing the -1 word - and lifts the diff
+   194 -> 126 words, but does NOT flip the trio: the in-place cycle segment
+   re-rotates by one (end,dist,dest -> dist,dest,end; DOL wants dest,dist,end,
+   i.e. one dist/dest swap away) and the grow segment stays fully reversed
+   (end2,src3,dest3 vs DOL dest,src,end). The param cascade is untouched
+   (pos=r25 n=r26 value=r27 vec=r31 in every variant). Also proven INERT for
+   registers: pointer declaration order (frame-slot reverse-decl has no
+   register analog), grow statement order (dest3-first), and dest sharing
+   (mwcc live-range-splits the shared dest, so {dest shared, end/src per-path}
+   colors identically to full unshare); in-place dest=end before dist REGRESSES
+   (228 diffs, the dest=end copy folds and the schedule breaks); end-only
+   unshare REGRESSES to 1036B (with src shared the load folds again - the mr
+   word needs BOTH end and src as grow-local variables). Best known spelling =
+   full unshare, 126 words: pure coloring plus one NEW residual class - in all
+   six call blocks the obj schedules the stb aN byte store BEFORE the two
+   call-arg lwz loads where the DOL puts it after (3-word rotation per block,
+   ~18 words) and the grow prologue stores tmp.cap after the len/ptr loads
+   where the DOL stores before; both are scheduler choices that may be
+   coloring-emergent. Unshare space mapped: {S,S,S}=194d {U,U,U}=126d
+   {S,S,U}=194d {U,U,S}=126d (d = diff words, S/U = shared/unshared
+   dest,src,end). Remaining lever ideas: a knob that colors dest before the
+   params cascade (DOL color order dest,dist,end,vec,pos,n,value vs obj
+   pos,n,value,dist,dest,end,vec - same 25-31 window, start moved by 4), then
+   the r=4 rotation; consider whether the original is MW-STL template
+   instantiation source with per-branch block-scoped locals whose def order
+   differs from every spelling tried.
 */
 
 /* fn_800CA18C of game/monster_800CA18C.s: .text 0x800CA18C-0x800CA59C. */
@@ -91,6 +121,9 @@ void fn_800CA18C(void* arg0, char* pos, unsigned int n, char* value) {
     char* src;
     char* dest2;
     char* src2;
+    char* dest3;
+    char* src3;
+    char* end2;
     int dist;
     unsigned int off2;
     unsigned int off;
@@ -185,42 +218,42 @@ void fn_800CA18C(void* arg0, char* pos, unsigned int n, char* value) {
             fn_8022CF78();
         }
         tmp.ptr = newp;
-        end = *(char**)((char*)arg0 + 8) + *(unsigned int*)((char*)arg0 + 4) * 12;
-        src = *(char**)((char*)arg0 + 8);
-        dest = newp;
+        dest3 = newp;
+        end2 = *(char**)((char*)arg0 + 8) + *(unsigned int*)((char*)arg0 + 4) * 12;
+        src3 = *(char**)((char*)arg0 + 8);
         tmp.cap = newcap;
         flag4 = *(char*)&b4;
-        while (src < pos) {
-            if (dest != 0) {
-                *(unsigned int*)((char*)dest + 4) = *(unsigned int*)((char*)src + 4);
+        while (src3 < pos) {
+            if (dest3 != 0) {
+                *(unsigned int*)((char*)dest3 + 4) = *(unsigned int*)((char*)src3 + 4);
                 *(char*)&a4 = flag4;
-                fn_800CA728(dest, *(char**)((char*)src + 8), *(char**)((char*)src + 8) + *(unsigned int*)src, &c4, &a4);
+                fn_800CA728(dest3, *(char**)((char*)src3 + 8), *(char**)((char*)src3 + 8) + *(unsigned int*)src3, &c4, &a4);
             }
             tmp.len = tmp.len + 1;
-            src += 12;
-            dest += 12;
+            src3 += 12;
+            dest3 += 12;
         }
         flag5 = *(char*)&b5;
         while (n != 0) {
-            if (dest != 0) {
-                *(unsigned int*)((char*)dest + 4) = *(unsigned int*)((char*)value + 4);
+            if (dest3 != 0) {
+                *(unsigned int*)((char*)dest3 + 4) = *(unsigned int*)((char*)value + 4);
                 *(char*)&a5 = flag5;
-                fn_800CA728(dest, *(char**)((char*)value + 8), *(char**)((char*)value + 8) + *(unsigned int*)value, &c5, &a5);
+                fn_800CA728(dest3, *(char**)((char*)value + 8), *(char**)((char*)value + 8) + *(unsigned int*)value, &c5, &a5);
             }
             tmp.len = tmp.len + 1;
-            dest += 12;
+            dest3 += 12;
             n--;
         }
         flag6 = *(char*)&b6;
-        while (src < end) {
-            if (dest != 0) {
-                *(unsigned int*)((char*)dest + 4) = *(unsigned int*)((char*)src + 4);
+        while (src3 < end2) {
+            if (dest3 != 0) {
+                *(unsigned int*)((char*)dest3 + 4) = *(unsigned int*)((char*)src3 + 4);
                 *(char*)&a6 = flag6;
-                fn_800CA728(dest, *(char**)((char*)src + 8), *(char**)((char*)src + 8) + *(unsigned int*)src, &c6, &a6);
+                fn_800CA728(dest3, *(char**)((char*)src3 + 8), *(char**)((char*)src3 + 8) + *(unsigned int*)src3, &c6, &a6);
             }
             tmp.len = tmp.len + 1;
-            src += 12;
-            dest += 12;
+            src3 += 12;
+            dest3 += 12;
         }
         if ((void*)&tmp != arg0) {
             t = tmp.cap;
