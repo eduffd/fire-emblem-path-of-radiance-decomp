@@ -1553,8 +1553,23 @@ game/80072194_band.c:
 	.text       start:0x80072194 end:0x80072408
 
 game/gutil_80072408.s:
-	.text       start:0x80072408 end:0x80072C64
+	.text       start:0x80072408 end:0x800725F8
 	.ctors      start:0x80267AAC end:0x80267AB0
+
+game/gutil_80072408_band1.c:
+	.text       start:0x800725F8 end:0x80072810
+
+game/gutil_80072810.s:
+	.text       start:0x80072810 end:0x8007285C
+
+game/gutil_80072408_band2.c:
+	.text       start:0x8007285C end:0x80072A2C
+
+game/gutil_80072A2C.s:
+	.text       start:0x80072A2C end:0x80072A48
+
+game/gutil_80072408_band3.c:
+	.text       start:0x80072A48 end:0x80072C64
 
 game/fn_80072C64.c:
 	.text       start:0x80072C64 end:0x80072CB0
