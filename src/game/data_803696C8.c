@@ -1,4 +1,4 @@
-/* data_803696C8.c - game .sdata2 band fragment: .sdata2 0x803696c8-0x803697f0 (0x128).
+/* data_803696C8.c - game .sdata2 band fragment: .sdata2 0x803696c8-0x803697c8 (0x100).
    Fragment of game/data_803696C8.c after dance-home excisions (rows 1100/1455 carve campaign:
    magic words granted to their sole dance converters as placeholder homes). */
 
@@ -65,12 +65,4 @@ __declspec(section ".sdata2") u8 lbl_803697B0[8] __attribute__((aligned(8))) = {
 __declspec(section ".sdata2") u8 lbl_803697B8[4] __attribute__((aligned(4))) = {0x42, 0x20, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_803697BC[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
 __declspec(section ".sdata2") u8 lbl_803697C0[4] __attribute__((aligned(4))) = {0x40, 0x40, 0x00, 0x00};
-__declspec(section ".sdata2") u8 gap_803697C4[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803697C8[8] __attribute__((aligned(8))) = {0x43, 0x30, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803697D0[8] __attribute__((aligned(8))) = {0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803697D8[4] __attribute__((aligned(4))) = {0xFF, 0xFF, 0xFF, 0xFF};
-__declspec(section ".sdata2") u8 lbl_803697DC[4] __attribute__((aligned(4))) = {0x43, 0xFA, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803697E0[4] __attribute__((aligned(4))) = {0xC3, 0x7F, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803697E4[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
-__declspec(section ".sdata2") u8 lbl_803697E8[4] __attribute__((aligned(4))) = {0xC3, 0x48, 0x00, 0x00};
-__declspec(section ".sdata2") u8 gap_803697EC[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
+__declspec(section ".sdata2") u8 lbl_803697C4[4] __attribute__((aligned(4))) = {0x00, 0x00, 0x00, 0x00};
