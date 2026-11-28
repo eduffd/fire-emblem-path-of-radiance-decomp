@@ -15185,6 +15185,7 @@ lbl_803697B0 = .sdata2:0x803697B0; // type:object size:0x8 align:8 data:double
 lbl_803697B8 = .sdata2:0x803697B8; // type:object size:0x4 align:4 data:float
 lbl_803697BC = .sdata2:0x803697BC; // type:object size:0x4 align:4 data:float
 lbl_803697C0 = .sdata2:0x803697C0; // type:object size:0x4 align:4 data:float
+lbl_803697C4 = .sdata2:0x803697C4; // type:object size:0x4 align:4 data:float
 lbl_803697C8 = .sdata2:0x803697C8; // type:object size:0x8 align:8 data:double
 lbl_803697D0 = .sdata2:0x803697D0; // type:object size:0x8 align:4 data:float
 lbl_803697D8 = .sdata2:0x803697D8; // type:object size:0x4 data:4byte

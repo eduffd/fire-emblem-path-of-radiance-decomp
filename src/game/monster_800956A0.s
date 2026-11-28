@@ -1,5 +1,11 @@
 # sliced from game/monster_80093088.s (.text 0x800956A0-0x800958A4)
 .include "macros.inc"
+
+# dance-home alias: the magic word at 0x803697C8 is owned (byte-emitting) by the
+# monster_8009822C.c grant; this absolute symbol lets parked readers resolve it
+# without owning bytes (rows 1100/1455 grant mechanism)
+.globl lbl_803697C8
+lbl_803697C8 = 0x803697C8
 .file "monster_8007C5E4.s"
 .text
 .balign 4
@@ -83,7 +89,7 @@
 /* 800957A0 00092700  7C 84 07 74 */	extsb r4, r4
 /* 800957A4 00092704  90 61 00 08 */	stw r3, 0x8(r1)
 /* 800957A8 00092708  7C 00 07 74 */	extsb r0, r0
-/* 800957AC 0009270C  C8 82 8C 68 */	lfd f4, lbl_803697C8@sda21(r0)
+/* 800957AC 0009270C  C8 82 8C 68 */	lfd f4, lbl_803697C4@sda21+4(r0)
 /* 800957B0 00092710  6C 84 80 00 */	xoris r4, r4, 0x8000
 /* 800957B4 00092714  90 61 00 10 */	stw r3, 0x10(r1)
 /* 800957B8 00092718  6C 00 80 00 */	xoris r0, r0, 0x8000
@@ -104,7 +110,7 @@
 /* 800957F0 00092750  3C 00 43 30 */	lis r0, 0x4330
 /* 800957F4 00092754  90 81 00 14 */	stw r4, 0x14(r1)
 /* 800957F8 00092758  3C 60 80 33 */	lis r3, lbl_80330708@ha
-/* 800957FC 0009275C  C8 82 8C 68 */	lfd f4, lbl_803697C8@sda21(r0)
+/* 800957FC 0009275C  C8 82 8C 68 */	lfd f4, lbl_803697C4@sda21+4(r0)
 /* 80095800 00092760  38 63 07 08 */	addi r3, r3, lbl_80330708@l
 /* 80095804 00092764  90 01 00 10 */	stw r0, 0x10(r1)
 /* 80095808 00092768  C8 01 00 10 */	lfd f0, 0x10(r1)
