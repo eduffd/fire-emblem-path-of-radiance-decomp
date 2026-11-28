@@ -2844,7 +2844,13 @@ game/fn_800DF724.c:
 	.text       start:0x800DF724 end:0x800DF7A0
 
 game/monster_800DF724.s:
-	.text       start:0x800DF7A0 end:0x800E01C8
+	.text       start:0x800DF7A0 end:0x800DFFB8
+
+game/monster_800DF724_band.c:
+	.text       start:0x800DFFB8 end:0x800E0020
+
+game/monster_800E0020.s:
+	.text       start:0x800E0020 end:0x800E01C8
 
 game/fn_800E01C8.c:
 	.text       start:0x800E01C8 end:0x800E01EC
