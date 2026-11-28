@@ -3163,7 +3163,13 @@ game/fn_800EA7CC.c:
 	.text       start:0x800EA7CC end:0x800EA808
 
 game/monster_800EA808.s:
-	.text       start:0x800EA808 end:0x800EB210
+	.text       start:0x800EA808 end:0x800EB028
+
+game/monster_800EB028_band.c:
+	.text       start:0x800EB028 end:0x800EB10C
+
+game/monster_800EB10C.s:
+	.text       start:0x800EB10C end:0x800EB210
 
 game/fn_800EB210.c:
 	.text       start:0x800EB210 end:0x800EB258
