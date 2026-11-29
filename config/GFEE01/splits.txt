@@ -1683,14 +1683,8 @@ game/monster_8007D0C0.s:
 game/8007D270_band.c:
 	.text       start:0x8007D270 end:0x8007D638
 
-game/monster_8007D638.s:
-	.text       start:0x8007D638 end:0x8007D7E8
-
-game/fn_8007D7E8.c:
-	.text       start:0x8007D7E8 end:0x8007D7F8
-
-game/8007D7F8_band.c:
-	.text       start:0x8007D7F8 end:0x8007DAB4
+game/monster_8007D638.c:
+	.text       start:0x8007D638 end:0x8007DAB4
 	.sdata2     start:0x80369470 end:0x80369478
 
 game/data_80369478.c:
