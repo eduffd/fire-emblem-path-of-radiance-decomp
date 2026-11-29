@@ -2251,7 +2251,7 @@ game/800B6F10_band.c:
 game/800B72CC_band.c:
 	.text       start:0x800B72CC end:0x800B74AC
 
-game/monster_800B74AC.s:
+game/monster_800B74AC.c:
 	.text       start:0x800B74AC end:0x800B7658
 
 game/800B7658_band.c:
