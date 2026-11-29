@@ -2565,8 +2565,11 @@ game/fn_800D6874.c:
 game/fn_800D6878.c:
 	.text       start:0x800D6878 end:0x800D6898
 
-game/monster_800D6878.s:
-	.text       start:0x800D6898 end:0x800D6A84
+game/monster_800D6898.s:
+	.text       start:0x800D6898 end:0x800D697C
+
+game/fn_800D697C.c:
+	.text       start:0x800D697C end:0x800D6A84
 
 game/fn_800D6A84.c:
 	.text       start:0x800D6A84 end:0x800D6AB4
