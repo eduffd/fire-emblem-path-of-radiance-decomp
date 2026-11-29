@@ -4611,7 +4611,7 @@ game/monster_80151300.c:
 game/fn_801513A0.c:
 	.text       start:0x801513A0 end:0x801513EC
 
-game/monster_801513EC.s:
+game/monster_801513EC.c:
 	.text       start:0x801513EC end:0x801515AC
 
 game/fn_801515AC.c:
