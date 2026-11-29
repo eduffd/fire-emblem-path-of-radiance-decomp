@@ -4647,7 +4647,7 @@ game/fn_80151948.c:
 game/fn_801519C0.c:
 	.text       start:0x801519C0 end:0x801519EC
 
-game/monster_801519EC.s:
+game/monster_801519EC.c:
 	.text       start:0x801519EC end:0x80151CE0
 
 game/fn_80151CE0.c:
