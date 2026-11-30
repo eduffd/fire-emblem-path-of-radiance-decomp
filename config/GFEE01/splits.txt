@@ -2396,7 +2396,13 @@ game/800B7828_band.c:
 	.text       start:0x800B7828 end:0x800B7A80
 
 game/monster_800B7A80.s:
-	.text       start:0x800B7A80 end:0x800B8108
+	.text       start:0x800B7A80 end:0x800B7C04
+
+game/monster_800B7C04_band.c:
+	.text       start:0x800B7C04 end:0x800B7C4C
+
+game/monster_800B7C4C.s:
+	.text       start:0x800B7C4C end:0x800B8108
 
 game/monster_800B8108_band.c:
 	.text       start:0x800B8108 end:0x800B82D8
