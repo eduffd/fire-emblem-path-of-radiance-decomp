@@ -5,7 +5,7 @@
 # BMap/gutil tail fragment (0x80073394..0x8007C534, 37280B, 172 functions) plus its .ctors entry 0x80267AB4..0x80267AB8. Hand assembly composed from three dtk auto fragments in address order:
 # auto_03_80073394_text, auto_fn_80073E70_text (which also owns the .ctors slot), auto_03_80074370_text. Stranded .data/.rodata tables and strings stay extern to the shared blobs (auto_06_80267B60_rodata, auto_07_802832E0_data). InitBMapObjectRegistry is renamed from fn_80073E70: the .ctors-registered initializer that builds the BMap object registry (handler records lbl_80288510.. series, name-string table lbl_8026BE40 family, __register_global_object, sda21 root lbl_80367474) — same family as InitBMapHandlerTables. Reversal to C is future work.
 
-# 0x80073CE4..0x8007C534 | size: 0x8850 (residual; original span 0x80073394..0x8007C534, 0x91A0)
+# 0x80073E70..0x8007C534 | size: 0x86C0 (residual; original span 0x80073394..0x8007C534, 0x91A0)
 .text
 .balign 4
 
@@ -15,126 +15,8 @@
 # sliced fn_800739A8/739E8/73A3C (.text 0x800739A8-0x80073A60) -> game/800739A8_band.c
 # sliced fn_80073A60 (.text 0x80073A60-0x80073B74) -> game/gutil_80073A60.s
 # sliced fn_80073B74/73BB8/73BE4/73C14/73C44/73C74/73CA4 (.text 0x80073B74-0x80073CE4) -> game/80073B74_band.c
+# sliced fn_80073CE4/73DA4/73DD4/73E04/73E34 (.text 0x80073CE4-0x80073E70) -> game/80073CE4_band.c
 
-# .text:0x950 | 0x80073CE4 | size: 0xC0
-.fn fn_80073CE4, global
-/* 80073CE4 00070C44  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 80073CE8 00070C48  7C 08 02 A6 */	mflr r0
-/* 80073CEC 00070C4C  3C 80 80 2F */	lis r4, lbl_802EF4C8@ha
-/* 80073CF0 00070C50  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80073CF4 00070C54  93 E1 00 0C */	stw r31, 0xc(r1)
-/* 80073CF8 00070C58  3B E0 00 00 */	li r31, 0x0
-/* 80073CFC 00070C5C  93 C1 00 08 */	stw r30, 0x8(r1)
-/* 80073D00 00070C60  7C 7E 1B 78 */	mr r30, r3
-/* 80073D04 00070C64  38 64 F4 C8 */	addi r3, r4, lbl_802EF4C8@l
-/* 80073D08 00070C68  38 80 00 09 */	li r4, 0x9
-/* 80073D0C 00070C6C  80 63 00 00 */	lwz r3, 0x0(r3)
-/* 80073D10 00070C70  38 63 01 BC */	addi r3, r3, 0x1bc
-/* 80073D14 00070C74  48 09 1E AD */	bl fn_80105BC0
-/* 80073D18 00070C78  54 60 06 3F */	clrlwi. r0, r3, 24
-/* 80073D1C 00070C7C  41 82 00 0C */	beq .L_80073D28
-/* 80073D20 00070C80  63 E0 00 01 */	ori r0, r31, 0x1
-/* 80073D24 00070C84  54 1F 06 3E */	clrlwi r31, r0, 24
-.L_80073D28:
-/* 80073D28 00070C88  3C 60 80 2F */	lis r3, lbl_802EF4C8@ha
-/* 80073D2C 00070C8C  38 63 F4 C8 */	addi r3, r3, lbl_802EF4C8@l
-/* 80073D30 00070C90  80 63 00 00 */	lwz r3, 0x0(r3)
-/* 80073D34 00070C94  48 01 E0 41 */	bl fn_80091D74
-/* 80073D38 00070C98  54 60 06 3F */	clrlwi. r0, r3, 24
-/* 80073D3C 00070C9C  41 82 00 0C */	beq .L_80073D48
-/* 80073D40 00070CA0  63 E0 00 02 */	ori r0, r31, 0x2
-/* 80073D44 00070CA4  54 1F 06 3E */	clrlwi r31, r0, 24
-.L_80073D48:
-/* 80073D48 00070CA8  57 E0 06 3E */	clrlwi r0, r31, 24
-/* 80073D4C 00070CAC  2C 00 00 03 */	cmpwi r0, 0x3
-/* 80073D50 00070CB0  41 82 00 0C */	beq .L_80073D5C
-/* 80073D54 00070CB4  40 80 00 24 */	bge .L_80073D78
-/* 80073D58 00070CB8  48 00 00 20 */	b .L_80073D78
-.L_80073D5C:
-/* 80073D5C 00070CBC  3C 60 80 2F */	lis r3, lbl_802EF4C8@ha
-/* 80073D60 00070CC0  38 63 F4 C8 */	addi r3, r3, lbl_802EF4C8@l
-/* 80073D64 00070CC4  80 63 00 00 */	lwz r3, 0x0(r3)
-/* 80073D68 00070CC8  4B FC 83 F5 */	bl fn_8003C15C
-/* 80073D6C 00070CCC  7F C3 F3 78 */	mr r3, r30
-/* 80073D70 00070CD0  4B F9 88 9D */	bl fn_8000C60C
-/* 80073D74 00070CD4  48 00 00 18 */	b .L_80073D8C
-.L_80073D78:
-/* 80073D78 00070CD8  3C 60 80 2F */	lis r3, lbl_802EF4C8@ha
-/* 80073D7C 00070CDC  7F C4 F3 78 */	mr r4, r30
-/* 80073D80 00070CE0  38 63 F4 C8 */	addi r3, r3, lbl_802EF4C8@l
-/* 80073D84 00070CE4  80 63 00 00 */	lwz r3, 0x0(r3)
-/* 80073D88 00070CE8  48 10 FE 5D */	bl fn_80183BE4
-.L_80073D8C:
-/* 80073D8C 00070CEC  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 80073D90 00070CF0  83 E1 00 0C */	lwz r31, 0xc(r1)
-/* 80073D94 00070CF4  83 C1 00 08 */	lwz r30, 0x8(r1)
-/* 80073D98 00070CF8  7C 08 03 A6 */	mtlr r0
-/* 80073D9C 00070CFC  38 21 00 10 */	addi r1, r1, 0x10
-/* 80073DA0 00070D00  4E 80 00 20 */	blr
-.endfn fn_80073CE4
-# .text:0xA10 | 0x80073DA4 | size: 0x30
-.fn fn_80073DA4, global
-/* 80073DA4 00070D04  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 80073DA8 00070D08  7C 08 02 A6 */	mflr r0
-/* 80073DAC 00070D0C  3C A0 80 31 */	lis r5, lbl_80311F60@ha
-/* 80073DB0 00070D10  7C 64 1B 78 */	mr r4, r3
-/* 80073DB4 00070D14  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80073DB8 00070D18  38 65 1F 60 */	addi r3, r5, lbl_80311F60@l
-/* 80073DBC 00070D1C  38 A0 00 00 */	li r5, 0x0
-/* 80073DC0 00070D20  4B FB 05 D9 */	bl fn_80024398
-/* 80073DC4 00070D24  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 80073DC8 00070D28  7C 08 03 A6 */	mtlr r0
-/* 80073DCC 00070D2C  38 21 00 10 */	addi r1, r1, 0x10
-/* 80073DD0 00070D30  4E 80 00 20 */	blr
-.endfn fn_80073DA4
-# .text:0xA40 | 0x80073DD4 | size: 0x30
-.fn fn_80073DD4, global
-/* 80073DD4 00070D34  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 80073DD8 00070D38  7C 08 02 A6 */	mflr r0
-/* 80073DDC 00070D3C  3C A0 80 31 */	lis r5, lbl_80311F50@ha
-/* 80073DE0 00070D40  7C 64 1B 78 */	mr r4, r3
-/* 80073DE4 00070D44  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80073DE8 00070D48  38 65 1F 50 */	addi r3, r5, lbl_80311F50@l
-/* 80073DEC 00070D4C  38 A0 00 00 */	li r5, 0x0
-/* 80073DF0 00070D50  4B FB 05 A9 */	bl fn_80024398
-/* 80073DF4 00070D54  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 80073DF8 00070D58  7C 08 03 A6 */	mtlr r0
-/* 80073DFC 00070D5C  38 21 00 10 */	addi r1, r1, 0x10
-/* 80073E00 00070D60  4E 80 00 20 */	blr
-.endfn fn_80073DD4
-# .text:0xA70 | 0x80073E04 | size: 0x30
-.fn fn_80073E04, global
-/* 80073E04 00070D64  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 80073E08 00070D68  7C 08 02 A6 */	mflr r0
-/* 80073E0C 00070D6C  3C A0 80 31 */	lis r5, lbl_80311F40@ha
-/* 80073E10 00070D70  7C 64 1B 78 */	mr r4, r3
-/* 80073E14 00070D74  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80073E18 00070D78  38 65 1F 40 */	addi r3, r5, lbl_80311F40@l
-/* 80073E1C 00070D7C  38 A0 00 00 */	li r5, 0x0
-/* 80073E20 00070D80  4B FB 05 79 */	bl fn_80024398
-/* 80073E24 00070D84  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 80073E28 00070D88  7C 08 03 A6 */	mtlr r0
-/* 80073E2C 00070D8C  38 21 00 10 */	addi r1, r1, 0x10
-/* 80073E30 00070D90  4E 80 00 20 */	blr
-.endfn fn_80073E04
-# .text:0xAA0 | 0x80073E34 | size: 0x3C
-.fn fn_80073E34, global
-/* 80073E34 00070D94  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 80073E38 00070D98  7C 08 02 A6 */	mflr r0
-/* 80073E3C 00070D9C  3C 80 80 2F */	lis r4, lbl_802EF4C8@ha
-/* 80073E40 00070DA0  38 A0 00 00 */	li r5, 0x0
-/* 80073E44 00070DA4  90 01 00 14 */	stw r0, 0x14(r1)
-/* 80073E48 00070DA8  38 84 F4 C8 */	addi r4, r4, lbl_802EF4C8@l
-/* 80073E4C 00070DAC  38 00 00 00 */	li r0, 0x0
-/* 80073E50 00070DB0  98 04 00 08 */	stb r0, 0x8(r4)
-/* 80073E54 00070DB4  7C 64 1B 78 */	mr r4, r3
-/* 80073E58 00070DB8  38 6D 86 74 */	li r3, lbl_80367414@sda21
-/* 80073E5C 00070DBC  4B FB 05 3D */	bl fn_80024398
-/* 80073E60 00070DC0  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 80073E64 00070DC4  7C 08 03 A6 */	mtlr r0
-/* 80073E68 00070DC8  38 21 00 10 */	addi r1, r1, 0x10
-/* 80073E6C 00070DCC  4E 80 00 20 */	blr
-.endfn fn_80073E34
 # .text:0x0 | 0x80073E70 | size: 0x500
 .fn InitBMapObjectRegistry, global
 /* 80073E70 00070DD0  94 21 FF B0 */	stwu r1, -0x50(r1)

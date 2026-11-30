@@ -1638,8 +1638,11 @@ game/gutil_80073A60.s:
 game/80073B74_band.c:
 	.text       start:0x80073B74 end:0x80073CE4
 
+game/80073CE4_band.c:
+	.text       start:0x80073CE4 end:0x80073E70
+
 game/gutil_80073394.s:
-	.text       start:0x80073CE4 end:0x8007C534
+	.text       start:0x80073E70 end:0x8007C534
 	.ctors      start:0x80267AB4 end:0x80267AB8
 
 game/fn_8007C534.c:
