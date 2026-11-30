@@ -1526,7 +1526,31 @@ game/fn_80069F04.c:
 	.text       start:0x80069F04 end:0x80069F2C
 
 game/gutil_80069F04.s:
-	.text       start:0x80069F2C end:0x80070EDC
+	.text       start:0x80069F2C end:0x8006F00C
+
+game/gutil_80069F04_band1.c:
+	.text       start:0x8006F00C end:0x8006F020
+
+game/gutil_80069F04_res1.s:
+	.text       start:0x8006F020 end:0x8006F2B8
+
+game/gutil_80069F04_band2.c:
+	.text       start:0x8006F2B8 end:0x8006F2F0
+
+game/gutil_80069F04_res2.s:
+	.text       start:0x8006F2F0 end:0x8006F370
+
+game/gutil_80069F04_band3.c:
+	.text       start:0x8006F370 end:0x8006F398
+
+game/gutil_80069F04_res3.s:
+	.text       start:0x8006F398 end:0x8006F514
+
+game/gutil_80069F04_band4.c:
+	.text       start:0x8006F514 end:0x8006F54C
+
+game/gutil_8006F54C.s:
+	.text       start:0x8006F54C end:0x80070EDC
 
 game/fn_80070EDC.c:
 	.text       start:0x80070EDC end:0x80070EE0
