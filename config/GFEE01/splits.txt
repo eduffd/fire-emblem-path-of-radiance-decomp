@@ -2490,7 +2490,19 @@ game/monster_800C0980_band.c:
 	.text       start:0x800C0980 end:0x800C0CDC
 
 game/monster_800C0CDC.s:
-	.text       start:0x800C0CDC end:0x800C273C
+	.text       start:0x800C0CDC end:0x800C0EEC
+
+game/monster_800C0EEC_band.c:
+	.text       start:0x800C0EEC end:0x800C0F94
+
+game/monster_800C0F94.s:
+	.text       start:0x800C0F94 end:0x800C1010
+
+game/monster_800C1010_band.c:
+	.text       start:0x800C1010 end:0x800C10D4
+
+game/monster_800C10D4.s:
+	.text       start:0x800C10D4 end:0x800C273C
 
 game/monster_800C273C_band.c:
 	.text       start:0x800C273C end:0x800C2750
