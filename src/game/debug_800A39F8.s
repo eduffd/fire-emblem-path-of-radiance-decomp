@@ -11,54 +11,6 @@
 # that also holds 山元, N/A, DefaultMenuItem, なし/プレイヤー/ＣＰ, and language names.
 # Reversal to C is future work.
 
-# 0x800A39F8..0x800A9384 | size: 0x598C
-.text
-.balign 4
-
-# .text:0x0 | 0x800A39F8 | size: 0xC
-.fn fn_800A39F8, global
-/* 800A39F8 000A0958  3C 60 80 27 */	lis r3, lbl_8026E168@ha
-/* 800A39FC 000A095C  38 63 E1 68 */	addi r3, r3, lbl_8026E168@l
-/* 800A3A00 000A0960  4E 80 00 20 */	blr
-.endfn fn_800A39F8
-
-# .text:0xC | 0x800A3A04 | size: 0x2C
-.fn fn_800A3A04, global
-/* 800A3A04 000A0964  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800A3A08 000A0968  7C 08 02 A6 */	mflr r0
-/* 800A3A0C 000A096C  38 6D 8A 04 */	li r3, lbl_803677A4@sda21
-/* 800A3A10 000A0970  38 A0 00 00 */	li r5, 0x0
-/* 800A3A14 000A0974  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800A3A18 000A0978  4B F8 09 81 */	bl fn_80024398
-/* 800A3A1C 000A097C  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800A3A20 000A0980  38 60 00 00 */	li r3, 0x0
-/* 800A3A24 000A0984  7C 08 03 A6 */	mtlr r0
-/* 800A3A28 000A0988  38 21 00 10 */	addi r1, r1, 0x10
-/* 800A3A2C 000A098C  4E 80 00 20 */	blr
-.endfn fn_800A3A04
-
-# .text:0x38 | 0x800A3A30 | size: 0x10
-.fn MenuString_FaceTest, global
-/* 800A3A30 000A0990  3C 60 80 27 */	lis r3, lbl_8026E168@ha
-/* 800A3A34 000A0994  38 63 E1 68 */	addi r3, r3, lbl_8026E168@l
-/* 800A3A38 000A0998  38 63 00 2E */	addi r3, r3, 0x2e
-/* 800A3A3C 000A099C  4E 80 00 20 */	blr
-.endfn MenuString_FaceTest
-
-# .text:0x48 | 0x800A3A40 | size: 0x28
-.fn fn_800A3A40, global
-/* 800A3A40 000A09A0  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 800A3A44 000A09A4  7C 08 02 A6 */	mflr r0
-/* 800A3A48 000A09A8  7C 83 23 78 */	mr r3, r4
-/* 800A3A4C 000A09AC  90 01 00 14 */	stw r0, 0x14(r1)
-/* 800A3A50 000A09B0  4B FD 5D DD */	bl fn_8007982C
-/* 800A3A54 000A09B4  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 800A3A58 000A09B8  38 60 00 00 */	li r3, 0x0
-/* 800A3A5C 000A09BC  7C 08 03 A6 */	mtlr r0
-/* 800A3A60 000A09C0  38 21 00 10 */	addi r1, r1, 0x10
-/* 800A3A64 000A09C4  4E 80 00 20 */	blr
-.endfn fn_800A3A40
-
 # .text:0x70 | 0x800A3A68 | size: 0x128
 .fn fn_800A3A68, global
 /* 800A3A68 000A09C8  94 21 FF E0 */	stwu r1, -0x20(r1)
