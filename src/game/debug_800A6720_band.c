@@ -1,0 +1,118 @@
+/* Fourteen-function band of game/debug_800A39F8.s: .text 0x800A6720-0x800A6B44. */
+
+extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char lbl_80330EAC[0xCC4];
+extern unsigned char lbl_8028C750[0xA8];
+extern void fn_801A75DC(void*, void*, int);
+extern void fn_801A4714(void*, int);
+extern void fn_801A47B0(void*, int, int);
+extern void fn_801044C4(void*);
+extern void fn_8010446C(void*);
+extern void fn_8019CA24(void*, int);
+extern void fn_8019CA6C(void*, int);
+extern void fn_8019C994(void*, int);
+extern void fn_8019C9DC(void*, int);
+extern char fn_8003B2D0(void);
+extern void* fn_8000C0C0(void*);
+extern void fn_8000C070(void*, int);
+extern void fn_8000BF00(void*);
+extern void fn_8000CAF0(void*, int);
+
+typedef struct MenuBits {
+    unsigned char mode:3;
+    unsigned char flags:5;
+} MenuBits;
+
+int fn_800A6720(void* arg0) {
+    void* base = *(void**)lbl_802EF4C8;
+    fn_801A75DC(lbl_80330EAC, base, -1);
+    fn_801A4714(lbl_80330EAC, lbl_802EF4C8[0xa]);
+    ((MenuBits*)&lbl_80330EAC[0x1a6])->mode = 7;
+    fn_8019CA24(arg0, 0);
+    return 1;
+}
+
+void fn_800A67A4(void) {
+    fn_801044C4((char*)*(void**)lbl_802EF4C8 + 0x1a4);
+}
+
+int fn_800A67D4(void* arg0) {
+    void* base = *(void**)lbl_802EF4C8;
+    fn_801A75DC(lbl_80330EAC, base, -1);
+    fn_801A4714(lbl_80330EAC, lbl_802EF4C8[0xa]);
+    fn_8010446C((char*)lbl_80330EAC + 0x1a4);
+    fn_8019CA6C(arg0, 0);
+    return 1;
+}
+
+int fn_800A6850(void* arg0) {
+    return ((*(unsigned char*)((char*)arg0 + 0x1a4) >> 5) & 7) != 0;
+}
+
+int fn_800A6868(void* arg0) {
+    void* base = *(void**)lbl_802EF4C8;
+    fn_801A75DC(lbl_80330EAC, base, -1);
+    fn_801A47B0(lbl_80330EAC, lbl_802EF4C8[0xa], 0x7f);
+    fn_8019C994(arg0, 0);
+    return 1;
+}
+
+int fn_800A68D8(void* arg0) {
+    char c = *(char*)((char*)arg0 + 0x1a8);
+    return c < fn_8003B2D0();
+}
+
+int fn_800A6920(void* arg0) {
+    void* base = *(void**)lbl_802EF4C8;
+    fn_801A75DC(lbl_80330EAC, base, -1);
+    fn_801A47B0(lbl_80330EAC, lbl_802EF4C8[0xa], 0xa);
+    fn_8019C9DC(arg0, 0);
+    return 1;
+}
+
+int fn_800A6990(void* arg0) {
+    char c = *(char*)((char*)arg0 + 0x1a8);
+    return c < fn_8003B2D0();
+}
+
+int fn_800A69D8(int* arg0, int* arg1) {
+    void* s = fn_8000C0C0(lbl_8028C750);
+    if (s != 0) {
+        *arg0 = *(short*)((char*)s + 0x44);
+        *arg1 = *(short*)((char*)s + 0x46);
+        return 1;
+    }
+    return 0;
+}
+
+void fn_800A6A3C(void) {
+    void* s = fn_8000C0C0(lbl_8028C750);
+    if (s != 0) {
+        fn_8000C070(s, 7);
+    }
+}
+
+void fn_800A6A74(void) {
+    void* s = fn_8000C0C0(lbl_8028C750);
+    if (s != 0) {
+        fn_8000C070(s, 6);
+    }
+}
+
+void fn_800A6AAC(void) {
+    void* s = fn_8000C0C0(lbl_8028C750);
+    if (s != 0) {
+        fn_8000C070(s, 5);
+    }
+}
+
+void fn_800A6AE4(void) {
+    void* s = fn_8000C0C0(lbl_8028C750);
+    if (s != 0) {
+        fn_8000C070(s, 4);
+    }
+}
+
+void fn_800A6B1C(void) {
+    fn_8000BF00(lbl_8028C750);
+}
