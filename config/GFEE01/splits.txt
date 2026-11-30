@@ -2198,7 +2198,13 @@ game/debug_800A6720_band.c:
 	.text       start:0x800A6720 end:0x800A6B44
 
 game/debug_800A6B44.s:
-	.text       start:0x800A6B44 end:0x800A9384
+	.text       start:0x800A6B44 end:0x800A9088
+
+game/debug_800A9088_band.c:
+	.text       start:0x800A9088 end:0x800A90E4
+
+game/debug_800A90E4.s:
+	.text       start:0x800A90E4 end:0x800A9384
 
 game/monster_800A9384.s:
 	.text       start:0x800A9384 end:0x800A9488
