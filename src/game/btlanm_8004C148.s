@@ -1,31 +1,11 @@
-# sliced from game/btlanm_8004B110.s (.text 0x8004B588-0x800535B0)
 .include "macros.inc"
-.file "auto_03_800330F8_text"
+.file "btlanm_8004C148.s"
+
+# 0x8004C148..0x800535B0 | size: 0x7468
 .text
 .balign 4
 
-# .text:0x19010 | 0x8004C108 | size: 0x40
-.fn fn_8004C108, global
-/* 8004C108 00049068  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8004C10C 0004906C  7C 08 02 A6 */	mflr r0
-/* 8004C110 00049070  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8004C114 00049074  88 0D 85 1C */	lbz r0, lbl_803672BC@sda21(r0)
-/* 8004C118 00049078  28 00 00 00 */	cmplwi r0, 0x0
-/* 8004C11C 0004907C  41 82 00 1C */	beq .L_8004C138
-/* 8004C120 00049080  3C 80 80 05 */	lis r4, fn_8004C148@ha
-/* 8004C124 00049084  38 60 00 02 */	li r3, 0x2
-/* 8004C128 00049088  38 A4 C1 48 */	addi r5, r4, fn_8004C148@l
-/* 8004C12C 0004908C  38 C0 00 00 */	li r6, 0x0
-/* 8004C130 00049090  38 80 00 01 */	li r4, 0x1
-/* 8004C134 00049094  48 01 B5 D5 */	bl fn_80067708
-.L_8004C138:
-/* 8004C138 00049098  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8004C13C 0004909C  7C 08 03 A6 */	mtlr r0
-/* 8004C140 000490A0  38 21 00 10 */	addi r1, r1, 0x10
-/* 8004C144 000490A4  4E 80 00 20 */	blr
-.endfn fn_8004C108
-
-# .text:0x19050 | 0x8004C148 | size: 0x2FC
+# .text:0x0 | 0x8004C148 | size: 0x2FC
 .fn fn_8004C148, global
 /* 8004C148 000490A8  94 21 FF 50 */	stwu r1, -0xb0(r1)
 /* 8004C14C 000490AC  7C 08 02 A6 */	mflr r0
@@ -231,7 +211,7 @@
 /* 8004C440 000493A0  4E 80 00 20 */	blr
 .endfn fn_8004C148
 
-# .text:0x1934C | 0x8004C444 | size: 0x3C8
+# .text:0x2FC | 0x8004C444 | size: 0x3C8
 .fn fn_8004C444, global
 /* 8004C444 000493A4  94 21 FE 50 */	stwu r1, -0x1b0(r1)
 /* 8004C448 000493A8  7C 08 02 A6 */	mflr r0
@@ -486,7 +466,7 @@
 /* 8004C808 00049768  4E 80 00 20 */	blr
 .endfn fn_8004C444
 
-# .text:0x19714 | 0x8004C80C | size: 0x2C0
+# .text:0x6C4 | 0x8004C80C | size: 0x2C0
 .fn fn_8004C80C, global
 /* 8004C80C 0004976C  94 21 FF 60 */	stwu r1, -0xa0(r1)
 /* 8004C810 00049770  7C 08 02 A6 */	mflr r0
@@ -676,7 +656,7 @@
 /* 8004CAC8 00049A28  4E 80 00 20 */	blr
 .endfn fn_8004C80C
 
-# .text:0x199D4 | 0x8004CACC | size: 0x8A4
+# .text:0x984 | 0x8004CACC | size: 0x8A4
 .fn fn_8004CACC, global
 /* 8004CACC 00049A2C  94 21 FB D0 */	stwu r1, -0x430(r1)
 /* 8004CAD0 00049A30  7C 08 02 A6 */	mflr r0
@@ -1246,7 +1226,7 @@
 /* 8004D36C 0004A2CC  4E 80 00 20 */	blr
 .endfn fn_8004CACC
 
-# .text:0x1A278 | 0x8004D370 | size: 0x34
+# .text:0x1228 | 0x8004D370 | size: 0x34
 .fn fn_8004D370, global
 /* 8004D370 0004A2D0  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004D374 0004A2D4  7C 08 02 A6 */	mflr r0
@@ -1263,7 +1243,7 @@
 /* 8004D3A0 0004A300  4E 80 00 20 */	blr
 .endfn fn_8004D370
 
-# .text:0x1A2AC | 0x8004D3A4 | size: 0x230
+# .text:0x125C | 0x8004D3A4 | size: 0x230
 .fn fn_8004D3A4, global
 /* 8004D3A4 0004A304  94 21 FF D0 */	stwu r1, -0x30(r1)
 /* 8004D3A8 0004A308  7C 08 02 A6 */	mflr r0
@@ -1414,7 +1394,7 @@
 /* 8004D5D0 0004A530  4E 80 00 20 */	blr
 .endfn fn_8004D3A4
 
-# .text:0x1A4DC | 0x8004D5D4 | size: 0x70
+# .text:0x148C | 0x8004D5D4 | size: 0x70
 .fn fn_8004D5D4, global
 /* 8004D5D4 0004A534  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004D5D8 0004A538  7C 08 02 A6 */	mflr r0
@@ -1446,7 +1426,7 @@
 /* 8004D640 0004A5A0  4E 80 00 20 */	blr
 .endfn fn_8004D5D4
 
-# .text:0x1A54C | 0x8004D644 | size: 0x44
+# .text:0x14FC | 0x8004D644 | size: 0x44
 .fn fn_8004D644, global
 /* 8004D644 0004A5A4  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004D648 0004A5A8  7C 08 02 A6 */	mflr r0
@@ -1468,7 +1448,7 @@
 /* 8004D684 0004A5E4  4E 80 00 20 */	blr
 .endfn fn_8004D644
 
-# .text:0x1A590 | 0x8004D688 | size: 0x474
+# .text:0x1540 | 0x8004D688 | size: 0x474
 .fn fn_8004D688, global
 /* 8004D688 0004A5E8  94 21 FF 90 */	stwu r1, -0x70(r1)
 /* 8004D68C 0004A5EC  7C 08 02 A6 */	mflr r0
@@ -1767,7 +1747,7 @@
 /* 8004DAF8 0004AA58  4E 80 00 20 */	blr
 .endfn fn_8004D688
 
-# .text:0x1AA04 | 0x8004DAFC | size: 0x158
+# .text:0x19B4 | 0x8004DAFC | size: 0x158
 .fn fn_8004DAFC, global
 /* 8004DAFC 0004AA5C  94 21 FF D0 */	stwu r1, -0x30(r1)
 /* 8004DB00 0004AA60  7C 08 02 A6 */	mflr r0
@@ -1857,13 +1837,13 @@
 /* 8004DC50 0004ABB0  4E 80 00 20 */	blr
 .endfn fn_8004DAFC
 
-# .text:0x1AB5C | 0x8004DC54 | size: 0x8
+# .text:0x1B0C | 0x8004DC54 | size: 0x8
 .fn fn_8004DC54, global
 /* 8004DC54 0004ABB4  98 6D 85 1C */	stb r3, lbl_803672BC@sda21(r0)
 /* 8004DC58 0004ABB8  4E 80 00 20 */	blr
 .endfn fn_8004DC54
 
-# .text:0x1AB64 | 0x8004DC5C | size: 0x30
+# .text:0x1B14 | 0x8004DC5C | size: 0x30
 .fn fn_8004DC5C, global
 /* 8004DC5C 0004ABBC  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004DC60 0004ABC0  7C 08 02 A6 */	mflr r0
@@ -1879,7 +1859,7 @@
 /* 8004DC88 0004ABE8  4E 80 00 20 */	blr
 .endfn fn_8004DC5C
 
-# .text:0x1AB94 | 0x8004DC8C | size: 0x12C
+# .text:0x1B44 | 0x8004DC8C | size: 0x12C
 .fn fn_8004DC8C, global
 /* 8004DC8C 0004ABEC  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004DC90 0004ABF0  7C 08 02 A6 */	mflr r0
@@ -1964,7 +1944,7 @@
 /* 8004DDB4 0004AD14  4E 80 00 20 */	blr
 .endfn fn_8004DC8C
 
-# .text:0x1ACC0 | 0x8004DDB8 | size: 0xC0
+# .text:0x1C70 | 0x8004DDB8 | size: 0xC0
 .fn fn_8004DDB8, global
 /* 8004DDB8 0004AD18  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 8004DDBC 0004AD1C  7C 08 02 A6 */	mflr r0
@@ -2017,7 +1997,7 @@
 /* 8004DE74 0004ADD4  4E 80 00 20 */	blr
 .endfn fn_8004DDB8
 
-# .text:0x1AD80 | 0x8004DE78 | size: 0x34
+# .text:0x1D30 | 0x8004DE78 | size: 0x34
 .fn fn_8004DE78, global
 /* 8004DE78 0004ADD8  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004DE7C 0004ADDC  7C 08 02 A6 */	mflr r0
@@ -2034,7 +2014,7 @@
 /* 8004DEA8 0004AE08  4E 80 00 20 */	blr
 .endfn fn_8004DE78
 
-# .text:0x1ADB4 | 0x8004DEAC | size: 0x58
+# .text:0x1D64 | 0x8004DEAC | size: 0x58
 .fn fn_8004DEAC, global
 /* 8004DEAC 0004AE0C  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004DEB0 0004AE10  7C 08 02 A6 */	mflr r0
@@ -2060,7 +2040,7 @@
 /* 8004DF00 0004AE60  4E 80 00 20 */	blr
 .endfn fn_8004DEAC
 
-# .text:0x1AE0C | 0x8004DF04 | size: 0x1C
+# .text:0x1DBC | 0x8004DF04 | size: 0x1C
 .fn fn_8004DF04, global
 /* 8004DF04 0004AE64  38 60 03 E8 */	li r3, 0x3e8
 /* 8004DF08 0004AE68  38 00 FC 18 */	li r0, -0x3e8
@@ -2071,7 +2051,7 @@
 /* 8004DF1C 0004AE7C  4E 80 00 20 */	blr
 .endfn fn_8004DF04
 
-# .text:0x1AE28 | 0x8004DF20 | size: 0x38
+# .text:0x1DD8 | 0x8004DF20 | size: 0x38
 .fn fn_8004DF20, global
 /* 8004DF20 0004AE80  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004DF24 0004AE84  7C 08 02 A6 */	mflr r0
@@ -2090,7 +2070,7 @@
 /* 8004DF54 0004AEB4  4E 80 00 20 */	blr
 .endfn fn_8004DF20
 
-# .text:0x1AE60 | 0x8004DF58 | size: 0xE8
+# .text:0x1E10 | 0x8004DF58 | size: 0xE8
 .fn fn_8004DF58, global
 /* 8004DF58 0004AEB8  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004DF5C 0004AEBC  7C 08 02 A6 */	mflr r0
@@ -2158,7 +2138,7 @@
 /* 8004E03C 0004AF9C  4E 80 00 20 */	blr
 .endfn fn_8004DF58
 
-# .text:0x1AF48 | 0x8004E040 | size: 0x138
+# .text:0x1EF8 | 0x8004E040 | size: 0x138
 .fn fn_8004E040, global
 /* 8004E040 0004AFA0  94 21 FF 10 */	stwu r1, -0xf0(r1)
 /* 8004E044 0004AFA4  7C 08 02 A6 */	mflr r0
@@ -2240,7 +2220,7 @@
 /* 8004E174 0004B0D4  4E 80 00 20 */	blr
 .endfn fn_8004E040
 
-# .text:0x1B080 | 0x8004E178 | size: 0x4F8
+# .text:0x2030 | 0x8004E178 | size: 0x4F8
 .fn fn_8004E178, global
 /* 8004E178 0004B0D8  94 21 FE 70 */	stwu r1, -0x190(r1)
 /* 8004E17C 0004B0DC  7C 08 02 A6 */	mflr r0
@@ -2574,7 +2554,7 @@
 /* 8004E66C 0004B5CC  4E 80 00 20 */	blr
 .endfn fn_8004E178
 
-# .text:0x1B578 | 0x8004E670 | size: 0x368
+# .text:0x2528 | 0x8004E670 | size: 0x368
 .fn fn_8004E670, global
 /* 8004E670 0004B5D0  94 21 FE D0 */	stwu r1, -0x130(r1)
 /* 8004E674 0004B5D4  7C 08 02 A6 */	mflr r0
@@ -2800,7 +2780,7 @@
 /* 8004E9D4 0004B934  4E 80 00 20 */	blr
 .endfn fn_8004E670
 
-# .text:0x1B8E0 | 0x8004E9D8 | size: 0x88
+# .text:0x2890 | 0x8004E9D8 | size: 0x88
 .fn fn_8004E9D8, global
 /* 8004E9D8 0004B938  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004E9DC 0004B93C  7C 08 02 A6 */	mflr r0
@@ -2840,7 +2820,7 @@
 /* 8004EA5C 0004B9BC  4E 80 00 20 */	blr
 .endfn fn_8004E9D8
 
-# .text:0x1B968 | 0x8004EA60 | size: 0xB4
+# .text:0x2918 | 0x8004EA60 | size: 0xB4
 .fn fn_8004EA60, global
 /* 8004EA60 0004B9C0  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8004EA64 0004B9C4  7C 08 02 A6 */	mflr r0
@@ -2891,7 +2871,7 @@
 /* 8004EB10 0004BA70  4E 80 00 20 */	blr
 .endfn fn_8004EA60
 
-# .text:0x1BA1C | 0x8004EB14 | size: 0x614
+# .text:0x29CC | 0x8004EB14 | size: 0x614
 .fn fn_8004EB14, global
 /* 8004EB14 0004BA74  94 21 FF 90 */	stwu r1, -0x70(r1)
 /* 8004EB18 0004BA78  7C 08 02 A6 */	mflr r0
@@ -3325,7 +3305,7 @@
 /* 8004F124 0004C084  4E 80 00 20 */	blr
 .endfn fn_8004EB14
 
-# .text:0x1C030 | 0x8004F128 | size: 0x4C4
+# .text:0x2FE0 | 0x8004F128 | size: 0x4C4
 .fn fn_8004F128, global
 /* 8004F128 0004C088  94 21 FF A0 */	stwu r1, -0x60(r1)
 /* 8004F12C 0004C08C  7C 08 02 A6 */	mflr r0
@@ -3675,7 +3655,7 @@
 /* 8004F5E8 0004C548  4E 80 00 20 */	blr
 .endfn fn_8004F128
 
-# .text:0x1C4F4 | 0x8004F5EC | size: 0x49C
+# .text:0x34A4 | 0x8004F5EC | size: 0x49C
 .fn fn_8004F5EC, global
 /* 8004F5EC 0004C54C  94 21 FF A0 */	stwu r1, -0x60(r1)
 /* 8004F5F0 0004C550  7C 08 02 A6 */	mflr r0
@@ -4013,7 +3993,7 @@
 /* 8004FA84 0004C9E4  4E 80 00 20 */	blr
 .endfn fn_8004F5EC
 
-# .text:0x1C990 | 0x8004FA88 | size: 0x1E8
+# .text:0x3940 | 0x8004FA88 | size: 0x1E8
 .fn fn_8004FA88, global
 /* 8004FA88 0004C9E8  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 8004FA8C 0004C9EC  7C 08 02 A6 */	mflr r0
@@ -4153,7 +4133,7 @@
 /* 8004FC6C 0004CBCC  4E 80 00 20 */	blr
 .endfn fn_8004FA88
 
-# .text:0x1CB78 | 0x8004FC70 | size: 0x1E8
+# .text:0x3B28 | 0x8004FC70 | size: 0x1E8
 .fn fn_8004FC70, global
 /* 8004FC70 0004CBD0  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 8004FC74 0004CBD4  7C 08 02 A6 */	mflr r0
@@ -4293,7 +4273,7 @@
 /* 8004FE54 0004CDB4  4E 80 00 20 */	blr
 .endfn fn_8004FC70
 
-# .text:0x1CD60 | 0x8004FE58 | size: 0x38
+# .text:0x3D10 | 0x8004FE58 | size: 0x38
 .fn fn_8004FE58, global
 /* 8004FE58 0004CDB8  38 80 00 00 */	li r4, 0x0
 /* 8004FE5C 0004CDBC  38 00 FF FF */	li r0, -0x1
@@ -4311,13 +4291,13 @@
 /* 8004FE8C 0004CDEC  4E 80 00 20 */	blr
 .endfn fn_8004FE58
 
-# .text:0x1CD98 | 0x8004FE90 | size: 0x8
+# .text:0x3D48 | 0x8004FE90 | size: 0x8
 .fn fn_8004FE90, global
 /* 8004FE90 0004CDF0  98 83 00 02 */	stb r4, 0x2(r3)
 /* 8004FE94 0004CDF4  4E 80 00 20 */	blr
 .endfn fn_8004FE90
 
-# .text:0x1CDA0 | 0x8004FE98 | size: 0x3D0
+# .text:0x3D50 | 0x8004FE98 | size: 0x3D0
 .fn fn_8004FE98, global
 /* 8004FE98 0004CDF8  94 21 FF A0 */	stwu r1, -0x60(r1)
 /* 8004FE9C 0004CDFC  7C 08 02 A6 */	mflr r0
@@ -4594,7 +4574,7 @@
 /* 80050264 0004D1C4  4E 80 00 20 */	blr
 .endfn fn_8004FE98
 
-# .text:0x1D170 | 0x80050268 | size: 0x294
+# .text:0x4120 | 0x80050268 | size: 0x294
 .fn fn_80050268, global
 /* 80050268 0004D1C8  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 8005026C 0004D1CC  7C 08 02 A6 */	mflr r0
@@ -4787,7 +4767,7 @@
 /* 800504F8 0004D458  4E 80 00 20 */	blr
 .endfn fn_80050268
 
-# .text:0x1D404 | 0x800504FC | size: 0x1E4
+# .text:0x43B4 | 0x800504FC | size: 0x1E4
 .fn fn_800504FC, global
 /* 800504FC 0004D45C  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 80050500 0004D460  7C 08 02 A6 */	mflr r0
@@ -4926,7 +4906,7 @@
 /* 800506DC 0004D63C  4E 80 00 20 */	blr
 .endfn fn_800504FC
 
-# .text:0x1D5E8 | 0x800506E0 | size: 0x1E4
+# .text:0x4598 | 0x800506E0 | size: 0x1E4
 .fn fn_800506E0, global
 /* 800506E0 0004D640  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 800506E4 0004D644  7C 08 02 A6 */	mflr r0
@@ -5065,7 +5045,7 @@
 /* 800508C0 0004D820  4E 80 00 20 */	blr
 .endfn fn_800506E0
 
-# .text:0x1D7CC | 0x800508C4 | size: 0x1F4
+# .text:0x477C | 0x800508C4 | size: 0x1F4
 .fn fn_800508C4, global
 /* 800508C4 0004D824  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 800508C8 0004D828  7C 08 02 A6 */	mflr r0
@@ -5208,7 +5188,7 @@
 /* 80050AB4 0004DA14  4E 80 00 20 */	blr
 .endfn fn_800508C4
 
-# .text:0x1D9C0 | 0x80050AB8 | size: 0xF0
+# .text:0x4970 | 0x80050AB8 | size: 0xF0
 .fn fn_80050AB8, global
 /* 80050AB8 0004DA18  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 80050ABC 0004DA1C  7C 08 02 A6 */	mflr r0
@@ -5279,7 +5259,7 @@
 /* 80050BA4 0004DB04  4E 80 00 20 */	blr
 .endfn fn_80050AB8
 
-# .text:0x1DAB0 | 0x80050BA8 | size: 0x24
+# .text:0x4A60 | 0x80050BA8 | size: 0x24
 .fn fn_80050BA8, global
 /* 80050BA8 0004DB08  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 80050BAC 0004DB0C  7C 08 02 A6 */	mflr r0
@@ -5292,7 +5272,7 @@
 /* 80050BC8 0004DB28  4E 80 00 20 */	blr
 .endfn fn_80050BA8
 
-# .text:0x1DAD4 | 0x80050BCC | size: 0x28
+# .text:0x4A84 | 0x80050BCC | size: 0x28
 .fn fn_80050BCC, global
 /* 80050BCC 0004DB2C  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 80050BD0 0004DB30  7C 08 02 A6 */	mflr r0
@@ -5306,7 +5286,7 @@
 /* 80050BF0 0004DB50  4E 80 00 20 */	blr
 .endfn fn_80050BCC
 
-# .text:0x1DAFC | 0x80050BF4 | size: 0x5C
+# .text:0x4AAC | 0x80050BF4 | size: 0x5C
 .fn fn_80050BF4, global
 /* 80050BF4 0004DB54  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 80050BF8 0004DB58  7C 08 02 A6 */	mflr r0
@@ -5333,7 +5313,7 @@
 /* 80050C4C 0004DBAC  4E 80 00 20 */	blr
 .endfn fn_80050BF4
 
-# .text:0x1DB58 | 0x80050C50 | size: 0x40
+# .text:0x4B08 | 0x80050C50 | size: 0x40
 .fn fn_80050C50, global
 /* 80050C50 0004DBB0  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 80050C54 0004DBB4  7C 08 02 A6 */	mflr r0
@@ -5353,7 +5333,7 @@
 /* 80050C8C 0004DBEC  4E 80 00 20 */	blr
 .endfn fn_80050C50
 
-# .text:0x1DB98 | 0x80050C90 | size: 0x184
+# .text:0x4B48 | 0x80050C90 | size: 0x184
 .fn fn_80050C90, global
 /* 80050C90 0004DBF0  94 21 FF D0 */	stwu r1, -0x30(r1)
 /* 80050C94 0004DBF4  7C 08 02 A6 */	mflr r0
@@ -5459,7 +5439,7 @@
 /* 80050E10 0004DD70  4E 80 00 20 */	blr
 .endfn fn_80050C90
 
-# .text:0x1DD1C | 0x80050E14 | size: 0x6C
+# .text:0x4CCC | 0x80050E14 | size: 0x6C
 .fn fn_80050E14, global
 /* 80050E14 0004DD74  80 ED 85 2C */	lwz r7, lbl_803672CC@sda21(r0)
 /* 80050E18 0004DD78  28 07 00 00 */	cmplwi r7, 0x0
@@ -5492,7 +5472,7 @@
 /* 80050E7C 0004DDDC  4E 80 00 20 */	blr
 .endfn fn_80050E14
 
-# .text:0x1DD88 | 0x80050E80 | size: 0xE4
+# .text:0x4D38 | 0x80050E80 | size: 0xE4
 .fn fn_80050E80, global
 /* 80050E80 0004DDE0  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 80050E84 0004DDE4  7C 08 02 A6 */	mflr r0
@@ -5560,7 +5540,7 @@
 /* 80050F60 0004DEC0  4E 80 00 20 */	blr
 .endfn fn_80050E80
 
-# .text:0x1DE6C | 0x80050F64 | size: 0x3C4
+# .text:0x4E1C | 0x80050F64 | size: 0x3C4
 .fn fn_80050F64, global
 /* 80050F64 0004DEC4  94 21 FF C0 */	stwu r1, -0x40(r1)
 /* 80050F68 0004DEC8  7C 08 02 A6 */	mflr r0
@@ -5819,7 +5799,7 @@
 /* 80051324 0004E284  4E 80 00 20 */	blr
 .endfn fn_80050F64
 
-# .text:0x1E230 | 0x80051328 | size: 0x210
+# .text:0x51E0 | 0x80051328 | size: 0x210
 .fn fn_80051328, global
 /* 80051328 0004E288  94 21 FE D0 */	stwu r1, -0x130(r1)
 /* 8005132C 0004E28C  7C 08 02 A6 */	mflr r0
@@ -5958,7 +5938,7 @@
 /* 80051534 0004E494  4E 80 00 20 */	blr
 .endfn fn_80051328
 
-# .text:0x1E440 | 0x80051538 | size: 0x2C
+# .text:0x53F0 | 0x80051538 | size: 0x2C
 .fn fn_80051538, global
 /* 80051538 0004E498  94 21 FF F0 */	stwu r1, -0x10(r1)
 /* 8005153C 0004E49C  7C 08 02 A6 */	mflr r0
@@ -5973,7 +5953,7 @@
 /* 80051560 0004E4C0  4E 80 00 20 */	blr
 .endfn fn_80051538
 
-# .text:0x1E46C | 0x80051564 | size: 0x15CC
+# .text:0x541C | 0x80051564 | size: 0x15CC
 .fn fn_80051564, global
 /* 80051564 0004E4C4  94 21 FF 40 */	stwu r1, -0xc0(r1)
 /* 80051568 0004E4C8  7C 08 02 A6 */	mflr r0
@@ -7390,7 +7370,7 @@
 /* 80052B2C 0004FA8C  4E 80 00 20 */	blr
 .endfn fn_80051564
 
-# .text:0x1FA38 | 0x80052B30 | size: 0x14
+# .text:0x69E8 | 0x80052B30 | size: 0x14
 .fn fn_80052B30, global
 /* 80052B30 0004FA90  3C 80 80 28 */	lis r4, lbl_802858E8@ha
 /* 80052B34 0004FA94  54 60 10 3A */	slwi r0, r3, 2
@@ -7399,7 +7379,7 @@
 /* 80052B40 0004FAA0  4E 80 00 20 */	blr
 .endfn fn_80052B30
 
-# .text:0x1FA4C | 0x80052B44 | size: 0x10
+# .text:0x69FC | 0x80052B44 | size: 0x10
 .fn fn_80052B44, global
 /* 80052B44 0004FAA4  38 00 00 00 */	li r0, 0x0
 /* 80052B48 0004FAA8  90 03 00 00 */	stw r0, 0x0(r3)
@@ -7407,7 +7387,7 @@
 /* 80052B50 0004FAB0  4E 80 00 20 */	blr
 .endfn fn_80052B44
 
-# .text:0x1FA5C | 0x80052B54 | size: 0x154
+# .text:0x6A0C | 0x80052B54 | size: 0x154
 .fn fn_80052B54, global
 /* 80052B54 0004FAB4  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 80052B58 0004FAB8  7C 08 02 A6 */	mflr r0
@@ -7498,7 +7478,7 @@
 /* 80052CA4 0004FC04  4E 80 00 20 */	blr
 .endfn fn_80052B54
 
-# .text:0x1FBB0 | 0x80052CA8 | size: 0x214
+# .text:0x6B60 | 0x80052CA8 | size: 0x214
 .fn fn_80052CA8, global
 /* 80052CA8 0004FC08  94 21 FF 90 */	stwu r1, -0x70(r1)
 /* 80052CAC 0004FC0C  7C 08 02 A6 */	mflr r0
@@ -7639,7 +7619,7 @@
 /* 80052EB8 0004FE18  4E 80 00 20 */	blr
 .endfn fn_80052CA8
 
-# .text:0x1FDC4 | 0x80052EBC | size: 0xD4
+# .text:0x6D74 | 0x80052EBC | size: 0xD4
 .fn fn_80052EBC, global
 /* 80052EBC 0004FE1C  94 21 FF D0 */	stwu r1, -0x30(r1)
 /* 80052EC0 0004FE20  7C 08 02 A6 */	mflr r0
@@ -7697,14 +7677,14 @@
 /* 80052F8C 0004FEEC  4E 80 00 20 */	blr
 .endfn fn_80052EBC
 
-# .text:0x1FE98 | 0x80052F90 | size: 0xC
+# .text:0x6E48 | 0x80052F90 | size: 0xC
 .fn fn_80052F90, global
 /* 80052F90 0004FEF0  C0 02 85 24 */	lfs f0, lbl_80369084@sda21(r0)
 /* 80052F94 0004FEF4  D0 03 00 50 */	stfs f0, 0x50(r3)
 /* 80052F98 0004FEF8  4E 80 00 20 */	blr
 .endfn fn_80052F90
 
-# .text:0x1FEA4 | 0x80052F9C | size: 0x14
+# .text:0x6E54 | 0x80052F9C | size: 0x14
 .fn fn_80052F9C, global
 /* 80052F9C 0004FEFC  80 63 00 30 */	lwz r3, 0x30(r3)
 /* 80052FA0 0004FF00  80 63 00 2C */	lwz r3, 0x2c(r3)
@@ -7713,7 +7693,7 @@
 /* 80052FAC 0004FF0C  4E 80 00 20 */	blr
 .endfn fn_80052F9C
 
-# .text:0x1FEB8 | 0x80052FB0 | size: 0xBC
+# .text:0x6E68 | 0x80052FB0 | size: 0xBC
 .fn fn_80052FB0, global
 /* 80052FB0 0004FF10  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 80052FB4 0004FF14  7C 08 02 A6 */	mflr r0
@@ -7768,7 +7748,7 @@
 /* 80053068 0004FFC8  4E 80 00 20 */	blr
 .endfn fn_80052FB0
 
-# .text:0x1FF74 | 0x8005306C | size: 0x1F4
+# .text:0x6F24 | 0x8005306C | size: 0x1F4
 .fn fn_8005306C, global
 /* 8005306C 0004FFCC  94 21 FF B0 */	stwu r1, -0x50(r1)
 /* 80053070 0004FFD0  7C 08 02 A6 */	mflr r0
@@ -7903,7 +7883,7 @@
 /* 8005325C 000501BC  4E 80 00 20 */	blr
 .endfn fn_8005306C
 
-# .text:0x20168 | 0x80053260 | size: 0x350
+# .text:0x7118 | 0x80053260 | size: 0x350
 .fn fn_80053260, global
 /* 80053260 000501C0  94 21 FE 50 */	stwu r1, -0x1b0(r1)
 /* 80053264 000501C4  7C 08 02 A6 */	mflr r0
@@ -8130,5 +8110,3 @@
 /* 800535A8 00050508  38 21 01 B0 */	addi r1, r1, 0x1b0
 /* 800535AC 0005050C  4E 80 00 20 */	blr
 .endfn fn_80053260
-
-# sliced band fn_800535B0..fn_80053F08 (.text 0x800535B0-0x80053F68) -> game/btlanm_800535B0_band.c

@@ -980,8 +980,11 @@ game/fn_8004C0A0.c:
 game/fn_8004C0F0.c:
 	.text       start:0x8004C0F0 end:0x8004C108
 
-game/btlanm_8004C108.s:
-	.text       start:0x8004C108 end:0x800535B0
+game/fn_8004C108.c:
+	.text       start:0x8004C108 end:0x8004C148
+
+game/btlanm_8004C148.s:
+	.text       start:0x8004C148 end:0x800535B0
 
 game/btlanm_800535B0.c:
 	.text       start:0x800535B0 end:0x80053680
