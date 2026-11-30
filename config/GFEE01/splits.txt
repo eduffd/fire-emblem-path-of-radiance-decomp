@@ -2179,7 +2179,40 @@ game/800AD1F4_band.c:
 	.ctors      start:0x80267ACC end:0x80267AD0
 
 game/monster_800AD24C.s:
-	.text       start:0x800AD310 end:0x800B4794
+	.text       start:0x800AD310 end:0x800AD76C
+
+game/fn_800AD76C.c:
+	.text       start:0x800AD76C end:0x800AD84C
+
+game/fn_800AD84C.c:
+	.text       start:0x800AD84C end:0x800AD92C
+
+game/monster_800AD84C.s:
+	.text       start:0x800AD92C end:0x800AD9C8
+
+game/fn_800AD9C8.c:
+	.text       start:0x800AD9C8 end:0x800ADA4C
+
+game/fn_800ADA4C.c:
+	.text       start:0x800ADA4C end:0x800ADB74
+
+game/fn_800ADB74.c:
+	.text       start:0x800ADB74 end:0x800ADC9C
+
+game/monster_800ADA4C.s:
+	.text       start:0x800ADC9C end:0x800AE0D4
+
+game/fn_800AE0D4.c:
+	.text       start:0x800AE0D4 end:0x800AE1FC
+
+game/monster_800AE1FC.s:
+	.text       start:0x800AE1FC end:0x800AEA74
+
+game/fn_800AEA74.c:
+	.text       start:0x800AEA74 end:0x800AEB90
+
+game/monster_800AEB90.s:
+	.text       start:0x800AEB90 end:0x800B4794
 
 game/800B4794_band.c:
 	.text       start:0x800B4794 end:0x800B47F0
