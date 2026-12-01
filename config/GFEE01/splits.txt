@@ -1795,8 +1795,11 @@ game/gutil_80077BAC.s:
 game/80077C64_band.c:
 	.text       start:0x80077C64 end:0x80077F58
 
+game/80077F58_band.c:
+	.text       start:0x80077F58 end:0x80078224
+
 game/gutil_80077F58.s:
-	.text       start:0x80077F58 end:0x80078D48
+	.text       start:0x80078224 end:0x80078D48
 
 game/80078D48_band.c:
 	.text       start:0x80078D48 end:0x80078F88
