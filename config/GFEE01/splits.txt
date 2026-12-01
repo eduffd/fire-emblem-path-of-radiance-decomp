@@ -5360,8 +5360,11 @@ game/monster_80183F30.s:
 game/monster_8018548C_band.c:
 	.text       start:0x8018548C end:0x80185564
 
+game/monster_80185564_band.c:
+	.text       start:0x80185564 end:0x80185674
+
 game/monster_80185564.s:
-	.text       start:0x80185564 end:0x8018B2C4
+	.text       start:0x80185674 end:0x8018B2C4
 
 game/monster_8018B2C4_band.c:
 	.text       start:0x8018B2C4 end:0x8018B2FC
