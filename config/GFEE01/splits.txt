@@ -5047,8 +5047,11 @@ game/monster_8017762C.s:
 game/monster_8017762C_band1.c:
 	.text       start:0x80177AD4 end:0x80177B10
 
+game/monster_8017762C_band11.c:
+	.text       start:0x80177B10 end:0x80177BA8
+
 game/monster_80177B10.s:
-	.text       start:0x80177B10 end:0x80177C78
+	.text       start:0x80177BA8 end:0x80177C78
 
 game/monster_8017762C_band2.c:
 	.text       start:0x80177C78 end:0x80177CB4
@@ -5071,8 +5074,11 @@ game/monster_801780B8.s:
 game/monster_8017762C_band5.c:
 	.text       start:0x80178350 end:0x8017838C
 
+game/monster_8017762C_band13.c:
+	.text       start:0x8017838C end:0x801783CC
+
 game/monster_8017838C.s:
-	.text       start:0x8017838C end:0x8017849C
+	.text       start:0x801783CC end:0x8017849C
 
 game/monster_8017762C_band6.c:
 	.text       start:0x8017849C end:0x801784D8
@@ -5084,7 +5090,16 @@ game/monster_8017762C_band7.c:
 	.text       start:0x80178628 end:0x8017866C
 
 game/monster_8017866C.s:
-	.text       start:0x8017866C end:0x80178A64
+	.text       start:0x8017866C end:0x8017873C
+
+game/monster_8017762C_band14.c:
+	.text       start:0x8017873C end:0x80178778
+
+game/monster_80178778.s:
+	.text       start:0x80178778 end:0x80178A08
+
+game/monster_8017762C_band15.c:
+	.text       start:0x80178A08 end:0x80178A64
 
 game/monster_8017762C_band10.c:
 	.text       start:0x80178A64 end:0x80178A7C
@@ -5096,13 +5111,28 @@ game/monster_8017762C_band8.c:
 	.text       start:0x80179248 end:0x80179284
 
 game/monster_80179284.s:
-	.text       start:0x80179284 end:0x80179594
+	.text       start:0x80179284 end:0x801793B4
+
+game/monster_8017762C_band18.c:
+	.text       start:0x801793B4 end:0x801793EC
+
+game/monster_801793EC.s:
+	.text       start:0x801793EC end:0x80179594
 
 game/monster_8017762C_band9.c:
 	.text       start:0x80179594 end:0x801795D0
 
 game/monster_801795D0.s:
-	.text       start:0x801795D0 end:0x8017A238
+	.text       start:0x801795D0 end:0x80179D40
+
+game/monster_8017762C_band19.c:
+	.text       start:0x80179D40 end:0x80179D70
+
+game/monster_8017762C_band20.c:
+	.text       start:0x80179D70 end:0x80179DEC
+
+game/monster_80179D70.s:
+	.text       start:0x80179DEC end:0x8017A238
 
 game/monster_8017A238_band.c:
 	.text       start:0x8017A238 end:0x8017A310
