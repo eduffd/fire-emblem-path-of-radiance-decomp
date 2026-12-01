@@ -1,0 +1,25 @@
+extern void* fn_8000E0E4(void*);
+extern unsigned char lbl_802EF4C8[0x18];
+extern char lbl_8026C0B8[];
+extern int lbl_802EF4E0[];
+
+int fn_80077B24(void) {
+    lbl_802EF4C8[8] = 0x1b;
+    return 5;
+}
+
+char* fn_80077B3C(void) {
+    return (char*)((int)lbl_8026C0B8 + 0x408);
+}
+
+int fn_80077B4C(void) {
+    return 0;
+}
+
+void fn_80077B54(void) {
+    fn_8000E0E4(&lbl_8026C0B8[0x410]);
+}
+
+void fn_80077B80(void) {
+    fn_8000E0E4(&lbl_8026C0B8[0x418]);
+}
