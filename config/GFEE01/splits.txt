@@ -4447,7 +4447,19 @@ game/data_8036A860.c:
 	.sdata2     start:0x8036A860 end:0x8036A868
 
 game/monster_801283D4.s:
-	.text       start:0x801283D4 end:0x8012C700
+	.text       start:0x801283D4 end:0x801285C4
+
+game/monster_801285C4_band.c:
+	.text       start:0x801285C4 end:0x80128630
+
+game/monster_80128630.s:
+	.text       start:0x80128630 end:0x801286F8
+
+game/monster_801286F8_band.c:
+	.text       start:0x801286F8 end:0x80128718
+
+game/monster_80128718.s:
+	.text       start:0x80128718 end:0x8012C700
 	.ctors      start:0x80267AE8 end:0x80267AEC
 
 game/monster_8012C700.s:
