@@ -5175,10 +5175,10 @@ game/fn_801863BC.c:
 	.text       start:0x801863BC end:0x801863F8
 
 game/monster_801863F8.s:
-	.text       start:0x801863F8 end:0x8018A824
+	.text       start:0x801863F8 end:0x8018A7E4
 
 game/monster_8018A824_band.c:
-	.text       start:0x8018A824 end:0x8018A91C
+	.text       start:0x8018A7E4 end:0x8018A91C
 	.sdata2     start:0x8036ACE0 end:0x8036ACE8
 
 game/data_8036ACE8.c:
