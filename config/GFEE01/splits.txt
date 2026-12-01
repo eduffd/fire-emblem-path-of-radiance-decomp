@@ -4510,7 +4510,13 @@ game/fn_8013FC64.c:
 	.text       start:0x8013FC64 end:0x8013FC68
 
 game/monster_8013FC68.s:
-	.text       start:0x8013FC68 end:0x80144688
+	.text       start:0x8013FC68 end:0x8013FEC0
+
+game/monster_8013FC68_bandA.c:
+	.text       start:0x8013FEC0 end:0x8013FF94
+
+game/monster_8013FF94.s:
+	.text       start:0x8013FF94 end:0x80144688
 
 game/fn_80144688.c:
 	.text       start:0x80144688 end:0x8014468C
