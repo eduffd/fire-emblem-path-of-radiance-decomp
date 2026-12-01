@@ -4590,7 +4590,7 @@ game/monster_80149A18.s:
 game/monster_80144D80_band3.c:
 	.text       start:0x80149A9C end:0x80149B44
 
-game/monster_80149B44.s:
+game/monster_80144D80_band4.c:
 	.text       start:0x80149B44 end:0x80149DB0
 
 game/fn_80149DB0.c:
