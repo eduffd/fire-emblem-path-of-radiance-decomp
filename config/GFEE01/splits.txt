@@ -461,8 +461,17 @@ game/fn_80019558.s:
 	.text       start:0x80019558 end:0x800195BC
 	.ctors      start:0x80267A90 end:0x80267A94
 
+game/item_800195BC_band_a1.c:
+	.text       start:0x800195BC end:0x80019604
+
 game/item_800195BC.s:
-	.text       start:0x800195BC end:0x80019DA8
+	.text       start:0x80019604 end:0x800197B4
+
+game/item_800197B4_band.c:
+	.text       start:0x800197B4 end:0x80019804
+
+game/item_80019804.s:
+	.text       start:0x80019804 end:0x80019DA8
 
 game/item_80019DA8_band.c:
 	.text       start:0x80019DA8 end:0x80019FC4
