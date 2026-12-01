@@ -5428,7 +5428,13 @@ game/fn_8019ED74.c:
 	.text       start:0x8019ED74 end:0x8019ED7C
 
 game/monster_8019ED7C.s:
-	.text       start:0x8019ED7C end:0x801A2AB4
+	.text       start:0x8019ED7C end:0x801A2004
+
+game/801A2004_band.c:
+	.text       start:0x801A2004 end:0x801A2300
+
+game/monster_801A2300.s:
+	.text       start:0x801A2300 end:0x801A2AB4
 
 game/fn_801A2AB4.c:
 	.text       start:0x801A2AB4 end:0x801A2AC4
