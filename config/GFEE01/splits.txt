@@ -4930,7 +4930,13 @@ game/data_8036A998.c:
 	.sdata2     start:0x8036A998 end:0x8036A9A0
 
 game/data_8036A9A0.c:
-	.sdata2     start:0x8036A9A0 end:0x8036ADB0
+	.sdata2     start:0x8036A9A0 end:0x8036ACE0
+
+game/data_8036ACE0.c:
+	.sdata2     start:0x8036ACE0 end:0x8036ACE8
+
+game/data_8036ACE8.c:
+	.sdata2     start:0x8036ACE8 end:0x8036ADB0
 
 game/data_8036ADB0.c:
 	.sdata2     start:0x8036ADB0 end:0x8036ADB8
