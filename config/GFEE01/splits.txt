@@ -4573,7 +4573,13 @@ game/fn_80144D80.c:
 	.text       start:0x80144D80 end:0x80144D84
 
 game/monster_80144D80.s:
-	.text       start:0x80144D84 end:0x80149734
+	.text       start:0x80144D84 end:0x80146AE4
+
+game/monster_80144D80_band5.c:
+	.text       start:0x80146AE4 end:0x80146B10
+
+game/monster_80146B10.s:
+	.text       start:0x80146B10 end:0x80149734
 
 game/monster_80144D80_band1.c:
 	.text       start:0x80149734 end:0x80149824
