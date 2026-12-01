@@ -4522,7 +4522,13 @@ game/monster_8013FC68_bandB.c:
 	.text       start:0x80140210 end:0x80140304
 
 game/monster_80140304.s:
-	.text       start:0x80140304 end:0x80144688
+	.text       start:0x80140304 end:0x801426B4
+
+game/monster_8013FC68_bandC.c:
+	.text       start:0x801426B4 end:0x80142780
+
+game/monster_80142780.s:
+	.text       start:0x80142780 end:0x80144688
 
 game/fn_80144688.c:
 	.text       start:0x80144688 end:0x8014468C
