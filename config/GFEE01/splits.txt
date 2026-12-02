@@ -608,7 +608,10 @@ game/fn_8002F774.c:
 	.text       start:0x8002F774 end:0x8002F778
 
 game/map_8002F770.s:
-	.text       start:0x8002F778 end:0x80033080
+	.text       start:0x8002F778 end:0x80032F50
+
+game/map_80032F50_band.c:
+	.text       start:0x80032F50 end:0x80033080
 
 game/fn_80033080.s:
 	.text       start:0x80033080 end:0x800330F8
