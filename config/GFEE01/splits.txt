@@ -1628,7 +1628,13 @@ game/fn_80069F04.c:
 	.text       start:0x80069F04 end:0x80069F2C
 
 game/gutil_80069F04.s:
-	.text       start:0x80069F2C end:0x8006F00C
+	.text       start:0x80069F2C end:0x8006EDA0
+
+game/gutil_80069F04_band5.c:
+	.text       start:0x8006EDA0 end:0x8006EDE8
+
+game/gutil_8006EDE8.s:
+	.text       start:0x8006EDE8 end:0x8006F00C
 
 game/gutil_80069F04_band1.c:
 	.text       start:0x8006F00C end:0x8006F020
