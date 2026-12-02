@@ -2872,7 +2872,16 @@ game/monster_800CF27C_band.c:
 	.text       start:0x800CF2C8 end:0x800CF3E0
 
 game/monster_800CF3E0.s:
-	.text       start:0x800CF3E0 end:0x800D3590
+	.text       start:0x800CF3E0 end:0x800CF500
+
+game/monster_800CF3E0_p1.c:
+	.text       start:0x800CF500 end:0x800CF5B8
+
+game/monster_800CF3E0_a1.s:
+	.text       start:0x800CF5B8 end:0x800D3534
+
+game/monster_800CF3E0_p2.c:
+	.text       start:0x800D3534 end:0x800D3590
 
 game/fn_800D3590.c:
 	.text       start:0x800D3590 end:0x800D35A4
