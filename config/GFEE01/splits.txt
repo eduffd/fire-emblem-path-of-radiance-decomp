@@ -2847,8 +2847,14 @@ game/fn_800CD5E4.c:
 game/fn_800CD630.c:
 	.text       start:0x800CD630 end:0x800CD678
 
-game/monster_800CD590.s:
-	.text       start:0x800CD678 end:0x800D3590
+game/monster_800CD678.s:
+	.text       start:0x800CD678 end:0x800CF2C8
+
+game/monster_800CF27C_band.c:
+	.text       start:0x800CF2C8 end:0x800CF3E0
+
+game/monster_800CF3E0.s:
+	.text       start:0x800CF3E0 end:0x800D3590
 
 game/fn_800D3590.c:
 	.text       start:0x800D3590 end:0x800D35A4
