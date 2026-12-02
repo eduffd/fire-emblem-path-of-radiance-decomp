@@ -6315,7 +6315,25 @@ game/fn_801EBFA4.c:
 	.text       start:0x801EBFA4 end:0x801EBFA8
 
 game/monster_801EBFA4.s:
-	.text       start:0x801EBFA8 end:0x801EC7B4
+	.text       start:0x801EBFA8 end:0x801EBFB0
+
+game/monster_801EBFA4_a1.s:
+	.text       start:0x801EBFB0 end:0x801EC370
+
+game/monster_801EBFA4_p2.c:
+	.text       start:0x801EC370 end:0x801EC3E4
+
+game/monster_801EBFA4_a2.s:
+	.text       start:0x801EC3E4 end:0x801EC4F0
+
+game/monster_801EBFA4_p3.c:
+	.text       start:0x801EC4F0 end:0x801EC6D4
+
+game/monster_801EBFA4_a3.s:
+	.text       start:0x801EC6D4 end:0x801EC74C
+
+game/monster_801EBFA4_p4.c:
+	.text       start:0x801EC74C end:0x801EC7B4
 
 game/fn_801EC7B4.c:
 	.text       start:0x801EC7B4 end:0x801EC7B8
