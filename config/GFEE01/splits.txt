@@ -553,7 +553,7 @@ game/map_80028F28.s:
 game/map_800294E8_band.c:
 	.text       start:0x800294E8 end:0x80029598
 
-game/map_80029598.s:
+game/map_80029598.c:
 	.text       start:0x80029598 end:0x80029730
 
 game/map_80029730_band.c:

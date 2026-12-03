@@ -2020,7 +2020,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/map_80028EC8_band.c"),
                 Object(Matching, "game/map_80028F28.s"),
                 Object(Matching, "game/map_800294E8_band.c"),
-                Object(Matching, "game/map_80029598.s"),
+                Object(Matching, "game/map_80029598.c"),
                 Object(Matching, "game/map_80029730_band.c"),
                 Object(Matching, "game/map_80029858.s"),
                 Object(Matching, "game/map_8002C8E0_band.c"),
