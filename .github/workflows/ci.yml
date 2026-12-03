@@ -39,7 +39,12 @@ jobs:
           zero=0000000000000000000000000000000000000000
           case "$EVENT_NAME" in
             pull_request)
-              git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+              # No --depth: the checkout above is fetch-depth 0 (full), and a
+              # depth-1 fetch shallow-cuts origin/$BASE_REF, which makes
+              # merge-base exit 1 (no common ancestor) whenever the PR's
+              # cached test-merge base sits deeper than the cut — e.g. the
+              # branch was pushed, then main moved before the PR opened.
+              git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
               base="$(git merge-base "refs/remotes/origin/$BASE_REF" "$SHA")"
               verdict="$(git diff --name-only "$base" "$SHA" | python3 -m tools.fe9.inputs --classify)"
               ;;
