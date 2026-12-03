@@ -4166,7 +4166,7 @@ game/monster_8010554C.s:
 game/monster_8010866C_band.c:
 	.text       start:0x8010866C end:0x80108788
 
-game/monster_80108788.s:
+game/monster_80108788.cpp:
 	.text       start:0x80108788 end:0x80108948
 
 game/monster_80108948_band.c:
