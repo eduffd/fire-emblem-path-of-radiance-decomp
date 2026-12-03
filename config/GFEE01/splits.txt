@@ -2428,7 +2428,16 @@ game/monster_800AEB90_p1.c:
 	.text       start:0x800AEB90 end:0x800AECC0
 
 game/monster_800AEB90.s:
-	.text       start:0x800AECC0 end:0x800B4794
+	.text       start:0x800AECC0 end:0x800AF704
+
+game/fn_800AF704.c:
+	.text       start:0x800AF704 end:0x800AF71C
+
+game/fn_800AF71C.c:
+	.text       start:0x800AF71C end:0x800AF7F0
+
+game/monster_800AF71C.s:
+	.text       start:0x800AF7F0 end:0x800B4794
 
 game/800B4794_band.c:
 	.text       start:0x800B4794 end:0x800B47F0
