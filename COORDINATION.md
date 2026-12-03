@@ -22,9 +22,10 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 
 | Claimant | Branch | Area | Status |
 |---|---|---|---|
-| FIED-2 (this session) | `inf/continue-the-decomp-effort-to-about-25-691b` | Small fully-covered single-function units, `game/` prefix: `fn_80049D84`, `gutil_80072810`, `gutil_80072A2C`, `fn_80006AF4` (batch 1, in flight) plus the next small open units I pick from `python3 -m tools.fe9.porcelain.next` | In progress |
-| FIED-3 | `inf/second-crewmate-decomp-effort-toward-25-b98b` | (unclaimed so far; no row added yet — this row reserves the key) | Not started |
-| FIED-4 (this program) | `inf/third-crewmate-decomp-effort-toward-25-59ab` | Band sweeps carving C bands out of the LARGEST remaining asm TUs (unit .text ≥ 8 kB, relink-proven `.s`): lane m owns `monster_80154C04`, `monster_8015BAA8`, `monster_800CD590`, `monster_801F676C`; lane n owns `item_80019FC4`, `item_8001EF80`, `map_8002F770`, `map_80029858`; lane p owns `gutil_80069F04`, `gutil_8005BC8C`, `gutil_80078F88`, `main_800119C0`. Small single-function units stay with FIED-2. | In progress (3 program parts) |
+| FIED-2 | `inf/continue-the-decomp-effort-to-about-25-691b` | Small fully-covered single-function units, `game/` prefix (batch 1: `fn_80049D84`, `gutil_80072810`, `gutil_80072A2C`, `fn_80006AF4` + more) | Ended — landed via PR #90 |
+| FIED-3 | `inf/second-crewmate-decomp-effort-toward-25-b98b` | monster_801EBFA4, monster_801F20F0, band parks rows 1686-1691 | Ended — landed via PR #90 |
+| FIED-4 | `inf/third-crewmate-decomp-effort-toward-25-59ab` | Large-TU band sweeps: monster_80154C04, monster_8015BAA8, monster_800CD590, monster_801F676C (m); item_80019FC4, item_8001EF80, map_8002F770, map_80029858 (n); gutil_80069F04, gutil_8005BC8C, gutil_80078F88, main_800119C0 (p) | Ended — landed via PRs #91/#92 |
+| FIED-5 (this session) | fleet lanes `fleet/fied5-*` off main | Pilot wave: lane A = small `game/` units 300-1200 B (unclaimed, no recorded walls, pick via `state` at pick time); lane B = carve C head band out of `monster_800AEB90` (23,556 B, relink-proven, unclaimed). Scaled waves to 3-4 lanes follow the pilot's measured winner. Fresh registered units only; parked units untouched. | In progress |
 
 ## How to claim a disjoint area
 
