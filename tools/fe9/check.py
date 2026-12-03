@@ -115,8 +115,9 @@ def config_yml_check(root: Path) -> list[str]:
     if unknown:
         text = (root / "config/GFEE01/config.yml").read_text()
         for key in unknown:
-            line = next((i for i, l in enumerate(text.splitlines(), start=1)
-                         if l.startswith(f"{key}:")), None)
+            line = next(
+                (i for i, ln in enumerate(text.splitlines(), start=1)
+                 if ln.startswith(f"{key}:")), None)
             errors.append(
                 f"config/GFEE01/config.yml line {line}: unknown key "
                 f"{key!r}\n    known keys: "

@@ -87,8 +87,8 @@ def _append_case(tmp: Path) -> tuple[bool, str]:
 
 def _load_rows(text: str) -> tuple[decisions.Row, ...]:
     lines = text.rstrip("\n").split("\n")
-    return tuple(decisions.Row(i, tuple(l.split("\t")))
-                 for i, l in enumerate(lines[1:], start=2))
+    return tuple(decisions.Row(i, tuple(line.split("\t")))
+                 for i, line in enumerate(lines[1:], start=2))
 
 
 def _tab_case(tmp: Path) -> tuple[bool, str]:
@@ -196,7 +196,8 @@ def _attempt_case(tmp: Path) -> tuple[bool, str]:
     parse._unit_fields(f"units.toml [{UNIT}]", entry)
     lines = utext.split("\n")
     hdr = lines.index(f'["{UNIT}"]')
-    ev_i = next(i for i, l in enumerate(lines) if l.startswith("evidence"))
+    ev_i = next(i for i, line in enumerate(lines)
+                if line.startswith("evidence"))
     if not (hdr < ev_i and "attempt =" in "\n".join(lines[ev_i:ev_i + 2])):
         return False, f"RED  attempt: field not inside the entry: {lines}"
     return True, "ok   attempt: field updated in place; grammar accepts"

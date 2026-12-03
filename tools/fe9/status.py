@@ -194,8 +194,8 @@ def _stale_oracle(root: Path, rep_path: Path) -> dict | None:
                        "build/GFEE01/report.json"}
     # ninja's own informational lines ("ninja: no work to do.") ride on
     # stdout; real pending edges are the planned command lines.
-    pending = [l for l in r.stdout.splitlines()
-               if l.strip() and not l.strip().startswith("ninja:")]
+    pending = [line for line in r.stdout.splitlines()
+               if line.strip() and not line.strip().startswith("ninja:")]
     if pending:
         return {**mtimes,
                 "oracle": "ninja -n build/GFEE01/report.json",

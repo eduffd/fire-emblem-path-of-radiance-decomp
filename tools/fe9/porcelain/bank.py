@@ -59,10 +59,10 @@ def run(root: Path, reason: str) -> int:
         print(f"bank: git status failed: {st.stderr.strip()}",
               file=sys.stderr)
         return emit(2, reason="git-status")
-    dirty = [l for l in st.stdout.splitlines()
-             if not l.startswith("??")]
-    untracked = [l for l in st.stdout.splitlines()
-                 if l.startswith("??")]
+    dirty = [line for line in st.stdout.splitlines()
+             if not line.startswith("??")]
+    untracked = [line for line in st.stdout.splitlines()
+                 if line.startswith("??")]
     if not dirty:
         print("bank: nothing to salvage (no tracked modifications; "
               f"{len(untracked)} untracked path(s) stay untracked)")

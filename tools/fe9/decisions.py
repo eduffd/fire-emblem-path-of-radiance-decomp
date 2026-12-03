@@ -142,8 +142,8 @@ def load(root: Path) -> tuple[Row, ...]:
     lines = path.read_text().split("\n")
     if lines and lines[-1] == "":
         lines.pop()
-    return tuple(Row(i, tuple(l.split("\t")))
-                 for i, l in enumerate(lines[1:], start=2))
+    return tuple(Row(i, tuple(line.split("\t")))
+                 for i, line in enumerate(lines[1:], start=2))
 
 
 def max_row(rows: tuple[Row, ...]) -> int:
@@ -302,7 +302,7 @@ def _contexts(text: str, is_toml: bool) -> dict[int, str]:
     window otherwise (f-strings and docstring sentences span lines)."""
     lines = text.split("\n")
     if is_toml:
-        starts = [i for i, l in enumerate(lines) if l.startswith("[")]
+        starts = [i for i, line in enumerate(lines) if line.startswith("[")]
         out = {}
         for si, start in enumerate(starts):
             # a comment block directly above the header is entry prose
@@ -937,8 +937,8 @@ def _repair_map(rows: tuple[Row, ...]
     shift is cumulative: a row moves down by the number of deleted rows
     above it."""
     groups = _dup_groups(rows)
-    dropped = sorted(l for ls in groups.values() for l in ls[1:])
-    drop_map = {l: ls[0] for ls in groups.values() for l in ls[1:]}
+    dropped = sorted(line for ls in groups.values() for line in ls[1:])
+    drop_map = {line: ls[0] for ls in groups.values() for line in ls[1:]}
     shift: dict[int, int] = {}
     for r in rows:
         if r.line in drop_map:
@@ -1001,8 +1001,8 @@ def dedupe_plan(root: Path, rows: tuple[Row, ...]) -> list[str]:
         return [f"dedupe: no verbatim duplicates ({len(rows)} rows)"]
     out = [f"dedupe plan (paste-ready; this tool never writes {DECISIONS}):"]
     for ls in sorted(_dup_groups(rows).values(), key=lambda ls: ls[0]):
-        for l in ls[1:]:
-            out.append(f"  delete row {l} (verbatim duplicate of row "
+        for line in ls[1:]:
+            out.append(f"  delete row {line} (verbatim duplicate of row "
                        f"{ls[0]})")
     if shift:
         lo, hi = min(shift), max(shift)
@@ -1025,10 +1025,10 @@ def dedupe_plan(root: Path, rows: tuple[Row, ...]) -> list[str]:
         for i, old, new in _mapped_tokens(p.read_text(errors="replace"),
                                           drop_map, shift):
             out.append(f"  {rel}:{i}: \"{old}\" -> \"{new}\"")
-    out.append(f"apply by hand in one repair commit on trunk: paste the "
-               f"log edit, then python3 -m tools.fe9.decisions dedupe "
-               f"--apply-citers (writes citing files only; the merge "
-               f"driver refuses a branch side that rewrites base rows)")
+    out.append("apply by hand in one repair commit on trunk: paste the "
+               "log edit, then python3 -m tools.fe9.decisions dedupe "
+               "--apply-citers (writes citing files only; the merge "
+               "driver refuses a branch side that rewrites base rows)")
     return out
 
 

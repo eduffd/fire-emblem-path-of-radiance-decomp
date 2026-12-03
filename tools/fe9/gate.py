@@ -364,9 +364,9 @@ def lane6_symbols_clean(ctx) -> Lane:
                     "lane 2 produced no relink log (raised or never ran): "
                     "no link output to scan")
     lines = log.splitlines()
-    suspicious = [l for l in lines
+    suspicious = [line for line in lines
                   if re.search(r"\b(undefined|unresolved|duplicate|multiply "
-                               r"defined|error)\b", l, re.I)]
+                               r"defined|error)\b", line, re.I)]
     ev = "relink log scan (word-boundary match; OSError.o/dvderror.o do not match)"
     if suspicious:
         return Lane(6, "FAIL", f"{len(suspicious)} suspicious lines in the "
@@ -383,7 +383,7 @@ def lane7_coverage(ctx) -> Lane:
                   f"{ctx['base']}..HEAD"])
     if rc != 0:
         return Lane(7, "SKIPPED", f"git diff vs {ctx['base']} failed: {out[:200]}")
-    changed = [l for l in out.splitlines() if l.strip()]
+    changed = [line for line in out.splitlines() if line.strip()]
     content = [p for p in changed if inputs.is_content_input(p)]
     if not (ctx["wt"] / "build/GFEE01/report.json").exists():
         return Lane(7, "SKIPPED", "base build produced no report (lane 1 "
@@ -467,7 +467,7 @@ def lane11_staging(ctx) -> Lane:
     rc, out = sh(["git", "-C", ROOT, "diff", "--cached", "--name-only"])
     if rc != 0:
         return Lane(11, "FAIL", f"git diff --cached failed: {out[:200]}")
-    bad = [p for p in (l.strip() for l in out.splitlines())
+    bad = [p for p in (line.strip() for line in out.splitlines())
            if p and inputs.is_never_stage(p)]
     if bad:
         return Lane(11, "FAIL", f"{len(bad)} generated/scratch path(s) staged",
@@ -525,25 +525,25 @@ def main(argv: list[str] | None = None) -> int:
         if wt:
             worktree.cleanup_worktree(wt, parent)
 
-    for l in lanes:
-        (ev / f"lane-{l.num}.txt").write_text(
-            f"lane {l.num}: {LANE_RULES[l.num]}\nverdict: {l.status}\n"
-            f"{l.detail}\n\n{l.evidence}\n")
+    for lane in lanes:
+        (ev / f"lane-{lane.num}.txt").write_text(
+            f"lane {lane.num}: {LANE_RULES[lane.num]}\nverdict: {lane.status}\n"
+            f"{lane.detail}\n\n{lane.evidence}\n")
 
     lines = [f"gate {name} {time.strftime('%Y-%m-%d %H:%M:%S')}  "
              f"head {sh(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'])[1]}"
              + (f"  base {args.base} ({ctx['wt_mode']} mode)" if args.base else "  (no base)")]
-    for l in lanes:
-        lines.append(f"lane {l.num:<2} {LANE_RULES[l.num]:<58} {l.status:<7} {l.detail}")
-    failed = [l for l in lanes if l.status == "FAIL"]
+    for lane in lanes:
+        lines.append(f"lane {lane.num:<2} {LANE_RULES[lane.num]:<58} {lane.status:<7} {lane.detail}")
+    failed = [lane for lane in lanes if lane.status == "FAIL"]
     verdict = "FAIL" if failed else "PASS"
     lines.append(f"VERDICT: {verdict}   evidence: {ev.relative_to(ROOT)}")
 
-    skipped = [l for l in lanes if l.status == "SKIPPED"]
-    skip_txt = "; ".join(f"lane {l.num}: {l.detail}" for l in skipped)
+    skipped = [lane for lane in lanes if lane.status == "SKIPPED"]
+    skip_txt = "; ".join(f"lane {lane.num}: {lane.detail}" for lane in skipped)
     row = (f"{time.strftime('%Y-%m-%d')} Gate {name}"
            f" (base {args.base or 'none'}): {verdict}: "
-           f"{sum(1 for l in lanes if l.status == 'PASS')} pass, "
+           f"{sum(1 for lane in lanes if lane.status == 'PASS')} pass, "
            f"{len(skipped)} skipped, {len(failed)} fail"
            + (f" ({skip_txt})" if skipped else "") + "\t"
            "Ten-lane ritual codified in tools/fe9/gate.py; lane definitions "

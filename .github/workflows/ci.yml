@@ -74,6 +74,36 @@ jobs:
       - name: DECISIONS log checks
         run: python3 -m tools.fe9.decisions
 
+  # Cheap dumpless lane: Python lint (ruff.toml: flake8-equivalent E/F/W;
+  # E203/E501/E402 ignored — E402 is the deliberate sys.path bootstrap).
+  # The hosts have no ruff package and Ubuntu 24.04's PEP 668 blocks
+  # pip --user, so the pinned aarch64 release binary is fetched once into
+  # the host-local store (same philosophy as DUMP_STORE).
+  lint:
+    name: Python lint (ruff)
+    runs-on: [self-hosted, ARM64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: Install pinned ruff (host-local store)
+        run: |
+          set -eu
+          RUFF_VERSION=0.16.10
+          RUFF_DIR="$HOME/.local/opt/ruff-$RUFF_VERSION"
+          if [ ! -x "$RUFF_DIR/ruff" ]; then
+            rm -rf "$RUFF_DIR"
+            mkdir -p "$RUFF_DIR"
+            curl -LsS "https://github.com/astral-sh/ruff/releases/download/$RUFF_VERSION/ruff-aarch64-unknown-linux-gnu.tar.gz" \
+              | tar -xz -C "$RUFF_DIR" --strip-components=1
+          fi
+          echo "$RUFF_DIR" >> "$GITHUB_PATH"
+
+      - name: Ruff check
+        run: ruff check tools/ configure.py .claude/skills/
+
       # The merge lab builds throwaway repos: it proves the driver keeps
       # trunk rows and shifts the branch's citations, and that a plain
       # union merge mispoints them.

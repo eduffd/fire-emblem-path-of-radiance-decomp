@@ -93,8 +93,8 @@ def main_body(src: str) -> str:
     """The source of main() (col-0 `def main(` to the next col-0 line):
     the only body whose return literals reach the CLI exit."""
     lines = src.splitlines()
-    start = next((i for i, l in enumerate(lines)
-                  if l.startswith("def main(")), None)
+    start = next((i for i, line in enumerate(lines)
+                  if line.startswith("def main(")), None)
     if start is None:
         return ""
     end = next((i for i in range(start + 1, len(lines))
@@ -111,7 +111,7 @@ def collect_exits(body: str) -> set[int]:
     dataflow: a stray literal on an assigned line over-asks for a table
     row, which is the safe direction. Hex, floats, and attribute digits
     don't match."""
-    literals = lambda s: {int(x) for x in re.findall(
+    def literals(s): return {int(x) for x in re.findall(
         r"(?<![\w.])(\d+)(?![\w.])", s)}
     exits: set[int] = set()
     for m in re.finditer(r"(?:^|\n)\s*return\s+([^\n]+)", body):

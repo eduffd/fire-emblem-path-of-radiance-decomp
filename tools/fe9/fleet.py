@@ -37,7 +37,6 @@ pid and retiring a timer takes its sleep child with it.
 
 Usage: python3 -m tools.fe9.fleet <command> ...
 """
-import argparse
 import json
 import os
 import re
@@ -124,7 +123,7 @@ def _ps(pid: int) -> str | None:
                        capture_output=True, text=True, check=False)
     if r.returncode != 0:
         return None
-    line = next((l.strip() for l in r.stdout.splitlines() if l.strip()), "")
+    line = next((ln.strip() for ln in r.stdout.splitlines() if ln.strip()), "")
     return None if not line or "defunct" in line else line
 
 
@@ -525,7 +524,7 @@ def snapshot(root: Path, slot: str, reason: str,
     if rec.log:
         size = os.path.getsize(rec.log) if os.path.exists(rec.log) else 0
         lines.append(f"log {rec.log}: {size} bytes, tail:")
-        lines += [f"  | {l}" for l in _tail(rec.log).splitlines()]
+        lines += [f"  | {line}" for line in _tail(rec.log).splitlines()]
     try:
         worktree = resolve_wt(root, slot, wt)
     except Refusal:
@@ -599,7 +598,7 @@ def _close_slot(root: Path, slot: str, rec: SlotRecord,
     dirty, ahead, changed = [], 0, []
     if worktree:
         _rc, out = _git(worktree, "status", "--porcelain")
-        dirty = [l for l in out.splitlines() if l.strip()]
+        dirty = [line for line in out.splitlines() if line.strip()]
         if rec.base:
             _rc, n = _git(worktree, "rev-list", "--count",
                           f"{rec.base}..HEAD")
@@ -609,17 +608,17 @@ def _close_slot(root: Path, slot: str, rec: SlotRecord,
             changed = out.splitlines()
     warns = []
     decisions = ("DECISIONS.tsv" in changed
-                 or any("DECISIONS.tsv" in l for l in dirty))
+                 or any("DECISIONS.tsv" in line for line in dirty))
     if ahead:
         if decisions:
             warns.append(
-                f"this slot's diff carries DECISIONS rows; the landing "
-                f"merge can drop or shift them ("
-                f".audit/decomp-fleet-2026-10-25.tsv row 2045: the "
-                f"wave-33 landing needed the driver re-run for dropped "
-                f"worker rows)\n"
-                f"    fix: after the merge lands, python3 -m "
-                f"tools.fe9.decisions merge-fix")
+                "this slot's diff carries DECISIONS rows; the landing "
+                "merge can drop or shift them ("
+                ".audit/decomp-fleet-2026-10-25.tsv row 2045: the "
+                "wave-33 landing needed the driver re-run for dropped "
+                "worker rows)\n"
+                "    fix: after the merge lands, python3 -m "
+                "tools.fe9.decisions merge-fix")
         return ("COMMIT",
                 f"{ahead} commit(s) ahead of base {rec.base[:12]}", warns)
     bank = Path(rec.bank) if rec.bank else root / FLEET / "banks" / slot

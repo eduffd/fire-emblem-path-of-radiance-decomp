@@ -35,7 +35,6 @@ Usage: python3 -m tools.fe9.porcelain_fixtures
 """
 import os
 import shutil
-import os
 import subprocess
 import sys
 import tempfile
@@ -298,7 +297,7 @@ def _bank_salvage_case(tmp: Path) -> tuple[bool, str]:
     if "?? scratch.txt" not in st:
         return False, f"RED  bank-salvage: untracked scratch was staged: {st!r}"
     if "a.txt" in st:
-        return False, f"RED  bank-salvage: the tracked edit did not commit"
+        return False, "RED  bank-salvage: the tracked edit did not commit"
     if git("show", "--stat", "--format=", "HEAD").stdout.count("a.txt") != 1:
         return False, "RED  bank-salvage: a.txt is not in the salvage commit"
     return True, ("ok   bank-salvage: tracked work salvaged under an "
@@ -367,7 +366,7 @@ def _handoff_block_case(tmp: Path) -> tuple[bool, str]:
     if "HANDOFF (beneath main)" not in text:
         return False, f"RED  handoff-block: header lost: {text}"
     if b["unverified"] or b["parked"] or b["repair"]:
-        return False, f"RED  handoff-block: a clean repo invented sections"
+        return False, "RED  handoff-block: a clean repo invented sections"
     b["parked"] = [{"unit": "game/parked_unit.s", "reason": "the wall",
                     "evidence": "DECISIONS row 2",
                     "wall": {"class": "float-dance", "rows": [2]},

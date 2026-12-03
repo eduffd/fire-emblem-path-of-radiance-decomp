@@ -189,9 +189,10 @@ def _candidate_vintage(root: Path, config, spec: str) -> tuple[str, list, str]:
         sys.exit(f"empty mw_version in candidate {spec!r}: use "
                  f"mw_version or mw_version@lib")
     if libname:
-        lib = next((l for l in config.libs if l["lib"] == libname), None)
+        lib = next((libentry for libentry in config.libs
+                    if libentry["lib"] == libname), None)
         if lib is None:
-            names = ", ".join(sorted({l["lib"] for l in config.libs}))
+            names = ", ".join(sorted({le["lib"] for le in config.libs}))
             sys.exit(f"no lib named {libname!r} in configure.py "
                      f"(have: {names})")
         label = f"{mw} + {libname} flags"

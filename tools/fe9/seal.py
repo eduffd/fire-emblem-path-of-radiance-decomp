@@ -79,7 +79,8 @@ def main(argv: list[str] | None = None) -> int:
         print(out)
         print("refusing to seal: relink verdict FAILED: see .verify/latest.txt")
         return emit(1, reason="relink verdict FAILED")
-    pass_line = next((l for l in out.splitlines() if l.startswith("PASS")), "")
+    pass_line = next((line for line in out.splitlines()
+                      if line.startswith("PASS")), "")
     print(f"  {pass_line}")
 
     # Generate the checkfile line with dtk (never hand-format it).

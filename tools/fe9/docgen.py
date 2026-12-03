@@ -180,8 +180,9 @@ def _reseal_slot(root: Path) -> tuple[str | None, str | None]:
             f"`python3 -m tools.fe9.seal` (the only writer of "
             f"`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
             f"identity half's fix names `python3 -m tools.fe9.worktree "
-            f"provision --dol` and never advises re-seal (DECISIONS row "
-            f"84).", None)
+            f"provision --dol` and never advises re-seal (the rule is "
+            f"check_gate.py's identity fix; DECISIONS row 84 is the class-L "
+            f"incident behind it).", None)
 
 
 def _slot(slot: str) -> tuple[str, str]:

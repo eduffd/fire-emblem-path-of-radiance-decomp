@@ -848,7 +848,7 @@ def _pin_merge_no_row(root: Path) -> tuple[bool, str]:
     per-clone-hooks residual), and main's merge commit staging that pin
     is refused for the missing naming row."""
     _lab_pin(root)
-    cite = _lab_record(root, "seal-side.txt", _seal_record(_PRIOR, _SEALED))
+    _lab_record(root, "seal-side.txt", _seal_record(_PRIOR, _SEALED))
     _git(root, "checkout", "-q", "-b", "side")
     # --no-verify reproduces the residual class being probed: a pin move
     # that can only be judged as the merge stages it.

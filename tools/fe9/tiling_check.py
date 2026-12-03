@@ -1,7 +1,8 @@
 """Bounded-exhaustive verification of the claim-tiling rules that keep
 every DOL byte owned by exactly one unit.
 
-The promise (docs/splits.md, CLAUDE.md step 3, DECISIONS rows 69/70): a
+The promise (docs/splits.md, CLAUDE.md "Irreducible facts" (matching),
+DECISIONS rows 69/70): a
 splits.txt claim must absorb a dtk auto fragment whole or not at all,
 and no two claims may cover the same address. The check that guards it
 is tools/fe9/check.py: its _overlaps pair rule (validate rule 1), the

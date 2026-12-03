@@ -230,8 +230,8 @@ def run() -> int:
                 # Control first: the old manual union resolution, no
                 # driver and no hooks: ours' rows then theirs' rows.
                 _lab_run(root, "merge", "--no-commit", "main")
-                kept = [l for l in (root / DECISIONS).read_text().splitlines()
-                        if not l.startswith(("<<<<<<<", "=======", ">>>>>>>"))]
+                kept = [line for line in (root / DECISIONS).read_text().splitlines()
+                        if not line.startswith(("<<<<<<<", "=======", ">>>>>>>"))]
                 (root / DECISIONS).write_text("\n".join(kept) + "\n")
                 _lab_run(root, "add", DECISIONS)
                 errs = _lab_errors(root)

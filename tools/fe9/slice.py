@@ -172,7 +172,7 @@ def find_claim(unit_path: str):
     """(splits lines, header idx, region rows) for one unit block."""
     text = SPLITS.read_text().splitlines()
     hdr_re = re.compile(r"^" + re.escape(unit_path) + r":$")
-    hits = [i for i, l in enumerate(text) if hdr_re.match(l)]
+    hits = [i for i, line in enumerate(text) if hdr_re.match(line)]
     if len(hits) != 1:
         raise SliceError(f"splits.txt: expected exactly one '{unit_path}:' "
                          f"block, found {len(hits)}")
@@ -305,8 +305,8 @@ def replace_ctors_section(lines, entries):
             out.append("")
         return out + text
     header, end, _ = found
-    gap = [""] if text and any(not l.strip()
-                               for l in lines[header:end + 1]) else []
+    gap = [""] if text and any(not line.strip()
+                               for line in lines[header:end + 1]) else []
     return lines[:header] + gap + text + lines[end + 1:]
 
 
@@ -555,7 +555,7 @@ def apply_splits(text, hdr_i, rows_txt):
 def apply_configure(c_rel, unit_path, before, tail_rel=None):
     text = CONFIGURE.read_text().splitlines()
     anchor = f'Object(Matching, "{unit_path}"),'
-    hits = [i for i, l in enumerate(text) if anchor in l]
+    hits = [i for i, line in enumerate(text) if anchor in line]
     if len(hits) != 1:
         raise SliceError(f"configure.py: expected one '{anchor}' line, "
                          f"found {len(hits)}")

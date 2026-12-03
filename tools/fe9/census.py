@@ -37,7 +37,6 @@ and reruns on every verify lane.
 Exit codes: 0 green; 1 a named failure (label absent or ambiguous, not
 small-data, artifact missing, or a selfcheck mismatch).
 """
-import argparse
 import bisect
 import struct
 import sys

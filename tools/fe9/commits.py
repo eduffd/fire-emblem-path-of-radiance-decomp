@@ -131,7 +131,7 @@ def parse(message: str) -> tuple[str, str] | None:
 def staged_paths(root: Path) -> list[str]:
     r = subprocess.run(["git", "diff", "--cached", "--name-only"],
                        capture_output=True, text=True, cwd=str(root), check=False)
-    return [l for l in r.stdout.splitlines() if l]
+    return [line for line in r.stdout.splitlines() if line]
 
 
 def staged_file(root: Path, path: str) -> str | None:
@@ -569,8 +569,8 @@ def _decisions_rows(text: str) -> tuple[decisions.Row, ...]:
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
-    return tuple(decisions.Row(i, tuple(l.split("\t")))
-                 for i, l in enumerate(lines[1:], start=2))
+    return tuple(decisions.Row(i, tuple(line.split("\t")))
+                 for i, line in enumerate(lines[1:], start=2))
 
 
 def _added_row_lines(root: Path) -> set[int]:

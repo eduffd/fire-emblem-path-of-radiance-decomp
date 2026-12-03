@@ -639,7 +639,6 @@ def _agreement_validate():
     from types import SimpleNamespace
 
     from tools.fe9 import check
-    from tools.fe9.model.parse import parse_splits_text
 
     def cfg_stub(name):
         obj = SimpleNamespace(name=name, options={"source": name})
@@ -668,7 +667,6 @@ def _agreement_validate():
             "lifecycle probe 0x80003100\twhy\trow 1\tok\n")
         if units_text is not None:
             (cfgdir / "units.toml").write_text(units_text)
-        splits = parse_splits_text(splits_text, "splits.txt")
         caught = []
         try:
             check.validate(cfg_stub(reg), tmp)
@@ -942,8 +940,8 @@ def layer_traces(res):
         path = []
         for want in ("add_split[u0:nat]", "register[u0:c]", "park[u0]",
                      "c_frontier_flip[u0]"):
-            matches = [(c, l) for c, l in successors(cfg, guards)
-                       if l == want]
+            matches = [(c, label) for c, label in successors(cfg, guards)
+                       if label == want]
             assert matches, f"event {want} unavailable at {path}"
             cfg, label = matches[0]
             path.append(label)
@@ -1019,8 +1017,8 @@ def layer_findings(res):
     bad = (".text", 0x28, 0x2C)
     guards = dict(GUARDS)
     cfg = initial_cfg()
-    cfg, label = next((c, l) for c, l in successors(cfg, guards)
-                      if l == "add_split[u0:nat]")
+    cfg, label = next((c, lab) for c, lab in successors(cfg, guards)
+                      if lab == "add_split[u0:nat]")
     beyond = list(cfg)
     beyond[0] = ((bad,), False, "", "", True, None, None)
     beyond = tuple(beyond)
@@ -1169,7 +1167,7 @@ def main(argv=None):
     t0 = time.perf_counter()
     res = {}
     results = {}
-    order = [l for l in LAYERS if l in wanted]
+    order = [layer for layer in LAYERS if layer in wanted]
     for layer in order:
         fn = {"closure": layer_closure, "agreement": layer_agreement,
               "mutations": layer_mutations, "live": layer_live,

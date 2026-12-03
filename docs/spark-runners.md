@@ -105,7 +105,7 @@ Then on the runner host:
 - The verify job checks out with `clean: false` so `build/` (toolchain
   downloads, objects) stays warm across runs; configure.py + ninja re-derive
   everything else. A stale `build/GFEE01/config.json` after manual fiddling is
-  the known failure mode (remove it; see CLAUDE.md gotchas).
+  the known failure mode (remove it; see CLAUDE.md, "Irreducible facts").
 - Runner workspaces are one job at a time per machine; the build runs ninja at
   full width (~20 concurrent wibo+mwcceppc processes under FEX, a few GB of
   RAM). FEX needs no per-user config for this use: wibo is static, so a bare

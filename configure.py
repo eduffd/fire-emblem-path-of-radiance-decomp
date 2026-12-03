@@ -14,7 +14,7 @@
 
 import argparse
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import List
 
 from tools.project import (
     Object,
@@ -398,11 +398,6 @@ def build_config(args=None) -> ProjectConfig:
 
     # REL flags
     # Unused while FE9 has no REL modules.
-    cflags_rel = [
-        *cflags_base,
-        "-sdata 0",
-        "-sdata2 0",
-    ]
 
     # Refine once analysis identifies the exact CodeWarrior toolchain version.
     config.linker_version = "GC/1.3.2"
@@ -422,8 +417,6 @@ def build_config(args=None) -> ProjectConfig:
         "on a host that can run sjiswrap")
 
     Matching = True                   # Object matches and should be linked
-    NonMatching = False               # Object does not match and should not be linked
-    Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
 
 
     # Object is only matching for specific versions

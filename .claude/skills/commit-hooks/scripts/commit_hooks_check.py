@@ -1107,9 +1107,9 @@ def _driver_configs(deep):
     base-last (n+1), own-prev (the side's previous appended row),
     poss-base-last, poss-own-prev, tsv, dup-prev, dup-trunk, dup-base."""
     if deep:
-        ns, appends, choices = (1, 2, 3, 4), 2, None
+        ns, appends = (1, 2, 3, 4), 2
     else:
-        ns, appends, choices = (1, 2, 3), 2, None
+        ns, appends = (1, 2, 3), 2
 
     def row_flavors(i, n, ko, kt):
         m = n + 1 + i  # this row's own-side line number
@@ -1312,11 +1312,12 @@ def _run_traces(deep, report):
         if not ok:
             report.append(f"trace {label}: {detail or 'assertion failed'}")
 
-    st = lambda **kw: dict({"staged": frozenset(), "dec_shape": None,
-                            "pin": None, "naming": True, "evidence": True,
-                            "cite_ok": True, "dirty": False,
-                            "untracked": False, "machine": "build",
-                            "lanes": True}, **kw)
+    def st(**kw): return dict(
+        {"staged": frozenset(), "dec_shape": None,
+         "pin": None, "naming": True, "evidence": True,
+         "cite_ok": True, "dirty": False,
+         "untracked": False, "machine": "build",
+         "lanes": True}, **kw)
     # T1 silence
     check("silence-build-input",
           model_hook(st(staged={"BUILD"}), "none", False, False)
@@ -1654,11 +1655,12 @@ def _run_mutations(deep, report):
 
 def _run_traces_ns(ns, report):
     """The trace assertions against a (possibly mutated) namespace."""
-    st = lambda **kw: dict({"staged": frozenset(), "dec_shape": None,
-                            "pin": None, "naming": True, "evidence": True,
-                            "cite_ok": True, "dirty": False,
-                            "untracked": False, "machine": "build",
-                            "lanes": True}, **kw)
+    def st(**kw): return dict(
+        {"staged": frozenset(), "dec_shape": None,
+         "pin": None, "naming": True, "evidence": True,
+         "cite_ok": True, "dirty": False,
+         "untracked": False, "machine": "build",
+         "lanes": True}, **kw)
     mh = ns["model_hook"]
     if mh(st(staged={"BUILD"}), "none", False, False)[0] != 1:
         report.append("silence accepted for a build-input commit")
@@ -1809,7 +1811,7 @@ def _run_live(deep, report):
         lines = dec.read_text(errors="replace").split("\n")
         if lines and lines[-1] == "":
             lines.pop()
-        rows = [(i, l.split("\t")) for i, l in enumerate(lines[1:], 2)]
+        rows = [(i, line.split("\t")) for i, line in enumerate(lines[1:], 2)]
         bad = [i for i, cols in rows if len(cols) != 4]
         if bad:
             report.append(f"DECISIONS.tsv rows {bad[:5]} are not "
@@ -1961,7 +1963,7 @@ def run(deep, only):
         out.append("FINDINGS (1 and 2 closed by 473a004 with their "
                    "evidence; the by-design notes are not defects; a NEW "
                    "reachable-but-wrong state would be a finding):")
-        out.extend("  " + l for l in _findings(facts))
+        out.extend("  " + line for line in _findings(facts))
     out.append(f"commit-hooks: {'GREEN' if not bad else 'RED'} "
                f"{len(results) - bad}/{len(results)} layers, "
                f"{'deep' if deep else 'default'} bounds")

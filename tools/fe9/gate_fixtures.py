@@ -247,7 +247,7 @@ def _hostile_lanes(fx: Path) -> tuple[bool, str]:
             _restore_env(saved)
         problems = _state_diff(before, _repo_state(victim))
         if not ok:
-            verdicts = [l.strip() for l in text.splitlines()[1:]]
+            verdicts = [line.strip() for line in text.splitlines()[1:]]
             problems.append("fixture verdicts changed: "
                             + "; ".join(verdicts)[:400])
         if problems:

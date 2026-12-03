@@ -14,7 +14,6 @@ Usage:
   python3 -m tools.fe9.slice_band src/game/foo.s --range 0xSTART:0xEND \
       --name game/fn_XXXXXXXX_band.c [--dry-run] [--apply-config]
 """
-import re
 import sys
 from pathlib import Path
 

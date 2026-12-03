@@ -104,8 +104,8 @@ _SPEC_LINE = re.compile(r"([0-9a-f]{40})  (build/GFEE01/main\.dol)")
 def spec_grammar(text):
     """Report section 1: exactly one non-comment line, a 40-lowercase-hex
     sha, exactly two spaces, then build/GFEE01/main.dol."""
-    claims = [l.strip() for l in text.splitlines()
-              if l.strip() and not l.strip().startswith("#")]
+    claims = [line.strip() for line in text.splitlines()
+              if line.strip() and not line.strip().startswith("#")]
     if len(claims) != 1:
         return ("refused", None)
     m = _SPEC_LINE.fullmatch(claims[0])
@@ -563,9 +563,9 @@ def slot_corpus(cmod, report, expect_failure=False):
     # The documented-diffs PASS variant (dol_check.py:139-152) carries a
     # marker but no build sha1 slot, so it cannot bind on its own
     # (commits.py:305-307); same for a gate verdict line.
-    docsonly = (f"PASS: only the 3 documented bytes differ of 0x1234 "
-                f"loaded bytes (config/GFEE01/units.toml documented_diffs)")
-    gate_rec = f"VERDICT: PASS (evidence .verify/gate-20261109/)"
+    docsonly = ("PASS: only the 3 documented bytes differ of 0x1234 "
+                "loaded bytes (config/GFEE01/units.toml documented_diffs)")
+    gate_rec = "VERDICT: PASS (evidence .verify/gate-20261109/)"
     checks = (
         ("dol_check PASS binds the build slot", cmod._record_names(dolcheck, build), True),
         ("dol_check PASS never binds the orig token", cmod._record_names(dolcheck, orig), False),

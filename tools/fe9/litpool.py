@@ -254,11 +254,11 @@ def analyse(row, resolve, dis, scratch, splits) -> ClaimRow:
         mn = mns.get((shndx, off), "?")
         vma = site_vma(splits.get(row.name, ()), code[shndx][0], off)
         cr.sites.append((off, vma, mn, _width(mn), lit))
-    cr.no_row = sum(1 for l in cr.litmap.values() if l.row is None)
-    cr.foreign = sum(1 for l in cr.litmap.values()
-                     if l.row is not None and l.owner not in (None, row.name))
-    bits8 = {l.bits for l in cr.litmap.values() if l.magic and l.dsize == 8}
-    cr.magic = any(l.magic for l in cr.litmap.values())
+    cr.no_row = sum(1 for entry in cr.litmap.values() if entry.row is None)
+    cr.foreign = sum(1 for entry in cr.litmap.values()
+                     if entry.row is not None and entry.owner not in (None, row.name))
+    bits8 = {entry.bits for entry in cr.litmap.values() if entry.magic and entry.dsize == 8}
+    cr.magic = any(entry.magic for entry in cr.litmap.values())
     cr.pair = bits8 == MAGIC_DOUBLES
     return cr
 
@@ -336,11 +336,11 @@ def _selfcheck(rows, resolve, dis, splits) -> int:
     want = (("lbl_80369118", 0x4330000080000000, 4503601774854144.0),
             ("lbl_80369120", 0x4330000000000000, 4503599627370496.0))
     lits = [resolve(n) for n, _b, _v in want]
-    good = all(l.bits == b and struct.unpack(">d", l.bits.to_bytes(8, "big"))[0] == v
-               for l, (_n, b, v) in zip(lits, want))
+    good = all(lit.bits == b and struct.unpack(">d", lit.bits.to_bytes(8, "big"))[0] == v
+               for lit, (_n, b, v) in zip(lits, want))
     check("magic-decode", good,
-          " + ".join(f"{n} bits {l.bits:016x} = {l.value}"
-                     for (n, _b, _v), l in zip(want, lits)))
+          " + ".join(f"{n} bits {lit.bits:016x} = {lit.value}"
+                     for (n, _b, _v), lit in zip(want, lits)))
     distinct = {n for c in results for n in c.litmap}
     named = {n for n in distinct if resolve(n).row is not None}
     missing = distinct - named
@@ -434,8 +434,8 @@ def main(argv=None) -> int:
                  "insns": c.insns, "conv": c.conv, "sites": len(c.sites),
                  "lits": c.lits, "no_row": c.no_row, "foreign": c.foreign,
                  "magic": c.magic, "pair": c.pair, "err": c.err,
-                 "magic_lits": sorted(n for n, l in c.litmap.items()
-                                      if l.magic)} for c in shown]
+                 "magic_lits": sorted(n for n, lit in c.litmap.items()
+                                      if lit.magic)} for c in shown]
         print(json.dumps({"totals": {
             "claims": len(analysed), "bytes": sum(c.bytes for c in analysed),
             "untried": sum(1 for c in analysed if c.untried and not c.err),

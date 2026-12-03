@@ -1,0 +1,11 @@
+# Python lint, flake8-equivalent rule family (this replaces the old .flake8,
+# which nothing could run). Run: ruff check .
+[lint]
+select = ["E", "F", "W"]
+ignore = [
+    # Carried over from .flake8.
+    "E203", # whitespace before ':' — slice style
+    "E501", # line too long — prose-dense lines are house style
+    # Deliberate: script modules bootstrap sys.path before their imports.
+    "E402",
+]

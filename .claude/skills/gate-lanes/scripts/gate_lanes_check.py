@@ -121,7 +121,7 @@ def model_settle(out, guards):
 def model_verdict(settled):
     """gate.py:520-521: exactly two overall states; SKIPPED lanes never
     fail the gate."""
-    return FAIL if any(l.status == FAIL for l in settled) else PASS
+    return FAIL if any(lane.status == FAIL for lane in settled) else PASS
 
 
 def model_skip(num, reason, guards):
@@ -293,14 +293,14 @@ def model_run(base=None, name="gate", ts="20260101-000000", faults=(),
     finally:
         trace.append("worktree cleaned")                         # gate.py:524-526
     r.lanes = tuple(settled)
-    for l in settled:
-        r.files[f"lane-{l.num}.txt"] = f"lane {l.num}: {l.status}"  # 528-531
-    failed = [l for l in settled if l.status == FAIL]
+    for lane in settled:
+        r.files[f"lane-{lane.num}.txt"] = f"lane {lane.num}: {lane.status}"  # 528-531
+    failed = [lane for lane in settled if lane.status == FAIL]
     r.verdict = FAIL if failed else PASS                         # gate.py:538-539
-    skipped = [l for l in settled if l.status == SKIPPED]
-    skip_txt = "; ".join(f"lane {l.num}: {l.detail}" for l in skipped)
+    skipped = [lane for lane in settled if lane.status == SKIPPED]
+    skip_txt = "; ".join(f"lane {lane.num}: {lane.detail}" for lane in skipped)
     r.row = (f"Gate {name}: {r.verdict}: "
-             f"{sum(1 for l in settled if l.status == PASS)} pass, "
+             f"{sum(1 for lane in settled if lane.status == PASS)} pass, "
              f"{len(skipped)} skipped, {len(failed)} fail"
              + (f" ({skip_txt})" if skipped and guards["paste_skips"] else "")
              + f"\tevidence {r.ev}/verdict.txt")                 # gate.py:542-556
@@ -318,20 +318,20 @@ def spec_problems(settled, raised):
     """gate.py:4-5 (skip reasons), 90-98 (vacuous), 110-116 (containment),
     520-521 (composition)."""
     probs = []
-    for l in settled:
-        if l.status == SKIPPED and not l.detail:
-            probs.append(f"lane {l.num}: SKIPPED with no recorded reason")
-        if l.status == PASS and l.observed == 0:
-            probs.append(f"lane {l.num}: PASS survived over 0 examined inputs")
-        if l.status == RAISED:
-            probs.append(f"lane {l.num}: raise escaped containment")
-        if l.num in raised and l.status != FAIL:
-            probs.append(f"lane {l.num}: raised but not surfaced as a "
+    for lane in settled:
+        if lane.status == SKIPPED and not lane.detail:
+            probs.append(f"lane {lane.num}: SKIPPED with no recorded reason")
+        if lane.status == PASS and lane.observed == 0:
+            probs.append(f"lane {lane.num}: PASS survived over 0 examined inputs")
+        if lane.status == RAISED:
+            probs.append(f"lane {lane.num}: raise escaped containment")
+        if lane.num in raised and lane.status != FAIL:
+            probs.append(f"lane {lane.num}: raised but not surfaced as a "
                          "lane-bug FAIL")
-        if l.num in raised and not l.traceback:
-            probs.append(f"lane {l.num}: lane-bug FAIL without traceback "
+        if lane.num in raised and not lane.traceback:
+            probs.append(f"lane {lane.num}: lane-bug FAIL without traceback "
                          "evidence")
-    verdict = FAIL if any(l.status == FAIL for l in settled) else PASS
+    verdict = FAIL if any(lane.status == FAIL for lane in settled) else PASS
     return verdict, probs
 
 
@@ -361,9 +361,9 @@ def _cross(problems, tag, settled, raised, guards):
         probs.append(f"model verdict {mverdict} != spec verdict {sverdict}")
     if probs:
         problems.append(f"{tag}: " + "; ".join(probs[:2]))
-    return (any(l.detail.startswith("vacuous") for l in settled),
-            bool(raised) and any(l.traceback for l in settled),
-            any(l.status == SKIPPED for l in settled))
+    return (any(lane.detail.startswith("vacuous") for lane in settled),
+            bool(raised) and any(lane.traceback for lane in settled),
+            any(lane.status == SKIPPED for lane in settled))
 
 
 def run_semantics(problems, guards=None):
@@ -425,7 +425,7 @@ def run_sequence(problems, guards=None):
     # W1 — omitting --base is an exit-0 PASS with lanes 1/4/7 skipped.
     # Designed-but-visible: the DECISIONS paste must carry the skip list.
     r = model_run(base=None, guards=guards)
-    nums = sorted(l.num for l in r.lanes if l.status == SKIPPED)
+    nums = sorted(lane.num for lane in r.lanes if lane.status == SKIPPED)
     if (r.verdict, r.exit_code) != (PASS, 0) or nums != [1, 4, 7]:
         problems.append("W1 moved: omitting --base is no longer an exit-0 "
                         "PASS with lanes 1/4/7 skipped")
@@ -555,7 +555,7 @@ def run_traces(problems, guards=None):
     # (gate.py:4-5, 520-521).
     settled = [model_settle(model_skip(n, SKIP_REASON[n], guards), guards)
                for n in SKIP_CAPABLE]
-    if any(l.status != SKIPPED or not l.detail for l in settled):
+    if any(lane.status != SKIPPED or not lane.detail for lane in settled):
         problems.append("T6: a skip lost its status or its recorded reason")
     if model_verdict(settled) != PASS:
         problems.append("T6b: a SKIPPED lane failed the gate "
@@ -565,7 +565,7 @@ def run_traces(problems, guards=None):
     trace = []
     r = model_run(base="HEAD", faults=("lane4_raise",), trace=trace,
                   guards=guards)
-    l4 = next((l for l in r.lanes if l.num == 4), None)
+    l4 = next((lane for lane in r.lanes if lane.num == 4), None)
     if (r.verdict != FAIL or l4 is None or not l4.traceback
             or "lane-1.txt" not in r.files or "verdict.txt" not in r.files):
         problems.append("T7: a lane exception cost other lanes' evidence "
@@ -609,7 +609,7 @@ def run_live(problems):
     for needle, line in _ANCHORS:
         if line <= len(lines) and needle in lines[line - 1]:
             continue
-        where = next((i + 1 for i, l in enumerate(lines) if needle in l), None)
+        where = next((i + 1 for i, ln in enumerate(lines) if needle in ln), None)
         if where is None:
             gone.append(f"{needle!r} (cited line {line})")
         else:

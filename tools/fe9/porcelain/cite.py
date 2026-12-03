@@ -221,8 +221,8 @@ def _entry_span(lines: list[str], unit: str) -> tuple[int, int] | None:
     comment lines included (the citation-lane block form)."""
     hdr = f'["{unit}"]'
     start = None
-    for i, l in enumerate(lines):
-        if l.strip() == hdr:
+    for i, line in enumerate(lines):
+        if line.strip() == hdr:
             start = i
             break
     if start is None:

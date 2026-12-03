@@ -21,7 +21,6 @@ from pathlib import Path
 
 from tools.fe9 import answer, cli, report, status
 from tools.fe9.model import parse, unit as unit_model
-from tools.fe9.model.measure import as_dict as measure_dict
 from tools.fe9.model.policy import (DispatchPolicy, PolicyError,
                                     load_routes)
 from tools.fe9.model.render import dispatch_brief
