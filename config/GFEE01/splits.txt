@@ -2048,7 +2048,43 @@ game/800752F4_band.c:
 	.text       start:0x800752F4 end:0x80075664
 
 game/gutil_80075664.s:
-	.text       start:0x80075664 end:0x80077560
+	.text       start:0x80075664 end:0x80076380
+
+game/fn_80076380.c:
+	.text       start:0x80076380 end:0x80076398
+
+game/gutil_80076398.s:
+	.text       start:0x80076398 end:0x800767FC
+
+game/fn_800767FC.c:
+	.text       start:0x800767FC end:0x80076814
+
+game/gutil_80076814.s:
+	.text       start:0x80076814 end:0x80076C38
+
+game/fn_80076C38.c:
+	.text       start:0x80076C38 end:0x80076C50
+
+game/gutil_80076C50.s:
+	.text       start:0x80076C50 end:0x80076D4C
+
+game/fn_80076D4C.c:
+	.text       start:0x80076D4C end:0x80076D64
+
+game/gutil_80076D64.s:
+	.text       start:0x80076D64 end:0x80076E9C
+
+game/fn_80076E9C.c:
+	.text       start:0x80076E9C end:0x80076EB4
+
+game/gutil_80076EB4.s:
+	.text       start:0x80076EB4 end:0x800773C8
+
+game/fn_800773C8.c:
+	.text       start:0x800773C8 end:0x800773E0
+
+game/gutil_800773E0.s:
+	.text       start:0x800773E0 end:0x80077560
 
 game/fn_80077560.c:
 	.text       start:0x80077560 end:0x80077568
@@ -7250,7 +7286,13 @@ game/801F649C_band.c:
 	.text       start:0x801F649C end:0x801F676C
 
 game/monster_801F676C.s:
-	.text       start:0x801F676C end:0x801FC400
+	.text       start:0x801F676C end:0x801FB410
+
+game/fn_801FB410.c:
+	.text       start:0x801FB410 end:0x801FB428
+
+game/monster_801FB428.s:
+	.text       start:0x801FB428 end:0x801FC400
 
 game/fn_801FC400.c:
 	.text       start:0x801FC400 end:0x801FC404
@@ -7299,7 +7341,19 @@ game/fn_801FFD74.c:
 	.text       start:0x801FFD74 end:0x801FFD7C
 
 game/monster_801FFD5C.s:
-	.text       start:0x801FFD7C end:0x802015A0
+	.text       start:0x801FFD7C end:0x80201160
+
+game/fn_80201160.c:
+	.text       start:0x80201160 end:0x80201174
+
+game/fn_80201174.c:
+	.text       start:0x80201174 end:0x80201188
+
+game/fn_80201188.c:
+	.text       start:0x80201188 end:0x8020119C
+
+game/monster_80201174.s:
+	.text       start:0x8020119C end:0x802015A0
 
 game/fn_802015A0.c:
 	.text       start:0x802015A0 end:0x802015A4
