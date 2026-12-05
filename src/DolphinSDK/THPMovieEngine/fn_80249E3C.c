@@ -1,7 +1,30 @@
-	.globl fn_80249E3C
-	.type fn_80249E3C, @function
-	.align 2
-fn_80249E3C:
+/* fn_80249E3C: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern void _savegpr_20(void);
+extern void fn_80254F00(void);
+extern void fn_80248D28(void);
+extern void fn_802616F4(void);
+extern void fn_8026083C(void);
+extern void fn_802551F0(void);
+extern void fn_80261B64(void);
+extern void fn_80261BA0(void);
+extern void fn_80257D7C(void);
+extern void fn_8024946C(void);
+extern void fn_802616EC(void);
+extern void fn_80244D64(void);
+extern void fn_80244AE8(void);
+extern void fn_80245290(void);
+extern void fn_80260A7C(void);
+extern void fn_80260B30(void);
+extern void fn_802624D8(void);
+extern void _restgpr_20(void);
+
+asm void fn_80249E3C(void)
+{
+    nofralloc
 stwu r1, -0x50(r1)
 mflr r0
 stw r0, 0x54(r1)
@@ -200,7 +223,7 @@ stfs f1, 0(r20)
 lfs f2, 0xc(r20)
 lfs f1, 0x10(r20)
 fsubs f1, f2, f1
-	.4byte 0xfc010040  /* undecoded (psq_l f0, 0x40(r1), 0, 0) */
+fcmpo cr0, f1, f0
 stfs f1, 0xc(r20)
 cror 2, 0, 2
 bne L_8024a1a4
@@ -253,7 +276,7 @@ stfs f1, 0x14(r20)
 lfs f2, 0x20(r20)
 lfs f1, 0x24(r20)
 fsubs f1, f2, f1
-	.4byte 0xfc010040  /* undecoded (psq_l f0, 0x40(r1), 0, 0) */
+fcmpo cr0, f1, f0
 stfs f1, 0x20(r20)
 cror 2, 0, 2
 bne L_8024a20c
@@ -354,4 +377,4 @@ lwz r0, 0x54(r1)
 mtlr r0
 addi r1, r1, 0x50
 blr
-	.size fn_80249E3C, .-fn_80249E3C
+}

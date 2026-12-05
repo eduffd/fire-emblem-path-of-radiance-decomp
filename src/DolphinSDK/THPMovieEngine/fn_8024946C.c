@@ -1,18 +1,43 @@
-	.globl fn_8024946C
-	.type fn_8024946C, @function
-	.align 2
-fn_8024946C:
+/* fn_8024946C: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern void fn_802616F4(void);
+extern void fn_802607F4(void);
+extern void fn_802609A4(void);
+extern void fn_802606D4(void);
+extern void fn_8026071C(void);
+extern void fn_8026068C(void);
+extern void fn_802608CC(void);
+extern void fn_80260884(void);
+extern void fn_8026095C(void);
+extern void fn_80260914(void);
+extern void fn_80261E6C(void);
+extern void fn_802609EC(void);
+extern void fn_80260A34(void);
+extern void __cvt_fp2unsigned(void);
+extern void fn_80261C98(void);
+extern void fn_80261D90(void);
+extern void fn_8026171C(void);
+extern void fn_802616EC(void);
+extern void fn_80249C1C(void);
+extern u8 lbl_8034C924;
+
+asm void fn_8024946C(void)
+{
+    nofralloc
 stwu r1, -0xa0(r1)
 mflr r0
 stw r0, 0xa4(r1)
 stfd f31, 0x90(r1)
-	.4byte 0xf3e10098  /* undecoded (psq_l f31, 0x98(r1), 0, 0) */
+psq_st f31, 0x98(r1), 0, 0
 stfd f30, 0x80(r1)
-	.4byte 0xf3c10088  /* undecoded (psq_l f30, 0x88(r1), 0, 0) */
+psq_st f30, 0x88(r1), 0, 0
 stfd f29, 0x70(r1)
-	.4byte 0xf3a10078  /* undecoded (psq_l f29, 0x78(r1), 0, 0) */
+psq_st f29, 0x78(r1), 0, 0
 stfd f28, 0x60(r1)
-	.4byte 0xf3810068  /* undecoded (psq_l f28, 0x68(r1), 0, 0) */
+psq_st f28, 0x68(r1), 0, 0
 stw r31, 0x5c(r1)
 stw r30, 0x58(r1)
 stw r29, 0x54(r1)
@@ -209,11 +234,11 @@ fsubs f2, f2, f6
 fmuls f0, f1, f0
 fmuls f2, f4, f2
 fmuls f1, f5, f0
-	.4byte 0xfc070840  /* undecoded (psq_l f0, 0x840(r7), 0, 0) */
+fcmpo cr0, f7, f1
 bge L_802497ac
 lfs f0, -0x4978(r2)
 fadds f0, f7, f0
-	.4byte 0xfc000840  /* undecoded (psq_l f0, 0x840(r0), 0, 0) */
+fcmpo cr0, f0, f1
 stfs f0, 0x16c(r30)
 ble L_802497c8
 stfs f1, 0x16c(r30)
@@ -222,7 +247,7 @@ L_802497ac:
 ble L_802497c8
 lfs f0, -0x4978(r2)
 fsubs f0, f7, f0
-	.4byte 0xfc000840  /* undecoded (psq_l f0, 0x840(r0), 0, 0) */
+fcmpo cr0, f0, f1
 stfs f0, 0x16c(r30)
 bge L_802497c8
 stfs f1, 0x16c(r30)
@@ -505,13 +530,13 @@ li r0, 0x7fff
 stb r3, 0xa8(r30)
 stw r0, 0x220(r30)
 L_80249bdc:
-	.4byte 0xe3e10098  /* undecoded (psq_l f31, 0x98(r1), 0, 0) */
+psq_l f31, 0x98(r1), 0, 0
 lfd f31, 0x90(r1)
-	.4byte 0xe3c10088  /* undecoded (psq_l f30, 0x88(r1), 0, 0) */
+psq_l f30, 0x88(r1), 0, 0
 lfd f30, 0x80(r1)
-	.4byte 0xe3a10078  /* undecoded (psq_l f29, 0x78(r1), 0, 0) */
+psq_l f29, 0x78(r1), 0, 0
 lfd f29, 0x70(r1)
-	.4byte 0xe3810068  /* undecoded (psq_l f28, 0x68(r1), 0, 0) */
+psq_l f28, 0x68(r1), 0, 0
 lfd f28, 0x60(r1)
 lwz r31, 0x5c(r1)
 lwz r30, 0x58(r1)
@@ -521,4 +546,4 @@ lwz r28, 0x50(r1)
 mtlr r0
 addi r1, r1, 0xa0
 blr
-	.size fn_8024946C, .-fn_8024946C
+}

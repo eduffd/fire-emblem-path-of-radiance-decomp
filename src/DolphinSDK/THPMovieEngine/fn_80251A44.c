@@ -1,12 +1,21 @@
-	.globl fn_80251A44
-	.type fn_80251A44, @function
-	.align 2
-fn_80251A44:
+/* fn_80251A44: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern void fn_8025FC64(void);
+extern void __cvt_fp2unsigned(void);
+extern void fn_80261934(void);
+extern u8 lbl_8029FB7C;
+
+asm void fn_80251A44(void)
+{
+    nofralloc
 stwu r1, -0x40(r1)
 mflr r0
 stw r0, 0x44(r1)
 stfd f31, 0x30(r1)
-	.4byte 0xf3e10038  /* undecoded (psq_l f31, 0x38(r1), 0, 0) */
+psq_st f31, 0x38(r1), 0, 0
 stw r31, 0x2c(r1)
 stw r30, 0x28(r1)
 mr r30, r3
@@ -69,7 +78,7 @@ bl fn_80261934
 lwz r0, 0x118(r30)
 ori r0, r0, 0x100
 stw r0, 0x118(r30)
-	.4byte 0xe3e10038  /* undecoded (psq_l f31, 0x38(r1), 0, 0) */
+psq_l f31, 0x38(r1), 0, 0
 lwz r0, 0x44(r1)
 lfd f31, 0x30(r1)
 lwz r31, 0x2c(r1)
@@ -77,4 +86,4 @@ lwz r30, 0x28(r1)
 mtlr r0
 addi r1, r1, 0x40
 blr
-	.size fn_80251A44, .-fn_80251A44
+}

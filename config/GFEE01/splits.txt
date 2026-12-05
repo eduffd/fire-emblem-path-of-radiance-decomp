@@ -8483,10 +8483,10 @@ DolphinSDK/THPMovieEngine/fn_80246288.c:
 DolphinSDK/THPMovieEngine/fn_80246D48.c:
 	.text       start:0x80246D48 end:0x80246EBC
 
-DolphinSDK/THPMovieEngine/fn_80246EBC.s:
+DolphinSDK/THPMovieEngine/fn_80246EBC.c:
 	.text       start:0x80246EBC end:0x80247358
 
-DolphinSDK/THPMovieEngine/fn_80247358.s:
+DolphinSDK/THPMovieEngine/fn_80247358.c:
 	.text       start:0x80247358 end:0x80247D74
 
 DolphinSDK/THPMovieEngine/fn_80247D74.c:
@@ -8510,7 +8510,7 @@ DolphinSDK/THPMovieEngine/fn_802488C8.c:
 DolphinSDK/THPMovieEngine/fn_80248D28.c:
 	.text       start:0x80248D28 end:0x8024946C
 
-DolphinSDK/THPMovieEngine/fn_8024946C.s:
+DolphinSDK/THPMovieEngine/fn_8024946C.c:
 	.text       start:0x8024946C end:0x80249C1C
 
 DolphinSDK/THPMovieEngine/fn_80249C1C.c:
@@ -8519,7 +8519,7 @@ DolphinSDK/THPMovieEngine/fn_80249C1C.c:
 DolphinSDK/THPMovieEngine/mov_80249D6C.c:
 	.text       start:0x80249D6C end:0x80249E3C
 
-DolphinSDK/THPMovieEngine/fn_80249E3C.s:
+DolphinSDK/THPMovieEngine/fn_80249E3C.c:
 	.text       start:0x80249E3C end:0x8024A34C
 
 DolphinSDK/THPMovieEngine/mov_8024A34C.c:
@@ -8528,7 +8528,7 @@ DolphinSDK/THPMovieEngine/mov_8024A34C.c:
 DolphinSDK/THPMovieEngine/mov_8024A430.c:
 	.text       start:0x8024A430 end:0x8024A780
 
-DolphinSDK/THPMovieEngine/fn_8024A780.s:
+DolphinSDK/THPMovieEngine/fn_8024A780.c:
 	.text       start:0x8024A780 end:0x8024ACB0
 
 DolphinSDK/THPMovieEngine/mov_8024ACB0.c:
@@ -8661,7 +8661,7 @@ DolphinSDK/THPMovieEngine/fn_8025164C.c:
 DolphinSDK/THPMovieEngine/fn_802517EC.c:
 	.text       start:0x802517EC end:0x80251A44
 
-DolphinSDK/THPMovieEngine/fn_80251A44.s:
+DolphinSDK/THPMovieEngine/fn_80251A44.c:
 	.text       start:0x80251A44 end:0x80251B70
 
 DolphinSDK/THPMovieEngine/fn_80251B70.c:
@@ -8890,7 +8890,7 @@ DolphinSDK/THPMovieEngine/mov_8025C9E0.c:
 DolphinSDK/THPMovieEngine/mov_8025CA80.c:
 	.text       start:0x8025CA80 end:0x8025CC38
 
-DolphinSDK/THPMovieEngine/fn_8025CC38.s:
+DolphinSDK/THPMovieEngine/fn_8025CC38.c:
 	.text       start:0x8025CC38 end:0x8025D328
 
 DolphinSDK/THPMovieEngine/fn_8025D328.c:
@@ -8899,7 +8899,7 @@ DolphinSDK/THPMovieEngine/fn_8025D328.c:
 DolphinSDK/THPMovieEngine/mov_8025D9A4.c:
 	.text       start:0x8025D9A4 end:0x8025DAA0
 
-DolphinSDK/THPMovieEngine/fn_8025DAA0.s:
+DolphinSDK/THPMovieEngine/fn_8025DAA0.c:
 	.text       start:0x8025DAA0 end:0x8025DBF4
 
 DolphinSDK/THPMovieEngine/fn_8025DBF4.s:

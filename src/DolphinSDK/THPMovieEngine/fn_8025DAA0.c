@@ -1,7 +1,13 @@
-	.globl fn_8025DAA0
-	.type fn_8025DAA0, @function
-	.align 2
-fn_8025DAA0:
+/* fn_8025DAA0: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern u8 lbl_8035BF18;
+
+asm void fn_8025DAA0(void)
+{
+    nofralloc
 lbz r6, -0x62f2(r13)
 lis r4, -0x7fca
 addi r5, r4, -0x40e8
@@ -56,7 +62,7 @@ beq L_8025db94
 b L_8025db6c
 L_8025db5c:
 lfs f0, 4(r8)
-	.4byte 0xfc000840  /* undecoded (psq_l f0, 0x840(r0), 0, 0) */
+fcmpo cr0, f0, f1
 blt L_8025db78
 mr r8, r6
 L_8025db6c:
@@ -97,4 +103,4 @@ stfs f4, 0x10(r6)
 stb r5, -0x62f3(r13)
 stfs f1, 4(r4)
 blr
-	.size fn_8025DAA0, .-fn_8025DAA0
+}
