@@ -59,7 +59,7 @@ def sha1_of(path: Path) -> str:
 
 def check(checkfile: Path) -> list[str]:
     try:
-        claim = parse_checkfile_text(checkfile.read_text(), str(checkfile))
+        claim = parse_checkfile_text(checkfile.read_text(encoding="utf-8"), str(checkfile))
     except CheckfileError as e:
         # A malformed checkfile is its own named failure: its message
         # carries the grammar fix, and no compare runs on unreadable text.

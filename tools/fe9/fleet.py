@@ -97,7 +97,7 @@ def load_slot(root: Path, slot: str) -> SlotRecord | None:
     p = _slot_path(root, slot)
     if not p.exists():
         return None
-    d = json.loads(p.read_text())
+    d = json.loads(p.read_text(encoding="utf-8"))
     d["cmd"] = tuple(d.get("cmd") or ())
     known = {f.name for f in fields(SlotRecord)}
     return SlotRecord(**{k: v for k, v in d.items() if k in known})
@@ -114,11 +114,20 @@ def save_slot(root: Path, rec: SlotRecord) -> Path:
     return p
 
 
+def _nt_cim(args: list[str]) -> str:
+    r = subprocess.run(["powershell.exe", "-NoProfile", "-Command", *args],
+                       capture_output=True, text=True, check=False)
+    return (r.stdout or "").strip()
+
+
 def _ps(pid: int) -> str | None:
     """The live process's ps args line, or None. The args form is load-
     bearing: Linux `ps -p` prints the process name only, so a match on
     the default line never sees a command path. A defunct line is dead:
     the process exited and only its exit status is left."""
+    if os.name == "nt":
+        out = _nt_cim([f"Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -eq {int(pid)} }} | Select-Object -ExpandProperty CommandLine"])
+        return out.replace("\\", "/") or None
     r = subprocess.run(["ps", "-p", str(pid), "-o", "args="],
                        capture_output=True, text=True, check=False)
     if r.returncode != 0:
@@ -158,7 +167,12 @@ def resolve_wt(root: Path, slot: str, override: str | None) -> Path:
 def _terminate(pid: int, grace: float = _KILL_GRACE) -> None:
     """TERM the process group, KILL after the grace window. Workers and
     timers are spawned with start_new_session, so the group id is the
-    recorded pid and the children (sleep, claude) die with the leader."""
+    recorded pid and the children (sleep, claude) die with the leader.
+    Windows has no process groups: taskkill /T takes the tree instead."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
+                       capture_output=True, check=False)
+        return
     try:
         os.killpg(pid, signal.SIGTERM)
     except (ProcessLookupError, PermissionError):
@@ -194,10 +208,14 @@ def retire_timer(root: Path, slot: str) -> list[str]:
                        f"live but its ps line names a different process "
                        f"(pid reuse?); left alone: {line}")
     pat = rf"{TIMER_TOKEN}/{re.escape(slot)}\.sh( |$)"
-    r = subprocess.run(["pkill", "-f", pat], capture_output=True,
-                       text=True, check=False)
-    if r.returncode == 0:
-        out.append(f"retired unrecorded timer(s) matching /{pat}/")
+    if shutil.which("pkill"):
+        r = subprocess.run(["pkill", "-f", pat], capture_output=True,
+                           text=True, check=False)
+        if r.returncode == 0:
+            out.append(f"retired unrecorded timer(s) matching /{pat}/")
+    elif os.name == "nt":
+        _nt_cim([f"Get-CimInstance Win32_Process | Where-Object {{ $_.CommandLine -match '{pat}' }} | ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force }}"])
+        out.append(f"retired unrecorded timer(s) matching /{pat}/ (powershell CIM kill)")
     return out
 
 
@@ -206,7 +224,8 @@ def arm(root: Path, slot: str, seconds: int) -> int:
     retire any prior timer, and print the live ps line or refuse."""
     _check_slot(slot)
     template = root / "tools/fe9/fleet_watchdog.sh"
-    if not template.exists() or not os.access(template, os.X_OK):
+    not_exec = (os.name != "nt" and not os.access(template, os.X_OK))
+    if not template.exists() or not_exec:
         raise Refusal(
             f"watchdog template {template} is missing or not executable; "
             f"refusing to claim {slot} armed ("
@@ -229,10 +248,15 @@ def arm(root: Path, slot: str, seconds: int) -> int:
             f".audit/decomp-fleet-2026-10-25.tsv row 7)\n"
             f"    fix: check the filesystem holding {timers}")
     tlog = timers / f"{slot}.log"
+    frozen_argv = [str(frozen)]
+    if os.name == "nt" and str(frozen).endswith(".sh"):
+        shx = shutil.which("sh")
+        if shx:
+            frozen_argv = [shx, str(frozen)]
     try:
         with open(tlog, "ab") as f:
             proc = subprocess.Popen(
-                [str(frozen), slot, str(seconds), str(root)],
+                [*frozen_argv, slot, str(seconds), str(root)],
                 stdout=f, stderr=subprocess.STDOUT,
                 stdin=subprocess.DEVNULL, start_new_session=True)
     except OSError as e:
@@ -377,13 +401,20 @@ def fanout(root: Path) -> int:
     return 0
 
 
+def _ps_list_raw() -> str:
+    if os.name == "nt":
+        out = _nt_cim(["Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"])
+        return out
+    r = subprocess.run(["ps", "-axo", "pid=,args="], capture_output=True,
+                       text=True, check=False)
+    return r.stdout
+
+
 def _unrecorded_claude(recorded: set[int]) -> list[tuple[int, str]]:
     """Live claude processes no slot record claims. Advisory input only:
     the coordinator's own chats are in here by design (see fanout)."""
-    r = subprocess.run(["ps", "-axo", "pid=,args="], capture_output=True,
-                       text=True, check=False)
     out = []
-    for line in r.stdout.splitlines():
+    for line in _ps_list_raw().splitlines():
         pid_s, _, args = line.strip().partition(" ")
         if not pid_s.isdigit():
             continue

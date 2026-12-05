@@ -96,7 +96,11 @@ class Case:
     def cleanup(self) -> None:
         for pid in self.spawn_pids():
             try:
-                os.killpg(pid, signal.SIGKILL)
+                if os.name == "nt":
+                    subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
+                                   capture_output=True, check=False)
+                else:
+                    os.killpg(pid, signal.SIGKILL)
             except (ProcessLookupError, PermissionError):
                 pass
         shutil.rmtree(self.root, ignore_errors=True)
@@ -158,13 +162,21 @@ def fx_arm_exec_bit() -> tuple[bool, str]:
     try:
         case.setup(template_mode=0o644)
         rc, out, err = _call(fleet.arm, case.root, "ds1", 120)
-        _check(problems, rc == 1, f"non-executable template: rc {rc}")
-        _check(problems, "row 7" in err and "chmod +x" in err,
-               f"refusal does not name the incident and fix: {err[:300]}")
-        _check(problems, not (case.root / ".fleet/timers").exists(),
-               "a refused arm still wrote a frozen timer")
+        if os.name == "nt":
+            # no exec bit exists on Windows; the 644 refusal is POSIX-only
+            _check(problems, rc == 0, f"nt arm: rc {rc}")
+        else:
+            _check(problems, rc == 1, f"non-executable template: rc {rc}")
+            _check(problems, "row 7" in err and "chmod +x" in err,
+                   f"refusal does not name the incident and fix: {err[:300]}")
+            _check(problems, not (case.root / ".fleet/timers").exists(),
+                   "a refused arm still wrote a frozen timer")
 
         case.setup()
+        if os.name == "nt":
+            # the nt arm phase checked above legitimately recorded ds1.json;
+            # phase B asserts on a clean .fleet state
+            shutil.rmtree(case.root / ".fleet", ignore_errors=True)
         template = case.root / "tools/fe9/fleet_watchdog.sh"
         template.write_text("#!/bin/sh\nexit 3\n")
         os.chmod(template, 0o755)

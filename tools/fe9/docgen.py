@@ -93,7 +93,7 @@ def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
 
 def _gate_slot(root: Path) -> tuple[str | None, str | None]:
     """The gate evidence-dir pattern, from gate.py's own format string."""
-    src = (root / "tools/fe9/gate.py").read_text()
+    src = (root / "tools/fe9/gate.py").read_text(encoding="utf-8")
     m = re.search(r'"\.verify"\s*/\s*f"([A-Za-z0-9_]+)-\{name\}-\{ts\}"', src)
     if not m:
         sys.exit("docgen: could not derive the gate evidence-dir pattern from "
@@ -104,7 +104,7 @@ def _gate_slot(root: Path) -> tuple[str | None, str | None]:
 
 def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
     """The o2dol masking behavior, from o2dol.py's own reloc table."""
-    src = (root / "tools/o2dol.py").read_text()
+    src = (root / "tools/o2dol.py").read_text(encoding="utf-8")
     names = []
     for m in re.finditer(
             r"rtype (?:== \d+|in \([^)]*\)):((?:[ \t]*#[^\n]*\n)+)\s*mask = 0x",
@@ -132,7 +132,7 @@ def _verb_table_slot(root: Path) -> tuple[str | None, str | None]:
                  "update the verb-table slot by hand")
     lines = []
     for p in paths:
-        doc = p.read_text().split('"""')[1]
+        doc = p.read_text(encoding="utf-8").split('"""')[1]
         para = doc.strip().split("\n\n")[0]
         line = " ".join(para.split())
         for pre in (f"The {p.stem} verb:", f"{p.stem}:"):
@@ -216,7 +216,7 @@ def _refresh(root: Path,
     total = current = 0
     for rel, slots, _fix in TARGETS:
         path = root / rel
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         file_changed = False
         for label, start, end, gen in slots:
             total += 1
