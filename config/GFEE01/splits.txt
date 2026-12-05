@@ -1709,7 +1709,37 @@ game/fn_8005BCD0.c:
 	.text       start:0x8005BCD0 end:0x8005BCF0
 
 game/gutil_8005BC8C.s:
-	.text       start:0x8005BCF0 end:0x8005F780
+	.text       start:0x8005BCF0 end:0x8005C7A4
+
+game/fn_8005C7A4.c:
+	.text       start:0x8005C7A4 end:0x8005C7C8
+
+game/fn_8005C7C8.c:
+	.text       start:0x8005C7C8 end:0x8005C7E8
+
+game/fn_8005C7E8.c:
+	.text       start:0x8005C7E8 end:0x8005C808
+
+game/fn_8005C808.c:
+	.text       start:0x8005C808 end:0x8005C82C
+
+game/fn_8005C82C.c:
+	.text       start:0x8005C82C end:0x8005C84C
+
+game/fn_8005C84C.c:
+	.text       start:0x8005C84C end:0x8005C870
+
+game/fn_8005C870.c:
+	.text       start:0x8005C870 end:0x8005C890
+
+game/fn_8005C890.c:
+	.text       start:0x8005C890 end:0x8005C8B4
+
+game/fn_8005C8B4.c:
+	.text       start:0x8005C8B4 end:0x8005C8D8
+
+game/gutil_8005C7C8.s:
+	.text       start:0x8005C8D8 end:0x8005F780
 
 game/fn_8005F780.c:
 	.text       start:0x8005F780 end:0x8005F788
