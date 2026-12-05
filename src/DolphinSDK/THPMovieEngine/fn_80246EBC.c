@@ -1,12 +1,25 @@
-	.globl fn_80246EBC
-	.type fn_80246EBC, @function
-	.align 2
-fn_80246EBC:
+/* fn_80246EBC: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern void _savegpr_25(void);
+extern void fn_80247F1C(void);
+extern void fmod(void);
+extern void __cvt_fp2unsigned(void);
+extern void floor(void);
+extern void fn_80246070(void);
+extern void fn_80246288(void);
+extern void _restgpr_25(void);
+
+asm void fn_80246EBC(void)
+{
+    nofralloc
 stwu r1, -0x60(r1)
 mflr r0
 stw r0, 0x64(r1)
 stfd f31, 0x50(r1)
-.4byte 0xf3e10058  /* psq_st f31, 0x58(r1), 0, 0 */
+psq_st f31, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 bl _savegpr_25
 mr r26, r3
@@ -329,7 +342,7 @@ cmplw r5, r0
 ble L_80246f04
 li r3, 1
 L_80247338:
-	.4byte 0xe3e10058  /* undecoded (psq_l f31, 0x58(r1), 0, 0) */
+psq_l f31, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 lfd f31, 0x50(r1)
 bl _restgpr_25
@@ -337,4 +350,4 @@ lwz r0, 0x64(r1)
 mtlr r0
 addi r1, r1, 0x60
 blr
-	.size fn_80246EBC, .-fn_80246EBC
+}

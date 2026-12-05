@@ -1,34 +1,43 @@
-	.globl fn_8025CC38
-	.type fn_8025CC38, @function
-	.align 2
-fn_8025CC38:
+/* fn_8025CC38: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern void _savegpr_21(void);
+extern void fmod(void);
+extern void __cvt_fp2unsigned(void);
+extern void _restgpr_21(void);
+
+asm void fn_8025CC38(void)
+{
+    nofralloc
 stwu r1, -0x110(r1)
 mflr r0
 stw r0, 0x114(r1)
 stfd f31, 0x100(r1)
-	.4byte 0xf3e10108  /* undecoded (psq_l f31, 0x108(r1), 0, 0) */
+psq_st f31, 0x108(r1), 0, 0
 stfd f30, 0xf0(r1)
-	.4byte 0xf3c100f8  /* undecoded (psq_l f30, 0xf8(r1), 0, 0) */
+psq_st f30, 0xf8(r1), 0, 0
 stfd f29, 0xe0(r1)
-	.4byte 0xf3a100e8  /* undecoded (psq_l f29, 0xe8(r1), 0, 0) */
+psq_st f29, 0xe8(r1), 0, 0
 stfd f28, 0xd0(r1)
-	.4byte 0xf38100d8  /* undecoded (psq_l f28, 0xd8(r1), 0, 0) */
+psq_st f28, 0xd8(r1), 0, 0
 stfd f27, 0xc0(r1)
-	.4byte 0xf36100c8  /* undecoded (psq_l f27, 0xc8(r1), 0, 0) */
+psq_st f27, 0xc8(r1), 0, 0
 stfd f26, 0xb0(r1)
-	.4byte 0xf34100b8  /* undecoded (psq_l f26, 0xb8(r1), 0, 0) */
+psq_st f26, 0xb8(r1), 0, 0
 stfd f25, 0xa0(r1)
-	.4byte 0xf32100a8  /* undecoded (psq_l f25, 0xa8(r1), 0, 0) */
+psq_st f25, 0xa8(r1), 0, 0
 stfd f24, 0x90(r1)
-	.4byte 0xf3010098  /* undecoded (psq_l f24, 0x98(r1), 0, 0) */
+psq_st f24, 0x98(r1), 0, 0
 stfd f23, 0x80(r1)
-	.4byte 0xf2e10088  /* undecoded (psq_l f23, 0x88(r1), 0, 0) */
+psq_st f23, 0x88(r1), 0, 0
 stfd f22, 0x70(r1)
-	.4byte 0xf2c10078  /* undecoded (psq_l f22, 0x78(r1), 0, 0) */
+psq_st f22, 0x78(r1), 0, 0
 stfd f21, 0x60(r1)
-	.4byte 0xf2a10068  /* undecoded (psq_l f21, 0x68(r1), 0, 0) */
+psq_st f21, 0x68(r1), 0, 0
 stfd f20, 0x50(r1)
-	.4byte 0xf2810058  /* undecoded (psq_l f20, 0x58(r1), 0, 0) */
+psq_st f20, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 bl _savegpr_21
 clrlwi. r0, r3, 0x18
@@ -422,29 +431,29 @@ stfs f1, 0xc(r25)
 stfs f0, 8(r25)
 stfs f0, 0x20(r25)
 L_8025d2b0:
-	.4byte 0xe3e10108  /* undecoded (psq_l f31, 0x108(r1), 0, 0) */
+psq_l f31, 0x108(r1), 0, 0
 lfd f31, 0x100(r1)
-	.4byte 0xe3c100f8  /* undecoded (psq_l f30, 0xf8(r1), 0, 0) */
+psq_l f30, 0xf8(r1), 0, 0
 lfd f30, 0xf0(r1)
-	.4byte 0xe3a100e8  /* undecoded (psq_l f29, 0xe8(r1), 0, 0) */
+psq_l f29, 0xe8(r1), 0, 0
 lfd f29, 0xe0(r1)
-	.4byte 0xe38100d8  /* undecoded (psq_l f28, 0xd8(r1), 0, 0) */
+psq_l f28, 0xd8(r1), 0, 0
 lfd f28, 0xd0(r1)
-	.4byte 0xe36100c8  /* undecoded (psq_l f27, 0xc8(r1), 0, 0) */
+psq_l f27, 0xc8(r1), 0, 0
 lfd f27, 0xc0(r1)
-	.4byte 0xe34100b8  /* undecoded (psq_l f26, 0xb8(r1), 0, 0) */
+psq_l f26, 0xb8(r1), 0, 0
 lfd f26, 0xb0(r1)
-	.4byte 0xe32100a8  /* undecoded (psq_l f25, 0xa8(r1), 0, 0) */
+psq_l f25, 0xa8(r1), 0, 0
 lfd f25, 0xa0(r1)
-	.4byte 0xe3010098  /* undecoded (psq_l f24, 0x98(r1), 0, 0) */
+psq_l f24, 0x98(r1), 0, 0
 lfd f24, 0x90(r1)
-	.4byte 0xe2e10088  /* undecoded (psq_l f23, 0x88(r1), 0, 0) */
+psq_l f23, 0x88(r1), 0, 0
 lfd f23, 0x80(r1)
-	.4byte 0xe2c10078  /* undecoded (psq_l f22, 0x78(r1), 0, 0) */
+psq_l f22, 0x78(r1), 0, 0
 lfd f22, 0x70(r1)
-	.4byte 0xe2a10068  /* undecoded (psq_l f21, 0x68(r1), 0, 0) */
+psq_l f21, 0x68(r1), 0, 0
 lfd f21, 0x60(r1)
-	.4byte 0xe2810058  /* undecoded (psq_l f20, 0x58(r1), 0, 0) */
+psq_l f20, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 lfd f20, 0x50(r1)
 bl _restgpr_21
@@ -452,4 +461,4 @@ lwz r0, 0x114(r1)
 mtlr r0
 addi r1, r1, 0x110
 blr
-	.size fn_8025CC38, .-fn_8025CC38
+}

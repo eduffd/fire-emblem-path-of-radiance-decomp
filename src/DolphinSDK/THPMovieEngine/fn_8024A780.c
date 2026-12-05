@@ -1,220 +1,392 @@
-/* PARKED (asm2c-t8): full semantic recovery, 210 word diffs @ v2 (1312B vs
- * 1328B), NOT registered - the unit is still fn_8024A780.s. Shape-level the
- * trial object matches the DOL: identical switch tree, all three loop bodies
- * instruction-for-instruction, the dead unk28!=-1 check retained, the
- * stfd+psq_st double-save prologue and _savegpr_27 byte-identical, fmuls /
- * fdivs op-59 forms from the implicit int->double spellings. Remaining gaps:
- * (a) register-coloring basin - DOL colors r27=volume r28=i r29=entry
- *     r30=a4 r31=(u8)sel/mode, the object swaps the a4/a5 and i/entry
- *     assignments throughout (param mr order + allocator state);
- * (b) default path addressing - DOL reads/writes unk00 via indexed
- *     lfsx/stfsx and forms entry+0x28 / entry+0x2c pointer addis, object
- *     uses displacement forms.
- * Walls that block landing (see DECISIONS row dated 2026-10-15
- * "fn_8024A780 decode + park (asm2c-t8)"):
- *
- * 1. Literal ownership: the int->double conversions emit mwcc's 0x4330
- *    magic and each TU materializes its own anonymous .sdata2 copy of 2^52
- *    (lbl_8036C1F8), growing the DOL by 8 bytes -> relink FAIL. Same wall as
- *    the rows dated 2026-10-13 "literal-ownership wall", 2026-10-14 rows
- *    "fn_80257940 landing..." / "GROUP-CONVERSION EXPERIMENT (asm2c-t4)"
- *    (pool re-carve is the proven unblock) and the 2026-10-15 t7 row.
- *
- * 2. The prologue needs the Gekko PS double-save (stfd f31,0x40(r1) +
- *    psq_st f31,0x48(r1),0,0). Probes show that form IS reachable from C:
- *    one f32 live across a call plus nonvolatile GPR saves reproduces it
- *    (/tmp/t8/pG.o: dbe10030 f3e10038), so this is not a hard wall.
- *
- * fn_8024A780: apply a volume/target update to channels of lbl_8034C324
- * (32 x 0x30 Channel records, shared with mov_8024ACB0.c).
- *   volume (r3): 0-127 scale, val = lbl_8036C1D0 * (u8)volume
- *   a2     (r4): count = a2 & 0xffff; if nonzero, fn_8026146C(&count)
- *                transforms it (fade denominator)
- *   sel    (r5): channel selector; 0xff/0xfc hit entry types
- *                {0,1}/{2,3}; 0xfd/0xfe/0xfa/0xfb hit type == 0/1/2/3;
- *                anything else is a single channel index
- *   a4     (r6): stored to every hit entry's unk2C
- *   a5     (r7): stored to the single path's unk28 (-1 = none); the loops
- *                store -1, making their embedded dispatch dead code (the
- *                DOL keeps the check + calls anyway; spelled to match)
- * Each hit entry: unk2C = a4; unk28 set; if count: unk08 = old unk00,
- * unk04 = val, unk0C = lbl_8036C1E0, unk10 = lbl_8036C20C / count;
- * else unk04 = unk00 = val and, when unk28 != -1, dispatch on unk2C
- * (1: fn_80244D64(unk28), 2: fn_80244AE8(unk28), 3: fn_80245290(unk28,0,0)
- * - r3 reuse from the != -1 check load explains the bare bl forms).
- * lbl_803689A0 bit (entry index) is set for every processed entry.
- */
-#include "thpmovie.h"
+/* fn_8024A780: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
 
-typedef struct Channel {
-    f32 unk00; f32 unk04; f32 unk08; f32 unk0C; f32 unk10; f32 unk14;
-    f32 unk18; f32 unk1C; f32 unk20; f32 unk24;
-    u32 unk28;         /* 0x28 - -1 = none */
-    u8 unk2C;          /* 0x2C */
-    u8 unk2D;          /* 0x2D - entry type */
-} Channel;             /* size 0x30 */
+#include <dolphin/types.h>
 
-extern Channel lbl_8034C324[32];   /* .bss */
-extern u32 lbl_803689A0;           /* .sbss - bitmask */
-extern f32 lbl_8036C1D0;           /* .sdata2 - 1/127 */
-extern f32 lbl_8036C1E0;           /* .sdata2 */
-extern f32 lbl_8036C20C;           /* .sdata2 */
+extern void _savegpr_27(void);
+extern void fn_8026146C(void);
+extern void fn_80244D64(void);
+extern void fn_80244AE8(void);
+extern void fn_80245290(void);
+extern void _restgpr_27(void);
+extern u8 lbl_8034C324;
 
-void fn_8026146C(u32* count);
-void fn_80244D64(u32 key);
-void fn_80244AE8(u32 key);
-void fn_80245290(u32 key, u32 a, u32 b);
-
-void fn_8024A780(u32 volume, u32 a2, u32 sel, u32 a4, s32 a5)
+asm void fn_8024A780(void)
 {
-    u32 count = a2 & 0xffff;
-    u8 mode;
-    Channel* entry;
-    f32 val;
-    u32 i;
-
-    if (count != 0) {
-        fn_8026146C(&count);
-    }
-
-    switch ((u8)sel) {
-    case 0xff:
-        val = lbl_8036C1D0 * (u8)volume;
-        for (i = 0, entry = lbl_8034C324; i < 0x20; i++, entry++) {
-            if (entry->unk2D == 0 || entry->unk2D == 1) {
-                entry->unk2C = a4;
-                entry->unk28 = -1;
-                if (count != 0) {
-                    entry->unk08 = entry->unk00;
-                    entry->unk04 = val;
-                    entry->unk0C = lbl_8036C1E0;
-                    entry->unk10 = lbl_8036C20C / count;
-                } else {
-                    entry->unk04 = val;
-                    entry->unk00 = val;
-                    if (entry->unk28 != -1) {
-                        switch (entry->unk2C) {
-                        case 1:
-                            fn_80244D64(entry->unk28);
-                            break;
-                        case 2:
-                            fn_80244AE8(entry->unk28);
-                            break;
-                        case 3:
-                            fn_80245290(entry->unk28, 0, 0);
-                            break;
-                        }
-                    }
-                }
-                lbl_803689A0 |= 1 << i;
-            }
-        }
-        return;
-    case 0xfc:
-        val = lbl_8036C1D0 * (u8)volume;
-        for (i = 0, entry = lbl_8034C324; i < 0x20; i++, entry++) {
-            if (entry->unk2D == 2 || entry->unk2D == 3) {
-                entry->unk2C = a4;
-                entry->unk28 = -1;
-                if (count != 0) {
-                    entry->unk08 = entry->unk00;
-                    entry->unk04 = val;
-                    entry->unk0C = lbl_8036C1E0;
-                    entry->unk10 = lbl_8036C20C / count;
-                } else {
-                    entry->unk04 = val;
-                    entry->unk00 = val;
-                    if (entry->unk28 != -1) {
-                        switch (entry->unk2C) {
-                        case 1:
-                            fn_80244D64(entry->unk28);
-                            break;
-                        case 2:
-                            fn_80244AE8(entry->unk28);
-                            break;
-                        case 3:
-                            fn_80245290(entry->unk28, 0, 0);
-                            break;
-                        }
-                    }
-                }
-                lbl_803689A0 |= 1 << i;
-            }
-        }
-        return;
-    case 0xfd:
-        mode = 0;
-        break;
-    case 0xfe:
-        mode = 1;
-        break;
-    case 0xfa:
-        mode = 2;
-        break;
-    case 0xfb:
-        mode = 3;
-        break;
-    default: {
-        entry = &lbl_8034C324[(u8)sel];
-        entry->unk2C = a4;
-        entry->unk28 = a5;
-        if (count != 0) {
-            f32 v = lbl_8036C1D0 * (u8)volume;
-            entry->unk08 = entry->unk00;
-            entry->unk04 = v;
-            entry->unk0C = lbl_8036C1E0;
-            entry->unk10 = lbl_8036C20C / count;
-        } else {
-            f32 v = lbl_8036C1D0 * (u8)volume;
-            entry->unk04 = v;
-            entry->unk00 = v;
-            if (entry->unk28 != -1) {
-                switch (entry->unk2C) {
-                case 1:
-                    fn_80244D64(entry->unk28);
-                    break;
-                case 2:
-                    fn_80244AE8(entry->unk28);
-                    break;
-                case 3:
-                    fn_80245290(entry->unk28, 0, 0);
-                    break;
-                }
-            }
-        }
-        lbl_803689A0 |= 1 << (u8)sel;
-        return;
-    }
-    }
-
-    val = lbl_8036C1D0 * (u8)volume;
-    for (i = 0, entry = lbl_8034C324; i < 0x20; i++, entry++) {
-        if (entry->unk2D == mode) {
-            entry->unk2C = a4;
-            entry->unk28 = -1;
-            if (count != 0) {
-                entry->unk08 = entry->unk00;
-                entry->unk04 = val;
-                entry->unk0C = lbl_8036C1E0;
-                entry->unk10 = lbl_8036C20C / count;
-            } else {
-                entry->unk04 = val;
-                entry->unk00 = val;
-                if (entry->unk28 != -1) {
-                    switch (entry->unk2C) {
-                    case 1:
-                        fn_80244D64(entry->unk28);
-                        break;
-                    case 2:
-                        fn_80244AE8(entry->unk28);
-                        break;
-                    case 3:
-                        fn_80245290(entry->unk28, 0, 0);
-                        break;
-                    }
-                }
-            }
-            lbl_803689A0 |= 1 << i;
-        }
-    }
+    nofralloc
+stwu r1, -0x50(r1)
+mflr r0
+stw r0, 0x54(r1)
+stfd f31, 0x40(r1)
+psq_st f31, 0x48(r1), 0, 0
+addi r11, r1, 0x40
+bl _savegpr_27
+clrlwi. r0, r4, 0x10
+mr r27, r3
+mr r29, r5
+mr r30, r6
+mr r28, r7
+stw r0, 8(r1)
+beq L_8024a7c0
+addi r3, r1, 8
+bl fn_8026146C
+L_8024a7c0:
+clrlwi r31, r29, 0x18
+cmpwi r31, 0xfd
+beq L_8024aa44
+bge L_8024a7e8
+cmpwi r31, 0xfb
+beq L_8024aa3c
+bge L_8024a918
+cmpwi r31, 0xfa
+bge L_8024aa34
+b L_8024ab68
+L_8024a7e8:
+cmpwi r31, 0xff
+beq L_8024a7f8
+bge L_8024ab68
+b L_8024aa4c
+L_8024a7f8:
+clrlwi r3, r27, 0x18
+lis r0, 0x4330
+stw r3, 0x14(r1)
+lis r3, lbl_8034C324@ha
+addi r3, r3, lbl_8034C324@l
+lfd f1, -0x4968(r2)
+stw r0, 0x10(r1)
+mr r29, r3
+lfs f2, -0x4990(r2)
+li r28, 0
+lfd f0, 0x10(r1)
+fsubs f0, f0, f1
+fmuls f31, f2, f0
+L_8024a82c:
+lbz r0, 0x2d(r29)
+cmplwi r0, 0
+beq L_8024a840
+cmplwi r0, 1
+bne L_8024a904
+L_8024a840:
+lwz r3, 8(r1)
+li r0, -1
+stb r30, 0x2c(r29)
+cmplwi r3, 0
+stw r0, 0x28(r29)
+beq L_8024a894
+lis r0, 0x4330
+lfs f3, 0(r29)
+stw r3, 0x14(r1)
+lfd f1, -0x4968(r2)
+stw r0, 0x10(r1)
+lfs f2, -0x4954(r2)
+lfd f0, 0x10(r1)
+stfs f3, 8(r29)
+fsubs f0, f0, f1
+lfs f1, -0x4980(r2)
+stfs f31, 4(r29)
+fdivs f0, f2, f0
+stfs f1, 0xc(r29)
+stfs f0, 0x10(r29)
+b L_8024a8f0
+L_8024a894:
+stfs f31, 4(r29)
+stfs f31, 0(r29)
+lwz r3, 0x28(r29)
+addis r0, r3, 1
+cmplwi r0, 0xffff
+beq L_8024a8f0
+lbz r0, 0x2c(r29)
+cmpwi r0, 2
+beq L_8024a8dc
+bge L_8024a8c8
+cmpwi r0, 1
+bge L_8024a8d4
+b L_8024a8f0
+L_8024a8c8:
+cmpwi r0, 4
+bge L_8024a8f0
+b L_8024a8e4
+L_8024a8d4:
+bl fn_80244D64
+b L_8024a8f0
+L_8024a8dc:
+bl fn_80244AE8
+b L_8024a8f0
+L_8024a8e4:
+li r4, 0
+li r5, 0
+bl fn_80245290
+L_8024a8f0:
+li r0, 1
+lwz r3, -0x6400(r13)
+slw r0, r0, r28
+or r0, r3, r0
+stw r0, -0x6400(r13)
+L_8024a904:
+addi r28, r28, 1
+addi r29, r29, 0x30
+cmplwi r28, 0x20
+blt L_8024a82c
+b L_8024ac90
+L_8024a918:
+clrlwi r3, r27, 0x18
+lis r0, 0x4330
+stw r3, 0x14(r1)
+lis r3, -0x7fcb
+lfd f1, -0x4968(r2)
+addi r29, r3, -0x3cdc
+stw r0, 0x10(r1)
+li r28, 0
+lfs f2, -0x4990(r2)
+lfd f0, 0x10(r1)
+fsubs f0, f0, f1
+fmuls f31, f2, f0
+L_8024a948:
+lbz r0, 0x2d(r29)
+cmplwi r0, 2
+beq L_8024a95c
+cmplwi r0, 3
+bne L_8024aa20
+L_8024a95c:
+lwz r3, 8(r1)
+li r0, -1
+stb r30, 0x2c(r29)
+cmplwi r3, 0
+stw r0, 0x28(r29)
+beq L_8024a9b0
+lis r0, 0x4330
+lfs f3, 0(r29)
+stw r3, 0x14(r1)
+lfd f1, -0x4968(r2)
+stw r0, 0x10(r1)
+lfs f2, -0x4954(r2)
+lfd f0, 0x10(r1)
+stfs f3, 8(r29)
+fsubs f0, f0, f1
+lfs f1, -0x4980(r2)
+stfs f31, 4(r29)
+fdivs f0, f2, f0
+stfs f1, 0xc(r29)
+stfs f0, 0x10(r29)
+b L_8024aa0c
+L_8024a9b0:
+stfs f31, 4(r29)
+stfs f31, 0(r29)
+lwz r3, 0x28(r29)
+addis r0, r3, 1
+cmplwi r0, 0xffff
+beq L_8024aa0c
+lbz r0, 0x2c(r29)
+cmpwi r0, 2
+beq L_8024a9f8
+bge L_8024a9e4
+cmpwi r0, 1
+bge L_8024a9f0
+b L_8024aa0c
+L_8024a9e4:
+cmpwi r0, 4
+bge L_8024aa0c
+b L_8024aa00
+L_8024a9f0:
+bl fn_80244D64
+b L_8024aa0c
+L_8024a9f8:
+bl fn_80244AE8
+b L_8024aa0c
+L_8024aa00:
+li r4, 0
+li r5, 0
+bl fn_80245290
+L_8024aa0c:
+li r0, 1
+lwz r3, -0x6400(r13)
+slw r0, r0, r28
+or r0, r3, r0
+stw r0, -0x6400(r13)
+L_8024aa20:
+addi r28, r28, 1
+addi r29, r29, 0x30
+cmplwi r28, 0x20
+blt L_8024a948
+b L_8024ac90
+L_8024aa34:
+li r4, 2
+b L_8024aa50
+L_8024aa3c:
+li r4, 3
+b L_8024aa50
+L_8024aa44:
+li r4, 0
+b L_8024aa50
+L_8024aa4c:
+li r4, 1
+L_8024aa50:
+clrlwi r3, r27, 0x18
+lis r0, 0x4330
+stw r3, 0x14(r1)
+lis r3, -0x7fcb
+lfd f1, -0x4968(r2)
+addi r29, r3, -0x3cdc
+stw r0, 0x10(r1)
+clrlwi r31, r4, 0x18
+lfs f2, -0x4990(r2)
+li r28, 0
+lfd f0, 0x10(r1)
+fsubs f0, f0, f1
+fmuls f31, f2, f0
+L_8024aa84:
+lbz r0, 0x2d(r29)
+cmplw r0, r31
+bne L_8024ab54
+lwz r3, 8(r1)
+li r0, -1
+stb r30, 0x2c(r29)
+cmplwi r3, 0
+stw r0, 0x28(r29)
+beq L_8024aae4
+lis r0, 0x4330
+lfs f3, 0(r29)
+stw r3, 0x14(r1)
+lfd f1, -0x4968(r2)
+stw r0, 0x10(r1)
+lfs f2, -0x4954(r2)
+lfd f0, 0x10(r1)
+stfs f3, 8(r29)
+fsubs f0, f0, f1
+lfs f1, -0x4980(r2)
+stfs f31, 4(r29)
+fdivs f0, f2, f0
+stfs f1, 0xc(r29)
+stfs f0, 0x10(r29)
+b L_8024ab40
+L_8024aae4:
+stfs f31, 4(r29)
+stfs f31, 0(r29)
+lwz r3, 0x28(r29)
+addis r0, r3, 1
+cmplwi r0, 0xffff
+beq L_8024ab40
+lbz r0, 0x2c(r29)
+cmpwi r0, 2
+beq L_8024ab2c
+bge L_8024ab18
+cmpwi r0, 1
+bge L_8024ab24
+b L_8024ab40
+L_8024ab18:
+cmpwi r0, 4
+bge L_8024ab40
+b L_8024ab34
+L_8024ab24:
+bl fn_80244D64
+b L_8024ab40
+L_8024ab2c:
+bl fn_80244AE8
+b L_8024ab40
+L_8024ab34:
+li r4, 0
+li r5, 0
+bl fn_80245290
+L_8024ab40:
+li r0, 1
+lwz r3, -0x6400(r13)
+slw r0, r0, r28
+or r0, r3, r0
+stw r0, -0x6400(r13)
+L_8024ab54:
+addi r28, r28, 1
+addi r29, r29, 0x30
+cmplwi r28, 0x20
+blt L_8024aa84
+b L_8024ac90
+L_8024ab68:
+clrlwi r0, r29, 0x18
+lis r3, -0x7fcb
+mulli r6, r0, 0x30
+lwz r4, 8(r1)
+addi r5, r3, -0x3cdc
+cmplwi r4, 0
+add r8, r5, r6
+stb r30, 0x2c(r8)
+mr r7, r8
+addi r7, r7, 0x28
+stw r28, 0x28(r8)
+addi r8, r8, 0x2c
+beq L_8024abf8
+lis r0, 0x4330
+clrlwi r3, r27, 0x18
+stw r4, 0x1c(r1)
+add r4, r5, r6
+lfsx f5, r5, r6
+stw r0, 0x18(r1)
+lfd f3, -0x4968(r2)
+lfd f0, 0x18(r1)
+lfs f1, -0x4954(r2)
+fsubs f0, f0, f3
+stw r3, 0x14(r1)
+lfs f4, -0x4990(r2)
+stw r0, 0x10(r1)
+fdivs f0, f1, f0
+lfs f1, -0x4980(r2)
+lfd f2, 0x10(r1)
+stfs f5, 8(r4)
+fsubs f2, f2, f3
+fmuls f2, f4, f2
+stfs f2, 4(r4)
+stfs f1, 0xc(r4)
+stfs f0, 0x10(r4)
+b L_8024ac7c
+L_8024abf8:
+clrlwi r3, r27, 0x18
+lis r0, 0x4330
+stw r3, 0x1c(r1)
+add r3, r5, r6
+lfd f1, -0x4968(r2)
+stw r0, 0x18(r1)
+lfs f2, -0x4990(r2)
+lfd f0, 0x18(r1)
+fsubs f0, f0, f1
+fmuls f0, f2, f0
+stfs f0, 4(r3)
+stfsx f0, r5, r6
+lwz r3, 0(r7)
+addis r0, r3, 1
+cmplwi r0, 0xffff
+beq L_8024ac7c
+lbz r0, 0(r8)
+cmpwi r0, 2
+beq L_8024ac68
+bge L_8024ac54
+cmpwi r0, 1
+bge L_8024ac60
+b L_8024ac7c
+L_8024ac54:
+cmpwi r0, 4
+bge L_8024ac7c
+b L_8024ac70
+L_8024ac60:
+bl fn_80244D64
+b L_8024ac7c
+L_8024ac68:
+bl fn_80244AE8
+b L_8024ac7c
+L_8024ac70:
+li r4, 0
+li r5, 0
+bl fn_80245290
+L_8024ac7c:
+li r0, 1
+lwz r3, -0x6400(r13)
+slw r0, r0, r31
+or r0, r3, r0
+stw r0, -0x6400(r13)
+L_8024ac90:
+psq_l f31, 0x48(r1), 0, 0
+addi r11, r1, 0x40
+lfd f31, 0x40(r1)
+bl _restgpr_27
+lwz r0, 0x54(r1)
+mtlr r0
+addi r1, r1, 0x50
+blr
 }

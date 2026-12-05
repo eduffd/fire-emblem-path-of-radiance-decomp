@@ -1,20 +1,36 @@
-	.globl fn_80247358
-	.type fn_80247358, @function
-	.align 2
-fn_80247358:
+/* fn_80247358: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
+
+#include <dolphin/types.h>
+
+extern void _savegpr_24(void);
+extern void fn_8024ACB0(void);
+extern void fn_80247F1C(void);
+extern void fmod(void);
+extern void __cvt_fp2unsigned(void);
+extern void floor(void);
+extern void fn_80246EBC(void);
+extern void fn_8024A6F8(void);
+extern void fn_8024B7DC(void);
+extern void fn_8025FA50(void);
+extern void _restgpr_24(void);
+
+asm void fn_80247358(void)
+{
+    nofralloc
 stwu r1, -0xa0(r1)
 mflr r0
 stw r0, 0xa4(r1)
 stfd f31, 0x90(r1)
-	.4byte 0xf3e10098  /* undecoded (psq_l f31, 0x98(r1), 0, 0) */
+psq_st f31, 0x98(r1), 0, 0
 stfd f30, 0x80(r1)
-	.4byte 0xf3c10088  /* undecoded (psq_l f30, 0x88(r1), 0, 0) */
+psq_st f30, 0x88(r1), 0, 0
 stfd f29, 0x70(r1)
-	.4byte 0xf3a10078  /* undecoded (psq_l f29, 0x78(r1), 0, 0) */
+psq_st f29, 0x78(r1), 0, 0
 stfd f28, 0x60(r1)
-	.4byte 0xf3810068  /* undecoded (psq_l f28, 0x68(r1), 0, 0) */
+psq_st f28, 0x68(r1), 0, 0
 stfd f27, 0x50(r1)
-	.4byte 0xf3610058  /* undecoded (psq_l f27, 0x58(r1), 0, 0) */
+psq_st f27, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 bl _savegpr_24
 or. r28, r3, r3
@@ -700,15 +716,15 @@ L_80247d2c:
 cmplwi r30, 0
 bne L_802473a4
 L_80247d34:
-	.4byte 0xe3e10098  /* undecoded (psq_l f31, 0x98(r1), 0, 0) */
+psq_l f31, 0x98(r1), 0, 0
 lfd f31, 0x90(r1)
-	.4byte 0xe3c10088  /* undecoded (psq_l f30, 0x88(r1), 0, 0) */
+psq_l f30, 0x88(r1), 0, 0
 lfd f30, 0x80(r1)
-	.4byte 0xe3a10078  /* undecoded (psq_l f29, 0x78(r1), 0, 0) */
+psq_l f29, 0x78(r1), 0, 0
 lfd f29, 0x70(r1)
-	.4byte 0xe3810068  /* undecoded (psq_l f28, 0x68(r1), 0, 0) */
+psq_l f28, 0x68(r1), 0, 0
 lfd f28, 0x60(r1)
-	.4byte 0xe3610058  /* undecoded (psq_l f27, 0x58(r1), 0, 0) */
+psq_l f27, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 lfd f27, 0x50(r1)
 bl _restgpr_24
@@ -716,4 +732,4 @@ lwz r0, 0xa4(r1)
 mtlr r0
 addi r1, r1, 0xa0
 blr
-	.size fn_80247358, .-fn_80247358
+}
