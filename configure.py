@@ -2637,7 +2637,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/__check_pad3.c", mw_version="GC/1.2.5n", cflags=cflags_sdk),
                 Object(Matching, "Runtime.PPCEABI.H/__start.s"),
                 Object(Matching, "Runtime.PPCEABI.H/__init_registers.s"),
-                Object(Matching, "Runtime.PPCEABI.H/__init_hardware.s"),
+                Object(Matching, "Runtime.PPCEABI.H/__init_hardware.c"),
                 Object(Matching, "Runtime.PPCEABI.H/__init_user.c", mw_version="GC/1.2.5n", cflags=cflags_sdk),
                 Object(Matching, "Runtime.PPCEABI.H/__mem.c"),
                 Object(Matching, "Runtime.PPCEABI.H/__copy_info.c"),

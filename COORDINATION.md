@@ -26,6 +26,8 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-3 | `inf/second-crewmate-decomp-effort-toward-25-b98b` | monster_801EBFA4, monster_801F20F0, band parks rows 1686-1691 | Ended — landed via PR #90 |
 | FIED-4 | `inf/third-crewmate-decomp-effort-toward-25-59ab` | Large-TU band sweeps: monster_80154C04, monster_8015BAA8, monster_800CD590, monster_801F676C (m); item_80019FC4, item_8001EF80, map_8002F770, map_80029858 (n); gutil_80069F04, gutil_8005BC8C, gutil_80078F88, main_800119C0 (p) | Ended — landed via PRs #91/#92 |
 | FIED-5 (this session) | fleet lanes `fleet/fied5-*` off main | Pilot landed: lane A 1,212 B (3 small units, PR #93), lane B 304 B head carve of `monster_800AEB90` (PR #94). Scaled wave (4 lanes): C = small `game/` units 300-1200 B, .text addr < 0x80100000; D = same size band, addr ≥ 0x80100000 and < 0x80200000; E = same size band, addr ≥ 0x80200000; F = band-2 carve of `monster_800AEB90` residual (0x800AECC0 onward). All lanes: fresh registered units only, vet every pick via `state`, parked units untouched. | In progress (scaled wave) |
+| FIED-6A | `fleet/fied6-a` | DolphinSDK/THPMovieEngine/* (offered slice, ~90.3 kB across fn_/mov_ code units) + DolphinSDK/db.s (236B) | In progress |
+| FIED-6B | `fleet/fied6-b` | Runtime.PPCEABI.H/* (__init_hardware.s/__init_registers.s/__start.s/strtold.s/ansi_fp_8022E660.s, ~14.7 kB) + MetroTRK/targsupp.c (32B) | In progress |
 
 ## How to claim a disjoint area
 
