@@ -1706,7 +1706,7 @@ game/gutil_80072810.s:
 game/gutil_80072408_band2.c:
 	.text       start:0x8007285C end:0x80072A2C
 
-game/gutil_80072A2C.s:
+game/gutil_80072A2C.c:
 	.text       start:0x80072A2C end:0x80072A48
 
 game/gutil_80072408_band3.c:
@@ -4665,7 +4665,7 @@ game/monster_80140304.s:
 game/monster_8013FC68_bandC.c:
 	.text       start:0x801426B4 end:0x80142780
 
-game/monster_80142780.s:
+game/monster_80142780.c:
 	.text       start:0x80142780 end:0x801427D4
 
 game/monster_8013FC68_bandD.c:
