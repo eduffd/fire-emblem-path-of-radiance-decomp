@@ -1991,7 +1991,19 @@ game/fn_80074ADC.c:
 	.text       start:0x80074ADC end:0x80074AE4
 
 game/gutil_80074AE4.s:
-	.text       start:0x80074AE4 end:0x800752F4
+	.text       start:0x80074AE4 end:0x80074C30
+
+game/fn_80074C30.c:
+	.text       start:0x80074C30 end:0x80074C44
+
+game/gutil_80074C44.s:
+	.text       start:0x80074C44 end:0x80074F0C
+
+game/fn_80074F0C.c:
+	.text       start:0x80074F0C end:0x80074F20
+
+game/gutil_80074F20.s:
+	.text       start:0x80074F20 end:0x800752F4
 
 game/800752F4_band.c:
 	.text       start:0x800752F4 end:0x80075664
