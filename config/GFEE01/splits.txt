@@ -7841,7 +7841,7 @@ Runtime.PPCEABI.H/__start.s:
 Runtime.PPCEABI.H/__init_registers.s:
 	.init       start:0x800032B0 end:0x80003400
 
-Runtime.PPCEABI.H/__init_hardware.s:
+Runtime.PPCEABI.H/__init_hardware.c:
 	.init       start:0x80003400 end:0x800034AC
 
 MetroTRK/TRKInterruptVectorTable.c:

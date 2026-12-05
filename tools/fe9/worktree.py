@@ -31,6 +31,7 @@ resource-heavy edge (link or dtk split); warm is idempotent, so rerun.
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -109,7 +110,18 @@ def _link_tools(wt: Path, root: Path) -> None:
             continue  # dumpless machine: provision --dol is the entry
         if dest.exists():
             continue  # never clobber real content on repair
-        os.symlink(target, dest)
+        try:
+            os.symlink(target, dest)
+        except OSError:
+            # No symlink privilege on this Windows account (WinError 1314):
+            # a directory junction needs none. Junctions only cover dirs,
+            # and all three links are dirs.
+            if os.name != "nt":
+                raise
+            rc, out = sh(["cmd", "/c", "mklink", "/J", str(dest), str(target)])
+            if rc != 0:
+                refuse(f"cannot link {dest} -> {target}: os.symlink failed "
+                       f"and mklink /J refused: {out[:200]}")
 
 
 def _record(wt: Path, name: str, branch: str, base: str,
@@ -119,7 +131,7 @@ def _record(wt: Path, name: str, branch: str, base: str,
            "dump_mode": dump_mode,
            "dump_sha": DUMP_SHA if dump_mode == "symlink" else None,
            "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "host": os.uname().nodename}
+           "host": platform.node()}
     (wt / RECORD).write_text(json.dumps(rec, indent=2) + "\n")
     return rec
 
@@ -182,7 +194,8 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         if rc != 0:
             refuse(f"git worktree add failed:\n{out}")
     elif sh(["git", "-C", root, "worktree", "list",
-             "--porcelain"])[1].find(str(wt)) < 0:
+             "--porcelain"])[1].replace("\\", "/").find(
+                 str(wt).replace("\\", "/")) < 0:
         refuse(f"{wt} exists but is not a registered git worktree; refusing "
                "to clobber it")
 
