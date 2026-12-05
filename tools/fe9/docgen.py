@@ -176,7 +176,7 @@ def _reseal_slot(root: Path) -> tuple[str | None, str | None]:
         if not (root / p).exists():
             sys.exit(f"docgen: {p} is gone — update the re-seal slot by hand")
     return (f"A CHECK failure names one fix per half. The pin half: run "
-            f"`{dol_check} --relink`; if PASS, re-seal with "
+            f"`.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with "
             f"`python3 -m tools.fe9.seal` (the only writer of "
             f"`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
             f"identity half's fix names `python3 -m tools.fe9.worktree "

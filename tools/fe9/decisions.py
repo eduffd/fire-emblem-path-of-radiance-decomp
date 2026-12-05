@@ -139,7 +139,7 @@ def load(root: Path) -> tuple[Row, ...]:
     path = root / DECISIONS
     if not path.exists():
         return ()
-    lines = path.read_text().split("\n")
+    lines = path.read_text(encoding="utf-8").split("\n")
     if lines and lines[-1] == "":
         lines.pop()
     return tuple(Row(i, tuple(line.split("\t")))
