@@ -4687,7 +4687,7 @@ game/monster_8011C5DC.s:
 game/fn_8011C984.c:
 	.text       start:0x8011C984 end:0x8011C9A8
 
-game/monster_8011C9A8.s:
+game/monster_8011C9A8.c:
 	.text       start:0x8011C9A8 end:0x8011C9E4
 
 game/fn_8011C9E4.c:
