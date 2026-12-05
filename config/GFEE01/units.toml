@@ -497,5 +497,5 @@ wall = { class = "float-dance-pointer-persistence-dual-branch", rows = [1694], d
 ["Runtime.PPCEABI.H/__init_registers.s"]
 status = "parked"
 reason = "4 C shapes tried under GC/2.5 and GC/1.2.5n (152B/168B/180B/196B vs DOL 192B): the DOL shape's two dead beq's testing stale CR0 (the nested-redundant-if class), top-tested loops, and 0x18 frame with r29/r30/r31 saved are not jointly reproducible; best attempt (nested if + local len/size, 196B) over-shot by 4B and still bottom-tested"
-evidence = "DECISIONS row 1707 (park Runtime.PPCEABI.H/__init_registers)"
+evidence = "DECISIONS row 1708 (park Runtime.PPCEABI.H/__init_registers)"
 wall = { class = "stale-CR0 dead-beq top-tested-loop frame wall", rows = [1707], detail = "nested redundant if reproduced the dead beq only with a local len var (196B vs 192B); field-reload shape (184B) diverged further; the r29/r30/r31 0x18 frame never appeared" }
