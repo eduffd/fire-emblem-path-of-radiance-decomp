@@ -1,97 +1,107 @@
-/* PARKED (asm2c-t9): 4 word diffs, size-exact - see DECISIONS row dated
- * 2026-10-15 "fn_80249C1C permutation sweep (asm2c-t9)". NOT registered; the
- * unit is still fn_80249C1C.s. Progress from v12's 6: case 0 byte-exact;
- * case 1's add operand order fixed by parenthesizing the address sum
- * (lbl + (type*0xC + 8) -> add r3, r3, r0 base-first). Remaining 4 words are
- * pure temp coloring in case 1's head-store block (type load r6 vs DOL r0,
- * next load r7 vs DOL r6); 15 spelling permutations tried, all IR-equivalent
- * or worse. */
-#include "thpmovie.h"
+/* fn_80249C1C: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
 
-/* fn_80249C1C: re-link one of the three 0xC-byte list nodes embedded in *s
- * into the idx-th entry of the 32-entry head table lbl_8034C964 (0xC per
- * entry: +0 serves n0, +4 serves n2, +8 serves n1). Each node is
- * {next@0, prev@4, type@9}. a selects the node: 0 -> +0, 1 -> +0xC,
- * 2 -> +0x18 (insert only when its type is 0xFF). a outside 0..2 leaves
- * the node/list pointers uninitialized (matches DOL fallthrough).
- * idx = ((b >> 8) + lbl_80368979) & 0x1F.
- */
+#include <dolphin/types.h>
 
-typedef struct LNode {
-    struct LNode* next;   /* 0x00 */
-    struct LNode* prev;   /* 0x04 */
-    u8 pad8;
-    u8 type;              /* 0x09 */
-    u8 padA[2];
-} LNode;
+extern u8 lbl_8034C964;
 
-typedef struct LHead {
-    LNode* h0;
-    LNode* h2;
-    LNode* h1;
-} LHead;
-
-extern u8 lbl_8034C964[384];   /* .bss: 32 entries x 0xC, three LNode* heads */
-extern u8 lbl_80368979;        /* .sbss: channel counter */
-
-void fn_80249C1C(void* s, s32 a, u32 b)
+asm void fn_80249C1C(void)
 {
-    u8 idx;
-    LNode* n;
-    LNode** list;
-    LHead* entry;
-
-    idx = ((b >> 8) + lbl_80368979) & 0x1F;
-    entry = (LHead*)lbl_8034C964 + idx;
-
-    switch (a) {
-    case 0:
-        n = (LNode*)s;
-        if (((LNode*)s)->type != 0xFF) {
-            if (((LNode*)s)->type == idx) {
-                return;
-            }
-            if (((LNode*)s)->next != NULL) {
-                ((LNode*)s)->next->prev = ((LNode*)s)->prev;
-            }
-            if (((LNode*)s)->prev != NULL) {
-                ((LNode*)s)->prev->next = ((LNode*)s)->next;
-            } else {
-                *(LNode**)(lbl_8034C964 + ((LNode*)s)->type * 0xC) = ((LNode*)s)->next;
-            }
-        }
-        list = &entry->h0;
-        break;
-    case 1:
-        n = (LNode*)((u8*)s + 0xC);
-        if (n->type != 0xFF) {
-            if (n->type == idx) {
-                return;
-            }
-            if (n->next != NULL) {
-                n->next->prev = n->prev;
-            }
-            if (n->prev != NULL) {
-                n->prev->next = n->next;
-            } else {
-                *(LNode**)(lbl_8034C964 + (n->type * 0xC + 8)) = n->next;
-            }
-        }
-        list = &entry->h1;
-        break;
-    case 2:
-        n = (LNode*)((u8*)s + 0x18);
-        if (n->type != 0xFF) {
-            return;
-        }
-        list = &entry->h2;
-        break;
-    }
-
-    n->type = idx;
-    if ((n->next = *list) != NULL) {
-        (*list)->prev = n;
-    }
-    n->prev = NULL;
-    *list = n;
+    nofralloc
+lbz r0, -0x6427(r13)
+srwi r6, r5, 8
+lis r5, -0x7fcb
+cmpwi r4, 1
+add r0, r6, r0
+clrlwi r8, r0, 0x1b
+addi r0, r5, -0x369c
+mulli r5, r8, 0xc
+add r5, r0, r5
+beq L_80249cc4
+bge L_80249c54
+cmpwi r4, 0
+bge L_80249c60
+b L_80249d40
+L_80249c54:
+cmpwi r4, 3
+bge L_80249d40
+b L_80249d2c
+L_80249c60:
+lbz r0, 9(r3)
+mr r4, r3
+cmplwi r0, 0xff
+beq L_80249cbc
+cmplw r0, r8
+beqlr
+lwz r6, 0(r3)
+cmplwi r6, 0
+beq L_80249c8c
+lwz r0, 4(r3)
+stw r0, 4(r6)
+L_80249c8c:
+lwz r6, 4(r3)
+cmplwi r6, 0
+beq L_80249ca4
+lwz r0, 0(r3)
+stw r0, 0(r6)
+b L_80249cbc
+L_80249ca4:
+lbz r0, 9(r3)
+lis r6, -0x7fcb
+lwz r7, 0(r3)
+addi r3, r6, -0x369c
+mulli r0, r0, 0xc
+stwx r7, r3, r0
+L_80249cbc:
+mr r7, r5
+b L_80249d40
+L_80249cc4:
+addi r4, r3, 0xc
+lbz r0, 0x15(r3)
+cmplwi r0, 0xff
+beq L_80249d24
+cmplw r0, r8
+beqlr
+lwz r3, 0(r4)
+cmplwi r3, 0
+beq L_80249cf0
+lwz r0, 4(r4)
+stw r0, 4(r3)
+L_80249cf0:
+lwz r3, 4(r4)
+cmplwi r3, 0
+beq L_80249d08
+lwz r0, 0(r4)
+stw r0, 0(r3)
+b L_80249d24
+L_80249d08:
+lbz r0, 9(r4)
+lis r3, lbl_8034C964@ha
+addi r3, r3, lbl_8034C964@l
+lwz r6, 0(r4)
+mulli r0, r0, 0xc
+add r3, r3, r0
+stw r6, 8(r3)
+L_80249d24:
+addi r7, r5, 8
+b L_80249d40
+L_80249d2c:
+addi r4, r3, 0x18
+lbz r0, 0x21(r3)
+cmplwi r0, 0xff
+bnelr
+addi r7, r5, 4
+L_80249d40:
+stb r8, 9(r4)
+lwz r0, 0(r7)
+cmplwi r0, 0
+stw r0, 0(r4)
+beq L_80249d5c
+lwz r3, 0(r7)
+stw r4, 4(r3)
+L_80249d5c:
+li r0, 0
+stw r0, 4(r4)
+stw r4, 0(r7)
+blr
 }

@@ -474,7 +474,7 @@ def check_unit():
              "report.claimed is back; the unit join is the claim owner")
 
     by = {str(u.name): u for u in us.units}
-    u = by["DolphinSDK/THPMovieEngine/fn_80243FB8.s"]
+    u = by["DolphinSDK/THPMovieEngine/fn_80243FB8.c"]
     _require(u.claim.disposition is Disposition.REGISTERED,
              f"fn_80243FB8 claim is {u.claim.disposition}")
     _require(isinstance(u.measure, Partial)
@@ -506,9 +506,9 @@ def check_unit():
                           (u.claim.regions[0], u.claim.regions[0])),
             ["exactly one region"])
 
-    for query in ("DolphinSDK/THPMovieEngine/fn_80243FB8.s",
+    for query in ("DolphinSDK/THPMovieEngine/fn_80243FB8.c",
                   "DolphinSDK/THPMovieEngine/fn_80243FB8",
-                  "fn_80243FB8.s", "main/DolphinSDK/THPMovieEngine/fn_80243FB8",
+                  "fn_80243FB8.c", "main/DolphinSDK/THPMovieEngine/fn_80243FB8",
                   "0x80243FB8"):
         res = resolve(us, query)
         _require(res is not None and res.unit is u,

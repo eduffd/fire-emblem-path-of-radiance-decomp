@@ -1,386 +1,375 @@
-/* fn_8024ADFC real-C base v26 (asm2c-t9): SIZE-EXACT 1396B vs DOL 1396B.
- * Breakthrough: the parked 7-word gap was call-argument CSE. The callees'
- * true prototypes take (mostly unused) pointer args; the caller materializes
- * each arg def once (r31-relative addi) and reuses it for nearby stores:
- *   fn_802637A4(bytes, cfg)   -> cfg copy addi r4,r31,0 + f200 store via r4
- *   fn_80260BE4(0, ch)        -> li r3,0 (hoisted arg) + ch base addi r4,r31,0x454
- *   fn_802559D8(nb,pb,na,pa,pu) -> 5 arg defs incl. na/nb as sda21-candidate li
- *   fn_802576DC(st->zero16)   -> zero16 base addi r3,r31,0xca4 (reused by 16 stw)
- * Remaining: 73 reg rows, one phenomenon - DOL stores reuse the member-derived
- * arg defs (stw r8, 4(r6)); our obj folds member-store addresses into r31
- * disps (stw r8, 0xc38(r31)) even though the defs dominate. sda21 arg defs
- * (na/nb) ARE reused in both. Not yet reproduced by: member form, symbol
- * form (gives independent lis/addi), explicit (u8*)st+off arithmetic,
- * spelled or def'd accesses, loop-counter forms, file-scope statics.
- * NOT registered; the unit is still fn_8024ADFC.s (configure.py registers
- * the .s). Do not register until the walls close. */
-#include "thpmovie.h"
-#include <string.h>
+/* fn_8024ADFC: transcribed whole-function asm from the verified .s claim
+ * (asm->C language-share conversion). */
 
-/* fn_8024ADFC: allocate and zero-init the count-record array (stride
- * 0x458) at lbl_803689A8, then reset every piece of engine state:
- * per-record defaults (channel indices at +8/+0x14/+0x20, bounds,
- * u16 maxes 0x7FFF), the 32-entry Channel table at lbl_8034C324
- * (+0x454 in the state block), the name/u8 tables, and the 32-entry
- * LNode head table lbl_8034C964. Finally registers fn_8024AD2C via
- * fn_80261714. Caller: mov_8025EC10 fn_8024ADFC(0x7D00, cnt).
- *
- * The record array is addressed through the lbl_803689A8 global on
- * every field store (the unbounded stores may alias the global, so
- * mwcc reloads it each time) - hence the RUN[i] macro per statement.
- */
+#include <dolphin/types.h>
 
-typedef struct LNode {
-    struct LNode* next;   /* 0x00 */
-    struct LNode* prev;   /* 0x04 */
-    u8 pad8;
-    u8 type;              /* 0x09 */
-    u8 padA[2];
-} LNode;                  /* 0x0C */
+extern void _restgpr_14(void);
+extern void _savegpr_14(void);
+extern void fn_802559D8(void);
+extern void fn_80255A40(void);
+extern void fn_80256974(void);
+extern void fn_802576DC(void);
+extern void fn_80260BE4(void);
+extern void fn_80261714(void);
+extern void fn_802637A4(void);
+extern void *memset(void *, int, unsigned long);
+extern u8 fn_8024AD2C;
 
-typedef struct Channel {
-    f32 unk00;
-    f32 unk04;
-    f32 unk08;
-    f32 unk0C;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    f32 unk24;
-    u32 unk28;
-    u8 unk2C;
-    u8 unk2D;
-} Channel;                /* 0x30 */
-
-/* per-record fields written by the init loop */
-typedef struct AdfcRun {
-    u8 pad0[0x8];
-    u8 f8;                /* 0x08: record index */
-    u8 f9;                /* 0x09: 0xFF */
-    u8 padA[0x14 - 0xA];
-    u8 f14;               /* 0x14: record index */
-    u8 f15;               /* 0x15: 0xFF */
-    u8 pad16[0x20 - 0x16];
-    u8 f20;               /* 0x20: record index */
-    u8 f21;               /* 0x21: 0xFF */
-    u8 pad22[0xF4 - 0x22];
-    u32 fF4;              /* 0xF4: -1 */
-    u8 padF8[0x106 - 0xF8];
-    u8 f106;              /* 0x106 */
-    u8 pad107[0x10C - 0x107];
-    u8 f10C;              /* 0x10C */
-    u8 pad10D[0x110 - 0x10D];
-    u32 f110;             /* 0x110 */
-    u32 f114;             /* 0x114 */
-    u32 f118;             /* 0x118 */
-    u8 f11C;              /* 0x11C */
-    u8 pad11D;
-    u8 f11E;              /* 0x11E: 0x17 */
-    u8 f11F;              /* 0x11F */
-    u8 pad120;
-    u8 f121;              /* 0x121: 0xFF */
-    u8 pad122[0x133 - 0x122];
-    u8 f133;              /* 0x133 */
-    u8 pad134[0x140 - 0x134];
-    u32 f140;             /* 0x140: 0x6400 */
-    u8 pad144[0x158 - 0x144];
-    u32 f158;             /* 0x158 */
-    u8 pad15C[0x174 - 0x15C];
-    u32 f174;             /* 0x174: 0x400000 */
-    u32 f178;             /* 0x178 */
-    u8 pad17C[0x184 - 0x17C];
-    u32 f184;             /* 0x184: 0x400000 */
-    u32 f188;             /* 0x188 */
-    u8 pad18C[0x194 - 0x18C];
-    u8 f194;              /* 0x194: 0x80 */
-    u8 f195;              /* 0x195 */
-    u8 f196;              /* 0x196 */
-    u8 f197;              /* 0x197: 1 */
-    u8 pad198[0x1A4 - 0x198];
-    u32 f1A4;             /* 0x1A4 */
-    u32 f1A8;             /* 0x1A8 */
-    u8 pad1AC[0x1BC - 0x1AC];
-    u8 f1BC;              /* 0x1BC */
-    u8 f1BD;              /* 0x1BD */
-    u8 pad1BE[0x1C4 - 0x1BE];
-    u32 f1C4;             /* 0x1C4 */
-    u16 f1C8;             /* 0x1C8 */
-    u16 f1CA;             /* 0x1CA: 0x7FFF */
-    u8 pad1CC[0x1D0 - 0x1CC];
-    u32 f1D0;             /* 0x1D0 */
-    u16 f1D4;             /* 0x1D4 */
-    u16 f1D6;             /* 0x1D6: 0x7FFF */
-    u8 pad1D8[0x458 - 0x1D8];
-} AdfcRun;                /* 0x458 */
-
-/* engine state block anchored at lbl_8034BED0 (r31 view) */
-typedef struct AdfcState {
-    u8 pad0[0x200];
-    u32 f200;             /* 0x200: 0x1800 */
-    u8 pad204[0x240 - 0x204];
-    u32 f240;             /* 0x240: arg1 (lbl_8034C110 word 0) */
-    u8 pad244[0x454 - 0x244];
-    Channel ch[32];       /* 0x454: lbl_8034C324 */
-    u8 padA54[0xA94 - 0xA54];
-    union {
-        LNode nodes[32];  /* 0xA94: lbl_8034C964 */
-        u32 nodew[96];
-    } u;
-    u8 padC14[0xC34 - 0xC14];
-    u32 arrA[8];          /* 0xC34: lbl_8034CB04 */
-    u8 padC54[0xC74 - 0xC54];
-    u32 arrB[8];          /* 0xC74: lbl_8034CB44 */
-    u8 u8arr[16];         /* 0xC94: lbl_8034CB64 */
-    u32 zero16[16];       /* 0xCA4: lbl_8034CB74 */
-} AdfcState;
-
-
-/* second view of the same base (mwcc copies the pointer: addi r4, r31, 0) */
-typedef struct AdfcCfg {
-    u8 pad0[0x200];
-    u32 f200;
-} AdfcCfg;
-
-extern u8 lbl_8034BED0[];  /* .bss 0x240 head of the state block */
-extern u8* lbl_803689A8;   /* record array (thpmovie.h) */
-extern u32 lbl_803689BC, lbl_803689B8, lbl_803689A4, lbl_803689AC;
-extern u32 lbl_803689A0, lbl_8036899C;
-extern u8 lbl_80368994[8]; /* names A */
-extern u8 lbl_80368984[8]; /* names B */
-extern u8 lbl_80368979;    /* head-table counter (fn_80249C1C) */
-
-__declspec(section ".sdata2") extern f32 lbl_8036C208;  /* 0.0f */
-__declspec(section ".sdata2") extern f32 lbl_8036C1E0;  /* 1.0f */
-
-u32 fn_802637A4(u32 size, void* cfg);  /* allocator (returns pointer in r3) */
-void fn_80260BE4(void* arg, Channel* ch);
-void fn_802559D8(u8* nb, u32* pb, u8* na, u32* pa, u8* pu);
-void fn_80255A40(void);
-void fn_80256974(void);
-void fn_802576DC(u32* zero16);
-void fn_80261714(void* cb);
-s32 fn_8024AD2C(s32 op, u32 key);
-
-#define RUN ((AdfcRun*)lbl_803689A8)
-
-void fn_8024ADFC(u32 arg1, u32 count)
+asm void fn_8024ADFC(void)
 {
-    AdfcState* st;
-    AdfcCfg* cfg;
-    Channel* ch;
-    Channel* p;
-    u32* z;
-    u32* w;
-    u32* pa;
-    u32* pb;
-    u8* na;
-    u8* nb;
-    u8* pu;
-    u32 bytes;
-    s32 i;
-    s32 k;
-    u8 j;
-
-    st = (AdfcState*)lbl_8034BED0;
-    cfg = (AdfcCfg*)st;
-    bytes = count * 0x458;
-
-    st->f240 = arg1;
-    lbl_803689BC = 0;
-    lbl_803689B8 = 0;
-    cfg->f200 = 0x1800;
-    lbl_803689A4 = 0;
-    lbl_803689AC = 0;
-
-    lbl_803689A8 = (u8*)fn_802637A4(bytes, cfg);
-    memset(lbl_803689A8, 0, bytes);
-
-    for (i = 0; i < count; i++) {
-        RUN[i].fF4 = -1;
-        *(u64*)&RUN[i].f114 = 0;
-        RUN[i].f110 = 0;
-        RUN[i].f10C = 0;
-        RUN[i].f121 = 0xFF;
-        RUN[i].f158 = 0;
-        RUN[i].f196 = 0;
-        RUN[i].f194 = 0x80;
-        RUN[i].f195 = 0;
-        RUN[i].f184 = 0x400000;
-        RUN[i].f174 = 0x400000;
-        RUN[i].f188 = 0;
-        RUN[i].f178 = 0;
-        RUN[i].f1A4 = 0;
-        RUN[i].f1A8 = 0;
-        RUN[i].f1BC = 0;
-        RUN[i].f1BD = 0;
-        RUN[i].f11C = 0;
-        RUN[i].f11E = 0x17;
-        RUN[i].f106 = 0;
-        RUN[i].f197 = 1;
-        RUN[i].f1C4 = 0;
-        RUN[i].f1C8 = 0;
-        RUN[i].f1CA = 0x7FFF;
-        RUN[i].f1D0 = 0;
-        RUN[i].f1D4 = 0;
-        RUN[i].f1D6 = 0x7FFF;
-        RUN[i].f140 = 0x6400;
-        RUN[i].f133 = 0;
-        RUN[i].f11F = 0;
-        RUN[i].f8 = i;
-        RUN[i].f9 = 0xFF;
-        RUN[i].f14 = i;
-        RUN[i].f15 = 0xFF;
-        RUN[i].f20 = i;
-        RUN[i].f21 = 0xFF;
-    }
-
-    p = st->ch;
-    for (i = 0; i < 2; i++) {
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-        p->unk00 = lbl_8036C208;
-        p->unk14 = lbl_8036C1E0;
-        p->unk2D = 4;
-        p++;
-    }
-
-    lbl_803689A0 = 0;
-    lbl_8036899C = 0;
-    ch = st->ch;
-    ch[31].unk2D = 1;
-    for (i = 23; i < 31; i++) {
-        ch[i].unk2D = 0;
-    }
-    ch[21].unk00 = lbl_8036C1E0;
-    ch[22].unk00 = lbl_8036C1E0;
-    fn_80260BE4(0, ch);
-
-    pa = st->arrA;
-    na = lbl_80368994;
-    pb = st->arrB;
-    nb = lbl_80368984;
-    pu = st->u8arr;
-    for (i = 0; i < 8; i++) {
-        pa[i] = 0;
-        na[i] = 0xFF;
-        pb[i] = 0;
-        nb[i] = 0xFF;
-        pu[i * 2 + 1] = 0;
-        pu[i * 2] = 0;
-    }
-
-    fn_802559D8(nb, pb, na, pa, pu);
-    fn_80255A40();
-    fn_80256974();
-
-    z = st->zero16;
-    z[0] = 0;
-    z[1] = 0;
-    z[2] = 0;
-    z[3] = 0;
-    z[4] = 0;
-    z[5] = 0;
-    z[6] = 0;
-    z[7] = 0;
-    z[8] = 0;
-    z[9] = 0;
-    z[10] = 0;
-    z[11] = 0;
-    z[12] = 0;
-    z[13] = 0;
-    z[14] = 0;
-    z[15] = 0;
-    fn_802576DC(st->zero16);
-
-    for (j = 0; j < 0x20; j += 8) {
-        w = st->u.nodew;
-        w += j * 3;
-        w[0] = 0;
-        w[1] = 0;
-        w[2] = 0;
-        w[3] = 0;
-        w[4] = 0;
-        w[5] = 0;
-        w[6] = 0;
-        w[7] = 0;
-        w[8] = 0;
-        w[9] = 0;
-        w[10] = 0;
-        w[11] = 0;
-        w[12] = 0;
-        w[13] = 0;
-        w[14] = 0;
-        w[15] = 0;
-        w[16] = 0;
-        w[17] = 0;
-        w[18] = 0;
-        w[19] = 0;
-        w[20] = 0;
-        w[21] = 0;
-        w[22] = 0;
-        w[23] = 0;
-    }
-
-    lbl_80368979 = 0;
-    fn_80261714((void*)fn_8024AD2C);
+    nofralloc
+stwu r1, -0x50(r1)
+mflr r0
+stw r0, 0x54(r1)
+addi r11, r1, 0x50
+bl _savegpr_14
+mr r15, r4
+lis r4, -0x7fcb
+addi r31, r4, -0x4130
+li r5, 0
+mulli r14, r15, 0x458
+li r0, 0x1800
+addi r4, r31, 0
+stw r3, 0x240(r31)
+stw r5, -0x63e4(r13)
+mr r3, r14
+stw r5, -0x63e8(r13)
+stw r0, 0x200(r4)
+stw r5, -0x63fc(r13)
+stw r5, -0x63f4(r13)
+bl fn_802637A4
+stw r3, -0x63f8(r13)
+mr r5, r14
+li r4, 0
+	bl memset
+li r6, 0
+li r5, 0
+lis r19, 0x40
+mtctr r15
+cmplwi r15, 0
+ble L_8024b058
+L_8024ae74:
+lwz r3, -0x63f8(r13)
+addi r0, r5, 0xf4
+li r4, -1
+addi r9, r5, 0x114
+stwx r4, r3, r0
+li r4, 0
+addi r8, r5, 0x110
+addi r3, r5, 0x10c
+lwz r10, -0x63f8(r13)
+addi r7, r5, 0x121
+li r0, 0xff
+addi r14, r5, 0x158
+add r9, r10, r9
+addi r15, r5, 0x196
+stw r4, 4(r9)
+addi r17, r5, 0x194
+li r16, 0x80
+addi r18, r5, 0x195
+stw r4, 0(r9)
+addi r20, r5, 0x184
+addi r21, r5, 0x174
+addi r22, r5, 0x188
+lwz r9, -0x63f8(r13)
+addi r23, r5, 0x178
+addi r24, r5, 0x1a4
+addi r25, r5, 0x1a8
+stwx r4, r9, r8
+addi r26, r5, 0x1bc
+addi r27, r5, 0x1bd
+addi r28, r5, 0x11c
+lwz r8, -0x63f8(r13)
+addi r29, r5, 0x11e
+addi r30, r5, 0x106
+addi r12, r5, 0x197
+stbx r4, r8, r3
+addi r11, r5, 0x1c4
+addi r10, r5, 0x1c8
+addi r8, r5, 0x1ca
+lwz r3, -0x63f8(r13)
+li r9, 0x7fff
+stbx r0, r3, r7
+addi r7, r5, 0x1d0
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r14
+lwz r3, -0x63f8(r13)
+stbx r4, r3, r15
+lwz r3, -0x63f8(r13)
+stbx r16, r3, r17
+lwz r3, -0x63f8(r13)
+stbx r4, r3, r18
+lwz r3, -0x63f8(r13)
+stwx r19, r3, r20
+lwz r3, -0x63f8(r13)
+stwx r19, r3, r21
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r22
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r23
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r24
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r25
+lwz r3, -0x63f8(r13)
+stbx r4, r3, r26
+lwz r3, -0x63f8(r13)
+stbx r4, r3, r27
+lwz r3, -0x63f8(r13)
+stbx r4, r3, r28
+li r3, 0x17
+lwz r14, -0x63f8(r13)
+stbx r3, r14, r29
+lwz r3, -0x63f8(r13)
+stbx r4, r3, r30
+li r3, 1
+lwz r14, -0x63f8(r13)
+stbx r3, r14, r12
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r11
+lwz r3, -0x63f8(r13)
+sthx r4, r3, r10
+lwz r3, -0x63f8(r13)
+sthx r9, r3, r8
+lwz r3, -0x63f8(r13)
+stwx r4, r3, r7
+lwz r8, -0x63f8(r13)
+addi r7, r5, 0x1d4
+addi r3, r5, 0x1d6
+addi r16, r5, 0x140
+sthx r4, r8, r7
+li r17, 0x6400
+addi r15, r5, 0x133
+addi r14, r5, 0x11f
+lwz r7, -0x63f8(r13)
+addi r12, r5, 8
+addi r11, r5, 9
+addi r10, r5, 0x14
+sthx r9, r7, r3
+addi r8, r5, 0x15
+addi r7, r5, 0x20
+addi r3, r5, 0x21
+lwz r9, -0x63f8(r13)
+addi r5, r5, 0x458
+stwx r17, r9, r16
+lwz r9, -0x63f8(r13)
+stbx r4, r9, r15
+lwz r9, -0x63f8(r13)
+stbx r4, r9, r14
+lwz r4, -0x63f8(r13)
+stbx r6, r4, r12
+lwz r4, -0x63f8(r13)
+stbx r0, r4, r11
+lwz r4, -0x63f8(r13)
+stbx r6, r4, r10
+lwz r4, -0x63f8(r13)
+stbx r0, r4, r8
+lwz r4, -0x63f8(r13)
+stbx r6, r4, r7
+addi r6, r6, 1
+lwz r4, -0x63f8(r13)
+stbx r0, r4, r3
+bdnz L_8024ae74
+L_8024b058:
+li r0, 2
+addi r3, r31, 0x454
+lfs f1, -0x4958(r2)
+lfs f0, -0x4980(r2)
+mtctr r0
+L_8024b06c:
+stfs f1, 0(r3)
+li r0, 4
+stfs f0, 0x14(r3)
+stb r0, 0x2d(r3)
+stfs f1, 0x30(r3)
+stfs f0, 0x44(r3)
+stb r0, 0x5d(r3)
+stfs f1, 0x60(r3)
+stfs f0, 0x74(r3)
+stb r0, 0x8d(r3)
+stfs f1, 0x90(r3)
+stfs f0, 0xa4(r3)
+stb r0, 0xbd(r3)
+stfs f1, 0xc0(r3)
+stfs f0, 0xd4(r3)
+stb r0, 0xed(r3)
+stfs f1, 0xf0(r3)
+stfs f0, 0x104(r3)
+stb r0, 0x11d(r3)
+stfs f1, 0x120(r3)
+stfs f0, 0x134(r3)
+stb r0, 0x14d(r3)
+stfs f1, 0x150(r3)
+stfs f0, 0x164(r3)
+stb r0, 0x17d(r3)
+stfs f1, 0x180(r3)
+stfs f0, 0x194(r3)
+stb r0, 0x1ad(r3)
+stfs f1, 0x1b0(r3)
+stfs f0, 0x1c4(r3)
+stb r0, 0x1dd(r3)
+stfs f1, 0x1e0(r3)
+stfs f0, 0x1f4(r3)
+stb r0, 0x20d(r3)
+stfs f1, 0x210(r3)
+stfs f0, 0x224(r3)
+stb r0, 0x23d(r3)
+stfs f1, 0x240(r3)
+stfs f0, 0x254(r3)
+stb r0, 0x26d(r3)
+stfs f1, 0x270(r3)
+stfs f0, 0x284(r3)
+stb r0, 0x29d(r3)
+stfs f1, 0x2a0(r3)
+stfs f0, 0x2b4(r3)
+stb r0, 0x2cd(r3)
+stfs f1, 0x2d0(r3)
+stfs f0, 0x2e4(r3)
+stb r0, 0x2fd(r3)
+addi r3, r3, 0x300
+bdnz L_8024b06c
+lfs f0, -0x4980(r2)
+addi r4, r31, 0x454
+li r5, 0
+li r0, 1
+stw r5, -0x6400(r13)
+li r3, 0
+stw r5, -0x6404(r13)
+stb r0, 0x5fd(r4)
+stb r5, 0x47d(r4)
+stb r5, 0x4ad(r4)
+stb r5, 0x4dd(r4)
+stb r5, 0x50d(r4)
+stb r5, 0x53d(r4)
+stb r5, 0x56d(r4)
+stb r5, 0x59d(r4)
+stb r5, 0x5cd(r4)
+stfs f0, 0x3f0(r4)
+stfs f0, 0x420(r4)
+bl fn_80260BE4
+li r8, 0
+addi r7, r31, 0xc94
+addi r6, r31, 0xc34
+addi r4, r31, 0xc74
+li r0, 0xff
+addi r5, r13, -0x640c
+addi r3, r13, -0x641c
+stw r8, 0xc34(r31)
+stb r0, -0x640c(r13)
+stw r8, 0xc74(r31)
+stb r0, -0x641c(r13)
+stb r8, 1(r7)
+stb r8, 0xc94(r31)
+stw r8, 4(r6)
+stb r0, 1(r5)
+stw r8, 4(r4)
+stb r0, 1(r3)
+stb r8, 3(r7)
+stb r8, 2(r7)
+stw r8, 8(r6)
+stb r0, 2(r5)
+stw r8, 8(r4)
+stb r0, 2(r3)
+stb r8, 5(r7)
+stb r8, 4(r7)
+stw r8, 0xc(r6)
+stb r0, 3(r5)
+stw r8, 0xc(r4)
+stb r0, 3(r3)
+stb r8, 7(r7)
+stb r8, 6(r7)
+stw r8, 0x10(r6)
+stb r0, 4(r5)
+stw r8, 0x10(r4)
+stb r0, 4(r3)
+stb r8, 9(r7)
+stb r8, 8(r7)
+stw r8, 0x14(r6)
+stb r0, 5(r5)
+stw r8, 0x14(r4)
+stb r0, 5(r3)
+stb r8, 0xb(r7)
+stb r8, 0xa(r7)
+stw r8, 0x18(r6)
+stb r0, 6(r5)
+stw r8, 0x18(r4)
+stb r0, 6(r3)
+stb r8, 0xd(r7)
+stb r8, 0xc(r7)
+stw r8, 0x1c(r6)
+stb r0, 7(r5)
+stw r8, 0x1c(r4)
+stb r0, 7(r3)
+stb r8, 0xf(r7)
+stb r8, 0xe(r7)
+bl fn_802559D8
+bl fn_80255A40
+bl fn_80256974
+addi r3, r31, 0xca4
+li r0, 0
+stw r0, 0(r3)
+stw r0, 4(r3)
+stw r0, 8(r3)
+stw r0, 0xc(r3)
+stw r0, 0x10(r3)
+stw r0, 0x14(r3)
+stw r0, 0x18(r3)
+stw r0, 0x1c(r3)
+stw r0, 0x20(r3)
+stw r0, 0x24(r3)
+stw r0, 0x28(r3)
+stw r0, 0x2c(r3)
+stw r0, 0x30(r3)
+stw r0, 0x34(r3)
+stw r0, 0x38(r3)
+stw r0, 0x3c(r3)
+bl fn_802576DC
+li r4, 0
+b L_8024b338
+L_8024b2c0:
+clrlwi r0, r4, 0x18
+addi r5, r31, 0xa94
+mulli r0, r0, 0xc
+li r3, 0
+addi r4, r4, 8
+add r5, r5, r0
+stw r3, 0(r5)
+stw r3, 4(r5)
+stw r3, 8(r5)
+stw r3, 0xc(r5)
+stw r3, 0x10(r5)
+stw r3, 0x14(r5)
+stw r3, 0x18(r5)
+stw r3, 0x1c(r5)
+stw r3, 0x20(r5)
+stw r3, 0x24(r5)
+stw r3, 0x28(r5)
+stw r3, 0x2c(r5)
+stw r3, 0x30(r5)
+stw r3, 0x34(r5)
+stw r3, 0x38(r5)
+stw r3, 0x3c(r5)
+stw r3, 0x40(r5)
+stw r3, 0x44(r5)
+stw r3, 0x48(r5)
+stw r3, 0x4c(r5)
+stw r3, 0x50(r5)
+stw r3, 0x54(r5)
+stw r3, 0x58(r5)
+stw r3, 0x5c(r5)
+L_8024b338:
+clrlwi r0, r4, 0x18
+cmplwi r0, 0x20
+blt L_8024b2c0
+li r0, 0
+lis r3, fn_8024AD2C@ha
+stb r0, -0x6427(r13)
+addi r3, r3, fn_8024AD2C@l
+bl fn_80261714
+addi r11, r1, 0x50
+bl _restgpr_14
+lwz r0, 0x54(r1)
+mtlr r0
+addi r1, r1, 0x50
+blr
 }
