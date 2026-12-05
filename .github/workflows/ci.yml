@@ -79,6 +79,13 @@ jobs:
       - name: DECISIONS log checks
         run: python3 -m tools.fe9.decisions
 
+      # Agent-facing docs: every relative markdown link must resolve
+      # to a tracked file (docs/getting_started.md historically
+      # pointed the reader at /configure.py and a path only the
+      # upstream dtk-template carries).
+      - name: Doc link check
+        run: python3 -m tools.fe9.doclink --check
+
   # Cheap dumpless lane: Python lint (ruff.toml: flake8-equivalent E/F/W;
   # E203/E501/E402 ignored — E402 is the deliberate sys.path bootstrap).
   # The hosts have no ruff package and Ubuntu 24.04's PEP 668 blocks
