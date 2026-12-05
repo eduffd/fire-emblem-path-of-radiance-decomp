@@ -175,14 +175,14 @@ def _reseal_slot(root: Path) -> tuple[str | None, str | None]:
               Path("tools/fe9/worktree.py")):
         if not (root / p).exists():
             sys.exit(f"docgen: {p} is gone — update the re-seal slot by hand")
-    return (f"A CHECK failure names one fix per half. The pin half: run "
-            f"`.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with "
-            f"`python3 -m tools.fe9.seal` (the only writer of "
-            f"`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
-            f"identity half's fix names `python3 -m tools.fe9.worktree "
-            f"provision --dol` and never advises re-seal (the rule is "
-            f"check_gate.py's identity fix; DECISIONS row 84 is the class-L "
-            f"incident behind it).", None)
+    return ("A CHECK failure names one fix per half. The pin half: run "
+            "`.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with "
+            "`python3 -m tools.fe9.seal` (the only writer of "
+            "`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
+            "identity half's fix names `python3 -m tools.fe9.worktree "
+            "provision --dol` and never advises re-seal (the rule is "
+            "check_gate.py's identity fix; DECISIONS row 84 is the class-L "
+            "incident behind it).", None)
 
 
 def _slot(slot: str) -> tuple[str, str]:
