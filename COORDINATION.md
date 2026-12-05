@@ -30,6 +30,7 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-6B | `fleet/fied6-b` | Runtime.PPCEABI.H/* (__init_hardware.s/__init_registers.s/__start.s/strtold.s/ansi_fp_8022E660.s, ~14.7 kB) + MetroTRK/targsupp.c (32B) | Ended — landed `Runtime.PPCEABI.H/__init_hardware` (+172B, PR #97); parked `__init_registers` (row 1708) |
 | FIED-7A | `fleet/fied7-a` | game/ prefix offered units, 1,201-2,500B size band (43 units, ~73 kB), any .text address | In progress |
 | FIED-7B | `fleet/fied7-b` | game/ prefix offered units, 2,501-5,000B size band (41 units, ~153 kB), any .text address | In progress |
+| FIED-7C | `fleet/fied7-c` | game/ prefix offered units, >5,000B size band (116 units, ~1.4 MB, median ~10 kB), any .text address | In progress — Inkling-2-Small lane |
 
 ## How to claim a disjoint area
 
