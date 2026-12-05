@@ -499,3 +499,23 @@ status = "parked"
 reason = "4 C shapes tried under GC/2.5 and GC/1.2.5n (152B/168B/180B/196B vs DOL 192B): the DOL shape's two dead beq's testing stale CR0 (the nested-redundant-if class), top-tested loops, and 0x18 frame with r29/r30/r31 saved are not jointly reproducible; best attempt (nested if + local len/size, 196B) over-shot by 4B and still bottom-tested"
 evidence = "DECISIONS row 1708 (park Runtime.PPCEABI.H/__init_registers)"
 wall = { class = "stale-CR0 dead-beq top-tested-loop frame wall", rows = [1707], detail = "nested redundant if reproduced the dead beq only with a local len var (196B vs 192B); field-reload shape (184B) diverged further; the r29/r30/r31 0x18 frame never appeared" }
+["game/monster_801E32C4.s"]
+status = "parked"
+reason = "six source spellings all fold the subscript base once (add r4,r3,off with off=0) and address checks off r4 while off increments dead; DOL keeps off in r5 with per-check addi+lbzx off arg0 in r3, count r4; 200B obj vs 236B DOL"
+evidence = "DECISIONS row 1712 (park monster_801E32C4)"
+wall = { class = "selection-level base fold", rows = [1712], detail = "shapes 2-6 byte-identical; no source lever; kit src/game/monster_801E32C4_nearmiss.c" }
+["game/monster_800C2AE0.s"]
+status = "parked"
+reason = "9 trial builds; best (V9, kit) exact on prologue+check chain+flag but 204B vs 200B: q colors r6 not r5, store zero not merged with arg1 r4 (DOL returns mr r3,r4 off the same li r4,0), and DOL issues p[-0x17]+p[-5] via p/r8 while 8 stores go via q/r5"
+evidence = "DECISIONS row 1713 (park monster_800C2AE0)"
+wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1713], detail = "arg byte p[-5]; kit src/game/monster_800C2AE0_nearmiss.c; siblings BBC p[-6], C98 p[-7]" }
+["game/monster_800C2BBC.s"]
+status = "parked"
+reason = "same family wall as 800C2AE0 (row 1713): q colors r6 not r5, zero not merged with arg1 r4, DOL issues p[-0x17]+p[-6] via p/r8 vs 8 stores via q/r5; 200B DOL, never reached below 204B in-family"
+evidence = "DECISIONS row 1714 (park monster_800C2BBC)"
+wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1714], detail = "arg byte p[-6]; family kit src/game/monster_800C2AE0_nearmiss.c" }
+["game/monster_800C2C98.s"]
+status = "parked"
+reason = "same family wall as 800C2AE0 (row 1713): q colors r6 not r5, zero not merged with arg1 r4, DOL issues p[-0x17]+p[-7] via p/r8 vs 8 stores via q/r5; 200B DOL, never reached below 204B in-family"
+evidence = "DECISIONS row 1715 (park monster_800C2C98)"
+wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1715], detail = "arg byte p[-7]; family kit src/game/monster_800C2AE0_nearmiss.c" }
