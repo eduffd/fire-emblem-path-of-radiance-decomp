@@ -1,0 +1,70 @@
+# sliced from game/monster_8013E4E4.s (.text 0x8013E590-0x8013F3C0)
+.include "macros.inc"
+.file "monster_8010554C.s"
+.text
+.balign 4
+
+# .text:0xBD90 | 0x8013E590 | size: 0x2C
+.fn fn_8013E590, global
+/* 8013E590 0013B4F0  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 8013E594 0013B4F4  7C 08 02 A6 */	mflr r0
+/* 8013E598 0013B4F8  90 01 00 14 */	stw r0, 0x14(r1)
+/* 8013E59C 0013B4FC  81 83 00 04 */	lwz r12, 0x4(r3)
+/* 8013E5A0 0013B500  81 8C 00 A0 */	lwz r12, 0xa0(r12)
+/* 8013E5A4 0013B504  7D 89 03 A6 */	mtctr r12
+/* 8013E5A8 0013B508  4E 80 04 21 */	bctrl
+/* 8013E5AC 0013B50C  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 8013E5B0 0013B510  7C 08 03 A6 */	mtlr r0
+/* 8013E5B4 0013B514  38 21 00 10 */	addi r1, r1, 0x10
+/* 8013E5B8 0013B518  4E 80 00 20 */	blr
+.endfn fn_8013E590
+
+# .text:0xBDBC | 0x8013E5BC | size: 0x80
+.fn fn_8013E5BC, global
+/* 8013E5BC 0013B51C  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 8013E5C0 0013B520  7C 08 02 A6 */	mflr r0
+/* 8013E5C4 0013B524  90 01 00 14 */	stw r0, 0x14(r1)
+/* 8013E5C8 0013B528  93 E1 00 0C */	stw r31, 0xc(r1)
+/* 8013E5CC 0013B52C  93 C1 00 08 */	stw r30, 0x8(r1)
+/* 8013E5D0 0013B530  7C 7E 1B 78 */	mr r30, r3
+/* 8013E5D4 0013B534  81 83 00 04 */	lwz r12, 0x4(r3)
+/* 8013E5D8 0013B538  81 8C 00 50 */	lwz r12, 0x50(r12)
+/* 8013E5DC 0013B53C  7D 89 03 A6 */	mtctr r12
+/* 8013E5E0 0013B540  4E 80 04 21 */	bctrl
+/* 8013E5E4 0013B544  7C 7F 1B 78 */	mr r31, r3
+/* 8013E5E8 0013B548  7F C3 F3 78 */	mr r3, r30
+/* 8013E5EC 0013B54C  81 9E 00 04 */	lwz r12, 0x4(r30)
+/* 8013E5F0 0013B550  81 8C 00 48 */	lwz r12, 0x48(r12)
+/* 8013E5F4 0013B554  7D 89 03 A6 */	mtctr r12
+/* 8013E5F8 0013B558  4E 80 04 21 */	bctrl
+/* 8013E5FC 0013B55C  7C 60 07 34 */	extsh r0, r3
+/* 8013E600 0013B560  3C 60 55 55 */	lis r3, 0x5555
+/* 8013E604 0013B564  54 00 08 3C */	slwi r0, r0, 1
+/* 8013E608 0013B568  7C 80 F8 50 */	subf r4, r0, r31
+/* 8013E60C 0013B56C  38 03 55 56 */	addi r0, r3, 0x5556
+/* 8013E610 0013B570  7C 83 07 34 */	extsh r3, r4
+/* 8013E614 0013B574  7C 60 18 96 */	mulhw r3, r0, r3
+/* 8013E618 0013B578  54 60 0F FE */	srwi r0, r3, 31
+/* 8013E61C 0013B57C  7C 03 02 14 */	add r0, r3, r0
+/* 8013E620 0013B580  7C 03 07 34 */	extsh r3, r0
+/* 8013E624 0013B584  83 E1 00 0C */	lwz r31, 0xc(r1)
+/* 8013E628 0013B588  83 C1 00 08 */	lwz r30, 0x8(r1)
+/* 8013E62C 0013B58C  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 8013E630 0013B590  7C 08 03 A6 */	mtlr r0
+/* 8013E634 0013B594  38 21 00 10 */	addi r1, r1, 0x10
+/* 8013E638 0013B598  4E 80 00 20 */	blr
+.endfn fn_8013E5BC
+
+# .text:0xBE3C | 0x8013E63C | size: 0x8
+.fn fn_8013E63C, global
+/* 8013E63C 0013B59C  A8 63 00 10 */	lha r3, 0x10(r3)
+/* 8013E640 0013B5A0  4E 80 00 20 */	blr
+.endfn fn_8013E63C
+
+# .text:0xBE44 | 0x8013E644 | size: 0x8
+.fn fn_8013E644, global
+/* 8013E644 0013B5A4  A8 63 00 0C */	lha r3, 0xc(r3)
+/* 8013E648 0013B5A8  4E 80 00 20 */	blr
+.endfn fn_8013E644
+
+# sliced fn_8013E64C (.text 0x8013E64C-0x8013E654) -> game/fn_8013E64C.c

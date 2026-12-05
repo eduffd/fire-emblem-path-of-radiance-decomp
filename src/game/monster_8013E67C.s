@@ -1,0 +1,161 @@
+# sliced from game/monster_8013E654.s (.text 0x8013E67C-0x8013F3C0)
+.include "macros.inc"
+.file "monster_8010554C.s"
+.text
+.balign 4
+
+# .text:0xBE7C | 0x8013E67C | size: 0x8
+.fn fn_8013E67C, global
+/* 8013E67C 0013B5DC  A8 63 00 20 */	lha r3, 0x20(r3)
+/* 8013E680 0013B5E0  4E 80 00 20 */	blr
+.endfn fn_8013E67C
+
+# .text:0xBE84 | 0x8013E684 | size: 0x54
+.fn fn_8013E684, global
+/* 8013E684 0013B5E4  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 8013E688 0013B5E8  7C 08 02 A6 */	mflr r0
+/* 8013E68C 0013B5EC  90 01 00 14 */	stw r0, 0x14(r1)
+/* 8013E690 0013B5F0  93 E1 00 0C */	stw r31, 0xc(r1)
+/* 8013E694 0013B5F4  7C 9F 23 78 */	mr r31, r4
+/* 8013E698 0013B5F8  81 83 00 04 */	lwz r12, 0x4(r3)
+/* 8013E69C 0013B5FC  81 8C 00 90 */	lwz r12, 0x90(r12)
+/* 8013E6A0 0013B600  7D 89 03 A6 */	mtctr r12
+/* 8013E6A4 0013B604  4E 80 04 21 */	bctrl
+/* 8013E6A8 0013B608  88 1F 00 60 */	lbz r0, 0x60(r31)
+/* 8013E6AC 0013B60C  7C 64 07 34 */	extsh r4, r3
+/* 8013E6B0 0013B610  7C 00 07 74 */	extsb r0, r0
+/* 8013E6B4 0013B614  7C 64 02 14 */	add r3, r4, r0
+/* 8013E6B8 0013B618  38 03 FF FF */	subi r0, r3, 0x1
+/* 8013E6BC 0013B61C  7C 00 23 D6 */	divw r0, r0, r4
+/* 8013E6C0 0013B620  7C 03 07 34 */	extsh r3, r0
+/* 8013E6C4 0013B624  83 E1 00 0C */	lwz r31, 0xc(r1)
+/* 8013E6C8 0013B628  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 8013E6CC 0013B62C  7C 08 03 A6 */	mtlr r0
+/* 8013E6D0 0013B630  38 21 00 10 */	addi r1, r1, 0x10
+/* 8013E6D4 0013B634  4E 80 00 20 */	blr
+.endfn fn_8013E684
+
+# .text:0xBED8 | 0x8013E6D8 | size: 0x8
+.fn fn_8013E6D8, global
+/* 8013E6D8 0013B638  A8 63 00 16 */	lha r3, 0x16(r3)
+/* 8013E6DC 0013B63C  4E 80 00 20 */	blr
+.endfn fn_8013E6D8
+
+# .text:0xBEE0 | 0x8013E6E0 | size: 0x8
+.fn fn_8013E6E0, global
+/* 8013E6E0 0013B640  A8 63 00 12 */	lha r3, 0x12(r3)
+/* 8013E6E4 0013B644  4E 80 00 20 */	blr
+.endfn fn_8013E6E0
+
+# .text:0xBEE8 | 0x8013E6E8 | size: 0x8
+.fn fn_8013E6E8, global
+/* 8013E6E8 0013B648  A8 63 00 14 */	lha r3, 0x14(r3)
+/* 8013E6EC 0013B64C  4E 80 00 20 */	blr
+.endfn fn_8013E6E8
+
+# .text:0xBEF0 | 0x8013E6F0 | size: 0x8
+.fn fn_8013E6F0, global
+/* 8013E6F0 0013B650  A8 63 00 1C */	lha r3, 0x1c(r3)
+/* 8013E6F4 0013B654  4E 80 00 20 */	blr
+.endfn fn_8013E6F0
+
+# .text:0xBEF8 | 0x8013E6F8 | size: 0x88
+.fn fn_8013E6F8, global
+/* 8013E6F8 0013B658  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 8013E6FC 0013B65C  7C 08 02 A6 */	mflr r0
+/* 8013E700 0013B660  90 01 00 14 */	stw r0, 0x14(r1)
+/* 8013E704 0013B664  93 E1 00 0C */	stw r31, 0xc(r1)
+/* 8013E708 0013B668  93 C1 00 08 */	stw r30, 0x8(r1)
+/* 8013E70C 0013B66C  7C 7E 1B 78 */	mr r30, r3
+/* 8013E710 0013B670  81 83 00 04 */	lwz r12, 0x4(r3)
+/* 8013E714 0013B674  81 8C 00 50 */	lwz r12, 0x50(r12)
+/* 8013E718 0013B678  7D 89 03 A6 */	mtctr r12
+/* 8013E71C 0013B67C  4E 80 04 21 */	bctrl
+/* 8013E720 0013B680  7C 7F 1B 78 */	mr r31, r3
+/* 8013E724 0013B684  7F C3 F3 78 */	mr r3, r30
+/* 8013E728 0013B688  81 9E 00 04 */	lwz r12, 0x4(r30)
+/* 8013E72C 0013B68C  81 8C 00 48 */	lwz r12, 0x48(r12)
+/* 8013E730 0013B690  7D 89 03 A6 */	mtctr r12
+/* 8013E734 0013B694  4E 80 04 21 */	bctrl
+/* 8013E738 0013B698  7C 60 07 34 */	extsh r0, r3
+/* 8013E73C 0013B69C  7F C3 F3 78 */	mr r3, r30
+/* 8013E740 0013B6A0  81 9E 00 04 */	lwz r12, 0x4(r30)
+/* 8013E744 0013B6A4  54 00 08 3C */	slwi r0, r0, 1
+/* 8013E748 0013B6A8  7C 00 F8 50 */	subf r0, r0, r31
+/* 8013E74C 0013B6AC  81 8C 00 90 */	lwz r12, 0x90(r12)
+/* 8013E750 0013B6B0  7C 1F 07 34 */	extsh r31, r0
+/* 8013E754 0013B6B4  7D 89 03 A6 */	mtctr r12
+/* 8013E758 0013B6B8  4E 80 04 21 */	bctrl
+/* 8013E75C 0013B6BC  7C 60 07 34 */	extsh r0, r3
+/* 8013E760 0013B6C0  7C 1F 03 D6 */	divw r0, r31, r0
+/* 8013E764 0013B6C4  7C 03 07 34 */	extsh r3, r0
+/* 8013E768 0013B6C8  83 E1 00 0C */	lwz r31, 0xc(r1)
+/* 8013E76C 0013B6CC  83 C1 00 08 */	lwz r30, 0x8(r1)
+/* 8013E770 0013B6D0  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 8013E774 0013B6D4  7C 08 03 A6 */	mtlr r0
+/* 8013E778 0013B6D8  38 21 00 10 */	addi r1, r1, 0x10
+/* 8013E77C 0013B6DC  4E 80 00 20 */	blr
+.endfn fn_8013E6F8
+
+# .text:0xBF80 | 0x8013E780 | size: 0x68
+.fn fn_8013E780, global
+/* 8013E780 0013B6E0  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 8013E784 0013B6E4  7C 08 02 A6 */	mflr r0
+/* 8013E788 0013B6E8  90 01 00 14 */	stw r0, 0x14(r1)
+/* 8013E78C 0013B6EC  93 E1 00 0C */	stw r31, 0xc(r1)
+/* 8013E790 0013B6F0  93 C1 00 08 */	stw r30, 0x8(r1)
+/* 8013E794 0013B6F4  7C 7E 1B 78 */	mr r30, r3
+/* 8013E798 0013B6F8  81 83 00 04 */	lwz r12, 0x4(r3)
+/* 8013E79C 0013B6FC  81 8C 00 50 */	lwz r12, 0x50(r12)
+/* 8013E7A0 0013B700  7D 89 03 A6 */	mtctr r12
+/* 8013E7A4 0013B704  4E 80 04 21 */	bctrl
+/* 8013E7A8 0013B708  7C 7F 1B 78 */	mr r31, r3
+/* 8013E7AC 0013B70C  7F C3 F3 78 */	mr r3, r30
+/* 8013E7B0 0013B710  81 9E 00 04 */	lwz r12, 0x4(r30)
+/* 8013E7B4 0013B714  81 8C 00 48 */	lwz r12, 0x48(r12)
+/* 8013E7B8 0013B718  7D 89 03 A6 */	mtctr r12
+/* 8013E7BC 0013B71C  4E 80 04 21 */	bctrl
+/* 8013E7C0 0013B720  7C 60 07 34 */	extsh r0, r3
+/* 8013E7C4 0013B724  54 00 08 3C */	slwi r0, r0, 1
+/* 8013E7C8 0013B728  7C 00 F8 50 */	subf r0, r0, r31
+/* 8013E7CC 0013B72C  7C 03 07 34 */	extsh r3, r0
+/* 8013E7D0 0013B730  83 E1 00 0C */	lwz r31, 0xc(r1)
+/* 8013E7D4 0013B734  83 C1 00 08 */	lwz r30, 0x8(r1)
+/* 8013E7D8 0013B738  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 8013E7DC 0013B73C  7C 08 03 A6 */	mtlr r0
+/* 8013E7E0 0013B740  38 21 00 10 */	addi r1, r1, 0x10
+/* 8013E7E4 0013B744  4E 80 00 20 */	blr
+.endfn fn_8013E780
+
+# .text:0xBFE8 | 0x8013E7E8 | size: 0xC
+.fn fn_8013E7E8, global
+/* 8013E7E8 0013B748  88 64 00 60 */	lbz r3, 0x60(r4)
+/* 8013E7EC 0013B74C  7C 63 07 74 */	extsb r3, r3
+/* 8013E7F0 0013B750  4E 80 00 20 */	blr
+.endfn fn_8013E7E8
+
+# .text:0xBFF4 | 0x8013E7F4 | size: 0x10
+.fn fn_8013E7F4, global
+/* 8013E7F4 0013B754  3C 60 80 27 */	lis r3, lbl_80276908@ha
+/* 8013E7F8 0013B758  38 63 69 08 */	addi r3, r3, lbl_80276908@l
+/* 8013E7FC 0013B75C  38 63 00 9F */	addi r3, r3, 0x9f
+/* 8013E800 0013B760  4E 80 00 20 */	blr
+.endfn fn_8013E7F4
+
+# .text:0xC004 | 0x8013E804 | size: 0x10
+.fn fn_8013E804, global
+/* 8013E804 0013B764  3C 60 80 27 */	lis r3, lbl_80276908@ha
+/* 8013E808 0013B768  38 63 69 08 */	addi r3, r3, lbl_80276908@l
+/* 8013E80C 0013B76C  38 63 00 AF */	addi r3, r3, 0xaf
+/* 8013E810 0013B770  4E 80 00 20 */	blr
+.endfn fn_8013E804
+
+# .text:0xC014 | 0x8013E814 | size: 0x10
+.fn fn_8013E814, global
+/* 8013E814 0013B774  3C 60 80 27 */	lis r3, lbl_80276908@ha
+/* 8013E818 0013B778  38 63 69 08 */	addi r3, r3, lbl_80276908@l
+/* 8013E81C 0013B77C  38 63 00 C8 */	addi r3, r3, 0xc8
+/* 8013E820 0013B780  4E 80 00 20 */	blr
+.endfn fn_8013E814
+
+# sliced fn_8013E824 (.text 0x8013E824-0x8013E82C) -> game/fn_8013E824.c
