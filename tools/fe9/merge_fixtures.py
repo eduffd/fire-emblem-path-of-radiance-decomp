@@ -18,6 +18,7 @@ env.
 Usage: python3 -m tools.fe9.merge_fixtures
 """
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -157,7 +158,7 @@ def _hostile_case() -> tuple[bool, str]:
                       "config byte-stable through _lab_repo under exported "
                       "GIT_DIR/GIT_WORK_TREE; lab main and side built")
     finally:
-        subprocess.run(["rm", "-rf", str(tmp)], check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def _lab_install(tmp: Path, root: Path) -> None:
@@ -177,8 +178,8 @@ def _lab_install(tmp: Path, root: Path) -> None:
                      f'{entry}\n')
         h.chmod(0o755)
     _lab_run(root, "config", "merge.decisions.driver",
-             f"{driver} %O %A %B %L %P")
-    _lab_run(root, "config", "core.hooksPath", str(hooks))
+             f"{driver.as_posix()} %O %A %B %L %P")
+    _lab_run(root, "config", "core.hooksPath", hooks.as_posix())
 
 
 def _lab_errors(root: Path) -> list[str]:
@@ -260,7 +261,7 @@ def run() -> int:
                 ok = False
                 say(f"RED    {e}")
         finally:
-            subprocess.run(["rm", "-rf", str(tmp)], check=False)
+            shutil.rmtree(tmp, ignore_errors=True)
     if len(results) == 2:
         same = results[0].split(": ", 1)[1] == results[1].split(": ", 1)[1]
         ok = ok and same

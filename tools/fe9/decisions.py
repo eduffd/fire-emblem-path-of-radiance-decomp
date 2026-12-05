@@ -292,7 +292,7 @@ def cite_paths(root: Path) -> list[str]:
             # log. The skill's SKILL.md stays a citer.
             if d == ".claude/skills" and p.stem.endswith("_check"):
                 continue
-            out.append(str(p.relative_to(root)))
+            out.append(p.relative_to(root).as_posix())
     return out
 
 
