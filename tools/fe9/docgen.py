@@ -93,7 +93,7 @@ def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
 
 def _gate_slot(root: Path) -> tuple[str | None, str | None]:
     """The gate evidence-dir pattern, from gate.py's own format string."""
-    src = (root / "tools/fe9/gate.py").read_text()
+    src = (root / "tools/fe9/gate.py").read_text(encoding="utf-8")
     m = re.search(r'"\.verify"\s*/\s*f"([A-Za-z0-9_]+)-\{name\}-\{ts\}"', src)
     if not m:
         sys.exit("docgen: could not derive the gate evidence-dir pattern from "
@@ -104,7 +104,7 @@ def _gate_slot(root: Path) -> tuple[str | None, str | None]:
 
 def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
     """The o2dol masking behavior, from o2dol.py's own reloc table."""
-    src = (root / "tools/o2dol.py").read_text()
+    src = (root / "tools/o2dol.py").read_text(encoding="utf-8")
     names = []
     for m in re.finditer(
             r"rtype (?:== \d+|in \([^)]*\)):((?:[ \t]*#[^\n]*\n)+)\s*mask = 0x",
@@ -132,7 +132,7 @@ def _verb_table_slot(root: Path) -> tuple[str | None, str | None]:
                  "update the verb-table slot by hand")
     lines = []
     for p in paths:
-        doc = p.read_text().split('"""')[1]
+        doc = p.read_text(encoding="utf-8").split('"""')[1]
         para = doc.strip().split("\n\n")[0]
         line = " ".join(para.split())
         for pre in (f"The {p.stem} verb:", f"{p.stem}:"):
@@ -175,14 +175,14 @@ def _reseal_slot(root: Path) -> tuple[str | None, str | None]:
               Path("tools/fe9/worktree.py")):
         if not (root / p).exists():
             sys.exit(f"docgen: {p} is gone — update the re-seal slot by hand")
-    return (f"A CHECK failure names one fix per half. The pin half: run "
-            f"`.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with "
-            f"`python3 -m tools.fe9.seal` (the only writer of "
-            f"`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
-            f"identity half's fix names `python3 -m tools.fe9.worktree "
-            f"provision --dol` and never advises re-seal (the rule is "
-            f"check_gate.py's identity fix; DECISIONS row 84 is the class-L "
-            f"incident behind it).", None)
+    return ("A CHECK failure names one fix per half. The pin half: run "
+            "`.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with "
+            "`python3 -m tools.fe9.seal` (the only writer of "
+            "`config/GFEE01/build.sha1`, behind a fresh relink PASS). The "
+            "identity half's fix names `python3 -m tools.fe9.worktree "
+            "provision --dol` and never advises re-seal (the rule is "
+            "check_gate.py's identity fix; DECISIONS row 84 is the class-L "
+            "incident behind it).", None)
 
 
 def _slot(slot: str) -> tuple[str, str]:
@@ -216,7 +216,7 @@ def _refresh(root: Path,
     total = current = 0
     for rel, slots, _fix in TARGETS:
         path = root / rel
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         file_changed = False
         for label, start, end, gen in slots:
             total += 1

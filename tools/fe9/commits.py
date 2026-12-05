@@ -653,7 +653,7 @@ def hook(root: Path, msg_file: str) -> int:
     # The fold refusal runs before the build-input early return: amending
     # is a state mutation, not a content check, and must fire on every
     # commit.
-    err = fold_amend_error(root, Path(msg_file).read_text())
+    err = fold_amend_error(root, Path(msg_file).read_text(encoding="utf-8"))
     if err:
         print(err, file=sys.stderr)
         return 1
@@ -725,7 +725,7 @@ def hook(root: Path, msg_file: str) -> int:
     if not build_inputs:
         return 0
 
-    message = Path(msg_file).read_text()
+    message = Path(msg_file).read_text(encoding="utf-8")
     verdict = parse(message)
     if verdict is None:
         print("commit-msg hook: staged build inputs with no verdict\n"

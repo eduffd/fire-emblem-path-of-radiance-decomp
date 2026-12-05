@@ -97,7 +97,7 @@ def load_slot(root: Path, slot: str) -> SlotRecord | None:
     p = _slot_path(root, slot)
     if not p.exists():
         return None
-    d = json.loads(p.read_text())
+    d = json.loads(p.read_text(encoding="utf-8"))
     d["cmd"] = tuple(d.get("cmd") or ())
     known = {f.name for f in fields(SlotRecord)}
     return SlotRecord(**{k: v for k, v in d.items() if k in known})

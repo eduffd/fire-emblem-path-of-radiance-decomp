@@ -339,7 +339,7 @@ def citation_errors(root: Path, rows: tuple[Row, ...],
             p = root / rel
             if not p.is_file():
                 continue
-            text = p.read_text(errors="replace")
+            text = p.read_text(encoding="utf-8", errors="replace")
         lines = text.split("\n")
         ctx = _contexts(text, rel.endswith("units.toml"))
         for i, line in enumerate(lines, 1):
@@ -588,7 +588,7 @@ def lesson_errors(root: Path, rows: tuple[Row, ...] | None = None,
             p = root / rel
             if not p.is_file():
                 continue
-            text = p.read_text(errors="replace")
+            text = p.read_text(encoding="utf-8", errors="replace")
         surfaces.extend((f"{rel}:{i}", line)
                         for i, line in enumerate(text.split("\n"), 1))
     for label, line in surfaces:
@@ -710,8 +710,8 @@ def merge_driver(argv: list[str]) -> int:
         return 2
     ours_path, theirs_path = Path(argv[1]), Path(argv[2])
     try:
-        base_text = Path(argv[0]).read_text()
-        ours_text, theirs_text = ours_path.read_text(), theirs_path.read_text()
+        base_text = Path(argv[0]).read_text(encoding="utf-8")
+        ours_text, theirs_text = ours_path.read_text(encoding="utf-8"), theirs_path.read_text(encoding="utf-8")
     except OSError as e:
         print(f"merge-driver: {e}", file=sys.stderr)
         return 1
@@ -779,7 +779,7 @@ def merge_state(root: Path, post: bool = False) -> MergeState | None:
             return None
         p1, p2 = "HEAD", "MERGE_HEAD"
         path = root / DECISIONS
-        merged_text = path.read_text() if path.exists() else None
+        merged_text = path.read_text(encoding="utf-8") if path.exists() else None
         in_progress = True
     if merged_text is None:
         return None
@@ -829,9 +829,9 @@ def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
             continue
         expected = _shift_citations(blob, st.base_len, st.offset)
         p = root / rel
-        if not p.is_file() or p.read_text() == expected:
+        if not p.is_file() or p.read_text(encoding="utf-8") == expected:
             continue
-        p.write_text(expected)
+        p.write_text(expected, encoding="utf-8")
         _git(root, "add", rel)
         rewritten.append(rel)
     return rewritten
@@ -1022,7 +1022,7 @@ def dedupe_plan(root: Path, rows: tuple[Row, ...]) -> list[str]:
         if not p.is_file() or rel in seen_rel:
             continue
         seen_rel.add(rel)
-        for i, old, new in _mapped_tokens(p.read_text(errors="replace"),
+        for i, old, new in _mapped_tokens(p.read_text(encoding="utf-8", errors="replace"),
                                           drop_map, shift):
             out.append(f"  {rel}:{i}: \"{old}\" -> \"{new}\"")
     out.append("apply by hand in one repair commit on trunk: paste the "
@@ -1045,11 +1045,11 @@ def apply_citers(root: Path, rows: tuple[Row, ...]) -> int:
         p = root / rel
         if not p.is_file():
             continue
-        text = p.read_text(errors="replace")
+        text = p.read_text(encoding="utf-8", errors="replace")
         new = _mapped_text(text, drop_map, shift)
         if new == text:
             continue
-        p.write_text(new)
+        p.write_text(new, encoding="utf-8")
         _git(root, "add", rel)
         written.append(rel)
     for rel in written:
