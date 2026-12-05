@@ -109,7 +109,18 @@ def _link_tools(wt: Path, root: Path) -> None:
             continue  # dumpless machine: provision --dol is the entry
         if dest.exists():
             continue  # never clobber real content on repair
-        os.symlink(target, dest)
+        try:
+            os.symlink(target, dest)
+        except OSError:
+            # No symlink privilege on this Windows account (WinError 1314):
+            # a directory junction needs none. Junctions only cover dirs,
+            # and all three links are dirs.
+            if os.name != "nt":
+                raise
+            rc, out = sh(["cmd", "/c", "mklink", "/J", str(dest), str(target)])
+            if rc != 0:
+                refuse(f"cannot link {dest} -> {target}: os.symlink failed "
+                       f"and mklink /J refused: {out[:200]}")
 
 
 def _record(wt: Path, name: str, branch: str, base: str,
