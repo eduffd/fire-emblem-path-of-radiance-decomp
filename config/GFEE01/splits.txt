@@ -1850,7 +1850,28 @@ game/fn_80069F04.c:
 	.text       start:0x80069F04 end:0x80069F2C
 
 game/gutil_80069F04.s:
-	.text       start:0x80069F2C end:0x8006DA5C
+	.text       start:0x80069F2C end:0x8006A374
+
+game/fn_8006A374.c:
+	.text       start:0x8006A374 end:0x8006A37C
+
+game/fn_8006A37C.c:
+	.text       start:0x8006A37C end:0x8006A384
+
+game/gutil_8006A37C.s:
+	.text       start:0x8006A384 end:0x8006CA68
+
+game/fn_8006CA68.c:
+	.text       start:0x8006CA68 end:0x8006CA8C
+
+game/fn_8006CA8C.c:
+	.text       start:0x8006CA8C end:0x8006CAB0
+
+game/fn_8006CAB0.c:
+	.text       start:0x8006CAB0 end:0x8006CAD4
+
+game/gutil_8006CA8C.s:
+	.text       start:0x8006CAD4 end:0x8006DA5C
 
 game/fn_8006DA5C.c:
 	.text       start:0x8006DA5C end:0x8006DA64
