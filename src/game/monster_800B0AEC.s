@@ -2157,16 +2157,5 @@
 /* 800B28D8 000AF838  4E 80 00 20 */	blr
 .endfn fn_800B27BC
 
-# .text:0x5690 | 0x800B28DC | size: 0x20
-.fn fn_800B28DC, global
-/* 800B28DC 000AF83C  3C 60 80 31 */	lis r3, lbl_80317338@ha
-/* 800B28E0 000AF840  38 63 73 38 */	addi r3, r3, lbl_80317338@l
-/* 800B28E4 000AF844  A0 03 01 2C */	lhz r0, 0x12c(r3)
-/* 800B28E8 000AF848  28 00 00 00 */	cmplwi r0, 0x0
-/* 800B28EC 000AF84C  4C 82 00 20 */	bnelr
-/* 800B28F0 000AF850  38 00 00 01 */	li r0, 0x1
-/* 800B28F4 000AF854  B0 03 01 2C */	sth r0, 0x12c(r3)
-/* 800B28F8 000AF858  4E 80 00 20 */	blr
-.endfn fn_800B28DC
-
+# sliced fn_800B28DC (.text 0x800B28DC-0x800B28FC) -> game/fn_800B28DC.c
 # sliced fn_800B28FC (.text 0x800B28FC-0x800B2928) -> game/fn_800B28FC.c
