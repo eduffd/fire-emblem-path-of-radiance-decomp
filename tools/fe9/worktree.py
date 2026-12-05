@@ -31,6 +31,7 @@ resource-heavy edge (link or dtk split); warm is idempotent, so rerun.
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -130,7 +131,7 @@ def _record(wt: Path, name: str, branch: str, base: str,
            "dump_mode": dump_mode,
            "dump_sha": DUMP_SHA if dump_mode == "symlink" else None,
            "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
-           "host": os.uname().nodename}
+           "host": platform.node()}
     (wt / RECORD).write_text(json.dumps(rec, indent=2) + "\n")
     return rec
 
