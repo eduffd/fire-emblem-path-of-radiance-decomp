@@ -29,7 +29,9 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-6A | `fleet/fied6-a` | DolphinSDK/THPMovieEngine/* (offered slice, ~90.3 kB across fn_/mov_ code units) + DolphinSDK/db.s (236B) | Ended — zero code landed; fn_8025FA50 near-miss kit (PR #96, row 1707) |
 | FIED-6B | `fleet/fied6-b` | Runtime.PPCEABI.H/* (__init_hardware.s/__init_registers.s/__start.s/strtold.s/ansi_fp_8022E660.s, ~14.7 kB) + MetroTRK/targsupp.c (32B) | Ended — landed `Runtime.PPCEABI.H/__init_hardware` (+172B, PR #97); parked `__init_registers` (row 1708) |
 | FIED-7A | `fleet/fied7-a` | game/ prefix offered units, 1,201-2,500B size band (43 units, ~73 kB), any .text address | In progress |
-| FIED-7B | `fleet/fied7-b` | game/ prefix offered units, 2,501-5,000B size band (41 units, ~153 kB), any .text address | In progress |
+| FIED-7B | `fleet/fied7-b` | game/ prefix offered units, 2,501-5,000B size band (41 units, ~153 kB), any .text address | Ended — 0B landed; monster_800BBD9C near-miss kit 16/25 (PR #100, row 1709) |
+| FIED-7C | `fleet/fied7-c` | game/ prefix offered units, >5,000B size band (116 units, ~1.4 MB, median ~10 kB), any .text address | In progress — Inkling-2-Small lane |
+| FIED-7D | `fleet/fied7-d` | game/ prefix offered units, <1,201B size band (551 units, ~142 kB), any .text address | In progress |
 
 ## How to claim a disjoint area
 
