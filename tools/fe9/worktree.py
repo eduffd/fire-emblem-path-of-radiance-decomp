@@ -193,7 +193,8 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         if rc != 0:
             refuse(f"git worktree add failed:\n{out}")
     elif sh(["git", "-C", root, "worktree", "list",
-             "--porcelain"])[1].find(str(wt)) < 0:
+             "--porcelain"])[1].replace("\\", "/").find(
+                 str(wt).replace("\\", "/")) < 0:
         refuse(f"{wt} exists but is not a registered git worktree; refusing "
                "to clobber it")
 
