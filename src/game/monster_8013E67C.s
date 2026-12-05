@@ -134,28 +134,4 @@
 /* 8013E7F0 0013B750  4E 80 00 20 */	blr
 .endfn fn_8013E7E8
 
-# .text:0xBFF4 | 0x8013E7F4 | size: 0x10
-.fn fn_8013E7F4, global
-/* 8013E7F4 0013B754  3C 60 80 27 */	lis r3, lbl_80276908@ha
-/* 8013E7F8 0013B758  38 63 69 08 */	addi r3, r3, lbl_80276908@l
-/* 8013E7FC 0013B75C  38 63 00 9F */	addi r3, r3, 0x9f
-/* 8013E800 0013B760  4E 80 00 20 */	blr
-.endfn fn_8013E7F4
-
-# .text:0xC004 | 0x8013E804 | size: 0x10
-.fn fn_8013E804, global
-/* 8013E804 0013B764  3C 60 80 27 */	lis r3, lbl_80276908@ha
-/* 8013E808 0013B768  38 63 69 08 */	addi r3, r3, lbl_80276908@l
-/* 8013E80C 0013B76C  38 63 00 AF */	addi r3, r3, 0xaf
-/* 8013E810 0013B770  4E 80 00 20 */	blr
-.endfn fn_8013E804
-
-# .text:0xC014 | 0x8013E814 | size: 0x10
-.fn fn_8013E814, global
-/* 8013E814 0013B774  3C 60 80 27 */	lis r3, lbl_80276908@ha
-/* 8013E818 0013B778  38 63 69 08 */	addi r3, r3, lbl_80276908@l
-/* 8013E81C 0013B77C  38 63 00 C8 */	addi r3, r3, 0xc8
-/* 8013E820 0013B780  4E 80 00 20 */	blr
-.endfn fn_8013E814
-
-# sliced fn_8013E824 (.text 0x8013E824-0x8013E82C) -> game/fn_8013E824.c
+# sliced fn_8013E7F4 (.text 0x8013E7F4-0x8013E804) -> game/fn_8013E7F4.c

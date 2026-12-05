@@ -58,12 +58,5 @@
 /* 8013E43C 0013B39C  4E 80 00 20 */	blr
 .endfn fn_8013E3D4
 
-# .text:0xBC40 | 0x8013E440 | size: 0x10
-.fn fn_8013E440, global
-/* 8013E440 0013B3A0  3C 60 80 27 */	lis r3, lbl_80276908@ha
-/* 8013E444 0013B3A4  38 63 69 08 */	addi r3, r3, lbl_80276908@l
-/* 8013E448 0013B3A8  38 63 00 9F */	addi r3, r3, 0x9f
-/* 8013E44C 0013B3AC  4E 80 00 20 */	blr
-.endfn fn_8013E440
-
+# sliced fn_8013E440 (.text 0x8013E440-0x8013E450) -> game/fn_8013E440.c
 # sliced fn_8013E450 (.text 0x8013E450-0x8013E458) -> game/fn_8013E450.c
