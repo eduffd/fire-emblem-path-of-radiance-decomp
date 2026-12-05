@@ -36,8 +36,8 @@ Docker or Wine is needed.
 # Building
 
 1. Dump your own copy of the game. Any of the following work:
-   - Place the disc image in `orig/GFEE01/` and let decomp-toolkit read it
-     (see `docs/getting_started.md`), or
+   - Place the disc image (ISO/GCM/RVZ/CISO/GCZ) in `orig/GFEE01/` and let
+     decomp-toolkit read it, or
    - Extract `sys/main.dol` with the included tool:
 
      ```sh
