@@ -52,8 +52,38 @@ DUMP_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
 TOOL_LINKS = ("orig", "build/tools", "build/compilers")
 
 
+def _nt_shebang_fallback(argv: list[str]) -> list[str]:
+    """Windows CreateProcess searches PATH for name + ".exe" only, so a
+    PATH-only tool that is a #!-script (the gate fixtures' bin/ninja stubs)
+    is invisible to it and a wrong native ninja runs instead. Route a
+    shebang script whose interpreter is on PATH through sh."""
+    name = argv[0]
+    if os.path.isabs(name) or os.path.splitext(name)[1]:
+        return argv
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        if any(os.path.isfile(os.path.join(d, name + ext.upper()))
+               or os.path.isfile(os.path.join(d, name + ext.lower()))
+               for ext in (".exe", ".com", ".bat", ".cmd")):
+            return argv
+        cand = os.path.join(d, name)
+        if os.path.isfile(cand):
+            try:
+                with open(cand, "rb") as f:
+                    if f.read(2) == b"#!":
+                        shx = shutil.which("sh")
+                        if shx:
+                            return [shx, cand] + argv[1:]
+            except OSError:
+                pass
+            return argv
+    return argv
+
+
 def sh(cmd, cwd=None) -> tuple[int, str]:
-    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True,
+    argv = [str(c) for c in cmd]
+    if os.name == "nt":
+        argv = _nt_shebang_fallback(argv)
+    r = subprocess.run(argv, capture_output=True, text=True,
                        cwd=str(cwd) if cwd else None)
     return r.returncode, (r.stdout + r.stderr).strip()
 
