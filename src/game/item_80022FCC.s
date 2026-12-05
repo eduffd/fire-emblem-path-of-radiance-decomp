@@ -4,13 +4,7 @@
 .text
 .balign 4
 
-# .text:0x40E0 | 0x80022FCC | size: 0xC
-.fn fn_80022FCC, global
-/* 80022FCC 0001FF2C  3C 63 00 01 */	addis r3, r3, 0x1
-/* 80022FD0 0001FF30  90 83 41 90 */	stw r4, 0x4190(r3)
-/* 80022FD4 0001FF34  4E 80 00 20 */	blr
-.endfn fn_80022FCC
-
+# sliced fn_80022FCC (.text 0x80022FCC-0x80022FD8) -> game/fn_80022FCC.c
 # .text:0x40EC | 0x80022FD8 | size: 0x34
 .fn fn_80022FD8, global
 /* 80022FD8 0001FF38  2C 04 00 06 */	cmpwi r4, 0x6
