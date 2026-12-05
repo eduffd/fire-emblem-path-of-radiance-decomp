@@ -31,8 +31,9 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-7A | `fleet/fied7-a` | game/ prefix offered units, 1,201-2,500B size band (43 units, ~73 kB), any .text address | Ended — 0B landed; monster_800B7C4C near-miss kit 4/8 byte-exact, all 8 DOL-size-exact (PR #103, row 1711) |
 | FIED-7F | `fleet/fied7-f` | game/ prefix offered units, 1,201-2,500B size band (re-claim of FIED-7A's slice, excluding monster_800B7C4C near-missed unit), any .text address | In progress |
 | FIED-7B | `fleet/fied7-b` | game/ prefix offered units, 2,501-5,000B size band (41 units, ~153 kB), any .text address | Ended — 0B landed; monster_800BBD9C near-miss kit 16/25 (PR #100, row 1709) |
+| FIED-7G | `fleet/fied7-g` | game/ prefix offered units, 2,501-5,000B size band (re-claim of FIED-7B's slice, excluding monster_800BBD9C near-missed unit), any .text address | In progress — qwen lane |
 | FIED-7C | `fleet/fied7-c` | game/ prefix offered units, >5,000B size band (116 units, ~1.4 MB, median ~10 kB), any .text address | Ended — +532B landed (19 stub/accessor carves, PR #102, row 1710) |
-| FIED-7D | `fleet/fied7-d` | game/ prefix offered units, <1,201B size band (551 units, ~142 kB), any .text address | In progress |
+| FIED-7D | `fleet/fied7-d` | game/ prefix offered units, <1,201B size band (551 units, ~142 kB), any .text address | Ended — +112B landed (gutil_80072A2C 28B, monster_80142780 84B, PR #106) |
 | FIED-7E | `fleet/fied7-e` | DolphinSDK/THPMovieEngine offered code units (~90.3 kB offered); re-dispatch of FIED-6A's ended slice | In progress — Inkling-2-Small lane |
 
 ## How to claim a disjoint area
