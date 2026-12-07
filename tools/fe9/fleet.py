@@ -99,6 +99,10 @@ def load_slot(root: Path, slot: str) -> SlotRecord | None:
         return None
     d = json.loads(p.read_text(encoding="utf-8"))
     d["cmd"] = tuple(d.get("cmd") or ())
+    # The path stem is the slot name (save_slot writes the path from
+    # rec.slot, verify reads it back from the stem); a record missing
+    # the key defaults to it instead of crashing the pickup read.
+    d.setdefault("slot", slot)
     known = {f.name for f in fields(SlotRecord)}
     return SlotRecord(**{k: v for k, v in d.items() if k in known})
 
