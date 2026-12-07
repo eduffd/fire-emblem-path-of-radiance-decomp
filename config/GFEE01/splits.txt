@@ -316,7 +316,7 @@ game/main_800142B8.s:
 game/fn_80014E70.c:
 	.text       start:0x80014E70 end:0x80014E78
 
-game/main_80014E78.s:
+game/main_80014E78.c:
 	.text       start:0x80014E78 end:0x80015234
 
 game/fn_80015234.c:
