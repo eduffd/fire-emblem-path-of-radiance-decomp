@@ -45,6 +45,7 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-7C | `fleet/fied7-c` | game/ prefix offered units, >5,000B size band (116 units, ~1.4 MB, median ~10 kB), any .text address | Ended — +532B landed (19 stub/accessor carves, PR #102, row 1710) |
 | FIED-7D | `fleet/fied7-d` | game/ prefix offered units, <1,201B size band (551 units, ~142 kB), any .text address | Ended — +112B landed (gutil_80072A2C 28B, monster_80142780 84B, PR #106) |
 | FIED-7E | `fleet/fied7-e` | DolphinSDK/THPMovieEngine offered code units (~90.3 kB offered); re-dispatch of FIED-6A's ended slice | Ended — +18,772B landed (98 THPMovieEngine .s claims asm-block transcription + fn_80255FB0, PR #124, SDA pool-base row) |
+| FIED-8 | `fleet/fied8-serial` | Serial single lane: untried plain-class .s claims ranked by `pool --untried`, biggest first; wave 1 = game/monster_801E0114.s (9,344B); walls probed only after clean picks exhaust | Open — wave 1 in flight |
 
 ## How to claim a disjoint area
 
