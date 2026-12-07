@@ -642,8 +642,11 @@ def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
     # that dir as the worktree and stages fixture files into the real
     # index (the staged docs/note.md sightings, DECISIONS row 787).
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    # Git speaks UTF-8; the console code page must not decode its output
+    # (the cp1252 incident commits.py:_git documents applies here too).
     return subprocess.run(["git", *args], capture_output=True, text=True,
-                          cwd=str(root), check=False, env=env)
+                          encoding="utf-8", cwd=str(root), check=False,
+                          env=env)
 
 
 def _git_text(root: Path, *args: str) -> str | None:
@@ -736,7 +739,8 @@ def merge_driver(argv: list[str]) -> int:
             return 1
         seen.add(r)
     header = (ours_text if trunk is ours else theirs_text).splitlines()[0]
-    ours_path.write_text(header + "\n" + "\n".join(trunk + new) + "\n")
+    ours_path.write_text(header + "\n" + "\n".join(trunk + new) + "\n",
+                         encoding="utf-8")
     print(f"merge-driver: trunk {len(trunk)} rows, {len(new)} appended "
           f"(offset {offset:+d})", file=sys.stderr)
     return 0
@@ -897,7 +901,7 @@ def merge_post(root: Path) -> int:
     edited = False
     if (verdict := parse(head_msg)) and verdict[0] == "pass":
         msg_file.write_text(head_msg.rstrip("\n") + "\n"
-                            + _MERGE_POST_MARKER + "\n")
+                            + _MERGE_POST_MARKER + "\n", encoding="utf-8")
         edited = True
         r = _git(root, "commit", "--amend", "-F", str(msg_file), "--quiet")
     else:

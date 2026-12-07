@@ -272,7 +272,7 @@ def attempt(root: Path, unit: str, variant: str, verdict: str,
             "the attempt with a plain cite (append) until the unit has "
             "an entry")
     span = _entry_span((root / "config/GFEE01/units.toml")
-                       .read_text().split("\n"), unit)
+                       .read_text(encoding="utf-8").split("\n"), unit)
     if span is None:
         raise CiteRefused(
             f"{unit} is only reachable through a group table\n"
@@ -284,7 +284,7 @@ def attempt(root: Path, unit: str, variant: str, verdict: str,
     rendered = (f"attempt = {{ variant = {json.dumps(variant)}, "
                 f"verdict = {json.dumps(verdict)}, row = {num} }}")
     units_path = root / "config/GFEE01/units.toml"
-    lines = units_path.read_text().split("\n")
+    lines = units_path.read_text(encoding="utf-8").split("\n")
     new_lines = _insert_field(lines, span, "attempt", rendered)
     new_units = "\n".join(new_lines)
     try:
@@ -307,11 +307,11 @@ def _write_both(path_a: Path, text_a: str | None, path_b: Path,
                   else None))
     try:
         if text_a is not None:
-            path_a.write_text(text_a)
+            path_a.write_text(text_a, encoding="utf-8")
         if text_b is not None:
             path_b.parent.mkdir(parents=True, exist_ok=True)
-            path_b.write_text(text_b)
-    except OSError:
+            path_b.write_text(text_b, encoding="utf-8")
+    except Exception:
         for p, orig in originals:
             if orig is None and not p.exists():
                 p.unlink(missing_ok=True)
@@ -380,7 +380,7 @@ def main(argv: list[str] | None = None) -> int:
             return emit(0, mode="attempt", row=num, unit=args.attempt)
         num, dtext = append(ROOT, args.what, args.why, args.evidence,
                             args.result)
-        (ROOT / decisions.DECISIONS).write_text(dtext)
+        (ROOT / decisions.DECISIONS).write_text(dtext, encoding="utf-8")
         print(f"row {num}: {args.what}")
         return emit(0, mode="append", row=num)
     except CiteRefused as e:

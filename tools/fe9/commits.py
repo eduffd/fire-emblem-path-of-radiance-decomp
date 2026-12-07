@@ -879,7 +879,8 @@ def land(root: Path, branch: str) -> int:
         msgfile = root / msgfile
     for sha in picks:
         subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
-        msgfile.write_text(_git(root, "log", "-1", "--format=%B", sha).stdout)
+        msgfile.write_text(_git(root, "log", "-1", "--format=%B", sha).stdout,
+                           encoding="utf-8")
         r = _git(root, "cherry-pick", "-n", sha)
         if r.returncode != 0:
             print(f"land: cherry-pick of {sha[:8]} ({subject}) did not "
