@@ -424,7 +424,8 @@ def _run_scrubbed() -> int:
                else "porcelain-fixtures RED")
     lines.append(verdict)
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n",
+                                    encoding="utf-8")
     print(f"porcelain-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 
