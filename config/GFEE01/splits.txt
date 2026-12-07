@@ -5697,7 +5697,7 @@ game/fn_8013E7F4.c:
 game/fn_8013E804.c:
 	.text       start:0x8013E804 end:0x8013E814
 
-game/monster_8013E804.s:
+game/monster_8013E804.c:
 	.text       start:0x8013E814 end:0x8013E824
 
 game/fn_8013E824.c:
