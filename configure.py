@@ -2582,8 +2582,6 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_8016ABDC.c"),
                 Object(Matching, "game/monster_8016ABEC.c"),
                 Object(Matching, "game/fn_8016AC5C.c"),
-                Object(Matching, "game/monster_8016AC6C.c",
-                       extra_cflags=["-opt", "level=4,noschedule"]),
                 Object(Matching, "game/fn_8016ADD8.c"),
                 Object(Matching, "game/monster_8016ADE8.c"),
                 Object(Matching, "game/fn_8016AE6C.c"),
