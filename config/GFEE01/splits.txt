@@ -5255,7 +5255,7 @@ game/monster_80126F58.s:
 game/fn_80127084.c:
 	.text       start:0x80127084 end:0x801270A4
 
-game/monster_801270A4.s:
+game/monster_801270A4.c:
 	.text       start:0x801270A4 end:0x80127150
 
 game/monster_80127150_band.c:
