@@ -5419,7 +5419,7 @@ game/monster_80128630.s:
 game/monster_801286F8_band.c:
 	.text       start:0x801286F8 end:0x80128718
 
-game/monster_80128718.s:
+game/monster_80128718.c:
 	.text       start:0x80128718 end:0x801287B8
 
 game/fn_801287B8.c:
