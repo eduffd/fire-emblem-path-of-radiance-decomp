@@ -2206,7 +2206,7 @@ game/fn_800767FC.c:
 game/80076814_band.c:
 	.text       start:0x80076814 end:0x8007686C
 
-game/gutil_8007686C.s:
+game/gutil_8007686C.c:
 	.text       start:0x8007686C end:0x80076910
 
 game/80076910_band.c:
@@ -2218,13 +2218,13 @@ game/gutil_800769EC.s:
 game/80076B3C_band.c:
 	.text       start:0x80076B3C end:0x80076B94
 
-game/gutil_80076B94.s:
+game/gutil_80076B94.c:
 	.text       start:0x80076B94 end:0x80076C38
 
 game/fn_80076C38.c:
 	.text       start:0x80076C38 end:0x80076C50
 
-game/gutil_80076C50.s:
+game/gutil_80076C50.c:
 	.text       start:0x80076C50 end:0x80076D4C
 
 game/fn_80076D4C.c:
