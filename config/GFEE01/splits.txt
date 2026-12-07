@@ -2227,7 +2227,7 @@ game/gutil_80077214.c:
 game/800772AC_band.c:
 	.text       start:0x800772AC end:0x80077344
 
-game/gutil_80077344.s:
+game/gutil_80077344.c:
 	.text       start:0x80077344 end:0x800773C8
 
 game/fn_800773C8.c:
