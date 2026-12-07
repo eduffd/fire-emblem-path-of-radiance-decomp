@@ -5237,19 +5237,19 @@ game/monster_8012688C.s:
 game/fn_80126C90.c:
 	.text       start:0x80126C90 end:0x80126CB4
 
-game/monster_80126CB4.s:
+game/monster_80126CB4.c:
 	.text       start:0x80126CB4 end:0x80126D78
 
 game/fn_80126D78.c:
 	.text       start:0x80126D78 end:0x80126DB0
 
-game/monster_80126D78.s:
+game/monster_80126D78.c:
 	.text       start:0x80126DB0 end:0x80126F34
 
 game/fn_80126F34.c:
 	.text       start:0x80126F34 end:0x80126F58
 
-game/monster_80126F58.s:
+game/monster_80126F58.c:
 	.text       start:0x80126F58 end:0x80127084
 
 game/fn_80127084.c:
@@ -5273,7 +5273,7 @@ game/monster_801275BC.s:
 game/monster_801278EC_band.c:
 	.text       start:0x801278EC end:0x80127918
 
-game/monster_80127918.s:
+game/monster_80127918.c:
 	.text       start:0x80127918 end:0x801279D4
 
 game/monster_801279D4_band.c:
