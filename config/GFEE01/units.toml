@@ -519,3 +519,8 @@ status = "parked"
 reason = "same family wall as 800C2AE0 (row 1713): q colors r6 not r5, zero not merged with arg1 r4, DOL issues p[-0x17]+p[-7] via p/r8 vs 8 stores via q/r5; 200B DOL, never reached below 204B in-family"
 evidence = "DECISIONS row 1715 (park monster_800C2C98)"
 wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1715], detail = "arg byte p[-7]; family kit src/game/monster_800C2AE0_nearmiss.c" }
+["game/item_800285EC.s"]
+status = "parked"
+reason = "9-shape source sweep, all the identical 4 masked word diffs (register homes only, first +0x18): the DOL materializes the lbl_80330EAC+0xcac address as an unfolded ha/l pair (lis r4 hi-temp / addi r5 base / value colored into dead r4 / stw via r5); every C shape folds the pair into r3. Named wall: VR allocation order not reproduced (row 92 signature at 4 words); the NV allocation model has no H yielding the DOL window; the band toggle-family near-miss kit establishes allocator context, not source spelling, as the binding constraint"
+evidence = "DECISIONS row 1728 (park game/item_800285EC.s)"
+wall = { class = "vr-allocation-order", rows = [1728], detail = "decl-type lever (extern int[] index) inert; C89 early-return shape inert; scheduling knobs move homes but never into the DOL window (rows 1028/1029); next lever is the neighbor-TU pre-coloring class, an object-graph change a single-unit lane cannot do; row numbers and the full variant list live in the park row and the nearmiss draft src/game/item_800285EC_nearmiss.c, artifacts .verify/w12a-g800285ec/" }
