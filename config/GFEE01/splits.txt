@@ -3254,7 +3254,7 @@ game/monster_800C0CDC.s:
 game/monster_800C0EEC_band.c:
 	.text       start:0x800C0EEC end:0x800C0F94
 
-game/monster_800C0F94.s:
+game/monster_800C0F94.c:
 	.text       start:0x800C0F94 end:0x800C1010
 
 game/monster_800C1010_band.c:
