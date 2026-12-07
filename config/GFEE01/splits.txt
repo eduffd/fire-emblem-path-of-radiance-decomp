@@ -2203,7 +2203,7 @@ game/gutil_80076D64.s:
 game/fn_80076E9C.c:
 	.text       start:0x80076E9C end:0x80076EB4
 
-game/gutil_80076EB4.s:
+game/gutil_80076EB4.c:
 	.text       start:0x80076EB4 end:0x80076F28
 
 game/80076F28_band.c:
