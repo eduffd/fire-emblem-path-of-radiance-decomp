@@ -106,7 +106,7 @@ def append(root: Path, what: str, why: str, evidence: str,
     line = _compose_row(what, why, evidence, result)
     num, rows2 = _new_rows(rows, line)
     _validate_rows(rows2)
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     new_text = (text if text.endswith("\n") else text + "\n") + line + "\n"
     return num, new_text
 
@@ -137,7 +137,7 @@ def _units_raw(root: Path) -> dict:
     path = root / "config/GFEE01/units.toml"
     if not path.exists():
         return {}
-    return tomllib.loads(path.read_text())
+    return tomllib.loads(path.read_text(encoding="utf-8"))
 
 
 def _units_block(unit: str, reason: str, row_num: int,
@@ -177,7 +177,7 @@ def park(root: Path, unit: str, reason: str, evidence: str,
         raise CiteRefused(
             "a park needs a reason\n"
             "    fix: name the measured wall; status prints it")
-    cfg = (root / "configure.py").read_text()
+    cfg = (root / "configure.py").read_text(encoding="utf-8")
     if f'Object(Matching, "{unit}")' in cfg:
         raise CiteRefused(
             f"{unit} is still registered in configure.py\n"
@@ -199,7 +199,7 @@ def park(root: Path, unit: str, reason: str, evidence: str,
     what = f"park {unit}"
     num, dtext = append(root, what, reason, evidence)
     units_path = root / "config/GFEE01/units.toml"
-    units_text = units_path.read_text() if units_path.exists() else ""
+    units_text = units_path.read_text(encoding="utf-8") if units_path.exists() else ""
     new_units = (units_text if units_text.endswith("\n")
                  or not units_text else units_text + "\n") + \
         _units_block(unit, reason, num, wall_class, wall_detail)
