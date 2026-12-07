@@ -635,7 +635,7 @@ game/item_8001DDE8.s:
 game/item_8001ED1C_band.c:
 	.text       start:0x8001ED1C end:0x8001EDB8
 
-game/item_8001EDB8.s:
+game/item_8001EDB8.c:
 	.text       start:0x8001EDB8 end:0x8001EE58
 
 game/fn_8001EE58.s:
@@ -735,7 +735,7 @@ game/item_800267A0.s:
 game/fn_80026994.c:
 	.text       start:0x80026994 end:0x800269C0
 
-game/item_800269C0.s:
+game/item_800269C0.c:
 	.text       start:0x800269C0 end:0x80026A54
 
 game/fn_80026A54.c:
