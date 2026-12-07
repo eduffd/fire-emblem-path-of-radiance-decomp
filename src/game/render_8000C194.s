@@ -4,25 +4,6 @@
 .text
 .balign 4
 
-# .text:0x5F30 | 0x8000C194 | size: 0x38
-.fn fn_8000C194, global
-/* 8000C194 000090F4  94 21 FF F0 */	stwu r1, -0x10(r1)
-/* 8000C198 000090F8  7C 08 02 A6 */	mflr r0
-/* 8000C19C 000090FC  3C 80 80 2B */	lis r4, lbl_802ADADC@ha
-/* 8000C1A0 00009100  90 01 00 14 */	stw r0, 0x14(r1)
-/* 8000C1A4 00009104  54 60 10 3A */	slwi r0, r3, 2
-/* 8000C1A8 00009108  38 64 DA DC */	addi r3, r4, lbl_802ADADC@l
-/* 8000C1AC 0000910C  7C 63 00 2E */	lwzx r3, r3, r0
-/* 8000C1B0 00009110  28 03 00 00 */	cmplwi r3, 0x0
-/* 8000C1B4 00009114  41 82 00 08 */	beq .L_8000C1BC
-/* 8000C1B8 00009118  48 00 00 15 */	bl fn_8000C1CC
-.L_8000C1BC:
-/* 8000C1BC 0000911C  80 01 00 14 */	lwz r0, 0x14(r1)
-/* 8000C1C0 00009120  7C 08 03 A6 */	mtlr r0
-/* 8000C1C4 00009124  38 21 00 10 */	addi r1, r1, 0x10
-/* 8000C1C8 00009128  4E 80 00 20 */	blr
-.endfn fn_8000C194
-
 # .text:0x5F68 | 0x8000C1CC | size: 0x344
 .fn fn_8000C1CC, global
 /* 8000C1CC 0000912C  94 21 FF F0 */	stwu r1, -0x10(r1)

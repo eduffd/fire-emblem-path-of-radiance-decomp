@@ -252,8 +252,11 @@ game/render_8000C068.s:
 game/fn_8000C188.c:
 	.text       start:0x8000C188 end:0x8000C194
 
+game/fn_8000C194.c:
+	.text       start:0x8000C194 end:0x8000C1CC
+
 game/render_8000C194.s:
-	.text       start:0x8000C194 end:0x8000CD80
+	.text       start:0x8000C1CC end:0x8000CD80
 
 game/fn_8000CD80.c:
 	.text       start:0x8000CD80 end:0x8000CD88
