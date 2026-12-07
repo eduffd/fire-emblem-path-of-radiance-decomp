@@ -32,6 +32,10 @@ Cases (incident -> assertion):
                       fanout run, and at-cap fanout exits 1 like launch
   launch-into-main    DECISIONS row 274: a worker aimed at the
                       fleet-owning checkout is refused before any spawn
+  launch-stub-resolution  on nt the recorded pid is the worker behind the
+                      sh stub (the stub dies with the wrapper layer while
+                      the real worker lives on), so a dead stub cannot
+                      read as a dead worker
 
 Usage: python3 -m tools.fe9.fleet_fixtures [name ...]
 """
@@ -39,6 +43,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -449,6 +454,34 @@ def fx_fanout_advisory() -> tuple[bool, str]:
         "tested like the refusal), and zero fleet records exit 0")
 
 
+def fx_launch_stub_resolution() -> tuple[bool, str]:
+    problems = []
+    case = Case("launch-stub-resolution")
+    try:
+        case.setup()
+        rc, out, err = _call(fleet.launch, case.root, "gl6",
+                             ["sh", "-c", "exec sleep 60"], str(case.root))
+        _check(problems, rc == 0, f"launch failed: {err or out}")
+        rec = _rec(case, "gl6")
+        _check(problems, fleet._ps(rec.pid) is not None,
+               f"recorded worker pid {rec.pid} not live")
+        m = re.search(r"resolved behind stub (\d+)", out)
+        if os.name == "nt":
+            _check(problems, m is not None,
+                   f"nt launch does not name the stub resolution: {out}")
+            if m:
+                _check(problems, rec.pid != int(m.group(1)),
+                       "recorded pid equals the stub pid after resolution")
+        else:
+            _check(problems, m is None,
+                   "non-nt launch printed a resolution line")
+    finally:
+        case.cleanup()
+    return not problems, "\n".join(problems) or (
+        "ok  launch-stub-resolution: the recorded pid is the worker behind "
+        "the sh stub, so a dead stub cannot read as a dead worker")
+
+
 def fx_launch_into_main() -> tuple[bool, str]:
     problems = []
     case = Case("launch-into-main")
@@ -479,6 +512,7 @@ CASES = {
     "arm-exec-bit": fx_arm_exec_bit,
     "arm-zombie-timer": fx_arm_zombie_timer,
     "launch-duplicate": fx_launch_duplicate,
+    "launch-stub-resolution": fx_launch_stub_resolution,
     "dispatch-dead-birth": fx_dispatch_dead_birth,
     "dispatch-live": fx_dispatch_live,
     "kill-reason": fx_kill_reason,

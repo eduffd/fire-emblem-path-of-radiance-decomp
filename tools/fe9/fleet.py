@@ -120,6 +120,42 @@ def _nt_cim(args: list[str]) -> str:
     return (r.stdout or "").strip()
 
 
+_STUB_EXE_NAMES = {"sh.exe", "bash.exe", "cmd.exe", "conhost.exe",
+                   "OpenConsole.exe"}
+
+
+def _nt_worker_pid(stub_pid: int, wait_s: float = 10.0) -> int | None:
+    """The real worker process behind a shell stub, or None. On Windows a
+    sh/cmd wrapper spawns the worker as a child instead of exec-
+    replacing itself, so the Popen pid is a stub that dies whenever the
+    wrapper layer does: the 2026-12-06 wave lost five sh stubs and five
+    watchdog timers to one external kill while every claude.exe worker
+    survived it (.audit/decomp-wave-poteto-2026-12-06.tsv, phase
+    stub-kill-incident), and pid-probing the stub then read live workers
+    as DEAD. Resolve the stub's first live non-stub child (one level;
+    the wrapper env-carrying pattern is one shell deep). None means no
+    child appeared inside wait_s and the caller keeps the stub pid."""
+    deadline = time.time() + wait_s
+    while time.time() < deadline:
+        out = _nt_cim(
+            ["Get-CimInstance Win32_Process -Filter "
+             f'"ParentProcessId={int(stub_pid)}" | '
+             "ForEach-Object { \"$($_.ProcessId)|$($_.Name)\" }"])
+        for line in out.splitlines():
+            line = line.strip().strip('"')
+            if not line or "|" not in line:
+                continue
+            pid_s, name = line.split("|", 1)
+            if name.lower() in _STUB_EXE_NAMES:
+                continue
+            try:
+                return int(pid_s)
+            except ValueError:
+                continue
+        time.sleep(0.25)
+    return None
+
+
 def _ps(pid: int) -> str | None:
     """The live process's ps args line, or None. The args form is load-
     bearing: Linux `ps -p` prints the process name only, so a match on
@@ -475,14 +511,21 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
     except OSError as e:
         raise Refusal(f"worker spawn failed: {e}\n"
                       f"    fix: check the command: {shlex.join(cmd)}")
+    worker_pid = proc.pid
+    if os.name == "nt":
+        resolved = _nt_worker_pid(proc.pid)
+        if resolved:
+            worker_pid = resolved
     bank_dir = bank or str(root / FLEET / "banks" / slot)
-    rec = SlotRecord(slot=slot, pid=proc.pid, cmd=tuple(cmd), log=str(log),
+    rec = SlotRecord(slot=slot, pid=worker_pid, cmd=tuple(cmd), log=str(log),
                      base=out, bank=bank_dir, probe_after=probe_after,
                      dispatched=time.strftime("%Y-%m-%dT%H:%M:%S"),
                      timer_pid=rec.timer_pid if rec else 0,
                      timer_secs=rec.timer_secs if rec else 0)
     save_slot(root, rec)
-    print(f"launched {slot}: pid {proc.pid} cmd {shlex.join(cmd)}")
+    print(f"launched {slot}: pid {worker_pid} cmd {shlex.join(cmd)}")
+    if worker_pid != proc.pid:
+        print(f"  worker pid {worker_pid} resolved behind stub {proc.pid}")
     print(f"  log {log} base {out[:12]} bank {bank_dir}")
     return 0
 
