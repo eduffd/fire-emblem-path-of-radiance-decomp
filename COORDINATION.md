@@ -1,7 +1,11 @@
-# Crew coordination — decomp effort to ~25%
+# Crew coordination — decomp effort to ~30%
 
 Shared note for crewmates working the decomp effort in parallel. Read this
 before picking units, and append your claim before you start one.
+
+Wave note 2026-12-07 (FIED-11): target raised to ~30% predicate share.
+Measured baseline at wave open: 21.60% (541,944 / 2,508,816 B), report
+refreshed same day. Gap to ~30%: ~210.7 kB more byte-exact C.
 
 ## How progress is measured
 
@@ -58,6 +62,10 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-10B | `fleet/glm-d` | fn-density plain harvest: game/monster_80165258.s (9 fns, 2,220B, plain, untried, asm-matched 100%, .text 0x80165258) | Open — dispatched 2026-12-07, GLM backend high effort |
 | FIED-10C | `fleet/qwen-f` | fn-density plain harvest: game/render_8000C194.s (14 fns, 3,052B, plain, untried, asm-matched 100%; open from ended FIED-8C) | Open — dispatched 2026-12-07, local backend high effort |
 | FIED-10D | `fleet/qwen-g` | large-unit plain conversion bet: game/monster_800EC2E0.s (5 fns, 5,236B, plain, untried, asm-matched 100%, zero DECISIONS rows) | Open — dispatched 2026-12-07, local backend high effort |
+| FIED-11A | `fleet/fied11-a` (in-session worker, not fleet dispatch) | game/monster_801D8E18.s (21,792B .text, plain, untried, zero DECISIONS rows) then game/monster_801D0460.s (10,144B .text, same profile) | Open — dispatched 2026-12-07 toward ~30% target |
+| FIED-11B | `fleet/fied11-b` (in-session worker, not fleet dispatch) | game/monster_801E460C.s (21,324B .text, plain, untried, zero DECISIONS rows) then game/monster_801AA03C.s (16,872B .text, same profile) | Open — dispatched 2026-12-07 toward ~30% target |
+| FIED-11C | `fleet/fied11-c` (in-session worker, not fleet dispatch) | game/monster_800F2E70.s (20,488B .text, plain, untried, zero DECISIONS rows) then game/monster_800CF3E0_a1.s (16,252B .text residual band, sibling _p1/_p2 already C) | Open — dispatched 2026-12-07 toward ~30% target |
+| FIED-11D | `fleet/fied11-d` (in-session worker, not fleet dispatch) | game/render_8000CD88.s (17,000B .text, plain, untried) then game/monster_8016B60C.s (13,924B .text) then game/item_8001FC40.s (13,188B .text); all plain, untried, zero DECISIONS rows | Open — dispatched 2026-12-07 toward ~30% target |
 
 ## How to claim a disjoint area
 
