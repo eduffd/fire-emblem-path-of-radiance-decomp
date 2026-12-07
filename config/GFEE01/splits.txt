@@ -4914,7 +4914,19 @@ game/fn_8010EF54.c:
 	.text       start:0x8010EF54 end:0x8010EF74
 
 game/monster_8010EF74.s:
-	.text       start:0x8010EF74 end:0x8010FBD4
+	.text       start:0x8010EF74 end:0x8010F970
+
+game/8010F970_band.c:
+	.text       start:0x8010F970 end:0x8010FA2C
+
+game/monster_8010FA2C.s:
+	.text       start:0x8010FA2C end:0x8010FAA8
+
+game/monster_8010FAA8.s:
+	.text       start:0x8010FAA8 end:0x8010FB7C
+
+game/8010FB7C_band.c:
+	.text       start:0x8010FB7C end:0x8010FBD4
 
 game/fn_8010FBD4.c:
 	.text       start:0x8010FBD4 end:0x8010FBD8
