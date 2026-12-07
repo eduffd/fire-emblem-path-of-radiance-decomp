@@ -7901,7 +7901,7 @@ game/monster_801FCC68.s:
 game/fn_801FDE64.c:
 	.text       start:0x801FDE64 end:0x801FDE88
 
-game/monster_801FDE88.s:
+game/monster_801FDE88.c:
 	.text       start:0x801FDE88 end:0x801FDEB8
 
 game/fn_801FDEB8.c:
@@ -7940,7 +7940,7 @@ game/monster_801FFD5C.s:
 game/fn_801FFE8C.c:
 	.text       start:0x801FFE8C end:0x801FFEB0
 
-game/monster_801FFEB0.s:
+game/monster_801FFEB0.c:
 	.text       start:0x801FFEB0 end:0x801FFF08
 
 game/fn_801FFF08.c:
