@@ -112,7 +112,7 @@ and prints the recovery command; per-slot state is one gitignored
 ```sh
 python3 -m tools.fe9.fleet arm <slot> [--seconds 3900]   # watchdog timer
 python3 -m tools.fe9.fleet launch <slot> -- <command...>
-python3 -m tools.fe9.fleet dispatch <slot> -- <command...> [--probe-after 5]
+python3 -m tools.fe9.fleet dispatch <slot> [--probe-after <minutes>] -- <command...>
 python3 -m tools.fe9.fleet snap <slot>
 python3 -m tools.fe9.fleet kill <slot> --reason <why>
 python3 -m tools.fe9.fleet close [slots...]
