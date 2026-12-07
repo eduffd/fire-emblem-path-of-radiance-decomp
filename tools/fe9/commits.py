@@ -130,20 +130,23 @@ def parse(message: str) -> tuple[str, str] | None:
 
 def staged_paths(root: Path) -> list[str]:
     r = subprocess.run(["git", "diff", "--cached", "--name-only"],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     return [line for line in r.stdout.splitlines() if line]
 
 
 def staged_file(root: Path, path: str) -> str | None:
     """The index version of a file (the commit's content, not the tree's)."""
     r = subprocess.run(["git", "show", f":{path}"],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     return r.stdout if r.returncode == 0 else None
 
 
 def head_file(root: Path, path: str) -> str | None:
     r = subprocess.run(["git", "show", f"HEAD:{path}"],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     return r.stdout if r.returncode == 0 else None
 
 
@@ -232,6 +235,7 @@ def run_checks(root: Path, checks: tuple[Check, ...]) -> str | None:
            if not k.startswith("GIT_")}
     for check in checks:
         r = subprocess.run(check.argv, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace",
                            cwd=str(root), check=False, env=env)
         if r.returncode == 0:
             continue
@@ -244,7 +248,8 @@ def run_checks(root: Path, checks: tuple[Check, ...]) -> str | None:
 def _diverged(root: Path) -> list[str]:
     """Tracked paths whose working-tree content differs from the index."""
     r = subprocess.run(["git", "diff", "--name-only"],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     return sorted(p for p in r.stdout.splitlines() if p)
 
 
@@ -252,7 +257,8 @@ def _untracked_build_inputs(root: Path) -> list[str]:
     r = subprocess.run(
         ["git", "ls-files", "--others", "--exclude-standard", "--",
          "src", "include"],
-        capture_output=True, text=True, cwd=str(root), check=False)
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=str(root), check=False)
     return sorted(u for u in r.stdout.splitlines() if u)
 
 
@@ -301,6 +307,7 @@ def verify_pass_claim(root: Path) -> str | None:
     if err:
         return err
     r = subprocess.run(["ninja"], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace",
                        cwd=str(root), check=False)
     if r.returncode == 0:
         return None
@@ -555,7 +562,8 @@ def _staged_symlinks(root: Path, paths: list[str]) -> set[str]:
     out = set()
     for p in paths:
         r = subprocess.run(["git", "ls-files", "-s", "--", p],
-                           capture_output=True, text=True, cwd=str(root), check=False)
+                           capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", cwd=str(root), check=False)
         if any(line.startswith("120000 ")
                for line in r.stdout.splitlines()):
             out.add(p)
@@ -579,7 +587,8 @@ def _added_row_lines(root: Path) -> set[int]:
     enforced only on rows a change adds, never rewritten."""
     r = subprocess.run(
         ["git", "diff", "--cached", "-U0", "--", decisions.DECISIONS],
-        capture_output=True, text=True, cwd=str(root), check=False)
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=str(root), check=False)
     added = set()
     lineno = None
     for line in r.stdout.splitlines():
@@ -593,7 +602,13 @@ def _added_row_lines(root: Path) -> set[int]:
 
 def _git(root: Path, *args: str, stdin: str | None = None
          ) -> subprocess.CompletedProcess:
+    # Git output carries DECISIONS rows and commit messages, whose bytes the
+    # console code page cannot decode: cp1252 leaves byte 0x9d undefined and
+    # kills the reader thread, so the caller sees stdout=None (observed in
+    # the fan rebases, 2026-12-06). Decode UTF-8 with replacement here so a
+    # bad byte can never blank out a guard's evidence.
     return subprocess.run(["git", *args], capture_output=True, text=True,
+                          encoding="utf-8", errors="replace",
                           cwd=str(root), check=False, input=stdin)
 
 
@@ -1050,7 +1065,8 @@ def install(root: Path) -> int:
               "degrade silently", file=sys.stderr)
         return 1
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     current = r.stdout.strip()
     if current == ".githooks":
         print("hooks: core.hooksPath already .githooks")
@@ -1063,8 +1079,8 @@ def install(root: Path) -> int:
             print("hooks: core.hooksPath -> .githooks "
                   "(commit verdicts are now enforced)")
     r = subprocess.run(["git", "config", "--get", "merge.decisions.driver"],
-                       capture_output=True, text=True, check=False,
-                       cwd=str(root))
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", check=False, cwd=str(root))
     if r.stdout.strip() == MERGE_DRIVER:
         print("hooks: merge.decisions.driver already set")
     else:
@@ -1081,7 +1097,8 @@ def handoff(root: Path, base: str) -> list[dict]:
     pickup surface (row 109: defects inherited silently)."""
     r = subprocess.run(
         ["git", "log", "--format=%H", f"{base}..HEAD"],
-        capture_output=True, text=True, cwd=str(root), check=False)
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=str(root), check=False)
     if r.returncode != 0:
         return []
     out = []
@@ -1093,11 +1110,14 @@ def handoff(root: Path, base: str) -> list[dict]:
             files = subprocess.run(
                 ["git", "diff-tree", "--no-commit-id", "--name-only", "-r",
                  sha],
-                capture_output=True, text=True, cwd=str(root), check=False).stdout.splitlines()
+                capture_output=True, text=True, encoding="utf-8",
+                errors="replace", cwd=str(root), check=False
+            ).stdout.splitlines()
             if not any(inputs.is_build_input(f) for f in files):
                 continue
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
-                             capture_output=True, text=True,
+                             capture_output=True, text=True, encoding="utf-8",
+                             errors="replace",
                              cwd=str(root), check=False).stdout
         subject = msg.splitlines()[0] if msg.splitlines() else sha[:8]
         out.append({"sha": sha[:8], "subject": subject,
@@ -1108,7 +1128,8 @@ def handoff(root: Path, base: str) -> list[dict]:
 def _rev(root: Path, sha: str) -> tuple[str, list[str]]:
     """(full sha, parents) for a ref or sha."""
     r = subprocess.run(["git", "rev-list", "--parents", "-n", "1", sha],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     parts = r.stdout.split()
     return parts[0], parts[1:]
 
@@ -1125,7 +1146,8 @@ def commit_verdict(root: Path, sha: str) -> dict:
     short = full[:8]
     if len(parents) < 2:
         msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
-                             capture_output=True, text=True,
+                             capture_output=True, text=True, encoding="utf-8",
+                             errors="replace",
                              cwd=str(root), check=False).stdout
         v = parse(msg)
         return {"sha": short,
@@ -1133,14 +1155,16 @@ def commit_verdict(root: Path, sha: str) -> dict:
     r = subprocess.run(
         ["git", "log", "--no-merges", "--format=%H%x00%B%x00",
          f"{sha}^1..{sha}^2"],
-        capture_output=True, text=True, cwd=str(root), check=False)
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=str(root), check=False)
     parts = r.stdout.split("\0")
     total = verified = 0
     for i in range(0, len(parts) - 1, 2):
         csha, body = parts[i], parts[i + 1]
         files = subprocess.run(
             ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", csha],
-            capture_output=True, text=True, cwd=str(root), check=False).stdout.splitlines()
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            cwd=str(root), check=False).stdout.splitlines()
         if not any(inputs.is_build_input(f) for f in files):
             continue
         total += 1
@@ -1165,7 +1189,8 @@ def head_verdict(root: Path) -> dict:
 
 def hooks_installed(root: Path) -> bool:
     r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, cwd=str(root), check=False)
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", cwd=str(root), check=False)
     return r.returncode == 0 and r.stdout.strip() == ".githooks"
 
 
