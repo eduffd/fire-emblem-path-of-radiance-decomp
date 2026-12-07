@@ -49,6 +49,11 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-8A | `fleet/fied8-fan-a` | Disjoint slice: game/gutil_80076814.s (13 fns) then game/monster_80164A48.s (12 fns); plain, untried, fn-density harvest | Ended — +396B landed (9 fns from gutil_80076814), integrated 2026-12-06; monster_80164A48 not started |
 | FIED-8B | `fleet/fied8-fan-b` | Disjoint slice: game/monster_801270A4.s (16 fns) then game/item_8001DDE8.s (11 fns); plain, untried, fn-density harvest | Ended — +440B landed (6 fns monster_801270A4 + 3 fns item_8001DDE8), integrated 2026-12-06 |
 | FIED-8C | `fleet/fied8-fan-c` | Disjoint slice: game/monster_8010EF74.s (11 fns) then game/render_8000C194.s (14 fns); plain, untried, fn-density harvest | Ended — +276B landed (4 fns from monster_8010EF74), fn_8010FAA8 parked at row 1725; integrated 2026-12-06; render_8000C194 not started |
+| FIED-9A | `fleet/glm-a` | Calibration box, GLM-5.3-flash backend: game/main_80014E78.s (8 fns, 956B, plain, untried, asm-matched 100%) | Open — dispatched 2026-12-06 |
+| FIED-9B | `fleet/glm-b` | Calibration box, GLM-5.3-flash backend: game/monster_80201174.s (8 fns, 1,028B, plain, untried, asm-matched 100%) | Open — dispatched 2026-12-06 |
+| FIED-9C | `fleet/qwen-c` | Calibration box, Qwen4-35B-A3B backend: game/render_80011010.s (7 fns, 932B, plain, untried, asm-matched 100%) | Open — dispatched 2026-12-06 |
+| FIED-9D | `fleet/qwen-d` | Calibration box, Qwen4-35B-A3B backend: game/monster_8012688C.s (6 fns, 844B, plain, untried, asm-matched 100%) | Open — dispatched 2026-12-06 |
+| FIED-9E | `fleet/qwen-e` | Calibration box, Qwen4-35B-A3B backend: game/monster_801833F8.s (4 fns, 540B, plain, untried, asm-matched 100%) | Open — dispatched 2026-12-06 |
 
 ## How to claim a disjoint area
 
