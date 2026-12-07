@@ -2204,7 +2204,31 @@ game/fn_80076E9C.c:
 	.text       start:0x80076E9C end:0x80076EB4
 
 game/gutil_80076EB4.s:
-	.text       start:0x80076EB4 end:0x800773C8
+	.text       start:0x80076EB4 end:0x80076F28
+
+game/80076F28_band.c:
+	.text       start:0x80076F28 end:0x80076F80
+
+game/gutil_80076F80.s:
+	.text       start:0x80076F80 end:0x8007703C
+
+game/8007703C_band.c:
+	.text       start:0x8007703C end:0x800770CC
+
+game/gutil_800770CC.s:
+	.text       start:0x800770CC end:0x80077184
+
+game/80077184_band.c:
+	.text       start:0x80077184 end:0x80077214
+
+game/gutil_80077214.s:
+	.text       start:0x80077214 end:0x800772AC
+
+game/800772AC_band.c:
+	.text       start:0x800772AC end:0x80077344
+
+game/gutil_80077344.s:
+	.text       start:0x80077344 end:0x800773C8
 
 game/fn_800773C8.c:
 	.text       start:0x800773C8 end:0x800773E0
