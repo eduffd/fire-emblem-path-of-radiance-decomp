@@ -2215,7 +2215,7 @@ game/gutil_80076F80.c:
 game/8007703C_band.c:
 	.text       start:0x8007703C end:0x800770CC
 
-game/gutil_800770CC.s:
+game/gutil_800770CC.c:
 	.text       start:0x800770CC end:0x80077184
 
 game/80077184_band.c:
