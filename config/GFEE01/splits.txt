@@ -4859,7 +4859,7 @@ game/fn_80109B18.c:
 game/fn_80109B24.c:
 	.text       start:0x80109B24 end:0x80109B30
 
-game/monster_80109B0C.s:
+game/monster_80109B0C.c:
 	.text       start:0x80109B30 end:0x80109B48
 
 game/fn_80109B48.c:
