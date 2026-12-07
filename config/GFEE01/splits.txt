@@ -5664,13 +5664,13 @@ game/fn_8013E468.c:
 game/fn_8013E470.c:
 	.text       start:0x8013E470 end:0x8013E478
 
-game/monster_8013E458.s:
+game/monster_8013E458.c:
 	.text       start:0x8013E478 end:0x8013E4DC
 
 game/fn_8013E4DC.c:
 	.text       start:0x8013E4DC end:0x8013E4E4
 
-game/monster_8013E4E4.s:
+game/monster_8013E4E4.c:
 	.text       start:0x8013E4E4 end:0x8013E588
 
 game/fn_8013E588.c:
@@ -5682,7 +5682,7 @@ game/monster_8013E590.s:
 game/fn_8013E64C.c:
 	.text       start:0x8013E64C end:0x8013E654
 
-game/monster_8013E654.s:
+game/monster_8013E654.c:
 	.text       start:0x8013E654 end:0x8013E674
 
 game/fn_8013E674.c:
