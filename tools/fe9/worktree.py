@@ -34,6 +34,7 @@ import os
 import platform
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -490,6 +491,40 @@ def first_mwcc_target(build_ninja: Path) -> str | None:
     return None
 
 
+_REPARSE_POINT = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT, Windows lstat only
+
+
+def _link_tree(target: Path, link: Path) -> None:
+    """Bring a directory into a fresh worktree without the symlink
+    privilege. os.symlink demands SeCreateSymbolicLinkPermission, which
+    this Windows account does not hold: the gate died WinError 1314 at
+    prepare_base before any lane ran (2026-12-06). A junction needs no
+    privilege and wibo traverses it like a symlink; copytree is the last
+    resort when even mklink is unavailable.
+    """
+    try:
+        os.symlink(target, link, target_is_directory=True)
+        return
+    except OSError:
+        pass
+    rc, _out = sh(["cmd", "/c", "mklink", "/J", str(link), str(target)])
+    if rc == 0:
+        return
+    shutil.copytree(target, link, symlinks=True)
+
+
+def _drop_linked(p: Path) -> None:
+    """Remove a link _link_tree made without ever following it: rmtree on
+    a junction walks into the target and deletes real files there."""
+    st = p.lstat()
+    if stat.S_ISLNK(st.st_mode):
+        os.unlink(p)
+    elif getattr(st, "st_file_attributes", 0) & _REPARSE_POINT:
+        os.rmdir(p)  # a junction: removes the reparse point, not the target
+    else:
+        shutil.rmtree(p)
+
+
 def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
     """Worktree of <ref> with orig/ and the tool dirs linked in.
 
@@ -510,7 +545,7 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
     for link, target in (("orig", root / "orig"),
                          ("build/tools", root / "build/tools"),
                          ("build/compilers", root / "build/compilers")):
-        os.symlink(target, wt / link)
+        _link_tree(target, wt / link)
 
     def trial() -> tuple[int, str]:
         # First-pass build.ninja has no compile edges until dtk dol split
@@ -541,8 +576,8 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
         # wibo rejected the symlinked tool paths (or the trial failed for
         # another reason): copy the tool dirs and retry once.
         mode = "copy"
-        os.unlink(wt / "build/tools")
-        os.unlink(wt / "build/compilers")
+        _drop_linked(wt / "build/tools")
+        _drop_linked(wt / "build/compilers")
         shutil.copytree(root / "build/tools", wt / "build/tools", symlinks=True)
         shutil.copytree(root / "build/compilers", wt / "build/compilers",
                         symlinks=True)
