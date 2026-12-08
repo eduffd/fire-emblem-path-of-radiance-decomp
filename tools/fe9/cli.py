@@ -16,6 +16,7 @@ can return has a table row, so an exit code the table does not explain
 cannot reach a caller.
 """
 import argparse
+import io
 import re
 import subprocess
 import sys
@@ -168,6 +169,54 @@ def check_fixtures_wiring(root: Path = ROOT) -> list[str]:
     return bad
 
 
+INVOCATION_SURFACES = ("tools", ".claude/skills", ".github", "config/GFEE01")
+INVOCATION_FILES = ("configure.py", "CLAUDE.md", "COORDINATION.md",
+                    "STRATEGY.md", "README.md")
+
+
+def check_invocations(root: Path = ROOT) -> list[str]:
+    """Every printed `python3 -m tools.fe9.<name>` names a command that
+    exists.
+
+    _commands() derives the legal invocations from the filesystem, so a
+    printed form must match a module with a __main__ block. The porcelain
+    verbs printed their bare names (tools.fe9.bank), which no module
+    answers; the verb lives at tools.fe9.porcelain.bank. Historical
+    records (.audit/, DECISIONS.tsv, docs/lessons.tsv) name what was true
+    when written and are not scanned.
+    """
+    legal = {label[len("python3 -m "):]
+             for label, _ in _commands(root)
+             if label.startswith("python3 -m tools.fe9.")}
+    pat = re.compile(r"python3 -m (tools\.fe9\.[A-Za-z0-9_.]+)")
+    targets = []
+    for d in INVOCATION_SURFACES:
+        targets += sorted(p for p in (root / d).rglob("*")
+                          if p.is_file() and "__pycache__" not in p.parts)
+    targets += [root / f for f in INVOCATION_FILES if (root / f).exists()]
+    bad = []
+    for p in targets:
+        try:
+            src = io.open(p, encoding="utf-8", errors="replace",
+                          newline="").read()
+        except OSError:
+            continue
+        rel = p.relative_to(root).as_posix()
+        for lineno, line in enumerate(src.splitlines(), 1):
+            for m in pat.finditer(line):
+                name = m.group(1)
+                if name in legal:
+                    continue
+                near = sorted(x for x in legal
+                              if x.endswith("." + name.rsplit(".", 1)[-1]))
+                fix = (f"the command lives at {near[0]}" if near else
+                       "no such command; python3 -m tools.fe9.cli --check "
+                       "lists the commands that exist")
+                bad.append(f"RED  {rel}:{lineno}: prints python3 -m {name}, "
+                           f"which no module answers - {fix}")
+    return bad
+
+
 def check_help(root: Path = ROOT) -> int:
     """Every command's --help: rc0, non-empty output, no tree change;
     plus the ANSWER_TABLE completeness lane, the import-direction lane,
@@ -201,13 +250,18 @@ def check_help(root: Path = ROOT) -> int:
     fixtures = check_fixtures_wiring(root)
     for line in fixtures:
         print(line)
-    defects = len(answers) + len(imports) + len(wiring) + len(fixtures)
+    invocations = check_invocations(root)
+    for line in invocations:
+        print(line)
+    defects = (len(answers) + len(imports) + len(wiring) + len(fixtures)
+               + len(invocations))
     print(f"cli-help: {'RED' if bad or defects else 'GREEN'}: "
           f"{n - len(bad)} command(s) clean, {len(bad)} bad; "
           f"answer lane: {len(answers)} defect(s); "
           f"import lane: {len(imports)} defect(s); "
           f"parser lane: {len(wiring)} defect(s); "
-          f"fixtures lane: {len(fixtures)} defect(s)")
+          f"fixtures lane: {len(fixtures)} defect(s); "
+          f"invocation lane: {len(invocations)} defect(s)")
     return 1 if (bad or defects) else 0
 
 

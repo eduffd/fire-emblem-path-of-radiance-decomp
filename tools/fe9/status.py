@@ -15,7 +15,7 @@ matched_code must equal the report global).
 Usage: python3 -m tools.fe9.status [--json]
 
 One-unit resolution (claim, measure, verdict, bytes, DECISIONS rows) is
-`python3 -m tools.fe9.state <NAME|VMA|SYMBOL|gap:N>` (porcelain/state);
+`python3 -m tools.fe9.porcelain.state <NAME|VMA|SYMBOL|gap:N>` (porcelain/state);
 status.py owns the plumbing (unit_payload, render_unit) that state
 reads. An unresolved query exits 2 naming the query (a scripted caller
 must never read a 0 that answered nothing); a symbol name defined on

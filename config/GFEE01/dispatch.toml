@@ -1,6 +1,6 @@
 # The stable dispatch policy: what every generated brief promises and
-# forbids. `python3 -m tools.fe9.brief <target>` renders it; `--check`
-# validates this file.
+# forbids. `python3 -m tools.fe9.porcelain.next --kickoff` renders it;
+# `--check` validates this file.
 #
 # Local routes (endpoints, model ids, slots) never live here: pass
 # `--routes <file>` to the brief, or keep the file at

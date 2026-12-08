@@ -11,7 +11,7 @@ still missing a file no handoff line mentioned). The block joins:
   dirty       in-flight work not yet committed (bank checkpoints it)
 
 Usage:
-    python3 -m tools.fe9.handoff [--base main] [--json]
+    python3 -m tools.fe9.porcelain.handoff [--base main] [--json]
 """
 import json
 import subprocess
@@ -78,7 +78,7 @@ def render(b: dict) -> str:
         lines.append(f"REPAIR NEEDED ({len(b['repair'])}):")
         for s in b["repair"]:
             lines.append(f"  {s['state']}: {s['detail']}")
-        lines.append("  NEXT python3 -m tools.fe9.repair")
+        lines.append("  NEXT python3 -m tools.fe9.porcelain.repair")
     if b["unverified"]:
         lines.append(f"UNVERIFIED COMMITS ({len(b['unverified'])}): "
                      "wip or no verdict on build inputs — inherited "

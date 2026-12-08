@@ -11,8 +11,8 @@ The rewind options lose only uncommitted conflict resolutions — landed
 work is commits, and commits.rewrite-guard detects any drop.
 
 Usage:
-    python3 -m tools.fe9.repair
-    python3 -m tools.fe9.repair <N> --go
+    python3 -m tools.fe9.porcelain.repair
+    python3 -m tools.fe9.porcelain.repair <N> --go
 """
 import subprocess
 import sys
@@ -151,7 +151,7 @@ def diagnose(root: Path) -> list[dict]:
             "options": [],
             "option_notes": [
                 "no repair: bank checkpoints in-flight work "
-                "(python3 -m tools.fe9.bank --reason ...)"]})
+                "(python3 -m tools.fe9.porcelain.bank --reason ...)"]})
     return states
 
 
@@ -165,7 +165,7 @@ def render(states: list[dict]) -> str:
         for opt, note in zip(s["options"], s["option_notes"]):
             n += 1
             lines.append(f"OPTION {n}  {' '.join(opt)}  ({note})")
-    lines.append(f"{n} option(s) total; run python3 -m tools.fe9.repair "
+    lines.append(f"{n} option(s) total; run python3 -m tools.fe9.porcelain.repair "
                  f"<N> --go to execute one")
     return "\n".join(lines)
 
