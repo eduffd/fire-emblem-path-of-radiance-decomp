@@ -55,7 +55,7 @@ in the same change. Drop a row once the mistake can't happen.
 | Rule | Enforcement |
 |---|---|
 | Text-IO names its encoding; writes pass `newline=""` | encoding-fixtures lane: HOOK_CHECKS + CI lint; the live case fails naming the site and the fix |
-| A printed `python3 -m tools.fe9.X` resolves | invocation lane in `cli --check`: commit-time + CI; the error names the module that answers |
+| A printed `python3 -m tools.fe9.<name>` resolves | invocation lane in `cli --check`: commit-time + CI; the error names the module that answers |
 | Guard state machines verified after touching `commits.py`/`gate.py`/`check_gate.py`/`seal.py`/`check.py`/`model/` | `formal` CI job: all five checkers on every PR |
 | `HOOK_CHECKS` is the only lane list | no copy exists; the docstring points at the table |
 | A `Verdict:` trailer is one physical line | commit-msg refusal names the stray line and the grammar (lesson 41) |
