@@ -4268,7 +4268,16 @@ game/fn_800EC2B8.c:
 	.text       start:0x800EC2B8 end:0x800EC2E0
 
 game/monster_800EC2E0.s:
-	.text       start:0x800EC2E0 end:0x800ED754
+	.text       start:0x800EC2E0 end:0x800ECCB8
+
+game/fn_800ECCB8.c:
+	.text       start:0x800ECCB8 end:0x800ECCE4
+
+game/fn_800ECCE4.c:
+	.text       start:0x800ECCE4 end:0x800ECD20
+
+game/monster_800EC2E0_a1.s:
+	.text       start:0x800ECD20 end:0x800ED754
 
 game/fn_800ED754.c:
 	.text       start:0x800ED754 end:0x800ED77C
