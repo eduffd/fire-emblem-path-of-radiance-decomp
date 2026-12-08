@@ -210,8 +210,11 @@ def check_invocations(root: Path = ROOT) -> list[str]:
                 near = sorted(x for x in legal
                               if x.endswith("." + name.rsplit(".", 1)[-1]))
                 fix = (f"the command lives at {near[0]}" if near else
-                       "no such command; python3 -m tools.fe9.cli --check "
-                       "lists the commands that exist")
+                       "no such command; python3 -m tools.fe9.cli "
+                       "--check lists the commands that exist - if "
+                       "this line documents the grammar, write the "
+                       "name as <name> so the lane does not read it "
+                       "as a command")
                 bad.append(f"RED  {rel}:{lineno}: prints python3 -m {name}, "
                            f"which no module answers - {fix}")
     return bad
