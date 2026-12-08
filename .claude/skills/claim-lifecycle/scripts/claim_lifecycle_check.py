@@ -914,9 +914,15 @@ def layer_join(res):
               + (f" ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))})"
                  if counts else ""))
     if not JOIN_ENFORCED:
+        # The migration lever: the governed writes that would reconcile the
+        # tree, in the order cite applies them. Read-only; cite is the only
+        # writer, and no row identity is edited.
+        proposals = parkjoin.propose(state)
+        for p in proposals:
+            print(f"  propose ({p.state}): {p.command()}")
         detail += ("; FINDINGS mode (JOIN_ENFORCED is False) — reported, not "
                    "refused; JOIN_MUTATIONS proves each direction can fail")
-        return True, detail
+        return True, detail + f"; {len(proposals)} proposal(s)"
     return not mismatches, detail + ("; ENFORCE" if not mismatches
                                      else "; ENFORCE refused the tree")
 

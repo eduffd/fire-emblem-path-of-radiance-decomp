@@ -406,6 +406,109 @@ def reconcile(state: ParkState) -> list[Mismatch]:
     return out
 
 
+@dataclass(frozen=True)
+class Proposal:
+    """One governed write that reconciles the tree, with the reason it
+    carries and the park state it resolves.
+
+    The codemod proposes and cite applies: nothing is hand-rewritten and no
+    row identity is edited (row N is line N, appends go through cite). Every
+    reason is derived from the tree, never invented -- a marker naming a fact
+    the tree does not carry is the false record this redesign exists to
+    remove. Idempotent: once applied, ``propose`` returns nothing, because
+    the state it describes no longer disagrees with itself."""
+    argv: tuple[str, ...]
+    state: str
+
+    def command(self) -> str:
+        return " ".join(["python3 -m tools.fe9.porcelain.cite", *self.argv])
+
+
+def propose(state: ParkState) -> tuple[Proposal, ...]:
+    """The governed writes that clear every mismatch, one per state.
+
+    Read-only. A key that fires two directions gets the writes both of them
+    need: a registered trap with an entry that cites no row needs
+    ``coexistence`` (the registration stands) and ``fleet-evidence`` (there
+    is no row to cite, and the evidence column reads like a citation)."""
+    out: list[Proposal] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(argv: tuple[str, ...], why: str, what: str) -> None:
+        # the identifying part of the write: --mark <kind> <name>, or the
+        # verb plus its unit. Two keys of one kind are two writes.
+        tag = (argv[0].lstrip("-"),) + tuple(argv[1:3])
+        if tag in seen:
+            return
+        seen.add(tag)
+        out.append(Proposal((*argv, "--reason", why), what))
+
+    for m in reconcile(state):
+        if m.direction == "row-without-entry":
+            targets = targets_of(resolve(m.key, state.keys))
+            if not targets:
+                add(("--mark", "dangling", m.key),
+                    f"row {m.row} parks {m.key!r}, which is no longer a "
+                    f"splits or annotation key; the row stands as the "
+                    f"historical record", "dangling row")
+            elif len(targets) > 1:
+                # the row's hex matches several keys, so it names no unique
+                # unit; guessing one would be a false record
+                add(("--mark", "dangling", m.key),
+                    f"row {m.row} parks {m.key!r}, whose hex matches "
+                    f"{len(targets)} keys ({', '.join(targets)}); the row "
+                    f"names no unique unit and the row stands as the "
+                    f"historical record", "ambiguous row")
+            elif state.is_registered(targets[0]):
+                add(("--unpark", targets[0]),
+                    f"row {m.row} parks {targets[0]!r}; the units.toml entry "
+                    f"is absent and configure.py registers the unit, so the "
+                    f"exit records that the park rendering is gone",
+                    "park row with no entry, registered")
+            else:
+                add(("--park", targets[0]),
+                    f"row {m.row} parks {targets[0]!r} and the key carries "
+                    f"no units.toml entry, so status and next re-advertise "
+                    f"it (lesson 24)", "park row with no entry")
+            continue
+        if m.direction == "prose-park-of-AUTO":
+            add(("--park", m.key),
+                f"row {m.row} parks {m.key!r} in prose and the key carries "
+                f"no units.toml entry, so the backlog keeps advertising it "
+                f"(lesson 24)", "prose park of an AUTO key")
+            continue
+        entry = state.annotations.get(m.key) or {}
+        cited = _cited_rows(entry)
+        if m.direction == "registered-trap":
+            add(("--mark", "coexistence", m.key),
+                f"the entry's evidence ({str(entry.get('evidence', ''))[:120]}) "
+                f"is the wall record and configure.py registers the unit, so "
+                f"the annotation stands beside a unit that builds",
+                "registered trap")
+            if not cited:
+                add(("--mark", "fleet-evidence", m.key),
+                    f"the entry's evidence is {str(entry.get('evidence', ''))[:120]}; "
+                    f"it names a fleet run and no row, and citing a row would "
+                    f"be a false record", "fleet evidence")
+            continue
+        # entry-without-row. A registered key's coexistence mark already
+        # answers this direction (lesson 24's harm is a key re-advertising
+        # into the AUTO backlog, and a registered key never does), so the
+        # only extra write is the one the registered-trap branch could not
+        # make: an entry whose evidence cites no row.
+        if state.is_registered(m.key):
+            continue
+        if not cited:
+            add(("--mark", "fleet-evidence", m.key),
+                f"the entry's evidence is {str(entry.get('evidence', ''))[:120]}; "
+                f"it names a fleet run and no row", "fleet evidence")
+        else:
+            add(("--mark", "prose-era", m.key),
+                f"the entry's park history lives in rows {cited}, written "
+                f"before the governed park form", "prose-era entry")
+    return tuple(out)
+
+
 def mark_refusal(state: ParkState, kind: str, name: str) -> str | None:
     """Why ``mark <kind> <name>`` would be a false record, or None when the
     tree says it is true.
