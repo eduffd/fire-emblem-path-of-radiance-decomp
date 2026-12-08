@@ -3315,7 +3315,13 @@ game/fn_800C30CC.c:
 	.text       start:0x800C30CC end:0x800C30DC
 
 game/monster_800C30DC.s:
-	.text       start:0x800C30DC end:0x800C3864
+	.text       start:0x800C30DC end:0x800C341C
+
+game/fn_800C341C.c:
+	.text       start:0x800C341C end:0x800C3468
+
+game/monster_800C30DC_a1.s:
+	.text       start:0x800C3468 end:0x800C3864
 
 game/fn_800C3864.c:
 	.text       start:0x800C3864 end:0x800C388C
