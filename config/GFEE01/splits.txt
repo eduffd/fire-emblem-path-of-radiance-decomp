@@ -3260,7 +3260,7 @@ game/monster_800C0F94.c:
 game/monster_800C1010_band.c:
 	.text       start:0x800C1010 end:0x800C10D4
 
-game/monster_800C10D4.s:
+game/monster_800C10D4.c:
 	.text       start:0x800C10D4 end:0x800C11F4
 
 game/monster_800C11F4_band.c:
