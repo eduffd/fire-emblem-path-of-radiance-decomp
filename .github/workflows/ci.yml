@@ -288,6 +288,68 @@ jobs:
       - name: seal-pin
         run: python3 .claude/skills/seal-pin/scripts/seal_pin_check.py
 
+  # Cheap dumpless lane: every commit a push lands (before..sha) or a PR
+  # carries (base..head) that moves build inputs must parse to a Verdict:
+  # trailer. The commit-msg hook only runs where `commits install` ran and
+  # --no-verify skips it; this is the remote backstop. The push window
+  # advances with each push, so a leak reddens only the push that landed
+  # it - landed history is never rewritten to clear a range.
+  verdict-audit:
+    name: Verdict trailer audit
+    runs-on: [self-hosted, ARM64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Auditor self-test
+        run: python3 -m tools.fe9.verdict_audit --prove
+
+      - name: Audit the range
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          zero=0000000000000000000000000000000000000000
+          case "$EVENT_NAME" in
+            pull_request)
+              if ! git cat-file -e "${PR_BASE}^{commit}" 2>/dev/null || \
+                 ! git cat-file -e "${PR_HEAD}^{commit}" 2>/dev/null; then
+                echo "verdict-audit: PR refs absent from checkout; nothing to audit"
+                exit 0
+              fi
+              base="$PR_BASE"
+              head="$PR_HEAD"
+              ;;
+            push)
+              if [ "$BEFORE" = "$zero" ]; then
+                echo "verdict-audit: new branch push; nothing landed on main"
+                exit 0
+              fi
+              if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null || \
+                 ! git cat-file -e "${SHA}^{commit}" 2>/dev/null; then
+                echo "verdict-audit: force-push or rewritten history; range undefined"
+                exit 0
+              fi
+              if ! git merge-base --is-ancestor "$BEFORE" "$SHA"; then
+                echo "verdict-audit: ${BEFORE} is not an ancestor of ${SHA}; rewritten, skipping"
+                exit 0
+              fi
+              base="$BEFORE"
+              head="$SHA"
+              ;;
+            *)
+              echo "verdict-audit: ${EVENT_NAME} has no landed range; nothing to audit"
+              exit 0
+              ;;
+          esac
+          python3 -m tools.fe9.verdict_audit --base "$base" --head "$head"
+
   # Cheap dumpless lane: replays the recorded drain24 gate defects
   # (DECISIONS row 285) against the real lane code. No build, no container.
   gate-fixtures:
