@@ -4,8 +4,12 @@
 The subsystem: how a unit moves between dispositions (REGISTERED, PARKED,
 AUTO, DEAD, UNCLAIMABLE, plus the pseudo-state UNCLAIMED and the C-frontier
 trap REGISTERED-with-toml_status-parked) under the repo's edit events, and
-which guards sit on each transition. Ground truth is the extraction report
-.audit/fsm/claim-lifecycle.md; the cited sources are the authority.
+which guards sit on each transition. Ground truth is the cited sources
+themselves: the ANCHORS table below names the line each guard is
+transcribed from, and it is the authority. (An earlier revision of this
+docstring named an extraction report at .audit/fsm/claim-lifecycle.md. That
+file was never committed, so no reader could check a claim against it; the
+anchors are the ground truth and the report does not exist.)
 
 Boundary (deliberate): byte-level tiling invariants — one owner per byte,
 whole-fragment absorption, carve-coverage gaps — are verified by the
@@ -30,6 +34,9 @@ Layers:
              must go RED, so a green run is known to be able to fail
   live       the real model load (tools.fe9.model.unit.load) on this
              tree: invariants hold on the committed config
+  join       park state's two renderings agree (tools.fe9.parkjoin): a
+             governed DECISIONS park row and a units.toml annotation, in
+             both directions, with per-state legitimacy markers
   traces     documented behaviors replayed end to end
   findings   reachable-but-ungoverned transitions, reported not weakened
   anchors    the cited source text still exists (drift detection)
@@ -53,8 +60,15 @@ from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.ids import Region
 from tools.fe9.model.language import parse_source
 
-LAYERS = ("closure", "agreement", "mutations", "live", "traces",
+LAYERS = ("closure", "agreement", "mutations", "live", "join", "traces",
           "findings", "anchors")
+
+# The join layer's enforcement switch. FINDINGS mode reports every park-state
+# mismatch and fails nothing, so the tree can be migrated before enforcement
+# lands; ENFORCE fails on any mismatch. The flip is one line and its history
+# is the migration: a join layer that cannot go red is not verification, so
+# JOIN_MUTATIONS below proves each direction can fail while this is False.
+JOIN_ENFORCED = False
 
 # ------------------------------------------------------------- universe
 # The model DOL: two code rows. .init 8 bytes, .text 32 bytes. Regions are
@@ -764,6 +778,86 @@ MUTATIONS = (
 )
 
 
+# The join layer's mutations. Each case is a synthetic ParkState and the set
+# of directions reconcile must report. A guard that stops firing shows up as
+# a case whose expected set does not match, so the join layer is known to be
+# able to go red while JOIN_ENFORCED is still False: a green that cannot fail
+# is not verification.
+#
+# report_stem keeps the full path, so a registered key's stem is
+# "main/<path without extension>" (ids.py:59-61).
+_JKEY = "game/a.s"
+_JSTEM = "main/game/a"
+_JANN = {"status": "parked", "reason": "the wall",
+         "evidence": "DECISIONS row 2 (park game/a.s)"}
+_JPROSE_ANN = {"status": "parked", "reason": "the wall",
+               "evidence": "DECISIONS rows (fleet g11 2026-10-15)"}
+
+
+def _jstate(rows=(), ann=(), keys=(_JKEY,), registered=(), prose=()):
+    from tools.fe9 import parkjoin
+    return parkjoin.ParkState(tuple(rows), dict(ann), frozenset(keys),
+                              frozenset(registered), tuple(prose))
+
+
+def _jrow(line, form, name, kind=""):
+    from tools.fe9 import parkjoin
+    return parkjoin.ParkRow(line, form, name, kind)
+
+
+JOIN_MUTATIONS = (
+    ("park-row-without-entry",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY)]),
+     {"row-without-entry"}),
+    ("entry-without-row",
+     lambda: _jstate(ann={_JKEY: _JANN}),
+     {"entry-without-row"}),
+    ("registered-trap",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY)],
+                     ann={_JKEY: _JANN}, registered=(_JSTEM,)),
+     {"registered-trap"}),
+    ("prose-park-of-auto",
+     lambda: _jstate(prose=[(2, f"PARKED {_JKEY} (104B .text)")]),
+     {"prose-park-of-AUTO"}),
+    ("prose-park-of-registered-is-not-shape-a",
+     lambda: _jstate(prose=[(2, f"PARKED {_JKEY} (104B .text)")],
+                     registered=(_JSTEM,)),
+     set()),
+    ("coexistence-mark-suppresses-both-directions",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(3, "mark", _JKEY, "coexistence")],
+                     ann={_JKEY: _JANN}, registered=(_JSTEM,)),
+     set()),
+    ("prose-era-mark-suppresses-the-entry-direction",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "prose-era")],
+                     ann={_JKEY: _JANN}),
+     set()),
+    ("fleet-evidence-mark-suppresses-the-entry-direction",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
+                     ann={_JKEY: _JPROSE_ANN}),
+     set()),
+    ("dangling-mark-suppresses-the-row-direction",
+     lambda: _jstate(rows=[_jrow(2, "park", "gone_fn"),
+                           _jrow(3, "mark", "gone_fn", "dangling")],
+                     keys=("game/a.s",)),
+     set()),
+    ("unpark-supersedes-a-park",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(5, "unpark", _JKEY)]),
+     set()),
+    ("ambiguous-row-is-credited-by-its-annotated-candidate",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
+                     ann={"game/fn_00000001.s": _JANN},
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     set()),
+    ("coexistence-mark-on-an-unregistered-key-does-not-clear-the-entry",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "coexistence")],
+                     ann={_JKEY: _JANN}),
+     {"entry-without-row"}),
+)
+
+
 def layer_mutations(res):
     caught_all = True
     for name, patch, expect_inv in MUTATIONS:
@@ -775,9 +869,56 @@ def layer_mutations(res):
         print(f"  {'caught' if caught else 'NOT CAUGHT'} {name} "
               f"(expected {expect_inv}{tail}")
         caught_all = caught_all and caught
-    n = len(MUTATIONS)
+    from tools.fe9 import parkjoin
+    for name, build, expect in JOIN_MUTATIONS:
+        got = {m.direction for m in parkjoin.reconcile(build())}
+        caught = got == expect
+        tail = (f", got {sorted(got)})" if got else ", nothing went red)")
+        print(f"  {'caught' if caught else 'NOT CAUGHT'} join:{name} "
+              f"(expected {sorted(expect) or 'clean'}{tail}")
+        caught_all = caught_all and caught
+    n = len(MUTATIONS) + len(JOIN_MUTATIONS)
     return caught_all, f"{n}/{n} mutations caught" if caught_all \
         else "a guard mutation went uncaught — the layer no longer guards it"
+
+
+# ------------------------------------------------------------- join
+
+def layer_join(res):
+    """Park state's two renderings agree, in both directions.
+
+    The DECISIONS row is the audit record and the units.toml entry is the
+    operational spine status and next read (lesson 24: a guard row does not
+    keep a key out of the AUTO backlog, only the entry does). Parking is
+    governed; every exit was ungoverned, and the writers that exist can write
+    one rendering alone. Row 1619 is the incident: one commit wrote the row
+    as ``park monster_80134E48`` and the entry as the full path, and a merge
+    dropped the entry while the row survived."""
+    from tools.fe9 import parkjoin
+
+    state = parkjoin.snapshot(REPO)
+    mismatches = parkjoin.reconcile(state)
+    counts = Counter(m.direction for m in mismatches)
+    res["join_mismatches"] = len(mismatches)
+    res["join_counts"] = dict(counts)
+    for m in mismatches:
+        print(f"  {m.direction}: {m.reason}")
+        print(f"      fix: {m.fix}")
+    parks = sum(1 for r in state.rows if r.form != "mark")
+    marks = sum(1 for r in state.rows if r.form == "mark")
+    parkish = sum(1 for e in state.annotations.values()
+                  if e.get("status") in ("parked", "partial"))
+    detail = (f"{parks} governed park rows, {marks} markers, "
+              f"{parkish} parked/partial entries: "
+              f"{len(mismatches)} mismatch(es)"
+              + (f" ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))})"
+                 if counts else ""))
+    if not JOIN_ENFORCED:
+        detail += ("; FINDINGS mode (JOIN_ENFORCED is False) — reported, not "
+                   "refused; JOIN_MUTATIONS proves each direction can fail")
+        return True, detail
+    return not mismatches, detail + ("; ENFORCE" if not mismatches
+                                     else "; ENFORCE refused the tree")
 
 
 # ---------------------------------------------------------- live
@@ -1169,8 +1310,8 @@ def main(argv=None):
     for layer in order:
         fn = {"closure": layer_closure, "agreement": layer_agreement,
               "mutations": layer_mutations, "live": layer_live,
-              "traces": layer_traces, "findings": layer_findings,
-              "anchors": layer_anchors}[layer]
+              "join": layer_join, "traces": layer_traces,
+              "findings": layer_findings, "anchors": layer_anchors}[layer]
         print(f"layer {layer}:")
         results[layer] = fn(res)
     print()

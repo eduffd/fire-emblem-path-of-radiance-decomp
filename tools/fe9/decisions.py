@@ -169,9 +169,10 @@ def field_errors(rows: tuple[Row, ...]) -> list[str]:
     return out
 
 
-def _what_column(r: Row) -> str:
-    """The what text: the first column that is not a bare date (57 rows
-    carry the date as its own leading column; the what follows it)."""
+def what_column(r: Row) -> str:
+    """The what text: the first column that is not a bare date (137 rows
+    carry the date as its own leading column; the what follows it). Public
+    because parkjoin reads park state out of the same column."""
     for c in r.columns:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c):
             return c
@@ -189,7 +190,7 @@ def near_dup_warnings(rows: tuple[Row, ...]) -> list[str]:
             continue
         words[r.line] = frozenset(
             w for w in re.split(r"[^0-9A-Za-z_]+",
-                                _what_column(r).lower()) if w)
+                                what_column(r).lower()) if w)
     seen = [r for r in rows if len(r.columns) == len(HEADER)]
     for i, a in enumerate(seen):
         for b in seen[i + 1:]:

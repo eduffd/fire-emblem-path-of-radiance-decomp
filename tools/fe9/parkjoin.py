@@ -1,0 +1,457 @@
+"""The one owner of park state's join.
+
+Park state has two renderings that must agree. A governed DECISIONS row is
+the audit record; a units.toml annotation is the operational spine that
+status and next read. Lesson 24 is the reason the second one exists: a
+DECISIONS guard row does not keep a key out of the AUTO backlog, only the
+parked entry does, so a park with no entry re-advertises the key.
+
+Parking is governed (``cite --park`` writes both renderings or neither).
+Every exit is ungoverned, and the writers that exist -- cite's append mode,
+the merge hooks, hand edits -- can write one rendering alone. Row 1619 is
+the incident: commit 9ab03d1e wrote the row as ``park monster_80134E48``
+and the annotation as ``["game/monster_80134E48.s"]``, two spellings of one
+unit at birth; merge 6226088f dropped the annotation against its first
+parent while the row survived, because no merge hook writes DECISIONS.
+Commit 77e46e61 dropped a units.toml park with no governed path at all.
+
+So the invariant is two-directional, not a presence key: a governed park
+row whose annotation is gone must be caught, and an annotation whose row is
+gone must be caught. Both directions run here over one typed resolver, and
+neither may redden a state that is legitimate. Legitimacy is per-state and
+carried by governed ``mark <kind> <key>`` rows (cite is their one writer),
+never by a frozen list of keys: a frozen list under-covers by one and rots
+as the tree changes.
+
+Pure and read-only. No tree writes and no command-line entry point: the
+operator surface is the claim-lifecycle checker's join layer, not a second
+command, so this module has no script tail for the invocation lane to
+collect.
+"""
+import re
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from pathlib import Path
+
+from tools.fe9.model.ids import report_stem
+
+# The governed marker kinds and the mismatch directions. Both are closed
+# tables, not prose: the checker parses the row forms against them.
+MARK_KINDS = ("coexistence", "dangling", "fleet-evidence", "prose-era")
+DIRECTIONS = ("row-without-entry", "entry-without-row", "registered-trap",
+              "prose-park-of-AUTO")
+
+# What counts as a park on the annotation side. "dead" is not: a dead unit
+# resolves to nothing by design (check.py:580-585) and owns no backlog slot.
+_PARK_STATUSES = ("parked", "partial")
+
+
+# A governed row. Trailing prose after the name is legal and ignored (the
+# resolver takes the first whitespace token); a leading bare date is legal
+# because the log carries dates as their own column on 137 rows.
+_PARK_FORM = re.compile(
+    r"^(?:[0-9]{4}-[0-9]{2}-[0-9]{2}\s+)?(park|unpark)\s+(\S+)(?:\s.*)?$")
+_MARK_FORM = re.compile(r"^mark\s+(\S+)\s+(\S+)$")
+# A fn- hex on a row's name: the fallback join key when the name is a bare
+# symbol rather than a path.
+_FN_HEX = re.compile(r"fn_([0-9A-Fa-f]{8})")
+# A prose park: the word PARKED/park followed by a unit path. Narrow on
+# purpose -- the loose form (any row mentioning "parked") matched 711 rows
+# on the live tree, the noise-hits failure mode the citation lane documents.
+# This form matches 16, three of them registered units.
+_PROSE_PARK = re.compile(
+    r"(?:^|[\s0-9])(?:PARKED|parked|park|parks)\s+([\w./+-]+\.(?:s|c))\b")
+_ROW_CITE = re.compile(r"\brows?\s+(\d+)")
+
+
+# ------------------------------------------------------------- resolution
+
+@dataclass(frozen=True)
+class Exact:
+    """The name is already a key."""
+    key: str
+
+
+@dataclass(frozen=True)
+class Normalized:
+    """The name is not a key; exactly one candidate is."""
+    name: str
+    key: str
+
+
+@dataclass(frozen=True)
+class Ambiguous:
+    """Several candidates carry the name's hex; none of them is the key."""
+    name: str
+    candidates: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Dangling:
+    """No key carries the name, and no fn- hex resolves it."""
+    name: str
+
+
+Resolution = Exact | Normalized | Ambiguous | Dangling
+
+
+def resolve(name: str, keys: Iterable[str]) -> Resolution:
+    """A park row's unit name -> the key it parks.
+
+    The row carries the name as written, and the log wrote it every way the
+    hand knew: a full path, a bare symbol, a family name with the symbol
+    appended, an extension that moved from .c to .s. Normalization is
+    ordered and deterministic, so two surfaces reading one row get one key.
+    ``report_stem`` keeps the full path (main/game/foo), so a short name
+    never matches a registered stem: the result is always a full splits key
+    or no key at all."""
+    known = set(keys)
+    tok = name.split()[0]
+    base = re.sub(r"\.(s|c)$", "", tok)
+    for stem in (tok, base):
+        for prefix in ("", "game/"):
+            for cand in (stem, prefix + stem,
+                         prefix + stem + ".s", prefix + stem + ".c"):
+                if cand in known:
+                    return Exact(cand) if cand == name \
+                        else Normalized(name, cand)
+    m = _FN_HEX.search(name)
+    if m:
+        hexed = m.group(1).upper()
+        hits = tuple(sorted(k for k in known if hexed in k.upper()))
+        if len(hits) == 1:
+            return Normalized(name, hits[0])
+        if hits:
+            return Ambiguous(name, hits)
+    return Dangling(name)
+
+
+def targets_of(res: Resolution) -> tuple[str, ...]:
+    """The keys a resolution reaches. An ambiguous row reaches every
+    candidate: it parks *a* unit whose name carries that hex, and refusing
+    to credit it redds rows whose candidates are all registered."""
+    if isinstance(res, Ambiguous):
+        return res.candidates
+    if isinstance(res, (Exact, Normalized)):
+        return (res.key,)
+    return ()
+
+
+# --------------------------------------------------------- governed rows
+
+@dataclass(frozen=True)
+class ParkRow:
+    """One governed park-state row: its line, form, name, and (for a mark)
+    its kind. ``line`` is the DECISIONS row number; row N is line N."""
+    line: int
+    form: str
+    name: str
+    kind: str = ""
+
+
+def parse_rows(rows: Iterable[tuple[int, str]]) -> tuple[ParkRow, ...]:
+    """The governed park-state rows in a log, as (line, what-text) pairs.
+
+    A row outside the grammar is not park state and is skipped: prose about
+    parking is a record, not a rendering. An unrecognized mark kind is
+    skipped too, which fails safe -- a typo'd kind legitimizes nothing, so
+    the join stays red rather than going green on a misspelling."""
+    out = []
+    for line, what in rows:
+        m = _PARK_FORM.match(what)
+        if m:
+            out.append(ParkRow(line, m.group(1), m.group(2)))
+            continue
+        m = _MARK_FORM.match(what)
+        if m and m.group(1) in MARK_KINDS:
+            out.append(ParkRow(line, "mark", m.group(2), m.group(1)))
+    return tuple(out)
+
+
+def marks(rows: Iterable[ParkRow]) -> dict[str, frozenset[str]]:
+    """Marker kind -> the names it governs. One owner of the marker grammar,
+    so the checker and cite cannot disagree about what a mark means."""
+    out: dict[str, set[str]] = {k: set() for k in MARK_KINDS}
+    for r in rows:
+        if r.form == "mark":
+            out[r.kind].add(r.name)
+    return {k: frozenset(v) for k, v in out.items()}
+
+
+def prose_parks(rows: Iterable[tuple[int, str]]) -> tuple[tuple[int, str], ...]:
+    """(line, what-text) for the log rows that park a unit in prose. The
+    governed grammar comes first, so a governed row is never also prose."""
+    out = []
+    for line, what in rows:
+        if _PARK_FORM.match(what) or _MARK_FORM.match(what):
+            continue
+        if _PROSE_PARK.search(what):
+            out.append((line, what))
+    return tuple(out)
+
+
+# ------------------------------------------------------------- the state
+
+@dataclass(frozen=True)
+class ParkState:
+    """Park state's inputs, gathered once by ``snapshot``. ``keys`` is the
+    resolver's universe (splits keys plus annotation keys); ``registered``
+    is report stems, the form configure.py's objects carry; ``prose`` is the
+    non-governed rows the shape-(a) guard reads."""
+    rows: tuple[ParkRow, ...]
+    annotations: Mapping[str, Mapping[str, object]]
+    keys: frozenset[str]
+    registered: frozenset[str]
+    prose: tuple[tuple[int, str], ...] = ()
+
+    def marked(self, kind: str, name: str) -> bool:
+        return name in marks(self.rows)[kind]
+
+    def is_registered(self, key: str) -> bool:
+        return str(report_stem(key)) in self.registered
+
+    def legitimate(self, marked: Mapping[str, frozenset[str]],
+                   direction: str, key: str, name: str) -> bool:
+        """Whether a governed marker makes this state legitimate. ``name`` is
+        a row's name as written (the dangling direction is about a name, not
+        a key); ``key`` is an annotation's key.
+
+        ``coexistence`` answers the entry direction too, but only for a
+        registered key. Lesson 24's harm is a key re-advertising into the
+        AUTO backlog, and a registered key never does: its annotation is a
+        wall record beside a unit that builds, so the coexistence mark is
+        the whole answer and the entry's own evidence column already carries
+        the prose history. For an unregistered key it is not, and
+        prose-era/fleet-evidence must say what the state is."""
+        if direction == "row-without-entry":
+            return name in marked["dangling"]
+        if direction == "registered-trap":
+            return key in marked["coexistence"]
+        if direction == "entry-without-row":
+            return (key in marked["prose-era"]
+                    or key in marked["fleet-evidence"]
+                    or (key in marked["coexistence"]
+                        and self.is_registered(key)))
+        return False
+
+
+def snapshot(root: Path, registered: Iterable[str] | None = None) -> ParkState:
+    """Read park state's inputs from the tree. Read-only: this function
+    writes nothing, and no caller may write through it. ``registered`` is
+    injectable so a caller that already built the configure config does not
+    build it twice."""
+    from tools.fe9 import decisions
+    from tools.fe9.model import parse
+
+    root = Path(root)
+    log = [(r.line, decisions.what_column(r)) for r in decisions.load(root)]
+    ann = parse.load_annotations(root)
+    splits = frozenset(parse.read_splits(root / "config/GFEE01/splits.txt"))
+    if registered is None:
+        registered = parse.registered_sources()
+    return ParkState(parse_rows(log), ann, splits | frozenset(ann),
+                     frozenset(registered), prose_parks(log))
+
+
+# ----------------------------------------------------------- mismatches
+
+@dataclass(frozen=True)
+class Mismatch:
+    """One disagreement between the two renderings, named by direction.
+
+    ``direction`` is one of DIRECTIONS; ``key`` is the unit the mismatch is
+    about (a row's name as written when it resolves to no key); ``row`` and
+    ``entry`` are the renderings that exist, None for the one that does not;
+    ``reason`` is the measured fact and ``fix`` the governed command."""
+    direction: str
+    key: str
+    row: int | None
+    entry: str | None
+    reason: str
+    fix: str
+
+
+def _covers(state: ParkState) -> dict[str, list[tuple[int, str]]]:
+    """key -> [(line, form)] for every park/unpark event that reaches it. A
+    later ``unpark`` for the same key supersedes an earlier ``park``: that
+    ordering is what makes the governed exit close the row direction instead
+    of opening it forever."""
+    out: dict[str, list[tuple[int, str]]] = {}
+    for r in state.rows:
+        if r.form == "mark":
+            continue
+        for key in targets_of(resolve(r.name, state.keys)):
+            out.setdefault(key, []).append((r.line, r.form))
+    return out
+
+
+def reconcile(state: ParkState) -> list[Mismatch]:
+    """Every disagreement between the log and the annotations, in both
+    directions. Deterministic order: rows by line, then annotations by key.
+
+    A state carrying a governed marker is legitimate and is not a mismatch.
+    Each marker says what is true of that state and nothing more:
+    ``coexistence`` is a registered unit that also carries an annotation,
+    ``fleet-evidence`` is an entry whose evidence is a fleet run with no row
+    to cite (writing one would be a false record), ``prose-era`` is an entry
+    whose park history predates the governed form, ``dangling`` is a row
+    whose name is not a key. None of them fabricates a citation."""
+    marked = marks(state.rows)
+    covers = _covers(state)
+    out: list[Mismatch] = []
+
+    # Direction 1: a governed park row with no annotation. Two shapes -- the
+    # row's name resolves to nothing, and the row resolves to a key whose
+    # entry is gone (row 1619's mechanism, and lesson 24's re-advertisement).
+    for r in sorted((r for r in state.rows if r.form == "park"),
+                    key=lambda r: r.line):
+        res = resolve(r.name, state.keys)
+        targets = targets_of(res)
+        events = [e for key in targets for e in covers.get(key, ())]
+        exited = any(form == "unpark" and line > r.line
+                     for line, form in events)
+        if any(key in state.annotations for key in targets) or exited:
+            continue
+        if not targets:
+            if state.legitimate(marked, "row-without-entry", r.name, r.name):
+                continue
+            out.append(Mismatch(
+                "row-without-entry", r.name, r.line, None,
+                f"row {r.line} parks {r.name!r}, which is no longer a "
+                f"splits or annotation key",
+                f"python3 -m tools.fe9.porcelain.cite --mark dangling "
+                f"{r.name} --reason <why the unit is gone>"))
+            continue
+        spelled = ", ".join(targets)
+        out.append(Mismatch(
+            "row-without-entry", r.name, r.line, None,
+            f"row {r.line} parks {r.name!r}, which resolves to {spelled}, "
+            f"and none of them carries a units.toml entry"
+            + (" (the row's name is ambiguous)"
+               if isinstance(res, Ambiguous) else ""),
+            "python3 -m tools.fe9.porcelain.cite --park <key> --reason "
+            "<the wall> to write the missing entry, or --unpark <key> "
+            "--reason <why the park ended> to record the exit"))
+
+    # Directions 2 and 3: an annotation with no governed park row, and an
+    # annotation on a unit configure.py still registers.
+    for key in sorted(state.annotations):
+        entry = state.annotations[key]
+        if entry.get("status") not in _PARK_STATUSES:
+            continue
+        events = covers.get(key, ())
+        park_lines = [line for line, form in events if form == "park"]
+        unpark_lines = [line for line, form in events if form == "unpark"]
+        exited = bool(unpark_lines) and (
+            not park_lines or max(unpark_lines) > max(park_lines))
+        if not park_lines and not exited:
+            if state.legitimate(marked, "entry-without-row", key, key):
+                continue
+            cited = _cited_rows(entry)
+            out.append(Mismatch(
+                "entry-without-row", key, None, key,
+                f"units.toml [{key}] carries status="
+                f"{entry.get('status')!r} and no governed park row"
+                + (f"; its evidence cites row {cited}" if cited
+                   else "; its evidence cites no row at all"),
+                f"python3 -m tools.fe9.porcelain.cite --mark prose-era {key} "
+                f"--reason <where the park history lives>, or --mark "
+                f"fleet-evidence {key} when the evidence is a fleet run with "
+                f"no row to cite, or --unpark {key} --reason <why the park "
+                f"ended>"))
+        if not state.is_registered(key):
+            continue
+        if state.legitimate(marked, "registered-trap", key, key):
+            continue
+        out.append(Mismatch(
+            "registered-trap", key,
+            max(park_lines) if park_lines else None, key,
+            f"units.toml [{key}] carries status="
+            f"{entry.get('status')!r} while configure.py registers it: the "
+            f"entry reads as parked on a unit that builds",
+            f"python3 -m tools.fe9.porcelain.cite --mark coexistence {key} "
+            f"--reason <why the annotation stands on a registered unit>, or "
+            f"--unpark {key} --reason <why the park ended>"))
+
+    # Direction 4: a prose park of an AUTO key with no entry. Lesson 24's
+    # shape -- the row records the park, the backlog keeps advertising the
+    # key, and no layer saw it. Zero live on the migrated tree; the guard
+    # exists because the shape was repaired by hand once and nothing stops
+    # it coming back. A registered key is not in the backlog, so a prose
+    # park of one is a wall record and stays out of this direction.
+    for line, what in state.prose:
+        for key in sorted(k for k in _prose_targets(what, state.keys)
+                          if k not in state.annotations
+                          and not state.is_registered(k)):
+            out.append(Mismatch(
+                "prose-park-of-AUTO", key, line, None,
+                f"row {line} parks {key!r} in prose and the key carries no "
+                f"units.toml entry, so status and next re-advertise it "
+                f"(lesson 24)",
+                f"python3 -m tools.fe9.porcelain.cite --park {key} "
+                f"--reason <the wall the row names>"))
+    return out
+
+
+def mark_refusal(state: ParkState, kind: str, name: str) -> str | None:
+    """Why ``mark <kind> <name>`` would be a false record, or None when the
+    tree says it is true.
+
+    A marker is an audit claim, so cite refuses one the tree contradicts. A
+    mark that legitimizes nothing is not a record: it is noise that turns the
+    join green on a state nobody checked, which is the failure the whole
+    redesign exists to remove."""
+    if kind not in MARK_KINDS:
+        return (f"{kind!r} is not one of {', '.join(MARK_KINDS)}")
+    entry = state.annotations.get(name)
+    if kind == "dangling":
+        res = resolve(name, state.keys)
+        if isinstance(res, (Exact, Normalized)):
+            return (f"{name!r} resolves to {getattr(res, 'key', '?')}, so it "
+                    f"is a key and not a dangling name")
+        return None
+    if entry is None:
+        return (f"units.toml has no [{name}] entry, so a {kind} mark has "
+                f"nothing to attest")
+    if kind == "coexistence":
+        if not state.is_registered(name):
+            return (f"{name!r} is not registered in configure.py, so there "
+                    f"is no coexistence to mark")
+        return None
+    if kind == "fleet-evidence":
+        if _cited_rows(entry):
+            return (f"{name!r}'s evidence cites row "
+                    f"{_cited_rows(entry)}, so fleet-evidence would deny a "
+                    f"citation the entry carries")
+        return None
+    # prose-era: the park history lives in rows written before the governed
+    # form existed. The threshold is measured, not declared: the first
+    # governed park row in this log.
+    first = min((r.line for r in state.rows if r.form == "park"), default=None)
+    cited = [int(x) for x in _cited_rows(entry).split(", ") if x]
+    if first is None:
+        return ("the log carries no governed park row, so every entry is "
+                "prose-era and the marker would say nothing")
+    late = [c for c in cited if c >= first]
+    if late:
+        return (f"{name!r}'s evidence cites row {', '.join(map(str, late))}, "
+                f"at or after the first governed park row ({first}), so its "
+                f"history is not prose-era")
+    return None
+
+
+def _cited_rows(entry: Mapping[str, object]) -> str:
+    """The row numbers an entry's evidence cites, or "" when it cites none.
+    A fleet-run evidence string names a run, not a row; citing one would be
+    a false record, which is why ``fleet-evidence`` exists."""
+    return ", ".join(sorted(set(_ROW_CITE.findall(
+        str(entry.get("evidence", "")))), key=int))
+
+
+def _prose_targets(what: str, keys: Iterable[str]) -> list[str]:
+    """The keys a prose park row names, resolved the way a governed row's
+    name is."""
+    out = []
+    for m in _PROSE_PARK.finditer(what):
+        out.extend(targets_of(resolve(m.group(1), keys)))
+    return out
