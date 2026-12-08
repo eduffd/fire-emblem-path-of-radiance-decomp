@@ -28,6 +28,23 @@
  * fn_80122000; all 20 referenced symbols exist in config/GFEE01/symbols.txt.
  * Retry lever: an mwcc source shape that keeps a dead RMW store before an
  * unconditional full overwrite, then re-probe wall B (it may vanish with A).
+ *
+ * FIED-12B worker 5 (2026-12-08) probe of fn_8011DDCC ONLY (bounded, one
+ * spelling, .fleet/scratch/ddcc_probe/probe.c): the volatile-RMW lever
+ * *(volatile unsigned short*)&lbl_80367A58 &= ~0x80; SOLVES wall A on this
+ * function - the object reaches the DOL's exact size 0x10C (268B / 67 words)
+ * and reproduces the lhz / rlwinm 25,23 / sth triple at 8011DE98-DEA0 word for
+ * word (probe words 51-53 == DOL). Wall B is NOT solved and is the remaining
+ * blocker: the prologue register allocation diverges (ours counter=r29 /
+ * walker=r30 with li r31,0 + mr r31,r29 vs DOL counter=r30 / walker=r29 with
+ * li r30,0 + mr r31,r30 + mr r29,r28), 17 of 67 words aligned, the residue
+ * being register colour plus reloc-slot noise. fn_8011DED8 was NOT probed (its
+ * original is non-volatile per the wall-A note above; a volatile RMW there
+ * would add a reload). Next lever for a future wave: an mwcc source shape that
+ * lands the DOL's counter=r30 / walker=r29 allocation on both loops - the
+ * wall-C class from fn_8011D4C8 (row 1777) measured the same loop-position
+ * emission-order divergence and found eight source shapes invariant, so this
+ * is the hard register-allocation class, not a spelling miss.
  */
 /* Flip of game/monster_8011DCDC.s band .text 0x8011DDCC-0x8011E12C. */
 
