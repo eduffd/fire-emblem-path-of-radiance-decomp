@@ -45,3 +45,20 @@ A commit touching build inputs (`src/`, `include/`, `config/GFEE01/*`, `configur
 - `DECISIONS.tsv` rows are identities (row N = line N; never renumber or delete; repoint a rotten citation in place; appends go through `cite`). `docs/lessons.tsv` is the lesson log. Read both for grounding before revisiting scaffolding decisions.
 - Matching loop: split → write C → `configure.py` → `ninja` → `dol_check.py --relink`. Symbols live in `config/GFEE01/symbols.txt`; non-derivable unit facts live in `config/GFEE01/units.toml` (grammar: `tools/fe9/model/parse.py`).
 - Delete an alias rather than keep a second way to run one command.
+
+## Rules and enforcement
+
+Each rule names what makes it impossible to skip. A rule with no
+enforcement is a repeat waiting to happen: fix it at the highest level
+in the same change. Drop a row once the mistake can't happen.
+
+| Rule | Enforcement |
+|---|---|
+| Text-IO names its encoding; writes pass `newline=""` | encoding-fixtures lane: HOOK_CHECKS + CI lint; the live case fails naming the site and the fix |
+| A printed `python3 -m tools.fe9.X` resolves | invocation lane in `cli --check`: commit-time + CI; the error names the module that answers |
+| Guard state machines verified after touching `commits.py`/`gate.py`/`check_gate.py`/`seal.py`/`check.py`/`model/` | `formal` CI job: all five checkers on every PR |
+| `HOOK_CHECKS` is the only lane list | no copy exists; the docstring points at the table |
+| A `Verdict:` trailer is one physical line | commit-msg refusal names the stray line and the grammar (lesson 41) |
+| Landed history is never amended | fold guard: a same-message amend folding new content into a `pass` HEAD is refused (lesson 37) |
+| The pin moves only behind a fresh relink PASS | seal-pin model (rows 84/1054-1055) + the commit-msg pin lanes |
+| Never commit a dump, `extracted/`, `.firecrawl/`, or an `orig` symlink | `inputs.is_never_stage` refuses the staged path before anything else (row 113) |
