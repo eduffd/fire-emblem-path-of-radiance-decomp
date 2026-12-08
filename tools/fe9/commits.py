@@ -743,6 +743,16 @@ def hook(root: Path, msg_file: str) -> int:
     message = Path(msg_file).read_text(encoding="utf-8")
     verdict = parse(message)
     if verdict is None:
+        stray = [line for line in message.splitlines()
+                 if line.startswith(f"{TRAILER_KEY}:")]
+        if stray:
+            print(f"commit-msg hook: a Verdict: line is not one of "
+                  f"the two one-line forms (lesson 41: a wrapped "
+                  f"trailer is not a trailer): {stray[0]!r}\n"
+                  f"    fix: one physical line - `Verdict: pass "
+                  f"(<evidence>)` or `Verdict: wip <reason>`",
+                  file=sys.stderr)
+            return 1
         print("commit-msg hook: staged build inputs with no verdict\n"
               f"    fix: {NO_VERDICT_FIX}", file=sys.stderr)
         return 1
