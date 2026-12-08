@@ -729,7 +729,7 @@ game/item_80026678.s:
 game/fn_80026770.c:
 	.text       start:0x80026770 end:0x800267A0
 
-game/item_800267A0.s:
+game/item_800267A0.c:
 	.text       start:0x800267A0 end:0x80026994
 
 game/fn_80026994.c:
