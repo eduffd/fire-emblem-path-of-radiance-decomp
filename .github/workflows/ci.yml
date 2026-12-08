@@ -120,6 +120,13 @@ jobs:
       - name: Lesson citation fixtures
         run: python3 -m tools.fe9.lesson_fixtures
 
+      # The cp1252/UTF-8 class: every text-IO site names its
+      # encoding, and the stdio pin plus the 0x9d capture replay
+      # under a hostile code page (0dab4699 truncated DECISIONS,
+      # 50223f9f turned configure.py to CRLF).
+      - name: Text-IO encoding fixtures
+        run: python3 -m tools.fe9.encoding_fixtures
+
       # Verbatim-duplicate rows are a hard error (a re-paste is not a
       # re-run: a re-run differs in evidence) and the dedupe lever's
       # plan/apply-citers pair is replayed on synthetic logs.

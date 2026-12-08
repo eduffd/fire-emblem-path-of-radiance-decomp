@@ -56,7 +56,7 @@ def _surface(root: Path) -> tuple[str, list[str], list[str]]:
     """The tree state a `--help` must not change: tracked/untracked paths,
     the fleet worktree names, and the evidence dir names."""
     st = subprocess.run(["git", "status", "--porcelain"], cwd=str(root),
-                        capture_output=True, text=True, check=False)
+                        capture_output=True, text=True, check=False, encoding="utf-8", errors="replace")
     def names(rel: str) -> list[str]:
         d = root / rel
         return sorted(x.name for x in d.iterdir()) if d.is_dir() else []
@@ -176,7 +176,7 @@ def check_help(root: Path = ROOT) -> int:
     bad = []
     for label, argv in _commands(root):
         r = subprocess.run(argv, cwd=str(root), capture_output=True,
-                           text=True, check=False, timeout=60)
+                           text=True, check=False, timeout=60, encoding="utf-8", errors="replace")
         if r.returncode != 0:
             tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
             bad.append(f"RED  {label} --help exits {r.returncode}: "

@@ -81,7 +81,7 @@ def _sha1_mismatch_case(tmp: Path) -> tuple[bool, str]:
 
 def _corrupt_case(tmp: Path) -> tuple[bool, str]:
     p = _write(tmp, "gate")
-    p.write_text("{not json")
+    p.write_text("{not json", encoding="utf-8", newline="")
     ok, why = receipt.attest(p)
     if ok or "does not parse" not in why:
         return False, f"RED  corrupt: unparseable receipt accepted: {why!r}"
@@ -89,7 +89,7 @@ def _corrupt_case(tmp: Path) -> tuple[bool, str]:
     data = receipt.load(p2)
     data["schema"] = "receipt/v9"
     import json
-    p2.write_text(json.dumps(data))
+    p2.write_text(json.dumps(data), encoding="utf-8", newline="")
     ok2, why2 = receipt.attest(p2)
     if ok2 or "receipt/v9" not in why2:
         return False, f"RED  corrupt: foreign schema accepted: {why2!r}"
@@ -180,7 +180,7 @@ def run() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     verdict = "receipt-fixtures GREEN" if ok else "receipt-fixtures RED"
     say(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"receipt-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 

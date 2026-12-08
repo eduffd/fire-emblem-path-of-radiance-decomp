@@ -83,7 +83,7 @@ def parse(path: Path):
     Blocks must tile contiguously; gap_names lists emitted content between
     blocks (data labels, .4byte runs) that no block owns.
     """
-    lines = path.read_text().splitlines()
+    lines = path.read_text(encoding="utf-8").splitlines()
     blocks = []
     cur_sect = None
     hdr = None  # (section, vma, size, line_idx)
@@ -144,7 +144,7 @@ def block_text(lines, b):
 def check_symbols(lines, blocks):
     """Every external name referenced by the given blocks has a row."""
     rows = set()
-    for line in SYMBOLS.read_text().splitlines():
+    for line in SYMBOLS.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^(\w+) = ", line)
         if m:
             rows.add(m.group(1))
@@ -170,7 +170,7 @@ def claim_line(section: str, start: int, end: int) -> str:
 
 def find_claim(unit_path: str):
     """(splits lines, header idx, region rows) for one unit block."""
-    text = SPLITS.read_text().splitlines()
+    text = SPLITS.read_text(encoding="utf-8").splitlines()
     hdr_re = re.compile(r"^" + re.escape(unit_path) + r":$")
     hits = [i for i, line in enumerate(text) if hdr_re.match(line)]
     if len(hits) != 1:
@@ -526,12 +526,12 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if residual is not None:
-        frag.write_text("\n".join(residual) + "\n")
+        frag.write_text("\n".join(residual) + "\n", encoding="utf-8", newline="")
         print(f"\nwrote         {frag}  (residual {len(blocks) - 1} blocks)")
     else:
         tail_file = REPO / "src" / tail_path
-        tail_file.write_text("\n".join(tail) + "\n")
-        frag.write_text("\n".join(head) + "\n")
+        tail_file.write_text("\n".join(tail) + "\n", encoding="utf-8", newline="")
+        frag.write_text("\n".join(head) + "\n", encoding="utf-8", newline="")
         print(f"\nwrote         {frag} and {tail_file}")
 
     if args.apply_config:
@@ -549,11 +549,11 @@ def apply_splits(text, hdr_i, rows_txt):
                              or text[j].startswith("#")):
         j += 1
     text[hdr_i:j] = ["\n".join(rows_txt)]
-    SPLITS.write_text("\n".join(text) + "\n")
+    SPLITS.write_text("\n".join(text) + "\n", encoding="utf-8", newline="")
 
 
 def apply_configure(c_rel, unit_path, before, tail_rel=None):
-    text = CONFIGURE.read_text().splitlines()
+    text = CONFIGURE.read_text(encoding="utf-8").splitlines()
     anchor = f'Object(Matching, "{unit_path}"),'
     hits = [i for i, line in enumerate(text) if anchor in line]
     if len(hits) != 1:
@@ -564,7 +564,7 @@ def apply_configure(c_rel, unit_path, before, tail_rel=None):
     if tail_rel is not None:
         new.append(f'                Object(Matching, "{tail_rel}"),')
     text[at:at] = new
-    CONFIGURE.write_text("\n".join(text) + "\n")
+    CONFIGURE.write_text("\n".join(text) + "\n", encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":

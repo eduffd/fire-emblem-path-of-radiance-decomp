@@ -187,7 +187,7 @@ def load_symbols(path):
     """name -> (section, vma, size) for symbols in a symbols.txt."""
     by_name = {}
     seen = {}
-    for lineno, line in enumerate(path.read_text().splitlines(), start=1):
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         s = line.strip()
         if not s or s.startswith("#"):
             continue
@@ -386,7 +386,7 @@ def write_diff_artifact(path, argv_str, dol_sha, obj_sha, obj_name, total,
     for nm, vma, size, lines in fns:
         body.append(f"=== {nm} {vma:08X} ({size}B)")
         body.extend(lines)
-    path.write_text("\n".join(header + body) + "\n")
+    path.write_text("\n".join(header + body) + "\n", encoding="utf-8", newline="")
 
 
 def main(argv=None):

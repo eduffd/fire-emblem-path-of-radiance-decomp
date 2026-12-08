@@ -37,7 +37,7 @@ class Report:
 
     @classmethod
     def load(cls, path: Path) -> "Report":
-        data = json.loads(Path(path).read_text())
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
         if not (isinstance(data, dict) and isinstance(data.get("measures"), dict)
                 and isinstance(data.get("units"), list)):
             observed = sorted(data) if isinstance(data, dict) else type(data).__name__

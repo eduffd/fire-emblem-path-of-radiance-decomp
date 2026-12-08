@@ -548,7 +548,7 @@ def lessons(root: Path) -> dict[int, str]:
     path = root / LESSONS
     if not path.exists():
         return {}
-    lines = path.read_text(errors="replace").split("\n")
+    lines = path.read_text(errors="replace", encoding="utf-8").split("\n")
     if lines and lines[-1] == "":
         lines.pop()
     return {i: line for i, line in enumerate(lines, 1) if line.strip()}
@@ -740,7 +740,7 @@ def merge_driver(argv: list[str]) -> int:
         seen.add(r)
     header = (ours_text if trunk is ours else theirs_text).splitlines()[0]
     ours_path.write_text(header + "\n" + "\n".join(trunk + new) + "\n",
-                         encoding="utf-8")
+                         encoding="utf-8", newline="")
     print(f"merge-driver: trunk {len(trunk)} rows, {len(new)} appended "
           f"(offset {offset:+d})", file=sys.stderr)
     return 0
@@ -835,7 +835,7 @@ def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
         p = root / rel
         if not p.is_file() or p.read_text(encoding="utf-8") == expected:
             continue
-        p.write_text(expected, encoding="utf-8")
+        p.write_text(expected, encoding="utf-8", newline="")
         _git(root, "add", rel)
         rewritten.append(rel)
     return rewritten
@@ -901,7 +901,7 @@ def merge_post(root: Path) -> int:
     edited = False
     if (verdict := parse(head_msg)) and verdict[0] == "pass":
         msg_file.write_text(head_msg.rstrip("\n") + "\n"
-                            + _MERGE_POST_MARKER + "\n", encoding="utf-8")
+                            + _MERGE_POST_MARKER + "\n", encoding="utf-8", newline="")
         edited = True
         r = _git(root, "commit", "--amend", "-F", str(msg_file), "--quiet")
     else:
@@ -1053,7 +1053,7 @@ def apply_citers(root: Path, rows: tuple[Row, ...]) -> int:
         new = _mapped_text(text, drop_map, shift)
         if new == text:
             continue
-        p.write_text(new, encoding="utf-8")
+        p.write_text(new, encoding="utf-8", newline="")
         _git(root, "add", rel)
         written.append(rel)
     for rel in written:

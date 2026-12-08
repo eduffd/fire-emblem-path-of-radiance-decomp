@@ -44,7 +44,7 @@ def section_for(addr, sections):
 def main():
     sections = dol_sections(DOL)
     rows = []
-    with SYMBOLS.open() as f:
+    with SYMBOLS.open(encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith("//"):
@@ -74,7 +74,7 @@ def main():
                 print(f"warning: {name} at {addr:08X} outside all DOL sections")
 
     rows.sort(key=lambda r: r["address"])
-    with OUT.open("w", newline="") as f:
+    with OUT.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["address", "size", "end", "section", "name", "placeholder"])
         writer.writeheader()
         writer.writerows(rows)

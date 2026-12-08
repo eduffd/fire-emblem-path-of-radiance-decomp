@@ -231,7 +231,7 @@ def _refresh(root: Path,
                 changed.append(name)
                 file_changed = True
         if write and file_changed:
-            path.write_text(text, encoding="utf-8")
+            path.write_text(text, encoding="utf-8", newline="")
     return changed, skipped, total, current
 
 

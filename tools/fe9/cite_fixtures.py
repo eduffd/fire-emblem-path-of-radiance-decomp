@@ -58,16 +58,16 @@ def _root(tmp: Path, name: str = "r", *, registered: bool = False,
     root = tmp / name
     (root / "config/GFEE01").mkdir(parents=True)
     (root / "DECISIONS.tsv").write_text(
-        f"{HEADER}\n{ROW2}\n{ROW3}\n")
+        f"{HEADER}\n{ROW2}\n{ROW3}\n", encoding="utf-8", newline="")
     cfg = "libs = [\n"
     if registered:
         cfg += f'    Object(Matching, "{UNIT}"),\n'
     cfg += "]\n"
-    (root / "configure.py").write_text(cfg)
+    (root / "configure.py").write_text(cfg, encoding="utf-8", newline="")
     units = ""
     if pre_entry:
         units = f'["{UNIT}"]\nstatus = "partial"\nevidence = "DECISIONS row 2"\n'
-    (root / "config/GFEE01/units.toml").write_text(units)
+    (root / "config/GFEE01/units.toml").write_text(units, encoding="utf-8", newline="")
     return root
 
 
@@ -93,13 +93,13 @@ def _load_rows(text: str) -> tuple[decisions.Row, ...]:
 
 def _tab_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "tab")
-    before = (root / "DECISIONS.tsv").read_text()
+    before = (root / "DECISIONS.tsv").read_text(encoding="utf-8")
     try:
         cite.append(root, "what\twith tab", "why", "ev")
         return False, "RED  append-tab: a tab in a field was accepted"
     except cite.CiteRefused:
         pass
-    if (root / "DECISIONS.tsv").read_text() != before:
+    if (root / "DECISIONS.tsv").read_text(encoding="utf-8") != before:
         return False, "RED  append-tab: the refused append wrote anyway"
     return True, ("ok   append-tab: refused with nothing written (the "
                   "column-separator class)")
@@ -120,11 +120,11 @@ def _possessive_case(tmp: Path) -> tuple[bool, str]:
 
 def _suggest_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "suggest")
-    before = (root / "DECISIONS.tsv").read_text()
+    before = (root / "DECISIONS.tsv").read_text(encoding="utf-8")
     rows = cite.suggest(root, "float-dance wall carve")
     if not rows or rows[0].line != 2:
         return False, f"RED  suggest: top hit {[r.line for r in rows]}"
-    if (root / "DECISIONS.tsv").read_text() != before:
+    if (root / "DECISIONS.tsv").read_text(encoding="utf-8") != before:
         return False, "RED  suggest: the read-only mode wrote"
     if len(rows) > 3:
         return False, "RED  suggest: more than top-3 returned"
@@ -158,16 +158,16 @@ def _park_case(tmp: Path) -> tuple[bool, str]:
 
 def _park_registered_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "reg", registered=True)
-    d_before = (root / "DECISIONS.tsv").read_text()
-    u_before = (root / "config/GFEE01/units.toml").read_text()
+    d_before = (root / "DECISIONS.tsv").read_text(encoding="utf-8")
+    u_before = (root / "config/GFEE01/units.toml").read_text(encoding="utf-8")
     try:
         cite.park(root, UNIT, "reason", "ev")
         return False, "RED  park-registered: a REGISTERED unit parked"
     except cite.CiteRefused as e:
         if "C-frontier" not in str(e):
             return False, f"RED  park-registered: wrong refusal: {e}"
-    if (root / "DECISIONS.tsv").read_text() != d_before or \
-            (root / "config/GFEE01/units.toml").read_text() != u_before:
+    if (root / "DECISIONS.tsv").read_text(encoding="utf-8") != d_before or \
+            (root / "config/GFEE01/units.toml").read_text(encoding="utf-8") != u_before:
         return False, "RED  park-registered: the refusal wrote anyway"
     return True, ("ok   park-registered: REGISTERED + parked refused at "
                   "the write site (C-frontier trap)")
@@ -280,7 +280,7 @@ def run() -> int:
     verdict = "cite-fixtures GREEN" if ok else "cite-fixtures RED"
     lines.append(verdict)
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"cite-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 

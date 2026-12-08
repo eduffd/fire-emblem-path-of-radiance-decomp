@@ -42,7 +42,7 @@ def emit(code: int, **extra) -> int:
 
 def _git(root: Path, *args: str) -> str | None:
     r = subprocess.run(["git", *args], cwd=str(root), capture_output=True,
-                       text=True, check=False)
+                       text=True, check=False, encoding="utf-8", errors="replace")
     return r.stdout if r.returncode == 0 else None
 
 

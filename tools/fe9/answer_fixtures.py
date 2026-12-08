@@ -36,7 +36,7 @@ REPO = Path(__file__).resolve().parents[2]
 def _table_modules() -> list[tuple[str, str]]:
     out = []
     for p in sorted((REPO / "tools/fe9").glob("*.py")):
-        src = p.read_text()
+        src = p.read_text(encoding="utf-8")
         if answer.main_body(src) and re.search(r"^ANSWER_TABLE\s*=", src, re.M):
             out.append((p.stem, src))
     return out
@@ -50,7 +50,7 @@ def _completeness_case() -> tuple[bool, str]:
     for stem, _ in _table_modules():
         mod = importlib.import_module(f"tools.fe9.{stem}")
         table = mod.ANSWER_TABLE
-        src = (REPO / "tools/fe9" / f"{stem}.py").read_text()
+        src = (REPO / "tools/fe9" / f"{stem}.py").read_text(encoding="utf-8")
         exits = answer.collect_exits(answer.main_body(src))
         missing = exits - set(table)
         if missing:
@@ -112,7 +112,7 @@ def _replay_1128_case() -> tuple[bool, str]:
         [sys.executable, "-m", "tools.fe9.shape_check", "/tmp/nope.o",
          "game/fn_80037814.c"],
         cwd=str(REPO), capture_output=True, text=True, check=False,
-        timeout=60)
+        timeout=60, encoding="utf-8", errors="replace")
     if r.returncode != 2:
         return False, f"RED  replay-1128: exit {r.returncode}, expected 2"
     if not r.stdout.strip():
@@ -146,7 +146,7 @@ def run() -> int:
         say(text)
     verdict = "answer-fixtures GREEN" if ok else "answer-fixtures RED"
     say(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"answer-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 

@@ -97,12 +97,12 @@ def _root(tmp: Path, splits: str | None = None, symbols: str | None = None,
     for rel, text in ((SPLITS, splits), (SYMBOLS, symbols),
                       (CONFIG, config), (UNITS, units)):
         if text is not None:
-            (tmp / rel).write_text(text)
+            (tmp / rel).write_text(text, encoding="utf-8", newline="")
     if frag is not None:
         src, body = frag
         path = tmp / "src" / src
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(body)
+        path.write_text(body, encoding="utf-8", newline="")
     return tmp
 
 
@@ -157,7 +157,7 @@ def check_symbols():
 
 
 def check_config():
-    live = (REPO / CONFIG).read_text()
+    live = (REPO / CONFIG).read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as d:
         root = _root(Path(d), config=_cfg(hash="0" * 40))
         errors = check.config_yml_check(root)
@@ -213,19 +213,19 @@ def check_checkfile():
         errors = check.build_sha1_check(root)
         _require(any(CHECKFILE_PATH in e and "missing" in e for e in errors),
                  f"an absent pin was accepted: {errors}")
-        pin.write_text("junk not a line\n")
+        pin.write_text("junk not a line\n", encoding="utf-8", newline="")
         errors = check.build_sha1_check(root)
         _require(any("not '<sha1>  <path>'" in e for e in errors),
                  f"a malformed pin was accepted: {errors}")
-        pin.write_text(f"{dump_sha}  {CHECKFILE_TARGET}\n")
+        pin.write_text(f"{dump_sha}  {CHECKFILE_TARGET}\n", encoding="utf-8", newline="")
         errors = check.build_sha1_check(root)
         _require(any(dump_sha in e and "row 84" in e for e in errors),
                  f"the unreachable orig-dump pin was accepted: {errors}")
-        pin.write_text(f"{'0' * 40}  {CHECKFILE_TARGET}\n")
+        pin.write_text(f"{'0' * 40}  {CHECKFILE_TARGET}\n", encoding="utf-8", newline="")
         errors = check.build_sha1_check(root)
         _require(any("40 zeros" in e for e in errors),
                  f"a zero pin was accepted: {errors}")
-        pin.write_text(f"{'1' * 40}  {CHECKFILE_TARGET}\n")
+        pin.write_text(f"{'1' * 40}  {CHECKFILE_TARGET}\n", encoding="utf-8", newline="")
         _require(not check.build_sha1_check(root),
                  f"a perfect pin on a root with no build dir was refused: "
                  f"{check.build_sha1_check(root)}")
@@ -337,10 +337,10 @@ def check_identity():
 def _mutated_configure(tmp: Path, old: str, new: str):
     """configure.py with one exact edit, loaded from tmp under its own name
     so the live module stays cached and untouched."""
-    src = (REPO / "configure.py").read_text()
+    src = (REPO / "configure.py").read_text(encoding="utf-8")
     _require(old in src, f"configure.py no longer contains {old!r}")
     path = tmp / "configure_mutated.py"
-    path.write_text(src.replace(old, new, 1))
+    path.write_text(src.replace(old, new, 1), encoding="utf-8", newline="")
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
     spec = importlib.util.spec_from_file_location("configure_mutated", path)
@@ -452,7 +452,7 @@ def check_ctors():
         _require(any(".sdata" in e and "no split row" in e for e in errors),
                  f"an unclaimed .sdata block was not flagged: {errors}")
 
-    live_splits = (REPO / SPLITS).read_text()
+    live_splits = (REPO / SPLITS).read_text(encoding="utf-8")
     splits = parse_splits_text(live_splits, SPLITS)
     errors, summary = check.carve_coverage_check(
         REPO, splits, _live_config())
@@ -492,7 +492,7 @@ def check_obj():
         (build / "obj").mkdir(parents=True)
         (build / "config.json").write_text(json.dumps(
             {"units": [{"object": f"build/GFEE01/obj/unit{i}.o"}
-                       for i in range(3)]}))
+                       for i in range(3)]}), encoding="utf-8", newline="")
         (build / "obj" / "unit0.o").write_bytes(b"\0")
         err = check.obj_reference_error(root)
         _require(err is not None and "does NOT re-split" in err
@@ -520,7 +520,7 @@ def check_vintage():
 
     from tools.fe9 import vintage
 
-    raw = tomllib.loads((REPO / UNITS).read_text())
+    raw = tomllib.loads((REPO / UNITS).read_text(encoding="utf-8"))
     g = raw.get("vintage", {}).get("canary")
     _require(g is not None, "units.toml lost [vintage.canary]")
     for field in ("source", "mw_version", "expected_sha1"):
@@ -600,13 +600,13 @@ def run(names=None):
         ok_all = ok_all and ok
         line = f"{'GREEN' if ok else 'RED'}  {name}: {msg}"
         print(line)
-        (ev / f"fixture-{name}.txt").write_text(msg + "\n")
+        (ev / f"fixture-{name}.txt").write_text(msg + "\n", encoding="utf-8", newline="")
         summary.append(line)
     ran = ", ".join(name for name, _ in fixtures)
     verdict = (f"check-fixtures GREEN {len(fixtures)}/{len(fixtures)}: {ran}"
                if ok_all else f"check-fixtures RED: {ran}")
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n", encoding="utf-8", newline="")
     print(f"evidence: {ev.relative_to(REPO)}")
     return 0 if ok_all else 1
 

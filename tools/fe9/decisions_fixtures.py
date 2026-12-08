@@ -87,9 +87,9 @@ def _plan_repo(tmp: Path) -> Path:
     ]
     text = "what\twhy\tevidence\tresult\n" + "\n".join(
         "\t".join(r) for r in rows) + "\n"
-    (root / decisions.DECISIONS).write_text(text)
+    (root / decisions.DECISIONS).write_text(text, encoding="utf-8", newline="")
     (root / "docs" / "note.md").write_text(
-        "per row 5 and row 7 the key stays asm\n")
+        "per row 5 and row 7 the key stays asm\n", encoding="utf-8", newline="")
     return root
 
 
@@ -112,7 +112,7 @@ def _apply_case(tmp: Path) -> tuple[bool, str]:
     root = _plan_repo(tmp)
     log_before = (root / decisions.DECISIONS).read_bytes()
     rc = decisions.apply_citers(root, decisions.load(root))
-    note = (root / "docs" / "note.md").read_text()
+    note = (root / "docs" / "note.md").read_text(encoding="utf-8")
     if rc != 0 or "row 4 and row 5" not in note:
         return False, f"RED  apply: rc {rc}, note reads: {note!r}"
     if (root / decisions.DECISIONS).read_bytes() != log_before:
@@ -152,7 +152,7 @@ def run() -> int:
         subprocess.run(["rm", "-rf", str(tmp)], check=False)
     verdict = "decisions-fixtures GREEN" if ok else "decisions-fixtures RED"
     say(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"decisions-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 

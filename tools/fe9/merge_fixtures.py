@@ -46,7 +46,7 @@ def _clean_env() -> dict[str, str]:
 
 def _lab_run(root: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(root), capture_output=True,
-                          text=True, check=False, env=_clean_env())
+                          text=True, check=False, env=_clean_env(), encoding="utf-8", errors="replace")
 
 
 def _lab_repo(tmp: Path) -> Path:
@@ -60,31 +60,31 @@ def _lab_repo(tmp: Path) -> Path:
         _lab_row("2026-10-01", "fn_80001000 landed", "base two"),
         _lab_row("2026-10-02", "fn_80002000 landed", "base three"),
         _lab_row("2026-10-03", "fn_80003000 landed", "base four"),
-    ]) + "\n")
-    (root / "docs" / "a.md").write_text("See row 4 for the fn_80003000 recipe.\n")
-    (root / ".gitattributes").write_text("DECISIONS.tsv merge=decisions\n")
+    ]) + "\n", encoding="utf-8", newline="")
+    (root / "docs" / "a.md").write_text("See row 4 for the fn_80003000 recipe.\n", encoding="utf-8", newline="")
+    (root / ".gitattributes").write_text("DECISIONS.tsv merge=decisions\n", encoding="utf-8", newline="")
     _lab_run(root, "init", "-q", "-b", "main")
     _lab_run(root, "config", "user.email", "lab@example.invalid")
     _lab_run(root, "config", "user.name", "merge lab")
     _lab_run(root, "add", "-A")
     _lab_run(root, "commit", "-qm", "base")
     _lab_run(root, "checkout", "-qb", "side")
-    with (root / DECISIONS).open("a") as f:
+    with (root / DECISIONS).open("a", encoding="utf-8", newline="") as f:
         f.write(_lab_row("2026-10-21", "fn_8000AAAA landed", "side five"))
         f.write("\n")
         f.write(_lab_row("2026-10-21", "fn_8000CCCC landed",
                          "row 5's recipe for fn_8000AAAA"))
         f.write("\n")
     (root / "docs" / "side.md").write_text(
-        "See row 5 for the fn_8000AAAA recipe.\n")
+        "See row 5 for the fn_8000AAAA recipe.\n", encoding="utf-8", newline="")
     _lab_run(root, "add", "-A")
     _lab_run(root, "commit", "-qm", "side rows")
     _lab_run(root, "checkout", "-q", "main")
-    with (root / DECISIONS).open("a") as f:
+    with (root / DECISIONS).open("a", encoding="utf-8", newline="") as f:
         f.write(_lab_row("2026-10-21", "fn_8000BBBB landed", "main five"))
         f.write("\n")
     (root / "docs" / "main.md").write_text(
-        "See row 5 for the fn_8000BBBB recipe.\n")
+        "See row 5 for the fn_8000BBBB recipe.\n", encoding="utf-8", newline="")
     _lab_run(root, "add", "-A")
     _lab_run(root, "commit", "-qm", "main row")
     return root
@@ -129,7 +129,7 @@ def _hostile_case() -> tuple[bool, str]:
         _lab_run(victim, "init", "-q", "-b", "main")
         _lab_run(victim, "config", "user.email", "victim@example.invalid")
         _lab_run(victim, "config", "user.name", "victim")
-        (victim / "work").write_text("live worktree state\n")
+        (victim / "work").write_text("live worktree state\n", encoding="utf-8", newline="")
         _lab_run(victim, "add", "-A")
         _lab_run(victim, "commit", "-qm", "victim work")
         before = _lab_state(victim)
@@ -166,7 +166,7 @@ def _lab_install(tmp: Path, root: Path) -> None:
     driver = tmp / "driver.sh"
     driver.write_text(f'#!/bin/sh\nexec env PYTHONPATH="{_REPO}" '
                       f'"{sys.executable}" -m tools.fe9.decisions '
-                      f'merge-driver "$@"\n')
+                      f'merge-driver "$@"\n', encoding="utf-8", newline="")
     driver.chmod(0o755)
     hooks = tmp / "hooks"
     hooks.mkdir(exist_ok=True)
@@ -175,7 +175,7 @@ def _lab_install(tmp: Path, root: Path) -> None:
         h = hooks / name
         h.write_text(f'#!/bin/sh\nexec env PYTHONPATH="{_REPO}" '
                      f'"{sys.executable}" -m tools.fe9.decisions '
-                     f'{entry}\n')
+                     f'{entry}\n', encoding="utf-8", newline="")
         h.chmod(0o755)
     _lab_run(root, "config", "merge.decisions.driver",
              f"{driver.as_posix()} %O %A %B %L %P")
@@ -197,9 +197,9 @@ def _lab_merged(root: Path, label: str) -> str:
         assert unit in texts[line - 2], (
             f"{label}: line {line} is {texts[line - 2][:60]!r}, want {unit}")
     assert "row 6's recipe" in texts[5], f"{label}: row 7 cites {texts[5][:80]!r}"
-    side = (root / "docs" / "side.md").read_text()
+    side = (root / "docs" / "side.md").read_text(encoding="utf-8")
     assert "row 6" in side and "fn_8000AAAA" in side, f"{label}: {side!r}"
-    assert "row 5" in (root / "docs" / "main.md").read_text(), label
+    assert "row 5" in (root / "docs" / "main.md").read_text(encoding="utf-8"), label
     dirty = _lab_run(root, "status", "--porcelain").stdout.strip()
     assert not dirty, f"{label}: merge left uncommitted changes: {dirty}"
     errs = _lab_errors(root)
@@ -231,9 +231,9 @@ def run() -> int:
                 # Control first: the old manual union resolution, no
                 # driver and no hooks: ours' rows then theirs' rows.
                 _lab_run(root, "merge", "--no-commit", "main")
-                kept = [line for line in (root / DECISIONS).read_text().splitlines()
+                kept = [line for line in (root / DECISIONS).read_text(encoding="utf-8").splitlines()
                         if not line.startswith(("<<<<<<<", "=======", ">>>>>>>"))]
-                (root / DECISIONS).write_text("\n".join(kept) + "\n")
+                (root / DECISIONS).write_text("\n".join(kept) + "\n", encoding="utf-8", newline="")
                 _lab_run(root, "add", DECISIONS)
                 errs = _lab_errors(root)
                 _lab_run(root, "merge", "--abort")
@@ -270,10 +270,10 @@ def run() -> int:
     host_ok, host_text = _hostile_case()
     ok = ok and host_ok
     say(host_text)
-    (ev / "hook-env-replay.txt").write_text(host_text + "\n")
+    (ev / "hook-env-replay.txt").write_text(host_text + "\n", encoding="utf-8", newline="")
     verdict = "merge-fixtures GREEN" if ok else "merge-fixtures RED"
     say(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"merge-fixtures evidence: {ev.relative_to(_REPO)}")
     return 0 if ok else 1
 

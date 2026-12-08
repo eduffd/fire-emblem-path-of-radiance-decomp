@@ -45,7 +45,7 @@ class DispatchPolicy:
         if not path.exists():
             raise PolicyError(f"no {POLICY_PATH}: the dispatch policy is a "
                               f"repo fact, not a prompt; restore it")
-        return parse(path.read_text(), POLICY_PATH)
+        return parse(path.read_text(encoding="utf-8"), POLICY_PATH)
 
 
 @dataclass(frozen=True)
@@ -131,7 +131,7 @@ def load_routes(path: Path) -> Routes:
     the optional effort, env, slot_prefix. JSON is accepted for a .json
     file; nothing here is ever committed."""
     try:
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         raw = json.loads(text) if path.suffix == ".json" else tomllib.loads(text)
     except OSError as e:
         raise PolicyError(f"cannot read routes {path}: {e}") from e

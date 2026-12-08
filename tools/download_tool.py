@@ -135,7 +135,7 @@ def wibo_linux_aarch64(tag: str, output: Path) -> None:
     output.write_text(
         "#!/bin/sh\n"
         'exec /usr/bin/FEX "$(dirname "$0")/wibo-x86_64" "$@"\n'
-    )
+    , encoding="utf-8", newline="")
     output.chmod(0o755)
 
 

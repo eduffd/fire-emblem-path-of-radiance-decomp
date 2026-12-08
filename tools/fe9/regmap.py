@@ -76,7 +76,7 @@ def _sym_starts(lo, hi):
     """Known function starts inside [lo, hi): {vma: (name, size)}."""
     out = {}
     try:
-        text = (REPO / "config/GFEE01/symbols.txt").read_text(errors="replace")
+        text = (REPO / "config/GFEE01/symbols.txt").read_text(errors="replace", encoding="utf-8")
     except OSError:
         return out
     for line in text.splitlines():

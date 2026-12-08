@@ -79,9 +79,9 @@ def _present_case() -> tuple[bool, str]:
 def _seq_case(tmp: Path) -> tuple[bool, str]:
     root = tmp / "repo"
     (root / "docs").mkdir(parents=True)
-    lines = (REPO / decisions.LESSONS).read_text().split("\n")
+    lines = (REPO / decisions.LESSONS).read_text(encoding="utf-8").split("\n")
     lines[0], lines[1] = lines[1], lines[0]
-    (root / decisions.LESSONS).write_text("\n".join(lines))
+    (root / decisions.LESSONS).write_text("\n".join(lines), encoding="utf-8", newline="")
     errs = decisions.lesson_errors(root, ())
     hit = _named(errs, "line 1", "carries seq")
     if hit is None:
@@ -122,7 +122,7 @@ def run() -> int:
         subprocess.run(["rm", "-rf", str(tmp)], check=False)
     verdict = "lesson-fixtures GREEN" if ok else "lesson-fixtures RED"
     say(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"lesson-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 

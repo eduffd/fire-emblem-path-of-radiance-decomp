@@ -149,8 +149,8 @@ def _state_resolve_case(tmp: Path) -> tuple[bool, str]:
 def _synthetic(tmp: Path, name: str = "next") -> Path:
     root = tmp / name
     (root / "config/GFEE01").mkdir(parents=True)
-    (root / "config/GFEE01/splits.txt").write_text(SPLITS)
-    (root / "config/GFEE01/units.toml").write_text(UNITS)
+    (root / "config/GFEE01/splits.txt").write_text(SPLITS, encoding="utf-8", newline="")
+    (root / "config/GFEE01/units.toml").write_text(UNITS, encoding="utf-8", newline="")
     return root
 
 
@@ -270,12 +270,12 @@ def _git_repo(tmp: Path, name: str) -> tuple[Path, object]:
 
     def git(*a: str, check: bool = True) -> subprocess.CompletedProcess:
         return subprocess.run(["git", "-C", str(root), *a],
-                              capture_output=True, text=True, check=check)
+                              capture_output=True, text=True, check=check, encoding="utf-8", errors="replace")
 
     git("init", "-q", "-b", "main")
     git("config", "user.email", "fx@example.invalid")
     git("config", "user.name", "fx")
-    (root / "a.txt").write_text("one\n")
+    (root / "a.txt").write_text("one\n", encoding="utf-8", newline="")
     git("add", "a.txt")
     git("commit", "-q", "-m", "base")
     return root, git
@@ -283,8 +283,8 @@ def _git_repo(tmp: Path, name: str) -> tuple[Path, object]:
 
 def _bank_salvage_case(tmp: Path) -> tuple[bool, str]:
     root, git = _git_repo(tmp, "bank")
-    (root / "a.txt").write_text("two\n")
-    (root / "scratch.txt").write_text("untracked\n")
+    (root / "a.txt").write_text("two\n", encoding="utf-8", newline="")
+    (root / "scratch.txt").write_text("untracked\n", encoding="utf-8", newline="")
     rc = bank.run(root, "fixture stop bound")
     if rc != 0:
         return False, f"RED  bank-salvage: rc {rc}"
@@ -313,7 +313,7 @@ def _bank_clean_case(tmp: Path) -> tuple[bool, str]:
 
 def _bank_merge_case(tmp: Path) -> tuple[bool, str]:
     root, _git = _git_repo(tmp, "bank-merge")
-    (root / ".git" / "MERGE_HEAD").write_text("0" * 40 + "\n")
+    (root / ".git" / "MERGE_HEAD").write_text("0" * 40 + "\n", encoding="utf-8", newline="")
     if bank.run(root, "mid merge") != 2:
         return False, "RED  bank-merge: a merge in progress did not refuse"
     subj = _git("log", "-1", "--format=%s").stdout
@@ -326,10 +326,10 @@ def _bank_merge_case(tmp: Path) -> tuple[bool, str]:
 def _repair_conflict_case(tmp: Path) -> tuple[bool, str]:
     root, git = _git_repo(tmp, "repair")
     git("checkout", "-q", "-b", "side")
-    (root / "a.txt").write_text("side\n")
+    (root / "a.txt").write_text("side\n", encoding="utf-8", newline="")
     git("commit", "-q", "-am", "side edit")
     git("checkout", "-q", "main")
-    (root / "a.txt").write_text("main\n")
+    (root / "a.txt").write_text("main\n", encoding="utf-8", newline="")
     git("commit", "-q", "-am", "main edit")
     r = git("merge", "side", check=False)
     if r.returncode == 0:
@@ -425,7 +425,7 @@ def _run_scrubbed() -> int:
     lines.append(verdict)
     print(verdict)
     (ev / "summary.txt").write_text("\n".join(lines) + "\n",
-                                    encoding="utf-8")
+                                    encoding="utf-8", newline="")
     print(f"porcelain-fixtures evidence: {ev.relative_to(REPO)}")
     return 0 if ok else 1
 
@@ -435,7 +435,7 @@ def _land_compose_case(tmp: Path) -> tuple[bool, str]:
     root, git = _git_repo(tmp, "land-compose")
     rp = receipt.write(root, "gate", exit=0, verdict="pass",
                        evidence="lane-7.txt", detail="fx gate run")
-    (root / "b.txt").write_text("staged work\n")
+    (root / "b.txt").write_text("staged work\n", encoding="utf-8", newline="")
     git("add", "b.txt")
     pre = git("rev-parse", "HEAD").stdout.strip()
     rc = land.run(root, message="fx: staged work lands",
@@ -466,7 +466,7 @@ def _land_refusals_case(tmp: Path) -> tuple[bool, str]:
     pre = git("rev-parse", "HEAD").stdout.strip()
 
     def staged() -> None:
-        (root / "c.txt").write_text("work\n")
+        (root / "c.txt").write_text("work\n", encoding="utf-8", newline="")
         git("add", "c.txt")
 
     def head_moved() -> bool:

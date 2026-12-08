@@ -210,6 +210,9 @@ HOOK_CHECKS = (
     Check("lesson-fixtures",
           (sys.executable, "-m", "tools.fe9.lesson_fixtures"),
           "fix the lesson citation the fixture names"),
+    Check("encoding-fixtures",
+          (sys.executable, "-m", "tools.fe9.encoding_fixtures"),
+          "fix the text-IO site the lane names"),
     Check("decisions-fixtures",
           (sys.executable, "-m", "tools.fe9.decisions_fixtures"),
           "fix the duplicate-row case the fixture names"),
@@ -416,7 +419,7 @@ def _naming_records(root: Path, sha: str) -> list[str]:
         if not f.is_file():
             continue
         try:
-            text = f.read_text(errors="replace")
+            text = f.read_text(errors="replace", encoding="utf-8")
         except OSError:
             continue
         if _record_names(text, sha):
@@ -521,7 +524,7 @@ def pin_evidence_error(root: Path, evidence: str,
             if not f.is_file():
                 continue
             try:
-                text = f.read_text(errors="replace")
+                text = f.read_text(errors="replace", encoding="utf-8")
             except OSError:
                 continue
             if not any(m in text for m in _EVIDENCE_MARKERS):
@@ -880,7 +883,7 @@ def land(root: Path, branch: str) -> int:
     for sha in picks:
         subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
         msgfile.write_text(_git(root, "log", "-1", "--format=%B", sha).stdout,
-                           encoding="utf-8")
+                           encoding="utf-8", newline="")
         r = _git(root, "cherry-pick", "-n", sha)
         if r.returncode != 0:
             print(f"land: cherry-pick of {sha[:8]} ({subject}) did not "

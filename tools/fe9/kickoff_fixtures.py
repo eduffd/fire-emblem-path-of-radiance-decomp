@@ -68,7 +68,7 @@ class Case:
     def setup(self, cap: int = 4) -> None:
         d = self.root / "config/GFEE01"
         d.mkdir(parents=True, exist_ok=True)
-        (d / "dispatch.toml").write_text(POLICY.format(cap=cap))
+        (d / "dispatch.toml").write_text(POLICY.format(cap=cap), encoding="utf-8", newline="")
         # the kickoff receipt records the head it ran at: the case root
         # is a repo by the time the verb runs
         import os
@@ -87,7 +87,7 @@ class Case:
     def routes(self, **kw) -> Path:
         p = self.root / "routes.toml"
         p.write_text(ROUTES.format(**{"model": "deepseek-v4", "slots": 3,
-                                      **kw}))
+                                      **kw}), encoding="utf-8", newline="")
         return p
 
     def cleanup(self) -> None:
@@ -214,7 +214,7 @@ def _fx_default() -> tuple[bool, str]:
                f"no routes anywhere did not refuse: rc {rc}, {err[:200]}")
         (case.home / ".fe9").mkdir(parents=True)
         (case.home / ".fe9/routes.toml").write_text(
-            ROUTES.format(model="deepseek-v4", slots=3))
+            ROUTES.format(model="deepseek-v4", slots=3), encoding="utf-8", newline="")
         rc, out, err = _run(case)
         _check(problems, rc == 0,
                f"the conventional path was not picked up: {err or out[:200]}")
@@ -258,13 +258,13 @@ def run_fixtures(names: list[str] | None = None) -> int:
         ok, text = CASES[name]()
         all_ok = all_ok and ok
         summary.append(f"{'GREEN' if ok else 'RED'}  {name}")
-        (ev / f"case-{name}.txt").write_text(text + "\n")
+        (ev / f"case-{name}.txt").write_text(text + "\n", encoding="utf-8", newline="")
         print(f"{name}: {text}")
     verdict = ("GREEN: the kickoff standing prompt renders from policy "
                "+ routes and refuses an over-cap topology"
                if all_ok else "RED: a kickoff render regressed")
     print(verdict + f"  evidence: {ev.relative_to(REPO)}")
-    (ev / "summary.txt").write_text("\n".join(summary) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8", newline="")
     return 0 if all_ok else 1
 
 

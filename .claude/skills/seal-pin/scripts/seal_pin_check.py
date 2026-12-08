@@ -382,7 +382,7 @@ def payload_sweep(report, vmod=None, dol_bytes=b"DOL-BYTES-A"):
                 root = Path(d)
                 if pin_text is not None:
                     (root / "config/GFEE01").mkdir(parents=True)
-                    (root / "config/GFEE01/build.sha1").write_text(pin_text)
+                    (root / "config/GFEE01/build.sha1").write_text(pin_text, encoding="utf-8", newline="")
                 if dol_present:
                     (root / "build/GFEE01").mkdir(parents=True)
                     (root / "build/GFEE01/main.dol").write_bytes(dol_bytes)
@@ -671,9 +671,9 @@ def configure_sweep(report):
             root = Path(d)
             (root / "config/GFEE01").mkdir(parents=True)
             if with_yml:
-                (root / "config/GFEE01/config.yml").write_text(_CFG)
+                (root / "config/GFEE01/config.yml").write_text(_CFG, encoding="utf-8", newline="")
             if pin_exists:
-                (root / "config/GFEE01/build.sha1").write_text(text)
+                (root / "config/GFEE01/build.sha1").write_text(text, encoding="utf-8", newline="")
             dead = (DUMP_SHA,) if with_yml else ()
             want = model_configure(pin_exists, text, dead)
             got = classify_configure(check_mod.build_sha1_check(root))
@@ -823,7 +823,7 @@ def run_live(report):
     pin_text = None
     if pin_path.exists():
         checked += 1
-        pin_text = pin_path.read_text()
+        pin_text = pin_path.read_text(encoding="utf-8")
         if spec_grammar(pin_text) != model_grammar(pin_text) or \
                 spec_grammar(pin_text) != real_grammar(parse_mod, pin_text):
             report.append("live pin disagrees with the grammar spec")
@@ -882,11 +882,11 @@ def run_live(report):
 def _load_mutated(tmp, rel, old, new, name):
     """One exact edit applied to a module, loaded from tmp under its own
     name (the tiling_check pattern): the live module stays cached."""
-    src = (REPO / rel).read_text()
+    src = (REPO / rel).read_text(encoding="utf-8")
     if old not in src:
         return None
     path = tmp / f"{name}.py"
-    path.write_text(src.replace(old, new, 1))
+    path.write_text(src.replace(old, new, 1), encoding="utf-8", newline="")
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

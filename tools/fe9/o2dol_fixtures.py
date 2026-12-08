@@ -87,7 +87,7 @@ def case_artifact():
             art, "python3 tools/o2dol.py fn.o --diff-out diff.txt",
             "d" * 40, "o" * 40, "fn.o", ndiff, NWORDS,
             [("fn_80046424", BASE_VMA, len(OBJ), lines)])
-        head = art.read_text().splitlines()
+        head = art.read_text(encoding="utf-8").splitlines()
     assert "argv: python3 tools/o2dol.py fn.o --diff-out diff.txt" in head
     assert f"dol sha1: {'d' * 40} (orig/GFEE01/sys/main.dol)" in head
     assert f"object sha1: {'o' * 40} (fn.o)" in head
@@ -184,7 +184,7 @@ def run_fixtures() -> int:
                "RED: a diff listing or total regressed to the row-690 shape")
     lines.append(verdict)
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     return 0 if ok else 1
 
 

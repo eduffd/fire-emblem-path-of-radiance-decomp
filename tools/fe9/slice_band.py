@@ -121,12 +121,12 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if residual is not None:
-        frag.write_text("\n".join(residual) + "\n")
+        frag.write_text("\n".join(residual) + "\n", encoding="utf-8", newline="")
         print(f"\nwrote         {frag}  (residual {len(blocks) - len(sel)} blocks)")
     else:
         tail_file = REPO / "src" / tail_path
-        tail_file.write_text("\n".join(tail) + "\n")
-        frag.write_text("\n".join(head) + "\n")
+        tail_file.write_text("\n".join(tail) + "\n", encoding="utf-8", newline="")
+        frag.write_text("\n".join(head) + "\n", encoding="utf-8", newline="")
         print(f"\nwrote         {frag} and {tail_file}")
 
     if args.apply_config:

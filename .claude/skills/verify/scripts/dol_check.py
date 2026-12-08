@@ -206,7 +206,7 @@ def relink(out):
                 ["ninja", "-C", str(ROOT), "build/GFEE01/config.json"],
                 ["ninja", "-C", str(ROOT), "build/GFEE01/main.dol"]):
         out.append(f"$ {' '.join(cmd)}")
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if r.stdout.strip():
             out.append(r.stdout.strip())
         if r.stderr.strip():
@@ -242,8 +242,8 @@ def main():
 
     EVIDENCE.mkdir(exist_ok=True)
     text = "\n".join(out) + "\n"
-    (EVIDENCE / f"dol-check-{time.strftime('%Y%m%d-%H%M%S')}.txt").write_text(text)
-    (EVIDENCE / "latest.txt").write_text(text)
+    (EVIDENCE / f"dol-check-{time.strftime('%Y%m%d-%H%M%S')}.txt").write_text(text, encoding="utf-8", newline="")
+    (EVIDENCE / "latest.txt").write_text(text, encoding="utf-8", newline="")
     print(text)
     sys.exit(code)
 
