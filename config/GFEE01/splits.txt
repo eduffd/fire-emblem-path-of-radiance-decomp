@@ -2158,7 +2158,7 @@ game/fn_8007485C.c:
 game/fn_80074864.c:
 	.text       start:0x80074864 end:0x8007486C
 
-game/gutil_80074864.s:
+game/gutil_80074864.c:
 	.text       start:0x8007486C end:0x80074A28
 
 game/fn_80074A28.c:
@@ -2167,7 +2167,7 @@ game/fn_80074A28.c:
 game/fn_80074A30.c:
 	.text       start:0x80074A30 end:0x80074A38
 
-game/gutil_80074A30.s:
+game/gutil_80074A30.c:
 	.text       start:0x80074A38 end:0x80074ADC
 
 game/fn_80074ADC.c:
