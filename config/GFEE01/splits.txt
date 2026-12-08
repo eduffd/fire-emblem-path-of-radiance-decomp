@@ -5232,7 +5232,13 @@ game/fn_8012690C.c:
 	.text       start:0x8012690C end:0x80126944
 
 game/monster_8012688C.s:
-	.text       start:0x80126944 end:0x80126C90
+	.text       start:0x80126944 end:0x80126C44
+
+game/fn_80126C44.c:
+	.text       start:0x80126C44 end:0x80126C54
+
+game/fn_80126C54.c:
+	.text       start:0x80126C54 end:0x80126C90
 
 game/fn_80126C90.c:
 	.text       start:0x80126C90 end:0x80126CB4
