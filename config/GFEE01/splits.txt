@@ -5167,8 +5167,11 @@ game/fn_8011D79C.c:
 game/fn_8011D87C.c:
 	.text       start:0x8011D87C end:0x8011D908
 
-game/monster_8011D484_a1.s:
-	.text       start:0x8011D908 end:0x8011DB48
+game/fn_8011D908.c:
+	.text       start:0x8011D908 end:0x8011DA48
+
+game/fn_8011DA48.c:
+	.text       start:0x8011DA48 end:0x8011DB48
 
 game/fn_8011DB48.c:
 	.text       start:0x8011DB48 end:0x8011DCB4
