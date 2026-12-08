@@ -5150,7 +5150,25 @@ game/fn_8011D484.c:
 	.text       start:0x8011D484 end:0x8011D4C8
 
 game/monster_8011D484.s:
-	.text       start:0x8011D4C8 end:0x8011DB48
+	.text       start:0x8011D4C8 end:0x8011D5EC
+
+game/fn_8011D5EC.c:
+	.text       start:0x8011D5EC end:0x8011D650
+
+game/fn_8011D650.c:
+	.text       start:0x8011D650 end:0x8011D6F4
+
+game/fn_8011D6F4.c:
+	.text       start:0x8011D6F4 end:0x8011D79C
+
+game/fn_8011D79C.c:
+	.text       start:0x8011D79C end:0x8011D87C
+
+game/fn_8011D87C.c:
+	.text       start:0x8011D87C end:0x8011D908
+
+game/monster_8011D484_a1.s:
+	.text       start:0x8011D908 end:0x8011DB48
 
 game/fn_8011DB48.c:
 	.text       start:0x8011DB48 end:0x8011DCB4
