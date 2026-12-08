@@ -39,7 +39,9 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            the restore recipe instead of surfacing later, unnamed
   vintage  a pin both candidates compile identically (the P7 incident) was
            prose-only since pass 2 V6; the refusal is a pure verdict, so
-           equal SHA-1s exit 2 named with no toolchain on the lane
+           equal SHA-1s exit 2 named with no toolchain on the lane. The
+           candidate grammar is proved the same pure way, and the compiler
+           gate names an absent build/compilers instead of crashing (0259ff91)
 
 Each case asserts the live tree is clean too, so a stricter check cannot
 be shipped while the real config fails it.
@@ -547,20 +549,34 @@ def check_vintage():
     import configure
 
     config = configure.build_config(configure.parser.parse_args([]))
-    mw, _, label = vintage._candidate_vintage(REPO, config, "GC/2.5")
+    # The candidate grammar is pure (no compiler, no filesystem), so the lane
+    # proves it unconditionally. The compiler gate is the other half: it must
+    # name an absent or empty build/compilers, not .iterdir() into a missing
+    # directory - the past CI RED (0259ff91) was exactly that crash. Both
+    # proofs are toolchain-free, so both run here on synthetic roots.
+    mw, _, label = vintage._candidate_grammar(config, "GC/2.5")
     _require(mw == "GC/2.5" and label == "GC/2.5 + game flags",
              f"a bare mw_version did not resolve to the game flags: "
              f"{mw} {label}")
     try:
-        vintage._candidate_vintage(REPO, config, "GC/2.5@nosuchlib")
+        vintage._candidate_grammar(config, "GC/2.5@nosuchlib")
     except SystemExit as e:
         _require("nosuchlib" in str(e),
                  f"an unknown candidate lib was not named: {e}")
     else:
         raise AssertionError("an unknown candidate lib was accepted")
+    with tempfile.TemporaryDirectory() as d:
+        _raises(SystemExit,
+                lambda: vintage._candidate_vintage(_root(Path(d)), config, "GC/2.5"),
+                ["build/compilers is absent", "--discriminate"])
+        (Path(d) / "build" / "compilers" / "ProDG").mkdir(parents=True)
+        _raises(SystemExit,
+                lambda: vintage._candidate_vintage(_root(Path(d)), config, "GC/2.5"),
+                ["have: ProDG"])
     return ("equal SHA-1s refuse named (exit 2, both vintages + the SHA-1), "
-            "differing SHA-1s dispatch; the live pin, probe, and candidate "
-            "grammar hold")
+            "differing SHA-1s dispatch; the candidate grammar resolves; an "
+            "absent or empty build/compilers refuses named instead of "
+            "crashing; the unknown candidate lib is named")
 
 
 FIXTURES = [
@@ -595,6 +611,8 @@ def run(names=None):
     for name, fn in fixtures:
         try:
             ok, msg = True, fn()
+        except SystemExit as e:  # capture as a named RED; never crash the lane (row 290)
+            ok, msg = False, f"{type(e).__name__}: {e}"
         except Exception as e:  # noqa: BLE001 - a fixture asserts by raising
             ok, msg = False, f"{type(e).__name__}: {e}"
         ok_all = ok_all and ok
