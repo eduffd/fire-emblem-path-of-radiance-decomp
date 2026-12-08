@@ -11,8 +11,7 @@ concurrency:
 
 env:
   # Machine-local store for the gitignored disc dump. Each runner host
-  # keeps a copy at $HOME/fe9-dump/GFEE01 (provisioned once, outside git);
-  # see docs/spark-runners.md.
+  # keeps a copy at $HOME/fe9-dump/GFEE01 (provisioned once, outside git).
   DUMP_STORE: fe9-dump/GFEE01
 
 jobs:
@@ -158,8 +157,8 @@ jobs:
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
   # host's FEX emulator via the build/tools/wibo wrapper installed below
-  # (box64 is not bit-exact for the x87-era GC/2.5 compiler; see
-  # docs/spark-runners.md). The dump comes from the machine-local store,
+  # (box64 is not bit-exact for the x87-era GC/2.5 compiler). The dump
+  # comes from the machine-local store,
   # so no private container pull is involved at all.
   verify:
     needs: changes

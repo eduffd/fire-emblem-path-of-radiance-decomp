@@ -63,7 +63,7 @@ def _units_toml(root: Path) -> dict:
             f"tomllib names; configure validates this file at edit time") from e
 
 
-# The status values docs/units-toml.md defines. A typo used to be accepted
+# The status values units.toml defines. A typo used to be accepted
 # and silently changed a parked claim to auto (F21(c)), so the parser owns
 # the enum and every consumer fails with the same named error.
 _STATUSES = frozenset(("partial", "parked", "dead"))
@@ -139,7 +139,7 @@ def _unit_fields(label: str, entry: dict) -> None:
             f"to make a parked claim read as auto")
     if not str(entry.get("evidence", "")).strip():
         raise ConfigError(
-            f"{label}: evidence is mandatory (docs/units-toml.md)\n"
+            f"{label}: evidence is mandatory \n"
             f"    fix: cite the DECISIONS row(s) the fact came from")
     if status == "parked" and not str(entry.get("reason", "")).strip():
         raise ConfigError(

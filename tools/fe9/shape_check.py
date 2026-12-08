@@ -25,7 +25,6 @@ Verdicts:
                address order
   off          N of M named DOL functions unmatched, first at <addr>;
                wrong vintage or flags is the likely cause
-               (docs/mwcc-codegen.md, "Changing flags")
   n/a          the unit has no named DOL functions, so sizes cannot
                answer; this is not a pass
 
@@ -49,7 +48,7 @@ from tools.fe9.model.parse import read_splits
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SYMBOLS = "config/GFEE01/symbols.txt"
-_RULE = ("docs/mwcc-codegen.md \"Changing flags\": a wrong vintage or flag "
+_RULE = ("mwcc codegen: a wrong vintage or flag "
          "set changes codegen, so sizes do not tile (DECISIONS row 114: "
          "the canary discriminates GC/2.5 and wrong-flag builds)")
 _CODE_SECTIONS = (".init", ".text")
@@ -158,8 +157,7 @@ def check(obj_path: Path, unit: str, root: Path) -> tuple[str, str]:
                  f"expected in the object")
     if extra:
         tail += (f"; {extra} object function(s) emitted beyond the named "
-                 f"DOL claim (dead-stripped at link: docs/mwcc-codegen.md "
-                 f"rules 3/4)")
+                 f"DOL claim (dead-stripped at link)")
     if not unmatched:
         return ("tiles", f"{unit}: tiles ({len(dol_funcs)} named DOL "
                          f"functions accounted for by {len(obj_sizes)} "

@@ -48,7 +48,7 @@ data bytes and constant identity are decided at link time, and masked
 EXACTs on such objects have failed the relink before (DECISIONS rows
 216, 227, 228, 239, 260, 276, 277, 296). Such an object prints
 `relink required (...)` and exits 2 without printing any EXACT;
-the only accept path is dol_check.py --relink (the /verify skill).
+the only accept path is dol_check.py --relink.
 
 The object path must be a compiled object. build/GFEE01/obj/ holds
 dtk-extracted reference objects, which report EXACT against the DOL they

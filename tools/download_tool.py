@@ -117,7 +117,7 @@ def download(url, response, output) -> None:
 
 def wibo_linux_aarch64(tag: str, output: Path) -> None:
     # wibo publishes no aarch64 build; the statically-linked x86_64 loader
-    # runs under the host's FEX emulator (docs/spark-runners.md). Fetch the
+    # runs under the host's FEX emulator. Fetch the
     # real loader beside the output and make the output the wrapper the
     # build invokes, so ninja itself produces a build/tools/wibo it will
     # not rebuild. FEX, not box64: the x87-era GC/2.5 mwcceppc.exe

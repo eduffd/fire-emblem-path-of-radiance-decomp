@@ -4,7 +4,7 @@
 Reads the DOL section table and config/GFEE01/symbols.txt, and writes a CSV
 with one row per function: address, size, end, section, name, and whether the
 name is a placeholder. The summary counts functions and bytes per section so
-docs/triage.md can attribute regions to libraries.
+regions can be attributed to libraries.
 """
 import csv
 import sys

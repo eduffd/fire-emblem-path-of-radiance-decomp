@@ -8,8 +8,7 @@ who needs the deep check (it cannot prove divergence, see DECISIONS row
 Data lives in units.toml [vintage.*] groups (banner_vma, source,
 source_banner, evidence). The banner comparison reads the orig DOL at
 banner_vma and compares to source_banner at second resolution — the full
-date+time string, not just the date (docs/mwcc-codegen.md, "Changing
-flags"). The vendored source is also checked to still carry the banner's
+date+time string, not just the date. The vendored source is also checked to still carry the banner's
 date and time tokens, so an edited source cannot drift past a stale
 record. EXI has no staged source (DECISIONS rows 74/81): the group is
 reported as NO SOURCE, which is a known gap, not a MISMATCH.
@@ -53,7 +52,7 @@ from tools.fe9.model.parse import load_annotations
 
 _ROOT = Path(__file__).resolve().parents[2]
 _DOL = "orig/GFEE01/sys/main.dol"
-_RULE2 = ("docs/mwcc-codegen.md \"Changing flags\": banner-second checks "
+_RULE2 = ("mwcc codegen: banner-second checks "
           "against the upstream source decide the vintage per module")
 
 

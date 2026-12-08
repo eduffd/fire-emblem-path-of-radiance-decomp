@@ -388,6 +388,11 @@ def check_delta_bounds():
     live = {name: entry["documented_diffs"]
             for name, entry in load_annotations(REPO).items()
             if entry.get("documented_diffs")}
+    _require(not live,
+             "the live units.toml carries documented_diffs ("
+             + ", ".join(sorted(live))
+             + "): the byte-identity contract accepts zero documented byte "
+             "deltas; land the real match or remove the entry")
     _require(not check.documented_delta_bound_errors(live),
              "the live units.toml fails its own delta bounds")
     return (f"per-unit {per} and global {total} bounds refuse an inflated "

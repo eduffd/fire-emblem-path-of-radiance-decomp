@@ -1,5 +1,5 @@
 # config/GFEE01/units.toml
-# NON-DERIVABLE unit facts only (see docs/units-toml.md). Claimed regions,
+# NON-DERIVABLE unit facts only. Claimed regions,
 # measured progress, and unit membership in the DOL are derived from
 # splits.txt + configure.py + build/GFEE01/report.json — never recorded here.
 # Unit keys are the exact path form used in splits.txt / configure.py.
@@ -42,11 +42,10 @@ reason = "none of their functions appear in the DOL GX range; GXVerify entry poi
 evidence = "DECISIONS row 63 (GX dead modules; only four IntDf render modes live)"
 
 # Vintage pre-flight facts, read by tools/fe9/vintage.py. banner_vma is
-# where the orig DOL carries the module's SDK banner string (docs/triage.md
-# "SDK banner strings, measured", corrected per DECISIONS row 15).
+# where the orig DOL carries the module's SDK banner string (corrected
+# per DECISIONS row 15).
 # source_banner is what the vendored dolsdk2004 source emits, compared at
-# second resolution per DECISIONS row 20 and docs/mwcc-codegen.md
-# ("Changing flags"). EXI has no staged source: the module is parked on a
+# second resolution per DECISIONS row 20. EXI has no staged source: the module is parked on a
 # divergent vintage (DECISIONS row 74, corrected row 81).
 
 [vintage.AI]

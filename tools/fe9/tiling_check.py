@@ -1,7 +1,7 @@
 """Bounded-exhaustive verification of the claim-tiling rules that keep
 every DOL byte owned by exactly one unit.
 
-The promise (docs/splits.md, CLAUDE.md "Irreducible facts" (matching),
+The promise (CLAUDE.md "Irreducible facts" (matching),
 DECISIONS rows 69/70): a
 splits.txt claim must absorb a dtk auto fragment whole or not at all,
 and no two claims may cover the same address. The check that guards it
@@ -25,7 +25,8 @@ Layers (run names):
   grammar    splits.txt token crosses (row attributes x normal /
              zero-length / reversed-by-one / reversed x the Sections
              block's declared / undeclared / absent) plus the
-             structural refusals, against docs/splits.md accept/reject
+             structural refusals, against the documented accept/reject
+             grammar
   validate   synthetic splits.txt + build/GFEE01/config.json auto
              fragments + build.sha1 pin run through the real
              check.validate (the check_fixtures._root pattern): the
@@ -300,7 +301,7 @@ def _parse_verdict(pmod, text):
 
 
 def run_grammar(pmod, report):
-    """parse_splits_text's accept/reject vs docs/splits.md, over the
+    """parse_splits_text's accept/reject vs its contract, over the
     attribute x length x Sections-block crosses and the structural
     refusals. Accepted parses are value-checked, not just verdicted."""
     n = 0

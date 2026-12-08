@@ -2,7 +2,7 @@
 (tools/fe9/gate.py): per-lane PASS/FAIL/SKIPPED semantics, the overall
 verdict composition, and the run sequence from label to exit code.
 
-The promise (gate.py docstring lines 3-7, docs/gate.md): a lane may be
+The promise (gate.py docstring lines 3-7): a lane may be
 SKIPPED only with an explicit recorded reason (gate.py:4-5); a PASS is a
 verdict only over inputs the lane examined, and zero examined inputs
 converts to a named vacuous FAIL (gate.py:90-98); a raising lane becomes

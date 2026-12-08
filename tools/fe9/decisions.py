@@ -289,7 +289,7 @@ def cite_paths(root: Path) -> list[str]:
                 continue
             # A skill's checker script builds synthetic logs the way a
             # fixtures module does: its row tokens name lab rows, not this
-            # log. The skill's SKILL.md stays a citer.
+            # log.
             if d == ".claude/skills" and p.stem.endswith("_check"):
                 continue
             out.append(p.relative_to(root).as_posix())

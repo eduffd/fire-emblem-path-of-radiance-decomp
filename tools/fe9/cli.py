@@ -117,10 +117,61 @@ def check_import_direction(root: Path = ROOT) -> list[str]:
     return bad
 
 
+def check_parser_wiring(root: Path = ROOT) -> list[str]:
+    """Every fe9 command with a __main__ block builds its parser via
+    tools.fe9.cli.parser, so --help names the invocation the repo runs.
+    cli.py owns the parser itself and is exempt."""
+    bad = []
+    pat = re.compile(
+        r"from tools\.fe9\.cli import|from tools\.fe9 import cli|cli\.parser")
+    for p in sorted((root / "tools/fe9").rglob("*.py")):
+        if p.name == "cli.py":
+            continue
+        src = p.read_text(encoding="utf-8")
+        if "__main__" in src and not pat.search(src):
+            bad.append(
+                f"RED  {p.relative_to(root)}: has a __main__ block but does "
+                f"not build its parser via tools.fe9.cli.parser: --help would "
+                f"not name the invocation the repo runs (call cli.parser)")
+    return bad
+
+
+def check_fixtures_wiring(root: Path = ROOT) -> list[str]:
+    """Every tools/fe9/*_fixtures.py module is wired into the commit-hook
+    lanes (commits.py HOOK_CHECKS) and CI (.github/workflows/ci.yml), by
+    name or by import from a command those lanes run (gate --fixtures
+    imports gate_fixtures)."""
+    bad = []
+    hook = (root / "tools/fe9/commits.py").read_text(encoding="utf-8")
+    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    wired = set(re.findall(r"tools\.fe9\.([a-z_0-9.]+)", hook)) | \
+        set(re.findall(r"tools\.fe9\.([a-z_0-9.]+)", ci))
+    importers: dict[str, set[str]] = {}
+    for p in sorted((root / "tools/fe9").rglob("*.py")):
+        src = p.read_text(encoding="utf-8")
+        for m in re.findall(
+                r"from tools\.fe9 import ([a-z_0-9]+)"
+                r"|from tools\.fe9\.([a-z_0-9]+) import"
+                r"|import tools\.fe9\.([a-z_0-9]+)", src):
+            name = next(x for x in m if x)
+            importers.setdefault(name, set()).add(p.stem)
+    for p in sorted((root / "tools/fe9").rglob("*_fixtures.py")):
+        stem = p.stem
+        if stem in wired:
+            continue
+        if any(m in wired for m in importers.get(stem, set())):
+            continue
+        bad.append(
+            f"RED  {p.relative_to(root)}: a fixtures module but not wired "
+            f"into commits.py HOOK_CHECKS or ci.yml: add it to both lanes "
+            f"(or import it from a command those lanes run)")
+    return bad
+
+
 def check_help(root: Path = ROOT) -> int:
     """Every command's --help: rc0, non-empty output, no tree change;
-    plus the ANSWER_TABLE completeness lane and the import-direction
-    lane."""
+    plus the ANSWER_TABLE completeness lane, the import-direction lane,
+    the parser-wiring lane, and the fixtures-wiring lane."""
     before = _surface(root)
     bad = []
     for label, argv in _commands(root):
@@ -144,11 +195,19 @@ def check_help(root: Path = ROOT) -> int:
     imports = check_import_direction(root)
     for line in imports:
         print(line)
-    defects = len(answers) + len(imports)
+    wiring = check_parser_wiring(root)
+    for line in wiring:
+        print(line)
+    fixtures = check_fixtures_wiring(root)
+    for line in fixtures:
+        print(line)
+    defects = len(answers) + len(imports) + len(wiring) + len(fixtures)
     print(f"cli-help: {'RED' if bad or defects else 'GREEN'}: "
           f"{n - len(bad)} command(s) clean, {len(bad)} bad; "
           f"answer lane: {len(answers)} defect(s); "
-          f"import lane: {len(imports)} defect(s)")
+          f"import lane: {len(imports)} defect(s); "
+          f"parser lane: {len(wiring)} defect(s); "
+          f"fixtures lane: {len(fixtures)} defect(s)")
     return 1 if (bad or defects) else 0
 
 
