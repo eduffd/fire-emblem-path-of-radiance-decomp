@@ -24,8 +24,8 @@ Layers:
   agreement  the real code (tools.fe9.model.claim, tools.fe9.model.parse,
              tools.fe9.model.language, and check.validate on synthetic
              roots) accept and reject exactly what an independent spec,
-             transcribed from docs/units-toml.md, docs/splits.md and the
-             extraction report, says
+             transcribed from the units.toml and splits.txt grammar
+             (tools/fe9/model/) and the extraction report, says
   mutations  each transcribed guard broken in memory: the closure layer
              must go RED, so a green run is known to be able to fail
   live       the real model load (tools.fe9.model.unit.load) on this
@@ -474,7 +474,7 @@ def _check(cases):
 
 
 def _agreement_claim_ctor():
-    # Spec (claim.py docstring + docs/units-toml.md + report section 1):
+    # Spec (claim.py docstring + units.toml grammar + report section 1):
     # DEAD claims no regions; UNCLAIMABLE exactly one; REGISTERED/PARKED/
     # AUTO need at least one; regions must be Region instances; a
     # zero-length region is legal.
@@ -502,7 +502,7 @@ def _agreement_claim_ctor():
 
 
 def _agreement_splits_grammar():
-    # Spec (docs/splits.md + parse.py:193-290, transcribed independently in
+    # Spec (parse.py:193-290, transcribed independently in
     # the extraction report section 2).
     sec = "Sections:\n\t.text type:code\n\t.init type:code\n"
     good_unit = "game/a.c:\n\t.text start:0x10 end:0x14\n"
@@ -565,7 +565,7 @@ def _ann(text):
 
 
 def _agreement_units_toml():
-    # Spec (docs/units-toml.md + parse.py:66-127): status enum
+    # Spec (parse.py:66-127): status enum
     # partial|parked|dead; evidence mandatory; parked needs a reason;
     # group tables expand; [unclaimable.X] is not a unit.
     good = ('["game/a.c"]\nstatus = "parked"\nreason = "a wall"\n'
@@ -910,9 +910,8 @@ def layer_traces(res):
             "registered-no-split produced no I6"
 
     def t4():
-        # a parked entry must resolve to a claim (check.py:586-590,
-        # docs/units-toml.md:20-22): the model refuses park on a
-        # splitless unit
+        # a parked entry must resolve to a claim (check.py:586-590):
+        # the model refuses park on a splitless unit
         guards = dict(GUARDS)
         evs = [lbl for _, lbl in successors(initial_cfg(), guards)
                if lbl.startswith("park[")]
@@ -1158,8 +1157,7 @@ def layer_anchors(res):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Claim-lifecycle formal check (stdlib-only; see "
-                    ".claude/skills/claim-lifecycle/SKILL.md)")
+        description="Claim-lifecycle formal check (stdlib-only)")
     ap.add_argument("--only", nargs="*", choices=LAYERS, default=None,
                     help="run only these layers")
     args = ap.parse_args(argv)

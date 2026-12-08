@@ -504,7 +504,7 @@ def pin_evidence_error(root: Path, evidence: str,
         return ("Verdict: pass rejected: config/GFEE01/build.sha1 is "
                 "staged and the trailer evidence cites no .verify/ record\n"
                 "    fix: run .claude/skills/verify/scripts/dol_check.py "
-                "--relink (or the gate, docs/gate.md); if PASS, cite the "
+                "--relink (or the gate); if PASS, cite the "
                 ".verify/ record path in the trailer evidence")
     if ".verify/latest.txt" in cites:
         return ("Verdict: pass rejected: the pin citation "
@@ -1137,7 +1137,7 @@ def _rev(root: Path, sha: str) -> tuple[str, list[str]]:
 
 def commit_verdict(root: Path, sha: str) -> dict:
     """Verdict for one commit. A merge never carries a trailer (fleet PR
-    merges, docs/fleet.md "merge on green"), so its verdict is the merged
+    merges), so its verdict is the merged
     range's (first-parent walk sha^1..sha^2): pass only when every
     build-input commit in the range carries a pass trailer. A merge of a
     range with no build inputs passes vacuously; anything else that is not

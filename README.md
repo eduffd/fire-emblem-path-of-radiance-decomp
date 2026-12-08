@@ -36,8 +36,8 @@ Docker or Wine is needed.
 # Building
 
 1. Dump your own copy of the game. Any of the following work:
-   - Place the disc image in `orig/GFEE01/` and let decomp-toolkit read it
-     (see `docs/getting_started.md`), or
+   - Place the disc image in `orig/GFEE01/` and let decomp-toolkit read it,
+     or
    - Extract `sys/main.dol` with the included tool:
 
      ```sh
@@ -55,7 +55,7 @@ Docker or Wine is needed.
 
    `config/GFEE01/build.sha1` is sealed: bare `ninja` is green on an
    unchanged tree. After a batch changes the DOL, the CHECK step fails with
-   a message naming the fix (verify, then re-seal). See `docs/gate.md`.
+   a message naming the fix (verify, then re-seal).
 
 3. Print progress:
 
@@ -70,8 +70,8 @@ it with the [objdiff](https://github.com/encounter/objdiff) desktop app:
 changes to source files, headers, `configure.py`, `splits.txt` or
 `symbols.txt` rebuild automatically.
 
-`build/GFEE01/report.json` carries the per-object measures that the
-progress block above derives from. `tools/o2dol.py` compares object
+`build/GFEE01/report.json` carries the per-object measures that
+`python3 -m tools.fe9.status` derives from. `tools/o2dol.py` compares object
 symbols against the DOL directly.
 
 # Repository layout
@@ -86,23 +86,23 @@ symbols against the DOL directly.
 - `config/GFEE01/units.toml`: non-derivable unit facts. Parked reasons,
   dead modules, and documented byte deltas live here.
 - `DECISIONS.tsv`: the decision log (what, why, evidence, result).
-- `docs/`: upstream dtk-template docs plus project docs.
+- `docs/lessons.tsv`: the lesson log (cited by receipts).
 
 # Contributing
 
 Contributions are welcome. Start with
 `python3 -m tools.fe9.status` to see what is left: parked, partial, and
 unclaimed ranges. To match a new unit, add a split in
-`config/GFEE01/splits.txt`, write the source after reading
-`docs/mwcc-codegen.md`, register it in `configure.py`, and build. After the
-first trial object, probe it with
-`python3 -m tools.fe9.shape_check <object.o> <unit>`.
+`config/GFEE01/splits.txt`, write the source, register it in `configure.py`,
+and build. After the first trial object, probe it with
+`python3 -m tools.fe9.shape_check <object.o> <unit>` (it names the mwcc
+vintage/flag rules the source must satisfy).
 
 Only `.claude/skills/verify/scripts/dol_check.py --relink` is an accept
 verdict. Commits touching build inputs (`src/`, `include/`,
-`config/GFEE01/*`, `configure.py`) carry a verdict trailer; see
-`docs/gate.md`. Every push to build-input paths runs CI, which configures,
-builds, and relink-checks the DOL.
+`config/GFEE01/*`, `configure.py`) carry a verdict trailer. Every push to
+build-input paths runs CI, which configures, builds, and relink-checks
+the DOL.
 
 # Notes
 

@@ -66,8 +66,8 @@ def _dol_path(root: Path) -> Path | None:
 
 
 def symbols_comment_lines(root: Path) -> list[str]:
-    """Whole-line comments in symbols.txt (docs/symbols.md: dtk permits them
-    but drops them on regenerate). Trailing `// type:...` attribute blocks
+    """Whole-line comments in symbols.txt (dtk permits them but drops them
+    on regenerate). Trailing `// type:...` attribute blocks
     are symbol syntax, not comments, and are untouched."""
     errors = []
     path = root / _SYMBOLS
@@ -212,7 +212,7 @@ def build_sha1_check(root: Path) -> list[str]:
 
 def obj_reference_error(root: Path) -> str | None:
     """build/GFEE01/config.json present but the obj tree it names is gone or
-    incomplete (class 7). The never-delete rule is prose (verify SKILL.md);
+    incomplete (class 7). The never-delete rule is prose (CLAUDE.md);
     deleting obj does NOT re-split: the split rule keys on config.json, not
     obj (`build build/GFEE01/config.json: split config/GFEE01/config.yml`),
     so the loss surfaces later, unnamed. Named here instead, with the
@@ -240,7 +240,7 @@ def obj_reference_error(root: Path) -> str | None:
             f"    fix: deleting build/GFEE01/obj does NOT re-split: the "
             f"split rule keys on config.json, not obj (build.ninja `build "
             f"build/GFEE01/config.json: split config/GFEE01/config.yml`; "
-            f"never-delete rule, verify SKILL.md). Restore the reference "
+            f"never-delete rule, CLAUDE.md). Restore the reference "
             f"objects: rm build/GFEE01/config.json && ninja "
             f"build/GFEE01/config.json")
 
@@ -260,7 +260,7 @@ def symbols_grammar_check(root: Path) -> list[str]:
     except SymbolsError as e:
         return [(f"{e}\n    fix: restore the row grammar "
                  f"'<name> = .<section>:0x<VMA>; ...' "
-                 f"(docs/symbols.md)")]
+)]
     return []
 
 

@@ -1,5 +1,5 @@
 """The cite verb: the sole writer of DECISIONS.tsv appends and of the
-units.toml park/wall/attempt state (docs/units-toml.md).
+units.toml park/wall/attempt state.
 
 Three modes, one per store write an agent used to do by hand:
 

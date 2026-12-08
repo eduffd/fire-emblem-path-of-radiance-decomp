@@ -43,7 +43,7 @@ in the repo agrees on that one verdict.
 - CI (`.github/workflows/ci.yml`) re-runs the same relink probe natively
   on the self-hosted ARM64 runner host on every push/PR touching build
   inputs (wibo+mwcc through host FEX-Emu via the `build/tools/wibo`
-  wrapper; no container pull — `docs/spark-runners.md`). The green check
+  wrapper; no container pull). The green check
   is a reviewer, not a second kind of verdict.
 
 ### o2dol comparison

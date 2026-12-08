@@ -4,7 +4,7 @@ lifecycle of config/GFEE01/build.sha1 across the seal, the ninja CHECK
 edge, the commit-hook pin lanes, configure's checkfile check, and the
 Seal verdict model.
 
-The promise (.audit/fsm/seal-pin.md, docs/gate.md, DECISIONS rows
+The promise (.audit/fsm/seal-pin.md, DECISIONS rows
 84/1054-1055): only the seal writes the pin and only after a fresh
 dol_check --relink PASS; no pin state can produce a green CHECK unless
 the built DOL exists and the identity half -- which reads no pin --

@@ -2,8 +2,8 @@
 """Bounded-exhaustive verification of the commit-hook / merge-driver
 state machine that guards every commit, merge, and push in this repo.
 
-The promise (CLAUDE.md "Commits and CI", docs/gate.md, and the
-extraction report .audit/fsm/commit-hooks.md): a commit touching build
+The promise (CLAUDE.md "Commits and CI", and the extraction
+report .audit/fsm/commit-hooks.md): a commit touching build
 inputs carries an honest verdict, the staged tree is the tree the hook
 verified, DECISIONS.tsv stays an append-only log whose row N is line N
 under merges, the seal travels only with cited evidence, and landed
@@ -1708,7 +1708,7 @@ _ANCHORS = (
     ("tools/fe9/commits.py", 'inputs.is_never_stage(p)',
      "never-stage lane"),
     ("tools/fe9/commits.py", 'fold_amend_error(root, '
-     'Path(msg_file).read_text())', "fold runs on every commit"),
+     'Path(msg_file).read_text(encoding="utf-8"))', "fold runs on every commit"),
     ("tools/fe9/commits.py", 'pure_append = (len(lines) >= len(hlines)',
      "DECISIONS pure-append test"),
     ("tools/fe9/commits.py", 'if not build_inputs:',
@@ -1754,7 +1754,7 @@ _ANCHORS = (
     ("tools/fe9/decisions.py", 'if r in seen:', "duplicate-row refusal"),
     ("tools/fe9/decisions.py", 'if merged[:len(l1)] == l1:',
      "merge_state prefix trunk"),
-    ("tools/fe9/decisions.py", 'p.read_text() == expected',
+    ("tools/fe9/decisions.py", 'p.read_text(encoding="utf-8") == expected',
      "merge_fix idempotence"),
     ("tools/fe9/decisions.py", 'if st is None or not st.in_progress:',
      "pre-commit merge gate"),
@@ -1913,7 +1913,7 @@ def _findings(facts):
         "build-input commit passes vacuously by construction (trace "
         "vacuous-merge-pass); and the local lanes cannot distinguish "
         "a planted .verify/ evidence record from a real one — "
-        "attestation stays with CI and reviewers (the SKILL.md "
+        "attestation stays with CI and reviewers (the "
         "forgery limit).")
     return lines
 
