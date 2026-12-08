@@ -246,6 +246,36 @@ jobs:
       - name: Every command's --help
         run: python3 -m tools.fe9.cli --check
 
+  # The five guard state machines CLAUDE.md "Build, accept, land"
+  # names. Each replays a recorded incident class (seal-pin: rows
+  # 84/1054-1055; tiling: rows 69/70; gate-lanes: the drain24
+  # vacuous-pass class). They ran in no lane, so a broken model
+  # could ride through; this job is the enforcement: any checker
+  # exiting 1 fails the PR.
+  formal:
+    name: Formal verification (guard state machines)
+    runs-on: [self-hosted, ARM64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          clean: false
+
+      - name: claim-lifecycle
+        run: python3 .claude/skills/claim-lifecycle/scripts/claim_lifecycle_check.py
+
+      - name: claim-tiling
+        run: python3 -m tools.fe9.tiling_check
+
+      - name: commit-hooks
+        run: python3 .claude/skills/commit-hooks/scripts/commit_hooks_check.py
+
+      - name: gate-lanes
+        run: python3 .claude/skills/gate-lanes/scripts/gate_lanes_check.py
+
+      - name: seal-pin
+        run: python3 .claude/skills/seal-pin/scripts/seal_pin_check.py
+
   # Cheap dumpless lane: replays the recorded drain24 gate defects
   # (DECISIONS row 285) against the real lane code. No build, no container.
   gate-fixtures:
