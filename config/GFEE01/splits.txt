@@ -246,7 +246,7 @@ game/fn_8000C060.c:
 game/fn_8000C068.c:
 	.text       start:0x8000C068 end:0x8000C070
 
-game/render_8000C068.s:
+game/render_8000C068.c:
 	.text       start:0x8000C070 end:0x8000C188
 
 game/fn_8000C188.c:
