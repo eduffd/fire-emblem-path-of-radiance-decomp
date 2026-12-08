@@ -5784,13 +5784,13 @@ game/fn_8013E468.c:
 game/fn_8013E470.c:
 	.text       start:0x8013E470 end:0x8013E478
 
-game/monster_8013E458.s:
+game/monster_8013E458.c:
 	.text       start:0x8013E478 end:0x8013E4DC
 
 game/fn_8013E4DC.c:
 	.text       start:0x8013E4DC end:0x8013E4E4
 
-game/monster_8013E4E4.s:
+game/monster_8013E4E4.c:
 	.text       start:0x8013E4E4 end:0x8013E588
 
 game/fn_8013E588.c:
@@ -5802,7 +5802,7 @@ game/monster_8013E590.s:
 game/fn_8013E64C.c:
 	.text       start:0x8013E64C end:0x8013E654
 
-game/monster_8013E654.s:
+game/monster_8013E654.c:
 	.text       start:0x8013E654 end:0x8013E674
 
 game/fn_8013E674.c:
@@ -5817,7 +5817,7 @@ game/fn_8013E7F4.c:
 game/fn_8013E804.c:
 	.text       start:0x8013E804 end:0x8013E814
 
-game/monster_8013E804.s:
+game/monster_8013E804.c:
 	.text       start:0x8013E814 end:0x8013E824
 
 game/fn_8013E824.c:
@@ -6293,7 +6293,7 @@ game/fn_801651D0.c:
 game/fn_801651D8.c:
 	.text       start:0x801651D8 end:0x801651E0
 
-game/monster_801651D8.s:
+game/monster_801651D8.c:
 	.text       start:0x801651E0 end:0x80165250
 
 game/fn_80165250.c:
@@ -6368,7 +6368,7 @@ game/monster_8016A8C4.s:
 game/fn_8016ABDC.c:
 	.text       start:0x8016ABDC end:0x8016ABEC
 
-game/monster_8016ABEC.s:
+game/monster_8016ABEC.c:
 	.text       start:0x8016ABEC end:0x8016AC5C
 
 game/fn_8016AC5C.c:
@@ -6380,7 +6380,7 @@ game/monster_8016AC6C.s:
 game/fn_8016ADD8.c:
 	.text       start:0x8016ADD8 end:0x8016ADE8
 
-game/monster_8016ADE8.s:
+game/monster_8016ADE8.c:
 	.text       start:0x8016ADE8 end:0x8016AE6C
 
 game/fn_8016AE6C.c:
@@ -8021,7 +8021,7 @@ game/monster_801FCC68.s:
 game/fn_801FDE64.c:
 	.text       start:0x801FDE64 end:0x801FDE88
 
-game/monster_801FDE88.s:
+game/monster_801FDE88.c:
 	.text       start:0x801FDE88 end:0x801FDEB8
 
 game/fn_801FDEB8.c:
@@ -8060,7 +8060,7 @@ game/monster_801FFD5C.s:
 game/fn_801FFE8C.c:
 	.text       start:0x801FFE8C end:0x801FFEB0
 
-game/monster_801FFEB0.s:
+game/monster_801FFEB0.c:
 	.text       start:0x801FFEB0 end:0x801FFF08
 
 game/fn_801FFF08.c:
