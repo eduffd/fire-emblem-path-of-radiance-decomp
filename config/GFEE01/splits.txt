@@ -5184,7 +5184,10 @@ game/fn_801213EC.c:
 	.text       start:0x801213EC end:0x80121414
 
 game/monster_80121414.s:
-	.text       start:0x80121414 end:0x80121A70
+	.text       start:0x80121414 end:0x801218B4
+
+game/fn_801218B4.c:
+	.text       start:0x801218B4 end:0x80121A70
 
 game/fn_80121A70.c:
 	.text       start:0x80121A70 end:0x80121A98
