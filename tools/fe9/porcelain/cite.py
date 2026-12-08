@@ -23,9 +23,22 @@ Three modes, one per store write an agent used to do by hand:
             records the last variant tried against a unit: appends the
             row and updates the entry's attempt field in place
             (comment-preserving text edit, not a re-render).
+  mark      `--mark KIND KEY --reason R` appends the governed legitimacy
+            row `mark <kind> <key>` for a park state that is legitimate
+            without an exit. The kind is closed (parkjoin.MARK_KINDS) and
+            the tree must already say the mark is true
+            (parkjoin.mark_refusal), so a marker cannot become a false
+            record: it attests a state, it does not create one.
+  unpark    `--unpark UNIT --reason R` is the governed exit: it removes the
+            units.toml annotation AND appends `unpark <unit>`, or writes
+            neither -- park's two-renderings discipline run backwards. It
+            deliberately does NOT refuse a registered unit: a registered
+            unit still carrying a parked annotation is exactly the state the
+            exit exists to clear, and refusing it would force single-
+            rendering parks (the claim-lifecycle join layer's hole 1).
 
 Every refusal restores the tree: validation runs on composed text
-before any write, and the two-file park write rolls back on failure.
+before any write, and the two-file park/unpark write rolls back on failure.
 """
 import json
 import re
@@ -36,7 +49,7 @@ from pathlib import Path
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from tools.fe9 import answer, cli, decisions
+from tools.fe9 import answer, cli, decisions, parkjoin
 from tools.fe9.model import parse
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -297,6 +310,105 @@ def attempt(root: Path, unit: str, variant: str, verdict: str,
     return num, dtext, new_units
 
 
+def _remove_entry(lines: list[str], unit: str) -> list[str]:
+    """The entry block minus its lines, leading comments included. An absent
+    entry returns the lines untouched: the exit then records a rendering
+    that is already gone, which is row 1619's state after the merge that
+    dropped the annotation."""
+    span = _entry_span(lines, unit)
+    if span is None:
+        return list(lines)
+    start, end = span
+    out = lines[:start] + lines[end:]
+    # the removal leaves the blank line above and the one below adjacent
+    if start > 0 and start < len(out) and not out[start - 1].strip() \
+            and not out[start].strip():
+        del out[start]
+    return out
+
+
+def unpark(root: Path, unit: str, reason: str) -> tuple[int, str, str]:
+    """The governed exit: remove the units.toml annotation and append the
+    `unpark <unit>` row, or write neither. Returns (row, DECISIONS text,
+    units text).
+
+    A registered unit is NOT refused. cite --park refuses one because
+    REGISTERED + parked is the C-frontier trap; the exit is the other
+    direction, and refusing it would leave no governed way to clear a stale
+    annotation -- which is how the trap survives. Unparking a coexistence
+    records that the registration stands."""
+    _check_unit_name(unit)
+    if not str(reason).strip():
+        raise CiteRefused(
+            "an unpark needs a reason\n"
+            "    fix: name what ended the park; the row is the record")
+    raw = _units_raw(root)
+    for key, entry in raw.items():
+        if isinstance(entry, dict) and unit in (entry.get("units") or ()):
+            raise CiteRefused(
+                f"{unit} is a member of group table [{key}]\n"
+                "    fix: group members share the group's facts; unpark the "
+                "group or leave the group form")
+    units_path = root / "config/GFEE01/units.toml"
+    units_text = (units_path.read_text(encoding="utf-8")
+                  if units_path.exists() else "")
+    entry = raw.get(unit)
+    if entry is not None and _entry_span(units_text.split("\n"), unit) is None:
+        raise CiteRefused(
+            f"{unit} has an entry but no ['{unit}'] header to remove\n"
+            "    fix: this is a cite bug or a hand-edited header; nothing was "
+            "written")
+    prior = str(entry.get("evidence", "")) if isinstance(entry, dict) else ""
+    new_units = "\n".join(_remove_entry(units_text.split("\n"), unit))
+    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    evidence = prior or ("the units.toml entry was already absent when the "
+                         "exit was recorded")
+    if f'Object(Matching, "{unit}")' in cfg:
+        evidence += "; the unit stays registered in configure.py"
+    num, dtext = append(root, f"unpark {unit}", reason, evidence)
+    try:
+        ann = parse._expand_annotations(tomllib.loads(new_units))
+    except tomllib.TOMLDecodeError as e:
+        raise CiteRefused(
+            f"composed units.toml does not parse: {e}\n"
+            "    fix: this is a cite bug; report it") from e
+    if unit in ann:
+        raise CiteRefused(
+            f"{unit} still has an entry after the removal\n"
+            "    fix: this is a cite bug; nothing was written")
+    return num, dtext, new_units
+
+
+def mark(root: Path, kind: str, key: str, reason: str,
+         evidence: str = "") -> tuple[int, str]:
+    """Append the governed legitimacy row `mark <kind> <key>`.
+
+    The tree must already say the mark is true (parkjoin.mark_refusal): a
+    marker attests a state, it does not create one. That is the difference
+    between a per-state legitimacy record and a frozen grandfather list --
+    the list rots as the tree changes, the attestation cannot."""
+    _check_unit_name(key)
+    if kind not in parkjoin.MARK_KINDS:
+        raise CiteRefused(
+            f"{kind!r} is not one of {', '.join(parkjoin.MARK_KINDS)}\n"
+            "    fix: use a documented kind; the claim-lifecycle join layer "
+            "parses these forms")
+    if not str(reason).strip():
+        raise CiteRefused(
+            "a mark needs a reason\n"
+            "    fix: name the fact the marker attests")
+    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    state = parkjoin.snapshot(
+        root, parkjoin.registered_from_configure_text(cfg))
+    refusal = parkjoin.mark_refusal(state, kind, key)
+    if refusal:
+        raise CiteRefused(
+            f"{refusal}\n    fix: mark the state the tree shows, or exit it "
+            f"with --unpark")
+    return append(root, f"mark {kind} {key}", reason,
+                  evidence or "the state the marker attests; see the reason")
+
+
 def _write_both(path_a: Path, text_a: str | None, path_b: Path,
                 text_b: str | None) -> None:
     """Write one or both files; a failure after the first write restores
@@ -336,22 +448,36 @@ def main(argv: list[str] | None = None) -> int:
                     help="park mode: one record, two renderings")
     ap.add_argument("--attempt", metavar="UNIT",
                     help="attempt mode: record the last variant tried")
+    ap.add_argument("--mark", metavar="KIND",
+                    help=f"mark mode: append a legitimacy row "
+                         f"({' | '.join(parkjoin.MARK_KINDS)})")
+    ap.add_argument("--key", metavar="KEY",
+                    help="mark mode: the unit the marker attests")
+    ap.add_argument("--unpark", metavar="UNIT",
+                    help="unpark mode: the governed exit, both renderings")
     ap.add_argument("--variant", help="attempt mode: what was tried")
     ap.add_argument("--verdict", choices=sorted(parse._ATTEMPT_VERDICTS),
                     help="attempt mode: how it ended")
-    ap.add_argument("--reason", help="park mode: the measured wall")
+    ap.add_argument("--reason",
+                    help="park/unpark mode: the measured wall, or what ended "
+                         "the park; mark mode: the fact the marker attests")
     ap.add_argument("--wall-class", help="park mode: the wall class name")
     ap.add_argument("--wall-detail", help="park mode: wall detail")
     args = ap.parse_args(argv)
 
     modes = [bool(args.what), bool(args.suggest), bool(args.park),
-             bool(args.attempt)]
+             bool(args.attempt), bool(args.mark), bool(args.unpark)]
     if sum(modes) != 1:
-        ap.error("exactly one of --what | --suggest | --park | --attempt")
+        ap.error("exactly one of --what | --suggest | --park | --attempt | "
+                 "--mark | --unpark")
     if args.park and not args.reason:
         ap.error("--park needs --reason (the measured wall)")
+    if args.unpark and not args.reason:
+        ap.error("--unpark needs --reason (what ended the park)")
     if args.attempt and not (args.variant and args.verdict):
         ap.error("--attempt needs --variant and --verdict")
+    if bool(args.mark) != bool(args.key):
+        ap.error("--mark needs --key (the unit the marker attests)")
     try:
         if args.suggest:
             rows = suggest(ROOT, args.suggest)
@@ -370,6 +496,19 @@ def main(argv: list[str] | None = None) -> int:
                         utext)
             print(f"row {num}: park {args.park} (DECISIONS + units.toml)")
             return emit(0, mode="park", row=num, unit=args.park)
+        if args.mark:
+            num, dtext = mark(ROOT, args.mark, args.key, args.reason,
+                              args.evidence)
+            (ROOT / decisions.DECISIONS).write_text(dtext, encoding="utf-8",
+                                                   newline="")
+            print(f"row {num}: mark {args.mark} {args.key}")
+            return emit(0, mode="mark", row=num, unit=args.key)
+        if args.unpark:
+            num, dtext, utext = unpark(ROOT, args.unpark, args.reason)
+            _write_both(ROOT / decisions.DECISIONS, dtext, UNITS_TOML, utext)
+            print(f"row {num}: unpark {args.unpark} "
+                  f"(DECISIONS + units.toml)")
+            return emit(0, mode="unpark", row=num, unit=args.unpark)
         if args.attempt:
             num, dtext, utext = attempt(ROOT, args.attempt, args.variant,
                                         args.verdict, args.what, args.why)

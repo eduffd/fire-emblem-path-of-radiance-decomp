@@ -235,6 +235,19 @@ class ParkState:
         return False
 
 
+_OBJECT = re.compile(r'Object\(Matching,\s*"([^"]+)"')
+
+
+def registered_from_configure_text(text: str) -> frozenset[str]:
+    """The report stems configure.py registers, read from its text.
+
+    cite needs this on a fixture root, where importing configure would build
+    the real tree's config and attest registrations the fixture never
+    declared. configure.py writes one uniform form (2998 of them on the live
+    tree), so the text is the whole grammar."""
+    return frozenset(str(report_stem(name)) for name in _OBJECT.findall(text))
+
+
 def snapshot(root: Path, registered: Iterable[str] | None = None) -> ParkState:
     """Read park state's inputs from the tree. Read-only: this function
     writes nothing, and no caller may write through it. ``registered`` is

@@ -22,6 +22,20 @@ park/wall/attempt state. The defects it kills, each a real past class:
                        refused: REGISTERED + parked is the C-frontier
                        trap (claim-lifecycle)
   park-existing        one park per unit; a second is refused
+  unpark-two-rendering the governed exit: the entry and the `unpark` row are
+                       written together or not at all, and the exit closes
+                       the join layer's row direction (park then unpark is
+                       clean, not red)
+  unpark-registered    a registered unit is NOT refused: cite --park refuses
+                       one because REGISTERED + parked is the C-frontier
+                       trap, and refusing the exit would leave no governed
+                       way to clear a stale annotation
+  unpark-absent        the entry is already gone (row 1619's state after the
+                       merge that dropped it): the exit still records, and
+                       says the entry was absent
+  mark-attests         the marker's kind is closed and the tree must already
+                       say the mark is true, so a mark cannot become a false
+                       record (parkjoin.mark_refusal)
   grammar              the wall/attempt sub-tables: closed keys, typed
                        values, refused at load (parse._unit_fields)
 
@@ -38,7 +52,7 @@ from pathlib import Path
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from tools.fe9 import decisions
+from tools.fe9 import decisions, parkjoin
 from tools.fe9.model import parse
 from tools.fe9.porcelain import cite
 
@@ -54,7 +68,7 @@ UNIT = "game/fixture.c"
 
 
 def _root(tmp: Path, name: str = "r", *, registered: bool = False,
-          pre_entry: bool = False) -> Path:
+          pre_entry: bool = False, parked: bool = False) -> Path:
     root = tmp / name
     (root / "config/GFEE01").mkdir(parents=True)
     (root / "DECISIONS.tsv").write_text(
@@ -64,9 +78,18 @@ def _root(tmp: Path, name: str = "r", *, registered: bool = False,
         cfg += f'    Object(Matching, "{UNIT}"),\n'
     cfg += "]\n"
     (root / "configure.py").write_text(cfg, encoding="utf-8", newline="")
+    # parkjoin resolves a row's name against splits keys plus annotation
+    # keys, so a root without a splits file has an empty universe
+    (root / "config/GFEE01/splits.txt").write_text(
+        f"Sections:\n\t.text type:code\n{UNIT}:\n"
+        f"\t.text start:0x80003100 end:0x80003104\n",
+        encoding="utf-8", newline="")
     units = ""
     if pre_entry:
         units = f'["{UNIT}"]\nstatus = "partial"\nevidence = "DECISIONS row 2"\n'
+    if parked:
+        units = (f'["{UNIT}"]\nstatus = "parked"\nreason = "the wall"\n'
+                 f'evidence = "DECISIONS row 2"\n')
     (root / "config/GFEE01/units.toml").write_text(units, encoding="utf-8", newline="")
     return root
 
@@ -259,6 +282,142 @@ def _atomic_case(tmp: Path) -> tuple[bool, str]:
                   "first file (two renderings or neither)")
 
 
+def _unpark_case(tmp: Path) -> tuple[bool, str]:
+    root = _root(tmp, "unpark", parked=True)
+    dp = root / "DECISIONS.tsv"
+    up = root / "config/GFEE01/units.toml"
+    before = (dp.read_bytes(), up.read_bytes())
+    num, dtext, utext = cite.unpark(root, UNIT, "the wall fell")
+    if num != 4:
+        return False, f"RED  unpark-two-rendering: row {num}, expected 4"
+    lines = dtext.rstrip("\n").split("\n")
+    if lines[3].split("\t")[0] != f"unpark {UNIT}":
+        return False, f"RED  unpark-two-rendering: row side wrong: {lines[3]}"
+    if f'["{UNIT}"]' in utext:
+        return False, "RED  unpark-two-rendering: the entry survived"
+    tomllib.loads(utext)
+    # both renderings moved: write them, then the join layer must be clean
+    dp.write_text(dtext, encoding="utf-8", newline="")
+    up.write_text(utext, encoding="utf-8", newline="")
+    cfg = parkjoin.registered_from_configure_text(
+        (root / "configure.py").read_text(encoding="utf-8"))
+    bad = parkjoin.reconcile(parkjoin.snapshot(root, cfg))
+    if bad:
+        return False, ("RED  unpark-two-rendering: the exit left the join "
+                       f"red: {[(m.direction, m.key) for m in bad]}")
+    # and a failed second write restores the first file
+    before = (dp.read_bytes(), up.read_bytes())
+    real = Path.write_text
+
+    def flaky(self, s, *a, **k):
+        if self == up:
+            raise OSError("disk full")
+        return real(self, s, *a, **k)
+
+    Path.write_text = flaky
+    try:
+        cite._write_both(dp, dtext, up, utext)
+        return False, "RED  unpark-two-rendering: the failed write passed"
+    except OSError:
+        pass
+    finally:
+        Path.write_text = real
+    if (dp.read_bytes(), up.read_bytes()) != before:
+        return False, "RED  unpark-two-rendering: the rollback was partial"
+    return True, ("ok   unpark-two-rendering: entry and row move together, "
+                  "the exit closes the join, a failed write rolls back")
+
+
+def _unpark_registered_case(tmp: Path) -> tuple[bool, str]:
+    root = _root(tmp, "unreg", registered=True, parked=True)
+    num, dtext, utext = cite.unpark(root, UNIT, "the unit builds now")
+    if f'["{UNIT}"]' in utext:
+        return False, "RED  unpark-registered: the entry survived"
+    row = dtext.rstrip("\n").split("\n")[3]
+    if "stays registered" not in row:
+        return False, ("RED  unpark-registered: the row does not record "
+                       f"that the registration stands: {row}")
+    return True, ("ok   unpark-registered: a REGISTERED unit is not refused "
+                  "and the row records the registration stands")
+
+
+def _unpark_absent_case(tmp: Path) -> tuple[bool, str]:
+    root = _root(tmp, "absent")
+    num, dtext, utext = cite.unpark(root, UNIT, "the entry was already gone")
+    row = dtext.rstrip("\n").split("\n")[3]
+    if "already absent" not in row:
+        return False, ("RED  unpark-absent: the row does not say the entry "
+                       f"was absent: {row}")
+    if utext != "":
+        return False, "RED  unpark-absent: the exit invented an entry"
+    return True, ("ok   unpark-absent: the exit records a rendering that is "
+                  "already gone (row 1619's post-merge state)")
+
+
+def _mark_case(tmp: Path) -> tuple[bool, str]:
+    root = _root(tmp, "mark", registered=True, parked=True)
+    num, dtext = cite.mark(root, "coexistence", UNIT,
+                           "the annotation stands on a registered unit")
+    if num != 4:
+        return False, f"RED  mark-attests: row {num}, expected 4"
+    if dtext.rstrip("\n").split("\n")[3].split("\t")[0] != \
+            f"mark coexistence {UNIT}":
+        return False, "RED  mark-attests: the row form is wrong"
+    (root / "DECISIONS.tsv").write_text(dtext, encoding="utf-8", newline="")
+    # the same mark on a unit configure.py does not register is a false
+    # record, and the tree refuses it with nothing written
+    bare = _root(tmp, "mark-bare", parked=True)
+    bare_before = (bare / "DECISIONS.tsv").read_bytes()
+    try:
+        cite.mark(bare, "coexistence", UNIT, "not registered")
+        return False, ("RED  mark-attests: a coexistence mark on an "
+                       "unregistered unit")
+    except cite.CiteRefused as e:
+        if "not registered" not in str(e):
+            return False, f"RED  mark-attests: wrong refusal: {e}"
+    if (bare / "DECISIONS.tsv").read_bytes() != bare_before:
+        return False, "RED  mark-attests: the refused mark wrote anyway"
+    return True, ("ok   mark-attests: the tree must already say the mark is "
+                  "true; a false coexistence is refused with nothing written")
+
+
+def _mark_refusal_case(tmp: Path) -> tuple[bool, str]:
+    """Every marker kind's precondition bites, so a marker cannot become a
+    false record: fleet-evidence denies a citation the entry carries, and
+    prose-era denies history at or after the first governed park row."""
+    root = _root(tmp, "refusals", parked=True)
+    # row 4 is the first governed park row, so an entry citing it is not
+    # prose-era and does cite a row, which fleet-evidence also denies
+    _num, park_text = cite.append(root, f"park {UNIT}", "the wall",
+                                  "the measured wall")
+    (root / "DECISIONS.tsv").write_text(park_text, encoding="utf-8", newline="")
+    (root / "config/GFEE01/units.toml").write_text(
+        f'["{UNIT}"]\nstatus = "parked"\nreason = "the wall"\n'
+        f'evidence = "DECISIONS row 4"\n', encoding="utf-8", newline="")
+    for kind, needle in (("fleet-evidence", "cites row 4"),
+                         ("prose-era", "row 4"),
+                         ("no-such-kind", "is not one of")):
+        try:
+            cite.mark(root, kind, UNIT, "the state the tree shows")
+            return False, f"RED  mark-refusals: {kind} was accepted"
+        except cite.CiteRefused as e:
+            if needle not in str(e):
+                return False, f"RED  mark-refusals: {kind} wrong refusal: {e}"
+    # an entry citing no row is fleet-evidence, and a name no key carries is
+    # dangling: both accepted
+    fleet = _root(tmp, "fleet")
+    (fleet / "config/GFEE01/units.toml").write_text(
+        f'["{UNIT}"]\nstatus = "parked"\nreason = "the wall"\n'
+        f'evidence = "DECISIONS rows (fleet g11 2026-10-15)"\n',
+        encoding="utf-8", newline="")
+    cite.mark(fleet, "fleet-evidence", UNIT, "the evidence is a fleet run")
+    dangling = _root(tmp, "dangle")
+    cite.mark(dangling, "dangling", "gone_fn_80000000",
+              "the unit is no longer a key")
+    return True, ("ok   mark-refusals: fleet-evidence, prose-era and the kind "
+                  "enum all refuse a false record; the true ones land")
+
+
 def run() -> int:
     ts = time.strftime("%Y%m%d-%H%M%S")
     ev = REPO / ".verify" / f"cite-fixtures-{ts}"
@@ -270,6 +429,8 @@ def run() -> int:
         for case in (_append_case, _tab_case, _possessive_case,
                      _suggest_case, _park_case, _park_registered_case,
                      _park_existing_case, _atomic_case, _attempt_case,
+                     _unpark_case, _unpark_registered_case,
+                     _unpark_absent_case, _mark_case, _mark_refusal_case,
                      _grammar_case):
             good, text = case(tmp)
             ok = ok and good
