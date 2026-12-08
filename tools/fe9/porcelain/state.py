@@ -9,7 +9,7 @@ naming the query — an empty or stderr-only answer is a defect, not a
 verdict (status --unit behavior kept).
 
 Usage:
-    python3 -m tools.fe9.state <NAME|VMA|SYMBOL|gap:N> [--json]
+    python3 -m tools.fe9.porcelain.state <NAME|VMA|SYMBOL|gap:N> [--json]
                     [--routes FILE] [--verify-staged FILE ...]
 
 <target> is a unit name (or its path stem), a gap index "gap:N" (1-based,

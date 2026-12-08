@@ -22,9 +22,9 @@ kickoff pins routes and model ids in a receipt at launch (MC7: the
 topology is checked against the cap before anything spawns).
 
 Usage:
-    python3 -m tools.fe9.next [--until N|red] [--json]
-    python3 -m tools.fe9.next --check [--routes FILE]
-    python3 -m tools.fe9.next --kickoff [--routes FILE]
+    python3 -m tools.fe9.porcelain.next [--until N|red] [--json]
+    python3 -m tools.fe9.porcelain.next --check [--routes FILE]
+    python3 -m tools.fe9.porcelain.next --kickoff [--routes FILE]
 """
 import json
 import sys
@@ -44,7 +44,7 @@ from tools.fe9 import receipt
 TOOL = "next"
 
 ANSWER_TABLE = {
-    0: ("queued", "open each offered unit with python3 -m tools.fe9.state "
+    0: ("queued", "open each offered unit with python3 -m tools.fe9.porcelain.state "
                   "<unit>; the excluded summary is the park/wall record"),
     1: ("refused", "fix what the message names (policy, renderer section, "
                    "or routes), then re-run"),
@@ -234,7 +234,7 @@ def run(root: Path, *, until: str | None = None, json_out: bool = False,
                     excluded=len(excluded))
     print(render_queue(offered, excluded, cap))
     for q in (offered if cap is None else offered[:cap]):
-        print(f"NEXT python3 -m tools.fe9.state {q['unit']}")
+        print(f"NEXT python3 -m tools.fe9.porcelain.state {q['unit']}")
     return emit(0, offered=len(offered), excluded=len(excluded),
                 until=until)
 

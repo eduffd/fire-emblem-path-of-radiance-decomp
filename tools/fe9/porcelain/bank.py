@@ -14,7 +14,7 @@ untracked), runs the ordinary commit path (never amend — row 1122), and
 leaves DECISIONS and units.toml to cite.
 
 Usage:
-    python3 -m tools.fe9.bank --reason "coordinator 90m bound"
+    python3 -m tools.fe9.porcelain.bank --reason "coordinator 90m bound"
 """
 import subprocess
 import sys
@@ -51,7 +51,7 @@ def run(root: Path, reason: str) -> int:
     merge = _git(root, "rev-parse", "--verify", "--quiet", "MERGE_HEAD")
     if merge.returncode == 0:
         print("bank: a merge is in progress; a salvage must not be the "
-              "merge commit\n    fix: python3 -m tools.fe9.repair",
+              "merge commit\n    fix: python3 -m tools.fe9.porcelain.repair",
               file=sys.stderr)
         return emit(2, reason="merge-in-progress")
     st = _git(root, "status", "--porcelain")
