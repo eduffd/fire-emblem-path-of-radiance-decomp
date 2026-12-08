@@ -96,7 +96,7 @@ def _clean_env() -> dict[str, str]:
 
 def _git(tmp: Path, *args: str) -> str:
     r = subprocess.run(["git", "-C", str(tmp), *args],
-                       capture_output=True, text=True, env=_clean_env())
+                       capture_output=True, text=True, env=_clean_env(), encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
     return r.stdout
@@ -104,7 +104,7 @@ def _git(tmp: Path, *args: str) -> str:
 
 def _src_ext(tmp: Path) -> dict[str, str]:
     out = {}
-    for line in (tmp / "src_ext.tsv").read_text().splitlines():
+    for line in (tmp / "src_ext.tsv").read_text(encoding="utf-8").splitlines():
         if line.strip():
             stem, ext = line.split("\t")
             out[stem] = ext
@@ -118,7 +118,7 @@ def _sources(tmp: Path) -> dict[str, Source]:
 
 def _materialize(fx: Path) -> Path:
     """Copy the fixture to a scratch dir; give lane 7 a real base..HEAD."""
-    spec = json.loads((fx / "spec.json").read_text())
+    spec = json.loads((fx / "spec.json").read_text(encoding="utf-8"))
     tmp = Path(tempfile.mkdtemp(prefix=f"gate-fixture-{fx.name}-"))
     shutil.copytree(fx, tmp, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("spec.json"))
@@ -131,7 +131,7 @@ def _materialize(fx: Path) -> Path:
     for p in spec.get("changed_paths", []):
         f = tmp / p
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text("fixture changed build input\n")
+        f.write_text("fixture changed build input\n", encoding="utf-8", newline="")
     if spec.get("changed_paths"):
         _git(tmp, "add", "-A")
         _git(tmp, "commit", "-qm", "fixture head state")
@@ -169,7 +169,7 @@ def _victim_repo() -> Path:
     _git(victim, "init", "-q", "-b", "main")
     _git(victim, "config", "user.email", "victim@example.invalid")
     _git(victim, "config", "user.name", "victim")
-    (victim / "work").write_text("live worktree state\n")
+    (victim / "work").write_text("live worktree state\n", encoding="utf-8", newline="")
     _git(victim, "add", "-A")
     _git(victim, "commit", "-qm", "victim work")
     return victim
@@ -298,7 +298,7 @@ def _check(exp: dict, lane) -> tuple[bool, str]:
 
 
 def _run_fixture(fx: Path) -> tuple[bool, str]:
-    spec = json.loads((fx / "spec.json").read_text())
+    spec = json.loads((fx / "spec.json").read_text(encoding="utf-8"))
     tmp = _materialize(fx)
     saved = None
     old_path = os.environ.get("PATH", "")
@@ -360,20 +360,20 @@ def run_fixtures(names: list[str] | None = None) -> int:
     for fx in fx_dirs:
         ok, text = _run_fixture(fx)
         all_ok = all_ok and ok
-        (ev / f"fixture-{fx.name}.txt").write_text(text + "\n")
+        (ev / f"fixture-{fx.name}.txt").write_text(text + "\n", encoding="utf-8", newline="")
         summary.append(f"{'GREEN' if ok else 'RED'}  {fx.name}")
         print(text)
     ok, text = _hostile_replay(fx_dirs[0])
     all_ok = all_ok and ok
-    (ev / "hook-env-replay.txt").write_text(text + "\n")
+    (ev / "hook-env-replay.txt").write_text(text + "\n", encoding="utf-8", newline="")
     summary.append(f"{'GREEN' if ok else 'RED'}  hook-env-replay")
     print(text)
     lane_fx = next((d for d in fx_dirs
-                    if "lane7_coverage" in (d / "spec.json").read_text()),
+                    if "lane7_coverage" in (d / "spec.json").read_text(encoding="utf-8")),
                    fx_dirs[0])
     ok, text = _hostile_lanes(lane_fx)
     all_ok = all_ok and ok
-    (ev / "hook-env-lanes.txt").write_text(text + "\n")
+    (ev / "hook-env-lanes.txt").write_text(text + "\n", encoding="utf-8", newline="")
     summary.append(f"{'GREEN' if ok else 'RED'}  hook-env-lanes")
     print(text)
     verdict = ("GREEN: every recorded drain24 defect is flagged correctly "
@@ -381,7 +381,7 @@ def run_fixtures(names: list[str] | None = None) -> int:
                if all_ok else "RED: a fixture or the hook-env replay regressed")
     print("\n".join(summary))
     print(f"gate-fixtures {verdict}  evidence: {ev.relative_to(_REPO_ROOT)}")
-    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n", encoding="utf-8", newline="")
     return 0 if all_ok else 1
 
 

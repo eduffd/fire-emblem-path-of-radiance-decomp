@@ -113,14 +113,14 @@ def save_slot(root: Path, rec: SlotRecord) -> Path:
     p = _slot_path(root, rec.slot)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n")
+    tmp.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="")
     tmp.replace(p)
     return p
 
 
 def _nt_cim(args: list[str]) -> str:
     r = subprocess.run(["powershell.exe", "-NoProfile", "-Command", *args],
-                       capture_output=True, text=True, check=False)
+                       capture_output=True, text=True, check=False, encoding="utf-8", errors="replace")
     return (r.stdout or "").strip()
 
 
@@ -169,7 +169,7 @@ def _ps(pid: int) -> str | None:
         out = _nt_cim([f"Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -eq {int(pid)} }} | Select-Object -ExpandProperty CommandLine"])
         return out.replace("\\", "/") or None
     r = subprocess.run(["ps", "-p", str(pid), "-o", "args="],
-                       capture_output=True, text=True, check=False)
+                       capture_output=True, text=True, check=False, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         return None
     line = next((ln.strip() for ln in r.stdout.splitlines() if ln.strip()), "")
@@ -182,7 +182,7 @@ def _git(wt: Path, *args: str) -> tuple[int, str]:
     # fixtures hit this as issue #67)
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     r = subprocess.run(["git", "-C", str(wt), *args], capture_output=True,
-                       text=True, check=False, env=env)
+                       text=True, check=False, env=env, encoding="utf-8", errors="replace")
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -250,7 +250,7 @@ def retire_timer(root: Path, slot: str) -> list[str]:
     pat = rf"{TIMER_TOKEN}/{re.escape(slot)}\.sh( |$)"
     if shutil.which("pkill"):
         r = subprocess.run(["pkill", "-f", pat], capture_output=True,
-                           text=True, check=False)
+                           text=True, check=False, encoding="utf-8", errors="replace")
         if r.returncode == 0:
             out.append(f"retired unrecorded timer(s) matching /{pat}/")
     elif os.name == "nt":
@@ -446,7 +446,7 @@ def _ps_list_raw() -> str:
         out = _nt_cim(["Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"])
         return out
     r = subprocess.run(["ps", "-axo", "pid=,args="], capture_output=True,
-                       text=True, check=False)
+                       text=True, check=False, encoding="utf-8", errors="replace")
     return r.stdout
 
 
@@ -577,7 +577,7 @@ def dispatch(root: Path, slot: str, cmd: list[str], probe_after: int,
 
 def _tail(path: str | Path, lines: int = SNAP_TAIL_LINES) -> str:
     try:
-        text = Path(path).read_text(errors="replace")
+        text = Path(path).read_text(errors="replace", encoding="utf-8")
     except OSError:
         return "(log unreadable)"
     tail = text.splitlines()[-lines:]
@@ -618,7 +618,7 @@ def snapshot(root: Path, slot: str, reason: str,
         _rc, st = _git(worktree, "status", "--porcelain")
         lines.append("  status: " + (st.replace("\n", "\n  ")
                                      if st.strip() else "(clean)"))
-    path.write_text("\n".join(lines) + "\n")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     return path
 
 

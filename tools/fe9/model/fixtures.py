@@ -384,7 +384,7 @@ def check_checkfile():
         (root / CHECKFILE_PATH).parent.mkdir(parents=True)
         (root / "build/GFEE01").mkdir(parents=True)
         (root / "build/GFEE01/main.dol").write_bytes(b"not a real dol")
-        (root / CHECKFILE_PATH).write_text("junk not a checkfile\n")
+        (root / CHECKFILE_PATH).write_text("junk not a checkfile\n", encoding="utf-8", newline="")
         _require(seal_of(root).state is SealState.UNKNOWN,
                  "a junk pin is not an unknown seal")
     return ("live checkfile parses under a MATCH seal; 10 malformed shapes "
@@ -673,7 +673,7 @@ def check_policy():
     enter."""
     import tempfile
 
-    text = (REPO / POLICY_PATH).read_text()
+    text = (REPO / POLICY_PATH).read_text(encoding="utf-8")
     p = parse(text)
     _require((p.cap, p.timebox_min, p.variant_budget) == (7, 90, 8),
              f"live policy numbers are {p.cap}/{p.timebox_min}/"
@@ -698,13 +698,13 @@ def check_policy():
         rp = Path(d) / "routes.toml"
         rp.write_text('[[backends]]\nname = "a"\n'
                       'endpoint = "http://127.0.0.1:1"\nmodel = "m"\n'
-                      "slots = 2\n")
+                      "slots = 2\n", encoding="utf-8", newline="")
         routes = load_routes(rp)
         line = standing_line(p, routes)
         _require("http://127.0.0.1:1" in line and "2 slot(s)" in line,
                  f"standing line lost the routes: {line}")
         rp.write_text('[[backends]]\nname = "a"\nendpoint = "e"\n'
-                      'model = "m"\nslots = 0\n')
+                      'model = "m"\nslots = 0\n', encoding="utf-8", newline="")
         _raises(PolicyError, lambda: load_routes(rp), ["positive integer"])
 
         from tools.fe9.porcelain import state as state_verb
@@ -832,13 +832,13 @@ def run(names=None):
         ok_all = ok_all and ok
         line = f"{'GREEN' if ok else 'RED'}  {name}: {msg}"
         print(line)
-        (ev / f"fixture-{name}.txt").write_text(msg + "\n")
+        (ev / f"fixture-{name}.txt").write_text(msg + "\n", encoding="utf-8", newline="")
         summary.append(line)
     ran = ", ".join(name for name, _ in fixtures)
     verdict = (f"model-fixtures GREEN {len(fixtures)}/{len(fixtures)}: {ran}"
                if ok_all else f"model-fixtures RED: {ran}")
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n", encoding="utf-8", newline="")
     print(f"evidence: {ev.relative_to(REPO)}")
     return 0 if ok_all else 1
 

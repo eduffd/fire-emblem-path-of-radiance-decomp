@@ -61,7 +61,7 @@ TEMPLATE = REPO / "tools/fe9/fleet_watchdog.sh"
 def _git(root: Path, *args: str) -> tuple[int, str]:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     r = subprocess.run(["git", "-C", str(root), *args], capture_output=True,
-                       text=True, check=False, env=env)
+                       text=True, check=False, env=env, encoding="utf-8", errors="replace")
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -83,8 +83,8 @@ class Case:
         _git(self.root, "config", "user.email", "fixture@example.invalid")
         _git(self.root, "config", "user.name", "fixture")
         (self.root / "DECISIONS.tsv").write_text(
-            "what\twhy\tevidence\tresult\n")
-        (self.root / "README").write_text("fixture\n")
+            "what\twhy\tevidence\tresult\n", encoding="utf-8", newline="")
+        (self.root / "README").write_text("fixture\n", encoding="utf-8", newline="")
         _git(self.root, "add", "-A")
         _git(self.root, "commit", "-qm", "fixture base")
 
@@ -94,7 +94,7 @@ class Case:
         if not fleet_dir.is_dir():
             return out
         for p in sorted(fleet_dir.glob("*.json")):
-            d = json.loads(p.read_text())
+            d = json.loads(p.read_text(encoding="utf-8"))
             out += [d[k] for k in ("pid", "timer_pid") if d.get(k)]
         return out
 
@@ -124,7 +124,7 @@ def _plant_policy(root: Path, cap: int = 8) -> None:
         'acceptance = "dol_check.py --relink prints PASS"\n'
         'verify = ["configure", "shape_check", "relink", "gate"]\n'
         'forbidden = ["push", "merge into main"]\n'
-        'report_sections = ["state", "relink result"]\n')
+        'report_sections = ["state", "relink result"]\n', encoding="utf-8", newline="")
 
 
 def _gitroot(prefix: str) -> Path:
@@ -132,8 +132,8 @@ def _gitroot(prefix: str) -> Path:
     _git(root, "init", "-q")
     _git(root, "config", "user.email", "fixture@example.invalid")
     _git(root, "config", "user.name", "fixture")
-    (root / "README").write_text("fixture\n")
-    (root / "DECISIONS.tsv").write_text("what\twhy\tevidence\tresult\n")
+    (root / "README").write_text("fixture\n", encoding="utf-8", newline="")
+    (root / "DECISIONS.tsv").write_text("what\twhy\tevidence\tresult\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
     _git(root, "commit", "-qm", "base")
     return root
@@ -183,7 +183,7 @@ def fx_arm_exec_bit() -> tuple[bool, str]:
             # phase B asserts on a clean .fleet state
             shutil.rmtree(case.root / ".fleet", ignore_errors=True)
         template = case.root / "tools/fe9/fleet_watchdog.sh"
-        template.write_text("#!/bin/sh\nexit 3\n")
+        template.write_text("#!/bin/sh\nexit 3\n", encoding="utf-8", newline="")
         os.chmod(template, 0o755)
         rc, out, err = _call(fleet.arm, case.root, "ds1", 120)
         _check(problems, rc == 1, f"instant-exit timer: rc {rc}")
@@ -324,7 +324,7 @@ def fx_kill_reason() -> tuple[bool, str]:
         snaps = sorted((case.root / ".fleet/snapshots").glob("qw2-*.txt"))
         _check(problems, bool(snaps), "no snapshot written by the kill")
         if snaps:
-            text = snaps[-1].read_text()
+            text = snaps[-1].read_text(encoding="utf-8")
             _check(problems, "kill: fixture drain" in text,
                    "snapshot does not record the reason")
             _check(problems, "sleep" in text,
@@ -353,7 +353,7 @@ def fx_close_dispositions() -> tuple[bool, str]:
             slot="s-commit", base=base,
             log=str(case.root / ".fleet/logs/s-commit.log")))
         (wt / "DECISIONS.tsv").write_text(
-            "what\twhy\tevidence\tresult\nfixture row\n")
+            "what\twhy\tevidence\tresult\nfixture row\n", encoding="utf-8", newline="")
         _git(wt, "add", "-A")
         _git(wt, "commit", "-qm", "worker rows")
         rc, out, _ = _call(fleet.close, case.root, ["s-commit"], str(wt))
@@ -367,14 +367,14 @@ def fx_close_dispositions() -> tuple[bool, str]:
         wts["s-bank"] = wt
         fleet.save_slot(case.root, fleet.SlotRecord(
             slot="s-bank", base=_git(wt, "rev-parse", "HEAD")[1].strip()))
-        (wt / "scratch.c").write_text("authored work\n")
+        (wt / "scratch.c").write_text("authored work\n", encoding="utf-8", newline="")
         rc, out, _ = _call(fleet.close, case.root, ["s-bank"], str(wt))
         _check(problems, rc == 0 and "BANK" in out and "dirty" in out,
                f"BANK wrong: {out}")
         # SNAPSHOT: clean tree, a snapshot on file
         snaps = case.root / ".fleet/snapshots"
         snaps.mkdir(parents=True, exist_ok=True)
-        (snaps / "s-snap-1.txt").write_text("fleet snapshot s-snap\n")
+        (snaps / "s-snap-1.txt").write_text("fleet snapshot s-snap\n", encoding="utf-8", newline="")
         rc, out, _ = _call(fleet.close, case.root, ["s-snap"], None)
         _check(problems, rc == 0 and "SNAPSHOT" in out and
                "s-snap-1.txt" in out, f"SNAPSHOT wrong: {out}")
@@ -538,7 +538,7 @@ def run_fixtures(names: list[str] | None = None) -> int:
     for name in names or list(CASES):
         ok, text = CASES[name]()
         all_ok = all_ok and ok
-        (ev / f"case-{name}.txt").write_text(text + "\n")
+        (ev / f"case-{name}.txt").write_text(text + "\n", encoding="utf-8", newline="")
         summary.append(f"{'GREEN' if ok else 'RED'}  {name}")
         print(f"{name}: {text}")
     verdict = ("GREEN: every fleet liveness incident is refused the way "
@@ -546,7 +546,7 @@ def run_fixtures(names: list[str] | None = None) -> int:
                if all_ok else "RED: a fleet refusal regressed")
     print("\n".join(summary))
     print(f"fleet-fixtures {verdict}  evidence: {ev.relative_to(REPO)}")
-    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n", encoding="utf-8", newline="")
     return 0 if all_ok else 1
 
 

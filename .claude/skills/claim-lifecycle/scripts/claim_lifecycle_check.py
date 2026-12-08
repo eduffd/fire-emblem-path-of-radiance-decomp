@@ -560,7 +560,7 @@ def _ann(text):
     with tempfile.TemporaryDirectory() as d:
         cfg = Path(d) / "config/GFEE01"
         cfg.mkdir(parents=True)
-        (cfg / "units.toml").write_text(text)
+        (cfg / "units.toml").write_text(text, encoding="utf-8", newline="")
         return real_parse.load_annotations(Path(d))
 
 
@@ -649,24 +649,24 @@ def _agreement_validate():
     def run(tmp, splits_text, units_text=None, reg="game/ghost.c"):
         cfgdir = tmp / "config/GFEE01"
         cfgdir.mkdir(parents=True, exist_ok=True)
-        (cfgdir / "splits.txt").write_text(splits_text)
+        (cfgdir / "splits.txt").write_text(splits_text, encoding="utf-8", newline="")
         (cfgdir / "config.yml").write_text(
             "object_base: orig/GFEE01\nobject: sys/main.dol\n"
             "hash: " + DUMP_SHA + "\n"
             "symbols: config/GFEE01/symbols.txt\n"
             "splits: config/GFEE01/splits.txt\n"
-            "mw_comment_version: 11\n")
+            "mw_comment_version: 11\n", encoding="utf-8", newline="")
         pin = cfgdir / "build.sha1"
         # a perfect never-built pin passes on a root with no build dir;
         # the dump sha would be the class-L refusal (DECISIONS row 84)
-        pin.write_text("2" * 40 + "  build/GFEE01/main.dol\n")
+        pin.write_text("2" * 40 + "  build/GFEE01/main.dol\n", encoding="utf-8", newline="")
         # row 2 carries the hex token the citing entries share (the
         # citation-rot lane joins units.toml evidence to row text)
         (tmp / "DECISIONS.tsv").write_text(
             "what\twhy\tevidence\tresult\n"
-            "lifecycle probe 0x80003100\twhy\trow 1\tok\n")
+            "lifecycle probe 0x80003100\twhy\trow 1\tok\n", encoding="utf-8", newline="")
         if units_text is not None:
-            (cfgdir / "units.toml").write_text(units_text)
+            (cfgdir / "units.toml").write_text(units_text, encoding="utf-8", newline="")
         caught = []
         try:
             check.validate(cfg_stub(reg), tmp)
@@ -1144,7 +1144,7 @@ ANCHORS = (
 def layer_anchors(res):
     missing = []
     for rel, needle in ANCHORS:
-        text = (REPO / rel).read_text(errors="replace")
+        text = (REPO / rel).read_text(errors="replace", encoding="utf-8")
         if needle not in text:
             missing.append(f"{rel}: {needle!r}")
     for m in missing:

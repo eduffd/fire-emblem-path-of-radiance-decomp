@@ -528,7 +528,7 @@ def main(argv: list[str] | None = None) -> int:
     for lane in lanes:
         (ev / f"lane-{lane.num}.txt").write_text(
             f"lane {lane.num}: {LANE_RULES[lane.num]}\nverdict: {lane.status}\n"
-            f"{lane.detail}\n\n{lane.evidence}\n")
+            f"{lane.detail}\n\n{lane.evidence}\n", encoding="utf-8", newline="")
 
     lines = [f"gate {name} {time.strftime('%Y-%m-%d %H:%M:%S')}  "
              f"head {sh(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'])[1]}"
@@ -572,7 +572,7 @@ def main(argv: list[str] | None = None) -> int:
                           name=name, evidence=ev.relative_to(ROOT),
                           receipt=rid_text or None, next=advice)
     text = "\n".join(lines) + "\n" + receipt_line + "\n" + block + "\n"
-    (ev / "verdict.txt").write_text(text)
+    (ev / "verdict.txt").write_text(text, encoding="utf-8", newline="")
     print(text)
     return exit_code
 

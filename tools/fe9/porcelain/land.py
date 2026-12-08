@@ -173,7 +173,7 @@ def run(root: Path, *, message: str | None, receipts: list[str],
         return emit(0, mode="compose")
     gp = repair._git_path(root, "fe9-land-msg")
     msgfile = gp if gp is not None else root / ".git" / "fe9-land-msg"
-    msgfile.write_text(body, encoding="utf-8")
+    msgfile.write_text(body, encoding="utf-8", newline="")
     r = repair._raw(root, "commit", "-F", str(msgfile))
     if r.returncode != 0:
         print("land: the commit-msg hook rejected the composed commit "

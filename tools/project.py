@@ -1574,7 +1574,7 @@ def generate_build_ninja(
         n.default(build_config_path)
 
     # Write build.ninja
-    with open("build.ninja", "w", encoding="utf-8") as f:
+    with open("build.ninja", "w", encoding="utf-8", newline="") as f:
         f.write(out.getvalue())
     out.close()
 
@@ -1801,7 +1801,7 @@ def generate_objdiff_config(
             return d
 
     # Write objdiff.json
-    with open("objdiff.json", "w", encoding="utf-8") as w:
+    with open("objdiff.json", "w", encoding="utf-8", newline="") as w:
 
         def unix_path(input: Any) -> str:
             return str(input).replace(os.sep, "/") if input else ""
@@ -2012,7 +2012,7 @@ def generate_compile_commands(
             add_unit(unit)
 
     # Write compile_commands.json
-    with open("compile_commands.json", "w", encoding="utf-8") as w:
+    with open("compile_commands.json", "w", encoding="utf-8", newline="") as w:
 
         def default_format(o):
             if isinstance(o, Path):
@@ -2048,7 +2048,7 @@ def calculate_progress(config: ProjectConfig) -> None:
     summary_path = os.getenv("GITHUB_STEP_SUMMARY")
     summary_file: Optional[IO[str]] = None
     if summary_path:
-        summary_file = open(summary_path, "a", encoding="utf-8")
+        summary_file = open(summary_path, "a", encoding="utf-8", newline="")
         summary_file.write("```\n")
 
     def progress_print(s: str) -> None:

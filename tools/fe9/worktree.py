@@ -85,7 +85,7 @@ def sh(cmd, cwd=None) -> tuple[int, str]:
     if os.name == "nt":
         argv = _nt_shebang_fallback(argv)
     r = subprocess.run(argv, capture_output=True, text=True,
-                       cwd=str(cwd) if cwd else None)
+                       cwd=str(cwd) if cwd else None, encoding="utf-8", errors="replace")
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
@@ -163,7 +163,7 @@ def _record(wt: Path, name: str, branch: str, base: str,
            "dump_sha": DUMP_SHA if dump_mode == "symlink" else None,
            "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "host": platform.node()}
-    (wt / RECORD).write_text(json.dumps(rec, indent=2) + "\n")
+    (wt / RECORD).write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8", newline="")
     return rec
 
 
@@ -181,7 +181,7 @@ def _read_record(wt: Path) -> dict | None:
     if not p.exists():
         return None
     try:
-        return json.loads(p.read_text())
+        return json.loads(p.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return None
 
@@ -484,7 +484,7 @@ def provision(dol_file: Path, root: Path = ROOT) -> None:
 # --- the gate's lane-1 recipe, owned here (gate.py delegates) ---------------
 
 def first_mwcc_target(build_ninja: Path) -> str | None:
-    for line in build_ninja.read_text().splitlines():
+    for line in build_ninja.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^build (\S+\.o): (mwcc\S*)\b", line)
         if m:
             return m.group(1)
@@ -588,7 +588,7 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
             cleanup_worktree(wt, parent)
             sys.exit(f"gate: trial compile failed in the worktree even in "
                      f"copy mode:\n{log2}")
-    (ev / "worktree-trial.txt").write_text(f"mode: {mode}\n\n{log}\n")
+    (ev / "worktree-trial.txt").write_text(f"mode: {mode}\n\n{log}\n", encoding="utf-8", newline="")
     return wt, parent, mode
 
 

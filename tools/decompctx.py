@@ -69,7 +69,7 @@ def import_c_file(in_file: str) -> str:
         with open(in_file, encoding="utf-8") as file:
             out_text += process_file(in_file, list(file))
     except Exception:
-        with open(in_file) as file:
+        with open(in_file, encoding="utf-8") as file:
             out_text += process_file(in_file, list(file))
     return out_text
 
@@ -163,11 +163,11 @@ def main():
     output = generate_prelude(prelude_defines)
     output += import_c_file(args.c_file)
 
-    with open(os.path.join(root_dir, args.output), "w", encoding="utf-8") as f:
+    with open(os.path.join(root_dir, args.output), "w", encoding="utf-8", newline="") as f:
         f.write(output)
 
     if args.depfile:
-        with open(os.path.join(root_dir, args.depfile), "w", encoding="utf-8") as f:
+        with open(os.path.join(root_dir, args.depfile), "w", encoding="utf-8", newline="") as f:
             f.write(sanitize_path(args.output) + ":")
             for dep in deps:
                 path = sanitize_path(dep)

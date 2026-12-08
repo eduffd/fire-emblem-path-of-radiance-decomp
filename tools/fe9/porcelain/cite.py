@@ -307,10 +307,10 @@ def _write_both(path_a: Path, text_a: str | None, path_b: Path,
                   else None))
     try:
         if text_a is not None:
-            path_a.write_text(text_a, encoding="utf-8")
+            path_a.write_text(text_a, encoding="utf-8", newline="")
         if text_b is not None:
             path_b.parent.mkdir(parents=True, exist_ok=True)
-            path_b.write_text(text_b, encoding="utf-8")
+            path_b.write_text(text_b, encoding="utf-8", newline="")
     except Exception:
         for p, orig in originals:
             if orig is None and not p.exists():
@@ -380,7 +380,7 @@ def main(argv: list[str] | None = None) -> int:
             return emit(0, mode="attempt", row=num, unit=args.attempt)
         num, dtext = append(ROOT, args.what, args.why, args.evidence,
                             args.result)
-        (ROOT / decisions.DECISIONS).write_text(dtext, encoding="utf-8")
+        (ROOT / decisions.DECISIONS).write_text(dtext, encoding="utf-8", newline="")
         print(f"row {num}: {args.what}")
         return emit(0, mode="append", row=num)
     except CiteRefused as e:

@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     if old_sha == new_sha:
         print(f"already sealed at {new_sha}: nothing to do (build.sha1 unchanged)")
         return emit(0, detail=f"already current at {new_sha}")
-    CHECK_SHA.write_text(line)
+    CHECK_SHA.write_text(line, encoding="utf-8", newline="")
     print(f"sealed build.sha1: {old_sha} -> {new_sha}  build/GFEE01/main.dol")
 
     # Belt and braces: the freshly written checkfile must pass dtk's own check.
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     (EVIDENCE / f"seal-{ts}.txt").write_text(
         f"seal {time.strftime('%Y-%m-%d %H:%M:%S')}\nrelink PASS: {pass_line}\n"
         f"{old_sha} -> {new_sha}\n\nDECISIONS row (paste; the seal never "
-        f"writes DECISIONS.tsv):\n{row}\n")
+        f"writes DECISIONS.tsv):\n{row}\n", encoding="utf-8", newline="")
     print("\nDECISIONS row (paste; the seal never writes DECISIONS.tsv):")
     print(row)
     return emit(0, detail=f"{old_sha} -> {new_sha}")

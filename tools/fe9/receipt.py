@@ -47,7 +47,7 @@ def _head(root: Path) -> str:
     env = {k: v for k, v in os.environ.items()
            if not k.startswith("GIT_")}
     r = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
-                       capture_output=True, text=True, check=False, env=env)
+                       capture_output=True, text=True, check=False, env=env, encoding="utf-8", errors="replace")
     h = r.stdout.strip()
     if r.returncode != 0 or len(h) != 40 or not set(h) <= _HEX:
         raise ValueError(
@@ -106,14 +106,14 @@ def write(root: Path, tool: str, *, exit: int, verdict: str,
     while p.exists():  # two runs in one second: keep both receipts
         p = p.with_name(f"{p.stem}-{n}{p.suffix}")
         n += 1
-    p.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    p.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="")
     return p
 
 
 def load(path: Path) -> dict:
     """Parse and validate a receipt; ValueError names the defect."""
     try:
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         raise ValueError(f"receipt: {path} does not parse as JSON ({e})")
     missing = [k for k in _REQUIRED if k not in data]

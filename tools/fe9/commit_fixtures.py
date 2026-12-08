@@ -63,14 +63,14 @@ def _env() -> dict[str, str]:
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(root), capture_output=True,
-                          text=True, check=False, env=_clean_env())
+                          text=True, check=False, env=_clean_env(), encoding="utf-8", errors="replace")
 
 
 def _tool(root: Path, *args: str,
           stdin: str | None = None) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, "-m", "tools.fe9.commits", *args],
                           cwd=str(root), capture_output=True, text=True,
-                          check=False, env=_env(), input=stdin)
+                          check=False, env=_env(), input=stdin, encoding="utf-8", errors="replace")
 
 
 def _commit(root: Path, msg: str) -> subprocess.CompletedProcess:
@@ -82,7 +82,7 @@ def _write_commit(root: Path, name: str,
                   msg: str) -> subprocess.CompletedProcess:
     """A commit with content: an empty setup commit fails silently and
     leaves the case running against the wrong HEAD."""
-    (root / name).write_text(name + "\n")
+    (root / name).write_text(name + "\n", encoding="utf-8", newline="")
     return _commit(root, msg)
 
 
@@ -93,8 +93,8 @@ def _lab_repo(tmp: Path, name: str) -> Path:
     root.mkdir()
     (root / "DECISIONS.tsv").write_text(
         "what\twhy\tevidence\tresult\n"
-        "2026-10-26 lab base row\tbase\tevidence\tdone\n")
-    (root / "base.txt").write_text("base\n")
+        "2026-10-26 lab base row\tbase\tevidence\tdone\n", encoding="utf-8", newline="")
+    (root / "base.txt").write_text("base\n", encoding="utf-8", newline="")
     _git(root, "init", "-q", "-b", "main")
     _git(root, "config", "user.email", "lab@example.invalid")
     _git(root, "config", "user.name", "commit lab")
@@ -106,7 +106,7 @@ def _lab_repo(tmp: Path, name: str) -> Path:
     for hook, entry in entries:
         h = hooks / hook
         h.write_text(f'#!/bin/sh\nexec env PYTHONPATH="{_REPO}" '
-                     f'"{sys.executable}" -m tools.fe9.commits {entry}\n')
+                     f'"{sys.executable}" -m tools.fe9.commits {entry}\n', encoding="utf-8", newline="")
         h.chmod(0o755)
     _git(root, "config", "core.hooksPath", ".githooks")
     r = _commit(root, "base")
@@ -125,7 +125,7 @@ def _fold_fires(root: Path) -> tuple[bool, str]:
     """Row 34: a pass HEAD, an unchanged message, a changed tree."""
     _write_commit(root, "landed.txt", "landing\n\nVerdict: pass (lab evidence)")
     landed = _head(root)
-    (root / "late.txt").write_text("folded content\n")
+    (root / "late.txt").write_text("folded content\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
     r = _git(root, "commit", "--amend", "--no-edit")
     out = r.stdout + r.stderr
@@ -149,7 +149,7 @@ def _amend_allowed(root: Path, trailer: str | None) -> tuple[bool, str]:
     label = "wip-labeled" if trailer else "trailer-less"
     msg = "scratch work" + (f"\n\n{trailer}" if trailer else "")
     _write_commit(root, "scratch.txt", msg)
-    (root / "late.txt").write_text("content\n")
+    (root / "late.txt").write_text("content\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
     r = _git(root, "commit", "--amend", "--no-edit")
     if r.returncode == 0:
@@ -160,7 +160,7 @@ def _amend_allowed(root: Path, trailer: str | None) -> tuple[bool, str]:
 
 def _fresh_commit_allowed(root: Path) -> tuple[bool, str]:
     _write_commit(root, "landed.txt", "landing\n\nVerdict: pass (lab evidence)")
-    (root / "next.txt").write_text("next\n")
+    (root / "next.txt").write_text("next\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
     r = _git(root, "commit", "-m", "follow-up")
     if r.returncode == 0:
@@ -174,14 +174,14 @@ def _branch(root: Path, name: str, commits: list[str]) -> None:
     reproduce their shas: freshness is observable, not clock luck."""
     _git(root, "checkout", "-q", "-b", name)
     for i, msg in enumerate(commits):
-        (root / f"{msg.split()[0]}.txt").write_text(msg + "\n")
+        (root / f"{msg.split()[0]}.txt").write_text(msg + "\n", encoding="utf-8", newline="")
         _git(root, "add", "-A")
         env = _clean_env()
         when = f"2026-10-0{i + 1}T00:00:00"
         env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = when
         r = subprocess.run(["git", "commit", "-m", msg], cwd=str(root),
                            capture_output=True, text=True, check=False,
-                           env=env)
+                           env=env, encoding="utf-8", errors="replace")
         assert r.returncode == 0, r.stderr
     _git(root, "checkout", "-q", "main")
 
@@ -214,9 +214,9 @@ def _land_happy(root: Path) -> tuple[bool, str]:
 def _land_sequencer_refused(root: Path) -> tuple[bool, str]:
     _branch(root, "side", ["alpha one"])
     _git(root, "checkout", "-q", "-b", "main2", "main")
-    (root / "clash.txt").write_text("clash\n")
+    (root / "clash.txt").write_text("clash\n", encoding="utf-8", newline="")
     _commit(root, "main clash")
-    (root / "alpha.txt").write_text("main overwrote the pick\n")
+    (root / "alpha.txt").write_text("main overwrote the pick\n", encoding="utf-8", newline="")
     r = _commit(root, "main clash 2")
     assert r.returncode == 0, r.stderr
     pick = _git(root, "rev-parse", "side").stdout.strip()
@@ -268,15 +268,15 @@ def _rewind_guard(root: Path) -> tuple[bool, str]:
     """Row 39 replayed: a reset drops a pushed pass commit (with its
     DECISIONS row) and an unpushed wip commit; the guard names the first
     and stays silent on the second."""
-    (root / "p.txt").write_text("pushed landing\n")
+    (root / "p.txt").write_text("pushed landing\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
-    with (root / "DECISIONS.tsv").open("a") as f:
+    with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
         f.write("2026-10-26 lab landed row\tthe landing\tevidence\tdone\n")
     r = _git(root, "commit", "-m", "pushed landing\n\nVerdict: pass (lab)")
     assert r.returncode == 0, r.stderr
     pushed = _head(root)
     _git(root, "update-ref", "refs/remotes/origin/main", pushed)
-    (root / "w.txt").write_text("wip scratch\n")
+    (root / "w.txt").write_text("wip scratch\n", encoding="utf-8", newline="")
     r = _commit(root, "wip scratch\n\nVerdict: wip (lab)")
     assert r.returncode == 0, r.stderr
     wip = _head(root)
@@ -312,7 +312,7 @@ def _bare_origin(root: Path) -> Path:
 def _pre_push(root: Path) -> tuple[bool, str]:
     """A non-fast-forward push that drops a pass commit is refused; one
     that drops only a wip commit goes through."""
-    (root / "p.txt").write_text("pushed landing\n")
+    (root / "p.txt").write_text("pushed landing\n", encoding="utf-8", newline="")
     r = _commit(root, "pushed landing\n\nVerdict: pass (lab)")
     assert r.returncode == 0, r.stderr
     _bare_origin(root)
@@ -323,7 +323,7 @@ def _pre_push(root: Path) -> tuple[bool, str]:
     _branch(root, "wipside", ["wip scratch"])
     _git(root, "push", "-q", "origin", "wipside:refs/heads/scratch")
     _git(root, "checkout", "-q", "main")
-    (root / "z.txt").write_text("sibling work\n")
+    (root / "z.txt").write_text("sibling work\n", encoding="utf-8", newline="")
     r = _commit(root, "sibling work\n\nVerdict: wip (lab)")
     assert r.returncode == 0, r.stderr
     r = _git(root, "push", "-f", "origin", "HEAD:refs/heads/scratch")
@@ -331,7 +331,7 @@ def _pre_push(root: Path) -> tuple[bool, str]:
         return False, (f"RED  pre-push refused a wip-only rewrite: "
                        f"{(r.stdout + r.stderr).strip()[-200:]}")
     _git(root, "checkout", "-q", "-b", "drop", "base")
-    (root / "z.txt").write_text("other work\n")
+    (root / "z.txt").write_text("other work\n", encoding="utf-8", newline="")
     r = _commit(root, "other work")
     assert r.returncode == 0, r.stderr
     dropped = _git(root, "rev-parse", "origin/main").stdout.strip()
@@ -388,11 +388,11 @@ def _lab_pin(root: Path, seeded: str = "") -> Path:
     row, and an optional seeded DECISIONS row is committed at base so it is
     never an added line later. The sleep puts the base commit time clearly
     behind every record the case writes after."""
-    (root / ".gitignore").write_text(".verify/\n")
+    (root / ".gitignore").write_text(".verify/\n", encoding="utf-8", newline="")
     (root / "config/GFEE01").mkdir(parents=True)
-    (root / "config/GFEE01/config.yml").write_text(f"hash: {_DUMP_SHA}\n")
+    (root / "config/GFEE01/config.yml").write_text(f"hash: {_DUMP_SHA}\n", encoding="utf-8", newline="")
     if seeded:
-        with (root / "DECISIONS.tsv").open("a") as f:
+        with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
             f.write(seeded)
     r = _commit(root, "lab setup\n\nVerdict: pass (.verify/lab-setup.txt)")
     assert r.returncode == 0, r.stderr
@@ -404,7 +404,7 @@ def _lab_record(root: Path, name: str, text: str) -> str:
     """A machine-local .verify/ record; returns the trailer cite path."""
     p = root / ".verify" / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text)
+    p.write_text(text, encoding="utf-8", newline="")
     return ".verify/" + name
 
 
@@ -417,9 +417,9 @@ def _pin_commit(root: Path, sha_text: str, trailer: str,
     """Stage the pin (and one appended row when given) by path, never with
     git add -A. A refusal leaves the staged content for the case's next
     attempt; the hook verdict rides git's streams."""
-    (root / _PIN_PATH).write_text(sha_text)
+    (root / _PIN_PATH).write_text(sha_text, encoding="utf-8", newline="")
     if row is not None:
-        with (root / "DECISIONS.tsv").open("a") as f:
+        with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
             f.write(row)
         _git(root, "add", "--", "DECISIONS.tsv")
     _git(root, "add", "--", _PIN_PATH)
@@ -598,9 +598,9 @@ def _pin_gate_dir(root: Path) -> tuple[bool, str]:
     _lab_pin(root)
     (root / ".verify/gate-lab").mkdir(parents=True)
     (root / ".verify/gate-lab/lane-2.txt").write_text(
-        "lane 2: relink identity\nverdict: PASS\n" + _dolcheck_record(_SEALED))
+        "lane 2: relink identity\nverdict: PASS\n" + _dolcheck_record(_SEALED), encoding="utf-8", newline="")
     (root / ".verify/gate-lab/verdict.txt").write_text(
-        "VERDICT: PASS\nlane summary\n")
+        "VERDICT: PASS\nlane summary\n", encoding="utf-8", newline="")
     r1 = _pin_commit(
         root, _pin_line(_SEALED),
         "gate verdict only\n\nVerdict: pass (.verify/gate-lab/verdict.txt)",
@@ -725,13 +725,13 @@ def _pin_branch_commit(root: Path) -> subprocess.CompletedProcess:
 def _main_moves_ahead(root: Path) -> None:
     """Main advances after the record was written, with a future committer
     date: the record postdates the pin it replaces but not this HEAD."""
-    (root / "later.txt").write_text("main moved on\n")
+    (root / "later.txt").write_text("main moved on\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
     env = _clean_env()
     env["GIT_AUTHOR_DATE"] = env["GIT_COMMITTER_DATE"] = "2026-12-01T00:00:00"
     r = subprocess.run(["git", "commit", "-m", "main moves ahead"],
                        cwd=str(root), capture_output=True, text=True,
-                       check=False, env=env)
+                       check=False, env=env, encoding="utf-8", errors="replace")
     assert r.returncode == 0, r.stderr
     _git(root, "update-ref", "refs/remotes/origin/main", _head(root))
 
@@ -825,9 +825,9 @@ def _pin_dead_value_co_staged(root: Path) -> tuple[bool, str]:
     reaches configure, so this hook leg is the only refusal before CI)."""
     _lab_pin(root)
     cite = _lab_record(root, "dol-check-lab.txt", _dolcheck_record(_DUMP_SHA))
-    (root / "config/GFEE01/config.yml").write_text(f"hash: {_SEALED}\n")
-    (root / _PIN_PATH).write_text(_pin_line(_DUMP_SHA))
-    with (root / "DECISIONS.tsv").open("a") as f:
+    (root / "config/GFEE01/config.yml").write_text(f"hash: {_SEALED}\n", encoding="utf-8", newline="")
+    (root / _PIN_PATH).write_text(_pin_line(_DUMP_SHA), encoding="utf-8", newline="")
+    with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
         f.write(_pin_row(f"sealed {_DUMP_SHA}"))
     _git(root, "add", "--", "DECISIONS.tsv", _PIN_PATH,
          "config/GFEE01/config.yml")
@@ -852,7 +852,7 @@ def _pin_merge_no_row(root: Path) -> tuple[bool, str]:
     _git(root, "checkout", "-q", "-b", "side")
     # --no-verify reproduces the residual class being probed: a pin move
     # that can only be judged as the merge stages it.
-    (root / _PIN_PATH).write_text(_pin_line(_SEALED))
+    (root / _PIN_PATH).write_text(_pin_line(_SEALED), encoding="utf-8", newline="")
     _git(root, "add", "--", _PIN_PATH)
     s = _git(root, "commit", "-q", "--no-verify",
              "-m", "side re-pins with no row")
@@ -883,7 +883,7 @@ def _pin_base_time_probe(root: Path) -> int | None:
          "base = _pin_base_time(Path.cwd())\n"
          "print('' if base is None else base)"],
         cwd=str(root), capture_output=True, text=True, check=False,
-        env=_env())
+        env=_env(), encoding="utf-8", errors="replace")
     assert r.returncode == 0, r.stderr
     return int(r.stdout.strip()) if r.stdout.strip() else None
 
@@ -987,7 +987,7 @@ def run() -> int:
     verdict = "commit-fixtures GREEN" if ok else "commit-fixtures RED"
     print(verdict)
     lines.append(verdict)
-    (ev / "summary.txt").write_text("\n".join(lines) + "\n")
+    (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
     print(f"commit-fixtures evidence: {ev.relative_to(_REPO)}")
     return 0 if ok else 1
 

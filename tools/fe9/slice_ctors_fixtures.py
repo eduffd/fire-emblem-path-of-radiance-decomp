@@ -124,7 +124,7 @@ def block_names(lines):
 
 def has_section(path, section):
     return any(line.startswith(f".section {section}")
-               for line in path.read_text().splitlines())
+               for line in path.read_text(encoding="utf-8").splitlines())
 
 
 def tile(units, section, lo, hi, label):
@@ -145,10 +145,10 @@ def tile(units, section, lo, hi, label):
 def write_tree(tmp, source, entries, data=False):
     (tmp / "src/game").mkdir(parents=True)
     (tmp / "config/GFEE01").mkdir(parents=True)
-    (tmp / "src/game/monster_80001000.s").write_text(source)
-    (tmp / "config/GFEE01/splits.txt").write_text(synth_splits(entries, data))
-    (tmp / "config/GFEE01/symbols.txt").write_text(synth_symbols())
-    (tmp / "configure.py").write_text(synth_configure())
+    (tmp / "src/game/monster_80001000.s").write_text(source, encoding="utf-8", newline="")
+    (tmp / "config/GFEE01/splits.txt").write_text(synth_splits(entries, data), encoding="utf-8", newline="")
+    (tmp / "config/GFEE01/symbols.txt").write_text(synth_symbols(), encoding="utf-8", newline="")
+    (tmp / "configure.py").write_text(synth_configure(), encoding="utf-8", newline="")
 
 
 def run_tool(module, tmp, argv):
@@ -172,7 +172,7 @@ def run_tool(module, tmp, argv):
 
 def check_physical(tmp, expected):
     for rel, symbols in expected.items():
-        lines = (tmp / rel).read_text().splitlines()
+        lines = (tmp / rel).read_text(encoding="utf-8").splitlines()
         got = ctors_symbols(lines)
         if got != symbols:
             raise AssertionError(f"{rel}: .ctors {got}, want {symbols}")
@@ -187,18 +187,18 @@ def check_fixture(spec):
             dest = tmp / spec["source"]
             dest.parent.mkdir(parents=True, exist_ok=True)
             (tmp / "config/GFEE01").mkdir(parents=True)
-            dest.write_text((REPO / spec["source"]).read_text())
+            dest.write_text((REPO / spec["source"]).read_text(encoding="utf-8"), encoding="utf-8", newline="")
             (tmp / "config/GFEE01/symbols.txt").write_text(
-                (REPO / "config/GFEE01/symbols.txt").read_text())
-            (tmp / "config/GFEE01/splits.txt").write_text(spec["splits"])
-            (tmp / "configure.py").write_text(spec["configure"])
+                (REPO / "config/GFEE01/symbols.txt").read_text(encoding="utf-8"), encoding="utf-8", newline="")
+            (tmp / "config/GFEE01/splits.txt").write_text(spec["splits"], encoding="utf-8", newline="")
+            (tmp / "configure.py").write_text(spec["configure"], encoding="utf-8", newline="")
         else:
             data = spec.get("data", False)
             orphan = spec.get("orphan", False)
             write_tree(tmp, synth_source(entries, data, orphan), entries, data)
         module = sb if spec["tool"] == "band" else sl
         out = run_tool(module, tmp, spec["argv"](tmp))
-        units = parse_splits((tmp / "config/GFEE01/splits.txt").read_text())
+        units = parse_splits((tmp / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))
         tile(units, ".text", *spec["text_range"], spec["name"])
         if spec.get("ctors_range"):
             tile(units, ".ctors", *spec["ctors_range"], spec["name"])
@@ -246,7 +246,7 @@ def real_candidates():
     for a given tree and a carve that renames the winner falls through to the
     next live fragment.
     """
-    units = parse_splits((REPO / "config/GFEE01/splits.txt").read_text())
+    units = parse_splits((REPO / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))
     out = []
     for unit, rows in units.items():
         if not unit.endswith(".s"):
@@ -269,7 +269,7 @@ def derive_real_spec(unit):
     physical output all come from config/GFEE01/splits.txt and src/<unit> as
     they stand when the lane runs; only the band path is a fixture choice.
     """
-    rows = parse_splits((REPO / "config/GFEE01/splits.txt").read_text())[unit]
+    rows = parse_splits((REPO / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))[unit]
     text_rows = [r for r in rows if r[0] == ".text"]
     ctors_rows = [r for r in rows if r[0] == ".ctors"]
     if len(text_rows) != 1 or len(ctors_rows) != 1:
@@ -478,7 +478,7 @@ FIXTURES = [
             "src/game/monster_80001020.s": ["fn_80001020"],
         },
         "extra": lambda tmp, units: _require(
-            (tmp / "src/game/monster_80001020.s").read_text().count(
+            (tmp / "src/game/monster_80001020.s").read_text(encoding="utf-8").count(
                 "# 0x80200004..0x80200008 | size: 0x4") == 1,
             "tail kept the stale header above the old .ctors block"),
     },
@@ -599,12 +599,12 @@ def run(names=None):
         ok_all = ok_all and ok
         line = f"{'GREEN' if ok else 'RED'}  {spec['name']}: {msg}"
         print(line)
-        (ev / f"fixture-{spec['name']}.txt").write_text(msg + "\n")
+        (ev / f"fixture-{spec['name']}.txt").write_text(msg + "\n", encoding="utf-8", newline="")
         summary.append(line)
     verdict = ("slice-ctors-fixtures GREEN: .ctors entries follow their functions"
                if ok_all else "slice-ctors-fixtures RED")
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n", encoding="utf-8", newline="")
     print(f"evidence: {ev.relative_to(REPO)}")
     return 0 if ok_all else 1
 

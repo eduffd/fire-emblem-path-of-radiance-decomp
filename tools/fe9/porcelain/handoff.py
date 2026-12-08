@@ -67,7 +67,7 @@ def block(root: Path, base: str = "main") -> dict:
         out["parked_note"] = f"parked inventory unavailable: {e}"
     out["parked"] = parked
     r = subprocess.run(["git", "status", "--porcelain"], cwd=str(root),
-                       capture_output=True, text=True, check=False)
+                       capture_output=True, text=True, check=False, encoding="utf-8", errors="replace")
     out["dirty"] = bool(r.stdout.strip())
     return out
 
@@ -112,7 +112,7 @@ def render(b: dict) -> str:
 def run(root: Path, base: str = "main", *, json_out: bool = False) -> int:
     r = subprocess.run(["git", "rev-parse", "--verify", "--quiet", base],
                        cwd=str(root), capture_output=True, text=True,
-                       check=False)
+                       check=False, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         print(f"handoff: base {base!r} is not a readable ref",
               file=sys.stderr)

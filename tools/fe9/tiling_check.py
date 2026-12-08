@@ -455,8 +455,8 @@ def run_validate(mod, singles_upto, triples_upto, report, small=False):
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         (root / "config/GFEE01").mkdir(parents=True)
-        (root / "config/GFEE01/config.yml").write_text(_CFG)
-        (root / CHECKFILE_PATH).write_text(_CHECKFILE)
+        (root / "config/GFEE01/config.yml").write_text(_CFG, encoding="utf-8", newline="")
+        (root / CHECKFILE_PATH).write_text(_CHECKFILE, encoding="utf-8", newline="")
         (root / "build/GFEE01").mkdir(parents=True)
         for c1, c2, autos in configs:
             n += 1
@@ -467,9 +467,9 @@ def run_validate(mod, singles_upto, triples_upto, report, small=False):
                 claims.append(("game/b.c", c2))
                 lines.append(f"game/b.c:\n\t{c2[0]}       "
                              f"start:0x{c2[1]:X} end:0x{c2[2]:X}")
-            (root / SPLITS).write_text("\n".join(lines) + "\n")
+            (root / SPLITS).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
             (root / "build/GFEE01/config.json").write_text(
-                _auto_json(autos or ()))
+                _auto_json(autos or ()), encoding="utf-8", newline="")
             got, text = _validate_verdict(mod, root)
             want = _spec_flags(claims, autos)
             if got != bool(want):
@@ -499,7 +499,7 @@ def run_live(report):
     Live VMAs are far too big to mask, so the live spec decides in
     interval terms — the same promise, still independent of check.py's
     loops."""
-    units = parse_splits_text((REPO / SPLITS).read_text(), SPLITS)
+    units = parse_splits_text((REPO / SPLITS).read_text(encoding="utf-8"), SPLITS)
     claims = [(name, (int(r.start), int(r.end), r.section))
               for name, rs in units.items() for r in rs]
     autos = [(r.section, int(r.start), int(r.end))
@@ -595,11 +595,11 @@ def _load_mutated(tmp, rel, old, new, modname):
     """One exact edit applied to a module, loaded from tmp under its
     own name (the check_fixtures._mutated_configure pattern): the live
     module stays cached and untouched."""
-    src = (REPO / rel).read_text()
+    src = (REPO / rel).read_text(encoding="utf-8")
     if old not in src:
         return None
     path = tmp / f"{modname}.py"
-    path.write_text(src.replace(old, new, 1))
+    path.write_text(src.replace(old, new, 1), encoding="utf-8", newline="")
     spec = importlib.util.spec_from_file_location(modname, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -698,7 +698,7 @@ def run(deep, only):
     print("\n".join(out))
     ev = REPO / ".verify" / f"tiling-{time.strftime('%Y%m%d-%H%M%S')}"
     ev.mkdir(parents=True, exist_ok=True)
-    (ev / "summary.txt").write_text("\n".join(out) + "\n")
+    (ev / "summary.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="")
     print(f"evidence: {ev.relative_to(REPO)}")
     return 1 if bad else 0
 

@@ -80,7 +80,7 @@ def _source_carries_banner(root: Path, source: str, banner: str) -> str | None:
     Macro-built banners (OS.c BUILD_DATE/RBUILD_TIME) satisfy this without
     the full literal being present (returns None) or the record is stale
     (returns the reason)."""
-    text = (root / source).read_text(errors="replace")
+    text = (root / source).read_text(errors="replace", encoding="utf-8")
     tail = banner.split("build:", 1)[1].split() if "build:" in banner else []
     missing = [t for t in tail if len(t) >= 3 and t not in text]
     if missing:
@@ -137,7 +137,7 @@ def _game_lib(config) -> dict:
 
 
 def _canary_config(root: Path) -> dict:
-    raw = tomllib.loads((root / "config/GFEE01/units.toml").read_text())
+    raw = tomllib.loads((root / "config/GFEE01/units.toml").read_text(encoding="utf-8"))
     g = raw.get("vintage", {}).get("canary")
     if not g:
         sys.exit("units.toml has no [vintage.canary] group: the expected "
@@ -159,7 +159,7 @@ def _compile_probe(root: Path, mw_version: str, cflags: list,
                 f"build/compilers/{mw_version}/mwcceppc.exe",
                 *flags, "-c", str(src.relative_to(root)), "-o", str(out)])
         t0 = time.monotonic()
-        rc = subprocess.run(cmd, cwd=root, capture_output=True, text=True)
+        rc = subprocess.run(cmd, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if rc.returncode != 0 or not out.exists():
             sys.exit(f"canary compile failed under {mw_version}:\n"
                      f"{rc.stdout}\n{rc.stderr}")

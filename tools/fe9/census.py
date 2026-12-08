@@ -440,12 +440,12 @@ def _fixtures():
         ok_all = ok_all and ok
         line = f"{'GREEN' if ok else 'RED'}  {name}: {msg}"
         print(line)
-        (ev / f"fixture-{name}.txt").write_text(msg + "\n")
+        (ev / f"fixture-{name}.txt").write_text(msg + "\n", encoding="utf-8", newline="")
         summary.append(line)
     verdict = (f"census-fixtures GREEN {len(FIXTURES)}/{len(FIXTURES)}"
                if ok_all else "census-fixtures RED")
     print(verdict)
-    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n")
+    (ev / "summary.txt").write_text("\n".join(summary + [verdict]) + "\n", encoding="utf-8", newline="")
     print(f"evidence: {ev.relative_to(REPO)}")
     return 0 if ok_all else 1
 

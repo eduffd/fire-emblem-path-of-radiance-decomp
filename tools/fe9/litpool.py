@@ -174,7 +174,7 @@ def _width(mn: str) -> int | None:
 def _data_types(path: Path) -> dict:
     """name -> symbols.txt data: attribute (last row wins, like load_symbols)."""
     out = {}
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         s = line.strip()
         if not s or s.startswith(("#", "//")):
             continue

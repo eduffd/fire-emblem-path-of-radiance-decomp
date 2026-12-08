@@ -44,7 +44,7 @@ def emit(code: int, **extra) -> int:
 
 def _git(root: Path, *args: str, capture: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=str(root),
-                          capture_output=capture, text=True, check=False)
+                          capture_output=capture, text=True, check=False, encoding="utf-8", errors="replace")
 
 
 def run(root: Path, reason: str) -> int:

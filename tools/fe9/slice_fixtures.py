@@ -64,12 +64,12 @@ SYMBOLS = "".join(
 def make_tree(root: Path) -> None:
     (root / "config/GFEE01").mkdir(parents=True)
     (root / "src/game").mkdir(parents=True)
-    (root / "src/game/foo_80000000.s").write_text(FRAGMENT)
+    (root / "src/game/foo_80000000.s").write_text(FRAGMENT, encoding="utf-8", newline="")
     (root / "config/GFEE01/splits.txt").write_text(
         f"game/foo_80000000.s:\n"
-        f"\t.text       start:0x{CLAIM_START:X} end:0x{CLAIM_END:X}\n")
-    (root / "config/GFEE01/symbols.txt").write_text(SYMBOLS)
-    (root / "configure.py").write_text(CONFIGURE)
+        f"\t.text       start:0x{CLAIM_START:X} end:0x{CLAIM_END:X}\n", encoding="utf-8", newline="")
+    (root / "config/GFEE01/symbols.txt").write_text(SYMBOLS, encoding="utf-8", newline="")
+    (root / "configure.py").write_text(CONFIGURE, encoding="utf-8", newline="")
 
 
 def run(root: Path, argv: list[str]) -> tuple[int, str]:
@@ -118,7 +118,7 @@ def claims(splits: str) -> dict[str, list[tuple[int, int]]]:
 
 
 def tiles(root: Path, units: list[str]) -> bool:
-    by_unit = claims((root / "config/GFEE01/splits.txt").read_text())
+    by_unit = claims((root / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))
     spans = sorted(s for u in units for s in by_unit.get(u, []))
     return (spans and spans[0][0] == CLAIM_START
             and spans[-1][1] == CLAIM_END
@@ -131,7 +131,7 @@ def middle_carve() -> tuple[bool, str]:
         make_tree(root)
         rc, log = run(root, ["slice", "src/game/foo_80000000.s",
                              "--fn", "fn_80000020", "--apply-config"])
-        conf = (root / "configure.py").read_text()
+        conf = (root / "configure.py").read_text(encoding="utf-8")
         order = object_paths(conf)
         want = ["game/other.c", "game/foo_80000000.s",
                 "game/fn_80000020.c", "game/foo_80000040.s",
@@ -152,7 +152,7 @@ def chained_carve() -> tuple[bool, str]:
                             "--fn", "fn_80000020", "--apply-config"])
         rc2, log2 = run(root, ["slice", "src/game/foo_80000040.s",
                                "--fn", "fn_80000050", "--apply-config"])
-        order = object_paths((root / "configure.py").read_text())
+        order = object_paths((root / "configure.py").read_text(encoding="utf-8"))
         want = ["game/other.c", "game/foo_80000000.s",
                 "game/fn_80000020.c", "game/foo_80000040.s",
                 "game/fn_80000050.c", "game/zlast.c"]
@@ -170,7 +170,7 @@ def head_carve() -> tuple[bool, str]:
         make_tree(root)
         rc, log = run(root, ["slice", "src/game/foo_80000000.s",
                              "--fn", "fn_80000000", "--apply-config"])
-        order = object_paths((root / "configure.py").read_text())
+        order = object_paths((root / "configure.py").read_text(encoding="utf-8"))
         want = ["game/other.c", "game/fn_80000000.c",
                 "game/foo_80000000.s", "game/zlast.c"]
         ok = (rc == 0 and order == want
@@ -186,7 +186,7 @@ def band_middle_carve() -> tuple[bool, str]:
         rc, log = run(root, ["slice_band", "src/game/foo_80000000.s",
                              "--range", "0x80000010:0x80000040",
                              "--name", "game/band.c", "--apply-config"])
-        order = object_paths((root / "configure.py").read_text())
+        order = object_paths((root / "configure.py").read_text(encoding="utf-8"))
         want = ["game/other.c", "game/foo_80000000.s", "game/band.c",
                 "game/foo_80000040.s", "game/zlast.c"]
         ok = (rc == 0 and order == want

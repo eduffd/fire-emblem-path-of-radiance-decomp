@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ninja: CHECK failed (identity half): {IDENTITY_FIX}")
     if drift or ident:
         return 1
-    args.ok_marker.write_text("")  # touch on success (dtk -o behavior)
+    args.ok_marker.write_text("", encoding="utf-8", newline="")  # touch on success (dtk -o behavior)
     return 0
 
 

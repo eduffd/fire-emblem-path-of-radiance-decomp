@@ -1537,7 +1537,7 @@ _MUTATIONS = (
 
 
 def _model_src():
-    src = Path(__file__).read_text()
+    src = Path(__file__).read_text(encoding="utf-8")
     block = src.split("# ==== MODEL BEGIN", 1)[1]
     block = block.split("\n", 1)[1]
     return block.split("# ==== MODEL END", 1)[0]
@@ -1767,7 +1767,7 @@ _ANCHORS = (
 
 def _git_config(key):
     r = subprocess.run(["git", "config", "--get", key], cwd=str(REPO),
-                       capture_output=True, text=True, check=False)
+                       capture_output=True, text=True, check=False, encoding="utf-8", errors="replace")
     return r.stdout.strip()
 
 
@@ -1782,7 +1782,7 @@ def _run_live(deep, report):
                       "set is all-or-nothing (commits.py:1010-1016)")
     else:
         for hook, needles in _HOOK_ENTRIES.items():
-            text = (hooks_dir / hook).read_text()
+            text = (hooks_dir / hook).read_text(encoding="utf-8")
             for needle in needles:
                 if needle not in text:
                     report.append(f".githooks/{hook} no longer calls "
@@ -1790,7 +1790,7 @@ def _run_live(deep, report):
         facts["hooks"] = len(_HOOK_ENTRIES)
     attrs = REPO / ".gitattributes"
     if not attrs.is_file() or "DECISIONS.tsv merge=decisions" \
-            not in attrs.read_text():
+            not in attrs.read_text(encoding="utf-8"):
         report.append(".gitattributes lost the DECISIONS.tsv merge="
                       "decisions wiring")
     hp = _git_config("core.hooksPath")
@@ -1808,7 +1808,7 @@ def _run_live(deep, report):
     # verbatim duplicates (transcribed field_errors/exact_dup_errors)
     dec = REPO / "DECISIONS.tsv"
     if dec.is_file():
-        lines = dec.read_text(errors="replace").split("\n")
+        lines = dec.read_text(errors="replace", encoding="utf-8").split("\n")
         if lines and lines[-1] == "":
             lines.pop()
         rows = [(i, line.split("\t")) for i, line in enumerate(lines[1:], 2)]
@@ -1830,7 +1830,7 @@ def _run_live(deep, report):
         facts["decisions_rows"] = len(rows)
     lessons = REPO / "docs" / "lessons.tsv"
     if lessons.is_file():
-        ll = lessons.read_text(errors="replace").split("\n")
+        ll = lessons.read_text(errors="replace", encoding="utf-8").split("\n")
         if ll and ll[-1] == "":
             ll.pop()
         for i, line in enumerate(ll, 1):
@@ -1844,7 +1844,7 @@ def _run_live(deep, report):
     found = 0
     for rel, needle, what in _ANCHORS:
         path = REPO / rel
-        text = path.read_text(errors="replace")
+        text = path.read_text(errors="replace", encoding="utf-8")
         if needle in text:
             found += 1
             continue

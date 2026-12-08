@@ -181,7 +181,7 @@ def _stale_oracle(root: Path, rep_path: Path) -> dict | None:
         return None
     r = subprocess.run(["ninja", "-n", "build/GFEE01/report.json"],
                        capture_output=True, text=True, cwd=str(root),
-                       check=False)
+                       check=False, encoding="utf-8", errors="replace")
     mtimes = {"report_mtime": _mtime(rep_path)}
     dol = root / "build/GFEE01/main.dol"
     if dol.exists():
@@ -240,7 +240,7 @@ def _ambiguity(root: Path, name: str, us, lines) -> AmbiguousSymbol:
     sym_path = root / "config/GFEE01/symbols.txt"
     out = [(f"status: symbol {name!r} is defined on {len(lines)} "
             f"symbols.txt rows; pass one VMA instead:")]
-    for i, line in enumerate(sym_path.read_text().splitlines(), 1):
+    for i, line in enumerate(sym_path.read_text(encoding="utf-8").splitlines(), 1):
         if i not in lines:
             continue
         m = _SYM_ROW.match(line)

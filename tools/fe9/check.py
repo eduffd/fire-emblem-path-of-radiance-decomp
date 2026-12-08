@@ -447,7 +447,7 @@ def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], s
 
     nblocks = nctors = 0
     for name, src, path in frags:
-        text = path.read_text(errors="replace")
+        text = path.read_text(errors="replace", encoding="utf-8")
         lines = text.splitlines()
         blocks = []
         for line in lines:
