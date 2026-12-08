@@ -844,14 +844,21 @@ def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
 
 def merge_hook(root: Path) -> int:
     """pre-commit entry: a merge in progress converges before the commit is
-    built. The log must pass every check or the commit is refused."""
+    built. The log must pass every check or the commit is refused, the park
+    join included: the hooks rewrite citation text in units.toml but never
+    write DECISIONS, so a merge that drops an annotation leaves the row
+    standing (row 1619), and only this hook sees the merge."""
     st = merge_state(root)
     if st is None or not st.in_progress:
         return 0
     rewritten = merge_fix(root)
     if rewritten:
         print(f"merge-hook: shifted citations in {', '.join(rewritten)}")
-    errs = full_errors(root, {}, load(root))
+    # Lazy: parkjoin reads the tree and builds the configure config, and a
+    # commit that is not a merge must not pay for it.
+    from tools.fe9 import parkjoin
+    errs = (full_errors(root, {}, load(root))
+            + [f"park join — {e}" for e in parkjoin.merge_errors(root)])
     for e in errs:
         print(f"merge-hook: {e}", file=sys.stderr)
     if errs:

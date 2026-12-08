@@ -41,6 +41,14 @@ MARK_KINDS = ("coexistence", "dangling", "fleet-evidence", "prose-era")
 DIRECTIONS = ("row-without-entry", "entry-without-row", "registered-trap",
               "prose-park-of-AUTO")
 
+# The enforcement switch, one owner for both surfaces that read it: the
+# claim-lifecycle join layer and the merge hook. False reports and refuses
+# nothing, so the tree can be migrated before enforcement lands; True fails
+# on any mismatch. The flip is one line and its history is the migration.
+# A join that cannot go red is not verification, so the checker's
+# JOIN_MUTATIONS proves each direction can fail while this is False.
+JOIN_ENFORCED = False
+
 # What counts as a park on the annotation side. "dead" is not: a dead unit
 # resolves to nothing by design (check.py:580-585) and owns no backlog slot.
 _PARK_STATUSES = ("parked", "partial")
@@ -554,6 +562,22 @@ def mark_refusal(state: ParkState, kind: str, name: str) -> str | None:
                 f"at or after the first governed park row ({first}), so its "
                 f"history is not prose-era")
     return None
+
+
+def merge_errors(root: Path) -> list[str]:
+    """The join lane as error strings, for the merge hook.
+
+    The merge hooks rewrite citation text in units.toml but never write
+    DECISIONS, so a merge that drops an annotation leaves the row standing --
+    row 1619's mechanism, which a presence-keyed invariant cannot see. The
+    hook catches it at commit time; formal CI is the backstop. Nothing is
+    refused while JOIN_ENFORCED is False, because the unmigrated tree
+    disagrees with itself in 100 places and a hook that refuses every merge
+    guards nothing."""
+    if not JOIN_ENFORCED:
+        return []
+    return [f"{m.direction}: {m.reason}\n    fix: {m.fix}"
+            for m in reconcile(snapshot(root))]
 
 
 def _cited_rows(entry: Mapping[str, object]) -> str:

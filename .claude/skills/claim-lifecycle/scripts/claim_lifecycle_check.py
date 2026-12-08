@@ -63,12 +63,6 @@ from tools.fe9.model.language import parse_source
 LAYERS = ("closure", "agreement", "mutations", "live", "join", "traces",
           "findings", "anchors")
 
-# The join layer's enforcement switch. FINDINGS mode reports every park-state
-# mismatch and fails nothing, so the tree can be migrated before enforcement
-# lands; ENFORCE fails on any mismatch. The flip is one line and its history
-# is the migration: a join layer that cannot go red is not verification, so
-# JOIN_MUTATIONS below proves each direction can fail while this is False.
-JOIN_ENFORCED = False
 
 # ------------------------------------------------------------- universe
 # The model DOL: two code rows. .init 8 bytes, .text 32 bytes. Regions are
@@ -896,6 +890,8 @@ def layer_join(res):
     dropped the entry while the row survived."""
     from tools.fe9 import parkjoin
 
+    # The switch has one owner (parkjoin.JOIN_ENFORCED): the merge hook reads
+    # the same line, so the two surfaces cannot disagree about enforcement.
     state = parkjoin.snapshot(REPO)
     mismatches = parkjoin.reconcile(state)
     counts = Counter(m.direction for m in mismatches)
@@ -913,15 +909,16 @@ def layer_join(res):
               f"{len(mismatches)} mismatch(es)"
               + (f" ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))})"
                  if counts else ""))
-    if not JOIN_ENFORCED:
+    if not parkjoin.JOIN_ENFORCED:
         # The migration lever: the governed writes that would reconcile the
         # tree, in the order cite applies them. Read-only; cite is the only
         # writer, and no row identity is edited.
         proposals = parkjoin.propose(state)
         for p in proposals:
             print(f"  propose ({p.state}): {p.command()}")
-        detail += ("; FINDINGS mode (JOIN_ENFORCED is False) — reported, not "
-                   "refused; JOIN_MUTATIONS proves each direction can fail")
+        detail += ("; FINDINGS mode (parkjoin.JOIN_ENFORCED is False) — "
+                   "reported, not refused; JOIN_MUTATIONS proves each "
+                   "direction can fail")
         return True, detail + f"; {len(proposals)} proposal(s)"
     return not mismatches, detail + ("; ENFORCE" if not mismatches
                                      else "; ENFORCE refused the tree")
