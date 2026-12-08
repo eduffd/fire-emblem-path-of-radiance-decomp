@@ -59,6 +59,7 @@ in the same change. Drop a row once the mistake can't happen.
 | Guard state machines verified after touching `commits.py`/`gate.py`/`check_gate.py`/`seal.py`/`check.py`/`model/` | `formal` CI job: all five checkers on every PR |
 | `HOOK_CHECKS` is the only lane list | no copy exists; the docstring points at the table |
 | A `Verdict:` trailer is one physical line | commit-msg refusal names the stray line and the grammar (lesson 41) |
+| A build-input commit carries a Verdict trailer | commit-msg hook (per-clone, skippable) + verdict-audit CI job: names every offender in the push window and PR range |
 | Landed history is never amended | fold guard: a same-message amend folding new content into a `pass` HEAD is refused (lesson 37) |
 | The pin moves only behind a fresh relink PASS | seal-pin model (rows 84/1054-1055) + the commit-msg pin lanes |
 | Never commit a dump, `extracted/`, `.firecrawl/`, or an `orig` symlink | `inputs.is_never_stage` refuses the staged path before anything else (row 113) |
