@@ -179,10 +179,14 @@ def _canary_lib(root: Path) -> tuple[dict, dict]:
     return g, lib, config
 
 
-def _candidate_vintage(root: Path, config, spec: str) -> tuple[str, list, str]:
-    """A candidate is `mw_version` (the pin's own flags) or `mw_version@lib`
-    (another lib's flag set). Row 114 measured a wrong-compiler and a
-    wrong-flags discriminator, so a candidate must reach both axes."""
+def _candidate_grammar(config, spec: str) -> tuple[str, dict, str]:
+    """Resolve a candidate spec to (mw_version, lib, label). Pure: no
+    compiler and no filesystem, so the fixture lane proves it toolchain-free
+    - the same factoring that lets _discriminate_verdict below prove the P7
+    refusal with no toolchain. A candidate is `mw_version` (the pin's own
+    flags) or `mw_version@lib` (another lib's flag set); row 114 measured a
+    wrong-compiler and a wrong-flags discriminator, so a candidate must reach
+    both axes."""
     mw, _, libname = spec.partition("@")
     if not mw:
         sys.exit(f"empty mw_version in candidate {spec!r}: use "
@@ -198,10 +202,27 @@ def _candidate_vintage(root: Path, config, spec: str) -> tuple[str, list, str]:
     else:
         lib = _game_lib(config)
         label = f"{mw} + game flags"
+    return mw, lib, label
+
+
+def _candidate_vintage(root: Path, config, spec: str) -> tuple[str, list, str]:
+    """The candidate grammar plus the compiler-presence gate: the runtime
+    --discriminate path. The gate names an absent or empty build/compilers
+    instead of crashing on it; the past CI RED (0259ff91, PR #145) was an
+    artifact-less runner whose .iterdir() met a directory that was not there.
+    """
+    mw, lib, label = _candidate_grammar(config, spec)
     if not (root / f"build/compilers/{mw}/mwcceppc.exe").exists():
-        have = sorted(p.name for p in (root / "build/compilers").iterdir())
-        sys.exit(f"no compiler at build/compilers/{mw}/mwcceppc.exe "
-                 f"(have: {', '.join(have)})")
+        cdir = root / "build/compilers"
+        if cdir.is_dir():
+            have = sorted(p.name for p in cdir.iterdir())
+            if have:
+                tail = f" (have: {', '.join(have)})"
+            else:
+                tail = " (build/compilers is empty)"
+        else:
+            tail = " (build/compilers is absent: the sealed compiler vintage is not installed on this tree; --discriminate needs it to compile the probe)"
+        sys.exit(f"no compiler at build/compilers/{mw}/mwcceppc.exe{tail}")
     return mw, lib["cflags"], label
 
 
