@@ -874,14 +874,20 @@ game/map_8002F770.s:
 game/fn_80032B4C.c:
 	.text       start:0x80032B4C end:0x80032B5C
 
+game/fn_80032B5C.c:
+	.text       start:0x80032B5C end:0x80032B90
+
 game/map_80032B5C.s:
-	.text       start:0x80032B5C end:0x80032D4C
+	.text       start:0x80032B90 end:0x80032D4C
 
 game/fn_80032D4C.c:
 	.text       start:0x80032D4C end:0x80032D5C
 
+game/fn_80032D5C.c:
+	.text       start:0x80032D5C end:0x80032DB4
+
 game/map_80032D5C.s:
-	.text       start:0x80032D5C end:0x80032F50
+	.text       start:0x80032DB4 end:0x80032F50
 
 game/map_80032F50_band.c:
 	.text       start:0x80032F50 end:0x80033080

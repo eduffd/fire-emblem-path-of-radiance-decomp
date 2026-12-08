@@ -4,24 +4,6 @@
 .text
 .balign 4
 
-# .text:0xA2E0 | 0x80032B5C | size: 0x34
-.fn fn_80032B5C, global
-/* 80032B5C 0002FABC  80 84 00 40 */	lwz r4, 0x40(r4)
-/* 80032B60 0002FAC0  28 04 00 00 */	cmplwi r4, 0x0
-/* 80032B64 0002FAC4  40 82 00 0C */	bne .L_80032B70
-/* 80032B68 0002FAC8  38 60 00 10 */	li r3, 0x10
-/* 80032B6C 0002FACC  4E 80 00 20 */	blr
-.L_80032B70:
-/* 80032B70 0002FAD0  3C 60 80 2F */	lis r3, lbl_802EF4C8@ha
-/* 80032B74 0002FAD4  88 A4 00 01 */	lbz r5, 0x1(r4)
-/* 80032B78 0002FAD8  88 04 00 00 */	lbz r0, 0x0(r4)
-/* 80032B7C 0002FADC  38 83 F4 C8 */	addi r4, r3, lbl_802EF4C8@l
-/* 80032B80 0002FAE0  38 60 00 05 */	li r3, 0x5
-/* 80032B84 0002FAE4  98 04 00 0F */	stb r0, 0xf(r4)
-/* 80032B88 0002FAE8  98 A4 00 10 */	stb r5, 0x10(r4)
-/* 80032B8C 0002FAEC  4E 80 00 20 */	blr
-.endfn fn_80032B5C
-
 # .text:0xA314 | 0x80032B90 | size: 0xF0
 .fn fn_80032B90, global
 /* 80032B90 0002FAF0  94 21 FF D0 */	stwu r1, -0x30(r1)
@@ -142,5 +124,7 @@
 /* 80032D44 0002FCA4  38 21 00 30 */	addi r1, r1, 0x30
 /* 80032D48 0002FCA8  4E 80 00 20 */	blr
 .endfn fn_80032C80
+
+# sliced band fn_80032B5C (.text 0x80032B5C-0x80032B90) -> game/fn_80032B5C.c
 
 # sliced fn_80032D4C (.text 0x80032D4C-0x80032D5C) -> game/fn_80032D4C.c
