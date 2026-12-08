@@ -2183,7 +2183,13 @@ game/fn_80074ADC.c:
 	.text       start:0x80074ADC end:0x80074AE4
 
 game/gutil_80074AE4.s:
-	.text       start:0x80074AE4 end:0x80074C30
+	.text       start:0x80074AE4 end:0x80074B78
+
+game/fn_80074B78.c:
+	.text       start:0x80074B78 end:0x80074BA4
+
+game/fn_80074BA4.s:
+	.text       start:0x80074BA4 end:0x80074C30
 
 game/fn_80074C30.c:
 	.text       start:0x80074C30 end:0x80074C44
@@ -2221,8 +2227,11 @@ game/gutil_8007686C.c:
 game/80076910_band.c:
 	.text       start:0x80076910 end:0x800769EC
 
+game/fn_800769EC.c:
+	.text       start:0x800769EC end:0x80076A88
+
 game/gutil_800769EC.s:
-	.text       start:0x800769EC end:0x80076B3C
+	.text       start:0x80076A88 end:0x80076B3C
 
 game/80076B3C_band.c:
 	.text       start:0x80076B3C end:0x80076B94
@@ -3064,7 +3073,10 @@ game/fn_800B3490.c:
 	.text       start:0x800B3490 end:0x800B34B0
 
 game/monster_800B34B0.s:
-	.text       start:0x800B34B0 end:0x800B4060
+	.text       start:0x800B34B0 end:0x800B3F8C
+
+game/fn_800B3F8C.c:
+	.text       start:0x800B3F8C end:0x800B4060
 
 game/fn_800B4060.c:
 	.text       start:0x800B4060 end:0x800B4080
