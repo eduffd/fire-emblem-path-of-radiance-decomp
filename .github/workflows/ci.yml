@@ -261,6 +261,11 @@ jobs:
         with:
           clean: false
 
+      # The commit-hooks live layer verifies the clone's wiring;
+      # a fresh checkout has none until install runs.
+      - name: Provision the clone (hooks + merge driver)
+        run: python3 -m tools.fe9.commits install
+
       - name: claim-lifecycle
         run: python3 .claude/skills/claim-lifecycle/scripts/claim_lifecycle_check.py
 
