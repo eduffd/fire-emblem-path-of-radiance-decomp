@@ -30,9 +30,12 @@ park/wall/attempt state. The defects it kills, each a real past class:
                        one because REGISTERED + parked is the C-frontier
                        trap, and refusing the exit would leave no governed
                        way to clear a stale annotation
-  unpark-absent        the entry is already gone (row 1619's state after the
-                       merge that dropped it): the exit still records, and
-                       says the entry was absent
+  unpark-absent        the entry is already gone but the park row stands
+                       (row 1619's state after the merge that dropped it):
+                       the exit still records, and says the entry was absent
+  unpark-never-parked  the exit needs a park to have happened: a key with
+                       neither a `park` row nor an entry is refused, and the
+                       refusal names the action that applies (finding 4)
   mark-attests         the marker's kind is closed and the tree must already
                        say the mark is true, so a mark cannot become a false
                        record (parkjoin.mark_refusal)
@@ -387,16 +390,77 @@ def _unpark_registered_case(tmp: Path) -> tuple[bool, str]:
 
 
 def _unpark_absent_case(tmp: Path) -> tuple[bool, str]:
+    """The entry is already gone but the park row stands: row 1619's state
+    after the merge that dropped the annotation.
+
+    The fixture's justification cites row 1619, which carries a
+    `park monster_80134E48` row, so the root carries one too. The first
+    version of this case had no park row and no entry, which endorsed an exit
+    for a park that never happened -- behavior beyond its justification, and
+    the hole finding 4 closes."""
     root = _root(tmp, "absent")
+    _num, parked_text = cite.append(root, f"park {UNIT}", "the wall",
+                                    "the measured wall")
+    (root / "DECISIONS.tsv").write_text(parked_text, encoding="utf-8",
+                                        newline="")
     num, dtext, utext = cite.unpark(root, UNIT, "the entry was already gone")
-    row = dtext.rstrip("\n").split("\n")[3]
+    lines = dtext.rstrip("\n").split("\n")
+    if num != 5 or lines[4].split("\t")[0] != f"unpark {UNIT}":
+        return False, f"RED  unpark-absent: wrong row: {lines[4:]}"
+    row = lines[4]
     if "already absent" not in row:
         return False, ("RED  unpark-absent: the row does not say the entry "
                        f"was absent: {row}")
     if utext != "":
         return False, "RED  unpark-absent: the exit invented an entry"
+    # the exit closes the row direction: the park row and the exit row agree
+    (root / "DECISIONS.tsv").write_text(dtext, encoding="utf-8", newline="")
+    cfg = parkjoin.registered_from_configure_text(
+        (root / "configure.py").read_text(encoding="utf-8"))
+    bad = parkjoin.reconcile(parkjoin.snapshot(root, cfg))
+    if bad:
+        return False, ("RED  unpark-absent: the exit left the join red: "
+                       f"{[(m.direction, m.key) for m in bad]}")
     return True, ("ok   unpark-absent: the exit records a rendering that is "
-                  "already gone (row 1619's post-merge state)")
+                  "already gone, and the row direction closes (row 1619's "
+                  "post-merge state, with the park row its justification names)")
+
+
+def _unpark_never_parked_case(tmp: Path) -> tuple[bool, str]:
+    """An exit needs a park to have happened.
+
+    On a key with neither a `park` row nor an entry, `cite --unpark` used to
+    append `unpark <unit>` anyway, fabricating an exit the log never
+    recorded. On a key with a row-without-entry mismatch it closed the
+    mismatch with no state change while the key still re-advertised
+    (finding 4)."""
+    root = _root(tmp, "neverparked")
+    before = (root / "DECISIONS.tsv").read_bytes(), \
+             (root / "config/GFEE01/units.toml").read_bytes()
+    try:
+        cite.unpark(root, UNIT, "the park ended")
+        return False, ("RED  unpark-never-parked: an exit was recorded for a "
+                       "park that never happened")
+    except cite.CiteRefused as e:
+        if "was never parked" not in str(e):
+            return False, f"RED  unpark-never-parked: wrong refusal: {e}"
+        if "--park" not in str(e):
+            return False, ("RED  unpark-never-parked: the refusal names no "
+                           f"applicable action: {e}")
+    after = ((root / "DECISIONS.tsv").read_bytes(),
+             (root / "config/GFEE01/units.toml").read_bytes())
+    if after != before:
+        return False, "RED  unpark-never-parked: the refusal wrote anyway"
+    # a park row is enough: the exit closes the row direction with no entry
+    rowed = _root(tmp, "neverparked-rowed")
+    _num, parked_text = cite.append(rowed, f"park {UNIT}", "the wall",
+                                    "the measured wall")
+    (rowed / "DECISIONS.tsv").write_text(parked_text, encoding="utf-8",
+                                         newline="")
+    cite.unpark(rowed, UNIT, "the entry was already gone")
+    return True, ("ok   unpark-never-parked: a never-parked key is refused "
+                  "with the applicable action named; a park row alone is a "
+                  "prior park state")
 
 
 def _mark_case(tmp: Path) -> tuple[bool, str]:
@@ -547,7 +611,8 @@ def run() -> int:
                      _suggest_case, _park_case, _park_registered_case,
                      _park_existing_case, _atomic_case, _attempt_case,
                      _unpark_case, _unpark_registered_case,
-                     _unpark_absent_case, _mark_case, _mark_refusal_case,
+                     _unpark_absent_case, _unpark_never_parked_case,
+                     _mark_case, _mark_refusal_case,
                      _mark_nonuniform_case, _mark_dead_entry_case,
                      _eol_case, _grammar_case):
             good, text = case(tmp)

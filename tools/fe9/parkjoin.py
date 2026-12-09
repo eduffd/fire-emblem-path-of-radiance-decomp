@@ -417,11 +417,30 @@ def _covers(state: ParkState) -> dict[str, list[tuple[int, str]]]:
     return out
 
 
-def _parked(annotations: Mapping[str, Mapping[str, object]],
-            key: str) -> bool:
+def is_parked(annotations: Mapping[str, Mapping[str, object]],
+              key: str) -> bool:
     """Whether ``key`` carries a park annotation -- the rendering status and
-    next read as parked."""
+    next read as parked. Public because cite's exit gate asks the same
+    question, and a second spelling of "is this parked" is how the two
+    renderings drifted apart in the first place."""
     return str((annotations.get(key) or {}).get("status")) in _PARK_STATUSES
+
+
+def prior_park(root: Path, unit: str) -> str:
+    """The prior park state ``unit``'s exit may close: ``"entry"``, ``"row"``,
+    or ``""`` when nothing recorded a park.
+
+    An exit records that a park ended, so the tree must already carry one.
+    Without this gate ``cite --unpark`` on a key that was never parked
+    appends ``unpark <unit>`` and fabricates an exit the log never recorded
+    (finding 4)."""
+    state = snapshot(root)
+    if is_parked(state.annotations, unit):
+        return "entry"
+    if any(unit in targets_of(resolve(r.name, state.keys))
+           for r in state.rows if r.form == "park"):
+        return "row"
+    return ""
 
 
 def _exit_landed(covers: Mapping[str, list[tuple[int, str]]],
@@ -436,7 +455,7 @@ def _exit_landed(covers: Mapping[str, list[tuple[int, str]]],
     the record says is free. Treating the row's presence as proof was v1
     hole 1 (finding 1); direction ``unpark-with-entry`` names that state, and
     this predicate refuses to credit it."""
-    if _parked(annotations, key):
+    if is_parked(annotations, key):
         return False
     return any(form == "unpark" and line > after
                for line, form in covers.get(key, ()))
@@ -586,7 +605,7 @@ def reconcile(state: ParkState) -> list[Mismatch]:
     for r in sorted((r for r in state.rows if r.form == "unpark"),
                     key=lambda r: r.line):
         standing = [k for k in targets_of(resolve(r.name, state.keys))
-                    if _parked(state.annotations, k)]
+                    if is_parked(state.annotations, k)]
         if not standing:
             continue
         spelled = ", ".join(standing)

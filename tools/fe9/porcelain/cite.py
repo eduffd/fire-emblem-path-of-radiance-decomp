@@ -35,7 +35,11 @@ Three modes, one per store write an agent used to do by hand:
             deliberately does NOT refuse a registered unit: a registered
             unit still carrying a parked annotation is exactly the state the
             exit exists to clear, and refusing it would force single-
-            rendering parks (the claim-lifecycle join layer's hole 1).
+            rendering parks (the claim-lifecycle join layer's hole 1). It
+            does refuse a unit that was never parked -- the log's park row or
+            the entry has to exist -- because an exit records that a park
+            ended, and writing one for a park that never happened fabricates
+            the record.
 
 Every refusal restores the tree: validation runs on composed text
 before any write, and the two-file park/unpark write rolls back on failure.
@@ -366,12 +370,24 @@ def unpark(root: Path, unit: str, reason: str) -> tuple[int, str, str]:
     REGISTERED + parked is the C-frontier trap; the exit is the other
     direction, and refusing it would leave no governed way to clear a stale
     annotation -- which is how the trap survives. Unparking a coexistence
-    records that the registration stands."""
+    records that the registration stands.
+
+    A park must have happened first. The exit records that a park ended, so
+    the log's ``park`` row or the units.toml entry has to exist; without the
+    gate the exit fabricates a state the tree never carried (finding 4)."""
     _check_unit_name(unit)
     if not str(reason).strip():
         raise CiteRefused(
             "an unpark needs a reason\n"
             "    fix: name what ended the park; the row is the record")
+    prior = parkjoin.prior_park(root, unit)
+    if not prior:
+        raise CiteRefused(
+            f"{unit} was never parked: the log carries no `park {unit}` row "
+            f"and units.toml has no park entry, so an exit would record a "
+            f"park state that never existed\n"
+            f"    fix: record the park with --park {unit} --reason <the "
+            f"measured wall> first, or write the state with a plain append")
     raw = _units_raw(root)
     for key, entry in raw.items():
         if isinstance(entry, dict) and unit in (entry.get("units") or ()):
