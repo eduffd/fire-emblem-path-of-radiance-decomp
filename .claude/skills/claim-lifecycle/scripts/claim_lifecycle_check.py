@@ -846,6 +846,27 @@ JOIN_MUTATIONS = (
      lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
                            _jrow(5, "unpark", _JKEY)]),
      set()),
+    # Direction 5 (finding 1, v1 hole 1): cite's append mode writes an
+    # `unpark <unit>` row and nothing else, so the row lands beside a
+    # surviving annotation. Both renderings exist, every pairing check
+    # passes, and the spine advertises a key the record says is free. The
+    # entry-direction shortcut read the row's presence as proof the park
+    # ended, so this state used to land green through every hook.
+    ("unpark-row-beside-a-surviving-annotation-is-red",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(5, "unpark", _JKEY)],
+                     ann={_JKEY: _JANN}),
+     {"unpark-with-entry"}),
+    ("append-mode-unpark-alone-beside-an-annotation-is-red",
+     lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY)],
+                     ann={_JKEY: _JANN}),
+     {"unpark-with-entry"}),
+    # The pair's green half: the same exit with the annotation gone is
+    # clean, so the guard fires on the standing annotation and not on the
+    # row's existence.
+    ("unpark-row-alone-with-no-annotation-is-clean",
+     lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY)]),
+     set()),
     ("ambiguous-row-is-credited-by-its-annotated-candidate",
      lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
                      ann={"game/fn_00000001.s": _JANN},

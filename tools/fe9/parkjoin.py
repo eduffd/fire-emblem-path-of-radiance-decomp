@@ -15,10 +15,12 @@ unit at birth; merge 6226088f dropped the annotation against its first
 parent while the row survived, because no merge hook writes DECISIONS.
 Commit 77e46e61 dropped a units.toml park with no governed path at all.
 
-So the invariant is two-directional, not a presence key: a governed park
-row whose annotation is gone must be caught, and an annotation whose row is
-gone must be caught. Both directions run here over one typed resolver, and
-neither may redden a state that is legitimate. Legitimacy is per-state and
+So the invariant is not a presence key. Three directions run here over one
+typed resolver: a governed park row whose annotation is gone, an annotation
+whose row is gone, and an ``unpark`` row whose annotation is still standing
+-- the last one written by cite's append mode alone, which leaves the spine
+advertising a key the audit record says is free. Neither may redden a state
+that is legitimate. Legitimacy is per-state and
 carried by governed ``mark <kind> <key>`` rows (cite is their one writer),
 never by a frozen list of keys: a frozen list under-covers by one and rots
 as the tree changes.
@@ -41,8 +43,13 @@ from tools.fe9.model.ids import report_stem
 # tables, not prose: parse_rows matches the row forms against MARK_KINDS and
 # Mismatch refuses a direction outside DIRECTIONS.
 MARK_KINDS = ("coexistence", "dangling", "fleet-evidence", "prose-era")
+# Five, not four. The first four pair a rendering against the other; the
+# fifth is inside the audit record: an ``unpark`` row whose key still
+# carries a park annotation. cite's append mode writes that row alone, so
+# the spine says parked while the record says exited and both
+# renderings are present -- which is why no pairing check saw it.
 DIRECTIONS = ("row-without-entry", "entry-without-row", "registered-trap",
-              "prose-park-of-AUTO")
+              "prose-park-of-AUTO", "unpark-with-entry")
 
 # The enforcement switch, one owner for both surfaces that read it: the
 # claim-lifecycle join layer and the merge hook. False reports and refuses
@@ -370,6 +377,31 @@ def _covers(state: ParkState) -> dict[str, list[tuple[int, str]]]:
     return out
 
 
+def _parked(annotations: Mapping[str, Mapping[str, object]],
+            key: str) -> bool:
+    """Whether ``key`` carries a park annotation -- the rendering status and
+    next read as parked."""
+    return str((annotations.get(key) or {}).get("status")) in _PARK_STATUSES
+
+
+def _exit_landed(covers: Mapping[str, list[tuple[int, str]]],
+                 annotations: Mapping[str, Mapping[str, object]],
+                 key: str, after: int = 0) -> bool:
+    """Whether the governed exit for ``key`` landed: an ``unpark`` row after
+    ``after`` AND the annotation gone.
+
+    The row alone is not the exit. cite's append mode -- the same function
+    ``--what`` calls -- writes an ``unpark <unit>`` row and nothing else, so
+    a row beside a surviving annotation leaves the spine advertising a key
+    the record says is free. Treating the row's presence as proof was v1
+    hole 1 (finding 1); direction ``unpark-with-entry`` names that state, and
+    this predicate refuses to credit it."""
+    if _parked(annotations, key):
+        return False
+    return any(form == "unpark" and line > after
+               for line, form in covers.get(key, ()))
+
+
 def reconcile(state: ParkState) -> list[Mismatch]:
     """Every disagreement between the log and the annotations, in both
     directions. Deterministic order: rows by line, then annotations by key.
@@ -392,9 +424,8 @@ def reconcile(state: ParkState) -> list[Mismatch]:
                     key=lambda r: r.line):
         res = resolve(r.name, state.keys)
         targets = targets_of(res)
-        events = [e for key in targets for e in covers.get(key, ())]
-        exited = any(form == "unpark" and line > r.line
-                     for line, form in events)
+        exited = any(_exit_landed(covers, state.annotations, key, r.line)
+                     for key in targets)
         if any(key in state.annotations for key in targets) or exited:
             continue
         # A row that names no unique unit -- dangling, or ambiguous with no
@@ -486,6 +517,30 @@ def reconcile(state: ParkState) -> list[Mismatch]:
                 f"(lesson 24)",
                 f"python3 -m tools.fe9.porcelain.cite --park {key} "
                 f"--reason <the wall the row names>"))
+
+    # Direction 5: a governed exit whose annotation is still standing. The
+    # disagreement is inside the audit record rather than between the two
+    # renderings: the row says the park ended and units.toml still
+    # advertises the key. cite's append mode writes the row alone, and every
+    # pairing check passes because both renderings exist. This is v1 hole 1
+    # (finding 1), and the reason it needs its own direction is that the
+    # entry-direction shortcut reads an ``unpark`` row as proof the park
+    # ended.
+    for r in sorted((r for r in state.rows if r.form == "unpark"),
+                    key=lambda r: r.line):
+        standing = [k for k in targets_of(resolve(r.name, state.keys))
+                    if _parked(state.annotations, k)]
+        if not standing:
+            continue
+        spelled = ", ".join(standing)
+        out.append(Mismatch(
+            "unpark-with-entry", r.name, r.line, spelled,
+            f"row {r.line} records the exit of {r.name!r}, but "
+            f"{spelled} still carries a park status: the audit record says "
+            f"the park ended while the spine re-advertises the key",
+            f"python3 -m tools.fe9.porcelain.cite --unpark {spelled} "
+            f"--reason <what ended the park> to remove the annotation the "
+            f"exit already recorded"))
     return out
 
 
