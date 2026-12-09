@@ -817,6 +817,35 @@ JOIN_MUTATIONS = (
      lambda: _jstate(prose=[(2, f"PARKED {_JKEY} (104B .text)")],
                      registered=(_JSTEM,)),
      set()),
+    # Finding 3 (v1 hole 4): the shape-(a) guard was blind to the prose-era
+    # population. Its extension class was (?:s|c), so a .cpp key was
+    # invisible; its verb list omitted "parking"; and it required the unit
+    # token immediately after the verb, so title case, a space-separated
+    # name and a parenthesised park all slid past. A dropped annotation on
+    # any of them landed green and re-advertised the key.
+    ("prose-park-of-a-title-case-cpp-auto-key",
+     lambda: _jstate(prose=[(2, "Parked game/a.cpp (104B .text)")],
+                     keys=("game/a.cpp",)),
+     {"prose-park-of-AUTO"}),
+    ("prose-park-of-a-name-before-the-verb",
+     lambda: _jstate(prose=[(2, "game/a.cpp PARKED (104B .text)")],
+                     keys=("game/a.cpp",)),
+     {"prose-park-of-AUTO"}),
+    # resolve tried only a "game/" prefix, so a bare family name resolved
+    # Dangling while the real key was Family/<name>.
+    ("prose-park-of-a-bare-family-name-reaches-the-family-key",
+     lambda: _jstate(prose=[(2, "parked EXI.c (104B .text)")],
+                     keys=("Family/EXI.c",)),
+     {"prose-park-of-AUTO"}),
+    # The governed path's half, and the one that discriminates: a bare family
+    # name whose family key carries the entry is credited. Without the family
+    # step the row resolved Dangling and reddened as naming no unit, so the
+    # pair proves the resolver reached the key rather than the marker.
+    ("park-row-of-a-bare-family-name-is-credited-by-its-family-key",
+     lambda: _jstate(rows=[_jrow(2, "park", "EXI.c")],
+                     ann={"Family/EXI.c": _JANN},
+                     keys=("Family/EXI.c",)),
+     set()),
     ("coexistence-mark-suppresses-both-directions",
      lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
                            _jrow(3, "mark", _JKEY, "coexistence")],

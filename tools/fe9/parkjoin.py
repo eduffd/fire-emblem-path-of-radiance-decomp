@@ -74,12 +74,29 @@ _MARK_FORM = re.compile(r"^mark\s+(\S+)\s+(\S+)$")
 # A fn- hex on a row's name: the fallback join key when the name is a bare
 # symbol rather than a path.
 _FN_HEX = re.compile(r"fn_([0-9A-Fa-f]{8})")
-# A prose park: the word PARKED/park followed by a unit path. Narrow on
-# purpose -- the loose form (any row mentioning "parked") matched 711 rows
-# on the live tree, the noise-hits failure mode the citation lane documents.
-# This form matches 15 rows, three of them prose parks of registered units.
-_PROSE_PARK = re.compile(
-    r"(?:^|[\s0-9])(?:PARKED|parked|park|parks)\s+([\w./+-]+\.(?:s|c))\b")
+# A prose park: the park verb beside a unit path, in either word order. The
+# loose form (any row mentioning "parked") matched 711 rows on the live tree,
+# the noise-hits failure mode the citation lane documents, so the verb is
+# still required -- but the form around it has to survive how the log is
+# actually written. One pattern matched 15 rows and missed the shape-(a)
+# population it exists for: its extension class was (?:s|c) so a .cpp key was
+# invisible, its verb list omitted "parking", and it required the unit token
+# immediately after the verb, so "Parked DolphinSDK/...", "game/foo.s PARKED"
+# and a parenthesised park all slid past (finding 3, v1 hole 4). Case, word
+# order and the separator between verb and name are all free here; the verb
+# and the extension are what keep it out of the noise.
+_PROSE_PARK = (
+    # verb then name: "PARKED game/foo.s", "parked EXI.c", "(parked foo.c)"
+    re.compile(r"(?:^|[\s0-9([])"
+               r"(?:parked|parking|parks|park)\b"
+               r"[\s([]*(?:the\s+|a\s+|an\s+)?"
+               r"([\w./+-]+\.(?:s|c|cpp))\b", re.I),
+    # name then verb: "game/foo.s PARKED (200B)", "dt_sdata.s parked"
+    re.compile(r"([\w./+-]+\.(?:s|c|cpp))\b[\s([]*"
+               r"(?:is\s+|was\s+|gets\s+|stays\s+|remains\s+|still\s+)?"
+               r"(?:parked|parking|parks|park)\b", re.I),
+)
+_EXT = re.compile(r"\.(s|c|cpp)$")
 _ROW_CITE = re.compile(r"\brows?\s+(\d+)")
 
 
@@ -126,14 +143,29 @@ def resolve(name: str, keys: Iterable[str]) -> Resolution:
     or no key at all."""
     known = set(keys)
     tok = name.split()[0]
-    base = re.sub(r"\.(s|c)$", "", tok)
+    base = _EXT.sub("", tok)
     for stem in (tok, base):
         for prefix in ("", "game/"):
             for cand in (stem, prefix + stem,
-                         prefix + stem + ".s", prefix + stem + ".c"):
+                         prefix + stem + ".s", prefix + stem + ".c",
+                         prefix + stem + ".cpp"):
                 if cand in known:
                     return Exact(cand) if cand == name \
                         else Normalized(name, cand)
+    # A bare family name. The log wrote "EXI.c" for the key "DolphinSDK/
+    # EXI.c" and "dt_sdata.s" for "DolphinSDK/THPMovieEngine/dt_sdata.s", so
+    # the whole key set is the universe, not a "game/" prefix: one key whose
+    # path ends with the name is that key, and several make the row name no
+    # unique unit. The first version tried only "game/" and resolved every
+    # bare family name Dangling, which is how the shape-(a) guard went blind
+    # to the prose-era population it exists for (finding 3, v1 hole 4).
+    for stem in (tok, base):
+        hits = tuple(sorted(k for k in known
+                            if k != stem and k.endswith("/" + stem)))
+        if len(hits) == 1:
+            return Normalized(name, hits[0])
+        if hits:
+            return Ambiguous(name, hits)
     m = _FN_HEX.search(name)
     if m:
         hexed = m.group(1).upper()
@@ -197,6 +229,14 @@ def marks(rows: Iterable[ParkRow]) -> dict[str, frozenset[str]]:
     return {k: frozenset(v) for k, v in out.items()}
 
 
+def _prose_names(what: str) -> list[str]:
+    """Every unit name a prose park row names, in either word order."""
+    out = []
+    for pattern in _PROSE_PARK:
+        out.extend(m.group(1) for m in pattern.finditer(what))
+    return out
+
+
 def prose_parks(rows: Iterable[tuple[int, str]]) -> tuple[tuple[int, str], ...]:
     """(line, what-text) for the log rows that park a unit in prose. The
     governed grammar comes first, so a governed row is never also prose."""
@@ -204,7 +244,7 @@ def prose_parks(rows: Iterable[tuple[int, str]]) -> tuple[tuple[int, str], ...]:
     for line, what in rows:
         if _PARK_FORM.match(what) or _MARK_FORM.match(what):
             continue
-        if _PROSE_PARK.search(what):
+        if _prose_names(what):
             out.append((line, what))
     return tuple(out)
 
@@ -725,6 +765,6 @@ def _prose_targets(what: str, keys: Iterable[str]) -> list[str]:
     """The keys a prose park row names, resolved the way a governed row's
     name is."""
     out = []
-    for m in _PROSE_PARK.finditer(what):
-        out.extend(targets_of(resolve(m.group(1), keys)))
+    for name in _prose_names(what):
+        out.extend(targets_of(resolve(name, keys)))
     return out
