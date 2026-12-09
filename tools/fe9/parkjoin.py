@@ -464,26 +464,43 @@ def reconcile(state: ParkState) -> list[Mismatch]:
                     key=lambda r: r.line):
         res = resolve(r.name, state.keys)
         targets = targets_of(res)
+        if isinstance(res, Ambiguous):
+            # A row that names no unique unit is a record about a name, so
+            # the marker that legitimizes it is keyed on the name as written.
+            # Crediting it takes attribution: targets_of documents that an
+            # ambiguous row reaches *every* candidate, so crediting it through
+            # any annotated candidate would leave an unannotated sibling
+            # re-advertising with the join green -- the contradiction finding
+            # 6 names, and the standard the design already applies elsewhere
+            # ("naming no unique unit"). The row is credited only by a
+            # candidate whose own evidence cites it.
+            credited = [k for k in targets
+                        if _cites_row(state.annotations.get(k), r.line)]
+            if credited or state.legitimate(
+                    marked, "row-without-entry", r.name, r.name):
+                continue
+            out.append(Mismatch(
+                "row-without-entry", r.name, r.line, None,
+                f"row {r.line} parks {r.name!r}, whose hex matches "
+                f"{len(targets)} keys ({', '.join(targets)}); no candidate's "
+                f"evidence cites row {r.line}, so the row names no unique "
+                f"unit",
+                f"python3 -m tools.fe9.porcelain.cite --mark dangling "
+                f"--key {r.name} --reason <why the row names no unit>"))
+            continue
         exited = any(_exit_landed(covers, state.annotations, key, r.line)
                      for key in targets)
         if any(key in state.annotations for key in targets) or exited:
             continue
-        # A row that names no unique unit -- dangling, or ambiguous with no
-        # annotated candidate -- is a record about a name, so the marker that
-        # legitimizes it is keyed on the name as written. A row that resolves
-        # to one key whose entry is gone has no legitimate state: the entry
-        # is missing and only the exit or the park closes it.
-        if not targets or isinstance(res, Ambiguous):
+        # A row that resolves to one key whose entry is gone has no legitimate
+        # state: the entry is missing and only the exit or the park closes it.
+        if not targets:
             if state.legitimate(marked, "row-without-entry", r.name, r.name):
                 continue
-            why = (f"row {r.line} parks {r.name!r}, whose hex matches "
-                   f"{len(targets)} keys ({', '.join(targets)}); the row "
-                   f"names no unique unit"
-                   if targets else
-                   f"row {r.line} parks {r.name!r}, which is no longer a "
-                   f"splits or annotation key")
             out.append(Mismatch(
-                "row-without-entry", r.name, r.line, None, why,
+                "row-without-entry", r.name, r.line, None,
+                f"row {r.line} parks {r.name!r}, which is no longer a "
+                f"splits or annotation key",
                 f"python3 -m tools.fe9.porcelain.cite --mark dangling "
                 f"--key {r.name} --reason <why the row names no unit>"))
             continue
@@ -751,6 +768,14 @@ def merge_errors(root: Path) -> list[str]:
         return []
     return [f"{m.direction}: {m.reason}\n    fix: {m.fix}"
             for m in reconcile(snapshot(root))]
+
+
+def _cites_row(entry: Mapping[str, object] | None, line: int) -> bool:
+    """Whether an entry's evidence cites DECISIONS row ``line``. An absent
+    entry cites nothing, so an ambiguous row is never credited by a candidate
+    that has no evidence to credit it with."""
+    return str(line) in _ROW_CITE.findall(
+        str((entry or {}).get("evidence", "")))
 
 
 def _cited_rows(entry: Mapping[str, object]) -> str:

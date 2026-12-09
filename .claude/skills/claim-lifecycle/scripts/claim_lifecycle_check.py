@@ -786,6 +786,10 @@ _JANN = {"status": "parked", "reason": "the wall",
          "evidence": "DECISIONS row 2 (park game/a.s)"}
 _JFLEET_ANN = {"status": "parked", "reason": "the wall",
                "evidence": "DECISIONS rows (fleet g11 2026-10-15)"}
+# The same entry citing a row that is not the one under test: attribution
+# turns on the cited number, not on the annotation's presence.
+_JANN_CITES_OTHER = {"status": "parked", "reason": "the wall",
+                     "evidence": "DECISIONS row 9 (park game/a.s)"}
 
 
 def _jstate(rows=(), ann=(), keys=(_JKEY,), registered=(), prose=()):
@@ -896,12 +900,24 @@ JOIN_MUTATIONS = (
     ("unpark-row-alone-with-no-annotation-is-clean",
      lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY)]),
      set()),
-    ("ambiguous-row-is-credited-by-its-annotated-candidate",
+    # Finding 6: reconcile credited an ambiguous row through ANY annotated
+    # candidate, while targets_of documents that an ambiguous row reaches
+    # every candidate. An unannotated AUTO sibling therefore re-advertised
+    # with the join green. Attribution: only a candidate whose own evidence
+    # cites the row credits it. _JANN cites row 2, which is the park row's
+    # line, so this is the green half of the pair.
+    ("ambiguous-row-is-credited-through-a-candidate-citing-the-row",
      lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
                      ann={"game/fn_00000001.s": _JANN},
                      keys=("game/fn_00000001.s",
                            "game/other_fn_00000001.s")),
      set()),
+    ("ambiguous-row-is-not-credited-by-a-candidate-citing-another-row",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
+                     ann={"game/fn_00000001.s": _JANN_CITES_OTHER},
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     {"row-without-entry"}),
     ("coexistence-mark-on-an-unregistered-key-does-not-clear-the-entry",
      lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "coexistence")],
                      ann={_JKEY: _JANN}),
