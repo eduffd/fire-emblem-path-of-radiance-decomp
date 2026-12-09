@@ -911,9 +911,30 @@ def layer_join(res):
     as ``park monster_80134E48`` and the entry as the full path, and a merge
     dropped the entry while the row survived."""
     from tools.fe9 import parkjoin
+    from tools.fe9.model import parse
 
     # The switch has one owner (parkjoin.JOIN_ENFORCED): the merge hook reads
     # the same line, so the two surfaces cannot disagree about enforcement.
+    #
+    # "Registered" has one owner too (parkjoin.
+    # registered_from_configure_text), and this is the check that keeps it
+    # one: the derivation both surfaces run must still return exactly the
+    # stems the model builds from configure.py's config. A hand-rolled
+    # pattern that misses an Object( form drifts here and names the unit
+    # instead of reddening a state nobody can clear (finding 2).
+    cfg_text = (REPO / "configure.py").read_text(encoding="utf-8")
+    derived = parkjoin.registered_from_configure_text(cfg_text)
+    model = frozenset(parse.registered_sources())
+    drift = sorted(derived ^ model)
+    if drift:
+        print(f"  registered derivation drifted from the model: {drift[:8]}")
+    # The non-uniform form is what the drift check exists for: configure.py
+    # splits one registration across five lines (3152-3156), so a pattern
+    # that assumes one line under-counts it.
+    nonuniform = "main/Runtime.PPCEABI.H/CPlusLibPPC"
+    if nonuniform not in derived:
+        print(f"  registered derivation misses a split Object( form: "
+              f"{nonuniform}")
     state = parkjoin.snapshot(REPO)
     mismatches = parkjoin.reconcile(state)
     counts = Counter(m.direction for m in mismatches)
@@ -930,7 +951,10 @@ def layer_join(res):
               f"{parkish} parked/partial entries: "
               f"{len(mismatches)} mismatch(es)"
               + (f" ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))})"
-                 if counts else ""))
+                 if counts else "")
+              + f"; registered {len(derived)} stems (model {len(model)})")
+    if drift or nonuniform not in derived:
+        return False, detail + "; the registered derivation drifted"
     if not parkjoin.JOIN_ENFORCED:
         # The migration lever: the governed writes that would reconcile the
         # tree, in the order cite applies them. Read-only; cite is the only

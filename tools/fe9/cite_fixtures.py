@@ -36,6 +36,9 @@ park/wall/attempt state. The defects it kills, each a real past class:
   mark-attests         the marker's kind is closed and the tree must already
                        say the mark is true, so a mark cannot become a false
                        record (parkjoin.mark_refusal)
+  mark-nonuniform      cite's registration guard reads the same universe the
+                       join does, so a registration configure.py splits across
+                       lines is not called unregistered (finding 2)
   grammar              the wall/attempt sub-tables: closed keys, typed
                        values, refused at load (parse._unit_fields)
 
@@ -68,14 +71,19 @@ UNIT = "game/fixture.c"
 
 
 def _root(tmp: Path, name: str = "r", *, registered: bool = False,
-          pre_entry: bool = False, parked: bool = False) -> Path:
+          pre_entry: bool = False, parked: bool = False,
+          nonuniform: bool = False) -> Path:
     root = tmp / name
     (root / "config/GFEE01").mkdir(parents=True)
     (root / "DECISIONS.tsv").write_text(
         f"{HEADER}\n{ROW2}\n{ROW3}\n", encoding="utf-8", newline="")
     cfg = "libs = [\n"
     if registered:
-        cfg += f'    Object(Matching, "{UNIT}"),\n'
+        # nonuniform is configure.py:3152-3156's shape: `Object(` stands on
+        # its own line, so a pattern that assumes one line misses it
+        cfg += (f"    Object(\n        Matching,\n        \"{UNIT}\",\n"
+                f"    ),\n" if nonuniform
+                else f'    Object(Matching, "{UNIT}"),\n')
     cfg += "]\n"
     (root / "configure.py").write_text(cfg, encoding="utf-8", newline="")
     # parkjoin resolves a row's name against splits keys plus annotation
@@ -415,6 +423,41 @@ def _mark_case(tmp: Path) -> tuple[bool, str]:
                   "true; a false coexistence is refused with nothing written")
 
 
+def _mark_nonuniform_case(tmp: Path) -> tuple[bool, str]:
+    """A registration configure.py splits across lines still counts.
+
+    configure.py:3152-3156 puts ``Object(`` on its own line, so a pattern
+    that assumes one line under-counts it. cite then calls a registered unit
+    unregistered and refuses the coexistence mark the join demands, which
+    reddens a state no governance can clear (finding 2, v1 hole 3)."""
+    root = _root(tmp, "nonuniform", registered=True, parked=True,
+                 nonuniform=True)
+    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    derived = parkjoin.registered_from_configure_text(cfg)
+    if "main/game/fixture" not in derived:
+        return False, ("RED  mark-nonuniform: a split Object( form was not "
+                       "counted as registered")
+    # cite and the join must read one universe: the mark the join demands
+    # lands, and once it lands the join is clean on the same derivation.
+    _num, dtext = cite.mark(root, "coexistence", UNIT,
+                            "the annotation stands on a registered unit")
+    (root / "DECISIONS.tsv").write_text(dtext, encoding="utf-8", newline="")
+    bad = parkjoin.reconcile(parkjoin.snapshot(root, derived))
+    if bad:
+        return False, ("RED  mark-nonuniform: the join still disagrees after "
+                       f"the mark: {[(m.direction, m.key) for m in bad]}")
+    # and cite --park refuses the same unit through the same derivation
+    try:
+        cite.park(root, UNIT, "reason", "ev")
+        return False, ("RED  mark-nonuniform: cite --park parked a unit the "
+                       "split Object( form registers")
+    except cite.CiteRefused as e:
+        if "C-frontier" not in str(e):
+            return False, f"RED  mark-nonuniform: wrong refusal: {e}"
+    return True, ("ok   mark-nonuniform: a split Object( form registers, so "
+                  "cite and the join agree on one universe")
+
+
 def _mark_refusal_case(tmp: Path) -> tuple[bool, str]:
     """Every marker kind's precondition bites, so a marker cannot become a
     false record: fleet-evidence denies a citation the entry carries, and
@@ -465,7 +508,7 @@ def run() -> int:
                      _park_existing_case, _atomic_case, _attempt_case,
                      _unpark_case, _unpark_registered_case,
                      _unpark_absent_case, _mark_case, _mark_refusal_case,
-                     _eol_case, _grammar_case):
+                     _mark_nonuniform_case, _eol_case, _grammar_case):
             good, text = case(tmp)
             ok = ok and good
             lines.append(text)

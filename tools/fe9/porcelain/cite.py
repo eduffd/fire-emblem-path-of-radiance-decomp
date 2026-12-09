@@ -218,8 +218,9 @@ def park(root: Path, unit: str, reason: str, evidence: str,
         raise CiteRefused(
             "a park needs a reason\n"
             "    fix: name the measured wall; status prints it")
-    cfg = (root / "configure.py").read_text(encoding="utf-8")
-    if f'Object(Matching, "{unit}")' in cfg:
+    registered = parkjoin.registered_from_configure_text(
+        (root / "configure.py").read_text(encoding="utf-8"))
+    if parkjoin.is_registered(registered, unit):
         raise CiteRefused(
             f"{unit} is still registered in configure.py\n"
             "    fix: remove the Object(Matching, ...) line first - "
@@ -389,10 +390,11 @@ def unpark(root: Path, unit: str, reason: str) -> tuple[int, str, str]:
             "written")
     prior = str(entry.get("evidence", "")) if isinstance(entry, dict) else ""
     new_units = eol.join(_remove_entry(lines, unit))
-    cfg = (root / "configure.py").read_text(encoding="utf-8")
     evidence = prior or ("the units.toml entry was already absent when the "
                          "exit was recorded")
-    if f'Object(Matching, "{unit}")' in cfg:
+    registered = parkjoin.registered_from_configure_text(
+        (root / "configure.py").read_text(encoding="utf-8"))
+    if parkjoin.is_registered(registered, unit):
         evidence += "; the unit stays registered in configure.py"
     num, dtext = append(root, f"unpark {unit}", reason, evidence)
     try:

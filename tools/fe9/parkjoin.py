@@ -28,10 +28,12 @@ operator surface is the claim-lifecycle checker's join layer, not a second
 command, so this module has no script tail for the invocation lane to
 collect.
 """
+import ast
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 from tools.fe9.model.ids import report_stem
 
@@ -215,7 +217,7 @@ class ParkState:
     prose: tuple[tuple[int, str], ...] = ()
 
     def is_registered(self, key: str) -> bool:
-        return str(report_stem(key)) in self.registered
+        return is_registered(self.registered, key)
 
     def legitimate(self, marked: Mapping[str, frozenset[str]],
                    direction: str, key: str, name: str) -> bool:
@@ -242,24 +244,78 @@ class ParkState:
         return False
 
 
-_OBJECT = re.compile(r'Object\(Matching,\s*"([^"]+)"')
+def is_registered(registered: frozenset[str], key: str) -> bool:
+    """Whether ``key`` names a unit configure.py registers. One owner, so
+    the join and cite's park/mark guards compare the same way.
+
+    Boundary (documented, not fixed): the comparison is on the report stem,
+    which carries no extension, so a bare-AUTO key whose stem a sibling
+    registers through another extension reads as registered and direction 4
+    skips it. configure.py's own two live cases are .c-registered and .s-
+    registered pairs under one stem (parse.py:531-547), and no live key
+    collides; widening the universe to (stem, extension) pairs would move
+    every caller for a state that does not exist."""
+    return str(report_stem(key)) in registered
+
+
+def _registered_name(node: ast.AST) -> str | None:
+    """The unit name an ``Object(Matching, "...")`` call registers, or None.
+
+    A ``source=`` keyword wins over the name: tools/project.py:51-56
+    defaults ``source`` to the name and lets the caller override it."""
+    if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+            and node.func.id == "Object" and len(node.args) >= 2):
+        return None
+    if not (isinstance(node.args[0], ast.Name)
+            and node.args[0].id == "Matching"):
+        return None
+    if not isinstance(node.args[1], ast.Constant) \
+            or not isinstance(node.args[1].value, str):
+        return None
+    name = node.args[1].value
+    for kw in node.keywords:
+        if kw.arg == "source" and isinstance(kw.value, ast.Constant) \
+                and isinstance(kw.value.value, str):
+            name = kw.value.value
+    return name
 
 
 def registered_from_configure_text(text: str) -> frozenset[str]:
     """The report stems configure.py registers, read from its text.
 
-    cite needs this on a fixture root, where importing configure would build
-    the real tree's config and attest registrations the fixture never
-    declared. configure.py writes one uniform form (2998 of them on the live
-    tree), so the text is the whole grammar."""
-    return frozenset(str(report_stem(name)) for name in _OBJECT.findall(text))
+    The one owner of "is this unit registered" for both surfaces that ask
+    it: this module's join and cite's park/mark guards. The grammar is an
+    ``Object(...)`` call whose first argument is ``Matching``
+    (tools/project.py:51-56), read structurally with ``ast`` so a call split
+    across lines counts. The first version of this function was a regex
+    assuming one line, ``Object\\(Matching,\\s*"([^"]+)"``, and it missed
+    configure.py:3152-3156, where ``Object(`` stands alone on its line: it
+    reported 2998 stems where the model reports 2999. cite then refused the
+    coexistence mark the join demanded for
+    Runtime.PPCEABI.H/CPlusLibPPC.cpp, reddening a state no governance could
+    clear (finding 2, v1 hole 3).
+
+    The stems go through the model's own ``registered_sources``, so there is
+    one derivation of "registered" rather than two that can drift.
+    ``registered`` stays injectable because cite reads a fixture root, where
+    importing configure would build the real tree's config and attest
+    registrations the fixture never declared."""
+    from tools.fe9.model import parse
+
+    objects = [SimpleNamespace(name=name, options={"source": name})
+               for name in (_registered_name(n)
+                            for n in ast.walk(ast.parse(text)))
+               if name is not None]
+    config = SimpleNamespace(libs=[{"objects": objects}])
+    return frozenset(parse.registered_sources(config))
 
 
 def snapshot(root: Path, registered: Iterable[str] | None = None) -> ParkState:
     """Read park state's inputs from the tree. Read-only: this function
     writes nothing, and no caller may write through it. ``registered`` is
-    injectable so a caller that already built the configure config does not
-    build it twice."""
+    injectable so a caller holding the set already (cite, on a fixture root)
+    does not derive it twice; the default reads the root's own configure.py
+    through the same owner cite uses."""
     from tools.fe9 import decisions
     from tools.fe9.model import parse
 
@@ -268,7 +324,8 @@ def snapshot(root: Path, registered: Iterable[str] | None = None) -> ParkState:
     ann = parse.load_annotations(root)
     splits = frozenset(parse.read_splits(root / "config/GFEE01/splits.txt"))
     if registered is None:
-        registered = parse.registered_sources()
+        registered = registered_from_configure_text(
+            (root / "configure.py").read_text(encoding="utf-8"))
     return ParkState(parse_rows(log), ann, splits | frozenset(ann),
                      frozenset(registered), prose_parks(log))
 
