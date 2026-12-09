@@ -830,6 +830,13 @@ JOIN_MUTATIONS = (
      lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
                      ann={_JKEY: _JPROSE_ANN}),
      set()),
+    # An entry-direction marker speaks for the entry direction only. A
+    # registered trap still owes its own mark, so the fleet-evidence mark
+    # must not carry the trap check past it.
+    ("fleet-evidence-mark-does-not-clear-a-registered-trap",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
+                     ann={_JKEY: _JPROSE_ANN}, registered=(_JSTEM,)),
+     {"registered-trap"}),
     ("dangling-mark-suppresses-the-row-direction",
      lambda: _jstate(rows=[_jrow(2, "park", "gone_fn"),
                            _jrow(3, "mark", "gone_fn", "dangling")],
@@ -849,6 +856,21 @@ JOIN_MUTATIONS = (
      lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "coexistence")],
                      ann={_JKEY: _JANN}),
      {"entry-without-row"}),
+    # An ambiguous row names no unique unit, so it is red until a dangling
+    # mark says so. The pair proves the marker is what clears it, not the
+    # candidate list: the same state with and without the mark.
+    ("ambiguous-row-with-no-entry-is-red-without-a-mark",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     {"row-without-entry"}),
+    ("ambiguous-row-with-no-entry-is-suppressed-by-a-dangling-mark",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001"),
+                           _jrow(3, "mark", "family_fn_00000001",
+                                 "dangling")],
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     set()),
 )
 
 

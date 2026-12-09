@@ -282,6 +282,40 @@ def _atomic_case(tmp: Path) -> tuple[bool, str]:
                   "first file (two renderings or neither)")
 
 
+def _eol_case(tmp: Path) -> tuple[bool, str]:
+    """A store file's line endings survive its own writer.
+
+    A text-mode read translates CRLF to LF and the write that follows flips
+    every line of the file: one appended row lands as a whole-file diff. On
+    DECISIONS.tsv that rewrites every row identity to record one row, and on
+    units.toml it is the 50223f9f class (a text-mode write rewrote all of
+    configure.py for a 2-line edit) running the other way."""
+    root = _root(tmp, "eol")
+    dp = root / "DECISIONS.tsv"
+    up = root / "config/GFEE01/units.toml"
+    body = dp.read_bytes().replace(b"\n", b"\r\n")
+    dp.write_bytes(body)
+    entry = (f'["{UNIT}"]\r\nstatus = "parked"\r\nreason = "the wall"\r\n'
+             f'evidence = "DECISIONS row 2"\r\n')
+    up.write_bytes(entry.encode("utf-8"))
+    num, dtext = cite.append(root, "a row on a CRLF log", "why", "ev")
+    head = body.rstrip(b"\r\n").split(b"\r\n")
+    if num != 4 or not dtext.endswith("\r\n"):
+        return False, f"RED  eol: row {num}, ending {dtext[-2:]!r}"
+    if dtext.encode("utf-8").rstrip(b"\r\n").split(b"\r\n") != head + [
+            dtext.rstrip("\r\n").split("\r\n")[-1].encode("utf-8")]:
+        return False, "RED  eol: an existing row's bytes changed"
+    if b"\n" in dtext.encode("utf-8").replace(b"\r\n", b""):
+        return False, "RED  eol: a bare LF landed in a CRLF log"
+    _n2, _d2, utext = cite.unpark(root, UNIT, "the wall fell")
+    if b"\n" in utext.encode("utf-8").replace(b"\r\n", b""):
+        return False, "RED  eol: the exit rewrote a CRLF entry as LF"
+    if utext.encode("utf-8") == entry.encode("utf-8"):
+        return False, "RED  eol: the exit removed nothing"
+    return True, ("ok   eol: a CRLF store keeps its endings through an append "
+                  "and an exit (the 50223f9f class, both directions)")
+
+
 def _unpark_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "unpark", parked=True)
     dp = root / "DECISIONS.tsv"
@@ -431,7 +465,7 @@ def run() -> int:
                      _park_existing_case, _atomic_case, _attempt_case,
                      _unpark_case, _unpark_registered_case,
                      _unpark_absent_case, _mark_case, _mark_refusal_case,
-                     _grammar_case):
+                     _eol_case, _grammar_case):
             good, text = case(tmp)
             ok = ok and good
             lines.append(text)

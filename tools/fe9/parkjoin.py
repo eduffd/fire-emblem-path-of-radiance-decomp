@@ -47,7 +47,7 @@ DIRECTIONS = ("row-without-entry", "entry-without-row", "registered-trap",
 # on any mismatch. The flip is one line and its history is the migration.
 # A join that cannot go red is not verification, so the checker's
 # JOIN_MUTATIONS proves each direction can fail while this is False.
-JOIN_ENFORCED = False
+JOIN_ENFORCED = True
 
 # What counts as a park on the annotation side. "dead" is not: a dead unit
 # resolves to nothing by design (check.py:580-585) and owns no backlog slot.
@@ -333,26 +333,33 @@ def reconcile(state: ParkState) -> list[Mismatch]:
                      for line, form in events)
         if any(key in state.annotations for key in targets) or exited:
             continue
-        if not targets:
+        # A row that names no unique unit -- dangling, or ambiguous with no
+        # annotated candidate -- is a record about a name, so the marker that
+        # legitimizes it is keyed on the name as written. A row that resolves
+        # to one key whose entry is gone has no legitimate state: the entry
+        # is missing and only the exit or the park closes it.
+        if not targets or isinstance(res, Ambiguous):
             if state.legitimate(marked, "row-without-entry", r.name, r.name):
                 continue
+            why = (f"row {r.line} parks {r.name!r}, whose hex matches "
+                   f"{len(targets)} keys ({', '.join(targets)}); the row "
+                   f"names no unique unit"
+                   if targets else
+                   f"row {r.line} parks {r.name!r}, which is no longer a "
+                   f"splits or annotation key")
             out.append(Mismatch(
-                "row-without-entry", r.name, r.line, None,
-                f"row {r.line} parks {r.name!r}, which is no longer a "
-                f"splits or annotation key",
+                "row-without-entry", r.name, r.line, None, why,
                 f"python3 -m tools.fe9.porcelain.cite --mark dangling "
-                f"{r.name} --reason <why the unit is gone>"))
+                f"--key {r.name} --reason <why the row names no unit>"))
             continue
         spelled = ", ".join(targets)
         out.append(Mismatch(
             "row-without-entry", r.name, r.line, None,
             f"row {r.line} parks {r.name!r}, which resolves to {spelled}, "
-            f"and none of them carries a units.toml entry"
-            + (" (the row's name is ambiguous)"
-               if isinstance(res, Ambiguous) else ""),
-            "python3 -m tools.fe9.porcelain.cite --park <key> --reason "
-            "<the wall> to write the missing entry, or --unpark <key> "
-            "--reason <why the park ended> to record the exit"))
+            f"and none of them carries a units.toml entry",
+            f"python3 -m tools.fe9.porcelain.cite --unpark {spelled} "
+            f"--reason <why the park ended> to record the exit, or --park "
+            f"{spelled} --reason <the wall> to write the missing entry"))
 
     # Directions 2 and 3: an annotation with no governed park row, and an
     # annotation on a unit configure.py still registers.
@@ -365,21 +372,25 @@ def reconcile(state: ParkState) -> list[Mismatch]:
         unpark_lines = [line for line, form in events if form == "unpark"]
         exited = bool(unpark_lines) and (
             not park_lines or max(unpark_lines) > max(park_lines))
+        # Both directions run on every parked entry. A marker clears the
+        # direction it speaks for and no other: an entry-direction marker
+        # must not carry the trap check past it, or a fleet-evidence-marked
+        # registered trap would read green while its registration stands
+        # unmarked.
         if not park_lines and not exited:
-            if state.legitimate(marked, "entry-without-row", key, key):
-                continue
-            cited = _cited_rows(entry)
-            out.append(Mismatch(
-                "entry-without-row", key, None, key,
-                f"units.toml [{key}] carries status="
-                f"{entry.get('status')!r} and no governed park row"
-                + (f"; its evidence cites row {cited}" if cited
-                   else "; its evidence cites no row at all"),
-                f"python3 -m tools.fe9.porcelain.cite --mark prose-era {key} "
-                f"--reason <where the park history lives>, or --mark "
-                f"fleet-evidence {key} when the evidence is a fleet run with "
-                f"no row to cite, or --unpark {key} --reason <why the park "
-                f"ended>"))
+            if not state.legitimate(marked, "entry-without-row", key, key):
+                cited = _cited_rows(entry)
+                out.append(Mismatch(
+                    "entry-without-row", key, None, key,
+                    f"units.toml [{key}] carries status="
+                    f"{entry.get('status')!r} and no governed park row"
+                    + (f"; its evidence cites row {cited}" if cited
+                       else "; its evidence cites no row at all"),
+                    f"python3 -m tools.fe9.porcelain.cite --mark prose-era "
+                    f"--key {key} --reason <where the park history lives>, "
+                    f"or --mark fleet-evidence --key {key} when the evidence "
+                    f"is a fleet run with no row to cite, or --unpark {key} "
+                    f"--reason <why the park ended>"))
         if not state.is_registered(key):
             continue
         if state.legitimate(marked, "registered-trap", key, key):
@@ -390,9 +401,9 @@ def reconcile(state: ParkState) -> list[Mismatch]:
             f"units.toml [{key}] carries status="
             f"{entry.get('status')!r} while configure.py registers it: the "
             f"entry reads as parked on a unit that builds",
-            f"python3 -m tools.fe9.porcelain.cite --mark coexistence {key} "
-            f"--reason <why the annotation stands on a registered unit>, or "
-            f"--unpark {key} --reason <why the park ended>"))
+            f"python3 -m tools.fe9.porcelain.cite --mark coexistence --key {key} "
+            f"--reason <why the annotation stands on a registered unit>, "
+            f"or --unpark {key} --reason <why the park ended>"))
 
     # Direction 4: a prose park of an AUTO key with no entry. Lesson 24's
     # shape -- the row records the park, the backlog keeps advertising the
@@ -442,45 +453,48 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
     out: list[Proposal] = []
     seen: set[tuple[str, str]] = set()
 
-    def add(argv: tuple[str, ...], why: str, what: str) -> None:
-        # the identifying part of the write: --mark <kind> <name>, or the
-        # verb plus its unit. Two keys of one kind are two writes.
-        tag = (argv[0].lstrip("-"),) + tuple(argv[1:3])
+    def add(kind: str, name: str, why: str, what: str) -> None:
+        """One governed write, in the argv cite's parser accepts. The printed
+        command is the command that runs: a proposal whose argv the CLI
+        refuses is a proposal nobody can apply."""
+        tag = (kind, name)
         if tag in seen:
             return
         seen.add(tag)
+        argv = (("--mark", kind, "--key", name) if kind in MARK_KINDS
+                else (f"--{kind}", name))
         out.append(Proposal((*argv, "--reason", why), what))
 
     for m in reconcile(state):
         if m.direction == "row-without-entry":
             targets = targets_of(resolve(m.key, state.keys))
             if not targets:
-                add(("--mark", "dangling", m.key),
+                add("dangling", m.key,
                     f"row {m.row} parks {m.key!r}, which is no longer a "
                     f"splits or annotation key; the row stands as the "
                     f"historical record", "dangling row")
             elif len(targets) > 1:
                 # the row's hex matches several keys, so it names no unique
                 # unit; guessing one would be a false record
-                add(("--mark", "dangling", m.key),
+                add("dangling", m.key,
                     f"row {m.row} parks {m.key!r}, whose hex matches "
                     f"{len(targets)} keys ({', '.join(targets)}); the row "
                     f"names no unique unit and the row stands as the "
                     f"historical record", "ambiguous row")
             elif state.is_registered(targets[0]):
-                add(("--unpark", targets[0]),
+                add("unpark", targets[0],
                     f"row {m.row} parks {targets[0]!r}; the units.toml entry "
                     f"is absent and configure.py registers the unit, so the "
                     f"exit records that the park rendering is gone",
                     "park row with no entry, registered")
             else:
-                add(("--park", targets[0]),
+                add("park", targets[0],
                     f"row {m.row} parks {targets[0]!r} and the key carries "
                     f"no units.toml entry, so status and next re-advertise "
                     f"it (lesson 24)", "park row with no entry")
             continue
         if m.direction == "prose-park-of-AUTO":
-            add(("--park", m.key),
+            add("park", m.key,
                 f"row {m.row} parks {m.key!r} in prose and the key carries "
                 f"no units.toml entry, so the backlog keeps advertising it "
                 f"(lesson 24)", "prose park of an AUTO key")
@@ -488,13 +502,13 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
         entry = state.annotations.get(m.key) or {}
         cited = _cited_rows(entry)
         if m.direction == "registered-trap":
-            add(("--mark", "coexistence", m.key),
+            add("coexistence", m.key,
                 f"the entry's evidence ({str(entry.get('evidence', ''))[:120]}) "
                 f"is the wall record and configure.py registers the unit, so "
                 f"the annotation stands beside a unit that builds",
                 "registered trap")
             if not cited:
-                add(("--mark", "fleet-evidence", m.key),
+                add("fleet-evidence", m.key,
                     f"the entry's evidence is {str(entry.get('evidence', ''))[:120]}; "
                     f"it names a fleet run and no row, and citing a row would "
                     f"be a false record", "fleet evidence")
@@ -507,11 +521,11 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
         if state.is_registered(m.key):
             continue
         if not cited:
-            add(("--mark", "fleet-evidence", m.key),
+            add("fleet-evidence", m.key,
                 f"the entry's evidence is {str(entry.get('evidence', ''))[:120]}; "
                 f"it names a fleet run and no row", "fleet evidence")
         else:
-            add(("--mark", "prose-era", m.key),
+            add("prose-era", m.key,
                 f"the entry's park history lives in rows {cited}, written "
                 f"before the governed park form", "prose-era entry")
     return tuple(out)

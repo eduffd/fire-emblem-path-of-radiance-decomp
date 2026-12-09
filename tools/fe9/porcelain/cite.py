@@ -76,6 +76,32 @@ def emit(code: int, **extra) -> int:
     return code
 
 
+def _read_store(path: Path) -> str:
+    """A store file's text with its own line endings intact.
+
+    A text-mode read translates CRLF to LF, and the write that follows then
+    flips every line of the file: a one-row append lands as a whole-file
+    diff. That is the 50223f9f class (a text-mode write turned every LF into
+    CRLF and rewrote all of configure.py for a 2-line edit) running in the
+    other direction, and on DECISIONS.tsv it would rewrite 1798 row
+    identities to append one row."""
+    return path.read_text(encoding="utf-8", newline="")
+
+
+def _eol(text: str) -> str:
+    """The line ending the file already uses, so an appended line matches it."""
+    return "\r\n" if "\r\n" in text else "\n"
+
+
+def _split_store(text: str) -> tuple[list[str], str]:
+    """The file's lines without their carriage returns, plus the ending the
+    file uses. Joining the lines with that ending reproduces the file byte
+    for byte when nothing changed, so an edit lands as an edit."""
+    eol = _eol(text)
+    return [line[:-1] if line.endswith("\r") else line
+            for line in text.split("\n")], eol
+
+
 def _compose_row(what: str, why: str, evidence: str, result: str) -> str:
     """The four-column line; a tab or newline inside a field would
     become column separators (field_errors' fragment-line class)."""
@@ -119,8 +145,9 @@ def append(root: Path, what: str, why: str, evidence: str,
     line = _compose_row(what, why, evidence, result)
     num, rows2 = _new_rows(rows, line)
     _validate_rows(rows2)
-    text = path.read_text(encoding="utf-8")
-    new_text = (text if text.endswith("\n") else text + "\n") + line + "\n"
+    text = _read_store(path)
+    eol = _eol(text)
+    new_text = (text if text.endswith(eol) else text + eol) + line + eol
     return num, new_text
 
 
@@ -154,7 +181,8 @@ def _units_raw(root: Path) -> dict:
 
 
 def _units_block(unit: str, reason: str, row_num: int,
-                 wall_class: str | None, wall_detail: str | None) -> str:
+                 wall_class: str | None, wall_detail: str | None,
+                 eol: str = "\n") -> str:
     """One parked entry rendering, in the file's existing style."""
     evidence = f"DECISIONS row {row_num} (park {unit})"
     lines = [f'["{unit}"]', 'status = "parked"',
@@ -168,7 +196,7 @@ def _units_block(unit: str, reason: str, row_num: int,
             f"{k} = {json.dumps(v) if isinstance(v, str) else v}"
             for k, v in wall.items())
         lines.append(f"wall = {{ {inner} }}")
-    return "\n".join(lines) + "\n"
+    return eol.join(lines) + eol
 
 
 def _check_unit_name(unit: str) -> None:
@@ -212,10 +240,11 @@ def park(root: Path, unit: str, reason: str, evidence: str,
     what = f"park {unit}"
     num, dtext = append(root, what, reason, evidence)
     units_path = root / "config/GFEE01/units.toml"
-    units_text = units_path.read_text(encoding="utf-8") if units_path.exists() else ""
-    new_units = (units_text if units_text.endswith("\n")
-                 or not units_text else units_text + "\n") + \
-        _units_block(unit, reason, num, wall_class, wall_detail)
+    units_text = (_read_store(units_path) if units_path.exists() else "")
+    eol = _eol(units_text)
+    new_units = (units_text if units_text.endswith(eol)
+                 or not units_text else units_text + eol) + \
+        _units_block(unit, reason, num, wall_class, wall_detail, eol)
     # validate the composed store: TOML parses, the entry satisfies the
     # grammar, and the composed log satisfies the row lanes
     try:
@@ -284,8 +313,10 @@ def attempt(root: Path, unit: str, variant: str, verdict: str,
             "    fix: attempts attach to recorded unit state; record "
             "the attempt with a plain cite (append) until the unit has "
             "an entry")
-    span = _entry_span((root / "config/GFEE01/units.toml")
-                       .read_text(encoding="utf-8").split("\n"), unit)
+    units_path = root / "config/GFEE01/units.toml"
+    units_text = _read_store(units_path) if units_path.exists() else ""
+    lines, eol = _split_store(units_text)
+    span = _entry_span(lines, unit)
     if span is None:
         raise CiteRefused(
             f"{unit} is only reachable through a group table\n"
@@ -296,10 +327,8 @@ def attempt(root: Path, unit: str, variant: str, verdict: str,
                         f"attempt {unit}: {variant} -> {verdict}")
     rendered = (f"attempt = {{ variant = {json.dumps(variant)}, "
                 f"verdict = {json.dumps(verdict)}, row = {num} }}")
-    units_path = root / "config/GFEE01/units.toml"
-    lines = units_path.read_text(encoding="utf-8").split("\n")
     new_lines = _insert_field(lines, span, "attempt", rendered)
-    new_units = "\n".join(new_lines)
+    new_units = eol.join(new_lines)
     try:
         ann = parse._expand_annotations(tomllib.loads(new_units))
     except tomllib.TOMLDecodeError as e:
@@ -350,16 +379,16 @@ def unpark(root: Path, unit: str, reason: str) -> tuple[int, str, str]:
                 "    fix: group members share the group's facts; unpark the "
                 "group or leave the group form")
     units_path = root / "config/GFEE01/units.toml"
-    units_text = (units_path.read_text(encoding="utf-8")
-                  if units_path.exists() else "")
+    units_text = (_read_store(units_path) if units_path.exists() else "")
+    lines, eol = _split_store(units_text)
     entry = raw.get(unit)
-    if entry is not None and _entry_span(units_text.split("\n"), unit) is None:
+    if entry is not None and _entry_span(lines, unit) is None:
         raise CiteRefused(
             f"{unit} has an entry but no ['{unit}'] header to remove\n"
             "    fix: this is a cite bug or a hand-edited header; nothing was "
             "written")
     prior = str(entry.get("evidence", "")) if isinstance(entry, dict) else ""
-    new_units = "\n".join(_remove_entry(units_text.split("\n"), unit))
+    new_units = eol.join(_remove_entry(lines, unit))
     cfg = (root / "configure.py").read_text(encoding="utf-8")
     evidence = prior or ("the units.toml entry was already absent when the "
                          "exit was recorded")
