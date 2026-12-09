@@ -709,10 +709,20 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
         entry = state.annotations.get(m.key) or {}
         cited = _cited_rows(entry)
         if m.direction == "registered-trap":
+            # The reason names the two tree facts the mark attests and says
+            # nothing about the evidence's citation. Row 612 is what forced
+            # the wording: game/btlanm_80054394.s's evidence cites "row 612,
+            # 654", and row 612 is about game/fn_80034864.c -- it never
+            # mentions 80054394. Row 654 corroborates the link and the
+            # citation lane anchors 612 on generic tokens, so the citation is
+            # not rotten, but "is the wall record" asserted a grounding the
+            # tree does not carry (finding 9). A reason that repeats the
+            # evidence's own claim cannot be checked against anything.
             add("coexistence", m.key,
-                f"the entry's evidence ({str(entry.get('evidence', ''))[:120]}) "
-                f"is the wall record and configure.py registers the unit, so "
-                f"the annotation stands beside a unit that builds",
+                f"the entry carries status={entry.get('status')!r} and "
+                f"configure.py registers {m.key!r}, so the annotation stands "
+                f"beside a unit that builds; the mark attests those two tree "
+                f"facts and nothing about the evidence's citation",
                 "registered trap")
             if mark_refusal(state, "fleet-evidence", m.key) is None:
                 add("fleet-evidence", m.key,

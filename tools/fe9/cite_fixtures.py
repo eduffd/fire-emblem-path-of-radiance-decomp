@@ -593,9 +593,19 @@ def _propose_case(tmp: Path) -> tuple[bool, str]:
                        f"red: {[(m.direction, m.key) for m in after]}")
     if parkjoin.propose(parkjoin.snapshot(root, cfg)):
         return False, "RED  propose: the proposals are not idempotent"
+    # A coexistence reason must not assert a grounding the tree does not
+    # carry. Row 612 is the live case: game/btlanm_80054394.s's evidence cites
+    # it and the row is about game/fn_80034864.c, never 80054394 (finding 9).
+    # The mark attests the registration and the entry's presence; the
+    # evidence's citation is not the mark's claim.
+    overreach = [p.state for p in proposals
+                 if "is the wall record" in " ".join(p.argv)]
+    if overreach:
+        return False, ("RED  propose: a coexistence reason asserts the "
+                       f"evidence is the wall record: {overreach}")
     return True, ("ok   propose: seven proposals across four directions, every "
-                  "argv cite runs, the join closes and the lever is "
-                  "idempotent")
+                  "argv cite runs, the join closes, no reason over-claims a "
+                  "citation, and the lever is idempotent")
 
 
 def _mark_dead_entry_case(tmp: Path) -> tuple[bool, str]:
