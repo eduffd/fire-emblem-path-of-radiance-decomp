@@ -694,6 +694,18 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
                 f"no units.toml entry, so the backlog keeps advertising it "
                 f"(lesson 24)", "prose park of an AUTO key")
             continue
+        if m.direction == "unpark-with-entry":
+            # the exit's second rendering: the row already recorded the exit,
+            # so the write that clears it removes the annotation the row says
+            # is gone
+            for key in [k for k in targets_of(resolve(m.key, state.keys))
+                        if is_parked(state.annotations, k)]:
+                add("unpark", key,
+                    f"row {m.row} recorded the exit of {key!r} and the "
+                    f"units.toml entry is still standing, so the exit "
+                    f"completes what the row already recorded",
+                    "unwritten exit")
+            continue
         entry = state.annotations.get(m.key) or {}
         cited = _cited_rows(entry)
         if m.direction == "registered-trap":
@@ -702,7 +714,7 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
                 f"is the wall record and configure.py registers the unit, so "
                 f"the annotation stands beside a unit that builds",
                 "registered trap")
-            if not cited:
+            if mark_refusal(state, "fleet-evidence", m.key) is None:
                 add("fleet-evidence", m.key,
                     f"the entry's evidence is {str(entry.get('evidence', ''))[:120]}; "
                     f"it names a fleet run and no row, and citing a row would "
@@ -715,14 +727,27 @@ def propose(state: ParkState) -> tuple[Proposal, ...]:
         # make: an entry whose evidence cites no row.
         if state.is_registered(m.key):
             continue
-        if not cited:
+        # Every marker named here has to pass mark_refusal. propose emits the
+        # command and cite is its only applier, so a proposal whose argv the
+        # CLI refuses is a proposal nobody can run -- and for a governed-era
+        # entry the prose-era reason would be a false record about a row
+        # written at or after the first governed park row (finding 5).
+        if mark_refusal(state, "fleet-evidence", m.key) is None:
             add("fleet-evidence", m.key,
                 f"the entry's evidence is {str(entry.get('evidence', ''))[:120]}; "
                 f"it names a fleet run and no row", "fleet evidence")
-        else:
+        elif mark_refusal(state, "prose-era", m.key) is None:
             add("prose-era", m.key,
                 f"the entry's park history lives in rows {cited}, written "
                 f"before the governed park form", "prose-era entry")
+        else:
+            # no entry marker the tree accepts, so the exit is the only write
+            # left: the entry exists, which is the prior park state cite's
+            # exit gate asks for
+            add("unpark", m.key,
+                f"the entry stands with no governed park row and its evidence "
+                f"cites rows {cited}, which rules out both entry markers, so "
+                f"the exit records that the park ended", "unwritable entry")
     return tuple(out)
 
 

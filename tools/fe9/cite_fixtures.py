@@ -45,6 +45,9 @@ park/wall/attempt state. The defects it kills, each a real past class:
   mark-dead-entry      a coexistence mark needs a park state to coexist with:
                        status="dead" is not one the join tests, so the mark
                        legitimizes nothing (finding 7)
+  propose              the migration lever end to end: every proposal cite
+                       runs, the join closes, and the lever is idempotent
+                       (finding 5)
   grammar              the wall/attempt sub-tables: closed keys, typed
                        values, refused at load (parse._unit_fields)
 
@@ -490,6 +493,111 @@ def _mark_case(tmp: Path) -> tuple[bool, str]:
                   "true; a false coexistence is refused with nothing written")
 
 
+# The propose lever's root: one state per mismatch direction reconcile can
+# emit, so applying the proposals through cite exercises every branch. Row 2
+# predates the governed form and row 3 is the first governed park row, which
+# is the threshold mark_refusal measures prose-era against.
+_PROPOSE_KEYS = ("game/reg_trap.c", "game/fleet.c", "game/prose.c",
+                 "game/late.c", "game/noentry.c", "game/proseauto.c")
+
+
+def _propose_root(tmp: Path) -> Path:
+    root = tmp / "propose"
+    (root / "config/GFEE01").mkdir(parents=True)
+    (root / "DECISIONS.tsv").write_text(
+        f"{HEADER}\n"
+        "matched game/fleet.c at 99 percent\tthe float-dance wall\t"
+        ".verify/evidence-a\tdone\n"
+        "park game/noentry.c\tthe wall\tthe measured wall\tdone\n"
+        "2026-11-01 PARKED game/proseauto.c (104B .text)\tat the wall\t"
+        ".verify/evidence-b\twip\n", encoding="utf-8", newline="")
+    cfg = ('libs = [\n    Object(Matching, "game/reg_trap.c"),\n]\n')
+    (root / "configure.py").write_text(cfg, encoding="utf-8", newline="")
+    sec = "Sections:\n\t.text type:code\n"
+    spans = "".join(f"{k}:\n\t.text start:0x80003100 end:0x80003104\n"
+                    for k in _PROPOSE_KEYS)
+    (root / "config/GFEE01/splits.txt").write_text(sec + spans,
+                                                   encoding="utf-8", newline="")
+    (root / "config/GFEE01/units.toml").write_text(
+        '["game/reg_trap.c"]\nstatus = "parked"\nreason = "the wall"\n'
+        'evidence = "DECISIONS rows (fleet g11 2026-10-15)"\n'
+        '\n["game/fleet.c"]\nstatus = "parked"\nreason = "the wall"\n'
+        'evidence = "DECISIONS rows (fleet qw1 2026-10-20)"\n'
+        '\n["game/prose.c"]\nstatus = "parked"\nreason = "the wall"\n'
+        'evidence = "DECISIONS row 2"\n'
+        '\n["game/late.c"]\nstatus = "parked"\nreason = "the wall"\n'
+        'evidence = "DECISIONS row 4"\n', encoding="utf-8", newline="")
+    return root
+
+
+def _apply_proposal(root: Path, prop: parkjoin.Proposal) -> None:
+    """Run one proposal through cite's writers, the way the CLI does.
+
+    propose prints the command and cite is its only applier, so a proposal
+    whose argv cite refuses is a proposal nobody can run. This is the mapping
+    the fixture exercises instead of trusting the argv shape (finding 5)."""
+    mode, argv = prop.argv[0], prop.argv[1:]
+    key = argv[2] if mode == "--mark" else argv[0]
+    why = prop.argv[prop.argv.index("--reason") + 1]
+    units = root / "config/GFEE01/units.toml"
+    if mode == "--mark":
+        _num, dtext = cite.mark(root, argv[0], key, why)
+        (root / "DECISIONS.tsv").write_text(dtext, encoding="utf-8", newline="")
+    elif mode == "--park":
+        _num, dtext, utext = cite.park(root, key, why,
+                                       "the measured wall; see the row")
+        cite._write_both(root / decisions.DECISIONS, dtext, units, utext)
+    elif mode == "--unpark":
+        _num, dtext, utext = cite.unpark(root, key, why)
+        cite._write_both(root / decisions.DECISIONS, dtext, units, utext)
+    else:
+        raise AssertionError(f"propose emitted {mode!r}, which cite has no "
+                             f"mode for: {prop.command()}")
+
+
+def _propose_case(tmp: Path) -> tuple[bool, str]:
+    """The migration lever, end to end through cite.
+
+    propose was unreachable in production (JOIN_ENFORCED is True) and no
+    fixture called it, so the lever the migration ran on was never exercised
+    through cite. Its prose-era branch never applied mark_refusal's threshold,
+    so an entry citing a governed-era row got a "written before the governed
+    park form" reason about a row written after it, and cite refused the
+    write (finding 5)."""
+    root = _propose_root(tmp)
+    cfg = parkjoin.registered_from_configure_text(
+        (root / "configure.py").read_text(encoding="utf-8"))
+    state = parkjoin.snapshot(root, cfg)
+    before = {m.direction for m in parkjoin.reconcile(state)}
+    want = {"entry-without-row", "registered-trap", "prose-park-of-AUTO",
+            "row-without-entry"}
+    if before != want:
+        return False, (f"RED  propose: the fixture root reddens "
+                       f"{sorted(before)}, expected {sorted(want)}")
+    proposals = parkjoin.propose(state)
+    states = sorted(p.state for p in proposals)
+    if len(proposals) != 7:
+        return False, (f"RED  propose: {len(proposals)} proposal(s), expected "
+                       f"7: {states}")
+    for prop in proposals:
+        try:
+            _apply_proposal(root, prop)
+        except cite.CiteRefused as e:
+            return False, (f"RED  propose: cite refused the proposal it "
+                           f"printed ({prop.state}): {e}")
+    after = parkjoin.reconcile(parkjoin.snapshot(
+        root, parkjoin.registered_from_configure_text(
+            (root / "configure.py").read_text(encoding="utf-8"))))
+    if after:
+        return False, ("RED  propose: applying every proposal left the join "
+                       f"red: {[(m.direction, m.key) for m in after]}")
+    if parkjoin.propose(parkjoin.snapshot(root, cfg)):
+        return False, "RED  propose: the proposals are not idempotent"
+    return True, ("ok   propose: seven proposals across four directions, every "
+                  "argv cite runs, the join closes and the lever is "
+                  "idempotent")
+
+
 def _mark_dead_entry_case(tmp: Path) -> tuple[bool, str]:
     """A coexistence mark needs a park state to coexist with.
 
@@ -614,6 +722,7 @@ def run() -> int:
                      _unpark_absent_case, _unpark_never_parked_case,
                      _mark_case, _mark_refusal_case,
                      _mark_nonuniform_case, _mark_dead_entry_case,
+                     _propose_case,
                      _eol_case, _grammar_case):
             good, text = case(tmp)
             ok = ok and good
