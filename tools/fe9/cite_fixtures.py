@@ -39,6 +39,9 @@ park/wall/attempt state. The defects it kills, each a real past class:
   mark-nonuniform      cite's registration guard reads the same universe the
                        join does, so a registration configure.py splits across
                        lines is not called unregistered (finding 2)
+  mark-dead-entry      a coexistence mark needs a park state to coexist with:
+                       status="dead" is not one the join tests, so the mark
+                       legitimizes nothing (finding 7)
   grammar              the wall/attempt sub-tables: closed keys, typed
                        values, refused at load (parse._unit_fields)
 
@@ -423,6 +426,43 @@ def _mark_case(tmp: Path) -> tuple[bool, str]:
                   "true; a false coexistence is refused with nothing written")
 
 
+def _mark_dead_entry_case(tmp: Path) -> tuple[bool, str]:
+    """A coexistence mark needs a park state to coexist with.
+
+    A dead entry is never a park state the join tests: it resolves to nothing
+    by design and owns no backlog slot (check.py:580-585). Marking one
+    legitimizes nothing, which is the noise mark_refusal exists to refuse
+    (finding 7)."""
+    root = _root(tmp, "deadmark", registered=True)
+    (root / "config/GFEE01/units.toml").write_text(
+        f'["{UNIT}"]\nstatus = "dead"\nevidence = "DECISIONS row 2"\n',
+        encoding="utf-8", newline="")
+    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    registered = parkjoin.registered_from_configure_text(cfg)
+    if not parkjoin.is_registered(registered, UNIT):
+        return False, "RED  mark-dead-entry: the fixture unit is not registered"
+    before = (root / "DECISIONS.tsv").read_bytes()
+    try:
+        cite.mark(root, "coexistence", UNIT, "the annotation stands")
+        return False, ("RED  mark-dead-entry: a coexistence mark on a dead "
+                       "entry was accepted")
+    except cite.CiteRefused as e:
+        if "not a park state" not in str(e):
+            return False, f"RED  mark-dead-entry: wrong refusal: {e}"
+    if (root / "DECISIONS.tsv").read_bytes() != before:
+        return False, "RED  mark-dead-entry: the refused mark wrote anyway"
+    # the same entry with a park status is accepted, so the refusal is about
+    # the status and not about the unit
+    parked = _root(tmp, "deadmark-parked", registered=True)
+    (parked / "config/GFEE01/units.toml").write_text(
+        f'["{UNIT}"]\nstatus = "parked"\nreason = "the wall"\n'
+        f'evidence = "DECISIONS row 2"\n', encoding="utf-8", newline="")
+    cite.mark(parked, "coexistence", UNIT, "the annotation stands")
+    return True, ("ok   mark-dead-entry: a coexistence mark needs a "
+                  "parked/partial entry; the dead one is refused with nothing "
+                  "written and the parked one lands")
+
+
 def _mark_nonuniform_case(tmp: Path) -> tuple[bool, str]:
     """A registration configure.py splits across lines still counts.
 
@@ -508,7 +548,8 @@ def run() -> int:
                      _park_existing_case, _atomic_case, _attempt_case,
                      _unpark_case, _unpark_registered_case,
                      _unpark_absent_case, _mark_case, _mark_refusal_case,
-                     _mark_nonuniform_case, _eol_case, _grammar_case):
+                     _mark_nonuniform_case, _mark_dead_entry_case,
+                     _eol_case, _grammar_case):
             good, text = case(tmp)
             ok = ok and good
             lines.append(text)

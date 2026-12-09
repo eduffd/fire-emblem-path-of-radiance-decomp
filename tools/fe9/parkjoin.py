@@ -728,6 +728,14 @@ def mark_refusal(state: ParkState, kind: str, name: str) -> str | None:
         return (f"units.toml has no [{name}] entry, so a {kind} mark has "
                 f"nothing to attest")
     if kind == "coexistence":
+        if entry.get("status") not in _PARK_STATUSES:
+            # A dead entry is never a park state the join tests (it resolves
+            # to nothing by design and owns no backlog slot), so the mark
+            # legitimizes nothing -- which is the noise this function exists
+            # to refuse (finding 7).
+            return (f"{name!r} carries status={entry.get('status')!r}, which "
+                    f"is not a park state the join tests, so a coexistence "
+                    f"mark legitimizes nothing")
         if not state.is_registered(name):
             return (f"{name!r} is not registered in configure.py, so there "
                     f"is no coexistence to mark")
