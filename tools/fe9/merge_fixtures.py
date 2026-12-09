@@ -63,6 +63,15 @@ def _lab_repo(tmp: Path) -> Path:
     ]) + "\n", encoding="utf-8", newline="")
     (root / "docs" / "a.md").write_text("See row 4 for the fn_80003000 recipe.\n", encoding="utf-8", newline="")
     (root / ".gitattributes").write_text("DECISIONS.tsv merge=decisions\n", encoding="utf-8", newline="")
+    # The merge hook runs the park join (decisions.merge_hook ->
+    # parkjoin.merge_errors), and parkjoin.snapshot reads the tree's
+    # park-state inputs, so a lab without them raises FileNotFoundError
+    # mid-merge. An empty splits file and an empty libs list hand the join
+    # a tree that carries no park state, so it reconciles to nothing and
+    # the citation-shift lanes stay the subject of the test.
+    (root / "config/GFEE01").mkdir(parents=True)
+    (root / "config/GFEE01/splits.txt").write_text("", encoding="utf-8", newline="")
+    (root / "configure.py").write_text("libs = []\n", encoding="utf-8", newline="")
     _lab_run(root, "init", "-q", "-b", "main")
     _lab_run(root, "config", "user.email", "lab@example.invalid")
     _lab_run(root, "config", "user.name", "merge lab")
