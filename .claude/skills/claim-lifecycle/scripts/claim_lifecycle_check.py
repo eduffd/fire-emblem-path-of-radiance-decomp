@@ -1245,6 +1245,24 @@ def layer_findings(res):
     # .s->.c flip nothing refuses. Two entry paths: a stale parked
     # annotation on a registered claim, and an unpark that forgot the
     # annotation cleanup (register + park leaves the trap).
+    #
+    # The text is derived from parkjoin.JOIN_ENFORCED rather than written
+    # out, so it cannot go stale behind the switch the way it did: F1 used to
+    # say "the only signal is display-only" after the join layer started
+    # enforcing the registered-trap state (finding 10).
+    from tools.fe9 import parkjoin
+
+    enforced = parkjoin.JOIN_ENFORCED
+    signal = (
+        "status.py:349-351 is display-only, but the state it prints is "
+        "enforced elsewhere: parkjoin's registered-trap direction reddens a "
+        "units.toml park annotation on a registered key, and with "
+        "JOIN_ENFORCED both this checker and the merge hook refuse it unless "
+        "a governed `mark coexistence` row attests it"
+        if enforced else
+        "status.py:349-351 is display-only and parkjoin's registered-trap "
+        "direction reports the state without refusing it "
+        "(JOIN_ENFORCED is False)")
     _, _, trap_path = run_closure(GUARDS)
     if trap_path is None:
         ok = False
@@ -1258,10 +1276,9 @@ def layer_findings(res):
                      f"{' -> '.join(trap_path)}. No code refuses the "
                      f".s->.c flip of a registered claim, not even with "
                      f"toml_status parked (claim.py:33-35 is prose; "
-                     f"carve coverage filters to .s, check.py:413-415; "
-                     f"the only signal is display-only, status.py:349-351). "
-                     f"A pick pass that never runs state can burn "
-                     f"a lane on a walled unit.")
+                     f"carve coverage filters to .s, check.py:413-415). "
+                     f"{signal}. A pick pass that never runs the join can "
+                     f"still burn a lane on a walled unit.")
 
     # F2 — a claim beyond every DOL section row is refused by no
     # transcribed configure guard: the grammar accepts it (proven against
@@ -1306,15 +1323,34 @@ def layer_findings(res):
                      f"{beyond_breaks_equation}, grammar accepts="
                      f"{grammar_accepts} — re-derive")
 
-    # F3 — unparking is ungoverned: nothing requires the annotation
-    # cleanup or a DECISIONS record; register + stale parked = the trap.
+    # F3 — unparking was ungoverned: nothing required the annotation cleanup
+    # or a DECISIONS record, and nothing refused a REGISTERED claim still
+    # carrying an annotation; register + stale parked = the trap. Both halves
+    # are governed now (finding 10: the text described the pre-enforcement
+    # state). Derived from the same switch, so it cannot go stale behind it.
     # (Demonstrated by closure: park then register reaches the trap.)
+    exit_half = (
+        "cite --unpark is the governed exit: it removes the units.toml "
+        "annotation AND appends `unpark <unit>` or writes neither, and it "
+        "refuses a key that was never parked"
+        if enforced else
+        "cite --unpark exists but the join reports rather than refuses "
+        "(JOIN_ENFORCED is False)")
+    trap_half = (
+        "the join's registered-trap direction reddens a REGISTERED claim "
+        "that still carries a units.toml annotation unless a governed "
+        "`mark coexistence` row attests it, and its fifth direction reddens "
+        "an `unpark` row whose annotation is still standing"
+        if enforced else
+        "the join reports a REGISTERED claim that still carries a "
+        "units.toml annotation without refusing it")
     lines.append(
-        "F3 (report section 5 item 2): unparking is ungoverned — "
-        "evidence/reason are validated only when present (parse.py:72-88), "
-        "nothing requires the unpark to be recorded, and nothing refuses a "
-        "REGISTERED claim that still carries a units.toml annotation. The "
-        "closure's trap path is the counterexample.")
+        "F3 (report section 5 item 2): unparking used to be ungoverned — "
+        "evidence/reason are validated only when present (parse.py:72-88) "
+        "and nothing required the exit to be recorded. Both halves are "
+        "governed now: " + exit_half + "; and " + trap_half + ". Neither "
+        "refuses the flip itself, so the closure's trap path stays the "
+        "counterexample for it.")
 
     # F4 — partial without documented_diffs passes configure (semantically
     # empty). The real parser accepts it (trace 8); the containment check
