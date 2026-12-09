@@ -784,7 +784,7 @@ _JKEY = "game/a.s"
 _JSTEM = "main/game/a"
 _JANN = {"status": "parked", "reason": "the wall",
          "evidence": "DECISIONS row 2 (park game/a.s)"}
-_JPROSE_ANN = {"status": "parked", "reason": "the wall",
+_JFLEET_ANN = {"status": "parked", "reason": "the wall",
                "evidence": "DECISIONS rows (fleet g11 2026-10-15)"}
 
 
@@ -828,14 +828,14 @@ JOIN_MUTATIONS = (
      set()),
     ("fleet-evidence-mark-suppresses-the-entry-direction",
      lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
-                     ann={_JKEY: _JPROSE_ANN}),
+                     ann={_JKEY: _JFLEET_ANN}),
      set()),
     # An entry-direction marker speaks for the entry direction only. A
     # registered trap still owes its own mark, so the fleet-evidence mark
     # must not carry the trap check past it.
     ("fleet-evidence-mark-does-not-clear-a-registered-trap",
      lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
-                     ann={_JKEY: _JPROSE_ANN}, registered=(_JSTEM,)),
+                     ann={_JKEY: _JFLEET_ANN}, registered=(_JSTEM,)),
      {"registered-trap"}),
     ("dangling-mark-suppresses-the-row-direction",
      lambda: _jstate(rows=[_jrow(2, "park", "gone_fn"),

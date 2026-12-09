@@ -36,17 +36,19 @@ from pathlib import Path
 from tools.fe9.model.ids import report_stem
 
 # The governed marker kinds and the mismatch directions. Both are closed
-# tables, not prose: the checker parses the row forms against them.
+# tables, not prose: parse_rows matches the row forms against MARK_KINDS and
+# Mismatch refuses a direction outside DIRECTIONS.
 MARK_KINDS = ("coexistence", "dangling", "fleet-evidence", "prose-era")
 DIRECTIONS = ("row-without-entry", "entry-without-row", "registered-trap",
               "prose-park-of-AUTO")
 
 # The enforcement switch, one owner for both surfaces that read it: the
 # claim-lifecycle join layer and the merge hook. False reports and refuses
-# nothing, so the tree can be migrated before enforcement lands; True fails
-# on any mismatch. The flip is one line and its history is the migration.
-# A join that cannot go red is not verification, so the checker's
-# JOIN_MUTATIONS proves each direction can fail while this is False.
+# nothing, so a tree can be migrated before enforcement lands; True fails on
+# any mismatch. It is True because the migration landed: 83 governed rows
+# brought the live tree to 0 mismatches. The checker's JOIN_MUTATIONS is
+# what makes the green meaningful -- a join that cannot go red is not
+# verification, and each direction has a case that proves it can.
 JOIN_ENFORCED = True
 
 # What counts as a park on the annotation side. "dead" is not: a dead unit
@@ -66,7 +68,7 @@ _FN_HEX = re.compile(r"fn_([0-9A-Fa-f]{8})")
 # A prose park: the word PARKED/park followed by a unit path. Narrow on
 # purpose -- the loose form (any row mentioning "parked") matched 711 rows
 # on the live tree, the noise-hits failure mode the citation lane documents.
-# This form matches 16, three of them registered units.
+# This form matches 15 rows, three of them prose parks of registered units.
 _PROSE_PARK = re.compile(
     r"(?:^|[\s0-9])(?:PARKED|parked|park|parks)\s+([\w./+-]+\.(?:s|c))\b")
 _ROW_CITE = re.compile(r"\brows?\s+(\d+)")
@@ -212,9 +214,6 @@ class ParkState:
     registered: frozenset[str]
     prose: tuple[tuple[int, str], ...] = ()
 
-    def marked(self, kind: str, name: str) -> bool:
-        return name in marks(self.rows)[kind]
-
     def is_registered(self, key: str) -> bool:
         return str(report_stem(key)) in self.registered
 
@@ -280,16 +279,24 @@ def snapshot(root: Path, registered: Iterable[str] | None = None) -> ParkState:
 class Mismatch:
     """One disagreement between the two renderings, named by direction.
 
-    ``direction`` is one of DIRECTIONS; ``key`` is the unit the mismatch is
-    about (a row's name as written when it resolves to no key); ``row`` and
-    ``entry`` are the renderings that exist, None for the one that does not;
-    ``reason`` is the measured fact and ``fix`` the governed command."""
+    ``direction`` is one of DIRECTIONS and the constructor refuses any other,
+    so a misspelled direction cannot travel to a surface that counts them;
+    ``key`` is the unit the mismatch is about (a row's name as written when
+    it resolves to no key); ``row`` and ``entry`` are the renderings that
+    exist, None for the one that does not; ``reason`` is the measured fact
+    and ``fix`` the governed command."""
     direction: str
     key: str
     row: int | None
     entry: str | None
     reason: str
     fix: str
+
+    def __post_init__(self) -> None:
+        if self.direction not in DIRECTIONS:
+            raise ValueError(
+                f"mismatch direction {self.direction!r} is not one of "
+                f"{', '.join(DIRECTIONS)}")
 
 
 def _covers(state: ParkState) -> dict[str, list[tuple[int, str]]]:
