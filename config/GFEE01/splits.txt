@@ -624,7 +624,31 @@ game/fn_8001B95C.c:
 	.text       start:0x8001B95C end:0x8001B964
 
 game/item_8001B95C.s:
-	.text       start:0x8001B964 end:0x8001DD04
+	.text       start:0x8001B964 end:0x8001BC5C
+
+game/fn_8001BC5C.c:
+	.text       start:0x8001BC5C end:0x8001BCF4
+
+game/item_8001BCF4.s:
+	.text       start:0x8001BCF4 end:0x8001BD4C
+
+game/fn_8001BD4C.c:
+	.text       start:0x8001BD4C end:0x8001BDC8
+
+game/fn_8001BDC8.c:
+	.text       start:0x8001BDC8 end:0x8001BE44
+
+game/fn_8001BE44.c:
+	.text       start:0x8001BE44 end:0x8001BEC0
+
+game/fn_8001BEC0.c:
+	.text       start:0x8001BEC0 end:0x8001BF3C
+
+game/fn_8001BF3C.c:
+	.text       start:0x8001BF3C end:0x8001BFB8
+
+game/item_8001BF3C.s:
+	.text       start:0x8001BFB8 end:0x8001DD04
 
 game/item_8001DD04_band.c:
 	.text       start:0x8001DD04 end:0x8001DDE8
