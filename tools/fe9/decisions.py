@@ -751,7 +751,11 @@ def merge_driver(argv: list[str]) -> int:
             return 1
         seen.add(r)
     header = (ours_text if trunk is ours else theirs_text).splitlines()[0]
-    ours_path.write_text(header + "\n" + "\n".join(trunk + new) + "\n",
+    # issue #152: the store's eol wins. %A is the working-tree store;
+    # joining with a literal "\n" flipped every row of a CRLF store to LF
+    # on each merge that appended rows (the #150 class on the write path).
+    eol = "\r\n" if "\r\n" in ours_text else "\n"
+    ours_path.write_text(header + eol + eol.join(trunk + new) + eol,
                          encoding="utf-8", newline="")
     print(f"merge-driver: trunk {len(trunk)} rows, {len(new)} appended "
           f"(offset {offset:+d})", file=sys.stderr)
