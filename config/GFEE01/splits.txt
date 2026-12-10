@@ -7335,7 +7335,7 @@ game/monster_8019FCD0.s:
 game/fn_801A06CC.c:
 	.text       start:0x801A06CC end:0x801A06EC
 
-game/monster_801A06EC.s:
+game/fn_801A06EC.c:
 	.text       start:0x801A06EC end:0x801A087C
 
 game/fn_801A087C.c:
