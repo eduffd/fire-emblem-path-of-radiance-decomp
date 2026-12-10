@@ -19,6 +19,11 @@ The eol case runs merge_fix on a CRLF lab: the shifted citation lands
 with the citer's own line endings (issue #150: a text-mode read flipped
 the store to LF on rewrite).
 
+The driver-eol case runs a real merge through the installed driver on a
+CRLF lab: the merged log must keep the store's CRLF (issue #152: the
+driver's write joined with a literal LF, flipping every row of the
+store), and every file the merge writes keeps its own endings.
+
 Usage: python3 -m tools.fe9.merge_fixtures
 """
 import os
@@ -230,7 +235,8 @@ def _crlf_case(tmp: Path) -> tuple[bool, str]:
     is byte-exact, so the shifted text lands with the citer's own CRLF
     instead of flipping it to LF. The lab's DECISIONS stays CRLF too:
     merge_fix never writes the log. The driver's own write is not this
-    case's subject - it joins with "\n" whatever the input carries."""
+    case's subject - _crlf_driver_case below byte-asserts it (issue
+    #152)."""
     root = _lab_repo(tmp)
     _lab_run(root, "checkout", "-q", "side")
     for rel in (DECISIONS, "docs/side.md"):
@@ -256,6 +262,92 @@ def _crlf_case(tmp: Path) -> tuple[bool, str]:
         return False, "RED  eol: merge_fix wrote the log"
     return True, ("ok   eol: merge_fix shifts a CRLF citer's citations "
                   "without flipping its endings (issue #150)")
+
+
+def _crlf_driver_case(tmp: Path) -> tuple[bool, str]:
+    """The merge driver's own write keeps a CRLF store's endings (#152).
+
+    #150 proved the reader side: merge_fix's byte-exact reads land the
+    shifted citation with the citer's own line endings. This case runs a
+    real git merge through the installed driver on a lab whose
+    DECISIONS.tsv is CRLF on both branches, and byte-asserts the merged
+    log plus every other file the merge writes. Red while merge_driver
+    joins with a literal "\n": every row's ending of the store flips to
+    LF on each merge that appends rows."""
+    root = _lab_repo(tmp)
+    _lab_run(root, "config", "core.autocrlf", "false")
+    # A host whose global core.autocrlf is true checked the lab out with
+    # CRLF working files against LF blobs; pinning false then makes every
+    # file look modified and blocks the branch switch (a failed checkout
+    # would silently convert the same branch twice). Restore the tree
+    # from the index byte-exact first; on a host without the global
+    # setting this is a no-op.
+    _lab_run(root, "checkout", "-q", "--", ".")
+    # CRLF on both branches: a conversion commit on each side makes the
+    # merge's %A/%B blobs CRLF. The merge base stays LF; the driver's
+    # eol comes from the working-tree store (%A), not the base. Every
+    # git step's rc is checked: a silent failure here poisons the lab.
+    for branch in ("side", "main"):
+        r = _lab_run(root, "checkout", "-q", branch)
+        if r.returncode != 0:
+            return False, (f"RED  driver-eol: checkout {branch} failed: "
+                           f"{r.stderr[-200:]}")
+        p = root / DECISIONS
+        p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
+        r = _lab_run(root, "add", "-A")
+        if r.returncode != 0:
+            return False, f"RED  driver-eol: add on {branch} failed: " \
+                          f"{r.stderr[-200:]}"
+        r = _lab_run(root, "commit", "-qm", f"crlf store on {branch}")
+        if r.returncode != 0:
+            return False, (f"RED  driver-eol: commit on {branch} failed: "
+                           f"{r.stderr[-200:]}")
+    _lab_install(tmp, root)
+    _lab_run(root, "checkout", "-q", "main")
+    # Trunk-only files the merge must not touch. docs/side.md arrives
+    # from the moved side (LF there) and the hook's citation shift
+    # rewrites it, so its endings are asserted too.
+    untouched = {rel: (root / rel).read_bytes()
+                 for rel in ("docs/main.md", "docs/a.md")}
+    r = _lab_run(root, "merge", "--no-commit", "-m", "crlf driver merge",
+                 "side")
+    if r.returncode != 0:
+        return False, f"RED  driver-eol: merge failed: {r.stderr[-300:]}"
+    r = _lab_run(root, "commit", "-m", "crlf driver merge")
+    if r.returncode != 0:
+        return False, f"RED  driver-eol: commit failed: {r.stderr[-300:]}"
+    data = (root / DECISIONS).read_bytes()
+    bare = data.replace(b"\r\n", b"")
+    if b"\n" in bare:
+        return False, ("RED  driver-eol: tools/fe9/decisions.py "
+                       "merge-driver write joined with a literal LF on a "
+                       "CRLF store (issue #152): the merged log carries "
+                       f"{bare.count(b'\n')} bare LF and "
+                       f"{data.count(b'\r\n')} CRLF - join with the "
+                       "store's eol")
+    if data.count(b"\r\n") != 7:
+        return False, ("RED  driver-eol: the merged log is not the 7 CRLF "
+                       "lines (header + 6 rows) the lab expects: "
+                       f"{data.count(b'\r\n')} CRLF")
+    try:
+        _lab_merged(root, "driver-eol")
+    except AssertionError as e:
+        return False, f"RED  {e}"
+    # Every file the merge writes keeps its own eol: the hook's citation
+    # shift must not flip the moved side's LF docs the other way, and the
+    # trunk-only docs must not move at all.
+    side = (root / "docs" / "side.md").read_bytes()
+    if b"\r\n" in side:
+        return False, ("RED  driver-eol: docs/side.md flipped LF -> CRLF "
+                       "in the hook's citation shift - another writer "
+                       "flips endings (issue #152 class)")
+    for rel, before in untouched.items():
+        if (root / rel).read_bytes() != before:
+            return False, f"RED  driver-eol: the merge rewrote {rel}"
+    return True, ("ok   driver-eol: a real merge through the driver keeps "
+                  "a CRLF store (issue #152): merged log pure CRLF, rows "
+                  "and citations intact, docs/side.md stays LF, trunk "
+                  "docs byte-unchanged")
 
 
 def run() -> int:
@@ -328,6 +420,13 @@ def run() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     ok = ok and eol_ok
     say(eol_text)
+    tmp = Path(tempfile.mkdtemp(prefix="fe9-merge-lab-"))
+    try:
+        drv_ok, drv_text = _crlf_driver_case(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = ok and drv_ok
+    say(drv_text)
     verdict = "merge-fixtures GREEN" if ok else "merge-fixtures RED"
     say(verdict)
     (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
