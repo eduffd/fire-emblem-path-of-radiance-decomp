@@ -13,6 +13,9 @@ translation, and it runs in both directions: 50223f9f rewrote all of
 configure.py for a 2-line edit because a text-mode write turned every LF
 into CRLF, and issue #150 had decisions.py's rewrites flip DECISIONS.tsv
 and units.toml to LF because a text-mode read translated their CRLF.
+Issue #152 is the same class on the merge driver's write path:
+merge_driver joined its output with a literal LF, flipping every row of
+a CRLF store on each merge that appends rows.
 Measured on the stores: read_text translates CRLF to LF, open with
 newline="" preserves it; subprocess text= translates captured stdout the
 same way and takes no newline kwarg (TypeError), so a byte-exact
@@ -39,6 +42,10 @@ Cases:
             under the repo capture contract (encoding="utf-8",
             errors="replace") decodes to a replacement character, and
             the bare cp1252 decode of the same byte raises
+  driver    runtime replay of #152: the real merge driver writes a
+            merged log from synthesized %O/%A/%B; the store's eol wins
+            (a CRLF store stays CRLF, an LF store stays LF, and each
+            store's eol wins over the other side's in both mixed shapes)
   live      the real tree: scan_tree is clean, so the lane cannot ship
             while a non-byte-exact site exists
 
@@ -307,6 +314,87 @@ def _capture_case() -> tuple[bool, str]:
                   "bare cp1252 raises")
 
 
+_DRV_HEADER = "what\twhy\tevidence\tresult"
+_DRV_BASE = ["2026-10-01 fn_80001001 landed\tbase one\tevidence\tdone",
+             "2026-10-02 fn_80001002 landed\tbase two\tevidence\tdone",
+             "2026-10-03 fn_80001003 landed\tbase three\tevidence\tdone"]
+_DRV_OURS = ["2026-10-21 fn_8000AAAA landed\tours five\tevidence\tdone"]
+_DRV_THEIRS = ["2026-10-21 fn_8000BBBB landed\ttheirs five\tevidence\tdone",
+               "2026-10-22 fn_8000CCCC landed\ttheirs six\tevidence\tdone"]
+
+
+def _driver_replay(tmp: Path, what: str, eol_base: str, eol_ours: str,
+                   eol_theirs: str) -> tuple[bool, str]:
+    """Synthesize %O/%A/%B in the given endings, run the real merge driver
+    on them (cwd=REPO, so the trunk is decided against this repo's HEAD),
+    and assert the merged %A keeps the store's eol: every line ends with
+    it, and the header plus all six data rows survive."""
+    for name, rows, eol in (("O", _DRV_BASE, eol_base),
+                            ("A", _DRV_BASE + _DRV_OURS, eol_ours),
+                            ("B", _DRV_BASE + _DRV_THEIRS, eol_theirs)):
+        (tmp / f"{name}.tsv").write_text(
+            _DRV_HEADER + eol + eol.join(rows) + eol,
+            encoding="utf-8", newline="")
+    r = subprocess.run([sys.executable, "-m", "tools.fe9.decisions",
+                        "merge-driver", str(tmp / "O.tsv"),
+                        str(tmp / "A.tsv"), str(tmp / "B.tsv"), "1",
+                        "DECISIONS.tsv"],
+                       cwd=str(REPO), capture_output=True, check=False)
+    if r.returncode != 0:
+        return False, (f"RED  driver-eol: the driver refused the {what} "
+                       "replay: "
+                       f"{r.stderr.decode('utf-8', 'replace').strip()[-200:]}")
+    data = (tmp / "A.tsv").read_bytes()
+    store_crlf = eol_ours == "\r\n"
+    bare = data.replace(b"\r\n", b"")
+    if store_crlf and b"\n" in bare:
+        return False, ("RED  driver-eol: tools/fe9/decisions.py "
+                       "merge-driver write joined with a literal LF on a "
+                       "CRLF store (issue #152): the merged log carries "
+                       f"{bare.count(b'\n')} bare LF in the {what} replay "
+                       "- join with the store's eol")
+    if not store_crlf and b"\r\n" in data:
+        return False, ("RED  driver-eol: CRLF landed in an LF store's "
+                       "merged log in the "
+                       f"{what} replay - the store's eol must win "
+                       "(issue #152 class): tools/fe9/decisions.py "
+                       "merge-driver write")
+    lines = data.decode("utf-8").splitlines()
+    if (len(lines) != 7 or lines[0] != _DRV_HEADER
+            or set(lines[1:]) != set(_DRV_BASE + _DRV_OURS + _DRV_THEIRS)):
+        return False, (f"RED  driver-eol: the {what} merged log lost or "
+                       f"mangled a row: {lines!r}")
+    return True, ""
+
+
+def _driver_case(tmp: Path) -> tuple[bool, str]:
+    """Runtime replay of issue #152 and its settled semantics: the real
+    merge driver keeps the store's line endings.
+
+    #150 fixed the reader side (byte-exact reads); the driver's write
+    joined with a literal "\n", flipping every row of a CRLF store to LF
+    on each merge that appended rows. The replays pin the rule - the
+    store's eol wins - from every side: a CRLF store stays CRLF, an LF
+    store stays LF, and a store's eol wins over the other side's."""
+    replays = (
+        ("CRLF store", "\r\n", "\r\n", "\r\n"),
+        ("LF store", "\n", "\n", "\n"),
+        ("mixed (CRLF store, LF side)", "\r\n", "\r\n", "\n"),
+        ("mixed (LF store, CRLF side)", "\n", "\n", "\r\n"),
+    )
+    problems = []
+    for what, b_eol, o_eol, t_eol in replays:
+        ok, text = _driver_replay(tmp, what, b_eol, o_eol, t_eol)
+        if not ok:
+            problems.append(text)
+    if problems:
+        return False, problems[0]
+    return True, ("ok   driver-eol: the merge driver keeps the store's eol "
+                  "in all four replays (issue #152): CRLF stays CRLF, LF "
+                  "stays LF, and the store's eol wins over the other "
+                  "side's in both mixed shapes")
+
+
 def _live_case() -> tuple[bool, str]:
     errs = scan_tree(REPO)
     if errs:
@@ -333,10 +421,20 @@ def run() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     ok = ok and good
     say(text)
-    for case in (_pin_case, _capture_case, _live_case):
+    for case in (_pin_case, _capture_case):
         good, text = case()
         ok = ok and good
         say(text)
+    tmp = Path(tempfile.mkdtemp(prefix="fe9-encoding-driver-"))
+    try:
+        drv_good, drv_text = _driver_case(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = ok and drv_good
+    say(drv_text)
+    good, text = _live_case()
+    ok = ok and good
+    say(text)
     verdict = "encoding-fixtures GREEN" if ok else "encoding-fixtures RED"
     say(verdict)
     io.open(ev / "summary.txt", "w", encoding="utf-8",
