@@ -66,10 +66,10 @@ def import_c_file(in_file: str) -> str:
     out_text = ""
 
     try:
-        with open(in_file, encoding="utf-8") as file:
+        with open(in_file, encoding="utf-8", newline="") as file:
             out_text += process_file(in_file, list(file))
     except Exception:
-        with open(in_file, encoding="utf-8") as file:
+        with open(in_file, encoding="utf-8", newline="") as file:
             out_text += process_file(in_file, list(file))
     return out_text
 

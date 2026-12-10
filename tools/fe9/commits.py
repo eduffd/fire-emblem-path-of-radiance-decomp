@@ -417,7 +417,7 @@ def _naming_records(root: Path, sha: str) -> list[str]:
         if not f.is_file():
             continue
         try:
-            text = f.read_text(errors="replace", encoding="utf-8")
+            text = f.open(errors="replace", encoding="utf-8", newline="").read()
         except OSError:
             continue
         if _record_names(text, sha):
@@ -522,7 +522,7 @@ def pin_evidence_error(root: Path, evidence: str,
             if not f.is_file():
                 continue
             try:
-                text = f.read_text(errors="replace", encoding="utf-8")
+                text = f.open(errors="replace", encoding="utf-8", newline="").read()
             except OSError:
                 continue
             if not any(m in text for m in _EVIDENCE_MARKERS):
@@ -669,7 +669,7 @@ def hook(root: Path, msg_file: str) -> int:
     # The fold refusal runs before the build-input early return: amending
     # is a state mutation, not a content check, and must fire on every
     # commit.
-    err = fold_amend_error(root, Path(msg_file).read_text(encoding="utf-8"))
+    err = fold_amend_error(root, Path(msg_file).open(encoding="utf-8", newline="").read())
     if err:
         print(err, file=sys.stderr)
         return 1
@@ -741,7 +741,7 @@ def hook(root: Path, msg_file: str) -> int:
     if not build_inputs:
         return 0
 
-    message = Path(msg_file).read_text(encoding="utf-8")
+    message = Path(msg_file).open(encoding="utf-8", newline="").read()
     verdict = parse(message)
     if verdict is None:
         stray = [line for line in message.splitlines()

@@ -547,7 +547,7 @@ def run_traces(problems, guards=None):
         problems.append("T5: a raising fixture replay no longer restores "
                         "the patched gate globals")
     if FIXTURES_PY.exists():
-        fx_text = FIXTURES_PY.read_text(encoding="utf-8")
+        fx_text = FIXTURES_PY.open(encoding="utf-8", newline="").read()
         if "GATE_GLOBALS" not in fx_text or "_unpatch_gate" not in fx_text:
             problems.append("T5b: gate_fixtures.py lost its global-restore "
                             "seams (_patch_gate/_unpatch_gate)")
@@ -594,7 +594,7 @@ def run_live(problems):
     if not GATE_PY.exists():
         return ("tools/fe9/gate.py not found: live anchors skipped, "
                 "model-only run (structure unverified)")
-    text = GATE_PY.read_text(encoding="utf-8")
+    text = GATE_PY.open(encoding="utf-8", newline="").read()
     lines = text.splitlines()
     m = re.search(r"LANE_RULES = \{(.*?)\n\}", text, re.S)
     keys = [int(k) for k in re.findall(r'(\d+): "', m.group(1))] if m else []

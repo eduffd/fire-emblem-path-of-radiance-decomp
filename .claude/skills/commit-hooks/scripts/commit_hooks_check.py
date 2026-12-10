@@ -1537,10 +1537,13 @@ _MUTATIONS = (
 
 
 def _model_src():
-    src = Path(__file__).read_text(encoding="utf-8")
+    src = Path(__file__).open(encoding="utf-8", newline="").read()
     block = src.split("# ==== MODEL BEGIN", 1)[1]
     block = block.split("\n", 1)[1]
-    return block.split("# ==== MODEL END", 1)[0]
+    # The mutation anchors pin the model with "\n" line endings; this
+    # file's own CRLF (a byte-exact read, issue #150) would otherwise
+    # defeat every anchor. Normalise so the harness is eol-agnostic.
+    return block.split("# ==== MODEL END", 1)[0].replace("\r\n", "\n")
 
 
 def _load_mutated(old, new):
@@ -1708,7 +1711,8 @@ _ANCHORS = (
     ("tools/fe9/commits.py", 'inputs.is_never_stage(p)',
      "never-stage lane"),
     ("tools/fe9/commits.py", 'fold_amend_error(root, '
-     'Path(msg_file).read_text(encoding="utf-8"))', "fold runs on every commit"),
+     'Path(msg_file).open(encoding="utf-8", newline="").read())',
+     "fold runs on every commit"),
     ("tools/fe9/commits.py", 'pure_append = (len(lines) >= len(hlines)',
      "DECISIONS pure-append test"),
     ("tools/fe9/commits.py", 'if not build_inputs:',
@@ -1754,7 +1758,8 @@ _ANCHORS = (
     ("tools/fe9/decisions.py", 'if r in seen:', "duplicate-row refusal"),
     ("tools/fe9/decisions.py", 'if merged[:len(l1)] == l1:',
      "merge_state prefix trunk"),
-    ("tools/fe9/decisions.py", 'p.read_text(encoding="utf-8") == expected',
+    ("tools/fe9/decisions.py",
+     'p.open(encoding="utf-8", newline="").read() == expected',
      "merge_fix idempotence"),
     ("tools/fe9/decisions.py", 'if st is None or not st.in_progress:',
      "pre-commit merge gate"),
@@ -1782,7 +1787,7 @@ def _run_live(deep, report):
                       "set is all-or-nothing (commits.py:1010-1016)")
     else:
         for hook, needles in _HOOK_ENTRIES.items():
-            text = (hooks_dir / hook).read_text(encoding="utf-8")
+            text = (hooks_dir / hook).open(encoding="utf-8", newline="").read()
             for needle in needles:
                 if needle not in text:
                     report.append(f".githooks/{hook} no longer calls "
@@ -1790,7 +1795,7 @@ def _run_live(deep, report):
         facts["hooks"] = len(_HOOK_ENTRIES)
     attrs = REPO / ".gitattributes"
     if not attrs.is_file() or "DECISIONS.tsv merge=decisions" \
-            not in attrs.read_text(encoding="utf-8"):
+            not in attrs.open(encoding="utf-8", newline="").read():
         report.append(".gitattributes lost the DECISIONS.tsv merge="
                       "decisions wiring")
     hp = _git_config("core.hooksPath")
@@ -1808,7 +1813,7 @@ def _run_live(deep, report):
     # verbatim duplicates (transcribed field_errors/exact_dup_errors)
     dec = REPO / "DECISIONS.tsv"
     if dec.is_file():
-        lines = dec.read_text(errors="replace", encoding="utf-8").split("\n")
+        lines = dec.open(errors="replace", encoding="utf-8", newline="").read().split("\n")
         if lines and lines[-1] == "":
             lines.pop()
         rows = [(i, line.split("\t")) for i, line in enumerate(lines[1:], 2)]
@@ -1830,7 +1835,7 @@ def _run_live(deep, report):
         facts["decisions_rows"] = len(rows)
     lessons = REPO / "docs" / "lessons.tsv"
     if lessons.is_file():
-        ll = lessons.read_text(errors="replace", encoding="utf-8").split("\n")
+        ll = lessons.open(errors="replace", encoding="utf-8", newline="").read().split("\n")
         if ll and ll[-1] == "":
             ll.pop()
         for i, line in enumerate(ll, 1):
@@ -1844,7 +1849,7 @@ def _run_live(deep, report):
     found = 0
     for rel, needle, what in _ANCHORS:
         path = REPO / rel
-        text = path.read_text(errors="replace", encoding="utf-8")
+        text = path.open(errors="replace", encoding="utf-8", newline="").read()
         if needle in text:
             found += 1
             continue

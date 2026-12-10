@@ -36,7 +36,7 @@ REPO = Path(__file__).resolve().parents[2]
 def _table_modules() -> list[tuple[str, str]]:
     out = []
     for p in sorted((REPO / "tools/fe9").glob("*.py")):
-        src = p.read_text(encoding="utf-8")
+        src = p.open(encoding="utf-8", newline="").read()
         if answer.main_body(src) and re.search(r"^ANSWER_TABLE\s*=", src, re.M):
             out.append((p.stem, src))
     return out
@@ -50,7 +50,7 @@ def _completeness_case() -> tuple[bool, str]:
     for stem, _ in _table_modules():
         mod = importlib.import_module(f"tools.fe9.{stem}")
         table = mod.ANSWER_TABLE
-        src = (REPO / "tools/fe9" / f"{stem}.py").read_text(encoding="utf-8")
+        src = (REPO / "tools/fe9" / f"{stem}.py").open(encoding="utf-8", newline="").read()
         exits = answer.collect_exits(answer.main_body(src))
         missing = exits - set(table)
         if missing:

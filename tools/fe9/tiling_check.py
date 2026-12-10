@@ -499,7 +499,7 @@ def run_live(report):
     Live VMAs are far too big to mask, so the live spec decides in
     interval terms — the same promise, still independent of check.py's
     loops."""
-    units = parse_splits_text((REPO / SPLITS).read_text(encoding="utf-8"), SPLITS)
+    units = parse_splits_text((REPO / SPLITS).open(encoding="utf-8", newline="").read(), SPLITS)
     claims = [(name, (int(r.start), int(r.end), r.section))
               for name, rs in units.items() for r in rs]
     autos = [(r.section, int(r.start), int(r.end))
@@ -595,7 +595,7 @@ def _load_mutated(tmp, rel, old, new, modname):
     """One exact edit applied to a module, loaded from tmp under its
     own name (the check_fixtures._mutated_configure pattern): the live
     module stays cached and untouched."""
-    src = (REPO / rel).read_text(encoding="utf-8")
+    src = (REPO / rel).open(encoding="utf-8", newline="").read()
     if old not in src:
         return None
     path = tmp / f"{modname}.py"

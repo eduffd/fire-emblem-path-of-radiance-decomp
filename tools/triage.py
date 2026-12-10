@@ -44,7 +44,7 @@ def section_for(addr, sections):
 def main():
     sections = dol_sections(DOL)
     rows = []
-    with SYMBOLS.open(encoding="utf-8") as f:
+    with SYMBOLS.open(encoding="utf-8", newline="") as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith("//"):

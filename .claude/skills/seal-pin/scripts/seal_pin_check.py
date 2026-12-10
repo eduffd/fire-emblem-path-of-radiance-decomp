@@ -823,7 +823,7 @@ def run_live(report):
     pin_text = None
     if pin_path.exists():
         checked += 1
-        pin_text = pin_path.read_text(encoding="utf-8")
+        pin_text = pin_path.open(encoding="utf-8", newline="").read()
         if spec_grammar(pin_text) != model_grammar(pin_text) or \
                 spec_grammar(pin_text) != real_grammar(parse_mod, pin_text):
             report.append("live pin disagrees with the grammar spec")
@@ -891,7 +891,7 @@ def run_live(report):
 def _load_mutated(tmp, rel, old, new, name):
     """One exact edit applied to a module, loaded from tmp under its own
     name (the tiling_check pattern): the live module stays cached."""
-    src = (REPO / rel).read_text(encoding="utf-8")
+    src = (REPO / rel).open(encoding="utf-8", newline="").read()
     if old not in src:
         return None
     path = tmp / f"{name}.py"

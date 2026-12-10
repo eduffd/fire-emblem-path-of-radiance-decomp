@@ -404,7 +404,7 @@ def load_build_config(
     def versiontuple(v: str) -> Tuple[int, ...]:
         return tuple(map(int, (v.split("."))))
 
-    f = open(build_config_path, "r", encoding="utf-8")
+    f = open(build_config_path, "r", encoding="utf-8", newline="")
     build_config: BuildConfig = json.load(f)
     config_version = build_config.get("version")
     if config_version is None:
@@ -1591,7 +1591,7 @@ def generate_objdiff_config(
     # Load existing objdiff.json
     existing_units = {}
     if Path("objdiff.json").is_file():
-        with open("objdiff.json", "r", encoding="utf-8") as r:
+        with open("objdiff.json", "r", encoding="utf-8", newline="") as r:
             existing_config = json.load(r)
             existing_units = {unit["name"]: unit for unit in existing_config["units"]}
 
@@ -2031,7 +2031,7 @@ def calculate_progress(config: ProjectConfig) -> None:
         sys.exit(f"Report file {report_path} does not exist")
 
     report_data: Dict[str, Any] = {}
-    with open(report_path, "r", encoding="utf-8") as f:
+    with open(report_path, "r", encoding="utf-8", newline="") as f:
         report_data = json.load(f)
 
     # Convert string numbers (u64) to int

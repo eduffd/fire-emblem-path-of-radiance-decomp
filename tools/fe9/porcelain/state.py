@@ -77,7 +77,7 @@ def _check_staged(root: Path, paths: list[str]) -> list[dict]:
     if not sym_path.exists():
         raise SystemExit(f"state: no {sym_path} to check references against")
     check._DEFINED = frozenset(
-        check._SYM_DEF.findall(sym_path.read_text(encoding="utf-8")))
+        check._SYM_DEF.findall(sym_path.open(encoding="utf-8", newline="").read()))
     out = []
     for raw in paths:
         path = Path(raw)

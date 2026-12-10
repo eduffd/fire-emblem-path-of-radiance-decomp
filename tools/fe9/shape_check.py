@@ -108,7 +108,7 @@ def dol_functions(root: Path, unit: str,
     """(addr, size, name) of named functions claimed by <unit>, in address
     order, plus the count of fn_ placeholder functions in the same claim."""
     named, placeholders = [], 0
-    for i, line in enumerate((root / _SYMBOLS).read_text(encoding="utf-8").splitlines(), 1):
+    for i, line in enumerate((root / _SYMBOLS).open(encoding="utf-8", newline="").read().splitlines(), 1):
         m = _SYM.match(line)
         if not m:
             continue

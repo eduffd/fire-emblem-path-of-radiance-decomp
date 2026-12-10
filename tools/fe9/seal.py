@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     if rc != 0 or not tmp.exists():
         print(f"refusing to seal: dtk shasum generation failed (exit {rc}): {out}")
         return emit(2, reason="dtk shasum generation failed")
-    line = tmp.read_text(encoding="utf-8")
+    line = tmp.open(encoding="utf-8", newline="").read()
     tmp.unlink(missing_ok=True)
     try:
         claim = parse_checkfile_text(line, "dtk shasum output")

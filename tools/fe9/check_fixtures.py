@@ -159,7 +159,7 @@ def check_symbols():
 
 
 def check_config():
-    live = (REPO / CONFIG).read_text(encoding="utf-8")
+    live = (REPO / CONFIG).open(encoding="utf-8", newline="").read()
     with tempfile.TemporaryDirectory() as d:
         root = _root(Path(d), config=_cfg(hash="0" * 40))
         errors = check.config_yml_check(root)
@@ -339,7 +339,7 @@ def check_identity():
 def _mutated_configure(tmp: Path, old: str, new: str):
     """configure.py with one exact edit, loaded from tmp under its own name
     so the live module stays cached and untouched."""
-    src = (REPO / "configure.py").read_text(encoding="utf-8")
+    src = (REPO / "configure.py").open(encoding="utf-8", newline="").read()
     _require(old in src, f"configure.py no longer contains {old!r}")
     path = tmp / "configure_mutated.py"
     path.write_text(src.replace(old, new, 1), encoding="utf-8", newline="")
@@ -454,7 +454,7 @@ def check_ctors():
         _require(any(".sdata" in e and "no split row" in e for e in errors),
                  f"an unclaimed .sdata block was not flagged: {errors}")
 
-    live_splits = (REPO / SPLITS).read_text(encoding="utf-8")
+    live_splits = (REPO / SPLITS).open(encoding="utf-8", newline="").read()
     splits = parse_splits_text(live_splits, SPLITS)
     errors, summary = check.carve_coverage_check(
         REPO, splits, _live_config())
@@ -522,7 +522,7 @@ def check_vintage():
 
     from tools.fe9 import vintage
 
-    raw = tomllib.loads((REPO / UNITS).read_text(encoding="utf-8"))
+    raw = tomllib.loads((REPO / UNITS).open(encoding="utf-8", newline="").read())
     g = raw.get("vintage", {}).get("canary")
     _require(g is not None, "units.toml lost [vintage.canary]")
     for field in ("source", "mw_version", "expected_sha1"):

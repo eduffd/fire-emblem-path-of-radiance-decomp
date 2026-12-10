@@ -124,7 +124,7 @@ def block_names(lines):
 
 def has_section(path, section):
     return any(line.startswith(f".section {section}")
-               for line in path.read_text(encoding="utf-8").splitlines())
+               for line in path.open(encoding="utf-8", newline="").read().splitlines())
 
 
 def tile(units, section, lo, hi, label):
@@ -172,7 +172,7 @@ def run_tool(module, tmp, argv):
 
 def check_physical(tmp, expected):
     for rel, symbols in expected.items():
-        lines = (tmp / rel).read_text(encoding="utf-8").splitlines()
+        lines = (tmp / rel).open(encoding="utf-8", newline="").read().splitlines()
         got = ctors_symbols(lines)
         if got != symbols:
             raise AssertionError(f"{rel}: .ctors {got}, want {symbols}")
@@ -187,9 +187,9 @@ def check_fixture(spec):
             dest = tmp / spec["source"]
             dest.parent.mkdir(parents=True, exist_ok=True)
             (tmp / "config/GFEE01").mkdir(parents=True)
-            dest.write_text((REPO / spec["source"]).read_text(encoding="utf-8"), encoding="utf-8", newline="")
+            dest.write_text((REPO / spec["source"]).open(encoding="utf-8", newline="").read(), encoding="utf-8", newline="")
             (tmp / "config/GFEE01/symbols.txt").write_text(
-                (REPO / "config/GFEE01/symbols.txt").read_text(encoding="utf-8"), encoding="utf-8", newline="")
+                (REPO / "config/GFEE01/symbols.txt").open(encoding="utf-8", newline="").read(), encoding="utf-8", newline="")
             (tmp / "config/GFEE01/splits.txt").write_text(spec["splits"], encoding="utf-8", newline="")
             (tmp / "configure.py").write_text(spec["configure"], encoding="utf-8", newline="")
         else:
@@ -198,7 +198,7 @@ def check_fixture(spec):
             write_tree(tmp, synth_source(entries, data, orphan), entries, data)
         module = sb if spec["tool"] == "band" else sl
         out = run_tool(module, tmp, spec["argv"](tmp))
-        units = parse_splits((tmp / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))
+        units = parse_splits((tmp / "config/GFEE01/splits.txt").open(encoding="utf-8", newline="").read())
         tile(units, ".text", *spec["text_range"], spec["name"])
         if spec.get("ctors_range"):
             tile(units, ".ctors", *spec["ctors_range"], spec["name"])
@@ -246,7 +246,7 @@ def real_candidates():
     for a given tree and a carve that renames the winner falls through to the
     next live fragment.
     """
-    units = parse_splits((REPO / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))
+    units = parse_splits((REPO / "config/GFEE01/splits.txt").open(encoding="utf-8", newline="").read())
     out = []
     for unit, rows in units.items():
         if not unit.endswith(".s"):
@@ -269,7 +269,7 @@ def derive_real_spec(unit):
     physical output all come from config/GFEE01/splits.txt and src/<unit> as
     they stand when the lane runs; only the band path is a fixture choice.
     """
-    rows = parse_splits((REPO / "config/GFEE01/splits.txt").read_text(encoding="utf-8"))[unit]
+    rows = parse_splits((REPO / "config/GFEE01/splits.txt").open(encoding="utf-8", newline="").read())[unit]
     text_rows = [r for r in rows if r[0] == ".text"]
     ctors_rows = [r for r in rows if r[0] == ".ctors"]
     if len(text_rows) != 1 or len(ctors_rows) != 1:
@@ -478,7 +478,7 @@ FIXTURES = [
             "src/game/monster_80001020.s": ["fn_80001020"],
         },
         "extra": lambda tmp, units: _require(
-            (tmp / "src/game/monster_80001020.s").read_text(encoding="utf-8").count(
+            (tmp / "src/game/monster_80001020.s").open(encoding="utf-8", newline="").read().count(
                 "# 0x80200004..0x80200008 | size: 0x4") == 1,
             "tail kept the stale header above the old .ctors block"),
     },

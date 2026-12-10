@@ -37,7 +37,7 @@ def _commands(root: Path) -> list[tuple[str, list[str]]]:
     """Every command with a __main__ block: one supported invocation each."""
     out = []
     for p in sorted((root / "tools/fe9").rglob("*.py")):
-        if p.name.startswith("_") or "__main__" not in p.read_text(encoding="utf-8"):
+        if p.name.startswith("_") or "__main__" not in p.open(encoding="utf-8", newline="").read():
             continue
         rel = p.relative_to(root)
         module = ".".join(rel.with_suffix("").parts)
@@ -72,7 +72,7 @@ def check_answers(root: Path = ROOT) -> list[str]:
     from tools.fe9 import answer
     bad = []
     for p in sorted((root / "tools/fe9").rglob("*.py")):
-        src = p.read_text(encoding="utf-8")
+        src = p.open(encoding="utf-8", newline="").read()
         if not re.search(r"^ANSWER_TABLE\s*=", src, re.M):
             continue
         rel = p.relative_to(root / "tools/fe9")
@@ -106,13 +106,13 @@ def check_import_direction(root: Path = ROOT) -> list[str]:
         if "porcelain" in p.parts or p.stem == "fixtures" or \
                 p.stem.endswith("_fixtures"):
             continue
-        if pat.search(p.read_text(encoding="utf-8")):
+        if pat.search(p.open(encoding="utf-8", newline="").read()):
             bad.append(
                 f"RED  {p.relative_to(root)}: plumbing imports "
                 f"porcelain: the verbs sit on top of the plumbing; "
                 f"move the shared code down into plumbing")
     cfg = root / "configure.py"
-    if cfg.exists() and pat.search(cfg.read_text(encoding="utf-8")):
+    if cfg.exists() and pat.search(cfg.open(encoding="utf-8", newline="").read()):
         bad.append("RED  configure.py: imports porcelain: configure is "
                    "plumbing and must not import the verbs")
     return bad
@@ -128,7 +128,7 @@ def check_parser_wiring(root: Path = ROOT) -> list[str]:
     for p in sorted((root / "tools/fe9").rglob("*.py")):
         if p.name == "cli.py":
             continue
-        src = p.read_text(encoding="utf-8")
+        src = p.open(encoding="utf-8", newline="").read()
         if "__main__" in src and not pat.search(src):
             bad.append(
                 f"RED  {p.relative_to(root)}: has a __main__ block but does "
@@ -143,13 +143,13 @@ def check_fixtures_wiring(root: Path = ROOT) -> list[str]:
     name or by import from a command those lanes run (gate --fixtures
     imports gate_fixtures)."""
     bad = []
-    hook = (root / "tools/fe9/commits.py").read_text(encoding="utf-8")
-    ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    hook = (root / "tools/fe9/commits.py").open(encoding="utf-8", newline="").read()
+    ci = (root / ".github/workflows/ci.yml").open(encoding="utf-8", newline="").read()
     wired = set(re.findall(r"tools\.fe9\.([a-z_0-9.]+)", hook)) | \
         set(re.findall(r"tools\.fe9\.([a-z_0-9.]+)", ci))
     importers: dict[str, set[str]] = {}
     for p in sorted((root / "tools/fe9").rglob("*.py")):
-        src = p.read_text(encoding="utf-8")
+        src = p.open(encoding="utf-8", newline="").read()
         for m in re.findall(
                 r"from tools\.fe9 import ([a-z_0-9]+)"
                 r"|from tools\.fe9\.([a-z_0-9]+) import"

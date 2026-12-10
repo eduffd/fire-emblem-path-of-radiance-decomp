@@ -186,7 +186,7 @@ def _units_raw(root: Path) -> dict:
     path = root / "config/GFEE01/units.toml"
     if not path.exists():
         return {}
-    return tomllib.loads(path.read_text(encoding="utf-8"))
+    return tomllib.loads(path.open(encoding="utf-8", newline="").read())
 
 
 def _units_block(unit: str, reason: str, row_num: int,
@@ -228,7 +228,7 @@ def park(root: Path, unit: str, reason: str, evidence: str,
             "a park needs a reason\n"
             "    fix: name the measured wall; status prints it")
     registered = parkjoin.registered_from_configure_text(
-        (root / "configure.py").read_text(encoding="utf-8"))
+        (root / "configure.py").open(encoding="utf-8", newline="").read())
     if parkjoin.is_registered(registered, unit):
         raise CiteRefused(
             f"{unit} is still registered in configure.py\n"
@@ -414,7 +414,7 @@ def unpark(root: Path, unit: str, reason: str) -> tuple[int, str, str]:
     evidence = prior or ("the units.toml entry was already absent when the "
                          "exit was recorded")
     registered = parkjoin.registered_from_configure_text(
-        (root / "configure.py").read_text(encoding="utf-8"))
+        (root / "configure.py").open(encoding="utf-8", newline="").read())
     if parkjoin.is_registered(registered, unit):
         evidence += "; the unit stays registered in configure.py"
     num, dtext = append(root, f"unpark {unit}", reason, evidence)
@@ -449,7 +449,7 @@ def mark(root: Path, kind: str, key: str, reason: str,
         raise CiteRefused(
             "a mark needs a reason\n"
             "    fix: name the fact the marker attests")
-    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    cfg = (root / "configure.py").open(encoding="utf-8", newline="").read()
     state = parkjoin.snapshot(
         root, parkjoin.registered_from_configure_text(cfg))
     refusal = parkjoin.mark_refusal(state, kind, key)

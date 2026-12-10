@@ -15,6 +15,10 @@ victim's HEAD, refs, and .git/config bytes must never move and the lab
 repo must still be built. Red when _lab_run stops scrubbing the child
 env.
 
+The eol case runs merge_fix on a CRLF lab: the shifted citation lands
+with the citer's own line endings (issue #150: a text-mode read flipped
+the store to LF on rewrite).
+
 Usage: python3 -m tools.fe9.merge_fixtures
 """
 import os
@@ -26,7 +30,8 @@ import time
 from pathlib import Path
 
 from tools.fe9 import cli
-from tools.fe9.decisions import DECISIONS, citation_errors, load, self_citation_errors
+from tools.fe9.decisions import (DECISIONS, MergeState, citation_errors,
+                                 load, merge_fix, self_citation_errors)
 
 _LAB_HEADER = "what\twhy\tevidence\tresult"
 _REPO = Path(__file__).resolve().parents[2]
@@ -206,15 +211,51 @@ def _lab_merged(root: Path, label: str) -> str:
         assert unit in texts[line - 2], (
             f"{label}: line {line} is {texts[line - 2][:60]!r}, want {unit}")
     assert "row 6's recipe" in texts[5], f"{label}: row 7 cites {texts[5][:80]!r}"
-    side = (root / "docs" / "side.md").read_text(encoding="utf-8")
+    side = (root / "docs" / "side.md").open(encoding="utf-8", newline="").read()
     assert "row 6" in side and "fn_8000AAAA" in side, f"{label}: {side!r}"
-    assert "row 5" in (root / "docs" / "main.md").read_text(encoding="utf-8"), label
+    assert "row 5" in (root / "docs" / "main.md").open(encoding="utf-8", newline="").read(), label
     dirty = _lab_run(root, "status", "--porcelain").stdout.strip()
     assert not dirty, f"{label}: merge left uncommitted changes: {dirty}"
     errs = _lab_errors(root)
     assert not errs, f"{label}: {errs[0]}"
     return (f"{label}: trunk row 5, side rows 6-7, row 7 cites row 6, "
             f"docs/side.md -> row 6")
+
+
+def _crlf_case(tmp: Path) -> tuple[bool, str]:
+    """merge_fix keeps a CRLF citer's line endings (issue #150).
+
+    The moved side's blob comes through _git, which captures bytes and
+    decodes (subprocess has no newline kwarg), and the working-tree read
+    is byte-exact, so the shifted text lands with the citer's own CRLF
+    instead of flipping it to LF. The lab's DECISIONS stays CRLF too:
+    merge_fix never writes the log. The driver's own write is not this
+    case's subject - it joins with "\n" whatever the input carries."""
+    root = _lab_repo(tmp)
+    _lab_run(root, "checkout", "-q", "side")
+    for rel in (DECISIONS, "docs/side.md"):
+        p = root / rel
+        p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
+    _lab_run(root, "add", "-A")
+    _lab_run(root, "commit", "-qm", "crlf side")
+    base = _lab_run(root, "merge-base", "main", "side").stdout.strip()
+    # trunk=main (its rows prefix the merged log), moved=side: side's
+    # rows land after main's, so its citations shift by +1 (row 5 -> 6)
+    st = MergeState(base, "main", "side", 3, 1, False)
+    log_before = (root / DECISIONS).read_bytes()
+    rewritten = merge_fix(root, st)
+    side = (root / "docs" / "side.md").read_bytes()
+    if rewritten != ["docs/side.md"]:
+        return False, f"RED  eol: merge_fix rewrote {rewritten}"
+    if b"\n" in side.replace(b"\r\n", b""):
+        return False, "RED  eol: a bare LF landed in a CRLF citer"
+    text = side.decode("utf-8")
+    if "row 6" not in text or "row 5" in text:
+        return False, f"RED  eol: citation did not shift: {text!r}"
+    if (root / DECISIONS).read_bytes() != log_before:
+        return False, "RED  eol: merge_fix wrote the log"
+    return True, ("ok   eol: merge_fix shifts a CRLF citer's citations "
+                  "without flipping its endings (issue #150)")
 
 
 def run() -> int:
@@ -240,7 +281,7 @@ def run() -> int:
                 # Control first: the old manual union resolution, no
                 # driver and no hooks: ours' rows then theirs' rows.
                 _lab_run(root, "merge", "--no-commit", "main")
-                kept = [line for line in (root / DECISIONS).read_text(encoding="utf-8").splitlines()
+                kept = [line for line in (root / DECISIONS).open(encoding="utf-8", newline="").read().splitlines()
                         if not line.startswith(("<<<<<<<", "=======", ">>>>>>>"))]
                 (root / DECISIONS).write_text("\n".join(kept) + "\n", encoding="utf-8", newline="")
                 _lab_run(root, "add", DECISIONS)
@@ -280,6 +321,13 @@ def run() -> int:
     ok = ok and host_ok
     say(host_text)
     (ev / "hook-env-replay.txt").write_text(host_text + "\n", encoding="utf-8", newline="")
+    tmp = Path(tempfile.mkdtemp(prefix="fe9-merge-lab-"))
+    try:
+        eol_ok, eol_text = _crlf_case(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = ok and eol_ok
+    say(eol_text)
     verdict = "merge-fixtures GREEN" if ok else "merge-fixtures RED"
     say(verdict)
     (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")

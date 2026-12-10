@@ -156,7 +156,7 @@ def _is_float(tok: str) -> bool:
 
 
 def _census_asm(path: Path, named: set) -> tuple[int, int, int, int, int, int]:
-    return _census_lines(path.read_text(errors="replace", encoding="utf-8").splitlines(), named)
+    return _census_lines(path.open(errors="replace", encoding="utf-8", newline="").read().splitlines(), named)
 
 
 def _census_lines(lines, named: set) -> tuple[int, int, int, int, int, int]:
@@ -256,7 +256,7 @@ def derive(root: Path) -> tuple:
         # declares in its header.
         needles = [name.lower(), stem.lower(), *inside]
         if asm_path is not None:
-            asm_text = asm_path.read_text(errors="replace", encoding="utf-8")
+            asm_text = asm_path.open(errors="replace", encoding="utf-8", newline="").read()
             for parent in _sliced_parents(asm_text):
                 needles += [parent.lower(),
                             parent.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()]

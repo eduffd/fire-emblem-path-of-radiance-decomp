@@ -240,7 +240,7 @@ def _ambiguity(root: Path, name: str, us, lines) -> AmbiguousSymbol:
     sym_path = root / "config/GFEE01/symbols.txt"
     out = [(f"status: symbol {name!r} is defined on {len(lines)} "
             f"symbols.txt rows; pass one VMA instead:")]
-    for i, line in enumerate(sym_path.read_text(encoding="utf-8").splitlines(), 1):
+    for i, line in enumerate(sym_path.open(encoding="utf-8", newline="").read().splitlines(), 1):
         if i not in lines:
             continue
         m = _SYM_ROW.match(line)
