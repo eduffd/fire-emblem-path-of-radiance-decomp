@@ -4331,7 +4331,10 @@ game/fn_800ECCE4.c:
 	.text       start:0x800ECCE4 end:0x800ECD20
 
 game/monster_800EC2E0_a1.s:
-	.text       start:0x800ECD20 end:0x800ED754
+	.text       start:0x800ECD20 end:0x800ECF40
+
+game/fn_800ECF40.c:
+	.text       start:0x800ECF40 end:0x800ED754
 
 game/fn_800ED754.c:
 	.text       start:0x800ED754 end:0x800ED77C
