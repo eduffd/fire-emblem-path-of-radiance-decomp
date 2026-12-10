@@ -3091,7 +3091,10 @@ game/fn_800B1E44.c:
 	.text       start:0x800B1E44 end:0x800B1E98
 
 game/monster_800B1E98.s:
-	.text       start:0x800B1E98 end:0x800B2494
+	.text       start:0x800B1E98 end:0x800B22D8
+
+game/fn_800B22D8.c:
+	.text       start:0x800B22D8 end:0x800B2494
 
 game/fn_800B2494.c:
 	.text       start:0x800B2494 end:0x800B24D8
