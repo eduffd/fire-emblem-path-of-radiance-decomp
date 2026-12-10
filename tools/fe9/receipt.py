@@ -113,7 +113,7 @@ def write(root: Path, tool: str, *, exit: int, verdict: str,
 def load(path: Path) -> dict:
     """Parse and validate a receipt; ValueError names the defect."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.open(encoding="utf-8", newline="").read())
     except (OSError, json.JSONDecodeError) as e:
         raise ValueError(f"receipt: {path} does not parse as JSON ({e})")
     missing = [k for k in _REQUIRED if k not in data]

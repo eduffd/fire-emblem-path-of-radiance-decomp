@@ -9,18 +9,28 @@ undefined byte killed the reader thread and the guard raised AttributeError
 instead of reporting its damage), 4d68839f (cite reads), 7415a79b (the
 third instance PR #133 owns), and 0dab4699, where a crashed cite append
 truncated DECISIONS.tsv to 0 rows. The sibling mechanism is newline
-translation: 50223f9f rewrote all of configure.py for a 2-line edit
-because a text-mode write turned every LF into CRLF.
+translation, and it runs in both directions: 50223f9f rewrote all of
+configure.py for a 2-line edit because a text-mode write turned every LF
+into CRLF, and issue #150 had decisions.py's rewrites flip DECISIONS.tsv
+and units.toml to LF because a text-mode read translated their CRLF.
+Measured on the stores: read_text translates CRLF to LF, open with
+newline="" preserves it; subprocess text= translates captured stdout the
+same way and takes no newline kwarg (TypeError), so a byte-exact
+subprocess read captures bytes and decodes. The byte-exact-read model is
+cite.py:93-96 (open with newline=""); read_text only gained the newline
+kwarg in 3.13 and CI runs 3.12, so reads go through open().
 
 The lint is the enforcement. scan_tree names every text-IO site in
-tools/, .claude/skills/ and configure.py that lacks an explicit encoding
-(writes also lack newline=""), with the file, the line, and the fix.
+tools/, .claude/skills/ and configure.py that is not byte-exact - no
+explicit encoding, or a read or write without newline="" - with the
+file, the line, and the fix.
 
 Cases:
 
   shapes    the lint flags each bad shape (read_text, write_text, open
-            text read, open text write, subprocess text capture) and
-            passes the good shapes (explicit encoding, binary mode)
+            text read, open text write, subprocess text capture,
+            read_text with an encoding but no newline="") and passes the
+            good shapes (explicit encoding, newline="", binary mode)
   pin       runtime replay of d7b5fce0: a child under
             PYTHONIOENCODING=cp1252 that imports tools.fe9 prints a
             cp1252-undefined character and exits 0; the same child
@@ -30,7 +40,7 @@ Cases:
             errors="replace") decodes to a replacement character, and
             the bare cp1252 decode of the same byte raises
   live      the real tree: scan_tree is clean, so the lane cannot ship
-            while an unencoded site exists
+            while a non-byte-exact site exists
 
 Usage: python3 -m tools.fe9.encoding_fixtures
 """
@@ -63,6 +73,10 @@ def reads(p):
     return Path(p).read_text()
 
 
+def reads_encoded(p):
+    return Path(p).read_text(encoding="utf-8")
+
+
 def writes(p, s):
     Path(p).write_text(s)
 
@@ -86,7 +100,7 @@ import subprocess
 
 
 def reads(p):
-    return Path(p).read_text(encoding="utf-8")
+    return Path(p).read_text(encoding="utf-8", newline="")
 
 
 def writes(p, s):
@@ -94,7 +108,7 @@ def writes(p, s):
 
 
 def open_read(p):
-    with open(p, "r", encoding="utf-8") as f:
+    with open(p, "r", encoding="utf-8", newline="") as f:
         return f.read()
 
 
@@ -139,23 +153,37 @@ def _truthy(node: ast.Call, name: str) -> bool:
     return False
 
 
-def _error(rel: str, node: ast.Call, what: str, fix: str) -> str:
-    return (f"RED  {rel}:{node.lineno}: {what} - text-mode IO without an "
-            f"explicit encoding decodes or truncates with the console code "
-            f"page (cp1252 on the Windows host; 0dab4699 lost "
-            f"DECISIONS.tsv this way) - pass {fix}")
+_CP_WHY = ("text-mode IO without an explicit encoding decodes or truncates "
+           "with the console code page (cp1252 on the Windows host; "
+           "0dab4699 lost DECISIONS.tsv this way)")
+_EOL_WHY = ("text-mode IO without newline=\"\" translates the store's CRLF "
+            "to LF on rewrite (issue #150: decisions.py flipped "
+            "DECISIONS.tsv and units.toml)")
+
+
+def _error(rel: str, node: ast.Call, what: str, fix: str,
+           why: str = _CP_WHY) -> str:
+    return f"RED  {rel}:{node.lineno}: {what} - {why} - pass {fix}"
 
 
 def _call_error(rel: str, node: ast.Call) -> str | None:
-    """One RED for one unencoded text-IO call, or None when clean. The
-    fix names exactly the keywords missing. An unknown open mode is a
-    read: Python's default, and newline="" on a read would disable the
-    universal-newline translation."""
+    """One RED for one text-IO call that is not byte-exact, or None when
+    clean. The fix names exactly the keywords missing: encoding for the
+    code-page class, newline="" for the translation class (issue #150).
+    An unknown open mode is a read: Python's default."""
     name = _callee(node)
     if name in ("read_text",):
-        if _has(node, "encoding"):
-            return None
-        return _error(rel, node, "Path.read_text()", 'encoding="utf-8"')
+        if not _has(node, "encoding"):
+            return _error(rel, node, "Path.read_text()", 'encoding="utf-8"')
+        if not _has(node, "newline"):
+            # read_text only gained the newline kwarg in 3.13 and CI runs
+            # 3.12 (cite.py:93-95): the byte-exact read is open().
+            return (f"RED  {rel}:{node.lineno}: Path.read_text() - "
+                    f"{_EOL_WHY} - read_text only gained the kwarg in 3.13 "
+                    f"(CI runs 3.12): read byte-exact via "
+                    f"open(encoding=\"utf-8\", newline=\"\") "
+                    f"(cite.py:93-96)")
+        return None
     if name in ("write_text",):
         missing = []
         if not _has(node, "encoding"):
@@ -164,20 +192,21 @@ def _call_error(rel: str, node: ast.Call) -> str | None:
             missing.append('newline=""')
         if not missing:
             return None
-        return _error(rel, node, "Path.write_text()", ", ".join(missing))
+        why = _CP_WHY if 'encoding="utf-8"' in missing else _EOL_WHY
+        return _error(rel, node, "Path.write_text()", ", ".join(missing), why)
     if name == "open":
         mode = _mode_of(node)
         if mode is not None and "b" in mode:
             return None
-        is_write = mode is not None and any(c in mode for c in "wax+")
         missing = []
         if not _has(node, "encoding"):
             missing.append('encoding="utf-8"')
-        if is_write and not _has(node, "newline"):
+        if not _has(node, "newline"):
             missing.append('newline=""')
         if not missing:
             return None
-        return _error(rel, node, "open() in text mode", ", ".join(missing))
+        why = _CP_WHY if 'encoding="utf-8"' in missing else _EOL_WHY
+        return _error(rel, node, "open() in text mode", ", ".join(missing), why)
     if name in SUBPROC:
         if _has(node, "encoding"):
             return None
@@ -189,7 +218,8 @@ def _call_error(rel: str, node: ast.Call) -> str | None:
 
 
 def scan_tree(root: Path) -> list[str]:
-    """Every unencoded text-IO site under root, each naming the fix."""
+    """Every text-IO site under root that is not byte-exact, each naming
+    the fix."""
     bad: list[str] = []
     paths: list[Path] = []
     for d in SCAN_DIRS:
@@ -216,16 +246,17 @@ def _shapes_case(tmp: Path) -> tuple[bool, str]:
     io.open(tools / "bad.py", "w", encoding="utf-8", newline="").write(BAD)
     io.open(tools / "good.py", "w", encoding="utf-8", newline="").write(GOOD)
     errs = scan_tree(tmp)
-    if len(errs) != 5:
+    if len(errs) != 6:
         return False, (f"RED  shapes: the bad file produced {len(errs)} "
-                       f"error(s), expected 5 (one per bad shape)")
+                       f"error(s), expected 6 (one per bad shape)")
     for e in errs:
-        if "bad.py" not in e or "encoding=" not in e:
+        if "bad.py" not in e or ("encoding=" not in e and "newline=" not in e):
             return False, f"RED  shapes: error does not name file and fix: {e}"
     good_errs = [e for e in errs if "good.py" in e]
     if good_errs:
         return False, f"RED  shapes: the good file was flagged: {good_errs[0]}"
-    return True, "ok   shapes: 5 bad shapes flagged with file+fix, 0 good-shape false positives"
+    return True, ("ok   shapes: 6 bad shapes flagged with file+fix, "
+                  "0 good-shape false positives")
 
 
 def _pin_case() -> tuple[bool, str]:

@@ -41,9 +41,12 @@ def _apply(text: str, start: str, end: str, label: str,
 
     The markers' indentation is the slot's block indent: generated lines
     inherit it so the slot can live inside a bulleted list or at column
-    zero without the generator knowing the layout."""
-    pat = re.compile(r"([ \t]*)" + re.escape(start) + r"\n(.*?)\n[ \t]*"
-                     + re.escape(end), re.DOTALL)
+    zero without the generator knowing the layout. The slot keeps the
+    file's own line ending (issue #150: a byte-exact read of a CRLF doc
+    must not report the slot as stale, and a rewrite must not flip the
+    file's endings)."""
+    pat = re.compile(r"([ \t]*)" + re.escape(start) + r"(\r?\n)(.*?)\r?\n"
+                     + r"[ \t]*" + re.escape(end), re.DOTALL)
     hits = pat.findall(text)
     if len(hits) > 1:
         sys.exit(f"docgen: {label} has {len(hits)} '{start}' marker pairs; "
@@ -52,13 +55,13 @@ def _apply(text: str, start: str, end: str, label: str,
         sys.exit(f"docgen: {label} has no '{start}' markers; docgen owns the "
                  f"text between '{start}' and '{end}' — restore them")
     m = pat.search(text)
-    indent = m.group(1)
-    indented = "\n".join(indent + line if line else line
-                         for line in content.splitlines())
-    if m.group(2) == indented:
+    indent, eol = m.group(1), m.group(2)
+    indented = eol.join(indent + line if line else line
+                        for line in content.splitlines())
+    if m.group(3) == indented:
         return text, False
-    return (text[:m.start()] + indent + start + "\n" + indented
-            + "\n" + indent + end + text[m.end():], True)
+    return (text[:m.start()] + indent + start + eol + indented
+            + eol + indent + end + text[m.end():], True)
 
 
 def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
@@ -93,7 +96,7 @@ def _deltas_slot(root: Path) -> tuple[str | None, str | None]:
 
 def _gate_slot(root: Path) -> tuple[str | None, str | None]:
     """The gate evidence-dir pattern, from gate.py's own format string."""
-    src = (root / "tools/fe9/gate.py").read_text(encoding="utf-8")
+    src = (root / "tools/fe9/gate.py").open(encoding="utf-8", newline="").read()
     m = re.search(r'"\.verify"\s*/\s*f"([A-Za-z0-9_]+)-\{name\}-\{ts\}"', src)
     if not m:
         sys.exit("docgen: could not derive the gate evidence-dir pattern from "
@@ -104,7 +107,7 @@ def _gate_slot(root: Path) -> tuple[str | None, str | None]:
 
 def _o2dol_slot(root: Path) -> tuple[str | None, str | None]:
     """The o2dol masking behavior, from o2dol.py's own reloc table."""
-    src = (root / "tools/o2dol.py").read_text(encoding="utf-8")
+    src = (root / "tools/o2dol.py").open(encoding="utf-8", newline="").read()
     names = []
     for m in re.finditer(
             r"rtype (?:== \d+|in \([^)]*\)):((?:[ \t]*#[^\n]*\n)+)\s*mask = 0x",
@@ -132,8 +135,11 @@ def _verb_table_slot(root: Path) -> tuple[str | None, str | None]:
                  "update the verb-table slot by hand")
     lines = []
     for p in paths:
-        doc = p.read_text(encoding="utf-8").split('"""')[1]
-        para = doc.strip().split("\n\n")[0]
+        doc = p.open(encoding="utf-8", newline="").read().split('"""')[1]
+        # A CRLF module's docstring carries \r\n, which "\n\n" never
+        # splits on: normalise so the first paragraph is still the first
+        # paragraph (issue #150's byte-exact read).
+        para = doc.strip().replace("\r\n", "\n").split("\n\n")[0]
         line = " ".join(para.split())
         for pre in (f"The {p.stem} verb:", f"{p.stem}:"):
             if line.lower().startswith(pre.lower()):
@@ -216,7 +222,7 @@ def _refresh(root: Path,
     total = current = 0
     for rel, slots, _fix in TARGETS:
         path = root / rel
-        text = path.read_text(encoding="utf-8")
+        text = path.open(encoding="utf-8", newline="").read()
         file_changed = False
         for label, start, end, gen in slots:
             total += 1

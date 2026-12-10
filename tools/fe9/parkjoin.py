@@ -372,7 +372,7 @@ def snapshot(root: Path, registered: Iterable[str] | None = None) -> ParkState:
     splits = frozenset(parse.read_splits(root / "config/GFEE01/splits.txt"))
     if registered is None:
         registered = registered_from_configure_text(
-            (root / "configure.py").read_text(encoding="utf-8"))
+            (root / "configure.py").open(encoding="utf-8", newline="").read())
     return ParkState(parse_rows(log), ann, splits | frozenset(ann),
                      frozenset(registered), prose_parks(log))
 

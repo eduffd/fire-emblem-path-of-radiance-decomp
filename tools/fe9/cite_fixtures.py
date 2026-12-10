@@ -133,13 +133,13 @@ def _load_rows(text: str) -> tuple[decisions.Row, ...]:
 
 def _tab_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "tab")
-    before = (root / "DECISIONS.tsv").read_text(encoding="utf-8")
+    before = (root / "DECISIONS.tsv").open(encoding="utf-8", newline="").read()
     try:
         cite.append(root, "what\twith tab", "why", "ev")
         return False, "RED  append-tab: a tab in a field was accepted"
     except cite.CiteRefused:
         pass
-    if (root / "DECISIONS.tsv").read_text(encoding="utf-8") != before:
+    if (root / "DECISIONS.tsv").open(encoding="utf-8", newline="").read() != before:
         return False, "RED  append-tab: the refused append wrote anyway"
     return True, ("ok   append-tab: refused with nothing written (the "
                   "column-separator class)")
@@ -160,11 +160,11 @@ def _possessive_case(tmp: Path) -> tuple[bool, str]:
 
 def _suggest_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "suggest")
-    before = (root / "DECISIONS.tsv").read_text(encoding="utf-8")
+    before = (root / "DECISIONS.tsv").open(encoding="utf-8", newline="").read()
     rows = cite.suggest(root, "float-dance wall carve")
     if not rows or rows[0].line != 2:
         return False, f"RED  suggest: top hit {[r.line for r in rows]}"
-    if (root / "DECISIONS.tsv").read_text(encoding="utf-8") != before:
+    if (root / "DECISIONS.tsv").open(encoding="utf-8", newline="").read() != before:
         return False, "RED  suggest: the read-only mode wrote"
     if len(rows) > 3:
         return False, "RED  suggest: more than top-3 returned"
@@ -198,16 +198,16 @@ def _park_case(tmp: Path) -> tuple[bool, str]:
 
 def _park_registered_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "reg", registered=True)
-    d_before = (root / "DECISIONS.tsv").read_text(encoding="utf-8")
-    u_before = (root / "config/GFEE01/units.toml").read_text(encoding="utf-8")
+    d_before = (root / "DECISIONS.tsv").open(encoding="utf-8", newline="").read()
+    u_before = (root / "config/GFEE01/units.toml").open(encoding="utf-8", newline="").read()
     try:
         cite.park(root, UNIT, "reason", "ev")
         return False, "RED  park-registered: a REGISTERED unit parked"
     except cite.CiteRefused as e:
         if "C-frontier" not in str(e):
             return False, f"RED  park-registered: wrong refusal: {e}"
-    if (root / "DECISIONS.tsv").read_text(encoding="utf-8") != d_before or \
-            (root / "config/GFEE01/units.toml").read_text(encoding="utf-8") != u_before:
+    if (root / "DECISIONS.tsv").open(encoding="utf-8", newline="").read() != d_before or \
+            (root / "config/GFEE01/units.toml").open(encoding="utf-8", newline="").read() != u_before:
         return False, "RED  park-registered: the refusal wrote anyway"
     return True, ("ok   park-registered: REGISTERED + parked refused at "
                   "the write site (C-frontier trap)")
@@ -351,7 +351,7 @@ def _unpark_case(tmp: Path) -> tuple[bool, str]:
     dp.write_text(dtext, encoding="utf-8", newline="")
     up.write_text(utext, encoding="utf-8", newline="")
     cfg = parkjoin.registered_from_configure_text(
-        (root / "configure.py").read_text(encoding="utf-8"))
+        (root / "configure.py").open(encoding="utf-8", newline="").read())
     bad = parkjoin.reconcile(parkjoin.snapshot(root, cfg))
     if bad:
         return False, ("RED  unpark-two-rendering: the exit left the join "
@@ -419,7 +419,7 @@ def _unpark_absent_case(tmp: Path) -> tuple[bool, str]:
     # the exit closes the row direction: the park row and the exit row agree
     (root / "DECISIONS.tsv").write_text(dtext, encoding="utf-8", newline="")
     cfg = parkjoin.registered_from_configure_text(
-        (root / "configure.py").read_text(encoding="utf-8"))
+        (root / "configure.py").open(encoding="utf-8", newline="").read())
     bad = parkjoin.reconcile(parkjoin.snapshot(root, cfg))
     if bad:
         return False, ("RED  unpark-absent: the exit left the join red: "
@@ -566,7 +566,7 @@ def _propose_case(tmp: Path) -> tuple[bool, str]:
     write (finding 5)."""
     root = _propose_root(tmp)
     cfg = parkjoin.registered_from_configure_text(
-        (root / "configure.py").read_text(encoding="utf-8"))
+        (root / "configure.py").open(encoding="utf-8", newline="").read())
     state = parkjoin.snapshot(root, cfg)
     before = {m.direction for m in parkjoin.reconcile(state)}
     want = {"entry-without-row", "registered-trap", "prose-park-of-AUTO",
@@ -587,7 +587,7 @@ def _propose_case(tmp: Path) -> tuple[bool, str]:
                            f"printed ({prop.state}): {e}")
     after = parkjoin.reconcile(parkjoin.snapshot(
         root, parkjoin.registered_from_configure_text(
-            (root / "configure.py").read_text(encoding="utf-8"))))
+            (root / "configure.py").open(encoding="utf-8", newline="").read())))
     if after:
         return False, ("RED  propose: applying every proposal left the join "
                        f"red: {[(m.direction, m.key) for m in after]}")
@@ -619,7 +619,7 @@ def _mark_dead_entry_case(tmp: Path) -> tuple[bool, str]:
     (root / "config/GFEE01/units.toml").write_text(
         f'["{UNIT}"]\nstatus = "dead"\nevidence = "DECISIONS row 2"\n',
         encoding="utf-8", newline="")
-    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    cfg = (root / "configure.py").open(encoding="utf-8", newline="").read()
     registered = parkjoin.registered_from_configure_text(cfg)
     if not parkjoin.is_registered(registered, UNIT):
         return False, "RED  mark-dead-entry: the fixture unit is not registered"
@@ -654,7 +654,7 @@ def _mark_nonuniform_case(tmp: Path) -> tuple[bool, str]:
     reddens a state no governance can clear (finding 2, v1 hole 3)."""
     root = _root(tmp, "nonuniform", registered=True, parked=True,
                  nonuniform=True)
-    cfg = (root / "configure.py").read_text(encoding="utf-8")
+    cfg = (root / "configure.py").open(encoding="utf-8", newline="").read()
     derived = parkjoin.registered_from_configure_text(cfg)
     if "main/game/fixture" not in derived:
         return False, ("RED  mark-nonuniform: a split Object( form was not "

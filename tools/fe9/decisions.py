@@ -139,10 +139,14 @@ def load(root: Path) -> tuple[Row, ...]:
     path = root / DECISIONS
     if not path.exists():
         return ()
-    lines = path.read_text(encoding="utf-8").split("\n")
+    lines = path.open(encoding="utf-8", newline="").read().split("\n")
     if lines and lines[-1] == "":
         lines.pop()
-    return tuple(Row(i, tuple(line.split("\t")))
+    # A byte-exact read (issue #150) keeps a CRLF store's carriage
+    # returns, so strip the \r each line's own ending carries - never
+    # splitlines(), which would also split on the exotic separators
+    # (U+2028, \x85) a free-text column can carry. Row N is line N.
+    return tuple(Row(i, tuple(line.removesuffix("\r").split("\t")))
                  for i, line in enumerate(lines[1:], start=2))
 
 
@@ -340,7 +344,7 @@ def citation_errors(root: Path, rows: tuple[Row, ...],
             p = root / rel
             if not p.is_file():
                 continue
-            text = p.read_text(encoding="utf-8", errors="replace")
+            text = p.open(encoding="utf-8", errors="replace", newline="").read()
         lines = text.split("\n")
         ctx = _contexts(text, rel.endswith("units.toml"))
         for i, line in enumerate(lines, 1):
@@ -549,7 +553,7 @@ def lessons(root: Path) -> dict[int, str]:
     path = root / LESSONS
     if not path.exists():
         return {}
-    lines = path.read_text(errors="replace", encoding="utf-8").split("\n")
+    lines = path.open(errors="replace", encoding="utf-8", newline="").read().split("\n")
     if lines and lines[-1] == "":
         lines.pop()
     return {i: line for i, line in enumerate(lines, 1) if line.strip()}
@@ -589,7 +593,7 @@ def lesson_errors(root: Path, rows: tuple[Row, ...] | None = None,
             p = root / rel
             if not p.is_file():
                 continue
-            text = p.read_text(encoding="utf-8", errors="replace")
+            text = p.open(encoding="utf-8", errors="replace", newline="").read()
         surfaces.extend((f"{rel}:{i}", line)
                         for i, line in enumerate(text.split("\n"), 1))
     for label, line in surfaces:
@@ -643,11 +647,18 @@ def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
     # that dir as the worktree and stages fixture files into the real
     # index (the staged docs/note.md sightings, DECISIONS row 787).
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    # Git speaks UTF-8; the console code page must not decode its output
-    # (the cp1252 incident commits.py:_git documents applies here too).
-    return subprocess.run(["git", *args], capture_output=True, text=True,
-                          encoding="utf-8", cwd=str(root), check=False,
-                          env=env)
+    # Byte-exact capture (issue #150): text mode translates the CRLF
+    # stores' line endings in git's output, and subprocess takes no
+    # newline kwarg (measured TypeError), so capture bytes and decode -
+    # the cite.py:93-96 model. Git speaks UTF-8; the console code page
+    # must not decode its output (the cp1252 incident commits.py:_git
+    # documents applies here too).
+    r = subprocess.run(["git", *args], capture_output=True, cwd=str(root),
+                       check=False, env=env)
+    return subprocess.CompletedProcess(
+        r.args, r.returncode,
+        r.stdout.decode("utf-8", "replace"),
+        r.stderr.decode("utf-8", "replace"))
 
 
 def _git_text(root: Path, *args: str) -> str | None:
@@ -714,8 +725,8 @@ def merge_driver(argv: list[str]) -> int:
         return 2
     ours_path, theirs_path = Path(argv[1]), Path(argv[2])
     try:
-        base_text = Path(argv[0]).read_text(encoding="utf-8")
-        ours_text, theirs_text = ours_path.read_text(encoding="utf-8"), theirs_path.read_text(encoding="utf-8")
+        base_text = Path(argv[0]).open(encoding="utf-8", newline="").read()
+        ours_text, theirs_text = ours_path.open(encoding="utf-8", newline="").read(), theirs_path.open(encoding="utf-8", newline="").read()
     except OSError as e:
         print(f"merge-driver: {e}", file=sys.stderr)
         return 1
@@ -784,7 +795,7 @@ def merge_state(root: Path, post: bool = False) -> MergeState | None:
             return None
         p1, p2 = "HEAD", "MERGE_HEAD"
         path = root / DECISIONS
-        merged_text = path.read_text(encoding="utf-8") if path.exists() else None
+        merged_text = path.open(encoding="utf-8", newline="").read() if path.exists() else None
         in_progress = True
     if merged_text is None:
         return None
@@ -834,7 +845,7 @@ def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
             continue
         expected = _shift_citations(blob, st.base_len, st.offset)
         p = root / rel
-        if not p.is_file() or p.read_text(encoding="utf-8") == expected:
+        if not p.is_file() or p.open(encoding="utf-8", newline="").read() == expected:
             continue
         p.write_text(expected, encoding="utf-8", newline="")
         _git(root, "add", rel)
@@ -1034,7 +1045,7 @@ def dedupe_plan(root: Path, rows: tuple[Row, ...]) -> list[str]:
         if not p.is_file() or rel in seen_rel:
             continue
         seen_rel.add(rel)
-        for i, old, new in _mapped_tokens(p.read_text(encoding="utf-8", errors="replace"),
+        for i, old, new in _mapped_tokens(p.open(encoding="utf-8", errors="replace", newline="").read(),
                                           drop_map, shift):
             out.append(f"  {rel}:{i}: \"{old}\" -> \"{new}\"")
     out.append("apply by hand in one repair commit on trunk: paste the "
@@ -1057,7 +1068,7 @@ def apply_citers(root: Path, rows: tuple[Row, ...]) -> int:
         p = root / rel
         if not p.is_file():
             continue
-        text = p.read_text(encoding="utf-8", errors="replace")
+        text = p.open(encoding="utf-8", errors="replace", newline="").read()
         new = _mapped_text(text, drop_map, shift)
         if new == text:
             continue

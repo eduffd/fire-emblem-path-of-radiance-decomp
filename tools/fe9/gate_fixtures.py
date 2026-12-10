@@ -104,7 +104,7 @@ def _git(tmp: Path, *args: str) -> str:
 
 def _src_ext(tmp: Path) -> dict[str, str]:
     out = {}
-    for line in (tmp / "src_ext.tsv").read_text(encoding="utf-8").splitlines():
+    for line in (tmp / "src_ext.tsv").open(encoding="utf-8", newline="").read().splitlines():
         if line.strip():
             stem, ext = line.split("\t")
             out[stem] = ext
@@ -118,7 +118,7 @@ def _sources(tmp: Path) -> dict[str, Source]:
 
 def _materialize(fx: Path) -> Path:
     """Copy the fixture to a scratch dir; give lane 7 a real base..HEAD."""
-    spec = json.loads((fx / "spec.json").read_text(encoding="utf-8"))
+    spec = json.loads((fx / "spec.json").open(encoding="utf-8", newline="").read())
     tmp = Path(tempfile.mkdtemp(prefix=f"gate-fixture-{fx.name}-"))
     shutil.copytree(fx, tmp, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("spec.json"))
@@ -298,7 +298,7 @@ def _check(exp: dict, lane) -> tuple[bool, str]:
 
 
 def _run_fixture(fx: Path) -> tuple[bool, str]:
-    spec = json.loads((fx / "spec.json").read_text(encoding="utf-8"))
+    spec = json.loads((fx / "spec.json").open(encoding="utf-8", newline="").read())
     tmp = _materialize(fx)
     saved = None
     old_path = os.environ.get("PATH", "")
@@ -369,7 +369,7 @@ def run_fixtures(names: list[str] | None = None) -> int:
     summary.append(f"{'GREEN' if ok else 'RED'}  hook-env-replay")
     print(text)
     lane_fx = next((d for d in fx_dirs
-                    if "lane7_coverage" in (d / "spec.json").read_text(encoding="utf-8")),
+                    if "lane7_coverage" in (d / "spec.json").open(encoding="utf-8", newline="").read()),
                    fx_dirs[0])
     ok, text = _hostile_lanes(lane_fx)
     all_ok = all_ok and ok

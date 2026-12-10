@@ -97,7 +97,7 @@ def load_slot(root: Path, slot: str) -> SlotRecord | None:
     p = _slot_path(root, slot)
     if not p.exists():
         return None
-    d = json.loads(p.read_text(encoding="utf-8"))
+    d = json.loads(p.open(encoding="utf-8", newline="").read())
     d["cmd"] = tuple(d.get("cmd") or ())
     # The path stem is the slot name (save_slot writes the path from
     # rec.slot, verify reads it back from the stem); a record missing
@@ -577,7 +577,7 @@ def dispatch(root: Path, slot: str, cmd: list[str], probe_after: int,
 
 def _tail(path: str | Path, lines: int = SNAP_TAIL_LINES) -> str:
     try:
-        text = Path(path).read_text(errors="replace", encoding="utf-8")
+        text = Path(path).open(errors="replace", encoding="utf-8", newline="").read()
     except OSError:
         return "(log unreadable)"
     tail = text.splitlines()[-lines:]

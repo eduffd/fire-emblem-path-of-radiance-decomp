@@ -73,7 +73,7 @@ def symbols_comment_lines(root: Path) -> list[str]:
     path = root / _SYMBOLS
     if not path.exists():
         return errors
-    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    for i, line in enumerate(path.open(encoding="utf-8", newline="").read().splitlines(), start=1):
         stripped = line.lstrip()
         if stripped.startswith(_COMMENT_LINE):
             errors.append(
@@ -113,7 +113,7 @@ def config_yml_check(root: Path) -> list[str]:
 
     unknown = sorted(set(cfg) - _CONFIG_KEYS)
     if unknown:
-        text = (root / "config/GFEE01/config.yml").read_text(encoding="utf-8")
+        text = (root / "config/GFEE01/config.yml").open(encoding="utf-8", newline="").read()
         for key in unknown:
             line = next(
                 (i for i, ln in enumerate(text.splitlines(), start=1)
@@ -207,7 +207,7 @@ def build_sha1_check(root: Path) -> list[str]:
         yml = {}
     dump = str(yml.get("hash", "")).strip()
     dead = (dump,) if dump else ()
-    return checkfile_text_errors(path.read_text(encoding="utf-8"), dead)
+    return checkfile_text_errors(path.open(encoding="utf-8", newline="").read(), dead)
 
 
 def obj_reference_error(root: Path) -> str | None:
@@ -222,7 +222,7 @@ def obj_reference_error(root: Path) -> str | None:
     if not path.exists():
         return None
     try:
-        units = json.loads(path.read_text(encoding="utf-8"))["units"]
+        units = json.loads(path.open(encoding="utf-8", newline="").read())["units"]
     except (ValueError, KeyError) as e:
         return (f"{path} is unreadable ({e}): the unit objects it names "
                 f"cannot be checked\n    fix: restore with rm "
@@ -285,7 +285,7 @@ _DEFINED: frozenset[str] = frozenset()
 
 def _scan_file(path: str) -> list[str]:
     """Pool worker: the file's fn_/lbl_ names missing from symbols.txt."""
-    return [n for n in _ref_scan(Path(path).read_text(encoding="utf-8")) if n not in _DEFINED]
+    return [n for n in _ref_scan(Path(path).open(encoding="utf-8", newline="").read()) if n not in _DEFINED]
 
 
 def _scan_dangling(jobs: list[tuple[str, Path]]) -> list[list[str]]:
@@ -323,7 +323,7 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
     sym_path = root / _SYMBOLS
     if not sym_path.exists():
         return errors, "referential check: skipped (no config/GFEE01/symbols.txt)"
-    defined = frozenset(_SYM_DEF.findall(sym_path.read_text(encoding="utf-8")))
+    defined = frozenset(_SYM_DEF.findall(sym_path.open(encoding="utf-8", newline="").read()))
     claims = [r for rs in splits.values() for r in rs]
 
     frag_jobs: list[tuple[str, Path]] = []
@@ -447,7 +447,7 @@ def carve_coverage_check(root: Path, splits: dict, config) -> tuple[list[str], s
 
     nblocks = nctors = 0
     for name, src, path in frags:
-        text = path.read_text(errors="replace", encoding="utf-8")
+        text = path.open(errors="replace", encoding="utf-8", newline="").read()
         lines = text.splitlines()
         blocks = []
         for line in lines:

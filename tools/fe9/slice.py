@@ -83,7 +83,7 @@ def parse(path: Path):
     Blocks must tile contiguously; gap_names lists emitted content between
     blocks (data labels, .4byte runs) that no block owns.
     """
-    lines = path.read_text(encoding="utf-8").splitlines()
+    lines = path.open(encoding="utf-8", newline="").read().splitlines()
     blocks = []
     cur_sect = None
     hdr = None  # (section, vma, size, line_idx)
@@ -144,7 +144,7 @@ def block_text(lines, b):
 def check_symbols(lines, blocks):
     """Every external name referenced by the given blocks has a row."""
     rows = set()
-    for line in SYMBOLS.read_text(encoding="utf-8").splitlines():
+    for line in SYMBOLS.open(encoding="utf-8", newline="").read().splitlines():
         m = re.match(r"^(\w+) = ", line)
         if m:
             rows.add(m.group(1))
@@ -170,7 +170,7 @@ def claim_line(section: str, start: int, end: int) -> str:
 
 def find_claim(unit_path: str):
     """(splits lines, header idx, region rows) for one unit block."""
-    text = SPLITS.read_text(encoding="utf-8").splitlines()
+    text = SPLITS.open(encoding="utf-8", newline="").read().splitlines()
     hdr_re = re.compile(r"^" + re.escape(unit_path) + r":$")
     hits = [i for i, line in enumerate(text) if hdr_re.match(line)]
     if len(hits) != 1:
@@ -553,7 +553,7 @@ def apply_splits(text, hdr_i, rows_txt):
 
 
 def apply_configure(c_rel, unit_path, before, tail_rel=None):
-    text = CONFIGURE.read_text(encoding="utf-8").splitlines()
+    text = CONFIGURE.open(encoding="utf-8", newline="").read().splitlines()
     anchor = f'Object(Matching, "{unit_path}"),'
     hits = [i for i, line in enumerate(text) if anchor in line]
     if len(hits) != 1:

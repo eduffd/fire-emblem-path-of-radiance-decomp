@@ -33,7 +33,7 @@ def format_float(value: float) -> str:
 
 def get_changes(changes_file: str) -> Tuple[list[Change], list[Change]]:
     changes_file = os.path.relpath(changes_file, root_dir)
-    with open(changes_file, "r", encoding="utf-8") as f:
+    with open(changes_file, "r", encoding="utf-8", newline="") as f:
         changes_json = json.load(f)
 
     regressions = []

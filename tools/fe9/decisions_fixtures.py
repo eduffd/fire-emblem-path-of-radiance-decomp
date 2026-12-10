@@ -15,6 +15,8 @@ the shape was a warning (what-column jaccard) that exits 0.
             and maps every citation token in the log and its citers
   apply     --apply-citers writes citing files only; the log bytes are
             never touched by the tool
+  eol       a CRLF citer keeps its line endings through --apply-citers
+            (issue #150: a text-mode read flipped the store to LF)
   live      the real log carries no verbatim duplicate (the repair is
             part of the same batch as the check, so CI never sees red)
 
@@ -112,12 +114,40 @@ def _apply_case(tmp: Path) -> tuple[bool, str]:
     root = _plan_repo(tmp)
     log_before = (root / decisions.DECISIONS).read_bytes()
     rc = decisions.apply_citers(root, decisions.load(root))
-    note = (root / "docs" / "note.md").read_text(encoding="utf-8")
+    note = (root / "docs" / "note.md").open(encoding="utf-8", newline="").read()
     if rc != 0 or "row 4 and row 5" not in note:
         return False, f"RED  apply: rc {rc}, note reads: {note!r}"
     if (root / decisions.DECISIONS).read_bytes() != log_before:
         return False, "RED  apply: the tool wrote the log"
     return True, ("ok   apply: citers shifted, the log bytes untouched")
+
+
+def _eol_case(tmp: Path) -> tuple[bool, str]:
+    """A CRLF citer keeps its line endings through --apply-citers.
+
+    apply_citers rewrites every citer file; a text-mode read translates
+    the store's CRLF to LF and the write that follows flips every line
+    (issue #150: decisions.py's rewrites did exactly that to
+    DECISIONS.tsv and units.toml). The log is never written (the apply
+    case pins that), so the citer is the byte surface this case watches.
+    """
+    root = _plan_repo(tmp)
+    for rel in (decisions.DECISIONS, "docs/note.md"):
+        p = root / rel
+        p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
+    log_before = (root / decisions.DECISIONS).read_bytes()
+    rc = decisions.apply_citers(root, decisions.load(root))
+    note = (root / "docs" / "note.md").read_bytes()
+    if rc != 0:
+        return False, f"RED  eol: rc {rc}"
+    if b"\n" in note.replace(b"\r\n", b""):
+        return False, "RED  eol: a bare LF landed in a CRLF citer"
+    if "row 4 and row 5" not in note.decode("utf-8"):
+        return False, f"RED  eol: citations did not shift: {note!r}"
+    if (root / decisions.DECISIONS).read_bytes() != log_before:
+        return False, "RED  eol: the tool wrote the log"
+    return True, ("ok   eol: a CRLF citer keeps its endings through "
+                  "--apply-citers (issue #150)")
 
 
 def _live_case() -> tuple[bool, str]:
@@ -144,7 +174,7 @@ def run() -> int:
         say(text)
     tmp = Path(tempfile.mkdtemp(prefix="fe9-decisions-fixtures-"))
     try:
-        for case in (_plan_case, _apply_case):
+        for case in (_plan_case, _apply_case, _eol_case):
             good, text = case(tmp)
             ok = ok and good
             say(text)

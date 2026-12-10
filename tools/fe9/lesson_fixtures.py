@@ -79,7 +79,7 @@ def _present_case() -> tuple[bool, str]:
 def _seq_case(tmp: Path) -> tuple[bool, str]:
     root = tmp / "repo"
     (root / "docs").mkdir(parents=True)
-    lines = (REPO / decisions.LESSONS).read_text(encoding="utf-8").split("\n")
+    lines = (REPO / decisions.LESSONS).open(encoding="utf-8", newline="").read().split("\n")
     lines[0], lines[1] = lines[1], lines[0]
     (root / decisions.LESSONS).write_text("\n".join(lines), encoding="utf-8", newline="")
     errs = decisions.lesson_errors(root, ())

@@ -988,7 +988,7 @@ def layer_join(res):
     # stems the model builds from configure.py's config. A hand-rolled
     # pattern that misses an Object( form drifts here and names the unit
     # instead of reddening a state nobody can clear (finding 2).
-    cfg_text = (REPO / "configure.py").read_text(encoding="utf-8")
+    cfg_text = (REPO / "configure.py").open(encoding="utf-8", newline="").read()
     derived = parkjoin.registered_from_configure_text(cfg_text)
     model = frozenset(parse.registered_sources())
     drift = sorted(derived ^ model)
@@ -1436,7 +1436,7 @@ ANCHORS = (
 def layer_anchors(res):
     missing = []
     for rel, needle in ANCHORS:
-        text = (REPO / rel).read_text(errors="replace", encoding="utf-8")
+        text = (REPO / rel).open(errors="replace", encoding="utf-8", newline="").read()
         if needle not in text:
             missing.append(f"{rel}: {needle!r}")
     for m in missing:

@@ -673,7 +673,7 @@ def check_policy():
     enter."""
     import tempfile
 
-    text = (REPO / POLICY_PATH).read_text(encoding="utf-8")
+    text = (REPO / POLICY_PATH).open(encoding="utf-8", newline="").read()
     p = parse(text)
     _require((p.cap, p.timebox_min, p.variant_budget) == (7, 90, 8),
              f"live policy numbers are {p.cap}/{p.timebox_min}/"

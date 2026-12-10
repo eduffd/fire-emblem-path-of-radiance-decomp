@@ -94,7 +94,7 @@ class Case:
         if not fleet_dir.is_dir():
             return out
         for p in sorted(fleet_dir.glob("*.json")):
-            d = json.loads(p.read_text(encoding="utf-8"))
+            d = json.loads(p.open(encoding="utf-8", newline="").read())
             out += [d[k] for k in ("pid", "timer_pid") if d.get(k)]
         return out
 
@@ -324,7 +324,7 @@ def fx_kill_reason() -> tuple[bool, str]:
         snaps = sorted((case.root / ".fleet/snapshots").glob("qw2-*.txt"))
         _check(problems, bool(snaps), "no snapshot written by the kill")
         if snaps:
-            text = snaps[-1].read_text(encoding="utf-8")
+            text = snaps[-1].open(encoding="utf-8", newline="").read()
             _check(problems, "kill: fixture drain" in text,
                    "snapshot does not record the reason")
             _check(problems, "sleep" in text,

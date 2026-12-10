@@ -187,7 +187,7 @@ def load_symbols(path):
     """name -> (section, vma, size) for symbols in a symbols.txt."""
     by_name = {}
     seen = {}
-    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    for lineno, line in enumerate(path.open(encoding="utf-8", newline="").read().splitlines(), start=1):
         s = line.strip()
         if not s or s.startswith("#"):
             continue

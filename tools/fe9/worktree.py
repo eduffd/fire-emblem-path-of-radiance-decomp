@@ -181,7 +181,7 @@ def _read_record(wt: Path) -> dict | None:
     if not p.exists():
         return None
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
+        return json.loads(p.open(encoding="utf-8", newline="").read())
     except json.JSONDecodeError:
         return None
 
@@ -484,7 +484,7 @@ def provision(dol_file: Path, root: Path = ROOT) -> None:
 # --- the gate's lane-1 recipe, owned here (gate.py delegates) ---------------
 
 def first_mwcc_target(build_ninja: Path) -> str | None:
-    for line in build_ninja.read_text(encoding="utf-8").splitlines():
+    for line in build_ninja.open(encoding="utf-8", newline="").read().splitlines():
         m = re.match(r"^build (\S+\.o): (mwcc\S*)\b", line)
         if m:
             return m.group(1)
