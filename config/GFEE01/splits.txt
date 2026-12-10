@@ -6446,8 +6446,32 @@ game/monster_8016B348.s:
 game/fn_8016B5E8.c:
 	.text       start:0x8016B5E8 end:0x8016B60C
 
+game/fn_8016B60C.c:
+	.text       start:0x8016B60C end:0x8016B64C
+
+game/fn_8016B64C.c:
+	.text       start:0x8016B64C end:0x8016B68C
+
+game/fn_8016B68C.c:
+	.text       start:0x8016B68C end:0x8016B6D4
+
+game/fn_8016B6D4.c:
+	.text       start:0x8016B6D4 end:0x8016B700
+
+game/fn_8016B700.c:
+	.text       start:0x8016B700 end:0x8016B730
+
+game/fn_8016B730.c:
+	.text       start:0x8016B730 end:0x8016B75C
+
+game/fn_8016B75C.c:
+	.text       start:0x8016B75C end:0x8016B79C
+
+game/fn_8016B79C.c:
+	.text       start:0x8016B79C end:0x8016B800
+
 game/monster_8016B60C.s:
-	.text       start:0x8016B60C end:0x8016EC70
+	.text       start:0x8016B800 end:0x8016EC70
 
 game/fn_8016EC70.c:
 	.text       start:0x8016EC70 end:0x8016EC74
