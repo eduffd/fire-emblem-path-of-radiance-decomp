@@ -843,8 +843,10 @@ def run_live(report):
         checked += 1
         seal = verdict_mod.seal_of(REPO)
         build = model_grammar(pin_text or "")[1] if pin_text else None
+        # the payload layer's normalization: an absent sha is "" on both
+        # sides, so the comparison is type-stable when the DOL is absent
         if dol_sha is None or build is None:
-            want = ("UNKNOWN", build, dol_sha)
+            want = ("UNKNOWN", build or "", dol_sha or "")
         else:
             want = ("MATCH" if build == dol_sha else "DRIFTED", build, dol_sha)
         got = (seal.state.name, str(seal.build_sha1 or ""), str(seal.dol_sha1 or ""))
