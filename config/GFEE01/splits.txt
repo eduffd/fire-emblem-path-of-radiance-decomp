@@ -5719,7 +5719,13 @@ game/fn_80136F24.c:
 	.text       start:0x80136F24 end:0x80136F2C
 
 game/monster_80136F2C.s:
-	.text       start:0x80136F2C end:0x801378E8
+	.text       start:0x80136F2C end:0x80136FDC
+
+game/fn_80136FDC.c:
+	.text       start:0x80136FDC end:0x80137024
+
+game/monster_80137024.s:
+	.text       start:0x80137024 end:0x801378E8
 
 game/fn_801378E8.c:
 	.text       start:0x801378E8 end:0x801378F0
