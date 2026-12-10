@@ -7081,7 +7081,13 @@ game/fn_80191C7C.c:
 	.text       start:0x80191C7C end:0x80191CFC
 
 game/monster_80191CFC.s:
-	.text       start:0x80191CFC end:0x80192EE8
+	.text       start:0x80191CFC end:0x80192DB8
+
+game/fn_80192DB8.c:
+	.text       start:0x80192DB8 end:0x80192E54
+
+game/fn_80192E54.c:
+	.text       start:0x80192E54 end:0x80192EE8
 
 game/fn_80192EE8.c:
 	.text       start:0x80192EE8 end:0x80192F70
