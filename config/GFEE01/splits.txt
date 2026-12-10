@@ -3091,7 +3091,28 @@ game/fn_800B1E44.c:
 	.text       start:0x800B1E44 end:0x800B1E98
 
 game/monster_800B1E98.s:
-	.text       start:0x800B1E98 end:0x800B28DC
+	.text       start:0x800B1E98 end:0x800B2494
+
+game/fn_800B2494.c:
+	.text       start:0x800B2494 end:0x800B24D8
+
+game/fn_800B24D8.c:
+	.text       start:0x800B24D8 end:0x800B2584
+
+game/fn_800B2584.c:
+	.text       start:0x800B2584 end:0x800B25EC
+
+game/fn_800B25EC.c:
+	.text       start:0x800B25EC end:0x800B2648
+
+game/fn_800B2648.c:
+	.text       start:0x800B2648 end:0x800B26B0
+
+game/fn_800B26B0.c:
+	.text       start:0x800B26B0 end:0x800B27BC
+
+game/fn_800B27BC.c:
+	.text       start:0x800B27BC end:0x800B28DC
 
 game/fn_800B28DC.c:
 	.text       start:0x800B28DC end:0x800B28FC
