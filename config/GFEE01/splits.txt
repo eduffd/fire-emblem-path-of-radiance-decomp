@@ -7386,7 +7386,7 @@ game/fn_801A1960.c:
 game/fn_801A19D8.c:
 	.text       start:0x801A19D8 end:0x801A1A90
 
-game/monster_801A1960.s:
+game/fn_801A1A90.c:
 	.text       start:0x801A1A90 end:0x801A1B58
 
 game/fn_801A1B58.c:
