@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]  # Only run push CI on main branch
   pull_request:
   workflow_dispatch:
 
@@ -15,49 +16,7 @@ env:
   DUMP_STORE: fe9-dump/GFEE01
 
 jobs:
-  # Skip push-triggered runs when the branch has an open PR.
-  # The PR-triggered run covers the same checks with a broader audit window
-  # (base..head instead of before..sha), so the push run is redundant.
-  check-pr-exists:
-    runs-on: [self-hosted, ARM64]
-    outputs:
-      should_run: ${{ steps.check.outputs.should_run }}
-    steps:
-      - name: Check for open PR
-        id: check
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          REF: ${{ github.ref }}
-          REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          # Always run on pull_request and workflow_dispatch events
-          if [ "$EVENT_NAME" != "push" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          # Always run on main branch pushes (no PR to check against)
-          if [ "$REF" = "refs/heads/main" ]; then
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          # For other branch pushes, check if an open PR exists
-          branch="${REF#refs/heads/}"
-          pr_count=$(gh pr list --repo "$REPO" --head "$branch" --state open --json number --jq 'length' 2>/dev/null || echo "0")
-
-          if [ "$pr_count" -gt 0 ]; then
-            echo "should_run=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping push run: branch $branch has an open PR"
-          else
-            echo "should_run=true" >> "$GITHUB_OUTPUT"
-          fi
-
   changes:
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     outputs:
       build: ${{ steps.classify.outputs.build }}
