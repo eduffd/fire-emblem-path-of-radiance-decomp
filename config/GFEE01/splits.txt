@@ -744,8 +744,44 @@ game/item_800269C0.c:
 game/fn_80026A54.c:
 	.text       start:0x80026A54 end:0x80026A80
 
+game/fn_80026A80.c:
+	.text       start:0x80026A80 end:0x80026AF4
+
 game/item_80026A80.s:
-	.text       start:0x80026A80 end:0x800285C0
+	.text       start:0x80026AF4 end:0x80026E2C
+
+game/fn_80026E2C.c:
+	.text       start:0x80026E2C end:0x80026E88
+
+game/fn_80026E88.c:
+	.text       start:0x80026E88 end:0x80026F08
+
+game/fn_80026F08.c:
+	.text       start:0x80026F08 end:0x80026F5C
+
+game/item_80026F5C.s:
+	.text       start:0x80026F5C end:0x8002807C
+
+game/fn_8002807C.c:
+	.text       start:0x8002807C end:0x800280C8
+
+game/item_800280C8.s:
+	.text       start:0x800280C8 end:0x80028160
+
+game/fn_80028160.c:
+	.text       start:0x80028160 end:0x800281D8
+
+game/fn_800281D8.c:
+	.text       start:0x800281D8 end:0x800281F4
+
+game/item_800281F4.s:
+	.text       start:0x800281F4 end:0x8002846C
+
+game/fn_8002846C.c:
+	.text       start:0x8002846C end:0x800284B4
+
+game/item_800284B4.s:
+	.text       start:0x800284B4 end:0x800285C0
 
 game/fn_800285C0.c:
 	.text       start:0x800285C0 end:0x800285EC
