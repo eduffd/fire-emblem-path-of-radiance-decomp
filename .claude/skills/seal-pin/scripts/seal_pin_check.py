@@ -873,10 +873,17 @@ def run_live(report):
     if obj_err is not None:
         report.append(f"live obj preflight: {obj_err.splitlines()[0]}")
     size = f"{dol_path.stat().st_size}B" if dol_path.exists() else "absent"
-    return (f"{checked} live checks on the real tree (pin "
+    stat = (f"{checked} live checks on the real tree (pin "
             f"{'present' if pin_path.exists() else 'absent'}, build DOL "
             f"{size}, orig dump "
             f"{'present' if orig_path.exists() else 'absent'})")
+    # the skipped-half entries are degradation notes, not findings: the
+    # layer is green when nothing failed, and the notes explain what did
+    # not run (the docstring's "degrades to a note, not a crash"). The
+    # wrapper's default (ok = not report) would redden a cold checkout,
+    # where both halves are skipped by design.
+    findings = [e for e in report if not e.startswith("(")]
+    return stat, not findings
 
 
 # ----------------------------------------------------- mutations layer
