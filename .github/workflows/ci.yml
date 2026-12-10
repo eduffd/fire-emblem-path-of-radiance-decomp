@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]  # Only run push CI on main branch
+    branches: [main]  # pull_request covers branch pushes; this guards main
   pull_request:
   workflow_dispatch:
 
@@ -69,8 +69,6 @@ jobs:
   # graph, and its near-duplicate warnings. Runs on every event even when
   # the changed-path classifier skips the build job.
   decisions:
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -88,8 +86,6 @@ jobs:
   # the host-local store (same philosophy as DUMP_STORE).
   lint:
     name: Python lint (ruff)
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -173,8 +169,8 @@ jobs:
   # comes from the machine-local store,
   # so no private container pull is involved at all.
   verify:
-    needs: [check-pr-exists, changes]
-    if: needs.check-pr-exists.outputs.should_run == 'true' && needs.changes.outputs.build == 'true'
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
     runs-on: [self-hosted, ARM64]
     # clean: false keeps build/ (toolchain downloads, objects) warm across
     # runs; configure.py + ninja re-derive everything tracked from them.
@@ -248,8 +244,6 @@ jobs:
   # once created a worktree named --help).
   cli-help:
     name: CLI help contract
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -268,8 +262,6 @@ jobs:
   # exiting 1 fails the PR.
   formal:
     name: Formal verification (guard state machines)
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -305,8 +297,6 @@ jobs:
   # it - landed history is never rewritten to clear a range.
   verdict-audit:
     name: Verdict trailer audit
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -365,8 +355,6 @@ jobs:
   # (DECISIONS row 285) against the real lane code. No build, no container.
   gate-fixtures:
     name: gate fixture replay (drain24 defects)
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -390,8 +378,6 @@ jobs:
   # no dump.
   o2dol-fixtures:
     name: o2dol fixture replay (row-690 misread)
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -413,8 +399,6 @@ jobs:
   # Cheap dumpless lane: replays the carve-registration fixtures (issue 62).
   slice-fixtures:
     name: carve registration fixture replay
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -428,8 +412,6 @@ jobs:
   # Cheap dumpless lane: replays the .ctors routing fixtures (issue 61).
   slice-ctors-fixtures:
     name: .ctors routing fixture replay
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -452,8 +434,6 @@ jobs:
   # the .ctors losses) against synthetic roots and the live tree.
   check-fixtures:
     name: edit-time check replay
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -477,8 +457,6 @@ jobs:
   # against the real refusal code. No build, no dump.
   fleet-fixtures:
     name: fleet fixture replay (class-3 liveness incidents)
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -501,8 +479,6 @@ jobs:
   # + routes (never re-typed by hand) and refuses an over-cap topology.
   kickoff-fixtures:
     name: kickoff render fixture replay
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
@@ -526,8 +502,6 @@ jobs:
   # hook and command code.
   commit-fixtures:
     name: git mutation fixture replay
-    needs: check-pr-exists
-    if: needs.check-pr-exists.outputs.should_run == 'true'
     runs-on: [self-hosted, ARM64]
     steps:
       - name: Checkout
