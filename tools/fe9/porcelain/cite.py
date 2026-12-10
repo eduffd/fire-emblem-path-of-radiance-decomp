@@ -88,8 +88,13 @@ def _read_store(path: Path) -> str:
     diff. That is the 50223f9f class (a text-mode write turned every LF into
     CRLF and rewrote all of configure.py for a 2-line edit) running in the
     other direction, and on DECISIONS.tsv it would rewrite 1798 row
-    identities to append one row."""
-    return path.read_text(encoding="utf-8", newline="")
+    identities to append one row.
+
+    The read goes through open(), not read_text(): read_text only gained
+    the newline kwarg in Python 3.13, and the CI runner is Ubuntu 24.04's
+    3.12, where the kwarg raises TypeError."""
+    with path.open(encoding="utf-8", newline="") as f:
+        return f.read()
 
 
 def _eol(text: str) -> str:
