@@ -747,8 +747,11 @@ game/fn_80026A54.c:
 game/fn_80026A80.c:
 	.text       start:0x80026A80 end:0x80026AF4
 
+game/fn_80026AF4.c:
+	.text       start:0x80026AF4 end:0x80026BD0
+
 game/item_80026A80.s:
-	.text       start:0x80026AF4 end:0x80026E2C
+	.text       start:0x80026BD0 end:0x80026E2C
 
 game/fn_80026E2C.c:
 	.text       start:0x80026E2C end:0x80026E88
@@ -780,7 +783,7 @@ game/item_800281F4.s:
 game/fn_8002833C.c:
 	.text       start:0x8002833C end:0x800283C8
 
-game/item_800283C8.s:
+game/fn_800283C8.c:
 	.text       start:0x800283C8 end:0x8002846C
 
 game/fn_8002846C.c:
