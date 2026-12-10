@@ -843,8 +843,10 @@ def run_live(report):
         checked += 1
         seal = verdict_mod.seal_of(REPO)
         build = model_grammar(pin_text or "")[1] if pin_text else None
+        # the payload layer's normalization: an absent sha is "" on both
+        # sides, so the comparison is type-stable when the DOL is absent
         if dol_sha is None or build is None:
-            want = ("UNKNOWN", build, dol_sha)
+            want = ("UNKNOWN", build or "", dol_sha or "")
         else:
             want = ("MATCH" if build == dol_sha else "DRIFTED", build, dol_sha)
         got = (seal.state.name, str(seal.build_sha1 or ""), str(seal.dol_sha1 or ""))
@@ -871,10 +873,17 @@ def run_live(report):
     if obj_err is not None:
         report.append(f"live obj preflight: {obj_err.splitlines()[0]}")
     size = f"{dol_path.stat().st_size}B" if dol_path.exists() else "absent"
-    return (f"{checked} live checks on the real tree (pin "
+    stat = (f"{checked} live checks on the real tree (pin "
             f"{'present' if pin_path.exists() else 'absent'}, build DOL "
             f"{size}, orig dump "
             f"{'present' if orig_path.exists() else 'absent'})")
+    # the skipped-half entries are degradation notes, not findings: the
+    # layer is green when nothing failed, and the notes explain what did
+    # not run (the docstring's "degrades to a note, not a crash"). The
+    # wrapper's default (ok = not report) would redden a cold checkout,
+    # where both halves are skipped by design.
+    findings = [e for e in report if not e.startswith("(")]
+    return stat, not findings
 
 
 # ----------------------------------------------------- mutations layer

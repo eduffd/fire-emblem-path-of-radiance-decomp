@@ -169,9 +169,10 @@ def field_errors(rows: tuple[Row, ...]) -> list[str]:
     return out
 
 
-def _what_column(r: Row) -> str:
-    """The what text: the first column that is not a bare date (57 rows
-    carry the date as its own leading column; the what follows it)."""
+def what_column(r: Row) -> str:
+    """The what text: the first column that is not a bare date (137 rows
+    carry the date as its own leading column; the what follows it). Public
+    because parkjoin reads park state out of the same column."""
     for c in r.columns:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c):
             return c
@@ -189,7 +190,7 @@ def near_dup_warnings(rows: tuple[Row, ...]) -> list[str]:
             continue
         words[r.line] = frozenset(
             w for w in re.split(r"[^0-9A-Za-z_]+",
-                                _what_column(r).lower()) if w)
+                                what_column(r).lower()) if w)
     seen = [r for r in rows if len(r.columns) == len(HEADER)]
     for i, a in enumerate(seen):
         for b in seen[i + 1:]:
@@ -843,14 +844,21 @@ def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
 
 def merge_hook(root: Path) -> int:
     """pre-commit entry: a merge in progress converges before the commit is
-    built. The log must pass every check or the commit is refused."""
+    built. The log must pass every check or the commit is refused, the park
+    join included: the hooks rewrite citation text in units.toml but never
+    write DECISIONS, so a merge that drops an annotation leaves the row
+    standing (row 1619), and only this hook sees the merge."""
     st = merge_state(root)
     if st is None or not st.in_progress:
         return 0
     rewritten = merge_fix(root)
     if rewritten:
         print(f"merge-hook: shifted citations in {', '.join(rewritten)}")
-    errs = full_errors(root, {}, load(root))
+    # Lazy: parkjoin reads the tree and builds the configure config, and a
+    # commit that is not a merge must not pay for it.
+    from tools.fe9 import parkjoin
+    errs = (full_errors(root, {}, load(root))
+            + [f"park join — {e}" for e in parkjoin.merge_errors(root)])
     for e in errs:
         print(f"merge-hook: {e}", file=sys.stderr)
     if errs:

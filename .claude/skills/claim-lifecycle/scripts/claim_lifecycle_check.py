@@ -4,8 +4,12 @@
 The subsystem: how a unit moves between dispositions (REGISTERED, PARKED,
 AUTO, DEAD, UNCLAIMABLE, plus the pseudo-state UNCLAIMED and the C-frontier
 trap REGISTERED-with-toml_status-parked) under the repo's edit events, and
-which guards sit on each transition. Ground truth is the extraction report
-.audit/fsm/claim-lifecycle.md; the cited sources are the authority.
+which guards sit on each transition. Ground truth is the cited sources
+themselves: the ANCHORS table below names the line each guard is
+transcribed from, and it is the authority. (An earlier revision of this
+docstring named an extraction report at .audit/fsm/claim-lifecycle.md. That
+file was never committed, so no reader could check a claim against it; the
+anchors are the ground truth and the report does not exist.)
 
 Boundary (deliberate): byte-level tiling invariants — one owner per byte,
 whole-fragment absorption, carve-coverage gaps — are verified by the
@@ -30,6 +34,9 @@ Layers:
              must go RED, so a green run is known to be able to fail
   live       the real model load (tools.fe9.model.unit.load) on this
              tree: invariants hold on the committed config
+  join       park state's two renderings agree (tools.fe9.parkjoin): a
+             governed DECISIONS park row and a units.toml annotation, in
+             both directions, with per-state legitimacy markers
   traces     documented behaviors replayed end to end
   findings   reachable-but-ungoverned transitions, reported not weakened
   anchors    the cited source text still exists (drift detection)
@@ -53,8 +60,9 @@ from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.ids import Region
 from tools.fe9.model.language import parse_source
 
-LAYERS = ("closure", "agreement", "mutations", "live", "traces",
+LAYERS = ("closure", "agreement", "mutations", "live", "join", "traces",
           "findings", "anchors")
+
 
 # ------------------------------------------------------------- universe
 # The model DOL: two code rows. .init 8 bytes, .text 32 bytes. Regions are
@@ -764,6 +772,174 @@ MUTATIONS = (
 )
 
 
+# The join layer's mutations. Each case is a synthetic ParkState and the set
+# of directions reconcile must report. A guard that stops firing shows up as
+# a case whose expected set does not match, so the join layer is known to be
+# able to go red while JOIN_ENFORCED is still False: a green that cannot fail
+# is not verification.
+#
+# report_stem keeps the full path, so a registered key's stem is
+# "main/<path without extension>" (ids.py:59-61).
+_JKEY = "game/a.s"
+_JSTEM = "main/game/a"
+_JANN = {"status": "parked", "reason": "the wall",
+         "evidence": "DECISIONS row 2 (park game/a.s)"}
+_JFLEET_ANN = {"status": "parked", "reason": "the wall",
+               "evidence": "DECISIONS rows (fleet g11 2026-10-15)"}
+# The same entry citing a row that is not the one under test: attribution
+# turns on the cited number, not on the annotation's presence.
+_JANN_CITES_OTHER = {"status": "parked", "reason": "the wall",
+                     "evidence": "DECISIONS row 9 (park game/a.s)"}
+
+
+def _jstate(rows=(), ann=(), keys=(_JKEY,), registered=(), prose=()):
+    from tools.fe9 import parkjoin
+    return parkjoin.ParkState(tuple(rows), dict(ann), frozenset(keys),
+                              frozenset(registered), tuple(prose))
+
+
+def _jrow(line, form, name, kind=""):
+    from tools.fe9 import parkjoin
+    return parkjoin.ParkRow(line, form, name, kind)
+
+
+JOIN_MUTATIONS = (
+    ("park-row-without-entry",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY)]),
+     {"row-without-entry"}),
+    ("entry-without-row",
+     lambda: _jstate(ann={_JKEY: _JANN}),
+     {"entry-without-row"}),
+    ("registered-trap",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY)],
+                     ann={_JKEY: _JANN}, registered=(_JSTEM,)),
+     {"registered-trap"}),
+    ("prose-park-of-auto",
+     lambda: _jstate(prose=[(2, f"PARKED {_JKEY} (104B .text)")]),
+     {"prose-park-of-AUTO"}),
+    ("prose-park-of-registered-is-not-shape-a",
+     lambda: _jstate(prose=[(2, f"PARKED {_JKEY} (104B .text)")],
+                     registered=(_JSTEM,)),
+     set()),
+    # Finding 3 (v1 hole 4): the shape-(a) guard was blind to the prose-era
+    # population. Its extension class was (?:s|c), so a .cpp key was
+    # invisible; its verb list omitted "parking"; and it required the unit
+    # token immediately after the verb, so title case, a space-separated
+    # name and a parenthesised park all slid past. A dropped annotation on
+    # any of them landed green and re-advertised the key.
+    ("prose-park-of-a-title-case-cpp-auto-key",
+     lambda: _jstate(prose=[(2, "Parked game/a.cpp (104B .text)")],
+                     keys=("game/a.cpp",)),
+     {"prose-park-of-AUTO"}),
+    ("prose-park-of-a-name-before-the-verb",
+     lambda: _jstate(prose=[(2, "game/a.cpp PARKED (104B .text)")],
+                     keys=("game/a.cpp",)),
+     {"prose-park-of-AUTO"}),
+    # resolve tried only a "game/" prefix, so a bare family name resolved
+    # Dangling while the real key was Family/<name>.
+    ("prose-park-of-a-bare-family-name-reaches-the-family-key",
+     lambda: _jstate(prose=[(2, "parked EXI.c (104B .text)")],
+                     keys=("Family/EXI.c",)),
+     {"prose-park-of-AUTO"}),
+    # The governed path's half, and the one that discriminates: a bare family
+    # name whose family key carries the entry is credited. Without the family
+    # step the row resolved Dangling and reddened as naming no unit, so the
+    # pair proves the resolver reached the key rather than the marker.
+    ("park-row-of-a-bare-family-name-is-credited-by-its-family-key",
+     lambda: _jstate(rows=[_jrow(2, "park", "EXI.c")],
+                     ann={"Family/EXI.c": _JANN},
+                     keys=("Family/EXI.c",)),
+     set()),
+    ("coexistence-mark-suppresses-both-directions",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(3, "mark", _JKEY, "coexistence")],
+                     ann={_JKEY: _JANN}, registered=(_JSTEM,)),
+     set()),
+    ("prose-era-mark-suppresses-the-entry-direction",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "prose-era")],
+                     ann={_JKEY: _JANN}),
+     set()),
+    ("fleet-evidence-mark-suppresses-the-entry-direction",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
+                     ann={_JKEY: _JFLEET_ANN}),
+     set()),
+    # An entry-direction marker speaks for the entry direction only. A
+    # registered trap still owes its own mark, so the fleet-evidence mark
+    # must not carry the trap check past it.
+    ("fleet-evidence-mark-does-not-clear-a-registered-trap",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "fleet-evidence")],
+                     ann={_JKEY: _JFLEET_ANN}, registered=(_JSTEM,)),
+     {"registered-trap"}),
+    ("dangling-mark-suppresses-the-row-direction",
+     lambda: _jstate(rows=[_jrow(2, "park", "gone_fn"),
+                           _jrow(3, "mark", "gone_fn", "dangling")],
+                     keys=("game/a.s",)),
+     set()),
+    ("unpark-supersedes-a-park",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(5, "unpark", _JKEY)]),
+     set()),
+    # Direction 5 (finding 1, v1 hole 1): cite's append mode writes an
+    # `unpark <unit>` row and nothing else, so the row lands beside a
+    # surviving annotation. Both renderings exist, every pairing check
+    # passes, and the spine advertises a key the record says is free. The
+    # entry-direction shortcut read the row's presence as proof the park
+    # ended, so this state used to land green through every hook.
+    ("unpark-row-beside-a-surviving-annotation-is-red",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(5, "unpark", _JKEY)],
+                     ann={_JKEY: _JANN}),
+     {"unpark-with-entry"}),
+    ("append-mode-unpark-alone-beside-an-annotation-is-red",
+     lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY)],
+                     ann={_JKEY: _JANN}),
+     {"unpark-with-entry"}),
+    # The pair's green half: the same exit with the annotation gone is
+    # clean, so the guard fires on the standing annotation and not on the
+    # row's existence.
+    ("unpark-row-alone-with-no-annotation-is-clean",
+     lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY)]),
+     set()),
+    # Finding 6: reconcile credited an ambiguous row through ANY annotated
+    # candidate, while targets_of documents that an ambiguous row reaches
+    # every candidate. An unannotated AUTO sibling therefore re-advertised
+    # with the join green. Attribution: only a candidate whose own evidence
+    # cites the row credits it. _JANN cites row 2, which is the park row's
+    # line, so this is the green half of the pair.
+    ("ambiguous-row-is-credited-through-a-candidate-citing-the-row",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
+                     ann={"game/fn_00000001.s": _JANN},
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     set()),
+    ("ambiguous-row-is-not-credited-by-a-candidate-citing-another-row",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
+                     ann={"game/fn_00000001.s": _JANN_CITES_OTHER},
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     {"row-without-entry"}),
+    ("coexistence-mark-on-an-unregistered-key-does-not-clear-the-entry",
+     lambda: _jstate(rows=[_jrow(3, "mark", _JKEY, "coexistence")],
+                     ann={_JKEY: _JANN}),
+     {"entry-without-row"}),
+    # An ambiguous row names no unique unit, so it is red until a dangling
+    # mark says so. The pair proves the marker is what clears it, not the
+    # candidate list: the same state with and without the mark.
+    ("ambiguous-row-with-no-entry-is-red-without-a-mark",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001")],
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     {"row-without-entry"}),
+    ("ambiguous-row-with-no-entry-is-suppressed-by-a-dangling-mark",
+     lambda: _jstate(rows=[_jrow(2, "park", "family_fn_00000001"),
+                           _jrow(3, "mark", "family_fn_00000001",
+                                 "dangling")],
+                     keys=("game/fn_00000001.s",
+                           "game/other_fn_00000001.s")),
+     set()),
+)
+
+
 def layer_mutations(res):
     caught_all = True
     for name, patch, expect_inv in MUTATIONS:
@@ -775,9 +951,89 @@ def layer_mutations(res):
         print(f"  {'caught' if caught else 'NOT CAUGHT'} {name} "
               f"(expected {expect_inv}{tail}")
         caught_all = caught_all and caught
-    n = len(MUTATIONS)
+    from tools.fe9 import parkjoin
+    for name, build, expect in JOIN_MUTATIONS:
+        got = {m.direction for m in parkjoin.reconcile(build())}
+        caught = got == expect
+        tail = (f", got {sorted(got)})" if got else ", nothing went red)")
+        print(f"  {'caught' if caught else 'NOT CAUGHT'} join:{name} "
+              f"(expected {sorted(expect) or 'clean'}{tail}")
+        caught_all = caught_all and caught
+    n = len(MUTATIONS) + len(JOIN_MUTATIONS)
     return caught_all, f"{n}/{n} mutations caught" if caught_all \
         else "a guard mutation went uncaught — the layer no longer guards it"
+
+
+# ------------------------------------------------------------- join
+
+def layer_join(res):
+    """Park state's two renderings agree, in both directions.
+
+    The DECISIONS row is the audit record and the units.toml entry is the
+    operational spine status and next read (lesson 24: a guard row does not
+    keep a key out of the AUTO backlog, only the entry does). Parking is
+    governed; every exit was ungoverned, and the writers that exist can write
+    one rendering alone. Row 1619 is the incident: one commit wrote the row
+    as ``park monster_80134E48`` and the entry as the full path, and a merge
+    dropped the entry while the row survived."""
+    from tools.fe9 import parkjoin
+    from tools.fe9.model import parse
+
+    # The switch has one owner (parkjoin.JOIN_ENFORCED): the merge hook reads
+    # the same line, so the two surfaces cannot disagree about enforcement.
+    #
+    # "Registered" has one owner too (parkjoin.
+    # registered_from_configure_text), and this is the check that keeps it
+    # one: the derivation both surfaces run must still return exactly the
+    # stems the model builds from configure.py's config. A hand-rolled
+    # pattern that misses an Object( form drifts here and names the unit
+    # instead of reddening a state nobody can clear (finding 2).
+    cfg_text = (REPO / "configure.py").read_text(encoding="utf-8")
+    derived = parkjoin.registered_from_configure_text(cfg_text)
+    model = frozenset(parse.registered_sources())
+    drift = sorted(derived ^ model)
+    if drift:
+        print(f"  registered derivation drifted from the model: {drift[:8]}")
+    # The non-uniform form is what the drift check exists for: configure.py
+    # splits one registration across five lines (3152-3156), so a pattern
+    # that assumes one line under-counts it.
+    nonuniform = "main/Runtime.PPCEABI.H/CPlusLibPPC"
+    if nonuniform not in derived:
+        print(f"  registered derivation misses a split Object( form: "
+              f"{nonuniform}")
+    state = parkjoin.snapshot(REPO)
+    mismatches = parkjoin.reconcile(state)
+    counts = Counter(m.direction for m in mismatches)
+    res["join_mismatches"] = len(mismatches)
+    res["join_counts"] = dict(counts)
+    for m in mismatches:
+        print(f"  {m.direction}: {m.reason}")
+        print(f"      fix: {m.fix}")
+    parks = sum(1 for r in state.rows if r.form != "mark")
+    marks = sum(1 for r in state.rows if r.form == "mark")
+    parkish = sum(1 for e in state.annotations.values()
+                  if e.get("status") in ("parked", "partial"))
+    detail = (f"{parks} governed park rows, {marks} markers, "
+              f"{parkish} parked/partial entries: "
+              f"{len(mismatches)} mismatch(es)"
+              + (f" ({', '.join(f'{k} {v}' for k, v in sorted(counts.items()))})"
+                 if counts else "")
+              + f"; registered {len(derived)} stems (model {len(model)})")
+    if drift or nonuniform not in derived:
+        return False, detail + "; the registered derivation drifted"
+    if not parkjoin.JOIN_ENFORCED:
+        # The migration lever: the governed writes that would reconcile the
+        # tree, in the order cite applies them. Read-only; cite is the only
+        # writer, and no row identity is edited.
+        proposals = parkjoin.propose(state)
+        for p in proposals:
+            print(f"  propose ({p.state}): {p.command()}")
+        detail += ("; FINDINGS mode (parkjoin.JOIN_ENFORCED is False) — "
+                   "reported, not refused; JOIN_MUTATIONS proves each "
+                   "direction can fail")
+        return True, detail + f"; {len(proposals)} proposal(s)"
+    return not mismatches, detail + ("; ENFORCE" if not mismatches
+                                     else "; ENFORCE refused the tree")
 
 
 # ---------------------------------------------------------- live
@@ -989,6 +1245,24 @@ def layer_findings(res):
     # .s->.c flip nothing refuses. Two entry paths: a stale parked
     # annotation on a registered claim, and an unpark that forgot the
     # annotation cleanup (register + park leaves the trap).
+    #
+    # The text is derived from parkjoin.JOIN_ENFORCED rather than written
+    # out, so it cannot go stale behind the switch the way it did: F1 used to
+    # say "the only signal is display-only" after the join layer started
+    # enforcing the registered-trap state (finding 10).
+    from tools.fe9 import parkjoin
+
+    enforced = parkjoin.JOIN_ENFORCED
+    signal = (
+        "status.py:349-351 is display-only, but the state it prints is "
+        "enforced elsewhere: parkjoin's registered-trap direction reddens a "
+        "units.toml park annotation on a registered key, and with "
+        "JOIN_ENFORCED both this checker and the merge hook refuse it unless "
+        "a governed `mark coexistence` row attests it"
+        if enforced else
+        "status.py:349-351 is display-only and parkjoin's registered-trap "
+        "direction reports the state without refusing it "
+        "(JOIN_ENFORCED is False)")
     _, _, trap_path = run_closure(GUARDS)
     if trap_path is None:
         ok = False
@@ -1002,10 +1276,9 @@ def layer_findings(res):
                      f"{' -> '.join(trap_path)}. No code refuses the "
                      f".s->.c flip of a registered claim, not even with "
                      f"toml_status parked (claim.py:33-35 is prose; "
-                     f"carve coverage filters to .s, check.py:413-415; "
-                     f"the only signal is display-only, status.py:349-351). "
-                     f"A pick pass that never runs state can burn "
-                     f"a lane on a walled unit.")
+                     f"carve coverage filters to .s, check.py:413-415). "
+                     f"{signal}. A pick pass that never runs the join can "
+                     f"still burn a lane on a walled unit.")
 
     # F2 — a claim beyond every DOL section row is refused by no
     # transcribed configure guard: the grammar accepts it (proven against
@@ -1050,15 +1323,34 @@ def layer_findings(res):
                      f"{beyond_breaks_equation}, grammar accepts="
                      f"{grammar_accepts} — re-derive")
 
-    # F3 — unparking is ungoverned: nothing requires the annotation
-    # cleanup or a DECISIONS record; register + stale parked = the trap.
+    # F3 — unparking was ungoverned: nothing required the annotation cleanup
+    # or a DECISIONS record, and nothing refused a REGISTERED claim still
+    # carrying an annotation; register + stale parked = the trap. Both halves
+    # are governed now (finding 10: the text described the pre-enforcement
+    # state). Derived from the same switch, so it cannot go stale behind it.
     # (Demonstrated by closure: park then register reaches the trap.)
+    exit_half = (
+        "cite --unpark is the governed exit: it removes the units.toml "
+        "annotation AND appends `unpark <unit>` or writes neither, and it "
+        "refuses a key that was never parked"
+        if enforced else
+        "cite --unpark exists but the join reports rather than refuses "
+        "(JOIN_ENFORCED is False)")
+    trap_half = (
+        "the join's registered-trap direction reddens a REGISTERED claim "
+        "that still carries a units.toml annotation unless a governed "
+        "`mark coexistence` row attests it, and its fifth direction reddens "
+        "an `unpark` row whose annotation is still standing"
+        if enforced else
+        "the join reports a REGISTERED claim that still carries a "
+        "units.toml annotation without refusing it")
     lines.append(
-        "F3 (report section 5 item 2): unparking is ungoverned — "
-        "evidence/reason are validated only when present (parse.py:72-88), "
-        "nothing requires the unpark to be recorded, and nothing refuses a "
-        "REGISTERED claim that still carries a units.toml annotation. The "
-        "closure's trap path is the counterexample.")
+        "F3 (report section 5 item 2): unparking used to be ungoverned — "
+        "evidence/reason are validated only when present (parse.py:72-88) "
+        "and nothing required the exit to be recorded. Both halves are "
+        "governed now: " + exit_half + "; and " + trap_half + ". Neither "
+        "refuses the flip itself, so the closure's trap path stays the "
+        "counterexample for it.")
 
     # F4 — partial without documented_diffs passes configure (semantically
     # empty). The real parser accepts it (trace 8); the containment check
@@ -1169,8 +1461,8 @@ def main(argv=None):
     for layer in order:
         fn = {"closure": layer_closure, "agreement": layer_agreement,
               "mutations": layer_mutations, "live": layer_live,
-              "traces": layer_traces, "findings": layer_findings,
-              "anchors": layer_anchors}[layer]
+              "join": layer_join, "traces": layer_traces,
+              "findings": layer_findings, "anchors": layer_anchors}[layer]
         print(f"layer {layer}:")
         results[layer] = fn(res)
     print()
