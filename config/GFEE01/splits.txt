@@ -5659,7 +5659,7 @@ game/fn_8012C2CC.c:
 game/fn_8012C330.c:
 	.text       start:0x8012C330 end:0x8012C368
 
-game/monster_8012C2CC.s:
+game/fn_8012C368.c:
 	.text       start:0x8012C368 end:0x8012C3D0
 	.ctors      start:0x80267AE8 end:0x80267AEC
 
