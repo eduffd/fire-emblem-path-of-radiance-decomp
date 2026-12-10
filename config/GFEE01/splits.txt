@@ -3375,7 +3375,19 @@ game/fn_800C3864.c:
 	.text       start:0x800C3864 end:0x800C388C
 
 game/monster_800C388C.s:
-	.text       start:0x800C388C end:0x800C40F4
+	.text       start:0x800C388C end:0x800C39A4
+
+game/fn_800C39A4.c:
+	.text       start:0x800C39A4 end:0x800C3AB0
+
+game/monster_800C3AB0.s:
+	.text       start:0x800C3AB0 end:0x800C3D48
+
+game/fn_800C3D48.c:
+	.text       start:0x800C3D48 end:0x800C3E54
+
+game/monster_800C3E54.s:
+	.text       start:0x800C3E54 end:0x800C40F4
 	.ctors      start:0x80267AD0 end:0x80267AD4
 
 game/fn_800C40F4.c:
