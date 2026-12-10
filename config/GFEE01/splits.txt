@@ -7056,8 +7056,20 @@ game/monster_80190F34.s:
 game/fn_8019129C.c:
 	.text       start:0x8019129C end:0x801912C0
 
+game/fn_801912C0.c:
+	.text       start:0x801912C0 end:0x80191374
+
+game/fn_80191374.c:
+	.text       start:0x80191374 end:0x80191428
+
+game/fn_80191428.c:
+	.text       start:0x80191428 end:0x801914DC
+
+game/fn_801914DC.c:
+	.text       start:0x801914DC end:0x80191590
+
 game/monster_801912C0.s:
-	.text       start:0x801912C0 end:0x80191938
+	.text       start:0x80191590 end:0x80191938
 
 game/fn_80191938.c:
 	.text       start:0x80191938 end:0x801919B8
