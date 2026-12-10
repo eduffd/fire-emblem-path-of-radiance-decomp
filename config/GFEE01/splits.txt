@@ -5019,7 +5019,7 @@ game/fn_80112F44.c:
 game/fn_80113030.c:
 	.text       start:0x80113030 end:0x80113298
 
-game/monster_80112F44.s:
+game/fn_80113298.c:
 	.text       start:0x80113298 end:0x801134EC
 
 game/fn_801134EC.c:
