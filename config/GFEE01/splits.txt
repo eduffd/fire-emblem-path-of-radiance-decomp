@@ -7336,7 +7336,16 @@ game/fn_801A06CC.c:
 	.text       start:0x801A06CC end:0x801A06EC
 
 game/monster_801A06EC.s:
-	.text       start:0x801A06EC end:0x801A0C3C
+	.text       start:0x801A06EC end:0x801A087C
+
+game/fn_801A087C.c:
+	.text       start:0x801A087C end:0x801A094C
+
+game/fn_801A094C.c:
+	.text       start:0x801A094C end:0x801A0A10
+
+game/monster_801A0A10.s:
+	.text       start:0x801A0A10 end:0x801A0C3C
 
 game/fn_801A0C3C.c:
 	.text       start:0x801A0C3C end:0x801A0C68
