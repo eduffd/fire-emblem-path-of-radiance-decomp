@@ -5013,8 +5013,11 @@ game/monster_80110228.s:
 game/fn_80112F3C.c:
 	.text       start:0x80112F3C end:0x80112F44
 
+game/fn_80112F44.c:
+	.text       start:0x80112F44 end:0x80113030
+
 game/monster_80112F44.s:
-	.text       start:0x80112F44 end:0x80113648
+	.text       start:0x80113030 end:0x80113648
 
 game/fn_80113648.c:
 	.text       start:0x80113648 end:0x80113650
