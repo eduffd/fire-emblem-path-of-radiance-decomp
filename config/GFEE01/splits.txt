@@ -7374,7 +7374,7 @@ game/fn_801A17A0.c:
 game/fn_801A17CC.c:
 	.text       start:0x801A17CC end:0x801A1884
 
-game/monster_801A17CC.s:
+game/fn_801A1884.c:
 	.text       start:0x801A1884 end:0x801A1934
 
 game/fn_801A1934.c:
@@ -7398,8 +7398,14 @@ game/monster_801A1BF4.s:
 game/fn_801A1CC8.c:
 	.text       start:0x801A1CC8 end:0x801A1D04
 
+game/fn_801A1D04.c:
+	.text       start:0x801A1D04 end:0x801A1DB8
+
+game/fn_801A1DB8.c:
+	.text       start:0x801A1DB8 end:0x801A1E6C
+
 game/monster_801A1D04.s:
-	.text       start:0x801A1D04 end:0x801A2004
+	.text       start:0x801A1E6C end:0x801A2004
 
 game/801A2004_band.c:
 	.text       start:0x801A2004 end:0x801A2300
