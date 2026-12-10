@@ -1,0 +1,26 @@
+/* fn_801B0F60 (128B, .text 0x801B0F60-0x801B0FE0) carved from
+   game/monster_801AF48C.s. Same shape as fn_801AF148 with 0x198 in place
+   of 0x178: obj = fn_8013BC10(0, 0); obj->8 = 0x198, obj->0xa = 0x3c,
+   obj->0x24 = 1; fn_80024398(obj, self, 0); then the fn_8013FF94(self,
+   -0x1000, 0) != 0 guard over fn_801658DC(res, (self->0x6c)->0x8c). */
+
+extern void* fn_8013BC10(void* arg0, void* arg1);
+extern void fn_80024398(void* arg0, void* arg1, int arg2);
+extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
+extern void fn_801658DC(unsigned int arg0, void* arg1);
+
+void fn_801B0F60(void* arg0) {
+    void* obj = fn_8013BC10(0, 0);
+    void* target;
+    unsigned int res;
+
+    *(short*)((char*)obj + 8) = 0x198;
+    *(short*)((char*)obj + 0xa) = 0x3c;
+    *(unsigned char*)((char*)obj + 0x24) = 1;
+    fn_80024398(obj, arg0, 0);
+    target = *(void**)((char*)*(void**)((char*)arg0 + 0x6c) + 0x8c);
+    res = fn_8013FF94(arg0, -0x1000, 0);
+    if (res != 0) {
+        fn_801658DC(res, target);
+    }
+}
