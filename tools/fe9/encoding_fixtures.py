@@ -27,10 +27,10 @@ file, the line, and the fix.
 
 Cases:
 
-  shapes    the lint flags each bad shape (read_text, write_text, open
-            text read, open text write, subprocess text capture,
-            read_text with an encoding but no newline="") and passes the
-            good shapes (explicit encoding, newline="", binary mode)
+  shapes    the lint flags each bad shape (read_text in any form,
+            write_text, open text read, open text write, subprocess text
+            capture) and passes the good shapes (explicit encoding,
+            newline="", binary mode)
   pin       runtime replay of d7b5fce0: a child under
             PYTHONIOENCODING=cp1252 that imports tools.fe9 prints a
             cp1252-undefined character and exits 0; the same child
@@ -100,7 +100,7 @@ import subprocess
 
 
 def reads(p):
-    return Path(p).read_text(encoding="utf-8", newline="")
+    return Path(p).open(encoding="utf-8", newline="").read()
 
 
 def writes(p, s):
@@ -175,15 +175,14 @@ def _call_error(rel: str, node: ast.Call) -> str | None:
     if name in ("read_text",):
         if not _has(node, "encoding"):
             return _error(rel, node, "Path.read_text()", 'encoding="utf-8"')
-        if not _has(node, "newline"):
-            # read_text only gained the newline kwarg in 3.13 and CI runs
-            # 3.12 (cite.py:93-95): the byte-exact read is open().
-            return (f"RED  {rel}:{node.lineno}: Path.read_text() - "
-                    f"{_EOL_WHY} - read_text only gained the kwarg in 3.13 "
-                    f"(CI runs 3.12): read byte-exact via "
-                    f"open(encoding=\"utf-8\", newline=\"\") "
-                    f"(cite.py:93-96)")
-        return None
+        # read_text only gained the newline kwarg in 3.13 and CI runs 3.12
+        # (cite.py:93-95): even read_text(newline="") is not a byte-exact
+        # read here, so every byte-exact read goes through open().
+        return (f"RED  {rel}:{node.lineno}: Path.read_text() - "
+                f"read_text only gained the newline kwarg in 3.13 and CI "
+                f"runs 3.12 (cite.py:93-95), so it is never a byte-exact "
+                f"read here - read via "
+                f"open(encoding=\"utf-8\", newline=\"\")")
     if name in ("write_text",):
         missing = []
         if not _has(node, "encoding"):
