@@ -7347,7 +7347,16 @@ game/fn_801AAD74.c:
 	.text       start:0x801AAD74 end:0x801AADA4
 
 game/monster_801AADA4.s:
-	.text       start:0x801AADA4 end:0x801ADD58
+	.text       start:0x801AADA4 end:0x801AB004
+
+game/fn_801AB004.c:
+	.text       start:0x801AB004 end:0x801AB358
+
+game/fn_801AB358.c:
+	.text       start:0x801AB358 end:0x801AB544
+
+game/monster_801AB544.s:
+	.text       start:0x801AB544 end:0x801ADD58
 
 game/fn_801ADD58.c:
 	.text       start:0x801ADD58 end:0x801ADD8C
