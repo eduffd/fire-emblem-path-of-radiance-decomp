@@ -1379,8 +1379,20 @@ game/fn_80050BA8.c:
 game/fn_80050BCC.c:
 	.text       start:0x80050BCC end:0x80050BF4
 
+game/fn_80050BF4.c:
+	.text       start:0x80050BF4 end:0x80050C50
+
 game/btlanm_80050BCC.s:
-	.text       start:0x80050BF4 end:0x80052B44
+	.text       start:0x80050C50 end:0x80051538
+
+game/fn_80051538.c:
+	.text       start:0x80051538 end:0x80051564
+
+game/btlanm_80051564.s:
+	.text       start:0x80051564 end:0x80052B30
+
+game/fn_80052B30.c:
+	.text       start:0x80052B30 end:0x80052B44
 
 game/fn_80052B44.c:
 	.text       start:0x80052B44 end:0x80052B54
