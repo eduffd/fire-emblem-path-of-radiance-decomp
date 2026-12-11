@@ -8660,7 +8660,7 @@ game/fn_802011D0.c:
 game/fn_80201228.c:
 	.text       start:0x80201228 end:0x8020127C
 
-game/monster_8020127C.s:
+game/fn_8020127C.c:
 	.text       start:0x8020127C end:0x80201290
 
 game/fn_80201290.c:
