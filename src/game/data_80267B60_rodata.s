@@ -12908,8 +12908,19 @@
 	.byte 0x0A, 0x00, 0x00
 .endobj lbl_8027263D
 
+# five alt_ global names at 0x80272880 for fn_800ECD20's per-site fragment
+# addresses (row 837 lever, row 127 precedent, alt_80277A20 pattern): distinct
+# names defeat the GVN merge of the repeated lbl_80272880+0x14 call args, so
+# each site recomputes its lis/addi chain like the DOL. The alt_ spelling keeps
+# them out of the referential scan (no lbl_/fn_ prefix) and out of symbols.txt
+# (dtk split collapses duplicate .rodata rows per address).
 # .rodata:0xAD20 | 0x80272880 | size: 0x248
 .obj lbl_80272880, global
+.sym alt_80272880_b, global
+.sym alt_80272880_c, global
+.sym alt_80272880_d, global
+.sym alt_80272880_e, global
+.sym alt_80272880_f, global
 	.4byte 0x2D004300
 	.4byte 0x42004100
 	.4byte 0x25303264
