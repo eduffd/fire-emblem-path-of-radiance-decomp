@@ -8666,8 +8666,11 @@ game/fn_8020127C.c:
 game/fn_80201290.c:
 	.text       start:0x80201290 end:0x80201328
 
-game/monster_80201328.s:
-	.text       start:0x80201328 end:0x802015A0
+game/fn_80201328.c:
+	.text       start:0x80201328 end:0x802013C0
+
+game/monster_802013C0.s:
+	.text       start:0x802013C0 end:0x802015A0
 
 game/fn_802015A0.c:
 	.text       start:0x802015A0 end:0x802015A4
