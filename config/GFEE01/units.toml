@@ -670,3 +670,7 @@ status = "parked"
 reason = "residual after the fn_801784D8 carve (landed c56f92b1, 128B exact): fn_80178558 (208B) is the same s16-sum bias dance family (constants differ only: 0x81 state byte, string offset 0x5b2); the row-1916 wall applies as measured; zero variants burned (family wall)"
 evidence = "DECISIONS row 1918 (park game/monster_801784D8.s)"
 wall = { class = "float-dance", rows = [1886], detail = "family wall, measured on fn_801783CC (row 1916): noschedule holds the body but canonicalizes the epilogue (2-word diff); -O4,p fixes the epilogue but swaps independent asm pairs; C route dead (private bias literal can never land at 0x8036AB60)" }
+
+["game/monster_801F3E60.s"]
+evidence = "DECISIONS row 1991 (attempt game/monster_801F3E60.s)"
+wall = { class = "register-colour + spill-point + string-var identity", rows = [1992], detail = "kit src/game/monster_801F3E60_nearmiss.c carries the full structural map: (4 - p->f16) temp must precede both fn_800067BC calls; the two string switches must be distinct variables (loop-1 str r23 vs p->f26 str r27); switch lowering matches mwcc cmpwi chains as-is; fn_8001003C variadic (5 ints + 2 float varargs + r8, crset cr1eq); grant path = .sdata2 0x8036B8D0-0x8036B8E0 on the converting TU (spend data_8036B8D0.c/data_8036B8D8.c)" }
