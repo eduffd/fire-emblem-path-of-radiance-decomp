@@ -19492,6 +19492,7 @@
 
 # .rodata:0x10340 | 0x80277EA0 | size: 0x50
 .obj lbl_80277EA0, global
+.sym alt_80277EA0, global
 	.4byte 0x2D004300
 	.4byte 0x42004100
 	.4byte 0x82C882B5

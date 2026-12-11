@@ -1,0 +1,34 @@
+# sliced from game/item_8001B95C.s (.text 0x8001BCF4-0x8001BD4C)
+.include "macros.inc"
+.file "item_800195BC.s"
+.text
+.balign 4
+
+# .text:0x2738 | 0x8001BCF4 | size: 0x58
+.fn fn_8001BCF4, global
+/* 8001BCF4 00018C54  94 21 FF F0 */	stwu r1, -0x10(r1)
+/* 8001BCF8 00018C58  7C 08 02 A6 */	mflr r0
+/* 8001BCFC 00018C5C  90 01 00 14 */	stw r0, 0x14(r1)
+/* 8001BD00 00018C60  93 E1 00 0C */	stw r31, 0xc(r1)
+/* 8001BD04 00018C64  7C 7F 1B 78 */	mr r31, r3
+/* 8001BD08 00018C68  88 03 00 05 */	lbz r0, 0x5(r3)
+/* 8001BD0C 00018C6C  54 04 06 BF */	clrlwi. r4, r0, 26
+/* 8001BD10 00018C70  41 82 00 28 */	beq .L_8001BD38
+/* 8001BD14 00018C74  3C A0 80 27 */	lis r5, lbl_80268820@ha
+/* 8001BD18 00018C78  3C 60 80 32 */	lis r3, lbl_803206EC@ha
+/* 8001BD1C 00018C7C  38 A5 88 20 */	addi r5, r5, lbl_80268820@l
+/* 8001BD20 00018C80  38 63 06 EC */	addi r3, r3, lbl_803206EC@l
+/* 8001BD24 00018C84  38 A5 00 3B */	addi r5, r5, 0x3b
+/* 8001BD28 00018C88  48 0A 71 D1 */	bl fn_800C2EF8
+/* 8001BD2C 00018C8C  88 1F 00 05 */	lbz r0, 0x5(r31)
+/* 8001BD30 00018C90  50 60 06 BE */	rlwimi r0, r3, 0, 26, 31
+/* 8001BD34 00018C94  98 1F 00 05 */	stb r0, 0x5(r31)
+.L_8001BD38:
+/* 8001BD38 00018C98  80 01 00 14 */	lwz r0, 0x14(r1)
+/* 8001BD3C 00018C9C  83 E1 00 0C */	lwz r31, 0xc(r1)
+/* 8001BD40 00018CA0  7C 08 03 A6 */	mtlr r0
+/* 8001BD44 00018CA4  38 21 00 10 */	addi r1, r1, 0x10
+/* 8001BD48 00018CA8  4E 80 00 20 */	blr
+.endfn fn_8001BCF4
+
+# sliced fn_8001BD4C (.text 0x8001BD4C-0x8001BDC8) -> game/fn_8001BD4C.c

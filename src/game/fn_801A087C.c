@@ -1,0 +1,49 @@
+/* fn_801A087C (208B, .text 0x801A087C-0x801A094C) carved from
+   game/monster_801A06EC.s. Twin of fn_801A094C (that tail is
+   fn_80183B24(entry, p)): the lbl_80367110 bit-0 guard (clrlwi. 31),
+   the lbl_802B14E4[(arg0&0xFF)-1] self-lookup behind the 0x188
+   guard, the fn_80127C48/fn_800C0658 lazy init under
+   fn_8000C0C0(lbl_80296FA8), tail fn_80183AB4(entry, 4, -1, -1, p)
+   with p in the fifth slot (r7), return 1. */
+
+extern int lbl_80367110;
+extern unsigned char lbl_80296FA8[];
+extern void* fn_8000C0C0(void*);
+extern void* fn_80127C48(void);
+extern int fn_800C0658(void);
+extern void* fn_8000CAF0(void*, int);
+extern void fn_80183AB4(void*, int, int, int, void*);
+typedef struct Entry {
+    unsigned char pad[0x188];
+    unsigned int field188;
+    unsigned char pad2[0x280 - 0x18C];
+} Entry;
+extern Entry lbl_802B14E4[0x9F];
+
+static inline unsigned char* initp(void) {
+    unsigned int q = (unsigned int)fn_80127C48();
+
+    if (q == 0) {
+        q = fn_800C0658();
+    }
+    return fn_8000CAF0(lbl_80296FA8, (int)q);
+}
+
+int fn_801A087C(int arg0) {
+    Entry* entry;
+    unsigned char idx;
+    unsigned char* p;
+
+    if (lbl_80367110 & 1) {
+        return 0;
+    }
+    idx = (unsigned char)arg0;
+    entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+    if (entry == 0 || entry->field188 == 0) {
+        return 0;
+    }
+    p = fn_8000C0C0(lbl_80296FA8);
+    p = p != 0 ? p : initp();
+    fn_80183AB4(entry, 4, -1, -1, p);
+    return 1;
+}
