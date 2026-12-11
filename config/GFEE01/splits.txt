@@ -6570,7 +6570,19 @@ game/fn_80164BB0.c:
 	.text       start:0x80164BB0 end:0x80164BF0
 
 game/monster_80164BF0.s:
-	.text       start:0x80164BF0 end:0x801650DC
+	.text       start:0x80164BF0 end:0x80164CAC
+
+game/fn_80164CAC.c:
+	.text       start:0x80164CAC end:0x80164D24
+
+game/fn_80164D24.c:
+	.text       start:0x80164D24 end:0x80164D9C
+
+game/monster_80164D9C.s:
+	.text       start:0x80164D9C end:0x80164FBC
+
+game/fn_80164FBC.c:
+	.text       start:0x80164FBC end:0x801650DC
 
 game/fn_801650DC.c:
 	.text       start:0x801650DC end:0x80165100
