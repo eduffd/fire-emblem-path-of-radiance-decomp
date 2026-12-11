@@ -6564,7 +6564,13 @@ game/fn_80164A48.c:
 	.text       start:0x80164A48 end:0x80164A74
 
 game/monster_80164A48.s:
-	.text       start:0x80164A74 end:0x801650DC
+	.text       start:0x80164A74 end:0x80164BB0
+
+game/fn_80164BB0.c:
+	.text       start:0x80164BB0 end:0x80164BF0
+
+game/monster_80164BF0.s:
+	.text       start:0x80164BF0 end:0x801650DC
 
 game/fn_801650DC.c:
 	.text       start:0x801650DC end:0x80165100
