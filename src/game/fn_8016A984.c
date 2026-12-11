@@ -1,0 +1,24 @@
+/* fn_8016A984 (80B, .text 0x8016A984-0x8016A9D4) carved from
+   game/monster_8016A8C4.s. Flag probe + find/remove pair: clrlwi. 24 tests
+   the low byte of fn_80166D8C(lbl_80330D68) (the item_80025440_band.c
+   fn_80025440 idiom); nonzero returns 0x40, else fn_8000C0C0(&lbl_80293D8C)
+   + fn_8000C070(p, 0xc) and returns 8. Branch-when-false layout: beq jumps
+   to the else block, then-branch (li 0x40; b end) falls through first. */
+
+extern char lbl_80330D68[];
+extern unsigned char lbl_80293D8C[];
+
+extern int fn_80166D8C(void*);
+extern void* fn_8000C0C0(void*);
+extern void fn_8000C070(void*, int);
+
+int fn_8016A984(void) {
+    void* p;
+
+    if ((fn_80166D8C(lbl_80330D68) & 0xFF) != 0) {
+        return 0x40;
+    }
+    p = fn_8000C0C0(&lbl_80293D8C);
+    fn_8000C070(p, 0xc);
+    return 8;
+}
