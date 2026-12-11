@@ -2,9 +2,12 @@
  * fn_8011D4C8 (292B, .text 0x8011D4C8-0x8011D5EC) near-miss kit.
  * Carved out of game/monster_8011D484.s; NOT registered in configure.py.
  *
- * STATUS: 292B obj vs 292B dol — size exact, structurally complete, 70 of 73
- * words aligned. Every remaining difference is three words in loop 1's
- * preheader (wall C below) plus reloc-masked slots.
+ * STATUS: 292B obj vs 292B dol — size exact, structurally complete, 66 of 73
+ * words aligned (23 raw differing words, 16 of them reloc slots). The 7 real
+ * word diffs are the three in loop 1's preheader (wall C below) plus a tail
+ * register-colour quartet (wall D below, measured 2026-12-10, FIED-13-D3).
+ * The earlier "70 of 73, three words only" claim in this header did not hold
+ * under the o2dol --diff probe; wall D was present in the kit all along.
  *
  * WALL A — SOLVED this session (dead-store elimination of a dead RMW).
  *   The DOL keeps `lhz / rlwinm 25,23 / sth` for `lbl_80367A58 &= ~0x80;`
@@ -52,6 +55,47 @@
  * before the zero. Nothing in the tried set creates one; a `volatile` int
  * counter or an asm-barriered counter init are the obvious candidates, and
  * both risk changing the counter's own materialisation.
+ *
+ * WALL D — OPEN (tail register colour: read r0 vs DOL r4, FIED-13-D3).
+ *   DOL tail:  +0xe8 lwz r4,lbl_80367110 / +0xec li r0,0 / +0xf0 sth r0,A58 /
+ *              +0xf4 mr r3,r31 / +0xf8 rlwinm r0,r4,0,31,29 / +0xfc stw r0.
+ *   Object:    the read lands in r0 and the A58 zero store is pushed to r3
+ *              (li r3,0 / sth r3), so the rlwinm reads r0 in place.
+ *   Mechanism: one root cause with a cascade (same shape row 1779 recorded).
+ *   The read temp must survive the mr r3,r31 arg setup, so r3 is excluded;
+ *   whichever of {read temp, A58 zero constant} is allocated first wins r0
+ *   and pushes the other down. In the DOL the zero won r0; in every spelling
+ *   here the read won r0. The zero is an anonymous rematerializable constant
+ *   (scheduler materialisation, post-RA) in this spelling, so the read — a
+ *   real RA unit — always beats it. Making the read a named local does not
+ *   help: it is single-use and coalesces back into the anonymous temp.
+ *
+ *   MEASURED INVARIANT (9 further shapes, all byte-identical in the 7 diff
+ *   words; probes under game cflags, wibo GC/2.7):
+ *     - v1 named-local read-first (`var = lbl_80367110;` before the A58=0
+ *       store, `lbl_80367110 = var & ~0x2;`) — coalesces, r0 again
+ *     - v2/v3 counter init hoisted above the early-out call — REGRESSES:
+ *       li r29,0 schedules before the bl fn_8000C0C0, layout shifts, 10 diffs
+ *     - v4 comma walker-first (`for (p = tbl, i = 0; ...)`) — 15 raw diffs
+ *     - v5 named zero variable per loop (`z = 0` in the comma, `p[13] = z`)
+ *       — z coalesces away, loop zero stays li r30,0, wall C unchanged
+ *     - v6 register-qualified read temp — unchanged
+ *     - v7 block-scoped read temp — unchanged
+ *     - v8 volatile-cast RMW on lbl_80367110 itself — unchanged
+ *     - v9 volatile-QUALIFIED GLOBAL lbl_80367A58 (and plain `&= ~0x80`
+ *       RMW) — unchanged, every A58 access identical
+ *     - per-object `-opt level=4,peep,schedule,nocse` — inert here (23 raw
+ *       unchanged), unlike the row-1734 CSE walls
+ *   Precedent checked: landed fn_80120CE0.o carries the same
+ *   `lbl_80367110 = lbl_80367110 & ~0x2` RMW with the read in r0 — anonymous
+ *   RMW temps get r0 normally; the DOL's r4 here is the anomaly.
+ *
+ *   NEXT LEVERS (untested): find a spelling that makes the A58 zero a real
+ *   RA unit allocated before the read temp (its live range currently starts
+ *   at the scheduler's li, post-RA). Candidates: a store spelling that forces
+ *   early constant materialisation, or a two-use read temp whose second use
+ *   dies without adding a word. Wall C's dependency lever still has no
+ *   honest source form found.
  *
  * Layout facts carried over from src/game/monster_8011DCDC_nearmiss.c:
  *   lbl_80367A5C is void*, lbl_80367110 is s32, lbl_80367A58 is unsigned short.
