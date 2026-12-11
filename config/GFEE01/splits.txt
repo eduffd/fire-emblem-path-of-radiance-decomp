@@ -8651,8 +8651,23 @@ game/fn_80201174.c:
 game/fn_80201188.c:
 	.text       start:0x80201188 end:0x8020119C
 
-game/monster_80201174.s:
-	.text       start:0x8020119C end:0x802015A0
+game/fn_8020119C.c:
+	.text       start:0x8020119C end:0x802011D0
+
+game/fn_802011D0.c:
+	.text       start:0x802011D0 end:0x80201228
+
+game/fn_80201228.c:
+	.text       start:0x80201228 end:0x8020127C
+
+game/monster_8020127C.s:
+	.text       start:0x8020127C end:0x80201290
+
+game/fn_80201290.c:
+	.text       start:0x80201290 end:0x80201328
+
+game/monster_80201328.s:
+	.text       start:0x80201328 end:0x802015A0
 
 game/fn_802015A0.c:
 	.text       start:0x802015A0 end:0x802015A4
