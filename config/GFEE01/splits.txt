@@ -3210,12 +3210,14 @@ game/monster_800B2928.s:
 game/monster_800B2CCC_band.c:
 	.text       start:0x800B2CCC end:0x800B3490
 
-
 game/fn_800B3490.c:
 	.text       start:0x800B3490 end:0x800B34B0
 
 game/monster_800B34B0.s:
-	.text       start:0x800B34B0 end:0x800B3F8C
+	.text       start:0x800B34B0 end:0x800B36D8
+
+game/fn_800B36D8.c:
+	.text       start:0x800B36D8 end:0x800B3F8C
 
 game/fn_800B3F8C.c:
 	.text       start:0x800B3F8C end:0x800B4060
