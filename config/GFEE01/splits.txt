@@ -3105,8 +3105,11 @@ game/fn_800ADB74.c:
 game/monster_800ADC9C_band.c:
 	.text       start:0x800ADC9C end:0x800ADDBC
 
+game/fn_800ADDBC.c:
+	.text       start:0x800ADDBC end:0x800ADEB0
+
 game/monster_800ADA4C.s:
-	.text       start:0x800ADDBC end:0x800AE0D4
+	.text       start:0x800ADEB0 end:0x800AE0D4
 
 game/fn_800AE0D4.c:
 	.text       start:0x800AE0D4 end:0x800AE1FC
