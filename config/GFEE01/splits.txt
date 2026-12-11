@@ -8500,7 +8500,7 @@ game/monster_801F20F0.s:
 game/monster_801F20F0_p2.c:
 	.text       start:0x801F2DB4 end:0x801F2E08
 
-game/monster_801F20F0_p3.s:
+game/fn_801F2E08.c:
 	.text       start:0x801F2E08 end:0x801F31D0
 
 game/801F31D0_band.c:
