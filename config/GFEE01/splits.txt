@@ -276,8 +276,23 @@ game/render_8000CD88.s:
 game/fn_80010FF0.c:
 	.text       start:0x80010FF0 end:0x80011010
 
+game/fn_80011010.c:
+	.text       start:0x80011010 end:0x800110B8
+
 game/render_80011010.s:
-	.text       start:0x80011010 end:0x800113B4
+	.text       start:0x800110B8 end:0x800111FC
+
+game/fn_800111FC.c:
+	.text       start:0x800111FC end:0x80011264
+
+game/render_80011264.s:
+	.text       start:0x80011264 end:0x8001131C
+
+game/fn_8001131C.c:
+	.text       start:0x8001131C end:0x80011368
+
+game/fn_80011368.c:
+	.text       start:0x80011368 end:0x800113B4
 
 game/fn_800113B4.c:
 	.text       start:0x800113B4 end:0x800113BC
