@@ -255,7 +255,7 @@ game/fn_8000C188.c:
 game/fn_8000C194.c:
 	.text       start:0x8000C194 end:0x8000C1CC
 
-game/render_8000C194.s:
+game/fn_8000C1CC.c:
 	.text       start:0x8000C1CC end:0x8000C510
 
 game/8000C510_band.c:
