@@ -333,6 +333,33 @@ def _eol_case(tmp: Path) -> tuple[bool, str]:
                   "and an exit (the 50223f9f class, both directions)")
 
 
+def _eol_mixed_case(tmp: Path) -> tuple[bool, str]:
+    """A CRLF-majority store whose tail ended bare LF joins on the tail.
+
+    cite's append once joined on the majority EOL instead of the tail's
+    actual terminator: the stray CR created a CR-only debris line and
+    shifted the row-N = line-N identity (the row-2000 incident, named in
+    its evidence column). The appended row must join on the ending the
+    tail already uses."""
+    root = _root(tmp, "eol-mixed")
+    dp = root / "DECISIONS.tsv"
+    body = dp.read_bytes().replace(b"\n", b"\r\n")
+    # rewrite the store as CRLF rows but end the tail line with a bare LF
+    dp.write_bytes(body[:-2] + b"\n")
+    num, dtext = cite.append(root, "a row on a mixed-EOL log", "why", "ev")
+    if num != 4:
+        return False, f"RED  eol-mixed: row {num}, expected 4"
+    if dtext.endswith("\r\n"):
+        return False, "RED  eol-mixed: the append joined on the majority EOL"
+    if dtext.encode("utf-8")[-3:] != b"\t\n" and not dtext.endswith("\n"):
+        return False, "RED  eol-mixed: the appended row lacks a bare-LF tail"
+    rows = _load_rows(dtext)
+    if len(rows) != 3:
+        return False, f"RED  eol-mixed: {len(rows)} rows parsed, expected 3"
+    return True, ("ok   eol-mixed: a CRLF-majority store with a bare-LF tail "
+                  "joins the appended row on the tail's ending (row-2000 class)")
+
+
 def _unpark_case(tmp: Path) -> tuple[bool, str]:
     root = _root(tmp, "unpark", parked=True)
     dp = root / "DECISIONS.tsv"
@@ -733,7 +760,7 @@ def run() -> int:
                      _mark_case, _mark_refusal_case,
                      _mark_nonuniform_case, _mark_dead_entry_case,
                      _propose_case,
-                     _eol_case, _grammar_case):
+                     _eol_case, _eol_mixed_case, _grammar_case):
             good, text = case(tmp)
             ok = ok and good
             lines.append(text)

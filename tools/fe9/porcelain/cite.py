@@ -98,7 +98,15 @@ def _read_store(path: Path) -> str:
 
 
 def _eol(text: str) -> str:
-    """The line ending the file already uses, so an appended line matches it."""
+    """The line ending the file's tail already uses, so an appended line
+    matches it. The majority EOL is the default only when the text has no
+    trailing terminator: a CRLF-majority store whose tail ended bare LF
+    must not gain a stray CR (a mixed append creates a CR-only debris line
+    and shifts the row-N = line-N identity; the row-2000 incident)."""
+    if text.endswith("\r\n"):
+        return "\r\n"
+    if text.endswith("\n"):
+        return "\n"
     return "\r\n" if "\r\n" in text else "\n"
 
 
