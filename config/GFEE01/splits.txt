@@ -6668,8 +6668,20 @@ game/monster_8016A834.s:
 game/fn_8016A8B4.c:
 	.text       start:0x8016A8B4 end:0x8016A8C4
 
+game/fn_8016A8C4.c:
+	.text       start:0x8016A8C4 end:0x8016A918
+
+game/fn_8016A918.c:
+	.text       start:0x8016A918 end:0x8016A984
+
+game/fn_8016A984.c:
+	.text       start:0x8016A984 end:0x8016A9D4
+
 game/monster_8016A8C4.s:
-	.text       start:0x8016A8C4 end:0x8016ABDC
+	.text       start:0x8016A9D4 end:0x8016ABB0
+
+game/fn_8016ABB0.c:
+	.text       start:0x8016ABB0 end:0x8016ABDC
 
 game/fn_8016ABDC.c:
 	.text       start:0x8016ABDC end:0x8016ABEC
