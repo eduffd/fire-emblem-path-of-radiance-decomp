@@ -153,10 +153,6 @@
 /* 80144D70 00141CD0  4E 80 00 20 */	blr
 .endfn fn_80144B60
 
-# .text:0x12574 | 0x80144D74 | size: 0x8
-.fn fn_80144D74, global
-/* 80144D74 00141CD4  38 63 00 04 */	addi r3, r3, 0x4
-/* 80144D78 00141CD8  4E 80 00 20 */	blr
-.endfn fn_80144D74
+# sliced fn_80144D74 (.text 0x80144D74-0x80144D7C) -> game/fn_80144D74.c
 
 # sliced fn_80144D7C (.text 0x80144D7C-0x80144D80) -> game/fn_80144D7C.c
