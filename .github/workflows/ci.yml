@@ -225,7 +225,10 @@ jobs:
           out_dir, wheel_dir = sys.argv[1], sys.argv[2]
           whl = glob.glob(os.path.join(wheel_dir, "ninja-*.whl"))[0]
           with zipfile.ZipFile(whl) as z:
-              names = [n for n in z.namelist() if n.endswith("data/bin/ninja")]
+              # The wheel carries the binary as a data-scripts entry:
+              # ninja-<version>.data/scripts/ninja (verified against the
+              # manylinux2014_aarch64 wheel locally, 2026-12-12).
+              names = [n for n in z.namelist() if n.endswith("scripts/ninja")]
               assert names, "no ninja binary in wheel " + whl
               z.extract(names[0], os.path.join(out_dir, "x"))
           dst = os.path.join(out_dir, "ninja")
