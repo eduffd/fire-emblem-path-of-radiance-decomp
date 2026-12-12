@@ -5,18 +5,20 @@
 
 extern void fn_802601EC(void);
 extern u8 lbl_8034CBB4;
+extern unsigned char lbl_802A1E10;
+extern unsigned char lbl_8035D118;
 
 asm void fn_80260B30(void)
 {
     nofralloc
 stwu r1, -0x10(r1)
 mflr r0
-lis r7, -0x7fca
-lis r9, -0x7fd6
+lis r7, lbl_8035D118@ha
+lis r9, lbl_802A1E10@ha
 stw r0, 0x14(r1)
-addi r0, r7, -0x2ee8
+addi r0, r7, lbl_8035D118@l
 rlwinm r8, r6, 6, 0x12, 0x19
-addi r7, r9, 0x1e10
+addi r7, r9, lbl_802A1E10@l
 rlwinm r10, r4, 2, 0x16, 0x1d
 clrlwi r11, r4, 0x18
 add r9, r0, r8
@@ -34,9 +36,9 @@ L_80260b84:
 cmplwi r4, 0
 beq L_80260bb4
 clrlwi r0, r3, 0x18
-lis r3, -0x7fcb
+lis r3, lbl_8034CBB4@ha
 mulli r7, r0, 0x90
-addi r4, r3, -0x344c
+addi r4, r3, lbl_8034CBB4@l
 li r3, 0
 mulli r0, r11, 0x24
 add r4, r4, r7
