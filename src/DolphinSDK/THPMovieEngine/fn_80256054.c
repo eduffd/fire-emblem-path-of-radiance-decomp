@@ -5,6 +5,7 @@
 
 extern void fn_8026171C(void);
 extern u8 lbl_80359710;
+extern unsigned char lbl_80368A4C;
 
 asm void fn_80256054(void)
 {
@@ -72,7 +73,7 @@ sthx r11, r7, r10
 b L_80256144
 L_8025613c:
 lhz r7, 0(r12)
-sth r7, -0x6354(r13)
+sth r7, lbl_80368A4C
 L_80256144:
 lhz r7, 0(r12)
 cmplwi r7, 0xffff
@@ -101,7 +102,7 @@ addi r5, r5, 0x800
 stbx r0, r5, r8
 b L_8025626c
 L_802561a4:
-lhz r9, -0x6354(r13)
+lhz r9, lbl_80368A4C
 cmplwi r9, 0xffff
 beq L_8025624c
 cmpw r7, r9
@@ -145,13 +146,13 @@ addi r8, r8, 2
 sthx r5, r8, r10
 rlwinm r5, r9, 2, 0xe, 0x1d
 sthx r7, r8, r5
-sth r7, -0x6354(r13)
+sth r7, lbl_80368A4C
 b L_8025626c
 L_8025624c:
 lis r8, 1
 slwi r9, r7, 2
 addi r5, r5, 0xa00
-sth r7, -0x6354(r13)
+sth r7, lbl_80368A4C
 addi r8, r8, -1
 sthx r8, r5, r9
 add r5, r5, r9

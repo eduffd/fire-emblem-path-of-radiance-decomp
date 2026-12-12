@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         extern_idx = [i for i, ln in enumerate(lines) if ln.startswith("extern ")]
         idx = max(extern_idx) if extern_idx else -1
         lines[idx + 1 : idx + 1] = decls
-    with open(src, "w", newline="") as f:
+    with open(src, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + "\n")
     print(f"applied {len(edits)} edits, {len(decls)} externs")
     return 0

@@ -7,21 +7,28 @@ extern void fn_8024C5CC(void);
 extern void fn_802554A4(void);
 extern void fn_80255B20(void);
 extern void fn_802618E4(void);
+extern unsigned char lbl_80359710;
+extern unsigned char lbl_803689A8;
+extern unsigned char lbl_80368A4C;
+extern unsigned char lbl_80368A4E;
+extern unsigned char lbl_80368A4F;
+extern unsigned char lbl_80368A50;
+extern unsigned char lbl_80368A51;
 
 asm void fn_80256FF0(void)
 {
     nofralloc
 stwu r1, -0x20(r1)
 mflr r0
-lis r4, -0x7fca
+lis r4, lbl_80359710@ha
 stw r0, 0x24(r1)
 stw r31, 0x1c(r1)
-addi r31, r4, -0x68f0
+addi r31, r4, lbl_80359710@l
 stw r30, 0x18(r1)
 stw r29, 0x14(r1)
 mr r29, r3
 mulli r0, r29, 0x458
-lwz r3, -0x63f8(r13)
+lwz r3, lbl_803689A8
 add r30, r3, r0
 lwz r0, 0x34(r30)
 cmplwi r0, 0
@@ -89,7 +96,7 @@ sthx r5, r4, r0
 b L_8025711c
 L_80257114:
 lhz r0, 0(r6)
-sth r0, -0x6354(r13)
+sth r0, lbl_80368A4C
 L_8025711c:
 lhz r0, 0(r6)
 cmplwi r0, 0xffff
@@ -114,13 +121,13 @@ add r5, r5, r0
 lhz r0, 2(r5)
 cmplwi r0, 0
 bne L_802571e4
-lbz r0, -0x634f(r13)
+lbz r0, lbl_80368A51
 li r3, 1
 sth r3, 2(r5)
 cmplwi r0, 0xff
 beq L_802571a8
 li r0, 0xff
-lbz r4, -0x6350(r13)
+lbz r4, lbl_80368A50
 stb r0, 1(r5)
 addi r3, r31, 0xe00
 slwi r0, r4, 2
@@ -130,22 +137,22 @@ stb r6, 1(r3)
 b L_802571b8
 L_802571a8:
 li r0, 0xff
-stb r6, -0x634f(r13)
+stb r6, lbl_80368A51
 stb r0, 1(r5)
 stb r0, 0(r5)
 L_802571b8:
-stb r6, -0x6350(r13)
+stb r6, lbl_80368A50
 lbz r0, 0x11d(r30)
 cmplwi r0, 0
 beq L_802571d8
-lbz r3, -0x6351(r13)
+lbz r3, lbl_80368A4F
 addi r0, r3, -1
-stb r0, -0x6351(r13)
+stb r0, lbl_80368A4F
 b L_802571e4
 L_802571d8:
-lbz r3, -0x6352(r13)
+lbz r3, lbl_80368A4E
 addi r0, r3, -1
-stb r0, -0x6352(r13)
+stb r0, lbl_80368A4E
 L_802571e4:
 li r0, -1
 stw r0, 0xf4(r30)
