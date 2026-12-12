@@ -4,13 +4,16 @@
 #include <dolphin/types.h>
 
 extern u8 lbl_8035BF18;
+extern unsigned char lbl_8035C918;
+extern unsigned char lbl_80368AAD;
+extern unsigned char lbl_80368AAE;
 
 asm void fn_8025DAA0(void)
 {
     nofralloc
-lbz r6, -0x62f2(r13)
-lis r4, -0x7fca
-addi r5, r4, -0x40e8
+lbz r6, lbl_80368AAE
+lis r4, lbl_8035BF18@ha
+addi r5, r4, lbl_8035BF18@l
 li r9, 0
 mtctr r6
 cmpwi r6, 0
@@ -31,9 +34,9 @@ bne L_8025daf0
 li r3, 0
 blr
 L_8025daf0:
-lis r5, -0x7fca
-lbz r4, -0x62f2(r13)
-addi r6, r5, -0x40e8
+lis r5, lbl_8035BF18@ha
+lbz r4, lbl_80368AAE
+addi r6, r5, lbl_8035BF18@l
 slwi r8, r9, 4
 add r5, r6, r8
 li r7, 0
@@ -43,9 +46,9 @@ stw r7, 8(r5)
 sth r7, 0xc(r5)
 lwz r4, 0x3c(r3)
 stwx r4, r6, r8
-stb r0, -0x62f2(r13)
+stb r0, lbl_80368AAE
 L_8025db24:
-lbz r5, -0x62f3(r13)
+lbz r5, lbl_80368AAD
 cmplwi r5, 0x40
 bne L_8025db38
 li r3, 0
@@ -70,24 +73,24 @@ lwz r6, 0(r8)
 cmplwi r6, 0
 bne L_8025db5c
 L_8025db78:
-lis r4, -0x7fca
+lis r4, lbl_8035C918@ha
 rlwinm r5, r5, 5, 0x13, 0x1a
-addi r0, r4, -0x36e8
+addi r0, r4, lbl_8035C918@l
 add r4, r0, r5
 stw r6, 0(r4)
 stw r4, 0(r8)
 b L_8025dbac
 L_8025db94:
-lis r4, -0x7fca
+lis r4, lbl_8035C918@ha
 rlwinm r5, r5, 5, 0x13, 0x1a
-addi r0, r4, -0x36e8
+addi r0, r4, lbl_8035C918@l
 add r4, r0, r5
 stw r6, 0(r4)
 stw r4, 0(r7)
 L_8025dbac:
-lbz r4, -0x62f3(r13)
-lis r5, -0x7fca
-addi r7, r5, -0x36e8
+lbz r4, lbl_80368AAD
+lis r5, lbl_8035C918@ha
+addi r7, r5, lbl_8035C918@l
 slwi r5, r4, 5
 rlwinm r0, r4, 5, 0x13, 0x1a
 add r6, r7, r5
@@ -100,7 +103,7 @@ stfs f6, 0x18(r6)
 stfs f2, 8(r6)
 stfs f3, 0xc(r6)
 stfs f4, 0x10(r6)
-stb r5, -0x62f3(r13)
+stb r5, lbl_80368AAD
 stfs f1, 4(r4)
 blr
 }
