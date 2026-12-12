@@ -48,6 +48,24 @@ Row-share convention: lane rows carry the branch-local share as of their
 writing (B 24.31%, D 24.28%); the post-merge share on main lives in each
 merge commit body — final 25.32% (635,132 B), 2,937 exact units.
 
+Wave note 2026-12-12 (FIED-16): wave 3 — four timeboxed boundary probes
+against the campaign's named walls. One landing: render_80011264 as
+C++ vcall (184B; the row-1735 first-word-hoist wall was an
+asm-block-idiom artifact — mwcc's scheduler treats asm{} words as
+opaque, -lang=c++ gives the vtable loads memory semantics; both fns
+byte-exact on the first spelling). Three measured negatives with
+mechanisms named: fn_8024C97C parked at sda21-requires-c-body (the
+C-codegen half exists — scalar extern + address-of emits the DOL's
+li+EMB_SDA21 — but is unreachable from the asm-in-C shape; next lever
+whole-unit asm->C), fn_8025785C definition-starved (lbl_8036C270 is
+declaration-only, its bytes an anonymous literal in landed
+mov_80257820.c's tile; the one-line lever is row-2109-assigned),
+fn_80253F6C structurally walled (asm fixes the 82-case dispatch, C
+fixes the 50 SDA sites; no single source form covers both). Campaign
+state: 25.32% (635,316 B), 2,938 exact / 27 partial — the non-walled
+pool is exhausted; the remainder sits behind measured walls with named
+unblock paths.
+
 ## How progress is measured
 
 The project metric is the C/C++ predicate share, NOT objdiff's overall
