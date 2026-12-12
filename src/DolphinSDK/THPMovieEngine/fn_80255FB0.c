@@ -1,3 +1,4 @@
+extern unsigned char lbl_80368A44;
 /* fn_80255FB0: transcribed whole-function asm from the verified .s claim
  * (asm->C language-share conversion). */
 
@@ -9,7 +10,7 @@ asm void fn_80255FB0(void)
 addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_80255ff8
-lwz r4, -0x635c(r13)
+lwz r4, lbl_80368A44
 b L_80255fdc
 L_80255fc4:
 lwz r0, 8(r4)
