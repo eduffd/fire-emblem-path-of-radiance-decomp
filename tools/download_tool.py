@@ -98,6 +98,31 @@ TOOLS: Dict[str, Callable[[str], str]] = {
 }
 
 
+def _tag_sidecar(output: Path) -> Path:
+    return output.with_name(output.name + ".tag")
+
+
+def _already_downloaded(output: Path, tag: str) -> bool:
+    """True when output exists and its .tag sidecar records this tag.
+    A checkout stamps download_tool.py with "now", newer than the tool
+    binaries, so the ninja recipe runs again on every fresh worktree;
+    with a matching sidecar the recipe skips the download instead of
+    rewriting the binaries (which would re-dirty every edge downstream
+    of the shared build/tools)."""
+    if not output.exists():
+        return False
+    try:
+        with open(_tag_sidecar(output), encoding="utf-8", newline="") as f:
+            return f.read().strip() == tag
+    except OSError:
+        return False
+
+
+def _record_tag(output: Path, tag: str) -> None:
+    with open(_tag_sidecar(output), "w", encoding="utf-8", newline="") as f:
+        f.write(tag + "\n")
+
+
 def download(url, response, output) -> None:
     if url.endswith(".zip"):
         data = io.BytesIO(response.read())
@@ -151,11 +176,21 @@ def main() -> None:
         and platform.system() == "Linux"
         and platform.machine() == "aarch64"
     ):
-        wibo_linux_aarch64(args.tag, Path(args.output))
+        output = Path(args.output)
+        if _already_downloaded(output, args.tag) and (
+            output.parent / "wibo-x86_64"
+        ).exists():
+            print(f"Keeping {output} (tag {args.tag} sidecar matches)")
+            return
+        wibo_linux_aarch64(args.tag, output)
+        _record_tag(output, args.tag)
         return
 
     url = TOOLS[args.tool](args.tag)
     output = Path(args.output)
+    if _already_downloaded(output, args.tag):
+        print(f"Keeping {output} (tag {args.tag} sidecar matches)")
+        return
 
     print(f"Downloading {url} to {output}")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -178,6 +213,8 @@ def main() -> None:
             req, context=ssl.create_default_context(cafile=certifi.where())
         ) as response:
             download(url, response, output)
+
+    _record_tag(output, args.tag)
 
 
 if __name__ == "__main__":

@@ -200,6 +200,115 @@ def warm(root: Path) -> None:
             refuse(f"warm build failed at {label}:\n{out[-2000:]}")
 
 
+_WARM_STATE = ("build/GFEE01/config.json", ".ninja_log", ".ninja_deps")
+
+
+def _warm_candidates(root: Path, base_sha: str, skip: Path) -> list[Path]:
+    """Warm-state source candidates, in order: the main checkout, then
+    fleet worktrees whose record names this exact base_sha (records narrow
+    the field; HEAD is checked live, by the caller)."""
+    cands: list[Path] = []
+    if skip != root and all((root / p).exists() for p in _WARM_STATE):
+        cands.append(root)
+    for rec_path in sorted((root / FLEET).glob(f"*/{RECORD}")):
+        wt = rec_path.parent
+        if wt == skip or not all((wt / p).exists() for p in _WARM_STATE):
+            continue
+        rec = _read_record(wt)
+        if rec and rec.get("base_sha") == base_sha:
+            cands.append(wt)
+    return cands
+
+
+def _is_warm_source(src: Path, base_sha: str) -> bool:
+    """A source qualifies iff its tree is clean at base_sha and its build
+    is current for it: `ninja -n` shows no dirty edge except PROGRESS, the
+    one tolerated edge (the `progress` output file never exists, so it is
+    always dirty; any other edge would make the clone rebuild on arrival)."""
+    rc, out = sh(["git", "-C", src, "status", "--porcelain",
+                  "--untracked-files=no"])
+    if rc != 0 or out.strip():
+        return False
+    rc, out = sh(["git", "-C", src, "rev-parse", "HEAD"])
+    if rc != 0 or out.strip() != base_sha:
+        return False
+    rc, out = sh(["ninja", "-n"], cwd=src)
+    if rc != 0:
+        return False
+    lines = out.splitlines()
+    if not lines:
+        return False  # empty output is not a clean build (review N1)
+    for line in lines:
+        if line == "ninja: no work to do.":
+            continue
+        m = re.match(r"^\[\d+/\d+\] (.+)$", line)
+        if not m or m.group(1) != "PROGRESS":
+            return False
+    return True
+
+
+def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
+    """APFS-clone the first qualifying source's build/GFEE01 and the two
+    ninja state files into the fresh worktree, then normalize every tracked
+    file's mtime to the source's (ninja restats on mtime). Any unexpected
+    state raises and _try_clone_warm swallows it. Returns the source
+    cloned from, or None when nothing was cloned."""
+    # The checkout must BE base_sha: `new` on a lost directory whose branch
+    # still exists checks out the branch tip and ignores `base` (review B1),
+    # so the resolved base_sha can name a different tree. Cloning build
+    # state qualified at base_sha onto that tree would restat clean on
+    # same-size-different-content drift: silently wrong.
+    rc, head = sh(["git", "-C", wt, "rev-parse", "HEAD"])
+    if rc != 0 or head.strip() != base_sha:
+        return
+    for src in _warm_candidates(root, base_sha, wt):
+        if not _is_warm_source(src, base_sha):
+            continue
+        dst_build = wt / "build" / "GFEE01"
+        if dst_build.exists() or (wt / ".ninja_log").exists() \
+                or (wt / ".ninja_deps").exists():
+            return  # something is already here; never clobber
+        (wt / "build").mkdir(exist_ok=True)
+        if sh(["cp", "-c", "-R", str(src / "build" / "GFEE01"),
+               str(dst_build)])[0] != 0:
+            return
+        state: list[Path] = []
+        for name in (".ninja_log", ".ninja_deps"):
+            dest = wt / name
+            if sh(["cp", "-c", str(src / name), str(dest)])[0] != 0:
+                # A torn state is not a fallback: dep-less edges can restat
+                # clean off a lone .ninja_log (review S1). Drop every copied
+                # state file so the warm build rebuilds from scratch.
+                dest.unlink(missing_ok=True)
+                for p in state:
+                    p.unlink(missing_ok=True)
+                return
+            state.append(dest)
+        rc, names = sh(["git", "-C", wt, "ls-files", "-z"])
+        if rc != 0:
+            return
+        for name in names.split("\0"):
+            if not name:
+                continue
+            dst, srcf = wt / name, src / name
+            if not dst.exists() or not srcf.exists():
+                continue
+            st = srcf.stat()
+            os.utime(dst, ns=(st.st_atime_ns, st.st_mtime_ns),
+                     follow_symlinks=False)
+        return src
+
+
+def _try_clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
+    """Best-effort clone of a qualified source's warm build state into the
+    FRESH worktree (darwin/APFS only). No exception escapes; any failure
+    falls back to warm() the hard way. Returns the source cloned from."""
+    try:
+        return _clone_warm(wt, root, base_sha)
+    except Exception:
+        return None
+
+
 def new(name: str, base: str = "HEAD", warm_build: bool = True,
         detach: bool = False, root: Path = ROOT) -> Path:
     if "/" in name or name in ("", ".", ".."):
@@ -245,6 +354,18 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
     if stale_config.exists():
         stale_config.unlink()
         print("  dropped stale build/GFEE01/config.json (regenerates on warm)")
+    # Fresh-tree warm shortcut: APFS-clone a qualified source's build state
+    # (after the stale-config drop above, which would delete the cloned
+    # config.json). The clone itself prints nothing; the brief names the
+    # source it landed from (or that the warm build ran in full).
+    base_sha = _resolve_sha(base, root)
+    cloned_src = None
+    if fresh and warm_build and sys.platform == "darwin" and base_sha:
+        cloned_src = _try_clone_warm(wt, root, base_sha)
+    cloned_from = None
+    if cloned_src is not None:
+        rel = os.path.relpath(cloned_src, root)
+        cloned_from = "main checkout" if rel == "." else rel
     # C5: a warm worktree invites an immediate commit; hooks are not a
     # hint. commits.install is idempotent and prints its own line.
     try:
@@ -256,14 +377,16 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         refuse("could not install commit hooks; run "
                "python3 -m tools.fe9.commits install in the worktree")
     rec = _record(wt, name, branch or "(detached)", base, dump_mode,
-                  _resolve_sha(base, root))
+                  base_sha)
     if warm_build:
         warm(wt)
-    _print_brief(wt, rec, fresh)
+    _print_brief(wt, rec, fresh, cloned_from, warm_build)
     return wt
 
 
-def _print_brief(wt: Path, rec: dict, fresh: bool) -> None:
+def _print_brief(wt: Path, rec: dict, fresh: bool,
+                 cloned_from: str | None = None,
+                 warm_build: bool = True) -> None:
     verb = "created" if fresh else "repaired"
     dump = ("symlinked to the source checkout dump, sha1 "
             f"{rec['dump_sha'][:8]}... verified before link"
@@ -274,6 +397,13 @@ def _print_brief(wt: Path, rec: dict, fresh: bool) -> None:
     print("  build/tools + build/compilers: symlinked "
           "(gate-proven recipe; copy fallback only if wibo rejects them)")
     print("  build/GFEE01: private to this worktree (never share a build dir)")
+    if warm_build:
+        if cloned_from is not None:
+            print(f"  build state: cloned from {cloned_from} "
+                  "(APFS clonefile, ninja-verified source)")
+        else:
+            print("  build state: full warm build "
+                  "(no qualified clone source)")
     print(f"  record: {wt / RECORD}")
     print("  hooks: installed (commit verdicts enforced here; "
           "commits.py owns the mechanism)")
