@@ -44,6 +44,10 @@ whole band (confirmatory parks), the row-225 dance set (fn_8024BCE4/
 (fn_8024800C/9C1C/55FB0/62A0/76DC/DAA0), and targsupp (row-200 dead
 end). Wave 1 merged: 24.15% (605,780 B), 2,904 exact units.
 
+Row-share convention: lane rows carry the branch-local share as of their
+writing (B 24.31%, D 24.28%); the post-merge share on main lives in each
+merge commit body — final 25.32% (635,132 B), 2,937 exact units.
+
 ## How progress is measured
 
 The project metric is the C/C++ predicate share, NOT objdiff's overall
