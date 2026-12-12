@@ -7029,7 +7029,19 @@ game/fn_8017E8A0.c:
 	.text       start:0x8017E8A0 end:0x8017E8C0
 
 game/monster_8017E8C0.s:
-	.text       start:0x8017E8C0 end:0x8017F474
+	.text       start:0x8017E8C0 end:0x8017F040
+
+game/fn_8017F040.c:
+	.text       start:0x8017F040 end:0x8017F098
+
+game/monster_8017F098.s:
+	.text       start:0x8017F098 end:0x8017F1D4
+
+game/fn_8017F1D4.c:
+	.text       start:0x8017F1D4 end:0x8017F1F8
+
+game/monster_8017F1F8.s:
+	.text       start:0x8017F1F8 end:0x8017F474
 
 game/monster_8017F474_band.c:
 	.text       start:0x8017F474 end:0x8017F4B0
