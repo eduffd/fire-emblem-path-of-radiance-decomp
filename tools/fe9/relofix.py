@@ -10,20 +10,25 @@ Provenance: lane A, FIED-14 wave 1 (DECISIONS rows 2060-2067). The recipe
 turned ten byte-exact-at-object-level THP units into objdiff 100.0; the
 operand FORM, not the body shape, was the only mismatch.
 
-Usage (from any worktree, unit relative to src/DolphinSDK/THPMovieEngine/):
-    python3 tools/fe9/relofix.py <unit> [--apply]
-
 Dry run by default; --apply rewrites the source. Externs are declared scalar
 (`extern unsigned char sym;`) — the array form flips the emission to
 R_PPC_ADDR16 at the displacement halfword and links wrong (row 2060).
+
+Usage:
+  python3 -m tools.fe9.relofix <unit> [--apply]
+
+`<unit>` is the name without extension, relative to
+src/DolphinSDK/THPMovieEngine/: fn_80256054, not fn_80256054.c.
 """
 
-import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
-WT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tools.fe9 import cli
+
+WT = str(Path(__file__).resolve().parents[2])
 RE = WT + "/build/binutils/powerpc-eabi-readelf"
 
 
@@ -39,9 +44,15 @@ def relocs(obj):
     return res
 
 
-def main():
-    unit = sys.argv[1]
-    apply_ = "--apply" in sys.argv
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("relofix", __doc__.splitlines()[0])
+    ap.add_argument("unit", help="unit name without extension, relative to "
+                                 "src/DolphinSDK/THPMovieEngine/")
+    ap.add_argument("--apply", action="store_true",
+                    help="rewrite the source (default is a dry run)")
+    args = ap.parse_args(argv)
+    unit, apply_ = args.unit, args.apply
     ref = f"{WT}/build/GFEE01/obj/DolphinSDK/THPMovieEngine/{unit}.o"
     ours = f"{WT}/build/GFEE01/src/DolphinSDK/THPMovieEngine/{unit}.o"
     src = f"{WT}/src/DolphinSDK/THPMovieEngine/{unit}.c"
@@ -138,4 +149,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
