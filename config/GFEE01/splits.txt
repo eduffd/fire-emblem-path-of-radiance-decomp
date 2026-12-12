@@ -7149,7 +7149,7 @@ game/monster_80185830.s:
 game/fn_80186028.c:
 	.text       start:0x80186028 end:0x80186080
 
-game/monster_80186080.s:
+game/monster_80186080.c:
 	.text       start:0x80186080 end:0x801863BC
 
 game/fn_801863BC.c:
@@ -7509,8 +7509,20 @@ game/monster_80195178.s:
 game/fn_80195880.c:
 	.text       start:0x80195880 end:0x8019588C
 
+game/8019588C_band.c:
+	.text       start:0x8019588C end:0x801959FC
+
 game/monster_8019588C.s:
-	.text       start:0x8019588C end:0x80196840
+	.text       start:0x801959FC end:0x80196018
+
+game/fn_80196018.c:
+	.text       start:0x80196018 end:0x80196078
+
+game/monster_80196078.s:
+	.text       start:0x80196078 end:0x80196794
+
+game/80196794_band.c:
+	.text       start:0x80196794 end:0x80196840
 
 game/fn_80196840.c:
 	.text       start:0x80196840 end:0x80196844
