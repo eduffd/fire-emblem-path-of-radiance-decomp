@@ -53,10 +53,10 @@ b L_802516cc
 L_802516e4:
 mulli r0, r10, 0xc
 srwi r6, r5, 0x18
-lis r4, -0x7fd6
+lis r4, lbl_8029F1B0@ha
 slwi r7, r9, 1
 add r0, r0, r9
-addi r5, r4, -0xe50
+addi r5, r4, lbl_8029F1B0@l
 add r0, r6, r0
 sth r0, 0x12e(r3)
 add r4, r5, r7
