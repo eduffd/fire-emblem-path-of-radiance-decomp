@@ -5,6 +5,7 @@
 
 extern void fn_8024A674(void);
 extern void fn_802555A0(void);
+extern unsigned char lbl_803689A8;
 
 asm void fn_8025106C(void)
 {
@@ -72,13 +73,13 @@ cmplwi r0, 0xffff
 stb r4, 0x11c(r31)
 beq L_802511dc
 clrlwi r0, r3, 0x18
-lwz r4, -0x63f8(r13)
+lwz r4, lbl_803689A8
 mulli r6, r0, 0x458
 add r4, r4, r6
 lwz r4, 0xf8(r4)
 lwz r0, 8(r4)
 stw r0, 0x108(r31)
-lwz r0, -0x63f8(r13)
+lwz r0, lbl_803689A8
 lwz r5, 0xf4(r31)
 add r4, r0, r6
 stw r5, 0xf0(r4)
@@ -86,11 +87,11 @@ lwz r5, 0xec(r31)
 addis r0, r5, 1
 cmplwi r0, 0xffff
 beq L_802511b8
-lwz r0, -0x63f8(r13)
+lwz r0, lbl_803689A8
 add r4, r0, r6
 stw r5, 0xec(r4)
 lwz r0, 0xec(r31)
-lwz r4, -0x63f8(r13)
+lwz r4, lbl_803689A8
 clrlwi r0, r0, 0x18
 mulli r0, r0, 0x458
 add r4, r4, r0
@@ -100,7 +101,7 @@ stw r3, 0xec(r31)
 lbz r0, 0x11d(r31)
 cmplwi r0, 0
 beq L_802511e4
-lwz r0, -0x63f8(r13)
+lwz r0, lbl_803689A8
 mr r4, r31
 add r3, r0, r6
 bl fn_8024A674
