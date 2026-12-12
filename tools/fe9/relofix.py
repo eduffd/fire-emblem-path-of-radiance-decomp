@@ -88,12 +88,15 @@ def main():
             continue
         if typ == "R_PPC_EMB_SDA21":
             new = re.sub(r",\s*-?0x[0-9a-fA-F]+\((?:r13|r2)\)", f", {sym}", txt)
-        elif typ == "R_PPC_ADDR16_HA":
-            new = re.sub(r",\s*-?0x[0-9a-fA-F]+$", f", {sym}@ha", txt)
-        elif typ == "R_PPC_ADDR16_LO":
-            new = re.sub(r",\s*-?0x[0-9a-fA-F]+$", f", {sym}@l", txt)
-        elif typ == "R_PPC_ADDR16":
-            new = re.sub(r",\s*-?0x[0-9a-fA-F]+$", f", {sym}", txt)
+        elif typ in ("R_PPC_ADDR16_HA", "R_PPC_ADDR16_LO", "R_PPC_ADDR16"):
+            # optional base register is preserved (FIED-15 lane E: the
+            # fn_8025785C lwz r0, lbl_8034C110@l(r3) HA/LO pair)
+            suffix = "@ha" if typ.endswith("HA") else "@l" if typ.endswith("LO") else ""
+            new = re.sub(
+                r",\s*-?0x[0-9a-fA-F]+(\([a-zA-Z0-9]+\))?$",
+                rf", {sym}{suffix}\1",
+                txt,
+            )
         else:
             problems.append(f"unhandled type {typ} at {roff:04x}")
             continue
