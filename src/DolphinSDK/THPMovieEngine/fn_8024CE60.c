@@ -15,6 +15,9 @@ extern void fn_80261E6C(void);
 extern void fn_802636F4(void);
 extern void fn_8026372C(void);
 extern u8 lbl_8034D4B8;
+extern unsigned char lbl_803689A4;
+extern unsigned char lbl_8036C228;
+extern unsigned char lbl_8036C230;
 
 asm void fn_8024CE60(void)
 {
@@ -31,9 +34,9 @@ mr r26, r5
 mr r27, r6
 mr r28, r7
 bl fn_8026372C
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r0, 8
-addi r30, r3, -0x2b48
+addi r30, r3, lbl_8034D4B8@l
 li r3, 0
 mr r4, r30
 mtctr r0
@@ -125,10 +128,10 @@ addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024d3a8
 mulli r31, r3, 0x68
-lis r4, -0x7fcb
+lis r4, lbl_8034D4B8@ha
 li r3, 0
-lwz r7, -0x63fc(r13)
-addi r0, r4, -0x2b48
+lwz r7, lbl_803689A4
+addi r0, r4, lbl_8034D4B8@l
 add r12, r0, r31
 stb r25, 0x59(r12)
 mr r8, r12
@@ -152,8 +155,8 @@ rlwinm. r0, r7, 0, 0x1e, 0x1e
 bne L_8024d040
 mr r6, r3
 L_8024d040:
-lis r3, -0x7fcb
-addi r4, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r4, r3, lbl_8034D4B8@l
 add r11, r4, r31
 stb r5, 0x5a(r11)
 mr r10, r11
@@ -171,7 +174,7 @@ add r8, r4, r31
 lbz r0, 0(r9)
 li r4, 0
 stw r5, 0x14(r1)
-lfd f3, -0x4930(r2)
+lfd f3, lbl_8036C230
 stw r7, 0x10(r1)
 lbz r5, 0(r11)
 lfd f0, 0x10(r1)
@@ -180,7 +183,7 @@ slwi r5, r5, 0x10
 lbz r3, 0(r10)
 fsubs f1, f0, f3
 stw r7, 0x18(r1)
-lfs f4, -0x4938(r2)
+lfs f4, lbl_8036C228
 slwi r6, r3, 0x10
 lfd f0, 0x18(r1)
 stw r0, 0x24(r1)
@@ -292,10 +295,10 @@ addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024d3a4
 mulli r31, r3, 0x68
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 stb r27, 8(r1)
 mr r4, r25
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r30, r0, r31
 stb r26, 9(r1)
 mr r3, r30
@@ -322,7 +325,7 @@ lbz r3, 0x5c(r30)
 li r4, 0
 lbz r0, 0x5d(r30)
 stw r5, 0x24(r1)
-lfd f3, -0x4930(r2)
+lfd f3, lbl_8036C230
 stw r7, 0x20(r1)
 lbz r5, 0x5a(r30)
 lfd f0, 0x20(r1)
@@ -331,7 +334,7 @@ slwi r5, r5, 0x10
 lbz r3, 0x5b(r30)
 fsubs f1, f0, f3
 stw r7, 0x18(r1)
-lfs f4, -0x4938(r2)
+lfs f4, lbl_8036C228
 slwi r6, r3, 0x10
 lfd f0, 0x18(r1)
 stw r0, 0x14(r1)
@@ -356,9 +359,9 @@ addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024d3a0
 mulli r30, r3, 0x68
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 mr r4, r25
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r31, r0, r30
 mr r5, r26
 mr r3, r31
@@ -380,7 +383,7 @@ mr r4, r25
 mr r5, r26
 mr r6, r27
 mr r7, r28
-bl L_8024ce60
+bl fn_8024CE60
 L_8024d3a0:
 bl fn_802636F4
 L_8024d3a4:
