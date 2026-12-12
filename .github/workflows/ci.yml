@@ -208,9 +208,10 @@ jobs:
           # The host's ninja is Ubuntu 24.04's 1.11.1; the tree builds clean
           # locally on 1.13.2, and 1.11.1's deps-log write died deterministically
           # mid-build on every verify run that executed (none passed in the
-          # last 24 runs). Official releases carry no aarch64-linux asset, so
-          # take the binary out of the PyPI wheel — the same host-local-store
-          # pattern as the ruff pin above.
+          # last 24 runs). The pin turned verify green on its first run
+          # (48931417320, 2026-12-12). Official releases carry no aarch64-linux
+          # asset, so take the binary out of the PyPI wheel — the same
+          # host-local-store pattern as the ruff pin above.
           NINJA_VERSION=1.13.2
           NINJA_DIR="$HOME/.local/opt/ninja-$NINJA_VERSION"
           if [ ! -x "$NINJA_DIR/ninja" ]; then
@@ -248,21 +249,12 @@ jobs:
           cp -r "$HOME/$DUMP_STORE" orig/
           python3 configure.py
           # Ninja state files are gitignored caches; reset them so a job
-          # killed mid-build cannot leave them stale. The 2026-12-12
-          # "Error writing to deps log" failure persisted through this
-          # reset, so print the host facts that could still explain it
-          # (ninja version, kernel, disk, memory) before any build work.
+          # killed mid-build cannot leave them stale.
           rm -f .ninja_deps .ninja_log
-          ninja --version || true
-          uname -a || true
-          nproc || true
-          df -h . "$HOME" || true
-          free -h || true
-          # -j 6, not the host's nproc: the runner host runs the build with
-          # ~119Gi of 123Gi already committed (diagnostics, 2026-12-12), and
-          # lane A measured the same failure family locally — default
-          # parallelism broke .d/deps handling on cold builds, -j 6 ran clean.
-          # The deps-log write died at ~2840/3226 at default parallelism.
+          # -j 6, not the host's nproc: the runner hosts run the build with
+          # ~119Gi of 123Gi already committed (measured 2026-12-12), and
+          # -j 6 with the pinned ninja is the proven-green combination; plain
+          # ninja at default parallelism on 1.13.2 is untested here.
           ninja -j 6
           # Generated doc slots (feature doc) must match their owners; a
           # stale one fails CI with the regen command in the message.
