@@ -3,7 +3,6 @@
 
 #include <dolphin/types.h>
 
-extern void L_8024e758(void);
 extern void fn_8024C664(void);
 extern void fn_80256DD8(void);
 extern void fn_802636F4(void);
@@ -13,7 +12,6 @@ extern u8 lbl_8034D4B8;
 asm void fn_8024E758(void)
 {
     nofralloc
-L_8024e758:
 stwu r1, -0x20(r1)
 mflr r0
 stw r0, 0x24(r1)
@@ -22,9 +20,9 @@ stw r30, 0x18(r1)
 stw r29, 0x14(r1)
 mr r29, r3
 bl fn_8026372C
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r0, 8
-addi r31, r3, -0x2b48
+addi r31, r3, lbl_8034D4B8@l
 li r4, 0
 mr r3, r31
 mtctr r0
@@ -125,8 +123,8 @@ beq L_8024e8e8
 cmplwi r0, 2
 bne L_8024e904
 L_8024e8e8:
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r29
 lwz r3, 0x4c(r3)
 bl fn_80256DD8
@@ -238,8 +236,8 @@ beq L_8024ea7c
 cmplwi r0, 2
 bne L_8024ea98
 L_8024ea7c:
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r29
 lwz r3, 0x4c(r3)
 bl fn_80256DD8
@@ -351,8 +349,8 @@ beq L_8024ec10
 cmplwi r0, 2
 bne L_8024ec2c
 L_8024ec10:
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r29
 lwz r3, 0x4c(r3)
 bl fn_80256DD8
@@ -463,8 +461,8 @@ beq L_8024eda0
 cmplwi r0, 2
 bne L_8024edbc
 L_8024eda0:
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r29
 lwz r3, 0x4c(r3)
 bl fn_80256DD8
@@ -490,8 +488,8 @@ beq L_8024ee04
 cmplwi r0, 2
 bne L_8024ee20
 L_8024ee04:
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r29
 lwz r3, 0x4c(r3)
 bl fn_80256DD8
@@ -504,7 +502,7 @@ lwzx r3, r3, r29
 addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024ee3c
-bl L_8024e758
+bl fn_8024E758
 L_8024ee3c:
 bl fn_802636F4
 L_8024ee40:

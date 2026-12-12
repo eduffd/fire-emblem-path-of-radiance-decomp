@@ -5,6 +5,8 @@
 
 extern void fn_80262378(void);
 extern u8 lbl_803542B8;
+extern unsigned char lbl_80368A14;
+extern unsigned char lbl_80368A18;
 
 asm void fn_8024FCA8(void)
 {
@@ -17,8 +19,8 @@ addi r5, r5, lbl_803542B8@l
 clrlwi r0, r3, 0x10
 stw r31, 0x1c(r1)
 li r31, 0
-lhz r7, -0x6388(r13)
-lwz r6, -0x638c(r13)
+lhz r7, lbl_80368A18
+lwz r6, lbl_80368A14
 mtctr r7
 cmplwi r7, 0
 ble L_8024fd38
