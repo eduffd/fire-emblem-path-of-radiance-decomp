@@ -14,6 +14,11 @@ extern void fn_8025FA50(void);
 extern void fn_8025FB74(void);
 extern u8 jumptable_8029F160;
 extern u8 lbl_8034BDD0;
+extern unsigned char lbl_8034CB64;
+extern unsigned char lbl_8036895C;
+extern unsigned char lbl_80368960;
+extern unsigned char lbl_80368964;
+extern unsigned char lbl_80368968;
 
 asm void fn_80246288(void)
 {
@@ -40,7 +45,7 @@ b L_80246d14
 L_802462d0:
 lwz r3, 0xc(r31)
 li r9, 0
-lwz r8, -0x6438(r13)
+lwz r8, lbl_80368968
 lhz r4, 8(r3)
 lwz r10, 0x118(r8)
 lbz r6, 0x15(r31)
@@ -61,7 +66,7 @@ stw r3, 0xc(r4)
 lwz r8, 4(r5)
 cmplwi r8, 0
 beq L_802463e4
-lwz r6, -0x6438(r13)
+lwz r6, lbl_80368968
 lwz r6, 0x118(r6)
 add r11, r8, r6
 lbz r10, 0(r11)
@@ -124,7 +129,7 @@ sth r6, 0x14(r4)
 lwz r6, 8(r5)
 cmplwi r6, 0
 beq L_802464bc
-lwz r5, -0x6438(r13)
+lwz r5, lbl_80368968
 lwz r5, 0x118(r5)
 add r7, r6, r5
 lbz r6, 0(r7)
@@ -183,7 +188,7 @@ stw r0, 0x24(r4)
 L_802464c8:
 li r0, 0
 sth r0, 0x20(r4)
-lwz r5, -0x6438(r13)
+lwz r5, lbl_80368968
 lbz r0, 0x15(r31)
 lwz r6, 0x118(r5)
 lwz r5, 8(r6)
@@ -193,18 +198,18 @@ stb r0, 0x28(r4)
 lbz r8, 4(r3)
 cmplwi r8, 0xff
 beq L_802465c8
-lwz r0, -0x6440(r13)
-lis r5, -0x7fcb
+lwz r0, lbl_80368960
+lis r5, lbl_8034BDD0@ha
 lbz r9, 0x28(r4)
 lis r7, 1
 slwi r6, r0, 5
-addi r0, r5, -0x4230
+addi r0, r5, lbl_8034BDD0@l
 cmplwi r9, 9
 addi r7, r7, -1
 add r5, r0, r6
 rlwinm r0, r9, 1, 0x17, 0x1e
 sthx r7, r5, r0
-lwz r7, -0x6438(r13)
+lwz r7, lbl_80368968
 beq L_8024657c
 add r5, r7, r8
 lbz r8, 0x14(r5)
@@ -250,7 +255,7 @@ L_802465c8:
 lbz r6, 5(r3)
 cmplwi r6, 0xff
 beq L_80246d28
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 li r3, 7
 lbz r4, 0x28(r4)
 clrlwi r5, r0, 0x18
@@ -271,7 +276,7 @@ cmpwi r0, 0
 bge L_80246620
 b L_80246710
 L_80246620:
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 lis r3, lbl_8034BDD0@ha
 lis r6, 1
 cmplwi r10, 9
@@ -280,7 +285,7 @@ addi r3, r3, lbl_8034BDD0@l
 addi r6, r6, -1
 rlwinm r0, r10, 1, 0x17, 0x1e
 add r3, r3, r4
-lwz r7, -0x6438(r13)
+lwz r7, lbl_80368968
 sthx r6, r3, r0
 clrlwi r0, r5, 0x19
 beq L_802466a4
@@ -326,7 +331,7 @@ stb r0, 0xe73(r4)
 stb r6, 0xe74(r4)
 b L_80246d28
 L_802466f4:
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 clrlwi r6, r5, 0x19
 mr r4, r10
 li r3, 0x82
@@ -347,7 +352,7 @@ addi r4, r4, jumptable_8029F160@l
 lwzx r0, r4, r0
 mtctr r0
 bctr
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 lbz r0, 0xf00(r3)
 cmplwi r0, 0
 beq L_80246d28
@@ -355,11 +360,11 @@ lwz r4, 0xefc(r3)
 addi r3, r3, 0xed4
 li r5, 1
 bl fn_80245518
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 li r0, 0
 stb r0, 0xf00(r3)
 b L_80246d28
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 lis r3, lbl_8034BDD0@ha
 addi r3, r3, lbl_8034BDD0@l
 clrlwi r5, r5, 0x19
@@ -368,7 +373,7 @@ rlwinm r0, r10, 1, 0x17, 0x1e
 add r3, r3, r4
 sthx r5, r3, r0
 b L_80246d28
-lwz r4, -0x6440(r13)
+lwz r4, lbl_80368960
 lis r3, lbl_8034BDD0@ha
 clrlwi r5, r5, 0x19
 rlwinm r0, r10, 1, 0x17, 0x1e
@@ -378,7 +383,7 @@ addi r5, r5, 0x80
 add r3, r3, r4
 sthx r5, r3, r0
 b L_80246d28
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 mr r3, r10
 li r5, 0
 clrlwi r4, r0, 0x18
@@ -387,7 +392,7 @@ b L_80246d28
 li r26, 0
 mr r30, r26
 L_802467e0:
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 addi r0, r30, 0xe64
 lwzx r28, r3, r0
 b L_80246854
@@ -396,27 +401,27 @@ lwz r27, 0(r28)
 lwz r3, 8(r28)
 bl fn_8024A6F8
 lwz r4, 0(r28)
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 cmplwi r4, 0
 addi r0, r3, 0xe64
 stwx r4, r30, r0
 beq L_80246828
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 li r4, 0
 addi r0, r3, 0xe64
 lwzx r3, r30, r0
 stw r4, 4(r3)
 L_80246828:
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 lwz r0, 0xe6c(r3)
 cmplwi r0, 0
 stw r0, 0(r28)
 beq L_80246848
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 lwz r3, 0xe6c(r3)
 stw r28, 4(r3)
 L_80246848:
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 stw r28, 0xe6c(r3)
 mr r28, r27
 L_80246854:
@@ -428,7 +433,7 @@ cmplwi r26, 2
 blt L_802467e0
 b L_80246d28
 L_80246870:
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 clrlwi r6, r5, 0x19
 mr r4, r10
 clrlwi r5, r0, 0x18
@@ -437,7 +442,7 @@ b L_80246d28
 L_80246888:
 lbz r3, 0x15(r31)
 li r6, 1
-lwz r9, -0x6438(r13)
+lwz r9, lbl_80368968
 rlwinm r7, r3, 0x1d, 0x1b, 0x1d
 clrlwi r3, r3, 0x1b
 add r7, r9, r7
@@ -473,7 +478,7 @@ L_80246908:
 srawi r6, r0, 0x1f
 andc r6, r0, r6
 L_80246910:
-lwz r30, -0x643c(r13)
+lwz r30, lbl_80368964
 lwz r9, 8(r31)
 lhz r0, 4(r8)
 cmplwi r30, 0
@@ -481,7 +486,7 @@ add r9, r9, r0
 beq L_80246a00
 lwz r8, 0(r30)
 cmplwi r8, 0
-stw r8, -0x643c(r13)
+stw r8, lbl_80368964
 beq L_80246940
 li r0, 0
 stw r0, 4(r8)
@@ -491,12 +496,12 @@ clrlwi r0, r4, 0x18
 mulli r0, r0, 0x38
 li r9, 0
 stb r4, 0x10(r30)
-lwz r8, -0x6438(r13)
+lwz r8, lbl_80368968
 add r8, r8, r0
 lbz r0, 0x1538(r8)
 stb r0, 0x11(r30)
 lbz r0, 0x11(r30)
-lwz r8, -0x6438(r13)
+lwz r8, lbl_80368968
 slwi r0, r0, 2
 add r8, r8, r0
 lwz r11, 0xe64(r8)
@@ -514,7 +519,7 @@ stw r30, 0(r9)
 b L_802469b8
 L_802469a4:
 lbz r0, 0x11(r30)
-lwz r8, -0x6438(r13)
+lwz r8, lbl_80368968
 slwi r0, r0, 2
 add r8, r8, r0
 stw r30, 0xe64(r8)
@@ -534,7 +539,7 @@ stw r30, 0(r9)
 b L_802469f8
 L_802469e4:
 lbz r0, 0x11(r30)
-lwz r8, -0x6438(r13)
+lwz r8, lbl_80368968
 slwi r0, r0, 2
 add r8, r8, r0
 stw r30, 0xe64(r8)
@@ -544,16 +549,16 @@ stw r0, 0(r30)
 L_80246a00:
 cmplwi r30, 0
 beq L_80246d28
-lwz r12, -0x6438(r13)
-lis r8, -0x7fcb
-lwz r0, -0x6440(r13)
+lwz r12, lbl_80368968
+lis r8, lbl_8034CB64@ha
+lwz r0, lbl_80368960
 li r26, 0
 lbz r11, 0xf01(r12)
 add r29, r12, r7
-lbz r9, -0x6444(r13)
+lbz r9, lbl_8036895C
 clrlwi r0, r0, 0x18
 lbz r25, 0x15(r31)
-addi r28, r8, -0x349c
+addi r28, r8, lbl_8034CB64@l
 neg r8, r9
 clrlwi r7, r5, 0x18
 stw r0, 8(r1)
@@ -600,22 +605,22 @@ stw r0, 0(r3)
 b L_80246af4
 L_80246adc:
 lbz r0, 0x11(r30)
-lwz r3, -0x6438(r13)
+lwz r3, lbl_80368968
 slwi r0, r0, 2
 lwz r4, 0(r30)
 add r3, r3, r0
 stw r4, 0xe64(r3)
 L_80246af4:
-lwz r0, -0x643c(r13)
+lwz r0, lbl_80368964
 cmplwi r0, 0
 stw r0, 0(r30)
 beq L_80246b0c
-lwz r3, -0x643c(r13)
+lwz r3, lbl_80368964
 stw r30, 4(r3)
 L_80246b0c:
 li r0, 0
 stw r0, 4(r30)
-stw r30, -0x643c(r13)
+stw r30, lbl_80368964
 b L_80246d28
 L_80246b1c:
 lwz r5, 0x10(r31)
@@ -682,7 +687,7 @@ lis r3, -0x8000
 addi r0, r3, -1
 stw r0, 0x18(r5)
 L_80246bfc:
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 li r3, 0x80
 lbz r4, 0x28(r5)
 lhz r6, 0x14(r5)
@@ -754,7 +759,7 @@ lis r3, -0x8000
 addi r0, r3, -1
 stw r0, 0x24(r5)
 L_80246cf8:
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 li r3, 1
 lbz r4, 0x28(r5)
 lhz r6, 0x20(r5)

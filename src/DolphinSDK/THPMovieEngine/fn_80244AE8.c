@@ -4,6 +4,10 @@
 #include <dolphin/types.h>
 
 extern void fn_80257224(void);
+extern unsigned char lbl_80368974;
+extern unsigned char lbl_80368970;
+extern unsigned char lbl_8033F990[];
+extern unsigned char lbl_80368964;
 
 asm void fn_80244AE8(void)
 {
@@ -16,7 +20,7 @@ stw r31, 0x1c(r1)
 stw r30, 0x18(r1)
 stw r29, 0x14(r1)
 stw r28, 0x10(r1)
-lwz r4, -0x642c(r13)
+lwz r4, lbl_80368974
 b L_80244b2c
 L_80244b10:
 lwz r0, 0xc(r4)
@@ -30,7 +34,7 @@ lwz r4, 0(r4)
 L_80244b2c:
 cmplwi r4, 0
 bne L_80244b10
-lwz r4, -0x6430(r13)
+lwz r4, lbl_80368970
 b L_80244b58
 L_80244b3c:
 lwz r0, 0xc(r4)
@@ -52,8 +56,8 @@ beq L_80244d44
 rlwinm. r0, r4, 0, 0, 0
 bne L_80244d18
 mulli r4, r4, 0x1888
-lis r3, -0x7fcc
-addi r0, r3, -0x670
+lis r3, lbl_8033F990@ha
+addi r0, r3, lbl_8033F990@l
 add r31, r0, r4
 lbz r0, 8(r31)
 cmplwi r0, 1
@@ -66,7 +70,7 @@ stw r0, 0(r3)
 b L_80244bb4
 L_80244bac:
 lwz r0, 0(r31)
-stw r0, -0x642c(r13)
+stw r0, lbl_80368974
 L_80244bb4:
 lwz r3, 0(r31)
 cmplwi r3, 0
@@ -74,7 +78,7 @@ beq L_80244bc8
 lwz r0, 4(r31)
 stw r0, 4(r3)
 L_80244bc8:
-lwz r3, -0x6430(r13)
+lwz r3, lbl_80368970
 cmplwi r3, 0
 stw r3, 0(r31)
 beq L_80244bdc
@@ -84,7 +88,7 @@ li r30, 0
 li r0, 2
 stw r30, 4(r31)
 mr r28, r31
-stw r31, -0x6430(r13)
+stw r31, lbl_80368970
 stb r0, 8(r31)
 L_80244bf4:
 lwz r29, 0xe64(r28)
@@ -120,15 +124,15 @@ L_80244c54:
 lwz r0, 0(r5)
 cmplwi r0, 0
 bne L_80244c50
-lwz r0, -0x643c(r13)
+lwz r0, lbl_80368964
 cmplwi r0, 0
 beq L_80244c78
 stw r0, 0(r5)
-lwz r3, -0x643c(r13)
+lwz r3, lbl_80368964
 stw r5, 4(r3)
 L_80244c78:
 lwz r0, 0xe64(r31)
-stw r0, -0x643c(r13)
+stw r0, lbl_80368964
 stw r4, 0xe64(r31)
 L_80244c84:
 addi r6, r31, 4
@@ -142,15 +146,15 @@ L_80244c9c:
 lwz r0, 0(r5)
 cmplwi r0, 0
 bne L_80244c98
-lwz r0, -0x643c(r13)
+lwz r0, lbl_80368964
 cmplwi r0, 0
 beq L_80244cc0
 stw r0, 0(r5)
-lwz r3, -0x643c(r13)
+lwz r3, lbl_80368964
 stw r5, 4(r3)
 L_80244cc0:
 lwz r0, 0xe64(r6)
-stw r0, -0x643c(r13)
+stw r0, lbl_80368964
 stw r4, 0xe64(r6)
 L_80244ccc:
 lwz r4, 0xe6c(r31)
@@ -163,23 +167,23 @@ L_80244ce0:
 lwz r0, 0(r4)
 cmplwi r0, 0
 bne L_80244cdc
-lwz r0, -0x643c(r13)
+lwz r0, lbl_80368964
 cmplwi r0, 0
 beq L_80244d04
 stw r0, 0(r4)
-lwz r3, -0x643c(r13)
+lwz r3, lbl_80368964
 stw r4, 4(r3)
 L_80244d04:
 lwz r3, 0xe6c(r31)
 li r0, 0
-stw r3, -0x643c(r13)
+stw r3, lbl_80368964
 stw r0, 0xe6c(r31)
 b L_80244d44
 L_80244d18:
 clrlwi r0, r4, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r4, r0, 0x1888
-addi r0, r3, -0x670
+addi r0, r3, lbl_8033F990@l
 add r3, r0, r4
 lbz r0, 8(r3)
 cmplwi r0, 0
