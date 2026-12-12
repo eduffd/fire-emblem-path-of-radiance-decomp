@@ -11,7 +11,7 @@ turned ten byte-exact-at-object-level THP units into objdiff 100.0; the
 operand FORM, not the body shape, was the only mismatch.
 
 Usage (from any worktree, unit relative to src/DolphinSDK/THPMovieEngine/):
-    python3 tools/fe9/relofix.py <unit> [--apply]
+    python3 -m tools.fe9.relofix <unit> [--apply]
 
 Dry run by default; --apply rewrites the source. Externs are declared scalar
 (`extern unsigned char sym;`) — the array form flips the emission to
@@ -24,6 +24,9 @@ import subprocess
 import sys
 
 WT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, WT)  # repo root, not a default sys.path entry
+from tools.fe9 import cli  # noqa: E402  (needs the root on sys.path)
+
 RE = WT + "/build/binutils/powerpc-eabi-readelf"
 
 
@@ -39,9 +42,22 @@ def relocs(obj):
     return res
 
 
-def main():
-    unit = sys.argv[1]
-    apply_ = "--apply" in sys.argv
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("relofix", __doc__.splitlines()[0])
+    ap.add_argument(
+        "unit",
+        help="unit name relative to src/DolphinSDK/THPMovieEngine/, "
+        "without the .c suffix",
+    )
+    ap.add_argument(
+        "--apply",
+        action="store_true",
+        help="rewrite the source (the default is a dry run)",
+    )
+    args = ap.parse_args(argv)
+    unit = args.unit
+    apply_ = args.apply
     ref = f"{WT}/build/GFEE01/obj/DolphinSDK/THPMovieEngine/{unit}.o"
     ours = f"{WT}/build/GFEE01/src/DolphinSDK/THPMovieEngine/{unit}.o"
     src = f"{WT}/src/DolphinSDK/THPMovieEngine/{unit}.c"
