@@ -15,6 +15,13 @@ extern void fn_8025FB74(void);
 extern void fn_8025FF6C(void);
 extern u8 lbl_8033F990;
 extern u8 lbl_8034BDD0;
+extern unsigned char lbl_8034C924;
+extern unsigned char lbl_80368958;
+extern unsigned char lbl_80368960;
+extern unsigned char lbl_80368968;
+extern unsigned char lbl_8036896C;
+extern unsigned char lbl_80368970;
+extern unsigned char lbl_80368974;
 
 asm void fn_80243FB8(void)
 {
@@ -24,7 +31,7 @@ mflr r0
 stw r0, 0x44(r1)
 addi r11, r1, 0x40
 bl _savegpr_20
-lwz r27, -0x6434(r13)
+lwz r27, lbl_8036896C
 mr r29, r5
 mr r28, r6
 mr r25, r7
@@ -35,16 +42,16 @@ b L_80244a6c
 L_80243fec:
 lwz r5, 0(r27)
 cmplwi r5, 0
-stw r5, -0x6434(r13)
+stw r5, lbl_8036896C
 beq L_80244004
 li r0, 0
 stw r0, 4(r5)
 L_80244004:
-lwz r0, -0x642c(r13)
+lwz r0, lbl_80368974
 cmplwi r0, 0
 stw r0, 0(r27)
 beq L_8024401c
-lwz r5, -0x642c(r13)
+lwz r5, lbl_80368974
 stw r27, 4(r5)
 L_8024401c:
 li r5, 0
@@ -52,7 +59,7 @@ li r0, 0
 stw r5, 4(r27)
 cmpwi r0, 0x10
 li r0, 1
-stw r27, -0x642c(r13)
+stw r27, lbl_80368974
 stb r0, 8(r27)
 bge L_8024407c
 stw r5, 0x1524(r27)
@@ -435,10 +442,10 @@ sth r30, 0x153c(r23)
 addi r23, r23, 0x38
 blt L_80244564
 lwz r5, 0(r28)
-lis r3, -0x7fcb
+lis r3, lbl_8034C924@ha
 li r10, 0
 li r0, 0x10
-addi r6, r3, -0x36dc
+addi r6, r3, lbl_8034C924@l
 add r8, r5, r28
 mr r7, r27
 mr r9, r27
@@ -550,12 +557,12 @@ blt L_80244730
 cmplwi r29, 0
 beq L_80244884
 lis r4, 1
-lis r3, -0x7fcb
+lis r3, lbl_8034BDD0@ha
 li r28, 0
 addi r30, r4, -1
-addi r31, r3, -0x4230
+addi r31, r3, lbl_8034BDD0@l
 L_80244764:
-lwz r0, -0x6440(r13)
+lwz r0, lbl_80368960
 clrlwi r4, r28, 0x18
 lbz r5, 4(r29)
 cmplwi r4, 9
@@ -717,19 +724,19 @@ beq L_802449d0
 mr r3, r27
 bl fn_80244A84
 L_802449d0:
-lwz r21, -0x6438(r13)
-stw r27, -0x6438(r13)
+lwz r21, lbl_80368968
+stw r27, lbl_80368968
 bl fn_80246D48
-stw r21, -0x6438(r13)
-lwz r5, -0x642c(r13)
-lwz r6, -0x6430(r13)
+stw r21, lbl_80368968
+lwz r5, lbl_80368974
+lwz r6, lbl_80368970
 L_802449e8:
-lwz r3, -0x6448(r13)
+lwz r3, lbl_80368958
 mr r4, r5
 addi r0, r3, 1
-stw r0, -0x6448(r13)
+stw r0, lbl_80368958
 clrlwi r0, r0, 1
-stw r0, -0x6448(r13)
+stw r0, lbl_80368958
 b L_80244a1c
 L_80244a04:
 lwz r0, 0xc(r4)
