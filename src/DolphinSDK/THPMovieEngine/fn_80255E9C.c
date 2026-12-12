@@ -1,3 +1,6 @@
+extern unsigned char lbl_80368A40;
+extern unsigned char lbl_80368A44;
+extern unsigned char lbl_80368A48;
 /* fn_80255E9C: transcribed whole-function asm from the verified .s claim
  * (asm->C language-share conversion). */
 
@@ -6,16 +9,16 @@
 asm void fn_80255E9C(void)
 {
     nofralloc
-lwz r6, -0x6358(r13)
+lwz r6, lbl_80368A48
 L_80255ea0:
 addis r0, r6, 1
 mr r5, r6
 cmplwi r0, 0xffff
 addi r6, r6, 1
 beq L_80255ea0
-stw r6, -0x6358(r13)
+stw r6, lbl_80368A48
 mr r7, r5
-lwz r6, -0x635c(r13)
+lwz r6, lbl_80368A44
 L_80255ec0:
 mr r8, r6
 li r9, 0
@@ -25,14 +28,14 @@ lwz r0, 8(r8)
 cmplw r0, r7
 bgt L_80255f18
 bne L_80255f08
-lwz r7, -0x6358(r13)
+lwz r7, lbl_80368A48
 L_80255ee0:
 addis r0, r7, 1
 mr r5, r7
 cmplwi r0, 0xffff
 addi r7, r7, 1
 beq L_80255ee0
-stw r7, -0x6358(r13)
+stw r7, lbl_80368A48
 mr r7, r5
 lwz r0, 8(r8)
 cmplw r5, r0
@@ -44,7 +47,7 @@ L_80255f10:
 cmplwi r8, 0
 bne L_80255ecc
 L_80255f18:
-lwz r5, -0x6360(r13)
+lwz r5, lbl_80368A40
 cmplwi r5, 0
 mr r6, r5
 bne L_80255f30
@@ -53,14 +56,14 @@ blr
 L_80255f30:
 lwz r5, 0(r5)
 cmplwi r5, 0
-stw r5, -0x6360(r13)
+stw r5, lbl_80368A40
 beq L_80255f48
 li r0, 0
 stw r0, 4(r5)
 L_80255f48:
 cmplwi r9, 0
 bne L_80255f58
-stw r6, -0x635c(r13)
+stw r6, lbl_80368A44
 b L_80255f5c
 L_80255f58:
 stw r6, 0(r9)
