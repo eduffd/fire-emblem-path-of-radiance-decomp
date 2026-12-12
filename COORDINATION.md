@@ -34,6 +34,16 @@ bytes, nearly the whole gap — then the AUTO backlog and state-verified
 .s vein-hunting. Kickoff lists go stale (row qwen3ak): every lane
 state-vets its units before carving.
 
+Wave note 2026-12-12 (FIED-15): wave 2 — the operand-form lever
+(tools/fe9/relofix.py, rows 2060-2067: bare-symbol SDA21 operands and
+sym@ha/sym@l ADDR16 pairs, scalar externs) applied to the pruned
+candidate pool: 37 units / 34,936 B. Excluded per never-re-burn: lane F's
+whole band (confirmatory parks), the row-225 dance set (fn_8024BCE4/
+946C/D3C4/CE60/A780/9E3C), fn_8024ADFC (rows 257/280/884), fn_8024DA2C
+(row-1080 class), fn_8025CC38 (census int-double), the six wave-1 parks
+(fn_8024800C/9C1C/55FB0/62A0/76DC/DAA0), and targsupp (row-200 dead
+end). Wave 1 merged: 24.15% (605,780 B), 2,904 exact units.
+
 ## How progress is measured
 
 The project metric is the C/C++ predicate share, NOT objdiff's overall
@@ -99,12 +109,18 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-13-CAL-A | `fleet/qwen1` (qwen4-35b backend, coordinator dispatch) | Calibration box: game/monster_8017838C.s + monster_8017866C.s + monster_801784D8.s (sibling trio, 752B, 4 fns, plain, untried, zero wall rows) | Open — dispatched 2026-12-09; measures the qwen backend's landing rate and failure mode before the main FIED-13 waves |
 | FIED-13-CAL-B | `fleet/qwen2` (qwen4-35b backend, coordinator dispatch) | Calibration box: game/monster_800C388C.s (2,152B .text + 4B .ctors, 7 fns, float=0, plain, untried) | Open — dispatched 2026-12-09; mid-size plain candidate, the strongest untried unit in the pool |
 | FIED-13-CAL-C | `fleet/qwen3` (qwen4-35b backend, coordinator dispatch) | Calibration box: game/monster_80112F44.s (1,796B, 4 fns, float=1, 75 calls, plain, untried) | Open — dispatched 2026-12-09; call-heavy candidate (the global-read-no-CSE-across-call law will be exercised) |
-| FIED-14-A | `fleet/fied14-a` | Address band .text 0x80073CE4-0x80247D74: 12 partial C units, 15,196B (incl. game/80073CE4_band.c, MetroTRK/targsupp.c); state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
-| FIED-14-B | `fleet/fied14-b` | Address band .text 0x8024800C-0x8024D3C4: 13 THP fn_* partial C units, 17,416B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
-| FIED-14-C | `fleet/fied14-c` | Address band .text 0x8024DA2C-0x8025339C: 12 THP fn_* partial C units, 9,460B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
-| FIED-14-D | `fleet/fied14-d` | Address band .text 0x80253518-0x80257224: 12 THP fn_* partial C units, 9,088B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
-| FIED-14-E | `fleet/fied14-e` | Address band .text 0x802572E8-0x80259584: 13 THP fn_* partial C units, 5,088B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
-| FIED-14-F | `fleet/fied14-f` | Address band .text 0x8025A3A4-0x80261C98: 12 THP fn_*/mov_* partial C units, 15,304B (incl. fn_8025A3A4 9,720B); state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
+| FIED-14-A | `fleet/fied14-a` | Address band .text 0x80073CE4-0x80247D74: 12 partial C units, 15,196B (incl. game/80073CE4_band.c, MetroTRK/targsupp.c); state-vet every pick | Ended — merged d6413cc; 11 units / 15,164B via the operand-form recipe (rows 2060-2067) |
+| FIED-14-B | `fleet/fied14-b` | Address band .text 0x8024800C-0x8024D3C4: 13 THP fn_* partial C units, 17,416B; state-vet every pick | Ended — merged 1343f891; 0B; wall records + 2 kits + canonical doclink fix |
+| FIED-14-C | `fleet/fied14-c` | Address band .text 0x8024DA2C-0x8025339C: 12 THP fn_* partial C units, 9,460B; state-vet every pick | Ended — merged 4f941e6; 0B; found-edge collapse solved, fn_8024DA2C walled at row-1080 class |
+| FIED-14-D | `fleet/fied14-d` | Address band .text 0x80253518-0x80257224: 12 THP fn_* partial C units, 9,088B; state-vet every pick | Ended — merged a8ca8284; fn_80253518 380B; operand-form band diagnosis |
+| FIED-14-E | `fleet/fied14-e` | Address band .text 0x802572E8-0x80259584: 13 THP fn_* partial C units, 5,088B; state-vet every pick | Ended — merged cc7f71a2; fn_80259584 292B via precedent transfer |
+| FIED-14-F | `fleet/fied14-f` | Address band .text 0x8025A3A4-0x80261C98: 12 THP fn_*/mov_* partial C units, 15,304B (incl. fn_8025A3A4 9,720B); state-vet every pick | Ended — merged e87ef15; 0B; 11 confirmatory parks + fn_8025DAA0 kit + volatile-count-read note |
+| FIED-15-A | `fleet/fied15-a` | Address band .text 0x80011264-0x8024E100: 6 units, 6,932B (AUTO render_80011264.s + fp-clear fn_802482AC/88C8/8D28/C97C + C-band candidate fn_8024E100); relofix lever; state-vet every pick | Open — dispatched 2026-12-12 toward the ceiling |
+| FIED-15-B | `fleet/fied15-b` | Address band .text 0x8024E758-0x8025164C: 6 units, 4,172B (C-band operand-form candidates fn_8024E758/F1D8/FCA8/50128/5106C/5164C); relofix lever | Open — dispatched 2026-12-12 toward the ceiling |
+| FIED-15-C | `fleet/fied15-c` | Address band .text 0x802517EC-0x80255E9C: 6 units, 6,180B (C/D-band candidates incl. fn_80253F6C 3,988B); relofix lever | Open — dispatched 2026-12-12 toward the ceiling |
+| FIED-15-D | `fleet/fied15-d` | Address band .text 0x80256054-0x80257224: 7 units, 3,460B (D-band operand-form candidates); relofix lever | Open — dispatched 2026-12-12 toward the ceiling |
+| FIED-15-E | `fleet/fied15-e` | Address band .text 0x802572E8-0x80257D7C: 6 units, 1,708B (E-band residue); relofix probe then decode or skip | Open — dispatched 2026-12-12 toward the ceiling |
+| FIED-15-F | `fleet/fied15-f` | Address band .text 0x80258100-0x8025A3A4: 6 units, 12,484B (E-band residue + fn_8025A3A4 9,720B monster — relofix probe first, then decode under timebox or park honestly) | Open — dispatched 2026-12-12 toward the ceiling |
 
 ## How to claim a disjoint area
 
