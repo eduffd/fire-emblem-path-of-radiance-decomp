@@ -1,4 +1,4 @@
-# Crew coordination — decomp effort to ~30%
+# Crew coordination — decomp effort to the measured ceiling (~26.4%)
 
 Shared note for crewmates working the decomp effort in parallel. Read this
 before picking units, and append your claim before you start one.
@@ -21,6 +21,18 @@ address-contiguous slices of the measured untried plain pool (cut by
 units, its worker vets tried-plain units via `state` and cites parks
 for named walls. Dance-class units stay excluded absent a named
 mechanism.
+
+Wave note 2026-12-11 (FIED-14): target recalibrated to the arithmetic
+ceiling (~26.4%) — the 50% goal is unreachable (DECISIONS row 2059):
+all C/C++ claims total 661,084 B = 26.35% even if every one matched
+byte-exact; the strictly open asm pool is 2 units / 1,028 B; 660 of 731
+asm claims carry wall rows. Measured baseline at wave open: 23.51%
+(589,944 / 2,508,816 B), report rebuilt same day, relink PASS, build
+sha1 9d00d7d4. Campaign shape: close the 74 partial C units / 71,552 B
+first — 68 of them THP fn_*/mov_* near-miss transcriptions with 0 exact
+bytes, nearly the whole gap — then the AUTO backlog and state-verified
+.s vein-hunting. Kickoff lists go stale (row qwen3ak): every lane
+state-vets its units before carving.
 
 ## How progress is measured
 
@@ -87,6 +99,12 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-13-CAL-A | `fleet/qwen1` (qwen4-35b backend, coordinator dispatch) | Calibration box: game/monster_8017838C.s + monster_8017866C.s + monster_801784D8.s (sibling trio, 752B, 4 fns, plain, untried, zero wall rows) | Open — dispatched 2026-12-09; measures the qwen backend's landing rate and failure mode before the main FIED-13 waves |
 | FIED-13-CAL-B | `fleet/qwen2` (qwen4-35b backend, coordinator dispatch) | Calibration box: game/monster_800C388C.s (2,152B .text + 4B .ctors, 7 fns, float=0, plain, untried) | Open — dispatched 2026-12-09; mid-size plain candidate, the strongest untried unit in the pool |
 | FIED-13-CAL-C | `fleet/qwen3` (qwen4-35b backend, coordinator dispatch) | Calibration box: game/monster_80112F44.s (1,796B, 4 fns, float=1, 75 calls, plain, untried) | Open — dispatched 2026-12-09; call-heavy candidate (the global-read-no-CSE-across-call law will be exercised) |
+| FIED-14-A | `fleet/fied14-a` | Address band .text 0x80073CE4-0x80247D74: 12 partial C units, 15,196B (incl. game/80073CE4_band.c, MetroTRK/targsupp.c); state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
+| FIED-14-B | `fleet/fied14-b` | Address band .text 0x8024800C-0x8024D3C4: 13 THP fn_* partial C units, 17,416B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
+| FIED-14-C | `fleet/fied14-c` | Address band .text 0x8024DA2C-0x8025339C: 12 THP fn_* partial C units, 9,460B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
+| FIED-14-D | `fleet/fied14-d` | Address band .text 0x80253518-0x80257224: 12 THP fn_* partial C units, 9,088B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
+| FIED-14-E | `fleet/fied14-e` | Address band .text 0x802572E8-0x80259584: 13 THP fn_* partial C units, 5,088B; state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
+| FIED-14-F | `fleet/fied14-f` | Address band .text 0x8025A3A4-0x80261C98: 12 THP fn_*/mov_* partial C units, 15,304B (incl. fn_8025A3A4 9,720B); state-vet every pick | Open — dispatched 2026-12-11 toward the ceiling |
 
 ## How to claim a disjoint area
 
