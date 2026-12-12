@@ -202,6 +202,40 @@ jobs:
             echo "::notice::Dump store not found at $HOME/$DUMP_STORE; running build-only (no dump)"
           fi
 
+      - name: Install pinned ninja (host-local store)
+        run: |
+          set -eu
+          # The host's ninja is Ubuntu 24.04's 1.11.1; the tree builds clean
+          # locally on 1.13.2, and 1.11.1's deps-log write died deterministically
+          # mid-build on every verify run that executed (none passed in the
+          # last 24 runs). Official releases carry no aarch64-linux asset, so
+          # take the binary out of the PyPI wheel — the same host-local-store
+          # pattern as the ruff pin above.
+          NINJA_VERSION=1.13.2
+          NINJA_DIR="$HOME/.local/opt/ninja-$NINJA_VERSION"
+          if [ ! -x "$NINJA_DIR/ninja" ]; then
+            rm -rf "$NINJA_DIR"
+            mkdir -p "$NINJA_DIR"
+            python3 -m pip download --no-deps --only-binary :all: \
+              --platform manylinux2014_aarch64 --platform manylinux_2_17_aarch64 \
+              --implementation cp --python-version 312 --abi none \
+              "ninja==$NINJA_VERSION" -d "/tmp/ninja-wheel-$NINJA_VERSION"
+            python3 - "$NINJA_DIR" "/tmp/ninja-wheel-$NINJA_VERSION" <<'PYEOF'
+          import glob, os, stat, sys, zipfile
+          out_dir, wheel_dir = sys.argv[1], sys.argv[2]
+          whl = glob.glob(os.path.join(wheel_dir, "ninja-*.whl"))[0]
+          with zipfile.ZipFile(whl) as z:
+              names = [n for n in z.namelist() if n.endswith("data/bin/ninja")]
+              assert names, "no ninja binary in wheel " + whl
+              z.extract(names[0], os.path.join(out_dir, "x"))
+          dst = os.path.join(out_dir, "ninja")
+          os.replace(os.path.join(out_dir, "x", names[0]), dst)
+          os.chmod(dst, stat.S_IRWXU)
+          PYEOF
+            rm -rf "$NINJA_DIR/x" "/tmp/ninja-wheel-$NINJA_VERSION"
+          fi
+          echo "$NINJA_DIR" >> "$GITHUB_PATH"
+
       - name: Verify on the runner host
         if: steps.mode.outputs.mode == 'dump'
         run: |
