@@ -4,13 +4,14 @@
 #include <dolphin/types.h>
 
 extern u8 lbl_8035A610;
+extern unsigned char lbl_8035A650;
 
 asm void fn_802576DC(void)
 {
     nofralloc
-lis r3, -0x7fca
+lis r3, lbl_8035A650@ha
 li r0, 4
-addi r5, r3, -0x59b0
+addi r5, r3, lbl_8035A650@l
 li r6, 0
 mtctr r0
 L_802576f0:
