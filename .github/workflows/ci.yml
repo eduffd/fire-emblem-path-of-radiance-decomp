@@ -218,9 +218,15 @@ jobs:
           rm -f .ninja_deps .ninja_log
           ninja --version || true
           uname -a || true
+          nproc || true
           df -h . "$HOME" || true
           free -h || true
-          ninja
+          # -j 6, not the host's nproc: the runner host runs the build with
+          # ~119Gi of 123Gi already committed (diagnostics, 2026-12-12), and
+          # lane A measured the same failure family locally — default
+          # parallelism broke .d/deps handling on cold builds, -j 6 ran clean.
+          # The deps-log write died at ~2840/3226 at default parallelism.
+          ninja -j 6
           # Generated doc slots (feature doc) must match their owners; a
           # stale one fails CI with the regen command in the message.
           python3 -m tools.fe9.docgen --check
