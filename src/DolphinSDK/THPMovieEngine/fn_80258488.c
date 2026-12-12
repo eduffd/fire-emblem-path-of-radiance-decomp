@@ -1,3 +1,4 @@
+extern unsigned char lbl_8035A6D0;
 /* fn_80258488: transcribed whole-function asm from the verified .s claim
  * (asm->C language-share conversion). */
 
@@ -14,9 +15,9 @@ cmplwi r0, 0xffff
 stw r31, 0xc(r1)
 stw r30, 8(r1)
 beq L_80258518
-lis r4, -0x7fca
+lis r4, lbl_8035A6D0@ha
 clrlwi r0, r3, 0x18
-addi r5, r4, -0x5930
+addi r5, r4, lbl_8035A6D0@l
 addi r30, r5, 0xb08
 lbzx r0, r30, r0
 cmplwi r0, 0xff
@@ -35,9 +36,9 @@ li r3, 2
 mtctr r12
 bctrl
 L_802584f8:
-lis r3, -0x7fca
+lis r3, lbl_8035A6D0@ha
 li r5, 0
-addi r0, r3, -0x5930
+addi r0, r3, lbl_8035A6D0@l
 li r3, 0xff
 add r4, r0, r31
 stb r5, 8(r4)

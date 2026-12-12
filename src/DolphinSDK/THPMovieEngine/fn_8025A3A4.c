@@ -23,6 +23,25 @@ extern void fn_8025CA80(void);
 extern void *memset(void *, int, unsigned long);
 extern u8 lbl_802A1BC0;
 extern u8 lbl_8035BE18;
+extern unsigned char lbl_80283068;
+extern unsigned char lbl_80283088;
+extern unsigned char lbl_802A0180;
+extern unsigned char lbl_8035B838;
+extern unsigned char lbl_80368A68;
+extern unsigned char lbl_80368A6C;
+extern unsigned char lbl_80368A70;
+extern unsigned char lbl_80368A74;
+extern unsigned char lbl_80368A78;
+extern unsigned char lbl_80368A7C;
+extern unsigned char lbl_80368A80;
+extern unsigned char lbl_80368A84;
+extern unsigned char lbl_80368A88;
+extern unsigned char lbl_80368A8C;
+extern unsigned char lbl_80368A90;
+extern unsigned char lbl_80368A98;
+extern unsigned char lbl_80368AD1;
+extern unsigned char lbl_80368AD3;
+extern unsigned char lbl_80368AD4;
 
 asm void fn_8025A3A4(void)
 {
@@ -32,15 +51,15 @@ mflr r0
 stw r0, 0x84(r1)
 addi r11, r1, 0x80
 bl _savegpr_14
-lwz r5, -0x6318(r13)
+lwz r5, lbl_80368A88
 li r0, 0
-stw r0, -0x6334(r13)
+stw r0, lbl_80368A6C
 cmplwi r4, 0xc8
 addi r0, r5, 0x180
 stw r3, 8(r1)
-stw r5, -0x6320(r13)
-stw r5, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A80
+stw r5, lbl_80368A78
+stw r0, lbl_80368A7C
 bge L_8025a3e8
 li r23, 0x28be
 b L_8025a41c
@@ -59,21 +78,21 @@ srwi r0, r0, 0xc
 mullw r3, r4, r0
 addi r23, r3, 0x28be
 L_8025a41c:
-lwz r0, -0x6310(r13)
+lwz r0, lbl_80368A90
 cmplwi r0, 0
 beq L_8025a430
 addis r23, r23, 1
 addi r23, r23, -0x5038
 L_8025a430:
-lwz r0, -0x6314(r13)
+lwz r0, lbl_80368A8C
 cmplwi r0, 0
 beq L_8025a440
 addi r23, r23, 0xbb8
 L_8025a440:
 li r0, 0
-lis r3, -0x7fca
+lis r3, lbl_8035B838@ha
 sth r0, 0x10(r1)
-addi r0, r3, -0x47c8
+addi r0, r3, lbl_8035B838@l
 stw r0, 0x28(r1)
 li r0, 0
 stb r0, 0x24(r1)
@@ -134,9 +153,9 @@ lwz r14, 0x14(r14)
 L_8025a514:
 cmplwi r14, 0
 bne L_8025a504
-lwz r5, -0x6320(r13)
+lwz r5, lbl_80368A80
 li r0, 0
-lwz r3, -0x6324(r13)
+lwz r3, lbl_80368A7C
 addi r4, r5, 6
 stw r0, 0x4c(r16)
 addi r0, r3, -8
@@ -144,16 +163,16 @@ cmplw r4, r0
 ble L_8025a5c4
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -161,62 +180,62 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025a598
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025a59c
 L_8025a598:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025a59c:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025a5c4:
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 li r0, 0
-lis r3, -0x7fca
+lis r3, lbl_8035B838@ha
 mr r17, r16
 sth r0, 0(r4)
-addi r14, r3, -0x47c8
+addi r14, r3, lbl_8035B838@l
 li r18, 0
 addi r23, r23, 0x2c62
 lwz r0, 0(r16)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
 lwz r0, 0(r16)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 6
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 b L_8025a74c
 L_8025a610:
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 0xc
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025a6b0
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -224,33 +243,33 @@ addi r0, r3, 3
 rlwinm r19, r0, 0, 0x10, 0x1d
 beq L_8025a684
 sth r19, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025a688
 L_8025a684:
-sth r19, -0x631c(r13)
+sth r19, lbl_80368A84
 L_8025a688:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r19, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r19, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025a6b0:
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 li r0, 1
 addi r23, r23, 0x294d
 addi r18, r18, 1
 sth r0, 0(r3)
 lbz r3, 0x58(r17)
-lbz r0, -0x62cc(r13)
+lbz r0, lbl_80368AD4
 mulli r4, r3, 0xbc
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 xori r0, r0, 1
 add r4, r14, r4
 slwi r0, r0, 2
@@ -259,9 +278,9 @@ lwz r0, 0x28(r4)
 srwi r0, r0, 0x10
 sth r0, 2(r3)
 lbz r3, 0x58(r17)
-lbz r0, -0x62cc(r13)
+lbz r0, lbl_80368AD4
 mulli r4, r3, 0xbc
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 xori r0, r0, 1
 add r4, r14, r4
 slwi r0, r0, 2
@@ -269,18 +288,18 @@ add r4, r4, r0
 lwz r0, 0x28(r4)
 sth r0, 4(r3)
 lhz r0, 0x5a(r17)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 6(r3)
 lhz r0, 0x5c(r17)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 8(r3)
 lhz r0, 0x5e(r17)
 addi r17, r17, 0xc
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 0xa(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 0xc
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 L_8025a74c:
 lbz r0, 0x52(r16)
 cmplw r18, r0
@@ -304,9 +323,9 @@ addi r5, r14, -1
 addi r3, r3, lbl_8035BE18@l
 li r4, 0
 bl fn_8025A14C
-lis r3, -0x7fca
+lis r3, lbl_8035BE18@ha
 slwi r4, r14, 2
-addi r0, r3, -0x41e8
+addi r0, r3, lbl_8035BE18@l
 mr r28, r14
 add r14, r0, r4
 li r0, 0
@@ -730,7 +749,7 @@ bge L_8025ae54
 L_8025ade0:
 lwz r4, 0x84(r29)
 lis r3, 0x2492
-lwz r0, -0x6338(r13)
+lwz r0, lbl_80368A68
 addi r3, r3, 0x4925
 addi r5, r4, -1
 mulhwu r4, r3, r5
@@ -749,13 +768,13 @@ add r26, r24, r26
 b L_8025ae54
 L_8025ae2c:
 lwz r3, 0x84(r29)
-lwz r15, -0x6338(r13)
+lwz r15, lbl_80368A68
 addi r26, r3, -1
 add r26, r24, r26
 b L_8025ae54
 L_8025ae40:
 lwz r3, 0x84(r29)
-lwz r0, -0x6338(r13)
+lwz r0, lbl_80368A68
 addi r26, r3, -1
 add r26, r24, r26
 srwi r15, r0, 1
@@ -1592,9 +1611,9 @@ clrlwi r4, r27, 0x18
 lhzx r0, r31, r30
 cmplwi r0, 0
 beq L_8025ba94
-lis r5, -0x7fd8
+lis r5, lbl_80283088@ha
 addi r3, r30, 0x44
-addi r8, r5, 0x3088
+addi r8, r5, lbl_80283088@l
 li r5, 0
 li r0, 1
 li r7, 0
@@ -1718,8 +1737,8 @@ lwz r3, 4(r29)
 subf r4, r3, r22
 bl DCStoreRangeNoSync
 lhz r7, 0xc(r19)
-lis r3, -0x7fd8
-addi r6, r3, 0x3068
+lis r3, lbl_80283068@ha
+addi r6, r3, lbl_80283068@l
 lhz r0, 0xba(r19)
 rlwinm r3, r7, 1, 0x1b, 0x1e
 rlwinm r4, r7, 0x1d, 0x1a, 0x1e
@@ -1753,8 +1772,8 @@ add r23, r23, r0
 b L_8025bc94
 L_8025bc78:
 lhz r4, 8(r19)
-lis r3, -0x7fd6
-addi r0, r3, 0x1bc0
+lis r3, lbl_802A1BC0@ha
+addi r0, r3, lbl_802A1BC0@l
 slwi r3, r4, 1
 add r3, r0, r3
 lhz r0, 0xc(r3)
@@ -1797,10 +1816,10 @@ bl fn_8025CA80
 mr r3, r29
 li r4, 1
 bl fn_8025C99C
-lis r3, -0x7fca
+lis r3, lbl_8035BE18@ha
 addi r28, r28, -1
 slwi r4, r28, 2
-addi r0, r3, -0x41e8
+addi r0, r3, lbl_8035BE18@l
 add r14, r0, r4
 b L_8025bd70
 L_8025bd3c:
@@ -1823,9 +1842,9 @@ cmpwi r28, 0
 bgt L_8025bd3c
 lbz r3, 0x24(r1)
 addi r0, r3, 1
-lis r3, -0x7fca
+lis r3, lbl_8035B838@ha
 clrlwi r14, r0, 0x18
-addi r17, r3, -0x47c8
+addi r17, r3, lbl_8035B838@l
 b L_8025bdf0
 L_8025bd90:
 clrlwi r0, r14, 0x18
@@ -1857,7 +1876,7 @@ bne L_8025bdb0
 L_8025bdec:
 addi r14, r14, 1
 L_8025bdf0:
-lbz r0, -0x62cf(r13)
+lbz r0, lbl_80368AD1
 clrlwi r3, r14, 0x18
 cmplw r3, r0
 blt L_8025bd90
@@ -1865,24 +1884,24 @@ b L_8025bf18
 L_8025be04:
 cmplwi r18, 0
 bne L_8025bee4
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 6
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025beac
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -1890,37 +1909,37 @@ addi r0, r3, 3
 rlwinm r17, r0, 0, 0x10, 0x1d
 beq L_8025be80
 sth r17, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025be84
 L_8025be80:
-sth r17, -0x631c(r13)
+sth r17, lbl_80368A84
 L_8025be84:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r17, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r17, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025beac:
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 li r0, 2
 srwi r4, r19, 0x10
 sth r0, 0(r3)
 li r0, 1
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 stw r0, 0x1c(r1)
 sth r4, 2(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r19, 4(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 6
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 b L_8025bf04
 L_8025bee4:
 srwi r0, r19, 0x10
@@ -1943,24 +1962,24 @@ L_8025bf18:
 lwz r0, 0x1c(r1)
 cmplwi r0, 0
 beq L_8025bfd8
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 2
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025bfc4
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -1968,28 +1987,28 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025bf98
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025bf9c
 L_8025bf98:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025bf9c:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025bfc4:
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 li r4, 3
 addi r0, r3, 2
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 sth r4, 0(r3)
 L_8025bfd8:
 cmplwi r18, 0
@@ -2001,7 +2020,7 @@ li r4, 0xc4
 sth r0, 2(r18)
 bl DCFlushRangeNoSync
 L_8025bff8:
-lbz r4, -0x62cd(r13)
+lbz r4, lbl_80368AD3
 lis r3, 0x5555
 lwz r0, 0xac(r16)
 addi r3, r3, 0x5556
@@ -2014,24 +2033,24 @@ mulli r0, r0, 3
 subf r0, r0, r4
 clrlwi r14, r0, 0x18
 beq L_8025c13c
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 0xa
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c0cc
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2039,52 +2058,52 @@ addi r0, r3, 3
 rlwinm r17, r0, 0, 0x10, 0x1d
 beq L_8025c0a0
 sth r17, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c0a4
 L_8025c0a0:
-sth r17, -0x631c(r13)
+sth r17, lbl_80368A84
 L_8025c0a4:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r17, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r17, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c0cc:
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 li r0, 4
 rlwinm r3, r14, 2, 0x16, 0x1d
 sth r0, 0(r4)
 addi r5, r3, 0x30
-lbz r0, -0x62cd(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD3
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x30
 lwzx r0, r16, r0
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lbz r0, -0x62cd(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD3
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x30
 lwzx r0, r16, r0
 sth r0, 4(r3)
 lwzx r0, r16, r5
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 6(r3)
 lwzx r0, r16, r5
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 8(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 0xa
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 L_8025c13c:
 lwz r0, 0x54(r16)
 cmpwi r0, 0
@@ -2092,24 +2111,24 @@ bne L_8025c268
 lwz r0, 0xb0(r16)
 cmplwi r0, 0
 beq L_8025c390
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 0xa
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c1f4
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2117,72 +2136,72 @@ addi r0, r3, 3
 rlwinm r17, r0, 0, 0x10, 0x1d
 beq L_8025c1c8
 sth r17, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c1cc
 L_8025c1c8:
-sth r17, -0x631c(r13)
+sth r17, lbl_80368A84
 L_8025c1cc:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r17, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r17, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c1f4:
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 li r0, 5
 rlwinm r3, r14, 2, 0x16, 0x1d
 sth r0, 0(r4)
 addi r5, r3, 0x3c
-lbz r0, -0x62cd(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD3
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x3c
 lwzx r0, r16, r0
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lbz r0, -0x62cd(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD3
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x3c
 lwzx r0, r16, r0
 sth r0, 4(r3)
 lwzx r0, r16, r5
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 6(r3)
 lwzx r0, r16, r5
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 8(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 0xa
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 b L_8025c390
 L_8025c268:
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 0xa
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c308
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2190,77 +2209,77 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025c2dc
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c2e0
 L_8025c2dc:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025c2e0:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c308:
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 li r0, 0x10
 sth r0, 0(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x3c
 lwzx r0, r16, r0
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x3c
 lwzx r0, r16, r0
 sth r0, 4(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 xori r0, r0, 1
 slwi r4, r0, 2
 addi r0, r4, 0x3c
 lwzx r0, r16, r0
 srwi r0, r0, 0x10
 sth r0, 6(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 xori r0, r0, 1
 slwi r4, r0, 2
 addi r0, r4, 0x3c
 lwzx r0, r16, r0
 sth r0, 8(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 0xa
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 L_8025c390:
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 6
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c430
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2268,45 +2287,45 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025c404
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c408
 L_8025c404:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025c408:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c430:
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 li r0, 6
 addi r5, r16, 4
 sth r0, 0(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x28
 lwzx r0, r16, r0
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x28
 lwzx r0, r16, r0
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 lwz r14, 0(r16)
 addi r0, r3, 6
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 mr r3, r14
 addi r4, r14, 4
 bl fn_80259D94
@@ -2350,28 +2369,28 @@ lbz r3, 0x24(r1)
 addi r3, r3, 1
 stb r3, 0x24(r1)
 L_8025c528:
-lbz r3, -0x62cf(r13)
+lbz r3, lbl_80368AD1
 lbz r0, 0x24(r1)
 cmplw r0, r3
 blt L_8025a460
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 6
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c5d8
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2379,40 +2398,40 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025c5ac
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c5b0
 L_8025c5ac:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025c5b0:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c5d8:
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 li r0, 0x11
-lis r3, -0x7fca
+lis r3, lbl_8035B838@ha
 li r16, 0
 sth r0, 0(r4)
-addi r14, r3, -0x47c8
-lwz r0, -0x6308(r13)
-lwz r3, -0x6320(r13)
+addi r14, r3, lbl_8035B838@l
+lwz r0, lbl_80368A98
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6308(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A98
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 6
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 b L_8025c730
 L_8025c61c:
 clrlwi r0, r16, 0x18
@@ -2424,24 +2443,24 @@ bne L_8025c72c
 lbz r0, 0x51(r15)
 cmplwi r0, 0
 beq L_8025c72c
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 6
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c6e0
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2449,71 +2468,71 @@ addi r0, r3, 3
 rlwinm r17, r0, 0, 0x10, 0x1d
 beq L_8025c6b4
 sth r17, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c6b8
 L_8025c6b4:
-sth r17, -0x631c(r13)
+sth r17, lbl_80368A84
 L_8025c6b8:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r17, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r17, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c6e0:
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 li r0, 9
 sth r0, 0(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x28
 lwzx r0, r15, r0
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lbz r0, -0x62cc(r13)
-lwz r3, -0x6320(r13)
+lbz r0, lbl_80368AD4
+lwz r3, lbl_80368A80
 slwi r4, r0, 2
 addi r0, r4, 0x28
 lwzx r0, r15, r0
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 6
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 L_8025c72c:
 addi r16, r16, 1
 L_8025c730:
-lbz r0, -0x62cf(r13)
+lbz r0, lbl_80368AD1
 clrlwi r3, r16, 0x18
 cmplw r3, r0
 blt L_8025c61c
-lwz r0, -0x6314(r13)
+lwz r0, lbl_80368A8C
 cmplwi r0, 0
 beq L_8025c83c
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 0xa
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c7ec
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2521,63 +2540,63 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025c7c0
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c7c4
 L_8025c7c0:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025c7c4:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c7ec:
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 li r0, 0x12
 lis r5, 1
-lis r3, -0x7fd6
+lis r3, lbl_802A0180@ha
 sth r0, 0(r4)
-addi r4, r3, 0x180
+addi r4, r3, lbl_802A0180@l
 addi r6, r5, -0x8000
 li r5, 0xa
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 srwi r0, r4, 0x10
 sth r6, 2(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r5, 4(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r0, 6(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 sth r4, 8(r3)
-lwz r3, -0x6320(r13)
+lwz r3, lbl_80368A80
 addi r0, r3, 0xa
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 L_8025c83c:
-lwz r5, -0x6320(r13)
-lwz r3, -0x6324(r13)
+lwz r5, lbl_80368A80
+lwz r3, lbl_80368A7C
 addi r4, r5, 0xa
 addi r0, r3, -8
 cmplw r4, r0
 ble L_8025c8dc
 li r0, 0xd
 sth r0, 0(r5)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 srwi r0, r0, 0x10
 sth r0, 2(r3)
-lwz r0, -0x6324(r13)
-lwz r3, -0x6320(r13)
+lwz r0, lbl_80368A7C
+lwz r3, lbl_80368A80
 sth r0, 4(r3)
-lwz r3, -0x6320(r13)
-lwz r5, -0x6334(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A80
+lwz r5, lbl_80368A6C
+lwz r4, lbl_80368A78
 addi r0, r3, 8
 cmplwi r5, 0
 subf r3, r4, r0
@@ -2585,66 +2604,66 @@ addi r0, r3, 3
 rlwinm r14, r0, 0, 0x10, 0x1d
 beq L_8025c8b0
 sth r14, 6(r5)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c8b4
 L_8025c8b0:
-sth r14, -0x631c(r13)
+sth r14, lbl_80368A84
 L_8025c8b4:
-lwz r3, -0x6324(r13)
-lwz r5, -0x6320(r13)
-lwz r4, -0x6328(r13)
+lwz r3, lbl_80368A7C
+lwz r5, lbl_80368A80
+lwz r4, lbl_80368A78
 addi r0, r3, 0x180
-stw r5, -0x6334(r13)
-sth r14, -0x632c(r13)
-stw r4, -0x6330(r13)
-stw r3, -0x6320(r13)
-stw r3, -0x6328(r13)
-stw r0, -0x6324(r13)
+stw r5, lbl_80368A6C
+sth r14, lbl_80368A74
+stw r4, lbl_80368A70
+stw r3, lbl_80368A80
+stw r3, lbl_80368A78
+stw r0, lbl_80368A7C
 L_8025c8dc:
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 li r5, 0xe
 lwz r0, 8(r1)
 li r3, 0xf
 sth r5, 0(r4)
 srwi r0, r0, 0x10
-lwz r5, -0x6308(r13)
-lwz r4, -0x6320(r13)
+lwz r5, lbl_80368A98
+lwz r4, lbl_80368A80
 srwi r5, r5, 0x10
 sth r5, 2(r4)
-lwz r5, -0x6308(r13)
-lwz r4, -0x6320(r13)
+lwz r5, lbl_80368A98
+lwz r4, lbl_80368A80
 sth r5, 4(r4)
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 sth r0, 6(r4)
 lwz r0, 8(r1)
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 sth r0, 8(r4)
-lwz r4, -0x6320(r13)
+lwz r4, lbl_80368A80
 addi r4, r4, 0xa
-stw r4, -0x6320(r13)
+stw r4, lbl_80368A80
 addi r0, r4, 2
-stw r0, -0x6320(r13)
+stw r0, lbl_80368A80
 sth r3, 0(r4)
-lwz r4, -0x6334(r13)
-lwz r3, -0x6328(r13)
-lwz r0, -0x6320(r13)
+lwz r4, lbl_80368A6C
+lwz r3, lbl_80368A78
+lwz r0, lbl_80368A80
 cmplwi r4, 0
 subf r3, r3, r0
 addi r0, r3, 3
 rlwinm r0, r0, 0, 0x10, 0x1d
 beq L_8025c970
 sth r0, 6(r4)
-lwz r3, -0x6330(r13)
-lhz r4, -0x632c(r13)
+lwz r3, lbl_80368A70
+lhz r4, lbl_80368A74
 bl DCStoreRangeNoSync
 b L_8025c974
 L_8025c970:
-sth r0, -0x631c(r13)
+sth r0, lbl_80368A84
 L_8025c974:
-lwz r3, -0x6328(r13)
-lwz r0, -0x6320(r13)
+lwz r3, lbl_80368A78
+lwz r0, lbl_80368A80
 subf r4, r3, r0
 bl DCStoreRangeNoSync
 addi r11, r1, 0x80
