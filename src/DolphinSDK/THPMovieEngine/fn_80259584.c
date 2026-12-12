@@ -1,98 +1,75 @@
-/* fn_80259584: transcribed whole-function asm from the verified .s claim
- * (asm->C language-share conversion). */
+#include "thpmovie.h"
 
-#include <dolphin/types.h>
+/* ---- hoisted decls ---- */
+typedef struct { u8 pad0[4]; u16 f4; u16 f6; u8 pad8[0x14]; u32 f1C; u32 f20; u32 f24; } THPNode;
+extern void* lbl_80368A60;
 
-extern void _restgpr_25(void);
-extern void _savegpr_25(void);
-extern void fn_80243FB8(void);
-extern void fn_802636F4(void);
-extern void fn_8026372C(void);
+/* ---- fn_80259584 (fn_80259584.c) ----
+ * Structural twin of fn_80259430 (mov_80259430.c): same list walk over
+ * lbl_80368A60, same THPNode key gate, same 0x54-stride u16 scan. The
+ * differences: five parameters instead of six, the lock/unlock pair around
+ * fn_80243FB8 is unconditional (fn_80259430 gates it on arg5 & 0xFF), and
+ * the seventh call argument is arg1. Single-exit result shape: the DOL
+ * colors the result r28 (arg1's home, reused after the call) and routes
+ * every -1 path through li r28,-1 + b out.
+ *
+ * Coloring levers (lane fied14-e, first spelling 46 raw diffs -> exact):
+ * result declared FIRST (pins r28, displacing the pC reuse the twin's
+ * multi-return shape forces); i declared before ent (pins i=r5/ent=r6);
+ * the f6 gate as `goto fail` with the label inside the key-match block
+ * (sinks the -1 block and keeps the hot path the fall-through, matching
+ * the DOL's bne-to-tail); pC declared before pB/pA (pins pA=r25/pC=r27,
+ * the twin's order colors them the other way). */
+extern void fn_8026372C(u16 v);
+extern void fn_802636F4(u32 result);
+extern u32 fn_80243FB8(void* a, void* b, void* c, void* d, void* e, void* f, u16 g);
 
-asm void fn_80259584(void)
-{
-    nofralloc
-stwu r1, -0x30(r1)
-mflr r0
-stw r0, 0x34(r1)
-addi r11, r1, 0x30
-bl _savegpr_25
-mr r28, r3
-lwz r8, -0x6340(r13)
-mr r29, r5
-mr r30, r6
-mr r31, r7
-clrlwi r0, r3, 0x10
-b L_80259680
-L_802595b4:
-lha r3, 8(r8)
-mr r6, r8
-li r5, 0
-mtctr r3
-cmpwi r3, 0
-ble L_8025967c
-L_802595cc:
-lwz r3, 0xc(r6)
-lhz r3, 4(r3)
-cmplw r3, r0
-bne L_80259670
-mulli r0, r5, 0xc
-add r3, r8, r0
-lwz r6, 0xc(r3)
-lhz r0, 6(r6)
-cmplwi r0, 0
-bne L_80259668
-lwz r7, 0x14(r3)
-clrlwi r0, r4, 0x10
-lwz r5, 0x1c(r6)
-lwz r4, 0x20(r6)
-lwz r3, 0x24(r6)
-add r25, r7, r5
-add r26, r7, r4
-add r27, r7, r3
-b L_80259654
-L_80259618:
-cmplw r3, r0
-bne L_80259650
-bl fn_8026372C
-mr r3, r25
-mr r4, r26
-mr r5, r27
-mr r6, r29
-mr r7, r30
-mr r8, r31
-mr r9, r28
-bl fn_80243FB8
-mr r28, r3
-bl fn_802636F4
-b L_8025968c
-L_80259650:
-addi r27, r27, 0x54
-L_80259654:
-lhz r3, 0(r27)
-cmplwi r3, 0xffff
-bne L_80259618
-li r28, -1
-b L_8025968c
-L_80259668:
-li r28, -1
-b L_8025968c
-L_80259670:
-addi r6, r6, 0xc
-addi r5, r5, 1
-bdnz L_802595cc
-L_8025967c:
-lwz r8, 0(r8)
-L_80259680:
-cmplwi r8, 0
-bne L_802595b4
-li r28, -1
-L_8025968c:
-mr r3, r28
-addi r11, r1, 0x30
-bl _restgpr_25
-lwz r0, 0x34(r1)
-mtlr r0
-addi r1, r1, 0x30
-blr
+s32 fn_80259584(u16 arg1, u16 arg2, void* arg3, void* arg4, void* arg5) {
+    s32 result;
+    void* p;
+    s32 i;
+    u8* ent;
+    THPNode* node;
+    THPNode* node2;
+    u8* b;
+    u8* pC;
+    u8* pB;
+    u8* pA;
+    u16 v;
+    s32 count;
+    for (p = lbl_80368A60; p != 0; p = *(void**)p) {
+        count = *(s16*)((u8*)p + 8);
+        ent = (u8*)p;
+        for (i = 0; i < count; i++) {
+            node = *(THPNode**)(ent + 0xC);
+            if (node->f4 == arg1) {
+                node2 = *(THPNode**)((u8*)p + i * 0xC + 0xC);
+                if (node2->f6 != 0) {
+                    goto fail;
+                }
+                b = *(u8**)((u8*)p + i * 0xC + 0x14);
+                pA = b + node2->f1C;
+                pB = b + node2->f20;
+                pC = b + node2->f24;
+                while ((v = *(u16*)pC) != 0xFFFF) {
+                    if (v == arg2) {
+                        fn_8026372C(v);
+                        result = fn_80243FB8(pA, pB, pC, arg3, arg4, arg5, arg1);
+                        fn_802636F4(result);
+                        goto out;
+                    }
+                    pC += 0x54;
+                }
+                result = -1;
+                goto out;
+            fail:
+                result = -1;
+                goto out;
+            }
+            ent += 0xC;
+        }
+    }
+    result = -1;
+out:
+    return result;
 }
