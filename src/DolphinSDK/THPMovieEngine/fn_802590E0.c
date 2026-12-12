@@ -14,6 +14,7 @@ extern void fn_80258AE8(void);
 extern void fn_8025D9A4(void);
 extern void fn_802636F4(void);
 extern void fn_8026372C(void);
+extern unsigned char lbl_80368A5C;
 
 asm void fn_802590E0(void)
 {
@@ -23,7 +24,7 @@ mflr r0
 stw r0, 0x24(r1)
 addi r11, r1, 0x20
 bl _savegpr_26
-lwz r4, -0x6344(r13)
+lwz r4, lbl_80368A5C
 lha r3, 8(r4)
 addi r0, r3, -1
 sth r0, 8(r4)

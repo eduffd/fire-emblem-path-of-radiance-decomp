@@ -8,9 +8,9 @@ extern u8 lbl_8035A6D0;
 asm void fn_80258100(void)
 {
     nofralloc
-lis r3, -0x7fca
+lis r3, lbl_8035A6D0@ha
 li r4, 0
-addi r5, r3, -0x5930
+addi r5, r3, lbl_8035A6D0@l
 li r0, 2
 stb r4, 0(r5)
 li r3, 0xff
