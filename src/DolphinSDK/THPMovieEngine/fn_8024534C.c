@@ -7,6 +7,8 @@ extern void _restgpr_27(void);
 extern void _savegpr_27(void);
 extern void fn_8024A780(void);
 extern u8 lbl_8033F990;
+extern unsigned char lbl_80368970;
+extern unsigned char lbl_80368974;
 
 asm void fn_8024534C(void)
 {
@@ -16,7 +18,7 @@ mflr r0
 stw r0, 0x24(r1)
 addi r11, r1, 0x20
 bl _savegpr_27
-lwz r8, -0x642c(r13)
+lwz r8, lbl_80368974
 mr r30, r3
 mr r31, r4
 mr r7, r5
@@ -34,7 +36,7 @@ lwz r8, 0(r8)
 L_80245394:
 cmplwi r8, 0
 bne L_80245378
-lwz r4, -0x6430(r13)
+lwz r4, lbl_80368970
 b L_802453c0
 L_802453a4:
 lwz r0, 0xc(r4)
@@ -56,16 +58,16 @@ beq L_80245500
 rlwinm. r0, r3, 0, 0, 0
 bne L_8024544c
 mulli r29, r3, 0x1888
-lis r4, -0x7fcc
+lis r4, lbl_8033F990@ha
 mr r3, r30
-addi r0, r4, -0x670
+addi r0, r4, lbl_8033F990@l
 add r5, r0, r29
 mr r4, r31
 lbz r5, 0xed0(r5)
 bl fn_8024A780
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 li r27, 0
-addi r0, r3, -0x670
+addi r0, r3, lbl_8033F990@l
 add r28, r0, r29
 addi r29, r28, 0xed0
 L_80245414:
@@ -116,9 +118,9 @@ stw r4, 0xefc(r3)
 b L_80245500
 L_802454b4:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r4, r0, 0x1888
-addi r0, r3, -0x670
+addi r0, r3, lbl_8033F990@l
 add r3, r0, r4
 lbz r0, 0xefa(r3)
 ori r0, r0, 8
@@ -127,9 +129,9 @@ stb r30, 0xeec(r3)
 b L_80245500
 L_802454dc:
 clrlwi r0, r3, 1
-lis r3, -0x7fcc
+lis r3, lbl_8033F990@ha
 mulli r4, r0, 0x1888
-addi r0, r3, -0x670
+addi r0, r3, lbl_8033F990@l
 add r3, r0, r4
 lbz r0, 0xefa(r3)
 ori r0, r0, 0x80
