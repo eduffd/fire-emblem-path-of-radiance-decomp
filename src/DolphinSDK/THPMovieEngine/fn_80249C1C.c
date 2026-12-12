@@ -4,17 +4,18 @@
 #include <dolphin/types.h>
 
 extern u8 lbl_8034C964;
+extern unsigned char lbl_80368979;
 
 asm void fn_80249C1C(void)
 {
     nofralloc
-lbz r0, -0x6427(r13)
+lbz r0, lbl_80368979
 srwi r6, r5, 8
-lis r5, -0x7fcb
+lis r5, lbl_8034C964@ha
 cmpwi r4, 1
 add r0, r6, r0
 clrlwi r8, r0, 0x1b
-addi r0, r5, -0x369c
+addi r0, r5, lbl_8034C964@l
 mulli r5, r8, 0xc
 add r5, r0, r5
 beq L_80249cc4
@@ -47,9 +48,9 @@ stw r0, 0(r6)
 b L_80249cbc
 L_80249ca4:
 lbz r0, 9(r3)
-lis r6, -0x7fcb
+lis r6, lbl_8034C964@ha
 lwz r7, 0(r3)
-addi r3, r6, -0x369c
+addi r3, r6, lbl_8034C964@l
 mulli r0, r0, 0xc
 stwx r7, r3, r0
 L_80249cbc:

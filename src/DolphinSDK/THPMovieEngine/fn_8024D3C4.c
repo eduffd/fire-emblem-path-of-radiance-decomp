@@ -11,6 +11,9 @@ extern void fn_80261BC8(void);
 extern void fn_802636F4(void);
 extern void fn_8026372C(void);
 extern u8 lbl_8034D4B8;
+extern unsigned char lbl_8034C110;
+extern unsigned char lbl_8036C230;
+extern unsigned char lbl_8036C238;
 
 asm void fn_8024D3C4(void)
 {
@@ -24,9 +27,9 @@ bl _savegpr_27
 mr r27, r3
 mr r28, r4
 bl fn_8026372C
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r0, 8
-addi r31, r3, -0x2b48
+addi r31, r3, lbl_8034D4B8@l
 li r4, 0
 mr r3, r31
 mtctr r0
@@ -117,8 +120,8 @@ L_8024d524:
 addis r0, r4, 1
 cmplwi r0, 0xffff
 beq L_8024da10
-lis r3, -0x7fcb
-addi r5, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r5, r3, lbl_8034D4B8@l
 mulli r27, r4, 0x68
 addi r30, r5, 0x54
 addi r29, r5, 0xc
@@ -127,16 +130,16 @@ lbzx r0, r29, r27
 cmplwi r0, 2
 bne L_8024d5a8
 lis r4, 0x4330
-lis r3, -0x7fcb
+lis r3, lbl_8034C110@ha
 stw r28, 0xc(r1)
-lwz r0, -0x3ef0(r3)
+lwz r0, lbl_8034C110@l(r3)
 add r3, r5, r27
 stw r4, 8(r1)
-lfd f2, -0x4930(r2)
+lfd f2, lbl_8036C230
 lfd f0, 8(r1)
 stw r0, 0x14(r1)
 fsubs f1, f0, f2
-lfs f3, -0x4928(r2)
+lfs f3, lbl_8036C238
 stw r4, 0x10(r1)
 lwz r3, 0x4c(r3)
 lfd f0, 0x10(r1)
@@ -252,18 +255,18 @@ lbzx r0, r29, r27
 cmplwi r0, 2
 bne L_8024d778
 lis r4, 0x4330
-lis r3, -0x7fcb
+lis r3, lbl_8034C110@ha
 stw r28, 0x1c(r1)
-lwz r0, -0x3ef0(r3)
+lwz r0, lbl_8034C110@l(r3)
 lis r3, lbl_8034D4B8@ha
 stw r4, 0x18(r1)
 addi r3, r3, lbl_8034D4B8@l
-lfd f2, -0x4930(r2)
+lfd f2, lbl_8036C230
 add r3, r3, r27
 lfd f0, 0x18(r1)
 stw r0, 0x14(r1)
 fsubs f1, f0, f2
-lfs f3, -0x4928(r2)
+lfs f3, lbl_8036C238
 stw r4, 0x10(r1)
 lwz r3, 0x4c(r3)
 lfd f0, 0x10(r1)
@@ -378,18 +381,18 @@ lbzx r0, r29, r27
 cmplwi r0, 2
 bne L_8024d944
 lis r4, 0x4330
-lis r3, -0x7fcb
+lis r3, lbl_8034C110@ha
 stw r28, 0x1c(r1)
-lwz r0, -0x3ef0(r3)
+lwz r0, lbl_8034C110@l(r3)
 lis r3, lbl_8034D4B8@ha
 stw r4, 0x18(r1)
 addi r3, r3, lbl_8034D4B8@l
-lfd f2, -0x4930(r2)
+lfd f2, lbl_8036C230
 add r3, r3, r27
 lfd f0, 0x18(r1)
 stw r0, 0x14(r1)
 fsubs f1, f0, f2
-lfs f3, -0x4928(r2)
+lfs f3, lbl_8036C238
 stw r4, 0x10(r1)
 lwz r3, 0x4c(r3)
 lfd f0, 0x10(r1)
@@ -419,18 +422,18 @@ lbzx r0, r29, r27
 cmplwi r0, 2
 bne L_8024d9e4
 lis r4, 0x4330
-lis r3, -0x7fcb
+lis r3, lbl_8034C110@ha
 stw r28, 0x1c(r1)
-lwz r0, -0x3ef0(r3)
+lwz r0, lbl_8034C110@l(r3)
 lis r3, lbl_8034D4B8@ha
 stw r4, 0x18(r1)
 addi r3, r3, lbl_8034D4B8@l
-lfd f2, -0x4930(r2)
+lfd f2, lbl_8036C230
 add r3, r3, r27
 lfd f0, 0x18(r1)
 stw r0, 0x14(r1)
 fsubs f1, f0, f2
-lfs f3, -0x4928(r2)
+lfs f3, lbl_8036C238
 stw r4, 0x10(r1)
 lwz r3, 0x4c(r3)
 lfd f0, 0x10(r1)
@@ -449,7 +452,7 @@ addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024da04
 mr r4, r28
-bl L_8024d3c4
+bl fn_8024D3C4
 L_8024da04:
 bl fn_802636F4
 L_8024da08:
