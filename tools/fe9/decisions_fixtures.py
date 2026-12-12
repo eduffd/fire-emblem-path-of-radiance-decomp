@@ -163,11 +163,17 @@ def _cite_formats_case() -> tuple[bool, str]:
     citation kept its stale local number and the hook reverted the correct
     hand repoint as "expected"). The prose, hyphen and threshold behavior
     (row 1072: a citation to a base row keeps its number) pin the contract
-    the equals and bracket-list forms must now satisfy as well."""
+    the equals and bracket-list forms must now satisfy as well. The guard
+    assertions pin the other half of the same incident: a row token right
+    after a named log file belongs to that file, not to DECISIONS — the
+    guard class covered .tsv but not .txt, so the hook shifted a
+    "symbols.txt rows N-M" reference as if it were a citation (merge
+    4c5a3b00)."""
     text = ("cited at row 2127 next to row-2126\n"
             "attempt = { variant = \"x\", verdict = \"fail\", row = 2127 }\n"
             "wall = { class = \"c\", rows = [2127, 2128] }\n"
-            "row 2126 stays; rows 7-7 move to 5-5\n")
+            "row 2126 stays; rows 7-7 move to 5-5\n"
+            "symbols.txt rows 2663-2664 stay; .audit/x.tsv rows 2663/2664 stay\n")
     out = decisions._shift_citations(text, 2125, 5)
     checks = (
         ("prose form", "cited at row 2132" in out),
@@ -176,6 +182,8 @@ def _cite_formats_case() -> tuple[bool, str]:
         ("bracket list", "rows = [2132, 2133]" in out),
         ("base row keeps its number", "row 2126 stays" in out),
         ("plan-style range", "rows 7-7 move to 5-5" in out),
+        ("txt guard", "symbols.txt rows 2663-2664 stay" in out),
+        ("tsv guard", ".audit/x.tsv rows 2663/2664 stay" in out),
     )
     bad = [name for name, ok in checks if not ok]
     if bad:

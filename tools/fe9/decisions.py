@@ -95,9 +95,12 @@ _EXTERNAL_CITE = re.compile(
 # a word or after a dot ("auto_03.row5"), and not the bare word "row"
 # ("the row above").
 _ROW_TOKEN = re.compile(r"(?<![\w.\-])rows?(?:\s*[-=]\s*|\s+)\[?\s*(\d+(?:\s*[-/,]\s*\d+)*)")
-# A named non-DECISIONS tsv immediately before the token (.audit/x.tsv
-# rows 30/34/91) is a different log, not a citation.
-_OTHER_TSV = re.compile(r"(\b[\w.-]*\.tsv)\s+$")
+# A named non-DECISIONS log immediately before the token (.audit/x.tsv
+# rows 30/34/91, symbols.txt rows 2663-2664) is a different file's rows,
+# not a citation. The class covers .tsv and .txt: the fied19 merge shifted
+# a "symbols.txt rows N-M" reference as a citation because the guard knew
+# only .tsv.
+_OTHER_TSV = re.compile(r"(\b[\w.-]*\.(?:tsv|txt))\s+$")
 # A token whose numbers are comma/slash separated enumerates independent
 # precedents: any one anchoring the join validates it. A single number or
 # a hyphen range names one subject family: every row must anchor. This is
