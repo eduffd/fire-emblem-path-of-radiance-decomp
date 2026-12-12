@@ -23,12 +23,18 @@ ANSWER_TABLE = {0: ("pass", "every relative link in a tracked .md resolves"),
 
 def dead_links(root: Path) -> list[str]:
     tracked = subprocess.check_output(
-        ["git", "ls-files"], cwd=root, text=True).splitlines()
+        ["git", "ls-files"], cwd=root, text=True,
+        encoding="utf-8", errors="replace").splitlines()
     bad = []
     for rel in sorted(tracked):
         if not rel.endswith(".md"):
             continue
-        text = (root / rel).read_text(encoding="utf-8", errors="ignore")
+        # open(), not read_text(): read_text only gained the newline kwarg in
+        # Python 3.13 and CI runs 3.12, so it is never a byte-exact read here
+        # (the cite.py:93-95 contract).
+        with (root / rel).open(encoding="utf-8", errors="ignore",
+                               newline="") as f:
+            text = f.read()
         for i, line in enumerate(text.splitlines(), 1):
             for _label, target in LINK.findall(line):
                 t = target.strip()
