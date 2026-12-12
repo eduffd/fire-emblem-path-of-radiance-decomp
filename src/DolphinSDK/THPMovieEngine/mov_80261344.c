@@ -1,3 +1,6 @@
+extern unsigned char lbl_802831B8;
+extern unsigned char lbl_802831BC;
+extern unsigned char lbl_8036C348;
 #include "thpmovie.h"
 /* Claim 0x80261344-0x8026146C (text only; data fragments land in a
  * later data TU). */
@@ -9,8 +12,8 @@
 asm double fn_80261344(double x)
 {
     nofralloc
-    lis r3, 0x8028
-    lfs f3, 0x31b8(r3)
+    lis r3, lbl_802831B8@ha
+    lfs f3, lbl_802831B8@l(r3)
     lfs f0, 0x31b0(r3)
     lfs f2, 0x31b4(r3)
     fcmpo cr0, f1, f3
@@ -42,14 +45,14 @@ asm f32 fn_80261398(f32 x)
 {
     nofralloc
     stwu r1, -0x10(r1)
-    lis r3, 0x8028
+    lis r3, lbl_802831BC@ha
     li r4, 0xc
-    addi r3, r3, 0x31bc
+    addi r3, r3, lbl_802831BC@l
     psq_l f6, 0x10(r3), 0, 0
     psq_l f12, 0x18(r3), 0, 0
-    lis r7, 0x8037
+    lis r7, lbl_8036C348@ha
     ps_sum0 f1, f1, f1, f6
-    lfd f3, -0x3cb8(r7)
+    lfd f3, lbl_8036C348@l(r7)
     ps_merge10 f11, f6, f6
     fcmpo cr1, f1, f12
     lis r6, 0x4330
