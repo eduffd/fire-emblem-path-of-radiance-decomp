@@ -86,9 +86,15 @@ _EXTERNAL_CITE = re.compile(
     re.IGNORECASE)
 
 # A citation token: "row <N>", "row-<N>", "rows <N>-<M>", "rows <N>/<M>",
-# "rows <N>, <M>, ...". Not matched inside a word or after a dot
-# ("auto_03.row5"), and not the bare word "row" ("the row above").
-_ROW_TOKEN = re.compile(r"(?<![\w.\-])rows?[- ]\s*(\d+(?:\s*[-/,]\s*\d+)*)")
+# "rows <N>, <M>, ...", plus the TOML field forms "row = <N>" and
+# "rows = [<N>, <M>, ...]" (units.toml attempt/wall fields; fied19: the
+# merge hook skipped the equals form, kept a moved side's stale local
+# citation, and reverted the correct hand repoint as "expected"). The
+# separator is one hyphen/equals optionally space-flanked, or a run of
+# whitespace; an optional "[" may precede the numbers. Not matched inside
+# a word or after a dot ("auto_03.row5"), and not the bare word "row"
+# ("the row above").
+_ROW_TOKEN = re.compile(r"(?<![\w.\-])rows?(?:\s*[-=]\s*|\s+)\[?\s*(\d+(?:\s*[-/,]\s*\d+)*)")
 # A named non-DECISIONS tsv immediately before the token (.audit/x.tsv
 # rows 30/34/91) is a different log, not a citation.
 _OTHER_TSV = re.compile(r"(\b[\w.-]*\.tsv)\s+$")

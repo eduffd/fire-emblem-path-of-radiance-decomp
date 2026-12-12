@@ -157,6 +157,33 @@ def _live_case() -> tuple[bool, str]:
     return True, "ok   live: the real log carries no verbatim duplicate"
 
 
+def _cite_formats_case() -> tuple[bool, str]:
+    """Every citation form shifts like prose (fied19: the merge hook's
+    _ROW_TOKEN missed the TOML `row = N` form, so a moved side's attempt
+    citation kept its stale local number and the hook reverted the correct
+    hand repoint as "expected"). The prose, hyphen and threshold behavior
+    (row 1072: a citation to a base row keeps its number) pin the contract
+    the equals and bracket-list forms must now satisfy as well."""
+    text = ("cited at row 2127 next to row-2126\n"
+            "attempt = { variant = \"x\", verdict = \"fail\", row = 2127 }\n"
+            "wall = { class = \"c\", rows = [2127, 2128] }\n"
+            "row 2126 stays; rows 7-7 move to 5-5\n")
+    out = decisions._shift_citations(text, 2125, 5)
+    checks = (
+        ("prose form", "cited at row 2132" in out),
+        ("hyphen form at the threshold", "row-2126" in out),
+        ("equals form", "row = 2132" in out),
+        ("bracket list", "rows = [2132, 2133]" in out),
+        ("base row keeps its number", "row 2126 stays" in out),
+        ("plan-style range", "rows 7-7 move to 5-5" in out),
+    )
+    bad = [name for name, ok in checks if not ok]
+    if bad:
+        return False, f"RED  cite-forms: {', '.join(bad)} did not hold: {out!r}"
+    return True, ("ok   cite-forms: prose, hyphen, equals and bracket-list "
+                  "citations shift; base rows keep their number")
+
+
 def run() -> int:
     ts = time.strftime("%Y%m%d-%H%M%S")
     ev = REPO / ".verify" / f"decisions-fixtures-{ts}"
@@ -168,7 +195,7 @@ def run() -> int:
         lines.append(msg)
         print(msg)
 
-    for case in (_verbatim_case, _rerun_case, _live_case):
+    for case in (_verbatim_case, _rerun_case, _live_case, _cite_formats_case):
         good, text = case()
         ok = ok and good
         say(text)
