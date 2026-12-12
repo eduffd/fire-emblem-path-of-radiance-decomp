@@ -23,7 +23,8 @@ ANSWER_TABLE = {0: ("pass", "every relative link in a tracked .md resolves"),
 
 def dead_links(root: Path) -> list[str]:
     tracked = subprocess.check_output(
-        ["git", "ls-files"], cwd=root, text=True).splitlines()
+        ["git", "ls-files"], cwd=root, text=True,
+        encoding="utf-8", errors="replace").splitlines()
     bad = []
     for rel in sorted(tracked):
         if not rel.endswith(".md"):
