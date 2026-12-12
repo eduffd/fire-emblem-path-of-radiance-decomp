@@ -2008,8 +2008,11 @@ game/gutil_8006060C_band2.c:
 game/gutil_80063954.s:
 	.text       start:0x80063954 end:0x80063A14
 
+game/fn_80063A14.c:
+	.text       start:0x80063A14 end:0x80063C2C
+
 game/gutil_80063A14.s:
-	.text       start:0x80063A14 end:0x80064BBC
+	.text       start:0x80063C2C end:0x80064BBC
 
 game/gutil_8006060C_band5.c:
 	.text       start:0x80064BBC end:0x80064C4C
@@ -2275,8 +2278,17 @@ game/gutil_80073E70.s:
 game/fn_80074370.c:
 	.text       start:0x80074370 end:0x8007437C
 
+game/fn_8007437C.c:
+	.text       start:0x8007437C end:0x800743B4
+
 game/gutil_8007437C.s:
-	.text       start:0x8007437C end:0x8007485C
+	.text       start:0x800743B4 end:0x80074758
+
+game/fn_80074758.c:
+	.text       start:0x80074758 end:0x800747AC
+
+game/gutil_800747AC.s:
+	.text       start:0x800747AC end:0x8007485C
 
 game/fn_8007485C.c:
 	.text       start:0x8007485C end:0x80074864
@@ -2474,7 +2486,13 @@ game/fn_800790CC.c:
 	.text       start:0x800790CC end:0x800790D4
 
 game/gutil_800790D4.s:
-	.text       start:0x800790D4 end:0x80079E08
+	.text       start:0x800790D4 end:0x80079138
+
+game/fn_80079138.c:
+	.text       start:0x80079138 end:0x80079198
+
+game/gutil_80079198.s:
+	.text       start:0x80079198 end:0x80079E08
 
 game/fn_80079E08.c:
 	.text       start:0x80079E08 end:0x80079E14
