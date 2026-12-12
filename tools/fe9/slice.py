@@ -22,10 +22,10 @@ import re
 import sys
 from pathlib import Path
 
-from tools.fe9 import cli
-
 if __package__ is None or not __package__:  # run as a plain file under -I
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+
+from tools.fe9 import cli  # noqa: E402  (after the path bootstrap)
 
 REPO = Path(__file__).resolve().parent.parent.parent
 SPLITS = REPO / "config/GFEE01/splits.txt"

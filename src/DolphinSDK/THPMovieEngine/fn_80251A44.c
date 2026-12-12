@@ -7,6 +7,9 @@ extern void fn_8025FC64(void);
 extern void __cvt_fp2unsigned(void);
 extern void fn_80261934(void);
 extern u8 lbl_8029FB7C;
+extern unsigned char lbl_8029F1CC;
+extern unsigned char lbl_8029FF7C;
+extern unsigned char lbl_8036C260;
 
 asm void fn_80251A44(void)
 {
@@ -25,18 +28,18 @@ lbz r4, 0x121(r3)
 lbz r5, 0x122(r30)
 srwi r3, r0, 0x18
 bl fn_8025FC64
-lis r5, -0x7fd6
+lis r5, lbl_8029FF7C@ha
 rlwinm r6, r3, 0x1b, 0x15, 0x1d
-addi r3, r5, -0x84
+addi r3, r5, lbl_8029FF7C@l
 lwz r0, 0(r31)
 lfsx f31, r3, r6
 lbz r4, 0x121(r30)
 rlwinm r3, r0, 0x18, 0x18, 0x1f
 lbz r5, 0x122(r30)
 bl fn_8025FC64
-lis r4, -0x7fd6
+lis r4, lbl_8029F1CC@ha
 rlwinm r0, r3, 0x1b, 0x15, 0x1d
-addi r3, r4, -0xe34
+addi r3, r4, lbl_8029F1CC@l
 lwzx r0, r3, r0
 stw r0, 8(r1)
 lwz r0, 0(r31)
@@ -44,10 +47,10 @@ lbz r4, 0x121(r30)
 lbz r5, 0x122(r30)
 rlwinm r3, r0, 0x10, 0x18, 0x1f
 bl fn_8025FC64
-lis r4, -0x7fd6
-lfs f0, -0x4900(r2)
+lis r4, lbl_8029F1CC@ha
+lfs f0, lbl_8036C260
 rlwinm r0, r3, 0x1b, 0x15, 0x1d
-addi r3, r4, -0xe34
+addi r3, r4, lbl_8029F1CC@l
 fmuls f1, f0, f31
 lwzx r0, r3, r0
 stw r0, 0xc(r1)
@@ -62,11 +65,11 @@ lbz r4, 0x121(r30)
 lbz r5, 0x122(r30)
 clrlwi r3, r0, 0x18
 bl fn_8025FC64
-lis r4, -0x7fd6
+lis r4, lbl_8029F1CC@ha
 lis r0, -0x8000
 rlwinm r5, r3, 0x1b, 0x15, 0x1d
 stw r0, 0x14(r1)
-addi r3, r4, -0xe34
+addi r3, r4, lbl_8029F1CC@l
 addi r4, r1, 8
 lwzx r3, r3, r5
 li r5, 2
