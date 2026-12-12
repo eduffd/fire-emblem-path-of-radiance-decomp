@@ -65,8 +65,15 @@ def main(argv=None):
     orr = relocs(ours)
     omap = {(o, t): s for o, t, s in orr}
 
-    with open(src, encoding="utf-8") as f:
-        lines = f.read().splitlines()
+    # newline="" keeps the store's EOL out of the translation layer: read the
+    # text as-is, split on the terminator the file actually uses, and write
+    # back the same one (issue #150).
+    with open(src, encoding="utf-8", newline="") as f:
+        text = f.read()
+    eol = "\r\n" if "\r\n" in text else "\n"
+    lines = text.split(eol)
+    if lines and lines[-1] == "":
+        lines.pop()
     lineoffs = []
     inblock = False
     off = 0
@@ -147,8 +154,8 @@ def main(argv=None):
         extern_idx = [i for i, ln in enumerate(lines) if ln.startswith("extern ")]
         idx = max(extern_idx) if extern_idx else -1
         lines[idx + 1 : idx + 1] = decls
-    with open(src, "w", newline="") as f:
-        f.write("\n".join(lines) + "\n")
+    with open(src, "w", encoding="utf-8", newline="") as f:
+        f.write(eol.join(lines) + eol)
     print(f"applied {len(edits)} edits, {len(decls)} externs")
     return 0
 
