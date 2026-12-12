@@ -11,6 +11,7 @@ extern void fn_802508E0(void);
 extern void fn_802555A0(void);
 extern void fn_80255FB0(void);
 extern void fn_8025FC64(void);
+extern unsigned char lbl_803689A8;
 
 asm void fn_802488C8(void)
 {
@@ -262,12 +263,12 @@ li r4, 0
 b L_80248c60
 L_80248c40:
 clrlwi r0, r3, 0x18
-lwz r3, -0x63f8(r13)
+lwz r3, lbl_803689A8
 mulli r5, r0, 0x458
 addi r0, r5, 0x11c
 stbx r4, r3, r0
 addi r0, r5, 0xec
-lwz r3, -0x63f8(r13)
+lwz r3, lbl_803689A8
 lwzx r3, r3, r0
 L_80248c60:
 addis r0, r3, 1
@@ -304,12 +305,12 @@ li r4, 0
 b L_80248cf8
 L_80248cd8:
 clrlwi r0, r3, 0x18
-lwz r3, -0x63f8(r13)
+lwz r3, lbl_803689A8
 mulli r5, r0, 0x458
 addi r0, r5, 0x11c
 stbx r4, r3, r0
 addi r0, r5, 0xec
-lwz r3, -0x63f8(r13)
+lwz r3, lbl_803689A8
 lwzx r3, r3, r0
 L_80248cf8:
 addis r0, r3, 1

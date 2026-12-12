@@ -4,14 +4,12 @@
 For every .text reloc the DOL reference carries but the built object lacks,
 rewrite the mapped source line's operand into the form that makes mwcc emit
 the same relocation: bare symbol for SDA21, sym@ha / sym@l for ADDR16 pairs,
-bare symbol for ADDR16. Adds the needed extern declarations.
+bare symbol for ADDR16, bare symbol as a branch target for REL24. Adds the
+needed extern declarations, never for a symbol the TU itself defines.
 
 Provenance: lane A, FIED-14 wave 1 (DECISIONS rows 2060-2067). The recipe
 turned ten byte-exact-at-object-level THP units into objdiff 100.0; the
 operand FORM, not the body shape, was the only mismatch.
-
-Usage (from any worktree, unit relative to src/DolphinSDK/THPMovieEngine/):
-    python3 tools/fe9/relofix.py <unit> [--apply]
 
 Dry run by default; --apply rewrites the source. Externs are declared scalar
 (`extern unsigned char sym;`) — the array form flips the emission to
@@ -22,6 +20,8 @@ import os
 import re
 import subprocess
 import sys
+
+from . import cli
 
 WT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RE = WT + "/build/binutils/powerpc-eabi-readelf"
@@ -39,9 +39,19 @@ def relocs(obj):
     return res
 
 
-def main():
-    unit = sys.argv[1]
-    apply_ = "--apply" in sys.argv
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("relofix", __doc__.splitlines()[0])
+    ap.add_argument(
+        "unit",
+        help="unit name under src/DolphinSDK/THPMovieEngine/, no extension",
+    )
+    ap.add_argument(
+        "--apply", action="store_true", help="rewrite the source (default: dry run)"
+    )
+    args = ap.parse_args(argv)
+    unit = args.unit
+    apply_ = args.apply
     ref = f"{WT}/build/GFEE01/obj/DolphinSDK/THPMovieEngine/{unit}.o"
     ours = f"{WT}/build/GFEE01/src/DolphinSDK/THPMovieEngine/{unit}.o"
     src = f"{WT}/src/DolphinSDK/THPMovieEngine/{unit}.c"
@@ -49,7 +59,7 @@ def main():
     orr = relocs(ours)
     omap = {(o, t): s for o, t, s in orr}
 
-    with open(src, encoding="utf-8") as f:
+    with open(src, encoding="utf-8", newline="") as f:
         lines = f.read().splitlines()
     lineoffs = []
     inblock = False
@@ -88,6 +98,25 @@ def main():
             continue
         if typ == "R_PPC_EMB_SDA21":
             new = re.sub(r",\s*-?0x[0-9a-fA-F]+\((?:r13|r2)\)", f", {sym}", txt)
+            if new == txt and re.match(
+                r"^[a-z]+\s+r\d+\s*,\s*(?:r13|r2)\s*,\s*-?0x[0-9a-fA-F]+$", txt
+            ):
+                # measured: mwcc's asm parser takes a bare symbol only in the
+                # two-operand load/store displacement, so a three-operand addi
+                # cannot carry the reloc (it refuses the symbol immediate);
+                # this site is a body difference, not an operand form
+                problems.append(
+                    f"line {lineno}: EMB_SDA21 on a 3-operand addi "
+                    f"({txt}) - mwcc has no symbol form here"
+                )
+                continue
+        elif typ == "R_PPC_REL24":
+            # a call/branch the DOL relocs to a symbol the transcription wrote
+            # as a local label; only branch instructions may carry it
+            if not re.match(r"^(?:b|bl|ba|bla)\s+\S+$", txt):
+                problems.append(f"REL24 at {roff:04x} is not a branch: {txt}")
+                continue
+            new = re.sub(r"^([a-z]+\s+)\S+$", rf"\1{sym}", txt)
         elif typ == "R_PPC_ADDR16_HA":
             new = re.sub(r",\s*-?0x[0-9a-fA-F]+$", f", {sym}@ha", txt)
         elif typ == "R_PPC_ADDR16_LO":
@@ -118,11 +147,14 @@ def main():
     for lineno, new, _ in edits:
         indent = re.match(r"\s*", lines[lineno - 1]).group(0)
         lines[lineno - 1] = indent + new.strip()
-    # externs for symbols not yet declared
+    # externs for symbols not yet declared; a symbol this TU already defines
+    # (the asm function itself, or a local label) must not be re-declared
     body = "\n".join(lines)
+    defined = set(re.findall(r"^asm\s+(?:\w+\s+)?(\w+)\s*\(", body, re.M))
+    defined |= set(re.findall(r"^(\w+):$", body, re.M))
     decls = []
     for sym in sorted(syms_needed):
-        if re.search(rf"extern[^;]*\b{sym}\b", body):
+        if sym in defined or re.search(rf"extern[^;]*\b{sym}\b", body):
             continue
         decls.append(f"extern unsigned char {sym};")
     if decls:
@@ -131,7 +163,7 @@ def main():
         extern_idx = [i for i, ln in enumerate(lines) if ln.startswith("extern ")]
         idx = max(extern_idx) if extern_idx else -1
         lines[idx + 1 : idx + 1] = decls
-    with open(src, "w", newline="") as f:
+    with open(src, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + "\n")
     print(f"applied {len(edits)} edits, {len(decls)} externs")
     return 0
