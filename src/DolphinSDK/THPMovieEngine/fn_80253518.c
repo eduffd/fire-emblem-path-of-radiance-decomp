@@ -7,6 +7,7 @@ extern void fn_8025EEE8(void);
 extern void fn_8025FFC8(void);
 extern u8 lbl_8029F400;
 extern u8 lbl_8029F420;
+extern u8 lbl_8034CBB4;
 
 asm void fn_80253518(void)
 {
@@ -28,11 +29,11 @@ lbz r3, 0x11f(r3)
 rlwinm r6, r0, 0xb, 0x15, 0x1c
 lwz r7, 0x114(r30)
 add r8, r5, r6
-lis r5, -0x7fcb
+lis r5, lbl_8034CBB4@ha
 lwz r29, 0(r8)
 mulli r10, r3, 0x90
 lwz r28, 4(r8)
-addi r9, r5, -0x344c
+addi r9, r5, lbl_8034CBB4@l
 lwz r8, 0x118(r30)
 li r6, 0
 and r3, r7, r29
