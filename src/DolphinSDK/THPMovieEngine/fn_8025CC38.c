@@ -7,6 +7,17 @@ extern void _savegpr_21(void);
 extern void fmod(void);
 extern void __cvt_fp2unsigned(void);
 extern void _restgpr_21(void);
+extern unsigned char lbl_8029FF7C;
+extern unsigned char lbl_802A1BD8;
+extern unsigned char lbl_8036C2A8;
+extern unsigned char lbl_8036C2AC;
+extern unsigned char lbl_8036C2B0;
+extern unsigned char lbl_8036C2B8;
+extern unsigned char lbl_8036C2C0;
+extern unsigned char lbl_8036C2C8;
+extern unsigned char lbl_8036C2D0;
+extern unsigned char lbl_8036C2D4;
+extern unsigned char lbl_8036C2D8;
 
 asm void fn_8025CC38(void)
 {
@@ -41,16 +52,16 @@ psq_st f20, 0x58(r1), 0, 0
 addi r11, r1, 0x50
 bl _savegpr_21
 clrlwi. r0, r3, 0x18
-lis r3, -0x7fd6
-addi r31, r3, -0x84
+lis r3, lbl_8029FF7C@ha
+addi r31, r3, lbl_8029FF7C@l
 fmr f22, f1
-lis r3, -0x7fd6
+lis r3, lbl_802A1BD8@ha
 fmr f31, f2
 fmr f21, f3
 mr r25, r4
 mr r26, r7
 mr r27, r8
-addi r30, r3, 0x1bd8
+addi r30, r3, lbl_802A1BD8@l
 bne L_8025cce0
 addi r31, r30, 0
 L_8025cce0:
@@ -73,10 +84,10 @@ subf r5, r8, r5
 subf r4, r4, r6
 stw r0, 0x10(r1)
 andc r0, r7, r5
-lfd f2, -0x48a8(r2)
+lfd f2, lbl_8036C2B8
 andc r3, r3, r4
 stw r0, 0xc(r1)
-lfs f3, -0x48a0(r2)
+lfs f3, lbl_8036C2C0
 cmplwi r27, 0
 stw r3, 0x14(r1)
 lfd f1, 8(r1)
@@ -87,14 +98,14 @@ fmuls f24, f3, f1
 fmuls f20, f3, f0
 beq L_8025cd9c
 fmr f1, f24
-lfd f2, -0x4898(r2)
+lfd f2, lbl_8036C2C8
 bl fmod
 frsp f26, f1
 fmr f1, f24
 bl __cvt_fp2unsigned
-lfs f0, -0x4890(r2)
+lfs f0, lbl_8036C2D0
 mr r29, r3
-lfd f2, -0x4898(r2)
+lfd f2, lbl_8036C2C8
 fsubs f23, f0, f24
 fmr f1, f23
 bl fmod
@@ -105,28 +116,28 @@ mr r28, r3
 L_8025cd9c:
 cmplwi r26, 0
 beq L_8025cdb8
-lfs f2, -0x48b4(r2)
-lfs f1, -0x488c(r2)
+lfs f2, lbl_8036C2AC
+lfs f1, lbl_8036C2D4
 fsubs f0, f24, f2
 fmuls f0, f1, f0
 fadds f24, f2, f0
 L_8025cdb8:
 fmr f1, f24
-lfd f2, -0x4898(r2)
+lfd f2, lbl_8036C2C8
 bl fmod
 frsp f30, f1
 fmr f1, f24
 bl __cvt_fp2unsigned
 fmr f1, f20
-lfd f2, -0x4898(r2)
+lfd f2, lbl_8036C2C8
 mr r22, r3
 bl fmod
 frsp f29, f1
 fmr f1, f20
 bl __cvt_fp2unsigned
-lfs f0, -0x4890(r2)
+lfs f0, lbl_8036C2D0
 mr r23, r3
-lfd f2, -0x4898(r2)
+lfd f2, lbl_8036C2C8
 fsubs f23, f0, f24
 fsubs f20, f0, f20
 fmr f1, f23
@@ -135,7 +146,7 @@ frsp f28, f1
 fmr f1, f23
 bl __cvt_fp2unsigned
 fmr f1, f20
-lfd f2, -0x4898(r2)
+lfd f2, lbl_8036C2C8
 mr r24, r3
 bl fmod
 frsp f27, f1
@@ -144,19 +155,19 @@ bl __cvt_fp2unsigned
 cmplwi r27, 0
 mr r26, r3
 bne L_8025d0b4
-lfs f0, -0x48b8(r2)
+lfs f0, lbl_8036C2A8
 fmuls f20, f0, f22
 fmr f1, f20
 bl __cvt_fp2unsigned
 lis r0, 0x4330
-lfs f7, -0x48b4(r2)
+lfs f7, lbl_8036C2AC
 stw r3, 0x14(r1)
 slwi r4, r3, 2
 addi r28, r30, 0x204
 slwi r23, r23, 2
 stw r0, 0x10(r1)
 add r3, r31, r4
-lfd f1, -0x48a8(r2)
+lfd f1, lbl_8036C2B8
 addi r27, r28, 4
 lfd f0, 0x10(r1)
 fsubs f26, f7, f29
@@ -164,14 +175,14 @@ lfsx f2, r28, r23
 slwi r26, r26, 2
 fsubs f3, f0, f1
 lfsx f1, r27, r23
-lfs f0, -0x48b8(r2)
+lfs f0, lbl_8036C2A8
 lfsx f5, r31, r4
 fmuls f2, f26, f2
 fsubs f8, f20, f3
 lfs f4, 4(r3)
 fmuls f1, f29, f1
 fmuls f25, f0, f31
-lfs f3, -0x48b0(r2)
+lfs f3, lbl_8036C2B0
 fsubs f6, f7, f8
 fmuls f0, f8, f4
 slwi r22, r22, 2
@@ -213,20 +224,20 @@ stw r3, 0xc(r1)
 add r3, r31, r4
 lfsx f0, r28, r23
 stw r0, 8(r1)
-lfd f3, -0x48a8(r2)
+lfd f3, lbl_8036C2B8
 fmuls f2, f26, f0
 lfd f0, 8(r1)
 lfsx f1, r27, r23
 fsubs f3, f0, f3
-lfs f0, -0x48b8(r2)
+lfs f0, lbl_8036C2A8
 fmuls f1, f29, f1
-lfs f5, -0x48b4(r2)
+lfs f5, lbl_8036C2AC
 fmuls f22, f0, f21
 lfsx f4, r31, r4
 fsubs f6, f25, f3
 lfs f3, 4(r3)
 fadds f0, f2, f1
-lfs f2, -0x48b0(r2)
+lfs f2, lbl_8036C2B0
 fmr f1, f22
 fsubs f5, f5, f6
 fmuls f3, f6, f3
@@ -262,18 +273,18 @@ stw r3, 0x1c(r1)
 add r3, r31, r4
 lfsx f0, r28, r23
 stw r0, 0x18(r1)
-lfd f3, -0x48a8(r2)
+lfd f3, lbl_8036C2B8
 fmuls f1, f26, f0
 lfd f2, 0x18(r1)
 lfsx f0, r27, r23
 fsubs f5, f2, f3
-lfs f4, -0x48b4(r2)
+lfs f4, lbl_8036C2AC
 fmuls f0, f29, f0
 lfsx f3, r31, r4
 lfs f2, 4(r3)
 fsubs f5, f22, f5
 fadds f0, f1, f0
-lfs f1, -0x48b0(r2)
+lfs f1, lbl_8036C2B0
 fsubs f4, f4, f5
 fmuls f2, f5, f2
 fmuls f3, f4, f3
@@ -303,19 +314,19 @@ fmuls f0, f4, f0
 stfs f0, 0x18(r25)
 b L_8025d2b0
 L_8025d0b4:
-lfs f0, -0x48b8(r2)
+lfs f0, lbl_8036C2A8
 fmuls f20, f0, f22
 fmr f1, f20
 bl __cvt_fp2unsigned
 lis r0, 0x4330
-lfs f0, -0x48b4(r2)
+lfs f0, lbl_8036C2AC
 stw r3, 0x1c(r1)
 slwi r4, r3, 2
 addi r27, r30, 0x204
 slwi r23, r23, 2
 stw r0, 0x18(r1)
 add r3, r31, r4
-lfd f3, -0x48a8(r2)
+lfd f3, lbl_8036C2B8
 addi r21, r27, 4
 lfd f2, 0x18(r1)
 slwi r26, r26, 2
@@ -336,7 +347,7 @@ fmuls f7, f29, f1
 fsubs f11, f0, f9
 lfsx f4, r27, r22
 fsubs f21, f0, f30
-lfs f1, -0x48b8(r2)
+lfs f1, lbl_8036C2A8
 fmuls f9, f9, f6
 slwi r24, r24, 2
 fmuls f10, f11, f10
@@ -388,19 +399,19 @@ stw r3, 0x14(r1)
 add r3, r31, r4
 lfsx f0, r27, r23
 stw r0, 0x10(r1)
-lfd f3, -0x48a8(r2)
+lfd f3, lbl_8036C2B8
 fmuls f1, f23, f0
 lfd f2, 0x10(r1)
 lfsx f0, r21, r23
 fsubs f2, f2, f3
-lfs f5, -0x48b4(r2)
+lfs f5, lbl_8036C2AC
 fmuls f0, f29, f0
 lfsx f4, r31, r4
 lfs f3, 4(r3)
 fsubs f6, f22, f2
 fadds f1, f1, f0
-lfs f2, -0x48b0(r2)
-lfs f0, -0x4888(r2)
+lfs f2, lbl_8036C2B0
+lfs f0, lbl_8036C2D8
 fsubs f5, f5, f6
 fmuls f3, f6, f3
 fmuls f4, f5, f4
