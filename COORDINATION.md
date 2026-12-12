@@ -162,3 +162,4 @@ and `dol_check.py --relink` still PASSES for the whole tree.
    `config/GFEE01/splits.txt`, `configure.py` and `symbols.txt`; keep
    them minimal and rebase rather than merge.
 4. Update your row when your scope changes or you hand a unit back.
+| FIED-17 | `fleet/fied17-probe` | Whole-unit asm-to-C conversion of DolphinSDK/THPMovieEngine/fn_8024C97C (parked, 1,184B, .text 0x8024C97C-0x8024CE1C, row 2114); sda21-requires-c-body site spelled in a C body (row-2116 measured scalar-extern mechanism), <=3 spelling rounds + <=3 unit rounds, then park with named mechanism | In progress |
