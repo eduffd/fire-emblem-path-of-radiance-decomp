@@ -60,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     orr = relocs(ours)
     omap = {(o, t): s for o, t, s in orr}
 
-    with open(src, encoding="utf-8") as f:
+    with open(src, encoding="utf-8", newline="") as f:
         lines = f.read().splitlines()
     lineoffs = []
     inblock = False
