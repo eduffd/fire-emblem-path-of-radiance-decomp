@@ -3551,7 +3551,6 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024BC58.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024BCE4.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024C84C.c"),
-                Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024C97C.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024CE60.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024D3C4.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024DA2C.c"),
