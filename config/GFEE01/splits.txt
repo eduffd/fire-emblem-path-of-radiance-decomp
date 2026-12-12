@@ -727,7 +727,13 @@ game/fn_80023E18.c:
 	.text       start:0x80023E18 end:0x80023E38
 
 game/item_80023E38.s:
-	.text       start:0x80023E38 end:0x80024390
+	.text       start:0x80023E38 end:0x80023ED0
+
+game/fn_80023ED0.c:
+	.text       start:0x80023ED0 end:0x80023EE0
+
+game/item_80023EE0.s:
+	.text       start:0x80023EE0 end:0x80024390
 
 game/fn_80024390.c:
 	.text       start:0x80024390 end:0x80024398
