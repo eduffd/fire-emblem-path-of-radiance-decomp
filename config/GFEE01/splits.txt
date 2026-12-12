@@ -1987,8 +1987,11 @@ game/gutil_8006060C_band2.c:
 game/gutil_80063954.s:
 	.text       start:0x80063954 end:0x80063A14
 
+game/fn_80063A14.c:
+	.text       start:0x80063A14 end:0x80063C2C
+
 game/gutil_80063A14.s:
-	.text       start:0x80063A14 end:0x80064BBC
+	.text       start:0x80063C2C end:0x80064BBC
 
 game/gutil_8006060C_band5.c:
 	.text       start:0x80064BBC end:0x80064C4C
