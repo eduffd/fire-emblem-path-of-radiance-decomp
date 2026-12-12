@@ -4,6 +4,9 @@
 #include <dolphin/types.h>
 
 extern void fn_80256FF0(void);
+extern unsigned char lbl_80368978;
+extern unsigned char lbl_803689A8;
+extern unsigned char lbl_80368A44;
 
 asm void fn_80257224(void)
 {
@@ -13,13 +16,13 @@ mflr r0
 li r5, -1
 stw r0, 0x14(r1)
 stw r31, 0xc(r1)
-lbz r0, -0x6428(r13)
+lbz r0, lbl_80368978
 cmplwi r0, 0
 beq L_802572d0
 addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8025728c
-lwz r4, -0x635c(r13)
+lwz r4, lbl_80368A44
 b L_80257270
 L_80257258:
 lwz r0, 8(r4)
@@ -46,7 +49,7 @@ mr r6, r0
 b L_802572c4
 L_80257298:
 clrlwi r3, r6, 0x18
-lwz r4, -0x63f8(r13)
+lwz r4, lbl_803689A8
 mulli r0, r3, 0x458
 add r4, r4, r0
 lwz r0, 0xf4(r4)

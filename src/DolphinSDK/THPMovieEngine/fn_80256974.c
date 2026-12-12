@@ -1,3 +1,10 @@
+extern unsigned char lbl_8034C110;
+extern unsigned char lbl_80359710;
+extern unsigned char lbl_80368A4C;
+extern unsigned char lbl_80368A4E;
+extern unsigned char lbl_80368A4F;
+extern unsigned char lbl_80368A50;
+extern unsigned char lbl_80368A51;
 /* fn_80256974: transcribed whole-function asm from the verified .s claim
  * (asm->C language-share conversion). */
 
@@ -7,12 +14,12 @@ asm void fn_80256974(void)
 {
     nofralloc
 stwu r1, -0x10(r1)
-lis r3, -0x7fcb
-addi r12, r3, -0x3ef0
-lis r4, -0x7fca
+lis r3, lbl_8034C110@ha
+addi r12, r3, lbl_8034C110@l
+lis r4, lbl_80359710@ha
 stw r31, 0xc(r1)
 li r31, 0
-addi r3, r4, -0x68f0
+addi r3, r4, lbl_80359710@l
 stw r30, 8(r1)
 lbz r5, 0x210(r12)
 cmplwi r5, 0
@@ -93,10 +100,10 @@ stb r7, 0xe00(r3)
 add r5, r6, r5
 addi r0, r8, -1
 cmplwi r8, 0
-stb r4, -0x634f(r13)
+stb r4, lbl_80368A51
 mr r6, r4
 stb r7, -3(r5)
-stb r0, -0x6350(r13)
+stb r0, lbl_80368A50
 ble L_80256b54
 cmplwi r8, 8
 addi r5, r8, -8
@@ -176,9 +183,9 @@ bdnz L_80256b64
 lis r3, 1
 li r0, 0
 addi r3, r3, -1
-stb r0, -0x6351(r13)
-sth r3, -0x6354(r13)
-stb r0, -0x6352(r13)
+stb r0, lbl_80368A4F
+sth r3, lbl_80368A4C
+stb r0, lbl_80368A4E
 lwz r31, 0xc(r1)
 lwz r30, 8(r1)
 addi r1, r1, 0x10
