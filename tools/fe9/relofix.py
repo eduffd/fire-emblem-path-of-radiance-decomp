@@ -10,8 +10,8 @@ Provenance: lane A, FIED-14 wave 1 (DECISIONS rows 2060-2067). The recipe
 turned ten byte-exact-at-object-level THP units into objdiff 100.0; the
 operand FORM, not the body shape, was the only mismatch.
 
-Usage (from any worktree, unit relative to src/DolphinSDK/THPMovieEngine/):
-    python3 tools/fe9/relofix.py <unit> [--apply]
+Usage (from any worktree, unit named under src/DolphinSDK/THPMovieEngine/):
+    python3 -m tools.fe9.relofix <unit> [--apply]
 
 Dry run by default; --apply rewrites the source. Externs are declared scalar
 (`extern unsigned char sym;`) — the array form flips the emission to
@@ -24,6 +24,10 @@ import subprocess
 import sys
 
 WT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if WT not in sys.path:
+    sys.path.insert(0, WT)
+from tools.fe9 import cli  # repo root, not a default sys.path entry
+
 RE = WT + "/build/binutils/powerpc-eabi-readelf"
 
 
@@ -39,9 +43,22 @@ def relocs(obj):
     return res
 
 
-def main():
-    unit = sys.argv[1]
-    apply_ = "--apply" in sys.argv
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    ap = cli.parser("relofix", __doc__.splitlines()[0])
+    ap.add_argument(
+        "unit",
+        help="unit under src/DolphinSDK/THPMovieEngine/, without the .c "
+        "suffix (e.g. fn_8024E758)",
+    )
+    ap.add_argument(
+        "--apply",
+        action="store_true",
+        help="rewrite the source (default: dry run, print the edits only)",
+    )
+    args = ap.parse_args(argv)
+    unit = args.unit
+    apply_ = args.apply
     ref = f"{WT}/build/GFEE01/obj/DolphinSDK/THPMovieEngine/{unit}.o"
     ours = f"{WT}/build/GFEE01/src/DolphinSDK/THPMovieEngine/{unit}.o"
     src = f"{WT}/src/DolphinSDK/THPMovieEngine/{unit}.c"
@@ -49,7 +66,7 @@ def main():
     orr = relocs(ours)
     omap = {(o, t): s for o, t, s in orr}
 
-    with open(src, encoding="utf-8") as f:
+    with open(src, encoding="utf-8", newline="") as f:
         lines = f.read().splitlines()
     lineoffs = []
     inblock = False
@@ -131,7 +148,7 @@ def main():
         extern_idx = [i for i, ln in enumerate(lines) if ln.startswith("extern ")]
         idx = max(extern_idx) if extern_idx else -1
         lines[idx + 1 : idx + 1] = decls
-    with open(src, "w", newline="") as f:
+    with open(src, "w", encoding="utf-8", newline="") as f:
         f.write("\n".join(lines) + "\n")
     print(f"applied {len(edits)} edits, {len(decls)} externs")
     return 0
