@@ -28,7 +28,9 @@ def dead_links(root: Path) -> list[str]:
     for rel in sorted(tracked):
         if not rel.endswith(".md"):
             continue
-        text = (root / rel).read_text(encoding="utf-8", errors="ignore")
+        with open(root / rel, encoding="utf-8", errors="ignore",
+                  newline="") as fh:
+            text = fh.read()
         for i, line in enumerate(text.splitlines(), 1):
             for _label, target in LINK.findall(line):
                 t = target.strip()
