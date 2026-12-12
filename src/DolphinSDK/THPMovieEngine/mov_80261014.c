@@ -9,6 +9,7 @@
 typedef struct arg_t_ arg_t;
 
 extern void fn_8025F534(s16 arg0, s16 arg1);
+extern unsigned char jumptable_802A1E68;
 
 asm void fn_80261014(arg_t* arg)
 {
@@ -37,9 +38,9 @@ L10:
     extsh r8, r5
     cmplwi r0, 8
     bgt L2d
-    lis r5, -0x7fd6
+    lis r5, jumptable_802A1E68@ha
     slwi r0, r0, 2
-    addi r5, r5, 0x1e68
+    addi r5, r5, jumptable_802A1E68@l
     lwzx r0, r5, r0
     mtctr r0
     bctr

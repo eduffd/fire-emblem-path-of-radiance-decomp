@@ -74,8 +74,8 @@ stbx r3, r8, r0
 blr
 L_80260150:
 mulli r4, r0, 0x86
-lis r3, -0x7fca
-addi r5, r3, 0x1a98
+lis r3, lbl_80361A98@ha
+addi r5, r3, lbl_80361A98@l
 mulli r0, r7, 0x86
 add r3, r5, r4
 lbzx r4, r3, r6

@@ -6,6 +6,11 @@ typedef struct BE4S_arg_ BE4S_arg;
 
 extern void _savegpr_27(void);
 extern void _restgpr_27(void);
+extern unsigned char lbl_8034CBB4;
+extern unsigned char lbl_8034D034;
+extern unsigned char lbl_8035D118;
+extern unsigned char lbl_80368AC8;
+extern unsigned char lbl_80368ACC;
 
 /* fn_80260BE4: init/defaults writer; transcribed as asm from the DOL.
  * C spellings all fold loop-2's mid-body pointer bump into store disps
@@ -98,11 +103,11 @@ asm void fn_80260BE4(BE4S_arg* arg)
     stb r27, 0xa8(r3)
     b La7
 L53:
-    lis r4, -0x7fcb
-    lis r3, -0x7fcb
-    addi r5, r3, -0x344c
+    lis r4, lbl_8034D034@ha
+    lis r3, lbl_8034CBB4@ha
+    addi r5, r3, lbl_8034CBB4@l
     li r0, 2
-    addi r4, r4, -0x2fcc
+    addi r4, r4, lbl_8034D034@l
     li r3, 0
     mtctr r0
 L5a:
@@ -141,9 +146,9 @@ L5a:
     stb r3, 0x23e(r5)
     addi r5, r5, 0x240
     bdnz L5a  /* was: 0xffffffffffffff78 */
-    lis r3, -0x7fca
+    lis r3, lbl_8035D118@ha
     li r0, 4
-    addi r5, r3, -0x2ee8
+    addi r5, r3, lbl_8035D118@l
     li r3, 0
     mtctr r0
 L82:
@@ -187,8 +192,8 @@ L82:
 La7:
     li r3, 0x50
     li r0, 0x3e80
-    stw r3, -0x62d4(r13)
-    stw r0, -0x62d8(r13)
+    stw r3, lbl_80368ACC
+    stw r0, lbl_80368AC8
     addi r11, r1, 0x20
     bl _restgpr_27
     lwz r0, 0x24(r1)
