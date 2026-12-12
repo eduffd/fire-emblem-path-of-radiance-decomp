@@ -9,6 +9,11 @@ park/wall/attempt state. The defects it kills, each a real past class:
   append-tab           a tab or newline inside a field would become a
                        column separator (the fragment-line class
                        field_errors documents)
+  append-separator     the splitlines() line-boundary class (U+2028,
+                       U+2029, \x85, a lone \r, ...) is refused: a field
+                       is one line of the store, and such a character
+                       fragmented the merge driver's row model on the
+                       next append-merge (issue #156)
   append-possessive    `row N's <phrase>` must join row N's text (the
                        decisions lane refuses paraphrase drift; row
                        1159 cites row 1128)
@@ -143,6 +148,26 @@ def _tab_case(tmp: Path) -> tuple[bool, str]:
         return False, "RED  append-tab: the refused append wrote anyway"
     return True, ("ok   append-tab: refused with nothing written (the "
                   "column-separator class)")
+
+
+def _separator_case(tmp: Path) -> tuple[bool, str]:
+    for ch in ("\r", "\x0b", "\x0c", "\x1c", "\x1d", "\x1e", "\x85",
+               "\u2028", "\u2029"):
+        name = f"U+{ord(ch):04X}"
+        r = _root(tmp, f"sep-{ord(ch):04X}")
+        before = (r / "DECISIONS.tsv").read_bytes()
+        try:
+            cite.append(r, "what", f"why carries {ch} inside", "ev")
+            return False, (f"RED  append-separator: {name} in a field was "
+                           f"accepted")
+        except cite.CiteRefused:
+            pass
+        if (r / "DECISIONS.tsv").read_bytes() != before:
+            return False, (f"RED  append-separator: the refused append "
+                           f"carrying {name} wrote anyway")
+    return True, ("ok   append-separator: the splitlines() boundary class "
+                  "(CR VT FF FS GS RS NEL U+2028 U+2029) is refused with "
+                  "nothing written (issue #156's fragment class)")
 
 
 def _possessive_case(tmp: Path) -> tuple[bool, str]:
@@ -752,7 +777,8 @@ def run() -> int:
     lines = []
     tmp = Path(tempfile.mkdtemp(prefix="fe9-cite-fixtures-"))
     try:
-        for case in (_append_case, _tab_case, _possessive_case,
+        for case in (_append_case, _tab_case, _separator_case,
+                     _possessive_case,
                      _suggest_case, _park_case, _park_registered_case,
                      _park_existing_case, _atomic_case, _attempt_case,
                      _unpark_case, _unpark_registered_case,
