@@ -16,6 +16,9 @@ extern void fn_802607F4(void);
 extern void fn_80261214(void);
 extern void fn_802616F4(void);
 extern void fn_80261BC8(void);
+extern unsigned char lbl_803689A8;
+extern unsigned char lbl_803689B8;
+extern unsigned char lbl_803689BC;
 
 asm void fn_80248D28(void)
 {
@@ -26,7 +29,7 @@ stw r0, 0x34(r1)
 addi r11, r1, 0x30
 bl _savegpr_27
 mr r27, r3
-lwz r4, -0x63f8(r13)
+lwz r4, lbl_803689A8
 mulli r0, r27, 0x458
 add r28, r4, r0
 bl fn_802616F4
@@ -36,9 +39,9 @@ lwz r0, 0x34(r28)
 cmplwi r0, 0
 beq L_80249438
 L_80248d64:
-lwz r4, -0x63e8(r13)
+lwz r4, lbl_803689B8
 mr r30, r28
-lwz r5, -0x63e4(r13)
+lwz r5, lbl_803689BC
 li r29, 0
 lwz r3, 0x28(r28)
 lwz r0, 0x24(r28)

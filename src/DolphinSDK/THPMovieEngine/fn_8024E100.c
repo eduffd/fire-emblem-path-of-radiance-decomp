@@ -24,9 +24,9 @@ mr r29, r3
 stw r28, 0x10(r1)
 li r28, 0
 bl fn_8026372C
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r0, 8
-addi r30, r3, -0x2b48
+addi r30, r3, lbl_8034D4B8@l
 li r4, 0
 mr r3, r30
 mtctr r0
@@ -246,8 +246,8 @@ mulli r28, r3, 0x68
 lbzx r0, r29, r28
 cmplwi r0, 3
 bne L_8024e494
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r28
 lbz r3, 0x58(r3)
 bl fn_80256C14
@@ -369,8 +369,8 @@ mulli r28, r3, 0x68
 lbzx r0, r29, r28
 cmplwi r0, 3
 bne L_8024e650
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r28
 lbz r3, 0x58(r3)
 bl fn_80256C14
@@ -407,8 +407,8 @@ mulli r28, r3, 0x68
 lbzx r0, r29, r28
 cmplwi r0, 3
 bne L_8024e6e0
-lis r3, -0x7fcb
-addi r0, r3, -0x2b48
+lis r3, lbl_8034D4B8@ha
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r28
 lbz r3, 0x58(r3)
 bl fn_80256C14
@@ -434,7 +434,7 @@ lwzx r3, r3, r28
 addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024e704
-bl L_8024e100
+bl fn_8024E100
 mr r31, r3
 b L_8024e708
 L_8024e704:
