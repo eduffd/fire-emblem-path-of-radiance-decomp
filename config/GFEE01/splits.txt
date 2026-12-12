@@ -7206,7 +7206,7 @@ game/monster_80185830.s:
 game/fn_80186028.c:
 	.text       start:0x80186028 end:0x80186080
 
-game/monster_80186080.s:
+game/monster_80186080.c:
 	.text       start:0x80186080 end:0x801863BC
 
 game/fn_801863BC.c:
@@ -7566,8 +7566,20 @@ game/monster_80195178.s:
 game/fn_80195880.c:
 	.text       start:0x80195880 end:0x8019588C
 
+game/8019588C_band.c:
+	.text       start:0x8019588C end:0x801959FC
+
 game/monster_8019588C.s:
-	.text       start:0x8019588C end:0x80196840
+	.text       start:0x801959FC end:0x80196018
+
+game/fn_80196018.c:
+	.text       start:0x80196018 end:0x80196078
+
+game/monster_80196078.s:
+	.text       start:0x80196078 end:0x80196794
+
+game/80196794_band.c:
+	.text       start:0x80196794 end:0x80196840
 
 game/fn_80196840.c:
 	.text       start:0x80196840 end:0x80196844
@@ -8197,8 +8209,17 @@ game/monster_801C9A90.s:
 game/fn_801CA1B8.c:
 	.text       start:0x801CA1B8 end:0x801CA1DC
 
+game/fn_801CA1DC.c:
+	.text       start:0x801CA1DC end:0x801CA234
+
 game/monster_801CA1DC.s:
-	.text       start:0x801CA1DC end:0x801CAF2C
+	.text       start:0x801CA234 end:0x801CACE4
+
+game/801CACE4_band.c:
+	.text       start:0x801CACE4 end:0x801CADBC
+
+game/monster_801CADBC.s:
+	.text       start:0x801CADBC end:0x801CAF2C
 
 game/fn_801CAF2C.c:
 	.text       start:0x801CAF2C end:0x801CAF50
@@ -8222,7 +8243,13 @@ game/fn_801CB280.c:
 	.text       start:0x801CB280 end:0x801CB2A4
 
 game/monster_801CB280.s:
-	.text       start:0x801CB2A4 end:0x801CCF78
+	.text       start:0x801CB2A4 end:0x801CBFD0
+
+game/fn_801CBFD0.c:
+	.text       start:0x801CBFD0 end:0x801CC030
+
+game/monster_801CC030.s:
+	.text       start:0x801CC030 end:0x801CCF78
 
 game/fn_801CCF78.c:
 	.text       start:0x801CCF78 end:0x801CCF88
@@ -8717,8 +8744,17 @@ game/monster_801FC980.s:
 game/fn_801FCC44.c:
 	.text       start:0x801FCC44 end:0x801FCC68
 
+game/fn_801FCC68.c:
+	.text       start:0x801FCC68 end:0x801FCCA0
+
 game/monster_801FCC68.s:
-	.text       start:0x801FCC68 end:0x801FDE64
+	.text       start:0x801FCCA0 end:0x801FDA08
+
+game/801FDA08_band.c:
+	.text       start:0x801FDA08 end:0x801FDA70
+
+game/monster_801FDA70.s:
+	.text       start:0x801FDA70 end:0x801FDE64
 
 game/fn_801FDE64.c:
 	.text       start:0x801FDE64 end:0x801FDE88
