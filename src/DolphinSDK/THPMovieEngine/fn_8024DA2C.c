@@ -24,9 +24,9 @@ addi r11, r1, 0x30
 bl _savegpr_25
 mr r25, r3
 bl fn_8026372C
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r0, 8
-addi r30, r3, -0x2b48
+addi r30, r3, lbl_8034D4B8@l
 li r26, 0
 mr r3, r30
 mtctr r0
@@ -457,43 +457,43 @@ lwzx r3, r3, r25
 addis r0, r3, 1
 cmplwi r0, 0xffff
 beq L_8024e070
-bl L_8024da2c
+bl fn_8024DA2C
 L_8024e070:
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r4, 0
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r25
 stb r4, 0xc(r3)
 L_8024e084:
 bl fn_802636F4
 L_8024e088:
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r4, 0
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r30
 stb r4, 0xc(r3)
 L_8024e09c:
 bl fn_802636F4
 L_8024e0a0:
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r4, 0
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r27
 stb r4, 0xc(r3)
 L_8024e0b4:
 bl fn_802636F4
 L_8024e0b8:
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r4, 0
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r28
 stb r4, 0xc(r3)
 L_8024e0cc:
 bl fn_802636F4
 L_8024e0d0:
-lis r3, -0x7fcb
+lis r3, lbl_8034D4B8@ha
 li r4, 0
-addi r0, r3, -0x2b48
+addi r0, r3, lbl_8034D4B8@l
 add r3, r0, r31
 stb r4, 0xc(r3)
 L_8024e0e4:
