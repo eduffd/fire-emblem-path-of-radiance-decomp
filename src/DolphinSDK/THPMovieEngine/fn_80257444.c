@@ -6,6 +6,8 @@
 extern void _restgpr_26(void);
 extern void _savegpr_26(void);
 extern void fn_80256FF0(void);
+extern unsigned char lbl_8034C110;
+extern unsigned char lbl_803689A8;
 
 asm void fn_80257444(void)
 {
@@ -15,14 +17,14 @@ mflr r0
 stw r0, 0x24(r1)
 addi r11, r1, 0x20
 bl _savegpr_26
-lis r4, -0x7fcb
+lis r4, lbl_8034C110@ha
 mr r30, r3
-addi r31, r4, -0x3ef0
+addi r31, r4, lbl_8034C110@l
 li r27, 0
 li r29, 0
 b L_802574a0
 L_80257470:
-lwz r0, -0x63f8(r13)
+lwz r0, lbl_803689A8
 add r3, r0, r29
 lwz r0, 0x34(r3)
 cmplwi r0, 0
@@ -52,7 +54,7 @@ clrlwi r29, r26, 0x10
 mr r28, r27
 b L_80257504
 L_802574d4:
-lwz r0, -0x63f8(r13)
+lwz r0, lbl_803689A8
 add r3, r0, r28
 lwz r0, 0x34(r3)
 cmplwi r0, 0
@@ -82,7 +84,7 @@ li r29, 0
 mr r28, r29
 b L_8025756c
 L_80257538:
-lwz r0, -0x63f8(r13)
+lwz r0, lbl_803689A8
 add r4, r0, r28
 lwz r0, 0x34(r4)
 cmplwi r0, 0

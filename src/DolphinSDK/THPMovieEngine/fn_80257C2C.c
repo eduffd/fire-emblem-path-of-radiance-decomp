@@ -5,6 +5,9 @@
 
 extern void __cvt_fp2unsigned(void);
 extern u8 lbl_8029FB7C;
+extern unsigned char lbl_8036C290;
+extern unsigned char lbl_8036C298;
+extern unsigned char lbl_8036C2A0;
 
 asm void fn_80257C2C(void)
 {
@@ -59,13 +62,13 @@ lwz r3, 0xc(r31)
 lis r0, 0x4330
 stw r0, 8(r1)
 xoris r3, r3, 0x8000
-lfd f1, -0x48d0(r2)
+lfd f1, lbl_8036C290
 stw r3, 0xc(r1)
-lfs f3, -0x48c8(r2)
+lfs f3, lbl_8036C298
 lfd f0, 8(r1)
 stw r4, 0x14(r1)
 fsubs f2, f0, f1
-lfd f1, -0x48c0(r2)
+lfd f1, lbl_8036C2A0
 stw r0, 0x10(r1)
 lfd f0, 0x10(r1)
 fmuls f2, f3, f2
