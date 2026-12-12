@@ -10,6 +10,11 @@ extern void fn_80244AE8(void);
 extern void fn_80245290(void);
 extern void _restgpr_27(void);
 extern u8 lbl_8034C324;
+extern unsigned char lbl_803689A0;
+extern unsigned char lbl_8036C1D0;
+extern unsigned char lbl_8036C1E0;
+extern unsigned char lbl_8036C1F8;
+extern unsigned char lbl_8036C20C;
 
 asm void fn_8024A780(void)
 {
@@ -52,10 +57,10 @@ lis r0, 0x4330
 stw r3, 0x14(r1)
 lis r3, lbl_8034C324@ha
 addi r3, r3, lbl_8034C324@l
-lfd f1, -0x4968(r2)
+lfd f1, lbl_8036C1F8
 stw r0, 0x10(r1)
 mr r29, r3
-lfs f2, -0x4990(r2)
+lfs f2, lbl_8036C1D0
 li r28, 0
 lfd f0, 0x10(r1)
 fsubs f0, f0, f1
@@ -76,13 +81,13 @@ beq L_8024a894
 lis r0, 0x4330
 lfs f3, 0(r29)
 stw r3, 0x14(r1)
-lfd f1, -0x4968(r2)
+lfd f1, lbl_8036C1F8
 stw r0, 0x10(r1)
-lfs f2, -0x4954(r2)
+lfs f2, lbl_8036C20C
 lfd f0, 0x10(r1)
 stfs f3, 8(r29)
 fsubs f0, f0, f1
-lfs f1, -0x4980(r2)
+lfs f1, lbl_8036C1E0
 stfs f31, 4(r29)
 fdivs f0, f2, f0
 stfs f1, 0xc(r29)
@@ -118,10 +123,10 @@ li r5, 0
 bl fn_80245290
 L_8024a8f0:
 li r0, 1
-lwz r3, -0x6400(r13)
+lwz r3, lbl_803689A0
 slw r0, r0, r28
 or r0, r3, r0
-stw r0, -0x6400(r13)
+stw r0, lbl_803689A0
 L_8024a904:
 addi r28, r28, 1
 addi r29, r29, 0x30
@@ -132,12 +137,12 @@ L_8024a918:
 clrlwi r3, r27, 0x18
 lis r0, 0x4330
 stw r3, 0x14(r1)
-lis r3, -0x7fcb
-lfd f1, -0x4968(r2)
-addi r29, r3, -0x3cdc
+lis r3, lbl_8034C324@ha
+lfd f1, lbl_8036C1F8
+addi r29, r3, lbl_8034C324@l
 stw r0, 0x10(r1)
 li r28, 0
-lfs f2, -0x4990(r2)
+lfs f2, lbl_8036C1D0
 lfd f0, 0x10(r1)
 fsubs f0, f0, f1
 fmuls f31, f2, f0
@@ -157,13 +162,13 @@ beq L_8024a9b0
 lis r0, 0x4330
 lfs f3, 0(r29)
 stw r3, 0x14(r1)
-lfd f1, -0x4968(r2)
+lfd f1, lbl_8036C1F8
 stw r0, 0x10(r1)
-lfs f2, -0x4954(r2)
+lfs f2, lbl_8036C20C
 lfd f0, 0x10(r1)
 stfs f3, 8(r29)
 fsubs f0, f0, f1
-lfs f1, -0x4980(r2)
+lfs f1, lbl_8036C1E0
 stfs f31, 4(r29)
 fdivs f0, f2, f0
 stfs f1, 0xc(r29)
@@ -199,10 +204,10 @@ li r5, 0
 bl fn_80245290
 L_8024aa0c:
 li r0, 1
-lwz r3, -0x6400(r13)
+lwz r3, lbl_803689A0
 slw r0, r0, r28
 or r0, r3, r0
-stw r0, -0x6400(r13)
+stw r0, lbl_803689A0
 L_8024aa20:
 addi r28, r28, 1
 addi r29, r29, 0x30
@@ -224,12 +229,12 @@ L_8024aa50:
 clrlwi r3, r27, 0x18
 lis r0, 0x4330
 stw r3, 0x14(r1)
-lis r3, -0x7fcb
-lfd f1, -0x4968(r2)
-addi r29, r3, -0x3cdc
+lis r3, lbl_8034C324@ha
+lfd f1, lbl_8036C1F8
+addi r29, r3, lbl_8034C324@l
 stw r0, 0x10(r1)
 clrlwi r31, r4, 0x18
-lfs f2, -0x4990(r2)
+lfs f2, lbl_8036C1D0
 li r28, 0
 lfd f0, 0x10(r1)
 fsubs f0, f0, f1
@@ -247,13 +252,13 @@ beq L_8024aae4
 lis r0, 0x4330
 lfs f3, 0(r29)
 stw r3, 0x14(r1)
-lfd f1, -0x4968(r2)
+lfd f1, lbl_8036C1F8
 stw r0, 0x10(r1)
-lfs f2, -0x4954(r2)
+lfs f2, lbl_8036C20C
 lfd f0, 0x10(r1)
 stfs f3, 8(r29)
 fsubs f0, f0, f1
-lfs f1, -0x4980(r2)
+lfs f1, lbl_8036C1E0
 stfs f31, 4(r29)
 fdivs f0, f2, f0
 stfs f1, 0xc(r29)
@@ -289,10 +294,10 @@ li r5, 0
 bl fn_80245290
 L_8024ab40:
 li r0, 1
-lwz r3, -0x6400(r13)
+lwz r3, lbl_803689A0
 slw r0, r0, r28
 or r0, r3, r0
-stw r0, -0x6400(r13)
+stw r0, lbl_803689A0
 L_8024ab54:
 addi r28, r28, 1
 addi r29, r29, 0x30
@@ -301,10 +306,10 @@ blt L_8024aa84
 b L_8024ac90
 L_8024ab68:
 clrlwi r0, r29, 0x18
-lis r3, -0x7fcb
+lis r3, lbl_8034C324@ha
 mulli r6, r0, 0x30
 lwz r4, 8(r1)
-addi r5, r3, -0x3cdc
+addi r5, r3, lbl_8034C324@l
 cmplwi r4, 0
 add r8, r5, r6
 stb r30, 0x2c(r8)
@@ -319,15 +324,15 @@ stw r4, 0x1c(r1)
 add r4, r5, r6
 lfsx f5, r5, r6
 stw r0, 0x18(r1)
-lfd f3, -0x4968(r2)
+lfd f3, lbl_8036C1F8
 lfd f0, 0x18(r1)
-lfs f1, -0x4954(r2)
+lfs f1, lbl_8036C20C
 fsubs f0, f0, f3
 stw r3, 0x14(r1)
-lfs f4, -0x4990(r2)
+lfs f4, lbl_8036C1D0
 stw r0, 0x10(r1)
 fdivs f0, f1, f0
-lfs f1, -0x4980(r2)
+lfs f1, lbl_8036C1E0
 lfd f2, 0x10(r1)
 stfs f5, 8(r4)
 fsubs f2, f2, f3
@@ -341,9 +346,9 @@ clrlwi r3, r27, 0x18
 lis r0, 0x4330
 stw r3, 0x1c(r1)
 add r3, r5, r6
-lfd f1, -0x4968(r2)
+lfd f1, lbl_8036C1F8
 stw r0, 0x18(r1)
-lfs f2, -0x4990(r2)
+lfs f2, lbl_8036C1D0
 lfd f0, 0x18(r1)
 fsubs f0, f0, f1
 fmuls f0, f2, f0
@@ -376,10 +381,10 @@ li r5, 0
 bl fn_80245290
 L_8024ac7c:
 li r0, 1
-lwz r3, -0x6400(r13)
+lwz r3, lbl_803689A0
 slw r0, r0, r31
 or r0, r3, r0
-stw r0, -0x6400(r13)
+stw r0, lbl_803689A0
 L_8024ac90:
 psq_l f31, 0x48(r1), 0, 0
 addi r11, r1, 0x40
