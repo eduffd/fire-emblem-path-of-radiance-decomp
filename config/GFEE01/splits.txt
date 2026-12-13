@@ -2543,7 +2543,10 @@ game/fn_8007B104.c:
 	.text       start:0x8007B104 end:0x8007B128
 
 game/gutil_8007B128.s:
-	.text       start:0x8007B128 end:0x8007B990
+	.text       start:0x8007B128 end:0x8007B1C4
+
+game/8007B1C4_band.c:
+	.text       start:0x8007B1C4 end:0x8007B990
 
 game/fn_8007B990.c:
 	.text       start:0x8007B990 end:0x8007B9EC
