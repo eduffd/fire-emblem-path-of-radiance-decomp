@@ -6707,8 +6707,20 @@ game/monster_801651D8.c:
 game/fn_80165250.c:
 	.text       start:0x80165250 end:0x80165258
 
-game/monster_80165258.s:
-	.text       start:0x80165258 end:0x80165B04
+game/monster_80165258.c:
+	.text       start:0x80165258 end:0x8016533C
+
+game/monster_8016533C.s:
+	.text       start:0x8016533C end:0x8016562C
+
+game/monster_8016562C.c:
+	.text       start:0x8016562C end:0x801656E4
+
+game/monster_801656E4.s:
+	.text       start:0x801656E4 end:0x801658DC
+
+game/monster_801658DC.c:
+	.text       start:0x801658DC end:0x80165B04
 
 game/80165B04_band.c:
 	.text       start:0x80165B04 end:0x80165B40
