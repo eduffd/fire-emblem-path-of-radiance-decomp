@@ -141,6 +141,21 @@ class Row:
         return "\t".join(self.columns)
 
 
+def _store_lines(text: str) -> list[str]:
+    """The store's line model, owned once: the parser and the merge
+    driver must agree on row boundaries, or "row N = line N" breaks after
+    a merge moved a row carrying an exotic separator (issue #156).
+
+    A byte-exact read (issue #150) keeps a CRLF store's carriage returns,
+    so split on "\n" and strip the \r each line's own ending carries -
+    never splitlines(), which would also split on the exotic separators
+    (U+2028, \x85) a free-text column can carry. Row N is line N."""
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return [line.removesuffix("\r") for line in lines]
+
+
 def load(root: Path) -> tuple[Row, ...]:
     """Parses DECISIONS.tsv into data rows. Line 1 is the header; the last
     line wins even without a trailing newline. An empty file is zero rows,
@@ -148,14 +163,8 @@ def load(root: Path) -> tuple[Row, ...]:
     path = root / DECISIONS
     if not path.exists():
         return ()
-    lines = path.open(encoding="utf-8", newline="").read().split("\n")
-    if lines and lines[-1] == "":
-        lines.pop()
-    # A byte-exact read (issue #150) keeps a CRLF store's carriage
-    # returns, so strip the \r each line's own ending carries - never
-    # splitlines(), which would also split on the exotic separators
-    # (U+2028, \x85) a free-text column can carry. Row N is line N.
-    return tuple(Row(i, tuple(line.removesuffix("\r").split("\t")))
+    lines = _store_lines(path.open(encoding="utf-8", newline="").read())
+    return tuple(Row(i, tuple(line.split("\t")))
                  for i, line in enumerate(lines[1:], start=2))
 
 
@@ -676,7 +685,7 @@ def _git_text(root: Path, *args: str) -> str | None:
 
 
 def _data_rows(text: str) -> list[str]:
-    return text.splitlines()[1:]
+    return _store_lines(text)[1:]
 
 
 def _is_append(base: list[str], side: list[str]) -> bool:
@@ -759,7 +768,7 @@ def merge_driver(argv: list[str]) -> int:
                   "(row N is line N)", file=sys.stderr)
             return 1
         seen.add(r)
-    header = (ours_text if trunk is ours else theirs_text).splitlines()[0]
+    header = _store_lines(ours_text if trunk is ours else theirs_text)[0]
     # issue #152: the store's eol wins. %A is the working-tree store;
     # joining with a literal "\n" flipped every row of a CRLF store to LF
     # on each merge that appended rows (the #150 class on the write path).

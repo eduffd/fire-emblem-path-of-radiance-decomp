@@ -24,6 +24,12 @@ CRLF lab: the merged log must keep the store's CRLF (issue #152: the
 driver's write joined with a literal LF, flipping every row of the
 store), and every file the merge writes keeps its own endings.
 
+The separator case appends a row whose why field carries U+2028 and runs
+both merge directions through the installed driver: the merged log must
+keep the row intact (issue #156: the driver's splitlines() row model
+fragmented it while the store's parser splits on "\n" only, shifting
+every later "row N = line N").
+
 Usage: python3 -m tools.fe9.merge_fixtures
 """
 import os
@@ -36,7 +42,8 @@ from pathlib import Path
 
 from tools.fe9 import cli
 from tools.fe9.decisions import (DECISIONS, MergeState, citation_errors,
-                                 load, merge_fix, self_citation_errors)
+                                 field_errors, load, merge_fix,
+                                 self_citation_errors)
 
 _LAB_HEADER = "what\twhy\tevidence\tresult"
 _REPO = Path(__file__).resolve().parents[2]
@@ -350,6 +357,101 @@ def _crlf_driver_case(tmp: Path) -> tuple[bool, str]:
                   "docs byte-unchanged")
 
 
+def _separator_direction(root: Path, label: str,
+                         into_main: bool) -> str | None:
+    """One direction of the separator case: run the merge, assert the
+    merged store. Returns the first problem, or None for the intact log."""
+    if into_main:
+        r = _lab_run(root, "merge", "--no-commit", "-m", "m", "side")
+        if r.returncode != 0:
+            return f"{label}: merge failed: {r.stderr[-300:]}"
+        r = _lab_run(root, "commit", "-m", "m")
+        if r.returncode != 0:
+            return (f"{label}: commit failed - the pre-commit hook saw a "
+                    f"fragmented log (issue #156): {r.stderr[-300:]}")
+    else:
+        _lab_run(root, "checkout", "-q", "side")
+        r = _lab_run(root, "merge", "-m", "m", "main")
+        if r.returncode != 0:
+            return f"{label}: merge failed: {r.stderr[-300:]}"
+    text = (root / DECISIONS).open(encoding="utf-8", newline="").read()
+    phys = text.split("\n")
+    if phys and phys[-1] == "":
+        phys.pop()
+    rows = load(root)
+    if len(phys) != 8:
+        return (f"{label}: carries {len(phys)} physical lines, want 8 - "
+                f"the U+2028 row must stay one line")
+    if len(rows) != 7:
+        return f"{label}: load() sees {len(rows)} data rows, want 7"
+    if "\u2028" not in rows[4].text or len(rows[4].columns) != 4:
+        return (f"{label}: line 6 is not the intact U+2028 row: "
+                f"{rows[4].text[:80]!r}")
+    if "row 7's recipe" not in rows[6].text:
+        return (f"{label}: line 8 cites {rows[6].text[:80]!r}, "
+                f"want row 7's recipe")
+    errs = field_errors(rows)
+    if errs:
+        return f"{label}: {errs[0]}"
+    errs = _lab_errors(root)
+    if errs:
+        return f"{label}: {errs[0]}"
+    side = (root / "docs" / "side.md").open(
+        encoding="utf-8", newline="").read()
+    if "row 7" not in side:
+        return f"{label}: docs/side.md is {side!r}, want a row 7 citation"
+    dirty = _lab_run(root, "status", "--porcelain").stdout.strip()
+    if dirty:
+        return f"{label}: left uncommitted changes: {dirty}"
+    return None
+
+
+def _separator_case(tmp: Path) -> tuple[bool, str]:
+    """issue #156 regression: a row carrying U+2028 survives both merges.
+
+    The driver's row model was str.splitlines(), which splits on the
+    exotic separators (U+2028, U+2029, \x85, a lone \r) a free-text
+    column can legally carry, while the store's parser splits on "\n"
+    only. The two models disagreed on such a row: the driver counted its
+    fragments as rows, shifted every later row number by the extra
+    fragment, and mispointed the citations to the row after the split.
+    Both directions run even when one fails, so a red run names every
+    fragmented direction - the automatic one is the path the issue calls
+    unvalidated. Red while merge_driver splits with splitlines()."""
+    # This lab's main carries one more row than the standard lab, so the
+    # merged log is 8 physical lines (header + 3 base + BBBB + the U+2028
+    # row + the two side rows); _lab_merged's layout does not fit it.
+    sep_row = ("2026-10-22 fn_8000DDDD landed\twhy carries "
+               "\u2028 separator\tevidence\tdone")
+    logs = []
+    problems = []
+    for label, into_main in (("side-into-main", True),
+                             ("main-into-side", False)):
+        sub = tmp / label
+        sub.mkdir()
+        root = _lab_repo(sub)
+        _lab_install(sub, root)
+        # The U+2028 row rides on main: trunk when merging into main.
+        with (root / DECISIONS).open("a", encoding="utf-8", newline="") as f:
+            f.write(sep_row + "\n")
+        _lab_run(root, "add", "-A")
+        _lab_run(root, "commit", "-qm", "main's U+2028 row")
+        bad = _separator_direction(root, label, into_main)
+        if bad is None:
+            logs.append((root / DECISIONS).read_bytes())
+        else:
+            problems.append(bad)
+    if problems:
+        return False, "RED  separator: " + "; ".join(problems)
+    if logs[0] != logs[1]:
+        return False, ("RED  separator: the two directions produced "
+                       "different merged logs")
+    return True, ("ok   separator: a U+2028 row survives both merge "
+                  "directions (issue #156): 7 data rows, line 6 intact, "
+                  "line 8 cites row 7, docs/side.md -> row 7, one log "
+                  "both ways")
+
+
 def run() -> int:
     """The merge lab: union merge mispoints a citation (the C4-6 failure),
     and the driver plus hooks converge both merge directions to one log."""
@@ -427,6 +529,13 @@ def run() -> int:
         shutil.rmtree(tmp, ignore_errors=True)
     ok = ok and drv_ok
     say(drv_text)
+    tmp = Path(tempfile.mkdtemp(prefix="fe9-merge-lab-"))
+    try:
+        sep_ok, sep_text = _separator_case(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    ok = ok and sep_ok
+    say(sep_text)
     verdict = "merge-fixtures GREEN" if ok else "merge-fixtures RED"
     say(verdict)
     (ev / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")

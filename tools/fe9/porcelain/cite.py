@@ -119,9 +119,18 @@ def _split_store(text: str) -> tuple[list[str], str]:
             for line in text.split("\n")], eol
 
 
+# The characters str.splitlines() treats as line boundaries other than
+# "\n" (issue #156). A field is one line of the store, and any
+# splitlines() reader fragments a row carrying one of these. Refuse the
+# class at the write site, where the text enters the store.
+_LINE_BOUNDARIES = ("\r", "\x0b", "\x0c", "\x1c", "\x1d", "\x1e", "\x85",
+                    "\u2028", "\u2029")
+
+
 def _compose_row(what: str, why: str, evidence: str, result: str) -> str:
     """The four-column line; a tab or newline inside a field would
-    become column separators (field_errors' fragment-line class)."""
+    become column separators (field_errors' fragment-line class), and a
+    splitlines() line boundary would fragment the row (issue #156)."""
     fields = (what, why, evidence, result)
     for f in fields:
         if "\t" in f or "\n" in f:
@@ -129,6 +138,16 @@ def _compose_row(what: str, why: str, evidence: str, result: str) -> str:
                 "a row field contains a tab or newline\n"
                 "    fix: a field is one column of one line; move the "
                 "detail into another field or shorten it")
+        hits = [c for c in _LINE_BOUNDARIES if c in f]
+        if hits:
+            names = ", ".join(f"U+{ord(c):04X}" for c in hits)
+            raise CiteRefused(
+                f"a row field contains a line-boundary character "
+                f"({names})\n"
+                "    fix: a field is one line of the store; replace the "
+                "character with a space or ordinary text, because a "
+                "splitlines() reader fragments a row carrying one of "
+                "them (issue #156)")
         if not f.strip():
             raise CiteRefused(
                 "a row field is empty\n"
