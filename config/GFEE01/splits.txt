@@ -2330,7 +2330,16 @@ game/fn_80074F0C.c:
 	.text       start:0x80074F0C end:0x80074F20
 
 game/gutil_80074F20.s:
-	.text       start:0x80074F20 end:0x800752F4
+	.text       start:0x80074F20 end:0x800750D8
+
+game/gutil_800750D8_band.c:
+	.text       start:0x800750D8 end:0x80075178
+
+game/fn_80075178.c:
+	.text       start:0x80075178 end:0x80075290
+
+game/fn_80075290.c:
+	.text       start:0x80075290 end:0x800752F4
 
 game/800752F4_band.c:
 	.text       start:0x800752F4 end:0x80075664
