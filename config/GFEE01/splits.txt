@@ -7812,7 +7812,7 @@ game/fn_801A1D04.c:
 game/fn_801A1DB8.c:
 	.text       start:0x801A1DB8 end:0x801A1E6C
 
-game/monster_801A1D04.s:
+game/801A1E6C_band.c:
 	.text       start:0x801A1E6C end:0x801A2004
 
 game/801A2004_band.c:
