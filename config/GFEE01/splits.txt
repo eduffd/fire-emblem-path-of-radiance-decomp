@@ -2665,7 +2665,7 @@ game/monster_800832C0.s:
 game/800852BC_band.c:
 	.text       start:0x800852BC end:0x80085360
 
-game/monster_80085360.s:
+game/monster_80085360.c:
 	.text       start:0x80085360 end:0x80088CC4
 
 game/fn_80088CC4.c:
