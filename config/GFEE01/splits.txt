@@ -6712,7 +6712,7 @@ game/monster_80161B98.s:
 game/80161F7C_band.c:
 	.text       start:0x80161F7C end:0x801620BC
 
-game/monster_801620BC.s:
+game/monster_801620BC.c:
 	.text       start:0x801620BC end:0x80163200
 	.ctors      start:0x80267AFC end:0x80267B00
 
