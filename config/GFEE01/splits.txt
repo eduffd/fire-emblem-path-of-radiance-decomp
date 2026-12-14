@@ -4134,7 +4134,7 @@ game/monster_800DC454.c:
 game/fn_800DC598.c:
 	.text       start:0x800DC598 end:0x800DC5AC
 
-game/monster_800DC5AC.s:
+game/monster_800DC5AC.c:
 	.text       start:0x800DC5AC end:0x800DDC04
 
 game/fn_800DDC04.c:
