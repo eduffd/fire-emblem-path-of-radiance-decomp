@@ -988,7 +988,7 @@ game/fn_8002F774.c:
 game/fn_8002F778.c:
 	.text       start:0x8002F778 end:0x8002F788
 
-game/map_8002F770.s:
+game/map_8002F770.c:
 	.text       start:0x8002F788 end:0x80032B4C
 
 game/fn_80032B4C.c:
