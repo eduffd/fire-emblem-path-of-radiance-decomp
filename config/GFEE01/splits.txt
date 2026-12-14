@@ -5292,7 +5292,7 @@ game/monster_8010FF90.s:
 game/fn_80110220.c:
 	.text       start:0x80110220 end:0x80110228
 
-game/monster_80110228.s:
+game/monster_80110228.c:
 	.text       start:0x80110228 end:0x80112DFC
 
 game/fn_80112DFC.c:
