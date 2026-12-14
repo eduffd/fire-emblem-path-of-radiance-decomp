@@ -334,7 +334,7 @@ game/fn_800119D8.c:
 game/fn_800119E0.c:
 	.text       start:0x800119E0 end:0x80011A5C
 
-game/main_800119C0.s:
+game/main_800119C0.c:
 	.text       start:0x80011A5C end:0x80013874
 
 game/fn_80013874.c:
