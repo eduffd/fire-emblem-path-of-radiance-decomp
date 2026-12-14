@@ -6630,7 +6630,7 @@ game/monster_801519EC.c:
 game/fn_80151CE0.c:
 	.text       start:0x80151CE0 end:0x80151D50
 
-game/monster_80151D50.s:
+game/monster_80151D50.c:
 	.text       start:0x80151D50 end:0x80154BE4
 
 game/fn_80154BE4.c:
