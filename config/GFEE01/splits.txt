@@ -6776,7 +6776,7 @@ game/monster_80165B40.s:
 game/fn_801660A8.c:
 	.text       start:0x801660A8 end:0x801660C4
 
-game/monster_801660C4.s:
+game/monster_801660C4.c:
 	.text       start:0x801660C4 end:0x80168D3C
 
 game/80168D3C_band.c:
