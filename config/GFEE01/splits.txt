@@ -186,8 +186,20 @@ game/fn_80007870.c:
 game/fn_80007884.c:
 	.text       start:0x80007884 end:0x80007898
 
+game/render_80007898_band.c:
+	.text       start:0x80007898 end:0x80008C24
+
 game/render_80007870.s:
-	.text       start:0x80007898 end:0x80009B80
+	.text       start:0x80008C24 end:0x80009008
+
+game/render_80009008_band.c:
+	.text       start:0x80009008 end:0x80009728
+
+game/render_80009728.s:
+	.text       start:0x80009728 end:0x80009B28
+
+game/render_80009B28_band.c:
+	.text       start:0x80009B28 end:0x80009B80
 
 game/fn_80009B80.c:
 	.text       start:0x80009B80 end:0x80009B8C
