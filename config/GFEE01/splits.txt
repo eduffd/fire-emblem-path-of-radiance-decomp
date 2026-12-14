@@ -5618,7 +5618,7 @@ game/monster_80123BEC.s:
 game/fn_80123CFC.c:
 	.text       start:0x80123CFC end:0x80123D1C
 
-game/monster_80123D1C.s:
+game/monster_80123D1C.c:
 	.text       start:0x80123D1C end:0x8012600C
 
 game/fn_8012600C.c:
