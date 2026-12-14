@@ -2359,7 +2359,7 @@ asm void fn_8007F844(...) {
     bl fn_8001003C
     lbz r0, lbl_803674C8(r0)
     lis r4, lbl_8026C824@ha
-    lwzu r22, 0xc824(r4)
+    lwzu r22, lbl_8026C824@l(r4)
     lis r3, lbl_8026C848@ha
     addi r11, r3, lbl_8026C848@l
     extsb. r0, r0
