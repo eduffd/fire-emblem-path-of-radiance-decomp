@@ -8715,7 +8715,7 @@ game/monster_801EBFA4_p4.c:
 game/fn_801EC7B4.c:
 	.text       start:0x801EC7B4 end:0x801EC7B8
 
-game/monster_801EC7B8.s:
+game/monster_801EC7B8.c:
 	.text       start:0x801EC7B8 end:0x801ED7D0
 
 game/801ED7D0_band.c:
