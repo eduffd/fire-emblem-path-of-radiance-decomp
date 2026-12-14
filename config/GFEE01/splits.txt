@@ -6363,7 +6363,7 @@ game/monster_80145EBC.s:
 game/monster_80144D80_band5.c:
 	.text       start:0x80146AE4 end:0x80146B10
 
-game/monster_80146B10.s:
+game/monster_80146B10.c:
 	.text       start:0x80146B10 end:0x80149734
 
 game/monster_80144D80_band1.c:
