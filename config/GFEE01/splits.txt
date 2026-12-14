@@ -4409,7 +4409,10 @@ game/800E56BC_band.c:
 	.text       start:0x800E56BC end:0x800E56D8
 
 game/monster_800E56D8.s:
-	.text       start:0x800E56D8 end:0x800E76D0
+	.text       start:0x800E56D8 end:0x800E574C
+
+game/monster_800E574C_band.c:
+	.text       start:0x800E574C end:0x800E76D0
 
 game/800E76D0_band.c:
 	.text       start:0x800E76D0 end:0x800E76E0
