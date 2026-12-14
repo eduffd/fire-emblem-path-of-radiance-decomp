@@ -5532,7 +5532,13 @@ game/fn_80120F94.c:
 	.text       start:0x80120F94 end:0x80120FE8
 
 game/monster_80120FE8.s:
-	.text       start:0x80120FE8 end:0x801213EC
+	.text       start:0x80120FE8 end:0x80121328
+
+game/fn_80121328.c:
+	.text       start:0x80121328 end:0x80121338
+
+game/monster_80121338.s:
+	.text       start:0x80121338 end:0x801213EC
 
 game/fn_801213EC.c:
 	.text       start:0x801213EC end:0x80121414
