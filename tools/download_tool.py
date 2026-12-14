@@ -206,10 +206,9 @@ def main() -> None:
             import certifi
             import ssl
         except ImportError:
-            print(
+            raise SystemExit(
                 '"certifi" module not found. Please install it using "python -m pip install certifi".'
             )
-            return
 
         with urllib.request.urlopen(
             req, context=ssl.create_default_context(cafile=certifi.where())
