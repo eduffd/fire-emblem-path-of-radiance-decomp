@@ -4822,8 +4822,14 @@ game/monster_800FC600.c:
 game/fn_800FC63C.c:
 	.text       start:0x800FC63C end:0x800FC678
 
+game/monster_800FC678_band.c:
+	.text       start:0x800FC678 end:0x800FD774
+
 game/monster_800FC678.s:
-	.text       start:0x800FC678 end:0x800FE8E8
+	.text       start:0x800FD774 end:0x800FDDBC
+
+game/monster_800FDDBC_band.c:
+	.text       start:0x800FDDBC end:0x800FE8E8
 
 game/fn_800FE8E8.c:
 	.text       start:0x800FE8E8 end:0x800FE904
