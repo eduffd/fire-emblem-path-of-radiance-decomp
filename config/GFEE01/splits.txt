@@ -714,7 +714,7 @@ game/fn_8001FC34.c:
 game/fn_8001FC40.c:
 	.text       start:0x8001FC40 end:0x8001FC7C
 
-game/item_8001FC40.s:
+game/item_8001FC40.c:
 	.text       start:0x8001FC7C end:0x800213D0
 
 game/item_800213D0.s:
