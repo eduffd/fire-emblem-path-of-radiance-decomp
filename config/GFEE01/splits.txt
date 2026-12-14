@@ -6014,7 +6014,7 @@ game/monster_8012F274.s:
 game/monster_80130858_band.c:
 	.text       start:0x80130858 end:0x80130950
 
-game/monster_80130950.s:
+game/monster_80130950.c:
 	.text       start:0x80130950 end:0x80132800
 	.ctors      start:0x80267AEC end:0x80267AF0
 
