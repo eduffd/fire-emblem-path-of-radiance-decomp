@@ -6923,7 +6923,7 @@ game/monster_8016BA5C.s:
 game/fn_8016C168.c:
 	.text       start:0x8016C168 end:0x8016C1EC
 
-game/monster_8016C1EC.s:
+game/monster_8016C1EC.c:
 	.text       start:0x8016C1EC end:0x8016E92C
 
 game/fn_8016E92C.c:
