@@ -3545,7 +3545,7 @@ game/fn_800BE57C.c:
 game/monster_800BDDCC_band1.c:
 	.text       start:0x800BE658 end:0x800BE968
 
-game/monster_800BE968.s:
+game/monster_800BE968.c:
 	.text       start:0x800BE968 end:0x800BF694
 
 game/fn_800BF694.c:
