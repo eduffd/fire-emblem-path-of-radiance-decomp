@@ -341,17 +341,21 @@ def _entry_span(lines: list[str], unit: str) -> tuple[int, int] | None:
     """The [unit] entry's line span [start, end) in units.toml, leading
     comment lines included (the citation-lane block form)."""
     hdr = f'["{unit}"]'
-    start = None
+    hdr_idx = None
     for i, line in enumerate(lines):
         if line.strip() == hdr:
-            start = i
+            hdr_idx = i
             break
-    if start is None:
+    if hdr_idx is None:
         return None
+    start = hdr_idx
     while start > 0 and lines[start - 1].startswith("#"):
         start -= 1
-    end = start + 1
-    while end < len(lines) and not lines[end].startswith("["):
+    end = hdr_idx + 1
+    while end < len(lines) and lines[end].strip() \
+            and not lines[end].startswith("#") and not lines[end].startswith("["):
+        end += 1
+    while end < len(lines) and not lines[end].strip():
         end += 1
     return start, end
 
