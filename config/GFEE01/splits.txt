@@ -2092,7 +2092,7 @@ game/fn_800675C8.c:
 game/fn_800675E0.c:
 	.text       start:0x800675E0 end:0x800675E8
 
-game/gutil_800675E8.s:
+game/gutil_800675E8.c:
 	.text       start:0x800675E8 end:0x80068548
 
 game/fn_80068548.c:
