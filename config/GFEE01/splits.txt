@@ -1463,7 +1463,7 @@ game/fn_8004C108.c:
 game/btlanm_8004C148_band.c:
 	.text       start:0x8004C148 end:0x8004EB14
 
-game/btlanm_8004C148.s:
+game/btlanm_8004C148.c:
 	.text       start:0x8004EB14 end:0x8004FA88
 
 game/btlanm_8004FA88_band.c:
@@ -1966,7 +1966,7 @@ game/fn_8005C890.c:
 game/fn_8005C8B4.c:
 	.text       start:0x8005C8B4 end:0x8005C8D8
 
-game/gutil_8005C7C8.s:
+game/gutil_8005C7C8.c:
 	.text       start:0x8005C8D8 end:0x8005F780
 
 game/fn_8005F780.c:
