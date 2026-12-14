@@ -3885,7 +3885,7 @@ game/monster_800CF3E0_p2.c:
 game/fn_800D3590.c:
 	.text       start:0x800D3590 end:0x800D35A4
 
-game/monster_800D35A4.s:
+game/monster_800D35A4.c:
 	.text       start:0x800D35A4 end:0x800D588C
 
 game/fn_800D588C.c:
