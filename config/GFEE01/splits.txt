@@ -1484,7 +1484,7 @@ game/btlanm_8004FA88_band.c:
 game/fn_8004FE90.c:
 	.text       start:0x8004FE90 end:0x8004FE98
 
-game/btlanm_8004FE98.s:
+game/btlanm_8004FE98.c:
 	.text       start:0x8004FE98 end:0x80050BA8
 
 game/fn_80050BA8.c:
