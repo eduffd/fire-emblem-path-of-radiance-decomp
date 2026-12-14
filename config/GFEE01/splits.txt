@@ -7229,7 +7229,7 @@ game/fn_8018054C.c:
 game/fn_80180620.c:
 	.text       start:0x80180620 end:0x80180624
 
-game/monster_80180624.s:
+game/monster_80180624.c:
 	.text       start:0x80180624 end:0x8018256C
 
 game/fn_8018256C.c:
