@@ -5316,7 +5316,7 @@ game/monster_801181F8.s:
 game/fn_8011AB98.c:
 	.text       start:0x8011AB98 end:0x8011ABC0
 
-game/monster_8011ABC0.s:
+game/monster_8011ABC0.c:
 	.text       start:0x8011ABC0 end:0x8011B2EC
 
 game/fn_8011B2EC.c:
