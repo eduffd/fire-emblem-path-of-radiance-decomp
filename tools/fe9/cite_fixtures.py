@@ -86,7 +86,7 @@ UNIT = "game/fixture.c"
 
 def _root(tmp: Path, name: str = "r", *, registered: bool = False,
           pre_entry: bool = False, parked: bool = False,
-          nonuniform: bool = False) -> Path:
+          nonuniform: bool = False, wall_only: bool = False) -> Path:
     root = tmp / name
     (root / "config/GFEE01").mkdir(parents=True)
     (root / "DECISIONS.tsv").write_text(
@@ -112,6 +112,9 @@ def _root(tmp: Path, name: str = "r", *, registered: bool = False,
     if parked:
         units = (f'["{UNIT}"]\nstatus = "parked"\nreason = "the wall"\n'
                  f'evidence = "DECISIONS row 2"\n')
+    if wall_only:
+        units = (f'["{UNIT}"]\nevidence = "DECISIONS row 2"\n'
+                 f'wall = {{ class = "float-dance", rows = [2] }}\n')
     (root / "config/GFEE01/units.toml").write_text(units, encoding="utf-8", newline="")
     return root
 
@@ -247,6 +250,26 @@ def _park_existing_case(tmp: Path) -> tuple[bool, str]:
         if "already has" not in str(e):
             return False, f"RED  park-existing: wrong refusal: {e}"
     return True, "ok   park-existing: one park per unit"
+
+
+def _park_upgrade_case(tmp: Path) -> tuple[bool, str]:
+    root = _root(tmp, "upgrade", wall_only=True)
+    num, dtext, utext = cite.park(root, UNIT, "the measured wall",
+                                  "the probe evidence")
+    raw = tomllib.loads(utext)
+    entry = raw[UNIT]
+    if entry["status"] != "parked" or not entry["reason"]:
+        return False, f"RED  park-upgrade: entry side wrong: {entry}"
+    if entry["wall"]["class"] != "float-dance" or entry["wall"]["rows"] != [2]:
+        return False, f"RED  park-upgrade: wall facts lost: {entry}"
+    if f"row {num}" not in entry["evidence"]:
+        return False, f"RED  park-upgrade: evidence not repointed: {entry}"
+    parse._unit_fields(f"units.toml [{UNIT}]", entry)
+    rows2 = _load_rows(dtext)
+    if decisions.self_citation_errors(rows2):
+        return False, "RED  park-upgrade: composed log fails lanes"
+    return True, ("ok   park-upgrade: a wall-only entry completes to "
+                  "parked in place, facts kept, evidence repointed")
 
 
 def _attempt_case(tmp: Path) -> tuple[bool, str]:
@@ -780,7 +803,8 @@ def run() -> int:
         for case in (_append_case, _tab_case, _separator_case,
                      _possessive_case,
                      _suggest_case, _park_case, _park_registered_case,
-                     _park_existing_case, _atomic_case, _attempt_case,
+                     _park_existing_case, _park_upgrade_case,
+                     _atomic_case, _attempt_case,
                      _unpark_case, _unpark_registered_case,
                      _unpark_absent_case, _unpark_never_parked_case,
                      _mark_case, _mark_refusal_case,

@@ -264,6 +264,10 @@ def park(root: Path, unit: str, reason: str, evidence: str,
             "(claim-lifecycle); then re-run cite --park")
     raw = _units_raw(root)
     if unit in raw:
+        prior = raw[unit]
+        if isinstance(prior, dict) and "status" not in prior \
+                and not str(prior.get("reason", "")).strip():
+            return _finish_park(root, unit, reason)
         raise CiteRefused(
             f"{unit} already has a units.toml entry\n"
             "    fix: one park per unit; the existing entry's evidence "
@@ -292,6 +296,44 @@ def park(root: Path, unit: str, reason: str, evidence: str,
             "    fix: this is a cite bug; report it") from e
     parse._unit_fields(f"config/GFEE01/units.toml [{unit}]",
                        ann[unit])
+    return num, dtext, new_units
+
+
+def _finish_park(root: Path, unit: str, reason: str) -> tuple[int, str, str]:
+    """Complete a wall-only annotation into a parked entry. An entry with
+    evidence but no status/reason parses as AUTO and keeps re-advertising
+    in the backlog (status surface finding, COORDINATION FIED-19-B c).
+    One park per unit still holds: the entry's facts are untouched, only
+    the status/reason/evidence lines are written, and the DECISIONS row
+    records the completion pointing back at the prior evidence."""
+    units_path = root / "config/GFEE01/units.toml"
+    units_text = _read_store(units_path) if units_path.exists() else ""
+    lines, eol = _split_store(units_text)
+    span = _entry_span(lines, unit)
+    if span is None:
+        raise CiteRefused(
+            f"{unit} has an entry but no ['{unit}'] header\n"
+            "    fix: this is a cite bug or a hand-edited header; nothing "
+            "was written")
+    prior_evidence = str(_units_raw(root).get(unit, {}).get("evidence", ""))
+    evidence = (f"completes the wall-only entry previously evidenced by "
+                f"{prior_evidence}" if prior_evidence else
+                "completes the wall-only entry")
+    num, dtext = append(root, f"park {unit}", reason, evidence)
+    new_lines = _insert_field(lines, span, "status", 'status = "parked"')
+    new_lines = _insert_field(new_lines, span, "reason",
+                              f"reason = {json.dumps(reason)}")
+    new_lines = _insert_field(
+        new_lines, span, "evidence",
+        f"evidence = {json.dumps(f'DECISIONS row {num} (park {unit})')}")
+    new_units = eol.join(new_lines)
+    try:
+        ann = parse._expand_annotations(tomllib.loads(new_units))
+    except tomllib.TOMLDecodeError as e:
+        raise CiteRefused(
+            f"composed units.toml does not parse: {e}\n"
+            "    fix: this is a cite bug; report it") from e
+    parse._unit_fields(f"config/GFEE01/units.toml [{unit}]", ann[unit])
     return num, dtext, new_units
 
 
