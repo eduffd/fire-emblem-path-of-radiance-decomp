@@ -894,6 +894,23 @@ JOIN_MUTATIONS = (
      lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY)],
                      ann={_JKEY: _JANN}),
      {"unpark-with-entry"}),
+    # A later governed park row re-establishes the annotation the exit
+    # ended: park -> unpark-repair -> park is legitimate audit history and
+    # the standing entry is explained by the later row. The unpark row
+    # stays history; the guard must not demand a second exit that would
+    # destroy the state the later park wrote.
+    ("repark-after-unpark-clears-the-standing-entry",
+     lambda: _jstate(rows=[_jrow(2, "park", _JKEY),
+                           _jrow(5, "unpark", _JKEY),
+                           _jrow(7, "park", _JKEY)],
+                     ann={_JKEY: _JANN}),
+     set()),
+    ("repark-by-a-different-name-does-not-clear-the-entry",
+     lambda: _jstate(rows=[_jrow(5, "unpark", _JKEY),
+                           _jrow(7, "park", "game/other.s")],
+                     ann={_JKEY: _JANN},
+                     keys=(_JKEY, "game/other.s")),
+     {"unpark-with-entry", "row-without-entry"}),
     # The pair's green half: the same exit with the annotation gone is
     # clean, so the guard fires on the standing annotation and not on the
     # row's existence.

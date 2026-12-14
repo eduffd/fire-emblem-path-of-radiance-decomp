@@ -608,6 +608,17 @@ def reconcile(state: ParkState) -> list[Mismatch]:
                     if is_parked(state.annotations, k)]
         if not standing:
             continue
+        # A later governed park row re-establishes the annotation the exit
+        # ended (park -> unpark-repair -> park is legitimate audit history),
+        # so the standing entry is explained by the later row, not by this
+        # one. Without the later-row check the guard fires on every
+        # repair-and-repark trail and names a destroy-the-state fix.
+        rkeys = set(targets_of(resolve(r.name, state.keys)))
+        reparked = any(rr.form == "park" and rr.line > r.line
+                       and rkeys & set(targets_of(resolve(rr.name, state.keys)))
+                       for rr in state.rows)
+        if reparked:
+            continue
         spelled = ", ".join(standing)
         out.append(Mismatch(
             "unpark-with-entry", r.name, r.line, spelled,
