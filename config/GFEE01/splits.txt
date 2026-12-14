@@ -3711,7 +3711,7 @@ game/monster_800C4604.s:
 game/monster_handler_slot_select.c:
 	.text       start:0x800C4728 end:0x800C4740
 
-game/monster_800C4740.s:
+game/monster_800C4740.c:
 	.text       start:0x800C4740 end:0x800C5F78
 
 game/800C5F78_band.c:
