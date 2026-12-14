@@ -3052,7 +3052,7 @@ game/debug_800A5968.s:
 game/fn_800A5CF4.c:
 	.text       start:0x800A5CF4 end:0x800A5D1C
 
-game/debug_800A5D1C.s:
+game/debug_800A5D1C.c:
 	.text       start:0x800A5D1C end:0x800A6578
 
 game/fn_800A6578.c:
@@ -5316,7 +5316,7 @@ game/monster_801181F8.s:
 game/fn_8011AB98.c:
 	.text       start:0x8011AB98 end:0x8011ABC0
 
-game/monster_8011ABC0.s:
+game/monster_8011ABC0.c:
 	.text       start:0x8011ABC0 end:0x8011B2EC
 
 game/fn_8011B2EC.c:
