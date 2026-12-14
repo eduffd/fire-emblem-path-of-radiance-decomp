@@ -6570,7 +6570,7 @@ game/monster_8014E350.s:
 game/8014E7F8_band.c:
 	.text       start:0x8014E7F8 end:0x8014E864
 
-game/monster_8014E864.s:
+game/monster_8014E864.c:
 	.text       start:0x8014E864 end:0x801512D8
 
 game/fn_801512D8.c:
