@@ -3499,7 +3499,7 @@ game/monster_800BBC58.s:
 game/800BBD68_band.c:
 	.text       start:0x800BBD68 end:0x800BBD9C
 
-game/monster_800BBD9C.s:
+game/monster_800BBD9C.c:
 	.text       start:0x800BBD9C end:0x800BCADC
 
 game/800BCADC_band.c:
