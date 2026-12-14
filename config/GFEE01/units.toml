@@ -242,13 +242,6 @@ status = "parked"
 reason = "fn_800E4E7C (144B, guarded 3-float result writer): body EXACT spelling re-derived (fleet qw1 2026-10-26 run-4, the g11 bank was lost): nested-call form fn_80060F70(*(arg1+0xe0), fn_8006135C(*(arg1+0xe0), arg2), &loc) + assignment-expression compare if((x = loc.x) > lo && x < hi) + decl order z,y,x — a separate result var forces mr r0,r3 + mr r4,r0 staging. REMAINING WALL (3 word diffs): epilogue LR reload position - DOL reloads LR first (lwz r0 0x24 / r31 / r30) with a SINGLE-pred epilogue fused to 3 trailing stfs, while this compiler emits r31/r30/r0 for every single-exit 3-stfs shape (17 new probes) and r0-first ONLY when the epilogue block is multi-pred via a SURVIVING branch (twin probes t1/t3/t51); every zero-byte fold that would fake a second pred collapses before scheduling (goto-to-next store splits 2+1 and 1+2, trailing goto label, if(0)/if(1) constant arms, empty asm(\"\") barriers), and mwcc does not tail-merge identical store runs (duplicated-stores probe = 148B, two store blocks, epilogue r0-first but layout wrong)"
 evidence = "DECISIONS row 736 (probes /tmp/e4e7c, STATE.txt in bank; o2dol 144B 3-diff on all 17 shapes)"
 
-# fn_8003A1E0 (440B, head of btlanm_8003A1E0.s): 6-diff near-miss on the
-# fn_80038748 gate-family shape. Rest of unit unprobed.
-["game/btlanm_8003A1E0.s"]
-status = "parked"
-reason = "fn_8003A1E0 best shape (pb) is byte-exact except 4 words (row 367 a1 was 6): DOL gate-1 sel copies the acc zero-reg (mr r4, r6) where every spelling emits li r4, 0 - hand-unrolled sel = acc (semantically identical, acc==0 there) still folds, provenance route refuted (row 761); tail residue is a mapped tension: the byte load in r3 (arg reuse) requires the byte-add statement first, while the DOL interleaved (extsb, add) pairs with temp-first adds (add r5, r0, r5) require the acc-add first, and acc-first operand spelling re-homes total into the temp register (dest = first source operand rule); named single-use tail temps never take pool homes (the declaration-order lever is inert), the acc barrier is inert (row 761)"
-evidence = "DECISIONS row 367"
-
 # fn_800498A4 (408B, the whole residual after the row-594 fn_8004983C carve):
 # two-sided row-247 (float)(int) literal-ownership wall.
 # fn_80043A00 (200B tail residual left by the row-607 fn_80043838 carve):

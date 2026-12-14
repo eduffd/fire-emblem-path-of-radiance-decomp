@@ -1211,7 +1211,7 @@ game/btlanm_8003A064.c:
 game/fn_8003A1C4.c:
 	.text       start:0x8003A1C4 end:0x8003A1E0
 
-game/btlanm_8003A1E0.s:
+game/btlanm_8003A1E0.c:
 	.text       start:0x8003A1E0 end:0x8003C56C
 
 game/btlanm_8003C56C.c:
