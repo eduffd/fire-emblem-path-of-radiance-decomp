@@ -2653,7 +2653,7 @@ game/data_80369690.c:
 game/fn_8007DAB4.c:
 	.text       start:0x8007DAB4 end:0x8007DAC4
 
-game/monster_8007DAC4.s:
+game/monster_8007DAC4.c:
 	.text       start:0x8007DAC4 end:0x80083278
 
 game/monster_8007DAC4_fn_80083278.c:
