@@ -8461,7 +8461,7 @@ game/fn_801D3BD0.s:
 game/fn_801D3C88.c:
 	.text       start:0x801D3C88 end:0x801D3D3C
 
-game/monster_801D3D3C.s:
+game/monster_801D3D3C.c:
 	.text       start:0x801D3D3C end:0x801D8840
 
 game/monster_801D8840_band.c:
