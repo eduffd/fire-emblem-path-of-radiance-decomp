@@ -812,6 +812,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/gutil_8007A2AC.s"),
                 Object(Matching, "game/gutil_80078F88_band.c"),
                 Object(Matching, "game/gutil_8007AE18.s"),
+                Object(Matching, "game/fn_8007AF00.c"),
+                Object(Matching, "game/gutil_8007AF48.s"),
                 Object(Matching, "game/fn_8007B01C.c"),
                 Object(Matching, "game/gutil_8007B044.s"),
                 Object(Matching, "game/fn_8007B104.c"),

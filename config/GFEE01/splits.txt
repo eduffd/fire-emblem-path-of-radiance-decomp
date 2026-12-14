@@ -2531,7 +2531,13 @@ game/gutil_80078F88_band.c:
 	.text       start:0x8007ACCC end:0x8007AE18
 
 game/gutil_8007AE18.s:
-	.text       start:0x8007AE18 end:0x8007B01C
+	.text       start:0x8007AE18 end:0x8007AF00
+
+game/fn_8007AF00.c:
+	.text       start:0x8007AF00 end:0x8007AF48
+
+game/gutil_8007AF48.s:
+	.text       start:0x8007AF48 end:0x8007B01C
 
 game/fn_8007B01C.c:
 	.text       start:0x8007B01C end:0x8007B044
