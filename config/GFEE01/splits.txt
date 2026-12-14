@@ -3052,7 +3052,7 @@ game/debug_800A5968.s:
 game/fn_800A5CF4.c:
 	.text       start:0x800A5CF4 end:0x800A5D1C
 
-game/debug_800A5D1C.s:
+game/debug_800A5D1C.c:
 	.text       start:0x800A5D1C end:0x800A6578
 
 game/fn_800A6578.c:
