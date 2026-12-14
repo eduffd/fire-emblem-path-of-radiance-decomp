@@ -5,10 +5,12 @@ verdict composition, and the run sequence from label to exit code.
 The promise (gate.py docstring lines 3-7): a lane may be
 SKIPPED only with an explicit recorded reason (gate.py:4-5); a PASS is a
 verdict only over inputs the lane examined, and zero examined inputs
-converts to a named vacuous FAIL (gate.py:90-98); a raising lane becomes
+converts to a named vacuous FAIL (gate.py:104-107); a raising lane becomes
 a named FAIL with the traceback as evidence and never destroys the run
-(gate.py:101-116); the gate verdict is FAIL iff any lane FAILs
-(gate.py:520-521) with exit 0/1 (gate.py:541).
+(gate.py:111-126); a prepare_base refusal contains the same way into lane
+1's named FAIL with the error as evidence, never a dead run
+(gate.py:129-141, 543-549); the gate verdict is FAIL iff any lane FAILs
+(gate.py:566-567) with exit 0/1 (gate.py:584).
 
 This checker imports nothing from gate.py. The model below is an
 independent, guard-parameterized transcription of the lane rules; the
@@ -29,7 +31,7 @@ Layers:
              over the relink-log dependency), plus the capability
              tables over all 11 lanes
   sequence   the run sequence transcribed step by step
-             (gate.py:487-541) with the five documented
+             (gate.py:510-605) with the five documented
              reachable-but-wrong states pinned as named properties
   traces     documented behaviours replayed through the model: lane 6's
              missing-evidence FAIL, lane 7's recorded tooling-only
@@ -65,36 +67,36 @@ GUARDS = {"vacuous": True, "silent_skip": True, "contain": True,
           "paste_skips": True, "retry_marker": True}
 
 # Only lanes 1, 4, 7 can return SKIPPED, only for base-related reasons
-# (gate.py:123, 280-283, 371-404); lanes 2,3,5,6,8,9,10,11 have no skip
-# path (extraction report section 2).
+# (gate.py:149-150, 306-314, 401-415, 435-439); lanes 2,3,5,6,8,9,10,11
+# have no skip path (extraction report section 2).
 SKIP_CAPABLE = (1, 4, 7)
-SKIP_REASON = {1: "no --base given",           # gate.py:123
-               4: "no --base given",           # gate.py:280
-               7: "no --base given"}           # gate.py:371
-# Which lanes set Lane.observed (gate.py:179-182, 202/206/211, 312,
-# 364/366, 415); every other lane keeps -1 and is exempt from the
-# vacuous guard (gate.py:87, 94).
+SKIP_REASON = {1: "no --base given",           # gate.py:150
+               4: "no --base given",           # gate.py:311
+               7: "no --base given"}           # gate.py:406
+# Which lanes set Lane.observed (gate.py:209, 229, 234, 238, 343, 395,
+# 397, 450); every other lane keeps -1 and is exempt from the
+# vacuous guard (gate.py:97, 104).
 OBSERVED_LANES = {3, 4, 6, 7}
-LANE_ORDER = tuple(range(1, 12))               # LANES, gate.py:469-472
+LANE_ORDER = tuple(range(1, 12))               # LANES, gate.py:504-507
 POS = {n: i for i, n in enumerate(LANE_ORDER)}
 
 
 @dataclass
 class Out:
     """One lane outcome, transcribed from the Lane dataclass
-    (gate.py:81-88) plus RAISED, the pre-containment state _run_lane
-    catches (gate.py:112)."""
+    (gate.py:91-97) plus RAISED, the pre-containment state _run_lane
+    catches (gate.py:120-126)."""
     num: int
     status: str
     detail: str = ""
-    observed: int = -1            # gate.py:87: -1 = not applicable
+    observed: int = -1            # gate.py:97: -1 = not applicable
     traceback: str = ""
 
 
 class GateBug(Exception):
     """A lane raised with containment off: the run dies the way an
     uncontained traceback cost the whole verdict file in drain24
-    defect 2 (gate.py:104-107)."""
+    defect 2 (gate.py:114-117)."""
 
 
 # ------------------------------------------------------------- model
@@ -102,7 +104,7 @@ class GateBug(Exception):
 # the same promises independently; the mutations layer flips these.
 
 def model_settle(out, guards):
-    """gate.py:101-116 then 90-98. A raising lane becomes a named FAIL
+    """gate.py:111-126 then 100-108. A raising lane becomes a named FAIL
     with the traceback as evidence (containment); a PASS over zero
     examined inputs becomes a named vacuous FAIL."""
     if out.status == RAISED:
@@ -119,7 +121,7 @@ def model_settle(out, guards):
 
 
 def model_verdict(settled):
-    """gate.py:520-521: exactly two overall states; SKIPPED lanes never
+    """gate.py:566-567: exactly two overall states; SKIPPED lanes never
     fail the gate."""
     return FAIL if any(lane.status == FAIL for lane in settled) else PASS
 
@@ -131,12 +133,14 @@ def model_skip(num, reason, guards):
 
 
 def model_propagate_base(o1, o4, o7, guards):
-    """The ctx["wt"] dependency: lane 1 writes it (gate.py:503), lanes 4
-    (281-284) and 7 (378-381) read it. Lane 1 SKIPPED means no --base;
-    lane 1 FAIL or raise means the base artifacts never appeared. Either
-    way 4/7 cannot compare and degrade to a named SKIPPED, never a PASS.
-    The propagation models lanes 4/7's own ctx guard, which runs before
-    any other downstream outcome is reachable."""
+    """The ctx["wt"] dependency: main() writes it from prepare_base
+    (gate.py:545-549), lanes 1 (149-150), 4 (306-315) and 7 (401-416)
+    read it. Lane 1 SKIPPED means no --base; lane 1 FAIL or raise means
+    the base artifacts never appeared (a provisioning refusal skips 4/7
+    with the provisioning reasons instead — transcribed in model_lanes/
+    model_run). Either way 4/7 cannot compare and degrade to a named
+    SKIPPED, never a PASS. The propagation models lanes 4/7's own ctx
+    guard, which runs before any other downstream outcome is reachable."""
     if o1.status == PASS:
         return o4, o7
     if o1.status == SKIPPED:
@@ -150,9 +154,9 @@ def model_propagate_base(o1, o4, o7, guards):
 
 def model_propagate_log(o2, o6):
     """The ctx["relink_log"] dependency: lane 2 writes it even when it
-    FAILs (gate.py:159 runs before the verdict at 160); only a raise (or
+    FAILs (gate.py:186 runs before the verdict at 187); only a raise (or
     never running) drops the key. Lane 6 then FAILs 'no relink evidence'
-    — it does not skip (gate.py:351-355; the relink-evidence-missing
+    — it does not skip (gate.py:382-386; the relink-evidence-missing
     fixture pins it)."""
     if o2.status == RAISED:
         return Out(6, FAIL, "no relink evidence (lane 2 raised)",
@@ -162,7 +166,7 @@ def model_propagate_log(o2, o6):
 
 
 def model_asm_credit(seal_match, compiled, clip, matched):
-    """gate.py:242, 253-258. An asm claim borrows its clipped claim size
+    """gate.py:263-269, 271-285. An asm claim borrows its clipped claim size
     as matched_code ONLY when the seal matches (RELINK_PROVEN); an
     unproven asm claim absorbs nothing; a compiled .c claim always
     credits its own matched_code."""
@@ -174,7 +178,7 @@ def model_asm_credit(seal_match, compiled, clip, matched):
 
 
 def model_retry(rcs, lane, guards):
-    """gate.py:147-158 (lane 2) / 321-331 (lane 5): one retry on any
+    """gate.py:174-185 (lane 2) / 351-362 (lane 5): one retry on any
     nonzero rc; the marker is appended to the lane detail — recorded,
     never silent."""
     rc = rcs[0]
@@ -189,10 +193,10 @@ def model_retry(rcs, lane, guards):
 
 
 def model_lane7(content_changed, delta, guards):
-    """gate.py:400-415 transcribed: no build inputs changed gives the
+    """gate.py:435-450 transcribed: no build inputs changed gives the
     recorded tooling-only SKIPPED; loss after carve attribution FAILs;
     conserved or gained PASSes (0 delta with content changed is the
-    asm->C conservation success, gate.py:409-414)."""
+    asm->C conservation success, gate.py:444-447)."""
     if not content_changed:
         return model_skip(7, "no build inputs changed vs base: 0 delta is "
                              "legitimate; recorded SKIPPED, never a "
@@ -207,7 +211,7 @@ def model_lane7(content_changed, delta, guards):
 @dataclass
 class SimRun:
     """One modelled gate run: evidence dir, written files, verdict, row,
-    exit code (gate.py:487-541)."""
+    exit code (gate.py:510-605)."""
     ev: str
     files: dict = field(default_factory=dict)
     lanes: tuple = ()
@@ -219,94 +223,110 @@ class SimRun:
     aborted: str = ""
 
 
-def model_lanes(base, faults, guards, shared):
-    """Lanes 1-11 sequential in LANES order (gate.py:469-472, run at
-    505). Outcome shapes transcribed from each lane function. Lane 5
-    deletes the shared src tree (gate.py:319) — the model has no lock,
-    faithfully: nothing serializes it (finding W4)."""
+def model_lanes(base, faults, guards, shared, prep_fail=False):
+    """Lanes 1-11 sequential in LANES order (gate.py:504-507, run at
+    551). Outcome shapes transcribed from each lane function. prep_fail
+    transcribes ctx["prep_fail"]: prepare_base refused or raised and
+    main() contained it, so lane 1 FAILs with the provisioning error and
+    lanes 4/7 skip with the provisioning reasons (gate.py:147-148,
+    306-311, 401-406). Lane 5 deletes the shared src tree (gate.py:350)
+    — the model has no lock, faithfully: nothing serializes it (finding
+    W4)."""
     lane1_fail = "lane1_fail" in faults
-    if base is None:
+    if prep_fail:
+        o1 = Out(1, FAIL, "base provisioning failed for HEAD")       # gate.py:135-137
+    elif base is None:
         o1 = model_skip(1, SKIP_REASON[1], guards)
     elif lane1_fail:
-        o1 = Out(1, FAIL, "base build failed")                    # gate.py:127
+        o1 = Out(1, FAIL, "base build failed")                    # gate.py:154
     else:
-        o1 = Out(1, PASS, "base builds clean in a worktree")      # gate.py:137
+        o1 = Out(1, PASS, "base builds clean in a worktree")      # gate.py:164
     o2 = (Out(2, RAISED, "dol_check exploded") if "lane2_raise" in faults
-          else Out(2, PASS, "fresh relink byte-identical to orig"))  # 160-163
-    log_written = o2.status != RAISED      # gate.py:159 precedes the verdict
-    o3 = Out(3, PASS, "registered units measured", observed=42)   # 208-211
+          else Out(2, PASS, "fresh relink byte-identical to orig"))  # 187-190
+    log_written = o2.status != RAISED      # gate.py:186 precedes the verdict
+    o3 = Out(3, PASS, "registered units measured", observed=42)   # 235-238
     if base is None:
-        o4 = model_skip(4, SKIP_REASON[4], guards)                # gate.py:280
+        o4 = model_skip(4, SKIP_REASON[4], guards)                # gate.py:306-311
+    elif prep_fail:
+        o4 = model_skip(4, "base provisioning failed (lane 1 FAIL); "
+                           "regression comparison impossible", guards)
     elif lane1_fail:
         o4 = model_skip(4, "base build produced no report (lane 1 "
                            "failed); regression comparison impossible",
-                        guards)                                   # 282-283
+                        guards)                                   # 313-314
     elif "lane4_raise" in faults:
         o4 = Out(4, RAISED, "KeyError: 'report'")
     else:
-        o4 = Out(4, PASS, "no regressions", observed=42)          # 309-312
-    shared.pop("src_objects", None)        # gate.py:319 — shared, no lock
-    o5 = Out(5, PASS, "clean rebuild reproduces totals")          # 346-347
+        o4 = Out(4, PASS, "no regressions", observed=42)          # 340-343
+    shared.pop("src_objects", None)        # gate.py:350 — shared, no lock
+    o5 = Out(5, PASS, "clean rebuild reproduces totals")          # 377-378
     o6 = (Out(6, FAIL, "no relink evidence (lane 2 raised)")
           if not log_written
-          else Out(6, PASS, "relink log clean", observed=11))     # 351-366
+          else Out(6, PASS, "relink log clean", observed=11))     # 382-397
     if base is None:
-        o7 = model_skip(7, SKIP_REASON[7], guards)                # gate.py:371
+        o7 = model_skip(7, SKIP_REASON[7], guards)                # gate.py:401-406
+    elif prep_fail:
+        o7 = model_skip(7, "base provisioning failed (lane 1 FAIL); "
+                           "coverage delta unmeasurable", guards)
     elif lane1_fail:
         o7 = model_skip(7, "base build produced no report (lane 1 "
                            "failed); coverage delta unmeasurable",
-                        guards)                                   # 379-380
+                        guards)                                   # 414-415
     else:
-        o7 = Out(7, PASS, "coverage conserved", observed=3)       # 412-415
+        o7 = Out(7, PASS, "coverage conserved", observed=3)       # 447-450
     return [o1, o2, o3, o4, o5, o6, o7,
-            Out(8, PASS, "section rows identical"),   # gate.py:422-424
-            Out(9, PASS, "bss identical"),            # gate.py:433-435
-            Out(10, PASS, "text0 zero-diff"),         # gate.py:452-453
-            Out(11, PASS, "git index clean")]         # gate.py:465-466
+            Out(8, PASS, "section rows identical"),   # gate.py:458-459
+            Out(9, PASS, "bss identical"),            # gate.py:469-470
+            Out(10, PASS, "text0 zero-diff"),         # gate.py:487-488
+            Out(11, PASS, "git index clean")]         # gate.py:500-501
 
 
 def model_run(base=None, name="gate", ts="20260101-000000", faults=(),
               guards=None, trace=None):
-    """Transcription of gate.py:497-561. Raises RuntimeError where
-    gate.py propagates (prepare_base, gate.py:519) and GateBug where a
-    lane raise escapes containment. trace records the run's milestones."""
+    """Transcription of gate.py:510-605. A prepare_base refusal is
+    contained as lane 1's named FAIL while the contain guard holds
+    (gate.py:543-549); with it broken, or on an uncontained lane raise,
+    the dead run returns (GateBug). trace records the run's milestones."""
     guards = GUARDS if guards is None else guards
     trace = [] if trace is None else trace
     r = SimRun(ev=f".verify/gate-{name.replace('/', '-')}-{ts}")
     if "preflight" in faults:
-        # gate.py:499-508 — preflight runs BEFORE the evidence dir exists
+        # gate.py:524-533 — preflight runs BEFORE the evidence dir exists
         # (the [[answer]] refusal); no dir, no verdict, exit 1.
         r.aborted = "gate: missing orig/GFEE01/sys/main.dol: build first"
         r.ev = None
         r.exit_code = 1
         return r
-    trace.append("evidence dir created")     # gate.py:512 — AFTER preflight
+    trace.append("evidence dir created")     # gate.py:537 — AFTER preflight
+    prep_fail = False
     try:
         if base and "prepare_base" in faults:
-            raise RuntimeError("worktree.prepare_base failed")   # gate.py:519
+            if not guards["contain"]:
+                raise GateBug("worktree.prepare_base failed")
+            prep_fail = True                       # gate.py:548-549
         shared = {"src_objects": "build/GFEE01/src",
                   "build_dol": "build/GFEE01/main.dol"}          # gate.py:61-64
-        raw = model_lanes(base, faults, guards, shared)
+        raw = model_lanes(base, faults, guards, shared, prep_fail)
         r.shared_after = shared
-        settled = [model_settle(o, guards) for o in raw]         # gate.py:523
+        settled = [model_settle(o, guards) for o in raw]         # gate.py:551
         r.raised = {o.num for o in raw if o.status == RAISED}
     finally:
-        trace.append("worktree cleaned")                         # gate.py:524-526
+        trace.append("worktree cleaned")                         # gate.py:552-554
     r.lanes = tuple(settled)
     for lane in settled:
-        r.files[f"lane-{lane.num}.txt"] = f"lane {lane.num}: {lane.status}"  # 528-531
+        r.files[f"lane-{lane.num}.txt"] = f"lane {lane.num}: {lane.status}"  # 556-559
     failed = [lane for lane in settled if lane.status == FAIL]
-    r.verdict = FAIL if failed else PASS                         # gate.py:538-539
+    r.verdict = FAIL if failed else PASS                         # gate.py:566-567
     skipped = [lane for lane in settled if lane.status == SKIPPED]
     skip_txt = "; ".join(f"lane {lane.num}: {lane.detail}" for lane in skipped)
     r.row = (f"Gate {name}: {r.verdict}: "
              f"{sum(1 for lane in settled if lane.status == PASS)} pass, "
              f"{len(skipped)} skipped, {len(failed)} fail"
              + (f" ({skip_txt})" if skipped and guards["paste_skips"] else "")
-             + f"\tevidence {r.ev}/verdict.txt")                 # gate.py:542-556
-    r.files["verdict.txt"] = f"VERDICT: {r.verdict}   base {base}"  # 534-559
-    trace.append("verdict.txt written")                          # gate.py:572
-    r.exit_code = 0 if not failed else 1                         # gate.py:559
+             + f"\tevidence {r.ev}/verdict.txt")                 # gate.py:570-582
+    r.files["verdict.txt"] = f"VERDICT: {r.verdict}   base {base}"  # 561-603
+    trace.append("verdict.txt written")                          # gate.py:603
+    r.exit_code = 0 if not failed else 1                         # gate.py:584
     return r
 
 
@@ -315,8 +335,8 @@ def model_run(base=None, name="gate", ts="20260101-000000", faults=(),
 # logic over settled lane statuses, never by calling the model's verdict.
 
 def spec_problems(settled, raised):
-    """gate.py:4-5 (skip reasons), 90-98 (vacuous), 110-116 (containment),
-    520-521 (composition)."""
+    """gate.py:4-5 (skip reasons), 104-107 (vacuous), 111-126
+    (containment), 566-567 (composition)."""
     probs = []
     for lane in settled:
         if lane.status == SKIPPED and not lane.detail:
@@ -402,8 +422,8 @@ def run_semantics(problems, guards=None):
                         "no longer exactly 3, 4, 6, 7")
     if not POS[4] < POS[5] < POS[7]:
         problems.append("order drift: lane 4 must read the report before "
-                        "lane 5 rebuilds it (gate.py:285 vs 336) and lane 7 "
-                        "after (382)")
+                        "lane 5 rebuilds it (gate.py:312 vs 350) and lane 7 "
+                        "after (413)")
     if OBSERVED_LANES & {8, 9, 10}:
         problems.append("lanes 8-10 gained observed: the vacuous exemption "
                         "behind finding W5 moved; re-derive")
@@ -431,7 +451,7 @@ def run_sequence(problems, guards=None):
                         "PASS with lanes 1/4/7 skipped")
     if "3 skipped" not in r.row or "no --base given" not in r.row:
         problems.append("W1 visibility lost: the DECISIONS paste no longer "
-                        "carries the skip list (gate.py:524-530)")
+                        "carries the skip list (gate.py:570-576)")
     # W2 — preflight runs before the evidence dir exists (the [[answer]]
     # refusal reordered it): a missing-input abort creates no dir, prints
     # the refusal block, and exits 1.
@@ -441,19 +461,38 @@ def run_sequence(problems, guards=None):
             and r.verdict is None and r.exit_code == 1 and trace == []):
         problems.append("W2 moved: the preflight abort no longer refuses "
                         "before any evidence dir exists")
-    # W5a — the uncontained prepare_base raise (report section 5): no
-    # verdict.txt, but the finally still cleans the worktree.
+    # W5a — the prepare_base refusal is contained (issue 161 re-pin; it
+    # used to propagate as a dead run, report section 5): lane 1 carries
+    # the named FAIL with the provisioning error, lanes 4/7 skip with the
+    # provisioning reasons, verdict.txt is written, exit 1, the worktree
+    # is cleaned. With the contain guard broken the dead run returns and
+    # this pin REDs.
     trace = []
     try:
-        model_run(base="HEAD", faults=("prepare_base",), trace=trace,
-                  guards=guards)
-        problems.append("W5a moved: prepare_base no longer propagates out "
-                        "of the run")
-    except RuntimeError:
-        pass
-    if "worktree cleaned" not in trace or "verdict.txt written" in trace:
-        problems.append("W5a: the raise left the worktree uncleaned or "
-                        "still wrote verdict.txt")
+        r = model_run(base="HEAD", faults=("prepare_base",), trace=trace,
+                      guards=guards)
+    except GateBug:
+        problems.append("W5a moved: the prepare_base refusal escapes "
+                        "containment again (dead run)")
+        r = None
+    if r is not None:
+        l1 = next(lane for lane in r.lanes if lane.num == 1)
+        l4 = next(lane for lane in r.lanes if lane.num == 4)
+        l7 = next(lane for lane in r.lanes if lane.num == 7)
+        if not (r.verdict == FAIL and r.exit_code == 1
+                and l1.status == FAIL
+                and "provisioning failed" in l1.detail):
+            problems.append("W5a moved: the prepare_base refusal no longer "
+                            "contains to a lane-1 named FAIL at exit 1")
+        if not all(lane.status == SKIPPED
+                   and "provisioning failed" in lane.detail
+                   for lane in (l4, l7)):
+            problems.append("W5a: lanes 4/7 no longer skip with the "
+                            "provisioning reasons")
+        if ("worktree cleaned" not in trace
+                or "verdict.txt written" not in trace):
+            problems.append("W5a: the contained run lost the worktree "
+                            "cleanup or verdict.txt")
     # W3 — one-second timestamp + exist_ok: two same-name same-second runs
     # share one dir; the second overwrites while both stdout rows cite it.
     r1 = model_run(base=None, name="dup", guards=guards)
@@ -470,10 +509,10 @@ def run_sequence(problems, guards=None):
     if "src_objects" in r.shared_after or "build_dol" not in r.shared_after:
         problems.append("W4 moved: lane 5 no longer deletes the shared src "
                         "tree the other lanes' reads depend on")
-    return ("5 pinned properties over the transcribed run (gate.py:497-561): "
+    return ("5 pinned properties over the transcribed run (gate.py:510-605): "
             "W1 no-base exit-0 PASS, W2 preflight refusal (no dir), W5a "
-            "uncontained prepare_base, W3 same-second collision, W4 "
-            "unserialized lane-5 rebuild")
+            "contained prepare_base refusal (lane-1 FAIL, exit 1), W3 "
+            "same-second collision, W4 unserialized lane-5 rebuild")
 
 
 def run_traces(problems, guards=None):
@@ -481,7 +520,7 @@ def run_traces(problems, guards=None):
     is a trace the extraction report records."""
     guards = GUARDS if guards is None else guards
     # T1 — lane 6 FAILs on missing relink evidence rather than skipping
-    # (gate.py:351-355; relink-evidence-missing fixture).
+    # (gate.py:382-386; relink-evidence-missing fixture).
     o6 = model_settle(model_propagate_log(Out(2, RAISED, "dol_check exploded"),
                                           Out(6, PASS, "clean", observed=5)),
                       guards)
@@ -492,9 +531,9 @@ def run_traces(problems, guards=None):
                              Out(6, PASS, "clean", observed=5))
     if o6.status != PASS:
         problems.append("T1b: lane 2's FAIL wrongly drops the relink log "
-                        "(gate.py:159 precedes the verdict at 160)")
+                        "(gate.py:186 precedes the verdict at 187)")
     # T2 — lane 7's tooling-only 0 delta is a recorded skip, never a
-    # silent pass (gate.py:400-404); loss FAILs; conserved/gained PASSes.
+    # silent pass (gate.py:435-439); loss FAILs; conserved/gained PASSes.
     o = model_settle(model_lane7(False, 0, guards), guards)
     if not (o.status == SKIPPED and "never a silent PASS" in o.detail):
         problems.append("T2: lane 7's tooling-only 0 delta is no longer a "
@@ -505,8 +544,8 @@ def run_traces(problems, guards=None):
     o = model_settle(model_lane7(True, 5, guards), guards)
     if o.status != PASS:
         problems.append("T2c: a conserved/gained delta no longer passes lane 7")
-    # T3 — an unproven asm claim borrows nothing (gate.py:242, 255-256);
-    # a relink-proven one credits its clipped claim size (257-258).
+    # T3 — an unproven asm claim borrows nothing (gate.py:269, 282-283);
+    # a relink-proven one credits its clipped claim size (284-285).
     if model_asm_credit(False, False, 100, 30) != (0, 0):
         problems.append("T3: an unproven asm claim borrowed claim size as "
                         "matched_code")
@@ -516,7 +555,7 @@ def run_traces(problems, guards=None):
     if model_asm_credit(False, True, 100, 30) != (30, 0):
         problems.append("T3c: a compiled .c claim stopped crediting its own "
                         "matched_code")
-    # T4 — retries append markers, never silent (gate.py:155, 327).
+    # T4 — retries append markers, never silent (gate.py:182, 358).
     rc, marker = model_retry((1, 0), 2, guards)
     if rc != 0 or "retried once" not in marker:
         problems.append("T4: the lane-2 retry no longer records its marker")
@@ -552,16 +591,16 @@ def run_traces(problems, guards=None):
             problems.append("T5b: gate_fixtures.py lost its global-restore "
                             "seams (_patch_gate/_unpatch_gate)")
     # T6 — skips never fail the gate and always name their reason
-    # (gate.py:4-5, 520-521).
+    # (gate.py:4-5, 566-567).
     settled = [model_settle(model_skip(n, SKIP_REASON[n], guards), guards)
                for n in SKIP_CAPABLE]
     if any(lane.status != SKIPPED or not lane.detail for lane in settled):
         problems.append("T6: a skip lost its status or its recorded reason")
     if model_verdict(settled) != PASS:
         problems.append("T6b: a SKIPPED lane failed the gate "
-                        "(gate.py:520-521)")
+                        "(gate.py:566-567)")
     # T7 — a lane exception is contained: other lanes' evidence and the
-    # verdict survive (drain24 defect 2; gate.py:101-116).
+    # verdict survive (drain24 defect 2; gate.py:111-126).
     trace = []
     r = model_run(base="HEAD", faults=("lane4_raise",), trace=trace,
                   guards=guards)
@@ -580,10 +619,11 @@ _ANCHORS = (
     ('if lane.status == "PASS" and lane.observed == 0:', 104),
     ('f"vacuous: lane {lane.num} examined 0 inputs",', 106),
     ('(gate bug, not a ', 124),
-    ('"no --base given")', 133),
-    ('shutil.rmtree(SRC_OBJECTS)', 329),
-    ('never a silent PASS', 414),
-    ('verdict = "FAIL" if failed else "PASS"', 539),
+    ('"no --base given")', 150),
+    ('shutil.rmtree(SRC_OBJECTS)', 350),
+    ('never a silent PASS', 439),
+    ('except (Exception, SystemExit)', 548),
+    ('verdict = "FAIL" if failed else "PASS"', 567),
 )
 
 
@@ -638,6 +678,7 @@ def run_mutations(problems):
         ("vacuous-guard-deleted", "vacuous", run_semantics),
         ("skip-reason-dropped", "silent_skip", run_semantics),
         ("lane-raise-aborts-run", "contain", run_traces),
+        ("prep-fail-aborts-run", "contain", run_sequence),
         ("paste-drops-skip-list", "paste_skips", run_sequence),
         ("retry-marker-silent", "retry_marker", run_traces),
     )
