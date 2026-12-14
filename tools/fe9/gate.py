@@ -126,9 +126,26 @@ def _run_lane(fn, ctx) -> Lane:
                     traceback.format_exc())
 
 
+def _provision_fail(base: str, e: BaseException) -> Lane:
+    """prepare_base refuses with sys.exit (SystemExit is not an Exception
+    subclass) or can raise: both become lane 1's named FAIL with the error
+    as evidence, never a dead run (answer.py rule 1)."""
+    if isinstance(e, SystemExit):
+        msg = " ".join(str(e.code).split())
+        return Lane(1, "FAIL",
+                    f"base provisioning failed for {base}: {msg}",
+                    str(e.code))
+    return Lane(1, "FAIL",
+                f"base provisioning raised {type(e).__name__} for {base} "
+                "(gate bug, not a batch verdict; other lanes' evidence "
+                "preserved)", traceback.format_exc())
+
+
 # --- lanes (each returns a Lane) -------------------------------------------
 
 def lane1_base_build(ctx) -> Lane:
+    if ctx.get("prep_fail") is not None:
+        return ctx["prep_fail"]
     if not ctx["wt"]:
         return Lane(1, "SKIPPED", "no --base given")
     rc, out = sh(["ninja", "build/GFEE01/main.dol", "build/GFEE01/report.json"],
@@ -287,6 +304,10 @@ def _carve_attribution(ctx, base_rep):
 
 def lane4_no_regressions(ctx) -> Lane:
     if not ctx["wt"]:
+        if ctx.get("prep_fail") is not None:
+            return Lane(4, "SKIPPED",
+                        "base provisioning failed (lane 1 FAIL); regression "
+                        "comparison impossible")
         return Lane(4, "SKIPPED", "no --base given")
     if not (ctx["wt"] / "build/GFEE01/report.json").exists():
         return Lane(4, "SKIPPED", "base build produced no report (lane 1 "
@@ -378,6 +399,10 @@ def lane6_symbols_clean(ctx) -> Lane:
 
 def lane7_coverage(ctx) -> Lane:
     if not ctx["wt"]:
+        if ctx.get("prep_fail") is not None:
+            return Lane(7, "SKIPPED",
+                        "base provisioning failed (lane 1 FAIL); coverage "
+                        "delta unmeasurable")
         return Lane(7, "SKIPPED", "no --base given")
     rc, out = sh(["git", "-C", ROOT, "diff", "--name-only",
                   f"{ctx['base']}..HEAD"])
@@ -516,9 +541,12 @@ def main(argv: list[str] | None = None) -> int:
     wt = parent = None
     try:
         if args.base:
-            wt, parent, ctx["wt_mode"] = worktree.prepare_base(
-                ROOT, args.base, ev)
-            ctx["wt"], ctx["wt_parent"] = wt, parent
+            try:
+                wt, parent, ctx["wt_mode"] = worktree.prepare_base(
+                    ROOT, args.base, ev)
+                ctx["wt"], ctx["wt_parent"] = wt, parent
+            except (Exception, SystemExit) as e:
+                ctx["prep_fail"] = _provision_fail(args.base, e)
 
         lanes = [_run_lane(fn, ctx) for fn in LANES]
     finally:
