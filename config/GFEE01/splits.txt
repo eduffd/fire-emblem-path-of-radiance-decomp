@@ -8596,7 +8596,7 @@ game/monster_801DFBE4.s:
 game/fn_801E00EC.c:
 	.text       start:0x801E00EC end:0x801E0114
 
-game/monster_801E0114.s:
+game/monster_801E0114.c:
 	.text       start:0x801E0114 end:0x801E2014
 
 game/801E2014_band.c:
