@@ -4639,7 +4639,7 @@ game/monster_800EDF58.c:
 game/fn_800EE090.c:
 	.text       start:0x800EE090 end:0x800EE0B0
 
-game/monster_800EE0B0.s:
+game/monster_800EE0B0.c:
 	.text       start:0x800EE0B0 end:0x800F0C30
 
 game/fn_800F0C30.c:
