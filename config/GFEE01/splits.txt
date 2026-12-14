@@ -2119,7 +2119,7 @@ game/fn_8006A374.c:
 game/fn_8006A37C.c:
 	.text       start:0x8006A37C end:0x8006A384
 
-game/gutil_8006A37C.s:
+game/gutil_8006A37C.c:
 	.text       start:0x8006A384 end:0x8006CA68
 
 game/fn_8006CA68.c:
