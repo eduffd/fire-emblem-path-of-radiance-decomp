@@ -8606,7 +8606,7 @@ game/monster_801E4194.c:
 game/fn_801E45FC.c:
 	.text       start:0x801E45FC end:0x801E460C
 
-game/monster_801E460C.s:
+game/monster_801E460C.c:
 	.text       start:0x801E460C end:0x801E9958
 
 game/fn_801E9958.c:
