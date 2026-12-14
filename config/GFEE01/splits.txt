@@ -3861,7 +3861,7 @@ game/fn_800CB484.c:
 game/fn_800CB538.c:
 	.text       start:0x800CB538 end:0x800CB5CC
 
-game/monster_800CB538.s:
+game/monster_800CB538.c:
 	.text       start:0x800CB5CC end:0x800CD53C
 
 game/fn_800CD53C.c:
