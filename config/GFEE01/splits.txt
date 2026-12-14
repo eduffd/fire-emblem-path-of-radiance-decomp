@@ -8954,7 +8954,7 @@ game/monster_802015A4.s:
 game/fn_802016E4.c:
 	.text       start:0x802016E4 end:0x802016EC
 
-game/monster_802016EC.s:
+game/monster_802016EC.c:
 	.text       start:0x802016EC end:0x80203778
 
 DolphinSDK/PPCArch.c:
