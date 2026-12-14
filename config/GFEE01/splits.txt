@@ -8669,7 +8669,7 @@ game/fn_801E9D0C.c:
 game/fn_801E9D3C.c:
 	.text       start:0x801E9D3C end:0x801E9D68
 
-game/monster_801E9D68.s:
+game/monster_801E9D68.c:
 	.text       start:0x801E9D68 end:0x801EAA2C
 	.ctors      start:0x80267B18 end:0x80267B1C
 
