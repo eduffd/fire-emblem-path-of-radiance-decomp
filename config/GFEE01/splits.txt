@@ -1966,7 +1966,7 @@ game/fn_8005C890.c:
 game/fn_8005C8B4.c:
 	.text       start:0x8005C8B4 end:0x8005C8D8
 
-game/gutil_8005C7C8.s:
+game/gutil_8005C7C8.c:
 	.text       start:0x8005C8D8 end:0x8005F780
 
 game/fn_8005F780.c:
