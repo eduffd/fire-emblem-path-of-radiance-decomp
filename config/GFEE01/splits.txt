@@ -8414,7 +8414,22 @@ game/fn_801D0460.c:
 	.text       start:0x801D0460 end:0x801D0480
 
 game/monster_801D0460.s:
-	.text       start:0x801D0480 end:0x801D2C20
+	.text       start:0x801D0480 end:0x801D1C80
+
+game/monster_801D1C80_band.c:
+	.text       start:0x801D1C80 end:0x801D1CAC
+
+game/monster_801D1CAC.s:
+	.text       start:0x801D1CAC end:0x801D1F28
+
+game/monster_801D1F28_band.c:
+	.text       start:0x801D1F28 end:0x801D2118
+
+game/monster_801D2118.s:
+	.text       start:0x801D2118 end:0x801D283C
+
+game/monster_801D283C_band.c:
+	.text       start:0x801D283C end:0x801D2C20
 
 game/fn_801D2C20.c:
 	.text       start:0x801D2C20 end:0x801D2C30
