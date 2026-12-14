@@ -3999,7 +3999,7 @@ game/monster_800D7D04.s:
 game/fn_800D8D94.c:
 	.text       start:0x800D8D94 end:0x800D8E14
 
-game/monster_800D8E14.s:
+game/monster_800D8E14.c:
 	.text       start:0x800D8E14 end:0x800DA2CC
 
 game/fn_800DA2CC.c:
