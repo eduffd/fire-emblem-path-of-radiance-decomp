@@ -3870,7 +3870,7 @@ game/monster_800CF3E0.s:
 game/monster_800CF3E0_p1.c:
 	.text       start:0x800CF500 end:0x800CF5B8
 
-game/monster_800CF3E0_a1.s:
+game/monster_800CF3E0_a1.c:
 	.text       start:0x800CF5B8 end:0x800D3534
 
 game/monster_800CF3E0_p2.c:
