@@ -4825,7 +4825,7 @@ game/fn_800FE8E8.c:
 game/monster_800FE904_head_band.c:
 	.text       start:0x800FF2EC end:0x800FF3C4
 
-game/monster_800FE904.s:
+game/monster_800FE904.c:
 	.text       start:0x800FF3C4 end:0x8010329C
 
 game/monster_80103200_band.c:
