@@ -106,9 +106,9 @@ def _already_downloaded(output: Path, tag: str) -> bool:
     """True when output exists and its .tag sidecar records this tag.
     A checkout stamps download_tool.py with "now", newer than the tool
     binaries, so the ninja recipe runs again on every fresh worktree;
-    with a matching sidecar the recipe skips the download instead of
-    rewriting the binaries (which would re-dirty every edge downstream
-    of the shared build/tools)."""
+    with a matching sidecar the recipe skips the download and touches
+    the output, so the edge does not stay dirty forever: ninja marks
+    every edge consuming a dirty input dirty too (issue #158)."""
     if not output.exists():
         return False
     try:
@@ -181,6 +181,7 @@ def main() -> None:
             output.parent / "wibo-x86_64"
         ).exists():
             print(f"Keeping {output} (tag {args.tag} sidecar matches)")
+            output.touch()
             return
         wibo_linux_aarch64(args.tag, output)
         _record_tag(output, args.tag)
@@ -190,6 +191,7 @@ def main() -> None:
     output = Path(args.output)
     if _already_downloaded(output, args.tag):
         print(f"Keeping {output} (tag {args.tag} sidecar matches)")
+        output.touch()
         return
 
     print(f"Downloading {url} to {output}")
