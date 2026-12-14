@@ -7281,7 +7281,7 @@ game/monster_80186080.c:
 game/fn_801863BC.c:
 	.text       start:0x801863BC end:0x801863F8
 
-game/monster_801863F8.s:
+game/monster_801863F8.c:
 	.text       start:0x801863F8 end:0x80188DBC
 
 game/monster_80188DBC_band.c:
