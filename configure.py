@@ -560,7 +560,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/render_8000C60C.s"),
                 Object(Matching, "game/fn_8000CD60.s"),
                 Object(Matching, "game/fn_8000CD80.c"),
-                Object(Matching, "game/render_8000CD88.s"),
+                Object(Matching, "game/render_8000CD88.c"),
                 Object(Matching, "game/fn_80010FF0.c"),
                 Object(Matching, "game/fn_80011010.c"),
                 Object(Matching, "game/fn_800111FC.c"),

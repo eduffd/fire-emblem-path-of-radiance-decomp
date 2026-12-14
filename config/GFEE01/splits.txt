@@ -270,7 +270,7 @@ game/fn_8000CD60.s:
 game/fn_8000CD80.c:
 	.text       start:0x8000CD80 end:0x8000CD88
 
-game/render_8000CD88.s:
+game/render_8000CD88.c:
 	.text       start:0x8000CD88 end:0x80010FF0
 
 game/fn_80010FF0.c:
