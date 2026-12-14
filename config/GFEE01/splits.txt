@@ -4657,7 +4657,7 @@ game/monster_800F2174.s:
 game/800F2E50_band.c:
 	.text       start:0x800F2E50 end:0x800F2E70
 
-game/monster_800F2E70.s:
+game/monster_800F2E70.c:
 	.text       start:0x800F2E70 end:0x800F7E78
 
 game/fn_800F7E78.c:
