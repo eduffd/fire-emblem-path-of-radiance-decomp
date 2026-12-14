@@ -5252,7 +5252,7 @@ game/fn_8010AC50.c:
 game/fn_8010AC54.c:
 	.text       start:0x8010AC54 end:0x8010AC58
 
-game/monster_8010AC50.s:
+game/monster_8010AC50.c:
 	.text       start:0x8010AC58 end:0x8010CA94
 
 game/fn_8010CA94.c:
