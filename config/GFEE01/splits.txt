@@ -913,7 +913,7 @@ game/map_80029598.c:
 game/map_80029730_band.c:
 	.text       start:0x80029730 end:0x80029858
 
-game/map_80029858.s:
+game/map_80029858.c:
 	.text       start:0x80029858 end:0x8002C8E0
 
 game/map_8002C8E0_band.c:
