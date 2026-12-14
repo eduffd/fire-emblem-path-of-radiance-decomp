@@ -3461,7 +3461,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "Runtime.PPCEABI.H/scanf.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/signal.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/string.c", cflags=cflags_msl),
-                Object(Matching, "Runtime.PPCEABI.H/strtold.s"),
+                Object(Matching, "Runtime.PPCEABI.H/strtold.c"),
                 Object(Matching, "Runtime.PPCEABI.H/strtoul.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/wchar_io.c", cflags=cflags_msl),
                 Object(Matching, "Runtime.PPCEABI.H/critical_regions.c", cflags=cflags_msl),
