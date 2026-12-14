@@ -3744,7 +3744,7 @@ game/monster_800C79FC.s:
 game/fn_800C7EF8.c:
 	.text       start:0x800C7EF8 end:0x800C7F10
 
-game/monster_800C7F10.s:
+game/monster_800C7F10.c:
 	.text       start:0x800C7F10 end:0x800C8CB4
 
 game/fn_800C8CB4.c:
