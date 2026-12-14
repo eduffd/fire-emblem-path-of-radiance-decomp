@@ -1,7 +1,7 @@
-/* Band of game/monster_801A4714.s: .text 0x801A4714-0x801A4C8C
+/* Band of game/monster_801A4714.s: .text 0x801A4714-0x801A5008
  * (fn_801A4714 0x9C + fn_801A47B0 0xF4 + fn_801A48A4 0xB4 + fn_801A4958 0x54
  * + fn_801A49AC 0x78 + fn_801A4A24 0x64 + fn_801A4A88 0xB8 + fn_801A4B40 0xA0
- * + fn_801A4BE0 0xAC). */
+ * + fn_801A4BE0 0xAC + fn_801A4C8C 0x37C). */
 
 extern void fn_801A96FC(void*);
 extern void fn_801A601C(void*, void*, void*, int);
@@ -142,3 +142,117 @@ void fn_801A4BE0(char* p) {
         }
     }
 }
+
+extern int fn_80105BC0(void*, int);
+extern void fn_801A64F8(char*, char*, char*);
+extern unsigned char lbl_80330708[0x578];
+
+void fn_801A4C8C(char* p) {
+    unsigned char skip;
+
+    if (*(signed char*)(p + 0x488) == 0) {
+        fn_80034068(p + 0x8a0, 0x17, 0);
+        return;
+    }
+    if ((unsigned char)fn_80105BC0(p + 0x49c, 0x29) != 0) {
+        *(unsigned char*)(p + 0xca4) = 1;
+        fn_80034068(p + 0x8a0, 0x21, 0);
+        fn_801A64F8(p, p + 0x2e0, p);
+        if (*(signed char*)(p + 0x1a8) == 0) {
+            skip = 1;
+        } else if (*(signed char*)(p + 0x488) == 0) {
+            skip = 1;
+        } else {
+            skip = 0;
+        }
+        if (skip != 0) {
+            goto tail;
+        }
+        if (*(unsigned char*)(p + 0x5ab) == 0) {
+            *(unsigned char*)(p + 0xca4) = 0;
+            fn_80034068(p + 0x8a0, 0x20, 0);
+            fn_801A64F8(p, p, p + 0x2e0);
+            if (*(signed char*)(p + 0x1a8) == 0) {
+                skip = 1;
+            } else if (*(signed char*)(p + 0x488) == 0) {
+                skip = 1;
+            } else {
+                skip = 0;
+            }
+            if (skip != 0) {
+                goto tail;
+            }
+        }
+    } else {
+        *(unsigned char*)(p + 0xca4) = 0;
+        fn_80034068(p + 0x8a0, 0x20, 0);
+        fn_801A64F8(p, p, p + 0x2e0);
+        if (*(signed char*)(p + 0x1a8) == 0) {
+            skip = 1;
+        } else if (*(signed char*)(p + 0x488) == 0) {
+            skip = 1;
+        } else {
+            skip = 0;
+        }
+        if (skip != 0) {
+            goto tail;
+        }
+        if (*(unsigned char*)(p + 0x2cb) == 0) {
+            *(unsigned char*)(p + 0xca4) = 1;
+            fn_80034068(p + 0x8a0, 0x21, 0);
+            fn_801A64F8(p, p + 0x2e0, p);
+            if (*(signed char*)(p + 0x1a8) == 0) {
+                skip = 1;
+            } else if (*(signed char*)(p + 0x488) == 0) {
+                skip = 1;
+            } else {
+                skip = 0;
+            }
+            if (skip != 0) {
+                goto tail;
+            }
+        }
+    }
+    if (*(short*)(p + 0x29c) >= *(short*)(p + 0x57c) + 4
+        && (*(int*)(p + 0xcac) & 0x200) == 0
+        && *(unsigned char*)(p + 0x5ab) == 0) {
+        *(unsigned char*)(p + 0xca4) = 0;
+        fn_80034068(p + 0x8a0, 0x20, 0);
+        fn_80034068(p + 0x8a0, 0x23, 0);
+        fn_801A64F8(p, p, p + 0x2e0);
+        if (*(signed char*)(p + 0x1a8) == 0) {
+            skip = 1;
+        } else if (*(signed char*)(p + 0x488) == 0) {
+            skip = 1;
+        } else {
+            skip = 0;
+        }
+        if (skip != 0) {
+            goto tail;
+        }
+    }
+    if (*(short*)(p + 0x57c) >= *(short*)(p + 0x29c) + 4
+        && *(unsigned char*)(p + 0x2cb) == 0) {
+        *(unsigned char*)(p + 0xca4) = 1;
+        fn_80034068(p + 0x8a0, 0x21, 0);
+        fn_80034068(p + 0x8a0, 0x23, 0);
+        fn_801A64F8(p, p + 0x2e0, p);
+    }
+tail:
+    if (*(signed char*)(p + 0x1a8) == 0) {
+        fn_80034068(p + 0x8a0, 0xb, 0);
+        {
+            *(unsigned short*)(*(char**)(p + 0x560) + 0x22c) += 1;
+            *(unsigned short*)(*(char**)(p + 0x560) + 0x22a) += 1;
+            *(unsigned char*)(*(char**)(p + 0x560) + 0x234) = *(unsigned char*)(lbl_80330708 + 0x10);
+        }
+    } else if (*(signed char*)(p + 0x488) == 0) {
+        fn_80034068(p + 0x8a0, 0x17, 0);
+        {
+            *(unsigned short*)(*(char**)(p + 0x280) + 0x22c) += 1;
+            *(unsigned short*)(*(char**)(p + 0x280) + 0x22a) += 1;
+            *(unsigned char*)(*(char**)(p + 0x280) + 0x234) = *(unsigned char*)(lbl_80330708 + 0x10);
+        }
+    }
+}
+
