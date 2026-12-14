@@ -8638,7 +8638,7 @@ game/monster_801E3400.c:
 game/fn_801E3560.c:
 	.text       start:0x801E3560 end:0x801E3570
 
-game/monster_801E3570.s:
+game/monster_801E3570.c:
 	.text       start:0x801E3570 end:0x801E4194
 
 game/monster_801E4194.c:
