@@ -8730,7 +8730,7 @@ game/fn_801EED74.c:
 game/fn_801EED94.c:
 	.text       start:0x801EED94 end:0x801EEDB4
 
-game/monster_801EEDB4.s:
+game/monster_801EEDB4.c:
 	.text       start:0x801EEDB4 end:0x801F09E8
 
 game/fn_801F09E8.c:

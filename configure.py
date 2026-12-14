@@ -3309,7 +3309,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/monster_801ED940.c"),
                 Object(Matching, "game/fn_801EED74.c"),
                 Object(Matching, "game/fn_801EED94.c"),
-                Object(Matching, "game/monster_801EEDB4.s"),
+                Object(Matching, "game/monster_801EEDB4.c"),
                 Object(Matching, "game/fn_801F09E8.c"),
                 Object(Matching, "game/monster_801F0A08.s"),
                 Object(Matching, "game/801F109C_band.c"),
