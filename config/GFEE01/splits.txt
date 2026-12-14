@@ -4233,7 +4233,7 @@ game/monster_800E0020.cpp:
 game/fn_800E01C8.c:
 	.text       start:0x800E01C8 end:0x800E01EC
 
-game/monster_800E01EC.s:
+game/monster_800E01EC.c:
 	.text       start:0x800E01EC end:0x800E2168
 
 game/fn_800E2168.c:
