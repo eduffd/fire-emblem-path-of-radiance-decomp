@@ -5331,7 +5331,7 @@ game/fn_801136EC.s:
 game/monster_801137AC_band.c:
 	.text       start:0x801137AC end:0x80113930
 
-game/monster_801137AC.s:
+game/monster_801137AC_body.c:
 	.text       start:0x80113930 end:0x80116604
 
 game/fn_80116604.c:
