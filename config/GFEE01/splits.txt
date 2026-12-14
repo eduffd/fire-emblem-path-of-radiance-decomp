@@ -3581,7 +3581,7 @@ game/monster_800C1208.s:
 game/monster_800C14D0_band.c:
 	.text       start:0x800C14D0 end:0x800C15A8
 
-game/monster_800C15A8.s:
+game/monster_800C15A8.c:
 	.text       start:0x800C15A8 end:0x800C273C
 
 game/monster_800C273C_band.c:
