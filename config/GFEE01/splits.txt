@@ -2065,7 +2065,7 @@ game/gutil_80065F48.s:
 game/gutil_8006060C_band4.c:
 	.text       start:0x80066124 end:0x800661A8
 
-game/gutil_800661A8.s:
+game/gutil_800661A8.c:
 	.text       start:0x800661A8 end:0x800673E4
 
 game/fn_800673E4.c:
