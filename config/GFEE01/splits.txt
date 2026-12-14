@@ -7948,7 +7948,7 @@ game/monster_801A4624_band.c:
 game/monster_801A4714_band.c:
 	.text       start:0x801A4714 end:0x801A5008
 
-game/monster_801A4714.s:
+game/monster_801A4714.c:
 	.text       start:0x801A5008 end:0x801A949C
 	.ctors      start:0x80267B08 end:0x80267B0C
 
