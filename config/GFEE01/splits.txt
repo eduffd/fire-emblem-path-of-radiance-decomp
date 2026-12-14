@@ -249,7 +249,7 @@ game/render_8000A420.s:
 game/fn_8000ACD8.c:
 	.text       start:0x8000ACD8 end:0x8000ACE0
 
-game/render_8000ACE0.s:
+game/render_8000ACE0.c:
 	.text       start:0x8000ACE0 end:0x8000C060
 
 game/fn_8000C060.c:
