@@ -6836,7 +6836,7 @@ game/monster_80169644.s:
 game/fn_80169AF0.c:
 	.text       start:0x80169AF0 end:0x80169AF4
 
-game/monster_80169AF4.s:
+game/monster_80169AF4.c:
 	.text       start:0x80169AF4 end:0x8016A824
 
 game/fn_8016A824.c:
