@@ -2032,7 +2032,7 @@ game/gutil_8006060C.s:
 game/gutil_8006060C_band1.c:
 	.text       start:0x80061824 end:0x800618E4
 
-game/gutil_800618E4.s:
+game/gutil_800618E4.c:
 	.text       start:0x800618E4 end:0x80063934
 
 game/gutil_8006060C_band2.c:
