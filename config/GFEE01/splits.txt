@@ -807,7 +807,7 @@ game/fn_8002560C.c:
 game/fn_80025614.c:
 	.text       start:0x80025614 end:0x80025624
 
-game/item_8002560C.s:
+game/item_8002560C.c:
 	.text       start:0x80025624 end:0x8002666C
 
 game/fn_8002666C.c:
