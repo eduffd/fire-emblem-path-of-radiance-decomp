@@ -2143,7 +2143,7 @@ game/fn_8006CA8C.c:
 game/fn_8006CAB0.c:
 	.text       start:0x8006CAB0 end:0x8006CAD4
 
-game/gutil_8006CA8C.s:
+game/gutil_8006CA8C.c:
 	.text       start:0x8006CAD4 end:0x8006DA5C
 
 game/fn_8006DA5C.c:
