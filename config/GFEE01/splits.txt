@@ -6105,7 +6105,7 @@ game/monster_801378F0.s:
 game/fn_80137EA0.c:
 	.text       start:0x80137EA0 end:0x80137EA8
 
-game/monster_80137EA8.s:
+game/monster_80137EA8.c:
 	.text       start:0x80137EA8 end:0x80138AB8
 
 game/fn_80138AB8.c:
