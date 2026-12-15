@@ -3091,7 +3091,7 @@ game/fn_800A46CC.c:
 game/fn_800A46E0.c:
 	.text       start:0x800A46E0 end:0x800A46F4
 
-game/debug_800A46E0.s:
+game/debug_800A46E0.c:
 	.text       start:0x800A46F4 end:0x800A5944
 
 game/fn_800A5944.c:
