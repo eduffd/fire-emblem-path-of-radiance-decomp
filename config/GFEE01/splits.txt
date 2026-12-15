@@ -5358,7 +5358,7 @@ game/monster_801137AC_body.c:
 game/fn_80116604.c:
 	.text       start:0x80116604 end:0x8011660C
 
-game/monster_8011660C.s:
+game/monster_8011660C.c:
 	.text       start:0x8011660C end:0x80117CC0
 
 game/fn_80117CC0.c:
