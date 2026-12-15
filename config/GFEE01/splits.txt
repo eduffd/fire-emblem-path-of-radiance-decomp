@@ -8332,7 +8332,7 @@ game/fn_801CB25C.c:
 game/fn_801CB280.c:
 	.text       start:0x801CB280 end:0x801CB2A4
 
-game/monster_801CB280.s:
+game/monster_801CB280.c:
 	.text       start:0x801CB2A4 end:0x801CBFD0
 
 game/fn_801CBFD0.c:
