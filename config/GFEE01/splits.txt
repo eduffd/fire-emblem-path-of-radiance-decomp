@@ -6722,7 +6722,7 @@ game/fn_80163200.c:
 game/fn_80163214.c:
 	.text       start:0x80163214 end:0x80163228
 
-game/monster_80163214.s:
+game/monster_80163214.c:
 	.text       start:0x80163228 end:0x80164A24
 
 game/fn_80164A24.c:
