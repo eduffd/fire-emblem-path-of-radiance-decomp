@@ -8812,7 +8812,7 @@ game/monster_801F894C.c:
 game/fn_801FB410.c:
 	.text       start:0x801FB410 end:0x801FB428
 
-game/monster_801FB428.s:
+game/monster_801FB428.c:
 	.text       start:0x801FB428 end:0x801FC400
 
 game/fn_801FC400.c:
