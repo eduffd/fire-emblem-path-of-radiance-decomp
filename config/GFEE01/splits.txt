@@ -6054,7 +6054,7 @@ game/monster_80134E48.s:
 game/monster_80134FF0_band.c:
 	.text       start:0x80134FF0 end:0x80135084
 
-game/monster_80135084.s:
+game/monster_80135084.c:
 	.text       start:0x80135084 end:0x80136D78
 
 game/monster_80136D78_band.c:
