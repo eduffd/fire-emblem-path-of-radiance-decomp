@@ -6315,7 +6315,7 @@ game/monster_8014284C.c:
 game/fn_801434E4.c:
 	.text       start:0x801434E4 end:0x8014351C
 
-game/monster_8014351C.s:
+game/monster_8014351C.c:
 	.text       start:0x8014351C end:0x80144688
 
 game/fn_80144688.c:
