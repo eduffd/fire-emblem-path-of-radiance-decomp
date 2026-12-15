@@ -2101,7 +2101,7 @@ game/fn_80068548.c:
 game/fn_80068550.c:
 	.text       start:0x80068550 end:0x80068558
 
-game/gutil_80068550.s:
+game/gutil_80068550.c:
 	.text       start:0x80068558 end:0x80069DB4
 
 game/fn_80069DB4.c:
