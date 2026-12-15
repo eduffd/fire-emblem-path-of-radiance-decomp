@@ -9,7 +9,7 @@
    word, 2 fctiwz, 3 fmr, 2 fmuls, 1 fmadds, 3 stfd + 3 lfd float stack
    slots, 1 psq_st/psq_l pair) but every dance site is a register op, so
    standing order 22 dissolves per the Q4/Q8/Q48-Q60 precedent chain
-   (monster_801DE3C4 row 2340 newest): dance sites transcribe verbatim;
+   (monster_801DE3C4 row 2345 newest): dance sites transcribe verbatim;
    the bias read lfd f3, lbl_803693A0(r0) spells the named-external double
    scalar from the tree-owned sdata2 word (dance-magic placeholder home
    data_803693A0.c; strtold.c row-2287 recipe), this TU emits no .sdata2/
@@ -19,7 +19,7 @@
    sbss la site lbl_8036743C typed int from data:4byte, sbss words need
    no definitions per btlanm_8004C148_band.c precedent) spell named-
    external width-typed scalars; lbl_803693B8 is size 0x8 but data:float
-   and read lfs, so the data field wins (row-2340 lesson). The li
+   and read lfs, so the data field wins (row-2345 lesson). The li
    r3, lbl_8036743C@sda21 site spells la r3, lbl_8036743C (row 2185).
    The 7 lis@ha/addi@l array labels (lbl_802EF4C8 x27 incl. the
    lwzu lbl_802EF4C8@l(r3) keeping its @l reloc verbatim per row 2198,
@@ -29,7 +29,7 @@
    0x4(r31); lwz r12, 0x50(r12)) transcribe free (f07e36f4: 87 vtable
    bctrl sites; row 2236 precedent); zero bdnz/bdz, no counted loops,
    no jumptables. All 21 bare b sites are real branches (none is a
-   b-to-next filler, so the row-2334 mwcc -O4 peephole risk is absent).
+   b-to-next filler, so the row-2338 mwcc -O4 peephole risk is absent).
    The 35 bl targets read extern void decls (no fn@ha/@l address sites).
    All 45 local .L_ labels are defined in-unit and spell L + last-5-hex;
    the psq quantizers spell numeric (qr0 -> 0).
