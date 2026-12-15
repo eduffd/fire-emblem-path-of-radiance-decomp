@@ -967,7 +967,7 @@ game/map_8002D39C.s:
 game/fn_8002D44C.c:
 	.text       start:0x8002D44C end:0x8002D46C
 
-game/map_8002D46C.s:
+game/map_8002D46C.c:
 	.text       start:0x8002D46C end:0x8002E648
 
 game/fn_8002E648.c:
