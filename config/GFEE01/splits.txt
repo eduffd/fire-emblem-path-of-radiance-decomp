@@ -8149,7 +8149,7 @@ game/fn_801B79A0.c:
 game/fn_801B7A34.c:
 	.text       start:0x801B7A34 end:0x801B7A74
 
-game/monster_801B79A0.s:
+game/monster_801B79A0.c:
 	.text       start:0x801B7A74 end:0x801B8798
 
 game/fn_801B8798.c:
