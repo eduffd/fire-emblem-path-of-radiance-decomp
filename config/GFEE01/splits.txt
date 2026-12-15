@@ -2179,7 +2179,7 @@ game/gutil_80069F04_res3.s:
 game/gutil_80069F04_band4.c:
 	.text       start:0x8006F514 end:0x8006F54C
 
-game/gutil_8006F54C.s:
+game/gutil_8006F54C.c:
 	.text       start:0x8006F54C end:0x800703D4
 
 game/fn_800703D4.c:
