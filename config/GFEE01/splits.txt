@@ -2050,7 +2050,7 @@ game/gutil_80063A14.s:
 game/gutil_8006060C_band5.c:
 	.text       start:0x80064BBC end:0x80064C4C
 
-game/gutil_80064C4C.s:
+game/gutil_80064C4C.c:
 	.text       start:0x80064C4C end:0x80065E68
 
 game/gutil_8006060C_band3.c:
