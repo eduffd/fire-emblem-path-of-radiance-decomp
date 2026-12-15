@@ -273,3 +273,4 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-22-Q62 | Qwen backend headless lane | Whole-unit asm→C: game/monster_801FB428.s (4,056B; row 1684 history, no standing walls; dance-bearing register-op-only, 1 fsubs — Q4/Q8 class) | In progress 2026-12-14 |
 | FIED-22-Q63 | Qwen backend headless lane | Whole-unit asm→C: game/gutil_80075664.s (3,356B; no prior rows — virgin unit; dance-bearing register-op-only, 1 fsubs — Q4/Q8 class) | In progress 2026-12-14 |
 | FIED-22-Q64 | Qwen backend headless lane | Whole-unit asm→C: game/monster_8014284C.s (3,224B; rows 1663/2150 band history, no standing walls; dance-bearing register-op-only, 1 fsubs — Q4/Q8 class) | In progress 2026-12-14 |
+| FIED-22-Q65 | Backend headless lane (DeepSeek-V4.1-Flash-1214) | Whole-unit asm→C: game/monster_80191CFC.s (4,284B; row 1964 dance-census history, no standing walls against whole-unit; dance-bearing register-op-only, 2 fsubs — Q4/Q8 class) | In progress 2026-12-15 |
