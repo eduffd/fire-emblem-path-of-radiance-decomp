@@ -8239,7 +8239,7 @@ game/monster_801C4584.s:
 game/fn_801C60C8.c:
 	.text       start:0x801C60C8 end:0x801C60E8
 
-game/monster_801C60E8.s:
+game/monster_801C60E8.c:
 	.text       start:0x801C60E8 end:0x801C6F7C
 
 game/fn_801C6F7C.c:
