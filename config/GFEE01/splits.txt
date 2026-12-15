@@ -4660,7 +4660,7 @@ game/monster_800EE0B0.c:
 game/fn_800F0C30.c:
 	.text       start:0x800F0C30 end:0x800F0C54
 
-game/monster_800F0C54.s:
+game/monster_800F0C54.c:
 	.text       start:0x800F0C54 end:0x800F1BFC
 
 game/fn_800F1BFC.c:
