@@ -1359,7 +1359,7 @@ game/btlanm_800472D4.s:
 game/fn_80047AF8.c:
 	.text       start:0x80047AF8 end:0x80047B00
 
-game/btlanm_80047B00.s:
+game/btlanm_80047B00.c:
 	.text       start:0x80047B00 end:0x80048ECC
 
 game/fn_80048ECC.s:
