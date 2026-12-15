@@ -1,6 +1,6 @@
 /* game/gutil_8006060C.s whole-unit conversion (FIED-22-Q61 lane).
    Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2287/2327/2329/2334/2340
+   rows 2175/2176/2185/2189/2195/2196/2198/2287/2327/2329/2334/2345
    exemplars) transcribed verbatim from the DOL slice in written DOL order,
    prologue/epilogue/blr included - the scheduler never runs over asm-function
    bodies, so scheduling/register-allocation products match by construction.
@@ -14,8 +14,9 @@
    chain), so this TU emits no .sdata2/.sdata of its own, shifts no pool and
    needs no home grant. All 40 sda21 sites go named-external: 39 lfs floats
    (lbl_803691C4 x36, lbl_803691C8 x2, lbl_803691D8 x1) and 1 lfd double
-   (lbl_803691D0), width-typed from symbols.txt (row 2239 store/load-width
-   rule; lbl_803691D8 is 8B data:float typed float per the load width).
+   (lbl_803691D0), width-typed from symbols.txt (row 2239 store-op width
+   rule; lbl_803691D8 is 8B data:float typed float by the data field, row
+   2345 lesson).
    The 16 lis@ha/addi@l pairs keep relocs verbatim on array externs: 14
    lbl_8026B590 (rodata, extern unsigned char[]) and 2 jumptable switch
    tables (jumptable_80285E28 / jumptable_80285E4C, tree-defined global in
@@ -23,8 +24,8 @@
    monster_80188FAC.c precedent; ALL symbol families scanned, Q5 lesson).
    The 2 mtctr/bctr pairs are those switch dispatches (jumptable lwzx +
    mtctr r0 + bctr) and transcribe verbatim. The 118 bl sites (26 distinct
-   targets: 24 fn_ out-of-unit + DCFlushRange + ganim_interp_vertex_keyframes;
-   fn_800616A0 is the in-unit recursive self-call) go extern void decls.
+   targets: 23 fn_ out-of-unit + fn_800616A0 in-unit recursive self-call +
+   DCFlushRange + ganim_interp_vertex_keyframes) go extern void decls.
    Zero psq, zero crclr, zero li-immediate lbl_ sites, zero lwzu, zero
    stores to lbl_, zero bctrl.
 */
