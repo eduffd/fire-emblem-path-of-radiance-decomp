@@ -7530,7 +7530,7 @@ game/data_8036BAC0.c:
 game/data_8036BAC8.c:
 	.sdata2     start:0x8036BAC8 end:0x8036BCA0
 
-game/monster_80188FAC.s:
+game/monster_80188FAC.c:
 	.text       start:0x80188FAC end:0x8018B004
 
 game/fn_8018B004.c:
