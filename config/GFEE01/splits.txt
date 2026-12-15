@@ -6309,7 +6309,7 @@ game/monster_80142780.c:
 game/monster_8013FC68_bandD.c:
 	.text       start:0x801427D4 end:0x8014284C
 
-game/monster_8014284C.s:
+game/monster_8014284C.c:
 	.text       start:0x8014284C end:0x801434E4
 
 game/fn_801434E4.c:
