@@ -3735,7 +3735,7 @@ game/fn_800C5FFC.c:
 game/fn_800C6008.c:
 	.text       start:0x800C6008 end:0x800C6028
 
-game/monster_800C6008.s:
+game/monster_800C6008.c:
 	.text       start:0x800C6028 end:0x800C73F0
 
 game/fn_800C73F0.c:
