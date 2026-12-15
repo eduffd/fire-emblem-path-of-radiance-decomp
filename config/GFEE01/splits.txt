@@ -6992,7 +6992,7 @@ game/monster_80172C68.s:
 game/fn_801731FC.c:
 	.text       start:0x801731FC end:0x80173220
 
-game/monster_80173220.s:
+game/monster_80173220.c:
 	.text       start:0x80173220 end:0x80174204
 
 game/fn_80174204.c:
