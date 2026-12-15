@@ -6123,7 +6123,7 @@ game/fn_80138D88.c:
 game/fn_80138DCC.c:
 	.text       start:0x80138DCC end:0x80138E58
 
-game/monster_80138E58.s:
+game/monster_80138E58.c:
 	.text       start:0x80138E58 end:0x8013AA60
 
 game/fn_8013AA60.c:
