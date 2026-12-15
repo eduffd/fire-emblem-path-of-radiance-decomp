@@ -2149,7 +2149,7 @@ game/gutil_8006CA8C.c:
 game/fn_8006DA5C.c:
 	.text       start:0x8006DA5C end:0x8006DA64
 
-game/gutil_8006DA64.s:
+game/gutil_8006DA64.c:
 	.text       start:0x8006DA64 end:0x8006EDA0
 
 game/gutil_80069F04_band5.c:
