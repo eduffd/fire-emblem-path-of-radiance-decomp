@@ -4705,7 +4705,7 @@ game/fn_800F8350.c:
 game/fn_800F8364.c:
 	.text       start:0x800F8364 end:0x800F8390
 
-game/monster_800F8350.s:
+game/monster_800F8350.c:
 	.text       start:0x800F8390 end:0x800F9924
 
 game/fn_800F9924.c:
