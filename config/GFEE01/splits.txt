@@ -2533,7 +2533,7 @@ game/gutil_800790D4.s:
 game/fn_80079138.c:
 	.text       start:0x80079138 end:0x80079198
 
-game/gutil_80079198.s:
+game/gutil_80079198.c:
 	.text       start:0x80079198 end:0x80079E08
 
 game/fn_80079E08.c:
