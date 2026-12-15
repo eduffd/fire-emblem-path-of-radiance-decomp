@@ -756,7 +756,7 @@ def build_config(args=None) -> ProjectConfig:
                        extra_cflags=["-opt", "level=4,noschedule"]),
                 Object(Matching, "game/fn_80075290.c"),
                 Object(Matching, "game/800752F4_band.c"),
-                Object(Matching, "game/gutil_80075664.s"),
+                Object(Matching, "game/gutil_80075664.c"),
                 Object(Matching, "game/fn_80076380.c"),
                 Object(Matching, "game/gutil_80076398.s"),
                 Object(Matching, "game/fn_800767FC.c"),

@@ -2377,7 +2377,7 @@ game/fn_80075290.c:
 game/800752F4_band.c:
 	.text       start:0x800752F4 end:0x80075664
 
-game/gutil_80075664.s:
+game/gutil_80075664.c:
 	.text       start:0x80075664 end:0x80076380
 
 game/fn_80076380.c:
