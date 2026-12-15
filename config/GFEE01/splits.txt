@@ -5878,7 +5878,7 @@ game/monster_80128718.c:
 game/fn_801287B8.c:
 	.text       start:0x801287B8 end:0x801287C0
 
-game/monster_801287C0.s:
+game/monster_801287C0.c:
 	.text       start:0x801287C0 end:0x8012A240
 
 game/fn_8012A240.c:
