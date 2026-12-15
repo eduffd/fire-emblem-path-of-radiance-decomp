@@ -7686,7 +7686,7 @@ game/fn_801985F0.c:
 game/fn_801985F8.c:
 	.text       start:0x801985F8 end:0x80198640
 
-game/monster_801985F8.s:
+game/monster_801985F8.c:
 	.text       start:0x80198640 end:0x801992F0
 
 game/fn_801992F0.c:
