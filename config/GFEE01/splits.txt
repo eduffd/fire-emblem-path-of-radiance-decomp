@@ -8569,7 +8569,7 @@ game/fn_801DE3C4.c:
 game/fn_801DE3D0.c:
 	.text       start:0x801DE3D0 end:0x801DE3D8
 
-game/monster_801DE3C4.s:
+game/monster_801DE3C4.c:
 	.text       start:0x801DE3D8 end:0x801DF5D8
 
 game/fn_801DF5D8.c:
