@@ -1948,7 +1948,7 @@ game/fn_8005BCAC.c:
 game/fn_8005BCD0.c:
 	.text       start:0x8005BCD0 end:0x8005BCF0
 
-game/gutil_8005BC8C.s:
+game/gutil_8005BC8C.c:
 	.text       start:0x8005BCF0 end:0x8005C7A4
 
 game/fn_8005C7A4.c:
