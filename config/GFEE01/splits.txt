@@ -4612,7 +4612,7 @@ game/fn_800EB80C.c:
 game/fn_800EB854.c:
 	.text       start:0x800EB854 end:0x800EB884
 
-game/monster_800EB884.s:
+game/monster_800EB884.c:
 	.text       start:0x800EB884 end:0x800EC0A4
 
 game/fn_800EC0A4.c:
