@@ -7563,7 +7563,7 @@ game/monster_8018B434.s:
 game/monster_8018B854_band.c:
 	.text       start:0x8018B854 end:0x8018B934
 
-game/monster_8018B934.s:
+game/monster_8018B934.c:
 	.text       start:0x8018B934 end:0x8018CB7C
 
 game/fn_8018CB7C.c:
