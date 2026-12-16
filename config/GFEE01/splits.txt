@@ -771,7 +771,7 @@ game/item_80024398.s:
 game/fn_80024728.c:
 	.text       start:0x80024728 end:0x80024734
 
-game/item_80024734.s:
+game/item_80024734.c:
 	.text       start:0x80024734 end:0x80025440
 
 game/item_80025440_band.c:
