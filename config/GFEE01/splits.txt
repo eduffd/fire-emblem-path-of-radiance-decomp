@@ -3539,7 +3539,7 @@ game/fn_800BD704.s:
 game/monster_800BCAEC_band3.c:
 	.text       start:0x800BDA9C end:0x800BDB9C
 
-game/monster_800BDDCC.s:
+game/monster_800BDDCC.c:
 	.text       start:0x800BDB9C end:0x800BE2F4
 
 game/monster_800BDDCC_band2.c:
