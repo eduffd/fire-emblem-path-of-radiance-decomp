@@ -3091,7 +3091,7 @@ game/fn_800A3B90.c:
 game/debug_800A3D08_band.c:
 	.text       start:0x800A3D08 end:0x800A3DBC
 
-game/debug_800A39F8.s:
+game/debug_800A39F8.c:
 	.text       start:0x800A3DBC end:0x800A46CC
 
 game/fn_800A46CC.c:
