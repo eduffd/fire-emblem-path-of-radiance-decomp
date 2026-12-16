@@ -8242,7 +8242,7 @@ game/fn_801C4564.c:
 game/fn_801C4584.c:
 	.text       start:0x801C4584 end:0x801C45A4
 
-game/monster_801C4584.s:
+game/monster_801C4584.c:
 	.text       start:0x801C45A4 end:0x801C60C8
 
 game/fn_801C60C8.c:
