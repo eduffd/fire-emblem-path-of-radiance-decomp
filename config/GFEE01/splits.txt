@@ -5276,7 +5276,7 @@ game/fn_8010CAA4.c:
 game/fn_8010CAAC.c:
 	.text       start:0x8010CAAC end:0x8010CACC
 
-game/monster_8010CA9C.s:
+game/monster_8010CA9C.c:
 	.text       start:0x8010CACC end:0x8010D364
 
 game/fn_8010D364.c:
