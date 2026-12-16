@@ -1984,7 +1984,7 @@ game/gutil_8005C7C8.c:
 game/fn_8005F780.c:
 	.text       start:0x8005F780 end:0x8005F788
 
-game/gutil_8005F788.s:
+game/gutil_8005F788.c:
 	.text       start:0x8005F788 end:0x80060440
 
 game/fn_80060440.c:
