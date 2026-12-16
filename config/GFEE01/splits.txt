@@ -5249,7 +5249,7 @@ game/monster_80109B54.s:
 game/fn_80109BA8.c:
 	.text       start:0x80109BA8 end:0x80109BB4
 
-game/monster_80109BB4.s:
+game/monster_80109BB4.c:
 	.text       start:0x80109BB4 end:0x8010AC4C
 
 game/fn_8010AC4C.c:
