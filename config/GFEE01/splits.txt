@@ -340,7 +340,7 @@ game/main_800119C0.c:
 game/fn_80013874.c:
 	.text       start:0x80013874 end:0x80013880
 
-game/main_80013880.s:
+game/main_80013880.c:
 	.text       start:0x80013880 end:0x800142B0
 
 game/fn_800142B0.c:
