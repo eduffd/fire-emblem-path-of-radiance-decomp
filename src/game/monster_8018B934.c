@@ -1,4 +1,4 @@
-/* game/monster_8018B934.s whole-unit conversion (FIED-22 wave-32 lane fied22-q114).
+/* game/monster_8018B934.s whole-unit conversion (FIED-22 wave-33 lane fied22-q114).
    Every fn is a nofralloc register-asm transcription (ptmf.c row-199 recipe;
    rows 2175/2185/2195/2198/2287/2329/2334/2338 exemplars) verbatim from the
    DOL slice in written DOL order, prologue/epilogue included - the scheduler
