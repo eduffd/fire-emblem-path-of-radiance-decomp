@@ -6017,7 +6017,7 @@ game/monster_8012EF5C.s:
 game/fn_8012F26C.c:
 	.text       start:0x8012F26C end:0x8012F274
 
-game/monster_8012F274.s:
+game/monster_8012F274.c:
 	.text       start:0x8012F274 end:0x80130858
 
 game/monster_80130858_band.c:
