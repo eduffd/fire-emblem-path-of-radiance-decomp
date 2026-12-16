@@ -1292,7 +1292,7 @@ game/fn_8004084C.c:
 game/fn_80040854.c:
 	.text       start:0x80040854 end:0x800408A8
 
-game/btlanm_80040844.s:
+game/btlanm_80040844.c:
 	.text       start:0x800408A8 end:0x800431E4
 
 game/btlanm_800431E4_micro.c:
