@@ -6183,7 +6183,7 @@ game/monster_8013B6A4.c:
 game/fn_8013C3AC.c:
 	.text       start:0x8013C3AC end:0x8013C3B4
 
-game/monster_8013C3B4.s:
+game/monster_8013C3B4.c:
 	.text       start:0x8013C3B4 end:0x8013D13C
 
 game/fn_8013D13C.c:
