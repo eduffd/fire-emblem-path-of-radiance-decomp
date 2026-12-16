@@ -6306,7 +6306,7 @@ game/monster_80140304.s:
 game/fn_80140B04.c:
 	.text       start:0x80140B04 end:0x80140B0C
 
-game/monster_80140B0C.s:
+game/monster_80140B0C.c:
 	.text       start:0x80140B0C end:0x801426B4
 
 game/monster_8013FC68_bandC.c:
