@@ -664,7 +664,3 @@ attempt = { variant = "re-probe under the lane's named mechanism (register-press
 status = "parked"
 reason = "data-only unit: report.json gives a single .data section (0x802837AC-0x80284108, 2,396B), zero functions and no total_code, so a conversion pays 0B of the code predicate; skipped, not converted, per FIED-17-auto disposition (commit 836ebab9); splits-family neighbours are registered .s data claims"
 evidence = "DECISIONS row 2240 (park game/data_802832E0_mid.s)"
-["game/monster_801F3E60.s"]
-status = "parked"
-reason = "whole-key .s 5,192B (.text 0x801F3E60-0x801F52A8, one function over the range per row 1990); row 1991 walls it at the GPR callee-saved allocation mirror (draft stmw r19 13-register window vs DOL stmw r23 9 registers, the r(32-K) descending law violated by the DOL's own p=r31 defined first) with 3 of 8 variants spent and the near-miss kit preserved at src/game/monster_801F3E60_nearmiss.c; dispositioned honest negative by FIED-17-auto (commit 836ebab9), no lever found newer than the row-1991 mechanism, row 1990 census rules out a sub-carve"
-evidence = "DECISIONS row 2243 (park game/monster_801F3E60.s)"
