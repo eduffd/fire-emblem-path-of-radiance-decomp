@@ -10,16 +10,18 @@
    1 fmuls, 1 fctiwz) but every dance site is a register op, so standing
    order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
    (gutil_800618E4 row 2334; monster_802016EC row 2338): dance sites
-   transcribe verbatim as register ops, no .s band carve-out. The 58
-   load/store sda21 sites across 14 labels go named-external width-typed
-   scalars from tree-owned sdata2 words (strtold.c row 2287 recipe): the 7 lfs
-   read labels (lbl_8036BBD8/BBDC/BBE0/BBE4/BBE8/BBEC/BBF8) type float
-   and the 2 lfd dance-bias labels lbl_8036BBF0/BC00 type double (all
-   defined u8[] in data_8036BAC8.c); the lwz/stw-only words
-   lbl_803682A4/803682F0/80368440/80368448/8036BBD4 type int; this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 4 li-immediate sites (lbl_803682F0 x2, lbl_80368448 x2)
-   spell la rX, LBL (rows 2185/2325). The 21 lis@ha/addi@l pairs across
+   transcribe verbatim as register ops, no .s band carve-out. The 62
+   @sda21 occurrences across 14 labels resolve as named-external
+   width-typed scalars from tree-owned sdata2 words (strtold.c row 2287
+   recipe): the 58 load/store sites are 18 lfs over 7 float labels
+   (lbl_8036BBD8/BBDC/BBE0/BBE4/BBE8/BBEC/BBF8), 22 lfd over 2 double
+   dance-bias labels (lbl_8036BBF0/BC00), and 18 lwz/stw over 4 int
+   words (lbl_803682A4/80368440/80368448/8036BBD4); the lfs/lfd labels
+   and int lbl_8036BBD4 are defined u8[] in data_8036BAC8.c, the .sbss
+   int words lbl_803682A4/803682F0/80368440/80368448 are scalar externs;
+   the 4 li-immediate sites (lbl_803682F0 x2, lbl_80368448 x2) spell
+   la rX, LBL (rows 2185/2325); this TU emits no .sdata2/.sdata of its
+   own, shifts no pool, needs no home grant. The 21 lis@ha/addi@l pairs across
    7 labels (lbl_80282008/802820A0/802820B8/8029B780/8029B7FC,
    lbl_803392E8/80339308) keep their relocs verbatim on unsigned char[]
    array externs (rows 2185/2198; .bss labels need no definition).
