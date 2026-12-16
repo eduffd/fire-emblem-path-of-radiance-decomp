@@ -5222,7 +5222,7 @@ game/monster_80108788.cpp:
 game/monster_80108948_band.c:
 	.text       start:0x80108948 end:0x80108A18
 
-game/monster_80108A18.s:
+game/monster_80108A18.c:
 	.text       start:0x80108A18 end:0x80109B00
 
 game/fn_80109B00.c:
