@@ -3133,7 +3133,7 @@ game/debug_800A6B44.s:
 game/fn_800A7EC0.c:
 	.text       start:0x800A7EC0 end:0x800A7EC4
 
-game/debug_800A7EC4.s:
+game/debug_800A7EC4.c:
 	.text       start:0x800A7EC4 end:0x800A9088
 
 game/debug_800A9088_band.c:
