@@ -8443,7 +8443,7 @@ game/monster_801D029C.s:
 game/fn_801D0460.c:
 	.text       start:0x801D0460 end:0x801D0480
 
-game/monster_801D0460.s:
+game/monster_801D0460.c:
 	.text       start:0x801D0480 end:0x801D1C80
 
 game/monster_801D1C80_band.c:
