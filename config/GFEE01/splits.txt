@@ -7716,7 +7716,7 @@ game/monster_8019933C.s:
 game/801993E0_band.c:
 	.text       start:0x801993E0 end:0x80199590
 
-game/monster_80199590.s:
+game/monster_80199590.c:
 	.text       start:0x80199590 end:0x80199CC0
 
 game/80199CC0_band.c:
