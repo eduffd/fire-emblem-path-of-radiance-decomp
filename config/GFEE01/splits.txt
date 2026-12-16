@@ -4330,7 +4330,7 @@ game/monster_800E29EC.s:
 game/800E2E50_band.c:
 	.text       start:0x800E2E50 end:0x800E2E70
 
-game/monster_800E2E70.s:
+game/monster_800E2E70.c:
 	.text       start:0x800E2E70 end:0x800E3F48
 
 game/800E3F48_band.c:
