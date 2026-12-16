@@ -5636,7 +5636,7 @@ game/fn_80122DD0.c:
 game/fn_80122DEC.c:
 	.text       start:0x80122DEC end:0x80122E80
 
-game/monster_80122DFC.s:
+game/monster_80122DFC.c:
 	.text       start:0x80122E80 end:0x80123BE8
 
 game/fn_80123BE8.c:
