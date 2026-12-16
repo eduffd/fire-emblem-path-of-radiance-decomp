@@ -2191,7 +2191,7 @@ game/gutil_800703DC.s:
 game/fn_80070EDC.c:
 	.text       start:0x80070EDC end:0x80070EE0
 
-game/gutil_80070EE0.s:
+game/gutil_80070EE0.c:
 	.text       start:0x80070EE0 end:0x80072088
 
 game/fn_80072088.c:
