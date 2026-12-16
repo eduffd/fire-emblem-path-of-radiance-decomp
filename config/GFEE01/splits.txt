@@ -3127,7 +3127,7 @@ game/debug_800A65A4.s:
 game/debug_800A6720_band.c:
 	.text       start:0x800A6720 end:0x800A6B44
 
-game/debug_800A6B44.s:
+game/debug_800A6B44.c:
 	.text       start:0x800A6B44 end:0x800A7EC0
 
 game/fn_800A7EC0.c:
