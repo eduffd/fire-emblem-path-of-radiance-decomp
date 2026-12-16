@@ -4681,7 +4681,7 @@ game/monster_800F1C24.s:
 game/fn_800F214C.c:
 	.text       start:0x800F214C end:0x800F2174
 
-game/monster_800F2174.s:
+game/monster_800F2174.c:
 	.text       start:0x800F2174 end:0x800F2E50
 
 game/800F2E50_band.c:
