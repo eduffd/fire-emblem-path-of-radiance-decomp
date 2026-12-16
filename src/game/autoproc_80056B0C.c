@@ -27,7 +27,7 @@
    transcribe free (f07e36f4; row 2236 precedent). The lone crset cr1eq
    spells creqv 6, 6, 6 (debug_800A6B44.c / gutil_8005C7C8.c precedent). The
    2 fctiwz + 2 stfd pair (0x8005703C-0x80057058) and the stmw/lmw
-   save-restore pair are register ops. The 9 b sites plus 15 conditional
+   save-restore pair are register ops. The 9 b sites plus 18 conditional
    branches all target labels at least one instruction away - no
    b-to-next-instruction scheduler fillers (48 00 00 04) in the census, so
    no extra_cflags (gutil_800618E4.c default-flags precedent; the
