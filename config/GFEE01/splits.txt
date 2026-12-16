@@ -3484,7 +3484,7 @@ game/monster_800B9724_band.c:
 game/monster_800B983C_band.c:
 	.text       start:0x800B983C end:0x800B9A9C
 
-game/monster_800B9A9C.s:
+game/monster_800B9A9C.c:
 	.text       start:0x800B9A9C end:0x800BAEF8
 
 game/fn_800BAEF8.c:
