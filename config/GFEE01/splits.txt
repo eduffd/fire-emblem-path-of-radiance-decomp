@@ -3261,7 +3261,7 @@ game/fn_800AF704.c:
 game/fn_800AF71C.c:
 	.text       start:0x800AF71C end:0x800AF7F0
 
-game/monster_800AF71C.s:
+game/monster_800AF71C.c:
 	.text       start:0x800AF7F0 end:0x800B0AC8
 
 game/fn_800B0AC8.c:
