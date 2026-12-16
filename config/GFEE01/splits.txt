@@ -8861,7 +8861,7 @@ game/fn_801FCC44.c:
 game/fn_801FCC68.c:
 	.text       start:0x801FCC68 end:0x801FCCA0
 
-game/monster_801FCC68.s:
+game/monster_801FCC68.c:
 	.text       start:0x801FCCA0 end:0x801FDA08
 
 game/801FDA08_band.c:
