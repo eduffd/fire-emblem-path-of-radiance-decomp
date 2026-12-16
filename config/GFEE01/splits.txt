@@ -8751,7 +8751,7 @@ game/monster_801F0A08.s:
 game/801F109C_band.c:
 	.text       start:0x801F109C end:0x801F1110
 
-game/monster_801F1110.s:
+game/monster_801F1110.c:
 	.text       start:0x801F1110 end:0x801F1D70
 	.ctors      start:0x80267B1C end:0x80267B20
 
