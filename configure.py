@@ -1386,7 +1386,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_800E9018.c"),
                 Object(Matching, "game/fn_800E9020.c", extra_cflags=["-opt", "level=1,noschedule"]),
                 Object(Matching, "game/800E903C_band.c"),
-                Object(Matching, "game/monster_800E905C.s"),
+                Object(Matching, "game/monster_800E905C.c"),
                 Object(Matching, "game/fn_800E99CC.c"),
                 Object(Matching, "game/fn_800E99E4.c"),
                 Object(Matching, "game/fn_800E9A10.c"),
