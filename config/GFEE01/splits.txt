@@ -4624,7 +4624,7 @@ game/fn_800EC1F8.c:
 game/fn_800EC2B8.c:
 	.text       start:0x800EC2B8 end:0x800EC2E0
 
-game/monster_800EC2E0.s:
+game/monster_800EC2E0.c:
 	.text       start:0x800EC2E0 end:0x800ECCB8
 
 game/fn_800ECCB8.c:
