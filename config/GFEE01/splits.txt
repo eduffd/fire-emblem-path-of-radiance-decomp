@@ -7991,7 +7991,7 @@ game/monster_801A4714.c:
 game/fn_801A949C.c:
 	.text       start:0x801A949C end:0x801A94B0
 
-game/monster_801A94B0.s:
+game/monster_801A94B0.c:
 	.text       start:0x801A94B0 end:0x801A9FD8
 
 game/fn_801A9FD8.c:
