@@ -747,7 +747,7 @@ game/fn_80022FC4.c:
 game/fn_80022FCC.c:
 	.text       start:0x80022FCC end:0x80022FD8
 
-game/item_80022FCC.s:
+game/item_80022FCC.c:
 	.text       start:0x80022FD8 end:0x80023E18
 
 game/fn_80023E18.c:
