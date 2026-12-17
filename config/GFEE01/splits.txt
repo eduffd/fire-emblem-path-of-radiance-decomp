@@ -3185,7 +3185,7 @@ game/fn_800AA288.c:
 game/fn_800AA304.c:
 	.text       start:0x800AA304 end:0x800AA3C0
 
-game/monster_800AA268.s:
+game/monster_800AA268.c:
 	.text       start:0x800AA3C0 end:0x800AA76C
 
 game/fn_800AA76C.c:
