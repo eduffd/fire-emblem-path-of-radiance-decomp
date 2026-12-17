@@ -26,7 +26,7 @@
    or/srwi/ori register ops transcribe verbatim. Zero lwzu, zero li-to-
    label sites, zero 48 00 00 04 scheduler fillers (rows 2334/2338 did not
    fire; default flags, no -opt level=0). All 40 .L_ branch labels spell L
-   + last-5-hex lowercase (L20820..L20c14, collision-free: single 0x8012____
+   + last-5-hex lowercase (L20820..L20cac, collision-free: single 0x8012____
    window). */
 
 extern void fn_8000C188(...);
