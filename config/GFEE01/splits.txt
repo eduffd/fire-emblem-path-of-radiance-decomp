@@ -3668,7 +3668,7 @@ game/monster_800C388C.s:
 game/fn_800C39A4.c:
 	.text       start:0x800C39A4 end:0x800C3AB0
 
-game/monster_800C3AB0.s:
+game/monster_800C3AB0.c:
 	.text       start:0x800C3AB0 end:0x800C3D48
 
 game/fn_800C3D48.c:
