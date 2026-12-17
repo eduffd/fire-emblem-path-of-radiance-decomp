@@ -4032,7 +4032,7 @@ game/monster_800DA368.s:
 game/fn_800DA5FC.c:
 	.text       start:0x800DA5FC end:0x800DA608
 
-game/monster_800DA608.s:
+game/monster_800DA608.c:
 	.text       start:0x800DA608 end:0x800DAA38
 
 game/fn_800DAA38.c:
