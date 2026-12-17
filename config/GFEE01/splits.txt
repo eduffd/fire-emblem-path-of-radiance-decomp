@@ -4588,7 +4588,7 @@ game/fn_800EB210.c:
 game/fn_800EB258.c:
 	.text       start:0x800EB258 end:0x800EB288
 
-game/monster_800EB288.s:
+game/monster_800EB288.c:
 	.text       start:0x800EB288 end:0x800EB558
 
 game/800EB558_band.c:
