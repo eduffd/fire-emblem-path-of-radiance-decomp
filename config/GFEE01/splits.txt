@@ -4158,7 +4158,7 @@ game/fn_800DE99C.c:
 game/fn_800DE9FC.c:
 	.text       start:0x800DE9FC end:0x800DEA50
 
-game/monster_800DEA50.s:
+game/monster_800DEA50.c:
 	.text       start:0x800DEA50 end:0x800DEE90
 
 game/800DEE90_band.c:
