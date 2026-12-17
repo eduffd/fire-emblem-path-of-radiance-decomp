@@ -952,7 +952,7 @@ game/map_8002CE5C_band.c:
 game/map_8002CF50_band.c:
 	.text       start:0x8002CF50 end:0x8002CFB0
 
-game/map_8002CD70.s:
+game/map_8002CD70.c:
 	.text       start:0x8002CFB0 end:0x8002D398
 
 game/fn_8002D398.c:

@@ -2566,7 +2566,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/map_8002CD70_band.c"),
                 Object(Matching, "game/map_8002CE5C_band.c"),
                 Object(Matching, "game/map_8002CF50_band.c"),
-                Object(Matching, "game/map_8002CD70.s"),
+                Object(Matching, "game/map_8002CD70.c"),
                 Object(Matching, "game/fn_8002D398.c"),
                 Object(Matching, "game/fn_8002D39C.c"),
                 Object(Matching, "game/map_8002D39C.s"),
