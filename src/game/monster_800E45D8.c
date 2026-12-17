@@ -19,7 +19,8 @@
    over 19 distinct externs (18 fn_ + strlen) go extern void decls. The
    3 mtctr/bctrl vtable-call pairs transcribe free (row 2236;
    monster_80122DFC.c precedent). The fn_800E4A78 float body (3 lfs
-   field reads, 3 fneg, 2 fdivs, stfs/stfd/lfd/psq_st/psq_l stack-packs)
+   field reads, 5 fneg, 2 fdivs, 4 stfs, stfd/lfd/psq_st/psq_l
+   stack-packs)
    transcribes verbatim as register ops with numeric psq quantizers (row
    2175); the mr./extsh./add. record forms transcribe verbatim. The
    fn_800E49D0 integer body (mulhw/mullw/srwi/srawi/clrlwi over the
