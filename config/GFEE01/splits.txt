@@ -4744,7 +4744,7 @@ game/monster_800FA2B4.c:
 game/fn_800FA5D4.c:
 	.text       start:0x800FA5D4 end:0x800FA600
 
-game/monster_800FA600.s:
+game/monster_800FA600.c:
 	.text       start:0x800FA600 end:0x800FA8F0
 
 game/fn_800FA8F0.c:
