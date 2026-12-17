@@ -219,7 +219,7 @@ game/fn_80009C00.c:
 game/fn_80009C0C.c:
 	.text       start:0x80009C0C end:0x80009C20
 
-game/render_80009C00.s:
+game/render_80009C00.c:
 	.text       start:0x80009C20 end:0x8000A248
 
 game/fn_8000A248.c:
