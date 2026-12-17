@@ -202,11 +202,6 @@ status = "parked"
 reason = "fn_800C418C (180B, nested list-walk calling varargs no-op shim): every C shape buffers the @ha/@l materialization of the extern-string local through r0 plus a trailing mr (obj 184B vs dol 180B) whenever the string local is not the only NV; 10 decl-order/statement/struct-shape variants tried, colors and all loop-body words exact"
 evidence = "DECISIONS row (fleet g11 2026-10-15): o2dol --mask 0/1 with single 4B prologue delta across all variants"
 
-["game/monster_800C40F4.s"]
-status = "partial"
-reason = "residual after g11 bucket 1: fn_800C4304 (128B, 16-entry strcmp table walk) parked on the same r0-buffered @ha/@l wall (obj 132B vs dol 128B, one mr); counter/pointer decl order and init-statement vs decl-init forms all tried; rest of the 830-block residual unconverted; run-F walls: fn_800C4588 (48B) - DOL computes the 2nd call arg (addi r4, r3, -0x20) before the 1st arg load clobbers r3 with no arg0 copy, every source form copies arg0 via or.-record and evaluates the load first (3 word diffs); fn_800C4664 (56B) - DOL keeps the lbl_80367868 pointer in r5 and the walked node in r4, every form swaps them (8 word diffs)"
-evidence = "DECISIONS rows (fleet g11 2026-10-15 bucket 1; 2026-10-16 run-F)"
-
 ["game/monster_800C8D58.s"]
 status = "parked"
 reason = "fn_800C8D58 (116B, table-index element copy): the element-pointer sum (base + idx*0x38) lands in r5 (the table ptr's reg) in the DOL but in r4 in every source shape tried (separate src var, src-first decl, tbl reuse, off temp, base temp) - allocator reuses the idx/base reg instead of the table reg"
