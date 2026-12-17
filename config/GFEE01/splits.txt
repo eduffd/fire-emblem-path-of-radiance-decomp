@@ -7587,7 +7587,7 @@ game/monster_801908B8.c:
 game/fn_80190F14.c:
 	.text       start:0x80190F14 end:0x80190F34
 
-game/monster_80190F34.s:
+game/monster_80190F34.c:
 	.text       start:0x80190F34 end:0x8019129C
 
 game/fn_8019129C.c:
