@@ -2823,7 +2823,7 @@ game/800984FC_band.c:
 game/80098568_band.c:
 	.text       start:0x80098568 end:0x80098670
 
-game/monster_80098568.s:
+game/monster_80098568.c:
 	.text       start:0x80098670 end:0x80098A9C
 
 game/80098A9C_band.c:
