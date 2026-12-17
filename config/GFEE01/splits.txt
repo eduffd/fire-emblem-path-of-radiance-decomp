@@ -4726,7 +4726,7 @@ game/monster_800F9950.c:
 game/fn_800F9E64.c:
 	.text       start:0x800F9E64 end:0x800F9E90
 
-game/monster_800F9E90.s:
+game/monster_800F9E90.c:
 	.text       start:0x800F9E90 end:0x800FA1A8
 
 game/fn_800FA1A8.c:
