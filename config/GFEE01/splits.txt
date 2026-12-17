@@ -1763,7 +1763,7 @@ game/fn_800588EC.c:
 game/fn_80058910.c:
 	.text       start:0x80058910 end:0x80058970
 
-game/autoproc_80058910.s:
+game/autoproc_80058910.c:
 	.text       start:0x80058970 end:0x80058C6C
 
 game/fn_80058C6C.c:
