@@ -1563,7 +1563,7 @@ game/btlanm_80054850.s:
 game/fn_80055204.c:
 	.text       start:0x80055204 end:0x80055248
 
-game/btlanm_80055248.s:
+game/btlanm_80055248.c:
 	.text       start:0x80055248 end:0x800555EC
 
 game/fn_800555EC.c:
