@@ -4804,7 +4804,7 @@ game/fn_800FB918.c:
 game/800FB96C_band.c:
 	.text       start:0x800FB96C end:0x800FB9F8
 
-game/monster_800FB96C.s:
+game/monster_800FB96C.c:
 	.text       start:0x800FB9F8 end:0x800FBF54
 
 game/fn_800FBF54.c:
