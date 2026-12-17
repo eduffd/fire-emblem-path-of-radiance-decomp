@@ -3336,7 +3336,7 @@ game/fn_800B28DC.c:
 game/fn_800B28FC.c:
 	.text       start:0x800B28FC end:0x800B2928
 
-game/monster_800B2928.s:
+game/monster_800B2928.c:
 	.text       start:0x800B2928 end:0x800B2CCC
 
 game/monster_800B2CCC_band.c:
