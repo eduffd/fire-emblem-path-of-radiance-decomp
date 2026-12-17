@@ -3139,7 +3139,7 @@ game/debug_800A7EC4.c:
 game/debug_800A9088_band.c:
 	.text       start:0x800A9088 end:0x800A90E4
 
-game/debug_800A90E4.s:
+game/debug_800A90E4.c:
 	.text       start:0x800A90E4 end:0x800A9384
 
 game/monster_800A9384.s:
