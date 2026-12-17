@@ -4221,7 +4221,7 @@ game/800DF6DC_band.c:
 game/fn_800DF724.c:
 	.text       start:0x800DF724 end:0x800DF7A0
 
-game/monster_800DF7A0.s:
+game/monster_800DF7A0.c:
 	.text       start:0x800DF7A0 end:0x800DFAE0
 
 game/fn_800DFAE0.cpp:
