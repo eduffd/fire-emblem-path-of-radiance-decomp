@@ -4696,7 +4696,7 @@ game/fn_800F7E78.c:
 game/fn_800F7E9C.c:
 	.text       start:0x800F7E9C end:0x800F7F00
 
-game/monster_800F7E9C.s:
+game/monster_800F7E9C.c:
 	.text       start:0x800F7F00 end:0x800F8308
 
 game/800F8308_band.c:
