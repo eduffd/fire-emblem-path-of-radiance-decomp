@@ -6800,7 +6800,7 @@ game/monster_801658DC.c:
 game/80165B04_band.c:
 	.text       start:0x80165B04 end:0x80165B40
 
-game/monster_80165B40.s:
+game/monster_80165B40.c:
 	.text       start:0x80165B40 end:0x801660A8
 
 game/fn_801660A8.c:
