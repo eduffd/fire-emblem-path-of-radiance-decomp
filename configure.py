@@ -1635,7 +1635,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_8010FBD4.c"),
                 Object(Matching, "game/monster_8010FBD8.c", extra_cflags=["-opt", "level=0"]),
                 Object(Matching, "game/fn_8010FF88.c"),
-                Object(Matching, "game/monster_8010FF90.s"),
+                Object(Matching, "game/monster_8010FF90.c"),
                 Object(Matching, "game/fn_80110220.c"),
                 Object(Matching, "game/monster_80110228.c"),
                 Object(Matching, "game/fn_80112DFC.c"),
