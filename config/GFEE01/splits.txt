@@ -3816,7 +3816,7 @@ game/monster_800C9BC4.c:
 game/800CA018_band.c:
 	.text       start:0x800CA018 end:0x800CA18C
 
-game/monster_800CA18C.s:
+game/monster_800CA18C.c:
 	.text       start:0x800CA18C end:0x800CA59C
 
 game/fn_800CA59C.c:
