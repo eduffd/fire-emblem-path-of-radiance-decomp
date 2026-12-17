@@ -11,10 +11,11 @@
    standing order 22 does not bite here. The 1 mtctr/bctrl vtable call site
    (0x800DFA4C-0x800DFA50) transcribes free (autoproc_80056B0C.c / row-2236
    precedent). The 2 data labels read named-external char[] through verbatim
-   lis@ha/addi@l pairs (lbl_80271A30 string table, lbl_8028DFC8 family word;
-   fn_800DF724.c / monster_800DF724.cpp precedent); zero sda21 sites, so this
-   TU emits no .sdata2/.sdata of its own and shifts no pool. The 9 bl sites go
-   9 extern void decls (every target out-of-unit). The 4 .L_ branch labels
+   lis@ha/addi@l pairs (lbl_80271A30 .rodata string table, lbl_8028DFC8 .data
+   family word; fn_800DF724.c / monster_800DF724.cpp precedent); zero sda21
+   sites, so this TU emits no .sdata2/.sdata of its own and shifts no pool.
+   The 32 bl sites over 9 distinct out-of-unit targets read 9 extern void
+   decls. The 4 .L_ branch labels
    become Lxxxxx local labels (last-5-hex; every address shares the 0x800D
    prefix, so the last five hex digits are unique). No b-to-next-instruction
    scheduler fillers (48 00 00 04) in the census, so no extra_cflags
