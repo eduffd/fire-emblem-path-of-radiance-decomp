@@ -8428,7 +8428,7 @@ game/fn_801CFDBC.c:
 game/monster_801CFDD4_head.c:
 	.text       start:0x801CFDD4 end:0x801CFEF4
 
-game/monster_801CFDD4_mid.s:
+game/monster_801CFDD4_mid.c:
 	.text       start:0x801CFEF4 end:0x801D0200
 
 game/fn_801D0200.c:
