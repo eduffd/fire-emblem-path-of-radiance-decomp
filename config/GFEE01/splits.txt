@@ -4342,7 +4342,7 @@ game/monster_800E3F60.s:
 game/800E4164_band.c:
 	.text       start:0x800E4164 end:0x800E4178
 
-game/monster_800E4178.s:
+game/monster_800E4178.c:
 	.text       start:0x800E4178 end:0x800E43E8
 
 game/fn_800E43E8.c:
