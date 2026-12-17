@@ -7581,7 +7581,7 @@ game/monster_8018DB10.c:
 game/fn_801908B4.c:
 	.text       start:0x801908B4 end:0x801908B8
 
-game/monster_801908B8.s:
+game/monster_801908B8.c:
 	.text       start:0x801908B8 end:0x80190F14
 
 game/fn_80190F14.c:
