@@ -7133,7 +7133,7 @@ game/monster_8017762C_band19.c:
 game/monster_8017762C_band20.c:
 	.text       start:0x80179D70 end:0x80179DEC
 
-game/monster_80179D70.s:
+game/monster_80179D70.c:
 	.text       start:0x80179DEC end:0x8017A238
 
 game/monster_8017A238_band.c:
