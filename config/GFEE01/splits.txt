@@ -3357,7 +3357,7 @@ game/fn_800B3F8C.c:
 game/fn_800B4060.c:
 	.text       start:0x800B4060 end:0x800B4080
 
-game/monster_800B4080.s:
+game/monster_800B4080.c:
 	.text       start:0x800B4080 end:0x800B4794
 
 game/800B4794_band.c:
