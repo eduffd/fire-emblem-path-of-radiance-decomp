@@ -2304,7 +2304,7 @@ game/80073B74_band.c:
 game/80073CE4_band.c:
 	.text       start:0x80073CE4 end:0x80073E70
 
-game/gutil_80073E70.s:
+game/gutil_80073E70.c:
 	.text       start:0x80073E70 end:0x80074370
 	.ctors      start:0x80267AB4 end:0x80267AB8
 
