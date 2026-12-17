@@ -2122,7 +2122,7 @@ game/gutil_80069EA8.s:
 game/fn_80069F04.c:
 	.text       start:0x80069F04 end:0x80069F2C
 
-game/gutil_80069F04.s:
+game/gutil_80069F04.c:
 	.text       start:0x80069F2C end:0x8006A374
 
 game/fn_8006A374.c:
