@@ -5575,7 +5575,7 @@ game/fn_8012075C.c:
 game/fn_801207BC.c:
 	.text       start:0x801207BC end:0x801207D8
 
-game/monster_801207D8.s:
+game/monster_801207D8.c:
 	.text       start:0x801207D8 end:0x80120CC0
 
 game/fn_80120CC0.c:
