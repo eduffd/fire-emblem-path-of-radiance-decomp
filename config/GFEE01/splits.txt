@@ -7674,7 +7674,7 @@ game/monster_8019588C.s:
 game/fn_80196018.c:
 	.text       start:0x80196018 end:0x80196078
 
-game/monster_80196078.s:
+game/monster_80196078.c:
 	.text       start:0x80196078 end:0x80196794
 
 game/80196794_band.c:
