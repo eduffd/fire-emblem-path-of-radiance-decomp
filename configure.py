@@ -2603,7 +2603,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_80056580.c"),
                 Object(Matching, "game/autoproc_800565B8.s"),
                 Object(Matching, "game/fn_80056698.c"),
-                Object(Matching, "game/autoproc_800566D4.s"),
+                Object(Matching, "game/autoproc_800566D4.c"),
                 Object(Matching, "game/fn_80056A04.c"),
                 Object(Matching, "game/autoproc_80056A60.s"),
                 Object(Matching, "game/fn_80056AE0.c"),
