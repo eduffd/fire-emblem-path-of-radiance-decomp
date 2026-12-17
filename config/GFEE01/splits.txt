@@ -4122,7 +4122,7 @@ game/monster_800DBED8.s:
 game/800DC010_band.c:
 	.text       start:0x800DC010 end:0x800DC020
 
-game/monster_800DC020.s:
+game/monster_800DC020.c:
 	.text       start:0x800DC020 end:0x800DC38C
 
 game/fn_800DC38C.c:
