@@ -3674,7 +3674,7 @@ game/monster_800C3AB0.s:
 game/fn_800C3D48.c:
 	.text       start:0x800C3D48 end:0x800C3E54
 
-game/monster_800C3E54.s:
+game/monster_800C3E54.c:
 	.text       start:0x800C3E54 end:0x800C40F4
 	.ctors      start:0x80267AD0 end:0x80267AD4
 
