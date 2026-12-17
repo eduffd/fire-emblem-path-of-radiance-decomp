@@ -6839,7 +6839,7 @@ game/fn_801695BC.c:
 game/fn_80169640.c:
 	.text       start:0x80169640 end:0x80169644
 
-game/monster_80169644.s:
+game/monster_80169644.c:
 	.text       start:0x80169644 end:0x80169AF0
 
 game/fn_80169AF0.c:
