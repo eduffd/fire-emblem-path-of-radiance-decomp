@@ -3303,7 +3303,7 @@ game/fn_800B1DEC.c:
 game/fn_800B1E44.c:
 	.text       start:0x800B1E44 end:0x800B1E98
 
-game/monster_800B1E98.s:
+game/monster_800B1E98.c:
 	.text       start:0x800B1E98 end:0x800B22D8
 
 game/fn_800B22D8.c:
