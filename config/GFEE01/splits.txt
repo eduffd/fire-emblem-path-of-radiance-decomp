@@ -7969,7 +7969,7 @@ game/monster_801A3B40_band.c:
 game/monster_801A3E24_band.c:
 	.text       start:0x801A3E24 end:0x801A3F14
 
-game/monster_801A3F14.s:
+game/monster_801A3F14.c:
 	.text       start:0x801A3F14 end:0x801A442C
 
 game/monster_801A442C_band.c:
