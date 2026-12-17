@@ -4870,7 +4870,7 @@ game/monster_80103200_band.c:
 game/fn_801032F8.c:
 	.text       start:0x801032F8 end:0x80103320
 
-game/monster_80103320.s:
+game/monster_80103320.c:
 	.text       start:0x80103320 end:0x801035C8
 
 game/monster_801035C8.s:
