@@ -273,7 +273,7 @@ game/fn_8000C1CC.c:
 game/8000C510_band.c:
 	.text       start:0x8000C510 end:0x8000C60C
 
-game/render_8000C60C.s:
+game/render_8000C60C.c:
 	.text       start:0x8000C60C end:0x8000CD60
 
 game/fn_8000CD60.s:
