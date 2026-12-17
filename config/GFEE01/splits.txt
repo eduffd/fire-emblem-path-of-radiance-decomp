@@ -2841,7 +2841,7 @@ game/monster_80098E9C.c:
 game/80099BF8_band.c:
 	.text       start:0x80099BF8 end:0x80099FAC
 
-game/monster_80099FAC.s:
+game/monster_80099FAC.c:
 	.text       start:0x80099FAC end:0x8009A514
 
 game/8009A514_band.c:
