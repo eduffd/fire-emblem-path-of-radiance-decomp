@@ -1621,7 +1621,7 @@ game/fn_80055D9C.c:
 game/fn_80055DB0.c:
 	.text       start:0x80055DB0 end:0x80055DC0
 
-game/autoproc_80055C74.s:
+game/autoproc_80055C74.c:
 	.text       start:0x80055DC0 end:0x800561A8
 
 game/fn_800561A8.c:
