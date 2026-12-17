@@ -5566,7 +5566,7 @@ game/monster_8011DCDC.c:
 game/fn_80120304.c:
 	.text       start:0x80120304 end:0x80120354
 
-game/monster_80120354.s:
+game/monster_80120354.c:
 	.text       start:0x80120354 end:0x8012075C
 
 game/fn_8012075C.c:
