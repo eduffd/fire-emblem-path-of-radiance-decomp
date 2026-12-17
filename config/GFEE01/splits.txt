@@ -7097,7 +7097,7 @@ game/monster_8017866C.s:
 game/monster_8017762C_band14.c:
 	.text       start:0x8017873C end:0x80178778
 
-game/monster_80178778.s:
+game/monster_80178778.c:
 	.text       start:0x80178778 end:0x80178A08
 
 game/monster_8017762C_band15.c:
