@@ -7926,7 +7926,7 @@ game/monster_801A2300.s:
 game/801A25C4_band.c:
 	.text       start:0x801A25C4 end:0x801A27F8
 
-game/monster_801A27F8.s:
+game/monster_801A27F8.c:
 	.text       start:0x801A27F8 end:0x801A2AB4
 
 game/fn_801A2AB4.c:
