@@ -1642,7 +1642,7 @@ game/autoproc_800565B8.s:
 game/fn_80056698.c:
 	.text       start:0x80056698 end:0x800566D4
 
-game/autoproc_800566D4.s:
+game/autoproc_800566D4.c:
 	.text       start:0x800566D4 end:0x80056A04
 
 game/fn_80056A04.c:
