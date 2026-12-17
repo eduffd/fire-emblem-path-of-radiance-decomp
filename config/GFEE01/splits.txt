@@ -765,7 +765,7 @@ game/item_80023EE0.s:
 game/fn_80024390.c:
 	.text       start:0x80024390 end:0x80024398
 
-game/item_80024398.s:
+game/item_80024398.c:
 	.text       start:0x80024398 end:0x80024728
 
 game/fn_80024728.c:
