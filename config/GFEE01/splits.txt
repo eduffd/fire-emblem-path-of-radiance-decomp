@@ -3533,7 +3533,7 @@ game/monster_800BCAEC_band4.c:
 game/data_8028D40C.s:
 	.data       start:0x8028D40C end:0x8028F250
 
-game/fn_800BD704.s:
+game/fn_800BD704.c:
 	.text       start:0x800BD704 end:0x800BDA9C
 
 game/monster_800BCAEC_band3.c:
