@@ -4720,7 +4720,7 @@ game/monster_800F8350.c:
 game/fn_800F9924.c:
 	.text       start:0x800F9924 end:0x800F9950
 
-game/monster_800F9950.s:
+game/monster_800F9950.c:
 	.text       start:0x800F9950 end:0x800F9E64
 
 game/fn_800F9E64.c:
