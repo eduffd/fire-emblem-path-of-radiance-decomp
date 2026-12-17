@@ -4510,7 +4510,7 @@ game/monster_800E8AA0.s:
 game/800E8BB4_band.c:
 	.text       start:0x800E8BB4 end:0x800E8BC4
 
-game/monster_800E8BC4.s:
+game/monster_800E8BC4.c:
 	.text       start:0x800E8BC4 end:0x800E8FAC
 
 game/800E8FAC_band.c:
