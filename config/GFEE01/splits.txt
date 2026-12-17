@@ -1936,7 +1936,7 @@ game/fn_8005BA00.c:
 game/fn_8005BA08.c:
 	.text       start:0x8005BA08 end:0x8005BA10
 
-game/gutil_8005BA08.s:
+game/gutil_8005BA08.c:
 	.text       start:0x8005BA10 end:0x8005BC8C
 
 game/fn_8005BC8C.c:
