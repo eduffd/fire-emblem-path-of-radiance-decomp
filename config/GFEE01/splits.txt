@@ -1092,7 +1092,7 @@ game/btlanm_80036998.s:
 game/fn_80036A24.c:
 	.text       start:0x80036A24 end:0x80036B20
 
-game/btlanm_80036B20.s:
+game/btlanm_80036B20.c:
 	.text       start:0x80036B20 end:0x80036E48
 
 game/fn_80036E48.c:
