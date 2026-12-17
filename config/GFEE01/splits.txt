@@ -8332,7 +8332,7 @@ game/fn_801CAF58.c:
 game/fn_801CAF8C.c:
 	.text       start:0x801CAF8C end:0x801CAF94
 
-game/monster_801CAF94.s:
+game/monster_801CAF94.c:
 	.text       start:0x801CAF94 end:0x801CB25C
 
 game/fn_801CB25C.c:
