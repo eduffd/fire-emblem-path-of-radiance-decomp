@@ -7933,7 +7933,7 @@ game/fn_801A2AB4.c:
 	.text       start:0x801A2AB4 end:0x801A2AC4
 	.ctors      start:0x80267B04 end:0x80267B08
 
-game/monster_801A2AC4.s:
+game/monster_801A2AC4.c:
 	.text       start:0x801A2AC4 end:0x801A2E3C
 
 game/monster_801A2AC4_band.c:
