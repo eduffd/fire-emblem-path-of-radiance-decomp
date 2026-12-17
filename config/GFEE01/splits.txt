@@ -5315,7 +5315,7 @@ game/monster_8010FBD8.c:
 game/fn_8010FF88.c:
 	.text       start:0x8010FF88 end:0x8010FF90
 
-game/monster_8010FF90.s:
+game/monster_8010FF90.c:
 	.text       start:0x8010FF90 end:0x80110220
 	.ctors      start:0x80267ADC end:0x80267AE0
 
