@@ -6294,7 +6294,7 @@ game/monster_8013FC68.s:
 game/monster_8013FC68_bandA.c:
 	.text       start:0x8013FEC0 end:0x8013FF94
 
-game/monster_8013FF94.s:
+game/monster_8013FF94.c:
 	.text       start:0x8013FF94 end:0x80140210
 
 game/monster_8013FC68_bandB.c:
