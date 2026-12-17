@@ -8048,7 +8048,7 @@ game/monster_801AB544.c:
 game/fn_801ADD58.c:
 	.text       start:0x801ADD58 end:0x801ADD8C
 
-game/monster_801ADD8C.s:
+game/monster_801ADD8C.c:
 	.text       start:0x801ADD8C end:0x801AE24C
 
 game/fn_801AE24C.c:
