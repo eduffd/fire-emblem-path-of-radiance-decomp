@@ -6039,7 +6039,7 @@ game/monster_80132A64.c:
 game/monster_80134718_band.c:
 	.text       start:0x80134718 end:0x8013475C
 
-game/monster_8013475C.s:
+game/monster_8013475C.c:
 	.text       start:0x8013475C end:0x80134B58
 
 game/fn_80134B58.c:
