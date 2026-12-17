@@ -4050,7 +4050,7 @@ game/monster_800DAAF0.s:
 game/800DAB24_band.c:
 	.text       start:0x800DAB24 end:0x800DAB50
 
-game/monster_800DAB50.s:
+game/monster_800DAB50.c:
 	.text       start:0x800DAB50 end:0x800DB110
 
 game/800DB110_band.c:
