@@ -4816,7 +4816,7 @@ game/monster_800FBF70.s:
 game/fn_800FC150.c:
 	.text       start:0x800FC150 end:0x800FC170
 
-game/monster_800FC170.s:
+game/monster_800FC170.c:
 	.text       start:0x800FC170 end:0x800FC490
 
 game/fn_800FC490.c:
