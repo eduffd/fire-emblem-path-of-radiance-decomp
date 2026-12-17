@@ -3942,7 +3942,7 @@ game/fn_800D697C.c:
 game/fn_800D6A84.c:
 	.text       start:0x800D6A84 end:0x800D6AB4
 
-game/monster_800D6AB4.s:
+game/monster_800D6AB4.c:
 	.text       start:0x800D6AB4 end:0x800D6F0C
 
 game/fn_800D6F0C.c:
