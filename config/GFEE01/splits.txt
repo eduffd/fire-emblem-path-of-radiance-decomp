@@ -5482,7 +5482,7 @@ game/fn_8011C64C.c:
 game/fn_8011C674.c:
 	.text       start:0x8011C674 end:0x8011C69C
 
-game/monster_8011C5DC.s:
+game/monster_8011C5DC.c:
 	.text       start:0x8011C69C end:0x8011C984
 
 game/fn_8011C984.c:
