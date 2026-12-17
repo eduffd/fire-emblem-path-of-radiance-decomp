@@ -3810,7 +3810,7 @@ game/monster_800C9ABC.s:
 game/fn_800C9B6C.c:
 	.text       start:0x800C9B6C end:0x800C9BC4
 
-game/monster_800C9BC4.s:
+game/monster_800C9BC4.c:
 	.text       start:0x800C9BC4 end:0x800CA018
 
 game/800CA018_band.c:
