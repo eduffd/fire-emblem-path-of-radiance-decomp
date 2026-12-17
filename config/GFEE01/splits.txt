@@ -8302,7 +8302,7 @@ game/monster_801C970C_mid.s:
 game/fn_801C9A88.c:
 	.text       start:0x801C9A88 end:0x801C9A90
 
-game/monster_801C9A90.s:
+game/monster_801C9A90.c:
 	.text       start:0x801C9A90 end:0x801CA1B8
 
 game/fn_801CA1B8.c:
