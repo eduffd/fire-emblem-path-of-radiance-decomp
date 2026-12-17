@@ -8353,7 +8353,7 @@ game/monster_801CC030.c:
 game/fn_801CCF78.c:
 	.text       start:0x801CCF78 end:0x801CCF88
 
-game/monster_801CCF88.s:
+game/monster_801CCF88.c:
 	.text       start:0x801CCF88 end:0x801CD3E4
 
 game/fn_801CD3E4.c:
