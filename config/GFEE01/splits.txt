@@ -2871,7 +2871,7 @@ game/monster_8009ED1C.s:
 game/8009F000_band.c:
 	.text       start:0x8009F000 end:0x8009F0BC
 
-game/monster_8009F0BC.s:
+game/monster_8009F0BC.c:
 	.text       start:0x8009F0BC end:0x8009F85C
 	.ctors      start:0x80267ABC end:0x80267AC0
 
