@@ -3846,7 +3846,7 @@ game/monster_800CA5FC.s:
 game/fn_800CA91C.c:
 	.text       start:0x800CA91C end:0x800CA990
 
-game/monster_800CA990.s:
+game/monster_800CA990.c:
 	.text       start:0x800CA990 end:0x800CADF8
 
 game/fn_800CADF8.c:
