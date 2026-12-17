@@ -1074,7 +1074,7 @@ game/btlanm_80034FF0.c:
 game/fn_80036150.c:
 	.text       start:0x80036150 end:0x80036248
 
-game/btlanm_80036248.s:
+game/btlanm_80036248.c:
 	.text       start:0x80036248 end:0x80036834
 
 game/fn_80036834.c:
