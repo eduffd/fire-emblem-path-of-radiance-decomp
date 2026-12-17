@@ -4357,7 +4357,7 @@ game/fn_800E45CC.c:
 game/fn_800E45D8.c:
 	.text       start:0x800E45D8 end:0x800E45EC
 
-game/monster_800E45D8.s:
+game/monster_800E45D8.c:
 	.text       start:0x800E45EC end:0x800E4B44
 
 game/800E4B44_band.c:
