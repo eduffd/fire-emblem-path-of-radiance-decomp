@@ -3741,7 +3741,7 @@ game/monster_800C6008.c:
 game/fn_800C73F0.c:
 	.text       start:0x800C73F0 end:0x800C7414
 
-game/monster_800C7414.s:
+game/monster_800C7414.c:
 	.text       start:0x800C7414 end:0x800C77B8
 
 game/800C77B8_band.c:
