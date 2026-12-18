@@ -8691,7 +8691,7 @@ game/monster_801EAA38.c:
 game/fn_801EBE60.c:
 	.text       start:0x801EBE60 end:0x801EBE88
 
-game/monster_801EBE88.s:
+game/monster_801EBE88.c:
 	.text       start:0x801EBE88 end:0x801EBFA0
 
 game/fn_801EBFA0.c:
