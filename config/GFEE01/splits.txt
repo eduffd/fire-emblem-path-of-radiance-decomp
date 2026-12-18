@@ -8317,7 +8317,7 @@ game/monster_801CA1DC.c:
 game/801CACE4_band.c:
 	.text       start:0x801CACE4 end:0x801CADBC
 
-game/monster_801CADBC.s:
+game/monster_801CADBC.c:
 	.text       start:0x801CADBC end:0x801CAF2C
 
 game/fn_801CAF2C.c:
