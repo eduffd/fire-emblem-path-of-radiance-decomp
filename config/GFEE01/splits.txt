@@ -4780,7 +4780,7 @@ game/monster_800FAF70.s:
 game/fn_800FB074.c:
 	.text       start:0x800FB074 end:0x800FB0F0
 
-game/monster_800FB0F0.s:
+game/monster_800FB0F0.c:
 	.text       start:0x800FB0F0 end:0x800FB2DC
 
 game/800FB2DC_band.c:
