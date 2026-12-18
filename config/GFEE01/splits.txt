@@ -2503,7 +2503,7 @@ game/gutil_800784B4.s:
 game/800785E4_band.c:
 	.text       start:0x800785E4 end:0x800786AC
 
-game/gutil_800786AC.s:
+game/gutil_800786AC.c:
 	.text       start:0x800786AC end:0x80078904
 
 game/80078904_band.c:
