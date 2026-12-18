@@ -2884,7 +2884,7 @@ game/monster_8009F980.s:
 game/8009FAAC_band.c:
 	.text       start:0x8009FAAC end:0x8009FABC
 
-game/monster_8009FABC.s:
+game/monster_8009FABC.c:
 	.text       start:0x8009FABC end:0x8009FBE0
 
 game/monster_8009FBE0.s:
