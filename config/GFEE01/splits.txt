@@ -5328,7 +5328,7 @@ game/monster_80110228.c:
 game/fn_80112DFC.c:
 	.text       start:0x80112DFC end:0x80112E30
 
-game/monster_80112E30.s:
+game/monster_80112E30.c:
 	.text       start:0x80112E30 end:0x80112F3C
 
 game/fn_80112F3C.c:
