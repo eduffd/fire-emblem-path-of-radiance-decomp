@@ -7226,7 +7226,7 @@ game/fn_8017FC00.c:
 game/fn_8017FC38.c:
 	.text       start:0x8017FC38 end:0x8017FC70
 
-game/monster_8017FC38.s:
+game/monster_8017FC38.c:
 	.text       start:0x8017FC70 end:0x8017FE84
 
 game/fn_8017FE84.c:
