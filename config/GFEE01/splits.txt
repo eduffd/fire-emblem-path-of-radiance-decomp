@@ -8290,7 +8290,7 @@ game/fn_801C9714.c:
 game/fn_801C9724.c:
 	.text       start:0x801C9724 end:0x801C9734
 
-game/monster_801C970C_head.s:
+game/monster_801C970C_head.c:
 	.text       start:0x801C9734 end:0x801C98EC
 
 game/fn_801C98EC.c:
