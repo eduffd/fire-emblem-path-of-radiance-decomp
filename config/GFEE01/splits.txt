@@ -4774,7 +4774,7 @@ game/monster_800FAC6C.c:
 game/800FAEA4_band.c:
 	.text       start:0x800FAEA4 end:0x800FAF70
 
-game/monster_800FAF70.s:
+game/monster_800FAF70.c:
 	.text       start:0x800FAF70 end:0x800FB074
 
 game/fn_800FB074.c:
