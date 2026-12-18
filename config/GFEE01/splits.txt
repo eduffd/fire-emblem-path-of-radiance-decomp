@@ -8296,7 +8296,7 @@ game/monster_801C970C_head.c:
 game/fn_801C98EC.c:
 	.text       start:0x801C98EC end:0x801C9940
 
-game/monster_801C970C_mid.s:
+game/monster_801C970C_mid.c:
 	.text       start:0x801C9940 end:0x801C9A88
 
 game/fn_801C9A88.c:
