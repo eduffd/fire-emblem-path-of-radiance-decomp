@@ -4348,7 +4348,7 @@ game/monster_800E4178.c:
 game/fn_800E43E8.c:
 	.text       start:0x800E43E8 end:0x800E43EC
 
-game/monster_800E43EC.s:
+game/monster_800E43EC.c:
 	.text       start:0x800E43EC end:0x800E45CC
 
 game/fn_800E45CC.c:
