@@ -6974,7 +6974,7 @@ game/monster_8016EC74.c:
 game/fn_8016FE5C.c:
 	.text       start:0x8016FE5C end:0x8016FE60
 
-game/monster_8016FE60.s:
+game/monster_8016FE60.c:
 	.text       start:0x8016FE60 end:0x80170034
 
 game/fn_80170034.c:
