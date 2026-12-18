@@ -2464,7 +2464,7 @@ game/fn_80077560.c:
 game/fn_80077568.c:
 	.text       start:0x80077568 end:0x80077574
 
-game/gutil_80077574.s:
+game/gutil_80077574.c:
 	.text       start:0x80077574 end:0x80077694
 
 game/fn_80077694.c:
