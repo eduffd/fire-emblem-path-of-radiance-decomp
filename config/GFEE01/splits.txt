@@ -4486,7 +4486,7 @@ game/monster_800E7FB4.c:
 game/fn_800E8488.cpp:
 	.text       start:0x800E8488 end:0x800E8504
 
-game/monster_800E8504.s:
+game/monster_800E8504.c:
 	.text       start:0x800E8504 end:0x800E86A4
 
 game/fn_800E86A4.cpp:
