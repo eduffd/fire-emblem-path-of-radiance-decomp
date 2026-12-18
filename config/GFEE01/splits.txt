@@ -8590,7 +8590,7 @@ game/fn_801DF600.c:
 game/fn_801DF7C8.c:
 	.text       start:0x801DF7C8 end:0x801DF960
 
-game/monster_801DF600.s:
+game/monster_801DF600.c:
 	.text       start:0x801DF960 end:0x801DFB4C
 
 game/fn_801DFB4C.c:
