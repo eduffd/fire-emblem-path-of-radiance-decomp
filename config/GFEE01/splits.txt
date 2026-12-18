@@ -3972,7 +3972,7 @@ game/fn_800D7564.c:
 game/fn_800D7588.c:
 	.text       start:0x800D7588 end:0x800D758C
 
-game/monster_800D758C.s:
+game/monster_800D758C.c:
 	.text       start:0x800D758C end:0x800D77B0
 
 game/fn_800D77B0.c:
