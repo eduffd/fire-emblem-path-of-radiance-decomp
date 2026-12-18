@@ -4396,7 +4396,7 @@ game/fn_800E5044.c:
 game/fn_800E5068.c:
 	.text       start:0x800E5068 end:0x800E5070
 
-game/monster_800E5070.s:
+game/monster_800E5070.c:
 	.text       start:0x800E5070 end:0x800E5248
 
 game/fn_800E5248.c:
