@@ -6536,7 +6536,7 @@ game/monster_8014A25C_b10.c:
 game/monster_8014A25C_b11.c:
 	.text       start:0x8014C5A8 end:0x8014C880
 
-game/monster_8014A25C_fn_8014C880.s:
+game/monster_8014A25C_fn_8014C880.c:
 	.text       start:0x8014C880 end:0x8014CA20
 
 game/monster_8014A25C_b13.c:
