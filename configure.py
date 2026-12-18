@@ -2043,7 +2043,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/status_80018B24.s"),
                 Object(Matching, "game/fn_80019384.c"),
                 Object(Matching, "game/fn_800193CC.c"),
-                Object(Matching, "game/status_800193D8.s"),
+                Object(Matching, "game/status_800193D8.c"),
                 Object(Matching, "game/item_800195BC_band_a1.c"),
                 Object(Matching, "game/item_800195BC.s"),
                 Object(Matching, "game/item_800197B4_band.c"),

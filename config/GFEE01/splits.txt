@@ -619,7 +619,7 @@ game/fn_80019384.c:
 game/fn_800193CC.c:
 	.text       start:0x800193CC end:0x800193D8
 
-game/status_800193D8.s:
+game/status_800193D8.c:
 	.text       start:0x800193D8 end:0x80019558
 
 game/fn_80019558.s:
