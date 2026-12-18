@@ -8758,7 +8758,7 @@ game/monster_801F1110.c:
 game/801F1D70_band.c:
 	.text       start:0x801F1D70 end:0x801F1EC4
 
-game/monster_801F1EC4.s:
+game/monster_801F1EC4.c:
 	.text       start:0x801F1EC4 end:0x801F20A8
 
 game/801F20A8_band.c:
