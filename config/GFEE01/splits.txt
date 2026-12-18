@@ -4116,7 +4116,7 @@ game/fn_800DBE34.s:
 game/800DBEC8_band.c:
 	.text       start:0x800DBEC8 end:0x800DBED8
 
-game/monster_800DBED8.s:
+game/monster_800DBED8.c:
 	.text       start:0x800DBED8 end:0x800DC010
 
 game/800DC010_band.c:
