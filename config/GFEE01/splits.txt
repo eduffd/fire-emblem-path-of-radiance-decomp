@@ -837,7 +837,7 @@ game/fn_80026A80.c:
 game/fn_80026AF4.c:
 	.text       start:0x80026AF4 end:0x80026BD0
 
-game/item_80026A80.s:
+game/item_80026A80.c:
 	.text       start:0x80026BD0 end:0x80026E2C
 
 game/fn_80026E2C.c:
