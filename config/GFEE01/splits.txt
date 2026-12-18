@@ -4336,7 +4336,7 @@ game/monster_800E2E70.c:
 game/800E3F48_band.c:
 	.text       start:0x800E3F48 end:0x800E3F60
 
-game/monster_800E3F60.s:
+game/monster_800E3F60.c:
 	.text       start:0x800E3F60 end:0x800E4164
 
 game/800E4164_band.c:
