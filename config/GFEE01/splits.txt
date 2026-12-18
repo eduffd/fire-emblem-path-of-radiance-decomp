@@ -5177,7 +5177,7 @@ game/fn_80105814.c:
 game/fn_8010586C.c:
 	.text       start:0x8010586C end:0x801058C4
 
-game/fn_801058C4.s:
+game/fn_801058C4.c:
 	.text       start:0x801058C4 end:0x80105A04
 
 game/fn_80105A04.c:
