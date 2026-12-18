@@ -5756,7 +5756,7 @@ game/fn_80127C74.c:
 game/monster_80127C78_band.c:
 	.text       start:0x80127C78 end:0x80127D80
 
-game/monster_80127C74.s:
+game/monster_80127C74.c:
 	.text       start:0x80127D80 end:0x80127E94
 	.ctors      start:0x80267AE4 end:0x80267AE8
 
