@@ -2155,7 +2155,7 @@ game/gutil_8006DA64.c:
 game/gutil_80069F04_band5.c:
 	.text       start:0x8006EDA0 end:0x8006EDE8
 
-game/gutil_8006EDE8.s:
+game/gutil_8006EDE8.c:
 	.text       start:0x8006EDE8 end:0x8006F00C
 
 game/gutil_80069F04_band1.c:
