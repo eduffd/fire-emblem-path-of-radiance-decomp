@@ -7782,7 +7782,7 @@ game/8019D068_band.c:
 game/8019D2FC_band.c:
 	.text       start:0x8019D2FC end:0x8019D51C
 
-game/fn_8019D51C.s:
+game/fn_8019D51C.c:
 	.text       start:0x8019D51C end:0x8019D6C8
 
 game/8019D6C8_band.c:
