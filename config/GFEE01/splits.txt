@@ -2295,7 +2295,7 @@ game/gutil_8007386C.s:
 game/800739A8_band.c:
 	.text       start:0x800739A8 end:0x80073A60
 
-game/gutil_80073A60.s:
+game/gutil_80073A60.c:
 	.text       start:0x80073A60 end:0x80073B74
 
 game/80073B74_band.c:
