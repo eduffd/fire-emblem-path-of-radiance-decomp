@@ -1572,7 +1572,7 @@ game/fn_800555EC.c:
 game/fn_800558D8.c:
 	.text       start:0x800558D8 end:0x800558FC
 
-game/btlanm_800558FC.s:
+game/btlanm_800558FC.c:
 	.text       start:0x800558FC end:0x80055AC0
 
 game/fn_80055AC0.c:
