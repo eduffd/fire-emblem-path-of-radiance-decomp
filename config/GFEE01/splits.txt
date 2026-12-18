@@ -931,7 +931,7 @@ game/map_80029858.c:
 game/map_8002C8E0_band.c:
 	.text       start:0x8002C8E0 end:0x8002C9A0
 
-game/map_8002C9A0.s:
+game/map_8002C9A0.c:
 	.text       start:0x8002C9A0 end:0x8002CB50
 
 game/map_8002CB50_band.c:
