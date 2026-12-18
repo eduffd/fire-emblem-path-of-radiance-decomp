@@ -46,7 +46,7 @@ game/main_800056A0.c:
 game/fn_800059FC.c:
 	.text       start:0x800059FC end:0x80005A84
 
-game/main_80005A84.s:
+game/main_80005A84.c:
 	.text       start:0x80005A84 end:0x80005C18
 
 game/fn_80005C18.c:
