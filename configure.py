@@ -1722,7 +1722,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_80122DEC.c"),
                 Object(Matching, "game/monster_80122DFC.c"),
                 Object(Matching, "game/fn_80123BE8.c"),
-                Object(Matching, "game/monster_80123BEC.s"),
+                Object(Matching, "game/monster_80123BEC.c"),
                 Object(Matching, "game/fn_80123CFC.c"),
                 Object(Matching, "game/monster_80123D1C.c"),
                 Object(Matching, "game/fn_8012600C.c"),
