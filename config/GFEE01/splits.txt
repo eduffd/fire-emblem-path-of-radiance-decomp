@@ -7263,7 +7263,7 @@ game/monster_801833F8.s:
 game/fn_8018361C.c:
 	.text       start:0x8018361C end:0x80183624
 
-game/monster_80183624.s:
+game/monster_80183624.c:
 	.text       start:0x80183624 end:0x80183734
 
 game/monster_80183734_band.c:
