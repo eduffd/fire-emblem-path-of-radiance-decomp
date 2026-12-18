@@ -6866,7 +6866,7 @@ game/fn_8016A918.c:
 game/fn_8016A984.c:
 	.text       start:0x8016A984 end:0x8016A9D4
 
-game/monster_8016A8C4.s:
+game/monster_8016A8C4.c:
 	.text       start:0x8016A9D4 end:0x8016ABB0
 
 game/fn_8016ABB0.c:
