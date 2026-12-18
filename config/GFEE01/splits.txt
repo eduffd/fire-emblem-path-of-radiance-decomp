@@ -3566,7 +3566,7 @@ game/monster_800BF69C.c:
 game/monster_800C0980_band.c:
 	.text       start:0x800C0980 end:0x800C0CDC
 
-game/monster_800C0CDC.s:
+game/monster_800C0CDC.c:
 	.text       start:0x800C0CDC end:0x800C0EEC
 
 game/monster_800C0EEC_band.c:
