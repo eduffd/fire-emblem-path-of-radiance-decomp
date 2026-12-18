@@ -6342,7 +6342,7 @@ game/monster_80144698.c:
 game/fn_80144B5C.c:
 	.text       start:0x80144B5C end:0x80144B60
 
-game/monster_80144B60.s:
+game/monster_80144B60.c:
 	.text       start:0x80144B60 end:0x80144D74
 
 game/fn_80144D74.c:
