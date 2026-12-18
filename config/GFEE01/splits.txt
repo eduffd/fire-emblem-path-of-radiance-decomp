@@ -2992,7 +2992,7 @@ game/800A1AB0_band.c:
 game/fn_800A1D28.s:
 	.text       start:0x800A1D28 end:0x800A1EB4
 
-game/fn_800A1EB4.s:
+game/fn_800A1EB4.c:
 	.text       start:0x800A1EB4 end:0x800A207C
 
 game/fn_800A207C.c:
