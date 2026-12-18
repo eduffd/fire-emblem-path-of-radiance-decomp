@@ -8464,7 +8464,7 @@ game/monster_801D283C_band.c:
 game/fn_801D2C20.c:
 	.text       start:0x801D2C20 end:0x801D2C30
 
-game/monster_801D2C30_head.s:
+game/monster_801D2C30_head.c:
 	.text       start:0x801D2C30 end:0x801D2E40
 
 game/monster_801D2C30_mid.c:
