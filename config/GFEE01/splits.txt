@@ -888,7 +888,7 @@ game/item_800285EC.s:
 game/fn_8002863C.c:
 	.text       start:0x8002863C end:0x80028640
 
-game/item_80028640.s:
+game/item_80028640.c:
 	.text       start:0x80028640 end:0x80028864
 
 game/fn_80028864.c:
