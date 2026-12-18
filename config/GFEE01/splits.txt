@@ -5741,7 +5741,7 @@ game/monster_80127918.c:
 game/monster_801279D4_band.c:
 	.text       start:0x801279D4 end:0x80127A00
 
-game/monster_80127A00.s:
+game/monster_80127A00.c:
 	.text       start:0x80127A00 end:0x80127C48
 
 game/monster_80127C48_band.c:
