@@ -5729,7 +5729,7 @@ game/monster_801275BC.s:
 game/fn_8012767C.c:
 	.text       start:0x8012767C end:0x80127700
 
-game/fn_80127700.s:
+game/fn_80127700.c:
 	.text       start:0x80127700 end:0x801278EC
 
 game/monster_801278EC_band.c:
