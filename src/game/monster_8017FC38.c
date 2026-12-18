@@ -65,23 +65,23 @@ asm void fn_8017FC70(...) {
     mr r29, r3
     lwz r4, 0x64(r30)
     extsh. r3, r0
-    blt L17FCEC
-    b L17FCD4
-    L17FCCC:
+    blt L7FCEC
+    b L7FCD4
+    L7FCCC:
     lwz r4, 0x4(r4)
     subi r3, r3, 0x1
-    L17FCD4:
+    L7FCD4:
     extsh. r0, r3
-    bgt L17FCCC
-    b L17FCF4
-    b L17FCEC
-    L17FCE4:
+    bgt L7FCCC
+    b L7FCF4
+    b L7FCEC
+    L7FCE4:
     lwz r4, 0x0(r4)
     addi r3, r3, 0x1
-    L17FCEC:
+    L7FCEC:
     extsh. r0, r3
-    blt L17FCE4
-    L17FCF4:
+    blt L7FCE4
+    L7FCF4:
     lwz r3, 0x8(r4)
     bl fn_80016B7C
     mr r0, r3
@@ -147,23 +147,23 @@ asm void fn_8017FD84(...) {
     mr r28, r3
     lwz r4, 0x64(r30)
     extsh. r3, r0
-    blt L17FE10
-    b L17FDF8
-    L17FDF0:
+    blt L7FE10
+    b L7FDF8
+    L7FDF0:
     lwz r4, 0x4(r4)
     subi r3, r3, 0x1
-    L17FDF8:
+    L7FDF8:
     extsh. r0, r3
-    bgt L17FDF0
-    b L17FE18
-    b L17FE10
-    L17FE08:
+    bgt L7FDF0
+    b L7FE18
+    b L7FE10
+    L7FE08:
     lwz r4, 0x0(r4)
     addi r3, r3, 0x1
-    L17FE10:
+    L7FE10:
     extsh. r0, r3
-    blt L17FE08
-    L17FE18:
+    blt L7FE08
+    L7FE18:
     lwz r3, 0x8(r4)
     bl fn_80016B7C
     lis r4, lbl_8032FF08@ha
