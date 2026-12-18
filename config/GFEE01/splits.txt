@@ -174,7 +174,7 @@ game/render_80007370.c:
 game/fn_80007698.c:
 	.text       start:0x80007698 end:0x800076AC
 
-game/render_800076AC.s:
+game/render_800076AC.c:
 	.text       start:0x800076AC end:0x80007858
 
 game/fn_80007858.c:
