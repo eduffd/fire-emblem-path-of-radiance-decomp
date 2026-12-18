@@ -156,7 +156,7 @@ game/render_80006E8C.s:
 game/render_800070C8_band.c:
 	.text       start:0x800070C8 end:0x80007124
 
-game/render_80007124.s:
+game/render_80007124.c:
 	.text       start:0x80007124 end:0x80007268
 
 game/render_80007268_band.c:
