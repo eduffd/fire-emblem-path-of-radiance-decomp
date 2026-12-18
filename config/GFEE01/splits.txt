@@ -5681,7 +5681,7 @@ game/fn_80126A60.c:
 game/fn_80126A98.c:
 	.text       start:0x80126A98 end:0x80126B34
 
-game/monster_8012688C_a1.s:
+game/monster_8012688C_a1.c:
 	.text       start:0x80126B34 end:0x80126C44
 
 game/fn_80126C44.c:
