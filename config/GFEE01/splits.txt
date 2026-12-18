@@ -8097,7 +8097,7 @@ game/monster_801B0FE0.s:
 game/fn_801B1130.c:
 	.text       start:0x801B1130 end:0x801B1194
 
-game/monster_801B1194.s:
+game/monster_801B1194.c:
 	.text       start:0x801B1194 end:0x801B1400
 
 game/fn_801B1400.c:
