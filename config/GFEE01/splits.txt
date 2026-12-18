@@ -6584,7 +6584,7 @@ game/fn_8014DA68.c:
 game/8014DA88_band.c:
 	.text       start:0x8014DA88 end:0x8014DD10
 
-game/monster_8014DA88.s:
+game/monster_8014DA88.c:
 	.text       start:0x8014DD10 end:0x8014DE70
 
 game/8014DE70_band.c:
