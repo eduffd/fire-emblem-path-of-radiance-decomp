@@ -5107,7 +5107,7 @@ game/fn_80104628.c:
 game/fn_801047D0.c:
 	.text       start:0x801047D0 end:0x801047DC
 
-game/monster_80104410.s:
+game/monster_80104410.c:
 	.text       start:0x801047DC end:0x80104930
 
 game/u16_less_than_halfword.c:
