@@ -3596,7 +3596,7 @@ game/monster_800C15A8.c:
 game/monster_800C273C_band.c:
 	.text       start:0x800C273C end:0x800C2750
 
-game/fn_800C2750.s:
+game/fn_800C2750.c:
 	.text       start:0x800C2750 end:0x800C28A0
 
 game/monster_800C28A0_band.c:
