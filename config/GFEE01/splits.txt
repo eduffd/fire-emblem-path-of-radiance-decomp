@@ -1903,7 +1903,7 @@ game/gutil_8005AE20.c:
 game/gutil_8005B448_band.c:
 	.text       start:0x8005B448 end:0x8005B580
 
-game/gutil_8005B580.s:
+game/gutil_8005B580.c:
 	.text       start:0x8005B580 end:0x8005B73C
 
 game/fn_8005B73C.c:
