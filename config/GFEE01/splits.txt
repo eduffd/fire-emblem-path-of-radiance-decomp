@@ -3891,7 +3891,7 @@ game/monster_800CD678.c:
 game/monster_800CF27C_band.c:
 	.text       start:0x800CF2C8 end:0x800CF3E0
 
-game/monster_800CF3E0.s:
+game/monster_800CF3E0.c:
 	.text       start:0x800CF3E0 end:0x800CF500
 
 game/monster_800CF3E0_p1.c:
