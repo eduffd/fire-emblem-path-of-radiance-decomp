@@ -6048,7 +6048,7 @@ game/fn_80134B58.c:
 game/fn_80134BD0.c:
 	.text       start:0x80134BD0 end:0x80134C24
 
-game/monster_80134C24.s:
+game/monster_80134C24.c:
 	.text       start:0x80134C24 end:0x80134DA8
 
 game/fn_80134DA8.c:
