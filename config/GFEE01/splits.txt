@@ -3363,7 +3363,7 @@ game/monster_800B4080.c:
 game/800B4794_band.c:
 	.text       start:0x800B4794 end:0x800B47F0
 
-game/monster_800B47F0.s:
+game/monster_800B47F0.c:
 	.text       start:0x800B47F0 end:0x800B49C8
 
 game/800B49C8_band.c:
