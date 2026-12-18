@@ -2593,7 +2593,7 @@ game/fn_8007B990.c:
 game/fn_8007B9EC.c:
 	.text       start:0x8007B9EC end:0x8007BA4C
 
-game/monster_8007BA4C.s:
+game/monster_8007BA4C.c:
 	.text       start:0x8007BA4C end:0x8007BC3C
 
 game/fn_8007BC3C.c:
