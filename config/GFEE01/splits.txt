@@ -2455,7 +2455,7 @@ game/gutil_80077344.c:
 game/fn_800773C8.c:
 	.text       start:0x800773C8 end:0x800773E0
 
-game/gutil_800773E0.s:
+game/gutil_800773E0.c:
 	.text       start:0x800773E0 end:0x80077560
 
 game/fn_80077560.c:
