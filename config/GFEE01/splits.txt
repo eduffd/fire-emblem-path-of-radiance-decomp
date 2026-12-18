@@ -4426,7 +4426,7 @@ game/monster_800E574C_band.c:
 game/800E76D0_band.c:
 	.text       start:0x800E76D0 end:0x800E76E0
 
-game/monster_800E76E0.s:
+game/monster_800E76E0.c:
 	.text       start:0x800E76E0 end:0x800E788C
 
 game/fn_800E788C.c:
