@@ -62,7 +62,7 @@ asm void fn_800CAF74(...) {
     bl fn_800C9ABC
     lbz r0, lbl_80367878(r0)
     cmplwi r0, 0x0
-    beq L8AFD4
+    beq LCAFD4
     lwz r3, lbl_8036787C(r0)
     addi r30, r3, 0x268
     mr r3, r30
@@ -71,21 +71,21 @@ asm void fn_800CAF74(...) {
     mr r4, r30
     addi r3, r1, 0xc
     bl fn_800C96F8
-    b LB040
-    L8AFD4:
+    b LCB040
+    LCAFD4:
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addic. r3, r3, 0x56c
-    beq LB040
+    beq LCB040
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
-    beq LB040
-    beq LAFFC
+    beq LCB040
+    beq LCAFFC
     lbz r30, 0x15(r4)
-    b LB000
-    LAFFC:
+    b LCB000
+    LCAFFC:
     li r30, 0x0
-    LB000:
+    LCB000:
     bl fn_8001D2C8
     lis r4, lbl_802704F8@ha
     clrlwi r5, r30, 24
@@ -102,7 +102,7 @@ asm void fn_800CAF74(...) {
     addi r3, r1, 0xc
     addi r4, r1, 0x18
     bl fn_800C96F8
-    LB040:
+    LCB040:
     mr r3, r31
     addi r4, r1, 0xc
     bl fn_800C9B6C
@@ -133,7 +133,7 @@ asm void fn_800CB070(...) {
     bl fn_800C9ABC
     lbz r0, lbl_80367878(r0)
     cmplwi r0, 0x0
-    beq LB0D0
+    beq LCB0D0
     lwz r3, lbl_8036787C(r0)
     addi r30, r3, 0x100
     mr r3, r30
@@ -142,21 +142,21 @@ asm void fn_800CB070(...) {
     mr r4, r30
     addi r3, r1, 0xc
     bl fn_800C96F8
-    b LB13C
-    LB0D0:
+    b LCB13C
+    LCB0D0:
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addic. r3, r3, 0x28c
-    beq LB13C
+    beq LCB13C
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
-    beq LB13C
-    beq LB0F8
+    beq LCB13C
+    beq LCB0F8
     lbz r30, 0x15(r4)
-    b LB0FC
-    LB0F8:
+    b LCB0FC
+    LCB0F8:
     li r30, 0x0
-    LB0FC:
+    LCB0FC:
     bl fn_8001D2C8
     lis r4, lbl_802704F8@ha
     clrlwi r5, r30, 24
@@ -173,7 +173,7 @@ asm void fn_800CB070(...) {
     addi r3, r1, 0xc
     addi r4, r1, 0x18
     bl fn_800C96F8
-    LB13C:
+    LCB13C:
     mr r3, r31
     addi r4, r1, 0xc
     bl fn_800C9B6C
