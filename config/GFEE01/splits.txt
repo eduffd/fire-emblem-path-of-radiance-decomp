@@ -6481,7 +6481,7 @@ game/monster_80149F2C.s:
 game/fn_80149FB8.c:
 	.text       start:0x80149FB8 end:0x8014A25C
 
-game/monster_8014A25C_head.s:
+game/monster_8014A25C_head.c:
 	.text       start:0x8014A25C end:0x8014A370
 	.ctors      start:0x80267AF4 end:0x80267AF8
 
