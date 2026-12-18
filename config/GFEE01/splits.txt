@@ -4492,7 +4492,7 @@ game/monster_800E8504.c:
 game/fn_800E86A4.cpp:
 	.text       start:0x800E86A4 end:0x800E8714
 
-game/monster_800E8714.s:
+game/monster_800E8714.c:
 	.text       start:0x800E8714 end:0x800E8888
 
 game/fn_800E8888.c:
