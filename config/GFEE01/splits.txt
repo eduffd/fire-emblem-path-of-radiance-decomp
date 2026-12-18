@@ -8191,7 +8191,7 @@ game/fn_801BE1EC.c:
 game/fn_801BE21C.c:
 	.text       start:0x801BE21C end:0x801BE500
 
-game/monster_801BE21C.s:
+game/monster_801BE21C.c:
 	.text       start:0x801BE500 end:0x801BE6A8
 
 game/fn_801BE6A8.c:
