@@ -4810,7 +4810,7 @@ game/monster_800FB96C.c:
 game/fn_800FBF54.c:
 	.text       start:0x800FBF54 end:0x800FBF70
 
-game/monster_800FBF70.s:
+game/monster_800FBF70.c:
 	.text       start:0x800FBF70 end:0x800FC150
 
 game/fn_800FC150.c:
