@@ -4873,7 +4873,7 @@ game/fn_801032F8.c:
 game/monster_80103320.c:
 	.text       start:0x80103320 end:0x801035C8
 
-game/monster_801035C8.s:
+game/monster_801035C8.c:
 	.text       start:0x801035C8 end:0x80103748
 	.ctors      start:0x80267AD4 end:0x80267AD8
 
