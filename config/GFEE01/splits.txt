@@ -4498,7 +4498,7 @@ game/monster_800E8714.s:
 game/fn_800E8888.c:
 	.text       start:0x800E8888 end:0x800E88A8
 
-game/monster_800E88A8.s:
+game/monster_800E88A8.c:
 	.text       start:0x800E88A8 end:0x800E8A88
 
 game/fn_800E8A88.c:
