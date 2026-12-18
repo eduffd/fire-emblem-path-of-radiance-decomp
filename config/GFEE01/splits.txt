@@ -2059,7 +2059,7 @@ game/gutil_8006060C_band3.c:
 game/gutil_80065E88.s:
 	.text       start:0x80065E88 end:0x80065F48
 
-game/gutil_80065F48.s:
+game/gutil_80065F48.c:
 	.text       start:0x80065F48 end:0x80066124
 
 game/gutil_8006060C_band4.c:
