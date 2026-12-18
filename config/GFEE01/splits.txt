@@ -4768,7 +4768,7 @@ game/fn_800FAC30.c:
 game/fn_800FAC6C.c:
 	.text       start:0x800FAC6C end:0x800FAD94
 
-game/monster_800FAC6C.s:
+game/monster_800FAC6C.c:
 	.text       start:0x800FAD94 end:0x800FAEA4
 
 game/800FAEA4_band.c:
