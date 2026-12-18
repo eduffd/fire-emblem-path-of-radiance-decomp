@@ -237,7 +237,7 @@ game/fn_8000A274.c:
 game/fn_8000A280.c:
 	.text       start:0x8000A280 end:0x8000A284
 
-game/render_8000A284.s:
+game/render_8000A284.c:
 	.text       start:0x8000A284 end:0x8000A418
 
 game/fn_8000A418.c:
