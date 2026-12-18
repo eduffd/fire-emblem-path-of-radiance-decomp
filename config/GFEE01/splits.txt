@@ -864,7 +864,7 @@ game/fn_80028160.c:
 game/fn_800281D8.c:
 	.text       start:0x800281D8 end:0x800281F4
 
-game/item_800281F4.s:
+game/item_800281F4.c:
 	.text       start:0x800281F4 end:0x8002833C
 
 game/fn_8002833C.c:
