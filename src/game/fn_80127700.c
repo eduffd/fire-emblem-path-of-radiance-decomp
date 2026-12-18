@@ -65,71 +65,71 @@ asm void fn_80127700(...) {
     stb r0, 0x7(r4)
     lbz r4, 0x39(r3)
     cmplwi r4, 0x0
-    bne L1278DC
+    bne L278DC
     lis r4, jumptable_802906A4@ha
     addi r5, r4, jumptable_802906A4@l
-    L1277AC:
+    L277AC:
     lwz r6, 0x30(r3)
     addi r4, r6, 0x1
     stw r4, 0x30(r3)
     lbz r4, 0x0(r6)
     extsb r4, r4
     cmplwi r4, 0x5f
-    bgt L12789C
+    bgt L2789C
     slwi r4, r4, 2
     lwzx r4, r5, r4
     mtctr r4
     bctr
     lis r4, 0x500
     addi r0, r4, 0x5
-    b L12789C
+    b L2789C
     lis r4, 0x400
     addi r0, r4, 0x4
-    b L12789C
+    b L2789C
     lis r4, 0x600
     addi r0, r4, 0x6
-    b L12789C
+    b L2789C
     lis r4, 0x100
     addi r0, r4, 0x1
-    b L12789C
+    b L2789C
     lis r4, 0x200
     addi r0, r4, 0x2
-    b L12789C
+    b L2789C
     lis r4, 0x900
     addi r0, r4, 0x9
-    b L12789C
+    b L2789C
     lis r4, 0x800
     addi r0, r4, 0x8
-    b L12789C
+    b L2789C
     lis r4, 0xa00
     addi r0, r4, 0xa
-    b L12789C
+    b L2789C
     li r0, 0x100
-    b L12789C
+    b L2789C
     li r0, 0x200
-    b L12789C
+    b L2789C
     li r0, 0x400
-    b L12789C
+    b L2789C
     li r0, 0x800
-    b L12789C
+    b L2789C
     li r0, 0x10
-    b L12789C
+    b L2789C
     li r0, 0x40
-    b L12789C
+    b L2789C
     li r0, 0x20
-    b L12789C
+    b L2789C
     li r0, 0x1000
-    b L12789C
+    b L2789C
     lbz r4, 0x38(r3)
     clrlslwi r4, r4, 25, 1
     stb r4, 0x38(r3)
-    b L1277AC
+    b L277AC
     lbz r4, 0x38(r3)
     srawi r4, r4, 1
     stb r4, 0x38(r3)
-    b L1277AC
+    b L277AC
     li r0, 0xf
-    L12789C:
+    L2789C:
     lbz r4, 0x38(r3)
     li r5, 0x0
     stb r4, 0x39(r3)
@@ -144,9 +144,9 @@ asm void fn_80127700(...) {
     lwz r4, 0x30(r3)
     lbz r0, 0x0(r4)
     extsb. r0, r0
-    bne L1278DC
+    bne L278DC
     bl fn_8000C188
-    L1278DC:
+    L278DC:
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
