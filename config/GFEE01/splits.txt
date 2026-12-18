@@ -2689,7 +2689,7 @@ game/monster_80085360.c:
 game/fn_80088CC4.c:
 	.text       start:0x80088CC4 end:0x80088D0C
 
-game/monster_80088D0C.s:
+game/monster_80088D0C.c:
 	.text       start:0x80088D0C end:0x80088F34
 
 game/fn_80088F34.c:
