@@ -3662,7 +3662,7 @@ game/fn_800C35C4.c:
 game/fn_800C3864.c:
 	.text       start:0x800C3864 end:0x800C388C
 
-game/monster_800C388C.s:
+game/monster_800C388C.c:
 	.text       start:0x800C388C end:0x800C39A4
 
 game/fn_800C39A4.c:
