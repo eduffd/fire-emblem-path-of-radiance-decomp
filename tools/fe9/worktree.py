@@ -2,8 +2,10 @@
 the hand-written one produced DECISIONS row 113 (a committed `orig` symlink
 replaced the dump dir with a self-loop) and the R8 sharing of one build dir.
 
-Ownership: gate.py's proven prepare_base lives HERE (gate delegates; the
-copy-mode trial and worktree-trial.txt evidence are unchanged). `new` is the
+Ownership: gate.py's proven prepare_base lives HERE (gate delegates; on
+darwin a qualified source at the base SHA warm-clones and named refusals
+land in worktree-trial.txt; otherwise the trial compile decides symlink
+or copy mode). `new` is the
 fleet entry: it sha-validates the dump BEFORE linking it, refuses a tracked
 path named `orig`, installs the commit hooks (refusing with the install
 command if that fails), keeps build/GFEE01 private, and writes one
@@ -184,58 +186,70 @@ def _warm_candidates(root: Path, base_sha: str, skip: Path) -> list[Path]:
     return cands
 
 
-def _is_warm_source(src: Path, base_sha: str) -> bool:
-    """A source qualifies iff its tree is clean at base_sha and its build
-    is current for it: `ninja -n` shows no dirty edge except PROGRESS, the
-    one tolerated edge (the `progress` output file never exists, so it is
-    always dirty; any other edge would make the clone rebuild on arrival)."""
+def _warm_rejection(src: Path, base_sha: str) -> str:
+    """Why src cannot seed a clone at base_sha, or "" when it qualifies.
+    A source qualifies iff its tree is clean at base_sha and its build is
+    current for it: `ninja -n` shows no dirty edge except PROGRESS, the one
+    tolerated edge (the `progress` output file never exists, so it is always
+    dirty; any other edge would make the clone rebuild on arrival)."""
     rc, out = proc.sh(["git", "-C", src, "status", "--porcelain",
                       "--untracked-files=no"])
     if rc != 0 or out.strip():
-        return False
+        changes = "; ".join(out.strip().splitlines())[:200]
+        return f"tracked changes: {changes or 'git status failed'}"
     rc, out = proc.sh(["git", "-C", src, "rev-parse", "HEAD"])
-    if rc != 0 or out.strip() != base_sha:
-        return False
+    head = out.strip()
+    if rc != 0 or head != base_sha:
+        return f"stale source: HEAD {head[:12] or '?'} != base {base_sha[:12]}"
     rc, out = proc.sh(["ninja", "-n"], cwd=src)
     if rc != 0:
-        return False
+        return f"ninja -n failed: {out[:200]}"
     lines = out.splitlines()
     if not lines:
-        return False  # empty output is not a clean build (review N1)
+        return "ninja -n printed nothing (not a clean build)"
     for line in lines:
         if line == "ninja: no work to do.":
             continue
         m = re.match(r"^\[\d+/\d+\] (.+)$", line)
         if not m or m.group(1) != "PROGRESS":
-            return False
-    return True
+            return f"ninja -n shows dirty edges: {line[:120]}"
+    return ""
 
 
-def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
+def _clone_warm(wt: Path, root: Path,
+                base_sha: str) -> tuple[Path | None, list[str]]:
     """APFS-clone the first qualifying source's build/GFEE01 and the two
     ninja state files into the fresh worktree, then normalize every tracked
     file's mtime to the source's (ninja restats on mtime). Any unexpected
-    state raises and _try_clone_warm swallows it. Returns the source
-    cloned from, or None when nothing was cloned."""
+    state raises and _try_clone_warm swallows it. Returns (source cloned
+    from or None, named refusals for candidates not cloned)."""
     # The checkout must BE base_sha: `new` on a lost directory whose branch
     # still exists checks out the branch tip and ignores `base` (review B1),
     # so the resolved base_sha can name a different tree. Cloning build
     # state qualified at base_sha onto that tree would restat clean on
     # same-size-different-content drift: silently wrong.
+    rejected: list[str] = []
     rc, head = proc.sh(["git", "-C", wt, "rev-parse", "HEAD"])
     if rc != 0 or head.strip() != base_sha:
-        return
+        rejected.append(f"{wt}: checkout HEAD {head.strip()[:12] or '?'} != "
+                        f"base {base_sha[:12]}")
+        return None, rejected
     for src in _warm_candidates(root, base_sha, wt):
-        if not _is_warm_source(src, base_sha):
+        why = _warm_rejection(src, base_sha)
+        if why:
+            rejected.append(f"{src}: {why}")
             continue
         dst_build = wt / "build" / "GFEE01"
         if dst_build.exists() or (wt / ".ninja_log").exists() \
                 or (wt / ".ninja_deps").exists():
-            return  # something is already here; never clobber
+            rejected.append(f"{wt}: build state already present; not "
+                            "clobbering")
+            return None, rejected
         (wt / "build").mkdir(exist_ok=True)
         if proc.sh(["cp", "-c", "-R", str(src / "build" / "GFEE01"),
                     str(dst_build)])[0] != 0:
-            return
+            rejected.append(f"{src}: cp -c -R of build/GFEE01 failed")
+            return None, rejected
         state: list[Path] = []
         for name in (".ninja_log", ".ninja_deps"):
             dest = wt / name
@@ -246,11 +260,13 @@ def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
                 dest.unlink(missing_ok=True)
                 for p in state:
                     p.unlink(missing_ok=True)
-                return
+                rejected.append(f"{src}: cp -c of {name} failed")
+                return None, rejected
             state.append(dest)
         rc, names = proc.sh(["git", "-C", wt, "ls-files", "-z"])
         if rc != 0:
-            return
+            rejected.append(f"{src}: git ls-files failed in {wt}")
+            return None, rejected
         for name in names.split("\0"):
             if not name:
                 continue
@@ -260,17 +276,20 @@ def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
             st = srcf.stat()
             os.utime(dst, ns=(st.st_atime_ns, st.st_mtime_ns),
                      follow_symlinks=False)
-        return src
+        return src, rejected
+    return None, rejected
 
 
-def _try_clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
+def _try_clone_warm(wt: Path, root: Path,
+                    base_sha: str) -> tuple[Path | None, list[str]]:
     """Best-effort clone of a qualified source's warm build state into the
     FRESH worktree (darwin/APFS only). No exception escapes; any failure
-    falls back to warm() the hard way. Returns the source cloned from."""
+    leaves the caller to build the hard way. Returns (source cloned from or
+    None, named refusals)."""
     try:
         return _clone_warm(wt, root, base_sha)
-    except Exception:
-        return None
+    except Exception as e:
+        return None, [f"{wt}: clone raised {type(e).__name__}: {e}"]
 
 
 def new(name: str, base: str = "HEAD", warm_build: bool = True,
@@ -325,7 +344,7 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
     base_sha = _resolve_sha(base, root)
     cloned_src = None
     if fresh and warm_build and sys.platform == "darwin" and base_sha:
-        cloned_src = _try_clone_warm(wt, root, base_sha)
+        cloned_src, _ = _try_clone_warm(wt, root, base_sha)
     cloned_from = None
     if cloned_src is not None:
         rel = os.path.relpath(cloned_src, root)
@@ -619,13 +638,31 @@ def _drop_linked(p: Path) -> None:
         shutil.rmtree(p)
 
 
+def _main_checkout(root: Path) -> Path | None:
+    """The main checkout of root's repository: the first entry of
+    `git worktree list --porcelain`, or None when git refuses."""
+    rc, out = proc.sh(["git", "-C", root, "worktree", "list", "--porcelain"])
+    if rc != 0:
+        return None
+    for line in out.splitlines():
+        if line.startswith("worktree "):
+            p = Path(line[len("worktree "):])
+            return p if p.is_dir() else None
+    return None
+
+
 def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
     """Worktree of <ref> with orig/ and the tool dirs linked in.
 
-    The spec's unknown was whether wibo accepts compiling through symlinked
-    paths, so the gate TRIES a trial compile first and falls back to copying
-    build/tools + build/compilers (~400MB) only if it rejects them. The mode
-    and trial log land in the evidence dir either way.
+    On darwin, a qualified warm source at <ref>'s commit seeds the tree
+    through the _clone_warm path; refusals land in worktree-trial.txt and
+    lane 1 then builds the base tree the hard way.
+
+    Without a cloned state the spec's unknown still decides the mode: whether
+    wibo accepts compiling through symlinked paths, so the gate TRIES a trial
+    compile first and falls back to copying build/tools + build/compilers
+    (~400MB) only if it rejects them. The mode and trial log land in the
+    evidence dir either way.
     """
     if (root / DUMP).exists():
         validate_dump(root / DUMP)
@@ -640,6 +677,30 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
                          ("build/tools", root / "build/tools"),
                          ("build/compilers", root / "build/compilers")):
         _link_tree(target, wt / link)
+
+    base_sha = _resolve_sha(ref, root)
+    notes: list[str] = []
+    warm_src = None
+    main_root = _main_checkout(root)
+    if base_sha and main_root is not None:
+        if sys.platform == "darwin":
+            warm_src, refused = _try_clone_warm(wt, main_root, base_sha)
+            notes += [f"warm clone refused {line}" for line in refused]
+        else:
+            notes.append("warm clone: darwin/APFS only; skipped on this platform")
+    if warm_src is not None:
+        notes.insert(0, f"warm clone: cloned from {warm_src} at base {base_sha}")
+        rc, out = proc.sh([sys.executable, "configure.py"], cwd=wt)
+        if rc != 0:
+            cleanup_worktree(wt, parent)
+            sys.exit(f"gate: configure.py failed in the cloned base "
+                     f"worktree:\n{out[-2000:]}")
+        (ev / "worktree-trial.txt").write_text(
+            "mode: warm-clone\n" + "\n".join(notes) + f"\n\n$ configure.py\n{out}\n",
+            encoding="utf-8", newline="")
+        return wt, parent, "warm-clone"
+    if not notes:
+        notes.append(f"warm clone: no candidate at base {base_sha or ref}")
 
     def trial() -> tuple[int, str]:
         # First-pass build.ninja has no compile edges until dtk dol split
@@ -682,7 +743,9 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
             cleanup_worktree(wt, parent)
             sys.exit(f"gate: trial compile failed in the worktree even in "
                      f"copy mode:\n{log2}")
-    (ev / "worktree-trial.txt").write_text(f"mode: {mode}\n\n{log}\n", encoding="utf-8", newline="")
+    (ev / "worktree-trial.txt").write_text(
+        f"mode: {mode}\n" + "\n".join(notes) + f"\n\n{log}\n",
+        encoding="utf-8", newline="")
     return wt, parent, mode
 
 
