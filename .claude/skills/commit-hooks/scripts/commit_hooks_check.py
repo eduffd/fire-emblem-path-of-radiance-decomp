@@ -71,7 +71,7 @@ LAYERS = ("order", "driver", "traces", "mutations", "live")
 
 
 def _mk_parse():
-    # commits.py:97-98, 115-127: last trailer wins.
+    # commits.py:105-106, 123-135: last trailer wins.
     pass_rx = re.compile(r"^Verdict: pass \((.+)\)\s*$")
     wip_rx = re.compile(r"^Verdict: wip (.+)\s*$")
 
@@ -277,74 +277,78 @@ def _spec_merge(base_rows, ours_rows, theirs_rows, ours_is_trunk, argv_len=5):
 def model_hook(s, kind, eq, head_pass):
     """The commit-msg lane chain, transcribed. s keys: staged
     (frozenset of DEC/BUILD/CITE/PIN/NEVER), dec_shape, pin, naming,
-    evidence, cite_ok, dirty, untracked, machine, lanes. kind in
+    evidence, cite_ok, dirty, untracked, machine, lanes, lane (a lane
+    mismatch predicate holds), merge (the merge exemption holds). kind in
     pass/wip/none; eq: the incoming message rstrip-equals HEAD's;
     head_pass: HEAD's message parses as pass. Returns (exit, lane)."""
     staged = s["staged"]
-    # commits.py:617-631
+    # commits.py:738-752
     if "NEVER" in staged:
         return 1, "never"
-    # commits.py:588-604: the fold guard fires on every commit (before
+    # commits.py:613-638: the fold guard fires on every commit (before
     # the build-input early return), not only amends.
     if head_pass and eq and staged:
         return 1, "fold"
-    # commits.py:647-703
+    # commits.py:768-824
     if "DEC" in staged:
         cite_errs = not s["cite_ok"]
         if s["dec_shape"] in ("rewrite-valid", "rewrite-invalid"):
             errs = [] if s["dec_shape"] == "rewrite-valid" else ["field"]
             if cite_errs:
                 errs.append("cite")
-            # commits.py:674-694, the one-time repair path
+            # commits.py:795-815, the one-time repair path
             if errs:
                 return 1, "decisions"
         elif s["dec_shape"] == "append-bad":
-            # commits.py:696-700, field errors on added rows only
+            # commits.py:816-821, field errors on added rows only
             return 1, "decisions"
         if cite_errs:
-            # commits.py:701-703
+            # commits.py:822-824
             return 1, "decisions"
-    # commits.py:705-706, the build-input early return
+    # commits.py:826-827, the build-input early return
     if "BUILD" not in staged:
         return 0, "allow-docs"
-    # commits.py:708-713
+    # commits.py:829-844
     if kind == "none":
         return 1, "silence"
-    # commits.py:723-755; staged_pin_move (334-344) returns None for a
+    # commits.py:854-886; staged_pin_move (371-381) returns None for a
     # same-text re-add, so pin "same" is no move.
     move = s["pin"] if s["pin"] in ("valid", "delete", "dead") else None
     if move is not None:
-        # commits.py:725-731
+        # commits.py:856-862
         if move == "delete":
             return 1, "pin-delete"
-        # commits.py:732-737
+        # commits.py:863-868
         if move == "dead":
             return 1, "pin-dead"
-        # commits.py:740-747, judged before the naming lane
+        # commits.py:871-878, judged before the naming lane
         if kind == "wip":
             return 1, "pin-wip"
-        # commits.py:748-751
+        # commits.py:879-882
         if not s["naming"]:
             return 1, "pin-naming"
-        # commits.py:752-755
+        # commits.py:883-886
         if not s["evidence"]:
             return 1, "pin-evidence"
-    # commits.py:757-772
+    # commits.py:708-725, 888-894
+    if s.get("lane") and not s.get("merge"):
+        return 1, "lane"
+    # commits.py:896-911
     if kind == "wip":
         if s["dirty"] or s["untracked"]:
-            # commits.py:761, identity_error
+            # commits.py:900, identity_error
             return 1, "identity"
         return 0, "allow-wip"
-    # commits.py:774-775, the build-absent skip
+    # commits.py:913-914, the build-absent skip
     if s["machine"] == "dumpless":
         return 0, "skip-ci"
     if s["dirty"] or s["untracked"]:
-        # commits.py:776-779, verify_pass_claim -> identity_error
+        # commits.py:915-918, verify_pass_claim -> identity_error
         return 1, "identity"
     if not s["lanes"]:
-        # commits.py:780-784
+        # commits.py:919-923
         return 1, "lanes"
-    # commits.py:785-787
+    # commits.py:924-926
     return 0, "allow-pass"
 
 
@@ -353,7 +357,8 @@ def spec_hook(s, kind, eq, head_pass):
     guard conditions and the verdict is the first true lane in the
     documented precedence (extraction report section 2: never-stage ->
     fold -> DECISIONS staged-log -> build-input early return -> verdict
-    parse -> pin lanes -> wip/pass body)."""
+    parse -> pin lanes -> lane guard (merge-exempt commits aside) ->
+    wip/pass body)."""
     staged = s["staged"]
     build = "BUILD" in staged
     if "NEVER" in staged:
@@ -370,7 +375,7 @@ def spec_hook(s, kind, eq, head_pass):
         return 1, "decisions"
     # the build-input early return sits before the verdict parse, so
     # the wip and pass bodies are only reachable for build-input
-    # commits (commits.py:705-706)
+    # commits (commits.py:826-827)
     if not build:
         return 0, "allow-docs"
     if kind == "none":
@@ -386,6 +391,9 @@ def spec_hook(s, kind, eq, head_pass):
         return 1, "pin-naming"
     if move is not None and not s["evidence"]:
         return 1, "pin-evidence"
+    # commits.py:708-725, 888-894
+    if s.get("lane") and not s.get("merge"):
+        return 1, "lane"
     if kind == "wip":
         if s["dirty"] or s["untracked"]:
             return 1, "identity"
@@ -409,7 +417,8 @@ def _hook_states(relevant_only=False):
     pin move is judged); cite_ok (when DEC or CITE staged); dirty;
     untracked; message kind in pass / wip / none; message-equals-HEAD;
     machine in build / dumpless; CI lanes green/red (pass on a build
-    machine); HEAD parses pass."""
+    machine); lane (a lane mismatch predicate holds); merge (the merge
+    exemption holds); HEAD parses pass."""
     tags = ("DEC", "BUILD", "CITE", "PIN", "NEVER")
     for mask in range(32):
         staged = frozenset(t for i, t in enumerate(tags) if mask >> i & 1)
@@ -447,20 +456,33 @@ def _hook_states(relevant_only=False):
                                                         and machine == "build")
                                                     else (True,))
                                                 for lanes in lanes_opts:
-                                                    for hp in (False, True):
-                                                        yield (
-                                                            {"staged": staged,
-                                                             "dec_shape": dec,
-                                                             "pin": pin,
-                                                             "naming": naming,
-                                                             "evidence": ev,
-                                                             "cite_ok": cite,
-                                                             "dirty": dirty,
-                                                             "untracked": unt,
-                                                             "machine":
-                                                                 machine,
-                                                             "lanes": lanes},
-                                                            kind, eq, hp)
+                                                    lane_opts = (
+                                                        (False, True)
+                                                        if "BUILD" in staged
+                                                        and kind in ("pass",
+                                                                     "wip")
+                                                        else (False,))
+                                                    for lane in lane_opts:
+                                                        merge_opts = (
+                                                            (False, True)
+                                                            if lane else
+                                                            (False,))
+                                                        for merge in merge_opts:
+                                                            for hp in (False, True):
+                                                                yield (
+                                                                    {"staged": staged,
+                                                                     "dec_shape": dec,
+                                                                     "pin": pin,
+                                                                     "naming": naming,
+                                                                     "evidence": ev,
+                                                                     "cite_ok": cite,
+                                                                     "dirty": dirty,
+                                                                     "untracked": unt,
+                                                                     "machine": machine,
+                                                                     "lanes": lanes,
+                                                                     "lane": lane,
+                                                                     "merge": merge},
+                                                                    kind, eq, hp)
 
 
 # ---- the bounded merge pipeline: driver -> merge-commit hook ->
@@ -535,6 +557,8 @@ def _model_pipeline(n, kt, ko, flavor, both_sides, msg_pass, ours_is_trunk):
     shape = ("append" if merged[:len(head_log)] == head_log
              else "rewrite-valid")
     staged = frozenset(["DEC"]) | (frozenset(["CITE"]) if doc else frozenset())
+    if msg_pass:
+        staged = staged | {"BUILD"}
     texts = {}
     if doc:
         texts["docs/side.md"] = doc
@@ -548,7 +572,7 @@ def _model_pipeline(n, kt, ko, flavor, both_sides, msg_pass, ours_is_trunk):
     state = {"staged": staged, "dec_shape": shape, "pin": None,
              "naming": True, "evidence": True, "cite_ok": cite_ok,
              "dirty": False, "untracked": False, "machine": "build",
-             "lanes": True}
+             "lanes": True, "lane": True, "merge": True}
     exitv, lane = model_hook(state, "pass" if msg_pass else "none",
                              False, False)
     if exitv:
@@ -573,11 +597,14 @@ def _model_pipeline(n, kt, ko, flavor, both_sides, msg_pass, ours_is_trunk):
     # message differs, the fold guard steps aside, and the hook judges
     # the amended tree; any other HEAD keeps --no-edit
     # (decisions.py:892-917). DECISIONS is not staged, so the hook's
-    # DECISIONS citation scan is gated off (commits.py:647).
-    amend_state = {"staged": frozenset(["CITE"]), "dec_shape": None,
+    # DECISIONS citation scan is gated off (commits.py:768).
+    amend_staged = (frozenset(["CITE", "BUILD"]) if msg_pass
+                    else frozenset(["CITE"]))
+    amend_state = {"staged": amend_staged, "dec_shape": None,
                    "pin": None, "naming": True, "evidence": True,
                    "cite_ok": True, "dirty": False, "untracked": False,
-                   "machine": "build", "lanes": True}
+                   "machine": "build", "lanes": True,
+                   "lane": True, "merge": True}
     if msg_pass:
         exitv, lane = model_hook(amend_state, "pass", False, True)
     else:
@@ -805,12 +832,12 @@ def _lifecycle_step(st, event):
         s["shifts"] = False
         return s, 0, "amended"
     if event == "post-rewrite":
-        # commits.py:921-954: detection only, always exit 0
+        # commits.py:1076-1109: detection only, always exit 0
         return st, 0, "detection-only"
     if event == "land-pick":
         if staged or s["dirty"] or s["in_merge"]:
             return st, 1, "land-preflight"
-        # commits.py:845-874: cherry-pick -n then a FRESH `git commit
+        # commits.py:929-1017: cherry-pick -n then a FRESH `git commit
         # -F`; the replayed message differs from HEAD's in every
         # generated history, so the hook call never carries eq=True.
         # land never amends (lesson 37).
@@ -852,7 +879,7 @@ def _is_ancestor(graph, old, new):
 
 
 def _model_rewrite_damage(graph, old, new, upstream):
-    # commits.py:912-955: dropped = reachable old not new; a
+    # commits.py:1032-1073: dropped = reachable old not new; a
     # patch-id-preserving replay is not damage; counted only when
     # reachable from upstream or carrying pass. A dropped merge whose
     # parent set matches a kept merge carrying the merge-post marker
@@ -881,7 +908,7 @@ def _model_rewrite_damage(graph, old, new, upstream):
 
 
 def _model_pre_push(graph, lines):
-    # commits.py:957-996: creation skipped; deletion judged history-wide
+    # commits.py:1112-1151: creation skipped; deletion judged history-wide
     # by pass trailers alone; FF untouched; non-FF via rewrite_damage
     # with no upstream.
     refused = []
@@ -902,7 +929,7 @@ def _model_pre_push(graph, lines):
 
 
 def _model_merge_verdict(range_commits):
-    # commits.py:1098-1124: first-parent walk of a merge's range.
+    # commits.py:1242-1289: first-parent walk of a merge's range.
     total = verified = 0
     for is_build, msg in range_commits:
         if not is_build:
@@ -919,7 +946,7 @@ def _model_merge_verdict(range_commits):
 
 
 def _model_land(hook_allows, subject_matches, pre_head):
-    # commits.py:845-874: cherry-pick -n (assumed to apply), the real
+    # commits.py:929-1017: cherry-pick -n (assumed to apply), the real
     # commit-msg hook at the fresh `git commit -F`, subject verify.
     # There is no amend anywhere in the transition (lesson 37): the
     # only way HEAD moves is a fresh commit or the reset --hard
@@ -954,8 +981,9 @@ def _run_order(deep, report):
                 f"dec={s['dec_shape']} pin={s['pin']} naming={s['naming']} "
                 f"evidence={s['evidence']} cite_ok={s['cite_ok']} "
                 f"dirty={s['dirty']} untracked={s['untracked']} "
-                f"machine={s['machine']} lanes={s['lanes']} kind={kind} "
-                f"eq={eq} head_pass={hp}: spec {want}, model {got}")
+                f"machine={s['machine']} lanes={s['lanes']} lane={s['lane']} "
+                f"kind={kind} eq={eq} head_pass={hp}: spec {want}, "
+                f"model {got}")
             if len(report) >= 4:
                 return (f"disagreement at state {n_states}", False, {})
     facts = {"hook_states": n_states}
@@ -989,12 +1017,17 @@ def _run_order(deep, report):
                 and lane == "pin-naming"):
             inv_fail.append(
                 "naming lane answered before the wip lane")
+        if (s["lane"] and not s["merge"] and build
+                and kind in ("pass", "wip") and exitv == 0):
+            inv_fail.append("lane mismatch allowed on a build-input commit")
+        if s["lane"] and s["merge"] and lane == "lane":
+            inv_fail.append("merge-exempt commit refused by the lane guard")
         if len(inv_fail) > 3:
             break
     if inv_fail:
         report.extend(inv_fail[:4])
         return (f"{n_states} states, invariant failure", False, facts)
-    facts["lane_invariants"] = 8
+    facts["lane_invariants"] = 10
 
     # bounded event interleaving
     seeds = [_lifecycle_seed("plain-pass"), _lifecycle_seed("plain-wip"),
@@ -1017,7 +1050,7 @@ def _run_order(deep, report):
                         report.append(
                             "post-rewrite changed the state or exited "
                             "nonzero: it is detection-only "
-                            "(commits.py:921-954)")
+                            "(commits.py:1076-1109)")
                         return (f"post-rewrite violated at depth {depth}",
                                 False, facts)
                 if note in ("refused", "git-refuses-amend"):
@@ -1349,6 +1382,26 @@ def _run_traces(deep, report):
     check("pin-pass-happy",
           model_hook(st(staged={"BUILD", "PIN"}, pin="valid"), "pass",
                      False, False) == (0, "allow-pass"))
+    # T3b lane/branch guard
+    check("lane-mismatch-refused",
+          model_hook(st(staged={"BUILD"}, lane=True), "pass", False, False)
+          == (1, "lane"))
+    check("lane-wip-dumpless-refused",
+          model_hook(st(staged={"BUILD"}, lane=True, machine="dumpless"),
+                     "wip", False, False) == (1, "lane"))
+    check("lane-exempt-docs-only",
+          model_hook(st(staged={"DEC"}, lane=True), "none", False, False)
+          == (0, "allow-docs"))
+    check("lane-exempt-match-allowed",
+          model_hook(st(staged={"BUILD"}, lane=False), "pass", False, False)
+          == (0, "allow-pass"))
+    check("pin-naming-before-lane",
+          model_hook(st(staged={"BUILD", "PIN"}, pin="valid", naming=False,
+                        lane=True), "pass", False, False)
+          == (1, "pin-naming"))
+    check("merge-amend-lane-exempt",
+          model_hook(st(staged={"BUILD"}, lane=True, merge=True), "pass",
+                     False, True) == (0, "allow-pass"))
     # T4 truncation takes the repair path
     check("truncation-refused",
           model_hook(st(staged={"DEC", "CITE"}, dec_shape="rewrite-invalid",
@@ -1496,12 +1549,18 @@ _MUTATIONS = (
     ("silence-allowed",
      '\n    if kind == "none":\n        return 1, "silence"',
      '\n    if False:\n        return 1, "silence"', "order"),
+    ("lane-guard-dropped",
+     '    if s.get("lane") and not s.get("merge"):\n        return 1, "lane"',
+     '    if False:\n        return 1, "lane"', "order"),
+    ("merge-exempt-dropped",
+     '    if s.get("lane") and not s.get("merge"):\n        return 1, "lane"',
+     '    if s.get("lane"):\n        return 1, "lane"', "order"),
     ("identity-wip-skip",
      '    if kind == "wip":\n        if s["dirty"] or s["untracked"]:\n'
-     '            # commits.py:761, identity_error\n'
+     '            # commits.py:900, identity_error\n'
      '            return 1, "identity"',
      '    if kind == "wip":\n        if False:\n'
-     '            # commits.py:761, identity_error\n'
+     '            # commits.py:900, identity_error\n'
      '            return 1, "identity"', "order"),
     ("wip-pin-lane-deleted",
      '            return 1, "pin-wip"', '            pass', "order"),
@@ -1713,6 +1772,32 @@ _ANCHORS = (
     ("tools/fe9/commits.py", 'fold_amend_error(root, '
      'Path(msg_file).open(encoding="utf-8", newline="").read())',
      "fold runs on every commit"),
+    ("tools/fe9/commits.py", "DECISIONS row 2238: a lane's land commit ran "
+     "on main", "lane guard cites row 2238"),
+    ("tools/fe9/commits.py", 'cd .claude/worktrees/{lane} &&',
+     "lane guard prints the worktree cd fix"),
+    ("tools/fe9/commits.py", '"symbolic-ref", "--short", "HEAD"',
+     "lane guard reads HEAD's branch"),
+    ("tools/fe9/commits.py", '"MERGE_HEAD").returncode == 0',
+     "merge exemption checks MERGE_HEAD"),
+    ("tools/fe9/commits.py", 'def merge_exempt(root: Path, message: str) -> bool:',
+     "merge exemption owner"),
+    ("tools/fe9/commits.py", '"HEAD^2").returncode != 0',
+     "merge-amend exemption checks HEAD^2"),
+    ("tools/fe9/commits.py",
+     'return msg == head_msg or msg == head_msg + "\\n" + '
+     'decisions._MERGE_POST_MARKER',
+     "merge-amend exemption matches HEAD's message or the marker"),
+    ("tools/fe9/commits.py", 'if not merge_exempt(root, message):',
+     "lane guard consults the merge exemption"),
+    ("tools/fe9/commits.py", 'return ("build-input commit names lane "',
+     "lane refusal prints no duplicate hook prefix"),
+    ("tools/fe9/commits.py", '_CITE_COORD_SUBJECT.match(subject)',
+     "lane guard exempts cite/coordination subjects"),
+    ("tools/fe9/commits.py", 'def lane_names(message: str)',
+     "lane guard grammar owner"),
+    ("tools/fe9/commits.py", 'def lane_branch_error(message: str, branch: str)',
+     "lane guard refusal owner"),
     ("tools/fe9/commits.py", 'pure_append = (len(lines) >= len(hlines)',
      "DECISIONS pure-append test"),
     ("tools/fe9/commits.py", 'if not build_inputs:',
@@ -1784,7 +1869,7 @@ def _run_live(deep, report):
     missing = [h for h in _HOOK_ENTRIES if not (hooks_dir / h).is_file()]
     if missing:
         report.append(f".githooks lacks {', '.join(missing)}: the guard "
-                      "set is all-or-nothing (commits.py:1010-1016)")
+                      "set is all-or-nothing (commits.py:1165-1171)")
     else:
         for hook, needles in _HOOK_ENTRIES.items():
             text = (hooks_dir / hook).open(encoding="utf-8", newline="").read()
@@ -1804,7 +1889,7 @@ def _run_live(deep, report):
     facts["driver"] = "set" if "merge-driver" in drv else "(unset)"
     if hp == ".githooks" and "merge-driver" not in drv:
         report.append("hooks on, driver off: the state hooks_installed "
-                      "cannot report (commits.py:1131-1134) is live on "
+                      "cannot report (commits.py:1295-1299) is live on "
                       "this machine")
     if hp != ".githooks":
         report.append(f"core.hooksPath is {hp!r}, not .githooks: the "
@@ -1877,7 +1962,7 @@ def _findings(facts):
             "whose moved-side citation points at the wrong row "
             "(amended-mispointed): rot lands silently through "
             "merge_post, whose amend never stages DECISIONS.tsv, so "
-            "the hook's citation scan is gated off (commits.py:647). "
+            "the hook's citation scan is gated off (commits.py:768). "
             "The model and the identity spec agree on every one of "
             "these, so this is a contract violation, not a modeling "
             "error: classify before touching anything.")

@@ -32,6 +32,15 @@ The refusals beyond the trailer grammar, all named with their fix:
     detection is the observable shape only; an amend with an edited
     message is the post-rewrite guard's net instead. Amending a wip or
     trailer-less HEAD stays legal
+  - the lane/branch refusal: a build-input commit whose message names a
+    lane (closed grammar: fleet/<lane>, lane <lane>, land(<lane>),
+    (<wave> lane <lane>)) must run on fleet/<lane>; otherwise it is
+    refused naming DECISIONS row 2238 and printing the
+    cd .claude/worktrees/<lane> && fix (row 2238: a bash cwd reset ran a
+    lane's land commit on main; merges 91a3bc6a and 83c9b199 ran lanes on
+    sibling branches). Merge commits, including the merge_post amend that
+    re-enters commit-msg after MERGE_HEAD is deleted, cite/coordination
+    commits, and commits naming no lane stay allowed
   - a commit whose staged diff moves config/GFEE01/build.sha1 is judged
     by pin lanes that run before the wip/pass split and before the
     ninja-or-build-absent skip: pure git and text, so a machine that
@@ -628,6 +637,94 @@ def fold_amend_error(root: Path, message: str) -> str | None:
             "recover HEAD")
 
 
+_LANE_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9-]*")
+_Q_TOKEN = re.compile(r"[Qq]\d+")
+_FLEET_LANE = re.compile(r"(?<![\w./-])fleet/([A-Za-z0-9-]+)")
+_LAND_LANE = re.compile(r"(?<![\w./-])land\(([A-Za-z0-9-]+)\)")
+_LANE_MENTION = re.compile(
+    r"(?<![\w./-])(?:([Ff][Ii][Ee][Dd]-\d+)\s+)?"
+    r"(?:wave(?:[-\s]?\d+)?\s+)?lane\s+([A-Za-z][A-Za-z0-9-]*)")
+_CITE_COORD_SUBJECT = re.compile(r"(?i)^(?:cite|coord|coordination)\b")
+
+
+def _lane_ok(token: str) -> bool:
+    """Closed lane token: a letter start, alphanumerics and hyphens, and
+    at least one digit and one hyphen, so prose words never name a lane."""
+    return bool(_LANE_TOKEN.fullmatch(token)
+                and re.search(r"\d", token) and "-" in token)
+
+
+def _lane_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def lane_name(token: str) -> str:
+    """Canonical lane branch/worktree name: lowercase, with a batch
+    prefix joined (`FIED-22-Q380` -> `fied22-q380`)."""
+    return re.sub(r"^fied-(\d+)-", r"fied\1-", token.lower())
+
+
+def lane_names(message: str) -> list[str]:
+    """Lanes the message names under the closed grammar, in message
+    order: fleet/<lane>, land(<lane>), lane <lane>, and the wave form
+    (`(wave-99 lane FIED-22-Q380)` or `(FIED-22 wave-99 lane Q381)`)."""
+    tokens = []
+    for rx in (_FLEET_LANE, _LAND_LANE):
+        for m in rx.finditer(message):
+            if _lane_ok(m.group(1)):
+                tokens.append(m.group(1))
+    for m in _LANE_MENTION.finditer(message):
+        batch, token = m.group(1), m.group(2)
+        if batch and _Q_TOKEN.fullmatch(token):
+            token = f"{batch}-{token}"
+        if _lane_ok(token):
+            tokens.append(token)
+    return list(dict.fromkeys(tokens))
+
+
+def lane_branch_error(message: str, branch: str) -> str | None:
+    """A build-input commit naming lane X belongs on fleet/X. Cite and
+    coordination commits are exempt. branch is HEAD's short ref, or ""
+    when detached. Returns the refusal naming row 2238 and the worktree
+    cd fix, or None when every named lane matches the branch."""
+    subject = message.splitlines()[0] if message.splitlines() else ""
+    if _CITE_COORD_SUBJECT.match(subject):
+        return None
+    for token in lane_names(message):
+        lane = lane_name(token)
+        expected = f"fleet/{lane}"
+        if branch.startswith("fleet/") \
+                and _lane_key(branch[6:]) == _lane_key(lane):
+            continue
+        return ("build-input commit names lane "
+                f"{lane}, but HEAD is {branch or 'detached'}, not "
+                f"{expected}\n"
+                "    DECISIONS row 2238: a lane's land commit ran on main "
+                "after a bash cwd reset\n"
+                f"    fix: cd .claude/worktrees/{lane} && ...")
+    return None
+
+
+def merge_exempt(root: Path, message: str) -> bool:
+    """Merge commits stay exempt from the lane guard, including the amend
+    merge_post runs after deleting MERGE_HEAD (git refuses --amend while
+    it exists): HEAD still has two parents (HEAD^2), and the amend keeps
+    HEAD's message or appends the merge-post marker line. An amend has no
+    exported flag to hooks (see fold_amend_error), so the shape is
+    observable only; a fresh lane commit after a merge carries a
+    different message and stays judged."""
+    if proc.git(root, "rev-parse", "-q", "--verify",
+                "MERGE_HEAD").returncode == 0:
+        return True
+    if proc.git(root, "rev-parse", "-q", "--verify",
+                "HEAD^2").returncode != 0:
+        return False
+    head_msg = proc.git(root, "log", "-1", "--format=%B",
+                        "HEAD").stdout.rstrip("\n")
+    msg = message.rstrip("\n")
+    return msg == head_msg or msg == head_msg + "\n" + decisions._MERGE_POST_MARKER
+
+
 def hook(root: Path, msg_file: str) -> int:
     """commit-msg entry. Returns 0 to allow, 1 to reject (message names the
     fix). The never-stage, DECISIONS, and pin checks are pure git and text
@@ -784,6 +881,14 @@ def hook(root: Path, msg_file: str) -> int:
             print(f"commit-msg hook: {err}", file=sys.stderr)
             return 1
         err = pin_evidence_error(root, detail, new_sha)
+        if err:
+            print(f"commit-msg hook: {err}", file=sys.stderr)
+            return 1
+
+    if not merge_exempt(root, message):
+        r = proc.git(root, "symbolic-ref", "--short", "HEAD")
+        err = lane_branch_error(message,
+                                r.stdout.strip() if r.returncode == 0 else "")
         if err:
             print(f"commit-msg hook: {err}", file=sys.stderr)
             return 1
