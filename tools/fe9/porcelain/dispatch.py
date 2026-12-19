@@ -24,7 +24,7 @@ import re
 import sys
 from pathlib import Path
 
-from tools.fe9 import answer, census, cli, decisions, fleet, worktree
+from tools.fe9 import answer, census, cli, decisions, fleet, proc
 from tools.fe9.model import parse
 from tools.fe9.model.policy import PolicyError, Routes, backend_slots
 from tools.fe9.porcelain import state
@@ -157,7 +157,7 @@ def render_header(root: Path, lane: str, o: dict, fields: dict,
     path = root / ".fe9-worktree.json"
     rec = (json.loads(path.open(encoding="utf-8", newline="").read())
            if path.exists() else {})
-    rc, branch = worktree.sh(["git", "-C", str(root), "rev-parse",
+    rc, branch = proc.sh(["git", "-C", str(root), "rev-parse",
                               "--abbrev-ref", "HEAD"])
     if rc != 0 or not branch:
         branch = rec.get("branch", "unrecorded")
