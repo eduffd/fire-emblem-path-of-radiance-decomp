@@ -241,7 +241,7 @@ def run(root: Path, *, until: str | None = None, json_out: bool = False,
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ap = cli.parser("next", __doc__.splitlines()[0])
+    ap = cli.parser("porcelain.next", __doc__.splitlines()[0])
     ap.add_argument("--until", metavar="N|red",
                     help="stop after N offers ('red' = the policy cap)")
     ap.add_argument("--json", action="store_true",

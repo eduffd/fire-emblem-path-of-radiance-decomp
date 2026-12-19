@@ -7,13 +7,7 @@ in the repo agrees on that one verdict.
 ## Surfaces
 
 - `.claude/skills/verify/scripts/dol_check.py --relink` is the only
-  accept verdict. It removes only `build/GFEE01/config.json`, relinks,
-  and byte-compares against the dump allowing exactly the
-  `documented_diffs` set in `config/GFEE01/units.toml` (data; currently
-  empty). After the compare it also prints per-unit fuzzy-match health
-  (registered units by measure class with their verdict, stale-report
-  warnings, parked/auto units by design) — an evidence channel, not a
-  second verdict.
+  accept verdict; evidence lands in `.verify/`.
   <!-- docgen:documented-deltas:start -->
   Currently documented: none — the relinked DOL is byte-identical with 0
   differing bytes (the THPAudio partial-byte delta was resolved and its
@@ -21,36 +15,17 @@ in the repo agrees on that one verdict.
   hand-maintained while the set is empty: docgen skips the slot instead of
   emitting an empty list.
   <!-- docgen:documented-deltas:end -->
-  Evidence lands in `.verify/`.
-- `config/GFEE01/build.sha1` is the seal. Bare `ninja` runs a CHECK edge
-  against it on every build, and the edge has two halves with one fix
-  line each: the pin compare (drift since the seal: relink, then re-seal
-  with `python3 -m tools.fe9.seal`), and the identity half, which reads
-  no pin and compares the linked DOL's loaded image to
-  `orig/GFEE01/sys/main.dol` through `documented_diffs` (its fix names
-  `python3 -m tools.fe9.worktree provision --dol <file>`, never
-  re-seal). The commit hook binds any pin move to a row that commit
-  adds plus a cited record slot naming the same value.
-- `python3 -m tools.fe9.gate --base <ref>` runs the eleven lanes as code,
-  including the staging lane (lane 11). The vacuous-pass guard
-  (`Lane.observed`) is lane-wide: a PASS with nothing observed is a named
-  FAIL on every lane. Lane 7 is the coverage-delta lane; with no build
-  inputs changed vs the base it is a recorded SKIPPED, never a silent
-  pass.
+- `config/GFEE01/build.sha1` is the seal; bare `ninja` runs the CHECK
+  edge against it, and a drift names its fix.
+- `python3 -m tools.fe9.gate --base <ref>` runs the lanes as code.
   <!-- docgen:gate-evidence-dir:start -->
   Evidence to `.verify/gate-<name>-<timestamp>/`.
   <!-- docgen:gate-evidence-dir:end -->
-- CI (`.github/workflows/ci.yml`) re-runs the same relink probe natively
-  on the self-hosted ARM64 runner host on every push/PR touching build
-  inputs (wibo+mwcc through host FEX-Emu via the `build/tools/wibo`
-  wrapper; no container pull). The green check
-  is a reviewer, not a second kind of verdict.
+- CI (`.github/workflows/ci.yml`) re-runs the relink probe on the
+  self-hosted ARM64 runners; the green check is a reviewer, not a second
+  kind of verdict.
 
 ### o2dol comparison
-
-`tools/o2dol.py` hunts compiler flags by diffing a trial object against
-the DOL; the relink probe above stays the only accept verdict. Its
-comparison behavior, from the tool:
 
 <!-- docgen:o2dol-behavior:start -->
 o2dol masks relocation fields on both sides before comparing:
@@ -61,15 +36,11 @@ o2dol masks relocation fields on both sides before comparing:
 
 ## How to verify live
 
-1. `dol_check.py --relink` on an unchanged tree: PASS — with the
-   documented-delta set empty, the verdict names the loaded image, both
-   sha1s, and the trailing-data disposition (`0 differing bytes of
-   <loaded size>`; the sha1s differ only by the original's trailing
-   bytes outside the image), and no documented-byte lines.
+1. `dol_check.py --relink` on an unchanged tree: PASS with 0 differing
+   bytes of the loaded image and no documented-byte lines.
 2. `python3 -m tools.fe9.gate --base <last-verified-sha>`: VERDICT PASS.
    With no build inputs changed vs the base, lane 7 is a recorded
-   SKIPPED (never a silent pass) — 10 PASS + 1 SKIPPED; with build
-   inputs changed, 11/11 PASS.
+   SKIPPED (10 PASS + 1 SKIPPED); with build inputs changed, 11/11 PASS.
 
 ## Known history
 

@@ -84,7 +84,7 @@ def run(root: Path, reason: str) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ap = cli.parser("bank", __doc__.splitlines()[0])
+    ap = cli.parser("porcelain.bank", __doc__.splitlines()[0])
     ap.add_argument("--reason", required=True,
                     help="why the session stopped here (goes in the "
                          "salvage subject)")

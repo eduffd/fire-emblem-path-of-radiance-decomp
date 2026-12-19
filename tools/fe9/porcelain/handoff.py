@@ -129,7 +129,7 @@ def run(root: Path, base: str = "main", *, json_out: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ap = cli.parser("handoff", __doc__.splitlines()[0])
+    ap = cli.parser("porcelain.handoff", __doc__.splitlines()[0])
     ap.add_argument("base", nargs="?", default="main",
                     help="git ref to range from (default: main)")
     ap.add_argument("--json", action="store_true",

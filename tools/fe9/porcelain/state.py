@@ -263,7 +263,7 @@ def run(root: Path, query: str, *, json_out: bool = False,
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ap = cli.parser("state", __doc__.splitlines()[0])
+    ap = cli.parser("porcelain.state", __doc__.splitlines()[0])
     ap.add_argument("target", metavar="NAME|VMA|SYMBOL|gap:N",
                     help="the dispatch target to resolve")
     ap.add_argument("--json", action="store_true",

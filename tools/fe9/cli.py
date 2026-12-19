@@ -220,15 +220,51 @@ def check_invocations(root: Path = ROOT) -> list[str]:
     return bad
 
 
+def check_help_invocations(root: Path,
+                           printed: list[tuple[str, str]]) -> list[str]:
+    """Every `python3 -m tools.fe9.<name>` a command's --help prints must
+    name a module with a __main__ block; a parser whose prog names a
+    sibling package (state, not porcelain.state) fails naming the module
+    that answers."""
+    legal = {label for label, _ in _commands(root)}
+    pat = re.compile(r"python3 -m (tools\.fe9\.[A-Za-z0-9_.]+)")
+    by_stem: dict[str, list[str]] = {}
+    for label in legal:
+        if not label.startswith("python3 -m "):
+            continue
+        mod = label[len("python3 -m "):]
+        by_stem.setdefault(mod.rsplit(".", 1)[-1], []).append(mod)
+    bad: list[str] = []
+    seen: set[str] = set()
+    for label, text in printed:
+        for m in pat.finditer(text):
+            mod = m.group(1)
+            if mod in seen or f"python3 -m {mod}" in legal:
+                continue
+            seen.add(mod)
+            near = sorted(by_stem.get(mod.rsplit(".", 1)[-1], ()))
+            if near:
+                fix = (f"the command lives at {near[0]}; fix the parser prog "
+                       f"(cli.parser({near[0][len('tools.fe9.'):]!r}))")
+            else:
+                fix = "no such command; fix the printed invocation"
+            bad.append(f"RED  {label} --help prints python3 -m {mod}, "
+                       f"which no module answers - {fix}")
+    return bad
+
+
 def check_help(root: Path = ROOT) -> int:
     """Every command's --help: rc0, non-empty output, no tree change;
     plus the ANSWER_TABLE completeness lane, the import-direction lane,
-    the parser-wiring lane, and the fixtures-wiring lane."""
+    the parser-wiring lane, the fixtures-wiring lane, and the help-printed
+    invocation lane."""
     before = _surface(root)
     bad = []
+    printed: list[tuple[str, str]] = []
     for label, argv in _commands(root):
         r = subprocess.run(argv, cwd=str(root), capture_output=True,
                            text=True, check=False, timeout=60, encoding="utf-8", errors="replace")
+        printed.append((label, r.stdout + r.stderr))
         if r.returncode != 0:
             tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
             bad.append(f"RED  {label} --help exits {r.returncode}: "
@@ -253,7 +289,8 @@ def check_help(root: Path = ROOT) -> int:
     fixtures = check_fixtures_wiring(root)
     for line in fixtures:
         print(line)
-    invocations = check_invocations(root)
+    invocations = check_invocations(root) + check_help_invocations(root,
+                                                                    printed)
     for line in invocations:
         print(line)
     defects = (len(answers) + len(imports) + len(wiring) + len(fixtures)

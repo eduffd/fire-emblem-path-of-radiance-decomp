@@ -94,22 +94,18 @@ and `dol_check.py --relink` still PASSES for the whole tree.
    (`python3 -m tools.fe9.porcelain.next`) into a disjoint slice, e.g. a
    unit-name prefix (`src/game/` vs other prefixes), an address range
    (e.g. `.text` 0x80080000-0x80120000), or a size band (e.g. units
-   400-1500 B). Do not overlap any row in the table above, and never touch
-   the parked units or the known walls listed in the fleet handoff
-   (`gutil_80077A90`, `gutil_80077BAC`, `monster_801F5544`, `fn_800732BC`,
-   `fn_80049D84`'s tail-shape wall is this session's own fight).
+   400-1500 B). Do not overlap any row in the table above. `next` and
+   `python3 -m tools.fe9.porcelain.handoff` derive parked and walled keys
+   from parsed state and never re-offer them — read their excluded list
+   instead of a hand-kept wall list.
 2. Add a row to the table above naming your task key, branch, scope
    (exact prefix/range/band) and status, and commit it on your branch.
 3. Work in your own worktree/branch only; each crewmate's units convert
-   `.s` → `.c` with the splits.txt + configure.py rename, as in the
-   `/match` skill. Conflicts are only expected in `COORDINATION.md`,
+   `.s` → `.c` with the splits.txt + configure.py rename (the matching
+   loop in `CLAUDE.md`). Conflicts are only expected in `COORDINATION.md`,
    `config/GFEE01/splits.txt`, `configure.py` and `symbols.txt`; keep
    them minimal and rebase rather than merge.
 4. Update your row when your scope changes or you hand a unit back.
-5. One row per claim key: update your row's status in place;
-   never append a second row for the same key, and parallel
-   lanes of a wave carry distinct lane-suffixed keys
-   (`FIED-17-PROBE`).
 | FIED-17-PROBE | `fleet/fied17-probe` | Whole-unit asm-to-C conversion of DolphinSDK/THPMovieEngine/fn_8024C97C (parked, 1,184B, .text 0x8024C97C-0x8024CE1C, row 2114); sda21-requires-c-body site spelled in a C body (row-2116 measured scalar-extern mechanism), <=3 spelling rounds + <=3 unit rounds, then park with named mechanism | Ended 2026-12-12 — negative, parked with a refined mechanism (row 2121): the sda21 site is unblocked in C (li + R_PPC_EMB_SDA21 + lwz 4(r3) fires from the unit's own compilation) and the DOL's addis/cmplwi-0xffff sentinel pair is identified as mwcc's dead lowering of '(u32)x == 0xFFFFFFFF'; both 64-entry scans reproduce as 8x8 unrolls with the .74 trick. Residual wall: register-allocation plan — DOL colors 17 callee-saved regs (_savegpr_15, size->r15 pre-a1-death, quad bytes as entry lbz->r26/r27); GC/2.7 allocates 16 (_savegpr_16) under every spelling. Best objdiff 80.49% over three rounds (77.79/76.35/80.49); kit kept as fn_8024C97C_nearmiss.c |
 | FIED-18 | `fleet/fied18-overnight` | Operand-form disposition of the 17 partial units measured 2026-12-12 (16 THP asm-in-C C TUs + fn_802555A0.s): relofix the 12 applicable units (178 dry-run-verified edits) to objdiff-visible byte-exact state; cite fn_80249E3C/fn_8024ADFC as row-2083-class honest negatives; the fn_80253F6C (rows 2098-2101) and fn_8025785C (rows 2109-2120) walls stand; fn_802555A0.s stays parked (row 1208) | Ended 2026-12-12 — 12/12 relofix-applicable units landed byte-exact (+13,444B: share 25.51% -> 26.05%, exact 2,948 -> 2,960), zero variants burned, every bracket relink PASS 0 differing bytes, seal 9d00d7d4 unchanged; fn_80249E3C/fn_8024ADFC cited at rows 2122-2123 as row-2083-class honest negatives (23+51 mappable edits blocked by 4+2 unmappable EMB_SDA21-on-addi sites); the fn_80253F6C (rows 2098-2101) and fn_8025785C (rows 2109-2120) walls stand; fn_802555A0.s stays parked (row 1208, asm fragment outside the C share); remaining C-side shortfall 6,908B over 4 walled units, all named unblock paths measured negative. Post-wave pivot: the strictly open .s pool (monster_801A0F68.s + monster_801A0D64.s, 1,028B) is dispositioned stay-.s by the row-1976 band census (row 2124); the 2 unclaimed .text gaps (3,208B, named functions inside) are triaged at row 2125 as the next lane. Trail: `.audit/fied18-overnight.tsv` |
 | FIED-19-A | `fleet/fied19-gap` | Unclaimed .text gaps (row 2126): gap2 0x800A3A68-0x800A3D08 (672B: fn_800A3A68 296B + fn_800A3B90 376B, symbols.txt rows 2663-2664) then gap1 0x800FE904-0x800FF2EC (2,536B: fn_800FE904 776B + fn_800FEC0C 144B + fn_800FEC9C 824B + fn_800FEFD4 256B + fn_800FF0D4 164B + fn_800FF178 372B, symbols.txt rows 4117-4122) | Ended 2026-12-12 — gate PASS (dtk accepts both gap ranges: configure rc=0, zero rejection signatures, config.json code_size 672, link-graph integration at address position, relink PASS 0 differing bytes with the probe linked; the row-1746 recipe confirmed — Object(Matching,...) line + splits range; splits-only leaves the unit sourceless). fn_800A3B90 376B landed byte-exact (bc21d191, row 2127): the first C claim in the gap; 17 sda21 operands resolved with no placement hints. fn_800A3A68 296B cited negative (row 2128): dance wall — the private .sdata2 magic never unifies with the named global lbl_80369A18 (row 599 mechanic 1); the escape is data-layout surgery on data_803699F8.c, named not taken. fn_800FF0D4 164B cited negative (row 2129): an entry guard mwcc proves redundant + register map off by one, 2 variants. Row 2126's premise corrected (row 2130): five gap1 fns already carry measured w31a parks (rows 1584-1587 + 1589, 14 variants across the qsort family) — not re-burned per lesson 8. Gate row 2131: 11/11 PASS, matched_code +376, 0 regressions across 3,304 common units. Share 26.05% -> 26.07% (653,932B); UNCLAIMED 3,208B -> 2,832B, every remaining byte dispositioned behind a measured wall with a named next lever. Trail: .audit/fied19-overnight.tsv |
