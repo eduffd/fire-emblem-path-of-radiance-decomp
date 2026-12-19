@@ -1,0 +1,15 @@
+{
+  "defect": "a clean lane-1 base build takes zero retries: the retry is bounded to the row-2328 PE-load transient, so any second ninja run is a bug",
+  "fix": "pass6 U1",
+  "wt": "wt",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane1_base_build",
+      "status": "PASS",
+      "detail_contains": [
+        "builds clean in a worktree"
+      ]
+    }
+  ]
+}
