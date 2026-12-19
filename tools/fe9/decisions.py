@@ -57,14 +57,12 @@ Validations (each error names the row or field it came from):
 CLI: `python3 -m tools.fe9.decisions` runs every check against the
 working tree and exits nonzero on errors (warnings print, never fail).
 """
-import os
 import re
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import cli
+from tools.fe9 import cli, proc
 
 DECISIONS = "DECISIONS.tsv"
 LESSONS = "docs/lessons.tsv"
@@ -668,28 +666,8 @@ TRUNK_REFS = ("refs/heads/main", "refs/remotes/origin/main")
 _CITE_SUFFIXES = (".md", ".py", ".toml", ".tsv", ".c", ".h", ".sh", ".yml")
 
 
-def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    # GIT_DIR/GIT_INDEX_FILE inherited from a git hook point at the hook's
-    # own repo; with cwd inside a fixture's throwaway dir, git then treats
-    # that dir as the worktree and stages fixture files into the real
-    # index (the staged docs/note.md sightings, DECISIONS row 787).
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    # Byte-exact capture (issue #150): text mode translates the CRLF
-    # stores' line endings in git's output, and subprocess takes no
-    # newline kwarg (measured TypeError), so capture bytes and decode -
-    # the cite.py:93-96 model. Git speaks UTF-8; the console code page
-    # must not decode its output (the cp1252 incident commits.py:_git
-    # documents applies here too).
-    r = subprocess.run(["git", *args], capture_output=True, cwd=str(root),
-                       check=False, env=env)
-    return subprocess.CompletedProcess(
-        r.args, r.returncode,
-        r.stdout.decode("utf-8", "replace"),
-        r.stderr.decode("utf-8", "replace"))
-
-
 def _git_text(root: Path, *args: str) -> str | None:
-    r = _git(root, *args)
+    r = proc.git(root, *args)
     return r.stdout if r.returncode == 0 else None
 
 
@@ -879,7 +857,7 @@ def merge_fix(root: Path, st: MergeState | None = None) -> list[str]:
         if not p.is_file() or p.open(encoding="utf-8", newline="").read() == expected:
             continue
         p.write_text(expected, encoding="utf-8", newline="")
-        _git(root, "add", rel)
+        proc.git(root, "add", rel)
         rewritten.append(rel)
     return rewritten
 
@@ -953,9 +931,9 @@ def merge_post(root: Path) -> int:
         msg_file.write_text(head_msg.rstrip("\n") + "\n"
                             + _MERGE_POST_MARKER + "\n", encoding="utf-8", newline="")
         edited = True
-        r = _git(root, "commit", "--amend", "-F", str(msg_file), "--quiet")
+        r = proc.git(root, "commit", "--amend", "-F", str(msg_file), "--quiet")
     else:
-        r = _git(root, "commit", "--amend", "--no-edit", "--quiet")
+        r = proc.git(root, "commit", "--amend", "--no-edit", "--quiet")
     if r.returncode != 0:
         if saved is not None:
             merge_head.write_bytes(saved)
@@ -1104,7 +1082,7 @@ def apply_citers(root: Path, rows: tuple[Row, ...]) -> int:
         if new == text:
             continue
         p.write_text(new, encoding="utf-8", newline="")
-        _git(root, "add", rel)
+        proc.git(root, "add", rel)
         written.append(rel)
     for rel in written:
         print(f"dedupe: shifted citations in {rel}")

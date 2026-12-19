@@ -45,7 +45,7 @@ import traceback
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import answer, check, cli, dol, inputs, receipt, report, worktree
+from tools.fe9 import answer, check, cli, dol, inputs, proc, receipt, report, worktree
 from tools.fe9.model import unit as unit_model
 from tools.fe9.model.claim import Disposition
 from tools.fe9.model.language import is_compiled
@@ -54,7 +54,7 @@ from tools.fe9.model.parse import read_splits
 from tools.fe9.model.parse import registered_sources as _registered_sources
 from tools.fe9.model.verdict import SealState, UnitVerdict, seal_of
 
-sh = worktree.sh
+sh = proc.sh
 first_mwcc_target = worktree.first_mwcc_target
 
 ROOT = Path(__file__).resolve().parents[2]

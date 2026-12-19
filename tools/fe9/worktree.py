@@ -41,7 +41,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, commits
+from tools.fe9 import cli, commits, proc
 
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ".claude/worktrees"
@@ -51,42 +51,6 @@ DUMP_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
 # build/GFEE01/obj is never deleted (dtk reference objects); the recipe only
 # ever adds symlinks, so a repair can never touch it.
 TOOL_LINKS = ("orig", "build/tools", "build/compilers")
-
-
-def _nt_shebang_fallback(argv: list[str]) -> list[str]:
-    """Windows CreateProcess searches PATH for name + ".exe" only, so a
-    PATH-only tool that is a #!-script (the gate fixtures' bin/ninja stubs)
-    is invisible to it and a wrong native ninja runs instead. Route a
-    shebang script whose interpreter is on PATH through sh."""
-    name = argv[0]
-    if os.path.isabs(name) or os.path.splitext(name)[1]:
-        return argv
-    for d in os.environ.get("PATH", "").split(os.pathsep):
-        if any(os.path.isfile(os.path.join(d, name + ext.upper()))
-               or os.path.isfile(os.path.join(d, name + ext.lower()))
-               for ext in (".exe", ".com", ".bat", ".cmd")):
-            return argv
-        cand = os.path.join(d, name)
-        if os.path.isfile(cand):
-            try:
-                with open(cand, "rb") as f:
-                    if f.read(2) == b"#!":
-                        shx = shutil.which("sh")
-                        if shx:
-                            return [shx, cand] + argv[1:]
-            except OSError:
-                pass
-            return argv
-    return argv
-
-
-def sh(cmd, cwd=None) -> tuple[int, str]:
-    argv = [str(c) for c in cmd]
-    if os.name == "nt":
-        argv = _nt_shebang_fallback(argv)
-    r = subprocess.run(argv, capture_output=True, text=True,
-                       cwd=str(cwd) if cwd else None, encoding="utf-8", errors="replace")
-    return r.returncode, (r.stdout + r.stderr).strip()
 
 
 def sha1(path: Path) -> str:
@@ -118,11 +82,11 @@ def tracked_orig(root: Path, ref: str | None = None) -> bool:
     with a ref given, in that ref's tree). A tracked `orig` would make the
     recipe's symlink a tracked-file collision: the row-113 mechanism."""
     if ref:
-        rc, out = sh(["git", "-C", root, "ls-tree", "-r", "--name-only", ref])
+        rc, out = proc.sh(["git", "-C", root, "ls-tree", "-r", "--name-only", ref])
         if rc != 0:
             refuse(f"cannot inspect {ref}: {out[:200]}")
         return "orig" in out.splitlines()
-    rc, out = sh(["git", "-C", root, "ls-files", "--", "orig"])
+    rc, out = proc.sh(["git", "-C", root, "ls-files", "--", "orig"])
     return rc == 0 and bool(out.strip())
 
 
@@ -149,7 +113,7 @@ def _link_tools(wt: Path, root: Path) -> None:
             # and all three links are dirs.
             if os.name != "nt":
                 raise
-            rc, out = sh(["cmd", "/c", "mklink", "/J", str(dest), str(target)])
+            rc, out = proc.sh(["cmd", "/c", "mklink", "/J", str(dest), str(target)])
             if rc != 0:
                 refuse(f"cannot link {dest} -> {target}: os.symlink failed "
                        f"and mklink /J refused: {out[:200]}")
@@ -171,8 +135,8 @@ def _resolve_sha(ref: str, root: Path = ROOT) -> str:
     """The commit a ref names, or "" when it does not resolve. Recorded at
     creation so `list` prints a fork SHA, not a moving ref (U12: 79 of 81
     rows printed a ref)."""
-    rc, out = sh(["git", "-C", root, "rev-parse", "--verify", "--quiet",
-                  f"{ref}^{{commit}}"])
+    rc, out = proc.sh(["git", "-C", root, "rev-parse", "--verify", "--quiet",
+                      f"{ref}^{{commit}}"])
     return out.strip() if rc == 0 else ""
 
 
@@ -195,7 +159,7 @@ def warm(root: Path) -> None:
             ("ninja build/GFEE01/config.json", ["ninja", "build/GFEE01/config.json"]),
             ("configure.py (post-split)", [sys.executable, "configure.py"]),
             ("ninja", ["ninja"])):
-        rc, out = sh(cmd, cwd=root)
+        rc, out = proc.sh(cmd, cwd=root)
         if rc != 0:
             refuse(f"warm build failed at {label}:\n{out[-2000:]}")
 
@@ -225,14 +189,14 @@ def _is_warm_source(src: Path, base_sha: str) -> bool:
     is current for it: `ninja -n` shows no dirty edge except PROGRESS, the
     one tolerated edge (the `progress` output file never exists, so it is
     always dirty; any other edge would make the clone rebuild on arrival)."""
-    rc, out = sh(["git", "-C", src, "status", "--porcelain",
-                  "--untracked-files=no"])
+    rc, out = proc.sh(["git", "-C", src, "status", "--porcelain",
+                      "--untracked-files=no"])
     if rc != 0 or out.strip():
         return False
-    rc, out = sh(["git", "-C", src, "rev-parse", "HEAD"])
+    rc, out = proc.sh(["git", "-C", src, "rev-parse", "HEAD"])
     if rc != 0 or out.strip() != base_sha:
         return False
-    rc, out = sh(["ninja", "-n"], cwd=src)
+    rc, out = proc.sh(["ninja", "-n"], cwd=src)
     if rc != 0:
         return False
     lines = out.splitlines()
@@ -258,7 +222,7 @@ def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
     # so the resolved base_sha can name a different tree. Cloning build
     # state qualified at base_sha onto that tree would restat clean on
     # same-size-different-content drift: silently wrong.
-    rc, head = sh(["git", "-C", wt, "rev-parse", "HEAD"])
+    rc, head = proc.sh(["git", "-C", wt, "rev-parse", "HEAD"])
     if rc != 0 or head.strip() != base_sha:
         return
     for src in _warm_candidates(root, base_sha, wt):
@@ -269,13 +233,13 @@ def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
                 or (wt / ".ninja_deps").exists():
             return  # something is already here; never clobber
         (wt / "build").mkdir(exist_ok=True)
-        if sh(["cp", "-c", "-R", str(src / "build" / "GFEE01"),
-               str(dst_build)])[0] != 0:
+        if proc.sh(["cp", "-c", "-R", str(src / "build" / "GFEE01"),
+                    str(dst_build)])[0] != 0:
             return
         state: list[Path] = []
         for name in (".ninja_log", ".ninja_deps"):
             dest = wt / name
-            if sh(["cp", "-c", str(src / name), str(dest)])[0] != 0:
+            if proc.sh(["cp", "-c", str(src / name), str(dest)])[0] != 0:
                 # A torn state is not a fallback: dep-less edges can restat
                 # clean off a lone .ninja_log (review S1). Drop every copied
                 # state file so the warm build rebuilds from scratch.
@@ -284,7 +248,7 @@ def _clone_warm(wt: Path, root: Path, base_sha: str) -> Path | None:
                     p.unlink(missing_ok=True)
                 return
             state.append(dest)
-        rc, names = sh(["git", "-C", wt, "ls-files", "-z"])
+        rc, names = proc.sh(["git", "-C", wt, "ls-files", "-z"])
         if rc != 0:
             return
         for name in names.split("\0"):
@@ -324,18 +288,18 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
         (root / FLEET).mkdir(parents=True, exist_ok=True)
         if detach:
             cmd = ["git", "-C", root, "worktree", "add", "--detach", wt, base]
-        elif sh(["git", "-C", root, "rev-parse", "--verify", "--quiet",
-                 branch])[0] == 0:
+        elif proc.sh(["git", "-C", root, "rev-parse", "--verify", "--quiet",
+                      branch])[0] == 0:
             cmd = ["git", "-C", root, "worktree", "add", wt, branch]
         else:
             cmd = ["git", "-C", root, "worktree", "add", "-b", branch,
                    wt, base]
-        rc, out = sh(cmd)
+        rc, out = proc.sh(cmd)
         if rc != 0:
             refuse(f"git worktree add failed:\n{out}")
-    elif sh(["git", "-C", root, "worktree", "list",
-             "--porcelain"])[1].replace("\\", "/").find(
-                 str(wt).replace("\\", "/")) < 0:
+    elif proc.sh(["git", "-C", root, "worktree", "list",
+                  "--porcelain"])[1].replace("\\", "/").find(
+                     str(wt).replace("\\", "/")) < 0:
         refuse(f"{wt} exists but is not a registered git worktree; refusing "
                "to clobber it")
 
@@ -414,7 +378,7 @@ def _print_brief(wt: Path, rec: dict, fresh: bool,
 def _registered(root: Path) -> dict[str, str]:
     """Every git-registered worktree: path -> branch ("(detached)" if bare
     HEAD). The git-side half of the inventory, kept in sync by git itself."""
-    rc, out = sh(["git", "-C", root, "worktree", "list", "--porcelain"])
+    rc, out = proc.sh(["git", "-C", root, "worktree", "list", "--porcelain"])
     if rc != 0:
         refuse(f"cannot list git worktrees: {out[:200]}")
     reg: dict[str, str] = {}
@@ -444,8 +408,8 @@ def _age(created) -> str:
 
 def _dirty_state(wt: Path) -> str:
     """Tracked-change dirtiness, same check `remove` gates on."""
-    rc, out = sh(["git", "-C", wt, "status", "--porcelain",
-                  "--untracked-files=no"])
+    rc, out = proc.sh(["git", "-C", wt, "status", "--porcelain",
+                      "--untracked-files=no"])
     if rc != 0:
         return "unknown"
     return "dirty" if out.strip() else "clean"
@@ -454,14 +418,14 @@ def _dirty_state(wt: Path) -> str:
 def _fork_sha(wt: Path) -> str:
     """The merge base with main: the honest fork of a record made before
     base_sha existed. "" when main does not resolve."""
-    rc, out = sh(["git", "-C", wt, "merge-base", "main", "HEAD"])
+    rc, out = proc.sh(["git", "-C", wt, "merge-base", "main", "HEAD"])
     return out.strip() if rc == 0 else ""
 
 
 def _ahead_behind(wt: Path) -> tuple[int | None, int | None]:
     """(ahead, behind) against main, or (None, None) when git cannot say."""
-    rc, out = sh(["git", "-C", wt, "rev-list", "--left-right", "--count",
-                  "main...HEAD"])
+    rc, out = proc.sh(["git", "-C", wt, "rev-list", "--left-right", "--count",
+                      "main...HEAD"])
     parts = out.split() if rc == 0 else []
     if len(parts) != 2:
         return None, None
@@ -549,8 +513,8 @@ def purge(root: Path = ROOT) -> None:
         print("nothing to purge: every fleet worktree directory exists")
         return
     for path in stale:
-        rc, out = sh(["git", "-C", root, "worktree", "remove", "--force",
-                      path])
+        rc, out = proc.sh(["git", "-C", root, "worktree", "remove", "--force",
+                          path])
         if rc != 0:
             refuse(f"could not purge {path}:\n{out}")
         print(f"purged {path} (registration removed: directory gone)")
@@ -566,21 +530,21 @@ def remove(name: str, discard: bool = False, root: Path = ROOT) -> None:
                   "\nif the directory was deleted, `remove --purge` clears "
                   "the leftover registration"))
     if not discard:
-        rc, out = sh(["git", "-C", wt, "status", "--porcelain",
-                      "--untracked-files=no"])
+        rc, out = proc.sh(["git", "-C", wt, "status", "--porcelain",
+                          "--untracked-files=no"])
         if rc != 0:
             refuse(f"cannot check {wt} for uncommitted changes: {out[:200]}")
         if out.strip():
             refuse(f"{name} has uncommitted changes:\n{out}\n"
                    f"named fix: re-run with --discard to abandon them")
-    rc, out = sh(["git", "-C", root, "worktree", "remove", "--force", wt])
+    rc, out = proc.sh(["git", "-C", root, "worktree", "remove", "--force", wt])
     if rc != 0:
         refuse(f"git worktree remove failed:\n{out}")
     if not discard:
         print(f"removed {wt}")
         return
     branch = f"fleet/{name}"
-    rc, out = sh(["git", "-C", root, "branch", "-D", branch])
+    rc, out = proc.sh(["git", "-C", root, "branch", "-D", branch])
     if rc != 0:
         refuse(f"removed {wt} but failed to delete branch {branch}:\n{out}")
     print(f"removed {wt} and branch {branch}")
@@ -637,7 +601,7 @@ def _link_tree(target: Path, link: Path) -> None:
         return
     except OSError:
         pass
-    rc, _out = sh(["cmd", "/c", "mklink", "/J", str(link), str(target)])
+    rc, _out = proc.sh(["cmd", "/c", "mklink", "/J", str(link), str(target)])
     if rc == 0:
         return
     shutil.copytree(target, link, symlinks=True)
@@ -667,7 +631,7 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
         validate_dump(root / DUMP)
     parent = Path(tempfile.mkdtemp(prefix="fe9-gate-"))
     wt = parent / "wt"
-    rc, out = sh(["git", "-C", root, "worktree", "add", "--detach", wt, ref])
+    rc, out = proc.sh(["git", "-C", root, "worktree", "add", "--detach", wt, ref])
     if rc != 0:
         shutil.rmtree(parent, ignore_errors=True)
         sys.exit(f"gate: git worktree add {ref} failed:\n{out}")
@@ -681,22 +645,22 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
         # First-pass build.ninja has no compile edges until dtk dol split
         # emits build/GFEE01/config.json: configure -> split -> configure.
         logs = []
-        rc, out = sh([sys.executable, "configure.py"], cwd=wt)
+        rc, out = proc.sh([sys.executable, "configure.py"], cwd=wt)
         logs.append(f"$ configure.py\n{out}")
         if rc != 0:
             return rc, "\n\n".join(logs)
-        rc, out = sh(["ninja", "build/GFEE01/config.json"], cwd=wt)
+        rc, out = proc.sh(["ninja", "build/GFEE01/config.json"], cwd=wt)
         logs.append(f"$ ninja build/GFEE01/config.json\n{out}")
         if rc != 0:
             return rc, "\n\n".join(logs)
-        rc, out = sh([sys.executable, "configure.py"], cwd=wt)
+        rc, out = proc.sh([sys.executable, "configure.py"], cwd=wt)
         logs.append(f"$ configure.py (post-split)\n{out}")
         if rc != 0:
             return rc, "\n\n".join(logs)
         target = first_mwcc_target(wt / "build.ninja")
         if target is None:
             return 1, "\n\n".join(logs) + "\nno mwcc object edge in build.ninja"
-        rc, out = sh(["ninja", target], cwd=wt)
+        rc, out = proc.sh(["ninja", target], cwd=wt)
         logs.append(f"$ ninja {target}\n{out}")
         return rc, "\n\n".join(logs)
 
@@ -723,7 +687,7 @@ def prepare_base(root: Path, ref: str, ev: Path) -> tuple[Path, str, str]:
 
 
 def cleanup_worktree(wt: Path, parent: Path) -> None:
-    sh(["git", "-C", ROOT, "worktree", "remove", "--force", wt])
+    proc.sh(["git", "-C", ROOT, "worktree", "remove", "--force", wt])
     shutil.rmtree(parent, ignore_errors=True)
 
 

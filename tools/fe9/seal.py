@@ -24,7 +24,7 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import answer, cli, worktree
+from tools.fe9 import answer, cli, proc
 from tools.fe9.model.parse import (
     CHECKFILE_PATH,
     CheckfileError,
@@ -51,10 +51,6 @@ ANSWER_TABLE = {
 }
 
 
-def sh(cmd: list) -> tuple[int, str]:
-    return worktree.sh(cmd, cwd=ROOT)
-
-
 def emit(code: int, **extra) -> int:
     """Print the [[answer]] block for this exit and return it: the one
     exit path every main() return goes through."""
@@ -74,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
         return emit(2, reason="dtk missing")
 
     print("$ dol_check.py --relink   (seal requires a fresh PASS)")
-    rc, out = sh([sys.executable, DOL_CHECK, "--relink"])
+    rc, out = proc.sh([sys.executable, DOL_CHECK, "--relink"], cwd=ROOT)
     if rc != 0:
         print(out)
         print("refusing to seal: relink verdict FAILED: see .verify/latest.txt")
@@ -86,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     # Generate the checkfile line with dtk (never hand-format it).
     tmp = EVIDENCE / ".seal-checkfile.tmp"
     EVIDENCE.mkdir(exist_ok=True)
-    rc, out = sh([DTK, "shasum", "build/GFEE01/main.dol", "-o", tmp])
+    rc, out = proc.sh([DTK, "shasum", "build/GFEE01/main.dol", "-o", tmp], cwd=ROOT)
     if rc != 0 or not tmp.exists():
         print(f"refusing to seal: dtk shasum generation failed (exit {rc}): {out}")
         return emit(2, reason="dtk shasum generation failed")
@@ -117,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"sealed build.sha1: {old_sha} -> {new_sha}  build/GFEE01/main.dol")
 
     # Belt and braces: the freshly written checkfile must pass dtk's own check.
-    rc, out = sh([DTK, "shasum", "-c", "config/GFEE01/build.sha1"])
+    rc, out = proc.sh([DTK, "shasum", "-c", "config/GFEE01/build.sha1"], cwd=ROOT)
     if rc != 0:
         print(f"POST-SEAL CHECK FAILED (unexpected): {out}")
         return emit(2, reason="post-seal dtk shasum -c failed")

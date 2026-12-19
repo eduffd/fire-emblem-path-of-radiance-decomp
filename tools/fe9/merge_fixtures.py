@@ -237,7 +237,7 @@ def _lab_merged(root: Path, label: str) -> str:
 def _crlf_case(tmp: Path) -> tuple[bool, str]:
     """merge_fix keeps a CRLF citer's line endings (issue #150).
 
-    The moved side's blob comes through _git, which captures bytes and
+    The moved side's blob comes through proc.git, which captures bytes and
     decodes (subprocess has no newline kwarg), and the working-tree read
     is byte-exact, so the shifted text lands with the citer's own CRLF
     instead of flipping it to LF. The lab's DECISIONS stays CRLF too:

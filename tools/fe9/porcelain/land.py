@@ -16,7 +16,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from tools.fe9 import answer, cli, receipt
+from tools.fe9 import answer, cli, proc, receipt
 from tools.fe9.commits import land as commits_land
 from tools.fe9.porcelain import repair
 
@@ -26,8 +26,8 @@ _MERGE_STATES = ("merge-conflict", "merge-pending", "cherry-pick-pending",
 
 
 def _staged(root: Path) -> list[str]:
-    out = repair._git(root, "diff", "--cached", "--name-only")
-    return out.split() if out else []
+    r = proc.git(root, "diff", "--cached", "--name-only")
+    return r.stdout.split() if r.returncode == 0 else []
 
 
 def _compose_evidence(root: Path, receipts: list[str],
@@ -68,8 +68,8 @@ def _compose_evidence(root: Path, receipts: list[str],
 def _pin_line(root: Path, staged: list[str]) -> str:
     if PIN not in staged:
         return "build.sha1 unchanged — no pin lane fires"
-    head = repair._git(root, "show", f"HEAD:{PIN}").strip()
-    idx = repair._git(root, "show", f":{PIN}").strip()
+    head = proc.git(root, "show", f"HEAD:{PIN}").stdout.strip()
+    idx = proc.git(root, "show", f":{PIN}").stdout.strip()
     if head == idx:
         return "build.sha1 staged with no value change — no pin lane fires"
     return (f"build.sha1 MOVES in this commit ({head[:8]} -> {idx[:8]}): "
@@ -95,8 +95,8 @@ def plan(root: Path, *, message: str, receipts: list[str],
         problems.append("HEAD is detached: a commit here is unreachable "
                         "from any branch — checkout a branch first")
     if branch:
-        picks = (repair._git(root, "rev-list", "--reverse",
-                             f"HEAD..{branch}") or "").split()
+        r = proc.git(root, "rev-list", "--reverse", f"HEAD..{branch}")
+        picks = (r.stdout if r.returncode == 0 else "").split()
         out["branch"] = branch
         out["picks"] = picks
         if not picks:
@@ -174,17 +174,17 @@ def run(root: Path, *, message: str | None, receipts: list[str],
     gp = repair._git_path(root, "fe9-land-msg")
     msgfile = gp if gp is not None else root / ".git" / "fe9-land-msg"
     msgfile.write_text(body, encoding="utf-8", newline="")
-    r = repair._raw(root, "commit", "-F", str(msgfile))
+    r = proc.git(root, "commit", "-F", str(msgfile), capture=False)
     if r.returncode != 0:
         print("land: the commit-msg hook rejected the composed commit "
               "(above); it stays staged (never amend -- lesson 37)\n"
               "    fix: address what the hook named, then re-run "
               "land --go", file=sys.stderr)
         return emit(1, mode="compose")
-    sha = repair._git(root, "rev-parse", "--short", "HEAD").strip()
+    sha = proc.git(root, "rev-parse", "--short", "HEAD").stdout.strip()
     print(f"land: committed {sha}")
     if push:
-        r = repair._raw(root, "push")
+        r = proc.git(root, "push", capture=False)
         if r.returncode != 0:
             print("land: push was refused (above); the commit is landed "
                   "locally\n    fix: address what the pre-push hook "
