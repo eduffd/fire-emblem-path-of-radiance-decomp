@@ -6,7 +6,8 @@ the DOL section table, the gate evidence-dir slot from gate.py's own
 format string, the o2dol behavior slot from o2dol.py's mask table, the
 COORDINATION.md header slot from status's own derivation (predicate
 share, parked count, latest wave), and the CLAUDE.md slots from the
-porcelain verbs' docstrings and the hook's own verdict parser — the
+porcelain verbs' docstrings and the hook's own verdict parser plus
+inputs.py's build-input set — the
 measured duplication families (verb table, verdict-trailer grammar,
 re-seal/CHECK-fix advice) generated with markers so a hand edit inside a
 slot fails the docgen lane (F5: measured families only; judgment prose
@@ -31,7 +32,7 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, dol, revision, status
+from tools.fe9 import cli, dol, inputs, revision, status
 from tools.fe9.model.parse import load_annotations
 
 FEATURE = Path(".claude/skills/verify/features/dol-relink-identity.md")
@@ -168,12 +169,12 @@ def _verdict_grammar_slot(root: Path) -> tuple[str | None, str | None]:
         sys.exit("docgen: the verdict grammar in tools/fe9/revision.py moved "
                  "off the documented trailer forms — update the "
                  "verdict-grammar slot by hand")
-    return (f"A commit touching build inputs (`src/`, `include/`, "
-            f"`config/GFEE01/*`, `configure.py`) carries a verdict trailer: "
-            f"`{key}: pass (<evidence>)` — the commit-msg hook re-runs ninja "
-            f"and CI's cheap lanes against the staged tree — or "
-            f"`{key}: wip <reason>` for honest unverified work, which still "
-            f"runs configure (the absent-source guard).", None)
+    paths = sorted({*inputs.CONTENT_DIRS, *inputs.CONTENT_FILES,
+                    *inputs.BUILD_INPUT_FILES})
+    listed = ", ".join(f"`{p}`" for p in paths)
+    return (f"A commit touching build inputs ({listed}) carries a verdict "
+            f"trailer: `{key}: pass (<evidence>)` or "
+            f"`{key}: wip <reason>` for honest unverified work.", None)
 
 
 def _reseal_slot(root: Path) -> tuple[str | None, str | None]:

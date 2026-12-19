@@ -196,7 +196,7 @@ def run(root: Path, pick: int | None = None, go: bool = False) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ap = cli.parser("repair", __doc__.splitlines()[0])
+    ap = cli.parser("porcelain.repair", __doc__.splitlines()[0])
     ap.add_argument("option", nargs="?", type=int,
                     help="the OPTION number to execute")
     ap.add_argument("--go", action="store_true",

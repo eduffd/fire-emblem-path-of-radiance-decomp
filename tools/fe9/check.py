@@ -212,12 +212,12 @@ def build_sha1_check(root: Path) -> list[str]:
 
 def obj_reference_error(root: Path) -> str | None:
     """build/GFEE01/config.json present but the obj tree it names is gone or
-    incomplete (class 7). The never-delete rule is prose (CLAUDE.md);
-    deleting obj does NOT re-split: the split rule keys on config.json, not
-    obj (`build build/GFEE01/config.json: split config/GFEE01/config.yml`),
+    incomplete (class 7). Deleting obj does NOT re-split: the split rule
+    keys on config.json, not obj
+    (`build build/GFEE01/config.json: split config/GFEE01/config.yml`),
     so the loss surfaces later, unnamed. Named here instead, with the
-    restore recipe. No config.json = a fresh or never-split tree:
-    legitimate, ninja splits it."""
+    never-delete rule and restore recipe. No config.json = a fresh or
+    never-split tree: legitimate, ninja splits it."""
     path = root / "build/GFEE01/config.json"
     if not path.exists():
         return None
@@ -237,12 +237,12 @@ def obj_reference_error(root: Path) -> str | None:
         shown += f", +{len(missing) - 5} more"
     return (f"build/GFEE01/config.json names {len(units)} unit object(s) "
             f"but {len(missing)} are missing from build/GFEE01/obj: {shown}\n"
-            f"    fix: deleting build/GFEE01/obj does NOT re-split: the "
-            f"split rule keys on config.json, not obj (build.ninja `build "
-            f"build/GFEE01/config.json: split config/GFEE01/config.yml`; "
-            f"never-delete rule, CLAUDE.md). Restore the reference "
-            f"objects: rm build/GFEE01/config.json && ninja "
-            f"build/GFEE01/config.json")
+            f"    fix: never delete build/GFEE01/obj (dtk reference "
+            f"objects): deleting it does NOT re-split, the split rule keys "
+            f"on config.json, not obj (build.ninja `build "
+            f"build/GFEE01/config.json: split config/GFEE01/config.yml`). "
+            f"Restore the reference objects: rm build/GFEE01/config.json "
+            f"&& ninja build/GFEE01/config.json")
 
 
 def symbols_grammar_check(root: Path) -> list[str]:

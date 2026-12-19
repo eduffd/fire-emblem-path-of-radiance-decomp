@@ -196,7 +196,7 @@ def run(root: Path, *, message: str | None, receipts: list[str],
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    ap = cli.parser("land", __doc__.splitlines()[0])
+    ap = cli.parser("porcelain.land", __doc__.splitlines()[0])
     ap.add_argument("--message", metavar="SUBJECT",
                     help="the commit subject (compose mode)")
     ap.add_argument("--receipt", metavar="PATH", action="append",

@@ -99,10 +99,9 @@ and build. After the first trial object, probe it with
 vintage/flag rules the source must satisfy).
 
 Only `.claude/skills/verify/scripts/dol_check.py --relink` is an accept
-verdict. Commits touching build inputs (`src/`, `include/`,
-`config/GFEE01/*`, `configure.py`) carry a verdict trailer. Every push to
-build-input paths runs CI, which configures, builds, and relink-checks
-the DOL.
+verdict. Commits touching build inputs (the paths `tools/fe9/inputs.py`
+classifies as `build`) carry a verdict trailer. CI runs the same build
+and relink check on every push/PR touching build inputs.
 
 # Notes
 
