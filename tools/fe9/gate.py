@@ -95,6 +95,7 @@ class Lane:
     detail: str
     evidence: str = ""
     observed: int = -1  # inputs examined; -1 = not applicable
+    seconds: float = 0.0
 
 
 def _observed_check(lane: Lane) -> Lane:
@@ -117,13 +118,16 @@ def _run_lane(fn, ctx) -> Lane:
     as evidence, never a dead run.
     """
     num = int(re.match(r"lane(\d+)_", fn.__name__).group(1))
+    start = time.monotonic()
     try:
-        return _observed_check(fn(ctx))
+        lane = _observed_check(fn(ctx))
     except Exception as e:
-        return Lane(num, "FAIL",
+        lane = Lane(num, "FAIL",
                     f"lane raised {type(e).__name__}: {e} (gate bug, not a "
                     "batch verdict; other lanes' evidence preserved)",
                     traceback.format_exc())
+    lane.seconds = time.monotonic() - start
+    return lane
 
 
 def _provision_fail(base: str, e: BaseException) -> Lane:
@@ -150,18 +154,36 @@ def lane1_base_build(ctx) -> Lane:
         return Lane(1, "SKIPPED", "no --base given")
     rc, out = sh(["ninja", "build/GFEE01/main.dol", "build/GFEE01/report.json"],
                  cwd=ctx["wt"])
+    retried = ""
+    retry_out = None
+    if rc != 0 and "Failed to load PE image" in out:
+        retried = " [retried once after a transient PE-load failure]"
+        rc2, out2 = sh(["ninja", "build/GFEE01/main.dol",
+                        "build/GFEE01/report.json"], cwd=ctx["wt"])
+        retry_out = out2
+        rc = rc2
+
+    def evidence(cap: int) -> str:
+        if retry_out is None:
+            return out[-cap:]
+        sep = "\n--- base build retry (PE-load transient) ---\n"
+        keep = (cap - len(sep)) // 2
+        return out[-keep:] + sep + retry_out[-keep:]
+
     if rc != 0:
-        return Lane(1, "FAIL", f"base {ctx['base']} build failed", out[-2000:])
+        return Lane(1, "FAIL", f"base {ctx['base']} build failed" + retried,
+                    evidence(2000))
     rep = report.Report.load(ctx["wt"] / "build/GFEE01/report.json")
     matched = int(rep.matched_code)
     total_code = int(rep.measures.get("total_code") or 0)
     total_units = int(rep.measures.get("total_units") or 0)
     detail = (f"base {ctx['base']} builds clean in a worktree "
               f"({ctx['wt_mode']}); report matched_code {matched:,} / "
-              f"{total_code:,}, {total_units} units")
+              f"{total_code:,}, {total_units} units" + retried)
     if matched <= 0:
-        return Lane(1, "FAIL", "base report matched_code is 0", out[-2000:])
-    return Lane(1, "PASS", detail, out[-4000:])
+        return Lane(1, "FAIL", "base report matched_code is 0" + retried,
+                    evidence(2000))
+    return Lane(1, "PASS", detail, evidence(4000))
 
 
 def lane2_dol_identity(ctx) -> Lane:
@@ -539,14 +561,18 @@ def main(argv: list[str] | None = None) -> int:
     ctx = {"base": args.base, "wt": None, "wt_parent": None, "wt_mode": None,
            "report": report.Report.load(REPORT_PATH), "relink_log": None}
     wt = parent = None
+    prep_seconds = None
     try:
         if args.base:
+            start = time.monotonic()
             try:
                 wt, parent, ctx["wt_mode"] = worktree.prepare_base(
                     ROOT, args.base, ev)
                 ctx["wt"], ctx["wt_parent"] = wt, parent
             except (Exception, SystemExit) as e:
                 ctx["prep_fail"] = _provision_fail(args.base, e)
+            finally:
+                prep_seconds = time.monotonic() - start
 
         lanes = [_run_lane(fn, ctx) for fn in LANES]
     finally:
@@ -556,6 +582,7 @@ def main(argv: list[str] | None = None) -> int:
     for lane in lanes:
         (ev / f"lane-{lane.num}.txt").write_text(
             f"lane {lane.num}: {LANE_RULES[lane.num]}\nverdict: {lane.status}\n"
+            f"timing: {lane.seconds:.1f}s\n"
             f"{lane.detail}\n\n{lane.evidence}\n", encoding="utf-8", newline="")
 
     lines = [f"gate {name} {time.strftime('%Y-%m-%d %H:%M:%S')}  "
@@ -563,6 +590,12 @@ def main(argv: list[str] | None = None) -> int:
              + (f"  base {args.base} ({ctx['wt_mode']} mode)" if args.base else "  (no base)")]
     for lane in lanes:
         lines.append(f"lane {lane.num:<2} {LANE_RULES[lane.num]:<58} {lane.status:<7} {lane.detail}")
+    lanes_seconds = sum(lane.seconds for lane in lanes)
+    prep_txt = "n/a" if prep_seconds is None else f"{prep_seconds:.1f}s"
+    lines.append(f"timing: prepare_base {prep_txt}, lanes {lanes_seconds:.1f}s, "
+                 f"total {(prep_seconds or 0.0) + lanes_seconds:.1f}s")
+    lines.append("timing: " + "; ".join(f"lane {lane.num} {lane.seconds:.1f}s"
+                                        for lane in lanes))
     failed = [lane for lane in lanes if lane.status == "FAIL"]
     verdict = "FAIL" if failed else "PASS"
     lines.append(f"VERDICT: {verdict}   evidence: {ev.relative_to(ROOT)}")

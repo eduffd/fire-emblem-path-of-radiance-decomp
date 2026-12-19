@@ -1,0 +1,22 @@
+#!/bin/sh
+calls=0
+[ -f .calls ] && calls=$(cat .calls)
+calls=$((calls + 1))
+echo "$calls" > .calls
+if [ "$calls" -gt 2 ]; then
+  echo "Failed to load PE image /fixture/mwcceppc.exe" >&2
+  exit 1
+fi
+if [ "$calls" -eq 1 ]; then
+  echo "Failed to load PE image /fixture/mwcceppc.exe" >&2
+  echo "ninja: build stopped: subcommand failed."
+  exit 1
+fi
+mkdir -p build/GFEE01
+cp ../build/GFEE01/report.json build/GFEE01/report.json
+i=1
+while [ "$i" -le 70 ]; do
+  printf '[%d/3295] MWCC build/GFEE01/src/DolphinSDK/THPMovieEngine/mov_8026%04d.o\n' "$i" "$i"
+  i=$((i + 1))
+done
+exit 0

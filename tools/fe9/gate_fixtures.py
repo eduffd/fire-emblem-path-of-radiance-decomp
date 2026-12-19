@@ -33,13 +33,16 @@ The defect list (DECISIONS row 285; fixes 229332a b93fa59 e675958 8d4317d
   zero-overlap-c-leak  5 a .c with a non-overlapping claim silently
                          rescued a real regression
   relink-evidence-missing  6 a missing relink log scanned as "" and
-                         PASSed (lane 2 raised, gate.py:285)
+                         PASSed (lane 2 raised, gate.py:404-408)
   vacuous-empty-log    runner: a PASS that examined 0 inputs (Lane.observed)
                          is a named vacuous FAIL, never a verdict
   zero-registered-units  3 a model join with zero registered units
                          printed all-zero counts and passed
   unproven-asm-credit  4 carve credit without RELINK_PROVEN: a drifted
                          seal's asm claim absorbed a real loss
+  lane1-pe-load-retry  row 2328: lane 1 retries once on the wibo PE-load
+                         transient, recorded in detail and bounded evidence
+  lane1-clean-no-retry a clean lane-1 base build takes zero retries
 
 Proof protocol: with the production fix toggled back out, the target
 fixture goes red; green on the pristine tree. The suite also runs red

@@ -1,0 +1,20 @@
+{
+  "defect": "row 2328: lane 1's base build hit wibo's transient 'Failed to load PE image' under fleet contention (45 concurrent wibo procs) and the gate FAILed with no retry; the re-run was clean (row 2364)",
+  "fix": "pass6 U1",
+  "wt": "wt",
+  "changed_paths": [],
+  "expect": [
+    {
+      "lane": "lane1_base_build",
+      "status": "PASS",
+      "detail_contains": [
+        "builds clean in a worktree",
+        "retried once after a transient PE-load failure"
+      ],
+      "evidence_contains": [
+        "--- base build retry (PE-load transient) ---",
+        "Failed to load PE image"
+      ]
+    }
+  ]
+}

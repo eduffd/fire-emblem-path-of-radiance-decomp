@@ -1,0 +1,12 @@
+#!/bin/sh
+calls=0
+[ -f .calls ] && calls=$(cat .calls)
+calls=$((calls + 1))
+echo "$calls" > .calls
+if [ "$calls" -gt 1 ]; then
+  echo "Failed to load PE image /fixture/mwcceppc.exe" >&2
+  exit 1
+fi
+mkdir -p build/GFEE01
+cp ../build/GFEE01/report.json build/GFEE01/report.json
+exit 0
