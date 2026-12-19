@@ -10,7 +10,11 @@ the shape was a warning (what-column jaccard) that exits 0.
             dedupe lever (RED on the pre-fix tree: the same bytes passed
             as a warning)
   rerun     the legal control: identical what text with a different
-            evidence path is a re-run, not a re-paste, and stays green
+            evidence path is a re-run, not a re-paste, and stays green;
+            a structured Gate pair with distinct evidence paths raises no
+            near-duplicate warning (RED on the pre-fix tree: it did)
+  park dup  a re-pasted non-gate row still raises the near-duplicate
+            warning; the Gate exclusion is scoped to templated gate rows
   plan      the dedupe plan deletes the later row, shifts the survivors,
             and maps every citation token in the log and its citers
   apply     --apply-citers writes citing files only; the log bytes are
@@ -63,17 +67,36 @@ def _verbatim_case() -> tuple[bool, str]:
 
 
 def _rerun_case() -> tuple[bool, str]:
+    what = "Gate gate (base 9d05d15): PASS: 11 pass, 0 skipped, 0 fail"
     rows = (
-        decisions.Row(2, ("2026-10-25", "Gate gate (base 9d05d15): PASS",
-                          ".verify/gate-gate-20261025-032853", "green")),
-        decisions.Row(3, ("2026-10-25", "Gate gate (base 9d05d15): PASS",
-                          ".verify/gate-gate-20261025-061013", "green")),
+        decisions.Row(2, ("2026-10-25", what,
+                          ".verify/gate-gate-20261025-032853/verdict.txt",
+                          "PASS")),
+        decisions.Row(3, ("2026-10-25", what,
+                          ".verify/gate-gate-20261025-061013/verdict.txt",
+                          "PASS")),
     )
     errs = decisions.exact_dup_errors(rows)
     if errs:
         return False, f"RED  rerun: a legal re-run was refused: {errs[0]}"
-    return True, ("ok   rerun: identical what text with distinct evidence "
-                  "paths stays green")
+    warns = decisions.near_dup_warnings(rows)
+    if warns:
+        return False, (f"RED  rerun: a distinct-evidence gate pair warned: "
+                       f"{warns[0]}")
+    return True, ("ok   rerun: identical gate what text with distinct "
+                  "evidence paths stays green (0 errors, 0 warnings)")
+
+
+def _park_dup_case() -> tuple[bool, str]:
+    row = ("2026-12-14", "park game/monster_801F3E60.s at the register wall",
+           "why", "done")
+    rows = (decisions.Row(2, row), decisions.Row(3, row))
+    warns = decisions.near_dup_warnings(rows)
+    hit = _named(warns, "rows 2 and 3", "near duplicates")
+    if hit is None:
+        return False, ("RED  park dup: a re-pasted non-gate row produced "
+                       f"{len(warns)} warning(s), none naming rows 2 and 3")
+    return True, f"ok   park dup: {hit.splitlines()[0]}"
 
 
 def _plan_repo(tmp: Path) -> Path:
@@ -203,7 +226,8 @@ def run() -> int:
         lines.append(msg)
         print(msg)
 
-    for case in (_verbatim_case, _rerun_case, _live_case, _cite_formats_case):
+    for case in (_verbatim_case, _rerun_case, _park_dup_case, _live_case,
+                 _cite_formats_case):
         good, text = case()
         ok = ok and good
         say(text)
