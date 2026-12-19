@@ -167,6 +167,19 @@ def scan_image(code, bases):
     return out
 
 
+def dol_code(raw):
+    """[(vma, words)] for the DOL image's .init/.text sections."""
+    return [(s.addr, struct.unpack_from(f">{s.size // 4}I", raw, s.offset))
+            for s in dol.Dol.parse(raw).sections
+            if s.name in (".init", ".text") and s.size]
+
+
+def small_data_labels(syms):
+    """(label, address) for every small-data symbol in the ELF symtab."""
+    return [(nm, v) for nm, vals in sorted(syms.items())
+            for v, sec in vals.items() if sec in SMALL_DATA]
+
+
 def compare(labels, elf_map, dol_map):
     """Mismatch lines: per-label ELF scan vs DOL byte-scan site lists."""
     bad = []
@@ -335,12 +348,8 @@ def _selfcheck():
     bases = sda_bases(syms)
     elf_map = scan_image(code, bases)
     d = (REPO / DUMP).read_bytes()
-    dol_code = [(s.addr, struct.unpack_from(f">{s.size // 4}I", d, s.offset))
-                for s in dol.Dol.parse(d).sections
-                if s.name in (".init", ".text") and s.size]
-    dol_map = scan_image(dol_code, bases)
-    labels = [(nm, v) for nm, vals in sorted(syms.items())
-              for v, sec in vals.items() if sec in SMALL_DATA]
+    dol_map = scan_image(dol_code(d), bases)
+    labels = small_data_labels(syms)
     bad = compare(labels, elf_map, dol_map)
     homes = []
     symcfg = load_symbols(REPO / SYMBOLS)

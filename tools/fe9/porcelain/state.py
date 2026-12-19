@@ -21,7 +21,7 @@ from pathlib import Path
 
 from tools.fe9 import answer, cli, report, status
 from tools.fe9.model import parse, unit as unit_model
-from tools.fe9.model.policy import (DispatchPolicy, PolicyError,
+from tools.fe9.model.policy import (DispatchPolicy, PolicyError, Routes,
                                     load_routes)
 from tools.fe9.model.render import dispatch_brief
 
@@ -214,6 +214,26 @@ def _print_staged(o: dict) -> None:
                   f"resolve in symbols.txt")
 
 
+def render_brief(subject: str, o: dict, state_fields: dict,
+                 policy: DispatchPolicy, routes: Routes | None) -> str:
+    """The nine-section state brief for one resolved payload."""
+    unit = o if o["kind"] == "unit" else None
+    return dispatch_brief(subject, _figures(o, state_fields),
+                          status.render_unit(unit) if unit else None,
+                          policy, routes)
+
+
+def brief(root: Path, query: str, routes_path: str | None = None
+          ) -> tuple[dict, dict, Routes | None, str]:
+    """Resolve a target and render its state brief."""
+    o = resolve(root, query)
+    fields = _state_fields(root, o.get("unit"))
+    policy = DispatchPolicy.load(root)
+    routes = load_routes(Path(routes_path)) if routes_path else None
+    subject = o["unit"] if o["kind"] == "unit" else query
+    return o, fields, routes, render_brief(subject, o, fields, policy, routes)
+
+
 def run(root: Path, query: str, *, json_out: bool = False,
         routes_path: str | None = None,
         verify_staged: list[str] | None = None) -> int:
@@ -233,11 +253,8 @@ def run(root: Path, query: str, *, json_out: bool = False,
     except PolicyError as e:
         print(f"state: {e}", file=sys.stderr)
         return emit(2, target=query, reason="policy")
-    unit = o if o["kind"] == "unit" else None
     subject = o["unit"] if o["kind"] == "unit" else query
-    print(dispatch_brief(subject, _figures(o, state_fields),
-                         status.render_unit(unit) if unit else None,
-                         policy, routes))
+    print(render_brief(subject, o, state_fields, policy, routes))
     _print_staged(o)
     return emit(0, target=subject, claim=o.get("claim", "gap"),
                 wall=state_fields.get("wall", {}).get("class"),
