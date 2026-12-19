@@ -139,7 +139,7 @@ def spec_payload(state, build, dol):
 
 
 def spec_judge(staged, kind, record, row):
-    """commits.py:708-755 as a predicate: a pin move is accepted exactly
+    """commits.py:840-879 as a predicate: a pin move is accepted exactly
     when the staged text parses and is not dead, the verdict is pass, an
     added DECISIONS row names the staged value, and a run-stamped record
     with a PASS marker and a positional slot naming the staged value
@@ -190,12 +190,12 @@ def model_grammar(text):
     return ("ok", sha)
 
 
-DEAD_BASE = (ZEROS, DUMP_SHA)  # check.py:159-172; commits.py:347-373
+DEAD_BASE = (ZEROS, DUMP_SHA)  # check.py:159-172; commits.py:373-399
 
 
 def model_dead(sha, extra=()):
     """Dead values: 40 zeros always, plus the class-L dump sha and any
-    config.yml hash row (check.py:164-172, commits.py:347-373)."""
+    config.yml hash row (check.py:164-172, commits.py:373-399)."""
     return sha == ZEROS or sha in extra
 
 
@@ -233,10 +233,10 @@ ROWS = ("NONE", "ADDED")
 
 
 def model_judge(staged, kind, record, row, mut):
-    """Transcription of the hook pin lanes (commits.py:708-755, judged
-    in the code's order: verdict parse :708-713, delete :725-731,
-    malformed/dead staged :732-737, wip before the naming lane :740-747,
-    naming row :748-751, binding record :752-755)."""
+    """Transcription of the hook pin lanes (commits.py:840-879, judged
+    in the code's order: verdict parse :822-837, delete :847-855,
+    malformed/dead staged :856-861, wip before the naming lane :864-871,
+    naming row :872-875, binding record :876-879)."""
     if staged == "DELETE":
         return False, "deleted"
     if staged == "MALFORMED":
@@ -429,7 +429,7 @@ def transitions(st, mut):
     """The transition relation. Returns (label, writes_pin, successors).
     Pin writers: seal (seal.py:94), the environment hand-edit/crash
     actor (verdict.py:69-73, seal.py:88-90), and the hook-accepted
-    commit move (commits.py:723-755). The CHECK edge, configure, and
+    commit move (commits.py:847-879). The CHECK edge, configure, and
     dol_check never write the pin."""
     pin, dol, img, docs, rel, ok = st
     out = []
@@ -457,7 +457,7 @@ def transitions(st, mut):
     out.append(("hand-edit", True,
                 {(p, dol, img, docs, rel, "NO") for p in PINS}))
     # a commit whose judge accepts applies its staged pin (the pin move
-    # is judged before the wip/pass split, commits.py:716-755).
+    # is judged before the wip/pass split, commits.py:840-879).
     for staged, kind, record, row in itertools.product(
             STAGED, KINDS, RECORDS, ROWS):
         acc, _ = model_judge(staged, kind, record, row, mut)
@@ -551,7 +551,7 @@ def machine_sweeps(mut, report, require_exhibits=True):
 # ----------------------------------------------------- judge layer
 
 def slot_corpus(cmod, report, expect_failure=False):
-    """The real slot rules (commits.py:297-310): a record binds only a
+    """The real slot rules (commits.py:320-336): a record binds only a
     sha in a positional slot -- dol_check's `build sha1 <sha>` (never the
     `orig sha1` token beside it) or seal's `<old> -> <new>` right side."""
     build, orig = "a" * 40, "b" * 40
@@ -562,7 +562,7 @@ def slot_corpus(cmod, report, expect_failure=False):
     orig_only = f"PASS line with orig sha1 {orig} and no build slot"
     # The documented-diffs PASS variant (dol_check.py:139-152) carries a
     # marker but no build sha1 slot, so it cannot bind on its own
-    # (commits.py:305-307); same for a gate verdict line.
+    # (commits.py:331-333); same for a gate verdict line.
     docsonly = ("PASS: only the 3 documented bytes differ of 0x1234 "
                 "loaded bytes (config/GFEE01/units.toml documented_diffs)")
     gate_rec = "VERDICT: PASS (evidence .verify/gate-20261109/)"
@@ -591,7 +591,7 @@ def slot_corpus(cmod, report, expect_failure=False):
 def judge_sweep(mut, report, with_real=True):
     """Spec == hook transcription over every commit context, evaluated
     from both a build-capable and a build-less machine (the lanes are
-    pure git and text, commits.py:716-723 -- the model takes no durable
+    pure git and text, commits.py:840-846 -- the model takes no durable
     state, which is that independence made structural)."""
     n = 0
     for staged, kind, record, row in itertools.product(
@@ -762,7 +762,7 @@ def run_traces(report):
         if len(vals) != 1:
             report.append(f"identity trace: pin-dependent on ({dol}, "
                           f"{img}, {docs})")
-    # T5 (commits.py:482-487): latest.txt is refused as a pin citation
+    # T5 (commits.py:508-513): latest.txt is refused as a pin citation
     # by name, whatever it contains.
     n += 1
     for staged, row in itertools.product(("LIVE_A", "LIVE_B"), ROWS):

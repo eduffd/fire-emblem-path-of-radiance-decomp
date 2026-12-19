@@ -62,7 +62,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import cli, proc
+from tools.fe9 import cli, proc, revision
 
 DECISIONS = "DECISIONS.tsv"
 LESSONS = "docs/lessons.tsv"
@@ -923,11 +923,8 @@ def merge_post(root: Path) -> int:
         merge_head.unlink()
     msg_file = git_dir / "MERGE_POST_MSG"
     head_msg = _git_text(root, "log", "-1", "--format=%B") or ""
-    # Lazy import: commits imports this module at module level, and the
-    # verdict grammar keeps one owner (commits.parse).
-    from tools.fe9.commits import parse
     edited = False
-    if (verdict := parse(head_msg)) and verdict[0] == "pass":
+    if (verdict := revision.parse(head_msg)) and verdict[0] == "pass":
         msg_file.write_text(head_msg.rstrip("\n") + "\n"
                             + _MERGE_POST_MARKER + "\n", encoding="utf-8", newline="")
         edited = True

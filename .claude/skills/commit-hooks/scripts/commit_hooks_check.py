@@ -21,7 +21,8 @@ by position — a different method from the code's regex rewriting).
 Layers (run names):
 
   order      every coherent hook state (staged set x DECISIONS shape x
-             pin shape x tree identity x verdict x machine) through the
+             pin shape x tree identity x docgen freshness x verdict x
+             machine) through the
              transcribed lane chain vs the independent spec, the
              documented lane-order invariants over that space, a
              bounded event interleaving (commit, amend, merge, manual
@@ -60,9 +61,11 @@ Usage: python3 .claude/skills/commit-hooks/scripts/commit_hooks_check.py
        [--deep] [--only LAYER ...]
 """
 import argparse
+import importlib.util
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 LAYERS = ("order", "driver", "traces", "mutations", "live")
@@ -71,7 +74,6 @@ LAYERS = ("order", "driver", "traces", "mutations", "live")
 
 
 def _mk_parse():
-    # commits.py:105-106, 123-135: last trailer wins.
     pass_rx = re.compile(r"^Verdict: pass \((.+)\)\s*$")
     wip_rx = re.compile(r"^Verdict: wip (.+)\s*$")
 
@@ -91,12 +93,12 @@ def _mk_parse():
 
 PARSE = _mk_parse()
 
-# decisions.py:91, 94, 100: citation tokens, the other-tsv guard, the
+# decisions.py:98, 104, 110: citation tokens, the other-tsv guard, the
 # comma/slash precedent-list separator.
 ROW_TOKEN = re.compile(r"(?<![\w.\-])rows?[- ]\s*(\d+(?:\s*[-/,]\s*\d+)*)")
 OTHER_TSV = re.compile(r"(\b[\w.-]*\.tsv)\s+$")
 LIST_SEP = re.compile(r"[\d]\s*[,/]")
-# decisions.py:385-396: the possessive form and its stop words.
+# decisions.py:415-426: the possessive form and its stop words.
 POSSESSIVE = re.compile(
     r"\brows?\s+(\d+)['’]s\s+([A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,3})")
 STOP = frozenset([
@@ -109,13 +111,13 @@ STOP = frozenset([
 
 
 def _expand(token):
-    # decisions.py:253-273, bounded: single numbers and comma lists
+    # decisions.py:283-303, bounded: single numbers and comma lists
     # (the generated rows never carry hyphen ranges).
     return [int(x) for x in re.findall(r"\d+", token)]
 
 
 def _unit_tokens(text):
-    # decisions.py:237-250 reduced to the generated domain: the
+    # decisions.py:267-280 reduced to the generated domain: the
     # synthetic fn_ unit tokens are the only join keys the generated
     # rows and docs carry.
     return frozenset(t.group(0).lower() for t in
@@ -123,13 +125,13 @@ def _unit_tokens(text):
 
 
 def _content_words(phrase):
-    # decisions.py:415-418
+    # decisions.py:446-448
     words = [w.lower() for w in re.split(r"[^0-9A-Za-z_]+", phrase) if w]
     return [w for w in words if w not in STOP and len(w) > 2]
 
 
 def _self_citation_errors(rows):
-    # decisions.py:399-429: `row N's <phrase>` in a DECISIONS row must
+    # decisions.py:429-459: `row N's <phrase>` in a DECISIONS row must
     # share a content word with row N. rows: ((line, text), ...).
     by_line = dict(rows)
     out = []
@@ -147,7 +149,7 @@ def _self_citation_errors(rows):
 
 
 def _citation_errors(rows, texts):
-    # decisions.py:324-382 reduced to the generated domain: `row N`
+    # decisions.py:354-412 reduced to the generated domain: `row N`
     # tokens in the citing files must resolve to a row whose unit
     # tokens intersect the citing line's; a comma list anchors when one
     # member anchors; a token preceded by another .tsv name is a
@@ -172,7 +174,7 @@ def _citation_errors(rows, texts):
 
 
 def _shift_numbers(token, base_len, offset):
-    # decisions.py:675-686 verbatim logic: numbers > base_len + 1 shift
+    # decisions.py:695-706 verbatim logic: numbers > base_len + 1 shift
     # (base rows are lines 2..base_len+1, row N is line N, so the last
     # base row's number is base_len+1 and it never moves — DECISIONS
     # row 1072).
@@ -184,7 +186,7 @@ def _shift_numbers(token, base_len, offset):
 
 
 def _shift_citations(text, base_len, offset):
-    # decisions.py:689-702 verbatim logic.
+    # decisions.py:709-722 verbatim logic.
     if offset == 0:
         return text
     out = []
@@ -199,13 +201,13 @@ def _shift_citations(text, base_len, offset):
 
 
 def _is_append(base, side):
-    # decisions.py:658-659
+    # decisions.py:678-679
     return len(side) >= len(base) and side[:len(base)] == base
 
 
 def _model_merge_driver(base_rows, ours_rows, theirs_rows, ours_is_trunk,
                         argv_len=5):
-    # decisions.py:705-742. Inputs are data-row lists (header excluded);
+    # decisions.py:725-767. Inputs are data-row lists (header excluded);
     # the output includes no header (callers add it). Returns
     # (exit, merged data rows or None).
     if argv_len < 5:
@@ -229,7 +231,7 @@ def _spec_merge(base_rows, ours_rows, theirs_rows, ours_is_trunk, argv_len=5):
     """Independent spec of the row-shift contract, identity-based: a
     row is an object with a side and a sequence; output numbers are
     assigned by position; a citation keeps the number of the row its
-    identity lands on. The documented contract (decisions.py:623-633,
+    identity lands on. The documented contract (decisions.py:655-663,
     extraction report section 4): trunk rows keep their numbers, the
     other side appends after them, and citations to merge-base rows
     keep their numbers — base rows are lines 2..n+1 of the merged log,
@@ -282,83 +284,78 @@ def model_hook(s, kind, eq, head_pass):
     pass/wip/none; eq: the incoming message rstrip-equals HEAD's;
     head_pass: HEAD's message parses as pass. Returns (exit, lane)."""
     staged = s["staged"]
-    # commits.py:738-752
+    # commits.py:727-741
     if "NEVER" in staged:
         return 1, "never"
-    # commits.py:613-638: the fold guard fires on every commit (before
+    # commits.py:602-627: the fold guard fires on every commit (before
     # the build-input early return), not only amends.
     if head_pass and eq and staged:
         return 1, "fold"
-    # commits.py:768-824
+    # commits.py:757-813
     if "DEC" in staged:
         cite_errs = not s["cite_ok"]
         if s["dec_shape"] in ("rewrite-valid", "rewrite-invalid"):
             errs = [] if s["dec_shape"] == "rewrite-valid" else ["field"]
             if cite_errs:
                 errs.append("cite")
-            # commits.py:795-815, the one-time repair path
+            # commits.py:784-804, the one-time repair path
             if errs:
                 return 1, "decisions"
         elif s["dec_shape"] == "append-bad":
-            # commits.py:816-821, field errors on added rows only
+            # commits.py:805-810, field errors on added rows only
             return 1, "decisions"
         if cite_errs:
-            # commits.py:822-824
+            # commits.py:811-813
             return 1, "decisions"
-    # commits.py:826-827, the build-input early return
     if "BUILD" not in staged:
+        if not s["doc_ok"]:
+            return 1, "docgen"
         return 0, "allow-docs"
-    # commits.py:829-844
+    # commits.py:822-837
     if kind == "none":
         return 1, "silence"
-    # commits.py:854-886; staged_pin_move (371-381) returns None for a
+    # commits.py:847-879; staged_pin_move (360-370) returns None for a
     # same-text re-add, so pin "same" is no move.
     move = s["pin"] if s["pin"] in ("valid", "delete", "dead") else None
     if move is not None:
-        # commits.py:856-862
+        # commits.py:849-855
         if move == "delete":
             return 1, "pin-delete"
-        # commits.py:863-868
+        # commits.py:856-861
         if move == "dead":
             return 1, "pin-dead"
-        # commits.py:871-878, judged before the naming lane
+        # commits.py:864-871, judged before the naming lane
         if kind == "wip":
             return 1, "pin-wip"
-        # commits.py:879-882
+        # commits.py:872-875
         if not s["naming"]:
             return 1, "pin-naming"
-        # commits.py:883-886
+        # commits.py:876-879
         if not s["evidence"]:
             return 1, "pin-evidence"
-    # commits.py:708-725, 888-894
+    # commits.py:697-714, 881-887
     if s.get("lane") and not s.get("merge"):
         return 1, "lane"
-    # commits.py:896-911
+    # commits.py:889-904
     if kind == "wip":
         if s["dirty"] or s["untracked"]:
-            # commits.py:900, identity_error
+            # commits.py:893, identity_error
             return 1, "identity"
         return 0, "allow-wip"
-    # commits.py:913-914, the build-absent skip
+    # commits.py:906-907, the build-absent skip
     if s["machine"] == "dumpless":
         return 0, "skip-ci"
     if s["dirty"] or s["untracked"]:
-        # commits.py:915-918, verify_pass_claim -> identity_error
+        # commits.py:908-911, verify_pass_claim -> identity_error
         return 1, "identity"
     if not s["lanes"]:
-        # commits.py:919-923
+        # commits.py:912-916
         return 1, "lanes"
-    # commits.py:924-926
+    # commits.py:917-919
     return 0, "allow-pass"
 
 
 def spec_hook(s, kind, eq, head_pass):
-    """Independent spec: each lane is a predicate over the documented
-    guard conditions and the verdict is the first true lane in the
-    documented precedence (extraction report section 2: never-stage ->
-    fold -> DECISIONS staged-log -> build-input early return -> verdict
-    parse -> pin lanes -> lane guard (merge-exempt commits aside) ->
-    wip/pass body)."""
     staged = s["staged"]
     build = "BUILD" in staged
     if "NEVER" in staged:
@@ -373,10 +370,9 @@ def spec_hook(s, kind, eq, head_pass):
         or (s["dec_shape"] == "append" and cite_errs))
     if dec_bad:
         return 1, "decisions"
-    # the build-input early return sits before the verdict parse, so
-    # the wip and pass bodies are only reachable for build-input
-    # commits (commits.py:826-827)
     if not build:
+        if not s["doc_ok"]:
+            return 1, "docgen"
         return 0, "allow-docs"
     if kind == "none":
         return 1, "silence"
@@ -391,7 +387,7 @@ def spec_hook(s, kind, eq, head_pass):
         return 1, "pin-naming"
     if move is not None and not s["evidence"]:
         return 1, "pin-evidence"
-    # commits.py:708-725, 888-894
+    # commits.py:697-714, 881-887
     if s.get("lane") and not s.get("merge"):
         return 1, "lane"
     if kind == "wip":
@@ -410,15 +406,6 @@ def spec_hook(s, kind, eq, head_pass):
 
 
 def _hook_states(relevant_only=False):
-    """Every coherent bounded hook state. Atoms: staged subset of
-    {DEC, BUILD, CITE, PIN, NEVER}; dec_shape in append / append-bad /
-    rewrite-valid / rewrite-invalid (when DEC staged); pin in valid /
-    delete / dead / same (when PIN staged); naming and evidence (when a
-    pin move is judged); cite_ok (when DEC or CITE staged); dirty;
-    untracked; message kind in pass / wip / none; message-equals-HEAD;
-    machine in build / dumpless; CI lanes green/red (pass on a build
-    machine); lane (a lane mismatch predicate holds); merge (the merge
-    exemption holds); HEAD parses pass."""
     tags = ("DEC", "BUILD", "CITE", "PIN", "NEVER")
     for mask in range(32):
         staged = frozenset(t for i, t in enumerate(tags) if mask >> i & 1)
@@ -455,6 +442,10 @@ def _hook_states(relevant_only=False):
                                                         and "BUILD" in staged
                                                         and machine == "build")
                                                     else (True,))
+                                                docgen_opts = (
+                                                    (True, False)
+                                                    if "BUILD" not in staged
+                                                    else (True,))
                                                 for lanes in lanes_opts:
                                                     lane_opts = (
                                                         (False, True)
@@ -468,21 +459,23 @@ def _hook_states(relevant_only=False):
                                                             if lane else
                                                             (False,))
                                                         for merge in merge_opts:
-                                                            for hp in (False, True):
-                                                                yield (
-                                                                    {"staged": staged,
-                                                                     "dec_shape": dec,
-                                                                     "pin": pin,
-                                                                     "naming": naming,
-                                                                     "evidence": ev,
-                                                                     "cite_ok": cite,
-                                                                     "dirty": dirty,
-                                                                     "untracked": unt,
-                                                                     "machine": machine,
-                                                                     "lanes": lanes,
-                                                                     "lane": lane,
-                                                                     "merge": merge},
-                                                                    kind, eq, hp)
+                                                            for doc_ok in docgen_opts:
+                                                                for hp in (False, True):
+                                                                    yield (
+                                                                        {"staged": staged,
+                                                                         "dec_shape": dec,
+                                                                         "pin": pin,
+                                                                         "naming": naming,
+                                                                         "evidence": ev,
+                                                                         "cite_ok": cite,
+                                                                         "dirty": dirty,
+                                                                         "untracked": unt,
+                                                                         "machine": machine,
+                                                                         "lanes": lanes,
+                                                                         "lane": lane,
+                                                                         "merge": merge,
+                                                                         "doc_ok": doc_ok},
+                                                                        kind, eq, hp)
 
 
 # ---- the bounded merge pipeline: driver -> merge-commit hook ->
@@ -572,14 +565,15 @@ def _model_pipeline(n, kt, ko, flavor, both_sides, msg_pass, ours_is_trunk):
     state = {"staged": staged, "dec_shape": shape, "pin": None,
              "naming": True, "evidence": True, "cite_ok": cite_ok,
              "dirty": False, "untracked": False, "machine": "build",
-             "lanes": True, "lane": True, "merge": True}
+             "lanes": True, "lane": True, "merge": True,
+             "doc_ok": True}
     exitv, lane = model_hook(state, "pass" if msg_pass else "none",
                              False, False)
     if exitv:
         return "merge-refused", {"lane": lane}
     # merge_post: merge_state re-derives the trunk by prefix
-    # (decisions.py:794); merge_fix shifts moved-side-only files
-    # (decisions.py:806-837).
+    # (decisions.py:819-824); merge_fix shifts moved-side-only files
+    # (decisions.py:844-861).
     prefix_trunk = (merged[:len(trunk)] == trunk)
     if not prefix_trunk:
         return "driver-conflict", {}
@@ -591,20 +585,20 @@ def _model_pipeline(n, kt, ko, flavor, both_sides, msg_pass, ours_is_trunk):
             rewritten.append("docs/side.md")
     if not rewritten:
         return "converged-noop", {}
-    # the amend: MERGE_HEAD deleted first (decisions.py:884-891). A
+    # the amend: MERGE_HEAD deleted first (decisions.py:918-923). A
     # pass-trailer HEAD is amended with its message plus one marker
     # line (_MERGE_POST_MARKER) via -F .git/MERGE_POST_MSG, so the
     # message differs, the fold guard steps aside, and the hook judges
     # the amended tree; any other HEAD keeps --no-edit
-    # (decisions.py:892-917). DECISIONS is not staged, so the hook's
-    # DECISIONS citation scan is gated off (commits.py:768).
+    # (decisions.py:924-933). DECISIONS is not staged, so the hook's
+    # DECISIONS citation scan is gated off (commits.py:757).
     amend_staged = (frozenset(["CITE", "BUILD"]) if msg_pass
                     else frozenset(["CITE"]))
     amend_state = {"staged": amend_staged, "dec_shape": None,
                    "pin": None, "naming": True, "evidence": True,
                    "cite_ok": True, "dirty": False, "untracked": False,
                    "machine": "build", "lanes": True,
-                   "lane": True, "merge": True}
+                   "lane": True, "merge": True, "doc_ok": True}
     if msg_pass:
         exitv, lane = model_hook(amend_state, "pass", False, True)
     else:
@@ -735,7 +729,7 @@ def _lifecycle_step(st, event):
             {"staged": staged, "dec_shape": s["dec"], "pin": None,
              "naming": True, "evidence": True, "cite_ok": True,
              "dirty": s["dirty"], "untracked": False, "machine": "build",
-             "lanes": True}, kind, False, _head_pass(s))
+             "lanes": True, "doc_ok": True}, kind, False, _head_pass(s))
         if exitv:
             return st, exitv, "refused"
         s["head"] = f"plain-{kind}" if kind != "none" else "plain-n"
@@ -744,14 +738,14 @@ def _lifecycle_step(st, event):
     if event == "amend-noedit":
         # git runs commit-msg on --amend --no-edit with HEAD's message;
         # while MERGE_HEAD exists git refuses --amend (stated
-        # assumption, decisions.py:884-891)
+        # assumption, decisions.py:916-917)
         if s["in_merge"]:
             return st, 1, "git-refuses-amend-during-merge"
         exitv, _ = model_hook(
             {"staged": staged, "dec_shape": s["dec"], "pin": None,
              "naming": True, "evidence": True, "cite_ok": True,
              "dirty": s["dirty"], "untracked": False, "machine": "build",
-             "lanes": True}, _head_kind(s), True, _head_pass(s))
+             "lanes": True, "doc_ok": True}, _head_kind(s), True, _head_pass(s))
         if exitv:
             return st, exitv, "refused"
         s["staged"] = frozenset()
@@ -764,7 +758,7 @@ def _lifecycle_step(st, event):
             {"staged": staged, "dec_shape": s["dec"], "pin": None,
              "naming": True, "evidence": True, "cite_ok": True,
              "dirty": s["dirty"], "untracked": False, "machine": "build",
-             "lanes": True}, "pass", False, _head_pass(s))
+             "lanes": True, "doc_ok": True}, "pass", False, _head_pass(s))
         if exitv:
             return st, exitv, "refused"
         s["head"] = "plain-pass"
@@ -800,14 +794,14 @@ def _lifecycle_step(st, event):
     if event == "complete-manual":
         if not s["in_merge"]:
             return st, 1, "no-merge-in-progress"
-        # pre-commit merge_hook shifts first (decisions.py:840-856);
+        # pre-commit merge_hook shifts first (decisions.py:871-876);
         # DECISIONS itself is staged for a manual merge commit
         s["staged"] = s["staged"] | {"CITE"}
         exitv, _ = model_hook(
             {"staged": s["staged"], "dec_shape": "rewrite-valid",
              "pin": None, "naming": True, "evidence": True,
              "cite_ok": True, "dirty": False, "untracked": False,
-             "machine": "build", "lanes": True}, "none", False, False)
+             "machine": "build", "lanes": True, "doc_ok": True}, "none", False, False)
         if exitv:
             return s, exitv, "refused"
         s["head"] = "merge-n"
@@ -816,8 +810,8 @@ def _lifecycle_step(st, event):
         return s, 0, "merge-committed"
     if event == "post-merge-rerun":
         # merge_fix rewrites nothing on a rerun (idempotent:
-        # decisions.py:809-811, 832-836), so merge_post takes its
-        # early return (decisions.py:878-883) in every reachable state
+        # decisions.py:833-834, 855-858), so merge_post takes its
+        # early return (decisions.py:910-915) in every reachable state
         rewritten = []
         if not rewritten:
             return st, 0, "noop"
@@ -825,19 +819,19 @@ def _lifecycle_step(st, event):
             {"staged": staged, "dec_shape": s["dec"], "pin": None,
              "naming": True, "evidence": True, "cite_ok": True,
              "dirty": s["dirty"], "untracked": False, "machine": "build",
-             "lanes": True}, _head_kind(s), True, _head_pass(s))
+             "lanes": True, "doc_ok": True}, _head_kind(s), True, _head_pass(s))
         if exitv:
             return st, exitv, "refused"
         s["staged"] = frozenset()
         s["shifts"] = False
         return s, 0, "amended"
     if event == "post-rewrite":
-        # commits.py:1076-1109: detection only, always exit 0
+        # commits.py:1069-1102: detection only, always exit 0
         return st, 0, "detection-only"
     if event == "land-pick":
         if staged or s["dirty"] or s["in_merge"]:
             return st, 1, "land-preflight"
-        # commits.py:929-1017: cherry-pick -n then a FRESH `git commit
+        # commits.py:922-1010: cherry-pick -n then a FRESH `git commit
         # -F`; the replayed message differs from HEAD's in every
         # generated history, so the hook call never carries eq=True.
         # land never amends (lesson 37).
@@ -845,7 +839,7 @@ def _lifecycle_step(st, event):
             {"staged": frozenset(["BUILD"]), "dec_shape": "append",
              "pin": None, "naming": True, "evidence": True,
              "cite_ok": True, "dirty": False, "untracked": False,
-             "machine": "build", "lanes": True}, "pass", False,
+             "machine": "build", "lanes": True, "doc_ok": True}, "pass", False,
             _head_pass(s))
         if exitv:
             s2 = dict(st)
@@ -879,7 +873,7 @@ def _is_ancestor(graph, old, new):
 
 
 def _model_rewrite_damage(graph, old, new, upstream):
-    # commits.py:1032-1073: dropped = reachable old not new; a
+    # commits.py:1025-1066: dropped = reachable old not new; a
     # patch-id-preserving replay is not damage; counted only when
     # reachable from upstream or carrying pass. A dropped merge whose
     # parent set matches a kept merge carrying the merge-post marker
@@ -908,7 +902,7 @@ def _model_rewrite_damage(graph, old, new, upstream):
 
 
 def _model_pre_push(graph, lines):
-    # commits.py:1112-1151: creation skipped; deletion judged history-wide
+    # commits.py:1105-1144: creation skipped; deletion judged history-wide
     # by pass trailers alone; FF untouched; non-FF via rewrite_damage
     # with no upstream.
     refused = []
@@ -929,7 +923,6 @@ def _model_pre_push(graph, lines):
 
 
 def _model_merge_verdict(range_commits):
-    # commits.py:1242-1289: first-parent walk of a merge's range.
     total = verified = 0
     for is_build, msg in range_commits:
         if not is_build:
@@ -946,7 +939,7 @@ def _model_merge_verdict(range_commits):
 
 
 def _model_land(hook_allows, subject_matches, pre_head):
-    # commits.py:929-1017: cherry-pick -n (assumed to apply), the real
+    # commits.py:922-1010: cherry-pick -n (assumed to apply), the real
     # commit-msg hook at the fresh `git commit -F`, subject verify.
     # There is no amend anywhere in the transition (lesson 37): the
     # only way HEAD moves is a fresh commit or the reset --hard
@@ -995,6 +988,8 @@ def _run_order(deep, report):
         build = "BUILD" in s["staged"]
         if build and kind == "none" and exitv != 1:
             inv_fail.append("silence allowed for a build-input commit")
+        if not build and not s["doc_ok"] and exitv == 0:
+            inv_fail.append("docs-only commit allowed with stale docgen")
         if kind == "wip" and s["pin"] in ("valid", "delete", "dead") \
                 and exitv == 0:
             inv_fail.append("wip allowed to move the pin")
@@ -1027,7 +1022,7 @@ def _run_order(deep, report):
     if inv_fail:
         report.extend(inv_fail[:4])
         return (f"{n_states} states, invariant failure", False, facts)
-    facts["lane_invariants"] = 10
+    facts["lane_invariants"] = 11
 
     # bounded event interleaving
     seeds = [_lifecycle_seed("plain-pass"), _lifecycle_seed("plain-wip"),
@@ -1050,7 +1045,7 @@ def _run_order(deep, report):
                         report.append(
                             "post-rewrite changed the state or exited "
                             "nonzero: it is detection-only "
-                            "(commits.py:1076-1109)")
+                            "(commits.py:1069-1102)")
                         return (f"post-rewrite violated at depth {depth}",
                                 False, facts)
                 if note in ("refused", "git-refuses-amend"):
@@ -1301,7 +1296,7 @@ def _run_driver(deep, report):
         a, b = bad_pairs[0][4], bad_pairs[0][5]
         report.append(
             f"ROW-SHIFT CONTRACT VIOLATION ({len(bad_pairs)} configs): "
-            f"the code's shift threshold (decisions.py:685) moved a "
+            f"the code's shift threshold (decisions.py:705) moved a "
             f"number the contract holds fixed; the fixed threshold is "
             f"> base_len + 1 (base rows are lines 2..base_len+1, "
             f"DECISIONS row 1072). Spec keeps: {a!r} — code emits: "
@@ -1350,7 +1345,7 @@ def _run_traces(deep, report):
          "pin": None, "naming": True, "evidence": True,
          "cite_ok": True, "dirty": False,
          "untracked": False, "machine": "build",
-         "lanes": True}, **kw)
+         "lanes": True, "doc_ok": True}, **kw)
     # T1 silence
     check("silence-build-input",
           model_hook(st(staged={"BUILD"}), "none", False, False)
@@ -1358,6 +1353,9 @@ def _run_traces(deep, report):
     check("silence-docs-only",
           model_hook(st(staged={"DEC"}), "none", False, False)
           == (0, "allow-docs"))
+    check("docs-docgen-refuses",
+          model_hook(st(staged={"DEC"}, doc_ok=False), "none", False, False)
+          == (1, "docgen"))
     # T2 identity for both kinds; dumpless defers
     check("identity-wip",
           model_hook(st(staged={"BUILD"}, dirty=True), "wip", False, False)
@@ -1524,7 +1522,7 @@ def _run_traces(deep, report):
           str(merged[5]))
     # T11 the lab's automatic-merge shape is refused by the real
     # commit-msg hook (the lab ships no commit-msg hook,
-    # merge_fixtures.py:172-177, so only this model sees it)
+    # merge_fixtures.py:199-200, so only this model sees it)
     got = _model_pipeline(3, 1, 2, "own-first", False, False, False)[0]
     check("lab-shape-merge-refused", got == "merge-refused", got)
     # T12 the last-base-row citation is held end to end (row 1072):
@@ -1542,6 +1540,9 @@ _MUTATIONS = (
     ("fold-ignores-staged-diff",
      "if head_pass and eq and staged:",
      "if head_pass and eq:", "order"),
+    ("docs-docgen-skip",
+     '        if not s["doc_ok"]:\n            return 1, "docgen"',
+     '        if False:\n            return 1, "docgen"', "order"),
     ("parse-first-wins",
      '            verdict = ("wip", m.group(1))',
      '            verdict = ("wip", m.group(1)) if verdict is None '
@@ -1557,10 +1558,10 @@ _MUTATIONS = (
      '    if s.get("lane"):\n        return 1, "lane"', "order"),
     ("identity-wip-skip",
      '    if kind == "wip":\n        if s["dirty"] or s["untracked"]:\n'
-     '            # commits.py:900, identity_error\n'
+     '            # commits.py:893, identity_error\n'
      '            return 1, "identity"',
      '    if kind == "wip":\n        if False:\n'
-     '            # commits.py:900, identity_error\n'
+     '            # commits.py:893, identity_error\n'
      '            return 1, "identity"', "order"),
     ("wip-pin-lane-deleted",
      '            return 1, "pin-wip"', '            pass', "order"),
@@ -1609,9 +1610,14 @@ def _load_mutated(old, new):
     block = _model_src()
     if old not in block:
         return None
-    ns = {"re": re}
-    exec(block.replace(old, new, 1), ns)  # noqa: S102 - the mutation harness
-    return ns
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "mutated_model.py"
+        path.write_text("import re\n" + block.replace(old, new, 1),
+                        encoding="utf-8", newline="")
+        spec = importlib.util.spec_from_file_location("mutated_model", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return vars(mod)
 
 
 def _run_mutations(deep, report):
@@ -1644,7 +1650,7 @@ def _run_mutations(deep, report):
                 s0 = {"staged": frozenset(), "dec_shape": None,
                       "pin": None, "naming": True, "evidence": True,
                       "cite_ok": True, "dirty": False, "untracked": False,
-                      "machine": "build", "lanes": True}
+                      "machine": "build", "lanes": True, "doc_ok": True}
                 want0 = ns["spec_hook"](s0, "pass", True, True)
                 got0 = ns["model_hook"](s0, "pass", True, True)
                 if want0 != got0:
@@ -1722,10 +1728,12 @@ def _run_traces_ns(ns, report):
          "pin": None, "naming": True, "evidence": True,
          "cite_ok": True, "dirty": False,
          "untracked": False, "machine": "build",
-         "lanes": True}, **kw)
+         "lanes": True, "doc_ok": True}, **kw)
     mh = ns["model_hook"]
     if mh(st(staged={"BUILD"}), "none", False, False)[0] != 1:
         report.append("silence accepted for a build-input commit")
+    if mh(st(staged={"DEC"}, doc_ok=False), "none", False, False) != (1, "docgen"):
+        report.append("docs-only docgen refusal vanished")
     if mh(st(staged={"BUILD", "PIN"}, pin="valid"), "wip", False,
           False) != (1, "pin-wip"):
         report.append("the wip pin lane moved or vanished")
@@ -1762,7 +1770,7 @@ _HOOK_ENTRIES = {
 }
 
 _ANCHORS = (
-    ("tools/fe9/commits.py", r': pass \((.+)\)\s*$', "verdict grammar"),
+    ("tools/fe9/revision.py", r': pass \((.+)\)\s*$', "verdict grammar"),
     ("tools/fe9/commits.py", 'message.rstrip() != head_msg.rstrip()',
      "fold: message equality"),
     ("tools/fe9/commits.py", '"diff", "--cached", "--quiet", "HEAD"',
@@ -1802,6 +1810,8 @@ _ANCHORS = (
      "DECISIONS pure-append test"),
     ("tools/fe9/commits.py", 'if not build_inputs:',
      "build-input early return"),
+    ("tools/fe9/commits.py", 'docs_docgen_error(root)',
+     "docs-only docgen lane"),
     ("tools/fe9/commits.py", 'staged build inputs with no verdict',
      "silence refusal"),
     ("tools/fe9/commits.py", '# before the naming lane',
@@ -1820,9 +1830,9 @@ _ANCHORS = (
      "rewrite_damage pass-only"),
     ("tools/fe9/commits.py", 'if remote_sha == _ZERO:',
      "pre-push deletion lane"),
-    ("tools/fe9/commits.py", 'no build-input commits in range',
+    ("tools/fe9/revision.py", 'no build-input commits in range',
      "vacuous merge pass"),
-    ("tools/fe9/commits.py", 'r.stdout.strip() == ".githooks"',
+    ("tools/fe9/revision.py", 'r.stdout.strip() == ".githooks"',
      "hooks_installed checks only hooksPath"),
     ("tools/fe9/decisions.py", 'if int(m.group(0)) > base_len + 1 else',
      "shift threshold (row 1072: the last base row is base_len+1)"),
@@ -1869,7 +1879,7 @@ def _run_live(deep, report):
     missing = [h for h in _HOOK_ENTRIES if not (hooks_dir / h).is_file()]
     if missing:
         report.append(f".githooks lacks {', '.join(missing)}: the guard "
-                      "set is all-or-nothing (commits.py:1165-1171)")
+                      "set is all-or-nothing (commits.py:1158-1164)")
     else:
         for hook, needles in _HOOK_ENTRIES.items():
             text = (hooks_dir / hook).open(encoding="utf-8", newline="").read()
@@ -1889,7 +1899,7 @@ def _run_live(deep, report):
     facts["driver"] = "set" if "merge-driver" in drv else "(unset)"
     if hp == ".githooks" and "merge-driver" not in drv:
         report.append("hooks on, driver off: the state hooks_installed "
-                      "cannot report (commits.py:1295-1299) is live on "
+                      "cannot report (revision.py:115-117) is live on "
                       "this machine")
     if hp != ".githooks":
         report.append(f"core.hooksPath is {hp!r}, not .githooks: the "
@@ -1962,7 +1972,7 @@ def _findings(facts):
             "whose moved-side citation points at the wrong row "
             "(amended-mispointed): rot lands silently through "
             "merge_post, whose amend never stages DECISIONS.tsv, so "
-            "the hook's citation scan is gated off (commits.py:768). "
+            "the hook's citation scan is gated off (commits.py:757). "
             "The model and the identity spec agree on every one of "
             "these, so this is a contract violation, not a modeling "
             "error: classify before touching anything.")
@@ -2017,7 +2027,7 @@ def run(deep, only):
         report = []
         try:
             stat = fn(report)
-        except Exception as e:  # noqa: BLE001 - a layer verdicts, never crashes
+        except Exception as e:
             results.append((name, False,
                             f"crashed: {type(e).__name__}: {e}", report,
                             {}))

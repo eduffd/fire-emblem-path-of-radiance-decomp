@@ -4,7 +4,7 @@ Derives the block, never stores it (MC8: 89b635e7 shipped with the tree
 still missing a file no handoff line mentioned). The block joins:
 
   unverified  commits beneath --base a fresh agent inherits (wip or no
-              verdict on build inputs) — commits.handoff's read
+              verdict on build inputs) — revision.handoff's read
   repair      git states that need repair before work continues
   parked      parked units with their walls/attempt state — the queue
               must never re-offer them (lessons 24/25)
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.fe9 import answer, cli, commits
+from tools.fe9 import answer, cli, revision
 from tools.fe9.model import parse, unit as unit_model
 from tools.fe9.porcelain import repair
 
@@ -43,7 +43,7 @@ def emit(code: int, **extra) -> int:
 def block(root: Path, base: str = "main") -> dict:
     """The handoff payload; every section derives from a store."""
     out: dict = {"base": base}
-    out["unverified"] = commits.handoff(root, base)
+    out["unverified"] = revision.handoff(root, base)
     out["repair"] = [{"state": s["state"], "detail": s["detail"]}
                      for s in repair.diagnose(root)]
     parked = []

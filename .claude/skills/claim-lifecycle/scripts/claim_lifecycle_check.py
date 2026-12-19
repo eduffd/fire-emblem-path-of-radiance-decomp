@@ -1271,13 +1271,13 @@ def layer_findings(res):
 
     enforced = parkjoin.JOIN_ENFORCED
     signal = (
-        "status.py:349-351 is display-only, but the state it prints is "
+        "status.py:361-363 is display-only, but the state it prints is "
         "enforced elsewhere: parkjoin's registered-trap direction reddens a "
         "units.toml park annotation on a registered key, and with "
         "JOIN_ENFORCED both this checker and the merge hook refuse it unless "
         "a governed `mark coexistence` row attests it"
         if enforced else
-        "status.py:349-351 is display-only and parkjoin's registered-trap "
+        "status.py:361-363 is display-only and parkjoin's registered-trap "
         "direction reports the state without refusing it "
         "(JOIN_ENFORCED is False)")
     _, _, trap_path = run_closure(GUARDS)

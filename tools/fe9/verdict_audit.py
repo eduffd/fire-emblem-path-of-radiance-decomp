@@ -31,7 +31,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from tools.fe9 import answer, cli, commits, inputs, proc
+from tools.fe9 import answer, cli, inputs, proc, revision
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -70,7 +70,7 @@ def audit_range(root: Path, base: str, head: str) -> list[dict]:
                     f"{base}..{head}").split()
     offenders = []
     for sha in shas:
-        cv = commits.commit_verdict(root, sha)
+        cv = revision.commit_verdict(root, sha)
         if cv["verdict"] != "no verdict":
             continue
         files = _checked(root, "diff-tree", "--no-commit-id", "--name-only",
@@ -168,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         for entry in offenders:
             print(f"RED  {entry['sha']}: {entry['subject']} - landed "
-                  f"without a verdict trailer - {commits.NO_VERDICT_FIX}")
+                  f"without a verdict trailer - {revision.NO_VERDICT_FIX}")
         print(f"verdict-audit: {'RED' if offenders else 'GREEN'}: "
               f"{len(offenders)} offender(s) in {args.base}..{args.head}")
         code = 1 if offenders else 0
