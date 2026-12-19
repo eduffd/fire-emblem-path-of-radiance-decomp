@@ -3,36 +3,42 @@
 
 One owner per fact: the documented-delta slot comes from units.toml plus
 the DOL section table, the gate evidence-dir slot from gate.py's own
-format string, the o2dol behavior slot from o2dol.py's mask table, and
-the CLAUDE.md slots from the porcelain verbs' docstrings and the hook's
-own verdict parser — the measured duplication families (verb table,
-verdict-trailer grammar, re-seal/CHECK-fix advice) generated with
-markers so a hand edit inside a slot fails the docgen lane (F5:
-measured families only; judgment prose stays authored). Only text
-between a slot's markers is rewritten; narrative prose is never
-touched. The README carries no generated slot (the status block was
-deleted in pass-5 U4; a build writing a tracked file collides with the
-commit hook's tree-identity rule).
+format string, the o2dol behavior slot from o2dol.py's mask table, the
+COORDINATION.md header slot from status's own derivation (predicate
+share, parked count, latest wave), and the CLAUDE.md slots from the
+porcelain verbs' docstrings and the hook's own verdict parser — the
+measured duplication families (verb table, verdict-trailer grammar,
+re-seal/CHECK-fix advice) generated with markers so a hand edit inside a
+slot fails the docgen lane (F5: measured families only; judgment prose
+stays authored). Only text between a slot's markers is rewritten;
+narrative prose is never touched. validate() also refuses a duplicated
+claim key in COORDINATION.md's claim table: one row per claim key.
+The README carries no generated slot (the status block was deleted in
+pass-5 U4; a build writing a tracked file collides with the commit
+hook's tree-identity rule).
 
 Usage:
   python3 -m tools.fe9.docgen           # regenerate slots in place
   python3 -m tools.fe9.docgen --check   # exit 1 naming the fix if stale
 
 configure.py calls validate() after check.validate(), so a stale slot
-fails configure at edit time with the fix command in the message; CI
-runs --check after ninja for the same guarantee on the remote side.
+fails configure at edit time with the fix command in the message; the
+commit hook runs it on docs-only commits too, and CI runs --check after
+ninja for the same guarantee on the remote side.
 """
 import re
 import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, commits, dol
+from tools.fe9 import cli, dol, revision, status
 from tools.fe9.model.parse import load_annotations
 
 FEATURE = Path(".claude/skills/verify/features/dol-relink-identity.md")
 CLAUDE = Path("CLAUDE.md")
+COORDINATION = Path("COORDINATION.md")
 ORIG = Path("orig/GFEE01/sys/main.dol")
+REPORT = Path("build/GFEE01/report.json")
 
 
 def _apply(text: str, start: str, end: str, label: str,
@@ -153,16 +159,13 @@ def _verb_table_slot(root: Path) -> tuple[str | None, str | None]:
 
 
 def _verdict_grammar_slot(root: Path) -> tuple[str | None, str | None]:
-    """The verdict-trailer grammar, from the hook's own parser: the slot
-    renders commits.TRAILER_KEY and --check refuses if the documented
-    forms stop being exactly what commits.parse accepts."""
-    key = commits.TRAILER_KEY
-    if commits.parse(f"{key}: pass (evidence text)") != ("pass",
+    key = revision.TRAILER_KEY
+    if revision.parse(f"{key}: pass (evidence text)") != ("pass",
                                                          "evidence text") \
-            or commits.parse(f"{key}: wip a named reason") != (
+            or revision.parse(f"{key}: wip a named reason") != (
                 "wip", "a named reason") \
-            or commits.parse(f"{key}: pass evidence text") is not None:
-        sys.exit("docgen: the verdict grammar in tools/fe9/commits.py moved "
+            or revision.parse(f"{key}: pass evidence text") is not None:
+        sys.exit("docgen: the verdict grammar in tools/fe9/revision.py moved "
                  "off the documented trailer forms — update the "
                  "verdict-grammar slot by hand")
     return (f"A commit touching build inputs (`src/`, `include/`, "
@@ -191,6 +194,59 @@ def _reseal_slot(root: Path) -> tuple[str | None, str | None]:
             "incident behind it).", None)
 
 
+def _coordination_slot(root: Path) -> tuple[str | None, str | None]:
+    if not (root / REPORT).exists():
+        return None, (f"no {REPORT} (run: ninja build/GFEE01/report.json)")
+    st = status.derive(root)
+    stale = st.payload["stale"]
+    if stale:
+        detail = (f"{stale['pending']} edge(s) pending"
+                  if "pending" in stale else "build-graph oracle failed")
+        return None, (f"{REPORT} stale per the build-graph oracle ({detail}): "
+                      f"run: {stale['fix']}")
+    p = st.progress.predicate
+    parked = st.payload["breakdown"]["parked"]["units"]
+    wave = st.payload["latest_wave"]
+    if wave is None:
+        return None, "no wave-<N> rows in DECISIONS.tsv (latest wave unknown)"
+    return (f"Live (`python3 -m tools.fe9.status`): C/C++ predicate share "
+            f"{p.percent:.2f}% ({p.source_matched:,} / {p.dol_total:,} B); "
+            f"parked units: {parked}; latest wave: {wave}."), None
+
+
+def claim_key_errors(root: Path) -> list[str]:
+    """One row per claim key in COORDINATION.md's claim table: a key on
+    two rows is a duplicate claim record (typically a stale In progress
+    row beside its Ended row). Empty when every key is unique."""
+    path = root / COORDINATION
+    if not path.exists():
+        return []
+    first: dict[str, int] = {}
+    dups: dict[str, list[int]] = {}
+    for i, line in enumerate(
+            path.open(encoding="utf-8", newline="").read().splitlines(), 1):
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        key = cells[0]
+        if len(cells) != 4 or key in ("Claimant", "") \
+                or set(key) <= set("-: "):
+            continue
+        if key in first:
+            dups.setdefault(key, [first[key]]).append(i)
+        else:
+            first[key] = i
+    out = []
+    for key, lines in dups.items():
+        where = ", ".join(str(n) for n in lines)
+        out.append(
+            f"{COORDINATION} claim table: key {key!r} appears in "
+            f"{len(lines)} rows (lines {where}); one row per claim key\n"
+            f"    fix: update one row in place or give parallel lanes "
+            f"distinct keys; drop the stale In progress row")
+    return out
+
+
 def _slot(slot: str) -> tuple[str, str]:
     return (f"<!-- docgen:{slot}:start -->", f"<!-- docgen:{slot}:end -->")
 
@@ -207,6 +263,10 @@ TARGETS = [
      [("verb-table", *_slot("verb-table"), _verb_table_slot),
       ("verdict-grammar", *_slot("verdict-grammar"), _verdict_grammar_slot),
       ("re-seal", *_slot("re-seal"), _reseal_slot)],
+     "python3 -m tools.fe9.docgen"),
+    (COORDINATION,
+     [("coordination-header", *_slot("coordination-header"),
+       _coordination_slot)],
      "python3 -m tools.fe9.docgen"),
 ]
 
@@ -251,15 +311,19 @@ def _fix_for(name: str) -> str:
 
 def validate(root: Path) -> None:
     """configure-time freshness check: fail naming the fix when a
-    generated slot is stale."""
+    generated slot is stale or a claim key is duplicated."""
     t0 = time.perf_counter()
     changed, skipped, total, current = _refresh(root, write=False)
     dt = time.perf_counter() - t0
+    problems = []
     if changed:
         fixes = "; ".join(f"{name} -> fix: {_fix_for(name)}"
                           for name in changed)
-        sys.exit(f"configure validation failed: generated doc slots stale: "
-                 f"{', '.join(changed)}\n    {fixes}")
+        problems.append(f"generated doc slots stale: "
+                        f"{', '.join(changed)}\n    {fixes}")
+    problems.extend(claim_key_errors(root))
+    if problems:
+        sys.exit("configure validation failed: " + "\n".join(problems))
     if skipped:
         why = "; ".join(f"{name} skipped ({reason})"
                         for name, reason in skipped)

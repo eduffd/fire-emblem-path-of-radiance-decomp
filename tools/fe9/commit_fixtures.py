@@ -55,7 +55,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, commits, proc
+from tools.fe9 import cli, commits, docgen, proc
 
 _REPO = Path(__file__).resolve().parents[2]
 
@@ -125,14 +125,59 @@ def _lane_refused(r: subprocess.CompletedProcess, problems: list[str],
         problems.append("HEAD moved despite the refusal")
 
 
+_DOCGEN_LAB_FILES = {
+    ".claude/skills/verify/features/dol-relink-identity.md": (
+        "<!-- docgen:gate-evidence-dir:start -->\nplaceholder\n"
+        "<!-- docgen:gate-evidence-dir:end -->\n\n"
+        "<!-- docgen:o2dol-behavior:start -->\nplaceholder\n"
+        "<!-- docgen:o2dol-behavior:end -->\n"),
+    "CLAUDE.md": (
+        "<!-- docgen:verb-table:start -->\nplaceholder\n"
+        "<!-- docgen:verb-table:end -->\n\n"
+        "<!-- docgen:verdict-grammar:start -->\nplaceholder\n"
+        "<!-- docgen:verdict-grammar:end -->\n\n"
+        "<!-- docgen:re-seal:start -->\nplaceholder\n"
+        "<!-- docgen:re-seal:end -->\n"),
+    "tools/fe9/gate.py": 'ev = ROOT / ".verify" / f"gate-{name}-{ts}"\n',
+    "tools/o2dol.py": ("if rtype == 10:  # fixture relocation\n"
+                       "    mask = 0x03FFFFFC\n"),
+    "tools/fe9/porcelain/demo.py": '"""Demo: fixture verb."""\n',
+    "tools/fe9/seal.py": "",
+    "tools/fe9/worktree.py": "",
+    ".claude/skills/verify/scripts/dol_check.py": "",
+}
+
+_LAB_DECISIONS = (
+    ["what\twhy\tevidence\tresult",
+     "2026-10-26 lab base row\tbase\tevidence\tdone"]
+    + [f"2026-10-26 lab pad row {n}\tpad\tevidence\tdone"
+       for n in range(3, 84)]
+    + ["2026-10-26 lab seal relink\tseal relink tolerance"
+       "\tevidence\tdone"]
+)
+
+
+def _seed_docgen(root: Path) -> None:
+    for rel, text in _DOCGEN_LAB_FILES.items():
+        dst = root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(text, encoding="utf-8", newline="")
+    (root / "COORDINATION.md").write_text(
+        "# Crew coordination\n\n"
+        "<!-- docgen:coordination-header:start -->\n"
+        "Live (`python3 -m tools.fe9.status`): placeholder.\n"
+        "<!-- docgen:coordination-header:end -->\n",
+        encoding="utf-8", newline="")
+    docgen._refresh(root, write=True)
+
+
 def _lab_repo(tmp: Path, name: str) -> Path:
     """A throwaway repo with one base commit (tagged `base`), origin/main
     pinned to it, and the real commits.py hooks installed."""
     root = tmp / name
     root.mkdir()
     (root / "DECISIONS.tsv").write_text(
-        "what\twhy\tevidence\tresult\n"
-        "2026-10-26 lab base row\tbase\tevidence\tdone\n", encoding="utf-8", newline="")
+        "\n".join(_LAB_DECISIONS) + "\n", encoding="utf-8", newline="")
     (root / "base.txt").write_text("base\n", encoding="utf-8", newline="")
     _git(root, "init", "-q", "-b", "main")
     _git(root, "config", "user.email", "lab@example.invalid")
@@ -148,6 +193,7 @@ def _lab_repo(tmp: Path, name: str) -> Path:
                      f'"{sys.executable}" -m tools.fe9.commits {entry}\n', encoding="utf-8", newline="")
         h.chmod(0o755)
     _git(root, "config", "core.hooksPath", ".githooks")
+    _seed_docgen(root)
     r = _commit(root, "base")
     assert r.returncode == 0, r.stderr
     _git(root, "tag", "base")
@@ -340,6 +386,8 @@ def _rewind_guard(root: Path) -> tuple[bool, str]:
     _git(root, "add", "-A")
     with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
         f.write("2026-10-26 lab landed row\tthe landing\tevidence\tdone\n")
+    appended_row = len((root / "DECISIONS.tsv").open(
+        encoding="utf-8", newline="").read().splitlines())
     r = _git(root, "commit", "-m", "pushed landing\n\nVerdict: pass (lab)")
     assert r.returncode == 0, r.stderr
     pushed = _head(root)
@@ -359,7 +407,7 @@ def _rewind_guard(root: Path) -> tuple[bool, str]:
         problems.append("dropped pass commit not named")
     if "reset --hard" not in out:
         problems.append("no reset --hard recovery printed")
-    if "row 3" not in out:
+    if f"row {appended_row}" not in out:
         problems.append("dropped DECISIONS row not named")
     if wip[:8] in out:
         problems.append("the dropped unpushed wip commit was named")
@@ -524,11 +572,13 @@ def _lane_merge_post_amend(root: Path) -> tuple[bool, str]:
          f'env PYTHONPATH="{_REPO}" "{sys.executable}" -m '
          'tools.fe9.decisions merge-driver %O %A %B %L %P')
     _git(root, "checkout", "-q", "-b", "fleet/fied22-q999")
+    added = len(_LAB_DECISIONS) + 1
+    moved = added + 2
     with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
         f.write("2026-12-19 probe conversion\tlane probe\tevidence\tdone\n")
     p = root / "src" / "game" / "probe.c"
     p.parent.mkdir(parents=True)
-    p.write_text("/* DECISIONS row 3: lane probe conversion */\n"
+    p.write_text(f"/* DECISIONS row {added}: lane probe conversion */\n"
                  "int probe(void){return 0;}\n", encoding="utf-8", newline="")
     _git(root, "add", "-A")
     lane = _git(root, "commit", "-m",
@@ -558,11 +608,11 @@ def _lane_merge_post_amend(root: Path) -> tuple[bool, str]:
     if _git(root, "status", "--porcelain").stdout.strip():
         problems.append("shifted citations left staged or uncommitted")
     shown = _git(root, "show", "HEAD:src/game/probe.c").stdout
-    if "DECISIONS row 5" not in shown:
+    if f"DECISIONS row {moved}" not in shown:
         problems.append("amended merge commit did not shift the probe.c "
-                        f"citation to row 5: {shown.splitlines()[:1]}")
-    if "DECISIONS row 3" in shown:
-        problems.append("amended merge commit still cites row 3")
+                        f"citation to row {moved}: {shown.splitlines()[:1]}")
+    if f"DECISIONS row {added}" in shown:
+        problems.append(f"amended merge commit still cites row {added}")
     if len(_git(root, "rev-list", "--parents", "-n", "1",
                  "HEAD").stdout.split()) < 3:
         problems.append("HEAD is not a merge commit")
@@ -573,9 +623,9 @@ def _lane_merge_post_amend(root: Path) -> tuple[bool, str]:
     _lane_refused(fresh, problems, "d50-w8c", before, root)
     if problems:
         return False, "RED  lane merge-post amend: " + "; ".join(problems)
-    return True, ("ok  lane merge-post amend: shifted citation row 3 -> row 5 "
-                  "landed in the amended merge commit; a fresh lane commit "
-                  "on main after the merge still refused")
+    return True, (f"ok  lane merge-post amend: shifted citation row {added} -> "
+                  f"row {moved} landed in the amended merge commit; a fresh "
+                  "lane commit on main after the merge still refused")
 
 
 def _lane_cite_coord_exempt(root: Path) -> tuple[bool, str]:
@@ -1249,6 +1299,42 @@ def corpus(root: Path) -> int:
     return 0 if not refusals else 1
 
 
+def _docs_docgen_refused(root: Path) -> tuple[bool, str]:
+    path = root / "COORDINATION.md"
+    original = path.open(encoding="utf-8", newline="").read()
+    path.write_text(
+        original + "\n| Claimant | Branch | Area | Status |\n"
+        "|---|---|---|---|\n"
+        "| X-1 | b | a | In progress |\n"
+        "| X-1 | b | a | Ended |\n",
+        encoding="utf-8", newline="")
+    _git(root, "add", "--", "COORDINATION.md")
+    before = _head(root)
+    r = _git(root, "commit", "-m", "docs: duplicate claim key")
+    out = r.stdout + r.stderr
+    problems = []
+    if r.returncode == 0:
+        problems.append("the docs-only commit was allowed")
+    if "X-1" not in out or "claim table" not in out:
+        problems.append("refusal does not name the duplicate claim key")
+    if _head(root) != before:
+        problems.append("HEAD moved despite the refusal")
+    if problems:
+        return False, "RED  docs docgen: " + "; ".join(problems)
+    path.write_text(
+        original + "\n| Claimant | Branch | Area | Status |\n"
+        "|---|---|---|---|\n"
+        "| X-1 | b | a | Ended |\n",
+        encoding="utf-8", newline="")
+    _git(root, "add", "--", "COORDINATION.md")
+    ok = _git(root, "commit", "-m", "docs: one row per claim key")
+    if ok.returncode != 0:
+        return False, ("RED  docs docgen: repaired docs-only commit "
+                       "refused: " + _tail(ok))
+    return True, ("ok  docs docgen: a docs-only commit with a duplicated "
+                  "claim key is refused naming the key; repaired it commits")
+
+
 def run() -> int:
     """Every case in its own throwaway repo; evidence to .verify/."""
     ts = time.strftime("%Y%m%d-%H%M%S")
@@ -1291,6 +1377,7 @@ def run() -> int:
         ("pin-merge-no-row", _pin_merge_no_row, ()),
         ("pin-base-time-full-history", _pin_base_time_full_history, ()),
         ("proc-git-hook-env", _proc_git_hook_env, ()),
+        ("docs-docgen-refused", _docs_docgen_refused, ()),
     )
     ok = True
     lines = []

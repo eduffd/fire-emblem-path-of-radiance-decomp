@@ -42,6 +42,14 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            equal SHA-1s exit 2 named with no toolchain on the lane. The
            candidate grammar is proved the same pure way, and the compiler
            gate names an absent build/compilers instead of crashing (0259ff91)
+  docgen   COORDINATION.md's header facts render from status through a
+           docgen slot: a synthetic header carrying the wrong predicate
+           share, parked count, or latest wave fails validate naming the
+           stale slot; a stale report skips with the build-graph fix and is
+           never rewritten from cached data; a missing report skips with a
+           reason; a no-.git tree derives the header without crashing; a
+           duplicated claim key is named with both line numbers, and the
+           live tree validates with one row per claim key
 
 Each case asserts the live tree is clean too, so a stricter check cannot
 be shipped while the real config fails it.
@@ -50,6 +58,7 @@ Usage: python3 -m tools.fe9.check_fixtures [name ...]
 """
 import importlib.util
 import json
+import shutil
 import sys
 import tempfile
 import time
@@ -579,6 +588,127 @@ def check_vintage():
             "crashing; the unknown candidate lib is named")
 
 
+def check_docgen():
+    """COORDINATION.md's header slot renders from status and the claim
+    table keeps one row per claim key (see the module docstring's docgen
+    case)."""
+    from tools.fe9 import docgen
+
+    header = ("# Crew coordination\n\n"
+              "<!-- docgen:coordination-header:start -->\n"
+              "Live (`python3 -m tools.fe9.status`): C/C++ predicate share "
+              "50.00% (500 / 1,000 B); parked units: 7; latest wave: 3.\n"
+              "<!-- docgen:coordination-header:end -->\n")
+
+    def fake_status(_root, stale=None):
+        return SimpleNamespace(
+            progress=SimpleNamespace(predicate=SimpleNamespace(
+                source_matched=500, dol_total=1000, percent=50.0)),
+            payload={"breakdown": {"parked": {"units": 7}},
+                     "latest_wave": 3, "stale": stale})
+
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for rel in (".claude/skills/verify/features/dol-relink-identity.md",
+                    "CLAUDE.md", "tools/fe9/gate.py", "tools/o2dol.py",
+                    ".claude/skills/verify/scripts/dol_check.py",
+                    "tools/fe9/seal.py", "tools/fe9/worktree.py"):
+            dst = root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / rel, dst)
+        for p in (REPO / "tools/fe9/porcelain").glob("*.py"):
+            dst = root / "tools/fe9/porcelain" / p.name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, dst)
+        (root / "build/GFEE01").mkdir(parents=True)
+        (root / "build/GFEE01/report.json").write_text(
+            "{}", encoding="utf-8", newline="")
+        (root / "COORDINATION.md").write_text(
+            header, encoding="utf-8", newline="")
+        real = docgen.status.derive
+        docgen.status.derive = fake_status
+        try:
+            docgen.validate(root)
+            wrong_headers = (
+                header.replace("50.00%", "49.00%"),
+                header.replace("parked units: 7", "parked units: 8"),
+                header.replace("latest wave: 3", "latest wave: 2"),
+            )
+            for wrong in wrong_headers:
+                (root / "COORDINATION.md").write_text(
+                    wrong, encoding="utf-8", newline="")
+                _raises(SystemExit, lambda: docgen.validate(root),
+                        ["generated doc slots stale",
+                         "COORDINATION.md: coordination-header",
+                         "python3 -m tools.fe9.docgen"])
+            stale = {"oracle": "ninja -n build/GFEE01/report.json",
+                     "pending": 3, "fix": "ninja build/GFEE01/report.json"}
+            docgen.status.derive = lambda _root: fake_status(_root, stale)
+            mismatch = header.replace("50.00%", "51.00%")
+            (root / "COORDINATION.md").write_text(
+                mismatch, encoding="utf-8", newline="")
+            content, reason = docgen._coordination_slot(root)
+            _require(content is None and "stale" in reason
+                     and "ninja build/GFEE01/report.json" in reason,
+                     f"a stale report did not skip the slot: {content!r} / "
+                     f"{reason!r}")
+            changed, _, _, _ = docgen._refresh(root, write=True)
+            after = (root / "COORDINATION.md").open(
+                encoding="utf-8", newline="").read()
+            _require(not changed and after == mismatch,
+                     "a stale report rewrote the header from cached data")
+            docgen.validate(root)
+            docgen.status.derive = fake_status
+        finally:
+            docgen.status.derive = real
+        (root / "build/GFEE01/report.json").unlink()
+        content, reason = docgen._coordination_slot(root)
+        _require(content is None and "report.json" in reason,
+                 f"a missing report did not skip the slot: {content!r} / "
+                 f"{reason!r}")
+        docgen.validate(root)
+        dup = ("| Claimant | Branch | Area | Status |\n"
+               "|---|---|---|---|\n"
+               "| X-1 | b | a | In progress |\n"
+               "| Y-1 | b | a | Ended |\n"
+               "| X-1 | b | a | Ended |\n")
+        (root / "COORDINATION.md").write_text(
+            dup, encoding="utf-8", newline="")
+        errs = docgen.claim_key_errors(root)
+        _require(len(errs) == 1 and "X-1" in errs[0]
+                 and "2 rows" in errs[0] and "(lines 3, 5)" in errs[0],
+                 f"a duplicated claim key was not named with its lines: "
+                 f"{errs}")
+        nogo = root / "nogit"
+        (nogo / "config/GFEE01").mkdir(parents=True)
+        for rel in ("config/GFEE01/splits.txt", "config/GFEE01/units.toml"):
+            shutil.copyfile(REPO / rel, nogo / rel)
+        (nogo / "build/GFEE01").mkdir(parents=True)
+        (nogo / "build/GFEE01/report.json").write_text(
+            '{"measures": {"matched_code": 0, "total_code": 1000}, '
+            '"units": []}\n', encoding="utf-8", newline="")
+        (nogo / "DECISIONS.tsv").write_text(
+            "what\twhy\tevidence\tresult\n"
+            "2026-12-19 synthetic wave-7 row\tx\tevidence\tresult\n",
+            encoding="utf-8", newline="")
+        content, reason = docgen._coordination_slot(nogo)
+        _require(content is not None and "latest wave: 7" in content
+                 and "0.00% (0 / 1,000 B)" in content,
+                 f"a no-.git tree crashed or dropped the header: "
+                 f"{content!r} / {reason!r}")
+    live = docgen.claim_key_errors(REPO)
+    _require(not live,
+             f"the live COORDINATION.md has {len(live)} duplicated claim "
+             f"key(s): {live[0].splitlines()[0] if live else ''}")
+    docgen.validate(REPO)
+    return ("a wrong share, parked count, and latest wave each fail the "
+            "header slot named; a stale report skips naming the build-graph "
+            "fix and is never rewritten from cached data; a missing report "
+            "skips with a reason; a no-.git tree derives the header; a "
+            "duplicated claim key names both lines; the live tree validates "
+            "and its claim table has one row per key")
+
+
 FIXTURES = [
     ("units", check_units),
     ("symbols", check_symbols),
@@ -591,6 +721,7 @@ FIXTURES = [
     ("resolve", check_resolve),
     ("vintage", check_vintage),
     ("delta-bounds", check_delta_bounds),
+    ("docgen", check_docgen),
 ]
 
 

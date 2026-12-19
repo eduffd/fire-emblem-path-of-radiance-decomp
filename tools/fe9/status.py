@@ -5,6 +5,7 @@ Everything is derived; nothing here is hand-synced:
                      (units.toml), measures (report.json), verdict (seal),
                      unclaimed ranges (DOL .init/.text rows)
   report.Report      objdiff measurements; report.py owns the schema
+  DECISIONS.tsv      the latest wave number (`wave-<N>` rows)
 
 Progress is one block from model.progress: the C/C++ predicate share with
 its objdiff basis, the DOL objdiff measure labeled as counting assembly,
@@ -31,7 +32,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.fe9 import cli, commits, decisions, dol, report
+from tools.fe9 import cli, decisions, dol, report, revision
 from tools.fe9.model import progress as progress_model
 from tools.fe9.model import render
 from tools.fe9.model import unit as unit_model
@@ -43,6 +44,7 @@ from tools.o2dol import SymbolsError, duplicate_lines, load_symbols
 
 _SYM_ROW = re.compile(
     r"^(\S+) = \.?(\w+):0x([0-9A-Fa-f]+);.*?size:0x([0-9A-Fa-f]+)")
+_WAVE = re.compile(r"\bwave-(\d+)\b")
 _HOOKS_HINT = ("hooks not installed (run: python3 -m tools.fe9.commits "
                "install)")
 
@@ -70,6 +72,15 @@ def _load_model(root: Path) -> tuple:
 class Status:
     progress: Progress
     payload: dict
+
+
+def _latest_wave(root: Path) -> int | None:
+    """The highest wave number DECISIONS.tsv records (`wave-<N>`), so a
+    status-derived surface cannot trail the lane log; None when no row
+    names a wave."""
+    waves = [int(m.group(1)) for r in decisions.load(root)
+             for m in _WAVE.finditer(r.text)]
+    return max(waves) if waves else None
 
 
 def _regions(regions) -> list[dict]:
@@ -107,8 +118,8 @@ def derive(root: Path) -> Status:
     seal = us.seal
     tiling = progress.tiling
 
-    handoff = commits.handoff(root, "main")
-    head_v = commits.head_verdict(root)
+    handoff = revision.handoff(root, "main")
+    head_v = revision.head_verdict(root)
 
     unclaimed = [{"section": r.section, "start": f"0x{r.start:X}",
                   "end": f"0x{r.end:X}", "size": r.size}
@@ -139,6 +150,7 @@ def derive(root: Path) -> Status:
         "schema": 2,
         "matched_code": rep.matched_code,
         "total_code": rep.total_code,
+        "latest_wave": _latest_wave(root),
         "progress": progress_model.as_dict(progress),
         "consistency": {
             "measured_matched": measured_matched,
@@ -159,7 +171,7 @@ def derive(root: Path) -> Status:
                  "dol_sha1": str(seal.dol_sha1) if seal.dol_sha1 else None},
         "head": head_v,
         "handoff": handoff,
-        "hooks_installed": commits.hooks_installed(root),
+        "hooks_installed": revision.hooks_installed(root),
         "caveat": SIZE_CAVEAT,
     }
     return Status(progress, payload)

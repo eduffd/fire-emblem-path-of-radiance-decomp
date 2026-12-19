@@ -43,7 +43,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, commits, proc
+from tools.fe9 import cli, commits, proc, revision
 
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ".claude/worktrees"
@@ -356,7 +356,7 @@ def new(name: str, base: str = "HEAD", warm_build: bool = True,
     except subprocess.CalledProcessError:
         refuse("could not install commit hooks; run "
                "python3 -m tools.fe9.commits install in the worktree")
-    if not commits.hooks_installed(wt):
+    if not revision.hooks_installed(wt):
         refuse("could not install commit hooks; run "
                "python3 -m tools.fe9.commits install in the worktree")
     rec = _record(wt, name, branch or "(detached)", base, dump_mode,

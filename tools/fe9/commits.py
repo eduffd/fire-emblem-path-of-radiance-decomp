@@ -1,6 +1,6 @@
-"""The verdict carrier: one owner of the trailer grammar and its honesty
-rules. A build-input commit carries either a fresh verified verdict or an
-explicit label; silence is the only forbidden state.
+"""The verdict carrier: one owner of the commit-hook honesty rules over the
+trailer grammar in revision.py. A build-input commit carries either a fresh
+verified verdict or an explicit label; silence is the only forbidden state.
 
 Grammar, exactly two forms:
 
@@ -8,7 +8,7 @@ Grammar, exactly two forms:
   Verdict: wip <one-line reason>       self-declared unverified; configure only
 
 Last trailer wins; any other `Verdict:` line is not a verdict. Consumers
-(the commit-msg hook, status.py handoff) import from here; nothing
+(the commit-msg hook, status.py handoff) import from revision.py; nothing
 re-declares the key or the forms.
 
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
@@ -72,6 +72,9 @@ The refusals beyond the trailer grammar, all named with their fix:
   - a red CI lane (decisions, configure, docgen, slice/ctors/gate/o2dol/
     fleet/model fixtures) rejects a `pass` claim and a `wip` claim alike: the
     lanes are cheap, and CI runs the same set
+  - a docs-only commit has no verdict lane, but it still runs docgen's
+    freshness validation, so the COORDINATION header and claim table cannot
+    drift through a docs commit
 
 `commits land <branch>` owns the multi-commit landing (the
 .audit/decomp-fleet-2026-10-25.tsv row-39 flow): sequencer clear, HEAD a
@@ -91,7 +94,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import cli, decisions, inputs, proc
+from tools.fe9 import cli, decisions, docgen, inputs, proc, revision
 from tools.fe9.check import checkfile_text_errors
 from tools.fe9.model.parse import (
     CheckfileError,
@@ -100,14 +103,7 @@ from tools.fe9.model.parse import (
     parse_config_yml_text,
 )
 
-TRAILER_KEY = "Verdict"
 _SEAL_FIX = "dol_check.py --relink; if PASS, re-seal (python3 -m tools.fe9.seal)"
-_PASS = re.compile(rf"^{TRAILER_KEY}: pass \((.+)\)\s*$")
-_WIP = re.compile(rf"^{TRAILER_KEY}: wip (.+)\s*$")
-
-NO_VERDICT_FIX = (f"add `{TRAILER_KEY}: wip <reason>` to commit for honest "
-                  f"unverified work, or verify first "
-                  f"(ninja green, then `{TRAILER_KEY}: pass (<evidence>)`)")
 
 # Audit-trail citations carry the .tsv name in the same literal so the
 # decisions lane reads them as the audit log, not this one.
@@ -118,21 +114,6 @@ HOOK_FILES = ("commit-msg", "pre-commit", "post-merge", "post-rewrite",
               "pre-push")
 
 _ZERO = "0" * 40
-
-
-def parse(message: str) -> tuple[str, str] | None:
-    """The last trailer wins; anything else is no verdict. Returns
-    ("pass", evidence) or ("wip", reason)."""
-    verdict = None
-    for line in message.splitlines():
-        m = _PASS.match(line)
-        if m:
-            verdict = ("pass", m.group(1))
-            continue
-        m = _WIP.match(line)
-        if m:
-            verdict = ("wip", m.group(1))
-    return verdict
 
 
 def staged_paths(root: Path) -> list[str]:
@@ -302,6 +283,14 @@ def identity_error(root: Path, label: str) -> str | None:
                 "has\n    " + "\n    ".join(untracked) + "\n"
                 "    fix: git add them, or move scratch out of src/ and "
                 "include/")
+    return None
+
+
+def docs_docgen_error(root: Path) -> str | None:
+    try:
+        docgen.validate(root)
+    except SystemExit as e:
+        return str(e)
     return None
 
 
@@ -486,7 +475,7 @@ def pin_wip_error(new_sha: str) -> str:
     return ("Verdict: wip rejected: wip cannot move "
             f"{inputs.PIN_PATH} to {new_sha}; the seal travels only with "
             f"a cited relink verdict\n    fix: {_SEAL_FIX}, then commit "
-            f"with `{TRAILER_KEY}: pass (.verify/<run-stamped record>)`")
+            f"with `{revision.TRAILER_KEY}: pass (.verify/<run-stamped record>)`")
 
 
 def pin_evidence_error(root: Path, evidence: str,
@@ -622,7 +611,7 @@ def fold_amend_error(root: Path, message: str) -> str | None:
     if r.returncode != 0:
         return None
     head_msg = proc.git(root, "log", "-1", "--format=%B", "HEAD").stdout
-    verdict = parse(head_msg)
+    verdict = revision.parse(head_msg)
     if not verdict or verdict[0] != "pass":
         return None
     if message.rstrip() != head_msg.rstrip():
@@ -824,13 +813,17 @@ def hook(root: Path, msg_file: str) -> int:
                 return 1
 
     if not build_inputs:
+        err = docs_docgen_error(root)
+        if err:
+            print(f"commit-msg hook: {err}", file=sys.stderr)
+            return 1
         return 0
 
     message = Path(msg_file).open(encoding="utf-8", newline="").read()
-    verdict = parse(message)
+    verdict = revision.parse(message)
     if verdict is None:
         stray = [line for line in message.splitlines()
-                 if line.startswith(f"{TRAILER_KEY}:")]
+                 if line.startswith(f"{revision.TRAILER_KEY}:")]
         if stray:
             print(f"commit-msg hook: a Verdict: line is not one of "
                   f"the two one-line forms (lesson 41: a wrapped "
@@ -840,7 +833,7 @@ def hook(root: Path, msg_file: str) -> int:
                   file=sys.stderr)
             return 1
         print("commit-msg hook: staged build inputs with no verdict\n"
-              f"    fix: {NO_VERDICT_FIX}", file=sys.stderr)
+              f"    fix: {revision.NO_VERDICT_FIX}", file=sys.stderr)
         return 1
     kind, detail = verdict
 
@@ -1066,7 +1059,7 @@ def rewrite_damage(root: Path, old: str, new: str,
                   and proc.git(root, "merge-base", "--is-ancestor", sha,
                                upstream).returncode == 0)
         if not pushed:
-            v = parse(proc.git(root, "log", "-1", "--format=%B", sha).stdout)
+            v = revision.parse(proc.git(root, "log", "-1", "--format=%B", sha).stdout)
             if not v or v[0] != "pass":
                 continue
         damage.append(sha)
@@ -1125,7 +1118,7 @@ def pre_push(root: Path) -> int:
         if local_sha == _ZERO:
             damage = []
             for s in proc.git(root, "rev-list", remote_sha).stdout.split():
-                v = parse(proc.git(root, "log", "-1", "--format=%B", s).stdout)
+                v = revision.parse(proc.git(root, "log", "-1", "--format=%B", s).stdout)
                 if v and v[0] == "pass":
                     damage.append(s)
         elif proc.git(root, "merge-base", "--is-ancestor", remote_sha,
@@ -1196,109 +1189,6 @@ def install(root: Path) -> int:
     return 0
 
 
-def handoff(root: Path, base: str) -> list[dict]:
-    """Commits beneath <base> that a fresh agent inherits unverified: wip
-    verdicts, and build-input commits with no verdict. The status.py
-    pickup surface (row 109: defects inherited silently)."""
-    r = subprocess.run(
-        ["git", "log", "--format=%H", f"{base}..HEAD"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-        cwd=str(root), check=False)
-    if r.returncode != 0:
-        return []
-    out = []
-    for sha in r.stdout.split():
-        cv = commit_verdict(root, sha)
-        if cv["verdict"].startswith("pass"):
-            continue
-        if cv["verdict"] == "no verdict":
-            files = subprocess.run(
-                ["git", "diff-tree", "--no-commit-id", "--name-only", "-r",
-                 sha],
-                capture_output=True, text=True, encoding="utf-8",
-                errors="replace", cwd=str(root), check=False
-            ).stdout.splitlines()
-            if not any(inputs.is_build_input(f) for f in files):
-                continue
-        msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
-                             capture_output=True, text=True, encoding="utf-8",
-                             errors="replace",
-                             cwd=str(root), check=False).stdout
-        subject = msg.splitlines()[0] if msg.splitlines() else sha[:8]
-        out.append({"sha": sha[:8], "subject": subject,
-                    "verdict": cv["verdict"]})
-    return out
-
-
-def _rev(root: Path, sha: str) -> tuple[str, list[str]]:
-    """(full sha, parents) for a ref or sha."""
-    r = subprocess.run(["git", "rev-list", "--parents", "-n", "1", sha],
-                       capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", cwd=str(root), check=False)
-    parts = r.stdout.split()
-    return parts[0], parts[1:]
-
-
-def commit_verdict(root: Path, sha: str) -> dict:
-    """Verdict for one commit. A merge never carries a trailer (fleet PR
-    merges), so its verdict is the merged
-    range's (first-parent walk sha^1..sha^2): pass only when every
-    build-input commit in the range carries a pass trailer. A merge of a
-    range with no build inputs passes vacuously; anything else that is not
-    fully verified shows an explicit mixed marker (B1: a bare "no verdict"
-    on a verified merge misleads the pickup surface)."""
-    full, parents = _rev(root, sha)
-    short = full[:8]
-    if len(parents) < 2:
-        msg = subprocess.run(["git", "log", "-1", "--format=%B", sha],
-                             capture_output=True, text=True, encoding="utf-8",
-                             errors="replace",
-                             cwd=str(root), check=False).stdout
-        v = parse(msg)
-        return {"sha": short,
-                "verdict": f"{v[0]}: {v[1]}" if v else "no verdict"}
-    r = subprocess.run(
-        ["git", "log", "--no-merges", "--format=%H%x00%B%x00",
-         f"{sha}^1..{sha}^2"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-        cwd=str(root), check=False)
-    parts = r.stdout.split("\0")
-    total = verified = 0
-    for i in range(0, len(parts) - 1, 2):
-        csha, body = parts[i], parts[i + 1]
-        files = subprocess.run(
-            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", csha],
-            capture_output=True, text=True, encoding="utf-8", errors="replace",
-            cwd=str(root), check=False).stdout.splitlines()
-        if not any(inputs.is_build_input(f) for f in files):
-            continue
-        total += 1
-        v = parse(body)
-        if v and v[0] == "pass":
-            verified += 1
-    if total == 0:
-        return {"sha": short,
-                "verdict": "pass (merge: no build-input commits in range)"}
-    if verified == total:
-        return {"sha": short,
-                "verdict": f"pass (merge: {total} build-input commits "
-                           f"verified)"}
-    return {"sha": short,
-            "verdict": f"mixed (merge: {verified}/{total} build-input "
-                       f"commits verified)"}
-
-
-def head_verdict(root: Path) -> dict:
-    return commit_verdict(root, "HEAD")
-
-
-def hooks_installed(root: Path) -> bool:
-    r = subprocess.run(["git", "config", "--get", "core.hooksPath"],
-                       capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", cwd=str(root), check=False)
-    return r.returncode == 0 and r.stdout.strip() == ".githooks"
-
-
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     ap = cli.parser("commits", __doc__.splitlines()[0])
@@ -1339,7 +1229,7 @@ def main(argv: list[str] | None = None) -> int:
         return rewrite_guard(root, args.reason)
     if args.cmd == "pre-push":
         return pre_push(root)
-    for h in handoff(root, args.base):
+    for h in revision.handoff(root, args.base):
         print(f"  {h['sha']}  {h['verdict']}  {h['subject']}")
     return 0
 

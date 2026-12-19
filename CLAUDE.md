@@ -26,7 +26,7 @@ Read the refusal and fix what it names, never hand-fight it. Plumbing commands s
 - `python3 configure.py && ninja`.
 - Accept only with `.claude/skills/verify/scripts/dol_check.py --relink` PASS.
 - The guard state machines have formal-verification checks — the five the `formal` CI job runs (`claim-lifecycle`, `claim-tiling`, `commit-hooks`, `gate-lanes`, `seal-pin`): run the checker under each skill's `scripts/`, named with the directory's underscores (`claim_lifecycle_check.py`, `commit_hooks_check.py`, `gate_lanes_check.py`, `seal_pin_check.py`); claim-tiling is `python3 -m tools.fe9.tiling_check`. Run them before/after changing `tools/fe9/commits.py`, `gate.py`, `check_gate.py`, `seal.py`, `check.py`, or `tools/fe9/model/`.
-- Progress is the C/C++ predicate share (`ninja build/GFEE01/report.json && python3 -m tools.fe9.status`), not objdiff's overall %. Before picking work, read `STRATEGY.md` and claim a unit in `COORDINATION.md`.
+- Progress is the C/C++ predicate share (`ninja build/GFEE01/report.json && python3 -m tools.fe9.status`), not objdiff's overall %. Before picking work, read `STRATEGY.md`; `COORDINATION.md`'s header renders the live share, the parked count, and the latest wave through `python3 -m tools.fe9.docgen`, and its claim table carries one row per claim key.
 <!-- docgen:re-seal:start -->
 A CHECK failure names one fix per half. The pin half: run `.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal` (the only writer of `config/GFEE01/build.sha1`, behind a fresh relink PASS). The identity half's fix names `python3 -m tools.fe9.worktree provision --dol` and never advises re-seal (the rule is check_gate.py's identity fix; DECISIONS row 84 is the class-L incident behind it).
 <!-- docgen:re-seal:end -->
@@ -43,7 +43,7 @@ A commit touching build inputs (`src/`, `include/`, `config/GFEE01/*`, `configur
 - Python lint is ruff (`ruff.toml`); run it locally when touching Python.
 - mwcc runs under wibo on Rosetta — no wine or Docker; wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh eval. `mw_comment_version: 11` is byte-verified.
 - Never delete `build/GFEE01/obj` (dtk reference objects) or `build/GFEE01/src`; remove only `build/GFEE01/config.json`. `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected; exit 0 is the verdict. The disc's FST/data files are scrambled: don't read game data directly from the dump.
-- `DECISIONS.tsv` rows are identities (row N = line N; never renumber or delete; repoint a rotten citation in place; appends go through `cite`). `docs/lessons.tsv` is the lesson log. Read both for grounding before revisiting scaffolding decisions.
+- `DECISIONS.tsv` rows are identities (row N = line N; never renumber or delete; repoint a rotten citation in place; appends go through `cite`). `docs/lessons.tsv` is the append-only lesson log (lesson N = row N = line N). Read both for grounding before revisiting scaffolding decisions.
 - Matching loop: split → write C → `configure.py` → `ninja` → `dol_check.py --relink`. Symbols live in `config/GFEE01/symbols.txt`; non-derivable unit facts live in `config/GFEE01/units.toml` (grammar: `tools/fe9/model/parse.py`).
 - Delete an alias rather than keep a second way to run one command.
 
