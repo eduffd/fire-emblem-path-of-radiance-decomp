@@ -11,6 +11,14 @@ DECISIONS row while staying silent on a dropped unpushed wip commit, and
 pre-push must refuse a non-fast-forward push that drops a pass commit
 while allowing one that drops only wip.
 
+The lane lab: a build-input commit whose message names a lane is refused
+when HEAD is not fleet/<lane>, naming DECISIONS row 2238 and printing the
+cd .claude/worktrees/<lane> && fix; the same commit is accepted on
+fleet/<lane>, and merge commits, cite/coordination commits, and
+non-build-input commits stay allowed. --corpus replays the guard over the
+non-merge build-input commits since 2026-11-18 on main and requires 0
+refusals.
+
 The pin lab: a commit that moves config/GFEE01/build.sha1 is refused for
 a grammatical hand sha whose cited record names a different value (the
 fleet/issue85 1ddef61 replay), for the dead values (40 zeros; the
@@ -47,7 +55,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import cli, proc
+from tools.fe9 import cli, commits, proc
 
 _REPO = Path(__file__).resolve().parents[2]
 
@@ -86,6 +94,35 @@ def _write_commit(root: Path, name: str,
     leaves the case running against the wrong HEAD."""
     (root / name).write_text(name + "\n", encoding="utf-8", newline="")
     return _commit(root, msg)
+
+
+def _commit_input(root: Path, rel: str, msg: str) -> subprocess.CompletedProcess:
+    """A build-input commit: src/ is in the build-input set."""
+    p = root / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(msg.splitlines()[0] + "\n", encoding="utf-8", newline="")
+    _git(root, "add", "-A")
+    return _git(root, "commit", "-m", msg)
+
+
+def _lane_refused(r: subprocess.CompletedProcess, problems: list[str],
+                  lane: str, before: str, root: Path) -> None:
+    if r.returncode == 0:
+        problems.append("the lane-named build-input commit was allowed")
+    out = r.stdout + r.stderr
+    for needle in ("row 2238", f"cd .claude/worktrees/{lane} &&",
+                   f"fleet/{lane}"):
+        if needle not in out:
+            problems.append(f"refusal does not name {needle!r}")
+    head = _git(root, "symbolic-ref", "--short", "HEAD").stdout.strip()
+    want = (f"commit-msg hook: build-input commit names lane {lane}, "
+            f"but HEAD is {head or 'detached'}, not fleet/{lane}")
+    if want not in out:
+        problems.append(f"refusal does not print {want!r}")
+    if "commit-msg hook: commit-msg hook:" in out:
+        problems.append("refusal doubles the commit-msg hook prefix")
+    if _head(root) != before:
+        problems.append("HEAD moved despite the refusal")
 
 
 def _lab_repo(tmp: Path, name: str) -> Path:
@@ -377,6 +414,201 @@ def _pre_push(root: Path) -> tuple[bool, str]:
         return False, "RED  pre-push guard: " + "; ".join(problems)
     return True, ("ok  pre-push guard: a wip-only rewrite pushes, a "
                   "rewrite dropping a pass commit is refused and named")
+
+
+# --- lane lab: the lane/branch commit-msg guard -----------------------------
+
+_LAND_MSG = ("land(d50-w8c): monster_801863F8 whole 10692B byte-exact\n\n"
+             "Verdict: pass (lab evidence)")
+
+
+def _lane_refused_main(root: Path) -> tuple[bool, str]:
+    """Row 2238 replayed: the lane's land message on main."""
+    before = _head(root)
+    r = _commit_input(root, "src/game/lane_probe.c", _LAND_MSG)
+    problems = []
+    _lane_refused(r, problems, "d50-w8c", before, root)
+    if problems:
+        return False, "RED  lane guard on main (row 2238): " + "; ".join(problems)
+    return True, ("ok  lane guard on main (row 2238): land(d50-w8c) refused "
+                  "naming row 2238 and cd .claude/worktrees/d50-w8c && fix")
+
+
+def _lane_refused_wrong_branch(root: Path) -> tuple[bool, str]:
+    """The wave-parenthetical form naming d50-w8d while HEAD is
+    fleet/d50-w8c (merges 91a3bc6a/83c9b199: another lane's branch)."""
+    _git(root, "checkout", "-q", "-b", "fleet/d50-w8c")
+    before = _head(root)
+    r = _commit_input(
+        root, "src/game/lane_probe.c",
+        "monster_801181F8 whole-unit conversion (wave-8 lane d50-w8d)\n\n"
+        "Verdict: pass (lab evidence)")
+    problems = []
+    _lane_refused(r, problems, "d50-w8d", before, root)
+    if problems:
+        return False, ("RED  lane guard on wrong lane branch: "
+                       + "; ".join(problems))
+    return True, ("ok  lane guard on wrong lane branch: (wave-8 lane d50-w8d) "
+                  "refused on fleet/d50-w8c with the d50-w8d cd fix")
+
+
+def _lane_accepted_branch(root: Path) -> tuple[bool, str]:
+    """Row 2238's commit on its own branch, plus the batch-lane form on
+    fleet/fied22-q381."""
+    _git(root, "checkout", "-q", "-b", "fleet/d50-w8c")
+    r = _commit_input(root, "src/game/lane_probe.c", _LAND_MSG)
+    problems = []
+    _accepted(r, problems)
+    _git(root, "checkout", "-q", "-b", "fleet/fied22-q381", "main")
+    r2 = _commit_input(
+        root, "src/game/q381_probe.c",
+        "monster_800A9384 whole-unit conversion "
+        "(FIED-22 wave-99 lane Q381)\n\nVerdict: pass (lab evidence)")
+    _accepted(r2, problems)
+    if problems:
+        return False, "RED  lane guard on lane branch: " + "; ".join(problems)
+    return True, ("ok  lane guard on lane branch: land(d50-w8c) accepted on "
+                  "fleet/d50-w8c and (FIED-22 wave-99 lane Q381) accepted on "
+                  "fleet/fied22-q381, both with the CI-defer skip")
+
+
+def _lane_merge_exempt(root: Path) -> tuple[bool, str]:
+    """A merge commit naming fleet/d50-w8c stays allowed on main."""
+    _git(root, "checkout", "-q", "-b", "side")
+    s = _commit_input(root, "src/game/side_probe.c",
+                      "side conversion\n\nVerdict: pass (lab evidence)")
+    problems = []
+    _accepted(s, problems)
+    if problems:
+        return False, ("RED  lane merge exemption (side setup): "
+                       + "; ".join(problems))
+    _git(root, "checkout", "-q", "main")
+    m = _git(root, "merge", "--no-ff", "-m",
+             "merge: fleet/d50-w8c — lab unit\n\n"
+             "Verdict: pass (lab evidence)", "side")
+    if m.returncode != 0:
+        problems.append(f"the merge was refused: {_tail(m)}")
+    elif "deferring the verdict to CI" not in m.stdout + m.stderr:
+        problems.append("the merge acceptance printed no CI-defer skip marker")
+    elif len(_git(root, "rev-list", "--parents", "-n", "1",
+                  "HEAD").stdout.split()) < 3:
+        problems.append("HEAD is not a merge commit")
+    if problems:
+        return False, "RED  lane merge exemption: " + "; ".join(problems)
+    return True, ("ok  lane merge exemption: merge naming fleet/d50-w8c "
+                  "accepted on main with the CI-defer skip")
+
+
+def _lane_merge_post_amend(root: Path) -> tuple[bool, str]:
+    """The merge_post amend of an automatic merge whose moved-side build
+    input carries a shifted DECISIONS citation. The merge commit is exempt
+    while MERGE_HEAD exists; merge_post deletes MERGE_HEAD for --amend, so
+    the amend must stay exempt as a merge commit while a fresh lane commit
+    on main right after the merge still refuses."""
+    (root / ".gitattributes").write_text(
+        "DECISIONS.tsv merge=decisions\n", encoding="utf-8", newline="")
+    hooks = root / ".githooks"
+    for hook, entry in (("pre-commit", "merge-hook"),
+                        ("post-merge", "merge-post")):
+        h = hooks / hook
+        h.write_text(f'#!/bin/sh\nexec env PYTHONPATH="{_REPO}" '
+                     f'"{sys.executable}" -m tools.fe9.decisions {entry}\n',
+                     encoding="utf-8", newline="")
+        h.chmod(0o755)
+    _git(root, "add", "-A")
+    setup = _git(root, "commit", "-m", "merge hooks")
+    if setup.returncode != 0:
+        return False, ("RED  lane merge-post amend: merge-hook setup refused: "
+                       + _tail(setup))
+    _git(root, "config", "merge.decisions.driver",
+         f'env PYTHONPATH="{_REPO}" "{sys.executable}" -m '
+         'tools.fe9.decisions merge-driver %O %A %B %L %P')
+    _git(root, "checkout", "-q", "-b", "fleet/fied22-q999")
+    with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
+        f.write("2026-12-19 probe conversion\tlane probe\tevidence\tdone\n")
+    p = root / "src" / "game" / "probe.c"
+    p.parent.mkdir(parents=True)
+    p.write_text("/* DECISIONS row 3: lane probe conversion */\n"
+                 "int probe(void){return 0;}\n", encoding="utf-8", newline="")
+    _git(root, "add", "-A")
+    lane = _git(root, "commit", "-m",
+                "probe conversion (FIED-22 wave-99 lane Q999)\n\n"
+                "Verdict: pass (lab evidence)")
+    if lane.returncode != 0:
+        return False, ("RED  lane merge-post amend: lane commit refused: "
+                       + _tail(lane))
+    _git(root, "checkout", "-q", "main")
+    with (root / "DECISIONS.tsv").open("a", encoding="utf-8", newline="") as f:
+        f.write("2026-12-19 main row four\tmain\tevidence\tdone\n"
+                "2026-12-19 main row five\tmain\tevidence\tdone\n")
+    advance = _commit(root, "main advances two rows")
+    if advance.returncode != 0:
+        return False, ("RED  lane merge-post amend: main advance refused: "
+                       + _tail(advance))
+    m = _git(root, "merge", "--no-ff", "-m",
+             "merge: fleet/fied22-q999 — probe conversion\n\n"
+             "Verdict: pass (lab evidence)", "fleet/fied22-q999")
+    out = m.stdout + m.stderr
+    problems = []
+    if "merge-post: amended the merge commit" not in out:
+        problems.append("merge_post did not amend the merge commit: "
+                        + _tail(m))
+    if "build-input commit names lane" in out:
+        problems.append("the merge amend re-entered the lane guard")
+    if _git(root, "status", "--porcelain").stdout.strip():
+        problems.append("shifted citations left staged or uncommitted")
+    shown = _git(root, "show", "HEAD:src/game/probe.c").stdout
+    if "DECISIONS row 5" not in shown:
+        problems.append("amended merge commit did not shift the probe.c "
+                        f"citation to row 5: {shown.splitlines()[:1]}")
+    if "DECISIONS row 3" in shown:
+        problems.append("amended merge commit still cites row 3")
+    if len(_git(root, "rev-list", "--parents", "-n", "1",
+                 "HEAD").stdout.split()) < 3:
+        problems.append("HEAD is not a merge commit")
+    before = _head(root)
+    fresh = _commit_input(
+        root, "src/game/fresh_probe.c",
+        "land(d50-w8c): fresh probe\n\nVerdict: pass (lab evidence)")
+    _lane_refused(fresh, problems, "d50-w8c", before, root)
+    if problems:
+        return False, "RED  lane merge-post amend: " + "; ".join(problems)
+    return True, ("ok  lane merge-post amend: shifted citation row 3 -> row 5 "
+                  "landed in the amended merge commit; a fresh lane commit "
+                  "on main after the merge still refused")
+
+
+def _lane_cite_coord_exempt(root: Path) -> tuple[bool, str]:
+    problems = []
+    for rel, subject in (
+            ("src/game/cite_probe.c",
+             "cite(fied19): land(d50-w8c) row 4010 lab"),
+            ("src/game/coord_probe.c",
+             "coord(fied17): lane d50-w8c repoint lab"),
+            ("src/game/coordination_probe.c",
+             "coordination: lane d50-w8c wave closed")):
+        r = _commit_input(root, rel,
+                          subject + "\n\nVerdict: pass (lab evidence)")
+        _accepted(r, problems)
+    if problems:
+        return False, ("RED  lane cite/coord exemption: "
+                       + "; ".join(problems))
+    return True, ("ok  lane cite/coord exemption: cite, coord, and "
+                  "coordination commits naming d50-w8c accepted on main "
+                  "with the CI-defer skip")
+
+
+def _lane_docs_only_exempt(root: Path) -> tuple[bool, str]:
+    p = root / "docs" / "lane_note.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("lane note\n", encoding="utf-8", newline="")
+    _git(root, "add", "-A")
+    r = _git(root, "commit", "-m", "land(d50-w8c): docs note")
+    if r.returncode != 0:
+        return False, ("RED  lane docs-only exemption: the docs-only commit "
+                       f"was refused: {_tail(r)}")
+    return True, ("ok  lane docs-only exemption: land(d50-w8c) allowed on "
+                  "main when no build input is staged (no Verdict trailer)")
 
 
 # --- pin lab: the config/GFEE01/build.sha1 lanes ----------------------------
@@ -968,6 +1200,55 @@ def _pin_base_time_full_history(root: Path) -> tuple[bool, str]:
                   "the merge that last wrote the pin into HEAD")
 
 
+def corpus(root: Path) -> int:
+    """Replay the lane/branch guard over main's non-merge build-input
+    commits since 2026-11-18. Every lane token a message names must
+    canonicalize to an existing fleet/<lane> branch, and the guard must
+    accept the message on that branch: 0 refusals."""
+    r = _git(root, "log", "--no-merges", "--since=2026-11-18",
+             "--format=%H%x1f%B%x1e", "main", "--", "src", "include",
+             "config/GFEE01", "configure.py")
+    if r.returncode != 0:
+        print("lane corpus: git log failed: "
+              f"{(r.stderr or r.stdout).strip()[:200]}", file=sys.stderr)
+        return 1
+    records = [rec.strip("\n") for rec in r.stdout.split("\x1e") if rec.strip()]
+    branches = _git(root, "for-each-ref", "--format=%(refname:short)",
+                    "refs/heads/fleet").stdout.splitlines()
+    lane_branches = {commits.lane_name(b.split("/", 1)[1]): b
+                     for b in branches if b.startswith("fleet/")}
+    refusals = []
+    named = mentions = 0
+    for rec in records:
+        sha, _, message = rec.partition("\x1f")
+        lanes = commits.lane_names(message)
+        if lanes:
+            named += 1
+        for token in lanes:
+            mentions += 1
+            lane = commits.lane_name(token)
+            branch = lane_branches.get(lane)
+            if branch is None:
+                refusals.append((sha[:8], token,
+                                 f"names no fleet/{lane} branch"))
+                continue
+            err = commits.lane_branch_error(message, branch)
+            if err:
+                refusals.append((sha[:8], token, err.splitlines()[0]))
+    lines = [f"REFUSE {sha} lane {token!r}: {why}"
+             for sha, token, why in refusals[:20]]
+    lines.append(f"lane corpus (since 2026-11-18, main): {len(records)} "
+                 f"non-merge build-input commits, {named} naming a lane, "
+                 f"{mentions} lane mentions, {len(refusals)} refusals")
+    ts = time.strftime("%Y%m%d-%H%M%S")
+    ev = root / ".verify" / f"lane-corpus-{ts}.txt"
+    ev.parent.mkdir(parents=True, exist_ok=True)
+    ev.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+    print("\n".join(lines))
+    print(f"lane corpus evidence: {ev.relative_to(root)}")
+    return 0 if not refusals else 1
+
+
 def run() -> int:
     """Every case in its own throwaway repo; evidence to .verify/."""
     ts = time.strftime("%Y%m%d-%H%M%S")
@@ -983,6 +1264,13 @@ def run() -> int:
         ("land-nondescendant", _land_nondescendant_refused, ()),
         ("rewind-guard", _rewind_guard, ()),
         ("pre-push", _pre_push, ()),
+        ("lane-refused-main", _lane_refused_main, ()),
+        ("lane-refused-wrong-branch", _lane_refused_wrong_branch, ()),
+        ("lane-accepted-branch", _lane_accepted_branch, ()),
+        ("lane-merge-exempt", _lane_merge_exempt, ()),
+        ("lane-merge-post-amend", _lane_merge_post_amend, ()),
+        ("lane-cite-coord-exempt", _lane_cite_coord_exempt, ()),
+        ("lane-docs-only-exempt", _lane_docs_only_exempt, ()),
         ("pin-pass-unbound", _pin_pass_unbound, ()),
         ("pin-pass-bound-seal", _pin_pass_bound_seal, ()),
         ("pin-pass-bound-dolcheck", _pin_pass_bound_dolcheck, ()),
@@ -1026,8 +1314,11 @@ def run() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    cli.parser("commit_fixtures", __doc__.splitlines()[0]).parse_args(argv)
-    return run()
+    ap = cli.parser("commit_fixtures", __doc__.splitlines()[0])
+    ap.add_argument("--corpus", action="store_true",
+                    help="replay the lane guard over the real history corpus")
+    args = ap.parse_args(argv)
+    return corpus(_REPO) if args.corpus else run()
 
 
 if __name__ == "__main__":
