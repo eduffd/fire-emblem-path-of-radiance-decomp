@@ -26,7 +26,10 @@ Validations (each error names the row or field it came from):
                      keys; a citing context with no unit tokens is
                      skipped, not guessed. A comma-separated row list wrapped
                      onto the next line is not seen.
-  - near_dup_warnings: rows whose what-columns are >= 0.9 token jaccard.
+  - near_dup_warnings: rows whose what-columns are >= 0.9 token jaccard,
+                     excluding structured gate rows (templated what text;
+                     a run's identity is its evidence receipt path; a
+                     verbatim re-paste stays a hard exact_dup_errors).
                      Always a warning, never a refusal: two rows about
                      the same unit a day apart are legal, a re-paste is
                      not, and only the reviewer can tell.
@@ -107,6 +110,9 @@ _OTHER_TSV = re.compile(r"(\b[\w.-]*\.(?:tsv|txt))\s+$")
 # what lets "rows 152-155" flag when part of the range drifted to another
 # unit while "rows 47,55" stays legal when only one row names the module.
 _LIST_SEP = re.compile(r"[\d]\s*[,/]")
+
+_GATE_WHAT = re.compile(
+    r"^(?:\d{4}-\d{2}-\d{2}\s+)?Gate .*\(base [^)]*\):")
 
 _SYM_TOK = re.compile(r"\b(?:fn|lbl|mov|auto|jumptable)_[0-9A-Za-z_]+",
                       re.IGNORECASE)
@@ -204,20 +210,23 @@ def what_column(r: Row) -> str:
 def near_dup_warnings(rows: tuple[Row, ...]) -> list[str]:
     """Rows whose what-columns share >= 0.9 token jaccard. A warning, by
     design never a refusal (see module doc). Only four-column rows are
-    compared: malformed rows are field_errors, not near-dup candidates."""
+    compared: malformed rows are field_errors, not near-dup candidates.
+    Structured gate rows ("[YYYY-MM-DD ]Gate <name> (base <base>):") are
+    excluded: tools/fe9/gate.py templates their what text, so distinct
+    runs read as near-duplicates while a run's identity is its evidence
+    receipt path; exact_dup_errors still refuses a verbatim re-paste."""
+    seen = [r for r in rows
+            if len(r.columns) == len(HEADER)
+            and not _GATE_WHAT.match(what_column(r))]
     out = []
     words = {}
-    for r in rows:
-        if len(r.columns) != len(HEADER):
-            continue
+    for r in seen:
         words[r.line] = frozenset(
             w for w in re.split(r"[^0-9A-Za-z_]+",
                                 what_column(r).lower()) if w)
-    seen = [r for r in rows if len(r.columns) == len(HEADER)]
     for i, a in enumerate(seen):
         for b in seen[i + 1:]:
-            wa, wb = words.get(a.line, frozenset()), words.get(b.line,
-                                                               frozenset())
+            wa, wb = words[a.line], words[b.line]
             if not wa or not wb:
                 continue
             j = len(wa & wb) / len(wa | wb)
