@@ -1,6 +1,7 @@
 """Porcelain fixtures: the verb contracts beyond cite (cite_fixtures).
 
-state, next, handoff, bank, repair — one case per guard the verbs carry:
+state, next, handoff, bank, repair, land, dispatch — one case per guard
+the verbs carry:
 
   state-state-fields   wall/attempt render into the figures block and
                        steer the advice (never re-dispatch a walled
@@ -30,11 +31,26 @@ state, next, handoff, bank, repair — one case per guard the verbs carry:
   land-refusals        a pass without evidence, a failed receipt, a wip
                        without a reason, and a mid-flight merge all
                        refuse and write nothing
+  dispatch-lane        the lane brief renders from parsed state under
+                       .fleet/: nine state sections, the claim/wall/attempt
+                       and route/slot/recipe lines, a stale brief whose
+                       census line contradicts the DOL is regenerated, a
+                       units.toml edit moves the rendered line, a different
+                       unit renders its own census, the census follows the
+                       DOL bytes, and no row number outside the parsed
+                       stores appears
+  dispatch-census      an ELF scan that disagrees with the DOL byte-scan
+                       refuses with the label named and writes no brief
 
 Usage: python3 -m tools.fe9.porcelain_fixtures
 """
+import contextlib
+import io
+import json
 import os
+import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -379,6 +395,314 @@ def _handoff_block_case(tmp: Path) -> tuple[bool, str]:
                   "and parked walls render with their rows")
 
 
+DISPATCH_POLICY = """cap = 4
+timebox_min = 45
+variant_budget = 8
+acceptance = "dol_check.py --relink prints PASS"
+verify = ["python3 configure.py && ninja"]
+forbidden = ["push, rebase, merge into main"]
+report_sections = ["state", "relink result"]
+"""
+
+DISPATCH_ROUTES = """[[backends]]
+name = "ds"
+endpoint = "https://api.example.invalid/v1"
+model = "deepseek-v4"
+slots = 2
+effort = "high"
+slot_prefix = "ds"
+
+[[backends]]
+name = "glc"
+endpoint = "https://claude.example.invalid"
+model = "claude-fable-5-1"
+slots = 1
+"""
+
+DISPATCH_CONFIG = """from types import SimpleNamespace
+
+
+class _Parser:
+    def parse_args(self, argv):
+        return []
+
+
+parser = _Parser()
+
+
+def build_config(args):
+    objs = [SimpleNamespace(name=n, options={"source": n})
+            for n in ("game/alpha.c", "game/beta.c")]
+    return SimpleNamespace(libs=[{"objects": objs}])
+"""
+
+DISPATCH_SPLITS = """Sections:
+\t.text       type:code align:32
+
+game/alpha.c:
+\t.text       start:0x80010000 end:0x80010040
+
+game/beta.c:
+\t.text       start:0x80010040 end:0x80010080
+"""
+
+DISPATCH_UNITS = """["game/alpha.c"]
+status = "partial"
+evidence = "DECISIONS row 2"
+wall = { class = "float-dance", detail = "probe says no", rows = [2] }
+attempt = { variant = "carve-4fn", verdict = "fail", row = 3 }
+
+["game/beta.c"]
+status = "partial"
+evidence = "DECISIONS row 4"
+wall = { class = "scheduler-steer", detail = "filler drops", rows = [4] }
+"""
+
+DISPATCH_DECISIONS = (
+    "what\twhy\tevidence\tresult\n"
+    "game/alpha.c fixture wall\tfixture wall fact; recipe ref cafebabe"
+    "\tfixture\tfixture\n"
+    "game/alpha.c fixture attempt\tfixture burned variant\tfixture\tfixture\n"
+    "game/beta.c fixture wall\tfixture beta wall\tfixture\tfixture\n")
+
+DISPATCH_WORDS = [
+    (50 << 26) | (5 << 21) | (2 << 16) | 0xA000,
+    (32 << 26) | (3 << 21) | (2 << 16) | 0xA000,
+] + [0x4E800020] * 14 + [0x4E800020] * 16
+
+
+def _synth_elf(text_addr: int, words: list[int]) -> bytes:
+    text = b"".join(struct.pack(">I", w) for w in words)
+    names = [".text", ".sdata2", ".symtab", ".strtab", ".shstrtab"]
+    shstr = b"\0"
+    name_off = {}
+    for n in names:
+        name_off[n] = len(shstr)
+        shstr += n.encode() + b"\0"
+    strtab = b"\0"
+    syms = []
+
+    def add_sym(name: str, value: int, size: int, shndx: int) -> None:
+        nonlocal strtab
+        off = len(strtab)
+        strtab += name.encode() + b"\0"
+        syms.append((off, value, size, 0x10, 0, shndx))
+
+    add_sym("_SDA2_BASE_", 0x80370000, 0, 0xFFF1)
+    add_sym("_SDA_BASE_", 0x80380000, 0, 0xFFF1)
+    add_sym("lbl_8036A000", 0x8036A000, 8, 2)
+    symtab = b"".join(struct.pack(">IIIBBH", *s) for s in syms)
+    sdata = b"\0" * 8
+    body = bytearray()
+
+    def place(blob: bytes) -> int:
+        off = 52 + len(body)
+        body.extend(blob)
+        body.extend(b"\0" * (-len(body) % 4))
+        return off
+
+    text_off = place(text)
+    sdata_off = place(sdata)
+    symtab_off = place(symtab)
+    strtab_off = place(strtab)
+    shstr_off = place(shstr)
+    shoff = 52 + len(body)
+    secs = [
+        (0, 0, 0, 0, 0, 0, 0),
+        (name_off[".text"], 1, 6, text_addr, text_off, len(text), 0),
+        (name_off[".sdata2"], 1, 2, 0x8036A000, sdata_off, len(sdata), 0),
+        (name_off[".symtab"], 2, 0, 0, symtab_off, len(symtab), 4),
+        (name_off[".strtab"], 3, 0, 0, strtab_off, len(strtab), 0),
+        (name_off[".shstrtab"], 3, 0, 0, shstr_off, len(shstr), 0),
+    ]
+    header = bytearray(52)
+    struct.pack_into(">I", header, 32, shoff)
+    struct.pack_into(">HHH", header, 46, 40, len(secs), 5)
+    shdrs = b"".join(struct.pack(">IIIIIIIIII", *s[:7], 0, 1, 0)
+                     for s in secs)
+    return bytes(header) + bytes(body) + shdrs
+
+
+def _synth_dol(text_addr: int, words: list[int]) -> bytes:
+    text = b"".join(struct.pack(">I", w) for w in words)
+    offs, addrs, sizes = [0] * 18, [0] * 18, [0] * 18
+    offs[1], addrs[1], sizes[1] = 0xE4, text_addr, len(text)
+    return (struct.pack(">18I", *offs) + struct.pack(">18I", *addrs)
+            + struct.pack(">18I", *sizes)
+            + struct.pack(">3I", 0, 0, text_addr) + text)
+
+
+def _dispatch_root(root: Path) -> Path:
+    (root / "config/GFEE01").mkdir(parents=True, exist_ok=True)
+    (root / "build/GFEE01").mkdir(parents=True, exist_ok=True)
+    (root / "orig/GFEE01/sys").mkdir(parents=True, exist_ok=True)
+    (root / "config/GFEE01/splits.txt").write_text(
+        DISPATCH_SPLITS, encoding="utf-8", newline="")
+    (root / "config/GFEE01/units.toml").write_text(
+        DISPATCH_UNITS, encoding="utf-8", newline="")
+    (root / "config/GFEE01/dispatch.toml").write_text(
+        DISPATCH_POLICY, encoding="utf-8", newline="")
+    (root / "configure.py").write_text(
+        DISPATCH_CONFIG, encoding="utf-8", newline="")
+    (root / "DECISIONS.tsv").write_text(
+        DISPATCH_DECISIONS, encoding="utf-8", newline="")
+    (root / ".fe9-worktree.json").write_text(
+        json.dumps({"name": "ds1", "branch": "fleet/ds1"}) + "\n",
+        encoding="utf-8", newline="")
+    (root / "routes.toml").write_text(
+        DISPATCH_ROUTES, encoding="utf-8", newline="")
+    (root / "build/GFEE01/main.elf").write_bytes(
+        _synth_elf(0x80010000, DISPATCH_WORDS))
+    (root / "orig/GFEE01/sys/main.dol").write_bytes(
+        _synth_dol(0x80010000, DISPATCH_WORDS))
+    return root
+
+
+@contextlib.contextmanager
+def _configure_from(root: Path):
+    import importlib.util
+    saved = sys.modules.pop("configure", None)
+    spec = importlib.util.spec_from_file_location(
+        "configure", root / "configure.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["configure"] = mod
+    try:
+        spec.loader.exec_module(mod)
+        yield
+    finally:
+        if saved is None:
+            sys.modules.pop("configure", None)
+        else:
+            sys.modules["configure"] = saved
+
+
+def _dispatch_run(root: Path, *args: str) -> tuple[int, str, str]:
+    from tools.fe9.porcelain import dispatch
+    out, err = io.StringIO(), io.StringIO()
+    with _configure_from(root), contextlib.redirect_stdout(out), \
+            contextlib.redirect_stderr(err):
+        rc = dispatch.main([*args, "--root", str(root)])
+    return rc, out.getvalue(), err.getvalue()
+
+
+def _dispatch_lane_case(tmp: Path) -> tuple[bool, str]:
+    from tools.fe9 import fleet
+    from tools.fe9.model.render import BRIEF_SECTIONS, brief_sections
+    root = _dispatch_root(tmp / "dispatch-lane")
+    routes = str(root / "routes.toml")
+    fleet.save_slot(root, fleet.SlotRecord(
+        slot="ds1", base="0123456789abcdef0123456789abcdef01234567",
+        dispatched="2026-12-18T00:00:00"))
+    rc, _out, err = _dispatch_run(root, "ds1", "game/alpha.c",
+                                  "--routes", routes)
+    brief = root / ".fleet/briefs/ds1.md"
+    if rc != 0 or not brief.exists():
+        return False, (f"RED  dispatch-lane: rc {rc}, brief exists "
+                       f"{brief.exists()}: {err[:300]}")
+    if not (root / ".fleet/logs/ds1.log").exists():
+        return False, "RED  dispatch-lane: .fleet/logs/ds1.log not routed"
+    text = brief.open(encoding="utf-8", newline="").read()
+    if brief_sections(text) != set(BRIEF_SECTIONS):
+        return False, ("RED  dispatch-lane: sections "
+                       f"{sorted(brief_sections(text))}, want "
+                       f"{sorted(BRIEF_SECTIONS)}")
+    for needle in (
+            "=== LANE ds1 ===", "branch: fleet/ds1",
+            "unit: game/alpha.c", "claim: registered",
+            "wall: float-dance - probe says no (rows 2)",
+            "attempt: carve-4fn -> fail (row 3)",
+            "route/slot: slot ds1 on backend ds (deepseek-v4, effort high",
+            "slot record: base 0123456789ab, dispatched 2026-12-18T00:00:00",
+            "recipe: commit cafebabe (DECISIONS row 2)",
+            "census: 2 small-data site(s) across 1 address(es), 1 lfd",
+            "log: .fleet/logs/ds1.log"):
+        if needle not in text:
+            return False, f"RED  dispatch-lane: missing {needle!r}"
+    rows = {int(n) for n in re.findall(r"\brows?\s+(\d+)\b", text)}
+    if not rows or not rows <= {2, 3, 4}:
+        return False, ("RED  dispatch-lane: row citation(s) outside the "
+                       f"parsed stores: {sorted(rows - {2, 3, 4})}")
+    brief.write_text("=== LANE ds1 ===\n  census: 0 small-data site(s) across "
+                     "0 address(es), 0 lfd  [hand-written]\n",
+                     encoding="utf-8", newline="")
+    rc, _out, err = _dispatch_run(root, "ds1", "game/alpha.c",
+                                  "--routes", routes)
+    regenerated = brief.open(encoding="utf-8", newline="").read()
+    if rc != 0 or regenerated != text:
+        return False, ("RED  dispatch-lane: a contradicting census line was "
+                       "not regenerated")
+    units = root / "config/GFEE01/units.toml"
+    edited = units.open(encoding="utf-8", newline="").read()
+    edited = edited.replace('class = "float-dance"',
+                            'class = "scheduler-steer"')
+    edited = edited.replace('variant = "carve-4fn"', 'variant = "v2"')
+    units.write_text(edited, encoding="utf-8", newline="")
+    rc, _out, err = _dispatch_run(root, "ds1", "game/alpha.c",
+                                  "--routes", routes)
+    moved = brief.open(encoding="utf-8", newline="").read()
+    if rc != 0 or "wall: scheduler-steer" not in moved or \
+            "attempt: v2 -> fail (row 3)" not in moved or \
+            "float-dance" in moved:
+        return False, ("RED  dispatch-lane: a units.toml edit did not move "
+                       "the rendered line")
+    rc, _out, err = _dispatch_run(root, "ds2", "game/beta.c",
+                                  "--routes", routes)
+    beta = (root / ".fleet/briefs/ds2.md").open(
+        encoding="utf-8", newline="").read()
+    if rc != 0 or "unit: game/beta.c" not in beta or \
+            "wall: scheduler-steer - filler drops (rows 4)" not in beta or \
+            "census: 0 small-data site(s) across 0 address(es), 0 lfd" \
+            not in beta:
+        return False, ("RED  dispatch-lane: a second unit did not render "
+                       "its own claim, wall, and census")
+    custom = tmp / "dispatch-lane/custom-brief.md"
+    rc, _out, err = _dispatch_run(root, "ds1", "game/alpha.c",
+                                  "--routes", routes, "--out", str(custom))
+    if rc != 0 or not custom.exists():
+        return False, "RED  dispatch-lane: --out did not write the brief"
+    changed = list(DISPATCH_WORDS)
+    changed[0] = (32 << 26) | (5 << 21) | (2 << 16) | 0xA000
+    (root / "build/GFEE01/main.elf").write_bytes(
+        _synth_elf(0x80010000, changed))
+    (root / "orig/GFEE01/sys/main.dol").write_bytes(
+        _synth_dol(0x80010000, changed))
+    rc, _out, err = _dispatch_run(root, "ds1", "game/alpha.c",
+                                  "--routes", routes)
+    after = brief.open(encoding="utf-8", newline="").read()
+    if rc != 0 or "census: 2 small-data site(s) across 1 address(es), 0 lfd" \
+            not in after:
+        return False, ("RED  dispatch-lane: the census line did not follow "
+                       "the DOL bytes")
+    return True, ("ok   dispatch-lane: the lane brief carries the nine "
+                  "state sections and parsed lane/claim/wall/attempt/"
+                  "route/slot/recipe/census lines under .fleet/, a "
+                  "contradicting census line is regenerated, state edits "
+                  "and link edits move the rendered lines, and no row "
+                  "cites outside the parsed stores")
+
+
+def _dispatch_census_case(tmp: Path) -> tuple[bool, str]:
+    root = _dispatch_root(tmp / "dispatch-census")
+    routes = str(root / "routes.toml")
+    broken = list(DISPATCH_WORDS)
+    broken[0] = 0x4E800020
+    (root / "build/GFEE01/main.elf").write_bytes(
+        _synth_elf(0x80010000, broken))
+    rc, _out, err = _dispatch_run(root, "ds1", "game/alpha.c",
+                                  "--routes", routes)
+    if rc != 1:
+        return False, (f"RED  dispatch-census: an ELF/DOL census "
+                       f"disagreement returned rc {rc}, not 1")
+    if "lbl_8036A000" not in err or "census --selfcheck" not in err:
+        return False, ("RED  dispatch-census: refusal does not name the "
+                       f"label and fix: {err[:300]}")
+    if (root / ".fleet/briefs/ds1.md").exists():
+        return False, "RED  dispatch-census: a refused run wrote a brief"
+    return True, ("ok   dispatch-census: an ELF scan that contradicts the "
+                  "DOL byte-scan refuses naming lbl_8036A000 and writes "
+                  "no brief")
+
+
 def run() -> int:
     # Synthetic repos only: scrub inherited hook git env (worktree hooks set
     # an ABSOLUTE GIT_DIR that would redirect every fixture git call at the
@@ -412,7 +736,8 @@ def _run_scrubbed() -> int:
                      _bank_salvage_case, _bank_clean_case,
                      _bank_merge_case, _repair_conflict_case,
                      _repair_clean_case, _handoff_block_case,
-                     _land_compose_case, _land_refusals_case):
+                     _land_compose_case, _land_refusals_case,
+                     _dispatch_lane_case, _dispatch_census_case):
             good, text = case(tmp)
             ok = ok and good
             lines.append(text)

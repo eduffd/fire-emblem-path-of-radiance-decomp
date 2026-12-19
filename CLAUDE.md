@@ -11,6 +11,7 @@ Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`)
 <!-- docgen:verb-table:start -->
 - `bank` — Checkpoint in-flight work at a stop predicate.
 - `cite` — The sole writer of DECISIONS.tsv appends and of the units.toml park/wall/attempt state.
+- `dispatch` — The lane brief for one worker, rendered from parsed state only.
 - `handoff` — What a fresh session must know before it builds on this tree.
 - `land` — Compose the commit, never type the trailer.
 - `next` — The dispatch queue, ranked from parsed state only.
