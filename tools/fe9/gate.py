@@ -37,6 +37,7 @@ The gate never writes DECISIONS.tsv: it prints a ready-to-paste row.
 
 Usage: python3 -m tools.fe9.gate --base <ref> [--name label]
 """
+import os
 import re
 import shutil
 import sys
@@ -523,6 +524,55 @@ def lane11_staging(ctx) -> Lane:
                 out or "(nothing staged)")
 
 
+LOCK_PATH = ".verify/gate.lock"
+
+
+class CheckoutBusy(RuntimeError):
+    """Another gate run holds this checkout: the sibling ninja race of
+    DECISIONS row 2602."""
+
+
+def _lock_checkout(root: Path):
+    """Exclusive advisory lock on root for one gate run. The OS releases the
+    lock when the holder exits, killed or not. Returns the open handle;
+    CheckoutBusy names the holder when already held."""
+    path = root / LOCK_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(path, "a+", encoding="utf-8", newline="")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.seek(0)
+        holder = fh.read().strip() or "another gate run"
+        fh.close()
+        raise CheckoutBusy(holder)
+    fh.seek(0)
+    fh.truncate()
+    fh.write(f"pid {os.getpid()} started "
+             f"{time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+    fh.flush()
+    return fh
+
+
+def _unlock_checkout(fh) -> None:
+    try:
+        if os.name == "nt":
+            import msvcrt
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+    finally:
+        fh.close()
+
+
 LANES = (lane1_base_build, lane2_dol_identity, lane3_claimed_units,
          lane4_no_regressions, lane5_clean_rebuild, lane6_symbols_clean,
          lane7_coverage, lane8_sections, lane9_bss, lane10_entry_region,
@@ -554,88 +604,106 @@ def main(argv: list[str] | None = None) -> int:
                                    f"(ninja), then re-run", next=advice))
         return 1
 
-    ts = time.strftime("%Y%m%d-%H%M%S")
-    ev = ROOT / ".verify" / f"gate-{name}-{ts}"
-    ev.mkdir(parents=True, exist_ok=True)
-
-    ctx = {"base": args.base, "wt": None, "wt_parent": None, "wt_mode": None,
-           "report": report.Report.load(REPORT_PATH), "relink_log": None}
-    wt = parent = None
-    prep_seconds = None
     try:
-        if args.base:
-            start = time.monotonic()
-            try:
-                wt, parent, ctx["wt_mode"] = worktree.prepare_base(
-                    ROOT, args.base, ev)
-                ctx["wt"], ctx["wt_parent"] = wt, parent
-            except (Exception, SystemExit) as e:
-                ctx["prep_fail"] = _provision_fail(args.base, e)
-            finally:
-                prep_seconds = time.monotonic() - start
+        lock = _lock_checkout(ROOT)
+    except CheckoutBusy as busy:
+        v, advice = answer.from_table(ANSWER_TABLE, 1)
+        print(answer.render("gate", exit=1, verdict=v,
+                            reason=f"{ROOT} is held by a concurrent gate "
+                                   f"({busy}): a second gate in the same "
+                                   "checkout races lane 5's rm -rf "
+                                   "build/GFEE01/src and lane 2's relink "
+                                   "with a sibling ninja (DECISIONS row "
+                                   "2602); run one gate per checkout or "
+                                   "wait for the holder",
+                            next=advice))
+        return 1
+    try:
+        ts = time.strftime("%Y%m%d-%H%M%S")
+        ev = ROOT / ".verify" / f"gate-{name}-{ts}"
+        ev.mkdir(parents=True, exist_ok=True)
 
-        lanes = [_run_lane(fn, ctx) for fn in LANES]
+        ctx = {"base": args.base, "wt": None, "wt_parent": None,
+               "wt_mode": None,
+               "report": report.Report.load(REPORT_PATH), "relink_log": None}
+        wt = parent = None
+        prep_seconds = None
+        try:
+            if args.base:
+                start = time.monotonic()
+                try:
+                    wt, parent, ctx["wt_mode"] = worktree.prepare_base(
+                        ROOT, args.base, ev)
+                    ctx["wt"], ctx["wt_parent"] = wt, parent
+                except (Exception, SystemExit) as e:
+                    ctx["prep_fail"] = _provision_fail(args.base, e)
+                finally:
+                    prep_seconds = time.monotonic() - start
+
+            lanes = [_run_lane(fn, ctx) for fn in LANES]
+        finally:
+            if wt:
+                worktree.cleanup_worktree(wt, parent)
+
+        for lane in lanes:
+            (ev / f"lane-{lane.num}.txt").write_text(
+                f"lane {lane.num}: {LANE_RULES[lane.num]}\nverdict: {lane.status}\n"
+                f"timing: {lane.seconds:.1f}s\n"
+                f"{lane.detail}\n\n{lane.evidence}\n", encoding="utf-8", newline="")
+
+        lines = [f"gate {name} {time.strftime('%Y-%m-%d %H:%M:%S')}  "
+                 f"head {sh(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'])[1]}"
+                 + (f"  base {args.base} ({ctx['wt_mode']} mode)" if args.base else "  (no base)")]
+        for lane in lanes:
+            lines.append(f"lane {lane.num:<2} {LANE_RULES[lane.num]:<58} {lane.status:<7} {lane.detail}")
+        lanes_seconds = sum(lane.seconds for lane in lanes)
+        prep_txt = "n/a" if prep_seconds is None else f"{prep_seconds:.1f}s"
+        lines.append(f"timing: prepare_base {prep_txt}, lanes {lanes_seconds:.1f}s, "
+                     f"total {(prep_seconds or 0.0) + lanes_seconds:.1f}s")
+        lines.append("timing: " + "; ".join(f"lane {lane.num} {lane.seconds:.1f}s"
+                                            for lane in lanes))
+        failed = [lane for lane in lanes if lane.status == "FAIL"]
+        verdict = "FAIL" if failed else "PASS"
+        lines.append(f"VERDICT: {verdict}   evidence: {ev.relative_to(ROOT)}")
+
+        skipped = [lane for lane in lanes if lane.status == "SKIPPED"]
+        skip_txt = "; ".join(f"lane {lane.num}: {lane.detail}" for lane in skipped)
+        row = (f"{time.strftime('%Y-%m-%d')} Gate {name}"
+               f" (base {args.base or 'none'}): {verdict}: "
+               f"{sum(1 for lane in lanes if lane.status == 'PASS')} pass, "
+               f"{len(skipped)} skipped, {len(failed)} fail"
+               + (f" ({skip_txt})" if skipped else "") + "\t"
+               "Ten-lane ritual codified in tools/fe9/gate.py; lane definitions "
+               "are code, not prose (class M); skipped lanes are recorded with "
+               "reasons, never silent passes; the gate never writes DECISIONS.tsv\t"
+               f"evidence {ev.relative_to(ROOT)}/verdict.txt\t{verdict}")
+        lines.append("\nDECISIONS row (paste; the gate never writes DECISIONS.tsv):")
+        lines.append(row)
+
+        exit_code = 1 if failed else 0
+        receipt_line = ""
+        rid_text = ""
+        try:
+            rp = receipt.write(ROOT, "gate", exit=exit_code,
+                               verdict=verdict, evidence=ev.relative_to(ROOT),
+                               detail=row.split("\t")[0], argv=sys.argv,
+                               dol=BUILD_DOL)
+            rid_text = receipt.rid(rp)
+            receipt_line = f"\nreceipt: {rp.relative_to(ROOT)} ({rid_text})"
+        except (OSError, ValueError) as e:
+            receipt_line = f"\nreceipt: FAILED ({e})"
+            print(f"gate: receipt write failed ({e}); the verdict above stands",
+                  file=sys.stderr)
+        verdict_s, advice = answer.from_table(ANSWER_TABLE, exit_code)
+        block = answer.render("gate", exit=exit_code, verdict=verdict_s,
+                              name=name, evidence=ev.relative_to(ROOT),
+                              receipt=rid_text or None, next=advice)
+        text = "\n".join(lines) + "\n" + receipt_line + "\n" + block + "\n"
+        (ev / "verdict.txt").write_text(text, encoding="utf-8", newline="")
+        print(text)
+        return exit_code
     finally:
-        if wt:
-            worktree.cleanup_worktree(wt, parent)
-
-    for lane in lanes:
-        (ev / f"lane-{lane.num}.txt").write_text(
-            f"lane {lane.num}: {LANE_RULES[lane.num]}\nverdict: {lane.status}\n"
-            f"timing: {lane.seconds:.1f}s\n"
-            f"{lane.detail}\n\n{lane.evidence}\n", encoding="utf-8", newline="")
-
-    lines = [f"gate {name} {time.strftime('%Y-%m-%d %H:%M:%S')}  "
-             f"head {sh(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'])[1]}"
-             + (f"  base {args.base} ({ctx['wt_mode']} mode)" if args.base else "  (no base)")]
-    for lane in lanes:
-        lines.append(f"lane {lane.num:<2} {LANE_RULES[lane.num]:<58} {lane.status:<7} {lane.detail}")
-    lanes_seconds = sum(lane.seconds for lane in lanes)
-    prep_txt = "n/a" if prep_seconds is None else f"{prep_seconds:.1f}s"
-    lines.append(f"timing: prepare_base {prep_txt}, lanes {lanes_seconds:.1f}s, "
-                 f"total {(prep_seconds or 0.0) + lanes_seconds:.1f}s")
-    lines.append("timing: " + "; ".join(f"lane {lane.num} {lane.seconds:.1f}s"
-                                        for lane in lanes))
-    failed = [lane for lane in lanes if lane.status == "FAIL"]
-    verdict = "FAIL" if failed else "PASS"
-    lines.append(f"VERDICT: {verdict}   evidence: {ev.relative_to(ROOT)}")
-
-    skipped = [lane for lane in lanes if lane.status == "SKIPPED"]
-    skip_txt = "; ".join(f"lane {lane.num}: {lane.detail}" for lane in skipped)
-    row = (f"{time.strftime('%Y-%m-%d')} Gate {name}"
-           f" (base {args.base or 'none'}): {verdict}: "
-           f"{sum(1 for lane in lanes if lane.status == 'PASS')} pass, "
-           f"{len(skipped)} skipped, {len(failed)} fail"
-           + (f" ({skip_txt})" if skipped else "") + "\t"
-           "Ten-lane ritual codified in tools/fe9/gate.py; lane definitions "
-           "are code, not prose (class M); skipped lanes are recorded with "
-           "reasons, never silent passes; the gate never writes DECISIONS.tsv\t"
-           f"evidence {ev.relative_to(ROOT)}/verdict.txt\t{verdict}")
-    lines.append("\nDECISIONS row (paste; the gate never writes DECISIONS.tsv):")
-    lines.append(row)
-
-    exit_code = 1 if failed else 0
-    receipt_line = ""
-    rid_text = ""
-    try:
-        rp = receipt.write(ROOT, "gate", exit=exit_code,
-                           verdict=verdict, evidence=ev.relative_to(ROOT),
-                           detail=row.split("\t")[0], argv=sys.argv,
-                           dol=BUILD_DOL)
-        rid_text = receipt.rid(rp)
-        receipt_line = f"\nreceipt: {rp.relative_to(ROOT)} ({rid_text})"
-    except (OSError, ValueError) as e:
-        receipt_line = f"\nreceipt: FAILED ({e})"
-        print(f"gate: receipt write failed ({e}); the verdict above stands",
-              file=sys.stderr)
-    verdict_s, advice = answer.from_table(ANSWER_TABLE, exit_code)
-    block = answer.render("gate", exit=exit_code, verdict=verdict_s,
-                          name=name, evidence=ev.relative_to(ROOT),
-                          receipt=rid_text or None, next=advice)
-    text = "\n".join(lines) + "\n" + receipt_line + "\n" + block + "\n"
-    (ev / "verdict.txt").write_text(text, encoding="utf-8", newline="")
-    print(text)
-    return exit_code
+        _unlock_checkout(lock)
 
 
 if __name__ == "__main__":
