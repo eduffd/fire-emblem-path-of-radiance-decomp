@@ -82,7 +82,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import cli, decisions, inputs
+from tools.fe9 import cli, decisions, inputs, proc
 from tools.fe9.check import checkfile_text_errors
 from tools.fe9.model.parse import (
     CheckfileError,
@@ -442,8 +442,8 @@ def _pin_base_time(root: Path) -> int | None:
     anywhere in HEAD's history nothing is being replaced and the leg is
     vacuous (the introduction case, and a replay onto a pin-free
     main)."""
-    r = _git(root, "log", "--full-history", "-1", "--format=%ct", "HEAD",
-             "--", inputs.PIN_PATH)
+    r = proc.git(root, "log", "--full-history", "-1", "--format=%ct", "HEAD",
+                 "--", inputs.PIN_PATH)
     if r.returncode != 0 or not r.stdout.strip().isdigit():
         return None
     return int(r.stdout.strip())
@@ -601,18 +601,6 @@ def _added_row_lines(root: Path) -> set[int]:
     return added
 
 
-def _git(root: Path, *args: str, stdin: str | None = None
-         ) -> subprocess.CompletedProcess:
-    # Git output carries DECISIONS rows and commit messages, whose bytes the
-    # console code page cannot decode: cp1252 leaves byte 0x9d undefined and
-    # kills the reader thread, so the caller sees stdout=None (observed in
-    # the fan rebases, 2026-12-06). Decode UTF-8 with replacement here so a
-    # bad byte can never blank out a guard's evidence.
-    return subprocess.run(["git", *args], capture_output=True, text=True,
-                          encoding="utf-8", errors="replace",
-                          cwd=str(root), check=False, input=stdin)
-
-
 def fold_amend_error(root: Path, message: str) -> str | None:
     """The one prevention chokepoint git offers for the amend-fold: the
     commit-msg hook still sees HEAD as the pre-amend commit. The refusal
@@ -621,16 +609,16 @@ def fold_amend_error(root: Path, message: str) -> str | None:
     message equals HEAD's (the `--amend --no-edit` shape), and the staged
     tree differs from HEAD's, so the amend would fold new content into
     the landed commit and destroy its identity."""
-    r = _git(root, "rev-parse", "-q", "--verify", "HEAD")
+    r = proc.git(root, "rev-parse", "-q", "--verify", "HEAD")
     if r.returncode != 0:
         return None
-    head_msg = _git(root, "log", "-1", "--format=%B", "HEAD").stdout
+    head_msg = proc.git(root, "log", "-1", "--format=%B", "HEAD").stdout
     verdict = parse(head_msg)
     if not verdict or verdict[0] != "pass":
         return None
     if message.rstrip() != head_msg.rstrip():
         return None
-    if _git(root, "diff", "--cached", "--quiet", "HEAD").returncode == 0:
+    if proc.git(root, "diff", "--cached", "--quiet", "HEAD").returncode == 0:
         return None
     sha = r.stdout.strip()
     return (f"commit-msg hook: amend would fold this landing into HEAD "
@@ -846,7 +834,7 @@ def land(root: Path, branch: str) -> int:
              "git cherry-pick --continue or --abort; git rebase --continue "
              "or --abort"),
             ("CHERRY_PICK_HEAD", "git cherry-pick --abort")):
-        p = _git(root, "rev-parse", "--git-path", state)
+        p = proc.git(root, "rev-parse", "--git-path", state)
         rel = p.stdout.strip() if p.returncode == 0 else ""
         if rel and (root / rel).exists():
             print(f"land: a sequencer is mid-flight ({state} exists); "
@@ -856,26 +844,26 @@ def land(root: Path, branch: str) -> int:
                   f"    fix: finish or unwind it first ({unwind}), then "
                   "re-run land", file=sys.stderr)
             return 1
-    r = _git(root, "rev-parse", "--verify", "-q", "origin/main")
+    r = proc.git(root, "rev-parse", "--verify", "-q", "origin/main")
     if r.returncode != 0:
         print("land: origin/main is unknown here; the descent preflight "
               "cannot run\n    fix: git fetch origin main", file=sys.stderr)
         return 1
-    if _git(root, "merge-base", "--is-ancestor", "origin/main",
-            "HEAD").returncode != 0:
+    if proc.git(root, "merge-base", "--is-ancestor", "origin/main",
+                "HEAD").returncode != 0:
         print(f"land: HEAD does not descend from origin/main; landing "
               f"would replay onto a stale or rewound base ({REWIND_ROW})\n"
               "    fix: salvage staged work, then `git fetch origin && "
               "git reset --hard origin/main`, then re-run land",
               file=sys.stderr)
         return 1
-    if _git(root, "status", "--porcelain").stdout.strip():
+    if proc.git(root, "status", "--porcelain").stdout.strip():
         print("land: the working tree is dirty; cherry-pick -n needs a "
               "clean tree\n"
               "    fix: commit or stash the working tree first",
               file=sys.stderr)
         return 1
-    r = _git(root, "rev-list", "--reverse", f"HEAD..{branch}")
+    r = proc.git(root, "rev-list", "--reverse", f"HEAD..{branch}")
     if r.returncode != 0:
         print(f"land: unknown branch {branch}", file=sys.stderr)
         return 1
@@ -883,16 +871,16 @@ def land(root: Path, branch: str) -> int:
     if not picks:
         print(f"land: {branch} has no commits beyond HEAD; nothing to land")
         return 0
-    pre = _git(root, "rev-parse", "HEAD").stdout.strip()
-    p = _git(root, "rev-parse", "--git-path", "fe9-land-msg")
+    pre = proc.git(root, "rev-parse", "HEAD").stdout.strip()
+    p = proc.git(root, "rev-parse", "--git-path", "fe9-land-msg")
     msgfile = Path(p.stdout.strip())
     if not msgfile.is_absolute():
         msgfile = root / msgfile
     for sha in picks:
-        subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
-        msgfile.write_text(_git(root, "log", "-1", "--format=%B", sha).stdout,
+        subject = proc.git(root, "log", "-1", "--format=%s", sha).stdout.strip()
+        msgfile.write_text(proc.git(root, "log", "-1", "--format=%B", sha).stdout,
                            encoding="utf-8", newline="")
-        r = _git(root, "cherry-pick", "-n", sha)
+        r = proc.git(root, "cherry-pick", "-n", sha)
         if r.returncode != 0:
             print(f"land: cherry-pick of {sha[:8]} ({subject}) did not "
                   "apply cleanly; whatever applied stays staged\n"
@@ -900,7 +888,7 @@ def land(root: Path, branch: str) -> int:
                   "(never amend -- lesson 37), or `git cherry-pick "
                   "--abort`, then re-run land", file=sys.stderr)
             return 1
-        r = _git(root, "commit", "-F", str(msgfile))
+        r = proc.git(root, "commit", "-F", str(msgfile))
         if r.returncode != 0:
             print(f"land: the commit-msg hook rejected the staged pick "
                   f"{sha[:8]} (above); it stays staged\n"
@@ -909,7 +897,7 @@ def land(root: Path, branch: str) -> int:
                   f"`git reset --hard {pre}`, then re-run land",
                   file=sys.stderr)
             return 1
-        got = _git(root, "log", "-1", "--format=%s").stdout.strip()
+        got = proc.git(root, "log", "-1", "--format=%s").stdout.strip()
         if got != subject:
             print(f"land: landed subject {got!r} does not match the picked "
                   f"{subject!r} (lesson 38: verify git log -1 after every "
@@ -927,10 +915,10 @@ def _patch_ids(root: Path, shas: list[str]) -> set[str]:
     none): a rebased copy of a commit is not a dropped commit."""
     out = set()
     for sha in shas:
-        r = _git(root, "diff-tree", "-p", "--root", "--no-commit-id", sha)
+        r = proc.git(root, "diff-tree", "-p", "--root", "--no-commit-id", sha)
         if r.returncode != 0 or not r.stdout.strip():
             continue
-        pid = _git(root, "patch-id", "--stable", stdin=r.stdout)
+        pid = proc.git(root, "patch-id", "--stable", stdin=r.stdout)
         if pid.returncode == 0 and pid.stdout.strip():
             out.add(pid.stdout.split()[0])
     return out
@@ -947,18 +935,18 @@ def rewrite_damage(root: Path, old: str, new: str,
     marker amend (row 1074), not damage: patch-id cannot see merges, so
     the marker line is the only signal naming that replacement (issue
     #88)."""
-    r = _git(root, "rev-list", old, f"^{new}")
+    r = proc.git(root, "rev-list", old, f"^{new}")
     if r.returncode != 0 or not r.stdout.strip():
         return []
     dropped = r.stdout.split()
-    kept = _git(root, "rev-list", new, f"^{old}")
+    kept = proc.git(root, "rev-list", new, f"^{old}")
     kept_shas = kept.stdout.split() if kept.returncode == 0 else []
     kept_ids = _patch_ids(root, kept_shas)
     # the marker amend's signature: a kept merge with the marker line in
     # its message, keyed by parents (row 1074, issue #88)
     marker_parents: set[tuple[str, ...]] = set()
     for sha in kept_shas:
-        out = _git(root, "log", "-1", "--format=%P%n%B", sha).stdout
+        out = proc.git(root, "log", "-1", "--format=%P%n%B", sha).stdout
         parents = tuple(out.partition("\n")[0].split())
         if len(parents) > 1 and decisions._MERGE_POST_MARKER in out:
             marker_parents.add(parents)
@@ -966,14 +954,14 @@ def rewrite_damage(root: Path, old: str, new: str,
     for sha in reversed(dropped):
         if _patch_ids(root, [sha]) & kept_ids:
             continue
-        pp = _git(root, "log", "-1", "--format=%P", sha).stdout.split()
+        pp = proc.git(root, "log", "-1", "--format=%P", sha).stdout.split()
         if tuple(pp) in marker_parents:
             continue
         pushed = (upstream is not None
-                  and _git(root, "merge-base", "--is-ancestor", sha,
-                           upstream).returncode == 0)
+                  and proc.git(root, "merge-base", "--is-ancestor", sha,
+                               upstream).returncode == 0)
         if not pushed:
-            v = parse(_git(root, "log", "-1", "--format=%B", sha).stdout)
+            v = parse(proc.git(root, "log", "-1", "--format=%B", sha).stdout)
             if not v or v[0] != "pass":
                 continue
         damage.append(sha)
@@ -991,21 +979,21 @@ def rewrite_guard(root: Path, reason: str | None) -> int:
     pairs = [ln.split() for ln in sys.stdin.read().splitlines() if ln.strip()]
     old = pairs[0][0] if pairs else ""
     if not old:
-        r = _git(root, "rev-parse", "-q", "--verify", "ORIG_HEAD")
+        r = proc.git(root, "rev-parse", "-q", "--verify", "ORIG_HEAD")
         old = r.stdout.strip() if r.returncode == 0 else ""
     if not old:
         return 0
-    new = _git(root, "rev-parse", "HEAD").stdout.strip()
-    up = _git(root, "rev-parse", "-q", "--verify", "origin/main")
+    new = proc.git(root, "rev-parse", "HEAD").stdout.strip()
+    up = proc.git(root, "rev-parse", "-q", "--verify", "origin/main")
     upstream = "origin/main" if up.returncode == 0 else None
     what = reason or "rewrite"
     for sha in rewrite_damage(root, old, new, upstream):
-        subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
+        subject = proc.git(root, "log", "-1", "--format=%s", sha).stdout.strip()
         print(f"rewrite-guard: the {what} dropped {sha[:8]} {subject}\n"
               f"    recover it: git reset --hard {sha}")
-    oldd = _git(root, "show", f"{old}:{decisions.DECISIONS}")
+    oldd = proc.git(root, "show", f"{old}:{decisions.DECISIONS}")
     if oldd.returncode == 0:
-        newd = _git(root, "show", f"HEAD:{decisions.DECISIONS}")
+        newd = proc.git(root, "show", f"HEAD:{decisions.DECISIONS}")
         kept = set(newd.stdout.splitlines()) if newd.returncode == 0 else set()
         for i, line in enumerate(oldd.stdout.splitlines(), start=1):
             if i >= 2 and line and line not in kept:
@@ -1031,12 +1019,12 @@ def pre_push(root: Path) -> int:
             continue
         if local_sha == _ZERO:
             damage = []
-            for s in _git(root, "rev-list", remote_sha).stdout.split():
-                v = parse(_git(root, "log", "-1", "--format=%B", s).stdout)
+            for s in proc.git(root, "rev-list", remote_sha).stdout.split():
+                v = parse(proc.git(root, "log", "-1", "--format=%B", s).stdout)
                 if v and v[0] == "pass":
                     damage.append(s)
-        elif _git(root, "merge-base", "--is-ancestor", remote_sha,
-                  local_sha).returncode == 0:
+        elif proc.git(root, "merge-base", "--is-ancestor", remote_sha,
+                      local_sha).returncode == 0:
             continue
         else:
             damage = rewrite_damage(root, remote_sha, local_sha, None)
@@ -1050,7 +1038,7 @@ def pre_push(root: Path) -> int:
     for remote_ref, damage in refused:
         branch = remote_ref[len("refs/heads/"):]
         for sha in damage:
-            subject = _git(root, "log", "-1", "--format=%s", sha).stdout.strip()
+            subject = proc.git(root, "log", "-1", "--format=%s", sha).stdout.strip()
             print(f"    {sha[:8]} {subject} would leave {remote_ref}",
                   file=sys.stderr)
         print(f"    fix: git fetch origin && git rebase origin/{branch} "

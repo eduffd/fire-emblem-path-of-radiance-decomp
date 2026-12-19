@@ -31,7 +31,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from tools.fe9 import answer, cli, commits, inputs
+from tools.fe9 import answer, cli, commits, inputs, proc
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -51,10 +51,8 @@ class GitFailure(Exception):
     """A git read failed: the range is unknown, not clean."""
 
 
-def _git(root: Path, *args: str) -> str:
-    r = subprocess.run(["git", *args], cwd=str(root), capture_output=True,
-                       text=True, encoding="utf-8", errors="replace",
-                       check=False)
+def _checked(root: Path, *args: str) -> str:
+    r = proc.git(root, *args)
     if r.returncode != 0:
         raise GitFailure(f"git {' '.join(args)} exited {r.returncode}: "
                          f"{(r.stderr or r.stdout).strip()[:200]}")
@@ -68,18 +66,18 @@ def audit_range(root: Path, base: str, head: str) -> list[dict]:
     git level, so the audit never judges a merge's own message and the
     sha list is clean (git log --format=%H splits on whitespace, not on
     the NUL-separated bulk format whose record separators misalign)."""
-    shas = _git(root, "log", "--no-merges", "--format=%H",
-                f"{base}..{head}").split()
+    shas = _checked(root, "log", "--no-merges", "--format=%H",
+                    f"{base}..{head}").split()
     offenders = []
     for sha in shas:
         cv = commits.commit_verdict(root, sha)
         if cv["verdict"] != "no verdict":
             continue
-        files = _git(root, "diff-tree", "--no-commit-id", "--name-only",
-                     "-r", sha).splitlines()
+        files = _checked(root, "diff-tree", "--no-commit-id", "--name-only",
+                         "-r", sha).splitlines()
         if not any(inputs.is_build_input(f) for f in files):
             continue
-        msg = _git(root, "log", "-1", "--format=%B", sha)
+        msg = _checked(root, "log", "-1", "--format=%B", sha)
         subject = msg.strip().splitlines()[0] if msg.strip() else sha[:8]
         offenders.append({"sha": sha, "subject": subject})
     return offenders
@@ -117,25 +115,25 @@ def prove() -> bool:
         write("README.md", "# lab\n")
         run("add", "README.md")
         run("commit", "-qm", "lab: readme")
-        readme = _git(root, "rev-parse", "HEAD").strip()
+        readme = _checked(root, "rev-parse", "HEAD").strip()
 
         write("src/leak.c", "int leak(void) { return 0; }\n")
         run("add", "src/leak.c")
         run("commit", "-qm", "lab: build input, no trailer")
-        leak = _git(root, "rev-parse", "HEAD").strip()
+        leak = _checked(root, "rev-parse", "HEAD").strip()
         leak_flagged = len(audit_range(root, readme, leak)) == 1
 
         write("src/ok.c", "int ok(void) { return 1; }\n")
         run("add", "src/ok.c")
         run("commit", "-qm",
             "lab: build input, wip trailer\n\nVerdict: wip lab proof")
-        ok_head = _git(root, "rev-parse", "HEAD").strip()
+        ok_head = _checked(root, "rev-parse", "HEAD").strip()
         trailer_clean = not audit_range(root, leak, ok_head)
 
         write("docs/note.md", "no build input here\n")
         run("add", "docs/note.md")
         run("commit", "-qm", "lab: docs, no trailer")
-        docs_head = _git(root, "rev-parse", "HEAD").strip()
+        docs_head = _checked(root, "rev-parse", "HEAD").strip()
         docs_clean = not audit_range(root, ok_head, docs_head)
 
         ok = leak_flagged and trailer_clean and docs_clean

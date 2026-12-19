@@ -51,6 +51,7 @@ from pathlib import Path
 
 from tools.fe9 import cli
 from tools.fe9 import worktree as wtmod
+from tools.fe9.proc import git
 from tools.fe9.model.policy import DispatchPolicy, PolicyError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -174,16 +175,6 @@ def _ps(pid: int) -> str | None:
         return None
     line = next((ln.strip() for ln in r.stdout.splitlines() if ln.strip()), "")
     return None if not line or "defunct" in line else line
-
-
-def _git(wt: Path, *args: str) -> tuple[int, str]:
-    # a commit hook exports GIT_DIR/GIT_WORK_TREE into child lanes; a
-    # nested git call must answer from the path it is given (gate
-    # fixtures hit this as issue #67)
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-    r = subprocess.run(["git", "-C", str(wt), *args], capture_output=True,
-                       text=True, check=False, env=env, encoding="utf-8", errors="replace")
-    return r.returncode, (r.stdout + r.stderr).strip()
 
 
 def resolve_wt(root: Path, slot: str, override: str | None) -> Path:
@@ -499,8 +490,9 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
             f"live), then retire the stale one: python3 -m tools.fe9.fleet "
             f"kill {slot} --reason duplicate")
     _cap_preflight(root, slot)
-    rc, out = _git(worktree, "rev-parse", "HEAD")
-    if rc != 0:
+    r = git(worktree, "rev-parse", "HEAD")
+    out = (r.stdout + r.stderr).strip()
+    if r.returncode != 0:
         raise Refusal(f"launch refused: {worktree} is not a git worktree: "
                       f"{out[:200]}")
     logs = root / FLEET / "logs"
@@ -608,14 +600,16 @@ def snapshot(root: Path, slot: str, reason: str,
     except Refusal:
         lines.append("worktree: unresolved (no registration, no --wt)")
     else:
-        _rc, branch = _git(worktree, "rev-parse", "--abbrev-ref", "HEAD")
+        r = git(worktree, "rev-parse", "--abbrev-ref", "HEAD")
+        branch = (r.stdout + r.stderr).strip()
         lines.append(f"git ({worktree}): branch {branch.strip()}")
         if rec.base:
-            _rc, ahead = _git(worktree, "rev-list", "--count",
-                              f"{rec.base}..HEAD")
+            r = git(worktree, "rev-list", "--count", f"{rec.base}..HEAD")
+            ahead = (r.stdout + r.stderr).strip()
             lines.append(f"  ahead of base {rec.base[:12]}: "
-                         f"{ahead.strip() if _rc == 0 else 'unknown'}")
-        _rc, st = _git(worktree, "status", "--porcelain")
+                         f"{ahead.strip() if r.returncode == 0 else 'unknown'}")
+        r = git(worktree, "status", "--porcelain")
+        st = (r.stdout + r.stderr).strip()
         lines.append("  status: " + (st.replace("\n", "\n  ")
                                      if st.strip() else "(clean)"))
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
@@ -675,14 +669,15 @@ def _close_slot(root: Path, slot: str, rec: SlotRecord,
         worktree = None
     dirty, ahead, changed = [], 0, []
     if worktree:
-        _rc, out = _git(worktree, "status", "--porcelain")
+        r = git(worktree, "status", "--porcelain")
+        out = (r.stdout + r.stderr).strip()
         dirty = [line for line in out.splitlines() if line.strip()]
         if rec.base:
-            _rc, n = _git(worktree, "rev-list", "--count",
-                          f"{rec.base}..HEAD")
-            ahead = int(n) if _rc == 0 and n.strip().isdigit() else 0
-            _rc, out = _git(worktree, "diff", "--name-only",
-                            f"{rec.base}..HEAD")
+            r = git(worktree, "rev-list", "--count", f"{rec.base}..HEAD")
+            n = (r.stdout + r.stderr).strip()
+            ahead = int(n) if r.returncode == 0 and n.strip().isdigit() else 0
+            r = git(worktree, "diff", "--name-only", f"{rec.base}..HEAD")
+            out = (r.stdout + r.stderr).strip()
             changed = out.splitlines()
     warns = []
     decisions = ("DECISIONS.tsv" in changed

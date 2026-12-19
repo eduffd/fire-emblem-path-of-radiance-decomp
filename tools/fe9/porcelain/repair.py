@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.fe9 import answer, cli, decisions
+from tools.fe9 import answer, cli, decisions, proc
 
 TOOL = "repair"
 
@@ -40,24 +40,12 @@ def emit(code: int, **extra) -> int:
     return code
 
 
-def _git(root: Path, *args: str) -> str | None:
-    r = subprocess.run(["git", *args], cwd=str(root), capture_output=True,
-                       text=True, check=False, encoding="utf-8", errors="replace")
-    return r.stdout if r.returncode == 0 else None
-
-
-def _raw(root: Path, *args: str) -> subprocess.CompletedProcess:
-    """A git call whose stdout/stderr stay on the caller's streams
-    (the commit-msg hook's lane output must be visible to the agent
-    that must fix what it named)."""
-    return subprocess.run(["git", *args], cwd=str(root), check=False)
-
-
 def _git_path(root: Path, name: str) -> Path | None:
     """The resolved git-dir path for `name`, or None when git says so;
     rev-parse --git-path is worktree-correct (.git may be a file) but
     prints a cwd-relative path, so it resolves against root."""
-    out = _git(root, "rev-parse", "--git-path", name)
+    r = proc.git(root, "rev-parse", "--git-path", name)
+    out = r.stdout if r.returncode == 0 else ""
     if not out:
         return None
     p = Path(out.strip())
@@ -70,8 +58,8 @@ def diagnose(root: Path) -> list[dict]:
     merge_head = _git_path(root, "MERGE_HEAD")
     merge_head = merge_head.exists() if merge_head else False
     if merge_head:
-        unmerged = (_git(root, "diff", "--name-only",
-                         "--diff-filter=U") or "").split()
+        r = proc.git(root, "diff", "--name-only", "--diff-filter=U")
+        unmerged = (r.stdout if r.returncode == 0 else "").split()
         if unmerged:
             states.append({
                 "state": "merge-conflict",
@@ -125,7 +113,7 @@ def diagnose(root: Path) -> list[dict]:
                 "option_notes": [
                     f"rewind the {name}",
                     f"continue the {name}"]})
-    if _git(root, "symbolic-ref", "-q", "HEAD") is None:
+    if proc.git(root, "symbolic-ref", "-q", "HEAD").returncode != 0:
         states.append({
             "state": "detached-head",
             "detail": "HEAD is detached: commits here are dropped by the "
@@ -142,7 +130,8 @@ def diagnose(root: Path) -> list[dict]:
             "option_notes": [
                 "no repair: the merge driver runs at commit; never "
                 "renumber rows by hand"]})
-    dirty = (_git(root, "status", "--porcelain") or "").strip()
+    r = proc.git(root, "status", "--porcelain")
+    dirty = (r.stdout if r.returncode == 0 else "").strip()
     if dirty and not merge_head:
         states.append({
             "state": "dirty-tree",

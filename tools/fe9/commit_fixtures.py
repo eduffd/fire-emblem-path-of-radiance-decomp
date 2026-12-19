@@ -34,7 +34,9 @@ behind it.
 
 Every case runs against the real hook and command code through hook
 scripts pointed at this checkout, in throwaway repos (the merge_fixtures
-harness pattern; GIT_* env vars are scrubbed per DECISIONS row 476).
+harness pattern; GIT_* env vars are scrubbed per DECISIONS row 476). The
+hook-env case exports GIT_DIR/GIT_WORK_TREE aimed at a second repo and
+asserts proc.git answers from the requested root (DECISIONS row 787).
 
 Usage: python3 -m tools.fe9.commit_fixtures
 """
@@ -45,7 +47,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.fe9 import cli
+from tools.fe9 import cli, proc
 
 _REPO = Path(__file__).resolve().parents[2]
 
@@ -167,6 +169,35 @@ def _fresh_commit_allowed(root: Path) -> tuple[bool, str]:
         return True, "ok  fresh commit allowed on a pass HEAD"
     return False, (f"RED  fresh commit on a pass HEAD was refused: "
                    f"{(r.stdout + r.stderr).strip()[-200:]}")
+
+
+def _proc_git_hook_env(root: Path) -> tuple[bool, str]:
+    """DECISIONS row 787: a commit hook exports GIT_DIR/GIT_WORK_TREE
+    aimed at another repo; proc.git must answer from the root it is given."""
+    leaked = _lab_repo(root.parent, root.name + "-leaked")
+    saved = {k: os.environ.get(k) for k in ("GIT_DIR", "GIT_WORK_TREE")}
+    os.environ["GIT_DIR"] = str(leaked / ".git")
+    os.environ["GIT_WORK_TREE"] = str(leaked)
+    try:
+        r = proc.git(root, "rev-parse", "--show-toplevel")
+        head = proc.git(root, "rev-parse", "HEAD").stdout.strip()
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    if r.returncode != 0 or Path(r.stdout.strip()).resolve() != root.resolve():
+        return False, (f"RED  proc-git-hook-env: toplevel "
+                       f"{r.stdout.strip()!r} (rc {r.returncode}) under "
+                       f"exported GIT_DIR/GIT_WORK_TREE, not the requested "
+                       f"{root.resolve()}")
+    if head != _head(root):
+        return False, (f"RED  proc-git-hook-env: HEAD {head!r} is not "
+                       f"{root.name}'s {_head(root)!r} (answered from "
+                       f"{leaked.name})")
+    return True, ("ok   proc-git-hook-env: GIT_DIR/GIT_WORK_TREE aimed at "
+                  "another repo cannot redirect proc.git(root)")
 
 
 def _branch(root: Path, name: str, commits: list[str]) -> None:
@@ -971,6 +1002,7 @@ def run() -> int:
         ("pin-dead-value-co-staged", _pin_dead_value_co_staged, ()),
         ("pin-merge-no-row", _pin_merge_no_row, ()),
         ("pin-base-time-full-history", _pin_base_time_full_history, ()),
+        ("proc-git-hook-env", _proc_git_hook_env, ()),
     )
     ok = True
     lines = []

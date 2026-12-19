@@ -16,11 +16,10 @@ leaves DECISIONS and units.toml to cite.
 Usage:
     python3 -m tools.fe9.porcelain.bank --reason "coordinator 90m bound"
 """
-import subprocess
 import sys
 from pathlib import Path
 
-from tools.fe9 import answer, cli
+from tools.fe9 import answer, cli, proc
 from tools.fe9.porcelain import handoff
 
 TOOL = "bank"
@@ -42,19 +41,14 @@ def emit(code: int, **extra) -> int:
     return code
 
 
-def _git(root: Path, *args: str, capture: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=str(root),
-                          capture_output=capture, text=True, check=False, encoding="utf-8", errors="replace")
-
-
 def run(root: Path, reason: str) -> int:
-    merge = _git(root, "rev-parse", "--verify", "--quiet", "MERGE_HEAD")
+    merge = proc.git(root, "rev-parse", "--verify", "--quiet", "MERGE_HEAD")
     if merge.returncode == 0:
         print("bank: a merge is in progress; a salvage must not be the "
               "merge commit\n    fix: python3 -m tools.fe9.porcelain.repair",
               file=sys.stderr)
         return emit(2, reason="merge-in-progress")
-    st = _git(root, "status", "--porcelain")
+    st = proc.git(root, "status", "--porcelain")
     if st.returncode != 0:
         print(f"bank: git status failed: {st.stderr.strip()}",
               file=sys.stderr)
@@ -67,7 +61,7 @@ def run(root: Path, reason: str) -> int:
         print("bank: nothing to salvage (no tracked modifications; "
               f"{len(untracked)} untracked path(s) stay untracked)")
         return emit(0, mode="nothing", untracked=len(untracked))
-    add = _git(root, "add", "-u")
+    add = proc.git(root, "add", "-u")
     if add.returncode != 0:
         print(f"bank: git add -u failed: {add.stderr.strip()}",
               file=sys.stderr)
@@ -75,13 +69,13 @@ def run(root: Path, reason: str) -> int:
     msg = (f"bank: {reason}\n\n"
            f"Verdict: wip (salvage: {reason}; unverified by design, "
            "checkpointed at a stop predicate)")
-    commit = _git(root, "commit", "-m", msg, capture=False)
+    commit = proc.git(root, "commit", "-m", msg, capture=False)
     if commit.returncode != 0:
         print(f"bank: git commit failed ({commit.returncode}); the stage "
               "holds the salvage — inspect, never amend\n    fix: read "
               "the hook output above", file=sys.stderr)
         return emit(2, reason="commit-refused")
-    sha = _git(root, "rev-parse", "--short", "HEAD").stdout.strip()
+    sha = proc.git(root, "rev-parse", "--short", "HEAD").stdout.strip()
     print(f"bank: salvaged {len(dirty)} tracked path(s) as {sha}")
     print(handoff.render(handoff.block(root)))
     return emit(0, mode="commit", commit=sha, files=len(dirty),

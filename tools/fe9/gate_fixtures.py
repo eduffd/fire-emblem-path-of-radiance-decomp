@@ -54,7 +54,7 @@ a throwaway victim repo standing in for the live worktree). The victim's
 HEAD, refs, and .git/config bytes must never move, and the lane verdicts
 must not shift. Red when _git stops scrubbing the child env, or when
 _run_fixture stops neutralizing the inherited GIT_* for the lane run
-(gate's own git calls run through worktree.sh, not the fixture _git).
+(gate's own git calls run through proc.sh, not the fixture _git).
 
 Usage: python3 -m tools.fe9.gate --fixtures            (whole suite)
        python3 -m tools.fe9.gate_fixtures [name ...]   (subset, proofs)
@@ -232,7 +232,7 @@ def _hostile_replay(fx: Path) -> tuple[bool, str]:
 def _hostile_lanes(fx: Path) -> tuple[bool, str]:
     """issue #67's second vector: replay a whole fixture (lanes included)
     under the same synthetic hook env. The lane functions run gate's own
-    git calls through worktree.sh, which is not the fixture _git: at
+    git calls through proc.sh, which is not the fixture _git: at
     ec0d40b a clean fleet worktree showed lane 7 dying on
     'fixture-base..HEAD unknown revision' and lane 1's base build
     leaving no report.json. Red when _run_fixture stops neutralizing the
@@ -305,7 +305,7 @@ def _run_fixture(fx: Path) -> tuple[bool, str]:
     # the fixture context repoints gate.ROOT at the temp tree, but git also
     # resolves through the process env: a linked-worktree commit hook
     # exports GIT_DIR/GIT_WORK_TREE, and the lanes' own git calls (gate's
-    # sh -> worktree.sh) would then answer from the live repo (issue #67,
+    # sh -> proc.sh) would then answer from the live repo (issue #67,
     # DECISIONS row 477). Strip them for the lane run; the production gate
     # runs outside this path and keeps its env.
     hook_saved = {k: os.environ.pop(k) for k in list(os.environ)
