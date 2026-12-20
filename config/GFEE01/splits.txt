@@ -147,7 +147,7 @@ game/render_80006AC0_band.c:
 game/fn_80006AF4.c:
 	.text       start:0x80006AF4 end:0x80006B18
 
-game/fn_80006B18.s:
+game/fn_80006B18.c:
 	.text       start:0x80006B18 end:0x80006E8C
 
 game/render_80006E8C.c:
@@ -2762,7 +2762,7 @@ game/monster_800931E4.c:
 game/fn_80095678.c:
 	.text       start:0x80095678 end:0x800956A0
 
-game/monster_800956A0.s:
+game/monster_800956A0.c:
 	.text       start:0x800956A0 end:0x800958A4
 
 game/fn_800958A4.c:
@@ -2911,7 +2911,7 @@ game/monster_800A01D4.c:
 game/800A022C_band.c:
 	.text       start:0x800A022C end:0x800A0260
 
-game/monster_800A0260.s:
+game/monster_800A0260.c:
 	.text       start:0x800A0260 end:0x800A02C8
 
 game/800A02C8_band.c:
@@ -10304,7 +10304,7 @@ DolphinSDK/GBAKey.s:
 Runtime.PPCEABI.H/__check_pad3.c:
 	.init       start:0x80003100 end:0x80003154
 
-Runtime.PPCEABI.H/__start.s:
+Runtime.PPCEABI.H/__start.c:
 	.init       start:0x80003154 end:0x800032B0
 
 Runtime.PPCEABI.H/__init_registers.s:
