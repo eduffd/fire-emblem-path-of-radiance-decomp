@@ -1220,13 +1220,13 @@ game/btlanm_8003C56C.c:
 game/btlanm_8003C6BC.c:
 	.text       start:0x8003C6BC end:0x8003CA94
 
-game/btlanm_8003CA94.s:
+game/btlanm_8003CA94.c:
 	.text       start:0x8003CA94 end:0x8003D094
 
 game/btlanm_8003D094.c:
 	.text       start:0x8003D094 end:0x8003D13C
 
-game/btlanm_8003D13C.s:
+game/btlanm_8003D13C.c:
 	.text       start:0x8003D13C end:0x8003D538
 
 game/btlanm_8003D538.c:
@@ -1256,19 +1256,19 @@ game/fn_8003EA24.c:
 game/fn_8003EA84.c:
 	.text       start:0x8003EA84 end:0x8003EAE8
 
-game/btlanm_8003EA84.s:
+game/btlanm_8003EA84.c:
 	.text       start:0x8003EAE8 end:0x8003F1AC
 
 game/btlanm_8003F1AC.c:
 	.text       start:0x8003F1AC end:0x8003F224
 
-game/btlanm_8003F224.s:
+game/btlanm_8003F224.c:
 	.text       start:0x8003F224 end:0x8003FCCC
 
 game/fn_8003FCCC.c:
 	.text       start:0x8003FCCC end:0x8003FCF0
 
-game/btlanm_8003FCF0.s:
+game/btlanm_8003FCF0.c:
 	.text       start:0x8003FCF0 end:0x8003FF90
 
 game/fn_8003FF90.c:
@@ -1277,7 +1277,7 @@ game/fn_8003FF90.c:
 game/btlanm_8003FFD8_pair.c:
 	.text       start:0x8003FFD8 end:0x80040028
 
-game/btlanm_8003FFD8.s:
+game/btlanm_8003FFD8.c:
 	.text       start:0x80040028 end:0x80040824
 
 game/fn_80040824.c:
