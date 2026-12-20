@@ -1754,7 +1754,7 @@ game/fn_80057FD4.c:
 game/fn_80058008.c:
 	.text       start:0x80058008 end:0x8005806C
 
-game/autoproc_80057F04.s:
+game/autoproc_80057F04.c:
 	.text       start:0x8005806C end:0x800588EC
 
 game/fn_800588EC.c:

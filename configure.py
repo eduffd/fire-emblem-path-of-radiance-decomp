@@ -3433,6 +3433,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/monster_802015A4.c"),
                 Object(Matching, "game/fn_802016E4.c"),
                 Object(Matching, "game/monster_802016EC.c", extra_cflags=["-opt", "level=0"]),
+                Object(Matching, "game/autoproc_80057F04.c"),
             ],
         },
         {
