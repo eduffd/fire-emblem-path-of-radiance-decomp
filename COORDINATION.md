@@ -1,7 +1,7 @@
 # Crew coordination — decomp effort
 
 <!-- docgen:coordination-header:start -->
-Live (`python3 -m tools.fe9.status`): C/C++ predicate share 98.96% (2,482,672 / 2,508,816 B); parked units: 5; latest wave: 103.
+Live (`python3 -m tools.fe9.status`): C/C++ predicate share 99.54% (2,497,344 / 2,508,816 B); parked units: 3; latest wave: 104.
 <!-- docgen:coordination-header:end -->
 
 Shared note for crewmates working the decomp effort in parallel. Read this
@@ -512,3 +512,9 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-24-E | fleet/w2e | Whole-unit asm→C batch: 24 units / 9,380 B (config-order slice 5/7; 1 refused) | Ended 2026-12-19 — merge dbbf6f2c, gate PASS receipt d4feb141c; relink PASS 0 differing bytes, seal unchanged; 24/24 tiles; refused monster_800A1658.s (208 B, band draft redefines fn_800A1710/fn_800A1718) |
 | FIED-24-F | fleet/w2f | Whole-unit asm→C batch: 25 units / 9,856 B (config-order slice 6/7) | Ended 2026-12-19 — merge bf34a341, gate PASS receipt db3dc3f18; relink PASS 0 differing bytes, seal unchanged; 25/25 tiles |
 | FIED-24-G | fleet/w2g | Whole-unit asm→C batch: 7 units / 8,876 B (config-order slice 7/7) | Ended 2026-12-19 — merge 68d6aa49, gate PASS receipt da31cc3fb; relink PASS 0 differing bytes, seal unchanged; 7/7 tiles |
+| FIED-25-A | fleet/w3a | Exact C re-symbolization: 3 THPMovieEngine partial units / 6,680 B | Ended 2026-12-20 — merge 081eecf8, gate PASS receipt dc5de2977; relink PASS 0 differing bytes, seal unchanged; 3/3 tiles |
+| FIED-25-B | fleet/w3b | Whole-unit asm→C batch: 5 .ctors units / 1,596 B | Ended 2026-12-20 — merge 61d9260d, gate PASS receipt d66a2104f; relink PASS 0 differing bytes, seal unchanged; 5/5 tiles |
+| FIED-25-D | fleet/w3d | Whole-unit asm→C batch: 1 unit / 2,176 B | Ended 2026-12-20 — merge 0bac0c01, gate PASS receipt d80636c18; relink PASS 0 differing bytes, seal unchanged; 1/1 tiles |
+| FIED-25-E | fleet/w3e | Whole-unit asm→C batch: 4 units / 1,852 B (4 refused) | Ended 2026-12-20 — merge fce8099e, gate PASS receipt d7d921cf6; relink PASS 0 differing bytes, seal unchanged; 4/4 tiles; refused fn_80048ECC/mov_80260F18/mov_80261E6C/db (data-section wall) |
+| FIED-25-F | fleet/w3f | Parked macro-asm→C batch: 4 units / 2,148 B | Ended 2026-12-20 — merge d29a6ea0, gate PASS receipt da3143c32; relink PASS 0 differing bytes, seal unchanged; 4/4 tiles |
+| FIED-25-G | fleet/w3g | Whole-unit macro-asm→C: 1 unit / 6,900 B | Ended 2026-12-20 — merge b125539f, gate PASS receipt d36648cba; relink PASS 0 differing bytes, seal unchanged; 1/1 tiles |
