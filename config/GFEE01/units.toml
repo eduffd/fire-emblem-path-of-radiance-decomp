@@ -148,10 +148,6 @@ evidence = "DECISIONS rows 567, 574, 575, 619"
 status = "parked"
 reason = "data-only unit: report.json gives a single .data section (0x802837AC-0x80284108, 2,396B), zero functions and no total_code, so a conversion pays 0B of the code predicate; skipped, not converted, per FIED-17-auto disposition (commit 836ebab9); splits-family neighbours are registered .s data claims"
 evidence = "DECISIONS row 2240 (park game/data_802832E0_mid.s)"
-["DolphinSDK/EXI.c"]
-status = "parked"
-reason = "prose park rows 190/191 name the divergent-vintage wall against dolsdk2004 EXIBios.c; entry restored to reconcile the park join pending the wave-3 whole-unit transcription re-entry (unpark rows 3130)"
-evidence = "DECISIONS row 3131 (park DolphinSDK/EXI.c)"
 ["game/autoproc_80057F04.s"]
 status = "parked"
 reason = "prose park rows 478/637 name the dance-family wall; entry restored to reconcile the park join pending the wave-3 whole-unit transcription re-entry (unpark row 3125)"
