@@ -180,3 +180,23 @@ attempt = { variant = "re-probe under the lane's named mechanism (register-press
 status = "parked"
 reason = "data-only unit: report.json gives a single .data section (0x802837AC-0x80284108, 2,396B), zero functions and no total_code, so a conversion pays 0B of the code predicate; skipped, not converted, per FIED-17-auto disposition (commit 836ebab9); splits-family neighbours are registered .s data claims"
 evidence = "DECISIONS row 2240 (park game/data_802832E0_mid.s)"
+["game/btlanm_80034130.s"]
+status = "parked"
+reason = "rows 621 and wave-102 re-entry: unit was unparked for whole-unit asm-to-C transcription; prose park names the constant-store-remat/counter-unification wall"
+evidence = "DECISIONS row 3100 (park game/btlanm_80034130.s)"
+["game/btlanm_80037E88.s"]
+status = "parked"
+reason = "rows 625/632 wave-21 whole-unit flip wall; unit was unparked for whole-unit asm-to-C transcription in wave-2"
+evidence = "DECISIONS row 3101 (park game/btlanm_80037E88.s)"
+["game/btlanm_8003CA94.s"]
+status = "parked"
+reason = "row 638: head wall row 606 plus tail trio burned waves 21/22; unit was unparked for whole-unit asm-to-C transcription in wave-2"
+evidence = "DECISIONS row 3102 (park game/btlanm_8003CA94.s)"
+["game/btlanm_8003F224.s"]
+status = "parked"
+reason = "row 639: 11 recorded wall rows 560-578 plus slices parked rows 586/592; unit was unparked for whole-unit asm-to-C transcription in wave-2"
+evidence = "DECISIONS row 3103 (park game/btlanm_8003F224.s)"
+["game/main_80016C58.s"]
+status = "parked"
+reason = "row 641: fn_80016C58 colour ceiling rows 602/604, colour-class chapter closed; unit was unparked for whole-unit asm-to-C transcription in wave-2"
+evidence = "DECISIONS row 3104 (park game/main_80016C58.s)"
