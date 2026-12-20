@@ -1,34 +1,56 @@
-typedef struct { float x; float y; float z; } TmpVec;
-typedef struct { float m[12]; } TmpMtx;
+/* game/fn_800DBAB8.c whole-unit asm->C conversion (predicate campaign).
+   1 fn(s): fn_800DBAB8; 40 instructions; 0 local label(s).
+   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
+   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
+   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
+*/
 
+extern void fn_80202300(...);
+extern void fn_802029C4(...);
 extern float lbl_80369E70;
 extern float lbl_80369E80;
 extern float lbl_80369E84;
-extern void fn_80202300(void* arg0, int arg1, float arg2);
-extern void fn_802029C4(void* arg0, void* arg1, void* arg2);
 
-void fn_800DBAB8(void* arg0, void* arg1) {
-    TmpVec tmp1;
-    TmpMtx tmp2;
-    float z;
-    float y;
-    float x;
-    x = lbl_80369E70;
-    z = lbl_80369E80;
-    y = lbl_80369E84;
-    tmp1.x = x;
-    tmp1.y = x;
-    tmp1.z = z;
-    y = y * *(float*)((char*)arg1 + 0x58);
-    fn_80202300(&tmp2, 0x59, y);
-    fn_802029C4(&tmp2, &tmp1, &tmp1);
-    *(float*)((char*)arg1 + 0x60) = tmp1.x;
-    *(float*)((char*)arg1 + 0x64) = tmp1.y;
-    *(float*)((char*)arg1 + 0x68) = tmp1.z;
-    x = *(float*)((char*)arg1 + 0x68);
-    y = *(float*)((char*)arg1 + 0x64);
-    z = *(float*)((char*)arg1 + 0x60);
-    *(float*)((char*)arg0 + 0) = z;
-    *(float*)((char*)arg0 + 4) = y;
-    *(float*)((char*)arg0 + 8) = x;
+asm void fn_800DBAB8(...) {
+    nofralloc
+    stwu r1, -0x50(r1)
+    mflr r0
+    lfs f2, lbl_80369E70(r0)
+    stw r0, 0x54(r1)
+    lfs f0, lbl_80369E80(r0)
+    stw r31, 0x4c(r1)
+    mr r31, r4
+    lfs f1, lbl_80369E84(r0)
+    li r4, 0x59
+    stw r30, 0x48(r1)
+    mr r30, r3
+    addi r3, r1, 0x14
+    stfs f2, 0x8(r1)
+    stfs f2, 0xc(r1)
+    stfs f0, 0x10(r1)
+    lfs f0, 0x58(r31)
+    fmuls f1, f1, f0
+    bl fn_80202300
+    addi r4, r1, 0x8
+    addi r3, r1, 0x14
+    mr r5, r4
+    bl fn_802029C4
+    lfs f0, 0x8(r1)
+    stfs f0, 0x60(r31)
+    lfs f0, 0xc(r1)
+    stfs f0, 0x64(r31)
+    lfs f0, 0x10(r1)
+    stfs f0, 0x68(r31)
+    lfs f2, 0x68(r31)
+    lfs f1, 0x64(r31)
+    lfs f0, 0x60(r31)
+    stfs f0, 0x0(r30)
+    stfs f1, 0x4(r30)
+    stfs f2, 0x8(r30)
+    lwz r31, 0x4c(r1)
+    lwz r0, 0x54(r1)
+    lwz r30, 0x48(r1)
+    mtlr r0
+    addi r1, r1, 0x50
+    blr
 }
