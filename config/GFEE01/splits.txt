@@ -8635,7 +8635,7 @@ game/fn_801E329C.c:
 game/fn_801E32C4.c:
 	.text       start:0x801E32C4 end:0x801E3308
 
-game/monster_801E32C4.s:
+game/monster_801E32C4.c:
 	.text       start:0x801E3308 end:0x801E33F4
 
 game/fn_801E33F4.c:
@@ -8663,7 +8663,7 @@ game/monster_801E460C.c:
 game/fn_801E9958.c:
 	.text       start:0x801E9958 end:0x801E9978
 
-game/monster_801E9978.s:
+game/monster_801E9978.c:
 	.text       start:0x801E9978 end:0x801E9C24
 
 game/fn_801E9C24.c:
@@ -8776,7 +8776,7 @@ game/fn_801F2E08.c:
 game/801F31D0_band.c:
 	.text       start:0x801F31D0 end:0x801F3338
 
-game/monster_801F3338.s:
+game/monster_801F3338.c:
 	.text       start:0x801F3338 end:0x801F3CB0
 
 game/801F3CB0_band.c:
@@ -8788,7 +8788,7 @@ game/monster_801F3E60.c:
 game/801F52A8_band.c:
 	.text       start:0x801F52A8 end:0x801F5544
 
-game/monster_801F5544.s:
+game/monster_801F5544.c:
 	.text       start:0x801F5544 end:0x801F5BAC
 
 game/fn_801F5BAC.c:
@@ -8803,7 +8803,7 @@ game/monster_801F5BB0.c:
 game/801F60B0_band.c:
 	.text       start:0x801F60B0 end:0x801F6294
 
-game/monster_801F6294.s:
+game/monster_801F6294.c:
 	.text       start:0x801F6294 end:0x801F649C
 
 game/801F649C_band.c:
@@ -9975,7 +9975,7 @@ DolphinSDK/THPMovieEngine/fn_80253F6C.c:
 DolphinSDK/THPMovieEngine/mov_80254F00.c:
 	.text       start:0x80254F00 end:0x802555A0
 
-DolphinSDK/THPMovieEngine/fn_802555A0.s:
+DolphinSDK/THPMovieEngine/fn_802555A0.c:
 	.text       start:0x802555A0 end:0x802559D8
 
 DolphinSDK/THPMovieEngine/mov_802559D8.c:
@@ -10126,7 +10126,7 @@ DolphinSDK/THPMovieEngine/mov_8025D9A4.c:
 DolphinSDK/THPMovieEngine/fn_8025DAA0.c:
 	.text       start:0x8025DAA0 end:0x8025DBF4
 
-DolphinSDK/THPMovieEngine/fn_8025DBF4.s:
+DolphinSDK/THPMovieEngine/fn_8025DBF4.c:
 	.text       start:0x8025DBF4 end:0x8025E4E8
 
 DolphinSDK/THPMovieEngine/fn_8025E4E8.c:
