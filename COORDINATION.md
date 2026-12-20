@@ -1,7 +1,7 @@
 # Crew coordination — decomp effort
 
 <!-- docgen:coordination-header:start -->
-Live (`python3 -m tools.fe9.status`): C/C++ predicate share 95.04% (2,384,296 / 2,508,816 B); parked units: 9; latest wave: 102.
+Live (`python3 -m tools.fe9.status`): C/C++ predicate share 98.69% (2,475,992 / 2,508,816 B); parked units: 9; latest wave: 103.
 <!-- docgen:coordination-header:end -->
 
 Shared note for crewmates working the decomp effort in parallel. Read this
@@ -505,3 +505,10 @@ and `dol_check.py --relink` still PASSES for the whole tree.
 | FIED-23-E | fleet/dsub5 | Whole-unit asm→C batch: 40 units / 36,492 B (config-order slice 5/7) | Ended 2026-12-19 — merge f6b56fc8, gate PASS receipt d907c0f94; relink PASS, seal unchanged; refused map_8002CBDC.s (fixture pins hardcode .s) |
 | FIED-23-F | fleet/dsub6 | Whole-unit asm→C batch: 41 units / 27,096 B (config-order slice 6/7) | Ended 2026-12-19 — merge 7c20519a, gate PASS receipt d7d66f4df; relink PASS, seal unchanged; 41/41 tiles |
 | FIED-23-G | fleet/dsub7 | Whole-unit asm→C batch: 39 units / 30,836 B (config-order slice 7/7) | Ended 2026-12-19 — merge 15edb96b, gate PASS receipt d823a112a; relink PASS, seal unchanged; 39/39 tiles |
+| FIED-24-A | fleet/w2a | Whole-unit asm→C batch: 1 unit / 35,844 B (config-order slice 1/7) | Ended 2026-12-19 — merge 314a56ba, gate PASS receipt dcb349d5e; relink PASS 0 differing bytes, seal unchanged; 1/1 tiles |
+| FIED-24-B | fleet/w2b | Whole-unit asm→C batch: 11 units / 8,832 B (config-order slice 2/7) | Ended 2026-12-19 — merge 4622b1c4, gate PASS receipt de6912b8b; relink PASS 0 differing bytes, seal unchanged; 11/11 tiles |
+| FIED-24-C | fleet/w2c | Whole-unit asm→C batch: 6 units / 9,732 B (config-order slice 3/7) | Ended 2026-12-19 — merge f3808c5a, gate PASS receipt d08ff9c86; relink PASS 0 differing bytes, seal unchanged; 6/6 tiles |
+| FIED-24-D | fleet/w2d | Whole-unit asm→C batch: 10 units / 9,176 B (config-order slice 4/7) | Ended 2026-12-19 — merge d1103ff3, gate PASS receipt d3d247de9; relink PASS 0 differing bytes, seal unchanged; 10/10 tiles |
+| FIED-24-E | fleet/w2e | Whole-unit asm→C batch: 24 units / 9,380 B (config-order slice 5/7; 1 refused) | Ended 2026-12-19 — merge dbbf6f2c, gate PASS receipt d4feb141c; relink PASS 0 differing bytes, seal unchanged; 24/24 tiles; refused monster_800A1658.s (208 B, band draft redefines fn_800A1710/fn_800A1718) |
+| FIED-24-F | fleet/w2f | Whole-unit asm→C batch: 25 units / 9,856 B (config-order slice 6/7) | Ended 2026-12-19 — merge bf34a341, gate PASS receipt db3dc3f18; relink PASS 0 differing bytes, seal unchanged; 25/25 tiles |
+| FIED-24-G | fleet/w2g | Whole-unit asm→C batch: 7 units / 8,876 B (config-order slice 7/7) | Ended 2026-12-19 — merge 68d6aa49, gate PASS receipt da31cc3fb; relink PASS 0 differing bytes, seal unchanged; 7/7 tiles |
