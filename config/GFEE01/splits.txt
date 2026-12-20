@@ -291,7 +291,7 @@ game/fn_80010FF0.c:
 game/fn_80011010.c:
 	.text       start:0x80011010 end:0x800110B8
 
-game/render_80011010.s:
+game/render_80011010.c:
 	.text       start:0x800110B8 end:0x800111FC
 
 game/fn_800111FC.c:
@@ -513,7 +513,7 @@ game/fn_80016B7C.c:
 game/fn_80016BDC.c:
 	.text       start:0x80016BDC end:0x80016C58
 
-game/main_80016C58.s:
+game/main_80016C58.c:
 	.text       start:0x80016C58 end:0x80016DE0
 
 game/fn_80016DE0.c:
@@ -882,7 +882,7 @@ game/item_800284B4.c:
 game/fn_800285C0.c:
 	.text       start:0x800285C0 end:0x800285EC
 
-game/item_800285EC.s:
+game/item_800285EC.c:
 	.text       start:0x800285EC end:0x8002863C
 
 game/fn_8002863C.c:
@@ -973,7 +973,7 @@ game/map_8002D46C.c:
 game/fn_8002E648.c:
 	.text       start:0x8002E648 end:0x8002E670
 
-game/map_8002E670.s:
+game/map_8002E670.c:
 	.text       start:0x8002E670 end:0x8002EA74
 
 game/fn_8002EA74.c:
@@ -1009,7 +1009,7 @@ game/fn_80032B4C.c:
 game/fn_80032B5C.c:
 	.text       start:0x80032B5C end:0x80032B90
 
-game/map_80032B5C.s:
+game/map_80032B5C.c:
 	.text       start:0x80032B90 end:0x80032D4C
 
 game/fn_80032D4C.c:
@@ -1018,7 +1018,7 @@ game/fn_80032D4C.c:
 game/fn_80032D5C.c:
 	.text       start:0x80032D5C end:0x80032DB4
 
-game/map_80032D5C.s:
+game/map_80032D5C.c:
 	.text       start:0x80032DB4 end:0x80032F50
 
 game/map_80032F50_band.c:
@@ -1034,7 +1034,7 @@ game/btlanm_800330F8.c:
 game/btlanm_800331D4_band.c:
 	.text       start:0x800331D4 end:0x80033418
 
-game/btlanm_80033418.s:
+game/btlanm_80033418.c:
 	.text       start:0x80033418 end:0x80033E70
 
 game/btlanm_80033E70_band.c:
@@ -1056,7 +1056,7 @@ game/data_802832E0_tail.s:
 game/btlanm_80034068.c:
 	.text       start:0x80034068 end:0x80034130
 
-game/btlanm_80034130.s:
+game/btlanm_80034130.c:
 	.text       start:0x80034130 end:0x80034A8C
 
 game/fn_80034A8C.c:
@@ -1086,7 +1086,7 @@ game/btlanm_800368C8.c:
 game/fn_80036984.c:
 	.text       start:0x80036984 end:0x80036998
 
-game/btlanm_80036998.s:
+game/btlanm_80036998.c:
 	.text       start:0x80036998 end:0x80036A24
 
 game/fn_80036A24.c:
@@ -1162,7 +1162,7 @@ game/fn_80037E00.c:
 game/fn_80037E88.c:
 	.text       start:0x80037E88 end:0x80038128
 
-game/btlanm_80037E88.s:
+game/btlanm_80037E88.c:
 	.text       start:0x80038128 end:0x8003816C
 
 game/fn_8003816C.c:
@@ -1172,7 +1172,7 @@ game/fn_8003816C.c:
 game/data_80368EC0.c:
 	.sdata2     start:0x80368ED0 end:0x80368EF8
 
-game/btlanm_800381EC.s:
+game/btlanm_800381EC.c:
 	.text       start:0x800381EC end:0x80038570
 
 game/fn_80038570.c:
