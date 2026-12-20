@@ -172,16 +172,6 @@ status = "parked"
 reason = "the head-band wall chapter is long and closed; the tail fn_8003F87C (1,104B/276 words) slice carve was PARKED twice (row 586 at 7/10 compiles, row 592 retry-2 at 4/4 hard budget, two-word residue unbroken); 11 recorded wall rows with no live mechanism"
 evidence = "DECISIONS rows 569, 586, 592"
 
-["game/btlanm_8003FFD8.s"]
-status = "parked"
-reason = "head fn_80040028 (516B/129 words) PARKED FINAL at the fifth dispatch (rows 624/629/631/643/650): the fG/c3 bank shape is 129/129 SIZE-EXACT at a 21-diff residue (2 bank-only reloc slots); the residue is ONE coupled r6-r9 home/scratch RA rotation (outOff/off/entry/x+scratch/bits roles), word-identical under nine decl-order/init-order/mr-seed/register spellings; the named colour move i->r5 fired (23 to 21) but bits->r7, entry->r8 and the mr r9,r6 zero-seed never fire - the zero copy-props to a second li and the rotation is RA-invariant at this pressure (colour-class chapter join); tail fn_8004022C (688B/172 words) wave-27 register-pin retry PARKED at 4 of 8 variants: the six-reg callee window the DOL keeps (r26 pb / r27 btn / r28 sub=pat+0x14 / r29 i / r30 pat / r31 flag) FIRES once sub gets a 4th live use - (sub + 0x10) as the last fn_80202024 arg on the register-pinned six - and words +0x00..+0xa8 then sit byte-exact; the wall moved to FRAME PLACEMENT: the bank allocates the hand-dance unions at r1+0x8/0x10 and the four float[12] matrices at 0x18+ where the DOL keeps matrices 0x8/0x38/0x68/0x98 and dn 0xc8/0xd0, invariant under the decl orders probed, and float homes come out reversed (rows 656, 658); the wave-28 retry-2 measured both named slot levers INERT - dn declared inside the if (flag & 0x80) block and array-class dn (double dn[2] written through an unsigned-int cast, declared before the matrices) each leave dn at 0x8/0x10 - and read the mwcc law from probe TUs: the class whose member is written FIRST takes r1+0x8 upward, within a class offsets ascend in reverse declaration order, block scope never moves a slot, and only an INLINED callee's own locals stack above the caller's arrays (rows 659, 667); the same retry found the real size driver: the DOL keeps d0/neg/d1/sc SINGLE-precision (~17 op-59 words vs the bank's 5 double op-63 forms) and its fsubs-then-fadds carry no frsp, a conversion-deferred float spelling still unresolved, with fp homes following decl order (row 667); externs for lbl_80368EE4..EF4 + double lbl_80368EF8 with a hand-dance union clear the row-645 magic-pool pre-check, no data-band re-split needed (row 656)"
-evidence = "DECISIONS rows 624, 629, 631, 643, 650, 656, 658, 659, 667"
-
-["game/btlanm_800432D8.s"]
-status = "parked"
-reason = "head fn_800432D8 (0x560 = 1,376B/344 words, ONE fn) dispatched as a whole-key flip and PARKED at the mandated float-dance pre-check (row 608); the band's half-converted state stands from row 607; no unattempted interior remains behind the head"
-evidence = "DECISIONS row 608"
-
 ["game/btlanm_80046424.s"]
 status = "parked"
 reason = "fn_80046424 (2708B/677 words, the row-661 head monster) PARKED after the wave-32/33 ds3 RA grind: the row-685 count-in-r6 lever CONFIRMED - spelling the first recursion arg through the named chain local n = count + 1 breaks the temp<->count coalescing that copied count into callee-saved r25 at entry, so count stays live in incoming r6 with no copy and the raw diffs fall 650/666 -> 582/669 (wave-33 correction: row 690's '40' was o2dol's DIFF_CAP=40 printout cap misread as the total); naming the find-loop lo/hi args as locals computed before mask_a pins the preheader scheduler order; walls still standing: the find-loop offs/base register swap (r4<->r7, unbroken by declared-offs, compiler-created-induction, and decl-reorder spellings - reorder regresses 582->585), the found-guard bne+b trampoline branch shape (unbroken by the inverted goto AND the else-goto spellings), and the block-D chain/mask_b swap; uncapped diff census (v5.fulldiff.txt): 515 of 582 diffs are mnemonic-different, dominated by stream-shift classes (mr->lbz, bl->mr, mr->bl) - deep schedule/recolor divergence across the whole body, not a single-wall fix; key stays asm"
@@ -197,51 +187,6 @@ status = "parked"
 reason = "fn_80016C58 (392B/98 words, one fn: lbl_802CA264 list walks + a lbl_802B14E4[0x9F] guarded scan) COLOUR CEILING at 7 masked word diffs after the two-new-axis probe: the declaration-order register-pool lever dropped 9 -> 7 (loop-3 chase group closed, five orders converge on one map) and the tier lever -opt level=1,noschedule is REFUTED for this body (392B -> 444B); remaining 7 are the loop-1 chase pair pinned by the row-602 temps-first law and the loop-3 counter pinned by the r30-occupied-at-loop-3-entry requirement, no next lever named at source level"
 evidence = "DECISIONS rows 602, 604, 641, 752"
 
-["game/monster_800C418C.s"]
-status = "parked"
-reason = "fn_800C418C (180B, nested list-walk calling varargs no-op shim): every C shape buffers the @ha/@l materialization of the extern-string local through r0 plus a trailing mr (obj 184B vs dol 180B) whenever the string local is not the only NV; 10 decl-order/statement/struct-shape variants tried, colors and all loop-body words exact"
-evidence = "DECISIONS row (fleet g11 2026-10-15): o2dol --mask 0/1 with single 4B prologue delta across all variants"
-
-["game/monster_800C8D58.s"]
-status = "parked"
-reason = "fn_800C8D58 (116B, table-index element copy): the element-pointer sum (base + idx*0x38) lands in r5 (the table ptr's reg) in the DOL but in r4 in every source shape tried (separate src var, src-first decl, tbl reuse, off temp, base temp) - allocator reuses the idx/base reg instead of the table reg"
-evidence = "DECISIONS row (fleet g11 2026-10-16)"
-
-["game/monster_800C9120.s"]
-status = "parked"
-reason = "residual after fn_800C9120 carved to game/fn_800C9120.c (fleet c9res lane): holds fn_800C91EC (0x200, monster-init: zero-store groups with a duplicate +0x4 store, strcpy/strncpy + volatile-b 8-word copy, arg0->f24 = flag store, fn_800C93EC(arg1) chained into 0-arg fn_8005C808, clrlwi. uchar flag test) - the f24 store's operand must stay flag's register but mwcc const-prop rematerializes it into r0 and rotates the 8 t-load colors (DECISIONS row 771)"
-evidence = "DECISIONS rows (fleet g11 2026-10-16 run-E park; fn_800C9120 carved 2026-10-27)"
-
-["game/monster_800CA5FC.s"]
-status = "parked"
-reason = "fn_800CA7F4 (296B, stream reserve: error-check, grow cap = max(*(arg0+4),3) via stack-select, cap = cap*2+3-(cap&1)*2 loop, realloc via fn_800C42D8, memcpy old data, fill byte lbl_80366E42 at base[arg1]): the DOL stores the 3 to a stack slot, re-loads the field for the ternary condition, selects between &slot and &arg0+4 and loads once; ~14 variants - value ternaries register-select, pointer-select forms (p = cond ? &field : &three) precompute the arm address in a register (+4B, obj 300B) or mr-copy it; compound literal matches size (296B) but loads the literal from .data; the same idiom blocks fn_800C99A0 and appears at 0x800c9478/0x800c9550/0x800c97b8 (fn_800C9400 region)"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-E): best shapes obj 300B vs dol 296B"
-
-["game/monster_800C4604.s"]
-status = "parked"
-reason = "holds unconverted fn_800C4664 (56B, see monster_800C40F4.s entry) and fn_800C469C (140B, 16-entry name search setting lbl_80367870): DOL keeps the walking table pointer in r30 and the counter in r31; every source form tried (entry local, dup indexed exprs, explicit p+i loop, while, do-while, decl-order swaps) assigns them swapped (7 word diffs, all other words exact); the found-branch must also store a fresh lbl_80320B88[i] load, not the entry register"
-evidence = "DECISIONS row (fleet g11 2026-10-16, run-F): o2dol --mask 0/1 across 7 shapes, best 140B/7 diffs"
-
-["game/monster_800DBB74.s"]
-status = "parked"
-reason = "residual 2 identical twin fns fn_800DBB90 + fn_800DBBAC (28B each, dst[0]=src+0x48, dst[1]=const lbl_80369E70, dst[2]=src+0x50): the all-load siblings of this family (fn_800DBB58/fn_800DBB74/fn_800DBBC8, landed 2026-10-17) convert with decl z,y,x + reverse-decl assigns (colors ascend f0/f1/f2, issue f2-first), but with an sdata2/sda21 load in the mix the color mapping scrambles: every decl order tried (all 6) gives the const var f1-or-f2 instead of the DOL's f0, and the const load issues 2nd instead of 3rd (obj f2=+0x50/f1=const/f0=+0x48 vs DOL f2=+0x50/f1=+0x48/f0=const, 3 word diffs); direct stores go serial 1-deep; assignment-expression store and decl-init const shapes also miss"
-evidence = "DECISIONS row (fleet g11 2026-10-17 run-3): o2dol 0/1 across 14 shapes on fn_800DBB90 (twin DBBAC identical); best 28B/3 word diffs"
-
-["game/monster_800E4E7C.s"]
-status = "parked"
-reason = "fn_800E4E7C (144B, guarded 3-float result writer): body EXACT spelling re-derived (fleet qw1 2026-10-26 run-4, the g11 bank was lost): nested-call form fn_80060F70(*(arg1+0xe0), fn_8006135C(*(arg1+0xe0), arg2), &loc) + assignment-expression compare if((x = loc.x) > lo && x < hi) + decl order z,y,x — a separate result var forces mr r0,r3 + mr r4,r0 staging. REMAINING WALL (3 word diffs): epilogue LR reload position - DOL reloads LR first (lwz r0 0x24 / r31 / r30) with a SINGLE-pred epilogue fused to 3 trailing stfs, while this compiler emits r31/r30/r0 for every single-exit 3-stfs shape (17 new probes) and r0-first ONLY when the epilogue block is multi-pred via a SURVIVING branch (twin probes t1/t3/t51); every zero-byte fold that would fake a second pred collapses before scheduling (goto-to-next store splits 2+1 and 1+2, trailing goto label, if(0)/if(1) constant arms, empty asm(\"\") barriers), and mwcc does not tail-merge identical store runs (duplicated-stores probe = 148B, two store blocks, epilogue r0-first but layout wrong)"
-evidence = "DECISIONS row 736 (probes /tmp/e4e7c, STATE.txt in bank; o2dol 144B 3-diff on all 17 shapes)"
-
-# fn_800498A4 (408B, the whole residual after the row-594 fn_8004983C carve):
-# two-sided row-247 (float)(int) literal-ownership wall.
-# fn_80043A00 (200B tail residual left by the row-607 fn_80043838 carve):
-# the row-247 (float)int literal-ownership wall, same shared pool constant as
-# the sibling btlanm_800498A4.s park below.
-["game/btlanm_80043A00.s"]
-status = "parked"
-reason = "fn_80043A00 (200B/50 words, six int->float conversion dances composing 0x43300000|int^0x8000 stack pairs read back by lfd, the first two scaled by the pool float 0.5f, then calling the landed fn_80043838 with two GPRs and six FPRs) carries the row-247 (float)int literal-ownership wall: the six conversions make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL reads the bias as lbl_80368EF8 at op-59 fsubs - the very shared pool double that row 594 proved unreclaimable for the sibling btlanm_800498A4.s in this same residual band - and the manual dance spelling against that extern flips the DOL op-59 fsubs/fmuls to op-63 fsub/fmul; unblock path is the sdata2 band re-split that gives a unit its own magic HOME"
-evidence = "DECISIONS row 607"
-
 # game/btlanm_80037E88.s (68B head residual) + game/btlanm_800381EC.s (900B tail residual):
 # the row-632 middle carve landed fn_8003816C + its 16B .sdata2 pool; two fns, two walls remain.
 ["game/btlanm_80037E88.s"]
@@ -254,34 +199,10 @@ status = "parked"
 reason = "fn_800381EC (900B gate-family double-chain recompute) row-649 update: structure fully reproduced, best 141/225 masked diffs at 904B with ONE extra word (the tail mr r4,r0): int cap kills the recompute cap-remat extsb (DOL keeps cap sign-extended in r7 in place and cmpw uses it there), and writing the sums in-place into int a/b (a = a + s8x; a = b + a; block 1 a = s8x + a) lands both sum dests like the DOL; s8x->r0 pin stays SOLVED via volatile recompute byte/gate loads; the residue is ONE GPR permutation per block (block-0 obj a-home r9 vs DOL r8 drives the t/x1/chain-byte/s/tp cascade; block-1 t-home r0 vs DOL r5 = the dying b home) plus the tail extsb r0,r0 + mr r4,r0 where DOL emits extsb r4,r0 direct; declaration order, top-of-block declaration initializers, and the chain-2 x1-reuse spelling all compile WORD-IDENTICAL to the 141-diff map (row 649) - at -O4,p the leaf zero-frame GPR map is not steerable by decl/init order; int t CLOSED (folds the (t < 0) clamp test to cmpwi); gate-0 zero-reg remat stays closed-negative (row 383); 2026-10-27 the m4450-lane tier probe (level=2/3, noschedule, +-nocse) REFUTED at 177-179 masked vs the 141 control - the volatile-gated recompute breaks (OTHER class triples) and both colour walls do not move, the row-649 toolchain axis is measured dead (row 758)"
 evidence = "DECISIONS rows 382, 383, 625, 646, 649, 758"
 
-# fn_80043B44 (468B head of the row-591 660B residual band): callee-save
-# allocation wall - the DOL keeps the lbl_8026A590 pun base in r30 hoisted
-# above five calls while mwcc GC/2.7 anchors it at first use and instead
-# keeps the lbl_8026A660+0x245 name pointer CSE'd in a callee-saved register
-# across the whole function; the two candidates contend for one r30 and the
-# name CSE always wins. Tail fn_80043D18 stays asm: 0x4330 dance + float math.
-["game/btlanm_80043B44.s"]
-status = "parked"
-reason = "head fn_80043B44 (468B/117 words, .text 0x80043B44-0x80043D18, texture/scene float-driver over the row-590/591 band: alloc through fn_80068548/fn_800C45B8, six GX-style float call drivers, nine int-to-float bit-pun field copies, a three-float fn_80067FE8 transform, second tagged alloc, RMW of lbl_803682A4) parked after 3 of 3 compiles on one structural wall pair: the DOL recomputes lis/addi@l/addi 0x245 for the lbl_8026A660 name argument at BOTH fn_800C45B8 sites and instead hoists the lbl_8026A590 pun base (lis+addi@l) into the prologue saved in r30 across five bls, but mwcc GC/2.7 always CSEs the name pointer into a callee-saved register (mr r4,r31/r30 at both sites, +1 word) and sinks the pun base to first use into a volatile register; the two candidates contend for the same single r30 and the name CSE wins in all three spellings tried (inline + 0x245; &lbl_8026A660[0x245]; 0x245 + lbl_8026A660); everything else carried EXACT at trial 3: frame 0x80 with stk[0x44], r31=arg0/r29=q coloring, the nine pun locals' slots 0x20/0x24/0x28, 0x14/0x18/0x1c, 0x8/0xc/0x10 from reverse-within-group declaration order, the lwz/stw-slot/lfs/stfs staging class through named int locals (direct *(float*)&gp puns are a single-lfs encoding class, wrong), and the typed-struct BtnObj making one lfs of each lbl_80368F44/F40/F48/EE4 reused across its stores exactly as the DOL; tail fn_80043D18 (192B) keeps this unit parked on its own side: it composes 0x4330 dance stack pairs and float math of the same shape as the parked float residuals in this row"
-evidence = "DECISIONS row 628 (trial dis /tmp/qw2m43B44/trial3.obj.txt; 464B obj vs 468B DOL, 109 raw of 116, 82 non-reloc)"
-
 ["game/btlanm_80044450.s"]
 status = "parked"
 reason = "fn_80044450 (1,308B/327 words, single fn) rows 677/754/759 state: all three row-677 walls cracked, ceiling 262 of 327 raw o2dol words (row-754 285 -> row-759 262); tier corrected to schedule-ON [-opt, level=2,nocse] per-unit extra_cflags - the DOL prologue lis@ha hoist (lis r5,lbl_8026A660@ha between stwu and stmw) and the eager post-increments (addi r31,r31,2 right after each lhz) are scheduler products the row-754 noschedule pin was suppressing; spelling = row-754 named-local family (char* base, int ib/rb, int i4 = idx*4, unsigned short* p2 per store pair) plus two row-759 wins: base = lbl_802CA518 assigned just before the outer i-loop (DOL emits lis r3/addi r21 at the loop head after the gate join, not hoisted), and k=0 spelled direct p2 = (base + idx * 8) with i4 = idx*4 after the k=0 pair (first-half slwi order emerges); declaration order re-opens at this tier, pointers-first (pA, tblA, tblB, pB leading) best; residual is liveness-driven register-map mismatch (params stable r25/r26 both sides, DOL linear-scan reuses r31/r30 for entry/n in half 2 - not steerable by declaration order), the line store addi+stbx form (DOL addi r4,r5,0x100d; stbx r3,r17,r4, 4 sites, every spelling lever inert), first-half slwi order, second-half block scheduling deltas; no next source-level lever named, key stays asm"
 evidence = "DECISIONS rows 677/754/759; bank /tmp/m4450 (r-series + p_/q_ perms, STATE.txt; best p_ptrsfirst.diffout 262/327) + /tmp/ds1m44450 v1-v4"
-
-["game/btlanm_800498A4.s"]
-status = "parked"
-reason = "fn_800498A4 (408B, bit-21/22 flag test + switch(arg2) cascades over arg0+0x14 with fn_8000CA64/fn_8005FEE8 calls) carries the row-247 (float)(int) literal-ownership wall twice over: the casts (float)((s8)arg0->x4+(s8)arg0->x6) and (float)((s8)arg0->x5+(s8)arg0->x7) make mwcc emit a TU-private 8-byte 0x4330000080000000 .sdata2 literal (+8 shift -> relink FAIL) while the DOL's copy is lbl_80368EF8, the original mega-TU's shared pool constant that 46 residual sda21 refs resolve to, and the manual dance spelling against the extern flips the fp ops to op-63 fsub/fmul vs the DOL's op-59 fsubs/fmuls"
-evidence = "DECISIONS row 594"
-
-
-# fn_80054394 (1,140B tail residual of the same row-605 carve, probed before
-# any C): one (float)(int) dance at the fn_8005FEE8 call, same wall as the head.
-["game/btlanm_80054394.s"]
-status = "parked"
-reason = "fn_80054394 (0x80054394-0x80054808, 1,140B/285 words; sprintf/fn_8005C82C flag-bit cond chains over arg0+0x8, five lbl_8026AC0C sprintf blocks, lbl_80369080/84/88/8C pool floats (plain externs), fn_8000CAF0/fn_800C42D8 block alloc + field init, float-trio stack bounce, one plain divwu) carries exactly ONE (float)(int) dance of the row-605-confirmed wall class at 0x800547C0-0x800547EC: lis r0,0x4330 + stw 0x68(r1), xoris r0,r0,0x8000 + stw 0x6c(r1), lfd f1,lbl_80369090@sda21 (0x800547CC), lfd f0,0x68(r1), fsubs f1,f0,f1 (op-59, 0x800547EC) feeding fn_8005FEE8 - the DOL reads the SAME shared pool double lbl_80369090 the head fn_80053F68's dances read, whose row-605 trial 1 confirmed the wall on this very fragment: the cast spelling emits a TU-local 8B 0x4330000080000000 sdata2 literal (row-599 law: never unifies with a same-value extern global; the magic home 0x80369090-0x80369098 is claimed by game/data_80368EC0.c (the registered data-band TU, C since the row-612 carve landed), untouchable to a foreign TU) and the manual extern dance flips op-59 fsubs to op-63 fsub+frsp; row 612 retry found the wall EARLIER than the dance - three standalone compiles (bank /tmp/ds2h543, v1/v2/v3) all landed 284/285 masked diffs ZERO COLOUR (obj .text 1196/1248/1232B vs 1140B): a body-shape wall class (DOL stmw r27-r31 five-callee-saved liveness inst/count/arg/node/entry vs the variants' 4 individual stw saves, the row-605 float-trio punning bounce fp-store/word-read/word-store/fp-read still unspelled, DOL recomputes the lbl_8026AC0C lis/addi per sprintf block vs the variants' callee-saved hoist, buf at sp+0x24 vs sp+0x1c) - the dance is unreachable until the body compiles to shape; home-carve criterion CONFIRMED for this fragment from the DOL's own bytes: the lfd resolves to the magic's OWN address (r2 pinned 0x80370B60 by the sibling pool loads) and all 14 lbl_80369090 readers are plain own-address sda21 loads with zero spanning refs, so the row-611-named data-band carve needs no consumer repoint"
-evidence = "DECISIONS row 612, 654"
 
 # Row 581 already guarded this pair inside DECISIONS only, which is how a
 # later scan re-advertised it as fresh; this entry closes that gap.
@@ -335,107 +256,6 @@ status = "parked"
 reason = "head fn_80034130 (.text 0x80034130-0x80034864, 1,844B/461 words) PARKED at the constant-store-remat / counter-unification wall (row 621, 6/6 variants): the prologue + vals machinery and the t-helper + fn_80034068 tail blocks match the DOL positionally, the sole residue is the zero-store/counter-init split (DOL one li r28,0 serving both the 8 stb zero-stores and c0's evolution with later inits re-materializing alternating r28/r27; every C spelling keeps the mwcc constant-fold split, obj 1848B vs DOL 1844B with r27/r28 exactly swapped) - row-606/612 rank-wall family, not exact-size; middle fn_80034864 is walled at the param-rank class (its own park row names it); source-shape axis closed on both fns, re-dispatch only with a dtk-side or vintage lever (bank /tmp/ds1h34130)"
 evidence = "DECISIONS row 621"
 
-# Parked single-fn .s residuals inside the monster_8007C5E4 asm-to-c band
-# drain (bucket 19): the fn stays assembler because every C shape tried
-# emits a different register allocation. Do not re-carve these into .c
-# without a new source-shape insight, not more spellings of the same one.
-["game/monster_800A0E74.s"]
-status = "parked"
-reason = "fn_800A0E74 (0x1A8) lim/p reg-alloc wall: ~18 variants of the 5-iteration unrolled stb loop (split lim -= 1, reassociated lim-1, named temps, u8/i casts) all misallocate the loop bound vs pointer registers; rest of the former unit (0x800A101C-0x800A14A4) is exact C in game/800A0E74_band.c"
-evidence = "DECISIONS row 371 (bucket 19 parks)"
-
-["game/monster_800A1658.s"]
-status = "parked"
-reason = "fn_800A1658 (0xB8) register-color permutation: DOL allocates b->r4 q->r5 w->r4 m->r6 w2->r5 while every shape emits b->r6 q->r4 w->r5 m->r4 w2->r6; a->r7/v1->r8 matched via hoisted int v1 = v+1, mask2 pre-mask matched via w2 = (unsigned char)w2 + 1; 16 shape variants (inline b/q, int* p, int w2, statement orders) give an identical 18-word diff; rest of the former range (0x800A1728-0x800A1AB0) is exact C in game/800A1658_band.c"
-evidence = "DECISIONS row 371 (bucket 19 parks; probe TUs /tmp/fe9var/dance/p2*.o)"
-
-["game/monster_800A2D78.s"]
-status = "parked"
-reason = "fn_800A2D78 (0x24C) dance-bearing .sdata2 wall (same as monster_800A2A7C.s row); fn_800A2FC4 (0x114) register-color + count-fold wall: DOL allocates work->r30 rec->r29 a->r31 b->r28 idx->r27 while 12 shape variants (decl orders incl. idx-first/a-first/uchar a/b, e-pointer vs array-index vs cast-struct count access, flat +14 vs split +8/+6) misallocate colors and keep either the count load CSEd (256B obj) or re-derive (idx+1) before the shift (280B obj) vs DOL 276B; closest variants had the cross-call args (E48(work, *(rec+0x188)) / E48(rec, *(work+0x188))), arr[]-member stores (add+stb 0x214), and cnt->r6 correct"
-evidence = "DECISIONS row 379 (asm2c-g12 r2 parks); residual range 0x800A2D78-0x800A30D8; probe TUs /tmp/fe9g12/"
-
-["game/monster_800A3278.s"]
-status = "parked"
-reason = "residual after fn_800A3278 carved to game/fn_800A3278.c (fleet tier lane): fn_800A3314 (0x17C) dance-bearing .sdata2 wall (lbl_803699F0 magic)"
-evidence = "DECISIONS rows 379, 385 (asm2c-g12 r2 parks; fn_800A3278 scheduling-wall probe negative); the fn_800A3278 half fell to the new per-unit -opt level=1 lever (fleet tier lane, schedule left ON)"
-
-["game/getters_8005A2A8.s"]
-status = "parked"
-reason = "4 residual fns walled (fn_8005A310 0x78 structural switch-jumptable wall, row 223; fn_8005AABC 0x168 virtual-call r12-fusion wall, row 222; fn_8005A388 0x1FC + fn_8005A584 0x218 + fn_8005A79C 0x320 vcall/draw-helper family): draft v1 of fn_8005A388 reproduces the whole skeleton byte-shape (stwu -0x70, stfd+psq_st x3 save pairs via union-dance PS trigger, r28-r31 saves, all 6 vcalls as bctrl, all 5 explicit 0x4330/xoris dances referencing shared lbl_80369190 without private sdata2, epilogue psq_l/lfd pairs) but 3 walls block exact: (1) dance subtraction emits fsub+frsp in every plain-C spelling (direct assign to float param/local/pointer deref, float-returning helper, inlined static helper) vs DOL bare lfd+lfd+fsubs — the float-typed-expr with double-typed lfd operands shape is unreachable from strict C, matching the row-288/330 STRONG dance wall and the THP full-asm precedent; (2) vtable load allocates an intermediate caller-saved reg (lwz r4,0x44(r30); lwz r12,0x40(r4)) vs DOL chained r12 (lwz r12,0x44; lwz r12,0x40(r12)) — same temp-reg wall as row 222(c), survives volatile; (3) FP param spill colors rotate (x->f29/z->f31) vs DOL x->f31/z->f29"
-evidence = "DECISIONS row 386 (asm2c-g12 r3 getters probe) and row 391 (asm2c-g12 r4 order-21 .cpp experiment; draft v1/v2 at /tmp/fe9g12/p3/g388_v1.c g388_v2.c; DOL truth src/game/getters_8005A2A8.s lines 63-192 (fn_8005A388), 195-334 (fn_8005A584), 336-548 (fn_8005A79C); probe probes sub_probe/sub_probe2/dance_probe at /tmp/fe9g12/p3/"
-# Parked single-fn .s residuals from the monster_800DB9E8 band run-4
-# (asm2c-g11 r2): fn_800DB9E8 + fn_800DBA50 landed as exact C; the three
-# below stay assembler at their best word-diff counts. The .c attempts are
-# kept unregistered on disk (src/game/fn_800DBAB8.c, fn_800DBBE4.c,
-# fn_800DBE34.c) per the row-165 precedent. Do not re-carve without a new
-# source-shape insight.
-["game/fn_800DBAB8.s"]
-status = "parked"
-reason = "fn_800DBAB8 (0xA0) best 13 word diffs: epilogue reload order obj r31/r30/r0 vs DOL r31/r0/r30 plus an @ha address-temp register swap; ~8 variants (split epilogue via early return, statement orders, temp spellings) all worse"
-evidence = "DECISIONS row 387 (variants /tmp/fe9g11/dbab8)"
-
-["game/fn_800DBBE4.s"]
-status = "parked"
-reason = "fn_800DBBE4 (0x250, 592B size-exact) best 7 word diffs: DOL puts lbl_8028DED0 @ha in r4 and lbl_80271658 @ha in r3, natural C reverses them, plus arg-addi issue-position ties; frame layout follows the size-ascending/last-declared-lowest law (); 5+ variants"
-evidence = "DECISIONS rows 387-388 (variants /tmp/fe9g11/bbe4v*)"
-
-["game/fn_800DBE34.s"]
-status = "parked"
-reason = "fn_800DBE34 (0x94, 148B size-exact) best 6 word diffs: DOL address temp r0 vs obj r4 around the lbl_8028DED0 stw, and li r0,0 issues after the mr r3,r31 instead of before; array-element float v[2] shape is otherwise exact"
-evidence = "DECISIONS row 387 (variants /tmp/fe9g11/dbe34)"
-
-["game/fn_801136EC.s"]
-status = "parked"
-reason = "fn_801136EC (0xC0) structural twin of fn_800E4E7C; PROVES the separate-epilogue-block retry lever (DECISIONS row 373): natural-C if/else with a join block reproduces the LR-first epilogue (r0/r31/r30) with 3 trailing stfs. run-2 (fleet qw1 2026-10-26): the row-364 assignment-expression compare lever APPLIED — if((p = loc.x) > lo && p < hi) kills the compare-temp f1 + fmr f2,f1, so the fn is 192B SIZE-EXACT with body exact and the ONLY residual is the row-222 recipe-(c) C++ vcall r12-fusion block (4 words: DOL lwz r12,0x40(r31) BEFORE the arg setup with lwz r12,0x38(r12) after; C emits lwz r6,0x40(r31) with mr r3/mr r4 swapped). Probes: -lang=c++ TU keeps r6 (r12-first needs a real virtual call whose this lands in r3, but the DOL passes r3=arg0 — no this — so no C++ source shape exists); pure asm{} block drops the arg-setup mr/li; register-variable asm binding coalesces back to r6"
-evidence = "DECISIONS row 737 (probes /tmp/e4e7c/twin t5/t6/t8/t9; o2dol 192B first diff +0x3c, 4 word diffs; best source in src/game/fn_801136EC.c)"
-["game/monster_80089A28.s"]
-status = "parked"
-reason = "m2c-assisted whole-TU pass measured: 85/86 fns auto-decompile (fn_8008A32C alone needs its bctr jump table handed to m2c); assembled TU C cannot compile - m2c emits '?'-typed/void* externs (78 syms) and ->unkN field reads requiring hand-synthesized struct layouts + call-site signatures; wall is hand-labor volume, not a codegen shape wall"
-evidence = "DECISIONS row 1174 (park game/monster_80089A28.s)"
-wall = { class = "hand-labor-volume", rows = [1174], detail = "next-wave lever: build an m2c --context file (typedefs + struct skeletons derived from asm store widths per offset + extern signatures from call sites), then per-fn o2dol iterate; regenerable tooling recipe: clone ethteck/m2c, venv pip install -e, per-fn .s extraction with sda21 addend normalization sym@sda21+N -> sym_pN@sda21 and label retention" }
-["DolphinSDK/THPMovieEngine/fn_802555A0.s"]
-status = "parked"
-reason = "register coloring of {flag,h,res} webs: sit r15-r17, need r31/r30/r29; sizes already byte-equal 1080B; p16/p3work-merge/res2-recycle all correct"
-evidence = "DECISIONS row 1208 (park DolphinSDK/THPMovieEngine/fn_802555A0.s)"
-attempt = { variant = "w10-l2 y1 hhelp-retval: static __inline hhelp around h's def; res31,h30,flag29,work28+p3merge; raw 148; 1088B", verdict = "wip", row = 1294 }
-["game/gutil_8007386C.s"]
-status = "parked"
-reason = "mwcc always re-loads the byte-5 container between two separate char-bitfield assignments; the DOL's single-load chain (clrlwi+rlwimi into the same r0 with no intervening lbz) is only produced by a source shape where the second store consumes the first store's register home directly - chained assignment extracts the value instead (rlwinm r4), comma and variable-init spellings leave the reload in place; sibling functions in item_800195BC.s/8003A1E0.s/800BBD9C.s show the same two-statement reload pattern, so the DOL chain likely comes from one combined bitfield store expression the C spelling of which is still unknown"
-evidence = "DECISIONS row 1539 (park fn_8007386C)"
-wall = { class = "bitfield-store forwarding wall (register-home chain between paired bitfield assignments; register-assignment class)", rows = [1533], detail = "closest shape v3/v5-v8: 1 masked word diff at +0x38 (obj lbz r0,5(r30) vs dol clrlwi r0,r0,24), 316B, everything else byte-exact incl. loop, dispatch byte8 != 1 inversion, cmplwi word test; parked claim game/gutil_8007386C.s (.text 0x8007386C-0x800739A8); retry levers: single expression setting both bits ((a1->f = 0x00 mask spell via whole-byte store), struct assignment a1->byte5bits = (struct){...}, or a helper returning the container" }
-["game/fn_800D7D04.s"]
-status = "parked"
-reason = "288B fn_800D7D04: guarded static-init + 3-arg vtable bctrl (obj=*(arg0+0x424) freshly loaded into r3, vptr lwz r12,0x40(r3) fused, slot 0x58); natural C variant 1 reaches 2-word miss with ONLY the fused vptr load differing (obj emits lwz r6,0x40(r3); lwz r12,0x58(r6)) \u2014 the fused-r12-from-non-param-this wall recorded at fn_8014AA18 (parked there after 3 C variants + asm collapse); excluded from band, residual .s kept contiguous"
-evidence = "DECISIONS row 1567 (park game/monster_800D7864_family_fn_800D7D04)"
-wall = { class = "vtable-bctrl-fused-r12", rows = [1567], detail = "C variant 1: Vt struct + ((Vt*)*(void**)(obj+0x40))->fn(obj,a1,a2), 27 raw diffs of which 26 are reloc slots; only +040/+044 real; asm-block recipe not attempted (obj must live in r3; asm-assigned register vars bind callee-save with an extra mr)" }
-["DolphinSDK/THPMovieEngine/fn_8025DBF4.s"]
-status = "parked"
-reason = "asm2c negative after 6 variants (w32a): semantics fully decoded, structure matches, wall is the mwcc allocator basin (the fn_801039A0/fn_80105474 park wall class) - DOL colors the node-list element r25 and node->0x1C sub-record r24 while every variant colors them r24/r25 in first-definition order (element def at the for-init always precedes the sub-record def; decl order does not move it), and the DOL gives each (s32)float conversion its own 16-byte stack double (slots 8/0x10/0x18/0x20/0x28, frame 0xA0) with the int reloaded from slot+8 incl. one double-spill, while every variant shares fewer slots (frame 0x80-0x90) and keeps the int in a GPR; per-conversion distinct s32 vars dropped the f28/f29 saves entirely (frame 0x70) - wrong direction"
-evidence = "DECISIONS row 1593 (park DolphinSDK/THPMovieEngine/fn_8025DBF4.s)"
-wall = { class = "register-coloring basin", rows = [1583], detail = "best variant: 554-word masked diff over 2292B, obj 2232B vs dol 2292B; decoded shape recorded in the DECISIONS row (two mirrored mode-gated loop halves over lbl_8035BF18 groups, shared per-record processing block with fn_8024A34C/A4AC/A590 call chain, the (u32)(ret+0x10000)==0xFFFF addis trick for the -1 test, flag ops 0x2/0x40000/0x20000/0x20/0x100000/0x180 on rec+0xC, clamp shapes, per-entry id dispatch, mode-0 lbl_8035C318 slot alloc); retry lever: find the source property that flips element/sub-record coloring (maybe define the sub-record pointer before the loop, or per-half scoped locals - DOL colors the two halves' locals differently: half1 rec=r24 g=r27 cntp=r28 headp=r29 actp=r30, half2 rec=r26 g=r30 cntp=r29 headp=r28 actp=r27, i also swaps r26->r24)" }
-["game/monster_800EA808.s"]
-status = "parked"
-reason = "store-ready-order scheduler steering: the dance decodes to explicit mask arithmetic on u16/u8 locals read once from the escaped local CARDStat (v2 matches the DOL instruction-for-instruction incl. the rlwinm 30,28 ~4|4 insert form), but mwcc emits the 13 member stores in value-ready order while the DOL holds the u8 attr (C1) store 4 slots past ready (DOL A2,B2,C1 vs obj A1,B1,C1,A2) and orders B3/A3/f30=0 as B3,A3,f30 vs obj A3,f30,B3; 4 variants: v1 bitfield-struct insert spelling narrows the u16 containers to lbz/stb byte pairs at +0x35/+0x37 (wrong addresses); v3 all-volatile pins the order but flips the u16 mask encoding MB=0 to MB=16; v4 volatile u32 f30/f38 only pins those stores and restores every mask form - residue is exactly the C1 hold and the B3/A3/f30 triple"
-evidence = "DECISIONS row 1608 (park game/monster_800EA808.s fn_800EAD68)"
-wall = { class = "store-ready-order scheduler steering on a proven-disjoint local-struct member store set (mwcc layout proof defeats TBAA ordering; volatile is the only pin and perturbs mask selection)", rows = [1602], detail = "retry lever: hold the C1 value from the scheduler without volatile; the fn_800EA27C twin (0x800EA27C, same dance plus a W.+0xA014 status guard) shares this wall; near-miss kit at /tmp/w37a-ead68/ not preserved (v4 source is 40 lines from this row's recipe)" }
-["game/monster_801D3288.s"]
-status = "parked"
-reason = "size-exact 404B at v5, every instruction form matched except ONE mechanism: loop counter and entry pointer swap r5/r6 vs the DOL (DOL counter=r5 entry=r6, trial counter=r6 entry=r5, 10 words); tried fn_800167E4 idx-temp spelling, inline (unsigned char)i casts, decl-order swap, function-scope entry/s decls, unsigned counter - all allocate entry before the counter. Banked spellings: u16 flag clear lbl_80367A58 &= ~0x10 gives lhz/rlwinm(28,26)/sth; the 0x1a0 mask is 0xFFF77FFF (three-run, NOT single-bit ~0x80000) so mwcc emits lis 0xfff7/addi 0x7fff/and/stw - single-bit masks fold to rlwinm and miss; local buf is 8 bytes (frame 0x20, r31 at 0x1c). Near-miss kit unregistered at src/game/monster_801D3288_nearmiss.c"
-evidence = "DECISIONS row 1621 (park fn_801D3288)"
-["game/monster_8017F9D4.s"]
-status = "parked"
-reason = "4 variants burned, best 368B vs DOL 428B; the two identical scans over lbl_802CA264[0] and [0xf] decode fully (node->f184 next; count=(u8)fn_8003701C; fn_80036FD0(node,i)->e; t=*(u8*)(*(u32*)(e+0x190)+8); t==5||t==0; (ok=(u8)fn_80036B20(node,i))!=0 assignment-in-condition break; outer if(ok){x=1;goto done;} x=0; done: return x!=0 with clrlwi+neg/or/srwi, scan1 tail record-form srwi. feeding return-1) but the inlined pair does not reproduce the DOL register split (scan1 count=r29/i=r30, scan2 count=r30/i=r29) nor the separate inner/outer exit tests; plain static emits a standalone find_match__FUi copy, static inline inlines but still misses; .cpp retry needs extern \"C\" on fn_8017F9D4 (mangled name not in symbols.txt). Near-miss kit unregistered at src/game/monster_8017F9D4_nearmiss.cpp"
-evidence = "DECISIONS row 1622 (park fn_8017F9D4)"
-["game/monster_801F5544.s"]
-status = "parked"
-reason = "fn_801F5830's dance arg needs TWO independent byte-masks of the raw lbz register (clrlwi. r0, r30, 24 test + clrlwi r3, r30, 24 dance); mwcc CSEs any pair of (b&0xFF) spellings into one in-place mask (8B short) and folds (u8)b/(int)b/shift-pair convs to identity; int-typed b materializes extsb the DOL lacks"
-evidence = "DECISIONS row 1630 (park monster_801F5544)"
-wall = { class = "dance-double-mask coalesce wall", rows = [1629], detail = "fn_801F5830's int-to-float dance arg: DOL computes TWO independent byte-masks of the raw lbz register (clrlwi. r0, r30, 24 for the (b&0xFF)!=0 test, then clrlwi r3, r30, 24 + mulli r3, r3, 3 for the fn_800077D8 arg); mwcc cannot reproduce from any spelling tried - two (b&0xFF) spellings CSE into one in-place mask (clrlwi. r30, r30, 24) and fold the second (mulli r3, r30, 3, obj 8B short); (u8)b / (int)b / shift-pair spellings all fold to identity against the zext-byte VN; int-typed b materializes extsb at the load (DOL has none). fn_801F5544/fn_801F5A28/fn_801F5AEC reached o2dol relink-class (masked-exact) on the shapes now recorded: switch needs the 9th adjacent case 0x41453759 (mwcc merges adjacent cases into the cmp 0x375a/bge range check); null-check ternaries must be spelled p == 0 ? 0 : load (DOL inlines the zero arm); fn_801F5AEC tests 0x100 first (0x5a/DDBA8/C188 body) then 0x200 (0x111/0x63). Grant design verified and reusable: data_8036B900.c is a whole-slot 8B grant (converting TU claims .sdata2 0x8036B900-0x8036B908, placeholder deleted); sole-reader census confirmed (only monster_801F5544.s + the placeholder fragment reference lbl_8036B900); trial TU emitted exactly 8 .sdata2 bytes (o2dol relink-required exit 2). Carve reverted byte-neutrally" }
-attempt = { variant = "v1 natural dance (miss 736B: inverted ternaries, missing 9th switch case 0x41453759); v2 p==0?-ternaries + 9th case + 0x100-first AEC + a/b locals (5544/5A28/5AEC relink-class); v3 char b + != flip (5830 496B: masks CSE-coalesced in-place); v4 (u8)b dance (test mask EXACT clrlwi. r0, r30, 24; dance conv folded, 496B); v5 shift-pair dance (folded, 496B); v6 (int)b & 0xFF dance (CSE returned, 496B); v7 int b (504B but extsb materialized); v8 (0xFF & b) flip (CSE persists, 496B)", verdict = "fail", row = 1630 }
-["game/monster_8015160C.s"]
-status = "parked"
-reason = "7 variants burned on the w50a lane, best residual 43 real word diffs of 108 (o2dol, relocs excluded), size-exact 436B on v2-v6, carve reverted, relink PASS 0 differing bytes, seal 9d00d7d4 unchanged. Fixed along the way: mon/partner and s8/s14 homes are reverse-declaration order (declare partner before mon, s14 before s8), the DOL tail is int return with li r3,0 hoisted above the tail stores, the (float)n conversion must be spelled FIRST in the n>0 block with a named t to get the DOL's in-place xoris r3 (later spells emit xoris r5), and the vtbl split-load pairs (lwz r12,0x40(r30) ... lwz r12,0x20(r12) with mr/partner-load/stfs interleaved between) ARE reproducible from C via two single-instruction asm blocks on register locals (probe /tmp/w50a_probe/probe2.c proved the -O4,p scheduler interleaves independent C instructions across basic-asm blocks; register locals landed r30/r31/r12) - this EXTENDS the fn_801B9818 near-miss wall for the split case. Named residual walls: (1) mwcc C-mode float scratch allocation starts at f3 (named float locals get ascending f1/f2/f3, anonymous loads reuse f0) where the DOL's C++-origin compile fills a descending pool f4/f3/f2/f1/f0 after the bctrl, so the whole block-1 float swap is register-shifted one slot; struct-return typedef (v7) reserves via hidden r3 buffer instead and grows the frame - no source spelling found that reserves f1-f3 across the indirect call; (2) the entry s8 init sda2 lfs schedules at +20 after the holder load in every variant where the DOL hoists it to +8 before the prologue saves. Banked draft /tmp/w50a/monster_8015160C_v7.c"
-evidence = "DECISIONS row 1633 (park monster_8015160C)"
 ["game/monster_801F6294.s"]
 status = "parked"
 reason = "fn_801F6294 (520B, single fn) PARKED after 7 variants burned in round r1-5e11: DOL rematerializes the string-pool address (lbl_80280B58+0x18c; lis r3,0x8028/addi r3,r3,0xb58/addi r3,r3,0x18c) before each of THREE helper calls (fn_8005C84C/fn_8005C268/fn_8005C4C4) while every source spelling CSEs it into one computation held in a callee-saved register - r31 then holds the pooled pointer so arg0 falls to r30 and every obj field store shifts off r31 (v1: register-locals 500B; v2-v4: plain locals 492-508B; v5: pointer-arith; v6: array form; the sibling-proven array spelling from 801F60B0_band.c fn_801F6260 also CSEs at multi-site). v7 alias-symbol route (two extra symbols.txt rows at 0x80280B58, distinct extern names per call site to defeat value-CSE) is blocked by the build system: ninja's SPLIT edge re-runs dtk on any symbols.txt touch and rewrites the file, clobbering alias rows; configure then fails with 'no row for lbl_80280B58'. Best trial: v4 508/520B, loop-unroll shape correct (23 unrolled iterations + bdnz tail, r7=r8-0xa0 counter, sum chain in r6, stbx r6,r8,r7). Carve reverted byte-neutrally (configure green, 0 dangling). Next lever: alias rows must be added by dtk's own symbol-emission path (or a post-split patch hook), then re-run v7."
@@ -451,46 +271,6 @@ status = "parked"
 reason = "fn_801D2FE4 (320B) + fn_801D3124 (264B) PARKED after 8 variants burned in round r1-5e11: three walls. (1) fn_801D2FE4 7-NV frame: DOL homes all four args in callee-saved regs (r30=arg1, r29=arg0, r31=arg2, r25=arg3) plus alloc r28, node r27, and r26=(arg1+4) computed at entry (addi r26,r30,4 before the alloc call), frame 0x30 with stmw r25; every decl-order spelling allocates 6-7 NV but places r26's computation after the alloc or swaps node/alloc colors (best 284-288/320B). (2) the two spill stores stw r26,8(r1)/stw r28,0xc(r1) after addic. r27 are written exactly once before the beq; no source form produced them at that position (address-taken locals moved them or dropped them). (3) the DOL tail zeroes spill slot 0xc (stw r0,0xc(r1)) between the list splice and *arg3=r5; unreachable-code forms (dead bl fn_800C428C after a b) did not reproduce. fn_801D3124 untouched beyond v1 (240/264B): its orc/srwi/subf/srwi. chain matches through the branch; remaining deltas are the fn_800152F8 arg staging order (DOL interleaves stw r11,0x6c/0x68 and sth r11,0x70/0x72 with the li r3..r10 constant pool) and the loop-entry clrlwi./beq shape. Carve reverted byte-neutrally, configure green. Next lever: v9 needs r26 computed at entry via a named local declared before alloc AND the spill writes forced before the conditional branch (volatile-qualified spill or an asm-fenced pair); fn_801D3124 needs the 8-arg staging interleaved with the bss stores."
 evidence = "DECISIONS row 1688 (park game/monster_801D2FDC.s)"
 wall = { class = "7-NV spill + dead-code tail wall", rows = [1688], detail = "r26=(arg1+4) must color before alloc; spill stores 8/0xc(r1) must land before the branch; DOL zeroes spill 0xc after splice; fn_801D3124 needs interleaved constant/bss-store staging" }
-["game/monster_801D3860.s"]
-status = "parked"
-reason = "s16 arithmetic block fn_801D3A4C: DOL interleaves subf/extsh/addi schedule (vA-vB, extsh, sth 4, vD-vC, extsh, wA=vA-8, sth 8, wD=vD-4, sth 0x16, sth 0x18); mwcc from every source spelling tried (10 variants) either hoists the wA addi above the vD load or defers the vA extsh past the sth 0x12 store; v9 head byte-exact through +0x1c but schedule never converges. Partial-carve lever: fn_801D3A4C alone was carved (splits+configure green, obj 132-140B vs DOL 148B); no relocs, no sdata2 dependency in the carved half."
-evidence = "DECISIONS row 1689 (park game/monster_801D3860.s)"
-wall = { class = "mwcc-scheduling-order", rows = [1689], detail = "wA=addi-before-vD-load swap plus extsh-after-store; next lever: force extsh via explicit (s16) cast chain on vA, or compute wA before vD to match, or carve fn at finer granularity" }
-["game/monster_801D88B8.s"]
-status = "parked"
-reason = "3 fns (852B+88B+244B) PARKED after 12 variants burned in round r1-5e11 (budget 8 exceeded on one wall): argument register coloring. DOL colors arg0=r31 (saved 0x1c), arg2=r29, arg1=r28, with r30 reserved for the node local (never gets a param mr; prologue saves all four NVs r31/r30/r29/r28). Every spelling tried colors params in reverse order onto descending NVs: arg2=r30, arg1=r29, arg0=r28 (v6-v12 all 612-616B). Tried: plain locals (v6), direct field ops dropping f0v (v9), node split into n1/n2 (v10), register-qualified node (v11), register-qualified params (v12) - colors never moved. Secondary fixed-along-the-way facts: bit masks are rlwinm MB/ME notation (0x1a,0x1a = 0x20; 0x1d,0x1d = 0x04; 0x26,0x24 = clear 0xE0; 0x30,0x28 = clear 0x0E; 0x2e,0x27 = clear 0x07), struct layout is buf18[0x10]@0x18 / buf28[0x10]@0x28 / f38@0x38 / f3a@0x3a / f3c@0x3c / f40,f44,f48@0x40-0x4b, switch via jumptable_80299D3C (owned by data_80295ED4.s) on *(node+0x65)>9, string pool lbl_8027E258 + fn_8000E0E4(lwzx table[sel]*4), strcpy(buf28,buf18) in the 0x20-bit branch. fn_801D8C0C (88B) looked clean C (memset+4 sth stores, one sth r31 ordering risk); fn_801D8C64 (244B) needs the 0x60-frame stmw r24 block-copy idiom (lwz r25-r0 from lbl_8027E228 then stw to 8(r1) before memset). Carve reverted byte-neutrally (.s restored from HEAD, splits/configure untouched, 0 dangling). Next lever: C++-method coloring (arg0 may be 'this' in r3 with method-decl semantics) or force arg0 coloring last via a use-order trick not yet found; banked draft /tmp/r1d88b8/v12 (regenerated if needed)"
-evidence = "DECISIONS row 1690 (park game/monster_801D88B8.s)"
-wall = { class = "param NV-coloring wall (arg0=r31 unreachable)", rows = [1690], detail = "mwcc colors params reverse onto descending NV (arg2=r30..arg0=r28); DOL has arg0=r31 with spare r30 local; C++ this-pointer semantics suspected" }
-["game/monster_801F3338.s"]
-status = "parked"
-reason = "5 fns (772+596+504+404+148B) PARKED after 20 variants burned in round r1-5e11 (budget 8 exceeded across compile-fix iterations): five distinct walls. (1) fn_801F3338 prologue: DOL saves 5 NV (stmw r27,0xc(r1); r28=arg0, r30=p, r29=f0v, r31=node, r27=bits) while every spelling colors 4 NV individually (stw r31/r30/r29/r28) with different assignments; (2) struct layout is halfword-based: f8/fa/fc/fe/f10/f12/f14... all s16 (fixed across v19-v20, byte f11 = ((u8*)&f10)[1], f54 is s16[28]=56B not 28B, fdc@0xdc needs pad 0x54 after f54) - these were fixed and verified; (3) fn_801F363C double-beq pattern (if(x!=0 && x!=0)) reproduced, DOL passes &p->f4 (addi r3,r31,4) not *p->f4 (fixed v18); (4) fn_801F3C1C vcall via asm-block idiom works (lwz r12,0x2c(obj); lwz r12,0x20(r12)) with register-qualified locals (v15), but DOL reuses ONE mr r3,r31 for the back-to-back fn_8006EDA0(p);fn_80161F7C(p) calls while mine emits mr twice (+1 slot drift); (5) fn_801F3890 base[old] indexing scheduling. Best state: sizes 808/616/520/400/152 vs DOL 772/596/504/404/148; fn_801F3C1C 10 raw word diffs; struct fully verified. Carve reverted byte-neutrally (configure green, .s restored from HEAD). Next lever: stmw-forcing via 5+ NV locals with exact live ranges, and the single-mr call-chaining spelling (maybe one call takes p and next is a tail-scheduled variant)."
-evidence = "DECISIONS row 1691 (park game/monster_801F3338.s)"
-wall = { class = "5-NV stmw prologue + call-chaining mr wall", rows = [1691], detail = "DOL stmw r27 with r27=bits/r28=arg0/r30=p/r29=f0v/r31=node; single-mr for consecutive same-arg calls; struct halfword layout now proven" }
-["Runtime.PPCEABI.H/__init_registers.s"]
-status = "parked"
-reason = "4 C shapes tried under GC/2.5 and GC/1.2.5n (152B/168B/180B/196B vs DOL 192B): the DOL shape's two dead beq's testing stale CR0 (the nested-redundant-if class), top-tested loops, and 0x18 frame with r29/r30/r31 saved are not jointly reproducible; best attempt (nested if + local len/size, 196B) over-shot by 4B and still bottom-tested"
-evidence = "DECISIONS row 1708 (park Runtime.PPCEABI.H/__init_registers)"
-wall = { class = "stale-CR0 dead-beq top-tested-loop frame wall", rows = [1707], detail = "nested redundant if reproduced the dead beq only with a local len var (196B vs 192B); field-reload shape (184B) diverged further; the r29/r30/r31 0x18 frame never appeared" }
-["game/monster_801E32C4.s"]
-status = "parked"
-reason = "six source spellings all fold the subscript base once (add r4,r3,off with off=0) and address checks off r4 while off increments dead; DOL keeps off in r5 with per-check addi+lbzx off arg0 in r3, count r4; 200B obj vs 236B DOL"
-evidence = "DECISIONS row 1712 (park monster_801E32C4)"
-wall = { class = "selection-level base fold", rows = [1712], detail = "shapes 2-6 byte-identical; no source lever; kit src/game/monster_801E32C4_nearmiss.c" }
-["game/monster_800C2AE0.s"]
-status = "parked"
-reason = "9 trial builds; best (V9, kit) exact on prologue+check chain+flag but 204B vs 200B: q colors r6 not r5, store zero not merged with arg1 r4 (DOL returns mr r3,r4 off the same li r4,0), and DOL issues p[-0x17]+p[-5] via p/r8 while 8 stores go via q/r5"
-evidence = "DECISIONS row 1713 (park monster_800C2AE0)"
-wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1713], detail = "arg byte p[-5]; kit src/game/monster_800C2AE0_nearmiss.c; siblings BBC p[-6], C98 p[-7]" }
-["game/monster_800C2BBC.s"]
-status = "parked"
-reason = "same family wall as 800C2AE0 (row 1713): q colors r6 not r5, zero not merged with arg1 r4, DOL issues p[-0x17]+p[-6] via p/r8 vs 8 stores via q/r5; 200B DOL, never reached below 204B in-family"
-evidence = "DECISIONS row 1714 (park monster_800C2BBC)"
-wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1714], detail = "arg byte p[-6]; family kit src/game/monster_800C2AE0_nearmiss.c" }
-["game/monster_800C2C98.s"]
-status = "parked"
-reason = "same family wall as 800C2AE0 (row 1713): q colors r6 not r5, zero not merged with arg1 r4, DOL issues p[-0x17]+p[-7] via p/r8 vs 8 stores via q/r5; 200B DOL, never reached below 204B in-family"
-evidence = "DECISIONS row 1715 (park monster_800C2C98)"
-wall = { class = "register-colour + zero-merge + mixed-base stores", rows = [1715], detail = "arg byte p[-7]; family kit src/game/monster_800C2AE0_nearmiss.c" }
 ["game/item_800285EC.s"]
 status = "parked"
 reason = "9-shape source sweep, all the identical 4 masked word diffs (register homes only, first +0x18): the DOL materializes the lbl_80330EAC+0xcac address as an unfolded ha/l pair (lis r4 hi-temp / addi r5 base / value colored into dead r4 / stw via r5); every C shape folds the pair into r3. Named wall: VR allocation order not reproduced (row 92 signature at 4 words); the NV allocation model has no H yielding the DOL window; the band toggle-family near-miss kit establishes allocator context, not source spelling, as the binding constraint"
