@@ -2729,7 +2729,7 @@ game/80089A28_band.c:
 game/data_803696C8.c:
 	.sdata2     start:0x803696C8 end:0x803697C8
 
-game/monster_80089A28.s:
+game/monster_80089A28.c:
 	.text       start:0x80089ED8 end:0x80092ADC
 
 game/80092ADC_twin.c:
