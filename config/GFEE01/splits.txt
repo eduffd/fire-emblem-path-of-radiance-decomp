@@ -622,7 +622,7 @@ game/fn_800193CC.c:
 game/status_800193D8.c:
 	.text       start:0x800193D8 end:0x80019558
 
-game/fn_80019558.s:
+game/fn_80019558.c:
 	.text       start:0x80019558 end:0x800195BC
 	.ctors      start:0x80267A90 end:0x80267A94
 
@@ -707,7 +707,7 @@ game/item_8001ED1C_band.c:
 game/item_8001EDB8.c:
 	.text       start:0x8001EDB8 end:0x8001EE58
 
-game/fn_8001EE58.s:
+game/fn_8001EE58.c:
 	.text       start:0x8001EE58 end:0x8001EEEC
 	.ctors      start:0x80267A94 end:0x80267A98
 
@@ -1024,7 +1024,7 @@ game/map_80032D5C.c:
 game/map_80032F50_band.c:
 	.text       start:0x80032F50 end:0x80033080
 
-game/fn_80033080.s:
+game/fn_80033080.c:
 	.text       start:0x80033080 end:0x800330F8
 	.ctors      start:0x80267A9C end:0x80267AA0
 
@@ -6474,7 +6474,7 @@ game/fn_80149F28.c:
 game/fn_80149F2C.c:
 	.text       start:0x80149F2C end:0x80149F30
 
-game/monster_80149F2C.s:
+game/monster_80149F2C.c:
 	.text       start:0x80149F30 end:0x80149FB8
 	.ctors      start:0x80267AF0 end:0x80267AF4
 
@@ -8845,7 +8845,7 @@ game/monster_801FC438.c:
 game/fn_801FC4F8.c:
 	.text       start:0x801FC4F8 end:0x801FC518
 
-game/monster_801FC518.s:
+game/monster_801FC518.c:
 	.text       start:0x801FC518 end:0x801FC95C
 	.ctors      start:0x80267B20 end:0x80267B24
 
