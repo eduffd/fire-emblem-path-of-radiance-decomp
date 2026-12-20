@@ -479,7 +479,7 @@ def _live_config():
 
 def check_resolve():
     p = status.unit_payload(REPO, "fn_8002CBDC")
-    _require(p is not None and p["unit"] == "game/map_8002CBDC.s",
+    _require(p is not None and p["unit"] == "game/map_8002CBDC.c",
              f"a unique symbol stopped resolving: {None if p is None else p['unit']}")
     try:
         status.unit_payload(REPO, "OnReset")

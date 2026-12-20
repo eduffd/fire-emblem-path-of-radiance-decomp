@@ -937,7 +937,7 @@ game/map_8002C9A0.c:
 game/map_8002CB50_band.c:
 	.text       start:0x8002CB50 end:0x8002CBDC
 
-game/map_8002CBDC.s:
+game/map_8002CBDC.c:
 	.text       start:0x8002CBDC end:0x8002CC64
 
 game/map_8002CC64_band.c:
