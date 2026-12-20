@@ -670,13 +670,13 @@ _ANCHORS = (
     ('"no --base given")', 155),
     ('shutil.rmtree(SRC_OBJECTS)', 373),
     ('never a silent PASS', 462),
-    ('except (Exception, SystemExit)', 638),
+    ('except (Exception, SystemExit)', 639),
     ('if rc != 0 and "Failed to load PE image" in out:', 160),
-    ('verdict = "FAIL" if failed else "PASS"', 666),
+    ('verdict = "FAIL" if failed else "PASS"', 667),
     ('def _lock_checkout(root: Path):', 535),
-    ('raise CheckoutBusy(holder)', 554),
-    ('lock = _lock_checkout(ROOT)', 608),
-    ('_unlock_checkout(lock)', 706),
+    ('raise CheckoutBusy(holder)', 555),
+    ('lock = _lock_checkout(ROOT)', 609),
+    ('_unlock_checkout(lock)', 707),
 )
 
 

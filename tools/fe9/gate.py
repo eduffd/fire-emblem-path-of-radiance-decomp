@@ -548,13 +548,14 @@ def _lock_checkout(root: Path):
             import fcntl
             fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        fh.seek(0)
-        holder = fh.read().strip() or "another gate run"
         fh.close()
+        with open(path, "rb", buffering=0) as raw:
+            raw.seek(1)
+            holder = raw.read().decode("utf-8").strip() or "another gate run"
         raise CheckoutBusy(holder)
     fh.seek(0)
     fh.truncate()
-    fh.write(f"pid {os.getpid()} started "
+    fh.write(f"\npid {os.getpid()} started "
              f"{time.strftime('%Y-%m-%d %H:%M:%S')}\n")
     fh.flush()
     return fh

@@ -527,7 +527,7 @@ def check_unit():
     res = resolve(us, "fn_8002CBDC", syms)
     _require(res is not None
              and res.how.startswith("symbol fn_8002CBDC")
-             and str(res.unit.name) == "game/map_8002CBDC.s",
+             and str(res.unit.name) == "game/map_8002CBDC.c",
              f"symbol fn_8002CBDC resolved to "
              f"{None if res is None else (res.unit.name, res.how)}")
     _require(resolve(us, "fn_8002CBDC", {}) is None,
