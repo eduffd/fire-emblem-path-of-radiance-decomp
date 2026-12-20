@@ -1362,7 +1362,7 @@ game/fn_80047AF8.c:
 game/btlanm_80047B00.c:
 	.text       start:0x80047B00 end:0x80048ECC
 
-game/fn_80048ECC.s:
+game/fn_80048ECC.c:
 	.text       start:0x80048ECC end:0x800490F0
 	.sdata2     start:0x80368F00 end:0x80368F10
 
@@ -2980,7 +2980,7 @@ game/800A0E74_band.c:
 game/monster_800A14A4.c:
 	.text       start:0x800A14A4 end:0x800A1658
 
-game/monster_800A1658.s:
+game/monster_800A1658.c:
 	.text       start:0x800A1658 end:0x800A1728
 
 game/800A1658_band.c:
@@ -8969,7 +8969,7 @@ game/monster_802016EC.c:
 DolphinSDK/PPCArch.c:
 	.text       start:0x80203778 end:0x80203898
 
-DolphinSDK/db.s:
+DolphinSDK/db.c:
 	.text       start:0x80203898 end:0x80203984
 	.data       start:0x8029B910 end:0x8029B928
 	.sbss       start:0x80368450 end:0x80368458
@@ -10307,7 +10307,7 @@ Runtime.PPCEABI.H/__check_pad3.c:
 Runtime.PPCEABI.H/__start.c:
 	.init       start:0x80003154 end:0x800032B0
 
-Runtime.PPCEABI.H/__init_registers.s:
+Runtime.PPCEABI.H/__init_registers.c:
 	.init       start:0x800032B0 end:0x80003400
 
 Runtime.PPCEABI.H/__init_hardware.c:
