@@ -3433,7 +3433,10 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/monster_802015A4.c"),
                 Object(Matching, "game/fn_802016E4.c"),
                 Object(Matching, "game/monster_802016EC.c", extra_cflags=["-opt", "level=0"]),
-            ],
+                Object(Matching, "game/fn_8011DB48.c"),
+                Object(Matching, "game/fn_801218B4.c"),
+                Object(Matching, "game/fn_80126A98.c"),
+],
         },
         {
             # CodeWarrior-shipped AppTRK nub ("MetroTRK for GAMECUBE v2.6"
@@ -3769,7 +3772,8 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_80260EA8.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/mov_80262154.c"),
                 Object(Matching, "DolphinSDK/THPMovieEngine/fn_80262200.c"),
-            ],
+                Object(Matching, "DolphinSDK/THPMovieEngine/fn_8024C97C.c"),
+],
         },
         {
             "lib": "DolphinSDK",

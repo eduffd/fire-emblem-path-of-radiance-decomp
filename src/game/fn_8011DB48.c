@@ -1,61 +1,122 @@
-/* fn_8011DB48 (364B, .text 0x8011DB48-0x8011DCB4) from game/monster_8011D484.s. */
+/* game/fn_8011DB48.c whole-unit asm->C conversion (predicate campaign).
+   1 fn(s): fn_8011DB48; 91 instructions; 4 local label(s).
+   claim: .text       start:0x8011DB48 end:0x8011DCB4
+   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
+   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
+   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
+*/
 
-typedef struct {
-    int pad[13];
-    void* arr[5];
-} TBlk;
-
+extern void fn_8000C0C0(...);
+extern void fn_80109180(...);
+extern void fn_80109C80(...);
+extern void fn_80122998(...);
+extern void fn_80122CE0(...);
+extern void fn_80122DEC(...);
+extern void fn_80122DFC(...);
+extern void fn_80122E04(...);
+extern void fn_80122E10(...);
+extern void fn_80122E18(...);
+extern void fn_80122E20(...);
+extern void fn_80122E28(...);
+extern void fn_80122E34(...);
+extern unsigned char lbl_8028FE50[];
 extern int lbl_80367A5C;
-extern char lbl_8028FE50[];
 
-extern void* fn_8000C0C0(void* arg0);
-extern void* fn_80109180(void* arg0, void* arg1);
-extern void fn_80109C80(void* arg0, int arg1);
-extern void* fn_80122998(void* arg0);
-extern void* fn_80122CE0(void* arg0);
-extern void fn_80122DEC(void* arg0, int arg1, int arg2, int arg3);
-extern void fn_80122DFC(void* arg0, unsigned char arg1);
-extern void fn_80122E04(void* arg0, unsigned char arg1, unsigned char arg2);
-extern void fn_80122E10(void* arg0, short arg1);
-extern void fn_80122E18(void* arg0, unsigned char arg1);
-extern void fn_80122E20(void* arg0, unsigned char arg1);
-extern void fn_80122E28(void* arg0, short arg1, short arg2);
-extern void fn_80122E34(void* arg0, int arg1);
-
-void fn_8011DB48(void* arg0) {
-    int i;
-    void* node;
-    TBlk* tbl;
-
-    tbl = fn_8000C0C0(lbl_8028FE50);
-    node = 0;
-    for (i = 0; i < 4; i++) {
-        if (tbl->arr[i] != 0) {
-            continue;
-        }
-        tbl->arr[i] = fn_80122998(tbl);
-        node = fn_80122CE0(tbl->arr[i]);
-        tbl->arr[4] = tbl->arr[i];
-        break;
-    }
-
-    fn_80122E34(node, *(int*)((char*)arg0 + 0x8));
-    fn_80122E28(node, *(short*)((char*)arg0 + 0x14), *(short*)((char*)arg0 + 0x16));
-    fn_80122E10(node, *(short*)((char*)arg0 + 0x1c));
-    fn_80122E04(node, *(unsigned char*)((char*)arg0 + 0x1e), *(unsigned char*)((char*)arg0 + 0x1f));
-    fn_80122E20(node, *(unsigned char*)((char*)arg0 + 0x20));
-    fn_80122E18(node, *(unsigned char*)((char*)arg0 + 0x21));
-    fn_80122DFC(node, *(unsigned char*)((char*)arg0 + 0x22));
-    *(unsigned char*)((char*)node + 0x6a) = *(unsigned char*)((char*)arg0 + 0x23);
-    fn_80122DEC(node, *(int*)((char*)arg0 + 0x10), *(short*)((char*)arg0 + 0x18), *(short*)((char*)arg0 + 0x1a));
-    *(unsigned char*)((char*)node + 0x6b) = *(unsigned char*)((char*)arg0 + 0x25);
-    lbl_80367A5C = *(int*)((char*)arg0 + 0xc);
-    *(unsigned char*)((char*)tbl + 0x63) =
-        (unsigned int)(-*(unsigned char*)((char*)arg0 + 0x24) | *(unsigned char*)((char*)arg0 + 0x24)) >> 31;
-    if (*(unsigned char*)((char*)arg0 + 0x24) == 0) {
-        if (*(void**)((char*)arg0 + 0xc) != 0) {
-            fn_80109C80(fn_80109180(*(void**)((char*)arg0 + 0xc), tbl),
-                        (unsigned char)(*(short*)((char*)tbl + 0x68)));
-        }
-    }
+asm void fn_8011DB48(...) {
+    nofralloc
+    stwu r1, -0x20(r1)
+    mflr r0
+    lis r4, lbl_8028FE50@ha
+    stw r0, 0x24(r1)
+    stw r31, 0x1c(r1)
+    stw r30, 0x18(r1)
+    mr r30, r3
+    addi r3, r4, lbl_8028FE50@l
+    stw r29, 0x14(r1)
+    stw r28, 0x10(r1)
+    bl fn_8000C0C0
+    li r28, 0x0
+    li r0, 0x4
+    mr r31, r3
+    mr r29, r28
+    mtctr r0
+    L1DB88:
+    lwz r0, 0x34(r3)
+    cmplwi r0, 0x0
+    bne L1DBC0
+    mr r3, r31
+    bl fn_80122998
+    slwi r0, r29, 2
+    add r28, r31, r0
+    stw r3, 0x34(r28)
+    lwz r3, 0x34(r28)
+    bl fn_80122CE0
+    lwz r0, 0x34(r28)
+    mr r28, r3
+    stw r0, 0x44(r31)
+    b L1DBCC
+    L1DBC0:
+    addi r3, r3, 0x4
+    addi r29, r29, 0x1
+    bdnz L1DB88
+    L1DBCC:
+    lwz r4, 0x8(r30)
+    mr r3, r28
+    bl fn_80122E34
+    lha r4, 0x14(r30)
+    mr r3, r28
+    lha r5, 0x16(r30)
+    bl fn_80122E28
+    lha r4, 0x1c(r30)
+    mr r3, r28
+    bl fn_80122E10
+    lbz r4, 0x1e(r30)
+    mr r3, r28
+    lbz r5, 0x1f(r30)
+    bl fn_80122E04
+    lbz r4, 0x20(r30)
+    mr r3, r28
+    bl fn_80122E20
+    lbz r4, 0x21(r30)
+    mr r3, r28
+    bl fn_80122E18
+    lbz r4, 0x22(r30)
+    mr r3, r28
+    bl fn_80122DFC
+    lbz r0, 0x23(r30)
+    mr r3, r28
+    stb r0, 0x6a(r28)
+    lwz r4, 0x10(r30)
+    lha r5, 0x18(r30)
+    lha r6, 0x1a(r30)
+    bl fn_80122DEC
+    lbz r0, 0x25(r30)
+    stb r0, 0x6b(r28)
+    lwz r0, 0xc(r30)
+    stw r0, lbl_80367A5C(r0)
+    lbz r3, 0x24(r30)
+    neg r0, r3
+    or r0, r0, r3
+    srwi r0, r0, 31
+    stb r0, 0x63(r31)
+    lbz r0, 0x24(r30)
+    cmplwi r0, 0x0
+    bne L1DC94
+    lwz r3, 0xc(r30)
+    cmplwi r3, 0x0
+    beq L1DC94
+    mr r4, r31
+    bl fn_80109180
+    lha r0, 0x68(r31)
+    clrlwi r4, r0, 24
+    bl fn_80109C80
+    L1DC94:
+    lwz r0, 0x24(r1)
+    lwz r31, 0x1c(r1)
+    lwz r30, 0x18(r1)
+    lwz r29, 0x14(r1)
+    lwz r28, 0x10(r1)
+    mtlr r0
+    addi r1, r1, 0x20
+    blr
 }
