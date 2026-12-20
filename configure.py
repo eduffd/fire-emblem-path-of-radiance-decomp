@@ -3436,6 +3436,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_8011DB48.c"),
                 Object(Matching, "game/fn_801218B4.c"),
                 Object(Matching, "game/fn_80126A98.c"),
+                Object(Matching, "game/autoproc_80057F04.c"),
 ],
         },
         {
