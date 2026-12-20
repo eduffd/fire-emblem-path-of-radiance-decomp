@@ -146,7 +146,7 @@ def check_units():
         _root(root, units="[game/probe.c\n")
         _raises(ConfigError, lambda: load_annotations(root),
                 ["not valid TOML"])
-    _require(len(load_annotations(REPO)) > 40, "the live units.toml lost rows")
+    _require(len(load_annotations(REPO)) > 20, "the live units.toml lost rows")
     return ("parkd, missing evidence, parked without reason, and malformed "
             "TOML refused by name; the live units.toml loads")
 

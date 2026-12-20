@@ -1,7 +1,7 @@
 # Crew coordination — decomp effort
 
 <!-- docgen:coordination-header:start -->
-Live (`python3 -m tools.fe9.status`): C/C++ predicate share 95.04% (2,384,296 / 2,508,816 B); parked units: 55; latest wave: 101.
+Live (`python3 -m tools.fe9.status`): C/C++ predicate share 95.04% (2,384,296 / 2,508,816 B); parked units: 9; latest wave: 102.
 <!-- docgen:coordination-header:end -->
 
 Shared note for crewmates working the decomp effort in parallel. Read this
