@@ -2777,13 +2777,13 @@ game/80096AB8_band.c:
 game/monster_80096C78.c:
 	.text       start:0x80096C78 end:0x80097740
 
-game/monster_80097740.c:
+game/monster_80097740.s:
 	.text       start:0x80097740 end:0x80097970
 
 game/80097970_band.c:
 	.text       start:0x80097970 end:0x80097AB4
 
-game/monster_80097AB4.c:
+game/monster_80097AB4.s:
 	.text       start:0x80097AB4 end:0x80098094
 
 game/80098094_band.c:
