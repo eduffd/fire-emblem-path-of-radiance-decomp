@@ -27,9 +27,10 @@ cases). The progress case pins the live join's invariants: the predicate
 share is smaller than the DOL objdiff measure because assembly contributes
 matched bytes, the classes sum to the registered units, and the tiling
 delta is the relocated-word difference. The render case pins one labeled
-progress block with a basis on every percent. The unit case pins the three
-axes on the live contradiction: fn_80253F6C is registered, measures partial
-95.08024% with 0 of 3,988 bytes, and is relink-proven. The counts case
+progress block with a basis on every percent. The unit case pins the live
+measure axes: fn_80253F6C is registered, exact 3,988/3,988 bytes, and is
+relink-proven; fn_8025785C is registered, measures partial 95.61404% with 0 of
+228 bytes, and is relink-proven. The counts case
 replaces the moving pins with cross-derivations: each disposition count
 must equal the count its own registry derives (configure.py Object rows,
 units.toml status entries), a mismatch naming old->new counts and the units
@@ -477,12 +478,20 @@ def check_unit():
     u = by["DolphinSDK/THPMovieEngine/fn_80253F6C.c"]
     _require(u.claim.disposition is Disposition.REGISTERED,
              f"fn_80253F6C claim is {u.claim.disposition}")
-    _require(isinstance(u.measure, Partial)
-             and abs(u.measure.percent - 95.08024) < 0.0005
-             and u.measure.matched == 0 and u.measure.total == 3988,
+    _require(isinstance(u.measure, Exact)
+             and u.measure.matched == 3988 and u.measure.total == 3988,
              f"fn_80253F6C measure is {u.measure!r}")
     _require(u.verdict is UnitVerdict.RELINK_PROVEN,
              f"fn_80253F6C verdict is {u.verdict}")
+    v = by["DolphinSDK/THPMovieEngine/fn_8025785C.c"]
+    _require(v.claim.disposition is Disposition.REGISTERED,
+             f"fn_8025785C claim is {v.claim.disposition}")
+    _require(isinstance(v.measure, Partial)
+             and abs(v.measure.percent - 95.61404) < 0.0005
+             and v.measure.matched == 0 and v.measure.total == 228,
+             f"fn_8025785C measure is {v.measure!r}")
+    _require(v.verdict is UnitVerdict.RELINK_PROVEN,
+             f"fn_8025785C verdict is {v.verdict}")
 
     _require(all(u.source is not None for u in registered),
              "a registered unit has no source option")
@@ -524,9 +533,10 @@ def check_unit():
     _require(resolve(us, "fn_8002CBDC", {}) is None,
              "a symbol name resolved without a symbols table")
     return (f"{len(registered):,} registered relink-proven; fn_80253F6C "
-            "registered, partial 95.08024% fuzzy (0 of 3,988 matched_code "
-            "bytes), relink-proven; parked/dead/"
-            "unclaimable by-design; one resolver reaches it five ways")
+            "registered, exact 3,988/3,988 matched_code bytes, relink-proven; "
+            "fn_8025785C registered, partial 95.61404% fuzzy (0 of 228 "
+            "matched_code bytes), relink-proven; parked/dead/"
+            "unclaimable by-design; one resolver reaches fn_80253F6C five ways")
 
 
 def _count_unit(name, disposition, region):
