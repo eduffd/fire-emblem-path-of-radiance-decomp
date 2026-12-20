@@ -1298,19 +1298,19 @@ game/btlanm_80040844.c:
 game/btlanm_800431E4_micro.c:
 	.text       start:0x800431E4 end:0x800432D8
 
-game/btlanm_800432D8.s:
+game/btlanm_800432D8.c:
 	.text       start:0x800432D8 end:0x80043838
 
 game/fn_80043838.c:
 	.text       start:0x80043838 end:0x80043A00
 
-game/btlanm_80043A00.s:
+game/btlanm_80043A00.c:
 	.text       start:0x80043A00 end:0x80043AC8
 
 game/btlanm_80043AC8_micro.c:
 	.text       start:0x80043AC8 end:0x80043B44
 
-game/btlanm_80043B44.s:
+game/btlanm_80043B44.c:
 	.text       start:0x80043B44 end:0x80043DD8
 
 game/btlanm_80043DD8_micro.c:
@@ -1322,7 +1322,7 @@ game/btlanm_80043E88.c:
 game/fn_8004434C.c:
 	.text       start:0x8004434C end:0x80044450
 
-game/btlanm_80044450.s:
+game/btlanm_80044450.c:
 	.text       start:0x80044450 end:0x8004496C
 
 game/fn_8004496C.c:
@@ -1341,13 +1341,13 @@ game/btlanm_80045C68.c:
 game/btlanm_800462FC_micro.c:
 	.text       start:0x800462FC end:0x80046424
 
-game/btlanm_80046424.s:
+game/btlanm_80046424.c:
 	.text       start:0x80046424 end:0x80046EB8
 
 game/fn_80046EB8.c:
 	.text       start:0x80046EB8 end:0x80046F14
 
-game/btlanm_80046F14.s:
+game/btlanm_80046F14.c:
 	.text       start:0x80046F14 end:0x80047178
 
 game/btlanm_80047178_pair.c:
@@ -1393,7 +1393,7 @@ game/fn_8004982C.c:
 game/fn_8004983C.c:
 	.text       start:0x8004983C end:0x800498A4
 
-game/btlanm_800498A4.s:
+game/btlanm_800498A4.c:
 	.text       start:0x800498A4 end:0x80049A3C
 
 game/btlanm_80049A3C_band.c:
@@ -1517,13 +1517,13 @@ game/btlanm_80052B54.c:
 game/btlanm_800535B0.c:
 	.text       start:0x800535B0 end:0x80053680
 
-game/btlanm_80053680.s:
+game/btlanm_80053680.c:
 	.text       start:0x80053680 end:0x800536B0
 
 game/btlanm_800536B0.c:
 	.text       start:0x800536B0 end:0x8005381C
 
-game/btlanm_8005381C.s:
+game/btlanm_8005381C.c:
 	.text       start:0x8005381C end:0x80053AE8
 
 game/fn_80053AE8.c:
@@ -1545,7 +1545,7 @@ game/data_80369098.s:
 game/fn_80054314.c:
 	.text       start:0x80054314 end:0x80054394
 
-game/btlanm_80054394.s:
+game/btlanm_80054394.c:
 	.text       start:0x80054394 end:0x80054808
 
 game/fn_80054808.c:
