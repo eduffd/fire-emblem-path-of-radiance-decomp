@@ -1,0 +1,69 @@
+dol_a: path=orig\GFEE01\sys\main.dol size=2908416 sha1=6c03eb837fdd77c3382e899a532d3225604f0005 entry=0x80003154 bss_addr=0x802A51C0 bss_size=815988 loaded_end=2776512
+dol_b: path=orig\GFEP01\sys\main.dol size=2951168 sha1=b3047fd669d35319e3ae72cef330cc8c64e508d1 entry=0x80003154 bss_addr=0x802AF6A0 bss_size=832404 loaded_end=2819232
+header_equal=false
+section[0] .init a=(offset=0x100 vma=0x80003100 size=9472) b=(offset=0x100 vma=0x80003100 size=9472) overlap=9472 identical=9314 differing=158 size_only_a=0 size_only_b=0 identical_spans=91
+  identical_spans: 0x0+0x2E, 0x30+0x17, 0x48+0x7, 0x50+0x9E, 0xF0+0x72, 0x164+0x2, 0x168+0x31, 0x19C+0x1 (+83 more; use --json for all)
+section[1] .text a=(offset=0x2600 vma=0x800056A0 size=2499552) b=(offset=0x2600 vma=0x800056A0 size=2535744) overlap=2499552 identical=264779 differing=2234773 size_only_a=0 size_only_b=36192 identical_spans=228119
+  identical_spans: 0x0+0x41B, 0x41C+0x6, 0x424+0xA, 0x430+0x13, 0x444+0xA, 0x450+0x42, 0x494+0xF2, 0x588+0x2 (+228111 more; use --json for all)
+section[7] .data0 a=(offset=0x2649E0 vma=0x80005600 size=64) b=(offset=0x26D740 vma=0x80005600 size=64) overlap=64 identical=58 differing=6 size_only_a=0 size_only_b=0 identical_spans=2
+  identical_spans: 0x0+0x1D, 0x20+0x1D
+section[8] .data1 a=(offset=0x264A20 vma=0x80005640 size=96) b=(offset=0x26D780 vma=0x80005640 size=96) overlap=96 identical=81 differing=15 size_only_a=0 size_only_b=0 identical_spans=6
+  identical_spans: 0x0+0x1, 0x4+0x9, 0x10+0x9, 0x1C+0x9, 0x28+0x11, 0x3C+0x24
+section[9] .data2 a=(offset=0x264A80 vma=0x80267A80 size=192) b=(offset=0x26D7E0 vma=0x802707E0 size=192) overlap=192 identical=95 differing=97 size_only_a=0 size_only_b=0 identical_spans=42
+  identical_spans: 0x0+0x1, 0x4+0x3, 0x8+0x2, 0xC+0x2, 0x10+0x2, 0x14+0x2, 0x18+0x2, 0x1C+0x2 (+34 more; use --json for all)
+section[10] .data3 a=(offset=0x264B40 vma=0x80267B40 size=32) b=(offset=0x26D8A0 vma=0x802708A0 size=32) overlap=32 identical=26 differing=6 size_only_a=0 size_only_b=0 identical_spans=3
+  identical_spans: 0x0+0x1, 0x4+0x1, 0x8+0x18
+section[11] .data4 a=(offset=0x264B60 vma=0x80267B60 size=112512) b=(offset=0x26D8C0 vma=0x802708C0 size=117024) overlap=112512 identical=4217 differing=108295 size_only_a=0 size_only_b=4512 identical_spans=3289
+  identical_spans: 0x0+0x53, 0x56+0x1, 0x5F+0x1, 0x6F+0x1, 0x97+0x1, 0xAE+0x1, 0xB2+0x1, 0xCF+0x2 (+3281 more; use --json for all)
+section[12] .data5 a=(offset=0x2802E0 vma=0x802832E0 size=138976) b=(offset=0x28A1E0 vma=0x8028D1E0 size=140480) overlap=138976 identical=29439 differing=109537 size_only_a=0 size_only_b=1504 identical_spans=17280
+  identical_spans: 0x0+0x1, 0x4+0x1, 0x8+0x1, 0xC+0x1, 0x10+0x1, 0x14+0x1, 0x18+0x1, 0x20+0x1 (+17272 more; use --json for all)
+section[13] .data6 a=(offset=0x2A21C0 vma=0x80366DA0 size=864) b=(offset=0x2AC6A0 vma=0x80375040 size=864) overlap=864 identical=745 differing=119 size_only_a=0 size_only_b=0 identical_spans=43
+  identical_spans: 0x0+0x2, 0x4+0x5, 0xC+0x15, 0x24+0x5, 0x2C+0xA, 0x38+0x6, 0x40+0x11, 0x54+0x5 (+35 more; use --json for all)
+section[14] .data7 a=(offset=0x2A2520 vma=0x80368B60 size=14496) b=(offset=0x2ACA00 vma=0x80376E60 size=15008) overlap=14496 identical=5802 differing=8694 size_only_a=0 size_only_b=512 identical_spans=2471
+  identical_spans: 0x0+0x8, 0xA+0x2, 0x16+0x2, 0x1A+0x2, 0x1D+0x3, 0x2A+0x2, 0x2E+0x2, 0x32+0x3 (+2463 more; use --json for all)
+symbols_a: path=config\GFEE01\symbols.txt function_rows=9251 names=9237
+symbols_b: path=config\GFEP01\symbols.txt function_rows=9342 names=9342
+identical: 132
+changed: 337
+only_a: 8768
+only_b: 8873
+unmapped: 0
+  identical_entries (first 8 of 132; use --json for all):
+    name=AMC_IsStub a=[.text:0x8023C564/0x8@0x2394C4] b=[.text:0x802452B4/0x8@0x242214]
+    name=Config24MB a=[.text:0x80208470/0x80@0x2053D0] b=[.text:0x802111CC/0x80@0x20E12C]
+    name=Config48MB a=[.text:0x802084F0/0x80@0x205450] b=[.text:0x8021124C/0x80@0x20E1AC]
+    name=DBPrintf a=[.text:0x80203934/0x50@0x200894] b=[.text:0x8020C48C/0x50@0x2093EC]
+    name=DCEnable a=[.text:0x802050A0/0x14@0x202000] b=[.text:0x8020DBF8/0x14@0x20AB58]
+    name=DCFlushRange a=[.text:0x802050E0/0x30@0x202040] b=[.text:0x8020DC38/0x30@0x20AB98]
+    name=DCFlushRangeNoSync a=[.text:0x80205140/0x2C@0x2020A0] b=[.text:0x8020DC98/0x2C@0x20ABF8]
+    name=DCInvalidateRange a=[.text:0x802050B4/0x2C@0x202014] b=[.text:0x8020DC0C/0x2C@0x20AB6C]
+  changed_entries (first 8 of 337; use --json for all):
+    name=AlarmHandler a=[.text:0x8020B84C/0x84@0x2087AC, .text:0x8020DBD0/0x44@0x20AB30, .text:0x8023BB34/0x8C@0x238A94] b=[.text:0x8021692C/0x44@0x21388C]
+    name=AlarmHandlerForTimeout a=[.text:0x8020B8D0/0x70@0x208830] b=[.text:0x8021462C/0x70@0x21158C]
+    name=DBInit a=[.text:0x80203898/0x28@0x2007F8] b=[.text:0x8020C3F0/0x28@0x209350]
+    name=DMAErrorHandler a=[.text:0x802054E8/0x160@0x202448] b=[.text:0x8020E040/0x160@0x20AFA0]
+    name=DVDGetDriveStatus a=[.text:0x8020EFAC/0xAC@0x20BF0C] b=[.text:0x80217D08/0xAC@0x214C68]
+    name=DVDInit a=[.text:0x8020CED4/0xD8@0x209E34] b=[.text:0x80215C30/0xD8@0x212B90]
+    name=DVDInquiryAsync a=[.text:0x8020EE4C/0xD0@0x20BDAC] b=[.text:0x80217BA8/0xD0@0x214B08]
+    name=DVDLowReset a=[.text:0x8020C240/0xBC@0x2091A0] b=[.text:0x80214F9C/0xBC@0x211EFC]
+  only_a_entries (first 8 of 8768; use --json for all):
+    name=AIGetDMALength a=[.text:0x8021381C/0x10@0x21077C] b=-
+    name=AIGetDMAStartAddr a=[.text:0x80213800/0x1C@0x210760] b=-
+    name=AIGetDSPSampleRate a=[.text:0x802139F4/0x14@0x210954] b=-
+    name=AIGetStreamPlayState a=[.text:0x80213904/0x10@0x210864] b=-
+    name=AIGetStreamSampleRate a=[.text:0x80213ADC/0x10@0x210A3C] b=-
+    name=AIGetStreamVolLeft a=[.text:0x80213B08/0x10@0x210A68] b=-
+    name=AIGetStreamVolRight a=[.text:0x80213B34/0x10@0x210A94] b=-
+    name=AIInit a=[.text:0x80213B44/0x16C@0x210AA4] b=-
+  only_b_entries (first 8 of 8873; use --json for all):
+    name=dtor_802350AC a=- b=[.text:0x802350AC/0xB8@0x23200C]
+    name=fn_80003458 a=- b=[.init:0x80003458/0x30@0x458]
+    name=fn_80003488 a=- b=[.init:0x80003488/0x24@0x488]
+    name=fn_800053E0 a=- b=[.init:0x800053E0/0x2C@0x23E0]
+    name=fn_80005DB8 a=- b=[.text:0x80005DB8/0x40@0x2D18]
+    name=fn_80005DF8 a=- b=[.text:0x80005DF8/0x64@0x2D58]
+    name=fn_80005E5C a=- b=[.text:0x80005E5C/0x40@0x2DBC]
+    name=fn_80005E9C a=- b=[.text:0x80005E9C/0x1C@0x2DFC]
+function_content: rows=9251/9342 names=9237/9342 bytes=2500828/2537016 shared_blobs=1538
+function_match: a=1984/9251 b=1999/9342 unmatched_a=7267 unmatched_b=7343 matched_bytes_a=154888 matched_bytes_b=155004
+same_vma: pairs=196 same_size=29 exact=13
