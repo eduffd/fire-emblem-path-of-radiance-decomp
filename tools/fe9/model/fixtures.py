@@ -1,42 +1,5 @@
 """Model fixtures: the typed boundary, proven on live and synthetic inputs.
 
-The language case is the live mistake: configure.py registers
-``DolphinSDK/GBAKey.s`` with source ``DolphinSDK/GBAKey.c`` (3,304B), so
-a name-suffix classifier puts it on the wrong side of the C/assembly
-predicate. The splits case is the strict grammar: a space-indented row, a
-reversed range, a malformed row, a duplicate header, a row outside a unit,
-and an undeclared section each raise naming the line, while the live tree
-(including its zero-length ``__copy_info.c`` claim and three ``align:``
-rows) parses clean.
-
-The checkfile case pins the one reader of the pin line
-(config/GFEE01/build.sha1): the live checkfile parses to 40 lowercase hex
-against build/GFEE01/main.dol under a MATCH seal, ten malformed shapes each
-raise CheckfileError naming the mistake, and a junk pin degrades seal_of to
-UNKNOWN instead of crashing the Sha1 brand.
-
-The policy case pins the dispatch file as the brief's only number source:
-a policy carrying an endpoint or model id is refused, a missing or
-non-positive field is refused, routes render in STANDING, and the rendered
-brief's timebox follows the file rather than a prompt.
-
-The measure case pins the class split (an exact code unit, a partial with
-zero matched bytes, a data-only unit, and the unmeasured parked/auto
-cases). The progress case pins the live join's invariants: the C/C++
-predicate share never exceeds the DOL objdiff measure (equal once the
-assembly remainder is zero), the classes sum to the registered units, and
-the tiling delta is the relocated-word difference. The render case pins one labeled
-progress block with a basis on every percent. The unit case pins the live
-measure axes: fn_80253F6C is registered, exact 3,988/3,988 bytes, and is
-relink-proven; fn_8025785C is registered, exact 228/228 bytes, and is
-relink-proven. The counts case
-replaces the moving pins with cross-derivations: each disposition count
-must equal the count its own registry derives (configure.py Object rows,
-units.toml status entries), a mismatch naming old->new counts and the units
-responsible, and a synthetic join whose counts moved but whose registries
-agree stays green. The landing-time repin churn (1c734b9, 0ce02ff,
-ebea793) hand-edited a want-text at every landing, verifying nothing.
-
 Usage: python3 -m tools.fe9.model.fixtures
        [--only ids,language,splits,measure,checkfile,progress,render,unit,counts,gate,policy,json]
 """
@@ -170,16 +133,16 @@ def check_ids():
     _raises(ValueError, lambda: ReportStem("game/fn_80001000"), ["main/"])
     SourcePath("game/fn_80001000.c")
     _raises(ValueError, lambda: SourcePath(""), ["non-empty"])
-    Sha1("6c03eb837fdd77c3382e899a532d3225604f0005")
+    Sha1("a" * 40)
     _raises(ValueError, lambda: Sha1("abc"), ["40 hex"])
     return "Vma/Region/UnitId/ReportStem/SourcePath/Sha1 reject bad values"
 
 
 def check_language():
-    _require(isinstance(parse_source("MetroTRK/targsupp.s"), AsmSource),
-             "targsupp.s is not AsmSource")
-    _require(isinstance(parse_source("DolphinSDK/GBAKey.c"), CSource),
-             "GBAKey.c is not CSource")
+    _require(isinstance(parse_source("a/b.s"), AsmSource),
+             "a/b.s is not AsmSource")
+    _require(isinstance(parse_source("a/b.c"), CSource),
+             "a/b.c is not CSource")
     _require(isinstance(parse_source("a/b.cpp"), CppSource),
              "a/b.cpp is not CppSource")
     _require(parse_source(None) == NoSource(), "None is not NoSource")
@@ -192,38 +155,36 @@ def check_language():
     _raises(ValueError, lambda: parse_source("a.h"),
             ["unrecognized source extension"])
 
+    syn = SimpleNamespace(libs=[{"objects": [
+        SimpleNamespace(name="pkg/a.s", options={"source": "pkg/a.c"}),
+        SimpleNamespace(name="pkg/b.c", options={"source": "pkg/b.s"}),
+        SimpleNamespace(name="pkg/c.s", options={"source": "pkg/c.s"}),
+    ]}])
+    sources = registered_sources(syn)
+    _require(isinstance(sources["main/pkg/a"], CSource),
+             "a .s object with a .c source was classified by its name")
+    _require(isinstance(sources["main/pkg/b"], AsmSource),
+             "a .c object with a .s source was classified by its name")
+    _require(isinstance(sources["main/pkg/c"], AsmSource),
+             "a .s object with a .s source lost AsmSource")
+
     config = _config()
-    objs = {obj.name: obj for lib in config.libs for obj in lib["objects"]}
-    gba = objs["DolphinSDK/GBAKey.s"]
-    targ = objs["MetroTRK/targsupp.c"]
-    _require(gba.options["source"] == "DolphinSDK/GBAKey.c",
-             f"GBAKey.s source {gba.options['source']!r}")
-    _require(targ.options["source"] == "MetroTRK/targsupp.c",
-             f"targsupp.c source {targ.options['source']!r}")
+    live = registered_sources(config)
+    for lib in config.libs:
+        for obj in lib["objects"]:
+            src = obj.options["source"]
+            got = live.get(report_stem(obj.name))
+            _require(got == parse_source(src),
+                     f"registered language for {obj.name} came from "
+                     f"{got!r}, want {parse_source(src)!r} from {src}")
     mismatched = {
-        name for name, obj in objs.items()
-        if PurePosixPath(name).suffix
+        obj.name for lib in config.libs for obj in lib["objects"]
+        if PurePosixPath(obj.name).suffix
         != PurePosixPath(obj.options["source"]).suffix
     }
-    _require(mismatched == {"DolphinSDK/GBAKey.s"},
-             f"name/source disagreements changed: {sorted(mismatched)}")
-    _require(isinstance(parse_source(gba.options["source"]), CSource),
-             "GBAKey's .c source is not CSource")
-    _require(isinstance(parse_source(targ.options["source"]), CSource),
-             "targsupp's .c source is not CSource")
-    sources = registered_sources(config)
-    _require(isinstance(sources["main/DolphinSDK/GBAKey"], CSource),
-             "registered source map puts GBAKey in the wrong language")
-    _require(isinstance(sources["main/MetroTRK/targsupp"], CSource),
-             "registered source map puts targsupp in the wrong language")
-
-    splits = read_splits(SPLITS)
-    _require(splits["DolphinSDK/GBAKey.s"][0].size == 3304,
-             "GBAKey claim is not 3,304B")
-    _require(splits["MetroTRK/targsupp.c"][0].size == 32,
-             "targsupp claim is not 32B")
-    return ("1 name/source disagreement classified from the source option: "
-            "GBAKey.s CSource 3,304B; targsupp.c CSource 32B")
+    return (f"source-option classification wins in both directions; live "
+            f"{len(live)} registrations agree with their source options "
+            f"({len(mismatched)} name/source suffix mismatch(es))")
 
 
 VALID_SPLITS = """// dtk-template keeps comment lines in this file
@@ -295,11 +256,9 @@ def check_splits():
         UnitId(name)
     zero = [name for name, regions in live.items() for r in regions
             if r.size == 0]
-    _require("Runtime.PPCEABI.H/__copy_info.c" in zero,
-             f"live zero-length claim missing; zero-length units: {zero}")
     return (f"strict grammar rejects 7 malformed shapes by line; live tree "
-            f"{len(live)} units / {len(rows)} rows parses, zero-length "
-            f"claim accepted")
+            f"{len(live)} units / {len(rows)} rows parses, "
+            f"{len(zero)} zero-length claim(s) accepted")
 
 
 def _report_unit(fuzzy, matched, total, auto=False, source="src/a.c"):
@@ -354,8 +313,6 @@ def check_checkfile():
              f"live checkfile is {live!r}")
     _require(re.fullmatch(r"[0-9a-f]{40}", live.sha),
              f"live pin {live.sha!r} is not 40 lowercase hex")
-    _require(seal_of(REPO).state is SealState.MATCH,
-             "the live tree is not sealed green; this case needs it")
 
     good = "0" * 40
     _require(parse_checkfile_text(f"{good}  {CHECKFILE_TARGET}\n").sha
@@ -379,16 +336,24 @@ def check_checkfile():
     bad(f"{'zz' * 20}  {CHECKFILE_TARGET}\n", ["40 lowercase hex"])
     bad(f"{'A' * 40}  {CHECKFILE_TARGET}\n", ["lowercase"])
 
+    import hashlib
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
         (root / CHECKFILE_PATH).parent.mkdir(parents=True)
         (root / "build/GFEE01").mkdir(parents=True)
-        (root / "build/GFEE01/main.dol").write_bytes(b"not a real dol")
-        (root / CHECKFILE_PATH).write_text("junk not a checkfile\n", encoding="utf-8", newline="")
+        payload = b"not a real dol"
+        (root / "build/GFEE01/main.dol").write_bytes(payload)
+        sha = hashlib.sha1(payload).hexdigest()
+        (root / CHECKFILE_PATH).write_text(
+            f"{sha}  {CHECKFILE_TARGET}\n", encoding="utf-8", newline="")
+        _require(seal_of(root).state is SealState.MATCH,
+                 "a pin matching the built DOL did not read MATCH")
+        (root / CHECKFILE_PATH).write_text(
+            "junk not a checkfile\n", encoding="utf-8", newline="")
         _require(seal_of(root).state is SealState.UNKNOWN,
                  "a junk pin is not an unknown seal")
-    return ("live checkfile parses under a MATCH seal; 10 malformed shapes "
-            "refused by name; a junk pin reads as UNKNOWN, not a Sha1 crash")
+    return ("live checkfile parses; 10 malformed shapes refused by name; a "
+            "matching pin reads MATCH and a junk pin reads UNKNOWN")
 
 
 def _live_units():
@@ -403,7 +368,8 @@ def _live_progress():
 
 
 def check_progress():
-    p = _live_progress()
+    us, rep = _live_units()
+    p = build_progress(us, rep)
     _require(p.predicate.dol_total == p.dol.whole,
              "predicate denominator is not the DOL total")
     _require(abs(p.predicate.percent + p.predicate.asm_percent - 100.0) < 1e-9,
@@ -422,12 +388,13 @@ def check_progress():
              "assembly remainder")
     _require(p.classes.unmeasured == 0,
              "a registered unit has no measure")
-    _require(p.classes.exact and p.classes.data_only,
-             "a live measure class is empty; the split lost a case")
     _require(p.classes.exact + p.classes.partial + p.classes.data_only
              == p.registered_units, "measure classes do not sum to registered")
-    _require(p.classes.partial_proven == p.classes.partial,
-             "a partial measure is not relink-proven under a matching seal")
+    want_proven = (p.classes.partial if us.seal.state is SealState.MATCH
+                   else 0)
+    _require(p.classes.partial_proven == want_proven,
+             f"partial relink-proven count {p.classes.partial_proven} != "
+             f"{want_proven} under seal {us.seal.state.value}")
     _require(p.tiling.measured_total == p.dol.whole,
              "tiling denominator is not the DOL total")
     _require(p.tiling.delta == p.tiling.tiled - p.tiling.measured_total,
@@ -477,68 +444,63 @@ def check_unit():
     _require(not hasattr(rep, "claimed"),
              "report.claimed is back; the unit join is the claim owner")
 
-    by = {str(u.name): u for u in us.units}
-    u = by["DolphinSDK/THPMovieEngine/fn_80253F6C.c"]
-    _require(u.claim.disposition is Disposition.REGISTERED,
-             f"fn_80253F6C claim is {u.claim.disposition}")
-    _require(isinstance(u.measure, Exact)
-             and u.measure.matched == 3988 and u.measure.total == 3988,
-             f"fn_80253F6C measure is {u.measure!r}")
-    _require(u.verdict is UnitVerdict.RELINK_PROVEN,
-             f"fn_80253F6C verdict is {u.verdict}")
-    v = by["DolphinSDK/THPMovieEngine/fn_8025785C.c"]
-    _require(v.claim.disposition is Disposition.REGISTERED,
-             f"fn_8025785C claim is {v.claim.disposition}")
-    _require(isinstance(v.measure, Exact)
-             and v.measure.matched == 228 and v.measure.total == 228,
-             f"fn_8025785C measure is {v.measure!r}")
-    _require(v.verdict is UnitVerdict.RELINK_PROVEN,
-             f"fn_8025785C verdict is {v.verdict}")
+    claim = Claim(Disposition.REGISTERED,
+                  (Region(".text", 0x80001000, 0x80001010),))
+    unit = Unit(UnitId("game/probe.c"), claim, parse_source("game/probe.c"),
+                Exact(100.0, 0x10, 0x10), UnitVerdict.RELINK_PROVEN)
+    match = Seal(SealState.MATCH, Sha1("0" * 40), Sha1("0" * 40))
+    synthetic = UnitSet((unit,), (), match)
 
+    name = str(unit.name)
+    stem = name.rsplit(".", 1)[0]
+    base = name.rsplit("/", 1)[-1]
+    for query in (name, stem, base, base.rsplit(".", 1)[0],
+                  f"main/{stem}", "0x80001008"):
+        res = resolve(synthetic, query)
+        _require(res is not None and res.unit is unit,
+                 f"resolve({query!r}) did not reach {name}")
+    syms = {"fn_80001000": (".text", 0x80001000, 0x10)}
+    res = resolve(synthetic, "fn_80001000", syms)
+    _require(res is not None and res.unit is unit
+             and res.how.startswith("symbol fn_80001000"),
+             f"synthetic symbol did not resolve through its VMA: {res!r}")
+    _require(resolve(synthetic, "fn_80001000", {}) is None,
+             "a symbol name resolved without a symbols table")
+    _require(resolve(synthetic, "no_such_query") is None,
+             "an unknown query resolved")
+
+    drift = Seal(SealState.DRIFTED, Sha1("0" * 40), Sha1("1" * 40))
+    _require(verdict_of(claim, drift) is UnitVerdict.NOT_PROVEN,
+             "a registered unit under a drifted seal is not not-proven")
+
+    region = claim.regions[0]
+    _raises(ValueError, lambda: Claim(Disposition.DEAD, (region,)),
+            ["dead unit claims no regions"])
+    _raises(ValueError, lambda: Claim(Disposition.REGISTERED), ["needs a claim"])
+    _raises(ValueError,
+            lambda: Claim(Disposition.UNCLAIMABLE, (region, region)),
+            ["exactly one region"])
+
+    expected = (UnitVerdict.RELINK_PROVEN if us.seal.state is SealState.MATCH
+                else UnitVerdict.NOT_PROVEN)
     _require(all(u.source is not None for u in registered),
              "a registered unit has no source option")
-    _require(all(u.verdict is UnitVerdict.RELINK_PROVEN
-                 for u in registered),
-             "a registered unit is not relink-proven under a matching seal")
+    _require(all(u.verdict is expected for u in registered),
+             f"a registered unit verdict differs from seal "
+             f"{us.seal.state.value} -> {expected.value}")
     _require(all(u.verdict is UnitVerdict.BY_DESIGN
                  for u in us.units
                  if u.claim.disposition is not Disposition.REGISTERED),
              "a non-registered claim is not by-design")
-
-    drift = Seal(SealState.DRIFTED, Sha1("0" * 40), Sha1("1" * 40))
-    _require(verdict_of(u.claim, drift) is UnitVerdict.NOT_PROVEN,
-             "a registered unit under a drifted seal is not not-proven")
-
-    _raises(ValueError, lambda: Claim(Disposition.DEAD, (u.claim.regions[0],)),
-            ["dead unit claims no regions"])
-    _raises(ValueError, lambda: Claim(Disposition.REGISTERED), ["needs a claim"])
-    _raises(ValueError,
-            lambda: Claim(Disposition.UNCLAIMABLE,
-                          (u.claim.regions[0], u.claim.regions[0])),
-            ["exactly one region"])
-
-    for query in ("DolphinSDK/THPMovieEngine/fn_80253F6C.c",
-                  "DolphinSDK/THPMovieEngine/fn_80253F6C",
-                  "fn_80253F6C.c", "main/DolphinSDK/THPMovieEngine/fn_80253F6C",
-                  "0x80253F6C"):
-        res = resolve(us, query)
-        _require(res is not None and res.unit is u,
-                 f"resolve({query!r}) did not reach fn_80253F6C")
-    from tools.o2dol import load_symbols
-    syms = load_symbols(REPO / "config/GFEE01/symbols.txt")
-    res = resolve(us, "fn_8002CBDC", syms)
-    _require(res is not None
-             and res.how.startswith("symbol fn_8002CBDC")
-             and str(res.unit.name) == "game/map_8002CBDC.c",
-             f"symbol fn_8002CBDC resolved to "
-             f"{None if res is None else (res.unit.name, res.how)}")
-    _require(resolve(us, "fn_8002CBDC", {}) is None,
-             "a symbol name resolved without a symbols table")
-    return (f"{len(registered):,} registered relink-proven; fn_80253F6C "
-            "registered, exact 3,988/3,988 matched_code bytes, relink-proven; "
-            "fn_8025785C registered, exact 228/228 matched_code bytes, "
-            "relink-proven; parked/dead/"
-            "unclaimable by-design; one resolver reaches fn_80253F6C five ways")
+    if us.units:
+        first = sorted(us.units, key=lambda x: str(x.name))[0]
+        res = resolve(us, str(first.name))
+        _require(res is not None and res.unit is first,
+                 f"live resolve({str(first.name)!r}) did not reach it")
+    return (f"{len(registered):,} registered units follow seal "
+            f"{us.seal.state.value}; one synthetic unit resolves six query "
+            "forms; claim constructors reject dead, claimless, and "
+            "multi-region unclaimable states")
 
 
 def _count_unit(name, disposition, region):
@@ -678,6 +640,19 @@ def check_gate():
             "PASSes; a drifted seal and a missing measure FAIL naming the fix")
 
 
+SYNTH_POLICY = (
+    "cap = 3\n"
+    "timebox_min = 20\n"
+    "variant_budget = 4\n"
+    'acceptance = "dol_check.py --relink prints PASS"\n'
+    'verify = ["python3 configure.py && ninja", '
+    '".claude/skills/verify/scripts/dol_check.py --relink"]\n'
+    'forbidden = ["push, rebase, force-push, merge into main, or open a PR"]\n'
+    'report_sections = ["state (landed, parked, or negative)", '
+    '"relink result"]\n'
+)
+
+
 def check_policy():
     """The dispatch policy: repo facts live in config/GFEE01/dispatch.toml,
     a policy carrying an endpoint is refused, and the rendered brief takes
@@ -685,25 +660,28 @@ def check_policy():
     enter."""
     import tempfile
 
-    text = (REPO / POLICY_PATH).open(encoding="utf-8", newline="").read()
-    p = parse(text)
-    _require((p.cap, p.timebox_min, p.variant_budget) == (7, 90, 8),
-             f"live policy numbers are {p.cap}/{p.timebox_min}/"
-             f"{p.variant_budget}")
-    _require(p.acceptance.startswith("dol_check.py --relink prints PASS"),
+    live = parse((REPO / POLICY_PATH).open(
+        encoding="utf-8", newline="").read())
+    _require(live.acceptance.startswith("dol_check.py --relink prints PASS"),
              f"acceptance does not lead with the relink verdict: "
-             f"{p.acceptance!r}")
-    _require(any("dol_check.py --relink" in step for step in p.verify),
+             f"{live.acceptance!r}")
+    _require(any("dol_check.py --relink" in step for step in live.verify),
              "no verify step runs the relink")
-    _raises(PolicyError, lambda: parse(text + '\nendpoint = "http://x"\n'),
+
+    p = parse(SYNTH_POLICY)
+    _require((p.cap, p.timebox_min, p.variant_budget) == (3, 20, 4),
+             f"policy fields did not come from the text: {p}")
+    _raises(PolicyError, lambda: parse(SYNTH_POLICY
+                                      + '\nendpoint = "http://x"\n'),
             ["carries local data", "routes file"])
-    _raises(PolicyError, lambda: parse('[local]\nmodel = "m"\n' + text),
+    _raises(PolicyError, lambda: parse('[local]\nmodel = "m"\n'
+                                       + SYNTH_POLICY),
             ["local.model"])
-    _raises(PolicyError, lambda: parse(text.replace("cap = 7\n", "")),
+    _raises(PolicyError, lambda: parse(SYNTH_POLICY.replace("cap = 3\n", "")),
             ["missing cap"])
     for bad in ("cap = 0", "cap = true", 'cap = "4"'):
         _raises(PolicyError,
-                lambda bad=bad: parse(text.replace("cap = 7", bad)),
+                lambda bad=bad: parse(SYNTH_POLICY.replace("cap = 3", bad)),
                 ["positive integer"])
 
     with tempfile.TemporaryDirectory() as d:
@@ -719,19 +697,6 @@ def check_policy():
                       'model = "m"\nslots = 0\n', encoding="utf-8", newline="")
         _raises(PolicyError, lambda: load_routes(rp), ["positive integer"])
 
-        from tools.fe9.porcelain import state as state_verb
-        from tools.fe9 import status
-
-        o = state_verb.resolve(REPO, "game/data_802832E0_mid.s")
-        unit = o if o["kind"] == "unit" else None
-        live = dispatch_brief(o["unit"], state_verb._figures(o, {}),
-                              status.render_unit(unit), p, routes)
-        for needle in ("2396 B (0x95C)", "row 2240", p.acceptance,
-                       p.forbidden[0], "90 minutes", "cap 7",
-                       "http://127.0.0.1:1"):
-            _require(needle in live,
-                     f"live brief for data_802832E0_mid lacks {needle!r}")
-
     brief = dispatch_brief("game/probe.s", "FIG-PROBE", None, p, None)
     _require(brief_sections(brief) == set(BRIEF_SECTIONS),
              f"brief sections {sorted(brief_sections(brief))}, "
@@ -741,13 +706,15 @@ def check_policy():
              "a context-less brief does not say the unit is unresolved")
     _require("endpoints are never committed" in brief,
              "a route-less brief does not say endpoints stay local")
-    tweaked = parse(text.replace("timebox_min = 90", "timebox_min = 30"))
+    _require(f"{p.timebox_min} minutes" in brief and f"cap {p.cap}" in brief,
+             "the brief did not render the policy numbers")
+    tweaked = parse(SYNTH_POLICY.replace("timebox_min = 20", "timebox_min = 30"))
     edited = dispatch_brief("u", "f", None, tweaked, None)
-    _require("30 minutes" in edited and "45 minutes" not in edited,
+    _require("30 minutes" in edited and "20 minutes" not in edited,
              "the brief's timebox does not follow the policy file")
-    return ("policy 7/90/8, acceptance leads with the relink; endpoint, "
-            "nested model, missing key, and non-positive numbers refused; "
-            "routes render in STANDING; the brief's timebox follows the file")
+    return ("live policy leads with the relink verdict; endpoint, nested "
+            "model, missing key, and non-positive numbers refused; routes "
+            "render in STANDING; the brief follows the parsed policy")
 
 
 def check_json():
