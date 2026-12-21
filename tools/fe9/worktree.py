@@ -44,12 +44,13 @@ import time
 from pathlib import Path
 
 from tools.fe9 import cli, commits, proc, revision
+from tools.fe9.target import DEFAULT
 
 ROOT = Path(__file__).resolve().parents[2]
 FLEET = ".claude/worktrees"
 RECORD = ".fe9-worktree.json"
-DUMP = "orig/GFEE01/sys/main.dol"
-DUMP_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
+DUMP = DEFAULT.orig_dol.as_posix()
+DUMP_SHA = DEFAULT.dump_sha
 # build/GFEE01/obj is never deleted (dtk reference objects); the recipe only
 # ever adds symlinks, so a repair can never touch it.
 TOOL_LINKS = ("orig", "build/tools", "build/compilers")

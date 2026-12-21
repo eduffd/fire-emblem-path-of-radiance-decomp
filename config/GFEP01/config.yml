@@ -1,0 +1,9 @@
+# Fire Emblem: Path of Radiance (Europe) - GFEP01
+# See config.example.yml in the dtk-template repository for documentation.
+object_base: orig/GFEP01
+object: sys/main.dol
+hash: b3047fd669d35319e3ae72cef330cc8c64e508d1
+symbols: config/GFEP01/symbols.txt
+splits: config/GFEP01/splits.txt
+# GC linker version to refine once analysis identifies the CodeWarrior link order.
+mw_comment_version: 11

@@ -2,11 +2,11 @@
 
 ## Vision
 
-<!-- vision: author-approved 2026-11-24 -->
+<!-- vision: author-approved 2026-12-21 -->
 
-`fire-emblem-decomp` exists so that the machine code of Fire Emblem: Path of Radiance (USA) exists again as readable, compilable source that rebuilds the game's binary byte for byte.
+`fire-emblem-decomp` exists so that the machine code of Fire Emblem: Path of Radiance (USA) exists again as readable, compilable source that rebuilds the game's binary byte for byte. It also carries a byte-verified European GFEP01 build target whose DOL relinks byte for byte.
 It serves one operator who works through a fleet of agents, and it turns claimed address ranges of `sys/main.dol` into C or assembly whose relink is proven byte-identical at every commit.
-It owns exactly one thing: the matching source and tooling for the GFEE01 DOL.
+It owns the matching source and tooling for the GFEE01 DOL and the target bring-up configuration for the GFEP01 DOL.
 
 ### The relinked DOL is the only verdict
 
@@ -54,8 +54,9 @@ The commit hook runs what CI runs, so no machine can land what another machine w
 This is not a game reimplementation, a mod platform, or a patch tool; it reconstructs the shipped binary and changes nothing about the game's behavior.
 It holds no game assets; a contributor supplies their own dump, and the dump is never committed.
 The scrambled file system and data files of the disc are outside this contract; the DOL is the owned surface.
-It is not a general decomp framework; the tooling serves GFEE01 and stays in its tree.
+It is not a general decomp framework; the tooling serves the GFEE01 and GFEP01 DOL targets and stays in its tree.
+The GFEP01 target covers configuration, clean relink, and seal. Its full source decompilation and the broader workflow generalization wait for review of the measured delta plan.
 It is not a product and has no release; the trail of decisions, lessons, and verdict trailers is the second artifact, kept as carefully as the source.
 
 A change aligns when it lands behind a relink PASS, replaces a hand-act with a tool that owns its fact, records a measured negative with its mechanism, keeps a surface usable by an agent with no prior context, or deletes a duplicate or lying surface.
-A change should be resisted when it accepts anything short of byte-identity, re-advertises a parked unit without a new named mechanism, adds a second way to run a thing or a second owner for a fact, claims a fact the DOL's bytes do not show, amends the append-only record, or spends fleet waves on more than one disc image.
+A change should be resisted when it accepts anything short of byte-identity, re-advertises a parked unit without a new named mechanism, adds a second way to run a thing or a second owner for a fact, claims a fact the DOL's bytes do not show, amends the append-only record, or spends fleet waves porting a second disc image before its measured delta plan is reviewed.

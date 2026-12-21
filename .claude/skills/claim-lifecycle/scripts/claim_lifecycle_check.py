@@ -650,7 +650,7 @@ def _agreement_validate():
 
     def cfg_stub(name):
         obj = SimpleNamespace(name=name, options={"source": name})
-        return SimpleNamespace(libs=[{"objects": [obj]}])
+        return SimpleNamespace(libs=[{"objects": [obj]}], version="GFEE01")
 
     DUMP_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
 
