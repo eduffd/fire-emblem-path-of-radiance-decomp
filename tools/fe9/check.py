@@ -10,10 +10,9 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from tools.fe9 import decisions, dol
+from tools.fe9 import decisions, dol, target
 from tools.fe9.model.ids import Region
 from tools.fe9.model.parse import (
-    CHECKFILE_PATH,
     CheckfileError,
     ConfigError,
     ParseError,
@@ -28,7 +27,6 @@ from tools.fe9.model.parse import (
 )
 from tools.fe9.slice import _FN_HDR
 
-_SYMBOLS = "config/GFEE01/symbols.txt"
 _COMMENT_LINE = ("#", "//")
 _REF_NAME = re.compile(r"\b(fn_\w+|lbl_\w+)\b")
 _FRAG_VMA = re.compile(r"_(?:fn_|dtor_)?([0-9A-Fa-f]{8})_\S+\.s$")
@@ -57,69 +55,74 @@ def _overlaps(a: Region, b: Region) -> bool:
     return a.start < b.end and b.start < a.end
 
 
-def _dol_path(root: Path) -> Path | None:
-    for cand in (root / "orig/GFEE01/sys/main.dol",
-                 root / "build/GFEE01/main.dol"):
+def _dol_path(root: Path, version: str | None = None) -> Path | None:
+    t = target.resolve(version)
+    for cand in (root / t.orig_dol, root / t.build_dol):
         if cand.exists():
             return cand
     return None
 
 
-def symbols_comment_lines(root: Path) -> list[str]:
+def symbols_comment_lines(root: Path, version: str | None = None) -> list[str]:
     """Whole-line comments in symbols.txt (dtk permits them but drops them
     on regenerate). Trailing `// type:...` attribute blocks
     are symbol syntax, not comments, and are untouched."""
+    t = target.resolve(version)
     errors = []
-    path = root / _SYMBOLS
+    path = root / t.symbols
     if not path.exists():
         return errors
     for i, line in enumerate(path.open(encoding="utf-8", newline="").read().splitlines(), start=1):
         stripped = line.lstrip()
         if stripped.startswith(_COMMENT_LINE):
             errors.append(
-                f"{_SYMBOLS} line {i} is a comment line: {stripped[:60]!r}\n"
+                f"{t.symbols.as_posix()} line {i} is a comment line: "
+                f"{stripped[:60]!r}\n"
                 f"    fix: dtk drops comments on regenerate; record the "
                 f"fact in units.toml")
     return errors
 
 
-_CONFIG_ROWS = {
-    "object_base": "orig/GFEE01",
-    "object": "sys/main.dol",
-    "symbols": "config/GFEE01/symbols.txt",
-    "splits": "config/GFEE01/splits.txt",
-}
+def _config_rows(t: target.Target) -> dict[str, str]:
+    return {
+        "object_base": f"orig/{t.version}",
+        "object": "sys/main.dol",
+        "symbols": t.symbols.as_posix(),
+        "splits": t.splits.as_posix(),
+    }
+
 
 # The closed top-level key set. linker_version is the one sanctioned
 # exception: allowed but deliberately unvalidated, because the GC/1.3.2
 # linker pin is provisional (the CLAUDE.md gotcha); the closed set is what
 # makes that exception visible instead of ambient.
-_CONFIG_KEYS = frozenset(_CONFIG_ROWS) | {"hash", "mw_comment_version",
-                                          "force_active", "linker_version"}
+_CONFIG_KEYS = frozenset(_config_rows(target.DEFAULT)) | {
+    "hash", "mw_comment_version", "force_active", "linker_version"}
 
 
-def config_yml_check(root: Path) -> list[str]:
+def config_yml_check(root: Path, version: str | None = None) -> list[str]:
     """The dtk config, read at edit time. The grammar is model.parse's; this
     owns the repo facts the file must carry: the dump sha1, the four paths
     dtk reads, and the byte-verified .comment version (only GC/2.7 emits
     0x0b, DECISIONS row 88). The top-level key set is closed: an unknown key
     is refused by name instead of passing configure silently."""
+    t = target.resolve(version)
+    cfg_name = t.config_yml.as_posix()
     try:
-        cfg = read_config_yml(root)
+        cfg = read_config_yml(root, version=t.version)
     except ConfigError as e:
         return [str(e)]
     errors = []
-    from tools.fe9 import worktree
 
     unknown = sorted(set(cfg) - _CONFIG_KEYS)
     if unknown:
-        text = (root / "config/GFEE01/config.yml").open(encoding="utf-8", newline="").read()
+        text = (root / t.config_yml).open(encoding="utf-8", newline="").read()
         for key in unknown:
             line = next(
                 (i for i, ln in enumerate(text.splitlines(), start=1)
                  if ln.startswith(f"{key}:")), None)
             errors.append(
-                f"config/GFEE01/config.yml line {line}: unknown key "
+                f"{cfg_name} line {line}: unknown key "
                 f"{key!r}\n    known keys: "
                 f"{', '.join(sorted(_CONFIG_KEYS))}\n"
                 f"    fix: dtk ignores unknown keys and configure validates "
@@ -127,23 +130,23 @@ def config_yml_check(root: Path) -> list[str]:
                 f"silently and breaks later; delete the row, or add it to "
                 f"_CONFIG_KEYS in tools/fe9/check.py with the check it needs")
 
-    for key, want in _CONFIG_ROWS.items():
+    for key, want in _config_rows(t).items():
         got = str(cfg.get(key, "")).strip()
         if got != want:
             errors.append(
-                f"config/GFEE01/config.yml {key}: {got or '(missing)'!r} != "
+                f"{cfg_name} {key}: {got or '(missing)'!r} != "
                 f"{want!r}\n    fix: dtk reads this row to split the DOL; "
                 f"restore the repo value")
     got = str(cfg.get("hash", "")).strip()
-    if got != worktree.DUMP_SHA:
+    if got != t.dump_sha:
         errors.append(
-            f"config/GFEE01/config.yml hash: {got or '(missing)'!r} != the "
-            f"dump sha1 {worktree.DUMP_SHA}\n    fix: the hash pins the "
+            f"{cfg_name} hash: {got or '(missing)'!r} != the "
+            f"dump sha1 {t.dump_sha}\n    fix: the hash pins the "
             f"original DOL; a wrong one makes dtk read a different image")
     got = str(cfg.get("mw_comment_version", "")).strip()
     if got != "11":
         errors.append(
-            f"config/GFEE01/config.yml mw_comment_version: "
+            f"{cfg_name} mw_comment_version: "
             f"{got or '(missing)'!r} != '11'\n    fix: only GC/2.7 emits "
             f".comment 0x0b, so the version is byte-verified (DECISIONS "
             f"row 88); restore it")
@@ -154,7 +157,8 @@ _ZERO_SHA = "0" * 40
 
 
 def checkfile_text_errors(text: str,
-                          dead_values: tuple[str, ...] = ()) -> list[str]:
+                          dead_values: tuple[str, ...] = (),
+                          version: str | None = None) -> list[str]:
     """The pin line, text in, errors out. The grammar is model/parse.py's;
     this adds the dead values: shas no relink can ever write. The dump
     sha1 is the class L of DECISIONS row 84: the linker emits the loaded
@@ -166,20 +170,22 @@ def checkfile_text_errors(text: str,
     value is not attestation: provenance closes at the seal's relink
     precondition and the commit hook's evidence binding, never here.
     """
+    t = target.resolve(version)
     try:
-        claim = parse_checkfile_text(text)
+        claim = parse_checkfile_text(text, version=t.version)
     except CheckfileError as e:
         return [str(e)]
+    pin_name = t.checkfile.as_posix()
     errors = []
     if claim.sha == _ZERO_SHA:
         errors.append(
-            f"{CHECKFILE_PATH} pins 40 zeros, a sha1 no linked DOL has "
+            f"{pin_name} pins 40 zeros, a sha1 no linked DOL has "
             f"ever had\n    fix: dol_check.py --relink; if PASS, re-seal "
             f"(python3 -m tools.fe9.seal)")
     for dead in dead_values:
         if claim.sha == dead and claim.sha != _ZERO_SHA:
             errors.append(
-                f"{CHECKFILE_PATH} pins {dead}, the original DOL file's "
+                f"{pin_name} pins {dead}, the original DOL file's "
                 f"own sha. A relink can never produce it. The linker "
                 f"emits the loaded image; the disc's tail after it is not "
                 f"linker output (class L, DECISIONS row 84)\n"
@@ -188,46 +194,51 @@ def checkfile_text_errors(text: str,
     return errors
 
 
-def build_sha1_check(root: Path) -> list[str]:
-    """config/GFEE01/build.sha1 at edit time: the file must exist, parse,
-    and pin a value a relink could produce. The dead-value source is the
-    root's own config.yml hash row, parsed from the file that carries it
-    rather than imported as a constant, so a synthetic fixture root is
-    self-contained. A broken config.yml is config_yml_check's to name;
-    this check simply runs without that dead value until it reads."""
-    path = root / CHECKFILE_PATH
+def build_sha1_check(root: Path, version: str | None = None) -> list[str]:
+    """target checkfile at edit time: the file must exist, parse, and pin a
+    value a relink could produce. The dead-value source is the root's own
+    config.yml hash row, parsed from the file that carries it rather than
+    imported as a constant, so a synthetic fixture root is self-contained.
+    A broken config.yml is config_yml_check's to name; this check simply
+    runs without that dead value until it reads."""
+    t = target.resolve(version)
+    path = root / t.checkfile
     if not path.exists():
         return [
-            f"{CHECKFILE_PATH}: missing\n    fix: the CHECK edge needs "
-            f"the seal; dol_check.py --relink; if PASS, re-seal (python3 "
-            f"-m tools.fe9.seal)"]
+            f"{t.checkfile.as_posix()}: missing\n    fix: the CHECK edge "
+            f"needs the seal; dol_check.py --relink; if PASS, re-seal "
+            f"(python3 -m tools.fe9.seal)"]
     try:
-        yml = read_config_yml(root)
+        yml = read_config_yml(root, version=t.version)
     except ConfigError:
         yml = {}
     dump = str(yml.get("hash", "")).strip()
     dead = (dump,) if dump else ()
-    return checkfile_text_errors(path.open(encoding="utf-8", newline="").read(), dead)
+    return checkfile_text_errors(
+        path.open(encoding="utf-8", newline="").read(), dead,
+        version=t.version)
 
 
-def obj_reference_error(root: Path) -> str | None:
-    """build/GFEE01/config.json present but the obj tree it names is gone or
+def obj_reference_error(root: Path, version: str | None = None) -> str | None:
+    """target config.json present but the obj tree it names is gone or
     incomplete (class 7). Deleting obj does NOT re-split: the split rule
     keys on config.json, not obj
-    (`build build/GFEE01/config.json: split config/GFEE01/config.yml`),
+    (`build build/<v>/config.json: split config/<v>/config.yml`),
     so the loss surfaces later, unnamed. Named here instead, with the
     never-delete rule and restore recipe. No config.json = a fresh or
     never-split tree: legitimate, ninja splits it."""
-    path = root / "build/GFEE01/config.json"
+    t = target.resolve(version)
+    path = root / t.config_json
     if not path.exists():
         return None
+    cfg_name = t.config_json.as_posix()
+    obj_dir = (t.build_dir / "obj").as_posix()
     try:
         units = json.loads(path.open(encoding="utf-8", newline="").read())["units"]
     except (ValueError, KeyError) as e:
-        return (f"{path} is unreadable ({e}): the unit objects it names "
+        return (f"{cfg_name} is unreadable ({e}): the unit objects it names "
                 f"cannot be checked\n    fix: restore with rm "
-                f"build/GFEE01/config.json && ninja "
-                f"build/GFEE01/config.json")
+                f"{cfg_name} && ninja {cfg_name}")
     missing = [o for o in (u.get("object", "") for u in units)
                if not o or not (root / o).exists()]
     if not missing:
@@ -235,22 +246,22 @@ def obj_reference_error(root: Path) -> str | None:
     shown = ", ".join(missing[:5])
     if len(missing) > 5:
         shown += f", +{len(missing) - 5} more"
-    return (f"build/GFEE01/config.json names {len(units)} unit object(s) "
-            f"but {len(missing)} are missing from build/GFEE01/obj: {shown}\n"
-            f"    fix: never delete build/GFEE01/obj (dtk reference "
+    return (f"{cfg_name} names {len(units)} unit object(s) "
+            f"but {len(missing)} are missing from {obj_dir}: {shown}\n"
+            f"    fix: never delete {obj_dir} (dtk reference "
             f"objects): deleting it does NOT re-split, the split rule keys "
             f"on config.json, not obj (build.ninja `build "
-            f"build/GFEE01/config.json: split config/GFEE01/config.yml`). "
-            f"Restore the reference objects: rm build/GFEE01/config.json "
-            f"&& ninja build/GFEE01/config.json")
+            f"{cfg_name}: split {t.config_yml.as_posix()}`). "
+            f"Restore the reference objects: rm {cfg_name} "
+            f"&& ninja {cfg_name}")
 
 
-def symbols_grammar_check(root: Path) -> list[str]:
+def symbols_grammar_check(root: Path, version: str | None = None) -> list[str]:
     """symbols.txt parsed by the same reader o2dol and status use, at edit
     time: a malformed row used to pass configure and crash status --unit
     with a traceback (F21(d)). Duplicate names are legal dtk output and are
     not an error here; the resolver refuses to guess one (status)."""
-    path = root / _SYMBOLS
+    path = root / target.resolve(version).symbols
     if not path.exists():
         return []
     from tools.o2dol import SymbolsError, load_symbols
@@ -309,7 +320,8 @@ def _scan_dangling(jobs: list[tuple[str, Path]]) -> list[list[str]]:
         return serial()
 
 
-def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]:
+def referential_check(root: Path, splits: dict, config,
+                      version: str | None = None) -> tuple[list[str], str]:
     """Post-generate referential check (PT2). Every fn_/lbl_ name referenced
     in a live dtk auto fragment or a claimed .s TU must resolve in
     symbols.txt. Live = the fragment's filename VMA is not covered by a
@@ -318,16 +330,20 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
     regenerate unchanged fragments on a symbol rename, DECISIONS rows
     137/148/150/153/160) and guessed sda21/sbss label names (row 173's
     mov_80250A74 class) at edit time in ~0.05s, not at link time."""
+    if version is None:
+        version = getattr(config, "version", None)
+    t = target.resolve(version)
+    sym_name = t.symbols.as_posix()
     errors: list[str] = []
     t0 = time.perf_counter()
-    sym_path = root / _SYMBOLS
+    sym_path = root / t.symbols
     if not sym_path.exists():
-        return errors, "referential check: skipped (no config/GFEE01/symbols.txt)"
+        return errors, f"referential check: skipped (no {sym_name})"
     defined = frozenset(_SYM_DEF.findall(sym_path.open(encoding="utf-8", newline="").read()))
     claims = [r for rs in splits.values() for r in rs]
 
     frag_jobs: list[tuple[str, Path]] = []
-    asm_dir = root / "build/GFEE01/asm"
+    asm_dir = root / t.asm_dir
     dumpless = not asm_dir.is_dir()
     if not dumpless:
         for path in sorted(asm_dir.glob("auto_*.s")):
@@ -363,16 +379,17 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
         where = ", ".join(f"{f} ({n} refs)" for f, n in sorted(frags.items()))
         errors.append(
             f"stale auto fragment(s) reference {name}, absent from "
-            f"{_SYMBOLS}: {where}\n"
+            f"{sym_name}: {where}\n"
             f"    fix: dtk does not regenerate unchanged fragments on a "
             f"symbol rename (DECISIONS rows 124/135/137/140/147); delete "
-            f"the stale fragment and build/GFEE01/config.json, then re-run "
-            f"configure.py — do not patch dtk's generated files by hand")
+            f"the stale fragment and {t.config_json.as_posix()}, then "
+            f"re-run configure.py — do not patch dtk's generated files by "
+            f"hand")
 
     for name, tus in sorted(missed.items()):
         where = ", ".join(f"{t} ({n} refs)" for t, n in sorted(tus.items()))
         errors.append(
-            f"{_SYMBOLS} has no row for {name}, referenced by claimed .s "
+            f"{sym_name} has no row for {name}, referenced by claimed .s "
             f"TU(s): {where}\n"
             f"    fix: take the label name from the DOL auto disassembly at "
             f"that address, or add the missing row — never guess lbl_ names "
@@ -381,8 +398,8 @@ def referential_check(root: Path, splits: dict, config) -> tuple[list[str], str]
     dt = time.perf_counter() - t0
     if dumpless:
         summary = (f"referential check: auto-fragment join skipped (no "
-                   f"build/GFEE01/asm; dumpless tree), {len(missed)} dangling "
-                   f"in {len(tu_jobs)} claimed .s TUs in {dt:.2f}s")
+                   f"{asm_dir.as_posix()}; dumpless tree), {len(missed)} "
+                   f"dangling in {len(tu_jobs)} claimed .s TUs in {dt:.2f}s")
     else:
         summary = (f"referential check: {len(stale) + len(missed)} dangling "
                    f"references ({len(frag_jobs)} auto fragments, "
@@ -568,18 +585,22 @@ def validate(config, root: Path) -> None:
     total, so an inflated documented_diffs cannot carry the CHECK identity
     half green on a real byte diff (issue #87, DECISIONS row 1074).
     """
+    version = config.version
+    t = target.resolve(version)
     try:
-        splits = read_splits(root / "config/GFEE01/splits.txt")
+        splits = read_splits(root / t.splits)
     except ParseError as e:
         sys.exit(f"configure validation failed (1):\n  {e}")
     try:
-        ann = load_annotations(root)
+        ann = load_annotations(root, version=version)
     except ConfigError as e:
         sys.exit(f"configure validation failed (units.toml):\n  {e}")
     registered = {obj.name for lib in config.libs for obj in lib["objects"]}
     rows = decisions.load(root)
-    errors = (symbols_comment_lines(root) + symbols_grammar_check(root)
-              + config_yml_check(root) + build_sha1_check(root)
+    errors = (symbols_comment_lines(root, version=version)
+              + symbols_grammar_check(root, version=version)
+              + config_yml_check(root, version=version)
+              + build_sha1_check(root, version=version)
               + decisions.full_errors(root, ann, rows))
     for w in decisions.near_dup_warnings(rows):
         print(f"WARNING: {w}")
@@ -593,7 +614,7 @@ def validate(config, root: Path) -> None:
                     f"{n2} {_fmt(r2)}\n    fix: adjust the claim bounds so "
                     f"each region tiles exactly (one owner per byte)")
 
-    autos = auto_regions(root)
+    autos = auto_regions(root, version=version)
     if autos:
         for name, r in all_claims:
             for a in autos:
@@ -629,7 +650,7 @@ def validate(config, root: Path) -> None:
              for name, entry in ann.items() if entry.get("documented_diffs")}
     errors += documented_delta_bound_errors(diffs)
     if diffs:
-        dol_path = _dol_path(root)
+        dol_path = _dol_path(root, version=version)
         if dol_path is not None:
             d = dol.load(dol_path)
             for name, offsets in diffs.items():
@@ -651,12 +672,12 @@ def validate(config, root: Path) -> None:
     # stay unclaimed and cite a real DOL section row (row 167). parse.py
     # owns the range grammar; this owns the configure-time enforcement.
     try:
-        unclaimable = unclaimable_annotations(root)
+        unclaimable = unclaimable_annotations(root, version=version)
     except ConfigError as e:
         sys.exit(f"configure validation failed (units.toml):\n  {e}")
     if unclaimable:
         d = None
-        dol_path = _dol_path(root)
+        dol_path = _dol_path(root, version=version)
         if dol_path is not None:
             d = dol.load(dol_path)
         for name, entry in sorted(unclaimable.items()):
@@ -689,7 +710,8 @@ def validate(config, root: Path) -> None:
     print(cov_summary)
     errors += cov_errors
 
-    ref_errors, ref_summary = referential_check(root, splits, config)
+    ref_errors, ref_summary = referential_check(
+        root, splits, config, version=version)
     print(ref_summary)
     errors += ref_errors
 
