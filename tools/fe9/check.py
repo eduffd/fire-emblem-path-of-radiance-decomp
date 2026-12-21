@@ -585,7 +585,7 @@ def validate(config, root: Path) -> None:
     total, so an inflated documented_diffs cannot carry the CHECK identity
     half green on a real byte diff (issue #87, DECISIONS row 1074).
     """
-    version = config.version
+    version = getattr(config, "version", None)
     t = target.resolve(version)
     try:
         splits = read_splits(root / t.splits)
