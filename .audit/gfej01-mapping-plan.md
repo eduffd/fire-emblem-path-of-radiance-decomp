@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Decision records: DECISIONS rows 3158 (mapping census) and 3159 (first
+Decision records: DECISIONS rows 3162 (mapping census) and 3159 (first
 slice). This lane covers the Japanese GFEJ01 target only; another lane owns
 GFEP01,
 and GFEE01's sealed relink stays untouched. No mass JP source port is

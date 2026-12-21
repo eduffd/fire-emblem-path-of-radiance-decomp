@@ -3908,9 +3908,23 @@ def build_config(args=None) -> ProjectConfig:
         },
     ]
 
-    if config.version == "GFEJ01":
-        # GFEJ01 source-port registrations; GFEE01's library table above stays
-        # untouched and GFEP01 keeps its own lane block.
+    if config.version == "GFEP01":
+        # GFEP01 unit registrations live in their own list so the GFEE01
+        # library table above stays untouched.
+        config.libs = [
+            {
+                "lib": "game",
+                "mw_version": "GC/2.7",
+                "cflags": cflags_game,
+                "progress_category": "game",
+                "objects": [
+                    Object(Matching, "game/fn_800056CC.c"),
+                ],
+            },
+        ]
+    elif config.version == "GFEJ01":
+        # GFEJ01 source-port registrations live in their own list so the
+        # GFEE01 library table above stays untouched.
         config.libs = [
             {
                 "lib": "game",
