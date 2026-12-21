@@ -24,9 +24,8 @@ import sys
 import time
 from pathlib import Path
 
-from tools.fe9 import answer, cli, proc
+from tools.fe9 import answer, cli, proc, target
 from tools.fe9.model.parse import (
-    CHECKFILE_PATH,
     CheckfileError,
     parse_checkfile_text,
     read_checkfile,
@@ -35,8 +34,6 @@ from tools.fe9.model.parse import (
 ROOT = Path(__file__).resolve().parents[2]
 DOL_CHECK = ROOT / ".claude/skills/verify/scripts/dol_check.py"
 DTK = ROOT / "build/tools/dtk"
-BUILD_DOL = ROOT / "build/GFEE01/main.dol"
-CHECK_SHA = ROOT / CHECKFILE_PATH
 EVIDENCE = ROOT / ".verify"
 
 # exit -> (verdict, advice). Checked for completeness by
@@ -59,37 +56,54 @@ def emit(code: int, **extra) -> int:
     return code
 
 
+def _latest_name(t: target.Target) -> str:
+    return ("latest.txt" if t.version == target.DEFAULT_VERSION
+            else f"latest-{t.version}.txt")
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    cli.parser("seal", __doc__.splitlines()[0]).parse_args(argv)
-    if not BUILD_DOL.exists():
-        print(f"refusing to seal: {BUILD_DOL.relative_to(ROOT)} missing: run ninja")
-        return emit(2, reason="build/GFEE01/main.dol missing")
+    ap = cli.parser("seal", __doc__.splitlines()[0])
+    ap.add_argument("-v", "--version", choices=target.VERSIONS,
+                    type=str.upper, default=target.DEFAULT_VERSION,
+                    help="target version (default: GFEE01)")
+    args = ap.parse_args(argv)
+    t = target.resolve(args.version)
+    build_dol = ROOT / t.build_dol
+    check_sha = ROOT / t.checkfile
+    latest_rel = f".verify/{_latest_name(t)}"
+    if not build_dol.exists():
+        print(f"refusing to seal: {build_dol.relative_to(ROOT).as_posix()} missing: run ninja")
+        return emit(2, reason=f"{t.build_dol.as_posix()} missing")
     if not DTK.exists():
         print(f"refusing to seal: dtk missing at {DTK}")
         return emit(2, reason="dtk missing")
 
     print("$ dol_check.py --relink   (seal requires a fresh PASS)")
-    rc, out = proc.sh([sys.executable, DOL_CHECK, "--relink"], cwd=ROOT)
+    check_cmd = [sys.executable, DOL_CHECK, "--relink"]
+    if t.version != target.DEFAULT_VERSION:
+        check_cmd += ["--version", t.version]
+    rc, out = proc.sh(check_cmd, cwd=ROOT)
     if rc != 0:
         print(out)
-        print("refusing to seal: relink verdict FAILED: see .verify/latest.txt")
+        print(f"refusing to seal: relink verdict FAILED: see {latest_rel}")
         return emit(1, reason="relink verdict FAILED")
     pass_line = next((line for line in out.splitlines()
                       if line.startswith("PASS")), "")
     print(f"  {pass_line}")
 
     # Generate the checkfile line with dtk (never hand-format it).
-    tmp = EVIDENCE / ".seal-checkfile.tmp"
+    tmp = EVIDENCE / (".seal-checkfile.tmp" if t.version == target.DEFAULT_VERSION
+                      else f".seal-{t.version}-checkfile.tmp")
     EVIDENCE.mkdir(exist_ok=True)
-    rc, out = proc.sh([DTK, "shasum", "build/GFEE01/main.dol", "-o", tmp], cwd=ROOT)
+    rc, out = proc.sh([DTK, "shasum", t.build_dol.as_posix(), "-o", tmp], cwd=ROOT)
     if rc != 0 or not tmp.exists():
         print(f"refusing to seal: dtk shasum generation failed (exit {rc}): {out}")
         return emit(2, reason="dtk shasum generation failed")
     line = tmp.open(encoding="utf-8", newline="").read()
     tmp.unlink(missing_ok=True)
     try:
-        claim = parse_checkfile_text(line, "dtk shasum output")
+        claim = parse_checkfile_text(line, "dtk shasum output", version=t.version)
     except CheckfileError as e:
         print(f"refusing to seal: dtk shasum produced a checkfile line the "
               f"grammar owner refuses:\n{e}")
@@ -97,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     new_sha = claim.sha
 
     try:
-        current = read_checkfile(ROOT)
+        current = read_checkfile(ROOT, version=t.version)
     except CheckfileError:
         current = None
     if current is not None:
@@ -105,15 +119,15 @@ def main(argv: list[str] | None = None) -> int:
     else:
         # A hand-edited pin has no valid old sha to report; sealing it is
         # the repair.
-        old_sha = "<malformed>" if CHECK_SHA.exists() else "<none>"
+        old_sha = "<malformed>" if check_sha.exists() else "<none>"
     if old_sha == new_sha:
         print(f"already sealed at {new_sha}: nothing to do (build.sha1 unchanged)")
         return emit(0, detail=f"already current at {new_sha}")
-    CHECK_SHA.write_text(line, encoding="utf-8", newline="")
-    print(f"sealed build.sha1: {old_sha} -> {new_sha}  build/GFEE01/main.dol")
+    check_sha.write_text(line, encoding="utf-8", newline="")
+    print(f"sealed build.sha1: {old_sha} -> {new_sha}  {t.build_dol.as_posix()}")
 
     # Belt and braces: the freshly written checkfile must pass dtk's own check.
-    rc, out = proc.sh([DTK, "shasum", "-c", "config/GFEE01/build.sha1"], cwd=ROOT)
+    rc, out = proc.sh([DTK, "shasum", "-c", t.checkfile.as_posix()], cwd=ROOT)
     if rc != 0:
         print(f"POST-SEAL CHECK FAILED (unexpected): {out}")
         return emit(2, reason="post-seal dtk shasum -c failed")
@@ -121,6 +135,8 @@ def main(argv: list[str] | None = None) -> int:
 
     ts = time.strftime("%Y%m%d-%H%M%S")
     today = time.strftime("%Y-%m-%d")
+    seal_name = (f"seal-{ts}.txt" if t.version == target.DEFAULT_VERSION
+                 else f"seal-{t.version}-{ts}.txt")
     row = (f"{today}\tSealed build.sha1 to the relinked DOL sha {new_sha} "
            f"(was {old_sha})\t"
            "build.sha1 pinned the unreachable orig sha, so bare ninja was "
@@ -129,9 +145,9 @@ def main(argv: list[str] | None = None) -> int:
            "so a re-pin is the whole mechanism; seal requires "
            "dol_check --relink PASS first, so the CHECK gate and the verdict "
            "cannot disagree\t"
-           f"evidence .verify/latest.txt + .verify/seal-{ts}.txt; ninja CHECK "
+           f"evidence {latest_rel} + .verify/{seal_name}; ninja CHECK "
            "now fails only on real drift and its message names the fix")
-    (EVIDENCE / f"seal-{ts}.txt").write_text(
+    (EVIDENCE / seal_name).write_text(
         f"seal {time.strftime('%Y-%m-%d %H:%M:%S')}\nrelink PASS: {pass_line}\n"
         f"{old_sha} -> {new_sha}\n\nDECISIONS row (paste; the seal never "
         f"writes DECISIONS.tsv):\n{row}\n", encoding="utf-8", newline="")

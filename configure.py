@@ -23,13 +23,10 @@ from tools.project import (
     generate_build,
     is_windows,
 )
+from tools.fe9.target import VERSIONS, resolve
 
 # Game versions
-DEFAULT_VERSION = 0
-VERSIONS = [
-    "GFEE01",  # 0: GameCube - North America
-    "GFEP01",  # 1: GameCube - Europe
-]
+DEFAULT_VERSION = VERSIONS.index("GFEE01")
 
 parser = argparse.ArgumentParser()
 parser.add_argument(
@@ -135,6 +132,7 @@ def build_config(args=None) -> ProjectConfig:
     config = ProjectConfig()
     config.version = str(args.version)
     version_num = VERSIONS.index(config.version)
+    target = resolve(config.version)
 
     # Apply arguments
     config.build_dir = args.build_dir
@@ -162,8 +160,8 @@ def build_config(args=None) -> ProjectConfig:
     config.wibo_tag = "1.2.0"
 
     # Project
-    config.config_path = Path("config") / config.version / "config.yml"
-    config.check_sha_path = Path("config") / config.version / "build.sha1"
+    config.config_path = target.config_yml
+    config.check_sha_path = target.checkfile
     config.asflags = [
         "-mgekko",
         "--strip-local-absolute",
@@ -182,7 +180,7 @@ def build_config(args=None) -> ProjectConfig:
         # config.ldflags.append("-listclosure") # For Wii linkers
 
     # Use for any additional files that should cause a re-configure when modified
-    config.reconfig_deps = [Path("config") / config.version / "units.toml"]
+    config.reconfig_deps = [target.units]
 
     # Optional numeric ID for decomp.me preset
     # Can be overridden in libraries or objects
