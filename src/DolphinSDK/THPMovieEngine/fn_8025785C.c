@@ -6,6 +6,9 @@
 extern void __cvt_fp2unsigned(void);
 extern u8 lbl_8029F5F8;
 extern u8 lbl_8029F7F8;
+extern unsigned char lbl_8034C110;
+extern float lbl_8036C278;
+extern double lbl_8036C270;
 
 asm void fn_8025785C(void)
 {
@@ -22,13 +25,13 @@ L_8025787c:
 srwi r6, r4, 0x18
 clrlwi r5, r3, 0x18
 cmplw r5, r6
-lfs f2, -0x48e8(r2)
+lfs f2, lbl_8036C278(r0)
 beq L_802578e8
 clrlwi r3, r4, 8
 lis r0, 0x4330
 stw r3, 0xc(r1)
 cmplw r6, r5
-lfd f1, -0x48f0(r2)
+lfd f1, lbl_8036C270(r0)
 stw r0, 8(r1)
 lfd f0, 8(r1)
 fsubs f1, f0, f1
@@ -52,17 +55,17 @@ L_802578e8:
 clrlwi r3, r4, 8
 lis r0, 0x4330
 stw r3, 0x14(r1)
-lfd f1, -0x48f0(r2)
+lfd f1, lbl_8036C270(r0)
 stw r0, 0x10(r1)
 lfd f0, 0x10(r1)
 fsubs f0, f0, f1
 L_80257904:
 lis r0, 0x4330
-lis r3, -0x7fcb
+lis r3, lbl_8034C110@ha
 stw r0, 0x18(r1)
 fmuls f2, f2, f0
-lwz r0, -0x3ef0(r3)
-lfd f1, -0x48f0(r2)
+lwz r0, lbl_8034C110@l(r3)
+lfd f1, lbl_8036C270(r0)
 stw r0, 0x1c(r1)
 lfd f0, 0x18(r1)
 fsubs f0, f0, f1

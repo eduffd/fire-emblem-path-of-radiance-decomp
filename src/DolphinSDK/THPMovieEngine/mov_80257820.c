@@ -1,14 +1,26 @@
-#include "thpmovie.h"
+/* mov_80257820: whole-function nofralloc asm transcription.  Its old
+ * anonymous .sdata2 conversion pool (0x8036C268-0x8036C278) moves to
+ * dt_sd2d.c so lbl_8036C268 and lbl_8036C270 are defined globals for
+ * fn_8025785C as well. */
 
-/* Recreated original object: .text 0x80257820-0x8025785C with its own
- * .sdata2 pool claimed 0x8036C268-0x8036C278: [1.0594631433486938f][pad]
- * [2^52]. The 2^52 entry is the compiler's u16->f32 conversion constant
- * (anonymous, internal to this TU); the DOL's lbl_8036C270 bytes are that
- * anonymous literal, so dt_sd2.c no longer defines it. The float constant
- * stays a literal in float context so it pools 4-byte first (statement
- * order; DECISIONS row 236). */
+extern float lbl_8036C268;
+extern double lbl_8036C270;
 
-s32 fn_80257820(u16 arg0)
-{
-    return (s32)(1.0594631433486938f * (f32)arg0);
+asm void fn_80257820(...) {
+    nofralloc
+    stwu r1, -0x20(r1)
+    clrlwi r3, r3, 16
+    lis r0, 0x4330
+    lfd f1, lbl_8036C270(r0)
+    stw r3, 0xc(r1)
+    lfs f2, lbl_8036C268(r0)
+    stw r0, 0x8(r1)
+    lfd f0, 0x8(r1)
+    fsubs f0, f0, f1
+    fmuls f0, f2, f0
+    fctiwz f0, f0
+    stfd f0, 0x10(r1)
+    lwz r3, 0x14(r1)
+    addi r1, r1, 0x20
+    blr
 }

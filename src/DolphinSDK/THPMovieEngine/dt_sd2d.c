@@ -1,9 +1,12 @@
-/* dt_sd2d.c - THPMovieEngine data absorption: .sdata2 0x8036C278-0x8036C35C (0xE4). Carved out of dt_sd2.c so the converted mov_80257820.c TU can own its anonymous conversion-constant pool at 0x8036C268-0x8036C278 (DECISIONS rows 203/236); layout reproduced with explicit pads. */
+/* dt_sd2d.c - THPMovieEngine data absorption: .sdata2 0x8036C268-0x8036C35C (0xF4). Owns the former mov_80257820.c conversion pool at 0x8036C268-0x8036C278 as named globals (DECISIONS rows 203/236); layout reproduced with explicit pads. */
 
 #pragma force_active on
 
 typedef unsigned char u8;
 
+__declspec(section ".sdata2") u8 lbl_8036C268[4] __attribute__((aligned(4))) = {0x3F,0x87,0x9C,0x7D};
+__declspec(section ".sdata2") u8 gap_8036C26C[4] = {0x00,0x00,0x00,0x00};
+__declspec(section ".sdata2") u8 lbl_8036C270[8] __attribute__((aligned(8))) = {0x43,0x30,0x00,0x00,0x00,0x00,0x00,0x00};
 __declspec(section ".sdata2") u8 lbl_8036C278[4] __attribute__((aligned(4))) = {0x45,0x80,0x00,0x00};
 __declspec(section ".sdata2") u8 gap_8036C27C[4] = {0x00,0x00,0x00,0x00};
 __declspec(section ".sdata2") u8 lbl_8036C280[8] __attribute__((aligned(8))) = {0x40,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
