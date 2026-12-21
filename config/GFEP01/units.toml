@@ -1,0 +1,3 @@
+# config/GFEP01/units.toml
+# Target-specific non-derivable unit facts for the European GFEP01 DOL.
+# dtk owns symbols.txt and splits.txt; cite owns park/wall/attempt state.
