@@ -3908,8 +3908,8 @@ def build_config(args=None) -> ProjectConfig:
         },
     ]
 
-    # GFEP01 builds from dtk-generated split units, not GFEE01's staged sources.
-    if config.version == "GFEP01":
+    # Non-default targets build from dtk-generated split units, not the default's staged sources.
+    if config.version != VERSIONS[DEFAULT_VERSION]:
         config.libs = []
 
 
@@ -3984,8 +3984,8 @@ def build_config(args=None) -> ProjectConfig:
         ],
     }
 
-    # GFEP01 has no staged GFEE01 objects for these repair steps.
-    if config.version == "GFEP01":
+    # Non-default targets have no staged default objects for these repair steps.
+    if config.version != VERSIONS[DEFAULT_VERSION]:
         config.custom_build_steps = {}
 
     return config
