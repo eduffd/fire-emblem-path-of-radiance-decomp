@@ -1,9 +1,8 @@
 """Model fixtures: the typed boundary, proven on live and synthetic inputs.
 
 The language case is the live mistake: configure.py registers
-``MetroTRK/targsupp.c`` with source ``MetroTRK/targsupp.s`` (32B) and
 ``DolphinSDK/GBAKey.s`` with source ``DolphinSDK/GBAKey.c`` (3,304B), so
-a name-suffix classifier puts both on the wrong side of the C/assembly
+a name-suffix classifier puts it on the wrong side of the C/assembly
 predicate. The splits case is the strict grammar: a space-indented row, a
 reversed range, a malformed row, a duplicate header, a row outside a unit,
 and an undeclared section each raise naming the line, while the live tree
@@ -23,10 +22,10 @@ brief's timebox follows the file rather than a prompt.
 
 The measure case pins the class split (an exact code unit, a partial with
 zero matched bytes, a data-only unit, and the unmeasured parked/auto
-cases). The progress case pins the live join's invariants: the predicate
-share is smaller than the DOL objdiff measure because assembly contributes
-matched bytes, the classes sum to the registered units, and the tiling
-delta is the relocated-word difference. The render case pins one labeled
+cases). The progress case pins the live join's invariants: the C/C++
+predicate share never exceeds the DOL objdiff measure (equal once the
+assembly remainder is zero), the classes sum to the registered units, and
+the tiling delta is the relocated-word difference. The render case pins one labeled
 progress block with a basis on every percent. The unit case pins the live
 measure axes: fn_80253F6C is registered, exact 3,988/3,988 bytes, and is
 relink-proven; fn_8025785C is registered, exact 228/228 bytes, and is
@@ -199,23 +198,23 @@ def check_language():
     targ = objs["MetroTRK/targsupp.c"]
     _require(gba.options["source"] == "DolphinSDK/GBAKey.c",
              f"GBAKey.s source {gba.options['source']!r}")
-    _require(targ.options["source"] == "MetroTRK/targsupp.s",
+    _require(targ.options["source"] == "MetroTRK/targsupp.c",
              f"targsupp.c source {targ.options['source']!r}")
     mismatched = {
         name for name, obj in objs.items()
         if PurePosixPath(name).suffix
         != PurePosixPath(obj.options["source"]).suffix
     }
-    _require(mismatched == {"DolphinSDK/GBAKey.s", "MetroTRK/targsupp.c"},
+    _require(mismatched == {"DolphinSDK/GBAKey.s"},
              f"name/source disagreements changed: {sorted(mismatched)}")
     _require(isinstance(parse_source(gba.options["source"]), CSource),
              "GBAKey's .c source is not CSource")
-    _require(isinstance(parse_source(targ.options["source"]), AsmSource),
-             "targsupp's .s source is not AsmSource")
+    _require(isinstance(parse_source(targ.options["source"]), CSource),
+             "targsupp's .c source is not CSource")
     sources = registered_sources(config)
     _require(isinstance(sources["main/DolphinSDK/GBAKey"], CSource),
              "registered source map puts GBAKey in the wrong language")
-    _require(isinstance(sources["main/MetroTRK/targsupp"], AsmSource),
+    _require(isinstance(sources["main/MetroTRK/targsupp"], CSource),
              "registered source map puts targsupp in the wrong language")
 
     splits = read_splits(SPLITS)
@@ -223,8 +222,8 @@ def check_language():
              "GBAKey claim is not 3,304B")
     _require(splits["MetroTRK/targsupp.c"][0].size == 32,
              "targsupp claim is not 32B")
-    return ("2 name/source disagreements classified from the source option: "
-            "GBAKey.s CSource 3,304B, targsupp.c AsmSource 32B")
+    return ("1 name/source disagreement classified from the source option: "
+            "GBAKey.s CSource 3,304B; targsupp.c CSource 32B")
 
 
 VALID_SPLITS = """// dtk-template keeps comment lines in this file
@@ -412,11 +411,15 @@ def check_progress():
     _require(p.predicate.asm_remaining
              == p.dol.whole - p.predicate.source_matched,
              "assembly remainder is not DOL minus C/C++ matched")
-    _require(p.predicate.source_matched < p.dol.part,
-             "assembly contributes matched bytes: the predicate share must "
-             "be smaller than the DOL objdiff measure")
-    _require(p.predicate.percent < p.dol.percent,
-             "predicate share reused the DOL objdiff percent")
+    _require(p.predicate.source_matched <= p.dol.part,
+             "C/C++ predicate matched bytes exceed the DOL objdiff measure")
+    _require(p.predicate.percent <= p.dol.percent,
+             "predicate share exceeds the DOL objdiff percent")
+    _require((p.dol.part - p.predicate.source_matched)
+             == (p.dol.whole - p.predicate.source_matched)
+             - p.predicate.asm_remaining,
+             "DOL minus predicate does not split into assembly matched and "
+             "assembly remainder")
     _require(p.classes.unmeasured == 0,
              "a registered unit has no measure")
     _require(p.classes.exact and p.classes.data_only,

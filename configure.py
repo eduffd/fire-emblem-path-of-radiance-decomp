@@ -3468,7 +3468,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "MetroTRK/flush_cache.c"),
                 Object(Matching, "MetroTRK/mem_TRK.c"),
                 Object(Matching, "MetroTRK/targimpl.c"),
-                Object(Matching, "MetroTRK/targsupp.c", source="MetroTRK/targsupp.s"),
+                Object(Matching, "MetroTRK/targsupp.c"),
                 Object(Matching, "MetroTRK/mpc_7xx_603e.c"),
                 Object(Matching, "MetroTRK/dolphin_trk.c"),
                 Object(Matching, "MetroTRK/main_TRK.c"),
@@ -3952,6 +3952,11 @@ def build_config(args=None) -> ProjectConfig:
             "command": "$python -m tools.fe9.reloc_insert $in $out $sites",
             "description": "RELOC $out",
         },
+        {
+            "name": "section_align",
+            "command": "$python -m tools.fe9.section_align $in $out $section $align",
+            "description": "ALIGN $out",
+        },
     ]
     config.custom_build_steps = {
         "post-compile": [
@@ -3966,6 +3971,12 @@ def build_config(args=None) -> ProjectConfig:
                 "rule": "reloc_insert",
                 "inputs": build_out / "src" / "game" / "monster_80097AB4.o",
                 "variables": {"sites": "0x532:lbl_803120C0:R_PPC_ADDR16_LO"},
+            },
+            {
+                "outputs": build_out / "src" / "MetroTRK" / "targsupp.align16",
+                "rule": "section_align",
+                "inputs": build_out / "src" / "MetroTRK" / "targsupp.o",
+                "variables": {"section": ".text", "align": "16"},
             },
         ],
     }

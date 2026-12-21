@@ -1,10 +1,10 @@
 """The language owner: configure.py's source option, never the object name.
 
-Two live registrations disagree with their names: ``MetroTRK/targsupp.c``
-is built from ``MetroTRK/targsupp.s`` (32B) and ``DolphinSDK/GBAKey.s``
+One live registration disagrees with its name: ``DolphinSDK/GBAKey.s``
 is built from ``DolphinSDK/GBAKey.c`` (3,304B). A name-suffix classifier
-puts both on the wrong side of the C/assembly predicate (configure.py
-lines 1383 and 1834; DECISIONS rows 76/200).
+puts it on the wrong side of the C/assembly predicate (DECISIONS row 76).
+``MetroTRK/targsupp.c`` is now a source-matching C registration (row 200
+park superseded).
 """
 from dataclasses import dataclass
 from enum import Enum
