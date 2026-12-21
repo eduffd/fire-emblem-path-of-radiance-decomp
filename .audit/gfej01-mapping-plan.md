@@ -2,8 +2,9 @@
 
 ## Scope and status
 
-Decision record: DECISIONS row 3158. This lane covers the Japanese GFEJ01
-target only; another lane owns GFEP01,
+Decision records: DECISIONS rows 3158 (mapping census) and 3159 (first
+slice). This lane covers the Japanese GFEJ01 target only; another lane owns
+GFEP01,
 and GFEE01's sealed relink stays untouched. No mass JP source port is
 claimed. This plan records the measured GFEE01↔GFEJ01 function mapping,
 the method chosen from prototypes, and the first byte-verified proof slice.
@@ -104,8 +105,10 @@ build with `configure.py -v GFEJ01 && ninja build/GFEJ01/main.dol`, and
 accept only on `dol_check.py --version GFEJ01 --relink` PASS with the pin
 unchanged. The JP and EU lanes both touch `configure.py` for their own
 per-version registration block; keep that edit minimal and coordinate the
-shared hunk. Reuse-versus-fresh-transcription evidence from a symbol-bearing
-sample is recorded separately in the slice report.
+shared hunk. The slice landed with `dol_check.py --version GFEJ01 --relink` PASS
+(0 differing bytes of `0x2A40A0`, pin unchanged) and GFEE01 regression
+PASS. Reuse-versus-fresh-transcription evidence from a symbol-bearing
+sample is recorded in `.audit/gfej01-slice-report.md`.
 
 ## Honest negatives
 
