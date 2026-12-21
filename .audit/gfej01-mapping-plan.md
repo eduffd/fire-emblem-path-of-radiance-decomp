@@ -2,10 +2,9 @@
 
 ## Scope and status
 
-Decision records: DECISIONS rows 3162 (mapping census) and 3159 (first
+Decision records: DECISIONS rows 3162 (mapping census) and 3163 (first
 slice). This lane covers the Japanese GFEJ01 target only; another lane owns
-GFEP01,
-and GFEE01's sealed relink stays untouched. No mass JP source port is
+GFEP01, and GFEE01's sealed relink stays untouched. No mass JP source port is
 claimed. This plan records the measured GFEE01↔GFEJ01 function mapping,
 the method chosen from prototypes, and the first byte-verified proof slice.
 
