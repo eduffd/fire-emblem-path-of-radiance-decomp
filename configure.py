@@ -28,6 +28,7 @@ from tools.project import (
 DEFAULT_VERSION = 0
 VERSIONS = [
     "GFEE01",  # 0: GameCube - North America
+    "GFEP01",  # 1: GameCube - Europe
 ]
 
 parser = argparse.ArgumentParser()
@@ -3909,6 +3910,10 @@ def build_config(args=None) -> ProjectConfig:
         },
     ]
 
+    # GFEP01 builds from dtk-generated split units, not GFEE01's staged sources.
+    if config.version == "GFEP01":
+        config.libs = []
+
 
     # Optional callback to adjust link order. This can be used to add, remove, or reorder objects.
     # This is called once per module, with the module ID and the current link order.
@@ -3980,6 +3985,10 @@ def build_config(args=None) -> ProjectConfig:
             },
         ],
     }
+
+    # GFEP01 has no staged GFEE01 objects for these repair steps.
+    if config.version == "GFEP01":
+        config.custom_build_steps = {}
 
     return config
 
