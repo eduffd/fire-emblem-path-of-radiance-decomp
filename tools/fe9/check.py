@@ -176,12 +176,13 @@ def checkfile_text_errors(text: str,
     except CheckfileError as e:
         return [str(e)]
     pin_name = t.checkfile.as_posix()
+    flag = t.version_args
     errors = []
     if claim.sha == _ZERO_SHA:
         errors.append(
             f"{pin_name} pins 40 zeros, a sha1 no linked DOL has "
-            f"ever had\n    fix: dol_check.py --relink; if PASS, re-seal "
-            f"(python3 -m tools.fe9.seal)")
+            f"ever had\n    fix: dol_check.py --relink{flag}; if PASS, "
+            f"re-seal (python3 -m tools.fe9.seal{flag})")
     for dead in dead_values:
         if claim.sha == dead and claim.sha != _ZERO_SHA:
             errors.append(
@@ -189,8 +190,8 @@ def checkfile_text_errors(text: str,
                 f"own sha. A relink can never produce it. The linker "
                 f"emits the loaded image; the disc's tail after it is not "
                 f"linker output (class L, DECISIONS row 84)\n"
-                f"    fix: dol_check.py --relink; if PASS, re-seal "
-                f"(python3 -m tools.fe9.seal)")
+                f"    fix: dol_check.py --relink{flag}; if PASS, re-seal "
+                f"(python3 -m tools.fe9.seal{flag})")
     return errors
 
 
@@ -204,10 +205,11 @@ def build_sha1_check(root: Path, version: str | None = None) -> list[str]:
     t = target.resolve(version)
     path = root / t.checkfile
     if not path.exists():
+        flag = t.version_args
         return [
             f"{t.checkfile.as_posix()}: missing\n    fix: the CHECK edge "
-            f"needs the seal; dol_check.py --relink; if PASS, re-seal "
-            f"(python3 -m tools.fe9.seal)"]
+            f"needs the seal; dol_check.py --relink{flag}; if PASS, "
+            f"re-seal (python3 -m tools.fe9.seal{flag})"]
     try:
         yml = read_config_yml(root, version=t.version)
     except ConfigError:
@@ -330,8 +332,7 @@ def referential_check(root: Path, splits: dict, config,
     regenerate unchanged fragments on a symbol rename, DECISIONS rows
     137/148/150/153/160) and guessed sda21/sbss label names (row 173's
     mov_80250A74 class) at edit time in ~0.05s, not at link time."""
-    if version is None:
-        version = getattr(config, "version", None)
+    version = version if version is not None else config.version
     t = target.resolve(version)
     sym_name = t.symbols.as_posix()
     errors: list[str] = []
@@ -585,7 +586,7 @@ def validate(config, root: Path) -> None:
     total, so an inflated documented_diffs cannot carry the CHECK identity
     half green on a real byte diff (issue #87, DECISIONS row 1074).
     """
-    version = getattr(config, "version", None)
+    version = config.version
     t = target.resolve(version)
     try:
         splits = read_splits(root / t.splits)

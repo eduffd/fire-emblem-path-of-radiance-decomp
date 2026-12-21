@@ -79,7 +79,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"refusing to seal: dtk missing at {DTK}")
         return emit(2, reason="dtk missing")
 
-    print("$ dol_check.py --relink   (seal requires a fresh PASS)")
+    print(f"$ dol_check.py --relink{t.version_args}   "
+          f"(seal requires a fresh PASS)")
     check_cmd = [sys.executable, DOL_CHECK, "--relink"]
     if t.version != target.DEFAULT_VERSION:
         check_cmd += ["--version", t.version]
@@ -137,14 +138,20 @@ def main(argv: list[str] | None = None) -> int:
     today = time.strftime("%Y-%m-%d")
     seal_name = (f"seal-{ts}.txt" if t.version == target.DEFAULT_VERSION
                  else f"seal-{t.version}-{ts}.txt")
-    row = (f"{today}\tSealed build.sha1 to the relinked DOL sha {new_sha} "
-           f"(was {old_sha})\t"
-           "build.sha1 pinned the unreachable orig sha, so bare ninja was "
+    why = ("build.sha1 pinned the unreachable orig sha, so bare ninja was "
            "structurally red and its failure was misread (class L); dtk "
            "shasum -c verified as a plain SHA-1 compare (non-DOL file passes), "
            "so a re-pin is the whole mechanism; seal requires "
            "dol_check --relink PASS first, so the CHECK gate and the verdict "
-           "cannot disagree\t"
+           "cannot disagree")
+    if t.version != target.DEFAULT_VERSION:
+        why = (f"{t.checkfile.as_posix()} sealed the relinked "
+               f"{t.build_dol.as_posix()} after a fresh dol_check "
+               f"--relink --version {t.version} PASS; dtk shasum -c "
+               "verified as a plain SHA-1 compare; the seal is the whole "
+               "mechanism")
+    row = (f"{today}\tSealed build.sha1 to the relinked DOL sha {new_sha} "
+           f"(was {old_sha})\t{why}\t"
            f"evidence {latest_rel} + .verify/{seal_name}; ninja CHECK "
            "now fails only on real drift and its message names the fix")
     (EVIDENCE / seal_name).write_text(

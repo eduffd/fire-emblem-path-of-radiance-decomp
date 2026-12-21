@@ -456,8 +456,8 @@ class Checkfile:
         if not _CHECKFILE_SHA.fullmatch(self.sha):
             raise CheckfileError(
                 f"checkfile sha {self.sha!r} is not 40 lowercase hex "
-                f"characters\n    fix: only python3 -m tools.fe9.seal "
-                f"writes {t.checkfile.as_posix()}")
+                f"characters\n    fix: only python3 -m tools.fe9.seal"
+                f"{t.version_args} writes {t.checkfile.as_posix()}")
         if self.path != t.checkfile_target:
             raise CheckfileError(
                 f"checkfile path {self.path!r} is not {t.checkfile_target!r}"
@@ -487,19 +487,21 @@ def parse_checkfile_text(text: str,
             raise CheckfileError(
                 f"{origin}:{i}: second checkfile line (the first is at "
                 f"line {claim[0]})\n    fix: the checkfile carries one "
-                f"line; only python3 -m tools.fe9.seal writes it")
+                f"line; only python3 -m tools.fe9.seal{t.version_args} "
+                f"writes it")
         claim = (i, line)
     if claim is None:
         raise CheckfileError(
             f"{origin}: no checkfile line\n    fix: restore the seal; only "
-            f"python3 -m tools.fe9.seal writes {t.checkfile.as_posix()}, after a "
-            f"fresh dol_check.py --relink PASS")
+            f"python3 -m tools.fe9.seal{t.version_args} writes "
+            f"{t.checkfile.as_posix()}, after a fresh "
+            f"dol_check.py --relink{t.version_args} PASS")
     i, line = claim
     m = _CHECKFILE_LINE.match(line)
     if not m:
         raise CheckfileError(
             f"{origin}:{i}: {line!r} is not '<sha1>  <path>'\n    fix: "
-            f"restore the seal (python3 -m tools.fe9.seal)")
+            f"restore the seal (python3 -m tools.fe9.seal{t.version_args})")
     sha, sep, path = m.groups()
     if sep != "  ":
         raise CheckfileError(
@@ -509,12 +511,12 @@ def parse_checkfile_text(text: str,
         raise CheckfileError(
             f"{origin}:{i}: sha1 {sha!r} is not lowercase\n    fix: dtk "
             f"shasum prints lowercase; restore the seal "
-            f"(python3 -m tools.fe9.seal)")
+            f"(python3 -m tools.fe9.seal{t.version_args})")
     if not _CHECKFILE_SHA.fullmatch(sha):
         raise CheckfileError(
             f"{origin}:{i}: sha1 {sha!r} is not 40 lowercase hex "
             f"characters\n    fix: restore the seal "
-            f"(python3 -m tools.fe9.seal)")
+            f"(python3 -m tools.fe9.seal{t.version_args})")
     if path != t.checkfile_target:
         raise CheckfileError(
             f"{origin}:{i}: path {path!r} is not {t.checkfile_target!r}\n"

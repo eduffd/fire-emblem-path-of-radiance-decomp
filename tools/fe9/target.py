@@ -63,6 +63,13 @@ class Target:
     def checkfile_target(self) -> str:
         return self.build_dol.as_posix()
 
+    @property
+    def version_args(self) -> str:
+        """CLI suffix for target commands; empty for the GFEE01 default."""
+        if self.version == DEFAULT_VERSION:
+            return ""
+        return f" --version {self.version}"
+
 
 TARGETS = {
     "GFEE01": Target("GFEE01", "6c03eb837fdd77c3382e899a532d3225604f0005"),

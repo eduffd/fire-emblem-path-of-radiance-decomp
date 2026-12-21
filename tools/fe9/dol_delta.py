@@ -23,6 +23,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -312,6 +313,77 @@ def compare_symbols(inp_a: DolInput, inp_b: DolInput,
     }
 
 
+def _mapped_function_blobs(inp: DolInput, recs: list[FunctionSymbol]
+                           ) -> tuple[list[tuple[FunctionSymbol, bytes, bytes]],
+                                      list[str]]:
+    mapped = []
+    problems = []
+    for rec in recs:
+        off, problem = _locate_symbol(inp.data, inp.dol, rec)
+        if problem is None:
+            blob = inp.data[off:off + rec.size]
+            mapped.append((rec, blob, hashlib.sha256(blob).digest()))
+        else:
+            problems.append(f"{rec.section}:0x{rec.vma:X} line {rec.line}: "
+                            f"{problem}")
+    return mapped, problems
+
+
+def compare_function_content(inp_a: DolInput, inp_b: DolInput,
+                             symbols_a: Path, symbols_b: Path) -> dict:
+    """Compare function body content across shifted addresses by SHA-256."""
+    funcs_a = load_functions(symbols_a)
+    funcs_b = load_functions(symbols_b)
+    mapped_a, problems_a = _mapped_function_blobs(inp_a, funcs_a)
+    mapped_b, problems_b = _mapped_function_blobs(inp_b, funcs_b)
+    hashes_a = Counter(digest for _, _, digest in mapped_a)
+    hashes_b = Counter(digest for _, _, digest in mapped_b)
+    common = set(hashes_a) & set(hashes_b)
+    matched_a = sum(hashes_a[h] for h in common)
+    matched_b = sum(hashes_b[h] for h in common)
+    matched_bytes_a = sum(rec.size for rec, _, digest in mapped_a
+                          if digest in common)
+    matched_bytes_b = sum(rec.size for rec, _, digest in mapped_b
+                          if digest in common)
+    b_at = {(rec.section, rec.vma): (rec, blob)
+            for rec, blob, _ in mapped_b}
+    same_vma_pairs = same_vma_same_size = same_vma_exact = 0
+    for rec, blob, _ in mapped_a:
+        other = b_at.get((rec.section, rec.vma))
+        if other is None:
+            continue
+        same_vma_pairs += 1
+        other_rec, other_blob = other
+        if other_rec.size == rec.size:
+            same_vma_same_size += 1
+            if other_blob == blob:
+                same_vma_exact += 1
+    return {
+        "path_a": str(symbols_a),
+        "path_b": str(symbols_b),
+        "function_rows_a": len(funcs_a),
+        "function_rows_b": len(funcs_b),
+        "function_names_a": len({rec.name for rec in funcs_a}),
+        "function_names_b": len({rec.name for rec in funcs_b}),
+        "mapped_functions_a": len(mapped_a),
+        "mapped_functions_b": len(mapped_b),
+        "unmapped_functions_a": len(problems_a),
+        "unmapped_functions_b": len(problems_b),
+        "function_bytes_a": sum(rec.size for rec, _, _ in mapped_a),
+        "function_bytes_b": sum(rec.size for rec, _, _ in mapped_b),
+        "shared_unique_blobs": len(common),
+        "matched_functions_a": matched_a,
+        "matched_functions_b": matched_b,
+        "unmatched_functions_a": len(mapped_a) - matched_a,
+        "unmatched_functions_b": len(mapped_b) - matched_b,
+        "matched_bytes_a": matched_bytes_a,
+        "matched_bytes_b": matched_bytes_b,
+        "same_vma_pairs": same_vma_pairs,
+        "same_vma_same_size_pairs": same_vma_same_size,
+        "same_vma_exact_pairs": same_vma_exact,
+    }
+
+
 def _dol_meta(inp: DolInput) -> dict:
     return {
         "path": inp.path,
@@ -331,7 +403,8 @@ def _section_meta(row: dol.Section | None) -> dict | None:
 
 
 def build_report(inp_a: DolInput, inp_b: DolInput,
-                 symbols: dict | None) -> dict:
+                 symbols: dict | None,
+                 function_content: dict | None = None) -> dict:
     header_equal = (
         inp_a.dol.sections == inp_b.dol.sections
         and inp_a.dol.bss_addr == inp_b.dol.bss_addr
@@ -361,6 +434,7 @@ def build_report(inp_a: DolInput, inp_b: DolInput,
         "header_equal": header_equal,
         "sections": sections,
         "symbols": symbols,
+        "function_content": function_content,
     }
 
 
@@ -455,6 +529,26 @@ def render_text(report: dict) -> str:
                 lines.append(f"  {key}_entries:")
             for entry in shown:
                 lines.append(f"    {_fmt_symbol_entry(entry)}")
+    content = report["function_content"]
+    if content is not None:
+        lines.append(
+            f"function_content: rows={content['function_rows_a']}/"
+            f"{content['function_rows_b']} names={content['function_names_a']}/"
+            f"{content['function_names_b']} bytes={content['function_bytes_a']}/"
+            f"{content['function_bytes_b']} shared_blobs="
+            f"{content['shared_unique_blobs']}")
+        lines.append(
+            f"function_match: a={content['matched_functions_a']}/"
+            f"{content['mapped_functions_a']} b={content['matched_functions_b']}/"
+            f"{content['mapped_functions_b']} unmatched_a="
+            f"{content['unmatched_functions_a']} unmatched_b="
+            f"{content['unmatched_functions_b']} matched_bytes_a="
+            f"{content['matched_bytes_a']} matched_bytes_b="
+            f"{content['matched_bytes_b']}")
+        lines.append(
+            f"same_vma: pairs={content['same_vma_pairs']} same_size="
+            f"{content['same_vma_same_size_pairs']} exact="
+            f"{content['same_vma_exact_pairs']}")
     return "\n".join(lines)
 
 
@@ -478,13 +572,16 @@ def main(argv=None) -> int:
         inp_a = load_dol(args.dol_a)
         inp_b = load_dol(args.dol_b)
         symbols = None
+        function_content = None
         if args.symbols_a is not None:
             symbols = compare_symbols(inp_a, inp_b,
                                       args.symbols_a, args.symbols_b)
+            function_content = compare_function_content(
+                inp_a, inp_b, args.symbols_a, args.symbols_b)
     except DolDeltaError as e:
         print(f"dol_delta: {e}", file=sys.stderr)
         return 1
-    report = build_report(inp_a, inp_b, symbols)
+    report = build_report(inp_a, inp_b, symbols, function_content)
     print(json.dumps(report, indent=1, sort_keys=True) if args.json
           else render_text(report))
     return 0

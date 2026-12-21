@@ -400,7 +400,7 @@ def _validate_verdict(mod, root):
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
-            mod.validate(SimpleNamespace(libs=[]), root)
+            mod.validate(SimpleNamespace(libs=[], version="GFEE01"), root)
         return False, ""
     except SystemExit as e:
         return True, str(e)
