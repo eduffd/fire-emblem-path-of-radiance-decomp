@@ -2185,7 +2185,7 @@ game/gutil_8006F54C.c:
 game/fn_800703D4.c:
 	.text       start:0x800703D4 end:0x800703DC
 
-game/gutil_800703DC.s:
+game/gutil_800703DC.c:
 	.text       start:0x800703DC end:0x80070EDC
 
 game/fn_80070EDC.c:
@@ -2783,7 +2783,7 @@ game/monster_80097740.c:
 game/80097970_band.c:
 	.text       start:0x80097970 end:0x80097AB4
 
-game/monster_80097AB4.s:
+game/monster_80097AB4.c:
 	.text       start:0x80097AB4 end:0x80098094
 
 game/80098094_band.c:

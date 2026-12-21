@@ -698,7 +698,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/gutil_80069F04_band4.c"),
                 Object(Matching, "game/gutil_8006F54C.c"),
                 Object(Matching, "game/fn_800703D4.c"),
-                Object(Matching, "game/gutil_800703DC.s"),
+                Object(Matching, "game/gutil_800703DC.c"),
                 Object(Matching, "game/fn_80070EDC.c"),
                 Object(Matching, "game/gutil_80070EE0.c"),
                 Object(Matching, "game/fn_80072088.c"),
@@ -890,7 +890,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/monster_80096C78.c"),
                 Object(Matching, "game/monster_80097740.c"),
                 Object(Matching, "game/80097970_band.c"),
-                Object(Matching, "game/monster_80097AB4.s"),
+                Object(Matching, "game/monster_80097AB4.c"),
                 Object(Matching, "game/80098094_band.c"),
                 Object(Matching, "game/monster_8009822C.c"),
                 Object(Matching, "game/800984FC_band.c"),
@@ -3941,6 +3941,34 @@ def build_config(args=None) -> ProjectConfig:
         # Default is "functionRelocDiffs=none", which is most lenient
         # "--config functionRelocDiffs=data_value",
     ]
+
+    # addic./addic symbol operand wall (mwcc inline assembler table type i):
+    # the whole-unit C transcriptions write the numeric low-16 word and
+    # tools/fe9/reloc_insert.py adds the missing ADDR16_LO relocs post-compile.
+    build_out = config.out_path()
+    config.custom_build_rules = [
+        {
+            "name": "reloc_insert",
+            "command": "$python -m tools.fe9.reloc_insert $in $out $sites",
+            "description": "RELOC $out",
+        },
+    ]
+    config.custom_build_steps = {
+        "post-compile": [
+            {
+                "outputs": build_out / "src" / "game" / "gutil_800703DC.reloc",
+                "rule": "reloc_insert",
+                "inputs": build_out / "src" / "game" / "gutil_800703DC.o",
+                "variables": {"sites": "0x6de:lbl_80330EAC:R_PPC_ADDR16_LO,0xa7e:lbl_80330EAC:R_PPC_ADDR16_LO"},
+            },
+            {
+                "outputs": build_out / "src" / "game" / "monster_80097AB4.reloc",
+                "rule": "reloc_insert",
+                "inputs": build_out / "src" / "game" / "monster_80097AB4.o",
+                "variables": {"sites": "0x532:lbl_803120C0:R_PPC_ADDR16_LO"},
+            },
+        ],
+    }
 
     return config
 
