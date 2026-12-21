@@ -402,7 +402,7 @@ asm void fn_8002FA54(...) {
     lwz r3, 0x0(r3)
     bl fn_8002BD44
     lis r3, lbl_802EF4E0@ha
-    lwzu r0, 0xf4e0(r3)
+    lwzu r0, lbl_802EF4E0@l(r3)
     cmpwi r0, 0x0
     beq L8002FAA0
     li r4, 0x0
@@ -2835,7 +2835,7 @@ asm void fn_80031DF8(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    lwzu r3, 0xf4c8(r4)
+    lwzu r3, lbl_802EF4C8@l(r4)
     lbz r4, 0xa(r4)
     bl fn_8002C194
     lbz r0, lbl_80367264(r0)
