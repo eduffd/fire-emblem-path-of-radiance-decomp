@@ -55,7 +55,7 @@ This is not a game reimplementation, a mod platform, or a patch tool; it reconst
 It holds no game assets; a contributor supplies their own dump, and the dump is never committed.
 The scrambled file system and data files of the disc are outside this contract; the DOL is the owned surface.
 It is not a general decomp framework; the tooling serves the GFEE01, GFEP01, and GFEJ01 DOL targets and stays in its tree.
-The GFEP01 and GFEJ01 targets cover configuration, clean relink, and seal. Their full source decompilations and the broader workflow generalization wait for review of the measured delta plans.
+The GFEP01 target has started its C source port after the measured delta review, with one relink-verified shared-source slice and a per-function reuse map. GFEJ01 still covers configuration, clean relink, and seal only. Full source decompilations for both and broader workflow generalization remain open.
 It is not a product and has no release; the trail of decisions, lessons, and verdict trailers is the second artifact, kept as carefully as the source.
 
 A change aligns when it lands behind a relink PASS, replaces a hand-act with a tool that owns its fact, records a measured negative with its mechanism, keeps a surface usable by an agent with no prior context, or deletes a duplicate or lying surface.
