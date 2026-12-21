@@ -489,7 +489,7 @@ game/fn_800163F8.c:
 game/fn_80016498.c:
 	.text       start:0x80016498 end:0x80016538
 
-game/main_80016538.s:
+game/main_80016538.c:
 	.text       start:0x80016538 end:0x800167E4
 
 game/fn_800167E4.c:

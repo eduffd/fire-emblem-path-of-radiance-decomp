@@ -719,15 +719,15 @@ def check_policy():
         from tools.fe9.porcelain import state as state_verb
         from tools.fe9 import status
 
-        o = state_verb.resolve(REPO, "game/main_80016538.s")
+        o = state_verb.resolve(REPO, "game/data_802832E0_mid.s")
         unit = o if o["kind"] == "unit" else None
         live = dispatch_brief(o["unit"], state_verb._figures(o, {}),
                               status.render_unit(unit), p, routes)
-        for needle in ("684 B (0x2AC)", "row 465", p.acceptance,
+        for needle in ("2396 B (0x95C)", "row 2240", p.acceptance,
                        p.forbidden[0], "90 minutes", "cap 7",
                        "http://127.0.0.1:1"):
             _require(needle in live,
-                     f"live brief for main_80016538 lacks {needle!r}")
+                     f"live brief for data_802832E0_mid lacks {needle!r}")
 
     brief = dispatch_brief("game/probe.s", "FIG-PROBE", None, p, None)
     _require(brief_sections(brief) == set(BRIEF_SECTIONS),

@@ -147,7 +147,7 @@ def _state_state_fields_case(tmp: Path) -> tuple[bool, str]:
 
 
 def _state_resolve_case(tmp: Path) -> tuple[bool, str]:
-    p = state.resolve(REPO, "game/main_80016538.s")
+    p = state.resolve(REPO, "game/data_802832E0_mid.s")
     if p.get("kind") != "unit" or p.get("claim") != "parked":
         return False, (f"RED  state-resolve: live unit misresolved: "
                        f"{p.get('claim')}")

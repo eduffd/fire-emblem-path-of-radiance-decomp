@@ -136,14 +136,6 @@ range = ".text 0x80267A7C-0x80267A80"
 reason = "not claimable and needs no claim: 4B of zeros after GBAKey's final blr (0x80267A7C is 0x4e800020), DOL section-alignment padding that ends .text at the 0x20-aligned 0x80267A80; no dtk auto fragment owns it and a TU cannot claim bytes with no owning object fragment"
 evidence = "DECISIONS row 169 (documented as the last of 5 unclaimed ranges, bounded by row 158 GBAKey end 0x80267A7C and the row-17 cpp .ctors claim at 0x80267A80); DOL bytes read 00000000"
 
-# Row 575's fourteenth deep-park guard re-entered structurally after a
-# wave-19 re-dispatch closed the flag axis: no untried source-shape or
-# opt-level axis remains on this machine for this pair.
-["game/main_80016538.s"]
-status = "parked"
-reason = "fn_80016538 (240B) + fn_80016628 (444B), 684B/171w whole-fragment flip: the row-575 DEEP-PARK GUARD (fourteenth) stands; re-running the banked row-567 control reproduced the ceiling with zero drift (residue 12+36 of 48 words pure colour permutation, sizes exact, instruction order exact); NEW (row 619): the opt-level axis is measured DEAD two-sided - -O3,p structurally worse (prologue reschedule, per-use address remat replacing CSE @ha-sharing), -O2,p sizes blow up; vintage side byte-closed (.comment 0x0b GC/2.7). Future retries need dtk-side capability or original-build forensics, not dispatches"
-evidence = "DECISIONS rows 567, 574, 575, 619"
-
 ["game/data_802832E0_mid.s"]
 status = "parked"
 reason = "data-only unit: report.json gives a single .data section (0x802837AC-0x80284108, 2,396B), zero functions and no total_code, so a conversion pays 0B of the code predicate; skipped, not converted, per FIED-17-auto disposition (commit 836ebab9); splits-family neighbours are registered .s data claims"
