@@ -17,6 +17,7 @@ default GFEE01 target; .verify/dol-check-<version>-<timestamp>.txt and
 """
 import argparse
 import hashlib
+import os
 import subprocess
 import sys
 import time
@@ -24,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
-from tools.fe9 import dol, report, target  # noqa: E402 (repo root, not a default sys.path entry)
+from tools.fe9 import check, dol, report, target  # noqa: E402
 from tools.fe9.model import unit  # noqa: E402
 from tools.fe9.model.claim import Disposition  # noqa: E402
 from tools.fe9.model.measure import (  # noqa: E402
@@ -54,7 +55,7 @@ def sha1(path):
     return hashlib.sha1(path.read_bytes()).hexdigest()
 
 
-def doctor(out, t=None):
+def doctor(out, t=None, require_build=True):
     t = t or target.DEFAULT
     orig = ROOT / t.orig_dol
     build = ROOT / t.build_dol
@@ -69,7 +70,7 @@ def doctor(out, t=None):
         ok &= same
         out.append(f"{'ok' if same else 'FAIL'} orig DOL sha1 {s}"
                    + ("" if same else f" (expected {t.dump_sha})"))
-    entries = [("build DOL", build)]
+    entries = [("build DOL", build)] if require_build else []
     if t.version == target.DEFAULT_VERSION:
         entries.append(("report.json", report_path))
     entries += [("dtk", ROOT / "build/tools/dtk"),
@@ -213,11 +214,15 @@ def report_summary(out, t=None):
 
 def relink(out, t=None):
     t = t or target.DEFAULT
+    env = None
+    if not (ROOT / t.checkfile).exists():
+        env = os.environ.copy()
+        env[check.RELINK_BOOTSTRAP_ENV] = t.version
     for cmd in (["rm", "-f", str(ROOT / t.config_json)],
                 ["ninja", "-C", str(ROOT), t.config_json.as_posix()],
                 ["ninja", "-C", str(ROOT), t.build_dol.as_posix()]):
         out.append(f"$ {' '.join(cmd)}")
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
         if r.stdout.strip():
             out.append(r.stdout.strip())
         if r.stderr.strip():
@@ -246,7 +251,7 @@ def main():
 
     out = [f"dol_check {time.strftime('%Y-%m-%d %H:%M:%S')} "
            f"({'doctor' if args.doctor else 'relink' if args.relink else 'fast'})"]
-    code = doctor(out, t)
+    code = doctor(out, t, require_build=not args.relink)
     if args.doctor or code != 0:
         pass
     elif args.relink and not relink(out, t):

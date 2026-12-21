@@ -1,0 +1,3 @@
+# config/GFEJ01/units.toml
+# Target-specific non-derivable unit facts for the Japanese GFEJ01 DOL.
+# dtk owns symbols.txt and splits.txt; cite owns park/wall/attempt state.

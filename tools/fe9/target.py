@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_VERSION = "GFEE01"
-VERSIONS = ("GFEE01", "GFEP01")
+VERSIONS = ("GFEE01", "GFEP01", "GFEJ01")
 
 
 @dataclass(frozen=True)
@@ -74,6 +74,7 @@ class Target:
 TARGETS = {
     "GFEE01": Target("GFEE01", "6c03eb837fdd77c3382e899a532d3225604f0005"),
     "GFEP01": Target("GFEP01", "b3047fd669d35319e3ae72cef330cc8c64e508d1"),
+    "GFEJ01": Target("GFEJ01", "3c8ec6a661fde43f7ea694a79b009112fbade031"),
 }
 DEFAULT = TARGETS[DEFAULT_VERSION]
 

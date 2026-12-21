@@ -1,0 +1,9 @@
+# Fire Emblem: Path of Radiance (Japan) - GFEJ01
+# See config.example.yml in the dtk-template repository for documentation.
+object_base: orig/GFEJ01
+object: sys/main.dol
+hash: 3c8ec6a661fde43f7ea694a79b009112fbade031
+symbols: config/GFEJ01/symbols.txt
+splits: config/GFEJ01/splits.txt
+# GC linker version to refine once analysis identifies the CodeWarrior link order.
+mw_comment_version: 11
