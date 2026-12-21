@@ -6,11 +6,6 @@
 # Every entry carries an evidence pointer into DECISIONS.tsv (row numbers
 # refer to DECISIONS.tsv line numbers).
 
-["game/btlanm_80037818.s"]
-status = "parked"
-reason = "residual 180B after the row-552 four-fn carve: fn_80037818 alone carries the row-247 (float)int 2^52 wall; its unit-private 5-constant .sdata2 pool at 0x80368EA8-0x80368EC0 cannot be carved without straddling the band claim; unblock path (2) - re-splitting the game .sdata2 band into per-unit claims - stays open"
-evidence = "DECISIONS rows 475 (park 932B, straddle validation failure named the band, carve reverted clean) + 552 (752B four-fn carve landed as game/fn_800378CC.c, 4/4 exact)"
-
 # Dead in the DOL: sources kept in tree, never registered. Group tables name
 # individual units that must resolve to NOTHING in splits.txt/configure.py.
 [CARDRaws]

@@ -1134,7 +1134,7 @@ game/fn_800377D8.c:
 game/fn_80037814.c:
 	.text       start:0x80037814 end:0x80037818
 
-game/btlanm_80037818.s:
+game/btlanm_80037818.c:
 	.text       start:0x80037818 end:0x800378CC
 	.sdata2     start:0x80368EA8 end:0x80368EC0
 
