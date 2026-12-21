@@ -154,6 +154,7 @@ def config_yml_check(root: Path, version: str | None = None) -> list[str]:
 
 
 _ZERO_SHA = "0" * 40
+RELINK_BOOTSTRAP_ENV = "FE9_RELINK_BOOTSTRAP"
 
 
 def checkfile_text_errors(text: str,
@@ -205,6 +206,8 @@ def build_sha1_check(root: Path, version: str | None = None) -> list[str]:
     t = target.resolve(version)
     path = root / t.checkfile
     if not path.exists():
+        if os.environ.get(RELINK_BOOTSTRAP_ENV) == t.version:
+            return []
         flag = t.version_args
         return [
             f"{t.checkfile.as_posix()}: missing\n    fix: the CHECK edge "

@@ -4,7 +4,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 ## Project
 
-Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`) plus a byte-verified European build target (game ID `GFEP01`), statically linked into `sys/main.dol`, on decomp-toolkit (`configure.py` + ninja + objdiff). Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`). GFEP01 currently builds from dtk-split units; its source port is deferred.
+Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`) plus byte-verified European (`GFEP01`) and Japanese (`GFEJ01`) build targets, statically linked into `sys/main.dol`, on decomp-toolkit (`configure.py` + ninja + objdiff). Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`). GFEP01 and GFEJ01 currently build from dtk-split units; their source ports are deferred.
 
 Before picking work, read `STRATEGY.md`; `COORDINATION.md` holds the claim table.
 
@@ -27,8 +27,10 @@ Read the refusal and fix what it names, never hand-fight it.
 
 - `python3 configure.py && ninja`.
 - `python3 configure.py -v GFEP01 && ninja build/GFEP01/main.dol`.
+- `python3 configure.py -v GFEJ01 && ninja build/GFEJ01/main.dol`.
 - Accept GFEE01 only with `.claude/skills/verify/scripts/dol_check.py --relink` PASS.
 - Accept GFEP01 only with `.claude/skills/verify/scripts/dol_check.py --version GFEP01 --relink` PASS.
+- Accept GFEJ01 only with `.claude/skills/verify/scripts/dol_check.py --version GFEJ01 --relink` PASS.
 <!-- docgen:re-seal:start -->
 A CHECK failure names one fix per half. The pin half: run `.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal` (the only writer of `config/GFEE01/build.sha1`, behind a fresh relink PASS). The identity half's fix names `python3 -m tools.fe9.worktree provision --dol` and never advises re-seal (the rule is check_gate.py's identity fix; DECISIONS row 84 is the class-L incident behind it).
 <!-- docgen:re-seal:end -->
@@ -39,10 +41,10 @@ A commit touching build inputs (`config/GFEE01/build.sha1`, `config/GFEE01/confi
 
 ## Irreducible facts
 
-- A gitignored disc dump is required at `orig/GFEE01/` for GFEE01 and `orig/GFEP01/` for GFEP01. Worktrees only via `python3 -m tools.fe9.worktree new <name>` / `provision --dol <file>`; current worktree provisioning covers GFEE01. The large fleet population under `.claude/worktrees/` is normal, don't clean it up opportunistically.
+- A gitignored disc dump is required at `orig/GFEE01/` for GFEE01, `orig/GFEP01/` for GFEP01, and `orig/GFEJ01/` for GFEJ01. Worktrees only via `python3 -m tools.fe9.worktree new <name>` / `provision --dol <file>`; current worktree provisioning covers GFEE01. The large fleet population under `.claude/worktrees/` is normal, don't clean it up opportunistically.
 - Fleet runtime state lives in `.fleet/` (gitignored) and `.audit/` (tracked agent-run records); don't hand-edit either.
 - mwcc runs under wibo on Rosetta — no wine or Docker; wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh eval.
 - `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected; exit 0 is the verdict.
 - `DECISIONS.tsv` appends go through `cite`; `docs/lessons.tsv` is append-only. Read both for grounding before revisiting scaffolding decisions.
-- Matching loop: split → write C → `configure.py` → `ninja` → `dol_check.py --relink`. Symbols live in `config/GFEE01/symbols.txt`; non-derivable unit facts live in `config/GFEE01/units.toml`. GFEP01 uses dtk-derived `config/GFEP01/symbols.txt` and split declarations; its C source port is deferred pending `.audit/gfep01-target-report.md`.
+- Matching loop: split → write C → `configure.py` → `ninja` → `dol_check.py --relink`. Symbols live in `config/GFEE01/symbols.txt`; non-derivable unit facts live in `config/GFEE01/units.toml`. GFEP01 and GFEJ01 use dtk-derived `config/GFEP01/symbols.txt` and `config/GFEJ01/symbols.txt` with their split declarations; their C source ports are deferred pending `.audit/gfep01-target-report.md` and `.audit/gfej01-target-report.md`.
 - The disc's FST/data files are scrambled: don't read game data directly from the dump.

@@ -58,6 +58,7 @@ Usage: python3 -m tools.fe9.check_fixtures [name ...]
 """
 import importlib.util
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -240,12 +241,40 @@ def check_checkfile():
         _require(not check.build_sha1_check(root),
                  f"a perfect pin on a root with no build dir was refused: "
                  f"{check.build_sha1_check(root)}")
+        old = os.environ.get(check.RELINK_BOOTSTRAP_ENV)
+        try:
+            pin.unlink()
+            os.environ[check.RELINK_BOOTSTRAP_ENV] = "GFEE01"
+            _require(not check.build_sha1_check(root),
+                     "the relink bootstrap signal refused the absent pin")
+            os.environ[check.RELINK_BOOTSTRAP_ENV] = "GFEP01"
+            errors = check.build_sha1_check(root)
+            _require(any("missing" in e for e in errors),
+                     f"another target's bootstrap signal allowed the absent "
+                     f"pin: {errors}")
+            os.environ[check.RELINK_BOOTSTRAP_ENV] = "GFEE01"
+            for text, needle in (
+                    ("junk not a line\n", "not '<sha1>  <path>'"),
+                    (f"{'0' * 40}  {CHECKFILE_TARGET}\n", "40 zeros"),
+                    (f"{dump_sha}  {CHECKFILE_TARGET}\n", "row 84")):
+                pin.write_text(text, encoding="utf-8", newline="")
+                errors = check.build_sha1_check(root)
+                _require(any(needle in e for e in errors),
+                         f"the bootstrap signal allowed an invalid pin "
+                         f"({needle!r}): {errors}")
+        finally:
+            if old is None:
+                os.environ.pop(check.RELINK_BOOTSTRAP_ENV, None)
+            else:
+                os.environ[check.RELINK_BOOTSTRAP_ENV] = old
     live = check.build_sha1_check(REPO)
     _require(not live, f"the live pin fails its own check: {live}")
     return ("absent, malformed, dump-sha (class L, row 84), and 40-zero "
             "pins refused at edit time; a perfect never-built sha passes on "
             "a synthetic root with no build dir, so the check reads no DOL "
-            "bytes; the live pin is clean")
+            "bytes; the relink bootstrap signal waives only the matching "
+            "target's absent pin and refuses invalid pins under that signal; "
+            "the live pin is clean")
 
 
 def _synth_dol(payload: bytes) -> bytes:

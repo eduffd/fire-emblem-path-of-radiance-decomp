@@ -3908,7 +3908,6 @@ def build_config(args=None) -> ProjectConfig:
         },
     ]
 
-    # Non-default targets build from dtk-generated split units, not the default's staged sources.
     if config.version != VERSIONS[DEFAULT_VERSION]:
         config.libs = []
 
@@ -3984,7 +3983,6 @@ def build_config(args=None) -> ProjectConfig:
         ],
     }
 
-    # Non-default targets have no staged default objects for these repair steps.
     if config.version != VERSIONS[DEFAULT_VERSION]:
         config.custom_build_steps = {}
 
