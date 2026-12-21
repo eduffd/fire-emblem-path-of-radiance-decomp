@@ -2,21 +2,24 @@
 """Bounded-exhaustive verification of the commit-hook / merge-driver
 state machine that guards every commit, merge, and push in this repo.
 
-The promise (CLAUDE.md "Commits and CI", and the extraction
-report .audit/fsm/commit-hooks.md): a commit touching build
+The promise (CLAUDE.md "Commits and CI"): a commit touching build
 inputs carries an honest verdict, the staged tree is the tree the hook
 verified, DECISIONS.tsv stays an append-only log whose row N is line N
-under merges, the seal travels only with cited evidence, and landed
-commits are never folded away by amends, rewrites, or pushes. The
-guards live in tools/fe9/commits.py (hook lanes, fold guard, pin lanes,
-land, pre-push) and tools/fe9/decisions.py (merge driver, citation
-shifts, merge_fix/merge_post). This module verifies a transcription of
-those guards: every hook verdict is compared against an independent
-per-lane spec (predicates over the documented guard conditions, picked
-by the documented lane precedence — never the transcription's early
-return chain), and the merge driver's row-shift contract against an
-identity-based spec (rows as objects with side and sequence, renumbered
-by position — a different method from the code's regex rewriting).
+under merges (including CRLF stores and exotic free-text separators),
+the seal travels only with cited evidence, and landed commits are never
+folded away by amends, rewrites, or pushes. The guards live in
+tools/fe9/commits.py (hook lanes, fold guard, pin lanes, lane/branch
+guard, merge exemption, land, push/rewrite), tools/fe9/revision.py
+(verdict grammar and commit/merge verdicts), and tools/fe9/decisions.py
+(merge driver, citation shifts including TOML row=/rows=[..] forms and
+.txt other-log exemptions, merge_fix/merge_hook/merge_post). This module
+verifies a transcription of those guards: every hook verdict is compared
+against an independent per-lane spec (predicates over the documented
+guard conditions, picked by the documented lane precedence — never the
+transcription's early return chain), and the merge driver's row-shift
+contract against an identity-based spec (rows as objects with side and
+sequence, renumbered by position — a different method from the code's
+regex rewriting).
 
 Layers (run names):
 
@@ -37,15 +40,37 @@ Layers (run names):
              merge_driver vs the identity spec of the row-shift
              contract
   traces     scripted sequences pinning the documented behaviors:
-             silence, identity, pin precedence, truncation repair,
-             fold shapes, pre-push judgments, merge-fix idempotence,
-             land steps, merge verdicts
+             silence, wrapped-Verdict naming, identity, pin precedence,
+             truncation repair, fold shapes, pre-push judgments, merge-fix
+             idempotence, land steps, merge verdicts, TOML/.txt citation
+             forms, store line/EOL preservation, and merge-hook park
+             refusal
   mutations  each guarded rule broken in the model: the layer that
              guards it MUST go RED, so a passing run can fail
   live       the real repo, cheaply: .githooks contents, the merge
              driver wiring, DECISIONS.tsv row identity, lessons.tsv
              sequence identity, and exact source anchors for every
              modeled guard
+
+Current default bounds: 180,576 hook states; 798 lifecycle edges at
+depth 3; 816 merge pipelines; 1,809 driver configurations x 2 directions;
+62 traces; 23 mutations; 52 live anchors; 46 lessons; 3,162 DECISIONS
+rows at this tree.
+
+Covered code: tools/fe9/commits.py and tools/fe9/revision.py (verdict
+grammar, hook lane order, fold guard, lane/branch guard, merge exemption,
+pin lanes, land, pre-push/rewrite_damage with marker-amend exemption),
+tools/fe9/decisions.py (row/load/field/citation checks, TOML and .txt
+citation grammar, store lines/EOL, shift numbers, merge driver/state/fix/
+hook/post), tools/fe9/inputs.py, .githooks, DECISIONS.tsv, and
+docs/lessons.tsv. Assumptions are the stated git behaviors (commit-msg
+runs for merge/amend, MERGE_HEAD blocks amend, HEAD is pre-amend in the
+hook, merge messages differ from HEAD, driver argv and append contract);
+subprocess lane outcomes, evidence-record authenticity, and
+near_dup_warnings' structured-Gate exclusion are outside this model.
+
+Sync commit: 5f863967 (2026-12-21; the product tree this pass checked;
+verification files updated after that commit).
 
 Bounds are printed with every count: a pass is exhaustive to that
 count and no further. --deep widens the universes.
@@ -93,11 +118,56 @@ def _mk_parse():
 
 PARSE = _mk_parse()
 
-# decisions.py:98, 104, 110: citation tokens, the other-tsv guard, the
-# comma/slash precedent-list separator.
-ROW_TOKEN = re.compile(r"(?<![\w.\-])rows?[- ]\s*(\d+(?:\s*[-/,]\s*\d+)*)")
-OTHER_TSV = re.compile(r"(\b[\w.-]*\.tsv)\s+$")
+# decisions.py citation grammar: "row N", "row-N", "rows N-M"/"rows N/M",
+# "rows N, M", plus the TOML field forms "row = N" and
+# "rows = [N, M]"; .tsv and .txt other-log names are skipped.
+ROW_TOKEN = re.compile(
+    r"(?<![\w.\-])rows?(?:\s*[-=]\s*|\s+)\[?\s*(\d+(?:\s*[-/,]\s*\d+)*)")
+OTHER_TSV = re.compile(r"(\b[\w.-]*\.(?:tsv|txt))\s+$")
 LIST_SEP = re.compile(r"[\d]\s*[,/]")
+
+
+def _store_lines(text):
+    # decisions.py _store_lines: split on \n only (exotic separators stay
+    # inside free-text columns), drop the trailing empty, strip each CR.
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return [line.removesuffix("\r") for line in lines]
+
+
+def _data_rows(text):
+    return _store_lines(text)[1:]
+
+
+def _store_eol(ours_text):
+    # decisions.py merge_driver: the store's eol wins (%A is the store).
+    return "\r\n" if "\r\n" in ours_text else "\n"
+
+
+def _join_store(ours_text, header, data_rows):
+    eol = _store_eol(ours_text)
+    return header + eol + eol.join(data_rows) + eol
+
+
+def _stray_verdict_line(message):
+    # commits.py hook: after revision.parse returns None, a line starting
+    # with the trailer key is named as a wrapped/one-line-form refusal.
+    if PARSE(message) is not None:
+        return None
+    for line in message.splitlines():
+        if line.startswith("Verdict:"):
+            return line
+    return None
+
+
+def _model_merge_hook(in_progress, base_errors, park_errors):
+    # decisions.py merge_hook: no merge -> 0; else full/citation errors
+    # plus parkjoin.merge_errors must all be empty.
+    if not in_progress:
+        return 0, "noop"
+    errs = list(base_errors) + list(park_errors)
+    return (1, "refused") if errs else (0, "merge-ok")
 # decisions.py:415-426: the possessive form and its stop words.
 POSSESSIVE = re.compile(
     r"\brows?\s+(\d+)['’]s\s+([A-Za-z][\w-]*(?:\s+[A-Za-z][\w-]*){0,3})")
@@ -311,8 +381,10 @@ def model_hook(s, kind, eq, head_pass):
         if not s["doc_ok"]:
             return 1, "docgen"
         return 0, "allow-docs"
-    # commits.py:822-837
+    # commits.py:822-837, 901-908: stray Verdict line before silence
     if kind == "none":
+        if s.get("stray"):
+            return 1, "wrapped"
         return 1, "silence"
     # commits.py:847-879; staged_pin_move (360-370) returns None for a
     # same-text re-add, so pin "same" is no move.
@@ -375,6 +447,8 @@ def spec_hook(s, kind, eq, head_pass):
             return 1, "docgen"
         return 0, "allow-docs"
     if kind == "none":
+        if s.get("stray"):
+            return 1, "wrapped"
         return 1, "silence"
     move = s["pin"] if s["pin"] in ("valid", "delete", "dead") else None
     if move == "delete":
@@ -460,22 +534,29 @@ def _hook_states(relevant_only=False):
                                                             (False,))
                                                         for merge in merge_opts:
                                                             for doc_ok in docgen_opts:
-                                                                for hp in (False, True):
-                                                                    yield (
-                                                                        {"staged": staged,
-                                                                         "dec_shape": dec,
-                                                                         "pin": pin,
-                                                                         "naming": naming,
-                                                                         "evidence": ev,
-                                                                         "cite_ok": cite,
-                                                                         "dirty": dirty,
-                                                                         "untracked": unt,
-                                                                         "machine": machine,
-                                                                         "lanes": lanes,
-                                                                         "lane": lane,
-                                                                         "merge": merge,
-                                                                         "doc_ok": doc_ok},
-                                                                        kind, eq, hp)
+                                                                stray_opts = (
+                                                                    (False, True)
+                                                                    if ("BUILD" in staged
+                                                                        and kind == "none")
+                                                                    else (False,))
+                                                                for stray in stray_opts:
+                                                                    for hp in (False, True):
+                                                                        yield (
+                                                                            {"staged": staged,
+                                                                             "dec_shape": dec,
+                                                                             "pin": pin,
+                                                                             "naming": naming,
+                                                                             "evidence": ev,
+                                                                             "cite_ok": cite,
+                                                                             "dirty": dirty,
+                                                                             "untracked": unt,
+                                                                             "machine": machine,
+                                                                             "lanes": lanes,
+                                                                             "lane": lane,
+                                                                             "merge": merge,
+                                                                             "doc_ok": doc_ok,
+                                                                             "stray": stray},
+                                                                            kind, eq, hp)
 
 
 # ---- the bounded merge pipeline: driver -> merge-commit hook ->
@@ -1533,6 +1614,38 @@ def _run_traces(deep, report):
     # shifts converges through the marker amend
     got = _model_pipeline(3, 1, 2, "list", False, True, False)[0]
     check("pass-merge-marker-amend-converges", got == "amended", got)
+    # T14 2026-12 drift closures: wrapped verdict naming, TOML citation
+    # forms and .txt other logs, store-line/eol handling, merge-hook park
+    # join, and target-aware parse/check edges.
+    check("wrapped-verdict-lane",
+          model_hook(st(staged={"BUILD"}, stray=True), "none", False,
+                     False) == (1, "wrapped"))
+    check("stray-verdict-helper",
+          _stray_verdict_line("Verdict: pass (\nbroken)")
+          == "Verdict: pass (")
+    check("toml-row-equals-shifts",
+          _shift_citations("row = 5", 3, 2) == "row = 7")
+    check("toml-rows-list-shifts",
+          _shift_citations("rows = [5, 6]", 3, 2) == "rows = [7, 8]")
+    check("txt-log-not-shifted",
+          _shift_citations("symbols.txt rows 10-12", 3, 2)
+          == "symbols.txt rows 10-12")
+    check("store-lines-crlf-exotic",
+          _store_lines("a\r\nb\u2028c\r\n") == ["a", "b\u2028c"])
+    check("store-lines-no-trailing", _store_lines("a\nb") == ["a", "b"])
+    check("join-store-crlf-preserved",
+          _join_store("x\r\ny\r\n", "h", ["a", "b"])
+          == "h\r\na\r\nb\r\n")
+    check("join-store-lf-preserved",
+          _join_store("x\ny\n", "h", ["a", "b"])
+          == "h\na\nb\n")
+    check("merge-hook-parkjoin-refuses",
+          _model_merge_hook(True, [], ["park join — mismatch"])
+          == (1, "refused"))
+    check("merge-hook-no-park-errors-allow",
+          _model_merge_hook(True, [], []) == (0, "merge-ok"))
+    check("merge-hook-not-in-progress-noop",
+          _model_merge_hook(False, ["x"], ["y"]) == (0, "noop"))
     return (f"{n} documented-behavior traces", not report, {"traces": n})
 
 
@@ -1548,8 +1661,37 @@ _MUTATIONS = (
      '            verdict = ("wip", m.group(1)) if verdict is None '
      'else verdict', "traces"),
     ("silence-allowed",
-     '\n    if kind == "none":\n        return 1, "silence"',
-     '\n    if False:\n        return 1, "silence"', "order"),
+     '    if kind == "none":\n        if s.get("stray"):\n'
+     '            return 1, "wrapped"\n        return 1, "silence"',
+     '    if False:\n        if s.get("stray"):\n'
+     '            return 1, "wrapped"\n        return 1, "silence"',
+     "order"),
+    ("stray-verdict-silenced",
+     '        if s.get("stray"):\n            return 1, "wrapped"',
+     '        if False:\n            return 1, "wrapped"', "order"),
+    ("toml-equals-dropped",
+     'ROW_TOKEN = re.compile(\n'
+     '    r"(?<![\\w.\\-])rows?(?:\\s*[-=]\\s*|\\s+)\\[?\\s*'
+     '(\\d+(?:\\s*[-/,]\\s*\\d+)*)")',
+     'ROW_TOKEN = re.compile('
+     'r"(?<![\\w.\\-])rows?[- ]\\s*(\\d+(?:\\s*[-/,]\\s*\\d+)*)")',
+     "traces"),
+    ("txt-log-shifted",
+     'OTHER_TSV = re.compile(r"(\\b[\\w.-]*\\.(?:tsv|txt))\\s+$")',
+     'OTHER_TSV = re.compile(r"(\\b[\\w.-]*\\.tsv)\\s+$")',
+     "traces"),
+    ("store-splitlines",
+     '    lines = text.split("\\n")\n'
+     '    if lines and lines[-1] == "":',
+     '    lines = text.splitlines()\n'
+     '    if lines and lines[-1] == "":',
+     "traces"),
+    ("store-eol-flipped",
+     '    return "\\r\\n" if "\\r\\n" in ours_text else "\\n"',
+     '    return "\\n"', "traces"),
+    ("merge-hook-parkjoin-dropped",
+     '    errs = list(base_errors) + list(park_errors)',
+     '    errs = list(base_errors)', "traces"),
     ("lane-guard-dropped",
      '    if s.get("lane") and not s.get("merge"):\n        return 1, "lane"',
      '    if False:\n        return 1, "lane"', "order"),
@@ -1742,6 +1884,25 @@ def _run_traces_ns(ns, report):
         report.append("wip accepted with a diverged working tree")
     if ns["PARSE"]("wip a\nVerdict: pass (e)") != ("pass", "e"):
         report.append("parse no longer takes the last trailer")
+    if mh(st(staged={"BUILD"}, stray=True), "none", False,
+          False) != (1, "wrapped"):
+        report.append("wrapped Verdict line no longer named")
+    if ns["_stray_verdict_line"]("Verdict: pass (\nbroken)") != "Verdict: pass (":
+        report.append("stray verdict helper stopped finding the line")
+    if ns["_shift_citations"]("row = 5", 3, 2) != "row = 7":
+        report.append("TOML row = citation no longer shifts")
+    if ns["_shift_citations"]("rows = [5, 6]", 3, 2) != "rows = [7, 8]":
+        report.append("TOML rows = [..] citation no longer shifts")
+    if ns["_shift_citations"]("symbols.txt rows 10-12", 3, 2) \
+            != "symbols.txt rows 10-12":
+        report.append(".txt log rows were shifted as DECISIONS citations")
+    if ns["_store_lines"]("a\r\nb\u2028c\r\n") != ["a", "b\u2028c"]:
+        report.append("store line model no longer preserves exotic U+2028")
+    if ns["_join_store"]("x\r\ny\r\n", "h", ["a", "b"]) \
+            != "h\r\na\r\nb\r\n":
+        report.append("merge store join no longer preserves CRLF")
+    if ns["_model_merge_hook"](True, [], ["park join — x"]) != (1, "refused"):
+        report.append("merge hook dropped the park-join refusal")
     g = _push_graph()
     if [x for x in ns["_model_rewrite_damage"](g, "E", "F2", None)] != ["D"]:
         report.append("rewrite_damage no longer counts exactly the "
@@ -1862,6 +2023,20 @@ _ANCHORS = (
      "merge_post deletes MERGE_HEAD"),
     ("tools/fe9/decisions.py", '"commit", "--amend", "--no-edit", '
      '"--quiet"', "the amend that re-enters commit-msg"),
+    ("tools/fe9/decisions.py", 'def _store_lines(text: str) -> list[str]:',
+     "store line model (row N = line N)"),
+    ("tools/fe9/decisions.py", r'\.(?:tsv|txt)',
+     "other-log guard covers .txt and .tsv"),
+    ("tools/fe9/decisions.py", r'rows?(?:\s*[-=]\s*|\s+)',
+     "TOML row = / rows = [..] citation tokens"),
+    ("tools/fe9/decisions.py",
+     'eol = "\\r\\n" if "\\r\\n" in ours_text else "\\n"',
+     "merge driver preserves the store eol"),
+    ("tools/fe9/decisions.py", 'parkjoin.merge_errors(root)',
+     "merge hook runs the park join"),
+    ("tools/fe9/commits.py", 'stray = [line for line in message.splitlines()',
+     "wrapped Verdict line is named"),
+    ("tools/fe9/commits.py", 'if stray:', "wrapped Verdict refusal"),
 )
 
 
@@ -1908,9 +2083,8 @@ def _run_live(deep, report):
     # verbatim duplicates (transcribed field_errors/exact_dup_errors)
     dec = REPO / "DECISIONS.tsv"
     if dec.is_file():
-        lines = dec.open(errors="replace", encoding="utf-8", newline="").read().split("\n")
-        if lines and lines[-1] == "":
-            lines.pop()
+        lines = _store_lines(
+            dec.open(errors="replace", encoding="utf-8", newline="").read())
         rows = [(i, line.split("\t")) for i, line in enumerate(lines[1:], 2)]
         bad = [i for i, cols in rows if len(cols) != 4]
         if bad:

@@ -38,13 +38,28 @@ Layers:
   traces     documented behaviours replayed through the model: lane 6's
              missing-evidence FAIL, lane 7's recorded tooling-only
              skip, the asm-credit seal gate, retry markers, fixture
-             global restore, lane-bug containment
+             global restore, lane-bug containment, and receipt-write
+             failure containment
   live       the real tools/fe9/gate.py text: LANE_RULES count, LANES
-             numbering, anchors at the cited lines, checkout lock present
+             numbering, anchors at the cited lines (including the Windows
+             lock reader and receipt containment), checkout lock present
              (W4 serialized) and released in finally, no other
              serialization primitive
   mutations  each transcription guard broken; the guarding layer MUST
              go RED, so a passing run is known to be able to fail
+
+Current default bounds: 241 semantics combinations; 5 sequence pins;
+18 trace assertions over 8 documented behaviours; 17 live anchors;
+8 mutations (the receipt-containment flip included).
+
+Covered code: tools/fe9/gate.py (lane rules, _observed_check, _run_lane,
+_provision_fail, retry/lock timing and receipt/answer exit paths),
+tools/fe9/gate_fixtures.py global-restore seams, and the live source
+anchors. Not covered: timing display, receipt content authenticity, and
+worktree warm-clone internals.
+
+Sync commit: 5f863967 (2026-12-21; the product tree this pass checked;
+verification files updated after that commit).
 
 Usage: python3 .claude/skills/gate-lanes/scripts/gate_lanes_check.py
        [--only LAYER ...]
@@ -67,7 +82,8 @@ PASS, FAIL, SKIPPED, RAISED = "PASS", "FAIL", "SKIPPED", "RAISED"
 # The transcription's switches, all on = gate.py as of the sync commit.
 # The mutations layer flips one at a time; the guarding layer must flag it.
 GUARDS = {"vacuous": True, "silent_skip": True, "contain": True,
-          "paste_skips": True, "retry_marker": True, "lock": True}
+          "paste_skips": True, "retry_marker": True, "lock": True,
+          "receipt_contain": True}
 
 # Only lanes 1, 4, 7 can return SKIPPED, only for base-related reasons
 # (gate.py:154-155, 329-337, 424-438, 458-462); lanes 2,3,5,6,8,9,10,11
@@ -229,6 +245,7 @@ class SimRun:
     exit_code: int = None
     row: str = ""
     aborted: str = ""
+    receipt: str = ""
 
 
 def model_lanes(base, faults, guards, shared, prep_fail=False):
@@ -346,6 +363,13 @@ def model_run(base=None, name="gate", ts="20260101-000000", faults=(),
     r.files["verdict.txt"] = f"VERDICT: {r.verdict}   base {base}"  # 654-702
     trace.append("verdict.txt written")                          # gate.py:702
     r.exit_code = 0 if not failed else 1                         # gate.py:683
+    # gate.py:688-696 catches a receipt write failure and keeps the
+    # verdict above standing; the guard flips in mutations.
+    if "receipt_fail" in faults:
+        r.receipt = ("FAILED (simulated receipt write failure)"
+                     if guards["receipt_contain"] else "UNCAUGHT")
+    else:
+        r.receipt = "rid-ok"
     return r
 
 
@@ -657,10 +681,16 @@ def run_traces(problems, guards=None):
             or "lane-1.txt" not in r.files or "verdict.txt" not in r.files):
         problems.append("T7: a lane exception cost other lanes' evidence "
                         "or the verdict")
-    return ("17 assertions over 7 documented behaviours (T1 relink "
+    # T8 — a receipt write failure is caught: verdict and evidence survive
+    r = model_run(base="HEAD", faults=("receipt_fail",), guards=guards)
+    if (r.verdict != PASS or r.exit_code != 0
+            or "FAILED" not in r.receipt or "verdict.txt" not in r.files):
+        problems.append("T8: a receipt write failure no longer leaves the "
+                        "verdict standing")
+    return ("18 assertions over 8 documented behaviours (T1 relink "
             "evidence, T2 tooling-only skip, T3 asm credit, T4 retry "
             "markers, T5 fixture restore, T6 skip composition, T7 "
-            "containment)")
+            "containment, T8 receipt-failure containment)")
 
 
 _ANCHORS = (
@@ -677,6 +707,10 @@ _ANCHORS = (
     ('raise CheckoutBusy(holder)', 555),
     ('lock = _lock_checkout(ROOT)', 609),
     ('_unlock_checkout(lock)', 707),
+    ('def _provision_fail(base: str, e: BaseException) -> Lane:', 134),
+    ('raw.seek(1)', 553),
+    ('rp = receipt.write(ROOT, "gate", exit=exit_code,', 688),
+    ('except (OSError, ValueError) as e:', 694),
 )
 
 
@@ -745,6 +779,7 @@ def run_mutations(problems):
         ("paste-drops-skip-list", "paste_skips", run_sequence),
         ("retry-marker-silent", "retry_marker", run_traces),
         ("checkout-lock-deleted", "lock", run_sequence),
+        ("receipt-failure-uncontained", "receipt_contain", run_traces),
     )
     caught = 0
     for label, key, probe in probes:

@@ -28,12 +28,17 @@ Layers:
   agreement  the real code (tools.fe9.model.claim, tools.fe9.model.parse,
              tools.fe9.model.language, and check.validate on synthetic
              roots) accept and reject exactly what an independent spec,
-             transcribed from the units.toml and splits.txt grammar
-             (tools/fe9/model/) and the extraction report, says
-  mutations  each transcribed guard broken in memory: the closure layer
-             must go RED, so a green run is known to be able to fail
-  live       the real model load (tools.fe9.model.unit.load) on this
-             tree: invariants hold on the committed config
+             transcribed from the units.toml/splits.txt grammar and its
+             wall/attempt state schema, the documented-delta bounds, and
+             target-version path threading, says
+  mutations  each transcribed guard broken in memory (closure guards,
+             join directions, plus mutate-from-tmp parser/validator runs):
+             the guarding layer must go RED, so a green run is known to
+             be able to fail
+  live       the real GFEE01 model load (tools.fe9.model.unit.load) on
+             this tree: invariants hold on the committed config; GFEP01/
+             GFEJ01 lifecycle loading remains GFEE01-only because unit.load
+             has no version parameter yet
   join       park state's two renderings agree (tools.fe9.parkjoin): a
              governed DECISIONS park row and a units.toml annotation, in
              both directions, with per-state legitimacy markers
@@ -41,10 +46,31 @@ Layers:
   findings   reachable-but-ungoverned transitions, reported not weakened
   anchors    the cited source text still exists (drift detection)
 
+Current default bounds: 4 synthetic units, depth 6, 14,770 closure
+states, 2 model DOL rows, 2 auto fragments; 79 agreement cases
+(17 claim ctor, 16 splits grammar, 23 units.toml, 5 unclaimable range,
+5 source extension, 12 check.validate, 6 delta bounds); 35 mutations
+(8 closure, 25 join, 2 module); 8 traces; 40 source anchors; the live
+GFEE01 load covers 3,363 units / 3,620 regions at this tree.
+
+Covered code: tools/fe9/model/claim.py and unit.py (disposition and gap
+walk), tools/fe9/model/parse.py (splits/units.toml/unclaimable grammar
+including wall/attempt and version paths), tools/fe9/check.py validate
+rules including documented_delta_bound_errors, tools/fe9/slice.py carve
+guards, tools/fe9/parkjoin.py reconciliation, and config/GFEE01 live
+state. GFEP01/GFEJ01 validate path threading is exercised synthetically;
+unit.load live lifecycle remains GFEE01-only.
+
+Sync commit: 5f863967 (2026-12-21; the product tree this pass checked;
+verification files updated after that commit).
+
 Usage: python3 .claude/skills/claim-lifecycle/scripts/claim_lifecycle_check.py
        [--only LAYER ...]
 """
 import argparse
+import contextlib
+import importlib.util
+import io
 import sys
 import tempfile
 import time
@@ -448,6 +474,7 @@ def layer_agreement(res):
     n_range = _agreement_unclaimable_range()
     n_lang = _agreement_source_extension()
     n_validate = _agreement_validate()
+    n_bounds = _agreement_delta_bounds()
     for label, passed, total in (("claim ctor", n_claim[0], n_claim[1]),
                                  ("splits grammar", n_splits[0], n_splits[1]),
                                  ("units.toml", n_units[0], n_units[1]),
@@ -455,7 +482,9 @@ def layer_agreement(res):
                                   n_range[1]),
                                  ("source extension", n_lang[0], n_lang[1]),
                                  ("check.validate", n_validate[0],
-                                  n_validate[1])):
+                                  n_validate[1]),
+                                 ("documented-delta bounds", n_bounds[0],
+                                  n_bounds[1])):
         print(f"  {label}: {passed}/{total}")
         ok = ok and passed == total
     return ok, "real code agrees with the independent spec" if ok \
@@ -564,47 +593,91 @@ def _agreement_splits_grammar():
     return _check(cases)
 
 
-def _ann(text):
+def _ann(text, parser=None):
+    parser = parser or real_parse
     with tempfile.TemporaryDirectory() as d:
         cfg = Path(d) / "config/GFEE01"
         cfg.mkdir(parents=True)
         (cfg / "units.toml").write_text(text, encoding="utf-8", newline="")
-        return real_parse.load_annotations(Path(d))
+        return parser.load_annotations(Path(d))
 
 
-def _agreement_units_toml():
-    # Spec (parse.py:66-127): status enum
-    # partial|parked|dead; evidence mandatory; parked needs a reason;
-    # group tables expand; [unclaimable.X] is not a unit.
+def _agreement_units_toml(parser=None):
+    # Spec: status enum partial|parked|dead; evidence mandatory; parked
+    # needs a reason; group tables expand; [unclaimable.X] is not a unit;
+    # wall/attempt are closed-key, typed state tables (cite is sole writer),
+    # wall.rows and attempt.row/have DECISIONS data-row numbers >= 2, and
+    # attempt.verdict is one of pass|fail|wip.
+    def ann(text):
+        return _ann(text, parser)
+
     good = ('["game/a.c"]\nstatus = "parked"\nreason = "a wall"\n'
             'evidence = "DECISIONS row 2"\n')
+    partial = ('["game/a.c"]\nstatus = "partial"\nevidence = "row 2"\n')
     cases = [
-        ("parked ok", lambda: _ann(good), True, ""),
-        ("status typo", lambda: _ann(good.replace('"parked"', '"Park"')),
+        ("parked ok", lambda: ann(good), True, ""),
+        ("status typo", lambda: ann(good.replace('"parked"', '"Park"')),
          False, "not one of"),
-        ("evidence missing", lambda: _ann(
+        ("evidence missing", lambda: ann(
             '["game/a.c"]\nstatus = "parked"\nreason = "w"\n'), False,
          "evidence is mandatory"),
-        ("parked without reason", lambda: _ann(
+        ("parked without reason", lambda: ann(
             '["game/a.c"]\nstatus = "parked"\nevidence = "row 2"\n'),
          False, "needs a reason"),
-        ("dead needs no reason", lambda: _ann(
+        ("dead needs no reason", lambda: ann(
             '["game/a.c"]\nstatus = "dead"\nevidence = "row 2"\n'), True, ""),
         ("partial without diffs accepted (semantically empty)",
-         lambda: _ann(
-             '["game/a.c"]\nstatus = "partial"\nevidence = "row 2"\n'),
+         lambda: ann('["game/a.c"]\nstatus = "partial"\nevidence = "row 2"\n'),
          True, ""),
-        ("group table expands", lambda: _ann(
+        ("group table expands", lambda: ann(
             '["grp"]\nunits = ["a.c", "b.c"]\nstatus = "dead"\n'
             'evidence = "row 2"\n'), True, ""),
-        ("unclaimable excluded from units", lambda: _ann(
+        ("unclaimable excluded from units", lambda: ann(
             '["unclaimable.x"]\nevidence = "row 2"\n'
             'range = ".init 0x0-0x4"\n'), True, ""),
-        ("non-dict entry", lambda: _ann("x = 1\n"), False,
+        ("non-dict entry", lambda: ann("x = 1\n"), False,
          "expected a table"),
-        ("empty evidence refused", lambda: _ann(
+        ("empty evidence refused", lambda: ann(
             '["game/a.c"]\nstatus = "dead"\nevidence = ""\n'), False,
          "evidence is mandatory"),
+        ("wall schema accepted", lambda: ann(
+            good + 'wall = { class = "sched", detail = "d", rows = [2, 3] }\n'),
+         True, ""),
+        ("wall unknown key refused", lambda: ann(
+            good + 'wall = { class = "sched", nope = "x" }\n'), False,
+         "unknown key(s)"),
+        ("wall non-table refused", lambda: ann(good + 'wall = "sched"\n'),
+         False, "must be a table"),
+        ("wall class missing refused", lambda: ann(
+            good + 'wall = { detail = "d" }\n'), False,
+         "wall.class must be str"),
+        ("wall class bool refused", lambda: ann(
+            good + 'wall = { class = true }\n'), False,
+         "wall.class must be str"),
+        ("wall rows empty refused", lambda: ann(
+            good + 'wall = { class = "sched", rows = [] }\n'), False,
+         "nonempty list"),
+        ("wall rows bool refused", lambda: ann(
+            good + 'wall = { class = "sched", rows = [true] }\n'), False,
+         "nonempty list"),
+        ("attempt schema accepted", lambda: ann(
+            partial + 'attempt = { variant = "v1", verdict = "fail", '
+            'row = 2 }\n'), True, ""),
+        ("attempt unknown key refused", lambda: ann(
+            partial + 'attempt = { variant = "v1", verdict = "fail", '
+            'row = 2, nope = 1 }\n'), False, "unknown key(s)"),
+        ("attempt verdict refused", lambda: ann(
+            partial + 'attempt = { variant = "v1", verdict = "maybe", '
+            'row = 2 }\n'), False, "attempt.verdict"),
+        ("attempt row too small refused", lambda: ann(
+            partial + 'attempt = { variant = "v1", verdict = "fail", '
+            'row = 1 }\n'), False, "DECISIONS data row"),
+        ("attempt row type refused", lambda: ann(
+            partial + 'attempt = { variant = "v1", verdict = "fail", '
+            'row = "2" }\n'), False, "attempt.row must be int"),
+        ("attempt empty variant refused", lambda: ann(
+            partial + 'attempt = { variant = "   ", verdict = "fail", '
+            'row = 2 }\n'), False, "attempt.variant is empty"),
     ]
     return _check(cases)
 
@@ -643,41 +716,42 @@ def _agreement_source_extension():
 def _agreement_validate():
     """The real check.validate on synthetic roots (the check_fixtures
     _root/_cfg/_fake_config pattern): the configure gate refuses exactly
-    the documented lifecycle violations."""
+    the documented lifecycle violations and follows config.version paths."""
     from types import SimpleNamespace
 
-    from tools.fe9 import check
+    from tools.fe9 import check, target
 
-    def cfg_stub(name):
+    def cfg_stub(name, version="GFEE01"):
         obj = SimpleNamespace(name=name, options={"source": name})
-        return SimpleNamespace(libs=[{"objects": [obj]}], version="GFEE01")
+        return SimpleNamespace(libs=[{"objects": [obj]}], version=version)
 
-    DUMP_SHA = "6c03eb837fdd77c3382e899a532d3225604f0005"
-
-    def run(tmp, splits_text, units_text=None, reg="game/ghost.c"):
-        cfgdir = tmp / "config/GFEE01"
+    def run(tmp, splits_text, units_text=None, reg="game/ghost.c",
+            version="GFEE01"):
+        t = target.resolve(version)
+        cfgdir = tmp / t.config_dir
         cfgdir.mkdir(parents=True, exist_ok=True)
-        (cfgdir / "splits.txt").write_text(splits_text, encoding="utf-8", newline="")
-        (cfgdir / "config.yml").write_text(
-            "object_base: orig/GFEE01\nobject: sys/main.dol\n"
-            "hash: " + DUMP_SHA + "\n"
-            "symbols: config/GFEE01/symbols.txt\n"
-            "splits: config/GFEE01/splits.txt\n"
+        (tmp / t.splits).write_text(splits_text, encoding="utf-8", newline="")
+        (tmp / t.config_yml).write_text(
+            f"object_base: orig/{version}\nobject: sys/main.dol\n"
+            f"hash: {t.dump_sha}\n"
+            f"symbols: {t.symbols.as_posix()}\n"
+            f"splits: {t.splits.as_posix()}\n"
             "mw_comment_version: 11\n", encoding="utf-8", newline="")
-        pin = cfgdir / "build.sha1"
+        pin = tmp / t.checkfile
         # a perfect never-built pin passes on a root with no build dir;
         # the dump sha would be the class-L refusal (DECISIONS row 84)
-        pin.write_text("2" * 40 + "  build/GFEE01/main.dol\n", encoding="utf-8", newline="")
+        pin.write_text("2" * 40 + f"  {t.checkfile_target}\n",
+                       encoding="utf-8", newline="")
         # row 2 carries the hex token the citing entries share (the
         # citation-rot lane joins units.toml evidence to row text)
         (tmp / "DECISIONS.tsv").write_text(
             "what\twhy\tevidence\tresult\n"
             "lifecycle probe 0x80003100\twhy\trow 1\tok\n", encoding="utf-8", newline="")
         if units_text is not None:
-            (cfgdir / "units.toml").write_text(units_text, encoding="utf-8", newline="")
+            (tmp / t.units).write_text(units_text, encoding="utf-8", newline="")
         caught = []
         try:
-            check.validate(cfg_stub(reg), tmp)
+            check.validate(cfg_stub(reg, version), tmp)
         except SystemExit as e:
             caught = str(e)
         return caught
@@ -747,6 +821,41 @@ def _agreement_validate():
     with tempfile.TemporaryDirectory() as d:
         caught = run(Path(d), splits, reg="game/a.c")
         expect("clean root passes", caught, "validation failed", absent=True)
+    # target-version threading: config.version selects config/<v> paths
+    for version in ("GFEP01", "GFEJ01"):
+        with tempfile.TemporaryDirectory() as d:
+            caught = run(Path(d), splits, reg="game/a.c", version=version)
+            expect(f"{version} config version threading", caught,
+                   "validation failed", absent=True)
+    # documented_delta_bound_errors (check 18) through validate
+    diffs8 = ", ".join(f'"0x{0x80003100 + i:X}"' for i in range(8))
+    diffs9 = ", ".join(f'"0x{0x80003100 + i:X}"' for i in range(9))
+    with tempfile.TemporaryDirectory() as d:
+        caught = run(Path(d), splits,
+                     '["game/a.c"]\nstatus = "partial"\n' + ev +
+                     f'documented_diffs = [{diffs8}]\n', reg="game/a.c")
+        expect("documented_diffs 8 accepted", caught,
+               "validation failed", absent=True)
+    with tempfile.TemporaryDirectory() as d:
+        caught = run(Path(d), splits,
+                     '["game/a.c"]\nstatus = "partial"\n' + ev +
+                     f'documented_diffs = [{diffs9}]\n', reg="game/a.c")
+        expect("documented_diffs per-unit bound refused", caught,
+               "per-unit bound is 8")
+    splits3 = sec + "".join(
+        f"game/{n}.c:\n\t.text start:0x{0x80003100 + i * 4:X} "
+        f"end:0x{0x80003104 + i * 4:X}\n"
+        for i, n in enumerate(("a", "b", "c")))
+    units17 = "".join(
+        f'["game/{n}.c"]\nstatus = "partial"\n' + ev +
+        'documented_diffs = [' +
+        ", ".join(f'"0x{0x80003100 + k:X}"' for k in range(count)) +
+        ']\n'
+        for n, count in (("a", 6), ("b", 6), ("c", 5)))
+    with tempfile.TemporaryDirectory() as d:
+        caught = run(Path(d), splits3, units17, reg="game/a.c")
+        expect("documented_diffs global bound refused", caught,
+               "global bound is 16")
 
     passed = 0
     for name, fn, _, _ in cases:
@@ -759,6 +868,66 @@ def _agreement_validate():
 
 
 # ---------------------------------------------------------- mutations
+
+def _agreement_delta_bounds(checkmod=None):
+    """Independent spec vs real check.documented_delta_bound_errors:
+    per-unit <= 8 offsets, global <= 16 offsets."""
+    from tools.fe9 import check as real_check
+    checkmod = checkmod or real_check
+    cases = (
+        ("empty", {}, (), False),
+        ("8 in one unit", {"a": list(range(8))}, (), False),
+        ("9 in one unit", {"a": list(range(9))}, ("a",), False),
+        ("16 total 8+8", {"a": list(range(8)), "b": list(range(8))},
+         (), False),
+        ("17 total 6+6+5", {"a": list(range(6)), "b": list(range(6)),
+                           "c": list(range(5))}, (), True),
+        ("9+8 both bounds", {"a": list(range(9)), "b": list(range(8))},
+         ("a",), True),
+    )
+    passed = 0
+    for label, diffs, want_units, want_total in cases:
+        errs = checkmod.documented_delta_bound_errors(diffs)
+        got_units = tuple(sorted(
+            name for name in diffs
+            if any(e.startswith(name + " ") and "per-unit bound is 8" in e
+                   for e in errs)))
+        got_total = any("global bound is 16" in e for e in errs)
+        want_len = len(want_units) + (1 if want_total else 0)
+        if (got_units, got_total, len(errs)) == (want_units, want_total,
+                                                 want_len):
+            passed += 1
+        else:
+            print(f"  MISMATCH {label}: got units={got_units} "
+                  f"total={got_total} ({len(errs)} errors), spec "
+                  f"units={want_units} total={want_total}")
+    return passed, len(cases)
+
+
+def _load_mutated(tmp, rel, old, new, name):
+    """One exact edit applied to a module, loaded from tmp; the live
+    module stays cached. Used to prove the new parser/validator guards
+    can fail, just like the closure guard mutations."""
+    src = (REPO / rel).open(encoding="utf-8", newline="").read()
+    src = src.replace("\r\n", "\n")
+    if old not in src:
+        return None
+    path = tmp / f"{name}.py"
+    path.write_text(src.replace(old, new, 1), encoding="utf-8", newline="")
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+MODULE_MUTATIONS = (
+    ("wall-schema-opened", "tools/fe9/model/parse.py",
+     "    if unknown:", "    if False:", "schema"),
+    ("delta-bound-deleted", "tools/fe9/check.py",
+     "        if len(offsets) > MAX_DOCUMENTED_DIFFS_PER_UNIT:",
+     "        if False:", "bounds"),
+)
+
 
 MUTATIONS = (
     ("overlap", {"overlap": False}, "I1"),
@@ -976,7 +1145,25 @@ def layer_mutations(res):
         print(f"  {'caught' if caught else 'NOT CAUGHT'} join:{name} "
               f"(expected {sorted(expect) or 'clean'}{tail}")
         caught_all = caught_all and caught
-    n = len(MUTATIONS) + len(JOIN_MUTATIONS)
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d)
+        for name, rel, old, new, kind in MODULE_MUTATIONS:
+            mod = _load_mutated(tmp, rel, old, new,
+                                "mut_" + name.replace("-", "_"))
+            if mod is None:
+                print(f"  NOT CAUGHT {name} (anchor gone from {rel})")
+                caught_all = False
+                continue
+            with contextlib.redirect_stdout(io.StringIO()):
+                if kind == "schema":
+                    passed, total = _agreement_units_toml(parser=mod)
+                else:
+                    passed, total = _agreement_delta_bounds(checkmod=mod)
+            caught = passed < total
+            print(f"  {'caught' if caught else 'NOT CAUGHT'} {name} "
+                  f"(agreement {passed}/{total})")
+            caught_all = caught_all and caught
+    n = len(MUTATIONS) + len(JOIN_MUTATIONS) + len(MODULE_MUTATIONS)
     return caught_all, f"{n}/{n} mutations caught" if caught_all \
         else "a guard mutation went uncaught — the layer no longer guards it"
 
@@ -1429,6 +1616,12 @@ ANCHORS = (
     ("tools/fe9/model/parse.py", "region row outside a unit header"),
     ("tools/fe9/model/parse.py", "not a tab"),
     ("tools/fe9/model/parse.py", "is not '<section> 0xSTART-0xEND'"),
+    ("tools/fe9/model/parse.py", '_WALL_KEYS = frozenset(("class", "detail", "rows"))'),
+    ("tools/fe9/model/parse.py", '_ATTEMPT_KEYS = frozenset(("variant", "verdict", "row"))'),
+    ("tools/fe9/model/parse.py", "has unknown key(s)"),
+    ("tools/fe9/model/parse.py", "{field}.{name} must be {typ.__name__}"),
+    ("tools/fe9/model/parse.py", "must be a nonempty list of"),
+    ("tools/fe9/model/parse.py", "attempt.verdict"),
     ("tools/fe9/model/unit.py", "registers object(s) with no split claim"),
     ("tools/fe9/model/unit.py", "lies inside no DOL section row"),
     ("tools/fe9/model/unit.py", "Code rows only"),
@@ -1439,6 +1632,10 @@ ANCHORS = (
     ("tools/fe9/check.py", "resolves to a split/"),
     ("tools/fe9/check.py", "resolves to nothing"),
     ("tools/fe9/check.py", "documented_diffs offset"),
+    ("tools/fe9/check.py", "MAX_DOCUMENTED_DIFFS_PER_UNIT = 8"),
+    ("tools/fe9/check.py", "MAX_DOCUMENTED_DIFFS_TOTAL = 16"),
+    ("tools/fe9/check.py", "per-unit bound is"),
+    ("tools/fe9/check.py", "global bound is"),
     ("tools/fe9/check.py", "inside no DOL section row"),
     ("tools/fe9/slice.py", "blocks do not tile"),
     ("tools/fe9/slice.py", "must exactly match one "),
