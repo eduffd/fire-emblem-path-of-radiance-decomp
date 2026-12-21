@@ -71,7 +71,9 @@ Preconditions:
   verdict.
 - Progress percentages are objdiff-based screening evidence only; a green
   build or 100% status is not an accept verdict (objdiff misses link packing).
-- GFEP01/GFEJ01 have no report/status integration; `dol_check --version`
-  skips the GFEE01 progress summary.
+- The status surface is GFEE01-only and `dol_check --version GFEP01`/
+  `--version GFEJ01` skips the GFEE01 progress summary. With `-v GFEP01`
+  configured, `ninja build/GFEP01/report.json` still generates an objdiff
+  report for the GFEP01 units.
 - `status --json` reports `hooks_installed`; when false, run
   `python3 -m tools.fe9.commits install` once per clone.

@@ -2,7 +2,7 @@
 
 Usage:
   python3 -m tools.fe9.dol_delta DOL_A DOL_B
-      [--symbols-a PATH --symbols-b PATH] [--json]
+      [--symbols-a PATH --symbols-b PATH] [--json] [--function-map PATH]
 
 Reports each DOL's path, byte size, SHA-1, entry, BSS address/size and
 loaded_end; header equality; every nonzero section row's offset, VMA and
@@ -18,6 +18,11 @@ rows in a symbols file is compared as a group by the sorted code blobs of
 its occurrences and reported once under that name. Malformed input exits 1,
 naming the path and problem. Default output is compact text that prunes
 long span and entry lists with a note; --json prints the full structure.
+
+--function-map PATH writes the per-function content correspondence as a
+TSV, one row per mapped DOL_B function: B name/section/VMA/size, blob
+SHA-256, count of DOL_A function rows sharing that blob, and the A
+occurrences as name@section:0xVMA joined by ';'.
 """
 import hashlib
 import json
@@ -384,6 +389,32 @@ def compare_function_content(inp_a: DolInput, inp_b: DolInput,
     }
 
 
+FUNCTION_MAP_COLUMNS = (
+    "b_name", "b_section", "b_vma", "b_size", "blob_sha256",
+    "a_match_count", "a_matches",
+)
+
+
+def function_map_rows(inp_a: DolInput, inp_b: DolInput,
+                      symbols_a: Path, symbols_b: Path
+                      ) -> list[tuple[str, str, str, str, str, int, str]]:
+    """Per-DOL_B-function correspondence rows from SHA-256 body matching."""
+    mapped_a, _ = _mapped_function_blobs(inp_a, load_functions(symbols_a))
+    mapped_b, _ = _mapped_function_blobs(inp_b, load_functions(symbols_b))
+    a_by_hash: dict[bytes, list[FunctionSymbol]] = {}
+    for rec, _, digest in mapped_a:
+        a_by_hash.setdefault(digest, []).append(rec)
+    rows = []
+    for rec, _, digest in mapped_b:
+        matches = a_by_hash.get(digest, [])
+        labels = ";".join(
+            f"{m.name}@{m.section}:0x{m.vma:X}" for m in matches)
+        rows.append((
+            rec.name, rec.section, f"0x{rec.vma:X}", f"0x{rec.size:X}",
+            digest.hex(), len(matches), labels))
+    return rows
+
+
 def _dol_meta(inp: DolInput) -> dict:
     return {
         "path": inp.path,
@@ -565,9 +596,13 @@ def main(argv=None) -> int:
                     help="symbols.txt that owns DOL_B symbol addresses")
     ap.add_argument("--json", action="store_true",
                     help="print the full structured report as JSON")
+    ap.add_argument("--function-map", type=Path, metavar="PATH",
+                    help="write the per-function content correspondence TSV to PATH")
     args = ap.parse_args(argv)
     if (args.symbols_a is None) != (args.symbols_b is None):
         ap.error("--symbols-a and --symbols-b must be supplied together")
+    if args.function_map is not None and args.symbols_a is None:
+        ap.error("--function-map needs --symbols-a and --symbols-b")
     try:
         inp_a = load_dol(args.dol_a)
         inp_b = load_dol(args.dol_b)
@@ -582,6 +617,18 @@ def main(argv=None) -> int:
         print(f"dol_delta: {e}", file=sys.stderr)
         return 1
     report = build_report(inp_a, inp_b, symbols, function_content)
+    if args.function_map is not None:
+        try:
+            rows = function_map_rows(inp_a, inp_b,
+                                     args.symbols_a, args.symbols_b)
+            with args.function_map.open("w", encoding="utf-8", newline="") as f:
+                f.write("\t".join(FUNCTION_MAP_COLUMNS) + "\n")
+                for row in rows:
+                    f.write("\t".join(map(str, row)) + "\n")
+        except (DolDeltaError, OSError) as e:
+            print(f"dol_delta: {args.function_map}: cannot write function map: {e}",
+                  file=sys.stderr)
+            return 1
     print(json.dumps(report, indent=1, sort_keys=True) if args.json
           else render_text(report))
     return 0
