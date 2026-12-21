@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Bounded-exhaustive verification of the seal-pin state machine: the
-lifecycle of config/GFEE01/build.sha1 across the seal, the ninja CHECK
-edge, the commit-hook pin lanes, configure's checkfile check, and the
-Seal verdict model.
+lifecycle of each target's config/<version>/build.sha1 across the seal,
+the ninja CHECK edge (GFEE01), the commit-hook pin lanes, configure's
+checkfile check, and the Seal verdict model.
 
 The promise (.audit/fsm/seal-pin.md, DECISIONS rows
-84/1054-1055): only the seal writes the pin and only after a fresh
-dol_check --relink PASS; no pin state can produce a green CHECK unless
-the built DOL exists and the identity half -- which reads no pin --
-agrees with orig through documented_diffs; no commit moves the pin
-without a pass verdict, an added DECISIONS row naming the staged value,
-and a run-stamped .verify/ record binding that value.
+84/1054-1055): only the seal writes a target's pin and only after that
+target's fresh dol_check --relink PASS; no pin state can produce a green
+CHECK unless the built DOL exists and the identity half -- which reads no
+pin -- agrees with orig through documented_diffs; no commit moves the
+GFEE01 pin without a pass verdict, an added DECISIONS row naming the
+staged value, and a run-stamped .verify/ record binding that value.
+GFEP01/GFEJ01 pin moves remain outside the commit-hook pin lanes until
+their version-aware classification is wired (README notes the deferral).
 
 Independent spec per layer, never the code's own comparison style: a
 one-regex grammar from the extraction report, a payload table for Seal,
@@ -23,11 +25,11 @@ real needs git and ninja).
 
 Layers (run names):
 
-  grammar    every checkfile text in the bounded corpus (sha shape x
-             separator x target x wrapper) through the spec regex, the
-             model transcription of parse.py:396-446, and the real
-             parser; dead-value classification against real
-             check.checkfile_text_errors
+  grammar    every checkfile text in the bounded corpus per target
+             version (sha shape x separator x target x wrapper) through
+             the spec regex, the model transcription of the target-aware
+             parse.py grammar, and the real parser; dead-value
+             classification against real check.checkfile_text_errors
   payload    real verdict.Seal constructor over every state x payload
              combo, and real verdict.seal_of vs the model over temp
              roots (pin class x DOL presence)
@@ -39,17 +41,40 @@ Layers (run names):
              x naming row) through the hook transcription and the
              spec; the real slot/marker corpus from commits.py
   configure  real check.build_sha1_check vs the model over temp roots
-             (absent, malformed, dead, live; reads no DOL bytes)
+             (absent with/without the relink-bootstrap env, malformed,
+             dead, live; reads no DOL bytes) for all three targets
   traces     documented behaviors replayed as assertions, on real code
              where cheap (slots, fix text, truncated-pin refusal)
-  live       the real tree: pin parses and is not dead, real seal_of
-             matches the model, real CHECK halves green, preflight ok
-  mutations  every guarded rule broken -- four real-source edits loaded
+  live       the real tree: each target's pin parses and is not dead and
+             matches its built DOL; GFEE01 also checks real seal_of, the
+             real CHECK halves, and obj preflight
+  mutations  every guarded rule broken -- six real-source edits loaded
              in memory, nine model guard flips -- the matching layer
              MUST flag each one
 
 Bounds are printed with every count: a pass is exhaustive to that count
-and no further. Reads the tree; writes nothing outside temp dirs.
+and no further. Current default run: 4,206 grammar texts across 3
+versions (36 grammar-valid); 37 payload checks; 160-state machine with
+45 reachable states from 2 seeds and 12 seal applications audited; 150
+judge contexts; 27 configure temp roots across 3 targets (bootstrap env
+cases included); 108 trace assertions over 11 behaviours; 12 live checks
+(3/3 target pins matched); 15 mutations (9 model flips + 6 real-source
+edits). Reads the tree; writes nothing outside temp dirs.
+
+Covered code: tools/fe9/target.py version paths and dump SHAs;
+tools/fe9/model/parse.py target-aware checkfile grammar and read_checkfile;
+tools/fe9/check.py target-aware checkfile_text_errors/build_sha1_check and
+relink-bootstrap exemption; tools/fe9/seal.py target-aware write path;
+tools/fe9/model/verdict.py GFEE01 Seal/seal_of; tools/fe9/check_gate.py
+GFEE01 CHECK halves; tools/fe9/commits.py GFEE01 pin lanes;
+.claude/skills/verify/scripts/dol_check.py target-aware relink/evidence;
+config/GFEE01|GFEP01|GFEJ01/build.sha1 and their built DOLs. GFEP01/GFEJ01
+pin moves remain outside the commit-hook pin lanes and CHECK edge, the
+README-documented deferral; the machine layer remains the GFEE01 pin
+invariant abstractly while grammar/configure/live cover all targets.
+
+Sync commit: 5f863967 (2026-12-21; the product tree this pass checked;
+verification files updated after that commit).
 
 Usage: python3 .claude/skills/seal-pin/scripts/seal_pin_check.py [--only LAYER ...]
 """
@@ -68,16 +93,29 @@ REPO = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(REPO))
 
 from tools.fe9 import check as check_mod  # noqa: E402
-from tools.fe9 import check_gate, commits, worktree  # noqa: E402
+from tools.fe9 import check_gate, commits, target, worktree  # noqa: E402
 from tools.fe9.model import parse as parse_mod  # noqa: E402
 from tools.fe9.model import verdict as verdict_mod  # noqa: E402
 
 LAYERS = ("grammar", "payload", "machine", "judge", "configure",
           "traces", "live", "mutations")
 
-TARGET = "build/GFEE01/main.dol"  # parse.py:368
+# Independent target table for the spec side. The model transcribes
+# tools/fe9/target.py separately; the live tree is checked against both.
+SPEC_TARGETS = {
+    "GFEE01": "build/GFEE01/main.dol",
+    "GFEP01": "build/GFEP01/main.dol",
+    "GFEJ01": "build/GFEJ01/main.dol",
+}
+SPEC_DUMPS = {
+    "GFEE01": "6c03eb837fdd77c3382e899a532d3225604f0005",
+    "GFEP01": "b3047fd669d35319e3ae72cef330cc8c64e508d1",
+    "GFEJ01": "3c8ec6a661fde43f7ea694a79b009112fbade031",
+}
+VERSIONS = tuple(SPEC_TARGETS)
+TARGET = SPEC_TARGETS["GFEE01"]
 ZEROS = "0" * 40  # check.py:138
-DUMP_SHA = worktree.DUMP_SHA  # the class-L dead value (DECISIONS row 84)
+DUMP_SHA = SPEC_DUMPS["GFEE01"]  # the class-L dead value (DECISIONS row 84)
 
 
 @contextlib.contextmanager
@@ -98,17 +136,16 @@ def sha1_bytes(data: bytes) -> str:
 # The spec side of each layer, written from the extraction report, not
 # from the code's control flow.
 
-_SPEC_LINE = re.compile(r"([0-9a-f]{40})  (build/GFEE01/main\.dol)")
-
-
-def spec_grammar(text):
+def spec_grammar(text, version="GFEE01"):
     """Report section 1: exactly one non-comment line, a 40-lowercase-hex
-    sha, exactly two spaces, then build/GFEE01/main.dol."""
+    sha, exactly two spaces, then the target version's build/<version>/main.dol."""
+    target_path = SPEC_TARGETS[version]
+    pattern = re.compile(r"([0-9a-f]{40})  " + re.escape(target_path))
     claims = [line.strip() for line in text.splitlines()
               if line.strip() and not line.strip().startswith("#")]
     if len(claims) != 1:
         return ("refused", None)
-    m = _SPEC_LINE.fullmatch(claims[0])
+    m = pattern.fullmatch(claims[0])
     return ("ok", m.group(1)) if m else ("refused", None)
 
 
@@ -161,32 +198,32 @@ _SHA_RE = re.compile(r"[0-9a-f]{40}")  # parse.py:369
 _HEX_RE = re.compile(r"[0-9A-Fa-f]{40}")  # parse.py:370
 
 
-def model_grammar(text):
-    """Transcription of parse_checkfile_text (parse.py:396-446): strip
-    each line, skip blanks and # comments, refuse a second claim line,
-    then shape, separator, case, and target checks in the code's order."""
+def model_grammar(text, version="GFEE01"):
+    """Transcription of target-aware parse_checkfile_text: strip each line,
+    skip blanks and # comments, refuse a second claim line, then shape,
+    separator, case, and the version-resolved target path in code order."""
     claim = None
     for i, raw in enumerate(text.splitlines(), start=1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
         if claim is not None:
-            return ("refused", None)  # parse.py:409-413 second line
+            return ("refused", None)  # second claim line
         claim = (i, line)
     if claim is None:
-        return ("refused", None)  # parse.py:415-419 no line
+        return ("refused", None)  # no line
     m = _LINE_RE.match(claim[1])
     if not m:
-        return ("refused", None)  # parse.py:421-425 shape
+        return ("refused", None)  # shape
     sha, sep, path = m.groups()
     if sep != "  ":
-        return ("refused", None)  # parse.py:427-430 separator
+        return ("refused", None)  # separator
     if _HEX_RE.fullmatch(sha) and sha != sha.lower():
-        return ("refused", None)  # parse.py:431-435 lowercase
+        return ("refused", None)  # lowercase
     if not _SHA_RE.fullmatch(sha):
-        return ("refused", None)  # parse.py:436-440 sha shape
-    if path != TARGET:
-        return ("refused", None)  # parse.py:441-445 target
+        return ("refused", None)  # sha shape
+    if path != target.resolve(version).checkfile_target:
+        return ("refused", None)  # resolved target path
     return ("ok", sha)
 
 
@@ -265,7 +302,9 @@ def model_judge(staged, kind, record, row, mut):
 _SHA_SHAPES = ("a" * 40, "A" * 40, ZEROS, "a" * 39, "a" * 41,
                "a" * 20 + "A" * 20, "z" * 40, DUMP_SHA)
 _SEPS = ("  ", " ", "\t", "   ", "")
-_TARGETS = (TARGET, "orig/GFEE01/sys/main.dol", "")
+_TARGETS = tuple(SPEC_TARGETS.values()) + (
+    "orig/GFEE01/sys/main.dol", "orig/GFEP01/sys/main.dol",
+    "orig/GFEJ01/sys/main.dol", "")
 _WRAPPERS = (
     ("bare", lambda s: s),
     ("comment-before", lambda s: "# c\n" + s),
@@ -280,16 +319,17 @@ _WRAPPERS = (
 
 def build_corpus():
     texts = set()
-    for sha, sep, tgt in itertools.product(_SHA_SHAPES, _SEPS, _TARGETS):
-        line = sha + sep + tgt
-        for _, wrap in _WRAPPERS:
-            texts.add(wrap(line))
+    for version in VERSIONS:
+        for sha, sep, tgt in itertools.product(_SHA_SHAPES, _SEPS, _TARGETS):
+            line = sha + sep + tgt
+            for _, wrap in _WRAPPERS:
+                texts.add((version, wrap(line)))
     return sorted(texts)
 
 
-def real_grammar(pm, text):
+def real_grammar(pm, text, version="GFEE01"):
     try:
-        claim = pm.parse_checkfile_text(text, "corpus")
+        claim = pm.parse_checkfile_text(text, "corpus", version=version)
         return ("ok", str(claim.sha))
     except pm.CheckfileError:
         return ("refused", None)
@@ -298,42 +338,45 @@ def real_grammar(pm, text):
 
 
 def grammar_sweep(report, real_parse=None, real_errors=None,
-                  check_fix=True, dead=(DUMP_SHA, "c" * 40)):
+                  check_fix=True, dead=("c" * 40,)):
     """Spec == model == real parser on every corpus text; on grammar-ok
     texts the dead-value class matches real checkfile_text_errors; on
     real refusals the message carries its named fix (parse.py messages
     all end in a 'fix:' line)."""
     real_parse = real_parse or parse_mod
     n = ok_n = 0
-    for text in build_corpus():
+    for version, text in build_corpus():
         n += 1
-        want = spec_grammar(text)
-        got_m = model_grammar(text)
+        want = spec_grammar(text, version)
+        got_m = model_grammar(text, version)
         if want != got_m:
-            report.append(f"spec/model disagree on {text!r}: "
+            report.append(f"spec/model disagree on {text!r} ({version}): "
                           f"spec {want} model {got_m}")
-        got_r = real_grammar(real_parse, text)
+        got_r = real_grammar(real_parse, text, version)
         if want != got_r:
-            report.append(f"spec/real disagree on {text!r}: "
+            report.append(f"spec/real disagree on {text!r} ({version}): "
                           f"spec {want} real {got_r}")
         if want[0] != "ok":
             if check_fix and got_r[0] == "refused":
                 try:
-                    real_parse.parse_checkfile_text(text, "corpus")
+                    real_parse.parse_checkfile_text(text, "corpus",
+                                                    version=version)
                 except real_parse.CheckfileError as e:
                     if "fix:" not in str(e):
                         report.append(f"real refusal lacks its named fix: "
-                                      f"{text!r}: {e}")
+                                      f"{text!r} ({version}): {e}")
             continue
         ok_n += 1
         sha = want[1]
-        want_dead = model_dead(sha, dead)
+        version_dead = tuple(dead) + (SPEC_DUMPS[version],)
+        want_dead = model_dead(sha, version_dead)
         if real_errors is not None:
-            got_dead = bool(real_errors(text, dead))
+            got_dead = bool(real_errors(text, version_dead, version=version))
             if want_dead != got_dead:
-                report.append(f"dead class disagrees on {sha}: "
+                report.append(f"dead class disagrees on {sha} ({version}): "
                               f"model {want_dead} real {got_dead}")
-    return (f"{n} checkfile texts (8 sha shapes x 5 separators x 3 targets "
+    return (f"{n} checkfile texts across {len(VERSIONS)} versions "
+            f"(8 sha shapes x 5 separators x {len(_TARGETS)} targets "
             f"x 7 wrappers, deduped), {ok_n} grammar-valid: spec == model "
             f"== tools/fe9/model/parse.py, dead classes == "
             f"check.checkfile_text_errors")
@@ -613,21 +656,26 @@ def judge_sweep(mut, report, with_real=True):
 
 # ----------------------------------------------------- configure layer
 
-_CFG = ("object_base: orig/GFEE01\n"
-        "object: sys/main.dol\n"
-        f"hash: {DUMP_SHA}\n"
-        "symbols: config/GFEE01/symbols.txt\n"
-        "splits: config/GFEE01/splits.txt\n"
-        "mw_comment_version: 11\n")
+def _cfg(version):
+    return (f"object_base: orig/{version}\n"
+            "object: sys/main.dol\n"
+            f"hash: {SPEC_DUMPS[version]}\n"
+            f"symbols: config/{version}/symbols.txt\n"
+            f"splits: config/{version}/splits.txt\n"
+            "mw_comment_version: 11\n")
 
 
-def model_configure(pin_exists, text, dead):
-    """Transcription of build_sha1_check (check.py:176-195) via
-    checkfile_text_errors (:141-173). Deliberately negative: it reads no
-    DOL bytes, so a never-built live-looking sha passes."""
+def model_configure(pin_exists, text, dead, version="GFEE01",
+                    bootstrap=None):
+    """Transcription of target-aware build_sha1_check via
+    checkfile_text_errors. Deliberately negative: it reads no DOL bytes,
+    so a never-built live-looking sha passes. The relink bootstrap signal
+    exempts a missing pin only when its value names this target."""
     if not pin_exists:
+        if bootstrap == version:
+            return "none"
         return "missing"
-    g = model_grammar(text or "")
+    g = model_grammar(text or "", version)
     if g[0] != "ok":
         return "grammar"
     if g[1] == ZEROS:
@@ -650,39 +698,70 @@ def classify_configure(errors):
     return "grammar"
 
 
-def configure_sweep(report):
-    """Real check.build_sha1_check vs the model over temp roots, all
-    with no build/ directory: the check must pass a live-looking sha
-    without any DOL to compare against (check.py:147-152)."""
+def configure_sweep(report, checkmod=None):
+    """Real target-aware check.build_sha1_check vs the model over temp
+    roots, all with no build/ directory: the check must pass a live-looking
+    sha without any DOL to compare against, refuse an absent pin unless the
+    relink bootstrap env names this target, and name the version's dead
+    dump sha when config.yml carries it."""
+    checkmod = checkmod or check_mod
     live = "e" * 40
-    cases = (
-        ("absent pin", False, None, True),
-        ("malformed pin", True, f"{'a' * 39}  {TARGET}\n", True),
-        ("zeros pin", True, f"{ZEROS}  {TARGET}\n", True),
-        ("dump-sha pin + config.yml row", True, f"{DUMP_SHA}  {TARGET}\n", True),
-        ("live pin + config.yml row", True, f"{live}  {TARGET}\n", True),
-        ("dump-sha pin, no config.yml", True, f"{DUMP_SHA}  {TARGET}\n", False),
-        ("live pin, no config.yml", True, f"{live}  {TARGET}\n", False),
-    )
     n = 0
-    for label, pin_exists, text, with_yml in cases:
-        n += 1
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            (root / "config/GFEE01").mkdir(parents=True)
-            if with_yml:
-                (root / "config/GFEE01/config.yml").write_text(_CFG, encoding="utf-8", newline="")
-            if pin_exists:
-                (root / "config/GFEE01/build.sha1").write_text(text, encoding="utf-8", newline="")
-            dead = (DUMP_SHA,) if with_yml else ()
-            want = model_configure(pin_exists, text, dead)
-            got = classify_configure(check_mod.build_sha1_check(root))
-        if want != got:
-            report.append(f"configure disagrees on {label}: model {want}, "
-                          f"real {got}")
-    return (f"{n} temp roots (absent/malformed/zeros/dump-sha/live pin x "
-            f"with/without the config.yml dead row), no build DOL in any: "
-            f"model == check.build_sha1_check")
+    env_key = check_mod.RELINK_BOOTSTRAP_ENV
+    for version in VERSIONS:
+        target_path = SPEC_TARGETS[version]
+        dump_sha = SPEC_DUMPS[version]
+        other = next(v for v in VERSIONS if v != version)
+        cases = (
+            ("absent pin", False, None, True, None),
+            ("absent pin + matching bootstrap", False, None, True, version),
+            ("absent pin + other bootstrap", False, None, True, other),
+            ("malformed pin", True, f"{'a' * 39}  {target_path}\n", True, None),
+            ("zeros pin", True, f"{ZEROS}  {target_path}\n", True, None),
+            ("dump-sha pin + config.yml row", True,
+             f"{dump_sha}  {target_path}\n", True, None),
+            ("live pin + config.yml row", True,
+             f"{live}  {target_path}\n", True, None),
+            ("dump-sha pin, no config.yml", True,
+             f"{dump_sha}  {target_path}\n", False, None),
+            ("live pin, no config.yml", True,
+             f"{live}  {target_path}\n", False, None),
+        )
+        for label, pin_exists, text, with_yml, bootstrap in cases:
+            n += 1
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                cfgdir = root / "config" / version
+                cfgdir.mkdir(parents=True)
+                if with_yml:
+                    (cfgdir / "config.yml").write_text(
+                        _cfg(version), encoding="utf-8", newline="")
+                if pin_exists:
+                    (cfgdir / "build.sha1").write_text(
+                        text, encoding="utf-8", newline="")
+                dead = (dump_sha,) if with_yml else ()
+                want = model_configure(pin_exists, text, dead, version,
+                                       bootstrap)
+                saved = os.environ.get(env_key)
+                try:
+                    if bootstrap is None:
+                        os.environ.pop(env_key, None)
+                    else:
+                        os.environ[env_key] = bootstrap
+                    got = classify_configure(checkmod.build_sha1_check(
+                        root, version=version))
+                finally:
+                    if saved is None:
+                        os.environ.pop(env_key, None)
+                    else:
+                        os.environ[env_key] = saved
+            if want != got:
+                report.append(f"configure disagrees on {version} {label}: "
+                              f"model {want}, real {got}")
+    return (f"{n} temp roots across {len(VERSIONS)} targets (absent pin "
+            f"with/without matching relink-bootstrap env, malformed, zeros, "
+            f"dump-sha, live pin x config.yml dead row), no build DOL in "
+            f"any: model == check.build_sha1_check")
 
 
 # ----------------------------------------------------- traces layer
@@ -806,38 +885,93 @@ def run_traces(report):
                and s[3] == "FREE" and s[5] == "YES" for s in seen):
         report.append("finding 2's state is no longer reachable in the "
                       "model: re-examine the documented_diffs hole")
-    return f"{n} assertions over 10 documented behaviors (T1-T10)"
+    # T11: the target-aware grammar binds each version to its own build DOL
+    # path, and the relink bootstrap exemption is target-specific.
+    for version in VERSIONS:
+        tgt = SPEC_TARGETS[version]
+        other_tgt = SPEC_TARGETS[next(v for v in VERSIONS if v != version)]
+        good = f"{'b' * 40}  {tgt}\n"
+        n += 1
+        if spec_grammar(good, version) != ("ok", "b" * 40) or \
+                model_grammar(good, version) != ("ok", "b" * 40) or \
+                real_grammar(parse_mod, good, version)[0] != "ok":
+            report.append(f"target grammar rejected a valid {version} pin")
+        n += 1
+        wrong = f"{'b' * 40}  {other_tgt}\n"
+        if spec_grammar(wrong, version)[0] != "refused" or \
+                model_grammar(wrong, version)[0] != "refused" or \
+                real_grammar(parse_mod, wrong, version)[0] != "refused":
+            report.append(f"target grammar accepted another target's path "
+                          f"for {version}")
+    n += 1
+    saved = os.environ.get(check_mod.RELINK_BOOTSTRAP_ENV)
+    try:
+        os.environ[check_mod.RELINK_BOOTSTRAP_ENV] = "GFEP01"
+        if check_mod.build_sha1_check(REPO, version="GFEP01") != [] or \
+                model_configure(False, None, (), "GFEP01", "GFEP01") != "none":
+            report.append("relink bootstrap no longer exempts the missing "
+                          "pin of its own target")
+    finally:
+        if saved is None:
+            os.environ.pop(check_mod.RELINK_BOOTSTRAP_ENV, None)
+        else:
+            os.environ[check_mod.RELINK_BOOTSTRAP_ENV] = saved
+    return f"{n} assertions over 11 documented behaviors (T1-T11)"
 
 
 # ----------------------------------------------------- live layer
 
 def run_live(report):
-    """The real tree, cheaply: the committed pin parses and is not dead,
-    the real seal_of agrees with the model, the real CHECK halves are
-    green, and the obj preflight is clean. Degrades to a note, not a
-    crash, when the build DOL or the dump is absent."""
+    """The real tree, cheaply: each target's committed pin parses, is not
+    dead, passes its target-aware build_sha1_check, and matches its built
+    DOL; GFEE01 also checks real seal_of, the real CHECK halves, and the
+    obj preflight. Degrades to a note, not a crash, when a build DOL or the
+    dump is absent."""
     checked = 0
+    target_shas = {}
+    for version in VERSIONS:
+        pin_path = REPO / f"config/{version}/build.sha1"
+        dol_path = REPO / SPEC_TARGETS[version]
+        pin_text = None
+        if pin_path.exists():
+            checked += 1
+            pin_text = pin_path.open(encoding="utf-8", newline="").read()
+            if spec_grammar(pin_text, version) != model_grammar(pin_text, version) or \
+                    spec_grammar(pin_text, version) != real_grammar(
+                        parse_mod, pin_text, version):
+                report.append(f"live {version} pin disagrees with the "
+                              "grammar spec")
+            got = real_grammar(parse_mod, pin_text, version)
+            if got[0] != "ok":
+                report.append(f"live {version} pin does not parse (a sealed "
+                              "repo always parses; a refusal means the pin "
+                              "was hand-broken)")
+            else:
+                target_shas[version] = got[1]
+            errs = check_mod.checkfile_text_errors(
+                pin_text, (SPEC_DUMPS[version],), version=version)
+            if errs:
+                report.append(f"live {version} pin is dead: "
+                              f"{errs[0].splitlines()[0]}")
+            cfg_errs = check_mod.build_sha1_check(REPO, version=version)
+            if cfg_errs:
+                report.append(f"live {version} build_sha1_check: "
+                              f"{cfg_errs[0].splitlines()[0]}")
+            dol_sha = sha1_bytes(dol_path.read_bytes()) if dol_path.exists() else None
+            if dol_sha is not None and version in target_shas:
+                checked += 1
+                if target_shas[version] != dol_sha:
+                    report.append(f"live {version} pin sha "
+                                  f"{target_shas[version]} != built DOL "
+                                  f"{dol_sha}")
+        else:
+            report.append(f"live {version} pin absent: a sealed repo always "
+                          "has one")
     pin_path = REPO / "config/GFEE01/build.sha1"
     dol_path = REPO / "build/GFEE01/main.dol"
     orig_path = REPO / worktree.DUMP
-    pin_text = None
-    if pin_path.exists():
-        checked += 1
-        pin_text = pin_path.open(encoding="utf-8", newline="").read()
-        if spec_grammar(pin_text) != model_grammar(pin_text) or \
-                spec_grammar(pin_text) != real_grammar(parse_mod, pin_text):
-            report.append("live pin disagrees with the grammar spec")
-        if real_grammar(parse_mod, pin_text)[0] != "ok":
-            report.append("live pin does not parse (a sealed repo always "
-                          "parses; a refusal means the pin was hand-broken)")
-        errs = check_mod.checkfile_text_errors(pin_text, (DUMP_SHA,))
-        if errs:
-            report.append(f"live pin is dead: {errs[0].splitlines()[0]}")
-        cfg_errs = check_mod.build_sha1_check(REPO)
-        if cfg_errs:
-            report.append(f"live build_sha1_check: {cfg_errs[0].splitlines()[0]}")
-    else:
-        report.append("live pin absent: a sealed repo always has one")
+    pin_text = (pin_path.open(encoding="utf-8", newline="").read()
+                if pin_path.exists() else None)
     dol_sha = sha1_bytes(dol_path.read_bytes()) if dol_path.exists() else None
     if pin_text is not None or dol_sha is not None:
         checked += 1
@@ -868,14 +1002,16 @@ def run_live(report):
     else:
         report.append("(live identity half skipped: build DOL or orig dump "
                       "absent; vacuous without a build DOL, check_gate.py:83-85)")
-    checked += 1
-    obj_err = check_mod.obj_reference_error(REPO)
-    if obj_err is not None:
-        report.append(f"live obj preflight: {obj_err.splitlines()[0]}")
+    for version in VERSIONS:
+        checked += 1
+        obj_err = check_mod.obj_reference_error(REPO, version=version)
+        if obj_err is not None:
+            report.append(f"live {version} obj preflight: "
+                          f"{obj_err.splitlines()[0]}")
     size = f"{dol_path.stat().st_size}B" if dol_path.exists() else "absent"
-    stat = (f"{checked} live checks on the real tree (pin "
-            f"{'present' if pin_path.exists() else 'absent'}, build DOL "
-            f"{size}, orig dump "
+    stat = (f"{checked} live checks on the real tree ("
+            f"{len(target_shas)}/{len(VERSIONS)} target pins parsed and "
+            f"matched to built DOLs, GFEE01 build DOL {size}, orig dump "
             f"{'present' if orig_path.exists() else 'absent'})")
     # the skipped-half entries are degradation notes, not findings: the
     # layer is green when nothing failed, and the notes explain what did
@@ -889,13 +1025,18 @@ def run_live(report):
 # ----------------------------------------------------- mutations layer
 
 def _load_mutated(tmp, rel, old, new, name):
-    """One exact edit applied to a module, loaded from tmp under its own
-    name (the tiling_check pattern): the live module stays cached."""
+    """Exact edits applied to a module, loaded from tmp under its own
+    name (the tiling_check pattern): the live module stays cached. A
+    tuple of (old, new) pairs breaks a rule guarded at two layers."""
     src = (REPO / rel).open(encoding="utf-8", newline="").read()
-    if old not in src:
-        return None
+    src = src.replace("\r\n", "\n")
+    edits = old if new is None else ((old, new),)
+    for old_i, new_i in edits:
+        if old_i not in src:
+            return None
+        src = src.replace(old_i, new_i, 1)
     path = tmp / f"{name}.py"
-    path.write_text(src.replace(old, new, 1), encoding="utf-8", newline="")
+    path.write_text(src, encoding="utf-8", newline="")
     spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -918,6 +1059,14 @@ REAL_MUTATIONS = (
     ("truncated-sha-accepted", "tools/fe9/model/parse.py",
      "    if not _CHECKFILE_SHA.fullmatch(sha):", "    if False:",
      "grammar"),
+    ("target-path-ignored", "tools/fe9/model/parse.py",
+     (("    if path != t.checkfile_target:", "    if False:"),
+      ("        if self.path != t.checkfile_target:", "        if False:")),
+     None, "grammar"),
+    ("bootstrap-refused", "tools/fe9/check.py",
+     "        if os.environ.get(RELINK_BOOTSTRAP_ENV) == t.version:\n"
+     "            return []",
+     "        if False:\n            return []", "configure"),
     ("unknown-seal-carries-both", "tools/fe9/model/verdict.py",
      "        if both:", "        if False:", "payload"),
     ("identity-fix-advises-reseal", "tools/fe9/check_gate.py",
@@ -960,6 +1109,8 @@ def run_mutations(report):
             sub = []
             if layer == "grammar":
                 grammar_sweep(sub, real_parse=mod, check_fix=False)
+            elif layer == "configure":
+                configure_sweep(sub, checkmod=mod)
             elif layer == "payload":
                 payload_sweep(sub, vmod=mod)
             elif layer == "traces" and "reseal" in label:

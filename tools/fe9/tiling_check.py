@@ -31,18 +31,36 @@ Layers (run names):
              fragments + build.sha1 pin run through the real
              check.validate (the check_fixtures._root pattern): the
              verdict AND the named fix must match the spec in both
-             directions
+             directions; target-version configs prove check.validate
+             threads config.version into config/<version> paths
   live       the spec re-decided on the repo's live splits.txt and
-             config.json — the check_fixtures convention that a
-             stricter spec can never ship while the real config fails
-             it, and that the real config satisfies the promise
+             build/GFEE01/config.json — the check_fixtures convention
+             that a stricter spec can never ship while the real config
+             fails it, and that the real config satisfies the promise;
+             GFEP01/GFEJ01 tracked splits are re-decided claim-vs-claim
+             (their untracked auto config artifacts are not live truth)
   mutations  each guarded rule broken in memory (the
              check_fixtures._mutated_configure pattern): the layer
              that guards it MUST go RED, so a passing run is known to
              be able to fail
 
 Bounds are printed with every count: a pass is exhaustive to that
-count and no further. --deep widens the universes.
+count and no further. --deep widens the universes. Current default run:
+70,227 overlap pairs, 79,408 gap inputs, 85 splits grammar texts,
+887 validate configs (588 expected failures, including 4 GFEP01/GFEJ01
+version-threading configs), live GFEE01 3,618 claims + 26 autos plus
+GFEP01/GFEJ01 claim-vs-claim checks, and 6 mutations.
+
+Covered code: tools/fe9/check.py _overlaps/_gaps/straddle rules and
+version-aware validate/auto_regions, tools/fe9/model/parse.py
+parse_splits_text/auto_regions, tools/fe9/model/ids.py Region semantics,
+tools/fe9/target.py version paths, config/GFEE01/splits.txt and
+build/GFEE01/config.json, plus config/GFEP01|GFEJ01/splits.txt for
+claim-vs-claim. GFEP01/GFEJ01 auto config artifacts are untracked build
+output and are not live-checked; configure/ninja owns that match.
+
+Sync commit: 5f863967 (2026-12-21; the product tree this pass checked;
+verification files updated after that commit).
 
 Usage: python3 -m tools.fe9.tiling_check [--deep] [--only LAYER ...]
 """
@@ -60,7 +78,7 @@ from types import SimpleNamespace
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from tools.fe9 import check, cli, worktree
+from tools.fe9 import check, cli, target, worktree
 from tools.fe9.model import parse as parse_mod
 from tools.fe9.model.ids import Region
 from tools.fe9.model.parse import (CHECKFILE_PATH, CHECKFILE_TARGET,
@@ -396,16 +414,42 @@ def _auto_json(autos):
         for i, (sec, s, e) in enumerate(autos)]})
 
 
-def _validate_verdict(mod, root):
+def _validate_verdict(mod, root, version="GFEE01"):
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf):
-            mod.validate(SimpleNamespace(libs=[], version="GFEE01"), root)
+            mod.validate(SimpleNamespace(libs=[], version=version), root)
         return False, ""
     except SystemExit as e:
         return True, str(e)
     except Exception as e:  # noqa: BLE001 - a wiring change is a finding
         return True, f"UNEXPECTED {type(e).__name__}: {e}"
+
+
+def _write_target_root(root, version, claims, autos):
+    """Synthetic root for one target: config/<v> files and build/<v>
+    config.json, proving validate follows config.version."""
+    t = target.resolve(version)
+    (root / t.config_dir).mkdir(parents=True, exist_ok=True)
+    (root / t.config_yml).write_text(
+        f"object_base: orig/{version}\n"
+        "object: sys/main.dol\n"
+        f"hash: {t.dump_sha}\n"
+        f"symbols: {t.symbols.as_posix()}\n"
+        f"splits: {t.splits.as_posix()}\n"
+        "mw_comment_version: 11\n", encoding="utf-8", newline="")
+    (root / t.checkfile).write_text(
+        f"{'1' * 40}  {t.checkfile_target}\n",
+        encoding="utf-8", newline="")
+    lines = []
+    for name, r in claims:
+        lines.append(f"{name}:\n\t{r[0]}       start:0x{r[1]:X} "
+                     f"end:0x{r[2]:X}")
+    (root / t.splits).write_text("\n".join(lines) + "\n",
+                                 encoding="utf-8", newline="")
+    (root / t.build_dir).mkdir(parents=True, exist_ok=True)
+    (root / t.config_json).write_text(_auto_json(autos or ()),
+                                      encoding="utf-8", newline="")
 
 
 def _spec_flags(claims, autos):
@@ -491,6 +535,30 @@ def run_validate(mod, singles_upto, triples_upto, report, small=False):
                             f"{_describe(claims, autos)}: {text}")
             if len(report) >= 4:
                 break
+    # Target-version validation: config.version selects config/<version>
+    # splits/pin and build/<version>/config.json autos.
+    targeted = 0
+    for version in ("GFEP01", "GFEJ01"):
+        for label, claim, autos, want_fail in (
+                ("clean", (".text", 0, 2), ((".text", 2, 4),), False),
+                ("straddle", (".text", 0, 2), ((".text", 1, 4),), True)):
+            n += 1
+            targeted += 1
+            with tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                _write_target_root(root, version, (("game/a.c", claim),),
+                                   autos)
+                got, text = _validate_verdict(mod, root, version)
+            if got != want_fail:
+                first = text.splitlines()[0] if text else "(no output)"
+                report.append(
+                    f"target {version} {label}: spec says "
+                    f"{'fail' if want_fail else 'pass'}, checker says "
+                    f"{'fail' if got else 'pass'}\n      checker said: {first}")
+            elif want_fail and "partially straddles auto region" not in text:
+                report.append(
+                    f"target {version} {label}: refusal lost the named "
+                    f"straddle fix")
     return n, flagged
 
 
@@ -568,9 +636,35 @@ def run_live(report):
     note = (f"{len(autos)} autos" if autos
             else "no build/GFEE01/config.json (dumpless: auto join "
                  "vacuous)")
+    # The tracked GFEP01/GFEJ01 splits receive the claim-vs-claim half of
+    # the same promise. Their auto-join is left to configure/ninja because
+    # build/<version>/config.json is an untracked build artifact and can
+    # predate a splits edit (GFEJ01's local artifact did at this sync).
+    target_notes = []
+    for version in ("GFEP01", "GFEJ01"):
+        path = REPO / f"config/{version}/splits.txt"
+        if not path.exists():
+            target_notes.append(f"{version} splits absent")
+            continue
+        t_units = parse_splits_text(
+            path.open(encoding="utf-8", newline="").read(), path.as_posix())
+        t_claims = [(name, (int(r.start), int(r.end), r.section))
+                    for name, rs in t_units.items() for r in rs]
+        t_coll = 0
+        for i in range(len(t_claims)):
+            for j in range(i + 1, len(t_claims)):
+                a, b = t_claims[i][1], t_claims[j][1]
+                if check._overlaps(Region(a[2], a[0], a[1]),
+                                   Region(b[2], b[0], b[1])):
+                    t_coll += 1
+                    report.append(
+                        f"live {version} claims collide: "
+                        f"{t_claims[i][0]} and {t_claims[j][0]}")
+        target_notes.append(f"{version} {len(t_claims)} claims, {t_coll} "
+                            f"collisions (auto join not live-checked)")
     return (f"{len(claims)} claims + {note}, {len(zeros)} zero-length "
             f"markers: {collide} collisions, {straddles} straddles "
-            f"(spec == checker)"), not report
+            f"(spec == checker); " + "; ".join(target_notes)), not report
 
 
 _MUTATIONS = (
@@ -588,6 +682,9 @@ _MUTATIONS = (
     ("reversed-range-accepted", "tools/fe9/model/parse.py",
      "            if start > end:", "            if start > end + 1:",
      "grammar"),
+    ("auto-regions-version-ignored", "tools/fe9/check.py",
+     "    autos = auto_regions(root, version=version)",
+     "    autos = auto_regions(root)", "validate"),
 )
 
 
