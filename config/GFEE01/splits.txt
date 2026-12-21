@@ -3085,6 +3085,9 @@ game/menu_800A39C4.c:
 game/debug_800A39F8_band.c:
 	.text       start:0x800A39F8 end:0x800A3A68
 
+game/fn_800A3A68.c:
+	.text       start:0x800A3A68 end:0x800A3B90
+
 game/fn_800A3B90.c:
 	.text       start:0x800A3B90 end:0x800A3D08
 
