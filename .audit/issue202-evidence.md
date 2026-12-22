@@ -27,12 +27,14 @@ Evidence files: `.verify/dol-check-GFEJ01-20261222-190243.txt` (baseline),
 `.verify/dol-check-GFEJ01-20261222-193601.txt` (wave 2),
 `.verify/dol-check-GFEJ01-20261222-194448.txt` (wave 3).
 
-GFEP01 (`configure.py -v GFEP01`): rc=0 at each wave and at final check;
-logs `.verify/issue202-gfep01-config-wave1.log`,
+GFEP01 (`configure.py -v GFEP01`): each wave's configure run exited 0 and
+its stdout log is `.verify/issue202-gfep01-config-wave1.log`,
 `.verify/issue202-gfep01-config-wave2.log`,
-`.verify/issue202-gfep01-config-wave3.log`,
-`.verify/issue202-gfep01-config-final.log`. Relink is blocked on this
-machine because `orig/GFEP01/sys/main.dol` is absent:
+`.verify/issue202-gfep01-config-wave3.log`; those logs hold stdout only,
+so the per-wave exit codes come from the run transcript. A fresh final
+rerun captured both stdout and exit status: `.verify/issue202-gfep01-config-final.log`
+and `.verify/issue202-gfep01-config-final-rc.txt` (`exit: 0`). Relink is
+blocked on this machine because `orig/GFEP01/sys/main.dol` is absent:
 `ninja build/GFEP01/main.dol` fails with `Reading directory orig/GFEP01`
 (`.verify/issue202-gfep01-ninja.log`), and
 `dol_check.py --version GFEP01 --relink` exits 2
@@ -59,8 +61,13 @@ Per-wave files: `.verify/issue202-census-wave1.txt`,
 `.verify/issue202-gx-project-point-asm.txt` (source
 `build/GFEE01/asm/game/gx_project_point.s`): `lfs` at `0x24(r29)`,
 `0x2c(r29)`, `0x38(r29)`, `0x3c(r29)`, `0x4c(r29)`, `0x50(r29)` map to
-local `proj[1..6]`, and `addi r3, r29, 0xa4` supplies the `GXProject` mtx
-argument; empty spans stay padded in `include/game/gx_project_point.h`.
+local `proj[1..6]`, and `addi r3, r29, 0xa4` supplies the `GXProject`
+argument pointer. The `mtx[3][4]` shape at +0xa4 is the SDK contract in
+`.verify/issue202-gx-project-point-type-evidence.txt`:
+`include/dolphin/gx/GXTransform.h:13` declares `const f32 mtx[3][4]`,
+`include/dolphin/mtx.h:22` defines `typedef f32 Mtx[3][4]`, and
+`src/DolphinSDK/GXTransform.c:6-18` indexes `mtx[0..2][0..3]`; empty spans
+stay padded in `include/game/gx_project_point.h`.
 
 ## Tool and fixture checks
 
@@ -74,10 +81,15 @@ Earlier hook-context green run:
 `.verify/rename-wave-fixtures-20261222-192130/summary.txt`.
 Encoding fixtures green: `.verify/encoding-fixtures-20261222-192849/summary.txt`.
 
-`python3 -m tools.fe9.cli --check`:
-`.verify/issue202-cli-check.txt`: `cli-help: GREEN: 68 command(s) clean,
-0 bad; answer lane: 0 defect(s); import lane: 0 defect(s); parser lane: 0
-defect(s); fixtures lane: 0 defect(s); invocation lane: 0 defect(s)`.
+`python3 -m tools.fe9.cli --check`: `.verify/issue202-cli-check-final.txt`
+(with exit status) and `.verify/issue202-cli-check.txt`: `cli-help: GREEN:
+68 command(s) clean, 0 bad; answer lane: 0 defect(s); import lane: 0
+defect(s); parser lane: 0 defect(s); fixtures lane: 0 defect(s);
+invocation lane: 0 defect(s)`. `ruff check tools/ configure.py
+.claude/skills/` (`exit: 0`) is `.verify/issue202-ruff.txt`; the tracked
+line-ending check (`exit: 0`) is `.verify/issue202-eol.txt`. These cheap
+lanes were re-run after the tool commit; the commit trailer's claim came
+from the same commands in the run transcript before this snapshot existed.
 
 `python3 -m tools.fe9.verdict_audit --base 212442d6 --head HEAD`:
 `.verify/issue202-verdict-audit.txt`: `verdict-audit: GREEN: 0 offender(s)
@@ -85,7 +97,10 @@ in 212442d6..HEAD`.
 
 Map stale check (`rename_wave --manifest ... --dry-run`):
 `.verify/issue202-maps-stale-check-final.txt`: all 8 manifest rows applied,
-0 file(s) changed, `already applied; no stale references`.
+0 file(s) changed, `already applied; no stale references`. Direct map row
+check `.verify/issue202-maps-rows.txt`: both `.audit/gfej01-function-map.tsv`
+and `.audit/gfep01-fnmap.tsv` have `updated_rows= 4 stale_rows= 0`; the
+four updated rows per map are listed there with `jp_name | us_name | us_unit`.
 
 Manifest/trail: `.audit/issue202-rename-manifest.tsv`,
 `.audit/issue202-rename.tsv`; DECISIONS rows 3168-3170 recorded via `cite`.
@@ -98,3 +113,11 @@ Manifest/trail: `.audit/issue202-rename-manifest.tsv`,
   checked; the bulk `src/game` rename backlog remains open.
 - `.verify/` artifacts are machine-local; the exact outputs are copied in
   this file and in the PR #214 comment.
+- Independent cross-family trail review is BLOCKED: two Agent dispatches
+  requesting `sonnet` and `strata/glimmer-gsq-rco-iq3_xxs` both ran on
+  `tensorfold/DeepSeek-V4.1-Flash-TF`, the parent's provider/family. Both
+  same-family review passes ran and their flags are addressed in the
+  trail; PR #214 stays open for the operator's review, not merged.
+- PR CI checks for the final head were still pending/not reported when
+  this snapshot was last written; the local hook pass lanes and verify
+  evidence are recorded above.
