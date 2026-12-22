@@ -416,19 +416,44 @@ def rewrite_source(text: str, remap: dict[str, str]) -> str:
         i += 1
     return "".join(out)
 
-def gfee01_extra_flags() -> dict[str, list[str]]:
-    """GFEE01 per-object extra_cflags, owned by configure.py."""
+def gfee01_compile_options() -> dict[str, dict]:
+    """Resolved GFEE01 object options, owned by configure.py, retargeted to GFEP01."""
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     import configure  # noqa: PLC0415
     args = configure.parser.parse_args([])
     cfg = configure.build_config(args)
-    return {obj.name: list(obj.options.get("extra_cflags") or [])
-            for lib in cfg.libs or [] for obj in lib["objects"]}
+    objects = cfg.objects()
+    out = {}
+    for name, obj in objects.items():
+        opts = obj.options
+        cflags = []
+        for flag in opts.get("cflags") or []:
+            flag = flag.replace("build/GFEE01/include", "build/GFEP01/include")
+            if flag == "-DBUILD_VERSION=0":
+                flag = "-DBUILD_VERSION=1"
+            if flag == "-DVERSION_GFEE01":
+                flag = "-DVERSION_GFEP01"
+            cflags.extend(shlex.split(flag))
+        extra = []
+        for flag in opts.get("extra_cflags") or []:
+            extra.extend(shlex.split(flag))
+        if not any(f.startswith("-lang") for f in cflags + extra):
+            suffix = Path(name).suffix.lower()
+            lang = "-lang=c++" if suffix in (".cc", ".cp", ".cpp", ".cxx") else "-lang=c"
+            extra.append(lang)
+        out[name] = {
+            "cflags": cflags,
+            "extra_cflags": extra,
+            "mw_version": opts.get("mw_version"),
+            "shift_jis": bool(opts.get("shift_jis")),
+            "extab_padding": opts.get("extab_padding"),
+        }
+    return out
 
 
 def compile_probe(unit: str, flags: list[str],
-                  extra_flags: dict[str, list[str]]) -> tuple[int, Path, str]:
+                  options: dict[str, dict]) -> tuple[int, Path, str]:
     remap = parse_remap_flags(flags)
     src = ROOT / "src" / unit
     text = src.open(encoding="utf-8", newline="").read()
@@ -438,7 +463,9 @@ def compile_probe(unit: str, flags: list[str],
     out = ROOT / "build" / "gfep01_reuse_probe" / "obj" / unit.replace("/", "_").replace(".c", "")
     out.parent.mkdir(parents=True, exist_ok=True)
     obj = out.with_suffix(".o")
-    cmd = ([str(EXE)] + CF_GAME + extra_flags.get(unit, []) +
+    opts = options[unit]
+    exe = ROOT / "build" / "compilers" / str(opts["mw_version"]) / "mwcceppc.exe"
+    cmd = ([str(exe)] + opts["cflags"] + opts["extra_cflags"] +
            ["-c", str(gen.relative_to(ROOT)), "-o", str(obj)])
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
@@ -557,7 +584,7 @@ def main(argv: list[str] | None = None) -> int:
         pair_maps = build_pair_maps(rows)
         mapped_by_us = function_rows(rows)
         aliases = alias_definitions()
-        extra_flags = gfee01_extra_flags() if args.probe else {}
+        options = gfee01_compile_options() if args.probe else {}
         cands = candidates(rows, syms_a, syms_b)
         if args.prefix:
             cands = [c for c in cands if c["unit"].startswith(args.prefix)]
@@ -578,7 +605,7 @@ def main(argv: list[str] | None = None) -> int:
                 rejected.append((unit, str(e)))
                 continue
             if args.probe:
-                rc, obj, log = compile_probe(unit, flags, extra_flags)
+                rc, obj, log = compile_probe(unit, flags, options)
                 if rc != 0:
                     rejected.append((unit, f"compile failed: {log[-200:]}"))
                     continue
