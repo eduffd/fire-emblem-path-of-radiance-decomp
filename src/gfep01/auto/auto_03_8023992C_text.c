@@ -1,0 +1,76 @@
+extern void __flush_buffer(...);
+extern void __prep_buffer(...);
+
+asm void __flush_buffer(...) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    stw r31, 0xc(r1)
+    mr r31, r3
+    stw r30, 0x8(r1)
+    mr r30, r4
+    lwz r3, 0x1c(r3)
+    lwz r0, 0x24(r31)
+    subf. r0, r3, r0
+    beq L_802399A4
+    stw r0, 0x28(r31)
+    addi r5, r31, 0x28
+    lwz r12, 0x40(r31)
+    lwz r3, 0x0(r31)
+    lwz r4, 0x1c(r31)
+    lwz r6, 0x48(r31)
+    mtctr r12
+    bctrl
+    cmplwi r30, 0x0
+    beq L_80239988
+    lwz r0, 0x28(r31)
+    stw r0, 0x0(r30)
+    L_80239988:
+    cmpwi r3, 0x0
+    beq L_80239994
+    b L_802399D8
+    L_80239994:
+    lwz r3, 0x18(r31)
+    lwz r0, 0x28(r31)
+    add r0, r3, r0
+    stw r0, 0x18(r31)
+    L_802399A4:
+    lwz r0, 0x1c(r31)
+    li r3, 0x0
+    stw r0, 0x24(r31)
+    lwz r0, 0x20(r31)
+    stw r0, 0x28(r31)
+    lwz r5, 0x18(r31)
+    lwz r4, 0x2c(r31)
+    lwz r0, 0x28(r31)
+    and r4, r5, r4
+    subf r0, r4, r0
+    stw r0, 0x28(r31)
+    lwz r0, 0x18(r31)
+    stw r0, 0x34(r31)
+    L_802399D8:
+    lwz r0, 0x14(r1)
+    lwz r31, 0xc(r1)
+    lwz r30, 0x8(r1)
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
+}
+
+asm void __prep_buffer(...) {
+    nofralloc
+    lwz r0, 0x1c(r3)
+    stw r0, 0x24(r3)
+    lwz r0, 0x20(r3)
+    stw r0, 0x28(r3)
+    lwz r5, 0x18(r3)
+    lwz r4, 0x2c(r3)
+    lwz r0, 0x28(r3)
+    and r4, r5, r4
+    subf r0, r4, r0
+    stw r0, 0x28(r3)
+    lwz r0, 0x18(r3)
+    stw r0, 0x34(r3)
+    blr
+}
