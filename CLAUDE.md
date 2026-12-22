@@ -39,6 +39,23 @@ A CHECK failure names one fix per half. The pin half: run `.claude/skills/verify
 A commit touching build inputs (`config/GFEE01/build.sha1`, `config/GFEE01/config.yml`, `config/GFEE01/splits.txt`, `config/GFEE01/symbols.txt`, `config/GFEE01/units.toml`, `configure.py`, `include/`, `src/`) carries a verdict trailer: `Verdict: pass (<evidence>)` or `Verdict: wip <reason>` for honest unverified work.
 <!-- docgen:verdict-grammar:end -->
 
+## Rule classes and enforcers
+
+<!-- rule-enforcer-table:start -->
+| Rule class | Enforcer |
+| --- | --- |
+| Accepted DOL and seal | `.claude/skills/verify/scripts/dol_check.py --relink`, `python3 -m tools.fe9.seal` |
+| Build-input verdict trailer | `.githooks/commit-msg`, `python3 -m tools.fe9.commits hook`, `python3 -m tools.fe9.verdict_audit --prove` |
+| Hook installation and wiring | `.claude/skills/commit-hooks/scripts/commit_hooks_check.py`, `python3 -m tools.fe9.commits install` |
+| Live config, symbols and doc fixtures | `python3 -m tools.fe9.check_fixtures`, `python3 -m tools.fe9.model.fixtures`, `python3 -m tools.fe9.porcelain_fixtures` |
+| Claim lifecycle, tiling and carve coverage | `.claude/skills/claim-lifecycle/scripts/claim_lifecycle_check.py`, `python3 -m tools.fe9.tiling_check`, `python3 configure.py` |
+| Gate lanes and dispatch refusals | `.claude/skills/gate-lanes/scripts/gate_lanes_check.py`, `python3 -m tools.fe9.gate --fixtures` |
+| Fleet refusal fixtures | `python3 -m tools.fe9.fleet_fixtures` |
+| DECISIONS and lessons citation integrity | `python3 -m tools.fe9.decisions`, `python3 -m tools.fe9.decisions_fixtures`, `python3 -m tools.fe9.lesson_fixtures`, `python3 -m tools.fe9.porcelain.cite` |
+| Agent docs links and derived slots | `python3 -m tools.fe9.doclink --check`, `python3 -m tools.fe9.docgen --check` |
+| Rule-to-enforcer table drift | `python3 -m tools.fe9.check_fixtures rule-enforcers` |
+<!-- rule-enforcer-table:end -->
+
 ## Irreducible facts
 
 - A gitignored disc dump is required at `orig/GFEE01/` for GFEE01, `orig/GFEP01/` for GFEP01, and `orig/GFEJ01/` for GFEJ01. Worktrees only via `python3 -m tools.fe9.worktree new <name>` / `provision --dol <file>`; current worktree provisioning covers GFEE01. The large fleet population under `.claude/worktrees/` is normal, don't clean it up opportunistically.
