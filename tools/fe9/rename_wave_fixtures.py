@@ -174,7 +174,8 @@ FILES = {
 def _write(root: Path, rel: str, text: str) -> None:
     p = root / rel
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8", newline="")
+    with p.open("w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
 
 
 def _make_root(tmp: Path) -> Path:
@@ -186,8 +187,7 @@ def _make_root(tmp: Path) -> Path:
 
 def _manifest(root: Path) -> Path:
     path = root / "wave.tsv"
-    path.write_text(HEADER + "\n".join(MANIFEST_ROWS) + "\n",
-                    encoding="utf-8", newline="")
+    _write(root, "wave.tsv", HEADER + "\n".join(MANIFEST_ROWS) + "\n")
     return path
 
 
@@ -197,7 +197,8 @@ def _snapshot(root: Path) -> dict[str, bytes]:
 
 
 def _read(root: Path, rel: str) -> str:
-    return (root / rel).read_text(encoding="utf-8", newline="")
+    with (root / rel).open(encoding="utf-8", newline="") as fh:
+        return fh.read()
 
 
 def _expect(cond: bool, msg: str, fails: list[str]) -> None:
@@ -356,8 +357,7 @@ def _case_refusal(tmp: Path, label: str, mutate, manifest_rows=None,
         mutate(root)
     path = root / "wave.tsv"
     rows = MANIFEST_ROWS if manifest_rows is None else manifest_rows
-    path.write_text(HEADER + "\n".join(rows) + "\n",
-                    encoding="utf-8", newline="")
+    _write(root, "wave.tsv", HEADER + "\n".join(rows) + "\n")
     before = _snapshot(root)
     try:
         apply_manifest(root, path, dry_run=False)
@@ -382,23 +382,20 @@ def _case_census(tmp: Path) -> tuple[bool, str]:
 
 
 def _extra_symbol(r: Path) -> None:
-    p = r / "config/GFEE01/symbols.txt"
-    p.write_text(p.read_text(encoding="utf-8", newline="")
-                 + "GXTestHelper = .text:0x8000FFFF; "
-                   "// type:function size:0x4\n",
-                 encoding="utf-8", newline="")
-
+    rel = "config/GFEE01/symbols.txt"
+    _write(r, rel, _read(r, rel)
+           + "GXTestHelper = .text:0x8000FFFF; "
+             "// type:function size:0x4\n")
 
 def _extra_file(r: Path) -> None:
     _write(r, "src/game/new_unit.c", "already here\n")
 
 
 def _remove_old_symbol(r: Path) -> None:
-    p = r / "config/GFEE01/symbols.txt"
-    lines = [ln for ln in p.read_text(encoding="utf-8",
-                                        newline="").splitlines()
+    rel = "config/GFEE01/symbols.txt"
+    lines = [ln for ln in _read(r, rel).splitlines()
              if not ln.startswith("fn_8000ABCD")]
-    p.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="")
+    _write(r, rel, "\n".join(lines) + "\n")
 
 
 def run() -> int:
