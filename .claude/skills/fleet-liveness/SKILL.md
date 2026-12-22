@@ -37,7 +37,7 @@ Covered code: `tools/fe9/fleet.py` (`arm`, `retire_timer`, `launch`, `dispatch`,
 
 Sync commit: 9c9840f0 (2026-12-21; the product tree this pass checked; verification files added after that commit).
 
-Bounds: 2 slots, cap 1, depth 4. The model explores 99 reachable states and 200 transitions at the default bounds. Replays cover 9 incident classes: row 7 unverified arm (exec bit and ps line), row 9 stale watchdog timer, row 18 duplicate writer, cap overflow, DECISIONS row 274 launch into main, rows 2048-2049 dead-at-birth, kill without reason, and snapshot-before-signal (row 27). Mutations flip all 8 guards and require the invariants layer to go RED. The live layer checks 16 function-scoped anchors, 3 ordering checks, and 3 watchdog anchors.
+Bounds: 2 slots, cap 1, depth 4. The model explores 99 reachable states and 200 transitions at the default bounds. Replays cover 9 incident classes: unverified arm (exec bit and ps line; `.audit/decomp-fleet-2026-10-25.tsv` seq 7), stale watchdog timer (`.audit/decomp-fleet-2026-10-25.tsv` seq 9), duplicate writer (`.audit/decomp-fleet-2026-10-22.tsv` seq 18), cap overflow, worker ninja runs in the fleet-owning checkout (DECISIONS row 274), dead-at-birth (`.audit/decomp-fleet-2026-10-25.tsv` seqs 2048-2049), kill without reason, and snapshot-before-signal (`.audit/decomp-fleet-2026-10-25.tsv` seq 27). Mutations flip all 8 guards and require the invariants layer to go RED. The live layer checks 16 function-scoped anchors, 3 ordering checks, and 3 watchdog anchors.
 
 Assumptions: timers fire only through the stale-timer replay. OS process groups, Windows `taskkill`, timer clocks, log contents, and endpoint policy are outside the model.
 

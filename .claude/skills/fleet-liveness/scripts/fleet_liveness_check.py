@@ -5,10 +5,12 @@ timer ownership, launch admission, dispatch probes, kills, and the recorded
 concurrency incidents.
 
 Past incidents replayed as pre-fix guard variants:
-  .audit/decomp-fleet-2026-10-25.tsv row 7 (unverified arm), row 9
-  (stale timer), row 18 of 2026-10-22.tsv (duplicate writer), rows
-  2048-2049 (dead-at-birth), DECISIONS row 274 (launch into main), and
-  snapshot-before-signal (row 27).
+  .audit/decomp-fleet-2026-10-25.tsv seq 7 (unverified arm), seq 9
+  (stale timer), .audit/decomp-fleet-2026-10-25.tsv seqs 2048-2049
+  (dead-at-birth), .audit/decomp-fleet-2026-10-22.tsv seq 18 (duplicate
+  writer), DECISIONS row 274 (worker ninja runs in the fleet-owning
+  checkout), and .audit/decomp-fleet-2026-10-25.tsv seq 27
+  (snapshot-before-signal).
 
 Bounds: 2 slots, cap 1, depth 4. Assumptions: timers fire only through the
 stale-timer replay; OS process groups, Windows taskkill, timer clocks, log
