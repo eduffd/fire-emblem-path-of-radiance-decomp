@@ -1,9 +1,5 @@
 """Version-aware path classification fixtures (issue #191).
 
-The classifier hard-coded GFEE01 config paths, so GFEP01 and GFEJ01
-config and manifest edits fell through as docs-only and CI skipped the
-build lane.
-
 Cases:
 
   targets  every target's splits.txt, symbols.txt, units.toml, config.yml,

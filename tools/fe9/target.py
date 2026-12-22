@@ -36,6 +36,24 @@ class Target:
         return self.config_dir / "build.sha1"
 
     @property
+    def reuse(self) -> Path:
+        return self.config_dir / "reuse.tsv"
+
+    @property
+    def asm_patch(self) -> Path:
+        return self.config_dir / "asm_patch.jsonl"
+
+    @property
+    def source_rules(self) -> Path:
+        return self.config_dir / "source_rules.jsonl"
+
+    @property
+    def build_input_files(self) -> tuple[Path, ...]:
+        return (self.splits, self.symbols, self.units, self.config_yml,
+                self.checkfile, self.reuse, self.asm_patch,
+                self.source_rules)
+
+    @property
     def build_dir(self) -> Path:
         return Path("build") / self.version
 

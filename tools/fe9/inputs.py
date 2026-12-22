@@ -5,11 +5,12 @@ hook) imports from here; no tool keeps its own copy
 constants were deleted in favor of this module).
 
   - does this path move matched_code?  -> is_content_input (gate lane 7:
-    src/**, include/**, splits.txt; flag and symbols.txt changes carry no
-    measure and are judged by lane 2)
+    src/**, include/**, per-target splits.txt; flag and symbols.txt changes
+    carry no measure and are judged by lane 2)
   - does this path change the build?   -> is_build_input (lane 7's set
-    plus symbols.txt, units.toml, config.yml (the provisional
-    linker_version pin), build.sha1, configure.py)
+    plus each target's symbols.txt, units.toml, config.yml (the provisional
+    linker_version pin), build.sha1, reuse.tsv, asm_patch.jsonl,
+    source_rules.jsonl, and configure.py)
   - may this path never be staged?     -> is_never_stage (generated or
     machine-local scratch; bare `orig` included after DECISIONS row 113:
     a staged orig symlink once replaced the dump dir with a self-loop,
@@ -17,24 +18,23 @@ constants were deleted in favor of this module).
 """
 import sys
 
-from tools.fe9 import cli
+from tools.fe9 import cli, target
 from tools.fe9.model.parse import CHECKFILE_PATH
 
 CONTENT_DIRS = ("src/", "include/")
-CONTENT_FILES = ("config/GFEE01/splits.txt",)
+CONTENT_FILES = tuple(t.splits.as_posix()
+                      for t in target.TARGETS.values())
 
 # The seal path, one constant shared with the checkfile grammar owner
 # (the hand-synced literal this folds; configure.py derives the same path
 # from config.version when it generates the ninja check rule).
 PIN_PATH = CHECKFILE_PATH
 
-BUILD_INPUT_FILES = CONTENT_FILES + (
-    "config/GFEE01/symbols.txt",
-    "config/GFEE01/units.toml",
-    "config/GFEE01/config.yml",
-    PIN_PATH,
-    "configure.py",
-)
+BUILD_INPUT_FILES = tuple(
+    path.as_posix()
+    for t in target.TARGETS.values()
+    for path in t.build_input_files
+) + ("configure.py",)
 
 STAGING_EXACT = ("build.ninja", "objdiff.json", "compile_commands.json",
                  "orig")
