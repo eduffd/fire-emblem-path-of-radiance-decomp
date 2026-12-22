@@ -325,6 +325,7 @@ jobs:
             .verify/
             build/${{ matrix.version }}/report.json
             build/${{ matrix.version }}/**/*.MAP
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: every command's --help exits 0, prints something,
@@ -456,6 +457,7 @@ jobs:
         with:
           name: gate-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: replays the row-690 o2dol misread (a capped diff
@@ -479,6 +481,7 @@ jobs:
         with:
           name: o2dol-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: replays the carve-registration fixtures (issue 62).
@@ -513,6 +516,7 @@ jobs:
         with:
           name: slice-ctors-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: replays the edit-time validation cases (F21 and
@@ -535,6 +539,7 @@ jobs:
         with:
           name: check-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: replays the fleet liveness incidents (watchdog
@@ -558,6 +563,7 @@ jobs:
         with:
           name: fleet-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: the kickoff standing prompt renders from policy
@@ -580,6 +586,7 @@ jobs:
         with:
           name: kickoff-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Cheap dumpless lane: replays the git-mechanics cases (the amend-fold
@@ -603,4 +610,5 @@ jobs:
         with:
           name: commit-fixture-evidence
           path: .verify/
+          include-hidden-files: true
           if-no-files-found: ignore
