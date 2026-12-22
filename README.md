@@ -43,8 +43,7 @@ It builds `sys/main.dol` for all three game IDs:
 # Dependencies
 
 - Python 3.
-- ninja. On macOS: `brew install ninja`.
-  - Also available via pip: `pip install ninja`.
+- ninja.
 
 All other tooling (decomp-toolkit, objdiff-cli, binutils, wibo, and the
 CodeWarrior compilers from files.decomp.dev) downloads automatically on the
@@ -65,20 +64,19 @@ Docker or Wine is needed.
   brew install ninja
   ```
 
-  Also available via pip: `pip install ninja`.
-
 ## Linux
 
-- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
-
-  ```sh
-  pip install ninja
-  ```
-
+- Install Python 3 and ninja with your distribution's package manager.
   On Debian/Ubuntu:
 
   ```sh
   sudo apt install python3 ninja-build
+  ```
+
+  On Fedora:
+
+  ```sh
+  sudo dnf install python3 ninja-build
   ```
 
 # Building
