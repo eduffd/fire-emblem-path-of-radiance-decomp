@@ -1,29 +1,3 @@
-/* game/monster_801271B0.s whole-unit conversion (FIED-22 wave 59 lane Q218).
-   1 fn fn_801271B0, 996B .text 0x801271B0-0x80127594 (249 insns, 10 local
-   labels, sliced from game/monster_801270A4.s) -- whole-unit nofralloc
-   register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals. The 4 sda21 reads strip
-   @sda21 and spell named-external scalars typed from symbols.txt: the 2
-   lbl_80367240 lwz reads int, the 2 lfs lbl_8036A3D4/lbl_8036A404 reads
-   float, all from tree-owned words (data_803699F8.c sdata2 floats;
-   strtold.c row 2287 recipe; monster_8013AAB4.c identical-shape precedent
-   on lfs sda21 reads), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 19 lbl_80275048 + 9 lbl_802904E0
-   lis@ha/addi@l pairs keep their relocs verbatim on unsigned char[] array
-   externs (rows 2185/2198; lbl_80275048 monster_8012601C.c same-label
-   precedent). The 1 crclr cr1eq site spells crxor 6, 6, 6 (row 2186/2195).
-   The 2 fmr register ops transcribe verbatim. The 42 bl sites over 10
-   distinct out-of-unit targets read extern void decls. Zero indirect sites
-   (no bctrl/bctr/mtctr, no jumptables), zero li-immediate sda21 sites,
-   zero lwzu, zero psq, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 wall not hit; default flags, no -opt level=0). All 10 local
-   .L_ branch labels spell L+full-address (Q215 autoproc_80055C74.c / Q212
-   precedent); label census scanned all symbol forms (only fn_/lbl_/.L_
-   present, no __files-form externs; Q5 lesson). */
 
 extern void fn_80009D74(...);
 extern void fn_8000A174(...);

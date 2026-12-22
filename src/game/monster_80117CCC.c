@@ -1,32 +1,3 @@
-/* game/monster_80117CCC.s whole-unit conversion (FIED-22 wave-51 lane Q187,
-   COORDINATION row FIED-22-Q187; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287 exemplars; monster_8013AAB4.c Q173 identical-shape precedent).
-   7 fns / 321 instructions / 19 local labels, .text 0x80117CCC-0x801181D0
-   (1,284B). Every fn is a nofralloc register-asm function (ptmf.c row-199
-   recipe) transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies. Dance census clean (standing order 22 not engaged): 0 xoris 0x8000,
-   0 lis 0x4330, 0 fsubs, 0 lfd/stfd, 0 fctiwz/psq, no jumptables, no 48 00
-   00 04 scheduler fillers (row-2334/2338 peephole wall not hit, no
-   extra_cflags needed). The 3 @sda21 sites (2 lbz lbl_80367289 .sbss
-   data:byte -> char by the Q59/Q75 byte-vocabulary fix; 1 lfs lbl_8036A1E8
-   .sdata2 data:float, defined anchor u8[4] in game/data_8036A180.c) drop
-   @sda21 and keep the (r0) base, spelling named-external width-typed scalars
-   (row-2330 decode; monster_8013AAB4.c identical-byte precedent on
-   lbl_8036A674), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 9 far-global lis@ha/addi@l pairs across
-   lbl_80274508/lbl_8028FDB0/lbl_80292230/lbl_80293C58/lbl_80293C84/
-   lbl_802CA518/lbl_802EF4C8/lbl_802EF4E0/lbl_80330708 keep their relocs
-   verbatim on unsigned char[] array externs (rows 2185/2198). The 1
-   fn-address lis@ha/addi@l pair (fn_80117D80, defined in this TU) reads an
-   extern void decl (extern decl + asm def same TU, row-199 precedent;
-   monster_8012601C.c Q160 route). The 34 bl sites over 29 distinct fn_
-   targets plus libc strlen go extern void decls. Zero mtctr/bctrl/bdnz,
-   zero cr sites, zero psq, zero lwzu, zero nops; oris/extsb/stmw/lmw/
-   rlwinm/cmplwi/subfic/orc transcribe verbatim. All 19 local .L_ labels are
-   defined in-unit and spell L + last-5-hex; label census scanned all symbol
-   forms (only fn_/lbl_/.L_ present, no __files-form externs; Q5 lesson).
-*/
 
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);

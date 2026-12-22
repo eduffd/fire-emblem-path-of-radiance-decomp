@@ -1,25 +1,3 @@
-/* game/monster_8009FABC.s whole-unit conversion (FIED-22 wave-94 lane Q361).
-   2 fns fn_8009FABC (144B, 36 insns) / fn_8009FB4C (148B, 37 insns), 292B
-   .text 0x8009FABC-0x8009FBE0, 73 insns, 10 .L_ labels -- whole-unit
-   nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op; standing order 22 dissolves per the lane
-   brief, no dance sites carved to a .s band. The 8 bl sites over 4
-   out-of-unit targets (fn_800AA794 x4, fn_80105C5C x2, fn_80105CEC x1,
-   fn_80024398 x1) read extern void decls. The lone li-immediate site
-   li r3, lbl_803675E4@sda21 (.sbss 0x8 data:4byte) spells la r3,
-   lbl_803675E4 over extern int lbl_803675E4 (row 2185; monster_801181F8.c
-   lbl_80367A40 precedent). Zero lis@ha/addi@l pairs, zero mtctr/bctrl,
-   zero crset/crclr, zero lwzu, zero psq, zero addic. reloc sites (Q283
-   wall clean), zero scheduler fillers (default flags, no -opt level=0).
-   The stmw/lmw r27 save-restore pair per fn transcribes as a register op
-   (autoproc precedent). All 10 .L_ labels spell L+last-5-hex (leading
-   zero dropped), collision-free within the unit. The TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_80024398(...);
 extern void fn_800AA794(...);

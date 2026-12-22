@@ -1,39 +1,3 @@
-/* game/monster_801C60E8.s whole-unit conversion (FIED-22 wave-20 lane Q74,
-   COORDINATION row FIED-22-Q74).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 9 fns / 933 instructions /
-   71 local labels, .text 0x801C60E8-0x801C6F7C (3,732B).
-   The unit is dance-bearing but every dance site is a register op, so
-   standing order 22 dissolves per the Q4/Q8/Q48-Q73 precedent chain
-   (monster_80194178 row 2363 newest): dance sites transcribe verbatim, no
-   .s band carve. Two bias-dance sites: fn_801C65E0 at 0x801C67B0 (1 xoris
-   0x8000 + 1 lis 0x4330 stack-pack, 2 stw, 1 lfd lbl_8036B470 bias read,
-   1 stack lfd, 1 fsubs, plus the 0x801C67DC fctiwz/stfd/lwz int-round trip)
-   and fn_801C6978 at 0x801C6A30 (2 xoris 0x8000 + 1 lis 0x4330 stack-packs,
-   2 stw, 1 lfd lbl_8036B470 bias read, 2 stack lfd, 2 fsubs); the third
-   fsubs (fn_801C6234 at 0x801C63D4) is a plain sda21-float angle wrap. The
-   bias reads spell named-external double scalars from the tree-owned sdata2
-   word lbl_8036B470 (0x4330000080000000, data_8036B3E0.c band fragment,
-   strtold.c row 2287 recipe), so this TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. The 32 sda21 sites (30 lfs
-   floats over 14 distinct lbl_8036B4xx words + 2 lfd doubles lbl_8036B470)
-   spell named-external width-typed scalars typed from symbols.txt, all
-   owned by the data_8036B3E0.c band. Of the 6 lis@ha/addi@l pairs, the
-   4 far-global lbl_ labels (lbl_8027D4B8, lbl_8027D540, lbl_802981D0,
-   lbl_802981F4) keep @ha/@l relocs verbatim on unsigned char[] externs
-   (rows 2185/2198); the 2 fn-address pairs (fn_801C7C08 out-of-unit,
-   fn_801C65E0 in-unit) read extern void decls (monster_8009A67C.c
-   precedent). The 63 bl sites over 43 distinct targets go extern void
-   decls, including libc acos and the GX and DCFlushRange names. The 7 mtctr
-   sites all drive counted bdnz loops; zero bctrl/bctr/jumptables (row 2236
-   precedent). 6 psq_st/psq_l sites spell their qr0 quantizer numeric. No
-   nops or scheduler fillers (48 00 00 04 absent; row-2334/2338 b-to-next
-   peephole wall not hit, -opt level=0 not needed), no lwzu, no li-sda21.
-   All 71 local .L_ labels are defined in-unit and spell L + last-5-hex.
-*/
 
 extern void DCFlushRange(...);
 extern void GXBegin(...);

@@ -1,12 +1,3 @@
-/* map_8002F770 whole-unit conversion (lane d50-qc).
-   Every fn is a nofralloc register-asm function (row 199 recipe;
-   rows 2175/2176/2185/2189 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue included - the
-   scheduler never runs over asm-function bodies. sdata2/sbss sda21
-   reads go named-external (row 2167 route) through dtk auto bands;
-   .rodata/.data/.bss lis@ha/addi@l pairs ride array externs (row
-   2185); this TU emits no .sdata/.sdata2 of its own, shifts no pool,
-   needs no home grant. */
 
 extern void OSGetTime(...);
 extern void __div2i(...);

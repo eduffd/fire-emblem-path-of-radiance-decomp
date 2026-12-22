@@ -1,26 +1,3 @@
-/* game/monster_80123D1C.s whole-unit conversion (wave-9 lane fied22-d).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no bctrl/
-   bctr, no jumptables): the 6 mtctr sites drive counted bdnz loops and
-   transcribe free (row 2236 precedent). The dance sites (lis 0x4330 / xoris
-   0x8000 / fctiwz compose) are register ops and transcribe verbatim; the 14
-   lfd bias/dance reads (lbl_8036A320/A330/A3A0/A3A8/A3B8) spell named-
-   external scalars typed from symbols.txt, so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant (rows 2195/2232 dance
-   recipe; the dance-magic placeholder homes lbl_8036A320/A330 read
-   named-external addend 0 and keep their granted ownership in
-   data_8036A320.c / data_8036A330.c). The 72 lfs floats and the two lwz-read
-   sdata2 words (lbl_8036A300/A304 typed int) go named-external scalars; the
-   nine far-global lis/addi @ha/@l labels (lbl_80274EE0-802CA518) and the
-   lwzu lbl_80274F10@l(r5) keep their @ha/@l relocs verbatim on array externs
-   (rows 2185/2198). The fn-address lis@ha/addi@l pairs (fn_80125388/
-   fn_801258E4/fn_80125BB0 in-unit, fn_8012600C out-of-unit) read extern void
-   decls (monster_8009A67C.c precedent). All other labels read named-external
-   through dtk's auto bands.
-*/
 
 extern void DCFlushRange(...);
 extern void GXBegin(...);

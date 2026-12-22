@@ -1,26 +1,3 @@
-/* Runtime.PPCEABI.H/ansi_fp_8022E660.s whole-unit conversion (FIED-22-Q1 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so the two __two_exp tail __str2dec
-   inline arms (0x80230774/778, 0x80230870/874) that wall'd the source-shape
-   attempts of rows 98/237 transcribe free. Dance census clean (no xoris
-   0x8000 / lis 0x4330 / fsubs / fctiwz / bias lfd): the float sites are
-   argument spills plus one fneg and one fcmpu, so standing order 22 does
-   not hold the unit in .s. The shared 0.0 literal lbl_8036BDC8 reads through
-   a named-external double scalar (row 96; dtk-owned fragment, dec2num.c
-   declares the same symbol) and emits R_PPC_EMB_SDA21 addend 0. The 23
-   lbl_80282B78@ha/@l pairs keep their relocs verbatim on the array extern
-   (digit table defined in dec2num.c .rodata). jumptable_8029E780 is defined
-   in-TU as void*[73] with (char*)__two_exp + 0xNN entries (btlanm_80033F18.c
-   form: R_PPC_ADDR32 __two_exp + addend); the asm lis@ha/addi@l pair reads
-   the in-TU definition. The trailing 4B gap is not emitted: mwcc .data is
-   8-aligned, the table ends 4 mod 8, and mwld zero-fills the alignment
-   padding before ctype.o's 8-aligned .data (printf->strtoul 4B gap at
-   0x8029EE0C is the in-tree precedent). Call targets: __num2dec_internal/
-   __timesdec/__two_exp same-TU extern decls (61b96b45 recipe form), the rest
-   named-external.
-*/
 
 extern void __div2u(...);
 extern void __mod2u(...);

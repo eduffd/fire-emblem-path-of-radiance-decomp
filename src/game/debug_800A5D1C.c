@@ -1,18 +1,3 @@
-/* game/debug_800A5D1C.s whole-unit conversion (wave-2 lane d50-w2d).
-   .text 0x800A5D1C-0x800A6578, 6 fns / 2140B. Every fn is a nofralloc
-   register-asm function (ptmf.c recipe, row 199; monster_8011ABC0.c v2
-   precedent this lane) transcribed verbatim from the DOL slice in written
-   DOL order — the scheduler never runs over asm-function bodies.
-
-   Dance reads: the 0x4330000080000000 bias word lbl_80369A78 (2 plain lfd
-   sites) and the 0x4330000000000000 word lbl_80369A88 (12 dance lfd sites)
-   are both defined u8[8] objects inside the landed band fragment
-   game/data_803699F8.c, read named-external (extern double, addend 0) —
-   byte-identical to the .s @sda21 form, no .sdata2 emitted, no pool shift,
-   no home grant (row 2167 named-external route). The sibling sdata2 floats
-   (lbl_80369A68/A80/A84/A90, same fragment) go named-external too; the
-   sbss/.sbss2 flag word lbl_803682A4 and counter words lbl_8036C478/47C/47E
-   are bss objects read named-external with no definitions needed. */
 
 extern void fn_8005C144(void* arg0);
 extern void* fn_8000CAF0(char* arg0, void* arg1);

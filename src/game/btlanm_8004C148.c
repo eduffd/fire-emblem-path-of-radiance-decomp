@@ -1,26 +1,3 @@
-/* game/btlanm_8004C148.s residual-tail whole-unit transcription (lane d50-qe).
-   .text 0x8004EB14-0x8004FA88, 3 fns / 3956B -- the tail lane d50-qa left as
-   .s (its head band 0x8004C148-0x8004EB14 landed as game/btlanm_8004C148_band.c).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189) transcribed verbatim from the DOL slice in written
-   order: prologue, body, epilogue, blr -- the scheduler never runs over
-   asm-function bodies.
-
-   Row d50-qa's wall was mis-diagnosed and is retired here. It held that the
-   .sdata word lbl_80366DC8 (read by all 3 fns) is unresolvable because
-   0x80366DA0-0x803670D8 is unclaimed in splits.txt. The section gap is real,
-   but an undefined .sdata word needs no tree definition: game/monster_800F2E70.c
-   (splits.txt:4666) reads lbl_80366E6C in the same gap as a bare scalar extern,
-   and game/fn_80067478.c (:2068) / game/fn_80067440.c / game/fn_80067460.c do
-   the same for lbl_80366DDC -- all registered, all green. The word is
-   runtime-initialised, so the unclaimed range contributes nothing to compare.
-   All 3 sda21 reads therefore go named-external as scalar externs:
-   lbl_80366DC8 (undefined, .sdata), lbl_80368FCC / lbl_80368FFC (defined u8[4]
-   in game/data_80368F98.c, spelled float to match btlanm_8004C148_band.c:134).
-   15 lis@ha/addi@l pairs spell verbatim on array externs (row 2185):
-   lbl_8026AB18 (.rodata string) and lbl_802EFFE8 (.bss). 20 crclr cr1eq spell
-   crxor 6,6,6; .L_ branch labels drop the dot. The TU emits no .sdata2 of its
-   own, shifts no pool, and needs no home grant. */
 
 extern void btlanm_tex_path(...);
 extern void fn_800056A0(...);

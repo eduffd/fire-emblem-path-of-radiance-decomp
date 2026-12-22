@@ -1,31 +1,3 @@
-/* game/monster_800E2E70.s whole-unit conversion (FIED-22-Q136 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 12 fns, 1078
-   instructions, 19 .L_ labels, .text 0x800E2E70-0x800E3F48 4,312B. The
-   unit is dance-bearing (47 xoris 0x8000, 16 lis 0x4330 stack-packs,
-   47 fsubs / 5 fmr / 2 fmuls / 2 fctiwz) but every dance site is a
-   register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain (gutil_800618E4 row 2334 / monster_802016EC row
-   2338): dance sites transcribe verbatim. The 27 sda21 sites across 4
-   labels go named-external scalars typed from symbols.txt: the 11 lfs
-   labels type float (lbl_80369F20/F24/F30, data_80369F20.c /
-   data_80369F30.c words) and lbl_80369F28 types double (data_80369F28.c
-   word); this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 19 lbl_80271DF8/lbl_80271F28/
-   lbl_8028E0C8/lbl_8028E0E8 far-global lis@ha/addi@l pairs keep their
-   relocs verbatim on unsigned char[] array externs (rows 2185/2198).
-   The 106 bl sites (28 external fn_ decls plus strlen) read extern void
-   decls; the 4 intra-unit bl sites (fn_800E3040 x3, fn_800E378C x1)
-   carry both the extern decl and the in-TU definition
-   (monster_800CB538.c precedent). The 2 mtctr/bctrl pairs transcribe
-   free; the fctiwz/stfd/lwz store-through-stack dance in fn_800E320C
-   transcribes verbatim; zero filler branches (48 00 00 04), zero lwzu,
-   zero psq, zero crset, zero li-immediate lbl sites, so default flags
-   (no extra_cflags). All 19 .L_ branch labels spell L + last-5-hex
-   (unique in this 0x800Exxxx range). */
 
 extern void fn_800076AC(...);
 extern void fn_80007770(...);

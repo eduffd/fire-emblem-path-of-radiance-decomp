@@ -1,28 +1,3 @@
-/* game/monster_801A94B0.s whole-unit conversion (FIED-22 wave-41 lane Q148,
-   COORDINATION row FIED-22-Q148; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287/2334/2338 exemplars).
-   12 fns, 714 instructions, 52 labels, .text 0x801A94B0-0x801A9FD8 2,856B.
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs/fadds/fmuls/fdivs/
-   fctiwz/lfs/lfd/stfs/stfd/psq - the unit has no floating-point instructions
-   at all, so standing order 22 does not fire. All 15 sda21 sites go
-   named-external width-typed scalars from symbols.txt: 11 li r3,
-   lbl_80367218@sda21 become la r3, lbl_80367218 (row 2185; q68/q116
-   precedent; .sbss data:4byte int), 2 lbz + 2 stb on lbl_80368218/lbl_80368219
-   (.sbss data:byte -> char, store/load width-typed). The TU emits no
-   .sdata2/.sdata/.sbss of its own and needs no home grant. The 9 lis@ha +
-   9 addi@l pairs over lbl_802CA518, lbl_802CA264 (.bss), lbl_8027B650
-   (.rodata), lbl_80331B70/lbl_80331BD4 (.bss) keep their relocs verbatim
-   on unsigned char[] array externs (rows 2185/2198). 54 bl sites over 24
-   extern void targets read extern void decls. The 2 crclr cr1eq sites spell
-   crxor 6, 6, 6 (row 2186). Zero filler branches (48 00 00 04), zero
-   b-to-next, zero b-to-blr, zero lwzu, zero mtctr/bctr/bctrl, zero
-   crset/psq/mtspr, so default flags (no extra_cflags). All 52 .L_ labels are
-   in-unit and spell L_801Axxxx. Label census scanned all label forms: only
-   fn_/lbl_/.L_, no __files-form externs (Q5/Q2338 lesson). */
 
 extern void fn_800056CC(...);
 extern void fn_80019DBC(...);

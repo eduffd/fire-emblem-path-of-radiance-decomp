@@ -1,11 +1,3 @@
-/* monster_800CF3E0_a1 whole-unit conversion (wave-4 lane d50-w4b).
-   Every fn is a nofralloc register-asm function (row 199 recipe;
-   rows 2175/2176/2185 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue included - the
-   scheduler never runs over asm-function bodies. sdata/sbss/sdata2
-   reads go named-external (row 2167 route) through tree-owned
-   definitions or dtk auto bands; this TU emits no .sdata/.sdata2
-   of its own, shifts no pool, needs no home grant. */
 
 extern void fn_80007124(...);
 extern void fn_80007290(...);

@@ -1,10 +1,3 @@
-/* game/btlanm_8004B588.s whole-unit asm->C conversion (predicate campaign).
-   5 fn(s): fn_8004B588, fn_8004B8F8, fn_8004B984, fn_8004BAC4, fn_8004BC48; 465 instructions; 28 local label(s).
-   claim: .text       start:0x8004B588 end:0x8004BCCC
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void GXClearVtxDesc(...);
 extern void GXLoadPosMtxImm(...);

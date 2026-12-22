@@ -1,27 +1,3 @@
-/* game/monster_801C970C_mid.s whole-unit conversion (FIED-22 wave-91 lane Q349,
-   COORDINATION row FIED-22-Q349; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2334/2338 exemplars).
-   1 fn, 82 instructions, 0 labels, .text 0x801C9940-0x801C9A88 (328B),
-   straight-line (zero branch instructions). The fn is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies, so scheduling/register-allocation products match by construction.
-   Dance census clean: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0
-   lfd bias literals (standing order 22 dissolved per LANE-SPECIFIC CONTEXT; no
-   .s band carved). The 3 sda21 lwz reads over lbl_803682B8 (data:4byte .sbss)
-   go named-external int scalars with @sda21 dropped and (r0) kept
-   (monster_801C970C_head.c precedent on the same symbol; row 2176 rule: no
-   definitions needed), so this TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant. The 6 psq_st + 6 psq_l quantizers `0, qr0`
-   spell numeric 0 (row 2175). The 6 lfs and 6 lfd are numeric stack offsets
-   (stack-only). The 8 bl sites over 8 distinct out-of-unit fn_ targets read
-   extern void decls. Zero ha/l pairs, zero stmw/lmw, zero mtctr/bctrl, zero
-   crclr/crset, zero lwzu/addic, zero 48 00 00 04 scheduler fillers, so
-   default flags (rows 2334/2338). Label census scanned every operand
-   identifier (Q5 lesson): vocabulary is only fn_/lbl_, no .L labels, no
-   __files-form or jumptable_* externs, zero addic. label-@l sites (Q283 wall
-   clean). The sibling head fn_801C9734 (440B) and tail fn_801C98EC (84B)
-   landed separately as C per rows Q318/1509. */
 
 extern void fn_800DBB74(...);
 extern void fn_800DC3B0(...);

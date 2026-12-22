@@ -1,31 +1,3 @@
-/* game/monster_801EC7B8.s whole-unit conversion (FIED-22 wave-8 lane Q27).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. Zero indirect sites (no bctrl/bctr, no
-   jumptables): the 12 mtctr sites drive counted bdnz loops and transcribe
-   free (row 2236 precedent). No dance sites in this unit (no xoris 0x8000 /
-   lis 0x4330 / lfd reads). The 65 sda21 accesses (lbl_803683C0/C4/C8/CC/D0,
-   sbss 4byte per symbols.txt) spell named-
-   external int scalars with width-typed store ops (row 2175: the (r0) form
-   needs a scalar extern or it emits R_PPC_ADDR16 and relinks wrong), so this
-   TU emits no .sdata2/.sdata of its own and shifts no pool. The three
-   far-global lis@ha/addi@l pairs (lbl_80332270 bss 0x6C00, lbl_8027F1D0
-   rodata 0x80 defined in data_80267B60_rodata.s, lbl_80338E70 bss 0x400)
-   keep their @ha/@l relocs verbatim on array externs (rows 2185/2198); the
-   four lwzu sites are literal-displacement forms with no label reloc, so
-   they transcribe literal (row 2198 applies only to lbl@l spellings). The
-   fn-address lis@ha/addi@l pairs (fn_801ED838/fn_801ED800, defined in
-   801ED7D0_band.c) read extern void decls (monster_8009A67C.c precedent);
-   same-TU bl targets (fn_801EC7B8/fn_801ED12C/fn_801ED6D4) carry the extern
-   decl alongside the asm definition (monster_80123D1C.c precedent). The two
-   crclr cr1eq sites spell crxor 6, 6, 6 (btlanm_8004C148.c precedent). The
-   ten libc/SDK bl targets beyond the fn_ set (OSGetTick, strcmp, strcpy,
-   strrchr, ARAlloc, ARQInit, ARQCheckInit, ARQPostRequest, DCFlushRange,
-   DCInvalidateRange) read unprototyped extern void decls (exemplar form).
-   All other labels read named-external through dtk's auto bands.
-*/
 
 extern void ARAlloc(...);
 extern void ARQCheckInit(...);

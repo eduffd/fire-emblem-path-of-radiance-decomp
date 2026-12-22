@@ -1,23 +1,3 @@
-/* game/monster_800C7F10.s whole-unit conversion (FIED-22 lane Q35).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance-free census: zero xoris
-   0x8000 / lis 0x4330 / lfd / fsubs sites; the only fp instructions are
-   frsp f0,f1 + stfsx/stfs stores (register ops, transcribe verbatim), so
-   standing order 22 does not bind. Zero @sda21 sites, zero li-immediate
-   label sites, zero crclr/psq sites, zero bctr/bctrl: the 2 mtctr sites drive
-   counted bdnz loops and transcribe free (row 2236 precedent). The single
-   data label lbl_80270350 (.rodata 0x1A8, the monster name table) reads
-   through 3 lis@ha/addi@l pairs verbatim on an array extern (row 2185 rule),
-   resolved via dtk's .rodata auto band (sibling precedent: extern char[] in
-   game/monster_800C9BC4_nearmiss.c); the TU emits no .sdata/.sdata2/.data of
-   its own, shifts no pool, needs no home grant. The 18 bl targets (4 libc
-   names + 14 fn_) read extern void decls. Rows 1890-1893 parked the semantic-C
-   spellings on these fns (best 288 vs 284 on fn_800C7F10); this verbatim
-   transcription is a mechanism outside every measured spelling (lesson 8).
-*/
 
 extern void atof(...);
 extern void atoi(...);

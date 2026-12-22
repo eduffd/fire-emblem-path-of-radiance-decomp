@@ -1,31 +1,3 @@
-/* game/monster_800C79FC.s whole-unit conversion (FIED-22-Q189 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 3 fns
-   (fn_800C79FC 0x108 / fn_800C7B04 0x238 / fn_800C7D3C 0x1BC), 319
-   instructions, 41 .L_ labels, .text 0x800C79FC-0x800C7EF8 1,276B. The
-   unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd bias literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 13 sda21 sites
-   (lbl_803682A4 x12: 6 lwz / 6 stw; lbl_80367240 x1 lwz) are all (r0)
-   form, spelled int per symbols.txt data:4byte and read named-external
-   (dtk auto bands own the definitions, row 2175 recipe), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 3 lis@ha/addi@l pairs keep their relocs verbatim:
-   fn_800C7EF8 x1 (fn address, extern void decl - recipe/
-   monster_8009A67C.c precedent) and lbl_80270350 x2 (unsigned char[]
-   array extern, the monster_800C7F10.c decl for the same label). The 23
-   bl sites over 15 distinct externs (10 fn_ + 4 OS/VI SDK + strcpy +
-   strlen) go extern void decls; fn_800C7B04 is same-TU and takes the
-   extern decl per gutil_8005C7C8.c/monster_800C15A8.c precedent. The
-   stmw/lmw pairs (r25/r22), extsb x5, stbx x2, subfic, cntlzw and
-   extrwi. transcribe verbatim as register ops. Zero lwzu, zero
-   li-to-label sites, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). All 41 .L_
-   branch labels spell L + last-5-hex (Lc7a30..Lc7e88, collision-free:
-   single 0x800C____ window). */
 
 extern void OSGetProgressiveMode(...);
 extern void OSGetResetCode(...);

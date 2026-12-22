@@ -1,32 +1,3 @@
-/* game/btlanm_80047B00.s whole-unit conversion (wave-18 lane fied22-q68,
-   COORDINATION row FIED-22-Q68).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. The unit is dance-bearing
-   (1 lis 0x4330 + 2 xoris 0x8000 stack-pack, 2 fsubs, 1 lfd bias read,
-   2 psq_st + 2 psq_l qr0 operands, 2 fctiwz) but every dance site is a
-   register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q65
-   precedent chain (monster_80191CFC row 2348 newest): dance sites
-   transcribe verbatim; the fsubs bias reads the 0x4330000080000000-class
-   word through the lbl_80368EF0@sda21+8 anchor form, spelled
-   `lbl_80368EF0+8(r0)` with the anchor declared float per symbols.txt
-   (8007B1C4_band.c recipe) - one R_PPC_EMB_SDA21 with addend 8,
-   byte-identical to the .s form.
-   The 2 bctr dispatches (jumptable_802857E0/80285804, tree-owned payloads
-   in game/data_802832E0_head2b.s) and the 1 mtctr-driven counted bdnz loop
-   transcribe free (row 2236 precedent). The sda21 scalar reads across 26
-   labels (14 sdata2 floats/ints owned by the data_80368Exx.c band, 12
-   .sbss byte/word lbl_803672xx) spell named-external width-typed scalars
-   from symbols.txt (strtold.c row 2287 recipe), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 16
-   'li rX, lbl_803672xx@sda21' immediates spell 'la rX, lbl' (row 2185);
-   the 4 far-global lis/addi @ha/@l labels (lbl_8026A600/8026A660/
-   80285738/80330708) and the 2 jumptables keep their @ha/@l relocs
-   verbatim on array externs (rows 2185/2198). All 57 local .L_ labels are
-   defined in-unit and spell L + last-5-hex. No filler branches (48 00 00
-   04), no lwzu, no cr sites; psq qr0 operands spell 0.
-*/
 
 extern void GXClearVtxDesc(...);
 extern void GXLoadPosMtxImm(...);

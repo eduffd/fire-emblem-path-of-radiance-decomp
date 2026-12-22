@@ -1,10 +1,3 @@
-/* DolphinSDK/EXI.c whole-unit asm->C conversion (predicate campaign).
-   24 fn(s): SetExiInterruptMask, EXIImm, EXIImmEx, EXIDma, EXISync, EXIClearInterrupts, EXISetExiCallback, __EXIProbe, EXIProbe, EXIProbeEx, EXIAttach, EXIDetach, EXISelect, EXIDeselect, EXIIntrruptHandler, TCIntrruptHandler, EXTIntrruptHandler, EXIInit, EXILock, EXIUnlock, EXIGetState, UnlockedHandler, EXIGetID, EXIGetType; 1725 instructions; 146 local label(s).
-   claim: .text       start:0x80238B28 end:0x8023A61C
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void EXIClearInterrupts(...);
 extern void EXIDeselect(...);

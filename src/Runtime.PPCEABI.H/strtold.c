@@ -1,29 +1,3 @@
-/* Runtime.PPCEABI.H/strtold.s whole-unit conversion (FIED-22 wave-8 lane
-   fied22-q26). Two fns - atof (0x8C @0x80234524) + __strtold (0x100C
-   @0x802345B0) - are nofralloc register-asm functions (ptmf.c row-199
-   recipe; 83c9b199 + rows 2175/2185/2195/2198/2244/2280 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies, so scheduling/register-allocation products match by construction.
-   Dance-free census first (standing order 22, row 346): zero xoris 0x8000 /
-   lis 0x4330 stack-pack / fsubs / fctiwz sites; the lfd/lfs reads (lbl_8036BE10/
-   BE18 sda21, lbl_8036706C-7090 far @ha/@l, __float_nan) are named-external
-   pool words, so this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant (row 2244 precedent). The 33 mtctr/bctrl ReadProc
-   indirect-call sites transcribe verbatim (gutil_800661A8.c row-2280
-   precedent). The sda21 sites (lwz lbl_8036BE08, lbz lbl_8036BE0C, lfd
-   lbl_8036BE10/BE18, stw errno) strip @sda21 and spell named-external
-   width-typed scalars (row 2175/2176; the stw-store shape per
-   monster_801ED940.c). The far @ha/@l labels keep their relocs verbatim -
-   lbl_80282C88/lbl_80282CB4 address-materialize on array externs (row 2185),
-   lbl_8036706C float + lbl_80367070/7078/7080/7088/7090 double load @l(r3)
-   on width-typed scalars (monster_8011ABC0.c __float_nan precedent).
-   __StringRead address-materializes on an extern void decl (fn-address
-   precedent). stmw/lmw r14 frame pair, fabs/fneg/fcmpu/fcmpo cr0 sites and
-   the negative addi/li/cmpwi immediates transcribe verbatim (landed
-   precedents). No lwzu@l, jumptable, bdnz, cr/psq, or li-immediate-sda21
-   sites in this unit.
-*/
 
 extern void __StringRead(...);
 extern void __dec2num(...);

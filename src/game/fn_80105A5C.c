@@ -1,16 +1,3 @@
-/* game/fn_80105A5C.s whole-unit conversion (lane FIED-22-Q343).
-   Single fn fn_80105A5C (356B, .text 0x80105A5C-0x80105BC0, 89 insns):
-   the 98-iteration bitmap bit-test accumulator beside its row-277
-   batch-2 siblings fn_80105A30/fn_80105BC0. Dance-free census (0 fsubs,
-   no float ops): standing order 22 dissolves; every instruction
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included (nofralloc mechanism, recipe commit
-   83c9b199). The 2 bl sites read fn_80019DF0 through an extern void
-   decl. The 4 mtctr sites drive 4 counted bdnz word-skip loops and
-   transcribe free (no bctrl). The 19 .L_ labels become L5A88..L5B90
-   local labels. Zero sda21 sites, zero lis@ha/addi@l pairs, zero
-   stmw/lmw, zero crclr/crset, zero lwzu/psq, zero addic. reloc sites
-   (Q283 wall clean), zero scheduler fillers: default flags. */
 
 extern void fn_80019DF0(...);
 

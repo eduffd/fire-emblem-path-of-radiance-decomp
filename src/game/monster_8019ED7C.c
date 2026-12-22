@@ -1,20 +1,3 @@
-/* game/monster_8019ED7C.s whole-unit conversion (wave-10 lane fied22-q33).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean (no xoris
-   0x8000 / lis 0x4330 / lfd bias / fsubs sites): pure integer unit. Zero
-   indirect sites (no bctrl/bctr/mtctr, no jumptables): all 104 branch
-   sites are direct beq/bne/blt/bge/b. The 7 lbl_80367110 small-data reads
-   spell named-external int scalars (row 2175/2176; landed precedents
-   8019E8B0_band.c / monster_800B82D8.c on the same word), so this TU emits
-   no .sdata/.sdata2 of its own, shifts no pool, needs no home grant. The
-   23 lbl_8032BB58 lis@ha/addi@l pairs and the 2 lbl_80296FA8 pairs keep
-   their @ha/@l relocs verbatim on unsigned char array externs (rows
-   2185/2198; precedents 80078334_band.c / monster_800F2E70.c). All li
-   sites are numeric immediates; no lwzu, no store-to-label sites.
-*/
 
 extern void fn_800056A0(...);
 extern void fn_8000C0C0(...);

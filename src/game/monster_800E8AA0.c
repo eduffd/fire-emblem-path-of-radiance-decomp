@@ -1,25 +1,3 @@
-/* game/monster_800E8AA0.s whole-unit conversion (FIED-22 wave-97 lane Q370;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars; Q155
-   monster_800E905C.c precedent on the same float labels).
-   2 fns, 69 instructions, 6 labels, .text 0x800E8AA0-0x800E8BB4 276B (the
-   file's own header records the slice from game/monster_800E7C94.s).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census clean
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330, 0 lfd): standing order 22 does
-   not fire; default flags, no -opt level=0. The 6 sda21 lfs reads
-   (lbl_80369F80 x1, lbl_80369F7C x1, lbl_80369F78 x4) spell named-external
-   float scalars sym(r0) defined in game/data_80369F30.c - the TU emits no
-   .sdata2 of its own, shifts no pool. The 2 bl sites read unprototyped
-   extern void sin decls. The lis/subi immediate pair (0x99/0x6981) stays
-   numeric verbatim. Zero lis@ha/addi@l pairs, zero stmw/lmw, zero
-   mtctr/bctrl, zero crset/crclr, zero lwzu/psq/addic, zero scheduler
-   fillers. Zero addic. reloc sites (row 2788/Q283 wall clean). The 6 .L_
-   labels are in-unit and spell L+last-5-hex (E8xxx form; collision-free -
-   every address shares the 0x800E prefix, autoproc_80056B0C.c convention).
-   Label census scanned every operand identifier (Q5 lesson): vocabulary is
-   only fn_/lbl_/.L_ names and sin, no __files-form externs. */
 
 extern void sin(...);
 

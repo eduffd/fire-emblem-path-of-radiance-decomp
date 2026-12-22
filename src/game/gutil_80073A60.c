@@ -1,34 +1,3 @@
-/* game/gutil_80073A60.s whole-unit conversion (wave-97 lane FIED-22-Q372).
-   One nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census clean
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias): every
-   instruction is a register op, standing order 22 dissolves per the lane
-   brief (Q4/Q8/Q48-Q76 chain) and no .s band is carved. The 4 li
-   lbl_8036746C@sda21 sites (.sbss size:0x8, no data qualifier) spell
-   la rX, lbl_8036746C over extern char lbl_8036746C (row 2185;
-   gutil_8005C7C8.c same-section precedent on lbl_803672EC); the 5 lwz
-   lbl_80367468@sda21(r0) reads (.sbss 0x4 data:4byte) strip @sda21 and
-   spell named-external plain (r0) over extern int lbl_80367468
-   (fn_800BD704.c precedent). The 5 lis@ha/addi@l pairs over lbl_802EF4C8
-   (.bss 0x18 data:4byte), lbl_80330708 (.bss 0x578) and lbl_803200AC
-   (.bss 0x640 data:4byte) keep their relocs verbatim on extern unsigned
-   char arrays (rows 2185/2198; Q355 gutil_80078F88.c sibling precedent on
-   lbl_802EF4C8). The 11 bl sites over 9 targets read extern void decls.
-   The cmpwi-4 inverted branch with its dead bne chain at L3AB0 transcribes
-   verbatim (lane w28b row-1538 park wall dissolved by verbatim asm-to-C;
-   dead branches assemble inside asm bodies). All 8 .L_ labels are in-unit
-   and spell L+last-5-hex (L3AB0, L3ABC, L3AF4, L3AF8, L3B04, L3B28,
-   L3B54, L3B60), collision-free. Label census scanned every operand
-   identifier (Q5 lesson): vocabulary is only fn_/lbl_/.L_, no __files-form
-   or jumptable externs. Zero stmw/lmw, zero mtctr/bctrl, zero crset/crclr,
-   zero lwzu/psq, zero addic. reloc sites (row 2788/Q283 wall clean), zero
-   scheduler fillers - the row-2334/2338 mwcc -O4 peephole filler-drop risk
-   is absent, default flags, no extra_cflags. The TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. splits.txt + configure.py
-   rename .s->.c, ranges untouched. */
 
 extern void fn_8001CB64(...);
 extern void fn_8001D580(...);

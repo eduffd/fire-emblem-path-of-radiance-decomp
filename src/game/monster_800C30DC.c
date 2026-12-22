@@ -1,24 +1,3 @@
-/* game/monster_800C30DC.s whole-unit conversion (FIED-22 wave-93 lane Q354).
-   1 fn fn_800C30DC, 324B .text 0x800C30DC-0x800C3220 (81 insns, 3 .L_
-   labels) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars), so the scheduler never runs
-   over asm-function bodies. Dance-free per census (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op, standing order 22 dissolves per the lane
-   brief (Q4/Q8/Q48-Q76 chain). The stmw/lmw save-restore pair
-   (stmw r27, 0xc(r1) / lmw r27, 0xc(r1)) transcribes as a register op
-   (btlanm_80036248.c same-shape precedent). The lone bl site
-   (fn_8022C1B8, .text 0x8022C1B8 size 0x30) reads an extern void decl.
-   fn_800C30DC returns 0x0/0x1/r29 in r3 and takes asm int
-   (monster_800BDDCC.c Q167 precedent). Zero sda21 reads, zero
-   lis@ha/addi@l pairs, zero mtctr/bctrl, zero crset/crclr, zero lwzu,
-   zero psq, zero addic. reloc sites (Q283 wall clean), zero scheduler
-   fillers (default flags, no -opt level=0). Label census scanned every
-   operand identifier (Q5): fn_/lbl_/.L_ names only; the 3 .L_ branch
-   labels spell L31C4/L3208/L320C, collision-free within the unit. The TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_8022C1B8(...);
 

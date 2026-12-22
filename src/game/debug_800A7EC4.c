@@ -1,36 +1,3 @@
-/* game/debug_800A7EC4.s whole-unit conversion (FIED-22-Q120 lane,
-   COORDINATION row FIED-22-Q120). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. Census: 34 fns, .text 0x800A7EC4-0x800A9088, 1137
-   instructions. The unit is dance-bearing (fn_800A7EC4/80F0/82B0/8C4C:
-   8 xoris 0x8000 / 9 lis 0x4330 stack-packs / 20 fsubs / 4 fctiwz) but
-   every dance site is a register op and transcribes verbatim; the
-   bias/constant reads spell named-external width-typed scalars from the
-   tree-owned sdata2 words in data_803699F8.c (strtold.c row 2287 recipe;
-   Q55/Q56 lfd@sda21 dissolution), so standing order 22 does not fire (the
-   Q4/Q8/Q48-Q76 precedent chain) and this TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. All 45 sda21 sites go
-   named-external scalars typed from symbols.txt: the lbl_803677FC lbz/stb
-   byte typed char (Q59/Q75 byte->char), the lbl_80367240 + lbl_80369B28/B2C
-   lwz words typed int, the 4 lfd doubles lbl_80369B38/B58/BF8/C00 typed
-   double, the 37 lfs floats typed float. The 7 far-global lis@ha/addi@l
-   array labels (lbl_8026E3C0/E408/E470, lbl_8028C7F8/C814, lbl_80312A80,
-   jumptable_8028C828) keep their relocs verbatim on unsigned char[] array
-   externs (rows 2185/2198; the jumptable is tree-owned in
-   data_802832E0_tail.s, q68/gutil precedent), and the fn_800A7EC0
-   fn-address pair reads an extern void decl (row 2175 precedent; own TU
-   game/fn_800A7EC0.c). The lone mtctr/bctr site (fn_800A886C jumptable
-   dispatch: lwzx + mtctr r0 + bctr, row 2236 precedent) transcribes free.
-   The 65 bl targets (58 distinct fn_ + GXGetTexObjWidth/Height + libc
-   cos/memset/strcpy/strchr/strcat) read extern void decls. All 33 .L_
-   labels rename to L+last-5-hex (mwcc asm rejects a leading dot; no
-   collisions in range). Zero b-to-next filler branches (row 2334/2338
-   census), 4 psq sites with qr0 quantizers spelled numeric 0
-   (btlanm_80047B00.c precedent), zero crset/crclr, zero
-   lwzu, zero li-immediate sda21 sites, zero in-unit bl targets.*/
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);

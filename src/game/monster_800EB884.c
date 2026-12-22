@@ -1,20 +1,3 @@
-/* game/monster_800EB884.s whole-unit conversion (FIED-22 wave-45 lane Q162,
-   COORDINATION row FIED-22-Q162; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars). 4 fns / 520 instructions / 27 labels, .text
-   0x800EB884-0x800EC0A4 (2,080B). Every fn is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included. Dance census clean: 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330, 0 lfd/lfs/stfs/stfd/fadds/fmuls/fctiwz/psq; zero sda21
-   reads, zero lwzu, zero nops, zero 48 00 00 04 scheduler fillers (default
-   flags). The 3 crclr cr1eq sites spell crxor 6, 6, 6 (row 2186). The 5
-   bctrl sites transcribe verbatim after mtctr r12. The 4 lis@ha/addi@l
-   data labels keep their relocs verbatim on unsigned char[] externs
-   (rows 2185/2198). Label census scanned every operand identifier (Q5):
-   fn_/lbl_/.L_ plus CARD and OS SDK names, no __files-form externs. All 27
-   .L_ branch labels become last-5-hex local labels (collision-free verified).
-   The bl targets take unprototyped extern void decls; fn_800EBF58 is both
-   declared extern and defined later in this TU (monster_80106728 precedent).
-*/
 
 extern void CARDCheckAsync(...);
 extern void CARDClose(...);

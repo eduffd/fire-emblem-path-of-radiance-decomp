@@ -1,29 +1,3 @@
-/* game/monster_800CA990.s whole-unit conversion (FIED-22-Q198 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   3 fns (fn_800CA990 0x2EC / fn_800CAC7C 0xD0 / fn_800CAD4C 0xAC), 282
-   instructions, 28 .L_ labels, .text 0x800CA990-0x800CADF8 1,128B. The
-   unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd bias literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 2 crclr cr1eq sites
-   (0x800CAADC / 0x800CAD10, printf setups) spell crxor 6, 6, 6 (row 2186;
-   monster_801E3570.c / btlanm_80034FF0.c landed precedent). The 2 sda21
-   reads spell named-external int scalars typed by lwz width: lbl_80368278
-   and lbl_80367884 (.sbss, monster_800CF3E0_a1.c row-2189 /
-   monster_800CD678.c precedent), so this TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. The 2 lis@ha/addi@l pairs
-   over lbl_802704F8 (rodata string table, game/data_80267B60_rodata.s)
-   keep their relocs verbatim on the char[] array extern (row 2185;
-   monster_800CD678.c precedent). The 28 bl sites over 10 distinct fn
-   externs + printf go extern void decls (every target out-of-unit). Zero
-   mtctr/bctrl/bctr, zero jumptables, zero lwzu, zero li-to-label sites,
-   zero 48 00 00 04 scheduler fillers (rows 2334/2338 did not fire;
-   default flags, no -opt level=0). All 28 .L_ branch labels spell L +
-   last-5-hex lowercase (Lca9d4..Lcadf0, collision-free: single 0x800C
-   window). */
 
 extern void fn_800056CC(...);
 extern void fn_800C93EC(...);

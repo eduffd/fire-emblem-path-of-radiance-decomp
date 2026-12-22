@@ -1,10 +1,3 @@
-/* DolphinSDK/THPMovieEngine/fn_8024C97C.c whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): fn_8024C97C; 296 instructions; 25 local label(s).
-   claim: .text       start:0x8024C97C end:0x8024CE1C
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void _restgpr_15(...);
 extern void _savegpr_15(...);

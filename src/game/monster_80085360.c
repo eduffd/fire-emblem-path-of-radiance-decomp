@@ -1,25 +1,3 @@
-/* game/monster_80085360.s whole-unit conversion (wave-5 lane d50-qb).
-   .text 0x80085360-0x80088CC4, 8 fns / 14692B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c /
-   debug_800A5D1C.c wave-2, monster_8015BAA8.c wave-3,
-   monster_8009A67C.c / monster_8007DAC4.c wave-4 precedents) transcribed
-   verbatim from the DOL slice in written DOL order: prologue, body,
-   epilogue, blr -- the scheduler never runs over asm-function bodies, so
-   no scheduling or register-allocation product can drift.
-
-   The 324 sda21 data reads go named-external: the float/double constants
-   lbl_803694xx/5xx/6xx are defined in the landed band fragments
-   game/data_803693F8.c, data_80369478.c and sibling
-   game/monster_8007DAC4.c dance literals, so this TU emits no .sdata2,
-   shifts no pool, and needs no home grant. The 6 dance lfd reads spell
-   the defined anchor lbl_80369468+8(r0) (one R_PPC_EMB_SDA21 addend 8,
-   row 2175 recipe). The sbss/.sbss2 words lbl_80367240/803674F4 and
-   lbl_8036C460-46C, and the .bss words lbl_80330708/lbl_80330D68, go
-   extern scalars/arrays with no definitions needed (row 2176 rule). The
-   rodata/data address labels lbl_8026C7D0/7DC/8026C86C and lbl_80288FE8
-   resolve through their landed owners (data_80267B60_rodata.s band,
-   data_802832E0_tail.s). No crset/crclr cr1eq, no psq quantizer besides
-   numeric 0, no bctr jumptables in this unit; 0 fn-named walls.*/
 
 extern void fn_800072B0(...);
 extern void fn_800075D8(...);

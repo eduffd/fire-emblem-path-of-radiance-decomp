@@ -1,12 +1,3 @@
-/* game/monster_80174208.s whole-unit conversion (lane d50-qh).
-   .text 0x80174208-0x80176EA4, 29 fns. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; rows 2175/2176/2185/2189
-   precedents) transcribed verbatim from the DOL slice in written DOL order:
-   prologue, body, epilogue, blr -- the scheduler never runs over asm-function
-   bodies. All 31 bctrl sites are r12 vtable calls; no jumptable, no cr* op and
-   no sda21 immediate appears in the unit. The 74 sda21 data reads go
-   named-external: 9 .sdata2 words are defined in game/data_8036A9A0.c and
-   game/data_80368DB8.c, the 32 .sbss words need no definitions (row 2176). */
 
 extern void fn_80009B80(...);
 extern void fn_80009C0C(...);

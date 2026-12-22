@@ -1,27 +1,3 @@
-/* game/monster_800EA57C.s whole-unit conversion (FIED-22 wave-73 lane Q277).
-   2 fns fn_800EA57C/fn_800EA694, 592B .text 0x800EA57C-0x800EA7CC
-   (148 insns, 10 .L_ labels) -- whole-unit nofralloc register-asm transcription
-   verbatim in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the scheduler never
-   runs over asm-function bodies. Dance-free per census (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op, standing order 22 dissolves per the lane
-   brief (Q4/Q8/Q48-Q76 chain). The lone crclr cr1eq spells crxor 6, 6, 6
-   (row 2186). The stmw/lmw prologue/epilogue pair (fn_800EA694, r27-r31 at
-   0xc(r1)) transcribes verbatim (autoproc_80056B0C.c precedent). The 13
-   lis@ha/addi@l pairs keep their relocs verbatim: lbl_80320C20 x10 and
-   lbl_802725D8 x2 on extern unsigned char[] externs (rows 2185/2198; each
-   pair is lifted by addis rX, rY, 0x1 into the 0x8033xxxx window and the
-   accesses use negative offsets from it), fn_800EB80C x1 on an extern void
-   decl (Q244/Q246/Q247 precedent; resolves at link). The 11 bl sites over 9
-   out-of-unit targets read extern void decls (btlanm_80040844.c OSGetTime/
-   CARD precedent; the 0x800000F8 tick-divisor read and 0x10624DD3 /100 magic
-   transcribe as literals, btlanm_80040844.c:2105 precedent). Zero sda21,
-   zero mtctr/bctrl, zero lwzu/psq/float, zero scheduler fillers (default
-   flags, no -opt level=0). All 10 .L_ labels spell L+last-5-hex, collision-
-   free within the unit. The TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. splits.txt + configure.py rename .s->.c, ranges
-   untouched. */
 
 extern void CARDClose(...);
 extern void CARDOpen(...);

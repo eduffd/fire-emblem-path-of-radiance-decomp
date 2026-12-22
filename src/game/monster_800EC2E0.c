@@ -1,28 +1,3 @@
-/* game/monster_800EC2E0.s whole-unit conversion (FIED-22 wave-42 lane Q153,
-   COORDINATION row FIED-22-Q153; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars; gutil_8005BC8C.c / monster_800D7D04.c family precedents).
-   1 fn, 630 instructions, 58 labels, .text 0x800EC2E0-0x800ECCB8 2,520B
-   (residual of game/monster_800EB80C.s after the fn_800ECCB8/fn_800ECCE4/
-   fn_800ECD20/fn_800ECF40 slices left; rows 1895/1896/1929-1932 history).
-   The fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs/fadds/fmuls/
-   fdivs/fctiwz/lfd/psq, 0 float ops of any kind - standing order 22 does
-   not fire. All 28 sda21 sites are lwz r3 over lbl_803678C0 (.sbss
-   data:4byte, symbols.txt 13628) and spell named-external width-typed
-   scalar lbl_803678C0(r0) (monster_800D7D04.c precedent) - the TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 123
-   bl sites: 121 over 17 out-of-unit game fns plus strcpy/strlen, all read
-   unprototyped extern void decls. Zero filler branches (48 00 00 04), zero
-   b-to-next, zero b-to-blr, zero lwzu, zero crset/crclr/psq/mtspr/mtctr/
-   bctrl, so default flags (no extra_cflags; gutil_800618E4.c
-   default-flags precedent). All 58 .L_ labels are in-unit and spell
-   LECxxxx (last-5-hex; collision-free - every address shares the 0x800E
-   prefix, autoproc_80056B0C.c convention). Label census scanned every
-   operand identifier (Q5 lesson): vocabulary is only fn_/lbl_/.L_ names
-   and str-family libc names, no __files-form externs. */
 
 extern int lbl_803678C0;
 

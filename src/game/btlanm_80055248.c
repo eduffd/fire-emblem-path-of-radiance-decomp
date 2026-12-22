@@ -1,32 +1,3 @@
-/* game/btlanm_80055248.s whole-unit conversion (FIED-22 wave 59 lane Q221,
-   COORDINATION row FIED-22-Q221; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars). Sliced from game/btlanm_80054850.s (.text
-   0x80055248-0x800558D8); fn_800555EC and fn_800558D8 already live in
-   game/fn_800555EC.c / game/fn_800558D8.c. 1 fn fn_80055248, 932B .text
-   0x80055248-0x800555EC (233 insns, 28 .L_ labels) -- whole-unit nofralloc
-   register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included, so the scheduler never runs over
-   asm-function bodies. Rows 521/528/532 naive-C walls (the six r0 boolean
-   joins at 0x80055560-0x800555C4) dissolve under verbatim transcription.
-   Dance census clean (standing order 22 dissolved for this pool per
-   LANE-SPECIFIC CONTEXT): 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals -- no float instructions at all. No
-   sda21 reads: this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant (Q55/Q56 correction class). The 6
-   lbl_8026AC0C lis@ha/addi@l pairs keep their relocs verbatim on the
-   char[] extern (extern char lbl_8026AC0C[]; .obj defined in
-   data_80267B60_rodata.s; fn_800555EC.c:18 precedent; rows 2185/2198).
-   The 6 crclr cr1eq sites spell crxor 6, 6, 6 (row 2186). No mtctr/bctrl
-   sites (row 2236 not engaged); no jumptables; zero 48 00 00 04
-   scheduler fillers (rows 2334/2338 wall not hit; default flags, no
-   -opt level=0). The 33 bl sites: 32 over 8 distinct out-of-unit externs
-   (fn_8000D354/fn_80055AC0/fn_80055C74/fn_80055C7C/fn_80055C84/
-   fn_8005BA10/fn_800B2FF4/sprintf) read extern void decls, and 1 is the
-   unit's own recursive call (bl fn_80055248 at 0x80055548). All 28 local
-   .L_ labels are defined in-unit and spell L+full-address (Q215
-   autoproc_80055C74.c / Q216 map_8002CD70.c precedent); label census
-   scanned all symbol forms (only fn_/lbl_/.L_ present, no extern char
-   __files[] form; Q5 lesson). */
 
 extern void fn_8000D354(...);
 extern void fn_80055AC0(...);

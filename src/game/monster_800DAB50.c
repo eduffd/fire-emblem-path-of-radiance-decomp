@@ -1,39 +1,3 @@
-/* game/monster_800DAB50.s whole-unit conversion (FIED-22 wave-49 lane Q179,
-   COORDINATION row FIED-22-Q179; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2334/2338 exemplars).
-   1 fn, 368 instructions, 31 labels, .text 0x800DAB50-0x800DB110 (1,472B;
-   sliced from game/monster_800DAAF0.s; w22b fleet carve history row 1489 -
-   3 of 8 fns of monster_800DAA60.s landed, fn_800DAB50 unattempted at
-   timebox; residual unit, no standing walls, transcribed here verbatim as
-   register ops).
-   The fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd/stfd, 0 fctiwz/psq, no
-   jumptables (standing order 22 dissolved per LANE-SPECIFIC CONTEXT,
-   Q4/Q8/Q48-Q76 precedent chain; no .s band carved). The 16 sda21
-   references over 9 labels go named-external width-typed scalars from
-   symbols.txt with @sda21 dropped and (r0) kept (Q55/Q56 correction;
-   Q59/Q75 byte->char): the 4 lbz + 4 stb byte accesses type char on
-   lbl_803678BC/BD/BE/BF and lbl_80367878 (store-only, data:byte), and the
-   8 lwz reads type int on lbl_803678B8 x5 / lbl_803678C8 / lbl_80367240 /
-   lbl_80368278 (data:4byte); none needs a definition here (row 2176 rule),
-   so this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no
-   home grant. The 8 lis@ha/addi@l pairs on lbl_802711B0 (.rodata object
-   0xB9; monster_800DA608.s sibling sites) keep their relocs verbatim on
-   the unsigned char[] extern (rows 2185/2198). The 9 mtctr/bctrl vtable
-   call sites transcribe free (f07e36f4; row 2236 precedent). The 47 bl
-   sites over 29 distinct targets (28 fn_ + libc strlen) read extern void
-   decls. Zero crset/crclr sites, zero li-immediate-on-label sites (the la
-   rule does not fire), zero lwzu, zero sth/stfs/stfd. The 4 bare b sites
-   and all conditional branches target non-adjacent labels and there are
-   zero 48 00 00 04 scheduler fillers, so the row 2334/2338 -O4 peephole
-   class cannot engage; default flags. All 31 .L_ branch labels are in-unit
-   and spell L + last-5-hex (LDABCC..LDB0F0, collision-free across landed
-   TUs). Label census scanned every operand identifier (Q5 lesson):
-   vocabulary is only fn_/lbl_/.L_ plus register/immediate names, no
-   __files-form externs; the .file directive drops with the asm. */
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

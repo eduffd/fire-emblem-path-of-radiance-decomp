@@ -1,30 +1,3 @@
-/* game/monster_8011BD34.s whole-unit conversion (FIED-22 wave-49 lane Q180,
-   COORDINATION row FIED-22-Q180; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2236/2334/2338 exemplars; monster_801181F8.c and monster_801908B8.c
-   precedents on the same lbl_802EF4E0/lbl_80292230/lbl_8028FDB0 words).
-   5 fns, 359 instructions, 42 labels, .text 0x8011C018-0x8011C5B4 (1,436B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfs/lfd/stfs/stfd/psq - zero
-   float instructions; standing order 22 dissolves per lane context, not
-   engaged. Zero sda21 reads: every data reference is an absolute lis@ha/
-   addi@l pair, so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 6 lis@ha/addi@l pairs (lbl_802EF4E0 x4,
-   .bss data:4byte, read back through lwz 0x0(r31); lbl_80292230 x1 and
-   lbl_8028FDB0 x1, .data, stored as pointer words via stw) keep their
-   relocs verbatim on unsigned char[] externs (rows 2185/2198). stmw/lmw
-   transcribe per autoproc_80056B0C.c precedent; mr./extsh. dotted forms
-   verbatim. All 42 .L_ branch labels spell L + last-5-hex (L1C044..L1C59C,
-   collision-free, every label defined and targeted in-unit). The 5 bl
-   sites over 2 distinct targets read extern void decls. Zero lwzu, zero
-   li-immediate label sites, zero crset/crclr, zero bctrl/mtctr/
-   jumptables, zero 48 00 00 04 scheduler fillers and zero b-to-next
-   sites - default flags, no -opt level=0 needed (rows 2334/2338 did not
-   fire). Label census scanned every operand identifier (Q5 lesson):
-   vocabulary only fn_/lbl_/.L_ and registers, no __files-form externs.
-*/
 
 extern void fn_8002F658(...);
 extern void fn_800C428C(...);

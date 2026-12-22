@@ -1,28 +1,3 @@
-/* game/monster_801C970C_head.s whole-unit conversion (FIED-22 wave-84 lane Q318,
-   COORDINATION row FIED-22-Q318; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2334/2338 exemplars).
-   1 fn, 110 instructions, 1 label, .text 0x801C9734-0x801C98EC (440B).
-   The fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals (standing
-   order 22 dissolved per LANE-SPECIFIC CONTEXT; no .s band carved). The 2
-   sda21 lwz reads over lbl_803682B8/lbl_80368278 (both data:4byte .sbss)
-   go named-external int scalars with @sda21 dropped and (r0) kept
-   (monster_801C9A90.c precedent; row 2176 rule: no definitions needed), so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 7 lis@ha/addi@l pairs over lbl_8027D8B0 (.rodata 0x200) keep
-   their relocs verbatim on the unsigned char[] extern (rows 2185/2198).
-   Zero crclr/crset, zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq, zero
-   addic, zero 48 00 00 04 scheduler fillers, so default flags
-   (rows 2334/2338). The 21 bl sites over 12 distinct out-of-unit targets
-   read extern void decls (strlen unprototyped, Q251/Q253/Q258/Q263). The
-   1 .L_ branch label spells L + last-5-hex (LC985C, collision-free).
-   Label census scanned every operand identifier (Q5 lesson): vocabulary is
-   only fn_/lbl_/.L_/strlen, no __files-form or jumptable_* externs, zero
-   addic. label-@l sites (Q283 wall clean). The sibling tail fn_801C98EC
-   (84B) landed separately as C per row 1509. */
 
 extern void fn_800C9400(...);
 extern void fn_800C9758(...);

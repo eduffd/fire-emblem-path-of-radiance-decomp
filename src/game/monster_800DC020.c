@@ -1,25 +1,3 @@
-/* game/monster_800DC020.s whole-unit conversion (lane fied22-q230).
-   .text 0x800DC020-0x800DC38C, 4 fns / 876B (fn_800DC020 0x9C /
-   fn_800DC0BC 0x128 / fn_800DC1E4 0x100 / fn_800DC2E4 0xA8; sizes per
-   symbols.txt; sliced from game/monster_800C40F4.s, the tail
-   fn_800DC38C already lives in game/fn_800DC38C.c). Every fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies. 219 instructions
-   (= 876/4), 6 .L_ branch labels dropping the dot-underscore (family
-   form L800DC088, btlanm_8004FE98.c precedent). Dance-free per census
-   (0 fsubs, no xoris 0x8000 / lis 0x4330 stack-pack): the 6 lfs sda21
-   reads (lbl_80369E90/lbl_80369E94 at (r0)) go named-external as float
-   scalars (row-2287 recipe; Q55/Q56 dissolution), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   1 mtctr r12/bctrl v-call site (fn_800DC020 tail) transcribes verbatim
-   (gutil_800661A8.c row-2280 precedent). The 2 cror sites are verbatim
-   (no crset/crclr in the unit). The 3 far labels lbl_802716A8 (.rodata),
-   lbl_8028DF20 (.data), lbl_8028DF48 (.data) keep their lis@ha/addi@l
-   pairs verbatim on array externs (row-2185 rule); all 14 bl sites spell
-   bare fn symbols over 9 distinct extern void decls. No lwzu@l,
-   jumptable, bdnz, psq or li-immediate-sda21 sites. */
 
 extern void fn_800C428C(...);
 extern void fn_800C8DCC(...);

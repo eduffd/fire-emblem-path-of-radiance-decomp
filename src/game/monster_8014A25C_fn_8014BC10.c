@@ -1,26 +1,3 @@
-/* game/monster_8014A25C_fn_8014BC10.s whole-unit asm-to-C conversion (FIED-22 wave-67 lane Q250).
-   1 fn fn_8014BC10, 180 insns, .text 0x8014BC10-0x8014BEE0 (720B; the row-332
-   parked fn), one nofralloc register-asm TU transcribed verbatim in DOL order
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars). Dance-free
-   census (0 fsubs, 0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs): every
-   instruction is a register op, transcribed verbatim. Both walls dissolve:
-   row 332's 8-variant register-assignment wall and row 1450's reverted
-   wave-15 bank - whole-unit register-asm transcription needs no register
-   assignment. The 2 array pairs (lbl_802B14E4 x1, lbl_802CA264 x1, both
-   .bss tree-owned) transcribe verbatim over extern unsigned char[]
-   (data:byte vocabulary; the Q248 monster_801A0F68 sibling precedent reads
-   the same lbl_802B14E4 word at the same 0x280 stride). The 4 bl sites over
-   2 out-of-unit targets (fn_80019F04 x3, fn_80015320 x1) read extern void
-   decls (recipe precedent). The 1 mtctr r0 site is a counted bdnz loop
-   (0x35 count, 3 unrolled 0x280-stride bodies) and transcribes free
-   (btlanm_80040844 precedent). The lis r3, 0x5555 / addi r0, r3, 0x5556
-   magic-div pair is a pure immediate, transcribed verbatim. Zero sda21
-   reads, zero crclr/crset, zero stmw/lmw, zero lwzu/psq, zero bctrl, zero
-   scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall not
-   hit, -opt level=0 not needed). The 20 local .L_ labels spell
-   L+last-5-hex. The TU emits no .sdata2 of its own, shifts no pool, needs
-   no home grant. splits.txt + configure.py rename .s->.c, ranges untouched.
-*/
 
 extern void fn_80015320(...);
 extern void fn_80019F04(...);

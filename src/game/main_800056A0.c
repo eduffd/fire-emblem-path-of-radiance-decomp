@@ -1,21 +1,3 @@
-/* game/main_800056A0.s whole-unit asm-to-C conversion (FIED-22 wave-66 lane Q249).
-   3 fns fn_80005720/fn_800059B0/fn_800059B4, 183 insns,
-   .text 0x80005720-0x800059FC (732B; residual band after row 233's 21-of-26
-   C carve of the main band), one nofralloc register-asm TU transcribed verbatim
-   in DOL order (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars).
-   The scheduler never runs over asm-function bodies, so the DOL order
-   transcribes byte-exact by construction. Dance-free census (0 fsubs, 0 lfd,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs; zero float instructions at all):
-   every instruction is a register op, transcribed verbatim. The 22 lwz sda21
-   reads of the tree-owned .sbss word lbl_80367100 spell a named-external int
-   scalar in plain (r0) form (Q220/Q240/Q244 precedent, typed by load width);
-   zero bl sites, so this is the TU's only external reference. The 2 mtctr +
-   2 bdnz counted loops transcribe free. The 20 local .L_ labels spell
-   L+last-5-hex. No scheduler fillers (48 00 00 04 absent; rows 2334/2338
-   peephole wall not hit, -opt level=0 not needed). The TU emits no .sdata2
-   of its own, shifts no pool, needs no home grant. splits.txt + configure.py
-   rename .s->.c, ranges untouched.
-*/
 
 extern int lbl_80367100;
 

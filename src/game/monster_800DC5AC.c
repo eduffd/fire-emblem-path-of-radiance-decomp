@@ -1,25 +1,3 @@
-/* game/monster_800DC5AC.s whole-unit conversion (wave-5 lane fied22-q16).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2236 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero dance sites (no xoris
-   0x8000 / lis 0x4330 / fsubs / lfd in the census); the 6 mtctr + 11 bctrl
-   sites are vtable indirect calls (lwz r12, 0x40(rX); lwz r12, off(r12);
-   mtctr; bctrl) and transcribe verbatim as register ops, and the 4
-   crclr cr1eq sites spell crxor 6, 6, 6. The lone sda21 float read
-   lfs f1, lbl_80369E98(r0) spells a width-typed extern float (owner
-   data_80369E80.c defines u8[8] {16.0f, 0.0f}; 8007B1C4_band.c precedent)
-   and the lwz read lbl_80367240(r0) an extern int (.sbss 4byte), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The three far-global lis@ha/addi@l labels (lbl_80271730/lbl_80271860
-   .rodata, lbl_8028DF48 .data) keep their @ha/@l relocs verbatim on array
-   externs (rows 2185/2198). The 2 libc bl targets (fprintf, memcpy) declare
-   unprototyped extern void ...(...) (monster_801E0114.c precedent) and the
-   __files lis@ha/addi@l pair reads extern char __files[] (800CA018_band.c /
-   fn_800C9874.c precedent); no bl target is an in-unit fn. All other labels
-   read named-external through dtk's auto bands.
-*/
 
 extern void fn_800639B4(...);
 extern void fn_800C428C(...);

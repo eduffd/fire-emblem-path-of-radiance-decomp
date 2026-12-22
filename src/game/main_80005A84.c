@@ -1,30 +1,3 @@
-/* game/main_80005A84.s whole-unit asm-to-C conversion (FIED-22 lane Q330,
-   COORDINATION row FIED-22-Q330).
-   1 fn fn_80005A84, 101 insns, .text 0x80005A84-0x80005C18 404B (sliced
-   from game/main_800056A0.s). The wave park (row 234: 30+ source shapes
-   missed by register-allocation words, best 404B with 11 regnum words
-   differing) is bypassed by whole-unit nofralloc register-asm transcription
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance-free per
-   census (0 fsubs, 0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs; zero
-   float instructions at all), so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q76 precedent chain: every register op transcribes verbatim.
-   The 8 sda21 sites (1 stw + 7 lwz) of the tree-owned .sbss word
-   lbl_80367100 spell the named-external int scalar in plain (r0) form,
-   store typed by width (Q220/Q240/Q244 precedent; main_800056A0.c
-   same-symbol precedent on the same word), so this TU emits no .sdata2
-   of its own, shifts no pool, needs no home grant. The 2 lis@ha/addi@l
-   pairs (lbl_80267B60 x2) keep their @ha/@l relocs verbatim on the extern
-   unsigned char[] array (rows 2185/2198); the addi rX, rX, 0x1c follow-on
-   offsets stay numeric. The 2 bl sites (fn_800C4638) go an extern void
-   decl. Zero stmw/lmw, zero mtctr/bctrl, zero crclr/crset, zero lwzu/psq/
-   addic (Q283 wall check clean: no addic. with label @l reloc), zero
-   scheduler fillers (48 00 00 04 absent; rows 2334/2338 peephole wall not
-   hit, -opt level=0 not needed). The 5 .L_ labels spell L+last-5-hex
-   (L05AAC/L05AB8/L05B54/L05B80/L05BE4). splits.txt + configure.py rename
-   .s->.c, ranges untouched.
-*/
 
 extern void fn_800C4638(...);
 

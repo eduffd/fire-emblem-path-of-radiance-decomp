@@ -1,36 +1,3 @@
-/* game/monster_80109BB4.s whole-unit conversion (wave-37 lane fied22-q131,
-   COORDINATION row FIED-22-Q131).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (27 xoris 0x8000, 15 lis 0x4330 stack-packs, 38 fsubs, 1 fctiwz) but
-   every dance site is a register op, so standing order 22 dissolves per
-   the Q4/Q8/Q48-Q76 precedent chain (gutil_800618E4.c Q54 row 2334;
-   sibling monster_80108A18.c Q115 on the same pool): dance sites
-   transcribe verbatim. The 45 sda21 sites go named-external width-typed
-   scalars: the 15 lfd doubles read lbl_8036A120 (x12) / lbl_8036A128
-   (x3) as extern double (defined u8[8] in game/data_8036A120.c /
-   data_8036A128.c - the row-1753 repoint plan is moot, both magic words
-   are tree-owned and the sibling reads lbl_8036A128 by name), the 26
-   lfs floats read lbl_8036A118/A130/A140/A144/A148/A14C/A150/A154 as
-   extern float (defined in game/data_8036A110.c / data_8036A130.c), and
-   the 4 lwz .sbss2 ints lbl_8036C4D8-4E4 need no definition (row 2176),
-   so this TU emits no .sdata2, shifts no pool, needs no home grant. The
-   single bctr jumptable dispatch (jumptable_8028F56C, owner game/
-   data_8028F2D0.s) keeps its lis@ha/addi@l + lwzx + mtctr + bctr
-   spelling on array externs (row 2185, monster_800C15A8.c precedent);
-   the 2 bctrl sites are r12 vtable chains and transcribe free. The 18
-   lis@ha/addi@l pairs (lbl_8028F360 x3, lbl_8028F594 x6, lbl_8028F5E4
-   x2, lbl_8028F3F8/5A8/5BC/5D0/FEEC, lbl_80312060, jumptable_8028F56C)
-   keep relocs verbatim on array externs (rows 2185/2198), including
-   .bss lbl_80312060 (no definition needed). The 2 psq quantizers spell
-   numerically (qr0 rejected, row 2175). No b-to-next scheduler fillers
-   and no b-to-blr sites in the slice (census 0 each), so the unit
-   carries default flags (Q54/Q127 precedent; monster_802016EC.c Q56
-   level=0 was filler-driven). All 60 .L_ branch labels become Lxxxxx
-   local labels (last-5-hex lowercase; collision-free across the TU). */
 
 extern void fn_800067BC(...);
 extern void fn_80007124(...);

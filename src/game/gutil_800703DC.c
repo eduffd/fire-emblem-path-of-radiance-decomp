@@ -1,11 +1,3 @@
-/* src/game/gutil_800703DC.c whole-unit asm->C conversion.
-   10 fn(s): fn_800703DC, fn_800704F0, fn_80070678, fn_80070798, fn_800708B0, fn_800708F8, fn_80070B3C, fn_80070BF4, fn_80070C24, fn_80070C98; 704 instructions.
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-   addic. symbol operands use the numeric low-16 word; the matching
-   R_PPC_ADDR16_LO reloc is appended by tools/fe9/reloc_insert.py.
-*/
 extern void fn_80007124(...);
 extern void fn_800076AC(...);
 extern void fn_80007858(...);

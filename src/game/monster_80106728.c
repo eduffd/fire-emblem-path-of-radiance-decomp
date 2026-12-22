@@ -1,35 +1,3 @@
-/* game/monster_80106728.s whole-unit conversion (FIED-22 wave-14 lane Q51).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 12 fns, 8,004B .text
-   0x80106728-0x8010866C (the fn_8010866C band is monster_8010866C_band.c,
-   outside this claim). The single dance site in fn_801069A0 (1 lis 0x4330 /
-   2 xoris 0x8000 / 2 fsubs / 1 sda21 lfd, zero fctiwz) is register ops and
-   transcribes verbatim - standing order 22 dissolves per the Q4/Q8/Q48
-   precedent (row 2324, monster_80130950); its lfd lbl_8036A108 is the
-   dance-magic bias double whose word is owned by data_8036A108.c (symbols.txt
-   sdata2 8B double) and spells a named-external double, so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 4
-   mtctr r24 + bdnz counted loops transcribe as written (row 2236 precedent);
-   zero bctr/jumptable/indirect sites, zero psq sites; the 2 crclr cr1eq
-   sites (0x80107AA4/0x80107D48, enc 4C C6 31 82) spell crxor 6, 6, 6
-   (row 2175/monster_8018DB10 precedent). The far-global
-   labels keep their relocs verbatim on array externs (rows 2185/2198):
-   lbl_802B14E4 x7 lis@ha/addi@l pairs, lbl_802CA264 x7, lbl_802738F8 x5,
-   lbl_80330708 x1 (the fn_801069A0 dance-call string table), lbl_802CA518
-   x18 pairs + the lone lis r3/lwzu lbl_802CA518@l(r3) site that keeps the
-   @l reloc. All 34 bl targets (5 in-unit fns defined later in this TU + 28
-   out-of-unit fn_ + 1 strstr) go extern void decls unprototyped
-   (monster_8018DB10.c sprintf precedent). All 221 .L_ branch labels
-   become last-5-hex local labels (collision-free verified). Integer-
-   dominant unit: 226 stw + 135 stb stores (stack-frame and struct-pointer
-   bases, no sda21 store targets), 97 lbz + 85 lwz loads, 37 extsb,
-   negative li/cmpwi/addi immediates and the 2 stack lfd reads
-   (0x78/0x80(r1)) transcribe verbatim; the 3 mr. and 13 clrlwi. keep
-   their dots.
-*/
 
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);

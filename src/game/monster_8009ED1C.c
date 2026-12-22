@@ -1,17 +1,3 @@
-/* game/monster_8009ED1C.s whole-unit asm-to-C conversion (FIED-22 wave-66 lane Q247).
-   1 fn fn_8009ED1C (740B), 185 insns, .text 0x8009ED1C-0x8009F000, one nofralloc
-   register-asm TU transcribed verbatim in DOL order (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance-free census (0 fsubs, 0 lfd, 0
-   xoris 0x8000, 0 lis 0x4330 stack-packs): every instruction is a register op,
-   transcribed verbatim. The 5 li lbl_803682F0@sda21 immediates spell la rX,
-   lbl_803682F0 over extern char lbl_803682F0 (row 2185; q68/q116 precedent;
-   .sbss data:4byte symbol resolves at link). The 16 crclr cr1eq sites spell
-   crxor 6,6,6. The 13 local .L_ labels spell L+last-5-hex lowercased. The
-   lbl_8026D8D8 lis@ha/addi@l pairs transcribe verbatim over extern unsigned
-   char lbl_8026D8D8[] (.rodata string). No scheduler fillers (48 00 00 04
-   absent; row-2334/2338 peephole wall not hit, -opt level=0 not needed).
-   splits.txt + configure.py rename .s->.c, ranges untouched.
-*/
 
 extern char lbl_803682F0;
 extern unsigned char lbl_8026D8D8[];

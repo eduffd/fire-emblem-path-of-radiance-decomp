@@ -1,21 +1,3 @@
-/* game/monster_8010FF90.s whole-unit conversion (FIED-22 wave-70 lane Q265).
-   6 fns / 656B .text 0x8010FF90-0x80110220 + .ctors 0x80267ADC-0x80267AE0
-   (4B) emitted through __declspec(section ".ctors") with the explicit cast
-   (Q166/Q188 precedent gutil_80073E70.c, same shape: asm fn defined in the
-   same TU, sinit line casts it). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies, so scheduling/register-allocation products match by construction.
-   The unit is dance-free per census (0 fsubs, 0 float ops, no 48 00 00 04
-   fillers), so the row-2334/2338 mwcc -O4 peephole filler-drop risk is absent
-   and no extra_cflags are needed. The 7 lis@ha/addi@l pairs spell verbatim on
-   2 unsigned char[] externs (lbl_8032BD5C x6, lbl_8032BB58 x1; rows
-   2185/2198); the two stwu sites keep their lbl_8032BD5C@l reloc verbatim;
-   the mtctr/bdnz loop transcribes free. The 2 bl sites (fn_801C6978,
-   fn_800E5A4C) read extern void decls. monster_view_state_clear is the
-   one non-fn_-named global asm fn and keeps that exact symbol name.
-*/
 
 extern void fn_800E5A4C(...);
 extern void fn_801C6978(...);

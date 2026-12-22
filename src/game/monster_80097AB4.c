@@ -1,11 +1,3 @@
-/* src/game/monster_80097AB4.c whole-unit asm->C conversion.
-   1 fn(s): fn_80097AB4; 376 instructions.
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-   addic. symbol operands use the numeric low-16 word; the matching
-   R_PPC_ADDR16_LO reloc is appended by tools/fe9/reloc_insert.py.
-*/
 extern void fn_800340E4(...);
 extern unsigned char lbl_803120C0[];
 extern unsigned char lbl_80330EAC[];

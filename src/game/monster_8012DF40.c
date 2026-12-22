@@ -1,24 +1,3 @@
-/* game/monster_8012DF40.s whole-unit conversion (wave-9 lane fied22-q31).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Single fn fn_8012DFA8 (3,932B,
-   .text 0x8012DFA8-0x8012EF04). Zero dance sites: no xoris 0x8000, no lis
-   0x4330 stack-pack, no lfd/stfd, no fsubs/fres/frsqrte/fsel/fcmpu - the lone
-   FP op is one lfs float read; the one mtctr site (0x8012EC00) drives a
-   counted bdnz loop and transcribes free (row 2236 precedent); no bctrl/bctr
-   indirect sites. The 3 sda21 reads (lbl_8036A4E0/E4 lwz int, lbl_8036A500
-   lfs float) spell named-external width-typed scalars (rows 2175/2176; the
-   definitions stay owned by game/data_8036A4D8.c), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 15
-   far-global lis@ha/addi@l pairs (lbl_80275AC0 .rodata, lbl_802911xx-80291404
-   .data, lbl_802CA264/802EF4C8/80330708/80330EAC .bss) read array externs
-   with their relocs verbatim; the 5 lwz lbl_802CA264@l(rN) register-base
-   sites keep their @l reloc verbatim (row 2198). The fn-address
-   lis@ha/addi@l pair (fn_8012F360, defined in monster_8012F274.s) reads an
-   extern void decl (monster_8009A67C.c precedent); the 28 bl targets likewise.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000E0E4(...);

@@ -1,38 +1,3 @@
-/* game/monster_80096C78.c head-band conversion (FIED-22 wave-27 lane Q93,
-   COORDINATION row FIED-22-Q93).
-   Head range .text 0x80096C78-0x80097740 (2,760B, 8 fns / 690 instructions /
-   71 local .L_ labels) of the former game/monster_80096C78.s unit. The two
-   addic.-bearing functions fn_80097740 (560B, 0x80097740-0x80097970) and
-   fn_80097AB4 (1,504B, 0x80097AB4-0x80098094) stay asm in
-   game/monster_80097740.s and game/monster_80097AB4.s; the 3-fn dance-free
-   band 0x80097970-0x80097AB4 (324B) is game/80097970_band.c. The carve wall
-   is the mwcc assembler operand type 'i' on addic/addic. (table entries
-   `=r,r,i;+X` / `=r,r,+i;+X=Z`): any symbol operand terminates in "illegal
-   object reference in constant expression", so a transcribed addic. cannot
-   carry its R_PPC_ADDR16_LO relocation (reference reloc for lbl_803120C0)
-   and objdiff marks the enclosing functions unmatched (see DECISIONS Q93
-   rows). Every fn here is a nofralloc register-asm function (ptmf.c row-199
-   recipe; rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. The unit's dance-bearing
-   fn_800975C4 (2 lis 0x4330 + 2 xoris 0x8000 stack-packs, 2 bias lfd reads,
-   4 fsubs, 2 fadds, 4 fcmpo) transcribes verbatim per the Q4/Q8/Q48-Q76
-   precedent chain (monster_80135084 row 2370 / gutil_80068550 row 2371
-   newest; standing order 22 dissolved). The 2 bias lfd sites spell the anchor
-   form lbl_803697C4+4(r0) with lbl_803697C4 declared float per symbols.txt
-   (row 1609 / monster_800B6B94.c recipe): R_PPC_EMB_SDA21 +4 reaches the
-   tree-owned .sdata2 word 0x803697C8 granted to monster_8009822C.c,
-   byte-identical to the .s; the 2 lbl_803697BC clamp lfs sites spell extern
-   float; the lone lbl_80367500 read spells extern int .sbss - 5 sda21 sites
-   total, so this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no
-   home grant. The 9 lis/addi @ha/@l pairs (18 sites) over lbl_80330EAC (6),
-   lbl_803120C0 (2), jumptable_80289B20 (1) keep their @ha/@l relocs verbatim
-   on array externs (rows 2185/2198). The 1 mtctr/bctr jumptable dispatch
-   (fn_800973F0) transcribes free (row 2236); no counted loops, no psq, no cr
-   sites, no filler branches (48 00 00 04), no lwzu/stmw in this head range.
-   The 6 bl sites over 2 targets (in-unit fn_800973F0) go extern void decls.
-   All 71 local .L_ labels are defined in-unit and spell L + last-5-hex.
-*/
 
 extern void fn_8001CB64(...);
 extern void fn_800973F0(...);

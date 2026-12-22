@@ -1,9 +1,3 @@
-/* src/DolphinSDK/THPMovieEngine/mov_80261E6C.c whole-unit asm->C conversion.
-   1 fn(s): fn_80261E6C; 176 instructions.
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 extern void fn_8025CC38(...);
 extern unsigned char lbl_802831E0[];
 extern unsigned char lbl_8035B838[];

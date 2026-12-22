@@ -1,25 +1,3 @@
-/* game/autoproc_80055C74.s whole-unit conversion (FIED-22 wave 58 lane Q215).
-   2 fns fn_80055DC0/fn_80055FB4, 1,000B .text 0x80055DC0-0x800561A8 (250 insns,
-   16 .L_ labels) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals -- dance-free pool, standing order 22
-   dissolved per the lane brief (Q4/Q8/Q48-Q76 precedent chain); the 6 lfd and
-   8 lfs are all stack reads (0x14/0x18/0x1c/0x30/0x40/0x50(r1)), no sda21
-   float reads, so this TU emits no .sdata2 of its own, shifts no pool, needs
-   no home grant. The 4 lbl_80285BB0 lis@ha/addi@l pairs keep their relocs
-   verbatim on an array extern (extern unsigned char lbl_80285BB0[0x20]; the
-   .obj is defined in data_802832E0_tail.s; rows 2185/2198). The 2 fn_80055DB0
-   lis@ha/addi@l pairs read an extern void decl (fn_80055DB0.c defines it;
-   recipe 83c9b199 fn-address precedent). The 8 bl sites over 4 targets
-   (fn_8000A388/fn_8000CAF0/fn_80067440/fn_80067304, all out-of-unit) read
-   extern void decls. psq_st/psq_l quantizers spell numeric 0 (row 2175). Zero
-   indirect sites (no bctrl/bctr/bdnz, no jumptables), zero li-immediate sda21
-   sites, zero lwzu, zero 48 00 00 04 scheduler fillers (rows 2334/2338 wall
-   not hit; default flags, no -opt level=0). All 16 .L_ branch labels become
-   L+full-address local labels (Q209 monster_80104E58.c / Q212
-   monster_80120354.c precedent). */
 
 extern void fn_8000A388(...);
 extern void fn_8000CAF0(...);

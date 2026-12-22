@@ -1,25 +1,3 @@
-/* game/monster_800C4740.s whole-unit conversion (FIED-22 wave-5 lane fied22-q15).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2186/2189/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no
-   bctrl/bctr, no jumptables): the 13 mtctr sites drive counted bdnz loops and
-   transcribe free. The dance census is vacuous (zero lfs/lfd/stfs/stfd, zero
-   fadd-family, zero xoris 0x8000, zero lis 0x4330), so this TU emits no
-   .sdata/.sdata2/.rodata/.data of its own, shifts no pool, needs no home
-   grant. The 61 sda21 sites (lbl_80367860/64/68/6C/70, five .sbss 4byte words
-   per symbols.txt; 49 lwz reads + 12 stw stores) spell named-external int
-   scalars with the @sda21 suffix dropped (rows 2175/2176), stores typed by
-   width per the row-2186 store-kind rule so no store-only label becomes an
-   array extern. The 51 lis@ha/addi@l pairs on lbl_802700D8 (.rodata, defined
-   in game/data_80267B60_rodata.s), lbl_8028D7A4/lbl_8028D908 (.data, defined
-   in game/data_8028D40C.s) and lbl_80320B88 (.bss, needs no definition, row
-   2176) keep their @ha/@l relocs verbatim on array externs (row 2185 rule).
-   The 34 crclr cr1eq spell crxor 6, 6, 6. .L_ labels drop the leading dot
-   (mwcc asm rejects it). All other labels read named-external through dtk's
-   auto bands.
-*/
 
 extern void OSGetArenaHi(...);
 extern void OSGetArenaLo(...);

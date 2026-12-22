@@ -1,27 +1,3 @@
-/* game/monster_801F676C.s whole-unit conversion (FIED-22-Q4 lane, Qwen backend).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no bctrl/
-   bctr, no jumptables, no mtctr/bdnz counted loops). The dance sites (14
-   xoris 0x8000 / 17 lis 0x4330 / 30 fctiwz / 41 fsubs) are register ops and
-   transcribe verbatim; the 17 lfd bias reads (lbl_8036B948 x10, lbl_8036B9A0
-   x7) spell named-external scalars typed from symbols.txt, so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant (rows
-   2195/2232 dance recipe; the bias words keep their granted ownership in
-   data_8036B948.c / data_8036B9A0.c, both registered in configure.py). The
-   186 lfs floats and the lwz-read sbss words (lbl_80367240/80368408/8036840C
-   typed int) go named-external scalars; the store-only sda21 bytes/words
-   (lbl_80367708 stb, lbl_80368408/8036840C stw) stay scalar by width (row
-   2175). The six far-global lis/addi @ha/@l pairs (lbl_80280D38/80281028/
-   8029B41C/8029B438/80330708/80331FB8) keep their @ha/@l relocs verbatim on
-   array externs (rows 2185/2198); the in-unit fn_801F676C@ha/@l address reads
-   an extern void decl (monster_80123D1C precedent). The 58 .L_ branch labels
-   become LFxxxxx local labels (last-5-hex, in-unit, collision-free); the 12
-   psq qr quantizers spell numeric. All other labels read named-external
-   through dtk's auto bands.
-*/
 
 extern void fn_80006160(...);
 extern void fn_80006220(...);

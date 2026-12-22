@@ -1,28 +1,3 @@
-/* game/monster_80104410.s whole-unit conversion (FIED-22 wave-91 lane Q346).
-   1 fn / 340B .text 0x801047DC-0x80104930 (fn_801047DC, 85 insns, 11 .L_
-   labels) -- the SJIS-key cache lookup family parked naive-C at rows
-   251-254 (row 1699 FIED-5 lane A near-miss 336/340 after 5 variants)
-   bypassed by whole-unit nofralloc register-asm transcription (ptmf.c
-   row-199 recipe; 83c9b199 / rows 2175/2185/2186/2195/2198 exemplars;
-   monster_80104E58.c Q209 same-family precedent): the fn verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included, so the
-   scheduler never runs over the asm-function body. Dance census: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330, 0 lfs/lfd -- dance-free pool; standing
-   order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain. The
-   lwz lbl_803679C0@sda21(r0) cache-pointer read spells the named-external
-   int scalar plain (r0) form (.sbss data:4byte, monster_80104E58.c
-   precedent); the li r5, lbl_80366E80@sda21 immediate spells la
-   lbl_80366E80 (row 2185; the .sdata word typed int by width); the 2
-   u16_less_than_halfword address lis@ha/addi@l pairs read an extern void
-   decl verbatim (monster_80104E58.c precedent); the 2 bl sites
-   (fn_801053E4, fn_80105474) go extern void decls. The record-form
-   clrlwi. site transcribes verbatim. Zero stmw/lmw, zero mtctr/bctrl, zero
-   crclr/crset, zero jumptables, zero lwzu, zero psq, zero addic reloc
-   sites (Q283 wall clean), zero scheduler fillers -- the row-2334/2338
-   mwcc -O4 peephole filler-drop risk is absent and no extra_cflags are
-   needed. All 11 .L_ branch labels become Lxxxxx last-5-hex local labels.
-   The TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. */
 
 extern void fn_801053E4(...);
 extern void fn_80105474(...);

@@ -1,25 +1,3 @@
-/* game/monster_80169AF4.s whole-unit conversion (wave-11 lane fied22-q38).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no bctrl/
-   bctr, no mtctr, no jumptables): the 9 bare b sites are local .L_ branches
-   and the 25 beq/8 bge/2 ble/4 bne are ordinary compares. No float dance
-   (no xoris 0x8000, no lis 0x4330 stack-pack, no fsubs); the lone lfd/stfd
-   pair is a callee-saved f31 spill at 0x18(r1). The 11 sda21 small-data
-   labels (5 sdata2 floats read by lfs, 4 sbss 4byte words read/written by
-   lwz/stw, 2 sbss byte flags read/written by lbz/stb) spell named-external
-   scalars typed from symbols.txt with @sda21 dropped and the (r0) base kept
-   (rows 2175/2176; monster_80123D1C.c landed precedent), so this TU emits
-   no .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 14
-   far-global labels (lbl_80277BC0/lbl_80330708/lbl_802EF4C8/lbl_8028FDB0/
-   lbl_80292230/lbl_80293C84/lbl_80293C58/lbl_80294194/lbl_80294144/
-   lbl_802845E8/lbl_80293D64/lbl_802920E0/lbl_802940AC/lbl_80293D8C) read
-   through lis@ha/addi@l pairs on array externs
-   with the relocs verbatim (rows 2185/2198). All 47 bl targets are external
-   (none in-unit); they read extern void decls.
-*/
 extern void fn_8000A3F8(...);
 extern void fn_8000A408(...);
 extern void fn_8000A420(...);

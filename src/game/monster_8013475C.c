@@ -1,24 +1,3 @@
-/* game/monster_8013475C.s whole-unit conversion (FIED-22 wave-58 lane Q214).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 2 fns / 255 instructions /
-   19 local labels, .text 0x8013475C-0x80134B58 (1,020B); residual of the
-   row-1483 w21a carve (neighbors fn_80134B58/fn_80134BD0 already carved).
-   Dance-free per census (0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd
-   bias reads, 0 fsubs). The 2 lwz sda21 sites read sbss ints lbl_80367110
-   / lbl_80367240 and the 3 lfs sda21 sites read floats lbl_8036A5A8 /
-   lbl_8036A5AC / lbl_8036A5B8 as named-external width-typed scalars
-   (data_8036A4D8.c anchors; sibling monster_80132A64.c precedent), so this
-   TU emits no .sdata2/.sdata of its own. The 1 far-global @ha/@l pair
-   (lbl_802764BC) keeps its relocs verbatim on an unsigned char[] extern
-   (rows 2185/2198). The 12 bl sites over 7 distinct targets read extern
-   void decls. The 3 mtctr/bctrl vtable pairs transcribe free (row 2236).
-   No crset/crclr, no psq, no lwzu, no jumptables, no nops, no 48 00 00 04
-   scheduler fillers (row-2338 wall not hit). The stmw/lmw frame pair
-   transcribes verbatim.
-*/
 
 extern void fn_80009B80(...);
 extern void fn_80009C0C(...);

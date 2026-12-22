@@ -1,10 +1,3 @@
-/* game/render_80007870.s carve: fn_80009008 (.text 0x80009008-0x80009728,
-   1,824B). Dance-free mid band between the two dance cores (standing
-   order 22, row 346): no bias word, no sda21 read - all 92 lfs are
-   memory-relative; the 2 mtctr / 1 bctrl / 1 bctr indirect sites
-   transcribe verbatim (rows 2236/2245 precedent). The bl fn_80008C24 site
-   crosses into the dance-core .s (render_80007870.s) through the extern
-   decl. nofralloc register-asm transcription (rows 2175/2185 recipe). */
 
 extern void GXBegin(...);
 extern void fn_80006E8C(...);

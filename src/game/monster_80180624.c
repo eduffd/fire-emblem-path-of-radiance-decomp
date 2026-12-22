@@ -1,33 +1,3 @@
-/* game/monster_80180624.s whole-unit conversion (FIED-22 wave-3 lane fied22-q8).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2244 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The float-dance census (xoris
-   0x8000 / lis 0x4330 stack-pack / lfd bias-literal / fsubs) lands entirely in
-   fn_80180624: the dance shapes are register ops and transcribe verbatim (row
-   2244 fied22-d whole-unit precedent), and the lone bias lfd reads
-   lbl_8036ACA0 named-external addend 0 through the tree-owned u8[8] home in
-   game/data_8036A9A0.c (.sdata2 0x8036A9A0-0x8036ACE0 covers the word, row
-   2195 dance-magic precedent), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 12 bctrl sites are computed
-   function-pointer (vtable) calls fed by lwz r12 slot loads - register-held,
-   no jumptable payload - and transcribe as written (rows 2188/2236 proof); the
-   12 feeding mtctr sites cover those calls, and the 2 remaining mtctr sites
-   (0x80181FF4 from a srwi. counter, 0x80182028 from andi. r3) drive the 2
-   counted bdnz loops and transcribe free (row 2236 precedent). The 6 crclr cr1eq spell crxor 6, 6, 6 (row 2195). The
-   sda21 reads (1 lfd double bias, 11 lfs floats lbl_8036ACA8/ACAC/ACB0, 4 lwz
-   .sbss ints lbl_80367110/80367240 needing no definitions per row 2176) spell
-   named-external scalars typed from symbols.txt; the 14 far-global @ha/@l
-   labels (lbl_802789F0-802F0308) keep verbatim relocs on array externs (rows
-   2185/2198), including the lone lwz lbl_802CA264@l(r3) (row 2198 @l-verbatim
-   rule). The fn-address lis@ha/addi@l pairs (fn_80180E2C in-unit, fn_8013F920
-   out-of-unit) read extern void decls (monster_8009A67C.c precedent); the 4
-   in-unit bl targets (fn_80181D88/1DF0/212C/2514) and libc strlen read
-   unprototyped externs. Zero psq/qr sites, zero li-immediate sda21 sites,
-   zero store-to-lbl sites, zero bctr/jumptables. All 112 .L_ labels rename to
-   L+last-5-hex (mwcc asm rejects a leading dot; no collisions in range).
-*/
 
 extern void fn_80009B80(...);
 extern void fn_80009B98(...);

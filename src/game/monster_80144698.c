@@ -1,33 +1,3 @@
-/* game/monster_80144698.s whole-unit conversion (FIED-22-Q192 lane).
-/* game/monster_80144698.s whole-unit conversion (FIED-22-Q192 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 12 fns
-   (fn_80144698 0x2C / fn_801446C4 0xE0 / fn_801447A4 0x10 / fn_801447B4
-   0x9C / fn_80144850 0xC / fn_8014485C 0x30 / fn_8014488C 0x8C /
-   fn_80144918 0xF4 / fn_80144A0C 0x68 / fn_80144A74 0xA8 / fn_80144B1C
-   0x1C / fn_80144B38 0x24), 305 instructions, 15 .L_ labels, .text
-   0x80144698-0x80144B5C 1,220B. The unit is dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing order
-   22 dissolved per the lane context (Q4/Q8/Q48-Q76 precedent chain), not
-   engaged. The 2 sda21 sites (lbl_80367AE0 x1 stw / x1 lwz) are (r0)
-   form, spelled int per symbols.txt data:4byte and read named-external
-   (dtk auto bands own the definitions, row 2175 recipe), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 14 lis@ha/addi@l pairs keep their relocs verbatim:
-   fn_80144610 x2 (fn address, extern void decl - recipe/
-   monster_8009A67C.c precedent) and 8 lbl_8028/8029 data labels x12
-   (unsigned char[] array externs, gutil_80073E70.c/monster_800C79FC.c
-   decl precedent). The 19 bl sites over 13 distinct externs (12 fn_ +
-   fn_8022C1E8; fn_80144B1C/fn_80144B38 are same-TU and take the extern
-   decl per gutil_8005C7C8.c/monster_800C15A8.c precedent) go extern
-   void decls. The 6 mtctr/bctrl pairs transcribe free. Zero lwzu, zero
-   li-to-label sites, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). All 15 .L_
-   branch labels spell L + last-5-hex (L44728..L44AFC, collision-free:
-   single 0x80144____ window). */
 
 extern void fn_800C428C(...);
 extern void fn_800C42D8(...);

@@ -1,27 +1,3 @@
-/* game/monster_800AF71C.s whole-unit conversion (lane FIED-22-Q111).
-   .text 0x800AF7F0-0x800B0AC8, 8 fns / 4,824B (0x12D8). Every fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Standing order 22
-   dissolves for this dance-bearing pool per the Q4/Q8/Q48-Q76 precedent
-   chain: the 8 xoris 0x8000 / lis 0x4330 stack-pack / lfd bias-literal /
-   fsubs dance sites transcribe verbatim as register ops; no dance site is
-   carved to a .s band. The 28 sda21 reads (16 lfs, 12 lfd) all take the
-   (r0) form and go named-external as width-typed scalars:
-   lbl_80369CB0/CB4/CC8/CCC/CD0/CD4 float, lbl_80369CB8/CC0 double,
-   defined in game/data_80369C90.c,
-   data_80369CB8.c, data_80369CC0.c and data_80369CC8.c (read, not re-cut;
-   row 1706 wall bypassed -- this TU emits no .sdata2 of its own, shifts no
-   pool, needs no home grant). The 3 lis@ha/addi@l labels
-   (lbl_8026EB70/lbl_80317338/lbl_80319AA8) read extern char array decls
-   (fn_800B36D8.c precedent on the same words). The 5 fn-address
-   lis@ha/addi@l pairs (fn_800AFF28/fn_800B0AEC/fn_800B125C/fn_800B16EC/
-   fn_800B1720) read extern void decls (row 2185 rule). One crclr cr1eq
-   (0x800B0A38) spelled crxor 6, 6, 6 (row 2175); 8 psq quantizers spelled
-   numerically (qr0 rejected, row 2175). 7 mtctr/bdnz pairs are loop
-   counters, transcribed free; no bctrl, no jumptable. */
 
 extern void ARQPostRequest(...);
 extern void DCInvalidateRange(...);

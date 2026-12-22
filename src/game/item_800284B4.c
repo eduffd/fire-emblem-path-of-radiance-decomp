@@ -1,25 +1,3 @@
-/* game/item_800284B4.s whole-unit conversion (wave-99 lane FIED-22-Q378).
-   One nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198/2236 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census clean
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias): every
-   instruction is a register op, standing order 22 dissolves per the lane
-   brief (Q4/Q8/Q48-Q76 chain) and no .s band is carved. The 3
-   lis@ha/addi@l pairs (lbl_80330708 x3, .bss 0x578) read extern unsigned
-   char lbl_80330708[] verbatim (rows 2185/2198; btlanm/debug nofralloc
-   precedent), so this TU emits no .sdata2 of its own. The 1 bl site reads
-   extern void fn_80015648. Record-form mnemonics (mr., extrwi., clrlwi.)
-   transcribe verbatim. All 10 .L_ labels are in-unit and spell L+last-5-hex
-   (L84DC, L84F4, L84FC, L852C, L8554, L855C, L8584, L858C, L85A0, L85A4),
-   collision-free. Label census scanned every operand identifier (Q5
-   lesson): vocabulary is only fn_/lbl_/.L_, no __files-form or jumptable
-   externs. Zero sda21 sites, zero stmw/lmw, zero mtctr/bctrl, zero
-   crset/crclr, zero lwzu/psq, zero addic. reloc sites (row 2788/Q283 wall
-   clean), zero scheduler fillers - the row-2334/2338 mwcc -O4 peephole
-   filler-drop risk is absent, default flags, no extra_cflags. splits.txt +
-   configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_80015648(...);
 

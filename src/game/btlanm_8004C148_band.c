@@ -1,21 +1,3 @@
-/* game/btlanm_8004C148.s head band whole-unit transcription (lane d50-qa).
-   .text 0x8004C148-0x8004EB14, 24 fns. nofralloc register-asm functions
-   (ptmf.c row-199 recipe; rows 2175/2176/2185/2189) transcribed verbatim
-   from the DOL slice in written order: prologue, body, epilogue, blr --
-   the scheduler never runs over asm-function bodies.
-
-   The 3 wall fns (fn_8004EB14, fn_8004F128, fn_8004F5EC; .text
-   0x8004EB14-0x8004FA88, residual game/btlanm_8004C148.s) read the
-   .sdata word lbl_80366DC8, which has NO definition anywhere in the tree
-   (the 0x80366DA0-0x80366F18 .sdata band is unclaimed in splits.txt), so
-   they stay .s per banked rule 8. All sda21 reads here go named-external
-   as scalar externs against tree definitions (game/data_80368F98.c,
-   data_80368F00.c own the .sdata2 floats; .sbss words need no definitions);
-   the 4 'li rX, lbl_803672C0@sda21' immediates spell 'la rX, lbl' (row
-   2185); 24 crclr cr1eq spell crxor 6,6,6; psq qr0 operands spell 0;
-   .L_ branch labels drop the dot. The two bctr jumptables
-   (jumptable_8028591C/80285940) are tree-owned payloads in
-   game/data_802832E0_head2b.s.*/
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

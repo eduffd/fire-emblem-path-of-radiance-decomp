@@ -1,30 +1,3 @@
-/* game/monster_8011CC38.s whole-unit conversion (FIED-22 wave-45 lane
-   fied22-q163, COORDINATION row FIED-22-Q163; recipe 83c9b199; rows
-   2175/2176/2185/2195/2198/2244/2287 exemplars).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. 4 fns, 508
-   instructions, 26 labels, .text 0x8011CC38-0x8011D428 2,032B
-   (the 92B tail fn_8011D428 was carved out as its own unit at row 1771).
-   The unit is dance-free per census (0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias-literals, 0 fsubs), so standing order 22
-   dissolves per the Q4/Q8/Q48-Q76 precedent chain and every
-   register/float instruction transcribes verbatim. The 5 sda21
-   reads (3 distinct labels) spell named-external scalars typed from symbols.txt: 2 lfs
-   floats (lbl_8036A240, tree-owned u8[8] in game/data_8036A1F8.c) and 3
-   lwz .sbss ints (lbl_80367110 x2, lbl_80367240, needing no definitions
-   per row 2176) - this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 4 lis@ha/addi@l pairs
-   (lbl_80274A88 x3, lbl_8028FDD0 x1) keep their @ha/@l relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198). The 4 mtctr/bctrl
-   vtable calls are register-held (no table payload) and the 5th mtctr r0
-   (from li r0, 0x4) drives the counted bdnz loop at 0x8011D408 - all
-   transcribe free (rows 2188/2236/2244). The 35 bl sites go
-   18 extern decls, all out-of-unit.
-   Zero crset/crclr, zero psq, zero lwzu, zero li-immediate sda21 sites,
-   zero store-to-lbl sites, zero bctr/jumptables, zero filler branches.
-   All 26 .L_ branch labels rename to L+last-5-hex (mwcc asm
-   rejects a leading dot; no collisions in range). */
 
 extern void fn_800791F0(...);
 extern void fn_80079300(...);

@@ -1,33 +1,3 @@
-/* game/monster_8014284C.s whole-unit conversion (wave-17 lane fied22-q64,
-   COORDINATION row FIED-22-Q64).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (3 fctiwz + 3 stfd stack-packs, 1 fsubs, 1 fadds, 1 fneg, 3 fcmpo,
-   2 cror) but every dance site is a register op, so standing order 22
-   dissolves per the Q4/Q8/Q48-Q60 precedent chain (monster_801DE3C4 row
-   2340 newest): dance sites transcribe verbatim. The 13 mtctr/bctrl
-   vtable-call sites and the 1 jumptable_802923AC mtctr/bctr dispatch
-   transcribe free (f07e36f4: 87 vtable bctrl sites; row 2236 precedent;
-   monster_800EE0B0.c extern-jumptable precedent). The 1 crclr cr1eq site
-   spells crxor 6, 6, 6; the 2 cror sites pass through. The 15 sda21
-   scalar sites (13 lfs float reads over 8 sdata2 words
-   lbl_8036A748/58/5C/60/64/68/6C/70 + 2 lwz sbss int reads
-   lbl_80367110/7240) spell named-external scalars typed from
-   symbols.txt; this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 6 array labels keep their @ha/@l relocs
-   verbatim on unsigned char array externs (rows 2185/2198):
-   lbl_80276B3C x3, lbl_802922FC x1, lbl_80292308 x1 (the lone
-   lwzu lbl_80292308@l(r5) keeps the @l reloc verbatim per the row-2198
-   objdiff-exact correction), lbl_80292314 x1, lbl_80367098 x2 (read
-   lfs @l(r3), Q60 precedent), jumptable_802923AC x1. The fn-address
-   lis@ha/addi@l pair (fn_8013F920) reads an extern void decl
-   (monster_8009A67C.c precedent). The 3 nop scheduler fillers after
-   bl fn_8022C518 transcribe verbatim. All 56 local .L_ labels are
-   defined in-unit and spell L + last-5-hex.
-*/
 
 extern void fn_80009B80(...);
 extern void fn_80009B98(...);

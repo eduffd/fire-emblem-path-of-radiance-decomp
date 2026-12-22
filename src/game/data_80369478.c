@@ -1,10 +1,3 @@
-/* data_80369478.c - game .sdata2 band head: .sdata2 0x80369478-0x80369688 (0x210).
-   Split out of game/data_803693D0.c by the wave-7 conversion lane c5e4r3
-   (row-734 three-way pool-home recipe). Wave-12 lane w12-m80089680 split the
-   old 0x80369478-0x803699F0 claim around the 4330000080000000 copy at
-   lbl_80369688 (DECISIONS row 936 wall): that constant moved to the parked
-   pair band TU game/80089980_band.c as a named const double, and every later
-   constant moved to game/data_80369690.c at its unchanged address. */
 
 #pragma force_active on  // labels referenced from asm; mwld would dead-strip otherwise
 

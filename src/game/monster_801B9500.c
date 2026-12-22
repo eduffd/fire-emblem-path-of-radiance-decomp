@@ -1,26 +1,3 @@
-/* game/monster_801B9500.s whole-unit asm-to-C conversion (FIED-22 wave-68 lane Q254).
-   3 fns fn_801B9500/fn_801B9654/fn_801B9748, 178 insns, .text 0x801B9500-0x801B97C8
-   (712B; sliced from the monster_801B79A0.s carve per the .s header, fn_801B97C8
-   already split to game/fn_801B97C8.c per row 933), one nofralloc register-asm TU
-   transcribed verbatim in DOL order (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance-free census (0 fsubs, 0 lfd,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs): every instruction is a register
-   op, transcribed verbatim; standing order 22 does not fire. The 3 sda21 lfs
-   reads of tree-owned .sdata2 words lbl_8036B2D8 x1 / lbl_8036B2DC x2 (owned by
-   game/data_8036B2D0.c) spell extern float in plain (r0) form, typed by load
-   width (Q55/Q56 correction; Q240/Q244/Q253 precedent). The 1 lis@ha/addi@l
-   pair over lbl_802EF4C8 (.bss) keeps its relocs verbatim on an extern
-   unsigned char[] (rows 2185/2198). The 4 mtctr r12 / 4 bctrl vtable call
-   sites transcribe free (row 2236). The 15 bl sites over 8 out-of-unit targets
-   (fn_8014004C x4, fn_8013FF94 x4, fn_80140258 x2, fn_8017BB94 x1, fn_8017BC94
-   x1, fn_8017A9F0 x1, fn_8000C070 x1, fn_80019DF0 x1) read extern void decls
-   (recipe precedent). The 10 local .L_ labels spell L+last-5-hex,
-   collision-free. No scheduler fillers (48 00 00 04 absent; row-2334/2338
-   peephole wall not hit, -opt level=0 not needed), zero lwzu, zero psq, zero
-   crset/crclr, zero stmw/lmw, zero jumptables. The TU emits no .sdata2 of its
-   own, shifts no pool, needs no home grant. splits.txt + configure.py rename
-   .s->.c, ranges untouched.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_80019DF0(...);

@@ -1,35 +1,3 @@
-/* game/autoproc_80058C6C.s whole-unit conversion (FIED-22 wave-69 lane Q259,
-   COORDINATION row FIED-22-Q259).
-   The single fn is a nofralloc register-asm function (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. 1 fn, .text 0x80058D84-0x8005902C 680B /
-   170 instrs (autoproc_setup_draw_state; the fn_80058C6C head slice and the
-   fn_8005902C/fn_8005906C/fn_800590CC tail slices each live in their own
-   TUs). Previously re-parked after 11 failed idiomatic-C variants (DECISIONS
-   row 266: register-allocation wall - identical instruction stream, FIFO
-   const r4 vs DOL r7/r6, byte loads shifted one); the asm transcription
-   bypasses the scheduler entirely, first-try landing, 0 variants burned.
-   Dance-free per census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd bias literals; the lfs/stfs sites are plain GX-FIFO vertex moves and
-   transcribe verbatim), so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q76 precedent chain: every register op transcribes verbatim.
-   Zero sda21 reads, zero lbl_ refs, zero lis@ha/addi@l pairs, so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool and needs no home
-   grant. The 20 bl sites over 16 distinct out-of-unit targets (14 GX API
-   decls + fn_80066D00 + fn_80067FDC) read extern void decls. The lis
-   r7/r6, 0xcc01 sites are plain GX-register immediates and transcribe
-   verbatim (autoproc_800566D4.c precedent, not label loads); li r3, -0x1
-   verbatim (same precedent); clrlwi. keeps its dot suffix and clrlslwi
-   r5, r6, 17, 1 transcribes verbatim (btlanm_8003A1E0.c precedent). The 3
-   unconditional b sites skip real blocks (the blend-mode else, the
-   first-vertex-loop body, the second-vertex-loop body), so no b-to-next
-   scheduler fillers (rows 2334/2338 wall not hit; default flags, no -opt
-   level=0). All 7 .L_ branch labels become Lxxxxx local labels
-   (last-5-hex lowercase; collision-free - every address shares the 0x8005
-   prefix). Label census scanned all symbol forms (GX, fn_, .L_ forms; no
-   __files-form externs, no libc/GX data names; Q5 lesson). */
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

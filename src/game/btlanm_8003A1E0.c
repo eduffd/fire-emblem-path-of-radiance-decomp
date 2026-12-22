@@ -1,18 +1,3 @@
-/* game/btlanm_8003A1E0.s whole-unit conversion (lane FIED-22-Q41).
-   Every fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census-confirmed shape: 38 fns,
-   zero @sda21 scalar reads, zero float/dance sites, zero operand-position
-   label stores. The 3 rodata/bss labels (lbl_8026A458/lbl_8026A4D0/
-   lbl_80330708) and the 2 .data jumptables (jumptable_80285680/
-   jumptable_802856A4, payload tree-owned in data_802832E0_head2b.s) appear
-   only as lis@ha/addi@l address pairs and spell array externs verbatim
-   (rows 2185/2189/2198). The 2 mtctr/bctr sites drive real jumptables and
-   transcribe free. 25 bl fn_ targets + libc strcmp go extern void decls.
-   24 stwu/mflr/mtlr sequences are manual frame management, transcribed
-   verbatim under nofralloc.
-*/
 
 extern void fn_8000D2BC(...);
 extern void fn_8000D354(...);

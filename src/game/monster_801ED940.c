@@ -1,30 +1,3 @@
-/* game/monster_801ED940.s whole-unit conversion (wave-6 lane fied22-q18).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance-free unit: the census
-   found zero xoris 0x8000 / lis 0x4330 stack-pack / lfd bias / fsubs sites,
-   so no dance reads arise and the TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The two bctr jumptable sites
-   (jumptable_8029A7AC in fn_801EDBC0, jumptable_8029A7D0 in fn_801EE0C8) read
-   payloads tree-owned in game/data_80295ED4.s - every entry points inside
-   this unit's own fns - as named-external arrays with @ha/@l verbatim
-   (monster_800CD678.c precedent). The 2 li-immediate sites (lbl_80366F00)
-   spell la rX, LBL (row 2185; scalar extern emits the whole-word EMB_SDA21
-   the MW linker resolves to addi rX, r13). The sda21 reads go
-   named-external scalars typed from symbols.txt: int lbl_80367110 (sbss,
-   lwz/stw), int lbl_803683D8 (sbss, stw store - store-kind fix), int
-   lbl_8036B7A0..B7B4 (sdata2 4byte, lwz), float lbl_8036B7B8..C8 (sdata2,
-   lfs; owned by game/data_803699F8.s); the sbss words need no definitions
-   (row 2176). The 10 far-global lis@ha/addi@l labels (lbl_8027F26C..
-   lbl_803392B8) read array externs - lbl_8027F26C defined in
-   game/data_80267B60_rodata.s, lbl_8029A5A0/BC/FC/8029A780 defined in
-   game/data_80295ED4.s, the rest through dtk's auto bands. The fn-address
-   lis@ha/addi@l pairs (fn_8001C5F8/fn_800E99CC/fn_800C9A60/fn_801EEDB4) read
-   extern void decls (monster_8009A67C.c precedent). No lwzu @l sites (row
-   2198 does not arise), no cr/psq sites, no bdnz loops.
-*/
 
 extern void fn_8000BCA4(...);
 extern void fn_8000BF00(...);

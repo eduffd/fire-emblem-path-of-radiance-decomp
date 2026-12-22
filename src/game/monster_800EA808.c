@@ -1,9 +1,3 @@
-/* game/monster_800EA808.c whole-unit asm->C conversion (predicate campaign).
-   4 fn(s): fn_800EA808, fn_800EA8F4, fn_800EAC7C, fn_800EAD68; 442 instructions; 21 local label(s).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void CARDClose(...);
 extern void CARDGetAttributes(...);

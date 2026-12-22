@@ -1,19 +1,3 @@
-/* game/map_80029858.s whole-unit conversion (wave-6 lane d50-w6d).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The 87 indirect sites are all mtctr r12 /
-   bctrl computed function-pointer (vtable) calls with no jumptable payload;
-   they transcribe as written (wave-3d proof, row 2188). The 29 data labels
-   read @ha/@l named-external as array externs (row 2185 rule): the 24
-   .data Vtbl objects lbl_80284CB0..80284E20 are defined in the tree-owned
-   game/data_802832E0_head2.s; the .bss words lbl_802B14E4/lbl_802CA518/
-   lbl_802EF4C8/lbl_802EF4E0/lbl_8032BB58 need no definitions (row 2176 rule).
-   The five lwz r0, lbl_802CA518@l(r3) sites keep the @l reloc verbatim
-   (row 2198 correction). This TU emits no .sdata/.sdata2/.data of its own,
-   shifts no pool, needs no home grant.
-*/
 
 extern void fn_80019E24(...);
 extern void fn_8001DD54(...);

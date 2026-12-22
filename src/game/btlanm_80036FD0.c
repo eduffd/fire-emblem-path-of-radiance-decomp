@@ -1,27 +1,3 @@
-/* game/btlanm_80036FD0.s whole-unit conversion (FIED-22 wave-49 lane Q178,
-   COORDINATION row FIED-22-Q178; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2334/2338 exemplars; blelr/extsb./extrwi. precedent monster_8011660C.c
-   and btlanm_8003A1E0.c).
-   1 fn, 377 instructions, 46 local labels, .text 0x8003712C-0x80037710
-   (1,508B). fn_8003712C is a nofralloc register-asm function transcribed
-   verbatim from the DOL slice in written DOL order, blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Row 1480's whole-unit attempt
-   reverted on CSE-recompute and decay-coloring walls; the verbatim
-   transcription bypasses both (nothing is recomputed or re-colored). Dance
-   census clean: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0
-   lfs/lfd/stfs/stfd/psq. The fn is register-only (r3-r10) with zero
-   external references - 0 bl sites, 0 sda21 reads, 0 lis@ha/addi@l pairs,
-   0 mtctr/bctr, 0 lwzu - so this TU emits no .sdata/.sdata2 of its own,
-   spells no externs, and needs no home grant. The pseudo-ops extsb. and
-   extrwi. and the 1 blelr site (0x80037560) transcribe verbatim. Zero
-   48 00 00 04 scheduler fillers, so default flags (rows 2334/2338 wall not
-   hit, extra_cflags not needed). All 46 .L_ labels are defined and targeted
-   in-unit, spelling L+last-5-hex (L37160..L37704, collision-free). Label
-   census scanned every operand identifier (Q5
-   lesson): vocabulary is only fn_/.L_, no lbl_/jumptable_/__files-form
-   externs.
-*/
 
 asm void fn_8003712C(...) {
     nofralloc

@@ -1,35 +1,3 @@
-/* game/monster_800DBED8.s whole-unit conversion (FIED-22 wave-94 lane Q358).
-   3 fns fn_800DBED8/fn_800DBF38/fn_800DBF84, 312B .text
-   0x800DBED8-0x800DC010 (78 insns, 5 .L_ labels) -- whole-unit nofralloc
-   register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars; fn_801058C4.c wave-93 precedent),
-   so the scheduler never runs over asm-function bodies. The earlier
-   whole-TU C decoding (rows 1254/1259/1264, w9-l8/w9-l11 banks:
-   fn_800DBED8+fn_800DBF38 masked-0, fn_800DBF84 size-exact 140B at 15
-   fp-coloring diffs of 35 words -- one FPR pool rotation,
-   source-position-independent) is bypassed by verbatim register-asm
-   transcription. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   register/float instruction transcribes verbatim as a register op,
-   standing order 22 dissolves per the lane brief (Q4/Q8/Q48-Q76
-   chain); no dance sites carved to a .s band. The 4 sda21 lfs reads
-   (lbl_80369E88 x1, lbl_80369E8C x1, lbl_80369E90 x2) strip @sda21
-   and spell plain (r0) through named-external extern float decls
-   (strtold.c row 2287 recipe; 8007B1C4_band.c row 2167 precedent), so
-   this TU emits no .sdata2 of its own, shifts no pool, needs no home
-   grant. The lone lis@ha/addi@l pair over lbl_8028DF20 (.data 0x28)
-   keeps its @ha/@l relocs verbatim on extern unsigned char
-   lbl_8028DF20[] (rows 2185/2198; monster_800DC020.c adjacent-unit
-   precedent). The 3 bl sites over 3 out-of-unit targets (fn_800DF724,
-   fn_800C428C, sin) read extern void decls. The fn_800DBF38
-   else-branch constant 9999999 (lis r4, 0x99 + subi r4, r4, 0x6981;
-   row 1254) transcribes verbatim as register ops. Zero stmw/lmw, zero
-   mtctr/bctrl, zero crset/crclr, zero lwzu/psq, zero addic. reloc
-   sites (Q283 wall clean), zero scheduler fillers (default flags, no
-   -opt level=0). All 5 .L_ labels spell L+last-5-hex (leading zero
-   dropped), collision-free within the unit. splits.txt + configure.py
-   rename .s->.c, ranges untouched. */
 
 extern void fn_800C428C(...);
 extern void fn_800DF724(...);

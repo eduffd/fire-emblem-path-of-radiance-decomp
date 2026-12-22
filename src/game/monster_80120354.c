@@ -1,26 +1,3 @@
-/* game/monster_80120354.s whole-unit conversion (FIED-22 wave 57 lane Q212).
-   1 fn fn_80120354, 1,032B .text 0x80120354-0x8012075C (258 insns, 41 labels,
-   sliced from game/monster_8011DCDC.s) -- whole-unit nofralloc register-asm
-   transcription verbatim in written DOL order, prologue/epilogue/blr included
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the
-   scheduler never runs over asm-function bodies. Dance census: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals --
-   dance-free pool, standing order 22 not engaged. The 14 sda21 sites spell
-   named-external width-typed scalars from symbols.txt with @sda21 dropped:
-   lbl_80367110 x2 lwz int, lbl_80367A58 x4 lhz + x3 sth short, lbl_80367240
-   x1 lwz int, lbl_80367A60 x1 lwz + x1 stw int, lbl_80367A64 x1 lbz + x1
-   stb char (Q59/Q75 data:byte->char fix); all .sbss, no definition needed
-   (row-2176 rule), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 8 far-global lis@ha/addi@l pairs (lbl_80330708
-   x3 .bss, lbl_8028FE30 x1 .data, lbl_80274BB0 x4 .rodata) keep their relocs
-   verbatim on array externs (rows 2185/2198; lbl_80274BB0 char[0x1D] per the
-   monster_8011DCDC.c neighbor). The 11 bl sites over 7 targets
-   (fn_8000CAA0/fn_8000C188/fn_8007ACE4/fn_8007AD30/fn_8011E12C/fn_801475FC/
-   VIGetRetraceCount, all out-of-unit) read extern void decls. Zero indirect
-   sites (no bctrl/bctr/bdnz, no jumptables), zero li-immediate sda21 sites,
-   zero lwzu, zero psq, zero 48 00 00 04 scheduler fillers (rows 2334/2338
-   wall not hit; default flags, no -opt level=0). All 41 .L_ branch labels
-   become L+full-address local labels (Q209 monster_80104E58.c precedent). */
 
 extern void VIGetRetraceCount(...);
 extern void fn_8000C188(...);

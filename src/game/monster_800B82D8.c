@@ -1,29 +1,3 @@
-/* game/monster_800B82D8.s whole-unit conversion (FIED-22 wave-8 lane Q28).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2236 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. One indirect site: fn_800B864C's switch
-   dispatch reads the tree-owned jumptable_8028D2AC payload (defined in
-   game/data_802832E0_tail.s) through a named-external char[] decl and its
-   lis@ha/addi@l/lwzx/mtctr/bctr words transcribe as written
-   (btlanm_8004C148_band.c precedent); the fn_800B8534 mtctr r0 site drives a
-   counted bdnz loop and transcribes free (row 2236 precedent). The sda21
-   sites (lbl_80367240 lwz read in fn_800B85EC/fn_800B861C; lbl_80367110
-   lwz read + stw write in fn_800B8EBC/fn_800B8ED0/fn_800B90C4/
-   fn_800B9130/fn_800B91AC/fn_800B9258) spell lbl_XXXX(r0) plain through
-   named-external int scalars (row 2175/2176 (r0)-form rule; the store-kind
-   typing keeps the stw scalar, row-2175 array-extern trap); neither label
-   needs an in-tree definition (8009F000_band.c precedent for lbl_80367240).
-   The nine far @ha/@l data labels read named-external unsigned char[] array
-   externs (row 2185 rule): lbl_8028D1D8/D1EC/D200 defined in
-   game/data_802832E0_tail.s, lbl_8026ECB8 in game/data_80267B60_rodata.s,
-   and the five bss objects lbl_802B14E4/lbl_802EFDB8/lbl_80320060/
-   lbl_8032BB58/lbl_80330EAC needing no in-tree definition (80077F58_band.c
-   precedent for lbl_8032BB58). The lone libc call (strchr in fn_800B8ED0)
-   externs void (...). This TU emits no .sdata/.sdata2/.data of its own,
-   shifts no pool, needs no home grant.
-*/
 
 extern void fn_8000BCA4(...);
 extern void fn_8000BD98(...);

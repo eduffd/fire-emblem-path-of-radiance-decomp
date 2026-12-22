@@ -1,37 +1,3 @@
-/* game/monster_80173220.s whole-unit conversion (FIED-22 wave-28 lane Q94,
-   COORDINATION row FIED-22-Q94).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 8 fns / 1,017 instructions /
-   60 local labels, .text 0x80173220-0x80174204 (4,068B).
-   The unit is dance-bearing register-op-only across 2 fns (fn_8017369C:
-   3 stack-pack sites at 0x80173734/0x80173850/0x80173AD0; fn_80173D1C:
-   2 at 0x80173E08/0x80173FF8; each lis 0x4330 + lfd lbl_8036AB60 bias
-   read + 2 xoris 0x8000 + 2 fsubs, 10 fsubs total): standing order 22
-   dissolves per the Q4/Q8/Q48-Q77 precedent chain (monster_80135084 Q76 /
-   gutil_80068550 Q77 newest): dance sites transcribe verbatim (lis 0x4330
-   numeric). The 5 bias reads spell a named-external double scalar
-   lbl_8036AB60 from the tree-owned sdata2 word (owned by data_8036A9A0.c,
-   row 1920; strtold.c row 2287 recipe), so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. The 11 sda21 sites spell
-   named-external width-typed scalars from symbols.txt: 5 lfd double
-   lbl_8036AB60, 2 lwz int lbl_80367110, 2 lwz int lbl_80367240 (sbss,
-   row 2176 rule), 2 lwz int lbl_80368DC4 (sdata2 data:4byte typed int by
-   load width, row 2287). The 6 far-global labels lbl_802EF4C8 (36 sites,
-   incl. lwz r4, lbl_802EF4C8@l(r3) keeping its @l reloc verbatim per row
-   2198), lbl_80330D68 (42), lbl_80278080 (18), lbl_803200AC (6),
-   lbl_80294B10 (4), lbl_80294580 (2) keep @ha/@l verbatim on
-   unsigned char[] externs (rows 2185/2198). The 106 bl sites over 45
-   distinct targets (all out-of-unit) go extern void decls. The 12
-   mtctr/bctrl vtable-call sites transcribe free (row 2236); no counted
-   loops, no jumptables, no psq/lwzu, no crclr/crset, no nops, no
-   48 00 00 04 scheduler fillers or b-to-blr sites (row-2338 wall not hit;
-   extra_cflags not needed). All 60 local .L_ labels are defined in-unit and
-   spell L + last-5-hex; label census scanned all symbol forms (only
-   fn_/lbl_/.L_ present, no __files-form externs, Q5 lesson).
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

@@ -1,29 +1,3 @@
-/* game/monster_800D758C.s whole-unit conversion (FIED-22 wave-76 lane Q287,
-   COORDINATION row FIED-22-Q287).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. 4 fns,
-   .text 0x800D758C-0x800D77B0 548B / 137 instrs (sliced from
-   game/monster_800C40F4.s; the head fn_800D7588.c and tail fn_800D77B0.c
-   slices live in their own TUs). The unit is dance-free per census (0
-   xoris 0x8000 / 0 lis 0x4330 stack-packs / 0 fsubs), so no dance sites
-   exist to dissolve and standing order 22 does not engage. The 2
-   lis@ha/addi@l pairs (lbl_8028DDC8 .data 0x10, lbl_80271010 .rodata 0x28)
-   read extern unsigned char arrays (rows 2185/2198); the 8 bl sites go 8
-   extern void decls (every target out-of-unit). The 3 mtctr sites are 2
-   bctrl vtable calls plus 1 counted bdnz loop counter, transcribing free
-   (row 2236 precedent). The stmw r27/lmw r27 save-restore pair keeps the
-   natural prologue/epilogue order the DOL carries (autoproc precedent).
-   Zero sda21, zero crclr/crset, zero lwzu/psq/addic sites and zero
-   addic.-with-label relocs (Q283 wall check clean); no b-to-next
-   scheduler fillers (48 00 00 04) in the census, so default flags apply
-   (no -opt level=0; gutil_800618E4.c / monster_802016EC row-2338 wall does
-   not apply). The lone .L_ label (0x800D76F8) becomes local label LD76F8
-   (last-5-hex). This TU emits no .sdata2/.sdata of its own, shifts no pool
-   and needs no home grant.
-*/
 
 extern void fn_800C93EC(...);
 extern void fn_800C9A60(...);

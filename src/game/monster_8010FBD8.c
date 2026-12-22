@@ -1,27 +1,3 @@
-/* game/monster_8010FBD8.s whole-unit conversion (FIED-22 wave 60 lane Q222,
-   RETRY of parked Q219, DECISIONS row 2660). 6 fns, 944B .text
-   0x8010FBD8-0x8010FF88 (236 insns, 15 labels), whole-unit nofralloc
-   register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance census clean (standing order
-   22 dissolved per LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain):
-   0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals.
-   Zero sda21 reads: every data access goes through register pointers
-   derived from the 5 lbl_80273CE4/lbl_80273C90/lbl_80273CBC lis@ha/addi@l
-   pairs, which keep their relocs verbatim on unsigned char[] array externs
-   (rows 2185/2198), so this TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant. The 3 crclr cr1eq sites spell crxor
-   6, 6, 6 (row 2186/2195). mtctr/bdnz (2 each), blelr, beqlr, stmw/lmw,
-   lwzx, clrlslwi, 10 extsb transcribe verbatim. The 3 bl fn_800056CC sites
-   read one extern void decl. All 15 local .L_ branch labels spell
-   L+full-address (Q215/Q212 precedent). Row 2660 wall: fn_8010FF24's tail
-   bne .L_8010FF78 + blr (40 82 00 08 4E 80 00 20) folds to beqlr
-   (4D 82 00 20) under mwcc -O4,p, 4B short; the confirmed lever is
-   extra_cflags=["-opt","level=0"] on the Object line (rows 2334/2338
-   class; coordinator probe: levels 0/1/2 preserve the DOL bytes, level 3
-   folds). Transcriber-verified: normalized instruction stream of the .s
-   equals the asm body token-for-token (251 tokens = 236 insns + 15
-   labels, 0 diffs). */
 
 extern void fn_800056CC(...);
 extern unsigned char lbl_80273C90[];

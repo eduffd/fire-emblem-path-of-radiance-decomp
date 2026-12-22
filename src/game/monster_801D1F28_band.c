@@ -1,10 +1,3 @@
-/* game/monster_801D0460.s carve: fn_801D1F28 (.text 0x801D1F28-0x801D2118,
-   496B). Dance-free isolate of the dance-bearing unit (standing order 22,
-   row 346): no lis 0x4330 / xoris 0x8000 bias-dance sites; the lone
-   fmr f2, f1 is a plain float copy. nofralloc register-asm transcription
-   (rows 2175/2185 recipe); sdata2 float reads spell named-external scalars
-   against the u8[4] definitions in game/data_8036B508.c
-   (btlanm_8004C148_band.c precedent).*/
 
 extern void fn_80009E44(...);
 extern void fn_80009B80(...);

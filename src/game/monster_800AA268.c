@@ -1,38 +1,3 @@
-/* game/monster_800AA268.s whole-unit conversion (FIED-22 wave-59 lane Q220,
-   COORDINATION row FIED-22-Q220; recipe 83c9b199; rows 2175/2176/2185/2186/
-   2195/2198/2287 exemplars; Q99 byte-scalar and Q217 last-5-hex label
-   conventions). 3 fns fn_800AA3C0 312B / fn_800AA4F8 248B / fn_800AA5F0
-   380B, 235 insns, 34 labels, .text 0x800AA3C0-0x800AA76C 940B -- residual
-   registered asm unit sliced from game/monster_800A9E10.s (head
-   fn_800AA268/27C/288/304 and tail fn_800AA76C live in their own TUs; rows
-   128/408 neighbor shared-signature history; no standing walls). Every fn
-   is a nofralloc register-asm function (ptmf.c row-199 recipe) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Dance
-   census: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals -- dance-free pool, standing order 22 dissolved per
-   LANE-SPECIFIC CONTEXT (Q4/Q8/Q48-Q76 precedent chain), not engaged. The
-   2 lfs are 0x524/0x528 offset reads through the lbl_80330708 pointer (not
-   sda21) and the 2 fctiwz + 2 stfd + 2 lwz + 2 extsb float-to-char
-   round-trips are register ops, all transcribed verbatim. The 7 sda21
-   sites spell named-external width-typed scalars from symbols.txt:
-   lbl_80367804 (lbz read + stb store, char by width per the Q59/Q75
-   byte-vocabulary fix), lbl_80367800 (3 stw + 1 lwz, int) and lbl_80367240
-   (1 lwz, int) - .sbss scalars needing no definitions per row 2176 - so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool and needs no
-   home grant. The 14 lis@ha/addi@l pairs over 6 array externs (lbl_80330708
-   x2, lbl_802CA518 x6, lbl_802B14E4 x1, lbl_802EF4C8 x2, lbl_8026E770 x2,
-   lbl_802CA264 x1) keep their relocs verbatim (rows 2185/2198). The 17 bl
-   sites over 12 out-of-unit targets read unprototyped extern void decls.
-   Zero lwzu, zero mtctr/bctrl, zero crset/crclr, zero psq, zero jumptables,
-   zero li-immediate label sites, zero 48 00 00 04 scheduler fillers (no
-   b-to-next-instruction target in census; rows 2334/2338 wall not hit;
-   default flags, no -opt level=0). All 34 .L_ labels rename to L+last-5-hex
-   (AAxxx form; mwcc asm rejects a leading dot; collision-free - every
-   address is distinct within the 940B unit). Label census scanned every
-   operand identifier (Q5 lesson): vocabulary is only fn_/lbl_/.L_ names, no
-   __files-form externs. */
 
 extern void fn_8000E0E4(...);
 extern void fn_800213D0(...);

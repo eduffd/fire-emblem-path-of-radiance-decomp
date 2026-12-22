@@ -1,33 +1,3 @@
-/* game/monster_800F9950.s whole-unit conversion (FIED-22-Q186 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 5 fns
-   (fn_800F9950 260B/65 insns / fn_800F9A54 260B/65 / fn_800F9B58 188B/47 /
-   fn_800F9C14 408B/102 / fn_800F9DAC 184B/46), 325 instructions, 21 .L_
-   labels, .text 0x800F9950-0x800F9E64 1,300B; no prior unit history, no
-   standing walls. The unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis
-   0x4330 stack-packs, 0 lfd bias literals); standing order 22 dissolved
-   per the lane context, not engaged. The 9 sda21 reads (5 lwz
-   lbl_803678F4 + 4 lwz lbl_803678F8, both .sbss) type int per symbols.txt
-   data:4byte and read named-external with @sda21 dropped and (r0) kept
-   (Q55/Q56 correction; monster_800F8350.c declares and reads the same two
-   words), so this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 13 far-global lis@ha/addi@l pairs (lbl_8032B3C0
-   x12 .bss 0x220; lbl_802EF4C8 x1 .bss 0x18) keep their relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198; monster_800F8350.c
-   precedent on both symbols); the 6 fn-address lis@ha/addi@l pairs
-   (fn_800FB5C8/FB548/FB494 x2 each) read extern void decls (same
-   precedent). The 13 bl sites over 10 distinct fn_ externs go extern void
-   decls. The 4 extsb and the 10 rlwinm. / 4 clrlwi. / 4 clrlwi record
-   forms transcribe verbatim. No mtctr/bctrl/bctr, no lwzu, no li-to-label
-   sites, no psq, no crset/crclr, no stmw/lmw; zero 48 00 00 04 scheduler
-   fillers (rows 2334/2338 did not fire; default flags, no -opt level=0).
-   All 21 .L_ branch labels become last-5-hex local labels (collision-free:
-   single 0x800F9___ window). Label census scanned every symbol form (Q5):
-   fn_/lbl_/.L_ only, no __files-form externs; the .file directive drops
-   with the asm. */
 
 
 extern void fn_800FB494(...);

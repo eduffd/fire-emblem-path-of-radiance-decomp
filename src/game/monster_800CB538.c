@@ -1,23 +1,3 @@
-/* game/monster_800CB538.s whole-unit conversion (FIED-22 lane Q7).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean (0 xoris
-   0x8000 / 0 lis 0x4330 / 0 lfd / 0 fsub; standing order 22 not engaged).
-   The 12 mtctr r12/bctrl pairs are vtable-style indirect calls whose ctr
-   operand is a loaded field (lwz r12, 0xNN(rN) chains); they transcribe
-   verbatim (gutil_8006A37C.c precedent). The 2 crclr cr1eq sites spell
-   crxor 6, 6, 6 (btlanm_8004C148_band.c precedent). The 4 sda21 reads
-   (lbl_80367878 lbz, lbl_8036787C/80368278/803682B8 lwz) spell named-
-   external width-typed scalars from symbols.txt (char/int; debug_800A5D1C.c
-   precedent), so this TU emits no .sdata2/.sdata of its own and shifts no
-   pool. The two far-global lis@ha/addi@l anchors (lbl_802704F8 x92 pairs,
-   lbl_80330EAC x7 pairs) keep their relocs verbatim on array externs (banked
-   rule). No li-immediate sda21 sites, no lwzu, no psq, no fn@ha/@l address
-   reads; the 4 bare `add` sites and all 69 function-local .L_ labels
-   transcribe free.
-*/
 
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);

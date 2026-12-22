@@ -1,31 +1,3 @@
-/* game/monster_801ADD8C.s whole-unit conversion (FIED-22-Q193 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 5 fns
-   (fn_801ADD8C 0x2C / fn_801ADDB8 0x214 / fn_801ADFCC 0x188 /
-   fn_801AE154 0x5C / fn_801AE1B0 0x9C), 304 instructions, 33 .L_
-   labels, .text 0x801ADD8C-0x801AE24C 1,216B. The unit is dance-free
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 3 sda21 sites
-   (lbl_80367110/lbl_80367240 lwz, lbl_8036B0A0 lfs) are all (r0)
-   form: the two sbss words spell int per symbols.txt data:4byte and
-   read named-external (dtk auto bands own the definitions, row 2175
-   recipe), the sdata2 float spells float per symbols.txt data:float
-   and reads named-external (row 2287 strtold recipe; the word is
-   owned by data_8036AFE8.c), so this TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. The 2
-   lis@ha/addi@l pairs (lbl_8027BC88 .rodata) keep their relocs
-   verbatim on an unsigned char[] array extern (Q189 lbl_80270350
-   precedent). The 3 mtctr/bctrl indirect-call sites (fn_801ADD8C,
-   fn_801ADFCC, fn_801AE154) transcribe verbatim (row 2280
-   precedent). The 10 bl sites over 10 distinct externs go extern
-   void decls. Zero lwzu, zero li-to-label sites, zero 48 00 00 04
-   scheduler fillers (rows 2334/2338 did not fire; default flags, no
-   -opt level=0). All 33 .L_ branch labels spell L + last-5-hex
-   (Laddec..Lae218, collision-free: single 0x801A____ window). */
 
 
 extern void fn_80009B80(...);

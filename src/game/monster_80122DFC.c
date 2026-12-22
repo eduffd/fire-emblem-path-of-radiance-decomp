@@ -1,39 +1,3 @@
-/* game/monster_80122DFC.s whole-unit conversion (FIED-22 wave-33 lane Q117,
-   COORDINATION row FIED-22-Q117).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198/2334 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 12 fns / 858 instructions /
-   31 local labels / 0 nops, .text 0x80122E80-0x80123BE8 (3,432B).
-   The unit is dance-bearing (register-op-only class): 7 lis 0x4330,
-   16 xoris 0x8000 stack-packs, 11 lfd lbl_8036A2C8 (x8)/A2E0/A2F0 (x2)
-   bias reads, 19 fsubs, 8 fctiwz, 6 fadds, 9 fmuls, 14 stfd, 6 psq_st +
-   6 psq_l stack-packs with their psq_l/lfd restores; standing order 22
-   dissolves per the Q4/Q8/Q48-Q76 precedent chain: all dance sites
-   transcribe verbatim as register ops (lis 0x4330 numeric).
-   The 26 sda21 sites over 14 symbols spell named-external width-typed
-   scalars from symbols.txt: 11 lfd double reads, 13 lfs float reads over
-   10 symbols lbl_8036A2C0..lbl_8036A30C and 2 lbz byte reads
-   lbl_8036728A; the 13 .sdata2 words are owned by tree-owned
-   data_8036A2B0/A2C8/A2D0/A2F0/A2F8.c (strtold.c row 2287 recipe) and
-   lbl_8036728A reads named-external like btlanm_80047B00.c, so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 15 far-global lis@ha/addi@l pairs over 7 symbols
-   (lbl_80274DB0 x7, lbl_80274F68, lbl_8028E090, lbl_802902E8 x2,
-   lbl_80290328, lbl_80290408 x2, jumptable_80290434) keep their relocs
-   verbatim on unsigned char[] externs (rows 2185/2198). The fn_80123634
-   mtctr/bctrl vtable call and the fn_80123988 mtctr/bctr jump-table
-   dispatch (jumptable_80290434, lwzx, 0x11 cases past a cmplwi/bgt
-   guard) transcribe free (row 2236; btlanm_80047B00 jumptable
-   precedent). The 69 bl sites over 25 distinct targets (22 external fn_
-   symbols, in-unit fn_80123988 - declared extern per monster_8013B6A4
-   precedent - plus sin/strlen) go extern void decls. Zero 48 00 00 04
-   scheduler fillers (row-2334/2338 wall not hit, no extra_cflags), no
-   addic/lwzu. The dot-suffixed pseudo-ops (mr., extsh.) and the 3
-   stmw/lmw frame pairs transcribe verbatim. The 31 local .L_ labels
-   become Lxxxxx (last-5-hex, collision-free).
-*/
 extern void fn_8000C0C0(...);
 extern void fn_8000C60C(...);
 extern void fn_8000CAF0(...);

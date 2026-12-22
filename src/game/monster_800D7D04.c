@@ -1,33 +1,3 @@
-/* game/monster_800D7D04.s whole-unit conversion (FIED-22 wave-21
-   lane Q78, COORDINATION row FIED-22-Q78).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 5 fns / 857 instructions /
-   27 local labels / 0 nops, .text 0x800D8030-0x800D8D94 (3,428B).
-   The unit is dance-bearing in fn_800D8030 alone (1 lis 0x4330 stack-pack
-   with 8 stores over 0x68-0x84(r1), 2 xoris 0x8000 bias flips, 1 lfd
-   lbl_80369E50 bias read, 4 bias fsubs, 4 stack lfd restores, 1 fcmpo,
-   2 mtctr/bctrl vtable-call sites) but every dance site is a register op,
-   so standing order 22 dissolves per the Q4/Q8/Q48-Q77 precedent chain
-   (gutil_80068550 row 2371 / monster_80135084 row 2370 newest): dance
-   sites transcribe verbatim (lis 0x4330 numeric). The bias read spells a
-   named-external double scalar lbl_80369E50 from the tree-owned sdata2
-   word (home game/data_80369E50.c, strtold.c row 2287 recipe), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 42 sda21 sites spell named-external width-typed scalars from
-   symbols.txt (14 lfs floats over 8 sdata2 words
-   lbl_80369E30/34/38/3C/40/44/48/4C, all over game/data_80369E08.c,
-   + 1 lfd double lbl_80369E50, + 27 lwz sbss int reads over
-   lbl_80367240/80367898/803678C0/803679C8/80367A50/80367BA0 - scalar
-   externs with no definition per row 2176, spelling precedent
-   monster_80180624.c). The 32-site lbl_802711B0 (16 lis@ha/addi@l pairs,
-   owner game/data_80267B60_rodata.s) keeps @ha/@l on the array extern
-   (rows 2185/2198). The 34 bl targets (32 game fns + libc strlen/strncpy)
-   read extern void decls. All other labels read named-external through
-   dtk's auto bands.
-*/
 
 extern void fn_800C42D8(...);
 extern void fn_800C8CB4(...);

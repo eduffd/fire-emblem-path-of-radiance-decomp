@@ -1,22 +1,3 @@
-/* game/render_8000CD88.s whole-unit conversion (wave-6 lane d50-w6a).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190/2195/2196 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The 11 indirect sites (4 real
-   bctr jumptables + 7 bctrl/mtctr dispatches) transcribe free: the four
-   jumptables jumptable_8028398C/80283AE8/80283C44/80283DA0 are tree-owned in
-   game/data_802832E0_mid.s, read verbatim @ha/@l on extern unsigned char
-   arrays (row 2189). The 44 sda21 sites read named-external scalars: the
-   sdata2 constants lbl_80368BD8..C30 are defined in the landed band fragment
-   game/data_80368B68.c; the .sdata word lbl_80366DA8 is defined by the auto
-   sdata band (auto_09_80366DA0_sdata.s, row 2202 precedent); the .sbss words
-   lbl_80367150/168/174/178 need no definitions (row 2176). li-immediates on
-   small-data labels spell la rX, LBL (row 2185). Scalar extern types come from
-   the union of each label's use kinds, so the .sdata2 word lbl_80368BD8 read
-   with lwz types int (symbols.txt data:4byte). TU emits no .sdata2/.sdata/.sbss
-   of its own, shifts no pool, needs no home grant.
-*/
 
 
 extern void GXBegin(...);

@@ -1,28 +1,3 @@
-/* game/debug_800A90E4.s whole-unit asm-to-C conversion (FIED-22 wave-69 lane
-   Q261). 8 fns, .text 0x800A90E4-0x800A9384 (672B), 168 insns, one nofralloc
-   register-asm TU transcribed verbatim in DOL order (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance-free census (0 fsubs, 0 lfd,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs): every float site is an lfs/fmr/
-   stfs register op transcribed verbatim; the 8 sda21 lfs reads (lbl_80369BA8
-   x3, lbl_80369BB0 x2, lbl_80369C08/C0C/C10) dissolve to named-external
-   float scalars from tree-owned sdata2 words (strtold.c row 2287 recipe;
-   Q55/Q56 correction), so standing order 22 does not fire (Q4/Q8/Q48-Q76
-   chain) and this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 1 sda21 lwz read lbl_80367240 spells plain
-   lbl_80367240(r0) over extern int (monster_800AA268.c precedent). The
-   3 li-immediate sda21 sites (lbl_803677EC x1, lbl_803682F0 x2) spell
-   la rX, LBL over extern char (Q247 same-label precedent; row 2185; .sbss
-   data:4byte symbol resolves at link). The 9 far-global lis@ha/addi@l pairs
-   (lbl_8026E470 x7, lbl_802842B8, lbl_802842A4) keep their relocs verbatim
-   on unsigned char[] array externs (rows 2185/2198). The lone crset cr1eq
-   (fn_800A9174, immediately before bl fn_8001003C) spells creqv 6, 6, 6
-   (gutil_8005C7C8.c / debug_800A6B44.c precedent). The 19 bl sites over
-   18 distinct out-of-unit fn_ targets read extern void decls. The 2 .L_
-   labels spell L+last-5-hex lowercased (mwcc asm rejects a leading dot; no
-   collisions in range). Zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq,
-   zero scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall
-   not hit, default flags, no -opt level=0). splits.txt + configure.py
-   rename .s->.c, ranges untouched. */
 
 extern void fn_80009D74(...);
 extern void fn_8000A174(...);

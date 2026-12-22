@@ -1,34 +1,3 @@
-/* game/monster_800E9BCC.s whole-unit conversion (FIED-22 wave-44 lane Q161,
-   COORDINATION row FIED-22-Q161; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars; monster_800E905C.c / debug_800A39F8.c precedents).
-   3 fns, 531 instructions, 33 labels, .text 0x800E9BCC-0x800EA418 2,124B
-   (residual of game/monster_800E99E4.s after the fn_800EA418/fn_800EA540
-   tail-band slices; rows 1606/1607). Every fn is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction.
-   Dance-free census: 0 xoris 0x8000 (the 16 xoris/xori sites are the CRC
-   polynomial constants 0xedb8/0x8320), 0 lis 0x4330, 0 fsubs, 0 lfd,
-   0 psq, 0 lwzu, 0 filler branches (48 00 00 04), 0 b-to-next, 0 sda21 -
-   standing order 22 does not fire; default flags. The lone crclr cr1eq
-   spells crxor 6,6,6 (btlanm_8004FE98.c precedent). The 13 addis rX, rY,
-   0x1 base-bank adds after the lbl_80320C20 lis@ha/addi@l pairs transcribe
-   verbatim (reference bytes 3C 84 verified against the seal-matched
-   item_8001BF3C.o). The 2 fn_800EB80C address lis@ha/addi@l pairs (CARD
-   write/status callbacks) read extern void decls (recipe precedent); the
-   13 lbl_80320C20 (.bss) and 4 lbl_802725D8 (.rodata) lis@ha/addi@l pairs
-   keep their relocs verbatim on unsigned char[] array externs (rows
-   2185/2198). All 31 bl sites (15 distinct targets: 9 game fn_ plus
-   CARDClose/CARDUnmount/CARDWriteAsync/CARDGetStatus/CARDSetStatusAsync/
-   OSGetTick) read unprototyped extern void decls. The 4 mtctr+bdnz loops
-   (2x CRC32 table build, 2x CRC32 update) and the lis 0x8000 / lis 0x1062
-   immediate pairs transcribe verbatim. All 33 .L_ labels are in-unit and
-   spell L+last-5-hex (E9xxx/EAxxx form; collision-free - every address
-   shares the 0x800E prefix, monster_800E905C.c convention). Label census
-   scanned every operand identifier (Q5 lesson): vocabulary is only fn_/
-   lbl_/.L_ names plus the 6 CARD and OSGetTick names, no __files-form
-   externs. */
 
 extern void CARDClose(...);
 extern void CARDGetStatus(...);

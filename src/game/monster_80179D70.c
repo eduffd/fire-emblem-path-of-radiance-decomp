@@ -1,25 +1,3 @@
-/* game/monster_80179D70.s whole-unit conversion (FIED-22-Q203 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   3 fns (fn_80179DEC 0x1A0 / fn_80179F8C 0x74 / fn_8017A000 0x238), 275
-   instructions, 0 labels, .text 0x80179DEC-0x8017A238 1,100B. The unit is
-   dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals); standing order 22 dissolved per the lane context, not engaged.
-   The 7 lfs sda21 reads spell named-external float scalars typed by lfs
-   width: lbl_8036AB6C x4 and lbl_8036AB70 x3 (monster_80174208.c precedent
-   on the same words), so this TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant. The 12 lis@ha/addi@l pairs over 8 distinct
-   .data objects keep their relocs verbatim on the unsigned char[] externs
-   (row 2185; monster_801181F8.c precedent). The 3 out-of-unit bl sites go
-   extern void decls (fn_80142060 x2, fn_8013BBF8 x1); the fn_80179F8C bl
-   over in-TU fn_8017A000 extern-declares before use (mwcc does not
-   forward-resolve later asm fns; strtold.c row-2287 precedent). 6
-   mtctr/bctrl pairs transcribe free. Zero crset/crclr, zero
-   lwzu, zero li-to-label sites, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). */
 
 extern void fn_8013BBF8(...);
 extern void fn_80142060(...);

@@ -1,39 +1,3 @@
-/* game/monster_801F3E60.s whole-unit conversion (FIED-22 wave-39 lane Q141,
-   COORDINATION row FIED-22-Q141; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287/2334/2338 exemplars).
-   The one fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, which is also what retires
-   the row-1991 GPR callee-saved mirror wall: stmw r23/lmw r23 and every
-   register choice are the DOL's own, transcribed, never re-derived.
-   1 fn, 1298 instructions, 54 labels, .text 0x801F3E60-
-   0x801F52A8 5,192B. The unit is dance-bearing (15 xoris 0x8000, 19 lis
-   0x4330 stack-packs, 53 fsubs, 3 fctiwz) but every dance site is a
-   register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain: dance sites transcribe verbatim. The bias reads go
-   named-external through the tree-owned sdata2 words lbl_8036B8D0/8036B8D8
-   (u8[8] doubles in game/data_8036B8D0.c / game/data_8036B8D8.c, strtold.c
-   row-2287 recipe) - this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. All 121 sda21 sites go
-   named-external scalars typed from symbols.txt: 95 lfs floats
-   (lbl_8036B850-B8C8 x31 words, tree-owned game/data_8036B850.c), 21 lfd
-   doubles (lbl_8036B8D0 x8/8036B8D8 x13), 1 lbz + 1 stb char lbl_803683E0
-   and 1 sth + 2 li sbss short lbl_803683E4 (gutil_8005C7C8.c la-on-sbss
-   precedent). The li-immediate sites spell la r4, lbl_803683E4 (row 2185).
-   The 10 lis@ha/addi@l pairs (lbl_8027F868 x9, lbl_80331FB8 x1) keep their
-   @ha/@l relocs verbatim on unsigned char[] array externs (rows 2185/2198);
-   the fn_801F52A8 lis@ha/addi@l pair reads an extern void decl (fn-address
-   precedent). The 256 bl sites go 38 out-of-unit fn targets plus the
-   fn_801F52A8 pair target and 4 libc/runtime symbols (OSGetTime, __div2i,
-   __mod2i, sin - extern void decls per the gutil_8005C7C8.c/
-   monster_8007DAC4.c precedent): 43 extern void decls. The 6
-   crset cr1eq spell creqv 6, 6, 6 (row 2186). The 6
-   psq operands (3 st/3 l) spell numeric quantizers (qr0 -> 0, row 2175). No
-   filler branches (48 00 00 04), no b-to-blr targets, no lwzu, no
-   bctrl/mtctr/bctr, no bdnz, no mtspr sites. All 54 .L_ branch
-   labels become Lxxxxx local labels (last-5-hex lowercase; collision-free -
-   the span is 0x1448B inside one 0x100000 window, so the last five hex
-   digits are unique). */
 
 extern void OSGetTime(...);
 extern void __div2i(...);

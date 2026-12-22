@@ -1,26 +1,3 @@
-/* game/monster_800DA368.s whole-unit conversion (FIED-22-Q263 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies. Census:
-   3 fns (fn_800DA368 0x1C8 / fn_800DA530 0x7C / fn_800DA5AC 0x50), 165
-   instructions, 4 .L_ labels, .text 0x800DA368-0x800DA5FC 660B (sliced
-   from the monster_800C40F4.s carve). Dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing order
-   22 dissolves per the lane context (Q4/Q8/Q48-Q76 precedent chain), not
-   engaged. The 4 lwz lbl_...@sda21(r0) reads spell named-external int
-   scalars typed by lwz width (.sbss data:4byte words lbl_803678B8 x3 /
-   lbl_80368278 x1; monster_800DA608.c / monster_800DAB50.c same-word
-   precedent), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 7 lis@ha/addi@l pairs keep their relocs
-   verbatim on the .rodata 0xB9 word lbl_802711B0 spelled extern unsigned
-   char[] (rows 2185/2198). The 8 crclr cr1eq sites (fn_801FFD00 printf-
-   family setup) spell crxor 6, 6, 6 (row 2186; Q243/Q247 precedent). The
-   29 bl sites over 15 out-of-unit targets (14 fn externs + strlen) go
-   extern void decls (Q251/Q253/Q258 precedent). The stmw r24/lmw r24
-   pair keeps the natural prologue/epilogue order (autoproc precedent).
-   Zero mtctr/bctrl, zero lwzu, zero psq, zero scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). */
 
 extern void fn_800C93EC(...);
 extern void fn_800C96F8(...);

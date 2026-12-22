@@ -1,29 +1,3 @@
-/* game/monster_801E0114.s whole-unit conversion (FIED-22 lane fied22-q11).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is pure integer:
-   zero float/dance sites (census: no xoris 0x8000, no lis 0x4330, no fsubs,
-   no lfs/lfd/stfs/stfd/psq) and zero indirect sites (no bctrl/bctr, no
-   jumptables) - the 14 mtctr sites drive counted bdnz loops and transcribe
-   free (row 2236 precedent). The 11 sda21 sites on lbl_803682F0 (.sbss,
-   4byte int per symbols.txt) spell the 4 li sites la r3, lbl_803682F0 (row
-   2185: the scalar extern emits the whole-word R_PPC_EMB_SDA21 the MW
-   linker resolves to addi rX, r13) and the 7 lwz reads plain
-   lbl_803682F0(r0) (rows 2175/2176). The 11 far-global lis@ha/addi@l pairs
-   (lbl_8027E980/802842A4/80284C98/80299E60/80299E9C/80299ED8/803200AC/
-   803206EC/8032BB58/80330708/80331FB8) keep their relocs verbatim on
-   unsigned char array externs (rows 2185/2198). The 6 OS/libc bl targets
-   (CARDGetSerialNo/memset/OSGetFontEncode/OSGetLanguage/OSGetTime/
-   VIGetRetraceCount) declare unprototyped extern void ...(...)
-   (gutil_8005C7C8.c/map_8002F770.c precedent); no fn-address sites.
-   The 4 in-TU bl targets (fn_801E0154/fn_801E0D78/fn_801E11AC/
-   fn_801E1540) read extern void decls before their asm definitions
-   (36-TU precedent). This TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. All other labels read named-external through
-   dtk's auto bands.
-*/
 
 extern void CARDGetSerialNo(...);
 extern void OSGetFontEncode(...);

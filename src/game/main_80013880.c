@@ -1,23 +1,3 @@
-/* game/main_80013880.s whole-unit conversion (FIED-22 wave-42 lane Q152).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance-free census (0 xoris
-   0x8000 / 0 lis 0x4330 / 0 lfd / 0 fsubs / 0 psq / 0 mtctr / 0 bctr /
-   0 bctrl / 0 lwzu): no float or indirect sites; standing order 22 not
-   engaged. All 61 sda21 sites spell named-external width-typed
-   scalars (48 int sites over 9 .sbss
-   data:4byte labels, 13 short sites over 4
-   .sbss data:2byte labels), store kinds typed by width, so this TU emits no
-   .sdata2/.sdata of its own and shifts no pool. The 3 lis@ha/addi@l
-   pairs on lbl_80267E28 (u8[] .rodata) keep their @ha/@l relocs
-   verbatim (row 2185/2198). The 23 bl sites over 13 extern
-   void decls (Q13 main_800119C0.c precedent on the same pool). No
-   li-immediate sda21 sites. The 63 function-local .L_ labels drop
-   the leading dot (Q147/Q148 precedent); dead filler branches transcribe
-   verbatim.
-*/
 
 extern void fn_8000D1D0(...);
 extern void fn_8000D354(...);

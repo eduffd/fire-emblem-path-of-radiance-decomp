@@ -1,35 +1,3 @@
-/* game/monster_801CB280.s whole-unit conversion (FIED-22 wave-19 lane Q70,
-   COORDINATION row FIED-22-Q70).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 4 fns / 843 instructions /
-   48 local labels, .text 0x801CB2A4-0x801CBFD0 (3,372B).
-   The unit is dance-bearing (fn_801CB2A4 carries 2 fsubs + 1 fmuls
-   register ops over sda21 float literals; zero xoris 0x8000 / lis 0x4330 /
-   lfd sites in the census) but every dance site is a register op, so
-   standing order 22 dissolves per the Q4/Q8/Q48-Q69 precedent chain:
-   dance sites transcribe verbatim, no .s band carve. The 4 sda21 lfs
-   float reads (lbl_8036B4A8/B0/B4/B8, one each) spell named-external
-   floats typed from symbols.txt, owned by the tree band fragment
-   data_8036B3E0.c, so this TU emits no .sdata2 of its own, shifts no
-   pool, needs no home grant. The 9 lis@ha/addi@l pairs (lbl_8027DAB0 x8,
-   .rodata 0x280, owner data_80267B60_rodata.s; lbl_80298428 x1, .data
-   0x20, owner data_80295ED4.s) keep their @ha/@l relocs verbatim on
-   unsigned char array externs (rows 2185/2198); the 2 __files@ha/@l
-   pairs spell extern char __files[] (Q5 census lesson; 800CA018_band.c /
-   monster_800DC5AC.c precedent). The 2 crclr cr1eq spell crxor 6, 6, 6
-   (rule 3; monster_801D0460 / btlanm_8004C148 precedent). The 12 mtctr
-   sites drive counted bdnz loops and transcribe free (row 2236
-   precedent); zero bctrl/bctr, no jumptables. The 22 distinct bl targets
-   (20 fn_ + libc strlen/fprintf) go extern void decls; the in-unit bl
-   fn_801CB934 keeps its fn_ extern decl with the definition following
-   (monster_80146B10 precedent). No psq, no lwzu, no li-immediate symbol
-   sites, no nops or scheduler fillers (row-2334/2338 b-to-next peephole
-   wall not hit). All 48 local .L_ labels are defined in-unit and spell L
-   + last-5-hex lower (monster_800D35A4.c spelling).
-*/
 
 extern void fn_800C428C(...);
 extern void fn_800C42D8(...);

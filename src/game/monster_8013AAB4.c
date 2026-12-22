@@ -1,26 +1,3 @@
-/* game/monster_8013AAB4.s whole-unit conversion (FIED-22 wave-47 lane Q173,
-   COORDINATION row FIED-22-Q173; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287 exemplars; parent-unit sibling monster_80138E58.c row Q88 same
-   slice lineage). 7 fns / 411 instructions / 37 local labels,
-   .text 0x8013AAB4-0x8013B120 (1,644B). Every fn is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies. Dance census clean (standing order 22 not engaged): 0 xoris 0x8000,
-   0 lis 0x4330, 0 fsubs, 0 lfd/stfd, 0 fctiwz/psq, no jumptables, no 48 00
-   00 04 scheduler fillers (row-2338 wall not hit, extra_cflags not needed).
-   The 3 sda21 reads (lfs lbl_8036A674/A6B0/A6B4) strip @sda21 and spell
-   named-external float scalars from the tree-owned sdata2 words in
-   data_8036A5D0.c (rows 2175/2287; monster_80138E58.c identical-byte
-   precedent on lbl_8036A674), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 1 lis@ha/addi@l pair over
-   lbl_802768A0 (.rodata) keeps relocs verbatim on an unsigned char[] extern
-   (rows 2185/2198). The 1 crclr cr1eq site spells crxor 6, 6, 6 (row 2186).
-   The 5 mtctr/bctrl vtable-call sites transcribe free (row 2236). The 15 bl
-   targets over 15 distinct externs go extern void decls. All 37
-   local .L_ labels are defined in-unit and spell L + last-5-hex; label census
-   scanned all symbol forms (only fn_/lbl_/.L_ present, no __files-form
-   externs; Q5 lesson).
-*/
 
 extern void fn_80009C0C(...);
 extern void fn_8000A174(...);

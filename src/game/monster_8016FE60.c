@@ -1,31 +1,3 @@
-/* game/monster_8016FE60.s whole-unit conversion (FIED-22 wave 82 lane Q312).
-   2 fns fn_8016FE60 (0xD4) / fn_8016FF34 (0x100), 468B, 117 insns, 7 .L_
-   labels, .text 0x8016FE60-0x80170034 (sliced from game/monster_8016EC74.s
-   per the .s header; the sibling slices fn_8016FE5C.c / fn_80170034.c are
-   separate TUs; splits.txt + configure.py rename .s->.c, one TU, ranges
-   untouched). Whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals - dance-free, all
-   register/float instructions transcribed verbatim as register ops. Zero
-   sda21 reads. The 6 lis@ha/addi@l pairs (lbl_80278080 x1 .rodata
-   size:0x101, lbl_802EF4C8 x3 .bss size:0x18 data:4byte, lbl_803200AC x2
-   .bss size:0x640 data:4byte, lbl_80294B10 x1 .data size:0x28) keep their
-   relocs verbatim on unsigned char array externs (rows 2185/2198; sibling
-   monster_8016EC74.c precedent for lbl_80278080/lbl_802EF4C8); the
-   lwz lbl_802EF4C8@l(r4) in fn_8016FF34 keeps its @l reloc verbatim (row
-   2198; gutil_80075664.c precedent). The 16 bl sites over 16 out-of-unit
-   targets go extern void decls. The stmw/lmw prologue/epilogue pair
-   (stmw r27, 0xc(r1) / lmw r27, 0xc(r1)) transcribes verbatim (autoproc/
-   btlanm precedent). Zero crclr/crset, zero mtctr/bctrl, zero lwzu/psq/
-   addic/float, zero scheduler fillers (48 00 00 04 absent; rows
-   2334/2338 peephole wall not fired, default flags, no -opt level=0).
-   Zero addic. reloc sites (row 2788/Q283 wall check clean). Label census:
-   only fn_/lbl_/.L_ names, no __files/jumptable_* forms (Q5 lesson); .L_
-   labels spell L+last-5-hex.
-*/
 
 extern void fn_8000A420(...);
 extern void fn_8000C5E0(...);

@@ -1,29 +1,3 @@
-/* game/monster_800C3E54.s whole-unit asm-to-C conversion (FIED-22 wave-69
-   lane Q260). 2 fns fn_800C3E54/fn_800C3F18, 168 insns, .text
-   0x800C3E54-0x800C40F4 (672B; residual slice of the monster_800C3AB0.s
-   carve per the .s header - the monster_800C388C monolith residuals per row
-   1950) plus .ctors 0x80267AD0-0x80267AD4 (4B, the .4byte fn_800C3F18 entry
-   of the .s tail) emitted through __declspec(section ".ctors") (Q166/Q188
-   gutil_80073E70.c precedent; explicit cast required for an asm fn), one
-   nofralloc register-asm TU transcribed verbatim in DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). The fn_800C3E54 dead-induction wall
-   (rows 1950/1951: DOL keeps the li r5,0 prologue + addi r5,r5,9 loop tail
-   that no clean-C spelling survives DCE) is bypassed by verbatim
-   register-asm transcription. Dance-free per census (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd): every instruction is a register
-   op, transcribed verbatim; standing order 22 does not fire. The 5
-   lis@ha/addi@l pairs: the 4 fn-address pairs (fn_8001C76C/fn_8001C5F8/
-   fn_800C412C/fn_800C40F4) read extern void decls (Q244/Q246 precedent);
-   lbl_803200A0 (.bss) keeps its relocs verbatim on an extern unsigned char[]
-   (rows 2185/2198). The 3 bl sites (fn_8022C260 x2, __register_global_object
-   x1) read extern void decls. The 2 mtctr/bdnz counted loops transcribe
-   free. Zero sda21, zero crset/crclr, zero stmw/lmw, zero lwzu/psq, zero
-   scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall not
-   hit, -opt level=0 not needed). The TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. splits.txt + configure.py rename
-   .s->.c, ranges untouched.
-*/
 
 extern void __register_global_object(...);
 extern void fn_8001C5F8(...);

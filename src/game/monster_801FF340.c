@@ -1,10 +1,3 @@
-/* game/monster_801FF340.s whole-unit asm->C conversion (predicate campaign).
-   7 fn(s): fn_801FF340, fn_801FF3AC, fn_801FF3E8, fn_801FF480, fn_801FF50C, fn_801FF6B8, fn_801FFD00; 645 instructions; 15 local label(s).
-   claim: .text       start:0x801FF340 end:0x801FFD54
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);

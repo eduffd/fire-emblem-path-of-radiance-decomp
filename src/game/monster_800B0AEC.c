@@ -1,32 +1,3 @@
-/* game/monster_800B0AEC.s whole-unit conversion (wave-13 lane fied22-q46).
-   .text 0x800B0AEC-0x800B16EC, 3 fns / 3,072B (fn_800B0AEC 0x770 /
-   fn_800B125C 0x10C / fn_800B1368 0x384; sizes per symbols.txt). Every fn is
-   a nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2176/2185/2186/2195 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the scheduler
-   never runs over asm-function bodies. 768 instructions (= 3072/4), 60
-   branch labels, zero float ops, zero dance sites (census: no xoris 0x8000 /
-   lis 0x4330 / lfd bias / fsubs / lfs / stfs / stfd / psq), 11 mtctr sites
-   all driving counted bdnz loops (transcribe free, row 2236 precedent), zero
-   bctrl/bctr, zero jumptables, zero li-immediate label sites, zero lwzu,
-   zero crclr. The row-1944/1946 semantic-C walls on fn_800B125C/fn_800B1368/
-   fn_800B0AEC (register-home rotation, b rematerialization) dissolve under
-   verbatim transcription (lesson 8; rows 428/1693 precedent).
-
-   The 2 sda21 sites (fn_800B125C at 0x800B12F0 lwz r4 / 0x800B1308 stw r3,
-   lbl_80367818@sda21(r0)) go named-external as a scalar extern:
-   lbl_80367818 is the undefined .sbss 4byte word (symbols.txt); the (r0)
-   form needs a SCALAR extern (rows 2175/2176) and same-shape precedent
-   btlanm_8004FE98.c (lane q40, landed) spells it exactly so (extern int +
-   lbl(r0)). The 6 lis@ha/addi@l pairs on lbl_80317338 (.bss 4byte record
-   table) spell the array extern verbatim (family spelling; fn_800B1C54.c et
-   al. read the same table). The 5 fn-address lis@ha/addi@l pairs
-   (fn_800B1368 / fn_800B1720 x2 / fn_800B16EC / fn_800B125C) read extern
-   void decls; fn_800B125C and fn_800B1368 are defined in this TU
-   (same-TU def+extern+@ha/@l pattern, monster_801181F8.c precedent).
-   Branch labels drop the dot-underscore to the last-5-hex family form
-   (btlanm_8003A1E0.c precedent). The TU emits no .sdata/.sdata2 of its own,
-   shifts no pool, needs no home grant. */
 
 extern void ARQPostRequest(...);
 extern void DCFlushRange(...);

@@ -1,28 +1,3 @@
-/* game/monster_800E7FB4.s whole-unit conversion (FIED-22 wave 65 lane Q245).
-   2 fns (fn_800E81A0 312B / fn_800E82D8 432B), 744B .text
-   0x800E81A0-0x800E8488 (186 insns, 8 local labels, sliced from
-   game/monster_800E7DF8.s; no prior DECISIONS rows, no standing walls on
-   this unit), whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars), so the scheduler never runs
-   over asm-function bodies. Dance census clean (standing order 22
-   dissolved per the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs,
-   0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs; zero float instructions
-   at all - every instruction is a register op. Zero sda21 reads, so this
-   TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 8 lbl_80272230 lis@ha/addi@l pairs (3 in fn_800E81A0, 5 in
-   fn_800E82D8) keep their relocs verbatim on the unsigned char[] array
-   extern (rows 2185/2198; monster_800E78E0.c same-label precedent). The 4
-   mtctr/bctrl vtable call sites transcribe free (autoproc_80056B0C.c /
-   row 2236 precedent). The mr./clrlwi. record forms transcribe verbatim
-   (monster_8018DB10.c precedent). The 15 bl sites over 15 distinct
-   out-of-unit targets read extern void decls. Zero li-immediate sda21
-   sites, zero lwzu, zero psq, zero crset/crclr, zero 48 00 00 04
-   scheduler fillers (rows 2334/2338 wall not hit; default flags, no
-   -opt level=0). All 8 local .L_ branch labels spell L+full-address
-   (monster_800E78E0.c Q225 precedent); label census scanned all symbol
-   forms (only fn_/lbl_/.L_/strlen present, no __files-form externs; Q5
-   lesson). */
 
 extern void fn_800C8DCC(...);
 extern void fn_800C8F48(...);

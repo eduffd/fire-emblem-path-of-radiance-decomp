@@ -1,23 +1,3 @@
-/* game/monster_800931E4.s whole-unit conversion (FIED-22 lane fied22-q9).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2195/2198 exemplars, monster_801181F8.c recipe commit
-   83c9b199) transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. The dance census is empty (no xoris 0x8000, no lis 0x4330
-   stack-pack, no lfd bias reads, no fsubs, no FP ops at all) and there are
-   zero indirect sites (no bctrl/bctr/mtctr, no jumptables), so the whole
-   unit transcribes as one TU with no dance carve-out needed. The lone
-   external label lbl_8026CFE8 (rodata object, symbols.txt size 0x48) is
-   read through its lis@ha/addi@l pair verbatim on a named-external array
-   decl (row 2175/2185 recipe); all 21 bl targets are fn_ externs spelled
-   extern void fn_XXXX(...) unprototyped (same-TU fns defined later). All
-   282 local .L_ labels rename to L+last5 (mwcc asm rejects a leading dot),
-   injective across 0x8009326C-0x80095678. The stmw/lmw save-restore pairs
-   (fn_800947E0/fn_8009542C) keep the natural prologue/epilogue the DOL
-   carries (btlanm_8004C148_band.c precedent). This TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_800061F4(...);
 extern void fn_80019E48(...);

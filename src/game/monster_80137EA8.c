@@ -1,36 +1,3 @@
-/* game/monster_80137EA8.s whole-unit conversion (FIED-22 wave-28 lane Q97,
-   COORDINATION row FIED-22-Q97).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 7 fns / 772 instructions /
-   37 local labels, .text 0x80137EA8-0x80138AB8 (3,088B).
-   The unit is dance-bearing in fn_80137F14 (10 xoris 0x8000 + 7 lis 0x4330
-   stack-packs, 7 lfd lbl_8036A630 bias reads, 10 fsubs, 27 fctiwz stack
-   packs) plus 1 fctiwz in fn_80138908, but every dance site is a register
-   op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (gutil_80068550 row 2371 / monster_80135084 row 2370 newest): dance
-   sites transcribe verbatim (lis 0x4330 numeric). The 7 bias reads spell a
-   named-external double scalar lbl_8036A630 from the tree-owned sdata2 word
-   (data_8036A5D0.c, strtold.c row 2287 recipe; row 1961 shared-bias owner,
-   do NOT re-cut data), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 29 lfs floats spell
-   named-external width-typed scalars from symbols.txt (lbl_8036A618-660;
-   lbl_8036A660 is size 0x8 data:float lfs-read and stays float). The
-   address pairs (lbl_802767E0 rodata string table + lbl_80291A0C/80292230/
-   8028FDB0 vtable stores in fn_80137EA8) keep @ha/@l verbatim on array
-   externs (rows 2185/2198); the fn-address pairs fn_8013F920/fn_80069F04
-   (out-of-unit) and fn_801388D4 (in-unit, extern decl + asm def same TU)
-   read extern void decls (monster_8009A67C.c precedent). The 2 mtctr/bctrl
-   vtable-call sites transcribe free (row 2236); no counted loops, no
-   jumptables, no lwzu, no 48 00 00 04 scheduler fillers (row-2338 wall not
-   hit). The 13 crclr cr1eq sites spell crxor 6, 6, 6; the 24 psq_st/psq_l
-   sites keep numeric quantizers. The bl sites go extern void decls,
-   including in-unit fn_80138908/fn_8013893C (extern decl + asm def in the
-   same TU, monster_8009A67C.c/monster_801181F8.c precedent). All 37
-   local .L_ labels are defined in-unit and spell L + last-5-hex.
-*/
 
 extern void fn_80007340(...);
 extern void fn_80007884(...);

@@ -1,24 +1,3 @@
-/* game/monster_800DFC68.s whole-unit conversion (lane fied22-q232).
-   .text 0x800DFC68-0x800DFFB8, 5 fns / 848B (fn_800DFC68 0xFC /
-   fn_800DFD64 0x90 / fn_800DFDF4 0x80 / fn_800DFE74 0x88 / fn_800DFEFC
-   0xBC; sizes per the slice header and symbols.txt). Every fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies. 212 instructions
-   (= 848/4), 19 .L_ branch labels dropping the dot-underscore (family
-   form L800DFCC0, btlanm_8004FE98.c precedent), zero float ops (dance-
-   free per census: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0
-   lfd bias literals; standing order 22 dissolves per LANE-SPECIFIC
-   CONTEXT). The 6 bctrl/7 mtctr vtable-call pairs, the 1 bdnz, stwu and
-   the stmw/lmw register-block pairs transcribe free. The single
-   lis@ha/addi@l pair (fn_800DFC68) reads the extern unsigned char[]
-   lbl_80271B50 (.rodata per symbols.txt) with relocs verbatim; the 8 bl
-   sites over 4 distinct out-of-unit targets (strcmp, fn_800DD87C,
-   fn_800DF258, fn_800DF298) read extern void decls. The TU emits no
-   .sdata/.sdata2 of its own, shifts no pool,
-   needs no home grant. No scheduler fillers in source (rows 2334/2338
-   wall not hit; default flags). */
 
 extern void fn_800DD87C(...);
 extern void fn_800DF258(...);

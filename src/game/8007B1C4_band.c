@@ -1,28 +1,3 @@
-/* Band of game/gutil_8007B128.s: .text 0x8007B1C4-0x8007B990 (fn_8007B1C4 788B +
-   fn_8007B4D8 1208B), carved in the pilot wave lane d50-pb.
-
-   NO-HOME dance class (conv op count 0): every dance pack's fsubs bias is a
-   plain shared-double lfd of the 0x4330000080000000 word at .sdata2
-   0x803693C8, already emitted by the landed game/8007C76C_band.c dance pool
-   (fn_8007C968's private pool literal), and the 0.0f side constant at
-   0x803693D4 by game/data_803693D0.c. The .s readers carry the offset form
-   lbl_803693C0@sda21+8(r0); this TU reads the same words through the defined
-   anchor lbl_803693C0 (defined u8[4] in game/data_803693A8.c) spelled
-   `lbl_803693C0+8(r0)` — one R_PPC_EMB_SDA21 against the named symbol with
-   addend 8, byte-identical to the .s form (monster_80186080.c recipe) — and
-   lbl_803693D4 directly. No .sdata2 emitted here, no pool shift, no home
-   grant; the five sibling .s readers are unaffected.
-
-   Both fns are whole-body asm-block transcriptions (row-997 mechanism) under
-   extra_cflags -opt level=4,noschedule: the DOL's dance-block word order IS
-   the written order (measured: default -O4,p re-swizzled independent dance
-   pairs 64 words off across the two fns; noschedule lands zero structural
-   diffs), and the stmw/lmw save-restore pairs keep the natural prologue
-   stwu/mflr/stw r0/stmw order and the lmw-then-LR epilogue the DOL carries.
-   Pack locals: the first-declared u64 lands at the highest local slot, later
-   declarations descend (monster_80186080.c law), so the declared order
-   p8..p1 maps p1 to 0x8 through p8 to 0x40 (p9 to 0x44 in fn_8007B4D8),
-   matching the DOL's pack homes. */
 
 extern float lbl_803693C0;
 extern float lbl_803693D4;

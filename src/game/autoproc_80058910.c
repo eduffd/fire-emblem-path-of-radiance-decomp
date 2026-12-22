@@ -1,29 +1,3 @@
-/* game/autoproc_80058910.s whole-unit conversion (FIED-22 wave-64 lane Q241,
-   COORDINATION row FIED-22-Q241).
-   Every fn is a nofralloc register-asm function (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. 2 fns, .text 0x80058970-0x80058C6C 764B /
-   191 instrs (sliced from game/autoproc_80057F04.s; the fn_80058910 head
-   slice lives in its own TU, game/fn_80058910.c). fn_80058A0C was previously
-   re-parked after 12+ idiomatic-C scheduler-wall variants (shared-zero li
-   coalescing + col.r rematerialization, per the source .s); the asm
-   transcription bypasses the scheduler entirely. Dance-free per census
-   (0 xoris 0x8000 / 0 lis 0x4330 stack-packs / 0 lfd bias reads / 0 fsubs),
-   so standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain:
-   every register op transcribes verbatim. The 1 lwz sda21 read spells a
-   named-external int scalar lbl_803690D0 (tree-owned .sdata2 word in
-   game/data_80369098.s), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool and needs no home grant. The 4 lis@ha/addi@l pairs
-   (lbl_8026AD80 x2, lbl_80285B54, autoproc_setup_draw_state) transcribe
-   verbatim through array/function externs. The 10 bl sites go 7 extern void
-   decls (strcpy + 6 tree fns, all out-of-unit). The stmw r27/lmw r27
-   save-restore pair is a register op. The 2 unconditional b sites skip real
-   blocks (no b-to-next scheduler fillers 48 00 00 04 in the census), so no
-   extra_cflags (gutil_800618E4.c default-flags precedent). All 7 .L_ branch
-   labels become Lxxxxx local labels (last-5-hex; collision-free - every
-   address shares the 0x8005 prefix). */
 
 extern void autoproc_setup_draw_state(...);
 extern void fn_8000CAF0(...);

@@ -1,22 +1,3 @@
-/* game/monster_80098E9C.s whole-unit conversion (lane FIED-22-Q57).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2195/2198 exemplars; monster_801181F8.c wave-8 whole-unit
-   precedent) transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies, so scheduling/register-allocation products match by construction.
-   6 fns / 3420B, contiguous 0x80098E9C-0x80099BF8. Zero indirect sites (no
-   bctrl/bctr, no jumptables) and zero dance sites (no xoris ~0x8000, no
-   lis 0x4330 stack-pack, no fsubs/lfd bias reads): the lone float sites are
-   fctiwz stores of live values. The one sdata2 float read (lfs lbl_803697DC
-   (r0), owned by data_803697D0.c) and the four sbss lwz reads (lbl_80367240
-   (r0), extern scalar with no definition, row-2176 rule; monster_80085360.c
-   same-word precedent) go named-external, so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. The twelve lbl_8026D230
-   rodata reads keep their lis@ha/addi@l pairs verbatim on an array extern;
-   the fn-address pair (fn_80098670@ha/@l, defined in monster_80098568.s)
-   reads an extern void decl (monster_8009A67C.c precedent). The stmw/lmw
-   pair in fn_8009933C transcribes verbatim.
-*/
 
 extern void fn_800056A0(...);
 extern void fn_8000C070(...);

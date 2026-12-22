@@ -1,21 +1,3 @@
-/* game/monster_800C9400.s whole-unit asm-to-C conversion (FIED-22 wave-65 lane Q243).
-   2 fns fn_800C9400 (248B) + fn_800C94F8 (512B), 190 insns, .text 0x800C9400-0x800C96F8
-   (760B; residual middle fragment of the w27c carve, rows 1528/1530), one nofralloc
-   register-asm TU transcribed verbatim in DOL order (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance-free census (0 fsubs, 0 lfd, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs): every instruction is a register op, transcribed
-   verbatim. The 2 sda21 sites (lbz lbl_80366E40/E41, homeless .sdata data:byte words
-   no split range owns) dissolve to named-external char scalars in plain (r0) form,
-   typed by load width (btlanm_80040844.c precedent `lbz r0, lbl_8036728E(r0)`;
-   fn_800CA728.c externs the sibling lbl_80366E42 the same way and links), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 4
-   crclr cr1eq sites spell crxor 6,6,6. The 17 local .L_ labels spell L+last-5-hex
-   lowercased. The __files/lbl_80270350 lis@ha/addi@l pairs transcribe verbatim over
-   extern char[] (fn_800C9874.c precedent, same fprintf(__files+0xa0,
-   lbl_80270350+off) call family). No scheduler fillers (48 00 00 04 absent;
-   row-2334/2338 peephole wall not hit, -opt level=0 not needed). splits.txt +
-   configure.py rename .s->.c, ranges untouched.
-*/
 
 extern char __files[];
 extern char lbl_80270350[];

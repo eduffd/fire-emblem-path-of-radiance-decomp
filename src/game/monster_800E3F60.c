@@ -1,28 +1,3 @@
-/* game/monster_800E3F60.s whole-unit conversion (FIED-22 wave 78 lane Q296).
-   3 fns fn_800E3F60 280B / fn_800E4078 152B / fn_800E4110 84B, 129 insns,
-   19 local labels, .text 0x800E3F60-0x800E4164 (sliced from
-   game/monster_800C40F4.s per the .s header; the 800E3F48 24B and 800E4164
-   20B neighbours are separate band TUs; splits.txt + configure.py rename
-   .s->.c, one TU, ranges untouched). Row 1581 records the w31d honest
-   negative on this unit (un-carved after 6 of 8 variants, row-222c
-   temp-register wall on three sites); whole-unit nofralloc register-asm
-   transcription bypasses it - every fn is transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the scheduler
-   never runs over asm-function bodies. Dance census clean (standing order
-   22 dissolved per the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals. Zero sda21
-   reads and zero lbl_ refs, so the TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 2 bl sites read fn_800DF6A8 x2
-   as an extern void decl. The 4 mtctr + bctrl vtable call sites transcribe
-   free (row 2236 precedent); the stmw/lmw prologue/epilogue pair in
-   fn_800E3F60 transcribes per autoproc precedent; the dotted clrlwi. sites
-   transcribe verbatim. Zero crclr/crset, zero lis@ha/addi@l pairs, zero
-   lwzu/psq/float, zero addic. (Q283 wall check clean), zero scheduler
-   fillers (48 00 00 04 absent; rows 2334/2338 peephole wall not hit,
-   default flags, no -opt level=0). The 19 .L_ labels spell L+last-5-hex,
-   collision-free within the unit; label census: operand vocabulary is only
-   fn_ and .L_ names (Q5 lesson). */
 
 extern void fn_800DF6A8(...);
 

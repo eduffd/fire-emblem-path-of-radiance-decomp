@@ -1,4 +1,3 @@
-/* dt_sd2d.c - THPMovieEngine data absorption: .sdata2 0x8036C268-0x8036C35C (0xF4). Owns the former mov_80257820.c conversion pool at 0x8036C268-0x8036C278 as named globals (DECISIONS rows 203/236); layout reproduced with explicit pads. */
 
 #pragma force_active on
 

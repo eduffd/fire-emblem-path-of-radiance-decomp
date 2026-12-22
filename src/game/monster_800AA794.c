@@ -1,31 +1,3 @@
-/* game/monster_800AA794.s whole-unit conversion (FIED-22 wave-9 lane fied22-q29).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Zero indirect sites
-   (no bctrl/bctr, no jumptables): the 3 mtctr sites drive counted bdnz
-   loops and transcribe free (row 2236 precedent). No dance sites in this
-   unit (no xoris 0x8000 / lis 0x4330 / lfd reads / fsubs; the 2 fctiwz +
-   stfd pairs in fn_800AA794 are plain float-to-int truncations). The 3
-   sda21 accesses (lbl_80367240 lwz read in fn_800AB2A4; lbl_8036723A stb
-   writes in fn_800AB5DC) spell lbl_XXXX(r0) plain through named-external
-   width-typed scalars (row 2175/2176 (r0)-form rule + store-kind typing;
-   lbl_80367240 int per symbols.txt 4byte - the identical read is
-   committed in monster_800B82D8.c; lbl_8036723A char per symbols.txt
-   byte, the stb form per btlanm_8004C148_band.c); neither needs an
-   in-tree definition. The 8 far @ha/@l data labels (lbl_8028CE90/CEF8
-   .data; lbl_802B14E4/lbl_802CA518/lbl_802EF4C8/lbl_80312ACC/
-   lbl_8032BB58/lbl_80330708 .bss) read named-external unsigned char[]
-   array externs (row 2185 rule) keeping their @ha/@l relocs verbatim
-   (row 2198). The same-TU bl target fn_800AA89C (called from
-   fn_800AACDC) carries the extern decl alongside the asm definition
-   (monster_801EC7B8.c precedent). fn_800AA794 - the row-796 semantic-C
-   wall (4 variants, colour-swap register order) - transcribes verbatim:
-   the register-asm recipe is a mechanism outside every measured
-   spelling (lesson 8 re-dispatch lever). This TU emits no
-   .sdata/.sdata2/.data of its own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000CAA0(...);

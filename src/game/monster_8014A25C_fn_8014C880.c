@@ -1,20 +1,3 @@
-/* game/monster_8014A25C_fn_8014C880.s whole-unit conversion (lane FIED-22-Q327,
-   COORDINATION row FIED-22-Q327).
-   1 fn, .text 0x8014C880-0x8014CA20 416B / 104 insns (bucket 12, rows
-   354/355). The parked asm2c-g14 naive-C wall (row 355: ~14 source
-   spellings compiled and o2dol-diffed; rec must be signed char, rec stays
-   volatile r4 computed in-place from the idx param) is bypassed by this
-   register-asm transcription (recipe 83c9b199). Dance-free per census
-   (0 fsubs): every register instruction transcribes verbatim. The single
-   lis@ha/addi@l pair reads extern unsigned char lbl_80277038[] (.rodata
-   0x28 data:4byte, emitted by game/data_80267B60_rodata.s; rows
-   2185/2198). The stmw/lmw prologue/epilogue pair transcribes per autoproc
-   precedent; the 1 mtctr + bdnz counted loop transcribes free (row 2236).
-   Zero bl sites, zero sda21, zero crclr/crset, zero bctrl, zero
-   lwzu/psq/addic/float, zero scheduler fillers (default flags, no -opt
-   level=0); the TU emits no .sdata/.sdata2 of its own. All 10 .L_ branch
-   labels become Lxxxxx local labels (last-5-hex). Zero addic. reloc sites
-   (Q283 wall check clean). */
 
 extern unsigned char lbl_80277038[];
 

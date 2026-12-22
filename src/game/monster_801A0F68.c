@@ -1,26 +1,3 @@
-/* game/monster_801A0F68.s whole-unit asm-to-C conversion (FIED-22 wave-66 lane Q248).
-   1 fn fn_801A1198, 185 insns, .text 0x801A1198-0x801A147C (740B; residual of
-   the monster_801A0D64 carve, sibling fn_801A0F68 landed row 1988), one nofralloc
-   register-asm TU transcribed verbatim in DOL order (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance-free census (0 fsubs, 0 lfd,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs): every instruction is a register
-   op, transcribed verbatim. Row 2124's class-c 36-case switch wall dissolves:
-   the payload jumptable_80297088 is a .data object owned by game/data_80295ED4.s,
-   so the lis@ha/addi@l pair transcribes over extern char jumptable_80297088[]
-   and the mtctr r0/bctr dispatch is free (Q240 monster_801CFDD4_mid precedent).
-   The 1 sda21 lwz read of tree-owned .sbss word lbl_80367110 spells a
-   named-external int scalar in plain (r0) form (Q240/Q244 precedent, typed by
-   load width); the 5 array pairs (lbl_802B14E4 x1, lbl_80296F90 x5,
-   lbl_8027AD98 x1, lbl_80296FA8 x2, lbl_802CA518 x1) transcribe verbatim over
-   extern unsigned char[] (data:byte vocabulary). The stmw r26, 0x8(r1) /
-   lmw r26, 0x8(r1) prologue/epilogue pair transcribes per autoproc precedent.
-   The 25 local .L_ labels spell L+last-5-hex. The 16 bl sites over 12
-   out-of-unit targets read extern void decls (recipe precedent). No scheduler
-   fillers (48 00 00 04 absent; row-2334/2338 peephole wall not hit,
-   -opt level=0 not needed). The TU emits no .sdata2 of its own, shifts no
-   pool, needs no home grant. splits.txt + configure.py rename .s->.c, ranges
-   untouched.
-*/
 
 extern void fn_8000C0C0(...);
 extern void fn_8000CAF0(...);

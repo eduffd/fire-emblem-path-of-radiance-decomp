@@ -1,29 +1,3 @@
-/* game/btlanm_80051564.s whole-unit conversion (FIED-22-Q143 lane).
-   The one fn is a nofralloc register-asm function (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198/2287/2334/2338 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   Census: 1 fn, 1,395 instructions, 18 .L_ labels, .text
-   0x80051564-0x80052B30 5,580B. The unit is dance-bearing (76 xoris
-   0x8000, 40 lis 0x4330 stack-packs, 80 fsubs, 2 fctiwz, 8 fcmpo,
-   2 fmr) but every dance site is a register op, so standing order 22
-   dissolves per the Q4/Q8/Q48-Q76 precedent chain: dance sites
-   transcribe verbatim. The 48 sda21 reads (40 lfd lbl_80368FE0 doubles,
-   4 lfs lbl_8036904C + 4 lfs lbl_80369050 floats) spell named-external
-   scalars typed from symbols.txt; the words are tree-owned in
-   game/data_80368F98.c (strtold.c row-2287 recipe), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   45 lis@ha/addi@l pairs over lbl_802CA518 keep their relocs verbatim
-   on an unsigned char[] array extern (rows 2185/2198; btlanm_80040844.c
-   precedent on the same word). The 45 bl sites (fn_8002300C x36,
-   GXBegin x9) read extern void decls (btlanm_800449C8.c /
-   btlanm_8004C148_band.c precedent). The 3 psq_st + 3 psq_l qr0
-   quantizers spell numeric 0 (row 2175). Zero filler branches
-   (48 00 00 04), zero lwzu, zero bctrl/mtctr/bctr, zero bdnz, zero
-   mtspr, zero crset/crclr, zero li-immediate label sites. All 18 .L_
-   branch labels spell L + last-5-hex lowercase (unique in this
-   0x8005xxxx range). */
 
 extern void GXBegin(...);
 extern void fn_8002300C(...);

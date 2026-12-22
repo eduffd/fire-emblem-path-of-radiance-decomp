@@ -1,17 +1,3 @@
-/* game/render_80006388.s whole-unit conversion (lane FIED-22-Q284): fn_80006388
-   (552B, .text 0x80006388-0x800065B0, 138 instructions) is a nofralloc
-   register-asm function transcribed verbatim from the DOL slice in written DOL
-   order - the scheduler never runs over asm-function bodies, so the rows
-   418/422/451 register-allocation walls dissolve mechanically. Dance-free
-   unit (0 fsubs per census): every register/float instruction transcribes
-   verbatim. All 8 sda21 sites spell named-external: lbl_80367130 x5 (4 lbz +
-   1 stb, extern char), lbl_80367131 x1 (lbz, extern char), lbl_80367138 x2
-   li-immediates spell la r3, lbl over extern char (rows 2185/2189). The 3
-   lbl_802A51C0 lis@ha/addi@l pairs stay verbatim on the .bss array extern
-   (rows 2185/2198). The 3 mtctr + 1 bctrl vtable/call sites transcribe free
-   (row 2236). The 6 bl targets are OS-family extern void decls. This TU emits
-   no .sdata2/.sdata/.sbss of its own, shifts no pool, needs no home grant.
-*/
 
 extern void OSDisableInterrupts(...);
 extern void OSDisableScheduler(...);

@@ -1,32 +1,3 @@
-/* game/monster_801AA1B0.s whole-unit conversion (FIED-22 wave-41 lane Q146,
-   COORDINATION row FIED-22-Q146; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287/2334/2338 exemplars).
-   One fn fn_801AA228, 723 instructions, 67 labels, .text 0x801AA228-0x801AAD74
-   2,892B. Every fn is a nofralloc register-asm function transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included -
-   the scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs/fadds/fmuls/fdivs/
-   fctiwz/lfd/psq; the 2 lfs and 2 stfs float ops are register ops transcribed
-   verbatim, so standing order 22 does not fire. All 10 sda21 sites go
-   named-external width-typed scalars from symbols.txt: 2 lwz int
-   lbl_80367240 (.sbss data:4byte), 2 lfs floats lbl_8036AF98/lbl_8036AF9C
-   (.sdata2 data:float, tree-owned in game/data_8036AEF0.c - TU emits no
-   .sdata2 of its own), 3+3 stb chars lbl_80367AE8/lbl_80367AEA (.sbss
-   data:byte, store-only scalar by width, row 2175/Q59/Q75). The 25 lis@ha +
-   25 addi@l pairs over lbl_8027B838 (rodata), lbl_802972C0 (.data) and
-   jumptable_802974DC (.data, 0x58B payload tree-owned in
-   game/data_80295ED4.s) keep their @ha/@l relocs verbatim on unsigned char[]
-   array externs (rows 2185/2198). The lone jumptable dispatch (lis/slwi/
-   addi/lwzx/mtctr r0/bctr, row 2186/2244 precedents) transcribes free.
-   32 bl sites over 6 targets (fn_801475FC x22, fn_8000C070 x3, fn_80057E6C
-   x2, fn_80145E9C x2, OSSetSoundMode x2, fn_80025624 x1) read extern void
-   decls. The 2 lbzu literal displacements (-0xc/+0xc) transcribe verbatim.
-   Zero filler branches (48 00 00 04), zero b-to-next, zero b-to-blr, zero
-   lwzu, zero li-symbol sites, zero crset/crclr/psq/mtspr, so default flags
-   (no extra_cflags). All 67 .L_ labels are in-unit and spell L_801Axxxx.
-   Label census scanned all label forms: only fn_/lbl_/jumptable_/.L_ and
-   OSSetSoundMode, no __files-form externs (Q5/Q2338 lesson). */
 
 extern void OSSetSoundMode(...);
 extern void fn_8000C070(...);

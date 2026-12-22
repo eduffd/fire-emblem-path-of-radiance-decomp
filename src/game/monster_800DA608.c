@@ -1,35 +1,3 @@
-/* game/monster_800DA608.s whole-unit conversion (FIED-22 wave 56 lane Q207,
-   COORDINATION row FIED-22-Q207; recipe 83c9b199; rows 2175/2185/2186/
-   2195/2198/2287/2334/2338 exemplars).
-   3 fns (fn_800DA608 320B, fn_800DA748 332B, fn_800DA894 420B), 268 instructions, 5 labels, .text 0x800DA608-0x800DAA38
-   (1,072B; sliced from game/monster_800C40F4.s). Each fn is a nofralloc
-   register-asm function transcribed verbatim from the DOL slice in written
-   DOL order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products match by
-   construction. Dance census clean: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd/stfd, 0 fctiwz/psq, no jumptables (standing order 22
-   dissolved per LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain; no .s
-   band carved). The 5 sda21 reads (4 lwz lbl_803678B8 + 1 lfs
-   lbl_80369E34) drop @sda21 and spell named-external width-typed scalars
-   from symbols.txt (rows 2175/2176/2287; Q55/Q56 correction;
-   monster_800DAB50.c lane Q179 sibling precedent on lbl_803678B8,
-   monster_800D7D04.c on the identical lfs lbl_80369E34 site), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 14 lis@ha/addi@l pairs over lbl_802711B0 (.rodata object 0xB9) and
-   lbl_8028DE60 (.data object 0x10, defined game/data_8028D40C.s) keep
-   their relocs verbatim on the unsigned char[] externs (rows 2185/2198).
-   The 3 mtctr/bctrl vtable call sites transcribe free (row 2236
-   precedent). The 32 bl sites over 14 distinct targets (13 fn_ + libc
-   strlen) read extern void decls. The 1 lfs + 6 stfs float sites and 2
-   extsb. sites are register ops verbatim; zero lwzu, zero crset/crclr,
-   zero li-immediate-on-label sites (the la rule does not fire), zero
-   bare-b scheduler fillers (48 00 00 04 count 0), so the row 2334/2338
-   -O4 peephole class cannot engage; default flags. All 5 .L_ branch
-   labels are in-unit and spell L + last-5-hex (LDA6F4..LDA9DC,
-   collision-free across landed TUs). Label census scanned every operand
-   identifier (Q5 lesson): vocabulary is only fn_/lbl_/.L_ plus
-   register/immediate names, no __files-form externs; the .file directive
-   drops with the asm. */
 
 extern void fn_800C42D8(...);
 extern void fn_800C93EC(...);

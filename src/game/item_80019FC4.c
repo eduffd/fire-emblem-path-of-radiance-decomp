@@ -1,26 +1,3 @@
-/* game/item_80019FC4.s whole-unit conversion (FIED-22 wave-5 lane fied22-q14).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance-free census (xoris
-   0x8000 / lis 0x4330 stack-pack / lfd bias-literal / fsubs): zero sites;
-   the lone lfs f1, 0x8(r1) in fn_8001B84C is a stack round-trip of a
-   computed word, a register op that transcribes verbatim. Zero indirect
-   sites (no bctrl/bctr/mtctr, no jumptables); the 29 crclr cr1eq sites
-   transcribe as crxor 6, 6, 6 (btlanm_8004FA88_band.c precedent). The 23
-   sda21 accesses (18 distinct lbl_803671D0-80367214 sbss 4byte words,
-   stw/lwz in (r0) form) spell named-external int scalars typed from
-   symbols.txt (row 2175/2176), so this TU emits no .sdata/.sbss of its own
-   and shifts no pool. lbl_80268510 (rodata; 46 lis@ha/addi@l pairs) and
-   lbl_802842A4/lbl_802842B8 (.data) keep their @ha/@l relocs verbatim on
-   array externs (row 2185). The fn-address lis@ha/addi@l pairs (fn_
-   8001A5D0 in-unit; fn_800A89C0/fn_800A8A2C/fn_8001B9DC out-of-unit) read
-   extern void decls; the single named-libc site (bl strstr at 0x8001ABBC)
-   declares the MSL prototype; in-unit bl targets fn_80019FC4/fn_8001A5E4/
-   fn_8001AC18 read extern decls ahead of their same-TU definitions
-   (monster_8009A67C.c precedent).
-*/
 
 extern void fn_800056CC(...);
 extern void fn_8000CEE4(...);

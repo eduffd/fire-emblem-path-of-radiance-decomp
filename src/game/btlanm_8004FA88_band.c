@@ -1,10 +1,3 @@
-/* game/btlanm_8004C148.s tail band whole-unit transcription (lane d50-qa).
-   .text 0x8004FA88-0x8004FE90, 3 fns. nofralloc register-asm functions
-   (rows 2175/2176/2185/2189 recipe) transcribed verbatim from the DOL
-   slice in written order; scheduler never runs over asm-function bodies.
-   sda21 reads go named-external as scalar externs; wall fns
-   (fn_8004EB14/F128/F5EC reading the unowned .sdata word lbl_80366DC8)
-   stay in the residual .s.*/
 
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);

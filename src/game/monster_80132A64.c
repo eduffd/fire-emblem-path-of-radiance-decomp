@@ -1,37 +1,3 @@
-/* game/monster_80132A64.s whole-unit conversion (FIED-22 wave-29 lane Q98).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 14 fns / 1671 instructions /
-   100 local labels, .text 0x80132CFC-0x80134718 (6,684B).
-   The unit is dance-bearing across fn_80133230 and fn_80133760 (aggregate
-   census: 10 xoris 0x8000, 7 lis 0x4330 stack-packs, 7 lfd bias reads
-   lbl_8036A5C0 x1 / lbl_8036A5C8 x6, 12 fsubs, 2 fctiwz, 3 stfd (1
-   callee-save + 2 fctiwz stack packs), 12 stack lfd restores). Every
-   dance site is a register op, so
-   standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (gutil_80068550 row 2371 / monster_80135084 row 2370 newest): dance sites
-   transcribe verbatim (lis 0x4330 numeric). The 2 bias words spell
-   named-external double scalars lbl_8036A5C0 / lbl_8036A5C8 from the
-   tree-owned sdata2 fragment (data_8036A5C0.c / data_8036A5C8.c, strtold.c
-   row 2287 recipe), so this TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant. The 35 sda21 sites spell named-external
-   width-typed scalars from symbols.txt (24 lfs floats over lbl_8036A5A8-
-   D4, 7 lfd doubles lbl_8036A5C0/5C8, 4 lwz sbss ints lbl_80367110 /
-   lbl_80367240). The 7 far-global @ha/@l labels (lbl_80276318/80276354/
-   802764BC/80291744/80291794/802F0308/80330708) keep their @ha/@l relocs
-   verbatim on unsigned char[] externs (rows 2185/2198). No fn-address
-   @ha/@l pairs, no li-immediate sda21 sites. The 134 bl sites over 40
-   distinct targets (incl. cos, sprintf, OSGetTick) read extern void decls.
-   The 13 mtctr/bctrl vtable sites transcribe free (row 2236); one mtctr r0
-   drives a counted bdnz loop. The 1 crclr cr1eq spells crxor 6, 6, 6 and
-   the 2 crset cr1eq sites spell creqv 6, 6, 6; the
-   2 psq sites keep numeric quantizers (qr0 -> 0). The 2 lwzu sites are
-   plain 0x8(r4) displacements (no @l reloc) and transcribe verbatim. No
-   jumptables, no nops, no 48 00 00 04 scheduler fillers (row-2338 wall not
-   hit). lmw/stmw frame pairs transcribe verbatim.
-*/
 
 extern void OSGetTick(...);
 extern void cos(...);

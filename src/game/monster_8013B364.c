@@ -1,28 +1,3 @@
-/* game/monster_8013B364.s whole-unit asm-to-C conversion (FIED-22 wave-75
-   lane Q282). Per the .s header the unit is the head slice of the
-   monster_8013B330.s carve; splits.txt assigns .text 0x8013B364-0x8013B594
-   (560B; the trailing slices are separate TUs). 2 fns fn_8013B364 (0x100)
-   / fn_8013B464 (0x130), 140 insns, 7 .L_ labels - one nofralloc
-   register-asm TU transcribed verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars; monster_8013B6A4.c sibling
-   precedent on the same constructor call family). Dance-free per census
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals, 0 psq): every instruction is a register op, transcribed
-   verbatim; standing order 22 dissolves per the lane context
-   (Q4/Q8/Q48-Q76 chain), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. Zero sda21, zero crclr/crset, zero
-   stmw/lmw, zero lwzu, zero scheduler fillers (48 00 00 04 absent;
-   row-2334/2338 peephole wall not hit, default flags, no -opt level=0).
-   The 2 mtctr + 2 bctrl vtable call sites transcribe free (row 2236). The
-   4 lis@ha/addi@l pairs keep their relocs verbatim on extern unsigned
-   char[] arrays (rows 2185/2198): lbl_80291AC8 x1 (.data size 0x54),
-   lbl_80291B70 x1 (.data size 0x58), lbl_80295478 x2 (.data size 0x38).
-   The 7 bl sites over 7 out-of-unit targets (fn_800C428C, fn_800C42D8,
-   fn_8013692C, fn_8013BA08, fn_8013F0F0, fn_8013F1A0, fn_8013F2A4) read
-   extern void decls. All 7 .L_ labels spell L+last-5-hex, collision-free
-   within the unit. splits.txt + configure.py rename .s->.c, ranges
-   untouched. */
 
 extern void fn_800C428C(...);
 extern void fn_800C42D8(...);

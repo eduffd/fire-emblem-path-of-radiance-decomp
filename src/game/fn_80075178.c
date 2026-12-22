@@ -1,11 +1,3 @@
-/* fn_80075178 (280B, .text 0x80075178-0x80075290) carved from
-   game/gutil_80074F20.s. Whole-body asm-block transcription (row-997
-   mechanism): pure-integer handler, no FP callee-saved, so mwcc's block
-   scan emits the stmw r27 save pair exactly. Compiled with -opt
-   level=4,noschedule (the 8019588C_band precedent): under the game lib's
-   -O4,p the scheduler swaps two independent pairs in the tail (lha r29
-   against mr r3,r27; mr r30/mr r3 against the vtable lwz r12), the
-   row-969 wall; with scheduling off the block lands in written order. */
 
 extern void* fn_80037BD0(char* arg0, int arg1);
 extern int fn_8003DBA8(void* arg0, void* arg1);

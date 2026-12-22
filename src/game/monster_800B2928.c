@@ -1,25 +1,3 @@
-/* game/monster_800B2928.s whole-unit conversion (FIED-22-Q223 lane,
-   COORDINATION row FIED-22-Q223).
-   The lone fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Census: 1 fn
-   fn_800B2928, 233 insns, 28 labels, .text 0x800B2928-0x800B2CCC
-   932B. Dance-free (0 xoris 0x8000 / 0 lis 0x4330 / 0 fsubs / 0 lfd/lfs):
-   standing order 22 does not apply. Zero @sda21 reads, zero lwzu, zero
-   mtctr/bctrl, zero filler branches (48 00 00 04), zero b-to-blr sites, so
-   default flags (no extra_cflags). The 3 crclr cr1eq sites spell crxor
-   6, 6, 6 (rows 2186/2195). The 3 far lis@ha/addi@l label families
-   (lbl_80317338, lbl_8026EB70, lbl_80319AA8) keep their relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198; lbl_80317338/80319AA8 are
-   .bss objects needing no definition, row 2185; lbl_8026EB70 is .rodata
-   read through dtk auto bands). The 22 bl sites across 7 extern
-   targets read extern decls. The stmw/lmw r26 frame pair and the
-   mr./cmplwi/clrrwi/slwi/addis sites transcribe verbatim. The single
-   branch-to-self site at 0x800B2A70 (48 00 00 00, the allocation-failure
-   spin) transcribes verbatim as Lb2a70: b Lb2a70. All 28 .L_ branch
-   labels spell L + last-5-hex lowercase (collision-free in this TU). */
 
 extern int sprintf(char*, char*, ...);
 extern void fn_800B49C8(...);

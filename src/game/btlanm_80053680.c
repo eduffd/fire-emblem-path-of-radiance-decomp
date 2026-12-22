@@ -1,9 +1,3 @@
-/* game/btlanm_80053680.c whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): fn_80053680; 12 instructions; 0 local label(s).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern float lbl_8036909C;
 

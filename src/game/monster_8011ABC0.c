@@ -1,25 +1,3 @@
-/* game/monster_8011ABC0.s whole-unit conversion (wave-2 lane d50-w2d).
-   .text 0x8011ABC0-0x8011B2EC, 8 fns / 1836B. Every fn is a nofralloc
-   register-asm function (ptmf.c recipe, row 199) transcribed verbatim from
-   the DOL slice in written DOL order: prologue, body, epilogue, blr — the
-   scheduler never runs over asm-function bodies, so the v1 inline-asm-block
-   walls (pure-asm bodies get no prologue; -O4,p CSE'd the repeated lis pairs
-   across bl and sank the dance lfd below extsb inside asm blocks) all
-   dissolve. Frame traffic stays literal: fn_8011ACFC's 20-byte iterator
-   block at 0x8-0x1b (addi r3, r1, 0x8 / lwz r27, 0x8(r1)) with stmw
-   r27,0x1c(r1), fn_8011AE6C's dance packs at 0x8-0x2f, fn_8011B204's packs
-   at 0x8-0x17.
-
-   The two dance fns (fn_8011AE6C 920B, fn_8011B204 232B) read the
-   0x4330000080000000 dance-magic word at .sdata2 0x8036A1F0 through the
-   defined anchor lbl_8036A1E8 (u8[4] in game/data_8036A180.c) spelled
-   lbl_8036A1E8+8(r0) — one R_PPC_EMB_SDA21 addend 8, byte-identical to the
-   .s offset form lbl_8036A1E8@sda21+8(r0) (8007B1C4_band.c recipe, row 2167);
-   the word itself is owned by the landed game/monster_8011BB24.cpp dance
-   literal (rows 1100/1698), so this TU emits no .sdata2 of its own, shifts no
-   pool, and needs no home grant. The 1.0f anchor read and every other sdata2
-   constant (lbl_8036A1F8/A200/A208/A210/A218/A220/A224/A228/A22C/A230, all
-   defined in game/data_8036A1F8.c) go named-external. */
 
 extern void fn_8000E0E4(char* arg0);
 extern void fn_8013BFFC(void);

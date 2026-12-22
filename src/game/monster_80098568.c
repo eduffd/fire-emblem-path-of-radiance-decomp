@@ -1,18 +1,3 @@
-/* game/monster_80098568.s whole-unit conversion (lane FIED-22-Q208).
-   Single nofralloc register-asm function (fn_80098670, 1,068B,
-   0x80098670-0x80098A9C) transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so products match by
-   construction (recipe 83c9b199; monster_80098E9C.c row-2340
-   neighbor precedent). Zero indirect sites and zero dance sites
-   (0 fsubs, no xoris ~0x8000, no lis 0x4330 stack-pack, no lfd bias
-   reads): the two float sites are lfs/fctiwz/stfd of live values.
-   The lone sbss lwz read (lbl_80367240(r0), extern int with no
-   definition, row-2176 rule) and the two lbl_8026D230 rodata reads
-   (lis@ha/addi@l pairs verbatim on an unsigned char[] array extern)
-   go named-external, so this TU emits no .sdata2/.sdata of its own.
-   The stmw/lmw pair transcribes verbatim.
-*/
 
 extern void fn_80025624(...);
 extern void fn_8005306C(...);

@@ -1,37 +1,3 @@
-/* game/monster_80169644.s whole-unit conversion (FIED-22-Q195 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 9 fns
-   (fn_80169644 0x58 / fn_8016969C 0x44 / fn_801696E0 0x34 / fn_80169714
-   0x78 / fn_8016978C 0x78 / fn_80169804 0x6C / fn_80169870 0x7C /
-   fn_801698EC 0x5C / fn_80169948 0x1A8), 299 instructions, 14 .L_
-   labels, .text 0x80169644-0x80169AF0 1,196B. The unit is dance-free
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 25 sda21 sites over
-   16 labels are all (r0) form: the 14 sbss words (6 byte flags read by
-   lbz/written by stb spelling char, 8 4byte words read/written by
-   lwz/stw spelling int, per symbols.txt data:byte/data:4byte) and the
-   2 sdata2 floats (lbl_8036A9C0/lbl_8036A9C4 read by lfs) spell float
-   per symbols.txt data:float; all read/write named-external with
-   @sda21 dropped and the (r0) base kept (rows 2175/2176; adjacent
-   monster_80169AF4.c landed precedent; the sbss words need no defining
-   TU - dtk owns them, same as the adjacent unit's lbl_803680F0 family),
-   so this TU emits no .sdata2/.sdata of its own, shifts no pool, needs
-   no home grant. The 18 far-global labels read through
-   lis@ha/addi@l pairs on unsigned char[] array externs with the relocs
-   verbatim (rows 2185/2198; monster_80169AF4.c same-family precedent).
-   20 bl targets: 19 external extern void decls plus the one in-unit
-   call fn_801698EC -> fn_80169948, which reads an extern void decl and
-   is defined later in this TU (monster_8018DB10.c fn_8018F374
-   precedent). The 6 extsb. flag-test sites and 2 stfs struct stores
-   transcribe verbatim as register/float ops. Zero mtctr/bctrl/bctr,
-   zero lwzu, zero li-to-label sites, zero 48 00 00 04 scheduler
-   fillers (rows 2334/2338 did not fire; default flags, no -opt
-   level=0). All 14 .L_ branch labels spell L + last-5-hex
-   (L69678..L69AE0, collision-free: single 0x8016____ window). */
 
 
 extern void fn_8000A408(...);

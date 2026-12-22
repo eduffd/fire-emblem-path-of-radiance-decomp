@@ -1,18 +1,3 @@
-/* game/monster_80088D0C.s whole-unit conversion (FIED-22 wave-76 lane Q286).
-   .text 0x80088D0C-0x80088F34, 1 fn fn_80088D0C (552B, 138 insns, 6 .L_
-   labels). The fn is a nofralloc register-asm function (ptmf.c row-199
-   recipe; rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included.
-   Dance-free per census (0 fsubs): the 5 sda21 lfs reads (lbl_80369418/
-   44C/458/464/468, .sdata2 data:float) spell named-external plain (r0)
-   form (row 2287 strtold.c recipe; Q55/Q56 correction), defined in landed
-   game/data_803693F8.c, so this TU emits no .sdata2 of its own. The 3
-   lis@ha/addi@l pairs (lbl_8026C86C .rodata, lbl_80330EAC/lbl_80330708
-   .bss) transcribe verbatim on extern unsigned char arrays (rows
-   2185/2198); the 9 bl sites read extern void decls. Zero crset/crclr,
-   zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/addic, zero scheduler
-   fillers; label census is fn_/lbl_/.L_ only. .L_ labels spell L+last-5-hex.
-*/
 
 extern void fn_8003A114(...);
 extern void fn_800506E0(...);

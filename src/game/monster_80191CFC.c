@@ -1,27 +1,3 @@
-/* game/monster_80191CFC.s whole-unit conversion (wave-17 lane fied22-q65,
-   COORDINATION row FIED-22-Q65).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (1 lis 0x4330 + 2 xoris stack-pack, 2 fsubs, 1 lfd bias read) but every
-   dance site is a register op, so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q60 precedent chain (monster_801DE3C4 row 2340 newest):
-   dance sites transcribe verbatim. The 14 mtctr/bctrl vtable-call sites
-   transcribe free; no counted loops, no jumptables. The 6 sda21 scalar
-   sites across 4 labels (3 lfs of float lbl_8036AE20, 1 lfd of double
-   lbl_8036AE28, 2 lwz of int lbl_80367110/lbl_80367240) spell
-   named-external width-typed
-   scalars from symbols.txt (strtold.c row 2287 recipe; lbl_8036AE20 owned
-   by data_8036AE10.c, lbl_8036AE28 by data_8036AE28.c), so this TU emits
-   no .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   11 far @ha/@l labels keep their relocs verbatim on array externs (rows
-   2185/2198; lwz lbl_802CA264@l(r3) and lwz lbl_802EF4C8@l(r3) keep their
-   @l reloc). All 53 local .L_ labels are defined in-unit and spell
-   L + last-5-hex. No filler branches (48 00 00 04), no li-immediate
-   sda21 sites, no lwzu, no cr/psq/jumptable sites.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8001CB64(...);

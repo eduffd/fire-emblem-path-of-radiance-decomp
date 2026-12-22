@@ -1,33 +1,3 @@
-/* game/monster_800B9A9C.s whole-unit conversion (wave-36 lane fied22-q127,
-   COORDINATION row FIED-22-Q127).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (29 xoris 0x8000, 15 lis 0x4330 stack-packs, 15 lfd lbl_80369CF4+4 bias
-   reads, 29 fsubs) but every dance site is a register op, so standing order
-   22 dissolves per the Q4/Q8/Q48-Q76 precedent chain: dance sites transcribe
-   verbatim. The 15 lfd bias reads spell the named-external anchor
-   lbl_80369CF4 (defined u8[4] in game/data_80369CC8.c) as
-   `lbl_80369CF4+4(r0)` - one R_PPC_EMB_SDA21 against the named symbol with
-   addend 4, byte-identical to the .s form (monster_80186080.c /
-   8007B1C4_band.c recipe) - and the 6 lfs floats lbl_80369D00-D10 (tree-
-   owned game/data_80369D00.c) go named-external float scalars; this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 6 lwz sda21 int lbl_80367110 and the lone lhz sda21 short
-   lbl_80367A58 type from symbols.txt. The 38 lis@ha/addi@l pairs
-   (lbl_8026ECB8 x14, lbl_80330708 x5, lbl_802B14E4 x5, lbl_802CA518 x3,
-   lbl_80330EAC x2, lbl_80320060 x2, lbl_802EF4C8 x2, lbl_8028D1B0,
-   lbl_8028D19C, lbl_8028D188, lbl_8032FF08, lbl_802CA264) keep their
-   @ha/@l relocs verbatim on array externs (rows 2185/2198), including the
-   lwz lbl_802EF4C8@l(r3) word read (row 2198). No bctrl/mtctr, no crset/
-   crclr, no b-to-next scheduler fillers and no b-to-blr sites in the slice
-   (census 0 each), so the unit carries default flags (gutil_800618E4.c Q54
-   precedent; monster_802016EC.c Q56 level=0 was filler-driven). The 2
-   in-unit bl sites to fn_800B9CD4 declare extern and define asm in this TU
-   (monster_801CD3EC.c precedent). All 119 .L_ branch labels become Lxxxxx
-   local labels (last-5-hex lowercase; collision-free). */
 
 extern void fn_800067BC(...);
 extern void fn_8000BCA4(...);

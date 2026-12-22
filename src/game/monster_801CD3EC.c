@@ -1,32 +1,3 @@
-/* game/monster_801CD3EC.s whole-unit conversion (FIED-22-Q52 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2324 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 29 fns, .text
-   0x801CD480-0x801CF5FC 8,572B (the head slices fn_801CD3EC-fn_801CD414 and
-   the tail slice fn_801CF5FC already live in their own TUs). The 5 dance
-   blocks (fn_801CD940 x1, fn_801CE380 x2, fn_801CE7F4 x2; 5 lis 0x4330 /
-   10 xoris 0x8000 / 10 fsubs stack-packs) are register ops and transcribe
-   verbatim; their bias reads lbl_8036B4F8 (x1) / lbl_8036B500 (x4) spell
-   named-external doubles (words tree-owned by data_8036B4F8.c /
-   data_8036B500.c, strtold.c row-2287 recipe), so this TU emits no
-   .sdata2/.sdata of its own and needs no home grant (standing-order-22
-   dissolution per the Q4/Q8/Q48 precedent, rows 2195/2232/2324). All 31
-   sda21 sites go named-external: the 9 lwz words lbl_80367110/7240/8DC4
-   typed int, the 4 lha shorts lbl_80366EA8/AA, the 9 lfs floats
-   lbl_8036B4E8-8036B514 and the 5 lfd doubles (rows 2175/2185/2195); the
-   4 li-immediate sites spell la rX, lbl_80366EA8/AA (row-2185 scalar-extern
-   form). The 53 far-global lis@ha/addi@l pairs (13 labels
-   lbl_8027DD60-80330D68) keep their relocs verbatim on array externs (rows
-   2185/2198). The 25 mtctr sites (23 bctrl, 2 bdnz) transcribe free. The
-   165 bl sites (159 fn_ into 49 distinct + strlen x3 + strcat + memset +
-   __ct__8MonsterCFsssPv) go extern void decls; the 6 in-unit fn_ targets
-   (fn_801CDACC-fn_801CDE2C, 8 bl sites) declare extern and define asm in
-   the same TU (btlanm_8004C148_band.c precedent). The 2 psq operands spell
-   numeric quantizers (qr0 -> 0). All 126 .L_ branch labels become Lxxxxx
-   local labels (last-5-hex, collision-free and single-fn-scoped verified).
-*/
 
 extern void __ct__8MonsterCFsssPv(...);
 extern void fn_80007124(...);

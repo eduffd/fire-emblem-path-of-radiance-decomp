@@ -1,19 +1,3 @@
-/* game/monster_80127C74.s whole-unit conversion (wave-96 lane FIED-22-Q369).
-   The unit is one nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census clean
-   (0 fsubs, no xoris 0x8000 / lis 0x4330 / lfd bias): the 15 lis@ha/addi@l
-   pairs read extern unsigned char arrays (rows 2185/2198) and the 3 sda21
-   store-only labels (lbl_80367A70/lbl_80367A78/lbl_80367A80, .sbss
-   data:4byte) spell named-external width-typed ints in plain (r0) form
-   (rows 2175/2176; fn_80127700.c/debug_800A46E0.c precedent), so this TU
-   emits no .sdata2 of its own. Zero bl sites, zero mtctr/bctrl, zero
-   lwzu/psq/addic, zero scheduler fillers: default flags, no -opt level=0.
-   Zero addic. reloc sites (row 2788/Q283 wall clean). The 4B .ctors slot at
-   0x80267AE4 spells sinit_fn_80127D80 (Q265/Q334 precedent).
-*/
 
 extern unsigned char lbl_8028459C[];
 extern unsigned char lbl_802845E8[];

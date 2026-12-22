@@ -1,39 +1,3 @@
-/* game/monster_800C40F4.s whole-unit asm-to-C conversion (FIED-22 wave-68
-   lane Q257, COORDINATION row FIED-22-Q257).
-   4 fns fn_800C4304/fn_800C4384/fn_800C44F4/fn_800C4588, 173 insns,
-   .text 0x800C4304-0x800C45B8 (692B; residual slice of the monster_800C40F4
-   monolith per the .s header - the 8 leading fns already split to
-   game/fn_800C40F4.c..game/fn_800C42D8.c and fn_800C45B8 to
-   game/fn_800C45B8.c; fn_800C4664 is in the separate game/monster_800C4604.s
-   unit, outside this claim), one nofralloc register-asm TU transcribed
-   verbatim in DOL order (recipe 83c9b199; rows 2175/2185/2186/2195/2198
-   exemplars), so the scheduler never runs over asm-function bodies and the
-   scheduling/register-allocation products match by construction. The
-   units.toml partial-status naive-C walls (fn_800C4304 128B r0-buffered
-   @ha/@l wall, fn_800C4588 48B arg-order wall - g11/run-F parks) are
-   bypassed: no naive C shape is attempted. Dance-free census (0 fsubs,
-   0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs): every instruction is a
-   register op, transcribed verbatim; standing order 22 dissolved per the
-   Q4/Q8/Q48-Q76 precedent chain. The 8 sda21 lwz sites over tree-owned
-   .sbss words spell named-external int scalars in plain (r0) form -
-   lbl_80367860 x3, lbl_80367864 x2, lbl_80367868 x1, lbl_8036786C x1,
-   lbl_80367870 x1 (Q240/Q244/Q249 precedent; monster_800C4740.c same-band
-   sibling over the same five words) - the (r0) base passes through and the
-   linker's R_PPC_EMB_SDA21 resolves the anchor; this TU emits no
-   .sdata/.sdata2 of its own, shifts no pool, needs no home grant. The 10
-   lis@ha/addi@l pairs (lbl_802700D8 x7 .rodata, lbl_80320B88 x3 .bss) keep
-   their relocs verbatim on unsigned char[] array externs (rows 2185/2198).
-   The 9 bl sites (strcmp x1, fn_800056CC x7, fn_800C53B0 x1) read extern
-   void decls (Q251 monster_800EB288.c strcmp precedent). The 7 crclr cr1eq
-   sites spell crxor 6, 6, 6 (Q243 precedent). Zero mtctr/bctrl, zero
-   stmw/lmw, zero lwzu, zero psq quantizers, zero li-immediate-to-label
-   sites (all li are pure immediates), zero 48 00 00 04 scheduler fillers
-   (rows 2334/2338 wall not hit; default flags, no -opt level=0). The 18
-   .L_ labels spell L+last-5-hex, collision-free (unit range
-   0x800C4304-0x800C45B8); label census carries only fn_/lbl_/.L_ names
-   plus strcmp (Q5 lesson: scan all non-lbl_ identifiers). splits.txt +
-   configure.py rename .s->.c, ranges untouched.
-*/
 
 extern void fn_800056CC(...);
 extern void fn_800C53B0(...);

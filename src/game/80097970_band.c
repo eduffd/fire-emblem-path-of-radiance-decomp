@@ -1,20 +1,3 @@
-/* game/80097970_band.c carve band (FIED-22 wave-27 lane Q93, COORDINATION
-   row FIED-22-Q93).
-   .text 0x80097970-0x80097AB4 (324B, 3 fns / 81 instructions / 6 local .L_
-   labels) between the two addic.-bearing residual functions of the former
-   game/monster_80096C78.s unit (carve wall documented in
-   game/monster_80096C78.c and the DECISIONS Q93 rows). Every fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies. No dance sites, no sda21 reads, no
-   addic sites: the 4 lis/addi @ha/@l pairs (8 sites) over lbl_80330EAC (2)
-   and lbl_803120C0 (2) keep their @ha/@l relocs verbatim on array externs
-   (rows 2185/2198), and the lone lwzu lbl_803120C0@l(r3) keeps its @l reloc
-   verbatim too (row 2198) beside 2 stack-relative lwzu sites. The 2 bl sites
-   over fn_800340E4 and fn_8004ABD4 go extern void decls. All 6 local .L_
-   labels are defined in-unit and spell L + last-5-hex.
-*/
 
 extern void fn_800340E4(...);
 extern void fn_8004ABD4(...);

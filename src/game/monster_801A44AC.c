@@ -1,25 +1,3 @@
-/* game/monster_801A44AC.s whole-unit asm-to-C conversion (FIED-22-Q339 lane).
-   1 fn fn_801A44AC, 94 insns, 12 .L_ labels, .text 0x801A44AC-0x801A4624
-   (376B; sliced from game/monster_801A30C0.s per the .s header), one
-   nofralloc register-asm TU transcribed verbatim in DOL order (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars). Dance-free census
-   (0 fsubs, 0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs): every
-   instruction is a register op, standing order 22 dissolved per the lane
-   context (Q4/Q8/Q48-Q76 precedent chain). The and/xor-against-zero sites
-   (r4 = li 0x0) are register ops transcribed verbatim - the wave-15/16
-   parks (rows 983/989) fought the register homes of this dance from C;
-   the whole-unit register-asm transcription bypasses that wall (no mask/
-   home inference needed). The 6 bl sites over 2 out-of-unit targets
-   (fn_801A7FF4 x4, fn_8001CB64 x2) read extern void decls. The 12 local
-   .L_ labels spell L+last-5-hex (L44E4, L44FC, L4504, L4540, L4564,
-   L456C, L4588, L45A0, L45A8, L45E4, L4608, L460C), collision-free.
-   Zero sda21 reads, zero lis@ha/addi@l pairs, zero stmw/lmw, zero
-   mtctr/bctrl, zero crclr/crset, zero lwzu/psq/addic reloc sites (Q283
-   wall check clean), zero scheduler fillers (48 00 00 04 absent;
-   row-2334/2338 peephole wall not hit, -opt level=0 not needed). The TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. splits.txt + configure.py rename .s->.c, ranges untouched.
-*/
 
 extern void fn_8001CB64(...);
 extern void fn_801A7FF4(...);

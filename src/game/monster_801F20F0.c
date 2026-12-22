@@ -1,30 +1,3 @@
-/* game/monster_801F20F0.s whole-unit conversion (FIED-22-Q133 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 2 fns, 817
-   instructions, 12 .L_ labels, .text 0x801F20F0-0x801F2DB4
-   3,268B. The unit is dance-bearing (10 xoris 0x8000, 11
-   lis 0x4330 stack-packs, 35 fsubs /
-   25 fadds / 17 fmr) but every
-   dance site is a register op, so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q52 precedent chain
-   (monster_801CD3EC row 2332; gutil_800618E4 row 2334; monster_802016EC
-   row 2338): dance sites transcribe verbatim. The 59 sda21 sites
-   across 16 labels go named-external scalars typed from
-   symbols.txt: the 14 lfs labels type float (data_8036B7A0.c words)
-   and lbl_8036B840/B848 type double (data_8036B840.c / data_8036B848.c
-   words); this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 8 lbl_8027F730 + 1 lbl_8029A8C8 far-global
-   lis@ha/addi@l pairs keep their relocs verbatim on unsigned char[] array
-   externs (rows 2185/2198). The bl sites (26 distinct targets:
-   strcpy/strcat plus the fn_ externs) read extern void decls. The mtctr/
-   bdnz counted loop transcribes free; the 2 crset cr1eq spell creqv
-   6, 6, 6 (autoproc_80056B0C precedent); the 5 psq_st + 5 psq_l qr0
-   quantizers spell numeric 0; zero filler branches (48 00 00 04), zero
-   lwzu, zero bctrl, zero li-immediate lbl sites. All 12 .L_
-   branch labels spell L + last-5-hex (unique in this 0x801Fxxxx range). */
 
 extern void fn_800067BC(...);
 extern void fn_800075D8(...);

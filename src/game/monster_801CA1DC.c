@@ -1,25 +1,3 @@
-/* game/monster_801CA1DC.s whole-unit conversion (FIED-22 wave-42 lane Q150,
-   COORDINATION row FIED-22-Q150; recipe 83c9b199; rows 2175/2185/2186/
-   2195/2198/2334/2338 exemplars).
-   4 fns, 684 instructions, 12 labels, .text 0x801CA234-0x801CACE4 2,736B.
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance-free census: 0 xoris
-   0x8000, 0 lis 0x4330, 0 fsubs/fadds/fmuls/fdivs/fctiwz/lfd/stfs/stfd/psq;
-   the 7 lfs loads are register/offset reads, so standing order 22 does not
-   fire. No sda21 scalar sites; all 15 labels are lis@ha/addi@l reloc pairs.
-   The 6 data labels (lbl_8027D8B0, lbl_8027DAB0, lbl_802842A4,
-   lbl_80284C98, lbl_80298418, lbl_80298428) keep relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198). The 9 fn-address
-   lis@ha/addi@l pairs (fn_801C9734..fn_801C9D58) read extern void decls.
-   The 113 bl sites over 24 targets (including sprintf/strlen) read extern
-   void decls. The 8 crclr cr1eq spell crxor 6, 6, 6 and the 3 crset
-   cr1eq spell creqv 6, 6, 6. mtctr r12/bctrl transcribe free. stmw/lmw and
-   record forms transcribe verbatim. Zero filler branches (48 00 00 04),
-   zero lwzu, zero jumptables, zero psq, so default flags (no extra_cflags).
-   The 12 .L_ labels are in-unit and spell L_801CAxxx. Label census scanned
-   all label forms: no __files-form externs (Q5 lesson). */
 
 extern void fn_800C428C(...);
 extern void fn_800C42D8(...);

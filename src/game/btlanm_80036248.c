@@ -1,26 +1,3 @@
-/* game/btlanm_80036248.s whole-unit conversion (FIED-22 wave-48 lane Q177,
-   COORDINATION row FIED-22-Q177; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars). Sliced from game/btlanm_80034FF0.s; fn_8003670C slice-carve
-   history rows 517/519/523/529/531/538/543/546/547 - whole-unit transcription
-   dissolves those walls. 2 fns / 379 instructions / 40 local
-   labels, .text 0x80036248-0x80036834 (1,516B). Every fn is a nofralloc
-   register-asm function transcribed verbatim from the DOL slice in written DOL
-   order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved for
-   this pool per LANE-SPECIFIC CONTEXT, and not engaged anyway): 0 xoris
-   0x8000, 0 lis 0x4330, 0 fsubs, 0 lfd/stfd, 0 fctiwz/psq, no jumptables, no
-   48 00 00 04 scheduler fillers (row-2338 wall not hit, extra_cflags not
-   needed). No @sda21 reads: this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant (Q55/Q56 correction class). The 2
-   lis@ha/addi@l pairs (lbl_8026A120 .rodata size 0x288; lbl_80330708 .bss
-   size 0x578) keep relocs verbatim on unsigned char[] externs (rows
-   2185/2198; monster_8018DB10.c:159 lbl_80330708 precedent). The 2 crclr
-   cr1eq sites spell crxor 6, 6, 6 (row 2186). No mtctr/bctrl sites (row 2236
-   not engaged); the 53 bl sites over 14 distinct externs go extern void
-   decls. All 40 local .L_ labels are defined in-unit and spell L +
-   last-5-hex lowercase; label census scanned all symbol forms (only
-   fn_/lbl_/.L_ present, no __files-form externs; Q5 lesson).
-*/
 
 extern void fn_800056CC(...);
 extern void fn_80016B7C(...);

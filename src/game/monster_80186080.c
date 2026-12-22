@@ -1,28 +1,3 @@
-/* game/monster_80186080.s whole-unit conversion (FIED-21 Wave 1, lane fied21-w5).
-   .text 0x80186080-0x801863BC, 4 fns / 828B.
-
-   fn_80186080 (204B) and fn_80186260 (184B) carry the signed int->double dance
-   (xoris 0x8000 + lis 0x4330 + bias fsubs): whole-body asm-block transcription
-   per the row-997 mechanism. The dance's bias double (0x4330000080000000 at
-   0x8036ACE0) and the 0.0078125f constant (0x3F000000 at 0x8036ACD8) are SDA21
-   reads of the EXISTING named home lbl_8036ACD8 (defined u8[4] in
-   game/data_8036A9A0.c; the +8 bias 8B is claimed by game/monster_80188DBC_band.c,
-   whose private literal emits those bytes), so this TU emits no .sdata2 of its
-   own, shifts no pool, and needs no home grant: the asm operand forms
-   `lbl_8036ACD8+8(r0)` / `lbl_8036ACD8(r0)` assemble to one R_PPC_EMB_SDA21
-   against the named symbol with addend, the same form the .s readers carried.
-   Under the game lib's -O4,p the single-block words land in written order and
-   the epilogue restores r0 before r31 (noschedule was measured to reverse a
-   single-save epilogue and is NOT used). Pack locals: the first-declared u64
-   lands at the higher slot (0x10), the second at 0x8.
-
-   fn_8018614C (276B) and fn_80186318 (164B) are natural C. fn_8018614C notes:
-   callee-saved colors follow declaration order from r31 down skipping r29
-   (arg0), so src is declared before node; the 0x34-byte work block is spelled
-   char work[0x44] because a struct local of that shape is frame-rounded to
-   0x50 (frame 0x70) while the array keeps the DOL's 0x44 (frame 0x60, saves
-   0x50-0x5c); the fn_80052B30(3) result puns through (unsigned char*)&v for
-   the DOL's stw + lbz/stb byte chain. */
 
 extern float lbl_8036ACD8;
 extern char lbl_80278E24[];

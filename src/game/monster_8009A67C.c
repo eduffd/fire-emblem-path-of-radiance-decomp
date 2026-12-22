@@ -1,25 +1,3 @@
-/* game/monster_8009A67C.s whole-unit conversion (wave-4 lane d50-w4c).
-   .text 0x8009A67C-0x8009E574, 14 fns / 16120B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c /
-   debug_800A5D1C.c wave-2 precedents, monster_8015BAA8.c wave-3 exemplar)
-   transcribed verbatim from the DOL slice in written DOL order: prologue,
-   body, epilogue, blr -- the scheduler never runs over asm-function bodies,
-   so no scheduling or register-allocation product can drift.
-
-   The three census-indirect sites carry no table payload: the mtctr r0 at
-   0x8009B2FC is a bdnz loop counter and the two mtctr r12/bctrl pairs
-   (0x8009BB94, 0x8009C07C) are computed function-pointer (vtable) calls;
-   all transcribe as written. Zero fn-named walls; no variant burned.
-
-   The 437 sdata2/sdata small-data reads go named-external: the dance and
-   float constants lbl_803697xx/803698xx/803699xx are defined in the landed
-   band fragments game/data_803697D0.c, data_803697F0.c, data_80369848.c,
-   data_80369850.c, data_80369908.c, data_80369910.c and data_80369918.c,
-   so this TU emits no .sdata2, shifts no pool, and needs no home grant.
-   The rodata address labels lbl_8026D3F8/404/568, lbl_802CA518,
-   lbl_80312100/C8, lbl_8032BB58, lbl_8032FF08 and lbl_80330708 resolve
-   through their landed owners (data_80267B60_rodata.s band and friends);
-   the .bss words lbl_8032FFC8/lbl_803301A8 need no definitions.*/
 
 extern void fn_800067B4(void);
 extern void fn_80007124(void);

@@ -1,25 +1,3 @@
-/* game/monster_800E8BC4.s whole-unit conversion (FIED-22 wave-58 lane Q217,
-   COORDINATION row FIED-22-Q217; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287/2327/2333 exemplars; sibling monster_800E905C.c precedent for the
-   lbl_80369F78 float scalar). 5 fns, 250 instructions, 10 labels, .text
-   0x800E8BC4-0x800E8FAC 1,000B (residual of game/monster_800C40F4.s slice).
-   Every fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation products
-   match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs, 0 lfd bias literal,
-   0 fctiwz dance pack - standing order 22 does not fire. All 3 sda21 sites are
-   lfs float reads over lbl_80369F78 (.sdata2, symbols.txt 15614, owned by
-   game/data_80369F30.c) and spell the named-external float scalar lbl_80369F78(r0)
-   (monster_800E905C.c precedent) - the TU emits no .sdata2/.sdata of its own, no
-   pool shift, no home grant. The 20 bl sites over 11 out-of-unit game fns read
-   unprototyped extern void decls. The 1 mtctr r12/bctrl pair is a register-held
-   vtable call (no table payload; row 2236 proof), transcribed free. No lis@ha/
-   addi@l pairs, no lwzu, no crset/crclr, no jumptables, no filler branches; the
-   6 psq quantizers spell numeric. All 10 .L_ labels are in-unit and spell L+
-   last-5-hex (E8xxx form; collision-free - every address shares the 0x800E prefix,
-   monster_800E905C.c convention). Label census scanned every operand identifier
-   (Q5 lesson): vocabulary is only fn_/lbl_/.L_ names, no __files-form externs. */
 
 extern void fn_800C93EC(...);
 extern void fn_800C9758(...);

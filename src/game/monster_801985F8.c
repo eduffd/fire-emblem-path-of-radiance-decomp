@@ -1,36 +1,3 @@
-/* game/monster_801985F8.s whole-unit conversion (FIED-22 wave-24 lane Q87,
-   COORDINATION row FIED-22-Q87).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 13 fns / 812 instructions /
-   43 local labels, .text 0x80198640-0x801992F0 (3,248B).
-   The unit is dance-bearing (register-op-only class): fn_80198910 carries
-   two stack-pack sites (0x80198B28-0x80198B88 and 0x80198BC4-0x80198C00,
-   each lis 0x4330 + xoris 0x8000 + stw/lfd stack pack + fsubs bias read;
-   6 fsubs total, 2 xoris 0x8000, 2 lfd bias reads, no fctiwz). Standing
-   order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain (gutil_80068550
-   row 2371 / monster_80135084 row 2370 newest): dance sites transcribe
-   verbatim. The 2 bias reads (lfd lbl_8036AEE8@sda21) spell a named-
-   external double scalar from the tree-owned sdata2 word lbl_8036AEE8
-   (data_8036AEE8.c), strtold.c row 2287 recipe, so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 48 sda21 sites spell named-external width-typed scalars from
-   symbols.txt: 28 lfs floats over lbl_8036AEA8/AEAC/AEB0/AEB4/AEB8/AEBC/
-   AEC0/AEC4/AEC8/AECC/AED0/AED4/AED8/AEDC/AEE0 (data_8036AEA0.c), 2 lfd
-   doubles lbl_8036AEE8, and 18 lwz reads of sbss int lbl_80368278 per the
-   row-2176 rule (scalar extern, no definition here). The 14 lis@ha/addi@l
-   pairs over jumptable_80296894/jumptable_802968BC (payloads tree-owned
-   in data_80295ED4.s) and lbl_8027A858/lbl_802967E0/lbl_80296810 keep
-   their @ha/@l relocs verbatim on unsigned char[] externs (rows
-   2185/2198). The 2 mtctr/bctr sites drive real jumptables and transcribe
-   free; the 1 mtctr r28 drives a counted bdnz loop; the 1 mtctr r12/bctrl
-   site is a vtable call (row 2236 precedent). The 57 bl sites over 36
-   distinct targets go extern void decls, including libc sin/strcmp/strlen;
-   no in-unit bl targets. No psq/lwzu/nops/48 00 00 04 scheduler fillers
-   (row-2334/2338 extra_cflags not needed).
-*/
 
 extern void fn_8001B9F4(...);
 extern void fn_800558D8(...);

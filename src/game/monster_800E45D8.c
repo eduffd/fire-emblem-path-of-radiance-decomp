@@ -1,34 +1,3 @@
-/* game/monster_800E45D8.s whole-unit conversion (FIED-22-Q184 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 4 fns
-   (fn_800E45EC 0x9C / fn_800E4688 0x348 / fn_800E49D0 0xA8 / fn_800E4A78
-   0xCC), 342 instructions, 11 .L_ labels, .text 0x800E45EC-0x800E4B44
-   1,368B. The unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals); standing order 22 dissolved per the
-   lane context, not engaged. The 2 lfs sda21 reads (lbl_80369F3C/
-   lbl_80369F40) type float per symbols.txt data:float and read named-
-   external through the tree-owned data_80369F30.c words (Q55/Q56
-   correction; the recipe's lbl_8036A1E8 site is the same shape), so this
-   TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 12 far-global lis@ha/addi@l pairs keep their relocs
-   verbatim on unsigned char[] array externs (rows 2185/2198):
-   lbl_80271FC0 x9, lbl_8028E090 x1, lbl_8028E148 x2. The 36 bl sites
-   over 19 distinct externs (18 fn_ + strlen) go extern void decls. The
-   3 mtctr/bctrl vtable-call pairs transcribe free (row 2236;
-   monster_80122DFC.c precedent). The fn_800E4A78 float body (3 lfs
-   field reads, 5 fneg, 2 fdivs, 4 stfs, stfd/lfd/psq_st/psq_l
-   stack-packs)
-   transcribes verbatim as register ops with numeric psq quantizers (row
-   2175); the mr./extsh./add. record forms transcribe verbatim. The
-   fn_800E49D0 integer body (mulhw/mullw/srwi/srawi/clrlwi over the
-   0x5555/0x8081 magic constants) transcribes verbatim. Zero lwzu, zero
-   li-to-label sites, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). All 11 .L_
-   branch labels spell L + last-5-hex (Le463c..Le4a64, collision-free:
-   single 0x800E____ window). */
 
 extern void fn_80067440(...);
 extern void fn_80067478(...);

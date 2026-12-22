@@ -1,31 +1,3 @@
-/* game/monster_800E905C.s whole-unit conversion (FIED-22 wave-43 lane Q155,
-   COORDINATION row FIED-22-Q155; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars; Q153 monster_800EC2E0.c / autoproc_80056B0C.c precedents).
-   3 fns, 604 instructions, 8 labels, .text 0x800E905C-0x800E99CC 2,416B
-   (residual of game/monster_800C40F4.s after the fn_800E99CC slice left;
-   row 1595 w33b honest negative superseded by whole-unit transcription).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs, 0 lfd, 0 psq,
-   0 crset/crclr, 0 lwzu, 0 filler branches (48 00 00 04), 0 b-to-next -
-   standing order 22 does not fire; default flags. All 13 sda21 sites are
-   lfs float reads over lbl_80369F78/84/88/8C (.sdata2, symbols.txt
-   15614-15619) and spell named-external float scalars sym(r0) defined in
-   game/data_80369F30.c (autoproc_80056B0C.c precedent) - the TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 77
-   bl sites: 71 over 16 out-of-unit game fns plus strlen x6, all read
-   unprototyped extern void decls. The 4 mtctr/bctrl pairs are register-
-   held vtable calls (no table payload; row 2236 wave-3d proof), transcribed
-   free. The 2 fn-address lis@ha/addi@l pairs (fn_800C9A60, fn_800E99CC)
-   read extern void decls; the lbl_80272470 (rodata string table) and
-   lbl_8028E2B0 (.data) lis@ha/addi@l pairs keep their relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198). All 8 .L_ labels are
-   in-unit and spell L+last-5-hex (E9xxx form; collision-free - every address
-   shares the 0x800E prefix, autoproc_80056B0C.c convention). Label census
-   scanned every operand identifier (Q5 lesson): vocabulary is only fn_/
-   lbl_/.L_ names and strlen, no __files-form externs. */
 
 
 extern void fn_80067FE8(...);

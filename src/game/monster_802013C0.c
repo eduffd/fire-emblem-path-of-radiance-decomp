@@ -1,20 +1,3 @@
-/* game/monster_802013C0.s whole-unit conversion (lane FIED-22-Q340).
-   Single fn fn_802013C0 (372B, .text 0x802013C0-0x80201534, 93 insns),
-   carved from game/monster_80201174.s in FIED-13 (rows 2039-2041).
-   Dance-free census (0 fsubs, no float ops): standing order 22 dissolves;
-   every instruction transcribed verbatim from the DOL slice in written
-   DOL order, prologue/epilogue/blr included (row-997 nofralloc mechanism,
-   recipe row 2206 / commit 83c9b199). The 4 sda21 byte sites
-   (lbl_8036844C/lbl_8036844D, .sbss 0x1 data:byte) read/write through
-   extern char scalars in plain (r0) form (monster_800832C0.c precedent,
-   Q59/Q75), so this TU emits no .sdata2/.sdata of its own. The 5
-   lis@ha/addi@l pairs (lbl_80339348 x2, lbl_80339354 x2, lbl_802820B8 x2,
-   lbl_8029B798, lbl_8029B864) read extern unsigned char arrays (rows
-   2185/2198). The 2 mtctr/bctrl vtable call sites transcribe free (row
-   2236). The 6 bl sites read extern decls (OSGetEuRgb60Mode is the SDK
-   u32 OSGetEuRgb60Mode(void) of include/dolphin/os/OSRtc.h). Zero addic.
-   reloc sites (Q283 wall clean), zero lwzu/psq, zero scheduler fillers:
-   default flags. */
 
 extern unsigned int OSGetEuRgb60Mode(void);
 extern void fn_80024398(...);

@@ -1,35 +1,3 @@
-/* game/monster_800832C0.s whole-unit conversion (FIED-22 wave-15 lane Q53).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2327/2329 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 5 fns, .text
-   0x800832C0-0x800852BC 8,188B (2,047 instructions; the head slice fn_80083278
-   lives in monster_8007DAC4_fn_80083278.c and the tail band fn_800852BC-
-   fn_8008532C in 800852BC_band.c). The dance sites (20 lis 0x4330 /
-   6 xoris 0x8000 stack-packs, 47 fsubs, 78 fctiwz) are register ops and
-   transcribe verbatim; their bias reads lbl_80369440 (x16 lfd) and the
-   lbl_80369468+8 anchor (x4 lfd) spell named-external scalars (words
-   tree-owned by data_803693F8.c, strtold.c row-2287 recipe), so this TU
-   emits no .sdata2/.sdata of its own and needs no home grant (standing-
-   order-22 dissolution per the Q4/Q8/Q48-Q52 precedent, rows 2195/2232/
-   2327/2329). All 258 sda21 sites go named-external: the 66 lfs floats
-   lbl_80369418-80369664 (217 sites), the 16 lwz word lbl_803674F4 typed
-   int, the lbz/stb byte lbl_803674B8 typed char, the sth/li short
-   lbl_803674BC (2 li-immediate sites spell la r4, lbl_803674BC, row-2185
-   scalar-extern form) and the 20 lfd doubles/anchors (rows 2175/2185/
-   2195). The 35 far-global lis@ha/addi@l pairs (lbl_8026C86C x33 +
-   lbl_802F0308 + lbl_80330708) keep their relocs verbatim on array
-   externs (rows 2185/2198); the 2 fn-address pairs (fn_800852BC/
-   fn_8008532C, defined in 800852BC_band.c) read extern void decls. The 36
-   crset cr1eq sites spell creqv 6, 6, 6 (row 2175 / monster_80130950.c
-   precedent). The 356 bl sites (68 distinct fn_ targets; the 3 in-unit
-   fn_800832C0/fn_80083DC0/fn_80083E34 declare extern and define asm in
-   the same TU, btlanm_8004C148_band.c precedent) go extern void decls.
-   The 38 psq operands spell numeric quantizers (qr0 -> 0). All 24 .L_
-   branch labels become Lxxxxx local labels (last-5-hex, collision-free
-   and single-fn-scoped verified).
-*/
 
 extern void fn_80007340(...);
 extern void fn_800075D8(...);

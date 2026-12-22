@@ -1,19 +1,3 @@
-/* game/fn_8019D51C.s whole-unit conversion (lane FIED-22-Q324,
-   COORDINATION row FIED-22-Q324).
-   1 fn, .text 0x8019D51C-0x8019D6C8 428B / 107 insns (carved from
-   game/monster_8019D068.s). The wave-15 naive-C register-assignment wall
-   (row 977: both lbl_802CA518 table lookups land base->r3 byte->r4) is
-   bypassed by this register-asm transcription (recipe 83c9b199).
-   Dance-free per census (0 fsubs): every register instruction transcribes
-   verbatim. The two lis@ha/addi@l pairs read extern unsigned char
-   lbl_802CA518[] (.bss, rows 2185/2198); the 9 bl sites over 8
-   out-of-unit targets go extern void decls (strcpy unprototyped per
-   Q251/Q253/Q263 precedent; fn_80097740/fn_80097AB4 are registered asm
-   units monster_80097740.s/monster_80097AB4.s, resolved at link). Zero
-   sda21, zero crset/crclr, zero mtctr/bctrl, zero scheduler fillers,
-   zero addic. reloc sites (Q283 wall check clean); the TU emits no
-   .sdata/.sdata2 of its own. All 12 .L_ branch labels become Lxxxxx
-   local labels (last-5-hex). */
 
 extern void fn_8000C070(...);
 extern void fn_80050BA8(...);

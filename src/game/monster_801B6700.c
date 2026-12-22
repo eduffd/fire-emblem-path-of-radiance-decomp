@@ -1,35 +1,3 @@
-/* game/monster_801B6700.s whole-unit conversion (FIED-22 wave-18 lane
-   fied22-q69, COORDINATION row FIED-22-Q69).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe ref 83c9b199 monster_801181F8; rows 2175/2185/2186/2195/2198
-   exemplars) transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products match by
-   construction. 19 fns, 1,082 instructions, 90 local .L_ labels (L+last-5-
-   hex), .text 0x801B6700-0x801B77E8. The unit is dance-bearing (1 xoris
-   0x8000, 2 lis 0x4330 stack-packs, 2 fsubs, 1 fctiwz, 1 stfd; 4 lfd = 2
-   sda21 bias + 2 stack restores) but every dance site is a register op, so
-   standing order 22 dissolves per the Q4/Q8/Q48-Q65 precedent chain: dance
-   sites transcribe verbatim. The 2 lfd bias reads (lbl_8036B1C8 /
-   lbl_8036B1D0, sdata2 doubles owned tree-side by data_8036AFE8.c) spell
-   named-external double scalars (strtold.c row 2287 recipe); this TU emits
-   no .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   20 lfs float reads over 14 sdata2 words (lbl_8036B1B8-B204) go
-   named-external float scalars typed from symbols.txt. The 12 crclr cr1eq
-   sites spell crxor 6, 6, 6; the 6 mtctr sites drive counted bdnz loops and
-   transcribe free (row 2236 precedent). The 7 far array labels
-   (lbl_8027C248 x2 / lbl_8027C370 x26 / lbl_802B14E4 x2 / lbl_802CA264 x7 /
-   lbl_802CA518 x1 / lbl_8032BB58 x1 / lbl_80330EAC x7) keep their
-   lis@ha/addi@l relocs verbatim on unsigned char array externs (rows
-   2185/2198); the 12 fn-address lis@ha/addi@l pairs (11 in-unit + fn_801B7818
-   out-of-unit) read extern void decls (monster_8009A67C.c precedent). The
-   2 bl strcmp sites read extern void strcmp(...) (btlanm_8003A1E0.c
-   precedent). The 14 lhax + 9 lbzx indexed loads, the lmw/stmw pair and all
-   other ops pass through verbatim. Zero indirect sites (no bctrl/bctr/
-   jumptables), zero b-to-next scheduler fillers and zero b-to-blr sites, so
-   the row-2334 mwcc -O4 peephole wall is not hit (Q64 row 2348 precedent:
-   default flags, no extra_cflags).
-*/
 
 extern void fn_800056CC(...);
 extern void fn_800075D8(...);

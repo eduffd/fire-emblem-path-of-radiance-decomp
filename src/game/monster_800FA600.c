@@ -1,23 +1,3 @@
-/* game/monster_800FA600.s whole-unit asm-to-C conversion (FIED-22 wave-65 lane Q244).
-   4 fns fn_800FA600/fn_800FA6CC/fn_800FA778/fn_800FA844, 188 insns,
-   .text 0x800FA600-0x800FA8F0 (752B; residual slice of the monster_800F9E90 carve),
-   one nofralloc register-asm TU transcribed verbatim in DOL order (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars). Row 1169's naive-C wall (the 3-way callback
-   select scheduling differently under five spellings) dissolves here: the scheduler never
-   runs over asm-function bodies, so the DOL order transcribes byte-exact by construction.
-   Dance-free census (0 fsubs, 0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs):
-   every instruction is a register op, transcribed verbatim. The 8 sda21 sites:
-   the lwz reads of tree-owned .sbss words lbl_803678F4 (x4) / lbl_803678F8 (x4)
-   spell named-external int scalars in plain (r0) form (Q240 monster_801CFDD4_mid /
-   autoproc_80056B0C precedent, typed by load width). The callback-select fn-address
-   lis@ha/addi@l pairs (fn_800FB5C8/fn_800FB548/fn_800FB494) read extern void decls
-   (monster_8009A67C/recipe precedent); the lbl_8032B3C0 flag-set pairs transcribe
-   verbatim over extern char[] (monster_800F2E70 precedent; data:byte -> char).
-   The 20 local labels spell L+last-5-hex.
-   No scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall not hit,
-   -opt level=0 not needed). The TU emits no .sdata2 of its own, shifts no pool,
-   needs no home grant. splits.txt + configure.py rename .s->.c, ranges untouched.
-*/
 
 extern void fn_8000CEE4(...);
 extern void fn_800FB494(...);

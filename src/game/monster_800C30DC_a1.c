@@ -1,18 +1,3 @@
-/* game/monster_800C30DC_a1.s whole-unit conversion (lane FIED-22-Q345).
-   Single fn fn_800C3468 (348B, .text 0x800C3468-0x800C35C4, 87 insns),
-   carved from game/monster_800C30DC.s in FIED-13 (rows 2049-2057; fn_800C35C4
-   landed separately in row 2055). Dance-free census (0 fsubs, no float ops):
-   standing order 22 dissolves; every instruction transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included (row-997
-   nofralloc mechanism, recipe row 2206 / commit 83c9b199). The stmw r27 /
-   lmw r27 frame pair (0xc(r1), frame 0x20) transcribes per autoproc
-   precedent. The 2 crclr cr1eq sites spell crxor 6, 6, 6 (row 2186;
-   btlanm_80034FF0.c precedent). The 2 lis@ha/addi@l pairs (lbl_80270088 x2,
-   .rodata 0x50) read extern unsigned char arrays (rows 2185/2198). The 1
-   mtctr + bdnz loop site transcribes free (no bctrl). The 3 bl sites read
-   extern void decls (fn_8001D2C8 x1, fn_800056CC x2). Zero sda21 sites,
-   zero addic. reloc sites (Q283 wall clean), zero lwzu/psq, zero scheduler
-   fillers: default flags. */
 
 extern void fn_800056CC(...);
 extern void fn_8001D2C8(...);

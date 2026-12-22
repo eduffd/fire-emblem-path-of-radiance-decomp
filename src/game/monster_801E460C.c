@@ -1,14 +1,3 @@
-/* game/monster_801E460C.s whole-unit conversion (wave-3 lane d50-w3c):
-   .text 0x801E460C-0x801E9958, 30 fns / 21324B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c and
-   debug_800A5D1C.c v2 precedents) transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue included — the scheduler never runs
-   over asm-function bodies. All sdata2/sdata reads go named-external
-   (R_PPC_EMB_SDA21 against the defined symbol, byte-identical to the .s
-   @sda21 form; no .sdata2 emitted, no pool shift, no home grant); the
-   sbss/bss flag words read named-external with no definitions needed; the
-   bctrl site in fn_801E9864 is a runtime vtable call (r12 loaded from the
-   object), no jumptable payload, transcribed verbatim. */
 
 
 extern void GXSetScissor(...);

@@ -1,24 +1,3 @@
-/* game/monster_800A0828.s whole-unit conversion (FIED-22 wave-71 lane Q267).
-   3 fns fn_800A0828/fn_800A08FC/fn_800A09B8, 640B .text 0x800A0828-0x800A0AA8
-   (160 insns, 10 .L_ labels) -- whole-unit nofralloc register-asm transcription
-   verbatim in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the scheduler never
-   runs over asm-function bodies. Dance-free per census (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals; the 6 lfd and 6 lfs
-   are stack/extern-array reads): every instruction is a register op, standing
-   order 22 dissolves per the lane brief (Q4/Q8/Q48-Q76 chain). The 12
-   psq_st/psq_l sites spell quantizers numeric 0 (row 2175;
-   autoproc_80055C74.c precedent). The 6 lis@ha/addi@l pairs: lbl_80330708 x3
-   (.bss 0x578) + lbl_8026D8D8 x3 (.rodata string) keep their relocs verbatim
-   on extern unsigned char[] externs (rows 2185/2198). The 16 bl sites over 6
-   out-of-unit targets (fn_80040844 x4, fn_8004721C x3, fn_80049D6C x3,
-   fn_80049D58 x3, fn_800498A4 x2, fn_80044450 x1) read extern void decls.
-   Zero sda21, zero crset/crclr, zero mtctr/bctrl, zero stmw/lmw, zero lwzu,
-   zero scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall not
-   hit; default flags, no -opt level=0). All 10 .L_ branch labels spell
-   L+last-5-hex, collision-free within the unit. The TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. splits.txt
-   + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_80040844(...);
 extern void fn_80044450(...);

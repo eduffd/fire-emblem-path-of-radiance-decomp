@@ -1,34 +1,3 @@
-/* game/monster_801C7FE8.s whole-unit conversion (FIED-22-Q122 lane,
-   COORDINATION row FIED-22-Q122). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. Census: 9 fns, 1479 instructions, 69 .L_ labels,
-   .text 0x801C7FE8-0x801C9704, 5,916B. The unit is dance-bearing (19
-   xoris 0x8000, 11 lis 0x4330 stack-packs, 27 fsubs / 1 fadds / 3 fmuls /
-   2 fmadds / 2 fdivs / 7 fctiwz / 2 fmr) but every dance site is a
-   register op and transcribes verbatim; standing order 22 does not fire
-   (Q4/Q8/Q48-Q76 precedent chain; Q118 btlanm_80040844, Q120
-   debug_800A7EC4, Q121 monster_80183F30), and no .s band is carved. The
-   22 sda21 labels (139 references) go named-external width-typed
-   scalars from symbols.txt: byte accesses type char (Q59/Q75
-   byte->char), 2byte accesses type short, 4byte accesses type int, the
-   31 lfs reads type float and the 11 lfd reads type double
-   (lbl_8036B488/B490). The tree-owned .sdata2 words live in
-   data_8036B3E0.c, so this TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant (strtold.c row 2287 recipe; Q55/Q56
-   lfd@sda21 dissolution). The 10 far-global lis@ha/addi@l labels keep their
-   relocs verbatim on unsigned char[] array externs (rows 2185/2198), and
-   the fn_801C8E84 fn-address pair reads an extern void decl (row 2175
-   precedent; also defined later in this TU). The 127 bl sites (39 distinct
-   targets) read extern void decls. The 18 mtctr r12 + bctrl indirect
-   sites and the 2 counted bdnz loops (mtctr r3) transpose free. The
-   7 crclr cr1eq sites spell crxor 6, 6, 6; the 2 psq qr0 quantizers spell
-   numeric 0 (btlanm_80047B00.c precedent); zero filler branches (row
-   2334/2338 census), zero lwzu, zero li-immediate sda21 sites, zero
-   in-unit bl targets. All 69 .L_ branch labels spell L + last-5-hex
-   (unique in this 0x801Cxxxx range). */
 
 extern void GXCopyDisp(...);
 extern void GXGetTexObjHeight(...);

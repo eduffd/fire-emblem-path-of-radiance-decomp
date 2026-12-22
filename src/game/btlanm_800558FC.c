@@ -1,30 +1,3 @@
-/* game/btlanm_800558FC.s whole-unit conversion (FIED-22 wave-83 lane Q315,
-   COORDINATION row FIED-22-Q315).
-   Every fn is a nofralloc register-asm function (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. 1 fn, .text 0x800558FC-0x80055AC0 452B /
-   113 instrs (sliced from game/btlanm_80053F68.s; the fn_800558D8 head and
-   the fn_80055AC0/fn_80055B0C/fn_80055B64/fn_80055BE0/fn_80055C34 tails
-   live in their own TUs, rows 486/490/494/495/501/506). Dance-free per
-   census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   reads), so standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent
-   chain: every register op transcribes verbatim. The 10 lwz sda21 reads
-   spell named-external int scalars lbl_80369058..lbl_8036907C (tree-owned
-   .sdata2 words in game/data_80368F98.c; the extern-int-on-u8[4]-defined-
-   word form is the btlanm_80040844.c/autoproc_80058910.c precedent), so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool and needs no
-   home grant. The jumptable_80285ACC lis@ha/addi@l pair spells the
-   tree-owned .data array extern verbatim (payload in
-   game/data_802832E0_tail.s; Q41 lane precedent) and the mtctr r0/bctr
-   dispatch transcribes free - row 1625's w46a naive-C switch flip parked
-   at the .data alignment wall because mwcc homes every C TU .data fragment
-   at align 8; a nofralloc asm TU emits no .data fragment at all. Zero bl
-   sites, zero crclr/crset, zero stmw/lmw, zero lwzu/psq/addic/float sites
-   and zero b-to-next scheduler fillers (48 00 00 04), so default flags and
-   no extra_cflags. The single .L_ branch label .L_80055AB4 becomes local
-   label L55ab4 (last-5-hex lowercase). */
 
 extern char jumptable_80285ACC[];
 extern int lbl_80369058;

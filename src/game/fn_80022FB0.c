@@ -1,5 +1,3 @@
-/* fn_80022FB0 (20B) tail carve of game/item_8001FC40.s (wave-2 lane d50-w2b).
-   Whole-body asm-block transcription: clrlwi+slwi+add+mr, frame 0. */
 
 int fn_80022FB0(int arg0) {
     asm {

@@ -1,26 +1,3 @@
-/* game/monster_80170058.s whole-unit conversion (wave-7 lane d50-w7d).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The 27 fns' 30 mtctr r12/bctrl sites are
-   computed function-pointer (vtable) calls with no table payload and
-   transcribe as written (wave-3d proof). The 12 small-data reloc loads (the
-   lone lwzu lbl_802EF4C8@l(r3) plus 11 lwz lbl@l(rX)) spell the @l form
-   verbatim on array externs (row 2198 correction). The 46 sda21 dance
-   reads go named-external scalars typed from symbols.txt: the .sdata2 dance
-   words lbl_8036AB60/68/6C/70/78 are defined in the landed fragment
-   game/data_8036A9A0.c and lbl_80368DC4 in game/data_80368DB8.c; the .sbss
-   words lbl_80368138/13C/144/148, lbl_80367110, lbl_80367240 go
-   named-external scalars with no definitions (row 2176). The 39
-   far-global lis/addi @ha/@l pairs and lwz @l(rX) loads read
-   lbl_80278080/lbl_8028459C etc. named-external arrays owned by the
-   tree-owned bands data_80267B60_rodata.s / data_802832E0_head2.s /
-   data_8028F2D0.s; the .bss words (lbl_802CA264, lbl_802EF4C8,
-   lbl_803200AC, lbl_80330D68, lbl_80330EAC) need no definitions. This TU
-   emits no .sdata2/.sdata/.data of its own, shifts no pool, needs no home
-   grant.
-*/
 
 extern void fn_8000A420(...);
 extern void fn_8000C070(...);

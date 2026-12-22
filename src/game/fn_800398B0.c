@@ -1,34 +1,3 @@
-/* game/fn_800398B0.s whole-unit conversion (FIED-22 wave-45 lane Q164;
-   recipe 83c9b199; same-band precedent btlanm_8003A1E0.c; rows
-   2175/2185/2198). 1 fn, 493 instructions, 75 labels, .text
-   0x800398B0-0x8003A064 (1,972B) - the registered asm residual after the
-   btlanm_800386B0 head/tail slices (row 395 park history; rows 366/608
-   gate-family context). The fn is a nofralloc register-asm function
-   (ptmf.c row-199 recipe) transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction.
-   Dance-free census: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd/lfs/stfd/stfs/fadds/fmuls/fctiwz/psq, 0 @sda21 reads, 0 lbl_
-   reads - the unit holds zero float instructions and zero data-label
-   reads, so this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant; every memory operand is an r30-relative struct
-   field or a stack slot. The lone jumptable site (0x800398D4/0x800398DC
-   lis@ha/addi@l pairs + lwzx/mtctr/bctr 0x800398E0-0x800398E8):
-   jumptable_80285658 is tree-owned in data_802832E0_head2b.s (.obj
-   global, 0x28B = 10 case entries for the 0-9 switch above it) and
-   spells char-array extern verbatim (jumptable_80285680 sibling
-   precedent, btlanm_8003A1E0.c, same payload file). The 7 bl sites over
-   out-of-unit fn_ callees (fn_8003A778/AA40/AEB0/AF28/AFA0/B258,
-   fn_80105BC0) read extern void decls. The 9 48 00 00 08 branches each
-   skip the -1-case li of their fallthrough group; 0 scheduler fillers
-   (48 00 00 04), no nops, no b-to-next - the row-2334/2338 -opt
-   level=0 wall is not expected. All 75 .L_ branch labels become
-   last-5-hex local labels (collision-free verified: the 0x398B0-0x3A064
-   window does not wrap; mwcc labels are assembler-local, absent from
-   the .o symtab). Label census scanned every operand identifier (Q5
-   lesson): vocabulary is only fn_/jumptable_/.L_ names, no extern
-   char __files[]-form sites. */
 
 extern void fn_8003A778(...);
 extern void fn_8003AA40(...);

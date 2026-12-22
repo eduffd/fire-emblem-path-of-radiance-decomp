@@ -1,26 +1,3 @@
-/* game/gutil_8006EDE8.s whole-unit asm-to-C conversion (lane FIED-22-Q290).
-   .text 0x8006EDE8-0x8006F00C, 2 fns fn_8006EDE8 (0x114, 69 insns) +
-   fn_8006EEFC (0x110, 68 insns), 548B, 137 insns, 10 .L_ labels - the two
-   relative-pointer fixup loops row 1681 carved from the gutil_80069F04
-   band sweep (structurally exact but register-walled in naive C, reverted
-   to .s fragments), bypassed by whole-unit register-asm transcription per
-   the monster_801181F8.c exemplar 83c9b199. Both fns are nofralloc
-   register-asm functions (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim in written DOL
-   order, prologue/epilogue/blr included. Dance-free per census (0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq,
-   0 sda21, 0 crclr/crset, 0 mtctr/bctrl, 0 stmw/lmw, 0 lwzu/addic/float,
-   0 scheduler fillers - row-2334/2338 peephole wall not hit, default
-   flags, no -opt level=0): every instruction is a register op, transcribed
-   verbatim; standing order 22 dissolves per the lane context (Q4/Q8/Q48-
-   Q76 chain), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. Zero lbl_ data refs, zero lis@ha/addi@l
-   pairs, zero la sites - all li immediates are numeric. The 2 bl sites
-   over 2 out-of-unit targets (fn_8005C82C, fn_8005C84C) read extern void
-   decls. Label census: only fn_/.L_ names (Q5 lesson); all 10 .L_ labels
-   spell L+last-5-hex, collision-free within the unit. Zero addic. reloc
-   sites (Q283 wall check clean). splits.txt + configure.py rename
-   .s->.c, ranges untouched. */
 
 extern void fn_8005C82C(...);
 extern void fn_8005C84C(...);

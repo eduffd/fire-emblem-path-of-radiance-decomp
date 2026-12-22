@@ -1,24 +1,3 @@
-/* game/map_8002CD70.s whole-unit conversion (FIED-22 wave 58 lane Q216).
-   8 fns, .text 0x8002CFB0-0x8002D398 (1,000B / 250 insns, 11 labels,
-   sliced from game/map_8002CBDC.s; the 0x8002CD70-0x8002CFB0 head already
-   landed as map_8002CD70_band.c / map_8002CE5C_band.c / map_8002CF50_band.c).
-   Every fn is a nofralloc register-asm function (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim in written DOL
-   order, prologue/epilogue/blr included -- the scheduler never runs over
-   asm-function bodies. Dance census clean: 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd -- dance-free pool, standing order 22
-   not engaged per lane context. Zero sda21 sites; the 9 far-global
-   lbl_802EF4E0 + 1 lbl_802CA518 lis@ha/addi@l pairs keep their relocs
-   verbatim on char[] array externs (rows 2185/2198; monster_800F2E70.c
-   neighbor). The 22 bl sites over 7 targets (fn_80015610 x6 / fn_8001C0C8 /
-   fn_8002F6E8 x9 / fn_80037BBC / fn_8003CFF0 / fn_800BE968 x2 / fn_80105BC0
-   x2, all out-of-unit) read extern decls; the 2 extsb sites transcribe
-   verbatim (fn_8002D33C). Zero indirect sites (no bctrl/bctr/bdnz, no
-   jumptables), zero li-immediate label loads, zero lwzu, zero psq, zero
-   48 00 00 04 scheduler fillers (rows 2334/2338 wall not hit; default
-   flags). All 11 .L_ branch labels become L+full-address local labels.
-   The TU emits no .sdata/.sdata2/.data of its own, shifts no pool, needs
-   no home grant. */
 
 extern void fn_80015610(...);
 extern void fn_8001C0C8(...);

@@ -1,13 +1,3 @@
-/* game/monster_80164D9C.s whole-unit conversion (lane FIED-22-Q291).
-   Both fns transcribed verbatim as nofralloc register-asm (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198): DOL order, prologue/
-   epilogue/blr included. Dance-free census (0 fsubs, 0 sda21, 0
-   lis@ha/addi@l, 0 crset/crclr, 0 mtctr/bctrl, 0 lwzu/psq/addic, no
-   scheduler fillers, default flags), so no -opt level=0 and the TU
-   emits no .sdata2 of its own. The three bl sites read one out-of-unit
-   target as an extern void decl. .L_ labels spell L+last-5-hex. The
-   row-2002/2033 clamp-prologue rotation wall (fn_80164E78) falls by
-   construction: verbatim register ops, no register allocation. */
 
 extern void fn_80037BD0(...);
 

@@ -1,17 +1,3 @@
-/* game/monster_800FC678.s carve (FIED-22-Q3): fn_800FC678/6B0/CF48/CF74
-   (.text 0x800FC678-0x800FD774, 4,348B). Dance-free fns of the
-   dance-bearing unit (standing order 22): fn_800FD774 carries the
-   (float)(int) cast expansion (lis 0x4330 stack-pack + xoris 0x8000 +
-   lfd bias reads lbl_8036A0B0-B8/C0 + fsubs/fctiwz/stfd) and stays .s.
-   nofralloc register-asm transcription (rows 2175/2176/2185 recipe): every
-   fn verbatim from the DOL slice in written DOL order, prologue/epilogue/
-   blr included - the scheduler never runs over asm-function bodies. The 3
-   sda21 sites (stw/lwz/stw lbl_80367900/908, sbss 4byte words) spell
-   named-external width-typed scalars with the (r0) base kept
-   (btlanm_8004C148_band.c precedent); the 5 far labels
-   (lbl_802731D0-80330708) keep their @ha/@l relocs verbatim on array
-   externs incl. the lwzu lbl_802CA518@l(r4) (row 2198); DCZeroRange is an
-   unprototyped extern. */
 
 extern void DCZeroRange(...);
 extern void fn_80015610(...);

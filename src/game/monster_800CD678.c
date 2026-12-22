@@ -1,30 +1,3 @@
-/* game/monster_800CD678.s whole-unit conversion (FIED-22 wave-4 lane q12).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. The 2 vtable sites
-   (mtctr r12 / bctrl in fn_800CD678 + fn_800CD79C), the 1 mtctr r0 / bctr
-   computed switch jump in fn_800CE690 (bounds-checked index, lwzx via
-   jumptable_8028DB80 (.data, defined game/data_8028D40C.s) -> mtctr r0 ->
-   bctr) transcribes as written on the char[] array extern
-   (monster_8011DCDC.c precedent); the 3 counted bdnz loops transcribe free
-   (row 2236 precedent). Dance-free unit:
-   no xoris 0x8000 / lis 0x4330 / lfd bias reads; the lone lfs
-   lbl_80369DC8 and the 6 stfs stack stores transcribe verbatim. The three
-   sda21 reads spell named-external width-typed scalars (row 2175/2176):
-   lbl_80369DC8 float (sdata2, defined game/data_80369DB8.c), lbl_80367884
-   int and lbl_8036788C char (.sbss, needing no definition). The two
-   @ha/@l labels keep their relocs verbatim on array externs (row 2185):
-   lbl_802704F8 (rodata string table, game/data_80267B60_rodata.s),
-   lbl_8028DA48 and jumptable_8028DB80 (game/data_8028D40C.s).
-   fn_800CF27C's shared-constant
-   li r7, 0x80 (the row-1685 standalone-C wall) is verbatim-safe under
-   nofralloc transcription. All in-unit bl targets are backward calls
-   (callee defined earlier in the TU); no externs for them
-   (monster_800D35A4.c precedent). This TU emits no .sdata/.sdata2 of its
-   own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);

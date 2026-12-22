@@ -1,17 +1,3 @@
-/* game/monster_800BBD9C.s whole-unit conversion (FIED-22 wave-11 lane fied22-q37).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no bctrl/
-   mtctr/bctr, no jumptables) and zero FP sites: the dance census (xoris
-   0x8000 / lis 0x4330 stack-pack / lfd bias-literal / fsubs) is empty, so no
-   dance word is read and this TU emits no .sdata/.sdata2 of its own, shifts
-   no pool, needs no home grant. The three far-global labels (lbl_802B14E4
-   .bss 0x18D80, lbl_803200AC .bss 0x640, lbl_80330708 .bss 0x578) read
-   lis@ha/addi@l pairs verbatim on array externs (row 2185 rule); all 31 bl
-   targets are out-of-unit, declared extern void (...).
-*/
 
 extern void fn_80016A9C(...);
 extern void fn_80019DD0(...);

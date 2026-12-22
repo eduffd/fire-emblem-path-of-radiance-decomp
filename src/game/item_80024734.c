@@ -1,39 +1,3 @@
-/* game/item_80024734.s whole-unit conversion (FIED-22 wave-32 lane Q113).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 9 fns / 835
-   instructions / 39 local labels, .text 3,340B 0x80024734-0x80025440.
-   The unit is dance-bearing (fn_80024768 x2 + fn_80024DE4 x2 +
-   fn_80025068 x6 + fn_800251EC x4 fsubs: 13 xoris 0x8000 + 8 lis 0x4330
-   stack-packs + 8 lfd bias reads lbl_80368DB0 - the 2^52+0x80000000 dance
-   word, tree-owned u8[8] in data_80368DB0.c, read named-external - + 4 lfs
-   bias reads lbl_80368DA8/DAC + 14 dance fsubs) but every dance site is a
-   register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain: dance sites transcribe verbatim. The bias reads spell
-   named-external scalars from the tree-owned sdata2 words (strtold.c row
-   2287 recipe), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 29 sda21 sites go named-external scalars
-   typed from symbols.txt: 8 lfd doubles lbl_80368DB0 + 4 lfs floats
-   lbl_80368DA8/DAC + 14 lwz ints (lbl_80367110, lbl_80367240 x4,
-   lbl_80368D90-D9C/DA0/DA4/DC4, lbl_8036C410/C414 - sbss/sbss2, need no
-   definition, row 2176 rule) + 3 stb chars lbl_80367238/239/23A (store-
-   only, width-typed; symbols.txt byte vocabulary, Q59/Q75 fix). The 3
-   far-global lbl_ labels (lbl_80268D90 rodata, lbl_80284548 data,
-   lbl_80330D68 bss) keep their 13 lis@ha/addi@l pairs verbatim on array
-   externs (rows 2185/2198). The 56 bl sites over 22 distinct fn_ targets
-   go extern void decls. The 33 mtctr/bctrl vcall sites (fn_80024768 x13,
-   fn_80024B6C x8, fn_80024DE4 x4, fn_80025338 x3, fn_80025068 x2,
-   fn_80024734/80024D74/800251EC x1) all drive register-held vtable
-   targets and transcribe free (row 2236 precedent); no bctr/bdnz counted
-   loops, no jumptables. The 8 psq_st/psq_l save/restore sites (4 pairs:
-   f31 x2, f30 x2) keep numeric quantizers (row 2175); 0 crclr/crset
-   sites; the 0x48 00 00 04 b-to-next filler census is 0 (row-2338
-   peephole wall not hit: no -opt level=0 needed). All 39 .L_ labels are
-   defined in-unit, same-fn only, and spell L + last-5-hex (injective
-   across the 0x80024734-0x80025440 range).
-*/
 
 extern void fn_800072B0(...);
 extern void fn_800075D8(...);

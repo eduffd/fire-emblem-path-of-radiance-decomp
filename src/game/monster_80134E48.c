@@ -1,20 +1,3 @@
-/* game/monster_80134E48.s whole-unit conversion (lane FIED-22-Q326,
-   COORDINATION row FIED-22-Q326).
-   2 fns, .text 0x80134E48-0x80134FF0 424B / 106 insns (fn_80134E48 300B
-   75 insns, fn_80134F74 124B 31 insns; sliced from game/monster_8013475C.s).
-   The wave-44b park (row 1619) is bypassed by this register-asm
-   transcription (recipe 83c9b199). Dance-free per census (0 fsubs): every
-   register instruction transcribes verbatim. The 1 sda21 lfs float read
-   lbl_8036A5AC spells the named external plain (r0) form lbl_8036A5AC(r0)
-   through extern float (monster_80132A64.c precedent on the same symbol;
-   strtold.c row 2287 recipe), so this TU emits no .sdata2 of its own. The
-   7 lis@ha/addi@l pairs (lbl_8028FDB0 x2, lbl_8029180C x2, lbl_80292230
-   x2, lbl_80291794 x1) read extern unsigned char arrays (rows 2185/2198).
-   The stmw r27/lmw r27 prologue/epilogue pair transcribes per autoproc
-   precedent (autoproc_80058910.c). The 1 bl site (fn_800C428C) goes an
-   extern void decl. Zero crclr/crset, zero mtctr/bctrl, zero lwzu/psq/
-   addic, zero scheduler fillers; both .L_ branch labels become Lxxxxx
-   local labels (last-5-hex). */
 
 extern void fn_800C428C(...);
 

@@ -1,31 +1,3 @@
-/* game/monster_8014A25C_head.s whole-unit conversion (FIED-22 wave-96 lane Q368).
-   1 fn fn_8014A25C, 276B .text 0x8014A25C-0x8014A370 (69 insns, 0 .L
-   labels, 0 float insns) -- whole-unit nofralloc register-asm transcription
-   verbatim in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars; sibling
-   monster_8014A25C_fn_8014A3A8.c), so the scheduler never runs over
-   asm-function bodies. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): standing order
-   22 dissolves per the lane brief; every instruction transcribes as a
-   register op. The 3 li-immediate sda21 sites (lbl_80367B44/
-   lbl_80367B60/lbl_80367B34) spell la rX, LBL (row 2185;
-   monster_801620BC.c 163-site precedent; scalar extern emits the
-   whole-word EMB_SDA21 the MW linker resolves to addi rX, r13). The 17
-   sda21 store sites drop the @sda21 suffix to named-external int scalars
-   in plain (r0) form (monster_801620BC.c lbl_803680C0 /
-   monster_8007DAC4.c lbl_803674D4 precedent). The 18 lis@ha/addi@l pairs
-   over .data arrays keep their @ha/@l relocs verbatim on extern unsigned
-   char[] externs (rows 2185/2198; sibling
-   monster_8014A25C_fn_8014A3A8.c precedent). The stmw/lmw
-   prologue/epilogue pair transcribes verbatim (autoproc precedent). Zero
-   bl sites, zero mtctr/bctrl, zero crset/crclr, zero lwzu/psq/addic, zero
-   scheduler fillers (default flags, no -opt level=0). The 4B .ctors entry
-   at 0x80267AF4 leaves the asm domain for the __declspec(section
-   ".ctors") TInitFunc idiom with the explicit (TInitFunc) cast the
-   unprototyped asm designator needs (monster_801E9D68.c:982-983
-   precedent). The TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. splits.txt + configure.py rename .s->.c, ranges
-   untouched. */
 
 extern unsigned char lbl_802845E8[];
 extern unsigned char lbl_80292808[];

@@ -1,12 +1,3 @@
-/* game/monster_8007DAC4.s whole-unit conversion (wave-4 lane d50-w4a).
-   .text 0x8007DAC4-0x80083278, 18 fns / 22452B. Every fn is a nofralloc
-   register-asm function (rows 2175/2176/2185 recipe) transcribed verbatim
-   from the DOL slice in written DOL order: prologue, body, epilogue, blr.
-   The scheduler never runs over asm-function bodies, so the six fn rows
-   walled under natural C (register-map, entry-guard, dance-cast classes)
-   get no chance to resurface. All sda21 reads go named-external through
-   tree definitions or their nearest defined anchor; the TU emits no
-   .sdata2, shifts no pool, needs no home grant. */
 
 extern void cos(...);
 extern void sin(...);

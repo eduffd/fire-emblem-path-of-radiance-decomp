@@ -1,21 +1,3 @@
-/* game/monster_8009F0BC.s whole-unit conversion (FIED-22 wave-46 lane Q166,
-   COORDINATION row FIED-22-Q166; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars). 1 fn, 488 instructions, .text 0x8009F0BC-0x8009F85C
-   (1,952B), .ctors 0x80267ABC-0x80267AC0 (4B) emitted through
-   __declspec(section ".ctors"). Every fn is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included. Dance census clean: 0 xoris 0x8000, 0 lis
-   0x4330, 0 lfd/fsubs/stfs/stfd, 0 float ops, 0 crclr/psq/mtctr/bctrl, no
-   jumptables, no branches/labels. The 24 li-immediate sda21 sites spell
-   la rX, LBL (row 2185); all 138 sda21 memory ops (137 stw + 1 lwz) are
-   32-bit int scalars spelled named-external with the @sda21 suffix
-   dropped, so this TU emits no .sdata/.sdata2 of its own (row 2287). The
-   far-global lis@ha/addi@l
-   pairs keep their relocs verbatim on unsigned char[] externs (rows
-   2185/2198), including the two fn-address pairs read through extern void
-   decls (monster_801181F8.c precedent). No 48 00 00 04 scheduler fillers,
-   so default flags.
-*/
 
 extern void fn_800A3964(...);
 extern void fn_800A3980(...);

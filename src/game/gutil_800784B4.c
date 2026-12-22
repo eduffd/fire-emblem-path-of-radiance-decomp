@@ -1,24 +1,3 @@
-/* game/gutil_800784B4.s whole-unit conversion (FIED-22 wave-94 lane Q359).
-   1 fn fn_800784B4, 304B .text 0x800784B4-0x800785E4 (76 insns, 7 .L_
-   labels) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars; gutil_800786AC.c wave-73
-   sibling on the same symbols), so the scheduler never runs over
-   asm-function bodies. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op, standing order 22 dissolves per the
-   lane brief (Q4/Q8/Q48-Q76 chain). The 4 lis@ha/addi@l pairs on
-   lbl_802EF4C8 (.bss 0x18) and the lis@ha + lwz lbl_802EF4E0@l(r3)
-   read on lbl_802EF4E0 (.bss 0x7D8) keep their relocs verbatim on
-   extern unsigned char[] externs (rows 2185/2198; gutil_800786AC.c
-   sibling precedent). The 5 bl sites over 5 out-of-unit targets
-   (fn_8001CB64, fn_8002C034, fn_80037BBC, fn_8009339C, fn_80105BC0)
-   read extern void decls. Zero sda21, zero crset/crclr, zero mtctr/
-   bctrl, zero stmw/lmw, zero lwzu, zero addic. reloc sites (Q283 wall
-   clean), zero scheduler fillers (default flags, no -opt level=0). All
-   7 .L_ labels spell L+last-5-hex, collision-free within the unit.
-   The TU emits no .sdata2/.sdata of its own, shifts no pool, needs no
-   home grant. splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_8001CB64(...);
 extern void fn_8002C034(...);

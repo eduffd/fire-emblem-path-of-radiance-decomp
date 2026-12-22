@@ -1,18 +1,3 @@
-/* game/monster_800EB288.s whole-unit conversion (lane FIED-22-Q251).
-   .text 0x800EB288-0x800EB558, 5 fns / 720B (0x2D0), 180 insns. Every fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; monster_801181F8.c
-   exemplar 83c9b199) transcribed verbatim from the DOL slice in written DOL
-   order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies. Dance-free per census (0 fsubs, zero sda21 reads, no
-   xoris 0x8000 / lis 0x4330 stack-pack / lfd bias-literal sites): every
-   register/float site stays a register op, so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. The 12 lis@ha/addi@l pairs
-   read ARRAY externs (lbl_80320C20 x8 .bss, lbl_802725D8 x1 .rodata;
-   monster_8018DB10.c row-2175 rule); the fn_800EB80C x2 / fn_800EB7E4 x1
-   fn-address pairs read extern void decls (Q244/Q246 precedent). Zero
-   crclr/crset, zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq, zero scheduler
-   fillers (default flags, no -opt level=0). Label census: only fn_/lbl_/.L_
-   names; .L_ labels spell L+last-5-hex. */
 
 extern void CARDCheckAsync(...);
 extern void CARDMountAsync(...);

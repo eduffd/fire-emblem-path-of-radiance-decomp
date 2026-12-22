@@ -1,20 +1,3 @@
-/* game/monster_800E43EC.s whole-unit asm-to-C conversion (FIED-22 wave-81 lane Q307).
-   3 fns fn_800E43EC (104B) + fn_800E4454 (252B) + fn_800E4550 (124B), 120 insns,
-   .text 0x800E43EC-0x800E45CC (480B; w11-l13 park at the r12-chained vtbl-temp
-   allocation class, row 1410, bypassed by whole-unit register-asm transcription),
-   one nofralloc register-asm TU transcribed verbatim in DOL order (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars). Dance-free census (0 fsubs, 0 lfd,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs; 0 addic reloc sites, Q283 wall clean):
-   every instruction is a register op, transcribed verbatim. The 3 mtctr/bctrl
-   vtable call sites transcribe free (row 2236); the stmw/lmw prologue/epilogue
-   pair transcribes per autoproc precedent. The 5 bl sites over 5 out-of-unit
-   targets (fn_800DF6DC, fn_800C9400, fn_800C9A60, fn_800C42D8, fn_800E01C8) are
-   extern void decls. Zero lbl_ data refs, zero sda21, zero lis@ha/addi@l pairs,
-   zero crclr/crset, zero lwzu/psq/addic/float. The 16 local .L_ labels spell
-   L+last-5-hex lowercased. No scheduler fillers (48 00 00 04 absent; row-2334/2338
-   peephole wall not hit, -opt level=0 not needed). splits.txt + configure.py
-   rename .s->.c, ranges untouched.
-*/
 
 extern void fn_800C42D8(...);
 extern void fn_800C9400(...);

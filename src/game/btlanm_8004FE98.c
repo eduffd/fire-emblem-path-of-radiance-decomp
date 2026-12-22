@@ -1,31 +1,3 @@
-/* game/btlanm_8004FE98.s whole-unit conversion (lane fied22-q40).
-   .text 0x8004FE98-0x80050BA8, 6 fns / 3344B (fn_8004FE98 0x3D0 /
-   fn_80050268 0x294 / fn_800504FC 0x1E4 / fn_800506E0 0x1E4 /
-   fn_800508C4 0x1F4 / fn_80050AB8 0xF0; sizes per symbols.txt). Every fn is
-   a nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2176/2185/2189/2211 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the scheduler
-   never runs over asm-function bodies. 836 instructions (= 3344/4), 102
-   branch labels, zero float ops, zero mtctr/bctrl/bctr, zero jumptables,
-   zero psq.
-
-   The lone sda21 read (fn_80050268 at 0x800504D4, lwz r29,
-   lbl_80366DC8@sda21(r0)) goes named-external as a scalar extern:
-   lbl_80366DC8 is the undefined .sdata word in the unclaimed
-   0x80366DA0-0x803670D8 gap; the row-2211 retirement holds (an undefined
-   .sdata word needs no tree definition; monster_800F2E70.c reads lbl_80366E6C
-   in the same gap as a bare scalar extern, all green), and same-family
-   precedent btlanm_8004C148.c:56/392 spells it exactly so (extern int +
-   lbl_80366DC8(r0)). All 43 lis@ha/addi@l pairs spell verbatim on the .rodata
-   string extern lbl_8026AB18 (char[], family spelling; defined as the "-"
-   string at data_80267B60_rodata.s:3621). The 43 displacement addis are
-   exactly 7x0x52 + 18x0x53 + 6x0x5F + 6x0x64 + 6x0x67, indexing packed
-   sibling strings in the same band's lbl_8026AB35 object (verified against
-   its .4byte words: empty string, "AID_DUMMY_N", "%s%s", "%s", a Shift-JIS
-   message). 18 crclr cr1eq spell crxor 6,6,6; 102 .L_ branch labels
-   drop the dot-underscore (family form L8004FECC, btlanm_8004FA88_band.c
-   precedent). The TU emits no .sdata/.sdata2 of its own, shifts no pool,
-   needs no home grant. */
 
 extern void btlanm_tex_path(...);
 extern void fn_800056A0(...);

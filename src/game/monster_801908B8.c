@@ -1,31 +1,4 @@
-/* game/monster_801908B8.s whole-unit conversion (FIED-22 wave-48 lane Q174,
-   COORDINATION row FIED-22-Q174; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2334/2338 exemplars).
-   9 fns, 407 instructions, 27 labels, .text 0x801908B8-0x80190F14 (1,628B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals; the 5 lfs
-   sda21 reads and 2 register-offset stfs transcribe verbatim as register ops
-   (standing order 22 dissolved per LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76
-   precedent chain; no .s band carved).
-   The 5 lfs sda21 references over 4 labels go named-external float scalars
-   (symbols.txt data:float) with @sda21 dropped and (r0) kept:
-   lbl_8036ADFC/AE18/AE1C/AE20, tree-defined in data_8036ADF0.c and
-   data_8036AE10.c (monster_8018DB10.c lbl_8036ADFC precedent, same pool).
-   This TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 5 lis@ha/addi@l pairs over 4 labels (lbl_8029625C, lbl_80292230,
-   lbl_8028FDB0 x1; lbl_80296298 x2) keep their relocs verbatim on unsigned
-   char[] externs (rows 2185/2198; monster_80191CFC.c lbl_8029625C precedent).
-   The 5 mtctr/bctrl vtable-call sites transcribe verbatim
-   (autoproc_80056B0C.c precedent). mr./extsh. dotted forms verbatim. Zero
-   48 00 00 04 scheduler fillers, so default flags (rows 2334/2338). The 30
-   bl sites over 18 distinct targets read extern void decls; no bl target
-   lands in-unit. All 27 .L_ branch labels spell L + last-5-hex (L908F0..
-   L90EF4, collision-free). Label census scanned every operand identifier
-   (Q5 lesson): vocabulary is only fn_/lbl_/L plus registers and hex
-   immediates, no __files-form externs. */extern void fn_80009C0C(...);
+extern void fn_80009C0C(...);
 extern void fn_8000A248(...);
 extern void fn_8000A258(...);
 extern void fn_8000CAA0(...);

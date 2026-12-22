@@ -1,18 +1,3 @@
-/* game/monster_800B1E98.s whole-unit conversion (lane FIED-22-Q205).
-   .text 0x800B1E98-0x800B22D8, 1 fn / 1,088B (0x440). The fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. The parked
-   naive-C carve of this fn (row 1945, 8B dead-counter residual) is
-   bypassed: every counter/store instruction stays verbatim. Dance
-   census: 0 fsubs -- dance-free pool; no dance site is carved to a .s
-   band. The 5 lis@ha/addi@l pairs on lbl_80317338 (.bss array) read
-   extern char decls verbatim (row 2185 rule); the 3 mtctr/bdnz counted
-   loops and the stmw/lmw save pair transcribe free; one record-form
-   clrlwi. (0x800B2234) verbatim; no bctrl, no jumptable, no lwzu, no
-   li-immediate label sites, no psq. */
 
 extern void OSDisableInterrupts(...);
 extern void OSRestoreInterrupts(...);

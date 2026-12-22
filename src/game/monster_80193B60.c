@@ -1,30 +1,3 @@
-/* game/monster_80193B60.s whole-unit conversion (FIED-22 wave-72 lane Q273).
-   4 fns fn_80193B60/fn_80193BB8/fn_80193C3C/fn_80193CFC, 608B .text
-   0x80193B60-0x80193DC0 (152 insns, 7 .L_ labels) -- whole-unit nofralloc
-   register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars), so the scheduler never runs over asm-function bodies.
-   Dance-free per census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd bias literals): the lone lfs lbl_8036AE20 reads extern float plain
-   (r0) form (strtold.c row 2287 recipe; Q55/Q56 correction -- the anchor is
-   the defined u8[4] in game/data_8036AE10.c), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 1
-   crclr cr1eq site spells crxor 6, 6, 6 (row 2175; monster_8018DB10.c
-   precedent on the identical 4C C6 31 82 word). The 1 mtctr/bctrl vtable
-   call site transcribes free (row 2236; autoproc_80056B0C.c precedent). The
-   stmw/lmw prologue/epilogue pair transcribes per autoproc precedent. The 4
-   lis@ha/addi@l pairs: lbl_80291AC8 + lbl_80292358 (.data 0x54) +
-   lbl_80279DF0 (.rodata 0x1D) keep relocs verbatim on extern unsigned
-   char[] externs (rows 2185/2198); __files reads extern char[] (Q5 lesson;
-   monster_800CA18C.c precedent). The 9 bl sites over 8 out-of-unit targets
-   (fn_800C428C x2 -- the second is the dead bl after the unconditional b at
-   0x80193DA4, the rows 1968/1969 wall classes, bypassed by verbatim
-   transcription; plus fn_8017A000, fn_80179BC8, fn_8001C5F8, fn_800C42D8,
-   fprintf, fn_8022CF78, fn_8001C690) read extern void decls. Zero lwzu,
-   zero psq, zero scheduler fillers (48 00 00 04 absent; row-2334/2338
-   peephole wall not hit; default flags, no -opt level=0). All 7 .L_ branch
-   labels spell L+last-5-hex, collision-free within the unit. splits.txt +
-   configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_8001C5F8(...);
 extern void fn_8001C690(...);

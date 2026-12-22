@@ -1,14 +1,3 @@
-/* game/monster_800F2E70.s whole-unit conversion (wave-3 lane d50-w3d).
-   Every fn is a nofralloc register-asm function (ptmf.c recipe, row 199;
-   monster_8011ABC0.c/debug_800A5D1C.c wave-2 v2 precedent) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. The ten
-   mtctr/bctrl sites are computed function-pointer calls with no table
-   payload; they transcribe as written. sdata2 constants read named-external
-   through their landed owners (data_80369F30.c, data_8036A070.c placeholder
-   home, data_8036A078.c); the .sdata words lbl_80366E68/6C read
-   named-external through dtk's auto .sdata band. */
 
 extern void fn_8000D354(void);
 extern void fn_80015320(void);

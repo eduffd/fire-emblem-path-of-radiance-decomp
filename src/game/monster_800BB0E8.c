@@ -1,27 +1,3 @@
-/* game/monster_800BB0E8.s whole-unit conversion (FIED-22 wave-41 lane Q147,
-   COORDINATION row monster_800BB0E8.s; recipe 83c9b199; rows 2175/2185/2186/
-   2195/2198/2287/2334/2338 exemplars).
-   5 fns, 715 instructions, 20 labels, .text
-   0x800BB0E8-0x800BBC14 2,860B. Every fn is a nofralloc register-asm function
-   transcribed verbatim from the DOL slice in written DOL order, prologue/
-   epilogue/blr included - the scheduler never runs over asm-function bodies,
-   so scheduling/register-allocation products match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs/fadds/fmuls/fdivs/
-   fctiwz/lfd/lfs, 0 psq, 0 lwzu, 0 li-symbol sda21, 0 crset/crclr/mtspr, 0
-   filler branches (48 00 00 04), 0 b-to-next, 0 b-to-blr. The
-   lis@ha/addi@l reloc pairs (163 @ha / 163 @l) split
-   82 on data labels (lbl_8026F728 .rodata x81, lbl_802B14E4
-   .bss x1) and 81 on fn addresses (80 distinct
-   fn targets); they keep their relocs verbatim on unsigned char[] array
-   externs (rows 2185/2198) and extern void decls (monster_8009A67C.c
-   precedent). 4 fn targets are defined in this TU
-   (row 2334 in-TU extern + asm definition precedent). The 5
-   bl targets (fn_80013AE8 x81, fn_80016BDC x4, fn_80036DE0 x4, fn_80036F5C x1, fn_80036FC4 x2) read extern void decls. All 20 .L_ labels
-   are in-unit and spell L_800Bxxxx. Label census scanned all label forms (Q5
-   miss lesson; full unit file, not a separate extern char __files[] form):
-   only fn_/lbl_/.L_, no __files-form externs. Default flags (no extra_cflags);
-   no filler branches (48 00 00 04), so no -opt level=0 override.
-*/
 
 
 extern void fn_8000CEE4(...);

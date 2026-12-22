@@ -1,22 +1,3 @@
-/* game/monster_800BDDCC.s whole-unit conversion (FIED-22 wave-46 lane Q167,
-   COORDINATION row FIED-22-Q167; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars; row 2236 mtctr/bdnz precedent; sibling Q27 monster_801EC7B8).
-   9 fns / 470 instructions / 35 labels, .text
-   0x800BDB9C-0x800BE2F4 (1,880B). Every fn is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included. Dance census clean: 0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330, 0 lfd/lfs/stfs/stfd/fadds/fmuls/fctiwz/psq; zero
-   sda21 reads, zero lwzu, zero nops, zero bctrl/bctr/jumptables, zero 48 00
-   00 04 scheduler fillers (default flags). The 7 mtctr sites drive counted
-   bdnz loops (7 sites) and transcribe free (row 2236). Label census
-   scanned every operand identifier (Q5): registers, fn_/lbl_/.L_ names only,
-   no __files-form externs. All 35 .L_ branch labels become last-5-hex local
-   labels (collision-free verified). fn_800BDB9C/fn_800BDD08 return the 0/1 sign-bit
-   extraction (neg/or/srwi r3, r0, 31; monster_8011ABC0.c fn_8011AC10
-   precedent) and take asm int; the rest asm void. The two bl targets
-   (fn_8000D598 defined in render_8000CD88.c, strcmp) read unprototyped
-   extern void decls (Q27 exemplar form).
-*/
 
 extern void fn_8000D598(...);
 extern void strcmp(...);

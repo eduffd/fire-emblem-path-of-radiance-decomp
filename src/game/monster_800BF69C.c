@@ -1,25 +1,3 @@
-/* game/monster_800BF69C.s whole-unit conversion (FIED-22 wave-7 lane
-   fied22-q22). Every fn is a nofralloc register-asm function (ptmf.c row-199
-   recipe; rows 2175/2176/2185/2189/2195/2198/2276 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Dance
-   census clean: zero xoris 0x8000 / lis 0x4330 / lfd / fsubs sites, so no
-   bias-literal dance and no .sdata2 emission (rows 2276-2277 Q17 precedent).
-   The 2 mtctr r12 / bctrl computed function-pointer sites and the 1 mtctr /
-   bdnz counted loop carry no jumptable payload and transcribe as written
-   (wave-3d proof row 2188; row 2236 bdnz precedent). The 13 far-global
-   lbl lis/addi @ha/@l pairs keep their relocs verbatim on array externs
-   (row 2185 rule; owners already land elsewhere). The 3 sda21 scalars
-   (lbl_80367110 lwz+stw, lbl_80367848 lwz+stw, lbl_8036784C lwz+stw; all
-   .sbss 4byte per symbols.txt) spell named-external int width-typed
-   (row 2175 rule; monster_801181F8.c lbl_80367110 precedent). The 4 fn
-   addresses taken as callbacks (fn_800BF87C/BFECC/C0190/C03DC, all in-unit)
-   read extern void decls with the lis@ha/addi@l pair verbatim
-   (monster_801181F8.c fn_80119738 precedent). All 32 bl targets are
-   out-of-unit extern void decls. This TU emits no .sdata/.sdata2/.data of
-   its own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_8000BCA4(...);
 extern void fn_8000BD98(...);

@@ -1,33 +1,3 @@
-/* game/monster_800D6AB4.s whole-unit conversion (FIED-22 wave-54 lane Q201).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. Census: 4 fns
-   (fn_800D6AB4 0x168 / fn_800D6C1C 0x1F0 / fn_800D6E0C 0x80 /
-   fn_800D6E8C 0x80), 278 instructions, 20 .L_ labels, .text
-   0x800D6AB4-0x800D6F0C 1,112B. The unit is dance-free (0 fsubs, 0
-   xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0
-   fctiwz/psq); standing order 22 dissolves per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 2 sda21 scalar
-   reads (lbl_80366E50 lbz x2) spell the named-external width-typed
-   scalar form lbl_80366E50(r0) on extern char (row-2185 scalar-extern
-   route, btlanm_80047B00.c exemplar), so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. The 4 far-global
-   lis@ha/addi@l pairs (__files x2 on extern char __files[] per the Q5
-   lesson, lbl_802704F8 x2 on extern unsigned char[] per the Q197
-   precedent) keep their relocs verbatim. The 12 bl sites over 6
-   externs: fn_800C42D8/fn_8022CF78/fprintf/memcpy go extern void
-   decls; fn_800D6E0C/fn_800D6E8C are intra-TU (extern decl + asm
-   definition below, gutil_8005C7C8.c precedent - forward intra-TU bl
-   is the established pattern, R_PPC_REL24 as the reference carries).
-   The stmw/lmw pair (fn_800D6AB4) transcribes verbatim as register
-   ops (Q189/Q197 precedent). The 2 crclr cr1eq sites spell crxor
-   6, 6, 6 (row-2186 route, btlanm_80034FF0.c exemplar). The 2 mr.
-   sites transcribe free. Zero lwzu, zero li-to-label sites, zero
-   mtctr/bctrl, zero crset, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). All 20
-   .L_ branch labels spell L + last-5-hex (Ld6b44..Ld6ef4,
-   collision-free: single 0x800D6___ window). */
 
 
 extern void fn_800C42D8(...);

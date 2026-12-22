@@ -1,9 +1,3 @@
-/* game/monster_80089A28.c whole-unit asm->C conversion (predicate campaign).
-   86 fn(s): fn_80089ED8, fn_80089F00, fn_80089FA8, fn_8008A290, fn_8008A32C, fn_8008A56C, fn_8008A578, fn_8008A59C, fn_8008A5AC, fn_8008A998, fn_8008AB7C, fn_8008AF9C, fn_8008B09C, fn_8008B1B0, fn_8008B2B0, fn_8008B464, fn_8008BA50, fn_8008BA80, fn_8008BBF8, fn_8008BC94, fn_8008BD90, fn_8008BE84, fn_8008BF68, fn_8008C1D8, fn_8008CD34, fn_8008CD64, fn_8008CD9C, fn_8008CDE0, fn_8008CE28, fn_8008CFB4, fn_8008D000, fn_8008D264, fn_8008D510, fn_8008D6D8, fn_8008D7EC, fn_8008D834, fn_8008D850, fn_8008D86C, fn_8008D884, fn_8008D988, fn_8008D9B8, fn_8008DA60, fn_8008DA80, fn_8008F400, fn_8008F49C, fn_8008F4BC, fn_8008FE24, fn_8008FE5C, fn_8008FFB0, fn_800900F4, fn_80090480, fn_80090688, fn_800907B8, fn_80090874, fn_80090990, fn_80090AA4, fn_80090C50, fn_80090E0C, fn_800910D8, fn_8009127C, fn_800913D4, fn_8009149C, fn_80091518, fn_800915E8, fn_800916B8, fn_80091788, fn_80091858, fn_800918B0, fn_8009197C, fn_800919D8, fn_80091A1C, fn_80091B38, fn_80091B84, fn_80091CD8, fn_80091D74, fn_80091DE0, fn_80091EF0, fn_80091F70, fn_8009204C, fn_80092198, fn_8009226C, fn_8009233C, fn_80092414, fn_80092438, fn_80092528, fn_800927EC; 8961 instructions; 333 local label(s).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void DCInvalidateRange(...);
 extern void GXBegin(...);

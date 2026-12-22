@@ -1,9 +1,3 @@
-/* src/DolphinSDK/THPMovieEngine/mov_80260F18.c whole-unit asm->C conversion.
-   1 fn(s): fn_80260F18; 63 instructions.
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 extern void fn_8025FC64(...);
 extern unsigned char jumptable_802A1E44[];
 

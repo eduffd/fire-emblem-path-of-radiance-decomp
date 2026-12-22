@@ -1,39 +1,3 @@
-/* game/monster_800C0CDC.s whole-unit conversion (FIED-22 wave 78 lane Q295).
-   1 fn fn_800C0CDC 528B, 132 insns, 0 local labels, .text
-   0x800C0CDC-0x800C0EEC (sliced from game/monster_800BE968.s per the .s
-   header; the adjacent 0x800C0EEC-0x800C0F94 band is game/monster_800C0EEC_band.c
-   per the .s tail comment; splits.txt + configure.py rename .s->.c, one TU,
-   range untouched). Whole-unit nofralloc register-asm transcription verbatim
-   in written DOL order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals - the unit carries no
-   dance sites at all, so every register/float instruction transcribes verbatim
-   as a register op. The 11 sda21 lfs float reads over 8 symbols (lbl_80369D24,
-   lbl_80369D28 x3, lbl_80369D2C/30/34/38/3C x1 each, lbl_80369D40 x2) are
-   .sdata2 data:float per symbols.txt and spell named-external float scalars
-   with @sda21 dropped and (r0) kept (strtold.c row-2287 recipe;
-   monster_800C15A8.c / monster_800C79FC.c precedent; the emitted object
-   carries the same type-109 sda21 reloc as the .s spelling, dumped from
-   build/GFEE01/obj/game/monster_800C15A8.o); the TU emits no .sdata2 of its
-   own, shifts no pool, needs no home grant. The 28 bl sites over 23
-   out-of-unit targets read extern void decls: 20 GX API sites (GXBegin,
-   GXClearVtxDesc, GXCopyTex, GXDrawDone, GXInvalidateTexAll, GXLoadPosMtxImm,
-   GXLoadTexObj, GXPixModeSync, GXSetNumChans, GXSetNumTevStages,
-   GXSetNumTexGens, GXSetTevOp, GXSetTevOrder, GXSetTexCoordGen2,
-   GXSetTexCopyDst, GXSetTexCopySrc, GXSetVtxAttrFmt x2, GXSetVtxDesc x2 -
-   unprototyped, Q255/Q267/Q259 precedent) plus fn_80067EDC x1, fn_80202024
-   x3, fn_80202300 x1, fn_80202540 x2, fn_802025C0 x1. Zero lis@ha/addi@l
-   pairs, zero crclr/crset, zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/
-   addic/float sites, zero scheduler fillers (48 00 00 04 absent; rows
-   2334/2338 peephole wall not hit, default flags, no -opt level=0). The lone
-   lis r3, 0xcc01 is a numeric immediate feeding the 20 stfs -0x8000(r3)
-   stores (negative displacements verbatim, autoproc_800566D4.c /
-   btlanm_80051564.c precedent), not a label site. Label census (Q5 lesson):
-   every non-lbl_ operand identifier scanned - the vocabulary is only GX* and
-   fn_ names (all declared extern), no jumptable_*, no __files form, no other
-   libc/OS/CARD names. */
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

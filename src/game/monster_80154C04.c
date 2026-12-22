@@ -1,20 +1,3 @@
-/* game/monster_80154C04.s whole-unit conversion (wave-5 lane d50-w5a).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. Zero indirect sites (no bctrl/mtctr/bctr,
-   no jumptables) in this unit. Dance reads spell lbl_8036A860+8(r0)
-   named-external through the defined anchor in game/data_8036A860.c (row-2185
-   precedent: w3a read the same granted home via this form); the dance word at
-   0x8036A868 is owned by the registered 80161AA8_band.c grant, so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   sdata2 constants lbl_8036A870..888 read named-external through
-   game/data_8036A870.c; .sdata/.sbss/.bss/.rodata words read named-external
-   through dtk's auto bands. li-immediates on small-data labels spell
-   la rX, LBL (row 2185; scalar extern emits the whole-word EMB_SDA21 the MW
-   linker resolves to addi rX, r13). The lone crclr cr1eq spells crxor 6, 6, 6.
-*/
 
 extern void fn_80006B18(...);
 extern void fn_800072B0(...);

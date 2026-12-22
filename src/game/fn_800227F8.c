@@ -1,8 +1,3 @@
-/* fn_800227F8 (388B) carve of game/item_8001FC40.s (wave-2 lane d50-w2b).
-   Whole-body asm-block transcription (row-997 recipe): two mtctr/bdnz
-   counted loops and the two calls (fn_80019DBC(0, arg1) with r4 still
-   live, fn_80105BC0(r30+0x1c, 4)) spelled literally; frame 0x10 with the
-   r31/r30 saves the asm block's register use forces. */
 
 extern void fn_80019DBC(void);
 extern int fn_80105BC0(void* arg0, int arg1);

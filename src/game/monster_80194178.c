@@ -1,37 +1,3 @@
-/* game/monster_80194178.s whole-unit conversion (FIED-22 wave-19 lane Q73,
-   COORDINATION row FIED-22-Q73).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 14 fns / 1,022 instructions /
-   59 local labels, .text 0x80194178-0x80195170 (4,088B).
-   The unit is dance-bearing (fn_801943FC carries two identical sites at
-   0x80194488/0x80194668: 1 lis 0x4330 + 2 xoris 0x8000 stack-packs, 1 lfd
-   lbl_8036AE38 bias read, 2 fsubs and 2 stack lfd restores each) but every
-   dance site is a register op, so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q69 precedent chain (monster_80163214 row 2354 newest): dance
-   sites transcribe verbatim. The bias reads spell named-external double
-   scalars from the tree-owned sdata2 word lbl_8036AE38 (data_8036AE38.c,
-   strtold.c row 2287 recipe), so this TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. The 8 sda21 sites (2 lfd
-   doubles lbl_8036AE38 + 2 lfs floats lbl_8036AE40 over data_8036AE40.c +
-   4 lwz int reads lbl_80367110 x2 / lbl_80367240 / lbl_80368DC4 over
-   data_80368DB8.c) spell named-external scalars typed from symbols.txt.
-   Of the 14 far-global lbl_ lis@ha/addi@l labels, lbl_802CA264 x1 also
-   reads lwz r30, lbl_802CA264@l(r3) keeping its @l reloc verbatim (row
-   2198); all keep @ha/@l on array externs (rows 2185/2198). The 2 fn-
-   address lis@ha/addi@l pairs (fn_801959FC/fn_80196018, both out-of-unit)
-   read extern void decls. The 5 mtctr/bctrl vtable-call sites transcribe
-   free (row 2236 precedent); the 6th mtctr drives the fn_80194E38 counted
-   bdnz loop. The 94 bl sites over 46 distinct targets go extern void
-   decls, including in-unit fn_80194DA0 (extern decl + asm def in the same
-   TU, monster_8009A67C.c/monster_801181F8.c precedent) and libc strlen
-   (gutil_8005C7C8.c form); no jumptables, psq, lwzu, nops or scheduler
-   fillers (row-2338 b-to-next peephole wall not hit: no 48 00 00 04
-   fillers in the slice). All 59 local .L_ labels are defined in-unit and
-   spell L + last-5-hex.
-*/
 
 extern void fn_8000BF00(...);
 extern void fn_8000C070(...);

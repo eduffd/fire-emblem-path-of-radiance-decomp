@@ -1,28 +1,3 @@
-/* game/monster_800FB96C.s whole-unit conversion (FIED-22-Q183 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 6 fns
-   (fn_800FB9F8/fn_800FBAB8/fn_800FBAF8/fn_800FBB68/fn_800FBBD8/
-   fn_800FBD38), 343 instructions, 39 .L_ labels, .text
-   0x800FB9F8-0x800FBF54 1,372B. The unit is dance-free (0 fsubs, 0
-   xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing
-   order 22 dissolved per the lane context, not engaged. Zero @sda21
-   reads: this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant (Q55/Q56 correction class). The 14 far-global
-   lis@ha/addi@l pairs (lbl_8032B3C0 x5, lbl_802CA518 x5, lbl_802EF4C8 x2,
-   lbl_80330708 x1, jumptable_8028E7D4 x1) keep their relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198; btlanm_80040844.c
-   jumptable_802857BC precedent). The 35 bl sites over 30 distinct externs
-   go extern void decls. The jumptable dispatch (lwzx + mtctr r0 + bctr,
-   row 2236 precedent) and the stmw/lmw pair transcribe verbatim; the 9
-   rlwinm. / 10 clrlwi. / extsb. / extsh. record forms and the 2 addis
-   register sites (no symbol operand) transcribe verbatim. Zero filler
-   branches (48 00 00 04; rows 2334/2338 did not fire, extra_cflags not
-   needed), zero lwzu, zero psq, zero crset/crclr, zero bctrl, zero
-   li-to-label sites. All 39 .L_ branch labels spell L + last-5-hex
-   (collision-free: single 0x800FB___ window). */
 
 extern void fn_80015648(...);
 extern void fn_80017318(...);

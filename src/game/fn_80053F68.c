@@ -1,19 +1,3 @@
-/* fn_80053F68.c - fn_80053F68 (.text 0x80053F68-0x80054314, 940B) carved from
-   game/btlanm_80053F68.s by the wave-36 conversion lane 9090, claiming the 8B
-   lbl_80369090 dance-magic home .sdata2 0x80369090-0x80369098: the two
-   (float)int cast dances' compiler-emitted 4330000080000000 pool literal IS
-   the pool home (row-599 TU-local law), so the carve TU owns it and the
-   trimmed game/data_80368F00.c ends at 0x80369090 while the tail band moves
-   to game/data_80369098.c. The 12 external lbl_80369090 readers (row-731
-   census: zero dual-home fns on the chain) repoint to lbl_80369088@sda21+8.
-   Spelling notes from the /tmp/9090lane bank (v66, zero real diffs): the
-   second block re-uses the chain's f8 local for the EXTRACTED bit
-   (f8 = (x->x8 >> 28) & 1) so the field load stays a temp (r0, cond's freed
-   slot) while the extract lands in f8's existing home r4 - a dedicated f8b
-   variable or an inline test sinks node to a temp and shifts the pair
-   (row-733 wall map, cracked); the cond chain is the row-731 && form; the
-   float-trio stack bounce is the pun-free u=t copy; the tail node2 local is
-   declared first. */
 
 struct vec3 { float x, y, z; };
 

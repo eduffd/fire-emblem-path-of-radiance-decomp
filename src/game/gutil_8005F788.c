@@ -1,35 +1,3 @@
-/* game/gutil_8005F788.s whole-unit conversion (FIED-22-Q125 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2280/2287/2327/2329/2334/2345
-   exemplars) transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-function
-   bodies, so scheduling/register-allocation products match by construction.
-   Census: 14 fns, .text 0x8005F788-0x80060440 3,256B, 814 instructions +
-   112 .L_ labels, zero b-to-next fillers. Dance census (standing order 22
-   dissolves per the Q4/Q8/Q48-Q76 precedent chain): 16 xoris 0x8000 /
-   9 lis 0x4330 stack-pack / 9 lfd bias / 23 fsubs across fn_8005FC74,
-   fn_8005FEE8 and fn_80060060 are register ops and transcribe verbatim;
-   the bias reads lbl_803691D0 spell named-external double scalars from the
-   tree-owned .sdata2 word (data_803691A8.c, strtold.c row 2287 recipe;
-   Q55/Q56 correction: lfd@sda21 reads dissolve via named-external scalars),
-   so this TU emits no .sdata2/.sdata of its own, shifts no pool and needs
-   no home grant. All 14 sda21 sites go named-external, width-typed from
-   symbols.txt (row 2239 store-op width rule): 9 lfd doubles
-   (lbl_803691D0), 3 lfs floats (lbl_803691C8), 2 lfs floats
-   (lbl_803691D8 - 8B data:float typed float by the data field, row 2345
-   lesson). The 4 lis@ha/addi@l pairs keep relocs verbatim on lbl_8026B590
-   (rodata, extern unsigned char[]; gutil_8005C7C8.c / gutil_8006060C.c
-   precedent). The 14 bl targets (11 out-of-unit + fn_8005FA14 /
-   fn_8005FA94 / fn_80060060 in-unit, the last a recursive self-call) go
-   extern void decls. The fn_8005F92C mtctr r0 + bdnz counted loop and the
-   8 cror eq sites transcribe verbatim (gutil_800661A8.c /
-   gutil_80064C4C.c precedent). The 4 psq_st/psq_l f31/f30 double-saves
-   carry the numeric quantizer (gutil_8006A37C.c / debug_800A7EC4.c
-   precedent). The fn_8005FA94 stmw/lmw r22 frame pair keeps the DOL's
-   natural prologue/epilogue (btlanm_8004C148_band.c precedent). Zero
-   lwzu, zero jumptables, zero li-immediate lbl_ sites, zero bctrl, zero
-   crset/crclr.
-*/
 extern void fn_8005FA14(...);
 extern void fn_8005FA94(...);
 extern void fn_80060060(...);

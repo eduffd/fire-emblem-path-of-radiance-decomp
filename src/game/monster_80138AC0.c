@@ -1,20 +1,3 @@
-/* game/monster_80138AC0.s whole-unit conversion (lane FIED-22-Q337,
-   COORDINATION row FIED-22-Q337).
-   1 fn, .text 0x80138AC0-0x80138C3C 380B / 95 insns (sliced from
-   game/monster_80137EA8.s). Whole-unit nofralloc register-asm transcription
-   (recipe 83c9b199; Q333 status_800193D8.c exemplar on the same shape).
-   Dance-free per census (0 fsubs, no xoris 0x8000 / lis 0x4330 / lfd
-   bias-literal): every register instruction transcribes verbatim in DOL
-   order. The 9 psq_st/psq_l pairs spell the quantizer numeric (0, 0) per
-   row 2175 (autoproc_80055C74.c / monster_800E76E0.c precedent). The 9 lfs
-   sites are struct-offset loads (0x30(rX)) and the 9 lfd sites are
-   stack-offset loads, both spelled numeric verbatim. The 2 bl sites
-   (fn_80138AB8, landed as src/game/fn_80138AB8.c) go an extern void decl;
-   the self-recursive bl fn_80138AC0 needs no decl (114 landed precedents).
-   Zero sda21 sites, zero lis@ha/addi@l pairs, zero stmw/lmw, zero
-   mtctr/bctrl, zero crclr/crset, zero lwzu/addic, zero scheduler fillers;
-   the 9 .L_ branch labels become L8BBC/L8BC0/L8BC4/L8BC8/L8BCC/L8BD0/
-   L8BD4/L8BD8/L8BDC local labels. */
 
 extern void fn_80138AB8(...);
 

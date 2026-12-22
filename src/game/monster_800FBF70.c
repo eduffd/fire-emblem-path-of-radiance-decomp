@@ -1,34 +1,3 @@
-/* game/monster_800FBF70.s whole-unit conversion (FIED-22 wave 80 lane Q305).
-   2 fns fn_800FBF70 (208B) / fn_800FC040 (272B), 480B, 120 insns, 7 local
-   labels, .text 0x800FBF70-0x800FC150 (sliced from game/monster_800FB96C.s
-   per the .s header; splits.txt + configure.py rename .s->.c, ranges
-   untouched). Whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies - the row-1420 wave-11 negative batch (fn_800FC040
-   8-real-word wall on the u32* q[c0 & 0xFF] table read / lwzx
-   base-overwrite / & 0x3000000 second bit-test) is bypassed by verbatim
-   transcription. Dance census clean (standing order 22 dissolved per the
-   lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals - integer-only unit, no
-   dance sites, no .s band carve; zero sda21 sites so the TU emits no
-   .sdata2/.sdata of its own. The 8 lis@ha/addi@l pairs keep their relocs
-   verbatim on array externs (lbl_802EF4C8 x2, lbl_8032B3C0 x3 - the middle
-   pair lands as lbz lbl_8032B3C0@l(r3) per the row-2198 @l-verbatim
-   precedent, lbl_8028E6F8 x1, lbl_80330708 x1; monster_800FC170.c Q237
-   same-symbol extern precedent) plus the fn_800FBBD8 fn-address pair ->
-   extern void decl (Q244/Q246 precedent; fn_800FBBD8 is defined in
-   monster_800FB96C.c). The 9 bl sites read 9 extern void decls
-   (fn_80102360, fn_800281D8, fn_80028160, fn_801014BC, fn_800FF918,
-   fn_8000C188, fn_8010C504, fn_8010C4B0, fn_800281F4). lha, clrlwi.,
-   clrlslwi, rlwinm., extsb., mulli, lwzx, cmplw/cmplwi, subi and plain
-   lis rX, 0x1 / li rX, -0x1 sites transcribe verbatim (monster_800FC170.c
-   operand precedent). Zero crclr/crset, zero mtctr/bctrl, zero stmw/lmw,
-   zero lwzu/psq/float, zero addic. label-reloc sites (Q283 wall check
-   clean), zero scheduler fillers (48 00 00 04 absent; rows 2334/2338
-   peephole wall not hit, default flags, no -opt level=0). The 7 .L_
-   labels spell L+last-5-hex, collision-free within the unit; label census:
-   operand vocabulary is only fn_/lbl_/.L_ names (Q5 lesson). */
 
 extern void fn_8000C188(...);
 extern void fn_80028160(...);

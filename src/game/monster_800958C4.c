@@ -1,27 +1,3 @@
-/* game/monster_800958C4.s whole-unit conversion (FIED-22 wave-7 lane fied22-q24).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance-free unit: the census
-   found zero xoris 0x8000 / lis 0x4330 stack-pack / lfd bias / fsubs sites,
-   so no dance reads arise and the TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. Zero indirect sites: no bctrl/bctr,
-   no mtctr/bdnz counted loops, no cr/psq/qr sites, no jumptables. The 36
-   lbl_8026D030@ha/@l lis/addi pairs (.rodata 0xCE, owner
-   game/data_80267B60_rodata.s) and the 4 lbl_80330EAC@ha/@l pairs (.bss
-   0xCC4, no in-tree definition - dtk auto band) keep their relocs verbatim
-   on array externs (row 2185 rule). The 7 sda21 word reads (lbl_80367500
-   x5, lbl_80367504 x2; both .sbss 4byte) spell named-external int scalars
-   read through the (r0) form (rows 2175/2176; 80089980_band.c lbl_803674EC
-   precedent). The 9 bl targets (fn_800056A0/fn_80019DF0/fn_8001CB64/
-   fn_8004FC70/fn_80055204/fn_800558D8/fn_80095FF8/fn_80096EEC/
-   fn_800973F0; fn_80095FF8 in-unit, defined later in this TU) read extern
-   void decls (monster_8009A67C.c precedent). No li-immediate sda21 sites
-   (row 2185 la-spelling does not arise), no lwzu @l sites (row 2198 does
-   not arise). All stores are stack/register-based; no lbl store operands.
-   All other labels read named-external through dtk's auto bands.
-*/
 
 extern void fn_800056A0(...);
 extern void fn_80019DF0(...);

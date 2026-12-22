@@ -1,23 +1,3 @@
-/* game/monster_801D3D3C.s whole-unit conversion (wave-5 lane d50-w5b).
-   .text 0x801D3D3C-0x801D8840, 1 fn / 19204B. fn_801D3D3C is a nofralloc
-   register-asm function (row 199 recipe; rows 2175/2176/2185/2189 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order: prologue,
-   body, epilogue, blr. The scheduler never runs over asm-function bodies,
-   so scheduling/register-allocation products match automatically. The four
-   natural-C wall rows this lever dissolves (rows 979/1002/1007/1013/1019/
-   1035/1043: dispatch-tree, addressing-form, register homes, loop rotation,
-   switch case bodies) never get probed: every fn body is asm.
-
-   The one indirect site (0x801D82F0) is the real bctr jumptable dispatch:
-   lis/addi @ha/@l on jumptable_80299D20 transcribed verbatim on the array
-   extern; the payload is tree-owned in game/data_80295ED4.s, so this TU
-   emits no .data of its own (row 2186 monster_801D8E18 precedent). The
-   50 sdata sites read named-external: scalar extern decls, no definitions
-   needed for .sbss words (row 2176 rule); the 33 li-immediate sites spell
-   la r3, lbl_803682F0(r13) (monster_801D8E18.c recipe, byte-exact). The
-   150 lis/addi far-global pairs read lbl_8027E258 (.rodata, tree-owned in
-   data_80267B60_rodata.s), lbl_80330708 and lbl_80331FB8 (.bss, extern
-   arrays, no definitions). crclr cr1eq spells crxor 6,6,6 (row 2187). */
 
 extern void fn_80006160(...);
 extern void fn_80006220(...);

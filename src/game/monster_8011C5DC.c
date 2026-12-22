@@ -1,24 +1,3 @@
-/* game/monster_8011C5DC.s whole-unit asm-to-C conversion (FIED-22 wave-66 lane Q246).
-   2 fns fn_8011C69C (576B) + fn_8011C8DC (168B), 186 insns, .text 0x8011C69C-0x8011C984
-   (744B; residual slice of the w27-class monster_8011BD34 carve, head slices fn_8011C5DC/
-   fn_8011C64C/fn_8011C674 live in their own TUs), one nofralloc register-asm TU transcribed
-   verbatim in DOL order (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars).
-   Dance-free census (0 fsubs, 0 lfd/lfs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 sda21 reads): every instruction is a register op, transcribed verbatim; standing
-   order 22 is moot for this pool. The 27 bl sites over 9 out-of-unit targets go extern
-   void decls. The 2 fn-address lis@ha/addi@l pairs (fn_8011C5DC/fn_8011C5B4 - function
-   pointers stored through lwz-loaded struct fields, data not bl) read extern void decls
-   (Q243/monster_800C9400 precedent). The 10 data lis@ha/addi@l pairs (lbl_802749D8 x8
-   .rodata 0xB0, lbl_8028FDC0 x1 .data 0x10, lbl_8028FDD0 x1 .data 0x60, all global
-   objects in the data TUs) keep their relocs verbatim on unsigned char array externs
-   (rows 2185/2198; lbl_8028FDD0 sibling monster_8011CC38.c). mr./addic./extsh. dots and
-   the 8 negative li immediates transcribe verbatim (monster_8018DB10.c/
-   monster_801EEDB4.c precedent). The 3 .L_ labels spell L+last-5-hex (L1C930/L1C94C/
-   L1C968), collision-free. No scheduler fillers (48 00 00 04 absent; row-2334/2338
-   peephole wall not hit, -opt level=0 not needed). The TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. splits.txt + configure.py rename
-   .s->.c, ranges untouched.
-*/
 
 extern void fn_800C428C(...);
 extern void fn_800C9A60(...);

@@ -1,24 +1,3 @@
-/* game/monster_800CF3E0.s whole-unit conversion (FIED-22 wave-95 lane Q363).
-   1 fn fn_800CF3E0, 288B .text 0x800CF3E0-0x800CF500 (72 insns, 0 .L_
-   labels) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars; sibling splits
-   monster_800CF3E0_p1/_a1/_p2.c already C), so the scheduler never runs
-   over the asm-function body. The earlier "mwcc nonvolatile CSE wall"
-   (row 1695, fn kept as asm) is bypassed by verbatim register-asm
-   transcription. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op, standing order 22 dissolves per the
-   lane brief (Q4/Q8/Q48-Q76 chain). The 3 sda21 lfs reads
-   (lbl_80369DC8 x1, lbl_80369DD4 x2, .sdata2 0x4 data:float) spell
-   named-external width-typed scalars through the plain (r0) form
-   (strtold.c row 2287 recipe; Q55/Q56 correction), so this TU emits no
-   .sdata2 of its own and shifts no pool. The 4 lis@ha/addi@l pairs on
-   lbl_802704F8 (.rodata 0x8) keep their relocs verbatim on the array
-   extern (rows 2185/2198). The 12 bl sites over 4 targets
-   (fn_800C9ABC x4, fn_800C9A60 x4, fn_800E7C94 x2, fn_800E7E4C x2) read
-   extern void decls. Zero stmw/lmw, zero mtctr/bctrl, zero crclr/crset,
-   zero lwzu/psq/addic, zero scheduler fillers (default flags). */
 
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);

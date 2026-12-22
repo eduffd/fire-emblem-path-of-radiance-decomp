@@ -1,14 +1,3 @@
-/* game/monster_801B0FE0.s whole-unit conversion (FIED-22-Q347 lane).
-   fn_801B0FE0 (336B, .text 0x801B0FE0-0x801B1130) is a nofralloc register-asm
-   function transcribed verbatim from the DOL slice in written order (recipe
-   83c9b199). Dance-free census (0 fsubs, standing order 22 dissolved per the
-   Q4/Q8/Q48-Q76 precedent chain): all register instructions are register ops;
-   zero sda21 sites, zero lis@ha/addi@l pairs, zero scheduler fillers (default
-   flags), zero mtctr/bctrl/crclr/crset, zero lwzu/psq/addic. The four bl
-   targets (fn_8013FF94 x3, fn_801400F4 x3, fn_8014027C x3, fn_8011D79C x1)
-   read extern void decls; the six .L_ labels spell L+low-hex per the lane
-   brief (L101C, L104C, L1074, L10A4, L10DC, L110C). This TU emits no
-   .sdata2/.sdata of its own. */
 
 extern void fn_8011D79C(...);
 extern void fn_8013FF94(...);

@@ -1,10 +1,3 @@
-/* game/main_800142B8.s whole-unit asm->C conversion (predicate campaign).
-   19 fn(s): fn_800142C0, fn_800142D4, fn_800142E4, fn_80014310, fn_8001434C, fn_80014398, fn_80014400, fn_80014468, fn_800144D0, fn_8001451C, fn_80014558, fn_80014594, fn_800145E0, fn_8001462C, fn_80014690, fn_800146E8, fn_8001473C, fn_80014790, main; 748 instructions; 33 local label(s).
-   claim: .text       start:0x800142C0 end:0x80014E70
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void DVDCheckDisk(...);
 extern void DVDGetDriveStatus(...);

@@ -1,18 +1,3 @@
-/* game/monster_8014DA88.s whole-unit conversion (lane FIED-22-Q344).
-   Single fn fn_8014DD10 (352B, .text 0x8014DD10-0x8014DE70, 88 insns),
-   the residual head of the monster_8014D920 salvage (rows 393/400; the
-   row-405 carve-attempt negative is bypassed by whole-unit register-asm
-   transcription). Dance-free census (0 fsubs, no float ops): standing
-   order 22 dissolves; every instruction transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included
-   (recipe commit 83c9b199). The 1 lis@ha/addi@l pair reads
-   lbl_80277060 (.rodata 0x101) as an extern unsigned char array (rows
-   2185/2198). The 1 crclr cr1eq spells crxor 6, 6, 6 (row 2186;
-   btlanm_80036248.c precedent). The 1 mtctr + bdnz loop site and the
-   1 bl site (fn_800056CC) transcribe free; the bl reads an extern
-   decl. Zero sda21 sites, zero stmw/lmw, zero bctrl, zero lwzu/psq,
-   zero addic. reloc sites (Q283 wall clean), zero scheduler fillers:
-   default flags. */
 
 extern void fn_800056CC(...);
 extern unsigned char lbl_80277060[];

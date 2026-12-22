@@ -1,35 +1,3 @@
-/* game/monster_801C9A90.s whole-unit conversion (FIED-22 wave-47 lane Q170,
-   COORDINATION row FIED-22-Q170; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2334/2338 exemplars).
-   7 fns, 458 instructions, 8 labels, .text 0x801C9A90-0x801CA1B8 (1,832B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals; the
-   6 stfd + 6 psq_st prologue saves and 6 lfd + 6 psq_l epilogue
-   restores transcribe verbatim as register ops, and the 6 lfs + 7 stfs
-   stack moves/reads transcribe verbatim (standing order 22 dissolved per
-   LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain; no .s band carved).
-   The 16 sda21 references over 2 labels go named-external width-typed
-   scalars from symbols.txt with @sda21 dropped and (r0) kept: lbl_803682B8
-   (data:4byte) is int for the lwz reads, lbl_803682BC (data:byte) is char
-   for the lbz/stb; both .sbss labels need no definitions (row 2176 rule).
-   This TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 22 lis@ha/addi@l pairs keep their relocs verbatim: 17 over
-   the 2 far labels (lbl_8027D8B0 x16, lbl_80331C88 x1) on unsigned char[]
-   externs (rows 2185/2198), and 5 fn-address pairs over fn_800C9A60 on its
-   extern void decl (monster_801181F8.c precedent). The 1 crclr cr1eq site
-   spells crxor 6, 6, 6 (row 2186); 12 qr0 psq quantizers spell numeric 0
-   (row 2175). stmw/lmw, extsb., mulli and slwi transcribe verbatim. Zero
-   48 00 00 04 scheduler fillers, so default flags (rows 2334/2338). The 74 bl
-   sites over 29 distinct targets read extern void decls (including in-unit
-   fn_801C9D94 and fn_801C9EE0 declared extern and defined later in this TU,
-   monster_800EB884 precedent; plus __register_global_object/sprintf/strlen).
-   All 8 .L_ branch labels spell L + last-5-hex (LC9EA8..LCA180,
-   collision-free). Label census scanned every operand identifier (Q5 lesson):
-   vocabulary is only fn_/lbl_/.L_ plus __register_global_object/sprintf/strlen
-   and cr1eq (rewritten), no __files-form externs. */
 
 extern void __register_global_object(...);
 extern void fn_800C9400(...);

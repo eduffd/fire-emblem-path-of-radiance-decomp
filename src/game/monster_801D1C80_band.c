@@ -1,9 +1,3 @@
-/* game/monster_801D0460.s carve: fn_801D1C80 (.text 0x801D1C80-0x801D1CAC, 44B).
-   Dance-free isolate of the dance-bearing unit (standing order 22, row 346):
-   fn_801D0480/107C/15D4/1CAC/2118 carry the (float)(int) cast expansion
-   (lis 0x4330 stack-pack + xoris 0x8000 + lfd from .sdata2 bias words) and
-   stay .s; this fn reads no sdata2 word. nofralloc register-asm
-   transcription (rows 2175/2185 recipe).*/
 
 asm void fn_801D1C80(...) {
     nofralloc

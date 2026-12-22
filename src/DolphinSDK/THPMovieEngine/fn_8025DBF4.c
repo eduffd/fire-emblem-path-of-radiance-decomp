@@ -1,9 +1,3 @@
-/* DolphinSDK/THPMovieEngine/fn_8025DBF4.c whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): fn_8025DBF4; 573 instructions; 74 local label(s).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void _restgpr_22(...);
 extern void _savegpr_22(...);

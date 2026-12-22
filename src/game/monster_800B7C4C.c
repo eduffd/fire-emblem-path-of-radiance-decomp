@@ -1,34 +1,3 @@
-/* game/monster_800B7C4C.s whole-unit conversion (FIED-22-Q194 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 8 fns
-   (fn_800B7C4C 0xBC / fn_800B7D08 0xAC / fn_800B7DB4 0xAC /
-   fn_800B7E60 0x98 / fn_800B7EF8 0xA0 / fn_800B7F98 0x40 /
-   fn_800B7FD8 0x98 / fn_800B8070 0x98), 27 .L_ branch labels,
-   .text 0x800B7C4C-0x800B8108 1,212B. The unit is dance-free
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. This replaces the
-   unregistered typed-C near-miss draft (DECISIONS row 1711, commit
-   726d5618) whose vcall this-pointer-copy residue the verbatim
-   transcription bypasses (mr r3, r30 lands before the vtbl loads as
-   the DOL emits it); the draft stays in history. The 3 sda21 reads
-   (lbl_80367110 lwz x3) spell int per symbols.txt data:4byte and read
-   named-external (dtk auto bands own the definition, row 2175
-   recipe), so this TU emits no .sdata2/.sdata of its own. The 5
-   lbl_8032FF08 lis@ha/addi@l pairs and 3 lbl_8026ECB8
-   lis@ha/addi@l pairs keep their relocs verbatim on array externs
-   (map_8002D46C.c lbl_8032FF08 precedent; monster_800BAF1C.c /
-   800B7658_band.c lbl_8026ECB8 precedent). The 4 mtctr/bctrl
-   indirect-call sites transcribe verbatim (row 2280 precedent). The
-   3 crclr cr1eq sites spell crxor 6,6,6. The 8 bl sites over 8
-   distinct externs go extern void decls. Zero lwzu, zero li-to-label
-   sites, zero 48 00 00 04 scheduler fillers (rows 2334/2338 not
-   fired; default flags, no -opt level=0). All 27 .L_ branch labels
-   spell L + last-5-hex (Lb7cb4..Lb80f0, collision-free: single
-   0x800B____ window). */
 
 
 extern void fn_800056CC(...);

@@ -1,39 +1,3 @@
-/* game/monster_801AF48C.s whole-unit conversion (FIED-22 wave-21 lane Q80,
-   COORDINATION row FIED-22-Q80).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 11 fns / 1,717 instructions /
-   90 local labels, .text 0x801AF48C-0x801B0F60 (6,868B).
-   The unit is dance-bearing: fn_801AF6BC carries one stack-pack site
-   (0x801AFA58: lis 0x4330 + lfd lbl_8036B0B0 + 2 xoris 0x8000 + 2 fsubs
-   + 2 stack lfd restores) and fn_801B0564 two (0x801B0608 and 0x801B07DC:
-   same shape), 3 lis 0x4330 / 6 xoris 0x8000 / 3 lfd bias / 6 fsubs total.
-   Every dance site is a register op, so standing order 22 dissolves per
-   the Q4/Q8/Q48-Q77 precedent chain (gutil_80068550 row 2371 newest):
-   dance sites transcribe verbatim, no .s band carve. The bias reads spell
-   named-external double scalars from the tree-owned sdata2 word
-   lbl_8036B0B0 (data_8036AFE8.c, strtold.c row 2287 recipe), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 12 sda21 sites spell named-external scalars typed from symbols.txt:
-   3 lfd doubles lbl_8036B0B0, 4 lfs floats (lbl_8036B0A8 x3,
-   lbl_8036B0AC x1; owner data_8036AFE8.c), 5 lwz ints (lbl_80367110 x2,
-   lbl_80367240 x2 sbss; lbl_80368DC4 sdata2 size 0x4 data:4byte, owner
-   data_80368DB8.c, read lwz so typed int per the row-2345 rule). The 13
-   far-global lis@ha/addi@l labels (lbl_8027BD18, 8028FDB0, 80291A3C,
-   80292230, 80296150, 8029759C, 802CA264, 802EF4C8, 803200AC, 80330708,
-   80330D68, 80331C38, 80331C6C) keep @ha/@l relocs verbatim on unsigned
-   char[] externs (rows 2185/2198); lbl_802CA264 and lbl_802EF4C8 also read
-   lwz @l(rX) keeping the @l reloc verbatim (Q75 precedent). The 169 bl
-   sites over 39 distinct fn_ targets (all out-of-unit) go extern void
-   decls. The 20 mtctr/bctrl vtable sites transcribe free (row 2236).
-   No jumptables, psq, cr, lwzu, li-symbol, nops or 48 00 00 04 scheduler
-   fillers (row-2334/2338 extra_cflags not needed). All 90 local .L_ labels
-   are defined in-unit and spell L+first-hex-upper+rest-lower (LAf630
-   spelling); label census scanned all symbol forms (only fn_/lbl_/.L_
-   present, no __files-form externs; Q5 lesson).
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

@@ -1,8 +1,3 @@
-/* game/gutil_8005C7C8.c whole-unit conversion (lane d50-qe).
-   .text 0x8005C8D8-0x8005F780, 36 fns. Every fn is a nofralloc
-   register-asm function transcribed verbatim from the DOL slice in written DOL
-   order: prologue, body, epilogue, blr. All sda21 reads go named-external;
-   the TU emits no .sdata2, shifts no pool, needs no home grant. */
 
 extern void fn_800056CC(...);
 extern void OSGetTime(...);

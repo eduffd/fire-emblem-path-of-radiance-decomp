@@ -1,24 +1,3 @@
-/* game/monster_801EAA38.s whole-unit conversion (FIED-22 wave-6 lane Q19).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. Dance-free unit (census: 0 xoris 0x8000,
-   0 lis 0x4330 stack-pack, 0 lfd bias reads, 0 fsubs; the only float sites
-   are 5 lfs lbl_8036B780/B784 reads + 13 stfs stores) - converted whole.
-   Zero indirect sites (no mtctr/bctr/bctrl, no jumptables). The 24 sda21
-   data labels all read (r0) form, spelled named-external scalars typed from
-   symbols.txt with store ops (stb/stw) width-typed per the row-2186
-   store-kind rule, so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant; every definition is tree-owned. The 2 li-
-   immediate sites (lbl_803683B0) spell la rX, LBL (row 2185). The
-   lwz lbl_802EF4E0@l(r5) keeps its @l reloc verbatim on the array extern
-   (row 2198). The fn-address lis@ha/addi@l pair (fn_801EAB90, in-unit)
-   reads the extern void decl defined later in this TU (monster_8009A67C.c
-   precedent). The bgelr/stmw/lmw/extsb./clrlwi. sites transcribe verbatim
-   (monster_800DC5AC.c, btlanm_8004C148.c precedents). All other labels read
-   named-external through dtk's auto bands.
-*/
 
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);

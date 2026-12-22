@@ -1,5 +1,3 @@
-/* fn_80252564: transcribed whole-function asm from the verified .s claim
- * (asm->C language-share conversion). */
 
 #include <dolphin/types.h>
 
