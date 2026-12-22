@@ -18,7 +18,7 @@ game's code back into a binary identical to the original.
 
 @section more-info More Information
 For building instructions, repository layout, and contribution guidance,
-see the [README](https://github.com/eduffd/fire-emblem-decomp/blob/main/README.md).
+see the [README](https://github.com/eduffd/fire-emblem-path-of-radiance-decomp/blob/main/README.md).
 */
 
 /**

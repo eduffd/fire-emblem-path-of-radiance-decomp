@@ -4,7 +4,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 ## Project
 
-Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`) plus byte-verified European (`GFEP01`) and Japanese (`GFEJ01`) build targets, statically linked into `sys/main.dol`, on decomp-toolkit (`configure.py` + ninja + objdiff). Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`). GFEP01 has begun its source port with a first relink-verified C unit; GFEJ01 has a relink-verified full C/C++ source port reusing shared GFEE01 sources through version-gated remap manifests plus JP-only generated units under `src/gfej01/auto/` (100.00% objdiff matched_code, 0 differing bytes).
+Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`) plus byte-verified European (`GFEP01`) and Japanese (`GFEJ01`) build targets, statically linked into `sys/main.dol`, on decomp-toolkit (`configure.py` + ninja + objdiff). Hosted on GitHub (`github.com/eduffd/fire-emblem-path-of-radiance-decomp`). GFEP01 has begun its source port with a first relink-verified C unit; GFEJ01 has a relink-verified full C/C++ source port reusing shared GFEE01 sources through version-gated remap manifests plus JP-only generated units under `src/gfej01/auto/` (100.00% objdiff matched_code, 0 differing bytes).
 
 Before picking work, read `STRATEGY.md`; `COORDINATION.md` holds the claim table.
 
