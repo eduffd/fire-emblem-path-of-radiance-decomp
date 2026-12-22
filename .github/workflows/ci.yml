@@ -306,12 +306,6 @@ jobs:
       - name: Every command's --help
         run: python3 -m tools.fe9.cli --check
 
-  # The five guard state machines CLAUDE.md "Build, accept, land"
-  # names. Each replays a recorded incident class (seal-pin: rows
-  # 84/1054-1055; tiling: rows 69/70; gate-lanes: the drain24
-  # vacuous-pass class). They ran in no lane, so a broken model
-  # could ride through; this job is the enforcement: any checker
-  # exiting 1 fails the PR.
   formal:
     name: Formal verification (guard state machines)
     runs-on: [self-hosted, ARM64]
@@ -340,6 +334,9 @@ jobs:
 
       - name: seal-pin
         run: python3 .claude/skills/seal-pin/scripts/seal_pin_check.py
+
+      - name: fleet-liveness
+        run: python3 .claude/skills/fleet-liveness/scripts/fleet_liveness_check.py
 
   # Cheap dumpless lane: every commit a push lands (before..sha) or a PR
   # carries (base..head) that moves build inputs must parse to a Verdict:
