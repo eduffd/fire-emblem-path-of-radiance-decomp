@@ -529,7 +529,7 @@ LOCK_PATH = ".verify/gate.lock"
 
 class CheckoutBusy(RuntimeError):
     """Another gate run holds this checkout: the sibling ninja race of
-    DECISIONS row 2602."""
+    DECISIONS row 2992."""
 
 
 def _lock_checkout(root: Path):
@@ -615,7 +615,7 @@ def main(argv: list[str] | None = None) -> int:
                                    "checkout races lane 5's rm -rf "
                                    "build/GFEE01/src and lane 2's relink "
                                    "with a sibling ninja (DECISIONS row "
-                                   "2602); run one gate per checkout or "
+                                   "2992); run one gate per checkout or "
                                    "wait for the holder",
                             next=advice))
         return 1
