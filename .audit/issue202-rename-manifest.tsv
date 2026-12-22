@@ -1,0 +1,2 @@
+wave	kind	old	new	evidence
+1	file	src/game/8001185C_band.c	src/game/gx_setup_tev.c	PR #208 added the mirrored include/game/gx_setup_tev.h; the unit holds GXSetupTexCoordTev and GXSetupTexCoordTevOp

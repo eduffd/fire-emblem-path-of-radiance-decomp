@@ -243,8 +243,8 @@ fn_800114EC	.text	0x800114EC	0x8	exact	high	fn_800113BC	.text	0x800113BC	0x8	gam
 fn_800114F4	.text	0x800114F4	0x32C	shape	high	fn_800113C4	.text	0x800113C4	0x32C	game/render_800113BC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80011820	.text	0x80011820	0xC0	shape	high	fn_800116F0	.text	0x800116F0	0xC0	game/render_800113BC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800118E0	.text	0x800118E0	0xAC	shape	high	fn_800117B0	.text	0x800117B0	0xAC	game/render_800113BC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_8001198C	.text	0x8001198C	0xAC	near	medium	fn_8001185C	.text	0x8001185C	0xB4	game/8001185C_band.c	0.9773	differ	align: sim=0.9773; call_sig=differ
-fn_80011A38	.text	0x80011A38	0x50	near	medium	fn_80011910	.text	0x80011910	0x58	game/8001185C_band.c	0.9524	differ	align: sim=0.9524; call_sig=differ
+fn_8001198C	.text	0x8001198C	0xAC	near	medium	fn_8001185C	.text	0x8001185C	0xB4	game/gx_setup_tev.c	0.9773	differ	align: sim=0.9773; call_sig=differ
+fn_80011A38	.text	0x80011A38	0x50	near	medium	fn_80011910	.text	0x80011910	0x58	game/gx_setup_tev.c	0.9524	differ	align: sim=0.9524; call_sig=differ
 fn_80011A88	.text	0x80011A88	0x58	shape	high	fn_80011968	.text	0x80011968	0x58	game/fn_80011968.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80011AE0	.text	0x80011AE0	0x10	shape	high	fn_800119C0	.text	0x800119C0	0x10	game/fn_800119C0.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_80011AF0	.text	0x80011AF0	0x8	exact	high	fn_800119D0	.text	0x800119D0	0x8	game/fn_800119D0.c	1.0000	none	align: sim=1.0000; call_sig=none

@@ -575,7 +575,7 @@ def build_config(args=None) -> ProjectConfig:
                 Object(Matching, "game/fn_800113B4.c"),
                 Object(Matching, "game/fn_800113BC.c"),
                 Object(Matching, "game/render_800113BC.c"),
-                Object(Matching, "game/8001185C_band.c"),
+                Object(Matching, "game/gx_setup_tev.c"),
                 Object(Matching, "game/fn_8005A29C.c"),
                 Object(Matching, "game/fn_8005A2A8.c"),
                 Object(Matching, "game/returns_one.c"),

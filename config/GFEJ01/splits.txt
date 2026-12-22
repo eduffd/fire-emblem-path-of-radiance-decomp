@@ -293,7 +293,7 @@ game/fn_800113BC.c:
 game/render_800113BC.c:
 	.text       start:0x80010B90 end:0x80011028
 
-game/8001185C_band.c:
+game/gx_setup_tev.c:
 	.text       start:0x80011028 end:0x80011134
 
 gfej01/auto/auto_fn_80011134_text.c:

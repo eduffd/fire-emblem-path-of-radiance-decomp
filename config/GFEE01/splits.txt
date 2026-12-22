@@ -315,7 +315,7 @@ game/fn_800113BC.c:
 game/render_800113BC.c:
 	.text       start:0x800113C4 end:0x8001185C
 
-game/8001185C_band.c:
+game/gx_setup_tev.c:
 	.text       start:0x8001185C end:0x80011968
 
 game/fn_80011968.c:
