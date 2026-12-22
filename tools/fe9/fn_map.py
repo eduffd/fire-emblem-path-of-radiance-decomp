@@ -189,17 +189,23 @@ def _read_asm(version: str) -> dict[tuple[str, int], tuple[str, int, tuple]]:
                     raise FnMapError(
                         f"{path}:{lineno}: .fn without a block header")
                 key = (header[0], header[1])
-                if key in blocks:
-                    raise FnMapError(
-                        f"{path}:{lineno}: duplicate .fn at {key[0]}:0x{key[1]:X}")
-                current = [m.group(1), header, []]
+                current = [m.group(1), header, [], key, lineno]
                 continue
             if line.startswith(".endfn"):
                 if current is None:
                     raise FnMapError(f"{path}:{lineno}: .endfn without .fn")
-                name, hdr, instructions = current
-                blocks[(hdr[0], hdr[1])] = (
-                    name, hdr[2], tuple(instructions))
+                name, hdr, instructions, key, open_line = current
+                candidate = (name, hdr[2], tuple(instructions))
+                if key in blocks:
+                    # Stale and regenerated split asm can carry the same
+                    # block twice. Identical twins are harmless; a real
+                    # disagreement still fails.
+                    if blocks[key] != candidate:
+                        raise FnMapError(
+                            f"{path}:{open_line}: duplicate .fn at "
+                            f"{key[0]}:0x{key[1]:X} differs from earlier block")
+                else:
+                    blocks[key] = candidate
                 current = None
                 continue
             if current is None:

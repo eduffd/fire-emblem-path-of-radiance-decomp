@@ -3909,19 +3909,57 @@ def build_config(args=None) -> ProjectConfig:
     ]
 
     if config.version == "GFEP01":
-        # GFEP01 unit registrations live in their own list so the GFEE01
-        # library table above stays untouched.
-        config.libs = [
-            {
-                "lib": "game",
-                "mw_version": "GC/2.7",
-                "cflags": cflags_game,
-                "progress_category": "game",
-                "objects": [
-                    Object(Matching, "game/fn_800056CC.c"),
-                ],
-            },
-        ]
+        # GFEP01 shared-source units are selected by config/GFEP01/reuse.tsv.
+        # Each object reuses its GFEE01 compiler, flags and library options;
+        # its manifest remap map is applied as a simultaneous token rename
+        # into build/GFEP01/gen/ so chains like old->new where new is another
+        # old name cannot cascade through the C preprocessor.
+        import shlex
+
+        from tools.fe9 import gfep01_reuse
+
+        manifest_path = Path("config/GFEP01/reuse.tsv")
+        manifest = gfep01_reuse.read_manifest(manifest_path)
+        by_unit = {row["unit"]: row for row in manifest}
+        gen_dir = config.out_path() / "gen"
+        reconfig = list(config.reconfig_deps or [])
+        reconfig.append(manifest_path)
+        gfep_libs = []
+        found = set()
+        for lib in config.libs or []:
+            objects = []
+            for obj in lib["objects"]:
+                row = by_unit.get(obj.name)
+                if row is None:
+                    continue
+                opts = dict(obj.options)
+                src_dir_opt = opts.get("src_dir") or config.src_dir
+                source_opt = opts.get("source") or obj.name
+                src_path = Path(src_dir_opt) / source_opt
+                remap = gfep01_reuse.parse_remap_flags(
+                    shlex.split(row.get("flags", "")))
+                gen_path = gen_dir / obj.name
+                gen_path.parent.mkdir(parents=True, exist_ok=True)
+                src_text = src_path.open(encoding="utf-8", newline="").read()
+                gen_path.write_text(
+                    gfep01_reuse.rewrite_source(src_text, remap),
+                    encoding="utf-8", newline="")
+                opts["src_dir"] = gen_dir.as_posix()
+                opts["source"] = obj.name
+                opts["extra_cflags"] = list(opts.get("extra_cflags") or [])
+                objects.append(Object(obj.completed, obj.name, **opts))
+                found.add(obj.name)
+                reconfig.append(src_path)
+            if objects:
+                new_lib = dict(lib)
+                new_lib["objects"] = objects
+                gfep_libs.append(new_lib)
+        missing = sorted(set(by_unit) - found)
+        if missing:
+            raise SystemExit("GFEP01 manifest names objects absent from the "
+                             "GFEE01 library table: " + ", ".join(missing))
+        config.reconfig_deps = reconfig
+        config.libs = gfep_libs
     elif config.version == "GFEJ01":
         # GFEJ01 source-port registrations live in their own list so the
         # GFEE01 library table above stays untouched.
