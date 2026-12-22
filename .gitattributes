@@ -1,1 +1,10 @@
 DECISIONS.tsv merge=decisions
+* text=auto eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.sha1 text eol=lf
+*.bat text eol=crlf
+config/**/*.txt text eol=lf
+.audit/** -text -eol
