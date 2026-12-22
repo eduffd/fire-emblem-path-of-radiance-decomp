@@ -3921,9 +3921,19 @@ def build_config(args=None) -> ProjectConfig:
         manifest_path = Path("config/GFEP01/reuse.tsv")
         manifest = gfep01_reuse.read_manifest(manifest_path)
         by_unit = {row["unit"]: row for row in manifest}
+        patch_path = Path("config/GFEP01/asm_patch.jsonl")
+        asm_patches = gfep01_reuse.load_asm_patches(patch_path)
+        rules_path = Path("config/GFEP01/source_rules.jsonl")
+        source_rules = gfep01_reuse.load_source_rules(rules_path)
+        gfep_syms = gfep01_reuse.load_symbols(gfep01_reuse.SYMBOLS_B)
+        decl_types = gfep01_reuse.load_decl_types()
         gen_dir = config.out_path() / "gen"
         reconfig = list(config.reconfig_deps or [])
         reconfig.append(manifest_path)
+        if patch_path.is_file():
+            reconfig.append(patch_path)
+        if rules_path.is_file():
+            reconfig.append(rules_path)
         gfep_libs = []
         found = set()
         for lib in config.libs or []:
@@ -3941,9 +3951,15 @@ def build_config(args=None) -> ProjectConfig:
                 gen_path = gen_dir / obj.name
                 gen_path.parent.mkdir(parents=True, exist_ok=True)
                 src_text = src_path.open(encoding="utf-8", newline="").read()
-                gen_path.write_text(
-                    gfep01_reuse.rewrite_source(src_text, remap),
-                    encoding="utf-8", newline="")
+                gen_text = gfep01_reuse.rewrite_source(src_text, remap)
+                rules = source_rules.get(obj.name, [])
+                if rules:
+                    gen_text = gfep01_reuse.apply_source_rules(
+                        gen_text, rules, gfep_syms)
+                if obj.name in asm_patches:
+                    gen_text = gfep01_reuse.apply_asm_patches(
+                        gen_text, asm_patches[obj.name], gfep_syms, decl_types)
+                gen_path.write_text(gen_text, encoding="utf-8", newline="")
                 opts["src_dir"] = gen_dir.as_posix()
                 opts["source"] = obj.name
                 opts["extra_cflags"] = list(opts.get("extra_cflags") or [])

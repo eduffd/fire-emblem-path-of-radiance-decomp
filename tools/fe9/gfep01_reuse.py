@@ -18,6 +18,8 @@ Usage:
 from __future__ import annotations
 
 import csv
+import difflib
+import json
 import re
 import shlex
 import struct
@@ -36,6 +38,8 @@ from tools.fe9.model.parse import read_splits  # noqa: E402
 FNMAP = ROOT / ".audit" / "gfep01-fnmap.tsv"
 MANIFEST = ROOT / "config" / "GFEP01" / "reuse.tsv"
 SPLITS = ROOT / "config" / "GFEP01" / "splits.txt"
+ASM_PATCH = ROOT / "config" / "GFEP01" / "asm_patch.jsonl"
+SOURCE_RULES = ROOT / "config" / "GFEP01" / "source_rules.jsonl"
 SYMBOLS_A = ROOT / "config" / "GFEE01" / "symbols.txt"
 SYMBOLS_B = ROOT / "config" / "GFEP01" / "symbols.txt"
 OBJECTS_A = ROOT / "build" / "GFEE01" / "src"
@@ -177,10 +181,49 @@ def fnmap_rows(path: Path = FNMAP) -> list[dict[str, str]]:
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
+def _instruction_pairs(ub, jb):
+    ub_ins, jb_ins = ub[2], jb[2]
+    a = [fn_map.normalize_instr(addr, text) for addr, _, text in ub_ins]
+    b = [fn_map.normalize_instr(addr, text) for addr, _, text in jb_ins]
+    pairs = []
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                pairs.append((ub_ins[i1 + k], jb_ins[j1 + k]))
+        elif tag == "replace":
+            for k in range(min(i2 - i1, j2 - j1)):
+                x, y = ub_ins[i1 + k], jb_ins[j1 + k]
+                nx = fn_map.normalize_instr(x[0], x[2])
+                ny = fn_map.normalize_instr(y[0], y[2])
+                if difflib.SequenceMatcher(None, nx, ny, autojunk=False).ratio() >= 0.5:
+                    pairs.append((x, y))
+    return pairs
+
+
+def asm_blocks(version: str):
+    blocks = getattr(asm_blocks, "_cache", {}).get(version)
+    if blocks is None:
+        blocks = fn_map._read_asm(version)
+        if not hasattr(asm_blocks, "_cache"):
+            asm_blocks._cache = {}
+        asm_blocks._cache[version] = blocks
+    return blocks
+
+
+def asm_by_name(version: str) -> dict:
+    return {v[0]: (key[0], key[1], v[1], v[2])
+            for key, v in asm_blocks(version).items()}
+
+
 def build_pair_maps(rows: list[dict[str, str]]):
-    """Per GFEE01 function name: symbol counters paired from equal-shape asm."""
-    base_by_name = {v[0]: v for v in fn_map._read_asm("GFEE01").values()}
-    tgt_by_name = {v[0]: v for v in fn_map._read_asm("GFEP01").values()}
+    """Per GFEE01 function name: symbol counters paired from equal-shape asm.
+
+    Near functions pair aligned instruction slots too: their operands still
+    carry the GFEE01->GFEP01 symbol correspondence needed for declarations.
+    """
+    base_by_name = {v[0]: v for v in asm_blocks("GFEE01").values()}
+    tgt_by_name = {v[0]: v for v in asm_blocks("GFEP01").values()}
     pair_maps: dict[str, dict[str, Counter[str]]] = {}
     for r in rows:
         if r["match_class"] not in ("exact", "shape") or not r.get("us_name"):
@@ -190,19 +233,14 @@ def build_pair_maps(rows: list[dict[str, str]]):
         jb = tgt_by_name.get(r["jp_name"])
         if not ub or not jb:
             continue
-        a = [fn_map.normalize_instr(x, t) for x, _, t in ub[2]]
-        b = [fn_map.normalize_instr(x, t) for x, _, t in jb[2]]
-        if a != b:
-            continue
         got = pair_maps.setdefault(us, defaultdict(Counter))
-        for (_, _, x1), (_, _, x2) in zip(ub[2], jb[2]):
+        for (_, _, x1), (_, _, x2) in _instruction_pairs(ub, jb):
             s1, s2 = sym_tokens(x1), sym_tokens(x2)
             if len(s1) != len(s2):
                 continue
             for old, new in zip(s1, s2):
                 got.setdefault(old, Counter())[new] += 1
     return pair_maps
-
 
 def function_rows(rows: list[dict[str, str]]):
     """Map GFEE01 function name -> its unique GFEP01 function-map row."""
@@ -219,8 +257,39 @@ def pick_unique(counter: Counter[str], what: str) -> str:
     return next(iter(counter))
 
 
+def strip_asm_functions(source: str, names: set[str]) -> str:
+    for fn_name in sorted(names):
+        pat = re.compile(
+            r"asm\s+[^\n{;]*\b" + re.escape(fn_name)
+            + r"\s*\([^)]*\)\s*\{", re.M)
+        m = pat.search(source)
+        if not m:
+            continue
+        i = m.end()
+        depth = 1
+        while i < len(source):
+            ch = source[i]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    i += 1
+                    break
+            i += 1
+        source = source[:m.start()] + source[i:]
+    return source
+
+
+def symbol_used_outside(source: str, old: str, patched_fns: set[str]) -> bool:
+    text = strip_asm_functions(source, patched_fns)
+    lines = [ln for ln in text.splitlines()
+             if not ln.lstrip().startswith("extern ")]
+    return re.search(r"\b" + re.escape(old) + r"\b", "\n".join(lines)) is not None
+
+
 def unit_flags(unit: str, pair_maps, mapped_by_us, syms_a, syms_b,
-               aliases) -> list[str]:
+               aliases, patched_fns: set[str] | None = None) -> list[str]:
     stem = Path(unit).with_suffix("")
     obj = OBJECTS_A / stem.with_suffix(".o")
     if not obj.is_file():
@@ -256,13 +325,14 @@ def unit_flags(unit: str, pair_maps, mapped_by_us, syms_a, syms_b,
         if old in syms_a:
             adds = addends.get(old, set()) or {0}
             candidates = set()
+            nonzero = False
             sec_a, base_a, _sz, _fn = syms_a[old]
             for add in adds:
                 if add == 0:
                     if old in syms_b:
                         return old
-                    raise ReuseError(
-                        f"{unit}: {old} has no direct asm pairing and no addend")
+                    continue
+                nonzero = True
                 got = [n for n in symbol_at(syms_a, sec_a, base_a + add)
                        if n in umap]
                 if len(got) != 1:
@@ -279,10 +349,11 @@ def unit_flags(unit: str, pair_maps, mapped_by_us, syms_a, syms_b,
                         f"{unit}: {old}+{add} base at 0x{eff_b - add:X} "
                         f"resolves to {base_names}")
                 candidates.add(base_names[0])
-            if len(candidates) != 1:
-                raise ReuseError(
-                    f"{unit}: {old} addends {sorted(adds)} disagree: {sorted(candidates)}")
-            return next(iter(candidates))
+            if nonzero:
+                if len(candidates) != 1:
+                    raise ReuseError(
+                        f"{unit}: {old} addends {sorted(adds)} disagree: {sorted(candidates)}")
+                return next(iter(candidates))
         if old in aliases:
             label = aliases[old]
             if label in umap:
@@ -291,6 +362,10 @@ def unit_flags(unit: str, pair_maps, mapped_by_us, syms_a, syms_b,
                 return label
         if old in syms_b:
             return old
+        if patched_fns:
+            src = (ROOT / "src" / unit).open(encoding="utf-8", newline="").read()
+            if not symbol_used_outside(src, old, patched_fns):
+                return None
         raise ReuseError(f"{unit}: cannot map external symbol {old}")
 
     for old in sorted(und):
@@ -354,6 +429,76 @@ def candidates(rows, syms_a, syms_b):
     return out
 
 
+def near_asm_candidates(rows, syms_a, tgt_asm):
+    """Text-only units with mapped exact/shape/near fns, near fns asm-style."""
+    sp = read_splits(ROOT / "config" / "GFEE01" / "splits.txt")
+    fn_names = {name for name, (_sec, _vma, _sz, is_fn) in syms_a.items()
+                if is_fn}
+    mapped_by_us = function_rows(rows)
+    texts: dict[str, str] = {}
+    out = []
+    for unit, regs in sp.items():
+        if not unit.endswith(".c"):
+            continue
+        if {r.section.lstrip(".") for r in regs} != {"text"}:
+            continue
+        obj = OBJECTS_A / Path(unit).with_suffix(".o")
+        if not obj.is_file():
+            continue
+        defs, _und, _addends = elf_symbols(obj)
+        unit_fns = sorted(d for d in defs if d in fn_names)
+        if not unit_fns:
+            continue
+        if unit not in texts:
+            src = ROOT / "src" / unit
+            texts[unit] = src.open(encoding="utf-8", newline="").read()
+        text = texts[unit]
+        ms = []
+        has_near = False
+        ok = True
+        for nm in unit_fns:
+            got = mapped_by_us.get(nm, [])
+            if len(got) != 1 or got[0]["match_class"] not in (
+                    "exact", "shape", "near"):
+                ok = False
+                break
+            row = got[0]
+            if row["match_class"] == "near":
+                has_near = True
+                if not re.search(
+                        r"\basm\s+[^\n{;]*\b" + re.escape(nm)
+                        + r"\s*\(", text):
+                    ok = False
+                    break
+                if row["jp_name"] not in tgt_asm:
+                    ok = False
+                    break
+            ms.append(row)
+        if not ok or not has_near:
+            continue
+        ms.sort(key=lambda r: int(r["jp_vma"], 16))
+        end = None
+        contiguous = True
+        for r in ms:
+            v = int(r["jp_vma"], 16)
+            z = int(r["jp_size"], 16)
+            if end is not None and end != v:
+                contiguous = False
+                break
+            end = v + z
+        if not contiguous:
+            continue
+        out.append({
+            "unit": unit,
+            "section": ".text",
+            "start": int(ms[0]["jp_vma"], 16),
+            "end": end,
+            "rows": ms,
+            "kind": "near",
+        })
+    out.sort(key=lambda x: (x["start"], x["unit"]))
+    return out
+
 
 def parse_remap_flags(flags: list[str]) -> dict[str, str]:
     remap = {}
@@ -416,6 +561,283 @@ def rewrite_source(text: str, remap: dict[str, str]) -> str:
         i += 1
     return "".join(out)
 
+
+def convert_asm_instruction(text: str) -> str:
+    t = text.strip()
+    if "@sda21" in t:
+        if re.match(r"^li\s", t):
+            t = re.sub(r"^li\s+", "la ", t, count=1)
+        t = t.replace("@sda21", "")
+    t = t.replace("crclr cr1eq", "crclr 6").replace("crset cr1eq", "crset 6")
+    t = re.sub(r"\bqr(\d+)\b", r"\1", t)
+    t = re.sub(r"\.L_([0-9A-Fa-f]+)", r"L_\1", t)
+    return "    " + t
+
+
+def asm_body_lines(fn_name: str) -> list[str]:
+    info = asm_by_name("GFEP01").get(fn_name)
+    if info is None:
+        raise ReuseError(f"no GFEP01 asm block for {fn_name}")
+    _sec, vma, size, instructions = info
+    end = vma + size
+    labels = set()
+    for addr, word, _text in instructions:
+        target = fn_map.branch_target(addr, word)
+        if target is not None and vma <= target < end:
+            labels.add(target)
+    lines = []
+    for addr, _word, text in instructions:
+        if addr in labels:
+            lines.append(f"    L_{addr:08X}:")
+        lines.append(convert_asm_instruction(text))
+    return lines
+
+
+def replace_asm_body(source: str, fn_name: str, lines: list[str]) -> str:
+    pat = re.compile(
+        r"(asm\s+[^\n{;]*\b" + re.escape(fn_name) + r"\s*\([^)]*\)\s*\{)",
+        re.M)
+    m = pat.search(source)
+    if not m:
+        raise ReuseError(f"no asm function header for {fn_name}")
+    i = m.end()
+    depth = 1
+    while i < len(source):
+        ch = source[i]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    if depth != 0:
+        raise ReuseError(f"unterminated asm body for {fn_name}")
+    body = "    nofralloc\n" + "\n".join(lines) + "\n"
+    return source[:m.end()] + "\n" + body + source[i:]
+
+
+def load_decl_types(path: Path = SYMBOLS_B) -> dict[str, str]:
+    types: dict[str, str] = {}
+    for line in path.open(encoding="utf-8", newline="").read().splitlines():
+        m = SYM_ROW.match(line)
+        if not m:
+            continue
+        name = m.group(1)
+        if "type:function" in line:
+            types[name] = "fn"
+        elif "data:double" in line:
+            types[name] = "double"
+        elif "data:float" in line:
+            types[name] = "float"
+        elif "data:4byte" in line:
+            types[name] = "int"
+        elif "data:2byte" in line:
+            types[name] = "short"
+        elif "data:byte" in line or "data:sbyte" in line:
+            types[name] = "unsigned char"
+        else:
+            types[name] = "array"
+    return types
+
+
+def ensure_patch_declarations(source: str, lines_list: list[list[str]],
+                              syms_b: dict,
+                              decl_types: dict[str, str] | None = None) -> str:
+    """Declare GFEP01 symbols used by patch bodies when the TU lacks them."""
+    if decl_types is None:
+        decl_types = load_decl_types()
+    used = set()
+    for lines in lines_list:
+        for line in lines:
+            for m in re.finditer(r"[A-Za-z_][A-Za-z0-9_]*", line):
+                if m.group(0) in syms_b:
+                    used.add(m.group(0))
+    decls = []
+    for name in sorted(used):
+        if re.search(r"\bextern\b[^;]*\b" + re.escape(name) + r"\b",
+                     source):
+            continue
+        if re.search(r"\b" + re.escape(name) + r"\s*\([^;{}]*\)\s*\{",
+                     source):
+            continue
+        _sec, _vma, _sz, is_fn = syms_b[name]
+        if is_fn or decl_types.get(name) == "fn":
+            decls.append(f"extern void {name}(...);")
+        else:
+            decls.append(f"extern unsigned char {name};")
+    if not decls:
+        return source
+    rows = source.splitlines(keepends=True)
+    last_extern = -1
+    for i, row in enumerate(rows):
+        if row.lstrip().startswith("extern "):
+            last_extern = i
+    block = "".join(d + "\n" for d in decls)
+    if last_extern >= 0:
+        index = last_extern + 1
+        return "".join(rows[:index]) + block + "".join(rows[index:])
+    return block + source
+
+
+def apply_asm_patches(source: str, patches: dict[str, list[str]],
+                      syms_b: dict | None = None,
+                      decl_types: dict[str, str] | None = None) -> str:
+    if syms_b is not None:
+        source = ensure_patch_declarations(
+            source, list(patches.values()), syms_b, decl_types)
+    for fn_name in sorted(patches):
+        source = replace_asm_body(source, fn_name, patches[fn_name])
+    return source
+
+
+def load_asm_patches(path: Path = ASM_PATCH) -> dict[str, dict[str, list[str]]]:
+    out: dict[str, dict[str, list[str]]] = {}
+    if not path.is_file():
+        return out
+    with path.open(encoding="utf-8", newline="") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            out.setdefault(row["unit"], {})[row["jp_name"]] = row["lines"]
+    return out
+
+
+def write_asm_patches(patch_rows: list[dict], path: Path = ASM_PATCH) -> None:
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        for row in patch_rows:
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+
+
+def unit_strong_maps(unit: str, pair_maps, mapped_by_us, syms_a):
+    obj = OBJECTS_A / Path(unit).with_suffix(".o")
+    if not obj.is_file():
+        return set(), {}, {}
+    defs, _und, _addends = elf_symbols(obj)
+    fn_names = {name for name, (_sec, _vma, _sz, is_fn) in syms_a.items()
+                if is_fn}
+    unit_fns = sorted(d for d in defs if d in fn_names)
+    fm = {}
+    umap = defaultdict(Counter)
+    for old in unit_fns:
+        cand = mapped_by_us.get(old, [])
+        if len(cand) != 1:
+            continue
+        fm[old] = cand[0]["jp_name"]
+        for sym, counter in pair_maps.get(old, {}).items():
+            umap[sym].update(counter)
+    return unit_fns, fm, umap
+
+
+def compute_offset_rules(unit: str, pair_maps, mapped_by_us, syms_a, syms_b,
+                          flags: list[str]) -> list[dict]:
+    obj = OBJECTS_A / Path(unit).with_suffix(".o")
+    if not obj.is_file():
+        return []
+    remap = parse_remap_flags(flags)
+    _defs, und, addends = elf_symbols(obj)
+    _unit_fns, _fm, umap = unit_strong_maps(unit, pair_maps, mapped_by_us, syms_a)
+    rules = {}
+    for old in sorted(und):
+        adds = sorted(a for a in addends.get(old, set()) if a != 0)
+        if not adds or old not in syms_a:
+            continue
+        sec, vma, _sz, _isfn = syms_a[old]
+        base_new = remap.get(old, old)
+        if base_new not in syms_b:
+            continue
+        base_vma = syms_b[base_new][1]
+        for add in adds:
+            eff = [n for n in symbol_at(syms_a, sec, vma + add)
+                   if n in umap]
+            if len(eff) != 1:
+                continue
+            try:
+                new_eff = pick_unique(umap[eff[0]], f"{unit}: {eff[0]}")
+            except ReuseError:
+                continue
+            if new_eff not in syms_b:
+                continue
+            if base_vma + add == syms_b[new_eff][1]:
+                continue
+            rules[(base_new, add)] = new_eff
+    return [{"base": base, "offset": offset, "target": target}
+            for (base, offset), target in sorted(rules.items())]
+
+
+def _map_asm_bodies(source: str, fn) -> str:
+    pat = re.compile(r"asm\s+[^\n{;]*\b[A-Za-z_]\w*\s*\([^)]*\)\s*\{")
+    out = []
+    pos = 0
+    for m in pat.finditer(source):
+        body_start = m.end()
+        i = body_start
+        depth = 1
+        while i < len(source):
+            if source[i] == "{":
+                depth += 1
+            elif source[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        if depth != 0:
+            continue
+        out.append(source[pos:body_start])
+        out.append(fn(source[body_start:i]))
+        out.append(source[i:pos + i - pos] if False else source[i:i + 1])
+        pos = i + 1
+    out.append(source[pos:])
+    return "".join(out)
+
+
+def apply_source_rules(source: str, rules: list[dict],
+                       syms_b: dict | None = None) -> str:
+    if not rules:
+        return source
+    def rewrite_body(body: str) -> str:
+        for rule in rules:
+            base = rule["base"]
+            offset = int(rule["offset"])
+            target = rule["target"]
+            pat = re.compile(
+                r"\b" + re.escape(base) + r"\s*([+-])\s*(0x[0-9A-Fa-f]+|\d+)\b")
+            def repl(m):
+                val = int(m.group(2), 0)
+                if m.group(1) == "-":
+                    val = -val
+                return target if val == offset else m.group(0)
+            body = pat.sub(repl, body)
+        return body
+    source = _map_asm_bodies(source, rewrite_body)
+    if syms_b is not None:
+        source = ensure_patch_declarations(
+            source, [[r["target"]] for r in rules], syms_b)
+    return source
+
+
+def load_source_rules(path: Path = SOURCE_RULES) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    if not path.is_file():
+        return out
+    with path.open(encoding="utf-8", newline="") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            out.setdefault(row["unit"], []).append(row)
+    return out
+
+
+def write_source_rules(rows: list[dict], path: Path = SOURCE_RULES) -> None:
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        for row in rows:
+            fh.write(json.dumps(row, sort_keys=True) + "\n")
+
+
 def gfee01_compile_options() -> dict[str, dict]:
     """Resolved GFEE01 object options, owned by configure.py, retargeted to GFEP01."""
     if str(ROOT) not in sys.path:
@@ -452,14 +874,22 @@ def gfee01_compile_options() -> dict[str, dict]:
     return out
 
 
-def compile_probe(unit: str, flags: list[str],
-                  options: dict[str, dict]) -> tuple[int, Path, str]:
+def compile_probe(unit: str, flags: list[str], options: dict[str, dict],
+                  patches: dict[str, list[str]] | None = None,
+                  syms_b: dict | None = None,
+                  rules: list[dict] | None = None
+                  ) -> tuple[int, Path, str]:
     remap = parse_remap_flags(flags)
     src = ROOT / "src" / unit
     text = src.open(encoding="utf-8", newline="").read()
+    gen_text = rewrite_source(text, remap)
+    if rules:
+        gen_text = apply_source_rules(gen_text, rules, syms_b)
+    if patches:
+        gen_text = apply_asm_patches(gen_text, patches, syms_b)
     gen = ROOT / "build" / "gfep01_reuse_probe" / "gen" / unit
     gen.parent.mkdir(parents=True, exist_ok=True)
-    gen.write_text(rewrite_source(text, remap), encoding="utf-8", newline="")
+    gen.write_text(gen_text, encoding="utf-8", newline="")
     out = ROOT / "build" / "gfep01_reuse_probe" / "obj" / unit.replace("/", "_").replace(".c", "")
     out.parent.mkdir(parents=True, exist_ok=True)
     obj = out.with_suffix(".o")
@@ -480,14 +910,14 @@ def masked_compare(obj: Path, syms_b=None) -> tuple[bool, str]:
     code, funcs, relocs, payload, sda21 = o2dol.load_object(obj)
     if payload:
         return False, f"payload {payload}"
+    if syms_b is None:
+        syms_b = load_symbols(SYMBOLS_B)
     _defs, und, _addends = elf_symbols(obj)
     missing_undef = sorted(s for s in und if s not in syms_b)
     if missing_undef:
         return False, f"undefined GFEP01 symbol(s) {missing_undef[:5]}"
     data = (ROOT / "orig" / "GFEP01" / "sys" / "main.dol").read_bytes()
     rows = [s for s in dol.Dol.parse(data).sections if s.size]
-    if syms_b is None:
-        syms_b = load_symbols(SYMBOLS_B)
     syms = syms_b
 
     def dol_at(vma: int, n: int) -> bytes:
@@ -574,6 +1004,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="write config/GFEP01/reuse.tsv and splits.txt")
     ap.add_argument("--probe", action="store_true",
                     help="compile each candidate and reject masked mismatches")
+    ap.add_argument("--near-asm", action="store_true",
+                    help="include text-only units whose near fns are asm-style")
     args = ap.parse_args(argv)
     if not args.all and not args.only:
         ap.error("pass --all or at least one --only UNIT")
@@ -585,7 +1017,10 @@ def main(argv: list[str] | None = None) -> int:
         mapped_by_us = function_rows(rows)
         aliases = alias_definitions()
         options = gfee01_compile_options() if args.probe else {}
+        tgt_asm = asm_by_name("GFEP01")
         cands = candidates(rows, syms_a, syms_b)
+        if args.near_asm:
+            cands.extend(near_asm_candidates(rows, syms_a, tgt_asm))
         if args.prefix:
             cands = [c for c in cands if c["unit"].startswith(args.prefix)]
         wanted = set(args.only)
@@ -595,17 +1030,39 @@ def main(argv: list[str] | None = None) -> int:
             if missing:
                 raise ReuseError(f"not eligible text-only units: {missing}")
         selected = []
+        patch_rows = []
+        rule_rows = []
         rejected = []
         for c in cands:
             unit = c["unit"]
+            kind = c.get("kind", "pure")
+            patches = None
+            unit_patches = []
+            if kind == "near":
+                patches = {}
+                for row in c["rows"]:
+                    if row["match_class"] == "near":
+                        lines = asm_body_lines(row["jp_name"])
+                        patches[row["jp_name"]] = lines
+                        unit_patches.append({
+                            "unit": unit,
+                            "old_fn": row["us_name"],
+                            "jp_name": row["jp_name"],
+                            "lines": lines,
+                        })
+            patched_fns = {row["us_name"] for row in c["rows"]
+                           if row["match_class"] == "near"} if kind == "near" else None
             try:
                 flags = unit_flags(unit, pair_maps, mapped_by_us, syms_a,
-                                   syms_b, aliases)
+                                   syms_b, aliases, patched_fns)
             except ReuseError as e:
                 rejected.append((unit, str(e)))
                 continue
+            unit_rules = compute_offset_rules(
+                unit, pair_maps, mapped_by_us, syms_a, syms_b, flags)
             if args.probe:
-                rc, obj, log = compile_probe(unit, flags, options)
+                rc, obj, log = compile_probe(
+                    unit, flags, options, patches, syms_b, unit_rules)
                 if rc != 0:
                     rejected.append((unit, f"compile failed: {log[-200:]}"))
                     continue
@@ -620,11 +1077,19 @@ def main(argv: list[str] | None = None) -> int:
                 "end": c["end"],
                 "flags": " ".join(flags),
             })
+            patch_rows.extend(unit_patches)
+            for rule in unit_rules:
+                item = {"unit": unit}
+                item.update(rule)
+                rule_rows.append(item)
         sel_bytes = sum(int(r['end']) - int(r['start']) for r in selected)
         print(f"gfep01_reuse: selected {len(selected)} unit(s), "
               f"{sel_bytes} B, rejected {len(rejected)}")
         for unit, why in rejected:
             print(f"  reject {unit}: {why}")
+        if patch_rows:
+            print(f"gfep01_reuse: asm patches {len(patch_rows)} function(s), "
+                  f"{sum(len(json.dumps(r)) for r in patch_rows)} B")
         if args.dry_run:
             for row in selected[:20]:
                 print(f"  {row['unit']} 0x{row['start']:X}-0x{row['end']:X} "
@@ -632,10 +1097,17 @@ def main(argv: list[str] | None = None) -> int:
             if len(selected) > 20:
                 print(f"  ... {len(selected) - 20} more units")
             return 0
+        if rule_rows:
+            print(f"gfep01_reuse: source offset rules {len(rule_rows)} row(s)")
         if args.write:
             write_manifest(selected)
             write_splits(selected)
+            write_source_rules(rule_rows)
+            if args.near_asm or patch_rows:
+                write_asm_patches(patch_rows)
+                print(f"wrote {ASM_PATCH.relative_to(ROOT)}")
             print(f"wrote {MANIFEST.relative_to(ROOT)} and {SPLITS.relative_to(ROOT)}")
+            print(f"wrote {SOURCE_RULES.relative_to(ROOT)}")
         return 0
     except ReuseError as e:
         print(f"gfep01_reuse: {e}", file=sys.stderr)
