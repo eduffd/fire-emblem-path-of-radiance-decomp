@@ -8776,3 +8776,4 @@ gfep01/auto/gap_00_800034AC_init.s:
 
 gfep01/auto/auto_00_80003100_init_800053E0.c:
 	.init       start:0x800053E0 end:0x80005544
+# classification probe for issue #191
