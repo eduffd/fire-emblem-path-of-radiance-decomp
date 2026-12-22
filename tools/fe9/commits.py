@@ -210,6 +210,9 @@ HOOK_CHECKS = (
     Check("commit-fixtures",
           (sys.executable, "-m", "tools.fe9.commit_fixtures"),
           "fix the git-mechanics case the fixture names"),
+    Check("rename-symbol-fixtures",
+          (sys.executable, "-m", "tools.fe9.rename_symbol_fixtures"),
+          "fix the objcopy resolution the fixture names"),
 )
 
 

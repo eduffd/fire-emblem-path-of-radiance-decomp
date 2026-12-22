@@ -168,6 +168,12 @@ jobs:
       - name: Porcelain fixtures
         run: python3 -m tools.fe9.porcelain_fixtures
 
+      # rename_symbol resolves powerpc-eabi-objcopy.exe on Windows and
+      # the extensionless name on POSIX; the platform suffix cannot be
+      # dropped (issue #189).
+      - name: Rename symbol fixtures
+        run: python3 -m tools.fe9.rename_symbol_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
