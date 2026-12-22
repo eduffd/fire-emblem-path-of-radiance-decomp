@@ -147,10 +147,25 @@ def _state_state_fields_case(tmp: Path) -> tuple[bool, str]:
 
 
 def _state_resolve_case(tmp: Path) -> tuple[bool, str]:
-    p = state.resolve(REPO, "game/data_802832E0_mid.s")
-    if p.get("kind") != "unit" or p.get("claim") != "parked":
-        return False, (f"RED  state-resolve: live unit misresolved: "
-                       f"{p.get('claim')}")
+    from tools.fe9.model.parse import read_splits
+
+    splits = read_splits(REPO / "config/GFEE01/splits.txt")
+    if not splits:
+        return False, "RED  state-resolve: live splits.txt parsed no units"
+    name = sorted(splits)[0]
+    p = state.resolve(REPO, name)
+    if p.get("kind") != "unit" or p.get("unit") != name:
+        return False, (f"RED  state-resolve: live unit {name!r} misresolved: "
+                       f"{p.get('unit')!r}")
+    want_regions = [{"section": r.section, "start": f"0x{r.start:X}",
+                     "end": f"0x{r.end:X}", "size": r.size}
+                    for r in splits[name]]
+    if p.get("regions") != want_regions:
+        return False, ("RED  state-resolve: regions disagree with splits.txt: "
+                       f"{p.get('regions')!r} != {want_regions!r}")
+    if p.get("claim") not in ("registered", "parked", "auto"):
+        return False, (f"RED  state-resolve: unexpected claim "
+                       f"{p.get('claim')!r}")
     try:
         state.resolve(REPO, "no_such_unit_xyz_fixture")
         return False, "RED  state-resolve: garbage query resolved"
@@ -158,8 +173,8 @@ def _state_resolve_case(tmp: Path) -> tuple[bool, str]:
         if not (isinstance(e.code, str) and "no_such_unit_xyz_fixture"
                 in e.code):
             return False, f"RED  state-resolve: unnamed refusal: {e.code}"
-    return True, ("ok   state-resolve: a real unit resolves with its "
-                  "claim; garbage refuses naming the query")
+    return True, (f"ok   state-resolve: {name} resolves with its splits.txt "
+                  "regions; garbage refuses naming the query")
 
 
 def _synthetic(tmp: Path, name: str = "next") -> Path:

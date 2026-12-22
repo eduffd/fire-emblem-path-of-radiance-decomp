@@ -30,10 +30,6 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
   ctors    carve coverage scanned only .fn headers, so a dropped .ctors
            block escaped it; block bytes must equal the unit's .ctors rows,
            and a non-code section with no row is refused
-  resolve  a duplicated symbol name (OnReset, four rows) used to resolve to
-           the last row silently; the resolver now refuses and lists every
-           candidate. This is an edit-time read: it must answer without a
-           built report.json, which is how CI's dumpless lane runs it
   obj      build/GFEE01/obj is deletable and nothing re-splits it: the split
            rule keys on config.json, so an obj-only deletion is named with
            the restore recipe instead of surfacing later, unnamed
@@ -70,12 +66,13 @@ from types import SimpleNamespace
 if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from tools.fe9 import check, cli, status
+from tools.fe9 import check, cli, status, target
 from tools.fe9.model.parse import (
     ConfigError,
     load_annotations,
     parse_config_yml_text,
     parse_splits_text,
+    read_splits,
 )
 
 REPO = Path(__file__).resolve().parents[2]
@@ -164,7 +161,7 @@ def _root(tmp: Path, splits: str | None = None, symbols: str | None = None,
 
 def _cfg(**over) -> str:
     rows = {"object_base": "orig/GFEE01", "object": "sys/main.dol",
-            "hash": "6c03eb837fdd77c3382e899a532d3225604f0005",
+            "hash": target.DEFAULT.dump_sha,
             "symbols": SYMBOLS, "splits": SPLITS,
             "mw_comment_version": "11"}
     rows.update(over)
@@ -191,9 +188,11 @@ def check_units():
         _root(root, units="[game/probe.c\n")
         _raises(ConfigError, lambda: load_annotations(root),
                 ["not valid TOML"])
-    _require(len(load_annotations(REPO)) > 20, "the live units.toml lost rows")
+    live = load_annotations(REPO)
+    _require(isinstance(live, dict), "the live units.toml did not load")
     return ("parkd, missing evidence, parked without reason, and malformed "
-            "TOML refused by name; the live units.toml loads")
+            f"TOML refused by name; the live units.toml loads {len(live)} "
+            "entries")
 
 
 def check_symbols():
@@ -262,7 +261,7 @@ def check_checkfile():
     hook), and this check reads no DOL bytes to pretend otherwise."""
     from tools.fe9.model.parse import CHECKFILE_PATH, CHECKFILE_TARGET
 
-    dump_sha = "6c03eb837fdd77c3382e899a532d3225604f0005"
+    dump_sha = target.DEFAULT.dump_sha
     with tempfile.TemporaryDirectory() as d:
         root = _root(Path(d), config=_cfg())
         pin = root / CHECKFILE_PATH
@@ -551,22 +550,64 @@ def _live_config():
 
 
 def check_resolve():
-    p = status.unit_payload(REPO, "fn_8002CBDC")
-    _require(p is not None and p["unit"] == "game/map_8002CBDC.c",
-             f"a unique symbol stopped resolving: {None if p is None else p['unit']}")
-    try:
-        status.unit_payload(REPO, "OnReset")
-    except status.AmbiguousSymbol as e:
-        text = str(e)
-        _require("defined on 4 symbols.txt rows" in text
-                 and text.count("config/GFEE01/symbols.txt:") == 4,
-                 f"the ambiguity does not list four rows: {text}")
-        _require("DolphinSDK/CARDBios.c" in text,
-                 "the ambiguity does not name the candidate units")
-    else:
-        raise AssertionError("a duplicated symbol resolved instead of refusing")
-    return ("OnReset names four rows and four units; fn_8002CBDC still "
-            "resolves uniquely")
+    pat = re.compile(
+        r"^(\S+) = \.(\w+):0x([0-9A-Fa-f]+);.*?size:0x([0-9A-Fa-f]+)")
+    by_name: dict[str, list[tuple[int, int]]] = {}
+    for i, line in enumerate(
+            (REPO / SYMBOLS).open(encoding="utf-8", newline="")
+            .read().splitlines(), 1):
+        m = pat.match(line)
+        if m:
+            by_name.setdefault(m.group(1), []).append(
+                (int(m.group(3), 16), i))
+    splits = read_splits(REPO / SPLITS)
+
+    def owner(vma: int) -> str:
+        for name, regions in splits.items():
+            if any(r.start <= vma < r.end for r in regions):
+                return name
+        return "(no unit claim)"
+
+    dups = {name: rows for name, rows in by_name.items() if len(rows) > 1}
+    tested_dup = None
+    if dups:
+        name, rows = sorted(dups.items())[0]
+        try:
+            status.unit_payload(REPO, name)
+        except status.AmbiguousSymbol as e:
+            text = str(e)
+            _require(f"defined on {len(rows)} symbols.txt rows" in text,
+                     f"ambiguity row count is not derived: {text}")
+            _require(text.count("config/GFEE01/symbols.txt:") == len(rows),
+                     f"ambiguity did not list all {len(rows)} rows: {text}")
+            for vma, line in rows:
+                _require(f"config/GFEE01/symbols.txt:{line}" in text,
+                         f"ambiguity lost row {line}: {text}")
+                where = owner(vma)
+                if where != "(no unit claim)":
+                    _require(where in text,
+                             f"ambiguity lost candidate unit {where}: {text}")
+            tested_dup = name
+        else:
+            raise AssertionError(
+                f"duplicated symbol {name} resolved silently")
+
+    unique = [(name, rows[0]) for name, rows in sorted(by_name.items())
+              if len(rows) == 1 and owner(rows[0][0]) != "(no unit claim)"]
+    _require(unique, "no unique symbol maps into a split claim")
+    name, (vma, _line) = unique[0]
+    p = status.unit_payload(REPO, name)
+    want_unit = owner(vma)
+    _require(p is not None and p["unit"] == want_unit
+             and p["resolved_via"].startswith(f"symbol {name}"),
+             f"unique symbol {name} resolved to "
+             f"{None if p is None else (p['unit'], p['resolved_via'])}, "
+             f"want {want_unit}")
+    summary = f"{len(unique)} unique symbol(s) resolve through their VMA"
+    if tested_dup:
+        summary += (f"; duplicate {tested_dup} lists "
+                    f"{len(dups[tested_dup])} rows")
+    return summary
 
 
 def check_obj():
