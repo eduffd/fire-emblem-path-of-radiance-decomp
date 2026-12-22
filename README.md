@@ -2,8 +2,8 @@
 
 [![Build status]][ci]
 
-[ci]: https://github.com/eduffd/fire-emblem-decomp/actions/workflows/ci.yml
-[Build status]: https://github.com/eduffd/fire-emblem-decomp/actions/workflows/ci.yml/badge.svg
+[ci]: https://github.com/eduffd/fire-emblem-path-of-radiance-decomp/actions/workflows/ci.yml
+[Build status]: https://github.com/eduffd/fire-emblem-path-of-radiance-decomp/actions/workflows/ci.yml/badge.svg
 
 This repo contains a matching decompilation of Fire Emblem: Path of Radiance
 for the Nintendo GameCube (USA, GFEE01), plus byte-verified build targets for
