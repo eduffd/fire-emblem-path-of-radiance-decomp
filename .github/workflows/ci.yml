@@ -272,7 +272,7 @@ jobs:
           rm -rf orig
           mkdir orig
           cp -r "$HOME/$DUMP_STORE" orig/
-          python3 configure.py -v "$VERSION"
+          python3 configure.py --map -v "$VERSION"
           # Ninja state files are gitignored caches; reset them so a job
           # killed mid-build cannot leave them stale.
           rm -f .ninja_deps .ninja_log
@@ -310,7 +310,10 @@ jobs:
           VERSION: ${{ matrix.version }}
         run: |
           set -eux
-          python3 configure.py -v "$VERSION"
+          # A warm build/ cache (clean: false) can keep a stale map from an
+          # earlier dump-mode run; remove it so build-only uploads no map.
+          rm -f build/"$VERSION"/*.MAP
+          python3 configure.py --map -v "$VERSION"
           echo "build-only (no dump): $VERSION configure validation only"
 
       - name: Upload verification evidence
@@ -321,6 +324,7 @@ jobs:
           path: |
             .verify/
             build/${{ matrix.version }}/report.json
+            build/${{ matrix.version }}/**/*.MAP
           if-no-files-found: ignore
 
   # Cheap dumpless lane: every command's --help exits 0, prints something,
