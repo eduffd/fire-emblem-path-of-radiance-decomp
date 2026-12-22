@@ -27,18 +27,24 @@ Evidence files: `.verify/dol-check-GFEJ01-20261222-190243.txt` (baseline),
 `.verify/dol-check-GFEJ01-20261222-193601.txt` (wave 2),
 `.verify/dol-check-GFEJ01-20261222-194448.txt` (wave 3).
 
-GFEP01 (`configure.py -v GFEP01`): each wave's configure run exited 0 and
-its stdout log is `.verify/issue202-gfep01-config-wave1.log`,
+GFEP01: after copying `orig/GFEP01/sys/main.dol` from Spark1
+`fe9-dump` (sha1 `b3047fd669d35319e3ae72cef330cc8c64e508d1`),
+`python3 configure.py -v GFEP01` exited 0
+(`.verify/issue202-gfep01-config-with-dump.log`) and
+`ninja build/GFEP01/main.dol` exited 0
+(`.verify/issue202-gfep01-ninja-with-dump.log`).
+`dol_check.py --version GFEP01 --relink`:
+
+    PASS: relinked DOL is byte-identical to the original loaded image (0 differing bytes of 0x2B04A0; build sha1 1cf18d42d52c745d533715895c3a6649802324e9, orig sha1 b3047fd669d35319e3ae72cef330cc8c64e508d1; the two sha1s differ because orig's 131936B after 0x2B04A0 is trailing data outside the loaded image)
+
+Evidence file: `.verify/dol-check-GFEP01-20261222-204232.txt`. Earlier
+configure-only logs remain at `.verify/issue202-gfep01-config-wave1.log`,
 `.verify/issue202-gfep01-config-wave2.log`,
-`.verify/issue202-gfep01-config-wave3.log`; those logs hold stdout only,
-so the per-wave exit codes come from the run transcript. A fresh final
-rerun captured both stdout and exit status: `.verify/issue202-gfep01-config-final.log`
-and `.verify/issue202-gfep01-config-final-rc.txt` (`exit: 0`). Relink is
-blocked on this machine because `orig/GFEP01/sys/main.dol` is absent:
-`ninja build/GFEP01/main.dol` fails with `Reading directory orig/GFEP01`
-(`.verify/issue202-gfep01-ninja.log`), and
-`dol_check.py --version GFEP01 --relink` exits 2
-(`.verify/dol-check-GFEP01-20261222-190259.txt`).
+`.verify/issue202-gfep01-config-wave3.log`,
+`.verify/issue202-gfep01-config-final.log`,
+`.verify/issue202-gfep01-config-final-rc.txt`, with the pre-dump failure
+logs `.verify/issue202-gfep01-ninja.log` and
+`.verify/dol-check-GFEP01-20261222-190259.txt`.
 
 ## Naming census
 
@@ -103,12 +109,13 @@ and `.audit/gfep01-fnmap.tsv` have `updated_rows= 4 stale_rows= 0`; the
 four updated rows per map are listed there with `jp_name | us_name | us_unit`.
 
 Manifest/trail: `.audit/issue202-rename-manifest.tsv`,
-`.audit/issue202-rename.tsv`; DECISIONS rows 3168-3170 recorded via `cite`.
+`.audit/issue202-rename.tsv`; DECISIONS rows 3168-3171 recorded via `cite`,
+the last row recording the GFEP01 PASS after dump provisioning.
 
 ## Known limits
 
-- GFEP01 relink is unverified on this machine (dump absent); its reuse and
-  splits edits are configure-validated only.
+- GFEP01 relink is now verified PASS with 0 differing bytes of `0x2B04A0`
+  after provisioning the dump; its earlier configure-only evidence remains.
 - Three code waves landed (#204, #203, #205) and #206 map refresh was
   checked; the bulk `src/game` rename backlog remains open.
 - `.verify/` artifacts are machine-local; the exact outputs are copied in
