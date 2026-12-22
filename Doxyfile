@@ -1,5 +1,7 @@
 # Doxyfile for Fire Emblem: Path of Radiance documentation.
-# Concise configuration modeled on zeldaret/tp's Doxyfile.
+# Concise configuration modeled on zeldaret/tp's Doxyfile, with the
+# doxygen-awesome-css v2.5.0 theme vendored under
+# docs/doxygen-awesome-css-2.5.0/ (as zeldaret/tp vendors 2.3.2).
 
 #---------------------------------------------------------------------------
 # Project related configuration options
@@ -42,11 +44,28 @@ USE_MDFILE_AS_MAINPAGE =
 
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
-HTML_COLORSTYLE        = AUTO_LIGHT
+# doxygen-awesome-css requires LIGHT since Doxygen 1.9.5.
+HTML_COLORSTYLE        = LIGHT
 GENERATE_TREEVIEW      = YES
 FULL_SIDEBAR           = NO
 DISABLE_INDEX          = NO
 SEARCHENGINE           = YES
+HTML_DYNAMIC_MENUS     = YES
+HTML_DYNAMIC_SECTIONS  = YES
+HTML_CODE_FOLDING      = YES
+HTML_COPY_CLIPBOARD    = YES
+# Theme: custom header + extra stylesheets/files from the vendored theme.
+HTML_HEADER            = docs/doxygen-awesome-css-2.5.0/doxygen-custom/header.html
+HTML_EXTRA_STYLESHEET  = docs/doxygen-awesome-css-2.5.0/doxygen-awesome.css \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-awesome-sidebar-only.css \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-awesome-sidebar-only-darkmode-toggle.css
+HTML_EXTRA_FILES       = docs/doxygen-awesome-css-2.5.0/doxygen-awesome-darkmode-toggle.js \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-awesome-interactive-toc.js \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-awesome-fragment-copy-button.js \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-awesome-paragraph-link.js \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-awesome-tabs.js \
+                         docs/doxygen-awesome-css-2.5.0/logo.drawio.svg \
+                         docs/doxygen-awesome-css-2.5.0/doxygen-custom/toggle-alternative-theme.js
 
 #---------------------------------------------------------------------------
 # Non-HTML outputs

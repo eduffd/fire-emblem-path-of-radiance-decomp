@@ -1,5 +1,5 @@
 /*!
-@mainpage Fire Emblem: Path of Radiance
+@mainpage About
 
 @tableofcontents
 
