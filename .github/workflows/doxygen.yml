@@ -8,12 +8,16 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A main push must not cancel an in-progress Pages deployment.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
-# GitHub Pages deployment is deferred until Pages is enabled on this repo.
+# Docs build and artifact upload run on every event. Pages deployment runs
+# only from main, now that the operator enabled Pages.
 
 jobs:
   doxygen:
@@ -54,3 +58,20 @@ jobs:
           name: doxygen-html
           path: docs/doxygen/html
           if-no-files-found: error
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/doxygen/html
+
+  deploy:
+    needs: doxygen
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
