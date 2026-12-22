@@ -1,0 +1,56 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]  # pull_request covers branch pushes; this guards main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# GitHub Pages deployment is deferred until Pages is enabled on this repo.
+
+jobs:
+  doxygen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen 1.18.0
+        run: |
+          set -eu
+          curl -fsSL \
+            https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz \
+            -o "$RUNNER_TEMP/doxygen-1.18.0.linux.bin.tar.gz"
+          tar -xzf "$RUNNER_TEMP/doxygen-1.18.0.linux.bin.tar.gz" -C "$RUNNER_TEMP"
+          test -x "$RUNNER_TEMP/doxygen-1.18.0/bin/doxygen"
+          echo "$RUNNER_TEMP/doxygen-1.18.0/bin" >> "$GITHUB_PATH"
+
+      - name: Build documentation
+        run: |
+          set -eu
+          doxygen Doxyfile 2> doxygen-warnings.log
+
+      - name: Check documentation warnings
+        run: |
+          set -eu
+          warnings="$(grep -c 'warning:' doxygen-warnings.log || true)"
+          if [ "$warnings" -gt 7 ]; then
+            echo "Doxygen emitted $warnings warnings, above the 7-warning probe baseline:" >&2
+            cat doxygen-warnings.log >&2
+            exit 1
+          fi
+          echo "Doxygen warnings: $warnings (baseline: 7)"
+
+      - name: Upload HTML docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-html
+          path: docs/doxygen/html
+          if-no-files-found: error
