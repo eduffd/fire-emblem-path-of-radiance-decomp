@@ -750,7 +750,8 @@ def rule_enforcer_table(root: Path):
         return (["CLAUDE.md is missing: the rule-to-enforcer table cannot be "
                  "checked; fix: restore CLAUDE.md and its "
                  "rule-enforcer-table markers"], 0, 0)
-    text = claude.read_text(encoding="utf-8", newline="")
+    with claude.open(encoding="utf-8", newline="") as fh:
+        text = fh.read()
     start = text.find(_ENFORCER_START)
     end = text.find(_ENFORCER_END, start + 1) if start >= 0 else -1
     if start < 0 or end < 0:
@@ -803,8 +804,8 @@ def rule_enforcer_table(root: Path):
                     f"command, or restore {rel.as_posix()} "
                     f"(python3 -m tools.fe9.cli --check lists the commands "
                     f"that exist)")
-            elif is_module and "__main__" not in path.read_text(
-                    encoding="utf-8", errors="replace"):
+            elif is_module and "__main__" not in path.open(
+                    encoding="utf-8", errors="replace", newline="").read():
                 errors.append(
                     f"CLAUDE.md rule {rule!r}: named enforcer command "
                     f"`{token}` points at {rel.as_posix()} with no __main__ "
