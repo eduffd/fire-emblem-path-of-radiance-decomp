@@ -1,0 +1,78 @@
+# Doxyfile for Fire Emblem: Path of Radiance documentation.
+# Concise configuration modeled on zeldaret/tp's Doxyfile.
+
+#---------------------------------------------------------------------------
+# Project related configuration options
+#---------------------------------------------------------------------------
+
+PROJECT_NAME           = "Fire Emblem: Path of Radiance"
+PROJECT_BRIEF          = "Matching decompilation of Fire Emblem: Path of Radiance for the Nintendo GameCube (GFEE01 USA, GFEP01 Europe, GFEJ01 Japan)"
+OUTPUT_DIRECTORY       = docs/doxygen/
+OUTPUT_LANGUAGE        = English
+
+#---------------------------------------------------------------------------
+# Input and extraction
+#---------------------------------------------------------------------------
+
+INPUT                  = docs/mainpage.h \
+                         src/ \
+                         include/ \
+                         README.md
+FILE_PATTERNS          = *.c \
+                         *.h \
+                         *.cpp \
+                         *.md \
+                         *.dox \
+                         *.inc
+RECURSIVE              = YES
+EXCLUDE                = src/gfep01/auto \
+                         src/gfej01/auto
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+# docs/mainpage.h's @mainpage owns the index page.
+USE_MDFILE_AS_MAINPAGE =
+
+#---------------------------------------------------------------------------
+# HTML output
+#---------------------------------------------------------------------------
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = AUTO_LIGHT
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = NO
+DISABLE_INDEX          = NO
+SEARCHENGINE           = YES
+
+#---------------------------------------------------------------------------
+# Non-HTML outputs
+#---------------------------------------------------------------------------
+
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+GENERATE_DOCBOOK       = NO
+GENERATE_PERLMOD       = NO
+
+#---------------------------------------------------------------------------
+# Preprocessing and warnings
+#---------------------------------------------------------------------------
+
+ENABLE_PREPROCESSING   = YES
+QUIET                  = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = NO
+WARN_AS_ERROR          = NO
+
+#---------------------------------------------------------------------------
+# Rendering
+#---------------------------------------------------------------------------
+
+HAVE_DOT               = NO
+TIMESTAMP              = NO

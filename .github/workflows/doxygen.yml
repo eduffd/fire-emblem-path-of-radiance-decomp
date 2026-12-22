@@ -1,0 +1,77 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]  # pull_request covers branch pushes; this guards main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # A main push must not cancel an in-progress Pages deployment.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Docs build and artifact upload run on every event. Pages deployment runs
+# only from main, now that the operator enabled Pages.
+
+jobs:
+  doxygen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen 1.18.0
+        run: |
+          set -eu
+          curl -fsSL \
+            https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.linux.bin.tar.gz \
+            -o "$RUNNER_TEMP/doxygen-1.18.0.linux.bin.tar.gz"
+          tar -xzf "$RUNNER_TEMP/doxygen-1.18.0.linux.bin.tar.gz" -C "$RUNNER_TEMP"
+          test -x "$RUNNER_TEMP/doxygen-1.18.0/bin/doxygen"
+          echo "$RUNNER_TEMP/doxygen-1.18.0/bin" >> "$GITHUB_PATH"
+
+      - name: Build documentation
+        run: |
+          set -eu
+          doxygen Doxyfile 2> doxygen-warnings.log
+
+      - name: Check documentation warnings
+        run: |
+          set -eu
+          warnings="$(grep -c 'warning:' doxygen-warnings.log || true)"
+          if [ "$warnings" -gt 7 ]; then
+            echo "Doxygen emitted $warnings warnings, above the 7-warning probe baseline:" >&2
+            cat doxygen-warnings.log >&2
+            exit 1
+          fi
+          echo "Doxygen warnings: $warnings (baseline: 7)"
+
+      - name: Upload HTML docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: doxygen-html
+          path: docs/doxygen/html
+          if-no-files-found: error
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/doxygen/html
+
+  deploy:
+    needs: doxygen
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

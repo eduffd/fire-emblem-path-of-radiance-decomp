@@ -43,13 +43,41 @@ It builds `sys/main.dol` for all three game IDs:
 # Dependencies
 
 - Python 3.
-- ninja. On macOS: `brew install ninja`.
-  - Also available via pip: `pip install ninja`.
+- ninja.
 
 All other tooling (decomp-toolkit, objdiff-cli, binutils, wibo, and the
 CodeWarrior compilers from files.decomp.dev) downloads automatically on the
 first build. On Apple Silicon, mwcc runs under wibo through Rosetta; no
 Docker or Wine is needed.
+
+## Windows
+
+- Install [Python 3](https://www.python.org/downloads/) and add it to `%PATH%`.
+- Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
+  - Quick install via pip: `pip install ninja`
+
+## macOS
+
+- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
+
+  ```sh
+  brew install ninja
+  ```
+
+## Linux
+
+- Install Python 3 and ninja with your distribution's package manager.
+  On Debian/Ubuntu:
+
+  ```sh
+  sudo apt install python3 ninja-build
+  ```
+
+  On Fedora:
+
+  ```sh
+  sudo dnf install python3 ninja-build
+  ```
 
 # Building
 
