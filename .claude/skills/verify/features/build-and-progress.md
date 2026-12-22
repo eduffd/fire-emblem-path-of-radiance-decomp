@@ -73,7 +73,7 @@ Preconditions:
   build or 100% status is not an accept verdict (objdiff misses link packing).
 - The status surface is GFEE01-only and `dol_check --version GFEP01`/
   `--version GFEJ01` skips the GFEE01 progress summary. With `-v GFEP01`
-  configured, `ninja build/GFEP01/report.json` still generates an objdiff
-  report for the GFEP01 units.
+  or `-v GFEJ01` configured, `ninja build/<version>/report.json` still
+  generates an objdiff report for that target's units.
 - `status --json` reports `hooks_installed`; when false, run
   `python3 -m tools.fe9.commits install` once per clone.

@@ -16,11 +16,16 @@ must provide your own dump of the game.
 
 The GFEP01 target has started its C source port with a first relink-verified
 unit reusing shared GFEE01 source, registered through version-gated GFEP01
-entries in `configure.py`. GFEJ01 still links dtk-split units from its DOL
-only. `.audit/gfep01-target-report.md` and `.audit/gfej01-target-report.md`
-record their measured deltas and source-reuse plans, and
+entries in `configure.py`. GFEJ01 now carries a relink-verified full C/C++
+source port following the PR #187 reuse layout: shared GFEE01 sources are
+selected through `config/GFEJ01/reuse.tsv` and remapped through
+`asm_patch.jsonl` and `source_rules.jsonl`, while JP-only generated units
+live under `src/gfej01/auto/`. It reaches 100.00% objdiff `matched_code`
+(2,484,276 / 2,484,276 bytes) with a byte-identical relink.
+`.audit/gfep01-target-report.md` and `.audit/gfej01-target-report.md`
+record their measured deltas and source-reuse plans,
 `.audit/gfep01-function-map.tsv` records the per-function GFEP01-to-GFEE01
-reuse map.
+reuse map, and `.audit/gfej01-100.tsv` records the GFEJ01 port trail.
 
 Live GFEE01 source status: `python3 -m tools.fe9.status` (the former generated status block was removed; the README carries no derived state).
 
@@ -142,8 +147,10 @@ tables.
   declarations with the first C unit claim (`game/fn_800056CC.c`), an empty
   units table for future work, and its sealed `build.sha1`.
 - `config/GFEJ01/`: the Japanese target config, dtk-derived symbols and split
-  declarations, an empty units table for future work, and its sealed
-  `build.sha1`.
+  declarations, the shared-source reuse manifest (`reuse.tsv`), asm patch and
+  source-rule manifests for the full C/C++ source port (shared GFEE01 sources
+  plus generated units under `src/gfej01/auto/`), an empty units table for
+  future work, and its sealed `build.sha1`.
 - `DECISIONS.tsv`: the decision log (what, why, evidence, result).
 - `docs/lessons.tsv`: the lesson log (cited by receipts).
 
@@ -175,8 +182,11 @@ deferred.
   future reimplementation, not for the DOL decompilation.
 - GFEP01 has a first relink-verified C source slice; its full source
   decompilation, status progress surface, fleet tooling, and version-aware
-  commit-hook or CI classification remain deferred. GFEJ01 target bring-up
-  still covers configuration, clean relink, and seal only.
+  commit-hook or CI classification remain deferred. GFEJ01 has a full
+  relink-verified C/C++ source port reusing shared GFEE01 sources plus
+  generated units under `src/gfej01/auto/`; its status progress surface,
+  fleet tooling, and version-aware commit-hook or CI classification also
+  remain deferred.
 
 # Credits
 

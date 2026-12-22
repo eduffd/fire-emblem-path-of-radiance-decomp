@@ -33,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     if not obj.is_file():
         print(f"rename_symbol: missing object {obj}", file=sys.stderr)
         return 1
-    objcopy = ROOT / "build" / "binutils" / "powerpc-eabi-objcopy.exe"
+    objcopy = ROOT / "build" / "binutils" / "powerpc-eabi-objcopy"
     if not objcopy.is_file():
         print(f"rename_symbol: missing {objcopy}", file=sys.stderr)
         return 1
