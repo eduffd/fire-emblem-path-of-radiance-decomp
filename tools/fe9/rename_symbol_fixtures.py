@@ -44,6 +44,9 @@ def _posix_case() -> tuple[bool, str]:
 
 
 def _live_case() -> tuple[bool, str]:
+    if not (REPO / "build" / "binutils").is_dir():
+        return True, ("skip live: build/binutils is not provisioned "
+                      "on this checkout")
     got = objcopy_path(REPO)
     if not got.is_file():
         return False, f"RED  live: {got} is not an existing file"
