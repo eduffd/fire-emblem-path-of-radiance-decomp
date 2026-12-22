@@ -120,10 +120,10 @@ changes to source files, headers, `configure.py`, `splits.txt` or
 
 `build/GFEE01/report.json` carries the per-object measures that
 `python3 -m tools.fe9.status` derives from. `tools/o2dol.py` compares object
-symbols against the GFEE01 DOL directly. Once configured with `-v GFEP01`,
-`ninja build/GFEP01/report.json` generates an objdiff report for the GFEP01
-units; the status summary and `dol_check --version GFEP01` progress summary
-remain GFEE01-only.
+symbols against the GFEE01 DOL directly. Once configured with `-v GFEP01`
+or `-v GFEJ01`, `ninja build/<version>/report.json` generates an objdiff
+report for that target's units; the status summary and `dol_check --version
+<version>` progress summary remain GFEE01-only.
 
 Use `python3 -m tools.fe9.dol_delta` to compare two DOLs and their symbol
 tables.
