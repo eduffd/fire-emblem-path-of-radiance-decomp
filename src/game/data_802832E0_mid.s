@@ -155,8 +155,8 @@
 	.4byte 0x00000000
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_80011910
-	.4byte fn_8001185C
+	.4byte GXSetupTexCoordTevOp
+	.4byte GXSetupTexCoordTev
 	.4byte fn_800117B0
 	.4byte fn_800116F0
 	.4byte fn_800113C4
@@ -540,8 +540,8 @@
 	.4byte 0x00000000
 	.4byte 0x00000000
 	.4byte fn_800119E0
-	.4byte fn_80011910
-	.4byte fn_8001185C
+	.4byte GXSetupTexCoordTevOp
+	.4byte GXSetupTexCoordTev
 	.4byte fn_800117B0
 	.4byte fn_800116F0
 	.4byte fn_800113C4
