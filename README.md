@@ -51,6 +51,36 @@ CodeWarrior compilers from files.decomp.dev) downloads automatically on the
 first build. On Apple Silicon, mwcc runs under wibo through Rosetta; no
 Docker or Wine is needed.
 
+## Windows
+
+- Install [Python 3](https://www.python.org/downloads/) and add it to `%PATH%`.
+- Download [ninja](https://github.com/ninja-build/ninja/releases) and add it to `%PATH%`.
+  - Quick install via pip: `pip install ninja`
+
+## macOS
+
+- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
+
+  ```sh
+  brew install ninja
+  ```
+
+  Also available via pip: `pip install ninja`.
+
+## Linux
+
+- Install [ninja](https://github.com/ninja-build/ninja/wiki/Pre-built-Ninja-packages):
+
+  ```sh
+  pip install ninja
+  ```
+
+  On Debian/Ubuntu:
+
+  ```sh
+  sudo apt install python3 ninja-build
+  ```
+
 # Building
 
 1. Dump your own copy of the game. For GFEE01, any of the following work:
