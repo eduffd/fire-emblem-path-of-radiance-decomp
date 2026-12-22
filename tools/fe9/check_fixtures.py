@@ -831,6 +831,120 @@ def check_docgen():
             "and its claim table has one row per key")
 
 
+_ENFORCER_START = "<!-- rule-enforcer-table:start -->"
+_ENFORCER_END = "<!-- rule-enforcer-table:end -->"
+
+
+def rule_enforcer_table(root: Path):
+    import re
+
+    claude = root / "CLAUDE.md"
+    if not claude.is_file():
+        return (["CLAUDE.md is missing: the rule-to-enforcer table cannot be "
+                 "checked; fix: restore CLAUDE.md and its "
+                 "rule-enforcer-table markers"], 0, 0)
+    with claude.open(encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    start = text.find(_ENFORCER_START)
+    end = text.find(_ENFORCER_END, start + 1) if start >= 0 else -1
+    if start < 0 or end < 0:
+        return (["CLAUDE.md: rule-enforcer-table markers are missing; fix: "
+                 "wrap the rule table in "
+                 f"{_ENFORCER_START} ... {_ENFORCER_END}"], 0, 0)
+    body = text[start + len(_ENFORCER_START):end]
+    rows = [line.strip() for line in body.splitlines()
+            if line.strip().startswith("|")]
+    if len(rows) < 3:
+        return (["CLAUDE.md: the rule-enforcer table has no data rows; fix: "
+                 "add rows of the form | Rule class | Enforcer |"], 0, 0)
+    errors = []
+    targets = 0
+    data = rows[2:]
+    for row in data:
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        if len(cells) != 2:
+            errors.append(
+                f"CLAUDE.md rule table row has {len(cells)} cells, want 2: "
+                f"{row}\n    fix: give each row one rule class and one enforcer "
+                f"cell")
+            continue
+        rule, enforcer = cells
+        tokens = re.findall(r"`([^`]+)`", enforcer)
+        if not tokens:
+            errors.append(
+                f"CLAUDE.md rule {rule!r} names no backticked enforcer; "
+                f"fix: name the enforcer path or command in backticks")
+            continue
+        for token in tokens:
+            parts = token.split()
+            is_module = (len(parts) >= 3 and parts[0] == "python3"
+                         and parts[1] == "-m")
+            if is_module:
+                rel = Path(parts[2].replace(".", "/") + ".py")
+            elif len(parts) >= 2 and parts[0] == "python3":
+                rel = Path(parts[1])
+            elif parts:
+                rel = Path(parts[0])
+            else:
+                continue
+            targets += 1
+            path = root / rel
+            if not path.is_file():
+                errors.append(
+                    f"CLAUDE.md rule {rule!r}: named enforcer `{token}` does "
+                    f"not exist at {rel.as_posix()}\n"
+                    f"    fix: point the table at a real enforcer path or "
+                    f"command, or restore {rel.as_posix()} "
+                    f"(python3 -m tools.fe9.cli --check lists the commands "
+                    f"that exist)")
+            elif is_module and "__main__" not in path.open(
+                    encoding="utf-8", errors="replace", newline="").read():
+                errors.append(
+                    f"CLAUDE.md rule {rule!r}: named enforcer command "
+                    f"`{token}` points at {rel.as_posix()} with no __main__ "
+                    f"block\n    fix: name the module's real entry point or "
+                    f"restore its if __name__ == \"__main__\" block")
+    return errors, len(data), targets
+
+
+def check_rule_enforcers():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "CLAUDE.md").write_text(
+            f"{_ENFORCER_START}\n"
+            "| Rule class | Enforcer |\n"
+            "| --- | --- |\n"
+            "| Probe rule | `tools/fe9/missing.py`, "
+            "`python3 -m tools.fe9.check_fixtures --check` |\n"
+            f"{_ENFORCER_END}\n",
+            encoding="utf-8", newline="")
+        errors, rows, targets = rule_enforcer_table(root)
+        _require(rows == 1 and targets == 2 and len(errors) == 2
+                 and all("fix:" in e for e in errors)
+                 and "tools/fe9/missing.py" in errors[0]
+                 and "tools/fe9/check_fixtures.py" in errors[1]
+                 and "python3 -m tools.fe9.check_fixtures" in errors[1],
+                 f"a missing enforcer path or command was not named with "
+                 f"its fix: {errors}")
+        (root / "tools/fe9").mkdir(parents=True)
+        (root / "tools/fe9/missing.py").write_text(
+            "# enforcer stub\n", encoding="utf-8", newline="")
+        (root / "tools/fe9/check_fixtures.py").write_text(
+            "if __name__ == \"__main__\":\n    pass\n",
+            encoding="utf-8", newline="")
+        errors, rows, targets = rule_enforcer_table(root)
+        _require(not errors and rows == 1 and targets == 2,
+                 f"an existing enforcer path or command was refused: {errors}")
+    errors, rows, targets = rule_enforcer_table(REPO)
+    _require(not errors,
+             "CLAUDE.md rule-enforcer table names missing enforcer(s): "
+             + "; ".join(e.splitlines()[0] for e in errors[:5])
+             + (f" and {len(errors) - 5} more" if len(errors) > 5 else ""))
+    return (f"{rows} rule rows, {targets} named enforcer paths/commands "
+            f"exist; missing path and command each refuse by name with the "
+            f"fix; live table clean")
+
+
 FIXTURES = [
     ("units", check_units),
     ("symbols", check_symbols),
@@ -845,6 +959,7 @@ FIXTURES = [
     ("delta-bounds", check_delta_bounds),
     ("headers", check_headers),
     ("docgen", check_docgen),
+    ("rule-enforcers", check_rule_enforcers),
 ]
 
 
