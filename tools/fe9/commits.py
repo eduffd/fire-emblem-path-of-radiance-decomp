@@ -216,6 +216,13 @@ HOOK_CHECKS = (
     Check("inputs-fixtures",
           (sys.executable, "-m", "tools.fe9.inputs_fixtures"),
           "fix the path classification the fixture names"),
+    Check("eol-check",
+          (sys.executable, "-m", "tools.fe9.eol_check", "--check"),
+          "fix the tracked line ending the lane names: git add --renormalize "
+          "-- <path> (leave .audit/ untouched)"),
+    Check("eol-fixtures",
+          (sys.executable, "-m", "tools.fe9.eol_fixtures"),
+          "fix the line-ending fixture the lane names"),
 )
 
 

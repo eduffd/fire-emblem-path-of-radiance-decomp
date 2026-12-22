@@ -53,6 +53,7 @@ A commit touching build inputs (`config/GFEE01/asm_patch.jsonl`, `config/GFEE01/
 | Fleet refusal fixtures | `python3 -m tools.fe9.fleet_fixtures` |
 | DECISIONS and lessons citation integrity | `python3 -m tools.fe9.decisions`, `python3 -m tools.fe9.decisions_fixtures`, `python3 -m tools.fe9.lesson_fixtures`, `python3 -m tools.fe9.porcelain.cite` |
 | Agent docs links and derived slots | `python3 -m tools.fe9.doclink --check`, `python3 -m tools.fe9.docgen --check` |
+| Tracked text line endings | `python3 -m tools.fe9.eol_check --check`, `python3 -m tools.fe9.eol_fixtures` |
 | Rule-to-enforcer table drift | `python3 -m tools.fe9.check_fixtures rule-enforcers` |
 <!-- rule-enforcer-table:end -->
 
