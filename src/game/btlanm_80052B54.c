@@ -8,7 +8,7 @@ extern void fn_80043F9C(...);
 extern void fn_8004E670(...);
 extern void fn_80059440(...);
 extern void fn_80059F64(...);
-extern void fn_8005A1E8(...);
+extern void GXProjectPoint(...);
 extern void fn_8005F84C(...);
 extern void fn_800C42D8(...);
 extern void fn_80201FC4(...);
@@ -628,7 +628,7 @@ asm void fn_80053260(...) {
     addi r4, r1, 0x20
     li r3, 0x0
     mr r5, r4
-    bl fn_8005A1E8
+    bl GXProjectPoint
     L533CC:
     lwz r3, 0x30(r30)
     lis r0, 0x4330

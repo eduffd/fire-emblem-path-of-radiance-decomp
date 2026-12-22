@@ -315,7 +315,7 @@ game/fn_800113BC.c:
 game/render_800113BC.c:
 	.text       start:0x800113C4 end:0x8001185C
 
-game/8001185C_band.c:
+game/gx_setup_tev.c:
 	.text       start:0x8001185C end:0x80011968
 
 game/fn_80011968.c:
@@ -1805,7 +1805,7 @@ game/autoproc_800590D8.c:
 game/autoproc_8005956C.c:
 	.text       start:0x8005956C end:0x800599D0
 
-game/fn_800599D0.c:
+game/gx_copy_frame_to_tex.c:
 	.text       start:0x800599D0 end:0x80059A4C
 
 game/autoproc_80059A4C.c:
@@ -1826,7 +1826,7 @@ game/fn_8005A028.c:
 game/autoproc_8005A0E0.c:
 	.text       start:0x8005A0E0 end:0x8005A1E8
 
-game/fn_8005A1E8.c:
+game/gx_project_point.c:
 	.text       start:0x8005A1E8 end:0x8005A29C
 
 game/fn_8005A29C.c:
@@ -2083,7 +2083,7 @@ game/fn_80067478.c:
 game/fn_80067480.c:
 	.text       start:0x80067480 end:0x80067490
 
-game/fn_80067490.c:
+game/gx_set_fog_from_param.c:
 	.text       start:0x80067490 end:0x800675C8
 
 game/fn_800675C8.c:

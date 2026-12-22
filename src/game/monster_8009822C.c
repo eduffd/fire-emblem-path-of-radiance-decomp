@@ -6,7 +6,7 @@ extern char lbl_802CA518[];
 extern const float lbl_803697D0;
 extern void fn_8004E670(void* arg0, void* arg1, int arg2);
 extern float fn_80023068(void* arg0, float arg1, float arg2);
-extern void fn_8005A1E8(int arg0, void* arg1, void* arg2);
+extern void GXProjectPoint(int arg0, void* arg1, void* arg2);
 
 void fn_8009822C(void* arg0, void* arg1) {
     void* p;
@@ -36,7 +36,7 @@ void fn_8009822C(void* arg0, void* arg1) {
         a.x = t2.x;
         a.y = t2.y;
         a.z = t2.z;
-        fn_8005A1E8(0, &a, &a);
+        GXProjectPoint(0, &a, &a);
     }
     *(Vec*)arg0 = a;
 }

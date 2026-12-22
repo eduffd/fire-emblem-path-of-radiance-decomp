@@ -9,7 +9,7 @@ extern void fn_80060638(...);
 extern void fn_80060664(...);
 extern void fn_80060690(...);
 extern void fn_80066D00(...);
-extern void fn_80067490(...);
+extern void GXSetFogFromParam(...);
 extern void fn_80067FDC(...);
 extern void fn_80068548(...);
 extern void fn_80068D84(...);
@@ -2323,7 +2323,7 @@ asm void fn_8006C2A4(...) {
     rlwinm. r0, r0, 0, 26, 26
     beq L8006C4BC
     li r3, 0x0
-    bl fn_80067490
+    bl GXSetFogFromParam
     L8006C4BC:
     stw r23, lbl_80367308(r0)
     stw r27, lbl_8036730C(r0)
@@ -2580,7 +2580,7 @@ asm void fn_8006C748(...) {
     rlwinm. r0, r30, 0, 13, 13
     beq L8006C83C
     li r3, 0x0
-    bl fn_80067490
+    bl GXSetFogFromParam
     L8006C83C:
     rlwinm. r0, r30, 0, 15, 15
     beq L8006C858

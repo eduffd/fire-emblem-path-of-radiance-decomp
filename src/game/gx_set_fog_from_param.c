@@ -41,7 +41,7 @@ extern float lbl_80369240;
 extern float lbl_80369244;
 extern GXColor lbl_8036C440;
 
-void fn_80067490(int arg0) {
+void GXSetFogFromParam(int arg0) {
     FogParam *param;
     FogView *view;
     GXColor color;

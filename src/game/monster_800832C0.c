@@ -56,7 +56,7 @@ extern void fn_800832C0(...);
 extern void fn_80083DC0(...);
 extern void fn_80083E34(...);
 extern void fn_800852BC(...);
-extern void fn_8008532C(...);
+extern void GXSetScissorRect(...);
 extern void fn_800875B4(...);
 extern void fn_80087F50(...);
 extern void fn_800A8978(...);
@@ -1622,9 +1622,9 @@ asm void fn_80083F08(...) {
     lwz r0, 0x1dc(r1)
     sth r0, lbl_803674BC(r0)
     bl fn_8000A258
-    lis r3, fn_8008532C@ha
+    lis r3, GXSetScissorRect@ha
     la r4, lbl_803674BC
-    addi r3, r3, fn_8008532C@l
+    addi r3, r3, GXSetScissorRect@l
     bl fn_80009BC0
     bl fn_8000A248
     lfs f1, lbl_80369614(r0)

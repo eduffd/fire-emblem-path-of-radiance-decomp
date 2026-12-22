@@ -26,7 +26,7 @@ extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
 extern void fn_80066D00(...);
-extern void fn_80067490(...);
+extern void GXSetFogFromParam(...);
 extern void fn_80067984(...);
 extern void fn_80067EDC(...);
 
@@ -174,7 +174,7 @@ asm void fn_801A27F8(...) {
     li r7, 0x0
     bl GXSetVtxAttrFmt
     li r3, 0x0
-    bl fn_80067490
+    bl GXSetFogFromParam
     li r3, 0x80
     li r4, 0x0
     li r5, 0x4
