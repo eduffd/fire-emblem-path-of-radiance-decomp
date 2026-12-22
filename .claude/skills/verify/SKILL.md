@@ -74,8 +74,9 @@ For the other targets run
 and `python3 .claude/skills/verify/scripts/dol_check.py --version GFEJ01 --doctor`.
 Exit 0
 means worth driving: orig dump present with the expected SHA-1, build DOL
-exists, GFEE01 `report.json` readable, and `dtk`, `mwcc` (`build/tools/GC`),
-`objdiff-cli`, `wibo` present. Exit 2 names the environment fix. It writes
+exists, `dtk`, `mwcc` (`build/tools/GC`), `objdiff-cli`, `wibo` present, and
+for GFEE01 `report.json` present and readable (GFEP01/GFEJ01 doctor does not
+require `report.json`). Exit 2 names the environment fix. It writes
 `.verify/dol-check-<timestamp>.txt` (versioned for other targets) and
 `latest.txt`; those writes are evidence, not tree changes. Run this first
 whenever anything looks off.
@@ -88,8 +89,9 @@ browser or PTY harness is needed. Read each CLI's stdout `[[answer]]` block
 and exit code, not stderr alone. `python3 -m tools.fe9.cli --check` validates
 that every command parses before acting.
 
-- Build/progress: `python3 -m tools.fe9.status` (or `--json`); refresh a
-  stale report with `ninja build/GFEE01/report.json`. Feature:
+- Build/progress: `python3 -m tools.fe9.status` (or `--json`); for
+  GFEP01/GFEJ01 add `--version GFEP01|GFEJ01`, and refresh the target
+  report with `ninja build/<version>/report.json` (GFEE01 default). Feature:
   [build-and-progress.md](features/build-and-progress.md).
 - TU iteration: `python3 -m tools.fe9.shape_check <object.o> <unit>`,
   `python3 tools/o2dol.py <object.o>`, `python3 -m tools.fe9.vintage`,

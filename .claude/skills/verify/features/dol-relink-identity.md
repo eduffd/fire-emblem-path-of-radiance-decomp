@@ -58,9 +58,11 @@ Preconditions:
 - No concurrent build session in this checkout; a second build session needs
   a worktree (`python3 -m tools.fe9.worktree new <name>`; GFEE01 only).
 
-- **Doctor.** Run `python3 .claude/skills/verify/scripts/dol_check.py --doctor`. Exit 0 lists
-  `ok orig DOL sha1 ...`, `ok build DOL`, `ok report.json`, `ok dtk`,
-  `ok mwcc`, `ok objdiff-cli`, `ok wibo` (for GFEE01 also the report schema).
+- **Doctor.** Run `python3 .claude/skills/verify/scripts/dol_check.py --doctor`
+  (add `--version GFEP01` or `--version GFEJ01` for the other targets). Exit 0
+  lists `ok orig DOL sha1 ...`, `ok build DOL`, `ok dtk`, `ok mwcc`,
+  `ok objdiff-cli`, `ok wibo`; for GFEE01 it also requires `ok report.json`
+  and checks its schema. GFEP01/GFEJ01 doctor does not require `report.json`.
 - **Accept verdict (GFEE01).** Run
   `python3 .claude/skills/verify/scripts/dol_check.py --relink`. Exit 0 and
   the final PASS line names `0 differing bytes of 0x2A5DC0`, the build sha1
@@ -72,8 +74,10 @@ Preconditions:
   `python3 .claude/skills/verify/scripts/dol_check.py --version GFEP01 --relink`
   (or `python3 .claude/skills/verify/scripts/dol_check.py --version GFEJ01 --relink`). Exit 0 prints PASS and writes
   `.verify/dol-check-GFEP01-<timestamp>.txt`
-  (or `dol-check-GFEJ01-<timestamp>.txt`); the GFEE01 progress summary is
-  skipped because report integration is GFEE01-only.
+  (or `dol-check-GFEJ01-<timestamp>.txt`). It also prints that target's
+  progress summary from `build/<version>/report.json`; when the report is
+  absent it names `build/<version>/report.json` and the `ninja` refresh
+  command, and the relink verdict can still PASS.
 - **Fast probe.** Run
   `python3 .claude/skills/verify/scripts/dol_check.py` (no `--relink`):
   byte-compares the current `build/<version>/main.dol` without rebuilding; it
@@ -111,8 +115,8 @@ o2dol masks relocation fields on both sides before comparing:
   0x2A5DC0). That is not a diff; do not document it as a delta.
 - Without `--relink` the helper only probes the current DOL; it does not
   rebuild. `dol_check.py --relink` relinks the DOL but not `report.json`; run
-  `ninja build/GFEE01/report.json` before quoting measures or `status` names
-  `REPORT STALE`.
+  `ninja build/<version>/report.json` before quoting measures or
+  `status --version <version>` names `REPORT STALE`.
 - Never delete `build/GFEE01/obj` (dtk reference objects) or `orig/`; never
   hand-edit `config/GFEE01/build.sha1` (only `tools.fe9.seal` writes it after
   a fresh relink PASS). The commit hook binds a pin move to an added DECISIONS

@@ -13,7 +13,7 @@ the registered source split, the measure classes, and the claim tiling.
 The claims join is the self-consistency check (sum of registered units'
 matched_code must equal the report global).
 
-Usage: python3 -m tools.fe9.status [--json]
+Usage: python3 -m tools.fe9.status [--version GFEE01|GFEP01|GFEJ01] [--json]
 
 One-unit resolution (claim, measure, verdict, bytes, DECISIONS rows) is
 `python3 -m tools.fe9.porcelain.state <NAME|VMA|SYMBOL|gap:N>` (porcelain/state);
@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.fe9 import cli, decisions, dol, report, revision
+from tools.fe9 import cli, decisions, dol, report, revision, target
 from tools.fe9.model import progress as progress_model
 from tools.fe9.model import render
 from tools.fe9.model import unit as unit_model
@@ -58,14 +58,17 @@ SIZE_CAVEAT = ("claim sizes derive from splits.txt (dtk-owned); dtk sizes are "
 STATUS_ORDER = tuple(d.value for d in Disposition)
 
 
-def _load_model(root: Path) -> tuple:
+def _load_model(root: Path, version: str | None = None) -> tuple:
     """The one join: model.unit.load() over the report's measures. Both
     --json and --unit read through this loader."""
-    rep_path = root / "build/GFEE01/report.json"
+    t = target.resolve(version)
+    rep_path = root / t.report
     if not rep_path.exists():
-        raise SystemExit(f"missing {rep_path}: run: ninja build/GFEE01/report.json")
+        raise SystemExit(
+            f"missing {rep_path}: "
+            f"run: ninja {t.report.as_posix()}")
     rep = report.Report.load(rep_path)
-    return unit_model.load(root, rep), rep
+    return unit_model.load(root, rep, version=t.version), rep
 
 
 @dataclass(frozen=True)
@@ -88,10 +91,11 @@ def _regions(regions) -> list[dict]:
              "end": f"0x{r.end:X}", "size": r.size} for r in regions]
 
 
-def derive(root: Path) -> Status:
-    us, rep = _load_model(root)
-    rep_path = root / "build/GFEE01/report.json"
-    progress = progress_model.build(us, rep)
+def derive(root: Path, version: str | None = None) -> Status:
+    t = target.resolve(version)
+    us, rep = _load_model(root, version=t.version)
+    rep_path = root / t.report
+    progress = progress_model.build(us, rep, version=t.version)
 
     breakdown = {s: {"units": 0, "claimed_code_bytes": 0, "names": []}
                  for s in STATUS_ORDER}
@@ -114,7 +118,7 @@ def derive(root: Path) -> Status:
                "note": u.diff_note, "evidence": u.claim.evidence}
               for u in us.units if u.documented_diffs]
 
-    stale = _stale_oracle(root, rep_path)
+    stale = _stale_oracle(root, rep_path, version=t.version)
     seal = us.seal
     tiling = progress.tiling
 
@@ -148,6 +152,7 @@ def derive(root: Path) -> Status:
 
     payload = {
         "schema": 2,
+        "version": t.version,
         "matched_code": rep.matched_code,
         "total_code": rep.total_code,
         "latest_wave": _latest_wave(root),
@@ -183,36 +188,39 @@ def _mtime(path: Path) -> str:
     return t.astimezone().isoformat(timespec="minutes")
 
 
-def _stale_oracle(root: Path, rep_path: Path) -> dict | None:
+def _stale_oracle(root: Path, rep_path: Path,
+                  version: str | None = None) -> dict | None:
     """Asks the build graph, not the clock: `ninja -n` plans the rebuild of
     report.json and prints work iff the report is out of date. The former
     whole-second mtime heuristic blessed a stale report after a branch
     switch (mtimes are meaningless there); the dry-run oracle answers the
     same question correctly. The mtimes stay in the payload as evidence."""
+    t = target.resolve(version)
+    report_rel = t.report.as_posix()
     if not (root / "build.ninja").exists():
         return None
-    r = subprocess.run(["ninja", "-n", "build/GFEE01/report.json"],
+    r = subprocess.run(["ninja", "-n", report_rel],
                        capture_output=True, text=True, cwd=str(root),
                        check=False, encoding="utf-8", errors="replace")
-    mtimes = {"report_mtime": _mtime(rep_path)}
-    dol = root / "build/GFEE01/main.dol"
+    mtimes = {"report": report_rel, "report_mtime": _mtime(rep_path)}
+    dol = root / t.build_dol
     if dol.exists():
         mtimes["dol_mtime"] = _mtime(dol)
     if r.returncode != 0:
         return {**mtimes,
-                "oracle": "ninja -n build/GFEE01/report.json",
+                "oracle": f"ninja -n {report_rel}",
                 "oracle_error": (r.stdout + r.stderr).strip()[:500],
-                "fix": "python3 configure.py && ninja "
-                       "build/GFEE01/report.json"}
+                "fix": f"python3 configure.py{t.version_args} && ninja "
+                       f"{report_rel}"}
     # ninja's own informational lines ("ninja: no work to do.") ride on
     # stdout; real pending edges are the planned command lines.
     pending = [line for line in r.stdout.splitlines()
                if line.strip() and not line.strip().startswith("ninja:")]
     if pending:
         return {**mtimes,
-                "oracle": "ninja -n build/GFEE01/report.json",
+                "oracle": f"ninja -n {report_rel}",
                 "pending": len(pending),
-                "fix": "ninja build/GFEE01/report.json"}
+                "fix": f"ninja {report_rel}"}
     return None
 
 
@@ -224,9 +232,10 @@ def _region(r: dict) -> str:
     return (f"{r['section']} {r['start']}-{r['end']}  {_b(r['size']).rjust(10)}")
 
 
-def _delta_vmas(root: Path, offsets) -> list[int]:
-    for cand in (root / "orig/GFEE01/sys/main.dol",
-                 root / "build/GFEE01/main.dol"):
+def _delta_vmas(root: Path, offsets,
+                version: str | None = None) -> list[int]:
+    t = target.resolve(version)
+    for cand in (root / t.orig_dol, root / t.build_dol):
         if cand.exists():
             d = dol.load(cand)
             break
@@ -245,11 +254,14 @@ def _decisions_mentions(root: Path, needles) -> list:
             if any(n in r.text.lower() for n in low)]
 
 
-def _ambiguity(root: Path, name: str, us, lines) -> AmbiguousSymbol:
+def _ambiguity(root: Path, name: str, us, lines,
+               version: str | None = None) -> AmbiguousSymbol:
     """Every row a duplicated name is defined on, with the unit each VMA
     lands in. Picking the last row silently was the F21(e) mistake: a local
     static name reached the wrong unit with no warning."""
-    sym_path = root / "config/GFEE01/symbols.txt"
+    t = target.resolve(version)
+    sym_path = root / t.symbols
+    sym_label = t.symbols.as_posix()
     out = [(f"status: symbol {name!r} is defined on {len(lines)} "
             f"symbols.txt rows; pass one VMA instead:")]
     for i, line in enumerate(sym_path.open(encoding="utf-8", newline="").read().splitlines(), 1):
@@ -257,18 +269,19 @@ def _ambiguity(root: Path, name: str, us, lines) -> AmbiguousSymbol:
             continue
         m = _SYM_ROW.match(line)
         if not m:
-            out.append(f"  config/GFEE01/symbols.txt:{i}  {line.strip()}")
+            out.append(f"  {sym_label}:{i}  {line.strip()}")
             continue
         section, vma, size = m.group(2), int(m.group(3), 16), \
             int(m.group(4), 16)
         res = unit_model.resolve(us, f"0x{vma:08X}")
         where = str(res.unit.name) if res else "(no unit claim)"
-        out.append(f"  config/GFEE01/symbols.txt:{i}  .{section} "
+        out.append(f"  {sym_label}:{i}  .{section} "
                    f"0x{vma:08X} (0x{size:X} = {size}B)  -> {where}")
     return AmbiguousSymbol("\n".join(out))
 
 
-def unit_payload(root: Path, query: str) -> dict | None:
+def unit_payload(root: Path, query: str,
+                 version: str | None = None) -> dict | None:
     """The --unit payload: the three axes, claims, and DECISIONS rows.
     None when the query resolves to nothing; the caller owns that exit.
     A symbol name defined on several rows raises AmbiguousSymbol instead
@@ -278,10 +291,11 @@ def unit_payload(root: Path, query: str) -> dict | None:
     without a build, so an edit-time query still answers on a cold tree
     (the measure axis names the missing report). The status screen keeps
     refusing, because its progress block needs the measures."""
-    rep_path = root / "build/GFEE01/report.json"
+    t = target.resolve(version)
+    rep_path = root / t.report
     rep = report.Report.load(rep_path) if rep_path.exists() else None
-    us = unit_model.load(root, rep)
-    sym_path = root / "config/GFEE01/symbols.txt"
+    us = unit_model.load(root, rep, version=t.version)
+    sym_path = root / t.symbols
     symbols: dict = {}
     dups: dict[str, list[int]] = {}
     if sym_path.exists():
@@ -291,7 +305,8 @@ def unit_payload(root: Path, query: str) -> dict | None:
             raise SystemExit(f"status: {e}") from e
         dups = duplicate_lines()
     if query in dups:
-        raise _ambiguity(root, query, us, set(dups[query]))
+        raise _ambiguity(root, query, us, set(dups[query]),
+                         version=t.version)
     res = unit_model.resolve(us, query, symbols)
     if res is None:
         return None
@@ -303,20 +318,22 @@ def unit_payload(root: Path, query: str) -> dict | None:
          "claimed_bytes": u.claim.code_bytes,
          "measure": measure_dict(u.measure),
          "verdict": {"state": u.verdict.value,
-                     "basis": render.verdict_basis(us.seal)}}
+                     "basis": render.verdict_basis(us.seal,
+                                                    version=t.version)}}
     if u.documented_diffs:
         p["documented_delta"] = {
             "bytes": len(u.documented_diffs),
             "file_offsets": [f"0x{o:X}" for o in u.documented_diffs],
             "vmas": [f"0x{v:X}"
-                     for v in _delta_vmas(root, u.documented_diffs)],
+                     for v in _delta_vmas(root, u.documented_diffs,
+                                          version=t.version)],
             "note": u.diff_note}
     if u.claim.note or u.claim.toml_status:
         p["claim_note"] = {"note": u.claim.note,
                            "evidence": u.claim.evidence,
                            "toml_status": u.claim.toml_status}
     if rep is not None:
-        stale = _stale_oracle(root, rep_path)
+        stale = _stale_oracle(root, rep_path, version=t.version)
         if stale:
             p["stale"] = stale
     needles = [query, str(u.name), str(report_stem(u.name))]
@@ -386,10 +403,13 @@ def render_unit(p: dict) -> str:
 
 def render_text(model: Status) -> str:
     m = model.payload
+    t = target.resolve(m.get("version") or target.DEFAULT_VERSION)
     out = []
-    out.append("FE9 decomp status")
-    out.append("Derived from configure.py + config/GFEE01/splits.txt + "
-               "config/GFEE01/units.toml + build/GFEE01/report.json.")
+    out.append("FE9 decomp status"
+               if t.version == target.DEFAULT_VERSION
+               else f"FE9 decomp status ({t.version})")
+    out.append(f"Derived from configure.py + {t.splits.as_posix()} + "
+               f"{t.units.as_posix()} + {t.report.as_posix()}.")
     hv = m["head"]
     out.append(f"HEAD verdict: {hv['sha']}  {hv['verdict']}")
     if not m["hooks_installed"]:
@@ -410,7 +430,8 @@ def render_text(model: Status) -> str:
                    f"({_b(m['matched_code'])}): the join is out of sync")
         out.append("    Do not trust the per-unit numbers on this screen "
                    "until the report is rebuilt; fix: "
-                   "ninja build/GFEE01/report.json, then re-run status")
+                   f"ninja {t.report.as_posix()}, then re-run "
+                   f"status{t.version_args}")
     out.append("")
     out.append("Breakdown:")
     for status in STATUS_ORDER:
@@ -438,7 +459,7 @@ def render_text(model: Status) -> str:
         out.append("")
     if m["documented_deltas"]:
         out.append("Documented deltas (bytes the relink probe expects; "
-                   "config/GFEE01/units.toml):")
+                   f"{t.units.as_posix()}):")
         for d in m["documented_deltas"]:
             out.append(f"  {d['unit']}: {d['bytes']} bytes: {d['note']}"
                        f"  [{d['evidence']}]")
@@ -458,21 +479,24 @@ def render_text(model: Status) -> str:
         if len(m["unclaimed"]) > 5:
             out.append(f"  ... and {len(m['unclaimed']) - 5} more")
     seal = m["seal"]
-    out.append(f"DOL sha1: {seal['dol_sha1'] or '(build/GFEE01/main.dol absent)'}")
+    out.append(f"DOL sha1: {seal['dol_sha1'] or f'({t.build_dol.as_posix()} absent)'}")
     if seal["state"] == "match":
         out.append("seal: match")
     elif seal["state"] == "drifted":
-        out.append("seal: drifted (run "
-                   ".claude/skills/verify/scripts/dol_check.py --relink; "
-                   "if PASS, re-seal with python3 -m tools.fe9.seal)")
+        out.append(
+            "seal: drifted (run "
+            f".claude/skills/verify/scripts/dol_check.py "
+            f"--relink{t.version_args}; if PASS, re-seal with "
+            f"python3 -m tools.fe9.seal{t.version_args})")
     else:
-        out.append("seal: unknown (config/GFEE01/build.sha1 or the built DOL "
-                   "is absent)")
+        out.append(f"seal: unknown ({t.checkfile.as_posix()} or "
+                   f"{t.build_dol.as_posix()} is absent)")
     return "\n".join(out)
 
 
-def run(root: Path, json_out: bool = False) -> None:
-    m = derive(root)
+def run(root: Path, json_out: bool = False,
+        version: str | None = None) -> None:
+    m = derive(root, version=version)
     if json_out:
         print(json.dumps(m.payload, indent=2))
     else:
@@ -486,8 +510,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="repo root (default: cwd)")
     ap.add_argument("--json", action="store_true",
                     help="print the status model as JSON")
+    ap.add_argument("-v", "--version", choices=target.VERSIONS,
+                    type=str.upper, default=target.DEFAULT_VERSION,
+                    help="target version (default: GFEE01)")
     args = ap.parse_args(argv)
-    run(Path(args.root), json_out=args.json)
+    run(Path(args.root), json_out=args.json, version=args.version)
     return 0
 
 

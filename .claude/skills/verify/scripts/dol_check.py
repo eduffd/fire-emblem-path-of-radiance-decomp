@@ -2,7 +2,7 @@
 """DOL identity check for the FE9 decomp (gold-standard verification).
 
 DECISIONS.tsv: objdiff compares objects only and misses link packing, so the
-proof is a clean relink + byte-compare against orig/GFEE01/sys/main.dol.
+proof is a clean relink + byte-compare against orig/<version>/sys/main.dol.
 
 Usage:
   dol_check.py            # compare the current build DOL (fast, read-only)
@@ -172,15 +172,16 @@ def report_summary(out, t=None):
     t = t or target.DEFAULT
     report_path = ROOT / t.report
     if not report_path.exists():
-        out.append("(report.json missing: run `ninja` to generate)")
+        out.append(f"(report.json missing: {t.report.as_posix()}; "
+                   f"run `ninja {t.report.as_posix()}` to generate)")
         return
     try:
         r = report.Report.load(report_path)
     except Exception as e:
-        out.append(f"(report.json unreadable: {e})")
+        out.append(f"({t.report.as_posix()} unreadable: {e})")
         return
     try:
-        us = unit.load(ROOT, r)
+        us = unit.load(ROOT, r, version=t.version)
     except Exception as e:
         out.append(f"(unit join failed: {e})")
         return
@@ -258,11 +259,7 @@ def main():
         code = 1
     else:
         code = compare(out, t, _diff_owners(ROOT, t.version))
-        if t.version == target.DEFAULT_VERSION:
-            report_summary(out, t)
-        else:
-            out.append(f"(progress report summary skipped: GFEE01-only "
-                       f"summary, {t.version} has no report integration)")
+        report_summary(out, t)
 
     EVIDENCE.mkdir(exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")

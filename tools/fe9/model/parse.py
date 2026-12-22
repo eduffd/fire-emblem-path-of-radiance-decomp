@@ -543,18 +543,21 @@ def read_splits(path: Path) -> dict[str, tuple[Region, ...]]:
     return parse_splits_text(path.open(encoding="utf-8", newline="").read(), str(path))
 
 
-def registered_sources(config=None) -> dict[str, Source]:
+def registered_sources(config=None,
+                       version: str | None = None) -> dict[str, Source]:
     """report unit stem -> language owner, from configure.py's source option.
 
     The object name is not the owner: two live registrations build a .s
     name from a .c source and vice versa (configure.py lines 1383/1834).
     ``config`` is for callers that already built it (fixtures); None builds
-    the default matching config.
+    the config for ``version`` (the GFEE01 default keeps the no-arg call).
     """
     if config is None:
         import configure  # lazy: only surfaces that need language pay for it
 
-        config = configure.build_config(configure.parser.parse_args([]))
+        t = target.resolve(version)
+        args = [] if t.version == target.DEFAULT_VERSION else ["-v", t.version]
+        config = configure.build_config(configure.parser.parse_args(args))
     out = {}
     for lib in config.libs:
         for obj in lib["objects"]:

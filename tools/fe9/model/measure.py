@@ -6,23 +6,51 @@ data-only unit (both read 100) or from a relink-exact assembly fragment
 case explicit, so a surface cannot print "matched" beside a measure that
 proves nothing.
 
-Every measure carries its basis. The only basis live today is objdiff's
-``build/GFEE01/report.json``; claim sizes are a different fact and live in
-the claim tiling, never here.
+Every measure carries its basis. The basis is objdiff's report for the
+target version (``build/<version>/report.json``); claim sizes are a
+different fact and live in the claim tiling, never here.
 """
 from dataclasses import dataclass
 from enum import Enum
 
+from tools.fe9 import target
 
-class MeasureBasis(Enum):
-    OBJDIFF = "objdiff matched_code, build/GFEE01/report.json"
-    OBJDIFF_TOTAL = "objdiff total_code, build/GFEE01/report.json"
+
+@dataclass(frozen=True)
+class MeasureBasis:
+    """The objdiff basis string, stamped with the target's report path."""
+
+    value: str
+
+    @classmethod
+    def matched(cls, version: str | None = None) -> "MeasureBasis":
+        return cls(f"objdiff matched_code, "
+                   f"{target.resolve(version).report.as_posix()}")
+
+    @classmethod
+    def total(cls, version: str | None = None) -> "MeasureBasis":
+        return cls(f"objdiff total_code, "
+                   f"{target.resolve(version).report.as_posix()}")
+
+
+MeasureBasis.OBJDIFF = MeasureBasis.matched()
+MeasureBasis.OBJDIFF_TOTAL = MeasureBasis.total()
+
+
+def matched_basis(version: str | None = None) -> MeasureBasis:
+    """The objdiff matched_code basis for a target's report."""
+    return MeasureBasis.matched(version)
+
+
+def total_basis(version: str | None = None) -> MeasureBasis:
+    """The objdiff total_code basis for a target's report."""
+    return MeasureBasis.total(version)
 
 
 class UnmeasuredReason(Enum):
     NOT_REGISTERED = "not registered"
     NO_SOURCE = "no source file"
-    NO_REPORT = "report.json absent (run: ninja build/GFEE01/report.json)"
+    NO_REPORT = "report.json absent"
     NO_PERCENT = "report.json has no fuzzy_match_percent"
     NO_REPORT_UNIT = "report.json has no unit"
 
@@ -83,20 +111,22 @@ class Unmeasured:
 Measure = Exact | Partial | DataOnly | Unmeasured
 
 
-def measure_of(unit) -> Measure:
+def measure_of(unit, version: str | None = None) -> Measure:
     """Classify one report.Unit. ``unit`` is tools.fe9.report.Unit."""
+    basis = matched_basis(version)
     if unit.fuzzy_match_percent is None:
         if unit.auto_generated:
-            return Unmeasured(UnmeasuredReason.NOT_REGISTERED)
+            return Unmeasured(UnmeasuredReason.NOT_REGISTERED, basis)
         if unit.source_path is None:
-            return Unmeasured(UnmeasuredReason.NO_SOURCE)
-        return Unmeasured(UnmeasuredReason.NO_PERCENT)
+            return Unmeasured(UnmeasuredReason.NO_SOURCE, basis)
+        return Unmeasured(UnmeasuredReason.NO_PERCENT, basis)
     if unit.fuzzy_match_percent < 100.0:
         return Partial(unit.fuzzy_match_percent, unit.matched_code,
-                       unit.total_code)
+                       unit.total_code, basis)
     if unit.total_code == 0:
-        return DataOnly()
-    return Exact(unit.fuzzy_match_percent, unit.matched_code, unit.total_code)
+        return DataOnly(basis)
+    return Exact(unit.fuzzy_match_percent, unit.matched_code,
+                 unit.total_code, basis)
 
 
 def matched_bytes(measure: Measure) -> int:
