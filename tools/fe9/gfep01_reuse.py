@@ -562,13 +562,70 @@ def rewrite_source(text: str, remap: dict[str, str]) -> str:
     return "".join(out)
 
 
-def convert_asm_instruction(text: str) -> str:
+def spr_map() -> dict[str, str]:
+    cached = getattr(spr_map, "_cache", None)
+    if cached is not None:
+        return cached
+    out: dict[str, str] = {}
+    path = ROOT / "include" / "dolphin" / "base" / "PPCArch.h"
+    if path.is_file():
+        with path.open(encoding="utf-8", errors="replace", newline="") as fh:
+            path_lines = fh.read().splitlines()
+        for line in path_lines:
+            m = re.match(r"^#define\s+([A-Z][A-Z0-9_]*)\s+(\d+)\s*(?://|$)", line)
+            if m:
+                out[m.group(1)] = m.group(2)
+    spr_map._cache = out
+    return out
+
+
+def convert_asm_instruction(text: str, word: int | None = None) -> str:
     t = text.strip()
+    m = re.match(r"^\.4byte\s+\S+\s+/\* illegal: (.*) \*/$", t)
+    if m:
+        t = m.group(1).strip()
+    if t.startswith(("mfspr ", "mtspr ")):
+        smap = spr_map()
+        for nm, num in smap.items():
+            t = re.sub(r"\b" + re.escape(nm) + r"\b", num, t)
+    if word is not None and ('"' in t or "$" in t):
+        imm = word & 0xFFFF
+        base = f"r{(word >> 16) & 0x1F}"
+        disp_s = f"-0x{0x10000 - imm:x}" if imm & 0x8000 else f"0x{imm:x}"
+        tok = r'(?:"[^"]+"|[A-Za-z_][A-Za-z0-9_]*\$[A-Za-z0-9_$]*)'
+        patterns = [
+            (rf"^(lis)\s+(r\d+),\s*{tok}@(?:ha|h)$",
+             lambda m: f"{m.group(1)} {m.group(2)}, 0x{imm:x}"),
+            (rf"^(addic\.?)\s+(r\d+),\s*(r\d+),\s*{tok}@l$",
+             lambda m: f"{m.group(1)} {m.group(2)}, {m.group(3)}, 0x{imm:x}"),
+            (rf"^(addi)\s+(r\d+),\s*(r\d+),\s*{tok}@l$",
+             lambda m: f"{m.group(1)} {m.group(2)}, {m.group(3)}, {disp_s}"),
+            (rf"^li\s+(r\d+),\s*{tok}@sda21$",
+             lambda m: f"addi {m.group(1)}, {base}, {disp_s}"),
+            (rf"^(\w+)\s+([^,]+),\s*{tok}@sda21\(r\d+\)$",
+             lambda m: f"{m.group(1)} {m.group(2)}, {disp_s}({base})"),
+            (rf"^(\w+)\s+([^,]+),\s*{tok}@l\((r\d+)\)$",
+             lambda m: f"{m.group(1)} {m.group(2)}, {disp_s}({base})"),
+            (rf"^(\w+)\s+([^,]+),\s*{tok}@l$",
+             lambda m: f"{m.group(1)} {m.group(2)}, 0x{imm:x}"),
+        ]
+        for pat, repl in patterns:
+            new_t = re.sub(pat, repl, t)
+            if new_t != t:
+                t = new_t
+                break
     if "@sda21" in t:
         if re.match(r"^li\s", t):
             t = re.sub(r"^li\s+", "la ", t, count=1)
         t = t.replace("@sda21", "")
+    if word is not None and re.match(r"^addic\.?\s", t) and "@l" in t:
+        t = re.sub(r"[A-Za-z_]\w*@l\b", f"0x{word & 0xFFFF:x}", t)
     t = t.replace("crclr cr1eq", "crclr 6").replace("crset cr1eq", "crset 6")
+    t = re.sub(
+        r"\bcr([0-7])(lt|gt|eq|so)\b",
+        lambda mm: str(4 * int(mm.group(1))
+                       + {"lt": 0, "gt": 1, "eq": 2, "so": 3}[mm.group(2)]),
+        t)
     t = re.sub(r"\bqr(\d+)\b", r"\1", t)
     t = re.sub(r"\.L_([0-9A-Fa-f]+)", r"L_\1", t)
     return "    " + t
@@ -589,7 +646,7 @@ def asm_body_lines(fn_name: str) -> list[str]:
     for addr, _word, text in instructions:
         if addr in labels:
             lines.append(f"    L_{addr:08X}:")
-        lines.append(convert_asm_instruction(text))
+        lines.append(convert_asm_instruction(text, word))
     return lines
 
 
@@ -643,16 +700,51 @@ def load_decl_types(path: Path = SYMBOLS_B) -> dict[str, str]:
 
 def ensure_patch_declarations(source: str, lines_list: list[list[str]],
                               syms_b: dict,
-                              decl_types: dict[str, str] | None = None) -> str:
+                              decl_types: dict[str, str] | None = None,
+                              extra_symbols: set[str] | None = None) -> str:
     """Declare GFEP01 symbols used by patch bodies when the TU lacks them."""
     if decl_types is None:
         decl_types = load_decl_types()
     used = set()
+    branch_targets = set()
+    branch_re = re.compile(r"^(?:b|bl|ba|bla|bge|bgt|ble|blt|beq|bne|blt|bgt|ble|bge)\s+(\w+)")
     for lines in lines_list:
         for line in lines:
-            for m in re.finditer(r"[A-Za-z_][A-Za-z0-9_]*", line):
-                if m.group(0) in syms_b:
-                    used.add(m.group(0))
+            t = line.strip()
+            if not t or t.endswith(":"):
+                continue
+            parts = t.split(None, 1)
+            if len(parts) == 1:
+                tok = parts[0]
+                helper = tok.startswith(("_savegpr_", "_restgpr_",
+                                          "_savefpr_", "_restfpr_"))
+                if (re.match(r"^[A-Za-z_]\w*$", tok)
+                        and not REG.match(tok) and tok not in COND
+                        and (tok in syms_b or helper
+                             or (extra_symbols and tok in extra_symbols)
+                             or re.match(r"^[A-Za-z_]\w*_[0-9A-Fa-f]{8}$", tok))):
+                    used.add(tok)
+                continue
+            rest = parts[1]
+            bm = branch_re.match(t)
+            if bm:
+                branch_targets.add(bm.group(1))
+            for m in fn_map._TOKEN.finditer(rest):
+                if m.group("sym") is None:
+                    continue
+                base = m.group("sym").split("@", 1)[0]
+                if REG.match(base) or base in COND:
+                    continue
+                if re.match(r"^L_[0-9A-Fa-f]{8}$", base):
+                    continue
+                if not re.match(r"^[A-Za-z_]\w*$", base):
+                    continue
+                helper = base.startswith(("_savegpr_", "_restgpr_",
+                                          "_savefpr_", "_restfpr_"))
+                if (base in syms_b or helper
+                        or (extra_symbols and base in extra_symbols)
+                        or re.match(r"^[A-Za-z_]\w*_[0-9A-Fa-f]{8}$", base)):
+                    used.add(base)
     decls = []
     for name in sorted(used):
         if re.search(r"\bextern\b[^;]*\b" + re.escape(name) + r"\b",
@@ -661,8 +753,11 @@ def ensure_patch_declarations(source: str, lines_list: list[list[str]],
         if re.search(r"\b" + re.escape(name) + r"\s*\([^;{}]*\)\s*\{",
                      source):
             continue
-        _sec, _vma, _sz, is_fn = syms_b[name]
-        if is_fn or decl_types.get(name) == "fn":
+        info = syms_b.get(name)
+        is_fn = bool(info[3]) if info else False
+        helper = name.startswith(("_savegpr_", "_restgpr_",
+                                  "_savefpr_", "_restfpr_"))
+        if is_fn or helper or name in branch_targets or decl_types.get(name) == "fn":
             decls.append(f"extern void {name}(...);")
         else:
             decls.append(f"extern unsigned char {name};")
@@ -682,10 +777,11 @@ def ensure_patch_declarations(source: str, lines_list: list[list[str]],
 
 def apply_asm_patches(source: str, patches: dict[str, list[str]],
                       syms_b: dict | None = None,
-                      decl_types: dict[str, str] | None = None) -> str:
+                      decl_types: dict[str, str] | None = None,
+                      extra_symbols: set[str] | None = None) -> str:
     if syms_b is not None:
         source = ensure_patch_declarations(
-            source, list(patches.values()), syms_b, decl_types)
+            source, list(patches.values()), syms_b, decl_types, extra_symbols)
     for fn_name in sorted(patches):
         source = replace_asm_body(source, fn_name, patches[fn_name])
     return source
@@ -902,18 +998,71 @@ def compile_probe(unit: str, flags: list[str], options: dict[str, dict],
     return r.returncode, obj, (r.stdout + r.stderr)
 
 
-def masked_compare(obj: Path, syms_b=None) -> tuple[bool, str]:
-    """Compare every object function to GFEP01 DOL, masked, no payload."""
+def branch_reloc_masks(obj: Path) -> dict:
+    data = obj.read_bytes()
+    (shoff,) = struct.unpack_from(">I", data, 32)
+    shentsize, shnum, shstrndx = struct.unpack_from(">HHH", data, 46)
+    secs = []
+    for i in range(shnum):
+        off = shoff + i * shentsize
+        nm, typ, _fl, _addr, offset, size = struct.unpack_from(">IIIIII", data, off)
+        link, info = struct.unpack_from(">II", data, off + 24)
+        secs.append({"nm": nm, "typ": typ, "off": offset, "size": size,
+                     "info": info})
+    sh = secs[shstrndx]
+
+    def sname(ix: int) -> str:
+        cur = data[sh["off"] + ix:]
+        return cur[:cur.index(b"\0")].decode()
+
+    names = [sname(s["nm"]) for s in secs]
+    out = {}
+    for ix, s in enumerate(secs):
+        if not names[ix].startswith(".rela"):
+            continue
+        ent = 12 if s["typ"] == 4 else 8
+        for i in range(s["size"] // ent):
+            off = s["off"] + i * ent
+            r_off, r_info = struct.unpack_from(">II", data, off)
+            rtype = r_info & 0xFF
+            if rtype == 10:
+                mask = 0x03FFFFFC
+            elif rtype in (11, 12, 13):
+                mask = 0x0000FFFC
+            else:
+                continue
+            out[(s["info"], r_off & ~3)] = mask
+    return out
+
+
+def masked_compare(obj: Path, syms_b=None, known_symbols=None,
+                   allowed_payload: dict[str, int] | None = None) -> tuple[bool, str]:
+    """Compare every object function to GFEP01 DOL, masked.
+
+    Payload sections are rejected unless allowed_payload gives the exact
+    section sizes expected from generated ctor/dtors entries.
+    """
     sys.path.insert(0, str(ROOT / "tools"))
     from tools import o2dol
     from tools.fe9 import dol
     code, funcs, relocs, payload, sda21 = o2dol.load_object(obj)
+    relocs = dict(relocs)
+    relocs.update(branch_reloc_masks(obj))
     if payload:
-        return False, f"payload {payload}"
+        if allowed_payload is None:
+            return False, f"payload {payload}"
+        actual = {}
+        for name, size in payload:
+            actual[name] = actual.get(name, 0) + size
+        expected = {k: v for k, v in allowed_payload.items() if v}
+        if actual != expected:
+            return False, f"payload {payload} != expected {expected}"
     if syms_b is None:
         syms_b = load_symbols(SYMBOLS_B)
     _defs, und, _addends = elf_symbols(obj)
-    missing_undef = sorted(s for s in und if s not in syms_b)
+    known = known_symbols if known_symbols is not None else set(syms_b)
+    missing_undef = sorted(s for s in und
+                           if s not in syms_b and s not in known)
     if missing_undef:
         return False, f"undefined GFEP01 symbol(s) {missing_undef[:5]}"
     data = (ROOT / "orig" / "GFEP01" / "sys" / "main.dol").read_bytes()
@@ -929,6 +1078,13 @@ def masked_compare(obj: Path, syms_b=None) -> tuple[bool, str]:
 
     for val, nm, sz, shndx in funcs:
         ent = syms.get(nm)
+        if ent is None:
+            m = re.match(r"^(.*)_([0-9A-Fa-f]{8})$", nm)
+            if m:
+                base = syms.get(m.group(1))
+                if (base is not None and base[3]
+                        and base[1] == int(m.group(2), 16)):
+                    ent = base
         if ent is None:
             return False, f"missing GFEP01 symbol {nm}"
         sec, vma, size, _fn = ent
@@ -955,7 +1111,7 @@ def read_manifest(path: Path = MANIFEST) -> list[dict[str, str]]:
 
 
 def write_manifest(rows: list[dict], path: Path = MANIFEST) -> None:
-    fields = ["unit", "section", "start", "end", "flags"]
+    fields = ["unit", "section", "start", "end", "flags", "template"]
     with path.open("w", encoding="utf-8", newline="") as fh:
         fh.write("\t".join(fields) + "\n")
         for row in rows:
@@ -966,7 +1122,29 @@ def write_manifest(rows: list[dict], path: Path = MANIFEST) -> None:
                 f"0x{(row['end'] if isinstance(row['end'], int) else int(row['end'], 0)):X}",
                 row.get("flags", ""),
             ]
+            template = row.get("template") or ""
+            if template:
+                values.append(template)
             fh.write("\t".join(values) + "\n")
+
+
+def merge_manifest_rows(selected: list[dict], existing: list[dict]) -> list[dict]:
+    """Keep generated template rows not overlapped by the fresh selection."""
+    selected_units = {r["unit"] for r in selected}
+    gaps = []
+    for row in selected:
+        gaps.append((int(row["start"], 0), int(row["end"], 0)))
+    out = list(selected)
+    for row in existing:
+        if not row.get("template") or row["unit"] in selected_units:
+            continue
+        s = int(row["start"], 0)
+        e = int(row["end"], 0)
+        if any(s < ge and gs < e for gs, ge in gaps):
+            continue
+        out.append(row)
+    out.sort(key=lambda r: (int(r["start"], 0), r["unit"]))
+    return out
 
 
 def write_splits(rows: list[dict], path: Path = SPLITS) -> None:
@@ -981,12 +1159,25 @@ def write_splits(rows: list[dict], path: Path = SPLITS) -> None:
         header.append(rest[i])
         i += 1
     out = ["Sections:"] + header
+    grouped: dict[str, list[tuple[str, int, int]]] = {}
     for row in rows:
-        out.append("")
-        out.append(f"{row['unit']}:")
+        unit = row['unit']
+        if unit not in grouped:
+            grouped[unit] = []
         start = row['start'] if isinstance(row['start'], int) else int(row['start'], 0)
         end = row['end'] if isinstance(row['end'], int) else int(row['end'], 0)
-        out.append(f"\t{row['section']:<10} start:0x{start:X} end:0x{end:X}")
+        grouped[unit].append((row['section'], start, end))
+
+    def unit_order_key(unit: str):
+        regs = grouped[unit]
+        code = [s for sec, s, _ in regs if sec in ('.text', '.init')]
+        return (min(code) if code else min(s for _, s, _ in regs), unit)
+
+    for unit in sorted(grouped, key=unit_order_key):
+        out.append("")
+        out.append(f"{unit}:")
+        for section, start, end in grouped[unit]:
+            out.append(f"\t{section:<10} start:0x{start:X} end:0x{end:X}")
     path.write_text("\n".join(out) + "\n", encoding="utf-8", newline="")
 
 
@@ -1100,8 +1291,9 @@ def main(argv: list[str] | None = None) -> int:
         if rule_rows:
             print(f"gfep01_reuse: source offset rules {len(rule_rows)} row(s)")
         if args.write:
-            write_manifest(selected)
-            write_splits(selected)
+            combined = merge_manifest_rows(selected, read_manifest())
+            write_manifest(combined)
+            write_splits(combined)
             write_source_rules(rule_rows)
             if args.near_asm or patch_rows:
                 write_asm_patches(patch_rows)
