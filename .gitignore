@@ -20,6 +20,8 @@ vendor/
 
 # Research scratch
 .firecrawl/
+.fleet-qwen3t/
+Temp/
 
 # Generated build files
 build.ninja
