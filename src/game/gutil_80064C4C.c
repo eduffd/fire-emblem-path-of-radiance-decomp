@@ -1,37 +1,3 @@
-/* game/gutil_80064C4C.s whole-unit conversion (FIED-22 wave-28 lane Q95,
-   COORDINATION row FIED-22-Q95).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 10 fns / 1,159 instructions /
-   136 local labels, .text 0x80064C4C-0x80065E68 (4,636B).
-   The unit is dance-bearing (register-op-only class): 4 lis 0x4330 + 5
-   xoris 0x8000 stack-pack sites, 4 lfd bias reads (lbl_80369200 x2,
-   lbl_80369210 x2), 11 fsubs, 4 fctiwz, 18 fcmpu, 2 fcmpo, 3 fmadds, 18
-   fmuls, 1 fdivs, 10 stfd, 6 psq_l / 6 psq_st - every dance site is a
-   register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain (gutil_80068550 row 2375 and monster_80135084 row 2376
-   newest): dance sites transcribe verbatim. The bias/fsubs reads spell
-   named-external double scalars from the tree-owned sdata2 words
-   lbl_80369200 / lbl_80369210 (data_803691A8.c, strtold.c row-2287
-   recipe), so this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 41 sda21 sites spell named-external
-   width-typed scalars from symbols.txt: 4 lfd doubles (lbl_80369200 x2,
-   lbl_80369210 x2) and 37 lfs floats (lbl_803691E4 x1 over data_803691A8.c;
-   lbl_80369218 x18, lbl_8036921C x18). The 2 lis@ha/addi@l pairs over
-   lbl_8026B658 and lbl_8026B6E8 keep their @ha/@l relocs verbatim on array
-   externs (rows 2185/2198; owner data_80267B60_rodata.s). The 59 bl sites
-   over 7 distinct targets go extern void decls, including in-unit
-   fn_80065AF8 (extern decl + asm def same TU). The 9 mtctr sites all drive
-   counted bdnz loops (row 2236 precedent); no bctrl/bctr, no jumptables,
-   no lwzu, no nops, no addic, no 48 00 00 04 scheduler fillers (row-2334/
-   2338 b-to-next peephole wall not hit; -opt level=0 not needed). The 12
-   psq_l/psq_st operands are spelled numerically; dot-suffixed pseudo-ops
-   (srwi. x2, andi. x2, clrlwi. x1, rlwinm. x1) and the cror eq/lt field
-   form transcribe verbatim. All 136 .L_ labels defined in-unit ->
-   L+last-5-hex.
-*/
 extern void fn_800056A0(...);
 extern void fn_80065AF8(...);
 extern void fn_8006DA64(...);

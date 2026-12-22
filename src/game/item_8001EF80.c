@@ -1,32 +1,3 @@
-/* game/item_8001EF80.s whole-unit conversion (FIED-22 wave-34 lane Q119,
-   COORDINATION row FIED-22-Q119). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. Census: 9 fns, .text 0x8001EF80-0x8001FC34, 813
-   instructions, 83 labels. The unit is dance-bearing (fn_8001F53C:
-   4 blocks - 16 xoris 0x8000 / 4 lis 0x4330 stack-packs / 20 fsubs /
-   4 bias lfd reads lbl_80368D80 / 4 lfs lbl_80368D78 / 1 lfs
-   lbl_80368D7C / 4 local lfs -0x3d2c(r8) reads) but every dance site is
-   a register op and transcribes verbatim; the bias/constant reads spell
-   named-external width-typed scalars from the tree-owned sdata2 words
-   (data_80368C88.c lbl_80368D78/D7C + data_80368D80.c lbl_80368D80;
-   strtold.c row 2287 recipe; Q55/Q56 lfd@sda21 dissolution), so standing
-   order 22 does not fire (Q4/Q8/Q48-Q76 precedent chain) and this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. All 10 sda21 sites go named-external scalars typed from
-   symbols.txt: the lbl_80367289 lbz byte typed char (Q59/Q75 byte->char),
-   the 4 lfd doubles and 5 lfs floats typed double/float. The 3 far-global
-   lis@ha/addi@l pairs (lbl_802CA518/lbl_802CA264/jumptable_802844D0) keep
-   their relocs verbatim on unsigned char[] array externs (rows 2185/2198;
-   the jumptable is tree-owned in data_802832E0_head2.s). The lone mtctr
-   site (0x8001FB4C, fn_8001FB04 jumptable dispatch: lwzx + mtctr r10 +
-   bctr, row 2236 precedent) transcribes free. The 5 bl sites (OSGetTick
-   x2, fn_80022DAC, fn_800AACDC, fn_800FE84C) read extern void decls.
-   Zero b-to-next filler branches (row 2334/2338 census), zero bltlr,
-   zero psq, zero cr sites, zero lwzu, zero la-immediate sites; every
-   branch target is an in-fn .L_ label.*/
 
 extern void fn_80022DAC(...);
 extern void fn_800AACDC(...);

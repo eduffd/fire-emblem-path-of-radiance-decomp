@@ -1,27 +1,3 @@
-/* game/monster_801A3F14.s whole-unit conversion (FIED-22-Q185 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 1 fn (fn_801A3F14),
-   326 instructions, 47 .L_ labels, .text 0x801A3F14-0x801A442C 1,304B.
-   The unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-
-   packs, 0 lfd/lfs bias literals - no float instructions at all; the
-   only 4330 text hit is the address 0x801A4330 inside an addi comment).
-   Standing order 22 dissolved per the lane context, not engaged. Zero
-   sda21 reads, zero stb/sth/stfs/stfd sites (stw/stwx/stmw only), zero
-   lwzu, zero li-to-label sites, zero psq, zero crset/crclr, zero
-   bctrl, zero filler branches (48 00 00 04; rows 2334/2338 did not
-   fire). The 2 far-global ha/l pairs (lbl_802CA264 lis@ha + lwz @l,
-   lbl_802CA518 lis@ha + addi@l) keep their relocs verbatim on unsigned
-   char[] array externs (rows 2185/2198; the recipe's lbl_802CA264/
-   lbl_802CA518 externs are the same words). The 13 bl sites over 8
-   distinct externs (fn_8001DD54 fn_8001F85C fn_8002011C fn_80022DAC
-   fn_80022FD8 fn_80037D54 fn_80038128 fn_80105BC0) go extern void
-   decls. The mtctr/bdnz pair, the stmw/lmw pair, the 6 extsb sites,
-   the 2 extrwi. sites and the and./clrlwi./extrwi./mr. record forms
-   transcribe verbatim. All 47 .L_ branch labels spell L + last-5-hex
-   (collision-free: single 0x801A____ window). */
 
 extern void fn_8001DD54(...);
 extern void fn_8001F85C(...);

@@ -1,27 +1,3 @@
-/* game/monster_80146B10.s whole-unit conversion (wave-7 lane d50-w7c).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The 30 fns dispatch through 54 bctrl sites
-   (register-held vtable calls, no table payload) that transcribe as written
-   (wave-3d proof); the lone mtctr r4 at 0x80146B98 drives a counted loop and
-   transcribes free. The 142 sdata21 small-data reads are named-external
-   scalars typed from symbols.txt: the 11 .sdata2 float/double labels
-   (lbl_8036A778-B0, incl. the dance pair lbl_8036A780/A788) read through the
-   tree definitions in data_803699F8.s / data_8036A780.c / data_8036A788.c /
-   data_8036A790.c, the .sdata word lbl_80366E90 and the .sbss words
-   (lbl_80367AE8-AF6, lbl_80367AF8, lbl_80367110) go scalar externs with no
-   definitions (row 2176). The 16 far-global lis/addi @ha/@l pairs
-   (lbl_80276BC8 rodata, lbl_8029260C-EC/8029275C data, lbl_8032FF08/C8/
-   803301A8 bss) and the fn_800B4060 fn-address pair spell @ha/@l verbatim on
-   array externs (rows 2185/2189; fn-address extern decl, w5d rule). The 2
-   psq sites spell the quantizer numerically (row 2175). 589 .L_XXXX branch
-   labels renamed LXXXX. 69 bl calls include the libc externs OSGetSoundMode
-   and VISetPostRetraceCallback; same-TU calls keep fn_ extern decls with
-   definitions following. This TU emits no .sdata2/.sdata/.data of its own,
-   shifts no pool, needs no home grant.
-*/
 
 extern void OSGetSoundMode(...);
 extern void VISetPostRetraceCallback(...);

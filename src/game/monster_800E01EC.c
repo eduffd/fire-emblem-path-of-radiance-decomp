@@ -1,25 +1,3 @@
-/* game/monster_800E01EC.s whole-unit conversion (wave-9 lane fied22-q6).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. No float dance in this unit
-   (xoris 0x8000 / lis 0x4330 / lfd bias / fsubs census zero): standing
-   order 22 does not apply, the whole 8,060B claim converts. Zero indirect
-   sites (no bctrl/bctr, no jumptables): the 11 mtctr sites drive counted
-   bdnz loops and transcribe free (row 2236 precedent). The 12 lwzu sites
-   are all register-based and pass verbatim. The two sda21 sites spell
-   named-external width-typed scalars: lwz lbl_80366E60@sda21(r0) drops the
-   suffix on an int scalar (.sdata 0x8 data:4byte, row 2175) and
-   li lbl_803687D0@sda21 spells la r4, lbl_803687D0 on an int scalar
-   (.sbss 0x8, row 2185), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. Zero @ha/@l suffixes and zero psq
-   quantizers in the slice. fn_800E01EC (the unit entry) is never bl'd in
-   unit and carries no extern decl; the other 15 in-unit fns and the five
-   out-of-unit callees (fn_800C4240/fn_800C426C/fn_800DF6B0/
-   fn_800E2168/fn_800E2180) read extern void decls (in-unit fns defined
-   later in this TU).
-*/
 
 extern void fn_800C4240(...);
 extern void fn_800C426C(...);

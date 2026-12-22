@@ -1,37 +1,3 @@
-/* NEAR-MISS kit for game/monster_800B82D8.s head band .text 0x800B82D8-0x800B864C
-   (8 fns, carved via slice_band). UNWIRED: splits.txt and configure.py still
-   build the .s claim. State at stop (2 C variants, FIED-7G lane): 4/8 fns
-   byte-exact (fn_800B8340, fn_800B850C, fn_800B85EC, fn_800B861C relink);
-   4 miss. Mechanisms proven this run:
-     - fn_800B841C: fn_801A7794 takes THREE args (the DOL stages p1 in r5 via
-       the second ternary and passes it; monster_801A30C0_band.c declares the
-       3-arg prototype). With a 2-arg declaration mwcc dead-strips the p1
-       ternary entirely (obj 200B vs dol 240B). With 3 args the size goes
-       exact (240/240) but 15 colour words remain (p0 home r5 vs r6, whole
-       function rescheduled).
-     - fn_800B8534: the DOL keeps q = tbl in one register (mr r5, r3) and
-       folds the +0x20 into the sth displacements (0x20+2j); spelling q as
-       (unsigned short*)(lbl + 0x20) materializes an extra addi (188/184).
-       The q = tbl / q[j + 0x10] spelling removes that addi but obj still
-       copies tbl into two loop registers (r5 for the stb run, r6 for the
-       sth run with a 0x40 step) where the DOL uses r3/r5 with 0x10/0x20
-       steps — 188/184 persists; no spelling found collapses the copies.
-     - fn_800B83A4: a K&R 6-arg declaration (passing arg5 as the 6th call
-       argument) is HARMFUL — it regresses fn_800B8340 from relink to 10
-       diffs (unprototyped calls re-colour every caller in the TU). The
-       5-arg prototype leaves 11 schedule diffs: the DOL stages the incoming
-       args into r12/r11/r10/r0 before the extsb/clrlwi conversions while
-       obj converts in place. The DOL's r8 = arg5 untouched is consistent
-       with a 5-arg call (r8 simply survives).
-     - fn_800B82D8: 4 colour words only (table temp in r5 vs r4; the two
-       extsb emissions swapped). Final register state at the bl is identical;
-       declaring fn_80019E04 int-returning was a no-op. No spelling lever
-       found — residue class.
-   Remaining misses at stop:
-     - fn_800B82D8 104/104, 4 colour words.
-     - fn_800B83A4 120/120, 11 schedule words.
-     - fn_800B841C 240/240, 15 colour words (size exact).
-     - fn_800B8534 188/184, one extra register copy. */
 
 extern unsigned char lbl_8028D200[];
 extern unsigned char lbl_802B14E4[];

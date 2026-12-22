@@ -1,39 +1,3 @@
-/* Wave-17 decode probe for game/monster_801D3D3C.s fn_801D3D3C (19204B,
-   .text 0x801D3D3C-0x801D8840), lane w17-m801d2fdc. UNREGISTERED preserve:
-   not listed in configure.py, compiled only as a standalone trial.
-
-   CONFIRMED MECHANISM (DECISIONS row 1002): the dispatch tree transcribed as
-   hand-spelled if/goto chains in .s layout order reproduces the DOL tree
-   exactly. Spelling per node: `if (v == K) goto <case body>;` then
-   `if (v >= K) goto <right subtree>;` with the left child as plain
-   fallthrough (or `goto <target>;` when the .s has an explicit b). mwcc
-   emits cmpwi/beq/bge in the DOL order and does NOT re-derive a switch from
-   goto chains, so the row-988 non-member-pivot switch wall does not apply.
-   Measured 350/350 tree nodes identical (mnemonic + pivot + target kind),
-   switch value held in r0 across the tree like the DOL.
-   Artifact .verify/w17-m801d2fdc/pivot_compare.txt; generator
-   gen_tree.py + compare_tree.py, probe dis probe.dis.
-
-   REGISTER-HOME MAPPING (probe vs DOL, first-diff offset +0x00):
-     arg0 home      probe r29 vs DOL r30
-     base (r31)     probe r31 = DOL r31 (r31 = arg0->0x30, switch on *(int*)r31)
-     body c24 home  probe r30 vs DOL r24 (case 0x0 body, first real body)
-     fn_800D3590 result  probe DROPPED (dead in probe) vs DOL r28
-     fn_801DE370 result  probe DROPPED (dead in probe) vs DOL r29
-   The one-slot callee-saved slide comes from the probe's dead r28/r29 call
-   results; in the full fn they are live, so homes are expected to restore.
-
-   PROBE CAVEATS: case 0x0's body is transcribed for real (matches the DOL
-   instruction-for-instruction except the home pair above); all other 121
-   case bodies are sink-store stubs (mwcc merged them to 96 li sites), so
-   branch displacements to bodies differ from the DOL by construction. The
-   head's lbl_803682EC byte test, the two lbl_80367240 loads, and the
-   r31/r30/r28/r29 live set are NOT yet home-exact (see probe.dis head).
-
-   NEXT LEVER: transcribe the remaining 115 case bodies via the row-952/963
-   lever kit (named base locals, asm-block vcalls, positive-condition
-   spelling), register, and measure the full 19KB pass block-by-block.
-*/
 
 extern int lbl_80367240;
 extern int lbl_803682E8;

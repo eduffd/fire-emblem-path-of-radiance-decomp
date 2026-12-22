@@ -1,27 +1,3 @@
-/* game/monster_80193E5C.s whole-unit conversion (FIED-22 wave-64 lane Q239,
-   COORDINATION row FIED-22-Q239).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 7 fns / 198 instructions /
-   13 local labels, .text 0x80193E5C-0x80194174 (792B), sliced from
-   game/monster_801908B8.s; neighbors fn_80193E58/fn_80194174 already live
-   in their own TUs. The unit is dance-free per census (0 fsubs, 0 lfd,
-   0 xoris, 0 lis 0x4330): every instruction is a register op, transcribed
-   verbatim under nofralloc (recipe 83c9b199; standing order 22 dissolves
-   per the Q4/Q8/Q48-Q76 precedent chain). The 4 sda21 sites (lhz/sth
-   lbl_80367A58 halfword + lwz lbl_80367110 / lbl_80367240 ints) spell
-   named-external width-typed scalars, so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. The 2 far-global
-   lbl_ lis@ha/addi@l pairs (lbl_802EF4C8 / lbl_8027A360) keep @ha/@l on
-   array externs (rows 2185/2198). The lone mtctr/bctrl vtable-call site
-   (fn_80193F5C) transcribes free (row 2236 precedent). The 19 bl sites
-   over 14 distinct targets all go extern void decls (every target
-   out-of-unit). No jumptables, psq, lwzu, nops or scheduler fillers
-   (48 00 00 04 absent; row-2334/2338 peephole wall not hit). All 13
-   local .L_ labels are defined in-unit and spell L + last-5-hex.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

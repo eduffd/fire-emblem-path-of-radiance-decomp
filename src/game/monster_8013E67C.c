@@ -1,9 +1,3 @@
-/* game/monster_8013E67C.c whole-unit asm->C conversion (predicate campaign).
-   9 fn(s): fn_8013E67C, fn_8013E684, fn_8013E6D8, fn_8013E6E0, fn_8013E6E8, fn_8013E6F0, fn_8013E6F8, fn_8013E780, fn_8013E7E8; 94 instructions; 0 local label(s).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 asm void fn_8013E67C(...) {
     nofralloc

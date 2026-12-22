@@ -1,24 +1,3 @@
-/* game/monster_8012688C.s whole-unit conversion (FIED-22 wave-95 lane Q365).
-   1 fn fn_80126944, 284B .text 0x80126944-0x80126A60 (71 insns, 0 .L_
-   labels) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars; monster_800DBED8.c wave-94
-   sibling shape), so the scheduler never runs over asm-function bodies.
-   Dance-free per census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals, 0 psq): every instruction is a
-   register op, standing order 22 dissolves per the lane brief
-   (Q4/Q8/Q48-Q76 chain); no dance sites carved to a .s band. The lone
-   lis@ha/addi@l pair over lbl_80330708 (.bss 0x578) keeps its relocs
-   verbatim on extern unsigned char lbl_80330708[] (rows 2185/2198;
-   monster_8018DB10.c:159 sibling precedent). Zero bl sites, zero
-   sda21 sites -- the TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The fn has no mflr/mtlr (frame save of
-   r31/r30 only); zero mtctr/bctrl, zero stmw/lmw, zero crclr/crset,
-   zero lwzu/psq, zero addic. reloc sites (Q283 wall clean), zero
-   scheduler fillers (default flags, no -opt level=0). Row 1770 carve
-   history noted: fn_80126C44/fn_80126C54 left the END of this file in
-   earlier waves; the remaining .text is this one fn and nothing else.
-   splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern unsigned char lbl_80330708[];
 

@@ -1,38 +1,3 @@
-/* game/monster_80188FAC.s whole-unit conversion (FIED-22-Q55 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2327/2329 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   11 fns, .text 0x80188FAC-0x8018B004 8,280B. Six dance-bearing fns
-   (fn_801890B4, fn_8018931C, fn_80189698, fn_8018A0A8, fn_8018A824,
-   fn_8018A91C; 31 bias lfd+8 reads - lbl_8036ACD8 x30 / lbl_8036AD08 x1 -
-   feeding 47 xoris 0x8000 / 31 lis 0x4330 stack-packs / 68 fsubs) are
-   register ops and transcribe verbatim; the bias reads spell the anchor
-   `lbl_8036ACD8+8(r0)` / `lbl_8036AD08+8(r0)` against extern float (the
-   exact same anchor monster_80186080.c reads on main; the nofralloc form
-   follows monster_8011ABC0.c row 2175), so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool and needs no home grant (standing-order-22
-   dissolution per the Q4/Q8/Q48-Q52 precedent, rows 2195/2232/2327/2329).
-   All 87 sda21 sites go named-external: the 49 lfs floats (17 labels
-   lbl_8036ACD8-8036AD38, rows 2175/2185/2195), the 4 lwz words
-   lbl_80367240 typed int, the 3 lbz bytes lbl_80367289 typed int (the
-   symbols.txt data:byte fallback, monster_801181F8.c row-2239 spelling).
-   The 34 far-global lis@ha/addi@l pairs (10 labels lbl_80278D70-80330708)
-   keep their relocs verbatim on array externs (rows 2185/2198), as do the
-   10 fn_80185078@ha/@l callback-address pairs (extern void decl) and the
-   4 bctr switch-dispatch table pairs (jumptable_80295ED4/F00/F2C/F70,
-   tree-defined in data_80295ED4.s, extern char[] per the
-   gutil_8006A37C.c four-bctr-jumptables precedent; the Q5 census lesson
-   applied - ALL symbol families scanned, the transcriber fails loud on an
-   unscanned one). The 4 mtctr/bctr pairs are those switch dispatches
-   (jumptable lwzx + mtctr r0 + bctr) and transcribe verbatim. The 131 bl
-   sites (36 distinct fn_ targets, all out-of-unit) go extern void decls.
-   The 18 psq operands spell numeric quantizers (qr0 -> 0, row 2327); the
-   lone crclr cr1eq spells crxor 6, 6, 6. All 128 .L_ branch labels become
-   Lxxxxx local labels (last-5-hex, single-fn-scoped). Zero li-immediate
-   lbl_ sites, zero lwzu, zero stores to lbl_, zero bctrl.
-*/
 
 extern void fn_800056CC(...);
 extern void fn_8000A388(...);

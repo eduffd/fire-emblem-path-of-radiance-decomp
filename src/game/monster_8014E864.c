@@ -1,24 +1,3 @@
-/* game/monster_8014E864.s whole-unit conversion (wave-8 lane d50-w8b).
-   .text 0x8014E864-0x801512D8, 7 fns / 10868B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; rows 2175/2176/2185/2189/
-   2190 exemplars) transcribed verbatim from the DOL slice in written DOL
-   order: prologue, body, epilogue, blr included, so the scheduler never
-   runs over asm-function bodies. The carve-wave walls in rows 414 and
-   803 (register-coloring ties, hoisted chain guards) never get probed:
-   whole-body asm dissolves them mechanically.
-
-   The 144 small-data sites read the 11 sdata2 labels named-external
-   (scalar externs typed from symbols.txt: float for 4-byte, double for
-   8-byte): all words are tree-owned in game/data_8036A818.c,
-   data_8036A828.c, data_8036A830.c, data_8036A838.c, so this TU emits no
-   .sdata2 of its own, shifts no pool, needs no home grant (row 2185
-   dance recipe). The three real bctr jumptables (jumptable_80293A04/A28/
-   A4C) and the far-global lis/addi pairs (lbl_80277320 .rodata in
-   game/data_80267B60_rodata.s, lbl_802939F0 .data 2byte in
-   game/data_8028F2D0.s) transcribe verbatim on array externs (rows
-   2189/2185). psq GQR operands spell numerically (row 2175).
-   Intra-TU bl targets (fn_8014EFB8, fn_801502EC) extern-declare like the
-   other callees (monster_8007DAC4.c recipe). */
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

@@ -1,21 +1,3 @@
-/* game/fn_80127700.s whole-unit conversion (wave-80 lane FIED-22-Q303).
-   The unit is one nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. The row-2017
-   jumptable-switch wall dissolves by verbatim transcription: the
-   jumptable_802906A4 lis@ha/addi@l pair reads extern char
-   jumptable_802906A4[] (Q240/Q248/Q281 precedent) and the
-   lwzx/mtctr/bctr dispatch transcribes free. Dance census clean (0 fsubs,
-   no xoris 0x8000 / lis 0x4330 / lfd): the 17 sda21 sites over the
-   tree-owned .sbss data:4byte ints spell named-external width-typed
-   scalars - lbl_80367110 (1 lwz + 2 stw) and lbl_80367240 (14 lwz) in
-   plain (r0) form (rows 2175/2176; debug_800A46E0.c stw precedent) - so
-   this TU emits no .sdata2 of its own. The lone bl site fn_8000C188 reads
-   an extern void decl. Zero scheduler fillers: default flags, no -opt
-   level=0. Zero addic. reloc sites (row 2788/Q283 wall clean).
-*/
 
 extern void fn_8000C188(...);
 

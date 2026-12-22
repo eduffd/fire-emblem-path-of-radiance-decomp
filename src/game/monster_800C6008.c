@@ -1,37 +1,3 @@
-/* game/monster_800C6008.s whole-unit conversion (FIED-22 wave-31 lane Q106,
-   COORDINATION row FIED-22-Q106).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198/2334 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 2 fns / 1,266 instructions /
-   10 local labels, .text 0x800C6028-0x800C73F0 (5,064B): fn_800C6028
-   (0xE1C) and fn_800C6E44 (0x5AC).
-   The unit is dance-bearing (register-op-only class): 8 lis 0x4330 stack-pack
-   sites (four per fn on the GX quad paths), 0 xoris 0x8000, 8 lfd bias reads
-   lbl_80369DB0 (sdata2 double 2^52), 14 stack lfd restores, 14 fsubs, 14
-   fdivs, 2 fmuls and 2 fctiwz + 2 stfd. Every dance site is a register op,
-   so standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (gutil_80068550 row 2371 / monster_80135084 row 2370 newest): dance sites
-   transcribe verbatim (lis 0x4330 numeric). The 95 sda21 sites spell
-   named-external width-typed scalars from symbols.txt: 68 lfs floats
-   (lbl_80369D8C x15, D90 x10, D94 x10, D98 x5, D9C x11, DA0 x3, DA4 x5,
-   DA8 x5, DB8 x2, DBC x2), 8 lfd doubles (lbl_80369DB0 dance bias) and 19
-   lwz ints (lbl_80369D70/D74/D78/D7C/D80/D84/D88 + sbss2 flags
-   lbl_8036C498..C4C4). All sdata2 words are owned by tree-owned fragments
-   data_80369D70.c (D70-DA8), data_80369DB0.c (DB0) and data_80369DB8.c
-   (DB8/DBC), and sbss2 needs no definition (row 2176 rule): this TU emits no
-   .sdata2/.sdata of its own, shifts no pool and needs no home grant
-   (strtold.c row 2287 recipe; Q55/Q56 width-typed scalar correction).
-   The 39 distinct bl targets (215 bl sites: 34 GX* SDK calls + fn_8006ECCC /
-   fn_80201FC4 / fn_802025C0 / fn_80202B3C out-of-unit + same-TU fn_800C6E44
-   defined later in this TU, row-2206 precedent) go extern void decls.
-   Zero bctrl/bctr, zero jumptables, zero mtctr/bdnz, zero psq, zero lwzu,
-   zero addic, zero li-immediate-sda21, zero @ha/@l far-global labels, zero
-   cr ops, zero 48 00 00 04 scheduler fillers (row-2334/2338 wall not hit, no
-   extra_cflags). All 10 .L_ labels are defined in-unit and spell L +
-   last-5-hex lowercase (collision-free: c6068..c73d4).
-*/
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

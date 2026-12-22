@@ -1,11 +1,3 @@
-/*
-  Conversion of the head band of game/monster_800AEB90.s
-  (.text 0x800AEB90-0x800AECC0, fn_800AEB90, 304B).
-  Monster-side battle unit: flushes the incoming byte buffer through
-  DCFlushRange, widens it to big-endian halfwords at +0x458, then copies
-  every other sample into the 4x0x800 ring at +0x6dc, advancing the
-  +0x26dc count (wrapping at 0x400) and the +0x44c head (wrapping at 4).
-*/
 
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -1,29 +1,3 @@
-/* game/item_8002297C.s whole-unit conversion (FIED-22 wave-48 lane Q175,
-   COORDINATION row FIED-22-Q175; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2236/2334/2338 exemplars; btlanm_80047B00 jumptable/sda21-char
-   precedent on the same lbl_80367289/lbl_80330708 words).
-   2 fns, 397 instructions, 28 labels, .text 0x8002297C-0x80022FB0 (1,588B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfs/lfd/stfs/stfd/psq. The
-   1 bctr dispatch (jumptable_80284514, tree-owned payload in
-   game/data_802832E0_head2.s) and the 2 mtctr-driven counted bdnz loops
-   transcribe free (row 2236 precedent). The 1 sda21 read (lbl_80367289,
-   data:byte .sbss) spells named-external char with @sda21 dropped and (r0)
-   kept (row 2176 rule), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 5 lis@ha/addi@l pairs
-   (lbl_802B14E4 x3, lbl_80330708 x1, jumptable_80284514 x1) keep their
-   relocs verbatim on unsigned char[] externs (rows 2185/2198). All 28
-   local .L_ labels are defined and targeted in-unit, spelling L +
-   last-5-hex (229C4..22F9C, collision-free). Zero 48 00 00 04 scheduler
-   fillers, so default flags (rows 2334/2338). The 23 bl sites over 7
-   distinct targets read extern void decls (including in-unit fn_80022DAC
-   declared extern and defined later in this TU, monster_800EB884
-   precedent). Label census scanned every operand identifier (Q5 lesson):
-   vocabulary is only fn_/lbl_/jumptable_/.L_, no __files-form externs.
-*/
 
 extern void fn_800062B0(...);
 extern void fn_800152F8(...);

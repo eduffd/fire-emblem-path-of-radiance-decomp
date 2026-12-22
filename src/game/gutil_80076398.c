@@ -1,33 +1,3 @@
-/* game/gutil_80076398.s whole-unit conversion (FIED-22-Q199 lane,
-   COORDINATION row FIED-22-Q199).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 11 fns
-   (fn_80076398 0x44 / fn_800763DC 0xB8 / fn_80076494 0x24 / fn_800764B8
-   0xBC / fn_80076574 0x48 / fn_800765BC 0xF4 / fn_800766B0 0x24 /
-   fn_800766D4 0x6C / fn_80076740 0x2C / fn_8007676C 0x2C / fn_80076798
-   0x64), 281 instructions, 19 .L_ labels, .text 0x80076398-0x800767FC
-   1,124B. The unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals); standing order 22 dissolved per the
-   lane context (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 46
-   label reference sites over 6 externs (lbl_802EF4C8 x20, lbl_802CA518
-   x12, lbl_8032BB58 x6, lbl_8026C0B8 x4, lbl_80330D68 x2, lbl_802EF4E0
-   x2) are lis@ha/addi@l pairs plus two @l-load sites - the lwz
-   lbl_802EF4C8@l(r3) in fn_800765BC and the lwz lbl_802EF4E0@l(r3) in
-   fn_800764B8 (the same site spells verbatim in gutil_80075664.c) -
-   each keeping its @l reloc verbatim per row 2198, on unsigned char[]
-   externs, so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 29 bl sites over 19 distinct externs
-   go extern void decls. The single extsb. site (fn_80076798:
-   extsb. r0, r0) and the clrlwi/clrlwi. sites transcribe verbatim;
-   zero mtctr/bctrl, zero lwzu, zero
-   la/li-to-label sites, zero 48 00 00 04 scheduler fillers (all bare b
-   sites are real branches; rows 2334/2338 did not fire - default flags,
-   no -opt level=0). All 19 .L_ labels are defined in-unit and spell
-   L + last-5-hex (L764f4..L767ec, collision-free: single 0x80076___
-   window). */
 
 extern void fn_8000E0E4(...);
 extern void fn_80019E24(...);

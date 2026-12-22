@@ -1,28 +1,3 @@
-/* fn_80089980 + fn_800899D4 (168B, .text 0x80089980-0x80089A28).
-   Both bodies are the (float)(int) bias idiom: pack x with the 2^52+2^31
-   constant, subtract it, divide by lbl_803696C8, fctiwz back through the
-   stack, and store two u16s through the lbl_803674EC pointer. The bodies
-   are inline asm because the idiom's exact single-precision sequence is
-   reachable from the cast spelling only together with a TU-local pool
-   literal this TU must not emit (DECISIONS rows 947/959), and the asm
-   conversion loads the external lbl_80369688 directly (row 959's named
-   mechanism).
-
-   This TU compiles with -opt level=4,noschedule (configure.py extra_cflags,
-   measured identical to -schedule off). Under the game lib's -O4,p mwcc
-   schedules the asm block: it merges every asm block of a function into one
-   scheduling pool and pulls the li register defs above the sda21 reloc
-   loads, which no source order undoes (row 969's wall). With scheduling off
-   the asm words land in written order and both functions are word-exact.
-
-   The bias double 4330000080000000 the DOL carries as lbl_80369688 is defined
-   by game/data_80369690.c since the wave-22 lane w22-m80089680 moved that
-   .sdata2 claim to a data-only owner (row 1033's named cycle break), so this TU
-   emits no .sdata2 of its own and its asm conversions name that definition
-   across objects: one R_PPC_EMB_SDA21 against a link-visible symbol, exactly the
-   form the readers in game/monster_80088F8C.s and game/monster_80089A28.s
-   already carry, and the same one the landed 8019E8B0_band.c band uses for
-   lbl_8036AF78. */
 
 extern void* lbl_803674EC;
 extern float lbl_803696C8;

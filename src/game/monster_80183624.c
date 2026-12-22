@@ -1,22 +1,3 @@
-/* game/monster_80183624.s whole-unit conversion (FIED-22 wave-97 lane Q373).
-   2 fns, 272B .text 0x80183624-0x80183734 (fn_80183624 176B 44 insns,
-   fn_801836D4 96B 24 insns, 68 insns, 3 .L_ labels spelled L365C/L36A4/
-   L36BC) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   the asm-function bodies. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals): every instruction is a
-   register op, standing order 22 dissolves per the lane brief
-   (Q4/Q8/Q48-Q76 chain); this TU emits no .sdata2 of its own and shifts no
-   pool. The 2 sda21 lbz reads lbl_803681F0 (.sbss 0x1 data:byte) spell
-   extern char in plain (r0) form (Q59/Q75; monster_800832C0.c extern char
-   lbl_803674B8 precedent). The 2 lis@ha/addi@l pairs (lbl_80330708 .bss
-   0x578, lbl_802EF4C8 .bss 0x18 data:4byte) keep their relocs verbatim on
-   extern unsigned char arrays (rows 2185/2198). The 4 bl sites over 4
-   targets (fn_8014C5A8, fn_8018D900, fn_80007668, fn_80091A1C) read extern
-   void decls. The 3 mtctr/bctrl vtable call sites transcribe free (row
-   2236). Zero stmw/lmw, zero crclr/crset, zero lwzu/psq/addic (Q283 wall
-   check clean), zero scheduler fillers (default flags, no -opt level=0). */
 
 extern void fn_80007668(...);
 extern void fn_80091A1C(...);

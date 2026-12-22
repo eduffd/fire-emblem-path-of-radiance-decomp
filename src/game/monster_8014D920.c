@@ -1,28 +1,3 @@
-/* game/monster_8014D920.s whole-unit conversion (FIED-22 wave-92 lane Q350,
-   COORDINATION row FIED-22-Q350; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars).
-   1 fn, 82 insns, 2 .L_ labels, .text 0x8014D920-0x8014DA68 (328B):
-   fn_8014D920 is a nofralloc register-asm function transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included
-   - the scheduler never runs over asm-function bodies, so the
-   scheduling/register-allocation products match by construction. The
-   row-1305 park (naive C reached 332B vs DOL 328B: mwcc hoisted the
-   holed-out li r4, 0 into the prologue and paid a second zero class for
-   the first zero store) is bypassed by this transcription. Dance census
-   clean: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals -- dance-free pool, standing order 22 dissolves per the
-   Q4/Q8/Q48-Q76 precedent chain (LANE-SPECIFIC CONTEXT); no .s band
-   carved. The 9 lis@ha/addi@l pairs read extern unsigned char lbl_
-   arrays verbatim (lbl_80330708 x4 .bss, lbl_80277060 x4 .rodata,
-   lbl_8032BB58 x1 .bss data:byte; rows 2185/2198). The 13 bl sites over
-   9 out-of-unit targets go extern void decls; strcpy unprototyped per
-   the Q251/Q253/Q263 precedent (fn_8019D51C.c). Zero sda21, zero
-   stmw/lmw, zero mtctr/bctrl, zero crclr/crset, zero lwzu/psq, zero
-   addic. reloc sites (Q283 wall clean), zero scheduler fillers -- the
-   row-2334/2338 mwcc -O4 peephole filler-drop risk is absent and no
-   extra_cflags are needed. Both .L_ branch labels become Lxxxxx local
-   labels (last-5-hex: L4D980, L4D9A4). The TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. */
 
 extern void fn_800138F4(...);
 extern void fn_80013A90(...);

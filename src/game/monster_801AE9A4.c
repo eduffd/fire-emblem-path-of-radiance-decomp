@@ -1,36 +1,4 @@
-/* game/monster_801AE9A4.s whole-unit conversion (FIED-22 wave-45 lane Q165,
-   COORDINATION row FIED-22-Q165).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. 8 fns,
-   .text 0x801AE9A4-0x801AF148 1,956B / 489 instrs (sliced from
-   game/monster_801AE4B8.s; the head fn_801AE980.c and the tail
-   fn_801AF148.c+ slices live in their own TUs, rows 1933/1934/1936). The
-   unit is dance-free (0 xoris 0x8000 / 0 lis 0x4330 stack-packs / 0 lfd /
-   0 fsubs per census), so every site is a register op transcribed
-   verbatim. The 12 sda21 reads (6 x lbl_80367110 + 6 x lbl_80367240, all
-   lwz) go named-external as width-typed int scalars dropping the @sda21
-   suffix (monster_800E01EC.c / debug_800A7EC4.c / recipe 83c9b199
-   precedent), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool and needs no home grant. The 60 bl sites go 15 extern void decls
-   (every target out-of-unit). The 2 mtctr/bctrl vtable call sites in
-   fn_801AEE58 transcribe free (autoproc_80056B0C.c row-2236 precedent).
-   The lis@ha/addi@l address pairs read array externs verbatim:
-   lbl_8027BD18 (6 sites, each followed by an addi 0x36e offset),
-   lbl_80330708 (2 sites, one stb 0x51 store through the pointer),
-   lbl_802EF4C8 (1 site, lbz 0x8 read) and lbl_803200AC (1 site, pointer
-   arg). The stmw/lmw r26 save-restore pair, the 10 sth stack packs and
-   the 2 subic. sites in fn_801AEE58 are register ops. The 3 b sites plus
-   42 conditional branches all target labels at least one instruction
-   away - no b-to-next-instruction scheduler fillers (48 00 00 04) in the
-   census, so no extra_cflags (gutil_800618E4.c / autoproc_80056B0C.c
-   default-flags precedent; the monster_802016EC row-2338 peephole wall
-   does not apply). All 28 .L_ branch labels become Lxxxxx local labels
-   (last-5-hex; unique - every address is distinct within the unit). No
-   li-immediate label sites, no lwzu, no crset/crclr.
-*/extern void fn_8000C070(...);
+extern void fn_8000C070(...);
 extern void fn_8000C188(...);
 extern void fn_80094ABC(...);
 extern void fn_800C3C1C(...);

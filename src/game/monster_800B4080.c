@@ -1,27 +1,3 @@
-/* game/monster_800B4080.s whole-unit conversion (lane FIED-22-Q172).
-   .text 0x800B4080-0x800B4794, 3 fns / 1,812B (0x714). Every fn is a
-   nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census: 0
-   fsubs -- dance-free pool; the lone oris 0x8000 (0x800B42D4, DMA
-   address bit set) is a plain register op, and no dance site is carved
-   to a .s band. The 13 sda21 sites (2 lwz + 8 lfs + 1 lwz + 1 stb +
-   1 lbz) all take the (r0) form and go named-external as width-typed
-   scalars: lbl_80369CA8/CAC int (function-pointer words defined in
-   game/data_80369C90.c), lbl_80369CB0/CD8/CDC/CE0/CE4/CE8/CEC float
-   (data_80369C90.c / data_80369CC8.c), lbl_8036780C int and
-   lbl_80367810 unsigned char (.sbss) -- read, not re-cut; this TU
-   emits no .sdata2 of its own, shifts no pool, needs no home grant.
-   The 9 lis@ha/addi@l pairs on array externs (lbl_80317338 /
-   lbl_80312BD0 / lbl_8026EB70 x6 / lbl_80313020) and the 7 fn-address
-   pairs (fn_80263C94 x2 / fn_80264F74 x2 / fn_800AEB90 / fn_800B4794 /
-   fn_800B47F0) read extern decls (row 2185 rule). One crclr cr1eq
-   (0x800B42FC) spelled crxor 6, 6, 6 (row 2175). One mtctr/bdnz pair
-   (0x800B4418/0x800B44E8) transcribed free; 11 b-self hang loops
-   verbatim; no bctrl, no jumptable, no lwzu, no li-immediate label
-   sites, no psq. */
 
 extern void AIInit(...);
 extern void AIRegisterDMACallback(...);

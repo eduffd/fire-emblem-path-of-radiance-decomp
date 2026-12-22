@@ -1,29 +1,3 @@
-/* game/monster_80144D80.s whole-unit conversion (FIED-22 wave 61 lane Q228).
-   4 fns (fn_80144D84 176B / fn_80144E34 120B / fn_80144EAC 204B /
-   fn_80144F78 404B), 904B .text 0x80144D84-0x8014510C (226 insns, 21 local
-   labels, sliced from game/monster_80144B60.s; DECISIONS rows
-   440/1450/2044/2045/2046 are the neighbour carve/revert/decode history,
-   no standing walls on this unit), whole-unit nofralloc register-asm
-   transcription verbatim in written DOL order, prologue/epilogue/blr
-   included (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so
-   the scheduler never runs over asm-function bodies. Dance census clean
-   (standing order 22 dissolved per the lane brief, Q4/Q8/Q48-Q76 precedent
-   chain): 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals. Zero sda21 reads, so this TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. The lone crclr cr1eq site
-   spells crxor 6, 6, 6 (row 2175). The 2 lis@ha/addi@l pairs keep their
-   relocs verbatim on array externs: __files reads extern char[] (the
-   __files-form extern; Q5 census lesson) and lbl_80276B3C reads
-   extern unsigned char[] (rows 2185/2198; monster_8014284C.c same-label
-   precedent). The stmw/lmw pair and the stw/lbz/lhz store ops transcribe
-   verbatim as register ops; the dotted mr./addic./clrlwi. sites transcribe
-   verbatim. The 7 bl sites over 5 distinct out-of-unit targets (fn_800C428C
-   x3, fn_800C42D8, fprintf, fn_8022CF78, fn_80145124) read extern void
-   decls. Zero li-immediate sda21 sites, zero lwzu, zero psq, zero
-   mtctr/bctrl, zero 48 00 00 04 scheduler fillers (rows 2334/2338 wall not
-   hit; default flags, no -opt level=0). All 21 local .L_ labels spell
-   L+full-address (Q215/Q212 precedent); label census scanned all symbol
-   forms (fn_/lbl_/.L_ and the __files-form extern; Q5 lesson). */
 
 extern void fprintf(...);
 

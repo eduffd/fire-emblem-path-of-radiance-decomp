@@ -1,30 +1,3 @@
-/* game/monster_800E8714.s whole-unit conversion (FIED-22-Q341 lane).
-   The 1 fn is a nofralloc register-asm function (ptmf.c row-199
-   recipe; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products
-   match by construction. Census: 1 fn (fn_800E8714 0x174), 93 insns,
-   .text 0x800E8714-0x800E8888 372B, sliced from game/monster_800E7FB4.s
-   per the .s header. The unit is dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing
-   order 22 dissolved per the lane context (Q4/Q8/Q48-Q76 precedent
-   chain), not engaged. Row 1697 FIED-5 lane A near-miss (372B
-   size-exact at 16 raw word diffs after 8 variants) is bypassed by
-   whole-unit register-asm transcription (no mask/scheduling
-   inference). The 1 sda21 lfs read (lbl_80369F70, .sdata2 data:float)
-   spells extern float in the plain (r0) form (row 2287 recipe;
-   8007B1C4_band.c precedent). The 1 lis@ha/addi@l pair
-   (lbl_802723E8, .rodata 0x88) reads extern unsigned char[] verbatim
-   (rows 2185/2198). The 1 mtctr/bctrl vtable call site transcribes
-   free (row 2236). 5 bl sites / 4 targets (fn_800C9ABC, fn_800E7FB4,
-   fn_800C9A60, fn_800E3040 x2) read extern void decls. The 3 labels
-   .L_800E875C/.L_800E8828/.L_800E8868 spell L875C/L8828/L8868
-   (label census: only fn_/lbl_/.L_ names, Q5 lesson). Zero stmw/lmw,
-   zero crclr/crset, zero lwzu/psq/addic sites (row-2788/Q283 wall
-   check clean), zero 48 00 00 04 scheduler fillers (rows 2334/2338
-   not fired; default flags, no -opt level=0). The TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. */
 
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);

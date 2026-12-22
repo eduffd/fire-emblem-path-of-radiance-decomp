@@ -1,30 +1,3 @@
-/* game/monster_8014CF10.s whole-unit asm-to-C conversion (FIED-22 wave-68
-   lane Q256, COORDINATION row FIED-22-Q256).
-   1 fn fn_8014CF48, 175 insns, .text 0x8014CF48-0x8014D204 (700B; residual
-   slice of the monster_8014A25C carve - sibling fn_8014CF10 56B already
-   split to game/fn_8014CF10.c, row 361), one nofralloc register-asm TU
-   transcribed verbatim in DOL order, prologue/epilogue/blr included
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) - the
-   scheduler never runs over asm-function bodies, so the
-   scheduling/register-allocation products match by construction. Rows
-   361/368's naive-C wall is bypassed: the two-pseudo address idiom (DOL
-   post-call coloring counter li r4 / loop-base addi r5 vs landed sibling
-   fn_8014CC5C's counter r5 / base r4, ~17 + 13 source spellings) never
-   needs a naive C shape - none is attempted. Dance-free census (0 fsubs,
-   0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs; zero float instructions
-   at all): every instruction is a register op, transcribed verbatim;
-   standing order 22 dissolved per the Q4/Q8/Q48-Q76 precedent chain. The
-   1 bl site over fn_80106DC8 reads an extern void decl (monster_801EAA38.c
-   precedent). The 2 mtctr + bdnz counted loops transcribe free. The 4 .L_
-   labels spell L+last-5-hex, collision-free (unit range
-   0x8014CF48-0x8014D204). Zero lbl_ data refs, zero sda21, zero
-   lis@ha/addi@l pairs, zero crclr/crset, zero stmw/lmw, zero lwzu, zero
-   psq quantizers, zero li-immediate-to-label sites (both li are pure
-   immediates), zero 48 00 00 04 scheduler fillers (rows 2334/2338 wall not
-   hit; default flags, no -opt level=0). Label census carries only
-   fn_/lbl_/.L_ names (Q5 lesson; no __files-form or jumptable_* externs).
-   splits.txt + configure.py rename .s->.c, ranges untouched.
-*/
 
 extern void fn_80106DC8(...);
 

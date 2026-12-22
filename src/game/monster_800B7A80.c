@@ -1,25 +1,3 @@
-/* game/monster_800B7A80.s whole-unit conversion (FIED-22-Q332 lane).
-   The fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included -
-   the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   Census: 1 fn (fn_800B7A80 0x184), 8 .L_ branch labels, .text
-   0x800B7A80-0x800B7C04 388B. The unit is dance-free (0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals);
-   standing order 22 dissolved per the lane context (Q4/Q8/
-   Q48-Q76 precedent chain), not engaged. The 4 lbl_8032FF08
-   lis@ha/addi@l pairs keep their relocs verbatim on the array
-   extern (map_8002D46C.c / monster_800B7C4C.c lbl_8032FF08
-   precedent; symbols.txt data:4byte -> unsigned char). The 4
-   mtctr/bctrl indirect-call sites transcribe verbatim (row 2280
-   precedent). The 7 bl sites over 5 distinct externs go extern
-   void decls. Zero sda21 reads, zero stmw/lmw, zero crclr/crset,
-   zero lwzu/psq/addic sites (row-2788 wall check clean), zero
-   48 00 00 04 scheduler fillers (rows 2334/2338 not fired;
-   default flags, no -opt level=0). All 8 .L_ branch labels spell
-   L + last-5-hex (L7AD0..L7BE8, collision-free: single
-   0x800B____ window). */
 
 extern void fn_801457B4(...);
 extern void fn_80146AF0(...);

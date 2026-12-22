@@ -1,26 +1,3 @@
-/* game/monster_801E218C.s whole-unit conversion (FIED-22 wave-57 lane Q213).
-   7 fns, .text 0x801E218C-0x801E2594 (1,032B / 258 insns), sliced from game/
-   monster_801E0114.s. Every fn is a nofralloc register-asm function (ptmf.c
-   row-199 recipe; rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Dance
-   census clean: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfs/
-   lfd; the 16 subis + 1 subi + 9 clrlwi. sites are mwcc pseudo-ops that
-   transcribe verbatim (gutil_8006CA8C.c precedent; subis imm field is the
-   negated operand, probe-verified byte-exact). The lone sda21 read
-   lwz r0, lbl_803682F0@sda21(r0) spells lbl_803682F0(r0) named-external int
-   (sbss word per symbols.txt), and the lone lis@ha/addi@l pair
-   (lbl_80331FB8, bss 0x48 object) keeps its relocs verbatim on an unsigned
-   char[] array extern feeding the stb 0x47 store. The 3 mtctr sites drive
-   counted bdnz loops (fn_801E21EC / fn_801E2324 unroll 3 entry checks per
-   pass at CTR 2, fn_801E2458 unrolls 2 at CTR 3 - each walks 6 table
-   entries at 0x4000 stride from 0x2000); zero bctrl/bctr, zero jumptables,
-   zero 48 00 00 04 scheduler fillers (rows 2334/2338 not hit, default
-   flags). The 2 bl sites (fn_800EB788 / fn_800E9B80) go extern void decls;
-   all 36 labels are local branch targets spelled L+low-5-hex. The TU emits
-   no .sdata/.sdata2/.data of its own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_800E9B80(...);
 extern void fn_800EB788(...);

@@ -1,10 +1,3 @@
-/* game/monster_8012C9FC.s whole-unit asm->C conversion (predicate campaign).
-   7 fn(s): fn_8012C9FC, fn_8012CA40, fn_8012CA6C, fn_8012CC0C, fn_8012CCA4, fn_8012CE34, fn_8012CF7C; 726 instructions; 57 local label(s).
-   claim: .text       start:0x8012C9FC end:0x8012D554
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

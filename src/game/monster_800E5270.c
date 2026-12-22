@@ -1,22 +1,3 @@
-/* BANKED kit (w9-l12) for game/monster_800E5270.s (.text 0x800E5270-0x800E5674,
- * 1028B, 3 functions). UNWIRED: configure.py still builds the .s claim.
- * All three bodies are DECODED and size-exact under game-lib cflags:
- *   fn_800E5270 (424B) 12 masked word diffs - pure register colouring (p
- *     r26-vs-r27, arg3 r27-vs-r26); instruction sequence is identical.
- *   fn_800E5418 (488B) 11 masked word diffs - buffer homes r28/r29 swapped
- *     plus one addi-vs-mr destination materialization.
- *   fn_800E5600 (116B) masked-equal, but the (float)int cast emits 8 bytes of
- *     TU-private .sdata2, so the whole-TU relink cannot be identity-clean.
- * Shape rules learned (DECISIONS rows 1258-1259): declare locals in REVERSE of
- * their DOL r1 displacements (within a size class MWCC gives the last-declared
- * local the lowest slot); use one 0x1C Rec local whose address escapes so the
- * 0x3C store survives; name the rodata base once in a char* local (r30) and add
- * 0xb/0x10/0x17 per call; fn_800C9400 takes 5 args (r7 load doubles as the
- * compare operand). Next levers: band-style inline-asm dance for the fn_800E5600
- * conversion naming lbl_80369F50 across objects (owner: game/data_803699F8.c),
- * then the two colour deltas. Trial loop: .verify/w9-l12/run.sh u1 <variant>;
- * masked side-by-side: .verify/w9-l12/ms.py.
- */
 
 extern unsigned int strlen(const char* arg0);
 extern void* fn_800C42D8(int arg0);

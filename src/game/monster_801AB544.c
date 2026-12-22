@@ -1,12 +1,3 @@
-/* game/monster_801AB544.s whole-unit conversion (lane d50-qm).
-   .text 0x801AB544-0x801ADD58, 6 fns. Every fn is a nofralloc
-   register-asm function (DECISIONS rows 2175/2176/2185/2189 recipe)
-   transcribed verbatim from the DOL slice in written order. All 303
-   lbl@sda21(r0) reads go named-external against tree definitions
-   (sdata2 in data_8036AEF0/AFC0/AFC8/AFE0/AFE8 .c, sbss externs
-   need no definition); the 2 li lbl_80368224@sda21 immediates spell
-   la rX, lbl. lbl_8027B838/lbl_802972C0/jumptable_80297534 are
-   defined in data_80267B60_rodata.s / data_80295ED4.s. */
 
 extern void fn_800067BC(...);
 extern void fn_800075D8(...);

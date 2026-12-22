@@ -1,25 +1,3 @@
-/* game/gutil_800661A8.s whole-unit conversion (lane FIED-22-Q23; recipe reference
-   83c9b199 monster_801181F8, ptmf.c row-199 recipe, rows 2175/2185/2195/2198
-   exemplars). Every fn is a nofralloc register-asm function transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. The five
-   vcall sites (lwz r12 / lwz arg / mtctr r12 / bctrl linked-list walks) and
-   the fn_80066F64 counted loop (mtctr r0 + bdnz) transcribe verbatim
-   (gutil_8006A37C.c landed precedent, same shape). No dance sites: the
-   xoris 0x8000 / lis 0x4330 / fsubs census is zero; fn_8006720C's fneg/fmuls
-   are direct FP ops and its f31 double-save (stfd + psq_st, psq_l + lfd)
-   carries the numeric quantizer (gutil_8006A37C.c precedent). The sda21
-   reads go named-external: the lfs float labels as floats, the lwz-read
-   sdata2 word lbl_80369220 as int (monster_801181F8.c precedent), the 4B
-   labels as int, and the stb/lbz byte labels lbl_80366DD0/DD8 as int the
-   same way (symbols.txt data:byte falls through to the load-head width).
-   The four lis@ha/addi@l labels (lbl_8026B744/750/75C, lbl_80285E70) keep
-   their @ha/@l relocs verbatim on array externs (rows 2185/2198). No
-   li-immediate sda21 sites, no lwzu, no in-unit bl targets, no jumptables.
-   This TU emits no .sdata/.sdata2 of its own; all other labels read
-   named-external through dtk's auto bands.
-*/
 
 extern void GXInitFogAdjTable(...);
 extern void GXInitLightAttn(...);

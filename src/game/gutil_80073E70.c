@@ -1,33 +1,3 @@
-/* game/gutil_80073E70.s whole-unit conversion (FIED-22 wave-51 lane Q188).
-   One fn / 1,280B .text 0x80073E70-0x80074370 (InitBMapObjectRegistry, the
-   .ctors-registered BMap object-registry initializer that fills the
-   lbl_80288510.. handler-record series into the lbl_80367398.. sda21
-   registry words) + .ctors 0x80267AB4-0x80267AB8 (4B) emitted through
-   __declspec(section ".ctors") (Q166 precedent monster_8009F0BC.c, explicit
-   cast required). Every fn is a nofralloc register-asm function (ptmf.c
-   row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. The unit is
-   dance-free per census (0 fsubs, 0 float ops, 0 bare b sites, no
-   48 00 00 04 fillers), so the row-2334/2338 mwcc -O4 peephole filler-drop
-   risk is absent and no extra_cflags are needed. All 55 @sda21 sites (51 stw
-   stores + 4 li immediates) spell named-external int scalars: the 51
-   store-only labels are .sbss data:4byte words typed int by width, and the 4
-   li sites spell la rX, LBL (row 2185) - lbl_80367414/lbl_8036743C are
-   data:4byte, lbl_80366DF8 (.sdata) and lbl_8036746C (.sbss) are untyped
-   4-byte registry words typed int by the same width convention; 53 unique
-   scalars. The 70 lis@ha/addi@l pairs spell verbatim on 69 unsigned char[]
-   externs (rows 2185/2198, @ha/@l kept): the lbl_80288xxx handler-record
-   series + lbl_80286338/lbl_802863BC/lbl_80286510/lbl_80286664 (.data blobs
-   owned by data_802832E0_tail.s; lbl_802845E8 by data_802832E0_head2.s) +
-   lbl_80287210 (r30 offset base) + lbl_80311F40 (r31 registry base,
-   80073CE4_band.c extern precedent), plus the fn_8001C5F8 address pair
-   reading an extern void decl. The 2 bl targets (fn_8001C76C,
-   __register_global_object) read extern void decls. stmw/lmw transcribe
-   free; zero bctrl/mtctr/bctr, zero jumptables, zero branches beyond the
-   2 bl. The TU emits no .sdata2/.sdata of its own, shifts no pool, needs no
-   home grant. */
 
 extern void __register_global_object(...);
 extern void fn_8001C5F8(...);

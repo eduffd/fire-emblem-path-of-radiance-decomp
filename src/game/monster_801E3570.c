@@ -1,23 +1,3 @@
-/* game/monster_801E3570.s whole-unit conversion (wave-13 lane fied22-q45).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190/2195/2198 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included -
-   the scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no bctrl/
-   bctr, no jumptables): the 5 mtctr sites drive counted bdnz loops and
-   transcribe free (row 2236 precedent). Integer-only unit: no dance sites
-   (no xoris 0x8000 / lis 0x4330 / lfd / fsubs / psq). The 3 crclr cr1eq
-   sites (variadic snprintf x2 + fn_800056CC call setups) transcribe
-   crxor 6, 6, 6 (btlanm_8004C148.c landed precedent). The lone sda21 read
-   lwz r7, lbl_803682F0@sda21(r0) spells named-external int from symbols.txt
-   (.sbss data:4byte; monster_80123D1C.c row-2240 landed precedent on its two
-   lwz sda21 reads), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 51 lis@ha/addi@l pairs over 10 labels
-   (lbl_8027E980 .rodata string-blob head + 9 far globals) spell verbatim on
-   array externs (row 2185). The lone subis site (fn_801E3620 magic check)
-   transcribes verbatim. All other labels read named-external through dtk's
-   auto bands.
-*/
 
 extern void OSGetTime(...);
 extern void OSTicksToCalendarTime(...);

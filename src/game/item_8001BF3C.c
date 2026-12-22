@@ -1,13 +1,3 @@
-/* game/item_8001BF3C.s whole-unit conversion (FIED-22-Q116 lane,
-   COORDINATION row FIED-22-Q116). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. Census: 24 fns, .text 0x8001BFB8-0x8001D018
-   1048 instructions. The unit is dance-bearing (fn_8001C284:
-   6 xoris 0x8000 / 4 lis 0x4330 stack-packs /
-   16 fsubs / 8 bias lfd reads lbl_80368D68 x4 lbl_80368D70 x4 / 2 lfs lbl_80368D5C/D60 / 1 fctiwz) but every dance site is a register op and transcribes verbatim; the bias/constant reads spell named-external width-typed scalars from the tree-owned sdata2 words in data_80368C88.c (strtold.c row 2287 recipe; Q55/Q56 lfd@sda21 dissolution), so standing order 22 does not fire (Q4/Q8/Q48-Q68 precedent chain) and this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant. All 33 sda21 sites go named-external scalars typed from symbols.txt: the lbl_80367220 lbz/stb bytes typed char (Q59/Q75 byte->char), the lbl_80367228/22C/230 stw/lwz words typed int, the 3 li lbl_80367228@sda21 immediates spell la rX, lbl (row 2185 / btlanm_80047B00.c q68 precedent), the 2 lfs floats and 8 lfd doubles typed float/double. The 43 far-global lis@ha/addi@l pairs (lbl_803206EC x14/lbl_802CA4FC x12/lbl_80268820 x17) and the jumptable_802842F4 pair keep their relocs verbatim on unsigned char[] array externs (rows 2185/2198; the jumptable is tree-owned in data_802832E0_head2.s, q68/gutil precedent). The 4 mtctr sites are the 3 mtctr r12/bctrl v-calls (fn_8001C7F0/C878/C914) plus the fn_8001CC48 jumptable dispatch (lwzx + mtctr r0 + bctr, row 2236 precedent); all transcribe free. The 40 bl sites (14 distinct fn_ targets + strcpy/strcat/strcmp) read extern void decls. The lone bltlr (0x8001CE6C) and the addis/subi immediate pair (0x8001CAA4/8) transcribe verbatim. Zero b-to-next filler branches (row 2334/2338 census), zero psq, zero crset/crclr, zero lwzu, zero in-unit branch targets.*/
 
 extern void fn_8000D354(...);
 extern void fn_80019E24(...);

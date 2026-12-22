@@ -1,28 +1,3 @@
-/* game/monster_80099FAC.s whole-unit conversion (FIED-22-Q182 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 2 fns
-   (fn_80099FAC 248B/62 insns / fn_8009A0A4 1,136B/284 insns), 346
-   instructions, 30 .L_ labels, .text 0x80099FAC-0x8009A514 1,384B. The
-   unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd bias literals); standing order 22 dissolved per the lane context,
-   not engaged. The 3 lwz sda21 reads (lbl_803697D8 x1 .sdata2 defined in
-   data_803697D0.c, lbl_80367240 x2 .sbss) type int per symbols.txt
-   data:4byte and read named-external with @sda21 dropped and (r0) kept
-   (Q55/Q56 correction; monster_80085360.c/monster_80180624.c declare and
-   read the same lbl_80367240 word), so this TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. The 9 far-global
-   lis@ha/addi@l pairs (lbl_8026D230 .rodata 0xCE) keep their relocs
-   verbatim on an unsigned char[] array extern (rows 2185/2198;
-   monster_80098E9C.c precedent on the same symbol). The 39 bl sites over
-   21 distinct fn_ externs go extern void decls. The 4 record forms
-   (clrlwi. x3, clrrwi. x1) transcribe verbatim. No mtctr/bctrl/bctr, no
-   lwzu, no li-to-label sites, no psq, no cr* sites; zero 48 00 00 04
-   scheduler fillers (rows 2334/2338 did not fire; default flags, no -opt
-   level=0). All 30 .L_ branch labels spell L + last-5-hex (collision-free:
-   single 0x8009A___ window). */
 
 
 extern void fn_80025624(...);

@@ -1,20 +1,3 @@
-/* game/btlanm_800386B0.s whole-unit conversion (wave-10 lane fied22-q34).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The three fns are gate-family
-   siblings; the semantic-C carve attempts on fn_80038A48/fn_80038F28 (rows
-   404/428) died on register coloring - this mechanism is verbatim
-   transcription, outside every measured spelling. Dance census clean (no
-   xoris 0x8000 / lis 0x4330 / lfd / fsubs / psq: integer-only unit); zero
-   indirect sites (no bctrl/mtctr/bctr, no jumptables); zero sda21 reads;
-   zero lwzu. The lone data reference (lbl_80330708 lis@ha/addi@l +0x3c0 ->
-   fn_801660A8) spells the array extern verbatim (row 2175;
-   monster_801181F8.c carries the same decl for the same label), so this TU
-   emits no .sdata2/.sdata of its own and shifts no pool. bl targets take
-   the unprototyped extern void exemplar form.
-*/
 
 extern void fn_8000D354(...);
 extern void fn_8001CB64(...);

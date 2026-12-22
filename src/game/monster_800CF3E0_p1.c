@@ -1,7 +1,3 @@
-/*
-  Conversion of game/monster_800CF3E0.s (.text 0x800CF3E0-0x800D3590, 8 fns, 16816B).
-  Monster-side battle unit: popup gating and release (fn_800CF500, fn_800CF588).
-*/
 
 typedef unsigned char u8;
 

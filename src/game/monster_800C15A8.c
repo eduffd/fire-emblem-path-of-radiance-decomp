@@ -1,35 +1,3 @@
-/* game/monster_800C15A8.s whole-unit conversion (wave-8 lane fied22-q25).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196 exemplars; monster_80123D1C.c row 2240
-   wave-9 precedent) transcribed verbatim from the DOL slice in written DOL
-   order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products match by
-   construction. Dance-free census: zero xoris/roris/lis-0x4330/lfd/stfd/
-   stfs/fsubs/frsp/fabs sites; the 11 lfs small-data loads and 14 fmr
-   register copies transcribe verbatim. The 3 bctr switch dispatches
-   (fn_800C2048 via jumptable_8028D5E0, fn_800C221C via jumptable_8028D6E8/
-   D724; tables defined in game/data_8028D40C.s as fn_800C2048/fn_800C221C+off
-   entries) keep their lis@ha/addi@l + lwzx + mtctr + bctr spelling on array
-   externs (gutil_8006A37C.c / btlanm_8004C148_band.c precedent); the lone
-   mtctr+bdnz pair drives the fn_800C19E8 nibble-unroll counted loop and
-   transcribes free (row 2236 precedent). The 23 crclr cr1eq sites spell
-   crxor 6, 6, 6 (btlanm_8004C148.c / gutil_8005C7C8.c precedent). The sda21
-   reads spell named-external scalars: the five .sbss words lbl_80367850
-   (stw store), lbl_80367854/858/85C (lwz) and lbl_80367289 (lbz, symbols.txt
-   data:byte fallback, the monster_801181F8.c spelling) type int; the sdata2
-   floats lbl_80369D28/D44/D48/D4C type float, lbl_80369D20 (lwz-read) types
-   int, and lbl_80369D50 (8B per symbols.txt) types double - the lfs reads its
-   leading .float -63 and an extern type never reaches codegen. The six
-   far-global lis/addi @ha/@l labels (lbl_8026FE18/lbl_8026FDC0 rodata,
-   lbl_8031FFD0/lbl_80320030/lbl_80330708/lbl_802CA518 bss) keep their @ha/@l
-   relocs verbatim on array externs (rows 2185/2198). The fn-address
-   lis@ha/addi@l pair (fn_800C1730, in-unit) and the in-unit bl targets
-   fn_800C19E8/fn_800C1BDC read extern void decls with same-TU asm definitions
-   (monster_801181F8.c precedent). The GX calls, DCFlushRange and strcmp read
-   extern void (...) decls. No li-immediate sda21 sites, no @sda21+disp forms, no bctrl;
-   this TU emits no .sdata/.sdata2/.data of its own, shifts no pool, needs no
-   home grant.
-*/
 
 extern void DCFlushRange(...);
 extern void GXInitTexObj(...);

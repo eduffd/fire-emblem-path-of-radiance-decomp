@@ -1,26 +1,3 @@
-/* game/monster_8018DB10.s whole-unit conversion (lane d50-qk).
-   .text 0x8018DD3C-0x801908B4, 33 fns / 11,128B (0x2B78). Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c
-   row-2175 / debug_800A5D1C.c row-2176 / monster_8015BAA8.c row-2185
-   precedents) transcribed verbatim from the DOL slice in written DOL order:
-   prologue, body, epilogue, blr -- the scheduler never runs over
-   asm-function bodies, so no scheduling or register-allocation product can
-   drift. 33/33 fns byte-exact first try, 0 variants, 0 walls.
-
-   The 79 sda21 reads (66 lfs, 9 lfd, 4 lwz) all take the (r0) form and go
-   named-external: the 29 .sdata2 words are defined in game/data_8036AD18.c,
-   data_8036ADB0.c, data_8036ADB8.c, data_8036ADE8.c, data_8036ADF0.c,
-   data_8036AE08.c and data_8036AE10.c -- including the three granted dance
-   placeholder homes lbl_8036ADB0/ADE8/AE08, which stay in their data files
-   rather than moving into this TU (rows 2176/2185 route), so this TU emits no
-   .sdata2 of its own, shifts no pool, and needs no home grant. The .sbss2
-   words lbl_8036C4F8/C4FC need no definitions (row 2176 rule). Every
-   small-data label is a SCALAR extern for the (r0) operand form to emit
-   R_PPC_EMB_SDA21 (row 2185); the 15 lis@ha/addi@l labels are ARRAY externs
-   (row 2175 rule). 1 crset cr1eq spelled creqv 6, 6, 6 and 21 crclr cr1eq
-   spelled crxor 6, 6, 6 (row 2175); 6 psq operands spelled numerically (qr0
-   rejected, row 2175). The unit carries no bctr jumptable -- its single mtctr
-   is a bdnz loop counter at 0x8018DF8C. */
 
 extern void GXGetViewportv(void* arg0);
 extern void GXSetProjection(void*, int);

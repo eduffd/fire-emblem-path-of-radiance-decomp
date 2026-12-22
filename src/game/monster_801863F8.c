@@ -1,30 +1,3 @@
-/* game/monster_801863F8.s whole-unit conversion (wave-8 lane d50-w8c).
-   .text 0x801863F8-0x80188DBC, 19 fns / 10692B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; rows 2175/2176/2185/2189/
-   2195 exemplars) transcribed verbatim from the DOL slice in written DOL
-   order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products match by
-   construction. The 3 indirect sites transcribe free: 2 bctrl vtable calls
-   (register-held, no table payload; wave-3d proof) and 1 real bctr
-   jumptable at 0x80188BA8 whose lis/addi @ha/@l reads jumptable_80295E7C
-   verbatim on the array extern, payload tree-owned in data_8028F2D0.s
-   (row 2189 rule). The lone mtctr r0 at 0x801886B8 drives a counted bdnz
-   loop and transcribes free. The 124 dance/sdata2 reads are named-external
-   scalars typed from symbols.txt: the dance anchor lbl_8036ACD8 reads
-   lbl_8036ACD8+8(r0) (addend 8, bias word 0x8036ACE0 owned by the
-   monster_80188DBC_band.c grant - one R_PPC_EMB_SDA21 against the named
-   symbol, byte-identical to the .s form, monster_80186080.c precedent),
-   the 9 sibling .sdata2 float labels read through the tree definitions in
-   data_8036A9A0.c / data_8036ACE8.c, the .sbss word lbl_80367240 (lwz,
-   extern int) and byte lbl_80367289 (lbz, extern char) go scalar externs
-   with no definitions (row 2176). TU emits no .sdata2/.sdata/.data of its
-   own, shifts no pool, needs no home grant. The 109 far-global lis/addi
-   @ha/@l pairs (lbl_80295A00/A20/A78 data, lbl_802CA518/803301A8 bss,
-   lbl_80278E24 rodata) and the fn_80185078 fn-address pair spell @ha/@l
-   verbatim on array externs (rows 2185/2189/2198). The 38 psq sites spell
-   the quantizer numerically (row 2175). 2 crclr cr1eq spell crxor 6,6,6.
-   122 .L_XXXX branch labels renamed Lxxxxx. 39 bl calls incl. the libc
-   extern strcmp. */
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);
 extern void fn_8000A388(...);

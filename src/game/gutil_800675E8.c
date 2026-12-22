@@ -1,27 +1,3 @@
-/* game/gutil_800675E8.s whole-unit conversion (FIED-22 wave-9 lane fied22-q30; recipe
-   reference 83c9b199 monster_801181F8, sibling gutil_800661A8.c lane Q23,
-   ptmf.c row-199 recipe, rows 2175/2185/2195/2198 exemplars). Every fn is a
-   nofralloc register-asm function transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue/blr included - the scheduler never
-   runs over asm-function bodies, so scheduling/register-allocation products
-   match by construction. Dance-free census first (standing order 22): zero
-   xoris 0x8000 / lis 0x4330 stack-pack / lfd bias-literal / fsubs sites; the
-   fneg/fmr/fmuls/fdivs are direct FP ops and no psq quantizer exists, so
-   the whole unit converts and no dance residue parks. Zero indirect sites
-   (no mtctr/bctrl/bdnz, no jumptables). The 84+7 sda21 reads (lbl_803672F8
-   4B sbss, lbl_803672FC 1B sbss) spell named-external scalars (row 2175):
-   the lwz/stw word lbl_803672F8 int, the lbz/stb byte lbl_803672FC int the
-   same way Q23 declares its byte labels (symbols.txt data:byte falls through
-   to the load-head width; sbss needs no definition, row 2176). The 32 lfs
-   float reads over 9 sdata2 labels (lbl_80369224/228/230/234/24C/250/254/
-   258/25C, defined in game/data_803691A8.c) spell float scalars. The two
-   lis@ha/addi@l labels (lbl_8026B720, lbl_8026B768, .rodata) keep their
-   relocs verbatim on array externs (rows 2185/2198; defined in
-   game/data_80267B60_rodata.s). The 15 bl targets (5 GX + 10 fn_) read
-   extern void decls; no li-immediate sda21 sites, no lwzu, no in-unit bl
-   targets, no jumptables. This TU emits no .sdata/.sdata2 of its own; all
-   labels read named-external through dtk's auto bands.
-*/
 
 extern void GXLoadPosMtxImm(...);
 extern void GXSetCurrentMtx(...);

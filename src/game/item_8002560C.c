@@ -1,32 +1,3 @@
-/* game/item_8002560C.s whole-unit conversion (wave-16 lane fied22-q58,
-   COORDINATION row FIED-22-Q58).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198/2334 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (2 xoris 0x8000 sites in fn_80025970's 64-bit compare, register ops
-   only) and standing order 22 dissolves per the Q4/Q8/Q48-Q56 precedent
-   chain (gutil_800618E4 row 2334 newest): dance sites transcribe verbatim.
-   The fn_80025970 CPU-clock read (lis r27, 0x8000 + lwz r0, 0xf8(r27) =
-   *(u32*)0x800000F8, the OS constant fn_800066B4.c / 8014DA88_band.c read)
-   transcribes verbatim. The 4 sda21 symbols (lbl_80367240/248/24C sbss
-   4byte int; lbl_80368DC8 sdata2 byte spelled la + lbz) spell named-
-   external scalars typed from symbols.txt (the sdata2-byte int spelling
-   follows the strtold.c lbl_8036BE0C lbz precedent); the lone li@sda21
-   site spells la rX, LBL (row 2185). The 13 far-global lis@ha/addi@l
-   array labels (lbl_80330EAC / lbl_80330708 / lbl_802EF408/438/4C8/4E0 /
-   lbl_802B14E4 / lbl_80268E30/40 / lbl_802847C8/7EC / lbl_802848DC /
-   lbl_802CA518) keep their @ha/@l relocs verbatim on array externs (rows
-   2185/2198; no lwzu in this unit). Zero float ops, zero indirect sites
-   (no bctrl/bctr/mtctr), zero jumptables: all 40 bl targets (30 external
-   fns + fn_800256CC in-unit + 9 named OS/PAD/SI/__div2i fns) read extern
-   void decls (the in-unit fn_800256CC extern decl + asm def in one TU:
-   monster_80123D1C.c fn_80124E58 precedent). The 2 stmw/lmw save-restore
-   pairs and the dot-suffixed record forms (extsb./rlwinm./clrlwi./clrrwi./
-   neg.) transcribe free. This TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant.
-*/
 
 extern void OSGetTime(...);
 extern void PADClamp(...);

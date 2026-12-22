@@ -1,25 +1,3 @@
-/* game/monster_800E56D8.s carve (FIED-22-Q5): fn_800E574C/59BC/5A4C/5B68/5CF8/5DEC/5F84/6058/6418/6554/6D68/6DC8/6E5C
-   (.text 0x800E574C-0x800E76D0, 8,068B). Dance-free fns of the
-   dance-bearing unit (standing order 22, row 346): fn_800E56D8 carries the
-   (float)(int) cast expansion (lis 0x4330 stack-pack + xoris 0x8000 +
-   lfd bias lbl_80369F50@sda21 + fsubs) and stays .s re-tiled to
-   0x800E56D8-0x800E574C. nofralloc register-asm transcription (rows
-   2175/2176/2185 recipe): every fn verbatim from the DOL slice in written
-   DOL order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies. The 18 lfs sda21 float reads
-   (F3C/F40/F44/F48/F58/F64, .sdata2 4byte floats owned by
-   data_80369F30.c) spell named-external width-typed scalars with the (r0)
-   base kept (8007B1C4_band.c precedent, row 2175); the 4 far
-   labels (802720E0-8028E1A8) keep their lis@ha/addi@l
-   relocs verbatim on array externs (row 2185); the 4 __files@ha/@l pairs
-   declare extern char __files[] and transcribe verbatim
-   (monster_801F894C.c precedent). The 5 bctrl vtable
-   calls transcribe verbatim (monster_801D1C80_band.c precedent); psq qr
-   operands spell 0 (btlanm_8004C148_band.c); 6 crclr cr1eq spell
-   crxor 6, 6, 6; record forms (mr./add./addic./subic./extsh./clrlwi.) pass
-   through verbatim (monster_801D1F28_band.c precedent). The in-unit bl
-   targets (800E574C/800E6058/800E6D68/800E6DC8) are same-TU extern void
-   decls; strlen/memcpy/fprintf are unprototyped externs. */
 
 extern void fn_8004AE28(...);
 extern void fn_8005F7B0(...);

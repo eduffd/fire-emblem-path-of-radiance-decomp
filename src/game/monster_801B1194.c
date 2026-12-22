@@ -1,23 +1,3 @@
-/* game/monster_801B1194.s whole-unit conversion (FIED-22 wave-72 lane Q271).
-   2 fns fn_801B1194/fn_801B1218, 620B .text 0x801B1194-0x801B1400
-   (155 insns, 7 .L_ labels) -- whole-unit nofralloc register-asm transcription
-   verbatim in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the scheduler never
-   runs over asm-function bodies. Dance-free per census (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op, standing order 22 dissolves per the lane
-   brief (Q4/Q8/Q48-Q76 chain). The 2 sda21 lwz reads (.sbss int words
-   lbl_80367110/lbl_80367240) spell named-external int scalars in plain (r0)
-   form needing no definitions per row 2176 (monster_80180624.c precedent on
-   the same words). The 3 lis@ha/addi@l pairs (lbl_8027BD18 .rodata 0x50,
-   lbl_802EF4C8 .bss 0x18, lbl_80330708 .bss 0x578) keep their relocs
-   verbatim on extern unsigned char[] externs (rows 2185/2198). The 16 bl
-   sites over 15 out-of-unit targets read extern void decls. Zero crset/crclr,
-   zero mtctr/bctrl, zero stmw/lmw, zero lwzu, zero scheduler fillers
-   (default flags, no -opt level=0). All 7 .L_ labels spell L+last-5-hex,
-   collision-free within the unit. The TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. splits.txt + configure.py rename
-   .s->.c, ranges untouched. */
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

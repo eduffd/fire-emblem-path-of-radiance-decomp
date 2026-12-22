@@ -1,27 +1,3 @@
-/* game/monster_80112E30.s whole-unit conversion (wave-98 lane FIED-22-Q377).
-   One nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198/2236 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census clean
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias): every
-   instruction is a register op, standing order 22 dissolves per the lane
-   brief (Q4/Q8/Q48-Q76 chain) and no .s band is carved. The 3 sda21 lfs
-   reads (lbl_8036A184 x2, lbl_8036A1A8 x1; .sdata2 0x4 data:float anchors
-   defined in game/data_8036A180.c) strip @sda21 and spell named-external
-   plain (r0) over extern float (strtold.c row-2287 recipe;
-   monster_801137AC_body.c same-anchor precedent), so this TU emits no
-   .sdata2 of its own. The 2 mtctr/bctrl vtable call sites transcribe free
-   (row 2236). The 1 bl site reads extern void fn_802032CC. The cror
-   eq, gt, eq site spells verbatim (monster_80085360.c precedent). All 3
-   .L_ labels are in-unit and spell L+last-5-hex (L2E5C, L2F04, L2F24),
-   collision-free. Label census scanned every operand identifier (Q5
-   lesson): vocabulary is only fn_/lbl_/.L_, no __files-form or jumptable
-   externs. Zero lis@ha/addi@l pairs, zero stmw/lmw, zero crset/crclr, zero
-   lwzu/psq, zero addic. reloc sites (row 2788/Q283 wall clean), zero
-   scheduler fillers - the row-2334/2338 mwcc -O4 peephole filler-drop risk
-   is absent, default flags, no extra_cflags. splits.txt + configure.py
-   rename .s->.c, ranges untouched. */
 
 extern void fn_802032CC(...);
 

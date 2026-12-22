@@ -1,31 +1,3 @@
-/* game/monster_801F1EC4.s whole-unit conversion (FIED-22 wave 80 lane Q304).
-   1 fn fn_801F1EC4, 484B, 121 insns, 7 .L_ labels, .text 0x801F1EC4-0x801F20A8
-   (sliced from game/monster_801ED940.s per the .s header; the sibling slices
-   801F1D70_band.c / 801F20A8_band.c / monster_801F20F0.c are separate TUs;
-   splits.txt + configure.py rename .s->.c, one TU, ranges untouched).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL
-   order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals - dance-free, all
-   register/float instructions transcribed verbatim as register ops. The lone
-   sda21 site lwz r4, lbl_80367240@sda21(r0) spells the named-external int
-   scalar plain lbl_80367240(r0) (.sbss data:4byte per symbols.txt;
-   Q240/Q244/Q271 precedent; monster_80180624.c / monster_80193E5C.c
-   same-label precedent), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 3 lis@ha/addi@l pairs
-   (lbl_8027F730 x3, .rodata size:0x8) keep their relocs verbatim on unsigned
-   char array externs (rows 2185/2198; monster_801F20F0.c same-label
-   precedent). The 5 bl sites over 3 out-of-unit targets (fn_801475FC x3,
-   fn_8000C070, fn_8000C188) go extern void decls (recipe 83c9b199;
-   Q251/Q253/Q258/Q263/Q274 unprototyped precedent). Zero crclr/crset, zero
-   mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/float, zero addic. (Q283 wall
-   check clean), zero scheduler fillers (48 00 00 04 absent; rows
-   2334/2338 peephole wall not fired, default flags, no -opt level=0). The
-   7 .L_ labels spell L+last-5-hex, collision-free within the unit (every
-   address shares the 0x801F prefix); label census: operand vocabulary is
-   fn_/lbl_/.L_ names only (Q5 lesson). */
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

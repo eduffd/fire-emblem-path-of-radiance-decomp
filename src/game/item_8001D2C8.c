@@ -1,24 +1,3 @@
-/* game/item_8001D2C8.s whole-unit conversion (FIED-22-Q151 lane,
-   COORDINATION row FIED-22-Q151; sliced from game/item_8001BF3C.s).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Census: 12 fns,
-   .text 0x8001D2C8-0x8001DD04, 655 instructions (2,620B), dance-free
-   (0 fsubs / 0 xoris / 0 lfd-lfs - integer only), so standing order 22
-   does not fire and this TU emits no .sdata2/.sdata of its own. The 5
-   sda21 sites (all in fn_8001D684) go named-external scalars typed from
-   symbols.txt: the lbl_80367220 lbz/stb byte typed char (Q59/Q75
-   byte->char), the lbl_80367228/22C stw words typed int, and the
-   li lbl_80367228@sda21 immediate spells la r4, lbl_80367228 (row 2185
-   / btlanm_80047B00.c q68 precedent). The 49 far-global lis@ha/addi@l
-   pairs (lbl_803206EC x11 / lbl_802CA4BC x13 / lbl_80268820 x25) keep
-   their relocs verbatim on unsigned char[] array externs (rows
-   2185/2198). The 39 bl sites (8 distinct fn_ targets + strcat x12 /
-   strcmp x13) read extern void decls. Zero b-to-next filler branches
-   (row 2334/2338 census), zero psq, zero crset/crclr, zero lwzu, zero
-   mtctr/bctrl, zero branch targets crossing fn boundaries. */
 
 extern void fn_8000D354(...);
 extern void fn_8000E0E4(...);

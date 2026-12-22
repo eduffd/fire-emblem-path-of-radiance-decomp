@@ -1,13 +1,3 @@
-/* game/monster_800FC678.s carve (FIED-22-Q3): fn_800FDDBC..fn_800FE84C
-   (.text 0x800FDDBC-0x800FE8E8, 2,860B, 11 fns). Dance-free tail of the
-   dance-bearing unit (standing order 22); zero sda21 sites, zero FP ops.
-   nofralloc register-asm transcription (rows 2175/2176/2185 recipe): every
-   fn verbatim from the DOL slice in written DOL order, prologue/epilogue/
-   blr included. The fn_800FDF38 jump table reads jumptable_8028E838
-   (@ha/@l pair kept verbatim on an array extern; btlanm_8004C148_band.c
-   precedent) and dispatches through mtctr/bctr - both transcribe free.
-   lbl_802CA518/lbl_80330708 keep their @ha/@l relocs verbatim on array
-   externs (row 2198). */
 
 extern void fn_8002011C(...);
 extern void fn_800213D0(...);

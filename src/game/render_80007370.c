@@ -1,33 +1,3 @@
-/* game/render_80007370.s whole-unit conversion (FIED-22 wave-63 lane Q236,
-   COORDINATION row FIED-22-Q236; recipe 83c9b199; rows 2175/2185/2186/
-   2195/2198/2287/2334/2338 exemplars; render_80009C00.c sibling precedent
-   on the same externs and call targets - also sliced from the original
-   render_800072B0.s).
-   7 fns, 202 instructions, 0 labels, .text 0x80007370-0x80007698 (808B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals; the 3
-   stfd + 3 psq_st prologue saves and 3 lfd + 3 psq_l epilogue restores
-   transcribe verbatim as register ops (standing order 22 dissolved per
-   LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain; no .s band carved).
-   The 10 sda21 references over 3 labels go named-external width-typed
-   scalars with @sda21 dropped and (r0) kept (Q55/Q56 correction; recipe
-   83c9b199 precedent): lbl_80367140 x7 (.sbss data:4byte) is int for its
-   7 lwz reads and needs no definition (row 2176 rule); lbl_80368B98 x2 /
-   lbl_80368B9C x1 (.sdata2 data:float, defined in data_80368B68.c) are
-   float for the 3 lfs reads (render_80009C00.c precedent on the same
-   words). This TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 6 qr0 psq quantizers spell numeric 0 (row
-   2175). The 5 bl sites over 3 distinct targets (fn_80202024/fn_80202300/
-   fn_80202540) read extern void decls; no bl target lands in-unit. Zero
-   branch sites and zero 48 00 00 04 scheduler fillers, so the row
-   2334/2338 -O4 peephole class cannot engage; default flags. Zero
-   lis@ha/addi@l pairs and zero li-immediate-on-label sites, so the la
-   rule does not fire; the single li r4, 0x5a keeps its literal. Label
-   census scanned every operand identifier (Q5 lesson): vocabulary is only
-   fn_/lbl_ plus register/immediate names, no .L_ or __files-form externs. */
 
 extern void fn_80202024(...);
 extern void fn_80202300(...);

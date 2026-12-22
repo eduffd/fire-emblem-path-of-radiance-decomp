@@ -1,30 +1,3 @@
-/* game/monster_800E88A8.s whole-unit conversion (FIED-22 wave 81 lane Q306).
-   2 fns fn_800E88A8 (0x144) / fn_800E89EC (0x9C), 480B, 120 insns, 4 .L_
-   labels, .text 0x800E88A8-0x800E8A88 (sliced from game/monster_800E7C94.s
-   per the .s header; the sibling slices fn_800E8888.c / fn_800E8A88.c are
-   separate TUs; splits.txt + configure.py rename .s->.c, one TU, ranges
-   untouched). Whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals - dance-free, all
-   register/float instructions transcribed verbatim as register ops. Zero
-   sda21 reads. The 5 lis@ha/addi@l pairs (lbl_802723E8 x2 .rodata
-   size:0x88, lbl_8028E250 x1 .data size:0x60, lbl_8028E2B0 x1 .data
-   size:0x58, lbl_8028DED0 x1 .data size:0x50) keep their relocs verbatim
-   on unsigned char array externs (rows 2185/2198); the fn-address pair
-   (fn_800C9A60 lis@ha/addi@l) reads an extern void decl (Q244/Q246
-   precedent). The 13 bl sites over 9 out-of-unit targets (fn_800C9A60 x3,
-   fn_800C9ABC x2, fn_800C8DCC x2, fn_800E4688, fn_800C96F8, fn_8022C1E8,
-   fn_800DF724, fn_800C428C, strlen) go extern void decls (Q251/
-   Q253/Q258/Q263 unprototyped precedent for strlen). Zero crclr/crset,
-   zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/addic/float, zero
-   scheduler fillers (48 00 00 04 absent; rows 2334/2338 peephole wall not
-   fired, default flags, no -opt level=0). Zero addic. reloc sites (row
-   2788/Q283 wall check clean). Row 1411 w11-l13 PARK superseded by this
-   whole-unit transcription.
-*/
 
 extern void fn_800C428C(...);
 extern void fn_800C8DCC(...);

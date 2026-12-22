@@ -1,38 +1,3 @@
-/* game/monster_801FFF30.s whole-unit conversion (FIED-22-Q134 lane,
-   COORDINATION row FIED-22-Q134).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 15 fns, 43 .L_
-   labels, .text 0x801FFF30-0x80201160 4,656B. The unit is dance-bearing
-   (33 xoris 0x8000, 14 lis 0x4330 stack-packs, 45 fsubs, 4 fdivs,
-   1 fmuls, 1 fctiwz) but every dance site is a register op, so standing
-   order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (gutil_800618E4 row 2334; monster_802016EC row 2338): dance sites
-   transcribe verbatim as register ops, no .s band carve-out. The 62
-   @sda21 occurrences across 14 labels resolve as named-external
-   width-typed scalars from tree-owned sdata2 words (strtold.c row 2287
-   recipe): the 58 load/store sites are 18 lfs over 7 float labels
-   (lbl_8036BBD8/BBDC/BBE0/BBE4/BBE8/BBEC/BBF8), 22 lfd over 2 double
-   dance-bias labels (lbl_8036BBF0/BC00), and 18 lwz/stw over 4 int
-   words (lbl_803682A4/80368440/80368448/8036BBD4); the lfs/lfd labels
-   and int lbl_8036BBD4 are defined u8[] in data_8036BAC8.c, the .sbss
-   int words lbl_803682A4/803682F0/80368440/80368448 are scalar externs;
-   the 4 li-immediate sites (lbl_803682F0 x2, lbl_80368448 x2) spell
-   la rX, LBL (rows 2185/2325); this TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. The 21 lis@ha/addi@l pairs across
-   7 labels (lbl_80282008/802820A0/802820B8/8029B780/8029B7FC,
-   lbl_803392E8/80339308) keep their relocs verbatim on unsigned char[]
-   array externs (rows 2185/2198; .bss labels need no definition).
-   146 bl sites across 40 targets (including the internal fn_80200A7C,
-   declared extern then defined below; monster_8018DB10.c precedent)
-   read extern void decls. The 3 mtctr/bdnz counted loops transcribe
-   free; the lone crset cr1eq spells creqv 6, 6, 6 (autoproc_80056B0C
-   precedent); the 2 psq_st/psq_l qr0 quantizers spell numeric 0; zero
-   filler branches (48 00 00 04), zero lwzu, zero bctrl/bctr, zero
-   b-to-blr sites, so default flags (no extra_cflags). All 43 .L_ branch
-   labels spell L + last-5-hex lowercase (collision-free in this TU). */
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);

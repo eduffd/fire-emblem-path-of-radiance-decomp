@@ -1,10 +1,3 @@
-/* monster_801A4714 whole-unit conversion (wave-5 lane d50-w5d).
-   Every fn is a nofralloc register-asm function (row 199 recipe;
-   rows 2175/2176/2185 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue included - the
-   scheduler never runs over asm-function bodies. Small-data reads go
-   named-external with scalar extern decls (row 2185); the unit .ctors
-   row is the __declspec(section ".ctors") initializer (row 88). */
 
 
 extern void __register_global_object(...);

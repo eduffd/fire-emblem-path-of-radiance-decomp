@@ -1,21 +1,3 @@
-/* game/monster_80151D50.s whole-unit conversion (lane d50-qf).
-   .text 0x80151D50-0x80154BE4, 23 fns. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; rows 2175/2176/2185/2189)
-   transcribed verbatim from the DOL slice in written DOL order:
-   prologue, body, epilogue, blr -- the scheduler never runs over
-   asm-function bodies.
-
-   All sda21 reads go named-external as SCALAR externs: the .sbss words
-   (lbl_80367xxx/80368xxx) need no definitions; the six .sdata2 words
-   (lbl_8036A850/A860/A874/A878/A87C/A880) are defined in game/
-   data_8036A838.c, data_8036A860.c and data_8036A870.c, so the TU emits
-   no .sdata2, shifts no pool, needs no home grant. The 39 dance lfd
-   reads of lbl_8036A860+8 spell the row-2185 anchor+offset form. The 41
-   'li rX, lbl@sda21' immediates spell 'la rX, lbl' (row 2185); 2
-   crset cr1eq spell creqv 6,6,6, 1 crclr cr1eq spells crxor 6,6,6; the
-   2 psq qr0 operands spell 0; .L_ branch labels drop the dot; the six
-   @ha/@l array labels (lbl_80277430/488/4D0/4F0, lbl_80293A88,
-   lbl_80330D18) are array externs. */
 
 extern void fn_80007668(...);
 extern void fn_800076EC(...);

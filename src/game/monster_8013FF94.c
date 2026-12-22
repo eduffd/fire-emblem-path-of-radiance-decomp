@@ -1,30 +1,3 @@
-/* game/monster_8013FF94.s whole-unit asm-to-C conversion (FIED-22 wave-71
-   lane Q268). 4 fns fn_8013FF94/fn_8014004C/fn_801400F4/fn_8014017C, 159
-   insns, 13 .L_ labels, .text 0x8013FF94-0x80140210 (636B; sliced from the
-   monster_8013FC68.s carve per the .s header), one nofralloc register-asm
-   TU transcribed verbatim in DOL order, prologue/epilogue/blr included
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars; Q263
-   monster_800DA368.c sibling precedent). Dance-free per census (0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd): every instruction is a
-   register op, transcribed verbatim; standing order 22 dissolves per the
-   lane context (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 2 mtctr
-   r12 + bctrl vtable call sites transcribe free (row 2236;
-   autoproc_80056B0C.c precedent). The stmw r26/lmw r26 pair in fn_8013FF94
-   keeps the natural prologue/epilogue order (autoproc precedent). The 3 bl
-   sites over 3 out-of-unit targets (fn_8013FC68 x1 / fn_8013FCE0 x1 /
-   fn_80140830 x1 - all defined as asm fns in monster_8013FC68.s /
-   monster_80140304.s) read extern void decls (Q251/Q253/Q258 precedent).
-   The 2 lis@ha/addi@l pairs keep their relocs verbatim on the .data
-   data:4byte words lbl_802922E4 / lbl_802922D8 (owned by data_8028F2D0.s,
-   symbols.txt .data:0x802922E4 / .data:0x802922D8 size 0xC) spelled extern
-   unsigned char[] (rows 2185/2198; Q263 same-shape precedent). Zero sda21,
-   zero crset/crclr, zero lwzu, zero psq, zero scheduler fillers (48 00 00
-   04 absent; rows 2334/2338 peephole wall not hit, default flags, no -opt
-   level=0). The TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. All 13 .L_ labels spell L+last-5-hex, collision-
-   free within the unit. splits.txt + configure.py rename .s->.c, ranges
-   untouched.
-*/
 
 extern void fn_8013FC68(...);
 extern void fn_8013FCE0(...);

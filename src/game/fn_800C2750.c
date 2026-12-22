@@ -1,19 +1,3 @@
-/* game/fn_800C2750.s whole-unit conversion (lane FIED-22-Q348).
-   Single fn fn_800C2750 (336B, .text 0x800C2750-0x800C28A0, 84 insns),
-   the residual carved from the monster_800BE968 wave-17 band (DECISIONS
-   row 1000). Dance-free census (0 fsubs, zero float ops): standing order
-   22 dissolves; every instruction transcribed verbatim from the DOL slice
-   in written DOL order, prologue/epilogue/blr included (nofralloc
-   mechanism, recipe commit 83c9b199). The 22 bl sites / 13 targets read
-   extern void decls. The 12 far-global lis@ha/addi@l pairs (lbl_80320040
-   bss 0x20, lbl_8026FE18 rodata 0x1E8, lbl_80330708 bss 0x578;
-   symbols.txt data:object sites) keep their @ha/@l relocs verbatim on
-   array externs (rows 2185/2198; monster_800C15A8.c precedent on
-   lbl_8026FE18/lbl_80330708, monster_800BF69C.c precedent on
-   lbl_80320040). Zero sda21 sites, zero stmw/lmw, zero mtctr/bctrl, zero
-   crclr/crset, zero lwzu/psq, zero addic. reloc sites (Q283 wall clean),
-   zero scheduler fillers: default flags. This TU emits no .sdata/.sdata2
-   of its own, shifts no pool, needs no home grant. */
 
 extern void fn_800138F4(...);
 extern void fn_80013A90(...);

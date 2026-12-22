@@ -1,20 +1,3 @@
-/* game/monster_801CFDD4_mid.s whole-unit asm-to-C conversion (FIED-22 wave-64 lane Q240).
-   1 fn fn_801CFEF4, 195 insns, .text 0x801CFEF4-0x801D0200 (780B; residual middle
-   fragment of the w25f carve, row 1507), one nofralloc register-asm TU transcribed
-   verbatim in DOL order (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars).
-   Dance-free census (0 fsubs, 0 lfd, 0 xoris 0x8000, 0 lis 0x4330 stack-packs):
-   every instruction is a register op, transcribed verbatim. The 12 sda21 sites:
-   the 10 lwz reads of tree-owned .sdata2 words lbl_8036B540-564 (defined u8[4] in
-   game/data_8036B508.c) spell named-external int scalars in plain (r0) form
-   (autoproc_80056B0C Q129 precedent, typed by load width); the jump-table pair
-   lis r3, jumptable_80299954@ha / addi r3, r3, jumptable_80299954@l transcribes
-   verbatim over extern char[] (the .data table lives in game/data_80295ED4.s),
-   with mtctr/bctr free. The 2 local .L_ labels spell L+last-5-hex (Lcff30,
-   Ld01f8). No scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall
-   not hit, -opt level=0 not needed). The TU emits no .sdata2 of its own, shifts
-   no pool, needs no home grant. splits.txt + configure.py rename .s->.c, ranges
-   untouched.
-*/
 
 extern char jumptable_80299954[];
 extern int lbl_8036B540;

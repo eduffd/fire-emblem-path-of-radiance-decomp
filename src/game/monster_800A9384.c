@@ -1,24 +1,3 @@
-/* game/monster_800A9384.s whole-unit conversion (FIED-22 wave-99 lane Q381).
-   menu_handler_slots_install (260B .text 0x800A9384-0x800A9488, 65 insns) is
-   a nofralloc register-asm static initializer (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. Dance-free per census (0 fsubs): every
-   register/float instruction transcribes as a register op. The two
-   li-immediate sites (lbl_803677EC/lbl_80366E30) spell la rX, LBL (row
-   2185; scalar extern emits the whole-word EMB_SDA21 the MW linker resolves
-   to addi rX, r13); the 14 store-only sites (lbl_803677C8..lbl_803677F8,
-   .sbss data:4byte) spell named-external int through the plain (r0) form
-   (monster_801181F8.c lbl_803679F0 precedent), so this TU emits no
-   .sdata2/.sdata of its own and shifts no pool. The 19 lis@ha/addi@l pairs
-   read extern unsigned char arrays verbatim (rows 2185/2198); dispatch
-   tables and Shift-JIS string blobs stay extern in the shared .data auto
-   blob (no double-emit). The 4B .ctors slot 0x80267AC8-0x80267ACC emits in
-   C via the TInitFunc section pattern (monster_8010FF90.c monster_view_state_clear
-   precedent). Zero indirect sites (no bl/mtctr/bctrl/bctr, no jumptables) in
-   this unit.
-*/
 
 extern unsigned char lbl_8028459C[];
 extern unsigned char lbl_802845E8[];

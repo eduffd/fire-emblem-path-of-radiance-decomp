@@ -1,39 +1,3 @@
-/* game/monster_8013C3B4.s whole-unit conversion (FIED-22 wave-31 lane Q109,
-   COORDINATION row FIED-22-Q109).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198/2334 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 15 fns / 866 instructions /
-   25 local labels / 0 nops, .text 0x8013C3B4-0x8013D13C (3,464B).
-   The unit is dance-bearing (register-op-only class): fn_8013C3B4 /
-   fn_8013C600 / fn_8013C814 / fn_8013CA68 / fn_8013CF50 carry the
-   lis 0x4330 / xoris 0x8000 stack-packs, lfd lbl_8036A6C8 bias reads,
-   fsubs / fmuls / fadds / fctiwz and psq_st + stfd stack-packs with their
-   psq_l + lfd restores - 11 lis 0x4330, 14 xoris 0x8000, 11 lfd bias
-   reads, 14 fsubs, 4 fctiwz, 12 psq_st + 12 psq_l, 16 stfd total;
-   standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (gutil_80068550 row 2371 / monster_80135084 row 2370 newest): all dance
-   sites transcribe verbatim as register ops (lis 0x4330 numeric). The 32
-   sda21 sites over 14 symbols spell named-external width-typed scalars
-   from symbols.txt: 2 lwz int words (lbl_80367110/80367240 .sbss, scalar
-   externs with no definition per row 2176) and 19 lfs floats + 11 lfd
-   doubles over lbl_8036A6B8..A6EC, all owned by tree-owned
-   data_8036A5D0.c (strtold.c row 2287 recipe), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 11
-   far-global lbl_ labels' 48 lis@ha/addi@l address sites keep @ha/@l
-   relocs verbatim on unsigned char[] externs (rows 2185/2198). The 25
-   mtctr/bctrl vtable-call sites transcribe free (row 2236); no counted
-   loops, no jumptables, no lwzu, no addic, no crclr/crset, no 48 00 00 04
-   scheduler fillers (row-2334/2338 wall not hit, extra_cflags not
-   needed). The 24 psq quantizers (12 psq_st + 12 psq_l) spell numeric 0
-   (row 2185). The divw /
-   mullw / lbzx / subfic / srawi / srwi / clrlwi. / rlwinm. / extsb. /
-   extsh. / dot-suffixed pseudo-ops and the 2 stmw/lmw frame pairs
-   transcribe verbatim. The 69 bl sites over 28 distinct targets (none
-   in-unit) go extern void decls. All 25 local .L_ labels are defined
-   in-unit and spell L + last-5-hex.
-*/
 extern void fn_800067BC(...);
 extern void fn_80007124(...);
 extern void fn_80007220(...);

@@ -1,31 +1,4 @@
-/* game/gutil_80065F48.s whole-unit conversion (FIED-22 wave-81 lane Q309,
-   COORDINATION row FIED-22-Q309).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 1 fn / 119 instructions /
-   15 local labels, .text 0x80065F48-0x80066124 (476B).
-   The unit is dance-free (zero xoris 0x8000 / lis 0x4330 stack-pack /
-   lfd bias-literal / fsubs sites): pure-integer unit, every instruction
-   transcribes verbatim, the TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant. The three lis@ha/addi@l pairs over
-   lbl_8026B6E8 (.rodata 0x38, owner data_80267B60_rodata.s) keep their
-   @ha/@l relocs verbatim on the array extern (rows 2185/2198;
-   gutil_80064C4C.c precedent on the same word). The 4 bl sites over 2
-   out-of-unit targets (fn_8006D980 x3, strcmp x1) go extern void decls
-   (strcmp unprototyped; btlanm_8003A1E0.c precedent). Zero sda21, zero
-   crclr/crset, zero mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/addic,
-   zero scheduler fillers (row-2334/2338 b-to-next peephole wall not hit;
-   -opt level=0 not needed). Dot-suffixed pseudo-ops (clrlwi. x3,
-   rlwinm. x1) transcribe verbatim. All 15 .L_ labels defined in-unit ->
-   L+last-5-hex. The row-1701 FIED-5 near-miss (440/476 after 1 variant,
-   the lbl_8026B6E8+0x2a/0x2d/0x30 string args as mwcc string-literal
-   pool constants) is bypassed by this mechanism: the lis@ha/addi@l pairs
-   and the separate addi offsets transcribe verbatim; the unwired
-   near-miss kit at src/game/gutil_80065F48_nearmiss.c stays as-is
-   (row-1709 class).
-*/
+/* The unwired near-miss kit at src/game/gutil_80065F48_nearmiss.c stays as-is (row-1709 class). */
 extern void fn_8006D980(...);
 extern void strcmp(...);
 

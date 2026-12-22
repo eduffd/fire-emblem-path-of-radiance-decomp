@@ -1,18 +1,3 @@
-/* game/monster_800DEA50.s whole-unit conversion (wave-56 lane fied22-q206).
-   1 fn, .text 0x800DEA50-0x800DEE90 (1,088B), sliced from game/
-   monster_800DDC2C.s. The fn is a nofralloc register-asm function (ptmf.c
-   row-199 recipe; rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Standing-
-   order-22 dance census is clean: no xoris 0x8000, no lis 0x4330 stack-pack,
-   no lfd bias literals, no fsubs. Zero indirect sites (no bctr/mtctr/
-   bctrl, no jumptables), zero @sda21 sites, zero lis@ha/addi@l pairs, zero
-   bare-b scheduler fillers: all 272 insns are register ops plus 74 direct
-   bl sites, and all 33 labels are local beq targets inside the one fn, so
-   this TU emits no .sdata/.sdata2/.data of its own, shifts no pool, needs
-   no home grant.
-*/
 
 extern void fn_800C428C(...);
 extern void fn_800C9A60(...);

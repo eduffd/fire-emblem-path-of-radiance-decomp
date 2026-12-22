@@ -1,10 +1,3 @@
-/* game/monster_800C29E8.s whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): fn_800C29E8; 57 instructions; 2 local label(s).
-   claim: .text       start:0x800C29E8 end:0x800C2ACC
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 asm void fn_800C29E8(...) {
     nofralloc

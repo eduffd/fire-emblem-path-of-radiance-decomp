@@ -1,29 +1,3 @@
-/* game/fn_800BD704.s whole-unit conversion (FIED-22 wave 61 lane Q226).
-   1 fn (fn_800BD704 920B), .text 0x800BD704-0x800BDA9C (230 insns,
-   10 local labels, carved from game/monster_800BCAEC.s; DECISIONS
-   rows 924/937/948 are the monster_800BCAEC/800BDDCC neighbour band
-   history, no standing walls on this unit), whole-unit nofralloc
-   register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved
-   per the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals. The 1 lfs
-   lbl_80369D18@sda21(r0) read strips @sda21 and spells the named-external
-   float scalar (row 2287 recipe; Q55/Q56 correction), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   lbl_802B14E4 and jumptable_8028D40C lis@ha/addi@l pairs keep their
-   relocs verbatim on array externs (rows 2185/2198; jumptable payload
-   tree-owned in data_8028D40C.s, btlanm_8003A1E0.c precedent; lbl_
-   802B14E4 extern per monster_801181F8.c recipe precedent). The lone
-   mtctr/bctr switch site transcribes free. 16 extsb, clrlwi/clrlwi.,
-   mulli, lwzx, stwu/mflr/mtlr frame and fmuls/fctiwz/stfd float sites
-   transcribe verbatim as register ops. The 27 bl sites over
-   17 distinct out-of-unit targets read extern void decls. All
-   10 local .L_ branch labels spell L+full-address (Q215/Q212
-   precedent). Transcriber-verified: normalized instruction stream of the
-   .s equals the asm body token-for-token (230 insns + 10
-   labels, 0 diffs). */
 
 extern void fn_80017318(...);
 extern void fn_80037904(...);

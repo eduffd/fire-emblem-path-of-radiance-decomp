@@ -1,19 +1,3 @@
-/* game/monster_8016C1EC.s whole-unit conversion (lane d50-qo).
-   .text 0x8016C1EC-0x8016E92C, 7 fns. Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2176/2185/2189 exemplars)
-   transcribed verbatim from the DOL slice in written order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. The 219 sdata21 small-data
-   reads are named-external scalars: the .sdata2 float/int labels (lbl_8036A9E8-
-   AB5C) read through the tree definitions in data_8036A9A0.c; the .sbss2 word
-   lbl_8036C4F0 goes a scalar extern with no definition (row 2176). The rodata/
-   bss address labels lbl_80277E60/EA0, lbl_802B14E4, lbl_802CA518 and
-   lbl_80330708 spell @ha/@l verbatim on array externs (rows 2185/2189). The psq
-   sites spell the quantizer numerically (row 2175); crset/crclr cr1eq spell
-   creqv/crxor 6, 6, 6 (row 2175); branch labels renamed LXXXX. No bctr sites,
-   no table payload. This TU emits no .sdata2/.sdata/.data of its own, shifts no
-   pool, needs no home grant.
-*/
 
 extern void fn_800067BC(...);
 extern void fn_800072B0(...);

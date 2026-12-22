@@ -1,7 +1,3 @@
-/* mov_80257820: whole-function nofralloc asm transcription.  Its old
- * anonymous .sdata2 conversion pool (0x8036C268-0x8036C278) moves to
- * dt_sd2d.c so lbl_8036C268 and lbl_8036C270 are defined globals for
- * fn_8025785C as well. */
 
 extern float lbl_8036C268;
 extern double lbl_8036C270;

@@ -1,21 +1,3 @@
-/* game/monster_801EBE88.s whole-unit conversion (FIED-22 wave-96 lane Q366).
-   2 fns, 280B .text 0x801EBE88-0x801EBFA0 (fn_801EBE88 244B 61 insns,
-   fn_801EBF7C 36B 9 insns, 70 insns, 8 .L_ labels spelled LEC0/LEE8/LEEC/
-   LEFC/LF28/LF30/LF38/LF58) -- whole-unit nofralloc register-asm
-   transcription verbatim in written DOL order, prologue/epilogue/blr
-   included (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so
-   the scheduler never runs over the asm-function bodies. Dance-free per
-   census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals, 0 psq): every instruction is a register op, standing order 22
-   dissolves per the lane brief (Q4/Q8/Q48-Q76 chain); this TU emits no
-   .sdata2 of its own and shifts no pool. The 1 lis@ha/addi@l pair on
-   lbl_802CA264 (.bss 0x64 data:4byte) keeps its relocs verbatim on the
-   array extern (rows 2185/2198; monster_801181F8.c same-symbol precedent).
-   The 9 bl sites over 5 targets (fn_8001594C x1, fn_800156A0 x3,
-   fn_80015718 x3, fn_800F214C x1, fn_800F20E0 x1) read extern void decls.
-   Zero sda21 sites, zero stmw/lmw, zero mtctr/bctrl, zero crclr/crset,
-   zero lwzu/psq/addic (Q283 wall check clean), zero scheduler fillers
-   (default flags, no -opt level=0). */
 
 extern void fn_800156A0(...);
 extern void fn_80015718(...);

@@ -1,30 +1,3 @@
-/* game/monster_80165B40.s whole-unit conversion (FIED-22-Q181 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 4 fns
-   (fn_80165B40/fn_80165BAC/fn_80165C84/fn_80165E90), 346 instructions,
-   10 .L_ labels, .text 0x80165B40-0x801660A8 1,384B. The unit is
-   dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd
-   bias literals); standing order 22 dissolved per the lane context, not
-   engaged. The 4 lfs sda21 reads (lbl_8036A8C8/CC/D0/D4) type float per
-   symbols.txt and read named-external through the tree-owned
-   data_8036A8C8.c words (Q55/Q56 correction; the recipe's lbl_8036A1E8
-   site is the same shape), so this TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. The 2 stb lbl_803680E0@sda21
-   sites type char per symbols.txt data:byte (Q59/Q75; btlanm_80040844.c
-   .sbss precedent). The 12 far-global lis@ha/addi@l pairs (lbl_802777C8
-   x8, lbl_80293CB0 x3, lbl_80277888 x1) keep their relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198). The 40 bl sites over
-   18 distinct externs (17 fn_ + strlen) go extern void decls. The 4 cror
-   eq, lt, eq sites, the 4 fcmpo sites and the mr./extsh./extsb. record
-   forms transcribe verbatim (btlanm_800449C8.c / gutil_80064C4C.c cror
-   precedent); the stmw/lmw pair transcribes verbatim. Zero mtctr/
-   bctrl/bctr, zero lwzu, zero filler branches (48 00 00 04; rows
-   2334/2338 did not fire), zero li-to-label sites, zero psq. All 10 .L_
-   branch labels spell L + last-5-hex (collision-free: single 0x8016____
-   window). */
 
 extern void fn_80040844(...);
 extern void fn_80041254(...);

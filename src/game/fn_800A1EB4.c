@@ -1,30 +1,3 @@
-/* game/fn_800A1EB4.s whole-unit conversion (FIED-22 wave-82 lane Q313,
-   COORDINATION row FIED-22-Q313).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 1 fn / 114 instructions /
-   18 local labels, .text 0x800A1EB4-0x800A207C (456B).
-   The unit is dance-free (zero xoris 0x8000 / lis 0x4330 stack-pack /
-   lfd bias-literal / fsubs sites): pure-integer unit, every instruction
-   transcribes verbatim under nofralloc (recipe 83c9b199; standing order
-   22 dissolves per the Q4/Q8/Q48-Q76 precedent chain), the TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 4 sda21 sites (lwz lbl_80367240 x2 / lbl_803671E0 x2, tree-owned
-   .sbss data:4byte words) spell named-external int scalars in plain (r0)
-   form (Q302 monster_800FB0F0.c sibling precedent on lbl_80367240;
-   item_80019FC4.c on lbl_803671E0), so this TU emits no .sdata2 of its
-   own. The 8 bl sites over 6 out-of-unit targets (fn_80019E24 x3,
-   fn_800AA794, fn_80037BD0, fn_8001D5F4, fn_8001D580, fn_8001D818) go
-   extern void decls. Zero lis@ha/addi@l pairs, zero crclr/crset, zero
-   mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/addic/float, zero scheduler
-   fillers (row-2334/2338 b-to-next peephole wall not hit; -opt level=0
-   not needed). Dot-suffixed pseudo-ops (and. x5, mr. x1, rlwinm. x1)
-   transcribe verbatim. All 18 .L_ labels defined in-unit ->
-   L+last-5-hex. Label census: fn_/lbl_/.L_ names only (Q5 lesson).
-   splits.txt + configure.py rename .s->.c, ranges untouched.
-*/
 extern void fn_80019E24(...);
 extern void fn_8001D580(...);
 extern void fn_8001D5F4(...);

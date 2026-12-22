@@ -1,10 +1,3 @@
-/* fn_8019CED0 near-miss C, preserved unregistered (wave-12 lane w12-m80199318).
-   Decode is complete and the body matches through the fn_8017E0C0/fn_8017F040 run;
-   what resists is register coloring: the DOL homes are q->r31, saved param arg0->r30,
-   v->r29, n->r28, while every tried spelling (plain locals, register-qualified q only,
-   register-qualified q/a/v/n, plain a=arg0 copy) gives param arg0->r31 and q->r30, and
-   the arg0-copy forms additionally push the m temp to r4. The fctiwz conversion also
-   comes out f1 where the DOL uses f0. See DECISIONS row for the variant list. */
 
 int fn_8019CED0(void* arg0) {
     void* a = arg0;

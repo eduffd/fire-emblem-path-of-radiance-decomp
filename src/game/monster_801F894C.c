@@ -1,28 +1,3 @@
-/* game/monster_801F894C.s whole-unit conversion (wave-8 lane d50-w8a).
-   .text 0x801F894C-0x801FB410, 31 fns / 10948B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_801660C4.c /
-   monster_80154C04.c row-2185/2195 precedents) transcribed verbatim from the
-   DOL slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies, so no scheduling or
-   register-allocation product can drift.
-
-   Small-data spellings (rows 2185/2189/2195): every small-data label is
-   declared a SCALAR extern (extern float/double/int lbl_XXXX;) so the (r0)
-   operand form emits R_PPC_EMB_SDA21 -- an ARRAY extern emits R_PPC_ADDR16
-   instead and relinks wrong. The 42 sdata labels (126 lfs float, 28 lfd
-   double, 5 lwz int) are defined in the tree sdata2 bands game/data_8036B9A8.c
-   (lbl_8036BA00/04), data_8036BA08.c, data_8036BA10.c and data_8036BA18.c
-   (lbl_8036BA18-BA B8); the dance-magic placeholder homes
-   lbl_8036BA08/BA10 read named-external addend 0 (row-2195 precedent) and the
-   .sbss words lbl_80367110/lbl_80367240 need no definitions (row 2176), so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The eight lis/addi @ha/@l labels (rodata strings, .data objects, two
-   .bss words) keep verbatim lis@ha/addi@l spellings behind ARRAY externs. The
-   fn-address pair lis/addi fn_801F8D38@ha/@l reads the function extern defined
-   later in this same TU. The one indirect site (0x801FA908 bctrl behind
-   mtctr r12) is a computed function-pointer (vtable) call with no jumptable
-   payload and transcribes as written (wave-3d row-2188 proof); the mtctr/bdnz
-   loop-counter sites transcribe as written. */
 
 
 extern void GXGetTexObjHeight(...);

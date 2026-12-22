@@ -1,38 +1,3 @@
-/* game/render_8000A284.s whole-unit conversion (FIED-22 wave-86 lane Q329,
-   COORDINATION row FIED-22-Q329; recipe 83c9b199; rows 2175/2185/2186/
-   2195/2198/2287/2334/2338 exemplars; render_800076AC.c and
-   render_8000A420.c sibling precedents on the same externs - also sliced
-   from the original render_80007370.s lineage).
-   6 fns, 101 instructions, 3 .L_ labels, .text 0x8000A284-0x8000A418 (404B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, blr included - the scheduler never
-   runs over asm-function bodies, so scheduling/register-allocation products
-   match by construction. Dance census clean: 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals; the lfs/stfs sites
-   transcribe verbatim as register ops (standing order 22 dissolved per
-   LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain; no .s band carved).
-   The 19 sda21 references over 6 labels go named-external width-typed
-   scalars with @sda21 dropped and (r0) kept (Q55/Q56 correction; recipe
-   83c9b199 precedent): lbl_80367140 x15 (.sbss data:4byte) is int for its
-   14 lwz reads and 1 stw write and needs no definition (row 2176 rule);
-   lbl_80366DA0 x1 lwz (.sdata data:4byte) int; lbl_80368B94 x1 /
-   lbl_80368B98 x1 / lbl_80368BB8 x1 lfs (.sdata2 data:float, defined in
-   data_80368B68.c) float (render_800076AC.c precedent on the same words).
-   This TU emits no .sdata2/.sdata of its own, shifts no pool, needs no
-   home grant. The 2 lis@ha/addi@l pairs read extern unsigned char
-   lbl_80267C70[] (.rodata 0x40) and lbl_802A66D8[] (.bss 0x7000
-   data:4byte; rows 2185/2198, render_80007898_band.c / render_8000A420.c
-   precedents). The 2 mtctr/bctrl vtable call sites transcribe free
-   (row 2236). The stmw/lmw pair transcribes per autoproc precedent. The
-   1 bl site over fn_800C4638 goes extern void decl (gutil_8005C7C8.c
-   precedent). The lis r3, 0x1 numeric-immediate site transcribes verbatim
-   (monster_8018DB10.c precedent); the li r5, 0x0 / li r0, 0xff sites too.
-   All 3 .L_ branch labels spell L+last-5-hex. Zero crset/crclr, zero
-   lwzu/psq/addic, zero li-immediate-on-label sites, zero 48 00 00 04
-   scheduler fillers, so the row 2334/2338 -O4 peephole class cannot
-   engage; default flags. Label census scanned every operand identifier
-   (Q5 lesson): vocabulary is only fn_/lbl_ names plus the .L_ labels, no
-   __files-form or libc/GX/OS/CARD externs. */
 
 extern void fn_800C4638(...);
 

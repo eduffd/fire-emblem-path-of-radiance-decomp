@@ -1,32 +1,3 @@
-/* game/monster_8007BA4C.s whole-unit conversion (FIED-22 wave 79 lane Q299).
-   1 fn fn_8007BA4C 496B, 124 insns, 15 local labels, .text
-   0x8007BA4C-0x8007BC3C (sliced from game/gutil_80078F88.s per the .s
-   header; re-sliced to its registered residual in the wave-2 carve per
-   DECISIONS row 2184 - fn_8007BC3C/fn_8007C018 carved exact to their own
-   TUs; splits.txt + configure.py rename .s->.c, one TU, ranges untouched).
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL
-   order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals - this unit is dance-free
-   and carries no dance sites. The 2 sda21 lfs reads (lbl_803693D8,
-   lbl_803693D4) spell named-external float scalars in plain (r0) form
-   (8007B1C4_band.c precedent on the same lbl_803693D4 word; anchors defined
-   u8[4] in game/data_803693D0.c), so this TU emits no .sdata2 of its own,
-   shifts no pool, needs no home grant. The 4 lis@ha/addi@l pairs
-   (lbl_80312040 x2, lbl_80288AD8, lbl_8026C640) read extern unsigned char
-   arrays (rows 2185/2198). The 4 bl sites over 3 out-of-unit targets
-   (fn_8000D354 x2, fn_8000CAF0, fn_802002F0) read extern void decls. The 6
-   lwzu sites carry immediate 0x4(r3) offsets and no relocs, transcribed
-   verbatim. The stmw/lmw save-restore pair transcribes per autoproc
-   precedent. Zero crclr/crset, zero mtctr/bctrl, zero psq/float ops beyond
-   the 2 lfs, zero addic. (Q283 wall check clean - no addic. sites at all),
-   zero scheduler fillers (48 00 00 04 absent; rows 2334/2338 peephole wall
-   not hit, default flags, no -opt level=0). The 15 .L_ labels spell
-   L+last-5-hex, collision-free within the unit (every address shares the
-   0x8007 prefix); label census: operand vocabulary is only fn_, lbl_ and
-   .L_ names (Q5 lesson). */
 
 extern void fn_8000CAF0(...);
 extern void fn_8000D354(...);

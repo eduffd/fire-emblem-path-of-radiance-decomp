@@ -1,24 +1,3 @@
-/* game/monster_800D5894.s whole-unit conversion (FIED-22 wave-9 lane fied22-q32).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. Zero indirect sites (no bctrl/bctr, no
-   jumptables): the 9 mtctr sites drive counted bdnz loops and transcribe
-   free (row 2236 precedent). No dance sites in this unit (no xoris 0x8000 /
-   lis 0x4330 / lfd / fsubs). No sda21 accesses: the unit's only lbl_ label,
-   lbl_802704F8 (rodata per symbols.txt), reads through 8 lis@ha/addi@l pairs
-   kept verbatim on an array extern (rows 2185/2198), and __files reads through
-   4 lis@ha/addi@l pairs on extern char __files[] (monster_800C9BC4_nearmiss.c
-   precedent), so this TU emits no .sdata/.sdata2 of its own and shifts no
-   pool. The 6 lwzu/stwu r0 loop pairs are literal-displacement forms with no
-   label reloc, so they transcribe literal (row 2198 applies only to lbl@l
-   spellings). The 5 crclr cr1eq sites spell crxor 6, 6, 6 (btlanm_8004C148.c
-   precedent). Same-TU bl targets (fn_800D5C88/fn_800D6374) carry the extern
-   decl alongside the asm definition (monster_80123D1C.c precedent); the 19
-   out-of-TU fn_ bl targets and the 3 libc targets (strlen, fprintf, memcmp)
-   read unprototyped extern void decls (exemplar form).
-*/
 
 extern void fn_8005C7E8(...);
 extern void fn_8005C82C(...);

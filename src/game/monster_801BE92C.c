@@ -1,21 +1,3 @@
-/* game/monster_801BE92C.s whole-unit conversion (wave-7 lane d50-w7a).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190/2195/2196 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The 18 indirect sites are bctrl/
-   mtctr computed function-pointer (vtable) dispatches with no table payload
-   and transcribe as written (row 2207 wave-6 proof; wave-3d precedent). The
-   37 sda21 sites read named-external scalars: the 14 sdata2 dance words
-   lbl_8036B2D0-B31C are tree-owned (data_803699F8.s / data_8036B2D0.c); the
-   .sbss words lbl_80367110/80367240/80368DC4 need no definitions (row 2176).
-   The 160 lis@ha/addi@l far-global pairs read verbatim on extern unsigned char
-   arrays (row 2185); no lwzu sites, no crset/crclr, no psq operands, no
-   li-immediate sda21 sites in this unit. bl strlen spells the tree precedent
-   unsigned int strlen(const char*). Scalar extern types come from the union
-   of each label's use kinds (row 2204). TU emits no .sdata2/.sdata/.sbss of
-   its own, shifts no pool, needs no home grant.
-*/
 
 
 extern void fn_8000C070(...);

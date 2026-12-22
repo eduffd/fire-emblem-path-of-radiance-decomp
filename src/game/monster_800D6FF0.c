@@ -1,29 +1,3 @@
-/* game/monster_800D6FF0.s whole-unit conversion (FIED-22-Q197 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 2 fns
-   (fn_800D7060 0x1F4 / fn_800D7254 0x2A8), 295 instructions, 25 .L_
-   labels, .text 0x800D7060-0x800D74FC 1,180B. The unit is dance-free
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. Zero label load/store
-   sites: all 10 label references are lis@ha/addi@l address pairs -
-   lbl_80270F68 x7 (.rodata), lbl_8028DDB8 x1 (.data), fn_800D6F34 x1
-   and fn_800D6F0C x1 (fn addresses, extern void decl - Q189
-   fn_800C7EF8 precedent) - the two data labels keep their relocs
-   verbatim on unsigned char[] array externs (Q189 lbl_80270350 /
-   Q193 lbl_8027BC88 / btlanm_80040844 lbl_802856C8 precedent), so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool, needs
-   no home grant. The 26 bl sites over 9 distinct externs go extern
-   void decls. The stmw/lmw pair (r27, fn_800D7254) transcribes
-   verbatim as register ops (Q189 stmw/lmw precedent). Zero lwzu, zero
-   li-to-label sites, zero mtctr/bctrl, zero crset/crclr, zero
-   48 00 00 04 scheduler fillers (rows 2334/2338 did not fire;
-   default flags, no -opt level=0). All 25 .L_ branch labels spell
-   L + last-5-hex (Ld7290..Ld74e8, collision-free: single 0x800D7___
-   window). */
 
 
 extern void fn_800C9A60(...);

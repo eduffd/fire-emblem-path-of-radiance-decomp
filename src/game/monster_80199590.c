@@ -1,27 +1,3 @@
-/* game/monster_80199590.s whole-unit conversion (FIED-22 wave-46 lane Q169,
-   COORDINATION row FIED-22-Q169; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars; monster_801985F8.c / monster_80146B10.c sda21 precedents).
-   6 fns / 460 instructions / 11 labels, .text 0x80199590-0x80199CC0 (1,840B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included. Dance census
-   clean: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330, 0 lfd/stfd/psq; the 1 lfs +
-   12 stfs sites transcribe verbatim as register ops (standing order 22
-   dissolved, LANE-SPECIFIC CONTEXT). Zero sda21 reads outside the 5 named-
-   external sites below, zero lwzu, zero nops, zero 48 00 00 04 scheduler
-   fillers (default flags), zero mtctr/bctrl/bctr, zero crset/crclr, zero
-   li-immediate label sites. The 5 sda21 sites dissolve via named-external
-   width-typed scalars, @sda21 dropped, (r0) kept: the lfs float read of
-   lbl_8036AEA8 goes through the tree-owned data_8036AEA0.c anchor (float
-   extern, monster_801985F8.c precedent), the 4 stb byte stores of
-   lbl_80367AE8/EA8 go char externs with no definition (row 2176,
-   monster_80146B10.c precedent). The 10 lis@ha/addi@l pairs over lbl_80296840/
-   lbl_8027A858/lbl_802968E8 keep their relocs verbatim on unsigned char[]
-   externs (rows 2185/2198). All 11 .L_ branch labels become last-5-hex local
-   labels (collision-free verified). The 66 bl sites over 18 distinct targets
-   go extern void decls, including the SDK/libc OSGetSoundMode and strlen.
-   This TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant.
-*/
 
 extern void OSGetSoundMode(...);
 extern void fn_8000BF00(...);

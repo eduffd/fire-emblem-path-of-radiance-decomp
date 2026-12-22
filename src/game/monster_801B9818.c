@@ -1,24 +1,3 @@
-/* game/monster_801B9818.s whole-unit conversion (wave-6 lane d50-w6c).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The 19 fns include head fn_801B9818, whose
-   row-981/990 natural-C near-miss park (inline-helper spelling: inline
-   boundary register homes, i/a decl order, cmpwi/cmplwi shape) never gets
-   probed under this lever: the body is asm, transcribed once. The 33
-   mtctr r12/bctrl sites are computed function-pointer (vtable) calls with no
-   table payload and transcribe as written (wave-3d proof). The 8 small-data
-   reloc loads spell the @l form verbatim on array externs (row 2198
-   correction; incl. the lone lwzu lbl_80297E6C@l(r3) and 7 lwz lbl@l(rX)).
-   The 39 dance/sdata2 reads (lbl_8036B2D0-B2E8, lbl_80368DC4) go
-   named-external through the tree definitions in game/data_80368DB8.c /
-   data_803699F8.s; the .sbss words (lbl_80368260-270, lbl_80367110,
-   lbl_80367240) go named-external scalars with no definitions (row 2176).
-   This TU emits no .sdata2/.sdata/.data of its own, shifts no pool, needs no
-   home grant. The 66 far-global lis/addi pairs read lbl_8027C698 etc.
-   named-external arrays owned by landed data/monster TUs.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

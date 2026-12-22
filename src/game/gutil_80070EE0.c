@@ -1,45 +1,4 @@
-/* game/gutil_80070EE0.s whole-unit conversion (FIED-22 wave-36 lane Q128,
-   COORDINATION row FIED-22-Q128).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 16 fns / 1,130 instructions /
-   30 local labels, .text 0x80070EE0-0x80072088 (4,520B).
-   The unit is dance-bearing: 7 fns carry dance sites - fn_80070F54
-   (3 stack-pack blocks, 11 fsubs), fn_8007149C (5 blocks, 5 fsubs),
-   fn_800717EC (2 blocks, 4 fsubs), fn_800719E4 (1, 1), fn_80071BC0
-   (1, 2), fn_80071E0C (1, 1), fn_80071F5C (1, 4) - 14 lis 0x4330,
-   19 xoris 0x8000, 28 fsubs, 19 fadds, 3 fmuls, 14 fctiwz total. Every
-   dance site is a register op or a named-external read, so standing
-   order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain (gutil_8006F54C
-   Q99 newest): dance sites transcribe verbatim, no carve-out. The 14 lfd
-   bias reads spell named-external double scalars lbl_803692E8 x12 /
-   lbl_80369358 x2 from the tree-owned sdata2 words in data_80369298.c
-   (strtold.c row 2287 recipe), so this TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. The 56 sda21 sites spell
-   named-external width-typed scalars from symbols.txt: 35 lfs floats
-   (15 distinct words), 14 lfd doubles, 3 stw + 1 lwz int lbl_80367348
-   and 1 lwz int lbl_803674F4 (data:4byte), and 2 lbz/stb byte
-   lbl_8036734C typed char by width so store-only labels stay scalar
-   (Q59/Q75 byte-vocabulary fix). The 9 lis@ha + 9 @l sites over
-   lbl_8026BB08/802EF4C8/802F0308/80330708/80330EAC keep relocs verbatim
-   on unsigned char[] externs (rows 2185/2198), including the bare
-   lwz lbl_802EF4C8@l(r4) load in fn_80070F3C (item_80026F5C precedent
-   on the same word); the jumptable_80286048 pair spells char[]
-   (btlanm Q41 precedent). The 78 bl sites over 39 distinct targets go
-   extern void decls, including in-unit fn_800717EC x4 which declares
-   extern and defines in-TU (gutil_800618E4 Q54 pattern). All 20 mtctr
-   sites drive 19 bctrl vtable calls + 1 bctr jumptable dispatch; zero
-   bdnz counted loops. The 38 psq_l/psq_st operands are spelled
-   numerically; the dot-suffixed addic./extsb./clrlwi./mr./rlwinm.
-   pseudo-ops transcribe verbatim. No lwzu/lwbrx, no
-   b-to-next-instruction scheduler fillers and no b-to-blr sites in the
-   slice (row-2334/2338 peephole wall not hit, no extra_cflags needed).
-   All 30 local .L_ labels are defined in-unit and spell L+last-5-hex;
-   the label census scanned all symbol forms (only fn_/lbl_/jumptable_/
-   .L_ present, no __files-form externs, Q5 miss guarded).
-*/extern void fn_800067BC(...);
+extern void fn_800067BC(...);
 extern void fn_80007124(...);
 extern void fn_800075D8(...);
 extern void fn_80007668(...);

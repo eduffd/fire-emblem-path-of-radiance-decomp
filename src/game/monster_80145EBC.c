@@ -1,19 +1,3 @@
-/* game/monster_80145EBC.s whole-unit conversion (wave-12 lane fied22-q44).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Zero indirect sites (no bctrl/
-   bctr, no jumptables). No float-dance sites at all (standing order 22: no
-   xoris 0x8000, no lis 0x4330, no lfd bias literals, no fsubs) - the unit
-   is a pure integer name-lookup strcmp chain. Every lbl_ use is a
-   lis@ha/addi@l address pair (lbl_80276BC8 string base, lbl_80330708,
-   lbl_80330EAC), transcribed verbatim on array externs (rows 2175/2185);
-   no sda21 reads, no lwzu @l sites, so this TU emits no .sdata2/.sdata of
-   its own and shifts no pool. Call targets (fn_8000D2BC, fn_800BDD08,
-   fn_8014D8FC, strcmp) read extern void decls (monster_8009A67C.c
-   precedent).
-*/
 
 extern void fn_8000D2BC(...);
 extern void fn_800BDD08(...);

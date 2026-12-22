@@ -1,23 +1,3 @@
-/* game/monster_8011DCDC.s whole-unit conversion (lane FIED-22-B).
-   .text 0x8011DDCC-0x80120304, 7 fns. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; rows 2175/2176/2185
-   exemplars; landed recipe 83c9b199) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included: the scheduler
-   never runs over asm-function bodies, so scheduling and register-allocation
-   products match by construction, and the parked C-shape walls of the head
-   band (DECISIONS rows 1722/1777: dead-RMW DSE on lbl_80367A58, loop
-   register allocation) are bypassed by a mechanism outside every measured
-   spelling (lesson 8). sda21 reads spell named-external (lbl_80367A58,
-   lbl_80367A5C, lbl_80367110 are .sbss scalars: extern decls, no
-   definitions, row 2176 rule); the li-immediate sites spell la rX, SYM
-   (row 2185 btlanm recipe). The two bctr jumptables (jumptable_8028FF00,
-   jumptable_8028FFF0, defined global in data_8028F2D0.s) read
-   named-external; their entries reference fn_8011E4B8+addend and resolve
-   against this TU's own fn symbol (row 2186 monster_801D8E18 precedent).
-   No dance-bearing shapes in the unit (no xoris 0x8000 / 0x43300000 stack
-   pack / bias lfd / fsubs); the four fctiwz sites are plain (int)double
-   casts transcribed verbatim. This TU emits no .sdata/.sdata2 of its own,
-   shifts no pool, needs no home grant. */
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
 extern void fn_8000C5B8(...);

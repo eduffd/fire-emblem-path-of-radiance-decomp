@@ -1,28 +1,3 @@
-/* game/render_8000ACE0.s whole-unit conversion (FIED-22 wave-7 lane Q21).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 fsubs, 0 lfs/
-   stfs - pure-integer unit, standing order 22 does not block. The 30
-   mtctr r12/bctrl indirect (function-pointer) sites carry no jumptable
-   payload and transcribe as written (row 2188, monster_800D8E14.c Q17
-   precedent); the 6 mtctr sites feeding bdnz counted loops (the eight-way
-   unrolled lbl_802A66D8 walks in fn_8000ACE0/ADE4/B4E8/B660/BCA4/BE54)
-   transcribe free. The 12 lbl_802A66D8@ha/@l lis/addi pairs and the lone
-   lbl_802ADAFC@ha/@l pair keep their relocs verbatim on array externs
-   (row 2185; neighbor render_8000C068.c / fn_8000CC88_nearmiss.c /
-   8000C510_band.c precedent on the same word). The fn-address
-   lis@ha/addi@l pairs (fn_8000B4D0 x2, in-unit default-handler sites) read
-   extern void decls (monster_801181F8.c precedent). bl targets
-   fn_8000BF00/fn_8000C60C/fn_8000CAF0/fn_8000CAA0 and the in-unit
-   recursion fn_8000B9A4 extern-declare unprototyped ahead of same-TU
-   definitions. stmw r27/lmw r27 (fn_8000B9A4 frame), lwzx, extsb/extsh,
-   cntlzw/clrlslwi/extrwi/rlwinm/mulli/mulhw/srawi are register ops and
-   transcribe verbatim. No sda21 sites, no crclr, no floats: this TU emits
-   no .sdata/.sdata2/.data of its own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_8000B4D0(...);
 extern void fn_8000B9A4(...);

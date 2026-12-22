@@ -1,18 +1,3 @@
-/* game/monster_800FC170.s whole-unit conversion (lane FIED-22-Q237).
-   All four fns are nofralloc register-asm functions transcribed verbatim
-   from the DOL slice in written DOL order (recipe 83c9b199; rows
-   2175/2185/2195/2198). Dance-free per census (0 fsubs; no xoris 0x8000,
-   no lis 0x4330, no lfd bias-literal sites), so every instruction is a
-   verbatim register op and the TU emits no .sdata2/.sdata of its own.
-   The 12 lis@ha/addi@l pairs (lbl_802EF4C8 x4, lbl_8028E6F8 x1,
-   lbl_8032B3C0 x6, lbl_80330708 x1) keep their relocs verbatim on array
-   externs. The single indirect site (lwzx r12 / mtctr r12 / bctrl)
-   transcribes free; stmw/lmw, stwu, clrlslwi, clrlwi., extsb, oris,
-   mulli, lwzx, rlwinm., rlwinm, andi., subi and the plain lis r4, 0x1
-   transcribe verbatim. All 12 bl sites read 9 extern void decls (8 fn_
-   targets + memset; fn_8000C070 x3, fn_8000C188 x2). 17 .L_ labels
-   become last-5-hex locals, collision-free verified.
-*/
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);

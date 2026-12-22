@@ -1,21 +1,3 @@
-/* game/monster_801181F8.s whole-unit conversion (wave-8 lane d50-w8d).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. Zero indirect sites (no bctrl/mtctr/bctr,
-   no jumptables) in this unit. Dance reads spell lbl_8036A1E8(r0) plain and
-   lbl_8036A1E8+8(r0) named-external through the defined anchor u8[4] in
-   game/data_8036A180.c (row 2175, monster_8011ABC0 precedent on the same
-   word), so this TU emits no .sdata2/.sdata of its own, shifts no pool, needs
-   no home grant. The three li-immediate sites (lbl_80366E88/lbl_80367A40)
-   spell la rX, LBL (row 2185; scalar extern emits the whole-word EMB_SDA21
-   the MW linker resolves to addi rX, r13). The lone
-   lwzu lbl_802CA264@l(r3) keeps its @l reloc verbatim (row 2198 correction).
-   The fn-address lis@ha/addi@l pairs (fn_80119738/fn_80119768) read extern
-   void decls (monster_8009A67C.c precedent). All other labels read
-   named-external through dtk's auto bands.
-*/
 
 extern void GXSetBlendMode(...);
 extern void fn_8000A420(...);

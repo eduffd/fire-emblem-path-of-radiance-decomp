@@ -1,19 +1,3 @@
-/* game/monster_801B1C64.s whole-unit conversion (wave-5 lane d50-w5c).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The 12 mtctr r12/bctrl sites are computed
-   function-pointer (vtable) calls with no table payload and transcribe as
-   written (wave-3d proof); the two real bctr jumptables (fn_801B3378,
-   fn_801B3DC8) read jumptable_802979F8/jumptable_80297A60 named-external
-   through the landed data_80295ED4.s claim (row 2189 rule-8 proof). The 73
-   small-data labels (66 .sdata2 floats/doubles in data_803699F8.s /
-   data_8036AFE8.c, 7 .sbss words) and the 27 @ha/@l array labels all go
-   named-external; .sbss/.bss words need no definitions (row 2176 rule).
-   This TU emits no .sdata2/.sdata/.data of its own, shifts no pool, needs no
-   home grant. The row-1162 fn_801B657C scheduling wall dissolves mechanically
-   under verbatim transcription. */
 
 extern void GXSetScissor(void);
 extern void OSGetTick(void);

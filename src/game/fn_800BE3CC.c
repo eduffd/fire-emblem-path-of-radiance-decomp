@@ -1,18 +1,3 @@
-/* game/fn_800BE3CC.s whole-unit conversion (lane FIED-22-Q321,
-   COORDINATION row FIED-22-Q321).
-   1 fn, .text 0x800BE3CC-0x800BE57C 432B / 108 insns (sliced from
-   game/monster_800BDDCC.s). The wave-16/17 naive-C boolean wall (rows
-   986/1001) is bypassed by this register-asm transcription (recipe
-   83c9b199). Dance-free per census (0 fsubs): every register instruction
-   transcribes verbatim. The 4 lis@ha/addi@l pairs read extern unsigned
-   char arrays lbl_8031FFC0 (.bss, 2 pairs) and lbl_8028D544 (.data, 1
-   pair, rows 2185/2198); the fn_800BE57C fn-address pair goes through an
-   extern void decl (Q244/Q246 precedent; fn_800BE57C landed row 973).
-   The 12 bl sites over 8 out-of-unit targets go extern void decls. The
-   stmw r23/lmw r23 save-restore pair transcribes per autoproc precedent.
-   Zero sda21, zero crset/crclr, zero mtctr/bctrl, zero scheduler fillers,
-   zero addic. reloc sites; the TU emits no .sdata/.sdata2 of its own.
-   All 13 .L_ branch labels become Lxxxxx local labels (last-5-hex). */
 
 extern void fn_8000CAA0(...);
 extern void fn_8000D354(...);

@@ -1,32 +1,3 @@
-/* game/monster_8012601C.s whole-unit conversion (FIED-22 wave-44 lane Q160).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 12 fns / 536
-   instructions / 2 local labels, .text 2,144B 0x8012601C-0x8012687C. The
-   unit is dance-free (0 fsubs, 0 lis 0x4330, 0 xoris 0x8000, zero float
-   ops), so standing order 22 never engages and every instruction is a
-   register op. The 6 sda21 sites go named-external width-typed scalars
-   from symbols.txt: 2 stw + 2 lwz lbl_80367110 (.sbss data:4byte, int)
-   and 1 lbz + 1 stb lbl_80367A6C (.sbss data:byte, char by width per the
-   Q59/Q75 byte-vocabulary fix), each keeping its (r0) base with @sda21
-   dropped (row-2330 decode: the EMB_SDA21 reloc resolves the anchor). The
-   6 far-global lis@ha/addi@l array labels (lbl_80275048 x51 pairs,
-   lbl_80290480 x5, lbl_80330708 x4, lbl_80320060 x4, lbl_8032FE48 x1,
-   lbl_802905F8 x1) keep their relocs verbatim on unsigned char[] externs
-   (rows 2185/2198). The 47 fn-address lis@ha/addi@l pairs - including
-   fn_80126830/fn_8012684C defined in this TU (extern decl + asm def same
-   TU, row-199 precedent) - read extern void decls; the 73 bl sites over
-   13 fn_ targets plus libc strcpy/strncpy go extern void decls (no
-   in-unit fn is bl'd). Zero mtctr/bctrl/bdnz, zero cr sites, zero psq,
-   zero lwzu, zero nops, zero 48 00 00 04 scheduler fillers (the
-   row-2334/2338 peephole wall is not hit, no extra_cflags needed);
-   rlwinm/cmplwi/extrwi/cntlzw transcribe verbatim. Both local .L_ labels
-   are defined in-unit and spell L+last-5-hex collision-free. Label census
-   scanned all symbol forms (only fn_/lbl_/.L_ and libc names present, no
-   __files-form externs; Q5 lesson).
-*/
 
 extern void fn_8000BD98(...);
 extern void fn_8000BF00(...);

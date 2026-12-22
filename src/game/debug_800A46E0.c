@@ -1,35 +1,3 @@
-/* game/debug_800A46E0.s whole-unit conversion (FIED-22 wave-19 lane Q71,
-   COORDINATION row FIED-22-Q71).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 12 fns / 1,172 instructions /
-   43 local labels, .text 0x800A46F4-0x800A5944 (4,688B).
-   The unit is dance-bearing (fn_800A5334 carries 2 lis 0x4330 + 4 xoris
-   0x8000 stack-packs, 2 lfd lbl_80369A48 bias reads, 4 fsubs and 4 stack
-   lfd restores), every dance site is a register op, so standing order 22
-   dissolves per the Q4/Q8/Q48-Q69 precedent chain: dance sites transcribe
-   verbatim. The bias read spells the named-external double scalar from the
-   tree-owned sdata2 word lbl_80369A48 (data_803699F8.c, strtold.c row 2287
-   recipe), so this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 27 sda21 sites (8 lfs over lbl_80369A3C x5 /
-   lbl_80369A40 / lbl_80369A44 / lbl_80369A20 + 1 lfd double lbl_80369A48,
-   10 lwz over sbss lbl_803677B0/B4/B8/C4 and sdata2
-   lbl_80369A28/2C/30/34/38 typed int, 7 stw over the same sbss words) spell named-external
-   width-typed scalars from symbols.txt; lbl_80369A20 is size 0x8 but
-   data:float and read lfs, so the symbols.txt data field types it float
-   (row-2345 lesson). The 6 lis@ha/addi@l array labels (lbl_803123A0,
-   lbl_80312540, lbl_80312580, lbl_8026E1A8, lbl_8026E1B0, lbl_8028C6A8)
-   keep their @ha/@l relocs verbatim on unsigned char[] externs (rows
-   2185/2198); the fn-address lis@ha/addi@l pair fn_800A4878 (in-unit) and
-   fn_800A3B90 read extern void decls (monster_8009A67C.c precedent). The
-   lone mtctr/bdnz counted loop (fn_800A49F4) transcribes free (row 2236
-   precedent). Zero jumptables, psq, cr, lwzu, nops or b-to-next scheduler
-   fillers (row-2338 -opt level=0 wall not hit). All 43 local .L_ labels
-   are defined in-unit and spell L + last-5-hex. Label census scanned all
-   symbol forms (only fn_/lbl_/.L_ present).
-*/
 
 extern void AIInitDMA(...);
 extern void AIRegisterDMACallback(...);

@@ -1,10 +1,3 @@
-/* game/monster_80110228.s whole-unit conversion (lane d50-qi).
-   .text 0x80110228-0x80112DFC, 6 fns / 11220B. Every fn is a nofralloc
-   register-asm function (rows 2175/2176/2185/2189 recipe) transcribed
-   verbatim from the DOL slice in written DOL order: prologue, body,
-   epilogue, blr. All sda21 reads go named-external through tree
-   definitions in data_8036A180.c / data_80267B60_rodata.s; the TU emits
-   no .sdata2, shifts no pool, needs no home grant. */
 
 extern void fn_80007124(...);
 extern void fn_8000727C(...);

@@ -1,33 +1,3 @@
-/* game/btlanm_800449C8.s whole-unit conversion (FIED-22 wave-37 lane Q130,
-   COORDINATION row FIED-22-Q130; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. 3 fns, 1,141 instructions,
-   38 labels, .text 0x800449C8-0x80045B9C 4,564B. The unit is dance-bearing
-   (32 xoris 0x8000, 16 lis 0x4330 stack-packs, 16 lfd lbl_80368EF0+8 bias
-   reads, 36 fsubs) but every dance site is a register op, so standing order
-   22 dissolves per the Q4/Q8/Q48-Q76 precedent chain: dance sites transcribe
-   verbatim. The 16 bias reads spell the named-external float anchor
-   lbl_80368EF0 (symbols.txt data:float; defined u8[4] in
-   game/data_80368EC0.c) as lbl_80368EF0+8(r0) - one R_PPC_EMB_SDA21 addend 8
-   (btlanm_80040844.c / btlanm_80047B00.c precedent); the 8B dance-magic
-   double at 0x80368EF8 is owned by game/fn_80045B9C.c - so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. All 22
-   sda21 sites go named-external scalars typed from symbols.txt: 16 lfd
-   (lbl_80368EF0+8), 4 lfs floats (lbl_80368EE4/80368F54/80368F58), 1 lwz
-   int (lbl_80368EE0, data:4byte) and 1 lbz char (lbl_80367289, data:byte,
-   Q59/Q75). The 41 lis@ha/addi@l pairs (lbl_802CA518 x30, lbl_8026A660 x10,
-   lbl_80330708 x1) keep their @ha/@l relocs verbatim on unsigned char[]
-   array externs (rows 2185/2198). The 78 bl sites go 44 extern decls (43
-   out-of-unit targets plus in-unit fn_80044BE4 defined later in this TU).
-   The 6 mtctr sites are 6 bdnz counted loops; the lone crclr cr1eq spells
-   crxor 6, 6, 6 and the 2 cror eq, gt, eq sites transcribe verbatim (row
-   2186); the 4 psq quantizers spell numeric 0. No filler branches
-   (48 00 00 04), no b-to-blr targets, no lwzu, no bctrl/bctr, no
-   li-immediate sda21 sites; the 7 lha and 3 lhzu sites all address literal
-   offsets with no reloc. All 38 .L_ branch labels become Lxxxxx local
-   labels (last-5-hex lowercase; collision-free). */
 
 extern void DCFlushRange(...);
 extern void DCInvalidateRange(...);

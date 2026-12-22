@@ -1,20 +1,3 @@
-/* game/monster_800D35A4.s whole-unit conversion (wave FIED-22 lane fied22-c).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2190 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The 24 indirect sites are all mtctr r12 /
-   bctrl computed function-pointer (vtable) calls with no jumptable payload;
-   they transcribe as written (wave-3d proof, row 2188). The thirteen .sbss
-   and .sdata2 scalars read @sda21 spell lbl_XXXX(rN) plain (row 2167 route):
-   the eight .sbss words (lbl_80367878..lbl_8036788C, lbl_80368278,
-   lbl_803682B8) need no definitions (row 2176 rule); the five .sdata2 floats
-   are defined in game/data_803699F8.s. The five @ha/@l data labels read named-external as
-   array externs (row 2185 rule): lbl_802704F8 (game/data_80267B60_rodata.s),
-   lbl_80284668 (game/data_802832E0_head2.s), lbl_8028DA48 and lbl_8028DA70
-   (game/data_8028D40C.s), and the .bss object lbl_80330EAC needing no
-   definition. This TU emits no .sdata/.sdata2/.data of its own, shifts no
-   pool, needs no home grant. */
 
 extern void fn_800056CC(...);
 extern void fn_8000C188(...);

@@ -59,6 +59,7 @@ Usage: python3 -m tools.fe9.check_fixtures [name ...]
 import importlib.util
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -80,6 +81,49 @@ from tools.fe9.model.parse import (
 REPO = Path(__file__).resolve().parents[2]
 SPLITS = "config/GFEE01/splits.txt"
 SYMBOLS = "config/GFEE01/symbols.txt"
+_CONVERSION_RE = re.compile(
+    r"whole-unit|asm->c|asm-to-c|c transcription|"
+    r"\btranscrib(?:ed|ing|es|e)\b|\btranscriptions?\b|"
+    r"(?<![\w-])conversions?\b", re.IGNORECASE)
+_LEGAL_MARKERS = ("copyright", "license", "all rights")
+
+
+def conversion_header_errors(root: Path) -> list[str]:
+    src = root / "src"
+    if not src.is_dir():
+        return []
+    out = []
+    for p in sorted(src.rglob("*")):
+        if p.suffix not in (".c", ".s", ".h", ".cpp"):
+            continue
+        data = p.read_bytes()
+        i = 0
+        while True:
+            lead = i + len(data[i:]) - len(data[i:].lstrip(b" \t\r\n"))
+            if not data[lead:].startswith(b"/*"):
+                break
+            end = data.find(b"*/", lead)
+            if end < 0:
+                break
+            block = data[lead:end + 2]
+            head = block.decode("utf-8", errors="replace")
+            i = end + 2
+            low = head.lower()
+            if any(k in low for k in _LEGAL_MARKERS):
+                continue
+            if not _CONVERSION_RE.search(head):
+                continue
+            line = data[:lead].count(b"\n") + 1
+            rel = p.relative_to(root).as_posix()
+            out.append(
+                f"{rel}:{line} carries a hand-written conversion header "
+                f"({len(block)}B)\n"
+                f"    fix: delete the header comment; the DOL bytes and "
+                f"tools/fe9/census.py own census facts, and DECISIONS.tsv owns "
+                f"provenance (the header's counts and row cites rotted in "
+                f"commits cf9a6119, 94a720f6, 15c8814a, 5232fbd9, d3085771, "
+                f"08b46030, c98d390f)")
+    return out
 CONFIG = "config/GFEE01/config.yml"
 UNITS = "config/GFEE01/units.toml"
 
@@ -617,6 +661,55 @@ def check_vintage():
             "crashing; the unknown candidate lib is named")
 
 
+def check_headers():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "src/game").mkdir(parents=True)
+        (root / "src/game/probe.c").write_text(
+            "/* game/probe.c whole-unit conversion. Census: 2 fns. */\n"
+            "int x;\n", encoding="utf-8", newline="")
+        errs = conversion_header_errors(root)
+        _require(len(errs) == 1 and "src/game/probe.c:1" in errs[0]
+                 and "fix: delete the header comment" in errs[0],
+                 f"a conversion header was not refused by name: {errs}")
+        (root / "src/game/probe.c").unlink()
+        (root / "src/game/legal.c").write_text(
+            "/* Copyright 2026 Example. All rights reserved. */\n"
+            "int y;\n", encoding="utf-8", newline="")
+        (root / "src/game/no_conv.c").write_text(
+            "/* no-conversion status-text helper. */\nint z;\n",
+            encoding="utf-8", newline="")
+        (root / "src/game/second.c").write_text(
+            "/* ordinary note */\n"
+            "/* fn_probe: asm->C conversion of a slice. */\nint w;\n",
+            encoding="utf-8", newline="")
+        (root / "src/game/transcribed.c").write_text(
+            "/* whole-body asm-block transcriptions. */\nint t;\n",
+            encoding="utf-8", newline="")
+        (root / "src/game/plural.c").write_text(
+            "/* extsb/clrlwi conversions in bulk. */\nint u;\n",
+            encoding="utf-8", newline="")
+        errs = conversion_header_errors(root)
+        _require(len(errs) == 3
+                 and any("src/game/second.c:2" in e for e in errs)
+                 and any("src/game/transcribed.c:1" in e for e in errs)
+                 and any("src/game/plural.c:1" in e for e in errs),
+                 f"a conversion or transcription header was not refused: {errs}")
+        (root / "src/game/second.c").unlink()
+        (root / "src/game/transcribed.c").unlink()
+        (root / "src/game/plural.c").unlink()
+        _require(not conversion_header_errors(root),
+                 "a legal header or no-conversion prose was refused")
+    live = conversion_header_errors(REPO)
+    _require(not live,
+             "the live src/ still carries conversion header(s): "
+             + "; ".join(e.splitlines()[0] for e in live[:5])
+             + (f" and {len(live) - 5} more" if len(live) > 5 else ""))
+    return ("conversion headers are refused by file and line with the delete "
+            "fix, including a second leading block; legal and no-conversion "
+            "prose pass; live src/ carries none")
+
+
 def check_docgen():
     """COORDINATION.md's header slot renders from status and the claim
     table keeps one row per claim key (see the module docstring's docgen
@@ -750,6 +843,7 @@ FIXTURES = [
     ("resolve", check_resolve),
     ("vintage", check_vintage),
     ("delta-bounds", check_delta_bounds),
+    ("headers", check_headers),
     ("docgen", check_docgen),
 ]
 

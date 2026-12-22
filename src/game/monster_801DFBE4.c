@@ -1,27 +1,3 @@
-/* game/monster_801DFBE4.s whole-unit conversion (FIED-22 wave-71 lane Q266).
-   1 fn fn_801DFE60, .text 0x801DFE60-0x801E00EC (652B / 163 insns / 24 local
-   labels); the .s was sliced from game/monster_801DF600.s (rows 1993-2001
-   census chain), sibling fn_801DFBE4 already carved to game/fn_801DFBE4.c
-   (row 1998) and fn_801E00EC to game/fn_801E00EC.c. The fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; rows 2175/2176/2185/2189/
-   2195/2198 exemplars) transcribed verbatim from the DOL slice in written
-   DOL order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies. Dance census clean: 0 fsubs, 0 xoris 0x8000, 0
-   lis 0x4330 stack-packs, 0 lfs/lfd; the subfc/subfe/andc sites are integer
-   ops transcribed verbatim (the naive-C f48-idiom wall of rows 1999/2001 is
-   bypassed by register-asm transcription). Two counted loops walk the same
-   6-slot band at 0x4000 stride from 0x2000 (loop1 CTR 3, 2 magic checks per
-   pass; loop2 CTR 2, 3 checks per pass), the f48 band of loop1 keeping the
-   DOL subfc/subfe/andc mask idiom. The lone sda21 read
-   lwz r0, lbl_803682F0@sda21(r0) spells lbl_803682F0(r0) named-external int
-   (sbss word per symbols.txt, monster_801E218C.c precedent). The 3 bl sites
-   (fn_800062CC / fn_800E9B80 / fn_801E3CA8) read extern void decls. Zero
-   lis@ha/addi@l pairs, zero crset/crclr, zero stmw/lmw, zero lwzu/psq, zero
-   scheduler fillers (48 00 00 04 absent; rows 2334/2338 peephole wall not
-   hit, default flags). The TU emits no .sdata/.sdata2 of its own, shifts no
-   pool, needs no home grant. splits.txt + configure.py rename .s->.c,
-   ranges untouched.
-*/
 
 extern void fn_800062CC(...);
 extern void fn_800E9B80(...);

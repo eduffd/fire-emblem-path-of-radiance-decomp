@@ -1,12 +1,3 @@
-/* game/monster_800EE0B0.s whole-unit conversion (lane d50-qj).
-   .text 0x800EE0B0-0x800F0C30, 19 fns. Every fn is a nofralloc
-   register-asm function (rows 2175/2176/2185 recipe) transcribed
-   verbatim from the DOL slice in written DOL order: prologue, body,
-   epilogue, blr. The scheduler never runs over asm-function bodies.
-   All sda21 reads go named-external through their landed owners
-   (.sdata2 words in data_80369F30.c; sbss/sbss2 words extern scalars,
-   no definitions needed, row 2176 rule); the TU emits no .sdata2,
-   shifts no pool, needs no home grant. */
 
 extern void DCFlushRange(...);
 extern void GXCopyTex(...);

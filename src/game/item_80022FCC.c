@@ -1,32 +1,3 @@
-/* game/item_80022FCC.s whole-unit conversion (FIED-22 wave-38 lane Q137,
-   COORDINATION row FIED-22-Q137). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. Census: 11 fns, .text 0x80022FD8-0x80023E18, 912
-   instructions, 33 labels, 37 branch-to-label sites, zero b-to-next
-   filler branches (row 2334/2338 census: no adjacent-target branch, so no
-   -opt level=0 lever), zero mtctr/bctrl, zero jumptables, zero lwzu, zero
-   la-immediate sites. The unit is dance-bearing (fn_8002300C/fn_80023068/
-   fn_800233D0/fn_80023430/fn_800237A0: 34 xoris 0x8000 / 12 lis 0x4330
-   stack-packs / 12 bias lfd lbl_80368D80 / 2 lfs lbl_80368D88 / 4 lfs
-   lbl_80368D8C / 46 fsubs / 10 local lfs -0x3d2c(rX) reads) but every
-   dance site is a register op and transcribes verbatim; the bias/constant
-   reads spell named-external width-typed scalars from the tree-owned
-   sdata2 words (data_80368D80.c lbl_80368D80 + data_80368D88.c
-   lbl_80368D88/D8C; strtold.c row 2287 recipe; Q55/Q56 lfd@sda21
-   dissolution), so standing order 22 does not fire (Q4/Q8/Q48-Q76 precedent
-   chain) and this TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. All 18 sda21 sites go named-external scalars typed
-   from symbols.txt: 12 lfd doubles and 6 lfs floats. The 6 far-global
-   lis@ha/addi@l pairs (lbl_80268CE8 x2, lbl_802CA518 x3, lbl_80284548)
-   keep their relocs verbatim on unsigned char[] array externs (rows
-   2185/2198; item_80024734.c lbl_80284548 precedent); the fn-address pair
-   (fn_80023E18) reads an extern void decl (monster_8009A67C.c precedent).
-   The 20 bl sites read extern void decls; fn_800237A0 is same-TU (the
-   row-2206 recipe externs same-TU fns). psq_st x6 / psq_l x6 quantizers
-   spell numeric (qr0 -> 0, btlanm_80040844.c precedent). */
 
 extern void fn_800062B0(...);
 extern void fn_8000BF6C(...);

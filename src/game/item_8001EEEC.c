@@ -1,10 +1,3 @@
-/* game/item_8001EEEC.s whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): item_id_digit_code; 36 instructions; 8 local label(s).
-   claim: .text       start:0x8001EEEC end:0x8001EF7C
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void item_id_digit_code(...);
 

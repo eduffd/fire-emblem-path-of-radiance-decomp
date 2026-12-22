@@ -1,16 +1,3 @@
-/* game/monster_8010CA9C.s whole-unit conversion (FIED-22 wave-44 lane Q158).
-   2 fns, 550 instructions, 45 labels, .text
-   0x8010CACC-0x8010D364 (2,200B).
-   Every fn is a nofralloc register-asm function transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   Dance-free census: 0 xoris 0x8000, 0 lis 0x4330, 0 fsubs, 0 lfd,
-   0 float ops, 0 psq, 0 crset/crclr, 0 lwzu, 0 filler branches.
-   The lis@ha/addi@l pairs read unsigned char[] array externs
-   (rows 2185/2198); the one mtctr/bctrl pair transcribes free
-   (row 2236). All out-of-unit bl targets read unprototyped extern
-   void decls. */
 
 extern void fn_80015320(...);
 extern void fn_80015610(...);

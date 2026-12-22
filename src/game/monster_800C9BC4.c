@@ -1,34 +1,3 @@
-/* game/monster_800C9BC4.s whole-unit conversion (FIED-22-Q202 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   1 fn (fn_800C9BC4 0x454), 277 instructions, 31 .L_ labels, .text
-   0x800C9BC4-0x800CA018 1,108B - the row-1597 grow-path volatile-
-   assignment wall is bypassed by whole-unit transcription, not fought.
-   The unit is dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals); standing order 22 dissolved per the
-   lane context (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 2
-   crclr cr1eq sites (0x800C9C20 / 0x800C9E14, fprintf setups) spell
-   crxor 6, 6, 6 (row 2186; Q198 monster_800CA990.c precedent). The 2
-   lis@ha/addi@l pairs read named externs with relocs verbatim on char[]
-   array externs: __files (.data 0x8029E600 0x140B libc file table;
-   800CA018_band.c / monster_8013B6A4.c precedent) and lbl_80270350
-   (.rodata 0x80270350 0x1A8B string table, game/data_80267B60_rodata.s;
-   Q198 lbl_802704F8 precedent). No sda21 reads, so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   10 mtctr + 10 bdnz sites are 5 counted copy loops, each an 8x-unrolled
-   body (srwi. r0, r3, 3 / mtctr r0) plus a 1-word tail (andi. r3, r3, 7
-   / mtctr r3), transcribed free; the 2 lwzu/stwu pairs (0x800C9CE8 /
-   0x800C9D00) keep their register-relative forms verbatim; the
-   stmw/lmw r24, 0x10(r1) prologue/epilogue are verbatim. The 6 bl sites
-   over 4 distinct fn externs (fn_800C428C, fn_800C42D8, fn_8022CF78,
-   fprintf) go extern void decls; every target is out-of-unit. Zero
-   bctrl, zero jumptables, zero li-to-label sites, zero 48 00 00 04
-   scheduler fillers (rows 2334/2338 did not fire; default flags, no
-   -opt level=0). All 31 .L_ branch labels spell L + last-5-hex lowercase
-   (Lc9c08..Lca004, collision-free: single 0x800C window). */
 
 extern void fn_800C428C(...);
 extern void fn_800C42D8(...);

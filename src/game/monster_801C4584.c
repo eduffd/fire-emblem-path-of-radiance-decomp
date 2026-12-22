@@ -1,34 +1,3 @@
-/* game/monster_801C4584.s whole-unit conversion (FIED-22-Q126 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198/2287/2334 precedent) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   Census: 4 fns, 1737 instructions, 68 .L_ labels,
-   .text 0x801C45A4-0x801C60C8 6,948B. The unit is dance-bearing
-   (32 lis 0x4330 stack-packs, 32 fsubs, 67 lfd of which
-   32 read lbl_8036B440 bias; 0 xoris, 0 fctiwz) but every
-   dance site is a register op, so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q76 precedent chain (monster_801C7FE8 row 2466 newest);
-   dance sites transcribe verbatim, no .s band carve. The bias read spells
-   a named-external double scalar from the tree-owned sdata2 word
-   lbl_8036B440 (data_8036B3E0.c, strtold.c row 2287 recipe), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 176 sda21 sites spell named-external width-typed scalars from
-   symbols.txt: 136 lfs floats over 12 words (lbl_8036B40C-B438), 32 lfd
-   doubles (lbl_8036B440), 8 lwz ints (lbl_8036B3EC-B408); the 19
-   lis@ha/addi@l pairs keep their relocs verbatim on array externs
-   (lbl_8027D594 x17, lbl_80298224 x1) and one extern void decl
-   (fn_801C7BF8 x1). The 161 bl sites over 29 distinct targets plus
-   fn_801C7BF8 go extern void decls (30 declarations). The 3 psq_st
-   and 3 psq_l sites spell their qr0 quantizer numeric; the
-   4 crclr cr1eq sites spell crxor 6, 6, 6; mr./subf./clrlwi.
-   record forms, stmw/lmw and all register ops transcribe verbatim. Zero
-   filler branches (48 00 00 04 absent; row-2334/2338 peephole wall not
-   hit), zero lwzu, zero li-immediate sda21, zero indirect sites or
-   jumptables. All 68 .L_ labels are defined in-unit and spell L +
-   last-5-hex (collision-free in this 0x801Cxxxx range).
-*/
 
 extern void DCFlushRange(...);
 extern void fn_800056A0(...);

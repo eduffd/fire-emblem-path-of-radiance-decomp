@@ -1,6 +1,3 @@
-/* Band of game/monster_8019E8B0.s: .text 0x8019E8B0-0x8019EA48.
- * Whole-body asm-block transcription (row-976/985 recipe). First branch-carrying
- * asm block in the program. Frame locals p1-p4 must land at 0x8/0x10/0x18/0x20. */
 
 extern int fn_8000C188(void* arg0);
 extern unsigned char fn_80055248(void* arg0);

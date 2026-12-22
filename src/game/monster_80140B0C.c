@@ -1,26 +1,3 @@
-/* game/monster_80140B0C.s whole-unit conversion (FIED-22 wave-39 lane Q140,
-   COORDINATION row FIED-22-Q140; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287/2334 exemplars).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. 19 fns, 1,770 instructions,
-   195 labels, .text 0x80140B0C-0x801426B4 7,080B. The unit is dance-bearing
-   (42 xoris 0x8000, 19 lis 0x4330 stack-packs, 47 fsubs) but every dance site
-   is a register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain: dance sites transcribe verbatim. The bias/fsubs reads go
-   named-external through the tree-owned sdata2 words lbl_8036A730/A738/A740/
-   A750/A75C (u8[] in game/data_8036A728.c, data_8036A738.c, data_8036A740.c,
-   data_8036A750.c, data_8036A758.c; strtold.c row-2287 recipe) - this TU emits
-   no .sdata2/.sdata of its own, shifts no pool, needs no home grant. All 55
-   sda21 sites go named-external scalars typed from symbols.txt: 36 lfs floats
-   and 19 lfd doubles. The 11 lis@ha/addi@l pairs (lbl_80292258 x4, lbl_80292278
-   x2, lbl_80292298 x2, lbl_80330D68 x3) keep their @ha/@l relocs verbatim on
-   unsigned char[] array externs (rows 2185/2198). The 58 bl sites go 16 extern
-   decls (11 out-of-unit targets plus 5 in-unit fns defined in this TU). The 9
-   mtctr/bctrl indirect-call pairs transcribe free; the 12 psq_st/psq_l sites
-   spell their qr0 quantizer numerically. No crset/crclr, no lwzu, no filler
-   branches (48 00 00 04), no li-immediate sda21 sites. All 195 .L_ branch
-   labels become Lxxxxx local labels (last-5-hex lowercase; collision-free). */
 
 extern void fn_800067BC(...);
 extern void fn_8000C188(...);

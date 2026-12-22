@@ -1,29 +1,3 @@
-/* game/monster_801DE3C4.s whole-unit conversion (wave-16 lane fied22-q60,
-   COORDINATION row FIED-22-Q60).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (3 fctiwz + 3 stfd stack-packs, 1 fsubs, 3 fcmpo, 1 fneg, 1 fadds) but
-   every dance site is a register op, so standing order 22 dissolves per
-   the Q4/Q8/Q48-Q56 precedent chain (gutil_800618E4 row 2334 newest):
-   dance sites transcribe verbatim. The 19 mtctr/bctrl vtable-call sites
-   transcribe free (f07e36f4: 87 vtable bctrl sites; row 2236 precedent);
-   no counted loops, no jumptables. The 21 crclr cr1eq sites spell
-   crxor 6, 6, 6; the 2 cror sites pass through. The 14 sda21 scalar
-   sites (12 lfs float reads over 7 sdata2 words lbl_8036B6B8/BC/C0/C4/
-   C8/CC/D0 owned by data_8036B680.c + 2 lwz sbss int reads lbl_
-   80367110/7240) spell named-external scalars typed from symbols.txt
-   (lbl_8036B6D0 is size 0x8 but data:float and read lfs, so the data
-   field wins); this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 9 lis@ha/addi@l array labels
-   (lbl_8027E8D0 x18, lbl_80330708 x7, lbl_80295478 x2, lbl_80367098 x2,
-   lbl_8028FDB0/80292230/80299D90/802B14E4/802CA264 x1) keep their
-   @ha/@l relocs verbatim on array externs (rows 2185/2198). The 1 lbzx
-   indexed load passes through verbatim. All 64 local .L_ labels are
-   defined in-unit and spell L + last-5-hex.
-*/
 
 extern void fn_80006B18(...);
 extern void fn_80007668(...);

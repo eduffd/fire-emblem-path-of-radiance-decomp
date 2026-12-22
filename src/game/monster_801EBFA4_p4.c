@@ -1,7 +1,3 @@
-/*
-  Conversion of game/monster_801EBFA4.s (.text 0x801EBFA8-0x801EC7B4, 35 fns, 2060B).
-  Monster-side battle unit: status getters, string getters, action dispatch.
-*/
 
 typedef unsigned char u8;
 typedef struct { u8 pad[0x40]; u8 f40; } SMonEntry;

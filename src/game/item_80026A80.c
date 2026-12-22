@@ -1,30 +1,3 @@
-/* game/item_80026A80.s whole-unit conversion (FIED-22 wave-73 lane Q274,
-   COORDINATION row FIED-22-Q274; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars). Sliced from game/item_800269C0.s; carve history rows
-   1908-1911 (waves 1/2/3 carved 8+1+2 fns out to byte-exact C; the wall
-   attempts fn_800280C8/fn_80027F98 are outside this claim) - whole-unit
-   transcription dissolves those walls. 2 fns / 151 instructions / 15 local
-   labels, .text 0x80026BD0-0x80026E2C (604B). Every fn is a nofralloc
-   register-asm function transcribed verbatim from the DOL slice in written
-   DOL order, prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved for
-   this pool per LANE-SPECIFIC CONTEXT, and not engaged anyway): 0 xoris
-   0x8000, 0 lis 0x4330, 0 fsubs, 0 lfd/stfd, 0 fctiwz/psq, no jumptables, no
-   48 00 00 04 scheduler fillers (row-2338 wall not hit, extra_cflags not
-   needed). Zero @sda21 reads: this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant (Q55/Q56 correction class). The 7
-   lis@ha/addi@l pairs (lbl_80330EAC .bss size 0xCC4 x4; lbl_80268E40 .rodata
-   size 0xCE x3) keep relocs verbatim on unsigned char[] externs (rows
-   2185/2198; monster_801EEDB4.c lbl_80330EAC precedent). The lone crclr
-   cr1eq site (snprintf setup) spells crxor 6, 6, 6 (row 2186;
-   btlanm_80036248.c precedent). No mtctr/bctrl sites (row 2236 not engaged);
-   the 13 bl sites over 13 distinct externs (12 fn_ plus unprototyped
-   snprintf per Q258/Q263 printf-family precedent) go extern void decls. The
-   stmw/lmw prologue/epilogue pair transcribes per autoproc precedent. All 15
-   local .L_ labels are defined in-unit and spell L + last-5-hex lowercase;
-   label census scanned all symbol forms (only fn_/lbl_/.L_ present, no
-   __files-form externs; Q5 lesson).
-*/
 
 extern void fn_8000D864(...);
 extern void fn_8000D910(...);

@@ -1,19 +1,3 @@
-/* game/item_80024398.s whole-unit conversion (FIED-22 wave 61 lane Q227).
-   2 fns, 912B .text 0x80024398-0x80024728 (228 insns, 11 labels), whole-unit
-   nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars). Dance census clean (standing order 22
-   dissolved per LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain):
-   0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals.
-   Zero sda21 reads: both data accesses are the lbl_80284548/lbl_80284588
-   lis@ha/addi@l pairs, which keep their relocs verbatim on unsigned char[]
-   array externs defined in game/data_802832E0_head2.s (rows 2185/2198), so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 20 mtctr/bctrl vtable sites and 6 extsb sites (incl. the
-   record forms clrlwi./mr./extsb./extsh.) transcribe verbatim; stbx keeps
-   its form. All 11 local .L_ branch labels spell L+full-address (Q222/Q215
-   precedent). The 5 bl sites read 5 extern void decls. Transcriber-verified:
-   normalized instruction stream of the .s equals the asm body token-for-token. */
 
 extern void fn_8000B908(...);
 extern void fn_8000B920(...);

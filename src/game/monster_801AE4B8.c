@@ -1,35 +1,3 @@
-/* game/monster_801AE4B8.s whole-unit conversion (FIED-22 wave-52 lane Q191,
-   COORDINATION row FIED-22-Q191).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. 6 fns,
-   .text 0x801AE4B8-0x801AE980 1,224B / 306 instrs (sliced from
-   game/monster_801AE2D4.s; the tail fn_801AE980 slice lives in its own
-   TU, game/fn_801AE980.c). The unit is dance-free (0 xoris 0x8000 /
-   0 lis 0x4330 stack-packs / 0 lfd / 0 fsubs per census), so every site
-   is a register op transcribed verbatim. The 4 sda21 sites (lhz+sth
-   lbl_80367A58, a 2-byte scalar; lwz lbl_80367110 and lwz lbl_80367240,
-   4-byte scalars) go named-external as width-typed scalars dropping the
-   @sda21 suffix (fn_8011D5EC.c / monster_800E01EC.c precedent), so this
-   TU emits no .sdata2/.sdata of its own, shifts no pool and needs no
-   home grant. The 16 bl sites go 9 extern void decls (every target
-   out-of-unit). The 11 mtctr/bctrl vtable call sites transcribe free
-   (autoproc_80056B0C.c row-2236 precedent). The lis@ha/addi@l address
-   pairs read array externs verbatim: lbl_8027BD18 (1 site, followed by
-   an addi 0x36e offset) and lbl_80330708 (2 sites, lwz 0xb0/0xac reads
-   through the pointer). The 9 subic. and 1 mr. record-form sites are
-   register ops (btlanm_80040844.c / btlanm_8003A1E0.c precedent). All
-   34 conditional branches (23 beq + 11 bne; 0 unconditional b sites)
-   target labels at least one instruction away - no b-to-next-instruction
-   scheduler fillers (48 00 00 04) in the census, so no extra_cflags
-   (gutil_800618E4.c / autoproc_80056B0C.c default-flags precedent; the
-   monster_2016EC row-2338 peephole wall does not apply). All 23 .L_
-   branch labels become Lxxxxx local labels (last-5-hex; unique - every
-   address is distinct within the unit). No li-immediate label sites,
-   no lwzu, no crset/crclr.
-*/
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
 extern void fn_8011D79C(...);

@@ -1,7 +1,3 @@
-/* MetroTRK/targsupp.c: four twi stubs transcribed as asm functions.
-   __declspec(export) keeps every stub live (mwcc .comment force-active);
-   the .text section alignment is raised to 16 post-compile so mwld emits
-   the DOL's 12-byte alignment pad before 0x8022A4E0. */
 
 __declspec(export) asm void TRKAccessFile(...) {
     nofralloc

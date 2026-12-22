@@ -1,23 +1,3 @@
-/* game/autoproc_800566D4.s whole-unit conversion (FIED-22 wave-63 lane Q234,
-   COORDINATION row FIED-22-Q234).
-   The single fn is a nofralloc register-asm function (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. 1 fn, .text 0x800566D4-0x80056A04 816B /
-   204 instrs (sliced from game/autoproc_800565B8.s; the fn_80056A04 tail
-   slice lives in its own TU). Dance-free per census (0 xoris 0x8000 /
-   0 lis 0x4330 stack-packs / 0 lfd bias reads / 0 fsubs), so standing
-   order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain: every
-   register/float op transcribes verbatim. The 5 lfs sda21 reads spell
-   named-external float scalars (lbl_80369108/12C/138/13C, all tree-defined
-   in game/data_80369098.s and game/data_80369120.c), so this TU emits no
-   .sdata2 of its own, shifts no pool and needs no home grant. The 31 bl
-   sites go 27 extern void decls (3 tree fns + 24 GX). The 2 .L_ branch
-   labels become Lxxxxx local labels (last-5-hex; L569a4/L569e8). 0
-   unconditional b sites in the census, so no b-to-next scheduler fillers
-   and no extra_cflags (gutil_800618E4.c default-flags precedent).
-*/
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

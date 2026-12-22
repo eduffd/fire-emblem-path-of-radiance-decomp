@@ -1,8 +1,3 @@
-/* game/render_80007870.s carve: fn_80009B28 (.text 0x80009B28-0x80009B80,
-   88B). Dance-free tail band of the dance-bearing unit (standing order
-   22, row 346): no dance shape, no calls; the 7 lwz reads of lbl_80367140
-   (sbss 4byte) go named-external int scalar (row 2175). nofralloc
-   register-asm transcription (rows 2175/2185 recipe). */
 
 
 extern int lbl_80367140;

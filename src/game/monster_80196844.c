@@ -1,37 +1,3 @@
-/* game/monster_80196844.s whole-unit conversion (FIED-22-Q139 lane,
-   COORDINATION row FIED-22-Q139).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars; monster_8018DB10.c whole-unit
-   precedent) transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products match by
-   construction. Census: 11 fns, 37 .L_ labels, .text 0x80196848-0x801985F0
-   7,592B. The unit is dance-bearing (42 xoris 0x8000, 28 lis 0x4330
-   stack-packs, 49 fsubs, 16 fmuls, 7 fadds, 21 fctiwz, 1 frsp) but every
-   dance site is a register op, so standing order 22 dissolves per the
-   Q4/Q8/Q48-Q76 precedent chain (gutil_800618E4 row 2334;
-   monster_802016EC row 2338): dance sites transcribe verbatim as register
-   ops, no .s band carve-out. The 67 @sda21 reads across 7 labels go
-   named-external width-typed scalars from tree-owned sdata2 words
-   (strtold.c row 2287 recipe; monster_8018DB10.c rows 2176/2185 route):
-   12 lwz over the .sbss int word lbl_80368278 (needs no definition, row
-   2176), 27 lfs over 4 float labels (lbl_8036AE88/AE8C defined in
-   data_8036AE88.c, lbl_8036AEA0/AEA4 in data_8036AEA0.c), and 28 lfd over
-   2 double dance-bias labels (lbl_8036AE90/AE98, the granted dance-magic
-   placeholder homes data_8036AE90.c/data_8036AE98.c, which stay in their
-   data files rather than moving into this TU); this TU emits no .sdata2 or
-   .sdata of its own, shifts no pool, needs no home grant. The 13
-   lis@ha/addi@l pairs across 3 labels (lbl_8027A780 x10, lbl_80296778 x2,
-   lbl_8028E090 x1) keep their relocs verbatim on unsigned char[] array
-   externs (rows 2185/2198; definitions in data_80267B60_rodata.s,
-   data_80295ED4.s and data_8028D40C.s). 155 bl sites across 33 targets
-   (including the internal fn_80196AD0, fn_80196F10 and fn_801976A4,
-   declared extern then defined below; monster_8018DB10.c precedent) read
-   extern void decls. The 5 mtctr r12/bctrl pairs transcribe free; zero
-   crset/crclr, zero psq operands, zero lwzu, zero filler branches
-   (48 00 00 04), zero b-to-blr sites, so default flags (no extra_cflags).
-   All 37 .L_ branch labels spell L + last-5-hex lowercase (collision-free
-   in this TU). */
 
 extern void fn_800076AC(...);
 extern void fn_800077D8(...);

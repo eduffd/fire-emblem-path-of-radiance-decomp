@@ -1,30 +1,3 @@
-/* game/monster_80127A00.s whole-unit asm-to-C conversion (FIED-22-Q278 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies. Census:
-   4 fns (fn_80127A00 0xC4 / fn_80127AC4 0x8C / fn_80127B50 0x58 /
-   fn_80127BA8 0xA0), 146 instructions, 5 .L_ labels, .text
-   0x80127A00-0x80127C48 584B (sliced from the monster_80127918.s carve per
-   the .s header; the fn_80127C48 band and fn_80127C70 are separate .c TUs
-   per splits.txt). Dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals, 0 psq); standing order 22 dissolves per
-   the lane context (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 3
-   sda21 sites over the tree-owned .sbss data:4byte word lbl_80367110 (1
-   lwz read + 2 stw writes) spell named-external int in plain (r0) form
-   (Q240/Q244/Q249/Q263/Q271 precedent; Q55/Q56 dissolution; debug_800A46E0.c
-   stw precedent), so this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. The 17 lis@ha/addi@l pairs keep their relocs
-   verbatim on three array externs: lbl_80275048 x14 (.rodata 0xCE),
-   lbl_80290480 x2 (.data 0x2C), lbl_80320060 x1 (.bss 0x20), spelled extern
-   unsigned char[] (rows 2185/2198). The 29 bl sites over 12 out-of-unit
-   targets (10 fn externs + strcmp + strncpy, unprototyped per
-   Q251/Q253/Q263 precedent) go extern void decls. All 5 .L_ labels spell
-   L+last-5-hex, collision-free in range. Zero crclr/crset, zero
-   mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/float, zero scheduler fillers
-   (48 00 00 04 absent; rows 2334/2338 wall not hit; default flags, no -opt
-   level=0 -- relink byte-exact confirms). splits.txt + configure.py rename
-   .s->.c, ranges untouched. */
 
 extern void fn_8000BCA4(...);
 extern void fn_8000BD98(...);

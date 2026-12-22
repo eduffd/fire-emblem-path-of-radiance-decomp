@@ -1,16 +1,3 @@
-/* game/monster_800FE904.s whole-unit conversion (wave-4 lane d50-w4d).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185 exemplars) transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue/blr included - the scheduler never
-   runs over asm-function bodies, so scheduling/register-allocation products
-   match by construction. The five mtctr r12/bctrl sites are computed
-   function-pointer (vtable) calls with no table payload and transcribe as
-   written (wave-3d proof); the two real bctr jumptables (fn_800FF3C4,
-   fn_800FF424) read jumptable_8028E90C/jumptable_8028E9C0 named-external
-   through the landed data_8028D40C.s claim. Dance reads lbl_8036A0C8/D0
-   (sole live reader, row 1562) go named-external through data_803699F8.s;
-   the .sdata/.sbss byte/word reads likewise named-external. This TU emits
-   no .sdata2/.sdata/.data of its own, shifts no pool, needs no home grant. */
 
 extern void fn_8000C070(void);
 extern void fn_8000C188(void);

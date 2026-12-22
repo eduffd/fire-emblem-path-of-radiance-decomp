@@ -1,34 +1,3 @@
-/* game/monster_80130950.s whole-unit conversion (FIED-22-Q48 lane, Qwen backend).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included -
-   the scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 38 fns, 7,856B .text
-   0x80130950-0x80132800 + the 4B .ctors entry (fn_8013275C) emitted through
-   the __declspec(section ".ctors") TInitFunc idiom (row-88/monster_801620BC
-   precedent). The single dance site in fn_80130D34 (1 lis 0x4330 / 1 xoris
-   0x8000 / 1 fsubs, zero fctiwz) is register ops and transcribes verbatim;
-   its lfd bias read lbl_8036A4F0 spells a named-external double (word owned
-   by data_8036A4D8.c), so this TU emits no .sdata2/.sdata of its own and
-   needs no home grant (standing-order-22 dissolution per the Q4/Q8
-   precedent, rows 2195/2232). All 17 sda21 sites go named-external: the 9
-   stw .sbss words lbl_80367AA8-80367ACC typed int, the li-immediate site
-   spelling la r30, lbl_80367AC4(r0) for the linker's addi-r13 form, the 6
-   lfs floats lbl_8036A500/50C/510 and the 1 lfd double (rows 2175/2185/
-   2195; monster_801E460C 227-site precedent). The 52 crclr cr1eq spell
-   crxor 6, 6, 6 and the 1 crset cr1eq spells creqv 6, 6, 6 (row 2175/
-   monster_8018DB10 precedent); the 8 psq operands spell numeric quantizers;
-   mr. and clrrwi. keep their dots. The 11 .data jumptables
-   (jumptable_802911C8-8029139C, payload tree-owned in data_8028F2D0.s) and
-   the 110 far-global lis@ha/addi@l pairs (lbl_80275AC0 x98 +
-   lbl_802845E8/lbl_802914xx-802916xx x11 + lbl_802F0350) keep their relocs
-   verbatim on array externs (rows 2185/2198); the fn_80130920@ha/@l pairs
-   (defined in monster_80130858_band.c) read extern void decls. The 12
-   mtctr + 11 bctr + 1 bctrl indirect sites transcribe free. The 127 bl
-   targets (28 fn_ + sprintf x52 + strcat) go extern void decls
-   (monster_8018DB10.c sprintf precedent). All 164 .L_ branch labels become
-   LFxxxxx local labels (last-5-hex, collision-free verified).
-*/
 
 extern void fn_80009B8C(...);
 extern void fn_80009BC0(...);

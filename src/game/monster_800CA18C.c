@@ -1,24 +1,3 @@
-/* game/monster_800CA18C.s whole-unit conversion (FIED-22 wave-57 lane Q210,
-   COORDINATION row FIED-22-Q210; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198 exemplars). Sliced from game/monster_800C9BC4.s; fn_800CA18C park
-   history rows 1612/1613 (w39a/w41a naive-C register-allocation basin, v6
-   size-exact 1036B with 126 diff words, reverted clean) - whole-unit
-   nofralloc transcription bypasses that basin. 1 fn / 260 instructions / 31
-   local labels, .text 0x800CA18C-0x800CA59C (1,040B). Every fn is a
-   nofralloc register-asm function transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue/blr included - the scheduler never
-   runs over asm-function bodies. Dance census clean: 0 xoris 0x8000, 0 lis
-   0x4330, 0 fsubs, 0 lfd/stfd, 0 fctiwz/psq (standing order 22 dissolved
-   per LANE-SPECIFIC CONTEXT, not engaged anyway). No @sda21 reads: this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant
-   (Q55/Q56 correction). The 2 lis@ha/addi@l pairs (__files; lbl_80270350,
-   .rodata size 0x1A8) keep relocs verbatim on named-external char[]
-   (rows 2185/2198; sibling fn_800CA728.c precedent). The 2 crclr cr1eq
-   sites spell crxor 6, 6, 6 (row 2186). No mtctr/bctrl sites; stmw/lmw
-   transcribe. No scheduler fillers (48 00 00 04) in the body (row-2334/
-   2338 wall not hit). Label census scanned all symbol forms (fn_/lbl_/
-   .L_/__files all present; Q5 lesson). All 31 .L_ labels are defined
-   in-unit and spell L + last-5-hex lowercase. */
 
 extern void fn_800C428C(...);
 extern void fn_800C42D8(...);

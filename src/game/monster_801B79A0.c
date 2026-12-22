@@ -1,36 +1,3 @@
-/* game/monster_801B79A0.s whole-unit conversion (FIED-22 wave-30 lane Q105).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. 7 fns / 841 instructions /
-   41 local labels, .text 0x801B7A74-0x801B8798 (3,364B).
-   The unit is dance-bearing across fn_801B7A74 and fn_801B7B5C (aggregate
-   census: 2 xoris 0x8000, 4 lis 0x4330 stack-packs, 4 lfd bias reads
-   lbl_8036B208 x2 / lbl_8036B270 x2, 13 fsubs, 4 fctiwz, 14 stfd (10
-   callee-save + 4 fctiwz stack packs), 14 stack lfd restores). Every
-   dance site is a register op, so
-   standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (gutil_80068550 row 2371 / monster_80135084 row 2370 newest): dance sites
-   transcribe verbatim (lis 0x4330 numeric). The 2 bias words spell
-   named-external double scalars lbl_8036B208 / lbl_8036B270 from the
-   tree-owned sdata2 fragments (data_8036B208.c / data_8036B270.c, strtold.c
-   row 2287 recipe), so this TU emits no .sdata2/.sdata of its own, shifts
-   no pool, needs no home grant. The 81 sda21 sites spell named-external
-   width-typed scalars from symbols.txt (73 lfs floats over lbl_8036B210-
-   B268 owned by data_8036B210.c, 4 lfd doubles lbl_8036B208/270, 4 lwz
-   sbss ints lbl_80367214 x3 / lbl_80367240). The 4 far-global @ha/@l
-   labels (lbl_8027C5A8/lbl_8027C5C8 rodata, lbl_802CA518/lbl_803301A8 bss)
-   keep their @ha/@l relocs verbatim on unsigned char[] externs (rows
-   2185/2198). The one in-TU bl target fn_801B7B5C reads an extern void
-   decl above its asm definition (monster_801181F8.c row-2206 precedent).
-   The 152 bl sites over 33 distinct targets (incl. strcpy, memcpy) read
-   extern void decls. No mtctr/bctrl/bdnz, no jumptables, no nops, no
-   48 00 00 04 scheduler fillers (row-2338 wall not hit); no lwzu/addic/
-   li-immediate-sda21 sites. The 4 crset cr1eq sites spell creqv 6, 6, 6
-   and the 1 crclr cr1eq site spells crxor 6, 6, 6; the 20 psq sites keep
-   numeric quantizers (qr0 -> 0). lmw/stmw frame pairs transcribe verbatim.
-*/
 
 extern void fn_800056CC(...);
 extern void fn_800075D8(...);

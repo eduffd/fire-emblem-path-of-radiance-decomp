@@ -1,24 +1,3 @@
-/* game/monster_8017A860.s whole-unit conversion (FIED-22-Q336 lane).
-   The 3 fns are nofralloc register-asm functions (ptmf.c row-199
-   recipe; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products
-   match by construction. Census: 3 fns (fn_8017A860 0xF0,
-   fn_8017A950 0x60, fn_8017A9B0 0x2C), 95 insns, .text
-   0x8017A860-0x8017A9DC 380B, sliced from game/monster_8017A600.s
-   per the .s header. The unit is dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing
-   order 22 dissolved per the lane context (Q4/Q8/Q48-Q76 precedent
-   chain), not engaged. Row 1665 parked the 3 fns at a
-   byte-range-opaque mask wall; the whole-unit register-asm
-   transcription bypasses it (no mask inference needed). Zero
-   relocations of any kind: 0 sda21 reads, 0 lis@ha/addi@l pairs, 0
-   bl sites, 0 jumptables, 0 labels (label census: only the 3 fn
-   names). Zero stmw/lmw, zero mtctr/bctrl, zero crclr/crset, zero
-   lwzu/psq/addic sites (row-2788 wall check clean), zero 48 00 00
-   04 scheduler fillers (rows 2334/2338 not fired; default flags,
-   no -opt level=0). The TU emits no .sdata2/.sdata of its own. */
 
 asm void fn_8017A860(...) {
     nofralloc

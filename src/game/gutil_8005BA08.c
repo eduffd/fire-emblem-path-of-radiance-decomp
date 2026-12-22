@@ -1,27 +1,3 @@
-/* game/gutil_8005BA08.s whole-unit asm-to-C conversion (FIED-22 wave-71
-   lane Q269). 2 fns fn_8005BA10/fn_8005BB2C, 159 insns, .text
-   0x8005BA10-0x8005BC8C (636B; the 0x8005BA10-0x8005BC8C residual of the
-   gutil_8005B820 band split per rows 459/460), one nofralloc register-asm
-   TU transcribed verbatim in DOL order, prologue/epilogue/blr included
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars). The wave-16
-   naive-C whole-unit flip (row 1452, reverted after the 4-shape budget) is
-   bypassed by verbatim register-asm transcription. Dance-free per census
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd): every
-   instruction is a register op, transcribed verbatim; standing order 22
-   does not fire. The 4 bl sites over 4 out-of-unit targets (strcmp x1,
-   fn_800B2FF4 x1, OSGetTime x1, __div2i x1) read extern void decls
-   (gutil_8005BC8C.c / btlanm_80040844.c precedent). The 3 lis@ha/addi@l
-   pairs read the .bss data:byte array as extern unsigned char
-   lbl_802F04E0[] (gutil_8005C7C8.c precedent, rows 2185/2198). The
-   lis 0x1 / addi -0x8000 numeric pair and the lis 0x8000 site transcribe
-   verbatim (debug_800A6B44.c / gutil_8005BC8C.c precedent). The 1 mtctr +
-   bdnz counted loop transcribes free (row 2236 precedent). Zero sda21,
-   zero crset/crclr, zero stmw/lmw, zero lwzu/psq (the 3 lbzu sites
-   transcribe verbatim), zero scheduler fillers (48 00 00 04 absent;
-   row-2334/2338 peephole wall not hit, -opt level=0 not needed). The TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. All 18 .L_ labels spell L+last-5-hex, collision-free within the
-   unit. splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void strcmp(...);
 extern void fn_800B2FF4(...);

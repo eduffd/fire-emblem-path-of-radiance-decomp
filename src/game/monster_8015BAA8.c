@@ -1,29 +1,3 @@
-/* game/monster_8015BAA8.s whole-unit conversion (wave-3 lane d50-w3a).
-   .text 0x8015BAA8-0x80161AA8, 12 fns / 24576B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c /
-   debug_800A5D1C.c row-2175/2176 precedents) transcribed verbatim from the
-   DOL slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies, so no scheduling or
-   register-allocation product can drift.
-
-   Row 1473's home-contention caution dissolves: the 97 dance lfd reads go
-   through the defined anchor lbl_8036A860 (u8[4]+gap in game/data_8036A860.c)
-   spelled lbl_8036A860+8(r0) -- one R_PPC_EMB_SDA21 addend 8 against the
-   named symbol, byte-identical to the .s offset form (8007B1C4_band.c recipe,
-   row 2167); the dance word at 0x8036A868 is owned by the granted
-   game/fn_80154F1C_nearmiss.c dance literal, so this TU emits no .sdata2 of
-   its own, shifts no pool, and needs no home grant.
-
-   mwcc asm spellings probed against mwcceppc GC/2.7 this lane: every
-   small-data label is declared a SCALAR extern (extern float/short/int/char
-   lbl_XXXX;) so the (r0) operand form emits R_PPC_EMB_SDA21 -- an ARRAY
-   extern emits R_PPC_ADDR16 instead and relinks wrong. The 103 DOL
-   `li rX, lbl@sda21` immediates (mwcc rejects object refs in immediate
-   expressions) are spelled `la rX, lbl`, which emits the same addi encoding
-   behind a whole-word EMB_SDA21 reloc the linker resolves to addi rX, r13/r2.
-   The .bss/.sbss constants (lbl_80367xxx/80368xxx/80330xxx) need no
-   definitions; the .sdata2 constants lbl_8036A870/A880/A888/A88C are defined
-   in game/data_8036A870.c and lbl_8036A860 in game/data_8036A860.c. */
 
 extern void fn_800072B0(...);
 extern void fn_80007358(...);

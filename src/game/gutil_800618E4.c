@@ -1,34 +1,3 @@
-/* game/gutil_800618E4.s whole-unit conversion (FIED-22-Q54 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196/2198/2324/2329 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   4 fns, .text 0x800618E4-0x80063934 8,272B (sliced from game/gutil_8006060C.s;
-   the parent's head/tail slices live in their own TUs). Zero indirect sites
-   (no bctrl/bctr, no jumptables): the 8 mtctr sites drive counted bdnz loops
-   and transcribe free (row 2236 precedent). The 2 dance blocks in
-   fn_80063614 (lis 0x4330 / xoris 0x8000 / stw stack-packs / lfd
-   lbl_80369200 / fsubs, x2 each) are register ops and transcribe verbatim;
-   the bias read lbl_80369200 spells a named-external double (word
-   tree-owned by data_803691A8.c, strtold.c row-2287 recipe), so this TU
-   emits no .sdata2/.sdata of its own and needs no home grant
-   (standing-order-22 dissolution per the Q4/Q8/Q48-Q52 precedent chain,
-   rows 2195/2232/2324/2329). All 194 sda21 sites go named-external: the
-   191 lfs floats (lbl_803691C8/D8/E0/E4/E8/EC/F0/F4/F8), the 1 lwz int
-   (lbl_803691C0) and the 2 lfd doubles (lbl_80369200) typed by load width
-   (rows 2175/2185/2195; monster_801CD3EC.c/80123D1C.c precedents). The 7
-   far-global lis@ha/addi@l pairs (lbl_8026B590 x1, lbl_8026B658 x6) keep
-   their relocs verbatim on array externs (rows 2185/2198). The 212 bl sites
-   go extern void decls: 18 out-of-unit fn_ targets, plus the 5 in-unit bl
-   sites to fn_80062920 x3 / fn_80063614 x2 which declare extern and define
-   asm in the same TU (monster_801CD3EC.c precedent). The 26 psq operands
-   spell numeric quantizers (qr0 -> 0 x18, qr5 -> 5 x8). The 7 mtspr
-   GQR2-GQR5 sites transcribe verbatim (gutil_8006A37C.c precedent); the
-   lone fctiwz (0x80063798) is a register op. All 186 .L_ branch labels
-   become Lxxxxx local labels (last-5-hex; collision-free - every address
-   shares the 0x8006 prefix, so the last five hex digits are unique).
-*/
 
 extern void fn_800062CC(...);
 extern void fn_800062EC(...);

@@ -1,21 +1,3 @@
-/* game/gutil_8006A37C.s whole-unit conversion (lane d50-qp2).
-   .text 0x8006A384-0x8006CA68, 10 fns / 9956B. Every fn is a nofralloc
-   register-asm function (rows 2175/2176/2185 recipe) transcribed verbatim
-   from the DOL slice in written DOL order: prologue, body, epilogue, blr —
-   the scheduler never runs over asm-function bodies.
-
-   119 sda21 reads (114 lfs, 3 lwz, 2 stw) go named-external: the five .sdata2
-   floats (lbl_80369298/9C/A0/A4/A8, defined u8[4] in game/data_80369298.c)
-   are declared SCALAR extern floats read as name(r0) -- the @sda21 suffix is
-   not mwcc inline-asm syntax (row 2185 rule 1); the .sbss words lbl_80367308/30C are extern scalars, no definitions
-   needed (row 2176 rule). The four bctr jumptables (jumptable_80285F54/F78/
-   F9C/FC0), lbl_80285F40 and the two rodata tables (lbl_8026B888/B8AC) are
-   array externs against their tree definitions (data_802832E0_tail.s,
-   data_80267B60_rodata.s) for the lis@ha/addi@l pairs. 6 psq operands spell
-   qr0 numerically (row 2175); .L_XXXX branch labels renamed LXXXX.
-   Intra-unit calls (fn_8006A6C8/A930/B39C/C2A4/C748) extern-declared per
-   row 2175 rule 6. This TU emits no .sdata2, shifts no pool, needs no
-   home grant. */
 
 
 extern void fn_8006049C(...);

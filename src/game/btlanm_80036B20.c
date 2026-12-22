@@ -1,15 +1,3 @@
-/* game/btlanm_80036B20.s whole-unit conversion (FIED-22 wave-63 lane Q235).
-   Registered asm unit (.text 0x80036B20-0x80036E48, 808B, 2 fns, 202 insns,
-   42 local .L_ labels) sliced from game/btlanm_80036998.s; neighbors
-   fn_80036E48/fn_80036EAC already live in their own TUs (rows 511/548).
-   Dance-free per census (0 fsubs, 0 lfd, 0 xoris, 0 lis): every instruction
-   is a register op, transcribed verbatim in DOL order under nofralloc
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars). No sda21
-   reads, no .sdata2 of its own, no lis@ha/addi@l pairs, no lwzu, no
-   scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall not
-   hit). The lone bl site (fn_80016B7C) goes extern void. All 42 local .L_
-   labels defined in-unit, spell L+last-5-hex. The dead bne at 0x80036B58
-   (CR from 0x80036B48 still set) transcribes verbatim. */
 
 extern void fn_80016B7C(...);
 

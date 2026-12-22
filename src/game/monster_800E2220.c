@@ -1,10 +1,3 @@
-/* game/monster_800E2220.s whole-unit asm->C conversion (predicate campaign).
-   2 fn(s): fn_800E2220, fn_800E2370; 275 instructions; 6 local label(s).
-   claim: .text       start:0x800E2220 end:0x800E266C
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void fn_800C8DCC(...);
 extern void fn_800C96F8(...);

@@ -1,26 +1,3 @@
-/* game/gutil_80069F04_res3.s whole-unit conversion (FIED-22 wave-89 lane
-   Q338, COORDINATION row FIED-22-Q338).
-   The single fn is a nofralloc register-asm function (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. 1 fn / 95 instrs / 380B, .text
-   0x8006F398-0x8006F514 (sliced from game/gutil_80069F04.s). Dance-free per
-   census (0 xoris 0x8000 / 0 lis 0x4330 stack-packs / 0 lfd bias reads / 0
-   fsubs), so standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent
-   chain: every register/float op transcribes verbatim. The 4 lfs sda21
-   reads spell named-external float scalars (lbl_803692E0 x2, lbl_803692F0
-   x1, lbl_803692F4 x1; all tree-defined in game/data_80369298.c, plain
-   (r0) form per the gutil_8006F54C.c Q99 sibling precedent), so this TU
-   emits no .sdata2 of its own, shifts no pool and needs no home grant. The
-   12 bl sites over 7 distinct targets go extern void decls. The 1 mtctr
-   drives a bctrl vtable call (row 2236 precedent); the stmw/lmw
-   prologue/epilogue pair transcribes verbatim. Zero lis@ha/addi@l pairs,
-   zero crset/crclr, zero lwzu/psq/addic, zero scheduler fillers, so the
-   default flags apply (no -opt level=0). The 3 local .L_ labels spell
-   L+last-5-hex (L6F434/L6F464/L6F49C); the label census scanned all symbol
-   forms (only fn_/lbl_/.L_ names present).
-*/
 
 extern void fn_80009C0C(...);
 extern void fn_8000A248(...);

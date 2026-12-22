@@ -1,27 +1,3 @@
-/* game/btlanm_80034FF0.s whole-unit conversion (FIED-22 wave-38 lane Q135,
-   COORDINATION row FIED-22-Q135; recipe 83c9b199; rows 2175/2185/2186/2195/
-   2198/2287/2334 exemplars).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. 2 fns, 1,112 instructions,
-   36 labels, .text 0x80034FF0-0x80036150 4,448B. The unit is dance-bearing
-   (24 xoris 0x8000, 5 lis 0x4330 stack-packs, 40 fsubs) but every dance site
-   is a register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain: dance sites transcribe verbatim. The bias/fsubs reads go
-   named-external through the tree-owned sdata2 words lbl_80368E90/E98
-   (u8[8] doubles in game/data_80368E90.c / game/data_80368E98.c, strtold.c
-   row-2287 recipe) - this TU emits no .sdata2/.sdata of its own, shifts no
-   pool, needs no home grant. All 15 sda21 sites go named-external scalars
-   typed from symbols.txt: 10 lfs floats (lbl_80368E88 x8/80368E8C/80368EA0)
-   and 5 lfd doubles (lbl_80368E90 x2/80368E98 x3). The 55 lis@ha/addi@l
-   pairs (lbl_8026A120 x51, lbl_80330EAC x4) keep their @ha/@l relocs
-   verbatim on unsigned char[] array externs (rows 2185/2198). The 64 bl
-   sites go 10 extern decls (9 out-of-unit targets plus in-unit fn_80034FF0
-   defined earlier in this TU). The 40 crset cr1eq spell creqv 6, 6, 6 and
-   the 11 crclr cr1eq spell crxor 6, 6, 6 (row 2186). No filler branches
-   (48 00 00 04), no b-to-blr targets, no lwzu, no bctrl/mtctr/bctr, no
-   psq, no li-immediate sda21 sites. All 36 .L_ branch labels become Lxxxxx
-   local labels (last-5-hex lowercase; collision-free). */
 
 extern void fn_800056CC(...);
 extern void fn_80034068(...);

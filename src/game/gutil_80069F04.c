@@ -1,25 +1,3 @@
-/* game/gutil_80069F04.s whole-unit conversion (FIED-22-Q204 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   1 fn (fn_80069F2C 0x448), 274 instructions, 41 .L_ labels, .text
-   0x80069F2C-0x8006A374 1,096B. The unit is dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing order
-   22 dissolved per the lane context (Q4/Q8/Q48-Q76 precedent chain), not
-   engaged. No sda21 reads, so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. No lis@ha/addi@l pairs, no lwzu,
-   no psq, no crset/crclr, zero mtctr/bctrl/bctr, zero jumptables, zero
-   li-to-label sites, zero 48 00 00 04 scheduler fillers (rows 2334/2338
-   did not fire; default flags, no -opt level=0). The stmw/lmw pair
-   (0x80069F38 / 0x8006A360, r26-r31 save area) transcribes verbatim. The
-   37 bl sites over 6 distinct out-of-unit fn externs plus the self-
-   recursive fn_80069F2C (0x80069F74) go extern void decls (gutil_8005C7C8.c
-   fn_8005E644 self-call precedent). All 41 .L_ branch labels spell L +
-   last-5-hex lowercase (L69f78..L6a360, collision-free: single 0x8006
-   window). Row 818 carve history: the 40B head fn_80069F04 wrapper is
-   already game/fn_80069F04.c; this is the residual registered unit. */
 extern void fn_80060638(...);
 extern void fn_80069F2C(...);
 extern void fn_8006C2A4(...);

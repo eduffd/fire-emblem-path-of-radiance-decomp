@@ -1,18 +1,3 @@
-/* fn_801A06EC (400B, .text 0x801A06EC-0x801A087C) carved from
-   game/monster_801A06EC.s (the single-block residual renamed to this
-   claim). Dual self-lookup: entryA from (arg0&0xFF)-1 and entryB
-   from (arg1&0xFF)-1, both via the fn_801A094C index spelling and
-   each behind its own 0x188 guard (two return-0 stubs). Then the
-   clamp pair per field: s29/s28 are entryB's signed-char 0x19e/0x19f
-   bytes, a29/a28 entryA's; if (s > a) s += arg2 and if (s < a)
-   s -= arg2 (the second compare re-tests the possibly updated s,
-   a28 loading after the first pair). fn_8003816C(entryB, s29, s28)
-   takes signed char params (the extsb at the call is the int->
-   signed-char conversion; the callee stores the bytes and
-   dance-casts them, its r6 stores being the internal 0x4330 float
-   bias, not an arg). lbl_80367110 bit-0 set -> fn_80050C90(entryB),
-   return 0; else the fn_801A16E8 ternary lazy init feeding the
-   fifth argument: fn_80183EAC(entryA, entryB, s29, s28, p), return 1. */
 
 extern int lbl_80367110;
 extern unsigned char lbl_80296FA8[];

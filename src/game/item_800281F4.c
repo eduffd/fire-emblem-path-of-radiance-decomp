@@ -1,12 +1,3 @@
-/* game/item_800281F4.s whole-unit conversion (lane FIED-22-Q351).
-   fn_800281F4 (328B, .text 0x800281F4-0x8002833C) transcribed verbatim
-   from the DOL slice in written DOL order, nofralloc register-asm, with
-   prologue/epilogue/blr included (recipe 83c9b199; rows 2175/2185/2198).
-   Dance-free per census (0 fsubs): no sda21 sites, no .sdata2 emitted.
-   The one lis@ha/addi@l pair reads the .bss 0x578 array extern
-   lbl_80330708 (monster_8018DB10.c precedent, rows 2185/2198); the three
-   bl targets are extern void decls. No stmw/lmw, mtctr/bctrl, crclr/crset,
-   lwzu, psq or addic sites; no scheduler fillers (default flags). */
 
 extern void fn_8001CB64(...);
 extern void fn_80037C20(...);

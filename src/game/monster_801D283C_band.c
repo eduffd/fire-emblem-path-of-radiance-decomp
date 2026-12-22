@@ -1,11 +1,3 @@
-/* game/monster_801D0460.s tail band carve: fn_801D283C..fn_801D2B94
-   (.text 0x801D283C-0x801D2C20, 996B, 6 fns). Dance-free isolate of the
-   dance-bearing unit (standing order 22, row 346): no lis 0x4330 /
-   xoris 0x8000 bias-dance sites in any of the six; the lone sdata2 read
-   (lbl_8036B5E0) spells named-external against the u8[4] definition in
-   game/data_8036B508.c (btlanm_8004C148_band.c precedent). nofralloc
-   register-asm transcription (rows 2175/2185 recipe); crclr cr1eq spells
-   crxor 6,6,6.*/
 
 extern void fn_8000A174(...);
 extern void fn_8000A248(...);

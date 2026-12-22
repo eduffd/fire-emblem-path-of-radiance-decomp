@@ -1,32 +1,3 @@
-/* game/monster_801D2C30_head.s whole-unit asm-to-C conversion (FIED-22
-   wave 78 lane Q294). Per the .s header the unit is carved from the head of
-   game/monster_801D2C30.s (.text 0x801D2C30-0x801D2E40); the fn_801D2E40 +
-   fn_801D2E9C mid slice is monster_801D2C30_mid.c and the tail is
-   monster_801D2C30_tail.cpp (rows 1510/1511). 1 fn fn_801D2C30 528B, 132
-   insns, 14 local labels. Whole-unit nofralloc register-asm transcription
-   verbatim in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the scheduler
-   never runs over the asm-function body. Dance census clean (standing order
-   22 dissolved per the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq -
-   every instruction is a register op, transcribed verbatim. Zero sda21
-   reads and zero lbl_ refs, so the TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 13 bl sites over 12 out-of-unit
-   targets read extern void decls: fn_801C1824, fn_800BE914, fn_800BE800,
-   fn_800BE728, item_id_category (unprototyped; named-fn decl pattern per
-   the acos/AIInitDMA landed precedents), fn_80016BDC, fn_800616A0 x2,
-   fn_80061870, fn_800506E0, fn_800639B4, fn_8006140C, fn_801D2FE4 (all
-   confirmed present in symbols.txt). The 1 mtctr + bctrl vtable call
-   (lwz r12, 0x0(r27) / lwz r12, 0x38(r12) / mtctr r12 / bctrl) transcribes
-   free (row 2236 precedent). The stmw/lmw prologue/epilogue pair (r25-r31
-   at 0x34(r1)) transcribes per autoproc precedent. The dotted clrlwi. and
-   extsh. sites transcribe verbatim. Zero crclr/crset, zero lis@ha/addi@l
-   pairs, zero lwzu/psq/float, zero addic. (Q283 wall check clean), zero
-   scheduler fillers (48 00 00 04 absent; rows 2334/2338 peephole wall not
-   hit, default flags, no -opt level=0). The 14 .L_ labels spell
-   L+last-5-hex, collision-free within the unit; label census: operand
-   vocabulary is only fn_ names, item_id_category and .L_ names (Q5
-   lesson). splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_80016BDC(...);
 extern void fn_800506E0(...);

@@ -1,28 +1,3 @@
-/* game/monster_801CADBC.s whole-unit conversion (FIED-22 wave-90 lane Q342,
-   COORDINATION row FIED-22-Q342).
-   Single fn fn_801CADBC (368B, .text 0x801CADBC-0x801CAF2C, 92 insns),
-   sliced out of game/monster_801CA1DC.s in FIED-21 (row 2156).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction.
-   The unit is dance-free per census (0 fsubs, no xoris 0x8000 / lis 0x4330
-   / lfd sites), so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain: every register/float instruction transcribes verbatim
-   as a register op, no .s band carve. The 1 sda21 lfs float read
-   (lbl_8036B4A8, .sdata2 0x4 data:float, owned by tree band fragment
-   data_8036B3E0.c) spells named-external float typed from symbols.txt in
-   plain (r0) form (monster_801CB280.c precedent on the same word), so this
-   TU emits no .sdata2 of its own, shifts no pool, needs no home grant.
-   The 7 other lfs sites are numeric pointer offsets on r31, verbatim.
-   The 8 bl sites (fn_800C9A60, fn_800DF6DC, fn_800E7B80, fn_800E8BB4,
-   fn_800E8BBC, fn_800E8BF8, fn_800E8FAC, fn_800E903C) go extern void
-   decls. Zero addic. reloc sites (Q283 wall clean), zero ha/l pairs, zero
-   stmw/lmw, zero mtctr/bctrl, zero crclr/crset, zero lwzu/psq, no scheduler
-   fillers (row-2334/2338 b-to-next peephole wall not hit): default flags.
-   All 5 local .L_ labels are defined in-unit and spell L + last-5-hex
-   lower (monster_800D35A4.c spelling). */
 
 extern void fn_800C9A60(...);
 extern void fn_800DF6DC(...);

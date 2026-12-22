@@ -1,29 +1,3 @@
-/* game/monster_8018B934.s whole-unit conversion (FIED-22 wave-33 lane fied22-q114).
-   Every fn is a nofralloc register-asm transcription (ptmf.c row-199 recipe;
-   rows 2175/2185/2195/2198/2287/2329/2334/2338 exemplars) verbatim from the
-   DOL slice in written DOL order, prologue/epilogue included - the scheduler
-   never runs over asm-function bodies. Census: 11 fns, .text
-   0x8018B934-0x8018CB7C 4,680B (residual of the monster_80183F30 band carve,
-   row 862). Dance-bearing register-op-only unit (19 fsubs, 15 xoris 0x8000,
-   10 fctiwz, 13 stfd, 27 lfd = 9 sda21 bias reads + 18 stack restores):
-   standing order 22 dissolves per rows 2195/2232/2324/2329/2332; the 9 bias
-   reads spell lbl_8036ACD8+8(r0) against extern float (the anchor defined
-   u8[4] in data_8036A9A0.c, bias word 0x8036ACE0 owned by the
-   monster_80188DBC_band.c grant; monster_80186080.c/monster_801863F8.c
-   precedent), so this TU emits no .sdata2/.sdata, shifts no pool, needs no
-   home grant. All 23 sda21 sites go named-external width-typed scalars:
-   9 lfd anchor reads, 12 lfs floats (lbl_8036ACE8/ACEC/ACF0/ACF8/AD2C/AD48
-   over data_8036ACE8.c and data_8036AD18.c), 2 lwz ints lbl_80367240
-   (extern int, no definition, row 2176). The 60 lis@ha/addi@l pairs stay
-   verbatim: lbl_80278E24/lbl_80278DE0/lbl_80295A00/A20/80296044/802CA518
-   and jumptable_80295F9C read array externs (rows 2185/2189/2198), the
-   fn_80185078 callback address reads an extern void decl. The lone
-   mtctr/bctr jumptable dispatch (fn_8018BC28) transcribes verbatim. All 68
-   .L_ branch labels become Lxxxxx (last-5-hex lowercase). 109 bl sites over
-   38 distinct targets (36 fn_ + strcmp + strstr) go extern void decls.
-   psq quantizers numeric (qr0 -> 0, 6 psq sites); crset cr1eq spells
-   creqv 6, 6, 6; crclr cr1eq spells crxor 6, 6, 6. Zero li-immediate label
-   sites, zero lwzu, zero stores to labels, zero bctrl. */
 
 extern void fn_800056CC(...);
 extern void fn_8000A388(...);

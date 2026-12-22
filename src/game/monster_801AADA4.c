@@ -1,26 +1,3 @@
-/* game/monster_801AADA4.s whole-unit conversion (FIED-22-Q272 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 2 fns (fn_801AADA4
-   112B, fn_801AAE14 496B), 152 instructions, 7 .L_ labels, .text
-   0x801AADA4-0x801AB004 608B. The unit is dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals), so standing
-   order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain and every
-   register/float instruction transcribes verbatim as a register op.
-   The 3 lfs sda21 reads (lbl_8036AFA0 x1, lbl_8036AFA4 x2) spell
-   named-external float scalars (strtold.c row 2287 recipe; Q55/Q56
-   correction), so this TU emits no .sdata2 of its own, shifts no pool,
-   needs no home grant. The 6 far-global data lis@ha/addi@l pairs
-   (lbl_8027B838 x3, lbl_802972C0 x2, lbl_80331FB8 x1) keep their relocs
-   verbatim on unsigned char[] array externs (rows 2185/2198); the
-   fn-address pair (fn_801ADA50) reads an extern void decl (Q244/Q246
-   precedent). The 19 bl sites (13 distinct out-of-unit targets) read
-   extern void decls. The mtctr r0 + bdnz counted loop transcribes free;
-   zero crclr/crset, zero stmw/lmw, zero lwzu/psq, zero scheduler
-   fillers (48 00 00 04), default flags. All 7 .L_ branch labels spell
-   L + last-5-hex (unique in this 0x801Axxxx range). */
 
 extern void fn_8000C188(...);
 extern void fn_80057A64(...);

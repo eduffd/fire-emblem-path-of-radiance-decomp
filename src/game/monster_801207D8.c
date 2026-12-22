@@ -1,33 +1,3 @@
-/* game/monster_801207D8.s whole-unit conversion (FIED-22-Q190 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   3 fns (fn_801207D8 0xE4 / fn_801208BC 0x370 / fn_80120C2C 0x94), 314
-   instructions, 40 .L_ labels, .text 0x801207D8-0x80120CC0 1,256B (sliced
-   from game/monster_8011DCDC.s). The unit is dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing order 22
-   dissolved per the lane context (Q4/Q8/Q48-Q76 precedent chain), not
-   engaged. The 10 sda21 sites are all (r0) form, typed by load/store width
-   per symbols.txt and read named-external (dtk auto bands own the
-   definitions, row 2175 recipe; the lfs float lbl_8036A248 per row 2287 /
-   Q55/Q56 named-external-scalar correction): lbl_80367A5C lwz int,
-   lbl_8036A248 lfs float, lbl_80367A58 lhz/sth short x3 pairs,
-   lbl_80367240 lwz int, lbl_80367110 lwz int - so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 3
-   lis@ha/addi@l pairs keep their relocs verbatim: jumptable_80290110 /
-   jumptable_802900BC (char[] array externs, payload tree-owned in
-   data_8028F2D0.s, btlanm_8003A1E0.c precedent) and lbl_8032FE24 (char[]
-   .bss byte buffer, data:byte vocabulary). The 2 mtctr/bctr sites drive
-   real jumptables and transcribe free; the 10 bl sites over 10 distinct
-   externs (all out-of-unit) go extern void decls. The stmw/lmw pair (r27),
-   extsb x7 (incl. extsb. record form), and. record form and rlwinm./neg/
-   or/srwi/ori register ops transcribe verbatim. Zero lwzu, zero li-to-
-   label sites, zero 48 00 00 04 scheduler fillers (rows 2334/2338 did not
-   fire; default flags, no -opt level=0). All 40 .L_ branch labels spell L
-   + last-5-hex lowercase (L20820..L20cac, collision-free: single 0x8012____
-   window). */
 
 extern void fn_8000C188(...);
 extern void fn_80010428(...);

@@ -1,18 +1,3 @@
-/* game/item_800213D0.s whole-unit conversion (FIED-22 lane Q20).
-   Three fns (fn_800213D0 0x1378B, fn_80022748 0x88B, fn_800227D0 0x28B;
-   5,160B total) become nofralloc register-asm functions (ptmf.c row-199
-   recipe; rows 2175/2185/2195 exemplars) transcribed verbatim from the DOL
-   slice in written order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so the products match by
-   construction. Census-verified dance-free: zero xoris/lis 0x4330/fsubs/
-   lfd/stfd/psq sites, so no bias literals and no pool shifts. Zero indirect
-   sites (no bctrl/bctr/mtctr, no jumptables). The sixteen lis@ha/addi@l
-   pairs address lbl_802B14E4 (.bss object 0x18D80B, 0x280 stride) and keep
-   their relocs verbatim on an array extern (row 2185; monster_800F2E70.c
-   externs the same symbol). The one bl (fn_80022DAC) reads an extern void
-   decl. Every other memory site is a bare register+displacement op with no
-   symbol and no reloc, transcribed as-is.
-*/
 
 extern void fn_80022DAC(...);
 

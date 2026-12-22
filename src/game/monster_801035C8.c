@@ -1,24 +1,3 @@
-/* game/monster_801035C8.s whole-unit conversion (FIED-22 wave-88 lane Q334).
-   1 fn / 384B .text 0x801035C8-0x80103748 + .ctors 0x80267AD4-0x80267AD8
-   (4B) emitted through __declspec(section ".ctors") with the explicit cast
-   (Q260/Q265/Q300/Q314 precedent gutil_80073E70.c, same shape: asm fn
-   defined in the same TU, sinit line casts it). monster_handler_table_install
-   is the one non-fn_-named global asm fn and keeps that exact symbol name.
-   The fn is a nofralloc register-asm function (ptmf.c row-199 recipe; rows
-   2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the DOL
-   slice in written DOL order, prologue/epilogue/blr included - the scheduler
-   never runs over asm-function bodies, so scheduling/register-allocation
-   products match by construction. The unit is dance-free per census (0 fsubs,
-   0 float ops, no 48 00 00 04 fillers), so standing order 22 does not fire
-   and no extra_cflags are needed. The 22 sbss sda21 labels (lbl_80367920..
-   lbl_803679BC, data:4byte) spell extern int scalars with plain (r0) stores;
-   the 8 li-immediate sites (lbl_8036792C/934/93C/944/94C/954/95C/9B4) spell
-   la rX, LBL (row 2185; monster_801181F8.c lbl_80367A40 extern int
-   precedent). The 19 lis@ha/addi@l pairs read extern unsigned char[] arrays
-   verbatim (rows 2185/2198). The stmw r14/lmw r14 0x8(r1) frame pair
-   transcribes free. Zero bl sites, zero mtctr/bctrl, zero lwzu/psq/addic,
-   zero scheduler fillers. This TU emits no .sdata2/.sdata of its own.
-*/
 
 extern unsigned char lbl_8028459C[];
 extern unsigned char lbl_802845E8[];

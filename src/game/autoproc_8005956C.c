@@ -1,10 +1,3 @@
-/* game/autoproc_8005956C.s whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): fn_8005956C; 281 instructions; 0 local label(s).
-   claim: .text       start:0x8005956C end:0x800599D0
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);

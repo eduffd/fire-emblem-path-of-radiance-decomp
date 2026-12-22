@@ -1,10 +1,3 @@
-/* game/item_80019804.s whole-unit asm->C conversion (predicate campaign).
-   6 fn(s): fn_80019804, fn_8001980C, fn_800199E8, fn_800199F8, fn_80019C80, item_id_category; 361 instructions; 21 local label(s).
-   claim: .text       start:0x80019804 end:0x80019DA8
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void fn_8000A274(...);
 extern void fn_801475FC(...);

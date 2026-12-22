@@ -1,26 +1,3 @@
-/* game/monster_801137AC.s whole-unit conversion (wave lane d50-qg).
-   .text 0x80113930-0x80116604, 18 fns / 11220B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c /
-   debug_800A5D1C.c row-2175/2176 precedents, monster_8015BAA8.c row-2185
-   exemplar) transcribed verbatim from the DOL slice in written DOL order:
-   prologue, body, epilogue, blr -- the scheduler never runs over
-   asm-function bodies, so no scheduling or register-allocation product can
-   drift.
-
-   The 52 sda21 small-data reads go named-external: the nine .sdata2 float
-   words lbl_8036A184/18C/1BC/1C0/1C4/1C8/1CC/1D0/1D4 are defined in the
-   landed band fragment game/data_8036A180.c, and the two .sbss words
-   lbl_80367240/lbl_80368278 need no definitions (row 2176 rule), so this TU
-   emits no .sdata2, shifts no pool, and needs no home grant. The 160
-   lbl_80273DF8@ha/@l pairs (game/data_80267B60_rodata.s band) transcribe
-   verbatim on an array extern (row 2185 rule). The two real bctr
-   jumptables jumptable_8028F71C (12 entries) and jumptable_8028F74C
-   (8 entries) resolve named-external through their landed owner
-   game/data_8028F2D0.s, spelled on array externs (row 2185 rule,
-   monster_800CF3E0_a1.c precedent); the other 27 mtctr sites are r12
-   vtable chains and transcribe free. There are no crset/crclr sites and
-   no symbol immediates. The 30 psq sites spell the quantizer numerically
-   (qr0 rejected, row 2185).*/
 
 
 extern void fn_80025624(void);

@@ -1,27 +1,3 @@
-/* game/monster_800DF7A0.s whole-unit conversion (FIED-22 wave-62 lane Q233,
-   COORDINATION row FIED-22-Q233).
-   The lone fn fn_800DF7A0 is a nofralloc register-asm function (ptmf.c row-199
-   recipe; recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order (.text
-   0x800DF7A0-0x800DFAE0, 832B, 208 instrs), prologue/epilogue/blr included -
-   the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   dance-free (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330, 0 lfd - no float
-   instructions at all), so every site is a register op transcribed verbatim;
-   standing order 22 does not bite here. The 1 mtctr/bctrl vtable call site
-   (0x800DFA4C-0x800DFA50) transcribes free (autoproc_80056B0C.c / row-2236
-   precedent). The 2 data labels read named-external char[] through verbatim
-   lis@ha/addi@l pairs (lbl_80271A30 .rodata string table, lbl_8028DFC8 .data
-   family word; fn_800DF724.c / monster_800DF724.cpp precedent); zero sda21
-   sites, so this TU emits no .sdata2/.sdata of its own and shifts no pool.
-   The 32 bl sites over 9 distinct out-of-unit targets read 9 extern void
-   decls. The 4 .L_ branch labels
-   become Lxxxxx local labels (last-5-hex; every address shares the 0x800D
-   prefix, so the last five hex digits are unique). No b-to-next-instruction
-   scheduler fillers (48 00 00 04) in the census, so no extra_cflags
-   (gutil_800618E4.c default-flags precedent; the row-2334/2338 peephole wall
-   does not apply).
-*/
 
 extern void fn_800C8DCC(...);
 extern void fn_800C93EC(...);

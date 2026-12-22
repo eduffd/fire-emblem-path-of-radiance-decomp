@@ -1,27 +1,3 @@
-/* game/monster_80104E58.s whole-unit conversion (FIED-22 wave-56 lane Q209).
-   3 fns / 1,052B .text 0x80104E68-0x80105284 (fn_80104E68 348B 0x15C,
-   fn_80104FC4 352B 0x160, fn_80105124 352B 0x160) -- the SJIS-key cache
-   lookup family parked naive-C at rows 251-254 (scheduler walls), bypassed
-   by whole-unit nofralloc register-asm transcription (ptmf.c row-199
-   recipe; 83c9b199 / rows 2175/2185/2186/2195/2198 exemplars): every fn
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included, so the scheduler never runs over asm-function bodies. Dance
-   census: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330, 0 lfs/lfd -- dance-free
-   pool; standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain.
-   The 3 lwz lbl_803679C0@sda21(r0) cache-pointer reads spell named-external
-   int scalars (.sbss data:4byte words typed int by width, map_8002F770.c
-   lbl_80367240 precedent). The 3 li r5, lbl_80366E80@sda21 immediates spell
-   la r5, lbl_80366E80 (row 2185; the .sdata word typed int by width,
-   gutil_80073E70.c lbl_80366DF8 precedent). The 6 u16_less_than_halfword
-   address lis@ha/addi@l pairs read an extern void decl verbatim
-   (gutil_80073E70.c fn_8001C5F8 precedent); the 6 bl sites (fn_801053E4 x3,
-   fn_80105474 x3) go extern void decls. The 3 record-form clrlwi. sites
-   transcribe verbatim; the stmw/lmw save pairs transcribe free. No filler
-   branches (48 00 00 04), no b-to-next sites, no bctrl/mtctr/bctr, no
-   jumptables, no lwzu, no psq -- the row-2334/2338 mwcc -O4 peephole
-   filler-drop risk is absent and no extra_cflags are needed. All 33 .L_
-   branch labels become Lxxxxx full-address local labels. The TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. */
 
 extern void fn_801053E4(...);
 extern void fn_80105474(...);

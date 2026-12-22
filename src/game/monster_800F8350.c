@@ -1,37 +1,3 @@
-/* game/monster_800F8350.s whole-unit conversion (wave-16 lane fied22-q59,
-   COORDINATION row FIED-22-Q59).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (1 xoris 0x8000, 1 lis 0x4330 stack-pack, 1 fsubs, 1 fdivs, all in
-   fn_800F8780) but every dance site is a register op, so standing order 22
-   dissolves per the Q4/Q8/Q48-Q56 precedent chain (monster_802016EC row
-   2334 newest): dance sites transcribe verbatim. The lfd dance-bias read
-   (lbl_8036A0A8, sdata2 double 0x4330000000000000) and the lfs divisor read
-   (lbl_8036A0A0, sdata2 float 65536.0) spell named-external double/float
-   scalars from the tree-owned words (data_8036A0A8.c / data_8036A078.c,
-   strtold.c row 2287 recipe); this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant.
-   The 21 lwz lbl_803678F4 + 12 lwz lbl_803678F8 + 2 stb lbl_803678F0 sda21
-   sites go named-external scalars typed from symbols.txt (store-only stays
-   scalar by width, row 2175); the (r0) base passes through and the linker's
-   R_PPC_EMB_SDA21 resolves the anchor (sdata2-to-r2 vs sbss-to-r13, row
-   2330 decode). The 4 far-global lis@ha/addi@l array labels (lbl_8032B3C0 /
-   lbl_802CA518 / lbl_802EF4C8 / lbl_802EF4E0) keep their relocs verbatim on
-   array externs (rows 2185/2198). The 3 fn_800FB5C8/FB548/FB494
-   lis@ha/addi@l address pairs read extern void decls (fn_80119738
-   precedent); the 66 bl targets (39 fn_ symbols, 1 in-unit fn_800F9178
-   reading the same-TU asm definition) go extern void decls.
-   Zero indirect sites (no mtctr/bctr/bctrl/bdnz), zero cr sites, zero psq
-   quantizers, zero lwzu, zero b-to-next scheduler fillers (48 00 00 04
-   census 0 - no extra_cflags needed, gutil_800618E4/monster_80188FAC
-   pattern); the 4 stmw/4 lmw frame pairs, the lbzx/lhzx/lhax indexed loads,
-   extsb./extsh./rlwinm./clrlwi./subf. dots and clrlslwi/extrwi pass
-   through verbatim. The 120 .L_ labels become last-5-hex locals,
-   collision-free verified (unit range 0x800F8390-0x800F9924).
-*/
 
 extern void fn_8000CEE4(...);
 extern void fn_8000D354(...);

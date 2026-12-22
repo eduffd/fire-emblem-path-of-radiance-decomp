@@ -1,24 +1,3 @@
-/* game/monster_800F7E9C.s whole-unit conversion (FIED-22 wave-57 lane Q211).
-   3 fns / 1,032B .text 0x800F7F00-0x800F8308 (fn_800F7F00 348B 0x15C,
-   fn_800F805C 348B 0x15C, fn_800F81B8 336B 0x150) -- the naive-C twins +
-   residual parked at rows 2009/2010 (wall-B allocator coloring), bypassed
-   by whole-unit nofralloc register-asm transcription (ptmf.c row-199
-   recipe; 83c9b199 / rows 2175/2185/2186/2195/2198 exemplars): every fn
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included, so the scheduler never runs over asm-function bodies. Dance
-   census: 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330, 0 lfs/lfd -- dance-free
-   pool; standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain.
-   The 3 lbl_802CA518 lis@ha/addi@l pairs transcribe verbatim through an
-   extern unsigned char lbl_802CA518[] array decl (83c9b199 same-symbol
-   precedent); the 9 bl sites (fn_800FE84C / fn_800F7A60 / fn_800F773C,
-   x3 each) go extern void decls. The 24 extsb sites (3 record-form
-   extsb.) transcribe verbatim; the 3 stwu / 6 stb / 6 stw / stmw+lmw save
-   pairs transcribe free. No filler branches (48 00 00 04), no b-to-next
-   sites, no bctrl/mtctr/bctr, no jumptables, no lwzu, no psq, no @sda21
-   -- the row-2334/2338 mwcc -O4 peephole filler-drop risk is absent and
-   no extra_cflags are needed. All 21 .L_ branch labels become L800FXXXX
-   full-address local labels. The TU emits no .sdata/.sdata2 of its own,
-   shifts no pool, needs no home grant. */
 
 extern void fn_800F773C(...);
 extern void fn_800F7A60(...);

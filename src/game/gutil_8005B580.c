@@ -1,14 +1,3 @@
-/* game/gutil_8005B580.s whole-unit conversion (lane FIED-22-Q317).
-   .text 0x8005B580-0x8005B73C, 1 fn fn_8005B580 (444B, 111 insns): a
-   nofralloc register-asm function transcribed verbatim from the DOL slice
-   in written DOL order (recipe 83c9b199). Dance-free census (0 fsubs):
-   every register instruction transcribed as-is. The two lis@ha/addi@l
-   pairs read extern unsigned char arrays lbl_802F03A8 (.bss) and
-   lbl_8026B308 (.rodata) (rows 2185/2198); the out-of-unit bl targets
-   (fn_8000D2BC, fn_8001B91C x2, fn_8001B894 x3, strcmp) are extern void
-   decls, strcmp unprototyped (Q251/Q253/Q263). stmw/lmw pair and the
-   mtctr/bdnz loop transcribe free. Zero sda21, zero scheduler fillers,
-   zero addic. reloc sites; the TU emits no .sdata/.sdata2 of its own. */
 
 extern void fn_8000D2BC(...);
 extern void fn_8001B894(...);

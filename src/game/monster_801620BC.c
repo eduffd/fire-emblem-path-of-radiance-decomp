@@ -1,31 +1,3 @@
-/* game/monster_801620BC.s whole-unit conversion (wave-12 lane fied22-q42).
-   The unit is one straight-line nofralloc register-asm function (ptmf.c
-   row-199 recipe; rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Zero
-   branches, zero indirect sites (no bctrl/mtctr/bctr, no jumptables), zero
-   float instructions (dance census clean: no xoris 0x8000 / lis 0x4330 /
-   lfd / fsubs): 1105 instructions = 4420B/4 exactly (867 li + 176 bl + 25
-   addi + 16 stw + 16 lwz + stwu/mflr/mtlr/lis/blr). Phase-1 is 162
-   fn_80163214 calls, each taking one distinct .sbss part label; phase-2 is
-   14 fn_80163200 calls through 14 stack out-buffers whose results store to
-   lbl_803680C0 and the lbl_80330CE8 root in r31. The row-1693 wall class
-   (bss-root-pointer group-store addressing) applied to semantic-C spellings
-   only; verbatim register-asm transcription reproduces the DOL's
-   group-granular addi r5,r31,G / stw off(r5) form directly (lesson 8;
-   Q34/Q35/Q1 precedents). The 163 li-immediate sda21 reads spell la rX, LBL
-   (row 2185; scalar extern emits the whole-word EMB_SDA21 the MW linker
-   resolves to addi rX, r13); the lone stw r0, lbl_803680C0@sda21(r0) drops
-   the suffix to a named-external int scalar (rows 2175/2176; monster_8007DAC4.c
-   stw r0, lbl_803674D4(r0) precedent); the lbl_80330CE8 lis@ha/addi@l
-   root-pointer pair reads verbatim on the .bss array extern (symbols.txt
-   data:4byte, size 0x30). The 4B .ctors entry leaves the asm domain for the
-   __declspec(section ".ctors") TInitFunc idiom with the explicit (TInitFunc)
-   cast the unprototyped asm designator needs (monster_801B1C64.c:238
-   precedent; bare assignment is an illegal implicit conversion).
-   All other labels read named-external through dtk's auto bands.
-*/
 
 extern void fn_80163200(...);
 extern void fn_80163214(...);

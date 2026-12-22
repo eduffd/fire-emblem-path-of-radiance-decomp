@@ -1,24 +1,3 @@
-/* game/monster_80178778.s whole-unit conversion (FIED-22 lane Q264).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2186/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-free (0
-   fsubs census): every register/float instruction transcribes as written.
-   The 4 mtctr r12/bctrl sites are computed function-pointer (vtable) calls
-   with no table payload and transcribe as written (row 2236;
-   monster_80170058.c precedent). The 4 crclr cr1eq sites spell
-   crxor 6, 6, 6 (row 2186). The 4 sda21 lfs reads (lbl_8036AB80 x2,
-   lbl_8036AB6C x2) go named-external float scalars; the .sdata2 words are
-   defined in the landed fragment game/data_8036A9A0.c (u8[4] anchors), so
-   this TU emits no .sdata2 of its own and shifts no pool. The 6
-   lis@ha/addi@l pairs read lbl_80278080 (.rodata, tree-owned band) x5 and
-   lbl_803200AC (.bss, needs no definitions) x1 as named-external unsigned
-   char arrays (rows 2185/2198). The 20 bl sites over 11 out-of-unit
-   targets read extern void decls; fn_800C3E54 resolves to the landed
-   game/monster_800C3E54.c function. Zero scheduler filler branches
-   (default flags, no -opt level=0).
-*/
 
 extern void fn_80009C0C(...);
 extern void fn_8000A174(...);

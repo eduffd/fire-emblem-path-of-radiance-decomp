@@ -1,19 +1,3 @@
-/* game/render_80007870.s carve: fn_80007898 + fn_80007B04 + fn_80008B94
-   (.text 0x80007898-0x80008C24, 5,004B). Dance-free head band of the
-   dance-bearing unit (standing order 22, row 346): the two dance cores
-   fn_80008C24/fn_80009728 carry the (float)(int) cast expansion (lis 0x4330
-   stack-pack + xoris 0x8000 + lfd bias words lbl_80368BC0/B88 + fsubs) and
-   stay .s; this band reads no bias word. nofralloc register-asm
-   transcription (rows 2175/2185 recipe): every fn verbatim from the DOL
-   slice in written order, prologue/epilogue/blr included, so the scheduler
-   never runs over asm-function bodies. The 13 mtctr / 12 bctrl / 1 bctr
-   indirect sites transcribe verbatim (rows 2236/2245 precedent); crclr
-   cr1eq spells crxor 6, 6, 6 (landed-bank form). lbl_80367140 (sbss 4byte)
-   and the eight sdata2 floats lbl_80368B94/98/BA0/BA4/BA8/BAC/BB0/BB4 read
-   named-external width-typed scalars (row 2175); lbl_80267C70,
-   lbl_802837B0 and jumptable_802837C4 keep their lis@ha/addi@l pairs
-   verbatim on array externs (rows 2185/2198; the jumptable char-array
-   spelling follows monster_8011DCDC.c). */
 
 extern void GXClearVtxDesc(...);
 extern void GXGetScissor(...);

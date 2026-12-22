@@ -1,29 +1,3 @@
-/* game/monster_800C7414.s whole-unit conversion (FIED-22 wave 60 lane Q224).
-   2 fns fn_800C7414 (328B) + fn_800C755C (604B), .text 0x800C7414-0x800C77B8
-   (932B, 233 insns, 21 local labels, sliced from game/monster_800C6008.s) --
-   whole-unit nofralloc register-asm transcription verbatim in written DOL
-   order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance census clean (standing order 22 dissolved per
-   the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals -- no dance sites at all.
-   The 6 sda21 sites strip @sda21 and spell named-external scalars typed from
-   symbols.txt: lbl_803682A4 x4 (3 lwz reads + 1 stw write; the same .sbss
-   word debug_800A5D1C.c reads named-external) and lbl_8036C4CC/lbl_8036C4C8
-   (1 lwz read each, tree-owned .sbss2 words), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 17
-   lis@ha/addi@l pairs (lbl_80320BC8 x6, lbl_8028D788, lbl_8028D91C/D958/
-   D994/D9D0 x2 each, lbl_8028DA0C, lbl_802702A8) keep their relocs verbatim
-   on unsigned char[] array externs (rows 2185/2198). The 1 crclr cr1eq site
-   spells crxor 6, 6, 6 (row 2186/2195). The 2 extsb reads and the 1 stb
-   store op transcribe verbatim. The 64 bl sites over 23 distinct out-of-unit
-   targets read extern void decls. Zero indirect sites (no bctrl/bctr/mtctr,
-   no jumptables), zero li-immediate sda21 sites, zero lwzu, zero psq, zero
-   48 00 00 04 scheduler fillers (rows 2334/2338 wall not hit; default
-   flags, no -opt level=0). All 21 local .L_ branch labels spell L+full-
-   address (Q215 autoproc_80055C74.c / Q212 precedent); label census scanned
-   all symbol forms (only fn_/lbl_/.L_ present, no __files-form externs;
-   Q5 lesson). */
 
 extern void fn_8005BA08(...);
 extern void fn_8006DA98(...);

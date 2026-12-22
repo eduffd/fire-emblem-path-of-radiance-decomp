@@ -1,25 +1,3 @@
-/* game/item_8001DDE8.s whole-unit conversion (FIED-22-Q154 lane,
-   COORDINATION row FIED-22-Q154).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars; recipe 83c9b199) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Census:
-   5 fns, 630 instructions, 47 labels, .text 0x8001DDE8-0x8001E7C0 (2,520B),
-   dance-free (0 float ops of any kind: 0 xoris 0x8000, 0 lis 0x4330,
-   0 fsubs/fadds/fmuls/fdivs/fctiwz/lfd/lfs/stfs/psq), so standing order
-   22 does not fire and this TU emits no .sdata2/.sdata of its own. Zero
-   sda21 sites. The 63 lis@ha/addi@l pairs over lbl_80268820 (.rodata) and
-   the 2 pairs over jumptable_80284470/jumptable_802844A0 (.data, payload
-   tree-owned in game/data_802832E0_head2.s) keep relocs verbatim on array
-   externs (rows 2185/2198). The 46 bl sites: 36 strcmp + 10 fn_8000E0E4
-   read unprototyped extern void decls. The 2 mtctr/bctr jumptable
-   dispatches transcribe free (row 2236 precedent). Zero filler branches
-   (48 00 00 04), zero b-to-next, zero b-to-blr, zero lwzu, zero
-   crset/crclr/psq/mtspr/bctrl, so default flags (no extra_cflags). All 47
-   .L_ labels are in-unit and spell L_8001xxxx; label census scanned every
-   operand identifier: vocabulary is only fn_/lbl_/jumptable_/.L_ names
-   plus strcmp, no __files-form externs. */
 
 extern void fn_8000E0E4(...);
 extern void strcmp(...);

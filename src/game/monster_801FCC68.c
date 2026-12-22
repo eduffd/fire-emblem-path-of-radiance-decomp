@@ -1,28 +1,3 @@
-/* game/monster_801FCC68.s whole-unit conversion (FIED-22-Q124 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 2 fns, 858
-   instructions, 50 .L_ labels, .text 0x801FCCA0-0x801FDA08 3,432B
-   (fn_801FCCA0 0x714B + fn_801FD3B4 0x654B). The unit is dance-bearing
-   (5 xoris 0x8000, 10 lis 0x4330 stack-packs, 23 fsubs / 9 fadds / 25
-   fmuls / 2 fdivs / 11 fmr) but every dance site is a register op, so
-   standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent chain
-   (Q118 btlanm_80040844.c row 2458): dance sites transcribe verbatim,
-   no .s band carve-out. All 65 sda21 reads dissolve to named-external
-   scalars typed from symbols.txt (54 lfs float, 10 lfd double -
-   lbl_8036BAF8 x4 / lbl_8036BB40 x6, 1 lwz lbl_80368418 int; Q59/Q75
-   data:4byte->int, data:float->float, data:double->double): the 23
-   sdata2 words are owned by game/data_8036BAC8.c, the sbss word by the
-   dtk auto band (fn_801FCC44/fn_801FDE64/801FDA08_band precedent); this
-   TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. Zero filler branches (48 00 00 04), zero crset/crclr, zero
-   bctrl, zero lwzu, zero @ha/@l pairs, zero li-lbl immediates; the 24
-   psq qr0 quantizers spell numeric 0 (Q118 precedent); 3 mtctr / 3 bdnz
-   transcribe free. All 50 .L_ branch labels spell L + last-5-hex (unique
-   in this 0x801Fxxxx range). The 56 bl sites (17 distinct targets:
-   libc atan/cos/sin plus 14 tree fns) read extern void decls. */
 
 extern void atan(...);
 extern void cos(...);

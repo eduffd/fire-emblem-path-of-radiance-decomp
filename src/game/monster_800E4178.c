@@ -1,25 +1,3 @@
-/* game/monster_800E4178.s whole-unit asm-to-C conversion (FIED-22 wave-72
-   lane Q270). 3 fns fn_800E4178/fn_800E41B0/fn_800E4330, 156 insns, .text
-   0x800E4178-0x800E43E8 (624B; the 0x800E4178-0x800E43E8 slice of the
-   monster_800C40F4 band per the .s header), one nofralloc register-asm TU
-   transcribed verbatim in DOL order, prologue/epilogue/blr included
-   (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars). Dance-free
-   per census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd):
-   every instruction is a register op, transcribed verbatim; standing order
-   22 does not fire. The 7 mtctr r12/bctrl vtable call sites transcribe
-   free (row 2236; autoproc_80056B0C.c precedent). The 4 bl sites over 2
-   out-of-unit targets (fn_800DF6A8 x3, fn_800C93EC x1) read extern void
-   decls. The 1 lis@ha/addi@l pair reads the .rodata object lbl_80271FC0
-   (size 0x120, defined in game/data_80267B60_rodata.s) as extern unsigned
-   char lbl_80271FC0[] (monster_800E45D8.c precedent, rows 2185/2198). The
-   redundant beq pair at 0x800E422C/0x800E4230 (second beq and its li r3
-   arm unreachable; asm bodies get no peephole pass) transcribes verbatim.
-   Zero sda21, zero crset/crclr, zero stmw/lmw, zero lwzu/psq/float, zero
-   scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole wall not
-   hit, -opt level=0 not needed). The TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. All 15 .L_ labels spell
-   L+last-5-hex, collision-free within the unit. splits.txt + configure.py
-   rename .s->.c, ranges untouched. */
 
 extern void fn_800C93EC(...);
 extern void fn_800DF6A8(...);

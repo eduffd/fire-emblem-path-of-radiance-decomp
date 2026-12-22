@@ -1,17 +1,3 @@
-/* game/monster_800C388C.s whole-unit conversion (FIED-22 wave-96 lane Q367).
-   1 fn fn_800C388C, 280B .text 0x800C388C-0x800C39A4 (70 insns, 12 .L_
-   labels) -- whole-unit nofralloc register-asm transcription verbatim in
-   written DOL order, prologue/epilogue/blr included (recipe 83c9b199;
-   rows 2175/2185/2186/2195/2198 exemplars; sibling fn_800C39A4.c already C),
-   so the scheduler never runs over the asm-function body. Dance-free per
-   census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals, 0 psq): every instruction is a register op, standing order 22
-   dissolves per the lane brief (Q4/Q8/Q48-Q76 chain). The 1 mtctr + 1 bdnz
-   loop site transcribes free (no bctrl, row 2175 precedent); the 1 bl site
-   (fn_80019E04) reads an extern void decl. Zero sda21 sites, zero
-   lis@ha/addi@l pairs, zero stmw/lmw, zero crclr/crset, zero lwzu/psq/
-   addic, zero scheduler fillers (default flags). The 12 .L_ labels spell
-   L+last-5-hex (L38B8..L398C). */
 
 extern void fn_80019E04(...);
 

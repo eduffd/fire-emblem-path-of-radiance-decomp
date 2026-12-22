@@ -1,25 +1,3 @@
-/* game/monster_801E2620.s whole-unit conversion (wave-13 lane fied22-q47).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2198 exemplars; 83c9b199 whole-unit recipe) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction. Dance-free
-   unit (standing order 22 census: no xoris 0x8000, no lis 0x4330 stack-pack,
-   no lfd bias-literal, no fsubs/fadds - zero FP ops), so the whole 3,060B
-   claim converts as one TU. Zero indirect sites (no bctrl/bctr, no
-   jumptables): the 3 mtctr sites drive counted bdnz loops and transcribe free
-   (row 2236 precedent). The 2 crclr cr1eq sites (fn_801E2F9C/fn_801E3118,
-   the varargs-call CR clear) spell crxor 6, 6, 6 (btlanm_8004C148.c
-   precedent). The sda21 read lbl_80367110(r0) (fn_801E3118 bit test) and the
-   li-immediate site lbl_803682F0@sda21 (fn_801E31C8 -> la r3, lbl_803682F0)
-   spell named-external int scalars typed from symbols.txt (rows 2175/2185;
-   the whole-word EMB_SDA21 form resolves to addi rX, r13 at link). The
-   far-global lis/addi @ha/@l labels (lbl_8027E980/lbl_80331FB8/
-   lbl_80299DE8) keep their @ha/@l relocs verbatim on array externs. The
-   in-unit bl targets (fn_801E2620/fn_801E3014) read extern void decls defined
-   later in this TU (83c9b199 precedent). This TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant.
-*/
 
 extern void CARDGetSerialNo(...);
 extern void OSGetFontEncode(...);

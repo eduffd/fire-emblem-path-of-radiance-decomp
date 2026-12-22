@@ -1,9 +1,3 @@
-/* src/game/fn_800FE904.c whole-unit asm->C conversion.
-   6 fn(s): fn_800FE904, fn_800FEC0C, fn_800FEC9C, fn_800FEFD4, fn_800FF0D4, fn_800FF178; 634 instructions.
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 extern void fn_80017318(...);
 extern void fn_8001D500(...);
 extern void fn_8001DD54(...);

@@ -1,18 +1,3 @@
-/* game/monster_800E4F30.s whole-unit conversion (wave-97 lane FIED-22-Q371).
-   The unit is two nofralloc register-asm functions (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from
-   the DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/
-   register-allocation products match by construction. Dance census clean
-   (0 fsubs, no xoris 0x8000 / lis 0x4330 / lfd bias): the 4 sda21 lfs reads
-   (lbl_80369F5C x1, lbl_80369F60 x1, lbl_80369F3C x2, .sdata2 data:float)
-   spell named-external float scalars in plain (r0) form (row 2287 strtold.c
-   recipe; monster_800E574C_band.c precedent), so this TU emits no .sdata2
-   of its own. The 3 bl sites read extern void decls. Zero lis@ha/addi@l
-   pairs, zero stmw/lmw, zero mtctr/bctrl, zero crclr/crset, zero
-   lwzu/psq/addic, zero scheduler fillers: default flags, no -opt level=0.
-   Zero addic. reloc sites (row 2788/Q283 wall clean).
-*/
 
 extern void fn_80060F70(...);
 extern void fn_8006135C(...);

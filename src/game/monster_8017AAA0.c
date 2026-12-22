@@ -1,22 +1,3 @@
-/* game/monster_8017AAA0.s whole-unit conversion (wave-6 lane d50-w6b).
-   .text 0x8017AAA0-0x8017DF4C, 41 fns / 13484B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8015BAA8.c /
-   monster_80154C04.c row-2185/2195 precedents) transcribed verbatim from the
-   DOL slice in written DOL order: prologue, body, epilogue, blr -- the
-   scheduler never runs over asm-function bodies, so no scheduling or
-   register-allocation product can drift.
-
-   Small-data spellings (rows 2185/2189): every small-data label is declared
-   a SCALAR extern (extern float/double/int lbl_XXXX;) so the (r0) operand
-   form emits R_PPC_EMB_SDA21 -- an ARRAY extern emits R_PPC_ADDR16 instead
-   and relinks wrong. The 25 sdata2 float/double constants are defined in
-   game/data_8036A9A0.c; the two sbss words lbl_80367110/lbl_80367240 need no
-   definitions. The ten lis/addi @ha/@l labels (rodata strings and vtable
-   arrays in game/data_80267B60_rodata.s and game/data_8028F2D0.s, two bss
-   words) keep verbatim lis@ha/addi@l spellings behind ARRAY externs.
-   The 33 indirect sites are all mtctr/bctrl computed function-pointer
-   (vtable) calls with no jumptable payload and transcribe as written
-   (wave-3d row-2188 proof). */
 
 
 extern void OSGetTick(...);

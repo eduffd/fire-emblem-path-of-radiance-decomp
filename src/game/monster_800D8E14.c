@@ -1,26 +1,3 @@
-/* game/monster_800D8E14.s whole-unit conversion (FIED-22 wave-6 lane fied22-q17).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean: zero xoris
-   0x8000 / lis 0x4330 / lfd / fsubs sites, so no bias-literal dance; the 6 lfs
-   reads (3 pointer-offset 0x24/0x28/0x2c(r4), 3 sda21 named-external floats
-   lbl_80369E34/E58/E5C) and the 1 fmr are register ops and transcribe verbatim.
-   The 15 mtctr r12 / bctrl computed function-pointer (vtable) sites carry no
-   jumptable payload and transcribe as written (wave-3d proof, row 2188). The
-   61 lbl_802711B0@ha/@l lis/addi pairs keep their relocs verbatim on one array
-   extern (owner game/data_80267B60_rodata.s; row 2185 rule). sda21 scalars
-   spell named-external width-typed (row 2175 rule): lbl_80368278 int (lwz+stw);
-   the ten .sbss 4byte words (lbl_80367898..lbl_80367BA0) stw-stored and
-   address-taken - the 10 'li r6, LBL@sda21' sites spell 'la r6, LBL' on the
-   scalar extern (row 2185 form, the MW linker resolves the addi r0 base to
-   r13); the two .sbss 1byte labels lbl_803678BC/BF stb-stored spell int
-   (monster_801181F8.c lbl_803679F4 precedent); the three .sdata2 floats read
-   named-external (lbl_80369E34 owned by game/data_80369E08.c, lbl_80369E58/E5C
-   by game/data_80369E58.c per splits.txt). This TU emits no .sdata/.sdata2/
-   .data of its own, shifts no pool, needs no home grant.
-*/
 
 extern void fn_80040844(...);
 extern void fn_8004084C(...);

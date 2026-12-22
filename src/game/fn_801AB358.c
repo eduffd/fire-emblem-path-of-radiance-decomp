@@ -1,10 +1,3 @@
-/* fn_801AB358 (492B, .text 0x801AB358-0x801AB544) carved from
-   game/monster_801AADA4.s. Mirror unpack of fn_801AB004: flags cleared
-   first, 6 field reads + 3 byte copies + 15 inverted-bit guards (or-in
-   the mask when the global bit is clear), final q9e1 clear. The 0x801AB454
-   guard reads q9d0 (0x9d bit 0) per main.dol - the sliced listing's 0x9e
-   there is a one-word transcription error. Char bitfields pack MSB-first:
-   declaration order within a byte runs high-to-low. */
 
 struct G {
     unsigned char pad0[0x9c];

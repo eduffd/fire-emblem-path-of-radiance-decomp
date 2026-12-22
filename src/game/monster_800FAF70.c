@@ -1,36 +1,3 @@
-/* game/monster_800FAF70.s whole-unit conversion (FIED-22 wave-99 lane
-   Q379; recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars;
-   monster_800F9E90.c sibling precedent on the same lbl_803678F8/
-   lbl_803678F4 lwz sda21 labels and the lbl_8032B3C0 array extern;
-   monster_800832C0.c precedent on the char-typed stb sda21 store).
-   1 fn, 65 instructions, 8 .L labels, .text 0x800FAF70-0x800FB074 260B
-   (sliced from game/monster_800FAC6C.s; row 1481 w20b carve landed 3 of
-   6 fns of the band and left this residual .s). The fn is a nofralloc
-   register-asm function transcribed verbatim from the DOL slice in written
-   DOL order, prologue/epilogue/blr included - the scheduler never runs
-   over asm-function bodies, so scheduling/register-allocation products
-   match by construction. Dance census clean (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias reads): standing order 22
-   dissolves per the Q4/Q8/Q48-Q76 chain and every instruction is a
-   verbatim register op. The 3 sda21 sites go named-external: the 2 lwz
-   word reads (lbl_803678F8 x1, lbl_803678F4 x2, .sbss data:4byte) spell
-   int scalars with @sda21 dropped and (r0) kept (Q55/Q56 correction; row
-   2176: .sbss words need no tree definitions), and the lbl_803678F0 stb
-   store (.sbss data:byte) spells extern char typed by width (Q59/Q75;
-   monster_800832C0.c lbl_803674B8 precedent) - the TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The
-   lbl_8032B3C0 site keeps its relocs verbatim on extern unsigned char[]
-   (rows 2185/2198): the lis@ha operand and the stb @l store
-   (lbl_8032B3C0@l(r3)) transcribe as written. The 2 bl sites (fn_8003C634,
-   fn_8003C5EC, both out-of-unit) read extern void decls. All 8 .L_ branch
-   labels become last-5-hex locals (LFAFB0..LFB058), collision-free and
-   each defined exactly once. Zero stmw/lmw, zero mtctr/bctrl, zero
-   crset/crclr, zero lwzu/psq, zero addic. reloc sites (row 2788/Q283 wall
-   clean), zero scheduler fillers - the row-2334/2338 mwcc -O4 peephole
-   filler-drop risk is absent (default flags, no -opt level=0). Label
-   census scanned every operand identifier (Q5 lesson): vocabulary is only
-   fn_/lbl_ names plus local .L_, no __files-form or jumptable externs.
-   splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_8003C5EC(...);
 extern void fn_8003C634(...);

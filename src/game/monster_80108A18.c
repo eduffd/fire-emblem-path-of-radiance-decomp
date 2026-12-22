@@ -1,24 +1,3 @@
-/* game/monster_80108A18.s whole-unit conversion (wave-33 lane Q115).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies. The 48 sda21 sites go
-   named-external width-typed scalars: 11 lfd sites read lbl_8036A120/128
-   (extern double, defined u8[8] in game/data_8036A120.c / data_8036A128.c),
-   20 lfs sites read lbl_8036A110/114/118/11C/130/134/138/13C (extern
-   float, defined in game/data_8036A110.c / data_8036A130.c), and 17
-   lwz/stw sites read lbl_80367110/240/79D8/79DC (extern int; .sbss words need
-   no definition, row 2176), so this TU emits no .sdata2, shifts no pool, needs
-   no home grant. The dance sites (7 xoris 0x8000 / 10 lis 0x4330
-   stack-pack / 17 fsubs) transcribe verbatim as register ops (standing
-   order 22 dissolved for this pool per LANE-SPECIFIC CONTEXT). The 8 bctr
-   jumptable dispatches (jumptable_8028F40C-F540, owners game/data_8028F2D0.s)
-   keep their lis@ha/addi@l + lwzx + mtctr + bctr spelling on array externs
-   (row 2185, monster_800C15A8.c precedent); the 5 bctrl sites are r12
-   vtable chains and transcribe free. The 6 psq_st/psq_l quantizers spell
-   numerically (qr0 rejected, row 2175). No symbol-immediate li sites, no
-   @sda21+disp forms, no lwzu, no scheduler fillers in the slice.
-*/
 
 extern void fn_800067BC(...);
 extern void fn_80009B80(...);

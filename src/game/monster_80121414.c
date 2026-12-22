@@ -1,35 +1,3 @@
-/* game/monster_80121414.s whole-unit conversion (FIED-22-Q196 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Census: 5 fns
-   (fn_80121414 0x90 / fn_801214A4 0x18C / fn_80121630 0x124 /
-   fn_80121754 0x58 / fn_801217AC 0x108), 296 instructions, 18 .L_
-   labels, .text 0x80121414-0x801218B4 1,184B. The unit is dance-free
-   (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals); standing order 22 dissolved per the lane context
-   (Q4/Q8/Q48-Q76 precedent chain), not engaged. The 4 sda21 sites
-   (lbl_80367110 lwz x2, lbl_8036A278 lfs x2) are all (r0) form: the
-   sbss word spells int per symbols.txt data:4byte and the sdata2 word
-   spells float per symbols.txt data:float (row 2287 strtold recipe;
-   the Q55/Q56 named-external-scalar correction), both read
-   named-external (dtk auto bands own the definitions; lbl_8036A278 is
-   owned by data_8036A268.c), so this TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. The 17 lis@ha/addi@l
-   pairs (lbl_8032BDE8 x14, lbl_80330708, lbl_80274D20, lbl_80290250)
-   keep their relocs verbatim on unsigned char[] array externs (Q193
-   lbl_8027BC88 precedent). The 1 crclr cr1eq spells crxor 6, 6, 6
-   (row 2186). The 2 mtctr sites transcribe verbatim: fn_80121414 is a
-   bdnz counted loop, fn_80121754 a bctrl indirect call (row 2280
-   precedent). The 16 bl sites over 10 distinct externs (9 fn_* plus
-   sprintf) go extern void decls (sprintf per monster_8018DB10.c
-   precedent). The 1 extsb. and 2 mr. record sites transcribe verbatim
-   (btlanm_80047B00.c precedents). Zero lwzu, zero li-to-label sites,
-   zero 48 00 00 04 scheduler fillers (rows 2334/2338 did not fire;
-   default flags, no -opt level=0). All 18 .L_ branch labels spell L +
-   last-5-hex (L21434..L2189c, collision-free: single 0x8012____
-   window). */
 
 
 extern void fn_8000CAA0(...);

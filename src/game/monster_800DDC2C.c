@@ -1,25 +1,3 @@
-/* game/monster_800DDC2C.s whole-unit conversion (wave-10 lane fied22-q36).
-   6 fns, .text 0x800DDC2C-0x800DE99C (3,440B), sliced from game/
-   monster_800DC5AC.s; fn_800DE99C/fn_800DE9FC already live in their own C
-   TUs. Every fn is a nofralloc register-asm function (ptmf.c row-199
-   recipe; rows 2175/2176/2185/2189/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   Standing-order-22 dance census is clean: no xoris 0x8000, no lis 0x4330
-   stack-pack, no lfd bias literals, no fsubs; the three clrlwi/cmplwi
-   0x8000 sign checks (0x800DE07C/0x800DE3E4/0x800DE608) are integer ops
-   on bl results and transcribe verbatim, and the three clrlwi. 24 bool
-   checks (0x800DE38C/0x800DE3D0/0x800DE47C) likewise. Zero indirect
-   sites (no bctr/mtctr/bctrl, no jumptables). Zero @sda21 sites and zero
-   li-immediate label sites: all 48 label refs are 24 lis@ha/addi@l pairs
-   on 3 named externs - lbl_80271860 (rodata string table, defined in
-   game/data_80267B60_rodata.s), lbl_8028DFA8 (.data vtable object,
-   defined in game/data_8028D40C.s), __files (char[] per game/
-   800CA018_band.c precedent) - so this TU emits no .sdata/.sdata2/.data
-   of its own, shifts no pool, needs no home grant. The 3 crclr cr1eq
-   sites (0x800DE434/0x800DE7A8/0x800DE88C) spell crxor 6, 6, 6.
-*/
 
 extern void fn_800056CC(...);
 extern void fn_8005C144(...);

@@ -1,31 +1,3 @@
-/* game/monster_800F9E90.s whole-unit conversion (lane FIED-22-Q238).
-   All three fns are nofralloc register-asm functions transcribed verbatim
-   from the DOL slice in written DOL order (recipe 83c9b199; rows
-   2175/2185/2195/2198), prologue/epilogue/blr included. Dance-free per
-   census (0 fsubs; no xoris 0x8000, no lis 0x4330 stack-packs, no lfd
-   bias-literal sites), so every instruction is a verbatim register op and
-   the TU emits no .sdata2/.sdata of its own, shifts no pool, needs no home
-   grant. The 6 sda21 references over 2 labels (lbl_803678F8 x3,
-   lbl_803678F4 x3, all lwz reads) go named-external width-typed int scalars
-   with @sda21 dropped and (r0) kept (Q55/Q56 correction;
-   render_80007370.c precedent on the same .sbss data:4byte class; row 2176:
-   .sbss words need no tree definitions). The 10 lis@ha/addi@l pairs on data
-   labels (lbl_8032B3C0 x7, lbl_802EF4C8 x3) keep their relocs verbatim on
-   unsigned char[] array externs; the 3 fn-address pairs (fn_800FB5C8 x1,
-   fn_800FB548 x1, fn_800FB494 x1) read extern void decls (recipe 83c9b199
-   precedent). The 8 bl sites over 7 distinct out-of-unit targets read extern
-   void decls; no bl target lands in-unit. extsb x4, extsh x2, rlwinm. x4,
-   clrlwi. x3, subf. x2, neg x2, stwu x3, cmplwi/cmpwi/cmpw and the add/addi/
-   li/lis/lbz/lha/lhz/stb/stw/lwz/mr/mflr/mtlr/rlwinm/branch/blr forms
-   transcribe verbatim. All 13 local .L_ labels become last-5-hex locals
-   (LF9F80..LFA190), collision-free, every branch target defined exactly
-   once. Zero mtctr/
-   bctrl, zero crset/crclr, zero lwzu, zero psq, zero 48 00 00 04 scheduler
-   fillers in source (rows 2334/2338 wall not hit; default flags, no -opt
-   level=0 -- relink byte-exact confirms). Label census scanned every
-   operand identifier (Q5 lesson): vocabulary is only fn_/lbl_ plus local
-   .L_ and register/immediate names, no __files-form externs.
-*/
 
 extern void fn_8000CEE4(...);
 extern void fn_80016BDC(...);

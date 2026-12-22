@@ -1,32 +1,3 @@
-/* game/monster_800B47F0.s whole-unit conversion (FIED-22 wave 82 lane Q311).
-   1 fn fn_800B47F0 (0x1D8), 472B, 118 insns, 4 .L_ labels, .text
-   0x800B47F0-0x800B49C8 (sliced from game/monster_800AD24C.s per the .s
-   header; the sibling slice fn_800B49C8 is a separate TU; splits.txt +
-   configure.py rename .s->.c, one TU, range untouched). Whole-unit
-   nofralloc register-asm transcription verbatim in written DOL order,
-   prologue included (recipe 83c9b199; rows 2175/2185/2186/2195/2198
-   exemplars), so the scheduler never runs over asm-function bodies.
-   Dance census clean (standing order 22 dissolved per the lane brief,
-   Q4/Q8/Q48-Q76 precedent chain): 0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals - dance-free, every instruction
-   transcribed verbatim as a register op. Zero sda21 reads, zero
-   crclr/crset, zero mtctr/bctrl, zero lwzu/psq/addic/float, zero
-   scheduler fillers (48 00 00 04 absent; rows 2334/2338 peephole wall
-   not fired, default flags, no -opt level=0). Zero addic. reloc sites
-   (row 2788/Q283 wall check clean). The 3 lis@ha/addi@l pairs: the
-   lbl_80312BD0 pair (.bss size:0x450) keeps its relocs verbatim on an
-   unsigned char array extern (rows 2185/2198); the fn-address pairs
-   fn_800B33FC x1 / fn_800B2DE4 x1 read extern void decls (Q244/Q246
-   precedent; Q306 monster_800E88A8.c same shape). The 5 bl sites over
-   3 out-of-unit targets (fn_80258D74 x2, fn_80258D94 x2, OSYieldThread
-   x1) go extern void decls (OS-family unprototyped). The stmw
-   r27, 0xc(r1) prologue has no matching lmw in this fn (restore
-   sequence is per-DOL) and transcribes exactly as listed; the fn is an
-   OSYieldThread loop ending in b LB4814 - no epilogue/blr in the DOL,
-   transcribed exactly. Row 884 wave-7 honest negative (8 naive-C
-   variants, decode complete) is bypassed by this whole-unit mechanism.
-   All 4 .L_ labels defined in-unit -> L+last-5-hex.
-*/
 extern void fn_800B2DE4(...);
 extern void fn_800B33FC(...);
 extern void fn_80258D74(...);

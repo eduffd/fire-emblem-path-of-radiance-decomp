@@ -1,10 +1,3 @@
-/* game/btlanm_80050BCC.s whole-unit asm->C conversion (predicate campaign).
-   6 fn(s): fn_80050C50, fn_80050C90, fn_80050E14, fn_80050E80, fn_80050F64, fn_80051328; 570 instructions; 31 local label(s).
-   claim: .text       start:0x80050C50 end:0x80051538
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void DCFlushRange(...);
 extern void GXGetTexBufferSize(...);

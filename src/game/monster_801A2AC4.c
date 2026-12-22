@@ -1,22 +1,3 @@
-/* game/monster_801A2AC4.s whole-unit conversion (lane fied22-q229).
-   .text 0x801A2AC4-0x801A2E3C, 4 fns / 888B (fn_801A2AC4 0x16C /
-   fn_801A2C30 0x90 / fn_801A2CC0 0x6C / fn_801A2D2C 0x110; sizes per
-   symbols.txt). Every fn is a nofralloc register-asm function (ptmf.c
-   row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order: prologue, body,
-   epilogue, blr -- the scheduler never runs over asm-function bodies.
-   222 instructions (= 888/4), 5 .L_ branch labels dropping the
-   dot-underscore (family form L801A2CF8, btlanm_8004FE98.c precedent),
-   zero float ops (dance-free per census; standing order 22 dissolves per
-   LANE-SPECIFIC CONTEXT), zero mtctr/bctrl/bctr, zero jumptables, zero
-   psq. The 2 crclr cr1eq sites spell crxor 6,6,6. The lone sda21 read
-   (fn_801A2CC0 at 0x801A2CD0, lbz r3, lbl_80367289@sda21(r0)) goes
-   named-external as a scalar extern (row-2287 recipe; Q55/Q56 dissolution;
-   monster_801181F8.c spells the same symbol the same way). The lis@ha/
-   addi@l pairs spell verbatim on the array externs lbl_8027B368 (.rodata),
-   lbl_80297118 (.data), lbl_802EF4C8 (.bss), lbl_80330EAC (.bss); all 33 bl
-   sites spell bare fn symbols. The TU emits no .sdata/.sdata2 of its own,
-   shifts no pool, needs no home grant. */
 
 extern void fn_800056CC(...);
 extern void fn_8000D3EC(...);

@@ -1,33 +1,3 @@
-/* game/monster_8013FC68.s whole-unit asm-to-C conversion (FIED-22 wave-73
-   lane Q275). 4 fns fn_8013FC68/fn_8013FCE0/fn_8013FDA0/fn_8013FE0C, 150
-   insns, 11 .L_ labels, .text 0x8013FC68-0x8013FEC0 (600B; residual slice of
-   the monster_8013F3C4.s carve per the .s header - bands A-D are separate
-   .c TUs), one nofralloc register-asm TU transcribed verbatim in written DOL
-   order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars; Q243 monster_800C9400.c sibling
-   precedent on the same fprintf(__files+0xa0, ...) call family). Dance-free
-   per census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias
-   literals, 0 psq): every instruction is a register op, transcribed verbatim;
-   standing order 22 dissolves per the lane context (Q4/Q8/Q48-Q76 chain).
-   The 1 sda21 lbz read lbl_80367AD8 (.sbss data:byte word) dissolves to a
-   named-external char scalar in plain (r0) form, typed by load width (row
-   2176; Q243 lbl_80366E40/E41 precedent), so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, needs no home grant. The 1 crclr cr1eq site
-   (fprintf setup) spells crxor 6,6,6 (row 2186). The 3 mtctr r12 + bctrl
-   vtable call sites transcribe free (row 2236; autoproc precedent). The
-   stmw r26/lmw r26 pair keeps the natural prologue/epilogue order. The 10 bl
-   sites over 9 out-of-unit targets (fn_800C428C x2, fn_800C42D8, fprintf,
-   fn_8022CF78, fn_8000A258, fn_80009B98, fn_80009B8C, fn_80009B80,
-   fn_8000A248) read extern void decls; fprintf keeps the established
-   `extern int fprintf(void* arg0, const char* arg1, ...)` spelling. The 2
-   lis@ha/addi@l pairs keep their relocs verbatim: __files on extern char[]
-   (Q5 lesson; fn_800C9874.c/monster_800C9400.c precedent) and lbl_80276A80
-   (.rodata data:string) on extern unsigned char[] (rows 2185/2198). Zero
-   lwzu, zero scheduler fillers (48 00 00 04 absent; row-2334/2338 peephole
-   wall not hit, default flags, no -opt level=0). All 11 .L_ labels spell
-   L+last-5-hex, collision-free within the unit. splits.txt + configure.py
-   rename .s->.c, ranges untouched.
-*/
 
 extern char __files[];
 extern char lbl_80367AD8;

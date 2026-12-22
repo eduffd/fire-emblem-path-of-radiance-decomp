@@ -1,34 +1,3 @@
-/* game/monster_802016EC.s whole-unit conversion (wave-15 lane fied22-q56,
-   COORDINATION row FIED-22-Q56).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. The unit is dance-bearing
-   (12 xoris 0x8000, 8 lis 0x4330 stack-pack, 59 fsubs) but every dance
-   site is a register op, so standing order 22 dissolves per the Q4/Q8/
-   Q48-Q52 precedent chain (monster_801CD3EC row 2332 newest): dance sites
-   transcribe verbatim. The 12 lfd dance-bias reads (lbl_8036BBF0 x6 /
-   lbl_8036BC00 x6, sdata2 doubles) spell named-external double scalars
-   from tree-owned sdata2 words (strtold.c row 2287 recipe); this TU emits
-   no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 8 bctrl virtual-call sites (mtctr r12) and the 2 mtctr counted-loop
-   sites (bdnz) transcribe free (f07e36f4: 87 vtable bctrl sites; row 2236
-   precedent). The lone crclr cr1eq spells crxor 6, 6, 6. The 145 lfs + 70
-   lfsx float reads and the lwz-read sda21/sbss words (lbl_8036BBD0 /
-   lbl_80368448 typed int from symbols.txt) go named-external scalars; the
-   three lis@ha/addi@l array labels (lbl_80366F10 / lbl_802820B8 /
-   lbl_80282258) keep their @ha/@l relocs verbatim on array externs (rows
-   2185/2198). The 2 lwzx indexed loads pass through verbatim. All other
-   labels read named-external through dtk's auto bands.
-   This TU carries per-unit extra_cflags ["-opt","level=0"] (configure.py;
-   fn_800A3278.c level=1 precedent): mwcc -O4 peepholes the asm body - the
-   16 b-to-next-instruction scheduler fillers (48 00 00 04) are dropped and
-   3 b-to-blr sites (0x802023A0/C8/F4 -> .L_8020241C) rewritten to blr,
-   shrinking the unit 64B and shifting rodata -0x40 so every @ha/@l operand
-   drifts; level=0 passes the body verbatim (measured: level=4 even with
-   nocse/nopeep still peepholes).
-*/
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);

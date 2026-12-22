@@ -1,33 +1,3 @@
-/* game/monster_801DF600.s whole-unit conversion (FIED-22 wave 79 lane Q301).
-   1 fn fn_801DF960, 492B, 123 insns, 19 local labels, .text
-   0x801DF960-0x801DFB4C (sliced from game/monster_801DE3C4.s per the .s
-   header; the sibling slices fn_801DF600.c/fn_801DF7C8.c/fn_801DFB4C.c are
-   separate TUs carved per rows 1993-1998; splits.txt + configure.py rename
-   .s->.c, ranges untouched). Whole-unit nofralloc register-asm transcription
-   verbatim in written DOL order, prologue/epilogue/blr included (recipe
-   83c9b199; rows 2175/2185/2186/2195/2198 exemplars), so the scheduler
-   never runs over asm-function bodies. Dance census clean (standing order
-   22 dissolved per the lane brief, Q4/Q8/Q48-Q76 precedent chain): 0 fsubs,
-   0 xoris 0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals -
-   integer-only unit, no dance sites, no .s band carve. The lone sda21 site
-   lwz r0, lbl_803682F0@sda21(r0) spells the named-external int scalar plain
-   lbl_803682F0(r0) (.sbss data:4byte per symbols.txt; rows 2175/2176,
-   monster_801E0114.c Q11 precedent), so this TU emits no .sdata2/.sdata of
-   its own, shifts no pool, needs no home grant. The mtctr/bdnz counted loop
-   transcribes free (row 2236 precedent); the dead loop counter r6 (rows
-   1999-2002 qwen3x/3y park: bdnz + scratch-order levers exhausted at 484B
-   vs DOL 492B, dead-counter DCE wall) transcribes verbatim in DOL order.
-   The 8 subis magic-check sites (0x5359/0x2005, the card-magic chain of the
-   sibling fn_801DF600.c) transcribe verbatim (row 2328 Q45 precedent;
-   btlanm_80040844.c landed). The dotted clrlwi. record form transcribes
-   verbatim (monster_801E0114.c Q11 precedent). The lone bl site
-   fn_8000C070 reads an extern void decl (83c9b199 recipe). Zero crclr/crset,
-   zero lis@ha/addi@l pairs, zero stmw/lmw, zero lwzu/psq/float, zero
-   addic. (Q283 wall check clean), zero scheduler fillers (48 00 00 04
-   absent; rows 2334/2338 peephole wall not hit, default flags, no -opt
-   level=0). The 19 .L_ labels spell L+last-5-hex, collision-free within the
-   unit; label census: operand vocabulary is only fn_/lbl_/.L_ names (Q5
-   lesson). */
 
 extern void fn_8000C070(...);
 extern int lbl_803682F0;

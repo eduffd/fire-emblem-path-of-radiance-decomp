@@ -1,28 +1,3 @@
-/* game/gutil_80072CB0.s whole-unit asm-to-C conversion (lane FIED-22-Q280).
-   .text 0x80072F28-0x80073164, 2 fns fn_80072F28 (0x114) / fn_8007303C
-   (0x128), 572B (0x23C), 143 insns, 20 .L_ labels - the residual slice of
-   the gutil_80072408.s carve per the .s header (the fn_80072CB0..fn_80072ED4
-   and fn_80073164/fn_80073188 slices are separate .c TUs). Both fns are
-   nofralloc register-asm functions (ptmf.c row-199 recipe; monster_801181F8.c
-   exemplar 83c9b199) transcribed verbatim in written DOL order,
-   prologue/epilogue/blr included. Dance-free per census (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every
-   instruction is a register op, transcribed verbatim; standing order 22
-   dissolves per the lane context (Q4/Q8/Q48-Q76 chain), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. The 1 sda21
-   lwz int read lbl_80367240 (.sbss data:4byte) dissolves to a named-external
-   int scalar in plain (r0) form (autoproc_80056B0C.c precedent; Q240/Q244/
-   Q271), typed by load width. The 3 lis@ha/addi@l pairs keep their relocs
-   verbatim on array externs (rows 2185/2198): lbl_8026BE40 x1 (.rodata) and
-   lbl_80311D50 x2 (.bss data:2byte), both extern unsigned char[]. The 17 bl
-   sites over 5 out-of-unit targets (fn_8000C070 x13, fn_8000E0E4 x1,
-   fn_800EB74C x1, CARDProbeEx x1 unprototyped per Q251/Q253/Q263 CARD/strcmp
-   precedent, fn_800EB774 x1) read extern void decls. Zero crclr/crset, zero
-   mtctr/bctrl, zero stmw/lmw, zero lwzu/psq/float, zero scheduler fillers
-   (48 00 00 04 absent; row-2334/2338 peephole wall not hit, default flags,
-   no -opt level=0). Label census: only fn_/lbl_/.L_/CARDProbeEx names; all
-   20 .L_ labels spell L+last-5-hex, collision-free within the unit.
-   splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void CARDProbeEx(...);
 extern void fn_8000C070(...);

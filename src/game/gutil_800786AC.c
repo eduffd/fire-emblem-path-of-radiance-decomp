@@ -1,29 +1,3 @@
-/* game/gutil_800786AC.s whole-unit conversion (FIED-22 wave-73 lane Q276).
-   5 fns fn_800786AC/fn_800787A0/fn_800787CC/fn_800787F8/fn_80078810,
-   600B .text 0x800786AC-0x80078904 (150 insns, 10 .L_ labels) --
-   whole-unit nofralloc register-asm transcription verbatim in written DOL
-   order, prologue/epilogue/blr included (recipe 83c9b199; rows
-   2175/2185/2186/2195/2198 exemplars), so the scheduler never runs over
-   asm-function bodies. Dance-free per census (0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals, 0 psq): every instruction
-   is a register op, standing order 22 dissolves per the lane brief
-   (Q4/Q8/Q48-Q76 chain). The 11 lis@ha/addi@l pairs keep their relocs
-   verbatim on extern unsigned char[] externs: lbl_802EF4C8 (.bss 0x18) x7,
-   lbl_802EF4E0 (.bss 0x7D8) x2, lbl_8026C0B8 (.rodata 0x578) x2 (rows
-   2185/2198); the 2 lwz lbl_802EF4E0@l(r3) reads keep the @l reloc
-   verbatim. The fn_800786AC/fn_80078810 no-op xor pairs (xor rX, rX, r4
-   against the r4=0 mask register -- the unknown guard idiom row 1678 parked
-   fn_80078810 on in naive C) transcribe verbatim in DOL order; whole-unit
-   register-asm transcription bypasses the guess. The 10 bl sites over 6
-   out-of-unit targets (fn_80037BBC x2, fn_8001CB64 x2, fn_8009339C x2,
-   fn_8000E0E4 x2, fn_8002BEFC x1, fn_8002C034 x1) read extern void decls.
-   fn_800787F8 is a leaf (no stwu prologue; nofralloc leaf precedent
-   monster_8018DB10.c fn_80190020). Zero sda21, zero crset/crclr, zero
-   mtctr/bctrl, zero stmw/lmw, zero lwzu, zero scheduler fillers (default
-   flags, no -opt level=0). All 10 .L_ labels spell L+last-5-hex,
-   collision-free within the unit. The TU emits no .sdata2/.sdata of its
-   own, shifts no pool, needs no home grant. splits.txt + configure.py
-   rename .s->.c, ranges untouched. */
 
 extern void fn_8000E0E4(...);
 extern void fn_8001CB64(...);

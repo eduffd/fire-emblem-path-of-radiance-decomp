@@ -1,33 +1,3 @@
-/* game/monster_801EEDB4.s whole-unit conversion (FIED-22 wave-14 lane fied22-q49).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2185/2186/2195/2198/2287/2327 exemplars) transcribed verbatim
-   from the DOL slice in written DOL order, prologue/epilogue/blr included -
-   the scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census (standing order
-   22, row 346): the single dance site (fn_801F0718: lis 0x4330 / stw
-   stack-pack / lfd bias lbl_8036B7D8 / 2 fsubs / fdivs) is register ops;
-   standing order 22 dissolves per the Q4/Q8/Q48 precedent (rows 2195/2327,
-   monster_80130950 newest): the bias read spells a named-external double
-   from the tree-owned word lbl_8036B7D8 (u8[8] in game/data_8036B7A0.c,
-   0x4330000000000000; strtold.c row-2287 recipe), so this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. No xoris
-   sites: the ori/oris 0x8000/0xf0/0x4001/0xe400/0x104 sites are integer
-   flag-and-bits ORs on lwz/stw struct fields, register ops, verbatim.
-   The 8 sda21 reads (7 lfs floats lbl_8036B7B8/C8 x2/CC/D0/D4 x2 + the 1
-   lfd double) go named-external scalars typed from symbols.txt (sibling
-   monster_801ED940.c row-2272, same B7xx neighborhood). The 53 far-global
-   lis@ha/addi@l pairs (lbl_8027F26C x48, lbl_80330EAC x3, lbl_8027F250 x1,
-   lbl_8027F25C x1) keep their relocs verbatim on array externs (rows
-   2185/2198). Zero indirect sites (no bctr/bctrl/mtctr, no jumptables),
-   no lwzu, no li-immediate sda21, no cr sites. stmw/lmw frame pair,
-   extsb./mr./clrlwi./addic. dots, negative immediates, clrlslwi/mulli/
-   lwzx/addis transcribe verbatim; the 12 psq quantizers spell numeric.
-   The 2 in-unit bl fn_801EF39C sites read an extern void decl with the
-   same-TU asm definition (row-199/reference fn_80119738 precedent); the
-   63 out-of-unit fn targets plus strlen x23 and strncpy x1 (358 bl total)
-   go extern void decls. 50 .L_ labels become last-5-hex locals,
-   collision-free verified.
-*/
 
 extern void fn_8000C188(...);
 extern void fn_80040844(...);

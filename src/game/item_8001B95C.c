@@ -1,27 +1,3 @@
-/* game/item_8001B95C.s whole-unit asm-to-C conversion (FIED-22 wave-65 lane Q242,
-   COORDINATION row FIED-22-Q242).
-   4 fns (fn_8001B964 120B / fn_8001B9DC 24B / fn_8001B9F4 548B / fn_8001BC18 68B),
-   190 insns, .text 0x8001B964-0x8001BC5C (760B; sliced from game/item_80019FC4.s
-   .text 0x8001B95C-0x8001DD04, neighbor slices fn_8001B95C/fn_8001BC5C live in
-   their own TUs), one nofralloc register-asm TU transcribed verbatim in DOL
-   order (recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars).
-   Dance-free census (0 xoris 0x8000 / 0 lis 0x4330 stack-packs / 0 lfd bias reads
-   / 0 fsubs), so standing order 22 dissolves per the Q4/Q8/Q48-Q76 precedent
-   chain: every register op transcribes verbatim. The 11 sda21 lwz reads (10 in
-   fn_8001B9F4: lbl_80368D34/D38/D3C/D40/D44/D48/D4C/D50/D54/D58; 1 in
-   fn_8001BC18: lbl_80368D30) target tree-owned .sdata2 u8[4] words in
-   game/data_80368C88.c and spell named-external int scalars in plain (r0) form
-   (autoproc_80056B0C Q129 precedent, typed by load width), so this TU emits no
-   .sdata2 of its own, shifts no pool and needs no home grant. The 4 lis@ha/
-   addi@l pairs (lbl_802842A4, lbl_803206EC x2, jumptable_802842D0) transcribe
-   verbatim through array externs; the jumptable dispatch (slwi/lwzx/mtctr/bctr)
-   transcribes free. The 4 bl sites go 3 extern void decls (fn_800C4588,
-   fn_800C428C, fn_800C29D0 x2, all out-of-unit). All 8 .L_ branch labels become
-   Lxxxxx local labels (last-5-hex lowercase; collision-free - every address
-   shares the 0x8001 prefix). No scheduler fillers (48 00 00 04 absent from the
-   census; row-2334/2338 peephole wall not hit, no extra_cflags). splits.txt +
-   configure.py rename .s->.c, ranges untouched.
-*/
 
 extern void fn_800C29D0(...);
 extern void fn_800C428C(...);

@@ -1,31 +1,3 @@
-/* game/monster_801E9D68.s whole-unit conversion (wave-12 lane fied22-q43).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2196 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. No float dance in this unit
-   (xoris 0x8000 / lis 0x4330 / lfd bias / fsubs census zero): standing
-   order 22 does not apply, the whole 3,268B .text claim converts. Zero
-   indirect sites (no bctrl/bctr, no jumptables): the 6 mtctr sites drive
-   counted bdnz loops and transcribe free (row 2236 precedent). The 24 sda21
-   sites spell named-external width-typed scalars: the 12 li
-   lbl_803682FC-80368354@sda21 sites spell la rX, lbl_XXXXXXXX (row 2185;
-   scalar extern emits the whole-word EMB_SDA21 the MW linker resolves to
-   addi rX, r13) and the 12 sth lbl_803682FC-80368354@sda21(r0) stores drop
-   the suffix on the same scalars (row 2175; all twelve are .sbss 0x8
-   data:2byte, so short), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The four far-global lis@ha/addi@l
-   pairs (lbl_8027EB78/lbl_80330708/lbl_802CA518/lbl_80332020) keep their
-   @ha/@l relocs verbatim on array externs (rows 2185/2198); the fn-address
-   pair (fn_801EAA2C, owned by game/fn_801EAA2C.c) reads an extern void decl
-   (monster_8009A67C.c precedent). The .ctors 4B claim (0x80267B18-
-   0x80267B1C) emits through the __declspec(section ".ctors") sinit line
-   (monster_801B1C64.c precedent). fn_801E9D68 (the unit entry) is never
-   bl'd in unit and carries no extern decl; the six in-unit callees and the
-   six out-of-unit callees (fn_800138F4/fn_80013A90/fn_8002297C/
-   fn_800C428C/fn_80182514/fn_8022C260) read extern void decls (in-unit fns
-   defined later in this TU).
-*/
 
 extern void fn_800138F4(...);
 extern void fn_80013A90(...);

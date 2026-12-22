@@ -1,34 +1,3 @@
-/* game/monster_801D0460.s whole-unit conversion (FIED-22 wave-40 lane
-   Q142, COORDINATION row FIED-22-Q142; recipe 83c9b199; rows 2175/2185/
-   2186/2195/2198/2287/2334/2338 exemplars).
-   3 fns / 1536 instructions / 100 labels, .text 0x801D0480-0x801D1C80
-   6,144B. Every fn is a nofralloc register-asm function transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   The unit is dance-bearing (29 xoris 0x8000, 21 lis 0x4330
-   stack-packs, 75 fsubs, 9 fctiwz) but every dance site is a
-   register op, so standing order 22 dissolves per the Q4/Q8/Q48-Q76
-   precedent chain: dance sites transcribe verbatim. Bias and constant
-   reads go named-external through the tree-owned sdata2 words
-   (lbl_8036B520-B53C ints, lbl_8036B568-B5D0 floats/doubles in
-   game/data_8036B508.c, strtold.c row-2287 recipe); this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   All 73 sda21 sites go named-external scalars typed from symbols.txt:
-   10 lwz ints (lbl_8036B520-B53C, lbl_8036C528/C52C .sbss2) over 10 labels,
-   37 lfs floats over 14 labels and 26 lfd doubles over 5 labels.
-   The 2 lis@ha/addi@l pairs keep their @ha/@l
-   relocs verbatim on the lbl_80331D00 array extern (rows 2185/2198) and
-   the fn_801D0480 extern void decl (fn-address precedent); the 2
-   __float_nan lis@ha/lfs@l(r3) sites read extern float __float_nan
-   (monster_8011ABC0.c precedent). The 90 bl sites over 31 targets plus
-   the fn_801D0480 address read go 32 extern void decls. The lone
-   cror eq, gt, eq transcribes verbatim (btlanm_800449C8.c precedent);
-   the 2 mtctr/bdnz counted loops transcribe free. The 28 psq
-   instructions (14 psq_st / 14 psq_l) spell numeric quantizers
-   (qr0 -> 0, row 2175). No filler branches (48 00 00 04), no lwzu,
-   no bctrl/bctr. All 100 .L_ branch labels become L_801Dxxxx local
-   labels. */
 
 extern void GXBegin(...);
 extern void GXLoadPosMtxImm(...);

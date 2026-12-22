@@ -1,27 +1,3 @@
-/* game/monster_8010AC50.s whole-unit conversion (FIED-22 wave-14 lane fied22-q50).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2189/2195/2198/2239/2287/2324 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies, so
-   scheduling/register-allocation products match by construction.
-   Dance-bearing: fn_8010C504 carries both dance blocks and every dance site
-   is a register op (2 lis 0x4330 stack-pack, 4 xoris 0x8000, 4 fsubs, plus
-   fdivs/fcmpo/cror/fmuls), zero lfd lbl_ bias-literal loads - standing
-   order 22 does not fire (Q4/Q8/Q48 class, rows 2324/2287): the bias and
-   constant reads (lfd lbl_8036A168, lfs lbl_8036A160/A164, all (r0) sda21
-   forms) spell named-external scalars typed from symbols.txt, so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The single li r18, lbl_8036A158@sda21 (0x8010B338, DOL word 3A 42 95 F8,
-   r2-based) spells la r18, lbl_8036A158 on extern int (row 2185
-   scalar-extern form; the .sdata2 int pair is owned by data_8036A130.c and
-   the section-driven linker resolves the r2 addi). The 8 far-global
-   lis@ha/addi@l labels (lbl_80273B30/B40/B78, lbl_802B14E4, lbl_802CA518,
-   lbl_802EF4C8/E4E0, lbl_8032B3C0) keep their relocs verbatim on array
-   externs (rows 2185/2198); the 2 mtctr r12/bctrl v-calls transcribe free
-   (map_8002F770 row precedent); the 50 bl targets (fn_8010B01C/fn_8010B30C
-   in-unit, __cvt_fp2unsigned libc) read extern void decls. No jumptables,
-   no bctr, no crclr, no psq, no lwzu.
-*/
 
 extern void __cvt_fp2unsigned(...);
 extern void fn_8000D354(...);

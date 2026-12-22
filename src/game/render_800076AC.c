@@ -1,32 +1,3 @@
-/* game/render_800076AC.s whole-unit conversion (FIED-22 wave-85 lane Q322,
-   COORDINATION row FIED-22-Q322; recipe 83c9b199; rows 2175/2185/2186/
-   2195/2198/2287/2334/2338 exemplars; render_80007370.c and
-   render_80009C00.c sibling precedents on the same externs - also sliced
-   from the original render_80007370.s lineage).
-   10 fns, 107 instructions, 0 labels, .text 0x800076AC-0x80007858 (428B).
-   Every fn is a nofralloc register-asm function transcribed verbatim from
-   the DOL slice in written DOL order, blr included - the scheduler never
-   runs over asm-function bodies, so scheduling/register-allocation products
-   match by construction. Dance census clean: 0 fsubs, 0 xoris 0x8000,
-   0 lis 0x4330 stack-packs, 0 lfd bias literals; the 8 fadds sites
-   transcribe verbatim as register ops (standing order 22 dissolved per
-   LANE-SPECIFIC CONTEXT, Q4/Q8/Q48-Q76 precedent chain; no .s band carved).
-   The 15 sda21 references over 3 labels go named-external width-typed
-   scalars with @sda21 dropped and (r0) kept (Q55/Q56 correction; recipe
-   83c9b199 precedent): lbl_80367140 x11 (.sbss data:4byte) is int for its
-   11 lwz reads and needs no definition (row 2176 rule); lbl_80368B94 x2 /
-   lbl_80368B98 x2 (.sdata2 data:float, defined in data_80368B68.c) are
-   float for the 4 lfs reads (render_80009C00.c precedent on the same
-   words). This TU emits no .sdata2/.sdata of its own, shifts no pool,
-   needs no home grant. The 44 stfs + 4 stb store sites stay scalar-typed
-   by width. Zero bl sites, zero branch sites, zero .L labels, zero
-   lis@ha/addi@l pairs, zero li-immediate-on-label sites, zero
-   crset/crclr/mtctr/bctrl/stmw/lmw/lwzu/psq/addic sites, and zero
-   48 00 00 04 scheduler fillers, so the row 2334/2338 -O4 peephole class
-   cannot engage; default flags. Label census scanned every operand
-   identifier (Q5 lesson): vocabulary is only fn_/lbl_ names plus
-   register/immediate names, no .L_ or __files-form or libc/GX/OS/CARD
-   externs. */
 
 extern int lbl_80367140;
 extern float lbl_80368B94;

@@ -1,10 +1,3 @@
-/* game/gutil_80069EA8.s whole-unit asm->C conversion (predicate campaign).
-   1 fn(s): fn_80069EA8; 23 instructions; 1 local label(s).
-   claim: .text       start:0x80069EA8 end:0x80069F04
-   Whole-unit nofralloc register-asm transcription verbatim in written DOL order,
-   prologue/epilogue/blr included; the scheduler never runs over asm-function bodies.
-   sda21 reads spell named-external symbols; lis@ha/@l pairs keep their relocs verbatim.
-*/
 
 extern void fn_8006DA64(...);
 extern unsigned char lbl_8026B7F8[];

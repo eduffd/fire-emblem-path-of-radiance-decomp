@@ -1,15 +1,3 @@
-/* game/map_8002C9A0.s whole-unit conversion (FIED-22-Q320).
-   Single nofralloc register-asm function (fn_8002C9A0, 432B, 108 insns)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included (83c9b199 recipe; ptmf.c row-199).
-   Dance-free per census (0 fsubs, no sda21, no crclr/crset, no
-   mtctr/bctrl, no lwzu/psq/addic, no scheduler fillers). The six
-   lis@ha/addi@l pairs (lbl_802CA518 x5, lbl_802EF4E0 x1) read extern
-   unsigned char arrays verbatim (rows 2185/2198); the seven bl sites
-   read extern void decls over five out-of-unit targets. The two .L_
-   labels spell L2CB20 / L2CB3C (L + last-5-hex). This TU emits no
-   .sdata2/.sdata of its own.
-*/
 
 extern void fn_8001F85C(...);
 extern void fn_8002134C(...);

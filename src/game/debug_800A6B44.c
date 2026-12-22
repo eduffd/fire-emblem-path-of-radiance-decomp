@@ -1,38 +1,3 @@
-/* game/debug_800A6B44.s whole-unit conversion (FIED-22-Q123 lane,
-   COORDINATION row FIED-22-Q123). Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order,
-   prologue/epilogue/blr included - the scheduler never runs over asm-
-   function bodies, so scheduling/register-allocation products match by
-   construction. Census: 14 fns, .text 0x800A6B44-0x800A7EC0, 1247
-   instructions. The unit is dance-bearing (fn_800A6B70/800A6CC4/800A70DC/
-   800A7938/800A7C94: 16 xoris 0x8000 / 11 lis 0x4330 stack-packs /
-   25 fsubs) but every dance site is a register op and transcribes
-   verbatim; the bias/constant reads spell named-external width-typed
-   scalars from the tree-owned sdata2 words in data_803699F8.c (strtold.c
-   row 2287 recipe; Q55/Q56 lfd@sda21 dissolution), so standing order 22
-   does not fire (the Q4/Q8/Q48-Q76 precedent chain) and this TU emits no
-   .sdata2/.sdata of its own, shifts no pool, needs no home grant. All 78
-   sda21 sites go named-external scalars typed from symbols.txt: the
-   5 lwz words (lbl_80369A98/9C/A0/B28/B2C) typed int, the 11 lfd doubles
-   (lbl_80369AA8/AF8/B38) typed double, the 62 lfs floats typed float.
-   The 10 far-global lis@ha/addi@l array labels (lbl_8026E358/E368/E378,
-   lbl_8028C750/C7F8/C814, lbl_802B14E4, lbl_802CA518, lbl_802F0308,
-   lbl_80330708) keep their relocs verbatim on unsigned char[] array
-   externs (rows 2185/2198). The lone mtctr r6 + bdnz loop pair
-   (fn_800A70DC) and the lone crset (crset cr1eq -> creqv 6, 6, 6,
-   gutil_8005C7C8.c precedent) transcribe per the banked rules. The 170 bl
-   sites (55 distinct fn_ + GXGetTexObjWidth/Height) read extern void
-   decls; the in-unit target fn_800A7938 (bl from fn_800A70DC) coexists as
-   extern decl + asm def (monster_8007DAC4.c precedent). The 3 fn-address
-   lis@ha/addi@l pairs (fn_800A70A0/fn_800A70DC in-unit, fn_800A7EC0 own
-   TU game/fn_800A7EC0.c) read extern void decls (row 2175 precedent;
-   monster_801181F8.c spelling). All 53 .L_ labels
-   rename to L+last-5-hex (mwcc asm rejects a leading dot; no collisions
-   in range). Zero b-to-next filler branches (row 2334/2338 census), 4 psq
-   sites with qr0 quantizers spelled numeric 0 (btlanm_80047B00.c
-   precedent), zero crclr, zero lwzu, zero li-immediate sda21 sites, zero
-   __files refs.*/
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);

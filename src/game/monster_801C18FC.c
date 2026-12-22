@@ -1,20 +1,3 @@
-/* game/monster_801C18FC.s whole-unit conversion (wave-6+ lane d50-ql).
-   .text 0x801C18FC-0x801C4428, 20 fns / 0x2B2C B. Every fn is a nofralloc
-   register-asm function (ptmf.c row-199 recipe; monster_8011ABC0.c /
-   debug_800A5D1C.c / monster_8015BAA8.c / monster_8007DAC4.c rows
-   2175/2176/2185/2189 precedents) transcribed verbatim from the DOL slice
-   in written DOL order: prologue, body, epilogue, blr -- the scheduler
-   never runs over asm-function bodies.
-
-   198 sda21 reads go named-external: the .sdata2 words (lbl_8036B2xx-
-   lbl_8036B3D8) are defined in game/data_8036B2D0.c / data_8036B330.c /
-   data_8036B338.c / data_8036B350.c / data_8036B358.c / data_8036B390.c /
-   data_8036B398.c / data_8036B3D8.c, and the .sbss/.sbss2/.bss words need
-   no definitions (row 2176 rule). All small-data labels are SCALAR externs
-   (row 2185 rule); the 8 `li rX, lbl@sda21` immediates are spelled
-   `la rX, lbl`; crset cr1eq is creqv 6,6,6; psq quantizers numeric;
-   .L_XXXX branch labels renamed LXXXX. This TU emits no .sdata2, shifts
-   no pool, needs no home grant. */
 
 extern void GXSetScissor(...);
 extern void OSGetTime(...);

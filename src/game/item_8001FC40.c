@@ -1,16 +1,3 @@
-/* game/item_8001FC40.s whole-unit conversion (wave-5 lane d50-qd).
-   .text 0x8001FC7C-0x800213D0, 3 fns. Every fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; monster_8011ABC0.c / debug_800A5D1C.c /
-   monster_8015BAA8.c / monster_8007DAC4.c precedents) transcribed verbatim
-   from the DOL slice in written DOL order: prologue, body, epilogue, blr --
-   the scheduler never runs over asm-function bodies.
-
-   One sda21 site: 'li r5, lbl_80366DB8@sda21' at 0x8001FF24 spelled
-   'la r5, lbl_80366DB8(r13)' on a scalar extern (row 2175 rule 2); the word
-   is defined by the auto sdata band (auto_09_80366DA0_sdata.s), so this TU
-   emits no .sdata2 and shifts no pool. The lbl_802B14E4@ha/@l pair at
-   0x8002138C/94 transcribes verbatim on a bss array extern (lbl_802B14E4,
-   .bss, size 0x18D80). Zero fn-named walls; no variant burned.*/
 
 extern void fn_8000CEE4(...);
 extern void fn_80022DAC(...);

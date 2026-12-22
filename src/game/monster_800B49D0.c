@@ -1,26 +1,3 @@
-/* game/monster_800B49D0.s whole-unit conversion (FIED-22 lane Q10).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2186/2195/2196 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean (0 xoris
-   0x8000 / 0 lis 0x4330 / 0 lfd / 0 fsub; standing order 22 not engaged).
-   The 13 mtctr r12/bctrl pairs are vtable-style indirect calls whose ctr
-   operand is a loaded field; they transcribe verbatim (gutil_8006A37C.c
-   precedent, Q7 row). The 4 counted-loop mtctr r0/r3 + bdnz sites transcribe
-   free (row 2236 precedent). The 3 crclr cr1eq sites spell crxor 6, 6, 6
-   (btlanm_8004C148_band.c precedent). The 125 sda21 sites (78 lwz + 47 stw
-   across the 8 .sbss 4byte labels lbl_80367820/24/28/2C/30/34/38/3C) spell
-   named-external width-typed int scalars from symbols.txt (row 2175/2176
-   scalar-extern rule), so this TU emits no .sdata2/.sdata of its own and
-   shifts no pool. The 183 far-global lis@ha/addi@l pairs (lbl_8026ECB8 x174,
-   lbl_8026EC50 x4, lbl_80319BA8 x2, lbl_80319EC0/8031DEC0/8031FEC0 x1 each)
-   keep their @ha/@l relocs verbatim on array externs (rows 2185/2198), and
-   the 176 fn@ha/@l address pairs read extern void decls (monster_8009A67C.c
-   precedent). No li-immediate sda21 sites, no @sda21+disp anchors, no lwzu,
-   no psq; the 193 function-local .L_ labels map to L + last-5-hex (mwcc asm
-   rejects a leading dot).
-*/
 
 extern void DVDClose(...);
 extern void DVDConvertPathToEntrynum(...);

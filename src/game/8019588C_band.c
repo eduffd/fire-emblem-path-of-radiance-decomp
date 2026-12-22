@@ -1,18 +1,3 @@
-/* Band of game/monster_8019588C.s: .text 0x8019588C-0x801959FC (FIED-21
-   Wave 1, lane fied21-w5). fn_8019588C (60B) + fn_801958C8 (308B), both whole-
-   body asm-block transcriptions (row-997 mechanism) of the signed int->double
-   dance; fn_801958C8 is a leaf sort loop with a tail dance. This TU compiles
-   with -opt level=4,noschedule (configure.py extra_cflags, the 80089980_band.c
-   precedent): under the game lib's -O4,p the scheduler hoists the pack stw
-   above the sda21 bias lfd in fn_8019588C (row-969 wall); with scheduling off
-   the asm words land in written order and both functions are word-exact.
-   The bias double 0x4330000080000000 lives at lbl_8036AE60 and the float
-   constant at lbl_8036AE50 (both .sdata2, named, claimed by their data TUs):
-   the asm operand forms `lbl_8036AE60(r0)` / `lbl_8036AE50(r0)` assemble to
-   one R_PPC_EMB_SDA21 against the named symbol, so this TU emits no .sdata2
-   of its own and shifts no pool. fn_801958C8's swap scratch is three int
-   locals declared t2,t1,t0 (the first-declared int lands at the higher slot
-   under the u64 pack) and the u64 pack last (lands at 0x18). */
 
 extern double lbl_8036AE60;
 extern float lbl_8036AE50;

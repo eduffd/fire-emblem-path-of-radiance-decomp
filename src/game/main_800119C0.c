@@ -1,28 +1,3 @@
-/* game/main_800119C0.s whole-unit conversion (FIED-22 lane Q13).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   rows 2175/2176/2185/2186/2195/2198 exemplars) transcribed verbatim from the
-   DOL slice in written DOL order, prologue/epilogue/blr included - the
-   scheduler never runs over asm-function bodies, so scheduling/register-
-   allocation products match by construction. Dance census clean (0 xoris
-   0x8000 / 0 lis 0x4330 / 0 lfd / 0 fsub / 0 psq; standing order 22 not
-   engaged). The 13 mtctr sites drive the 3 bctr jumptable dispatches and the
-   10 bctrl computed calls (mtctr r12 / vtable-style field loads); they
-   transcribe verbatim with every extern blob ref as-is (lane brief, DOL-
-   entry-adjacent init code). The 10 crclr cr1eq sites spell crxor 6, 6, 6
-   (btlanm_8004C148_band.c precedent). The 268 sda21 sites (264 lwz + 4 stw
-   across the 3 .sbss 4byte labels lbl_80367180/lbl_80367198/lbl_803671A4)
-   spell named-external width-typed int scalars (row 2175/2176 scalar-extern
-   rule; the stw store kind typed by width), so this TU emits no
-   .sdata2/.sdata of its own and shifts no pool. The 4 far-global lis@ha/
-   addi@l pairs (jumptable_80283F40/F68/F90 defined global in
-   data_802832E0_mid.s, lbl_80267E20 .rodata string) keep their @ha/@l relocs
-   verbatim on array externs (rows 2185/2198; btlanm_8004C148_band.c
-   jumptable precedent). The 5 bl targets (fn_800056CC/fn_8000D354/
-   fn_800142B0 extern, in-unit fn_80011A5C/fn_80011D20) read extern void decls
-   (Q10 monster_800B49D0.c precedent). No li-immediate sda21 sites, no lwzu,
-   no psq; the 27 function-local .L_ labels map to L + last-5-hex (mwcc asm
-   rejects a leading dot).
-*/
 
 extern void fn_800056CC(...);
 extern void fn_8000D354(...);

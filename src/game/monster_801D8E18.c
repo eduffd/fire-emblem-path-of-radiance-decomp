@@ -1,14 +1,3 @@
-/* game/monster_801D8E18.s whole-unit conversion (wave-3 lane d50-w3b).
-   .text 0x801D8E18-0x801DE2FC, 24 fns / 21732B. Every fn is a nofralloc
-   register-asm function (row 199 recipe; rows 2175/2176 exemplars)
-   transcribed verbatim from the DOL slice in written DOL order:
-   prologue, body, epilogue, blr. The scheduler never runs over
-   asm-function bodies, so scheduling/register-allocation products
-   match automatically. Every sdata2/sdata word is read named-external
-   (row 2167 route): each label is defined in a landed data fragment
-   (game/data_8036B508.c, game/data_8036B670.c, game/data_8036B680.c)
-   or owned elsewhere in the tree, so this TU emits no .sdata2/.sdata
-   of its own, shifts no pool, and needs no home grant. */
 
 extern void CARDProbeEx(...);
 extern void OSGetTime(...);

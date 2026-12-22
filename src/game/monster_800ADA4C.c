@@ -1,32 +1,3 @@
-/* game/monster_800ADA4C.s whole-unit asm-to-C conversion (lane FIED-22-Q288).
-   .text 0x800ADEB0-0x800AE0D4, 1 fn fn_800ADEB0 (0x224), 548B, 137 insns,
-   8 .L_ labels - the residual slice after the fn_800ADDBC carve landed (row
-   2012; the qwen3af park of fn_800ADEB0 at rows 2011-2013 hit an
-   operand-selection + scheduler-order + register-coloring wall after 16
-   variants, bypassed by whole-unit register-asm transcription per the
-   monster_801181F8.c exemplar 83c9b199). The fn is a nofralloc register-asm
-   function (ptmf.c row-199 recipe; rows 2175/2185/2186/2195/2198 exemplars)
-   transcribed verbatim in written DOL order, prologue/epilogue/blr included.
-   Dance-free per census (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330 stack-packs,
-   0 lfd bias literals, 0 psq, 0 sda21, 0 crclr/crset, 0 mtctr/bctrl, 0
-   lwzu/addic., 0 scheduler fillers - row-2334/2338 peephole wall not hit,
-   default flags, no -opt level=0): every instruction is a register op,
-   transcribed verbatim; standing order 22 dissolves per the lane context
-   (Q4/Q8/Q48-Q76 chain), so this TU emits no .sdata2/.sdata of its own,
-   shifts no pool, needs no home grant. The 8 lis@ha/addi@l pairs keep their
-   relocs verbatim on extern unsigned char[] (rows 2185/2198): lbl_802EF4E0
-   x5 (.bss 0x7D8, incl. the lwz r0, lbl_802EF4E0@l(r3) site keeping its @l
-   reloc verbatim per gutil_80075664.c:386 precedent), lbl_802B14E4 x1
-   (.bss), lbl_802CA518 x1 (.bss 0x24EF0), lbl_8028CFA0 x1 (.data 0x88,
-   data_802832E0_tail.s-defined). The 13 bl sites over 8 out-of-unit targets
-   (fn_8003B2D0 x4, fn_8002F6E8 x3, fn_8002F728, fn_80015320, fn_80019DBC,
-   fn_80105BC0, fn_8000CEE4, fn_8000CAA0) read extern void decls. The
-   stmw/lmw prologue/epilogue pair transcribes per autoproc precedent. All
-   li/lis immediates are numeric (0x51ec/0x6666 const-pair sites included),
-   no la sites. Label census: only fn_/lbl_/.L_ names (Q5 lesson); all 8
-   .L_ labels spell L+last-5-hex, collision-free within the unit. Zero
-   addic. reloc sites (Q283 wall check clean).
-   splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 extern void fn_8000CAA0(...);
 extern void fn_8000CEE4(...);

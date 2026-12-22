@@ -1,20 +1,3 @@
-/* game/status_800193D8.s whole-unit conversion (lane FIED-22-Q333,
-   COORDINATION row FIED-22-Q333).
-   1 fn, .text 0x800193D8-0x80019558 384B / 96 insns (sliced from
-   game/status_80018B24.s). Whole-unit nofralloc register-asm transcription
-   (recipe 83c9b199; Q326 monster_80134E48.c exemplar on the same shape).
-   Dance-free per census (0 fsubs): every register instruction transcribes
-   verbatim in DOL order. The 2 sda21 lfs reads (lbl_80368CE4, lbl_80368CA0)
-   spell the named-external plain (r0) form through extern float
-   (status_80017C1C.c precedent on the same lbl_80368CA0 symbol; strtold.c
-   row 2287 recipe), so this TU emits no .sdata2 of its own; the other 14 lfs
-   sites are stack-offset loads spelled numeric. The 1 lis@ha/addi@l pair
-   (lbl_802682C8) reads the extern unsigned char array defined in
-   data_80267B60_rodata.s (rows 2185/2198). The stmw r27/lmw r27
-   prologue/epilogue pair transcribes per autoproc precedent. The 1 bl site
-   (fn_8005A0E0) goes an extern void decl. Zero crclr/crset, zero
-   mtctr/bctrl, zero lwzu/psq/addic, zero scheduler fillers; the 5 .L_
-   branch labels become L9474/L9498/L94AC/L94C0/L94D4 local labels. */
 
 extern void fn_8005A0E0(...);
 

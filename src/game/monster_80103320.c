@@ -1,27 +1,3 @@
-/* game/monster_80103320.s whole-unit conversion (FIED-22-Q258 lane).
-   Every fn is a nofralloc register-asm function (ptmf.c row-199 recipe;
-   recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars) transcribed
-   verbatim from the DOL slice in written DOL order, prologue/epilogue/blr
-   included - the scheduler never runs over asm-function bodies. Census:
-   2 fns (fn_80103320 0x108 / fn_80103428 0x1A0), 170 instructions, .text
-   0x80103320-0x801035C8 680B, 0 .L_ labels. Dance-free (0 fsubs, 0 xoris
-   0x8000, 0 lis 0x4330 stack-packs, 0 lfd bias literals); standing order
-   22 dissolves per the lane context (Q4/Q8/Q48-Q76 precedent chain), not
-   engaged. The 4 lwz lbl_...@sda21(r0) reads spell named-external int
-   scalars typed by lwz width (.sbss data:4byte words lbl_80367918 x2 /
-   lbl_803678A8 / lbl_803678C8; monster_800D8E14.c same-word precedent), so
-   this TU emits no .sdata2/.sdata of its own, shifts no pool, needs no
-   home grant. The 10 lis@ha/addi@l pairs keep their relocs verbatim:
-   lbl_80273420 x7 + lbl_8028EAC8 x1 on unsigned char array externs (row
-   2185/2198), the fn_80103320/fn_801032F8 fn-address pairs on extern void
-   decls (monster_8009A67C.c same-TU precedent; fn_80103320 is defined here,
-   read by sibling fn_80103428). The lone crclr cr1eq site (0x801033A8,
-   printf setup) spells crxor 6, 6, 6 (row 2186; monster_800CA990.c
-   landed precedent - row 1412's variadic-prototype mechanism is bypassed
-   by the explicit register spelling). The 32 bl sites over 11 fn externs
-   + printf go extern void decls. Zero mtctr/bctrl/bctr, zero jumptables,
-   zero lwzu, zero psq, zero 48 00 00 04 scheduler fillers (rows
-   2334/2338 did not fire; default flags, no -opt level=0). */
 
 extern void fn_800C93EC(...);
 extern void fn_800C9A60(...);

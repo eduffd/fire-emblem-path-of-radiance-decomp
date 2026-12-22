@@ -1,35 +1,3 @@
-/* game/monster_800EB10C.s whole-unit conversion (FIED-22 wave-99 lane
-   Q380; recipe 83c9b199; rows 2175/2185/2186/2195/2198 exemplars; Q374
-   monster_8012688C_a1.c / Q376 monster_800FAC6C.c sibling precedents).
-   1 fn fn_800EB10C, 65 insns, 4 .L labels, .text 0x800EB10C-0x800EB210
-   260B (the file's own header records the slice from game/monster_800EA808.s;
-   row 1599 w35b lane honest negative on fn_800EB10C - un-carved after 8
-   variants - bypassed by whole-unit register-asm transcription). The fn is a
-   nofralloc register-asm function transcribed verbatim from the DOL slice in
-   written DOL order, prologue/epilogue/blr included - the scheduler never runs
-   over asm-function bodies, so scheduling/register-allocation products match
-   by construction. Dance census clean (0 fsubs, 0 xoris 0x8000, 0 lis 0x4330
-   stack-packs, 0 lfd bias literals - no float instruction at all in the
-   65-insn body, verified by full .s read plus census grep); standing order 22
-   does not fire per the lane brief (Q4/Q8/Q48-Q76 chain): every instruction
-   transcribes verbatim as a register op, no .s band carved. Zero sda21 sites;
-   the 8 lis@ha/addi@l pairs (lbl_80320C20 .bss 0xA038 x5, lbl_802725D8
-   .rodata 0x3D x2, fn_800EB80C .text fn-address x1) keep their relocs
-   verbatim - extern unsigned char lbl_80320C20[]/lbl_802725D8[] (rows
-   2185/2198) and the fn-address pair reads extern void fn_800EB80C(...) (rows
-   2185/2198; monster_80104E58.c u16_less_than_halfword precedent), so this TU
-   emits no .sdata2/.sdata of its own, shifts no pool, needs no home grant.
-   The 4 bl sites / 4 targets (fn_8000C070, CARDOpen, CARDClose,
-   CARDDeleteAsync) read extern decls (CARD prototypes per fn_800E9B10.c /
-   include/dolphin/card.h lines 259/287-288). The dotted clrlwi. record form
-   transcribes verbatim (row 2328 Q45 precedent). The 4 .L_ labels are in-unit
-   and spell L+last-5-hex (LB160, LB164, LB1DC, LB1F4), collision-free. Label
-   census scanned every operand identifier (Q5 lesson): vocabulary is only
-   fn_/lbl_/.L_ names, no __files-form or jumptable externs. Zero stmw/lmw,
-   zero mtctr/bctrl, zero crset/crclr, zero lwzu/psq, zero addic. reloc sites
-   (row 2788/Q283 wall clean), zero scheduler fillers (48 00 00 04 absent;
-   row-2334/2338 mwcc -O4 peephole filler-drop wall not hit): default flags,
-   no -opt level=0. splits.txt + configure.py rename .s->.c, ranges untouched. */
 
 typedef int s32;
 
