@@ -36,7 +36,7 @@ A CHECK failure names one fix per half. The pin half: run `.claude/skills/verify
 <!-- docgen:re-seal:end -->
 - Install hooks once per clone: `python3 -m tools.fe9.commits install`.
 <!-- docgen:verdict-grammar:start -->
-A commit touching build inputs (`config/GFEE01/build.sha1`, `config/GFEE01/config.yml`, `config/GFEE01/splits.txt`, `config/GFEE01/symbols.txt`, `config/GFEE01/units.toml`, `configure.py`, `include/`, `src/`) carries a verdict trailer: `Verdict: pass (<evidence>)` or `Verdict: wip <reason>` for honest unverified work.
+A commit touching build inputs (`config/GFEE01/asm_patch.jsonl`, `config/GFEE01/build.sha1`, `config/GFEE01/config.yml`, `config/GFEE01/reuse.tsv`, `config/GFEE01/source_rules.jsonl`, `config/GFEE01/splits.txt`, `config/GFEE01/symbols.txt`, `config/GFEE01/units.toml`, `config/GFEJ01/asm_patch.jsonl`, `config/GFEJ01/build.sha1`, `config/GFEJ01/config.yml`, `config/GFEJ01/reuse.tsv`, `config/GFEJ01/source_rules.jsonl`, `config/GFEJ01/splits.txt`, `config/GFEJ01/symbols.txt`, `config/GFEJ01/units.toml`, `config/GFEP01/asm_patch.jsonl`, `config/GFEP01/build.sha1`, `config/GFEP01/config.yml`, `config/GFEP01/reuse.tsv`, `config/GFEP01/source_rules.jsonl`, `config/GFEP01/splits.txt`, `config/GFEP01/symbols.txt`, `config/GFEP01/units.toml`, `configure.py`, `include/`, `src/`) carries a verdict trailer: `Verdict: pass (<evidence>)` or `Verdict: wip <reason>` for honest unverified work.
 <!-- docgen:verdict-grammar:end -->
 
 ## Rule classes and enforcers

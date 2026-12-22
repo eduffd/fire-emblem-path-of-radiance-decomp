@@ -10,11 +10,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Machine-local store for the gitignored disc dump. Each runner host
-  # keeps a copy at $HOME/fe9-dump/GFEE01 (provisioned once, outside git).
-  DUMP_STORE: fe9-dump/GFEE01
-
 jobs:
   changes:
     runs-on: [self-hosted, ARM64]
@@ -174,6 +169,9 @@ jobs:
       - name: Rename symbol fixtures
         run: python3 -m tools.fe9.rename_symbol_fixtures
 
+      - name: Input classification fixtures
+        run: python3 -m tools.fe9.inputs_fixtures
+
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
   # builds, and the x86-only piece (wibo loading mwcc) goes through the
@@ -185,6 +183,12 @@ jobs:
     needs: changes
     if: needs.changes.outputs.build == 'true'
     runs-on: [self-hosted, ARM64]
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [GFEE01, GFEP01, GFEJ01]
+    env:
+      DUMP_STORE: fe9-dump/${{ matrix.version }}
     # clean: false keeps build/ (toolchain downloads, objects) warm across
     # runs; configure.py + ninja re-derive everything tracked from them.
     steps:
@@ -196,6 +200,8 @@ jobs:
 
       - name: Resolve mode
         id: mode
+        env:
+          VERSION: ${{ matrix.version }}
         run: |
           # A runner host without the dump store cannot build: dtk split
           # derives the reference objects from the dump (CI-measured
@@ -205,7 +211,7 @@ jobs:
             echo "mode=dump" >> "$GITHUB_OUTPUT"
           else
             echo "mode=build-only" >> "$GITHUB_OUTPUT"
-            echo "::notice::Dump store not found at $HOME/$DUMP_STORE; running build-only (no dump)"
+            echo "::notice::$VERSION dump missing at $HOME/$DUMP_STORE/sys/main.dol; running build-only (no dump)"
           fi
 
       - name: Install pinned ninja (host-local store)
@@ -248,12 +254,14 @@ jobs:
 
       - name: Verify on the runner host
         if: steps.mode.outputs.mode == 'dump'
+        env:
+          VERSION: ${{ matrix.version }}
         run: |
           set -eux
           rm -rf orig
           mkdir orig
           cp -r "$HOME/$DUMP_STORE" orig/
-          python3 configure.py
+          python3 configure.py -v "$VERSION"
           # Ninja state files are gitignored caches; reset them so a job
           # killed mid-build cannot leave them stale.
           rm -f .ninja_deps .ninja_log
@@ -261,40 +269,47 @@ jobs:
           # ~119Gi of 123Gi already committed (measured 2026-12-12), and
           # -j 6 with the pinned ninja is the proven-green combination; plain
           # ninja at default parallelism on 1.13.2 is untested here.
-          ninja -j 6
-          # Generated doc slots (feature doc) must match their owners; a
-          # stale one fails CI with the regen command in the message.
-          python3 -m tools.fe9.docgen --check
-          # The model fixtures read the built report, so this lane runs
-          # here and not on a dumpless runner.
-          python3 -m tools.fe9.model.fixtures
+          ninja -j 6 "build/$VERSION/main.dol" "build/$VERSION/report.json"
+          if [ "$VERSION" = GFEE01 ]; then
+            ninja -j 6 "build/GFEE01/ok"
+            # Generated doc slots (feature doc) must match their owners; a
+            # stale one fails CI with the regen command in the message.
+            python3 -m tools.fe9.docgen --check
+            # The model fixtures read the built report, so this lane runs
+            # here and not on a dumpless runner.
+            python3 -m tools.fe9.model.fixtures
+          fi
           # dol_check expects the compiler tree at the same path a local
           # install uses (build/tools/GC); ninja downloads build/compilers
           # itself but not this copy.
           rm -rf build/tools/GC
           cp -r build/compilers/GC build/tools/GC
-          python3 .claude/skills/verify/scripts/dol_check.py --relink
-          # The reader-site census reads link truth (main.elf symtab +
-          # DOL bytes, never src/: DECISIONS rows 689, 691) and
-          # cross-attests the two byte sources at every small-data label.
-          python3 -m tools.fe9.census --fixtures
-          python3 -m tools.fe9.census --selfcheck
+          python3 .claude/skills/verify/scripts/dol_check.py --version "$VERSION" --relink
+          if [ "$VERSION" = GFEE01 ]; then
+            # The reader-site census reads link truth (main.elf symtab +
+            # DOL bytes, never src/: DECISIONS rows 689, 691) and
+            # cross-attests the two byte sources at every small-data label.
+            python3 -m tools.fe9.census --fixtures
+            python3 -m tools.fe9.census --selfcheck
+          fi
 
       - name: build-only (no dump)
         if: steps.mode.outputs.mode == 'build-only'
+        env:
+          VERSION: ${{ matrix.version }}
         run: |
           set -eux
-          python3 configure.py
-          echo "build-only (no dump): configure validation only"
+          python3 configure.py -v "$VERSION"
+          echo "build-only (no dump): $VERSION configure validation only"
 
       - name: Upload verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: verify-evidence
+          name: verify-evidence-${{ matrix.version }}
           path: |
             .verify/
-            build/GFEE01/report.json
+            build/${{ matrix.version }}/report.json
           if-no-files-found: ignore
 
   # Cheap dumpless lane: every command's --help exits 0, prints something,

@@ -148,10 +148,10 @@ changes to source files, headers, `configure.py`, `splits.txt` or
 
 `build/GFEE01/report.json` carries the per-object measures that
 `python3 -m tools.fe9.status` derives from. `tools/o2dol.py` compares object
-symbols against the GFEE01 DOL directly. Once configured with `-v GFEP01`,
-`ninja build/GFEP01/report.json` generates an objdiff report for the GFEP01
-units; the status summary and `dol_check --version GFEP01` progress summary
-remain GFEE01-only.
+symbols against the GFEE01 DOL directly. Once configured with `-v GFEP01`
+or `-v GFEJ01`, `ninja build/<version>/report.json` generates an objdiff
+report for that target's units; the status summary and `dol_check --version
+<version>` progress summary remain GFEE01-only.
 
 Use `python3 -m tools.fe9.dol_delta` to compare two DOLs and their symbol
 tables.
@@ -197,11 +197,12 @@ an accept verdict. For GFEP01, only
 `.claude/skills/verify/scripts/dol_check.py --version GFEP01 --relink` is
 an accept verdict. For GFEJ01, only
 `.claude/skills/verify/scripts/dol_check.py --version GFEJ01 --relink` is
-an accept verdict. Commits touching GFEE01 build inputs (the paths
-`tools/fe9/inputs.py` classifies as `build`) carry a verdict trailer. CI
-runs the same build and relink check on every push/PR touching build
-inputs. Version-aware classification for GFEP01 and GFEJ01 paths is
-deferred.
+an accept verdict. Commits touching build inputs for any target, as
+classified by `tools/fe9/inputs.py`, carry a verdict trailer. CI runs the
+configure, build, and relink lane in a matrix over GFEE01, GFEP01, and
+GFEJ01 on every push or PR touching build inputs, uploading each target's
+`build/<version>/report.json`. A missing target dump runs the named
+build-only configure fallback.
 
 # Notes
 
@@ -209,12 +210,10 @@ deferred.
   apploader descrambles at boot. This matters for asset research and a
   future reimplementation, not for the DOL decompilation.
 - GFEP01 has a first relink-verified C source slice; its full source
-  decompilation, status progress surface, fleet tooling, and version-aware
-  commit-hook or CI classification remain deferred. GFEJ01 has a full
-  relink-verified C/C++ source port reusing shared GFEE01 sources plus
-  generated units under `src/gfej01/auto/`; its status progress surface,
-  fleet tooling, and version-aware commit-hook or CI classification also
-  remain deferred.
+  decompilation, status progress surface, and fleet tooling remain
+  deferred. GFEJ01 has a full relink-verified C/C++ source port reusing
+  shared GFEE01 sources plus generated units under `src/gfej01/auto/`; its
+  status progress surface and fleet tooling also remain deferred.
 
 # Credits
 

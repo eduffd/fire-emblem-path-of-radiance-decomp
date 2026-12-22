@@ -3920,7 +3920,7 @@ def build_config(args=None) -> ProjectConfig:
 
         from tools.fe9 import gfep01_reuse
 
-        manifest_path = Path("config/GFEP01/reuse.tsv")
+        manifest_path = target.reuse
         manifest = gfep01_reuse.read_manifest(manifest_path)
         by_unit = {}
         for row in manifest:
@@ -3933,9 +3933,9 @@ def build_config(args=None) -> ProjectConfig:
                 raise SystemExit(
                     "GFEP01 manifest rows for " + unit
                     + " disagree on flags/template")
-        patch_path = Path("config/GFEP01/asm_patch.jsonl")
+        patch_path = target.asm_patch
         asm_patches = gfep01_reuse.load_asm_patches(patch_path)
-        rules_path = Path("config/GFEP01/source_rules.jsonl")
+        rules_path = target.source_rules
         source_rules = gfep01_reuse.load_source_rules(rules_path)
         gfep_syms = gfep01_reuse.load_symbols(gfep01_reuse.SYMBOLS_B)
         decl_types = gfep01_reuse.load_decl_types()
@@ -4043,7 +4043,7 @@ def build_config(args=None) -> ProjectConfig:
 
         from tools.fe9 import gfej01_reuse
 
-        manifest_path = Path("config/GFEJ01/reuse.tsv")
+        manifest_path = target.reuse
         manifest = gfej01_reuse.read_manifest(manifest_path)
         by_unit = {}
         for row in manifest:
@@ -4056,9 +4056,9 @@ def build_config(args=None) -> ProjectConfig:
                 raise SystemExit(
                     "GFEJ01 manifest rows for " + unit
                     + " disagree on flags/template")
-        patch_path = Path("config/GFEJ01/asm_patch.jsonl")
+        patch_path = target.asm_patch
         asm_patches = gfej01_reuse.load_asm_patches(patch_path)
-        rules_path = Path("config/GFEJ01/source_rules.jsonl")
+        rules_path = target.source_rules
         source_rules = gfej01_reuse.load_source_rules(rules_path)
         gfej_syms = gfej01_reuse.load_symbols(gfej01_reuse.SYMBOLS_B)
         decl_types = gfej01_reuse.load_decl_types()
