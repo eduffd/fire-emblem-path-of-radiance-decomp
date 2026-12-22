@@ -81,6 +81,12 @@ jobs:
       - name: Doc link check
         run: python3 -m tools.fe9.doclink --check
 
+      # Tracked text line endings: CRLF/mixed outside .audit/, binary and
+      # *.bat breaks byte-exact readers (issue #190: gate_lanes RED on a
+      # Windows fresh clone; .gitattributes pins LF).
+      - name: Tracked line-ending check
+        run: python3 -m tools.fe9.eol_check --check
+
   # Cheap dumpless lane: Python lint (ruff.toml: flake8-equivalent E/F/W;
   # E203/E501/E402 ignored — E402 is the deliberate sys.path bootstrap).
   # The hosts have no ruff package and Ubuntu 24.04's PEP 668 blocks
@@ -171,6 +177,11 @@ jobs:
 
       - name: Input classification fixtures
         run: python3 -m tools.fe9.inputs_fixtures
+
+      # Line-ending fixtures: a fresh core.autocrlf=true clone keeps LF;
+      # .audit CRLF/mixed blobs and *.bat/binary stay exact (issue #190).
+      - name: Line-ending fixtures
+        run: python3 -m tools.fe9.eol_fixtures
 
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
