@@ -1647,7 +1647,7 @@ game/autoproc_800590D8.c:
 game/autoproc_8005956C.c:
 	.text       start:0x8005882C end:0x80058C90
 
-game/fn_800599D0.c:
+game/gx_copy_frame_to_tex.c:
 	.text       start:0x80058C90 end:0x80058D0C
 
 game/autoproc_80059A4C.c:
@@ -1668,7 +1668,7 @@ game/fn_8005A028.c:
 game/autoproc_8005A0E0.c:
 	.text       start:0x800593A0 end:0x800594A8
 
-game/fn_8005A1E8.c:
+game/gx_project_point.c:
 	.text       start:0x800594A8 end:0x8005955C
 
 gfej01/auto/auto_fn_8005955C_text.c:
@@ -1922,7 +1922,7 @@ game/fn_80067478.c:
 game/fn_80067480.c:
 	.text       start:0x80066710 end:0x80066720
 
-game/fn_80067490.c:
+game/gx_set_fog_from_param.c:
 	.text       start:0x80066720 end:0x80066858
 
 game/fn_800675C8.c:

@@ -57,11 +57,11 @@ extern void fn_8004EB14(...);
 extern void fn_80051564(...);
 extern void fn_80055D94(...);
 extern void fn_8005956C(...);
-extern void fn_800599D0(...);
+extern void GXCopyFrameToTex(...);
 extern void fn_80059C2C(...);
 extern void fn_80059EB8(...);
 extern void fn_80059F64(...);
-extern void fn_8005A1E8(...);
+extern void GXProjectPoint(...);
 extern void fn_8005AC24(...);
 extern void fn_8005C7E8(...);
 extern void fn_8005F780(...);
@@ -1796,7 +1796,7 @@ asm void fn_8004D688(...) {
     stfs f1, 0x18(r1)
     mr r5, r4
     li r3, 0x0
-    bl fn_8005A1E8
+    bl GXProjectPoint
     lfs f1, lbl_80368FCC(r0)
     lfs f30, 0x10(r1)
     fmr f2, f1
@@ -2071,7 +2071,7 @@ asm void fn_8004DC8C(...) {
     li r4, 0x0
     li r5, 0x260
     li r6, 0x1c0
-    bl fn_800599D0
+    bl GXCopyFrameToTex
     lfs f1, lbl_80368FCC(r0)
     li r3, 0x0
     lbz r7, lbl_803672BD(r0)
@@ -2170,7 +2170,7 @@ asm void fn_8004DEAC(...) {
     li r5, 0x260
     li r6, 0x1c0
     lwz r7, lbl_803672B4(r0)
-    bl fn_800599D0
+    bl GXCopyFrameToTex
     lfs f1, lbl_80368FCC(r0)
     li r3, 0x0
     lbz r7, lbl_803672BD(r0)
@@ -2632,7 +2632,7 @@ asm void fn_8004E178(...) {
     lfs f1, 0x124(r1)
     fsubs f0, f1, f0
     stfs f0, 0x178(r31)
-    bl fn_8005A1E8
+    bl GXProjectPoint
     lfs f0, 0x170(r31)
     fcmpo cr0, f0, f31
     ble L8004E628
@@ -2910,7 +2910,7 @@ asm void fn_8004E670(...) {
     lfs f1, 0x124(r1)
     fsubs f0, f1, f0
     stfs f0, 0x178(r31)
-    bl fn_8005A1E8
+    bl GXProjectPoint
     L8004E9A8:
     lwz r3, 0x170(r31)
     lwz r0, 0x174(r31)

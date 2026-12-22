@@ -45,7 +45,7 @@ extern void fn_80040844(...);
 extern void fn_800462FC(...);
 extern void fn_80046360(...);
 extern void fn_80059F64(...);
-extern void fn_8005A1E8(...);
+extern void GXProjectPoint(...);
 extern void fn_80066D00(...);
 extern void fn_80067708(...);
 extern void fn_80067FDC(...);
@@ -1883,11 +1883,11 @@ asm void fn_80125624(...) {
     addi r5, r1, 0x14
     addi r4, r30, 0xe0
     li r3, 0x0
-    bl fn_8005A1E8
+    bl GXProjectPoint
     addi r4, r31, 0x60
     addi r5, r1, 0x8
     li r3, 0x0
-    bl fn_8005A1E8
+    bl GXProjectPoint
     lfs f3, 0x14(r1)
     lfs f2, 0x8(r1)
     lfs f1, 0x18(r1)

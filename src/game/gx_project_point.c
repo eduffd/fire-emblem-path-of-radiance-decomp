@@ -4,7 +4,7 @@ extern void GXGetViewportv(void* arg0);
 extern void GXProject(void* arg0, void* arg1, void* arg2, float arg3, float arg4,
                       float arg5, float* arg6, float* arg7, float* arg8);
 
-void fn_8005A1E8(char* arg0, float* arg1, float* arg2) {
+void GXProjectPoint(char* arg0, float* arg1, float* arg2) {
     float proj[7];
     float vp[6];
 

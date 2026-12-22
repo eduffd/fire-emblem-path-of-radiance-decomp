@@ -502,7 +502,7 @@
 .endfn fn_8005956C
 
 # .text:0x3D5C | 0x800599D0 | size: 0x7C
-.fn fn_800599D0, global
+.fn GXCopyFrameToTex, global
 /* 800599D0 00056930  94 21 FF E0 */	stwu r1, -0x20(r1)
 /* 800599D4 00056934  7C 08 02 A6 */	mflr r0
 /* 800599D8 00056938  54 63 04 3E */	clrlwi r3, r3, 16
@@ -534,7 +534,7 @@
 /* 80059A40 000569A0  7C 08 03 A6 */	mtlr r0
 /* 80059A44 000569A4  38 21 00 20 */	addi r1, r1, 0x20
 /* 80059A48 000569A8  4E 80 00 20 */	blr
-.endfn fn_800599D0
+.endfn GXCopyFrameToTex
 
 # .text:0x3DD8 | 0x80059A4C | size: 0x1E0
 .fn fn_80059A4C, global

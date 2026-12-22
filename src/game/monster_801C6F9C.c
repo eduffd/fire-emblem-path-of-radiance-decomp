@@ -10,7 +10,7 @@ extern void fn_8005376C(...);
 extern void fn_80055D94(...);
 extern void fn_80057EDC(...);
 extern void fn_8005956C(...);
-extern void fn_800599D0(...);
+extern void GXCopyFrameToTex(...);
 extern void fn_80059A4C(...);
 extern void fn_80059C2C(...);
 extern void fn_8005A028(...);
@@ -541,7 +541,7 @@ asm void fn_801C7644(...) {
     li r4, 0x0
     li r5, 0x260
     li r6, 0x1c0
-    bl fn_800599D0
+    bl GXCopyFrameToTex
     lfs f1, lbl_8036B424(r0)
     mr r9, r31
     addi r8, r1, 0x8

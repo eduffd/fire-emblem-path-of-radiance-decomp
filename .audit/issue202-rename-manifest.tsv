@@ -1,2 +1,9 @@
 wave	kind	old	new	evidence
 1	file	src/game/8001185C_band.c	src/game/gx_setup_tev.c	PR #208 added the mirrored include/game/gx_setup_tev.h; the unit holds GXSetupTexCoordTev and GXSetupTexCoordTevOp
+2	symbol	fn_8008532C	GXSetScissorRect	src/game/800852BC_band.c:14-15 reads four shorts into GXSetScissor; build/GFEE01/asm/game/800852BC_band.s shows four lha then bl GXSetScissor
+2	symbol	fn_800599D0	GXCopyFrameToTex	src/game/fn_800599D0.c:7-13 calls GXSetTexCopySrc, GXSetTexCopyDst, GXCopyTex, GXPixModeSync and GXInvalidateTexAll; callers pass full-frame 0x260x0x1c0
+2	symbol	fn_80067490	GXSetFogFromParam	src/game/fn_80067490.c:44-82 selects fogtype then calls GXSetFog, GXInitFogAdjTable and GXSetFogRangeAdj from FogParam/FogView
+2	symbol	fn_8005A1E8	GXProjectPoint	src/game/fn_8005A1E8.c:7-24 fills proj from view fields then calls GXGetViewportv and GXProject
+2	file	src/game/fn_800599D0.c	src/game/gx_copy_frame_to_tex.c	the unit holds only GXCopyFrameToTex after the symbol rename
+2	file	src/game/fn_80067490.c	src/game/gx_set_fog_from_param.c	the unit holds only GXSetFogFromParam after the symbol rename
+2	file	src/game/fn_8005A1E8.c	src/game/gx_project_point.c	the unit holds only GXProjectPoint after the symbol rename
