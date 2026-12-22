@@ -62,7 +62,7 @@ _run_fixture stops neutralizing the inherited GIT_* for the lane run
 Two behaviour fixtures are selectable by name as well:
   checkout-lock    a held checkout refuses a second gate naming the holder
                    pid, and the OS releases the flock when the holder is
-                   killed (DECISIONS row 2602)
+                   killed (DECISIONS row 2992)
   warm-source      the warm clone qualification refuses a stale HEAD,
                    tracked changes and ninja-dirty candidates by name and
                    clones none of them; a clean candidate qualifies
@@ -274,7 +274,7 @@ def _hostile_lanes(fx: Path) -> tuple[bool, str]:
 def _lock_fixture() -> tuple[bool, str]:
     """Per-checkout gate lock: a held checkout refuses a second gate with
     CheckoutBusy naming the holder pid, and the OS releases the flock when
-    the holder dies (DECISIONS row 2602)."""
+    the holder dies (DECISIONS row 2992)."""
     tmp = Path(tempfile.mkdtemp(prefix="gate-fixture-lock-"))
     problems = []
     child = None
