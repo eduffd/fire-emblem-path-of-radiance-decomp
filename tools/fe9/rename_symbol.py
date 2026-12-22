@@ -19,6 +19,14 @@ from tools.fe9 import cli
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def objcopy_path(root: Path, windows: bool | None = None) -> Path:
+    """Resolve the objcopy binary under root for the host platform."""
+    if windows is None:
+        windows = os.name == "nt"
+    suffix = ".exe" if windows else ""
+    return root / "build" / "binutils" / f"powerpc-eabi-objcopy{suffix}"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = cli.parser(
         "rename_symbol",
@@ -33,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     if not obj.is_file():
         print(f"rename_symbol: missing object {obj}", file=sys.stderr)
         return 1
-    objcopy = ROOT / "build" / "binutils" / "powerpc-eabi-objcopy"
+    objcopy = objcopy_path(ROOT)
     if not objcopy.is_file():
         print(f"rename_symbol: missing {objcopy}", file=sys.stderr)
         return 1
