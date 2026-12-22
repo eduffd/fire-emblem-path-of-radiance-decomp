@@ -4,7 +4,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 ## Project
 
-Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`) plus byte-verified European (`GFEP01`) and Japanese (`GFEJ01`) build targets, statically linked into `sys/main.dol`, on decomp-toolkit (`configure.py` + ninja + objdiff). Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`). GFEP01 has begun its source port with a first relink-verified C unit; GFEJ01 still builds from dtk-split units with its source port deferred.
+Decompilation of Fire Emblem: Path of Radiance (GameCube, USA, game ID `GFEE01`) plus byte-verified European (`GFEP01`) and Japanese (`GFEJ01`) build targets, statically linked into `sys/main.dol`, on decomp-toolkit (`configure.py` + ninja + objdiff). Hosted on GitHub (`github.com/eduffd/fire-emblem-decomp`). GFEP01 has begun its source port with a first relink-verified C unit; GFEJ01 has a relink-verified full C/C++ source port reusing shared GFEE01 sources through version-gated remap manifests plus JP-only generated units under `src/gfej01/auto/` (100.00% objdiff matched_code, 0 differing bytes).
 
 Before picking work, read `STRATEGY.md`; `COORDINATION.md` holds the claim table.
 
@@ -63,5 +63,5 @@ A commit touching build inputs (`config/GFEE01/build.sha1`, `config/GFEE01/confi
 - mwcc runs under wibo on Rosetta — no wine or Docker; wibo needs `-nosyspath` for include dirs; run trial compiles from bash scripts, not zsh eval.
 - `configure.py` prints `Missing configuration for <unit>` lines for parked units — expected; exit 0 is the verdict.
 - `DECISIONS.tsv` appends go through `cite`; `docs/lessons.tsv` is append-only. Read both for grounding before revisiting scaffolding decisions.
-- Matching loop: split → write C → `configure.py` → `ninja` → `dol_check.py --relink`. Symbols live in `config/GFEE01/symbols.txt`; non-derivable unit facts live in `config/GFEE01/units.toml`. GFEP01 and GFEJ01 use dtk-derived `config/GFEP01/symbols.txt` and `config/GFEJ01/symbols.txt` with their split declarations; GFEP01's source port has started with the first verified slice and `.audit/gfep01-function-map.tsv`, while the GFEJ01 C source port is deferred pending `.audit/gfej01-target-report.md`.
+- Matching loop: split → write C → `configure.py` → `ninja` → `dol_check.py --relink`. Symbols live in `config/GFEE01/symbols.txt`; non-derivable unit facts live in `config/GFEE01/units.toml`. GFEP01 and GFEJ01 use dtk-derived `config/GFEP01/symbols.txt` and `config/GFEJ01/symbols.txt` with their split declarations; GFEP01's source port has started with the first verified slice and `.audit/gfep01-function-map.tsv`; GFEJ01's full C/C++ source port reuses shared GFEE01 sources through `config/GFEJ01/reuse.tsv`, `asm_patch.jsonl`, and `source_rules.jsonl`, with JP-only generated units under `src/gfej01/auto/`, and is recorded in `.audit/gfej01-100.tsv` and DECISIONS rows 3164-3166.
 - The disc's FST/data files are scrambled: don't read game data directly from the dump.

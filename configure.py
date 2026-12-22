@@ -3923,19 +3923,128 @@ def build_config(args=None) -> ProjectConfig:
             },
         ]
     elif config.version == "GFEJ01":
-        # GFEJ01 source-port registrations live in their own list so the
-        # GFEE01 library table above stays untouched.
-        config.libs = [
-            {
-                "lib": "game",
-                "mw_version": "GC/2.7",
-                "cflags": cflags_game,
-                "progress_category": "game",
-                "objects": [
-                    Object(Matching, "game/fn_800056CC.c"),
-                ],
-            },
-        ]
+        # GFEJ01 shared-source units are selected by config/GFEJ01/reuse.tsv.
+        # Each object reuses its GFEE01 compiler, flags and library options;
+        # its manifest remap map is applied as a simultaneous token rename
+        # into build/GFEJ01/gen/ so chains like old->new where new is another
+        # old name cannot cascade through the C preprocessor. Generated
+        # GFEJ01-only units carry a template column naming the GFEE01 object
+        # whose library options they reuse.
+        import shlex
+
+        from tools.fe9 import gfej01_reuse
+
+        manifest_path = Path("config/GFEJ01/reuse.tsv")
+        manifest = gfej01_reuse.read_manifest(manifest_path)
+        by_unit = {}
+        for row in manifest:
+            unit = row["unit"]
+            prev = by_unit.get(unit)
+            if prev is None:
+                by_unit[unit] = row
+            elif (prev.get("flags", "") != row.get("flags", "")
+                  or prev.get("template", "") != row.get("template", "")):
+                raise SystemExit(
+                    "GFEJ01 manifest rows for " + unit
+                    + " disagree on flags/template")
+        patch_path = Path("config/GFEJ01/asm_patch.jsonl")
+        asm_patches = gfej01_reuse.load_asm_patches(patch_path)
+        rules_path = Path("config/GFEJ01/source_rules.jsonl")
+        source_rules = gfej01_reuse.load_source_rules(rules_path)
+        gfej_syms = gfej01_reuse.load_symbols(gfej01_reuse.SYMBOLS_B)
+        decl_types = gfej01_reuse.load_decl_types()
+        gen_dir = config.out_path() / "gen"
+        reconfig = list(config.reconfig_deps or [])
+        reconfig.append(manifest_path)
+        if patch_path.is_file():
+            reconfig.append(patch_path)
+        if rules_path.is_file():
+            reconfig.append(rules_path)
+
+        known = {}
+        for lib in config.libs or []:
+            for obj in lib["objects"]:
+                known[obj.name] = (lib, obj)
+
+        def prepare_source(unit, opts, src_path, template_lib=None):
+            row = by_unit[unit]
+            remap = gfej01_reuse.parse_remap_flags(
+                shlex.split(row.get("flags", "")))
+            gen_path = gen_dir / unit
+            gen_path.parent.mkdir(parents=True, exist_ok=True)
+            src_text = src_path.open(encoding="utf-8", newline="").read()
+            gen_text = gfej01_reuse.rewrite_source(src_text, remap)
+            rules = source_rules.get(unit, [])
+            if rules:
+                gen_text = gfej01_reuse.apply_source_rules(
+                    gen_text, rules, gfej_syms)
+            if unit in asm_patches:
+                gen_text = gfej01_reuse.apply_asm_patches(
+                    gen_text, asm_patches[unit], gfej_syms, decl_types)
+            gen_path.write_text(gen_text, encoding="utf-8", newline="")
+            opts["src_dir"] = gen_dir.as_posix()
+            opts["source"] = unit
+            opts["extra_cflags"] = list(opts.get("extra_cflags") or [])
+            reconfig.append(src_path)
+            return opts
+
+        gfej_libs = []
+        found = set()
+        for lib in config.libs or []:
+            objects = []
+            for obj in lib["objects"]:
+                row = by_unit.get(obj.name)
+                if row is None:
+                    continue
+                opts = dict(obj.options)
+                src_dir_opt = opts.get("src_dir") or config.src_dir
+                source_opt = opts.get("source") or obj.name
+                src_path = Path(src_dir_opt) / source_opt
+                opts = prepare_source(obj.name, opts, src_path)
+                objects.append(Object(obj.completed, obj.name, **opts))
+                found.add(obj.name)
+            if objects:
+                new_lib = dict(lib)
+                new_lib["objects"] = objects
+                gfej_libs.append(new_lib)
+
+        extra_libs = {}
+        for unit, row in by_unit.items():
+            if unit in found:
+                continue
+            template = row.get("template") or ""
+            if not template or template not in known:
+                raise SystemExit(
+                    "GFEJ01 manifest unit " + unit + " has no GFEE01 template")
+            tlib, tobj = known[template]
+            src_path = Path(config.src_dir) / unit
+            if not src_path.is_file():
+                raise SystemExit(
+                    "GFEJ01 generated source missing: " + src_path.as_posix())
+            opts = dict(tobj.options)
+            if opts.get("cflags") is not None:
+                kept = [f for f in opts["cflags"]
+                        if not f.startswith("-lang")]
+                opts["cflags"] = kept or None
+            if opts.get("extra_cflags"):
+                opts["extra_cflags"] = [f for f in opts["extra_cflags"]
+                                        if not f.startswith("-lang")]
+            opts = prepare_source(unit, opts, src_path)
+            key = id(tlib)
+            if key not in extra_libs:
+                new_lib = {k: v for k, v in tlib.items() if k != "objects"}
+                new_lib["objects"] = []
+                extra_libs[key] = new_lib
+                gfej_libs.append(new_lib)
+            extra_libs[key]["objects"].append(
+                Object(Matching, unit, **opts))
+            found.add(unit)
+        missing = sorted(set(by_unit) - found)
+        if missing:
+            raise SystemExit("GFEJ01 manifest names objects absent from the "
+                             "GFEE01 library table: " + ", ".join(missing))
+        config.reconfig_deps = reconfig
+        config.libs = gfej_libs
     elif config.version != VERSIONS[DEFAULT_VERSION]:
         config.libs = []
 
@@ -3987,6 +4096,16 @@ def build_config(args=None) -> ProjectConfig:
             "command": "$python -m tools.fe9.section_align $in $out $section $align",
             "description": "ALIGN $out",
         },
+        {
+            "name": "rename_symbol",
+            "command": "$python -m tools.fe9.rename_symbol $in $out $maps",
+            "description": "RENAME $out",
+        },
+        {
+            "name": "gfej01_reloc_sync",
+            "command": "$python -m tools.fe9.gfej01_reloc_sync $out",
+            "description": "SYNC $out",
+        },
     ]
     config.custom_build_steps = {
         "post-compile": [
@@ -4011,7 +4130,30 @@ def build_config(args=None) -> ProjectConfig:
         ],
     }
 
-    if config.version != VERSIONS[DEFAULT_VERSION]:
+    if config.version == "GFEJ01":
+        auto_inputs = [
+            build_out / "src" / Path(unit).with_suffix(".o")
+            for unit in by_unit
+            if unit.startswith("gfej01/auto/") and unit.endswith(".c")
+        ]
+        config.custom_build_steps = {
+            "post-compile": [
+                {
+                    "outputs": build_out / "src" / "Runtime.PPCEABI.H" / "CPlusLibPPC.renamed",
+                    "rule": "rename_symbol",
+                    "inputs": build_out / "src" / "Runtime.PPCEABI.H" / "CPlusLibPPC.o",
+                    "variables": {
+                        "maps": "__dt__26__partial_array_destructorFv=dtor_80226B0C",
+                    },
+                },
+                {
+                    "outputs": build_out / "auto_reloc_sync.stamp",
+                    "rule": "gfej01_reloc_sync",
+                    "inputs": auto_inputs,
+                },
+            ],
+        }
+    elif config.version != VERSIONS[DEFAULT_VERSION]:
         config.custom_build_steps = {}
 
     return config
