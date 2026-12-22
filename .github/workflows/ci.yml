@@ -175,6 +175,12 @@ jobs:
       - name: Rename symbol fixtures
         run: python3 -m tools.fe9.rename_symbol_fixtures
 
+      # rename_wave is the table-driven codemod for issue #202: one
+      # manifest updates every owning surface, or refuses on a stale
+      # reference, missing input or collision without writing.
+      - name: Rename wave fixtures
+        run: python3 -m tools.fe9.rename_wave_fixtures
+
       - name: Input classification fixtures
         run: python3 -m tools.fe9.inputs_fixtures
 
