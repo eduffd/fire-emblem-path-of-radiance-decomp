@@ -36,9 +36,9 @@ Layers:
              the guarding layer must go RED, so a green run is known to
              be able to fail
   live       the real GFEE01 model load (tools.fe9.model.unit.load) on
-             this tree: invariants hold on the committed config; GFEP01/
-             GFEJ01 lifecycle loading remains GFEE01-only because unit.load
-             has no version parameter yet
+             this tree: invariants hold on the committed config; unit.load
+             accepts version=..., so GFEP01/GFEJ01 select config/<version>,
+             while this layer's live check stays GFEE01
   join       park state's two renderings agree (tools.fe9.parkjoin): a
              governed DECISIONS park row and a units.toml annotation, in
              both directions, with per-state legitimacy markers
@@ -58,8 +58,9 @@ walk), tools/fe9/model/parse.py (splits/units.toml/unclaimable grammar
 including wall/attempt and version paths), tools/fe9/check.py validate
 rules including documented_delta_bound_errors, tools/fe9/slice.py carve
 guards, tools/fe9/parkjoin.py reconciliation, and config/GFEE01 live
-state. GFEP01/GFEJ01 validate path threading is exercised synthetically;
-unit.load live lifecycle remains GFEE01-only.
+state. GFEP01/GFEJ01 validate and parse path threading is exercised
+synthetically; unit.load accepts the target version, and the live layer
+loads GFEE01.
 
 Sync commit: 5f863967 (2026-12-21; the product tree this pass checked;
 verification files updated after that commit).

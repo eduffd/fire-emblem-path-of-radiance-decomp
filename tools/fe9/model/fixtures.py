@@ -1,7 +1,7 @@
 """Model fixtures: the typed boundary, proven on live and synthetic inputs.
 
 Usage: python3 -m tools.fe9.model.fixtures
-       [--only ids,language,splits,measure,checkfile,progress,render,unit,counts,gate,policy,json]
+       [--only ids,language,splits,measure,checkfile,progress,render,unit,counts,gate,policy,json,status]
 """
 import re
 import sys
@@ -773,6 +773,134 @@ def check_json():
             f"head, breakdown names; AUTO {auto['units']} names {span}")
 
 
+def check_status():
+    """Per-version status: each target reads its own report and seal; a
+    missing report refuses naming that target's report and ninja fix."""
+    import contextlib
+    import hashlib
+    import io
+    import json
+    import tempfile
+
+    from tools.fe9 import status, target
+    from tools.fe9.model import unit as unit_model
+
+    probe_name = "game/probe.c"
+    probe_stem = report_stem(probe_name)
+    probe_source = parse_source("src/game/probe.c")
+
+    def fake_registered_sources(version=None):
+        return {probe_stem: probe_source}
+
+    def make_root(root: Path, version: str) -> Path:
+        t = target.resolve(version)
+        (root / t.config_dir).mkdir(parents=True, exist_ok=True)
+        (root / t.build_dir).mkdir(parents=True, exist_ok=True)
+        (root / t.splits).write_text(
+            "Sections:\n"
+            "\t.text       type:code align:32\n"
+            "\n"
+            f"{probe_name}:\n"
+            "\t.text       start:0x80001000 end:0x80001010\n",
+            encoding="utf-8", newline="")
+        (root / t.units).write_text("", encoding="utf-8", newline="")
+        dol_bytes = b"\0" * 0xE4
+        (root / t.build_dol).write_bytes(dol_bytes)
+        sha = hashlib.sha1(dol_bytes).hexdigest()
+        (root / t.checkfile).write_text(
+            f"{sha}  {t.build_dol.as_posix()}\n",
+            encoding="utf-8", newline="")
+        report_doc = {
+            "measures": {"matched_code": 16, "total_code": 16},
+            "units": [{
+                "name": str(probe_stem),
+                "metadata": {"auto_generated": False,
+                             "source_path": probe_source.path},
+                "measures": {"fuzzy_match_percent": 100.0,
+                             "matched_code": 16, "total_code": 16},
+            }],
+        }
+        (root / t.report).write_text(
+            json.dumps(report_doc), encoding="utf-8", newline="")
+        return root
+
+    summary = []
+    for version in target.VERSIONS:
+        with tempfile.TemporaryDirectory() as d:
+            root = make_root(Path(d), version)
+            saved = unit_model.registered_sources
+            unit_model.registered_sources = fake_registered_sources
+            try:
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    rc = status.main(["--version", version, "--json",
+                                      str(root)])
+            finally:
+                unit_model.registered_sources = saved
+            text = out.getvalue()
+            _require(rc == 0,
+                     f"status --version {version} exited {rc}: {text}")
+            payload = json.loads(text)
+            _require(payload.get("version") == version,
+                     f"status JSON version {payload.get('version')!r} != "
+                     f"{version!r}")
+            _require(payload.get("matched_code") == 16
+                     and payload.get("total_code") == 16,
+                     f"{version} status totals "
+                     f"{payload.get('matched_code')}/"
+                     f"{payload.get('total_code')} != 16/16")
+            _require(payload.get("seal", {}).get("state") == "match",
+                     f"{version} seal state is "
+                     f"{payload.get('seal', {}).get('state')!r}, want match")
+            report_rel = f"build/{version}/report.json"
+            progress = payload.get("progress", {})
+            matched = f"objdiff matched_code, {report_rel}"
+            total = f"objdiff total_code, {report_rel}"
+            _require(progress.get("dol", {}).get("basis") == matched,
+                     f"{version} DOL basis "
+                     f"{progress.get('dol', {}).get('basis')!r} != "
+                     f"{matched!r}")
+            _require(progress.get("predicate", {}).get("basis") == matched,
+                     f"{version} predicate basis "
+                     f"{progress.get('predicate', {}).get('basis')!r} != "
+                     f"{matched!r}")
+            _require(progress.get("tiling", {}).get("basis") == total,
+                     f"{version} tiling basis "
+                     f"{progress.get('tiling', {}).get('basis')!r} != "
+                     f"{total!r}")
+            registered = payload.get("breakdown", {}).get("registered", {})
+            _require(registered.get("units") == 1
+                     and registered.get("claimed_code_bytes") == 16
+                     and registered.get("names") == [probe_name],
+                     f"{version} registered breakdown {registered!r} != "
+                     f"1 unit / 16B / {probe_name}")
+            summary.append(f"{version} report {report_rel}")
+
+    for version in target.VERSIONS:
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                status.derive(Path(d), version=version)
+            except SystemExit as e:
+                message = str(e)
+            else:
+                raise AssertionError(
+                    f"status.derive missing report for {version} did not "
+                    "raise SystemExit")
+            _require(f"build/{version}/report.json" in message,
+                     f"{version} missing-report message lost its report "
+                     f"path: {message}")
+            _require(f"ninja build/{version}/report.json" in message,
+                     f"{version} missing-report message lost its fix: "
+                     f"{message}")
+            if version != target.DEFAULT_VERSION:
+                _require("GFEE01" not in message,
+                         f"{version} missing-report message names "
+                         f"GFEE01: {message}")
+    return ("per-version status reads its own report, seal, and bases; "
+            "missing reports refuse naming the target path and ninja fix; "
+            + ", ".join(summary))
+
+
 FIXTURES = [
     ("ids", check_ids),
     ("language", check_language),
@@ -786,6 +914,7 @@ FIXTURES = [
     ("gate", check_gate),
     ("policy", check_policy),
     ("json", check_json),
+    ("status", check_status),
 ]
 
 

@@ -7,14 +7,14 @@ as the repo's progress share.
 """
 import re
 
+from tools.fe9 import target
 from tools.fe9.model.language import Language
-from tools.fe9.model.measure import MeasureBasis
 from tools.fe9.model.policy import (DispatchPolicy, Routes, backend_slots,
                                     standing_line)
 from tools.fe9.model.progress import Progress
-from tools.fe9.model.verdict import DOL_PATH, SEAL_PATH, Seal, SealState
+from tools.fe9.model.verdict import Seal, SealState
 
-_BASIS = MeasureBasis.OBJDIFF.value
+_DEFAULT_REPORT = target.DEFAULT.report.as_posix()
 BRIEF_SECTIONS = ("GOAL", "SCOPE", "CONTEXT", "ACCEPTANCE", "VERIFY",
                   "TIMEBOX", "FORBIDDEN", "REPORT", "STANDING")
 KICKOFF_SECTIONS = ("PREFLIGHT", "TOPOLOGY", "POLICY", "FORBIDDEN",
@@ -28,13 +28,16 @@ def brief_sections(text: str) -> set[str]:
     return {m.group(1) for m in map(_SECTION.match, text.splitlines()) if m}
 
 
-def verdict_basis(seal: Seal) -> str:
+def verdict_basis(seal: Seal, version: str | None = None) -> str:
     """The evidence line beside a unit verdict."""
+    t = target.resolve(version)
+    dol = t.build_dol.as_posix()
+    seal_path = t.checkfile.as_posix()
     if seal.state is SealState.MATCH:
-        return f"seal match: {DOL_PATH} sha1 equals {SEAL_PATH}"
+        return f"seal match: {dol} sha1 equals {seal_path}"
     if seal.state is SealState.DRIFTED:
-        return f"seal drifted: {DOL_PATH} sha1 differs from {SEAL_PATH}"
-    return f"seal unknown: {DOL_PATH} or {SEAL_PATH} absent"
+        return f"seal drifted: {dol} sha1 differs from {seal_path}"
+    return f"seal unknown: {dol} or {seal_path} absent"
 
 
 def _b(n: int) -> str:
@@ -42,9 +45,10 @@ def _b(n: int) -> str:
 
 
 def stale_line(stale: dict) -> str:
-    line = ("REPORT STALE: build/GFEE01/report.json is out of date per the "
+    report = stale.get("report", _DEFAULT_REPORT)
+    line = (f"REPORT STALE: {report} is out of date per the "
             "build-graph oracle")
-    evidence = [stale.get("oracle", "ninja -n build/GFEE01/report.json")]
+    evidence = [stale.get("oracle", f"ninja -n {report}")]
     if stale.get("report_mtime"):
         evidence.append(f"report {stale['report_mtime']}")
     if "dol_mtime" in stale:
@@ -81,7 +85,7 @@ def progress_lines(progress: Progress, stale: dict | None = None) -> list[str]:
     out.append(
         f"  C/C++ predicate share: {_b(p.source_matched)} / "
         f"{_b(p.dol_total)} DOL code bytes ({p.percent:.2f}%)  "
-        f"[basis: {_BASIS}]")
+        f"[basis: {p.basis.value}]")
     out.append(
         f"  Assembly-side remainder: {_b(p.asm_remaining)} "
         f"({p.asm_percent:.2f}%)  [basis: DOL code bytes minus C/C++ "
@@ -89,7 +93,8 @@ def progress_lines(progress: Progress, stale: dict | None = None) -> list[str]:
     out.append(
         f"  DOL objdiff measure: {_b(progress.dol.part)} / "
         f"{_b(progress.dol.whole)} ({progress.dol.percent:.2f}%)  "
-        f"[basis: {_BASIS}; counts C/C++ and assembly alike]")
+        f"[basis: {progress.dol.basis.value}; counts C/C++ and assembly "
+        f"alike]")
     out.append(
         f"  Registered source: {c.files + cpp.files:,} C/C++ units, "
         f"{asm.files:,} assembly units  [basis: configure.py source option]")

@@ -27,7 +27,11 @@ record their measured deltas and source-reuse plans,
 `.audit/gfep01-function-map.tsv` records the per-function GFEP01-to-GFEE01
 reuse map, and `.audit/gfej01-100.tsv` records the GFEJ01 port trail.
 
-Live GFEE01 source status: `python3 -m tools.fe9.status` (the former generated status block was removed; the README carries no derived state).
+Live source status: `python3 -m tools.fe9.status` for GFEE01, or
+`python3 -m tools.fe9.status --version GFEP01` and
+`python3 -m tools.fe9.status --version GFEJ01` for the other targets (the
+former generated status block was removed; the README carries no derived
+state).
 
 It builds `sys/main.dol` for all three game IDs:
 
@@ -133,10 +137,12 @@ Docker or Wine is needed.
    `config/GFEJ01/build.sha1` seals the GFEJ01 relinked DOL. After a
    GFEJ01 PASS, seal it with `python3 -m tools.fe9.seal --version GFEJ01`.
 
-5. Print GFEE01 progress:
+5. Print progress (GFEE01 is the default target):
 
    ```sh
    python3 -m tools.fe9.status
+   python3 -m tools.fe9.status --version GFEP01
+   python3 -m tools.fe9.status --version GFEJ01
    ```
 
 # Diffing
@@ -146,12 +152,13 @@ it with the [objdiff](https://github.com/encounter/objdiff) desktop app:
 changes to source files, headers, `configure.py`, `splits.txt` or
 `symbols.txt` rebuild automatically.
 
-`build/GFEE01/report.json` carries the per-object measures that
-`python3 -m tools.fe9.status` derives from. `tools/o2dol.py` compares object
-symbols against the GFEE01 DOL directly. Once configured with `-v GFEP01`
-or `-v GFEJ01`, `ninja build/<version>/report.json` generates an objdiff
-report for that target's units; the status summary and `dol_check --version
-<version>` progress summary remain GFEE01-only.
+`build/<version>/report.json` carries the per-object measures that
+`python3 -m tools.fe9.status --version <version>` derives from (GFEE01 is
+the default). `tools/o2dol.py` compares object symbols against the GFEE01
+DOL directly. Once configured with `-v GFEP01` or `-v GFEJ01`,
+`ninja build/<version>/report.json` generates that target's objdiff report,
+and `python3 -m tools.fe9.status --version GFEP01|GFEJ01` plus
+`dol_check.py --version <version> --relink` print progress against it.
 
 Use `python3 -m tools.fe9.dol_delta` to compare two DOLs and their symbol
 tables.
@@ -210,10 +217,12 @@ build-only configure fallback.
   apploader descrambles at boot. This matters for asset research and a
   future reimplementation, not for the DOL decompilation.
 - GFEP01 has a first relink-verified C source slice; its full source
-  decompilation, status progress surface, and fleet tooling remain
-  deferred. GFEJ01 has a full relink-verified C/C++ source port reusing
-  shared GFEE01 sources plus generated units under `src/gfej01/auto/`; its
-  status progress surface and fleet tooling also remain deferred.
+  decompilation and fleet tooling remain deferred. GFEJ01 has a full
+  relink-verified C/C++ source port reusing shared GFEE01 sources plus
+  generated units under `src/gfej01/auto/`; fleet tooling remains deferred.
+  Both targets have a status progress surface through
+  `python3 -m tools.fe9.status --version GFEP01|GFEJ01` once
+  `ninja build/<version>/report.json` generates their report.
 
 # Credits
 

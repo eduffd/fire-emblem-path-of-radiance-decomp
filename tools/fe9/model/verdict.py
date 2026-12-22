@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
+from tools.fe9 import target
 from tools.fe9.model.claim import Claim, Disposition
 from tools.fe9.model.ids import Sha1
 from tools.fe9.model.parse import (
@@ -58,16 +59,17 @@ class UnitVerdict(Enum):
     BY_DESIGN = "by-design"
 
 
-def seal_of(root: Path) -> Seal:
-    """Read the built DOL and the sealed SHA-1. Absent files are UNKNOWN,
-    and so is a checkfile outside its grammar: a pin nobody sealed attests
-    nothing, and the surfaces that print the seal must degrade, not crash
-    on a hand-written value the Sha1 brand happens to accept."""
-    dol_path = Path(root) / DOL_PATH
+def seal_of(root: Path, version: str | None = None) -> Seal:
+    """Read the target's built DOL and the sealed SHA-1. Absent files are
+    UNKNOWN, and so is a checkfile outside its grammar: a pin nobody sealed
+    attests nothing, and the surfaces that print the seal must degrade, not
+    crash on a hand-written value the Sha1 brand happens to accept."""
+    t = target.resolve(version)
+    dol_path = Path(root) / t.build_dol
     dol_sha = (Sha1(hashlib.sha1(dol_path.read_bytes()).hexdigest())
                if dol_path.exists() else None)
     try:
-        claim = read_checkfile(root)
+        claim = read_checkfile(root, version=t.version)
     except CheckfileError:
         claim = None
     build_sha = claim.sha if claim is not None else None

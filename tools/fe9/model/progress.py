@@ -20,7 +20,9 @@ from tools.fe9.model.measure import (
     Exact,
     MeasureBasis,
     Partial,
+    matched_basis,
     matched_bytes,
+    total_basis,
 )
 from tools.fe9.model.verdict import UnitVerdict
 
@@ -137,7 +139,7 @@ class Progress:
                     LanguageBytes(language, 0, 0, 0))
 
 
-def build(units, rep) -> Progress:
+def build(units, rep, version: str | None = None) -> Progress:
     """Join the unit set's claims, sources, and measures. ``units`` is
     model.unit.UnitSet, ``rep`` is report.Report (its DOL totals)."""
     registered = units.by_disposition(Disposition.REGISTERED)
@@ -187,12 +189,15 @@ def build(units, rep) -> Progress:
     source_matched = sum(
         lb.matched for lb in by_language
         if lb.language in (Language.C, Language.CPP))
+    matched = matched_basis(version)
+    total = total_basis(version)
     return Progress(
-        dol=ByteShare(rep.matched_code, dol_total, MeasureBasis.OBJDIFF),
+        dol=ByteShare(rep.matched_code, dol_total, matched),
         by_language=by_language,
-        predicate=PredicateProgress(source_matched, dol_total),
+        predicate=PredicateProgress(source_matched, dol_total, matched),
         classes=MeasureClasses(**classes),
-        tiling=ClaimTiling(claimed, unclaimed, unclaimable, dol_total),
+        tiling=ClaimTiling(claimed, unclaimed, unclaimable, dol_total,
+                           total),
         registered_units=len(registered),
         auto_units=auto_units,
         auto_bytes=auto_bytes,
