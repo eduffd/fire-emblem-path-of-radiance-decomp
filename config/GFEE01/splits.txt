@@ -2515,8 +2515,11 @@ game/gutil_80078A24.c:
 game/80078B6C_band.c:
 	.text       start:0x80078B6C end:0x80078C94
 
+game/gutil_80078C94_head.c:
+	.text       start:0x80078C94 end:0x80078CC0
+
 game/gutil_80078C94.c:
-	.text       start:0x80078C94 end:0x80078D48
+	.text       start:0x80078CC0 end:0x80078D48
 
 game/80078D48_band.c:
 	.text       start:0x80078D48 end:0x80078F88
