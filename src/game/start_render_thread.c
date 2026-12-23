@@ -12,7 +12,7 @@ extern void* OSGetCurrentThread(void);
 extern void OSCreateThread(void*, void*, void*, void*, unsigned int, int, int);
 extern void OSResumeThread(void*);
 
-void fn_80006314(void) {
+void StartRenderThread(void) {
     lbl_80367131 = 0;
     lbl_80367130 = 0;
     OSInitThreadQueue(&lbl_80367138);

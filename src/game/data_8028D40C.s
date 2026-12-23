@@ -1295,7 +1295,7 @@
 	.4byte fn_800EB210
 	.4byte 0x0000100A
 	.4byte 0x0000200F
-	.4byte fn_800E9B10
+	.4byte CARDOpenAndClose
 	.4byte 0x00000000
 .endobj lbl_8028E484
 

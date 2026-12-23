@@ -41,7 +41,7 @@ extern void fn_800059FC(...);
 extern void fn_80005A84(...);
 extern void fn_80005C18(...);
 extern void fn_80005C60(...);
-extern void fn_80006314(...);
+extern void StartRenderThread(...);
 extern void fn_80006754(...);
 extern void fn_80007B04(...);
 extern void fn_80008B94(...);
@@ -813,7 +813,7 @@ asm void main(...) {
     bl OSResumeThread
     bl fn_8000D5C8
     bl fn_8005BCF0
-    bl fn_80006314
+    bl StartRenderThread
     li r3, 0x0
     li r4, 0x800
     bl fn_80005A84

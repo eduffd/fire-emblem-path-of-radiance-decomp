@@ -10,7 +10,7 @@ extern void fn_8004B0C8(...);
 extern void fn_8004B110(...);
 extern void fn_8004B158(...);
 extern void fn_8004B1A0(...);
-extern void fn_8004B3DC(...);
+extern void GXSetupTevStage(...);
 extern void fn_8004FE98(...);
 extern void fn_8005BA10(...);
 extern void fn_8005C144(...);
@@ -440,9 +440,9 @@ asm void fn_8004EB14(...) {
     stb r3, 0x169(r31)
     mr r3, r26
     bl fn_80060638
-    lis r5, fn_8004B3DC@ha
+    lis r5, GXSetupTevStage@ha
     li r4, 0x0
-    addi r5, r5, fn_8004B3DC@l
+    addi r5, r5, GXSetupTevStage@l
     li r6, 0x4000
     bl fn_800688D4
     stw r31, 0x90(r26)
