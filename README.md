@@ -206,14 +206,17 @@ an accept verdict. For GFEJ01, only
 `.claude/skills/verify/scripts/dol_check.py --version GFEJ01 --relink` is
 an accept verdict. Commits touching build inputs for any target, as
 classified by `tools/fe9/inputs.py`, carry a verdict trailer. CI has two
-check lanes. A GitHub-hosted `ubuntu-latest` job installs pinned x86_64
-ruff 0.16.10 and ninja 1.13.2, then runs one command list,
-`python3 -m tools.fe9.ci_lanes --run`, covering the checks that need no
-dump, build directory, or local dump store. The self-hosted ARM64 verify
-lane keeps configure, build, relink, and report-dependent model checks in a
-matrix over GFEE01, GFEP01, and GFEJ01 on every pull request touching build
-inputs, uploading each target's `build/<version>/report.json`. A missing
-target dump runs the named build-only configure fallback.
+check lanes and runs on pull requests, pushes to `main`, and manual
+dispatch, so the README status badge follows main HEAD. A GitHub-hosted
+`ubuntu-latest` job installs pinned x86_64 ruff 0.16.10 and ninja 1.13.2,
+then runs one command list, `python3 -m tools.fe9.ci_lanes --run`, covering
+the checks that need no dump, build directory, or local dump store. On a
+push to `main` this hosted lane and the verdict trailer audit refresh the
+badge without rerunning the self-hosted verify lane. The self-hosted ARM64
+verify lane keeps configure, build, relink, and report-dependent model
+checks in a matrix over GFEE01, GFEP01, and GFEJ01 on every pull request
+touching build inputs, uploading each target's `build/<version>/report.json`.
+A missing target dump runs the named build-only configure fallback.
 
 A clean clone reproduces the hosted lane without `orig/`, `build/`, or a
 dump store. Put Python, ruff 0.16.10, and ninja 1.13.2 on `PATH`, then run:

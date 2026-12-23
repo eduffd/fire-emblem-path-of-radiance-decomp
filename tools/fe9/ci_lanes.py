@@ -138,10 +138,20 @@ def _run_lines(block: str) -> list[str]:
 
 def workflow_errors(text: str) -> list[str]:
     """The CI split drift contract: verify stays the only self-hosted job
-    with its build/relink/model steps, the dumpless job runs the one command
-    list on ubuntu-latest with pinned x86_64 tools and no dump/build
-    literal, and all other jobs run on ubuntu-latest."""
+    with its build/relink/model steps and skips push events, the dumpless
+    job runs the one command list on ubuntu-latest with pinned x86_64 tools
+    and no dump/build literal, all other jobs run on ubuntu-latest, and `on:`
+    keeps the push-to-main trigger that refreshes the README badge."""
     errors: list[str] = []
+    on_text = text.split("\njobs:", 1)[0]
+    if not re.search(
+            r"(?m)^  push:[ \t]*\n    branches:[ \t]*\[main\][^\n]*\n",
+            on_text):
+        errors.append(_fix(
+            "ci.yml: on: is missing the push: branches: [main] trigger; "
+            "main pushes would leave the README badge pinned to an older run",
+            "add `push: branches: [main]` under `on:` so a push to main "
+            "refreshes the badge"))
     jobs = _job_blocks(text)
     verify = jobs.get("verify")
     if verify is None:
@@ -192,6 +202,15 @@ def workflow_errors(text: str) -> list[str]:
                 "artifact name",
                 "restore the verify-evidence-${{ matrix.version }} upload "
                 "artifact name"))
+        if not re.search(
+                r"(?m)^[ \t]*if:.*\bgithub\.event_name\s*!=\s*'push'",
+                verify):
+            errors.append(_fix(
+                "ci.yml: verify job does not skip push events; the "
+                "self-hosted lane must stay PR-only so main pushes refresh "
+                "the badge without duplicate verify runs",
+                "set verify.if to `needs.changes.outputs.build == 'true' && "
+                "github.event_name != 'push'`"))
 
     dumpless_id = None
     if "dumpless" in jobs:

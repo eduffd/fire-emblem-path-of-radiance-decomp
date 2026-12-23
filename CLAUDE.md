@@ -31,7 +31,7 @@ Read the refusal and fix what it names, never hand-fight it.
 - Accept GFEE01 only with `.claude/skills/verify/scripts/dol_check.py --relink` PASS.
 - Accept GFEP01 only with `.claude/skills/verify/scripts/dol_check.py --version GFEP01 --relink` PASS.
 - Accept GFEJ01 only with `.claude/skills/verify/scripts/dol_check.py --version GFEJ01 --relink` PASS.
-- Hosted dump-independent CI lane: with Python, ruff `0.16.10`, and ninja `1.13.2` on `PATH`, a clean clone (no `orig/`, `build/`, or dump store) reproduces the hosted job with `python3 -m tools.fe9.ci_lanes --run`; `--list` prints the inventory and `--check` validates the hosted/self-hosted split; report-dependent model checks stay on the self-hosted verify lane.
+- Hosted dump-independent CI lane: with Python, ruff `0.16.10`, and ninja `1.13.2` on `PATH`, a clean clone (no `orig/`, `build/`, or dump store) reproduces the hosted job with `python3 -m tools.fe9.ci_lanes --run`; `--list` prints the inventory and `--check` validates the hosted/self-hosted split; pushes to `main` run the hosted lane and verdict trailer audit so the README badge follows main HEAD, while report-dependent model checks stay on the self-hosted verify lane, which skips push events.
 <!-- docgen:re-seal:start -->
 A CHECK failure names one fix per half. The pin half: run `.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal` (the only writer of `config/GFEE01/build.sha1`, behind a fresh relink PASS). The identity half's fix names `python3 -m tools.fe9.worktree provision --dol` and never advises re-seal (the rule is check_gate.py's identity fix; DECISIONS row 84 is the class-L incident behind it).
 <!-- docgen:re-seal:end -->

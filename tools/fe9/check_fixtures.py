@@ -887,8 +887,8 @@ def check_docgen():
 
 
 def check_ci_lanes():
-    """Hosted dump-independent CI drift fixture (issue #197): synthetic bad
-    workflows, an inventory leak, missing docs command, and live split."""
+    """Hosted dump-independent CI drift fixture (issues #197, #225): synthetic
+    bad workflows, an inventory leak, missing docs command, and live split."""
     from tools.fe9 import ci_lanes, commits
 
     def block(text: str, job: str) -> str | None:
@@ -990,6 +990,21 @@ def check_ci_lanes():
            ["verdict-audit", "self-hosted", "ubuntu-latest", "fix:"],
            "verdict-audit self-hosted")
 
+    # (i) push-to-main trigger removed: the README badge would pin stale
+    bad = re.sub(
+        r"(?m)^  push:\n    branches: \[main\][^\n]*\n",
+        "", live, count=1)
+    expect(ci_lanes.workflow_errors(bad),
+           ["push", "main", "badge", "fix:"], "push trigger removed")
+
+    # (j) verify push gate removed: duplicate self-hosted verify on main
+    bad = mutate(live, "verify", lambda b: b.replace(
+        "if: needs.changes.outputs.build == 'true' && github.event_name != 'push'",
+        "if: needs.changes.outputs.build == 'true'", 1))
+    expect(ci_lanes.workflow_errors(bad),
+           ["verify", "push", "PR-only", "fix:"],
+           "verify push gate removed")
+
     # inventory leak: synthetic check naming model.fixtures without flag
     leak = commits.Check(
         "leak-model",
@@ -1041,10 +1056,11 @@ def check_ci_lanes():
              and "runs-on: [self-hosted, ARM64]" in verify_block
              and "python3 -m tools.fe9.model.fixtures" in verify_block,
              "verify no longer retains model.fixtures on self-hosted")
-    return ("8 workflow mutations refused by name with fix lines; inventory "
+    return ("10 workflow mutations refused by name with fix lines; inventory "
             "leak refused report-dependent; missing docs command refused "
-            "naming doc and command; live split clean, hosted inventory "
-            "excludes model.fixtures/status, verify stays self-hosted with "
+            "naming doc and command; live split clean, main push trigger and "
+            "PR-only verify gate hold, hosted inventory excludes "
+            "model.fixtures/status, verify stays self-hosted with "
             "model.fixtures")
 
 
