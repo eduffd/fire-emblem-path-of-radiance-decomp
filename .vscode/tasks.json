@@ -2,6 +2,19 @@
   // Use Ctrl+Shift+B to run build tasks.
   // Or "Run Build Task" in the Command Palette.
   "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "gameVersion",
+      "type": "pickString",
+      "description": "Game version to build.",
+      "options": [
+        "GFEE01",
+        "GFEP01",
+        "GFEJ01",
+      ],
+      "default": "GFEE01",
+    },
+  ],
   "tasks": [
     {
       "label": "ninja",
@@ -11,6 +24,12 @@
         "kind": "build",
         "isDefault": true
       }
+    },
+    {
+      "label": "configure",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} configure.py --version ${input:gameVersion}",
+      "problemMatcher": [],
     },
   ]
 }
