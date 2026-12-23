@@ -53,9 +53,12 @@ UNITS = ("config/GFEE01/units.toml", "config/GFEJ01/units.toml",
          "config/GFEP01/units.toml")
 MAP_FN = (".audit/gfej01-function-map.tsv", ".audit/gfep01-fnmap.tsv")
 MAP_BLOB = ".audit/gfep01-function-map.tsv"
-HISTORY = ("DECISIONS.tsv", "docs/lessons.tsv")
+HISTORY = ("DECISIONS.tsv", "docs/lessons.tsv", "COORDINATION.md")
 VERSION_SYMBOLS = ("config/GFEJ01/symbols.txt", "config/GFEP01/symbols.txt")
 VERSION_UNITS = ("config/GFEJ01/units.toml", "config/GFEP01/units.toml")
+VERSION_CONFIGS = ("config/GFEJ01/config.yml", "config/GFEP01/config.yml")
+GFEE_CONFIG = "config/GFEE01/config.yml"
+CONFIGURE = "configure.py"
 VERSION_SOURCE_PREFIXES = ("src/gfep01/", "src/gfej01/",
                            "include/gfep01/", "include/gfej01/")
 PRUNED_DIRS = (".git", ".verify", ".fleet", ".claude", "build", "orig",
@@ -247,9 +250,48 @@ def _edit_reuse_flags(text: str, sym_map: dict[str, str]) -> str:
     return pat.sub(repl, text)
 
 
+def _rewrite_symbols_fulltext(text: str, sym_map: dict[str, str]) -> str:
+    if not sym_map:
+        return text
+    out, pos = [], 0
+    for m in re.finditer(r"[A-Za-z_][A-Za-z0-9_]*", text):
+        tok = m.group(0)
+        if tok not in sym_map:
+            continue
+        s, e = m.span()
+        prev = text[s - 1] if s else ""
+        nxt = text[e] if e < len(text) else ""
+        if prev in ("/", ".") or nxt == ".":
+            continue
+        out.append(text[pos:s])
+        out.append(sym_map[tok])
+        pos = e
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def _edit_force_active(text: str, sym_map: dict[str, str]) -> str:
+    if not sym_map:
+        return text
+    out = []
+    section = None
+    for body, end in _lines(text):
+        top = re.match(r"^([A-Za-z_][A-Za-z0-9_]*):", body)
+        if top:
+            section = top.group(1)
+        elif section == "force_active":
+            m = re.match(r"^(\s*-\s+)([A-Za-z_][A-Za-z0-9_]*)(\s*)$",
+                         body)
+            if m and m.group(2) in sym_map:
+                body = m.group(1) + sym_map[m.group(2)] + m.group(3)
+        out.append(body + end)
+    return "".join(out)
+
+
 def _symbol_addresses(text: str) -> dict[str, int]:
     out: dict[str, int] = {}
-    pat = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\.text:(0x[0-9A-Fa-f]+)")
+    pat = re.compile(
+        r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*[\w.]+:(0x[0-9A-Fa-f]+)")
     for line in text.splitlines():
         m = pat.match(line.strip())
         if m:
@@ -674,6 +716,8 @@ def _symbol_stale(root: Path, texts, virtual, old_names: set[str]) -> list[str]:
             continue
         if rel in VERSION_SYMBOLS or rel in VERSION_UNITS:
             continue
+        if rel in VERSION_CONFIGS:
+            continue
         if rel in SOURCE_RULES:
             continue
         if rel in REUSE:
@@ -805,6 +849,10 @@ def apply_manifest(root: Path, manifest: Path,
                   lambda t: _edit_tsv_columns(t, {"us_name": pending_syms}))
         _edit(modified, root, MAP_BLOB,
               lambda t: _edit_blob_matches(t, pending_syms))
+        _edit(modified, root, GFEE_CONFIG,
+              lambda t: _edit_force_active(t, pending_syms))
+        _edit(modified, root, CONFIGURE,
+              lambda t: _rewrite_symbols_fulltext(t, pending_syms))
     if pending_paths:
         for rel in ("configure.py",) + SPLITS + UNITS:
             _edit(modified, root, rel,
@@ -969,7 +1017,8 @@ def _blocked_symbols(root: Path, names: set[str]) -> dict[str, list[str]]:
     hits: dict[str, list[str]] = {name: [] for name in names}
     if not names:
         return hits
-    skip = {SYMBOLS, *VERSION_SYMBOLS, *VERSION_UNITS, *REUSE, *ASM_PATCH,
+    skip = {SYMBOLS, *VERSION_SYMBOLS, *VERSION_UNITS, *VERSION_CONFIGS,
+            GFEE_CONFIG, CONFIGURE, *REUSE, *ASM_PATCH,
             *SOURCE_RULES, *MAP_FN, MAP_BLOB, *HISTORY}
     rewritten = set(_code_files(root, include_version=False))
     token_re = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
