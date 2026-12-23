@@ -22,5 +22,5 @@ wave	kind	old	new	evidence
 6	file	src/game/fn_800AF71C.c	src/game/queue_voice_record.c	src/game/fn_800AF71C.c holds only fn_800AF71C after the symbol rename; the new path matches QueueVoiceRecord
 6	file	src/game/fn_80201290.c	src/game/push_eu_rgb60hz_state.c	src/game/fn_80201290.c holds only fn_80201290 after the symbol rename; the new path matches PushEuRgb60HzState
 6	file	src/game/fn_8004B3DC.c	src/game/gx_setup_tev_stage.c	src/game/fn_8004B3DC.c holds only fn_8004B3DC after the symbol rename; the new path matches GXSetupTevStage
-6	symbol	fn_800E9B10	CARDOpenAndClose	src/game/fn_800E9B10.c:15-21 stores CARDOpen result at lbl_80320C20+0xA004 and calls CARDClose when the result is not -4; comment lines 1-8 calls it the CARDOpen/CARDClose wrapper; build/GFEE01/asm/game/fn_800E9B10.s:9-32 confirms the calls
+6	symbol	fn_800E9B10	CARDOpenAndClose	src/game/fn_800E9B10.c:15-21 stores CARDOpen result at lbl_80320C20+0xA004 and calls CARDClose when the result is not -4; comment lines 1-6 call it the CARDOpen/CARDClose wrapper; build/GFEE01/asm/game/fn_800E9B10.s:9-32 confirms the calls
 6	file	src/game/fn_800E9B10.c	src/game/card_open_and_close.c	src/game/fn_800E9B10.c holds only fn_800E9B10 after the symbol rename; the new path matches CARDOpenAndClose

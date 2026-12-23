@@ -23,7 +23,7 @@ Symbols and single-function files:
   `src/game/card_open_and_close.c`. Evidence:
   `src/game/fn_800E9B10.c:15-21` stores the `CARDOpen` result at
   `lbl_80320C20+0xA004` and calls `CARDClose` when the result is not `-4`;
-  comment lines 1-8 call it the CARDOpen/CARDClose wrapper;
+  comment lines 1-6 call it the CARDOpen/CARDClose wrapper;
   `build/GFEE01/asm/game/fn_800E9B10.s:9-32` confirms the calls.
 - `fn_800AF71C` -> `QueueVoiceRecord`; `src/game/fn_800AF71C.c` ->
   `src/game/queue_voice_record.c`. Evidence:
@@ -97,10 +97,14 @@ rows applied, 0 files changed, `already applied; no stale references`
 - `ca293a8f` fixes `_code_tokens` so apostrophes in prose comments do not
   hide later identifiers; fixture rewrite adds `caller's` before the
   definition. Fixtures GREEN:
-  `.verify/rename-wave-fixtures-20261222-231223/summary.txt`.
+  `.verify/rename-wave-fixtures-20261222-224635/summary.txt`.
 - `f05a88c0` adds same-address reuse self-maps; fixture asserts
   `-DGXOtherHelper=fn_8000BEEF`. Fixtures GREEN:
-  `.verify/rename-wave-fixtures-20261222-232131/summary.txt`.
+  `.verify/rename-wave-fixtures-20261222-231223/summary.txt`. Post-apply
+  fixture rerun: `.verify/rename-wave-fixtures-20261222-232131/summary.txt`.
+- `07a0ee04` tightens the reuse self-map guard to exact address equality
+  and adds a wrong-address negative probe plus split-range alignment;
+  fixtures GREEN: `.verify/rename-wave-fixtures-20261222-235103/summary.txt`.
 - `python3 -m tools.fe9.cli --check`: GREEN 68 commands clean
   (`.verify/issue202-wave6-cli-check.txt`).
 - `ruff check tools/ configure.py .claude/skills/`: exit 0
@@ -112,5 +116,7 @@ rows applied, 0 files changed, `already applied; no stale references`
 
 Manifest `.audit/issue202-rename-manifest.tsv` now has 25 rows (wave 6 adds
 10). Trail `.audit/issue202-rename.tsv`; DECISIONS row 3175 records wave 6
-via `cite`. The bulk rename/struct backlog remains open; cross-family
-review status is recorded in the trail and PR comment.
+via `cite`, and row 3176 corrects the fixture-pointer mapping and comment
+line references and records the follow-up exact-address guard. The bulk
+rename/struct backlog remains open; cross-family review status is recorded
+in the trail and PR comment.
