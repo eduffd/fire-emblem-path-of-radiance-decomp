@@ -1061,7 +1061,7 @@ game/btlanm_80037D54.c:
 game/fn_80037E00.c:
 	.text       start:0x800370F0 end:0x80037178
 
-game/fn_80037E88.c:
+game/copy_unit_state.c:
 	.text       start:0x80037178 end:0x80037418
 
 game/btlanm_80037E88.c:
