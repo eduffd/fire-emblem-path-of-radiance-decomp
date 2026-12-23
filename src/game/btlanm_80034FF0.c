@@ -1,6 +1,6 @@
 
 extern void fn_800056CC(...);
-extern void fn_80034068(...);
+extern void AppendAnimField(...);
 extern void fn_80034130(...);
 extern void fn_80034BA8(...);
 extern void fn_80034FF0(...);
@@ -223,7 +223,7 @@ asm void fn_800351FC(...) {
     L352b8:
     mr r3, r30
     li r4, 0x29
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r28
     mr r4, r30
     bl fn_80034130
@@ -1152,7 +1152,7 @@ asm void fn_800351FC(...) {
     L360fc:
     mr r3, r30
     li r4, 0x29
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r28
     mr r4, r30
     bl fn_80034BA8

@@ -1,5 +1,5 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_800C0658(...);
 extern void fn_800C1060(...);
@@ -14,7 +14,7 @@ asm void fn_801A251C(...) {
     lis r3, lbl_80296FA8@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80296FA8@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LA2540
     b LA2560

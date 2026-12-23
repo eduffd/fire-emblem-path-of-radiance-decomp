@@ -19,7 +19,7 @@ extern void fn_800142C0(...);
 extern void fn_80015574(...);
 extern void fn_80016B7C(...);
 extern void fn_80019E8C(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_800462FC(...);
 extern void fn_80046360(...);
 extern void fn_80047AF8(...);
@@ -32,12 +32,12 @@ extern void fn_800BDD08(...);
 extern void fn_800C1730(...);
 extern void fn_800C19E8(...);
 extern void fn_800C1BDC(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_800C4638(...);
 extern void fn_80201FC4(...);
-extern void fn_80202024(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_8020293C(...);
 extern void strcmp(...);
 
@@ -85,17 +85,17 @@ asm void fn_800C15A8(...) {
     addi r3, r1, 0x68
     lfs f3, lbl_80369D28(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x8
     bl fn_80201FC4
     addi r4, r1, 0x8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069EA8
     mr r31, r3
     bl fn_80069DBC
@@ -193,17 +193,17 @@ asm void fn_800C1730(...) {
     addi r3, r1, 0x6c
     lfs f3, lbl_80369D28(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xc
     bl fn_8006A384
     addi r4, r1, 0xc
     addi r3, r1, 0x6c
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xc
     addi r3, r1, 0x3c
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069EA8
     mr r31, r3
     bl fn_80069DBC
@@ -332,14 +332,14 @@ asm void fn_800C1984(...) {
     lbz r0, lbl_80367289(r0)
     cmplwi r0, 0x0
     bne LC19b4
-    bl fn_80040844
+    bl GetBMap
     lis r5, fn_800C1730@ha
     li r4, 0x0
     addi r5, r5, fn_800C1730@l
     bl fn_800462FC
     b LC19d8
     LC19b4:
-    bl fn_80040844
+    bl GetBMap
     lis r4, fn_800C1730@ha
     lis r6, 0x1
     addi r5, r4, fn_800C1730@l
@@ -526,7 +526,7 @@ asm void fn_800C1BDC(...) {
     addi r4, r4, 0x53
     bl fn_800C45B8
     mr r31, r3
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     lbz r0, lbl_80367289(r0)
     clrlwi r30, r3, 24
@@ -649,7 +649,7 @@ asm void fn_800C1BDC(...) {
     mr r3, r31
     bl fn_800C19E8
     mr r3, r31
-    bl fn_800C4588
+    bl HeapFree
     LC1e0c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

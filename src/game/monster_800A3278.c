@@ -1,13 +1,13 @@
 
 extern void fn_80007124(...);
 extern void fn_8000727C(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_800BDB9C(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026D8D8[];
@@ -39,13 +39,13 @@ asm void fn_800A3314(...) {
     lwzx r0, r28, r30
     cmplwi r0, 0x0
     beq LA3470
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80369A04(r0)
-    bl fn_80009C0C
+    bl Prim2DAddStateDepth
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lis r3, lbl_8026D8D8@ha
     lwzx r5, r28, r30
     addi r4, r3, lbl_8026D8D8@l
@@ -54,7 +54,7 @@ asm void fn_800A3314(...) {
     crxor 6, 6, 6
     bl sprintf
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x30(r31)
     lis r3, 0x4330
     lha r0, 0x32(r31)
@@ -69,19 +69,19 @@ asm void fn_800A3314(...) {
     stw r3, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     addi r3, r1, 0x8
     bl fn_80007124
     lfs f1, lbl_803699E8(r0)
     bl fn_8000727C
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     mr r3, r28
     mr r4, r29
     bl fn_800BDB9C
     clrlwi. r0, r3, 24
     beq LA3470
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x30(r31)
     lis r3, 0x4330
     lha r0, 0x32(r31)
@@ -97,14 +97,14 @@ asm void fn_800A3314(...) {
     stw r3, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     lis r3, lbl_8026D8D8@ha
     addi r3, r3, lbl_8026D8D8@l
     addi r3, r3, 0x756
     bl fn_80007124
     lfs f1, lbl_803699E8(r0)
     bl fn_8000727C
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     LA3470:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)

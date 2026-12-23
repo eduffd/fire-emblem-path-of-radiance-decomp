@@ -1,7 +1,7 @@
 
 extern int lbl_80367110;
 extern unsigned char lbl_80296FA8[];
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
@@ -68,7 +68,7 @@ int fn_801A06EC(int arg0, int arg1, int arg2) {
         fn_80050C90(entryB);
         return 0;
     }
-    p = fn_8000C0C0(lbl_80296FA8);
+    p = FindProcInstance(lbl_80296FA8);
     p = p != 0 ? p : initp();
     fn_80183EAC(entryA, entryB, s29, s28, p);
     return 1;

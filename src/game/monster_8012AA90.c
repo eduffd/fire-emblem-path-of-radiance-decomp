@@ -1,8 +1,8 @@
 
 extern void fn_800056A0(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_8004721C(...);
 extern void fn_8010FE08(...);
 extern void fn_8010FEEC(...);
@@ -37,7 +37,7 @@ asm void fn_8012AA90(...) {
     li r6, 0x26
     li r7, 0x0
     bl fn_8010FEEC
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     mr r5, r29
     li r6, 0x800
@@ -54,7 +54,7 @@ asm void fn_8012AA90(...) {
     lis r3, lbl_80290AA0@ha
     mr r4, r30
     addi r3, r3, lbl_80290AA0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r5, r3
     b L2AB4C
     L2AB38:

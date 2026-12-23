@@ -4,7 +4,7 @@ extern void fn_8000C070(...);
 extern void fn_80025624(...);
 extern void fn_80057E6C(...);
 extern void fn_80145E9C(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 
 extern unsigned char jumptable_802974DC[];
 extern unsigned char lbl_8027B838[];
@@ -36,7 +36,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x2c8
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r27
     li r4, 0x3
     bl fn_8000C070
@@ -150,7 +150,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x2d8
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801AA410:
     lbz r0, 0x3c(r27)
     cmplwi r0, 0x15
@@ -173,7 +173,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x2f4
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     L_801AA46C:
     lis r3, 0x100
@@ -206,7 +206,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -231,7 +231,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lbz r4, 0x5f(r27)
@@ -263,7 +263,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lbz r4, 0x60(r27)
@@ -295,7 +295,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     rlwinm. r0, r31, 0, 21, 21
     beq L_801AA634
@@ -348,7 +348,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -373,7 +373,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lbz r4, 0x62(r27)
@@ -405,7 +405,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lbz r4, 0x63(r27)
@@ -437,7 +437,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -462,7 +462,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -487,7 +487,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -512,7 +512,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     rlwinm. r0, r31, 0, 23, 23
     beq L_801AAD60
@@ -523,7 +523,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x2f4
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -548,7 +548,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -573,7 +573,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -598,7 +598,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lhz r4, 0x5c(r27)
@@ -623,7 +623,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801AAD60
     lis r3, 0x100
     lbz r28, 0x66(r27)
@@ -659,7 +659,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x66(r27)
     cmpwi r0, 0x0
     beq L_801AAB74
@@ -770,7 +770,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     lhz r0, 0x5c(r27)
     rlwinm. r0, r0, 0, 20, 20
     beq L_801AAD60
@@ -801,7 +801,7 @@ asm void fn_801AA228(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
     addi r3, r3, 0x304
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801AAD60:
     lmw r27, 0xc(r1)
     lwz r0, 0x24(r1)

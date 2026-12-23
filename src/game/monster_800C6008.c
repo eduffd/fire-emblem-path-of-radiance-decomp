@@ -33,7 +33,7 @@ extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZCompLoc(...);
 extern void GXSetZMode(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_800C6E44(...);
 extern void fn_80201FC4(...);
 extern void fn_802025C0(...);
@@ -231,7 +231,7 @@ asm void fn_800C6028(...) {
     lwz r3, 0x30(r31)
     addi r4, r1, 0xa0
     lwz r5, 0x34(r31)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0xa0
     li r4, 0x0
     bl GXLoadTexObj
@@ -450,7 +450,7 @@ asm void fn_800C6028(...) {
     lwz r3, 0x30(r31)
     addi r4, r1, 0x80
     lwz r5, 0x34(r31)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x80
     li r4, 0x0
     bl GXLoadTexObj
@@ -669,7 +669,7 @@ asm void fn_800C6028(...) {
     lwz r3, 0x30(r31)
     addi r4, r1, 0x60
     lwz r5, 0x34(r31)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x60
     li r4, 0x0
     bl GXLoadTexObj
@@ -891,7 +891,7 @@ asm void fn_800C6028(...) {
     lwz r3, 0x30(r31)
     addi r4, r1, 0x40
     lwz r5, 0x34(r31)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x40
     li r4, 0x0
     bl GXLoadTexObj
@@ -1127,7 +1127,7 @@ asm void fn_800C6E44(...) {
     lwz r3, 0x30(r31)
     addi r4, r1, 0x20
     lwz r5, 0x34(r31)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x20
     li r4, 0x0
     bl GXLoadTexObj
@@ -1273,7 +1273,7 @@ asm void fn_800C6E44(...) {
     addi r4, r1, 0x20
     lwz r3, 0x30(r31)
     addi r5, r5, 0x1
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x20
     li r4, 0x0
     bl GXLoadTexObj

@@ -22,7 +22,7 @@
      C(0xc8,0x20) D(0xa8,0x20) G(0x88,0x20) H(0x68,0x20) I(0x48,0x20)
      A(0x3c,0xc) E(0x30,0xc) K(0x24,0xc) J(0x18,0xc) w1(0x14) w2(0x10)
      w3(0xc) w4(0x8); frame 0xf0 with only r31/r30 saved.
-   - strlen goes INLINE in the fn_800C96F8 arg list: DOL emits
+   - strlen goes INLINE in the SetString arg list: DOL emits
      bl strlen; mr r5, r3; addi r3, r30, 0xac — a named len local adds a
      double move (mr r0,r3; mr r5,r0) and grows obj by 4B. The w17-l3
      r31-hoist suspicion did NOT reproduce with this spelling.
@@ -51,12 +51,12 @@ typedef struct { int w[8]; } S20;
 
 extern void fn_800E4688(char *);
 extern int *fn_800E7E4C(int, char *);
-extern int fn_800C93EC(char *);
+extern int GetStringData(char *);
 extern int fn_80010B78(int, float, int);
 extern void fn_800C9ABC(char *, char *, char *);
 extern void fn_800C8DCC(char *, void *, char *);
 extern void fn_800C9A60(char *, int);
-extern void fn_800C96F8(char *, char *, int);
+extern void SetString(char *, char *, int);
 extern int strlen(char *);
 
 extern char lbl_8028DE70[];
@@ -70,7 +70,7 @@ void fn_800DB228(char *obj) {
     p = fn_800E7E4C(*(int *)obj, obj + 0x1c);
     v = 0;
     if (*(u8 *)(obj + 0xb9) != 0) {
-        v = fn_800C93EC(obj + 0xac);
+        v = GetStringData(obj + 0xac);
         v = -fn_80010B78(v, lbl_80369E60, -1) / 2;
     }
     ((void (*)(char *, int, int, char *, int, int, float)) *(int *)(*(int *)(obj + 0x40) + 0x20))(
@@ -110,7 +110,7 @@ char *fn_800DB338(char *obj, void *arg1, void *p2) {
     fn_800C8DCC((char *)&D, p2, (char *)&A);
     C = D;
     fn_800C9A60((char *)&A, -1);
-    fn_800C96F8(obj + 0xac, (char *)&C, strlen((char *)&C));
+    SetString(obj + 0xac, (char *)&C, strlen((char *)&C));
     fn_800C9ABC((char *)&E, lbl_80271560 + 5, (char *)&w2);
     fn_800C8DCC((char *)&G, p2, (char *)&E);
     *(u8 *)(obj + 0xb8) = (G.w[0] != 0);

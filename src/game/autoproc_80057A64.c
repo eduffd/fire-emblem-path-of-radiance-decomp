@@ -1,14 +1,14 @@
 
 extern void fn_80007538(...);
-extern void fn_800075D8(...);
+extern void Prim2DCompleteQuad(...);
 extern void fn_800077B0(...);
-extern void fn_800077D8(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern float lbl_80369108;
 extern float lbl_8036912C;
 extern float lbl_80369134;
@@ -82,17 +82,17 @@ asm void fn_80057AE0(...) {
     addi r0, r3, 0x20
     srawi r29, r0, 1
     L57BD4:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, 0x38(r28)
     lfs f2, 0x3c(r28)
     lfs f3, 0x40(r28)
     lfs f4, lbl_8036912C(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, 0x30(r28)
     mr r4, r27
     li r5, 0x11
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     neg r5, r30
     lbz r0, 0x54(r28)
     srwi r4, r5, 31
@@ -152,7 +152,7 @@ asm void fn_80057AE0(...) {
     add r27, r27, r3
     L57CD0:
     li r3, 0x2
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lwz r0, 0x44(r28)
     cmpwi r0, 0x8
     beq L57CF4
@@ -183,7 +183,7 @@ asm void fn_80057AE0(...) {
     stw r5, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     b L57DB0
     L57D54:
     lis r5, 0x4330
@@ -208,7 +208,7 @@ asm void fn_80057AE0(...) {
     stw r5, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     L57DB0:
     mullw r5, r31, r30
     lis r4, 0x4330
@@ -230,7 +230,7 @@ asm void fn_80057AE0(...) {
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
     bl fn_800077B0
-    bl fn_800075D8
+    bl Prim2DCompleteQuad
     lwz r0, 0x44(r28)
     cmpwi r0, 0x4
     beq L57E30
@@ -250,7 +250,7 @@ asm void fn_80057AE0(...) {
     L57E38:
     bl fn_80007538
     L57E3C:
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     L57E40:
     lmw r26, 0x28(r1)
     lwz r0, 0x44(r1)

@@ -1,6 +1,6 @@
 
-extern void fn_8000C0C0(...);
-extern void fn_8000C60C(...);
+extern void FindProcInstance(...);
+extern void DestroyProcInstance(...);
 extern void fn_8007AD6C(...);
 extern void fn_800AA208(...);
 extern void fn_80109020(...);
@@ -23,7 +23,7 @@ asm void fn_8011D4C8(...) {
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     mr. r31, r3
     beq L1D5CC
     li r29, 0x0
@@ -66,7 +66,7 @@ asm void fn_8011D4C8(...) {
     lwz r3, 0x58(r31)
     cmplwi r3, 0x0
     beq L1D590
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, 0x58(r31)
     L1D590:
@@ -85,7 +85,7 @@ asm void fn_8011D4C8(...) {
     mr r3, r31
     rlwinm r0, r4, 0, 31, 29
     stw r0, lbl_80367110(r0)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L1D5CC:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

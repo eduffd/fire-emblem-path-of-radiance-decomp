@@ -5,7 +5,7 @@ extern unsigned char lbl_802EF4C8[0x18];
 extern unsigned char lbl_802EF4E0[0x7D8];
 extern unsigned char lbl_80330EAC[0xCC4];
 
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern void fn_8002A084(void);
 extern void fn_80026770(void*, void*);
 extern void fn_800319E8(void*);
@@ -32,7 +32,7 @@ extern Entry lbl_802B14E4[0x9F];
 void fn_801A2FE0(void);
 
 void fn_801A2E3C(void* arg) {
-    fn_8000CAA0(lbl_80297144, arg);
+    CreateProcChild(lbl_80297144, arg);
 }
 
 int fn_801A2E68(void) {

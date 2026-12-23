@@ -58,7 +58,7 @@ extern void fn_8006DDDC(...);
 extern void fn_8006DFD8(...);
 extern void fn_8006E478(...);
 extern void GXMetricSampleFrame(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_800C50FC(...);
 extern void fn_800C5300(...);
@@ -324,7 +324,7 @@ asm void fn_8006DA98(...) {
     bl VIWaitForRetrace
     L6ddb4:
     mr r3, r31
-    bl fn_800C4588
+    bl HeapFree
     lwz r0, 0xb4(r1)
     lwz r31, 0xac(r1)
     lwz r30, 0xa8(r1)
@@ -712,7 +712,7 @@ asm void fn_8006DFD8(...) {
     bl VIWaitForRetrace
     L6e35c:
     mr r3, r28
-    bl fn_800C4588
+    bl HeapFree
     li r3, 0x23
     li r4, 0x16
     bl GXSetGPMetric
@@ -1394,7 +1394,7 @@ asm void fn_8006EBC4(...) {
     blr
 }
 
-asm void fn_8006ECCC(...) {
+asm void GXInitTexObjFromEntry(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0

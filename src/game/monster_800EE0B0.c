@@ -31,10 +31,10 @@ extern void GXSetTexCoordGen2(...);
 extern void GXSetTexCopyDst(...);
 extern void GXSetTexCopySrc(...);
 extern void fn_800056A0(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_80023430(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80046360(...);
 extern void fn_80046EB8(...);
 extern void fn_80048478(...);
@@ -73,8 +73,8 @@ extern void fn_80069F04(...);
 extern void fn_8006A374(...);
 extern void fn_8006A37C(...);
 extern void fn_8006A384(...);
-extern void fn_8006ECCC(...);
-extern void fn_800C4588(...);
+extern void GXInitTexObjFromEntry(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_800E4688(...);
 extern void fn_800EE124(...);
@@ -90,8 +90,8 @@ extern void fn_800F0F90(...);
 extern void fn_8014C5A8(...);
 extern void fn_8014D8BC(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_80202870(...);
 extern void fn_8020293C(...);
@@ -205,7 +205,7 @@ asm void fn_800EE124(...) {
     stw r0, 0x4(r31)
     stw r0, lbl_803678DC
     stw r0, lbl_803678E0
-    bl fn_80040844
+    bl GetBMap
     lbz r0, 0x68(r3)
     mr r30, r3
     cmpwi r0, 0x1
@@ -572,14 +572,14 @@ asm void fn_800EE6BC(...) {
     lwz r3, lbl_803678D0
     cmplwi r3, 0x0
     beq L800EE6E4
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, lbl_803678D0
     L800EE6E4:
     lwz r3, lbl_803678D4
     cmplwi r3, 0x0
     beq L800EE6FC
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, lbl_803678D4
     L800EE6FC:
@@ -587,7 +587,7 @@ asm void fn_800EE6BC(...) {
     lwz r3, 0x4(r31)
     cmplwi r3, 0x0
     beq L800EE718
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x4(r31)
     L800EE718:
@@ -666,7 +666,7 @@ asm void fn_800EE72C(...) {
     stfs f0, 0x8c(r1)
     L800EE82C:
     lfs f31, 0x8c(r1)
-    bl fn_80040844
+    bl GetBMap
     mr. r30, r3
     bne L800EE844
     li r3, 0x1
@@ -746,7 +746,7 @@ asm void fn_800EE72C(...) {
     stw r4, 0x64(r1)
     stw r3, 0x68(r1)
     stw r0, 0x6c(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r24, r3
     addi r4, r1, 0x4c
     mr r5, r4
@@ -778,11 +778,11 @@ asm void fn_800EE72C(...) {
     addi r3, r1, 0x12c
     addi r4, r1, 0x22c
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x15c
     addi r4, r1, 0x12c
     addi r5, r1, 0x25c
-    bl fn_80202024
+    bl MatrixMultiply
     mr r4, r25
     addi r3, r1, 0x25c
     li r5, 0x0
@@ -859,11 +859,11 @@ asm void fn_800EE72C(...) {
     addi r3, r1, 0x1bc
     addi r4, r1, 0x22c
     addi r5, r1, 0x18c
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x18c
     addi r3, r1, 0x1ec
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     mr r4, r27
     addi r3, r1, 0x18c
     li r5, 0x0
@@ -1029,7 +1029,7 @@ asm void fn_800EE72C(...) {
     stw r4, 0x28(r1)
     stw r3, 0x2c(r1)
     stw r0, 0x30(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r25, r3
     addi r4, r1, 0x10
     mr r5, r4
@@ -1061,11 +1061,11 @@ asm void fn_800EE72C(...) {
     addi r3, r1, 0xcc
     addi r4, r1, 0x22c
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0xfc
     addi r4, r1, 0xcc
     addi r5, r1, 0x25c
-    bl fn_80202024
+    bl MatrixMultiply
     mr r4, r28
     addi r3, r1, 0x25c
     li r5, 0x0
@@ -1130,7 +1130,7 @@ asm void fn_800EEEF0(...) {
     mulli r0, r0, 0x1c
     add r3, r4, r0
     lhz r27, -0x18(r3)
-    bl fn_80040844
+    bl GetBMap
     lbz r4, 0x5f(r3)
     lis r11, 0x4330
     lbz r0, 0x5e(r3)
@@ -1190,7 +1190,7 @@ asm void fn_800EEEF0(...) {
     stw r4, 0x20(r1)
     stw r3, 0x24(r1)
     stw r0, 0x28(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r31, r3
     addi r4, r1, 0x8
     mr r5, r4
@@ -1222,11 +1222,11 @@ asm void fn_800EEEF0(...) {
     addi r3, r1, 0x64
     addi r4, r1, 0xc4
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x94
     addi r4, r1, 0x64
     addi r5, r1, 0xf4
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069D58
     mr r0, r3
     addi r3, r1, 0xf4
@@ -1244,7 +1244,7 @@ asm void fn_800EEEF0(...) {
     mr r3, r26
     mr r5, r27
     addi r4, r1, 0x44
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     mr r4, r28
     addi r3, r1, 0x44
     bl GXLoadTexObj
@@ -1326,11 +1326,11 @@ asm void fn_800EF1C0(...) {
     addi r3, r1, 0x58
     addi r4, r1, 0x28
     addi r5, r1, 0xb8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xb8
     addi r3, r1, 0x88
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x8
     bl fn_8004D5D4
     mr r4, r29
@@ -1508,7 +1508,7 @@ asm void fn_800EF364(...) {
     bl fn_8006469C
     stfs f1, 0xd0(r1)
     L800EF510:
-    bl fn_80040844
+    bl GetBMap
     mr. r31, r3
     beq L800EF524
     lwz r3, 0x2c(r31)
@@ -1560,7 +1560,7 @@ asm void fn_800EF364(...) {
     stw r4, 0xa8(r1)
     stw r3, 0xac(r1)
     stw r0, 0xb0(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r29, r3
     addi r4, r1, 0x90
     mr r5, r4
@@ -1593,11 +1593,11 @@ asm void fn_800EF364(...) {
     addi r3, r1, 0x1c4
     addi r4, r1, 0x224
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x1f4
     addi r4, r1, 0x1c4
     addi r5, r1, 0x254
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069D58
     mr r0, r3
     addi r3, r1, 0x254
@@ -1615,7 +1615,7 @@ asm void fn_800EF364(...) {
     mr r25, r0
     mr r5, r28
     addi r4, r1, 0xe4
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     mr r4, r25
     addi r3, r1, 0xe4
     bl GXLoadTexObj
@@ -1721,7 +1721,7 @@ asm void fn_800EF364(...) {
     stw r4, 0x6c(r1)
     stw r3, 0x70(r1)
     stw r0, 0x74(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r29, r3
     addi r4, r1, 0x54
     mr r5, r4
@@ -1753,11 +1753,11 @@ asm void fn_800EF364(...) {
     addi r3, r1, 0x164
     addi r4, r1, 0x224
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x194
     addi r4, r1, 0x164
     addi r5, r1, 0x254
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069D58
     mr r29, r3
     addi r3, r1, 0x254
@@ -1864,7 +1864,7 @@ asm void fn_800EF364(...) {
     stw r4, 0x30(r1)
     stw r3, 0x34(r1)
     stw r0, 0x38(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r26, r3
     addi r4, r1, 0x18
     mr r5, r4
@@ -1896,11 +1896,11 @@ asm void fn_800EF364(...) {
     addi r3, r1, 0x104
     addi r4, r1, 0x224
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x134
     addi r4, r1, 0x104
     addi r5, r1, 0x254
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069D58
     mr r26, r3
     addi r3, r1, 0x254
@@ -1916,7 +1916,7 @@ asm void fn_800EF364(...) {
     mr r3, r27
     addi r4, r1, 0xe4
     addi r5, r28, 0x1
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     mr r4, r24
     addi r3, r1, 0xe4
     bl GXLoadTexObj
@@ -1994,7 +1994,7 @@ asm void fn_800EFC2C(...) {
     mulli r0, r0, 0x1c
     add r3, r4, r0
     lhz r27, -0x18(r3)
-    bl fn_80040844
+    bl GetBMap
     lbz r0, 0x5f(r3)
     lis r11, 0x4330
     lbz r4, 0x5e(r3)
@@ -2047,7 +2047,7 @@ asm void fn_800EFC2C(...) {
     stw r4, 0x20(r1)
     stw r3, 0x24(r1)
     stw r0, 0x28(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r31, r3
     addi r4, r1, 0x8
     mr r5, r4
@@ -2079,11 +2079,11 @@ asm void fn_800EFC2C(...) {
     addi r3, r1, 0x64
     addi r4, r1, 0xc4
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x94
     addi r4, r1, 0x64
     addi r5, r1, 0xf4
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80069D58
     mr r0, r3
     addi r3, r1, 0xf4
@@ -2101,7 +2101,7 @@ asm void fn_800EFC2C(...) {
     mr r3, r26
     mr r5, r27
     addi r4, r1, 0x44
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     mr r4, r28
     addi r3, r1, 0x44
     bl GXLoadTexObj
@@ -2156,7 +2156,7 @@ asm void fn_800EFEE0(...) {
     mr r27, r3
     mr r28, r4
     addi r31, r5, lbl_80272C00@l
-    bl fn_80040844
+    bl GetBMap
     mr r26, r3
     bl fn_8006A37C
     mr r30, r3
@@ -2213,7 +2213,7 @@ asm void fn_800EFEE0(...) {
     stw r4, 0x30(r1)
     stw r3, 0x34(r1)
     stw r0, 0x38(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r31, r3
     addi r4, r1, 0x18
     mr r5, r4
@@ -2245,11 +2245,11 @@ asm void fn_800EFEE0(...) {
     addi r3, r1, 0x74
     addi r4, r1, 0xd4
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0xa4
     addi r4, r1, 0x74
     addi r5, r1, 0x104
-    bl fn_80202024
+    bl MatrixMultiply
     mr r3, r30
     mr r4, r29
     mr r5, r27
@@ -2289,7 +2289,7 @@ asm void fn_800EFEE0(...) {
     addi r4, r1, 0x54
     lhz r29, 0x4(r5)
     mr r5, r29
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     bl fn_80069DBC
     mr r27, r3
     bl fn_80069EA8
@@ -2407,7 +2407,7 @@ asm void fn_800EFEE0(...) {
     mr r3, r28
     addi r4, r1, 0x54
     addi r5, r29, 0x1
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     mr r4, r30
     addi r3, r1, 0x54
     bl GXLoadTexObj
@@ -2524,7 +2524,7 @@ asm void fn_800F047C(...) {
     stw r30, 0x218(r1)
     stw r29, 0x214(r1)
     stw r28, 0x210(r1)
-    bl fn_80040844
+    bl GetBMap
     mr. r29, r3
     beq L800F0744
     lwz r31, 0x2c(r29)
@@ -2565,7 +2565,7 @@ asm void fn_800F047C(...) {
     mr r3, r28
     addi r4, r1, 0x74
     bl fn_80068124
-    bl fn_80040844
+    bl GetBMap
     cmplwi r3, 0x0
     beq L800F0670
     lbz r0, 0x68(r3)
@@ -2600,17 +2600,17 @@ asm void fn_800F047C(...) {
     stfs f4, 0x148(r1)
     stfs f4, 0x14c(r1)
     stfs f2, 0x150(r1)
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_8036A004
     addi r3, r1, 0x44
     lfs f0, 0x170(r1)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x44
     addi r4, r1, 0x14
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     mr r4, r31
     mr r5, r31
     addi r3, r1, 0x44
@@ -2719,14 +2719,14 @@ asm void fn_800F0774(...) {
     lwz r3, lbl_803678E8
     cmplwi r3, 0x0
     beq L800F0798
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, lbl_803678E8
     L800F0798:
     lwz r3, lbl_803678EC
     cmplwi r3, 0x0
     beq L800F07B0
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, lbl_803678EC
     L800F07B0:

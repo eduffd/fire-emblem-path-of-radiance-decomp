@@ -16,7 +16,7 @@ extern void* fn_8000CA64(void* arg0, void* arg1);
 extern void fn_8012205C(void* arg0);
 extern void fn_80120CFC(void* arg0);
 extern void fn_8011DED8(void* arg0);
-extern void fn_8000C60C(void* arg0);
+extern void DestroyProcInstance(void* arg0);
 extern void fn_80013864(void);
 
 void fn_8011D908(void* arg0, void* arg1) {
@@ -56,7 +56,7 @@ void fn_8011D908(void* arg0, void* arg1) {
     if (lbl_80367110 & 1) {
         fn_8011DED8(node);
         if (!(lbl_80367A58 & 0x10)) {
-            fn_8000C60C(node);
+            DestroyProcInstance(node);
         }
     } else {
         fn_80013864();

@@ -2,12 +2,12 @@
 extern int lbl_803678C0;
 
 extern void fn_8000CEE4(...);
-extern void fn_80034068(...);
+extern void AppendAnimField(...);
 extern void fn_800340F0(...);
-extern void fn_800C42D8(...);
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void HeapAlloc(...);
+extern void GetStringData(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800D588C(...);
 extern void fn_800DA31C(...);
@@ -33,7 +33,7 @@ asm void fn_800EC2E0(...) {
     stw r0, 0x50(r1)
     stw r0, 0x58(r1)
     stw r0, 0x54(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LEC31C
     addi r3, r31, 0x454
@@ -49,12 +49,12 @@ asm void fn_800EC2E0(...) {
     addi r4, r1, 0x44
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x44
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     mr r3, r31
     bl strcpy
@@ -68,12 +68,12 @@ asm void fn_800EC2E0(...) {
     addi r4, r1, 0x38
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x38
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x40
     bl strcpy
@@ -85,9 +85,9 @@ asm void fn_800EC2E0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x80
     bl strcpy
@@ -99,9 +99,9 @@ asm void fn_800EC2E0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x100
     bl strcpy
@@ -135,12 +135,12 @@ asm void fn_800EC2E0(...) {
     addi r4, r1, 0x2c
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x2c
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x168
     bl strcpy
@@ -154,12 +154,12 @@ asm void fn_800EC2E0(...) {
     addi r4, r1, 0x20
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x20
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x1a8
     bl strcpy
@@ -171,9 +171,9 @@ asm void fn_800EC2E0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x1e8
     bl strcpy
@@ -185,9 +185,9 @@ asm void fn_800EC2E0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x268
     bl strcpy
@@ -226,12 +226,12 @@ asm void fn_800EC2E0(...) {
     addi r4, r1, 0x14
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x14
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x2d0
     bl strcpy
@@ -245,12 +245,12 @@ asm void fn_800EC2E0(...) {
     addi r4, r1, 0x8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x310
     bl strcpy
@@ -262,9 +262,9 @@ asm void fn_800EC2E0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x350
     bl strcpy
@@ -276,9 +276,9 @@ asm void fn_800EC2E0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x3d0
     bl strcpy
@@ -346,7 +346,7 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x54
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     li r27, -0x1
     li r22, 0x0
     b LECB84
@@ -420,26 +420,26 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x20
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LEC8F0
     LEC8CC:
     addi r3, r31, 0x454
     li r4, 0x21
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LEC8F0
     LEC8E0:
     addi r3, r31, 0x454
     li r4, 0x22
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     LEC8F0:
     cmpw r27, r25
     bne LEC908
     addi r3, r31, 0x454
     li r4, 0x23
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     LEC908:
     cmpwi r24, 0x0
     ble LEC940
@@ -448,12 +448,12 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x56
     li r5, 0x1
-    bl fn_80034068
+    bl AppendAnimField
     addi r0, r24, 0x34
     addi r3, r31, 0x454
     clrlwi r4, r0, 24
     li r5, 0x1
-    bl fn_80034068
+    bl AppendAnimField
     b LEC988
     LEC940:
     cmpwi r24, 0x0
@@ -463,17 +463,17 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x56
     li r5, 0x2
-    bl fn_80034068
+    bl AppendAnimField
     addi r0, r24, 0x34
     addi r3, r31, 0x454
     clrlwi r4, r0, 24
     li r5, 0x1
-    bl fn_80034068
+    bl AppendAnimField
     addi r0, r23, 0x34
     addi r3, r31, 0x454
     clrlwi r4, r0, 24
     li r5, 0x1
-    bl fn_80034068
+    bl AppendAnimField
     LEC988:
     cmpwi r27, 0x1
     beq LEC9D4
@@ -489,34 +489,34 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x57
     li r5, 0x2
-    bl fn_80034068
+    bl AppendAnimField
     neg r0, r30
     addi r3, r31, 0x454
     extsb r5, r0
     li r4, 0x15
-    bl fn_80034068
+    bl AppendAnimField
     b LECA20
     LEC9D4:
     addi r3, r31, 0x454
     li r4, 0x57
     li r5, 0x2
-    bl fn_80034068
+    bl AppendAnimField
     neg r0, r30
     addi r3, r31, 0x454
     extsb r5, r0
     li r4, 0x9
-    bl fn_80034068
+    bl AppendAnimField
     b LECA20
     LEC9FC:
     addi r3, r31, 0x454
     li r4, 0x57
     li r5, 0x2
-    bl fn_80034068
+    bl AppendAnimField
     neg r0, r30
     addi r3, r31, 0x454
     extsb r5, r0
     li r4, 0x15
-    bl fn_80034068
+    bl AppendAnimField
     LECA20:
     cmpwi r26, 0x3
     beq LECA90
@@ -536,25 +536,25 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x50
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECA68:
     addi r3, r31, 0x454
     li r4, 0x51
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECA7C:
     addi r3, r31, 0x454
     li r4, 0x52
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECA90:
     addi r3, r31, 0x454
     li r4, 0x50
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     cmpwi r27, 0x1
     beq LECAD8
     bge LECAB8
@@ -569,25 +569,25 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x17
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECAD8:
     addi r3, r31, 0x454
     li r4, 0xb
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECAEC:
     addi r3, r31, 0x454
     li r4, 0x17
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECB00:
     addi r3, r31, 0x454
     li r4, 0x51
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     cmpwi r27, 0x1
     beq LECB48
     bge LECB28
@@ -602,25 +602,25 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x17
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECB48:
     addi r3, r31, 0x454
     li r4, 0xb
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECB5C:
     addi r3, r31, 0x454
     li r4, 0x17
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     b LECB80
     LECB70:
     addi r3, r31, 0x454
     li r4, 0x50
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     LECB80:
     addi r22, r22, 0x1
     LECB84:
@@ -629,7 +629,7 @@ asm void fn_800EC2E0(...) {
     addi r3, r31, 0x454
     li r4, 0x0
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     lwz r3, lbl_803678C0(r0)
     lwz r3, 0x464(r3)
     bl fn_8011C9E4

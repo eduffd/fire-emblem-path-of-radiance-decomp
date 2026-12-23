@@ -1,7 +1,7 @@
 
 extern void fn_800F20E0(...);
 extern void fn_800F214C(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014CBD8(...);
 extern unsigned char lbl_80274508[];
 extern unsigned char lbl_80330708[];
@@ -163,7 +163,7 @@ asm void fn_8011B310(...) {
     li r4, 0x64
     addi r3, r3, lbl_80274508@l
     addi r3, r3, 0x307
-    bl fn_801475FC
+    bl StartSoundEffect
     L1B558:
     bl fn_800F20E0
     lmw r27, 0x1c(r1)

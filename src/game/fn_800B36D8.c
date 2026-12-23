@@ -34,7 +34,7 @@ extern void* fn_800B4A84(void*, int, int);
 extern unsigned int fn_800B49C8(void*);
 extern void* fn_800C4638(int, char*, int);
 extern int fn_800B4A14(void*, void*, int, int);
-extern void fn_800C4588(void*);
+extern void HeapFree(void*);
 extern void fn_800B49D0(void*);
 
 #define CHAIN(str_off, store_off) \
@@ -57,7 +57,7 @@ extern void fn_800B49D0(void*);
                     buf = 0; \
                 } else { \
                     if (fn_800B4A14(ptr, buf, aligned, 0) <= 0) { \
-                        fn_800C4588(buf); \
+                        HeapFree(buf); \
                         buf = 0; \
                     } else { \
                         fn_800B49D0(ptr); \

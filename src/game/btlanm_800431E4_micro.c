@@ -5,7 +5,7 @@ extern const float lbl_80368EE4;
 extern unsigned char lbl_80285778[];
 
 extern void fn_8000BF00(void*);
-extern void fn_800C4588(void*);
+extern void HeapFree(void*);
 extern void fn_800C428C(void*);
 void GXInitTexObj(void*, void*, int, int, int, int, int, int);
 void GXInitTexObjLOD(void*, int, int, float, float, float, int, int, int);
@@ -24,7 +24,7 @@ void GXInitTempTexObj(void* arg0, void* arg1) {
 void GXDestroyTempTex(void) {
     if (lbl_803672A8 != 0) {
         fn_8000BF00(&lbl_80285778);
-        fn_800C4588(lbl_803672A8->texBuffer);
+        HeapFree(lbl_803672A8->texBuffer);
         lbl_803672A8->texBuffer = 0;
         fn_800C428C(lbl_803672A8);
         lbl_803672A8 = 0;

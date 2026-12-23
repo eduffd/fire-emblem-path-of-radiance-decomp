@@ -15,7 +15,7 @@
  * pointer-advance locals (q += 0x20 was the pointer-scaling bug — must be q += 0x10),
  * i-indexed locals (spills, stmw r26), per-iteration re-derivation from the symbol
  * (both-IVs merge), char-side expression + short-side local (closest: 52 diffs),
- * decl-initializers (materializes at fn top), int/unsigned char fn_80034068 3rd param
+ * decl-initializers (materializes at fn top), int/unsigned char AppendAnimField 3rd param
  * (breaks the landed band fns' coloring — signed char is load-bearing).
  * This TU is the closest shape (v18): stbs via the symbol, q = (unsigned short*)lbl,
  * char side lbl_802EFDB8[i * 0x10 + j], short side q[j + 0x10], q += 0x10 per iteration.
@@ -23,7 +23,7 @@
  * shape and was parked on the same wall — a crack here unblocks both. */
 
 extern void fn_801A601C(void*, void*, void*, int);
-extern void fn_80034068(char*, int, int);
+extern void AppendAnimField(char*, int, int);
 extern int fn_8003B2D0(char*);
 extern void fn_801A64F8(char*, char*, char*);
 extern unsigned char lbl_802EFDB8[];
@@ -38,11 +38,11 @@ void fn_801A5008(char* p) {
     int j;
 
     fn_801A601C(p, p, 0, 0);
-    fn_80034068(p + 0x8a0, 0xf, fn_8003B2D0(p + 0x2e0));
-    fn_80034068(p + 0x8a0, 0x10, *(unsigned char*)(p + 0x488));
-    fn_80034068(p + 0x8a0, 0x54, 0);
+    AppendAnimField(p + 0x8a0, 0xf, fn_8003B2D0(p + 0x2e0));
+    AppendAnimField(p + 0x8a0, 0x10, *(unsigned char*)(p + 0x488));
+    AppendAnimField(p + 0x8a0, 0x54, 0);
     *(unsigned char*)(p + 0xca4) = 0;
-    fn_80034068(p + 0x8a0, 0x20, 0);
+    AppendAnimField(p + 0x8a0, 0x20, 0);
     fn_801A64F8(p, p, p + 0x2e0);
     lbl_802EFDB8[0x61] = 0;
     lbl_802EFDB8[0x60] = 0;

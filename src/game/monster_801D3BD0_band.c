@@ -107,8 +107,8 @@ extern char lbl_80299A78[0x1E0];
 extern void fn_8000BF00(void*);
 extern void fn_8006EDA0(void*);
 extern void fn_80161F7C(void);
-extern void fn_8000C60C(void*);
-extern void fn_800C4588(void*);
+extern void DestroyProcInstance(void*);
+extern void HeapFree(void*);
 extern void fn_801457B4(void);
 
 void fn_801D3BD0(void* arg0)
@@ -136,12 +136,12 @@ void fn_801D3BD0(void* arg0)
         fn_80161F7C();
     }
     if (*(void**)(obj + 0xC) != 0) {
-        fn_8000C60C(*(void**)(obj + 0xC));
+        DestroyProcInstance(*(void**)(obj + 0xC));
     }
     if (*(void**)(obj + 8) != 0) {
         fn_8006EDA0(obj + 8);
     }
-    fn_800C4588(obj);
+    HeapFree(obj);
     *(void**)((char*)arg0 + 0x30) = 0;
     fn_801457B4();
 }

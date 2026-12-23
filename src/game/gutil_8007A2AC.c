@@ -1,13 +1,13 @@
 
-extern void fn_800076AC(...);
-extern void fn_80007818(...);
-extern void fn_80007838(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetVertex1(...);
+extern void Prim2DSetVertex0(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
 extern void fn_80009EB0(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000CD60(...);
 extern void fn_8000CEE4(...);
@@ -332,7 +332,7 @@ asm void fn_8007A524(...) {
     subf r0, r31, r29
     extsh r29, r0
     L7A6C8:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r4, 0x30(r26)
     lis r0, 0x4330
     lfs f1, lbl_803693D4(r0)
@@ -349,16 +349,16 @@ asm void fn_8007A524(...) {
     lfs f4, 0x4c(r4)
     fdivs f0, f3, f0
     fadds f3, f6, f0
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r5, 0x30(r26)
     mr r4, r27
     li r6, 0x11
     lwz r3, 0x30(r5)
     lbz r5, 0x40(r5)
     bl fn_80009EB0
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lwz r3, 0x30(r26)
     lhz r0, 0x46(r3)
     clrlwi. r0, r0, 31
@@ -383,7 +383,7 @@ asm void fn_8007A524(...) {
     stw r4, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f3, f0, f3
-    bl fn_80007838
+    bl Prim2DSetVertex0
     extsh r3, r29
     extsh r0, r28
     add r5, r3, r31
@@ -406,7 +406,7 @@ asm void fn_8007A524(...) {
     stw r4, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_80007818
+    bl Prim2DSetVertex1
     b L7A8A8
     L7A7F8:
     extsh r4, r29
@@ -425,7 +425,7 @@ asm void fn_8007A524(...) {
     stw r3, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f2, f0, f2
-    bl fn_80007838
+    bl Prim2DSetVertex0
     extsh r3, r29
     extsh r0, r28
     add r6, r3, r31
@@ -452,15 +452,15 @@ asm void fn_8007A524(...) {
     stw r5, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_80007818
+    bl Prim2DSetVertex1
     L7A8A8:
     lwz r4, 0x30(r26)
     lbz r3, 0x41(r4)
     lbz r6, 0x42(r4)
     mr r4, r3
     mr r5, r3
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     L7A8C4:
     lmw r26, 0x48(r1)
     lwz r0, 0x64(r1)
@@ -601,7 +601,7 @@ asm void fn_8007A8D8(...) {
     subf r0, r31, r29
     extsh r29, r0
     L7AABC:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r4, 0x30(r26)
     lis r0, 0x4330
     lfs f1, lbl_803693D4(r0)
@@ -618,16 +618,16 @@ asm void fn_8007A8D8(...) {
     lfs f4, 0x4c(r4)
     fdivs f0, f3, f0
     fadds f3, f6, f0
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r5, 0x30(r26)
     mr r4, r27
     li r6, 0x11
     lwz r3, 0x30(r5)
     lbz r5, 0x40(r5)
     bl fn_80009EB0
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lwz r3, 0x30(r26)
     lhz r0, 0x46(r3)
     clrlwi. r0, r0, 31
@@ -652,7 +652,7 @@ asm void fn_8007A8D8(...) {
     stw r4, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f3, f0, f3
-    bl fn_80007838
+    bl Prim2DSetVertex0
     extsh r3, r29
     extsh r0, r28
     add r5, r3, r31
@@ -675,7 +675,7 @@ asm void fn_8007A8D8(...) {
     stw r4, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_80007818
+    bl Prim2DSetVertex1
     b L7AC9C
     L7ABEC:
     extsh r4, r29
@@ -694,7 +694,7 @@ asm void fn_8007A8D8(...) {
     stw r3, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f2, f0, f2
-    bl fn_80007838
+    bl Prim2DSetVertex0
     extsh r3, r29
     extsh r0, r28
     add r6, r3, r31
@@ -721,15 +721,15 @@ asm void fn_8007A8D8(...) {
     stw r5, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_80007818
+    bl Prim2DSetVertex1
     L7AC9C:
     lwz r4, 0x30(r26)
     lbz r3, 0x41(r4)
     lbz r6, 0x42(r4)
     mr r4, r3
     mr r5, r3
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     lmw r26, 0x48(r1)
     lwz r0, 0x64(r1)
     mtlr r0

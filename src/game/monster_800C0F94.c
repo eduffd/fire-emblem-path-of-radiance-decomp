@@ -7,7 +7,7 @@
    past the comparison (measured: a single store schedules i++ ahead of
    the store and emits no tail copy). */
 extern void fn_8000BF00(void *);
-extern int fn_800C4588(int);
+extern int HeapFree(int);
 extern char lbl_8028D588[0x30];
 extern char lbl_8028D560[0x28];
 extern int lbl_80320030[4];
@@ -18,7 +18,7 @@ void fn_800C0F94(void) {
     fn_8000BF00(lbl_8028D588);
     fn_8000BF00(lbl_8028D560);
     for (i = 0; i < 3; i++) {
-        fn_800C4588(lbl_80320030[i]);
+        HeapFree(lbl_80320030[i]);
         lbl_80320030[i] = 0;
         lbl_80320030[i] = 0;
     }

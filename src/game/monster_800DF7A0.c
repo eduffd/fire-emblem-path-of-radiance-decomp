@@ -1,9 +1,9 @@
 
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DC018(...);
@@ -68,7 +68,7 @@ asm void fn_800DF7A0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x60
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x3c
     li r4, -0x1
     bl fn_800C9A60
@@ -88,7 +88,7 @@ asm void fn_800DF7A0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x54
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x30
     li r4, -0x1
     bl fn_800C9A60
@@ -108,7 +108,7 @@ asm void fn_800DF7A0(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x48
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x24
     li r4, -0x1
     bl fn_800C9A60
@@ -131,12 +131,12 @@ asm void fn_800DF7A0(...) {
     addi r4, r1, 0x60
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r31, 0x10
     addi r4, r1, 0x54
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     lis r3, lbl_80271A30@ha
     addi r3, r3, lbl_80271A30@l
     bl strlen
@@ -158,14 +158,14 @@ asm void fn_800DF7A0(...) {
     addi r4, r4, lbl_80271A30@l
     addi r3, r31, 0x1c
     addi r4, r4, 0x17
-    bl fn_800C96F8
+    bl SetString
     b LDF9FC
     LDF9E8:
     addi r3, r31, 0x1c
     addi r4, r1, 0x48
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     LDF9FC:
     neg r0, r28
     li r3, -0x1
@@ -179,7 +179,7 @@ asm void fn_800DF7A0(...) {
     stw r4, 0x34(r31)
     stw r4, 0x30(r31)
     stb r0, 0x3c(r31)
-    bl fn_800C93EC
+    bl GetStringData
     mr r5, r3
     lwz r3, 0x0(r31)
     lis r4, lbl_80271A30@ha
@@ -204,7 +204,7 @@ asm void fn_800DF7A0(...) {
     mr r5, r3
     addi r3, r31, 0x1c
     addi r4, r4, lbl_80271A30@l
-    bl fn_800C96F8
+    bl SetString
     li r0, 0x0
     stw r0, 0x28(r31)
     LDFA98:

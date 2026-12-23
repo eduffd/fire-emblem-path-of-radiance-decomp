@@ -26,10 +26,10 @@ extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
 extern void fn_800067BC(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_800C45B8(...);
-extern void fn_80202540(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_80202B3C(...);
 extern unsigned char lbl_8026CC58[];
 extern unsigned char lbl_80289998[];
@@ -99,7 +99,7 @@ asm void fn_80088FFC(...) {
     addi r3, r1, 0x8
     lfs f3, lbl_803696A0(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x8
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -258,7 +258,7 @@ asm void fn_80088FFC(...) {
     bne L892D0
     bl GXDrawDone
     mr r3, r30
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L892D0:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)

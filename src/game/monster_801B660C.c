@@ -1,7 +1,7 @@
 
 extern void fn_8000C188(...);
 extern void fn_80059F64(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern unsigned char lbl_8027C248[];
 extern double lbl_8036B1C8;
 extern double lbl_8036B1D0;
@@ -54,7 +54,7 @@ asm void fn_801B660C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027C248@l
     addi r3, r3, 0x102
-    bl fn_801475FC
+    bl StartSoundEffect
     LB66C8:
     lhz r3, 0x3c(r31)
     lha r0, 0x4a(r31)

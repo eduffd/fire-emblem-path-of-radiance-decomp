@@ -2,9 +2,9 @@
 extern void fn_80009E44(...);
 extern void fn_80009B80(...);
 extern void fn_80009B98(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_800102BC(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
@@ -105,10 +105,10 @@ L_801D205C:
     bne L_801D2068
     li r29, 0x1
 L_801D2068:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B5F0(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lha r26, 0x56(r25)
     li r3, -0x1
     lfs f1, lbl_8036B5E0(r0)
@@ -122,10 +122,10 @@ L_801D2068:
     extsh r4, r4
     add r4, r0, r4
     bl fn_8008BF68
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B5F4(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lha r0, 0x60(r25)
     extsh r5, r30
     srawi r4, r5, 1
@@ -140,11 +140,11 @@ L_801D2068:
     addi r3, r3, 0x20
     bl fn_8008AB7C
 L_801D20F0:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     bl fn_80009B98
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)
     mtlr r0

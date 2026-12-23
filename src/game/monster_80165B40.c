@@ -1,14 +1,14 @@
 
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80041254(...);
 extern void fn_80041514(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C8DCC(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
+extern void GetStringData(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800CB90C(...);
@@ -40,7 +40,7 @@ asm void fn_80165B40(...) {
     lis r3, lbl_80293CB0@ha
     addi r0, r3, lbl_80293CB0@l
     stw r0, 0x40(r30)
-    bl fn_80040844
+    bl GetBMap
     bl fn_80041254
     mr r3, r30
     li r4, 0x0
@@ -93,14 +93,14 @@ asm void fn_80165BAC(...) {
     mr r5, r3
     mr r4, r31
     addi r3, r1, 0x18
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xc
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x18
-    bl fn_800C93EC
+    bl GetStringData
     mr r31, r3
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     bl fn_80041514
     li r0, 0x1
@@ -155,9 +155,9 @@ asm void fn_80165C84(...) {
     mr r3, r29
     addi r0, r4, lbl_80293CB0@l
     stw r0, 0x40(r31)
-    bl fn_800C93EC
+    bl GetStringData
     mr r30, r3
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     bl fn_80041514
     li r0, 0x1
@@ -165,7 +165,7 @@ asm void fn_80165C84(...) {
     stb r0, lbl_803680E0(r0)
     li r27, 0x0
     li r3, 0x60
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L65D90
     lis r4, lbl_802777C8@ha

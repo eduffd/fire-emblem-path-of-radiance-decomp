@@ -6,7 +6,7 @@ extern void CARDUnmount(...);
 extern void OSGetTick(...);
 extern void fn_800056CC(...);
 extern void fn_8000C070(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_800EB80C(...);
 extern void memset(...);
 
@@ -135,7 +135,7 @@ asm void fn_800EA694(...) {
     b LEA738
     LEA72C:
     mr r3, r30
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b LEA7B8
     LEA738:
     lis r4, lbl_80320C20@ha

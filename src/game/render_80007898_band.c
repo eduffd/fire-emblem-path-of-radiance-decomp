@@ -38,7 +38,7 @@ extern float lbl_80368BAC;
 extern float lbl_80368BB0;
 extern float lbl_80368BB4;
 
-asm void fn_80007898(...) {
+asm void Prim2DAddPrimitive(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

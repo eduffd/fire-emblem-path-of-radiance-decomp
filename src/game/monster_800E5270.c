@@ -1,12 +1,12 @@
 
 extern unsigned int strlen(const char* arg0);
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern void fn_800C9B6C(void* arg0, void* arg1);
 extern void fn_800C9A60(void* arg0, int arg1);
 extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
-extern void fn_800C9758(void* arg0, void* arg1, int arg2, int arg3);
+extern void CopyStringRange(void* arg0, void* arg1, int arg2, int arg3);
 extern int fn_800C9400(void* arg0, int arg1, int arg2, int arg3, int arg4);
-extern void fn_800C96F8(void* arg0, void* arg1, int arg2);
+extern void SetString(void* arg0, void* arg1, int arg2);
 extern void fn_800C8DCC(void* arg0, void* arg1, void* arg2);
 extern unsigned char fn_800C8F48(void* arg0);
 extern void* fn_800C91EC(void* arg0, void* arg1, void* arg2);
@@ -80,13 +80,13 @@ int fn_800E5270(M* arg0, Str* arg1, Str* arg2, int arg3) {
     fn_800C9A60(&s0c, -1);
     fn_800C9A60(&s18, -1);
     if (p != 0) {
-        fn_800C9758(p, arg1, 0, -1);
-        fn_800C9758(&p->fieldC, arg2, 0, -1);
+        CopyStringRange(p, arg1, 0, -1);
+        CopyStringRange(&p->fieldC, arg2, 0, -1);
         p->field18 = arg3;
         ret = 1;
     } else {
-        fn_800C9758(&rec.field0, arg1, 0, -1);
-        fn_800C9758(&rec.fieldC, arg2, 0, -1);
+        CopyStringRange(&rec.field0, arg1, 0, -1);
+        CopyStringRange(&rec.fieldC, arg2, 0, -1);
         rec.field18 = arg3;
         fn_800E6554(&arg0->fieldF4, &arg0->fieldFC[arg0->fieldF8], 1, &rec);
         p = &arg0->fieldFC[arg0->fieldF8 - 1];
@@ -130,7 +130,7 @@ void fn_800E5418(M* arg0, void* arg1) {
     int t78;
 
     flag = 0;
-    reader = fn_800C42D8(0x60);
+    reader = HeapAlloc(0x60);
     if (reader != 0) {
         fn_800C9ABC(&s54, lbl_802720E0 + 6, &t14);
         flag = 1;
@@ -156,11 +156,11 @@ void fn_800E5418(M* arg0, void* arg1) {
     do {
         fn_800C9ABC(&s48, fmt + 0xb, &t10);
         fn_800C8DCC(bb8, reader, &s48);
-        fn_800C96F8(&s6c, pc, strlen(pc));
+        SetString(&s6c, pc, strlen(pc));
         fn_800C9A60(&s48, -1);
         fn_800C9ABC(&s3c, fmt + 0x10, &tC);
         fn_800C8DCC(b98, reader, &s3c);
-        fn_800C96F8(&s60, pb, strlen(pb));
+        SetString(&s60, pb, strlen(pb));
         fn_800C9A60(&s3c, -1);
         fn_800C9ABC(&s30, fmt + 0x17, &t8);
         fn_800C8DCC(b78, reader, &s30);

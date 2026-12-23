@@ -1,5 +1,5 @@
 
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CE68(...);
 extern void fn_8000D354(...);
 extern void fn_80019E04(...);
@@ -51,7 +51,7 @@ extern void fn_80110030(...);
 extern void fn_8011D908(...);
 extern void fn_80129CA8(...);
 extern void fn_8012AA90(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014C5A8(...);
 extern void fn_8014D268(...);
 extern void fn_80183D7C(...);
@@ -287,7 +287,7 @@ asm void fn_800271C8(...) {
     addi r5, r4, lbl_80268E40@l
     li r4, 0x64
     addi r3, r5, 0x1c4
-    bl fn_801475FC
+    bl StartSoundEffect
     lfs f1, 0x4(r24)
     mr r3, r27
     lfs f2, 0x8(r24)
@@ -388,7 +388,7 @@ asm void fn_800271C8(...) {
     L273b8:
     mr r4, r30
     addi r3, r29, 0x8c
-    bl fn_8000CAA0
+    bl CreateProcChild
     lbz r4, 0xa(r1)
     lis r0, 0x4330
     stw r0, 0x20(r1)
@@ -482,7 +482,7 @@ asm void fn_800271C8(...) {
     L27520:
     mr r4, r30
     addi r3, r29, 0x8c
-    bl fn_8000CAA0
+    bl CreateProcChild
     lbz r4, 0x8(r1)
     lis r0, 0x4330
     stw r0, 0x28(r1)
@@ -538,7 +538,7 @@ asm void fn_800271C8(...) {
     addi r5, r4, lbl_80268E40@l
     li r4, 0x64
     addi r3, r5, 0x1c4
-    bl fn_801475FC
+    bl StartSoundEffect
     lfs f1, 0x4(r24)
     mr r3, r26
     lfs f2, 0x8(r24)
@@ -547,7 +547,7 @@ asm void fn_800271C8(...) {
     b L27f80
     L27620:
     addi r3, r29, 0xbc
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L27f80
     L2762c:
     lwz r3, 0x0(r31)
@@ -582,7 +582,7 @@ asm void fn_800271C8(...) {
     bl fn_80033418
     mr r4, r30
     addi r3, r29, 0x1a8
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L27f80
     lis r3, lbl_8032BB58@ha
     lbz r4, 0xf(r31)
@@ -604,7 +604,7 @@ asm void fn_800271C8(...) {
     bl fn_80033418
     mr r4, r30
     addi r3, r29, 0x230
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L27f80
     lis r3, lbl_802EF4C8@ha
     lis r4, lbl_8032BB58@ha
@@ -679,16 +679,16 @@ asm void fn_800271C8(...) {
     bl fn_80033418
     mr r4, r30
     addi r3, r29, 0x1a8
-    bl fn_8000CAA0
+    bl CreateProcChild
     addi r3, r1, 0x14
     li r4, -0x1
     bl fn_8001C5F8
     b L27f80
     addi r3, r29, 0xf8
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L27f80
     addi r3, r29, 0xe0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r3, lbl_802EF4C8@ha
     li r0, 0x4
     addi r3, r3, lbl_802EF4C8@l
@@ -784,7 +784,7 @@ asm void fn_800271C8(...) {
     mr r27, r3
     mr r4, r30
     addi r3, r29, 0x130
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r27, 0x54(r3)
     b L27f80
     lis r3, lbl_80330708@ha
@@ -979,7 +979,7 @@ asm void fn_800271C8(...) {
     bl fn_80033418
     mr r4, r30
     addi r3, r29, 0x1a8
-    bl fn_8000CAA0
+    bl CreateProcChild
     addi r3, r1, 0xc
     li r4, -0x1
     bl fn_8001C5F8

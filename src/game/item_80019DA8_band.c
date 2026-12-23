@@ -7,7 +7,7 @@ extern void* lbl_803671D4;
 extern int lbl_80367208;
 extern void* lbl_80367204;
 extern void* fn_8000D354();
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 extern void fn_800C428C(void* arg0);
 extern unsigned char lbl_802842B8[0x18];
 extern unsigned char lbl_802842A4[0x14];
@@ -95,7 +95,7 @@ void* fn_80019F3C(void* arg0, short arg1) {
         if (p != 0) {
             *(void**)((char*)p + 0x10) = lbl_802842A4;
             if (*(unsigned char*)((char*)p + 0xc) != 0) {
-                fn_800C4588(*(void**)p);
+                HeapFree(*(void**)p);
                 *(void**)p = 0;
                 *(unsigned char*)((char*)p + 0xc) = 0;
             }

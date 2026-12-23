@@ -23,7 +23,7 @@ extern void fn_8005B820(...);
 extern void fn_800A89C0(...);
 extern void fn_800A8A2C(...);
 extern void fn_800C42AC(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_80105BC0(...);
 extern void fn_80105D4C(...);
 extern void fn_80105DAC(...);
@@ -1697,7 +1697,7 @@ asm void fn_8001B134(...) {
     stw r4, 0x18(r1)
     beq L1b774
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)

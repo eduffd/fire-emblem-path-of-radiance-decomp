@@ -31,7 +31,7 @@ extern void fn_80146AF0(void);
 extern void fn_80183A90(SWork* work);
 extern unsigned char lbl_802EF4C8[0x20];
 extern void fn_8018DC18(void);
-extern void fn_8000C60C(unsigned long arg);
+extern void DestroyProcInstance(unsigned long arg);
 extern unsigned char lbl_80330708[0x600];
 extern float lbl_80330708_f[];
 extern void fn_8014CBD8(void* a, float x, float y);
@@ -131,7 +131,7 @@ unsigned long fn_80029848(unsigned long* arg) {
 void fn_80028B4C(unsigned long arg) {
     if (lbl_802EF4C8[8] == 0x35) {
         fn_8018DC18();
-        fn_8000C60C(arg);
+        DestroyProcInstance(arg);
     }
 }
 
@@ -174,9 +174,9 @@ extern unsigned long fn_800AA5F0(unsigned long arg);
 extern void fn_80027038(void* arg);
 extern void fn_80027F98(void* arg, unsigned long flag);
 extern void fn_800280C8(void* arg, int b, int c);
-extern void fn_801475FC(void* arg, unsigned long size);
+extern void StartSoundEffect(void* arg, unsigned long size);
 extern void fn_800725F8(unsigned long arg);
-extern void fn_800C4588(void* arg);
+extern void HeapFree(void* arg);
 extern void fn_800C428C(void* arg);
 extern unsigned char lbl_80284C98[];
 extern unsigned char lbl_802842A4[];
@@ -195,7 +195,7 @@ void fn_80028C90(unsigned long arg) {
     work->field1A0 |= 1;
     if ((unsigned char)((lbl_80330708[0x9E] >> 5) & 1) != 1 && fn_800AA5F0(0) == 0) {
         fn_8018DC18();
-        fn_8000C60C(arg);
+        DestroyProcInstance(arg);
     }
 }
 
@@ -218,7 +218,7 @@ void fn_80028D04(unsigned long arg) {
 
 void fn_80028EC8(unsigned long arg) {
     if (lbl_802EF4C8[8] != 0x24 && lbl_802EF4C8[8] != 0x2D) {
-        fn_801475FC(lbl_80269070_audio + 0xF0, 0x64);
+        StartSoundEffect(lbl_80269070_audio + 0xF0, 0x64);
         fn_800725F8(arg);
     }
 }
@@ -235,7 +235,7 @@ void* fn_800297C0(void* arg0, signed short arg1) {
         if (arg0 != 0) {
             ((S297C0*)arg0)->field10 = &lbl_802842A4;
             if (((S297C0*)arg0)->fieldC != 0) {
-                fn_800C4588(((S297C0*)arg0)->field0);
+                HeapFree(((S297C0*)arg0)->field0);
                 ((S297C0*)arg0)->field0 = 0;
                 ((S297C0*)arg0)->fieldC = 0;
             }

@@ -1,15 +1,15 @@
 
-extern void fn_800075D8(...);
-extern void fn_80007668(...);
+extern void Prim2DCompleteQuad(...);
+extern void Prim2DCopyColor(...);
 extern void fn_8000770C(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
-extern void fn_80009B8C(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_80059208(...);
 extern void fn_8006D948(...);
 extern void fn_8009822C(...);
@@ -90,26 +90,26 @@ asm void fn_8017F258(...) {
     stb r3, 0x16(r1)
     stb r0, 0x17(r1)
     L7F2DC:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f2, 0x28(r1)
     lfs f0, 0x40(r27)
     lfs f1, 0x24(r1)
     fadds f2, f2, f0
     lfs f3, lbl_8036AC7C(r0)
     lfs f4, lbl_8036AC48(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, 0x34(r27)
     li r4, 0x8
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     lwz r0, 0x44(r27)
     clrlwi r3, r0, 24
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     cmpwi r31, 0x0
     bne L7F364
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f2, lbl_8036AC30(r0)
     lfs f1, lbl_8036AC80(r0)
     fmr f3, f2
@@ -117,12 +117,12 @@ asm void fn_8017F258(...) {
     fmr f4, f2
     lfs f6, lbl_8036AC1C(r0)
     bl fn_8000770C
-    bl fn_800075D8
+    bl Prim2DCompleteQuad
     lwz r0, 0x14(r1)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
-    bl fn_80007668
-    bl fn_80007884
+    bl Prim2DCopyColor
+    bl Prim2DIncrementPrimCount
     b L7F454
     L7F364:
     lis r3, 0x6666
@@ -153,7 +153,7 @@ asm void fn_8017F258(...) {
     b L7F44C
     L7F3C4:
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     mulhw r0, r29, r31
     xoris r3, r27, 0x8000
     lfs f2, lbl_8036AC30(r0)
@@ -176,11 +176,11 @@ asm void fn_8017F258(...) {
     lfd f0, 0x38(r1)
     fsubs f3, f0, f31
     bl fn_8000770C
-    bl fn_800075D8
+    bl Prim2DCompleteQuad
     stw r30, 0x8(r1)
     addi r3, r1, 0x8
-    bl fn_80007668
-    bl fn_80007884
+    bl Prim2DCopyColor
+    bl Prim2DIncrementPrimCount
     mulhw r0, r29, r31
     subi r27, r27, 0xc
     srawi r0, r0, 2

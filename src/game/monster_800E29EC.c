@@ -2,17 +2,17 @@
 extern void fn_80007124(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
-extern void fn_800076AC(...);
-extern void fn_800077D8(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DF7A0(...);
@@ -41,7 +41,7 @@ asm void fn_800E2A00(...) {
     mr r31, r8
     subf r26, r24, r0
     subf r27, r25, r3
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r3, 0x44(r23)
     lis r0, 0x4330
     lfs f1, lbl_80369F00(r0)
@@ -53,13 +53,13 @@ asm void fn_800E2A00(...) {
     lfs f4, lbl_80369F04(r0)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x10
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r5, 0x4330
     xoris r6, r25, 0x8000
     xoris r4, r24, 0x8000
@@ -82,13 +82,13 @@ asm void fn_800E2A00(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     clrlwi r3, r28, 24
     clrlwi r4, r29, 24
     clrlwi r5, r30, 24
     clrlwi r6, r31, 24
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     lmw r23, 0x3c(r1)
     lwz r0, 0x64(r1)
     mtlr r0
@@ -124,7 +124,7 @@ asm void fn_800E2B10(...) {
     fctiwz f0, f0
     stfd f0, 0x10(r1)
     lwz r28, 0x14(r1)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r3, 0x44(r25)
     lis r0, 0x4330
     lfs f1, lbl_80369F00(r0)
@@ -136,26 +136,26 @@ asm void fn_800E2B10(...) {
     lfs f4, lbl_80369F04(r0)
     lfd f0, 0x18(r1)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     clrlwi. r0, r26, 24
     beq LE2BC4
     li r3, 0x0
     li r4, 0x33
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     b LE2BD0
     LE2BC4:
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     LE2BD0:
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     clrlwi r0, r27, 24
     cmplwi r0, 0xff
     bne LE2BE4
     li r27, 0x5
     LE2BE4:
     mr r3, r27
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, 0x4330
     xoris r4, r29, 0x8000
     xoris r0, r30, 0x8000
@@ -168,13 +168,13 @@ asm void fn_800E2B10(...) {
     stw r3, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     lfs f0, lbl_80369F10(r0)
     fdivs f31, f31, f0
     fmr f1, f31
     bl fn_8000727C
     mr r3, r31
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_80007124
     clrlwi r6, r28, 24
     li r3, 0xff
@@ -185,12 +185,12 @@ asm void fn_800E2B10(...) {
     li r3, 0xff
     li r4, 0xff
     li r5, 0xff
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     clrlwi. r0, r26, 24
     beq LE2CD8
     mr r3, r27
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, 0x4330
     xoris r4, r29, 0x8000
     xoris r0, r30, 0x8000
@@ -203,9 +203,9 @@ asm void fn_800E2B10(...) {
     stw r3, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     mr r3, r31
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_80007124
     fmr f1, f31
     bl fn_8000727C
@@ -214,7 +214,7 @@ asm void fn_800E2B10(...) {
     li r4, 0x0
     li r5, 0x0
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     LE2CD8:
     psq_l f31, 0x48(r1), 0, 0
     lfd f31, 0x40(r1)

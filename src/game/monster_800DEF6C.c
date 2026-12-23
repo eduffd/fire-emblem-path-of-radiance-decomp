@@ -1,7 +1,7 @@
 
 extern void fn_80059500(...);
-extern void fn_800C42D8(...);
-extern void fn_800C93EC(...);
+extern void HeapAlloc(...);
+extern void GetStringData(...);
 extern void fn_800D6C1C(...);
 extern void fn_802032CC(...);
 extern void fn_8022CF78(...);
@@ -40,7 +40,7 @@ asm void fn_800DEF6C(...) {
     bl fn_8022CF78
     LDEFC4:
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     bne LDEFF8
     lis r4, __files@ha
@@ -73,7 +73,7 @@ asm void fn_800DEF6C(...) {
     stw r0, 0x4(r30)
     lwz r3, 0x4(r30)
     addi r3, r3, 0x1
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r22, r3
     bne LDF078
     lis r4, __files@ha
@@ -230,7 +230,7 @@ asm void fn_800DF258(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r4
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r31
     bl strcmp
     cntlzw r0, r3
@@ -250,7 +250,7 @@ asm void fn_800DF298(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r4
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r31
     bl strcmp
     cntlzw r0, r3

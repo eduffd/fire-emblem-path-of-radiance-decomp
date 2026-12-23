@@ -1,11 +1,11 @@
 
-extern void fn_80009B8C(...);
+extern void Prim2DSetAlphaScale(...);
 extern void fn_80009BC0(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8001003C(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void DrawFormattedText(...);
 extern void fn_8001CDE4(...);
 extern void fn_8001ED58(...);
 extern void fn_800386B0(...);
@@ -85,19 +85,19 @@ asm void fn_80130950(...) {
     fmr f30, f1
     mr r28, r4
     fmr f31, f2
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     fmr f1, f30
     lfs f3, lbl_8036A500(r0)
     fmr f2, f31
     lfs f4, lbl_8036A50C(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lis r3, fn_80130920@ha
     li r4, 0x0
     addi r3, r3, fn_80130920@l
     bl fn_80009BC0
     li r3, 0xff
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     lis r3, lbl_802F0350@ha
     lwz r29, 0x0(r28)
     addi r31, r3, lbl_802F0350@l
@@ -411,22 +411,22 @@ asm void fn_80130D34(...) {
     fsubs f0, f0, f1
     fadds f31, f31, f0
     beq L30e20
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     fmr f1, f31
     lfs f3, lbl_8036A500(r0)
     fmr f2, f30
     lfs f4, lbl_8036A50C(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     li r3, 0xff
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     lis r3, fn_80130920@ha
     li r4, 0x0
     addi r3, r3, fn_80130920@l
     bl fn_80009BC0
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lfs f1, lbl_8036A50C(r0)
     mr r8, r31
     lfs f2, lbl_8036A510(r0)
@@ -436,7 +436,7 @@ asm void fn_80130D34(...) {
     li r6, 0x1
     li r7, 0x0
     creqv 6, 6, 6
-    bl fn_8001003C
+    bl DrawFormattedText
     L30e20:
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)

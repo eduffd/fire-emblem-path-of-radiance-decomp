@@ -10,7 +10,7 @@ typedef int s32;
 extern char lbl_8027F730[];
 extern char lbl_8027F868[];
 extern char lbl_8029AF78[];
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void* fn_800C4638(int arg0, char* arg1, int arg2);
 
 extern char* strcpy(char* dst, const char* src);
@@ -23,7 +23,7 @@ void fn_801F2DB4(void* arg0) {
     void* p;
     void* obj;
 
-    p = fn_8000CAA0(lbl_8029AF78, arg0);
+    p = CreateProcChild(lbl_8029AF78, arg0);
     obj = fn_800C4638(0xe8, lbl_8027F868 + 0x11bc, 0);
     *(void**)((char*)p + 0x30) = obj;
 }

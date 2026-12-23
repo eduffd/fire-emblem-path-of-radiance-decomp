@@ -155,13 +155,13 @@ game/fn_80007698.c:
 game/render_800076AC.c:
 	.text       start:0x800077EC end:0x80007998
 
-game/fn_80007858.c:
+game/prim2d_set_position.c:
 	.text       start:0x80007998 end:0x800079B0
 
 game/fn_80007870.c:
 	.text       start:0x800079B0 end:0x800079C4
 
-game/fn_80007884.c:
+game/prim2d_increment_prim_count.c:
 	.text       start:0x800079C4 end:0x800079D8
 
 game/render_80007898_band.c:
@@ -182,7 +182,7 @@ game/render_80009B28_band.c:
 game/fn_80009B80.c:
 	.text       start:0x80009CA8 end:0x80009CB4
 
-game/fn_80009B8C.c:
+game/prim2d_set_alpha_scale.c:
 	.text       start:0x80009CB4 end:0x80009CC0
 
 game/render_80009B8C.c:
@@ -194,16 +194,16 @@ game/fn_80009BF4.c:
 game/fn_80009C00.c:
 	.text       start:0x80009D28 end:0x80009D34
 
-game/fn_80009C0C.c:
+game/prim2d_add_state_depth.c:
 	.text       start:0x80009D34 end:0x80009D48
 
 game/render_80009C00.c:
 	.text       start:0x80009D48 end:0x8000A370
 
-game/fn_8000A248.c:
+game/prim2d_end_state_setup.c:
 	.text       start:0x8000A370 end:0x8000A380
 
-game/fn_8000A258.c:
+game/prim2d_begin_state_setup.c:
 	.text       start:0x8000A380 end:0x8000A390
 
 game/fn_8000A268.c:
@@ -1202,7 +1202,7 @@ game/btlanm_8003FFD8.c:
 game/fn_80040824.c:
 	.text       start:0x800409EC end:0x80040A0C
 
-game/fn_80040844.c:
+game/get_bmap.c:
 	.text       start:0x80040A0C end:0x80040A14
 
 game/fn_8004084C.c:
@@ -3303,7 +3303,7 @@ game/fn_800C428C.c:
 game/fn_800C42AC.c:
 	.text       start:0x800C48A8 end:0x800C48D4
 
-game/fn_800C42D8.c:
+game/heap_alloc.c:
 	.text       start:0x800C48D4 end:0x800C4900
 
 game/monster_800C40F4.c:
@@ -3379,16 +3379,16 @@ game/fn_800C9120.c:
 game/monster_800C9120.c:
 	.text       start:0x800C9A50 end:0x800C9C50
 
-game/fn_800C93EC.c:
+game/get_string_data.c:
 	.text       start:0x800C9C50 end:0x800C9C64
 
 game/monster_800C9400.c:
 	.text       start:0x800C9C64 end:0x800C9F5C
 
-game/fn_800C96F8.c:
+game/set_string.c:
 	.text       start:0x800C9F5C end:0x800C9FBC
 
-game/monster_800C9758.c:
+game/copy_string_range.c:
 	.text       start:0x800C9FBC end:0x800CA0B0
 
 game/fn_800C984C.c:

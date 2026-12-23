@@ -4,7 +4,7 @@ extern void fn_8000A440(int, void*);
 extern void fn_80006220(int);
 extern unsigned char fn_80018A08(int);
 extern void fn_80091A1C(void*);
-extern void fn_8000A258(void);
+extern void Prim2DBeginStateSetup(void);
 
 extern unsigned char lbl_802EF4C8[0x18];
 extern char lbl_80311F8C[];

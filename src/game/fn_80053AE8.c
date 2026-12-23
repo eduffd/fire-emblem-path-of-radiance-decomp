@@ -13,8 +13,8 @@ extern const float lbl_80369088;
 extern const float lbl_8036908C;
 extern const float lbl_803690C0;
 
-extern void* fn_8000CAA0(void*, unsigned int);
-extern void* fn_800C42D8(void*);
+extern void* CreateProcChild(void*, unsigned int);
+extern void* HeapAlloc(void*);
 extern void* fn_8000D354(void*);
 
 typedef struct BtlAnmSub BtlAnmSub;
@@ -65,8 +65,8 @@ void* fn_80053AE8(void* arg, unsigned int type) {
     BtlAnmSub* sub;
     Color color;
 
-    obj = fn_8000CAA0(lbl_80285990, type);
-    SUB(obj) = fn_800C42D8((void*)0x60);
+    obj = CreateProcChild(lbl_80285990, type);
+    SUB(obj) = HeapAlloc((void*)0x60);
     sub = SUB(obj);
     sub->unk0C = lbl_80369084;
     sub->unk10 = lbl_80369084;

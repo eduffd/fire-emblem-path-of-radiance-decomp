@@ -16,7 +16,7 @@ extern void fn_8003D5FC(...);
 extern void fn_8003D60C(...);
 extern void fn_8003D68C(...);
 extern void fn_8003EAE8(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80040B1C(...);
 extern void fn_8004434C(...);
 extern void fn_8004EB14(...);
@@ -1658,7 +1658,7 @@ asm void fn_80107D64(...) {
     lbz r30, 0x0(r5)
     extsb r31, r31
     extsb r30, r30
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_8004434C
@@ -1667,7 +1667,7 @@ asm void fn_80107D64(...) {
     li r3, 0x0
     b L08658
     L07dc0:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_80040B1C
@@ -1694,7 +1694,7 @@ asm void fn_80107D64(...) {
     li r0, -0x1
     b L07f24
     L07e20:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_80040B1C
@@ -1799,7 +1799,7 @@ asm void fn_80107D64(...) {
     li r0, -0x1
     b L080bc
     L07f90:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_80040B1C
@@ -1919,7 +1919,7 @@ asm void fn_80107D64(...) {
     li r0, -0x1
     b L08258
     L0812c:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_80040B1C
@@ -2039,7 +2039,7 @@ asm void fn_80107D64(...) {
     li r0, -0x1
     b L083f4
     L082c8:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_80040B1C
@@ -2159,7 +2159,7 @@ asm void fn_80107D64(...) {
     li r0, -0x1
     b L08590
     L08464:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_80040B1C

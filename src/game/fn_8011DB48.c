@@ -1,5 +1,5 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_80109180(...);
 extern void fn_80109C80(...);
 extern void fn_80122998(...);
@@ -27,7 +27,7 @@ asm void fn_8011DB48(...) {
     addi r3, r4, lbl_8028FE50@l
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r28, 0x0
     li r0, 0x4
     mr r31, r3

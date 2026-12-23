@@ -44,7 +44,7 @@
       mr r26,r4; DOL emits mr r26,r4 first. Statement/decl/initializer forms and
       allocator-inserted homes (s5) ALL gave r27-first (w18-l1). Landed-object census: the
       DOL's r4-first ascending-home pattern (mr r26,r4; mr r27,r5) is the RARE
-      family (fn_80104BF4, fn_8013FF94 pattern); the common mwcc pattern is
+      family (fn_80104BF4, FindWorkValue pattern); the common mwcc pattern is
       r5-first descending (mr r31,r5; mr r30,r4, cf. landed monster_80151300.c
       whose four allocator-inserted homes emit reverse param order). fn_800BE3CC.c
       (landed draft) emits param order when the first body statement reads the
@@ -79,16 +79,16 @@ extern float lbl_8036A800;
 extern float lbl_8036A804;
 extern float lbl_8036A808;
 
-extern void fn_8000A258(void);
-extern void fn_80009D74(float, float, float, float);
-extern void fn_8000A174(int, int);
-extern void fn_8000A248(void);
-extern void fn_80007898(int);
-extern void fn_80007858(float, float);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetStateTransform(float, float, float, float);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int);
+extern void Prim2DSetPosition(float, float);
 extern int fn_80007124(char*);
 extern void fn_8000727C(int, float);
 extern void fn_80007290(int, int, int, int);
-extern void fn_80007884(void);
+extern void Prim2DIncrementPrimCount(void);
 extern char* fn_8000E0E4(char*);
 
 void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
@@ -109,18 +109,18 @@ void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
     i = lbl_80367B7C * 0x18;
     i += arg2[0x3A];
     if (i < lbl_80367B78) {
-        fn_8000A258();
+        Prim2DBeginStateSetup();
         obj = *(void**)((char*)a1 + 0x3C);
         asm {
             lwz r12, 4(obj);
             lwz method, 0x6c(r12);
         }
-        fn_80009D74((float)*(short*)((char*)a1 + 0x30),
+        Prim2DSetStateTransform((float)*(short*)((char*)a1 + 0x30),
                     (float)*(short*)((char*)a1 + 0x32),
                     method(obj) - lbl_8036A800,
                     lbl_8036A804);
-        fn_8000A174(0, 0x13);
-        fn_8000A248();
+        Prim2DSetTextureObject(0, 0x13);
+        Prim2DEndStateSetup();
         t = *(u8*)((char*)lbl_80367B74 + i);
         switch (t) {
         case 0:
@@ -136,14 +136,14 @@ void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
             c0 = 0xFF; c1 = 0x00; c2 = 0x00;
             break;
         }
-        fn_80007898(5);
-        fn_80007858((float)*(short*)((char*)a2 + 0x30),
+        Prim2DAddPrimitive(5);
+        Prim2DSetPosition((float)*(short*)((char*)a2 + 0x30),
                     (float)*(short*)((char*)a2 + 0x32));
         fn_8000727C(fn_80007124(lbl_80367B70[i]), lbl_8036A808);
         fn_80007290(c0, c1, c2, 0xFF);
-        fn_80007884();
-        fn_80007898(5);
-        fn_80007858((float)(*(short*)((char*)a2 + 0x30) + 0xB0),
+        Prim2DIncrementPrimCount();
+        Prim2DAddPrimitive(5);
+        Prim2DSetPosition((float)(*(short*)((char*)a2 + 0x30) + 0xB0),
                     (float)*(short*)((char*)a2 + 0x32));
         src = lbl_80367B70[i];
         if (src == 0) {
@@ -169,6 +169,6 @@ void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
         sel = fn_80007124(src);
         fn_8000727C(sel, lbl_8036A808);
         fn_80007290(c0, c1, c2, 0xFF);
-        fn_80007884();
+        Prim2DIncrementPrimCount();
     }
 }

@@ -1,14 +1,14 @@
-extern void fn_8000C0C0(...);
-extern void fn_8000C60C(...);
+extern void FindProcInstance(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
 extern void fn_800C428C(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DF724(...);
@@ -106,7 +106,7 @@ asm void fn_80122F04(...) {
     L22f50:
     lwz r0, 0x8(r28)
     add r3, r0, r26
-    bl fn_800C93EC
+    bl GetStringData
     li r4, 0x4
     bl fn_8005397C
     lwz r5, 0x4c(r27)
@@ -243,7 +243,7 @@ asm void fn_80123034(...) {
     L2315c:
     lwz r0, 0x8(r28)
     add r3, r0, r26
-    bl fn_800C93EC
+    bl GetStringData
     li r4, 0x4
     bl fn_8005397C
     lwz r4, 0x44(r27)
@@ -662,7 +662,7 @@ asm void fn_801236CC(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r29, 0x54
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x3c
     li r4, -0x1
     bl fn_800C9A60
@@ -682,7 +682,7 @@ asm void fn_801236CC(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x48
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x30
     li r4, -0x1
     bl fn_800C9A60
@@ -779,7 +779,7 @@ asm void fn_8012391C(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_80290408@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L23954
     lwz r3, 0x34(r3)
@@ -790,7 +790,7 @@ asm void fn_8012391C(...) {
     lwz r3, 0x30(r31)
     cmplwi r3, 0x0
     beq L23964
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L23964:
     li r0, 0x0
     mr r3, r31
@@ -840,7 +840,7 @@ asm void fn_80123988(...) {
     stw r3, 0x30(r29)
     lbz r0, lbl_8036728A(r0)
     stw r0, 0x34(r29)
-    bl fn_80040844
+    bl GetBMap
     lbz r0, 0x68(r3)
     cmplwi r0, 0x1
     bne L23ac8

@@ -1,7 +1,7 @@
 
 extern void fn_800C428C(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C96F8(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DF724(...);
@@ -69,7 +69,7 @@ LE8914:
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0xac
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x1c
     li r4, -0x1
     bl fn_800C9A60

@@ -1,15 +1,15 @@
 
 extern void fn_800067BC(...);
 extern void fn_80009B80(...);
-extern void fn_80009B8C(...);
+extern void Prim2DSetAlphaScale(...);
 extern void fn_80009C20(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000BF00(...);
 extern void fn_8000BF6C(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D2BC(...);
 extern void fn_8005C8B4(...);
@@ -231,7 +231,7 @@ asm void fn_80108C80(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r5, lbl_8028F3AC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r31, 0x30(r3)
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -523,7 +523,7 @@ asm void fn_80109020(...) {
     L801090A4:
     cmplwi r3, 0x0
     beq L801090B0
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L801090B0:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -671,7 +671,7 @@ asm void fn_80109244(...) {
     fsubs f0, f0, f1
     stfs f0, 0x3c(r31)
     L80109288:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r3, 0x30(r31)
     lis r0, 0x4330
     stw r0, 0x8(r1)
@@ -691,10 +691,10 @@ asm void fn_80109244(...) {
     lfs f8, 0x5c(r31)
     bl fn_80009C20
     lbz r3, 0x60(r31)
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     lbz r3, 0x61(r31)
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lwz r30, 0x30(r31)
     lfs f4, 0x3c(r31)
     lbz r0, 0x5(r30)
@@ -777,12 +777,12 @@ asm void fn_80109244(...) {
     mtctr r12
     bctrl
     L80109418:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0xff
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

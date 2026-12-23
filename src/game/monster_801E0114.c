@@ -6,13 +6,13 @@ extern void OSGetTime(...);
 extern void VIGetRetraceCount(...);
 extern void fn_80006298(...);
 extern void fn_800062CC(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_800167E4(...);
 extern void fn_80016A3C(...);
 extern void fn_80048C5C(...);
 extern void fn_800C2980(...);
 extern void fn_800C33C0(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_800E9B80(...);
 extern void fn_800EB788(...);
@@ -242,7 +242,7 @@ asm void fn_801E0154(...) {
     bl fn_800EC0A4
     mr r25, r3
     mr r3, r24
-    bl fn_800C4588
+    bl HeapFree
     lwz r0, 0x50(r28)
     cmplw r0, r25
     beq LE03c8
@@ -360,7 +360,7 @@ asm void fn_801E047C(...) {
     bl fn_800EC0A4
     mr r26, r3
     mr r3, r25
-    bl fn_800C4588
+    bl HeapFree
     lwz r0, 0x50(r29)
     cmplw r0, r26
     beq LE0564
@@ -524,7 +524,7 @@ asm void fn_801E047C(...) {
     stw r3, 0x18(r1)
     beq LE07d0
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)
@@ -812,7 +812,7 @@ asm void fn_801E0B48(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     mr r4, r6
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r30, 0x60(r3)
     stw r31, 0x64(r3)
     lwz r0, 0x14(r1)
@@ -1250,7 +1250,7 @@ asm void fn_801E1018(...) {
     lis r3, lbl_80299E9C@ha
     mr r4, r5
     addi r3, r3, lbl_80299E9C@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r31, 0x60(r3)
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1513,7 +1513,7 @@ asm void fn_801E1498(...) {
     stw r29, 0x14(r1)
     mr r29, r4
     mr r4, r7
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r29, 0x60(r3)
     stw r30, 0x64(r3)
     stw r31, 0x68(r3)
@@ -2046,7 +2046,7 @@ asm void fn_801E1540(...) {
     stw r3, 0x18(r1)
     beq LE1c78
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)
@@ -2281,7 +2281,7 @@ asm void fn_801E1CB4(...) {
     stw r3, 0x18(r1)
     beq LE1fe4
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)

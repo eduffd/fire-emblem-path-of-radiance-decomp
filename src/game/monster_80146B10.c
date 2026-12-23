@@ -21,7 +21,7 @@ extern void fn_800C44F4(...);
 extern void fn_800C4664(...);
 extern void fn_8011AC10(...);
 extern void fn_80147578(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80147B9C(...);
 extern void fn_8014832C(...);
 extern void fn_80148A28(...);
@@ -849,7 +849,7 @@ asm void fn_80147578(...) {
     fmr f30, f2
     stfd f29, 0x8(r1)
     fmr f29, f1
-    bl fn_801475FC
+    bl StartSoundEffect
     extsb r0, r3
     cmpwi r0, -0x1
     bne L475b4
@@ -877,7 +877,7 @@ asm void fn_80147578(...) {
     blr
 }
 
-asm void fn_801475FC(...) {
+asm void StartSoundEffect(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

@@ -1,6 +1,6 @@
 
 extern void fn_800056CC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800CA18C(...);
 extern void fn_800CA91C(...);
 extern void fn_800E56BC(...);
@@ -108,7 +108,7 @@ asm void fn_800CA990(...) {
     mulli r28, r31, 0xc
     lwz r0, 0x1c4(r29)
     add r3, r0, r28
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_802704F8@ha
     addi r5, r4, lbl_802704F8@l
     mr r4, r3
@@ -259,7 +259,7 @@ asm void fn_800CAC7C(...) {
     bl fn_800CA18C
     lwz r0, 0x1c4(r28)
     add r3, r0, r30
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_802704F8@ha
     addi r5, r4, lbl_802704F8@l
     mr r4, r3

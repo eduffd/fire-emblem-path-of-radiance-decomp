@@ -1,13 +1,13 @@
 
 extern void atof(...);
 extern void atoi(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C7B04(...);
 extern void fn_800C7D3C(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void fn_800C94F8(...);
-extern void fn_800C9758(...);
+extern void CopyStringRange(...);
 extern void fn_800C9874(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -76,7 +76,7 @@ asm void fn_800C7F10(...) {
     li r6, -0x1
     add r4, r0, r29
     addi r29, r29, 0xc
-    bl fn_800C9758
+    bl CopyStringRange
     mr r27, r3
     addi r3, r28, 0x2
     bl strlen
@@ -371,7 +371,7 @@ asm void fn_800C8328(...) {
     b LC8944
     LC83c8:
     mr r3, r6
-    bl fn_800C93EC
+    bl GetStringData
     li r0, 0x0
     mr r4, r3
     stw r0, 0x124(r1)
@@ -550,7 +550,7 @@ asm void fn_800C8328(...) {
     stw r5, 0x70(r1)
     stw r4, 0x74(r1)
     stw r4, 0x34(r30)
-    bl fn_800C93EC
+    bl GetStringData
     bl atoi
     lwz r12, 0x18(r30)
     slwi r0, r31, 1
@@ -599,7 +599,7 @@ asm void fn_800C8328(...) {
     LC874c:
     ble LC880c
     mr r3, r6
-    bl fn_800C93EC
+    bl GetStringData
     bl atoi
     lwz r12, 0x18(r30)
     slwi r0, r31, 1
@@ -649,7 +649,7 @@ asm void fn_800C8328(...) {
     cmpwi r31, 0x0
     beq LC88d0
     mr r3, r6
-    bl fn_800C93EC
+    bl GetStringData
     bl atoi
     lwz r12, 0x18(r30)
     slwi r0, r31, 2
@@ -697,7 +697,7 @@ asm void fn_800C8328(...) {
     b LC8a88
     LC88d0:
     mr r3, r6
-    bl fn_800C93EC
+    bl GetStringData
     bl atoi
     stw r3, 0x18(r30)
     li r7, 0x0
@@ -729,7 +729,7 @@ asm void fn_800C8328(...) {
     cmpwi r31, 0x0
     beq LC8a0c
     mr r3, r6
-    bl fn_800C93EC
+    bl GetStringData
     bl atof
     lwz r11, 0x18(r30)
     frsp f0, f1
@@ -778,7 +778,7 @@ asm void fn_800C8328(...) {
     b LC8a88
     LC8a0c:
     mr r3, r6
-    bl fn_800C93EC
+    bl GetStringData
     bl atof
     li r7, 0x0
     frsp f0, f1
@@ -900,7 +900,7 @@ asm void fn_800C8A9C(...) {
     li r5, 0x0
     li r6, -0x1
     add r4, r0, r29
-    bl fn_800C9758
+    bl CopyStringRange
     mr r3, r28
     bl strlen
     lwz r5, 0xc(r1)
@@ -929,7 +929,7 @@ asm void fn_800C8A9C(...) {
     b LC8c7c
     LC8c28:
     li r3, 0x8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr r6, r3
     mr r3, r30
     stw r6, 0x8(r1)

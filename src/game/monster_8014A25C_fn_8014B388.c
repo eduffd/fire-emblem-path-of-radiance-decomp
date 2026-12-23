@@ -10,13 +10,13 @@ extern void GXSetTevOp(...);
 extern void GXSetTevOrder(...);
 extern void GXSetTexCoordGen2(...);
 extern void fn_80007124(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_802025C0(...);
 extern unsigned char lbl_80292F60[];
 extern float lbl_8036A7D0;
@@ -547,13 +547,13 @@ asm void fn_8014BB58(...) {
     mr r29, r4
     stw r28, 0x20(r1)
     mr r28, r3
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x0
     li r4, 0x23
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0xa
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, 0x4330
     xoris r4, r28, 0x8000
     xoris r0, r29, 0x8000
@@ -566,14 +566,14 @@ asm void fn_8014BB58(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     lwz r0, 0x0(r30)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     mr r3, r31
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     lwz r30, 0x28(r1)

@@ -1,9 +1,9 @@
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80142060(void* arg0);
 extern char lbl_80299FE0[];
 
 void* fn_801E9C70(void* arg0) {
-    void* p = fn_8000CAA0(lbl_80299FE0, arg0);
+    void* p = CreateProcChild(lbl_80299FE0, arg0);
 
     if (p != 0) {
         *(unsigned char*)((char*)p + 0x30) = 0;

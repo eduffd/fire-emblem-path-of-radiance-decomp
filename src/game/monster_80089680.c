@@ -16,7 +16,7 @@ extern void GXSetViewport(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
-extern void fn_80202540(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_80202B3C(...);
 extern float lbl_80369690;
 extern float lbl_80369694;
@@ -99,7 +99,7 @@ asm void fn_80089680(...) {
     addi r3, r1, 0xc
     lfs f3, lbl_803696A0(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xc
     li r4, 0x0
     bl GXLoadPosMtxImm

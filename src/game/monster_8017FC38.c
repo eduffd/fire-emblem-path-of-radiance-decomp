@@ -9,7 +9,7 @@ extern void fn_800BE3CC(...);
 extern void fn_8013AC54(...);
 extern void fn_8013FEE0(...);
 extern void fn_8013FEF0(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_8014876C(...);
 extern void fn_8016A57C(...);
 extern void fn_8016A5AC(...);
@@ -25,13 +25,13 @@ asm void fn_8017FC70(...) {
     stw r0, 0x24(r1)
     stmw r27, 0xc(r1)
     mr r27, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r27
     mr r31, r0
     li r4, 0x82
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r30, r3
     mr r3, r31
     bl fn_8013AC54
@@ -107,13 +107,13 @@ asm void fn_8017FD84(...) {
     mr r3, r31
     li r4, 0x81
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r31
     mr r29, r0
     li r4, 0x82
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r30, r3
     mr r3, r29
     bl fn_8013AC54

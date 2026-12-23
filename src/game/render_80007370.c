@@ -1,7 +1,7 @@
 
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 
 extern int lbl_80367140;
 extern float lbl_80368B98;
@@ -29,25 +29,25 @@ asm void fn_80007370(...) {
     lwz r31, 0x4(r4)
     fneg f2, f30
     lfs f3, lbl_80368B98(r0)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f0, lbl_80368B9C(r0)
     addi r3, r1, 0x8
     li r4, 0x5a
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x8
     addi r4, r1, 0x38
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     fmr f1, f29
     lfs f3, lbl_80368B98(r0)
     fmr f2, f30
     addi r3, r1, 0x38
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f4, 0x14(r31)
     lfs f0, 0xc(r1)
     lfs f3, 0x10(r31)
@@ -173,7 +173,7 @@ asm void fn_80007588(...) {
     blr
 }
 
-asm void fn_800075D8(...) {
+asm void Prim2DCompleteQuad(...) {
     nofralloc
     lwz r3, lbl_80367140(r0)
     lwz r3, 0xc(r3)
@@ -221,7 +221,7 @@ asm void fn_80007648(...) {
     blr
 }
 
-asm void fn_80007668(...) {
+asm void Prim2DCopyColor(...) {
     nofralloc
     lwz r4, lbl_80367140(r0)
     lbz r0, 0x0(r3)

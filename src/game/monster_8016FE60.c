@@ -1,7 +1,7 @@
 
 extern void fn_8000A420(...);
 extern void fn_8000C5E0(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8001CB64(...);
 extern void fn_8001D580(...);
 extern void fn_80023FF4(...);
@@ -10,10 +10,10 @@ extern void fn_800C3C1C(...);
 extern void fn_800C3D48(...);
 extern void fn_80138808(...);
 extern void fn_8013FF00(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_80164A48(...);
 extern void fn_80164E78(...);
-extern void fn_801658DC(...);
+extern void SetObjectText(...);
 extern void fn_80184C7C(...);
 
 extern unsigned char lbl_80278080[];
@@ -46,13 +46,13 @@ asm void fn_8016FE60(...) {
     mr r3, r29
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L6FED8
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
     addi r4, r4, 0x1fd
-    bl fn_801658DC
+    bl SetObjectText
 L6FED8:
     lis r3, lbl_802EF4C8@ha
     addi r3, r3, lbl_802EF4C8@l
@@ -145,7 +145,7 @@ L6FFE8:
     stw r0, 0x4(r5)
     mr r4, r27
     addi r3, r3, lbl_80294B10@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lmw r27, 0xc(r1)
     lwz r0, 0x24(r1)
     mtlr r0

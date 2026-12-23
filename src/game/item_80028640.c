@@ -1,6 +1,6 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_80016180(...);
 extern void fn_800162B8(...);
 extern void fn_800163F8(...);
@@ -37,7 +37,7 @@ asm void fn_80028640(...) {
     lis r3, lbl_80284668@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80284668@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31

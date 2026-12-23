@@ -22,8 +22,8 @@ extern void fn_80066D00(...);
 extern void fn_8006785C(...);
 extern void fn_80067FDC(...);
 extern void fn_800AA188(...);
-extern void fn_80202024(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildTranslationMatrix(...);
 extern unsigned char lbl_80285828[];
 extern unsigned char lbl_802CA518[];
 extern float lbl_80368F84;
@@ -148,11 +148,11 @@ asm void fn_8004A2EC(...) {
     addi r3, r1, 0x8
     lfs f3, lbl_80368F88(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x8
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -638,11 +638,11 @@ asm void fn_8004AAA4(...) {
     addi r3, r1, 0x8
     lfs f3, lbl_80368F88(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x8
     li r4, 0x0
     bl GXLoadPosMtxImm

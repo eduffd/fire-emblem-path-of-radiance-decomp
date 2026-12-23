@@ -1,9 +1,9 @@
 
-extern void fn_800C42D8(...);
-extern void fn_800C96F8(...);
-extern void fn_8013FF94(...);
+extern void HeapAlloc(...);
+extern void SetString(...);
+extern void FindWorkValue(...);
 extern void fn_801400F4(...);
-extern void fn_801658DC(...);
+extern void SetObjectText(...);
 extern void strlen(...);
 
 extern unsigned char lbl_8027C698[];
@@ -22,7 +22,7 @@ asm void fn_801BE500(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     li r3, 0x5c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LBE610
     lis r3, lbl_8028FDB0@ha
@@ -97,7 +97,7 @@ asm void fn_801BE500(...) {
     addi r4, r4, lbl_8027C698@l
     addi r3, r31, 0x3c
     addi r4, r4, 0xf7
-    bl fn_800C96F8
+    bl SetString
     lwz r5, 0x34(r31)
     li r0, 0x1
     mr r3, r30
@@ -109,13 +109,13 @@ asm void fn_801BE500(...) {
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LBE690
     lis r4, lbl_8027C698@ha
     addi r4, r4, lbl_8027C698@l
     addi r4, r4, 0x28b
-    bl fn_801658DC
+    bl SetObjectText
     LBE690:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

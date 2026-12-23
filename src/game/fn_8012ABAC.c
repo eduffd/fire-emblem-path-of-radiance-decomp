@@ -3,14 +3,14 @@
    on the low byte of fn_80049D58(self->0x30) (clrlwi. 24): each arm
    re-reads self->0x30 after the call (the f30 load rides between the
    cmplwi and the beq - both paths need it), picks the descriptor via
-   self ? fn_8000CAA0(tbl, self) : fn_8000CAF0(tbl, 3), then stores
-   fn_80046400(fn_80040844(), f30, desc + 0x30) into desc->0x50.
+   self ? CreateProcChild(tbl, self) : fn_8000CAF0(tbl, 3), then stores
+   fn_80046400(GetBMap(), f30, desc + 0x30) into desc->0x50.
    Branch tables: lbl_80290B3C (flag set) / lbl_80290B70 (clear). */
 
 extern int fn_80049D58(void*);
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern void* fn_8000CAF0(void*, int);
-extern void* fn_80040844(void);
+extern void* GetBMap(void);
 extern void* fn_80046400(void*, void*, void*);
 extern unsigned char lbl_80290B3C[];
 extern unsigned char lbl_80290B70[];
@@ -28,20 +28,20 @@ void fn_8012ABAC(void* self) {
     if ((unsigned char)fn_80049D58(s->f30)) {
         f30 = s->f30;
         if (self != 0) {
-            desc = fn_8000CAA0(lbl_80290B3C, self);
+            desc = CreateProcChild(lbl_80290B3C, self);
         } else {
             desc = fn_8000CAF0(lbl_80290B3C, 3);
         }
         *(void**)((char*)desc + 0x50) =
-            fn_80046400(fn_80040844(), f30, (char*)desc + 0x30);
+            fn_80046400(GetBMap(), f30, (char*)desc + 0x30);
     } else {
         f30 = s->f30;
         if (self != 0) {
-            desc = fn_8000CAA0(lbl_80290B70, self);
+            desc = CreateProcChild(lbl_80290B70, self);
         } else {
             desc = fn_8000CAF0(lbl_80290B70, 3);
         }
         *(void**)((char*)desc + 0x50) =
-            fn_80046400(fn_80040844(), f30, (char*)desc + 0x30);
+            fn_80046400(GetBMap(), f30, (char*)desc + 0x30);
     }
 }

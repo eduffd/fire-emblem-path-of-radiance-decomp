@@ -91,7 +91,7 @@
 
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern void fn_800C428C(void* arg0);
 extern void fn_800CA728(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
 extern void fn_800CA644(void* arg0, void* arg1, int arg2);
@@ -212,7 +212,7 @@ void fn_800CA18C(void* arg0, char* pos, unsigned int n, char* value) {
                 newcap = 0x15555555u;
             }
         }
-        newp = fn_800C42D8(newcap * 12);
+        newp = HeapAlloc(newcap * 12);
         if (newp == 0) {
             fprintf((char*)__files + 0xa0, lbl_80270350 + 0x7c, __files);
             fn_8022CF78();

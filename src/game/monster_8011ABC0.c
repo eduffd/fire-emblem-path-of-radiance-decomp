@@ -2,9 +2,9 @@
 extern void fn_8000E0E4(char* arg0);
 extern void fn_8013BFFC(void);
 extern void fn_80024398(void* arg0, void* arg1, int arg2);
-extern void* fn_8000C0C0(char* arg0);
-extern void fn_8000C60C(void);
-extern void* fn_8000CAA0(char* arg0, void* arg1);
+extern void* FindProcInstance(char* arg0);
+extern void DestroyProcInstance(void);
+extern void* CreateProcChild(char* arg0, void* arg1);
 extern void* fn_8000CAF0(char* arg0, void* arg1);
 extern void fn_801403F0(void* arg0);
 extern void fn_8001594C(void* arg0, int arg1);
@@ -64,7 +64,7 @@ asm int fn_8011AC10(...) {
     lis r3, lbl_8028F814@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_8028F814@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -81,10 +81,10 @@ asm void fn_8011AC44(...) {
     lis r3, lbl_8028F814@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_8028F814@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LAC68
-    bl fn_8000C60C
+    bl DestroyProcInstance
 LAC68:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -103,7 +103,7 @@ asm void* fn_8011AC78(...) {
     lis r5, lbl_8028F814@ha
     mr r4, r3
     addi r3, r5, lbl_8028F814@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     b LACBC
 LACA8:

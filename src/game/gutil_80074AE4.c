@@ -1,5 +1,5 @@
 
-extern void fn_8001003C(...);
+extern void DrawFormattedText(...);
 extern float lbl_80369394;
 extern float lbl_803693A8;
 
@@ -34,7 +34,7 @@ asm void fn_80074AE4(...) {
     lfs f2, lbl_803693A8(r0)
     li r7, 0x0
     creqv 6, 6, 6
-    bl fn_8001003C
+    bl DrawFormattedText
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

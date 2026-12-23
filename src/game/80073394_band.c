@@ -4,7 +4,7 @@ extern void fn_8000BD98(void*);
 extern void* fn_800241C8(void*);
 extern void fn_8018DC18(void*);
 extern void fn_80024398(void*, void*, int);
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern unsigned char fn_801E3620(void*);
 extern void fn_8000E0E4(void*);
 extern void fn_801AA120(void*);
@@ -51,7 +51,7 @@ void* fn_80073464(void) {
 }
 
 int fn_80073474(int arg0, void* arg1) {
-    fn_8000CAA0(lbl_80286EF0, *(void**)((char*)fn_800241C8(arg1) + 0x18));
+    CreateProcChild(lbl_80286EF0, *(void**)((char*)fn_800241C8(arg1) + 0x18));
     return 5;
 }
 

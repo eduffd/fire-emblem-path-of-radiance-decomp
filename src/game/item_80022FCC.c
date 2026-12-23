@@ -6,7 +6,7 @@ extern void fn_8002297C(...);
 extern void fn_80022DAC(...);
 extern void fn_800237A0(...);
 extern void fn_80023E18(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80044450(...);
 extern void fn_80047AF8(...);
 extern void fn_80203290(...);
@@ -735,7 +735,7 @@ asm void fn_80023A4C(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     clrlwi r3, r3, 24
     extsb r0, r3
@@ -820,10 +820,10 @@ asm void fn_80023B80(...) {
     stw r0, 0x24(r1)
     stmw r26, 0x8(r1)
     mr r31, r3
-    bl fn_80040844
+    bl GetBMap
     lha r0, 0x0(r3)
     stw r0, 0x0(r31)
-    bl fn_80040844
+    bl GetBMap
     lha r0, 0x2(r3)
     li r7, 0x0
     mr r10, r7
@@ -938,7 +938,7 @@ asm void fn_80023D14(...) {
     stw r31, 0xc(r1)
     stw r30, 0x8(r1)
     mr r30, r3
-    bl fn_80040844
+    bl GetBMap
     lha r0, 0x0(r3)
     mr r31, r3
     stw r0, 0x0(r30)

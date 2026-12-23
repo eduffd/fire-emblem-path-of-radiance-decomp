@@ -1,9 +1,9 @@
 
 extern void fn_800067BC(...);
 extern void fn_8000BCA4(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern unsigned char lbl_80274CE0[];
 extern unsigned char lbl_80290200[];
@@ -44,7 +44,7 @@ asm void fn_80120CFC(...) {
     L20D64:
     lis r3, lbl_80290200@ha
     addi r3, r3, lbl_80290200@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne L20D80
     li r0, 0x0
@@ -183,13 +183,13 @@ asm void fn_80120F0C(...) {
     bne L20F70
     lis r3, lbl_80290200@ha
     addi r3, r3, lbl_80290200@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L20F70
     lwz r0, lbl_80367110(r0)
     clrlwi. r0, r0, 30
     beq L20F6C
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L20F70
     L20F6C:
     bl fn_8000C188

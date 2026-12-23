@@ -2,9 +2,9 @@
 extern void OSGetArenaHi(...);
 extern void OSGetArenaLo(...);
 extern void fn_800056CC(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_8005BA08(...);
 extern void fn_8005BC8C(...);
@@ -1804,7 +1804,7 @@ asm void fn_800C5EF8(...) {
     mr r4, r3
     stw r0, 0x14(r1)
     addi r3, r5, lbl_8028D908@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r3, lbl_8028D7A4@ha
     li r4, 0x5
     addi r3, r3, lbl_8028D7A4@l
@@ -1824,7 +1824,7 @@ asm void fn_800C5F34(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_8028D7A4@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC5f64
     mr r3, r31

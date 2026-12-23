@@ -1,8 +1,8 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
 extern unsigned char lbl_80294604[];
@@ -59,7 +59,7 @@ asm void fn_801772FC(...) {
     stw r7, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f30, f0, f1
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -71,7 +71,7 @@ asm void fn_801772FC(...) {
     L773A4:
     lis r3, lbl_80294604@ha
     addi r3, r3, lbl_80294604@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     mr r31, r3
     lis r4, lbl_802EF4C8@ha
     stw r30, 0x60(r3)

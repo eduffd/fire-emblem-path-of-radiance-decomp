@@ -6,7 +6,7 @@ extern void* fn_8000CAF0(char* arg0, void* arg1);
 extern void fn_8000BF00(char* arg0);
 extern int fn_8000A274(int arg0);
 extern void fn_8018CF08(void);
-extern void* fn_8000CAA0(char* arg0, void* arg1);
+extern void* CreateProcChild(char* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8005376C(void);
 extern int fn_800537E8(void);
@@ -153,7 +153,7 @@ int fn_8019E764(void) {
         return 0;
     }
     if ((fn_800537E8() & 0xFF) != 0) {
-        fn_8000CAA0(lbl_80297058, (void*)fn_800C0658());
+        CreateProcChild(lbl_80297058, (void*)fn_800C0658());
         fn_80013864();
     }
     return 1;
@@ -180,7 +180,7 @@ int fn_8019E818(char* arg0, void* arg1, void* arg2) {
     if ((lbl_80367110 & 1) != 0) {
         return 0;
     }
-    p = fn_8000CAA0(lbl_80297040, (void*)fn_800C0658());
+    p = CreateProcChild(lbl_80297040, (void*)fn_800C0658());
     strcpy((char*)p + 0x30, arg0);
     *(void**)((char*)p + 0x50) = arg1;
     *(void**)((char*)p + 0x54) = arg2;

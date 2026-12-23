@@ -1,16 +1,16 @@
 
 extern void fn_80007124(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_800102BC(...);
 extern void fn_80010B78(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_8018D900(...);
 extern float lbl_8036A8B4;
 extern float lbl_8036A8B8;
@@ -37,15 +37,15 @@ asm void fn_801656E4(...) {
     lwz r12, 0x14(r12)
     mtctr r12
     bctrl
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A8B4(r0)
-    bl fn_80009C0C
+    bl Prim2DAddStateDepth
     lwz r0, 0x34(r30)
     li r3, 0x0
     ori r0, r0, 0x13
     clrlwi r4, r0, 16
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lha r4, 0xa(r30)
     addi r3, r30, 0x3c
     lha r0, 0xe(r30)
@@ -56,7 +56,7 @@ asm void fn_801656E4(...) {
     add r4, r6, r5
     subf r0, r4, r0
     extsh r28, r0
-    bl fn_800C93EC
+    bl GetStringData
     cmplwi r3, 0x0
     beq L658BC
     lwz r0, 0x48(r30)
@@ -75,7 +75,7 @@ asm void fn_801656E4(...) {
     b L65820
     L657B8:
     addi r3, r30, 0x3c
-    bl fn_800C93EC
+    bl GetStringData
     lha r29, 0x4e(r30)
     li r4, -0x1
     lfs f1, lbl_8036A8B8(r0)
@@ -88,7 +88,7 @@ asm void fn_801656E4(...) {
     b L65820
     L657E8:
     addi r3, r30, 0x3c
-    bl fn_800C93EC
+    bl GetStringData
     lha r5, 0xa(r30)
     li r4, -0x1
     lha r0, 0xe(r30)
@@ -116,7 +116,7 @@ asm void fn_801656E4(...) {
     li r3, 0x6
     srawi r0, r0, 1
     extsh r28, r0
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     extsh r0, r31
     lis r3, 0x4330
     xoris r4, r0, 0x8000
@@ -130,17 +130,17 @@ asm void fn_801656E4(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     lbz r3, 0x4c(r30)
     bl fn_8018D900
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     addi r3, r30, 0x3c
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     L658BC:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)

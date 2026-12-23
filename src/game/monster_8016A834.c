@@ -1,6 +1,6 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000E0E4(...);
 extern unsigned char lbl_80277BC0[];
 extern unsigned char lbl_80293D8C[];
@@ -19,7 +19,7 @@ asm void fn_8016A834(...) {
     stw r31, 0xc(r1)
     mr r31, r4
     stb r0, 0x8(r5)
-    bl fn_8000C0C0
+    bl FindProcInstance
     stw r31, 0x50(r3)
     li r4, 0x5
     bl fn_8000C070

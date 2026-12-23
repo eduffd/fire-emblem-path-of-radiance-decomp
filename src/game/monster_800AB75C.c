@@ -10,7 +10,7 @@ extern void fn_8001D580(...);
 extern void fn_800ABA3C(...);
 extern void fn_800AC0C0(...);
 extern void fn_800AC810(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80166AE8(...);
 extern void fn_80166D8C(...);
 extern void fn_80166DD0(...);
@@ -606,7 +606,7 @@ asm void fn_800ABE74(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0xef
-    bl fn_801475FC
+    bl StartSoundEffect
     b LAc0a4
     LAbfc4:
     rlwinm. r0, r31, 0, 22, 22
@@ -622,7 +622,7 @@ asm void fn_800ABE74(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0xff
-    bl fn_801475FC
+    bl StartSoundEffect
     b LAc0a4
     LAc000:
     rlwinm. r0, r31, 0, 20, 20
@@ -858,7 +858,7 @@ asm void fn_800AC0C0(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0x10f
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
     bl fn_80166D8C
@@ -1133,7 +1133,7 @@ asm void fn_800AC5DC(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0xef
-    bl fn_801475FC
+    bl StartSoundEffect
     b LAc7f4
     LAc730:
     rlwinm. r0, r31, 0, 22, 22
@@ -1145,7 +1145,7 @@ asm void fn_800AC5DC(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0xff
-    bl fn_801475FC
+    bl StartSoundEffect
     b LAc7f4
     LAc75c:
     rlwinm. r0, r31, 0, 20, 20
@@ -1426,7 +1426,7 @@ asm void fn_800AC810(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0x10f
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
     bl fn_80166D8C

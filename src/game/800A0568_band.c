@@ -1,5 +1,5 @@
 extern void fn_800EBD78(int, int);
-extern void fn_8000CAA0(void*);
+extern void CreateProcChild(void*);
 extern void fn_801E25EC(void*);
 extern void fn_800EB578(void);
 extern void fn_800EBF58(void);

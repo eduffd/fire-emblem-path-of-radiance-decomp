@@ -15,8 +15,8 @@ extern void CARDUnmount(...);
 extern void CARDWrite(...);
 extern void OSGetTick(...);
 extern void fn_800056CC(...);
-extern void fn_800C42D8(...);
-extern void fn_800C4588(...);
+extern void HeapAlloc(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_800EBF58(...);
 extern void fn_8017A310(...);
@@ -169,7 +169,7 @@ asm void fn_800EB884(...) {
     bl CARDClose
     LEBA9C:
     lwz r3, -0x5fcc(r30)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, -0x5fcc(r30)
     LEBAAC:
@@ -203,7 +203,7 @@ asm void fn_800EBACC(...) {
     addi r28, r3, 0x70
     LEBB08:
     li r3, 0x14
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LEBB24
     mr r4, r27
@@ -427,7 +427,7 @@ asm void fn_800EBD78(...) {
     crxor 6, 6, 6
     bl fn_800056CC
     li r3, 0x14
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq LEBEC0
     lis r3, lbl_802842A4@ha

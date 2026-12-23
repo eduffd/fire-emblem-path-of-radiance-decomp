@@ -2,13 +2,13 @@
 extern void fn_800056A0(...);
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_80018ADC(...);
 extern void fn_80023068(...);
 extern void fn_80025624(...);
 extern void fn_8002F658(...);
 extern void fn_8002F740(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80046F14(...);
 extern void fn_80049520(...);
 extern void fn_800498A4(...);
@@ -57,7 +57,7 @@ extern void fn_8019B25C(...);
 extern void fn_8019B9F0(...);
 extern void fn_8019BF5C(...);
 extern void fn_8019D51C(...);
-extern void fn_80202300(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_8020322C(...);
 
@@ -183,7 +183,7 @@ asm void fn_8019A1E0(...) {
     stb r0, 0x38(r31)
     lbz r0, 0xe(r3)
     stb r0, 0x39(r31)
-    bl fn_80040844
+    bl GetBMap
     lbz r4, 0x38(r31)
     lis r6, 0x1
     lbz r5, 0x39(r31)
@@ -411,7 +411,7 @@ asm void fn_8019A364(...) {
     stw r0, 0x18(r1)
     lfs f0, 0x4c(r31)
     stfs f0, 0x14(r1)
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x10
     addi r3, r1, 0x1c
     mr r5, r4
@@ -583,7 +583,7 @@ asm void fn_8019A7E8(...) {
     mr r4, r3
     stw r0, 0x14(r1)
     addi r3, r5, lbl_80296DF0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     li r4, 0x0
     li r5, 0x0
     bl fn_8019D51C
@@ -1145,7 +1145,7 @@ asm void fn_8019ADD8(...) {
     stw r0, 0x18(r1)
     lfs f0, 0x6c(r31)
     stfs f0, 0x14(r1)
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x10
     addi r3, r1, 0x1c
     mr r5, r4
@@ -1515,7 +1515,7 @@ asm void fn_8019B51C(...) {
     mr r30, r0
     bl fn_800970C8
     mr r29, r3
-    bl fn_80040844
+    bl GetBMap
     lbz r4, 0x62(r31)
     lis r6, 0x1
     lbz r5, 0x63(r31)
@@ -1621,7 +1621,7 @@ asm void fn_8019B6B4(...) {
     stw r31, 0xc(r1)
     mr r31, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r5, lbl_8027AA38@ha
     mr r4, r31
     addi r5, r5, lbl_8027AA38@l
@@ -1646,7 +1646,7 @@ asm void fn_8019B704(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r4, lbl_8027AA38@ha
     mr r31, r3
     addi r5, r4, lbl_8027AA38@l
@@ -1690,7 +1690,7 @@ asm void fn_8019B79C(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r4, lbl_8027AA38@ha
     mr r31, r3
     addi r5, r4, lbl_8027AA38@l
@@ -1737,7 +1737,7 @@ asm void fn_8019B83C(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r4, lbl_8027AA38@ha
     mr r31, r3
     addi r5, r4, lbl_8027AA38@l
@@ -1766,7 +1766,7 @@ asm void fn_8019B8A0(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r4, lbl_8027AA38@ha
     mr r31, r3
     addi r5, r4, lbl_8027AA38@l
@@ -2034,7 +2034,7 @@ asm void fn_8019BC50(...) {
     stw r29, 0x14(r1)
     mr r29, r3
     mr r3, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     li r4, 0x0
     li r5, 0x0
@@ -2066,7 +2066,7 @@ asm void fn_8019BCC0(...) {
     stw r29, 0x14(r1)
     mr r29, r3
     mr r3, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     li r4, 0x0
     li r5, 0x0
@@ -2123,7 +2123,7 @@ asm void fn_8019BD8C(...) {
     stw r31, 0xc(r1)
     mr r31, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r4, r31
     li r5, 0x0
     bl fn_8019D51C
@@ -2184,7 +2184,7 @@ asm void fn_8019BE54(...) {
     stw r31, 0xc(r1)
     mr r31, r4
     mr r4, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r5, lbl_8027AA38@ha
     mr r4, r31
     addi r5, r5, lbl_8027AA38@l

@@ -3,10 +3,10 @@ extern void OSGetSoundMode(...);
 extern void fn_8000BF00(...);
 extern void fn_800558D8(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800E6058(...);
@@ -69,7 +69,7 @@ asm void fn_80199590(...) {
     stfs f0, 0x17c(r30)
     stfs f0, 0x178(r30)
     stfs f0, 0x174(r30)
-    bl fn_800C9758
+    bl CopyStringRange
     lis r4, lbl_8027A858@ha
     addi r3, r1, 0x3c
     addi r4, r4, lbl_8027A858@l
@@ -116,7 +116,7 @@ asm void fn_80199590(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0x12c
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x24
     li r4, -0x1
     bl fn_800C9A60
@@ -136,7 +136,7 @@ asm void fn_80199590(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0x138
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x18
     li r4, -0x1
     bl fn_800C9A60
@@ -161,7 +161,7 @@ asm void fn_80199590(...) {
     cmpwi r3, 0x0
     beq L997B0
     addi r3, r30, 0x12c
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_800558D8
     L997B0:
     lis r3, lbl_8027A858@ha
@@ -180,7 +180,7 @@ asm void fn_80199590(...) {
     cmpwi r3, 0x0
     beq L997F8
     addi r3, r30, 0x138
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_800558D8
     L997F8:
     lwz r0, 0xe4(r1)

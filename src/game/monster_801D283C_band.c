@@ -1,7 +1,7 @@
 
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_8001019C(...);
 extern void fn_800102BC(...);
@@ -57,13 +57,13 @@ asm void fn_801D28A8(...) {
     mr r27, r4
     mr r30, r5
     mr r28, r6
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r0, 0x34(r26)
     li r3, 0x0
     ori r0, r0, 0x13
     clrlwi r4, r0, 16
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lha r29, 0x56(r26)
     li r3, -0x1
     lfs f1, lbl_8036B5E0(r0)

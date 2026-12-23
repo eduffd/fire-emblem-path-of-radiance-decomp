@@ -3,7 +3,7 @@
    fn_801A1198, the class-c 36-case jump-table fn, as .s). The
    lbl_802B14E4[(arg0&0xFF)-1] self-lookup behind the 0x188 guard
    (return 0), then the unsigned-short flags accumulator seeded
-   0x80 from four fresh fn_8000C0C0(lbl_80296F90) re-queries:
+   0x80 from four fresh FindProcInstance(lbl_80296F90) re-queries:
    p[0x30] non-zero -> |=0x40 (null default 1), p[0x31] non-zero
    -> |=0x200 (default 0), p[0x32] switch 1/2 -> |=0x10/0x20
    (default 0), p[0x34] halfword (lhz) -> |= (default 0). Then the
@@ -13,7 +13,7 @@
    re-read, unsigned char), then the lbl_80367110 bit-0 gate: set
    -> fn_8004FE98(entry, 0) + fn_80184750(entry, flags & 0xF, 0,
    0) + fn_80050C90(entry); clear -> the ternary lazy init under
-   fn_8000C0C0(lbl_80296FA8) feeding the FOURTH arg
+   FindProcInstance(lbl_80296FA8) feeding the FOURTH arg
    fn_80184264(entry, result, flags, p) - the row-1987
    "discarded-lazy" note is WRONG per the DOL (fn_80184264 reads
    r6). fn_8002297C(lbl_802CA518), return 1. */
@@ -22,7 +22,7 @@ extern int lbl_80367110;
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80296FA8[];
 extern unsigned char lbl_802CA518[];
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
@@ -65,17 +65,17 @@ int fn_801A0F68(int arg0, int arg1, int arg2) {
         return 0;
     }
     flags = 0x80;
-    p = fn_8000C0C0(lbl_80296F90);
+    p = FindProcInstance(lbl_80296F90);
     b = p != 0 ? p[0x30] : 1;
     if ((unsigned char)b) {
         flags |= 0x40;
     }
-    p = fn_8000C0C0(lbl_80296F90);
+    p = FindProcInstance(lbl_80296F90);
     b = p != 0 ? p[0x31] : 0;
     if ((unsigned char)b) {
         flags |= 0x200;
     }
-    p = fn_8000C0C0(lbl_80296F90);
+    p = FindProcInstance(lbl_80296F90);
     b = p != 0 ? p[0x32] : 0;
     switch (b) {
     case 2:
@@ -85,7 +85,7 @@ int fn_801A0F68(int arg0, int arg1, int arg2) {
         flags |= 0x10;
         break;
     }
-    p = fn_8000C0C0(lbl_80296F90);
+    p = FindProcInstance(lbl_80296F90);
     flags |= p != 0 ? *(unsigned short*)(p + 0x34) : 0;
     b1 = (unsigned char)arg1;
     b0 = (unsigned char)arg2;
@@ -97,7 +97,7 @@ int fn_801A0F68(int arg0, int arg1, int arg2) {
             fn_80184750(entry, flags & 0xF, 0, 0);
             fn_80050C90(entry);
         } else {
-            p = fn_8000C0C0(lbl_80296FA8);
+            p = FindProcInstance(lbl_80296FA8);
             p = p != 0 ? p : initp();
             fn_80184264(entry, result, flags, p);
         }

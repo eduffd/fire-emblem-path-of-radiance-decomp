@@ -19,7 +19,7 @@ void fn_8000C070(void* arg0, int arg1) {
     }
 }
 
-void* fn_8000C0C0(void* key) {
+void* FindProcInstance(void* key) {
     void** p;
     int i;
 

@@ -1,6 +1,6 @@
 
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8013692C(...);
 extern void fn_8013BA08(...);
 extern void fn_8013F0F0(...);
@@ -133,7 +133,7 @@ asm void fn_8013B464(...) {
     bl fn_8013F0F0
     L3B518:
     li r3, 0x9c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L3B564
     lha r4, 0x12(r31)

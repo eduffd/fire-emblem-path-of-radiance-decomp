@@ -9,7 +9,7 @@ extern void fn_800C7EF8(...);
 extern void fn_800C7F10(...);
 extern void fn_800C8328(...);
 extern void fn_800C9400(...);
-extern void fn_800C9758(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_8022C414(...);
@@ -369,7 +369,7 @@ asm void fn_800C7D3C(...) {
     add r4, r0, r27
     addi r30, r30, 0x1
     addi r27, r27, 0xc
-    bl fn_800C9758
+    bl CopyStringRange
     mr r25, r3
     addi r3, r26, 0x2
     bl strlen

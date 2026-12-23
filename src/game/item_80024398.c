@@ -3,7 +3,7 @@ extern void fn_8000B908(...);
 extern void fn_8000B920(...);
 extern void fn_8000CA64(...);
 extern void fn_8000CAF0(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern unsigned char lbl_80284548[];
 extern unsigned char lbl_80284588[];
 asm void fn_80024398(...) {
@@ -211,7 +211,7 @@ asm void fn_80024398(...) {
     mtctr r12
     bctrl
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L800246A4:
     mr r3, r28
     lwz r12, 0x4(r28)

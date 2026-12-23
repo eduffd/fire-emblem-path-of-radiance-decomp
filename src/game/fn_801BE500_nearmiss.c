@@ -16,7 +16,7 @@
    - The string-address CSE across the strlen call (row 232 class) is
      CRACKED by the asm-opaque register-local trick: the strlen site's
      pointer comes from split asm blocks (lis s, lbl@ha / addi s, s, lbl@l /
-     addi s, s, 0xf7) with a plain-C expression at the fn_800C96F8 site;
+     addi s, s, 0xf7) with a plain-C expression at the SetString site;
      GVN cannot merge them and the DOL's recompute-per-site shape matches
      byte-for-byte, s landing in r3. Plain nested-call and len-local forms
      both CSE into r29 and grow the frame to 0x20.
@@ -52,12 +52,12 @@
      lever class: none named in source spelling; needs a scheduling-control
      probe (row 969's operator-granted pragma/flag class). */
 
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern unsigned int strlen(const char* arg0);
-extern void fn_800C96F8(void* arg0, void* arg1, int arg2);
+extern void SetString(void* arg0, void* arg1, int arg2);
 extern void fn_801400F4(void* arg0, void* arg1);
-extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
-extern void fn_801658DC(unsigned int arg0, void* arg1);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
+extern void SetObjectText(unsigned int arg0, void* arg1);
 
 extern char lbl_8028FDB0[];
 extern char lbl_80292230[];
@@ -72,7 +72,7 @@ void fn_801BE500(void* arg) {
     float f;
     unsigned int res;
 
-    v = fn_800C42D8(0x5c);
+    v = HeapAlloc(0x5c);
     if (v != 0) {
         *(char**)(v + 0x00) = lbl_8028FDB0;
         *(int*)(v + 0x04) = 0;
@@ -122,12 +122,12 @@ void fn_801BE500(void* arg) {
     asm { addi s, s, lbl_8027C698@l; }
     asm { addi s, s, 0xf7; }
     res = strlen(s);
-    fn_800C96F8(v + 0x3c, lbl_8027C698 + 0xf7, res);
+    SetString(v + 0x3c, lbl_8027C698 + 0xf7, res);
     *(int*)(v + 0x34) |= 0x10;
     *(int*)(v + 0x58) = 1;
     fn_801400F4(arg, v);
-    res = fn_8013FF94(arg, -0x1000, 0);
+    res = FindWorkValue(arg, -0x1000, 0);
     if (res != 0) {
-        fn_801658DC(res, lbl_8027C698 + 0x28b);
+        SetObjectText(res, lbl_8027C698 + 0x28b);
     }
 }

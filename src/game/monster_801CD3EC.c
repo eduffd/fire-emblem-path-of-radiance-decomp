@@ -2,36 +2,36 @@
 extern void __ct__8MonsterCFsssPv(...);
 extern void fn_80007124(...);
 extern void fn_80007220(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_800102BC(...);
 extern void fn_8001059C(...);
 extern void fn_80010710(...);
 extern void fn_8005AC24(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
+extern void HeapAlloc(...);
+extern void GetStringData(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_8013F6B8(...);
 extern void fn_8013F748(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_801400F4(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
 extern void fn_80140304(...);
 extern void fn_801403F0(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80152DE0(...);
 extern void fn_801583D0(...);
 extern void fn_80161AA8(...);
@@ -255,7 +255,7 @@ asm void fn_801CD5CC(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE18@l
     addi r3, r3, 0x8
-    bl fn_801475FC
+    bl StartSoundEffect
     b LCd754
     LCd6b4:
     lis r4, 0x2200
@@ -301,7 +301,7 @@ asm void fn_801CD5CC(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE18@l
     addi r3, r3, 0x8
-    bl fn_801475FC
+    bl StartSoundEffect
     LCd754:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -353,10 +353,10 @@ asm void fn_801CD764(...) {
     LCd7f4:
     lha r30, 0x72(r31)
     lha r29, 0x74(r31)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B4E8(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     li r3, 0x9c
     li r5, 0x2f
     li r7, 0x12
@@ -469,10 +469,10 @@ asm void fn_801CD940(...) {
     lwz r12, 0x14(r12)
     mtctr r12
     bctrl
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B4EC(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lfs f1, lbl_8036B4F0(r0)
     li r29, 0x0
     li r3, -0x1
@@ -490,11 +490,11 @@ asm void fn_801CD940(...) {
     bl fn_8005AC24
     li r29, 0x18
     LCda0c:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lfd f31, lbl_8036B4F8(r0)
     addi r28, r28, 0x3c
     xoris r31, r30, 0x8000
@@ -508,7 +508,7 @@ asm void fn_801CD940(...) {
     subfic r0, r3, 0x16
     li r3, 0x6
     srawi r27, r0, 1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     extsh r0, r29
     stw r30, 0x8(r1)
     add r0, r0, r27
@@ -520,13 +520,13 @@ asm void fn_801CD940(...) {
     lfd f0, 0x10(r1)
     fsubs f1, f1, f31
     fsubs f2, f0, f31
-    bl fn_80007858
+    bl Prim2DSetPosition
     lfs f1, lbl_8036B4F4(r0)
     li r3, 0x1
     bl fn_80007220
     mr r3, r28
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     addi r28, r28, 0x4
     addi r29, r29, 0x16
     LCdaa4:
@@ -709,7 +709,7 @@ asm void fn_801CDC54(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE18@l
     addi r3, r3, 0x8
-    bl fn_801475FC
+    bl StartSoundEffect
     LCdcf8:
     lwz r0, 0x24(r1)
     lha r3, 0x70(r31)
@@ -764,7 +764,7 @@ asm void fn_801CDD10(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE18@l
     addi r3, r3, 0x8
-    bl fn_801475FC
+    bl StartSoundEffect
     LCddb0:
     lwz r0, 0x24(r1)
     lha r3, 0x70(r31)
@@ -990,7 +990,7 @@ asm void fn_801CE070(...) {
     stw r29, 0x14(r1)
     mr r29, r3
     mr r3, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr. r31, r3
     beq LCe0d8
     bl fn_801403F0
@@ -1013,7 +1013,7 @@ asm void fn_801CE070(...) {
     mr r5, r3
     mr r4, r30
     addi r3, r31, 0x54
-    bl fn_800C96F8
+    bl SetString
     lwz r0, 0x24(r1)
     mr r3, r31
     lwz r31, 0x1c(r1)
@@ -1040,7 +1040,7 @@ asm void fn_801CE11C(...) {
     stw r28, 0x10(r1)
     mr r28, r3
     mr r3, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr. r31, r3
     beq LCe18c
     bl fn_801403F0
@@ -1062,7 +1062,7 @@ asm void fn_801CE11C(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r31, 0x54
-    bl fn_800C96F8
+    bl SetString
     lwz r0, 0x24(r1)
     mr r3, r31
     lwz r31, 0x1c(r1)
@@ -1161,7 +1161,7 @@ asm void fn_801CE2DC(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r4, r3
     mr r3, r31
     li r5, 0x0
@@ -1169,7 +1169,7 @@ asm void fn_801CE2DC(...) {
     mr r3, r31
     li r4, 0x2
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r4, r3
     mr r3, r31
     li r5, 0x0
@@ -1177,7 +1177,7 @@ asm void fn_801CE2DC(...) {
     mr r3, r31
     li r4, 0x1
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r4, r3
     mr r3, r31
     li r5, 0x0
@@ -1185,7 +1185,7 @@ asm void fn_801CE2DC(...) {
     mr r3, r31
     li r4, 0x0
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r4, r3
     mr r3, r31
     li r5, 0x1
@@ -1206,19 +1206,19 @@ asm void fn_801CE380(...) {
     stw r0, 0x54(r1)
     stmw r26, 0x38(r1)
     mr r31, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r31
     mr r29, r0
     li r4, 0x1
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r31
     mr r28, r0
     li r4, 0x2
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r27, r3
     bl fn_801CCEA8
     mr r0, r3
@@ -1292,7 +1292,7 @@ asm void fn_801CE380(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
     addi r3, r3, 0x1e
-    bl fn_801475FC
+    bl StartSoundEffect
     b LCe730
     LCe4f8:
     lis r3, 0x1000
@@ -1352,7 +1352,7 @@ asm void fn_801CE380(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
     addi r3, r3, 0x1e
-    bl fn_801475FC
+    bl StartSoundEffect
     b LCe730
     LCe5dc:
     rlwinm. r0, r30, 0, 20, 20
@@ -1441,7 +1441,7 @@ asm void fn_801CE380(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
     addi r3, r3, 0x2e
-    bl fn_801475FC
+    bl StartSoundEffect
     LCe730:
     lmw r26, 0x38(r1)
     lwz r0, 0x54(r1)
@@ -1460,13 +1460,13 @@ asm void fn_801CE744(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     mr r30, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r30
     mr r31, r0
     li r4, 0x2
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     lwz r0, 0x3e(r31)
     mr r5, r3
     addi r4, r1, 0x8
@@ -1486,7 +1486,7 @@ asm void fn_801CE744(...) {
     lha r0, 0x2(r3)
     mr r3, r30
     sth r0, 0x4e(r31)
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r4, r3
     mr r3, r30
     bl fn_8013FF00
@@ -1507,19 +1507,19 @@ asm void fn_801CE7F4(...) {
     stw r0, 0x44(r1)
     stmw r27, 0x2c(r1)
     mr r28, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r28
     mr r30, r0
     li r4, 0x1
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r28
     mr r29, r0
     li r4, 0x2
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r30
     lwz r12, 0x0(r30)
@@ -1664,7 +1664,7 @@ asm void fn_801CE7F4(...) {
     b LCea90
     LCea60:
     addi r3, r28, 0x54
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     mr r3, r29
     bl fn_801CDE2C
@@ -1681,7 +1681,7 @@ asm void fn_801CE7F4(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
     addi r3, r3, 0x1e
-    bl fn_801475FC
+    bl StartSoundEffect
     b LCec14
     LCeaa8:
     rlwinm. r0, r31, 0, 19, 19
@@ -1697,7 +1697,7 @@ asm void fn_801CE7F4(...) {
     sth r0, 0x3c(r30)
     addi r3, r3, 0x1e
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b LCec14
     LCeae4:
     rlwinm. r0, r31, 0, 20, 20
@@ -1777,7 +1777,7 @@ asm void fn_801CE7F4(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
     addi r3, r3, 0x2e
-    bl fn_801475FC
+    bl StartSoundEffect
     LCec14:
     lmw r27, 0x2c(r1)
     lwz r0, 0x44(r1)
@@ -1795,7 +1795,7 @@ asm void fn_801CEC28(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r4, r3
     mr r3, r31
     bl fn_8013FF00
@@ -1820,7 +1820,7 @@ asm void fn_801CEC68(...) {
     stw r29, 0x14(r1)
     stb r0, 0x8(r3)
     li r3, 0x3c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LCed50
     lis r3, lbl_8028FDB0@ha
@@ -1878,7 +1878,7 @@ asm void fn_801CEC68(...) {
     sth r0, 0x24(r31)
     bl fn_801400F4
     li r3, 0x44
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LCed9c
     li r4, 0x1d4
@@ -1909,7 +1909,7 @@ asm void fn_801CEC68(...) {
     lwz r4, 0x40(r30)
     bl fn_801400F4
     li r3, 0x7c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq LCeec0
     lis r4, lbl_8028FDB0@ha
@@ -1994,7 +1994,7 @@ asm void fn_801CEC68(...) {
     mr r3, r30
     bl fn_801400F4
     li r3, 0xac
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LCef60
     li r4, 0x24
@@ -2130,7 +2130,7 @@ asm void fn_801CF044(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DED8@l
     addi r3, r3, 0x2c
-    bl fn_801475FC
+    bl StartSoundEffect
     LCf124:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -2187,10 +2187,10 @@ asm void fn_801CF134(...) {
     LCf1d8:
     cmplw r0, r30
     bne LCf310
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B510(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     li r3, 0x9c
     li r5, 0x2f
     li r7, 0x12
@@ -2414,10 +2414,10 @@ asm void fn_801CF3C4(...) {
     addi r8, r1, 0xc
     li r4, 0x1
     bl fn_80161AA8
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B514(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     li r0, 0x1
     sth r28, 0x18(r1)
     addi r6, r1, 0x14

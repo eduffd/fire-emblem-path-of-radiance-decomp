@@ -1,12 +1,12 @@
 
 extern void fn_80007124(...);
-extern void fn_800076AC(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_800102BC(...);
 extern void fn_80024398(...);
 extern void fn_800C0658(...);
@@ -162,26 +162,26 @@ asm void fn_8006F170(...) {
     mtctr r12
     bctrl
     li r3, 0x6
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     fmr f1, f31
     fmr f2, f30
-    bl fn_80007858
+    bl Prim2DSetPosition
     li r3, 0x0
     li r4, 0x0
     li r5, 0x0
     li r6, 0xff
-    bl fn_800076AC
+    bl Prim2DSetColor
     mr r3, r28
     lwz r12, 0x0(r28)
     lwz r12, 0xc(r12)
     mtctr r12
     bctrl
     bl fn_80007124
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_803692E0(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     psq_l f31, 0x48(r1), 0, 0
     lfd f31, 0x40(r1)
     psq_l f30, 0x38(r1), 0, 0

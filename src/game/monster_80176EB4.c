@@ -1,23 +1,23 @@
 
 extern void fn_80007124(...);
 extern void fn_80007220(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B80(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8000C0C0(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void FindProcInstance(...);
 extern void fn_8000E0E4(...);
 extern void fn_800102BC(...);
 extern void fn_80010B78(...);
 extern void fn_80024398(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8013E2C8(...);
 extern void fn_8013E300(...);
-extern void fn_8013FF94(...);
-extern void fn_801658DC(...);
+extern void FindWorkValue(...);
+extern void SetObjectText(...);
 extern void fn_8018D900(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_802845E8[];
@@ -87,7 +87,7 @@ asm void fn_80176EB4(...) {
     stw r3, lbl_80368168(r0)
     L76F48:
     li r3, 0x20
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L76FD4
     lis r5, lbl_802845E8@ha
@@ -215,7 +215,7 @@ asm void fn_80177028(...) {
     stw r4, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f31, f0, f1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     xoris r3, r28, 0x8000
     lis r0, 0x4330
     stw r3, 0x24(r1)
@@ -225,7 +225,7 @@ asm void fn_80177028(...) {
     lfd f0, 0x20(r1)
     fsubs f0, f0, f2
     fadds f2, f30, f0
-    bl fn_80007858
+    bl Prim2DSetPosition
     lbz r0, 0x39(r30)
     cmplwi r0, 0x2
     bne L7718C
@@ -234,7 +234,7 @@ asm void fn_80177028(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     b L771B0
     L7718C:
     li r3, 0x6
@@ -242,18 +242,18 @@ asm void fn_80177028(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     lfs f1, lbl_8036AB8C(r0)
     li r3, 0x1
     bl fn_80007220
     L771B0:
     mr r3, r31
     bl fn_80007124
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)
     psq_l f30, 0x48(r1), 0, 0
@@ -276,16 +276,16 @@ asm void fn_801771FC(...) {
     bl fn_8013E300
     lis r3, lbl_80294604@ha
     addi r3, r3, lbl_80294604@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L7723C
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
     addi r4, r4, 0x457
-    bl fn_801658DC
+    bl SetObjectText
     L7723C:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -301,16 +301,16 @@ asm void fn_8017724C(...) {
     bl fn_8013E2C8
     lis r3, lbl_80294604@ha
     addi r3, r3, lbl_80294604@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L7728C
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
     addi r4, r4, 0x1fd
-    bl fn_801658DC
+    bl SetObjectText
     L7728C:
     lwz r0, 0x14(r1)
     mtlr r0

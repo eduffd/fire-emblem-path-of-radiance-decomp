@@ -1,5 +1,5 @@
 
-extern void* fn_8000C0C0(char* arg0);
+extern void* FindProcInstance(char* arg0);
 extern double fn_80023430(char* arg0, double arg1, double arg2);
 extern double fn_80023068(char* arg0, double arg1, double arg2);
 
@@ -18,7 +18,7 @@ int fn_801A1E6C(int arg0, int arg1) {
         mr r29, r3
         lis r5, lbl_80296F90@ha
         addi r3, r5, lbl_80296F90@l
-        bl fn_8000C0C0
+        bl FindProcInstance
         cmplwi r3, 0
         beq L_zero
         lwz r31, 0x3c(r3)
@@ -68,7 +68,7 @@ int fn_801A1F38(int arg0, int arg1) {
         mr r29, r3
         lis r5, lbl_80296F90@ha
         addi r3, r5, lbl_80296F90@l
-        bl fn_8000C0C0
+        bl FindProcInstance
         cmplwi r3, 0
         beq L_zero
         lwz r31, 0x3c(r3)

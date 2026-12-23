@@ -7,7 +7,7 @@ extern void fn_8008A290(...);
 extern void fn_800D3590(...);
 extern void fn_800E99E4(...);
 extern void fn_800EB774(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014D2B0(...);
 extern void fn_801D8840(...);
 extern void fn_801D8854(...);
@@ -740,7 +740,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -790,7 +790,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x0
     stb r0, 0x1a(r31)
     b L_801D882C
@@ -814,7 +814,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D4790:
     lis r3, lbl_8027E258@ha
@@ -884,7 +884,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x318
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r5, 0x14(r31)
     li r4, 0xb
     li r0, 0x0
@@ -906,7 +906,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     li r3, 0x3
     li r4, 0xfa
     bl fn_8008A290
@@ -967,7 +967,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x328
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x14(r31)
     extsb r0, r0
     cmpwi r0, 0x1
@@ -1071,7 +1071,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1088,7 +1088,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1108,7 +1108,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1125,7 +1125,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r6, r3, lbl_8027E258@l
@@ -1212,7 +1212,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1229,7 +1229,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1246,7 +1246,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1332,7 +1332,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     bl fn_800EB774
     cmpwi r3, -0x5
     bne L_801D4F1C
@@ -1363,7 +1363,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r4, r30
     la r3, lbl_803682F0(r13)
     bl fn_801DF5D8
@@ -1389,7 +1389,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x0
     stb r0, 0x1a(r31)
     b L_801D882C
@@ -1398,7 +1398,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r4, lbl_8027E258@ha
     addi r3, r31, 0x330
     addi r4, r4, lbl_8027E258@l
@@ -1415,7 +1415,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     addi r3, r31, 0x330
     bl fn_801DE378
     lis r4, lbl_8027E258@ha
@@ -1483,7 +1483,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x0
     stb r0, 0x1a(r31)
     b L_801D882C
@@ -1507,7 +1507,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D517C:
     li r25, 0x0
@@ -1665,7 +1665,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D53C0:
     rlwinm. r0, r28, 0, 22, 22
@@ -1676,7 +1676,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D53E8:
     lis r3, 0x800
@@ -1725,7 +1725,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x446
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D54A0:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -1776,7 +1776,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x446
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D5568:
     mr r3, r31
@@ -1867,7 +1867,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D56BC:
     li r0, 0x73
@@ -1876,7 +1876,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D56DC:
     rlwinm. r0, r28, 0, 22, 22
@@ -1887,7 +1887,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D5704:
     lis r3, 0x800
@@ -1940,7 +1940,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D57C8:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -1993,7 +1993,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D5894:
     lbz r0, 0x14(r31)
@@ -2023,7 +2023,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -2084,7 +2084,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2d4
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x75
     stw r0, 0x0(r31)
     b L_801D5A14
@@ -2093,7 +2093,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x318
-    bl fn_801475FC
+    bl StartSoundEffect
     li r3, 0x77
     li r0, 0x0
     stw r3, 0x0(r31)
@@ -2114,7 +2114,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x69
     addi r3, r31, 0x330
     stw r0, 0x0(r31)
@@ -2171,7 +2171,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x328
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x14(r31)
     extsb r0, r0
     cmpwi r0, 0x1
@@ -2242,7 +2242,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x318
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x77
     addi r3, r31, 0x330
     stw r0, 0x0(r31)
@@ -2274,7 +2274,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     addi r3, r31, 0x330
     bl fn_801DE3C4
     addi r3, r31, 0x52e
@@ -2329,7 +2329,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x328
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x14(r31)
     extsb r0, r0
     cmpwi r0, 0x1
@@ -2455,7 +2455,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -2493,7 +2493,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -2613,7 +2613,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6168:
     li r0, 0xd7
@@ -2622,7 +2622,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x318
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6188:
     rlwinm. r0, r28, 0, 22, 22
@@ -2633,7 +2633,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D61B0:
     lis r3, 0x800
@@ -2686,7 +2686,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D6274:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -2739,7 +2739,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6340:
     lbz r0, 0x14(r31)
@@ -2769,7 +2769,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -2814,7 +2814,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -2901,7 +2901,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x318
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6594:
     rlwinm. r0, r28, 0, 22, 22
@@ -2912,7 +2912,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D65BC:
     la r3, lbl_803682F0(r13)
@@ -2935,7 +2935,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -2978,7 +2978,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -3111,7 +3111,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6898:
     rlwinm. r0, r28, 0, 22, 22
@@ -3122,7 +3122,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D68C0:
     lis r3, 0x800
@@ -3175,7 +3175,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D6984:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -3228,7 +3228,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6A50:
     rlwinm. r0, r28, 0, 23, 23
@@ -3239,7 +3239,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6A78:
     rlwinm. r0, r28, 0, 22, 22
@@ -3252,7 +3252,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6AA8:
     lis r3, 0x800
@@ -3305,7 +3305,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D6B6C:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -3358,7 +3358,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6C38:
     lbz r4, 0x12(r31)
@@ -3428,7 +3428,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -3528,7 +3528,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6EAC:
     rlwinm. r0, r28, 0, 22, 22
@@ -3539,7 +3539,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D6ED4:
     lis r3, 0x800
@@ -3592,7 +3592,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D6F98:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -3645,7 +3645,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D7064:
     lbz r0, 0x14(r31)
@@ -3697,7 +3697,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -3784,7 +3784,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -3891,7 +3891,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D73E4:
     rlwinm. r0, r28, 0, 22, 22
@@ -3902,7 +3902,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D740C:
     lis r3, 0x800
@@ -3950,7 +3950,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D74C0:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -3998,7 +3998,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D757C:
     lbz r0, 0x14(r31)
@@ -4045,7 +4045,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -4064,7 +4064,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -4292,7 +4292,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2d4
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D79A0:
     rlwinm. r0, r28, 0, 22, 22
@@ -4303,7 +4303,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D79C8:
     lis r3, 0x800
@@ -4352,7 +4352,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x446
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D7A80:
     lbz r0, 0x12(r31)
     extsb r0, r0
@@ -4407,7 +4407,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x446
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D7B50:
     lbz r0, 0x12(r31)
     extsb r0, r0
@@ -4583,7 +4583,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2d4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D7DCC:
     li r0, 0x32f
@@ -4592,7 +4592,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x318
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D7DEC:
     rlwinm. r0, r28, 0, 22, 22
@@ -4603,7 +4603,7 @@ asm void fn_801D3D3C(...) {
     stw r0, 0x0(r31)
     addi r3, r3, 0x2e4
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D7E14:
     lis r3, 0x800
@@ -4663,7 +4663,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     L_801D7EF4:
     lis r3, 0x400
     addi r0, r3, 0x4
@@ -4723,7 +4723,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x473
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D7FDC:
     lbz r0, 0x14(r31)
@@ -4753,7 +4753,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -4797,7 +4797,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x290
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_8027E258@ha
     mr r9, r30
     addi r3, r3, lbl_8027E258@l
@@ -5005,7 +5005,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2d4
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x14(r31)
     extsb r0, r0
     cmpwi r0, 0x2
@@ -5067,7 +5067,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     li r3, 0x3
     li r4, 0xfa
     bl fn_8008A290
@@ -5128,7 +5128,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x328
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x14(r31)
     extsb r0, r0
     cmpwi r0, 0x2
@@ -5182,7 +5182,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x318
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x3f7
     addi r3, r31, 0x330
     stw r0, 0x0(r31)
@@ -5198,7 +5198,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x577
-    bl fn_801475FC
+    bl StartSoundEffect
     b L_801D882C
     L_801D8690:
     rlwinm. r0, r28, 0, 22, 22
@@ -5207,7 +5207,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2e4
-    bl fn_801475FC
+    bl StartSoundEffect
     li r0, 0x3e8
     stw r0, 0x0(r31)
     L_801D86B4:
@@ -5257,7 +5257,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x328
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r0, 0x14(r31)
     extsb r0, r0
     cmpwi r0, 0x1

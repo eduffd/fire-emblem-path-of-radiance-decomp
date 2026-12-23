@@ -31,11 +31,11 @@
 extern "C" void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
 extern "C" void fn_800C8DCC(void* arg0, void* arg1, void* arg2);
 extern "C" unsigned int strlen(const char* arg0);
-extern "C" void fn_800C96F8(void* arg0, void* arg1, int arg2);
+extern "C" void SetString(void* arg0, void* arg1, int arg2);
 extern "C" void fn_800C9A60(void* arg0, int arg1);
-extern "C" void fn_800C9758(void* arg0, void* arg1, int arg2, int arg3);
+extern "C" void CopyStringRange(void* arg0, void* arg1, int arg2, int arg3);
 extern "C" int fn_800C9400(void* arg0, int arg1, int arg2, int arg3, int arg4);
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 extern "C" int fn_800DC018(void* arg0);
 
 extern char lbl_80271A30[];
@@ -144,19 +144,19 @@ extern "C" Holder* fn_800DF7A0(register Holder* arg0, Mon* arg1,
     fn_800C9ABC(&s3c, lbl_80271A30 + 1, &i14);
     fn_800C8DCC(&bigcc, arg2, &s3c);
     p = (char*)&bigcc;
-    fn_800C96F8(&s60, p, (int)strlen(p));
+    SetString(&s60, p, (int)strlen(p));
     fn_800C9A60(&s3c, -1);
 
     fn_800C9ABC(&s30, lbl_80271A30 + 7, &i10);
     fn_800C8DCC(&bigac, arg2, &s30);
     p = (char*)&bigac;
-    fn_800C96F8(&s54, p, (int)strlen(p));
+    SetString(&s54, p, (int)strlen(p));
     fn_800C9A60(&s30, -1);
 
     fn_800C9ABC(&s24, lbl_80271A30 + 0xc, &ic);
     fn_800C8DCC(&big8c, arg2, &s24);
     p = (char*)&big8c;
-    fn_800C96F8(&s48, p, (int)strlen(p));
+    SetString(&s48, p, (int)strlen(p));
     fn_800C9A60(&s24, -1);
 
     fn_800C9ABC(&s18, lbl_80271A30 + 0x12, &i8);
@@ -165,15 +165,15 @@ extern "C" Holder* fn_800DF7A0(register Holder* arg0, Mon* arg1,
     fn_800C9A60(&s18, -1);
 
     arg0->field00 = arg1;
-    fn_800C9758(&arg0->s04, &s60, 0, -1);
-    fn_800C9758(&arg0->s10, &s54, 0, -1);
+    CopyStringRange(&arg0->s04, &s60, 0, -1);
+    CopyStringRange(&arg0->s10, &s54, 0, -1);
 
     if (fn_800C9400(&s48, 0, s48.f0, (int)lbl_80271A30,
                     (int)strlen(lbl_80271A30)) == 0) {
-        fn_800C96F8(&arg0->s1c, lbl_80271A30 + 0x17,
+        SetString(&arg0->s1c, lbl_80271A30 + 0x17,
                     (int)strlen(lbl_80271A30 + 0x17));
     } else {
-        fn_800C9758(&arg0->s1c, &s48, 0, -1);
+        CopyStringRange(&arg0->s1c, &s48, 0, -1);
     }
 
     arg0->field28 = -1;
@@ -182,12 +182,12 @@ extern "C" Holder* fn_800DF7A0(register Holder* arg0, Mon* arg1,
     arg0->field30 = 0;
     arg0->field3c = 1;
     arg0->field38 = arg0->field00->v2(lbl_80271A30 + 0x1f,
-                                      fn_800C93EC(&arg0->s1c));
+                                      GetStringData(&arg0->s1c));
     if (arg0->field38 != 0) {
         arg0->field28 = fn_800DC018(arg0->field38);
     } else {
         iL = (int)strlen(lbl_80271A30);
-        fn_800C96F8(&arg0->s1c, lbl_80271A30, iL);
+        SetString(&arg0->s1c, lbl_80271A30, iL);
         arg0->field28 = 0;
     }
 
@@ -215,19 +215,19 @@ extern "C" Holder* fn_800DFAE0(Holder* arg0, Mon* arg1, void* arg2, void* arg3,
     arg0->s1c.f8 = 0;
     arg0->s1c.f4 = 0;
     arg0->field00 = arg1;
-    fn_800C9758(&arg0->s04, arg2, 0, -1);
-    fn_800C9758(&arg0->s10, arg3, 0, -1);
-    fn_800C9758(&arg0->s1c, arg4, 0, -1);
+    CopyStringRange(&arg0->s04, arg2, 0, -1);
+    CopyStringRange(&arg0->s10, arg3, 0, -1);
+    CopyStringRange(&arg0->s1c, arg4, 0, -1);
     arg0->field28 = 0;
     arg0->field2c = 1;
     arg0->field3c = 1;
     arg0->field38 = arg0->field00->v2(lbl_80271A30 + 0x1f,
-                                      fn_800C93EC(&arg0->s1c));
+                                      GetStringData(&arg0->s1c));
     if (arg0->field38 != 0) {
         arg0->field28 = fn_800DC018(arg0->field38);
     } else {
         iL = (int)strlen(lbl_80271A30);
-        fn_800C96F8(&arg0->s1c, lbl_80271A30, iL);
+        SetString(&arg0->s1c, lbl_80271A30, iL);
         arg0->field28 = 0;
     }
     return arg0;

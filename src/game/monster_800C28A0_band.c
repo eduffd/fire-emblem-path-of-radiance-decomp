@@ -3,7 +3,7 @@
 extern unsigned char lbl_8028D768[];
 extern unsigned char lbl_80330EAC[];
 extern unsigned char lbl_80270000[];
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern int fn_80013880(void);
 extern void fn_800AA1CC(void* arg0);
 extern void fn_80013E24(void* arg0);
@@ -14,7 +14,7 @@ extern void fn_8017A810(void* arg0, int arg1, void* arg2);
 extern void fn_8017A430(void* arg0, int arg1, void* arg2);
 
 void* fn_800C28A0(void* arg0) {
-    return fn_8000CAA0(lbl_8028D768, arg0);
+    return CreateProcChild(lbl_8028D768, arg0);
 }
 
 int fn_800C28CC(void) {

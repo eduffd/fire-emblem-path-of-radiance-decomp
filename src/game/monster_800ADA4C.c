@@ -1,5 +1,5 @@
 
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CEE4(...);
 extern void fn_80015320(...);
 extern void fn_80019DBC(...);
@@ -152,7 +152,7 @@ asm void fn_800ADEB0(...) {
     lis r3, lbl_8028CFA0@ha
     mr r4, r29
     addi r3, r3, lbl_8028CFA0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     li r3, 0x1
     LAE0C0:
     lmw r27, 0x1c(r1)

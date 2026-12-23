@@ -10,7 +10,7 @@ extern void fn_8001ED58(...);
 extern void fn_80092F38(...);
 extern void fn_80092F9C(...);
 extern void fn_800C3D48(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8011D650(...);
 extern void fn_8011D79C(...);
 extern void fn_80138808(...);
@@ -19,14 +19,14 @@ extern void fn_8013AD70(...);
 extern void fn_8013B064(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_801400F4(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014D8DC(...);
-extern void fn_801658DC(...);
+extern void SetObjectText(...);
 extern void fn_80166D8C(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
@@ -74,7 +74,7 @@ asm void fn_801AF48C(...) {
     mr r29, r3
     stw r28, 0x20(r1)
     lwz r30, 0x54(r3)
-    bl fn_8013FF94
+    bl FindWorkValue
     lha r6, 0xc(r30)
     mr r4, r3
     li r0, 0x260
@@ -112,7 +112,7 @@ asm void fn_801AF48C(...) {
     stb r3, 0x48(r28)
     li r3, 0x54
     stb r0, 0x44(r28)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LAf630
     lis r4, lbl_8028FDB0@ha
@@ -219,7 +219,7 @@ asm void fn_801AF6BC(...) {
     stw r29, 0x44(r1)
     stw r28, 0x40(r1)
     lwz r28, 0x54(r3)
-    bl fn_8013FF94
+    bl FindWorkValue
     mr r0, r3
     mr r3, r28
     mr r30, r0
@@ -354,7 +354,7 @@ asm void fn_801AF6BC(...) {
     addi r3, r3, lbl_8027BD18@l
     li r4, 0x64
     addi r3, r3, 0x37e
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r28
     bl fn_8001CB64
     lwz r0, 0x0(r3)
@@ -380,11 +380,11 @@ asm void fn_801AF6BC(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r28, 0x84(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAf964
     mr r4, r28
-    bl fn_801658DC
+    bl SetObjectText
     LAf964:
     mr r3, r31
     li r4, 0x1e
@@ -416,11 +416,11 @@ asm void fn_801AF6BC(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r28, 0x84(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAf9ec
     mr r4, r28
-    bl fn_801658DC
+    bl SetObjectText
     LAf9ec:
     mr r3, r31
     li r4, 0x1e
@@ -477,7 +477,7 @@ asm void fn_801AF6BC(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x37e
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_803200AC@ha
     addi r3, r3, lbl_803200AC@l
     bl fn_800C3D48
@@ -491,11 +491,11 @@ asm void fn_801AF6BC(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r28, 0x7c(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAfb08
     mr r4, r28
-    bl fn_801658DC
+    bl SetObjectText
     LAfb08:
     mr r3, r31
     li r4, 0x21
@@ -550,7 +550,7 @@ asm void fn_801AF6BC(...) {
     mr r3, r31
     li r4, 0xa
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAfbfc
     lwz r4, 0x60(r31)
@@ -584,7 +584,7 @@ asm void fn_801AF6BC(...) {
     mr r3, r31
     li r4, 0xb
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAfc78
     lwz r4, 0x64(r31)
@@ -650,7 +650,7 @@ asm void fn_801AF6BC(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x3a0
-    bl fn_801475FC
+    bl StartSoundEffect
     LAfd40:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)
@@ -673,7 +673,7 @@ asm void fn_801AFD60(...) {
     stw r30, 0x28(r1)
     mr r30, r3
     stw r29, 0x24(r1)
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r31, r3
     bne LAfda0
     lwz r31, 0x54(r30)
@@ -702,7 +702,7 @@ asm void fn_801AFD60(...) {
     mr r3, r30
     li r4, 0xa
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r29, r3
     bne LAfe0c
     lwz r29, 0x60(r30)
@@ -740,7 +740,7 @@ asm void fn_801AFD60(...) {
     mr r3, r30
     li r4, 0xb
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r29, r3
     bne LAfe9c
     lwz r29, 0x64(r30)
@@ -764,7 +764,7 @@ asm void fn_801AFD60(...) {
     mr r3, r30
     li r4, 0x4
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     lbz r0, 0x48(r3)
     mr r29, r3
     cmplwi r0, 0x0
@@ -802,11 +802,11 @@ asm void fn_801AFD60(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r30, 0x70(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAff80
     mr r4, r30
-    bl fn_801658DC
+    bl SetObjectText
     LAff80:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -831,7 +831,7 @@ asm void fn_801AFF9C(...) {
     stw r28, 0x30(r1)
     lwz r6, 0x48(r3)
     addi r29, r6, 0x60
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r30, r3
     bne LB0044
     lwz r30, 0x4c(r31)
@@ -892,7 +892,7 @@ asm void fn_801AFF9C(...) {
     mr r28, r0
     bne LB01b8
     li r3, 0xd8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LB00f8
     li r4, 0x128
@@ -994,7 +994,7 @@ asm void fn_801AFF9C(...) {
     or. r0, r3, r0
     beq LB0258
     li r3, 0x78
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LB0250
     li r4, 0x260
@@ -1007,7 +1007,7 @@ asm void fn_801AFF9C(...) {
     b LB0280
     LB0258:
     li r3, 0x78
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LB027c
     li r4, 0x260
@@ -1035,7 +1035,7 @@ asm void fn_801AFF9C(...) {
     sth r5, 0x24(r4)
     lwz r4, 0x60(r31)
     stb r0, 0x48(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq LB0390
     lis r4, lbl_8028FDB0@ha
@@ -1168,11 +1168,11 @@ asm void fn_801AFF9C(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r28, 0x70(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LB04d8
     mr r4, r28
-    bl fn_801658DC
+    bl SetObjectText
     LB04d8:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -1328,7 +1328,7 @@ asm void fn_801B0564(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x3b0
-    bl fn_801475FC
+    bl StartSoundEffect
     b LB0958
     LB0718:
     lwz r5, 0x58(r31)
@@ -1338,14 +1338,14 @@ asm void fn_801B0564(...) {
     addi r3, r3, lbl_8027BD18@l
     sth r0, 0x40(r5)
     addi r3, r3, 0x37e
-    bl fn_801475FC
+    bl StartSoundEffect
     b LB0958
     LB073c:
     lis r3, lbl_8027BD18@ha
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x37e
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r31
     bl fn_8000C188
     b LB0958
@@ -1432,7 +1432,7 @@ asm void fn_801B0564(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x3a0
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r4, 0x4c(r31)
     li r0, 0x260
     mr r3, r31
@@ -1503,7 +1503,7 @@ asm void fn_801B0978(...) {
     stw r31, 0x1c(r1)
     mr r31, r3
     stw r30, 0x18(r1)
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r30, r3
     bne LB09b4
     lwz r30, 0x4c(r31)
@@ -1527,7 +1527,7 @@ asm void fn_801B0978(...) {
     mr r3, r31
     li r4, 0x5
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r30, r3
     bne LB0a0c
     lwz r30, 0x50(r31)
@@ -1551,7 +1551,7 @@ asm void fn_801B0978(...) {
     mr r3, r31
     li r4, 0x7
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r30, r3
     bne LB0a64
     lwz r30, 0x58(r31)
@@ -1583,11 +1583,11 @@ asm void fn_801B0978(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r31, 0x7c(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LB0ad4
     mr r4, r31
-    bl fn_801658DC
+    bl SetObjectText
     LB0ad4:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -1607,7 +1607,7 @@ asm void fn_801B0AEC(...) {
     mr r30, r3
     li r3, 0x48
     stw r29, 0x14(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LB0bec
     lis r4, lbl_8028FDB0@ha
@@ -1686,11 +1686,11 @@ asm void fn_801B0AEC(...) {
     sth r0, 0x24(r6)
     lwz r6, 0x6c(r30)
     lwz r29, 0x7c(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LB0c54
     mr r4, r29
-    bl fn_801658DC
+    bl SetObjectText
     LB0c54:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -1815,11 +1815,11 @@ asm void fn_801B0D6C(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r31, 0x6c(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LB0e1c
     mr r4, r31
-    bl fn_801658DC
+    bl SetObjectText
     LB0e1c:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

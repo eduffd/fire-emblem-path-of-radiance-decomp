@@ -1,11 +1,11 @@
 /* fn_8016A8C4 (84B, .text 0x8016A8C4-0x8016A918) carved from
    game/monster_8016A8C4.s. Twin of fn_8016A834 (monster_8016A834.s) with the
    stb constant 0x80 instead of 0x81: byte-store 0x80 to lbl_802EF4C8[8],
-   fn_8000C0C0(&lbl_80293D8C) lookup, store arg1 at 0x50(p), fn_8000C070(p, 5),
+   FindProcInstance(&lbl_80293D8C) lookup, store arg1 at 0x50(p), fn_8000C070(p, 5),
    return 4. The two global address materializations hoist above the LR save
    (store-burst order = DOL order); arg rides r31 across both calls. */
 
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void fn_8000C070(void*, int);
 
 extern unsigned char lbl_80293D8C[];
@@ -15,7 +15,7 @@ int fn_8016A8C4(void* arg0, void* arg1) {
     void* p;
 
     lbl_802EF4C8[8] = 0x80;
-    p = fn_8000C0C0(&lbl_80293D8C);
+    p = FindProcInstance(&lbl_80293D8C);
     *(void**)((char*)p + 0x50) = arg1;
     fn_8000C070(p, 5);
     return 4;

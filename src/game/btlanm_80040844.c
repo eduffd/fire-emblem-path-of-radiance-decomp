@@ -3,7 +3,7 @@ extern void OSGetTime(...);
 extern void __div2i(...);
 extern void fn_800056CC(...);
 extern void fn_8000BF00(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000D2BC(...);
 extern void fn_8000D354(...);
 extern void fn_80016180(...);
@@ -52,7 +52,7 @@ extern void fn_800C1BDC(...);
 extern void fn_800C1E24(...);
 extern void fn_800C426C(...);
 extern void fn_800C42AC(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800EE490(...);
 extern void fn_8010FF88(...);
 extern void fn_8012391C(...);
@@ -65,7 +65,7 @@ extern void fn_80147B24(...);
 extern void fn_80147B9C(...);
 extern void fn_80201FC4(...);
 extern void fn_80201FF0(...);
-extern void fn_80202300(...);
+extern void BuildAxisRotationMatrix(...);
 extern void strcat(...);
 extern void strcpy(...);
 extern void strlen(...);
@@ -827,11 +827,11 @@ asm void fn_80041254(...) {
     addi r3, r25, 0x0
     bl fn_8000BF00
     lwz r3, 0x30(r31)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, 0x30(r31)
     lwz r3, 0x2c(r31)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, 0x2c(r31)
     lwz r3, 0x38(r31)
@@ -851,7 +851,7 @@ asm void fn_80041254(...) {
     lwz r3, 0xa4(r31)
     cmplwi r3, 0x0
     beq L4130C
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0xa4(r31)
     stw r0, 0xa4(r31)
@@ -1089,7 +1089,7 @@ asm void fn_80041514(...) {
     addi r3, r1, 0x18
     lfs f1, lbl_80368F18(r0)
     li r4, 0x58
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f0, lbl_80368F1C(r0)
     addi r3, r1, 0x18
     addi r4, r26, 0x70

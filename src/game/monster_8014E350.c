@@ -2,13 +2,13 @@
 extern void fn_80007124(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern unsigned char lbl_80277238[];
 extern unsigned char lbl_80330C80[];
@@ -36,7 +36,7 @@ asm void fn_8014E568(...) {
     add r31, r4, r3
     cmpw r31, r0
     bge L4E7E4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r3, 0x3c(r26)
     lwz r12, 0x4(r3)
     lwz r12, 0x6c(r12)
@@ -59,11 +59,11 @@ asm void fn_8014E568(...) {
     stw r3, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lwz r3, lbl_80367B74(r0)
     lbzx r0, r3, r31
     cmpwi r0, 0x2
@@ -98,7 +98,7 @@ asm void fn_8014E568(...) {
     li r28, 0x0
     L4E678:
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x30(r27)
     lis r3, 0x4330
     lha r0, 0x32(r27)
@@ -113,7 +113,7 @@ asm void fn_8014E568(...) {
     stw r3, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     lwz r3, lbl_80367B70(r0)
     slwi r31, r31, 2
     lwzx r3, r3, r31
@@ -125,9 +125,9 @@ asm void fn_8014E568(...) {
     mr r5, r28
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x30(r27)
     lis r3, 0x4330
     lha r0, 0x32(r27)
@@ -143,7 +143,7 @@ asm void fn_8014E568(...) {
     stw r3, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     lwz r3, lbl_80367B70(r0)
     lwzx r3, r3, r31
     cmplwi r3, 0x0
@@ -193,7 +193,7 @@ asm void fn_8014E568(...) {
     mr r5, r28
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     L4E7E4:
     lmw r26, 0x28(r1)
     lwz r0, 0x44(r1)

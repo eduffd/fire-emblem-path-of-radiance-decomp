@@ -5,8 +5,8 @@ extern void OSGetLanguage(...);
 extern void OSGetTime(...);
 extern void VIGetRetraceCount(...);
 extern void fn_800056CC(...);
-extern void fn_8000CAA0(...);
-extern void fn_800C4588(...);
+extern void CreateProcChild(...);
+extern void HeapFree(...);
 extern void fn_800C4604(...);
 extern void fn_800C4638(...);
 extern void fn_800EA540(...);
@@ -109,7 +109,7 @@ asm void fn_801E2620(...) {
     bl fn_800EC0A4
     mr r24, r3
     mr r3, r27
-    bl fn_800C4588
+    bl HeapFree
     lwz r0, 0x50(r30)
     cmplw r0, r24
     beq LE2764
@@ -306,7 +306,7 @@ asm void fn_801E2620(...) {
     bl fn_800EC0A4
     mr r24, r3
     mr r3, r23
-    bl fn_800C4588
+    bl HeapFree
     lwz r0, 0x50(r28)
     cmplw r0, r24
     beq LE2a20
@@ -840,7 +840,7 @@ asm void fn_801E3118(...) {
     lis r3, lbl_80299DE8@ha
     mr r4, r30
     addi r3, r3, lbl_80299DE8@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r4, 0x0(r29)
     clrlwi r0, r31, 24
     stw r4, 0x54(r3)

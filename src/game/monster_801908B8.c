@@ -1,7 +1,7 @@
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8000CAA0(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_800102BC(...);
 extern void fn_8001C5F8(...);
@@ -85,10 +85,10 @@ asm void fn_80190920(...) {
     extsh r29, r3
     add r29, r29, r0
     beq L909C4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036AE18(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     mr r3, r28
     mr r4, r30
     lwz r12, 0x0(r28)
@@ -158,10 +158,10 @@ asm void fn_80190A1C(...) {
     lbz r0, 0x44(r31)
     cmplwi r0, 0x0
     beq L90AEC
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036AE1C(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lha r3, 0xa(r31)
     lha r0, 0xe(r31)
     lbz r5, 0x44(r31)
@@ -298,7 +298,7 @@ asm void fn_80190C24(...) {
     beq L90C68
     mr r4, r3
     addi r3, r31, 0x0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r30, r3
     b L90C78
     L90C68:
@@ -405,7 +405,7 @@ asm void fn_80190D9C(...) {
     beq L90DE0
     mr r4, r3
     addi r3, r31, 0x0
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r30, r3
     b L90DF0
     L90DE0:

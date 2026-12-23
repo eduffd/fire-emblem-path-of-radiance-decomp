@@ -8,7 +8,7 @@ extern void fn_80147188(int arg0);
 extern void fn_800A46CC(void* arg0);
 extern void fn_800A45C4(void);
 extern void fn_800A4C48(void);
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 extern void fn_800A4FF8(void);
 extern void fn_8009E638(void);
 extern void fn_801C9714(void);
@@ -34,7 +34,7 @@ extern void fn_8000D3EC(char* arg0, void* arg1);
 extern void fn_8010554C(void);
 extern void fn_80196078(void);
 extern void fn_80094A08(void* arg0, int arg1, int arg2);
-extern void fn_8000CAA0(char* arg0, void* arg1);
+extern void CreateProcChild(char* arg0, void* arg1);
 
 extern char lbl_8026E1B0[];
 extern char lbl_8028C678[];
@@ -112,7 +112,7 @@ asm void fn_800A5DC4(...) {
     bl fn_800A45C4
     bl fn_800A4C48
     lwz r3, 0x4c(r31)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x4c(r31)
     bl fn_800A4FF8
@@ -625,7 +625,7 @@ asm void fn_800A6510(...) {
     addi r3, r3, lbl_8028C6D8@l
     ori r0, r0, 0x2000
     stw r0, 0xcac(r5)
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r0, 0x14(r1)
     li r3, 0x1
     lwz r31, 0xc(r1)

@@ -1,6 +1,6 @@
 extern void fn_8000E0E4(void*);
 extern void fn_800919D8(void);
-extern void fn_801475FC(void*, int);
+extern void StartSoundEffect(void*, int);
 
 extern unsigned char lbl_802EF4C8[0x18];
 extern char lbl_8026C0B8[];
@@ -112,7 +112,7 @@ int fn_800755F4(void) {
 }
 
 int fn_800755FC(void) {
-    fn_801475FC(&lbl_8026C0B8[0xfe], 0x64);
+    StartSoundEffect(&lbl_8026C0B8[0xfe], 0x64);
     return 1;
 }
 

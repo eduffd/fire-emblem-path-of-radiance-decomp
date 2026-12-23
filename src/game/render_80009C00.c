@@ -1,11 +1,11 @@
 
 extern void fn_80006298(...);
 extern void fn_8006EBC4(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 
 extern int lbl_80367140;
@@ -37,7 +37,7 @@ asm void fn_80009C20(...) {
     fmr f29, f6
     fmr f30, f7
     fmr f31, f8
-    bl fn_80202540
+    bl BuildTranslationMatrix
     fmr f1, f29
     lfs f3, lbl_80368B94(r0)
     fmr f2, f30
@@ -47,33 +47,33 @@ asm void fn_80009C20(...) {
     addi r3, r1, 0x98
     li r4, 0x5a
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     fneg f1, f27
     lfs f3, lbl_80368B98(r0)
     fneg f2, f28
     addi r3, r1, 0x38
-    bl fn_80202540
+    bl BuildTranslationMatrix
     fmr f1, f27
     lfs f3, lbl_80368B98(r0)
     fmr f2, f28
     addi r3, r1, 0x68
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xf8
     addi r4, r1, 0x38
     addi r5, r1, 0x8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0x98
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0xc8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, lbl_80367140(r0)
     addi r3, r1, 0x8
     addi r4, r4, 0x60
@@ -102,7 +102,7 @@ asm void fn_80009C20(...) {
     blr
 }
 
-asm void fn_80009D74(...) {
+asm void Prim2DSetStateTransform(...) {
     nofralloc
     stwu r1, -0xa0(r1)
     mflr r0
@@ -120,7 +120,7 @@ asm void fn_80009D74(...) {
     fcmpu cr0, f0, f4
     bne L09DBC
     addi r3, r1, 0x8
-    bl fn_80202540
+    bl BuildTranslationMatrix
     b L09DF4
     L09DBC:
     fmr f1, f4
@@ -132,11 +132,11 @@ asm void fn_80009D74(...) {
     addi r3, r1, 0x8
     fmr f2, f30
     fmr f3, f31
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x8
     addi r4, r1, 0x38
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     L09DF4:
     lwz r4, lbl_80367140(r0)
     addi r3, r1, 0x8
@@ -256,7 +256,7 @@ asm void fn_80009EB0(...) {
     blr
 }
 
-asm void fn_80009F90(...) {
+asm void Prim2DLoadTexture(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -265,7 +265,7 @@ asm void fn_80009F90(...) {
     mr r31, r5
     mr r5, r4
     addi r4, r1, 0x8
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     lwz r7, lbl_80367140(r0)
     lis r3, 0xffff
     lwz r6, 0x8(r1)
@@ -389,7 +389,7 @@ asm void fn_8000A03C(...) {
     blr
 }
 
-asm void fn_8000A174(...) {
+asm void Prim2DSetTextureObject(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0

@@ -36,10 +36,10 @@
      where m44 = vtbl at *(obj+4) method +0x44 (called TWICE per iteration:
      the while-condition call result is discarded and the body re-calls,
      mwcc does not CSE calls), m50 = *(a+0) vtbl +0x50, m58 = +0x58; then
-     fn_80024398(obj, arg, 0); res = fn_8013FF94(arg, 0x82, 0);
+     fn_80024398(obj, arg, 0); res = FindWorkValue(arg, 0x82, 0);
      strlen(&lbl_8027C698[0xf7]) (row-971 split-asm recipe site);
-     fn_800C96F8(res + 0x3c, &lbl_8027C698[0xf7], len);
-     res2 = fn_8013FF94(arg, -0x1000, 0); if (res2) fn_801658DC(res2, &lbl_8027C698[0xf8]).
+     SetString(res + 0x3c, &lbl_8027C698[0xf7], len);
+     res2 = FindWorkValue(arg, -0x1000, 0); if (res2) SetObjectText(res2, &lbl_8027C698[0xf8]).
      DOL register homes: arg r31, obj r30, i r29, a r28, strlen-site
      pointer r3 (base r4), frame 0x20 saving r28-r31.
 
@@ -65,10 +65,10 @@ typedef int (*TMethod)(void*, int);
 
 extern void* fn_8013BC10(const char* arg0, const char* arg1);
 extern void fn_80024398(void* arg0, void* arg1, int arg2);
-extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern unsigned int strlen(const char* arg0);
-extern void fn_800C96F8(void* arg0, void* arg1, int arg2);
-extern void fn_801658DC(unsigned int arg0, void* arg1);
+extern void SetString(void* arg0, void* arg1, int arg2);
+extern void SetObjectText(unsigned int arg0, void* arg1);
 
 extern char lbl_8027C698[];
 
@@ -111,14 +111,14 @@ void fn_801B9818(void* arg) {
         i++;
     }
     fn_80024398(obj, arg, 0);
-    res = fn_8013FF94(arg, 0x82, 0);
+    res = FindWorkValue(arg, 0x82, 0);
     asm { lis s, lbl_8027C698@ha; }
     asm { addi s, s, lbl_8027C698@l; }
     asm { addi s, s, 0xf7; }
     len = strlen(s);
-    fn_800C96F8((char*)res + 0x3c, lbl_8027C698 + 0xf7, (int)len);
-    res = fn_8013FF94(arg, -0x1000, 0);
+    SetString((char*)res + 0x3c, lbl_8027C698 + 0xf7, (int)len);
+    res = FindWorkValue(arg, -0x1000, 0);
     if (res != 0) {
-        fn_801658DC(res, lbl_8027C698 + 0xf8);
+        SetObjectText(res, lbl_8027C698 + 0xf8);
     }
 }

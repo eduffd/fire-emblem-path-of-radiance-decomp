@@ -24,12 +24,12 @@ extern void fn_80059F64(...);
 extern void fn_8005A028(...);
 extern void fn_80067708(...);
 extern void fn_80067FDC(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_8017A9B0(...);
 extern void fn_8017A9DC(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
 extern unsigned char lbl_8026AA98[];
@@ -94,7 +94,7 @@ asm void fn_8004B588(...) {
     lwz r3, lbl_803672B0(r0)
     addi r4, r1, 0x4c
     li r5, 0x3
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     b L4B6B8
     L4B638:
     lbz r4, 0x1(r29)
@@ -128,7 +128,7 @@ asm void fn_8004B588(...) {
     lwz r3, lbl_803672B0(r0)
     addi r4, r1, 0x4c
     li r5, 0x4
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     L4B6B8:
     addi r3, r1, 0x4c
     li r4, 0x0
@@ -185,7 +185,7 @@ asm void fn_8004B588(...) {
     addi r3, r1, 0xcc
     li r4, 0x5a
     fmuls f1, f0, f2
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x9c
     addi r4, r1, 0x1c
     addi r5, r1, 0x28
@@ -204,29 +204,29 @@ asm void fn_8004B588(...) {
     addi r3, r1, 0x6c
     addi r4, r1, 0x9c
     addi r5, r1, 0x12c
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FDC(r0)
     addi r3, r1, 0xfc
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xcc
     addi r4, r1, 0xfc
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FC4(r0)
     addi r3, r1, 0xfc
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0xcc
     addi r3, r1, 0xfc
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x12c
     addi r3, r1, 0xcc
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L4B88C
     L4B840:
     addi r3, r1, 0x9c
@@ -247,7 +247,7 @@ asm void fn_8004B588(...) {
     addi r3, r1, 0x6c
     addi r4, r1, 0x9c
     addi r5, r1, 0x12c
-    bl fn_80202024
+    bl MatrixMultiply
     L4B88C:
     addi r3, r1, 0x12c
     li r4, 0x1e
@@ -472,11 +472,11 @@ asm void fn_8004BAC4(...) {
     addi r3, r1, 0x8
     lfs f3, lbl_80368FF0(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x8
     addi r5, r1, 0x38
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x38
     li r4, 0x0
     bl GXLoadPosMtxImm

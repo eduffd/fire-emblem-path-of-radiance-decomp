@@ -1,8 +1,8 @@
 
 extern void fn_800067BC(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
-extern void fn_801475FC(...);
+extern void CreateProcChild(...);
+extern void StartSoundEffect(...);
 extern unsigned char lbl_8026C86C[];
 extern unsigned char lbl_80289894[];
 extern float lbl_80369418;
@@ -28,14 +28,14 @@ asm void fn_8007D064(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     addi r3, r6, lbl_80289894@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r30, 0x34(r3)
     lis r4, lbl_8026C86C@ha
     addi r5, r4, lbl_8026C86C@l
     li r4, 0x64
     stw r31, 0x38(r3)
     addi r3, r5, 0x140
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)

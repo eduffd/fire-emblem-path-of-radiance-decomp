@@ -2,9 +2,9 @@ extern void fn_800056A0(...);
 extern void fn_80065AF8(...);
 extern void fn_8006DA64(...);
 extern void fn_80201FC4(...);
-extern void fn_80202024(...);
+extern void MatrixMultiply(...);
 extern void fn_80202140(...);
-extern void fn_80202300(...);
+extern void BuildAxisRotationMatrix(...);
 
 extern unsigned char lbl_8026B658[];
 extern unsigned char lbl_8026B6E8[];
@@ -858,7 +858,7 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x38
     li r4, 0x58
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     L65784:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f30
@@ -867,11 +867,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x59
     fmuls f1, f0, f30
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L657b4:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f29
@@ -880,11 +880,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L65a90
     L657e8:
     lfs f0, lbl_80369218(r0)
@@ -894,7 +894,7 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x38
     li r4, 0x59
     fmuls f1, f0, f30
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     L65808:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f29
@@ -903,11 +903,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L65838:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f31
@@ -916,11 +916,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x58
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L65a90
     L6586c:
     lfs f0, lbl_80369218(r0)
@@ -930,7 +930,7 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x38
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     L6588c:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f31
@@ -939,11 +939,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x58
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L658bc:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f30
@@ -952,11 +952,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x59
     fmuls f1, f0, f30
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L65a90
     L658f0:
     lfs f0, lbl_80369218(r0)
@@ -966,7 +966,7 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x38
     li r4, 0x58
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     L65910:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f29
@@ -975,11 +975,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L65940:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f30
@@ -988,11 +988,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x59
     fmuls f1, f0, f30
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L65a90
     L65974:
     lfs f0, lbl_80369218(r0)
@@ -1002,7 +1002,7 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x38
     li r4, 0x59
     fmuls f1, f0, f30
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     L65994:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f31
@@ -1011,11 +1011,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x58
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L659c4:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f29
@@ -1024,11 +1024,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L65a90
     L659f8:
     lfs f0, lbl_80369218(r0)
@@ -1038,7 +1038,7 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x38
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     L65a18:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f30
@@ -1047,11 +1047,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x59
     fmuls f1, f0, f30
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L65a48:
     lfs f0, lbl_80369218(r0)
     fcmpu cr0, f0, f31
@@ -1060,11 +1060,11 @@ asm void fn_800656C8(...) {
     addi r3, r1, 0x8
     li r4, 0x58
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x38
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L65a90
     L65a7c:
     lis r3, lbl_8026B6E8@ha
@@ -1081,7 +1081,7 @@ asm void fn_800656C8(...) {
     mr r4, r30
     mr r5, r30
     addi r3, r1, 0x38
-    bl fn_80202024
+    bl MatrixMultiply
     L65ab4:
     lwz r29, 0x0(r29)
     L65ab8:
@@ -1123,7 +1123,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65b44:
     cmplwi r31, 0x0
     beq L65b64
@@ -1132,7 +1132,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65b64:
     lwz r28, 0x8(r27)
     cmplwi r28, 0x0
@@ -1147,7 +1147,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65b9c:
     cmplwi r31, 0x0
     beq L65bbc
@@ -1156,7 +1156,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65bbc:
     lwz r26, 0x8(r28)
     cmplwi r26, 0x0
@@ -1171,7 +1171,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65bf4:
     cmplwi r31, 0x0
     beq L65c14
@@ -1180,7 +1180,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65c14:
     lwz r4, 0x8(r26)
     cmplwi r4, 0x0
@@ -1211,7 +1211,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65c84:
     cmplwi r31, 0x0
     beq L65ca4
@@ -1220,7 +1220,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65ca4:
     lwz r4, 0x8(r26)
     cmplwi r4, 0x0
@@ -1251,7 +1251,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65d14:
     cmplwi r31, 0x0
     beq L65d34
@@ -1260,7 +1260,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65d34:
     lwz r27, 0x8(r26)
     cmplwi r27, 0x0
@@ -1275,7 +1275,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65d6c:
     cmplwi r31, 0x0
     beq L65d8c
@@ -1284,7 +1284,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65d8c:
     lwz r4, 0x8(r27)
     cmplwi r4, 0x0
@@ -1315,7 +1315,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     mr r5, r4
     add r3, r30, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65dfc:
     cmplwi r31, 0x0
     beq L65e1c
@@ -1324,7 +1324,7 @@ asm void fn_80065AF8(...) {
     mulli r0, r0, 0x30
     add r3, r30, r0
     add r5, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     L65e1c:
     lwz r4, 0x8(r26)
     cmplwi r4, 0x0

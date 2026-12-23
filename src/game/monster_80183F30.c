@@ -2,9 +2,9 @@
 extern void fn_8000A388(...);
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CA64(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_8001FC34(...);
 extern void fn_8004BDA8(...);
@@ -75,7 +75,7 @@ extern float lbl_8036ACF4;asm void fn_80183F30(...) {
     lis r3, lbl_80295BC0@ha
     mr r4, r28
     addi r3, r3, lbl_80295BC0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r29, 0x30(r3)
     lis r4, lbl_80278E24@ha
     mr r31, r3
@@ -290,7 +290,7 @@ asm void fn_80184264(...) {
     lis r3, lbl_80295BC0@ha
     mr r4, r28
     addi r3, r3, lbl_80295BC0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     lis r4, lbl_80278E24@ha
     stw r29, 0x30(r31)
@@ -1261,7 +1261,7 @@ asm void fn_80185078(...) {
     lwz r0, 0x30(r4)
     cmplw r5, r0
     bne L85098
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L85098:
     lwz r0, 0x14(r1)
     mtlr r0

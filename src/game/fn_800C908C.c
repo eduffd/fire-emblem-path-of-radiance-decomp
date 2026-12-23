@@ -1,4 +1,4 @@
-extern char* fn_800C93EC(char* arg0);
+extern char* GetStringData(char* arg0);
 extern char* strcpy(char* arg0, const char* arg1);
 extern void fn_800C802C(void* arg0, int arg1);
 
@@ -11,7 +11,7 @@ void fn_800C908C(void* arg0, char* arg1, int* arg2) {
     int t5;
     int t6;
     int t7;
-    strcpy((char*)arg0 + 0x28, fn_800C93EC(arg1));
+    strcpy((char*)arg0 + 0x28, GetStringData(arg1));
     t0 = arg2[0];
     t1 = arg2[1];
     *(int*)((char*)arg0 + 0x40) = t0;

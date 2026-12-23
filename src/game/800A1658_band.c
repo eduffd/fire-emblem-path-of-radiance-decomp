@@ -1,5 +1,5 @@
 extern void fn_8014D244(void*, int, int);
-extern void* fn_80040844(void*);
+extern void* GetBMap(void*);
 extern void* fn_80047178(void*, signed char, signed char);
 extern int fn_80049D84(void*);
 extern int fn_80049D08(void*);
@@ -39,7 +39,7 @@ char* fn_800A1718(void) {
 int fn_800A1728(void) {
     int y = *(float*)((char*)lbl_80330708 + 0x528);
     int x = *(float*)((char*)lbl_80330708 + 0x524);
-    void* q = fn_80040844(lbl_80330708);
+    void* q = GetBMap(lbl_80330708);
     unsigned char r;
     q = fn_80047178(q, (signed char)x, (signed char)y);
     r = (unsigned char)fn_80049D84(q);
@@ -49,7 +49,7 @@ int fn_800A1728(void) {
 int fn_800A17A8(void) {
     int y = *(float*)((char*)lbl_80330708 + 0x528);
     int x = *(float*)((char*)lbl_80330708 + 0x524);
-    void* q = fn_80040844(lbl_80330708);
+    void* q = GetBMap(lbl_80330708);
     q = fn_80047178(q, (signed char)x, (signed char)y);
     fn_80049D08(q);
     return 0;
@@ -62,7 +62,7 @@ char* fn_800A1814(void) {
 int fn_800A1824(void) {
     int y = *(float*)((char*)lbl_80330708 + 0x528);
     int x = *(float*)((char*)lbl_80330708 + 0x524);
-    void* q = fn_80040844(lbl_80330708);
+    void* q = GetBMap(lbl_80330708);
     unsigned char r;
     q = fn_80047178(q, (signed char)x, (signed char)y);
     r = (unsigned char)fn_80049D84(q);
@@ -72,7 +72,7 @@ int fn_800A1824(void) {
 int fn_800A18A4(void) {
     int y = *(float*)((char*)lbl_80330708 + 0x528);
     int x = *(float*)((char*)lbl_80330708 + 0x524);
-    void* q = fn_80040844(lbl_80330708);
+    void* q = GetBMap(lbl_80330708);
     q = fn_80047178(q, (signed char)x, (signed char)y);
     fn_80049D30(q);
     return 0;

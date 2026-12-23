@@ -4,7 +4,7 @@ extern void fn_800B49C8(...);
 extern void fn_800B49D0(...);
 extern void fn_800B4A14(...);
 extern void fn_800B4A84(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 
 extern unsigned char lbl_8026EB70[];
@@ -72,7 +72,7 @@ asm void fn_800B2928(...) {
     cmpwi r3, 0x0
     bgt Lb2a10
     mr r3, r27
-    bl fn_800C4588
+    bl HeapFree
     li r27, 0x0
     b Lb2a18
     Lb2a10:
@@ -182,7 +182,7 @@ asm void fn_800B2928(...) {
     cmpwi r3, 0x0
     bgt Lb2b90
     mr r3, r27
-    bl fn_800C4588
+    bl HeapFree
     li r27, 0x0
     b Lb2b98
     Lb2b90:
@@ -246,7 +246,7 @@ asm void fn_800B2928(...) {
     cmpwi r3, 0x0
     bgt Lb2c78
     mr r3, r27
-    bl fn_800C4588
+    bl HeapFree
     li r27, 0x0
     b Lb2c80
     Lb2c78:

@@ -13,7 +13,7 @@ extern signed char lbl_80367B0E;
 extern int sprintf(char* s, const char* format, ...);
 extern unsigned char* fn_8000D2BC(void*);
 extern signed char fn_80146BE4(void*);
-extern void fn_801475FC(void*, int);
+extern void StartSoundEffect(void*, int);
 
 int fn_8014ACE8(int a0, int a1, unsigned char a2) {
     if (lbl_80367B08 == 0) {
@@ -80,7 +80,7 @@ int fn_8014ADF0(void) {
         goto do_call;
     }
 do_call:
-    fn_801475FC(obj, 0x64);
+    StartSoundEffect(obj, 0x64);
 done:
     return 0;
 }

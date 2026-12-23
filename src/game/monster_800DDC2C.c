@@ -20,10 +20,10 @@ extern void fn_800C8CB4(...);
 extern void fn_800C8D58(...);
 extern void fn_800C8DCC(...);
 extern void fn_800C8EFC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -270,7 +270,7 @@ asm void fn_800DDE28(...) {
     mr r5, r3
     mr r4, r26
     addi r3, r1, 0x138
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xfc
     li r4, -0x1
     bl fn_800C9A60
@@ -317,7 +317,7 @@ asm void fn_800DDE28(...) {
     mr r5, r3
     mr r4, r26
     addi r3, r1, 0x12c
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xe4
     li r4, -0x1
     bl fn_800C9A60
@@ -349,7 +349,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0xc0
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0xc0
     li r4, -0x1
     bl fn_800C9A60
@@ -357,13 +357,13 @@ asm void fn_800DDE28(...) {
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x114
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C144
     clrlwi r0, r3, 16
     cmplwi r0, 0x8000
     beq LDe09c
     addi r3, r1, 0x114
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C84C
     stw r3, 0x48(r31)
     b LDe0a4
@@ -385,7 +385,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0xa8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0xa8
     li r4, -0x1
     bl fn_800C9A60
@@ -393,7 +393,7 @@ asm void fn_800DDE28(...) {
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x114
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_80065EE8
     stw r3, 0x4c(r31)
     addi r3, r1, 0x9c
@@ -410,7 +410,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0x90
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x90
     li r4, -0x1
     bl fn_800C9A60
@@ -418,7 +418,7 @@ asm void fn_800DDE28(...) {
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x114
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8006CE14
     cmpwi r26, 0x0
     stw r3, 0x50(r31)
@@ -441,7 +441,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0x78
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x78
     li r4, -0x1
     bl fn_800C9A60
@@ -449,7 +449,7 @@ asm void fn_800DDE28(...) {
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x114
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8006D948
     stw r3, 0x54(r31)
     LDe1e4:
@@ -471,7 +471,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0x6c
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x6c
     li r4, -0x1
     bl fn_800C9A60
@@ -490,7 +490,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0x54
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x54
     li r4, -0x1
     bl fn_800C9A60
@@ -513,7 +513,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0x3c
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x3c
     li r4, -0x1
     bl fn_800C9A60
@@ -545,7 +545,7 @@ asm void fn_800DDE28(...) {
     addi r4, r1, 0x48
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x48
     li r4, -0x1
     bl fn_800C9A60
@@ -584,13 +584,13 @@ asm void fn_800DDE28(...) {
     clrlwi. r0, r0, 24
     beq LDe474
     addi r3, r1, 0x120
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C144
     clrlwi r0, r3, 16
     cmplwi r0, 0x8000
     beq LDe41c
     addi r3, r1, 0x120
-    bl fn_800C93EC
+    bl GetStringData
     mr r25, r3
     addi r3, r31, 0x58
     addi r4, r1, 0x108
@@ -602,7 +602,7 @@ asm void fn_800DDE28(...) {
     b LDe43c
     LDe41c:
     addi r3, r1, 0x120
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_80271860@ha
     addi r5, r4, lbl_80271860@l
     mr r4, r3
@@ -623,7 +623,7 @@ asm void fn_800DDE28(...) {
     mr r5, r3
     mr r3, r25
     mr r4, r26
-    bl fn_800C96F8
+    bl SetString
     LDe474:
     mr r3, r30
     bl fn_800C8EFC
@@ -723,18 +723,18 @@ asm void fn_800DE4F0(...) {
     addi r4, r1, 0x44
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x44
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x68
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C144
     clrlwi r0, r3, 16
     cmplwi r0, 0x8000
     beq LDe62c
     addi r3, r1, 0x68
-    bl fn_800C93EC
+    bl GetStringData
     li r4, 0x8
     bl fn_8005C82C
     stw r3, 0x48(r30)
@@ -753,12 +753,12 @@ asm void fn_800DE4F0(...) {
     addi r4, r1, 0x38
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x38
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x68
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_80065EE8
     lis r4, lbl_80271860@ha
     stw r3, 0x4c(r30)
@@ -771,12 +771,12 @@ asm void fn_800DE4F0(...) {
     addi r4, r1, 0x2c
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x2c
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x68
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8006CE14
     lis r4, lbl_80271860@ha
     stw r3, 0x50(r30)
@@ -789,12 +789,12 @@ asm void fn_800DE4F0(...) {
     addi r4, r1, 0x20
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x20
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x68
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8006D948
     stw r3, 0x54(r30)
     addi r3, r1, 0x68

@@ -1,11 +1,11 @@
-extern void fn_8000A258(void);
-extern void fn_80009D74(float arg0, float arg1, float arg2, float arg3);
-extern void fn_8000A174(int arg0, int arg1);
-extern void fn_8000A248(void);
-extern void fn_80007898(int arg0);
-extern void fn_800077D8(float arg0, float arg1, float arg2, float arg3);
-extern void fn_800076AC(unsigned char arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
-extern void fn_80007884(void);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetStateTransform(float arg0, float arg1, float arg2, float arg3);
+extern void Prim2DSetTextureObject(int arg0, int arg1);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int arg0);
+extern void Prim2DSetQuadRect(float arg0, float arg1, float arg2, float arg3);
+extern void Prim2DSetColor(unsigned char arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern void Prim2DIncrementPrimCount(void);
 
 extern float lbl_80369EE8;
 extern float lbl_80369EEC;
@@ -27,13 +27,13 @@ void fn_800E273C(void* arg0) {
     if (*(unsigned char*)((char*)arg0 + 0x64) != 0) {
         mode = 0x800;
     }
-    fn_8000A258();
-    fn_80009D74(lbl_80369EE8, lbl_80369EE8, (float)*(int*)((char*)arg0 + 0x44), lbl_80369EEC);
-    fn_8000A174(0, mode);
-    fn_8000A248();
-    fn_80007898(1);
-    fn_800077D8((float)a, (float)b, (float)c, (float)d);
-    fn_800076AC(*(unsigned char*)((char*)arg0 + 0x50), *(unsigned char*)((char*)arg0 + 0x51),
+    Prim2DBeginStateSetup();
+    Prim2DSetStateTransform(lbl_80369EE8, lbl_80369EE8, (float)*(int*)((char*)arg0 + 0x44), lbl_80369EEC);
+    Prim2DSetTextureObject(0, mode);
+    Prim2DEndStateSetup();
+    Prim2DAddPrimitive(1);
+    Prim2DSetQuadRect((float)a, (float)b, (float)c, (float)d);
+    Prim2DSetColor(*(unsigned char*)((char*)arg0 + 0x50), *(unsigned char*)((char*)arg0 + 0x51),
                 *(unsigned char*)((char*)arg0 + 0x52), (unsigned char)v);
-    fn_80007884();
+    Prim2DIncrementPrimCount();
 }

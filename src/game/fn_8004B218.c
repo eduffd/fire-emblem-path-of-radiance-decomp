@@ -27,10 +27,10 @@ extern const float lbl_80368FBC;
 extern const float lbl_80368FC0;
 extern void fn_80015320(int, void*);
 extern int fn_8010424C(unsigned char*);
-extern void fn_80202300(void*, int, float);
+extern void BuildAxisRotationMatrix(void*, int, float);
 extern void fn_802025C0(void*, float, float, float);
-extern void fn_80202540(void*, float, float, float);
-extern void fn_80202024(void*, void*, void*);
+extern void BuildTranslationMatrix(void*, float, float, float);
+extern void MatrixMultiply(void*, void*, void*);
 extern void fn_8005F7B0(void*, unsigned char);
 extern void fn_80060060(void*);
 extern void fn_800609DC(void*);
@@ -75,11 +75,11 @@ void fn_8004B218(void) {
                 }
                 if (count > 0) {
                     *(void**)(sub + 4) = &lbl_802EFFE8[count - 1];
-                    fn_80202300(&stack70, 0x58, lbl_80368FB8);
+                    BuildAxisRotationMatrix(&stack70, 0x58, lbl_80368FB8);
                     fn_802025C0(&stack40, lbl_80368FBC, lbl_80368FBC, lbl_80368FBC);
-                    fn_80202540(&stack10, entry->field04 + entry->field10, entry->field08 + entry->field14, entry->field0C + entry->field18 - lbl_80368FC0);
-                    fn_80202024(&stack70, &stack40, &stack40);
-                    fn_80202024(&stack10, &stack40, sub + 0x10);
+                    BuildTranslationMatrix(&stack10, entry->field04 + entry->field10, entry->field08 + entry->field14, entry->field0C + entry->field18 - lbl_80368FC0);
+                    MatrixMultiply(&stack70, &stack40, &stack40);
+                    MatrixMultiply(&stack10, &stack40, sub + 0x10);
                     fn_8005F7B0(sub, entry->field27);
                     fn_80060060(sub);
                     fn_800609DC(sub);

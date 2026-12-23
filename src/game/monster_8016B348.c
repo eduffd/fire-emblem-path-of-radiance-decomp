@@ -1,15 +1,15 @@
 
 extern void fn_80007124(...);
 extern void fn_80007220(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_800102BC(...);
 extern void fn_80010B78(...);
 extern void fn_801533F8(...);
@@ -41,10 +41,10 @@ asm void fn_8016B348(...) {
     lwz r12, 0x4c(r12)
     mtctr r12
     bctrl
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A9D8(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lwz r3, 0x34(r29)
     mr r4, r29
     lwz r12, 0x0(r3)
@@ -76,7 +76,7 @@ asm void fn_8016B348(...) {
     stw r4, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f30, f0, f1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, 0x4330
     xoris r4, r31, 0x8000
     xoris r0, r30, 0x8000
@@ -91,7 +91,7 @@ asm void fn_8016B348(...) {
     fadds f1, f31, f1
     fsubs f0, f0, f2
     fadds f2, f30, f0
-    bl fn_80007858
+    bl Prim2DSetPosition
     lbz r0, 0x39(r29)
     cmplwi r0, 0x2
     bne L6B478
@@ -100,7 +100,7 @@ asm void fn_8016B348(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     b L6B4B8
     L6B478:
     bl fn_8017F9D4
@@ -111,7 +111,7 @@ asm void fn_8016B348(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     lfs f1, lbl_8036A9DC(r0)
     li r3, 0x1
     bl fn_80007220
@@ -128,11 +128,11 @@ asm void fn_8016B348(...) {
     mtctr r12
     bctrl
     bl fn_80007124
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A9E0(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     fctiwz f1, f31
     lbz r5, 0x38(r29)
     fctiwz f0, f30
@@ -192,7 +192,7 @@ asm void fn_8016B538(...) {
     L6B5B8:
     lis r3, lbl_80293D8C@ha
     addi r3, r3, lbl_80293D8C@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     stw r31, 0x50(r3)
     li r4, 0x9
     bl fn_8000C070

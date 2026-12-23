@@ -6,7 +6,7 @@ extern void fn_800616A0(...);
 extern void fn_80061870(...);
 extern void fn_800639B4(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
 extern unsigned char __files[];
@@ -26,7 +26,7 @@ asm void fn_801D2FE4(...) {
     mr r25, r6
     addi r26, r30, 0x4
     li r3, 0x14
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r28, r3
     bne LD303C
     lis r4, __files@ha

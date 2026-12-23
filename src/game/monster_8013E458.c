@@ -1,7 +1,7 @@
-extern void fn_8000A258(void);
-extern void fn_80009C0C(float);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DAddStateDepth(float);
 extern void fn_80009B80(int);
-extern void fn_8000A248(void);
+extern void Prim2DEndStateSetup(void);
 
 extern float lbl_8036A6D0;
 
@@ -16,10 +16,10 @@ void fn_8013E478(void* arg0) {
         lwz method, 0x80(r12)
     }
     method(obj);
-    fn_8000A258();
-    fn_80009C0C(lbl_8036A6D0);
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036A6D0);
     fn_80009B80(0x80);
-    fn_8000A248();
+    Prim2DEndStateSetup();
 }
 
 void fn_8013E4BC(void* arg0, int arg1) {

@@ -1,5 +1,5 @@
 
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80044450(...);
 extern void fn_8004721C(...);
 extern void fn_800498A4(...);
@@ -22,7 +22,7 @@ asm void fn_800A0828(...) {
     addi r3, r3, lbl_80330708@l
     lfs f31, 0x538(r3)
     lfs f30, 0x534(r3)
-    bl fn_80040844
+    bl GetBMap
     fctiwz f1, f30
     li r6, 0x800
     fctiwz f0, f31
@@ -82,7 +82,7 @@ asm void fn_800A08FC(...) {
     addi r3, r3, lbl_80330708@l
     lfs f31, 0x538(r3)
     lfs f30, 0x534(r3)
-    bl fn_80040844
+    bl GetBMap
     fctiwz f1, f30
     li r6, 0x800
     fctiwz f0, f31
@@ -142,7 +142,7 @@ asm void fn_800A09B8(...) {
     addi r3, r3, lbl_80330708@l
     lfs f31, 0x538(r3)
     lfs f30, 0x534(r3)
-    bl fn_80040844
+    bl GetBMap
     fctiwz f1, f30
     li r6, 0x800
     fctiwz f0, f31
@@ -174,7 +174,7 @@ asm void fn_800A09B8(...) {
     li r5, 0x0
     bl fn_800498A4
     LA0A74:
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     li r3, 0x0

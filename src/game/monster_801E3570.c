@@ -14,7 +14,7 @@ extern void fn_800C2930(...);
 extern void fn_800C2980(...);
 extern void fn_800C3364(...);
 extern void fn_800C33C0(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_800EC0A4(...);
 extern void fn_800EC1F8(...);
@@ -197,7 +197,7 @@ asm void fn_801E3654(...) {
     stw r3, 0x18(r1)
     beq LE378c
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)
@@ -282,7 +282,7 @@ asm void fn_801E379C(...) {
     stw r3, 0x18(r1)
     beq LE38cc
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)
@@ -384,7 +384,7 @@ asm void fn_801E38E0(...) {
     stw r3, 0x18(r1)
     beq LE3a50
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)
@@ -856,7 +856,7 @@ asm void fn_801E3CA8(...) {
     bl fn_800EC0A4
     stw r3, 0x50(r28)
     mr r3, r30
-    bl fn_800C4588
+    bl HeapFree
     lis r3, lbl_8027E980@ha
     lwz r4, 0x50(r28)
     addi r3, r3, lbl_8027E980@l

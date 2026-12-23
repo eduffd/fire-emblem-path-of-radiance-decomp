@@ -6,7 +6,7 @@ extern void fn_80059F64(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C992C(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -62,7 +62,7 @@ asm void fn_801F0A74(...) {
     li r3, 0x48
     stw r29, 0x34(r1)
     li r29, 0x0
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LF0AD4
     lis r4, lbl_8027F26C@ha
@@ -118,16 +118,16 @@ asm void fn_801F0A74(...) {
     bl fn_801CAF50
     sth r3, 0x4a(r30)
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x38(r30)
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x3c(r30)
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x40(r30)
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x44(r30)
     addi r3, r1, 0x10
     li r4, -0x1

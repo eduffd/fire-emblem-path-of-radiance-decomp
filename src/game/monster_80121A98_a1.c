@@ -4,25 +4,25 @@ extern void fn_800067BC(...);
 extern void fn_80007124(...);
 extern void fn_800071D8(...);
 extern void fn_80007220(...);
-extern void fn_800076AC(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
-extern void fn_80009B8C(...);
+extern void Prim2DSetAlphaScale(...);
 extern void fn_80009BC0(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CA64(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80079380(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80109180(...);
 extern void fn_80109BB4(...);
 extern void fn_80109C80(...);
@@ -30,7 +30,7 @@ extern void fn_80120C2C(...);
 extern void fn_80120CFC(...);
 extern void fn_80121630(...);
 extern void fn_80122A74(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 
 extern unsigned char lbl_80274D60[];
 extern unsigned char lbl_80290288[];
@@ -101,7 +101,7 @@ asm void fn_80122170(...) {
     L221c0:
     lis r3, lbl_802902D8@ha
     addi r3, r3, lbl_802902D8@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     sth r31, 0x28(r3)
     L221d0:
     lwz r0, 0x14(r1)
@@ -309,7 +309,7 @@ asm void fn_80122450(...) {
     bne L22504
     lis r3, lbl_802902AC@ha
     addi r3, r3, lbl_802902AC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lha r29, 0x62(r28)
     mr r31, r3
     lha r30, 0x60(r28)
@@ -372,7 +372,7 @@ asm void fn_80122524(...) {
     li r4, 0x64
     addi r3, r3, lbl_80274D60@l
     addi r3, r3, 0x3d
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r0, 0x30(r31)
     cmplwi r0, 0x0
     beq L22584
@@ -455,7 +455,7 @@ asm void fn_801225D4(...) {
     L2267c:
     lis r3, lbl_80290298@ha
     addi r3, r3, lbl_80290298@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lbz r4, 0x49(r31)
     li r0, 0x1
     mullw r4, r30, r4
@@ -508,7 +508,7 @@ asm void fn_801226D0(...) {
     L22738:
     lis r3, lbl_80290298@ha
     addi r3, r3, lbl_80290298@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lbz r4, 0x49(r31)
     li r0, 0x0
     stw r4, 0x38(r3)
@@ -642,7 +642,7 @@ asm void fn_8012282C(...) {
     stb r4, 0x48(r6)
     L22908:
     mr r3, r31
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L22984
     L22914:
     lwz r6, 0x34(r31)
@@ -799,17 +799,17 @@ asm void fn_80122AA8(...) {
     extrwi r0, r0, 8, 23
     stb r0, 0x61(r3)
     L22b10:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A2B0(r0)
     lfs f3, lbl_8036A2B4(r0)
     fmr f2, f1
     lfs f4, lbl_8036A2B8(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     lbz r3, 0x68(r29)
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     lbz r0, 0x48(r29)
     cmplwi r0, 0x0
     beq L22b80
@@ -828,14 +828,14 @@ asm void fn_80122AA8(...) {
     sth r0, 0x58(r29)
     sth r3, 0x5a(r29)
     L22b80:
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lfd f31, lbl_8036A2A8(r0)
     li r30, 0x0
     lis r31, 0x4330
     b L22c4c
     L22b94:
     li r3, 0x7
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lbz r0, 0x44(r29)
     lha r4, 0x4c(r29)
     extsb r0, r0
@@ -854,7 +854,7 @@ asm void fn_80122AA8(...) {
     stw r0, 0x14(r1)
     lfd f0, 0x10(r1)
     fsubs f2, f0, f31
-    bl fn_80007858
+    bl Prim2DSetPosition
     lbz r3, 0x4a(r29)
     lfs f1, lbl_8036A2BC(r0)
     bl fn_80007220
@@ -865,7 +865,7 @@ asm void fn_80122AA8(...) {
     li r6, 0xff
     mr r4, r3
     mr r5, r3
-    bl fn_800076AC
+    bl Prim2DSetColor
     lbz r3, 0x46(r29)
     lbz r0, 0x45(r29)
     extsb r3, r3
@@ -878,7 +878,7 @@ asm void fn_80122AA8(...) {
     addi r0, r3, 0x30
     lwzx r3, r29, r0
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     addi r30, r30, 0x1
     L22c4c:
     lbz r0, 0x45(r29)
@@ -969,7 +969,7 @@ asm void fn_80122CE0(...) {
     stb r0, 0x69(r31)
     L22d80:
     li r3, 0x44
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L22d98
     stb r30, 0x0(r3)

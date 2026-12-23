@@ -29,7 +29,7 @@ extern const float lbl_8036A7B8;
 extern const float lbl_8036A7BC;
 
 extern void fn_80147188(int);
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern void fn_80109020(int);
 extern void fn_8000C060(void*, int);
 extern void fn_800C426C(void*);
@@ -38,10 +38,10 @@ extern unsigned char* fn_80109180(void*, void*);
 extern void fn_800AA1CC(void);
 extern void fn_80024398(void*, void*, int);
 extern void fn_80146B00(void);
-extern void fn_8000A258(void*);
-extern void fn_80009D74(float, float, float, float);
-extern void fn_8000A174(int, int);
-extern void fn_8000A248(void);
+extern void Prim2DBeginStateSetup(void*);
+extern void Prim2DSetStateTransform(float, float, float, float);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
 extern void fn_8001019C(int, int, int, ...);
 extern void* fn_801090C0(void*);
 extern void fn_80109C1C(void*, int);
@@ -71,7 +71,7 @@ void fn_8014A030(void* arg) {
     lbl_80367B0C = 0;
     lbl_80367B0B = 0;
     fn_80147188(0);
-    fn_8000CAA0(lbl_802928A8, arg);
+    CreateProcChild(lbl_802928A8, arg);
 }
 
 void fn_8014A084(void* arg) {
@@ -97,10 +97,10 @@ void fn_8014A0D4(void* arg) {
 }
 
 void IdleFade_Tick(Work80149FB8* arg) {
-    fn_8000A258(arg);
-    fn_80009D74(lbl_8036A7B8, lbl_8036A7B8, lbl_8036A7B8, lbl_8036A7BC);
-    fn_8000A174(0, 0x13);
-    fn_8000A248();
+    Prim2DBeginStateSetup(arg);
+    Prim2DSetStateTransform(lbl_8036A7B8, lbl_8036A7B8, lbl_8036A7B8, lbl_8036A7BC);
+    Prim2DSetTextureObject(0, 0x13);
+    Prim2DEndStateSetup();
     fn_8001019C(0x20, 0x1a4, 1, &lbl_80276F00[0x2b]);
     arg->field30 += 1;
     if (arg->field30 == 0xe10) {

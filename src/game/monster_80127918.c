@@ -9,7 +9,7 @@
    set one, else the pool object it found. */
 extern unsigned int fn_8000BCA4(char *);
 extern void fn_8000B950(void *, void *);
-extern void fn_8000CAA0(void *, void *);
+extern void CreateProcChild(void *, void *);
 extern void fn_80127150(void *);
 extern unsigned char lbl_80275048[];
 extern void *lbl_80367A68;
@@ -33,6 +33,6 @@ int fn_80127918(void) {
 out:
     fn_8000B950(p, fn_80127150);
     q = lbl_80367A68 ? lbl_80367A68 : p;
-    fn_8000CAA0(lbl_802904AC, q);
+    CreateProcChild(lbl_802904AC, q);
     return 1;
 }

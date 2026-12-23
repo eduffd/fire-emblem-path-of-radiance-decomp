@@ -16,7 +16,7 @@ extern void fn_800AA5F0(...);
 extern void fn_800AA794(...);
 extern void fn_800AACDC(...);
 extern void fn_800F0C30(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014CBD8(...);
 extern void fn_8016B730(...);
 extern void fn_8018DB90(...);
@@ -132,7 +132,7 @@ asm void fn_80028FE4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x105
-    bl fn_801475FC
+    bl StartSoundEffect
     b L291BC
     L290AC:
     mr r3, r31
@@ -144,7 +144,7 @@ asm void fn_80028FE4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x113
-    bl fn_801475FC
+    bl StartSoundEffect
     b L291BC
     L290D8:
     rlwinm. r0, r30, 0, 22, 22
@@ -166,7 +166,7 @@ asm void fn_80028FE4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x123
-    bl fn_801475FC
+    bl StartSoundEffect
     b L291BC
     L2912C:
     rlwinm. r0, r30, 0, 21, 21
@@ -205,7 +205,7 @@ asm void fn_80028FE4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x123
-    bl fn_801475FC
+    bl StartSoundEffect
     L291BC:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -280,7 +280,7 @@ asm void fn_800291D8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x138
-    bl fn_801475FC
+    bl StartSoundEffect
     b L294CC
     L292D4:
     rlwinm. r0, r31, 0, 23, 23
@@ -310,7 +310,7 @@ asm void fn_800291D8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x154
-    bl fn_801475FC
+    bl StartSoundEffect
     b L294CC
     b L294CC
     b L294CC
@@ -333,7 +333,7 @@ asm void fn_800291D8(...) {
     add r5, r5, r0
     addi r3, r3, 0x16f
     stb r6, 0xd(r5)
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r29
     li r4, 0x2
     bl fn_8000C070
@@ -367,7 +367,7 @@ asm void fn_800291D8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x184
-    bl fn_801475FC
+    bl StartSoundEffect
     b L294CC
     L29424:
     lis r3, lbl_802CA264@ha
@@ -397,7 +397,7 @@ asm void fn_800291D8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
     addi r3, r3, 0x184
-    bl fn_801475FC
+    bl StartSoundEffect
     b L294CC
     L2948C:
     rlwinm. r0, r31, 0, 19, 19

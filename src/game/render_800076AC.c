@@ -3,7 +3,7 @@ extern int lbl_80367140;
 extern float lbl_80368B94;
 extern float lbl_80368B98;
 
-asm void fn_800076AC(...) {
+asm void Prim2DSetColor(...) {
     nofralloc
     lwz r7, lbl_80367140(r0)
     lwz r7, 0xc(r7)
@@ -106,7 +106,7 @@ asm void fn_800077B0(...) {
     blr
 }
 
-asm void fn_800077D8(...) {
+asm void Prim2DSetQuadRect(...) {
     nofralloc
     lwz r3, lbl_80367140(r0)
     fadds f5, f1, f3
@@ -126,7 +126,7 @@ asm void fn_800077D8(...) {
     blr
 }
 
-asm void fn_80007818(...) {
+asm void Prim2DSetVertex1(...) {
     nofralloc
     lwz r3, lbl_80367140(r0)
     lwz r3, 0xc(r3)
@@ -138,7 +138,7 @@ asm void fn_80007818(...) {
     blr
 }
 
-asm void fn_80007838(...) {
+asm void Prim2DSetVertex0(...) {
     nofralloc
     lwz r3, lbl_80367140(r0)
     lwz r3, 0xc(r3)

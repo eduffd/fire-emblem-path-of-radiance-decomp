@@ -8,9 +8,9 @@ extern void fn_800536B0(...);
 extern void fn_80053C30(...);
 extern void fn_80059F64(...);
 extern void fn_8005F7B0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void fn_802029C4(...);
 extern void sin(...);
@@ -111,47 +111,47 @@ asm void fn_8012AF4C(...) {
     lfs f1, lbl_8036A474(r0)
     addi r3, r1, 0x68
     li r4, 0x58
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x68
     addi r4, r1, 0x98
     addi r5, r1, 0x8
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_8036A478(r0)
     addi r3, r1, 0x38
     lfs f3, lbl_8036A420(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f0, lbl_8036A434(r0)
     addi r3, r1, 0x68
     li r4, 0x5a
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_8036A410(r0)
     addi r3, r1, 0x38
     lfs f3, lbl_8036A420(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     fmr f1, f30
     addi r3, r1, 0x38
     fmr f2, f29
     fmr f3, f28
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x38
     addi r4, r1, 0x8
     addi r5, r31, 0x10
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r3, 0x40(r30)
     lis r0, 0x4330
     stw r0, 0xf0(r1)
@@ -259,7 +259,7 @@ asm void fn_8012B230(...) {
     lwz r5, 0x3c(r31)
     lfs f0, 0x8(r5)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x14
     mr r5, r4

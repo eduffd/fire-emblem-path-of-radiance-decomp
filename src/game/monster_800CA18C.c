@@ -1,6 +1,6 @@
 
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800CA59C(...);
 extern void fn_800CA644(...);
 extern void fn_800CA728(...);
@@ -183,7 +183,7 @@ asm void fn_800CA18C(...) {
     cmplw r4, r22
     bgt Lca3c8
     mulli r3, r22, 0xc
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r24, r3
     bne Lca418
     lis r4, __files@ha

@@ -1,12 +1,12 @@
 extern void fn_80238ABC(int, char*, int);
 extern unsigned int strlen(const char*);
-extern void fn_8006ECCC(void*, void*, unsigned short);
-extern void fn_8000A258(void);
-extern void fn_8000A174(void*, unsigned short);
-extern void fn_8000A248(void);
-extern void fn_80007898(int);
+extern void GXInitTexObjFromEntry(void*, void*, unsigned short);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetTextureObject(void*, unsigned short);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int);
 extern void fn_8000770C(float, float, float, float, float, float);
-extern void fn_80007884(void);
+extern void Prim2DIncrementPrimCount(void);
 
 extern short lbl_80367F98;
 extern short lbl_80367F9C;
@@ -43,7 +43,7 @@ void fn_80154F1C(short a, short b, int mode, int value, int flag) {
         break;
     }
 
-    fn_8006ECCC(lbl_803680C8, &lbl_80330D18, 0x21);
+    GXInitTexObjFromEntry(lbl_803680C8, &lbl_80330D18, 0x21);
     p = buf;
     flag |= 1;
     while (*p != 0) {
@@ -57,12 +57,12 @@ void fn_80154F1C(short a, short b, int mode, int value, int flag) {
         q[2] += adv;
         dx = q[2] - q[0];
         if (dx != 0 && dy != 0) {
-            fn_8000A258();
-            fn_8000A174(&lbl_80330D18, flag);
-            fn_8000A248();
-            fn_80007898(1);
+            Prim2DBeginStateSetup();
+            Prim2DSetTextureObject(&lbl_80330D18, flag);
+            Prim2DEndStateSetup();
+            Prim2DAddPrimitive(1);
             fn_8000770C(a, b, q[0], q[1], dx, dy);
-            fn_80007884();
+            Prim2DIncrementPrimCount();
         }
         p++;
         a += (&lbl_80367F98)[2] - lbl_80367F98;

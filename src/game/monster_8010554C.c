@@ -1,7 +1,7 @@
 
 extern void fn_800056CC(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000D354(...);
 extern void fn_80016180(...);
 extern void fn_800163F8(...);
@@ -11,7 +11,7 @@ extern void fn_8003816C(...);
 extern void fn_8004F128(...);
 extern void fn_8004FE98(...);
 extern void fn_800C1BDC(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_80107468(...);
 extern void fn_80107874(...);
@@ -296,7 +296,7 @@ asm void fn_80105F0C(...) {
     blt L05fb0
     L06230:
     mr r3, r30
-    bl fn_800C4588
+    bl HeapFree
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
     bl fn_8002297C
@@ -308,7 +308,7 @@ asm void fn_80105F0C(...) {
     lis r3, lbl_8028F2E0@ha
     mr r4, r25
     addi r3, r3, lbl_8028F2E0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r27, r3
     mr r4, r28
     addi r3, r27, 0x30
@@ -538,7 +538,7 @@ asm void fn_80106290(...) {
     bl fn_800163F8
     L06584:
     lwz r3, 0x68(r31)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x68(r31)
     lmw r25, 0x74(r1)

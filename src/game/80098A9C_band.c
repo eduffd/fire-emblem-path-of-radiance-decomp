@@ -1,6 +1,6 @@
 extern unsigned char lbl_80330EAC[];
 extern void fn_8019A7E8(void);
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern unsigned char lbl_80289C54[];
 extern void fn_8005376C(void*);
 extern void* fn_800980E8(int);
@@ -16,7 +16,7 @@ void fn_80098A9C(void* arg0) {
     if (*(int*)((char*)lbl_80330EAC + 0xcac) & 0x200) {
         fn_8019A7E8();
     } else {
-        fn_8000CAA0(&lbl_80289C54, arg0);
+        CreateProcChild(&lbl_80289C54, arg0);
     }
 }
 

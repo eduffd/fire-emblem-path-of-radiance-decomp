@@ -1,7 +1,7 @@
 /* game/fn_800E80D8.cpp: .text 0x800E80D8-0x800E8154 (0x7C, 1 fn).
    Same shape as fn_800E805C (row-1321/1513 recipe). */
 
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 extern "C" void fn_800DF670(void* arg0);
 
 class MonBase {
@@ -33,7 +33,7 @@ public:
 };
 
 extern "C" void* fn_800E80D8(Mon* arg0, void* arg1, void* arg2) {
-    void* result = arg0->v2(fn_800C93EC(arg1), fn_800C93EC(arg2));
+    void* result = arg0->v2(GetStringData(arg1), GetStringData(arg2));
     if (result != 0) {
         fn_800DF670(result);
     }

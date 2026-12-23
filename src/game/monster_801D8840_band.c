@@ -1,6 +1,6 @@
 /* Band of game/monster_801D3D3C.s tail: .text 0x801D8840-0x801D888C. */
 
-extern void fn_801475FC(void*, int);
+extern void StartSoundEffect(void*, int);
 
 unsigned char fn_801D8840(void* arg0)
 {
@@ -11,6 +11,6 @@ void fn_801D8854(void* arg0, void* arg1)
 {
     *(short*)((char*)arg0 + 2) = 0x12C;
     if (arg1 != 0) {
-        fn_801475FC(arg1, 0x64);
+        StartSoundEffect(arg1, 0x64);
     }
 }

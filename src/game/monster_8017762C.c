@@ -1,14 +1,14 @@
 
 extern void fn_80007124(...);
 extern void fn_80007220(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B80(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8000CAA0(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void CreateProcChild(...);
 extern void fn_800102BC(...);
 extern void fn_80010B78(...);
 extern void fn_8001CB64(...);
@@ -155,7 +155,7 @@ asm void fn_80177784(...) {
     stw r7, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f30, f0, f1
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -267,7 +267,7 @@ asm void fn_80177854(...) {
     stw r4, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f30, f0, f1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     extsh r0, r31
     lis r3, 0x4330
     xoris r4, r0, 0x8000
@@ -283,7 +283,7 @@ asm void fn_80177854(...) {
     fadds f1, f31, f1
     fsubs f0, f0, f2
     fadds f2, f30, f0
-    bl fn_80007858
+    bl Prim2DSetPosition
     lbz r0, 0x39(r27)
     cmplwi r0, 0x2
     bne L77A10
@@ -292,7 +292,7 @@ asm void fn_80177854(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     b L77A1C
     L77A10:
     lfs f1, lbl_8036AB8C(r0)
@@ -301,7 +301,7 @@ asm void fn_80177854(...) {
     L77A1C:
     mr r3, r28
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r3, 0x34(r27)
     lwz r12, 0x0(r3)
     lwz r12, 0x1c(r12)
@@ -333,10 +333,10 @@ asm void fn_80177854(...) {
     lwz r5, 0x1c(r1)
     bl fn_8005AC24
     L77AA0:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     psq_l f31, 0x68(r1), 0, 0
     lfd f31, 0x60(r1)
     psq_l f30, 0x58(r1), 0, 0

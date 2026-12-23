@@ -12,7 +12,7 @@ extern void fn_8016B64C(void);
 extern void* fn_800C0658(void);
 extern void fn_8016B6D4(void);
 extern void fn_8016B700(void);
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern void fn_80013864(void);
 extern void fn_80013874(void*);
 extern unsigned int fn_8000BCA4(char*);
@@ -48,7 +48,7 @@ int fn_800B8198(void) {
 
 int fn_800B81C0(void) {
     fn_8016B700();
-    fn_8000CAA0(lbl_8028D218, fn_800C0658());
+    CreateProcChild(lbl_8028D218, fn_800C0658());
     fn_80013864();
     fn_80013874(lbl_80320060);
     return 1;

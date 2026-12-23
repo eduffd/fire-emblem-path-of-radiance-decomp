@@ -1,6 +1,6 @@
 
 
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800D6E0C(...);
 extern void fn_800D6E8C(...);
 extern void fn_8022CF78(...);
@@ -36,7 +36,7 @@ asm void fn_800D6AB4(...) {
     stw r0, 0x4(r30)
     lwz r3, 0x4(r30)
     addi r3, r3, 0x1
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     bne Ld6b44
     lis r4, __files@ha
@@ -77,7 +77,7 @@ asm void fn_800D6AB4(...) {
     stw r0, 0x10(r30)
     lwz r3, 0x10(r30)
     addi r3, r3, 0x1
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     bne Ld6be0
     lis r4, __files@ha

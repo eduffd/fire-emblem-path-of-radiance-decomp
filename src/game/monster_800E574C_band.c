@@ -15,13 +15,13 @@ extern void fn_80067440(...);
 extern void fn_80067478(...);
 extern void fn_8006CAD4(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void fn_800C94F8(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
@@ -63,9 +63,9 @@ extern void fn_801C6B7C(...);
 extern void fn_801CB41C(...);
 extern void fn_80201FC4(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
@@ -215,7 +215,7 @@ asm void fn_800E574C(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r27, 0xbc
-    bl fn_800C96F8
+    bl SetString
     lwz r5, 0x18(r31)
     li r4, 0x0
     li r3, 0x1
@@ -409,23 +409,23 @@ asm void fn_800E5B68(...) {
     addi r4, r1, 0x68
     mr r5, r4
     add r3, r31, r0
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r3, 0xec(r28)
     addi r4, r1, 0x68
     addi r5, r1, 0x98
     lwz r3, 0xe0(r3)
     addi r3, r3, 0x10
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0xe0(r28)
     addi r3, r1, 0x98
     addi r4, r4, 0x10
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r3, 0xe4(r28)
     addi r4, r1, 0x98
     addi r3, r3, 0x10
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     LE5c38:
     lwz r0, 0xdc(r28)
     cmplwi r0, 0x0
@@ -457,7 +457,7 @@ asm void fn_800E5B68(...) {
     fdivs f0, f1, f30
     stfs f2, 0x3c(r1)
     stfs f0, 0x5c(r1)
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x8
     addi r4, r30, 0x10
     bl fn_80201FF0
@@ -492,7 +492,7 @@ asm void fn_800E5CF8(...) {
     addi r3, r1, 0x98
     lfs f2, 0x4c(r31)
     lfs f3, 0x50(r31)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f1, 0x6c(r31)
     addi r3, r1, 0xc8
     lfs f2, 0x70(r31)
@@ -503,35 +503,35 @@ asm void fn_800E5CF8(...) {
     lfs f0, 0x54(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80369F64(r0)
     addi r3, r1, 0x38
     lfs f0, 0x58(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80369F64(r0)
     addi r3, r1, 0x8
     lfs f0, 0x5c(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x8
     addi r4, r1, 0x68
     addi r5, r1, 0xf8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0xc8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x98
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0xe0(r31)
     addi r3, r1, 0xf8
     addi r4, r4, 0x10
@@ -778,7 +778,7 @@ asm void fn_800E6058(...) {
     mr r5, r3
     mr r4, r31
     addi r3, r1, 0x7c
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x58
     li r4, -0x1
     bl fn_800C9A60
@@ -798,7 +798,7 @@ asm void fn_800E6058(...) {
     mr r5, r3
     mr r4, r31
     addi r3, r1, 0x70
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x4c
     li r4, -0x1
     bl fn_800C9A60
@@ -818,7 +818,7 @@ asm void fn_800E6058(...) {
     mr r5, r3
     mr r4, r31
     addi r3, r1, 0x64
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x40
     li r4, -0x1
     bl fn_800C9A60
@@ -840,7 +840,7 @@ asm void fn_800E6058(...) {
     addi r4, r1, 0x7c
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     li r0, 0x0
     lis r3, lbl_802720E0@ha
     stw r0, 0xcc(r28)
@@ -889,7 +889,7 @@ asm void fn_800E6058(...) {
     cmpwi r3, 0x0
     beq LE6320
     addi r3, r1, 0x70
-    bl fn_800C93EC
+    bl GetStringData
     lbz r5, 0xd1(r28)
     mr r4, r3
     lfs f1, lbl_80369F58(r0)
@@ -1002,7 +1002,7 @@ asm void fn_800E6418(...) {
     stw r0, 0xf8(r29)
     stw r0, 0xfc(r29)
     stw r30, 0xac(r29)
-    bl fn_800C9758
+    bl CopyStringRange
     lis r3, lbl_802720E0@ha
     addi r3, r3, lbl_802720E0@l
     addi r3, r3, 0x5
@@ -1012,7 +1012,7 @@ asm void fn_800E6418(...) {
     addi r4, r4, lbl_802720E0@l
     addi r3, r29, 0xbc
     addi r4, r4, 0x5
-    bl fn_800C96F8
+    bl SetString
     mr r3, r30
     mr r4, r31
     bl fn_800E8008
@@ -1462,7 +1462,7 @@ asm void fn_800E6554(...) {
     cmplw r4, r24
     bgt LE6af8
     mulli r3, r24, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r23, r3
     bne LE6b48
     lis r4, __files@ha
@@ -1741,7 +1741,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE6f28
     li r3, 0x78
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE6f20
     mr r4, r30
@@ -1768,7 +1768,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE6f88
     li r3, 0x48
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE6f80
     mr r4, r30
@@ -1794,7 +1794,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE6fe8
     li r3, 0x78
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE6fe0
     mr r4, r30
@@ -1820,7 +1820,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7048
     li r3, 0x2b8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7040
     mr r4, r30
@@ -1846,7 +1846,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE70a8
     li r3, 0x7c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE70a0
     mr r4, r30
@@ -1872,7 +1872,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7108
     li r3, 0x68
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7100
     mr r4, r30
@@ -1898,7 +1898,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7168
     li r3, 0x118
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7160
     mr r4, r30
@@ -1924,7 +1924,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE71c8
     li r3, 0x70
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE71c0
     mr r4, r30
@@ -1950,7 +1950,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7228
     li r3, 0x7c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7220
     mr r4, r30
@@ -1976,7 +1976,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7288
     li r3, 0xac
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7280
     mr r4, r30
@@ -2002,7 +2002,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE72e8
     li r3, 0xc0
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE72e0
     mr r4, r30
@@ -2028,7 +2028,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7348
     li r3, 0xc0
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7340
     mr r4, r30
@@ -2054,7 +2054,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE73a8
     li r3, 0xbc
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE73a0
     mr r4, r30
@@ -2080,7 +2080,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7408
     li r3, 0x11c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7400
     mr r4, r30
@@ -2106,7 +2106,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7468
     li r3, 0xb8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7460
     mr r4, r30
@@ -2132,7 +2132,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE74c8
     li r3, 0x100
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE74c0
     mr r4, r30
@@ -2158,7 +2158,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7528
     li r3, 0x98
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7520
     mr r4, r30
@@ -2184,7 +2184,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7588
     li r3, 0x54
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7580
     mr r4, r30
@@ -2210,7 +2210,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE75e8
     li r3, 0x18c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE75e0
     mr r4, r30
@@ -2236,7 +2236,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE7648
     li r3, 0x150
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE7640
     mr r4, r30
@@ -2262,7 +2262,7 @@ asm void fn_800E6E5C(...) {
     cmpwi r3, 0x0
     bne LE76a4
     li r3, 0xa0
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LE76a0
     mr r4, r30

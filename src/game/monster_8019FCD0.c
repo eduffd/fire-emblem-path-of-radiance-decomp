@@ -1,5 +1,5 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_80013864(...);
 extern void fn_80016180(...);
@@ -10,7 +10,7 @@ extern void fn_80018ADC(...);
 extern void fn_800193CC(...);
 extern void fn_8002297C(...);
 extern void fn_8003BE50(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80040DA4(...);
 extern void fn_8004496C(...);
 extern void fn_80045B9C(...);
@@ -92,7 +92,7 @@ asm void fn_8019FD40(...) {
     stw r28, 0x30(r1)
     mr r28, r3
     addi r3, r7, lbl_80296F90@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L9FD88
     lwz r0, 0x3c(r3)
@@ -372,7 +372,7 @@ asm void fn_801A0100(...) {
     stb r4, 0x1(r6)
     stb r3, 0x2(r6)
     stb r0, 0x3(r6)
-    bl fn_80040844
+    bl GetBMap
     bl fn_80045C68
     bl fn_80013864
     lwz r0, 0x14(r1)
@@ -403,7 +403,7 @@ asm void fn_801A016C(...) {
     stb r4, 0x1(r6)
     stb r3, 0x2(r6)
     stb r0, 0x3(r6)
-    bl fn_80040844
+    bl GetBMap
     bl fn_80045C68
     bl fn_80013864
     lwz r0, 0x14(r1)
@@ -419,7 +419,7 @@ asm void fn_801A01D8(...) {
     mflr r0
     stw r0, 0x14(r1)
     stb r3, lbl_8036728A(r0)
-    bl fn_80040844
+    bl GetBMap
     bl fn_80040DA4
     bl fn_80013864
     lwz r0, 0x14(r1)
@@ -443,7 +443,7 @@ asm void fn_801A0208(...) {
     lwz r0, 0x8(r1)
     stw r0, 0xc(r1)
     bl fn_80048A3C
-    bl fn_80040844
+    bl GetBMap
     bl fn_80045B9C
     bl fn_80013864
     lwz r0, 0x14(r1)
@@ -462,7 +462,7 @@ asm void fn_801A0258(...) {
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
     bl fn_8002297C
-    bl fn_80040844
+    bl GetBMap
     bl fn_80040DA4
     bl fn_80016180
     bl fn_80013864
@@ -482,7 +482,7 @@ asm void fn_801A0298(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_80296F90@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LA02C4
     b LA0310
@@ -514,7 +514,7 @@ asm void fn_801A0298(...) {
     lwz r0, lbl_80367110(r0)
     rlwinm r0, r0, 0, 20, 18
     stw r0, lbl_80367110(r0)
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_8004496C
     b LA035C
@@ -524,7 +524,7 @@ asm void fn_801A0298(...) {
     lwz r0, lbl_80367110(r0)
     ori r0, r0, 0x1000
     stw r0, lbl_80367110(r0)
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x0
     bl fn_8004496C
     LA035C:
@@ -688,7 +688,7 @@ asm void fn_801A0434(...) {
     LA0574:
     lis r3, lbl_80296FA8@ha
     addi r3, r3, lbl_80296FA8@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LA058C
     b LA05AC

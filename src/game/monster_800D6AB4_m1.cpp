@@ -1,4 +1,4 @@
-extern int fn_800C42D8(void* arg0);
+extern int HeapAlloc(void* arg0);
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
 extern void* memcpy(void* arg0, void* arg1, int arg2);
@@ -24,7 +24,7 @@ struct Buf {
         if (p != e) {
             len = e - p;
             cap = (len + 3) - (len & 3);
-            newbuf = (int)fn_800C42D8((void*)(cap + 1));
+            newbuf = (int)HeapAlloc((void*)(cap + 1));
             if (newbuf == 0) {
                 fprintf((char*)__files + 0xa0, lbl_802704F8 + 0x999);
                 fn_8022CF78();

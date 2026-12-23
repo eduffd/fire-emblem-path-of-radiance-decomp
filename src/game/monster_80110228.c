@@ -2,24 +2,24 @@
 extern void fn_80007124(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_800C42D8(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void HeapAlloc(...);
 extern void fn_800C8CB4(...);
 extern void fn_800C8D58(...);
 extern void fn_800C8DCC(...);
 extern void fn_800C8EFC(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800CB90C(...);
@@ -190,7 +190,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x294
     addi r4, r4, 0x1d
-    bl fn_800C96F8
+    bl SetString
     b L8011047C
     L80110414:
     lis r3, lbl_80273DF8@ha
@@ -202,7 +202,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x294
     addi r4, r4, 0x2d
-    bl fn_800C96F8
+    bl SetString
     b L8011047C
     L80110440:
     lis r3, lbl_80273DF8@ha
@@ -214,7 +214,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x294
     addi r4, r4, 0x3e
-    bl fn_800C96F8
+    bl SetString
     b L8011047C
     L8011046C:
     addi r3, r1, 0x294
@@ -257,7 +257,7 @@ asm void fn_80110228(...) {
     stfs f2, 0x204(r1)
     stfs f1, 0x20c(r1)
     stfs f0, 0x208(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L80110590
     mr r4, r31
@@ -351,7 +351,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x288
     addi r4, r4, 0x55
-    bl fn_800C96F8
+    bl SetString
     b L801106D8
     L80110670:
     lis r3, lbl_80273DF8@ha
@@ -363,7 +363,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x288
     addi r4, r4, 0x66
-    bl fn_800C96F8
+    bl SetString
     b L801106D8
     L8011069C:
     lis r3, lbl_80273DF8@ha
@@ -375,7 +375,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x288
     addi r4, r4, 0x77
-    bl fn_800C96F8
+    bl SetString
     b L801106D8
     L801106C8:
     addi r3, r1, 0x288
@@ -418,7 +418,7 @@ asm void fn_80110228(...) {
     stfs f2, 0x1bc(r1)
     stfs f1, 0x1c4(r1)
     stfs f0, 0x1c0(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L801107EC
     mr r4, r31
@@ -520,7 +520,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x27c
     addi r4, r4, 0x88
-    bl fn_800C96F8
+    bl SetString
     b L80110950
     L801108E8:
     lis r3, lbl_80273DF8@ha
@@ -532,7 +532,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x27c
     addi r4, r4, 0x99
-    bl fn_800C96F8
+    bl SetString
     b L80110950
     L80110914:
     lis r3, lbl_80273DF8@ha
@@ -544,7 +544,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x27c
     addi r4, r4, 0xaa
-    bl fn_800C96F8
+    bl SetString
     b L80110950
     L80110940:
     addi r3, r1, 0x27c
@@ -587,7 +587,7 @@ asm void fn_80110228(...) {
     stfs f2, 0x174(r1)
     stfs f1, 0x17c(r1)
     stfs f0, 0x178(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L80110A64
     mr r4, r31
@@ -681,7 +681,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x270
     addi r4, r4, 0xbb
-    bl fn_800C96F8
+    bl SetString
     b L80110BAC
     L80110B44:
     lis r3, lbl_80273DF8@ha
@@ -693,7 +693,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x270
     addi r4, r4, 0xcc
-    bl fn_800C96F8
+    bl SetString
     b L80110BAC
     L80110B70:
     lis r3, lbl_80273DF8@ha
@@ -705,7 +705,7 @@ asm void fn_80110228(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x270
     addi r4, r4, 0xdd
-    bl fn_800C96F8
+    bl SetString
     b L80110BAC
     L80110B9C:
     addi r3, r1, 0x270
@@ -748,7 +748,7 @@ asm void fn_80110228(...) {
     stfs f2, 0x12c(r1)
     stfs f1, 0x134(r1)
     stfs f0, 0x130(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L80110CC0
     mr r4, r31
@@ -1261,7 +1261,7 @@ asm void fn_80110228(...) {
     addi r4, r1, 0x258
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x258
     li r4, -0x1
     bl fn_800C9A60
@@ -1338,7 +1338,7 @@ asm void fn_80110228(...) {
     L801114FC:
     li r29, 0x0
     li r3, 0xc8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L80111590
     mr r4, r31
@@ -1428,7 +1428,7 @@ asm void fn_80110228(...) {
     L80111654:
     li r29, 0x0
     li r3, 0xc8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L801116E8
     mr r4, r31
@@ -1600,7 +1600,7 @@ asm void fn_80111740(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x54
     addi r4, r4, 0x122
-    bl fn_800C96F8
+    bl SetString
     b L80111954
     L801118EC:
     lis r3, lbl_80273DF8@ha
@@ -1612,7 +1612,7 @@ asm void fn_80111740(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x54
     addi r4, r4, 0x133
-    bl fn_800C96F8
+    bl SetString
     b L80111954
     L80111918:
     lis r3, lbl_80273DF8@ha
@@ -1624,7 +1624,7 @@ asm void fn_80111740(...) {
     addi r4, r4, lbl_80273DF8@l
     addi r3, r1, 0x54
     addi r4, r4, 0x144
-    bl fn_800C96F8
+    bl SetString
     b L80111954
     L80111944:
     addi r3, r1, 0x54
@@ -1667,7 +1667,7 @@ asm void fn_80111740(...) {
     stfs f2, 0xc(r1)
     stfs f1, 0x14(r1)
     stfs f0, 0x10(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L80111A68
     mr r4, r31
@@ -1783,7 +1783,7 @@ asm void fn_80111AE8(...) {
     stfs f2, 0x48(r1)
     stfs f1, 0x50(r1)
     stfs f0, 0x4c(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r28, r3
     beq L80111C18
     mr r4, r29
@@ -2543,18 +2543,18 @@ asm void fn_801126A4(...) {
     mr r30, r4
     stw r29, 0xb4(r1)
     mr r29, r3
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A184(r0)
     lfs f4, lbl_8036A18C(r0)
     fmr f2, f1
     fmr f3, f1
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     addi r3, r29, 0xbc
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_80273DF8@ha
     mr r5, r3
     addi r4, r4, lbl_80273DF8@l
@@ -2563,7 +2563,7 @@ asm void fn_801126A4(...) {
     crxor 6, 6, 6
     bl sprintf
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, 0x4330
     xoris r4, r30, 0x8000
     xoris r0, r31, 0x8000
@@ -2576,7 +2576,7 @@ asm void fn_801126A4(...) {
     stw r3, 0x90(r1)
     lfd f0, 0x90(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     addi r3, r1, 0x8
     bl fn_80007124
     lfs f1, lbl_8036A190(r0)
@@ -2586,7 +2586,7 @@ asm void fn_801126A4(...) {
     li r5, 0xff
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r3, 0xdc(r29)
     addi r4, r29, 0xbc
     bl fn_800DDB94
@@ -2598,7 +2598,7 @@ asm void fn_801126A4(...) {
     crxor 6, 6, 6
     bl sprintf
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     addi r0, r31, 0x10
     lis r3, 0x4330
     xoris r4, r30, 0x8000
@@ -2612,7 +2612,7 @@ asm void fn_801126A4(...) {
     stw r3, 0xa0(r1)
     lfd f0, 0xa0(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     addi r3, r1, 0x8
     bl fn_80007124
     lfs f1, lbl_8036A190(r0)
@@ -2622,7 +2622,7 @@ asm void fn_801126A4(...) {
     li r5, 0xff
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0xc4(r1)
     lwz r31, 0xbc(r1)
     lwz r30, 0xb8(r1)
@@ -2651,7 +2651,7 @@ asm void fn_80112824(...) {
     stw r0, 0x124(r1)
     stw r0, 0x12c(r1)
     stw r0, 0x128(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L801128A4
     lis r4, lbl_80273DF8@ha
@@ -2700,7 +2700,7 @@ asm void fn_80112824(...) {
     addi r4, r1, 0x100
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x100
     li r4, -0x1
     bl fn_800C9A60
@@ -2712,7 +2712,7 @@ asm void fn_80112824(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r1, 0x124
-    bl fn_800C96F8
+    bl SetString
     addi r3, r30, 0x1bc
     addi r4, r1, 0x130
     bl fn_800D59CC
@@ -2720,7 +2720,7 @@ asm void fn_80112824(...) {
     addi r4, r1, 0x124
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r27, r27, 0x1
     L80112978:
     cmpw r27, r28

@@ -1,5 +1,5 @@
 extern unsigned int strlen(const char* arg0);
-extern void fn_800C96F8(void* arg0, void* arg1, int arg2);
+extern void SetString(void* arg0, void* arg1, int arg2);
 extern void fn_800C9B6C(void* arg0, void* arg1);
 extern void fn_800C9A60(void* arg0, short arg1);
 
@@ -19,7 +19,7 @@ void fn_800C8CB4(void* arg0, void* arg1) {
     } else {
         name = 0;
     }
-    fn_800C96F8(&buf, name, strlen(name));
+    SetString(&buf, name, strlen(name));
     fn_800C9B6C(arg0, &buf);
     fn_800C9A60(&buf, -1);
 }

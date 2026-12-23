@@ -2,7 +2,7 @@
 extern void fprintf(...);
 
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80145124(...);
 extern void fn_8022CF78(...);
 
@@ -105,7 +105,7 @@ asm void fn_80144EAC(...) {
     mr r27, r6
     addi r28, r31, 0x4
     li r3, 0x10
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     bne L80144F04
     lis r4, __files@ha

@@ -3,14 +3,14 @@ extern float lbl_803693C0;
 extern float lbl_803693D4;
 
 extern void* fn_8006EDD8(void* arg0, int arg1);
-extern void fn_8000A258(void);
+extern void Prim2DBeginStateSetup(void);
 extern void fn_80009EB0(void* arg0, int arg1, unsigned char arg2, int arg3);
-extern void fn_8000A248(void);
-extern void fn_80007898(int arg0);
-extern void fn_80007838(float arg0, float arg1, float arg2, float arg3);
-extern void fn_80007818(float arg0, float arg1, float arg2, float arg3);
-extern void fn_800076AC(unsigned char arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
-extern void fn_80007884(void);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int arg0);
+extern void Prim2DSetVertex0(float arg0, float arg1, float arg2, float arg3);
+extern void Prim2DSetVertex1(float arg0, float arg1, float arg2, float arg3);
+extern void Prim2DSetColor(unsigned char arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3);
+extern void Prim2DIncrementPrimCount(void);
 
 void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
     unsigned long long p8;
@@ -96,15 +96,15 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
         subf r0, r30, r28
         extsh r28, r0
     L1C4_2DC:
-        bl fn_8000A258
+        bl Prim2DBeginStateSetup
         lwz r3, 0x30(r24)
         mr r4, r26
         lbz r5, 0x40(r24)
         li r6, 0x11
         bl fn_80009EB0
-        bl fn_8000A248
+        bl Prim2DEndStateSetup
         li r3, 0x1
-        bl fn_80007898
+        bl Prim2DAddPrimitive
         lhz r0, 0x46(r24)
         clrlwi. r0, r0, 31
         beq L1C4_3E0
@@ -127,7 +127,7 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
         stw r4, p3(r1)
         lfd f0, p3(r1)
         fsubs f3, f0, f3
-        bl fn_80007838
+        bl Prim2DSetVertex0
         extsh r0, r28
         lis r5, 0x4330
         xoris r3, r29, 0x8000
@@ -159,7 +159,7 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
         lfd f0, p8(r1)
         fmadds f2, f4, f6, f2
         fsubs f4, f0, f5
-        bl fn_80007818
+        bl Prim2DSetVertex1
         b L1C4_4AC
     L1C4_3E0:
         extsh r0, r28
@@ -177,7 +177,7 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
         stw r3, p7(r1)
         lfd f0, p7(r1)
         fsubs f2, f0, f2
-        bl fn_80007838
+        bl Prim2DSetVertex0
         extsh r0, r28
         lis r5, 0x4330
         xoris r6, r30, 0x8000
@@ -212,14 +212,14 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
         stw r5, p1(r1)
         lfd f0, p1(r1)
         fsubs f4, f0, f4
-        bl fn_80007818
+        bl Prim2DSetVertex1
     L1C4_4AC:
         mr r3, r31
         mr r4, r31
         mr r5, r31
         clrlwi r6, r25, 24
-        bl fn_800076AC
-        bl fn_80007884
+        bl Prim2DSetColor
+        bl Prim2DIncrementPrimCount
     L1C4_end:
     }
 }
@@ -250,15 +250,15 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         srawi r0, r26, 1
         subf r30, r0, r22
         subf r29, r27, r23
-        bl fn_8000A258
+        bl Prim2DBeginStateSetup
         lwz r3, 0x30(r25)
         li r4, 0x0
         lbz r5, 0x40(r25)
         li r6, 0x11
         bl fn_80009EB0
-        bl fn_8000A248
+        bl Prim2DEndStateSetup
         li r3, 0x1
-        bl fn_80007898
+        bl Prim2DAddPrimitive
         lhz r0, 0x46(r25)
         clrlwi. r0, r0, 31
         beq L4D8_61C
@@ -280,7 +280,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         stw r4, p3(r1)
         lfd f0, p3(r1)
         fsubs f3, f0, f3
-        bl fn_80007838
+        bl Prim2DSetVertex0
         lis r5, 0x4330
         xoris r3, r27, 0x8000
         xoris r6, r26, 0x8000
@@ -311,7 +311,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         lfd f0, p8(r1)
         fmadds f2, f4, f6, f2
         fsubs f4, f0, f5
-        bl fn_80007818
+        bl Prim2DSetVertex1
         b L4D8_6E0
     L4D8_61C:
         lis r3, 0x4330
@@ -328,7 +328,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         stw r3, p7(r1)
         lfd f0, p7(r1)
         fsubs f2, f0, f2
-        bl fn_80007838
+        bl Prim2DSetVertex0
         lis r5, 0x4330
         xoris r6, r26, 0x8000
         xoris r3, r27, 0x8000
@@ -362,14 +362,14 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         stw r5, p1(r1)
         lfd f0, p1(r1)
         fsubs f4, f0, f4
-        bl fn_80007818
+        bl Prim2DSetVertex1
     L4D8_6E0:
         mr r3, r31
         mr r4, r31
         mr r5, r31
         clrlwi r6, r24, 24
-        bl fn_800076AC
-        bl fn_80007884
+        bl Prim2DSetColor
+        bl Prim2DIncrementPrimCount
         lwz r4, 0x34(r25)
         lhz r0, 0x18(r4)
         rlwinm. r0, r0, 0, 30, 30
@@ -400,15 +400,15 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         beq L4D8_764
         subf r28, r29, r28
     L4D8_764:
-        bl fn_8000A258
+        bl Prim2DBeginStateSetup
         lwz r3, 0x30(r25)
         mr r4, r21
         lbz r5, 0x40(r25)
         li r6, 0x11
         bl fn_80009EB0
-        bl fn_8000A248
+        bl Prim2DEndStateSetup
         li r3, 0x1
-        bl fn_80007898
+        bl Prim2DAddPrimitive
         lhz r0, 0x46(r25)
         clrlwi. r0, r0, 31
         beq L4D8_860
@@ -430,7 +430,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         stw r4, p6(r1)
         lfd f0, p6(r1)
         fsubs f3, f0, f3
-        bl fn_80007838
+        bl Prim2DSetVertex0
         lis r5, 0x4330
         xoris r3, r30, 0x8000
         xoris r6, r29, 0x8000
@@ -461,7 +461,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         lfd f0, p1(r1)
         fmadds f2, f4, f6, f2
         fsubs f4, f0, f5
-        bl fn_80007818
+        bl Prim2DSetVertex1
         b L4D8_924
     L4D8_860:
         lis r3, 0x4330
@@ -478,7 +478,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         stw r3, p7(r1)
         lfd f0, p7(r1)
         fsubs f2, f0, f2
-        bl fn_80007838
+        bl Prim2DSetVertex0
         lis r5, 0x4330
         xoris r6, r29, 0x8000
         xoris r3, r30, 0x8000
@@ -512,14 +512,14 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         stw r5, p1(r1)
         lfd f0, p1(r1)
         fsubs f4, f0, f4
-        bl fn_80007818
+        bl Prim2DSetVertex1
     L4D8_924:
         mr r3, r31
         mr r4, r31
         mr r5, r31
         clrlwi r6, r24, 24
-        bl fn_800076AC
-        bl fn_80007884
+        bl Prim2DSetColor
+        bl Prim2DIncrementPrimCount
     L4D8_93C:
         lwz r3, 0x34(r25)
         lhz r0, 0x18(r3)

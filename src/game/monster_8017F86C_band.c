@@ -29,15 +29,15 @@ extern void* fn_8006D948(char* arg0);
 extern void fn_80059208(void* arg0, int arg1);
 extern void fn_8005C8B4(char* arg0);
 extern void fn_8009822C(void* arg0, void* arg1);
-extern void fn_8000A258(void);
-extern void fn_80009D74(float arg0, float arg1, float arg2, float arg3);
-extern void fn_80009F90(void* arg0, int arg1, int arg2);
-extern void fn_80009B8C(unsigned char arg0);
-extern void fn_8000A248(void);
-extern void fn_80007898(int arg0);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetStateTransform(float arg0, float arg1, float arg2, float arg3);
+extern void Prim2DLoadTexture(void* arg0, int arg1, int arg2);
+extern void Prim2DSetAlphaScale(unsigned char arg0);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int arg0);
 extern void fn_8000770C(float arg0, float arg1, float arg2, float arg3, float arg4, float arg5);
-extern void fn_800075D8(void);
-extern void fn_80007884(void);
+extern void Prim2DCompleteQuad(void);
+extern void Prim2DIncrementPrimCount(void);
 extern void fn_80009B28(void);
 
 extern char lbl_802788B8[];
@@ -68,15 +68,15 @@ void fn_8017F8EC(S* arg0) {
     V3 pos;
     fn_8009822C(&pos, arg0->f30);
     out = pos;
-    fn_8000A258();
-    fn_80009D74(out.x, out.y + arg0->f38, lbl_8036AC7C, lbl_8036AC48);
-    fn_80009F90(arg0->f34, 0x9, 0x11);
-    fn_80009B8C((unsigned char)arg0->f40);
-    fn_8000A248();
-    fn_80007898(1);
+    Prim2DBeginStateSetup();
+    Prim2DSetStateTransform(out.x, out.y + arg0->f38, lbl_8036AC7C, lbl_8036AC48);
+    Prim2DLoadTexture(arg0->f34, 0x9, 0x11);
+    Prim2DSetAlphaScale((unsigned char)arg0->f40);
+    Prim2DEndStateSetup();
+    Prim2DAddPrimitive(1);
     fn_8000770C(lbl_8036AC98, lbl_8036AC30, lbl_8036AC30, lbl_8036AC30, lbl_8036AC9C, lbl_8036AC74);
-    fn_800075D8();
-    fn_80007884();
+    Prim2DCompleteQuad();
+    Prim2DIncrementPrimCount();
     fn_80009B28();
 }
 

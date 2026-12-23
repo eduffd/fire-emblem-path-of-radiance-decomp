@@ -16,7 +16,7 @@ extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
 extern void fn_8003FCCC(...);
 extern void fn_8009339C(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_80100D18(...);
 extern void fn_80105BC0(...);
@@ -661,7 +661,7 @@ asm void fn_800FC6B0(...) {
     cmpw r16, r0
     ble LFc734
     mr r3, r30
-    bl fn_800C4588
+    bl HeapFree
     lmw r16, 0x10(r1)
     lwz r0, 0x54(r1)
     mtlr r0
@@ -1242,7 +1242,7 @@ asm void fn_800FCF74(...) {
     bne LFd0dc
     LFd748:
     mr r3, r26
-    bl fn_800C4588
+    bl HeapFree
     stw r24, lbl_80367908(r0)
     lwz r0, 0x0(r24)
     cntlzw r0, r0

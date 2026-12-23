@@ -6,22 +6,22 @@
    clrrwi-1 shape), takes fn_8003D60C(node, 0) + fn_80050C90(node),
    and bumps the counter. If count > 0, the fn_801A16E8 K=2 tail
    verbatim: the ternary + static-inline initp lazy init feeding
-   fn_80105F0C(arg0, p, 2), then the fresh fn_8000C0C0(lbl_80296FA8)
+   fn_80105F0C(arg0, p, 2), then the fresh FindProcInstance(lbl_80296FA8)
    re-query gating the short-circuit `ok || fn_80183974()` whose
-   body is fn_80013864() + fn_8000CAA0(lbl_80296FCC, fn_800C0658());
+   body is fn_80013864() + CreateProcChild(lbl_80296FCC, fn_800C0658());
    return 1. */
 
 extern int fn_80106BCC(void*);
 extern void fn_8003D60C(void*, int);
 extern void fn_80050C90(void*);
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
 extern int fn_80105F0C(void*, void*, int);
 extern unsigned char fn_80183974(void);
 extern void fn_80013864(void);
-extern void fn_8000CAA0(void*, int);
+extern void CreateProcChild(void*, int);
 extern unsigned char lbl_802CA264[];
 extern unsigned char lbl_80296FA8[];
 extern unsigned char lbl_80296FCC[];
@@ -58,13 +58,13 @@ int fn_801A14D8(void* arg0) {
         node = next;
     }
     if (count > 0) {
-        p = fn_8000C0C0(lbl_80296FA8);
+        p = FindProcInstance(lbl_80296FA8);
         p = p != 0 ? p : initp();
         fn_80105F0C(arg0, p, 2);
-        ok = fn_8000C0C0(lbl_80296FA8) != 0;
+        ok = FindProcInstance(lbl_80296FA8) != 0;
         if (ok || fn_80183974()) {
             fn_80013864();
-            fn_8000CAA0(lbl_80296FCC, fn_800C0658());
+            CreateProcChild(lbl_80296FCC, fn_800C0658());
         }
     }
     return 1;

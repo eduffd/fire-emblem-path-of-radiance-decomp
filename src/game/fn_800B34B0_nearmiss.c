@@ -7,7 +7,7 @@ extern void* fn_800B4A84(void*, int, int);
 extern unsigned int fn_800B49C8(void*);
 extern void* fn_800C4638(int, char*, int);
 extern int fn_800B4A14(void*, void*, int, int);
-extern void fn_800C4588(void*);
+extern void HeapFree(void*);
 extern void fn_800B49D0(void*);
 extern void fn_800062EC(void*, void*, int);
 extern unsigned int OSGetResetCode(void);
@@ -24,7 +24,7 @@ extern int fn_800B3F8C(int, unsigned int);
    v3 confirmed laws (3 variants + 14 probe compiles in .verify/probe-34b0,
    exact game cflags):
    (1) release sharing = goto-store: "} else if (fn_800B4A14(...) <= 0) {
-       fn_800C4588(buf); buf = 0; goto store; } fn_800B49D0(ptr); store:"
+       HeapFree(buf); buf = 0; goto store; } fn_800B49D0(ptr); store:"
        reproduces the DOL's single release block + b/bgt orientation exactly
        (the two-site v2 shape never tail-merges under mwcc 2.7).
    (2) g2/cnt hoist per the v2 hypothesis: g2 = fresh lbl_80317338 take after
@@ -77,7 +77,7 @@ int fn_800B34B0(unsigned char* arg0)
                     fn_800062EC(buf, (char*)0x81200000 - aligned, aligned);
                     DCFlushRange(buf, aligned);
                 } else if (fn_800B4A14(ptr, buf, aligned, 0) <= 0) {
-                    fn_800C4588(buf);
+                    HeapFree(buf);
                     buf = 0;
                     goto store;
                 }
@@ -113,7 +113,7 @@ store:
             }
         }
     }
-    if (lbl_80367814 != 0) fn_800C4588(lbl_80367814);
+    if (lbl_80367814 != 0) HeapFree(lbl_80367814);
     cnt[*(unsigned int*)(g + 0xe0)] = 0;
     return 1;
 }

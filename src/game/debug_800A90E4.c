@@ -1,17 +1,17 @@
 
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
-extern void fn_8001003C(...);
+extern void DrawFormattedText(...);
 extern void fn_80024398(...);
 extern void fn_8005BCD0(...);
 extern void fn_8005C7C8(...);
 extern void fn_8005C84C(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_80109180(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_801481CC(...);
 extern void fn_8017A764(...);
 extern void fn_8017A950(...);
@@ -48,7 +48,7 @@ asm void fn_800A90E4(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026E470@l
     addi r3, r3, 0x82
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r31
     bl fn_8000C188
     L09130:
@@ -97,16 +97,16 @@ asm void fn_800A9174(...) {
     addi r3, r1, 0x8
     bl fn_8017A950
     mr r31, r3
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80369BA8(r0)
     lfs f3, lbl_80369C0C(r0)
     fmr f2, f1
     lfs f4, lbl_80369BB0(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x3
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lis r3, lbl_8026E470@ha
     lfs f1, lbl_80369BB0(r0)
     addi r3, r3, lbl_8026E470@l
@@ -120,7 +120,7 @@ asm void fn_800A9174(...) {
     li r6, 0x0
     li r7, 0x1
     creqv 6, 6, 6
-    bl fn_8001003C
+    bl DrawFormattedText
     lis r3, lbl_802842B8@ha
     lbz r0, 0x14(r1)
     addi r4, r3, lbl_802842B8@l
@@ -131,7 +131,7 @@ asm void fn_800A9174(...) {
     stw r3, 0x18(r1)
     beq L0925c
     lwz r3, 0x8(r1)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x8(r1)
     stb r0, 0x14(r1)

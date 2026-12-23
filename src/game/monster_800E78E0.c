@@ -1,5 +1,5 @@
 
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void fn_800C9A60(...);
 extern void fn_800DF5E0(...);
@@ -173,7 +173,7 @@ asm void fn_800E7AD4(...) {
     stw r28, 0x10(r1)
     mr r28, r3
     mr r3, r4
-    bl fn_800C93EC
+    bl GetStringData
     lwz r12, 0x10(r28)
     lis r4, lbl_80272230@ha
     addi r4, r4, lbl_80272230@l

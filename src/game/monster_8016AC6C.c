@@ -1,6 +1,6 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000E0E4(...);
 extern void fn_80176888(...);
 extern void fn_801E3620(...);
@@ -84,7 +84,7 @@ asm void fn_8016ACA8(...) {
     L6AD70:
     lis r3, lbl_80293D8C@ha
     addi r3, r3, lbl_80293D8C@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     stw r31, 0x50(r3)
     li r4, 0xb
     bl fn_8000C070

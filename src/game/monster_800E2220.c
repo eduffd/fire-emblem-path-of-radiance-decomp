@@ -1,6 +1,6 @@
 
 extern void fn_800C8DCC(...);
-extern void fn_800C96F8(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800E2CF4(...);
@@ -149,7 +149,7 @@ asm void fn_800E2370(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r29, 0x54
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x5c
     li r4, -0x1
     bl fn_800C9A60

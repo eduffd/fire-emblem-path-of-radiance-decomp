@@ -33,13 +33,13 @@ extern void fn_800C2930(void* arg0, void* arg1);
 extern void fn_80023DC0(void);
 extern void fn_800163F8(void);
 extern void fn_80016180(void);
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 extern void fn_80016A3C(void* arg0);
 extern void fn_800C2980(void* arg0, void* arg1);
 extern void fn_800A5D1C(char* arg0, int arg1, int arg2);
 extern void fn_800A58F0(void* arg0);
 extern void* fn_800C0658(void);
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8000C188(void* arg0);
 extern unsigned char fn_800A5C88(void);
@@ -82,12 +82,12 @@ int fn_800B7378(void) {
     fn_800C2930(&lbl_803206EC, &local);
     fn_800163F8();
     fn_80016180();
-    fn_800C4588(lbl_80367840);
+    HeapFree(lbl_80367840);
     local.f10 = &lbl_802842B8;
     lbl_80367840 = 0;
     local.f10 = &lbl_802842A4;
     if (local.xC != 0) {
-        fn_800C4588(local.f0);
+        HeapFree(local.f0);
         local.f0 = 0;
         local.xC = 0;
     }
@@ -103,12 +103,12 @@ int fn_800B7410(void) {
     fn_80023DC0();
     fn_800163F8();
     fn_80016180();
-    fn_800C4588(lbl_80367840);
+    HeapFree(lbl_80367840);
     local.f10 = &lbl_802842B8;
     lbl_80367840 = 0;
     local.f10 = &lbl_802842A4;
     if (local.xC != 0) {
-        fn_800C4588(local.f0);
+        HeapFree(local.f0);
         local.f0 = 0;
         local.xC = 0;
     }

@@ -1,14 +1,14 @@
 /* Carve of game/monster_80165258.s band 3 (pilot lane d50-pa):
-   .text 0x801658DC-0x80165B04, fns fn_801658DC (80B) + fn_8016592C (168B) +
+   .text 0x801658DC-0x80165B04, fns SetObjectText (80B) + fn_8016592C (168B) +
    fn_801659D4 (152B) + fn_80165A6C (152B), 552B byte-exact. The three
    fn_801659xX store chains reproduce the DOL's right-spanning nested re-tests:
    every guard branch folds to the same CR0 from mr. r30,r3, except after
    fn_800C9A60 where CR0 is clobbered and the guard re-compares with cmplwi.
-   fn_801658DC colors str->r31 before self->r30 (declaration order). */
+   SetObjectText colors str->r31 before self->r30 (declaration order). */
 
-extern char* fn_800C93EC(char* arg0);
+extern char* GetStringData(char* arg0);
 extern void fn_800C9A60(void* arg0, int arg1);
-extern void fn_800C96F8(void* arg0, void* arg1, int arg2);
+extern void SetString(void* arg0, void* arg1, int arg2);
 extern char* fn_8000E0E4(char* arg0);
 extern void fn_800C428C(void* arg0);
 extern unsigned int strlen(const char* arg0);
@@ -20,12 +20,12 @@ extern char lbl_80293C84[];
 extern char lbl_80292230[];
 extern char lbl_8028FDB0[];
 
-void fn_801658DC(void* arg0, char* arg1) {
+void SetObjectText(void* arg0, char* arg1) {
     char* str;
     void* self;
     str = fn_8000E0E4(arg1);
     self = arg0;
-    fn_800C96F8((char*)self + 0x3c, str, strlen(str));
+    SetString((char*)self + 0x3c, str, strlen(str));
 }
 
 void* fn_8016592C(void* arg0, int arg1) {

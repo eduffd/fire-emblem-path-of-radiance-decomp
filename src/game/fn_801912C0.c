@@ -2,16 +2,16 @@
    game/monster_801912C0.s. Head clone of the 4-fn family (fn_80191374 /
    fn_80191428 / fn_801914DC differ only in the two struct offsets:
    self->0x50/0x4C for the fn_8013FF00 arg and (self->0x68)->0x3C/0x34/
-   0x2C/0x24 for the fn_8011D79C arg). Shape: fn_8013FF94(self, -0x1000,
+   0x2C/0x24 for the fn_8011D79C arg). Shape: FindWorkValue(self, -0x1000,
    0) buffer into fn_8013FF00(self, buf); then the lbl_80367110 flag
    test (0x10 set and 0x20 clear -> v = 1, tested as (unsigned char)v
    per the row-22-family clrlwi. law) gates the lbl_80367240 field test
    (f4 & (f8 ^ f4)) & 0x60, which gates the four-call main block. */
 
-extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void fn_8013FF00(void* arg0, void* arg1);
 extern void fn_8011D79C(void*);
-extern void fn_801475FC(void*, int);
+extern void StartSoundEffect(void*, int);
 extern void fn_8000C188(void*);
 
 extern int lbl_80367110;
@@ -25,7 +25,7 @@ void fn_801912C0(void* self) {
     int f4;
     int f8;
 
-    fn_8013FF00(self, (void*)fn_8013FF94(self, -0x1000, 0));
+    fn_8013FF00(self, (void*)FindWorkValue(self, -0x1000, 0));
     flags = lbl_80367110;
     v = 0;
     if ((flags & 0x10) != 0 && (flags & 0x20) == 0) {
@@ -40,7 +40,7 @@ void fn_801912C0(void* self) {
     if ((f4 & (f8 ^ f4)) & 0x300) {
         fn_8013FF00(self, *(void**)((char*)self + 0x50));
         fn_8011D79C(*(void**)((char*)*(void**)((char*)self + 0x68) + 0x3C));
-        fn_801475FC((char*)lbl_80279DF0 + 0x4AC, 0x64);
+        StartSoundEffect((char*)lbl_80279DF0 + 0x4AC, 0x64);
         fn_8000C188(self);
     }
 }

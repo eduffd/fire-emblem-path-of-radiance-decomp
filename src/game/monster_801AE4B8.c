@@ -3,10 +3,10 @@ extern void fn_8000C188(...);
 extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_80140304(...);
-extern void fn_801475FC(...);
-extern void fn_801658DC(...);
+extern void StartSoundEffect(...);
+extern void SetObjectText(...);
 
 extern unsigned char lbl_8027BD18[];
 extern unsigned char lbl_80330708[];
@@ -226,7 +226,7 @@ asm void fn_801AE73C(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x36e
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r31
     bl fn_8000C188
     LAE7AC:
@@ -252,11 +252,11 @@ asm void fn_801AE7C0(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r31, 0x88(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAE808
     mr r4, r31
-    bl fn_801658DC
+    bl SetObjectText
     LAE808:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -280,11 +280,11 @@ asm void fn_801AE81C(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r31, 0x88(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAE864
     mr r4, r31
-    bl fn_801658DC
+    bl SetObjectText
     LAE864:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -305,7 +305,7 @@ asm void fn_801AE878(...) {
     stw r29, 0x14(r1)
     mr r29, r3
     lwz r31, 0x54(r3)
-    bl fn_8013FF94
+    bl FindWorkValue
     lis r4, lbl_80330708@ha
     mr r0, r3
     addi r4, r4, lbl_80330708@l
@@ -343,7 +343,7 @@ asm void fn_801AE908(...) {
     stw r31, 0xc(r1)
     stw r30, 0x8(r1)
     lwz r31, 0x54(r3)
-    bl fn_8013FF94
+    bl FindWorkValue
     lis r4, lbl_80330708@ha
     mr r0, r3
     addi r4, r4, lbl_80330708@l

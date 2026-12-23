@@ -4,26 +4,26 @@
    literal; the grant path (spend data_8036A868.c, this TU takes .sdata2
    0x8036A868-0x8036A870) needs the sibling .s readers' label kept alive. */
 
-extern void fn_8000A258(void);
-extern void fn_8000A174(int, int);
-extern void fn_8000A248(void);
-extern void fn_80007898(int);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int);
 extern void fn_80007790(float, float, float, float);
-extern void fn_80007668(void*);
-extern void fn_80007884(void);
+extern void Prim2DCopyColor(void*);
+extern void Prim2DIncrementPrimCount(void);
 
 extern const float lbl_8036A870;
 
 void fn_80161AA8(short p1, short p2, short p3, short p4, int p5, void* p6) {
     int tmp;
 
-    fn_8000A258();
-    fn_8000A174(0, (p5 | 2) & 0xFFFF);
-    fn_8000A248();
-    fn_80007898(4);
+    Prim2DBeginStateSetup();
+    Prim2DSetTextureObject(0, (p5 | 2) & 0xFFFF);
+    Prim2DEndStateSetup();
+    Prim2DAddPrimitive(4);
     fn_80007790(lbl_8036A870 + (float)p1, lbl_8036A870 + (float)p2,
                 lbl_8036A870 + (float)p3, lbl_8036A870 + (float)p4);
     tmp = *(int*)p6;
-    fn_80007668(&tmp);
-    fn_80007884();
+    Prim2DCopyColor(&tmp);
+    Prim2DIncrementPrimCount();
 }

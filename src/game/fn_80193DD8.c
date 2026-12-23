@@ -1,11 +1,11 @@
 /* fn_80193DD8 (128B, .text 0x80193DD8-0x80193E58) carved from
    game/monster_80193DD8.s (single-block tail of the monster_801912C0 re-
    split; claim renamed .s->.c per the slice refusal). NULL arg0 selects
-   fn_8000CAF0, non-NULL fn_8000CAA0, both over lbl_802965C0; a non-NULL
+   fn_8000CAF0, non-NULL CreateProcChild, both over lbl_802965C0; a non-NULL
    result gets fn_801403F0, field 0x40 zeroed, field 0x44 = &lbl_80296674,
    and is returned. */
 
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern void* fn_8000CAF0(void*, void*);
 extern void fn_801403F0(void*);
 
@@ -16,7 +16,7 @@ void* fn_80193DD8(void* arg0) {
     void* result;
 
     if (arg0 != 0) {
-        result = fn_8000CAA0(lbl_802965C0, arg0);
+        result = CreateProcChild(lbl_802965C0, arg0);
     } else {
         result = fn_8000CAF0(lbl_802965C0, arg0);
     }

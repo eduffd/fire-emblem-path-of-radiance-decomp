@@ -1,7 +1,7 @@
 
 extern void fn_800067BC(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern int lbl_80367110;
 extern float lbl_8036AA34;
 extern float lbl_8036AA38;
@@ -107,7 +107,7 @@ asm void fn_8016B800(...) {
     mr r3, r31
     bl fn_8000C188
     lwz r3, 0x60(r31)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L6B9D8
     L6B96C:
     lha r4, 0x36(r31)
@@ -136,7 +136,7 @@ asm void fn_8016B800(...) {
     mr r3, r31
     bl fn_8000C188
     lwz r3, 0x60(r31)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L6B9D8:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

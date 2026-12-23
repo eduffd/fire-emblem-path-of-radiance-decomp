@@ -1,13 +1,13 @@
 
 extern void fn_800193D8(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80059F64(...);
 extern void fn_8006785C(...);
 extern void fn_80067FE8(...);
 extern void fn_80068548(...);
-extern void fn_801475FC(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
+extern void StartSoundEffect(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern unsigned char lbl_80268330[];
 extern unsigned char lbl_802CA2C8[];
@@ -139,7 +139,7 @@ asm void fn_80018B24(...) {
     lwz r3, 0x0(r31)
     fadds f0, f2, f0
     stfs f0, 0xe4(r3)
-    bl fn_80040844
+    bl GetBMap
     lfs f2, 0x48(r31)
     li r4, 0x58
     lwz r5, 0x30(r3)
@@ -170,18 +170,18 @@ asm void fn_80018B24(...) {
     lwz r5, 0x0(r31)
     lfs f0, 0x100(r5)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lwz r5, 0x0(r31)
     addi r3, r1, 0x38
     lfs f1, lbl_80368CC4(r0)
     li r4, 0x5a
     lfs f0, 0xfc(r5)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x38
     addi r4, r1, 0x8
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0x0(r31)
     addi r3, r1, 0x38
     addi r4, r4, 0xd4
@@ -278,7 +278,7 @@ asm void fn_80018E0C(...) {
     li r4, 0x64
     addi r3, r3, lbl_80268330@l
     addi r3, r3, 0x18c
-    bl fn_801475FC
+    bl StartSoundEffect
     L18EB0:
     lwz r0, 0x14(r1)
     mtlr r0

@@ -1,13 +1,13 @@
 /* fn_801A1B58 (156B, .text 0x801A1B58-0x801A1BF4) carved from
    game/monster_801A06EC.s. Table getter + lazy init in the
-   801A2004_band.c idiom verbatim: p = fn_8000C0C0(lbl_80296F90),
+   801A2004_band.c idiom verbatim: p = FindProcInstance(lbl_80296F90),
    on null p = initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()))
    with the same nine-store burst (0x30=1, 0x31/0x32=0, 0x34=0,
    0x33=lbl_80330708[0xa0], 0x36=1, 0x3C=1, 0x37/0x38=0). Tail:
    fn_8004DC54(self != 0) - the branchless neg/or/srwi-31 setne -
    then return 1. */
 
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
 extern void fn_8004DC54(int arg0);
@@ -28,7 +28,7 @@ static inline unsigned char* initbits(unsigned char* q) {
 }
 
 int fn_801A1B58(void* arg0) {
-    unsigned char* p = fn_8000C0C0(lbl_80296F90);
+    unsigned char* p = FindProcInstance(lbl_80296F90);
 
     p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
     fn_8004DC54(arg0 != 0);

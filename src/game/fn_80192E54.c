@@ -5,12 +5,12 @@
    EMPTY (beq and bge both land on END) - an if-chain collapses the empty
    arm and loses the b END word, the switch keeps it. Body: fn_8011D79C
    on (self->0x68)->0xC, then the row-1965 guard family - (self->0x68)->
-   0x44 loaded before the fn_8013FF94(self, -0x1000, 0) call, cmplwi
-   guard into fn_801658DC(res, p), fn_8000C070(self, 3) tail. */
+   0x44 loaded before the FindWorkValue(self, -0x1000, 0) call, cmplwi
+   guard into SetObjectText(res, p), fn_8000C070(self, 3) tail. */
 
 extern void fn_8011D79C(void*);
-extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
-extern void fn_801658DC(unsigned int, void*);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
+extern void SetObjectText(unsigned int, void*);
 extern void fn_8000C070(void*, int);
 
 extern unsigned char lbl_802EF4C8[0x18];
@@ -26,9 +26,9 @@ void fn_80192E54(void* self) {
     case 0x80:
         fn_8011D79C(*(void**)((char*)*(void**)((char*)self + 0x68) + 0xC));
         p = *(void**)((char*)*(void**)((char*)self + 0x68) + 0x44);
-        res = fn_8013FF94(self, -0x1000, 0);
+        res = FindWorkValue(self, -0x1000, 0);
         if (res != 0) {
-            fn_801658DC(res, p);
+            SetObjectText(res, p);
         }
         fn_8000C070(self, 3);
         break;

@@ -18,7 +18,7 @@
    (arg0+0x38, desc), then the fn_801B91D8.c shape
    fn_80059208(fn_8016E0E4, arg0) stored as the int at 0x60, then
    fn_8000C188(arg0). fn_8016C168 is the twin that passes
-   fn_8016E1B4 and adds fn_801475FC(lbl_80277EA0 + 0xD2, 0x64). */
+   fn_8016E1B4 and adds StartSoundEffect(lbl_80277EA0 + 0xD2, 0x64). */
 
 extern int fn_8005C6A0(void* arg0);
 extern void fn_8006EEFC(void* arg0, void* arg1);

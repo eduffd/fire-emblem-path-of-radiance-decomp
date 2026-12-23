@@ -1,6 +1,6 @@
 
 extern void fn_800C9400(...);
-extern void fn_800C9758(...);
+extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
@@ -45,7 +45,7 @@ asm void fn_801C9734(...) {
     addi r4, r1, 0x20
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x20
     li r4, -0x1
     bl fn_800C9A60
@@ -53,7 +53,7 @@ asm void fn_801C9734(...) {
     addi r3, r1, 0x38
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     lis r3, lbl_8027D8B0@ha
     addi r3, r3, lbl_8027D8B0@l
     addi r3, r3, 0x8

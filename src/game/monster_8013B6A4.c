@@ -2,13 +2,13 @@
 extern void fn_80007124(...);
 extern void fn_800071D8(...);
 extern void fn_80007220(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_80010770(...);
 extern void fn_80010B78(...);
@@ -18,7 +18,7 @@ extern void fn_800616A0(...);
 extern void fn_80061870(...);
 extern void fn_800639B4(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8013692C(...);
 extern void fn_8013BA08(...);
 extern void fn_8013F0F0(...);
@@ -95,7 +95,7 @@ asm void fn_8013B6AC(...) {
     bl fn_8013F0F0
     L3b71c:
     li r3, 0x9c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L3b768
     lha r4, 0x12(r31)
@@ -265,7 +265,7 @@ asm void fn_8013B8D8(...) {
     bl fn_8013F0F0
     L3b98c:
     li r3, 0x9c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L3b9d8
     lha r4, 0x12(r31)
@@ -370,7 +370,7 @@ asm void fn_8013BAD4(...) {
     mr r25, r6
     addi r26, r30, 0x4
     li r3, 0x10
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r28, r3
     bne L3bb2c
     lis r4, __files@ha
@@ -544,7 +544,7 @@ asm void fn_8013BC10(...) {
     stb r7, 0x8(r8)
     stb r4, 0x9(r6)
     stb r0, 0x9(r8)
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L3be10
     lis r5, lbl_802845E8@ha
@@ -663,7 +663,7 @@ asm void fn_8013BE3C(...) {
     stb r0, lbl_80367AD3(r0)
     L3bf28:
     li r3, 0x28
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L3bfe4
     lis r5, lbl_802845E8@ha
@@ -782,7 +782,7 @@ asm void fn_8013BFFC(...) {
     stb r0, lbl_80367AD1(r0)
     L3c0e8:
     li r3, 0x28
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L3c17c
     lis r5, lbl_802845E8@ha
@@ -898,22 +898,22 @@ asm void fn_8013C194(...) {
     lfd f0, 0x28(r1)
     fsubs f0, f0, f1
     fadds f30, f30, f0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x6
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     fmr f1, f31
     fmr f2, f30
-    bl fn_80007858
+    bl Prim2DSetPosition
     lbz r3, 0x8(r31)
     bl fn_8018D900
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     mr r3, r31
     li r4, 0x1
     lwz r12, 0x0(r31)
@@ -945,7 +945,7 @@ asm void fn_8013C194(...) {
     mtctr r12
     bctrl
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)
     psq_l f30, 0x48(r1), 0, 0

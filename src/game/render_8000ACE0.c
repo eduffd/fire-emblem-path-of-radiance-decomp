@@ -2,8 +2,8 @@
 extern void fn_8000B4D0(...);
 extern void fn_8000B9A4(...);
 extern void fn_8000BF00(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 
 extern unsigned char lbl_802A66D8[];
@@ -192,7 +192,7 @@ asm void fn_8000AF04(...) {
     mr r4, r31
     lwz r3, 0x4(r3)
     lwz r3, 0x4(r3)
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r4, 0x4(r31)
     li r3, 0x0
     addi r0, r4, 0x8
@@ -690,7 +690,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b534
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b534:
     addi r3, r3, 0x70
@@ -700,7 +700,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b558
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b558:
     addi r3, r3, 0x70
@@ -710,7 +710,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b57c
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b57c:
     addi r3, r3, 0x70
@@ -720,7 +720,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b5a0
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b5a0:
     addi r3, r3, 0x70
@@ -730,7 +730,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b5c4
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b5c4:
     addi r3, r3, 0x70
@@ -740,7 +740,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b5e8
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b5e8:
     addi r3, r3, 0x70
@@ -750,7 +750,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b60c
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b60c:
     addi r3, r3, 0x70
@@ -760,7 +760,7 @@ asm void fn_8000B4E8(...) {
     lwz r0, 0x0(r31)
     cmplw r4, r0
     bne L0b630
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L0b63c
     L0b630:
     addi r5, r5, 0x7
@@ -845,7 +845,7 @@ asm void fn_8000B660(...) {
     cmpwi r6, 0x1
     ble L0b74c
     mr r3, r7
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r3, 0x0
     b L0b75c
     L0b74c:
@@ -937,7 +937,7 @@ asm void fn_8000B82C(...) {
     stwu r1, -0x10(r1)
     mflr r0
     stw r0, 0x14(r1)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     lwz r0, 0x14(r1)
     li r3, 0x0
     mtlr r0
@@ -1379,7 +1379,7 @@ asm void fn_8000BD98(...) {
     cmplwi r0, 0x0
     bne L0be28
     mr r3, r31
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L0be28:
     addi r30, r30, 0x1
     addi r31, r31, 0x70
@@ -1468,7 +1468,7 @@ asm void fn_8000BF00(...) {
     cmplw r0, r29
     bne L0bf40
     mr r3, r31
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L0bf40:
     addi r30, r30, 0x1
     addi r31, r31, 0x70

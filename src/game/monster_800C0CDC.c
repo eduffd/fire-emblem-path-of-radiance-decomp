@@ -18,9 +18,9 @@ extern void GXSetTexCopySrc(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void fn_80067EDC(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 
 extern float lbl_80369D24;
@@ -101,16 +101,16 @@ asm void fn_800C0CDC(...) {
     addi r3, r1, 0x98
     lfs f3, lbl_80369D28(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f1, lbl_80369D2C(r0)
     addi r3, r1, 0x68
     lfs f2, lbl_80369D30(r0)
     lfs f3, lbl_80369D28(r0)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f1, lbl_80369D34(r0)
     addi r3, r1, 0xc8
     li r4, 0x5a
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80369D38(r0)
     addi r3, r1, 0x38
     lfs f2, lbl_80369D3C(r0)
@@ -119,15 +119,15 @@ asm void fn_800C0CDC(...) {
     addi r3, r1, 0x38
     addi r4, r1, 0x98
     addi r5, r1, 0x8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0xc8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x8
     li r4, 0x0
     bl GXLoadPosMtxImm

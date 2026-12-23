@@ -1,7 +1,7 @@
 extern void OSGetTick(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D2BC(...);
 extern void fn_80018ADC(...);
@@ -279,7 +279,7 @@ asm void fn_8018CCB8(...) {
     cmpwi r0, 0x64
     bne L8cee4
     mr r3, r29
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L8ceec
     L8cee4:
     mr r3, r29
@@ -301,7 +301,7 @@ asm void fn_8018CF08(...) {
     lis r3, lbl_80296018@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80296018@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L8cf38
     li r4, 0x1
@@ -324,7 +324,7 @@ asm void fn_8018CF48(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_80296018@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L8cf90
     lwz r0, 0x34(r3)
@@ -363,7 +363,7 @@ asm void fn_8018CFA4(...) {
     bne L8cff0
     lis r3, lbl_80296018@ha
     addi r3, r3, lbl_80296018@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne L8d020
     L8cff0:
@@ -503,14 +503,14 @@ asm void fn_8018D034(...) {
     cmpwi r0, 0x0
     bne L8d1f0
     mr r3, r31
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b L8d204
     L8d1f0:
     lwz r0, 0x34(r31)
     cmpwi r0, 0x0
     bne L8d204
     mr r3, r31
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L8d204:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)

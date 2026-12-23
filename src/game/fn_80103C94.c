@@ -1,7 +1,7 @@
 extern void* fn_8000BCA4(char*);
 extern void fn_800A8400(void);
 extern void fn_8000C070(void*, int);
-extern void fn_8000CAA0(char*, void*);
+extern void CreateProcChild(char*, void*);
 extern char lbl_802734D0[];
 extern char lbl_8028EAE8[];
 
@@ -13,6 +13,6 @@ int fn_80103C94(void) {
         fn_800A8400();
         fn_8000C070(h, 0);
     }
-    fn_8000CAA0(lbl_8028EAE8, h);
+    CreateProcChild(lbl_8028EAE8, h);
     return 6;
 }

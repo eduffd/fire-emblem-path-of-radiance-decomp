@@ -14,9 +14,9 @@
      takes r3, second takes r0 (statement order v4, v0, dy, dx gives DOL's 0xc->r0, 0x8->r3).
    - v4/v0 must be plain `l = *(int*)((char*)arg1 + N);` statements; spelling f[4] as an
      operand inside dx's tree (CSE) colors its web LAST (r27) and breaks the pool.
-   - fn_80009D74/fn_800077D8/fn_80007858 take float params; the int args convert via the
+   - Prim2DSetStateTransform/fn_800077D8/fn_80007858 take float params; the int args convert via the
      signed dance ending in fsubs (double-typed params emit fsub and mismatch).
-   - fn_8000727C is a 1-arg float call (r3 inherits); fn_800C93EC's return feeds
+   - fn_8000727C is a 1-arg float call (r3 inherits); GetStringData's return feeds
      fn_80007124 directly (mr r3, r31; bl; bl).
    Burned shapes on the hoist: plain reorders (2), scratch temp local t (folds away),
    register int t + asm { lwz t, 0xc(r4) } (allocator disruption, 33 raw words).
@@ -33,19 +33,19 @@ typedef struct {
     int w[8];
 } Eff;
 
-extern void fn_8000A258(void);
-extern void fn_80009D74(float, float, float, float);
-extern void fn_8000A174(int, int);
-extern void fn_8000A248(void);
-extern void fn_80007898(int);
-extern void fn_800077D8(float, float, float, float);
-extern void fn_800076AC(unsigned char, unsigned char, unsigned char, unsigned char);
-extern void fn_80007884(void);
-extern void fn_80007858(float, float);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetStateTransform(float, float, float, float);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int);
+extern void Prim2DSetQuadRect(float, float, float, float);
+extern void Prim2DSetColor(unsigned char, unsigned char, unsigned char, unsigned char);
+extern void Prim2DIncrementPrimCount(void);
+extern void Prim2DSetPosition(float, float);
 extern void fn_8000727C(float);
 extern void fn_80007290(unsigned char, unsigned char, unsigned char, unsigned char);
 extern int fn_80007124(char*);
-extern char* fn_800C93EC(void*);
+extern char* GetStringData(void*);
 extern void fn_800DF7A0(void*);
 extern void fn_800C9ABC(void*, void*, void*);
 extern void fn_800C8DCC(void*, void*, void*);
@@ -64,15 +64,15 @@ void fn_800E2A00(void* arg0, void* arg1, int arg2, int arg3, int arg4, int arg5)
     v0 = *(int*)((char*)arg1 + 0x0);
     dy = *(int*)((char*)arg1 + 0x8) - v0;
     dx = *(int*)((char*)arg1 + 0xc) - v4;
-    fn_8000A258();
+    Prim2DBeginStateSetup();
     z = lbl_80369F00;
-    fn_80009D74(z, z, *(int*)((char*)arg0 + 0x44), lbl_80369F04);
-    fn_8000A174(0, 0x10);
-    fn_8000A248();
-    fn_80007898(1);
-    fn_800077D8(v0, v4, dy, dx);
-    fn_800076AC(arg2, arg3, arg4, arg5);
-    fn_80007884();
+    Prim2DSetStateTransform(z, z, *(int*)((char*)arg0 + 0x44), lbl_80369F04);
+    Prim2DSetTextureObject(0, 0x10);
+    Prim2DEndStateSetup();
+    Prim2DAddPrimitive(1);
+    Prim2DSetQuadRect(v0, v4, dy, dx);
+    Prim2DSetColor(arg2, arg3, arg4, arg5);
+    Prim2DIncrementPrimCount();
 }
 
 void fn_800E2B10(void* arg0, float arg1, int arg2, int arg3, void* arg4, int arg5, int arg6) {
@@ -85,33 +85,33 @@ void fn_800E2B10(void* arg0, float arg1, int arg2, int arg3, void* arg4, int arg
     f = arg1;
     work = *(void**)((char*)arg0 + 0x38);
     v28 = (int)(*(float*)((char*)work + 0x6c) * (unsigned)*(unsigned char*)((char*)arg0 + 0x53));
-    fn_8000A258();
+    Prim2DBeginStateSetup();
     z = lbl_80369F00;
-    fn_80009D74(z, z, *(int*)((char*)arg0 + 0x44), lbl_80369F04);
+    Prim2DSetStateTransform(z, z, *(int*)((char*)arg0 + 0x44), lbl_80369F04);
     if ((unsigned char)arg5 != 0) {
-        fn_8000A174(0, 0x33);
+        Prim2DSetTextureObject(0, 0x33);
     } else {
-        fn_8000A174(0, 0x13);
+        Prim2DSetTextureObject(0, 0x13);
     }
-    fn_8000A248();
+    Prim2DEndStateSetup();
     if ((unsigned char)arg6 == 0xff) {
         arg6 = 5;
     }
-    fn_80007898(arg6);
-    fn_80007858(arg2, arg3);
+    Prim2DAddPrimitive(arg6);
+    Prim2DSetPosition(arg2, arg3);
     f = f / 24.0f;
     fn_8000727C(f);
-    fn_80007124(fn_800C93EC(arg4));
+    fn_80007124(GetStringData(arg4));
     fn_80007290(0xff, 0xff, 0xff, v28);
-    fn_800076AC(0xff, 0xff, 0xff, v28);
-    fn_80007884();
+    Prim2DSetColor(0xff, 0xff, 0xff, v28);
+    Prim2DIncrementPrimCount();
     if ((unsigned char)arg5 != 0) {
-        fn_80007898(arg6);
-        fn_80007858(arg2, arg3);
-        fn_80007124(fn_800C93EC(arg4));
+        Prim2DAddPrimitive(arg6);
+        Prim2DSetPosition(arg2, arg3);
+        fn_80007124(GetStringData(arg4));
         fn_8000727C(f);
         fn_80007290(0, 0, 0, v28);
-        fn_80007884();
+        Prim2DIncrementPrimCount();
     }
 }
 

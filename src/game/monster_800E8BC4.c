@@ -1,6 +1,6 @@
 
-extern void fn_800C93EC(...);
-extern void fn_800C9758(...);
+extern void GetStringData(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800DF2D8(...);
 extern void fn_800DF410(...);
@@ -266,12 +266,12 @@ asm void fn_800E8F00(...) {
     mulli r4, r0, 0xc
     addi r4, r4, 0xbc
     add r4, r30, r4
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
-    bl fn_800C93EC
+    bl GetStringData
     mr r31, r3
     addi r3, r30, 0xb0
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     lwz r3, 0x0(r30)
     mr r5, r31

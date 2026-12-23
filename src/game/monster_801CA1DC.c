@@ -1,9 +1,9 @@
 
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C4638(...);
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
+extern void GetStringData(...);
+extern void SetString(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
@@ -97,7 +97,7 @@ asm void fn_801CA234(...) {
     mr r5, r3
     addi r3, r1, 0x14
     addi r4, r1, 0x44
-    bl fn_800C96F8
+    bl SetString
     lwz r3, 0x438(r30)
     mr r4, r31
     addi r5, r1, 0x14
@@ -133,7 +133,7 @@ asm void fn_801CA234(...) {
     mr r5, r3
     addi r3, r1, 0x8
     addi r4, r1, 0x20
-    bl fn_800C96F8
+    bl SetString
     lwz r3, 0x438(r30)
     mr r4, r31
     addi r5, r1, 0x8
@@ -457,7 +457,7 @@ asm void fn_801CA814(...) {
     mr r5, r3
     addi r3, r1, 0x2c
     addi r4, r4, lbl_8027DAB0@l
-    bl fn_800C96F8
+    bl SetString
     lis r4, lbl_8027DAB0@ha
     addi r3, r1, 0x20
     addi r4, r4, lbl_8027DAB0@l
@@ -520,7 +520,7 @@ asm void fn_801CA814(...) {
     addi r4, r4, 0x23
     bl fn_800C992C
     addi r3, r31, 0x10
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_8027DAB0@ha
     mr r5, r3
     addi r4, r4, lbl_8027DAB0@l
@@ -535,7 +535,7 @@ asm void fn_801CA814(...) {
     addi r4, r1, 0x38
     bl fn_800C992C
     addi r3, r31, 0x60
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_8027DAB0@ha
     mr r5, r3
     addi r4, r4, lbl_8027DAB0@l
@@ -550,7 +550,7 @@ asm void fn_801CA814(...) {
     addi r4, r1, 0x38
     bl fn_800C992C
     addi r3, r31, 0x54
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_8027DAB0@ha
     mr r5, r3
     addi r4, r4, lbl_8027DAB0@l
@@ -568,7 +568,7 @@ asm void fn_801CA814(...) {
     addi r3, r1, 0x8
     bl fn_800DF6DC
     addi r3, r1, 0x8
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_8027DAB0@ha
     mr r5, r3
     addi r4, r4, lbl_8027DAB0@l
@@ -691,7 +691,7 @@ asm void fn_801CA814(...) {
     addi r4, r4, 0xc4
     bl fn_800C992C
     li r3, 0x14
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L_801CAC78
     lis r3, lbl_802842A4@ha
@@ -723,13 +723,13 @@ asm void fn_801CA814(...) {
     stb r0, 0xc(r26)
     L_801CAC78:
     addi r3, r1, 0x2c
-    bl fn_800C93EC
+    bl GetStringData
     lwz r4, 0x2c(r1)
     mr r5, r3
     mr r3, r31
     bl fn_8017A430
     mr r3, r30
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     mr r3, r31
     bl fn_8017A310

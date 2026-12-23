@@ -13,12 +13,15 @@ The codemod validates the whole wave in memory first, fails closed on a
 collision, missing input or leftover old name/path in any tracked-ish file,
 and only then writes. A rerun over an already-applied manifest is a no-op.
 `--census` prints the src/game naming and raw-offset counts the issue
-measures.
+measures. `--triage` prints a ranked TSV inventory of fn_/lbl_ rename
+candidates from the raw symbols, splits and src/game artifacts, marking
+tracked-file blockers that the stale-reference guard would refuse.
 
 Usage:
   python3 -m tools.fe9.rename_wave --manifest <path.tsv> --dry-run
   python3 -m tools.fe9.rename_wave --manifest <path.tsv>
   python3 -m tools.fe9.rename_wave --census [--root DIR]
+  python3 -m tools.fe9.rename_wave --triage [--min-occurrences N] [--limit N]
 """
 from __future__ import annotations
 
@@ -27,6 +30,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -58,6 +62,11 @@ PRUNED_DIRS = (".git", ".verify", ".fleet", ".claude", "build", "orig",
                "extracted", "__pycache__", "node_modules")
 MAP_ALLOW = set(MAP_FN) | {MAP_BLOB}
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+ADDR_FILE_RE = re.compile(
+    r"^(?:[a-z]+_)?(?:fn_)?[0-9A-Fa-f]{8}(?:_[^.]*)?\.(?:c|s|cpp)$")
+SYMBOL_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:fn|lbl)_[0-9A-Fa-f]+(?:_[A-Za-z0-9_]+)?"
+    r"(?![A-Za-z0-9_])")
 
 
 class RenameError(Exception):
@@ -250,35 +259,59 @@ def _symbol_addresses(text: str) -> dict[str, int]:
 
 def _add_reuse_self_maps(text: str, sym_map: dict[str, str],
                          gfee_addrs: dict[str, int],
-                         version_addrs: dict[str, int]) -> str:
-    """Add a -D<new>=<old> remap when a renamed symbol shares the
-    version symbol's address/name and the row had no explicit remap."""
+                         version_addrs: dict[str, int],
+                         source_lookup=None) -> str:
+    """Add -D<new>=<old> remaps when a renamed symbol shares the version
+    symbol's address/name and an owning or calling reuse row has no remap.
+    The range check covers the defining unit; source_lookup extends the
+    same map to every shared caller unit that mentions the new token."""
     if not sym_map:
         return text
-    out = []
-    for body, end in _lines(text):
+    lines = list(_lines(text))
+    tokens: dict[str, set[str] | None] = {}
+    additions: dict[str, set[str]] = {}
+    for body, _end in lines:
         fields = body.split("\t")
-        if len(fields) < 5 or fields[1] != ".text":
-            out.append(body + end)
+        if len(fields) < 5 or fields[:5] == ["unit", "section", "start",
+                                            "end", "flags"]:
             continue
-        try:
-            start = int(fields[2], 16)
-            stop = int(fields[3], 16)
-        except ValueError:
-            out.append(body + end)
-            continue
+        unit = fields[0]
+        if unit not in tokens:
+            source = (source_lookup(unit)
+                      if source_lookup is not None else None)
+            tokens[unit] = (set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*",
+                                           source))
+                            if source is not None else None)
         flags = fields[4]
-        added = False
         for old, new in sym_map.items():
             addr = gfee_addrs.get(new)
-            if addr is None or not (start <= addr < stop):
+            if addr is None or version_addrs.get(old) != addr:
                 continue
             if f"-D{new}=" in flags:
                 continue
-            if version_addrs.get(old) == addr:
-                flags += ("" if not flags else " ") + f"-D{new}={old}"
-                added = True
-        if added:
+            in_range = False
+            if fields[1] == ".text":
+                try:
+                    start = int(fields[2], 16)
+                    stop = int(fields[3], 16)
+                except ValueError:
+                    start = stop = 0
+                in_range = start <= addr < stop
+            used = tokens[unit] is not None and new in tokens[unit]
+            if in_range or used:
+                additions.setdefault(unit, set()).add(f"-D{new}={old}")
+    if not additions:
+        return text
+    out = []
+    for body, end in lines:
+        fields = body.split("\t")
+        add = additions.get(fields[0]) if len(fields) >= 5 else None
+        if add:
+            flags = fields[4]
+            for flag in sorted(add):
+                if flag.split("=", 1)[0] + "=" in flags:
+                    continue
+                flags += ("" if not flags else " ") + flag
             fields[4] = flags
             body = "\t".join(fields)
         out.append(body + end)
@@ -802,6 +835,18 @@ def apply_manifest(root: Path, manifest: Path,
         if sym_text is None:
             sym_text = _read_text(root / SYMBOLS)
         gfee_addrs = _symbol_addresses(sym_text)
+        move_inv = {new: old for old, new in moves}
+
+        def source_lookup(unit: str) -> str | None:
+            if unit.startswith(("gfej01/", "gfep01/")):
+                return None
+            rel = f"src/{unit}"
+            src_rel = move_inv.get(rel, rel)
+            if src_rel in modified:
+                return modified[src_rel]
+            p = root / src_rel
+            return _candidate_text(p) if p.is_file() else None
+
         for rel in REUSE:
             version = "GFEJ01" if "GFEJ01" in rel else "GFEP01"
             vsyms = root / "config" / version / "symbols.txt"
@@ -810,7 +855,8 @@ def apply_manifest(root: Path, manifest: Path,
             version_addrs = _symbol_addresses(_read_text(vsyms))
             _edit(modified, root, rel,
                   lambda t: _add_reuse_self_maps(
-                      t, pending_syms, gfee_addrs, version_addrs))
+                      t, pending_syms, gfee_addrs, version_addrs,
+                      source_lookup=source_lookup))
 
     sym_olds = {r.old for r in sym_rows}
     old_variants = sorted({v for r in file_rows
@@ -877,18 +923,144 @@ def apply_manifest(root: Path, manifest: Path,
     return report
 
 
+def _parse_symbol_rows(root: Path) -> dict[str, tuple[str, int, int]]:
+    path = root / SYMBOLS
+    if not path.is_file():
+        raise RenameError(f"missing symbols file {SYMBOLS}")
+    out: dict[str, tuple[str, int, int]] = {}
+    row_re = re.compile(
+        r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([\w.]+):(0x[0-9A-Fa-f]+);"
+        r"\s*//(.*)$")
+    for line in _read_text(path).splitlines():
+        m = row_re.match(line.strip())
+        if not m:
+            continue
+        name, section, addr_s, rest = m.groups()
+        if not (name.startswith("fn_") or name.startswith("lbl_")):
+            continue
+        size_m = re.search(r"size:(0x[0-9A-Fa-f]+)", rest)
+        out[name] = (section, int(addr_s, 16),
+                     int(size_m.group(1), 16) if size_m else 0)
+    return out
+
+
+def _split_ranges(root: Path) -> list[tuple[int, int, str, str]]:
+    path = root / "config/GFEE01/splits.txt"
+    if not path.is_file():
+        return []
+    units: list[tuple[int, int, str, str]] = []
+    cur: str | None = None
+    sec_re = re.compile(
+        r"^\s+([\w.]+)\s+start:(0x[0-9A-Fa-f]+)\s+end:(0x[0-9A-Fa-f]+)")
+    for line in _read_text(path).splitlines():
+        m = re.match(r"^([^\s].*):$", line)
+        if m:
+            cur = m.group(1)
+            continue
+        m = sec_re.match(line)
+        if m and cur:
+            units.append((int(m.group(2), 16), int(m.group(3), 16),
+                          m.group(1), cur))
+    return units
+
+
+def _blocked_symbols(root: Path, names: set[str]) -> dict[str, list[str]]:
+    """Tracked files that would trip the stale-reference guard on rename."""
+    hits: dict[str, list[str]] = {name: [] for name in names}
+    if not names:
+        return hits
+    skip = {SYMBOLS, *VERSION_SYMBOLS, *VERSION_UNITS, *REUSE, *ASM_PATCH,
+            *SOURCE_RULES, *MAP_FN, MAP_BLOB, *HISTORY}
+    rewritten = set(_code_files(root, include_version=False))
+    token_re = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+    for rel in _candidate_files(root):
+        if rel in skip or rel in rewritten or rel.startswith(
+                VERSION_SOURCE_PREFIXES):
+            continue
+        p = root / rel
+        text = _candidate_text(p) if p.is_file() else None
+        if text is None:
+            continue
+        found: set[str] = set()
+        for m in token_re.finditer(text):
+            tok = m.group(0)
+            if tok not in hits:
+                continue
+            s, e = m.span()
+            prev = text[s - 1] if s else ""
+            nxt = text[e] if e < len(text) else ""
+            if prev == "/" or nxt == ".":
+                continue
+            found.add(tok)
+        for tok in found:
+            hits[tok].append(rel)
+    return hits
+
+
+def triage(root: Path, min_occurrences: int = 30,
+           limit: int | None = None) -> list[dict[str, object]]:
+    """Rank fn_/lbl_ rename candidates by measured src/game yield."""
+    symbols = _parse_symbol_rows(root)
+    units = _split_ranges(root)
+    names = set(symbols)
+    occurrences: Counter[str] = Counter()
+    file_counts: Counter[str] = Counter()
+    game = root / "src/game"
+    if game.is_dir():
+        for p in sorted(game.rglob("*")):
+            if not p.is_file():
+                continue
+            text = _candidate_text(p)
+            if text is None:
+                continue
+            found = Counter(
+                m.group(0) for m in SYMBOL_TOKEN_RE.finditer(text)
+                if m.group(0) in names)
+            for name, count in found.items():
+                occurrences[name] += count
+                file_counts[name] += 1
+    blockers = _blocked_symbols(root, names)
+    rows: list[dict[str, object]] = []
+    for name, (section, addr, size) in symbols.items():
+        occ = occurrences.get(name, 0)
+        if occ < min_occurrences:
+            continue
+        owner = ""
+        for start, stop, _sec, unit in units:
+            if start <= addr < stop:
+                owner = unit
+                break
+        blocked = sorted(blockers.get(name, []))
+        rows.append({
+            "symbol": name,
+            "kind": "lbl" if name.startswith("lbl_") else "fn",
+            "section": section,
+            "address": f"0x{addr:08X}",
+            "size": f"0x{size:X}",
+            "owner": owner,
+            "address_named": "yes" if owner and ADDR_FILE_RE.match(
+                Path(owner).name) else "no",
+            "occurrences": occ,
+            "files": file_counts.get(name, 0),
+            "blocked_by": ";".join(blocked),
+        })
+    rows.sort(key=lambda r: (bool(r["blocked_by"]),
+                             -int(r["occurrences"]), str(r["symbol"])))
+    if limit is not None and limit >= 0:
+        rows = rows[:limit]
+    return rows
+
+
 def census(root: Path) -> dict[str, int]:
     game = root / "src/game"
     fn_count = lbl_count = files = addr_files = arg_off = ptr_off = 0
     fn_re = re.compile(r"arg[0-9]+\[0x")
     ptr_re = re.compile(r"\*\([^)]*\*\)\([^)]*\+ 0x")
-    addr_re = re.compile(
-        r"^(?:[a-z]+_)?(?:fn_)?[0-9A-Fa-f]{8}(?:_[^.]*)?\.(?:c|s|cpp)$")
     for p in sorted(game.rglob("*")):
         if not p.is_file():
             continue
         files += 1
-        if addr_re.match(p.name):
+        if ADDR_FILE_RE.match(p.name):
             addr_files += 1
         text = _candidate_text(p)
         if text is None:
@@ -919,6 +1091,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="validate and print the plan without writing")
     ap.add_argument("--census", action="store_true",
                     help="print src/game naming and raw-offset counts")
+    ap.add_argument("--triage", action="store_true",
+                    help="print ranked fn_/lbl_ rename candidates as TSV")
+    ap.add_argument("--min-occurrences", type=int, default=30,
+                    help="minimum src/game occurrences for --triage "
+                         "(default: 30)")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="maximum --triage rows to print (default: all)")
     ap.add_argument("--root", type=Path, default=ROOT,
                     help="repository root (default: this checkout)")
     args = ap.parse_args(argv)
@@ -927,8 +1106,22 @@ def main(argv: list[str] | None = None) -> int:
         for key, value in census(root).items():
             print(f"{key}: {value}")
         return 0
+    if args.triage:
+        try:
+            rows = triage(root, args.min_occurrences, args.limit)
+        except RenameError as e:
+            print(f"rename-wave: {e}", file=sys.stderr)
+            return 1
+        cols = ("rank", "symbol", "kind", "section", "address", "size",
+                "owner", "address_named", "occurrences", "files",
+                "blocked_by")
+        print("\t".join(cols))
+        for i, row in enumerate(rows, 1):
+            print(f"{i}\t" + "\t".join(str(row[c]) for c in cols[1:]))
+        return 0
     if args.manifest is None:
-        print("rename-wave: --manifest PATH is required (or use --census)",
+        print("rename-wave: --manifest PATH is required (or use --census "
+              "or --triage)",
               file=sys.stderr)
         return 1
     manifest = args.manifest

@@ -1,10 +1,10 @@
 
 extern void fn_800056A0(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_80013864(...);
 extern void fn_80016180(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80044450(...);
 extern void fn_80046400(...);
 extern void fn_80046F14(...);
@@ -46,7 +46,7 @@ asm void fn_8019ED7C(...) {
     lwz r0, lbl_80367110(r0)
     clrlwi. r0, r0, 31
     beq L9ee58
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r28
     li r6, 0x800
@@ -64,7 +64,7 @@ asm void fn_8019ED7C(...) {
     extsb r5, r28
     li r6, 0x22
     bl fn_8010FE08
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     addi r5, r1, 0x8
     bl fn_80046400
@@ -87,7 +87,7 @@ asm void fn_8019ED7C(...) {
     L9ee38:
     cmpw r30, r31
     blt L9ee10
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -95,7 +95,7 @@ asm void fn_8019ED7C(...) {
     li r3, 0x0
     b L9eec0
     L9ee58:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r28
     li r6, 0x800
@@ -147,7 +147,7 @@ asm void fn_8019EEE0(...) {
     lwz r0, lbl_80367110(r0)
     clrlwi. r0, r0, 31
     beq L9efc0
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r28
     li r6, 0x800
@@ -166,7 +166,7 @@ asm void fn_8019EEE0(...) {
     li r6, 0x22
     li r7, 0x0
     bl fn_8010FEEC
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     addi r5, r1, 0x8
     bl fn_80046400
@@ -189,7 +189,7 @@ asm void fn_8019EEE0(...) {
     L9efa0:
     cmpw r30, r31
     blt L9ef78
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -197,7 +197,7 @@ asm void fn_8019EEE0(...) {
     li r3, 0x0
     b L9f02c
     L9efc0:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r28
     li r6, 0x800
@@ -247,7 +247,7 @@ asm void fn_8019F04C(...) {
     stw r29, 0x34(r1)
     mr r29, r4
     stw r28, 0x30(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x800
@@ -266,7 +266,7 @@ asm void fn_8019F04C(...) {
     extsb r5, r29
     li r6, 0x22
     bl fn_8010FE08
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     addi r5, r1, 0x8
     bl fn_80046400
@@ -289,7 +289,7 @@ asm void fn_8019F04C(...) {
     L9f100:
     cmpw r30, r31
     blt L9f0d8
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -316,7 +316,7 @@ asm void fn_8019F13C(...) {
     stw r29, 0x34(r1)
     mr r29, r4
     stw r28, 0x30(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x800
@@ -336,7 +336,7 @@ asm void fn_8019F13C(...) {
     li r6, 0x22
     li r7, 0x0
     bl fn_8010FEEC
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     addi r5, r1, 0x8
     bl fn_80046400
@@ -359,7 +359,7 @@ asm void fn_8019F13C(...) {
     L9f1f4:
     cmpw r30, r31
     blt L9f1cc
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -385,7 +385,7 @@ asm void fn_8019F230(...) {
     mr r30, r4
     stw r29, 0x14(r1)
     mr r29, r3
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r30
     li r6, 0x200
@@ -435,7 +435,7 @@ asm void fn_8019F2D0(...) {
     lwz r0, lbl_80367110(r0)
     clrlwi. r0, r0, 31
     beq L9f400
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x1000
@@ -467,7 +467,7 @@ asm void fn_8019F2D0(...) {
     mr r3, r31
     li r4, 0x0
     bl fn_80049B1C
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x800
@@ -475,7 +475,7 @@ asm void fn_8019F2D0(...) {
     bl fn_80046F14
     mr. r28, r3
     beq L9f3e8
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     addi r5, r1, 0x8
     bl fn_80046400
@@ -499,7 +499,7 @@ asm void fn_8019F2D0(...) {
     cmpw r30, r31
     blt L9f3b8
     L9f3e8:
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -507,7 +507,7 @@ asm void fn_8019F2D0(...) {
     li r3, 0x0
     b L9f488
     L9f400:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x1000
@@ -568,7 +568,7 @@ asm void fn_8019F4A8(...) {
     lwz r0, lbl_80367110(r0)
     clrlwi. r0, r0, 31
     beq L9f5dc
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x1000
@@ -601,7 +601,7 @@ asm void fn_8019F4A8(...) {
     mr r3, r31
     li r4, 0x0
     bl fn_80049B78
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x800
@@ -609,7 +609,7 @@ asm void fn_8019F4A8(...) {
     bl fn_80046F14
     mr. r28, r3
     beq L9f5c4
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     addi r5, r1, 0x8
     bl fn_80046400
@@ -633,7 +633,7 @@ asm void fn_8019F4A8(...) {
     cmpw r30, r31
     blt L9f594
     L9f5c4:
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -641,7 +641,7 @@ asm void fn_8019F4A8(...) {
     li r3, 0x0
     b L9f668
     L9f5dc:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x1000
@@ -700,7 +700,7 @@ asm void fn_8019F688(...) {
     stw r29, 0x34(r1)
     mr r29, r4
     stw r28, 0x30(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x1000
@@ -733,7 +733,7 @@ asm void fn_8019F688(...) {
     mr r3, r28
     li r4, 0x0
     bl fn_80049B1C
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x800
@@ -741,7 +741,7 @@ asm void fn_8019F688(...) {
     bl fn_80046F14
     mr. r28, r3
     beq L9f798
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     addi r5, r1, 0x8
     bl fn_80046400
@@ -765,7 +765,7 @@ asm void fn_8019F688(...) {
     cmpw r30, r31
     blt L9f768
     L9f798:
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -792,7 +792,7 @@ asm void fn_8019F7CC(...) {
     stw r29, 0x34(r1)
     mr r29, r4
     stw r28, 0x30(r1)
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x1000
@@ -826,7 +826,7 @@ asm void fn_8019F7CC(...) {
     mr r3, r28
     li r4, 0x0
     bl fn_80049B78
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     mr r5, r29
     li r6, 0x800
@@ -834,7 +834,7 @@ asm void fn_8019F7CC(...) {
     bl fn_80046F14
     mr. r28, r3
     beq L9f8e0
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     addi r5, r1, 0x8
     bl fn_80046400
@@ -858,7 +858,7 @@ asm void fn_8019F7CC(...) {
     cmpw r30, r31
     blt L9f8b0
     L9f8e0:
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -884,7 +884,7 @@ asm void fn_8019F914(...) {
     mr r30, r4
     stw r29, 0x14(r1)
     mr r29, r3
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r30
     lis r6, 0x8
@@ -905,7 +905,7 @@ asm void fn_8019F914(...) {
     mr r3, r31
     li r4, 0x0
     bl fn_80049C8C
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -930,7 +930,7 @@ asm void fn_8019F9B4(...) {
     mr r30, r4
     stw r29, 0x14(r1)
     mr r29, r3
-    bl fn_80040844
+    bl GetBMap
     mr r4, r29
     mr r5, r30
     lis r6, 0x8
@@ -950,7 +950,7 @@ asm void fn_8019F9B4(...) {
     mr r3, r31
     li r4, 0x1
     bl fn_80049C8C
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -977,7 +977,7 @@ asm void fn_8019FA50(...) {
     mr r29, r4
     stw r28, 0x10(r1)
     mr r28, r3
-    bl fn_80040844
+    bl GetBMap
     mr r4, r28
     mr r5, r29
     li r6, 0x200
@@ -1058,7 +1058,7 @@ asm void fn_8019FA50(...) {
     L9fb84:
     lis r3, lbl_80296FA8@ha
     addi r3, r3, lbl_80296FA8@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L9fba0
     mr r4, r3

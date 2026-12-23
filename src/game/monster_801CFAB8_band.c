@@ -1,7 +1,7 @@
 extern char lbl_8027DF20[];
 extern float lbl_8036B56C;
 
-extern void fn_8000C60C(void* arg0);
+extern void DestroyProcInstance(void* arg0);
 extern void fn_801C18FC(int arg0);
 extern int strcpy(char* dst, char* src);
 

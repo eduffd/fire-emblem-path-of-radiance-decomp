@@ -1,12 +1,12 @@
 
 
 extern void fn_80009B80(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8008BF68(...);
 extern void fn_8013F748(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80152548(...);
 extern void fn_8015267C(...);
 extern void fn_801527B0(...);
@@ -163,7 +163,7 @@ asm void fn_801ADDB8(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BC88@l
     addi r3, r3, 0x39
-    bl fn_801475FC
+    bl StartSoundEffect
     Ladf94:
     lha r0, 0x40(r30)
     cmpw r31, r0
@@ -172,7 +172,7 @@ asm void fn_801ADDB8(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027BC88@l
     addi r3, r3, 0x55
-    bl fn_801475FC
+    bl StartSoundEffect
     Ladfb4:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -274,19 +274,19 @@ asm void fn_801ADFCC(...) {
     bne Lae104
     li r29, 0x1
     Lae104:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B0A0(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lha r3, 0x42(r30)
     mr r5, r29
     lha r4, 0x44(r30)
     bl fn_8008BF68
     Lae124:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

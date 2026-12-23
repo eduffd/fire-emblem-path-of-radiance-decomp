@@ -2,7 +2,7 @@
 extern void fn_800056A0(...);
 extern void fn_8000BF00(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80016180(...);
 extern void fn_80019E04(...);
@@ -11,7 +11,7 @@ extern void fn_80023068(...);
 extern void fn_80025624(...);
 extern void fn_8002F658(...);
 extern void fn_80040824(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80044450(...);
 extern void fn_80046400(...);
 extern void fn_80046F14(...);
@@ -49,9 +49,9 @@ extern void fn_801287C0(...);
 extern void fn_80147578(...);
 extern void fn_8018CFA4(...);
 extern void fn_80201FC4(...);
-extern void fn_80202024(...);
+extern void MatrixMultiply(...);
 extern void fn_802024D0(...);
-extern void fn_80202540(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void item_id_digit_code(...);
 extern void strcpy(...);
@@ -1000,7 +1000,7 @@ asm void fn_8012942C(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r5, lbl_80290BFC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r31, 0x30(r3)
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1101,7 +1101,7 @@ asm void fn_80129588(...) {
     beq L295b4
     lis r3, lbl_80290BD0@ha
     addi r3, r3, lbl_80290BD0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L295c4
     L295b4:
     lis r3, lbl_80290BD0@ha
@@ -1151,7 +1151,7 @@ asm void fn_8012961C(...) {
     lbz r0, 0x2(r3)
     rlwinm r0, r0, 0, 31, 29
     stb r0, 0x2(r3)
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -1162,7 +1162,7 @@ asm void fn_8012961C(...) {
     lwz r30, 0x30(r29)
     lbz r31, 0x1(r30)
     extsb r31, r31
-    bl fn_80040844
+    bl GetBMap
     lbz r4, 0x0(r30)
     mr r5, r31
     li r6, 0x800
@@ -1179,7 +1179,7 @@ asm void fn_8012961C(...) {
     lis r3, lbl_80290B70@ha
     mr r4, r29
     addi r3, r3, lbl_80290B70@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     b L296d8
     L296c4:
@@ -1189,7 +1189,7 @@ asm void fn_8012961C(...) {
     bl fn_8000CAF0
     mr r31, r3
     L296d8:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     addi r5, r31, 0x30
     bl fn_80046400
@@ -1215,7 +1215,7 @@ asm void fn_80129708(...) {
     beq L29734
     lis r3, lbl_80290BA4@ha
     addi r3, r3, lbl_80290BA4@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L29744
     L29734:
     lis r3, lbl_80290BA4@ha
@@ -1265,7 +1265,7 @@ asm void fn_8012979C(...) {
     lbz r0, 0x2(r3)
     ori r0, r0, 0x2
     stb r0, 0x2(r3)
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -1276,7 +1276,7 @@ asm void fn_8012979C(...) {
     lwz r30, 0x30(r29)
     lbz r31, 0x1(r30)
     extsb r31, r31
-    bl fn_80040844
+    bl GetBMap
     lbz r4, 0x0(r30)
     mr r5, r31
     li r6, 0x800
@@ -1293,7 +1293,7 @@ asm void fn_8012979C(...) {
     lis r3, lbl_80290B3C@ha
     mr r4, r29
     addi r3, r3, lbl_80290B3C@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     b L29858
     L29844:
@@ -1303,7 +1303,7 @@ asm void fn_8012979C(...) {
     bl fn_8000CAF0
     mr r31, r3
     L29858:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     addi r5, r31, 0x30
     bl fn_80046400
@@ -1330,7 +1330,7 @@ asm void fn_80129888(...) {
     beq L298bc
     lis r3, lbl_80290B70@ha
     addi r3, r3, lbl_80290B70@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     b L298d0
     L298bc:
@@ -1340,7 +1340,7 @@ asm void fn_80129888(...) {
     bl fn_8000CAF0
     mr r31, r3
     L298d0:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     addi r5, r31, 0x30
     bl fn_80046400
@@ -1485,7 +1485,7 @@ asm void fn_80129A84(...) {
     beq L29ab8
     lis r3, lbl_80290B3C@ha
     addi r3, r3, lbl_80290B3C@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     b L29acc
     L29ab8:
@@ -1495,7 +1495,7 @@ asm void fn_80129A84(...) {
     bl fn_8000CAF0
     mr r31, r3
     L29acc:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r30
     addi r5, r31, 0x30
     bl fn_80046400
@@ -1628,7 +1628,7 @@ asm void fn_80129C44(...) {
     lwz r0, 0x50(r3)
     cmpw r6, r0
     blt L29c64
-    bl fn_80040844
+    bl GetBMap
     li r4, 0x1
     bl fn_80044450
     bl fn_80016180
@@ -1715,7 +1715,7 @@ asm void fn_80129CA8(...) {
     li r6, 0x27
     li r7, 0x0
     bl fn_8010FEEC
-    bl fn_80040844
+    bl GetBMap
     mr r4, r27
     mr r5, r30
     lis r6, 0x1
@@ -1732,7 +1732,7 @@ asm void fn_80129CA8(...) {
     lis r3, lbl_80290AE0@ha
     mr r4, r31
     addi r3, r3, lbl_80290AE0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     b L29e14
     L29e00:
@@ -1866,7 +1866,7 @@ asm void fn_80129FA4(...) {
     lwz r3, 0x30(r31)
     addi r3, r3, 0x3c
     bl fn_80201FC4
-    bl fn_80040844
+    bl GetBMap
     lwz r5, 0x30(r31)
     mr r29, r3
     lfs f1, lbl_8036A434(r0)
@@ -1880,26 +1880,26 @@ asm void fn_80129FA4(...) {
     addi r3, r1, 0x38
     addi r4, r4, 0x3c
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_8036A438(r0)
     addi r3, r1, 0x68
     lfs f2, lbl_8036A43C(r0)
     fmr f3, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lwz r3, 0x30(r31)
     addi r4, r1, 0x68
     addi r5, r1, 0x38
     addi r3, r3, 0x3c
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_8036A440(r0)
     addi r3, r1, 0x68
     lfs f2, lbl_8036A444(r0)
     fmr f3, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x68
     addi r4, r1, 0x38
     addi r5, r1, 0x98
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f31, 0x6c(r29)
     addi r3, r1, 0x8
     fmr f1, f31
@@ -1909,7 +1909,7 @@ asm void fn_80129FA4(...) {
     addi r4, r1, 0x98
     addi r3, r1, 0x8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0x30(r31)
     addi r3, r1, 0x68
     lfs f4, lbl_8036A430(r0)
@@ -1923,15 +1923,15 @@ asm void fn_80129FA4(...) {
     fmuls f1, f4, f3
     fmuls f3, f4, f0
     fmuls f2, f4, f2
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x98
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r29, 0x70
     addi r4, r1, 0x98
     addi r5, r30, 0x24
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0x30(r31)
     lfs f3, lbl_8036A448(r0)
     lfs f4, 0x38(r4)

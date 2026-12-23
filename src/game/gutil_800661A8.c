@@ -17,8 +17,8 @@ extern void GXSetFogRangeAdj(...);
 extern void GXSetTevSwapMode(...);
 extern void GXSetZCompLoc(...);
 extern void GXSetZMode(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_80202A18(...);
 extern void fn_802031CC(...);
@@ -1197,23 +1197,23 @@ asm void fn_8006720C(...) {
     stw r0, 0x10(r1)
     lfs f0, 0x28(r30)
     fmuls f1, f31, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f0, 0x24(r30)
     addi r3, r1, 0x74
     li r4, 0x59
     fneg f0, f0
     fmuls f1, f31, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x74
     addi r4, r1, 0x44
     addi r5, r1, 0x14
-    bl fn_80202024
+    bl MatrixMultiply
     cmplwi r28, 0x0
     beq L672bc
     addi r4, r1, 0x14
     mr r3, r28
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L672bc:
     addi r3, r1, 0x14
     addi r4, r1, 0x8

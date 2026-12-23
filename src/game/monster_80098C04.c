@@ -3,7 +3,7 @@ extern unsigned char lbl_802EF4C8[];
 extern void fn_80097AB4(void);
 extern void* fn_800980E8(int arg0);
 extern void fn_80184618(void* arg0, void* arg1);
-extern void* fn_80040844(void* arg0);
+extern void* GetBMap(void* arg0);
 extern void* fn_8004721C(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
 extern int fn_801A2690(void);
 extern void fn_800979FC(void);
@@ -27,7 +27,7 @@ void fn_80098C04(void* arg0) {
     }
     if (*(int*)((char*)lbl_80330EAC + 0xcac) & 0x100) {
         *(unsigned char*)((char*)arg0 + 0x34) = 1;
-        p = fn_80040844(lbl_80330EAC);
+        p = GetBMap(lbl_80330EAC);
         if (p != 0) {
             *(void**)((char*)arg0 + 0x30) = fn_8004721C(
                 p,

@@ -46,7 +46,7 @@ extern int fn_800EB788(void *);
 extern void *fn_800C4638(s32, void *, s32);
 extern void fn_800EC1F8(void);
 extern u32 fn_800EC0A4(void *, void *, s32);
-extern void fn_800C4588(void *);
+extern void HeapFree(void *);
 extern void memset(void *, s32, u32);
 extern void fn_800E9B80(void *, void *, void *, void *, void *);
 
@@ -83,7 +83,7 @@ s32 fn_801DFBE4(void *arg0) {
                 v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
                 fn_800EC1F8();
                 got = fn_800EC0A4(v, (u8 *)card + 0x70, card->f4c - 0x70);
-                fn_800C4588(v);
+                HeapFree(v);
                 if (card->f50 != got) {
                     res = 0;
                 } else {
@@ -123,7 +123,7 @@ s32 fn_801DFBE4(void *arg0) {
                 v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
                 fn_800EC1F8();
                 got = fn_800EC0A4(v, (u8 *)card + 0x70, card->f4c - 0x70);
-                fn_800C4588(v);
+                HeapFree(v);
                 if (card->f50 != got) {
                     res = 0;
                 } else {

@@ -5,7 +5,7 @@
    offset / 4) - 2; method at vptr+0x10 is slot 2 (v2). */
 
 extern "C" void fn_800C9ABC(void* arg0, void* arg1, void* arg2, void* arg3);
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 extern "C" void fn_800C9A60(void* arg0, int arg1);
 extern "C" void fn_800DF664(void);
 
@@ -50,7 +50,7 @@ extern "C" void fn_800E7D10(Mon* arg0, void* arg1) {
     int t8;
 
     fn_800C9ABC(&s0c, lbl_80272230 + 6, &t8, lbl_80272230);
-    if (arg0->v2(fn_800C93EC(&s0c), fn_800C93EC(arg1)) != 0) {
+    if (arg0->v2(GetStringData(&s0c), GetStringData(arg1)) != 0) {
         fn_800DF664();
     }
     fn_800C9A60(&s0c, -1);

@@ -5,13 +5,13 @@ extern void fn_80094A54(...);
 extern void fn_800C3AB0(...);
 extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
 extern void fn_8014D268(...);
 extern void fn_8014D8DC(...);
-extern void fn_801658DC(...);
+extern void SetObjectText(...);
 extern void fn_801925A0(...);
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_803200AC[];
@@ -31,7 +31,7 @@ asm void fn_801919B8(...) {
     stw r29, 0x24(r1)
     stw r28, 0x20(r1)
     lwz r29, 0x50(r3)
-    bl fn_8013FF94
+    bl FindWorkValue
     lwz r31, 0x58(r30)
     mr r28, r3
     lha r7, 0xc(r29)
@@ -103,7 +103,7 @@ asm void fn_80191AD0(...) {
     mr r31, r3
     stw r30, 0x28(r1)
     stw r29, 0x24(r1)
-    bl fn_8013FF94
+    bl FindWorkValue
     lis r4, lbl_802EF4C8@ha
     addi r4, r4, lbl_802EF4C8@l
     lbz r0, 0x8(r4)
@@ -119,7 +119,7 @@ asm void fn_80191AD0(...) {
     mr r3, r31
     li r4, 0x2
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     lwz r29, 0x3c(r3)
     mr r3, r29
     bl fn_8001D2A4
@@ -193,11 +193,11 @@ asm void fn_80191AD0(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r29, 0x48(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L91C54
     mr r4, r29
-    bl fn_801658DC
+    bl SetObjectText
     L91C54:
     mr r3, r31
     li r4, 0x7

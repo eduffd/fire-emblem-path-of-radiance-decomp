@@ -4,8 +4,8 @@ extern void fn_8008563C(void*);
 extern void fn_80086020(void);
 extern void fn_80086C14(void);
 extern void fn_800875B4(void);
-extern void* fn_8000CAA0(void*, int, int);
-extern void fn_801475FC(char*, int, char*);
+extern void* CreateProcChild(void*, int, int);
+extern void StartSoundEffect(char*, int, char*);
 
 extern char lbl_80289894[];
 extern char lbl_8026C86C[0x50];

@@ -30,18 +30,18 @@ extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
 extern void fn_800067B4(...);
 extern void fn_80007340(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8000C0C0(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000CD60(...);
 extern void fn_800233D0(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_800462FC(...);
 extern void fn_80046360(...);
 extern void fn_80059F64(...);
@@ -57,12 +57,12 @@ extern void fn_80069EA8(...);
 extern void fn_8006A384(...);
 extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_800AA188(...);
 extern void fn_800C426C(...);
 extern void fn_800C428C(...);
 extern void fn_800C42AC(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80124E58(...);
 extern void fn_80125388(...);
 extern void fn_801258E4(...);
@@ -70,9 +70,9 @@ extern void fn_80125BB0(...);
 extern void fn_8012600C(...);
 extern void fn_801479C4(...);
 extern void fn_80147B9C(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
@@ -146,7 +146,7 @@ asm void fn_80123D1C(...) {
     addi r4, r1, 0x18
     lwz r3, 0x58(r3)
     li r5, 0x8
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     bl fn_800067B4
     lbz r4, 0x4e(r26)
     lis r0, 0x4330
@@ -173,15 +173,15 @@ asm void fn_80123D1C(...) {
     lfd f0, 0x198(r1)
     fsubs f3, f0, f3
     bl fn_802025C0
-    bl fn_80040844
+    bl GetBMap
     addi r4, r1, 0x158
     addi r3, r3, 0x70
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80067FDC
     addi r4, r1, 0x158
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_8036A310(r0)
     addi r3, r1, 0xf8
     lfs f2, lbl_8036A314(r0)
@@ -191,15 +191,15 @@ asm void fn_80123D1C(...) {
     addi r3, r1, 0xc8
     lfs f2, lbl_8036A318(r0)
     fmr f3, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xf8
     addi r4, r1, 0xc8
     addi r5, r1, 0x128
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x128
     addi r3, r1, 0x158
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x128
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -459,7 +459,7 @@ asm void fn_80123D1C(...) {
     lfd f0, 0x190(r1)
     fsubs f1, f1, f3
     fsubs f3, f0, f3
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lbz r5, 0x50(r26)
     lis r4, 0x4330
     lbz r0, 0x51(r26)
@@ -486,7 +486,7 @@ asm void fn_80123D1C(...) {
     lfd f0, 0x1a0(r1)
     fsubs f1, f1, f3
     fsubs f3, f0, f3
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f1, lbl_8036A310(r0)
     addi r3, r1, 0xf8
     lfs f2, lbl_8036A314(r0)
@@ -508,33 +508,33 @@ asm void fn_80123D1C(...) {
     fmr f1, f31
     addi r3, r1, 0xc8
     fmr f3, f31
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f1, lbl_8036A31C(r0)
     addi r3, r1, 0x98
     lfs f0, 0x0(r23)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0xc8
     addi r4, r1, 0xf8
     addi r5, r1, 0x128
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x128
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x128
     addi r3, r1, 0x98
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x128
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x128
     addi r3, r1, 0x158
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x128
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -811,7 +811,7 @@ asm void fn_801246FC(...) {
     sth r3, 0x56(r27)
     sth r3, 0x54(r27)
     stb r0, 0x52(r27)
-    bl fn_80040844
+    bl GetBMap
     lbz r0, 0x68(r3)
     cmplwi r0, 0x1
     bne L24760
@@ -1028,7 +1028,7 @@ asm void fn_8012497C(...) {
     stfd f0, 0x60(r1)
     lwz r0, 0x64(r1)
     stb r0, 0x4d(r26)
-    bl fn_80040844
+    bl GetBMap
     lis r4, 0x807
     mr r31, r3
     addi r30, r4, 0x807
@@ -1573,7 +1573,7 @@ asm void fn_80125130(...) {
     li r5, 0x1
     bl fn_80147B9C
     L25220:
-    bl fn_80040844
+    bl GetBMap
     lfs f0, 0x6c(r3)
     addi r3, r30, 0x38
     mr r4, r3
@@ -1590,7 +1590,7 @@ asm void fn_80125130(...) {
     bl fn_8006D948
     stw r3, 0x54(r30)
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L2528c
     li r0, 0x0
@@ -1682,7 +1682,7 @@ asm void fn_80125388(...) {
     addi r4, r1, 0x8
     lwz r3, 0x54(r3)
     li r5, 0x7
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x8
     li r4, 0x0
     bl GXLoadTexObj
@@ -1754,12 +1754,12 @@ asm void fn_80125388(...) {
     bl GXSetZMode
     li r3, 0x2
     bl GXSetCullMode
-    bl fn_80040844
+    bl GetBMap
     mr r31, r3
     bl fn_80067FDC
     addi r4, r31, 0x70
     addi r5, r1, 0x28
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x28
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -1953,24 +1953,24 @@ asm void fn_80125624(...) {
     stfs f1, 0x58(r4)
     addi r4, r4, 0x4
     bdnz L25714
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A30C(r0)
     lfs f3, lbl_8036A384(r0)
     fmr f2, f1
     lfs f4, lbl_8036A308(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, 0x6c(r31)
     li r4, 0x6
     li r5, 0x411
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0xb
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, fn_801258E4@ha
     mr r4, r31
     addi r3, r3, fn_801258E4@l
     bl fn_80007340
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     L25800:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)
@@ -2012,7 +2012,7 @@ asm void fn_80125818(...) {
     addi r3, r3, 0xbb
     bl fn_80147B9C
     L2588c:
-    bl fn_80040844
+    bl GetBMap
     lbz r0, 0x68(r3)
     cmplwi r0, 0x1
     bne L258b8
@@ -2209,7 +2209,7 @@ asm void fn_80125AE0(...) {
     fmul f1, f2, f1
     fmul f31, f1, f0
     frsp f31, f31
-    bl fn_80040844
+    bl GetBMap
     lwz r3, 0x30(r3)
     stfs f31, 0x48(r3)
     L25b78:
@@ -2243,7 +2243,7 @@ asm void fn_80125BB0(...) {
     addi r3, r3, lbl_80290328@l
     stmw r25, 0x134(r1)
     addi r30, r4, lbl_80274EE0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     mr. r31, r3
     bne L25be4
     li r3, 0x1
@@ -2314,11 +2314,11 @@ asm void fn_80125BB0(...) {
     addi r3, r1, 0x94
     addi r4, r1, 0x64
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0xc4
     addi r4, r1, 0x94
     addi r5, r1, 0xf4
-    bl fn_80202024
+    bl MatrixMultiply
     mr r4, r26
     addi r3, r1, 0xf4
     li r5, 0x0
@@ -2326,7 +2326,7 @@ asm void fn_80125BB0(...) {
     lwz r3, 0x54(r31)
     addi r4, r1, 0x44
     li r5, 0x5
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     mr r4, r27
     addi r3, r1, 0x44
     bl GXLoadTexObj
@@ -2506,7 +2506,7 @@ asm void fn_80125F3C(...) {
     stb r0, 0x49(r31)
     bl fn_8006D948
     stw r3, 0x54(r31)
-    bl fn_80040844
+    bl GetBMap
     lis r4, fn_80125BB0@ha
     lis r6, 0x1
     addi r5, r4, fn_80125BB0@l
@@ -2529,7 +2529,7 @@ asm void fn_80125FC8(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    bl fn_80040844
+    bl GetBMap
     lis r5, fn_80125BB0@ha
     li r4, 0x0
     addi r5, r5, fn_80125BB0@l

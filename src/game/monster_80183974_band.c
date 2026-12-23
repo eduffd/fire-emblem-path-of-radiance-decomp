@@ -1,6 +1,6 @@
 /* Six-function band of game/monster_80183780.s: .text 0x80183A5C-0x80183C6C. */
 
-extern unsigned int fn_8000C0C0(void*);
+extern unsigned int FindProcInstance(void*);
 extern void fn_8004FE98(void*, int);
 extern void* fn_8000CA64(void*, void*);
 extern int fn_800AA188(void);
@@ -11,7 +11,7 @@ extern unsigned char lbl_80295DF0[];
 extern unsigned char lbl_80295D8C[];
 
 int fn_80183A5C(void) {
-    return fn_8000C0C0(&lbl_80295A78[0]) != 0;
+    return FindProcInstance(&lbl_80295A78[0]) != 0;
 }
 
 void fn_80183A90(void* arg0) {

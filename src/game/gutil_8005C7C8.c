@@ -4,7 +4,7 @@ extern void OSGetTime(...);
 extern void __div2i(...);
 extern void OSYieldThread(...);
 extern void fn_8003FED8(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void DVDCancel(...);
 extern void strcmp(...);
 extern void fn_801ECE40(...);
@@ -290,7 +290,7 @@ asm void fn_8005C8D8(...) {
     blt L8005CB04
     L8005CB80:
     lwz r3, 0x38(r29)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stb r0, 0x0(r29)
     stw r0, 0x2c(r29)
@@ -596,7 +596,7 @@ asm void fn_8005CF6C(...) {
     addi r3, r31, 0x40
     bl DVDCancel
     lwz r3, 0x38(r31)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stb r0, 0x0(r31)
     stw r0, 0x2c(r31)
@@ -1314,7 +1314,7 @@ asm void fn_8005D690(...) {
     blt L8005D8F4
     L8005D970:
     lwz r3, 0x38(r31)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stb r0, 0x0(r31)
     stw r0, 0x2c(r31)

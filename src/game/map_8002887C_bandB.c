@@ -19,7 +19,7 @@ extern void fn_800AA4F8(SWork* work);
 extern void fn_800F0C30(unsigned char a, unsigned char b, signed char c);
 extern unsigned char lbl_802EF4C8[0x20];
 extern void fn_8018DC18(void);
-extern void fn_8000C60C(unsigned long arg);
+extern void DestroyProcInstance(unsigned long arg);
 extern void fn_8000C070(unsigned long a, unsigned long b);
 extern unsigned char fn_800281F4(void* arg);
 extern void fn_800281D8(void* arg);
@@ -27,7 +27,7 @@ extern void fn_800281D8(void* arg);
 void fn_80028B4C(unsigned long arg) {
     if (lbl_802EF4C8[8] == 0x35) {
         fn_8018DC18();
-        fn_8000C60C(arg);
+        DestroyProcInstance(arg);
     }
 }
 

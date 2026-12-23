@@ -86,7 +86,7 @@ extern s32 CARDDelete(s32 chan, const char* fileName);
 extern s32 CARDCreate(s32 chan, const char* fileName, s32 size, void* fileInfo);
 extern s32 CARDWrite(void* fileInfo, const void* buf, s32 length, s32 offset);
 extern void* fn_800C4638(unsigned long size, const char* name, s32 arg2);
-extern void fn_800C4588(void* work);
+extern void HeapFree(void* work);
 extern void fn_800EBF58(void);
 
 extern struct CardWork lbl_80320C20;
@@ -125,7 +125,7 @@ void fn_800EB884(void) {
                 CARDClose(&lbl_80320C20.fileInfo);
             }
         }
-        fn_800C4588(lbl_80320C20.work);
+        HeapFree(lbl_80320C20.work);
         lbl_80320C20.work = 0;
     }
 }
@@ -196,7 +196,7 @@ extern s32 CARDWrite(void* fileInfo, const void* buf, s32 length, s32 offset);
 extern s32 CARDClose(void* fileInfo);
 extern s32 CARDGetStatus(s32 chan, s32 fileNo, void* stat);
 extern s32 CARDSetStatus(s32 chan, s32 fileNo, void* stat);
-extern void* fn_800C42D8(s32 size);
+extern void* HeapAlloc(s32 size);
 extern void* fn_8017A7D4(void* obj, char* name);
 extern s32 fn_8017A600(void* obj, char* name);
 extern int fn_800056CC(char* fmt, ...);
@@ -217,7 +217,7 @@ void fn_800EBACC(char* name, char* fileName) {
     if (fileName == 0) {
         fileName = lbl_802725D8 + 0x70;
     }
-    obj = fn_800C42D8(0x14);
+    obj = HeapAlloc(0x14);
     if (obj != 0) {
         obj = (struct SaveObj*)fn_8017A7D4(obj, name);
     }
@@ -333,7 +333,7 @@ extern s32 CARDOpen(s32 chan, const char* fileName, void* fileInfo);
 extern s32 CARDRead(void* fileInfo, void* buf, unsigned long length, s32 offset);
 extern s32 CARDClose(void* fileInfo);
 extern s32 CARDGetStatus(s32 chan, s32 fileNo, void* stat);
-extern void* fn_800C42D8(s32 size);
+extern void* HeapAlloc(s32 size);
 extern void* fn_800C4638(unsigned long size, const char* name, s32 arg2);
 extern int fn_800056CC(char* fmt, ...);
 extern void fn_8017A310(void* obj, char* path);
@@ -361,7 +361,7 @@ void fn_800EBD78(char* fileName, char* path) {
         CARDGetStatus(0, lbl_80320C20.fileNo, &stat);
         size = stat.length;
         fn_800056CC(lbl_802725D8 + 0x288, size);
-        obj = (struct SaveObj*)fn_800C42D8(0x14);
+        obj = (struct SaveObj*)HeapAlloc(0x14);
         if (obj != 0) {
             obj->vt = (struct SaveVt*)(void*)lbl_802842A4;
             obj->field4 = 0;

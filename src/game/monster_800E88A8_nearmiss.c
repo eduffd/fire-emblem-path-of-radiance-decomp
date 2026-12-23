@@ -9,7 +9,7 @@
  *   fn_800E88A8 (324B) 71 raw diffs, ONE mechanism short: the DOL homes the
  *     buf48 frame address in callee-saved r29 (stw r29, 0x74(r1) in the
  *     prologue, addi r29, r1, 0x48 AFTER the fn_800C8DCC call, feeding the
- *     strlen arg and the fn_800C96F8 arg across the strlen call). Plain and
+ *     strlen arg and the SetString arg across the strlen call). Plain and
  *     register char* p spellings both rematerialize instead (addi r3/addi
  *     r4, r1, 0x48 per use) and skip the r29 save; fn_800C8DCC's own arg is
  *     a direct addi r3, r1, 0x48 in the DOL, so p cannot be assigned earlier.
@@ -44,7 +44,7 @@ typedef struct M3 {
 extern void fn_800E4688(void* arg0, int arg1, void* arg2);
 extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
 extern void fn_800C8DCC(void* arg0, void* arg1, void* arg2);
-extern void fn_800C96F8(void* arg0, void* arg1, int arg2);
+extern void SetString(void* arg0, void* arg1, int arg2);
 extern void fn_800C9A60(void* arg0, int arg1);
 extern void fn_8022C1E8(void* arg0, void (*arg1)(void*, int), int arg2, int arg3);
 extern void fn_800DF724(void* arg0, int arg1);
@@ -82,7 +82,7 @@ void* fn_800E88A8(M3* arg0, int arg1, void* arg2) {
     fn_800C9ABC(&s1c, lbl_802723E8 + 7, &t0c);
     fn_800C8DCC(buf48, arg2, &s1c);
     p = buf48;
-    fn_800C96F8(&arg0->fieldAC, p, strlen(p));
+    SetString(&arg0->fieldAC, p, strlen(p));
     fn_800C9A60(&s1c, -1);
     fn_800C9ABC(&s10, lbl_802723E8 + 0xc, &t8);
     fn_800C8DCC(s28, arg2, &s10);

@@ -1,6 +1,6 @@
 extern char lbl_80277B10[0x6C];
 
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern void fn_8016A6A4(void*);
 extern void fn_80161F7C(void*);
 extern void fn_8003F670(int);
@@ -12,7 +12,7 @@ extern int fn_80161FB8(void*);
 extern void fn_8000C188(void*);
 
 void* fn_80168E90(void* arg) {
-    void* p = fn_8000CAA0(lbl_80277B10, arg);
+    void* p = CreateProcChild(lbl_80277B10, arg);
     if (p != 0) {
         fn_8016A6A4(p);
     }

@@ -1,6 +1,6 @@
 int fn_80033F18(void*, int);
 
-void fn_80034068(char* arg, int arg1, signed char val) {
+void AppendAnimField(char* arg, int arg1, signed char val) {
     char* entry;
     int ret;
     ret = fn_80033F18(arg, arg1);

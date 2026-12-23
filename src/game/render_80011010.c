@@ -1,6 +1,6 @@
 
 extern void fn_8006EEFC(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80105284(...);
 extern void fn_801053CC(...);
 extern unsigned char lbl_80267DC8[];
@@ -15,7 +15,7 @@ asm void fn_800110B8(...) {
     li r3, 0x10
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L110E0
     bl fn_801053CC
@@ -30,7 +30,7 @@ asm void fn_800110B8(...) {
     li r5, 0x0
     bl fn_80105284
     li r3, 0x10
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L11118
     bl fn_801053CC
@@ -46,7 +46,7 @@ asm void fn_800110B8(...) {
     li r5, 0x0
     bl fn_80105284
     li r3, 0x10
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L11154
     bl fn_801053CC
@@ -62,7 +62,7 @@ asm void fn_800110B8(...) {
     li r5, 0x0
     bl fn_80105284
     li r3, 0x10
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L11190
     bl fn_801053CC

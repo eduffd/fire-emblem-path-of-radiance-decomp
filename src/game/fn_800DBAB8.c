@@ -1,5 +1,5 @@
 
-extern void fn_80202300(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern float lbl_80369E70;
 extern float lbl_80369E80;
@@ -24,7 +24,7 @@ asm void fn_800DBAB8(...) {
     stfs f0, 0x10(r1)
     lfs f0, 0x58(r31)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x14
     mr r5, r4

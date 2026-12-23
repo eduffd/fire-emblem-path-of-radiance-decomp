@@ -40,13 +40,13 @@ extern void fn_80069354(...);
 extern void fn_80069810(...);
 extern void fn_8006DA64(...);
 extern void fn_8006EBC4(...);
-extern void fn_8006ECCC(...);
-extern void fn_800C4588(...);
+extern void GXInitTexObjFromEntry(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_80201FC4(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void strcmp(...);
 
@@ -178,7 +178,7 @@ asm void fn_80068558(...) {
     bdnz L685bc
     b L686f0
     L686d0:
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x18(r27)
     stw r0, 0x18(r27)
@@ -309,7 +309,7 @@ asm void fn_80068558(...) {
     bdnz L68790
     b L688c0
     L688a0:
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x18(r30)
     stw r0, 0x18(r30)
@@ -1119,7 +1119,7 @@ asm void fn_80069354(...) {
     mr r3, r27
     addi r31, r6, lbl_80285E88@l
     addi r4, r1, 0x14
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     lbz r0, lbl_80367301(r0)
     cmplwi r0, 0x8
     blt L693dc
@@ -1249,26 +1249,26 @@ asm void fn_80069354(...) {
     lfs f1, lbl_80369274(r0)
     addi r3, r1, 0x64
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     fneg f0, f31
     lfs f1, lbl_80369278(r0)
     addi r3, r1, 0x94
     li r4, 0x7a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x94
     addi r4, r1, 0x64
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_8036927C(r0)
     addi r3, r1, 0x64
     lfs f3, lbl_80369270(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x64
     addi r4, r1, 0x94
     addi r5, r1, 0x34
-    bl fn_80202024
+    bl MatrixMultiply
     L695e4:
     lfs f0, lbl_80369280(r0)
     fcmpu cr0, f0, f28
@@ -1280,7 +1280,7 @@ asm void fn_80069354(...) {
     addi r3, r1, 0x64
     lfs f2, lbl_80369284(r0)
     fmr f3, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     fmr f1, f28
     lfs f3, lbl_80369280(r0)
     fmr f2, f27
@@ -1289,20 +1289,20 @@ asm void fn_80069354(...) {
     addi r3, r1, 0xc4
     addi r4, r1, 0x64
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80369270(r0)
     addi r3, r1, 0x64
     lfs f2, lbl_80369280(r0)
     fmr f3, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0xc4
     addi r3, r1, 0x64
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x34
     addi r3, r1, 0xc4
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L69664:
     lfs f0, lbl_80369270(r0)
     fcmpu cr0, f0, f30
@@ -1314,11 +1314,11 @@ asm void fn_80069354(...) {
     lfs f3, lbl_80369270(r0)
     fneg f2, f29
     addi r3, r1, 0x64
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x34
     addi r3, r1, 0x64
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L6969c:
     lbz r0, lbl_80367303(r0)
     cmplwi r0, 0x3c

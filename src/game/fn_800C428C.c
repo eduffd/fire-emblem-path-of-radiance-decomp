@@ -1,5 +1,5 @@
-extern void fn_800C4588(void*);
+extern void HeapFree(void*);
 
 void fn_800C428C(void* arg0) {
-    fn_800C4588(arg0);
+    HeapFree(arg0);
 }

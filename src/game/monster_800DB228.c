@@ -1,8 +1,8 @@
 
 extern void fn_80010B78(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
+extern void GetStringData(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800E4688(...);
@@ -30,7 +30,7 @@ asm void fn_800DB228(...) {
     cmplwi r0, 0x0
     beq LDB284
     addi r3, r31, 0xac
-    bl fn_800C93EC
+    bl GetStringData
     lfs f1, lbl_80369E60(r0)
     li r4, -0x1
     bl fn_80010B78
@@ -141,7 +141,7 @@ asm void fn_800DB338(...) {
     mr r5, r3
     addi r3, r30, 0xac
     addi r4, r1, 0xc8
-    bl fn_800C96F8
+    bl SetString
     lis r4, lbl_80271560@ha
     addi r3, r1, 0x30
     addi r4, r4, lbl_80271560@l

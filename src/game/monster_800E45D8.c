@@ -2,12 +2,12 @@
 extern void fn_80067440(...);
 extern void fn_80067478(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DF6B8(...);
@@ -16,7 +16,7 @@ extern void fn_800E01C8(...);
 extern void fn_800E2CF4(...);
 extern void fn_80201FC4(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
+extern void MatrixMultiply(...);
 extern void strlen(...);
 
 extern unsigned char lbl_80271FC0[];
@@ -112,7 +112,7 @@ asm void fn_800E4688(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x50
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x38
     li r4, -0x1
     bl fn_800C9A60
@@ -132,7 +132,7 @@ asm void fn_800E4688(...) {
     mr r5, r3
     mr r4, r28
     addi r3, r1, 0x44
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x2c
     li r4, -0x1
     bl fn_800C9A60
@@ -159,7 +159,7 @@ asm void fn_800E4688(...) {
     addi r4, r4, lbl_80271FC0@l
     addi r3, r1, 0x50
     addi r4, r4, 0x1a
-    bl fn_800C96F8
+    bl SetString
     Le47e4:
     lis r3, lbl_80271FC0@ha
     addi r3, r3, lbl_80271FC0@l
@@ -176,10 +176,10 @@ asm void fn_800E4688(...) {
     cmpwi r3, 0x0
     beq Le48cc
     addi r3, r1, 0x44
-    bl fn_800C93EC
+    bl GetStringData
     mr r28, r3
     addi r3, r1, 0x50
-    bl fn_800C93EC
+    bl GetStringData
     lwz r12, 0x10(r29)
     mr r4, r3
     mr r3, r29
@@ -193,7 +193,7 @@ asm void fn_800E4688(...) {
     cmplwi r0, 0x0
     bne Le487c
     li r3, 0x14
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq Le4878
     bl fn_800E01C8
@@ -217,7 +217,7 @@ asm void fn_800E4688(...) {
     addi r4, r1, 0x20
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x20
     li r4, -0x1
     bl fn_800C9A60
@@ -376,7 +376,7 @@ asm void fn_800E4A78(...) {
     fdivs f0, f1, f30
     stfs f2, 0xc(r1)
     stfs f0, 0x2c(r1)
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x38
     addi r4, r30, 0x10
     bl fn_80201FF0

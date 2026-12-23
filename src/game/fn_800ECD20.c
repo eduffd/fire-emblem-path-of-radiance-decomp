@@ -31,7 +31,7 @@ extern void* lbl_803678C0;
 extern int sprintf(char*, char*, ...);
 extern unsigned int strlen(const char*);
 extern int fn_800DC44C(void*);
-extern void fn_800C96F8(void*, void*, int);
+extern void SetString(void*, void*, int);
 extern char* fn_8011C9F4(void*);
 extern void fn_800C992C(void*, void*, int);
 extern int fn_8011C9E4(void*);
@@ -54,7 +54,7 @@ int fn_800ECD20(void) {
     buf14.f1 = 0;
     cnt = fn_800DC44C(*(void**)((char*)lbl_803678C0 + 0x478)) + 1;
     sprintf(num, lbl_80272880 + 8, cnt);
-    fn_800C96F8(&buf14, num, strlen(num));
+    SetString(&buf14, num, strlen(num));
     s = fn_8011C9F4(*(void**)((char*)lbl_803678C0 + 0x454));
     fn_800C992C(&buf14, s, strlen(s));
     fn_800C992C(&buf14, alt_80272880_b + 0xf, strlen(lbl_80272880 + 0xf));

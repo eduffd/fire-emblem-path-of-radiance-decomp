@@ -8,7 +8,7 @@ typedef struct S {
 
 extern float lbl_80369CF4;
 extern int fn_800C0658();
-extern void fn_8000CAA0(void* arg0, void* arg1);
+extern void CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8000C188(void* arg0);
 extern int fn_801F89AC(int arg0, int arg1);
@@ -26,7 +26,7 @@ int fn_800B6AE4(int arg0) {
 }
 
 int fn_800B6B20(void) {
-    fn_8000CAA0(lbl_8028D298, (void*)fn_800C0658());
+    CreateProcChild(lbl_8028D298, (void*)fn_800C0658());
     fn_80013864();
     return 1;
 }

@@ -1,9 +1,9 @@
 
-extern void fn_800C42D8(...);
-extern void fn_800C93EC(...);
+extern void HeapAlloc(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
@@ -38,10 +38,10 @@ asm void fn_800DA608(...) {
     stw r4, 0x10(r1)
     lwz r4, 0x6c(r30)
     add r4, r4, r0
-    bl fn_800C9758
+    bl CopyStringRange
     li r29, 0x0
     li r3, 0xc8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LDA6F4
     lfs f0, lbl_80369E34(r0)
@@ -144,7 +144,7 @@ asm void fn_800DA748(...) {
     addi r4, r4, lbl_802711B0@l
     addi r3, r1, 0x8
     addi r4, r4, 0x189
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x8
     addi r4, r31, 0x70
     li r5, 0x0
@@ -176,7 +176,7 @@ asm void fn_800DA748(...) {
     addi r3, r1, 0x8
     bl fn_800C992C
     addi r3, r1, 0x8
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     lwz r3, 0x10(r31)
     bl fn_800E5044
@@ -218,7 +218,7 @@ asm void fn_800DA894(...) {
     stw r7, 0x1c(r1)
     lwz r4, 0x54(r31)
     add r4, r4, r0
-    bl fn_800C9758
+    bl CopyStringRange
     lwz r3, 0x4(r31)
     lis r4, lbl_802711B0@ha
     addi r5, r4, lbl_802711B0@l
@@ -237,7 +237,7 @@ asm void fn_800DA894(...) {
     addi r4, r4, lbl_802711B0@l
     addi r3, r1, 0x18
     addi r4, r4, 0x1a4
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x18
     addi r4, r1, 0xc
     li r5, 0x0
@@ -255,7 +255,7 @@ asm void fn_800DA894(...) {
     bl fn_800C992C
     li r28, 0x0
     li r3, 0x54
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq LDA9C8
     lis r4, lbl_802711B0@ha

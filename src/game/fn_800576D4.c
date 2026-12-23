@@ -1,6 +1,6 @@
 extern void fn_8006D8E8(void* arg0);
 extern void fn_800C428C(void* arg0);
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern void* fn_8006D948(char* arg0);
 extern float lbl_80369108;
 extern char lbl_8026AD80[];
@@ -25,7 +25,7 @@ void fn_800576D4(void* arg0, unsigned char arg1) {
         *(int*)((char*)arg0 + 0x28) = 0;
     }
     if (arg1 != 0) {
-        r30 = fn_800C42D8(0x58);
+        r30 = HeapAlloc(0x58);
         if (r30 != 0) {
             *(int*)((char*)r30 + 0x44) = 8;
             *(int*)((char*)r30 + 0x48) = 0;
@@ -42,7 +42,7 @@ void fn_800576D4(void* arg0, unsigned char arg1) {
             }
         }
         *(void**)((char*)arg0 + 0x24) = r30;
-        r30 = fn_800C42D8(0x58);
+        r30 = HeapAlloc(0x58);
         if (r30 != 0) {
             *(int*)((char*)r30 + 0x44) = 4;
             *(int*)((char*)r30 + 0x48) = 0;

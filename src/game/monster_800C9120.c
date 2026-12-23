@@ -2,8 +2,8 @@
 extern void fn_8005C7E8(...);
 extern void fn_8005C808(...);
 extern void fn_800C8A9C(...);
-extern void fn_800C93EC(...);
-extern void fn_800C9758(...);
+extern void GetStringData(...);
+extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
@@ -38,7 +38,7 @@ asm void fn_800C91EC(...) {
     stw r0, 0x48(r3)
     stw r0, 0x44(r3)
     stw r0, 0x40(r3)
-    bl fn_800C9758
+    bl CopyStringRange
     li r5, 0x0
     lis r3, lbl_80270350@ha
     stw r5, 0x18(r30)
@@ -87,7 +87,7 @@ asm void fn_800C91EC(...) {
     stw r4, 0x50(r1)
     stw r0, 0x54(r1)
     stw r29, 0x24(r30)
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C808
     mr. r28, r3
     beq LC932C

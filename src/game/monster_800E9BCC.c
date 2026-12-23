@@ -12,7 +12,7 @@ extern void fn_8000C070(...);
 extern void fn_8006EDA0(...);
 extern void fn_8006EDD8(...);
 extern void fn_8006EEFC(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_800EB80C(...);
 
@@ -260,7 +260,7 @@ asm void fn_800E9CE4(...) {
     lwzx r0, r3, r0
     xor r31, r5, r0
     bdnz LE9E64
-    bl fn_800C4588
+    bl HeapFree
     li r0, -0x1
     lwz r3, 0x1c00(r29)
     xor r0, r31, r0
@@ -451,7 +451,7 @@ asm void fn_800E9CE4(...) {
     li r5, 0x8
     bl fn_80006298
     mr r3, r31
-    bl fn_800C4588
+    bl HeapFree
     lis r4, lbl_80320C20@ha
     lis r3, fn_800EB80C@ha
     addi r4, r4, lbl_80320C20@l

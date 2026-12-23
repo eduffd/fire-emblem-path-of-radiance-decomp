@@ -1,6 +1,6 @@
 
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
+extern void GetStringData(...);
+extern void SetString(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
@@ -40,7 +40,7 @@ asm void fn_800DA368(...) {
     addi r4, r4, lbl_802711B0@l
     addi r3, r1, 0x8
     addi r4, r4, 0x12a
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x8
     addi r4, r31, 0x70
     li r5, 0x0
@@ -57,7 +57,7 @@ asm void fn_800DA368(...) {
     addi r4, r4, 0x130
     bl fn_800C992C
     addi r3, r1, 0x8
-    bl fn_800C93EC
+    bl GetStringData
     lis r4, lbl_802711B0@ha
     addi r4, r4, lbl_802711B0@l
     addi r4, r4, 0x139
@@ -81,10 +81,10 @@ asm void fn_800DA368(...) {
     mr r4, r27
     bl fn_800E5070
     mr r29, r3
-    bl fn_800C93EC
+    bl GetStringData
     mr r25, r3
     addi r3, r29, 0xc
-    bl fn_800C93EC
+    bl GetStringData
     lwz r29, 0x18(r29)
     mr r24, r3
     mr r3, r26

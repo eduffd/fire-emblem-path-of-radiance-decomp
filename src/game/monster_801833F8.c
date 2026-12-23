@@ -1,7 +1,7 @@
 
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_800102BC(...);
 extern void fn_8008AB7C(...);
@@ -57,10 +57,10 @@ asm void fn_80183434(...) {
     lha r0, 0x3a(r30)
     cmpwi r0, 0x5
     blt L83570
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036ACC4(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lbz r0, 0x2d(r30)
     li r28, 0x0
     cmplwi r0, 0x0
@@ -111,10 +111,10 @@ asm void fn_80183434(...) {
     li r7, 0x19
     li r8, 0x4b
     bl fn_8008AB7C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036ACD0(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     L83570:
     lmw r27, 0x1c(r1)
     lwz r0, 0x34(r1)
