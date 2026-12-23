@@ -259,35 +259,59 @@ def _symbol_addresses(text: str) -> dict[str, int]:
 
 def _add_reuse_self_maps(text: str, sym_map: dict[str, str],
                          gfee_addrs: dict[str, int],
-                         version_addrs: dict[str, int]) -> str:
-    """Add a -D<new>=<old> remap when a renamed symbol shares the
-    version symbol's address/name and the row had no explicit remap."""
+                         version_addrs: dict[str, int],
+                         source_lookup=None) -> str:
+    """Add -D<new>=<old> remaps when a renamed symbol shares the version
+    symbol's address/name and an owning or calling reuse row has no remap.
+    The range check covers the defining unit; source_lookup extends the
+    same map to every shared caller unit that mentions the new token."""
     if not sym_map:
         return text
-    out = []
-    for body, end in _lines(text):
+    lines = list(_lines(text))
+    tokens: dict[str, set[str] | None] = {}
+    additions: dict[str, set[str]] = {}
+    for body, _end in lines:
         fields = body.split("\t")
-        if len(fields) < 5 or fields[1] != ".text":
-            out.append(body + end)
+        if len(fields) < 5 or fields[:5] == ["unit", "section", "start",
+                                            "end", "flags"]:
             continue
-        try:
-            start = int(fields[2], 16)
-            stop = int(fields[3], 16)
-        except ValueError:
-            out.append(body + end)
-            continue
+        unit = fields[0]
+        if unit not in tokens:
+            source = (source_lookup(unit)
+                      if source_lookup is not None else None)
+            tokens[unit] = (set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*",
+                                           source))
+                            if source is not None else None)
         flags = fields[4]
-        added = False
         for old, new in sym_map.items():
             addr = gfee_addrs.get(new)
-            if addr is None or not (start <= addr < stop):
+            if addr is None or version_addrs.get(old) != addr:
                 continue
             if f"-D{new}=" in flags:
                 continue
-            if version_addrs.get(old) == addr:
-                flags += ("" if not flags else " ") + f"-D{new}={old}"
-                added = True
-        if added:
+            in_range = False
+            if fields[1] == ".text":
+                try:
+                    start = int(fields[2], 16)
+                    stop = int(fields[3], 16)
+                except ValueError:
+                    start = stop = 0
+                in_range = start <= addr < stop
+            used = tokens[unit] is not None and new in tokens[unit]
+            if in_range or used:
+                additions.setdefault(unit, set()).add(f"-D{new}={old}")
+    if not additions:
+        return text
+    out = []
+    for body, end in lines:
+        fields = body.split("\t")
+        add = additions.get(fields[0]) if len(fields) >= 5 else None
+        if add:
+            flags = fields[4]
+            for flag in sorted(add):
+                if flag.split("=", 1)[0] + "=" in flags:
+                    continue
+                flags += ("" if not flags else " ") + flag
             fields[4] = flags
             body = "\t".join(fields)
         out.append(body + end)
@@ -811,6 +835,18 @@ def apply_manifest(root: Path, manifest: Path,
         if sym_text is None:
             sym_text = _read_text(root / SYMBOLS)
         gfee_addrs = _symbol_addresses(sym_text)
+        move_inv = {new: old for old, new in moves}
+
+        def source_lookup(unit: str) -> str | None:
+            if unit.startswith(("gfej01/", "gfep01/")):
+                return None
+            rel = f"src/{unit}"
+            src_rel = move_inv.get(rel, rel)
+            if src_rel in modified:
+                return modified[src_rel]
+            p = root / src_rel
+            return _candidate_text(p) if p.is_file() else None
+
         for rel in REUSE:
             version = "GFEJ01" if "GFEJ01" in rel else "GFEP01"
             vsyms = root / "config" / version / "symbols.txt"
@@ -819,7 +855,8 @@ def apply_manifest(root: Path, manifest: Path,
             version_addrs = _symbol_addresses(_read_text(vsyms))
             _edit(modified, root, rel,
                   lambda t: _add_reuse_self_maps(
-                      t, pending_syms, gfee_addrs, version_addrs))
+                      t, pending_syms, gfee_addrs, version_addrs,
+                      source_lookup=source_lookup))
 
     sym_olds = {r.old for r in sym_rows}
     old_variants = sorted({v for r in file_rows

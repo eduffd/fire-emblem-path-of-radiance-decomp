@@ -255,6 +255,11 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
             "reuse flags LHS/RHS wrong", fails)
     _expect("-DGXOtherHelper=fn_8000BEEF" in reuse,
             "same-address reuse self-map not added", fails)
+    other_row = [ln for ln in reuse.splitlines()
+                 if ln.startswith("game/other.c\t")]
+    _expect(bool(other_row)
+            and "-DGXOtherHelper=fn_8000BEEF" in other_row[0],
+            "caller-row reuse self-map missing on other.c", fails)
     probe = _add_reuse_self_maps(
         "unit\tsection\tstart\tend\tflags\ttemplate\n"
         "game/fn_8000BEEF.c\t.text\t0x8000BEEF\t0x8000BEF8\t\tgame/template_old.c\n",
@@ -264,6 +269,27 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
     )
     _expect("-DGXOtherHelper=" not in probe,
             "wrong-address reuse self-map added", fails)
+    usage_probe = _add_reuse_self_maps(
+        "unit\tsection\tstart\tend\tflags\ttemplate\n"
+        "game/caller.c\t.text\t0x80005000\t0x80005010\t\tgame/template_old.c\n"
+        "game/caller.c\t.extab\t0x80001000\t0x80001010\t\tgame/template_old.c\n",
+        {"fn_8000ABCD": "GXTestHelper"},
+        {"GXTestHelper": 0x80001000},
+        {"fn_8000ABCD": 0x80001000},
+        source_lookup=lambda unit: "void caller(void) { GXTestHelper(); }\n",
+    )
+    _expect(usage_probe.count("-DGXTestHelper=fn_8000ABCD") == 2,
+            "caller-row reuse self-map missing from a unit row", fails)
+    unused_probe = _add_reuse_self_maps(
+        "unit\tsection\tstart\tend\tflags\ttemplate\n"
+        "game/caller.c\t.text\t0x80005000\t0x80005010\t\tgame/template_old.c\n",
+        {"fn_8000ABCD": "GXTestHelper"},
+        {"GXTestHelper": 0x80001000},
+        {"fn_8000ABCD": 0x80001000},
+        source_lookup=lambda unit: "void caller(void) {}\n",
+    )
+    _expect("-DGXTestHelper=" not in unused_probe,
+            "unused caller-row reuse self-map added", fails)
     _expect("-Dlbl_80200000=lbl_JP03" in reuse, "label flag not updated",
             fails)
     reuse_ep = _read(root, "config/GFEP01/reuse.tsv")
