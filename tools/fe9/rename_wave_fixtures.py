@@ -31,7 +31,9 @@ if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from tools.fe9 import cli
-from tools.fe9.rename_wave import RenameError, apply_manifest, census
+from tools.fe9.rename_wave import (
+    RenameError, _add_reuse_self_maps, apply_manifest, census,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -104,7 +106,7 @@ FILES = {
     "config/GFEE01/splits.txt": (
         "game/old_unit.c:\n\t.text start:0x80001000 end:0x80001010\n"
         "game/template_old.c:\n\t.text start:0x80002000 end:0x80002010\n"
-        "game/fn_8000BEEF.c:\n\t.text start:0x80003000 end:0x80003010\n"),
+        "game/fn_8000BEEF.c:\n\t.text start:0x8000BEEF end:0x8000BEF8\n"),
     "config/GFEJ01/splits.txt": (
         "game/old_unit.c:\n\t.text start:0x80001000 end:0x80001010\n"
         "game/template_old.c:\n\t.text start:0x80002000 end:0x80002010\n"),
@@ -251,6 +253,15 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
             "reuse flags LHS/RHS wrong", fails)
     _expect("-DGXOtherHelper=fn_8000BEEF" in reuse,
             "same-address reuse self-map not added", fails)
+    probe = _add_reuse_self_maps(
+        "unit\tsection\tstart\tend\tflags\ttemplate\n"
+        "game/fn_8000BEEF.c\t.text\t0x8000BEEF\t0x8000BEF8\t\tgame/template_old.c\n",
+        {"fn_8000BEEF": "GXOtherHelper"},
+        {"GXOtherHelper": 0x8000BEEF},
+        {"fn_8000BEEF": 0x8000BEF0},
+    )
+    _expect("-DGXOtherHelper=" not in probe,
+            "wrong-address reuse self-map added", fails)
     _expect("-Dlbl_80200000=lbl_JP03" in reuse, "label flag not updated",
             fails)
     reuse_ep = _read(root, "config/GFEP01/reuse.tsv")

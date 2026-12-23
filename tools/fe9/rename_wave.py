@@ -275,7 +275,7 @@ def _add_reuse_self_maps(text: str, sym_map: dict[str, str],
                 continue
             if f"-D{new}=" in flags:
                 continue
-            if old in version_addrs and start <= version_addrs[old] < stop:
+            if version_addrs.get(old) == addr:
                 flags += ("" if not flags else " ") + f"-D{new}={old}"
                 added = True
         if added:
