@@ -18,7 +18,7 @@ extern void fn_8000C070(void*, int);
 extern void fn_80024398(void*, void*, int);
 extern void fn_800BDBC8(void*, void*);
 extern void fn_8011D908(char*, void*);
-extern int fn_8005B918(char*);
+extern int DVDLoadDirectory(char*);
 extern unsigned char fn_8005B888(int);
 extern void* fn_8005B8AC(int);
 extern int fn_8005B8CC(void);
@@ -49,7 +49,7 @@ void fn_8014DEA8(void) {
     fn_800C426C(lbl_80367B70);
     lbl_80367B78 = 0;
     lbl_80367B70 = 0;
-    fn_8005B918(lbl_80277238 + 0x28);
+    DVDLoadDirectory(lbl_80277238 + 0x28);
     for (i = 0; i < fn_8005B8CC(); i++) {
         if (!(fn_8005B888(i) & 0xFF)) {
             sprintf(buf, lbl_80277238 + 0x2d, fn_8005B8AC(i));
@@ -129,7 +129,7 @@ void fn_8014E014(void) {
     int n;
     int j;
 
-    fn_8005B918(lbl_80277238 + 0x28);
+    DVDLoadDirectory(lbl_80277238 + 0x28);
     for (i = 0; i < fn_8005B8CC(); i++) {
         if (!(fn_8005B888(i) & 0xFF)) {
             sprintf(buf, lbl_80277238 + 0x2d, fn_8005B8AC(i));

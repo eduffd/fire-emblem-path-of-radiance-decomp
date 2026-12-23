@@ -1220,7 +1220,7 @@
 	.4byte 0x00002014
 	.4byte fn_800EB854
 	.4byte 0x0000200F
-	.4byte fn_800EAEF0
+	.4byte CARDInitSaveFile
 	.4byte 0x00002014
 	.4byte fn_800EB854
 	.4byte 0x0000200F
@@ -1268,7 +1268,7 @@
 	.4byte fn_800EB210
 	.4byte 0x0000100A
 	.4byte 0x0000200F
-	.4byte fn_800EA418
+	.4byte CARDWriteSaveFile
 	.4byte 0x00002014
 	.4byte fn_800EB854
 	.4byte 0x0000200F

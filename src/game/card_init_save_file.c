@@ -1,4 +1,4 @@
-/* game/monster_800EAEF0_band.c: .text 0x800EAEF0-0x800EB028 (0x138, 1 fn).
+/* game/card_init_save_file.c: .text 0x800EAEF0-0x800EB028 (0x138, 1 fn).
    CARD save-init wrapper. Same struct-typed-extern lever as the landed
    monster_800EB028_band.c (row 1597): flag member stores must alias the
    work/fileInfo member loads under mwcc TBAA, volatile status reproduces
@@ -39,7 +39,7 @@ static inline unsigned char card_check(void* arg) {
     return 0;
 }
 
-void fn_800EAEF0(void* arg0) {
+void CARDInitSaveFile(void* arg0) {
     if (card_check(arg0)) {
         return;
     }

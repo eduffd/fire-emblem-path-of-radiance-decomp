@@ -1301,7 +1301,7 @@ game/btlanm_800431E4_micro.c:
 game/btlanm_800432D8.c:
 	.text       start:0x800432D8 end:0x80043838
 
-game/fn_80043838.c:
+game/gx_setup_temp_texture.c:
 	.text       start:0x80043838 end:0x80043A00
 
 game/btlanm_80043A00.c:
@@ -1927,7 +1927,7 @@ game/fn_8005B8CC.c:
 game/fn_8005B8E8.c:
 	.text       start:0x8005B8E8 end:0x8005B918
 
-game/gutil_8005B8AC.c:
+game/dvd_load_directory.c:
 	.text       start:0x8005B918 end:0x8005BA00
 
 game/fn_8005BA00.c:
@@ -4561,7 +4561,7 @@ game/fn_800E9B80.c:
 game/monster_800E9BCC.c:
 	.text       start:0x800E9BCC end:0x800EA418
 
-game/monster_800EA418_band.c:
+game/card_write_save_file.c:
 	.text       start:0x800EA418 end:0x800EA540
 
 game/fn_800EA540.c:
@@ -4576,7 +4576,7 @@ game/fn_800EA7CC.c:
 game/monster_800EA808.c:
 	.text       start:0x800EA808 end:0x800EAEF0
 
-game/monster_800EAEF0_band.c:
+game/card_init_save_file.c:
 	.text       start:0x800EAEF0 end:0x800EB028
 
 game/monster_800EB028_band.c:

@@ -1018,7 +1018,7 @@ fn_800433AC	.text	0x800433AC	0x8	exact	high	fn_800431E4	.text	0x800431E4	0x8	gam
 fn_800433B4	.text	0x800433B4	0x90	shape	high	GXInitTempTexObj	.text	0x800431EC	0x90	game/btlanm_800431E4_micro.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80043444	.text	0x80043444	0x5C	shape	high	GXDestroyTempTex	.text	0x8004327C	0x5C	game/btlanm_800431E4_micro.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800434A0	.text	0x800434A0	0x560	shape	high	fn_800432D8	.text	0x800432D8	0x560	game/btlanm_800432D8.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_80043A00	.text	0x80043A00	0x1C8	shape	high	fn_80043838	.text	0x80043838	0x1C8	game/fn_80043838.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
+fn_80043A00	.text	0x80043A00	0x1C8	shape	high	GXSetupTempTexture	.text	0x80043838	0x1C8	game/gx_setup_temp_texture.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80043BC8	.text	0x80043BC8	0xC8	shape	high	fn_80043A00	.text	0x80043A00	0xC8	game/btlanm_80043A00.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80043C90	.text	0x80043C90	0x58	shape	high	fn_80043AC8	.text	0x80043AC8	0x58	game/btlanm_80043AC8_micro.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80043CE8	.text	0x80043CE8	0x24	exact	high	fn_80043B20	.text	0x80043B20	0x24	game/btlanm_80043AC8_micro.c	1.0000	match	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=match
@@ -1336,7 +1336,7 @@ fn_8005B6DC	.text	0x8005B6DC	0x68	shape	high	fn_8005B820	.text	0x8005B820	0x68	g
 fn_8005B744	.text	0x8005B744	0x20	shape	high	fn_8005B8AC	.text	0x8005B8AC	0x20	game/fn_8005B8AC.c	1.0000	none	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=none
 fn_8005B764	.text	0x8005B764	0x1C	shape	high	fn_8005B8CC	.text	0x8005B8CC	0x1C	game/fn_8005B8CC.c	1.0000	none	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=none
 fn_8005B780	.text	0x8005B780	0x30	shape	high	fn_8005B8E8	.text	0x8005B8E8	0x30	game/fn_8005B8E8.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_8005B7B0	.text	0x8005B7B0	0xE8	shape	high	fn_8005B918	.text	0x8005B918	0xE8	game/gutil_8005B8AC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
+fn_8005B7B0	.text	0x8005B7B0	0xE8	shape	high	DVDLoadDirectory	.text	0x8005B918	0xE8	game/dvd_load_directory.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_8005B898	.text	0x8005B898	0x8	shape	high	fn_8005BA00	.text	0x8005BA00	0x8	game/fn_8005BA00.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_8005B8A0	.text	0x8005B8A0	0x8	shape	high	fn_8005BA08	.text	0x8005BA08	0x8	game/fn_8005BA08.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_8005B8A8	.text	0x8005B8A8	0x11C	shape	high	fn_8005BA10	.text	0x8005BA10	0x11C	game/gutil_8005BA08.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
@@ -3865,7 +3865,7 @@ fn_800EA3CC	.text	0x800EA3CC	0x4C	shape	high	fn_800E9B80	.text	0x800E9B80	0x4C	g
 fn_800EA418	.text	0x800EA418	0x118	near	medium	fn_800E9BCC	.text	0x800E9BCC	0x118	game/monster_800E9BCC.c	0.9857	match	align: sim=0.9857; call_sig=match
 fn_800EA530	.text	0x800EA530	0x598	near	medium	fn_800E9CE4	.text	0x800E9CE4	0x598	game/monster_800E9BCC.c	0.9916	match	align: sim=0.9916; call_sig=match
 fn_800EAAC8	.text	0x800EAAC8	0x19C	shape	high	fn_800EA27C	.text	0x800EA27C	0x19C	game/monster_800E9BCC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_800EAC64	.text	0x800EAC64	0x128	near	medium	fn_800EA418	.text	0x800EA418	0x128	game/monster_800EA418_band.c	0.9865	match	align: sim=0.9865; call_sig=match
+fn_800EAC64	.text	0x800EAC64	0x128	near	medium	CARDWriteSaveFile	.text	0x800EA418	0x128	game/card_write_save_file.c	0.9865	match	align: sim=0.9865; call_sig=match
 fn_800EAD8C	.text	0x800EAD8C	0x3C	shape	high	fn_800EA540	.text	0x800EA540	0x3C	game/fn_800EA540.c	1.0000	match	align: sim=1.0000; call_sig=match
 fn_800EADC8	.text	0x800EADC8	0x118	near	medium	fn_800EA57C	.text	0x800EA57C	0x118	game/monster_800EA57C.c	0.9857	match	align: sim=0.9857; call_sig=match
 fn_800EAEE0	.text	0x800EAEE0	0x138	near	medium	fn_800EA694	.text	0x800EA694	0x138	game/monster_800EA57C.c	0.9872	match	align: sim=0.9872; call_sig=match
@@ -3874,7 +3874,7 @@ fn_800EB054	.text	0x800EB054	0xEC	near	medium	fn_800EA808	.text	0x800EA808	0xEC	
 fn_800EB140	.text	0x800EB140	0x388	near	medium	fn_800EA8F4	.text	0x800EA8F4	0x388	game/monster_800EA808.c	0.9912	match	align: sim=0.9912; call_sig=match
 fn_800EB4C8	.text	0x800EB4C8	0xEC	shape	high	fn_800EAC7C	.text	0x800EAC7C	0xEC	game/monster_800EA808.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800EB5B4	.text	0x800EB5B4	0x188	shape	high	fn_800EAD68	.text	0x800EAD68	0x188	game/monster_800EA808.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_800EB73C	.text	0x800EB73C	0x138	near	medium	fn_800EAEF0	.text	0x800EAEF0	0x138	game/monster_800EAEF0_band.c	0.9872	differ	align: sim=0.9872; call_sig=differ
+fn_800EB73C	.text	0x800EB73C	0x138	near	medium	CARDInitSaveFile	.text	0x800EAEF0	0x138	game/card_init_save_file.c	0.9872	differ	align: sim=0.9872; call_sig=differ
 fn_800EB874	.text	0x800EB874	0xE4	near	medium	fn_800EB028	.text	0x800EB028	0xE4	game/monster_800EB028_band.c	0.9825	match	align: sim=0.9825; call_sig=match
 fn_800EB958	.text	0x800EB958	0x104	near	medium	fn_800EB10C	.text	0x800EB10C	0x104	game/monster_800EB10C.c	0.9692	match	align: sim=0.9692; call_sig=match
 fn_800EBA5C	.text	0x800EBA5C	0x48	shape	high	fn_800EB210	.text	0x800EB210	0x48	game/fn_800EB210.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
