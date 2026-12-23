@@ -46,6 +46,13 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            reason; a no-.git tree derives the header without crashing; a
            duplicated claim key is named with both line numbers, and the
            live tree validates with one row per claim key
+  ci-lanes hosted CI drift guard (issue #197): synthetic bad workflows
+           fail naming the defect and fix (dumpless off ubuntu-latest,
+           wrong run command, unpinned/arm64 ninja or ruff, model.fixtures
+           injected into the hosted lane, verify off self-hosted or missing
+           model.fixtures, verdict-audit self-hosted); a synthetic inventory
+           leak is refused as report-dependent; missing docs command names
+           doc and command; the live split and hosted inventory are clean
 
 Each case asserts the live tree is clean too, so a stricter check cannot
 be shipped while the real config fails it.
@@ -872,6 +879,168 @@ def check_docgen():
             "and its claim table has one row per key")
 
 
+def check_ci_lanes():
+    """Hosted dump-independent CI drift fixture (issue #197): synthetic bad
+    workflows, an inventory leak, missing docs command, and live split."""
+    from tools.fe9 import ci_lanes, commits
+
+    def block(text: str, job: str) -> str | None:
+        pat = re.compile(
+            rf"(?ms)^  {re.escape(job)}:[ \t]*$\n.*?"
+            r"(?=^  [A-Za-z0-9_-]+:[ \t]*$|\Z)")
+        m = pat.search(text)
+        return m.group(0) if m else None
+
+    def mutate(text: str, job: str, fn) -> str:
+        pat = re.compile(
+            rf"(?ms)^  {re.escape(job)}:[ \t]*$\n.*?"
+            r"(?=^  [A-Za-z0-9_-]+:[ \t]*$|\Z)")
+        m = pat.search(text)
+        _require(m is not None, f"ci.yml has no {job!r} job block")
+        return text[:m.start()] + fn(m.group(0)) + text[m.end():]
+
+    def expect(errors, needles, label):
+        joined = "\n".join(errors)
+        _require(bool(errors), f"{label}: no workflow error was produced")
+        for needle in needles:
+            _require(needle in joined,
+                     f"{label}: error lacks {needle!r}: {joined}")
+        _require("fix:" in joined,
+                 f"{label}: error has no fix line: {joined}")
+
+    live = (REPO / ".github/workflows/ci.yml").open(
+        encoding="utf-8", newline="").read()
+    _require(not ci_lanes.workflow_errors(live),
+             f"live ci.yml fails the hosted split contract: "
+             f"{ci_lanes.workflow_errors(live)}")
+
+    # (a) dumpless runs-on moved to self-hosted
+    bad = mutate(live, "dumpless", lambda b: b.replace(
+        "runs-on: ubuntu-latest", "runs-on: [self-hosted, ARM64]", 1))
+    expect(ci_lanes.workflow_errors(bad),
+           ["dumpless", "ubuntu-latest", "fix:"], "dumpless self-hosted")
+
+    # (b) dumpless run line changed to another command
+    bad = mutate(live, "dumpless", lambda b: b.replace(
+        "run: python3 -m tools.fe9.ci_lanes --run",
+        "run: python3 -m tools.fe9.decisions", 1))
+    expect(ci_lanes.workflow_errors(bad),
+           ["dumpless", "tools.fe9.decisions",
+            "tools.fe9.ci_lanes --run", "fix:"], "dumpless wrong command")
+
+    # (c) ninja pin wrong version and arm64 asset
+    def bad_ninja(b):
+        return (b.replace("NINJA_VERSION=1.13.2", "NINJA_VERSION=1.11.1", 1)
+                 .replace("download/v1.13.2/ninja-linux.zip",
+                          "download/v1.11.1/ninja-aarch64-linux.zip", 1))
+    bad = mutate(live, "dumpless", bad_ninja)
+    expect(ci_lanes.workflow_errors(bad),
+           ["dumpless", "NINJA_VERSION=1.13.2", "x86_64",
+            "ninja-linux.zip", "fix:"], "ninja pin")
+
+    # (d) ruff pin wrong version and arm64 asset
+    def bad_ruff(b):
+        return (b.replace("RUFF_VERSION=0.16.10", "RUFF_VERSION=0.16.9", 1)
+                 .replace(
+                     "download/0.16.10/ruff-x86_64-unknown-linux-gnu.tar.gz",
+                     "download/0.16.9/ruff-aarch64-unknown-linux-gnu.tar.gz", 1))
+    bad = mutate(live, "dumpless", bad_ruff)
+    expect(ci_lanes.workflow_errors(bad),
+           ["dumpless", "RUFF_VERSION=0.16.10", "x86_64",
+            "ruff-x86_64-unknown-linux-gnu.tar.gz", "fix:"], "ruff pin")
+
+    # (e) model.fixtures injected into the hosted job
+    def inject_model(b):
+        return b.replace(
+            "        run: python3 -m tools.fe9.ci_lanes --run",
+            "        run: python3 -m tools.fe9.ci_lanes --run\n"
+            "      - name: Leak report check\n"
+            "        run: python3 -m tools.fe9.model.fixtures", 1)
+    bad = mutate(live, "dumpless", inject_model)
+    expect(ci_lanes.workflow_errors(bad),
+           ["dumpless", "model.fixtures", "report-dependent", "fix:"],
+           "dumpless model.fixtures leak")
+
+    # (f) verify moved to ubuntu-latest
+    bad = mutate(live, "verify", lambda b: b.replace(
+        "runs-on: [self-hosted, ARM64]", "runs-on: ubuntu-latest", 1))
+    expect(ci_lanes.workflow_errors(bad),
+           ["verify", "self-hosted", "ubuntu-latest", "fix:"],
+           "verify hosted")
+
+    # (g) model.fixtures removed from verify
+    bad = mutate(live, "verify", lambda b: re.sub(
+        r"(?m)^[ \t]*python3 -m tools\.fe9\.model\.fixtures[ \t]*\n",
+        "", b, count=1))
+    expect(ci_lanes.workflow_errors(bad),
+           ["verify", "tools.fe9.model.fixtures", "fix:"],
+           "verify model.fixtures removed")
+
+    # (h) verdict-audit moved to self-hosted
+    bad = mutate(live, "verdict-audit", lambda b: b.replace(
+        "runs-on: ubuntu-latest", "runs-on: [self-hosted, ARM64]", 1))
+    expect(ci_lanes.workflow_errors(bad),
+           ["verdict-audit", "self-hosted", "ubuntu-latest", "fix:"],
+           "verdict-audit self-hosted")
+
+    # inventory leak: synthetic check naming model.fixtures without flag
+    leak = commits.Check(
+        "leak-model",
+        (sys.executable, "-m", "tools.fe9.model.fixtures"),
+        "fix the leak")
+    leak_errors = ci_lanes.inventory_errors((leak,))
+    joined = "\n".join(leak_errors)
+    _require("report-dependent" in joined and "leak-model" in joined
+             and "fix:" in joined,
+             f"inventory leak not refused report-dependent: {leak_errors}")
+
+    # missing docs command on a temp root refuses naming doc and command
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for name in ("CLAUDE.md", "README.md"):
+            (root / name).write_text("no command here\n", encoding="utf-8",
+                                     newline="")
+        derrs = ci_lanes.docs_errors(root)
+        _require(len(derrs) == 2
+                 and all("python3 -m tools.fe9.ci_lanes --run" in e
+                         and "fix:" in e for e in derrs)
+                 and any("CLAUDE.md" in e for e in derrs)
+                 and any("README.md" in e for e in derrs),
+                 f"missing docs command not refused naming doc/command: "
+                 f"{derrs}")
+        for name in ("CLAUDE.md", "README.md"):
+            (root / name).write_text("python3 -m tools.fe9.ci_lanes --run\n",
+                                     encoding="utf-8", newline="")
+        _require(not ci_lanes.docs_errors(root),
+                 "docs command present was still refused")
+
+    # live assertions
+    errors = ci_lanes.check(REPO)
+    _require(not errors,
+             "ci_lanes.check(live) is red: "
+             + "; ".join(e.splitlines()[0] for e in errors[:3]))
+    hosted = ci_lanes.hosted_checks()
+    hosted_names = [c.name for c in hosted]
+    _require("model-fixtures" not in hosted_names,
+             "hosted inventory still schedules model-fixtures")
+    _require("status" not in hosted_names,
+             "hosted inventory still schedules status")
+    _require(not any("tools.fe9.model.fixtures" in " ".join(c.argv)
+                     or "tools.fe9.status" in " ".join(c.argv)
+                     for c in hosted),
+             "hosted inventory argv still names model.fixtures/status")
+    verify_block = block(live, "verify")
+    _require(verify_block is not None
+             and "runs-on: [self-hosted, ARM64]" in verify_block
+             and "python3 -m tools.fe9.model.fixtures" in verify_block,
+             "verify no longer retains model.fixtures on self-hosted")
+    return ("8 workflow mutations refused by name with fix lines; inventory "
+            "leak refused report-dependent; missing docs command refused "
+            "naming doc and command; live split clean, hosted inventory "
+            "excludes model.fixtures/status, verify stays self-hosted with "
+            "model.fixtures")
+
+
 _ENFORCER_START = "<!-- rule-enforcer-table:start -->"
 _ENFORCER_END = "<!-- rule-enforcer-table:end -->"
 
@@ -1000,6 +1169,7 @@ FIXTURES = [
     ("delta-bounds", check_delta_bounds),
     ("headers", check_headers),
     ("docgen", check_docgen),
+    ("ci-lanes", check_ci_lanes),
     ("rule-enforcers", check_rule_enforcers),
 ]
 
