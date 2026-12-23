@@ -5,7 +5,7 @@ extern void SetString(...);
 extern void CopyStringRange(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800D5D04(...);
 extern void fn_800DF6DC(...);
 extern void fn_800E574C(...);
@@ -93,7 +93,7 @@ asm void fn_801CAF94(...) {
     addi r5, r4, lbl_8027DAB0@l
     addi r4, r1, 0x20
     addi r5, r5, 0xc9
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x44
     addi r4, r1, 0x14
     li r5, 0x0

@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000C188(...);
 extern unsigned char lbl_80312040[];
 extern float lbl_803693D4;
@@ -36,7 +36,7 @@ asm void fn_8007B044(...) {
     stw r4, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r0, 0x1c(r1)

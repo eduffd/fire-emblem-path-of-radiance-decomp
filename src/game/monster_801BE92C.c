@@ -14,13 +14,13 @@ extern void fn_800BE890(...);
 extern void fn_800BE914(...);
 extern void fn_800C428C(...);
 extern void HeapAlloc(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
 extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_801058C4(...);
 extern void fn_8013692C(...);
 extern void fn_8013BC10(...);
@@ -30,14 +30,14 @@ extern void fn_8013FDA0(...);
 extern void fn_8013FEE0(...);
 extern void fn_8013FEF0(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140304(...);
 extern void fn_801403F0(...);
 extern void fn_80142060(...);
 extern void StartSoundEffect(...);
 extern void fn_8014876C(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
 extern void fn_8016758C(...);
@@ -598,7 +598,7 @@ asm void fn_801BEF90(...) {
     addi r4, r1, 0x638
     addi r5, r5, 0x13
     li r29, 0x1
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r31
     addi r4, r1, 0x620
     addi r5, r1, 0x62c
@@ -627,7 +627,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1244
     addi r5, r1, 0x614
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x1244
     mr r3, r29
     bl strlen
@@ -647,7 +647,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1224
     addi r5, r1, 0x608
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x1224(r1)
     addi r3, r1, 0x608
     lwz r10, 0x1228(r1)
@@ -682,7 +682,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1204
     addi r5, r1, 0x5fc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x1204(r1)
     addi r3, r1, 0x5fc
     lwz r10, 0x1208(r1)
@@ -717,7 +717,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x11e4
     addi r5, r1, 0x5f0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x11e4(r1)
     addi r3, r1, 0x5f0
     lwz r10, 0x11e8(r1)
@@ -752,7 +752,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x11c4
     addi r5, r1, 0x5e4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x11c4(r1)
     addi r3, r1, 0x5e4
     li r4, -0x1
@@ -767,7 +767,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x11a4
     addi r5, r1, 0x5d8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x11a4(r1)
     addi r3, r1, 0x5d8
     li r4, -0x1
@@ -782,7 +782,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1184
     addi r5, r1, 0x5cc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1184(r1)
     addi r3, r1, 0x5cc
     li r4, -0x1
@@ -797,7 +797,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1164
     addi r5, r1, 0x5c0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1164(r1)
     addi r3, r1, 0x5c0
     li r4, -0x1
@@ -812,7 +812,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1144
     addi r5, r1, 0x5b4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1144(r1)
     addi r3, r1, 0x5b4
     li r4, -0x1
@@ -827,7 +827,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1124
     addi r5, r1, 0x5a8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1124(r1)
     addi r3, r1, 0x5a8
     li r4, -0x1
@@ -842,7 +842,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1104
     addi r5, r1, 0x59c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1104(r1)
     addi r3, r1, 0x59c
     li r4, -0x1
@@ -857,7 +857,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x10e4
     addi r5, r1, 0x590
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x10e4(r1)
     addi r3, r1, 0x590
     li r4, -0x1
@@ -872,7 +872,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x10c4
     addi r5, r1, 0x584
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x10c4(r1)
     addi r3, r1, 0x584
     li r4, -0x1
@@ -887,7 +887,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x10a4
     addi r5, r1, 0x578
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x10a4(r1)
     addi r3, r1, 0x578
     li r4, -0x1
@@ -902,7 +902,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1084
     addi r5, r1, 0x56c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1084(r1)
     addi r3, r1, 0x56c
     li r4, -0x1
@@ -917,7 +917,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1064
     addi r5, r1, 0x560
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x1064(r1)
     addi r3, r1, 0x560
     li r4, -0x1
@@ -932,7 +932,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1044
     addi r5, r1, 0x554
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x1044(r1)
     addi r3, r1, 0x554
     li r4, -0x1
@@ -947,7 +947,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1024
     addi r5, r1, 0x548
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x1024(r1)
     addi r3, r1, 0x548
     li r4, -0x1
@@ -962,7 +962,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x1004
     addi r5, r1, 0x53c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x1004(r1)
     addi r3, r1, 0x53c
     li r4, -0x1
@@ -977,7 +977,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xfe4
     addi r5, r1, 0x530
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xfe4(r1)
     addi r3, r1, 0x530
     li r4, -0x1
@@ -992,7 +992,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xfc4
     addi r5, r1, 0x524
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xfc4(r1)
     addi r3, r1, 0x524
     li r4, -0x1
@@ -1007,7 +1007,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xfa4
     addi r5, r1, 0x518
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xfa4(r1)
     addi r3, r1, 0x518
     li r4, -0x1
@@ -1022,7 +1022,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xf84
     addi r5, r1, 0x50c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xf84(r1)
     addi r3, r1, 0x50c
     li r4, -0x1
@@ -1037,7 +1037,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xf64
     addi r5, r1, 0x500
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xf64(r1)
     addi r3, r1, 0x500
     li r4, -0x1
@@ -1052,7 +1052,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xf44
     addi r5, r1, 0x4f4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xf44(r1)
     addi r3, r1, 0x4f4
     li r4, -0x1
@@ -1067,7 +1067,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xf24
     addi r5, r1, 0x4e8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xf24(r1)
     addi r3, r1, 0x4e8
     li r4, -0x1
@@ -1082,7 +1082,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xf04
     addi r5, r1, 0x4dc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xf04(r1)
     addi r3, r1, 0x4dc
     li r4, -0x1
@@ -1097,7 +1097,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xee4
     addi r5, r1, 0x4d0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xee4(r1)
     addi r3, r1, 0x4d0
     li r4, -0x1
@@ -1112,7 +1112,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xec4
     addi r5, r1, 0x4c4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xec4(r1)
     addi r3, r1, 0x4c4
     li r4, -0x1
@@ -1127,7 +1127,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xea4
     addi r5, r1, 0x4b8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xea4(r1)
     addi r3, r1, 0x4b8
     li r4, -0x1
@@ -1142,7 +1142,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xe84
     addi r5, r1, 0x4ac
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xe84(r1)
     addi r3, r1, 0x4ac
     li r4, -0x1
@@ -1157,7 +1157,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xe64
     addi r5, r1, 0x4a0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xe64(r1)
     addi r3, r1, 0x4a0
     li r4, -0x1
@@ -1172,7 +1172,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xe44
     addi r5, r1, 0x494
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xe44(r1)
     addi r3, r1, 0x494
     li r4, -0x1
@@ -1187,7 +1187,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xe24
     addi r5, r1, 0x488
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xe24(r1)
     addi r3, r1, 0x488
     li r4, -0x1
@@ -1202,7 +1202,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xe04
     addi r5, r1, 0x47c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xe04(r1)
     addi r3, r1, 0x47c
     li r4, -0x1
@@ -1217,7 +1217,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xde4
     addi r5, r1, 0x470
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xde4(r1)
     addi r3, r1, 0x470
     li r4, -0x1
@@ -1232,7 +1232,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xdc4
     addi r5, r1, 0x464
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xdc4(r1)
     addi r3, r1, 0x464
     li r4, -0x1
@@ -1247,7 +1247,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xda4
     addi r5, r1, 0x458
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xda4(r1)
     addi r3, r1, 0x458
     li r4, -0x1
@@ -1262,7 +1262,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xd84
     addi r5, r1, 0x44c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xd84(r1)
     addi r3, r1, 0x44c
     li r4, -0x1
@@ -1277,7 +1277,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xd64
     addi r5, r1, 0x440
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xd64(r1)
     addi r3, r1, 0x440
     li r4, -0x1
@@ -1292,7 +1292,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xd44
     addi r5, r1, 0x434
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xd44(r1)
     addi r3, r1, 0x434
     li r4, -0x1
@@ -1307,7 +1307,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xd24
     addi r5, r1, 0x428
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xd24(r1)
     addi r3, r1, 0x428
     li r4, -0x1
@@ -1322,7 +1322,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xd04
     addi r5, r1, 0x41c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xd04(r1)
     addi r3, r1, 0x41c
     li r4, -0x1
@@ -1337,7 +1337,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xce4
     addi r5, r1, 0x410
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xce4(r1)
     addi r3, r1, 0x410
     li r4, -0x1
@@ -1352,7 +1352,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xcc4
     addi r5, r1, 0x404
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xcc4(r1)
     addi r3, r1, 0x404
     li r4, -0x1
@@ -1367,7 +1367,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xca4
     addi r5, r1, 0x3f8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xca4(r1)
     addi r3, r1, 0x3f8
     li r4, -0x1
@@ -1382,7 +1382,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xc84
     addi r5, r1, 0x3ec
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xc84(r1)
     addi r3, r1, 0x3ec
     li r4, -0x1
@@ -1397,7 +1397,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xc64
     addi r5, r1, 0x3e0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xc64(r1)
     addi r3, r1, 0x3e0
     li r4, -0x1
@@ -1412,7 +1412,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xc44
     addi r5, r1, 0x3d4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xc44(r1)
     addi r3, r1, 0x3d4
     li r4, -0x1
@@ -1427,7 +1427,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xc24
     addi r5, r1, 0x3c8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xc24(r1)
     addi r3, r1, 0x3c8
     li r4, -0x1
@@ -1442,7 +1442,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xc04
     addi r5, r1, 0x3bc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xc04(r1)
     addi r3, r1, 0x3bc
     li r4, -0x1
@@ -1457,7 +1457,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xbe4
     addi r5, r1, 0x3b0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xbe4(r1)
     addi r3, r1, 0x3b0
     li r4, -0x1
@@ -1472,7 +1472,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xbc4
     addi r5, r1, 0x3a4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xbc4(r1)
     addi r3, r1, 0x3a4
     li r4, -0x1
@@ -1487,7 +1487,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xba4
     addi r5, r1, 0x398
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xba4(r1)
     addi r3, r1, 0x398
     li r4, -0x1
@@ -1502,7 +1502,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xb84
     addi r5, r1, 0x38c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xb84(r1)
     addi r3, r1, 0x38c
     li r4, -0x1
@@ -1517,7 +1517,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xb64
     addi r5, r1, 0x380
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xb64(r1)
     addi r3, r1, 0x380
     li r4, -0x1
@@ -1532,7 +1532,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xb44
     addi r5, r1, 0x374
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xb44(r1)
     addi r3, r1, 0x374
     li r4, -0x1
@@ -1547,7 +1547,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xb24
     addi r5, r1, 0x368
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0xb24(r1)
     addi r3, r1, 0x368
     lwz r10, 0xb28(r1)
@@ -1582,7 +1582,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xb04
     addi r5, r1, 0x35c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xb04(r1)
     addi r3, r1, 0x35c
     li r4, -0x1
@@ -1597,7 +1597,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xae4
     addi r5, r1, 0x350
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xae4(r1)
     addi r3, r1, 0x350
     li r4, -0x1
@@ -1612,7 +1612,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xac4
     addi r5, r1, 0x344
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xac4(r1)
     addi r3, r1, 0x344
     li r4, -0x1
@@ -1627,7 +1627,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xaa4
     addi r5, r1, 0x338
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xaa4(r1)
     addi r3, r1, 0x338
     li r4, -0x1
@@ -1642,7 +1642,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xa84
     addi r5, r1, 0x32c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xa84(r1)
     addi r3, r1, 0x32c
     li r4, -0x1
@@ -1657,7 +1657,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xa64
     addi r5, r1, 0x320
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xa64(r1)
     addi r3, r1, 0x320
     li r4, -0x1
@@ -1672,7 +1672,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xa44
     addi r5, r1, 0x314
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xa44(r1)
     addi r3, r1, 0x314
     li r4, -0x1
@@ -1687,7 +1687,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xa24
     addi r5, r1, 0x308
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xa24(r1)
     addi r3, r1, 0x308
     li r4, -0x1
@@ -1702,7 +1702,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0xa04
     addi r5, r1, 0x2fc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0xa04(r1)
     addi r3, r1, 0x2fc
     li r4, -0x1
@@ -1717,7 +1717,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x9e4
     addi r5, r1, 0x2f0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x9e4(r1)
     addi r3, r1, 0x2f0
     li r4, -0x1
@@ -1732,7 +1732,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x9c4
     addi r5, r1, 0x2e4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x9c4(r1)
     addi r3, r1, 0x2e4
     li r4, -0x1
@@ -1747,7 +1747,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x9a4
     addi r5, r1, 0x2d8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x9a4(r1)
     addi r3, r1, 0x2d8
     li r4, -0x1
@@ -1762,7 +1762,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x984
     addi r5, r1, 0x2cc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x984(r1)
     addi r3, r1, 0x2cc
     li r4, -0x1
@@ -1777,7 +1777,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x964
     addi r5, r1, 0x2c0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x964(r1)
     addi r3, r1, 0x2c0
     li r4, -0x1
@@ -1792,7 +1792,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x944
     addi r5, r1, 0x2b4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r4, 0x944(r1)
     lis r0, 0x4330
     stw r0, 0x1288(r1)
@@ -1814,7 +1814,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x924
     addi r5, r1, 0x2a8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x924(r1)
     addi r3, r1, 0x2a8
     li r4, -0x1
@@ -1829,7 +1829,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x904
     addi r5, r1, 0x29c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x904(r1)
     addi r3, r1, 0x29c
     li r4, -0x1
@@ -1844,7 +1844,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x8e4
     addi r5, r1, 0x290
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x8e4(r1)
     addi r3, r1, 0x290
     li r4, -0x1
@@ -1859,7 +1859,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x8c4
     addi r5, r1, 0x284
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x8c4(r1)
     addi r3, r1, 0x284
     li r4, -0x1
@@ -1881,7 +1881,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x8a4
     addi r5, r1, 0x278
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x8a4(r1)
     addi r3, r1, 0x278
     li r4, -0x1
@@ -1903,7 +1903,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x884
     addi r5, r1, 0x26c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x884(r1)
     addi r3, r1, 0x26c
     li r4, -0x1
@@ -1918,7 +1918,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x864
     addi r5, r1, 0x260
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x864(r1)
     addi r3, r1, 0x260
     li r4, -0x1
@@ -1933,7 +1933,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x844
     addi r5, r1, 0x254
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x844(r1)
     addi r3, r1, 0x254
     li r4, -0x1
@@ -1948,7 +1948,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x824
     addi r5, r1, 0x248
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x824(r1)
     addi r3, r1, 0x248
     li r4, -0x1
@@ -1963,7 +1963,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x804
     addi r5, r1, 0x23c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x804(r1)
     addi r3, r1, 0x23c
     li r4, -0x1
@@ -1978,7 +1978,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x7e4
     addi r5, r1, 0x230
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x7e4(r1)
     addi r3, r1, 0x230
     li r4, -0x1
@@ -1993,7 +1993,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x7c4
     addi r5, r1, 0x224
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x7c4(r1)
     addi r3, r1, 0x224
     li r4, -0x1
@@ -2008,7 +2008,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x7a4
     addi r5, r1, 0x218
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x7a4(r1)
     addi r3, r1, 0x218
     li r4, -0x1
@@ -2023,7 +2023,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x784
     addi r5, r1, 0x20c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x784(r1)
     addi r3, r1, 0x20c
     li r4, -0x1
@@ -2038,7 +2038,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x764
     addi r5, r1, 0x200
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x764(r1)
     addi r3, r1, 0x200
     li r4, -0x1
@@ -2053,7 +2053,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x744
     addi r5, r1, 0x1f4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x744(r1)
     addi r3, r1, 0x1f4
     li r4, -0x1
@@ -2068,7 +2068,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x724
     addi r5, r1, 0x1e8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x724(r1)
     addi r3, r1, 0x1e8
     li r4, -0x1
@@ -2083,7 +2083,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x704
     addi r5, r1, 0x1dc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x704(r1)
     addi r3, r1, 0x1dc
     li r4, -0x1
@@ -2098,7 +2098,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x6e4
     addi r5, r1, 0x1d0
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x6e4
     mr r3, r29
     bl strlen
@@ -2118,7 +2118,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x6c4
     addi r5, r1, 0x1c4
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x6c4(r1)
     addi r3, r1, 0x1c4
     li r4, -0x1
@@ -2133,7 +2133,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x6a4
     addi r5, r1, 0x1b8
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x6a4(r1)
     addi r3, r1, 0x1b8
     li r4, -0x1
@@ -2148,7 +2148,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x684
     addi r5, r1, 0x1ac
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x684(r1)
     addi r3, r1, 0x1ac
     li r4, -0x1
@@ -2170,7 +2170,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x664
     addi r5, r1, 0x1a0
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x664(r1)
     addi r3, r1, 0x1a0
     li r4, -0x1
@@ -2192,7 +2192,7 @@ asm void fn_801BEF90(...) {
     mr r4, r31
     addi r3, r1, 0x644
     addi r5, r1, 0x194
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x644(r1)
     addi r3, r1, 0x194
     li r4, -0x1
@@ -2439,7 +2439,7 @@ asm void fn_801C0C58(...) {
     bl fn_801D2AAC
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LC0d30
     mr r4, r31
@@ -2490,7 +2490,7 @@ asm void fn_801C0C58(...) {
     beq LC0e24
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LC0e24
     mr r3, r31
@@ -2539,7 +2539,7 @@ asm void fn_801C0C58(...) {
     beq LC0ed0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LC0ed0
     mr r4, r31
@@ -2583,7 +2583,7 @@ asm void fn_801C0C58(...) {
     beq LC0efc
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LC0efc
     lis r3, lbl_80330D68@ha
@@ -2595,7 +2595,7 @@ asm void fn_801C0C58(...) {
     beq LC0f38
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LC0f38
     mr r3, r30
@@ -2678,7 +2678,7 @@ asm void fn_801C0FDC(...) {
     lwz r0, 0x34(r4)
     ori r0, r0, 0x10
     stw r0, 0x34(r4)
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -2828,7 +2828,7 @@ asm void fn_801C10D4(...) {
     bl SetObjectText
     mr r3, r30
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x5c
     bl HeapAlloc
     mr. r31, r3
@@ -2913,7 +2913,7 @@ asm void fn_801C10D4(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lis r3, lbl_8027CF10@ha
     addi r3, r3, lbl_8027CF10@l
     addi r3, r3, 0x99

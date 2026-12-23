@@ -2,7 +2,7 @@
 extern void Prim2DCopyColor(...);
 extern void fn_80091A1C(...);
 extern void fn_8014C5A8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_80330708[];
@@ -45,7 +45,7 @@ asm void fn_80183624(...) {
     li r3, 0x7
     L36A4:
     clrlwi r3, r3, 24
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)

@@ -2,7 +2,7 @@
 extern float lbl_803693C0;
 extern float lbl_803693D4;
 
-extern void* fn_8006EDD8(void* arg0, int arg1);
+extern void* GetEntryByIndex(void* arg0, int arg1);
 extern void Prim2DBeginStateSetup(void);
 extern void fn_80009EB0(void* arg0, int arg1, unsigned char arg2, int arg3);
 extern void Prim2DEndStateSetup(void);
@@ -67,7 +67,7 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
     L1C4_268:
         lwz r3, 0x30(r24)
         li r4, 0x0
-        bl fn_8006EDD8
+        bl GetEntryByIndex
         lhz r0, 0x46(r24)
         lwz r3, 0x0(r3)
         clrlwi. r0, r0, 31
@@ -86,7 +86,7 @@ void fn_8007B1C4(void* arg0, void* arg1, void* arg2, void* arg3, int arg4) {
         mr r4, r26
         extsh r28, r5
         extsh r27, r0
-        bl fn_8006EDD8
+        bl GetEntryByIndex
         lhz r0, 0x46(r24)
         lwz r3, 0x0(r3)
         clrlwi. r0, r0, 31
@@ -243,7 +243,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         li r4, 0x0
         lbz r31, 0x41(r6)
         lwz r3, 0x30(r6)
-        bl fn_8006EDD8
+        bl GetEntryByIndex
         lwz r3, 0x0(r3)
         lhz r26, 0x2(r3)
         lhz r27, 0x0(r3)
@@ -391,7 +391,7 @@ void fn_8007B4D8(void* arg0, void* arg1, void* arg2, void* arg3) {
         mr r4, r21
         add r28, r28, r30
         add r27, r27, r29
-        bl fn_8006EDD8
+        bl GetEntryByIndex
         lhz r0, 0x46(r25)
         lwz r3, 0x0(r3)
         clrlwi. r0, r0, 31

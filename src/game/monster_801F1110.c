@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
@@ -16,14 +16,14 @@ extern void fn_8000B908(...);
 extern void fn_8000D354(...);
 extern void fn_8000D864(...);
 extern void fn_8000E0E4(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8006F9F4(...);
 extern void fn_800A8504(...);
 extern void fn_800D6374(...);
 extern void fn_8015A2D8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801F196C(...);
 extern void fn_8022C260(...);
 extern void strcpy(...);
@@ -286,7 +286,7 @@ asm void fn_801F11A4(...) {
     bctrl
     lfs f1, lbl_8036B7C8(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r4, r3, 0x8000
     lis r0, 0x4330
     mr r3, r30
@@ -322,7 +322,7 @@ asm void fn_801F11A4(...) {
     stfd f0, 0x78(r1)
     lwz r3, 0x7c(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lbz r0, 0x62(r31)
     extsb r0, r0
     add r3, r31, r0
@@ -353,7 +353,7 @@ asm void fn_801F11A4(...) {
     extsh r31, r3
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r5, r3, r31
     lis r0, 0x4330
     srwi r4, r5, 31
@@ -388,7 +388,7 @@ asm void fn_801F11A4(...) {
     stfd f0, 0x98(r1)
     lwz r4, 0x9c(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     psq_l f31, 0xc8(r1), 0, 0
     lfd f31, 0xc0(r1)
     psq_l f30, 0xb8(r1), 0, 0
@@ -478,7 +478,7 @@ asm void fn_801F16EC(...) {
     bctrl
     lfs f1, lbl_8036B7C8(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0x30(r30)
     srawi r5, r3, 1
     lis r0, 0x4330
@@ -531,7 +531,7 @@ asm void fn_801F16EC(...) {
     lwz r12, 0xc(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B7C8(r0)
@@ -558,7 +558,7 @@ asm void fn_801F1848(...) {
     cmplwi r0, 0x0
     beq LF1878
     li r3, 0x7
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)

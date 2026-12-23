@@ -1,7 +1,7 @@
 
 extern void fn_800193D8(...);
 extern void GetBMap(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8006785C(...);
 extern void fn_80067FE8(...);
 extern void fn_80068548(...);
@@ -87,7 +87,7 @@ asm void fn_80018B24(...) {
     lfs f2, lbl_80368CB4(r0)
     fsubs f4, f3, f0
     lfs f3, lbl_80368CB8(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     lfs f0, lbl_80368C88(r0)
     fcmpo cr0, f31, f0
@@ -104,7 +104,7 @@ asm void fn_80018B24(...) {
     fmr f3, f30
     lfs f1, lbl_80368C88(r0)
     fsubs f4, f0, f30
-    bl fn_80059F64
+    bl LinearInterpolate
     fneg f0, f1
     lfs f1, lbl_80368C88(r0)
     fmr f2, f31
@@ -112,7 +112,7 @@ asm void fn_80018B24(...) {
     stfs f0, 0x64(r31)
     lfs f0, 0x44(r31)
     fsubs f4, f0, f29
-    bl fn_80059F64
+    bl LinearInterpolate
     fneg f0, f1
     stfs f0, 0x68(r31)
     L18C4C:

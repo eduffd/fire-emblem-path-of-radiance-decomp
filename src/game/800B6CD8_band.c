@@ -7,7 +7,7 @@ extern void fn_8014CF48(void* arg0, void* arg1);
 extern void fn_8014D204(void* arg0, int arg1, int arg2);
 extern void fn_8002D780(int arg0);
 extern void fn_8000BD98(void* arg0);
-extern void fn_8000BF00(void* arg0);
+extern void DestroyProcInstances(void* arg0);
 
 extern unsigned char lbl_80330708[];
 extern unsigned char lbl_8026ECB8[];
@@ -62,6 +62,6 @@ int fn_800B6E00(int arg0) {
     lbl_80330708[0x54] = v;
     fn_8002D780(2);
     fn_8000BD98(lbl_8026ECB8 + 0x98B);
-    fn_8000BF00(lbl_8028E7F8);
+    DestroyProcInstances(lbl_8028E7F8);
     return 1;
 }

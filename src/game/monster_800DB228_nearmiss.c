@@ -52,9 +52,9 @@ typedef struct { int w[8]; } S20;
 extern void fn_800E4688(char *);
 extern int *fn_800E7E4C(int, char *);
 extern int GetStringData(char *);
-extern int fn_80010B78(int, float, int);
+extern int MeasureTextWidth(int, float, int);
 extern void fn_800C9ABC(char *, char *, char *);
-extern void fn_800C8DCC(char *, void *, char *);
+extern void FindTableRecord(char *, void *, char *);
 extern void fn_800C9A60(char *, int);
 extern void SetString(char *, char *, int);
 extern int strlen(char *);
@@ -71,7 +71,7 @@ void fn_800DB228(char *obj) {
     v = 0;
     if (*(u8 *)(obj + 0xb9) != 0) {
         v = GetStringData(obj + 0xac);
-        v = -fn_80010B78(v, lbl_80369E60, -1) / 2;
+        v = -MeasureTextWidth(v, lbl_80369E60, -1) / 2;
     }
     ((void (*)(char *, int, int, char *, int, int, float)) *(int *)(*(int *)(obj + 0x40) + 0x20))(
         obj,
@@ -107,20 +107,20 @@ char *fn_800DB338(char *obj, void *arg1, void *p2) {
     C.w[1] = 0;
     C.w[0] = 0;
     fn_800C9ABC((char *)&A, lbl_80271560, (char *)&w1);
-    fn_800C8DCC((char *)&D, p2, (char *)&A);
+    FindTableRecord((char *)&D, p2, (char *)&A);
     C = D;
     fn_800C9A60((char *)&A, -1);
     SetString(obj + 0xac, (char *)&C, strlen((char *)&C));
     fn_800C9ABC((char *)&E, lbl_80271560 + 5, (char *)&w2);
-    fn_800C8DCC((char *)&G, p2, (char *)&E);
+    FindTableRecord((char *)&G, p2, (char *)&E);
     *(u8 *)(obj + 0xb8) = (G.w[0] != 0);
     fn_800C9A60((char *)&E, -1);
     fn_800C9ABC((char *)&K, lbl_80271560 + 0xa, (char *)&w3);
-    fn_800C8DCC((char *)&H, p2, (char *)&K);
+    FindTableRecord((char *)&H, p2, (char *)&K);
     *(u8 *)(obj + 0xb9) = (H.w[0] != 0);
     fn_800C9A60((char *)&K, -1);
     fn_800C9ABC((char *)&J, lbl_80271560 + 0x11, (char *)&w4);
-    fn_800C8DCC((char *)&I, p2, (char *)&J);
+    FindTableRecord((char *)&I, p2, (char *)&J);
     *(int *)(obj + 0xbc) = I.w[0];
     fn_800C9A60((char *)&J, -1);
     if (*(int *)(obj + 0xbc) == 0) {

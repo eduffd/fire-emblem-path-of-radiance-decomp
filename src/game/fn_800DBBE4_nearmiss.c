@@ -14,7 +14,7 @@ extern float lbl_80369E70;
 extern float lbl_80369E80;
 extern void fn_800DF7A0(void* arg0);
 extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
-extern void fn_800C8DCC(void* arg0, void* arg1, void* arg2);
+extern void FindTableRecord(void* arg0, void* arg1, void* arg2);
 extern void* fn_800C9A60(void* arg0, int arg1);
 
 void* fn_800DBBE4(void* arg0, void* arg1, void* arg2) {
@@ -43,14 +43,14 @@ void* fn_800DBBE4(void* arg0, void* arg1, void* arg2) {
     *(float*)((char*)arg0 + 0x94) = c;
     *(float*)((char*)arg0 + 0x90) = c;
     fn_800C9ABC(&v1, lbl_80271658, &t1);
-    fn_800C8DCC(&m1, arg2, &v1);
+    FindTableRecord(&m1, arg2, &v1);
     buf = m1;
     fn_800C9A60(&v1, -1);
     *(float*)((char*)arg0 + 0x48) = buf.f[0];
     *(float*)((char*)arg0 + 0x4c) = buf.f[1];
     *(float*)((char*)arg0 + 0x50) = buf.f[2];
     fn_800C9ABC(&v2, lbl_80271658 + 4, &t2);
-    fn_800C8DCC(&m2, arg2, &v2);
+    FindTableRecord(&m2, arg2, &v2);
     buf = m2;
     fn_800C9A60(&v2, -1);
     *(float*)((char*)arg0 + 0x54) = buf.f[0];
@@ -58,7 +58,7 @@ void* fn_800DBBE4(void* arg0, void* arg1, void* arg2) {
     *(float*)((char*)arg0 + 0x5c) = buf.f[2];
     *(int*)((char*)arg0 + 0x9c) = 0;
     fn_800C9ABC(&v3, lbl_80271658 + 8, &t3);
-    fn_800C8DCC(&m3, arg2, &v3);
+    FindTableRecord(&m3, arg2, &v3);
     buf = m3;
     fn_800C9A60(&v3, -1);
     if (buf.i[0] == 0 && buf.i[1] == 0 && buf.i[2] == 0) {

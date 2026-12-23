@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
@@ -120,7 +120,7 @@ asm void fn_800A14A4(...) {
     bl Prim2DSetColor
     lis r3, lbl_80312270@ha
     addi r3, r3, lbl_80312270@l
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_803699E8(r0)
     bl fn_8000727C
     bl Prim2DIncrementPrimCount

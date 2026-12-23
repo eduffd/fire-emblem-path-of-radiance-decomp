@@ -32,7 +32,7 @@ extern void Prim2DLoadTexture(void* arg0, int arg1, int arg2);
 extern void Prim2DSetAlphaScale(unsigned char arg0);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DAddPrimitive(int arg0);
-extern void fn_8000770C(float arg0, float arg1, float arg2, float arg3, float arg4, float arg5);
+extern void Prim2DSetQuadOffset(float arg0, float arg1, float arg2, float arg3, float arg4, float arg5);
 extern void Prim2DCompleteQuad(void);
 extern void Prim2DIncrementPrimCount(void);
 extern void fn_80009B28(void);
@@ -57,7 +57,7 @@ void fn_8017F650(S* arg0) {
     Prim2DSetAlphaScale((unsigned char)arg0->f40);
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(1);
-    fn_8000770C(lbl_8036AC8C, lbl_8036AC30, lbl_8036AC30, lbl_8036AC30, lbl_8036AC90, lbl_8036AC74);
+    Prim2DSetQuadOffset(lbl_8036AC8C, lbl_8036AC30, lbl_8036AC30, lbl_8036AC30, lbl_8036AC90, lbl_8036AC74);
     Prim2DCompleteQuad();
     Prim2DIncrementPrimCount();
     fn_80009B28();

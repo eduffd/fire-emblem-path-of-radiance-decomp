@@ -27,7 +27,7 @@ extern void fn_8008CDE0(...);
 extern void HeapAlloc(...);
 extern void fn_800C8CB4(...);
 extern void fn_800C8D58(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C8EFC(...);
 extern void fn_800C908C(...);
 extern void fn_800C9120(...);
@@ -42,7 +42,7 @@ extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CB8A4(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800CBF24(...);
 extern void fn_800D58C0(...);
 extern void fn_800D5948(...);
@@ -60,7 +60,7 @@ extern void fn_801F1888(...);
 extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_80203184(...);
 extern void strlen(...);
@@ -101,7 +101,7 @@ asm void fn_801EEDB4(...) {
     addi r3, r1, 0x8
     fmr f2, f1
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, lbl_8036B7B8(r0)
     addi r3, r1, 0x38
     li r4, 0x59
@@ -162,7 +162,7 @@ asm void fn_801EEDB4(...) {
     addi r3, r1, 0x68
     fmr f2, f1
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lwz r4, 0xd0(r31)
     addi r3, r1, 0x68
     addi r4, r4, 0x10
@@ -234,7 +234,7 @@ asm void fn_801EEF74(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x8c
     addi r5, r5, 0x1bf
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xa4
     addi r4, r1, 0x80
     bl fn_800C9B6C
@@ -253,7 +253,7 @@ asm void fn_801EEF74(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x74
     addi r5, r5, 0x1c1
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xbc
     addi r4, r1, 0x68
     li r5, 0x0
@@ -283,7 +283,7 @@ asm void fn_801EEF74(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x5c
     addi r5, r5, 0x208
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xbc
     addi r4, r1, 0x50
     li r5, 0x0
@@ -309,7 +309,7 @@ asm void fn_801EEF74(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x44
     addi r5, r5, 0x20c
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xbc
     addi r4, r1, 0x38
     li r5, 0x0
@@ -335,7 +335,7 @@ asm void fn_801EEF74(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x2c
     addi r5, r5, 0x1c9
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xbc
     addi r4, r1, 0x20
     li r5, 0x0
@@ -361,7 +361,7 @@ asm void fn_801EEF74(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x14
     addi r5, r5, 0x20f
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xbc
     addi r4, r1, 0x8
     li r5, 0x0
@@ -550,7 +550,7 @@ asm void fn_801EF39C(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x3c
     addi r5, r5, 0x222
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xc
     addi r4, r1, 0x18
     addi r5, r1, 0x30
@@ -745,7 +745,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0xc0
     addi r5, r5, 0x1bf
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xa8
     addi r4, r1, 0xb4
     addi r5, r1, 0xd8
@@ -755,7 +755,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0xa8
     addi r5, r5, 0x229
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xe4
     addi r4, r1, 0x9c
     li r5, 0x0
@@ -794,7 +794,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x90
     addi r5, r5, 0x1bf
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x78
     addi r4, r1, 0x84
     addi r5, r1, 0xd8
@@ -804,7 +804,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x78
     addi r5, r5, 0x208
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xe4
     addi r4, r1, 0x6c
     li r5, 0x0
@@ -836,7 +836,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x60
     addi r5, r5, 0x1bf
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x48
     addi r4, r1, 0x54
     addi r5, r1, 0xd8
@@ -846,7 +846,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x48
     addi r5, r5, 0x20c
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xe4
     addi r4, r1, 0x3c
     li r5, 0x0
@@ -878,7 +878,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x30
     addi r5, r5, 0x1bf
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x18
     addi r4, r1, 0x24
     addi r5, r1, 0xd8
@@ -888,7 +888,7 @@ asm void fn_801EF6BC(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x18
     addi r5, r5, 0x1c9
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0xe4
     addi r4, r1, 0xc
     li r5, 0x0
@@ -1030,7 +1030,7 @@ asm void fn_801EFB2C(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x48
     addi r5, r5, 0x229
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x54
     addi r4, r1, 0x3c
     li r5, 0x0
@@ -1050,7 +1050,7 @@ asm void fn_801EFB2C(...) {
     addi r3, r1, 0x30
     addi r4, r1, 0x48
     addi r5, r5, 0x208
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x54
     addi r4, r1, 0x30
     li r5, 0x0
@@ -1069,7 +1069,7 @@ asm void fn_801EFB2C(...) {
     stw r3, 0x48(r6)
     addi r3, r1, 0x24
     addi r5, r5, 0x20c
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x54
     addi r4, r1, 0x24
     li r5, 0x0
@@ -1088,7 +1088,7 @@ asm void fn_801EFB2C(...) {
     stw r3, 0x40(r6)
     addi r3, r1, 0x18
     addi r5, r5, 0x1c9
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x54
     addi r4, r1, 0x18
     li r5, 0x0
@@ -1107,7 +1107,7 @@ asm void fn_801EFB2C(...) {
     stw r3, 0x4c(r6)
     addi r3, r1, 0xc
     addi r5, r5, 0x20f
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x54
     addi r4, r1, 0xc
     li r5, 0x0
@@ -1455,7 +1455,7 @@ asm void fn_801EFDC8(...) {
     addi r4, r1, 0x98
     addi r5, r5, 0x250
     li r23, 0x1
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r24
     addi r4, r1, 0x8c
     addi r5, r1, 0xa4
@@ -1574,7 +1574,7 @@ asm void fn_801EFDC8(...) {
     addi r4, r1, 0x68
     addi r5, r5, 0x263
     li r22, 0x1
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r24
     addi r4, r1, 0x5c
     addi r5, r1, 0x74
@@ -1607,7 +1607,7 @@ asm void fn_801EFDC8(...) {
     mr r4, r24
     addi r3, r1, 0x1a4
     addi r5, r1, 0x50
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r23, 0x1a4(r1)
     addi r3, r1, 0x50
     li r4, -0x1

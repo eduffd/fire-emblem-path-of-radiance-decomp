@@ -36,9 +36,9 @@ extern void __div2i(...);
 extern void __mod2i(...);
 extern void cos(...);
 extern void fn_800061F4(...);
-extern void fn_800067B4(...);
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void GetFrameCounter(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void fn_800072B0(...);
 extern void fn_80007538(...);
 extern void Prim2DCompleteQuad(...);
@@ -65,7 +65,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000BD98(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void DestroyProcInstance(...);
@@ -74,8 +74,8 @@ extern void fn_8000D864(...);
 extern void fn_8000D910(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
-extern void fn_80010B78(...);
+extern void DrawText(...);
+extern void MeasureTextWidth(...);
 extern void fn_80017570(...);
 extern void fn_8001BC18(...);
 extern void fn_8001C0C8(...);
@@ -144,7 +144,7 @@ extern void fn_800C4638(...);
 extern void fn_8010418C(...);
 extern void fn_8010424C(...);
 extern void fn_80105BC0(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801B79A0(...);
 extern void BuildTranslationMatrix(...);
 extern void fn_80202B3C(...);
@@ -351,7 +351,7 @@ asm void fn_80089FA8(...) {
     stw r4, 0x58(r1)
     lfd f0, 0x58(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x60(r1)
     lwz r0, 0x64(r1)
@@ -382,7 +382,7 @@ asm void fn_80089FA8(...) {
     stw r4, 0x58(r1)
     lfd f0, 0x58(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x50(r1)
     lwz r0, 0x54(r1)
@@ -1250,7 +1250,7 @@ asm void fn_8008AB7C(...) {
     bl Prim2DSetVertex1
     bl Prim2DCompleteQuad
     clrlwi r3, r24, 24
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x10
     stw r0, 0x10(r1)
@@ -1303,7 +1303,7 @@ asm void fn_8008AB7C(...) {
     bl Prim2DSetVertex1
     bl Prim2DCompleteQuad
     clrlwi r3, r24, 24
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
@@ -1370,7 +1370,7 @@ asm void fn_8008AB7C(...) {
     bl Prim2DSetVertex1
     bl Prim2DCompleteQuad
     clrlwi r3, r24, 24
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -1657,7 +1657,7 @@ asm void fn_8008B2B0(...) {
     li r6, 0xff
     bl Prim2DSetColor
     mr r3, r31
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     lfs f1, lbl_80369704(r0)
@@ -1868,7 +1868,7 @@ asm void fn_8008B464(...) {
     bl fn_800A8A88
     lfs f1, lbl_80369704(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x34(r1)
@@ -1906,7 +1906,7 @@ asm void fn_8008B464(...) {
     bl fn_800A8978
     lfs f1, lbl_80369704(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x6c(r1)
@@ -2183,7 +2183,7 @@ asm void fn_8008BA80(...) {
     lfs f1, lbl_80369704(r0)
     mr r31, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lhz r4, 0x28(r1)
     addi r0, r30, 0x2
     mr r6, r31
@@ -2195,7 +2195,7 @@ asm void fn_8008BA80(...) {
     srawi r0, r0, 1
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     bl Prim2DBeginStateSetup
     lfs f1, lbl_80369704(r0)
     bl Prim2DAddStateDepth
@@ -3608,7 +3608,7 @@ asm void fn_8008D000(...) {
     lfs f1, lbl_8036973C(r0)
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     clrlwi r5, r30, 24
     extsh r3, r3
     neg r0, r5
@@ -3620,7 +3620,7 @@ asm void fn_8008D000(...) {
     srwi r5, r0, 31
     extsh r3, r3
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     clrlwi. r4, r30, 24
     li r3, 0x0
     neg r0, r4
@@ -3660,7 +3660,7 @@ asm void fn_8008D000(...) {
     extsh r4, r29
     addi r6, r6, 0x21
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r27
     bl fn_8001CB64
     lwz r4, 0x0(r3)
@@ -3683,7 +3683,7 @@ asm void fn_8008D000(...) {
     extsh r4, r29
     addi r6, r6, 0x34
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, 0x0(r27)
     cmplwi r3, 0x0
     beq L8D1F0
@@ -3701,7 +3701,7 @@ asm void fn_8008D000(...) {
     extsh r3, r0
     addi r6, r6, 0x3a
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L8D21C:
     lwz r3, 0x0(r27)
     cmplwi r3, 0x0
@@ -3769,7 +3769,7 @@ asm void fn_8008D264(...) {
     lfs f1, lbl_8036973C(r0)
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     clrlwi r5, r30, 24
     lis r4, lbl_80330708@ha
     neg r0, r5
@@ -3803,7 +3803,7 @@ asm void fn_8008D264(...) {
     extsh r3, r0
     addi r6, r1, 0x8
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     clrlwi. r4, r30, 24
     li r3, 0x0
     neg r0, r4
@@ -3843,7 +3843,7 @@ asm void fn_8008D264(...) {
     extsh r4, r29
     addi r6, r6, 0x21
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r27
     bl fn_8001CB64
     lwz r4, 0x0(r3)
@@ -3866,7 +3866,7 @@ asm void fn_8008D264(...) {
     extsh r4, r29
     addi r6, r6, 0x34
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, 0x0(r27)
     cmplwi r3, 0x0
     beq L8D494
@@ -3884,7 +3884,7 @@ asm void fn_8008D264(...) {
     extsh r3, r0
     addi r6, r6, 0x3a
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L8D4C0:
     lwz r3, 0x0(r27)
     cmplwi r3, 0x0
@@ -3973,7 +3973,7 @@ asm void fn_8008D510(...) {
     extsh r4, r29
     addi r6, r6, 0x21
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r27
     bl fn_8001CB64
     lwz r4, 0x0(r3)
@@ -3996,7 +3996,7 @@ asm void fn_8008D510(...) {
     extsh r4, r29
     addi r6, r6, 0x34
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, 0x0(r27)
     cmplwi r3, 0x0
     beq L8D664
@@ -4014,7 +4014,7 @@ asm void fn_8008D510(...) {
     extsh r3, r0
     addi r6, r6, 0x3a
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L8D690:
     lwz r3, 0x0(r27)
     cmplwi r3, 0x0
@@ -4061,7 +4061,7 @@ asm void fn_8008D6D8(...) {
     lfs f1, lbl_80369754(r0)
     addi r3, r31, 0x3e
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     addi r0, r3, 0x60
     lis r3, lbl_8026CD50@ha
     sth r0, 0x38(r31)
@@ -4195,7 +4195,7 @@ asm void fn_8008D884(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_8036975C(r0)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f31, f1
     bl Prim2DBeginStateSetup
     fmr f2, f31
@@ -4398,7 +4398,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f28
     fmr f3, f30
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r28, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4406,21 +4406,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x184(r1)
     stw r0, 0x2f4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r28
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x180(r1)
     stw r0, 0x2f0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x17c(r1)
     stw r0, 0x2ec(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r28
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4439,14 +4439,14 @@ asm void fn_8008DA80(...) {
     fmr f3, f27
     fadds f1, f29, f30
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r28
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x174(r1)
     stw r0, 0x304(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r28, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4454,14 +4454,14 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x170(r1)
     stw r0, 0x300(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r28
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x16c(r1)
     stw r0, 0x2fc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4533,7 +4533,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f29
     fmr f4, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4541,21 +4541,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x164(r1)
     stw r0, 0x2d4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x160(r1)
     stw r0, 0x2d0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x15c(r1)
     stw r0, 0x2cc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4574,21 +4574,21 @@ asm void fn_8008DA80(...) {
     fmr f4, f27
     fadds f2, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x154(r1)
     stw r0, 0x2e4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x150(r1)
     stw r0, 0x2e0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4596,7 +4596,7 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x14c(r1)
     stw r0, 0x2dc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4670,7 +4670,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f30
     fmr f3, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4678,21 +4678,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x144(r1)
     stw r0, 0x2b4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x140(r1)
     stw r0, 0x2b0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x13c(r1)
     stw r0, 0x2ac(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4711,14 +4711,14 @@ asm void fn_8008DA80(...) {
     fmr f3, f27
     fadds f1, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x134(r1)
     stw r0, 0x2c4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4726,14 +4726,14 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x130(r1)
     stw r0, 0x2c0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x12c(r1)
     stw r0, 0x2bc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4809,7 +4809,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f29
     fmr f4, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4817,21 +4817,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x124(r1)
     stw r0, 0x294(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x120(r1)
     stw r0, 0x290(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x11c(r1)
     stw r0, 0x28c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4850,21 +4850,21 @@ asm void fn_8008DA80(...) {
     fmr f4, f27
     fadds f2, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x114(r1)
     stw r0, 0x2a4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x110(r1)
     stw r0, 0x2a0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4872,7 +4872,7 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x10c(r1)
     stw r0, 0x29c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4948,7 +4948,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f30
     fmr f3, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -4956,21 +4956,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x104(r1)
     stw r0, 0x274(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x100(r1)
     stw r0, 0x270(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xfc(r1)
     stw r0, 0x26c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -4989,14 +4989,14 @@ asm void fn_8008DA80(...) {
     fmr f3, f27
     fadds f1, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xf4(r1)
     stw r0, 0x284(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5004,14 +5004,14 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xf0(r1)
     stw r0, 0x280(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xec(r1)
     stw r0, 0x27c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5083,7 +5083,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f29
     fmr f4, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5091,21 +5091,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xe4(r1)
     stw r0, 0x254(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xe0(r1)
     stw r0, 0x250(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xdc(r1)
     stw r0, 0x24c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5124,21 +5124,21 @@ asm void fn_8008DA80(...) {
     fmr f4, f27
     fadds f2, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xd4(r1)
     stw r0, 0x264(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xd0(r1)
     stw r0, 0x260(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5146,7 +5146,7 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xcc(r1)
     stw r0, 0x25c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5220,7 +5220,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f30
     fmr f3, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5228,21 +5228,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xc4(r1)
     stw r0, 0x234(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xc0(r1)
     stw r0, 0x230(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xbc(r1)
     stw r0, 0x22c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5261,14 +5261,14 @@ asm void fn_8008DA80(...) {
     fmr f3, f27
     fadds f1, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xb4(r1)
     stw r0, 0x244(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5276,14 +5276,14 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xb0(r1)
     stw r0, 0x240(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xac(r1)
     stw r0, 0x23c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5359,7 +5359,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f29
     fmr f4, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5367,21 +5367,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xa4(r1)
     stw r0, 0x214(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0xa0(r1)
     stw r0, 0x210(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x9c(r1)
     stw r0, 0x20c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5400,21 +5400,21 @@ asm void fn_8008DA80(...) {
     fmr f4, f27
     fadds f2, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x94(r1)
     stw r0, 0x224(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x90(r1)
     stw r0, 0x220(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5422,7 +5422,7 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x8c(r1)
     stw r0, 0x21c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5498,7 +5498,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f30
     fmr f3, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5506,21 +5506,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x84(r1)
     stw r0, 0x1f4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x80(r1)
     stw r0, 0x1f0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x7c(r1)
     stw r0, 0x1ec(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5539,14 +5539,14 @@ asm void fn_8008DA80(...) {
     fmr f3, f27
     fadds f1, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x74(r1)
     stw r0, 0x204(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5554,14 +5554,14 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x70(r1)
     stw r0, 0x200(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x6c(r1)
     stw r0, 0x1fc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5635,7 +5635,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f29
     fmr f4, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5643,21 +5643,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x64(r1)
     stw r0, 0x1d4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x60(r1)
     stw r0, 0x1d0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x5c(r1)
     stw r0, 0x1cc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5676,21 +5676,21 @@ asm void fn_8008DA80(...) {
     fmr f4, f27
     fadds f2, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x54(r1)
     stw r0, 0x1e4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x50(r1)
     stw r0, 0x1e0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5698,7 +5698,7 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x4c(r1)
     stw r0, 0x1dc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5770,7 +5770,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f30
     fmr f3, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5778,21 +5778,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x44(r1)
     stw r0, 0x1b4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x40(r1)
     stw r0, 0x1b0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x3c(r1)
     stw r0, 0x1ac(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5811,14 +5811,14 @@ asm void fn_8008DA80(...) {
     fmr f3, f27
     fadds f1, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x34(r1)
     stw r0, 0x1c4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5826,14 +5826,14 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x30(r1)
     stw r0, 0x1c0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x2c(r1)
     stw r0, 0x1bc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5903,7 +5903,7 @@ asm void fn_8008DA80(...) {
     fmr f2, f29
     fmr f4, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5911,21 +5911,21 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0x24(r1)
     stw r0, 0x194(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x20(r1)
     stw r0, 0x190(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x1c(r1)
     stw r0, 0x18c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -5944,21 +5944,21 @@ asm void fn_8008DA80(...) {
     fmr f4, f27
     fadds f2, f29, f28
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x14(r1)
     stw r0, 0x1a4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r31)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x10(r1)
     stw r0, 0x1a0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r31)
     subf r0, r3, r27
@@ -5966,7 +5966,7 @@ asm void fn_8008DA80(...) {
     lwzx r0, r4, r0
     stw r0, 0xc(r1)
     stw r0, 0x19c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r31)
     clrlslwi r0, r0, 27, 2
@@ -6158,7 +6158,7 @@ asm void fn_8008F4BC(...) {
     fmr f2, f28
     fmr f3, f30
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6166,21 +6166,21 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x94(r1)
     stw r0, 0x114(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x90(r1)
     stw r0, 0x110(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x8c(r1)
     stw r0, 0x10c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6199,14 +6199,14 @@ asm void fn_8008F4BC(...) {
     fmr f3, f23
     fadds f1, f24, f30
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x84(r1)
     stw r0, 0x124(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r29, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6214,14 +6214,14 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x80(r1)
     stw r0, 0x120(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r29
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x7c(r1)
     stw r0, 0x11c(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6273,7 +6273,7 @@ asm void fn_8008F4BC(...) {
     fmr f2, f23
     fmr f4, f24
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r30, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6281,21 +6281,21 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x74(r1)
     stw r0, 0xf4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x70(r1)
     stw r0, 0xf0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x6c(r1)
     stw r0, 0xec(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6314,21 +6314,21 @@ asm void fn_8008F4BC(...) {
     fmr f4, f22
     fadds f2, f23, f24
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x64(r1)
     stw r0, 0x104(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x60(r1)
     stw r0, 0x100(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r30, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6336,7 +6336,7 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x5c(r1)
     stw r0, 0xfc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6386,7 +6386,7 @@ asm void fn_8008F4BC(...) {
     fmr f2, f26
     fmr f3, f23
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r30, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6394,21 +6394,21 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x54(r1)
     stw r0, 0xd4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x50(r1)
     stw r0, 0xd0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x4c(r1)
     stw r0, 0xcc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6427,14 +6427,14 @@ asm void fn_8008F4BC(...) {
     fmr f3, f22
     fadds f1, f24, f23
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x44(r1)
     stw r0, 0xe4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r30, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6442,14 +6442,14 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x40(r1)
     stw r0, 0xe0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x3c(r1)
     stw r0, 0xdc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6499,7 +6499,7 @@ asm void fn_8008F4BC(...) {
     fmr f2, f24
     fmr f4, f23
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r30, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6507,21 +6507,21 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x34(r1)
     stw r0, 0xb4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x30(r1)
     stw r0, 0xb0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x2c(r1)
     stw r0, 0xac(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6540,21 +6540,21 @@ asm void fn_8008F4BC(...) {
     fmr f4, f22
     fadds f2, f24, f23
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x24(r1)
     stw r0, 0xc4(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r30
     lwz r3, 0x30(r28)
     clrlslwi r0, r0, 27, 2
     lwzx r0, r3, r0
     stw r0, 0x20(r1)
     stw r0, 0xc0(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     addi r27, r30, 0x1
     lwz r4, 0x30(r28)
     subf r0, r3, r27
@@ -6562,7 +6562,7 @@ asm void fn_8008F4BC(...) {
     lwzx r0, r4, r0
     stw r0, 0x1c(r1)
     stw r0, 0xbc(r1)
-    bl fn_800067B4
+    bl GetFrameCounter
     subf r0, r3, r27
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6593,7 +6593,7 @@ asm void fn_8008F4BC(...) {
     fmr f1, f23
     fmr f2, f22
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subfic r0, r3, 0x0
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6611,7 +6611,7 @@ asm void fn_8008F4BC(...) {
     fsubs f1, f27, f0
     fmr f4, f3
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subfic r0, r3, 0x10
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6629,7 +6629,7 @@ asm void fn_8008F4BC(...) {
     fmr f4, f3
     fsubs f2, f26, f0
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subfic r0, r3, 0x0
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6647,7 +6647,7 @@ asm void fn_8008F4BC(...) {
     fsubs f2, f26, f0
     fmr f4, f3
     bl Prim2DSetQuadRect
-    bl fn_800067B4
+    bl GetFrameCounter
     subfic r0, r3, 0x10
     lwz r4, 0x30(r28)
     clrlslwi r0, r0, 27, 2
@@ -6817,7 +6817,7 @@ asm void fn_8008FFB0(...) {
     lfs f1, lbl_80369754(r0)
     mr r27, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r4, r3, r28
     addi r0, r30, 0x1e
     srwi r3, r4, 31
@@ -6829,7 +6829,7 @@ asm void fn_8008FFB0(...) {
     add r0, r29, r0
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L90040:
     cmplwi r26, 0x0
     beq L90090
@@ -6838,7 +6838,7 @@ asm void fn_8008FFB0(...) {
     lfs f1, lbl_80369754(r0)
     mr r27, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r4, r3, r28
     addi r0, r30, 0x3c
     srwi r3, r4, 31
@@ -6850,7 +6850,7 @@ asm void fn_8008FFB0(...) {
     add r0, r29, r0
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L90090:
     cmplwi r31, 0x0
     beq L900E0
@@ -6859,7 +6859,7 @@ asm void fn_8008FFB0(...) {
     lfs f1, lbl_80369754(r0)
     mr r31, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r4, r3, r28
     addi r0, r30, 0x54
     srwi r3, r4, 31
@@ -6871,7 +6871,7 @@ asm void fn_8008FFB0(...) {
     add r0, r29, r0
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L900E0:
     lmw r26, 0x8(r1)
     lwz r0, 0x24(r1)
@@ -7000,7 +7000,7 @@ asm void fn_800900F4(...) {
     bl fn_800A8A88
     lfs f1, lbl_80369754(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subfic r4, r3, 0xcf
     lwz r3, 0x188(r31)
     srwi r0, r4, 31
@@ -7013,7 +7013,7 @@ asm void fn_800900F4(...) {
     li r5, 0x1
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_8026CD60@ha
     subi r0, r29, 0xf
     addi r6, r3, lbl_8026CD60@l
@@ -7022,7 +7022,7 @@ asm void fn_800900F4(...) {
     li r5, 0x1
     addi r6, r6, 0x13d
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lbz r29, 0x1a8(r31)
     mr r3, r31
     bl fn_8003B2D0
@@ -8512,7 +8512,7 @@ asm void fn_80091858(...) {
     stw r0, 0x14(r4)
     stw r0, 0x18(r4)
     stw r0, 0x1c(r4)
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -8753,7 +8753,7 @@ asm void fn_80091B84(...) {
     lfs f2, 0x48(r31)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x30(r31)
     lis r4, 0x4330
     lfd f4, lbl_803697B0(r0)
@@ -8770,7 +8770,7 @@ asm void fn_80091B84(...) {
     stw r4, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x34(r31)
     lis r4, 0x4330
     lfd f4, lbl_803697B0(r0)
@@ -8787,7 +8787,7 @@ asm void fn_80091B84(...) {
     stw r4, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x38(r31)
     lbz r3, 0x54(r31)
     addi r0, r3, 0x1

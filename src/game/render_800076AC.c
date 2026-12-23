@@ -39,7 +39,7 @@ asm void fn_800076EC(...) {
     blr
 }
 
-asm void fn_8000770C(...) {
+asm void Prim2DSetQuadOffset(...) {
     nofralloc
     lwz r3, lbl_80367140(r0)
     fadds f10, f1, f5

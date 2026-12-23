@@ -15,7 +15,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_80202640(...);
 extern void fn_802033AC(...);
 extern void fn_80203604(...);
@@ -2005,7 +2005,7 @@ asm void fn_80062920(...) {
     addi r3, r1, 0x108
     lfs f2, 0x4(r30)
     lfs f3, 0x8(r30)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     rlwinm. r0, r29, 0, 23, 23
     beq L63598
     lfs f1, 0x3c(r30)

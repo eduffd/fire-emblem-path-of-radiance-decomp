@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetVertex1(...);
@@ -16,13 +16,13 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_80010B78(...);
-extern void fn_8006EDD8(...);
+extern void MeasureTextWidth(...);
+extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void fn_8007CB3C(...);
 extern void fn_8008BF68(...);
 extern void fn_80147188(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void strcat(...);
 extern void strcpy(...);
 
@@ -233,7 +233,7 @@ asm void fn_801F230C(...) {
     stw r5, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lis r5, 0x4330
     xoris r0, r24, 0x8000
@@ -259,7 +259,7 @@ asm void fn_801F230C(...) {
     lfd f0, 0x58(r1)
     fsubs f2, f2, f3
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x60(r1)
     lwz r0, 0x64(r1)
@@ -348,12 +348,12 @@ asm void fn_801F230C(...) {
     bl Prim2DSetAlphaScale
     bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r3, 0x4c(r28)
     stw r0, 0x20(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -398,12 +398,12 @@ asm void fn_801F230C(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x3
     lwz r3, 0x4c(r28)
     stw r0, 0x1c(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -449,12 +449,12 @@ asm void fn_801F230C(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x3
     lwz r3, 0x4c(r28)
     stw r0, 0x18(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -533,12 +533,12 @@ asm void fn_801F230C(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x1
     lwz r3, 0x4c(r28)
     stw r0, 0x14(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -593,12 +593,12 @@ asm void fn_801F230C(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x2
     lwz r3, 0x4c(r28)
     stw r0, 0x10(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -667,12 +667,12 @@ asm void fn_801F230C(...) {
     stw r4, 0xb8(r1)
     lfd f0, 0xb8(r1)
     fsubs f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4
     lwz r3, 0x4c(r28)
     stw r0, 0xc(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -747,7 +747,7 @@ asm void fn_801F230C(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B814(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     clrlwi r24, r3, 16
     lwz r3, 0x4(r30)
     bl fn_8000E0E4
@@ -783,12 +783,12 @@ asm void fn_801F230C(...) {
     stw r27, 0xd0(r1)
     lfd f0, 0xd0(r1)
     fsubs f28, f0, f29
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     mr r4, r24
     lwz r3, 0x4c(r28)
     stw r0, 0x8(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r25, 0x2(r3)
     lhz r26, 0x0(r3)

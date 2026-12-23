@@ -16,7 +16,7 @@ extern void fn_80053C30(...);
 extern void fn_80055248(...);
 extern void fn_800555EC(...);
 extern void fn_80059208(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_800AE904(...);
 extern void fn_800AEA74(...);
@@ -262,7 +262,7 @@ asm void fn_800AE444(...) {
     stw r3, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x28(r1)
     lwz r0, 0x2c(r1)
@@ -363,7 +363,7 @@ asm void fn_800AE5A8(...) {
     stw r3, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x28(r1)
     lwz r0, 0x2c(r1)

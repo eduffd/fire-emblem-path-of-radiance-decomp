@@ -4,7 +4,7 @@ extern void fn_80024398(void*, int, int);
 extern void fn_801C1C64(int, int, void*, int, int, int, int);
 extern void fn_8006F09C(void*, void*, void*);
 extern void fn_8006F10C(void*, void*);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern int fn_8006F6A4(int, void*, int, int);
 
 extern unsigned char lbl_80276008[0x268];
@@ -103,7 +103,7 @@ int fn_801329C8(void) {
 }
 
 int fn_801329D0(int arg0, int arg1, void* arg2) {
-    fn_8006F6A4(fn_800C0658(), &lbl_80276008[0x186], 0, 0);
+    fn_8006F6A4(GetEventProcInstance(), &lbl_80276008[0x186], 0, 0);
     return 5;
 }
 

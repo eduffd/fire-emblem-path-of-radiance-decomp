@@ -5,12 +5,12 @@
    nine-store burst verbatim from fn_801A1B58.c), then the 0x37
    flag tail behind a second null guard: p[0x37] = arg0, re-read
    and if == 1 call fn_8000CAF0(lbl_80296F68, p), else
-   fn_8000BF00(lbl_80296F68). Return 1. */
+   DestroyProcInstances(lbl_80296F68). Return 1. */
 
 extern void* FindProcInstance(void*);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80296F68[];
 extern unsigned char lbl_80330708[0x578];
@@ -31,13 +31,13 @@ static inline unsigned char* initbits(unsigned char* q) {
 int fn_801A1A90(int arg0) {
     unsigned char* p = FindProcInstance(lbl_80296F90);
 
-    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
+    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, GetEventProcInstance()));
     if (p != 0) {
         p[0x37] = arg0;
         if (p[0x37] == 1) {
             fn_8000CAF0(lbl_80296F68, (int)p);
         } else {
-            fn_8000BF00(lbl_80296F68);
+            DestroyProcInstances(lbl_80296F68);
         }
     }
     return 1;

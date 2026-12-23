@@ -10,7 +10,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
 extern void fn_8005AC24(...);
 extern void fn_8008AB7C(...);
@@ -38,7 +38,7 @@ extern void fn_80154A74(...);
 extern void fn_80154BE4(...);
 extern void fn_8015BA88(...);
 extern void fn_8017C3C8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_8022C518(...);
 
 extern unsigned char lbl_80276720[];
@@ -206,7 +206,7 @@ asm void fn_80135084(...) {
     addi r6, r29, 0x1d
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lbz r3, 0x0(r27)
     cmpwi r3, 0xa
     bne L352a4
@@ -308,11 +308,11 @@ asm void fn_8013535C(...) {
     extsh r4, r27
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -421,7 +421,7 @@ asm void fn_801354E8(...) {
     extsh r4, r31
     addi r6, r6, 0x1d
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     clrlwi. r0, r28, 24
     lwz r3, 0xcc(r26)
     mr r24, r25
@@ -439,7 +439,7 @@ asm void fn_801354E8(...) {
     li r3, 0x6
     bl Prim2DAddPrimitive
     mr r3, r24
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -1290,11 +1290,11 @@ asm void fn_80136168(...) {
     extsh r4, r0
     addi r6, r6, 0x1d
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     mr r3, r28
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)

@@ -5,7 +5,7 @@ typedef struct Str {
 } Str;
 
 extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
-extern void fn_800CB90C(void* arg0, void* arg1, void* arg2);
+extern void ConcatString(void* arg0, void* arg1, void* arg2);
 extern void fn_800C9A60(void* arg0, int arg1);
 extern void fn_800D764C(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
 extern void* fn_800D75FC(void* arg0, void* arg1);
@@ -31,7 +31,7 @@ void* fn_801513EC(void* arg0, void* arg1, void* arg2, void* arg3) {
     void* obj;
 
     fn_800C9ABC(&s58, lbl_80277380, &t18);
-    fn_800CB90C(&s4c, &s58, lbl_80277380 + 7);
+    ConcatString(&s4c, &s58, lbl_80277380 + 7);
     fn_800C9ABC(&s40, lbl_80277380 + 0x15, &t14);
     fn_800D764C(arg0, arg1, arg2, arg3, &s4c, &s40);
     fn_800C9A60(&s40, -1);

@@ -3,7 +3,7 @@ extern void Prim2DBeginStateSetup(void);
 extern void Prim2DSetTextureObject(void*, unsigned short);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DAddPrimitive(int);
-extern void fn_8000770C(float, float, float, float, float, float);
+extern void Prim2DSetQuadOffset(float, float, float, float, float, float);
 extern void Prim2DIncrementPrimCount(void);
 
 extern short lbl_80367BD8;
@@ -27,7 +27,7 @@ void fn_8015B820(short a, short b, int c) {
     Prim2DSetTextureObject(&lbl_80330D18, c | 1);
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(1);
-    fn_8000770C(a, b, lbl_80367BD8, (&lbl_80367BD8)[1], dx, dy);
+    Prim2DSetQuadOffset(a, b, lbl_80367BD8, (&lbl_80367BD8)[1], dx, dy);
     Prim2DIncrementPrimCount();
 }
 
@@ -47,6 +47,6 @@ void fn_8015B954(short a, short b, int c) {
     Prim2DSetTextureObject(&lbl_80330D18, c | 1);
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(1);
-    fn_8000770C(a, b, lbl_80367BD0, (&lbl_80367BD0)[1], dx, dy);
+    Prim2DSetQuadOffset(a, b, lbl_80367BD0, (&lbl_80367BD0)[1], dx, dy);
     Prim2DIncrementPrimCount();
 }

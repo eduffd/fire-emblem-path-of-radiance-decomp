@@ -2,7 +2,7 @@
 extern void fn_800056CC(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
@@ -19,7 +19,7 @@ extern void fn_80028640(...);
 extern void fn_800340E4(...);
 extern void fn_80059208(...);
 extern void fn_8005926C(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005C8B4(...);
 extern void fn_8006D948(...);
 extern void fn_8010FF24(...);
@@ -82,7 +82,7 @@ asm void fn_801B6700(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -366,7 +366,7 @@ asm void fn_801B69FC(...) {
     fmr f4, f1
     lfs f6, lbl_8036B1F4(r0)
     fsubs f5, f0, f5
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     li r3, 0xff
     li r4, 0xff
@@ -396,7 +396,7 @@ asm void fn_801B69FC(...) {
     lfs f6, lbl_8036B204(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     li r3, 0xff
     li r4, 0xff

@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000C188(...);
 extern void CreateProcChild(...);
 extern void StartSoundEffect(...);
@@ -72,7 +72,7 @@ asm void fn_8007D0C0(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_80369450(r0)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x10(r31)
     lis r0, 0x4330
     lfd f3, lbl_80369468+8(r0)
@@ -87,7 +87,7 @@ asm void fn_8007D0C0(...) {
     lfs f4, lbl_80369450(r0)
     lfd f0, 0x10(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x18(r31)
     b L7D1E8
     L7D170:
@@ -104,7 +104,7 @@ asm void fn_8007D0C0(...) {
     lfd f0, 0x10(r1)
     lfs f4, lbl_80369450(r0)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x10(r31)
     lis r0, 0x4330
     lfd f3, lbl_80369468+8(r0)
@@ -119,7 +119,7 @@ asm void fn_8007D0C0(...) {
     lfs f4, lbl_80369450(r0)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x18(r31)
     L7D1E8:
     lfs f1, lbl_80369464(r0)
@@ -139,7 +139,7 @@ asm void fn_8007D0C0(...) {
     stw r0, 0x14(r1)
     lfd f0, 0x10(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x8(r1)
     lwz r0, 0xc(r1)

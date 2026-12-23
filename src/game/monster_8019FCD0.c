@@ -20,7 +20,7 @@ extern void fn_80048A70(...);
 extern void fn_8004E9D8(...);
 extern void fn_80050C90(...);
 extern void fn_800590D8(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern void fn_80105BC0(...);
 extern void fn_80127C48(...);
 extern void fn_8014C798(...);
@@ -147,7 +147,7 @@ asm void fn_8019FE2C(...) {
     stwu r1, -0x10(r1)
     mflr r0
     stw r0, 0x14(r1)
-    bl fn_800C0658
+    bl GetEventProcInstance
     bl fn_800177E0
     lwz r0, 0x14(r1)
     li r3, 0x1
@@ -487,7 +487,7 @@ asm void fn_801A0298(...) {
     beq LA02C4
     b LA0310
     LA02C4:
-    bl fn_800C0658
+    bl GetEventProcInstance
     lis r5, lbl_80296F90@ha
     mr r4, r3
     addi r3, r5, lbl_80296F90@l
@@ -696,7 +696,7 @@ asm void fn_801A0434(...) {
     bl fn_80127C48
     cmplwi r3, 0x0
     bne LA059C
-    bl fn_800C0658
+    bl GetEventProcInstance
     LA059C:
     lis r5, lbl_80296FA8@ha
     mr r4, r3

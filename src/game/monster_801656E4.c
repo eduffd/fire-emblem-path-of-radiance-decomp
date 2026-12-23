@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -9,9 +9,9 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void GetStringData(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern float lbl_8036A8B4;
 extern float lbl_8036A8B8;
 extern double lbl_8036A8C0;
@@ -79,7 +79,7 @@ asm void fn_801656E4(...) {
     lha r29, 0x4e(r30)
     li r4, -0x1
     lfs f1, lbl_8036A8B8(r0)
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r3, r3, r28
     extsh r0, r29
     srawi r3, r3, 1
@@ -96,7 +96,7 @@ asm void fn_801656E4(...) {
     subf r0, r5, r0
     lfs f1, lbl_8036A8B8(r0)
     extsh r31, r0
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r0, r29
     add r0, r0, r3
     subf r0, r0, r31
@@ -132,14 +132,14 @@ asm void fn_801656E4(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     lbz r3, 0x4c(r30)
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
     bl Prim2DCopyColor
     addi r3, r30, 0x3c
     bl GetStringData
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     L658BC:
     lwz r0, 0x34(r1)

@@ -9,7 +9,7 @@ extern void fn_8016B5E8(void);
 extern void fn_8016B68C(void);
 extern void fn_8016B60C(void);
 extern void fn_8016B64C(void);
-extern void* fn_800C0658(void);
+extern void* GetEventProcInstance(void);
 extern void fn_8016B6D4(void);
 extern void fn_8016B700(void);
 extern void CreateProcChild(void*, void*);
@@ -41,14 +41,14 @@ int fn_800B8174(void) {
 }
 
 int fn_800B8198(void) {
-    fn_800C0658();
+    GetEventProcInstance();
     fn_8016B6D4();
     return 1;
 }
 
 int fn_800B81C0(void) {
     fn_8016B700();
-    CreateProcChild(lbl_8028D218, fn_800C0658());
+    CreateProcChild(lbl_8028D218, GetEventProcInstance());
     fn_80013864();
     fn_80013874(lbl_80320060);
     return 1;

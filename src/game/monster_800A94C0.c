@@ -1,7 +1,7 @@
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetPosition(...);
@@ -11,7 +11,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void GXInitTexObjFromEntry(...);
 extern int lbl_803674F0;
 extern float lbl_80369BA8;
@@ -81,7 +81,7 @@ asm void fn_800A94C0(...) {
     bctrl
     lfs f1, lbl_80369BB0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     srwi r4, r3, 31
     lis r0, 0x4330
     add r3, r4, r3
@@ -108,7 +108,7 @@ asm void fn_800A94C0(...) {
     lwz r12, 0x8(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x58(r1), 0, 0
     lwz r0, 0x64(r1)

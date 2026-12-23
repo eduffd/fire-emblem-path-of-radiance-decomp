@@ -2,14 +2,14 @@
    game/monster_801A06EC.s. Table
    getter + lazy init in the 801A2004_band.c idiom, but the init
    value is fn_80127C48() (the lbl_80290480 getter) falling back
-   to fn_800C0658() when null: p = FindProcInstance(lbl_80296FA8), on
+   to GetEventProcInstance() when null: p = FindProcInstance(lbl_80296FA8), on
    null p = fn_8000CAF0(lbl_80296FA8, q) with q = getter ?:
-   fn_800C0658(). Then fn_80105F0C(self, p, 0) - the twins' helper
+   GetEventProcInstance(). Then fn_80105F0C(self, p, 0) - the twins' helper
    - and return 1; self stays live in r31 across the calls. */
 
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
 extern int fn_80105F0C(void*, void*, int);
 extern unsigned char lbl_80296FA8[];
@@ -18,7 +18,7 @@ static inline unsigned char* initp(void) {
     unsigned int q = (unsigned int)fn_80127C48();
 
     if (q == 0) {
-        q = fn_800C0658();
+        q = GetEventProcInstance();
     }
     return fn_8000CAF0(lbl_80296FA8, (int)q);
 }

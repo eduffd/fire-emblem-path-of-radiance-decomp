@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000C188(...);
 extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
@@ -12,7 +12,7 @@ extern void fn_801411AC(...);
 extern void fn_8014127C(...);
 extern void fn_801418A0(...);
 extern void fn_80142060(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 
@@ -666,7 +666,7 @@ asm void fn_8014127C(...) {
     li r3, 0x5
     lfs f1, lbl_8036A740(r0)
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r4, 0x44(r31)
     lis r3, 0x4330
     lwz r0, 0x34(r31)
@@ -926,7 +926,7 @@ asm void fn_80141630(...) {
     lfs f1, lbl_8036A740(r0)
     li r3, 0x5
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lbz r0, 0x44(r30)
     cmplwi r0, 0x0
     beq L41770
@@ -1161,7 +1161,7 @@ asm void fn_80141970(...) {
     lfs f1, lbl_8036A740(r0)
     li r3, 0x5
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lbz r0, 0x44(r31)
     cmplwi r0, 0x0
     beq L41aa0
@@ -1346,7 +1346,7 @@ asm void fn_80141B00(...) {
     lfs f1, lbl_8036A740(r0)
     li r3, 0x5
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lbz r0, 0x44(r31)
     cmplwi r0, 0x0
     beq L41d24
@@ -1529,7 +1529,7 @@ asm void fn_80141D94(...) {
     lfs f1, lbl_8036A740(r0)
     li r3, 0x5
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lbz r0, 0x44(r31)
     cmplwi r0, 0x0
     beq L41fa8
@@ -1731,7 +1731,7 @@ asm void fn_80142078(...) {
     stw r5, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lha r3, 0x40(r28)
     lis r5, 0x4330
     extsh r4, r29
@@ -1757,7 +1757,7 @@ asm void fn_80142078(...) {
     stw r5, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     sth r28, 0x8c(r30)
     stfd f0, 0x40(r1)
@@ -1800,7 +1800,7 @@ asm void fn_801422C0(...) {
     bctrl
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L42454
     lwz r0, 0x34(r31)
@@ -2025,7 +2025,7 @@ asm void fn_8014246C(...) {
     stw r5, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lha r3, 0x40(r28)
     lis r5, 0x4330
     extsh r4, r29
@@ -2051,7 +2051,7 @@ asm void fn_8014246C(...) {
     stw r5, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     sth r28, 0x8c(r30)
     stfd f0, 0x40(r1)

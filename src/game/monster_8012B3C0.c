@@ -1,4 +1,4 @@
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
@@ -471,7 +471,7 @@ asm void fn_8012B7DC(...) {
     fmr f2, f1
     bl Prim2DSetPosition
     addi r3, r1, 0x10
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_80367A88(r0)
     lis r4, lbl_802758F8@ha
@@ -495,7 +495,7 @@ asm void fn_8012B7DC(...) {
     lfs f2, lbl_8036A4A4(r0)
     bl Prim2DSetPosition
     addi r3, r1, 0x10
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r4, lbl_80367A88(r0)
     lis r3, lbl_802758F8@ha
@@ -517,7 +517,7 @@ asm void fn_8012B7DC(...) {
     lfs f2, lbl_8036A4A8(r0)
     bl Prim2DSetPosition
     addi r3, r1, 0x10
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A498(r0)

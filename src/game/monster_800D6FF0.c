@@ -2,7 +2,7 @@
 
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800D6F0C(...);
 extern void fn_800D6F34(...);
 extern void fn_800D75FC(...);
@@ -39,7 +39,7 @@ asm void fn_800D7060(...) {
     addi r5, r4, lbl_80270F68@l
     addi r4, r1, 0x68
     addi r5, r5, 0x7
-    bl fn_800CB90C
+    bl ConcatString
     lis r4, lbl_80270F68@ha
     addi r3, r1, 0x50
     addi r4, r4, lbl_80270F68@l

@@ -1,9 +1,9 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern float lbl_8036B780;
 extern double lbl_8036B798;
 
@@ -30,7 +30,7 @@ asm void fn_801EC3E4(...) {
     bctrl
     lfs f1, lbl_8036B780(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     mr r31, r3
     mr r3, r27
     lwz r12, 0x0(r27)
@@ -69,7 +69,7 @@ asm void fn_801EC3E4(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lmw r27, 0x1c(r1)
     lwz r0, 0x34(r1)

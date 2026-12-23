@@ -20,22 +20,22 @@ extern const float lbl_8036946C;
 extern const float lbl_80369478;
 extern const float lbl_8036947C;
 
-extern float fn_800067BC(int, float, float, float, float);
+extern float EvaluateEaseCurve(int, float, float, float, float);
 extern void fn_8000C188(void*);
 
 void fn_8007D638(void* arg0) {
     char* p = *(char**)((char*)arg0 + 0x30);
     *(short*)(p + 6) -= 1;
     if (*(int*)(p + 0x20) == 1) {
-        *(float*)(p + 0x10) = fn_800067BC(4, lbl_8036944C, lbl_8036945C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
-        *(float*)(p + 0x18) = fn_800067BC(4, lbl_80369458, lbl_80369460, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x10) = EvaluateEaseCurve(4, lbl_8036944C, lbl_8036945C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x18) = EvaluateEaseCurve(4, lbl_80369458, lbl_80369460, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     } else {
-        *(float*)(p + 0x10) = fn_800067BC(4, lbl_8036944C, lbl_80369448, (float)(7 - *(short*)(p + 6)), lbl_80369450);
-        *(float*)(p + 0x18) = fn_800067BC(4, lbl_80369458, lbl_80369454, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x10) = EvaluateEaseCurve(4, lbl_8036944C, lbl_80369448, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x18) = EvaluateEaseCurve(4, lbl_80369458, lbl_80369454, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     }
     *(float*)(p + 0xC) = lbl_80369464;
     *(float*)(p + 0x14) = lbl_80369468;
-    *(char*)(p + 8) = *(char*)(p + 0xA) = fn_800067BC(4, lbl_8036946C, lbl_80369418, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+    *(char*)(p + 8) = *(char*)(p + 0xA) = EvaluateEaseCurve(4, lbl_8036946C, lbl_80369418, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     if (*(short*)(p + 6) <= 0) {
         fn_8000C188(arg0);
     }
@@ -53,19 +53,19 @@ extern const float lbl_8036946C;
 extern const float lbl_80369478;
 extern const float lbl_8036947C;
 
-extern float fn_800067BC(int, float, float, float, float);
+extern float EvaluateEaseCurve(int, float, float, float, float);
 extern void fn_8000C188(void*);
 
 void fn_8007D7F8(void* arg0) {
     char* p = *(char**)((char*)arg0 + 0x30);
     *(short*)(p + 6) -= 1;
     if (*(int*)(p + 0x20) == 1) {
-        *(float*)(p + 0x14) = fn_800067BC(4, lbl_80369478, lbl_80369468, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x14) = EvaluateEaseCurve(4, lbl_80369478, lbl_80369468, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     } else {
-        *(float*)(p + 0x14) = fn_800067BC(4, lbl_8036947C, lbl_80369468, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x14) = EvaluateEaseCurve(4, lbl_8036947C, lbl_80369468, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     }
     *(float*)(p + 0x18) = lbl_80369458;
-    *(char*)(p + 0xA) = fn_800067BC(4, lbl_80369418, lbl_8036946C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+    *(char*)(p + 0xA) = EvaluateEaseCurve(4, lbl_80369418, lbl_8036946C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     if (*(short*)(p + 6) <= 0) {
         fn_8000C188(arg0);
     }
@@ -92,12 +92,12 @@ void fn_8007D988(void* arg0) {
     char* p = *(char**)((char*)arg0 + 0x30);
     *(short*)(p + 6) -= 1;
     if (*(int*)(p + 0x20) == 1) {
-        *(float*)(p + 0x14) = fn_800067BC(4, lbl_80369468, lbl_8036947C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x14) = EvaluateEaseCurve(4, lbl_80369468, lbl_8036947C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     } else {
-        *(float*)(p + 0x14) = fn_800067BC(4, lbl_80369468, lbl_80369478, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+        *(float*)(p + 0x14) = EvaluateEaseCurve(4, lbl_80369468, lbl_80369478, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     }
     *(float*)(p + 0x18) = lbl_80369458;
-    *(char*)(p + 0xA) = fn_800067BC(4, lbl_8036946C, lbl_80369418, (float)(7 - *(short*)(p + 6)), lbl_80369450);
+    *(char*)(p + 0xA) = EvaluateEaseCurve(4, lbl_8036946C, lbl_80369418, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     if (*(short*)(p + 6) <= 0) {
         fn_8000C188(arg0);
     }

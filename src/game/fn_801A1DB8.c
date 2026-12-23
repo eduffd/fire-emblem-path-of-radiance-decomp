@@ -7,7 +7,7 @@
    tail. */
 
 extern void* FindProcInstance(void*);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80330708[0x578];
@@ -28,7 +28,7 @@ static inline unsigned char* initbits(unsigned char* q) {
 int fn_801A1DB8(int arg0) {
     unsigned char* p = FindProcInstance(lbl_80296F90);
 
-    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
+    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, GetEventProcInstance()));
     *(unsigned short*)(p + 0x34) &= 0xFFF0;
     *(unsigned short*)(p + 0x34) |= arg0 & 0xF;
     return 1;

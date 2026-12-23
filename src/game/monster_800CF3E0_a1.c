@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_80007290(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -26,7 +26,7 @@ extern void fn_800CAC7C(...);
 extern void fn_800CAD4C(...);
 extern void fn_800CADF8(...);
 extern void fn_800CAE38(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800CD53C(...);
 extern void fn_800CD590(...);
 extern void fn_800CD5E4(...);
@@ -1212,7 +1212,7 @@ asm void fn_800CFDDC(...) {
     creqv 6,6,6
     bl sprintf
     addi r3, r1, 0x90
-    bl fn_80007124
+    bl Prim2DSetText
     li r3, 0x0
     li r4, 0x7f
     li r5, 0xff
@@ -1234,7 +1234,7 @@ asm void fn_800CFDDC(...) {
     creqv 6,6,6
     bl sprintf
     addi r3, r1, 0x90
-    bl fn_80007124
+    bl Prim2DSetText
     li r3, 0x0
     li r4, 0x7f
     li r5, 0xff
@@ -1255,7 +1255,7 @@ asm void fn_800CFDDC(...) {
     creqv 6,6,6
     bl sprintf
     addi r3, r1, 0x90
-    bl fn_80007124
+    bl Prim2DSetText
     li r3, 0x0
     li r4, 0x7f
     li r5, 0xff
@@ -3105,7 +3105,7 @@ asm void fn_800D0C5C(...) {
     addi r5, r4, lbl_802704F8@l
     addi r4, r1, 0x1e8
     addi r5, r5, 0x3c6
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r31
     addi r4, r1, 0x1dc
     li r5, 0x0
@@ -3174,7 +3174,7 @@ asm void fn_800D0C5C(...) {
     addi r5, r4, lbl_802704F8@l
     addi r4, r1, 0x1d0
     addi r5, r5, 0x3cb
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r31
     addi r4, r1, 0x1c4
     li r5, 0x0

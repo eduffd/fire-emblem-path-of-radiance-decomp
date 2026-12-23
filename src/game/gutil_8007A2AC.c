@@ -11,7 +11,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000CD60(...);
 extern void fn_8000CEE4(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8007A524(...);
 extern float lbl_80366E00;
 extern float lbl_803693D4;
@@ -271,7 +271,7 @@ asm void fn_8007A524(...) {
     L7A5D4:
     lwz r3, 0x30(r7)
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r8, 0x30(r26)
     lwz r3, 0x0(r3)
     lhz r0, 0x46(r8)
@@ -321,7 +321,7 @@ asm void fn_8007A524(...) {
     lwz r29, 0x1c(r1)
     stfd f0, 0x30(r1)
     lwz r28, 0x34(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x30(r26)
     lwz r3, 0x0(r3)
     lhz r0, 0x46(r4)
@@ -541,7 +541,7 @@ asm void fn_8007A8D8(...) {
     lwz r3, 0x30(r26)
     li r4, 0x0
     lwz r3, 0x30(r3)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r7, 0x30(r26)
     lwz r3, 0x0(r3)
     lhz r0, 0x46(r7)
@@ -590,7 +590,7 @@ asm void fn_8007A8D8(...) {
     lwz r29, 0x1c(r1)
     stfd f0, 0x30(r1)
     lwz r28, 0x34(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x30(r26)
     lwz r3, 0x0(r3)
     lhz r0, 0x46(r4)

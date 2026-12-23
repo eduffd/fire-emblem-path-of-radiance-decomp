@@ -19,7 +19,7 @@ extern void fn_80050C90(...);
 extern void fn_80057F04(...);
 extern void fn_800588EC(...);
 extern void fn_80058970(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_8005F9B8(...);
 extern void fn_8005FC74(...);
@@ -436,7 +436,7 @@ asm void fn_8018931C(...) {
     fadds f1, f5, f1
     fsubs f0, f0, f2
     fadds f2, f5, f0
-    bl fn_80059F64
+    bl LinearInterpolate
     lbz r4, 0x41(r31)
     lis r3, 0x4330
     lbz r0, 0x43(r31)
@@ -459,14 +459,14 @@ asm void fn_8018931C(...) {
     fadds f1, f5, f1
     fsubs f0, f0, f2
     fadds f2, f5, f0
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f0, f1
     lfs f1, 0x44(r31)
     fmr f3, f31
     lfs f2, 0x48(r31)
     lfs f4, 0x3c(r31)
     fmr f29, f0
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r3, 0x30(r31)
     fmr f28, f1
     lfs f2, 0x4c(r31)
@@ -516,7 +516,7 @@ asm void fn_8018931C(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     lwz r3, 0x30(r31)
     stfd f0, 0x10(r1)
@@ -651,7 +651,7 @@ asm void fn_80189698(...) {
     lfs f2, lbl_8036ACF4(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036ACF0(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r23, 0x8000
     lis r0, 0x4330
     stw r3, 0x12c(r1)
@@ -726,7 +726,7 @@ asm void fn_80189698(...) {
     stw r5, 0x120(r1)
     lfd f0, 0x120(r1)
     fsubs f2, f0, f2
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x140(r1)
     lwz r22, 0x144(r1)
@@ -789,7 +789,7 @@ asm void fn_80189698(...) {
     lfs f2, lbl_8036ACF4(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036ACF0(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r23, 0x8000
     lis r0, 0x4330
     stw r3, 0x13c(r1)
@@ -864,7 +864,7 @@ asm void fn_80189698(...) {
     stw r5, 0x130(r1)
     lfd f0, 0x130(r1)
     fsubs f2, f0, f2
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x120(r1)
     lwz r22, 0x124(r1)
@@ -1345,7 +1345,7 @@ asm void fn_8018A0A8(...) {
     lfs f2, lbl_8036AD0C(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036ACF0(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0x12c(r1)
@@ -1421,7 +1421,7 @@ asm void fn_8018A0A8(...) {
     stw r5, 0x120(r1)
     lfd f0, 0x120(r1)
     fsubs f2, f0, f2
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x140(r1)
     lwz r27, 0x144(r1)
@@ -1489,7 +1489,7 @@ asm void fn_8018A0A8(...) {
     lfs f2, lbl_8036AD0C(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036ACF0(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r28, 0x8000
     lis r0, 0x4330
     stw r3, 0x13c(r1)
@@ -1565,7 +1565,7 @@ asm void fn_8018A0A8(...) {
     stw r5, 0x130(r1)
     lfd f0, 0x130(r1)
     fsubs f2, f0, f2
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x120(r1)
     lwz r27, 0x124(r1)

@@ -1,4 +1,4 @@
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern void* fn_8000CAF0(void*, int);
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DSetStateTransform(float, float, float, float);
@@ -15,7 +15,7 @@ extern float lbl_803696B4;
 extern float lbl_803696B8;
 
 int fn_800894F8(void) {
-    fn_8000BF00(lbl_802899C0);
+    DestroyProcInstances(lbl_802899C0);
     return 1;
 }
 

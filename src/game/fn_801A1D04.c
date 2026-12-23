@@ -7,7 +7,7 @@
    0xFEFF). Return 1. */
 
 extern void* FindProcInstance(void*);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80330708[0x578];
@@ -28,7 +28,7 @@ static inline unsigned char* initbits(unsigned char* q) {
 int fn_801A1D04(int arg0) {
     unsigned char* p = FindProcInstance(lbl_80296F90);
 
-    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
+    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, GetEventProcInstance()));
     if (arg0 != 0) {
         *(unsigned short*)(p + 0x34) |= 0x100;
     } else {

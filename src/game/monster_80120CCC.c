@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000BCA4(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
@@ -145,7 +145,7 @@ asm void fn_80120E4C(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lwz r3, 0x30(r31)
     stfd f0, 0x28(r1)

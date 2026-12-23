@@ -1,6 +1,6 @@
 
 extern void fn_8000BD98(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C070(...);
 extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
@@ -189,7 +189,7 @@ asm void fn_80126184(...) {
     lis r3, lbl_80290480@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80290480@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -278,7 +278,7 @@ asm void fn_801262A8(...) {
     bl fn_8019DB28
     lis r3, lbl_80290480@ha
     addi r3, r3, lbl_80290480@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_80330708@ha
     mr r4, r31
     addi r3, r3, lbl_80330708@l

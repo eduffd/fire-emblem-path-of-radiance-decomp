@@ -3,7 +3,7 @@ extern int fn_8000C188(void* arg0);
 extern unsigned char fn_80055248(void* arg0);
 extern void* FindProcInstance(char* arg0);
 extern void* fn_80127C48(void);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(char* arg0, void* arg1);
 extern void* fn_80053AE8(void* arg0, void* arg1);
 extern int fn_80052F9C(void);
@@ -45,7 +45,7 @@ void fn_8019E8B0(void* arg0) {
         bl fn_80127C48
         cmplwi r3, 0x0
         bne L_caf0
-        bl fn_800C0658
+        bl GetEventProcInstance
     L_caf0:
         lis r5, lbl_80296FA8@ha
         mr r4, r3

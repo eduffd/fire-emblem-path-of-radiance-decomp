@@ -13,7 +13,7 @@ extern void GXSetTevOp(...);
 extern void GXSetTevOrder(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_80067FDC(...);
 extern void fn_8006D948(...);
 extern void MatrixMultiply(...);
@@ -140,7 +140,7 @@ asm void fn_801959FC(...) {
     lfs f2, lbl_8036AE50(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036AE70(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r28, 0x8000
     lis r0, 0x4330
     stw r3, 0x4c(r1)
@@ -186,7 +186,7 @@ asm void fn_801959FC(...) {
     stw r31, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f4, f0, f31
-    bl fn_80059F64
+    bl LinearInterpolate
     lha r3, 0xa(r26)
     xoris r0, r27, 0x8000
     lbz r4, 0x1(r26)
@@ -208,7 +208,7 @@ asm void fn_801959FC(...) {
     stw r31, 0x70(r1)
     lfd f0, 0x70(r1)
     fsubs f4, f0, f31
-    bl fn_80059F64
+    bl LinearInterpolate
     lha r3, 0xa(r26)
     xoris r0, r27, 0x8000
     lbz r4, 0x2(r26)
@@ -230,7 +230,7 @@ asm void fn_801959FC(...) {
     stw r31, 0x90(r1)
     lfd f0, 0x90(r1)
     fsubs f4, f0, f31
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f2, 0x0(r29)
     fctiwz f4, f1
     lfs f0, 0x0(r30)

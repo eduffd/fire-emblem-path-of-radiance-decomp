@@ -1,7 +1,7 @@
 
 extern void fn_8011D79C(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_8014027C(...);
 
 asm void fn_801B0FE0(...) {
@@ -20,7 +20,7 @@ asm void fn_801B0FE0(...) {
     lwz r30, 0x4c(r31)
     mr r3, r31
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L101C:
     lha r0, 0xa(r30)
     cmpwi r0, 0x138
@@ -44,7 +44,7 @@ asm void fn_801B0FE0(...) {
     lwz r30, 0x48(r31)
     mr r3, r31
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L1074:
     lha r0, 0xa(r30)
     cmpwi r0, 0x138
@@ -72,7 +72,7 @@ asm void fn_801B0FE0(...) {
     lwz r30, 0x50(r31)
     mr r3, r31
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L10DC:
     lha r0, 0xa(r30)
     cmpwi r0, 0x138

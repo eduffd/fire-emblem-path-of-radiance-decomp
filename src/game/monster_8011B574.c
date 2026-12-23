@@ -7,7 +7,7 @@ extern void fn_800102BC(...);
 extern void fn_80071D28(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008C1D8(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_80330D68[];
 extern char lbl_80367A48;
@@ -164,7 +164,7 @@ asm void fn_8011B754(...) {
     lis r3, lbl_80330D68@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     li r3, 0x10
     beq L1B77C
@@ -222,7 +222,7 @@ asm void fn_8011B78C(...) {
     beq L1B860
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L1B860
     lwz r3, 0x34(r31)
@@ -282,7 +282,7 @@ asm void fn_8011B78C(...) {
     beq L1B940
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L1B940
     lwz r4, 0x18(r30)

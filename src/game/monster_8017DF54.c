@@ -7,7 +7,7 @@ extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
 extern void fn_8009822C(...);
@@ -244,7 +244,7 @@ asm void fn_8017E1E4(...) {
     lfd f0, 0x10(r1)
     fsubs f3, f3, f4
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r3, 0x30(r31)
     stfs f1, 0x4(r3)
     lfs f1, 0x44(r31)
@@ -407,7 +407,7 @@ asm void fn_8017E3F8(...) {
     lfs f2, lbl_8036AC30(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036AC4C(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     lwz r3, 0x38(r31)
     cmplwi r3, 0x0
@@ -455,7 +455,7 @@ asm void fn_8017E49C(...) {
     lfs f2, lbl_8036AC2C(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036AC58(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     lwz r3, 0x38(r31)
     cmplwi r3, 0x0

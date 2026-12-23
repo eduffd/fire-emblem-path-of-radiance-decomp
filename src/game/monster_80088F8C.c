@@ -25,7 +25,7 @@ extern void GXSetViewport(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_800C45B8(...);
@@ -64,7 +64,7 @@ asm void fn_80088F8C(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)

@@ -1,6 +1,6 @@
 
 extern void fn_8000C188(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void StartSoundEffect(...);
 extern unsigned char lbl_8027C248[];
 extern double lbl_8036B1C8;
@@ -42,7 +42,7 @@ asm void fn_801B660C(...) {
     stw r5, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x28(r1)
     lwz r0, 0x2c(r1)

@@ -5,8 +5,8 @@ extern void cos(...);
 extern void fn_80005E2C(...);
 extern void fn_80006608(...);
 extern void fn_80006650(...);
-extern void fn_800067B4(...);
-extern void fn_800067BC(...);
+extern void GetFrameCounter(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
 extern void fn_80007770(...);
@@ -398,7 +398,7 @@ asm void fn_800A82B0(...) {
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     mr r31, r3
-    bl fn_800067B4
+    bl GetFrameCounter
     clrlwi r0, r3, 22
     stw r0, 0x34(r31)
     bl Prim2DBeginStateSetup
@@ -1213,7 +1213,7 @@ asm void fn_800A8C4C(...) {
     stw r0, 0x3c(r1)
     lfd f0, 0x38(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f31, f1
     lfs f0, lbl_80369BCC(r0)
     fcmpo cr0, f31, f0
@@ -1286,7 +1286,7 @@ asm void fn_800A8C4C(...) {
     stw r0, 0x54(r1)
     lfd f0, 0x50(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f31, f1
     lfs f0, lbl_80369BCC(r0)
     fcmpo cr0, f31, f0

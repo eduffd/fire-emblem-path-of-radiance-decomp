@@ -3,7 +3,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
 extern void fn_800506E0(...);
 extern void fn_8006140C(...);
@@ -72,7 +72,7 @@ asm void fn_8013AAB4(...) {
     addi r6, r4, 0x39
     extsh r4, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A6B0(r0)
     bl Prim2DAddStateDepth

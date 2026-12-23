@@ -387,14 +387,14 @@
 .obj lbl_8028459C, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80025518
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80025540
 	.4byte fn_80025548

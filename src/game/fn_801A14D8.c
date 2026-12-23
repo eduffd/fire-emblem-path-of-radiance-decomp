@@ -8,7 +8,7 @@
    verbatim: the ternary + static-inline initp lazy init feeding
    fn_80105F0C(arg0, p, 2), then the fresh FindProcInstance(lbl_80296FA8)
    re-query gating the short-circuit `ok || fn_80183974()` whose
-   body is fn_80013864() + CreateProcChild(lbl_80296FCC, fn_800C0658());
+   body is fn_80013864() + CreateProcChild(lbl_80296FCC, GetEventProcInstance());
    return 1. */
 
 extern int fn_80106BCC(void*);
@@ -16,7 +16,7 @@ extern void fn_8003D60C(void*, int);
 extern void fn_80050C90(void*);
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
 extern int fn_80105F0C(void*, void*, int);
 extern unsigned char fn_80183974(void);
@@ -30,7 +30,7 @@ static inline unsigned char* initp(void) {
     unsigned int q = (unsigned int)fn_80127C48();
 
     if (q == 0) {
-        q = fn_800C0658();
+        q = GetEventProcInstance();
     }
     return fn_8000CAF0(lbl_80296FA8, (int)q);
 }
@@ -64,7 +64,7 @@ int fn_801A14D8(void* arg0) {
         ok = FindProcInstance(lbl_80296FA8) != 0;
         if (ok || fn_80183974()) {
             fn_80013864();
-            CreateProcChild(lbl_80296FCC, fn_800C0658());
+            CreateProcChild(lbl_80296FCC, GetEventProcInstance());
         }
     }
     return 1;

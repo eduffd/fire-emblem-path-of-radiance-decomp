@@ -7,7 +7,7 @@ typedef struct S {
 } S;
 
 extern float lbl_80369CF4;
-extern int fn_800C0658();
+extern int GetEventProcInstance();
 extern void CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8000C188(void* arg0);
@@ -26,7 +26,7 @@ int fn_800B6AE4(int arg0) {
 }
 
 int fn_800B6B20(void) {
-    CreateProcChild(lbl_8028D298, (void*)fn_800C0658());
+    CreateProcChild(lbl_8028D298, (void*)GetEventProcInstance());
     fn_80013864();
     return 1;
 }
@@ -41,19 +41,19 @@ void fn_800B6B58(void* arg0) {
 }
 
 int fn_800B6B94(int arg0) {
-    fn_801F89AC((int)((float)arg0 / lbl_80369CF4), fn_800C0658(arg0));
+    fn_801F89AC((int)((float)arg0 / lbl_80369CF4), GetEventProcInstance(arg0));
     fn_80013864();
     return 1;
 }
 
 int fn_800B6C00(int arg0) {
-    fn_801F9D1C((int)((float)arg0 / lbl_80369CF4), fn_800C0658(arg0));
+    fn_801F9D1C((int)((float)arg0 / lbl_80369CF4), GetEventProcInstance(arg0));
     fn_80013864();
     return 1;
 }
 
 int fn_800B6C6C(int arg0) {
-    fn_801FA4B8((int)((float)arg0 / lbl_80369CF4), fn_800C0658(arg0));
+    fn_801FA4B8((int)((float)arg0 / lbl_80369CF4), GetEventProcInstance(arg0));
     fn_80013864();
     return 1;
 }

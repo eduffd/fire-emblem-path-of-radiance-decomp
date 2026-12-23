@@ -3,7 +3,7 @@ extern int fn_80104338(void*, unsigned char);
 extern void fn_80024214(void*, void*, void*);
 extern void Prim2DAddPrimitive(int);
 extern void Prim2DSetPosition(float, float);
-extern int fn_80007124(char*);
+extern int Prim2DSetText(char*);
 extern void fn_8000727C(int, float);
 extern void fn_80007290(int, int, int, int);
 extern int Prim2DIncrementPrimCount(void);
@@ -20,7 +20,7 @@ int fn_800A2BA8(void* arg0, void* arg1, void* arg2) {
     fn_80024214(arg0, arg1, arg2);
     Prim2DAddPrimitive(5);
     Prim2DSetPosition((float)(*(short*)((char*)arg2 + 0x30) + 100), (float)(*(short*)((char*)arg2 + 0x32)));
-    fn_8000727C(fn_80007124(buf), lbl_803699E8);
+    fn_8000727C(Prim2DSetText(buf), lbl_803699E8);
     if (*(unsigned char*)((char*)arg2 + 0x38) != 0) {
         fn_80007290(0xff, 0xff, 0, 0xff);
     }

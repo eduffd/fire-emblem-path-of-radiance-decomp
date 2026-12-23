@@ -1,7 +1,7 @@
 
 extern void GXSetScissor(...);
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void fn_800071D8(...);
 extern void fn_80007220(...);
 extern void Prim2DSetColor(...);
@@ -280,7 +280,7 @@ asm void fn_80122314(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lwz r3, 0x30(r31)
     stfd f0, 0x28(r1)
@@ -667,7 +667,7 @@ asm void fn_8012282C(...) {
     stw r5, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lwz r3, 0x30(r31)
     stfd f0, 0x20(r1)
@@ -877,7 +877,7 @@ asm void fn_80122AA8(...) {
     slwi r3, r0, 2
     addi r0, r3, 0x30
     lwzx r3, r29, r0
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     addi r30, r30, 0x1
     L22c4c:

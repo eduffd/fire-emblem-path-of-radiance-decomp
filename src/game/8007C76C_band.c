@@ -4,7 +4,7 @@ extern void Prim2DSetTextureObject(int, int);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DAddPrimitive(int);
 extern void Prim2DSetPosition(float, float);
-extern int fn_80007124(char*);
+extern int Prim2DSetText(char*);
 extern void fn_8000727C(int, float);
 extern void fn_80007290(int, int, int, int);
 extern void Prim2DIncrementPrimCount(void);
@@ -40,7 +40,7 @@ void fn_8007C76C(void* arg0, void* arg1, void* arg2) {
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(5);
     Prim2DSetPosition((float)*(short*)((char*)arg2 + 0x30), (float)*(short*)((char*)arg2 + 0x32));
-    fn_8000727C(fn_80007124(tbl[idx]), lbl_803693E4);
+    fn_8000727C(Prim2DSetText(tbl[idx]), lbl_803693E4);
     if (*(unsigned char*)((char*)arg2 + 0x38) != 0) {
         fn_80007290(0xff, 0xff, 0, 0xff);
     }
@@ -90,7 +90,7 @@ void fn_8007C968(void* arg0, void* arg1, void* arg2) {
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(5);
     Prim2DSetPosition((float)*(short*)((char*)arg2 + 0x30), (float)*(short*)((char*)arg2 + 0x32));
-    fn_8000727C(fn_80007124(tbl[idx]), lbl_803693E4);
+    fn_8000727C(Prim2DSetText(tbl[idx]), lbl_803693E4);
     if (*(unsigned char*)((char*)arg2 + 0x38) != 0) {
         fn_80007290(0xff, 0xff, 0, 0xff);
     }

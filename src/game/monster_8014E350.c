@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
 extern void Prim2DSetPosition(...);
@@ -117,7 +117,7 @@ asm void fn_8014E568(...) {
     lwz r3, lbl_80367B70(r0)
     slwi r31, r31, 2
     lwzx r3, r3, r31
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_8036A808(r0)
     bl fn_8000727C
     mr r3, r30
@@ -185,7 +185,7 @@ asm void fn_8014E568(...) {
     stb r0, 0x0(r27)
     addi r3, r3, lbl_80330C80@l
     L4E7C0:
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_8036A808(r0)
     bl fn_8000727C
     mr r3, r30

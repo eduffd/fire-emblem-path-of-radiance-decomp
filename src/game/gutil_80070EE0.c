@@ -1,5 +1,5 @@
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetColor(...);
@@ -20,11 +20,11 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8001CB64(...);
 extern void fn_80023EE0(...);
 extern void fn_8005AC24(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_800717EC(...);
 extern void fn_8007CFB8(...);
 extern void fn_8008AB7C(...);
@@ -32,7 +32,7 @@ extern void fn_8008B464(...);
 extern void fn_8008BBF8(...);
 extern void fn_8008BF68(...);
 extern void fn_8008C1D8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_8018DAD4(...);
 extern void fn_8018DB10(...);
 extern void fn_8018DBD8(...);
@@ -714,12 +714,12 @@ asm void fn_800717EC(...) {
     mr r27, r6
     mr r28, r7
     mr r3, r4
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     clrlwi r4, r27, 16
     lwz r3, 0x8(r25)
     stw r0, 0x8(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     mr r31, r3
     lis r3, 0x4330
     lwz r4, 0x0(r31)
@@ -977,7 +977,7 @@ asm void fn_80071BC0(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     mr r31, r3
     lwz r3, 0x3c(r29)
     lwz r12, 0x4(r3)
@@ -1023,7 +1023,7 @@ asm void fn_80071BC0(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -1044,7 +1044,7 @@ asm void fn_80071CE8(...) {
     cmplwi r0, 0x2
     bne L71d18
     li r3, 0x0
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -1226,7 +1226,7 @@ asm void fn_80071F5C(...) {
     lfs f1, lbl_80369314(r0)
     li r3, 0x5
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f31, f1
     bl Prim2DBeginStateSetup
     lwz r3, 0x3c(r31)

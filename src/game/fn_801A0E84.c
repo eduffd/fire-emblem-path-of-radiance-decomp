@@ -7,14 +7,14 @@
    re-read (lbz) into fn_8003816C(entry, b1, b0),
    fn_8002297C(lbl_802CA518), fn_80050C90(entry), then the
    discarded-result lazy init under FindProcInstance(lbl_80296FA8)
-   (fn_80127C48 falling back to fn_800C0658 into fn_8000CAF0,
+   (fn_80127C48 falling back to GetEventProcInstance into fn_8000CAF0,
    result unused). Return 1. */
 
 extern unsigned char lbl_80296FA8[];
 extern unsigned char lbl_802CA518[];
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
 extern void* fn_80107D64(void*, void*, void*, int, int, int);
 extern void fn_8003816C(void*, unsigned char, unsigned char);
@@ -50,7 +50,7 @@ int fn_801A0E84(int arg0, int arg1, int arg2) {
     if (p == 0) {
         q = (unsigned int)fn_80127C48();
         if (q == 0) {
-            q = fn_800C0658();
+            q = GetEventProcInstance();
         }
         fn_8000CAF0(lbl_80296FA8, (int)q);
     }

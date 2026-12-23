@@ -1,6 +1,6 @@
 
-extern void fn_800067BC(...);
-extern void fn_8000BF00(...);
+extern void EvaluateEaseCurve(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C188(...);
 extern void fn_8000CAF0(...);
 extern unsigned char lbl_80276BC8[];
@@ -99,17 +99,17 @@ asm void fn_801453F0(...) {
     stw r31, 0x1c(r1)
     addi r31, r3, lbl_80292558@l
     addi r3, r31, 0x28
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
     li r4, 0x3
     bl fn_8000CAF0
@@ -141,17 +141,17 @@ asm void fn_80145488(...) {
     stw r31, 0x1c(r1)
     addi r31, r3, lbl_80292558@l
     addi r3, r31, 0x28
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
     li r4, 0x3
     bl fn_8000CAF0
@@ -183,17 +183,17 @@ asm void fn_80145520(...) {
     stw r31, 0x1c(r1)
     addi r31, r3, lbl_80292558@l
     addi r3, r31, 0x28
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
     li r4, 0x3
     bl fn_8000CAF0
@@ -227,17 +227,17 @@ asm void fn_801455B8(...) {
     stw r30, 0x18(r1)
     mr r30, r3
     addi r3, r31, 0x28
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     cmpwi r30, 0x0
     bne L4561C
     li r0, 0x0
@@ -282,17 +282,17 @@ asm void fn_80145684(...) {
     stw r31, 0x1c(r1)
     addi r31, r3, lbl_80292558@l
     addi r3, r31, 0x28
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
     li r4, 0x3
     bl fn_8000CAF0
@@ -324,17 +324,17 @@ asm void fn_8014571C(...) {
     stw r31, 0x1c(r1)
     addi r31, r3, lbl_80292558@l
     addi r3, r31, 0x28
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x64
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x78
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x8c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x28
     li r4, 0x3
     bl fn_8000CAF0
@@ -364,10 +364,10 @@ asm void fn_801457B4(...) {
     lis r3, lbl_80292558@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80292558@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_8029256C@ha
     addi r3, r3, lbl_8029256C@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_8029256C@ha
     li r4, 0x3
     addi r3, r3, lbl_8029256C@l
@@ -397,10 +397,10 @@ asm void fn_80145828(...) {
     lis r3, lbl_80292558@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80292558@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_8029256C@ha
     addi r3, r3, lbl_8029256C@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_80292558@ha
     li r4, 0x3
     addi r3, r3, lbl_80292558@l
@@ -457,7 +457,7 @@ asm void fn_8014589C(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -511,7 +511,7 @@ asm void fn_8014595C(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -565,7 +565,7 @@ asm void fn_80145A1C(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -619,7 +619,7 @@ asm void fn_80145ADC(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -673,7 +673,7 @@ asm void fn_80145B9C(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -727,7 +727,7 @@ asm void fn_80145C5C(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -781,7 +781,7 @@ asm void fn_80145D1C(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -835,7 +835,7 @@ asm void fn_80145DDC(...) {
     lfs f3, 0x30(r31)
     fsubs f1, f0, f1
     lfs f4, 0x34(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)

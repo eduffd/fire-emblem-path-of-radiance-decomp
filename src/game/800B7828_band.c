@@ -1,6 +1,6 @@
 /* Band of game/monster_800B49D0.s: .text 0x800B7828-0x800B7A80. */
 
-extern void* fn_800C0658(void);
+extern void* GetEventProcInstance(void);
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8000C188(void* arg0);
@@ -23,7 +23,7 @@ int fn_800B7828(int arg0) {
         return 0;
     }
     if (arg0 > 1) {
-        p = CreateProcChild(lbl_8028D22C, fn_800C0658());
+        p = CreateProcChild(lbl_8028D22C, GetEventProcInstance());
         *(int*)((char*)p + 0x60) = arg0 - 1;
     }
     return 1;

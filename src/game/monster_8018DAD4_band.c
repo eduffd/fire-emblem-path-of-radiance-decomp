@@ -1,7 +1,7 @@
 /* Ten-function band of game/monster_80183780.s: .text 0x8018DAD4-0x8018DD3C. */
 
 extern void* FindProcInstance(void*);
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern void fn_8000CAF0(void*, int);
 extern void fn_8006EDA0(void*);
 
@@ -69,7 +69,7 @@ void fn_8018DC58(void) {
 }
 
 void fn_8018DC98(void) {
-    fn_8000BF00(lbl_80296128);
+    DestroyProcInstances(lbl_80296128);
 }
 
 void fn_8018DCC0(int arg0) {

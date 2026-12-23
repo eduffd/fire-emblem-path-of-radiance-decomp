@@ -1,7 +1,7 @@
 
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DCopyColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
@@ -116,7 +116,7 @@ asm void fn_8017F258(...) {
     lfs f5, lbl_8036AC4C(r0)
     fmr f4, f2
     lfs f6, lbl_8036AC1C(r0)
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     lwz r0, 0x14(r1)
     addi r3, r1, 0xc
@@ -175,7 +175,7 @@ asm void fn_8017F258(...) {
     stw r0, 0x3c(r1)
     lfd f0, 0x38(r1)
     fsubs f3, f0, f31
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     stw r30, 0x8(r1)
     addi r3, r1, 0x8

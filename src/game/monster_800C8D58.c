@@ -37,7 +37,7 @@ asm void fn_800C8D58(...) {
     blr
 }
 
-asm void fn_800C8DCC(...) {
+asm void FindTableRecord(...) {
     nofralloc
     stwu r1, -0x50(r1)
     mflr r0

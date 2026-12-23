@@ -16,13 +16,13 @@ extern void fn_8000C188(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8006EDA0(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_800C428C(...);
 extern void HeapFree(...);
 extern void StartSoundEffect(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801B767C(...);
 extern void fn_801B7734(...);
 extern void fn_801B77F0(...);
@@ -326,7 +326,7 @@ asm void fn_801B8B94(...) {
     lfs f1, lbl_8036B280(r0)
     mr r29, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x14(r1)
@@ -359,7 +359,7 @@ asm void fn_801B8B94(...) {
     bl Prim2DEndStateSetup
     lwz r3, 0x8(r31)
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x20(r1)
@@ -374,12 +374,12 @@ asm void fn_801B8B94(...) {
     stw r4, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r3, 0x8(r31)
     stw r0, 0xc(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -530,7 +530,7 @@ asm void fn_801B8B94(...) {
     bl Prim2DEndStateSetup
     lwz r3, 0x8(r31)
     li r4, 0x2
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x38(r1)
@@ -545,12 +545,12 @@ asm void fn_801B8B94(...) {
     stw r4, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x2
     lwz r3, 0x8(r31)
     stw r0, 0x8(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)

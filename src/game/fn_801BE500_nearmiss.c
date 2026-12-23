@@ -55,7 +55,7 @@
 extern void* HeapAlloc(int arg0);
 extern unsigned int strlen(const char* arg0);
 extern void SetString(void* arg0, void* arg1, int arg2);
-extern void fn_801400F4(void* arg0, void* arg1);
+extern void AddWorkValue(void* arg0, void* arg1);
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void SetObjectText(unsigned int arg0, void* arg1);
 
@@ -125,7 +125,7 @@ void fn_801BE500(void* arg) {
     SetString(v + 0x3c, lbl_8027C698 + 0xf7, res);
     *(int*)(v + 0x34) |= 0x10;
     *(int*)(v + 0x58) = 1;
-    fn_801400F4(arg, v);
+    AddWorkValue(arg, v);
     res = FindWorkValue(arg, -0x1000, 0);
     if (res != 0) {
         SetObjectText(res, lbl_8027C698 + 0x28b);

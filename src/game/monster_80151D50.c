@@ -1,7 +1,7 @@
 
 extern void Prim2DCopyColor(...);
 extern void fn_800076EC(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void fn_800077B0(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -14,9 +14,9 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_80010770(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80053658(...);
 extern void fn_80053C30(...);
 extern void GXInitTexObjFromEntry(...);
@@ -27,7 +27,7 @@ extern void fn_800C9ABC(...);
 extern void fn_800DBE34(...);
 extern void fn_8015C674(...);
 extern void fn_8015FC7C(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801515B8(...);
 extern void fn_801515F4(...);
 extern void fn_8015160C(...);
@@ -260,7 +260,7 @@ asm void fn_80151EDC(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80151FFC:
     lmw r26, 0x38(r1)
@@ -348,7 +348,7 @@ asm void fn_80152010(...) {
     stw r7, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lwz r0, 0x14(r1)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
@@ -520,7 +520,7 @@ asm void fn_80152010(...) {
     stw r7, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lwz r0, 0x14(r1)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -606,7 +606,7 @@ asm void fn_80152414(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152534:
     lmw r26, 0x38(r1)
@@ -688,7 +688,7 @@ asm void fn_80152548(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152668:
     lmw r26, 0x38(r1)
@@ -770,7 +770,7 @@ asm void fn_8015267C(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015279C:
     lmw r26, 0x38(r1)
@@ -852,7 +852,7 @@ asm void fn_801527B0(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L801528D0:
     lmw r26, 0x38(r1)
@@ -934,7 +934,7 @@ asm void fn_801528E4(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152A04:
     lmw r26, 0x38(r1)
@@ -1016,7 +1016,7 @@ asm void fn_80152A18(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152B38:
     lmw r26, 0x38(r1)
@@ -1102,7 +1102,7 @@ asm void fn_80152B4C(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152C78:
     lha r3, lbl_80368048(r0)
@@ -1193,7 +1193,7 @@ asm void fn_80152CAC(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152DCC:
     lmw r26, 0x38(r1)
@@ -1280,7 +1280,7 @@ asm void fn_80152DE0(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80152F14:
     lmw r26, 0x38(r1)
@@ -1366,7 +1366,7 @@ asm void fn_80152F28(...) {
     stw r7, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153058:
     bl Prim2DBeginStateSetup
@@ -1437,7 +1437,7 @@ asm void fn_80152F28(...) {
     stw r7, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153170:
     lfs f1, 0x8(r1)
@@ -1526,7 +1526,7 @@ asm void fn_80153190(...) {
     stw r7, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L801532C0:
     bl Prim2DBeginStateSetup
@@ -1597,7 +1597,7 @@ asm void fn_80153190(...) {
     stw r7, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L801533D8:
     lfs f1, 0x8(r1)
@@ -1683,7 +1683,7 @@ asm void fn_801533F8(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     b L80153620
     L80153520:
@@ -1749,7 +1749,7 @@ asm void fn_801533F8(...) {
     stw r7, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153620:
     lmw r26, 0x38(r1)
@@ -1831,7 +1831,7 @@ asm void fn_80153634(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153754:
     lha r4, lbl_80368010(r0)
@@ -1892,7 +1892,7 @@ asm void fn_80153634(...) {
     stw r7, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     bl Prim2DIncrementPrimCount
     L80153848:
@@ -1988,7 +1988,7 @@ asm void fn_8015385C(...) {
     stw r7, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L801539B0:
     lis r3, lbl_80330D18@ha
@@ -2153,7 +2153,7 @@ asm void fn_8015385C(...) {
     stw r7, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153C3C:
     bl Prim2DBeginStateSetup
@@ -2224,7 +2224,7 @@ asm void fn_8015385C(...) {
     stw r7, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153D54:
     lis r3, lbl_80330D18@ha
@@ -2390,7 +2390,7 @@ asm void fn_8015385C(...) {
     stw r7, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80153FE4:
     lfs f1, 0x8(r1)
@@ -2475,7 +2475,7 @@ asm void fn_80154004(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80154124:
     lmw r26, 0x38(r1)
@@ -2557,7 +2557,7 @@ asm void fn_80154138(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80154258:
     la r3, lbl_80367F80
@@ -2622,7 +2622,7 @@ asm void fn_80154138(...) {
     stw r7, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     bl Prim2DIncrementPrimCount
     L8015435C:
@@ -2652,7 +2652,7 @@ asm void fn_80154370(...) {
     lfs f1, lbl_8036A874(r0)
     mr r21, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f1, lbl_8036A874(r0)
     mr r30, r3
     mr r3, r21
@@ -2804,7 +2804,7 @@ asm void fn_80154370(...) {
     stw r7, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015461C:
     lha r3, 0x2(r26)
@@ -2835,7 +2835,7 @@ asm void fn_80154370(...) {
     extsh r3, r3
     extsh r4, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lfs f1, 0x10(r1)
     mr r3, r22
     bl fn_80009E64
@@ -2918,7 +2918,7 @@ asm void fn_801546B0(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L801547D0:
     lmw r26, 0x38(r1)
@@ -2954,7 +2954,7 @@ asm void fn_801547E4(...) {
     li r5, 0xc
     bl GXInitTexObjFromEntry
     li r3, 0x0
-    bl fn_8018D900
+    bl GetPaletteColor
     la r29, lbl_80367CF8
     lbz r7, 0x0(r3)
     lha r4, lbl_80367CF8(r0)
@@ -3022,7 +3022,7 @@ asm void fn_801547E4(...) {
     stw r7, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lwz r0, 0xc(r1)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -3181,7 +3181,7 @@ asm void fn_80154A74(...) {
     stw r7, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80154BC4:
     lfs f1, 0x8(r1)

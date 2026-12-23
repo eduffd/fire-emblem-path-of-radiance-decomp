@@ -42,7 +42,7 @@ extern void fn_8013FEC0(...);
 extern void fn_8013FED0(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
 extern void fn_80140304(...);
@@ -401,7 +401,7 @@ asm void fn_801EAC90(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
@@ -685,7 +685,7 @@ asm void fn_801EB08C(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
@@ -1325,7 +1325,7 @@ asm void fn_801EB98C(...) {
     stw r5, 0x34(r31)
     sth r0, 0x24(r31)
     stfs f0, 0x2c(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r30
     mr r4, r31
     li r5, 0x1
@@ -1524,7 +1524,7 @@ asm void fn_801EBBB8(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0

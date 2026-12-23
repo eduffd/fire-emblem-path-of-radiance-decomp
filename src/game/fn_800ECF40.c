@@ -20,7 +20,7 @@ typedef struct {
 extern char lbl_80272880[];
 extern char lbl_8028E4D8[];
 extern void fn_800C9ABC(void* arg0, const char* arg1, void* arg2);
-extern void fn_800CB90C(void* arg0, void* arg1, void* arg2);
+extern void ConcatString(void* arg0, void* arg1, void* arg2);
 extern void fn_800D764C(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
 extern void* fn_800D75FC(void* arg0, void* arg1);
 extern void fn_800C9A60(void* arg0, int arg1);
@@ -99,7 +99,7 @@ void* fn_800ECF40(void* arg0, void* arg1, void* arg2, void* arg3) {
     int t31;
 
     fn_800C9ABC(&v1, &lbl_80272880[0x17], &t1);
-    fn_800CB90C(&v2, &v1, &lbl_80272880[0x1e]);
+    ConcatString(&v2, &v1, &lbl_80272880[0x1e]);
     fn_800C9ABC(&v3, &lbl_80272880[0x2c], &t2);
     fn_800D764C(arg0, arg1, arg2, arg3, &v2, &v3);
     fn_800C9A60(&v3, -1);

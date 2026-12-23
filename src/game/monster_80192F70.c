@@ -14,7 +14,7 @@ extern void fn_8011D908(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
 extern void fn_80142060(...);
@@ -23,7 +23,7 @@ extern void fn_801439F0(...);
 extern void fn_80143A84(...);
 extern void StartSoundEffect(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
@@ -76,7 +76,7 @@ asm void fn_80192F70(...) {
     mr r30, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L93058
     cmplwi r30, 0x0
@@ -142,7 +142,7 @@ asm void fn_80192F70(...) {
     beq L931F0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L931F0
     lwz r27, 0x0(r30)
@@ -223,7 +223,7 @@ asm void fn_80192F70(...) {
     beq L9329C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L9329C
     cmplwi r30, 0x0
@@ -267,7 +267,7 @@ asm void fn_80192F70(...) {
     beq L932C8
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L932C8
     lis r3, lbl_80330D68@ha
@@ -279,7 +279,7 @@ asm void fn_80192F70(...) {
     beq L93330
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L93330
     li r3, 0x0
@@ -326,7 +326,7 @@ asm void fn_80193344(...) {
     lwz r30, 0x4c(r29)
     mr r3, r29
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L93384:
     lha r0, 0xa(r30)
     cmpwi r0, 0x108
@@ -411,7 +411,7 @@ asm void fn_80193344(...) {
     mr r4, r31
     lwz r0, 0x0(r5)
     stw r0, 0x3c(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lha r7, 0xc(r31)
     li r0, 0x158
     mr r3, r29
@@ -502,7 +502,7 @@ asm void fn_80193540(...) {
     mr r3, r28
     stb r0, 0x4c(r29)
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r3, 0x68(r28)
     mr r4, r28
     lwz r3, 0x4(r3)
@@ -622,7 +622,7 @@ asm void fn_80193668(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r6, 0x68(r30)
     mr r3, r30
     li r4, -0x1000

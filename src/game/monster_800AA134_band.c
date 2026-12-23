@@ -1,14 +1,14 @@
 /* Six-function band of game/monster_800A9E10.s: .text 0x800AA134-0x800AA268. */
 
 extern unsigned char lbl_8028CDF0[0xA0];
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern void fn_8000CAF0(void*, int);
 extern void* FindProcInstance(void*);
 extern void fn_800F2E70(void);
 extern void fn_800F0774(void);
 
 void fn_800AA134(void) {
-    fn_8000BF00(lbl_8028CDF0);
+    DestroyProcInstances(lbl_8028CDF0);
 }
 
 void fn_800AA15C(void) {

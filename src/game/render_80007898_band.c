@@ -20,7 +20,7 @@ extern void fn_800062CC(...);
 extern void fn_80006AF4(...);
 extern void fn_80009008(...);
 extern void fn_80009728(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_80201FC4(...);
 extern void fn_80202B3C(...);
 extern void word_array_compare(...);
@@ -192,7 +192,7 @@ asm void Prim2DAddPrimitive(...) {
     stfs f0, 0x20(r28)
     sth r0, 0x24(r28)
     sth r0, 0x26(r28)
-    bl fn_8018D900
+    bl GetPaletteColor
     lbz r0, 0x0(r3)
     stb r0, 0x18(r28)
     lbz r0, 0x1(r3)

@@ -17,7 +17,7 @@ extern void fn_8009339C(...);
 extern void fn_800951D0(...);
 extern void fn_8010FA2C(...);
 extern void fn_8010FF24(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 
 extern unsigned char lbl_8026C0B8[];
 extern unsigned char lbl_802CA518[];
@@ -282,7 +282,7 @@ asm void fn_800766D4(...) {
     lis r3, lbl_80330D68@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L766fc
     li r3, 0x40

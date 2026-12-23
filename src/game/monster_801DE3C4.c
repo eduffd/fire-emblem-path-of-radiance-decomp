@@ -10,10 +10,10 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
 extern void fn_8001059C(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800152F8(...);
 extern void fn_800A8A88(...);
 extern void fn_800C428C(...);
@@ -22,7 +22,7 @@ extern void fn_8013F920(...);
 extern void fn_8014C604(...);
 extern void fn_80151EDC(...);
 extern void fn_80161AA8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 
 extern unsigned char lbl_8027E8D0[];
 extern unsigned char lbl_8028FDB0[];
@@ -226,7 +226,7 @@ asm void fn_801DE474(...) {
     subi r0, r5, 0x18
     extsh r25, r6
     extsh r15, r0
-    bl fn_80010B78
+    bl MeasureTextWidth
     addi r0, r30, 0x1c
     extsh r29, r3
     extsh. r0, r0
@@ -252,7 +252,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r16
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r4, lbl_8027E8D0@ha
     mr r3, r15
     addi r5, r4, lbl_8027E8D0@l
@@ -260,11 +260,11 @@ asm void fn_801DE474(...) {
     addi r6, r5, 0x20
     li r5, 0xf
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     li r3, 0x1d
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x20
     stw r0, 0x20(r1)
@@ -319,7 +319,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r16
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r4, lbl_8027E8D0@ha
     mr r3, r15
     addi r5, r4, lbl_8027E8D0@l
@@ -327,11 +327,11 @@ asm void fn_801DE474(...) {
     addi r6, r5, 0x20
     li r5, 0xf
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     li r3, 0x1e
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x1c
     stw r0, 0x1c(r1)
@@ -386,7 +386,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r16
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r4, lbl_8027E8D0@ha
     mr r3, r15
     addi r5, r4, lbl_8027E8D0@l
@@ -394,11 +394,11 @@ asm void fn_801DE474(...) {
     addi r6, r5, 0x20
     li r5, 0xf
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     li r3, 0x2
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x18
     stw r0, 0x18(r1)
@@ -453,7 +453,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r16
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r4, lbl_8027E8D0@ha
     mr r3, r15
     addi r5, r4, lbl_8027E8D0@l
@@ -461,11 +461,11 @@ asm void fn_801DE474(...) {
     addi r6, r5, 0x62
     li r5, 0xf
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     li r3, 0x1d
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x14
     stw r0, 0x14(r1)
@@ -520,7 +520,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r16
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r4, lbl_8027E8D0@ha
     mr r3, r15
     addi r5, r4, lbl_8027E8D0@l
@@ -528,11 +528,11 @@ asm void fn_801DE474(...) {
     addi r6, r5, 0x62
     li r5, 0xf
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     li r3, 0x1d
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x10
     stw r0, 0x10(r1)
@@ -587,7 +587,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r15
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_80330708@ha
     addi r3, r3, lbl_80330708@l
     bl fn_8014C604
@@ -604,7 +604,7 @@ asm void fn_801DE474(...) {
     li r5, 0x2
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b LDec68
     LDec44:
     lis r3, lbl_8027E8D0@ha
@@ -615,7 +615,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     addi r6, r6, 0x84
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDec68:
     mr r3, r31
     add r0, r27, r15
@@ -658,7 +658,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r15
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r31
     add r0, r27, r15
     lwz r12, 0x0(r31)
@@ -720,7 +720,7 @@ asm void fn_801DE474(...) {
     bl fn_800A8A88
     lfs f1, lbl_8036B6CC(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r18, r3
     extsh r3, r21
     add r0, r18, r29
@@ -753,7 +753,7 @@ asm void fn_801DE474(...) {
     li r5, 0x2
     extsh r4, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDee6c:
     addi r0, r30, 0x1c
     li r5, 0x0
@@ -778,7 +778,7 @@ asm void fn_801DE474(...) {
     li r5, 0x2
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDeec8:
     add r3, r21, r18
     add r0, r29, r21
@@ -853,7 +853,7 @@ asm void fn_801DE474(...) {
     extsh r4, r0
     addi r6, r6, 0x84
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDefdc:
     extsh r5, r30
     li r4, 0x0
@@ -912,7 +912,7 @@ asm void fn_801DE474(...) {
     li r5, 0xf
     extsh r4, r16
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r31
     add r0, r27, r16
     lwz r12, 0x0(r31)
@@ -947,7 +947,7 @@ asm void fn_801DE474(...) {
     bl fn_800A8A88
     lfs f1, lbl_8036B6CC(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r17, r3
     extsh r3, r21
     add r0, r17, r29
@@ -980,7 +980,7 @@ asm void fn_801DE474(...) {
     li r5, 0x2
     extsh r4, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDf1b8:
     addi r0, r30, 0x1c
     li r5, 0x0
@@ -1005,7 +1005,7 @@ asm void fn_801DE474(...) {
     li r5, 0x2
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDf214:
     add r3, r21, r17
     add r0, r29, r21
@@ -1081,7 +1081,7 @@ asm void fn_801DE474(...) {
     extsh r4, r0
     addi r6, r6, 0x84
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LDf328:
     extsh r5, r30
     li r4, 0x0

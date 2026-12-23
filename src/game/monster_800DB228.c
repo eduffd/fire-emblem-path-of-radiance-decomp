@@ -1,6 +1,6 @@
 
-extern void fn_80010B78(...);
-extern void fn_800C8DCC(...);
+extern void MeasureTextWidth(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void fn_800C9A60(...);
@@ -33,7 +33,7 @@ asm void fn_800DB228(...) {
     bl GetStringData
     lfs f1, lbl_80369E60(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     neg r3, r3
     srwi r0, r3, 31
     add r0, r0, r3
@@ -116,7 +116,7 @@ asm void fn_800DB338(...) {
     mr r4, r31
     addi r3, r1, 0xa8
     addi r5, r1, 0x3c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0xa8(r1)
     addi r3, r1, 0x3c
     lwz r10, 0xac(r1)
@@ -151,7 +151,7 @@ asm void fn_800DB338(...) {
     mr r4, r31
     addi r3, r1, 0x88
     addi r5, r1, 0x30
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x88(r1)
     addi r3, r1, 0x30
     li r4, -0x1
@@ -169,7 +169,7 @@ asm void fn_800DB338(...) {
     mr r4, r31
     addi r3, r1, 0x68
     addi r5, r1, 0x24
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x68(r1)
     addi r3, r1, 0x24
     li r4, -0x1
@@ -187,7 +187,7 @@ asm void fn_800DB338(...) {
     mr r4, r31
     addi r3, r1, 0x48
     addi r5, r1, 0x18
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x48(r1)
     addi r3, r1, 0x18
     li r4, -0x1

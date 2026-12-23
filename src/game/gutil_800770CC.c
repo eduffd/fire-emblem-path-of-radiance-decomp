@@ -1,7 +1,7 @@
 extern int fn_80105BC0(void *, int);
 extern int fn_80015680(void *);
 extern int fn_8014D8BC(void *);
-extern int fn_8018D900(int);
+extern int GetPaletteColor(int);
 extern int Prim2DCopyColor(void *);
 
 extern char lbl_802EF4C8[];
@@ -16,6 +16,6 @@ int fn_800770CC(void) {
 
 int fn_80077150(void) {
     int local;
-    local = *(int *)fn_8018D900(7);
+    local = *(int *)GetPaletteColor(7);
     return Prim2DCopyColor(&local);
 }

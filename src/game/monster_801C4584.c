@@ -4,7 +4,7 @@ extern void fn_800056A0(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000CD60(...);
 extern void GetBMap(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005F494(...);
 extern void fn_8005F4F4(...);
 extern void fn_8005F554(...);
@@ -25,7 +25,7 @@ extern void fn_801C7BF8(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_8022C414(...);
 extern void sprintf(...);
 extern void strcmp(...);
@@ -155,7 +155,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -173,7 +173,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -191,7 +191,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -209,7 +209,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x5c(r1)
     addi r3, r1, 0x6b0
     lfs f2, 0x64(r1)
@@ -227,7 +227,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x680
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x5c(r1)
     addi r3, r1, 0x650
     lfs f2, 0x60(r1)
@@ -321,13 +321,13 @@ asm void fn_801C45A4(...) {
     lfs f2, 0x104(r1)
     lfs f3, lbl_8036B434(r0)
     lfs f4, lbl_8036B438(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     stfs f1, 0xf8(r1)
     lfs f1, 0x100(r1)
     lfs f2, 0x10c(r1)
     lfs f3, lbl_8036B434(r0)
     lfs f4, lbl_8036B438(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     stfs f1, 0x100(r1)
     lwz r5, 0xf8(r1)
     lwz r7, 0x44(r31)
@@ -390,7 +390,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -408,7 +408,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -426,7 +426,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -444,7 +444,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x50(r1)
     addi r3, r1, 0x5f0
     lfs f2, 0x58(r1)
@@ -462,7 +462,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x5c0
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x50(r1)
     addi r3, r1, 0x590
     lfs f2, 0x54(r1)
@@ -489,13 +489,13 @@ asm void fn_801C45A4(...) {
     lfs f2, 0x104(r1)
     lfs f3, lbl_8036B434(r0)
     lfs f4, lbl_8036B438(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     stfs f1, 0xec(r1)
     lfs f1, 0xf4(r1)
     lfs f2, 0x10c(r1)
     lfs f3, lbl_8036B434(r0)
     lfs f4, lbl_8036B438(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     stfs f1, 0xf4(r1)
     lwz r5, 0xec(r1)
     lwz r7, 0x44(r31)
@@ -558,7 +558,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -576,7 +576,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -594,7 +594,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -612,7 +612,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x44(r1)
     addi r3, r1, 0x530
     lfs f2, 0x4c(r1)
@@ -630,7 +630,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x500
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x44(r1)
     addi r3, r1, 0x4d0
     lfs f2, 0x48(r1)
@@ -717,7 +717,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -735,7 +735,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -753,7 +753,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -771,7 +771,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x38(r1)
     addi r3, r1, 0x470
     lfs f2, 0x40(r1)
@@ -789,7 +789,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x440
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x38(r1)
     addi r3, r1, 0x410
     lfs f2, 0x3c(r1)
@@ -872,7 +872,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -890,7 +890,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -908,7 +908,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -926,7 +926,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x2c(r1)
     addi r3, r1, 0x3b0
     lfs f2, 0x34(r1)
@@ -944,7 +944,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x380
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x2c(r1)
     addi r3, r1, 0x350
     lfs f2, 0x30(r1)
@@ -1028,7 +1028,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1046,7 +1046,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1064,7 +1064,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1082,7 +1082,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x20(r1)
     addi r3, r1, 0x2f0
     lfs f2, 0x28(r1)
@@ -1100,7 +1100,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x2c0
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x20(r1)
     addi r3, r1, 0x290
     lfs f2, 0x24(r1)
@@ -1183,7 +1183,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1201,7 +1201,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1219,7 +1219,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1237,7 +1237,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x14(r1)
     addi r3, r1, 0x230
     lfs f2, 0x1c(r1)
@@ -1255,7 +1255,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x200
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x14(r1)
     addi r3, r1, 0x1d0
     lfs f2, 0x18(r1)
@@ -1340,7 +1340,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x72c(r1)
     lfd f0, 0x728(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1358,7 +1358,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x724(r1)
     lfd f0, 0x720(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1376,7 +1376,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x71c(r1)
     lfd f0, 0x718(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f29, f1
     bl fn_8000CD60
     lis r4, 0x1062
@@ -1394,7 +1394,7 @@ asm void fn_801C45A4(...) {
     stw r0, 0x714(r1)
     lfd f0, 0x710(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f0, 0x8(r1)
     addi r3, r1, 0x170
     lfs f2, 0x10(r1)
@@ -1412,7 +1412,7 @@ asm void fn_801C45A4(...) {
     addi r3, r1, 0x140
     fmr f2, f29
     fmr f3, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x8(r1)
     addi r3, r1, 0x110
     lfs f2, 0xc(r1)

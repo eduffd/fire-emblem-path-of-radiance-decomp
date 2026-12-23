@@ -42,7 +42,7 @@ extern void Prim2DBeginStateSetup(void*);
 extern void Prim2DSetStateTransform(float, float, float, float);
 extern void Prim2DSetTextureObject(int, int);
 extern void Prim2DEndStateSetup(void);
-extern void fn_8001019C(int, int, int, ...);
+extern void DrawText(int, int, int, ...);
 extern void* fn_801090C0(void*);
 extern void fn_80109C1C(void*, int);
 extern void fn_80109C80(void*, int);
@@ -101,7 +101,7 @@ void IdleFade_Tick(Work80149FB8* arg) {
     Prim2DSetStateTransform(lbl_8036A7B8, lbl_8036A7B8, lbl_8036A7B8, lbl_8036A7BC);
     Prim2DSetTextureObject(0, 0x13);
     Prim2DEndStateSetup();
-    fn_8001019C(0x20, 0x1a4, 1, &lbl_80276F00[0x2b]);
+    DrawText(0x20, 0x1a4, 1, &lbl_80276F00[0x2b]);
     arg->field30 += 1;
     if (arg->field30 == 0xe10) {
         fn_80109C1C(fn_801090C0(&lbl_80276F00[0xd]), 0xff);

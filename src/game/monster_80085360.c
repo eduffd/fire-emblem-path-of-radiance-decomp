@@ -17,17 +17,17 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80037BD0(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8007DAC4(...);
 extern void fn_80083E70(...);
 extern void fn_80083F08(...);
 extern void StartSoundEffect(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_801673D0(...);
 extern void fn_8016758C(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_80230BCC(...);
 extern void sprintf(...);
 extern void strcat(...);
@@ -241,7 +241,7 @@ asm void fn_80085360(...) {
     lfs f1, lbl_80369430(r0)
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     srwi r0, r3, 31
     lfs f1, lbl_80369430(r0)
     add r0, r0, r3
@@ -386,7 +386,7 @@ asm void fn_8008563C(...) {
     bl Prim2DEndStateSetup
     lwz r3, lbl_803674F4(r0)
     li r4, 0x45
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x68(r1)
@@ -404,13 +404,13 @@ asm void fn_8008563C(...) {
     fmuls f30, f2, f1
     fsubs f0, f0, f3
     fmuls f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x45
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x14(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x78(r1)
@@ -453,7 +453,7 @@ asm void fn_8008563C(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x47
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x88(r1)
@@ -471,13 +471,13 @@ asm void fn_8008563C(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f21, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x47
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x10(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x98(r1)
@@ -523,7 +523,7 @@ asm void fn_8008563C(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x4a
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0xa8(r1)
@@ -541,13 +541,13 @@ asm void fn_8008563C(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f19, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4a
     lwz r31, lbl_803674F4(r0)
     stw r0, 0xc(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xb8(r1)
@@ -593,7 +593,7 @@ asm void fn_8008563C(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x4c
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0xc8(r1)
@@ -611,13 +611,13 @@ asm void fn_8008563C(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f21, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4c
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x8(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xd8(r1)
@@ -659,13 +659,13 @@ asm void fn_8008563C(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x46
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x24(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xe8(r1)
@@ -714,13 +714,13 @@ asm void fn_8008563C(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4b
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x20(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xf8(r1)
@@ -765,13 +765,13 @@ asm void fn_8008563C(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x48
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x1c(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x108(r1)
@@ -820,13 +820,13 @@ asm void fn_8008563C(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x49
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x18(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x118(r1)
@@ -947,13 +947,13 @@ asm void fn_80086020(...) {
     fmr f26, f3
     clrlwi r3, r0, 24
     fmr f27, f4
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x21
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x30(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x38(r1)
@@ -1006,7 +1006,7 @@ asm void fn_80086020(...) {
     bl Prim2DEndStateSetup
     lwz r3, lbl_803674F4(r0)
     li r4, 0xc
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x48(r1)
@@ -1024,13 +1024,13 @@ asm void fn_80086020(...) {
     fmuls f29, f2, f1
     fsubs f0, f0, f3
     fmuls f28, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0xc
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x1c(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x58(r1)
@@ -1073,7 +1073,7 @@ asm void fn_80086020(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0xd
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x68(r1)
@@ -1091,13 +1091,13 @@ asm void fn_80086020(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0xd
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x18(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x78(r1)
@@ -1143,7 +1143,7 @@ asm void fn_80086020(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0xe
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x88(r1)
@@ -1161,13 +1161,13 @@ asm void fn_80086020(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f21, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0xe
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x14(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x98(r1)
@@ -1213,7 +1213,7 @@ asm void fn_80086020(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0xf
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0xa8(r1)
@@ -1231,13 +1231,13 @@ asm void fn_80086020(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f23, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0xf
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x10(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xb8(r1)
@@ -1281,13 +1281,13 @@ asm void fn_80086020(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x2c(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xc8(r1)
@@ -1336,13 +1336,13 @@ asm void fn_80086020(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x10
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x28(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xd8(r1)
@@ -1387,13 +1387,13 @@ asm void fn_80086020(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x11
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x24(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xe8(r1)
@@ -1442,13 +1442,13 @@ asm void fn_80086020(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x12
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x20(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xf8(r1)
@@ -1504,7 +1504,7 @@ asm void fn_80086020(...) {
     bne L86b8c
     lwz r3, lbl_803674F4(r0)
     li r4, 0x13
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x100(r1)
@@ -1522,13 +1522,13 @@ asm void fn_80086020(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f23, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x13
     lwz r31, lbl_803674F4(r0)
     stw r0, 0xc(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xf0(r1)
@@ -1575,7 +1575,7 @@ asm void fn_80086020(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x14
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0xe0(r1)
@@ -1593,13 +1593,13 @@ asm void fn_80086020(...) {
     fmuls f24, f2, f1
     fsubs f0, f0, f3
     fmuls f23, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x14
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x8(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xd0(r1)
@@ -1717,13 +1717,13 @@ asm void fn_80086C14(...) {
     fmr f25, f3
     clrlwi r3, r0, 24
     fmr f26, f4
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x21
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x28(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x30(r1)
@@ -1776,7 +1776,7 @@ asm void fn_80086C14(...) {
     bl Prim2DEndStateSetup
     lwz r3, lbl_803674F4(r0)
     li r4, 0x6
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x40(r1)
@@ -1794,13 +1794,13 @@ asm void fn_80086C14(...) {
     fmuls f30, f2, f1
     fsubs f0, f0, f3
     fmuls f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x6
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x14(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x50(r1)
@@ -1843,7 +1843,7 @@ asm void fn_80086C14(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x7
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x60(r1)
@@ -1861,13 +1861,13 @@ asm void fn_80086C14(...) {
     fmuls f22, f2, f1
     fsubs f0, f0, f3
     fmuls f31, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x7
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x10(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x70(r1)
@@ -1913,7 +1913,7 @@ asm void fn_80086C14(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x8
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x80(r1)
@@ -1931,13 +1931,13 @@ asm void fn_80086C14(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f20, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x8
     lwz r31, lbl_803674F4(r0)
     stw r0, 0xc(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x90(r1)
@@ -1983,7 +1983,7 @@ asm void fn_80086C14(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x9
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0xa0(r1)
@@ -2001,13 +2001,13 @@ asm void fn_80086C14(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f22, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x9
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x8(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xb0(r1)
@@ -2049,13 +2049,13 @@ asm void fn_80086C14(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0xa
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x24(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xc0(r1)
@@ -2105,13 +2105,13 @@ asm void fn_80086C14(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0xb
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x20(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xd0(r1)
@@ -2156,13 +2156,13 @@ asm void fn_80086C14(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x1c(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xe0(r1)
@@ -2213,13 +2213,13 @@ asm void fn_80086C14(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x18(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xf0(r1)
@@ -2337,13 +2337,13 @@ asm void fn_800875B4(...) {
     fmr f25, f3
     clrlwi r3, r0, 24
     fmr f26, f4
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x21
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x28(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x30(r1)
@@ -2396,7 +2396,7 @@ asm void fn_800875B4(...) {
     bl Prim2DEndStateSetup
     lwz r3, lbl_803674F4(r0)
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x40(r1)
@@ -2414,13 +2414,13 @@ asm void fn_800875B4(...) {
     fmuls f30, f2, f1
     fsubs f0, f0, f3
     fmuls f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x14(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x50(r1)
@@ -2463,7 +2463,7 @@ asm void fn_800875B4(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x60(r1)
@@ -2481,13 +2481,13 @@ asm void fn_800875B4(...) {
     fmuls f22, f2, f1
     fsubs f0, f0, f3
     fmuls f31, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x1
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x10(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x70(r1)
@@ -2533,7 +2533,7 @@ asm void fn_800875B4(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x2
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x80(r1)
@@ -2551,13 +2551,13 @@ asm void fn_800875B4(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f20, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x2
     lwz r31, lbl_803674F4(r0)
     stw r0, 0xc(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x90(r1)
@@ -2603,7 +2603,7 @@ asm void fn_800875B4(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x3
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0xa0(r1)
@@ -2621,13 +2621,13 @@ asm void fn_800875B4(...) {
     fmuls f31, f2, f1
     fsubs f0, f0, f3
     fmuls f22, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x3
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x8(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xb0(r1)
@@ -2669,13 +2669,13 @@ asm void fn_800875B4(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x24(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xc0(r1)
@@ -2724,13 +2724,13 @@ asm void fn_800875B4(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x4
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x20(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xd0(r1)
@@ -2775,13 +2775,13 @@ asm void fn_800875B4(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x1c(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xe0(r1)
@@ -2832,13 +2832,13 @@ asm void fn_800875B4(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x18(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0xf0(r1)
@@ -3585,7 +3585,7 @@ asm void fn_800888A4(...) {
     lwz r31, 0xc(r4)
     xor r0, r0, r5
     and r30, r5, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L88ca4
     rlwinm. r0, r30, 0, 22, 22

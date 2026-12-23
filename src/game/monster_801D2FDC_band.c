@@ -10,7 +10,7 @@ extern signed char lbl_803682C4;
 extern void* lbl_803682C0;
 
 extern void* HeapAlloc(int size);
-extern void fn_801400F4(void*, void*);
+extern void AddWorkValue(void*, void*);
 extern void fn_80140234(void*, void*, int);
 extern void fn_8011D908(char*, void*);
 extern void fn_801620AC(void);
@@ -59,7 +59,7 @@ void fn_801D36B8(void* arg0)
         *(unsigned short*)((char*)p + 8) = 0x10;
         *(int*)((char*)p + 0x34) |= 0x10;
         *(unsigned short*)((char*)p + 0x24) = 8;
-        fn_801400F4(r30, p);
+        AddWorkValue(r30, p);
         fn_80140234(r30, p, 1);
     }
 }

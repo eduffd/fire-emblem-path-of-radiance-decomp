@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
@@ -70,7 +70,7 @@ asm void fn_800A5968(...) {
     lfs f4, lbl_80369A58(r0)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lis r0, 0x4330
     stw r0, 0x18(r1)
@@ -88,7 +88,7 @@ asm void fn_800A5968(...) {
     stw r0, 0x1c(r1)
     lfd f0, 0x18(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x20(r1)
     lwz r0, 0x24(r1)
@@ -111,7 +111,7 @@ asm void fn_800A5968(...) {
     lfs f2, lbl_80369A5C(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_80369A64(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r0, 0x1c(r1)

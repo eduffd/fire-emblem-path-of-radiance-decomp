@@ -4,14 +4,14 @@ extern void GXGetTexObjWidth(...);
 extern void fn_80006608(...);
 extern void fn_80006650(...);
 extern void fn_80006B18(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
 extern void fn_800072B0(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
@@ -37,7 +37,7 @@ extern void fn_8003C114(...);
 extern void fn_8004E670(...);
 extern void fn_80055C8C(...);
 extern void fn_80059208(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005AC24(...);
 extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
@@ -155,7 +155,7 @@ LA6B98:
     stw r4, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x20(r1)
     lwz r0, 0x24(r1)
@@ -254,7 +254,7 @@ LA6CF0:
     stw r4, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x20(r1)
     lwz r0, 0x24(r1)
@@ -762,7 +762,7 @@ LA73E0:
     lfs f1, lbl_80369AC8(r0)
     fmr f6, f5
     lfs f2, lbl_80369ACC(r0)
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
@@ -785,7 +785,7 @@ LA73E0:
     lwz r3, 0x30(r30)
     lwz r3, 0x188(r3)
     bl fn_800A8A88
-    bl fn_80007124
+    bl Prim2DSetText
     li r3, 0x0
     li r4, 0x0
     li r5, 0x0
@@ -830,7 +830,7 @@ LA73E0:
     lis r3, lbl_8026E378@ha
     addi r3, r3, lbl_8026E378@l
     addi r3, r3, 0x42
-    bl fn_80007124
+    bl Prim2DSetText
     li r3, 0x0
     li r4, 0x80
     li r5, 0x0
@@ -922,7 +922,7 @@ LA7678:
     lwz r3, 0x30(r30)
     bl fn_80037D54
     bl fn_8001D2C8
-    bl fn_80007124
+    bl Prim2DSetText
     li r3, 0x0
     li r4, 0x0
     li r5, 0x0
@@ -970,7 +970,7 @@ LA76E0:
     lfs f6, lbl_80369AF4(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     lwz r5, 0x30(r30)
     lis r3, lbl_8026E358@ha
@@ -1208,7 +1208,7 @@ LA7A4C:
     stw r0, 0x2c(r1)
     lfd f0, 0x28(r1)
     fsubs f5, f0, f5
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     lwz r0, lbl_80369A98(r0)
     addi r3, r1, 0x10
@@ -1262,7 +1262,7 @@ LA7B4C:
     lfs f1, lbl_80369B0C(r0)
     fmr f6, f5
     lfs f2, lbl_80369B10(r0)
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     lwz r0, lbl_80369A9C(r0)
     addi r3, r1, 0xc
@@ -1300,7 +1300,7 @@ LA7B4C:
     lfs f2, lbl_80369B1C(r0)
     lfs f5, lbl_80369B20(r0)
     lfs f6, lbl_80369B14(r0)
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     lwz r0, lbl_80369AA0(r0)
     addi r3, r1, 0x8

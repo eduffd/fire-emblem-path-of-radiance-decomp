@@ -28,7 +28,7 @@ extern void fn_80202238(...);
 extern void BuildAxisRotationMatrix(...);
 extern void fn_802024D0(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_802031A8(...);
 extern void fn_802031E8(...);
@@ -204,7 +204,7 @@ asm void fn_8006A384(...) {
     addi r3, r1, 0x8
     lfs f2, 0x2c(r31)
     lfs f3, 0x30(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r31)
     addi r3, r1, 0x38
     lfs f2, 0x14(r31)
@@ -241,7 +241,7 @@ asm void fn_8006A384(...) {
     addi r3, r1, 0x8
     lfs f2, 0x2c(r31)
     lfs f3, 0x30(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r31)
     addi r3, r1, 0x38
     lfs f2, 0x14(r31)
@@ -641,7 +641,7 @@ asm void fn_8006A930(...) {
     addi r3, r1, 0x454
     lfs f2, 0x2c(r22)
     lfs f3, 0x30(r22)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r22)
     addi r3, r1, 0x484
     lfs f2, 0x14(r22)
@@ -678,7 +678,7 @@ asm void fn_8006A930(...) {
     addi r3, r1, 0x454
     lfs f2, 0x2c(r22)
     lfs f3, 0x30(r22)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r22)
     addi r3, r1, 0x484
     lfs f2, 0x14(r22)
@@ -771,7 +771,7 @@ asm void fn_8006A930(...) {
     fmr f2, f1
     addi r3, r1, 0x3c4
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006AEA4
     L8006ADF8:
     addi r3, r1, 0x44
@@ -793,7 +793,7 @@ asm void fn_8006A930(...) {
     fmr f1, f2
     addi r3, r1, 0x124
     fmr f3, f2
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006AE70
     L8006AE48:
     bl acos
@@ -819,7 +819,7 @@ asm void fn_8006A930(...) {
     addi r3, r1, 0x3c4
     lfs f2, 0x60(r1)
     lfs f3, 0x64(r1)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     L8006AEA4:
     addi r3, r1, 0x544
     mr r4, r30
@@ -980,7 +980,7 @@ asm void fn_8006A930(...) {
     fmr f2, f1
     addi r3, r1, 0x244
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006B1BC
     L8006B110:
     addi r3, r1, 0x14
@@ -1002,7 +1002,7 @@ asm void fn_8006A930(...) {
     fmr f1, f2
     addi r3, r1, 0xc4
     fmr f3, f2
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006B188
     L8006B160:
     bl acos
@@ -1028,7 +1028,7 @@ asm void fn_8006A930(...) {
     addi r3, r1, 0x244
     lfs f2, 0x30(r1)
     lfs f3, 0x34(r1)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     L8006B1BC:
     lfs f1, 0x550(r1)
     addi r3, r1, 0x274
@@ -1311,7 +1311,7 @@ asm void fn_8006B39C(...) {
     addi r3, r1, 0x530
     lfs f2, 0x2c(r20)
     lfs f3, 0x30(r20)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r20)
     addi r3, r1, 0x560
     lfs f2, 0x14(r20)
@@ -1348,7 +1348,7 @@ asm void fn_8006B39C(...) {
     addi r3, r1, 0x530
     lfs f2, 0x2c(r20)
     lfs f3, 0x30(r20)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r20)
     addi r3, r1, 0x560
     lfs f2, 0x14(r20)
@@ -1560,7 +1560,7 @@ asm void fn_8006B39C(...) {
     addi r3, r1, 0x440
     lfs f2, 0x2c(r20)
     lfs f3, 0x30(r20)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r20)
     addi r3, r1, 0x470
     lfs f2, 0x14(r20)
@@ -1597,7 +1597,7 @@ asm void fn_8006B39C(...) {
     addi r3, r1, 0x440
     lfs f2, 0x2c(r20)
     lfs f3, 0x30(r20)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r20)
     addi r3, r1, 0x470
     lfs f2, 0x14(r20)
@@ -1688,7 +1688,7 @@ asm void fn_8006B39C(...) {
     fmr f2, f1
     addi r3, r1, 0x3b0
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006BC50
     L8006BBA4:
     addi r3, r1, 0x44
@@ -1710,7 +1710,7 @@ asm void fn_8006B39C(...) {
     fmr f1, f2
     addi r3, r1, 0x110
     fmr f3, f2
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006BC1C
     L8006BBF4:
     bl acos
@@ -1736,7 +1736,7 @@ asm void fn_8006B39C(...) {
     addi r3, r1, 0x3b0
     lfs f2, 0x60(r1)
     lfs f3, 0x64(r1)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     L8006BC50:
     addi r3, r1, 0x650
     addi r4, r1, 0x620
@@ -1891,7 +1891,7 @@ asm void fn_8006B39C(...) {
     fmr f2, f1
     addi r3, r1, 0x230
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006BF50
     L8006BEA4:
     addi r3, r1, 0x14
@@ -1913,7 +1913,7 @@ asm void fn_8006B39C(...) {
     fmr f1, f2
     addi r3, r1, 0xb0
     fmr f3, f2
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006BF1C
     L8006BEF4:
     bl acos
@@ -1939,7 +1939,7 @@ asm void fn_8006B39C(...) {
     addi r3, r1, 0x230
     lfs f2, 0x30(r1)
     lfs f3, 0x34(r1)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     L8006BF50:
     lfs f1, 0x65c(r1)
     addi r3, r1, 0x260
@@ -2112,7 +2112,7 @@ asm void fn_8006C100(...) {
     fmr f2, f1
     mr r3, r30
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006C284
     L8006C1D8:
     addi r3, r1, 0x14
@@ -2134,7 +2134,7 @@ asm void fn_8006C100(...) {
     fmr f1, f2
     addi r3, r1, 0x68
     fmr f3, f2
-    bl fn_802025C0
+    bl BuildScaleMatrix
     b L8006C250
     L8006C228:
     bl acos
@@ -2160,7 +2160,7 @@ asm void fn_8006C100(...) {
     mr r3, r30
     lfs f2, 0x30(r1)
     lfs f3, 0x34(r1)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     L8006C284:
     psq_l f31, 0xa8(r1), 0, 0
     lwz r0, 0xb4(r1)

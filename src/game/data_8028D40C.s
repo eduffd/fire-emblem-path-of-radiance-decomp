@@ -1900,14 +1900,14 @@
 .obj lbl_8028EB9C, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103750
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80103748
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80071BC0
 	.4byte fn_80103760
 	.4byte fn_80025548
@@ -1960,14 +1960,14 @@
 .obj lbl_8028EC6C, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_801037A0
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_801037B0
 	.4byte fn_80025548
@@ -1983,14 +1983,14 @@
 .obj lbl_8028ECB8, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103808
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103818
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103820
 	.4byte fn_80025548
@@ -2041,14 +2041,14 @@
 .obj lbl_8028ED80, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103940
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80071BC0
 	.4byte fn_80103950
 	.4byte fn_80025548
@@ -2066,14 +2066,14 @@
 .obj lbl_8028EDD4, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103958
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80071BC0
 	.4byte fn_80103968
 	.4byte fn_80025548
@@ -2091,14 +2091,14 @@
 .obj lbl_8028EE28, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103970
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80071BC0
 	.4byte fn_80103980
 	.4byte fn_80025548
@@ -2116,14 +2116,14 @@
 .obj lbl_8028EE7C, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103988
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103998
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_801039A0
 	.4byte fn_80025548
@@ -2139,14 +2139,14 @@
 .obj lbl_8028EEC8, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103A5C
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103A6C
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103A74
 	.4byte fn_80025548
@@ -2162,14 +2162,14 @@
 .obj lbl_8028EF14, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103B20
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103B30
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103B38
 	.4byte fn_80025548
@@ -2185,14 +2185,14 @@
 .obj lbl_8028EF60, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103B8C
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103B9C
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103BA4
 	.4byte fn_80025548
@@ -2208,14 +2208,14 @@
 .obj lbl_8028EFAC, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103C04
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103C14
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103C1C
 	.4byte fn_80025548
@@ -2231,14 +2231,14 @@
 .obj lbl_8028EFF8, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103C7C
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103C8C
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103C94
 	.4byte fn_80025548
@@ -2254,14 +2254,14 @@
 .obj lbl_8028F044, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103CF4
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103D04
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103D0C
 	.4byte fn_80025548
@@ -2277,14 +2277,14 @@
 .obj lbl_8028F090, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103D64
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80103D74
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103D7C
 	.4byte fn_80025548
@@ -2300,14 +2300,14 @@
 .obj lbl_8028F0DC, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80025518
-	.4byte fn_80025528
-	.4byte fn_800254B0
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
 	.4byte fn_80103DDC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103E30
 	.4byte fn_80025548
@@ -2323,14 +2323,14 @@
 .obj lbl_8028F128, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80103E38
-	.4byte fn_80025528
-	.4byte fn_800254B0
-	.4byte fn_800254EC
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
+	.4byte MenuItemCallVtableSlotC
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80103E48
 	.4byte fn_80025548
@@ -2346,14 +2346,14 @@
 .obj lbl_8028F174, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80025518
-	.4byte fn_80025528
-	.4byte fn_800254B0
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
 	.4byte fn_80103E50
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80025540
 	.4byte fn_80025548
@@ -2369,14 +2369,14 @@
 .obj lbl_8028F1C0, global
 	.4byte 0x00000000
 	.4byte 0x00000000
-	.4byte fn_800254DC
+	.4byte MenuItemStringNA
 	.4byte fn_80025518
-	.4byte fn_80025528
-	.4byte fn_800254B0
+	.4byte MenuItemStringHelpDefaultInfo
+	.4byte MenuItemCallVtableSlot8
 	.4byte fn_80103FA4
 	.4byte fn_80025538
 	.4byte fn_80024390
-	.4byte fn_80024364
+	.4byte MenuItemCallVtableSlot20
 	.4byte fn_80024214
 	.4byte fn_80025540
 	.4byte fn_80025548

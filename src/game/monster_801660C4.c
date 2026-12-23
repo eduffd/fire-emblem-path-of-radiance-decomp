@@ -1,7 +1,7 @@
 
 
 extern void GXPeekZ(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetVertex1(...);
@@ -22,7 +22,7 @@ extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80013D4C(...);
 extern void fn_80013E24(...);
 extern void fn_80019F04(...);
@@ -41,11 +41,11 @@ extern void fn_8003FCCC(...);
 extern void fn_8005C4C4(...);
 extern void fn_8005C8B4(...);
 extern void fn_80067440(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8008BF68(...);
 extern void fn_800C428C(...);
 extern void fn_800C8D58(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C8EFC(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -65,7 +65,7 @@ extern void StartSoundEffect(...);
 extern void fn_80166DD0(...);
 extern void fn_80167190(...);
 extern void fn_80168DE0(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_80203184(...);
 extern void fn_802031A8(...);
 extern void fn_802031CC(...);
@@ -808,7 +808,7 @@ asm void fn_801669B0(...) {
     mr r4, r28
     addi r3, r1, 0x58
     addi r5, r1, 0x1c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r3, r1, 0x1c
     li r4, -0x1
     bl fn_800C9A60
@@ -1042,7 +1042,7 @@ asm void fn_80166CB0(...) {
     blr
 }
 
-asm void fn_80166D8C(...) {
+asm void IsHelpProcActive(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -1122,7 +1122,7 @@ asm void fn_80166DD0(...) {
     addi r3, r25, 0x4
     lfs f1, lbl_8036A944(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     cmpw r3, r28
     addi r25, r25, 0x40
     addi r26, r26, 0x1
@@ -1392,7 +1392,7 @@ asm void fn_80167190(...) {
     addi r3, r26, 0x4
     lfs f1, lbl_8036A944(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     cmpw r3, r29
     addi r26, r26, 0x40
     addi r27, r27, 0x1
@@ -1761,7 +1761,7 @@ asm void fn_801676AC(...) {
     lfs f4, lbl_8036A970(r0)
     lfd f0, 0x50(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0x5c(r1)
@@ -1774,7 +1774,7 @@ asm void fn_801676AC(...) {
     lfs f1, 0xe8(r31)
     fsubs f3, f0, f2
     lfs f2, 0xf0(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0x64(r1)
@@ -1787,7 +1787,7 @@ asm void fn_801676AC(...) {
     lfs f1, 0xfc(r31)
     fsubs f3, f0, f2
     lfs f2, 0x104(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0x6c(r1)
@@ -1800,7 +1800,7 @@ asm void fn_801676AC(...) {
     lfs f1, 0x100(r31)
     fsubs f3, f0, f2
     lfs f2, 0x108(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0x74(r1)
@@ -1813,7 +1813,7 @@ asm void fn_801676AC(...) {
     lfs f1, 0x114(r31)
     fsubs f3, f0, f2
     lfs f2, 0x11c(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0x7c(r1)
@@ -1826,7 +1826,7 @@ asm void fn_801676AC(...) {
     lfs f1, 0x118(r31)
     fsubs f3, f0, f2
     lfs f2, 0x120(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x110(r31)
     L801678A0:
     bl Prim2DBeginStateSetup
@@ -1884,7 +1884,7 @@ asm void fn_801676AC(...) {
     b L80167994
     L8016796C:
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lbz r6, 0x0(r3)
     lbz r5, 0x1(r3)
     lbz r4, 0x2(r3)
@@ -1926,7 +1926,7 @@ asm void fn_801676AC(...) {
     stw r0, 0x2c(r1)
     lfs f28, 0xf4(r31)
     lwz r3, 0xc4(r31)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -1973,7 +1973,7 @@ asm void fn_801676AC(...) {
     stw r0, 0x28(r1)
     lfs f28, 0xf4(r31)
     lwz r3, 0xc4(r31)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2021,7 +2021,7 @@ asm void fn_801676AC(...) {
     lfs f29, 0xf8(r31)
     stw r0, 0x24(r1)
     lwz r3, 0xc4(r31)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2072,7 +2072,7 @@ asm void fn_801676AC(...) {
     fmuls f28, f0, f27
     lwz r3, 0xc4(r31)
     fadds f29, f1, f28
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2118,7 +2118,7 @@ asm void fn_801676AC(...) {
     lfs f29, 0xf4(r31)
     stw r0, 0x1c(r1)
     lwz r3, 0xc4(r31)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2166,7 +2166,7 @@ asm void fn_801676AC(...) {
     fadds f23, f0, f30
     lwz r3, 0xc4(r31)
     stw r0, 0x18(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2214,7 +2214,7 @@ asm void fn_801676AC(...) {
     fadds f22, f0, f28
     lwz r3, 0xc4(r31)
     stw r0, 0x14(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2261,7 +2261,7 @@ asm void fn_801676AC(...) {
     fmuls f29, f0, f26
     lwz r3, 0xc4(r31)
     fadds f23, f1, f29
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2306,7 +2306,7 @@ asm void fn_801676AC(...) {
     fadds f22, f0, f30
     lwz r3, 0xc4(r31)
     stw r0, 0xc(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2351,7 +2351,7 @@ asm void fn_801676AC(...) {
     fadds f22, f0, f28
     lwz r3, 0xc4(r31)
     stw r0, 0x8(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -2480,7 +2480,7 @@ asm void fn_801676AC(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036A944(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lwz r4, 0xc8(r31)
     add r3, r3, r30
     addi r0, r3, 0x6
@@ -2520,7 +2520,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_80277A20@ha
     extsh r27, r3
     addi r3, r4, lbl_80277A20@l
@@ -2684,7 +2684,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lfs f1, lbl_8036A944(r0)
     srwi r0, r3, 31
@@ -2822,7 +2822,7 @@ asm void fn_801676AC(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036A944(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lwz r4, 0xc8(r31)
     add r3, r3, r28
     addi r0, r3, 0x6
@@ -2864,7 +2864,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_80277A20@ha
     extsh r27, r3
     addi r3, r4, lbl_80277A20@l
@@ -2909,7 +2909,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_80277A20@ha
     extsh r27, r3
     addi r3, r4, lbl_80277A20@l
@@ -2954,7 +2954,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_80277A20@ha
     extsh r27, r3
     addi r3, r4, lbl_80277A20@l
@@ -2999,7 +2999,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_80277A20@ha
     extsh r27, r3
     addi r3, r4, lbl_80277A20@l
@@ -3122,7 +3122,7 @@ asm void fn_801676AC(...) {
     lfs f1, lbl_8036A944(r0)
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r4, r3
     addi r0, r28, 0x17c
     srwi r3, r4, 31

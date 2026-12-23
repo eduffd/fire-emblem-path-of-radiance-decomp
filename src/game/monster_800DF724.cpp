@@ -29,7 +29,7 @@
  * unadjusted this (row-1321/1513/1552 recipe; slot 2). */
 
 extern "C" void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
-extern "C" void fn_800C8DCC(void* arg0, void* arg1, void* arg2);
+extern "C" void FindTableRecord(void* arg0, void* arg1, void* arg2);
 extern "C" unsigned int strlen(const char* arg0);
 extern "C" void SetString(void* arg0, void* arg1, int arg2);
 extern "C" void fn_800C9A60(void* arg0, int arg1);
@@ -142,25 +142,25 @@ extern "C" Holder* fn_800DF7A0(register Holder* arg0, Mon* arg1,
     s48.f4 = 0;
 
     fn_800C9ABC(&s3c, lbl_80271A30 + 1, &i14);
-    fn_800C8DCC(&bigcc, arg2, &s3c);
+    FindTableRecord(&bigcc, arg2, &s3c);
     p = (char*)&bigcc;
     SetString(&s60, p, (int)strlen(p));
     fn_800C9A60(&s3c, -1);
 
     fn_800C9ABC(&s30, lbl_80271A30 + 7, &i10);
-    fn_800C8DCC(&bigac, arg2, &s30);
+    FindTableRecord(&bigac, arg2, &s30);
     p = (char*)&bigac;
     SetString(&s54, p, (int)strlen(p));
     fn_800C9A60(&s30, -1);
 
     fn_800C9ABC(&s24, lbl_80271A30 + 0xc, &ic);
-    fn_800C8DCC(&big8c, arg2, &s24);
+    FindTableRecord(&big8c, arg2, &s24);
     p = (char*)&big8c;
     SetString(&s48, p, (int)strlen(p));
     fn_800C9A60(&s24, -1);
 
     fn_800C9ABC(&s18, lbl_80271A30 + 0x12, &i8);
-    fn_800C8DCC(&big6c, arg2, &s18);
+    FindTableRecord(&big6c, arg2, &s18);
     i6c = big6c.f0;
     fn_800C9A60(&s18, -1);
 

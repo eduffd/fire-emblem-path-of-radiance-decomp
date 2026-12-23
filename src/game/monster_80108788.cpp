@@ -1,11 +1,11 @@
 // game/monster_80108788.cpp: .text 0x80108788-0x80108948 (0x1c0, 1 fn).
 // Ctor-chain shape (row-1517/1321 recipe): five fn_800C9ABC constructed local
-// objects off the lbl_802739B0 template, one fn_800CB90C derive, one
+// objects off the lbl_802739B0 template, one ConcatString derive, one
 // fn_800D764C dispatch, three fn_800D75FC sub-object constructors, then the
 // fn_80108694/fn_8010866C vtable-ish pointer installs.
 
 extern "C" void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
-extern "C" void fn_800CB90C(void* arg0, void* arg1, void* arg2);
+extern "C" void ConcatString(void* arg0, void* arg1, void* arg2);
 extern "C" void fn_800C9A60(void* arg0, int arg1);
 extern "C" void fn_800D764C(void* a, void* b, void* c, void* d, void* e, void* f);
 extern "C" void* fn_800D75FC(void* arg0, void* arg1);
@@ -30,7 +30,7 @@ extern "C" void* fn_80108788(void* arg0, void* arg1, void* arg2, void* arg3) {
     int tc;
     int t8;
     fn_800C9ABC(o58, lbl_802739B0, &t18);
-    fn_800CB90C(o4c, o58, lbl_802739B0 + 7);
+    ConcatString(o4c, o58, lbl_802739B0 + 7);
     fn_800C9ABC(o40, lbl_802739B0 + 0x11, &t14);
     fn_800D764C(arg0, arg1, arg2, arg3, o4c, o40);
     fn_800C9A60(o40, -1);

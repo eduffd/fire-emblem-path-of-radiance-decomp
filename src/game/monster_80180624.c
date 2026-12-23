@@ -9,9 +9,9 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
 extern void fn_8000E0E4(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80016B7C(...);
 extern void fn_80036A24(...);
 extern void fn_80036B20(...);
@@ -44,7 +44,7 @@ extern void fn_8013FCE0(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140304(...);
 extern void fn_80142060(...);
 extern void StartSoundEffect(...);
@@ -495,7 +495,7 @@ asm void fn_80180AC8(...) {
     stw r4, 0x7c(r29)
     mr r4, r29
     stw r0, 0x80(r29)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x70
     bl HeapAlloc
     mr. r30, r3
@@ -630,7 +630,7 @@ asm void fn_80180AC8(...) {
     mr r4, r30
     ori r0, r0, 0x10
     stw r0, 0x34(r30)
-    bl fn_801400F4
+    bl AddWorkValue
     lmw r25, 0x84(r1)
     lwz r0, 0xa4(r1)
     mtlr r0
@@ -840,7 +840,7 @@ asm void fn_80180F84(...) {
     bl SetObjectText
     mr r3, r30
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x5c
     bl HeapAlloc
     mr. r31, r3
@@ -925,7 +925,7 @@ asm void fn_80180F84(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lis r3, lbl_802789F0@ha
     addi r3, r3, lbl_802789F0@l
     addi r3, r3, 0xf3
@@ -1413,28 +1413,28 @@ asm void fn_80181840(...) {
     addi r3, r3, lbl_802789F0@l
     li r4, -0x1
     addi r3, r3, 0x13e
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_802789F0@ha
     lfs f1, lbl_8036ACA8(r0)
     addi r4, r4, lbl_802789F0@l
     extsh r30, r3
     addi r3, r4, 0x141
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_802789F0@ha
     lfs f1, lbl_8036ACA8(r0)
     addi r4, r4, lbl_802789F0@l
     extsh r26, r3
     addi r3, r4, 0x144
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lis r4, lbl_802789F0@ha
     lfs f1, lbl_8036ACA8(r0)
     addi r4, r4, lbl_802789F0@l
     extsh r25, r3
     addi r3, r4, 0x147
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r24, r3
     mr r3, r31
     mr r4, r23
@@ -1463,7 +1463,7 @@ asm void fn_80181840(...) {
     addi r7, r5, 0x13e
     li r5, 0x13
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L81ac4
     L819e8:
     subfic r0, r26, 0x14
@@ -1485,7 +1485,7 @@ asm void fn_80181840(...) {
     addi r6, r7, 0x14a
     addi r7, r7, 0x141
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L81ac4
     L81a3c:
     subfic r0, r25, 0x14
@@ -1507,7 +1507,7 @@ asm void fn_80181840(...) {
     addi r6, r7, 0x14a
     addi r7, r7, 0x144
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L81ac4
     L81a90:
     subfic r0, r24, 0x14
@@ -1522,7 +1522,7 @@ asm void fn_80181840(...) {
     addi r6, r7, 0x14a
     addi r7, r7, 0x147
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L81ac4:
     cmplwi r23, 0x0
     beq L81af4
@@ -1546,7 +1546,7 @@ asm void fn_80181840(...) {
     extsh r4, r0
     addi r6, r6, 0x14f
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L81b88
     L81b20:
     lwz r3, 0x188(r23)
@@ -1568,7 +1568,7 @@ asm void fn_80181840(...) {
     extsh r4, r21
     addi r6, r6, 0x14a
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_802F0308@ha
     mr r4, r23
     addi r3, r3, lbl_802F0308@l

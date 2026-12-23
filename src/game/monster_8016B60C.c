@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000C188(...);
 extern void DestroyProcInstance(...);
 extern int lbl_80367110;
@@ -87,7 +87,7 @@ asm void fn_8016B800(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
@@ -125,7 +125,7 @@ asm void fn_8016B800(...) {
     stw r0, 0x14(r1)
     lfd f0, 0x10(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x8(r1)
     lwz r0, 0xc(r1)

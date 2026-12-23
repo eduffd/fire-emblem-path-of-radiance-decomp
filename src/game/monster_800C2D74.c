@@ -1,6 +1,6 @@
 
 extern void fn_80010710(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void memset(...);
 extern void sprintf(...);
 extern unsigned char lbl_80270088[];
@@ -79,7 +79,7 @@ asm void fn_800C2E3C(...) {
     addi r31, r5, 0x1
     add r31, r3, r31
     mr r3, r31
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r0, r3
     cmpwi r0, 0x70
     bge LC2E80

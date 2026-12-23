@@ -1,11 +1,11 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80009B80(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009C20(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000BF6C(...);
 extern void fn_8000C188(...);
 extern void DestroyProcInstance(...);
@@ -17,7 +17,7 @@ extern void fn_800AA1CC(...);
 extern void fn_800AA208(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800D75FC(...);
 extern void fn_800D764C(...);
 extern void fn_800E3F54(...);
@@ -84,7 +84,7 @@ asm void fn_80108A18(...) {
     addi r5, r4, lbl_80273A58@l
     addi r4, r1, 0x58
     addi r5, r5, 0x7
-    bl fn_800CB90C
+    bl ConcatString
     lis r4, lbl_80273A58@ha
     addi r3, r1, 0x40
     addi r4, r4, lbl_80273A58@l
@@ -492,7 +492,7 @@ asm void fn_80109020(...) {
     bne L80109044
     lis r3, lbl_8028F390@ha
     addi r3, r3, lbl_8028F390@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     b L801090B0
     L80109044:
     lbz r0, 0x0(r3)
@@ -1105,7 +1105,7 @@ asm void fn_80109890(...) {
     lfs f2, 0x44(r31)
     lfs f3, 0x38(r31)
     lfs f4, 0x3c(r31)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lfs f0, lbl_8036A138(r0)
     lbz r0, 0x34(r31)
     fcmpu cr0, f0, f1

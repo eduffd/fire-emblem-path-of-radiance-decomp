@@ -1,5 +1,5 @@
 
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void DestroyProcInstance(...);
 extern void fn_8006EDA0(...);
 extern void HeapFree(...);
@@ -18,7 +18,7 @@ asm void fn_801D3BD0(...) {
     lis r3, lbl_80299C58@ha
     addi r3, r3, lbl_80299C58@l
     lwz r28, 0x30(r27)
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_80299A78@ha
     li r30, 0x0
     addi r29, r3, lbl_80299A78@l

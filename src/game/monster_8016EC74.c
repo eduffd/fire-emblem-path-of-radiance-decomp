@@ -33,7 +33,7 @@ extern void fn_80164BB0(...);
 extern void fn_80164E78(...);
 extern void fn_80164FBC(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
@@ -1002,7 +1002,7 @@ asm void fn_8016F8CC(...) {
     mr r30, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L6f9bc
     cmplwi r30, 0x0
@@ -1060,7 +1060,7 @@ asm void fn_8016F8CC(...) {
     beq L6fb68
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L6fb68
     mr r3, r30
@@ -1155,7 +1155,7 @@ asm void fn_8016F8CC(...) {
     beq L6fc14
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L6fc14
     cmplwi r30, 0x0
@@ -1199,7 +1199,7 @@ asm void fn_8016F8CC(...) {
     beq L6fc40
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L6fc40
     lis r3, lbl_80330D68@ha
@@ -1211,7 +1211,7 @@ asm void fn_8016F8CC(...) {
     beq L6fce8
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L6fce8
     lis r3, lbl_802EF4C8@ha

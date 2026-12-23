@@ -15,7 +15,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_8000C188(...);
 extern void StartSoundEffect(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
@@ -362,7 +362,7 @@ asm void fn_80024B6C(...) {
     beq L24BF0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L24BF0
     lwz r3, 0x34(r29)
@@ -602,7 +602,7 @@ asm void fn_80024DE4(...) {
     bctrl
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L25030
     lbz r0, 0x62(r31)

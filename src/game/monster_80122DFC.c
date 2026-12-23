@@ -5,7 +5,7 @@ extern void GetBMap(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
 extern void fn_800C428C(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void SetString(...);
@@ -655,7 +655,7 @@ asm void fn_801236CC(...) {
     mr r4, r30
     addi r3, r1, 0xc0
     addi r5, r1, 0x3c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0xc0
     mr r3, r28
     bl strlen
@@ -675,7 +675,7 @@ asm void fn_801236CC(...) {
     mr r4, r30
     addi r3, r1, 0xa0
     addi r5, r1, 0x30
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0xa0
     mr r3, r28
     bl strlen
@@ -695,7 +695,7 @@ asm void fn_801236CC(...) {
     mr r4, r30
     addi r3, r1, 0x80
     addi r5, r1, 0x24
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x80(r1)
     addi r3, r1, 0x24
     li r4, -0x1
@@ -723,7 +723,7 @@ asm void fn_801236CC(...) {
     mr r4, r30
     addi r3, r1, 0x60
     addi r5, r1, 0x18
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x60(r1)
     addi r3, r1, 0x18
     li r4, -0x1

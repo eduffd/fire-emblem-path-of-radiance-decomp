@@ -2,7 +2,7 @@
 
 extern void fn_80067FE8(...);
 extern void fn_80068548(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void SetString(...);
@@ -353,7 +353,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x258
     addi r5, r1, 0xcc
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x258(r1)
     addi r3, r1, 0xcc
     li r4, -0x1
@@ -371,7 +371,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x238
     addi r5, r1, 0xc0
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x238
     mr r3, r29
     bl strlen
@@ -391,7 +391,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x218
     addi r5, r1, 0xb4
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x218
     mr r3, r29
     bl strlen
@@ -411,7 +411,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x1f8
     addi r5, r1, 0xa8
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x1f8
     mr r3, r29
     bl strlen
@@ -431,7 +431,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x1d8
     addi r5, r1, 0x9c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x1d8
     mr r3, r29
     bl strlen
@@ -453,7 +453,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x1b8
     addi r5, r1, 0x90
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x1b8(r1)
     addi r3, r1, 0x90
     lwz r10, 0x1bc(r1)
@@ -488,7 +488,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x198
     addi r5, r1, 0x84
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x198(r1)
     addi r3, r1, 0x84
     lwz r10, 0x19c(r1)
@@ -523,7 +523,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x178
     addi r5, r1, 0x78
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x178(r1)
     addi r3, r1, 0x78
     li r4, -0x1
@@ -541,7 +541,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x158
     addi r5, r1, 0x6c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x158(r1)
     addi r3, r1, 0x6c
     li r4, -0x1
@@ -559,7 +559,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x138
     addi r5, r1, 0x60
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x138(r1)
     addi r3, r1, 0x60
     li r4, -0x1
@@ -574,7 +574,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0x118
     addi r5, r1, 0x54
-    bl fn_800C8DCC
+    bl FindTableRecord
     lfs f0, 0x118(r1)
     addi r3, r1, 0x54
     li r4, -0x1
@@ -589,7 +589,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0xf8
     addi r5, r1, 0x48
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r3, r1, 0x48
     li r4, -0x1
     bl fn_800C9A60
@@ -602,7 +602,7 @@ asm void fn_800E9464(...) {
     mr r4, r31
     addi r3, r1, 0xd8
     addi r5, r1, 0x3c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r3, r1, 0x3c
     li r4, -0x1
     bl fn_800C9A60

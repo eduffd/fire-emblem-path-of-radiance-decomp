@@ -1,7 +1,7 @@
 
 extern void fn_8000B4D0(...);
 extern void fn_8000B9A4(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
@@ -79,7 +79,7 @@ asm void fn_8000ADA0(...) {
     mr r31, r3
     lwz r3, 0x4(r3)
     lwz r3, 0x4(r3)
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r4, 0x4(r31)
     li r3, 0x1
     addi r0, r4, 0x8
@@ -1450,7 +1450,7 @@ asm void fn_8000BE54(...) {
     blr
 }
 
-asm void fn_8000BF00(...) {
+asm void DestroyProcInstances(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

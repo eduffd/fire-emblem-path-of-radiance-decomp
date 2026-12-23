@@ -11,7 +11,7 @@ extern void fn_8013FDA0(...);
 extern void FindWorkValue(...);
 extern void StartSoundEffect(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
 extern void fn_8016758C(...);
@@ -220,7 +220,7 @@ asm void fn_80180084(...) {
     lis r3, lbl_80330D68@ha
     lwz r29, 0x8(r5)
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L80218
     mr r4, r30
@@ -273,7 +273,7 @@ asm void fn_80180084(...) {
     beq L803C4
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L803C4
     lwz r28, 0x48(r30)
@@ -371,7 +371,7 @@ asm void fn_80180084(...) {
     beq L80478
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L80478
     mr r4, r30
@@ -415,7 +415,7 @@ asm void fn_80180084(...) {
     beq L804A4
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L804A4
     lis r3, lbl_80330D68@ha
@@ -427,7 +427,7 @@ asm void fn_80180084(...) {
     beq L8051C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L8051C
     mr r3, r31

@@ -1,5 +1,5 @@
 
-extern void fn_800067B4(...);
+extern void GetFrameCounter(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D354(...);
 extern void fn_8005C3C4(...);
@@ -299,7 +299,7 @@ asm void fn_80054394(...) {
     lwz r3, 0x14(r3)
     lwz r0, 0x18(r29)
     subf r27, r3, r0
-    bl fn_800067B4
+    bl GetFrameCounter
     divwu r5, r3, r27
     lis r0, 0x4330
     lwz r4, 0x14(r29)

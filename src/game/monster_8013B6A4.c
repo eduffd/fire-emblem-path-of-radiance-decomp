@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_800071D8(...);
 extern void fn_80007220(...);
 extern void Prim2DCopyColor(...);
@@ -11,7 +11,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_80010770(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800506E0(...);
 extern void fn_8006140C(...);
 extern void fn_800616A0(...);
@@ -24,7 +24,7 @@ extern void fn_8013BA08(...);
 extern void fn_8013F0F0(...);
 extern void fn_8013F1A0(...);
 extern void fn_8013F2A4(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
 extern char __files[];
@@ -860,7 +860,7 @@ asm void fn_8013C194(...) {
     bctrl
     lfs f1, lbl_8036A6C0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     srwi r4, r3, 31
     lis r0, 0x4330
     add r4, r4, r3
@@ -909,7 +909,7 @@ asm void fn_8013C194(...) {
     fmr f2, f30
     bl Prim2DSetPosition
     lbz r3, 0x8(r31)
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -944,7 +944,7 @@ asm void fn_8013C194(...) {
     lwz r12, 0xc(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)

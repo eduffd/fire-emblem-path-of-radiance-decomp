@@ -13,8 +13,8 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DrawFormattedText(...);
-extern void fn_8006EDD8(...);
-extern void fn_8018D900(...);
+extern void GetEntryByIndex(...);
+extern void GetPaletteColor(...);
 extern int lbl_803674F4;
 extern float lbl_80369418;
 extern float lbl_8036942C;
@@ -72,7 +72,7 @@ asm void fn_8007CD08(...) {
     bl Prim2DIncrementPrimCount
     lwz r3, lbl_803674F4(r0)
     li r4, 0x1d
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x10(r1)
@@ -90,13 +90,13 @@ asm void fn_8007CD08(...) {
     fmuls f26, f2, f1
     fsubs f0, f0, f3
     fmuls f27, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x1d
     lwz r31, lbl_803674F4(r0)
     stw r0, 0x8(r1)
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x20(r1)

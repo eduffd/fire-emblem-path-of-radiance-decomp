@@ -17,16 +17,16 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void GXInitTexObjFromEntry(...);
 extern void GetStringData(...);
 extern void fn_800C9874(...);
 extern void fn_800C9A60(...);
 extern void fn_80104970(...);
 extern void fn_8013CD90(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_80200A7C(...);
 extern void fn_80202370(...);
 extern void fn_80202420(...);
@@ -208,7 +208,7 @@ asm void fn_80201778(...) {
     stfd f0, 0x20(r1)
     lwz r4, 0x24(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lbz r3, 0x0(r29)
     cmpwi r3, 0xa
     bne L01908
@@ -291,7 +291,7 @@ asm void fn_8020197C(...) {
     bctrl
     lfs f1, lbl_8036BBD8(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r28, r3
     lha r4, 0x38(r29)
     srwi r0, r28, 31
@@ -559,7 +559,7 @@ asm void fn_8020197C(...) {
     fsubs f4, f0, f4
     bl Prim2DSetQuadRect
     li r3, 0x18
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -597,7 +597,7 @@ asm void fn_8020197C(...) {
     bl Prim2DSetQuadRect
     bl fn_800076EC
     li r3, 0x18
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
@@ -653,7 +653,7 @@ asm void fn_8020197C(...) {
     fsubs f4, f0, f4
     bl Prim2DSetQuadRect
     li r3, 0x18
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x10
     stw r0, 0x10(r1)
@@ -1113,7 +1113,7 @@ asm void fn_80202574(...) {
     blr
 }
 
-asm void fn_802025C0(...) {
+asm void BuildScaleMatrix(...) {
     nofralloc
     lfs f0, lbl_8036BC3C(r0)
     stfs f1, 0x0(r3)

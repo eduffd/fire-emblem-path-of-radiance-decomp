@@ -15,7 +15,7 @@ extern void StartSoundEffect(...);
 extern void fn_80164BB0(...);
 extern void fn_80164E78(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
@@ -146,7 +146,7 @@ asm void fn_80172DA4(...) {
     mr r29, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L72E88
     cmplwi r29, 0x0
@@ -204,7 +204,7 @@ asm void fn_80172DA4(...) {
     beq L73004
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L73004
     mr r3, r30
@@ -288,7 +288,7 @@ asm void fn_80172DA4(...) {
     beq L730B0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L730B0
     cmplwi r29, 0x0
@@ -332,7 +332,7 @@ asm void fn_80172DA4(...) {
     beq L730DC
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L730DC
     lis r3, lbl_80330D68@ha
@@ -344,7 +344,7 @@ asm void fn_80172DA4(...) {
     beq L73118
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L73118
     mr r3, r28

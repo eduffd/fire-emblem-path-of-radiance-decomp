@@ -1,6 +1,6 @@
 
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void fn_800071D8(...);
 extern void fn_80007220(...);
 extern void fn_800072B0(...);
@@ -22,12 +22,12 @@ extern void fn_8000C188(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D2BC(...);
 extern void fn_8000E0E4(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8005C4C4(...);
 extern void fn_8006EBA4(...);
 extern void fn_8006EDA0(...);
 extern void fn_8006EEFC(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801FC634(...);
 extern void fn_801FC6E0(...);
 extern void fn_801FCC68(...);
@@ -187,7 +187,7 @@ asm void fn_80109CE8(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x28(r1)
     lwz r0, 0x2c(r1)
@@ -783,7 +783,7 @@ asm void fn_8010A53C(...) {
     L0a5c0:
     lfs f1, lbl_8036A118(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     srwi r4, r3, 31
     lis r0, 0x4330
     add r4, r4, r3
@@ -800,7 +800,7 @@ asm void fn_8010A53C(...) {
     L0a600:
     lfs f1, lbl_8036A118(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0xc(r29)
     lis r0, 0x4330
     stw r0, 0x10(r1)
@@ -839,7 +839,7 @@ asm void fn_8010A53C(...) {
     fsubs f1, f0, f1
     bl fn_80007870
     lbz r3, 0x12(r29)
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -853,7 +853,7 @@ asm void fn_8010A53C(...) {
     lfs f1, lbl_8036A118(r0)
     bl fn_800071D8
     mr r3, r31
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x38(r1), 0, 0
     lwz r0, 0x44(r1)

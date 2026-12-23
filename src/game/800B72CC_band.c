@@ -38,7 +38,7 @@ extern void fn_80016A3C(void* arg0);
 extern void fn_800C2980(void* arg0, void* arg1);
 extern void fn_800A5D1C(char* arg0, int arg1, int arg2);
 extern void fn_800A58F0(void* arg0);
-extern void* fn_800C0658(void);
+extern void* GetEventProcInstance(void);
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8000C188(void* arg0);

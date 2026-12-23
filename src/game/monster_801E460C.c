@@ -1,11 +1,11 @@
 
 
 extern void GXSetScissor(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80007358(...);
 extern void Prim2DCopyColor(...);
 extern void fn_800076EC(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void fn_80007790(...);
 extern void fn_800077B0(...);
 extern void Prim2DSetQuadRect(...);
@@ -25,9 +25,9 @@ extern void fn_8000C070(...);
 extern void fn_8000C188(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800138F4(...);
 extern void fn_80013A6C(...);
 extern void fn_80013A90(...);
@@ -48,7 +48,7 @@ extern void fn_80105D4C(...);
 extern void fn_80136F2C(...);
 extern void fn_8013FCE0(...);
 extern void StartSoundEffect(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
 extern void fn_8016758C(...);
@@ -181,7 +181,7 @@ L801E4644:
     bne L801E4698
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E4698
     mr r3, r29
@@ -193,7 +193,7 @@ L801E4698:
     beq L801E46F8
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E46F8
     lbz r0, 0x30(r29)
@@ -220,7 +220,7 @@ L801E46F8:
     beq L801E475C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E475C
     lbz r0, 0x30(r29)
@@ -248,7 +248,7 @@ L801E475C:
     beq L801E4830
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E4830
     mr r4, r29
@@ -305,7 +305,7 @@ L801E4830:
     beq L801E485C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E485C
     lis r3, lbl_80330D68@ha
@@ -317,7 +317,7 @@ L801E485C:
     beq L801E489C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E489C
     mr r3, r29
@@ -1006,7 +1006,7 @@ asm void fn_801E50E4(...) {
     stw r5, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DBeginStateSetup
     lbz r0, 0x30(r30)
     li r3, 0x40
@@ -1063,7 +1063,7 @@ L801E51F4:
     stw r5, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DBeginStateSetup
     lbz r0, 0x30(r30)
     li r3, 0x40
@@ -1119,7 +1119,7 @@ L801E52D4:
     stw r5, 0x60(r1)
     lfd f0, 0x60(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DBeginStateSetup
     lbz r0, 0x30(r30)
     li r3, 0x40
@@ -1175,7 +1175,7 @@ L801E53B0:
     stw r5, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DBeginStateSetup
     li r3, 0x80
     bl fn_80009B80
@@ -1370,7 +1370,7 @@ L801E5618:
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     lha r3, lbl_8036833C(r0)
     lha r0, 0x4(r29)
@@ -1427,7 +1427,7 @@ L801E5618:
     stw r7, 0x60(r1)
     lfd f0, 0x60(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lha r3, lbl_8036833C(r0)
     li r5, 0xff
     lha r0, 0x4(r29)
@@ -1631,7 +1631,7 @@ L801E5A80:
     lfs f1, lbl_8036B6E8(r0)
     mr r20, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subfic r0, r3, 0x58
     lfs f1, lbl_8036B6E8(r0)
     srawi r0, r0, 1
@@ -1731,7 +1731,7 @@ asm void fn_801E5C1C(...) {
     mr r22, r8
     mr r3, r23
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f1, lbl_8036B6E8(r0)
     extsh r24, r3
     li r3, -0x1
@@ -1911,7 +1911,7 @@ L801E5F20:
     mr r6, r23
     clrlwi r5, r0, 24
     crclr 6
-    bl fn_8001019C
+    bl DrawText
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B720(r0)
     bl Prim2DAddStateDepth
@@ -2102,7 +2102,7 @@ L801E60E8:
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     lha r3, lbl_8036833C(r0)
     lha r0, 0x4(r28)
@@ -2159,7 +2159,7 @@ L801E60E8:
     stw r7, 0x60(r1)
     lfd f0, 0x60(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lha r3, lbl_8036833C(r0)
     li r5, 0xff
     lha r0, 0x4(r28)
@@ -2363,7 +2363,7 @@ L801E6550:
     lfs f1, lbl_8036B6E8(r0)
     mr r20, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subfic r0, r3, 0x58
     lfs f1, lbl_8036B6E8(r0)
     srawi r0, r0, 1
@@ -2547,7 +2547,7 @@ L801E6760:
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     lha r3, lbl_8036833C(r0)
     lha r0, 0x4(r29)
@@ -2604,7 +2604,7 @@ L801E6760:
     stw r7, 0x60(r1)
     lfd f0, 0x60(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lha r3, lbl_8036833C(r0)
     li r5, 0xff
     lha r0, 0x4(r29)
@@ -2928,7 +2928,7 @@ asm void fn_801E6CEC(...) {
     stw r5, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lha r10, 0x2(r23)
     li r5, 0xff
     lha r9, 0x6(r23)
@@ -3083,7 +3083,7 @@ asm void fn_801E6CEC(...) {
     stw r6, 0x78(r1)
     lfd f0, 0x78(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r31)
     addi r4, r4, lbl_80332000@l
@@ -3235,7 +3235,7 @@ asm void fn_801E6CEC(...) {
     stw r7, 0xe8(r1)
     lfd f0, 0xe8(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B70C(r0)
     lfs f2, lbl_8036B710(r0)
@@ -3361,7 +3361,7 @@ asm void fn_801E6CEC(...) {
     stw r5, 0x128(r1)
     lfd f0, 0x128(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r31)
     addi r4, r4, lbl_80332000@l
@@ -3505,7 +3505,7 @@ asm void fn_801E6CEC(...) {
     stw r6, 0x188(r1)
     lfd f0, 0x188(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r31)
     addi r4, r4, lbl_80332000@l
@@ -3551,7 +3551,7 @@ asm void fn_801E6CEC(...) {
     stw r5, 0x1a8(r1)
     lfd f0, 0x1a8(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r31)
     addi r4, r4, lbl_80332000@l
@@ -3691,7 +3691,7 @@ asm void fn_801E6CEC(...) {
     stw r6, 0x208(r1)
     lfd f0, 0x208(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lbz r0, 0x30(r31)
     cmpwi r0, 0x2
     bne L801E7CEC
@@ -3740,7 +3740,7 @@ asm void fn_801E6CEC(...) {
     stw r5, 0x1f0(r1)
     lfd f0, 0x1f0(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r31)
     addi r4, r4, lbl_80332000@l
@@ -3880,7 +3880,7 @@ asm void fn_801E6CEC(...) {
     stw r6, 0x190(r1)
     lfd f0, 0x190(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
 L801E7CEC:
     lwz r3, 0x5c(r31)
     bl fn_80057020
@@ -4010,7 +4010,7 @@ L801E7E8C:
     lfs f2, lbl_8036B6E8(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036B718(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lbz r3, 0x34(r31)
     lis r0, 0x4330
     lha r4, 0x38(r31)
@@ -4273,7 +4273,7 @@ L801E825C:
 L801E8270:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E831C
     mr r4, r29
@@ -4446,7 +4446,7 @@ L801E84BC:
 L801E84C8:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E8574
     mr r4, r29
@@ -5203,7 +5203,7 @@ L801E8EDC:
 L801E8EFC:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E8FA8
     mr r4, r30
@@ -5350,7 +5350,7 @@ L801E9100:
 L801E910C:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E91B8
     mr r4, r30

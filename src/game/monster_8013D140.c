@@ -1,6 +1,6 @@
 
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void fn_80007220(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
@@ -15,7 +15,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80023EE0(...);
 extern void fn_8005AC24(...);
 extern void fn_8008AB7C(...);
@@ -23,10 +23,10 @@ extern void fn_8008BF68(...);
 extern void StartSoundEffect(...);
 extern void fn_80153634(...);
 extern void fn_8015AD7C(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_80167190(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 
 extern unsigned char lbl_80276908[];
 extern unsigned char lbl_802F0308[];
@@ -86,7 +86,7 @@ asm void fn_8013D18C(...) {
     fmr f4, f2
     fmr f29, f0
     fmr f3, f29
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f28, f1
     bl Prim2DBeginStateSetup
     mr r3, r31
@@ -333,7 +333,7 @@ asm void fn_8013D2E0(...) {
     bctrl
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L3d69c
     lbz r0, 0x62(r29)
@@ -580,7 +580,7 @@ asm void fn_8013D85C(...) {
     bctrl
     lfs f1, lbl_8036A6C0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r27, r3
     lwz r3, 0x3c(r26)
     lwz r12, 0x4(r3)
@@ -627,7 +627,7 @@ asm void fn_8013D85C(...) {
     cmplwi r0, 0x2
     bne L3da00
     li r3, 0x0
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -644,7 +644,7 @@ asm void fn_8013D85C(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r3, 0x34(r28)
     lwz r12, 0x0(r3)
@@ -775,7 +775,7 @@ asm void fn_8013DAD8(...) {
     cmplwi r0, 0x2
     bne L3dc38
     li r3, 0x0
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -792,7 +792,7 @@ asm void fn_8013DAD8(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r3, 0x34(r31)
     lwz r12, 0x0(r3)
@@ -1103,7 +1103,7 @@ asm void fn_8013E080(...) {
     fmr f4, f2
     fmr f29, f0
     fmr f3, f29
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f28, f1
     bl Prim2DBeginStateSetup
     mr r3, r30

@@ -21,7 +21,7 @@ extern char* strcpy(char* arg0, const char* arg1);
 extern void fn_8000C070(void* arg0, int arg1);
 extern void RegisterScriptCommand(char* arg0, void* arg1, int arg2, void* arg3);
 extern unsigned char fn_80194E38(void);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void CreateProcChild(char* arg0, void* arg1);
 extern void fn_80013864(void);
 extern int fn_80194F54(void);
@@ -63,7 +63,7 @@ int fn_8019D7A8(void) {
         return 0;
     }
     if (fn_80194E38() != 0) {
-        CreateProcChild(lbl_80296F50, (void*)fn_800C0658());
+        CreateProcChild(lbl_80296F50, (void*)GetEventProcInstance());
         fn_80013864();
     }
     return 1;

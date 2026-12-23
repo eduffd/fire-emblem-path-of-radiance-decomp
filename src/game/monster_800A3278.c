@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -71,7 +71,7 @@ asm void fn_800A3314(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     addi r3, r1, 0x8
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_803699E8(r0)
     bl fn_8000727C
     bl Prim2DIncrementPrimCount
@@ -101,7 +101,7 @@ asm void fn_800A3314(...) {
     lis r3, lbl_8026D8D8@ha
     addi r3, r3, lbl_8026D8D8@l
     addi r3, r3, 0x756
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_803699E8(r0)
     bl fn_8000727C
     bl Prim2DIncrementPrimCount

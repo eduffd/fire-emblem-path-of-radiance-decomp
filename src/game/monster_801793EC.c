@@ -1,12 +1,12 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_80010770(...);
-extern void fn_80010B78(...);
-extern void fn_8018D900(...);
+extern void MeasureTextWidth(...);
+extern void GetPaletteColor(...);
 extern float lbl_8036AB6C;
 extern double lbl_8036AB60;
 
@@ -48,7 +48,7 @@ asm void fn_801793EC(...) {
     bctrl
     lfs f1, lbl_8036AB6C(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     srwi r4, r3, 31
     lis r0, 0x4330
     add r4, r4, r3
@@ -86,7 +86,7 @@ asm void fn_801793EC(...) {
     cmplwi r0, 0x2
     bne L7952C
     li r3, 0x0
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
@@ -94,7 +94,7 @@ asm void fn_801793EC(...) {
     b L79544
     L7952C:
     li r3, 0x2
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -108,7 +108,7 @@ asm void fn_801793EC(...) {
     lwz r12, 0xc(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)

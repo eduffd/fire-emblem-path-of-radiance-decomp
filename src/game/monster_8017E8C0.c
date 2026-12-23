@@ -2,7 +2,7 @@
 extern void cos(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
@@ -12,11 +12,11 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8001019C(...);
-extern void fn_80010B78(...);
+extern void DrawText(...);
+extern void MeasureTextWidth(...);
 extern void fn_8005926C(...);
 extern void fn_80059EB8(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_80098170(...);
 extern void fn_800981D0(...);
 extern void fn_8017EE3C(...);
@@ -109,7 +109,7 @@ asm void fn_8017E8C0(...) {
     stw r3, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f5
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     bl sin
     fmr f1, f31
@@ -188,7 +188,7 @@ asm void fn_8017E8C0(...) {
     lfs f6, lbl_8036AC64(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl fn_80009B28
@@ -224,7 +224,7 @@ asm void fn_8017E8C0(...) {
     lfs f1, lbl_8036AC48(r0)
     mr r3, r28
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subfic r3, r3, 0xb0
     mr r6, r28
     srwi r0, r3, 31
@@ -234,7 +234,7 @@ asm void fn_8017E8C0(...) {
     srawi r0, r0, 1
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     bl Prim2DBeginStateSetup
     addi r4, r25, 0x2e
     subi r0, r24, 0xc
@@ -268,7 +268,7 @@ asm void fn_8017E8C0(...) {
     lfs f6, lbl_8036AC74(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl fn_80009B28
@@ -385,7 +385,7 @@ asm void fn_8017E8C0(...) {
     lfs f6, lbl_8036AC64(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl fn_80009B28
@@ -470,7 +470,7 @@ asm void fn_8017EE3C(...) {
     fsubs f2, f0, f31
     lfd f0, 0x10(r1)
     fsubs f5, f0, f31
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     clrlwi r3, r27, 24
     li r6, 0xff
     mr r4, r3
@@ -515,7 +515,7 @@ asm void fn_8017EE3C(...) {
     lfs f6, lbl_8036AC4C(r0)
     lfd f0, 0x10(r1)
     fsubs f5, f0, f5
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     clrlwi r3, r27, 24
     li r6, 0xff
     mr r4, r3

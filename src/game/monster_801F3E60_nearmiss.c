@@ -10,10 +10,10 @@
    such locals and disjoint live ranges sharing slots (tr-style reuse) - but
    the DOL's own p=r31 violates the first-defined rule, so the rule is
    incomplete for this shape. Spellings verified against the DOL in this
-   draft: the (4 - p->f16) temp must precede both fn_800067BC calls (load
+   draft: the (4 - p->f16) temp must precede both EvaluateEaseCurve calls (load
    order f16,f18,f1c), switch lowering matches mwcc's cmpwi binary chain
    as-is, DrawFormattedText is variadic (5 ints + 2 float varargs + pointer in r8,
-   crset cr1eq), fn_80010B78(void*,int,float)/2 rounds toward zero, the
+   crset cr1eq), MeasureTextWidth(void*,int,float)/2 rounds toward zero, the
    ceil-div (v+2)/3 lowers to mulhw 0x55555556 + fixup + rem>0 increment, and
    the OSGetTime block is OSGetTime()/(*(u32*)0x800000F8/4000)%2000 with the
    (float)longlong helper fn_8022CB78. The grant path for the dance pool is
@@ -35,10 +35,10 @@ extern void Prim2DIncrementPrimCount(void);
 extern void Prim2DAddPrimitive(int);
 extern void Prim2DSetVertex0(float, float, float, float);
 extern void Prim2DSetVertex1(float, float, float, float);
-extern int fn_80010B78(void*, int, float);
+extern int MeasureTextWidth(void*, int, float);
 extern void DrawFormattedText(int, int, int, int, int, ...);
-extern void* fn_8006EDD8(void*, int);
-extern int fn_8018D900(int);
+extern void* GetEntryByIndex(void*, int);
+extern int GetPaletteColor(int);
 extern void fn_80009BC0(void*, void*);
 extern void fn_80152010(int, int, int, int, int);
 extern char* fn_8000E0E4(char*);
@@ -59,7 +59,7 @@ extern void fn_80057AE0(void*);
 extern float fn_8022CB78(long long);
 extern long long OSGetTime(void);
 extern double sin(double);
-extern float fn_800067BC(int, float, float, float, float);
+extern float EvaluateEaseCurve(int, float, float, float, float);
 extern void fn_801F52A8(void);
 
 extern char lbl_8027F868[];
@@ -140,9 +140,9 @@ void fn_801F3E60(void* arg0) {
     if (*(short*)(p + 0x16) > 0) {
         *(short*)(p + 0x16) = *(short*)(p + 0x16) - 1;
         t16 = 4 - *(short*)(p + 0x16);
-        *(short*)(p + 0x12) = (short)fn_800067BC(4, (float)*(short*)(p + 0x18),
+        *(short*)(p + 0x12) = (short)EvaluateEaseCurve(4, (float)*(short*)(p + 0x18),
             (float)*(short*)(p + 0x1c), (float)t16, lbl_8036B85C);
-        *(short*)(p + 0x14) = (short)fn_800067BC(4, (float)*(short*)(p + 0x1a),
+        *(short*)(p + 0x14) = (short)EvaluateEaseCurve(4, (float)*(short*)(p + 0x1a),
             (float)*(short*)(p + 0x1e), (float)t16, lbl_8036B85C);
     }
     Prim2DBeginStateSetup();
@@ -185,8 +185,8 @@ void fn_801F3E60(void* arg0) {
     if (*(short*)(p + 0x3a) > 0xff) {
         *(short*)(p + 0x3a) = 0xff;
     }
-    col1 = *(int*)fn_8018D900(1);
-    d = *(void**)fn_8006EDD8(*(void**)p, kind1);
+    col1 = *(int*)GetPaletteColor(1);
+    d = *(void**)GetEntryByIndex(*(void**)p, kind1);
     w2 = *(unsigned short*)((char*)d + 2);
     w0 = *(unsigned short*)((char*)d + 0);
     Prim2DBeginStateSetup();
@@ -203,8 +203,8 @@ void fn_801F3E60(void* arg0) {
     Prim2DAddStateDepth(lbl_8036B864);
     Prim2DEndStateSetup();
     alpha = (unsigned char)*(short*)(p + 0x3a);
-    col2 = *(int*)fn_8018D900(1);
-    d = *(void**)fn_8006EDD8(*(void**)p, kind2);
+    col2 = *(int*)GetPaletteColor(1);
+    d = *(void**)GetEntryByIndex(*(void**)p, kind2);
     w2 = *(unsigned short*)((char*)d + 2);
     w0 = *(unsigned short*)((char*)d + 0);
     Prim2DBeginStateSetup();
@@ -224,8 +224,8 @@ void fn_801F3E60(void* arg0) {
     Prim2DAddStateDepth(lbl_8036B850);
     Prim2DEndStateSetup();
     if (*(unsigned int*)(p + 0x8) & 4) {
-        col3 = *(int*)fn_8018D900(1);
-        d = *(void**)fn_8006EDD8(*(void**)p, 2);
+        col3 = *(int*)GetPaletteColor(1);
+        d = *(void**)GetEntryByIndex(*(void**)p, 2);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
         Prim2DBeginStateSetup();
@@ -238,8 +238,8 @@ void fn_801F3E60(void* arg0) {
         Prim2DSetColor((col3 >> 24) & 0xFF, (col3 >> 16) & 0xFF, (col3 >> 8) & 0xFF, 0xFF);
         Prim2DCompleteQuad();
         Prim2DIncrementPrimCount();
-        col4 = *(int*)fn_8018D900(1);
-        d = *(void**)fn_8006EDD8(*(void**)p, 2);
+        col4 = *(int*)GetPaletteColor(1);
+        d = *(void**)GetEntryByIndex(*(void**)p, 2);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
         Prim2DBeginStateSetup();
@@ -262,8 +262,8 @@ void fn_801F3E60(void* arg0) {
         Prim2DBeginStateSetup();
         Prim2DAddStateDepth(lbl_8036B850);
         Prim2DEndStateSetup();
-        col5 = *(int*)fn_8018D900(1);
-        d = *(void**)fn_8006EDD8(*(void**)p, 0);
+        col5 = *(int*)GetPaletteColor(1);
+        d = *(void**)GetEntryByIndex(*(void**)p, 0);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
         Prim2DBeginStateSetup();
@@ -279,8 +279,8 @@ void fn_801F3E60(void* arg0) {
         Prim2DBeginStateSetup();
         Prim2DAddStateDepth(lbl_8036B850);
         Prim2DEndStateSetup();
-        col6 = *(int*)fn_8018D900(1);
-        d = *(void**)fn_8006EDD8(*(void**)p, 1);
+        col6 = *(int*)GetPaletteColor(1);
+        d = *(void**)GetEntryByIndex(*(void**)p, 1);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
         Prim2DBeginStateSetup();
@@ -328,8 +328,8 @@ void fn_801F3E60(void* arg0) {
             }
             Prim2DAddStateDepth(lbl_8036B850);
             Prim2DEndStateSetup();
-            col7 = *(int*)fn_8018D900(1);
-            d = *(void**)fn_8006EDD8(*(void**)p, 3);
+            col7 = *(int*)GetPaletteColor(1);
+            d = *(void**)GetEntryByIndex(*(void**)p, 3);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
             Prim2DBeginStateSetup();
@@ -345,7 +345,7 @@ void fn_801F3E60(void* arg0) {
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B850);
             Prim2DEndStateSetup();
-            DrawFormattedText((short)(0xb0 - fn_80010B78(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
+            DrawFormattedText((short)(0xb0 - MeasureTextWidth(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
                         (short)(y + 7), 1, 1, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(str));
             Prim2DBeginStateSetup();
             fn_80009B80(0x80);
@@ -380,8 +380,8 @@ void fn_801F3E60(void* arg0) {
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B890);
             Prim2DEndStateSetup();
-            col8 = *(int*)fn_8018D900(1);
-            d = *(void**)fn_8006EDD8(*(void**)p, 3);
+            col8 = *(int*)GetPaletteColor(1);
+            d = *(void**)GetEntryByIndex(*(void**)p, 3);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
             Prim2DBeginStateSetup();
@@ -397,7 +397,7 @@ void fn_801F3E60(void* arg0) {
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B850);
             Prim2DEndStateSetup();
-            DrawFormattedText((short)(0x130 - fn_80010B78(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
+            DrawFormattedText((short)(0x130 - MeasureTextWidth(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
                         0x77, 1, 1, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(str));
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B85C);
@@ -478,7 +478,7 @@ void fn_801F3E60(void* arg0) {
         Prim2DEndStateSetup();
     }
     if (*(unsigned int*)(p + 0x8) & 2) {
-        d = *(void**)fn_8006EDD8(*(void**)(p + 4), 0);
+        d = *(void**)GetEntryByIndex(*(void**)(p + 4), 0);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
         Prim2DBeginStateSetup();
@@ -499,8 +499,8 @@ void fn_801F3E60(void* arg0) {
             mul = lbl_8036B85C * (float)sin(lbl_8036B8C0 * (lbl_8036B8AC * ((float)t / lbl_8036B8BC)));
             waveA = (float)(*(short*)(p + 0x14) + 1) + mul;
             waveB = (float)(*(short*)(p + 0x12) - 0x18);
-            col9 = *(int*)fn_8018D900(1);
-            d = *(void**)fn_8006EDD8(*(void**)p, 4);
+            col9 = *(int*)GetPaletteColor(1);
+            d = *(void**)GetEntryByIndex(*(void**)p, 4);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
             Prim2DBeginStateSetup();
@@ -515,8 +515,8 @@ void fn_801F3E60(void* arg0) {
             Prim2DIncrementPrimCount();
             waveD = (float)(*(short*)(p + 0x14) + 1) + mul;
             waveC = (float)(*(short*)(p + 0x12) + 0xd0);
-            col10 = *(int*)fn_8018D900(1);
-            d = *(void**)fn_8006EDD8(*(void**)p, 4);
+            col10 = *(int*)GetPaletteColor(1);
+            d = *(void**)GetEntryByIndex(*(void**)p, 4);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
             Prim2DBeginStateSetup();

@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000C070(...);
 extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
@@ -57,7 +57,7 @@ asm void fn_8002EA7C(...) {
     lfs f2, lbl_80368DF4(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_80368DF8(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     xoris r3, r31, 0x8000
     lis r0, 0x4330
@@ -73,7 +73,7 @@ asm void fn_8002EA7C(...) {
     lfs f2, lbl_80368DFC(r0)
     stw r0, 0x0(r29)
     lfs f4, lbl_80368DF8(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x20(r1)
     lwz r0, 0x24(r1)

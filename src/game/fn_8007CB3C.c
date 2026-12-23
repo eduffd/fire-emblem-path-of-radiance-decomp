@@ -8,7 +8,7 @@ extern void fn_800072B0(void*, void*, void*, void*);
 extern void Prim2DCompleteQuad(void);
 extern void Prim2DIncrementPrimCount(void);
 extern void Prim2DAddStateDepth(float);
-extern int fn_80010B78(void*, int, float);
+extern int MeasureTextWidth(void*, int, float);
 extern void DrawFormattedText(int, int, int, int, int, ...);
 
 extern int lbl_80369400;
@@ -65,7 +65,7 @@ void fn_8007CB3C(void* arg0, int arg1) {
     Prim2DBeginStateSetup();
     Prim2DSetTextureObject(0, 0x13);
     Prim2DEndStateSetup();
-    DrawFormattedText((unsigned char)arg1 != 0 ? 0x18 : (short)(0x130 - fn_80010B78(arg0, -1, lbl_80369430) / 2),
+    DrawFormattedText((unsigned char)arg1 != 0 ? 0x18 : (short)(0x130 - MeasureTextWidth(arg0, -1, lbl_80369430) / 2),
                 0x197, 1, 1, 0, lbl_80369430, lbl_80369418, arg0);
     Prim2DBeginStateSetup();
     Prim2DAddStateDepth(lbl_80369430);

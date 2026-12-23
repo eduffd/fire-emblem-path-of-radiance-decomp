@@ -2,7 +2,7 @@
 extern void OSGetTick(...);
 extern void cos(...);
 extern void fn_80006B18(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
@@ -37,7 +37,7 @@ extern void fn_80152CAC(...);
 extern void fn_801552D4(...);
 extern void fn_80159898(...);
 extern void fn_80161AA8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void sprintf(...);
 
 extern unsigned char lbl_80276318[];
@@ -865,7 +865,7 @@ asm void fn_80133760(...) {
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x1fb
     bl fn_8000E0E4
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
     bl Prim2DAddPrimitive
@@ -888,7 +888,7 @@ asm void fn_80133760(...) {
     beq L338e8
     L338cc:
     li r3, 0x6
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x24
     stw r0, 0x24(r1)
@@ -896,7 +896,7 @@ asm void fn_80133760(...) {
     b L33900
     L338e8:
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x20
     stw r0, 0x20(r1)
@@ -938,7 +938,7 @@ asm void fn_80133760(...) {
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x202
     bl fn_8000E0E4
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
     bl Prim2DAddPrimitive
@@ -962,7 +962,7 @@ asm void fn_80133760(...) {
     beq L33a00
     L339e4:
     li r3, 0x6
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x1c
     stw r0, 0x1c(r1)
@@ -970,7 +970,7 @@ asm void fn_80133760(...) {
     b L33a18
     L33a00:
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x18
     stw r0, 0x18(r1)
@@ -1012,7 +1012,7 @@ asm void fn_80133760(...) {
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x209
     bl fn_8000E0E4
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
     bl Prim2DAddPrimitive
@@ -1035,7 +1035,7 @@ asm void fn_80133760(...) {
     beq L33b14
     L33af8:
     li r3, 0x6
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x14
     stw r0, 0x14(r1)
@@ -1043,7 +1043,7 @@ asm void fn_80133760(...) {
     b L33b2c
     L33b14:
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x10
     stw r0, 0x10(r1)
@@ -1084,7 +1084,7 @@ asm void fn_80133760(...) {
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x211
     bl fn_8000E0E4
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
     bl Prim2DAddPrimitive
@@ -1107,7 +1107,7 @@ asm void fn_80133760(...) {
     beq L33c24
     L33c08:
     li r3, 0x6
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
@@ -1115,7 +1115,7 @@ asm void fn_80133760(...) {
     b L33c3c
     L33c24:
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)

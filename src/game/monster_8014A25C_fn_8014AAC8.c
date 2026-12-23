@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
 extern void Prim2DSetPosition(...);
@@ -100,7 +100,7 @@ asm void fn_8014AAC8(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_8036A7C4(r0)
     bl fn_8000727C
     lbz r0, 0x38(r31)

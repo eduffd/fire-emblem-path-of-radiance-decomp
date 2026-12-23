@@ -2,7 +2,7 @@
 extern void fn_800C428C(...);
 extern void HeapAlloc(...);
 extern void fn_800C8D58(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C8EFC(...);
 extern void fn_800C9400(...);
 extern void SetString(...);
@@ -175,7 +175,7 @@ asm void fn_801CB41C(...) {
     mr r4, r30
     addi r3, r1, 0x180
     addi r5, r1, 0x48
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0x180
     mr r3, r28
     bl strlen
@@ -195,7 +195,7 @@ asm void fn_801CB41C(...) {
     mr r4, r30
     addi r3, r1, 0x160
     addi r5, r1, 0x3c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0x160
     mr r3, r28
     bl strlen
@@ -250,7 +250,7 @@ asm void fn_801CB41C(...) {
     mr r4, r30
     addi r3, r1, 0x140
     addi r5, r1, 0x24
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0x140
     mr r3, r28
     bl strlen
@@ -274,7 +274,7 @@ asm void fn_801CB41C(...) {
     mr r4, r30
     addi r3, r1, 0x120
     addi r5, r1, 0x18
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x120(r1)
     addi r3, r1, 0x18
     li r4, -0x1

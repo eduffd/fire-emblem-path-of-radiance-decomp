@@ -26,7 +26,7 @@ extern void fn_8013FEC0(...);
 extern void fn_8013FED0(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_8014C798(...);
 extern void fn_8014C7C0(...);
 extern void strlen(...);
@@ -360,7 +360,7 @@ asm void fn_80117F98(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0

@@ -1,6 +1,6 @@
 
 extern void fn_800C428C(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -62,7 +62,7 @@ LE8914:
     mr r4, r31
     addi r3, r1, 0x48
     addi r5, r1, 0x1c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x48
     mr r3, r29
     bl strlen
@@ -82,7 +82,7 @@ LE8914:
     mr r4, r31
     addi r3, r1, 0x28
     addi r5, r1, 0x10
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x28(r1)
     addi r3, r1, 0x10
     li r4, -0x1
