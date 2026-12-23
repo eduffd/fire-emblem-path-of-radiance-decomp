@@ -6575,7 +6575,7 @@
 	.4byte lbl_802820C0
 	.4byte 0x0000100A
 	.4byte 0x00002004
-	.4byte fn_80201228
+	.4byte DestroyEuRgb60HzProc
 	.4byte 0x00012011
 	.4byte fn_8020127C
 	.4byte 0x0000200F
@@ -6583,12 +6583,12 @@
 	.4byte 0x0000200F
 	.4byte fn_80014E78
 	.4byte 0x0000201A
-	.4byte fn_80201328
+	.4byte InitEuRgb60HzProc
 	.4byte 0x00001001
 	.4byte 0x0000200F
 	.4byte fn_802013C0
 	.4byte 0x0000200F
-	.4byte fn_80201534
+	.4byte ApplyEuRgb60HzMode
 	.4byte 0x0000200F
 	.4byte fn_802015A0
 	.4byte 0x00011001
