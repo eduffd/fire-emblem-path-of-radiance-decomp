@@ -13,8 +13,9 @@ re-declares the key or the forms.
 
 The hook does NOT run the relink probe (minutes). A `pass` claim runs
 incremental ninja, then replays CI's cheap lanes (HOOK_CHECKS below
-is the list, and the only one), so a claim CI would reject is rejected
-here first. A `wip` claim runs
+is the fixture inventory, and tools/fe9/ci_lanes.py derives the hosted
+dump-independent subset from it via needs_report), so a claim CI would
+reject is rejected here first. A `wip` claim runs
 configure only: the absent-source guard, not a verdict. CI stays the
 independent remote verdict (the W2 verify job).
 
@@ -145,6 +146,7 @@ class Check:
     name: str
     argv: tuple[str, ...]
     fix: str
+    needs_report: bool = False
 
 
 CONFIGURE_CHECK = Check(
@@ -185,7 +187,7 @@ HOOK_CHECKS = (
           "fix the o2dol diff listing the fixture names"),
     Check("model-fixtures",
           (sys.executable, "-m", "tools.fe9.model.fixtures"),
-          "fix the model fact the fixture names"),
+          "fix the model fact the fixture names", needs_report=True),
     Check("check-fixtures",
           (sys.executable, "-m", "tools.fe9.check_fixtures"),
           "fix the edit-time check the fixture names"),

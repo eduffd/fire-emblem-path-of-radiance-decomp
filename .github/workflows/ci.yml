@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: [self-hosted, ARM64]
+    runs-on: ubuntu-latest
     outputs:
       build: ${{ steps.classify.outputs.build }}
     steps:
@@ -48,135 +48,6 @@ jobs:
           else
             echo "build=false" >> "$GITHUB_OUTPUT"
           fi
-
-  # Cheap and dump-independent: the decision log's shape, its citation
-  # graph, and its near-duplicate warnings. Runs on every event even when
-  # the changed-path classifier skips the build job.
-  decisions:
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: DECISIONS log checks
-        run: python3 -m tools.fe9.decisions
-
-      # Agent-facing docs: every relative markdown link must resolve
-      # to a tracked file (docs/getting_started.md historically
-      # pointed the reader at /configure.py and a path only the
-      # upstream dtk-template carries).
-      - name: Doc link check
-        run: python3 -m tools.fe9.doclink --check
-
-      # Tracked text line endings: CRLF/mixed outside .audit/, binary and
-      # *.bat breaks byte-exact readers (issue #190: gate_lanes RED on a
-      # Windows fresh clone; .gitattributes pins LF).
-      - name: Tracked line-ending check
-        run: python3 -m tools.fe9.eol_check --check
-
-  # Cheap dumpless lane: Python lint (ruff.toml: flake8-equivalent E/F/W;
-  # E203/E501/E402 ignored — E402 is the deliberate sys.path bootstrap).
-  # The hosts have no ruff package and Ubuntu 24.04's PEP 668 blocks
-  # pip --user, so the pinned aarch64 release binary is fetched once into
-  # the host-local store (same philosophy as DUMP_STORE).
-  lint:
-    name: Python lint (ruff)
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Install pinned ruff (host-local store)
-        run: |
-          set -eu
-          RUFF_VERSION=0.16.10
-          RUFF_DIR="$HOME/.local/opt/ruff-$RUFF_VERSION"
-          if [ ! -x "$RUFF_DIR/ruff" ]; then
-            rm -rf "$RUFF_DIR"
-            mkdir -p "$RUFF_DIR"
-            curl -LsS "https://github.com/astral-sh/ruff/releases/download/$RUFF_VERSION/ruff-aarch64-unknown-linux-gnu.tar.gz" \
-              | tar -xz -C "$RUFF_DIR" --strip-components=1
-          fi
-          echo "$RUFF_DIR" >> "$GITHUB_PATH"
-
-      - name: Ruff check
-        run: ruff check tools/ configure.py .claude/skills/
-
-      # The merge lab builds throwaway repos: it proves the driver keeps
-      # trunk rows and shifts the branch's citations, and that a plain
-      # union merge mispoints them.
-      - name: DECISIONS merge fixtures
-        run: python3 -m tools.fe9.merge_fixtures
-
-      # Lesson citations resolve against docs/lessons.tsv and off-repo
-      # store lines (prefs/directive) are refused: the store is
-      # provenance, not a dependency.
-      - name: Lesson citation fixtures
-        run: python3 -m tools.fe9.lesson_fixtures
-
-      # The cp1252/UTF-8 class: every text-IO site names its
-      # encoding, and the stdio pin plus the 0x9d capture replay
-      # under a hostile code page (0dab4699 truncated DECISIONS,
-      # 50223f9f turned configure.py to CRLF).
-      - name: Text-IO encoding fixtures
-        run: python3 -m tools.fe9.encoding_fixtures
-
-      # Verbatim-duplicate rows are a hard error (a re-paste is not a
-      # re-run: a re-run differs in evidence) and the dedupe lever's
-      # plan/apply-citers pair is replayed on synthetic logs.
-      - name: Verbatim-duplicate fixtures
-        run: python3 -m tools.fe9.decisions_fixtures
-
-      # Run receipts are the claim-time evidence contract: attest()
-      # refuses a claim with no receipt (lesson 28), an artifact naming
-      # another tool (f94e8650), and a receipt that verified a different
-      # DOL than the claim pins (row 1122).
-      - name: Receipt fixtures
-        run: python3 -m tools.fe9.receipt_fixtures
-
-      # The [[answer]] contract keeps verdicts on stdout with every exit
-      # tabled: the replay-1128 case re-runs the exact command whose
-      # empty-stdout exit 2 was once read as a shape verdict.
-      - name: Answer fixtures
-        run: python3 -m tools.fe9.answer_fixtures
-
-      # cite is the sole writer of DECISIONS appends and the units.toml
-      # park/wall/attempt state: computed row numbers, suggest-and-confirm
-      # references (an autonomous resolver measured 32% top-1), and the
-      # two-rendering park written or refused atomically.
-      - name: Cite fixtures
-        run: python3 -m tools.fe9.cite_fixtures
-
-      # state/next/handoff/bank/repair carry the guard state machines the
-      # agents used to hand-fight: eligibility from parsed state only
-      # (parked/walled never re-offered), bank's honest wip salvage, and
-      # repair's diagnose-then-option flow on real git states.
-      - name: Porcelain fixtures
-        run: python3 -m tools.fe9.porcelain_fixtures
-
-      # rename_symbol resolves powerpc-eabi-objcopy.exe on Windows and
-      # the extensionless name on POSIX; the platform suffix cannot be
-      # dropped (issue #189).
-      - name: Rename symbol fixtures
-        run: python3 -m tools.fe9.rename_symbol_fixtures
-
-      # rename_wave is the table-driven codemod for issue #202: one
-      # manifest updates every owning surface, or refuses on a stale
-      # reference, missing input or collision without writing.
-      - name: Rename wave fixtures
-        run: python3 -m tools.fe9.rename_wave_fixtures
-
-      - name: Input classification fixtures
-        run: python3 -m tools.fe9.inputs_fixtures
-
-      # Line-ending fixtures: a fresh core.autocrlf=true clone keeps LF;
-      # .audit CRLF/mixed blobs and *.bat/binary stay exact (issue #190).
-      - name: Line-ending fixtures
-        run: python3 -m tools.fe9.eol_fixtures
 
   # The full verdict lane. Runs natively on the runner host (aarch64):
   # python3, ninja, dtk, objdiff-cli and binutils all ship Linux aarch64
@@ -323,60 +194,13 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
 
-  # Cheap dumpless lane: every command's --help exits 0, prints something,
-  # and changes no tracked path, worktree, or evidence dir (U9: a `--help`
-  # once created a worktree named --help).
-  cli-help:
-    name: CLI help contract
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Every command's --help
-        run: python3 -m tools.fe9.cli --check
-
-  formal:
-    name: Formal verification (guard state machines)
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      # The commit-hooks live layer verifies the clone's wiring;
-      # a fresh checkout has none until install runs.
-      - name: Provision the clone (hooks + merge driver)
-        run: python3 -m tools.fe9.commits install
-
-      - name: claim-lifecycle
-        run: python3 .claude/skills/claim-lifecycle/scripts/claim_lifecycle_check.py
-
-      - name: claim-tiling
-        run: python3 -m tools.fe9.tiling_check
-
-      - name: commit-hooks
-        run: python3 .claude/skills/commit-hooks/scripts/commit_hooks_check.py
-
-      - name: gate-lanes
-        run: python3 .claude/skills/gate-lanes/scripts/gate_lanes_check.py
-
-      - name: seal-pin
-        run: python3 .claude/skills/seal-pin/scripts/seal_pin_check.py
-
-      - name: fleet-liveness
-        run: python3 .claude/skills/fleet-liveness/scripts/fleet_liveness_check.py
-
   # Cheap dumpless lane: every commit a PR carries (base..head) that moves
   # build inputs must parse to a Verdict: trailer. The commit-msg hook only
   # runs where `commits install` ran and --no-verify skips it; this is the
   # remote backstop. Landed history is never rewritten to clear a range.
   verdict-audit:
     name: Verdict trailer audit
-    runs-on: [self-hosted, ARM64]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -410,178 +234,56 @@ jobs:
           esac
           python3 -m tools.fe9.verdict_audit --base "$base" --head "$head"
 
-  # Cheap dumpless lane: replays the recorded drain24 gate defects
-  # (DECISIONS row 285) against the real lane code. No build, no container.
-  gate-fixtures:
-    name: gate fixture replay (drain24 defects)
-    runs-on: [self-hosted, ARM64]
+  # Cheap dump-independent lane: one command list (tools/fe9/ci_lanes.py)
+  # owns every hosted check. Runs on GitHub-hosted ubuntu-latest with pinned
+  # x86_64 ruff and ninja binaries, needing no disc image or local store.
+  dumpless:
+    name: Dump-independent checks
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          clean: false
+          fetch-depth: 0
 
-      - name: Replay gate defect fixtures
-        run: python3 -m tools.fe9.gate --fixtures
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Upload fixture evidence
+      - name: Install pinned ninja (x86_64)
+        run: |
+          set -eu
+          NINJA_VERSION=1.13.2
+          NINJA_DIR="$RUNNER_TEMP/ninja-1.13.2"
+          rm -rf "$NINJA_DIR"
+          mkdir -p "$NINJA_DIR"
+          curl -LsS "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip" -o "$RUNNER_TEMP/ninja.zip"
+          unzip -q "$RUNNER_TEMP/ninja.zip" -d "$NINJA_DIR"
+          chmod +x "$NINJA_DIR/ninja"
+          echo "$NINJA_DIR" >> "$GITHUB_PATH"
+          "$NINJA_DIR/ninja" --version | grep -qx "1.13.2"
+
+      - name: Install pinned ruff (x86_64)
+        run: |
+          set -eu
+          RUFF_VERSION=0.16.10
+          RUFF_DIR="$RUNNER_TEMP/ruff-0.16.10"
+          rm -rf "$RUFF_DIR"
+          mkdir -p "$RUFF_DIR"
+          curl -LsS "https://github.com/astral-sh/ruff/releases/download/0.16.10/ruff-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C "$RUFF_DIR" --strip-components=1
+          echo "$RUFF_DIR" >> "$GITHUB_PATH"
+          "$RUFF_DIR/ruff" --version | grep -qx "ruff 0.16.10"
+
+      - name: Run the hosted dump-independent checks
+        run: python3 -m tools.fe9.ci_lanes --run
+
+      - name: Upload dump-independent evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gate-fixture-evidence
-          path: .verify/
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  # Cheap dumpless lane: replays the row-690 o2dol misread (a capped diff
-  # printout recorded as the total) against the real diff code. No build,
-  # no dump.
-  o2dol-fixtures:
-    name: o2dol fixture replay (row-690 misread)
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay o2dol diff fixtures
-        run: python3 -m tools.fe9.o2dol_fixtures
-
-      - name: Upload fixture evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: o2dol-fixture-evidence
-          path: .verify/
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  # Cheap dumpless lane: replays the carve-registration fixtures (issue 62).
-  slice-fixtures:
-    name: carve registration fixture replay
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay carve registration fixtures
-        run: python3 -m tools.fe9.slice_fixtures
-
-  # Cheap dumpless lane: replays the .ctors routing fixtures (issue 61).
-  slice-ctors-fixtures:
-    name: .ctors routing fixture replay
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay .ctors routing fixtures
-        run: python3 -m tools.fe9.slice_ctors_fixtures
-
-      - name: Upload fixture evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: slice-ctors-fixture-evidence
-          path: .verify/
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  # Cheap dumpless lane: replays the edit-time validation cases (F21 and
-  # the .ctors losses) against synthetic roots and the live tree.
-  check-fixtures:
-    name: edit-time check replay
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay edit-time check fixtures
-        run: python3 -m tools.fe9.check_fixtures
-
-      - name: Upload fixture evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: check-fixture-evidence
-          path: .verify/
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  # Cheap dumpless lane: replays the fleet liveness incidents (watchdog
-  # exec bit, zombie timer, duplicate writers, dead-at-birth launches)
-  # against the real refusal code. No build, no dump.
-  fleet-fixtures:
-    name: fleet fixture replay (class-3 liveness incidents)
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay fleet liveness fixtures
-        run: python3 -m tools.fe9.fleet_fixtures
-
-      - name: Upload fixture evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fleet-fixture-evidence
-          path: .verify/
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  # Cheap dumpless lane: the kickoff standing prompt renders from policy
-  # + routes (never re-typed by hand) and refuses an over-cap topology.
-  kickoff-fixtures:
-    name: kickoff render fixture replay
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay kickoff render fixtures
-        run: python3 -m tools.fe9.kickoff_fixtures
-
-      - name: Upload fixture evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kickoff-fixture-evidence
-          path: .verify/
-          include-hidden-files: true
-          if-no-files-found: ignore
-
-  # Cheap dumpless lane: replays the git-mechanics cases (the amend-fold
-  # and sequencer-rewind incidents) against throwaway repos and the real
-  # hook and command code.
-  commit-fixtures:
-    name: git mutation fixture replay
-    runs-on: [self-hosted, ARM64]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          clean: false
-
-      - name: Replay git mutation fixtures
-        run: python3 -m tools.fe9.commit_fixtures
-
-      - name: Upload fixture evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: commit-fixture-evidence
+          name: dump-independent-evidence
           path: .verify/
           include-hidden-files: true
           if-no-files-found: ignore
