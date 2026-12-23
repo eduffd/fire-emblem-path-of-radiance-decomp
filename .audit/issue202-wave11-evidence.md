@@ -91,4 +91,4 @@ After wave 11 (`.verify/issue202-wave11-census-after.txt`): `fn_` 67,027 (-16,52
 
 ## Trail
 
-Manifest `.audit/issue202-rename-manifest.tsv`; trail `.audit/issue202-rename.tsv`; DECISIONS row 3181 records wave 11 via `cite`; commits `0294fc22` (triage mode), `dbc50559` (caller reuse self-maps), and the wave 11 manifest commit; PR and merge record follow in the audit/docs commit.
+Manifest `.audit/issue202-rename-manifest.tsv`; trail `.audit/issue202-rename.tsv`; DECISIONS row 3181 records wave 11 via `cite`; commits `0294fc22` (triage mode), `dbc50559` (caller reuse self-maps), and `a4e7b92f` (wave 11 manifest commit). PR #230 is open at `https://github.com/eduffd/fire-emblem-path-of-radiance-decomp/pull/230` with the evidence comment and CI babysit pending. Independent cross-family trail review is BLOCKED because the configured model aliases resolve to `tensorfold/DeepSeek-V4.1-Flash-TF`, the parent family, as observed on both worker dispatches. The rename codemod preserves comments and header banners; no-comments reviewer findings are not counted as an independent verdict.
