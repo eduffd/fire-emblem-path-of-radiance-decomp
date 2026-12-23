@@ -10,7 +10,7 @@ extern void fn_800B1D0C();
 extern void fn_800B1CB0();
 extern void fn_800B1B80();
 extern void fn_800B1E44();
-extern int fn_800B1B24();
+extern int ProbeVoiceRecord();
 extern int fn_800B1E98();
 
 void fn_80149B44(void* arg0) {
@@ -81,7 +81,7 @@ int fn_80149D4C(void* arg0) {
     if (*(signed char*)((char*)arg0 + 0x4) < 0) {
         return 0;
     }
-    return fn_800B1B24(*(signed char*)((char*)arg0 + 0x4));
+    return ProbeVoiceRecord(*(signed char*)((char*)arg0 + 0x4));
 }
 
 void fn_80149D84(void* arg0) {

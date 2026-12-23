@@ -6,7 +6,7 @@ extern void fn_80185078(void);
 extern unsigned char fn_8005F9B8(void* arg0, int arg1);
 extern void fn_8000A388(void* arg0, void* arg1, void* arg2);
 extern void* fn_8000CA64(void* arg0, void* arg1);
-extern int fn_80052B30(int arg0);
+extern int GetColorTableEntry(int arg0);
 extern int fn_8000C188(void* arg0);
 extern void* fn_80053C30(char* arg0, void* arg1);
 extern void fn_800536B0(void* arg0, float arg1, float arg2, float arg3);
@@ -85,7 +85,7 @@ void fn_8018614C(void* arg0) {
         out = (char*)fn_8000CA64(lbl_80295AE8, 0);
         *(void**)(out + 0x30) = src;
         *(int*)(out + 0x3c) = 0x10;
-        v = fn_80052B30(3);
+        v = GetColorTableEntry(3);
         {
             unsigned char* pv = (unsigned char*)&v;
             out[0x38] = pv[0];

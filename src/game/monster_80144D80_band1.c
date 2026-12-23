@@ -1,6 +1,6 @@
 /* Band of game/monster_80144D80.s: .text 0x80149734-0x80149824 (5 functions). */
 
-extern unsigned int fn_800AF704();
+extern unsigned int GetVoiceRecordFlags();
 extern int fn_800AFAFC();
 extern int fn_800AF7F0();
 extern int fn_800AF96C();
@@ -10,7 +10,7 @@ int fn_80149734(void) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        if (fn_800AF704(i) == 0) {
+        if (GetVoiceRecordFlags(i) == 0) {
             return (signed char)i;
         }
     }
