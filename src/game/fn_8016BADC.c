@@ -1,7 +1,7 @@
 /* fn_8016BADC (220B, .text 0x8016BADC-0x8016BBB8) carved from
    game/monster_8016B60C.s. Destructor behind the 0x34 destroyed
    flag (lbz/cmplwi/bne-epilogue guard): fn_80040844(self) whose
-   result dies in the no-arg fn_8004327C (void-defined in band
+   result dies in the no-arg GXDestroyTempTex (void-defined in band
    code); then the nested 0x40 block - the beq skips BOTH inner
    blocks to the drain loop: (self->0x40)->0x2C = 0, optional
    fn_8007B990(self->0x54) + 0x54 re-zero, then a RELOAD of
@@ -13,7 +13,7 @@
    trio (no arg setup; all ignore r3), stb 1 at 0x34. */
 
 extern void* fn_80040844(void*);
-extern void fn_8004327C(void);
+extern void GXDestroyTempTex(void);
 extern void fn_8007B990(void*);
 extern void* fn_8003A114(void*);
 extern void* fn_8007BA4C(void*, int);
@@ -36,7 +36,7 @@ void fn_8016BADC(void* arg0) {
         return;
     }
     fn_80040844(self);
-    fn_8004327C();
+    GXDestroyTempTex();
     p = *(void**)(self + 0x40);
     if (p != 0) {
         *(unsigned int*)((char*)p + 0x2C) = 0;

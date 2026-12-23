@@ -11,7 +11,7 @@ extern unsigned char lbl_803121C8[0xA8];
 extern int lbl_80289F28[13];
 extern int lbl_80289F5C[11];
 
-void fn_8009E870(void) {
+void GXMetricSampleFrame(void) {
     void* readPtr;
     unsigned char* gp;
     unsigned char* p2;

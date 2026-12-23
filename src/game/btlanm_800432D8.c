@@ -1,5 +1,5 @@
 
-extern void fn_80043DEC(...);
+extern void GXCopyFrameToTempTex(...);
 extern void fn_80043E88(...);
 extern void fn_800449C8(...);
 extern void fn_80048518(...);
@@ -366,9 +366,9 @@ asm void fn_800432D8(...) {
     cmpw r31, r0
     blt L435D8
     L437EC:
-    lis r3, fn_80043DEC@ha
+    lis r3, GXCopyFrameToTempTex@ha
     mr r6, r27
-    addi r5, r3, fn_80043DEC@l
+    addi r5, r3, GXCopyFrameToTempTex@l
     li r4, 0x3
     li r3, 0x2
     bl fn_80067708

@@ -31,7 +31,7 @@ extern void fn_8003A1E0(...);
 extern void fn_8003A398(...);
 extern void fn_8003B2D0(...);
 extern void fn_80040844(...);
-extern void fn_800431EC(...);
+extern void GXInitTempTexObj(...);
 extern void fn_80043838(...);
 extern void fn_80043A00(...);
 extern void fn_80043D18(...);
@@ -1977,7 +1977,7 @@ asm void fn_8016DBA4(...) {
     fmr f28, f2
     bl fn_80040844
     addi r4, r1, 0x2c
-    bl fn_800431EC
+    bl GXInitTempTexObj
     li r27, 0x1
     bl fn_8000A258
     addi r3, r1, 0x2c

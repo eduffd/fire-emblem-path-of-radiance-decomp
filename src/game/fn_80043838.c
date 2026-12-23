@@ -1,4 +1,6 @@
-extern void* lbl_803672A8;
+#include "game/gx_temp_texture.h"
+
+extern GXTempTexture* lbl_803672A8;
 extern float lbl_80368F30;
 extern unsigned char lbl_80285778[];
 extern unsigned char lbl_8026A660[];
@@ -21,8 +23,8 @@ void fn_80043838(void* arg0, void* arg1, float arg2, float arg3, float arg4, flo
     t = arg4;
     *(float*)((char*)lbl_803672A8 + 0x0) = arg2;
     *(float*)((char*)lbl_803672A8 + 0x4) = arg3;
-    *(float*)((char*)lbl_803672A8 + 0x10) = arg6;
-    *(float*)((char*)lbl_803672A8 + 0x14) = arg7;
+    lbl_803672A8->width = arg6;
+    lbl_803672A8->height = arg7;
     if (v < arg5) {
         t = arg5;
     }
@@ -37,8 +39,8 @@ void fn_80043838(void* arg0, void* arg1, float arg2, float arg3, float arg4, flo
         *(float*)((char*)lbl_803672A8 + 0xc) = *(float*)((char*)lbl_803672A8 + 0xc) * (arg7 / arg6);
     }
     size = GXGetTexBufferSize((int)arg6, (int)arg7, 4, 0, 0);
-    *(void**)((char*)lbl_803672A8 + 0x1c) = fn_800C45B8(-size, lbl_8026A660 + 0x245, 0);
-    DCInvalidateRange(*(void**)((char*)lbl_803672A8 + 0x1c), size);
+    lbl_803672A8->texBuffer = fn_800C45B8(-size, lbl_8026A660 + 0x245, 0);
+    DCInvalidateRange(lbl_803672A8->texBuffer, size);
     if (arg1 == 0) {
         fn_800432D8(arg0);
     } else {

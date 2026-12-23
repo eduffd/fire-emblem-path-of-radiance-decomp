@@ -57,7 +57,7 @@ extern void fn_8005B010(...);
 extern void fn_8006DDDC(...);
 extern void fn_8006DFD8(...);
 extern void fn_8006E478(...);
-extern void fn_8009E870(...);
+extern void GXMetricSampleFrame(...);
 extern void fn_800C4588(...);
 extern void fn_800C4638(...);
 extern void fn_800C50FC(...);
@@ -743,7 +743,7 @@ asm void fn_8006DFD8(...) {
     cmpwi r25, 0x0
     beq L6e034
     L6e3d4:
-    bl fn_8009E870
+    bl GXMetricSampleFrame
     bl VIGetRetraceCount
     lwz r0, lbl_803682A0(r0)
     cmplw r0, r3
@@ -956,7 +956,7 @@ asm void fn_8006E660(...) {
     li r4, 0x1
     bl GXCopyDisp
     bl GXDrawDone
-    bl fn_8009E870
+    bl GXMetricSampleFrame
     bl VIGetRetraceCount
     lwz r0, lbl_803682A0(r0)
     cmplw r0, r3
