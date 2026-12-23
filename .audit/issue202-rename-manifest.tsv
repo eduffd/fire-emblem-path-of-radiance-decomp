@@ -32,3 +32,5 @@ wave	kind	old	new	evidence
 7	file	src/game/monster_800EA418_band.c	src/game/card_write_save_file.c	src/game/monster_800EA418_band.c holds only fn_800EA418 after the symbol rename; the new path matches CARDWriteSaveFile
 7	file	src/game/gutil_8005B8AC.c	src/game/dvd_load_directory.c	src/game/gutil_8005B8AC.c holds only fn_8005B918 after the symbol rename; the new path matches DVDLoadDirectory
 7	file	src/game/fn_80043838.c	src/game/gx_setup_temp_texture.c	src/game/fn_80043838.c holds only fn_80043838 after the symbol rename; the new path matches GXSetupTempTexture
+8	symbol	fn_80037E88	CopyUnitState	src/game/fn_80037E88.c:5-89 copies the Unit block at 0x180..0x236 including Pair copies and the two four-entry 0x1cc/0x1ec loops; callers src/game/monster_801A94B0.c:639,660 copy battle unit state; include/game/monster_800AD24C.h defines Unit stride 0x280; build/GFEE01/asm/game/fn_80037E88.s:9-106 confirms the fn_8001C4FC calls
+8	file	src/game/fn_80037E88.c	src/game/copy_unit_state.c	src/game/fn_80037E88.c holds only fn_80037E88 after the symbol rename; the new path matches CopyUnitState

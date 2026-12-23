@@ -888,7 +888,7 @@ fn_80037DC0	.text	0x80037DC0	0xAC	exact	high	fn_80037C20	.text	0x80037C20	0xAC	g
 fn_80037E6C	.text	0x80037E6C	0x88	exact	high	fn_80037CCC	.text	0x80037CCC	0x88	game/fn_80037CCC.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
 fn_80037EF4	.text	0x80037EF4	0xAC	exact	high	fn_80037D54	.text	0x80037D54	0xAC	game/btlanm_80037D54.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
 fn_80037FA0	.text	0x80037FA0	0x88	exact	high	fn_80037E00	.text	0x80037E00	0x88	game/fn_80037E00.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
-fn_80038028	.text	0x80038028	0x2A0	shape	high	fn_80037E88	.text	0x80037E88	0x2A0	game/fn_80037E88.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
+fn_80038028	.text	0x80038028	0x2A0	shape	high	CopyUnitState	.text	0x80037E88	0x2A0	game/copy_unit_state.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800382C8	.text	0x800382C8	0x44	exact	high	fn_80038128	.text	0x80038128	0x44	game/btlanm_80037E88.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
 fn_8003830C	.text	0x8003830C	0x80	shape	high	fn_8003816C	.text	0x8003816C	0x80	game/fn_8003816C.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_8003838C	.text	0x8003838C	0x384	exact	high	fn_800381EC	.text	0x800381EC	0x384	game/btlanm_800381EC.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none

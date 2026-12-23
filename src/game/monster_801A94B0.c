@@ -10,7 +10,7 @@ extern void fn_80037BBC(...);
 extern void fn_80037BD0(...);
 extern void fn_80037C20(...);
 extern void fn_80037E00(...);
-extern void fn_80037E88(...);
+extern void CopyUnitState(...);
 extern void fn_800381EC(...);
 extern void fn_8003B6F0(...);
 extern void fn_80050E14(...);
@@ -636,7 +636,7 @@ asm void fn_801A9CB8(...) {
     mr r31, r4
     stw r30, 0x8(r1)
     mr r30, r3
-    bl fn_80037E88
+    bl CopyUnitState
     stw r31, 0x280(r30)
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -657,7 +657,7 @@ asm void fn_801A9CF4(...) {
     mr r30, r3
     cmplw r31, r30
     beq L_801A9E9C
-    bl fn_80037E88
+    bl CopyUnitState
     lwz r0, 0x280(r31)
     addi r3, r30, 0x284
     addi r4, r31, 0x284
