@@ -14,7 +14,7 @@ extern void fn_8004FE98(...);
 extern void fn_800504FC(...);
 extern void fn_800506E0(...);
 extern void fn_800508C4(...);
-extern void fn_80052B30(...);
+extern void GetColorTableEntry(...);
 extern void fn_800558D8(...);
 extern void fn_80059208(...);
 extern void fn_80059F64(...);
@@ -575,7 +575,7 @@ asm void fn_80185F40(...) {
     stw r30, 0x30(r3)
     li r3, 0x0
     stw r0, 0x3c(r31)
-    bl fn_80052B30
+    bl GetColorTableEntry
     stw r3, 0x8(r1)
     mr r3, r29
     lbz r4, 0x8(r1)

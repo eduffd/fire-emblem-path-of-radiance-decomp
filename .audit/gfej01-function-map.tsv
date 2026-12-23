@@ -1160,7 +1160,7 @@ fn_80050220	.text	0x80050220	0x3C4	shape	medium	fn_80050F64	.text	0x80050F64	0x3
 fn_800505E4	.text	0x800505E4	0x210	shape	high	fn_80051328	.text	0x80051328	0x210	game/btlanm_80050BCC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800507F4	.text	0x800507F4	0x2C	exact	high	fn_80051538	.text	0x80051538	0x2C	game/fn_80051538.c	1.0000	match	align: sim=1.0000; call_sig=match
 fn_80050820	.text	0x80050820	0x15CC	shape	high	fn_80051564	.text	0x80051564	0x15CC	game/btlanm_80051564.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_80051DEC	.text	0x80051DEC	0x14	shape	high	fn_80052B30	.text	0x80052B30	0x14	game/fn_80052B30.c	1.0000	none	align: sim=1.0000; call_sig=none
+fn_80051DEC	.text	0x80051DEC	0x14	shape	high	GetColorTableEntry	.text	0x80052B30	0x14	game/get_color_table_entry.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_80051E00	.text	0x80051E00	0x10	exact	high	fn_80052B44	.text	0x80052B44	0x10	game/fn_80052B44.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_80051E10	.text	0x80051E10	0x154	shape	high	fn_80052B54	.text	0x80052B54	0x154	game/btlanm_80052B54.c	1.0000	match	align: sim=1.0000; call_sig=match
 fn_80051F64	.text	0x80051F64	0x214	shape	high	fn_80052CA8	.text	0x80052CA8	0x214	game/btlanm_80052B54.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
@@ -2862,7 +2862,7 @@ fn_800ACDA8	.text	0x800ACDA8	0x11C	shape	high	fn_800AEA74	.text	0x800AEA74	0x11C
 fn_800ACEC4	.text	0x800ACEC4	0x130	shape	high	fn_800AEB90	.text	0x800AEB90	0x130	game/monster_800AEB90_p1.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800ACFF4	.text	0x800ACFF4	0x3F4	shape	high	fn_800AECC0	.text	0x800AECC0	0x3F4	game/monster_800AEB90.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AD3E8	.text	0x800AD3E8	0x650	shape	medium	fn_800AF0B4	.text	0x800AF0B4	0x650	game/monster_800AEB90.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
-fn_800ADA38	.text	0x800ADA38	0x18	shape	high	fn_800AF704	.text	0x800AF704	0x18	game/fn_800AF704.c	1.0000	none	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=none
+fn_800ADA38	.text	0x800ADA38	0x18	shape	high	GetVoiceRecordFlags	.text	0x800AF704	0x18	game/get_voice_record_flags.c	1.0000	none	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=none
 fn_800ADA50	.text	0x800ADA50	0xD4	shape	medium	QueueVoiceRecord	.text	0x800AF71C	0xD4	game/queue_voice_record.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
 fn_800ADB24	.text	0x800ADB24	0x17C	shape	medium	fn_800AF7F0	.text	0x800AF7F0	0x17C	game/monster_800AF71C.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
 fn_800ADCA0	.text	0x800ADCA0	0x190	shape	medium	fn_800AF96C	.text	0x800AF96C	0x190	game/monster_800AF71C.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
@@ -2878,7 +2878,7 @@ fn_800AF628	.text	0x800AF628	0x10C	shape	high	fn_800B125C	.text	0x800B125C	0x10C
 fn_800AF734	.text	0x800AF734	0x384	shape	high	fn_800B1368	.text	0x800B1368	0x384	game/monster_800B0AEC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AFAB8	.text	0x800AFAB8	0x34	exact	high	fn_800B16EC	.text	0x800B16EC	0x34	game/fn_800B16EC.c	1.0000	match	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=match
 fn_800AFAEC	.text	0x800AFAEC	0x404	shape	medium	fn_800B1720	.text	0x800B1720	0x404	game/monster_800B1720.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
-fn_800AFEF0	.text	0x800AFEF0	0x5C	shape	medium	fn_800B1B24	.text	0x800B1B24	0x5C	game/fn_800B1B24.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
+fn_800AFEF0	.text	0x800AFEF0	0x5C	shape	medium	ProbeVoiceRecord	.text	0x800B1B24	0x5C	game/probe_voice_record.c	1.0000	differ	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=differ
 fn_800AFF4C	.text	0x800AFF4C	0x7C	shape	high	fn_800B1B80	.text	0x800B1B80	0x7C	game/fn_800B1B80.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AFFC8	.text	0x800AFFC8	0x58	shape	high	fn_800B1BFC	.text	0x800B1BFC	0x58	game/fn_800B1BFC.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800B0020	.text	0x800B0020	0x5C	shape	high	fn_800B1C54	.text	0x800B1C54	0x5C	game/fn_800B1C54.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match

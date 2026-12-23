@@ -27,7 +27,7 @@ struct bandCB {
     char tail[4];
 };
 
-extern struct bandR fn_80052B30(int);
+extern struct bandR GetColorTableEntry(int);
 
 void fn_80185564(void* arg0) {
     struct bandCB c;
@@ -50,7 +50,7 @@ void fn_80185564(void* arg0) {
     h = fn_8000CA64(lbl_80295AE8, arg0);
     *(void**)((char*)h + 0x30) = p;
     *(int*)((char*)h + 0x3C) = q;
-    res = fn_80052B30(0);
+    res = GetColorTableEntry(0);
     *(unsigned char*)((char*)h + 0x38) = res.b[0];
     *(unsigned char*)((char*)h + 0x39) = res.b[1];
     *(unsigned char*)((char*)h + 0x3A) = res.b[2];

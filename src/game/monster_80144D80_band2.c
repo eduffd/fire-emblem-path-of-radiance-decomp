@@ -1,6 +1,6 @@
 /* Band of game/monster_80149824.s: .text 0x801498C8-0x80149A18 (7 functions). */
 
-extern unsigned int fn_800AF704();
+extern unsigned int GetVoiceRecordFlags();
 extern int fn_800AFE0C();
 extern int fn_800AFCFC();
 extern int fn_800AFC54();
@@ -20,11 +20,11 @@ int fn_80149918(void* arg0) {
 }
 
 int fn_80149940(void* arg0) {
-    return fn_800AF704((int)*(signed char*)((char*)arg0 + 0x4)) != 0;
+    return GetVoiceRecordFlags((int)*(signed char*)((char*)arg0 + 0x4)) != 0;
 }
 
 int fn_80149974(void* arg0) {
-    return (fn_800AF704((int)*(signed char*)((char*)arg0 + 0x4)) >> 1) & 1;
+    return (GetVoiceRecordFlags((int)*(signed char*)((char*)arg0 + 0x4)) >> 1) & 1;
 }
 
 int fn_801499A0(void) {

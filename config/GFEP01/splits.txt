@@ -1412,7 +1412,7 @@ game/fn_80051538.c:
 game/btlanm_80051564.c:
 	.text       start:0x800516EC end:0x80052CB8
 
-game/fn_80052B30.c:
+game/get_color_table_entry.c:
 	.text       start:0x80052CB8 end:0x80052CCC
 
 game/fn_80052B44.c:
@@ -2942,7 +2942,7 @@ gfep01/auto/auto_03_800AF0D0_text.c:
 game/monster_800AEB90.c:
 	.text       start:0x800AF200 end:0x800AFC44
 
-game/fn_800AF704.c:
+game/get_voice_record_flags.c:
 	.text       start:0x800AFC44 end:0x800AFC5C
 
 game/queue_voice_record.c:
@@ -2963,7 +2963,7 @@ game/fn_800B16EC.c:
 game/monster_800B1720.c:
 	.text       start:0x800B1C60 end:0x800B2064
 
-game/fn_800B1B24.c:
+game/probe_voice_record.c:
 	.text       start:0x800B2064 end:0x800B20C0
 
 game/fn_800B1B80.c:
