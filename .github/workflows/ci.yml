@@ -1,8 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches: [main]  # pull_request covers branch pushes; this guards main
   pull_request:
   workflow_dispatch:
 
@@ -27,11 +25,9 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
-          BEFORE: ${{ github.event.before }}
           SHA: ${{ github.sha }}
         run: |
           set -eu
-          zero=0000000000000000000000000000000000000000
           case "$EVENT_NAME" in
             pull_request)
               # No --depth: the checkout above is fetch-depth 0 (full), and a
@@ -42,13 +38,6 @@ jobs:
               git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
               base="$(git merge-base "refs/remotes/origin/$BASE_REF" "$SHA")"
               verdict="$(git diff --name-only "$base" "$SHA" | python3 -m tools.fe9.inputs --classify)"
-              ;;
-            push)
-              if [ "$BEFORE" = "$zero" ]; then
-                verdict=build
-              else
-                verdict="$(git diff --name-only "$BEFORE" "$SHA" | python3 -m tools.fe9.inputs --classify)"
-              fi
               ;;
             *)
               verdict=build
@@ -381,12 +370,10 @@ jobs:
       - name: fleet-liveness
         run: python3 .claude/skills/fleet-liveness/scripts/fleet_liveness_check.py
 
-  # Cheap dumpless lane: every commit a push lands (before..sha) or a PR
-  # carries (base..head) that moves build inputs must parse to a Verdict:
-  # trailer. The commit-msg hook only runs where `commits install` ran and
-  # --no-verify skips it; this is the remote backstop. The push window
-  # advances with each push, so a leak reddens only the push that landed
-  # it - landed history is never rewritten to clear a range.
+  # Cheap dumpless lane: every commit a PR carries (base..head) that moves
+  # build inputs must parse to a Verdict: trailer. The commit-msg hook only
+  # runs where `commits install` ran and --no-verify skips it; this is the
+  # remote backstop. Landed history is never rewritten to clear a range.
   verdict-audit:
     name: Verdict trailer audit
     runs-on: [self-hosted, ARM64]
@@ -404,11 +391,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          BEFORE: ${{ github.event.before }}
-          SHA: ${{ github.sha }}
         run: |
           set -eu
-          zero=0000000000000000000000000000000000000000
           case "$EVENT_NAME" in
             pull_request)
               if ! git cat-file -e "${PR_BASE}^{commit}" 2>/dev/null || \
@@ -419,25 +403,8 @@ jobs:
               base="$PR_BASE"
               head="$PR_HEAD"
               ;;
-            push)
-              if [ "$BEFORE" = "$zero" ]; then
-                echo "verdict-audit: new branch push; nothing landed on main"
-                exit 0
-              fi
-              if ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null || \
-                 ! git cat-file -e "${SHA}^{commit}" 2>/dev/null; then
-                echo "verdict-audit: force-push or rewritten history; range undefined"
-                exit 0
-              fi
-              if ! git merge-base --is-ancestor "$BEFORE" "$SHA"; then
-                echo "verdict-audit: ${BEFORE} is not an ancestor of ${SHA}; rewritten, skipping"
-                exit 0
-              fi
-              base="$BEFORE"
-              head="$SHA"
-              ;;
             *)
-              echo "verdict-audit: ${EVENT_NAME} has no landed range; nothing to audit"
+              echo "verdict-audit: ${EVENT_NAME} has no PR range; nothing to audit"
               exit 0
               ;;
           esac

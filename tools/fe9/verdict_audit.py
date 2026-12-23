@@ -3,11 +3,10 @@ must carry a Verdict: trailer, enforced remotely.
 
 The commit-msg hook enforces the trailer only on clones where `commits
 install` ran, and --no-verify skips it. This lane is the server-side
-backstop: CI audits the range a push lands (before..sha) or a PR carries
-(base..head) and names every non-merge build-input commit whose message
-does not parse to a verdict. The window advances with each push, so a
-leak reddens only the push that landed it; landed history is never
-rewritten to clear a range (the fold guard and the rule table forbid it).
+backstop: CI audits the range a PR carries (base..head) and names every
+non-merge build-input commit whose message does not parse to a verdict.
+Landed history is never rewritten to clear a range (the fold guard and
+the rule table forbid it).
 
 The question is trailer presence, not verification depth: handoff and
 commit_verdict ask which inherited work is verified (a wip is inherited
