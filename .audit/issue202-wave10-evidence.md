@@ -114,6 +114,9 @@ references` (`.verify/issue202-wave10-maps-stale-check.txt`). Apply exit
 ## Trail
 
 Manifest `.audit/issue202-rename-manifest.tsv` now has 51 rows (wave 10
-adds 10). Trail `.audit/issue202-rename.tsv`; DECISIONS row records wave
-10 via `cite`. The bulk rename/struct backlog remains open; cross-family
-review status is recorded in the trail and PR comment.
+adds 10). Trail `.audit/issue202-rename.tsv`; DECISIONS row 3180 records
+wave 10 via `cite`; commit `21210394`; PR #229 open. The bulk
+rename/struct backlog remains open. No-comments reviewer findings
+(banner deletions) were rejected open; cross-family trail review is
+BLOCKED because the dispatch requested `strata/glimmer-gsq-rco-iq3_xxs`
+but ran on tensorfold/DeepSeek-V4.1-Flash-TF, the parent family.
