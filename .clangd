@@ -1,0 +1,44 @@
+CompileFlags:
+  CompilationDatabase: .
+  Add:
+    - "-ferror-limit=0"
+    - "-fdeclspec"
+    - "-Wno-c++11-compat-deprecated-writable-strings"
+    - "-Wno-multichar"
+    - "-Wno-c++11-extensions"
+    - "-Wuninitialized"
+    - "-Wsometimes-uninitialized"
+    - "-Wlogical-op-parentheses"
+    - "-Wbitwise-op-parentheses"
+    - "-Wunused-parameter"
+    - "-Wunused-but-set-parameter"
+    - "-Wself-assign"
+    - "-Iinclude"
+    - "-Iinclude/libc"
+Diagnostics:
+  Suppress:
+    - "warn_char_constant_too_large"
+    - "illegal_union_or_anon_struct_member"
+Documentation:
+  CommentFormat: Doxygen
+---
+If:
+  PathMatch: .*\.c
+Diagnostics:
+  Suppress:
+    - "ellipsis_first_param"
+    - "unknown_typename"
+    - "undeclared_var_use"
+    - "undeclared_var_use_suggest"
+---
+If:
+  PathMatch: .*\.inc
+Diagnostics:
+  Suppress:
+    - "pp_invalid_directive"
+    - "expected_either"
+    - "undeclared_var_use"
+    - "undeclared_var_use_suggest"
+    - "bound_member_function"
+    - "typecheck_subscript_value"
+    - "unknown_typename"
