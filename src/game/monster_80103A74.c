@@ -2,7 +2,7 @@
 extern void fn_8000BCA4(...);
 extern void fn_8000C070(...);
 extern void fn_800A8400(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C992C(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -44,7 +44,7 @@ asm void fn_80103A74(...) {
     li r4, 0x0
     bl fn_8000C070
     addi r3, r1, 0xc
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r31
     bl fn_801EAABC
     addi r3, r1, 0xc

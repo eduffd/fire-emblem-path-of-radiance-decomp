@@ -2,7 +2,7 @@
    One virtual call through the vptr at obj+0x10 with the unadjusted this
    (row-1321/1513 recipe); the returned object receives a float/int pair. */
 
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 
 extern char lbl_80272230[];
 
@@ -35,7 +35,7 @@ public:
 };
 
 extern "C" void fn_800E7C94(Mon* arg0, void* arg1, float arg2, int arg3) {
-    void* obj = arg0->v2(lbl_80272230 + 0x6, fn_800C93EC(arg1));
+    void* obj = arg0->v2(lbl_80272230 + 0x6, GetStringData(arg1));
     if (obj != 0) {
         *(float*)((char*)obj + 0x70) = arg2;
         *(int*)((char*)obj + 0x74) = arg3;

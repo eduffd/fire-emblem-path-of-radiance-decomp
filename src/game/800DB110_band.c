@@ -1,8 +1,8 @@
 extern void fn_800056CC(const char* fmt, ...);
 extern void* fn_800675E0(void);
-extern void* fn_800C42D8(int size);
+extern void* HeapAlloc(int size);
 extern void* fn_800D9B10(void* arg0);
-extern void fn_8000CAA0(void* arg0, void* arg1);
+extern void CreateProcChild(void* arg0, void* arg1);
 extern void fn_800C9A60(void* arg0, int arg1);
 extern void fn_800E45EC(void* arg0, int arg1);
 extern void fn_800C428C(void* arg0);
@@ -19,12 +19,12 @@ void fn_800DB110(void* arg0) {
     lbl_80367878 = 1;
     p = (unsigned char*)fn_800675E0();
     *p = 0;
-    obj = fn_800C42D8(0x90);
+    obj = HeapAlloc(0x90);
     if (obj != 0) {
         obj = fn_800D9B10(obj);
     }
     lbl_803678B8 = obj;
-    fn_8000CAA0(lbl_8028DDF8, arg0);
+    CreateProcChild(lbl_8028DDF8, arg0);
 }
 
 void* fn_800DB18C(void* arg0, short arg1) {

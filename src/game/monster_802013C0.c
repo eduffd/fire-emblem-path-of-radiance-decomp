@@ -1,7 +1,7 @@
 
 extern unsigned int OSGetEuRgb60Mode(void);
 extern void fn_80024398(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8013CE10(...);
 extern void fn_8013CE7C(...);
 extern void fn_8013CED0(...);
@@ -59,7 +59,7 @@ asm void fn_802013C0(...) {
     stw r5, 0x4(r4)
     stb r7, 0x8(r4)
     stb r0, 0x9(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq L14E4
     lis r4, lbl_8029B798@ha

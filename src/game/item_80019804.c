@@ -1,6 +1,6 @@
 
 extern void fn_8000A274(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern unsigned char jumptable_80284258[];
 extern unsigned char lbl_802682F8[];
 extern unsigned char lbl_80268330[];
@@ -225,7 +225,7 @@ asm void fn_800199F8(...) {
     li r4, 0x64
     addi r3, r3, 0x18c
     stfs f0, 0x4(r31)
-    bl fn_801475FC
+    bl StartSoundEffect
     L19AD8:
     rlwinm. r0, r30, 0, 2, 2
     beq L19B10
@@ -240,7 +240,7 @@ asm void fn_800199F8(...) {
     fsubs f0, f1, f0
     addi r3, r3, 0x18c
     stfs f0, 0x4(r31)
-    bl fn_801475FC
+    bl StartSoundEffect
     L19B10:
     lfs f1, 0x4(r31)
     lfs f0, lbl_80368CF8(r0)

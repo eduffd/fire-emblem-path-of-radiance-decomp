@@ -3,13 +3,13 @@
    instruction stream modulo addresses): buf-init clone family shape -
    fn_8013BC10(0,0) + sth 0x178@0x8 + sth 0x3C@0xA + stb 1@0x24 +
    fn_80024398(buf, self, 0), then (self->0x68)->0x4C loaded before the
-   fn_8013FF94(self, -0x1000, 0) call and cmplwi-guarded into
-   fn_801658DC(res, p). */
+   FindWorkValue(self, -0x1000, 0) call and cmplwi-guarded into
+   SetObjectText(res, p). */
 
 extern void* fn_8013BC10(const char*, const char*);
 extern void fn_80024398(void*, void*, int);
-extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
-extern void fn_801658DC(unsigned int, void*);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
+extern void SetObjectText(unsigned int, void*);
 
 void fn_80191C7C(void* self) {
     char* buf;
@@ -22,8 +22,8 @@ void fn_80191C7C(void* self) {
     *(char*)(buf + 0x24) = 1;
     fn_80024398(buf, self, 0);
     p = *(void**)((char*)*(void**)((char*)self + 0x68) + 0x4C);
-    res = fn_8013FF94(self, -0x1000, 0);
+    res = FindWorkValue(self, -0x1000, 0);
     if (res != 0) {
-        fn_801658DC(res, p);
+        SetObjectText(res, p);
     }
 }

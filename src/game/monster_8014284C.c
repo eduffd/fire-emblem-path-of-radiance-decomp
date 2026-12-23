@@ -2,10 +2,10 @@
 extern void fn_80009B80(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_8001019C(...);
 extern void fn_800102BC(...);
@@ -21,7 +21,7 @@ extern void fn_8008BF68(...);
 extern void fn_8013ED84(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8015DE0C(...);
 extern void fn_8022C518(...);
 
@@ -245,7 +245,7 @@ asm void fn_801429E0(...) {
     li r4, 0x64
     addi r3, r3, lbl_80276B3C@l
     addi r3, r3, 0x1d
-    bl fn_801475FC
+    bl StartSoundEffect
     b L42bc0
     L42b30:
     lis r5, 0x400
@@ -285,7 +285,7 @@ asm void fn_801429E0(...) {
     li r4, 0x64
     addi r3, r3, lbl_80276B3C@l
     addi r3, r3, 0x1d
-    bl fn_801475FC
+    bl StartSoundEffect
     L42bc0:
     lfs f0, 0x84(r30)
     lha r0, 0x4e(r31)
@@ -420,10 +420,10 @@ asm void fn_80142C00(...) {
     bne L42d98
     li r30, 0x1
     L42d98:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A76C(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lfs f1, lbl_8036A758(r0)
     li r3, -0x1
     bl fn_800102BC
@@ -435,10 +435,10 @@ asm void fn_80142C00(...) {
     mr r5, r30
     add r4, r0, r4
     bl fn_8008BF68
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A758(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     mr r3, r25
     lha r6, 0x12(r25)
     lwz r12, 0x0(r25)
@@ -464,10 +464,10 @@ asm void fn_80142C00(...) {
     lwz r12, 0x14(r12)
     mtctr r12
     bctrl
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A770(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lha r5, 0x4e(r29)
     li r3, -0x1
     lha r4, 0x7a(r25)
@@ -482,19 +482,19 @@ asm void fn_80142C00(...) {
     subfic r0, r3, 0x20
     srawi r0, r0, 1
     extsh r26, r0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x40
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     extsh r3, r31
     add r4, r25, r26
     li r5, 0x0
     bl fn_8008BF68
     L42eac:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lmw r25, 0x34(r1)
     lwz r0, 0x54(r1)
     mtlr r0
@@ -553,14 +553,14 @@ asm void fn_80142ED0(...) {
     add r27, r29, r27
     lwz r0, 0x0(r27)
     extsh r31, r0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lis r3, fn_8013F920@ha
     addi r4, r29, 0x114
     addi r3, r3, fn_8013F920@l
     bl fn_80009BC0
     lfs f1, lbl_8036A770(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lfs f1, 0x84(r29)
     lfs f2, lbl_8036A75C(r0)
     fctiwz f0, f1
@@ -738,11 +738,11 @@ asm void fn_80142ED0(...) {
     subf r0, r3, r21
     srawi r0, r0, 1
     extsh r20, r0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lha r0, 0x8c(r29)
     mr r4, r23
     mr r6, r19
@@ -810,10 +810,10 @@ asm void fn_80142ED0(...) {
     srwi r0, r0, 31
     or r0, r3, r0
     sth r0, 0x46(r23)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A748(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lwz r0, 0x11c(r29)
     cmpwi r0, 0x2
     bne L43360
@@ -830,9 +830,9 @@ asm void fn_80142ED0(...) {
     mr r3, r23
     bl fn_8007B990
     L4337c:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     bl fn_80009B98
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lha r4, 0x4e(r26)
     extsh r0, r28
     lwz r6, 0x48(r29)

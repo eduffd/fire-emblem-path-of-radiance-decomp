@@ -75,7 +75,7 @@
  *     - v1 named-local read-first (`var = lbl_80367110;` before the A58=0
  *       store, `lbl_80367110 = var & ~0x2;`) — coalesces, r0 again
  *     - v2/v3 counter init hoisted above the early-out call — REGRESSES:
- *       li r29,0 schedules before the bl fn_8000C0C0, layout shifts, 10 diffs
+ *       li r29,0 schedules before the bl FindProcInstance, layout shifts, 10 diffs
  *     - v4 comma walker-first (`for (p = tbl, i = 0; ...)`) — 15 raw diffs
  *     - v5 named zero variable per loop (`z = 0` in the comma, `p[13] = z`)
  *       — z coalesces away, loop zero stays li r30,0, wall C unchanged
@@ -99,7 +99,7 @@
  *
  * Layout facts carried over from src/game/monster_8011DCDC_nearmiss.c:
  *   lbl_80367A5C is void*, lbl_80367110 is s32, lbl_80367A58 is unsigned short.
- *   The fn_8000C0C0 node: pad00[0x30], s32 f30@0x30, void* f34[4]@0x34,
+ *   The FindProcInstance node: pad00[0x30], s32 f30@0x30, void* f34[4]@0x34,
  *   u8 pad44[4]@0x44, void* f48[4]@0x48, void* f58@0x58, u8 pad5C[7],
  *   u8 f63@0x63, u8 pad64[4], s16 f68@0x68.
  *   So loop 1 walks p[13] (@0x34) and loop 2 walks p[18] (@0x48).
@@ -110,11 +110,11 @@ extern void* lbl_80367A5C;
 extern unsigned short lbl_80367A58;
 extern unsigned long lbl_80367110;
 
-extern void* fn_8000C0C0(void* arg0);
+extern void* FindProcInstance(void* arg0);
 extern void fn_80122C84(void* arg0);
 extern void fn_8007AD6C(void* arg0);
 extern void fn_80109020(void* arg0);
-extern void fn_8000C60C(void* arg0);
+extern void DestroyProcInstance(void* arg0);
 extern void fn_80120F0C(void);
 extern void fn_800AA208(void);
 
@@ -123,7 +123,7 @@ void fn_8011D4C8(void) {
     int i;
     void** tbl;
 
-    tbl = (void**)fn_8000C0C0(lbl_8028FE50);
+    tbl = (void**)FindProcInstance(lbl_8028FE50);
     if (tbl == 0) {
         return;
     }
@@ -145,7 +145,7 @@ void fn_8011D4C8(void) {
         lbl_80367A5C = 0;
     }
     if (tbl[22] != 0) {
-        fn_8000C60C(tbl[22]);
+        DestroyProcInstance(tbl[22]);
         tbl[22] = 0;
     }
     fn_80120F0C();
@@ -155,5 +155,5 @@ void fn_8011D4C8(void) {
     }
     lbl_80367A58 = 0;
     lbl_80367110 &= ~0x2;
-    fn_8000C60C(tbl);
+    DestroyProcInstance(tbl);
 }

@@ -1,9 +1,9 @@
 
 extern void atan(...);
-extern void fn_800075D8(...);
+extern void Prim2DCompleteQuad(...);
 extern void fn_8000770C(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern float lbl_80369104;
 extern float lbl_80369108;
 extern float lbl_8036912C;
@@ -34,7 +34,7 @@ asm void fn_8005926C(...) {
     mr r26, r9
     bne L59340
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r7, 0x4330
     xoris r8, r23, 0x8000
     xoris r6, r21, 0x8000
@@ -68,8 +68,8 @@ asm void fn_8005926C(...) {
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
     bl fn_8000770C
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     b L59424
     L59340:
     lis r3, 0x6666
@@ -84,7 +84,7 @@ asm void fn_8005926C(...) {
     b L5941C
     L59368:
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     mulhw r0, r31, r27
     add r3, r23, r28
     stw r29, 0x30(r1)
@@ -121,8 +121,8 @@ asm void fn_8005926C(...) {
     lfd f0, 0x8(r1)
     fsubs f6, f0, f31
     bl fn_8000770C
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     mulhw r0, r31, r27
     subf r28, r26, r28
     srawi r0, r0, 2

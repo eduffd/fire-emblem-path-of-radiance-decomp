@@ -1,19 +1,19 @@
 
-extern void fn_800076AC(...);
-extern void fn_800077D8(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000BF00(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void fn_8000E0E4(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_801DDBA8(...);
 extern unsigned char lbl_80280B58[];
 extern unsigned char lbl_8029B068[];
@@ -37,7 +37,7 @@ asm void fn_801F5544(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_8029B068@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LF5574
     li r0, 0x0
@@ -51,7 +51,7 @@ asm void fn_801F5544(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x77
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x9a
@@ -69,7 +69,7 @@ asm void fn_801F5544(...) {
     LF55CC:
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LF55E8
     li r4, -0x1
@@ -122,7 +122,7 @@ asm void fn_801F5544(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xab
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xbb
@@ -144,7 +144,7 @@ asm void fn_801F5544(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xab
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xc8
@@ -166,7 +166,7 @@ asm void fn_801F5544(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xab
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xd5
@@ -188,7 +188,7 @@ asm void fn_801F5544(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x77
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xe2
@@ -208,7 +208,7 @@ asm void fn_801F5544(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x77
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xf1
@@ -243,7 +243,7 @@ asm void fn_801F5830(...) {
     mr r31, r3
     addi r3, r4, lbl_8029B068@l
     stw r30, 0x18(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     lwz r4, 0x50(r31)
     lbz r30, 0x4a(r3)
     lha r0, 0x0(r4)
@@ -262,35 +262,35 @@ asm void fn_801F5830(...) {
     LF5890:
     clrlwi. r0, r30, 24
     beq LF595C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B8E0(r0)
     lfs f2, lbl_8036B8E4(r0)
     lfs f3, lbl_8036B8E8(r0)
     lfs f4, lbl_8036B8EC(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x10
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_8036B8E8(r0)
     lfs f3, lbl_8036B8F0(r0)
     fmr f2, f1
     lfs f4, lbl_8036B8F4(r0)
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x64
     li r4, 0x64
     li r5, 0x64
     li r6, 0xff
-    bl fn_800076AC
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B8F8(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     clrlwi r3, r30, 24
     lis r0, 0x4330
     mulli r3, r3, 0x3
@@ -303,13 +303,13 @@ asm void fn_801F5830(...) {
     lfs f4, lbl_8036B8F4(r0)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x0
     li r4, 0xff
     li r5, 0x0
     li r6, 0xff
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     b LF59CC
     LF595C:
     lbz r3, 0x54(r31)
@@ -322,7 +322,7 @@ asm void fn_801F5830(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x77
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x9a
@@ -343,7 +343,7 @@ asm void fn_801F5830(...) {
     LF59CC:
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LF59E8
     li r0, 0x0
@@ -379,7 +379,7 @@ asm void fn_801F5A28(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_8029B068@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LF5A58
     li r0, 0x0
@@ -409,7 +409,7 @@ asm void fn_801F5A28(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x111
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r5, 0x50(r31)
     li r0, 0xc8
     mr r3, r31
@@ -445,7 +445,7 @@ asm void fn_801F5AEC(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x5a
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x121
@@ -466,7 +466,7 @@ asm void fn_801F5AEC(...) {
     li r4, 0x64
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x111
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r5, 0x50(r31)
     li r0, 0xc8
     mr r3, r31

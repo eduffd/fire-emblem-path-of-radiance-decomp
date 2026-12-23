@@ -7,7 +7,7 @@ extern void fn_800B49C8(...);
 extern void fn_800B49D0(...);
 extern void fn_800B4A14(...);
 extern void fn_800B4A84(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_80258D74(...);
 extern void fn_80258D94(...);
@@ -87,7 +87,7 @@ asm void fn_800B34B0(...) {
     cmpwi r3, 0x0
     bgt LB35B8
     mr r3, r29
-    bl fn_800C4588
+    bl HeapFree
     li r29, 0x0
     b LB35C0
     LB35B8:
@@ -161,7 +161,7 @@ asm void fn_800B34B0(...) {
     lwz r3, lbl_80367814(r0)
     cmplwi r3, 0x0
     beq LB36B0
-    bl fn_800C4588
+    bl HeapFree
     LB36B0:
     lwz r0, 0xe0(r31)
     li r4, 0x0

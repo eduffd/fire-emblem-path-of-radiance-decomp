@@ -1,17 +1,17 @@
 
 extern void cos(...);
-extern void fn_800075D8(...);
-extern void fn_800076AC(...);
+extern void Prim2DCompleteQuad(...);
+extern void Prim2DSetColor(...);
 extern void fn_8000770C(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
-extern void fn_80009B8C(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8001019C(...);
 extern void fn_80010B78(...);
 extern void fn_8005926C(...);
@@ -157,7 +157,7 @@ asm void fn_8017E8C0(...) {
     fctiwz f0, f0
     stfd f0, 0x18(r1)
     lwz r31, 0x1c(r1)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lis r3, 0x4330
     xoris r4, r25, 0x8000
     xoris r0, r24, 0x8000
@@ -172,16 +172,16 @@ asm void fn_8017E8C0(...) {
     stw r3, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     mr r3, r30
     mr r4, r29
     li r5, 0x21
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     clrlwi r3, r31, 24
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_8036AC30(r0)
     lfs f5, lbl_8036AC60(r0)
     fmr f2, f1
@@ -189,15 +189,15 @@ asm void fn_8017E8C0(...) {
     fmr f3, f1
     fmr f4, f1
     bl fn_8000770C
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     bl fn_80009B28
     L7EB14:
     cmplwi r28, 0x0
     lbz r30, 0x40(r23)
     lwz r31, 0x3c(r23)
     beq L7EC50
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     addi r4, r25, 0x2e
     subi r0, r24, 0xc
     lis r3, 0x4330
@@ -214,13 +214,13 @@ asm void fn_8017E8C0(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     mr r3, r30
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     lfs f1, lbl_8036AC48(r0)
     mr r3, r28
     li r4, -0x1
@@ -235,7 +235,7 @@ asm void fn_8017E8C0(...) {
     extsh r3, r0
     crxor 6, 6, 6
     bl fn_8001019C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     addi r4, r25, 0x2e
     subi r0, r24, 0xc
     lis r3, 0x4330
@@ -252,16 +252,16 @@ asm void fn_8017E8C0(...) {
     stw r3, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     mr r3, r31
     li r4, 0x4
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     mr r3, r30
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0x2
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_8036AC30(r0)
     lfs f5, lbl_8036AC70(r0)
     fmr f2, f1
@@ -269,8 +269,8 @@ asm void fn_8017E8C0(...) {
     fmr f3, f1
     fmr f4, f1
     bl fn_8000770C
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     bl fn_80009B28
     L7EC50:
     addi r3, r25, 0x32
@@ -317,7 +317,7 @@ asm void fn_8017E8C0(...) {
     bl fn_8017EE3C
     lbz r28, 0x40(r23)
     lwz r26, 0x3c(r23)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     addi r4, r25, 0x1f
     addi r0, r24, 0x17
     lis r3, 0x4330
@@ -334,14 +334,14 @@ asm void fn_8017E8C0(...) {
     stw r3, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     mr r3, r26
     li r4, 0x7
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     mr r3, r28
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     mr r10, r27
     li r3, 0x0
     li r4, 0x0
@@ -354,7 +354,7 @@ asm void fn_8017E8C0(...) {
     bl fn_80009B28
     lbz r26, 0x40(r23)
     lwz r23, 0x3c(r23)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lis r3, 0x4330
     xoris r4, r25, 0x8000
     xoris r0, r24, 0x8000
@@ -369,16 +369,16 @@ asm void fn_8017E8C0(...) {
     stw r3, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     mr r3, r23
     mr r4, r29
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     mr r3, r26
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_8036AC30(r0)
     lfs f5, lbl_8036AC60(r0)
     fmr f2, f1
@@ -386,8 +386,8 @@ asm void fn_8017E8C0(...) {
     fmr f3, f1
     fmr f4, f1
     bl fn_8000770C
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     bl fn_80009B28
     L7EE20:
     psq_l f31, 0x78(r1), 0, 0
@@ -428,20 +428,20 @@ asm void fn_8017EE3C(...) {
     L7EE9C:
     cmpwi r7, 0x28
     ble L7EF78
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     fmr f1, f29
     lfs f4, lbl_8036AC48(r0)
     fmr f2, f30
     fmr f3, f31
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     ori r0, r30, 0x1
     mr r3, r31
     clrlwi r5, r0, 16
     li r4, 0x6
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     clrlwi r3, r29, 24
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     lfd f31, lbl_8036AC38(r0)
     li r29, -0x6
     lis r31, 0x4330
@@ -453,7 +453,7 @@ asm void fn_8017EE3C(...) {
     mr r30, r28
     L7EEFC:
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     mulli r3, r30, 0x5
     lfs f1, lbl_8036AC30(r0)
     xoris r4, r29, 0x8000
@@ -475,9 +475,9 @@ asm void fn_8017EE3C(...) {
     li r6, 0xff
     mr r4, r3
     mr r5, r3
-    bl fn_800076AC
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     subi r28, r28, 0x28
     addi r29, r29, 0xe
     L7EF6C:
@@ -485,22 +485,22 @@ asm void fn_8017EE3C(...) {
     bgt L7EEEC
     b L7F010
     L7EF78:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     fmr f1, f29
     lfs f4, lbl_8036AC48(r0)
     fmr f2, f30
     fmr f3, f31
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     ori r0, r30, 0x1
     mr r3, r31
     clrlwi r5, r0, 16
     li r4, 0x5
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     clrlwi r3, r29, 24
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     mulli r3, r28, 0x5
     lfs f1, lbl_8036AC30(r0)
     lis r0, 0x4330
@@ -520,9 +520,9 @@ asm void fn_8017EE3C(...) {
     li r6, 0xff
     mr r4, r3
     mr r5, r3
-    bl fn_800076AC
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     L7F010:
     bl fn_80009B28
     L7F014:

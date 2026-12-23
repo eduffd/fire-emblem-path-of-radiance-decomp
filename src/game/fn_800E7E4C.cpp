@@ -2,7 +2,7 @@
    Same shape as fn_800E7DA4: one virtual call through the vptr at obj+0x10
    with the unadjusted this (row-1321/1513 recipe). */
 
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 
 extern char lbl_80272230[];
 
@@ -35,5 +35,5 @@ public:
 };
 
 extern "C" void fn_800E7E4C(Mon* arg0, void* arg1) {
-    arg0->v2(lbl_80272230 + 0x6, fn_800C93EC(arg1));
+    arg0->v2(lbl_80272230 + 0x6, GetStringData(arg1));
 }

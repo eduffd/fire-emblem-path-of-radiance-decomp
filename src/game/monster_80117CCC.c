@@ -17,14 +17,14 @@ extern void fn_80050C90(...);
 extern void fn_8007D064(...);
 extern void fn_800C08AC(...);
 extern void fn_800C1060(...);
-extern void fn_800C42D8(...);
-extern void fn_800C96F8(...);
+extern void HeapAlloc(...);
+extern void SetString(...);
 extern void fn_80117D80(...);
 extern void fn_8011ACFC(...);
 extern void fn_8012C7C8(...);
 extern void fn_8013FEC0(...);
 extern void fn_8013FED0(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_8014004C(...);
 extern void fn_801400F4(...);
 extern void fn_8014C798(...);
@@ -277,7 +277,7 @@ asm void fn_80117F98(...) {
     lwz r3, 0x44(r30)
     bl fn_8000A420
     li r3, 0x5c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L180d4
     lis r3, lbl_8028FDB0@ha
@@ -352,7 +352,7 @@ asm void fn_80117F98(...) {
     addi r4, r4, lbl_80274508@l
     addi r3, r31, 0x3c
     addi r4, r4, 0x161
-    bl fn_800C96F8
+    bl SetString
     lwz r5, 0x34(r31)
     li r0, 0x1
     mr r3, r30
@@ -364,7 +364,7 @@ asm void fn_80117F98(...) {
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L1814c
     li r0, 0x0
@@ -398,7 +398,7 @@ asm void fn_80118170(...) {
     mr r3, r31
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r4, r3
     beq L181bc
     mr r3, r31

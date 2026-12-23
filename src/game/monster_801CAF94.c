@@ -1,8 +1,8 @@
 
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
 extern void fn_800CB90C(...);
@@ -98,7 +98,7 @@ asm void fn_801CAF94(...) {
     addi r4, r1, 0x14
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x14
     li r4, -0x1
     bl fn_800C9A60
@@ -128,7 +128,7 @@ asm void fn_801CAF94(...) {
     addi r4, r4, lbl_8027DAB0@l
     addi r3, r1, 0x44
     addi r4, r4, 0xcf
-    bl fn_800C96F8
+    bl SetString
     LCB138:
     addi r3, r1, 0x8
     addi r4, r29, 0x54
@@ -139,7 +139,7 @@ asm void fn_801CAF94(...) {
     addi r4, r1, 0x8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
     bl fn_800C9A60
@@ -166,7 +166,7 @@ asm void fn_801CAF94(...) {
     addi r4, r4, lbl_8027DAB0@l
     addi r3, r1, 0x38
     addi r4, r4, 0xd8
-    bl fn_800C96F8
+    bl SetString
     LCB1CC:
     addi r3, r1, 0x44
     addi r4, r1, 0x38
@@ -174,7 +174,7 @@ asm void fn_801CAF94(...) {
     li r6, -0x1
     bl fn_800C99A0
     addi r3, r1, 0x44
-    bl fn_800C93EC
+    bl GetStringData
     lfs f1, lbl_8036B4AC(r0)
     mr r4, r3
     mr r3, r28

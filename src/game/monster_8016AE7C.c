@@ -1,7 +1,7 @@
 
 extern void fn_8000E0E4(...);
 extern void fn_80024398(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern unsigned char lbl_80277BC0[];
 extern unsigned char lbl_802845E8[];
 extern unsigned char lbl_802920E0[];
@@ -48,7 +48,7 @@ asm void fn_8016AE7C(...) {
     stw r3, lbl_803680FC(r0)
     L6AEE4:
     li r3, 0x20
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L6AF70
     lis r5, lbl_802845E8@ha

@@ -1,7 +1,7 @@
 
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_800102BC(...);
 extern void fn_80071D28(...);
@@ -72,10 +72,10 @@ asm void fn_801EC02C(...) {
     lwz r12, 0x7c(r12)
     mtctr r12
     bctrl
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B788(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     mr r3, r28
     lwz r12, 0x4(r28)
     lwz r12, 0x50(r12)
@@ -113,10 +113,10 @@ asm void fn_801EC02C(...) {
     li r8, 0x28
     li r9, 0x1
     bl fn_8008AB7C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B790(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     lwz r30, 0x28(r1)

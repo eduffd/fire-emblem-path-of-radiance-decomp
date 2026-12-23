@@ -47,7 +47,7 @@ extern unsigned char lbl_802CA518[];
 
 extern void fn_8001520C(void*, int);
 extern void fn_80015320(int, void*);
-extern void* fn_80040844(void);
+extern void* GetBMap(void);
 extern void fn_80040854(void);
 extern int fn_80040824(void);
 extern void fn_800AA134(void);
@@ -109,7 +109,7 @@ void* fn_8014C604(void) {
 }
 
 int fn_8014C6B8(void) {
-    fn_80040844();
+    GetBMap();
     fn_80040854();
     return 1;
 }
@@ -126,7 +126,7 @@ void fn_8014C718(void* arg0, void* arg1) {
     if ((unsigned char)fn_80040824() != 0) {
         if (arg1 == 0) {
             fn_800AA134();
-            fn_80040844();
+            GetBMap();
             fn_80040854();
         } else {
             fn_8000CA64(&lbl_80293760, arg1);
@@ -135,13 +135,13 @@ void fn_8014C718(void* arg0, void* arg1) {
 }
 
 void fn_8014C774(void) {
-    fn_80040844();
+    GetBMap();
     fn_80040854();
 }
 
 void fn_8014C798(void) {
     fn_80018EC0();
-    fn_80040844();
+    GetBMap();
     fn_80042558();
 }
 
@@ -159,7 +159,7 @@ void fn_8014C7C0(Obj* obj, char* name) {
     sprintf(buf, (const char*)&lbl_80277060[0x155], name);
     fn_800408A8(0);
     fn_8004084C();
-    fn_80041514(fn_80040844(), buf);
+    fn_80041514(GetBMap(), buf);
     fn_80023D14(&lbl_802CA518);
     fn_800AA15C();
     fn_800056CC((const char*)&lbl_80277060[0x15e], name);

@@ -23,7 +23,7 @@ extern void fn_800213D0(...);
 extern void fn_80022FD8(...);
 extern void fn_8002300C(...);
 extern void fn_80023068(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80043F9C(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
@@ -31,13 +31,13 @@ extern void fn_80060060(...);
 extern void fn_800606BC(...);
 extern void fn_80066D00(...);
 extern void fn_80067FDC(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_800F1494(...);
 extern void fn_80201FC4(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void fn_80202640(...);
 extern void fn_802033AC(...);
@@ -84,7 +84,7 @@ asm void fn_800F0C54(...) {
     lwz r3, lbl_803674F0(r0)
     addi r4, r1, 0x8
     li r5, 0x0
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     bl GXClearVtxDesc
     li r3, 0x9
     li r4, 0x1
@@ -151,11 +151,11 @@ asm void fn_800F0C54(...) {
     addi r3, r1, 0x28
     lfs f3, lbl_8036A02C(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x28
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x28
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -1027,8 +1027,8 @@ asm void fn_800F18A4(...) {
     lfs f1, lbl_8036A034(r0)
     addi r3, r1, 0x78
     li r4, 0x58
-    bl fn_80202300
-    bl fn_80040844
+    bl BuildAxisRotationMatrix
+    bl GetBMap
     lfs f29, lbl_8036A038(r0)
     mr r23, r3
     lfs f30, lbl_8036A03C(r0)
@@ -1085,28 +1085,28 @@ asm void fn_800F18A4(...) {
     fsubs f0, f0, f31
     fmuls f0, f30, f0
     fmuls f1, f29, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     fmr f1, f26
     addi r3, r1, 0xa8
     fmr f2, f27
     fmr f3, f28
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x78
     addi r4, r1, 0x48
     addi r5, r1, 0x18
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x18
     addi r3, r1, 0x108
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x18
     addi r3, r1, 0xd8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0xa8
     addi r4, r1, 0x18
     addi r5, r29, 0x18
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r0, 0x8(r29)
     addi r3, r29, 0x18
     addi r4, r29, 0x338

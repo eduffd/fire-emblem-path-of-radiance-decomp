@@ -3,11 +3,11 @@
    fn_80183AB4(self, 4, -1, -1, p)): the lbl_80367110 bit-0 guard
    (clrlwi. 31), the lbl_802B14E4[(arg0&0xFF)-1] self-lookup behind
    the 0x188 guard, the fn_80127C48/fn_800C0658 lazy init under
-   fn_8000C0C0(lbl_80296FA8), tail fn_80183B24(entry, p), return 1. */
+   FindProcInstance(lbl_80296FA8), tail fn_80183B24(entry, p), return 1. */
 
 extern int lbl_80367110;
 extern unsigned char lbl_80296FA8[];
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
@@ -41,7 +41,7 @@ int fn_801A094C(int arg0) {
     if (entry == 0 || entry->field188 == 0) {
         return 0;
     }
-    p = fn_8000C0C0(lbl_80296FA8);
+    p = FindProcInstance(lbl_80296FA8);
     p = p != 0 ? p : initp();
     fn_80183B24(entry, p);
     return 1;

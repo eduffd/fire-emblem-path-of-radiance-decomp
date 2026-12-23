@@ -38,11 +38,11 @@ extern int fn_8005A310(unsigned int*, int, int);
 extern void fn_8001E5D0(int, int);
 extern int fn_800102BC(int, float);
 extern void fn_8005AC24(void*, int, int, int);
-extern void fn_8000A258(void);
-extern void fn_8000A248(void);
-extern void fn_8000A174(int, int);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DSetTextureObject(int, int);
 extern void fn_8001019C(int, int, int, ...);
-extern void fn_80009C0C(float);
+extern void Prim2DAddStateDepth(float);
 extern signed char fn_8003A398(void*);
 extern signed char fn_8003A1E0(void*);
 extern signed char fn_8003A5B4(void*);
@@ -54,9 +54,9 @@ void fn_80137024(Mon* self, void* arg) {
     ((TVirt1)self->vtbl[4])(self);
     fn_801546B0(0, 0, self->fE - self->fA, self->f10 - self->fC, 0x10);
     ((TVirt2)self->vtbl[5])(self, arg);
-    fn_8000A258();
-    fn_80009C0C(lbl_8036A61C);
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036A61C);
+    Prim2DEndStateSetup();
 
     idx = 0;
     for (i = 0; i < 8; i++) {
@@ -86,16 +86,16 @@ void fn_80137024(Mon* self, void* arg) {
         }
         x = fn_800102BC(-1, lbl_8036A620);
         fn_8005AC24(lbl_802F0308, t0, t1 + ((x - 0x18) >> 1), flag);
-        fn_8000A258();
-        fn_8000A174(0, (int)((self->f34 | 3) & 0xFFFF));
-        fn_8000A248();
+        Prim2DBeginStateSetup();
+        Prim2DSetTextureObject(0, (int)((self->f34 | 3) & 0xFFFF));
+        Prim2DEndStateSetup();
         fn_8001019C(t0 + 0x20, t1, 2, rec);
         idx = idx + 1;
     }
 
-    fn_8000A258();
-    fn_8000A174(0, (int)((self->f34 | 3) & 0xFFFF));
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DSetTextureObject(0, (int)((self->f34 | 3) & 0xFFFF));
+    Prim2DEndStateSetup();
     fn_8001019C(0xE0, 0x12, 2, &lbl_802767E0[0x44], fn_8003A398(self->f3C));
     fn_8001019C(0xE0, 0x34, 2, &lbl_802767E0[0x44], fn_8003A1E0(self->f3C));
     fn_8001019C(0xE0, 0x54, 2, &lbl_802767E0[0x44], fn_8003A5B4(self->f3C));

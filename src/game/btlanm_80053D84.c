@@ -10,7 +10,7 @@ extern void fn_800536E4(void*, void*);
 extern void fn_80055D9C(void*);
 extern void fn_80059138(void*, void*, int, int);
 extern void fn_8005C7C8(char*);
-extern void fn_800C4588(void*);
+extern void HeapFree(void*);
 extern void fn_800616A0(void*);
 extern int sprintf(char*, const char*, ...);
 
@@ -45,7 +45,7 @@ void fn_80053D98(void* arg) {
             sprintf(buf, lbl_8026AC0C + 0x120, lbl_8026AC0C + 0x129, *(int*)*(void**)((char*)sub + 0x2c));
             fn_8005C7C8(buf);
         }
-        fn_800C4588(sub);
+        HeapFree(sub);
     } else {
         fn_80059138(fn_80053E9C, sub, 1, 2);
     }
@@ -58,7 +58,7 @@ void fn_80053E9C(void* arg) {
         sprintf(buf, lbl_8026AC0C + 0x120, lbl_8026AC0C + 0x129, *(int*)*(void**)((char*)arg + 0x2c));
         fn_8005C7C8(buf);
     }
-    fn_800C4588(arg);
+    HeapFree(arg);
 }
 
 struct BtlAnmFind {

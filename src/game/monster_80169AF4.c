@@ -4,7 +4,7 @@ extern void fn_8000A420(...);
 extern void fn_8000A430(...);
 extern void fn_8000BD98(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void fn_8000C5B8(...);
 extern void fn_8000E0E4(...);
@@ -14,8 +14,8 @@ extern void fn_8003FCCC(...);
 extern void fn_8005BA10(...);
 extern void fn_8005C8B4(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
-extern void fn_800C96F8(...);
+extern void HeapAlloc(...);
+extern void SetString(...);
 extern void fn_80109020(...);
 extern void fn_801090C0(...);
 extern void fn_80109180(...);
@@ -25,7 +25,7 @@ extern void fn_8013E2C8(...);
 extern void fn_8013E300(...);
 extern void fn_8013FEC0(...);
 extern void fn_8013FED0(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_801400F4(...);
 extern void fn_80140304(...);
 extern void fn_801403F0(...);
@@ -36,7 +36,7 @@ extern void fn_80161FB8(...);
 extern void fn_80162018(...);
 extern void fn_80162054(...);
 extern void fn_801620AC(...);
-extern void fn_801658DC(...);
+extern void SetObjectText(...);
 extern void fn_80169948(...);
 extern void fn_8016E92C(...);
 extern void fn_8016E9DC(...);
@@ -393,13 +393,13 @@ asm void fn_80169EB4(...) {
     mr r3, r31
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L69f1c
     lis r4, lbl_80277BC0@ha
     addi r4, r4, lbl_80277BC0@l
     addi r4, r4, 0xdd
-    bl fn_801658DC
+    bl SetObjectText
     L69f1c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -434,13 +434,13 @@ asm void fn_80169F30(...) {
     mr r3, r31
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L69fa4
     lis r4, lbl_80277BC0@ha
     addi r4, r4, lbl_80277BC0@l
     addi r4, r4, 0xf0
-    bl fn_801658DC
+    bl SetObjectText
     L69fa4:
     mr r3, r31
     bl fn_8000C188
@@ -632,7 +632,7 @@ asm void fn_8016A1BC(...) {
     bl fn_80109A54
     L6a21c:
     li r3, 0x5c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L6a314
     lis r3, lbl_8028FDB0@ha
@@ -707,7 +707,7 @@ asm void fn_8016A1BC(...) {
     addi r4, r4, lbl_80277BC0@l
     addi r3, r31, 0x3c
     addi r4, r4, 0x13f
-    bl fn_800C96F8
+    bl SetString
     lwz r5, 0x34(r31)
     li r0, 0x1
     mr r3, r30
@@ -719,13 +719,13 @@ asm void fn_8016A1BC(...) {
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L6a394
     lis r4, lbl_80277BC0@ha
     addi r4, r4, lbl_80277BC0@l
     addi r4, r4, 0xf0
-    bl fn_801658DC
+    bl SetObjectText
     L6a394:
     lwz r0, lbl_80367110(r0)
     lis r3, lbl_80277BC0@ha
@@ -798,7 +798,7 @@ asm void fn_8016A400(...) {
     stw r3, lbl_803680FC(r0)
     L6a490:
     li r3, 0x20
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L6a51c
     lis r5, lbl_802845E8@ha
@@ -1009,16 +1009,16 @@ asm void fn_8016A738(...) {
     bl fn_8013E300
     lis r3, lbl_80293D8C@ha
     addi r3, r3, lbl_80293D8C@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L6a778
     lis r4, lbl_80277BC0@ha
     addi r4, r4, lbl_80277BC0@l
     addi r4, r4, 0x14c
-    bl fn_801658DC
+    bl SetObjectText
     L6a778:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -1037,16 +1037,16 @@ asm void fn_8016A788(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     addi r3, r5, lbl_80293D8C@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r4, -0x1000
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L6a7d4
     lis r4, lbl_80277BC0@ha
     addi r4, r4, lbl_80277BC0@l
     addi r4, r4, 0xf0
-    bl fn_801658DC
+    bl SetObjectText
     L6a7d4:
     mr r3, r30
     mr r4, r31

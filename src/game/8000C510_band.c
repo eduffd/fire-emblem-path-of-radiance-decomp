@@ -1,7 +1,7 @@
 extern unsigned char lbl_802A66D8[];
 extern char lbl_802AD6D8[];
 extern char *lbl_80367148;
-extern void fn_8000C60C(void *);
+extern void DestroyProcInstance(void *);
 
 int fn_8000C510(void) {
     return ((int)lbl_80367148 - (int)lbl_802AD6D8) / 4;
@@ -28,7 +28,7 @@ int fn_8000C540(void) {
     e = lbl_802A66D8;
     for (i = 0; i < 0x100; i++) {
         if (*(unsigned int *)e != 0 && (e[0x2C] & 0x10) != 0) {
-            fn_8000C60C(e);
+            DestroyProcInstance(e);
             return fn_8000C540();
         }
         e += 0x70;

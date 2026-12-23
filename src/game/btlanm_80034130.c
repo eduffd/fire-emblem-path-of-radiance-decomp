@@ -1,6 +1,6 @@
 
 extern void fn_8000CE68(...);
-extern void fn_80034068(...);
+extern void AppendAnimField(...);
 extern void fn_80037C20(...);
 extern void fn_8003A398(...);
 extern void fn_8003A5B4(...);
@@ -482,56 +482,56 @@ asm void fn_80034130(...) {
     beq L347A8
     mr r3, r30
     li r4, 0x2a
-    bl fn_80034068
+    bl AppendAnimField
     L347A8:
     lbz r5, 0x2d8(r29)
     extsb. r0, r5
     beq L347C0
     mr r3, r30
     li r4, 0x2b
-    bl fn_80034068
+    bl AppendAnimField
     L347C0:
     lbz r5, 0x2d9(r29)
     extsb. r0, r5
     beq L347D8
     mr r3, r30
     li r4, 0x2c
-    bl fn_80034068
+    bl AppendAnimField
     L347D8:
     lbz r5, 0x2da(r29)
     extsb. r0, r5
     beq L347F0
     mr r3, r30
     li r4, 0x2d
-    bl fn_80034068
+    bl AppendAnimField
     L347F0:
     lbz r5, 0x2db(r29)
     extsb. r0, r5
     beq L34808
     mr r3, r30
     li r4, 0x2e
-    bl fn_80034068
+    bl AppendAnimField
     L34808:
     lbz r5, 0x2dc(r29)
     extsb. r0, r5
     beq L34820
     mr r3, r30
     li r4, 0x2f
-    bl fn_80034068
+    bl AppendAnimField
     L34820:
     lbz r5, 0x2dd(r29)
     extsb. r0, r5
     beq L34838
     mr r3, r30
     li r4, 0x30
-    bl fn_80034068
+    bl AppendAnimField
     L34838:
     lbz r5, 0x2de(r29)
     extsb. r0, r5
     beq L34850
     mr r3, r30
     li r4, 0x31
-    bl fn_80034068
+    bl AppendAnimField
     L34850:
     lmw r27, 0x1c(r1)
     lwz r0, 0x34(r1)
@@ -636,43 +636,43 @@ asm void fn_80034864(...) {
     mr r5, r31
     extsb r31, r0
     li r4, 0x2a
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r30
     li r4, 0x2b
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r29
     li r4, 0x2c
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r26
     li r4, 0x2d
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r25
     li r4, 0x2e
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r24
     li r4, 0x2f
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r23
     li r4, 0x30
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r22
     li r4, 0x31
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r21
     li r4, 0x32
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r27
     mr r5, r31
     li r4, 0x33
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r28
     bl fn_801A442C
     lmw r21, 0x14(r1)

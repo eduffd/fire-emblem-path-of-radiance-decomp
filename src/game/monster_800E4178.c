@@ -1,5 +1,5 @@
 
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800DF6A8(...);
 
 extern unsigned char lbl_80271FC0[];
@@ -148,7 +148,7 @@ asm void fn_800E4330(...) {
     cmplwi r0, 0x0
     beq LE43D0
     addi r3, r30, 0x1c
-    bl fn_800C93EC
+    bl GetStringData
     mr r5, r3
     lwz r3, 0x0(r30)
     lis r4, lbl_80271FC0@ha

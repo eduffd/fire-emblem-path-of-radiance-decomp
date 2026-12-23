@@ -4,12 +4,12 @@ extern unsigned char lbl_80296F90[0x18];
 extern unsigned char lbl_80296FA8[0x24];
 extern unsigned char lbl_80296FCC[0x14];
 extern unsigned char lbl_80330708[0x578];
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
 extern unsigned char fn_80183974(void);
 extern void fn_80013864(void);
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern int fn_8000C188(void* arg0);
 
 static inline unsigned char* initbits(unsigned char* q) {
@@ -26,35 +26,35 @@ static inline unsigned char* initbits(unsigned char* q) {
 }
 
 int fn_801A2300(void) {
-    unsigned char* p = fn_8000C0C0(lbl_80296F90);
+    unsigned char* p = FindProcInstance(lbl_80296F90);
     return p != 0 ? p[0x30] : 1;
 }
 
 int fn_801A233C(void) {
-    unsigned char* p = fn_8000C0C0(lbl_80296F90);
+    unsigned char* p = FindProcInstance(lbl_80296F90);
     p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
     p[0x30] = 1;
     return 1;
 }
 
 int fn_801A23D0(void) {
-    unsigned char* p = fn_8000C0C0(lbl_80296F90);
+    unsigned char* p = FindProcInstance(lbl_80296F90);
     p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
     p[0x30] = 0;
     return 1;
 }
 
 int fn_801A2464(void) {
-    int exists = (int)fn_8000C0C0(lbl_80296FA8) != 0;
+    int exists = (int)FindProcInstance(lbl_80296FA8) != 0;
     if (exists || fn_80183974() != 0) {
         fn_80013864();
-        fn_8000CAA0(lbl_80296FCC, (void*)fn_800C0658());
+        CreateProcChild(lbl_80296FCC, (void*)fn_800C0658());
     }
     return 1;
 }
 
 void fn_801A24C4(int param_1) {
-    int exists = (int)fn_8000C0C0(lbl_80296FA8) != 0;
+    int exists = (int)FindProcInstance(lbl_80296FA8) != 0;
     if (!exists && fn_80183974() == 0) {
         fn_8000C188((void*)param_1);
     }

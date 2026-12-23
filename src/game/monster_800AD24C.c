@@ -1,7 +1,7 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_80015320(...);
 extern void fn_80019E04(...);
 extern void fn_8002629C(...);
@@ -34,7 +34,7 @@ asm void fn_800AD310(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_8000CAA0
+    bl CreateProcChild
     li r0, 0x0
     mr r30, r3
     sth r0, 0x6c(r3)
@@ -164,7 +164,7 @@ asm void fn_800AD310(...) {
     cmpwi r0, 0x0
     bne LAD534
     mr r3, r30
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r3, 0x0
     b LAD538
     LAD534:
@@ -263,7 +263,7 @@ asm void fn_800AD64C(...) {
     mr r4, r3
     stw r0, 0x14(r1)
     addi r3, r5, lbl_8028D064@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

@@ -201,7 +201,7 @@ asm void fn_800C44F4(...) {
     blr
 }
 
-asm void fn_800C4588(...) {
+asm void HeapFree(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0

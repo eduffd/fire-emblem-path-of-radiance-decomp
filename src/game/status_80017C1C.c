@@ -3,7 +3,7 @@ extern void fn_8000C070(...);
 extern void fn_80017C1C(...);
 extern void fn_80018594(...);
 extern void fn_80059500(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_8014CBD8(...);
 
 extern unsigned char lbl_80268318[];
@@ -670,7 +670,7 @@ asm void fn_8001840C(...) {
     stw r3, lbl_803671C4(r0)
     stb r0, 0x3c(r31)
     lwz r3, 0x40(r31)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x40(r31)
     lwz r0, 0x34(r1)

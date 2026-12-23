@@ -3,7 +3,7 @@ extern void* lbl_80367B14;
 
 extern unsigned char* fn_8000D2BC(void*);
 extern signed char fn_80146BE4(void*);
-extern void fn_801475FC(void*, int);
+extern void StartSoundEffect(void*, int);
 
 int fn_8014B20C(void) {
     return 0x7f;
@@ -117,7 +117,7 @@ int fn_8014B328(void) {
         goto do_call;
     }
 do_call:
-    fn_801475FC(obj, 0x64);
+    StartSoundEffect(obj, 0x64);
 done:
     return 0;
 }

@@ -18,7 +18,7 @@ extern unsigned char* fn_8014D8FC(void* arg);
 extern void fn_8016A5DC(void* arg0, void* arg1, float arg2);
 extern void fn_80176888(void* arg0, void* arg1, float arg2, float arg3);
 extern void fn_8000C070(void* arg0, int arg1);
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern void* fn_80169104(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern void fn_8013B064(void* arg0, void* arg1);
 extern void fn_801400F4(void* arg0, void* arg1);
@@ -33,7 +33,7 @@ void fn_80168F90(void* arg) {
         fn_80176888(&lbl_80277B7C[0x2B], arg, lbl_8036A9A4, lbl_8036A9A8);
         fn_8000C070(arg, 1);
     } else {
-        r29 = fn_800C42D8(0xD8);
+        r29 = HeapAlloc(0xD8);
         if (r29 != 0) {
             r29 = fn_80169104(r29, 0x138, 0x50, 0xD3, 0x1F4);
         }

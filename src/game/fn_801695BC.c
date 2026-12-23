@@ -1,13 +1,13 @@
 extern char lbl_80294030[0x30];
 extern char lbl_80277BC0[];
 
-extern void* fn_8000CAA0(void*, void*, void*);
+extern void* CreateProcChild(void*, void*, void*);
 extern void fn_8013FEE0(void);
 extern void* fn_8000BCA4(char*);
 extern void fn_8000A3F8(void);
 
 void fn_801695BC(void* arg0, void* arg1, void* arg2) {
-    void* p = fn_8000CAA0(lbl_80294030, arg1, arg2);
+    void* p = CreateProcChild(lbl_80294030, arg1, arg2);
     *(void**)((char*)p + 0x30) = arg0;
     *(void**)((char*)p + 0x34) = arg2;
 }

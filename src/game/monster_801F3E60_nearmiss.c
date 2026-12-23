@@ -12,7 +12,7 @@
    incomplete for this shape. Spellings verified against the DOL in this
    draft: the (4 - p->f16) temp must precede both fn_800067BC calls (load
    order f16,f18,f1c), switch lowering matches mwcc's cmpwi binary chain
-   as-is, fn_8001003C is variadic (5 ints + 2 float varargs + pointer in r8,
+   as-is, DrawFormattedText is variadic (5 ints + 2 float varargs + pointer in r8,
    crset cr1eq), fn_80010B78(void*,int,float)/2 rounds toward zero, the
    ceil-div (v+2)/3 lowers to mulhw 0x55555556 + fixup + rem>0 increment, and
    the OSGetTime block is OSGetTime()/(*(u32*)0x800000F8/4000)%2000 with the
@@ -20,23 +20,23 @@
    splits.txt .sdata2 0x8036B8D0-0x8036B8E0 on this TU (spend
    data_8036B8D0.c/data_8036B8D8.c), per the row-1455 mechanism. */
 
-extern void fn_8000A258(void);
-extern void fn_8000A248(void);
-extern void fn_80009D74(float, float, float, float);
-extern void fn_80009B8C(unsigned char);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DSetStateTransform(float, float, float, float);
+extern void Prim2DSetAlphaScale(unsigned char);
 extern void fn_80009B80(int);
 extern void fn_80009B98(void);
-extern void fn_80009C0C(float);
-extern void fn_80009F90(void*, int, int);
-extern void fn_8000A174(int, int);
-extern void fn_800076AC(unsigned char, unsigned char, unsigned char, unsigned char);
-extern void fn_800075D8(void);
-extern void fn_80007884(void);
-extern void fn_80007898(int);
-extern void fn_80007838(float, float, float, float);
-extern void fn_80007818(float, float, float, float);
+extern void Prim2DAddStateDepth(float);
+extern void Prim2DLoadTexture(void*, int, int);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DSetColor(unsigned char, unsigned char, unsigned char, unsigned char);
+extern void Prim2DCompleteQuad(void);
+extern void Prim2DIncrementPrimCount(void);
+extern void Prim2DAddPrimitive(int);
+extern void Prim2DSetVertex0(float, float, float, float);
+extern void Prim2DSetVertex1(float, float, float, float);
 extern int fn_80010B78(void*, int, float);
-extern void fn_8001003C(int, int, int, int, int, ...);
+extern void DrawFormattedText(int, int, int, int, int, ...);
 extern void* fn_8006EDD8(void*, int);
 extern int fn_8018D900(int);
 extern void fn_80009BC0(void*, void*);
@@ -145,10 +145,10 @@ void fn_801F3E60(void* arg0) {
         *(short*)(p + 0x14) = (short)fn_800067BC(4, (float)*(short*)(p + 0x1a),
             (float)*(short*)(p + 0x1e), (float)t16, lbl_8036B85C);
     }
-    fn_8000A258();
-    fn_80009D74(lbl_8036B858, lbl_8036B858, lbl_8036B860, lbl_8036B854);
-    fn_80009B8C(0xff);
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DSetStateTransform(lbl_8036B858, lbl_8036B858, lbl_8036B860, lbl_8036B854);
+    Prim2DSetAlphaScale(0xff);
+    Prim2DEndStateSetup();
     switch (*(unsigned char*)(p + 0x10)) {
     case 1:
         kind1 = 5;
@@ -189,113 +189,113 @@ void fn_801F3E60(void* arg0) {
     d = *(void**)fn_8006EDD8(*(void**)p, kind1);
     w2 = *(unsigned short*)((char*)d + 2);
     w0 = *(unsigned short*)((char*)d + 0);
-    fn_8000A258();
-    fn_80009F90(*(void**)p, kind1, 0x11);
-    fn_8000A248();
-    fn_80007898(1);
-    fn_80007838(lbl_8036B858, lbl_8036B858, lbl_8036B858, lbl_8036B858);
-    fn_80007818(lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0,
+    Prim2DBeginStateSetup();
+    Prim2DLoadTexture(*(void**)p, kind1, 0x11);
+    Prim2DEndStateSetup();
+    Prim2DAddPrimitive(1);
+    Prim2DSetVertex0(lbl_8036B858, lbl_8036B858, lbl_8036B858, lbl_8036B858);
+    Prim2DSetVertex1(lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0,
                 lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-    fn_800076AC((col1 >> 24) & 0xFF, (col1 >> 16) & 0xFF, (col1 >> 8) & 0xFF, 0xFF);
-    fn_800075D8();
-    fn_80007884();
-    fn_8000A258();
-    fn_80009C0C(lbl_8036B864);
-    fn_8000A248();
+    Prim2DSetColor((col1 >> 24) & 0xFF, (col1 >> 16) & 0xFF, (col1 >> 8) & 0xFF, 0xFF);
+    Prim2DCompleteQuad();
+    Prim2DIncrementPrimCount();
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036B864);
+    Prim2DEndStateSetup();
     alpha = (unsigned char)*(short*)(p + 0x3a);
     col2 = *(int*)fn_8018D900(1);
     d = *(void**)fn_8006EDD8(*(void**)p, kind2);
     w2 = *(unsigned short*)((char*)d + 2);
     w0 = *(unsigned short*)((char*)d + 0);
-    fn_8000A258();
-    fn_80009F90(*(void**)p, kind2, 0x11);
-    fn_8000A248();
-    fn_80007898(1);
-    fn_80007838(lbl_8036B858, lbl_8036B858, lbl_8036B858, lbl_8036B858);
-    fn_80007818(lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0,
+    Prim2DBeginStateSetup();
+    Prim2DLoadTexture(*(void**)p, kind2, 0x11);
+    Prim2DEndStateSetup();
+    Prim2DAddPrimitive(1);
+    Prim2DSetVertex0(lbl_8036B858, lbl_8036B858, lbl_8036B858, lbl_8036B858);
+    Prim2DSetVertex1(lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0,
                 lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-    fn_800076AC((col2 >> 24) & 0xFF, (col2 >> 16) & 0xFF, (col2 >> 8) & 0xFF, alpha);
-    fn_800075D8();
-    fn_80007884();
-    fn_8000A258();
-    fn_80009C0C(lbl_8036B868);
-    fn_8000A248();
-    fn_8000A258();
-    fn_80009C0C(lbl_8036B850);
-    fn_8000A248();
+    Prim2DSetColor((col2 >> 24) & 0xFF, (col2 >> 16) & 0xFF, (col2 >> 8) & 0xFF, alpha);
+    Prim2DCompleteQuad();
+    Prim2DIncrementPrimCount();
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036B868);
+    Prim2DEndStateSetup();
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036B850);
+    Prim2DEndStateSetup();
     if (*(unsigned int*)(p + 0x8) & 4) {
         col3 = *(int*)fn_8018D900(1);
         d = *(void**)fn_8006EDD8(*(void**)p, 2);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
-        fn_8000A258();
-        fn_80009F90(*(void**)p, 2, 0x11);
-        fn_8000A248();
-        fn_80007898(1);
-        fn_80007838(lbl_8036B858, lbl_8036B86C, lbl_8036B858, lbl_8036B858);
-        fn_80007818(lbl_8036B858 + (float)w2, lbl_8036B86C + (float)w0,
+        Prim2DBeginStateSetup();
+        Prim2DLoadTexture(*(void**)p, 2, 0x11);
+        Prim2DEndStateSetup();
+        Prim2DAddPrimitive(1);
+        Prim2DSetVertex0(lbl_8036B858, lbl_8036B86C, lbl_8036B858, lbl_8036B858);
+        Prim2DSetVertex1(lbl_8036B858 + (float)w2, lbl_8036B86C + (float)w0,
                     lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-        fn_800076AC((col3 >> 24) & 0xFF, (col3 >> 16) & 0xFF, (col3 >> 8) & 0xFF, 0xFF);
-        fn_800075D8();
-        fn_80007884();
+        Prim2DSetColor((col3 >> 24) & 0xFF, (col3 >> 16) & 0xFF, (col3 >> 8) & 0xFF, 0xFF);
+        Prim2DCompleteQuad();
+        Prim2DIncrementPrimCount();
         col4 = *(int*)fn_8018D900(1);
         d = *(void**)fn_8006EDD8(*(void**)p, 2);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
-        fn_8000A258();
-        fn_80009F90(*(void**)p, 2, 0x11);
-        fn_8000A248();
-        fn_80007898(1);
-        fn_80007838(lbl_8036B870, lbl_8036B86C, lbl_8036B858 + (float)w2, lbl_8036B858);
-        fn_80007818(lbl_8036B870 + (float)w2, lbl_8036B86C + (float)w0,
+        Prim2DBeginStateSetup();
+        Prim2DLoadTexture(*(void**)p, 2, 0x11);
+        Prim2DEndStateSetup();
+        Prim2DAddPrimitive(1);
+        Prim2DSetVertex0(lbl_8036B870, lbl_8036B86C, lbl_8036B858 + (float)w2, lbl_8036B858);
+        Prim2DSetVertex1(lbl_8036B870 + (float)w2, lbl_8036B86C + (float)w0,
                     lbl_8036B858, lbl_8036B858 + (float)w0);
-        fn_800076AC((col4 >> 24) & 0xFF, (col4 >> 16) & 0xFF, (col4 >> 8) & 0xFF, 0xFF);
-        fn_800075D8();
-        fn_80007884();
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B850);
-        fn_8000A248();
-        fn_8000A258();
-        fn_8000A174(0, 0x13);
-        fn_8000A248();
-        fn_8001003C(0xb4, 0x3d, 2, 0, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(p + 0x3c));
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B850);
-        fn_8000A248();
+        Prim2DSetColor((col4 >> 24) & 0xFF, (col4 >> 16) & 0xFF, (col4 >> 8) & 0xFF, 0xFF);
+        Prim2DCompleteQuad();
+        Prim2DIncrementPrimCount();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B850);
+        Prim2DEndStateSetup();
+        Prim2DBeginStateSetup();
+        Prim2DSetTextureObject(0, 0x13);
+        Prim2DEndStateSetup();
+        DrawFormattedText(0xb4, 0x3d, 2, 0, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(p + 0x3c));
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B850);
+        Prim2DEndStateSetup();
         col5 = *(int*)fn_8018D900(1);
         d = *(void**)fn_8006EDD8(*(void**)p, 0);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
-        fn_8000A258();
-        fn_80009F90(*(void**)p, 0, 0x11);
-        fn_8000A248();
-        fn_80007898(1);
-        fn_80007838(lbl_8036B874, lbl_8036B878, lbl_8036B858, lbl_8036B858);
-        fn_80007818(lbl_8036B874 + (float)w2, lbl_8036B878 + (float)w0,
+        Prim2DBeginStateSetup();
+        Prim2DLoadTexture(*(void**)p, 0, 0x11);
+        Prim2DEndStateSetup();
+        Prim2DAddPrimitive(1);
+        Prim2DSetVertex0(lbl_8036B874, lbl_8036B878, lbl_8036B858, lbl_8036B858);
+        Prim2DSetVertex1(lbl_8036B874 + (float)w2, lbl_8036B878 + (float)w0,
                     lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-        fn_800076AC((col5 >> 24) & 0xFF, (col5 >> 16) & 0xFF, (col5 >> 8) & 0xFF, 0xFF);
-        fn_800075D8();
-        fn_80007884();
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B850);
-        fn_8000A248();
+        Prim2DSetColor((col5 >> 24) & 0xFF, (col5 >> 16) & 0xFF, (col5 >> 8) & 0xFF, 0xFF);
+        Prim2DCompleteQuad();
+        Prim2DIncrementPrimCount();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B850);
+        Prim2DEndStateSetup();
         col6 = *(int*)fn_8018D900(1);
         d = *(void**)fn_8006EDD8(*(void**)p, 1);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
-        fn_8000A258();
-        fn_80009F90(*(void**)p, 1, 0x11);
-        fn_8000A248();
-        fn_80007898(1);
-        fn_80007838(lbl_8036B87C, lbl_8036B880, lbl_8036B858, lbl_8036B858);
-        fn_80007818(lbl_8036B87C + (float)w2, lbl_8036B880 + (float)w0,
+        Prim2DBeginStateSetup();
+        Prim2DLoadTexture(*(void**)p, 1, 0x11);
+        Prim2DEndStateSetup();
+        Prim2DAddPrimitive(1);
+        Prim2DSetVertex0(lbl_8036B87C, lbl_8036B880, lbl_8036B858, lbl_8036B858);
+        Prim2DSetVertex1(lbl_8036B87C + (float)w2, lbl_8036B880 + (float)w0,
                     lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-        fn_800076AC((col6 >> 24) & 0xFF, (col6 >> 16) & 0xFF, (col6 >> 8) & 0xFF, 0xFF);
-        fn_800075D8();
-        fn_80007884();
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B884);
-        fn_8000A248();
+        Prim2DSetColor((col6 >> 24) & 0xFF, (col6 >> 16) & 0xFF, (col6 >> 8) & 0xFF, 0xFF);
+        Prim2DCompleteQuad();
+        Prim2DIncrementPrimCount();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B884);
+        Prim2DEndStateSetup();
     }
     if (*(unsigned char*)q == 1) {
         i = 0;
@@ -320,45 +320,45 @@ void fn_801F3E60(void* arg0) {
             if (str == 0) {
                 continue;
             }
-            fn_8000A258();
+            Prim2DBeginStateSetup();
             if (i == *(short*)(p + 0xc)) {
                 fn_80009B80(0x80);
             } else {
                 fn_80009B80(0x40);
             }
-            fn_80009C0C(lbl_8036B850);
-            fn_8000A248();
+            Prim2DAddStateDepth(lbl_8036B850);
+            Prim2DEndStateSetup();
             col7 = *(int*)fn_8018D900(1);
             d = *(void**)fn_8006EDD8(*(void**)p, 3);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
-            fn_8000A258();
-            fn_80009F90(*(void**)p, 3, 0x11);
-            fn_8000A248();
-            fn_80007898(1);
-            fn_80007838(lbl_8036B888, (float)y, lbl_8036B858, lbl_8036B858);
-            fn_80007818(lbl_8036B888 + (float)w2, (float)y + (float)w0,
+            Prim2DBeginStateSetup();
+            Prim2DLoadTexture(*(void**)p, 3, 0x11);
+            Prim2DEndStateSetup();
+            Prim2DAddPrimitive(1);
+            Prim2DSetVertex0(lbl_8036B888, (float)y, lbl_8036B858, lbl_8036B858);
+            Prim2DSetVertex1(lbl_8036B888 + (float)w2, (float)y + (float)w0,
                         lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-            fn_800076AC((col7 >> 24) & 0xFF, (col7 >> 16) & 0xFF, (col7 >> 8) & 0xFF, 0xFF);
-            fn_800075D8();
-            fn_80007884();
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B850);
-            fn_8000A248();
-            fn_8001003C((short)(0xb0 - fn_80010B78(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
+            Prim2DSetColor((col7 >> 24) & 0xFF, (col7 >> 16) & 0xFF, (col7 >> 8) & 0xFF, 0xFF);
+            Prim2DCompleteQuad();
+            Prim2DIncrementPrimCount();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B850);
+            Prim2DEndStateSetup();
+            DrawFormattedText((short)(0xb0 - fn_80010B78(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
                         (short)(y + 7), 1, 1, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(str));
-            fn_8000A258();
+            Prim2DBeginStateSetup();
             fn_80009B80(0x80);
-            fn_80009C0C(lbl_8036B854);
-            fn_8000A248();
+            Prim2DAddStateDepth(lbl_8036B854);
+            Prim2DEndStateSetup();
             y += 0x30;
             i += 1;
         }
     }
     if (*(unsigned char*)(p + 0x26) == 1) {
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B88C);
-        fn_8000A248();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B88C);
+        Prim2DEndStateSetup();
         switch (*(unsigned char*)(p + 0x27)) {
         case 1:
             str = lbl_8027F868 + 0x12a9;
@@ -377,31 +377,31 @@ void fn_801F3E60(void* arg0) {
             break;
         }
         if (str != 0) {
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B890);
-            fn_8000A248();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B890);
+            Prim2DEndStateSetup();
             col8 = *(int*)fn_8018D900(1);
             d = *(void**)fn_8006EDD8(*(void**)p, 3);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
-            fn_8000A258();
-            fn_80009F90(*(void**)p, 3, 0x11);
-            fn_8000A248();
-            fn_80007898(1);
-            fn_80007838(lbl_8036B894, lbl_8036B898, lbl_8036B858, lbl_8036B858);
-            fn_80007818(lbl_8036B894 + (float)w2, lbl_8036B898 + (float)w0,
+            Prim2DBeginStateSetup();
+            Prim2DLoadTexture(*(void**)p, 3, 0x11);
+            Prim2DEndStateSetup();
+            Prim2DAddPrimitive(1);
+            Prim2DSetVertex0(lbl_8036B894, lbl_8036B898, lbl_8036B858, lbl_8036B858);
+            Prim2DSetVertex1(lbl_8036B894 + (float)w2, lbl_8036B898 + (float)w0,
                         lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-            fn_800076AC((col8 >> 24) & 0xFF, (col8 >> 16) & 0xFF, (col8 >> 8) & 0xFF, 0xFF);
-            fn_800075D8();
-            fn_80007884();
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B850);
-            fn_8000A248();
-            fn_8001003C((short)(0x130 - fn_80010B78(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
+            Prim2DSetColor((col8 >> 24) & 0xFF, (col8 >> 16) & 0xFF, (col8 >> 8) & 0xFF, 0xFF);
+            Prim2DCompleteQuad();
+            Prim2DIncrementPrimCount();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B850);
+            Prim2DEndStateSetup();
+            DrawFormattedText((short)(0x130 - fn_80010B78(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
                         0x77, 1, 1, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(str));
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B85C);
-            fn_8000A248();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B85C);
+            Prim2DEndStateSetup();
         }
     }
     if (*(unsigned char*)(p + 0x28) == 1) {
@@ -426,9 +426,9 @@ void fn_801F3E60(void* arg0) {
             }
         }
         fn_8015F24C(0x2d, 0x84, 0x210, *(short*)(p + 0x2a), 0xb3, 0x10);
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B88C);
-        fn_8000A248();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B88C);
+        Prim2DEndStateSetup();
         for (k = 0; k < 0x1e; k++) {
             idx = k + (*(short*)(p + 0x2c) - 1) * 3;
             if (idx < 0) {
@@ -443,57 +443,57 @@ void fn_801F3E60(void* arg0) {
             fval = (int)(lbl_8036B8A0 * *(float*)(p + 0x30)
                 + (float)((idx / 3 - *(short*)(p + 0x2c)) * 0x1c + 0x9c));
             s23 = (short)(idx % 3 * 0xa0 + 0x45);
-            fn_8000A258();
+            Prim2DBeginStateSetup();
             fn_80009BC0(fn_801F52A8, lbl_803683E4);
-            fn_8000A248();
+            Prim2DEndStateSetup();
             fn_80152010(s23, (short)(fval + 0xc), 0x82, 0xff, 0x10);
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B8A4);
-            fn_8000A248();
-            fn_8000A258();
-            fn_8000A174(0, 0x13);
-            fn_8000A248();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B8A4);
+            Prim2DEndStateSetup();
+            Prim2DBeginStateSetup();
+            Prim2DSetTextureObject(0, 0x13);
+            Prim2DEndStateSetup();
             if (*(unsigned char*)(p + 0x11) == 1) {
                 if ((unsigned char)fn_801E3570(lbl_80331FB8,
                         fn_80019E8C((char*)*(unsigned int*)((char*)*(void**)(p + 0x34) + idx * 8))) != 1) {
-                    fn_8001003C((short)(s23 + 0xc), fval, 0, 1, 0, lbl_8036B854, lbl_8036B858,
+                    DrawFormattedText((short)(s23 + 0xc), fval, 0, 1, 0, lbl_8036B854, lbl_8036B858,
                                 lbl_8027F868 + 0x12cd);
                 } else {
-                    fn_8001003C((short)(s23 + 0xc), fval, 1, 1, 0, lbl_8036B854, lbl_8036B858,
+                    DrawFormattedText((short)(s23 + 0xc), fval, 1, 1, 0, lbl_8036B854, lbl_8036B858,
                                 fn_800A8A88(fn_80019E8C((char*)*(unsigned int*)((char*)*(void**)(p + 0x34) + idx * 8))));
                 }
             } else {
-                fn_8001003C((short)(s23 + 0xc), fval, 1, 1, 0, lbl_8036B854, lbl_8036B858,
+                DrawFormattedText((short)(s23 + 0xc), fval, 1, 1, 0, lbl_8036B854, lbl_8036B858,
                             fn_8000E0E4((char*)*(unsigned int*)((char*)*(void**)(p + 0x34) + idx * 8)));
             }
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B8A8);
-            fn_8000A248();
-            fn_8000A258();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B8A8);
+            Prim2DEndStateSetup();
+            Prim2DBeginStateSetup();
             fn_80009B98();
-            fn_8000A248();
+            Prim2DEndStateSetup();
         }
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B8AC);
-        fn_8000A248();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B8AC);
+        Prim2DEndStateSetup();
     }
     if (*(unsigned int*)(p + 0x8) & 2) {
         d = *(void**)fn_8006EDD8(*(void**)(p + 4), 0);
         w2 = *(unsigned short*)((char*)d + 2);
         w0 = *(unsigned short*)((char*)d + 0);
-        fn_8000A258();
-        fn_80009F90(*(void**)(p + 4), 0, 0x11);
-        fn_8000A248();
-        fn_80007898(1);
-        fn_80007838(lbl_8036B8B0, lbl_8036B8B4, lbl_8036B858, lbl_8036B858);
-        fn_80007818((float)(w2 + 0x28), (float)(w0 + 0x18), (float)w2, (float)w0);
-        fn_800075D8();
-        fn_80007884();
+        Prim2DBeginStateSetup();
+        Prim2DLoadTexture(*(void**)(p + 4), 0, 0x11);
+        Prim2DEndStateSetup();
+        Prim2DAddPrimitive(1);
+        Prim2DSetVertex0(lbl_8036B8B0, lbl_8036B8B4, lbl_8036B858, lbl_8036B858);
+        Prim2DSetVertex1((float)(w2 + 0x28), (float)(w0 + 0x18), (float)w2, (float)w0);
+        Prim2DCompleteQuad();
+        Prim2DIncrementPrimCount();
     }
     if (*(unsigned int*)(p + 0x8) & 1) {
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B8B8);
-        fn_8000A248();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B8B8);
+        Prim2DEndStateSetup();
         if (*(unsigned int*)(p + 0x8) & 8) {
             t = OSGetTime() / (*(unsigned int*)0x800000F8 / 4000) % 2000;
             mul = lbl_8036B85C * (float)sin(lbl_8036B8C0 * (lbl_8036B8AC * ((float)t / lbl_8036B8BC)));
@@ -503,53 +503,53 @@ void fn_801F3E60(void* arg0) {
             d = *(void**)fn_8006EDD8(*(void**)p, 4);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
-            fn_8000A258();
-            fn_80009F90(*(void**)p, 4, 0x11);
-            fn_8000A248();
-            fn_80007898(1);
-            fn_80007838(waveB, waveA, lbl_8036B858, lbl_8036B858);
-            fn_80007818(waveB + (float)w2, waveA + (float)w0,
+            Prim2DBeginStateSetup();
+            Prim2DLoadTexture(*(void**)p, 4, 0x11);
+            Prim2DEndStateSetup();
+            Prim2DAddPrimitive(1);
+            Prim2DSetVertex0(waveB, waveA, lbl_8036B858, lbl_8036B858);
+            Prim2DSetVertex1(waveB + (float)w2, waveA + (float)w0,
                         lbl_8036B858 + (float)w2, lbl_8036B858 + (float)w0);
-            fn_800076AC((col9 >> 24) & 0xFF, (col9 >> 16) & 0xFF, (col9 >> 8) & 0xFF, 0xFF);
-            fn_800075D8();
-            fn_80007884();
+            Prim2DSetColor((col9 >> 24) & 0xFF, (col9 >> 16) & 0xFF, (col9 >> 8) & 0xFF, 0xFF);
+            Prim2DCompleteQuad();
+            Prim2DIncrementPrimCount();
             waveD = (float)(*(short*)(p + 0x14) + 1) + mul;
             waveC = (float)(*(short*)(p + 0x12) + 0xd0);
             col10 = *(int*)fn_8018D900(1);
             d = *(void**)fn_8006EDD8(*(void**)p, 4);
             w2 = *(unsigned short*)((char*)d + 2);
             w0 = *(unsigned short*)((char*)d + 0);
-            fn_8000A258();
-            fn_80009F90(*(void**)p, 4, 0x11);
-            fn_8000A248();
-            fn_80007898(1);
-            fn_80007838(waveC, waveD, lbl_8036B858 + (float)w2, lbl_8036B858);
-            fn_80007818(waveC + (float)w2, waveD + (float)w0,
+            Prim2DBeginStateSetup();
+            Prim2DLoadTexture(*(void**)p, 4, 0x11);
+            Prim2DEndStateSetup();
+            Prim2DAddPrimitive(1);
+            Prim2DSetVertex0(waveC, waveD, lbl_8036B858 + (float)w2, lbl_8036B858);
+            Prim2DSetVertex1(waveC + (float)w2, waveD + (float)w0,
                         lbl_8036B858, lbl_8036B858 + (float)w0);
-            fn_800076AC((col10 >> 24) & 0xFF, (col10 >> 16) & 0xFF, (col10 >> 8) & 0xFF, 0xFF);
-            fn_800075D8();
-            fn_80007884();
+            Prim2DSetColor((col10 >> 24) & 0xFF, (col10 >> 16) & 0xFF, (col10 >> 8) & 0xFF, 0xFF);
+            Prim2DCompleteQuad();
+            Prim2DIncrementPrimCount();
         } else {
             fn_8008BF68(*(short*)(p + 0x12), *(short*)(p + 0x14), 1);
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B8A8);
-            fn_8000A248();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B8A8);
+            Prim2DEndStateSetup();
             fn_8008AB7C(*(short*)(p + 0x12) + 0x40, *(short*)(p + 0x14) + 0xe,
                         0x98, 0x18, 0x19, 0x4b, 1);
-            fn_8000A258();
-            fn_80009C0C(lbl_8036B8A4);
-            fn_8000A248();
+            Prim2DBeginStateSetup();
+            Prim2DAddStateDepth(lbl_8036B8A4);
+            Prim2DEndStateSetup();
         }
-        fn_8000A258();
-        fn_80009C0C(lbl_8036B8C4);
-        fn_8000A248();
+        Prim2DBeginStateSetup();
+        Prim2DAddStateDepth(lbl_8036B8C4);
+        Prim2DEndStateSetup();
     }
     if (*(char*)(p + 0x54) != 0) {
         fn_8007CB3C(p + 0x54, 0);
     }
-    fn_8000A258();
-    fn_80009C0C(lbl_8036B854);
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036B854);
+    Prim2DEndStateSetup();
     fn_80057AE0(*(void**)(p + 0xdc));
     fn_80057AE0(*(void**)(p + 0xe0));
     if (*(unsigned char*)(p + 0x28) == 1) {
@@ -562,7 +562,7 @@ void fn_801F3E60(void* arg0) {
         fn_800578A0(*(void**)(p + 0xe4), lbl_8036B8C8);
         fn_80057020(*(void**)(p + 0xe4));
     }
-    fn_8000A258();
-    fn_80009B8C(0xff);
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DSetAlphaScale(0xff);
+    Prim2DEndStateSetup();
 }

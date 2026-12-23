@@ -13,7 +13,7 @@ extern void fn_8005FEE8(...);
 extern void fn_80060664(...);
 extern void fn_8006140C(...);
 extern void fn_80061870(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026AC0C[];
 extern unsigned char lbl_80285990[];
@@ -170,7 +170,7 @@ asm void fn_80054394(...) {
     bl fn_8000CAF0
     mr r31, r3
     li r3, 0x60
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x30(r31)
     li r4, 0x0
     lfs f0, lbl_80369084(r0)

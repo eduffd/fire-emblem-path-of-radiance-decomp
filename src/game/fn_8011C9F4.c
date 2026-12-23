@@ -2,11 +2,11 @@
 
 extern unsigned char lbl_80274A88[0x128];
 
-extern void* fn_800C93EC(void* arg0);
+extern void* GetStringData(void* arg0);
 
 void* fn_8011C9F4(void* arg0) {
     if (*(unsigned long*)((char*)arg0 + 0xec) < *(unsigned long*)((char*)arg0 + 0xb0)) {
-        return fn_800C93EC(*(char**)((char*)arg0 + 0xb4) + *(unsigned long*)((char*)arg0 + 0xec) * 12);
+        return GetStringData(*(char**)((char*)arg0 + 0xb4) + *(unsigned long*)((char*)arg0 + 0xec) * 12);
     }
     return lbl_80274A88;
 }

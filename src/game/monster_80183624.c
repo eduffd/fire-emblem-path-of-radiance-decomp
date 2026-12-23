@@ -1,5 +1,5 @@
 
-extern void fn_80007668(...);
+extern void Prim2DCopyColor(...);
 extern void fn_80091A1C(...);
 extern void fn_8014C5A8(...);
 extern void fn_8018D900(...);
@@ -49,7 +49,7 @@ asm void fn_80183624(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     L36BC:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

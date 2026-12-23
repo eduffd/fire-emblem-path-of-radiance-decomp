@@ -1,7 +1,7 @@
 
 extern void fn_800067BC(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80136F2C(...);
 extern void fn_8013FC68(...);
@@ -292,7 +292,7 @@ asm void fn_80140E58(...) {
     lis r5, lbl_80292298@ha
     mr r4, r3
     addi r3, r5, lbl_80292298@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r4, r3
     b L40eb8
     L40ea4:
@@ -767,7 +767,7 @@ asm void fn_801414F8(...) {
     lis r5, lbl_80292278@ha
     mr r4, r3
     addi r3, r5, lbl_80292278@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r4, r3
     b L41548
     L41534:
@@ -1216,7 +1216,7 @@ asm void fn_80141B00(...) {
     lis r5, lbl_80292258@ha
     mr r4, r3
     addi r3, r5, lbl_80292258@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r4, r3
     b L41b60
     L41b4c:
@@ -1405,7 +1405,7 @@ asm void fn_80141D94(...) {
     lis r5, lbl_80292258@ha
     mr r4, r3
     addi r3, r5, lbl_80292258@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r4, r3
     b L41df4
     L41de0:

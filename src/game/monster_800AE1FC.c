@@ -1,7 +1,7 @@
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_800288E4(...);
 extern void fn_8002DEB4(...);
 extern void fn_8002F61C(...);
@@ -209,7 +209,7 @@ asm void fn_800AE3DC(...) {
     lis r5, lbl_8028D138@ha
     mr r4, r3
     addi r3, r5, lbl_8028D138@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     LAE434:
     lwz r0, 0x14(r1)
     mtlr r0

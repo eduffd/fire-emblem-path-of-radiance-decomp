@@ -20,7 +20,7 @@ extern void fn_8005C6A0(...);
 extern void fn_8005D9A8(...);
 extern void fn_8005DE84(...);
 extern void fn_8005DFB8(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_801ECE40(...);
 extern void fn_801ECECC(...);
 extern void fn_80238ADC(...);
@@ -175,7 +175,7 @@ asm void fn_8005BE48(...) {
     lhz r0, 0x30(r31)
     rlwinm. r0, r0, 0, 18, 18
     beq L5BF08
-    bl fn_800C4588
+    bl HeapFree
     b L5BF08
     L5BEE8:
     lhz r0, 0x30(r31)
@@ -202,7 +202,7 @@ asm void fn_8005BE48(...) {
     rlwinm. r0, r0, 0, 24, 24
     bne L5BF40
     mr r3, r30
-    bl fn_800C4588
+    bl HeapFree
     L5BF40:
     lhz r0, 0x30(r31)
     rlwinm. r0, r0, 0, 20, 20

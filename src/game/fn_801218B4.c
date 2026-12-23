@@ -1,6 +1,6 @@
 
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern unsigned char lbl_8032BDE8[];
 extern int lbl_80367110;
 extern int lbl_80367240;
@@ -123,7 +123,7 @@ asm void fn_801218B4(...) {
     lwz r0, lbl_80367110(r0)
     clrlwi. r0, r0, 30
     beq L21A60
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L21A60:
     lwz r0, 0x14(r1)
     mtlr r0

@@ -7,9 +7,9 @@
    Residue: fn_8016533C and fn_801656E4 (the two 2^52+2^31 bias-dance fns)
    stay sliced .s units - see the park row for the named wall. */
 
-extern void fn_8000A258(void);
-extern void fn_8000A248(void);
-extern void fn_80009C0C(float arg0);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddStateDepth(float arg0);
 extern void fn_80154138(int arg0, int arg1, int arg2);
 extern void fn_80152F28(int arg0, int arg1, int arg2, int arg3);
 extern void fn_80153190(int arg0, int arg1, int arg2, int arg3);
@@ -31,9 +31,9 @@ void fn_80165258(void* arg0) {
     void* self = arg0;
     call10(arg0);
     fn_80154138(0, 0, 0x10);
-    fn_8000A258();
-    fn_80009C0C(lbl_8036A8B0);
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_8036A8B0);
+    Prim2DEndStateSetup();
     switch (*(int*)((char*)self + 0x58)) {
     case 0:
         fn_80152F28(*(short*)((char*)self + 0x5e), -0x18,

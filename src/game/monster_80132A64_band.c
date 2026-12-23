@@ -3,7 +3,7 @@
 
 extern char* strcpy(char*, const char*);
 extern void fn_801E35BC(void*, int);
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern void fn_8016A6A4(void*);
 extern void fn_80161F7C(void*);
 extern void fn_8003F670(int);
@@ -41,7 +41,7 @@ int fn_80132A64(void) {
 }
 
 void* fn_80132B00(void* arg0, int arg1) {
-    void* p = fn_8000CAA0(lbl_80276270, arg0);
+    void* p = CreateProcChild(lbl_80276270, arg0);
     if (p != 0) {
         fn_8016A6A4(p);
     }

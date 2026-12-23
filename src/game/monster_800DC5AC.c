@@ -1,12 +1,12 @@
 
 extern void fn_800639B4(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C8D58(...);
 extern void fn_800C8EFC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C94F8(...);
-extern void fn_800C9758(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
@@ -354,7 +354,7 @@ asm void fn_800DC9E0(...) {
     bge LDca84
     lwz r0, 0xb4(r27)
     add r3, r0, r31
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r1, 0x74
     addi r5, r1, 0x2c
@@ -1313,7 +1313,7 @@ asm void fn_800DD598(...) {
     LDd7ec:
     lwz r0, 0x10(r1)
     mulli r3, r0, 0xc
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     bne LDd824
     lis r4, __files@ha
@@ -1557,12 +1557,12 @@ asm void fn_800DDAE0(...) {
     addi r4, r1, 0x8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x14
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r30
     mr r30, r3
     addi r3, r31, 0x58
@@ -1599,9 +1599,9 @@ asm void fn_800DDB94(...) {
     addi r3, r1, 0x8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
-    bl fn_800C93EC
+    bl GetStringData
     mr r31, r3
     addi r3, r1, 0x8
     li r4, -0x1

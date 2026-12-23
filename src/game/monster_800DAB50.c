@@ -4,9 +4,9 @@ extern void fn_8000C188(...);
 extern void fn_80040854(...);
 extern void fn_8005C7E8(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void HeapAlloc(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
@@ -113,7 +113,7 @@ asm void fn_800DAB50(...) {
     stw r0, 0x20(r1)
     stw r0, 0x1c(r1)
     lwz r4, 0x54(r30)
-    bl fn_800C9758
+    bl CopyStringRange
     lwz r3, 0x4(r30)
     lis r4, lbl_802711B0@ha
     addi r5, r4, lbl_802711B0@l
@@ -132,7 +132,7 @@ asm void fn_800DAB50(...) {
     addi r4, r4, lbl_802711B0@l
     addi r3, r1, 0x18
     addi r4, r4, 0x1a4
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x18
     addi r4, r1, 0xc
     li r5, 0x0
@@ -150,7 +150,7 @@ asm void fn_800DAB50(...) {
     bl fn_800C992C
     li r28, 0x0
     li r3, 0x54
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq LDAD34
     lis r4, lbl_802711B0@ha

@@ -16,7 +16,7 @@ typedef struct S297C0 {
 
 extern unsigned char lbl_80284C98[];
 extern unsigned char lbl_802842A4[];
-extern void fn_800C4588(void* arg);
+extern void HeapFree(void* arg);
 extern void fn_800C428C(void* arg);
 
 void fn_80029730(void) {
@@ -40,7 +40,7 @@ void* fn_800297C0(void* arg0, signed short arg1) {
         if (arg0 != 0) {
             ((S297C0*)arg0)->field10 = &lbl_802842A4;
             if (((S297C0*)arg0)->fieldC != 0) {
-                fn_800C4588(((S297C0*)arg0)->field0);
+                HeapFree(((S297C0*)arg0)->field0);
                 ((S297C0*)arg0)->field0 = 0;
                 ((S297C0*)arg0)->fieldC = 0;
             }

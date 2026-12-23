@@ -1,17 +1,17 @@
 
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8001003C(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void DrawFormattedText(...);
 extern void fn_800102BC(...);
 extern void fn_8001059C(...);
 extern void fn_80010B78(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80161AA8(...);
 extern void fn_801CD480(...);
 
@@ -423,7 +423,7 @@ asm void fn_801CC094(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027DD30@l
     addi r3, r3, 0x8
-    bl fn_801475FC
+    bl StartSoundEffect
     LCc5b0:
     lmw r24, 0x10(r1)
     lwz r0, 0x34(r1)
@@ -506,10 +506,10 @@ asm void fn_801CC5C4(...) {
     extrwi. r0, r3, 8, 19
     srwi r27, r3, 5
     beq LCc830
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B4C8(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     subi r3, r31, 0x30
     clrlwi. r0, r27, 24
     srawi r4, r3, 1
@@ -643,7 +643,7 @@ asm void fn_801CC844(...) {
     mr r3, r31
     mr r5, r4
     bl fn_8013F748
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lis r3, fn_8013F920@ha
     addi r4, r31, 0x50
     addi r3, r3, fn_8013F920@l
@@ -652,8 +652,8 @@ asm void fn_801CC844(...) {
     li r3, 0x0
     ori r0, r0, 0x3
     clrlwi r4, r0, 16
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     mr r3, r31
     lwz r12, 0x0(r31)
     lwz r12, 0x30(r12)
@@ -942,7 +942,7 @@ asm void fn_801CC844(...) {
     stfd f0, 0x20(r1)
     lwz r4, 0x24(r1)
     creqv 6, 6, 6
-    bl fn_8001003C
+    bl DrawFormattedText
     LCcd58:
     addi r21, r21, 0x1
     LCcd5c:
@@ -961,9 +961,9 @@ asm void fn_801CC844(...) {
     extsh r0, r24
     cmpw r0, r23
     blt LCcacc
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     bl fn_80009B98
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     mr r3, r31
     lwz r12, 0x0(r31)
     lwz r12, 0x34(r12)

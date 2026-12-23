@@ -13,8 +13,8 @@ extern void fn_801455B8(int);
 extern void fn_80013A90(char*);
 extern void fn_800138F4(void);
 extern void fn_800C08AC(char*, void*);
-extern void* fn_8000CAA0(void*, void*);
-extern void fn_801475FC(char*, int);
+extern void* CreateProcChild(void*, void*);
+extern void StartSoundEffect(char*, int);
 extern void fn_8013FEF0(void);
 extern void* fn_8000BCA4(char*);
 extern void fn_8000A408(void);
@@ -39,11 +39,11 @@ void fn_80169498(void) {
 }
 
 void fn_801694AC(void* arg0, void* arg1) {
-    *(void**)((char*)fn_8000CAA0(lbl_80294060, arg1) + 0x30) = arg0;
+    *(void**)((char*)CreateProcChild(lbl_80294060, arg1) + 0x30) = arg0;
 }
 
 void fn_801694E4(void) {
-    fn_801475FC(&lbl_80277BC0[0xae], 0x64);
+    StartSoundEffect(&lbl_80277BC0[0xae], 0x64);
 }
 
 void fn_80169514(void) {

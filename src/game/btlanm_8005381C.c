@@ -1,8 +1,8 @@
 
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D354(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern unsigned char lbl_80285990[];
 extern int lbl_80369080;
 extern float lbl_80369084;
@@ -21,10 +21,10 @@ asm void fn_8005381C(...) {
     stw r29, 0x14(r1)
     mr r29, r3
     addi r3, r5, lbl_80285990@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     li r3, 0x60
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x30(r31)
     li r4, 0x0
     lfs f0, lbl_80369084(r0)
@@ -121,7 +121,7 @@ asm void fn_8005397C(...) {
     bl fn_8000CAF0
     mr r31, r3
     li r3, 0x60
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x30(r31)
     li r4, 0x0
     lfs f0, lbl_80369084(r0)

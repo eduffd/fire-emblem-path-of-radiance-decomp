@@ -1,16 +1,16 @@
 
 extern void fn_80009B80(...);
-extern void fn_80009B8C(...);
-extern void fn_80009C0C(...);
-extern void fn_80009D74(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_80010770(...);
 extern void fn_80010B78(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80166D8C(...);
 extern void fn_80167190(...);
 extern unsigned char lbl_80278080[];
@@ -175,7 +175,7 @@ asm void fn_80178C5C(...) {
     stw r30, 0x18(r1)
     mr r30, r3
     mr r31, r4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     mr r3, r30
     lwz r12, 0x4(r30)
     lwz r12, 0x6c(r12)
@@ -211,9 +211,9 @@ asm void fn_80178C5C(...) {
     lfs f4, lbl_8036AB6C(r0)
     lfd f0, 0x10(r1)
     fsubs f1, f0, f1
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0xff
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     lbz r0, 0x2d(r31)
     li r3, 0x0
     cmplwi r0, 0x0
@@ -230,7 +230,7 @@ asm void fn_80178C5C(...) {
     L78D54:
     clrlwi r3, r3, 24
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)
     psq_l f30, 0x28(r1), 0, 0
@@ -252,12 +252,12 @@ asm void fn_80178D88(...) {
     lwz r12, 0x80(r12)
     mtctr r12
     bctrl
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036AB80(r0)
-    bl fn_80009C0C
+    bl Prim2DAddStateDepth
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -331,9 +331,9 @@ asm void fn_80178DCC(...) {
     srawi r0, r0, 1
     sth r0, 0x3a(r29)
     L78EC4:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036AB80(r0)
-    bl fn_80009C0C
+    bl Prim2DAddStateDepth
     lbz r0, 0x2d(r29)
     li r3, 0x0
     cmplwi r0, 0x0
@@ -350,7 +350,7 @@ asm void fn_80178DCC(...) {
     L78F00:
     clrlwi r3, r3, 24
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lbz r0, 0x2d(r29)
     li r5, 0x0
     lha r3, 0x38(r29)
@@ -375,10 +375,10 @@ asm void fn_80178DCC(...) {
     mtctr r12
     bctrl
     mr r28, r3
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036AB74(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lbz r0, 0x2d(r29)
     srawi r5, r30, 1
     extsh r3, r28
@@ -400,14 +400,14 @@ asm void fn_80178DCC(...) {
     li r9, 0x1
     L78FC4:
     bl fn_8008AB7C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036AB84(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
-    bl fn_8000A258
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
+    bl Prim2DBeginStateSetup
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lmw r26, 0x8(r1)
     lwz r0, 0x24(r1)
     mtlr r0
@@ -558,7 +558,7 @@ asm void fn_80178FFC(...) {
     li r4, 0x64
     addi r3, r3, lbl_80278080@l
     addi r3, r3, 0x64e
-    bl fn_801475FC
+    bl StartSoundEffect
     L79224:
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)

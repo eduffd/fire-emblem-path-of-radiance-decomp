@@ -1,6 +1,6 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000E0E4(...);
 extern void fn_80015610(...);
 extern void fn_80017240(...);
@@ -41,7 +41,7 @@ extern void fn_8010C4B0(...);
 extern void fn_8010C504(...);
 extern void fn_8010F52C(...);
 extern void fn_8010F670(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014C5A8(...);
 extern void fn_8014CBD8(...);
 extern void fn_80182C84(...);
@@ -768,7 +768,7 @@ asm void fn_80182EC8(...) {
     lis r5, lbl_80295788@ha
     mr r4, r3
     addi r3, r5, lbl_80295788@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r4, lbl_802EF4C8@ha
     mr r31, r3
     addi r3, r4, lbl_802EF4C8@l
@@ -912,7 +912,7 @@ asm void fn_80182FC4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0xce
-    bl fn_801475FC
+    bl StartSoundEffect
     b L8316c
     L83104:
     rlwinm. r0, r31, 0, 22, 22
@@ -940,7 +940,7 @@ asm void fn_80182FC4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0xde
-    bl fn_801475FC
+    bl StartSoundEffect
     L8316c:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

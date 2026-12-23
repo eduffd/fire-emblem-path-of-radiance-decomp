@@ -1,19 +1,19 @@
 
 extern void fn_800056CC(...);
-extern void fn_800075D8(...);
-extern void fn_800076AC(...);
+extern void Prim2DCompleteQuad(...);
+extern void Prim2DSetColor(...);
 extern void fn_8000770C(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
-extern void fn_80009B8C(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_80013AE8(...);
+extern void RegisterScriptCommand(...);
 extern void fn_800152F8(...);
 extern void fn_80028640(...);
 extern void fn_800340E4(...);
@@ -302,19 +302,19 @@ asm void fn_801B69FC(...) {
     add r0, r0, r3
     mulli r0, r0, 0x64
     subf r30, r0, r4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B1DC(r0)
     lfs f2, lbl_8036B1E0(r0)
     lfs f3, lbl_8036B1E4(r0)
     lfs f4, lbl_8036B1E8(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, 0x40(r31)
     li r4, 0x2
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     lbz r3, 0x39(r31)
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     mr r10, r30
     li r3, 0x0
     li r4, 0x0
@@ -339,21 +339,21 @@ asm void fn_801B69FC(...) {
     LB6ac0:
     cmpwi r30, 0x0
     ble LB6b54
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B1EC(r0)
     lfs f2, lbl_8036B1F0(r0)
     lfs f3, lbl_8036B1E4(r0)
     lfs f4, lbl_8036B1E8(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, 0x40(r31)
     li r4, 0x1
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     lbz r3, 0x39(r31)
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0x2
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     xoris r3, r30, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -367,29 +367,29 @@ asm void fn_801B69FC(...) {
     lfs f6, lbl_8036B1F4(r0)
     fsubs f5, f0, f5
     bl fn_8000770C
-    bl fn_800075D8
+    bl Prim2DCompleteQuad
     li r3, 0xff
     li r4, 0xff
     li r5, 0xff
     li r6, 0xff
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     LB6b54:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B1F8(r0)
     lfs f2, lbl_8036B1FC(r0)
     lfs f3, lbl_8036B1E4(r0)
     lfs f4, lbl_8036B1E8(r0)
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, 0x40(r31)
     li r4, 0x0
     li r5, 0x11
-    bl fn_80009F90
+    bl Prim2DLoadTexture
     lbz r3, 0x39(r31)
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0x2
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_8036B1B8(r0)
     lfs f5, lbl_8036B200(r0)
     fmr f2, f1
@@ -397,13 +397,13 @@ asm void fn_801B69FC(...) {
     fmr f3, f1
     fmr f4, f1
     bl fn_8000770C
-    bl fn_800075D8
+    bl Prim2DCompleteQuad
     li r3, 0xff
     li r4, 0xff
     li r5, 0xff
     li r6, 0xff
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     bl fn_80009B28
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -679,77 +679,77 @@ asm void fn_801B6F44(...) {
     addi r4, r3, fn_801B7818@l
     li r5, 0x2
     addi r3, r6, 0xce
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7638@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B7638@l
     addi r3, r6, 0xd9
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B75F4@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B75F4@l
     addi r3, r6, 0xe9
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7564@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x1
     addi r4, r3, fn_801B7564@l
     addi r3, r6, 0xf8
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7488@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B7488@l
     addi r3, r6, 0x10c
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B73DC@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B73DC@l
     addi r3, r6, 0x11b
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7330@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B7330@l
     addi r3, r6, 0x131
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7260@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B7260@l
     addi r3, r6, 0x141
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7188@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B7188@l
     addi r3, r6, 0x153
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B70C8@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B70C8@l
     addi r3, r6, 0x165
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lis r4, lbl_8027C370@ha
     lis r3, fn_801B7094@ha
     addi r6, r4, lbl_8027C370@l
     li r5, 0x0
     addi r4, r3, fn_801B7094@l
     addi r3, r6, 0x178
-    bl fn_80013AE8
+    bl RegisterScriptCommand
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

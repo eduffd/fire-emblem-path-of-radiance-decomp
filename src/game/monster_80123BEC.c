@@ -1,5 +1,5 @@
 
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8006785C(...);
 extern void fn_8006D8E8(...);
 extern void fn_800AA188(...);
@@ -20,7 +20,7 @@ asm void fn_80123BEC(...) {
     lwz r3, 0x30(r3)
     cmplwi r3, 0x0
     beq LC10
-    bl fn_8000C60C
+    bl DestroyProcInstance
     LC10:
     li r0, 0x0
     stw r0, 0x30(r31)

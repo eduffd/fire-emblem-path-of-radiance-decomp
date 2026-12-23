@@ -5,7 +5,7 @@
 
 extern void* lbl_80312040[];
 
-extern void fn_8000C60C(void* arg0);
+extern void DestroyProcInstance(void* arg0);
 
 void fn_80079138(void* arg0) {
     unsigned char* q = *(unsigned char**)((unsigned char*)arg0 + 0x30);
@@ -13,7 +13,7 @@ void fn_80079138(void* arg0) {
         unsigned int idx = q[0x40];
         void* entry = lbl_80312040[idx];
         if (entry != 0) {
-            fn_8000C60C(entry);
+            DestroyProcInstance(entry);
         }
         lbl_80312040[idx] = 0;
     }

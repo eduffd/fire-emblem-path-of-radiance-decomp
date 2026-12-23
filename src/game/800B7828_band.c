@@ -1,7 +1,7 @@
 /* Band of game/monster_800B49D0.s: .text 0x800B7828-0x800B7A80. */
 
 extern void* fn_800C0658(void);
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8000C188(void* arg0);
 extern void fn_801453F0(void);
@@ -10,7 +10,7 @@ extern void fn_80145520(void);
 extern void fn_801455B8(int arg0);
 extern void fn_80145684(void);
 extern void fn_8014571C(void);
-extern void fn_801475FC(void* arg0, int arg1);
+extern void StartSoundEffect(void* arg0, int arg1);
 
 extern unsigned int lbl_80367110;
 extern unsigned char lbl_80330708[];
@@ -23,7 +23,7 @@ int fn_800B7828(int arg0) {
         return 0;
     }
     if (arg0 > 1) {
-        p = fn_8000CAA0(lbl_8028D22C, fn_800C0658());
+        p = CreateProcChild(lbl_8028D22C, fn_800C0658());
         *(int*)((char*)p + 0x60) = arg0 - 1;
     }
     return 1;
@@ -93,7 +93,7 @@ int fn_800B7A2C(void* arg0) {
         return 0;
     }
     if ((lbl_80367110 & 3) == 0) {
-        fn_801475FC(arg0, 0x64);
+        StartSoundEffect(arg0, 0x64);
     }
     return 1;
 }

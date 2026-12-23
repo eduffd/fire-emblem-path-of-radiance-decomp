@@ -18,9 +18,9 @@ extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void acos(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80059F64(...);
 extern void fn_8005A028(...);
 extern void fn_8005F788(...);
@@ -30,15 +30,15 @@ extern void fn_8006135C(...);
 extern void fn_80066D00(...);
 extern void fn_80067708(...);
 extern void fn_80067FDC(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_800C42AC(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_801C65E0(...);
 extern void fn_801C797C(...);
 extern void fn_801C7C08(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_802031E8(...);
 extern void fn_8020322C(...);
@@ -76,7 +76,7 @@ asm void fn_801C60E8(...) {
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq LC6134
     li r0, 0x0
@@ -219,7 +219,7 @@ asm void fn_801C6234(...) {
     lwz r4, 0x60(r3)
     addi r3, r3, 0x10
     add r4, r4, r0
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f0, lbl_8036B424(r0)
     addi r4, r1, 0x20
     mr r5, r4
@@ -427,7 +427,7 @@ asm void fn_801C65E0(...) {
     stw r31, 0xdc(r1)
     stw r30, 0xd8(r1)
     mr r30, r3
-    bl fn_80040844
+    bl GetBMap
     mr. r31, r3
     beq LC68b0
     lwz r5, 0x0(r30)
@@ -441,20 +441,20 @@ asm void fn_801C65E0(...) {
     stw r0, 0x10(r1)
     lfs f2, 0xc(r1)
     lfs f3, 0x10(r1)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lfs f0, lbl_8036B430(r0)
     addi r3, r1, 0x64
     li r4, 0x79
     fmuls f1, f0, f31
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x94
     addi r4, r1, 0x64
     addi r5, r1, 0x34
-    bl fn_80202024
+    bl MatrixMultiply
     bl fn_80067FDC
     addi r4, r1, 0x34
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x34
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -463,7 +463,7 @@ asm void fn_801C65E0(...) {
     lwz r3, 0x38(r31)
     addi r4, r1, 0x14
     li r5, 0x9
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x14
     li r4, 0x0
     bl GXLoadTexObj
@@ -621,7 +621,7 @@ asm void fn_801C68D0(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     addi r3, r4, lbl_802981D0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC6904
     li r31, 0x0
@@ -675,7 +675,7 @@ asm void fn_801C6978(...) {
     lis r4, lbl_802981D0@ha
     mr r30, r3
     addi r3, r4, lbl_802981D0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC69b8
     li r31, 0x0
@@ -761,12 +761,12 @@ asm void fn_801C6978(...) {
     frsp f3, f0
     stfs f0, 0x10(r1)
     lfs f2, 0xc(r1)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     lwz r4, 0x0(r29)
     addi r3, r1, 0x14
     addi r4, r4, 0x10
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     li r0, 0x1
     LC6b00:
     clrlwi. r0, r0, 24
@@ -822,7 +822,7 @@ asm void fn_801C6B7C(...) {
     LC6bac:
     lis r3, lbl_802981D0@ha
     addi r3, r3, lbl_802981D0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC6bc8
     li r5, 0x0
@@ -913,7 +913,7 @@ asm void fn_801C6CBC(...) {
     mr r28, r4
     mr r29, r5
     mr r30, r6
-    bl fn_8000C0C0
+    bl FindProcInstance
     mr. r31, r3
     beq LC6d08
     lwz r0, 0x38(r31)
@@ -937,7 +937,7 @@ asm void fn_801C6CBC(...) {
     stw r28, 0x34(r31)
     stw r4, 0xc(r1)
     stw r30, 0x38(r31)
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC6d50
     li r7, 0x0
@@ -985,7 +985,7 @@ asm void fn_801C6DB8(...) {
     stw r28, 0x10(r1)
     mr r28, r3
     addi r3, r4, lbl_802981D0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC6df4
     li r29, 0x0
@@ -1033,7 +1033,7 @@ asm void fn_801C6E60(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_802981D0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC6e90
     li r4, 0x0

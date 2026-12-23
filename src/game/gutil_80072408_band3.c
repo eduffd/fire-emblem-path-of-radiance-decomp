@@ -37,7 +37,7 @@ extern char lbl_80285FE8[];
 extern char lbl_80286860[];
 extern char lbl_80286DA8[];
 
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern int fn_80091D74(Work*);
 extern void fn_8003BE50(Work*);
 extern void fn_80183BE4(Work*, void*);

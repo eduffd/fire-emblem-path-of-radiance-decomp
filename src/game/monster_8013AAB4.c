@@ -1,8 +1,8 @@
 
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8001019C(...);
 extern void fn_800102BC(...);
 extern void fn_800506E0(...);
@@ -44,13 +44,13 @@ asm void fn_8013AAB4(...) {
     bne L3ab08
     li r27, 0x0
     L3ab08:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r0, 0x34(r29)
     li r3, 0x0
     ori r0, r0, 0x13
     clrlwi r4, r0, 16
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lwz r3, 0x188(r26)
     bl fn_800A8A88
     lha r28, 0x5a(r29)
@@ -73,10 +73,10 @@ asm void fn_8013AAB4(...) {
     extsh r4, r0
     crxor 6, 6, 6
     bl fn_8001019C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A6B0(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     mr r3, r29
     lha r31, 0x5a(r29)
     lwz r12, 0x0(r29)
@@ -97,10 +97,10 @@ asm void fn_8013AAB4(...) {
     extsh r4, r0
     extsh r5, r5
     bl fn_80152010
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A6B4(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     lmw r26, 0x8(r1)
     lwz r0, 0x24(r1)
     mtlr r0

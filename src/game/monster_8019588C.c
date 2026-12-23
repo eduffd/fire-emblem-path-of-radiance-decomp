@@ -16,8 +16,8 @@ extern void GXSetVtxDesc(...);
 extern void fn_80059F64(...);
 extern void fn_80067FDC(...);
 extern void fn_8006D948(...);
-extern void fn_80202024(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildTranslationMatrix(...);
 extern unsigned char lbl_8027A598[];
 extern int lbl_80368210;
 extern int lbl_8036AE48;
@@ -68,11 +68,11 @@ asm void fn_801959FC(...) {
     addi r3, r1, 0xc
     lfs f3, lbl_8036AE68(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0xc
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0xc
     li r4, 0x0
     bl GXLoadPosMtxImm

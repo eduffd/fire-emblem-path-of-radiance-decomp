@@ -156,7 +156,7 @@ extern const float lbl_803696A4;
 extern const float lbl_803696BC;
 extern void fn_80202B3C(void*, float, float, float, float, float, float);
 extern void GXSetProjection(void*, int);
-extern void fn_80202540(void*, float, float, float);
+extern void BuildTranslationMatrix(void*, float, float, float);
 extern void GXLoadPosMtxImm(void*, int);
 extern void GXSetCurrentMtx(int);
 extern void GXSetViewport(float, float, float, float, float, float);
@@ -201,7 +201,7 @@ void fn_80089680(T674EC *arg)
     if (p->u40.b.f43 != 0) {
         fn_80202B3C(mtx, lbl_80369690, lbl_80369694, lbl_80369690, lbl_80369698, lbl_80369690, lbl_8036969C);
         GXSetProjection(mtx, 1);
-        fn_80202540(mtx, lbl_80369690, lbl_80369690, lbl_803696A0);
+        BuildTranslationMatrix(mtx, lbl_80369690, lbl_80369690, lbl_803696A0);
         GXLoadPosMtxImm(mtx, 0);
         GXSetCurrentMtx(0);
         GXSetViewport(lbl_80369690, lbl_80369690, lbl_80369698, lbl_80369694, lbl_80369690, lbl_803696A4);

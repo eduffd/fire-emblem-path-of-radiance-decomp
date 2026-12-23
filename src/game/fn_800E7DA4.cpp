@@ -4,7 +4,7 @@
    non-dynamic 0x10-byte base puts the derived vptr at +0x10. All virtuals
    are undefined, so no vtable is emitted; slot = (vtable offset / 4) - 2. */
 
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 
 extern char lbl_80272230[];
 
@@ -37,5 +37,5 @@ public:
 };
 
 extern "C" void fn_800E7DA4(Mon* arg0, void* arg1) {
-    arg0->v2(lbl_80272230 + 0x2e, fn_800C93EC(arg1));
+    arg0->v2(lbl_80272230 + 0x2e, GetStringData(arg1));
 }

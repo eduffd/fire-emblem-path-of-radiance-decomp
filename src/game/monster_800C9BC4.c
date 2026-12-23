@@ -1,6 +1,6 @@
 
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
 
@@ -164,7 +164,7 @@ asm void fn_800C9BC4(...) {
     cmplw r30, r29
     bgt Lc9dd0
     slwi r3, r29, 2
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r25, r3
     bne Lc9e20
     lis r4, __files@ha

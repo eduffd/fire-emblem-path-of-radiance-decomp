@@ -5,7 +5,7 @@ extern char lbl_80366E40;
 extern char lbl_80366E41;
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void memcmp(...);
 extern void memcpy(...);
@@ -146,7 +146,7 @@ asm void fn_800C94F8(...) {
     addi r0, r29, 0x3
     subf r31, r3, r0
     addi r3, r31, 0x1
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r24, r3
     bne Lc960c
     lis r4, __files@ha

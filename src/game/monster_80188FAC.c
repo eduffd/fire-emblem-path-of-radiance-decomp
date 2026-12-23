@@ -26,7 +26,7 @@ extern void fn_8005FC74(...);
 extern void fn_8005FEE8(...);
 extern void fn_80060440(...);
 extern void fn_800639B4(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_8012B3C0(...);
 extern void fn_8014746C(...);
 extern void fn_8014CAD4(...);
@@ -294,11 +294,11 @@ asm void fn_801890B4(...) {
     bl fn_8014746C
     L892d4:
     lwz r3, 0x54(r28)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x54(r28)
     lwz r3, 0x6c(r28)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x6c(r28)
     psq_l f31, 0x68(r1), 0, 0

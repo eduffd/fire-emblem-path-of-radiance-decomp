@@ -4,7 +4,7 @@ extern void fn_8000C070(...);
 extern void fn_8003A114(...);
 extern void fn_8007B990(...);
 extern void fn_8007BA4C(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern unsigned char lbl_80277EA0[];
 extern int lbl_80367240;
 extern float lbl_8036AA34;
@@ -141,7 +141,7 @@ asm void fn_8016BBB8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x8a
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r0, 0x30(r31)
     rlwinm r0, r0, 0, 28, 26
     stw r0, 0x30(r31)
@@ -156,7 +156,7 @@ asm void fn_8016BBB8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0xa7
-    bl fn_801475FC
+    bl StartSoundEffect
     b L6C154
     L6BDBC:
     rlwinm. r0, r4, 0, 22, 22
@@ -169,7 +169,7 @@ asm void fn_8016BBB8(...) {
     li r4, 0x64
     sth r0, 0x36(r31)
     addi r3, r3, 0xa7
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r0, 0x30(r31)
     ori r0, r0, 0x10
     stw r0, 0x30(r31)
@@ -246,7 +246,7 @@ asm void fn_8016BBB8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0xb7
-    bl fn_801475FC
+    bl StartSoundEffect
     b L6C154
     L6BF00:
     lis r3, 0x400
@@ -320,7 +320,7 @@ asm void fn_8016BBB8(...) {
     li r4, 0x64
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0xb7
-    bl fn_801475FC
+    bl StartSoundEffect
     b L6C154
     L6C008:
     lha r4, 0x36(r31)

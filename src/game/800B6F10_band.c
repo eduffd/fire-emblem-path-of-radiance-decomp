@@ -1,7 +1,7 @@
 /* Band of game/monster_800B49D0.s: .text 0x800B6F10-0x800B72CC. */
 
 extern void* fn_800C0658(void);
-extern void fn_8000CAA0(void* arg0, void* arg1);
+extern void CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_801E2594(void* arg0);
 extern int fn_800EB774(void);
@@ -23,8 +23,8 @@ extern void fn_800163F8(void);
 extern void fn_80016180(void);
 extern void fn_800BDED8(void* arg0);
 extern void fn_801E3654(void* arg0, void* arg1);
-extern void fn_800C4588(void* arg0);
-extern void fn_801475FC(void* arg0, int arg1);
+extern void HeapFree(void* arg0);
+extern void StartSoundEffect(void* arg0, int arg1);
 
 extern void* lbl_80367840;
 extern void* lbl_803682F0;
@@ -38,7 +38,7 @@ extern unsigned char lbl_802CA518[];
 extern unsigned char lbl_80330708[];
 
 int fn_800B6F10(void) {
-    fn_8000CAA0(lbl_8028D26C, fn_800C0658());
+    CreateProcChild(lbl_8028D26C, fn_800C0658());
     fn_80013864();
     return 1;
 }
@@ -141,7 +141,7 @@ int fn_800B727C(void) {
     fn_800BDED8(lbl_80330708 + 0xB4);
     fn_800162B8();
     fn_801E3654(buf, lbl_80367840);
-    fn_800C4588(lbl_80367840);
+    HeapFree(lbl_80367840);
     lbl_80367840 = 0;
     return 1;
 }

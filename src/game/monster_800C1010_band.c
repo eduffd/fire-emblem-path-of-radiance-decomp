@@ -3,16 +3,16 @@
 extern char lbl_8028D560[];
 extern char lbl_8028D588[];
 
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void fn_8000CA64(void*, void*);
 extern void fn_80016180(void);
 extern int fn_80040824(void);
 
 int fn_800C1010(void) {
-    if (fn_8000C0C0(lbl_8028D560) != 0) {
+    if (FindProcInstance(lbl_8028D560) != 0) {
         return 1;
     }
-    return (int)fn_8000C0C0(lbl_8028D588) != 0;
+    return (int)FindProcInstance(lbl_8028D588) != 0;
 }
 
 void fn_800C1060(void* arg0) {

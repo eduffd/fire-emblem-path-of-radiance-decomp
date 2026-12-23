@@ -3,7 +3,7 @@
 extern int fn_8008A59C(void);
 extern char* fn_80019E8C(char* str);
 extern int fn_801E3570(char* arg0, char* arg1);
-extern void fn_801475FC(void* arg0, int arg1);
+extern void StartSoundEffect(void* arg0, int arg1);
 extern void fn_8000C070(void* arg0, int arg1);
 extern void fn_8008A290(int arg0, int arg1);
 extern void fn_80057E64(void* arg0, int arg1);
@@ -13,12 +13,12 @@ extern char* fn_8000E0E4(char* arg0);
 extern void fn_8006EDA0(void* arg0);
 extern void fn_80161F7C(void);
 extern void fn_80057A10(void* arg0, int arg1);
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 extern int fn_8005C6A0(char* arg0);
 extern int fn_80161FB8(void);
 extern void fn_80162054(void);
 extern void fn_8000C188(void* arg0);
-extern void* fn_800C42D8(int size);
+extern void* HeapAlloc(int size);
 extern int fn_80057A64(void* arg0, int arg1);
 extern void fn_80057E98(void* arg0, int arg1, int arg2);
 extern void fn_80057E5C(void* arg0, int arg1);
@@ -62,14 +62,14 @@ void fn_801F3D08(char* arg0) {
     *(char*)(p + 0xb4) = 0;
     *(short*)(p + 0x38) = 0;
     *(short*)(p + 0x3a) = 0xff;
-    v = (int)fn_800C42D8(0x58);
+    v = (int)HeapAlloc(0x58);
     if (v != 0) {
         v = fn_80057A64((void*)v, 8);
     }
     *(int*)(p + 0xdc) = v;
     fn_80057E98((void*)*(int*)(p + 0xdc), 0x12c, 0x18);
     fn_80057E5C((void*)*(int*)(p + 0xdc), 1);
-    v = (int)fn_800C42D8(0x58);
+    v = (int)HeapAlloc(0x58);
     if (v != 0) {
         v = fn_80057A64((void*)v, 4);
     }
@@ -78,7 +78,7 @@ void fn_801F3D08(char* arg0) {
     fn_80057E5C((void*)*(int*)(p + 0xe0), 1);
     fn_80057E64((void*)*(int*)(p + 0xdc), 0);
     fn_80057E64((void*)*(int*)(p + 0xe0), 0);
-    v = (int)fn_800C42D8(0x30);
+    v = (int)HeapAlloc(0x30);
     if (v != 0) {
         v = fn_80057998((void*)v);
     }

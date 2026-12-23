@@ -1,10 +1,10 @@
 
-extern void fn_80009B8C(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000E0E4(...);
 extern void fn_800102BC(...);
 extern void fn_8001CB64(...);
@@ -32,7 +32,7 @@ extern void fn_800939FC(...);
 extern void fn_800949A4(...);
 extern void fn_80094CDC(...);
 extern void fn_8010FF24(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80166AE8(...);
 
 extern unsigned char lbl_8026C0B8[];
@@ -111,7 +111,7 @@ asm void fn_80075664(...) {
     addi r0, r4, lbl_802872B0@l
     lwz r4, 0x18(r3)
     mr r3, r0
-    bl fn_8000CAA0
+    bl CreateProcChild
     L75734:
     li r3, 0x6
     b L7576c
@@ -126,7 +126,7 @@ asm void fn_80075664(...) {
     lis r3, lbl_802872B0@ha
     lwz r4, 0x18(r30)
     addi r3, r3, lbl_802872B0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     L75768:
     li r3, 0x5
     L7576c:
@@ -569,7 +569,7 @@ asm void fn_80075C78(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026C0B8@l
     addi r3, r3, 0x277
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_802EF4C8@ha
     addi r3, r3, lbl_802EF4C8@l
     bl fn_800285C0
@@ -594,7 +594,7 @@ asm void fn_80075C78(...) {
     lis r3, lbl_802872B0@ha
     lwz r4, 0x18(r31)
     addi r3, r3, lbl_802872B0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     L75d80:
     lwz r26, 0x18(r31)
     lbz r31, 0x62(r26)
@@ -709,7 +709,7 @@ asm void fn_80075EB4(...) {
     li r4, 0x64
     addi r3, r3, lbl_8026C0B8@l
     addi r3, r3, 0x29e
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_802EF4C8@ha
     addi r30, r3, lbl_802EF4C8@l
     lbz r4, 0xa(r30)
@@ -748,7 +748,7 @@ asm void fn_80075EB4(...) {
     lis r3, lbl_802872B0@ha
     lwz r4, 0x18(r31)
     addi r3, r3, lbl_802872B0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     L75f88:
     lwz r30, 0x18(r31)
     lbz r31, 0x62(r30)
@@ -928,14 +928,14 @@ asm void fn_80076174(...) {
     fmr f31, f1
     sth r0, 0x30(r29)
     sth r0, 0x32(r29)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f0, lbl_80369378(r0)
     fmuls f0, f0, f31
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r3, 0xc(r1)
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     lfs f0, lbl_8036937C(r0)
     mr r3, r31
     lfs f2, lbl_80369380(r0)
@@ -953,10 +953,10 @@ asm void fn_80076174(...) {
     lha r0, 0x3a(r29)
     cmpwi r0, 0x5
     blt L762e4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80369390(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     mr r3, r31
     lwz r12, 0x4(r31)
     lwz r12, 0x50(r12)
@@ -999,10 +999,10 @@ asm void fn_80076174(...) {
     li r8, 0x4b
     li r9, 0x1
     bl fn_8008AB7C
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036939C(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     L762e4:
     lis r3, lbl_80330EAC@ha
     lfs f1, lbl_803693AC(r0)

@@ -1,8 +1,8 @@
 
 extern void __register_global_object(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
@@ -210,7 +210,7 @@ asm void fn_801C9CBC(...) {
     addi r4, r1, 0x8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
     bl fn_800C9A60
@@ -382,7 +382,7 @@ asm void fn_801C9EE0(...) {
     mr r5, r3
     addi r3, r1, 0x2c
     addi r4, r1, 0x38
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x14
     addi r4, r1, 0x2c
     bl fn_800C9B6C
@@ -414,7 +414,7 @@ asm void fn_801C9EE0(...) {
     addi r4, r1, 0x8
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
     bl fn_800C9A60

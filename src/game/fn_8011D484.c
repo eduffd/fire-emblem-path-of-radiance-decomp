@@ -2,12 +2,12 @@
 
 extern unsigned char lbl_8028FE50[0x80];
 
-extern void* fn_8000C0C0(void* arg0);
+extern void* FindProcInstance(void* arg0);
 
 void* fn_8011D484(void) {
     void* var_r3;
 
-    var_r3 = fn_8000C0C0(lbl_8028FE50);
+    var_r3 = FindProcInstance(lbl_8028FE50);
     if (var_r3 != 0) {
         var_r3 = *(void**)((char*)var_r3 + 0x58);
         if (var_r3 != 0) {

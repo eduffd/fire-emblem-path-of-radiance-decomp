@@ -3,16 +3,16 @@
 extern void fn_8000A408(...);
 extern void fn_8000BCA4(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80024398(...);
 extern void fn_8003F670(...);
 extern void fn_8007D064(...);
 extern void fn_800AA208(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8013FEF0(...);
 extern void fn_80140304(...);
 extern void fn_801403F0(...);
@@ -90,12 +90,12 @@ asm void fn_8016969C(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80293D8C@l
     stw r31, 0xc(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     mr. r31, r3
     beq L696CC
     bl fn_800AA208
     mr r3, r31
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L696CC:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -111,7 +111,7 @@ asm void fn_801696E0(...) {
     lis r3, lbl_80293D8C@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80293D8C@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -130,7 +130,7 @@ asm void fn_80169714(...) {
     stw r0, 0x14(r1)
     addi r3, r5, lbl_80293D8C@l
     stw r31, 0xc(r1)
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr. r31, r3
     beq L69758
     bl fn_801403F0
@@ -165,7 +165,7 @@ asm void fn_8016978C(...) {
     stw r0, 0x14(r1)
     addi r3, r5, lbl_80293D8C@l
     stw r31, 0xc(r1)
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr. r31, r3
     beq L697D0
     bl fn_801403F0
@@ -200,7 +200,7 @@ asm void fn_80169804(...) {
     stw r0, 0x14(r1)
     addi r3, r5, lbl_80293D8C@l
     stw r31, 0xc(r1)
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr. r31, r3
     beq L69848
     bl fn_801403F0
@@ -356,7 +356,7 @@ asm void fn_80169948(...) {
     stw r3, lbl_80368130(r0)
     L69A38:
     li r3, 0x20
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L69AE0
     lis r5, lbl_802845E8@ha

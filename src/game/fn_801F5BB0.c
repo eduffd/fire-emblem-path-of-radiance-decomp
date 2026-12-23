@@ -1,12 +1,12 @@
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 extern void fn_80109020(int arg0);
 extern void fn_8000BF00(void* arg0);
 extern void* fn_800C4638(int arg0, void* arg1, int arg2);
 extern void* memset(void* arg0, int arg1, int arg2);
 extern void fn_80109180(void* arg0, void* arg1);
-extern void fn_8000A258(void);
-extern void fn_80009D74(float arg0, float arg1, float arg2, float arg3);
-extern void fn_8000A248(void);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetStateTransform(float arg0, float arg1, float arg2, float arg3);
+extern void Prim2DEndStateSetup(void);
 extern void fn_801DDAC8(void* arg0);
 extern void fn_801DCD3C(void* arg0);
 extern void fn_8000CAF0(void* arg0, int arg1);
@@ -19,7 +19,7 @@ extern float lbl_8036B908;
 
 void fn_801F5BB0(void* arg0) {
     if (*(unsigned int*)((char*)arg0 + 0x50) != 0) {
-        fn_800C4588(*(void**)((char*)arg0 + 0x50));
+        HeapFree(*(void**)((char*)arg0 + 0x50));
         *(int*)((char*)arg0 + 0x50) = 0;
     }
     fn_80109020(0);
@@ -44,9 +44,9 @@ void fn_801F5C88(void* arg0) {
     void* var_r31;
 
     var_r31 = arg0;
-    fn_8000A258();
-    fn_80009D74(lbl_8036B8E8, lbl_8036B8E8, lbl_8036B908, lbl_8036B8EC);
-    fn_8000A248();
+    Prim2DBeginStateSetup();
+    Prim2DSetStateTransform(lbl_8036B8E8, lbl_8036B8E8, lbl_8036B908, lbl_8036B8EC);
+    Prim2DEndStateSetup();
     fn_801DDAC8(*(void**)((char*)var_r31 + 0x50));
     fn_801DCD3C(*(void**)((char*)var_r31 + 0x50));
 }

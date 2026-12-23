@@ -1,6 +1,6 @@
 
 extern void fn_8001D2C8(...);
-extern void fn_800C96F8(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
@@ -36,7 +36,7 @@ asm void fn_800CAF74(...) {
     mr r5, r3
     mr r4, r30
     addi r3, r1, 0xc
-    bl fn_800C96F8
+    bl SetString
     b LCB040
     LCAFD4:
     lis r3, lbl_80330EAC@ha
@@ -67,7 +67,7 @@ asm void fn_800CAF74(...) {
     mr r5, r3
     addi r3, r1, 0xc
     addi r4, r1, 0x18
-    bl fn_800C96F8
+    bl SetString
     LCB040:
     mr r3, r31
     addi r4, r1, 0xc
@@ -107,7 +107,7 @@ asm void fn_800CB070(...) {
     mr r5, r3
     mr r4, r30
     addi r3, r1, 0xc
-    bl fn_800C96F8
+    bl SetString
     b LCB13C
     LCB0D0:
     lis r3, lbl_80330EAC@ha
@@ -138,7 +138,7 @@ asm void fn_800CB070(...) {
     mr r5, r3
     addi r3, r1, 0xc
     addi r4, r1, 0x18
-    bl fn_800C96F8
+    bl SetString
     LCB13C:
     mr r3, r31
     addi r4, r1, 0xc

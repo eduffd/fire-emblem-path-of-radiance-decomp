@@ -3,11 +3,11 @@
 extern unsigned char lbl_8026E470[0x50];
 extern unsigned char lbl_8028C870[0x70];
 extern void fn_800A5D1C(void*, int, int);
-extern void fn_8000CAA0(void*, int);
+extern void CreateProcChild(void*, int);
 extern void fn_80148618(void*, int);
 
 void fn_800A9088(int arg0) {
-    fn_8000CAA0(lbl_8028C870, arg0);
+    CreateProcChild(lbl_8028C870, arg0);
 }
 
 void fn_800A90B4(void) {

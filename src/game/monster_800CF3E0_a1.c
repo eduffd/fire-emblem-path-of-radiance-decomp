@@ -1,22 +1,22 @@
 
 extern void fn_80007124(...);
 extern void fn_80007290(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
-extern void fn_8000CAA0(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
+extern void CreateProcChild(...);
 extern void fn_8002595C(...);
 extern void fn_800BED64(...);
 extern void fn_800BEEF4(...);
 extern void fn_800BFB10(...);
 extern void fn_800BFCA8(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
@@ -129,7 +129,7 @@ extern void fn_80199318(...);
 extern void fn_801B6098(...);
 extern void fn_801B6164(...);
 extern void fn_801C9D94(...);
-extern void fn_80202300(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern void sprintf(...);
 extern void strlen(...);
@@ -862,7 +862,7 @@ asm void fn_800CFDDC(...) {
     addi r4, r4, lbl_802704F8@l
     addi r3, r29, 0xb8
     addi r4, r4, 0x1b0
-    bl fn_800C96F8
+    bl SetString
     li r0, 0x1
     stb r0, 0x196(r29)
     lwz r3, 0x4(r29)
@@ -895,7 +895,7 @@ asm void fn_800CFDDC(...) {
     addi r4, r1, 0x48
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x48
     li r4, -0x1
     bl fn_800C9A60
@@ -914,7 +914,7 @@ asm void fn_800CFDDC(...) {
     addi r4, r4, lbl_802704F8@l
     addi r3, r29, 0xb8
     addi r4, r4, 0x572
-    bl fn_800C96F8
+    bl SetString
     lwz r3, 0x4(r29)
     addi r4, r29, 0xb8
     bl fn_800E7B80
@@ -941,7 +941,7 @@ asm void fn_800CFDDC(...) {
     mr r5, r3
     mr r4, r31
     addi r3, r29, 0xb8
-    bl fn_800C96F8
+    bl SetString
     lwz r3, 0x4(r29)
     addi r4, r29, 0xb8
     bl fn_800E7B80
@@ -1009,7 +1009,7 @@ asm void fn_800CFDDC(...) {
     lfs f25, 0x1c(r1)
     lfs f26, 0x20(r1)
     lfs f1, lbl_80369DD8(r0)
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x84
     addi r3, r1, 0xd0
     mr r5, r4
@@ -1187,21 +1187,21 @@ asm void fn_800CFDDC(...) {
     lbz r0, 0x194(r29)
     cmplwi r0, 0x0
     beq L0640
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80369DC8(r0)
     lfs f4, lbl_80369DE8(r0)
     fmr f2, f1
     fmr f3, f1
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x23
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_80369DEC(r0)
     lfs f2, lbl_80369DF0(r0)
-    bl fn_80007858
+    bl Prim2DSetPosition
     lis r3, lbl_802704F8@ha
     fmr f1, f29
     addi r4, r3, lbl_802704F8@l
@@ -1218,12 +1218,12 @@ asm void fn_800CFDDC(...) {
     li r5, 0xff
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_80369DEC(r0)
     lfs f2, lbl_80369DF4(r0)
-    bl fn_80007858
+    bl Prim2DSetPosition
     lis r3, lbl_802704F8@ha
     fmr f1, f24
     addi r4, r3, lbl_802704F8@l
@@ -1240,12 +1240,12 @@ asm void fn_800CFDDC(...) {
     li r5, 0xff
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_80369DEC(r0)
     lfs f2, lbl_80369DF8(r0)
-    bl fn_80007858
+    bl Prim2DSetPosition
     lis r3, lbl_802704F8@ha
     fmr f1, f23
     addi r4, r3, lbl_802704F8@l
@@ -1261,7 +1261,7 @@ asm void fn_800CFDDC(...) {
     li r5, 0xff
     li r6, 0xff
     bl fn_80007290
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r3, 0x90(r29)
     li r4, 0x0
     li r5, 0x8a
@@ -4381,7 +4381,7 @@ asm void fn_800D0C5C(...) {
     lis r3, lbl_8028DA7C@ha
     lwz r4, lbl_80367884(r0)
     addi r3, r3, lbl_8028DA7C@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r3, lbl_8032FF08@ha
     li r4, 0x6a4
     addi r3, r3, lbl_8032FF08@l

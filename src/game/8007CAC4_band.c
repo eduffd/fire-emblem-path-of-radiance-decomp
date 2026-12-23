@@ -1,5 +1,5 @@
 extern void* lbl_80367488;
-extern int fn_8000C0C0(void*);
+extern int FindProcInstance(void*);
 
 extern char lbl_80289894[];
 
@@ -14,5 +14,5 @@ int fn_8007CAC4(void) {
 }
 
 int fn_8007CB08(void) {
-    return fn_8000C0C0(&lbl_80289894) != 0;
+    return FindProcInstance(&lbl_80289894) != 0;
 }

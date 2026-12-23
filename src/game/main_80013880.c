@@ -211,7 +211,7 @@ asm void fn_80013A90(...) {
     blr
 }
 
-asm void fn_80013AE8(...) {
+asm void RegisterScriptCommand(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0

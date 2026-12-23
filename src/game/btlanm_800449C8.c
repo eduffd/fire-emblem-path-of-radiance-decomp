@@ -36,12 +36,12 @@ extern void fn_80069DB4(...);
 extern void fn_80069E74(...);
 extern void fn_80069EA8(...);
 extern void fn_800C15A8(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_800C4638(...);
-extern void fn_80202024(...);
+extern void MatrixMultiply(...);
 extern void fn_80202238(...);
-extern void fn_80202540(...);
+extern void BuildTranslationMatrix(...);
 extern void memcpy(...);
 
 extern unsigned char lbl_8026A660[];
@@ -90,11 +90,11 @@ asm void fn_800449C8(...) {
     lfs f3, lbl_80368F54(r0)
     addi r3, r1, 0x14
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x14
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x14
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -829,7 +829,7 @@ asm void fn_80044BE4(...) {
     cmplwi r0, 0x0
     beq L45570
     mr r3, r0
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0xa4(r27)
     L45570:
@@ -852,9 +852,9 @@ asm void fn_80044BE4(...) {
     mr r4, r23
     bl DCFlushRange
     mr r3, r22
-    bl fn_800C4588
+    bl HeapFree
     mr r3, r21
-    bl fn_800C4588
+    bl HeapFree
     lis r3, lbl_8026A660@ha
     lwz r4, 0xa8(r27)
     addi r3, r3, lbl_8026A660@l

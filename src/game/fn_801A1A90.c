@@ -7,7 +7,7 @@
    and if == 1 call fn_8000CAF0(lbl_80296F68, p), else
    fn_8000BF00(lbl_80296F68). Return 1. */
 
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
 extern void fn_8000BF00(void*);
@@ -29,7 +29,7 @@ static inline unsigned char* initbits(unsigned char* q) {
 }
 
 int fn_801A1A90(int arg0) {
-    unsigned char* p = fn_8000C0C0(lbl_80296F90);
+    unsigned char* p = FindProcInstance(lbl_80296F90);
 
     p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
     if (p != 0) {

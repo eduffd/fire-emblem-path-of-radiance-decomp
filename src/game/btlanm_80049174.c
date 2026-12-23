@@ -1,6 +1,6 @@
 
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80059F64(...);
 extern void fn_8005F7B0(...);
@@ -38,7 +38,7 @@ asm void fn_80049174(...) {
     beq L491E4
     lis r3, lbl_80285710@ha
     addi r3, r3, lbl_80285710@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L491F4
     L491E4:
     lis r3, lbl_80285710@ha

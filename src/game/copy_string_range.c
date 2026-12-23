@@ -6,7 +6,7 @@ extern void* memcpy(void* arg0, void* arg1, int arg2);
 extern char __files[];
 extern char lbl_80270350[];
 
-void* fn_800C9758(void* arg0, void* __restrict arg1, unsigned int arg2, unsigned int arg3) {
+void* CopyStringRange(void* arg0, void* __restrict arg1, unsigned int arg2, unsigned int arg3) {
     unsigned int t;
     unsigned int* p;
     unsigned int count;

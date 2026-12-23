@@ -1,5 +1,5 @@
 extern void* fn_800241C8(void*);
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern int sprintf(char*, char*, ...);
 extern void fn_800A5D1C(char*, int, int);
 extern void fn_80146B00(void);
@@ -40,7 +40,7 @@ int fn_800A3864(int arg0, void* arg1, void* arg2) {
         return 16;
     }
     p = fn_800241C8(arg1);
-    fn_8000CAA0(lbl_80289F98, *(void**)((char*)p + 0x18));
+    CreateProcChild(lbl_80289F98, *(void**)((char*)p + 0x18));
     sprintf(buf, &lbl_8026D8D8[0x7eb], lbl_80312290[idx]);
     fn_800A5D1C(buf, 0, 1);
     fn_80146B00();

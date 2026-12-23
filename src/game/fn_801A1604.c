@@ -3,21 +3,21 @@
    fn_801A1960 lazy-init shape (ternary + static-inline initp,
    q = fn_80127C48() ?: fn_800C0658(), fn_8000CAF0(lbl_80296FA8,
    q)) feeding fn_80105F0C(self, p, 3), then a second phase: the
-   fresh fn_8000C0C0(lbl_80296FA8) re-query (re-materialized
+   fresh FindProcInstance(lbl_80296FA8) re-query (re-materialized
    after the call, never CSE'd) gates a short-circuit
    `!= 0 || fn_80183974()` - the branchless neg/or/srwi.-31
    setne on the pointer, clrlwi. on the unsigned char return -
-   whose body is fn_80013864() + fn_8000CAA0(lbl_80296FCC,
+   whose body is fn_80013864() + CreateProcChild(lbl_80296FCC,
    fn_800C0658()); return 1. */
 
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
 extern int fn_80105F0C(void*, void*, int);
 extern unsigned char fn_80183974(void);
 extern void fn_80013864(void);
-extern void fn_8000CAA0(void*, int);
+extern void CreateProcChild(void*, int);
 extern unsigned char lbl_80296FA8[];
 extern unsigned char lbl_80296FCC[];
 
@@ -31,15 +31,15 @@ static inline unsigned char* initp(void) {
 }
 
 int fn_801A1604(void* arg0) {
-    unsigned char* p = fn_8000C0C0(lbl_80296FA8);
+    unsigned char* p = FindProcInstance(lbl_80296FA8);
     int ok;
 
     p = p != 0 ? p : initp();
     fn_80105F0C(arg0, p, 3);
-    ok = fn_8000C0C0(lbl_80296FA8) != 0;
+    ok = FindProcInstance(lbl_80296FA8) != 0;
     if (ok || fn_80183974()) {
         fn_80013864();
-        fn_8000CAA0(lbl_80296FCC, fn_800C0658());
+        CreateProcChild(lbl_80296FCC, fn_800C0658());
     }
     return 1;
 }

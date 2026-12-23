@@ -2,7 +2,7 @@
 extern void fn_8000BCA4(...);
 extern void fn_8000BD98(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D354(...);
 extern void fn_800162B8(...);
@@ -119,7 +119,7 @@ asm void fn_80127B50(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r4, lbl_80290480@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     mr. r4, r3
     bne L27B80
     li r3, 0x0

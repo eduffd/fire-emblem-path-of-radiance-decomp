@@ -9,11 +9,11 @@ extern float lbl_80368BCC;
 extern float lbl_80368BD0;
 extern float lbl_80368BD4;
 
-extern void fn_80009D74(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000A454(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8014BB58(...);
 asm void fn_8000A420(...) {
     nofralloc
@@ -339,13 +339,13 @@ asm void fn_8000A860(...) {
     stw r29, 0x24(r1)
     stw r3, 0x10(r1)
     stw r0, 0xc(r1)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80368BCC(r0)
     lfs f3, lbl_80368BD0(r0)
     fmr f2, f1
     lfs f4, lbl_80368BD4(r0)
-    bl fn_80009D74
-    bl fn_8000A248
+    bl Prim2DSetStateTransform
+    bl Prim2DEndStateSetup
     lis r4, lbl_802ADADC@ha
     lis r3, lbl_802838C8@ha
     addi r31, r4, lbl_802ADADC@l
@@ -562,7 +562,7 @@ asm void fn_8000AA60(...) {
     L0AB60:
     cmplwi r3, 0x0
     beq L0AB6C
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L0AB6C:
     lwz r4, 0x4(r31)
     li r3, 0x1

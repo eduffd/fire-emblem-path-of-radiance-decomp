@@ -13,7 +13,7 @@ extern const float lbl_80369088;
 extern const float lbl_8036908C;
 
 extern void* fn_8000CAF0(void*, int);
-extern void* fn_800C42D8(void*);
+extern void* HeapAlloc(void*);
 extern void* fn_8000D354(void*);
 
 typedef struct BtlAnmSub BtlAnmSub;
@@ -68,7 +68,7 @@ void* fn_80053C30(void* arg, unsigned int type) {
         type = 4;
     }
     obj = fn_8000CAF0(lbl_80285990, type);
-    obj->sub = fn_800C42D8((void*)0x60);
+    obj->sub = HeapAlloc((void*)0x60);
     sub = obj->sub;
     sub->unk0C = lbl_80369084;
     sub->unk10 = lbl_80369084;

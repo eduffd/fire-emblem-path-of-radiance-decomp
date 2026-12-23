@@ -1,6 +1,6 @@
 extern int fn_800971F8(int);
 extern int fn_80096EEC(int*, int);
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern void fn_8000C070(void*, int);
 extern void fn_800056A0(int);
 extern void* fn_80095BB0(void*);
@@ -36,7 +36,7 @@ void fn_80099BF8(void* arg0) {
     for (i = 0; i < n; i++) {
         v = buf[n - (i + 1)];
         if (v != 0x40000) {
-            p = fn_8000CAA0(&lbl_80289C38, node);
+            p = CreateProcChild(&lbl_80289C38, node);
             *(int*)((char*)p + 0x60) = v;
             node = p;
         }

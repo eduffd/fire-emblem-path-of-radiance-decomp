@@ -11,7 +11,7 @@ extern unsigned char lbl_80367B0C;
 
 extern unsigned char* fn_8000D2BC(void*);
 extern signed char fn_80146BE4(void*);
-extern void fn_801475FC(void*, int);
+extern void StartSoundEffect(void*, int);
 
 int fn_8014A910(void) {
     return 0x40;
@@ -61,7 +61,7 @@ int fn_8014A98C(int a0, int a1, unsigned char* arg) {
         goto do_call;
     }
 do_call:
-    fn_801475FC(obj, 0x64);
+    StartSoundEffect(obj, 0x64);
 done:
     return 0;
 }

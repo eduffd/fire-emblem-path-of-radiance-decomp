@@ -1,5 +1,5 @@
 extern void fn_800EBD78(int, int);
-extern void fn_8000CAA0(void*);
+extern void CreateProcChild(void*);
 extern void fn_801E25EC(void*);
 extern void fn_800EB578(void);
 extern void fn_800EBF58(void);
@@ -67,7 +67,7 @@ void* fn_8009FD8C(void) {
 }
 
 int fn_8009FD9C(void) {
-    fn_8000CAA0(lbl_8028A384);
+    CreateProcChild(lbl_8028A384);
     return 0;
 }
 
@@ -76,7 +76,7 @@ void* fn_8009FDC8(void) {
 }
 
 int fn_8009FDD8(void) {
-    fn_8000CAA0(lbl_8028A350);
+    CreateProcChild(lbl_8028A350);
     return 0;
 }
 
@@ -85,7 +85,7 @@ void* fn_8009FE04(void) {
 }
 
 int fn_8009FE14(void) {
-    fn_8000CAA0(lbl_8028A31C);
+    CreateProcChild(lbl_8028A31C);
     return 0;
 }
 
@@ -94,7 +94,7 @@ void* fn_8009FE40(void) {
 }
 
 int fn_8009FE50(void) {
-    fn_8000CAA0(lbl_8028A2E8);
+    CreateProcChild(lbl_8028A2E8);
     return 0;
 }
 
@@ -103,7 +103,7 @@ void* fn_8009FE7C(void) {
 }
 
 int fn_8009FE8C(void) {
-    fn_8000CAA0(lbl_8028A2D0);
+    CreateProcChild(lbl_8028A2D0);
     return 0;
 }
 
@@ -122,7 +122,7 @@ void* fn_8009FEF4(void) {
 }
 
 int fn_8009FF04(void) {
-    fn_8000CAA0(lbl_8028A2B0);
+    CreateProcChild(lbl_8028A2B0);
     return 0;
 }
 
@@ -131,7 +131,7 @@ void* fn_8009FF30(void) {
 }
 
 int fn_8009FF40(void) {
-    fn_8000CAA0(lbl_8028A298);
+    CreateProcChild(lbl_8028A298);
     return 0;
 }
 

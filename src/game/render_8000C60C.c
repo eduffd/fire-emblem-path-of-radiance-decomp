@@ -9,10 +9,10 @@ extern int lbl_80367148;
 extern void fn_8000C52C(...);
 extern void fn_8000C540(...);
 extern void fn_8000C6AC(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 
-asm void fn_8000C60C(...) {
+asm void DestroyProcInstance(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -336,7 +336,7 @@ asm void fn_8000CA64(...) {
     L0CA7C:
     cmpwi r4, 0x0
     bge L0CA8C
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L0CA90
     L0CA8C:
     bl fn_8000CAF0
@@ -347,7 +347,7 @@ asm void fn_8000CA64(...) {
     blr
 }
 
-asm void fn_8000CAA0(...) {
+asm void CreateProcChild(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0

@@ -19,10 +19,10 @@ extern void* fn_8009809C(void);
 extern void fn_80050BA8(void* arg0, int arg1, int arg2);
 extern char* strcpy(char* arg0, const char* arg1);
 extern void fn_8000C070(void* arg0, int arg1);
-extern void fn_80013AE8(char* arg0, void* arg1, int arg2, void* arg3);
+extern void RegisterScriptCommand(char* arg0, void* arg1, int arg2, void* arg3);
 extern unsigned char fn_80194E38(void);
 extern int fn_800C0658(void);
-extern void fn_8000CAA0(char* arg0, void* arg1);
+extern void CreateProcChild(char* arg0, void* arg1);
 extern void fn_80013864(void);
 extern int fn_80194F54(void);
 extern void fn_8019514C(int arg0, void* arg1);
@@ -49,13 +49,13 @@ extern int fn_8019D7A8(void);
 extern int fn_8019D90C(void);
 
 void fn_8019D6C8(void) {
-    fn_80013AE8(lbl_8027AC44 + 0xdf, fn_8019D9BC, 5, lbl_8027AC44);
-    fn_80013AE8(lbl_8027AC44 + 0xf0, fn_8019D958, 2, lbl_8027AC44);
-    fn_80013AE8(lbl_8027AC44 + 0x100, fn_8019D8CC, 2, lbl_8027AC44);
-    fn_80013AE8(lbl_8027AC44 + 0x110, fn_8019D850, 5, lbl_8027AC44);
-    fn_80013AE8(lbl_8027AC44 + 0x120, fn_8019D930, 1, lbl_8027AC44);
-    fn_80013AE8(lbl_8027AC44 + 0x132, fn_8019D7A8, 0, lbl_8027AC44);
-    fn_80013AE8(lbl_8027AC44 + 0x141, fn_8019D90C, 0, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0xdf, fn_8019D9BC, 5, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0xf0, fn_8019D958, 2, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0x100, fn_8019D8CC, 2, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0x110, fn_8019D850, 5, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0x120, fn_8019D930, 1, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0x132, fn_8019D7A8, 0, lbl_8027AC44);
+    RegisterScriptCommand(lbl_8027AC44 + 0x141, fn_8019D90C, 0, lbl_8027AC44);
 }
 
 int fn_8019D7A8(void) {
@@ -63,7 +63,7 @@ int fn_8019D7A8(void) {
         return 0;
     }
     if (fn_80194E38() != 0) {
-        fn_8000CAA0(lbl_80296F50, (void*)fn_800C0658());
+        CreateProcChild(lbl_80296F50, (void*)fn_800C0658());
         fn_80013864();
     }
     return 1;

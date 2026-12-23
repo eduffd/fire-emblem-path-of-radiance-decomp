@@ -1,12 +1,12 @@
 
 
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_80057880(...);
 extern void fn_80057898(...);
 extern void fn_800578A0(...);
 extern void fn_800578A8(...);
 extern void fn_80057998(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8014D8FC(...);
 extern void fn_801662F0(...);
 extern void sprintf(...);
@@ -179,7 +179,7 @@ asm void fn_80121630(...) {
     lis r5, lbl_80290250@ha
     mr r4, r3
     addi r3, r5, lbl_80290250@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lis r3, lbl_8032BDE8@ha
     li r5, 0x0
     addi r4, r3, lbl_8032BDE8@l
@@ -209,7 +209,7 @@ asm void fn_80121630(...) {
     cmpwi r0, 0x0
     beq L2172c
     li r3, 0x30
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L216e0
     bl fn_80057998
@@ -311,7 +311,7 @@ asm void fn_801217AC(...) {
     cmpwi r0, 0x0
     beq L2188c
     li r3, 0x30
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L21840
     bl fn_80057998

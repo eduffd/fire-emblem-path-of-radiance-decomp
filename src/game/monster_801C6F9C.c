@@ -2,9 +2,9 @@
 extern void GXGetTexBufferSize(...);
 extern void GXSetCopyClear(...);
 extern void fn_8000BF00(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_8005376C(...);
 extern void fn_80055D94(...);
@@ -30,8 +30,8 @@ extern void fn_80067708(...);
 extern void fn_80067984(...);
 extern void fn_80067EDC(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
-extern void fn_800C4588(...);
+extern void HeapAlloc(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_801C7598(...);
 extern void fn_801C7604(...);
@@ -61,7 +61,7 @@ asm void fn_801C6F9C(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC6fd0
     li r3, 0x0
@@ -126,7 +126,7 @@ asm void fn_801C7080(...) {
     addi r3, r3, lbl_802981D0@l
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC70b0
     li r3, 0x0
@@ -234,7 +234,7 @@ asm void fn_801C7210(...) {
     stmw r25, 0x94(r1)
     mr r25, r3
     addi r3, r4, lbl_802981D0@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC7240
     li r26, 0x0
@@ -245,7 +245,7 @@ asm void fn_801C7210(...) {
     cmplwi r26, 0x0
     bne LC7254
     mr r3, r25
-    bl fn_8000C60C
+    bl DestroyProcInstance
     LC7254:
     lwz r4, 0x30(r25)
     li r3, 0x1
@@ -456,7 +456,7 @@ asm void fn_801C7210(...) {
     cmpwi r26, 0x80
     bne LC757c
     mr r3, r25
-    bl fn_8000C60C
+    bl DestroyProcInstance
     b LC7584
     LC757c:
     mr r3, r25
@@ -575,7 +575,7 @@ asm void fn_801C76E8(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802981D0@l
     stw r31, 0xc(r1)
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     bne LC7714
     li r31, 0x0
@@ -661,7 +661,7 @@ asm void fn_801C77D0(...) {
     cmplwi r29, 0x0
     beq LC7864
     lwz r3, 0x0(r29)
-    bl fn_800C4588
+    bl HeapFree
     li r31, 0x0
     mr r28, r29
     stw r31, 0x0(r29)
@@ -700,7 +700,7 @@ asm void fn_801C7880(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     li r3, 0x390
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq LC795c
     li r0, 0x0

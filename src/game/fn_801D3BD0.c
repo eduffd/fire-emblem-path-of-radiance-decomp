@@ -1,8 +1,8 @@
 
 extern void fn_8000BF00(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8006EDA0(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_801457B4(...);
 extern void fn_80161F7C(...);
 extern unsigned char lbl_80299A78[];
@@ -43,7 +43,7 @@ asm void fn_801D3BD0(...) {
     lwz r3, 0xc(r28)
     cmplwi r3, 0x0
     beq LD3C4C
-    bl fn_8000C60C
+    bl DestroyProcInstance
     LD3C4C:
     lwz r0, 0x8(r28)
     cmplwi r0, 0x0
@@ -52,7 +52,7 @@ asm void fn_801D3BD0(...) {
     bl fn_8006EDA0
     LD3C60:
     mr r3, r28
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x30(r27)
     bl fn_801457B4

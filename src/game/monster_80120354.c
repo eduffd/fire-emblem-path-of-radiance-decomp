@@ -1,11 +1,11 @@
 
 extern void VIGetRetraceCount(...);
 extern void fn_8000C188(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8007ACE4(...);
 extern void fn_8007AD30(...);
 extern void fn_8011E12C(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern short lbl_80367A58;
@@ -54,7 +54,7 @@ asm void fn_80120354(...) {
     lis r3, lbl_8028FE30@ha
     mr r4, r30
     addi r3, r3, lbl_8028FE30@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r30, 0x30(r3)
     li r0, 0x0
     stw r0, 0x34(r3)
@@ -211,28 +211,28 @@ asm void fn_80120354(...) {
     li r4, 0x64
     addi r3, r3, lbl_80274BB0@l
     addi r3, r3, 0xfa
-    bl fn_801475FC
+    bl StartSoundEffect
     b L80120640
     L801205FC:
     lis r3, lbl_80274BB0@ha
     li r4, 0x64
     addi r3, r3, lbl_80274BB0@l
     addi r3, r3, 0x107
-    bl fn_801475FC
+    bl StartSoundEffect
     b L80120640
     L80120614:
     lis r3, lbl_80274BB0@ha
     li r4, 0x64
     addi r3, r3, lbl_80274BB0@l
     addi r3, r3, 0x114
-    bl fn_801475FC
+    bl StartSoundEffect
     b L80120640
     L8012062C:
     lis r3, lbl_80274BB0@ha
     li r4, 0x64
     addi r3, r3, lbl_80274BB0@l
     addi r3, r3, 0x121
-    bl fn_801475FC
+    bl StartSoundEffect
     L80120640:
     lbz r3, 0x5e(r30)
     extsb. r3, r3

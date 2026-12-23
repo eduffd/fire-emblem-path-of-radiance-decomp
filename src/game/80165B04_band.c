@@ -1,4 +1,4 @@
-extern void fn_80040844(void);
+extern void GetBMap(void);
 extern void fn_800472D4(void);
 
 void* fn_80165B04(void* arg) {
@@ -14,6 +14,6 @@ void* fn_80165B14(void* arg) {
 }
 
 void fn_80165B1C(void) {
-    fn_80040844();
+    GetBMap();
     fn_800472D4();
 }

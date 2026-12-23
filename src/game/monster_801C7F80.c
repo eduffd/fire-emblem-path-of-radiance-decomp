@@ -1,5 +1,5 @@
 
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_801C7FC0(...);
 extern unsigned char lbl_802983C0[];
 
@@ -12,7 +12,7 @@ asm void fn_801C7F80(...) {
     stw r0, 0x14(r1)
     addi r3, r5, lbl_802983C0@l
     stw r31, 0xc(r1)
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r31, r3
     bl fn_801C7FC0
     lwz r0, 0x14(r1)

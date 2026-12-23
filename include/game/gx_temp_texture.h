@@ -13,7 +13,7 @@ typedef struct GXTempTexture {
     float width;             /* +0x10: GXInitTexObj width; GXSetTexCopySrc/Dst width */
     float height;            /* +0x14: GXInitTexObj height; GXSetTexCopySrc/Dst height */
     unsigned char pad18[0x04];
-    void* texBuffer;         /* +0x1c: GXCopyTex buffer; freed with fn_800C4588 */
+    void* texBuffer;         /* +0x1c: GXCopyTex buffer; freed with HeapFree */
 } GXTempTexture;
 
 #endif

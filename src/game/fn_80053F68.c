@@ -7,7 +7,7 @@ extern const float lbl_803690C4;
 extern const float lbl_803690C8;
 
 extern float fn_80059F64(float, float, float, float);
-extern void fn_80009D74(float, float, float, float);
+extern void Prim2DSetStateTransform(float, float, float, float);
 extern void fn_8005F7B0(void*, unsigned char);
 extern void fn_8005F7E0(void*, unsigned char, unsigned char, unsigned char);
 extern void fn_80060060(void*);
@@ -17,13 +17,13 @@ extern void fn_8005E644(void*);
 extern void fn_800609DC(void*);
 extern void fn_8006CAD4(void*);
 extern void fn_80053260(void*);
-extern void fn_8000A258(void);
-extern void fn_8000A174(int, int);
-extern void fn_80009B8C(unsigned char);
-extern void fn_8000A248(void);
-extern void fn_80007898(int);
+extern void Prim2DBeginStateSetup(void);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DSetAlphaScale(unsigned char);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DAddPrimitive(int);
 extern void fn_80007340(void (*)(void*), void*);
-extern void fn_80007884(void);
+extern void Prim2DIncrementPrimCount(void);
 extern void fn_800548E8(void*);
 extern void fn_80054314(void*);
 
@@ -121,14 +121,14 @@ void fn_80053F68(void* arg) {
         && (*(unsigned char*)((char*)*(void**)((char*)*(void**)((char*)arg + 0x30) + 0x2c) + 4) & 3) == 0) {
         fn_8006CAD4(sub);
     } else {
-        fn_8000A258();
-        fn_80009D74(lbl_80369084, lbl_80369084, (float)(int)*(float*)((char*)*(void**)((char*)arg + 0x30) + 0x1c), lbl_8036908C);
-        fn_8000A174(0, 0x410);
-        fn_80009B8C(0xFF);
-        fn_8000A248();
-        fn_80007898(0xB);
+        Prim2DBeginStateSetup();
+        Prim2DSetStateTransform(lbl_80369084, lbl_80369084, (float)(int)*(float*)((char*)*(void**)((char*)arg + 0x30) + 0x1c), lbl_8036908C);
+        Prim2DSetTextureObject(0, 0x410);
+        Prim2DSetAlphaScale(0xFF);
+        Prim2DEndStateSetup();
+        Prim2DAddPrimitive(0xB);
         fn_80007340(fn_80054314, sub);
-        fn_80007884();
+        Prim2DIncrementPrimCount();
     }
 
     fn_800548E8(arg);

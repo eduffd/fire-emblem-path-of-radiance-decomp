@@ -1,5 +1,5 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_80016C58(...);
 extern void fn_80016DE0(...);
 extern void fn_800187F0(...);
@@ -55,7 +55,7 @@ asm void fn_80005F04(...) {
     bl fn_801E2594
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0xa
     stw r0, 0x60(r3)
     b L060E4
@@ -67,7 +67,7 @@ asm void fn_80005F04(...) {
     bl fn_801E2594
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0x11
     stw r0, 0x60(r3)
     b L060E4
@@ -83,7 +83,7 @@ asm void fn_80005F04(...) {
     bl fn_80016C58
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0xe
     stw r0, 0x60(r3)
     b L060E4
@@ -110,7 +110,7 @@ asm void fn_80005F04(...) {
     bl fn_800187F0
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0x15
     stw r0, 0x60(r3)
     b L060E4
@@ -122,7 +122,7 @@ asm void fn_80005F04(...) {
     bl fn_801E2594
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0x16
     stw r0, 0x60(r3)
     b L060E4
@@ -133,13 +133,13 @@ asm void fn_80005F04(...) {
     bl fn_80016DE0
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0xa
     stw r0, 0x60(r3)
     b L060E4
     lis r3, lbl_802832FC@ha
     addi r3, r3, lbl_802832FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r0, 0x12
     stw r0, 0x60(r3)
     L060E4:

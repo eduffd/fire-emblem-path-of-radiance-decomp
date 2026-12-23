@@ -40,16 +40,16 @@ extern void GXSetTexCoordGen2(int, int, int, unsigned int, int, unsigned int);
 extern const float lbl_80368F84;
 extern const float lbl_80368F88;
 extern const float lbl_80368F8C;
-extern void fn_80202540(void*, float, float, float);
+extern void BuildTranslationMatrix(void*, float, float, float);
 extern void* fn_80067FDC(void);
-extern void fn_80202024(void*, void*, void*);
+extern void MatrixMultiply(void*, void*, void*);
 extern void GXLoadPosMtxImm(void*, int);
 extern void GXSetCurrentMtx(int);
 extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetTevSwapMode(int, int, int);
 extern void GXSetTevSwapModeTable(int, int, int, int, int);
 extern int lbl_803674F0;
-extern void fn_8006ECCC(int, void*, int);
+extern void GXInitTexObjFromEntry(int, void*, int);
 extern unsigned char lbl_802CA518[];
 extern float fn_8002300C(void*, signed char, signed char, int);
 extern void GXBegin(int, int, int);
@@ -89,8 +89,8 @@ void fn_80049E24(void) {
     GXSetTevOrder(0, 0, 0, 4);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x3c, 0, 0x7d);
-    fn_80202540(mtx, lbl_80368F84, lbl_80368F84, lbl_80368F88);
-    fn_80202024(fn_80067FDC(), mtx, mtx);
+    BuildTranslationMatrix(mtx, lbl_80368F84, lbl_80368F84, lbl_80368F88);
+    MatrixMultiply(fn_80067FDC(), mtx, mtx);
     GXLoadPosMtxImm(mtx, 0);
     GXSetCurrentMtx(0);
     GXSetBlendMode(1, 4, 5, 0);
@@ -100,7 +100,7 @@ void fn_80049E24(void) {
     q = texarr[0];
     p = lbl_803674F0;
     for (; i < 16; i++) {
-        fn_8006ECCC(p, q, i + 1);
+        GXInitTexObjFromEntry(p, q, i + 1);
         q += 0x20;
     }
     p8 = lbl_802CA518;

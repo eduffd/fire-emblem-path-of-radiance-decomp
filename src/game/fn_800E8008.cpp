@@ -2,7 +2,7 @@
    Same shape as fn_800E7DA4 but the call lands in vtable slot 0x14 -> v3
    (row-1321/1513 recipe). */
 
-extern "C" char* fn_800C93EC(void* arg0);
+extern "C" char* GetStringData(void* arg0);
 
 extern char lbl_80272230[];
 
@@ -35,5 +35,5 @@ public:
 };
 
 extern "C" void fn_800E8008(Mon* arg0, void* arg1) {
-    arg0->v3(lbl_80272230 + 0x10, fn_800C93EC(arg1));
+    arg0->v3(lbl_80272230 + 0x10, GetStringData(arg1));
 }

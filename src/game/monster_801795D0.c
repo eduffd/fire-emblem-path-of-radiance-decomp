@@ -1,12 +1,12 @@
 
 extern void fn_8000A430(...);
 extern void fn_8000C5B8(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8001CB64(...);
 extern void fn_80037BD0(...);
 extern void fn_80093088(...);
 extern void fn_800C3D48(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80105BC0(...);
 extern void fn_8013F1A0(...);
 extern void fn_80142060(...);
@@ -152,7 +152,7 @@ asm void fn_801796CC(...) {
     L79764:
     lis r3, lbl_80294580@ha
     addi r3, r3, lbl_80294580@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -163,7 +163,7 @@ asm void fn_801796CC(...) {
     L7978C:
     lis r3, lbl_80294580@ha
     addi r3, r3, lbl_80294580@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -211,7 +211,7 @@ asm void fn_80179800(...) {
     li r3, 0xd8
     addi r0, r4, lbl_80292434@l
     stw r0, 0x0(r30)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L79860
     lha r6, 0x22(r30)

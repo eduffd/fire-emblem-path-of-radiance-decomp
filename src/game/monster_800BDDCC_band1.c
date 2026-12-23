@@ -5,7 +5,7 @@ extern unsigned char lbl_80330708[];
 extern unsigned char lbl_8026FC78[];
 extern unsigned char lbl_8028D4F8[];
 extern unsigned int lbl_80367110;
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013778(int arg0, void* arg1);
 extern int fn_80013880(void);
 extern void* fn_800C273C(void* arg0, unsigned short arg1);
@@ -38,7 +38,7 @@ void fn_800BE658(int arg1, void* arg2) {
         p = fn_80013B60(p);
     }
     lbl_8031FFC0[0xa] = 0;
-    *(void**)((char*)fn_8000CAA0(lbl_8028D4F8, arg2) + 0x30) = p;
+    *(void**)((char*)CreateProcChild(lbl_8028D4F8, arg2) + 0x30) = p;
     fn_800BDBC8(lbl_80330708 + 0xb4, lbl_8026FC78 + 0x11c);
     lbl_80367110 &= ~1;
 }

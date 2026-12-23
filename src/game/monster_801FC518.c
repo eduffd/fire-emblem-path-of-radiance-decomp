@@ -1,17 +1,17 @@
 
 extern void fn_800072B0(...);
-extern void fn_800075D8(...);
+extern void Prim2DCompleteQuad(...);
 extern void fn_800077B0(...);
-extern void fn_800077D8(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000CAF0(...);
 extern void fn_8006EEFC(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800D6C1C(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
@@ -60,7 +60,7 @@ asm void fn_801FC518(...) {
     bl fn_8022CF78
     LFC570:
     li r3, 0x10
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r27, r3
     bne LFC5A4
     lis r4, __files@ha
@@ -252,24 +252,24 @@ asm void fn_801FC790(...) {
     fsubs f0, f0, f31
     lfs f1, 0x44(r28)
     fsubs f30, f1, f0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036BADC(r0)
     fmr f3, f30
     lfs f4, lbl_8036BAE0(r0)
     fmr f2, f1
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r3, lbl_80368418(r0)
     li r4, 0x6
     li r5, 0x11
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x3
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_8036BADC(r0)
     lfs f3, lbl_8036BAE4(r0)
     fmr f2, f1
     lfs f4, lbl_8036BAE8(r0)
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lha r3, 0x30(r29)
     lha r0, 0x32(r29)
     srawi r3, r3, 3
@@ -318,8 +318,8 @@ asm void fn_801FC790(...) {
     lwz r0, 0xc(r1)
     stw r0, 0x8(r1)
     bl fn_800072B0
-    bl fn_800075D8
-    bl fn_80007884
+    bl Prim2DCompleteQuad
+    bl Prim2DIncrementPrimCount
     addi r30, r30, 0x1
     addi r29, r29, 0xa
     cmpwi r30, 0x2

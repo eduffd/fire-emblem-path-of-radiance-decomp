@@ -3,7 +3,7 @@
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(char* arg0, void* arg1);
 extern void fn_8000BF00(char* arg0);
-extern void* fn_80040844(void* arg0);
+extern void* GetBMap(void* arg0);
 extern void* fn_80046F14(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
 extern void* fn_8004721C(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
 extern void fn_800056A0(int arg0);
@@ -47,7 +47,7 @@ int fn_8019EAF4(void* arg0, void* arg1) {
     void* q;
     unsigned int v;
 
-    p = fn_80046F14(fn_80040844(arg0), arg0, arg1, 0xA00, 0x10);
+    p = fn_80046F14(GetBMap(arg0), arg0, arg1, 0xA00, 0x10);
     if (p == 0) {
         fn_800056A0(0);
         return 0;
@@ -57,7 +57,7 @@ int fn_8019EAF4(void* arg0, void* arg1) {
     r = fn_8010FEEC(lbl_8032BB58, b0, b1, 0x25, 0);
     if ((lbl_80367110 & 1) != 0) {
         *(unsigned char*)((char*)p + 2) |= 1;
-        q = fn_8004721C(fn_80040844(r), (void*)b0, (void*)b1, 0x20000, 0);
+        q = fn_8004721C(GetBMap(r), (void*)b0, (void*)b1, 0x20000, 0);
         if (q != 0) {
             fn_80049D08(q);
             v = lbl_8036AF70;
@@ -74,7 +74,7 @@ int fn_8019EAF4(void* arg0, void* arg1) {
 int fn_8019EC0C(void* arg0, void* arg1, unsigned char arg2) {
     void* p;
 
-    p = fn_8004721C(fn_80040844(arg0), arg0, arg1, 0x800, 0x10);
+    p = fn_8004721C(GetBMap(arg0), arg0, arg1, 0x800, 0x10);
     if (p == 0) {
         fn_800056A0(0);
         return 0;
@@ -84,7 +84,7 @@ int fn_8019EC0C(void* arg0, void* arg1, unsigned char arg2) {
     } else {
         *(unsigned char*)((char*)p + 2) |= 2;
     }
-    fn_80044450(fn_80040844(p), 1);
+    fn_80044450(GetBMap(p), 1);
     fn_80016180();
     return 1;
 }
@@ -94,7 +94,7 @@ int fn_8019ECB4(void* arg0, void* arg1, void* arg2) {
     int b0;
     int b1;
 
-    p = fn_80046F14(fn_80040844(arg0), arg1, arg2, 0xA00, 0x10);
+    p = fn_80046F14(GetBMap(arg0), arg1, arg2, 0xA00, 0x10);
     if (p == 0) {
         fn_800056A0(0);
         return 0;

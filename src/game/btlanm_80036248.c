@@ -1,7 +1,7 @@
 
 extern void fn_800056CC(...);
 extern void fn_80016B7C(...);
-extern void fn_80034068(...);
+extern void AppendAnimField(...);
 extern void fn_800351FC(...);
 extern void fn_80038570(...);
 extern void fn_800385E4(...);
@@ -45,7 +45,7 @@ asm void fn_80036248(...) {
     extsb r5, r3
     mr r3, r30
     li r4, 0x27
-    bl fn_80034068
+    bl AppendAnimField
     lbz r0, 0x2d6(r31)
     cmplwi r0, 0x0
     bne L362c4
@@ -115,7 +115,7 @@ asm void fn_80036248(...) {
     mr r3, r30
     extsb r5, r29
     li r4, 0x28
-    bl fn_80034068
+    bl AppendAnimField
     lis r3, lbl_80330708@ha
     clrlwi r30, r29, 24
     stb r29, 0x2c9(r31)
@@ -180,7 +180,7 @@ asm void fn_80036248(...) {
     addi r3, r31, 0x8a0
     li r4, 0x25
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     mr r3, r31
     mr r4, r29
     addi r5, r31, 0x2e0
@@ -205,7 +205,7 @@ asm void fn_80036248(...) {
     extsb r5, r3
     mr r3, r30
     li r4, 0x27
-    bl fn_80034068
+    bl AppendAnimField
     lbz r0, 0x5b6(r31)
     cmplwi r0, 0x0
     bne L3650c
@@ -275,7 +275,7 @@ asm void fn_80036248(...) {
     mr r3, r30
     extsb r5, r29
     li r4, 0x28
-    bl fn_80034068
+    bl AppendAnimField
     lis r3, lbl_80330708@ha
     clrlwi r30, r29, 24
     stb r29, 0x5a9(r31)
@@ -340,7 +340,7 @@ asm void fn_80036248(...) {
     addi r3, r31, 0x8a0
     li r4, 0x26
     li r5, 0x0
-    bl fn_80034068
+    bl AppendAnimField
     mr r4, r29
     mr r5, r31
     addi r3, r31, 0x2e0

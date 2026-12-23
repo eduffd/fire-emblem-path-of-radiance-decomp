@@ -7,8 +7,8 @@ extern void fn_800608AC(...);
 extern void fn_8006135C(...);
 extern void fn_800656C8(...);
 extern void fn_8006D378(...);
-extern void fn_800C42D8(...);
-extern void fn_800C93EC(...);
+extern void HeapAlloc(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -28,8 +28,8 @@ extern void fn_801518D0(...);
 extern void fn_80151948(...);
 extern void fn_80151D50(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_802032CC(...);
 extern void sin(...);
@@ -295,7 +295,7 @@ asm void fn_80198910(...) {
     stfs f0, 0x10(r1)
     lfs f0, 0x54(r31)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x44
     mr r5, r4
@@ -305,7 +305,7 @@ asm void fn_80198910(...) {
     lfs f0, 0x58(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x14
     mr r5, r4
@@ -517,7 +517,7 @@ asm void fn_80198CA4(...) {
     addi r4, r1, 0x68
     addi r3, r31, 0x10
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0xe0(r24)
     addi r3, r1, 0x68
     addi r4, r4, 0x10
@@ -620,7 +620,7 @@ asm void fn_80198CA4(...) {
     addi r4, r25, 0x10
     add r3, r3, r30
     add r5, r5, r0
-    bl fn_80202024
+    bl MatrixMultiply
     lis r4, lbl_8027A858@ha
     lwz r3, 0xf0(r26)
     addi r4, r4, lbl_8027A858@l
@@ -639,14 +639,14 @@ asm void fn_80198CA4(...) {
     addi r4, r25, 0x10
     addi r5, r1, 0x38
     add r3, r0, r30
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0xe0(r24)
     mulli r0, r23, 0x30
     addi r3, r1, 0x38
     lwz r4, 0x60(r4)
     add r4, r4, r0
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L98ed8:
     lis r4, lbl_8027A858@ha
     lwz r3, 0xf0(r26)
@@ -666,14 +666,14 @@ asm void fn_80198CA4(...) {
     addi r4, r25, 0x10
     addi r5, r1, 0x8
     add r3, r0, r30
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r4, 0xe0(r24)
     mulli r0, r23, 0x30
     addi r3, r1, 0x8
     lwz r4, 0x60(r4)
     add r4, r4, r0
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L98f50
     L98f44:
     addi r6, r6, 0x1
@@ -861,7 +861,7 @@ asm void fn_8019914C(...) {
     mr r30, r6
     li r26, 0x0
     li r3, 0xc8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L991f0
     lwz r6, 0x0(r29)
@@ -938,7 +938,7 @@ asm void fn_80199240(...) {
     cmpwi r3, 0x0
     beq L99298
     addi r3, r31, 0x12c
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_800558D8
     L99298:
     lis r3, lbl_8027A858@ha
@@ -956,7 +956,7 @@ asm void fn_80199240(...) {
     cmpwi r3, 0x0
     beq L992dc
     addi r3, r31, 0x138
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_800558D8
     L992dc:
     lwz r0, 0x14(r1)

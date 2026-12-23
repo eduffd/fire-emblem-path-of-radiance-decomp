@@ -39,7 +39,7 @@ extern char lbl_8026AE88[0x20];
 extern void fn_8006EEFC(void*, int);
 extern OtherObj* fn_8006EDD8(void*, int);
 extern void fn_8006EBC4(void*, void*, void*, int, int);
-extern void fn_8006ECCC(void*, void*, int);
+extern void GXInitTexObjFromEntry(void*, void*, int);
 extern void* fn_800C4638(int, const char*, int);
 extern void* GXGetTlutObjData(const GXTlutObj*);
 extern unsigned short GXGetTlutObjNumEntries(const GXTlutObj*);
@@ -64,6 +64,6 @@ extern "C" void fn_8005AC88(Getters* obj) {
         GXInitTlutObj(&obj->field30, obj->field3C, 2, n);
     } else {
         obj->field40 = 0;
-        fn_8006ECCC(obj->field00, &obj->field04, obj->v9());
+        GXInitTexObjFromEntry(obj->field00, &obj->field04, obj->v9());
     }
 }

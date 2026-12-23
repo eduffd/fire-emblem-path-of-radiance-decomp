@@ -1,7 +1,7 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000E0E4(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_80176888(...);
 extern void fn_8017BC94(...);
 extern unsigned char lbl_8027C698[];
@@ -16,10 +16,10 @@ asm void fn_801BE808(...) {
     lis r3, lbl_80297C14@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80297C14@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     li r4, 0x106
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     bl fn_8017BC94
     cmplwi r3, 0x0
     li r0, 0x2

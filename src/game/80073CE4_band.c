@@ -2,7 +2,7 @@ extern void fn_80024398(void*, void*, int);
 extern int fn_80105BC0(void*, int);
 extern unsigned char fn_80091D74(void*);
 extern void fn_8003C15C(void*);
-extern void fn_8000C60C(void*);
+extern void DestroyProcInstance(void*);
 extern void fn_80183BE4(void*, void*);
 
 extern unsigned char lbl_802EF4C8[0x18];
@@ -23,7 +23,7 @@ void fn_80073CE4(void* arg0) {
     switch (flags) {
     case 3:
         fn_8003C15C(*(void**)lbl_802EF4C8);
-        fn_8000C60C(arg0);
+        DestroyProcInstance(arg0);
         break;
     case 2:
     default:

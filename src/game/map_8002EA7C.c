@@ -1,14 +1,14 @@
 
 extern void fn_800067BC(...);
 extern void fn_8000C070(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80022DAC(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
 extern void fn_800F20E0(...);
 extern void fn_800F214C(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014CBD8(...);
 extern unsigned char lbl_802694B8[];
 extern unsigned char lbl_80285028[];
@@ -99,7 +99,7 @@ asm void fn_8002EB54(...) {
     beq L2EB84
     lis r3, lbl_80285028@ha
     addi r3, r3, lbl_80285028@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     b L2EB94
     L2EB84:
     lis r3, lbl_80285028@ha
@@ -437,7 +437,7 @@ asm void fn_8002EF10(...) {
     mtctr r12
     bctrl
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L2F044:
     lwz r0, lbl_80367258(r0)
     rlwinm. r0, r0, 0, 28, 28
@@ -446,7 +446,7 @@ asm void fn_8002EF10(...) {
     li r4, 0x64
     addi r3, r3, lbl_802694B8@l
     addi r3, r3, 0xee
-    bl fn_801475FC
+    bl StartSoundEffect
     L2F064:
     lwz r0, lbl_80367258(r0)
     rlwinm. r0, r0, 0, 27, 27
@@ -455,7 +455,7 @@ asm void fn_8002EF10(...) {
     li r4, 0x64
     addi r3, r3, lbl_802694B8@l
     addi r3, r3, 0xfe
-    bl fn_801475FC
+    bl StartSoundEffect
     L2F084:
     lwz r0, lbl_80367258(r0)
     clrlwi. r0, r0, 31
@@ -694,7 +694,7 @@ asm void fn_8002F0D0(...) {
     li r4, 0x64
     addi r3, r3, lbl_802694B8@l
     addi r3, r3, 0x10c
-    bl fn_801475FC
+    bl StartSoundEffect
     cmplwi r31, 0x0
     stw r31, 0x40(r30)
     beq L2F3EC

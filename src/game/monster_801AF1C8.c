@@ -7,12 +7,12 @@ extern void fn_80094ABC(...);
 extern void fn_800C3C1C(...);
 extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
 extern void fn_8014D8DC(...);
-extern void fn_801658DC(...);
+extern void SetObjectText(...);
 extern void fn_801AFD60(...);
 
 asm void fn_801AF1C8(...) {
@@ -28,7 +28,7 @@ asm void fn_801AF1C8(...) {
     stw r29, 0x24(r1)
     stw r28, 0x20(r1)
     lwz r29, 0x54(r3)
-    bl fn_8013FF94
+    bl FindWorkValue
     lwz r31, 0x64(r30)
     mr r28, r3
     lha r7, 0xc(r29)
@@ -99,7 +99,7 @@ asm void fn_801AF2E0(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     mr r30, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     lis r4, lbl_802EF4C8@ha
     addi r4, r4, lbl_802EF4C8@l
     lbz r0, 0x8(r4)
@@ -156,11 +156,11 @@ asm void fn_801AF2E0(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r31, 0x6c(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq LAF3E8
     mr r4, r31
-    bl fn_801658DC
+    bl SetObjectText
     LAF3E8:
     mr r3, r30
     li r4, 0x18

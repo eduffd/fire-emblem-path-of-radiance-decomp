@@ -9,7 +9,7 @@ extern void* lbl_80367240;
 extern signed char lbl_803682C4;
 extern void* lbl_803682C0;
 
-extern void* fn_800C42D8(int size);
+extern void* HeapAlloc(int size);
 extern void fn_801400F4(void*, void*);
 extern void fn_80140234(void*, void*, int);
 extern void fn_8011D908(char*, void*);
@@ -52,7 +52,7 @@ void fn_801D36B8(void* arg0)
     register S1EC* p;
 
     if ((lbl_80367110 & 3) == 0) {
-        p = fn_800C42D8(0xA0);
+        p = HeapAlloc(0xA0);
         if (p != 0) {
             p = fn_801D3860(p, 0x40, 0x10, 0xA);
         }

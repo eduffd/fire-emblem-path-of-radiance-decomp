@@ -9,7 +9,7 @@ extern const float lbl_80368FA0;
 extern int fn_80146B10(int);
 extern void fn_800056CC(char*, ...);
 extern void fn_80147578(int, int, float, float, float);
-extern void fn_801475FC(int, int);
+extern void StartSoundEffect(int, int);
 
 void fn_8004AE28(void* arg0, float a, float b, float c) {
     unsigned int n;
@@ -33,7 +33,7 @@ void fn_8004AE28(void* arg0, float a, float b, float c) {
             if (c > lbl_80368FA0) {
                 fn_80147578(n, 100, a, b, c);
             } else {
-                fn_801475FC(n, 100);
+                StartSoundEffect(n, 100);
             }
         }
     }

@@ -2,17 +2,17 @@
 extern void fn_800072B0(...);
 extern void fn_80007538(...);
 extern void fn_80007588(...);
-extern void fn_800075D8(...);
-extern void fn_80007668(...);
+extern void Prim2DCompleteQuad(...);
+extern void Prim2DCopyColor(...);
 extern void fn_800076CC(...);
 extern void fn_800076EC(...);
 extern void fn_800077B0(...);
-extern void fn_800077D8(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern unsigned char lbl_80330D18[];
 extern double lbl_8036A860;
 
@@ -36,13 +36,13 @@ asm void fn_80161B98(...) {
     bne L61BDC
     b L61E44
     L61BDC:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lis r3, lbl_80330D18@ha
     ori r0, r26, 0x1
     addi r3, r3, lbl_80330D18@l
     clrlwi r4, r0, 16
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     lwz r6, 0x0(r27)
     li r3, 0x3
     lwz r5, 0x4(r27)
@@ -52,7 +52,7 @@ asm void fn_80161B98(...) {
     stw r5, 0x28(r1)
     stw r4, 0x24(r1)
     stw r0, 0x20(r1)
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     extsh r6, r24
     extsh r4, r25
     lis r5, 0x4330
@@ -79,7 +79,7 @@ asm void fn_80161B98(...) {
     stw r5, 0x48(r1)
     lfd f0, 0x48(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lha r7, 0x2(r30)
     lis r5, 0x4330
     lha r8, 0x0(r30)
@@ -173,7 +173,7 @@ asm void fn_80161B98(...) {
     stb r3, 0x22(r1)
     stb r0, 0x23(r1)
     L61DF0:
-    bl fn_800075D8
+    bl Prim2DCompleteQuad
     rlwinm. r0, r31, 0, 23, 23
     beq L61E00
     bl fn_80007588
@@ -195,7 +195,7 @@ asm void fn_80161B98(...) {
     stw r7, 0x18(r1)
     stw r0, 0x1c(r1)
     bl fn_800072B0
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     L61E44:
     lmw r24, 0x70(r1)
     lwz r0, 0x94(r1)
@@ -216,14 +216,14 @@ asm void fn_80161E58(...) {
     mr r29, r6
     mr r30, r7
     mr r31, r8
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     ori r0, r28, 0x2
     li r3, 0x0
     clrlwi r4, r0, 16
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r5, 0x0(r29)
     lis r7, 0x4330
     lha r4, 0x4(r29)
@@ -256,7 +256,7 @@ asm void fn_80161E58(...) {
     stw r7, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     clrlwi. r0, r31, 31
     beq L61F30
     bl fn_800076EC
@@ -276,8 +276,8 @@ asm void fn_80161E58(...) {
     lwz r0, 0x0(r30)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
-    bl fn_80007884
+    bl Prim2DCopyColor
+    bl Prim2DIncrementPrimCount
     lmw r26, 0x38(r1)
     lwz r0, 0x54(r1)
     mtlr r0

@@ -12,7 +12,7 @@
    fn_8016E9DC); a void declaration lets mwcc drop the dead r3
    setup. */
 
-extern void* fn_8000CAA0(void*, void*);
+extern void* CreateProcChild(void*, void*);
 extern void* fn_8000CAF0(void*, void*);
 extern void fn_801403F0(void* arg0);
 extern void fn_8000C070(void*, int);
@@ -22,7 +22,7 @@ void* fn_8016E92C(void* arg0) {
     void* p;
 
     if (arg0 != 0) {
-        p = fn_8000CAA0(lbl_80294604, arg0);
+        p = CreateProcChild(lbl_80294604, arg0);
     } else {
         p = fn_8000CAF0(lbl_80294604, arg0);
     }

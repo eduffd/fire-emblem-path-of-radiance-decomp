@@ -32,7 +32,7 @@ extern unsigned char fn_8001F4CC(void* arg0, unsigned char arg1, unsigned char a
 extern unsigned char fn_8003BF5C(void* arg0);
 extern void fn_8002F6E8(void* arg0, unsigned char arg1, unsigned char arg2,
                         unsigned char arg3, int arg4);
-extern void fn_8000CAA0(void* arg0, void* arg1);
+extern void CreateProcChild(void* arg0, void* arg1);
 
 int fn_800AE0D4(void* arg0) {
     unsigned char buf[8];
@@ -61,7 +61,7 @@ int fn_800AE0D4(void* arg0) {
         fn_8002F6E8(lbl_802EF4E0, unit->unk19E, unit->unk19F, unit->unk198, 0);
     }
     if (*(int*)lbl_802EF4E0 != 0) {
-        fn_8000CAA0(lbl_8028CF68, arg0);
+        CreateProcChild(lbl_8028CF68, arg0);
         return 1;
     }
     return 0;

@@ -1,8 +1,8 @@
 
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_8000E0E4(...);
 extern void fn_8003F670(...);
 extern void fn_80056A04(...);
@@ -22,7 +22,7 @@ extern void fn_80109020(...);
 extern void fn_80109180(...);
 extern void fn_8012F360(...);
 extern void fn_801305F8(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80166D8C(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
@@ -48,7 +48,7 @@ asm void fn_8012C9FC(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r5, lbl_80290EB0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stb r31, 0x60(r3)
     li r0, 0x0
     stw r0, 0x54(r3)
@@ -68,7 +68,7 @@ asm void fn_8012CA40(...) {
     mr r4, r3
     stw r0, 0x14(r1)
     addi r3, r5, lbl_80290E88@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -201,7 +201,7 @@ asm void fn_8012CC0C(...) {
     stw r31, 0xc(r1)
     lwz r31, 0x18(r3)
     lwz r3, 0x34(r31)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xba
@@ -329,7 +329,7 @@ asm void fn_8012CCA4(...) {
     li r4, 0x1
     bl fn_80057A10
     lwz r3, 0x34(r31)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xba
@@ -518,7 +518,7 @@ asm void fn_8012CF7C(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xdb
-    bl fn_801475FC
+    bl StartSoundEffect
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
     bl fn_801673D0
@@ -614,7 +614,7 @@ asm void fn_8012CF7C(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xfc
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r3, 0x44(r29)
     bl fn_80057E6C
     mr r3, r29
@@ -628,7 +628,7 @@ asm void fn_8012CF7C(...) {
     stb r0, 0x65(r29)
     addi r3, r3, 0x118
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L2D224:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
@@ -748,7 +748,7 @@ asm void fn_8012CF7C(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xfc
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r3, 0x48(r29)
     bl fn_80057E6C
     mr r3, r29
@@ -762,7 +762,7 @@ asm void fn_8012CF7C(...) {
     stb r0, 0x65(r29)
     addi r3, r3, 0x118
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L2D41C:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
@@ -821,7 +821,7 @@ asm void fn_8012CF7C(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x134
-    bl fn_801475FC
+    bl StartSoundEffect
     b L2D534
     L2D4FC:
     rlwinm. r0, r31, 0, 22, 22

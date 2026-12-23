@@ -1,4 +1,4 @@
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void fn_8000C070(void*, int);
 extern void fn_8000E0E4(void*);
 
@@ -10,7 +10,7 @@ int fn_8016ADE8(void* arg0, void* arg1, void* arg2) {
     if (*(unsigned char*)((char*)arg2 + 0x39) == 2) {
         return 0;
     }
-    p = fn_8000C0C0(&lbl_80293D8C);
+    p = FindProcInstance(&lbl_80293D8C);
     *(void**)((char*)p + 0x50) = arg1;
     fn_8000C070(p, 0xd);
     return 4;

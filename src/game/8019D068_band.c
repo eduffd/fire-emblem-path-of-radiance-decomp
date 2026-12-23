@@ -10,8 +10,8 @@ extern void fn_80183B24(void* arg0, void* arg1);
 extern void fn_80184C7C(void* arg0, int arg1, int arg2, int arg3);
 extern void fn_80050BA8(void* arg0, int arg1, int arg2);
 extern void fn_8005376C(void);
-extern void* fn_8000C0C0(void* arg0);
-extern void fn_8000C60C(void* arg0);
+extern void* FindProcInstance(void* arg0);
+extern void DestroyProcInstance(void* arg0);
 extern unsigned char fn_800537E8(void);
 extern char lbl_802968E8[];
 
@@ -71,8 +71,8 @@ void fn_8019D1DC(void* arg0) {
 int fn_8019D268(void* arg0) {
     void* p;
 
-    if ((p = fn_8000C0C0(lbl_802968E8)) != 0 && fn_800537E8() == 0) {
-        fn_8000C60C(p);
+    if ((p = FindProcInstance(lbl_802968E8)) != 0 && fn_800537E8() == 0) {
+        DestroyProcInstance(p);
         return 0;
     }
     return 1;
@@ -81,7 +81,7 @@ int fn_8019D268(void* arg0) {
 int fn_8019D2C0(void* arg0) {
     void* p;
 
-    if ((p = fn_8000C0C0(lbl_802968E8)) != 0) {
+    if ((p = FindProcInstance(lbl_802968E8)) != 0) {
         return *(unsigned char*)((char*)p + 0x34);
     }
     return 1;

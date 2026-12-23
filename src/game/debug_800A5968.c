@@ -1,17 +1,17 @@
 
 extern void fn_800067BC(...);
-extern void fn_800076AC(...);
-extern void fn_80007818(...);
-extern void fn_80007838(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009B8C(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetVertex1(...);
+extern void Prim2DSetVertex0(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void fn_8005C6A0(...);
 extern void fn_8005C8B4(...);
@@ -123,21 +123,21 @@ asm void fn_800A5968(...) {
     mr r3, r31
     bl fn_8000C188
     LA5ABC:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80369A5C(r0)
     lfs f4, lbl_80369A68(r0)
     fmr f2, f1
     fmr f3, f1
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0xff
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     lwz r3, 0x34(r31)
     li r4, 0x0
     li r5, 0x11
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x40(r31)
     lis r3, 0x4330
     lha r0, 0x42(r31)
@@ -154,7 +154,7 @@ asm void fn_800A5968(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
-    bl fn_80007838
+    bl Prim2DSetVertex0
     lha r5, 0x40(r31)
     lis r4, 0x4330
     lha r3, 0x42(r31)
@@ -173,13 +173,13 @@ asm void fn_800A5968(...) {
     lfd f0, 0x8(r1)
     fsubs f1, f1, f2
     fsubs f2, f0, f2
-    bl fn_80007818
+    bl Prim2DSetVertex1
     lbz r6, 0x60(r31)
     li r3, 0xff
     li r4, 0xff
     li r5, 0xff
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     mtlr r0
@@ -256,7 +256,7 @@ asm void fn_800A5C88(...) {
     lis r3, lbl_8028C678@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_8028C678@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -273,7 +273,7 @@ asm void fn_800A5CBC(...) {
     lis r3, lbl_8028C678@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_8028C678@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LA5CE4
     li r4, 0x63

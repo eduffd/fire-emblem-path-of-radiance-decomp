@@ -11,7 +11,7 @@ typedef struct S14 {
 extern void* fn_800C4638(int arg0, const char* arg1, int arg2);
 extern void fn_80016A3C(void* arg0);
 extern void fn_800C2980(void* arg0, void* arg1);
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 extern void fn_80016DE0(void);
 
 extern void* lbl_80367840;
@@ -42,7 +42,7 @@ int fn_800B74AC(void) {
     local.f10 = &lbl_80284C98;
     local.f10 = &lbl_802842A4;
     if (local.xC != 0) {
-        fn_800C4588(local.f0);
+        HeapFree(local.f0);
         local.f0 = 0;
         local.xC = 0;
     }
@@ -72,7 +72,7 @@ int fn_800B7580(void) {
     local.f10 = &lbl_80284C98;
     local.f10 = &lbl_802842A4;
     if (local.xC != 0) {
-        fn_800C4588(local.f0);
+        HeapFree(local.f0);
         local.f0 = 0;
         local.xC = 0;
     }

@@ -1,5 +1,5 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void fn_80017C1C(...);
 extern void fn_80059F64(...);
@@ -33,7 +33,7 @@ asm void fn_80017840(...) {
     fmr f31, f3
     mr r31, r4
     mr r3, r0
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L17968
     xoris r4, r31, 0x8000

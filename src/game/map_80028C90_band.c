@@ -19,7 +19,7 @@ extern unsigned char lbl_802EF4C8[0x20];
 extern unsigned char lbl_80330708[0x578];
 extern unsigned long fn_800AA5F0(unsigned long arg);
 extern void fn_8018DC18(void);
-extern void fn_8000C60C(unsigned long arg);
+extern void DestroyProcInstance(unsigned long arg);
 
 void fn_80028C90(unsigned long arg) {
     SWork* work = *(SWork**)lbl_802EF4C8;
@@ -27,6 +27,6 @@ void fn_80028C90(unsigned long arg) {
     work->field1A0 |= 1;
     if ((unsigned char)((lbl_80330708[0x9E] >> 5) & 1) != 1 && fn_800AA5F0(0) == 0) {
         fn_8018DC18();
-        fn_8000C60C(arg);
+        DestroyProcInstance(arg);
     }
 }

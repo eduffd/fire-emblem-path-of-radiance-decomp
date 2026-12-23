@@ -23,7 +23,7 @@ struct CardWork {
 };
 
 extern void fn_8000C070(void* arg0, int arg1);
-extern void fn_8000C60C(void* arg0);
+extern void DestroyProcInstance(void* arg0);
 extern s32 CARDOpen(s32 chan, const char* path, void* fileInfo);
 extern s32 CARDWriteAsync(void* fileInfo, void* buf, s32 len, s32 pos, void* callback);
 
@@ -48,7 +48,7 @@ void CARDWriteSaveFile(void* arg0) {
         lbl_80320C20.chan, lbl_802725D8 + 0x70, &lbl_80320C20.fileInfo);
     switch (lbl_80320C20.status) {
     case -4:
-        fn_8000C60C(arg0);
+        DestroyProcInstance(arg0);
         return;
     default:
         lbl_80320C20.openFlag = 1;

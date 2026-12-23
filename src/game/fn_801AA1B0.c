@@ -1,7 +1,7 @@
 /* fn_801AA1B0 (120B, .text 0x801AA1B0-0x801AA228) carved from
    game/monster_801AA1B0.s. Init-once: while self->f69 == 0, init the
    two sub-pointers with fn_80057A10(x, 1), pack the bitfields via
-   fn_801AB004(self), run fn_8000C60C(self->f6c), destroy the embedded
+   fn_801AB004(self), run DestroyProcInstance(self->f6c), destroy the embedded
    f50 slot when non-null via fn_8006EDA0(&self->f50), then set f69.
    The struct-typed parameter is the load-bearing spelling (precedent:
    fn_800119E0.c): with a void* param and (char*)self+0x50 casts, mwcc
@@ -11,7 +11,7 @@
 
 extern void fn_80057A10(void*, int);
 extern void fn_801AB004(void*);
-extern void fn_8000C60C(void*);
+extern void DestroyProcInstance(void*);
 extern void fn_8006EDA0(void*);
 
 struct MonInit {
@@ -30,7 +30,7 @@ void fn_801AA1B0(struct MonInit* self) {
         fn_80057A10(self->f54, 1);
         fn_80057A10(self->f58, 1);
         fn_801AB004(self);
-        fn_8000C60C(self->f6C);
+        DestroyProcInstance(self->f6C);
         if (self->f50 != 0) {
             fn_8006EDA0(&self->f50);
         }

@@ -1,17 +1,17 @@
 
 extern void fn_80007124(...);
-extern void fn_80007668(...);
+extern void Prim2DCopyColor(...);
 extern void fn_80007698(...);
-extern void fn_800076AC(...);
-extern void fn_800077D8(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_8000D354(...);
 extern void fn_8000D864(...);
@@ -116,7 +116,7 @@ asm void fn_801F11A4(...) {
     stw r29, 0xa4(r1)
     mr r30, r3
     mr r31, r4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     mr r3, r30
     lwz r12, 0x4(r30)
     lwz r12, 0x6c(r12)
@@ -152,8 +152,8 @@ asm void fn_801F11A4(...) {
     lfs f4, lbl_8036B7C8(r0)
     lfd f0, 0x50(r1)
     fsubs f1, f0, f1
-    bl fn_80009D74
-    bl fn_8000A248
+    bl Prim2DSetStateTransform
+    bl Prim2DEndStateSetup
     mr r3, r30
     lwz r12, 0x4(r30)
     lwz r12, 0x54(r12)
@@ -172,11 +172,11 @@ asm void fn_801F11A4(...) {
     li r7, 0xb3
     li r8, 0x10
     bl fn_8015A2D8
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     li r3, 0x0
     li r4, 0x10
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     mr r3, r30
     lwz r12, 0x4(r30)
     lwz r12, 0x50(r12)
@@ -209,34 +209,34 @@ asm void fn_801F11A4(...) {
     li r3, 0x1
     lfd f0, 0x60(r1)
     fsubs f31, f0, f1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     fmr f1, f30
     lfs f3, lbl_8036B7E8(r0)
     fmr f2, f31
     lfs f4, lbl_8036B7F0(r0)
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x0
     li r4, 0x0
     li r5, 0x0
     li r6, 0xff
-    bl fn_800076AC
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B7F4(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     li r3, 0x4
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     fmr f1, f30
     lfs f3, lbl_8036B7F8(r0)
     fmr f2, f31
     lfs f4, lbl_8036B7B8(r0)
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x4d
     bl fn_80007698
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     li r3, 0x4
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f0, lbl_8036B7F0(r0)
     fmr f1, f30
     lfs f2, lbl_8036B7C8(r0)
@@ -244,23 +244,23 @@ asm void fn_801F11A4(...) {
     lfs f3, lbl_8036B7F8(r0)
     lfs f4, lbl_8036B7B8(r0)
     fadds f2, f2, f0
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x4d
     bl fn_80007698
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     li r3, 0x4
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f0, lbl_8036B7C8(r0)
     fmr f1, f30
     lfs f3, lbl_8036B7B8(r0)
     fsubs f2, f31, f0
     lfs f4, lbl_8036B7FC(r0)
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x4d
     bl fn_80007698
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     li r3, 0x4
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f0, lbl_8036B7E8(r0)
     fmr f2, f31
     lfs f1, lbl_8036B7C8(r0)
@@ -268,17 +268,17 @@ asm void fn_801F11A4(...) {
     lfs f3, lbl_8036B7B8(r0)
     lfs f4, lbl_8036B7F0(r0)
     fadds f1, f1, f0
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     li r3, 0x4d
     bl fn_80007698
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     lfs f1, lbl_8036B800(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     mr r3, r30
     lwz r12, 0x4(r30)
     lwz r12, 0x8(r12)
@@ -510,7 +510,7 @@ asm void fn_801F16EC(...) {
     mtctr r12
     bctrl
     li r3, 0x6
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     xoris r3, r31, 0x8000
     lis r0, 0x4330
     stw r3, 0x14(r1)
@@ -519,7 +519,7 @@ asm void fn_801F16EC(...) {
     stw r0, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     mr r3, r28
     mr r4, r30
     lwz r12, 0x0(r28)
@@ -532,11 +532,11 @@ asm void fn_801F16EC(...) {
     mtctr r12
     bctrl
     bl fn_80007124
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B7C8(r0)
-    bl fn_80009C0C
-    bl fn_8000A248
+    bl Prim2DAddStateDepth
+    bl Prim2DEndStateSetup
     psq_l f31, 0x38(r1), 0, 0
     lwz r0, 0x44(r1)
     lfd f31, 0x30(r1)
@@ -562,7 +562,7 @@ asm void fn_801F1848(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     LF1878:
     lwz r0, 0x14(r1)
     mtlr r0

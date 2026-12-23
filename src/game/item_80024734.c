@@ -1,20 +1,20 @@
 
 extern void fn_800072B0(...);
-extern void fn_800075D8(...);
-extern void fn_800077D8(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DCompleteQuad(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
-extern void fn_80009B8C(...);
+extern void Prim2DSetAlphaScale(...);
 extern void fn_80009BF4(...);
 extern void fn_80009C00(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_8000C188(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_80166D8C(...);
 extern void fn_80166DD0(...);
 extern void fn_80167190(...);
@@ -147,7 +147,7 @@ asm void fn_80024768(...) {
     mtctr r12
     bctrl
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L248B0:
     rlwinm. r0, r29, 0, 28, 28
     beq L248CC
@@ -155,7 +155,7 @@ asm void fn_80024768(...) {
     li r4, 0x64
     addi r3, r3, lbl_80268D90@l
     addi r3, r3, 0x43
-    bl fn_801475FC
+    bl StartSoundEffect
     L248CC:
     rlwinm. r0, r29, 0, 27, 27
     beq L248E8
@@ -163,7 +163,7 @@ asm void fn_80024768(...) {
     li r4, 0x64
     addi r3, r3, lbl_80268D90@l
     addi r3, r3, 0x53
-    bl fn_801475FC
+    bl StartSoundEffect
     L248E8:
     clrlwi. r0, r29, 31
     beq L24964
@@ -194,7 +194,7 @@ asm void fn_80024768(...) {
     mtctr r12
     bctrl
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     b L24B40
     L24964:
     rlwinm. r0, r29, 0, 30, 30
@@ -213,7 +213,7 @@ asm void fn_80024768(...) {
     mtctr r12
     bctrl
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L249A8:
     lis r3, lbl_80284548@ha
     addi r30, r3, lbl_80284548@l
@@ -476,7 +476,7 @@ asm void fn_80024D18(...) {
     addi r3, r3, lbl_80268D90@l
     addi r3, r3, 0x71
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     L24D64:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -676,7 +676,7 @@ asm void fn_80024DE4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80268D90@l
     addi r3, r3, 0x71
-    bl fn_801475FC
+    bl StartSoundEffect
     L25044:
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)
@@ -714,7 +714,7 @@ asm void fn_80025068(...) {
     srawi r0, r0, 1
     sth r0, 0x3a(r31)
     L250BC:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r3, 0x3c(r31)
     lwz r12, 0x4(r3)
     lwz r12, 0x6c(r12)
@@ -736,13 +736,13 @@ asm void fn_80025068(...) {
     stw r3, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x12
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x3
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lwz r3, 0x3c(r31)
     lwz r12, 0x4(r3)
     lwz r12, 0x58(r12)
@@ -769,8 +769,8 @@ asm void fn_80025068(...) {
     stw r4, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f3, f0, f3
-    bl fn_800077D8
-    bl fn_800075D8
+    bl Prim2DSetQuadRect
+    bl Prim2DCompleteQuad
     lwz r9, lbl_80368DA4(r0)
     addi r3, r1, 0x14
     lwz r8, lbl_80368DA0(r0)
@@ -784,7 +784,7 @@ asm void fn_80025068(...) {
     stw r7, 0x10(r1)
     stw r0, 0x14(r1)
     bl fn_800072B0
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)
     mtlr r0
@@ -799,7 +799,7 @@ asm void fn_800251EC(...) {
     stw r0, 0x34(r1)
     stw r31, 0x2c(r1)
     mr r31, r4
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lwz r3, 0x3c(r31)
     lwz r12, 0x4(r3)
     lwz r12, 0x6c(r12)
@@ -821,10 +821,10 @@ asm void fn_800251EC(...) {
     stw r3, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x12
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     lbz r0, 0x2d(r31)
     li r3, 0x0
     cmplwi r0, 0x0
@@ -837,11 +837,11 @@ asm void fn_800251EC(...) {
     clrlwi. r0, r3, 24
     bne L25298
     li r3, 0x50
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     L25298:
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     li r3, 0x3
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x34(r31)
     lis r3, 0x4330
     lha r0, 0x36(r31)
@@ -858,8 +858,8 @@ asm void fn_800251EC(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
-    bl fn_800075D8
+    bl Prim2DSetQuadRect
+    bl Prim2DCompleteQuad
     lwz r9, lbl_80368D9C(r0)
     addi r3, r1, 0x14
     lwz r8, lbl_80368D98(r0)
@@ -873,7 +873,7 @@ asm void fn_800251EC(...) {
     stw r7, 0x10(r1)
     stw r0, 0x14(r1)
     bl fn_800072B0
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     mtlr r0

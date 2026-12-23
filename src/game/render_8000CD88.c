@@ -15,10 +15,10 @@ extern void fn_800071D8(...);
 extern void fn_80007220(...);
 extern void fn_80007268(...);
 extern void fn_8000727C(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_8000D354(...);
 extern void fn_8000E7FC(...);
 extern void fn_800C4638(...);
@@ -3682,7 +3682,7 @@ asm void fn_8000E7FC(...) {
     blr
 }
 
-asm void fn_8001003C(...) {
+asm void DrawFormattedText(...) {
     nofralloc
     stwu r1, -0x1c0(r1)
     mflr r0
@@ -3729,7 +3729,7 @@ asm void fn_8001003C(...) {
     stw r0, 0x74(r1)
     bl vsprintf
     li r3, 0x6
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     extsh r4, r26
     extsh r0, r27
     lis r3, 0x4330
@@ -3744,13 +3744,13 @@ asm void fn_8001003C(...) {
     stw r3, 0x180(r1)
     lfd f0, 0x180(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     mr r3, r28
     bl fn_8018D900
     lwz r0, 0x0(r3)
     addi r3, r1, 0x68
     stw r0, 0x68(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     fmr f1, f30
     bl fn_8000727C
     fmr f1, f31
@@ -3763,7 +3763,7 @@ asm void fn_8001003C(...) {
     bl fn_800071D8
     addi r3, r1, 0x78
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     psq_l f31, 0x1b8(r1), 0, 0
     lfd f31, 0x1b0(r1)
     psq_l f30, 0x1a8(r1), 0, 0
@@ -3817,7 +3817,7 @@ asm void fn_8001019C(...) {
     stw r0, 0x74(r1)
     bl vsprintf
     li r3, 0x6
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     extsh r4, r28
     extsh r0, r29
     lis r3, 0x4330
@@ -3832,16 +3832,16 @@ asm void fn_8001019C(...) {
     stw r3, 0x180(r1)
     lfd f0, 0x180(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     mr r3, r30
     bl fn_8018D900
     lwz r0, 0x0(r3)
     addi r3, r1, 0x68
     stw r0, 0x68(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     addi r3, r1, 0x78
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x1a4(r1)
     lwz r31, 0x19c(r1)
     lwz r30, 0x198(r1)

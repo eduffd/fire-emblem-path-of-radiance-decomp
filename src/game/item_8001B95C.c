@@ -1,7 +1,7 @@
 
 extern void fn_800C29D0(...);
 extern void fn_800C428C(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 
 extern char jumptable_802842D0[];
 extern unsigned char lbl_802842A4[];
@@ -36,7 +36,7 @@ asm void fn_8001B964(...) {
     cmplwi r0, 0x0
     beq L1b9b0
     lwz r3, 0x0(r30)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     stw r0, 0x0(r30)
     stb r0, 0xc(r30)

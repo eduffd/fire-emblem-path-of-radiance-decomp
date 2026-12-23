@@ -1,4 +1,4 @@
-extern int fn_800C42D8(void* arg0);
+extern int HeapAlloc(void* arg0);
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
 extern void* memcpy(void* arg0, void* arg1, int arg2);
@@ -20,7 +20,7 @@ void* fn_800D6AB4(void* arg0, void* arg1) {
     if (p != e) {
         len = e - p;
         *(int*)((char*)arg0 + 4) = (len + 3) - (len & 3);
-        newbuf = (int)fn_800C42D8((void*)(*(int*)((char*)arg0 + 4) + 1));
+        newbuf = (int)HeapAlloc((void*)(*(int*)((char*)arg0 + 4) + 1));
         if (newbuf == 0) {
             fprintf((char*)__files + 0xa0, lbl_802704F8 + 0x999);
             fn_8022CF78();
@@ -39,7 +39,7 @@ void* fn_800D6AB4(void* arg0, void* arg1) {
     if (p != e) {
         len = e - p;
         *(int*)((char*)arg0 + 0x10) = (len + 3) - (len & 3);
-        newbuf = (int)fn_800C42D8((void*)(*(int*)((char*)arg0 + 0x10) + 1));
+        newbuf = (int)HeapAlloc((void*)(*(int*)((char*)arg0 + 0x10) + 1));
         if (newbuf == 0) {
             fprintf((char*)__files + 0xa0, lbl_802704F8 + 0x999);
             fn_8022CF78();

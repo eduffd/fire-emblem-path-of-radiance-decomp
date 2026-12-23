@@ -5,7 +5,7 @@ extern void fn_80015320(...);
 extern void fn_800162B8(...);
 extern void fn_80023430(...);
 extern void fn_80040824(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_8004434C(...);
 extern void fn_8004DE78(...);
 extern void fn_80052B44(...);
@@ -23,12 +23,12 @@ extern void fn_8006D948(...);
 extern void fn_800C426C(...);
 extern void fn_800C428C(...);
 extern void fn_800C42AC(...);
-extern void fn_800C42D8(...);
-extern void fn_800C4588(...);
+extern void HeapAlloc(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
 extern void fn_802029C4(...);
@@ -148,7 +148,7 @@ asm void fn_80050C90(...) {
     stw r0, 0x1a0(r29)
     bl fn_8005F7B0
     L50DB4:
-    bl fn_80040844
+    bl GetBMap
     mr r4, r31
     mr r5, r30
     bl fn_8004434C
@@ -231,14 +231,14 @@ asm void fn_80050E80(...) {
     lwz r3, lbl_803672B8(r0)
     cmplwi r3, 0x0
     beq L50ECC
-    bl fn_800C4588
+    bl HeapFree
     L50ECC:
     lwz r3, lbl_803672B4(r0)
     li r0, 0x0
     stw r0, lbl_803672B8(r0)
     cmplwi r3, 0x0
     beq L50EE4
-    bl fn_800C4588
+    bl HeapFree
     L50EE4:
     lwz r31, lbl_803672CC(r0)
     li r0, 0x0
@@ -292,7 +292,7 @@ asm void fn_80050F64(...) {
     bl fn_8006D948
     stw r3, lbl_803672B0(r0)
     li r3, 0x1c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq L50FBC
     li r0, 0x0
@@ -593,7 +593,7 @@ asm void fn_80051328(...) {
     addi r3, r1, 0xa4
     li r4, 0x5a
     fmuls f1, f0, f5
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     clrlwi. r0, r30, 24
     bne L5141C
     addi r4, r1, 0x20
@@ -619,29 +619,29 @@ asm void fn_80051328(...) {
     mr r5, r31
     addi r3, r1, 0x44
     addi r4, r1, 0x74
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FDC(r0)
     addi r3, r1, 0xd4
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xa4
     addi r4, r1, 0xd4
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FC4(r0)
     addi r3, r1, 0xd4
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0xa4
     addi r3, r1, 0xd4
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     mr r4, r31
     mr r5, r31
     addi r3, r1, 0xa4
-    bl fn_80202024
+    bl MatrixMultiply
     b L51510
     L514C4:
     addi r3, r1, 0x74
@@ -662,7 +662,7 @@ asm void fn_80051328(...) {
     mr r5, r31
     addi r3, r1, 0x44
     addi r4, r1, 0x74
-    bl fn_80202024
+    bl MatrixMultiply
     L51510:
     psq_l f31, 0x128(r1), 0, 0
     lfd f31, 0x120(r1)

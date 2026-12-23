@@ -1,4 +1,4 @@
-extern void* fn_80040844(void);
+extern void* GetBMap(void);
 extern void* fn_800431E4(void*);
 extern int fn_8003F47C(void);
 extern void* fn_8003F224(void*, int);
@@ -10,7 +10,7 @@ int fn_800AA288(void* arg0) {
     int i;
     void* v;
 
-    list = fn_800431E4(fn_80040844());
+    list = fn_800431E4(GetBMap());
     count = fn_8003F47C();
     for (i = 0; i < count; i++) {
         v = fn_8003F224(list, i);

@@ -5,12 +5,12 @@ extern float lbl_80368F30;
 extern unsigned char lbl_80285778[];
 extern unsigned char lbl_8026A660[];
 
-extern void* fn_800C42D8(int);
+extern void* HeapAlloc(int);
 extern void* fn_800C45B8(int, void*, int);
 extern int GXGetTexBufferSize(int, int, int, int, int);
 extern void DCInvalidateRange(void*, int);
 extern void fn_800432D8(void*);
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 
 void GXSetupTempTexture(void* arg0, void* arg1, float arg2, float arg3, float arg4, float arg5, float arg6,
                  float arg7) {
@@ -18,7 +18,7 @@ void GXSetupTempTexture(void* arg0, void* arg1, float arg2, float arg3, float ar
     float t;
     float v;
 
-    lbl_803672A8 = fn_800C42D8(0x20);
+    lbl_803672A8 = HeapAlloc(0x20);
     v = (arg4 * arg7) / arg6;
     t = arg4;
     *(float*)((char*)lbl_803672A8 + 0x0) = arg2;
@@ -44,6 +44,6 @@ void GXSetupTempTexture(void* arg0, void* arg1, float arg2, float arg3, float ar
     if (arg1 == 0) {
         fn_800432D8(arg0);
     } else {
-        fn_8000CAA0(lbl_80285778, arg1);
+        CreateProcChild(lbl_80285778, arg1);
     }
 }

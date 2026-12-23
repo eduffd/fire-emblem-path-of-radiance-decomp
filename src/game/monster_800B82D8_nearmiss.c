@@ -10,7 +10,7 @@ extern int fn_80019E04(int);
 extern void fn_8010FDB8(void*, signed char, signed char, unsigned char, int);
 extern void* fn_8010FEEC(void*, signed char, signed char, int, int);
 extern void* fn_800C0658(void);
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern void fn_80013864(void);
 extern void fn_801A7794(void*, void*, void*);
 extern void fn_801A5268(void*, int);
@@ -64,7 +64,7 @@ int fn_800B841C(int arg0, int arg1, int arg2) {
     } else {
         *(unsigned int*)(lbl_80330EAC + 0xcac) &= 0x7fffffff;
     }
-    fn_8000CAA0(lbl_8028D200, fn_800C0658());
+    CreateProcChild(lbl_8028D200, fn_800C0658());
     fn_80013864();
     return 1;
 }

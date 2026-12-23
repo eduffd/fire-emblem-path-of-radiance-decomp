@@ -2,10 +2,10 @@
 extern void fn_8000BCA4(...);
 extern void fn_8000BF00(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_80015D54(...);
 extern void fn_80016180(...);
@@ -17,7 +17,7 @@ extern void fn_80024398(...);
 extern void fn_80034864(...);
 extern void fn_8003D2C4(...);
 extern void fn_80040824(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_8004084C(...);
 extern void fn_800408A8(...);
 extern void fn_80041254(...);
@@ -38,14 +38,14 @@ extern void fn_80068548(...);
 extern void fn_80092438(...);
 extern void fn_800A8504(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C4384(...);
 extern void fn_800C8DCC(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C9758(...);
+extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
@@ -154,13 +154,13 @@ asm void fn_801ED970(...) {
     lis r5, lbl_8029A5FC@ha
     mr r4, r3
     addi r3, r5, lbl_8029A5FC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r30, 0x30(r3)
     li r0, 0x2
     mr r4, r31
     stb r0, 0x38(r3)
     la r3, lbl_80366F00
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -185,13 +185,13 @@ asm void fn_801ED9DC(...) {
     lis r5, lbl_8029A5FC@ha
     mr r4, r3
     addi r3, r5, lbl_8029A5FC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r30, 0x30(r3)
     li r0, 0x3
     mr r4, r31
     stb r0, 0x38(r3)
     la r3, lbl_80366F00
-    bl fn_8000CAA0
+    bl CreateProcChild
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -209,7 +209,7 @@ asm void fn_801EDA48(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r5, lbl_8029A5FC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r31, 0x30(r3)
     li r0, 0x1
     stb r0, 0x38(r3)
@@ -229,7 +229,7 @@ asm void fn_801EDA88(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r5, lbl_8029A5FC@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stw r31, 0x30(r3)
     li r0, 0x0
     stb r0, 0x38(r3)
@@ -488,7 +488,7 @@ asm void fn_801EDDF0(...) {
     cmplwi r0, 0x0
     beq LEde48
     li r3, 0x2e0
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LEde34
     bl fn_801A7FA4
@@ -507,7 +507,7 @@ asm void fn_801EDDF0(...) {
     cmplwi r0, 0x0
     beq LEde88
     li r3, 0x2e0
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq LEde78
     bl fn_801A7FA4
@@ -565,7 +565,7 @@ asm void fn_801EDEE4(...) {
     LEdf18:
     lis r3, lbl_8029A5FC@ha
     addi r3, r3, lbl_8029A5FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LEdf4c
     lbz r0, 0x38(r3)
@@ -927,7 +927,7 @@ asm void fn_801EE0C8(...) {
     addi r4, r1, 0x94
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x94
     li r4, -0x1
     bl fn_800C9A60
@@ -935,7 +935,7 @@ asm void fn_801EE0C8(...) {
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x40
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C8B4
     addi r3, r1, 0xa0
     addi r4, r1, 0x58
@@ -951,7 +951,7 @@ asm void fn_801EE0C8(...) {
     addi r4, r1, 0xac
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0xac
     li r4, -0x1
     bl fn_800C9A60
@@ -959,7 +959,7 @@ asm void fn_801EE0C8(...) {
     li r4, -0x1
     bl fn_800C9A60
     addi r3, r1, 0x40
-    bl fn_800C93EC
+    bl GetStringData
     bl fn_8005C8B4
     addi r3, r1, 0x58
     li r4, -0x1
@@ -1117,7 +1117,7 @@ asm void fn_801EE0C8(...) {
     mr r4, r30
     addi r3, r3, lbl_8029A780@l
     stw r0, lbl_803683D8(r0)
-    bl fn_8000CAA0
+    bl CreateProcChild
     LEe734:
     li r3, 0x7
     li r0, 0x1e
@@ -1144,7 +1144,7 @@ asm void fn_801EE76C(...) {
     stmw r26, 0xd8(r1)
     mr r31, r3
     li r3, 0xd8
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r30, r3
     beq LEe864
     mr r28, r30
@@ -1237,7 +1237,7 @@ asm void fn_801EE76C(...) {
     beq LEe92c
     lis r3, lbl_8029A5FC@ha
     addi r3, r3, lbl_8029A5FC@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq LEe920
     lbz r0, 0x38(r3)
@@ -1293,17 +1293,17 @@ asm void fn_801EE76C(...) {
     li r3, 0x1
     bl fn_800408A8
     bl fn_8004084C
-    bl fn_80040844
+    bl GetBMap
     mr r29, r3
     addi r3, r1, 0x24
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     mr r3, r29
     bl fn_80041514
     li r27, 0x0
     li r26, 0x0
     li r3, 0x60
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq LEea3c
     lis r4, lbl_8027F26C@ha
@@ -1436,9 +1436,9 @@ asm void fn_801EEBC0(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     lwz r3, 0x44(r3)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     lwz r3, 0x40(r30)
-    bl fn_8000C60C
+    bl DestroyProcInstance
     bl fn_801C777C
     lwz r31, 0x48(r30)
     lwz r0, 0xb4(r31)
@@ -1473,7 +1473,7 @@ asm void fn_801EEBC0(...) {
     lwz r3, 0xcc(r31)
     bl fn_8005C7E8
     LEec68:
-    bl fn_80040844
+    bl GetBMap
     bl fn_80041254
     li r3, 0x0
     bl fn_800408A8

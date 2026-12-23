@@ -1,21 +1,21 @@
 
-extern void fn_800076AC(...);
+extern void Prim2DSetColor(...);
 extern void fn_80007770(...);
-extern void fn_800077D8(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
-extern void fn_80009F90(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DLoadTexture(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8006EDA0(...);
 extern void fn_8006EDD8(...);
 extern void fn_8006EEFC(...);
 extern void fn_800C428C(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void GetStringData(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
@@ -81,7 +81,7 @@ asm void fn_800E2E70(...) {
     add r19, r6, r4
     add r20, r19, r3
     beq Le302c
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     xoris r3, r26, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -92,15 +92,15 @@ asm void fn_800E2E70(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_80369F24(r0)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r0, 0x6c(r23)
     mr r4, r31
     lwz r3, 0x48(r23)
     clrlwi r5, r0, 16
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     subf r3, r24, r22
     subf r0, r25, r21
     lis r5, 0x4330
@@ -125,7 +125,7 @@ asm void fn_800E2E70(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lis r5, 0x4330
     xoris r6, r18, 0x8000
     xoris r4, r19, 0x8000
@@ -153,8 +153,8 @@ asm void fn_800E2E70(...) {
     clrlwi r4, r28, 24
     clrlwi r5, r29, 24
     clrlwi r6, r30, 24
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     Le302c:
     lmw r17, 0x54(r1)
     lwz r0, 0x94(r1)
@@ -202,7 +202,7 @@ asm void fn_800E3040(...) {
     add r21, r3, r0
     add r23, r21, r9
     beq Le31f8
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     xoris r3, r27, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -213,15 +213,15 @@ asm void fn_800E3040(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_80369F24(r0)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r0, 0x6c(r24)
     mr r4, r17
     lwz r3, 0x48(r24)
     clrlwi r5, r0, 16
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     subf r3, r25, r19
     subf r0, r26, r18
     lis r5, 0x4330
@@ -246,7 +246,7 @@ asm void fn_800E3040(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lis r5, 0x4330
     xoris r6, r20, 0x8000
     xoris r4, r21, 0x8000
@@ -274,8 +274,8 @@ asm void fn_800E3040(...) {
     clrlwi r4, r29, 24
     clrlwi r5, r30, 24
     clrlwi r6, r31, 24
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     Le31f8:
     lmw r17, 0x54(r1)
     lwz r0, 0x94(r1)
@@ -343,7 +343,7 @@ asm void fn_800E320C(...) {
     add r20, r6, r4
     add r22, r20, r3
     beq Le3414
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     xoris r3, r26, 0x8000
     lis r0, 0x4330
     stw r3, 0x24(r1)
@@ -354,15 +354,15 @@ asm void fn_800E320C(...) {
     lfd f0, 0x20(r1)
     lfs f4, lbl_80369F24(r0)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r0, 0x6c(r23)
     mr r4, r31
     lwz r3, 0x48(r23)
     clrlwi r5, r0, 16
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     subf r3, r24, r18
     subf r0, r25, r17
     lis r5, 0x4330
@@ -387,7 +387,7 @@ asm void fn_800E320C(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lis r5, 0x4330
     xoris r6, r19, 0x8000
     xoris r4, r20, 0x8000
@@ -415,8 +415,8 @@ asm void fn_800E320C(...) {
     clrlwi r4, r28, 24
     clrlwi r5, r29, 24
     clrlwi r6, r30, 24
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     Le3414:
     lmw r17, 0x54(r1)
     lwz r0, 0x94(r1)
@@ -464,7 +464,7 @@ asm void fn_800E3428(...) {
     add r18, r6, r4
     add r20, r18, r3
     beq Le35e0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     xoris r3, r26, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -475,15 +475,15 @@ asm void fn_800E3428(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_80369F24(r0)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r0, 0x6c(r23)
     mr r4, r31
     lwz r3, 0x48(r23)
     clrlwi r5, r0, 16
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     subf r3, r24, r22
     subf r0, r25, r21
     lis r5, 0x4330
@@ -508,7 +508,7 @@ asm void fn_800E3428(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lis r5, 0x4330
     xoris r6, r17, 0x8000
     xoris r4, r18, 0x8000
@@ -536,8 +536,8 @@ asm void fn_800E3428(...) {
     clrlwi r4, r28, 24
     clrlwi r5, r29, 24
     clrlwi r6, r30, 24
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     Le35e0:
     lmw r17, 0x54(r1)
     lwz r0, 0x94(r1)
@@ -569,7 +569,7 @@ asm void fn_800E35F4(...) {
     lwz r0, 0xc(r6)
     subf r25, r23, r3
     subf r24, r22, r0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     xoris r3, r20, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -580,15 +580,15 @@ asm void fn_800E35F4(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_80369F24(r0)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     lwz r0, 0x6c(r26)
     mr r4, r21
     lwz r3, 0x48(r26)
     clrlwi r5, r0, 16
-    bl fn_80009F90
-    bl fn_8000A248
+    bl Prim2DLoadTexture
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r5, 0x4330
     xoris r6, r23, 0x8000
     xoris r4, r22, 0x8000
@@ -611,7 +611,7 @@ asm void fn_800E35F4(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
+    bl Prim2DSetQuadRect
     lwz r0, 0x0(r27)
     lis r5, 0x4330
     lwz r4, 0x4(r27)
@@ -643,8 +643,8 @@ asm void fn_800E35F4(...) {
     clrlwi r4, r29, 24
     clrlwi r5, r30, 24
     clrlwi r6, r31, 24
-    bl fn_800076AC
-    bl fn_80007884
+    bl Prim2DSetColor
+    bl Prim2DIncrementPrimCount
     Le3778:
     lmw r20, 0x50(r1)
     lwz r0, 0x84(r1)
@@ -661,7 +661,7 @@ asm void fn_800E378C(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     mr r3, r4
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r31, 0x48
     bl fn_8006EEFC
@@ -747,7 +747,7 @@ asm void fn_800E3838(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r1, 0x98
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x80
     li r4, -0x1
     bl fn_800C9A60
@@ -841,7 +841,7 @@ asm void fn_800E3838(...) {
     addi r4, r1, 0x2c
     li r5, 0x0
     li r6, -0x1
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x2c
     li r4, -0x1
     bl fn_800C9A60
@@ -1147,7 +1147,7 @@ asm void fn_800E3DEC(...) {
     addi r4, r4, lbl_80271F28@l
     addi r3, r30, 0x1c
     addi r4, r4, 0x1a
-    bl fn_800C96F8
+    bl SetString
     lis r4, lbl_80271F28@ha
     addi r3, r1, 0xc
     addi r4, r4, lbl_80271F28@l
@@ -1164,7 +1164,7 @@ asm void fn_800E3DEC(...) {
     mr r5, r3
     mr r4, r31
     addi r3, r30, 0xac
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xc
     li r4, -0x1
     bl fn_800C9A60

@@ -21,7 +21,7 @@ typedef double f64;
 #define NULL ((void*)0)
 #endif
 
-/* Monster AI context returned by fn_8000CAA0: counts at +0x6C/+0x6E are
+/* Monster AI context returned by CreateProcChild: counts at +0x6C/+0x6E are
  * s16 (lha/sth), pointer slots at +0x30 u32[12], flags at +0x60 u8[12]. */
 typedef struct MonsterCtx {
     u8 pad00[0x30];

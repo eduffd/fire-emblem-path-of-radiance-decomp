@@ -1,9 +1,9 @@
 
 extern void fn_80007124(...);
-extern void fn_80007668(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DCopyColor(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80010770(...);
 extern void fn_80010B78(...);
 extern void fn_8018D900(...);
@@ -81,7 +81,7 @@ asm void fn_801793EC(...) {
     lfd f0, 0x28(r1)
     fsubs f0, f0, f1
     fadds f30, f30, f0
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lbz r0, 0x39(r31)
     cmplwi r0, 0x2
     bne L7952C
@@ -90,7 +90,7 @@ asm void fn_801793EC(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     b L79544
     L7952C:
     li r3, 0x2
@@ -98,18 +98,18 @@ asm void fn_801793EC(...) {
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
-    bl fn_80007668
+    bl Prim2DCopyColor
     L79544:
     fmr f1, f31
     fmr f2, f30
-    bl fn_80007858
+    bl Prim2DSetPosition
     mr r3, r30
     lwz r12, 0x0(r30)
     lwz r12, 0xc(r12)
     mtctr r12
     bctrl
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)
     psq_l f30, 0x48(r1), 0, 0

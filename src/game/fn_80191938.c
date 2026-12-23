@@ -3,14 +3,14 @@
    byte-identical twin, fn_80192EE8 differs only in the fn_8013BC10
    args): fn_8013BC10(0,0) buffer gets sth 0x178@0x8, sth 0x3C@0xA,
    stb 1@0x24, then fn_80024398(buf, self, 0); the tail loads
-   (self->0x68)->0x4C BEFORE the fn_8013FF94(self, -0x1000, 0) call and
+   (self->0x68)->0x4C BEFORE the FindWorkValue(self, -0x1000, 0) call and
    guards it with cmplwi (unsigned return per the row-969-family lesson),
    passing the result + the loaded field to fn_801658DC. */
 
 extern void* fn_8013BC10(const char*, const char*);
 extern void fn_80024398(void*, void*, int);
-extern unsigned int fn_8013FF94(void* arg0, int arg1, int arg2);
-extern void fn_801658DC(unsigned int, void*);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
+extern void SetObjectText(unsigned int, void*);
 
 void fn_80191938(void* self) {
     char* buf;
@@ -23,8 +23,8 @@ void fn_80191938(void* self) {
     *(char*)(buf + 0x24) = 1;
     fn_80024398(buf, self, 0);
     p = *(void**)((char*)*(void**)((char*)self + 0x68) + 0x4C);
-    res = fn_8013FF94(self, -0x1000, 0);
+    res = FindWorkValue(self, -0x1000, 0);
     if (res != 0) {
-        fn_801658DC(res, p);
+        SetObjectText(res, p);
     }
 }

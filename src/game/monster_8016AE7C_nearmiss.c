@@ -12,7 +12,7 @@ extern unsigned char lbl_80294194[];
 extern float lbl_8036A9D0;
 extern float lbl_8036A9D4;
 
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern void fn_80024398(void* arg0, int arg1, int arg2);
 extern void fn_8000E0E4(void* arg0);
 
@@ -33,7 +33,7 @@ int fn_8016AE7C(void* arg0, int arg1, void* arg2) {
         lbl_803680FC = &lbl_80294144;
         lbl_803680F8 = 1;
     }
-    p = fn_800C42D8(0x20);
+    p = HeapAlloc(0x20);
     if (p != 0) {
         *(void**)((char*)p + 0x4) = &lbl_802845E8;
         *(void**)((char*)p + 0x0) = &lbl_80293D64;

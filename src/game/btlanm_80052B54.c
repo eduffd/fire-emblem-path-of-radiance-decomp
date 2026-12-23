@@ -3,19 +3,19 @@ extern void fn_8000C188(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000D354(...);
 extern void fn_80023430(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80043F9C(...);
 extern void fn_8004E670(...);
 extern void fn_80059440(...);
 extern void fn_80059F64(...);
 extern void GXProjectPoint(...);
 extern void fn_8005F84C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80201FC4(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern unsigned char lbl_802859E0[];
 extern unsigned char lbl_80285A00[];
@@ -52,7 +52,7 @@ asm void fn_80052B54(...) {
     mr r0, r3
     li r3, 0x60
     mr r31, r0
-    bl fn_800C42D8
+    bl HeapAlloc
     stw r3, 0x30(r31)
     li r4, 0x0
     lfs f0, lbl_80369084(r0)
@@ -577,7 +577,7 @@ asm void fn_80053260(...) {
     lfs f1, lbl_803690A0(r0)
     addi r3, r1, 0xbc
     li r4, 0x58
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lwz r4, 0x30(r30)
     lwz r0, 0x8(r4)
     rlwinm. r0, r0, 0, 28, 28
@@ -670,30 +670,30 @@ asm void fn_80053260(...) {
     lfs f0, 0x20(r4)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lwz r5, 0x30(r30)
     addi r3, r1, 0x5c
     lfs f1, lbl_803690B0(r0)
     li r4, 0x59
     lfs f0, 0x24(r5)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lwz r5, 0x30(r30)
     addi r3, r1, 0x2c
     lfs f1, lbl_803690B0(r0)
     li r4, 0x5a
     lfs f0, 0x28(r5)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x5c
     addi r4, r1, 0x8c
     addi r5, r1, 0x11c
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x11c
     addi r3, r1, 0x2c
     mr r5, r4
-    bl fn_80202024
-    bl fn_80040844
+    bl MatrixMultiply
+    bl GetBMap
     mr. r29, r3
     beq L53534
     addi r3, r29, 0x70
@@ -722,7 +722,7 @@ asm void fn_80053260(...) {
     addi r4, r1, 0xbc
     addi r3, r1, 0x8c
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L53534:
     fmr f1, f31
     addi r3, r1, 0x14c
@@ -733,19 +733,19 @@ asm void fn_80053260(...) {
     addi r3, r1, 0xec
     lfs f2, 0x24(r1)
     lfs f3, 0x28(r1)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x14c
     addi r4, r1, 0x11c
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x14c
     addi r3, r1, 0xbc
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0xec
     addi r4, r1, 0x14c
     addi r5, r31, 0x10
-    bl fn_80202024
+    bl MatrixMultiply
     psq_l f31, 0x1a8(r1), 0, 0
     lwz r0, 0x1b4(r1)
     lfd f31, 0x1a0(r1)

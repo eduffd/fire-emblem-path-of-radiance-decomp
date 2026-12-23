@@ -6,7 +6,7 @@
    short-circuit (lbl_80367110 & 1) || arg2 < 0 test: true ->
    fn_8004FE98(entry, arg1) + fn_8004BF24(entry), return 0
    directly in r3; false -> the fn_80127C48/fn_800C0658 lazy init
-   under fn_8000C0C0(lbl_80296FA8), fn_8000CAA0(lbl_80296FE0, p)
+   under FindProcInstance(lbl_80296FA8), CreateProcChild(lbl_80296FE0, p)
    and the 0x54/0x60/0x64 word stores (entry, arg1, arg2),
    return 1. */
 
@@ -17,8 +17,8 @@ extern void fn_801A0C3C(void*, unsigned int);
 extern void fn_8000A388(void*, void*, void*);
 extern void fn_8004FE98(void*, int);
 extern void fn_8004BF24(void*);
-extern void* fn_8000CAA0(void*, void*);
-extern void* fn_8000C0C0(void*);
+extern void* CreateProcChild(void*, void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
@@ -55,9 +55,9 @@ int fn_801A0B20(int arg0, int arg1, int arg2) {
         fn_8004BF24(entry);
         return 0;
     }
-    p = fn_8000C0C0(lbl_80296FA8);
+    p = FindProcInstance(lbl_80296FA8);
     p = p != 0 ? p : initp();
-    result = fn_8000CAA0(lbl_80296FE0, p);
+    result = CreateProcChild(lbl_80296FE0, p);
     *(void**)((char*)result + 0x54) = entry;
     *(int*)((char*)result + 0x60) = arg1;
     *(int*)((char*)result + 0x64) = arg2;

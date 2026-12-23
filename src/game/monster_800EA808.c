@@ -14,7 +14,7 @@ extern void fn_8000C070(...);
 extern void fn_8006EDA0(...);
 extern void fn_8006EDD8(...);
 extern void fn_8006EEFC(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_800EB80C(...);
 extern unsigned char lbl_802725D8[];
@@ -30,7 +30,7 @@ asm void fn_800EA808(...) {
     stw r31, 0xc(r1)
     addis r31, r3, 0x1
     lwz r3, -0x5fcc(r31)
-    bl fn_800C4588
+    bl HeapFree
     li r0, 0x0
     lis r3, lbl_80320C20@ha
     addi r3, r3, lbl_80320C20@l
@@ -297,7 +297,7 @@ asm void fn_800EA8F4(...) {
     li r5, 0x8
     bl fn_80006298
     mr r3, r31
-    bl fn_800C4588
+    bl HeapFree
     lis r4, lbl_80320C20@ha
     lis r3, fn_800EB80C@ha
     addi r4, r4, lbl_80320C20@l

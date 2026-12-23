@@ -3,7 +3,7 @@ extern int fn_80036FD0(void*, int);
 extern unsigned char fn_80036E48(void*, void*);
 extern void* fn_800241C8(void*);
 extern void fn_8014DE70(void*);
-extern void fn_8000C60C(void*);
+extern void DestroyProcInstance(void*);
 extern void fn_800C28A0(void*);
 extern void fn_800C221C(void);
 extern void fn_80024398(void*, int, int);
@@ -39,7 +39,7 @@ void* fn_800A3128(void) {
 
 int fn_800A3138(void* arg0, void* arg1) {
     void* q = *(void**)((char*)fn_800241C8(arg1) + 0x18);
-    fn_8000C60C(fn_800241C8(arg1));
+    DestroyProcInstance(fn_800241C8(arg1));
     fn_800C28A0(q);
     return 5;
 }

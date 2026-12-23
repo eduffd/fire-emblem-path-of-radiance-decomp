@@ -1,5 +1,5 @@
 
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000E0E4(...);
 extern void fn_80166AE8(...);
 extern unsigned char lbl_8026BE40[];
@@ -46,7 +46,7 @@ asm void fn_8007363C(...) {
     L736CC:
     lis r3, lbl_80286ED8@ha
     addi r3, r3, lbl_80286ED8@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     li r3, 0x4
     L736DC:
     lmw r26, 0x8(r1)

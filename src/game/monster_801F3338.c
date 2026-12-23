@@ -7,8 +7,8 @@ extern void fn_80057E64(...);
 extern void fn_8006EDA0(...);
 extern void fn_8008A290(...);
 extern void fn_8008A59C(...);
-extern void fn_800C4588(...);
-extern void fn_801475FC(...);
+extern void HeapFree(...);
+extern void StartSoundEffect(...);
 extern void fn_80161F7C(...);
 extern void fn_801E3570(...);
 extern void strcat(...);
@@ -64,7 +64,7 @@ asm void fn_801F3338(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x121c
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r28
     li r4, 0x2
     bl fn_8000C070
@@ -82,7 +82,7 @@ asm void fn_801F3338(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x11bd
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r28
     li r4, 0x0
     bl fn_8000C070
@@ -221,7 +221,7 @@ asm void fn_801F3338(...) {
     sth r0, 0x1c(r30)
     addi r0, r5, 0x9c
     sth r0, 0x1e(r30)
-    bl fn_801475FC
+    bl StartSoundEffect
     LF3628:
     lmw r27, 0xc(r1)
     lwz r0, 0x24(r1)
@@ -439,7 +439,7 @@ asm void fn_801F3890(...) {
     sth r0, 0x2c(r29)
     li r4, 0x64
     stfs f0, 0x30(r29)
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r27
     li r4, 0x1
     bl fn_8000C070
@@ -457,7 +457,7 @@ asm void fn_801F3890(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x11bd
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r27
     li r4, 0x4
     bl fn_8000C070
@@ -523,7 +523,7 @@ asm void fn_801F3890(...) {
     li r4, 0x64
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x122c
-    bl fn_801475FC
+    bl StartSoundEffect
     LF3A74:
     lmw r26, 0x8(r1)
     lwz r0, 0x24(r1)
@@ -674,7 +674,7 @@ asm void fn_801F3C1C(...) {
     bctrl
     LF3C94:
     mr r3, r31
-    bl fn_800C4588
+    bl HeapFree
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0

@@ -6,8 +6,8 @@
    guard, fn_8000A388(lbl_80296FE0, fn_801A0C3C, entry), then the
    lbl_80367110 bit-0 test: set -> fn_8004FE98(entry, arg1) +
    fn_8004BF24(entry), ret 0; clear -> the fn_80127C48/
-   fn_800C0658 lazy init under fn_8000C0C0(lbl_80296FA8),
-   fn_8000CAA0(lbl_80296FE0, p) and the 0x54/0x60/0x64 word
+   fn_800C0658 lazy init under FindProcInstance(lbl_80296FA8),
+   CreateProcChild(lbl_80296FE0, p) and the 0x54/0x60/0x64 word
    stores (entry, arg1, 0x10), ret 1. Single-exit ret variable
    staged in r4 (the DOL epilogue does mr r3, r4). */
 
@@ -18,8 +18,8 @@ extern void fn_801A0C3C(void*, unsigned int);
 extern void fn_8000A388(void*, void*, void*);
 extern void fn_8004FE98(void*, int);
 extern void fn_8004BF24(void*);
-extern void* fn_8000CAA0(void*, void*);
-extern void* fn_8000C0C0(void*);
+extern void* CreateProcChild(void*, void*);
+extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
@@ -57,9 +57,9 @@ int fn_801A0A10(int arg0, int arg1) {
             fn_8004BF24(entry);
             ret = 0;
         } else {
-            p = fn_8000C0C0(lbl_80296FA8);
+            p = FindProcInstance(lbl_80296FA8);
             p = p != 0 ? p : initp();
-            result = fn_8000CAA0(lbl_80296FE0, p);
+            result = CreateProcChild(lbl_80296FE0, p);
             *(void**)((char*)result + 0x54) = entry;
             *(int*)((char*)result + 0x60) = arg1;
             *(int*)((char*)result + 0x64) = 0x10;

@@ -5,9 +5,9 @@
    fn_8007CB08 (same stwu/lis/stw/addi/bl prologue and the neg/or/
    srwi-31 != 0 materialization on the result - the branchless
    non-zero test mwcc emits for a direct != 0 return). */
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern unsigned char lbl_8029B7A4[];
 
 int IsEuRgb60HzProcPresent(void) {
-    return fn_8000C0C0(&lbl_8029B7A4) != 0;
+    return FindProcInstance(&lbl_8029B7A4) != 0;
 }

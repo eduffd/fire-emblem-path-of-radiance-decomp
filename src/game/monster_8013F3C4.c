@@ -1,11 +1,11 @@
 
 extern void GXSetScissor(...);
 extern void fn_80009B80(...);
-extern void fn_80009B8C(...);
+extern void Prim2DSetAlphaScale(...);
 extern void fn_80009C20(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_80138908(...);
 extern void fn_80138AB8(...);
 extern void fn_80138AC0(...);
@@ -58,7 +58,7 @@ asm void fn_8013F3D0(...) {
     subf r0, r3, r0
     extsh r29, r4
     extsh r28, r0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lha r30, 0x22(r31)
     mr r3, r31
     bl fn_8013FA44
@@ -103,14 +103,14 @@ asm void fn_8013F3D0(...) {
     li r3, 0x0
     ori r0, r0, 0x2
     clrlwi r4, r0, 16
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     mr r3, r31
     bl fn_80138908
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     mr r3, r31
     bl fn_8013FA10
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lwz r0, 0x64(r1)
     lfd f31, 0x50(r1)
@@ -144,7 +144,7 @@ asm void fn_8013F54C(...) {
     mr r5, r4
     bl fn_8013F748
     L3F594:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lha r6, 0xc(r31)
     mr r3, r31
     lha r5, 0x10(r31)
@@ -199,14 +199,14 @@ asm void fn_8013F54C(...) {
     li r3, 0x0
     ori r0, r0, 0x2
     clrlwi r4, r0, 16
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     mr r3, r31
     bl fn_80138908
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     mr r3, r31
     bl fn_8013FA10
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lwz r0, 0x64(r1)
     lfd f31, 0x50(r1)

@@ -1,5 +1,5 @@
 
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C9400(...);
 extern void fn_800C9A60(...);
 extern void fn_800DF6DC(...);
@@ -128,7 +128,7 @@ asm void fn_800E4550(...) {
     cmplwi r0, 0x0
     bne Le4594
     li r3, 0x14
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq Le4590
     bl fn_800E01C8

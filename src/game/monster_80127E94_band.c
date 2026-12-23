@@ -13,7 +13,7 @@ typedef struct {
 } TF;
 
 extern void fn_8000E0E4(char*);
-extern void fn_801475FC(char*, int);
+extern void StartSoundEffect(char*, int);
 extern unsigned char lbl_80367A6C;
 extern unsigned char lbl_80275048[];
 
@@ -28,7 +28,7 @@ void fn_80127E94(TV4* obj) {
 }
 
 int fn_80127EC0(void) {
-    fn_801475FC((char*)((int)lbl_80275048 + 0x521), 0x64);
+    StartSoundEffect((char*)((int)lbl_80275048 + 0x521), 0x64);
     return 9;
 }
 
@@ -52,7 +52,7 @@ int fn_80127F20(int arg0, TF* arg1, void* arg2) {
             lwz r12, 0x4(o)
             lwz method, 0x78(r12)
         }
-        fn_801475FC((char*)method(o), 0x64);
+        StartSoundEffect((char*)method(o), 0x64);
     }
     return 5;
 }

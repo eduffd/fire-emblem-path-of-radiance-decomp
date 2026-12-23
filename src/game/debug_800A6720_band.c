@@ -13,7 +13,7 @@ extern void fn_8019CA6C(void*, int);
 extern void fn_8019C994(void*, int);
 extern void fn_8019C9DC(void*, int);
 extern char fn_8003B2D0(void);
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern void fn_8000C070(void*, int);
 extern void fn_8000BF00(void*);
 extern void fn_8000CAF0(void*, int);
@@ -76,7 +76,7 @@ int fn_800A6990(void* arg0) {
 }
 
 int fn_800A69D8(int* arg0, int* arg1) {
-    void* s = fn_8000C0C0(lbl_8028C750);
+    void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
         *arg0 = *(short*)((char*)s + 0x44);
         *arg1 = *(short*)((char*)s + 0x46);
@@ -86,28 +86,28 @@ int fn_800A69D8(int* arg0, int* arg1) {
 }
 
 void fn_800A6A3C(void) {
-    void* s = fn_8000C0C0(lbl_8028C750);
+    void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
         fn_8000C070(s, 7);
     }
 }
 
 void fn_800A6A74(void) {
-    void* s = fn_8000C0C0(lbl_8028C750);
+    void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
         fn_8000C070(s, 6);
     }
 }
 
 void fn_800A6AAC(void) {
-    void* s = fn_8000C0C0(lbl_8028C750);
+    void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
         fn_8000C070(s, 5);
     }
 }
 
 void fn_800A6AE4(void) {
-    void* s = fn_8000C0C0(lbl_8028C750);
+    void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
         fn_8000C070(s, 4);
     }

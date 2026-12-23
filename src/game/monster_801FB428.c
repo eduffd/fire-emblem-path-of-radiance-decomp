@@ -21,7 +21,7 @@ extern void OSGetFontEncode(...);
 extern void OSGetFontTexel(...);
 extern void OSLoadFont(...);
 extern void fn_800C428C(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_800C4604(...);
 extern void fn_800DE9FC(...);
@@ -880,9 +880,9 @@ asm void fn_801FBC84(...) {
     mulli r4, r0, 0x140
     bl DCFlushRange
     mr r3, r30
-    bl fn_800C4588
+    bl HeapFree
     mr r3, r31
-    bl fn_800C4588
+    bl HeapFree
     lwz r4, 0x3c(r1)
     cmplwi r4, 0x0
     beq LFbf84

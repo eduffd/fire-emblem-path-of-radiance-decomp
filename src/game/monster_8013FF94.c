@@ -6,7 +6,7 @@ extern void fn_80140830(...);
 extern unsigned char lbl_802922D8[];
 extern unsigned char lbl_802922E4[];
 
-asm void fn_8013FF94(...) {
+asm void FindWorkValue(...) {
     nofralloc
     stwu r1, -0x40(r1)
     mflr r0

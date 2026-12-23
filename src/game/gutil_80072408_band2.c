@@ -37,7 +37,7 @@ extern char lbl_80285FE8[];
 extern char lbl_80286860[];
 extern char lbl_80286DA8[];
 
-extern void fn_8000CAA0(void*, void*);
+extern void CreateProcChild(void*, void*);
 extern int fn_80091D74(Work*);
 extern void fn_8003BE50(Work*);
 extern void fn_80183BE4(Work*, void*);
@@ -102,7 +102,7 @@ void fn_80072988(void) {
             entry = fn_8000BCA4(&lbl_8026BE40[0x101]);
             if (entry != 0) {
                 fn_80023DE8(entry);
-                fn_8000CAA0(lbl_80286DA8, entry);
+                CreateProcChild(lbl_80286DA8, entry);
             }
             break;
         }

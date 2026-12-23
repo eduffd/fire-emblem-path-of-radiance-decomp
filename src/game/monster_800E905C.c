@@ -3,17 +3,17 @@
 extern void fn_80067FE8(...);
 extern void fn_80068548(...);
 extern void fn_800C8DCC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
-extern void fn_800C9758(...);
+extern void SetString(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DBBE4(...);
 extern void fn_800DF478(...);
 extern void fn_800DF50C(...);
 extern void fn_800E99CC(...);
-extern void fn_80202300(...);
+extern void BuildAxisRotationMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_80203184(...);
 extern void fn_8022C260(...);
@@ -67,13 +67,13 @@ asm void fn_800E905C(...) {
     stfs f0, 0x34(r1)
     lfs f0, 0x54(r31)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80369F88(r0)
     addi r3, r1, 0xb0
     lfs f0, 0x58(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x2c
     addi r3, r1, 0xe0
     mr r5, r4
@@ -131,12 +131,12 @@ asm void fn_800E905C(...) {
     mulli r4, r0, 0xc
     addi r4, r4, 0xbc
     add r4, r31, r4
-    bl fn_800C9758
+    bl CopyStringRange
     addi r3, r1, 0x44
-    bl fn_800C93EC
+    bl GetStringData
     mr r30, r3
     addi r3, r31, 0xb0
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     lwz r3, 0x0(r31)
     mr r5, r30
@@ -190,13 +190,13 @@ asm void fn_800E905C(...) {
     stfs f0, 0x1c(r1)
     lfs f0, 0x54(r31)
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80369F88(r0)
     addi r3, r1, 0x50
     lfs f0, 0x58(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x20
     addi r3, r1, 0x80
     mr r5, r4
@@ -378,7 +378,7 @@ asm void fn_800E9464(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0xb0
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xc0
     li r4, -0x1
     bl fn_800C9A60
@@ -398,7 +398,7 @@ asm void fn_800E9464(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0xbc
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xb4
     li r4, -0x1
     bl fn_800C9A60
@@ -418,7 +418,7 @@ asm void fn_800E9464(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0xc8
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0xa8
     li r4, -0x1
     bl fn_800C9A60
@@ -438,7 +438,7 @@ asm void fn_800E9464(...) {
     mr r5, r3
     mr r4, r29
     addi r3, r30, 0xd4
-    bl fn_800C96F8
+    bl SetString
     addi r3, r1, 0x9c
     li r4, -0x1
     bl fn_800C9A60

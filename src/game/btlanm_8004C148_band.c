@@ -33,18 +33,18 @@ extern void GXSetZMode(...);
 extern void acos(...);
 extern void fn_800067B4(...);
 extern void fn_80007340(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_80009B28(...);
-extern void fn_80009B8C(...);
-extern void fn_80009D74(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetAlphaScale(...);
+extern void Prim2DSetStateTransform(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_80015320(...);
 extern void fn_80018ADC(...);
 extern void fn_80023068(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80040B1C(...);
 extern void fn_8004C444(...);
 extern void fn_8004C80C(...);
@@ -79,15 +79,15 @@ extern void fn_80068070(...);
 extern void fn_800680AC(...);
 extern void fn_8006CAD4(...);
 extern void fn_8006DA64(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern void fn_800F2E50(...);
 extern void fn_800F2E60(...);
 extern void fn_80105BC0(...);
 extern void fn_80184F20(...);
 extern void fn_80201FF0(...);
-extern void fn_80202024(...);
-extern void fn_80202300(...);
-extern void fn_80202540(...);
+extern void MatrixMultiply(...);
+extern void BuildAxisRotationMatrix(...);
+extern void BuildTranslationMatrix(...);
 extern void fn_802025C0(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
@@ -161,7 +161,7 @@ asm void fn_8004C148(...) {
     stw r31, 0xac(r1)
     stw r30, 0xa8(r1)
     lwz r3, lbl_803672B0(r0)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x18
     li r4, 0x0
     bl GXLoadTexObj
@@ -250,11 +250,11 @@ asm void fn_8004C148(...) {
     addi r3, r1, 0x38
     lfs f3, lbl_80368FF0(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x38
     addi r5, r1, 0x68
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x68
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -303,7 +303,7 @@ asm void fn_8004C148(...) {
     lbzx r0, r3, r0
     cmplwi r0, 0x0
     beq L8004C418
-    bl fn_80040844
+    bl GetBMap
     lfs f1, 0x4(r31)
     lfs f0, 0x8(r31)
     fctiwz f1, f1
@@ -441,7 +441,7 @@ asm void fn_8004C444(...) {
     addi r3, r1, 0xbc
     li r4, 0x5a
     fmuls f1, f0, f29
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r3, r1, 0x8c
     addi r4, r1, 0x1c
     addi r5, r1, 0x28
@@ -460,29 +460,29 @@ asm void fn_8004C444(...) {
     addi r3, r1, 0x5c
     addi r4, r1, 0x8c
     addi r5, r1, 0x11c
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FDC(r0)
     addi r3, r1, 0xec
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0xbc
     addi r4, r1, 0xec
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FC4(r0)
     addi r3, r1, 0xec
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0xbc
     addi r3, r1, 0xec
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x11c
     addi r3, r1, 0xbc
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L8004C684
     L8004C638:
     addi r3, r1, 0x8c
@@ -503,7 +503,7 @@ asm void fn_8004C444(...) {
     addi r3, r1, 0x5c
     addi r4, r1, 0x8c
     addi r5, r1, 0x11c
-    bl fn_80202024
+    bl MatrixMultiply
     L8004C684:
     addi r3, r1, 0x11c
     li r4, 0x1e
@@ -622,7 +622,7 @@ asm void fn_8004C80C(...) {
     stw r31, 0x9c(r1)
     stw r30, 0x98(r1)
     lwz r3, lbl_803672B0(r0)
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x10
     li r4, 0x0
     bl GXLoadTexObj
@@ -670,11 +670,11 @@ asm void fn_8004C80C(...) {
     addi r3, r1, 0x30
     lfs f3, lbl_80368FF0(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     bl fn_80067FDC
     addi r4, r1, 0x30
     addi r5, r1, 0x60
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x60
     li r4, 0x0
     bl GXLoadPosMtxImm
@@ -990,7 +990,7 @@ asm void fn_8004CACC(...) {
     stfs f26, 0x130(r1)
     stfs f25, 0x134(r1)
     stfs f0, 0x138(r1)
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0x130
     addi r3, r1, 0x340
     mr r5, r4
@@ -1050,7 +1050,7 @@ asm void fn_8004CACC(...) {
     addi r3, r1, 0x2e0
     li r4, 0x5a
     fmuls f1, f0, f5
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     addi r4, r1, 0xe8
     addi r3, r1, 0x2e0
     mr r5, r4
@@ -1073,29 +1073,29 @@ asm void fn_8004CACC(...) {
     addi r3, r1, 0x280
     addi r4, r1, 0x2b0
     addi r5, r1, 0x340
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FDC(r0)
     addi r3, r1, 0x310
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x2e0
     addi r4, r1, 0x310
     mr r5, r3
-    bl fn_80202024
+    bl MatrixMultiply
     lfs f1, lbl_80368FC4(r0)
     addi r3, r1, 0x310
     lfs f3, lbl_80368FCC(r0)
     fmr f2, f1
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x2e0
     addi r3, r1, 0x310
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x340
     addi r3, r1, 0x2e0
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L8004CF8C
     L8004CF40:
     addi r3, r1, 0x2b0
@@ -1116,7 +1116,7 @@ asm void fn_8004CACC(...) {
     addi r3, r1, 0x280
     addi r4, r1, 0x2b0
     addi r5, r1, 0x340
-    bl fn_80202024
+    bl MatrixMultiply
     L8004CF8C:
     li r3, 0x100
     bl fn_80055D94
@@ -1177,7 +1177,7 @@ asm void fn_8004CACC(...) {
     addi r3, r1, 0x220
     addi r4, r1, 0x250
     addi r5, r1, 0x340
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x340
     li r4, 0x1e
     li r5, 0x0
@@ -1248,7 +1248,7 @@ asm void fn_8004CACC(...) {
     addi r3, r1, 0x1c0
     addi r4, r1, 0x1f0
     addi r5, r1, 0x340
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x340
     li r4, 0x1e
     li r5, 0x0
@@ -1325,7 +1325,7 @@ asm void fn_8004CACC(...) {
     addi r3, r1, 0x160
     addi r4, r1, 0x190
     addi r5, r1, 0x340
-    bl fn_80202024
+    bl MatrixMultiply
     L8004D2C8:
     addi r3, r1, 0x340
     li r4, 0x1e
@@ -1429,7 +1429,7 @@ asm void fn_8004D3A4(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L8004D4C0
     lbz r30, 0x27(r31)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f2, lbl_80368FC4(r0)
     lis r0, 0x4330
     lfs f1, 0x170(r31)
@@ -1455,10 +1455,10 @@ asm void fn_8004D3A4(...) {
     lfd f0, 0x20(r1)
     fsubs f1, f1, f2
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     mr r3, r30
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     lis r3, lbl_802F0308@ha
     li r4, 0x0
     addi r3, r3, lbl_802F0308@l
@@ -1474,7 +1474,7 @@ asm void fn_8004D3A4(...) {
     clrlwi r0, r3, 27
     cmplwi r0, 0x14
     bge L8004D564
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f2, lbl_80368FC4(r0)
     lis r0, 0x4330
     lfs f1, 0x170(r31)
@@ -1500,8 +1500,8 @@ asm void fn_8004D3A4(...) {
     lfd f0, 0x8(r1)
     fsubs f1, f1, f2
     fsubs f2, f0, f2
-    bl fn_80009D74
-    bl fn_8000A248
+    bl Prim2DSetStateTransform
+    bl Prim2DEndStateSetup
     lis r3, lbl_802F0308@ha
     li r4, -0xc
     addi r3, r3, lbl_802F0308@l
@@ -1577,7 +1577,7 @@ asm void fn_8004D644(...) {
     stwu r1, -0x10(r1)
     mflr r0
     stw r0, 0x14(r1)
-    bl fn_80040844
+    bl GetBMap
     lwz r0, 0x64(r3)
     rlwinm. r0, r0, 0, 27, 27
     beq L8004D678
@@ -1620,7 +1620,7 @@ asm void fn_8004D688(...) {
     lwz r3, lbl_803672B0(r0)
     addi r4, r1, 0x1c
     li r5, 0x2
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x1c
     li r4, 0x0
     bl GXLoadTexObj
@@ -2109,7 +2109,7 @@ asm void fn_8004DDB8(...) {
     stb r4, 0x2(r3)
     stb r4, 0x3(r3)
     stb r0, lbl_803672BD(r0)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     xoris r3, r31, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -2120,20 +2120,20 @@ asm void fn_8004DDB8(...) {
     lfd f0, 0x8(r1)
     lfs f4, lbl_80368FC0(r0)
     fsubs f3, f0, f3
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x410
-    bl fn_8000A174
+    bl Prim2DSetTextureObject
     li r3, 0xff
-    bl fn_80009B8C
-    bl fn_8000A248
+    bl Prim2DSetAlphaScale
+    bl Prim2DEndStateSetup
     li r3, 0xb
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lis r3, fn_8004DEAC@ha
     li r4, 0x0
     addi r3, r3, fn_8004DEAC@l
     bl fn_80007340
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     bl fn_80009B28
     L8004DE64:
     lwz r0, 0x24(r1)
@@ -2305,11 +2305,11 @@ asm void fn_8004E040(...) {
     fsubs f1, f1, f2
     fdivs f0, f1, f0
     fmuls f1, f3, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FB8(r0)
     addi r3, r1, 0x68
     li r4, 0x58
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lha r6, 0x15e(r31)
     lis r5, 0x4330
     lha r4, 0x160(r31)
@@ -2346,19 +2346,19 @@ asm void fn_8004E040(...) {
     lfs f0, 0x18(r31)
     fadds f2, f4, f2
     fadds f3, f3, f0
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r4, r1, 0x8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0x8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r3, r1, 0x98
     addi r4, r1, 0x8
     addi r5, r31, 0x2c
-    bl fn_80202024
+    bl MatrixMultiply
     lwz r0, 0xf4(r1)
     lwz r31, 0xec(r1)
     mtlr r0
@@ -2447,114 +2447,114 @@ asm void fn_8004E178(...) {
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E4E8
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E4E8
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E4E8
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E4E8
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E4E8
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E4E8
     lfs f1, 0x44(r31)
     addi r3, r1, 0x8
@@ -2565,22 +2565,22 @@ asm void fn_8004E178(...) {
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
     lfs f3, 0x34(r31)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r31, 0x2c
     addi r4, r1, 0x68
     bl fn_802033AC
     addi r3, r1, 0x68
     addi r4, r1, 0x8
     addi r5, r1, 0xf8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L8004E550
     addi r3, r31, 0x2c
     addi r4, r1, 0xf8
@@ -2603,23 +2603,23 @@ asm void fn_8004E178(...) {
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
     lfs f3, 0x34(r31)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x68
     addi r4, r1, 0x8
     addi r5, r1, 0xf8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x98
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0xc8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L8004E550:
     lfs f1, 0x104(r1)
     addi r4, r31, 0x170
@@ -2725,114 +2725,114 @@ asm void fn_8004E670(...) {
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E910
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E910
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E910
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E910
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E910
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x68
     lfs f0, 0x40(r31)
     li r4, 0x5a
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0x98
     lfs f0, 0x3c(r31)
     li r4, 0x59
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     lfs f1, lbl_80368FD8(r0)
     addi r3, r1, 0xc8
     lfs f0, 0x38(r31)
     li r4, 0x58
     fmuls f1, f1, f0
-    bl fn_80202300
+    bl BuildAxisRotationMatrix
     b L8004E910
     lfs f1, 0x44(r31)
     addi r3, r1, 0x8
@@ -2843,22 +2843,22 @@ asm void fn_8004E670(...) {
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
     lfs f3, 0x34(r31)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r31, 0x2c
     addi r4, r1, 0x68
     bl fn_802033AC
     addi r3, r1, 0x68
     addi r4, r1, 0x8
     addi r5, r1, 0xf8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     b L8004E978
     addi r3, r31, 0x2c
     addi r4, r1, 0xf8
@@ -2881,23 +2881,23 @@ asm void fn_8004E670(...) {
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
     lfs f3, 0x34(r31)
-    bl fn_80202540
+    bl BuildTranslationMatrix
     addi r3, r1, 0x68
     addi r4, r1, 0x8
     addi r5, r1, 0xf8
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x98
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0xc8
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     addi r4, r1, 0xf8
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_80202024
+    bl MatrixMultiply
     L8004E978:
     lfs f1, 0x104(r1)
     addi r4, r31, 0x170

@@ -1,7 +1,7 @@
 
 extern int fn_8000C188(void* arg0);
 extern unsigned char fn_80055248(void* arg0);
-extern void* fn_8000C0C0(char* arg0);
+extern void* FindProcInstance(char* arg0);
 extern void* fn_80127C48(void);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(char* arg0, void* arg1);
@@ -37,7 +37,7 @@ void fn_8019E8B0(void* arg0) {
         beq L_ret
         lis r3, lbl_80296FA8@ha
         addi r3, r3, lbl_80296FA8@l
-        bl fn_8000C0C0
+        bl FindProcInstance
         cmplwi r3, 0x0
         beq L_nested
         b L_after

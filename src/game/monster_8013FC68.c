@@ -3,12 +3,12 @@ extern char __files[];
 extern char lbl_80367AD8;
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_80009B80(...);
-extern void fn_80009B8C(...);
+extern void Prim2DSetAlphaScale(...);
 extern void fn_80009B98(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern unsigned char lbl_80276A80[];
 
@@ -58,7 +58,7 @@ asm void fn_8013FCE0(...) {
     mr r27, r6
     addi r28, r31, 0x4
     li r3, 0xc
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     bne L3FD34
     lis r4, __files@ha
@@ -173,13 +173,13 @@ asm void fn_8013FE0C(...) {
     cmplw r31, r30
     bne L3FE4C
     L3FE88:
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     bl fn_80009B98
     li r3, 0xff
-    bl fn_80009B8C
+    bl Prim2DSetAlphaScale
     li r3, 0x80
     bl fn_80009B80
-    bl fn_8000A248
+    bl Prim2DEndStateSetup
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

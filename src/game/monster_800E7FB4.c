@@ -3,9 +3,9 @@ extern void fn_800C8DCC(...);
 extern void fn_800C8F48(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9400(...);
-extern void fn_800C9758(...);
+extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DC010(...);
@@ -51,7 +51,7 @@ asm void fn_800E81A0(...) {
     addi r3, r1, 0x8
     bl fn_800DF6DC
     addi r3, r1, 0x8
-    bl fn_800C93EC
+    bl GetStringData
     lwz r12, 0x10(r29)
     lis r4, lbl_80272230@ha
     addi r4, r4, lbl_80272230@l
@@ -116,7 +116,7 @@ asm void fn_800E82D8(...) {
     addi r3, r30, 0x14
     stw r29, 0xf4(r1)
     mr r29, r4
-    bl fn_800C9758
+    bl CopyStringRange
     lis r4, lbl_80272230@ha
     addi r3, r1, 0x3c
     addi r4, r4, lbl_80272230@l

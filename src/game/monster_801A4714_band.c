@@ -5,7 +5,7 @@
 
 extern void fn_801A96FC(void*);
 extern void fn_801A601C(void*, void*, void*, int);
-extern void fn_80034068(char*, int, signed char);
+extern void AppendAnimField(char*, int, signed char);
 extern void fn_801A8268(void*);
 extern void fn_801A8010(void*);
 extern int fn_8003B2D0(char*);
@@ -22,11 +22,11 @@ void fn_801A4714(char* p) {
     *(int*)(p + 0xcac) |= 8;
     fn_801A96FC(p);
     fn_801A601C(p, p, p + 0x2e0, 0);
-    fn_80034068(p + 0x8a0, 0x54, 0);
+    AppendAnimField(p + 0x8a0, 0x54, 0);
     fn_801A8268(p);
-    fn_80034068(p + 0x8a0, 0x20, 0);
-    fn_80034068(p + 0x8a0, 0x50, 0);
-    fn_80034068(p + 0x8a0, 0x25, 0);
+    AppendAnimField(p + 0x8a0, 0x20, 0);
+    AppendAnimField(p + 0x8a0, 0x50, 0);
+    AppendAnimField(p + 0x8a0, 0x25, 0);
     fn_801A8010(p);
 }
 
@@ -36,15 +36,15 @@ void fn_801A47B0(char* p, int arg1, char arg2) {
     *(int*)(p + 0xcac) |= 8;
     fn_801A96FC(p);
     fn_801A601C(p, p, p + 0x2e0, 0);
-    fn_80034068(p + 0x8a0, 0x54, 0);
+    AppendAnimField(p + 0x8a0, 0x54, 0);
     fn_801A8268(p);
     u = *(unsigned char*)(p + 0x1a8);
     arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p), arg2);
     fn_800381EC(p, arg2 + *(signed char*)(p + 0x1a8));
-    fn_80034068(p + 0x8a0, 0x20, 0);
-    fn_80034068(p + 0x8a0, 9, arg2);
-    fn_80034068(p + 0x8a0, 0x50, 0);
-    fn_80034068(p + 0x8a0, 0x25, 0);
+    AppendAnimField(p + 0x8a0, 0x20, 0);
+    AppendAnimField(p + 0x8a0, 9, arg2);
+    AppendAnimField(p + 0x8a0, 0x50, 0);
+    AppendAnimField(p + 0x8a0, 0x25, 0);
     fn_801A8010(p);
 }
 
@@ -58,9 +58,9 @@ void fn_801A48A4(char* p) {
         t = fn_8003D13C(p);
     }
     if ((unsigned char)t != 0) {
-        fn_80034068(p + 0x8a0, 0x25, 0);
-        fn_80034068(p + 0x8a0, 0x27, (signed char)fn_800386B0(p));
-        fn_80034068(p + 0x8a0, 0x28, (signed char)t);
+        AppendAnimField(p + 0x8a0, 0x25, 0);
+        AppendAnimField(p + 0x8a0, 0x27, (signed char)fn_800386B0(p));
+        AppendAnimField(p + 0x8a0, 0x28, (signed char)t);
         fn_800351FC(p, t, 0, p + 0x8a0);
     }
 }
@@ -68,14 +68,14 @@ void fn_801A48A4(char* p) {
 void fn_801A4958(char* p) {
     *(int*)(p + 0xcac) |= 4;
     fn_801A601C(p, p, p + 0x2e0, 0);
-    fn_80034068(p + 0x8a0, 0x54, 0);
+    AppendAnimField(p + 0x8a0, 0x54, 0);
 }
 
 void fn_801A49AC(char* p) {
     *(int*)(p + 0xcac) |= 4;
     fn_801A96FC(p);
     fn_801A601C(p, p, p + 0x2e0, 0);
-    fn_80034068(p + 0x8a0, 0x54, 0);
+    AppendAnimField(p + 0x8a0, 0x54, 0);
     fn_801A895C(p, fn_801A7FF4(p));
     fn_801A8010(p);
 }
@@ -83,9 +83,9 @@ void fn_801A49AC(char* p) {
 void fn_801A4A24(char* p, unsigned char arg2) {
     unsigned char q;
 
-    fn_80034068(p + 0x8a0, 0x20, 0);
+    AppendAnimField(p + 0x8a0, 0x20, 0);
     q = (unsigned char)arg2 != 0 ? 0x50 : 0x52;
-    fn_80034068(p + 0x8a0, q, 0);
+    AppendAnimField(p + 0x8a0, q, 0);
 }
 
 void fn_801A4A88(char* p, char arg2) {
@@ -94,11 +94,11 @@ void fn_801A4A88(char* p, char arg2) {
     u = *(unsigned char*)(p + 0x1a8);
     arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p), arg2);
     fn_800381EC(p, arg2 + *(signed char*)(p + 0x1a8));
-    fn_80034068(p + 0x8a0, 0x20, 0);
-    fn_80034068(p + 0x8a0, 9, arg2);
-    fn_80034068(p + 0x8a0, 0x50, 0);
+    AppendAnimField(p + 0x8a0, 0x20, 0);
+    AppendAnimField(p + 0x8a0, 9, arg2);
+    AppendAnimField(p + 0x8a0, 0x50, 0);
     if (*(signed char*)(p + 0x1a8) <= 0) {
-        fn_80034068(p + 0x8a0, 0xb, 0);
+        AppendAnimField(p + 0x8a0, 0xb, 0);
     }
 }
 
@@ -114,9 +114,9 @@ void fn_801A4B40(char* p, char arg2) {
     u = *(unsigned char*)(p + 0x488);
     arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p + 0x2e0), arg2);
     fn_800381EC(p + 0x2e0, arg2 + *(signed char*)(p + 0x488));
-    fn_80034068(p + 0x8a0, 0x20, 0);
-    fn_80034068(p + 0x8a0, 0x15, arg2);
-    fn_80034068(p + 0x8a0, 0x50, 0);
+    AppendAnimField(p + 0x8a0, 0x20, 0);
+    AppendAnimField(p + 0x8a0, 0x15, arg2);
+    AppendAnimField(p + 0x8a0, 0x50, 0);
 }
 
 void fn_801A4BE0(char* p) {
@@ -151,12 +151,12 @@ void fn_801A4C8C(char* p) {
     unsigned char skip;
 
     if (*(signed char*)(p + 0x488) == 0) {
-        fn_80034068(p + 0x8a0, 0x17, 0);
+        AppendAnimField(p + 0x8a0, 0x17, 0);
         return;
     }
     if ((unsigned char)fn_80105BC0(p + 0x49c, 0x29) != 0) {
         *(unsigned char*)(p + 0xca4) = 1;
-        fn_80034068(p + 0x8a0, 0x21, 0);
+        AppendAnimField(p + 0x8a0, 0x21, 0);
         fn_801A64F8(p, p + 0x2e0, p);
         if (*(signed char*)(p + 0x1a8) == 0) {
             skip = 1;
@@ -170,7 +170,7 @@ void fn_801A4C8C(char* p) {
         }
         if (*(unsigned char*)(p + 0x5ab) == 0) {
             *(unsigned char*)(p + 0xca4) = 0;
-            fn_80034068(p + 0x8a0, 0x20, 0);
+            AppendAnimField(p + 0x8a0, 0x20, 0);
             fn_801A64F8(p, p, p + 0x2e0);
             if (*(signed char*)(p + 0x1a8) == 0) {
                 skip = 1;
@@ -185,7 +185,7 @@ void fn_801A4C8C(char* p) {
         }
     } else {
         *(unsigned char*)(p + 0xca4) = 0;
-        fn_80034068(p + 0x8a0, 0x20, 0);
+        AppendAnimField(p + 0x8a0, 0x20, 0);
         fn_801A64F8(p, p, p + 0x2e0);
         if (*(signed char*)(p + 0x1a8) == 0) {
             skip = 1;
@@ -199,7 +199,7 @@ void fn_801A4C8C(char* p) {
         }
         if (*(unsigned char*)(p + 0x2cb) == 0) {
             *(unsigned char*)(p + 0xca4) = 1;
-            fn_80034068(p + 0x8a0, 0x21, 0);
+            AppendAnimField(p + 0x8a0, 0x21, 0);
             fn_801A64F8(p, p + 0x2e0, p);
             if (*(signed char*)(p + 0x1a8) == 0) {
                 skip = 1;
@@ -217,8 +217,8 @@ void fn_801A4C8C(char* p) {
         && (*(int*)(p + 0xcac) & 0x200) == 0
         && *(unsigned char*)(p + 0x5ab) == 0) {
         *(unsigned char*)(p + 0xca4) = 0;
-        fn_80034068(p + 0x8a0, 0x20, 0);
-        fn_80034068(p + 0x8a0, 0x23, 0);
+        AppendAnimField(p + 0x8a0, 0x20, 0);
+        AppendAnimField(p + 0x8a0, 0x23, 0);
         fn_801A64F8(p, p, p + 0x2e0);
         if (*(signed char*)(p + 0x1a8) == 0) {
             skip = 1;
@@ -234,20 +234,20 @@ void fn_801A4C8C(char* p) {
     if (*(short*)(p + 0x57c) >= *(short*)(p + 0x29c) + 4
         && *(unsigned char*)(p + 0x2cb) == 0) {
         *(unsigned char*)(p + 0xca4) = 1;
-        fn_80034068(p + 0x8a0, 0x21, 0);
-        fn_80034068(p + 0x8a0, 0x23, 0);
+        AppendAnimField(p + 0x8a0, 0x21, 0);
+        AppendAnimField(p + 0x8a0, 0x23, 0);
         fn_801A64F8(p, p + 0x2e0, p);
     }
 tail:
     if (*(signed char*)(p + 0x1a8) == 0) {
-        fn_80034068(p + 0x8a0, 0xb, 0);
+        AppendAnimField(p + 0x8a0, 0xb, 0);
         {
             *(unsigned short*)(*(char**)(p + 0x560) + 0x22c) += 1;
             *(unsigned short*)(*(char**)(p + 0x560) + 0x22a) += 1;
             *(unsigned char*)(*(char**)(p + 0x560) + 0x234) = *(unsigned char*)(lbl_80330708 + 0x10);
         }
     } else if (*(signed char*)(p + 0x488) == 0) {
-        fn_80034068(p + 0x8a0, 0x17, 0);
+        AppendAnimField(p + 0x8a0, 0x17, 0);
         {
             *(unsigned short*)(*(char**)(p + 0x280) + 0x22c) += 1;
             *(unsigned short*)(*(char**)(p + 0x280) + 0x22a) += 1;

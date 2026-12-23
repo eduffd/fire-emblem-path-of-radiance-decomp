@@ -11,7 +11,7 @@ extern void fn_8000D598(...);
 extern void fn_8005BA00(...);
 extern void fn_8005E55C(...);
 extern void fn_800C44F4(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_801EC7B8(...);
 extern void fn_801ED12C(...);
@@ -485,7 +485,7 @@ asm void fn_801EC7B8(...) {
     cmpwi r0, 0x0
     bne LEcddc
     mr r3, r26
-    bl fn_800C4588
+    bl HeapFree
     bl OSGetTick
     lis r5, 0x8000
     lis r4, 0x1062

@@ -6,7 +6,7 @@
    clears it (the rlwinm 24..22 mask = value-bit-8 clear, &=
    0xFEFF). Return 1. */
 
-extern void* fn_8000C0C0(void*);
+extern void* FindProcInstance(void*);
 extern int fn_800C0658(void);
 extern void* fn_8000CAF0(void*, int);
 extern unsigned char lbl_80296F90[];
@@ -26,7 +26,7 @@ static inline unsigned char* initbits(unsigned char* q) {
 }
 
 int fn_801A1D04(int arg0) {
-    unsigned char* p = fn_8000C0C0(lbl_80296F90);
+    unsigned char* p = FindProcInstance(lbl_80296F90);
 
     p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, fn_800C0658()));
     if (arg0 != 0) {

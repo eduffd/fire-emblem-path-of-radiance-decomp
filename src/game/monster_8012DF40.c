@@ -23,7 +23,7 @@ extern void fn_800639B4(...);
 extern void fn_8006D948(...);
 extern void fn_800C1F1C(...);
 extern void fn_800C42AC(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_80109180(...);
 extern void fn_8012F360(...);
 extern void fn_801305F8(...);
@@ -504,7 +504,7 @@ asm void fn_8012DFA8(...) {
     bl fn_800C42AC
     stw r3, 0x38(r31)
     li r3, 0x50
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L2e674
     lis r5, lbl_80291404@ha
@@ -551,7 +551,7 @@ asm void fn_8012DFA8(...) {
     bl fn_800C42AC
     stw r3, 0x38(r31)
     li r3, 0x50
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r9, r3
     beq L2e734
     lis r4, lbl_80291404@ha
@@ -593,7 +593,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r9, 0x0(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r10, r3
     beq L2e7e4
     lis r3, lbl_80291404@ha
@@ -640,7 +640,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r10, 0x4(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r8, r3
     beq L2e87c
     lis r4, lbl_80291404@ha
@@ -681,7 +681,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r8, 0x8(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r10, r3
     beq L2e924
     lis r4, lbl_80291404@ha
@@ -726,7 +726,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r10, 0xc(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r7, r3
     beq L2e9ac
     lis r4, lbl_80291404@ha
@@ -763,7 +763,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r7, 0x10(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r11, r3
     beq L2ea64
     lis r3, lbl_80291404@ha
@@ -812,7 +812,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r11, 0x14(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r7, r3
     beq L2eaf4
     lis r4, lbl_80291404@ha
@@ -851,7 +851,7 @@ asm void fn_8012DFA8(...) {
     lwz r4, 0x38(r31)
     li r3, 0x50
     stw r7, 0x18(r4)
-    bl fn_800C42D8
+    bl HeapAlloc
     cmplwi r3, 0x0
     beq L2eb74
     lis r5, lbl_80291404@ha
@@ -980,7 +980,7 @@ asm void fn_8012DFA8(...) {
     sth r4, 0x5c(r31)
     sth r5, 0xa(r1)
     sth r0, 0x5e(r31)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L2ece4
     li r4, 0x1
@@ -993,7 +993,7 @@ asm void fn_8012DFA8(...) {
     lwz r3, 0x44(r31)
     bl fn_80057E98
     li r3, 0x58
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L2ed14
     li r4, 0x2
@@ -1006,7 +1006,7 @@ asm void fn_8012DFA8(...) {
     lwz r3, 0x48(r31)
     bl fn_80057E98
     li r3, 0x30
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L2ed40
     bl fn_80057998
@@ -1035,7 +1035,7 @@ asm void fn_8012DFA8(...) {
     li r4, 0x1
     bl fn_800576D4
     li r3, 0x18
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L2edb0
     bl fn_80056A60

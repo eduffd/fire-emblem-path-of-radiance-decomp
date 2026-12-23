@@ -5,13 +5,13 @@
    0xFF) then the +2 byte flag AND 0xFE on a re-read of self->0x3C
    (rlwinm 0,24,30); fn_80049D08(self->0x3C) for side effect (result
    dead - r3 overwritten by the next call); if the low byte of
-   fn_80040824() (clrlwi. 24) then fn_80044450(fn_80040844(), 1).
+   fn_80040824() (clrlwi. 24) then fn_80044450(GetBMap(), 1).
    The li r4,0 for the first call hoists above the frame stores. */
 
 extern void fn_8005F7B0(void*, int);
 extern int fn_80049D08(void*);
 extern int fn_80040824(void);
-extern void* fn_80040844(void);
+extern void* GetBMap(void);
 extern void fn_80044450(void*, int);
 
 struct AEC4 {
@@ -27,6 +27,6 @@ void fn_8012AEC4(struct AEC4* self) {
     *(unsigned char*)((char*)self->f3C + 2) &= 0xFE;
     fn_80049D08(self->f3C);
     if ((unsigned char)fn_80040824()) {
-        fn_80044450(fn_80040844(), 1);
+        fn_80044450(GetBMap(), 1);
     }
 }

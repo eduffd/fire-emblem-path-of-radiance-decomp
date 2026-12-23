@@ -19,7 +19,7 @@ extern const float lbl_80368FA0;
 extern int fn_80146B10(int);
 extern void fn_800056CC(char*, ...);
 extern void fn_80147578(int, int, float, float, float);
-extern void fn_801475FC(int, int);
+extern void StartSoundEffect(int, int);
 
 void fn_8004AD20(void* arg0, Vec* arg1) {
     float x, y, z;
@@ -47,7 +47,7 @@ void fn_8004AD20(void* arg0, Vec* arg1) {
             if (z > lbl_80368FA0) {
                 fn_80147578(n, 100, x, y, z);
             } else {
-                fn_801475FC(n, 100);
+                StartSoundEffect(n, 100);
             }
         }
     }

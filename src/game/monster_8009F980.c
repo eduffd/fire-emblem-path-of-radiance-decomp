@@ -2,9 +2,9 @@
 extern void fn_80007124(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
 extern void fn_8001CDE4(...);
 extern void fn_80024214(...);
 extern void fn_80092ADC(...);
@@ -44,7 +44,7 @@ asm void fn_8009F980(...) {
     mr r5, r30
     bl fn_80024214
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x30(r30)
     lis r3, 0x4330
     lha r0, 0x32(r30)
@@ -60,7 +60,7 @@ asm void fn_8009F980(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     addi r3, r1, 0x8
     bl fn_80007124
     lfs f1, lbl_803699E8(r0)
@@ -83,7 +83,7 @@ asm void fn_8009F980(...) {
     li r6, 0xff
     bl fn_80007290
     L9FA88:
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     lwz r30, 0x28(r1)

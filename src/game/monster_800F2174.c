@@ -1,9 +1,9 @@
 
 extern void cos(...);
-extern void fn_80040844(...);
+extern void GetBMap(...);
 extern void fn_80047AF8(...);
 extern void fn_80068548(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8014CAD4(...);
 extern void sin(...);
 
@@ -63,7 +63,7 @@ asm void fn_800F2174(...) {
     li r0, 0x0
     stb r0, 0x63c(r29)
     Lf21f8:
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     clrlwi r3, r3, 24
     lis r0, 0x4330
@@ -220,7 +220,7 @@ asm void fn_800F2174(...) {
     fsubs f1, f1, f4
     fadds f30, f3, f2
     fadds f31, f1, f0
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     clrlwi r3, r3, 24
     lis r0, 0x4330
@@ -424,7 +424,7 @@ asm void fn_800F2174(...) {
     fsubs f0, f0, f3
     fadds f31, f1, f4
     fadds f30, f0, f2
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     clrlwi r3, r3, 24
     lis r0, 0x4330
@@ -652,7 +652,7 @@ asm void fn_800F2174(...) {
     fmsubs f1, f27, f28, f1
     fsubs f28, f31, f0
     fadds f29, f30, f1
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     clrlwi r3, r3, 24
     lis r0, 0x4330
@@ -755,7 +755,7 @@ asm void fn_800F2174(...) {
     fmsubs f1, f27, f29, f1
     fsubs f28, f31, f0
     fadds f29, f30, f1
-    bl fn_80040844
+    bl GetBMap
     bl fn_80047AF8
     clrlwi r3, r3, 24
     lis r0, 0x4330
@@ -877,7 +877,7 @@ asm void fn_800F2174(...) {
     li r4, 0x64
     addi r3, r3, lbl_80272D08@l
     addi r3, r3, 0x37
-    bl fn_801475FC
+    bl StartSoundEffect
     Lf2e04:
     li r0, 0x0
     stb r0, 0x65c(r29)

@@ -1,8 +1,8 @@
 
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8001CB64(...);
 extern void fn_80037BD0(...);
 extern void fn_80093088(...);
@@ -149,7 +149,7 @@ asm void fn_801781DC(...) {
     L7827C:
     lis r3, lbl_80294580@ha
     addi r3, r3, lbl_80294580@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -160,7 +160,7 @@ asm void fn_801781DC(...) {
     L782A4:
     lis r3, lbl_80294580@ha
     addi r3, r3, lbl_80294580@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -171,7 +171,7 @@ asm void fn_801781DC(...) {
     L782CC:
     lis r3, lbl_80294580@ha
     addi r3, r3, lbl_80294580@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     stfs f31, 0x30(r3)
     lis r4, lbl_80278080@ha
     addi r4, r4, lbl_80278080@l
@@ -184,7 +184,7 @@ asm void fn_801781DC(...) {
     L782F8:
     lis r3, lbl_80294604@ha
     addi r3, r3, lbl_80294604@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     lis r4, lbl_802EF4C8@ha
     li r0, 0x83
     addi r4, r4, lbl_802EF4C8@l

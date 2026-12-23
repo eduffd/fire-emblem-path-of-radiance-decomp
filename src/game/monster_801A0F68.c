@@ -1,12 +1,12 @@
 
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_8002297C(...);
 extern void fn_8003816C(...);
 extern void fn_8004FE98(...);
 extern void fn_80050C90(...);
 extern void fn_800C0658(...);
-extern void fn_800C4588(...);
+extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_80127C48(...);
 extern void fn_80184264(...);
@@ -49,7 +49,7 @@ asm void fn_801A1198(...) {
     lis r3, lbl_80296F90@ha
     li r30, 0x80
     addi r3, r3, lbl_80296F90@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq La120c
     lbz r0, 0x30(r3)
@@ -64,7 +64,7 @@ asm void fn_801A1198(...) {
     La1220:
     lis r3, lbl_80296F90@ha
     addi r3, r3, lbl_80296F90@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq La123c
     lbz r0, 0x31(r3)
@@ -79,7 +79,7 @@ asm void fn_801A1198(...) {
     La1250:
     lis r3, lbl_80296F90@ha
     addi r3, r3, lbl_80296F90@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq La126c
     lbz r0, 0x32(r3)
@@ -103,7 +103,7 @@ asm void fn_801A1198(...) {
     La129c:
     lis r3, lbl_80296F90@ha
     addi r3, r3, lbl_80296F90@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq La12b8
     lhz r0, 0x34(r3)
@@ -197,7 +197,7 @@ asm void fn_801A1198(...) {
     La1400:
     lis r3, lbl_80296FA8@ha
     addi r3, r3, lbl_80296FA8@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq La141c
     mr r6, r3
@@ -220,7 +220,7 @@ asm void fn_801A1198(...) {
     bl fn_80184264
     La1450:
     mr r3, r27
-    bl fn_800C4588
+    bl HeapFree
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
     bl fn_8002297C

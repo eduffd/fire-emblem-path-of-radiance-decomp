@@ -1,6 +1,6 @@
 /* Band of game/monster_8019A0C8.s: .text 0x8019C00C-0x8019C244. */
 
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_8019D51C(void* arg0, void* arg1, void* arg2);
 extern void* fn_80053C30(void* arg0, void* arg1);
 extern void fn_800536D8(void* arg0, void* arg1);
@@ -11,32 +11,32 @@ extern char lbl_80296C00[];
 extern char lbl_8027AA38[];
 
 void fn_8019C00C(void* arg0, void* arg1) {
-    void* p = fn_8000CAA0(lbl_80296D5C, arg0);
+    void* p = CreateProcChild(lbl_80296D5C, arg0);
 
     fn_8019D51C(p, arg1, lbl_8027AA38 + 0x1a4);
     *(unsigned char*)((char*)p + 0x5c) = 2;
 }
 
 void fn_8019C070(void* arg0, void* arg1) {
-    void* p = fn_8000CAA0(lbl_80296938, arg0);
+    void* p = CreateProcChild(lbl_80296938, arg0);
 
     fn_8019D51C(p, arg1, lbl_8027AA38 + 0x1d4);
 }
 
 void fn_8019C0C0(void* arg0, void* arg1) {
-    void* p = fn_8000CAA0(lbl_80296C00, arg0);
+    void* p = CreateProcChild(lbl_80296C00, arg0);
 
     fn_8019D51C(p, arg1, lbl_8027AA38 + 0x1dd);
 }
 
 void fn_8019C110(void* arg0, void* arg1) {
-    void* p = fn_8000CAA0(lbl_80296C00, arg0);
+    void* p = CreateProcChild(lbl_80296C00, arg0);
 
     fn_8019D51C(p, arg1, lbl_8027AA38 + 0x1e8);
 }
 
 void fn_8019C160(void* arg0, void* arg1) {
-    void* p = fn_8000CAA0(lbl_80296C00, arg0);
+    void* p = CreateProcChild(lbl_80296C00, arg0);
 
     fn_8019D51C(p, arg1, lbl_8027AA38 + 0x1f5);
 }

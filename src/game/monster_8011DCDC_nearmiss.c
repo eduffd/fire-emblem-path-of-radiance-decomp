@@ -74,7 +74,7 @@ extern u8 lbl_8032BDE8[];
 extern void fn_80122C84(void *);
 extern void fn_8007AD6C(void *);
 extern void fn_80109020(void *);
-extern void fn_8000C60C(void *);
+extern void DestroyProcInstance(void *);
 extern void fn_80120F0C(void);
 extern void fn_800AA208(void);
 extern void fn_8000C070(void *, int);
@@ -108,7 +108,7 @@ void fn_8011DDCC(Monster *arg0) {
         lbl_80367A5C = 0;
     }
     if (arg0->f58 != 0) {
-        fn_8000C60C(arg0->f58);
+        DestroyProcInstance(arg0->f58);
         arg0->f58 = 0;
     }
     fn_80120F0C();
@@ -153,7 +153,7 @@ void fn_8011DED8(Monster *arg0) {
             lbl_80367A5C = 0;
         }
         if (arg0->f58 != 0) {
-            fn_8000C60C(arg0->f58);
+            DestroyProcInstance(arg0->f58);
             arg0->f58 = 0;
         }
         fn_80120F0C();

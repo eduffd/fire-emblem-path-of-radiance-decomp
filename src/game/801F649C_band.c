@@ -9,7 +9,7 @@ extern void* lbl_80367240;
 extern int lbl_80368400;
 extern signed char lbl_80368404;
 
-extern void* fn_8000CAA0(void* arg0, void* arg1);
+extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80109020(void* arg0);
 extern void fn_8000C188(void* arg0);
 extern void fn_801480D8(int arg0);
@@ -21,12 +21,12 @@ extern void fn_8018DC98(void);
 extern void fn_80108FA8(void* arg0);
 extern void* fn_800C4638(int arg0, void* arg1, int arg2);
 extern void fn_80161F7C(void* arg0);
-extern void fn_8000C60C(int arg0);
+extern void DestroyProcInstance(int arg0);
 extern void fn_8006EDA0(void* arg0);
-extern void fn_800C4588(void* arg0);
+extern void HeapFree(void* arg0);
 
 void fn_801F649C(void* arg0) {
-    fn_8000CAA0(lbl_8029B198, arg0);
+    CreateProcChild(lbl_8029B198, arg0);
 }
 
 void fn_801F64C8(void) {
@@ -63,14 +63,14 @@ void fn_801F6594(void) {
 void fn_801F65C8(void* arg0) {
     void* obj;
 
-    obj = fn_8000CAA0(lbl_8029B27C, arg0);
+    obj = CreateProcChild(lbl_8029B27C, arg0);
     *(void**)((char*)obj + 0x30) = fn_800C4638(0x18, &lbl_80280D38[0x6a], 0);
 }
 
 void fn_801F661C(void* arg0) {
     void* obj;
 
-    obj = fn_8000CAA0(lbl_8029B1F8, arg0);
+    obj = CreateProcChild(lbl_8029B1F8, arg0);
     *(void**)((char*)obj + 0x30) = fn_800C4638(0x210, &lbl_80280D38[0x6a], 0);
 }
 
@@ -87,12 +87,12 @@ void fn_801F6670(void* arg0) {
     fn_80161F7C(arg0);
     f34 = *(unsigned int*)((char*)arg0 + 0x34);
     if (f34 != 0) {
-        fn_8000C60C(f34);
+        DestroyProcInstance(f34);
     }
     if (mgr->f10 != 0) {
         fn_8006EDA0(&mgr->f10);
     }
-    fn_800C4588(mgr);
+    HeapFree(mgr);
 }
 
 void fn_801F66D4(void* arg0) {

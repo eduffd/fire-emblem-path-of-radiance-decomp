@@ -1,9 +1,9 @@
 
 extern void fn_8000A388(...);
 extern void fn_8000C070(...);
-extern void fn_8000C0C0(...);
+extern void FindProcInstance(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
@@ -11,7 +11,7 @@ extern void fn_80059F64(...);
 extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
 extern void fn_8009822C(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_8017E1B8(...);
 extern void fn_8017E5B0(...);
 extern unsigned char lbl_802788B8[];
@@ -47,7 +47,7 @@ asm void fn_8017DF54(...) {
     addi r3, r6, lbl_80295550@l
     mr r30, r4
     mr r31, r5
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L7E060
     lwz r0, 0x40(r3)
@@ -123,7 +123,7 @@ asm void fn_8017E08C(...) {
     lis r3, lbl_80295580@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80295580@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -210,7 +210,7 @@ asm void fn_8017E1B8(...) {
     lwz r0, 0x30(r3)
     cmplw r0, r4
     bne L7E1D4
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L7E1D4:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -258,7 +258,7 @@ asm void fn_8017E1E4(...) {
     li r4, 0x64
     addi r3, r3, lbl_802788B8@l
     addi r3, r3, 0x10e
-    bl fn_801475FC
+    bl StartSoundEffect
     L7E280:
     lwz r3, 0x34(r31)
     lwz r0, 0x38(r31)
@@ -289,7 +289,7 @@ asm void fn_8017E2BC(...) {
     lis r3, lbl_80295550@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80295550@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L7E318
     lwz r6, 0x38(r3)
@@ -322,7 +322,7 @@ asm void fn_8017E328(...) {
     lis r3, lbl_80295550@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80295550@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -339,7 +339,7 @@ asm void fn_8017E35C(...) {
     lis r3, lbl_80295550@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80295550@l
-    bl fn_8000C0C0
+    bl FindProcInstance
     cmplwi r3, 0x0
     beq L7E384
     li r4, 0x0
@@ -491,7 +491,7 @@ asm void fn_8017E540(...) {
     lwz r3, 0x38(r30)
     cmplwi r3, 0x0
     beq L7E574
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L7E574:
     addi r31, r31, 0x1
     addi r30, r30, 0x4

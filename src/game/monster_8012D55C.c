@@ -7,7 +7,7 @@ extern void fn_80057860(...);
 extern void fn_80057E6C(...);
 extern void fn_8005A028(...);
 extern void fn_8011ABC0(...);
-extern void fn_801475FC(...);
+extern void StartSoundEffect(...);
 extern void fn_801EAA38(...);
 extern unsigned char lbl_80275AC0[];
 extern int lbl_80367240;
@@ -168,7 +168,7 @@ asm void fn_8012D6A4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xfc
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r3, 0x44(r31)
     bl fn_80057E6C
     mr r3, r31
@@ -253,7 +253,7 @@ asm void fn_8012D6A4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xfc
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r3, 0x48(r31)
     bl fn_80057E6C
     mr r3, r31
@@ -277,7 +277,7 @@ asm void fn_8012D6A4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xdb
-    bl fn_801475FC
+    bl StartSoundEffect
     b L2DC60
     L2DA74:
     subi r0, r3, 0x1
@@ -286,7 +286,7 @@ asm void fn_8012D6A4(...) {
     stb r0, 0x62(r31)
     addi r3, r3, 0xdb
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r3, 0x62(r31)
     extsb. r0, r3
     beq L2DC60
@@ -329,7 +329,7 @@ asm void fn_8012D6A4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xdb
-    bl fn_801475FC
+    bl StartSoundEffect
     b L2DC60
     L2DB3C:
     addi r0, r5, 0x1
@@ -338,7 +338,7 @@ asm void fn_8012D6A4(...) {
     stb r0, 0x62(r31)
     addi r3, r3, 0xdb
     li r4, 0x64
-    bl fn_801475FC
+    bl StartSoundEffect
     lbz r4, 0x62(r31)
     lbz r3, 0x61(r31)
     extsb r4, r4
@@ -368,7 +368,7 @@ asm void fn_8012D6A4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x166
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r31
     li r4, 0x0
     bl fn_8000C070
@@ -393,14 +393,14 @@ asm void fn_8012D6A4(...) {
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x176
-    bl fn_801475FC
+    bl StartSoundEffect
     b L2DC60
     L2DC30:
     lis r3, lbl_80275AC0@ha
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x186
-    bl fn_801475FC
+    bl StartSoundEffect
     b L2DC60
     L2DC48:
     mr r3, r4

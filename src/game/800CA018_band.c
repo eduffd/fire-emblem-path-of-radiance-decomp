@@ -2,7 +2,7 @@
 
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
-extern void* fn_800C42D8(int arg0);
+extern void* HeapAlloc(int arg0);
 extern void fn_800C428C(void* arg0);
 extern char __files[];
 extern char lbl_80270350[];
@@ -20,7 +20,7 @@ void fn_800CA018(void* arg0, unsigned int arg1) {
             fn_8022CF78();
         }
         old = *(void**)((char*)arg0 + 8);
-        newp = fn_800C42D8(arg1 * 4);
+        newp = HeapAlloc(arg1 * 4);
         if (newp == 0) {
             fprintf((char*)__files + 0xa0, lbl_80270350 + 0x7c, __files);
             fn_8022CF78();

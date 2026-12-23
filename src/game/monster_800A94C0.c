@@ -2,17 +2,17 @@
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
 extern void fn_80007124(...);
-extern void fn_800076AC(...);
-extern void fn_800077D8(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009C0C(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetColor(...);
+extern void Prim2DSetQuadRect(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DAddStateDepth(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_80010B78(...);
-extern void fn_8006ECCC(...);
+extern void GXInitTexObjFromEntry(...);
 extern int lbl_803674F0;
 extern float lbl_80369BA8;
 extern float lbl_80369BB0;
@@ -37,20 +37,20 @@ asm void fn_800A94C0(...) {
     lwz r3, lbl_803674F0(r0)
     addi r4, r1, 0x8
     li r5, 0x15
-    bl fn_8006ECCC
+    bl GXInitTexObjFromEntry
     addi r3, r1, 0x8
     bl GXGetTexObjWidth
     sth r3, 0x28(r1)
     addi r3, r1, 0x8
     bl GXGetTexObjHeight
     sth r3, 0x2a(r1)
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     addi r3, r1, 0x8
     li r4, 0x10
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lhz r4, 0x28(r1)
     lis r3, 0x4330
     lhz r0, 0x2a(r1)
@@ -65,15 +65,15 @@ asm void fn_800A94C0(...) {
     stw r3, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f4, f0, f4
-    bl fn_800077D8
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DSetQuadRect
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_80369C14(r0)
-    bl fn_80009C0C
+    bl Prim2DAddStateDepth
     li r3, 0x0
     li r4, 0x13
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     mr r3, r31
     lwz r12, 0x4(r31)
     lwz r12, 0x8(r12)
@@ -94,22 +94,22 @@ asm void fn_800A94C0(...) {
     stw r0, 0x44(r1)
     lfd f0, 0x40(r1)
     fsubs f31, f0, f1
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     fmr f1, f31
     lfs f2, lbl_80369C18(r0)
-    bl fn_80007858
+    bl Prim2DSetPosition
     li r3, 0x0
     li r4, 0x0
     li r5, 0x0
     li r6, 0xff
-    bl fn_800076AC
+    bl Prim2DSetColor
     mr r3, r31
     lwz r12, 0x4(r31)
     lwz r12, 0x8(r12)
     mtctr r12
     bctrl
     bl fn_80007124
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     psq_l f31, 0x58(r1), 0, 0
     lwz r0, 0x64(r1)
     lfd f31, 0x50(r1)

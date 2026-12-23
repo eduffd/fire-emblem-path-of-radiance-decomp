@@ -1,7 +1,7 @@
 
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_800C9400(...);
-extern void fn_800C96F8(...);
+extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DC1E4(...);
@@ -48,13 +48,13 @@ asm void fn_800E8504(...) {
     addi r4, r4, lbl_80272230@l
     addi r3, r30, 0x30
     addi r4, r4, 0xb3
-    bl fn_800C96F8
+    bl SetString
     li r0, 0x1
     li r28, 0x0
     stb r0, 0x3c(r30)
     li r3, 0x78
     stb r0, 0x3d(r30)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r29, r3
     beq LE85E8
     lis r4, lbl_80272230@ha

@@ -1,8 +1,8 @@
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
 extern void fn_8000C5B8(...);
-extern void fn_8000C60C(...);
-extern void fn_8000CAA0(...);
+extern void DestroyProcInstance(...);
+extern void CreateProcChild(...);
 extern void fn_80010710(...);
 extern void fn_80016BDC(...);
 extern void fn_8003A064(...);
@@ -127,7 +127,7 @@ asm void fn_8011DDCC(...) {
     lwz r3, 0x58(r28)
     cmplwi r3, 0x0
     beq L8011DE84
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, 0x58(r28)
     L8011DE84:
@@ -238,7 +238,7 @@ asm void fn_8011DED8(...) {
     lwz r3, 0x58(r31)
     cmplwi r3, 0x0
     beq L8011E004
-    bl fn_8000C60C
+    bl DestroyProcInstance
     li r0, 0x0
     stw r0, 0x58(r31)
     L8011E004:
@@ -2513,7 +2513,7 @@ asm void fn_8011FB58(...) {
     lis r3, lbl_8028FED0@ha
     mr r4, r30
     addi r3, r3, lbl_8028FED0@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     mr r4, r31
     li r5, 0x3a
     addi r3, r3, 0x30

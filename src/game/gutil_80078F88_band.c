@@ -4,7 +4,7 @@
    release spells through a local entry pointer (proven recipe in
    game/8007C5E4_band.c): one load, call, store, no reload after the call. */
 
-extern void fn_8000C60C(void*);
+extern void DestroyProcInstance(void*);
 extern void* lbl_80312040[8];
 
 void fn_8007ACCC(void* arg0) {
@@ -51,7 +51,7 @@ void fn_8007AD6C(void* arg0) {
         idx = *(unsigned char*)((char*)arg0 + 0x40);
         entry = &lbl_80312040[idx];
         if (*entry != 0) {
-            fn_8000C60C(*entry);
+            DestroyProcInstance(*entry);
         }
         *entry = 0;
     }
@@ -60,7 +60,7 @@ void fn_8007AD6C(void* arg0) {
 void fn_8007ADC8(int arg0) {
     void** entry = &lbl_80312040[arg0];
     if (*entry != 0) {
-        fn_8000C60C(*entry);
+        DestroyProcInstance(*entry);
     }
     *entry = 0;
 }

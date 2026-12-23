@@ -7,13 +7,13 @@ extern void fn_80019E04(...);
 extern void fn_8001D2A4(...);
 extern void fn_80091DE0(...);
 extern void fn_800C39A4(...);
-extern void fn_800C42D8(...);
-extern void fn_800C96F8(...);
+extern void HeapAlloc(...);
+extern void SetString(...);
 extern void fn_8011D79C(...);
 extern void fn_8011D908(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
-extern void fn_8013FF94(...);
+extern void FindWorkValue(...);
 extern void fn_801400F4(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
@@ -21,8 +21,8 @@ extern void fn_80142060(...);
 extern void fn_80143570(...);
 extern void fn_801439F0(...);
 extern void fn_80143A84(...);
-extern void fn_801475FC(...);
-extern void fn_801658DC(...);
+extern void StartSoundEffect(...);
+extern void SetObjectText(...);
 extern void fn_80166D8C(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
@@ -116,7 +116,7 @@ asm void fn_80192F70(...) {
     mr r3, r28
     li r4, 0x1
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     lwz r4, 0x0(r30)
     mr r29, r3
     li r3, 0x0
@@ -170,7 +170,7 @@ asm void fn_80192F70(...) {
     li r4, 0x64
     addi r3, r3, lbl_80279DF0@l
     addi r3, r3, 0x501
-    bl fn_801475FC
+    bl StartSoundEffect
     lwz r3, 0x68(r28)
     lwz r3, 0x20(r3)
     bl fn_8011D79C
@@ -179,11 +179,11 @@ asm void fn_80192F70(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r27, 0x54(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L93170
     mr r4, r27
-    bl fn_801658DC
+    bl SetObjectText
     L93170:
     mr r3, r28
     li r4, 0xb
@@ -194,7 +194,7 @@ asm void fn_80192F70(...) {
     li r4, 0x64
     addi r3, r3, lbl_80279DF0@l
     addi r3, r3, 0x4bc
-    bl fn_801475FC
+    bl StartSoundEffect
     mr r3, r27
     bl fn_8001D2A4
     clrlwi r3, r3, 16
@@ -300,7 +300,7 @@ asm void fn_80192F70(...) {
     li r4, 0x64
     addi r3, r3, lbl_80279DF0@l
     addi r3, r3, 0x4de
-    bl fn_801475FC
+    bl StartSoundEffect
     L93330:
     lmw r27, 0x3c(r1)
     lwz r0, 0x54(r1)
@@ -320,7 +320,7 @@ asm void fn_80193344(...) {
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     mr r29, r3
-    bl fn_8013FF94
+    bl FindWorkValue
     mr. r30, r3
     bne L93384
     lwz r30, 0x4c(r29)
@@ -344,11 +344,11 @@ asm void fn_80193344(...) {
     mr r3, r29
     li r4, 0x1
     li r5, 0x0
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     bne L934F0
     li r3, 0x44
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L9349C
     lis r4, lbl_8028FDB0@ha
@@ -430,11 +430,11 @@ asm void fn_80193344(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r29, 0x44(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L93524
     mr r4, r29
-    bl fn_801658DC
+    bl SetObjectText
     L93524:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -456,7 +456,7 @@ asm void fn_80193540(...) {
     stw r28, 0x10(r1)
     mr r28, r3
     li r3, 0x12c
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r0, r3
     beq L9358C
     li r4, 0x108
@@ -512,11 +512,11 @@ asm void fn_80193540(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r31, 0x50(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L93648
     mr r4, r31
-    bl fn_801658DC
+    bl SetObjectText
     L93648:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -539,7 +539,7 @@ asm void fn_80193668(...) {
     li r3, 0x5c
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r31, r3
     beq L93780
     lis r3, lbl_8028FDB0@ha
@@ -614,7 +614,7 @@ asm void fn_80193668(...) {
     addi r4, r4, lbl_80279DF0@l
     addi r3, r31, 0x3c
     addi r4, r4, 0x50f
-    bl fn_800C96F8
+    bl SetString
     lwz r5, 0x34(r31)
     li r0, 0x1
     mr r3, r30
@@ -628,11 +628,11 @@ asm void fn_80193668(...) {
     li r4, -0x1000
     li r5, 0x0
     lwz r28, 0x50(r6)
-    bl fn_8013FF94
+    bl FindWorkValue
     cmplwi r3, 0x0
     beq L93800
     mr r4, r28
-    bl fn_801658DC
+    bl SetObjectText
     L93800:
     lfs f0, lbl_8036AE20(r0)
     lis r3, lbl_80279DF0@ha

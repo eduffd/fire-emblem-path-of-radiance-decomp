@@ -5,7 +5,7 @@ extern void fn_8007BC3C(...);
 extern void fn_8007C3BC(...);
 extern void fn_800C8D58(...);
 extern void fn_800C8EFC(...);
-extern void fn_800C93EC(...);
+extern void GetStringData(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9BC4(...);
@@ -49,7 +49,7 @@ asm void fn_8011CC38(...) {
     lwz r3, 0xb4(r26)
     mulli r0, r0, 0xc
     add r3, r3, r0
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r1, 0xa4
     addi r5, r1, 0x30
@@ -189,7 +189,7 @@ asm void fn_8011CC38(...) {
     add r0, r23, r0
     mulli r0, r0, 0xc
     add r3, r3, r0
-    bl fn_800C93EC
+    bl GetStringData
     mr r4, r3
     addi r3, r1, 0x60
     addi r5, r1, 0x24

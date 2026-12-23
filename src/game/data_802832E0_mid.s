@@ -30,18 +30,18 @@
 
 # .data:0x4E4 | 0x802837C4 | size: 0x30
 .obj jumptable_802837C4, global
-	.4byte fn_80007898+0x188
-	.4byte fn_80007898+0x158
-	.4byte fn_80007898+0x160
-	.4byte fn_80007898+0x168
-	.4byte fn_80007898+0x158
-	.4byte fn_80007898+0x170
-	.4byte fn_80007898+0x170
-	.4byte fn_80007898+0x170
-	.4byte fn_80007898+0x188
-	.4byte fn_80007898+0x178
-	.4byte fn_80007898+0x170
-	.4byte fn_80007898+0x180
+	.4byte Prim2DAddPrimitive+0x188
+	.4byte Prim2DAddPrimitive+0x158
+	.4byte Prim2DAddPrimitive+0x160
+	.4byte Prim2DAddPrimitive+0x168
+	.4byte Prim2DAddPrimitive+0x158
+	.4byte Prim2DAddPrimitive+0x170
+	.4byte Prim2DAddPrimitive+0x170
+	.4byte Prim2DAddPrimitive+0x170
+	.4byte Prim2DAddPrimitive+0x188
+	.4byte Prim2DAddPrimitive+0x178
+	.4byte Prim2DAddPrimitive+0x170
+	.4byte Prim2DAddPrimitive+0x180
 .endobj jumptable_802837C4
 
 # .data:0x514 | 0x802837F4 | size: 0x30

@@ -19,7 +19,7 @@ extern void* fn_8006A374(void);
 extern int fn_80069EA8(void);
 extern int fn_80069E18(void);
 extern int fn_80069DBC(void);
-extern void fn_8006ECCC(int, void*, unsigned short);
+extern void GXInitTexObjFromEntry(int, void*, unsigned short);
 extern void fn_80069010(void*, void*);
 extern void fn_800690D4(void*, void*, void*);
 extern void fn_80069810(void*, int, void*, void*);
@@ -50,7 +50,7 @@ int GXSetupTevStage(Unk* a, int b) {
         GXSetTevOrder(stage, 0xFF, 0xFF, 4);
         GXSetTevOp(stage, 4);
     } else {
-        fn_8006ECCC(b, &texObj, *(unsigned short*)(a->field14 + 4));
+        GXInitTexObjFromEntry(b, &texObj, *(unsigned short*)(a->field14 + 4));
         map = fn_80069E18();
         coord = fn_80069DBC();
         GXSetTexCoordGen2(coord, 1, 4, 0x3C, 0, 0x7D);

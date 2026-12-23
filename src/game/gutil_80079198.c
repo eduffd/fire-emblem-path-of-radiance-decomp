@@ -2,19 +2,19 @@ extern void fn_800067BC(...);
 extern void fn_80007124(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
-extern void fn_80007858(...);
-extern void fn_80007884(...);
-extern void fn_80007898(...);
-extern void fn_80009D74(...);
+extern void Prim2DSetPosition(...);
+extern void Prim2DIncrementPrimCount(...);
+extern void Prim2DAddPrimitive(...);
+extern void Prim2DSetStateTransform(...);
 extern void fn_80009EB0(...);
-extern void fn_8000A174(...);
-extern void fn_8000A248(...);
-extern void fn_8000A258(...);
+extern void Prim2DSetTextureObject(...);
+extern void Prim2DEndStateSetup(...);
+extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C070(...);
 extern void fn_8000C188(...);
-extern void fn_8000C60C(...);
+extern void DestroyProcInstance(...);
 extern void fn_8000CA64(...);
-extern void fn_8000CAA0(...);
+extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
 extern void fn_8000CD60(...);
 extern void fn_8000D354(...);
@@ -309,33 +309,33 @@ asm void fn_8007947C(...) {
     addi r4, r4, 0xf9
     creqv 6, 6, 6
     bl sprintf
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_803693D4(r0)
     lfs f4, lbl_803693D8(r0)
     fmr f2, f1
     fmr f3, f1
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x3
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lfs f1, lbl_803693DC(r0)
     lfs f2, lbl_803693E0(r0)
-    bl fn_80007858
+    bl Prim2DSetPosition
     addi r3, r1, 0x8
     bl fn_80007124
     lfs f1, lbl_803693E4(r0)
     bl fn_8000727C
-    bl fn_80007884
-    bl fn_8000A258
+    bl Prim2DIncrementPrimCount
+    bl Prim2DBeginStateSetup
     lfs f1, lbl_803693D4(r0)
     lfs f4, 0x34(r31)
     fmr f2, f1
     fmr f3, f1
-    bl fn_80009D74
-    bl fn_8000A248
+    bl Prim2DSetStateTransform
+    bl Prim2DEndStateSetup
     lfs f2, 0x34(r31)
     li r5, 0xff
     lfs f1, lbl_803693E0(r0)
@@ -367,7 +367,7 @@ asm void fn_8007947C(...) {
     lwzx r3, r30, r29
     cmplwi r3, 0x0
     beq L79608
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L79608:
     li r0, 0x0
     stwx r0, r30, r29
@@ -642,7 +642,7 @@ asm void fn_80079974(...) {
     beq L799c0
     lis r3, lbl_80288C90@ha
     addi r3, r3, lbl_80288C90@l
-    bl fn_8000CAA0
+    bl CreateProcChild
     li r3, 0x0
     b L79b80
     L799c0:
@@ -698,7 +698,7 @@ asm void fn_80079974(...) {
     lwzx r3, r31, r30
     cmplwi r3, 0x0
     beq L79a84
-    bl fn_8000C60C
+    bl DestroyProcInstance
     L79a84:
     li r0, 0x0
     stwx r0, r31, r30
@@ -798,7 +798,7 @@ asm void fn_80079B9C(...) {
     lwz r3, lbl_80367478(r0)
     slwi r0, r0, 5
     lwzx r31, r3, r0
-    bl fn_8000A258
+    bl Prim2DBeginStateSetup
     lha r4, 0x30(r29)
     lis r3, 0x4330
     lha r0, 0x32(r29)
@@ -815,13 +815,13 @@ asm void fn_80079B9C(...) {
     stw r3, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f2, f0, f2
-    bl fn_80009D74
+    bl Prim2DSetStateTransform
     li r3, 0x0
     li r4, 0x3
-    bl fn_8000A174
-    bl fn_8000A248
+    bl Prim2DSetTextureObject
+    bl Prim2DEndStateSetup
     li r3, 0x5
-    bl fn_80007898
+    bl Prim2DAddPrimitive
     lha r4, 0x30(r30)
     lis r3, 0x4330
     lha r0, 0x32(r30)
@@ -836,7 +836,7 @@ asm void fn_80079B9C(...) {
     stw r3, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f2, f0, f2
-    bl fn_80007858
+    bl Prim2DSetPosition
     mr r3, r31
     bl fn_80007124
     lfs f1, lbl_803693E4(r0)
@@ -859,7 +859,7 @@ asm void fn_80079B9C(...) {
     li r6, 0xff
     bl fn_80007290
     L79cb8:
-    bl fn_80007884
+    bl Prim2DIncrementPrimCount
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
     lwz r30, 0x38(r1)

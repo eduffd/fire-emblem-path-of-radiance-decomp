@@ -5,7 +5,7 @@ extern void fn_800056A0(int);
 extern void fn_8010FBD8(void*);
 extern int fn_800C3E54(void*);
 extern void fn_800C3468(void*);
-extern void* fn_80040844(void*);
+extern void* GetBMap(void*);
 extern void* fn_80047178(void*, signed char, signed char);
 extern void* fn_800AA794(void);
 extern int fn_800A8A88(void*);
@@ -81,7 +81,7 @@ int fn_800A0BFC(int arg0, int arg1, void* arg2) {
 char* fn_800A0C44(int arg0, void* arg1) {
     int y = *(float*)((char*)lbl_80330708 + 0x528);
     int x = *(float*)((char*)lbl_80330708 + 0x524);
-    void* q = fn_80040844(lbl_80330708);
+    void* q = GetBMap(lbl_80330708);
     q = fn_80047178(q, (signed char)x, (signed char)y);
     *(unsigned char*)((char*)arg1 + 0x39) = 2;
     if (q == 0) {

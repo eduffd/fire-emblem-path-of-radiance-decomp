@@ -1,6 +1,6 @@
 
 extern void fn_800C428C(...);
-extern void fn_800C42D8(...);
+extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
 extern void memcpy(...);
@@ -54,7 +54,7 @@ asm void fn_800CA7F4(...) {
     cmplw r27, r30
     blt LCA874
     addi r3, r27, 0x1
-    bl fn_800C42D8
+    bl HeapAlloc
     mr. r28, r3
     bne LCA8C0
     lis r4, __files@ha
