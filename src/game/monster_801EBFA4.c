@@ -1,6 +1,3 @@
-
-asm void fn_801EBFA8(...) {
-    nofralloc
-    li r3, 0xb0
-    blr
+int fn_801EBFA8(void) {
+    return 0xb0;
 }

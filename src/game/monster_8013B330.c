@@ -1,15 +1,7 @@
-
-asm void fn_8013B330(...) {
-    nofralloc
-    lha r4, 0x14(r3)
-    lha r0, 0x18(r3)
-    lha r5, 0x64(r3)
-    subf r4, r4, r0
-    lha r0, 0x5a(r3)
-    slwi r5, r5, 1
-    extsh r3, r4
-    subf r3, r5, r3
-    divw r0, r3, r0
-    extsh r3, r0
-    blr
+int fn_8013B330(void *p) {
+    short a = *(short *)((char *)p + 0x14);
+    short b = *(short *)((char *)p + 0x18);
+    short c = *(short *)((char *)p + 0x64);
+    short d = *(short *)((char *)p + 0x5a);
+    return (short)(((short)(b - a) - (c << 1)) / d);
 }
