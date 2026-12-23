@@ -211,7 +211,7 @@ ruff 0.16.10 and ninja 1.13.2, then runs one command list,
 `python3 -m tools.fe9.ci_lanes --run`, covering the checks that need no
 dump, build directory, or local dump store. The self-hosted ARM64 verify
 lane keeps configure, build, relink, and report-dependent model checks in a
-matrix over GFEE01, GFEP01, and GFEJ01 on every push or PR touching build
+matrix over GFEE01, GFEP01, and GFEJ01 on every pull request touching build
 inputs, uploading each target's `build/<version>/report.json`. A missing
 target dump runs the named build-only configure fallback.
 

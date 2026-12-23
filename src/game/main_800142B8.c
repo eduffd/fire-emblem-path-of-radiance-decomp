@@ -96,8 +96,8 @@ extern void fn_8009E7A0(...);
 extern void fn_8009E7DC(...);
 extern void fn_8009E808(...);
 extern void fn_8009E844(...);
-extern void fn_8009E9A0(...);
-extern void fn_8009E9D0(...);
+extern void GXMetricRecordElapsedTicks(...);
+extern void GXMetricBeginSample(...);
 extern void fn_800B27BC(...);
 extern void fn_800B28DC(...);
 extern void fn_800C08AC(...);
@@ -907,7 +907,7 @@ asm void main(...) {
     bl fn_80066124
     b L14E18
     L14D10:
-    bl fn_8009E9D0
+    bl GXMetricBeginSample
     bl fn_8006E748
     li r3, 0x5
     bl fn_8000C194
@@ -991,7 +991,7 @@ asm void main(...) {
     li r3, 0x4
     bl fn_8000C194
     bl fn_8009E808
-    bl fn_8009E9A0
+    bl GXMetricRecordElapsedTicks
     bl fn_8009E588
     li r3, 0x1
     bl GXSetAlphaUpdate

@@ -26,7 +26,9 @@ header-only carve scan could not see (DECISIONS rows 390/400/405/406):
            compare on synthetic DOL images built with struct.pack (no
            committed binaries; obj and vintage are the non-configure
            precedent), and pins that the identity failure never advises
-           re-seal (the DECISIONS row 84 lesson)
+           re-seal (the DECISIONS row 84 lesson). The live compare runs only
+           when both build/GFEE01/main.dol and the dump exist, so a dumpless
+           warm workspace cannot false-red the lane (issue #220)
   ctors    carve coverage scanned only .fn headers, so a dropped .ctors
            block escaped it; block bytes must equal the unit's .ctors rows,
            and a non-code section with no row is refused
@@ -416,12 +418,17 @@ def check_identity():
                  f"a never-built root got a second refusal: "
                  f"{check_gate.identity(root)}")
 
-    live = check_gate.identity(REPO)
-    _require(not live, f"the live image compare is not green: {live}")
+    from tools.fe9.worktree import DUMP
+    if (REPO / "build/GFEE01/main.dol").exists() and (REPO / DUMP).exists():
+        live = check_gate.identity(REPO)
+        _require(not live, f"the live image compare is not green: {live}")
+        live_note = "the live tree is green"
+    else:
+        live_note = "the live compare is skipped without both build and dump"
     return ("self/tail/ignore compares hold and agree with overlap_diff; "
             "one byte apart refuses named, with no re-seal advice and "
             "provision as the recovery; a units.toml documented diff "
-            "passes; a missing orig refuses; the live tree is green")
+            f"passes; a missing orig refuses; {live_note}")
 
 
 def _mutated_configure(tmp: Path, old: str, new: str):

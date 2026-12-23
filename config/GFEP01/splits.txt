@@ -2637,7 +2637,7 @@ gfep01/auto/auto_03_8009BC94_text.c:
 game/8009E574_band.c:
 	.text       start:0x800A0178 end:0x800A0474
 
-game/monster_8009E870.c:
+game/gx_metric_sample_frame.c:
 	.text       start:0x800A0474 end:0x800A05A4
 
 gfep01/auto/auto_03_800A05A4_text.c:
