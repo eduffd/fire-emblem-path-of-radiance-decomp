@@ -100,6 +100,13 @@ references` (`.verify/issue202-wave4-maps-stale-check.txt`).
 
 Manifest: `.audit/issue202-rename-manifest.tsv` (15 rows, wave 4 adds 7).
 Trail: `.audit/issue202-rename.tsv`; DECISIONS row 3172 records wave 4.
+Artifact notes from review: `rename_wave` reported 19 changed paths plus the
+file move; `.verify/issue202-wave4-diff-stat.txt` was an unstaged
+working-tree diff (20 paths) that omitted the new untracked file; commit
+`9c640ba6` contains 23 files after trail, evidence and DECISIONS records.
+The stale `Missing configuration for game/monster_8009E870.c` line in the
+early configure log was refreshed; a fresh `python3 configure.py` at HEAD
+reports only `game/data_802832E0_mid.s`.
 The bulk `src/game` rename/struct backlog remains open. Independent
 cross-family review status for this continuation is recorded in the trail
 and PR comment.

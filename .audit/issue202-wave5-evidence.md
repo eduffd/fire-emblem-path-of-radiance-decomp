@@ -1,26 +1,31 @@
 # Issue #202 wave 5 evidence snapshot
 
 Branch `fleet/issue202-wave4`; wave 5 converts the temporary texture record
-rooted at `lbl_803672A8` to a named struct and mirrored header.
+rooted at `lbl_803672A8` to a named struct and mirrored header. A review
+follow-up commit corrects the header comment and records that 13 raw access
+expressions were replaced (4 in `fn_80043838.c`, 5 in
+`btlanm_800431E4_micro.c`, 4 in `btlanm_80043DD8_micro.c`), not 12. The
+unrelated raw `arg0 + 0x1c` read in `fn_800431E4` remains explicit because
+its `arg0` layout is not proven to be `GXTempTexture`.
 
 ## Struct and conversions
 
 `include/game/gx_temp_texture.h` defines `GXTempTexture` with `width` at
 `+0x10`, `height` at `+0x14` and `texBuffer` at `+0x1c`; unnamed spans stay
-padded, and `fn_80043838.c:19` allocates the record as `0x20` bytes.
+padded, and `fn_80043838.c:21` allocates the record as `0x20` bytes.
 Evidence for the field offsets comes from the C bodies and matching GFEE01
 disassembly:
 
-- `fn_80043838.c:24-25` stores the `GXSetTexCopySrc/Dst` dimensions at
-  `0x10/0x14`; `build/GFEE01/asm/game/fn_80043838.s` holds the matching
-  dimension stores.
-- `btlanm_800431E4_micro.c:16-18` passes `+0x10/+0x14/+0x1c` to
+- `fn_80043838.c:26-27` stores the dimensions at `0x10/0x14`;
+  `fn_80043838.c:42-43` stores and invalidates the `0x1c` buffer;
+  `build/GFEE01/asm/game/fn_80043838.s` holds the matching dimension stores.
+- `btlanm_800431E4_micro.c:18-20` passes `texBuffer`/`width`/`height` to
   `GXInitTexObj`; `build/GFEE01/asm/game/btlanm_800431E4_micro.s:27-36`
   shows the three loads before `GXInitTexObj`.
-- `btlanm_80043DD8_micro.c:17-22` reads the same width/height and passes
-  the `+0x1c` pointer to `GXCopyTex`; `build/GFEE01/asm/game/btlanm_80043DD8_micro.s:27-46`
+- `btlanm_80043DD8_micro.c:19-24` reads the same width/height and passes
+  `texBuffer` to `GXCopyTex`; `build/GFEE01/asm/game/btlanm_80043DD8_micro.s:27-46`
   shows the same loads and buffer use.
-- `btlanm_800431E4_micro.c:25-26` frees the `+0x1c` buffer and clears it;
+- `btlanm_800431E4_micro.c:27-28` frees the `texBuffer` field and clears it;
   `build/GFEE01/asm/game/btlanm_800431E4_micro.s:65-70` confirms the load,
   `fn_800C4588` call and zero store.
 
@@ -29,7 +34,9 @@ Converted source files:
 - `src/game/fn_80043838.c` stores `width`, `height` and `texBuffer`; the
   unknown offsets `0x0/0x4/0x8/0xc` remain explicit raw accesses.
 - `src/game/btlanm_800431E4_micro.c` initializes and frees the temp texture
-  through the named fields.
+  through the named fields; `fn_800431E4` at line 14 keeps its raw
+  `arg0 + 0x1c` read because that argument's full layout is not proven to
+  be `GXTempTexture`.
 - `src/game/btlanm_80043DD8_micro.c` reads `width`/`height` and copies to
   `texBuffer`; the unknown `0x8` ratio term stays explicit.
 
@@ -71,11 +78,14 @@ After wave 5 (`.verify/issue202-wave5-census-after.txt`): `fn_` 83,637;
 `lbl_` 72,937; address-named files 3,058; raw arg offsets 73; raw pointer
 offsets 1,229; include/game headers 4 (+1). The raw pointer census stays
 1,229 because its regex counts simple `*(T*)(p + 0x...)` forms; the
-converted temp texture accesses are nested `(char*)` casts (12 access
-expressions replaced by fields), not counted by that pattern.
+converted temp texture accesses are nested `(char*)` casts (13 access
+expressions replaced by fields: 4 + 5 + 4), not counted by that pattern.
 
 ## Trail
 
-`.audit/issue202-rename.tsv`; DECISIONS row 3173 records wave 5 via `cite`.
-The bulk rename/struct backlog remains open; independent cross-family
-review status is recorded in the trail and PR comment.
+`.audit/issue202-rename.tsv`; DECISIONS row 3173 records wave 5 via `cite`,
+and row 3174 corrects the raw-expression count from 12 to 13 and the header
+comment references. Duplicate trail rows 25-28 are left append-only and
+superseded by rows 29-33. The bulk rename/struct backlog remains open;
+independent cross-family review status is recorded in the trail and PR
+comment.
