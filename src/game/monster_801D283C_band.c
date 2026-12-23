@@ -3,7 +3,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
 extern void fn_800A8A88(...);
 extern void fn_800BE728(...);
@@ -96,7 +96,7 @@ L_801D2944:
     clrlwi r5, r25, 24
     extsh r4, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r26
     lwz r12, 0x0(r26)
     lwz r12, 0x30(r12)

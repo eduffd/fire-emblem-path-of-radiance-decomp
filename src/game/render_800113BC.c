@@ -5,7 +5,7 @@ extern void GXLoadTexMtxImm(...);
 extern void GXLoadTexObj(...);
 extern void GXLoadTlut(...);
 extern void fn_8006EBC4(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void pow(...);
 extern float lbl_80368BDC;
 extern float lbl_80368BF0;
@@ -259,7 +259,7 @@ asm void fn_800116F0(...) {
     lfd f0, 0x40(r1)
     fsubs f0, f0, f1
     fdivs f1, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x8
     li r4, 0x21
     li r5, 0x1

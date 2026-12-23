@@ -6,7 +6,7 @@
    guard, fn_8000A388(lbl_80296FE0, fn_801A0C3C, entry), then the
    lbl_80367110 bit-0 test: set -> fn_8004FE98(entry, arg1) +
    fn_8004BF24(entry), ret 0; clear -> the fn_80127C48/
-   fn_800C0658 lazy init under FindProcInstance(lbl_80296FA8),
+   GetEventProcInstance lazy init under FindProcInstance(lbl_80296FA8),
    CreateProcChild(lbl_80296FE0, p) and the 0x54/0x60/0x64 word
    stores (entry, arg1, 0x10), ret 1. Single-exit ret variable
    staged in r4 (the DOL epilogue does mr r3, r4). */
@@ -21,7 +21,7 @@ extern void fn_8004BF24(void*);
 extern void* CreateProcChild(void*, void*);
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(void*, int);
 typedef struct Entry {
     unsigned char pad[0x188];
@@ -34,7 +34,7 @@ static inline unsigned char* initp(void) {
     unsigned int q = (unsigned int)fn_80127C48();
 
     if (q == 0) {
-        q = fn_800C0658();
+        q = GetEventProcInstance();
     }
     return fn_8000CAF0(lbl_80296FA8, (int)q);
 }

@@ -3,7 +3,7 @@ extern char lbl_80285968[];
 extern char lbl_80285990[];
 
 extern void fn_8000A388(void*, void*, void*);
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern unsigned int FindProcInstance(void*);
 extern void* fn_8000CAF0(void*, int);
 extern int fn_80145308(void);
@@ -54,7 +54,7 @@ void fn_80053750(void* item, void* out) {
 }
 
 void fn_8005376C(void) {
-    fn_8000BF00(lbl_80285990);
+    DestroyProcInstances(lbl_80285990);
     if (FindProcInstance(lbl_80285990) == 0 && (unsigned char)fn_80145308() == 0) {
         fn_801451BC();
         fn_800056CC(lbl_8026AC0C + 0x12e);

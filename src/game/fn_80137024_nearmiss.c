@@ -41,7 +41,7 @@ extern void fn_8005AC24(void*, int, int, int);
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DSetTextureObject(int, int);
-extern void fn_8001019C(int, int, int, ...);
+extern void DrawText(int, int, int, ...);
 extern void Prim2DAddStateDepth(float);
 extern signed char fn_8003A398(void*);
 extern signed char fn_8003A1E0(void*);
@@ -89,14 +89,14 @@ void fn_80137024(Mon* self, void* arg) {
         Prim2DBeginStateSetup();
         Prim2DSetTextureObject(0, (int)((self->f34 | 3) & 0xFFFF));
         Prim2DEndStateSetup();
-        fn_8001019C(t0 + 0x20, t1, 2, rec);
+        DrawText(t0 + 0x20, t1, 2, rec);
         idx = idx + 1;
     }
 
     Prim2DBeginStateSetup();
     Prim2DSetTextureObject(0, (int)((self->f34 | 3) & 0xFFFF));
     Prim2DEndStateSetup();
-    fn_8001019C(0xE0, 0x12, 2, &lbl_802767E0[0x44], fn_8003A398(self->f3C));
-    fn_8001019C(0xE0, 0x34, 2, &lbl_802767E0[0x44], fn_8003A1E0(self->f3C));
-    fn_8001019C(0xE0, 0x54, 2, &lbl_802767E0[0x44], fn_8003A5B4(self->f3C));
+    DrawText(0xE0, 0x12, 2, &lbl_802767E0[0x44], fn_8003A398(self->f3C));
+    DrawText(0xE0, 0x34, 2, &lbl_802767E0[0x44], fn_8003A1E0(self->f3C));
+    DrawText(0xE0, 0x54, 2, &lbl_802767E0[0x44], fn_8003A5B4(self->f3C));
 }

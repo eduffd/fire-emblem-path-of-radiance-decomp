@@ -6,12 +6,12 @@ extern void fn_800498A4(...);
 extern void fn_80049D84(...);
 extern void fn_800536B0(...);
 extern void fn_80053C30(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005F7B0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_802029C4(...);
 extern void sin(...);
 extern unsigned char lbl_802756F8[];
@@ -77,7 +77,7 @@ asm void fn_8012AF4C(...) {
     fsubs f29, f3, f4
     lfs f3, lbl_8036A468(r0)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r3, 0x40(r30)
     lis r0, 0x4330
     stw r0, 0xe0(r1)
@@ -107,7 +107,7 @@ asm void fn_8012AF4C(...) {
     fmr f2, f1
     fmr f3, f1
     fmadds f29, f0, f4, f29
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, lbl_8036A474(r0)
     addi r3, r1, 0x68
     li r4, 0x58
@@ -163,7 +163,7 @@ asm void fn_8012AF4C(...) {
     lfs f2, lbl_8036A420(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036A468(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     mr r3, r31
     stfd f0, 0xf8(r1)
@@ -182,7 +182,7 @@ asm void fn_8012AF4C(...) {
     lfs f2, lbl_8036A424(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036A468(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     mr r3, r31
     stfd f0, 0x108(r1)

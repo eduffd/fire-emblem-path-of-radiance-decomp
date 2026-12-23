@@ -37,7 +37,7 @@ extern "C" {
 extern char lbl_8026AE88[0x20];
 
 extern void fn_8006EEFC(void*, int);
-extern OtherObj* fn_8006EDD8(void*, int);
+extern OtherObj* GetEntryByIndex(void*, int);
 extern void fn_8006EBC4(void*, void*, void*, int, int);
 extern void GXInitTexObjFromEntry(void*, void*, int);
 extern void* fn_800C4638(int, const char*, int);
@@ -54,7 +54,7 @@ extern "C" void fn_8005AC88(Getters* obj) {
         return;
     }
     fn_8006EEFC(obj, obj->v8());
-    other = fn_8006EDD8(obj->field00, obj->v9());
+    other = GetEntryByIndex(obj->field00, obj->v9());
     if (other->field04 != 0) {
         obj->field40 = 1;
         fn_8006EBC4(obj->field00, &obj->field04, &obj->field24, 0, obj->v9());

@@ -7,7 +7,7 @@ extern void OSGetTime(...);
 extern void __div2i(...);
 extern void __mod2i(...);
 extern void atan(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80007340(...);
 extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
@@ -26,7 +26,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void DestroyProcInstance(...);
 extern void fn_80059500(...);
 extern void GXInitTexObjFromEntry(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_801D0480(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
@@ -260,7 +260,7 @@ L_801D06E4:
     stw r5, 0x118(r1)
     lfd f0, 0x118(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmuls f0, f22, f1
     lis r5, 0x4330
     lwz r0, 0x14c(r27)
@@ -284,7 +284,7 @@ L_801D06E4:
     stw r5, 0x140(r1)
     lfd f0, 0x140(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmuls f0, f22, f1
     lis r5, 0x4330
     lwz r0, 0x14c(r27)
@@ -308,7 +308,7 @@ L_801D06E4:
     stw r5, 0x160(r1)
     lfd f0, 0x160(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmuls f0, f22, f1
     li r3, 0xff
     fctiwz f0, f0
@@ -333,7 +333,7 @@ L_801D0830:
     stw r5, 0x158(r1)
     lfd f0, 0x158(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmuls f0, f22, f1
     lwz r3, 0x14c(r27)
     lis r5, 0x4330
@@ -358,7 +358,7 @@ L_801D0830:
     stw r5, 0x138(r1)
     lfd f0, 0x138(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmuls f0, f22, f1
     lwz r3, 0x14c(r27)
     lis r5, 0x4330
@@ -383,7 +383,7 @@ L_801D0830:
     stw r5, 0x118(r1)
     lfd f0, 0x118(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmuls f0, f22, f1
     li r3, 0xff
     fctiwz f0, f0
@@ -472,7 +472,7 @@ L_801D0A28:
     stw r4, 0x158(r1)
     lfd f0, 0x158(r1)
     fsubs f4, f0, f29
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f20, f1
     b L_801D0AD8
 L_801D0AA4:
@@ -919,7 +919,7 @@ asm void fn_801D107C(...) {
     bl Prim2DEndStateSetup
     lwz r3, 0x4(r29)
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x20(r1)
@@ -1038,7 +1038,7 @@ L_801D12E8:
     beq L_801D13D4
     lwz r3, 0x4(r29)
     lhz r4, 0x68(r31)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r5, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x40(r1)
@@ -1154,7 +1154,7 @@ L_801D149C:
     addi r0, r4, 0x2
     clrlwi r27, r0, 16
     mr r4, r27
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     mr r28, r3
     lis r3, 0x4330
     lwz r5, 0x0(r28)
@@ -1278,7 +1278,7 @@ asm void fn_801D15D4(...) {
     stw r6, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x40(r1)
     lwz r0, 0x44(r1)

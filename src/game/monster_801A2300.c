@@ -1,7 +1,7 @@
 
 extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern void fn_800C1060(...);
 extern void fn_80127C48(...);
 extern unsigned char lbl_80296FA8[];
@@ -22,7 +22,7 @@ asm void fn_801A251C(...) {
     bl fn_80127C48
     cmplwi r3, 0x0
     bne LA2550
-    bl fn_800C0658
+    bl GetEventProcInstance
     LA2550:
     lis r5, lbl_80296FA8@ha
     mr r4, r3

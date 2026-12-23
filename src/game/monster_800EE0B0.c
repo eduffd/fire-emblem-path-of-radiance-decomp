@@ -41,7 +41,7 @@ extern void fn_80048478(...);
 extern void fn_8004D5D4(...);
 extern void fn_80052B54(...);
 extern void fn_800536B0(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_80060664(...);
 extern void fn_80060BA4(...);
 extern void fn_80060F70(...);
@@ -887,7 +887,7 @@ asm void fn_800EE72C(...) {
     lfs f1, lbl_80369FA4
     lfs f2, lbl_80369FA8
     lfs f3, lbl_80369FC4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     lis r0, 0x4330
     stw r0, 0x298(r1)
@@ -1646,7 +1646,7 @@ asm void fn_800EF364(...) {
     lfs f1, lbl_80369FF4
     lfs f2, lbl_80369FF8
     lfs f3, lbl_80369FF0
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     addi r4, r1, 0x8
     li r3, 0x3

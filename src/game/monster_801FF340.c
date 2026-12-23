@@ -3,7 +3,7 @@ extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
 extern void OSGetTick(...);
 extern void cos(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_80007220(...);
 extern void Prim2DCopyColor(...);
 extern void fn_80007698(...);
@@ -19,15 +19,15 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80024B6C(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_800C428C(...);
 extern void fn_8013CD7C(...);
 extern void fn_8013CD90(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_801673D0(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801FE84C(...);
 extern unsigned char lbl_80291DA0[];
 extern unsigned char lbl_802920E0[];
@@ -118,7 +118,7 @@ asm void fn_801FF3E8(...) {
     blt LFF468
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LFF434
     lis r3, lbl_80330D68@ha
@@ -225,7 +225,7 @@ asm void fn_801FF50C(...) {
     bl fn_8013CD90
     lfs f1, lbl_8036BB58(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r3, r3, r30
     lis r0, 0x4330
     srawi r4, r3, 1
@@ -277,7 +277,7 @@ asm void fn_801FF50C(...) {
     bl fn_80007220
     mr r3, r29
     bl fn_8013CD90
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     LFF674:
     bl Prim2DBeginStateSetup
@@ -328,7 +328,7 @@ asm void fn_801FF6B8(...) {
     bctrl
     lfs f1, lbl_8036BB58(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r28, r3
     lha r4, 0x38(r29)
     srwi r0, r28, 31
@@ -596,7 +596,7 @@ asm void fn_801FF6B8(...) {
     fsubs f4, f0, f4
     bl Prim2DSetQuadRect
     li r3, 0x18
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -634,7 +634,7 @@ asm void fn_801FF6B8(...) {
     bl Prim2DSetQuadRect
     bl fn_800076EC
     li r3, 0x18
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
@@ -690,7 +690,7 @@ asm void fn_801FF6B8(...) {
     fsubs f4, f0, f4
     bl Prim2DSetQuadRect
     li r3, 0x18
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x10
     stw r0, 0x10(r1)

@@ -8,7 +8,7 @@ extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800CBF24(...);
 extern void fn_800D7254(...);
 extern void fn_800D75FC(...);
@@ -175,7 +175,7 @@ asm void fn_801CA3C8(...) {
     addi r5, r4, lbl_8027D8B0@l
     addi r4, r1, 0xb8
     addi r5, r5, 0x59
-    bl fn_800CB90C
+    bl ConcatString
     lis r4, lbl_8027D8B0@ha
     addi r3, r1, 0xa0
     addi r4, r4, lbl_8027D8B0@l
@@ -469,7 +469,7 @@ asm void fn_801CA814(...) {
     addi r5, r4, lbl_8027DAB0@l
     addi r4, r1, 0x20
     addi r5, r5, 0x1c
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x2c
     addi r4, r1, 0x14
     li r5, 0x0

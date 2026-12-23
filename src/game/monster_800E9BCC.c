@@ -10,7 +10,7 @@ extern void fn_80006298(...);
 extern void fn_800062CC(...);
 extern void fn_8000C070(...);
 extern void fn_8006EDA0(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void HeapFree(...);
 extern void fn_800C4638(...);
@@ -277,7 +277,7 @@ asm void fn_800E9CE4(...) {
     bl fn_8006EEFC
     lwz r3, 0x8(r1)
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x0(r3)
     mr r3, r29
     li r5, 0xc00
@@ -285,7 +285,7 @@ asm void fn_800E9CE4(...) {
     bl fn_800062CC
     lwz r3, 0x8(r1)
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x4(r3)
     addi r3, r29, 0xc00
     li r5, 0x200
@@ -293,7 +293,7 @@ asm void fn_800E9CE4(...) {
     bl fn_800062CC
     lwz r3, 0x8(r1)
     li r4, 0x1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x0(r3)
     addi r3, r29, 0xe00
     li r5, 0x400
@@ -301,7 +301,7 @@ asm void fn_800E9CE4(...) {
     bl fn_800062CC
     lwz r3, 0x8(r1)
     li r4, 0x2
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x0(r3)
     addi r3, r29, 0x1200
     li r5, 0x400
@@ -309,7 +309,7 @@ asm void fn_800E9CE4(...) {
     bl fn_800062CC
     lwz r3, 0x8(r1)
     li r4, 0x3
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x0(r3)
     addi r3, r29, 0x1600
     li r5, 0x400
@@ -317,7 +317,7 @@ asm void fn_800E9CE4(...) {
     bl fn_800062CC
     lwz r3, 0x8(r1)
     li r4, 0x1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x4(r3)
     addi r3, r29, 0x1a00
     li r5, 0x200

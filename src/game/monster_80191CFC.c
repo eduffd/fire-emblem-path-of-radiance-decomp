@@ -13,7 +13,7 @@ extern void fn_8013B064(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
@@ -166,7 +166,7 @@ asm void fn_80191CFC(...) {
     bl fn_80138808
     mr r3, r29
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lha r7, 0xc(r31)
     li r0, 0x138
     mr r3, r29
@@ -253,7 +253,7 @@ asm void fn_80191F2C(...) {
     beq L92048
     lwz r4, 0x58(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r4, 0x58(r31)
     li r0, 0x134
     mr r3, r31
@@ -271,7 +271,7 @@ asm void fn_80191F2C(...) {
     L92058:
     lwz r4, 0x54(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r4, 0x54(r31)
     li r0, 0x138
     mr r3, r31
@@ -648,7 +648,7 @@ asm void fn_801925A0(...) {
     lwz r31, 0x50(r30)
     mr r3, r30
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     L925e0:
     li r0, 0x1
     stb r0, 0x4c(r31)
@@ -677,7 +677,7 @@ asm void fn_801925A0(...) {
     lwz r29, 0x54(r30)
     mr r3, r30
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L9264c:
     mr r3, r31
     bl fn_8013AC54
@@ -715,7 +715,7 @@ asm void fn_801925A0(...) {
     lwz r29, 0x58(r30)
     mr r3, r30
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L926dc:
     lha r0, 0xa(r29)
     cmpwi r0, 0x134
@@ -876,7 +876,7 @@ asm void fn_801927DC(...) {
     mr r4, r30
     stb r0, 0x48(r30)
     stb r0, 0x44(r30)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x14c
     li r0, 0x30
     sth r3, 0x1c(r1)
@@ -967,7 +967,7 @@ asm void fn_801927DC(...) {
     mr r3, r31
     stb r0, 0x4c(r28)
     mr r4, r28
-    bl fn_801400F4
+    bl AddWorkValue
     lha r0, 0xa(r28)
     cmpwi r0, 0x118
     beq L92abc
@@ -1116,7 +1116,7 @@ asm void fn_801927DC(...) {
     beq L92d14
     lwz r4, 0x54(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r28
     bl fn_8013AC54
     mr r4, r3
@@ -1146,7 +1146,7 @@ asm void fn_801927DC(...) {
     beq L92d64
     lwz r4, 0x58(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r4, 0x58(r31)
     lha r0, 0xa(r4)
     cmpwi r0, 0x134

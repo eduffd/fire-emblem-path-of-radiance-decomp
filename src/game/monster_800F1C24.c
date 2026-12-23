@@ -1,5 +1,5 @@
 
-extern void fn_800067B4(...);
+extern void GetFrameCounter(...);
 extern void fn_80023068(...);
 extern void GetBMap(...);
 extern void fn_80043F9C(...);
@@ -13,7 +13,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_80202640(...);
 extern void fn_802033AC(...);
 extern void fn_80203604(...);
@@ -64,7 +64,7 @@ asm void fn_800F1C24(...) {
     addi r3, r1, 0x168
     fmr f2, f1
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, lbl_8036A034(r0)
     addi r3, r1, 0x198
     li r4, 0x58
@@ -85,13 +85,13 @@ asm void fn_800F1C24(...) {
     bl MatrixMultiply
     addi r3, r28, 0x288
     bl fn_800606BC
-    bl fn_800067B4
+    bl GetFrameCounter
     lwz r0, 0x638(r28)
     subi r3, r3, 0x1
     subf r0, r0, r3
     cntlzw r0, r0
     srwi r30, r0, 5
-    bl fn_800067B4
+    bl GetFrameCounter
     stw r3, 0x638(r28)
     lbz r0, 0x63c(r28)
     cmplwi r0, 0x0
@@ -208,7 +208,7 @@ asm void fn_800F1C24(...) {
     addi r3, r1, 0x48
     fmr f2, f1
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, lbl_8036A034(r0)
     addi r3, r1, 0x78
     li r4, 0x58

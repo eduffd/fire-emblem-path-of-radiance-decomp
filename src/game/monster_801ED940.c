@@ -1,6 +1,6 @@
 
 extern void fn_8000BCA4(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C070(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
@@ -40,7 +40,7 @@ extern void fn_800A8504(...);
 extern void fn_800C428C(...);
 extern void HeapAlloc(...);
 extern void fn_800C4384(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
 extern void GetStringData(...);
@@ -51,7 +51,7 @@ extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CB8A4(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800CBF24(...);
 extern void fn_800D5894(...);
 extern void fn_800D6374(...);
@@ -862,7 +862,7 @@ asm void fn_801EE0C8(...) {
     bl fn_801C4440
     lis r3, lbl_8029A5A0@ha
     addi r3, r3, lbl_8029A5A0@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r3, 0xbc(r31)
     bl fn_800616A0
     li r0, 0x0
@@ -903,7 +903,7 @@ asm void fn_801EE0C8(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x70
     addi r5, r5, 0x1bf
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x58
     addi r4, r1, 0x7c
     bl fn_800C9B6C
@@ -922,7 +922,7 @@ asm void fn_801EE0C8(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0x88
     addi r5, r5, 0x1c1
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x40
     addi r4, r1, 0x94
     li r5, 0x0
@@ -946,7 +946,7 @@ asm void fn_801EE0C8(...) {
     addi r5, r4, lbl_8027F26C@l
     addi r4, r1, 0xa0
     addi r5, r5, 0x1c9
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x40
     addi r4, r1, 0xac
     li r5, 0x0
@@ -1318,7 +1318,7 @@ asm void fn_801EE76C(...) {
     addi r4, r1, 0x24
     addi r5, r5, 0x1e0
     li r27, 0x1
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r29
     addi r4, r1, 0x3c
     addi r5, r1, 0x30
@@ -1347,7 +1347,7 @@ asm void fn_801EE76C(...) {
     mr r4, r29
     addi r3, r1, 0x6c
     addi r5, r1, 0x48
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x6c(r1)
     addi r3, r1, 0x48
     li r4, -0x1
@@ -1362,7 +1362,7 @@ asm void fn_801EE76C(...) {
     mr r4, r29
     addi r3, r1, 0x8c
     addi r5, r1, 0x54
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x8c(r1)
     addi r3, r1, 0x54
     li r4, -0x1
@@ -1377,7 +1377,7 @@ asm void fn_801EE76C(...) {
     mr r4, r29
     addi r3, r1, 0xac
     addi r5, r1, 0x60
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xac(r1)
     addi r3, r1, 0x60
     li r4, -0x1
@@ -1449,7 +1449,7 @@ asm void fn_801EEBC0(...) {
     bl fn_801C4440
     lis r3, lbl_8029A5A0@ha
     addi r3, r3, lbl_8029A5A0@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r3, 0xbc(r31)
     bl fn_800616A0
     li r0, 0x0

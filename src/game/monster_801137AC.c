@@ -21,7 +21,7 @@ extern void* fn_801992F8(void* arg0);
 extern void fn_800CBF24(void* arg0, void* arg1, void* arg2);
 extern void CopyStringRange(void* arg0, void* arg1, int arg2, int arg3);
 extern void fn_800C9A60(void* arg0, int arg1);
-extern void fn_800CB90C(void* arg0, void* arg1, void* arg2);
+extern void ConcatString(void* arg0, void* arg1, void* arg2);
 extern int fn_800DDAA4(void* arg0, void* arg1);
 extern void fn_801134EC(void* arg0, void* arg1, void* arg2);
 extern int fn_800DDC04(void* arg0, void* arg1);
@@ -101,7 +101,7 @@ void fn_80114124(void* mon, int arg1) {
         fn_800C9A60(&vA4, -1);
     }
 
-    fn_800CB90C(&vBC, (char*)mon + 0x154, lbl_80273DF8 + 0xFE);
+    ConcatString(&vBC, (char*)mon + 0x154, lbl_80273DF8 + 0xFE);
     result = fn_800DDAA4(*(void**)((char*)mon + 0xDC), &vBC);
     fn_800C9A60(&vBC, -1);
     if (result == 0) {

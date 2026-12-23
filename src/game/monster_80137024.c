@@ -7,7 +7,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
 extern void fn_8001CDE4(...);
 extern void fn_8001E5D0(...);
@@ -169,7 +169,7 @@ asm void fn_80137024(...) {
     li r5, 0x2
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     addi r0, r30, 0x1
     extsb r28, r0
     L371DC:
@@ -193,7 +193,7 @@ asm void fn_80137024(...) {
     li r4, 0x12
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, 0x3c(r23)
     bl fn_8003A1E0
     lis r4, lbl_802767E0@ha
@@ -204,7 +204,7 @@ asm void fn_80137024(...) {
     li r4, 0x34
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, 0x3c(r23)
     bl fn_8003A5B4
     lis r4, lbl_802767E0@ha
@@ -215,7 +215,7 @@ asm void fn_80137024(...) {
     li r4, 0x54
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lmw r23, 0x1c(r1)
     lwz r0, 0x44(r1)
     mtlr r0

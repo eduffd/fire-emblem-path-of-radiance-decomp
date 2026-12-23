@@ -6,7 +6,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 
 extern int lbl_80367140;
 extern float lbl_80368B94;
@@ -42,7 +42,7 @@ asm void fn_80009C20(...) {
     lfs f3, lbl_80368B94(r0)
     fmr f2, f30
     addi r3, r1, 0xf8
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f0, lbl_80368B9C(r0)
     addi r3, r1, 0x98
     li r4, 0x5a
@@ -127,7 +127,7 @@ asm void Prim2DSetStateTransform(...) {
     addi r3, r1, 0x38
     fmr f2, f4
     fmr f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     fmr f1, f29
     addi r3, r1, 0x8
     fmr f2, f30

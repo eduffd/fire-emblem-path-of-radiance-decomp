@@ -2,7 +2,7 @@
 extern void fn_8000C188(...);
 extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
 extern unsigned char lbl_80285710[];
@@ -102,7 +102,7 @@ asm void fn_80049238(...) {
     stw r5, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r3, 0x38(r31)
     lis r5, 0x4330
     lwz r0, 0x34(r31)
@@ -132,7 +132,7 @@ asm void fn_80049238(...) {
     lfd f0, 0x50(r1)
     stb r7, 0xc(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r3, 0x38(r31)
     lis r5, 0x4330
     lwz r0, 0x34(r31)
@@ -162,7 +162,7 @@ asm void fn_80049238(...) {
     lfd f0, 0x78(r1)
     stb r7, 0xd(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r3, 0x38(r31)
     lis r5, 0x4330
     lwz r0, 0x34(r31)
@@ -192,7 +192,7 @@ asm void fn_80049238(...) {
     lfd f0, 0xa0(r1)
     stb r7, 0xe(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     lwz r3, 0x30(r31)
     addi r30, r3, 0x14

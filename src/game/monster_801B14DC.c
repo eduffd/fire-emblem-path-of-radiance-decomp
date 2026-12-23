@@ -10,12 +10,12 @@ extern void fn_8013893C(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
 extern void StartSoundEffect(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
 extern void fn_8016758C(...);
@@ -58,7 +58,7 @@ asm void fn_801B14DC(...) {
     beq LB15C8
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LB15C8
     lwz r4, 0x48(r29)
@@ -130,7 +130,7 @@ asm void fn_801B14DC(...) {
     beq LB1730
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB1730
     lwz r8, 0x48(r29)
@@ -192,7 +192,7 @@ asm void fn_801B14DC(...) {
     beq LB17E8
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB17E8
     lwz r3, 0x48(r29)
@@ -241,7 +241,7 @@ asm void fn_801B14DC(...) {
     beq LB186C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB186C
     lwz r4, 0x48(r29)
@@ -277,7 +277,7 @@ asm void fn_801B14DC(...) {
     beq LB1924
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB1924
     lwz r4, 0x48(r29)
@@ -324,7 +324,7 @@ asm void fn_801B14DC(...) {
     beq LB1950
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LB1950
     lis r3, lbl_80330D68@ha
@@ -336,7 +336,7 @@ asm void fn_801B14DC(...) {
     beq LB1A5C
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB1A5C
     lwz r8, 0x48(r29)
@@ -430,7 +430,7 @@ asm void fn_801B1A7C(...) {
     lwz r31, 0x48(r30)
     mr r3, r30
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     LB1AB8:
     mr r3, r31
     bl fn_8013893C
@@ -528,7 +528,7 @@ asm void fn_801B1B7C(...) {
     bl fn_80133FBC
     lwz r4, 0x48(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r4, 0x48(r31)
     mr r3, r31
     li r5, 0x0

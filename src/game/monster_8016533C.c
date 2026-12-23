@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -10,13 +10,13 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
-extern void fn_80166D8C(...);
-extern void fn_8018D900(...);
+extern void IsHelpProcActive(...);
+extern void GetPaletteColor(...);
 extern void strcat(...);
 extern void strcpy(...);
 extern void strlen(...);
@@ -46,7 +46,7 @@ asm void fn_8016533C(...) {
     bl fn_800C9ABC
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L65424
     lis r3, lbl_80330D68@ha
@@ -144,7 +144,7 @@ asm void fn_8016533C(...) {
     lha r30, 0x4e(r29)
     li r4, -0x1
     lfs f1, lbl_8036A8B8(r0)
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r3, r3, r28
     extsh r0, r30
     srawi r3, r3, 1
@@ -161,7 +161,7 @@ asm void fn_8016533C(...) {
     subf r0, r5, r0
     lfs f1, lbl_8036A8B8(r0)
     extsh r28, r0
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r0, r30
     add r0, r0, r3
     subf r0, r0, r28
@@ -197,14 +197,14 @@ asm void fn_8016533C(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     lbz r3, 0x4c(r29)
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0xc
     stw r0, 0xc(r1)
     bl Prim2DCopyColor
     addi r3, r29, 0x3c
     bl GetStringData
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     L655E0:
     addi r3, r1, 0x10

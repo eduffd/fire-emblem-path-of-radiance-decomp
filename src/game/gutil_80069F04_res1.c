@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -9,7 +9,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_800102BC(...);
 extern void fn_80024398(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern unsigned char lbl_80311CA8[];
 extern float lbl_803692E0;
 extern double lbl_803692E8;
@@ -37,7 +37,7 @@ asm void fn_8006F020(...) {
     stw r7, 0xc(r11)
     stw r6, 0x1c(r10)
     stw r0, 0x10(r11)
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     addi r3, r31, 0x94
     li r5, 0x0
@@ -69,7 +69,7 @@ asm void fn_8006F09C(...) {
     stw r6, 0x8(r9)
     stw r5, 0x14(r8)
     stw r0, 0xc(r9)
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     addi r3, r31, 0x80
     li r5, 0x0
@@ -98,7 +98,7 @@ asm void fn_8006F10C(...) {
     stw r5, 0x4(r7)
     stw r4, 0xc(r6)
     stw r0, 0x8(r7)
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     addi r3, r31, 0x80
     li r5, 0x0
@@ -176,7 +176,7 @@ asm void fn_8006F170(...) {
     lwz r12, 0xc(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     lfs f1, lbl_803692E0(r0)

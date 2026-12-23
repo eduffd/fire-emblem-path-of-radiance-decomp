@@ -1,5 +1,5 @@
 
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern int lbl_80366DA4;
 extern int lbl_80367140;
 extern double lbl_80368B88;
@@ -154,7 +154,7 @@ asm void fn_80006B18(...) {
     lwz r5, 0xc(r5)
     lwz r5, 0x4(r5)
     lfs f1, 0x1c(r5)
-    bl fn_80010B78
+    bl MeasureTextWidth
     cmpwi r31, 0x1
     beq L06D80
     bge L06D5C

@@ -11,7 +11,7 @@ extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CA7F4(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800D59CC(...);
 extern void fn_800DC518(...);
 extern void fn_800DE73C(...);
@@ -1552,7 +1552,7 @@ asm void fn_800DDAE0(...) {
     stw r0, 0x14(r1)
     stw r0, 0x1c(r1)
     stw r0, 0x18(r1)
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x14
     addi r4, r1, 0x8
     li r5, 0x0

@@ -7,7 +7,7 @@ extern void fn_80005C40(...);
 extern void fn_80011010(...);
 extern void fn_801047DC(...);
 extern void fn_801049E0(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern float lbl_80368B94;
 extern float lbl_80368BB8;
 extern double lbl_80368B88;
@@ -77,7 +77,7 @@ asm void fn_80008C24(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x3c
     li r4, 0x1e
     li r5, 0x1

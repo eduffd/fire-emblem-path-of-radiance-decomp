@@ -10,7 +10,7 @@ extern void VIConfigure(...);
 extern void VIGetTvFormat(...);
 extern void VIInit(...);
 extern void fn_80007340(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
@@ -21,7 +21,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
 extern void fn_8005BA10(...);
 extern void fn_8005C8B4(...);
@@ -675,7 +675,7 @@ asm void fn_801C85E0(...) {
     stw r27, 0x120(r1)
     lfd f0, 0x120(r1)
     fsubs f6, f0, f31
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     add r24, r24, r30
     addi r25, r25, 0x1
@@ -703,7 +703,7 @@ asm void fn_801C85E0(...) {
     li r3, 0xc8
     li r5, 0x10
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b LC8944
     LC8924:
     bge LC8944
@@ -713,7 +713,7 @@ asm void fn_801C85E0(...) {
     li r3, 0xc8
     li r5, 0x10
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LC8944:
     lbz r25, lbl_803682B0(r0)
     li r5, 0x1
@@ -825,7 +825,7 @@ asm void fn_801C85E0(...) {
     stw r27, 0xf8(r1)
     lfd f0, 0xf8(r1)
     fsubs f6, f0, f31
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     add r24, r24, r30
     addi r23, r23, 0x1
@@ -853,7 +853,7 @@ asm void fn_801C85E0(...) {
     li r3, 0xc8
     li r5, 0x10
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b LC8B8C
     LC8B6C:
     bge LC8B8C
@@ -863,7 +863,7 @@ asm void fn_801C85E0(...) {
     li r3, 0xc8
     li r5, 0x10
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LC8B8C:
     lbz r5, lbl_80366E9C(r0)
     li r3, 0x1
@@ -976,7 +976,7 @@ asm void fn_801C85E0(...) {
     stw r29, 0xf8(r1)
     lfd f0, 0xf8(r1)
     fsubs f6, f0, f31
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     add r24, r24, r26
     addi r23, r23, 0x1
@@ -1004,7 +1004,7 @@ asm void fn_801C85E0(...) {
     li r3, 0xc8
     li r5, 0x10
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b LC8DD8
     LC8DB8:
     bge LC8DD8
@@ -1014,7 +1014,7 @@ asm void fn_801C85E0(...) {
     li r3, 0xc8
     li r5, 0x10
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     LC8DD8:
     lwz r3, 0x38(r31)
     li r4, 0x10

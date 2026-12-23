@@ -2,7 +2,7 @@
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void fn_80017C1C(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_80059F78(...);
 extern void fn_8005A028(...);
 extern unsigned char lbl_80268324[];
@@ -161,7 +161,7 @@ asm void fn_80017998(...) {
     stw r3, 0x18(r1)
     lfd f0, 0x18(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     b L17BE0
     L17A70:
     lwz r3, 0x38(r31)

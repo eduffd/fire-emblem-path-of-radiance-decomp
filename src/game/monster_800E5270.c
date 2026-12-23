@@ -7,7 +7,7 @@ extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
 extern void CopyStringRange(void* arg0, void* arg1, int arg2, int arg3);
 extern int fn_800C9400(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern void SetString(void* arg0, void* arg1, int arg2);
-extern void fn_800C8DCC(void* arg0, void* arg1, void* arg2);
+extern void FindTableRecord(void* arg0, void* arg1, void* arg2);
 extern unsigned char fn_800C8F48(void* arg0);
 extern void* fn_800C91EC(void* arg0, void* arg1, void* arg2);
 extern void fn_800C9120(void* arg0, int arg1);
@@ -155,15 +155,15 @@ void fn_800E5418(M* arg0, void* arg1) {
     s60.field4 = 0;
     do {
         fn_800C9ABC(&s48, fmt + 0xb, &t10);
-        fn_800C8DCC(bb8, reader, &s48);
+        FindTableRecord(bb8, reader, &s48);
         SetString(&s6c, pc, strlen(pc));
         fn_800C9A60(&s48, -1);
         fn_800C9ABC(&s3c, fmt + 0x10, &tC);
-        fn_800C8DCC(b98, reader, &s3c);
+        FindTableRecord(b98, reader, &s3c);
         SetString(&s60, pb, strlen(pb));
         fn_800C9A60(&s3c, -1);
         fn_800C9ABC(&s30, fmt + 0x17, &t8);
-        fn_800C8DCC(b78, reader, &s30);
+        FindTableRecord(b78, reader, &s30);
         t78 = *(int*)&b78[0];
         fn_800C9A60(&s30, -1);
         fn_800C9B6C(&s24, &s6c);

@@ -4,14 +4,14 @@ extern void fn_80041254(...);
 extern void fn_80041514(...);
 extern void fn_800C428C(...);
 extern void HeapAlloc(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800DF724(...);
 extern void fn_800DF7A0(...);
 extern void fn_800DFAE0(...);
@@ -86,7 +86,7 @@ asm void fn_80165BAC(...) {
     mr r4, r31
     addi r3, r1, 0x24
     addi r5, r1, 0xc
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r31, r1, 0x24
     mr r3, r31
     bl strlen
@@ -179,7 +179,7 @@ asm void fn_80165C84(...) {
     addi r3, r1, 0x2c
     addi r5, r5, 0x5
     li r28, 0x1
-    bl fn_800CB90C
+    bl ConcatString
     mr r3, r30
     addi r4, r1, 0x2c
     addi r5, r1, 0x20
@@ -208,7 +208,7 @@ asm void fn_80165C84(...) {
     mr r4, r30
     addi r3, r1, 0x74
     addi r5, r1, 0x38
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x74(r1)
     addi r3, r1, 0x38
     li r4, -0x1
@@ -223,7 +223,7 @@ asm void fn_80165C84(...) {
     mr r4, r30
     addi r3, r1, 0x94
     addi r5, r1, 0x44
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x94(r1)
     addi r3, r1, 0x44
     li r4, -0x1
@@ -238,7 +238,7 @@ asm void fn_80165C84(...) {
     mr r4, r30
     addi r3, r1, 0xb4
     addi r5, r1, 0x50
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xb4(r1)
     addi r3, r1, 0x50
     li r4, -0x1

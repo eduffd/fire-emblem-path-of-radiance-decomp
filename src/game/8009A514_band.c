@@ -11,7 +11,7 @@ struct S {
 extern unsigned char lbl_80289EB8[];
 extern void* FindProcInstance(void*);
 extern void fn_8000C070(void*, int);
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern void fn_8000CAF0(void*, int);
 extern const float lbl_803697E0;
 extern const float lbl_803697E4;
@@ -49,7 +49,7 @@ void fn_8009A5BC(void) {
 }
 
 void fn_8009A5F4(void) {
-    fn_8000BF00(&lbl_80289EB8);
+    DestroyProcInstances(&lbl_80289EB8);
 }
 
 void fn_8009A61C(void* arg0) {

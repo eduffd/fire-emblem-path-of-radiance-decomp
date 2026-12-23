@@ -4,9 +4,9 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800A8A88(...);
 extern void fn_800C3E54(...);
 extern void fn_8015BA88(...);
@@ -75,7 +75,7 @@ L7882C:
     lfs f1, lbl_8036AB6C(r0)
     subf r0, r5, r0
     extsh r30, r0
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r0, r3, r30
     lfs f1, lbl_8036AB6C(r0)
     srawi r0, r0, 1
@@ -89,7 +89,7 @@ L7882C:
     extsh r4, r0
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -131,7 +131,7 @@ asm void fn_801788A0(...) {
     mr r4, r30
     li r5, 0xf
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_803200AC@ha
     addi r3, r3, lbl_803200AC@l
     bl fn_800C3E54
@@ -146,7 +146,7 @@ asm void fn_801788A0(...) {
     extsh r3, r0
     li r8, 0xc8
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_80278080@ha
     addi r3, r3, lbl_80278080@l
     addi r3, r3, 0x63e
@@ -157,7 +157,7 @@ asm void fn_801788A0(...) {
     li r5, 0xf
     extsh r3, r0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)

@@ -10,6 +10,6 @@ void fn_8006EDA0(void* arg0) {
     *(void**)arg0 = 0;
 }
 
-void* fn_8006EDD8(void* arg0, int arg1) {
+void* GetEntryByIndex(void* arg0, int arg1) {
     return (void*)(*(int*)((char*)arg0 + 8) + arg1 * 8);
 }

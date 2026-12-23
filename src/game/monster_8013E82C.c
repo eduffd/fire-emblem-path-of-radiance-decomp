@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetPosition(...);
@@ -13,7 +13,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800C428C(...);
 extern void fn_80136F2C(...);
 extern void fn_8013F748(...);
@@ -212,7 +212,7 @@ asm void fn_8013E9BC(...) {
     lfs f1, lbl_8036A6F0(r0)
     mr r3, r31
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r9, r3
     lha r7, 0x12(r28)
     lha r3, 0x16(r28)
@@ -271,7 +271,7 @@ asm void fn_8013E9BC(...) {
     stw r0, 0x8(r1)
     bl Prim2DCopyColor
     mr r3, r31
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     bl fn_80009B98

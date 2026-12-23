@@ -6,7 +6,7 @@ extern const float lbl_8036908C;
 extern const float lbl_803690C4;
 extern const float lbl_803690C8;
 
-extern float fn_80059F64(float, float, float, float);
+extern float LinearInterpolate(float, float, float, float);
 extern void Prim2DSetStateTransform(float, float, float, float);
 extern void fn_8005F7B0(void*, unsigned char);
 extern void fn_8005F7E0(void*, unsigned char, unsigned char, unsigned char);
@@ -89,7 +89,7 @@ void fn_80053F68(void* arg) {
     if (b > 0) {
         b = b - 1;
         *(signed char*)((char*)*(void**)((char*)arg + 0x30) + 3) = b;
-        n = (int)fn_80059F64(lbl_80369084, lbl_803690C4, lbl_803690C8, (float)*(signed char*)((char*)*(void**)((char*)arg + 0x30) + 3));
+        n = (int)LinearInterpolate(lbl_80369084, lbl_803690C4, lbl_803690C8, (float)*(signed char*)((char*)*(void**)((char*)arg + 0x30) + 3));
         if (n == 0) {
             fn_8000C188(arg);
         }

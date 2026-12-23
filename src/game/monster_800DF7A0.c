@@ -1,5 +1,5 @@
 
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void SetString(...);
@@ -61,7 +61,7 @@ asm void fn_800DF7A0(...) {
     mr r4, r30
     addi r3, r1, 0xcc
     addi r5, r1, 0x3c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0xcc
     mr r3, r28
     bl strlen
@@ -81,7 +81,7 @@ asm void fn_800DF7A0(...) {
     mr r4, r30
     addi r3, r1, 0xac
     addi r5, r1, 0x30
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0xac
     mr r3, r28
     bl strlen
@@ -101,7 +101,7 @@ asm void fn_800DF7A0(...) {
     mr r4, r30
     addi r3, r1, 0x8c
     addi r5, r1, 0x24
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0x8c
     mr r3, r28
     bl strlen
@@ -121,7 +121,7 @@ asm void fn_800DF7A0(...) {
     mr r4, r30
     addi r3, r1, 0x6c
     addi r5, r1, 0x18
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r28, 0x6c(r1)
     addi r3, r1, 0x18
     li r4, -0x1

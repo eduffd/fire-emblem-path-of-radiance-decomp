@@ -5,7 +5,7 @@
    sdata2 ACE0 < AD10), closing the row-1674 wall. */
 
 extern void fn_8000C188(void*);
-extern float fn_80059F64(float, float, float, float);
+extern float LinearInterpolate(float, float, float, float);
 extern void fn_8005F7B0(void*, int);
 
 extern const float lbl_8036ACF8; /* 1.0f */
@@ -31,6 +31,6 @@ void fn_80188EF4(struct e8* arg0) {
     }
     dest = (char*)arg0->f30 + 0x1c;
     fn_8005F7B0(dest,
-                (unsigned char)fn_80059F64((float)arg0->f50, (float)arg0->f51,
+                (unsigned char)LinearInterpolate((float)arg0->f50, (float)arg0->f51,
                                            arg0->f38, arg0->f3c));
 }

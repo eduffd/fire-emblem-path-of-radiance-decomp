@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetStateTransform(...);
@@ -12,7 +12,7 @@ extern void fn_8008BE84(...);
 extern void fn_8008BF68(...);
 extern void fn_8008D510(...);
 extern void fn_80093DA8(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern unsigned char lbl_80312ACC[];
 extern unsigned char lbl_80330D68[];
 extern int lbl_8036C480;
@@ -86,7 +86,7 @@ asm void fn_800ACD18(...) {
     lfs f1, lbl_80369C38(r0)
     li r3, 0x5
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     bl Prim2DBeginStateSetup
     lfs f1, lbl_80369C3C(r0)
     lfs f2, lbl_80369C40(r0)
@@ -288,7 +288,7 @@ asm void fn_800ACD18(...) {
     bl Prim2DEndStateSetup
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi r0, r3, 24
     lha r3, 0x38(r31)
     cntlzw r0, r0

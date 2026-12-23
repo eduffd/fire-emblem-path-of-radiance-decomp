@@ -1,6 +1,6 @@
 
 extern void fn_80006220(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_800072B0(...);
 extern void Prim2DCompleteQuad(...);
@@ -15,7 +15,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800EB884(...);
 extern unsigned char lbl_8026E470[];
 extern unsigned char lbl_802832E0[];
@@ -167,7 +167,7 @@ asm void fn_800A9728(...) {
     li r3, 0x160
     li r4, 0x0
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_802832E0@ha
     lis r5, lbl_8026E470@ha
     addi r4, r3, lbl_802832E0@l
@@ -178,7 +178,7 @@ asm void fn_800A9728(...) {
     li r4, 0x18
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     mtlr r0
@@ -387,7 +387,7 @@ asm void fn_800A9B38(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_80369C24(r0)
     bl fn_8000727C
     bl Prim2DIncrementPrimCount

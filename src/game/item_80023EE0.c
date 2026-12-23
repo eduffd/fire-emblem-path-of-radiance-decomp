@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
 extern void Prim2DSetPosition(...);
@@ -315,7 +315,7 @@ asm void fn_80024214(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_80368DBC(r0)
     bl fn_8000727C
     lbz r0, 0x38(r31)
@@ -345,7 +345,7 @@ asm void fn_80024214(...) {
     blr
 }
 
-asm void fn_80024364(...) {
+asm void MenuItemCallVtableSlot20(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0

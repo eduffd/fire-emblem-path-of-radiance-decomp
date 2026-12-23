@@ -2,7 +2,7 @@
 extern void* lbl_80367140;
 extern char lbl_80366DA4;
 
-int fn_80010B78(char* str, int a, float f);
+int MeasureTextWidth(char* str, int a, float f);
 
 void fn_80006B18(int p1, int p2, int mode, unsigned char pad, int value) {
     char buf[16];
@@ -60,7 +60,7 @@ tail:
     g = lbl_80367140;
     s = *(char**)(g + 0xC);
     off = p1;
-    ret = fn_80010B78(buf, -1, *(float*)(*(char**)(s + 0x4) + 0x1C));
+    ret = MeasureTextWidth(buf, -1, *(float*)(*(char**)(s + 0x4) + 0x1C));
     switch (mode) {
     case 0:
         off = p1 - ret;

@@ -1680,7 +1680,7 @@ game/autoproc_80059A4C.c:
 game/autoproc_80059EB8.c:
 	.text       start:0x8005A078 end:0x8005A124
 
-game/fn_80059F64.c:
+game/linear_interpolate.c:
 	.text       start:0x8005A124 end:0x8005A138
 
 game/fn_80059F78.c:

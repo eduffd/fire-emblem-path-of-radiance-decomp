@@ -9,17 +9,17 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8006EDA0(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void fn_800C428C(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800CBF24(...);
 extern void fn_800DF724(...);
 extern void fn_800DF7A0(...);
@@ -740,7 +740,7 @@ asm void fn_800E3838(...) {
     mr r4, r31
     addi r3, r1, 0x144
     addi r5, r1, 0x80
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x144
     mr r3, r29
     bl strlen
@@ -760,7 +760,7 @@ asm void fn_800E3838(...) {
     mr r4, r31
     addi r3, r1, 0x124
     addi r5, r1, 0x74
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x124(r1)
     addi r3, r1, 0x74
     li r4, -0x1
@@ -775,7 +775,7 @@ asm void fn_800E3838(...) {
     mr r4, r31
     addi r3, r1, 0x104
     addi r5, r1, 0x68
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x108(r1)
     addi r3, r1, 0x68
     li r4, -0x1
@@ -790,7 +790,7 @@ asm void fn_800E3838(...) {
     mr r4, r31
     addi r3, r1, 0xe4
     addi r5, r1, 0x5c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xe4(r1)
     addi r3, r1, 0x5c
     li r4, -0x1
@@ -805,7 +805,7 @@ asm void fn_800E3838(...) {
     mr r4, r31
     addi r3, r1, 0xc4
     addi r5, r1, 0x50
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xc8(r1)
     addi r3, r1, 0x50
     li r4, -0x1
@@ -820,7 +820,7 @@ asm void fn_800E3838(...) {
     mr r4, r31
     addi r3, r1, 0xa4
     addi r5, r1, 0x44
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r29, 0xa4(r1)
     addi r3, r1, 0x44
     li r4, -0x1
@@ -836,7 +836,7 @@ asm void fn_800E3838(...) {
     addi r5, r4, lbl_80271DF8@l
     addi r4, r1, 0x38
     addi r5, r5, 0x26
-    bl fn_800CB90C
+    bl ConcatString
     addi r3, r1, 0x8c
     addi r4, r1, 0x2c
     li r5, 0x0
@@ -861,7 +861,7 @@ asm void fn_800E3838(...) {
     cmplwi r3, 0x0
     beq Le3abc
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x0(r3)
     lhz r0, 0x2(r4)
     stw r0, 0x4c(r30)
@@ -1157,7 +1157,7 @@ asm void fn_800E3DEC(...) {
     mr r4, r31
     addi r3, r1, 0x18
     addi r5, r1, 0xc
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r31, r1, 0x18
     mr r3, r31
     bl strlen

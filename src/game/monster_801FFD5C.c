@@ -7,7 +7,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern unsigned char lbl_80282008[];
 extern int lbl_80368440;
 extern float lbl_8036BBB8;
@@ -62,7 +62,7 @@ asm void fn_801FFDA8(...) {
     li r4, 0x40
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r4, lbl_80282008@ha
     li r3, 0x40
     addi r5, r4, lbl_80282008@l
@@ -70,7 +70,7 @@ asm void fn_801FFDA8(...) {
     addi r6, r5, 0x58
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

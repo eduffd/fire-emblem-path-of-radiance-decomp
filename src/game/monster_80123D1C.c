@@ -28,7 +28,7 @@ extern void GXSetTexCoordGen2(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
-extern void fn_800067B4(...);
+extern void GetFrameCounter(...);
 extern void fn_80007340(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
@@ -44,7 +44,7 @@ extern void fn_800233D0(...);
 extern void GetBMap(...);
 extern void fn_800462FC(...);
 extern void fn_80046360(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void GXProjectPoint(...);
 extern void fn_80066D00(...);
 extern void fn_80067708(...);
@@ -73,7 +73,7 @@ extern void fn_80147B9C(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
 extern void fn_802031CC(...);
@@ -147,7 +147,7 @@ asm void fn_80123D1C(...) {
     lwz r3, 0x58(r3)
     li r5, 0x8
     bl GXInitTexObjFromEntry
-    bl fn_800067B4
+    bl GetFrameCounter
     lbz r4, 0x4e(r26)
     lis r0, 0x4330
     lbz r27, 0x4f(r26)
@@ -172,7 +172,7 @@ asm void fn_80123D1C(...) {
     stw r0, 0x198(r1)
     lfd f0, 0x198(r1)
     fsubs f3, f0, f3
-    bl fn_802025C0
+    bl BuildScaleMatrix
     bl GetBMap
     addi r4, r1, 0x158
     addi r3, r3, 0x70
@@ -186,7 +186,7 @@ asm void fn_80123D1C(...) {
     addi r3, r1, 0xf8
     lfs f2, lbl_8036A314(r0)
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, lbl_8036A30C(r0)
     addi r3, r1, 0xc8
     lfs f2, lbl_8036A318(r0)
@@ -491,7 +491,7 @@ asm void fn_80123D1C(...) {
     addi r3, r1, 0xf8
     lfs f2, lbl_8036A314(r0)
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     li r3, 0x6
     li r4, 0x0
     bl GXSetLineWidth
@@ -615,7 +615,7 @@ asm void fn_80124424(...) {
     addi r0, r3, 0x10
     slwi r30, r4, 8
     slwi r31, r0, 8
-    bl fn_800067B4
+    bl GetFrameCounter
     lhz r4, 0x54(r27)
     clrlwi r3, r3, 29
     lbz r0, 0x4d(r27)
@@ -743,7 +743,7 @@ asm void fn_80124424(...) {
     stb r0, 0x4c(r27)
     b L246e0
     L24638:
-    bl fn_800067B4
+    bl GetFrameCounter
     clrlwi. r0, r3, 30
     bne L246e0
     lbz r0, 0x52(r27)
@@ -1009,7 +1009,7 @@ asm void fn_8012497C(...) {
     fdivs f4, f1, f0
     lfs f1, lbl_8036A30C(r0)
     lfs f3, lbl_8036A308(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     lfs f2, lbl_8036A33C(r0)
     lfs f0, lbl_8036A340(r0)
     fsubs f1, f2, f1
@@ -1202,7 +1202,7 @@ asm void fn_8012497C(...) {
     stw r5, 0x70(r1)
     lfd f0, 0x70(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x78(r1)
     lwz r0, 0x7c(r1)
@@ -1229,7 +1229,7 @@ asm void fn_8012497C(...) {
     stw r5, 0x68(r1)
     lfd f0, 0x68(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x60(r1)
     lwz r0, 0x64(r1)
@@ -2199,7 +2199,7 @@ asm void fn_80125AE0(...) {
     lfs f2, lbl_8036A39C(r0)
     lfs f3, lbl_8036A398(r0)
     lfs f4, 0x4c(r31)
-    bl fn_80059F64
+    bl LinearInterpolate
     bl sin
     frsp f3, f1
     lfd f1, lbl_8036A3A0(r0)

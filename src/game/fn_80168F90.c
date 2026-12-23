@@ -21,7 +21,7 @@ extern void fn_8000C070(void* arg0, int arg1);
 extern void* HeapAlloc(int arg0);
 extern void* fn_80169104(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern void fn_8013B064(void* arg0, void* arg1);
-extern void fn_801400F4(void* arg0, void* arg1);
+extern void AddWorkValue(void* arg0, void* arg1);
 
 void fn_80168F90(void* arg) {
     void* r29;
@@ -48,6 +48,6 @@ void fn_80168F90(void* arg) {
             fn_8013B064(r29, r30);
             r30 = *(void**)((char*)r30 + 0x184);
         }
-        fn_801400F4(arg, r29);
+        AddWorkValue(arg, r29);
     }
 }

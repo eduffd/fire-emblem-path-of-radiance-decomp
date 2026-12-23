@@ -22,7 +22,7 @@ extern void* HeapAlloc(int size);
 extern void* fn_801053CC(void* a);
 extern void* fn_80105284(void* obj, void* arg1, int arg2);
 extern void fn_8006EEFC(void* arg0, void* arg1);
-extern void* fn_8006EDD8(void* arg0, int arg1);
+extern void* GetEntryByIndex(void* arg0, int arg1);
 
 int fn_80011010(int arg0) {
     int i;
@@ -129,7 +129,7 @@ int fn_8001131C(void* arg0) {
         lwz r12, 0(r3)
         lwz method, 0x24(r12)
     }
-    q = fn_8006EDD8(((TwoPtr*)arg0)->field04, method(arg0));
+    q = GetEntryByIndex(((TwoPtr*)arg0)->field04, method(arg0));
     return *(unsigned short*)*(void**)q;
 }
 
@@ -141,6 +141,6 @@ int fn_80011368(void* arg0) {
         lwz r12, 0(r3)
         lwz method, 0x24(r12)
     }
-    q = fn_8006EDD8(((TwoPtr*)arg0)->field04, method(arg0));
+    q = GetEntryByIndex(((TwoPtr*)arg0)->field04, method(arg0));
     return *(unsigned short*)((char*)(*(void**)q) + 2);
 }

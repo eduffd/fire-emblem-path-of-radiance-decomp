@@ -5,7 +5,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
 extern void fn_8000CAF0(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_801090C0(...);
 extern void fn_80109180(...);
 extern void fn_80109C80(...);
@@ -261,7 +261,7 @@ asm void fn_801271B0(...) {
     addi r6, r5, 0x4f5
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, lbl_80367240(r0)
     lwz r0, 0x4(r3)
     cmplwi r0, 0x160

@@ -1,6 +1,6 @@
 
 extern void fn_8000C188(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern float lbl_8036AC2C;
 extern float lbl_8036AC30;
 extern float lbl_8036AC84;
@@ -27,7 +27,7 @@ asm void fn_8017F744(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)

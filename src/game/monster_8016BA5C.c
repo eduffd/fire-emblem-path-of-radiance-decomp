@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000C070(...);
 extern void fn_8003A114(...);
 extern void fn_8007B990(...);
@@ -339,7 +339,7 @@ asm void fn_8016BBB8(...) {
     stw r0, 0x14(r1)
     lfd f0, 0x10(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lis r0, 0x4330
     stw r0, 0x18(r1)
@@ -357,7 +357,7 @@ asm void fn_8016BBB8(...) {
     stw r0, 0x1c(r1)
     lfd f0, 0x18(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x5c(r31)
     lha r0, 0x36(r31)
     cmpwi r0, 0x0
@@ -382,7 +382,7 @@ asm void fn_8016BBB8(...) {
     stw r0, 0x1c(r1)
     lfd f0, 0x18(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lis r0, 0x4330
     stw r0, 0x8(r1)
@@ -400,7 +400,7 @@ asm void fn_8016BBB8(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f3, f0, f3
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x5c(r31)
     lha r0, 0x36(r31)
     cmpwi r0, 0x0

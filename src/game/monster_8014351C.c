@@ -1,6 +1,6 @@
 
 extern void Prim2DCopyColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void fn_80007870(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
@@ -13,7 +13,7 @@ extern void fn_80037BBC(...);
 extern void fn_800C428C(...);
 extern void fn_8013F2A4(...);
 extern void fn_8013F748(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_801403F0(...);
 extern void fn_80144610(...);
 extern void fn_80144B60(...);
@@ -835,7 +835,7 @@ asm void fn_80143F64(...) {
     L43fcc:
     mr r3, r31
     mr r4, r28
-    bl fn_801400F4
+    bl AddWorkValue
     stw r29, 0x44(r31)
     stw r30, 0x48(r31)
     L43fe0:
@@ -1204,7 +1204,7 @@ asm void fn_8014433C(...) {
     stw r4, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f2, f0, f2
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     extsh r3, r30
     lis r0, 0x4330
     xoris r3, r3, 0x8000

@@ -21,7 +21,7 @@ extern void fn_8000C070(...);
 extern void FindProcInstance(...);
 extern void fn_8000CAF0(...);
 extern void GetBMap(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_8005F788(...);
 extern void fn_8005FA14(...);
@@ -545,7 +545,7 @@ asm void fn_801C65E0(...) {
     lfs f2, lbl_8036B45C(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036B460(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0xd0(r1)
     lwz r31, 0xd4(r1)
@@ -745,14 +745,14 @@ asm void fn_801C6978(...) {
     lfs f2, lbl_8036B424(r0)
     lfs f3, lbl_8036B434(r0)
     fmr f4, f31
-    bl fn_80059F64
+    bl LinearInterpolate
     fneg f0, f1
     lfs f1, 0x10(r29)
     fmr f4, f31
     lfs f2, lbl_8036B424(r0)
     lfs f3, lbl_8036B434(r0)
     stfs f0, 0x8(r1)
-    bl fn_80059F64
+    bl LinearInterpolate
     fneg f0, f1
     lwz r4, 0x0(r29)
     lfs f1, 0x8(r1)

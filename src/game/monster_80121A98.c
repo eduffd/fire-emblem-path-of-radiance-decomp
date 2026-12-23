@@ -1,6 +1,6 @@
 
 extern void GXSetScissor(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetColor(...);
 extern void fn_80007790(...);
@@ -18,7 +18,7 @@ extern void fn_80057020(...);
 extern void fn_80057860(...);
 extern void fn_8007C378(...);
 extern void fn_80121D30(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void sprintf(...);
 extern void strrchr(...);
 extern unsigned char lbl_80274D20[];
@@ -139,7 +139,7 @@ asm void fn_80121A98(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     li r3, 0xd
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -156,7 +156,7 @@ asm void fn_80121A98(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0xc
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     b L21CCC
     L21C78:
@@ -180,7 +180,7 @@ asm void fn_80121A98(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     mr r3, r28
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     L21CCC:
     addi r29, r29, 0x1

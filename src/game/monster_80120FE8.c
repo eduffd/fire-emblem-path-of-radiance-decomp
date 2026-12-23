@@ -1,8 +1,8 @@
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetPosition(...);
@@ -17,10 +17,10 @@ extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000CAF0(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8007C378(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void strcpy(...);
 extern unsigned char lbl_80290200[];
 extern short lbl_80367A58;
@@ -84,7 +84,7 @@ asm void fn_80120FE8(...) {
     lfs f1, lbl_8036A268(r0)
     li r4, -0x1
     sth r30, 0x4a(r31)
-    bl fn_80010B78
+    bl MeasureTextWidth
     stb r3, 0x51(r31)
     L210AC:
     lwz r0, 0x24(r1)
@@ -146,7 +146,7 @@ asm void fn_801210CC(...) {
     stw r6, 0x48(r1)
     lfd f0, 0x48(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x50(r1)
     lwz r0, 0x54(r1)
@@ -235,13 +235,13 @@ asm void fn_801210CC(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
     bl Prim2DCopyColor
     addi r3, r31, 0x30
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     li r3, 0xff

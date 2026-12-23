@@ -37,7 +37,7 @@ extern void fn_8013FED0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
 extern void fn_80140258(...);
@@ -66,7 +66,7 @@ extern void fn_80179800(...);
 extern void fn_80179DEC(...);
 extern void fn_80179F8C(...);
 extern void fn_80184C7C(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801EAA88(...);
 
 extern unsigned int strlen(...);
@@ -206,7 +206,7 @@ asm void fn_80174208(...) {
     lwz r30, 0x54(r31)
     mr r3, r31
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L801742DC:
     lha r0, 0xa(r30)
     cmpwi r0, 0x138
@@ -230,7 +230,7 @@ asm void fn_80174208(...) {
     lwz r29, 0x58(r31)
     mr r3, r31
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L80174334:
     lha r0, 0xa(r29)
     cmpwi r0, 0x138
@@ -647,7 +647,7 @@ asm void fn_801743B4(...) {
     bctrl
     lwz r4, 0x54(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x48
     bl HeapAlloc
     mr. r0, r3
@@ -687,7 +687,7 @@ asm void fn_801743B4(...) {
     L80174978:
     lwz r4, 0x54(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)
     mtlr r0
@@ -1239,7 +1239,7 @@ asm void fn_80175124(...) {
     lwz r31, 0x40(r30)
     mr r3, r30
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     L80175164:
     lha r0, 0xc(r31)
     cmpwi r0, 0x10
@@ -1301,7 +1301,7 @@ asm void fn_80175124(...) {
     lwz r29, 0x50(r30)
     mr r3, r30
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L8017524C:
     lha r0, 0xa(r29)
     cmpwi r0, 0x138
@@ -1419,7 +1419,7 @@ asm void fn_801752EC(...) {
     mr r3, r31
     stb r0, 0x48(r4)
     lwz r4, 0x50(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x12c
     bl HeapAlloc
     mr. r0, r3
@@ -2320,7 +2320,7 @@ asm void fn_80176024(...) {
     lwz r30, 0x40(r31)
     mr r3, r31
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L80176064:
     lha r0, 0xc(r30)
     cmpwi r0, 0x10
@@ -2350,7 +2350,7 @@ asm void fn_80176024(...) {
     lwz r29, 0x44(r31)
     mr r3, r31
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L801760D4:
     lis r4, 0x1
     mr r3, r29
@@ -2382,7 +2382,7 @@ asm void fn_80176024(...) {
     lwz r29, 0x48(r31)
     mr r3, r31
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L8017614C:
     mr r3, r29
     bl fn_8013893C
@@ -2403,7 +2403,7 @@ asm void fn_80176024(...) {
     lwz r29, 0x4c(r31)
     mr r3, r31
     mr r4, r29
-    bl fn_801400F4
+    bl AddWorkValue
     L80176198:
     li r3, 0x0
     li r0, 0x1
@@ -2510,7 +2510,7 @@ asm void fn_801761F8(...) {
     bne L801762EC
     lwz r4, 0x40(r30)
     mr r3, r30
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x7c
     bl HeapAlloc
     mr. r0, r3
@@ -2548,7 +2548,7 @@ asm void fn_801761F8(...) {
     mr r3, r30
     stb r0, 0x48(r4)
     lwz r4, 0x4c(r30)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x50
     bl HeapAlloc
     mr. r31, r3
@@ -2627,7 +2627,7 @@ asm void fn_801761F8(...) {
     lwz r0, 0x34(r4)
     ori r0, r0, 0x10
     stw r0, 0x34(r4)
-    bl fn_8018D900
+    bl GetPaletteColor
     lbz r5, 0x0(r3)
     addi r0, r1, 0x8
     stb r5, 0x8(r1)
@@ -2656,7 +2656,7 @@ asm void fn_801761F8(...) {
     addi r0, r5, 0x2bb
     stw r0, 0x40(r4)
     lwz r4, 0x48(r30)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x54
     bl HeapAlloc
     mr. r31, r3
@@ -2743,7 +2743,7 @@ asm void fn_801761F8(...) {
     bl fn_80138808
     lwz r4, 0x44(r30)
     mr r3, r30
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r4, 0x40(r30)
     mr r3, r30
     bl fn_8013FF00
@@ -2848,7 +2848,7 @@ asm void fn_801766C0(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lis r3, lbl_802EF4C8@ha
     li r0, 0x0
     addi r3, r3, lbl_802EF4C8@l

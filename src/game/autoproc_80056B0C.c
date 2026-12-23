@@ -2,7 +2,7 @@
 extern void fn_800072B0(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -16,7 +16,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DrawFormattedText(...);
 extern void fn_80010770(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80057AE0(...);
 
 extern int lbl_803690D8;
@@ -342,7 +342,7 @@ asm void fn_80056B0C(...) {
     lwz r3, 0x14(r31)
     li r4, -0x1
     lfs f1, lbl_8036912C(r0)
-    bl fn_80010B78
+    bl MeasureTextWidth
     mr r30, r3
     lwz r3, 0x14(r31)
     lfs f1, lbl_8036912C(r0)
@@ -436,7 +436,7 @@ asm void fn_80057020(...) {
     lfs f6, lbl_8036914C(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
@@ -482,7 +482,7 @@ asm void fn_80057020(...) {
     lfs f5, lbl_80369148(r0)
     lfd f0, 0x28(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
@@ -522,7 +522,7 @@ asm void fn_80057020(...) {
     lfs f6, lbl_8036914C(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     lwz r3, 0x1c(r26)
@@ -584,7 +584,7 @@ asm void fn_80057020(...) {
     fmr f4, f1
     lfs f5, lbl_80369148(r0)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     b L57540
@@ -624,7 +624,7 @@ asm void fn_80057020(...) {
     lfs f6, lbl_8036914C(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
@@ -669,7 +669,7 @@ asm void fn_80057020(...) {
     lfs f5, lbl_80369148(r0)
     lfd f0, 0x18(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
@@ -708,7 +708,7 @@ asm void fn_80057020(...) {
     lfs f6, lbl_8036914C(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     L57540:

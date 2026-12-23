@@ -2,7 +2,7 @@
 
 extern void OSGetTick(...);
 extern void cos(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80006B18(...);
 extern void fn_80007220(...);
 extern void fn_80007538(...);
@@ -25,9 +25,9 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80037818(...);
 extern void fn_8003863C(...);
 extern void fn_800386B0(...);
@@ -53,7 +53,7 @@ extern void fn_801547E4(...);
 extern void fn_80154C04(...);
 extern void fn_80154F1C(...);
 extern void fn_8015512C(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 
 extern unsigned char lbl_80278780[];
 extern unsigned char lbl_80278838[];
@@ -951,11 +951,11 @@ asm void fn_8017B5F4(...) {
     extsh r4, r31
     addi r6, r6, 0xb3
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     li r3, 0x6
     bl Prim2DAddPrimitive
     mr r3, r28
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -1032,7 +1032,7 @@ asm void fn_8017B728(...) {
     clrlwi r5, r31, 24
     addi r6, r6, 0xb3
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_802F0350@ha
     lbz r6, 0x19(r27)
     addi r3, r3, lbl_802F0350@l
@@ -1095,7 +1095,7 @@ asm void fn_8017B810(...) {
     clrlwi r5, r31, 24
     addi r6, r6, 0xb3
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_802F0350@ha
     lbz r6, 0x19(r27)
     addi r3, r3, lbl_802F0350@l
@@ -1650,7 +1650,7 @@ asm void fn_8017BF6C(...) {
     lfs f2, lbl_8036AB94(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036ABA0(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x30(r31)
     stfs f1, 0x60(r3)
     L8017C014:
@@ -1709,7 +1709,7 @@ asm void fn_8017C05C(...) {
     lfs f2, lbl_8036AB94(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036ABA0(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x30(r31)
     stfs f1, 0x60(r3)
     L8017C0D8:
@@ -1803,7 +1803,7 @@ asm void fn_8017C170(...) {
     lfs f2, lbl_8036ABBC(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036ABA0(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x30(r31)
     stfs f1, 0x60(r3)
     L8017C218:
@@ -1928,7 +1928,7 @@ asm void fn_8017C338(...) {
     lfs f2, lbl_8036ABBC(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036ABA0(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x30(r31)
     stfs f1, 0x60(r3)
     L8017C3B4:
@@ -2724,7 +2724,7 @@ asm void fn_8017CE1C(...) {
     li r5, 0x10
     extsh r4, r0
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     lha r4, 0xa(r27)
     li r3, -0x1
     lha r0, 0xe(r27)
@@ -2754,7 +2754,7 @@ asm void fn_8017CE1C(...) {
     addi r6, r5, 0x49
     li r5, 0x10
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r27
     mr r4, r28
     lwz r12, 0x0(r27)
@@ -2823,7 +2823,7 @@ asm void fn_8017CE1C(...) {
     stfd f0, 0x28(r1)
     lwz r26, 0x2c(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     addi r3, r30, 0x20
     addi r0, r26, 0x2
     lha r6, 0x3e(r27)
@@ -2878,7 +2878,7 @@ asm void fn_8017CE1C(...) {
     lfs f1, lbl_8036ABE0(r0)
     mr r25, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f1, lbl_8036ABE0(r0)
     mr r26, r3
     lfs f2, lbl_8036ABE8(r0)
@@ -3009,7 +3009,7 @@ asm void fn_8017CE1C(...) {
     lfs f1, lbl_8036ABE0(r0)
     mr r25, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f1, lbl_8036ABE0(r0)
     mr r31, r3
     lfs f2, lbl_8036ABE8(r0)

@@ -1,5 +1,5 @@
 
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_80007220(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
@@ -10,12 +10,12 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void CreateProcChild(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8001CB64(...);
 extern void fn_80037BD0(...);
 extern void fn_8005AC24(...);
 extern void fn_80105BC0(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
 extern unsigned char lbl_802EF4C8[];
@@ -246,7 +246,7 @@ asm void fn_80177854(...) {
     mr r26, r3
     mr r3, r28
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     extsh r0, r26
     subf r0, r3, r0
@@ -288,7 +288,7 @@ asm void fn_80177854(...) {
     cmplwi r0, 0x2
     bne L77A10
     li r3, 0x0
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -300,7 +300,7 @@ asm void fn_80177854(...) {
     bl fn_80007220
     L77A1C:
     mr r3, r28
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r3, 0x34(r27)
     lwz r12, 0x0(r3)

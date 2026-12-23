@@ -7,11 +7,11 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_80010770(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void StartSoundEffect(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_802EF4C8[];
@@ -287,7 +287,7 @@ asm void fn_80178DCC(...) {
     bctrl
     lfs f1, lbl_8036AB6C(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r30, r3
     lwz r3, 0x34(r27)
     srwi r0, r30, 31
@@ -475,7 +475,7 @@ asm void fn_80178FFC(...) {
     beq L791A0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L791A0
     lbz r0, 0x62(r31)

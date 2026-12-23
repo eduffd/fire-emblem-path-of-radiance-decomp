@@ -4,10 +4,10 @@ extern void GXGetTlutObjData(...);
 extern void GXGetTlutObjNumEntries(...);
 extern void OSGetTime(...);
 extern void __div2i(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetStateTransform(...);
@@ -168,7 +168,7 @@ asm void fn_8005A388(...) {
     lfd f0, 0x20(r1)
     fmr f2, f1
     fsubs f5, f0, f5
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     mr r6, r31
     li r3, 0xff
     li r4, 0xff
@@ -308,7 +308,7 @@ asm void fn_8005A584(...) {
     lfd f0, 0x20(r1)
     fmr f6, f31
     fsubs f5, f0, f5
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     mr r3, r31
     bl fn_80007698
     bl Prim2DIncrementPrimCount
@@ -531,7 +531,7 @@ asm void fn_8005A79C(...) {
     stw r4, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f2, f0, f2
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L5AA90:
     psq_l f31, 0x88(r1), 0, 0
@@ -596,7 +596,7 @@ asm void fn_8005AABC(...) {
     lfs f2, lbl_80369198(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036919C(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r8, 0x1c(r1)
@@ -613,7 +613,7 @@ asm void fn_8005AABC(...) {
     lfs f2, lbl_80369188(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036919C(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x28(r1)
     lwz r8, 0x2c(r1)

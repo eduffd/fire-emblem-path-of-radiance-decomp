@@ -104,7 +104,7 @@
 extern char lbl_80299C58[0x1C];
 extern char lbl_80299A78[0x1E0];
 
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern void fn_8006EDA0(void*);
 extern void fn_80161F7C(void);
 extern void DestroyProcInstance(void*);
@@ -120,7 +120,7 @@ void fn_801D3BD0(void* arg0)
     register int hi;
 
     obj = *(unsigned char**)((char*)arg0 + 0x30);
-    fn_8000BF00(lbl_80299C58);
+    DestroyProcInstances(lbl_80299C58);
     asm { lis hi, lbl_80299A78@ha; }
     i = 0;
     asm { addi p, hi, lbl_80299A78@l; }

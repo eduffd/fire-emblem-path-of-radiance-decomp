@@ -3,7 +3,7 @@ extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
 extern void fn_800076CC(...);
 extern void fn_800076EC(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
@@ -20,7 +20,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000D8BC(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_8004BD1C(...);
 extern void fn_8004DDB8(...);
 extern void fn_80056B0C(...);
@@ -51,7 +51,7 @@ extern void fn_801308F0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern unsigned char lbl_80275AC0[];
 extern unsigned char lbl_802CA264[];
 extern unsigned char lbl_802EF4E0[];
@@ -144,7 +144,7 @@ asm void fn_8012F274(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f4, f0, f4
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x38(r1), 0, 0
@@ -252,7 +252,7 @@ asm void fn_8012F360(...) {
     stw r6, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl fn_80009B28
@@ -472,7 +472,7 @@ asm void fn_8012F5CC(...) {
     lfs f6, lbl_8036A4EC(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     lha r3, 0x6a(r24)
@@ -607,7 +607,7 @@ asm void fn_8012F5CC(...) {
     lfs f6, lbl_8036A518(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     lbz r0, 0x67(r24)
     extsb. r0, r0
     bge L2fa10
@@ -666,7 +666,7 @@ asm void fn_8012FA3C(...) {
     lfs f6, lbl_8036A55C(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
@@ -677,7 +677,7 @@ asm void fn_8012FA3C(...) {
     lfs f6, lbl_8036A55C(r0)
     fmr f4, f2
     fmr f5, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     bl Prim2DIncrementPrimCount
     lis r3, lbl_802CA264@ha
@@ -716,7 +716,7 @@ asm void fn_8012FA3C(...) {
     li r4, 0x10
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_80275AC0@ha
     mr r8, r29
     addi r3, r3, lbl_80275AC0@l
@@ -726,7 +726,7 @@ asm void fn_8012FA3C(...) {
     li r3, 0x140
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L2fe00
     L2fbc4:
     subf r4, r31, r29
@@ -741,7 +741,7 @@ asm void fn_8012FA3C(...) {
     li r4, 0x10
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_80275AC0@ha
     mr r7, r31
     addi r3, r3, lbl_80275AC0@l
@@ -751,7 +751,7 @@ asm void fn_8012FA3C(...) {
     li r4, 0x10
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L2fe00
     L2fc24:
     bl Prim2DBeginStateSetup
@@ -778,7 +778,7 @@ asm void fn_8012FA3C(...) {
     lfs f6, lbl_8036A55C(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     li r3, 0x1
@@ -789,7 +789,7 @@ asm void fn_8012FA3C(...) {
     lfs f6, lbl_8036A55C(r0)
     fmr f4, f2
     fmr f5, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl fn_800076EC
     bl Prim2DIncrementPrimCount
     lis r3, lbl_802CA264@ha
@@ -828,7 +828,7 @@ asm void fn_8012FA3C(...) {
     li r4, 0x10
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_80275AC0@ha
     mr r8, r30
     addi r3, r3, lbl_80275AC0@l
@@ -838,7 +838,7 @@ asm void fn_8012FA3C(...) {
     li r3, 0x128
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L2fe00
     L2fd74:
     subf r4, r31, r30
@@ -853,7 +853,7 @@ asm void fn_8012FA3C(...) {
     li r4, 0x10
     li r5, 0x2
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lis r3, lbl_80275AC0@ha
     mr r7, r31
     addi r3, r3, lbl_80275AC0@l
@@ -863,7 +863,7 @@ asm void fn_8012FA3C(...) {
     li r4, 0x10
     li r5, 0x1
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L2fe00
     L2fdd4:
     lbz r0, 0x63(r29)
@@ -925,7 +925,7 @@ asm void fn_8012FE1C(...) {
     lfs f6, lbl_8036A570(r0)
     fmr f3, f1
     fmr f4, f1
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
@@ -956,7 +956,7 @@ asm void fn_8012FE1C(...) {
     lfd f0, 0x8(r1)
     lfs f6, lbl_8036A578(r0)
     fsubs f4, f0, f4
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x38(r1), 0, 0
@@ -1001,7 +1001,7 @@ asm void fn_8012FF60(...) {
     addi r3, r1, 0x14
     fmr f2, f1
     fmr f3, f1
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r4, r1, 0x14
     addi r3, r1, 0xa4
     mr r5, r4

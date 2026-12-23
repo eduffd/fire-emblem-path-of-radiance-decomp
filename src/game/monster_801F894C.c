@@ -21,9 +21,9 @@ extern void fn_8000CAF0(...);
 extern void fn_8000D2BC(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800152F8(...);
 extern void fn_8002D548(...);
 extern void fn_8003F670(...);
@@ -635,7 +635,7 @@ asm void fn_801F8E30(...) {
     lwz r4, 0x9c(r1)
     lwz r3, 0xa4(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     lwz r3, 0x8(r31)
     lwz r3, 0x18c(r3)
     bl fn_800A8978
@@ -649,7 +649,7 @@ asm void fn_801F8E30(...) {
     lwz r4, 0xb4(r1)
     lwz r3, 0xac(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     lwz r28, 0x8(r31)
     lwz r3, 0x190(r28)
     lbz r0, 0x8(r3)
@@ -674,7 +674,7 @@ asm void fn_801F8E30(...) {
     lwz r3, 0xb4(r1)
     li r5, 0x2
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     lwz r4, 0x8(r31)
     lis r3, lbl_80281028@ha
     addi r3, r3, lbl_80281028@l
@@ -695,7 +695,7 @@ asm void fn_801F8E30(...) {
     li r5, 0x2
     lwz r3, 0xa4(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     b L801F91A4
     L801F9150:
     lis r3, lbl_80281028@ha
@@ -718,7 +718,7 @@ asm void fn_801F8E30(...) {
     lwz r4, 0xac(r1)
     lwz r3, 0xb4(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     L801F91A4:
     lfs f1, lbl_8036BA20(r0)
     li r3, -0x1
@@ -1066,7 +1066,7 @@ asm void fn_801F94D8(...) {
     lfs f1, lbl_8036BA20(r0)
     mr r26, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     srawi r3, r3, 1
@@ -1119,7 +1119,7 @@ asm void fn_801F94D8(...) {
     addi r3, r1, 0x8
     lfs f1, lbl_8036BA20(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     srawi r3, r3, 1
@@ -1181,7 +1181,7 @@ asm void fn_801F94D8(...) {
     lfs f1, lbl_8036BA20(r0)
     mr r26, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     srawi r3, r3, 1
@@ -1234,7 +1234,7 @@ asm void fn_801F94D8(...) {
     addi r3, r1, 0x8
     lfs f1, lbl_8036BA20(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     srawi r3, r3, 1
@@ -1877,7 +1877,7 @@ asm void fn_801FA00C(...) {
     lfs f1, lbl_8036BA20(r0)
     mr r29, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     srawi r3, r3, 1
@@ -2218,7 +2218,7 @@ asm void fn_801FA5DC(...) {
     beq L801FA770
     lfs f1, lbl_8036BA20(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     subfic r3, r3, 0x120
@@ -2237,14 +2237,14 @@ asm void fn_801FA5DC(...) {
     stfd f0, 0x8(r1)
     lwz r3, 0xc(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     L801FA770:
     lwz r3, 0x4(r31)
     cmplwi r3, 0x0
     beq L801FA7D8
     lfs f1, lbl_8036BA20(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     extsh r3, r3
     lis r0, 0x4330
     srawi r3, r3, 1
@@ -2264,14 +2264,14 @@ asm void fn_801FA5DC(...) {
     stfd f0, 0x10(r1)
     lwz r3, 0x14(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     L801FA7D8:
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L801FA828
     lfs f1, lbl_8036BA20(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f1, lbl_8036BAB0(r0)
     fctiwz f0, f30
     lis r3, lbl_80281028@ha
@@ -2285,7 +2285,7 @@ asm void fn_801FA5DC(...) {
     lwz r4, 0x14(r1)
     lwz r3, 0x1c(r1)
     crxor 6,6,6
-    bl fn_8001019C
+    bl DrawText
     L801FA828:
     fadds f30, f30, f29
     addi r31, r31, 0xc

@@ -1,12 +1,12 @@
 /* Band 0x80025440-0x800255B8 (356B, 22 fns) from game/item_8001EF80.s.
-   Tail band of small helpers: two fn_80166D8C flag probes, two bctrl vtable
+   Tail band of small helpers: two IsHelpProcActive flag probes, two bctrl vtable
    trampolines, three lbl_80268D90 string-offset getters, constant thunks and
    one array indexer. */
 
 extern char lbl_80330D68[];
 extern char lbl_80268D90[];
 
-extern int fn_80166D8C(void* arg0);
+extern int IsHelpProcActive(void* arg0);
 
 /* vtbl slots the two trampolines call live at 0x8 and 0xc; the callee gets
    the object as this so mwcc keeps r3 across the r12 load chain */
@@ -17,11 +17,11 @@ struct B {
 };
 
 int fn_80025440(void) {
-    return (fn_80166D8C(lbl_80330D68) & 0xFF) != 0 ? 0x40 : 0x20;
+    return (IsHelpProcActive(lbl_80330D68) & 0xFF) != 0 ? 0x40 : 0x20;
 }
 
 int fn_80025478(void) {
-    return (fn_80166D8C(lbl_80330D68) & 0xFF) != 0 ? 0x40 : 0x9;
+    return (IsHelpProcActive(lbl_80330D68) & 0xFF) != 0 ? 0x40 : 0x9;
 }
 
 /* the two trampolines chain both loads through r12 with this held in r3;
@@ -30,7 +30,7 @@ int fn_80025478(void) {
    used instead */
 typedef int (*TMethod)(void*);
 
-int fn_800254B0(void* arg0) {
+int MenuItemCallVtableSlot8(void* arg0) {
     register void* obj;
     register TMethod method;
 
@@ -42,11 +42,11 @@ int fn_800254B0(void* arg0) {
     return method(obj);
 }
 
-char* fn_800254DC(void) {
+char* MenuItemStringNA(void) {
     return &lbl_80268D90[0x1a];
 }
 
-int fn_800254EC(void* arg0) {
+int MenuItemCallVtableSlotC(void* arg0) {
     register void* obj;
     register TMethod method;
 
@@ -62,7 +62,7 @@ char* fn_80025518(void) {
     return &lbl_80268D90[0x1e];
 }
 
-char* fn_80025528(void) {
+char* MenuItemStringHelpDefaultInfo(void) {
     return &lbl_80268D90[0x2e];
 }
 

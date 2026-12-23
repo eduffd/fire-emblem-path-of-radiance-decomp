@@ -17,7 +17,7 @@ extern void fn_80049C30(...);
 extern void fn_80049C8C(...);
 extern void fn_80049D58(...);
 extern void fn_80049D6C(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern void fn_8010FE08(...);
 extern void fn_8010FEEC(...);
 extern void fn_8010FF24(...);
@@ -108,7 +108,7 @@ asm void fn_8019ED7C(...) {
     li r3, 0x0
     b L9eec0
     L9ee88:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r28
     bl fn_80129888
@@ -210,7 +210,7 @@ asm void fn_8019EEE0(...) {
     li r3, 0x0
     b L9f02c
     L9eff0:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r28
     bl fn_80129A84
@@ -398,7 +398,7 @@ asm void fn_8019F230(...) {
     li r3, 0x0
     b L9f2b4
     L9f280:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r31
     bl fn_8012942C
@@ -537,7 +537,7 @@ asm void fn_8019F2D0(...) {
     lbz r0, 0x5(r3)
     stb r0, 0x4(r3)
     L9f470:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r28
     bl fn_80129588
@@ -672,7 +672,7 @@ asm void fn_8019F4A8(...) {
     li r0, 0x0
     stb r0, 0x4(r3)
     L9f650:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r28
     bl fn_80129708
@@ -1067,7 +1067,7 @@ asm void fn_8019FA50(...) {
     bl fn_80127C48
     cmplwi r3, 0x0
     bne L9fbb0
-    bl fn_800C0658
+    bl GetEventProcInstance
     L9fbb0:
     lis r5, lbl_80296FA8@ha
     mr r4, r3

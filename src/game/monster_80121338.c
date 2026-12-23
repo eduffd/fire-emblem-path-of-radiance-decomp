@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern double lbl_8036A250;
 
 asm void fn_80121338(...) {
@@ -32,7 +32,7 @@ asm void fn_80121338(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     li r3, 0x0
     li r0, 0x8

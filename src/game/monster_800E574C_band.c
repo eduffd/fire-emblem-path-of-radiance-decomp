@@ -16,7 +16,7 @@ extern void fn_80067478(...);
 extern void fn_8006CAD4(...);
 extern void fn_800C428C(...);
 extern void HeapAlloc(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void fn_800C94F8(...);
@@ -66,7 +66,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
 extern void memcpy(...);
@@ -497,7 +497,7 @@ asm void fn_800E5CF8(...) {
     addi r3, r1, 0xc8
     lfs f2, 0x70(r31)
     lfs f3, 0x74(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, lbl_80369F64(r0)
     addi r3, r1, 0x68
     lfs f0, 0x54(r31)
@@ -771,7 +771,7 @@ asm void fn_800E6058(...) {
     mr r4, r30
     addi r3, r1, 0x108
     addi r5, r1, 0x58
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r31, r1, 0x108
     mr r3, r31
     bl strlen
@@ -791,7 +791,7 @@ asm void fn_800E6058(...) {
     mr r4, r30
     addi r3, r1, 0xe8
     addi r5, r1, 0x4c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r31, r1, 0xe8
     mr r3, r31
     bl strlen
@@ -811,7 +811,7 @@ asm void fn_800E6058(...) {
     mr r4, r30
     addi r3, r1, 0xc8
     addi r5, r1, 0x40
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r31, r1, 0xc8
     mr r3, r31
     bl strlen
@@ -831,7 +831,7 @@ asm void fn_800E6058(...) {
     mr r4, r30
     addi r3, r1, 0xa8
     addi r5, r1, 0x34
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r31, 0xa8(r1)
     addi r3, r1, 0x34
     li r4, -0x1
@@ -853,7 +853,7 @@ asm void fn_800E6058(...) {
     mr r4, r30
     addi r3, r1, 0x88
     addi r5, r1, 0x28
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r5, 0x88(r1)
     addi r3, r1, 0x28
     li r4, -0x1
@@ -1717,7 +1717,7 @@ asm void fn_800E6E5C(...) {
     mr r4, r31
     addi r3, r1, 0x28
     addi r5, r1, 0x10
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r4, r1, 0x28
     addi r3, r1, 0x1c
     addi r5, r1, 0x8

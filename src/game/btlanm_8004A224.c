@@ -14,7 +14,7 @@ extern void GXSetTevOrder(...);
 extern void GXSetTexCoordGen2(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8002300C(...);
 extern void fn_800233D0(...);
 extern void fn_8004A2EC(...);
@@ -55,7 +55,7 @@ asm void fn_8004A264(...) {
     lfs f2, lbl_80368F8C(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_80368F98(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x34(r31)
     L4A2C4:
     lis r3, fn_8004A2EC@ha

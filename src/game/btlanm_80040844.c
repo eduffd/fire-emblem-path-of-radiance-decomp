@@ -2,7 +2,7 @@
 extern void OSGetTime(...);
 extern void __div2i(...);
 extern void fn_800056CC(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000D2BC(...);
 extern void fn_8000D354(...);
@@ -821,11 +821,11 @@ asm void fn_80041254(...) {
     rlwinm r0, r3, 0, 2, 0
     addi r3, r25, 0x70
     stw r0, 0x64(r31)
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r25, 0x20
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r25, 0x0
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r3, 0x30(r31)
     bl DestroyProcInstance
     li r0, 0x0

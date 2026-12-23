@@ -3,7 +3,7 @@ extern int lbl_80366DA4;
 extern int lbl_80367140;
 extern float lbl_80368B90;
 
-asm void fn_80007124(...) {
+asm void Prim2DSetText(...) {
     nofralloc
     lwz r5, lbl_80367140(r0)
     cmplwi r3, 0x0

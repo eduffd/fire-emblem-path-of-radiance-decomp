@@ -4,7 +4,7 @@
 .text
 .balign 4
 
-.fn fn_800067BC, global
+.fn EvaluateEaseCurve, global
 /* 800067BC 0000371C  94 21 FF B0 */	stwu r1, -0x50(r1)
 /* 800067C0 00003720  7C 08 02 A6 */	mflr r0
 /* 800067C4 00003724  90 01 00 54 */	stw r0, 0x54(r1)
@@ -202,4 +202,4 @@
 /* 80006AB4 00003A14  7C 08 03 A6 */	mtlr r0
 /* 80006AB8 00003A18  38 21 00 50 */	addi r1, r1, 0x50
 /* 80006ABC 00003A1C  4E 80 00 20 */	blr
-.endfn fn_800067BC
+.endfn EvaluateEaseCurve

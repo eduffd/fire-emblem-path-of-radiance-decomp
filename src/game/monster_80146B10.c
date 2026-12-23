@@ -2,7 +2,7 @@
 extern void OSGetSoundMode(...);
 extern void VISetPostRetraceCallback(...);
 extern void fn_800056A0(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000D2BC(...);
 extern void fn_8000D3EC(...);
 extern void fn_8003FCCC(...);
@@ -3236,7 +3236,7 @@ asm void fn_8014953C(...) {
     fmr f4, f31
     lfs f2, lbl_8036A778(r0)
     li r3, 0x0
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x30(r1)
     lwz r3, 0x34(r1)

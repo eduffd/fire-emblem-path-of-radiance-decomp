@@ -1,10 +1,10 @@
 extern unsigned char lbl_8029824C[];
 
-extern void fn_8000BF00(void* arg0);
+extern void DestroyProcInstances(void* arg0);
 extern void* fn_8000CAF0(void* arg0, int arg1);
 
 void fn_801C4440(void) {
-    fn_8000BF00(&lbl_8029824C);
+    DestroyProcInstances(&lbl_8029824C);
 }
 
 void fn_801C4468(void* arg0) {

@@ -7,7 +7,7 @@ extern void fn_800102BC(...);
 extern void fn_80071D28(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008C1D8(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_80330D68[];
 extern char lbl_803683B8;
@@ -198,7 +198,7 @@ asm void fn_801EC184(...) {
     beq LEC258
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LEC258
     lwz r3, 0x34(r31)
@@ -258,7 +258,7 @@ asm void fn_801EC184(...) {
     beq LEC338
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LEC338
     lwz r4, 0x18(r30)

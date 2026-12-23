@@ -1,7 +1,7 @@
 
 extern void CreateProcChild(...);
 extern void fn_80013864(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern unsigned char lbl_8028D22C[];
 extern int lbl_80367110;
 extern double lbl_80369CF4;
@@ -34,7 +34,7 @@ asm void fn_800B7790(...) {
     lwz r31, 0x14(r1)
     cmpwi r31, 0x1
     ble LB7810
-    bl fn_800C0658
+    bl GetEventProcInstance
     lis r5, lbl_8028D22C@ha
     mr r4, r3
     addi r3, r5, lbl_8028D22C@l

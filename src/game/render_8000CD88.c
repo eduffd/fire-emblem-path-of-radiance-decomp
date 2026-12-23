@@ -10,7 +10,7 @@ extern void _restfpr_27(...);
 extern void _savefpr_27(...);
 extern void cos(...);
 extern void fn_800056CC(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void fn_800071D8(...);
 extern void fn_80007220(...);
 extern void fn_80007268(...);
@@ -30,8 +30,8 @@ extern void fn_80104E40(...);
 extern void fn_80104E68(...);
 extern void fn_80104FC4(...);
 extern void fn_80105124(...);
-extern void fn_8018D900(...);
-extern void fn_802025C0(...);
+extern void GetPaletteColor(...);
+extern void BuildScaleMatrix(...);
 extern void fn_80238ABC(...);
 extern void sin(...);
 extern void snprintf(...);
@@ -2140,7 +2140,7 @@ asm void fn_8000E7FC(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r31, 0x54
     li r4, 0x1e
     li r5, 0x1
@@ -2233,7 +2233,7 @@ asm void fn_8000E7FC(...) {
     extsh. r0, r6
     bge L0eac8
     clrlwi r3, r7, 24
-    bl fn_8018D900
+    bl GetPaletteColor
     lbz r6, 0x0(r3)
     lbz r5, 0x1(r3)
     lbz r4, 0x2(r3)
@@ -2754,7 +2754,7 @@ asm void fn_8000E7FC(...) {
     li r23, 0x0
     b L0ff84
     li r3, 0x1
-    bl fn_8018D900
+    bl GetPaletteColor
     lfs f30, lbl_80368BDC(r0)
     li r24, 0x0
     lbz r6, 0x0(r3)
@@ -2926,7 +2926,7 @@ asm void fn_8000E7FC(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r31, 0x54
     li r4, 0x1e
     li r5, 0x1
@@ -3746,7 +3746,7 @@ asm void DrawFormattedText(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     mr r3, r28
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x68
     stw r0, 0x68(r1)
@@ -3762,7 +3762,7 @@ asm void DrawFormattedText(...) {
     mr r3, r30
     bl fn_800071D8
     addi r3, r1, 0x78
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x1b8(r1), 0, 0
     lfd f31, 0x1b0(r1)
@@ -3775,7 +3775,7 @@ asm void DrawFormattedText(...) {
     blr
 }
 
-asm void fn_8001019C(...) {
+asm void DrawText(...) {
     nofralloc
     stwu r1, -0x1a0(r1)
     mflr r0
@@ -3834,13 +3834,13 @@ asm void fn_8001019C(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     mr r3, r30
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     addi r3, r1, 0x68
     stw r0, 0x68(r1)
     bl Prim2DCopyColor
     addi r3, r1, 0x78
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r0, 0x1a4(r1)
     lwz r31, 0x19c(r1)
@@ -4487,7 +4487,7 @@ asm void fn_80010770(...) {
     blr
 }
 
-asm void fn_80010B78(...) {
+asm void MeasureTextWidth(...) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0

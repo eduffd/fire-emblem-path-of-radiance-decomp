@@ -1,5 +1,5 @@
-extern void fn_800067BC(...);
-extern void fn_80007124(...);
+extern void EvaluateEaseCurve(...);
+extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_80007290(...);
 extern void Prim2DSetPosition(...);
@@ -138,7 +138,7 @@ asm void fn_80079248(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lwz r3, 0x30(r31)
     stfd f0, 0x28(r1)
@@ -325,7 +325,7 @@ asm void fn_8007947C(...) {
     lfs f2, lbl_803693E0(r0)
     bl Prim2DSetPosition
     addi r3, r1, 0x8
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_803693E4(r0)
     bl fn_8000727C
     bl Prim2DIncrementPrimCount
@@ -838,7 +838,7 @@ asm void fn_80079B9C(...) {
     fsubs f2, f0, f2
     bl Prim2DSetPosition
     mr r3, r31
-    bl fn_80007124
+    bl Prim2DSetText
     lfs f1, lbl_803693E4(r0)
     bl fn_8000727C
     lbz r0, 0x38(r30)

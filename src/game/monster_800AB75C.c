@@ -12,7 +12,7 @@ extern void fn_800AC0C0(...);
 extern void fn_800AC810(...);
 extern void StartSoundEffect(...);
 extern void fn_80166AE8(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
@@ -536,7 +536,7 @@ asm void fn_800ABE74(...) {
     lwz r0, 0x8(r4)
     xor r0, r0, r5
     and r31, r5, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LAbed4
     andi. r0, r31, 0xa00
@@ -861,7 +861,7 @@ asm void fn_800AC0C0(...) {
     bl StartSoundEffect
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LAc3ec
     lbz r4, 0x3c(r31)
@@ -1062,7 +1062,7 @@ asm void fn_800AC5DC(...) {
     lwz r0, 0x8(r4)
     xor r0, r0, r5
     and r31, r5, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LAc63c
     andi. r0, r31, 0xa00
@@ -1429,7 +1429,7 @@ asm void fn_800AC810(...) {
     bl StartSoundEffect
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LAcbc4
     lbz r3, 0x3c(r31)

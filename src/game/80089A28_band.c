@@ -25,7 +25,7 @@ extern const float lbl_803696B4;
 extern const float lbl_803696CC;
 extern const float lbl_803696D0;
 extern const float lbl_803696D4;
-extern float fn_800067BC(int, float, float, float, float);
+extern float EvaluateEaseCurve(int, float, float, float, float);
 extern void fn_80202B3C(void*, float, float, float, float, float, float);
 extern void BuildTranslationMatrix(void*, float, float, float);
 extern void GXSetProjection(void*, int);
@@ -74,7 +74,7 @@ void fn_80089A28(T80089A28 *arg)
         return;
     case 1:
         p->f34 = p->f34 + 1;
-        base = fn_800067BC(0, lbl_803696B4, lbl_803696CC, (float)p->f34, (float)p->f36);
+        base = EvaluateEaseCurve(0, lbl_803696B4, lbl_803696CC, (float)p->f34, (float)p->f36);
         mode = 0;
         if (p->f34 >= p->f36) {
             p->f32 = 2;
@@ -86,7 +86,7 @@ void fn_80089A28(T80089A28 *arg)
         break;
     case 3:
         p->f34 = p->f34 + 1;
-        base = fn_800067BC(0, lbl_80369690, lbl_803696D0, (float)p->f34, (float)p->f36);
+        base = EvaluateEaseCurve(0, lbl_80369690, lbl_803696D0, (float)p->f34, (float)p->f36);
         mode = 1;
         if (p->f34 >= p->f36) {
             p->f32 = 0;

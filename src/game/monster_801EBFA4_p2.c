@@ -22,12 +22,12 @@ extern void fn_8008AB7C(int, int, int, int, int, int, int);
 extern int fn_8000B908(int);
 extern void fn_80071D28(void*, void*);
 extern int fn_800102BC(int);
-extern int fn_80010B78(int, float, int);
+extern int MeasureTextWidth(int, float, int);
 extern void Prim2DAddPrimitive(int);
 extern void Prim2DSetPosition(float, float);
-extern int fn_80007124(char*);
+extern int Prim2DSetText(char*);
 extern char* fn_8000E0E4(char*);
-extern int fn_80166D8C(void*);
+extern int IsHelpProcActive(void*);
 extern void fn_80176888(void*, void*, float, float);
 
 extern char lbl_8027EE08[];

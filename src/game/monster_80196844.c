@@ -8,7 +8,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_800C428C(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void fn_800C9A60(...);
@@ -1837,7 +1837,7 @@ asm void fn_80198288(...) {
     mr r4, r30
     addi r3, r1, 0x12c
     addi r5, r1, 0x5c
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0x12c
     mr r3, r28
     bl strlen
@@ -1857,7 +1857,7 @@ asm void fn_80198288(...) {
     mr r4, r30
     addi r3, r1, 0x10c
     addi r5, r1, 0x50
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0x10c
     mr r3, r28
     bl strlen
@@ -1877,7 +1877,7 @@ asm void fn_80198288(...) {
     mr r4, r30
     addi r3, r1, 0xec
     addi r5, r1, 0x44
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r28, r1, 0xec
     mr r3, r28
     bl strlen
@@ -1897,7 +1897,7 @@ asm void fn_80198288(...) {
     mr r4, r30
     addi r3, r1, 0xcc
     addi r5, r1, 0x38
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xcc(r1)
     addi r3, r1, 0x38
     li r4, -0x1
@@ -1912,7 +1912,7 @@ asm void fn_80198288(...) {
     mr r4, r30
     addi r3, r1, 0xac
     addi r5, r1, 0x2c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xac(r1)
     addi r3, r1, 0x2c
     li r4, -0x1
@@ -1933,7 +1933,7 @@ asm void fn_80198288(...) {
     mr r4, r30
     addi r3, r1, 0x8c
     addi r5, r1, 0x20
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x8c(r1)
     addi r3, r1, 0x20
     li r4, -0x1

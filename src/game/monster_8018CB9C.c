@@ -17,7 +17,7 @@ extern void fn_80037BD0(...);
 extern void fn_8003DAC4(...);
 extern void fn_8003DC80(...);
 extern void fn_80050BA8(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_800673E4(...);
 extern void fn_80067440(...);
@@ -445,7 +445,7 @@ asm void fn_8018D034(...) {
     stw r3, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     bl sin
     lwz r3, 0x34(r31)
     lis r0, 0x4330
@@ -1031,7 +1031,7 @@ asm void fn_8018D864(...) {
     blr
 }
 
-asm void fn_8018D900(...) {
+asm void GetPaletteColor(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0

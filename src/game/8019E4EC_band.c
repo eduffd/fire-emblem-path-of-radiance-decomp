@@ -1,9 +1,9 @@
 /* Band of game/monster_8019D2FC.s: .text 0x8019E4EC-0x8019E8B0. */
 
 extern unsigned char fn_800A69D8(void* arg0, void* arg1);
-extern int fn_800C0658(void);
+extern int GetEventProcInstance(void);
 extern void* fn_8000CAF0(char* arg0, void* arg1);
-extern void fn_8000BF00(char* arg0);
+extern void DestroyProcInstances(char* arg0);
 extern int fn_8000A274(int arg0);
 extern void fn_8018CF08(void);
 extern void* CreateProcChild(char* arg0, void* arg1);
@@ -46,9 +46,9 @@ int fn_8019E528(void) {
 
 int fn_8019E564(int arg0) {
     if (arg0 != 0) {
-        fn_8000CAF0(lbl_80297070, (void*)fn_800C0658());
+        fn_8000CAF0(lbl_80297070, (void*)GetEventProcInstance());
     } else {
-        fn_8000BF00(lbl_80297070);
+        DestroyProcInstances(lbl_80297070);
     }
     return 1;
 }
@@ -125,7 +125,7 @@ int fn_8019E6D8(void* arg0, int arg1, void* arg2) {
         mr r31, r5
         mr r30, r4
         mr r29, r3
-        bl fn_800C0658
+        bl GetEventProcInstance
         xoris r4, r30, 0x8000
         lis r0, 0x4330
         stw r4, pack+4(r1)
@@ -153,7 +153,7 @@ int fn_8019E764(void) {
         return 0;
     }
     if ((fn_800537E8() & 0xFF) != 0) {
-        CreateProcChild(lbl_80297058, (void*)fn_800C0658());
+        CreateProcChild(lbl_80297058, (void*)GetEventProcInstance());
         fn_80013864();
     }
     return 1;
@@ -180,7 +180,7 @@ int fn_8019E818(char* arg0, void* arg1, void* arg2) {
     if ((lbl_80367110 & 1) != 0) {
         return 0;
     }
-    p = CreateProcChild(lbl_80297040, (void*)fn_800C0658());
+    p = CreateProcChild(lbl_80297040, (void*)GetEventProcInstance());
     strcpy((char*)p + 0x30, arg0);
     *(void**)((char*)p + 0x50) = arg1;
     *(void**)((char*)p + 0x54) = arg2;

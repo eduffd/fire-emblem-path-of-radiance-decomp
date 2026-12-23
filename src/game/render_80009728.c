@@ -14,7 +14,7 @@ extern void GXSetTevColorOp(...);
 extern void GXSetTevOp(...);
 extern void GXSetTevOrder(...);
 extern void GXSetTexCoordGen2(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern float lbl_80368B94;
 extern double lbl_80368BC0;
 
@@ -112,7 +112,7 @@ asm void fn_80009728(...) {
     lfd f0, 0x40(r1)
     fsubs f0, f0, f1
     fdivs f1, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x8
     li r4, 0x1e
     li r5, 0x1

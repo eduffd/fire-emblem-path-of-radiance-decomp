@@ -3,7 +3,7 @@ extern void CARDProbeEx(...);
 extern void OSGetTime(...);
 extern void __div2i(...);
 extern void __mod2i(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_80007370(...);
 extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
@@ -21,16 +21,16 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C188(...);
 extern void CreateProcChild(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8005C6A0(...);
 extern void fn_8005C8B4(...);
 extern void fn_8006EDA0(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void fn_8007CB3C(...);
 extern void fn_8007CFD8(...);
@@ -38,7 +38,7 @@ extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void StartSoundEffect(...);
 extern void fn_8015A2D8(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801D9FA4(...);
 extern void fn_801DB5B4(...);
 extern void fn_801DC588(...);
@@ -182,7 +182,7 @@ asm void fn_801D8E80(...) {
     lis r3, lbl_80299C88@ha
     stw r0, 0x0(r29)
     addi r3, r3, lbl_80299C88@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     L8F28:
     lha r0, 0x16(r29)
     cmpwi r0, -0x2
@@ -196,7 +196,7 @@ asm void fn_801D8E80(...) {
     lis r3, lbl_80299C88@ha
     stw r0, 0x0(r29)
     addi r3, r3, lbl_80299C88@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     L8F58:
     sth r30, 0x16(r29)
     L8F5C:
@@ -254,7 +254,7 @@ asm void fn_801D8E80(...) {
     lfd f0, 0x20(r1)
     fsubs f3, f3, f4
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lis r0, 0x4330
     stw r0, 0x30(r1)
@@ -276,7 +276,7 @@ asm void fn_801D8E80(...) {
     lfd f0, 0x38(r1)
     fsubs f3, f3, f4
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     stfs f1, 0x74(r29)
     lha r3, 0x64(r29)
     lha r0, 0x66(r29)
@@ -392,7 +392,7 @@ asm void fn_801D8E80(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r0, 0x1c(r1)
@@ -471,7 +471,7 @@ asm void fn_801D8E80(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r0, 0x1c(r1)
@@ -639,7 +639,7 @@ asm void fn_801D8E80(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     lis r6, 0x4330
     stw r6, 0x40(r1)
@@ -671,7 +671,7 @@ asm void fn_801D8E80(...) {
     stw r6, 0x58(r1)
     lfd f0, 0x58(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x60(r1)
     lwz r0, 0x64(r1)
@@ -912,7 +912,7 @@ asm void fn_801D8E80(...) {
     stw r5, 0x68(r1)
     lfd f0, 0x68(r1)
     fsubs f31, f0, f1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x60(r1)
@@ -927,12 +927,12 @@ asm void fn_801D8E80(...) {
     stw r4, 0x58(r1)
     lfd f0, 0x58(r1)
     fsubs f29, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x10(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r27, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -991,7 +991,7 @@ asm void fn_801D8E80(...) {
     stw r5, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f30, f0, f1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x30(r1)
@@ -1006,12 +1006,12 @@ asm void fn_801D8E80(...) {
     stw r4, 0x28(r1)
     lfd f0, 0x28(r1)
     fsubs f28, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x1
     lwz r3, lbl_803682E4(r0)
     stw r0, 0xc(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r28, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -1059,7 +1059,7 @@ asm void fn_801D8E80(...) {
     lfs f1, lbl_8036B630(r0)
     mr r3, r27
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0x88(r31)
     lis r7, 0x4330
     xoris r5, r3, 0x8000
@@ -1176,7 +1176,7 @@ asm void fn_801D8E80(...) {
     lfd f0, 0x80(r1)
     fadds f31, f2, f1
     fsubs f30, f0, f3
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x78(r1)
@@ -1191,12 +1191,12 @@ asm void fn_801D8E80(...) {
     stw r4, 0x70(r1)
     lfd f0, 0x70(r1)
     fsubs f28, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x7
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x8(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r28, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -1354,7 +1354,7 @@ asm void fn_801D9FA4(...) {
     stw r5, 0x38(r1)
     lfd f0, 0x38(r1)
     fsubs f28, f0, f1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x40(r1)
@@ -1369,12 +1369,12 @@ asm void fn_801D9FA4(...) {
     stw r4, 0x48(r1)
     lfd f0, 0x48(r1)
     fsubs f26, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     mr r4, r27
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x18(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -1433,7 +1433,7 @@ asm void fn_801D9FA4(...) {
     stw r5, 0x68(r1)
     lfd f0, 0x68(r1)
     fsubs f28, f0, f1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x70(r1)
@@ -1448,12 +1448,12 @@ asm void fn_801D9FA4(...) {
     stw r4, 0x78(r1)
     lfd f0, 0x78(r1)
     fsubs f26, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x14(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -1574,7 +1574,7 @@ asm void fn_801D9FA4(...) {
     beq LA49C
     mr r3, r25
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r27, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -1638,7 +1638,7 @@ asm void fn_801D9FA4(...) {
     lfs f1, lbl_8036B684(r0)
     addi r3, r31, 0x18
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0xa(r31)
     lis r7, 0x4330
     xoris r5, r3, 0x8000
@@ -1743,7 +1743,7 @@ asm void fn_801D9FA4(...) {
     beq LA700
     mr r3, r25
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r28, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -1825,7 +1825,7 @@ asm void fn_801D9FA4(...) {
     stw r5, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f28, f0, f1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x78(r1)
@@ -1840,12 +1840,12 @@ asm void fn_801D9FA4(...) {
     stw r4, 0x70(r1)
     lfd f0, 0x70(r1)
     fsubs f26, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     mr r4, r27
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x10(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -1904,7 +1904,7 @@ asm void fn_801D9FA4(...) {
     stw r5, 0x50(r1)
     lfd f0, 0x50(r1)
     fsubs f28, f0, f1
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x48(r1)
@@ -1919,12 +1919,12 @@ asm void fn_801D9FA4(...) {
     stw r4, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f26, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r3, lbl_803682E4(r0)
     stw r0, 0xc(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -2051,7 +2051,7 @@ asm void fn_801D9FA4(...) {
     beq LAB94
     mr r3, r25
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r28, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -2115,7 +2115,7 @@ asm void fn_801D9FA4(...) {
     lfs f1, lbl_8036B684(r0)
     addi r3, r31, 0x28
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0xa(r31)
     lis r7, 0x4330
     xoris r5, r3, 0x8000
@@ -2220,7 +2220,7 @@ asm void fn_801D9FA4(...) {
     beq LADF8
     mr r3, r25
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r28, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -2313,12 +2313,12 @@ asm void fn_801D9FA4(...) {
     stw r30, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f27, f0, f31
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     mr r4, r25
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x28(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r28, 0x2(r3)
     lhz r27, 0x0(r3)
@@ -2370,12 +2370,12 @@ asm void fn_801D9FA4(...) {
     stw r30, 0x60(r1)
     lfd f0, 0x60(r1)
     fsubs f26, f0, f31
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x24(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -2460,12 +2460,12 @@ asm void fn_801D9FA4(...) {
     stw r30, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f26, f0, f28
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     mr r4, r28
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x20(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -2517,12 +2517,12 @@ asm void fn_801D9FA4(...) {
     stw r30, 0x60(r1)
     lfd f0, 0x60(r1)
     fsubs f26, f0, f28
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x5
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x1c(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -2591,7 +2591,7 @@ asm void fn_801D9FA4(...) {
     bl Prim2DEndStateSetup
     lwz r3, lbl_803682E4(r0)
     li r4, 0x6
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r6, 0x0(r3)
     lis r4, 0x4330
     stw r4, 0x88(r1)
@@ -2606,12 +2606,12 @@ asm void fn_801D9FA4(...) {
     stw r4, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f26, f0, f1
-    bl fn_8018D900
+    bl GetPaletteColor
     lwz r0, 0x0(r3)
     li r4, 0x6
     lwz r3, lbl_803682E4(r0)
     stw r0, 0x8(r1)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r26, 0x2(r3)
     lhz r25, 0x0(r3)
@@ -2889,7 +2889,7 @@ asm void fn_801DB5B4(...) {
     stw r6, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x28(r1)
     lwz r0, 0x2c(r1)
@@ -2967,7 +2967,7 @@ asm void fn_801DB5B4(...) {
     stw r6, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x8(r1)
     lwz r0, 0xc(r1)
@@ -3017,7 +3017,7 @@ asm void fn_801DB5B4(...) {
     stw r4, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r0, 0x1c(r1)
@@ -3041,7 +3041,7 @@ asm void fn_801DB5B4(...) {
     stw r4, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fctiwz f0, f1
     stfd f0, 0x18(r1)
     lwz r0, 0x1c(r1)
@@ -3935,7 +3935,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
@@ -3949,7 +3949,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r6, 0xa(r31)
     lis r4, 0x4330
     xoris r5, r3, 0x8000
@@ -4024,7 +4024,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x3c(r1)
@@ -4038,7 +4038,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x34(r1)
@@ -4052,7 +4052,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r0, 0xa(r31)
     lis r5, 0x4330
     xoris r6, r3, 0x8000
@@ -4149,7 +4149,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x54(r1)
@@ -4163,7 +4163,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r6, 0xa(r31)
     lis r4, 0x4330
     xoris r5, r3, 0x8000
@@ -4238,7 +4238,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x54(r1)
@@ -4252,7 +4252,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x4c(r1)
@@ -4266,7 +4266,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x44(r1)
@@ -4280,7 +4280,7 @@ asm void fn_801DC588(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0xa(r31)
     lis r0, 0x4330
     xoris r5, r3, 0x8000
@@ -4440,7 +4440,7 @@ asm void fn_801DCD3C(...) {
     lfs f2, lbl_8036B630(r0)
     fsubs f3, f0, f3
     lfs f4, lbl_8036B650(r0)
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f30, f1
     bl Prim2DBeginStateSetup
     fmr f4, f30
@@ -4732,7 +4732,7 @@ asm void fn_801DCD3C(...) {
     lwz r31, lbl_803674F4(r0)
     li r4, 0x4d
     mr r3, r31
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lha r4, 0xa(r27)
     addi r0, r29, 0x10
     lwz r5, 0x0(r3)
@@ -4813,7 +4813,7 @@ asm void fn_801DCD3C(...) {
     lfs f1, lbl_8036B630(r0)
     addi r3, r25, 0x20
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0xa(r27)
     xoris r3, r3, 0x8000
     add r0, r31, r24
@@ -5456,7 +5456,7 @@ asm void fn_801DDBA8(...) {
     addi r3, r27, 0x20
     lfs f1, lbl_8036B630(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r0, 0xa(r28)
     lis r4, 0x4330
     xoris r3, r3, 0x8000
@@ -5674,7 +5674,7 @@ asm void fn_801DDE88(...) {
     beq LE060
     mr r3, r31
     li r4, 0x0
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r3, 0x0(r3)
     lhz r29, 0x2(r3)
     lhz r28, 0x0(r3)
@@ -5746,7 +5746,7 @@ asm void fn_801DE074(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_80299A78@ha
     li r29, 0x0
     addi r30, r3, lbl_80299A78@l
@@ -5783,7 +5783,7 @@ asm void fn_801DE0EC(...) {
     mr r31, r3
     mr r30, r4
     mr r3, r0
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lis r3, lbl_80299A78@ha
     li r28, 0x0
     addi r26, r3, lbl_80299A78@l

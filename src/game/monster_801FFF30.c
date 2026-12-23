@@ -1,7 +1,7 @@
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -20,7 +20,7 @@ extern void fn_8000D2BC(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
 extern void fn_800102BC(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8003F670(...);
 extern void fn_8003FCCC(...);
 extern void fn_8005BA10(...);
@@ -678,7 +678,7 @@ asm void fn_80200750(...) {
     bl fn_8000E0E4
     lfs f1, lbl_8036BBD8(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f1, lbl_8036BBD8(r0)
     extsh r31, r3
     li r3, -0x1
@@ -756,7 +756,7 @@ asm void fn_802007E0(...) {
     li r3, 0x5
     lfs f1, lbl_8036BBE0(r0)
     fmr f4, f2
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     fmr f31, f1
     bl Prim2DBeginStateSetup
     lha r3, 0x3e(r31)

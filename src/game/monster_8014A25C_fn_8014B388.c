@@ -9,7 +9,7 @@ extern void GXSetNumTexGens(...);
 extern void GXSetTevOp(...);
 extern void GXSetTevOrder(...);
 extern void GXSetTexCoordGen2(...);
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -17,7 +17,7 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern unsigned char lbl_80292F60[];
 extern float lbl_8036A7D0;
 extern float lbl_8036A7D4;
@@ -84,7 +84,7 @@ asm void fn_8014B388(...) {
     addi r3, r1, 0x28
     lfs f2, lbl_8036A7D8(r0)
     lfs f3, lbl_8036A7DC(r0)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x28
     li r4, 0x1e
     li r5, 0x1
@@ -572,7 +572,7 @@ asm void fn_8014BB58(...) {
     stw r0, 0x8(r1)
     bl Prim2DCopyColor
     mr r3, r31
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)

@@ -7,7 +7,7 @@ extern void GetBMap(...);
 extern void fn_80043F9C(...);
 extern void fn_8004E670(...);
 extern void fn_80059440(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void GXProjectPoint(...);
 extern void fn_8005F84C(...);
 extern void HeapAlloc(...);
@@ -16,7 +16,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern unsigned char lbl_802859E0[];
 extern unsigned char lbl_80285A00[];
 extern unsigned char lbl_802CA518[];
@@ -284,19 +284,19 @@ asm void fn_80052EBC(...) {
     lfs f2, 0x40(r3)
     lfs f3, 0x4c(r3)
     lfs f4, 0x50(r3)
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     lfs f1, 0x38(r31)
     lfs f2, 0x44(r31)
     lfs f3, 0x4c(r31)
     lfs f4, 0x50(r31)
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     lfs f1, 0x3c(r31)
     lfs f2, 0x48(r31)
     lfs f3, 0x4c(r31)
     lfs f4, 0x50(r31)
-    bl fn_80059F64
+    bl LinearInterpolate
     lwz r4, 0x30(r31)
     lwz r3, 0x30(r4)
     stfs f30, 0xc(r3)
@@ -728,7 +728,7 @@ asm void fn_80053260(...) {
     addi r3, r1, 0x14c
     fmr f2, f31
     fmr f3, f31
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x20(r1)
     addi r3, r1, 0xec
     lfs f2, 0x24(r1)

@@ -16,7 +16,7 @@ extern void fn_800506E0(...);
 extern void fn_800508C4(...);
 extern void fn_80050BCC(...);
 extern void GetColorTableEntry(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005FC74(...);
 extern void fn_8005FEE8(...);
 extern void fn_80060440(...);
@@ -1034,7 +1034,7 @@ asm void fn_80184C7C(...) {
     stw r3, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f4, f0, f4
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r30, 0x8000
     lis r0, 0x4330
     stw r3, 0x8c(r1)
@@ -1124,7 +1124,7 @@ asm void fn_80184C7C(...) {
     stw r5, 0x80(r1)
     lfd f0, 0x80(r1)
     fsubs f2, f0, f2
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x98(r1)
     lwz r28, 0x9c(r1)
@@ -1451,7 +1451,7 @@ asm void fn_80185280(...) {
     lfs f2, lbl_8036ACF4(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_8036ACF0(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     xoris r3, r30, 0x8000
     lis r0, 0x4330
     stw r3, 0x84(r1)

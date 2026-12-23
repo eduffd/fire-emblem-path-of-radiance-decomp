@@ -8,7 +8,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C070(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
@@ -225,7 +225,7 @@ asm void fn_801F5544(...) {
     LF5810:
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -338,7 +338,7 @@ asm void fn_801F5830(...) {
     bl fn_8000C070
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     b LF5A10
     LF59CC:
     lis r3, lbl_8029B068@ha
@@ -418,7 +418,7 @@ asm void fn_801F5A28(...) {
     bl fn_8000C070
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     LF5AD8:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

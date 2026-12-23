@@ -1,6 +1,6 @@
 
 extern void fn_800056A0(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C188(...);
 extern void CreateProcChild(...);
 extern void fn_8000CAF0(...);
@@ -30,7 +30,7 @@ extern void fn_800536B0(...);
 extern void fn_80053AE8(...);
 extern void fn_80053C30(...);
 extern void fn_800558D8(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005F7B0(...);
 extern void fn_80092198(...);
 extern void fn_80093218(...);
@@ -52,7 +52,7 @@ extern void fn_80201FC4(...);
 extern void MatrixMultiply(...);
 extern void fn_802024D0(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void item_id_digit_code(...);
 extern void strcpy(...);
 
@@ -969,21 +969,21 @@ asm void fn_801293C0(...) {
     stw r31, 0xc(r1)
     addi r31, r3, lbl_80290A40@l
     addi r3, r31, 0x1bc
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x190
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x164
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x130
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0xfc
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0xa0
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x18
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x60
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -1425,7 +1425,7 @@ asm void fn_80129984(...) {
     lfd f0, 0x8(r1)
     lfs f3, lbl_8036A428(r0)
     fsubs f4, f0, f31
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     mr r3, r28
     stfd f0, 0x10(r1)
@@ -1580,7 +1580,7 @@ asm void fn_80129B80(...) {
     lfd f0, 0x8(r1)
     lfs f3, lbl_8036A428(r0)
     fsubs f4, f0, f31
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     mr r3, r28
     stfd f0, 0x10(r1)
@@ -1905,7 +1905,7 @@ asm void fn_80129FA4(...) {
     fmr f1, f31
     fmr f2, f31
     fmr f3, f31
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r4, r1, 0x98
     addi r3, r1, 0x8
     mr r5, r4

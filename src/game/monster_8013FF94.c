@@ -111,7 +111,7 @@ L400E0:
     blr
 }
 
-asm void fn_801400F4(...) {
+asm void AddWorkValue(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

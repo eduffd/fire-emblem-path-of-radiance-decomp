@@ -31,7 +31,7 @@ extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
 extern void acos(...);
-extern void fn_800067B4(...);
+extern void GetFrameCounter(...);
 extern void fn_80007340(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
@@ -60,7 +60,7 @@ extern void fn_8005956C(...);
 extern void GXCopyFrameToTex(...);
 extern void fn_80059C2C(...);
 extern void fn_80059EB8(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void GXProjectPoint(...);
 extern void fn_8005AC24(...);
 extern void fn_8005C7E8(...);
@@ -88,7 +88,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
 extern void fn_802029C4(...);
@@ -383,7 +383,7 @@ asm void fn_8004C444(...) {
     lfd f0, 0x150(r1)
     lfs f30, 0x8(r29)
     fsubs f29, f0, f1
-    bl fn_800067B4
+    bl GetFrameCounter
     lfs f1, lbl_80368FD4(r0)
     mr r4, r3
     lfs f2, lbl_80369000(r0)
@@ -879,7 +879,7 @@ asm void fn_8004CACC(...) {
     lfs f1, lbl_80368FC0(r0)
     lfs f2, lbl_80368FBC(r0)
     lfs f3, lbl_8036900C(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f31, f1
     cmpwi r29, 0x0
     blt L8004D1E4
@@ -1470,7 +1470,7 @@ asm void fn_8004D3A4(...) {
     lwz r0, 0x1a0(r31)
     rlwinm. r0, r0, 0, 20, 20
     beq L8004D564
-    bl fn_800067B4
+    bl GetFrameCounter
     clrlwi r0, r3, 27
     cmplwi r0, 0x14
     bge L8004D564
@@ -1614,7 +1614,7 @@ asm void fn_8004D688(...) {
     fmr f3, f2
     lfs f1, lbl_80369020(r0)
     fsubs f4, f4, f0
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f30, f1
     L8004D6D8:
     lwz r3, lbl_803672B0(r0)
@@ -2335,7 +2335,7 @@ asm void fn_8004E040(...) {
     fsubs f0, f0, f4
     fdivs f2, f2, f3
     fdivs f3, f0, f3
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x4(r31)
     addi r3, r1, 0x98
     lfs f0, 0x10(r31)
@@ -2407,7 +2407,7 @@ asm void fn_8004E178(...) {
     fsubs f4, f2, f0
     lfs f2, lbl_80369040(r0)
     lfs f3, lbl_80369024(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fmr f27, f1
     lfs f0, lbl_80369040(r0)
     fcmpo cr0, f27, f0
@@ -2560,7 +2560,7 @@ asm void fn_8004E178(...) {
     addi r3, r1, 0x8
     lfs f2, 0x48(r31)
     lfs f3, 0x4c(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x2c(r31)
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
@@ -2598,7 +2598,7 @@ asm void fn_8004E178(...) {
     addi r3, r1, 0x8
     lfs f2, 0x48(r31)
     lfs f3, 0x4c(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x2c(r31)
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
@@ -2838,7 +2838,7 @@ asm void fn_8004E670(...) {
     addi r3, r1, 0x8
     lfs f2, 0x48(r31)
     lfs f3, 0x4c(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x2c(r31)
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)
@@ -2876,7 +2876,7 @@ asm void fn_8004E670(...) {
     addi r3, r1, 0x8
     lfs f2, 0x48(r31)
     lfs f3, 0x4c(r31)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x2c(r31)
     addi r3, r1, 0x38
     lfs f2, 0x30(r31)

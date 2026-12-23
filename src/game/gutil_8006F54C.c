@@ -1,4 +1,4 @@
-extern void fn_80007124(...);
+extern void Prim2DSetText(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
@@ -13,7 +13,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000B908(...);
 extern void fn_800102BC(...);
 extern void fn_80010428(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80023EE0(...);
 extern void fn_80024398(...);
 extern void fn_8008AF9C(...);
@@ -69,7 +69,7 @@ asm void fn_8006F54C(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r0, 0xc(r30)
     extsh r3, r3
     cmpw r3, r0
@@ -302,7 +302,7 @@ asm void fn_8006F7F0(...) {
     li r6, 0xff
     bl Prim2DSetColor
     mr r3, r27
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     addi r30, r30, 0x1
     lis r0, 0x4330
@@ -346,7 +346,7 @@ asm void fn_8006F7F0(...) {
     li r6, 0xff
     bl Prim2DSetColor
     mr r3, r27
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     mr r3, r31
     bl fn_800C426C
@@ -391,7 +391,7 @@ asm void fn_8006F9F4(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r0, 0x8(r30)
     extsh r3, r3
     cmpw r3, r0
@@ -615,7 +615,7 @@ asm void fn_8006FC50(...) {
     li r6, 0xff
     bl Prim2DSetColor
     mr r3, r30
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     lfs f1, lbl_803692E0(r0)
     li r3, -0x1
@@ -647,7 +647,7 @@ asm void fn_8006FC50(...) {
     li r6, 0xff
     bl Prim2DSetColor
     mr r3, r30
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     mr r3, r31
     bl fn_800C426C
@@ -694,7 +694,7 @@ asm void fn_8006FE44(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r0, 0x8(r30)
     extsh r3, r3
     cmpw r3, r0
@@ -854,7 +854,7 @@ asm void fn_80070084(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lha r4, 0x30(r30)
     srawi r5, r3, 1
     lis r0, 0x4330
@@ -907,7 +907,7 @@ asm void fn_80070084(...) {
     lwz r12, 0x18(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     lfs f1, lbl_803692E0(r0)
@@ -973,7 +973,7 @@ asm void fn_800701FC(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r4, r3, r31
     lis r0, 0x4330
     srwi r3, r4, 31
@@ -1000,7 +1000,7 @@ asm void fn_800701FC(...) {
     lwz r12, 0x8(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     mr r3, r30
     lwz r12, 0x4(r30)
@@ -1015,7 +1015,7 @@ asm void fn_800701FC(...) {
     bctrl
     lfs f1, lbl_803692E0(r0)
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r4, r3, r31
     lis r0, 0x4330
     srwi r3, r4, 31
@@ -1042,7 +1042,7 @@ asm void fn_800701FC(...) {
     lwz r12, 0x80(r12)
     mtctr r12
     bctrl
-    bl fn_80007124
+    bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x28(r1), 0, 0
     lwz r0, 0x34(r1)

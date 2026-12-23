@@ -20,7 +20,7 @@ extern void GXSetZMode(...);
 extern void fn_8004B588(...);
 extern void fn_8004BAC4(...);
 extern void fn_80051564(...);
-extern void fn_80059F64(...);
+extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_80067708(...);
 extern void fn_80067FDC(...);
@@ -86,7 +86,7 @@ asm void fn_8004B588(...) {
     lfs f2, lbl_80368FCC(r0)
     fsubs f4, f0, f3
     lfs f3, lbl_80368FD0(r0)
-    bl fn_80059F64
+    bl LinearInterpolate
     fctiwz f0, f1
     stfd f0, 0x168(r1)
     lwz r30, 0x16c(r1)

@@ -38,7 +38,7 @@ extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
 extern void fn_80140258(...);
@@ -59,7 +59,7 @@ extern void fn_80164D24(...);
 extern void fn_80164E78(...);
 extern void fn_80164FBC(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
@@ -71,7 +71,7 @@ extern void fn_80179800(...);
 extern void fn_80179DEC(...);
 extern void fn_80179F8C(...);
 extern void fn_80184C7C(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801EAA88(...);
 
 extern unsigned char lbl_80278080[];
@@ -129,7 +129,7 @@ asm void fn_80170058(...) {
     stb r0, 0x4a(r5)
     lwz r31, 0x40(r3)
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lha r5, 0xa(r31)
     li r0, 0x10
     mr r3, r30
@@ -395,7 +395,7 @@ asm void fn_801703FC(...) {
     mr r30, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L704ec
     cmplwi r30, 0x0
@@ -453,7 +453,7 @@ asm void fn_801703FC(...) {
     beq L70608
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L70608
     mr r3, r30
@@ -510,7 +510,7 @@ asm void fn_801703FC(...) {
     beq L706b4
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L706b4
     cmplwi r30, 0x0
@@ -554,7 +554,7 @@ asm void fn_801703FC(...) {
     beq L706e0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L706e0
     lis r3, lbl_80330D68@ha
@@ -566,7 +566,7 @@ asm void fn_801703FC(...) {
     beq L7071c
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L7071c
     mr r3, r29
@@ -894,7 +894,7 @@ asm void fn_80170AD0(...) {
     mr r30, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L70c14
     cmplwi r30, 0x0
@@ -952,7 +952,7 @@ asm void fn_80170AD0(...) {
     beq L70c7c
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L70c7c
     mr r3, r29
@@ -963,7 +963,7 @@ asm void fn_80170AD0(...) {
     beq L70d28
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L70d28
     cmplwi r30, 0x0
@@ -1007,7 +1007,7 @@ asm void fn_80170AD0(...) {
     beq L70d54
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L70d54
     lis r3, lbl_80330D68@ha
@@ -1019,7 +1019,7 @@ asm void fn_80170AD0(...) {
     beq L70d90
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L70d90
     mr r3, r29
@@ -1314,7 +1314,7 @@ asm void fn_80171004(...) {
     bctrl
     lwz r4, 0x54(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r4, 0x54(r31)
     li r0, 0x138
     mr r3, r31
@@ -1340,7 +1340,7 @@ asm void fn_80171004(...) {
     sth r3, 0x8(r4)
     mr r3, r31
     sth r0, 0x24(r4)
-    bl fn_801400F4
+    bl AddWorkValue
     lis r3, lbl_80278080@ha
     mr r4, r31
     addi r3, r3, lbl_80278080@l
@@ -1589,7 +1589,7 @@ asm void fn_80171374(...) {
     lwz r4, 0x4c(r29)
     sth r0, 0x4c(r4)
     lwz r4, 0x4c(r29)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x50
     bl HeapAlloc
     mr. r31, r3
@@ -1668,7 +1668,7 @@ asm void fn_80171374(...) {
     lwz r0, 0x34(r4)
     ori r0, r0, 0x10
     stw r0, 0x34(r4)
-    bl fn_8018D900
+    bl GetPaletteColor
     lbz r5, 0x0(r3)
     addi r0, r1, 0x8
     stb r5, 0x8(r1)
@@ -1851,7 +1851,7 @@ asm void fn_80171374(...) {
     mr r3, r29
     mr r4, r31
     sth r0, 0x24(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x58
     bl HeapAlloc
     mr. r31, r3
@@ -1927,7 +1927,7 @@ asm void fn_80171374(...) {
     stb r6, 0x4c(r31)
     stw r5, 0x48(r31)
     sth r0, 0x24(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lis r4, lbl_80278080@ha
     mr r3, r31
     addi r4, r4, lbl_80278080@l
@@ -1967,7 +1967,7 @@ asm void fn_80171B18(...) {
     mr r30, r3
     lwz r31, 0x40(r3)
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lha r5, 0xa(r31)
     li r0, 0x10
     mr r3, r30
@@ -2266,7 +2266,7 @@ asm void fn_80171F00(...) {
     mr r29, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L72004
     cmplwi r29, 0x0
@@ -2329,7 +2329,7 @@ asm void fn_80171F00(...) {
     beq L72134
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L72134
     lis r3, lbl_802EF4C8@ha
@@ -2386,7 +2386,7 @@ asm void fn_80171F00(...) {
     beq L721e0
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L721e0
     cmplwi r29, 0x0
@@ -2430,7 +2430,7 @@ asm void fn_80171F00(...) {
     beq L7220c
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L7220c
     lis r3, lbl_80330D68@ha
@@ -2442,7 +2442,7 @@ asm void fn_80171F00(...) {
     beq L72248
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L72248
     mr r3, r28
@@ -2665,7 +2665,7 @@ asm void fn_801723E8(...) {
     mr r3, r30
     mr r4, r31
     sth r0, 0x24(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     li r3, 0x58
     bl HeapAlloc
     mr. r4, r3
@@ -2742,7 +2742,7 @@ asm void fn_801723E8(...) {
     stw r5, 0x48(r4)
     sth r0, 0x24(r4)
     stfs f0, 0x2c(r4)
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -2848,7 +2848,7 @@ asm void fn_8017279C(...) {
     mr r30, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L72880
     cmplwi r30, 0x0
@@ -2906,7 +2906,7 @@ asm void fn_8017279C(...) {
     beq L72a4c
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L72a4c
     mr r3, r31
@@ -3014,7 +3014,7 @@ asm void fn_8017279C(...) {
     beq L72af8
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L72af8
     cmplwi r30, 0x0
@@ -3058,7 +3058,7 @@ asm void fn_8017279C(...) {
     beq L72b24
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L72b24
     lis r3, lbl_80330D68@ha
@@ -3070,7 +3070,7 @@ asm void fn_8017279C(...) {
     beq L72b60
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L72b60
     L72b40:

@@ -17,7 +17,7 @@
    - Prim2DSetStateTransform/fn_800077D8/fn_80007858 take float params; the int args convert via the
      signed dance ending in fsubs (double-typed params emit fsub and mismatch).
    - fn_8000727C is a 1-arg float call (r3 inherits); GetStringData's return feeds
-     fn_80007124 directly (mr r3, r31; bl; bl).
+     Prim2DSetText directly (mr r3, r31; bl; bl).
    Burned shapes on the hoist: plain reorders (2), scratch temp local t (folds away),
    register int t + asm { lwz t, 0xc(r4) } (allocator disruption, 33 raw words).
    Rows 222/231/251 name the same prologue-hoist wall; next lever is whatever makes
@@ -44,11 +44,11 @@ extern void Prim2DIncrementPrimCount(void);
 extern void Prim2DSetPosition(float, float);
 extern void fn_8000727C(float);
 extern void fn_80007290(unsigned char, unsigned char, unsigned char, unsigned char);
-extern int fn_80007124(char*);
+extern int Prim2DSetText(char*);
 extern char* GetStringData(void*);
 extern void fn_800DF7A0(void*);
 extern void fn_800C9ABC(void*, void*, void*);
-extern void fn_800C8DCC(void*, void*, void*);
+extern void FindTableRecord(void*, void*, void*);
 extern void fn_800C9A60(void*, int);
 
 extern float lbl_80369F00;
@@ -101,14 +101,14 @@ void fn_800E2B10(void* arg0, float arg1, int arg2, int arg3, void* arg4, int arg
     Prim2DSetPosition(arg2, arg3);
     f = f / 24.0f;
     fn_8000727C(f);
-    fn_80007124(GetStringData(arg4));
+    Prim2DSetText(GetStringData(arg4));
     fn_80007290(0xff, 0xff, 0xff, v28);
     Prim2DSetColor(0xff, 0xff, 0xff, v28);
     Prim2DIncrementPrimCount();
     if ((unsigned char)arg5 != 0) {
         Prim2DAddPrimitive(arg6);
         Prim2DSetPosition(arg2, arg3);
-        fn_80007124(GetStringData(arg4));
+        Prim2DSetText(GetStringData(arg4));
         fn_8000727C(f);
         fn_80007290(0, 0, 0, v28);
         Prim2DIncrementPrimCount();
@@ -127,13 +127,13 @@ void* fn_800E2CF4(void* arg0, int arg1, void* arg2) {
     fn_800DF7A0(arg0);
     *(void**)((char*)arg0 + 0x40) = lbl_8028E090;
     fn_800C9ABC(&t1c, lbl_80271DB0, &tC);
-    fn_800C8DCC(&t48, arg2, &t1c);
+    FindTableRecord(&t48, arg2, &t1c);
     res = t48;
     fn_800C9A60(&t1c, -1);
     *(int*)((char*)arg0 + 0x48) = res.w[0];
     *(int*)((char*)arg0 + 0x4c) = res.w[1];
     fn_800C9ABC(&t10, lbl_80271DB0 + 4, &t8);
-    fn_800C8DCC(&t28, arg2, &t10);
+    FindTableRecord(&t28, arg2, &t10);
     res = t28;
     fn_800C9A60(&t10, -1);
     *(unsigned char*)((char*)arg0 + 0x50) = res.w[0];

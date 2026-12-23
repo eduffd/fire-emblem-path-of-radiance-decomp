@@ -5,7 +5,7 @@ extern void fn_8002297C(...);
 extern void fn_8003816C(...);
 extern void fn_8004FE98(...);
 extern void fn_80050C90(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_80127C48(...);
@@ -206,7 +206,7 @@ asm void fn_801A1198(...) {
     bl fn_80127C48
     cmplwi r3, 0x0
     bne La142c
-    bl fn_800C0658
+    bl GetEventProcInstance
     La142c:
     lis r5, lbl_80296FA8@ha
     mr r4, r3

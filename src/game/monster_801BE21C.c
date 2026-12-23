@@ -2,7 +2,7 @@
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void SetObjectText(...);
 extern void strlen(...);
 
@@ -105,7 +105,7 @@ asm void fn_801BE500(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0

@@ -1,7 +1,7 @@
 
 extern void fn_8000BCA4(...);
 extern void fn_8000BD98(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C070(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
@@ -1244,7 +1244,7 @@ asm void fn_800C0624(...) {
     blr
 }
 
-asm void fn_800C0658(...) {
+asm void GetEventProcInstance(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -1288,7 +1288,7 @@ asm void fn_800C068C(...) {
     LC06e0:
     lis r3, lbl_80284E78@ha
     addi r3, r3, lbl_80284E78@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     LC06ec:
     lwz r0, lbl_8036784C(r0)
     cmplwi r0, 0x0

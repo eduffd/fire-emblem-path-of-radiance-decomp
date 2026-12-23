@@ -104,7 +104,7 @@ extern void fn_800C08AC(...);
 extern void fn_800C4B8C(...);
 extern void fn_800C50FC(...);
 extern void fn_8014702C(...);
-extern void fn_8018D900(...);
+extern void GetPaletteColor(...);
 extern void fn_801C9460(...);
 extern void fn_801ED52C(...);
 extern void fn_801FB5D8(...);
@@ -738,7 +738,7 @@ asm void fn_80014790(...) {
     sth r7, -0x8000(r6)
     sth r0, -0x8000(r6)
     sth r5, -0x8000(r6)
-    bl fn_8018D900
+    bl GetPaletteColor
     subfic r4, r29, 0x260
     lis r5, 0x4330
     subfic r0, r30, 0x1c0

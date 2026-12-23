@@ -9,7 +9,7 @@ extern float lbl_80368B84;
 extern double cos(double);
 extern double sin(double);
 
-float fn_800067BC(float a, float b, float c, float d, int mode) {
+float EvaluateEaseCurve(float a, float b, float c, float d, int mode) {
     if (lbl_80368B68 == d) {
         return b;
     }

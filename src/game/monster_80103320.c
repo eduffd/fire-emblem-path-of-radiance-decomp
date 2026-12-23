@@ -3,7 +3,7 @@ extern void GetStringData(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800C9B6C(...);
-extern void fn_800CB90C(...);
+extern void ConcatString(...);
 extern void fn_800D758C(...);
 extern void fn_800D75FC(...);
 extern void fn_800D764C(...);
@@ -113,7 +113,7 @@ asm void fn_80103428(...) {
     addi r5, r4, lbl_80273420@l
     addi r4, r1, 0x58
     addi r5, r5, 0x13
-    bl fn_800CB90C
+    bl ConcatString
     lis r4, lbl_80273420@ha
     addi r3, r1, 0x40
     addi r4, r4, lbl_80273420@l

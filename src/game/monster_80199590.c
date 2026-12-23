@@ -1,8 +1,8 @@
 
 extern void OSGetSoundMode(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_800558D8(...);
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void fn_800C9400(...);
 extern void SetString(...);
@@ -79,7 +79,7 @@ asm void fn_80199590(...) {
     mr r4, r31
     addi r3, r1, 0xa8
     addi r5, r1, 0x3c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0xa8(r1)
     addi r3, r1, 0x3c
     li r4, -0x1
@@ -94,7 +94,7 @@ asm void fn_80199590(...) {
     mr r4, r31
     addi r3, r1, 0x88
     addi r5, r1, 0x30
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r0, 0x88(r1)
     addi r3, r1, 0x30
     li r4, -0x1
@@ -109,7 +109,7 @@ asm void fn_80199590(...) {
     mr r4, r31
     addi r3, r1, 0x68
     addi r5, r1, 0x24
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x68
     mr r3, r29
     bl strlen
@@ -129,7 +129,7 @@ asm void fn_80199590(...) {
     mr r4, r31
     addi r3, r1, 0x48
     addi r5, r1, 0x18
-    bl fn_800C8DCC
+    bl FindTableRecord
     addi r29, r1, 0x48
     mr r3, r29
     bl strlen
@@ -488,31 +488,31 @@ asm void fn_80199C2C(...) {
     stw r31, 0xc(r1)
     addi r31, r3, lbl_802968E8@l
     addi r3, r31, 0x50
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x88
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0xfc
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x138
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x198
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x238
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x2b0
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x318
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x3c4
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x410
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x474
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x508
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x5ec
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0

@@ -47,7 +47,7 @@ extern void fn_80201FC4(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void strcmp(...);
 
 extern unsigned char lbl_8026B7F8[];
@@ -1285,7 +1285,7 @@ asm void fn_80069354(...) {
     lfs f3, lbl_80369280(r0)
     fmr f2, f27
     addi r3, r1, 0xc4
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0xc4
     addi r4, r1, 0x64
     mr r5, r3

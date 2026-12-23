@@ -10,9 +10,9 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000E0E4(...);
-extern void fn_8001019C(...);
+extern void DrawText(...);
 extern void fn_8001059C(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_800386B0(...);
 extern void fn_8003B2D0(...);
 extern void fn_8004BD1C(...);
@@ -204,7 +204,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0x9c(r1)
     lwz r4, 0xa4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lfs f0, lbl_8036A640(r0)
     fadds f30, f30, f0
     L380b0:
@@ -222,7 +222,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0xa4(r1)
     lwz r4, 0x9c(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lfs f0, lbl_8036A640(r0)
     fadds f30, f30, f0
     L380f4:
@@ -236,7 +236,7 @@ asm void fn_80137F14(...) {
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     fctiwz f1, f31
     mr r29, r3
     fctiwz f0, f30
@@ -247,7 +247,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0xa4(r1)
     lwz r4, 0x9c(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     xoris r3, r29, 0x8000
     lis r0, 0x4330
     stw r3, 0xac(r1)
@@ -270,7 +270,7 @@ asm void fn_80137F14(...) {
     stfd f0, 0xb0(r1)
     lwz r3, 0xb4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lfs f0, lbl_8036A644(r0)
     fadds f31, f31, f0
     L381b0:
@@ -284,7 +284,7 @@ asm void fn_80137F14(...) {
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     fctiwz f1, f31
     mr r29, r3
     fctiwz f0, f30
@@ -295,7 +295,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0xbc(r1)
     lwz r4, 0xb4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     xoris r3, r29, 0x8000
     lis r0, 0x4330
     stw r3, 0xac(r1)
@@ -324,7 +324,7 @@ asm void fn_80137F14(...) {
     lwz r4, 0xb4(r1)
     lwz r3, 0xbc(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     b L382b0
     L38280:
     fctiwz f1, f31
@@ -338,7 +338,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0xbc(r1)
     lwz r4, 0xb4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L382b0:
     lfs f0, lbl_8036A644(r0)
     fadds f31, f31, f0
@@ -366,7 +366,7 @@ asm void fn_80137F14(...) {
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     fctiwz f1, f31
     mr r29, r3
     fctiwz f0, f30
@@ -377,7 +377,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0xbc(r1)
     lwz r4, 0xb4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     xoris r3, r29, 0x8000
     lis r0, 0x4330
     stw r3, 0xac(r1)
@@ -400,7 +400,7 @@ asm void fn_80137F14(...) {
     stfd f0, 0xa0(r1)
     lwz r3, 0xa4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     mr r3, r30
     bl fn_8003B2D0
     lfs f1, lbl_8036A640(r0)
@@ -417,7 +417,7 @@ asm void fn_80137F14(...) {
     stfd f0, 0xc0(r1)
     lwz r3, 0xc4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lfs f0, lbl_8036A648(r0)
     fadds f31, f31, f0
     L383e0:
@@ -431,7 +431,7 @@ asm void fn_80137F14(...) {
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     fctiwz f1, f31
     mr r29, r3
     fctiwz f0, f30
@@ -442,7 +442,7 @@ asm void fn_80137F14(...) {
     lwz r3, 0xcc(r1)
     lwz r4, 0xc4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     xoris r3, r29, 0x8000
     lis r0, 0x4330
     stw r3, 0xbc(r1)
@@ -466,7 +466,7 @@ asm void fn_80137F14(...) {
     lwz r4, 0xac(r1)
     lwz r3, 0xb4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     lfs f1, lbl_8036A64C(r0)
     fctiwz f0, f30
     lwz r3, 0x18c(r30)
@@ -482,7 +482,7 @@ asm void fn_80137F14(...) {
     stfd f0, 0xa0(r1)
     lwz r3, 0xa4(r1)
     crxor 6, 6, 6
-    bl fn_8001019C
+    bl DrawText
     L384d8:
     bl Prim2DBeginStateSetup
     bl fn_80009B98

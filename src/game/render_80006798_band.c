@@ -6,6 +6,6 @@ long long fn_80006798(void) {
     return lbl_80367128 - lbl_80367120;
 }
 
-unsigned int fn_800067B4(void) {
+unsigned int GetFrameCounter(void) {
     return lbl_80367118;
 }

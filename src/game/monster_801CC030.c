@@ -8,7 +8,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void DrawFormattedText(...);
 extern void fn_800102BC(...);
 extern void fn_8001059C(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void StartSoundEffect(...);
@@ -881,12 +881,12 @@ asm void fn_801CC844(...) {
     lfs f1, lbl_8036B4CC(r0)
     mr r3, r20
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     fmr f1, f31
     mr r19, r3
     mr r3, r20
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     subf r3, r3, r19
     lis r0, 0x4330
     xoris r4, r3, 0x8000

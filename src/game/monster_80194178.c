@@ -1,5 +1,5 @@
 
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void fn_8000C070(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
@@ -23,7 +23,7 @@ extern void fn_8013BC10(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FF00(...);
 extern void FindWorkValue(...);
-extern void fn_801400F4(...);
+extern void AddWorkValue(...);
 extern void fn_80140258(...);
 extern void fn_8014027C(...);
 extern void fn_80143570(...);
@@ -36,7 +36,7 @@ extern void StartSoundEffect(...);
 extern void fn_8014D268(...);
 extern void fn_8014D8DC(...);
 extern void SetObjectText(...);
-extern void fn_80166D8C(...);
+extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
@@ -272,7 +272,7 @@ asm void fn_801943FC(...) {
     mr r30, r3
     addi r0, r4, lbl_80330D68@l
     mr r3, r0
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L944e4
     cmplwi r30, 0x0
@@ -344,7 +344,7 @@ asm void fn_801943FC(...) {
     beq L94628
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L94628
     lis r3, lbl_8027A360@ha
@@ -400,7 +400,7 @@ asm void fn_801943FC(...) {
     beq L946d4
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L946d4
     cmplwi r30, 0x0
@@ -444,7 +444,7 @@ asm void fn_801943FC(...) {
     beq L94700
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L94700
     lis r3, lbl_80330D68@ha
@@ -456,7 +456,7 @@ asm void fn_801943FC(...) {
     beq L94768
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
-    bl fn_80166D8C
+    bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L94768
     li r3, 0x0
@@ -503,7 +503,7 @@ asm void fn_8019477C(...) {
     lwz r30, 0x40(r29)
     mr r3, r29
     mr r4, r30
-    bl fn_801400F4
+    bl AddWorkValue
     L947bc:
     lha r0, 0xa(r30)
     cmpwi r0, 0x108
@@ -593,7 +593,7 @@ asm void fn_8019477C(...) {
     L94908:
     mr r3, r29
     mr r4, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lha r7, 0xc(r31)
     li r0, 0x158
     mr r3, r29
@@ -782,7 +782,7 @@ asm void fn_80194988(...) {
     bctrl
     lwz r4, 0x40(r31)
     mr r3, r31
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r3, 0x44(r31)
     mr r4, r31
     lwz r3, 0x4(r3)
@@ -897,7 +897,7 @@ asm void fn_80194BF8(...) {
     ori r5, r5, 0x10
     stw r5, 0x34(r31)
     stw r0, 0x58(r31)
-    bl fn_801400F4
+    bl AddWorkValue
     lwz r6, 0x44(r30)
     mr r3, r30
     li r4, -0x1000
@@ -956,7 +956,7 @@ asm void fn_80194E10(...) {
     lis r3, lbl_802966D8@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802966D8@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

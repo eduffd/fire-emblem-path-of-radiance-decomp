@@ -1,5 +1,5 @@
 
-extern void fn_800067BC(...);
+extern void EvaluateEaseCurve(...);
 extern void fn_8000BCA4(...);
 extern void fn_8000C188(...);
 extern void CreateProcChild(...);
@@ -23,7 +23,7 @@ extern void fn_8009149C(...);
 extern void fn_800A876C(...);
 extern void fn_800A87D4(...);
 extern void fn_800B9CD4(...);
-extern void fn_800C0658(...);
+extern void GetEventProcInstance(...);
 extern void fn_800C1060(...);
 extern void fn_80105BC0(...);
 extern void fn_80109020(...);
@@ -324,7 +324,7 @@ asm void fn_800B9CD4(...) {
     bgt Lb9df0
     li r30, 0x1
     Lb9df0:
-    bl fn_800C0658
+    bl GetEventProcInstance
     lis r5, lbl_8028D1B0@ha
     mr r4, r3
     addi r3, r5, lbl_8028D1B0@l
@@ -440,7 +440,7 @@ asm void fn_800B9EA8(...) {
     stw r4, 0x10(r1)
     lfd f0, 0x10(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x60(r29)
     lis r4, 0x4330
     lwz r0, 0x64(r29)
@@ -459,7 +459,7 @@ asm void fn_800B9EA8(...) {
     stw r4, 0x20(r1)
     lfd f0, 0x20(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x60(r29)
     lis r4, 0x4330
     lwz r0, 0x64(r29)
@@ -478,7 +478,7 @@ asm void fn_800B9EA8(...) {
     stw r4, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lwz r3, 0x60(r29)
     lis r4, 0x4330
     lwz r0, 0x64(r29)
@@ -497,7 +497,7 @@ asm void fn_800B9EA8(...) {
     stw r4, 0x40(r1)
     lfd f0, 0x40(r1)
     fsubs f4, f0, f4
-    bl fn_800067BC
+    bl EvaluateEaseCurve
     lis r3, lbl_8026ECB8@ha
     fmr f31, f1
     addi r4, r3, lbl_8026ECB8@l
@@ -920,13 +920,13 @@ asm void fn_800BA5AC(...) {
     bl strncmp
     cmpwi r3, 0x0
     beq Lba610
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r31
     bl fn_80109180
     b Lba620
     Lba610:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r31
     bl fn_801CF7F0
@@ -955,7 +955,7 @@ asm void fn_800BA638(...) {
     bl fn_8014D268
     lis r3, lbl_802EF4C8@ha
     lwz r31, lbl_802EF4C8@l(r3)
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r30
     mr r5, r31
@@ -1005,7 +1005,7 @@ asm void fn_800BA69C(...) {
     addi r3, r1, 0x8
     addi r4, r1, 0x10
     bl fn_8001C690
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r5, r3
     mr r3, r31
     addi r4, r1, 0x8
@@ -1135,7 +1135,7 @@ asm void fn_800BA784(...) {
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
     bl fn_8002297C
-    bl fn_800C0658
+    bl GetEventProcInstance
     bl fn_800C1060
     lwz r0, 0x34(r1)
     li r3, 0x1
@@ -1245,7 +1245,7 @@ asm void fn_800BA9BC(...) {
     bl fn_8011D79C
     b Lbaa40
     Lbaa30:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r30
     bl fn_8011D908
@@ -1324,7 +1324,7 @@ asm void fn_800BAAD4(...) {
     bl fn_8011D79C
     b Lbab4c
     Lbab3c:
-    bl fn_800C0658
+    bl GetEventProcInstance
     mr r4, r3
     mr r3, r31
     bl fn_8011D908
@@ -1402,7 +1402,7 @@ asm void fn_800BABFC(...) {
     li r3, 0x0
     b Lbac60
     Lbac38:
-    bl fn_800C0658
+    bl GetEventProcInstance
     lis r5, lbl_8028D19C@ha
     mr r4, r3
     addi r3, r5, lbl_8028D19C@l
@@ -1467,7 +1467,7 @@ asm void fn_800BACCC(...) {
     li r3, 0x0
     b Lbad30
     Lbad08:
-    bl fn_800C0658
+    bl GetEventProcInstance
     lis r5, lbl_8028D188@ha
     mr r4, r3
     addi r3, r5, lbl_8028D188@l

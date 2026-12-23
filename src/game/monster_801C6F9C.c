@@ -1,7 +1,7 @@
 
 extern void GXGetTexBufferSize(...);
 extern void GXSetCopyClear(...);
-extern void fn_8000BF00(...);
+extern void DestroyProcInstances(...);
 extern void FindProcInstance(...);
 extern void fn_8000C188(...);
 extern void DestroyProcInstance(...);
@@ -618,7 +618,7 @@ asm void fn_801C777C(...) {
     lis r3, lbl_802981D0@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802981D0@l
-    bl fn_8000BF00
+    bl DestroyProcInstances
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -650,12 +650,12 @@ asm void fn_801C77D0(...) {
     addi r31, r4, lbl_802981D0@l
     mr r27, r3
     addi r3, r31, 0x54
-    bl fn_8000BF00
+    bl DestroyProcInstances
     addi r3, r31, 0x7c
-    bl fn_8000BF00
+    bl DestroyProcInstances
     bl fn_80057EDC
     addi r3, r31, 0x24
-    bl fn_8000BF00
+    bl DestroyProcInstances
     bl fn_8005376C
     lwz r29, 0x30(r27)
     cmplwi r29, 0x0

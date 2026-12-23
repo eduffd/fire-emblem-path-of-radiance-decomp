@@ -19,7 +19,7 @@ extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_802029C4(...);
 extern void fn_8020322C(...);
 extern void fn_802033AC(...);
@@ -606,7 +606,7 @@ asm void fn_80060BA4(...) {
     addi r3, r1, 0x14
     lfs f2, 0x2c(r29)
     lfs f3, 0x30(r29)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r29)
     addi r3, r1, 0x44
     lfs f2, 0x14(r29)
@@ -643,7 +643,7 @@ asm void fn_80060BA4(...) {
     addi r3, r1, 0x14
     lfs f2, 0x2c(r29)
     lfs f3, 0x30(r29)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r29)
     addi r3, r1, 0x44
     lfs f2, 0x14(r29)
@@ -871,7 +871,7 @@ asm void fn_80060F70(...) {
     addi r3, r1, 0x8
     lfs f2, 0x2c(r29)
     lfs f3, 0x30(r29)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r29)
     addi r3, r1, 0x38
     lfs f2, 0x14(r29)
@@ -908,7 +908,7 @@ asm void fn_80060F70(...) {
     addi r3, r1, 0x8
     lfs f2, 0x2c(r29)
     lfs f3, 0x30(r29)
-    bl fn_802025C0
+    bl BuildScaleMatrix
     lfs f1, 0x10(r29)
     addi r3, r1, 0x38
     lfs f2, 0x14(r29)

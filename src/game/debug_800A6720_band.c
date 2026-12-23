@@ -15,7 +15,7 @@ extern void fn_8019C9DC(void*, int);
 extern char fn_8003B2D0(void);
 extern void* FindProcInstance(void*);
 extern void fn_8000C070(void*, int);
-extern void fn_8000BF00(void*);
+extern void DestroyProcInstances(void*);
 extern void fn_8000CAF0(void*, int);
 
 typedef struct MenuBits {
@@ -114,5 +114,5 @@ void fn_800A6AE4(void) {
 }
 
 void fn_800A6B1C(void) {
-    fn_8000BF00(lbl_8028C750);
+    DestroyProcInstances(lbl_8028C750);
 }

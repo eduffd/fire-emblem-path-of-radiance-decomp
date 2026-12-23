@@ -5,7 +5,7 @@ extern unsigned char lbl_802CA518[];
 extern unsigned char lbl_802CA264[];
 
 extern int fn_80105BC0(void* bitset, int id);
-extern void* fn_800C0658(void);
+extern void* GetEventProcInstance(void);
 extern void fn_801EDA88(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8003816C(void* arg0, signed char arg1, unsigned char arg2);
@@ -39,7 +39,7 @@ int fn_800BD10C(unsigned char arg0) {
     if ((unsigned char)fn_80105BC0(&p->f1bc, 0x4d) == 0) {
         return 0;
     }
-    fn_801EDA88(p, fn_800C0658());
+    fn_801EDA88(p, GetEventProcInstance());
     fn_80013864();
     return 1;
 }

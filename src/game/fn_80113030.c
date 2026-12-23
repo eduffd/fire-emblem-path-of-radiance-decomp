@@ -8,7 +8,7 @@ extern int fn_800C9400(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern void* fn_800D59CC(void* arg0, void* arg1);
 extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
 extern void fn_800CBF24(void* arg0, void* arg1, void* arg2);
-extern void fn_800CB90C(void* arg0, void* arg1, void* arg2);
+extern void ConcatString(void* arg0, void* arg1, void* arg2);
 extern void* fn_800C99A0(void* arg0, void* arg1, unsigned int arg2, unsigned int arg3);
 extern char* GetStringData(void* arg0);
 extern void fn_800E5044(void* arg0, void* arg1);
@@ -52,11 +52,11 @@ void fn_80113030(void* arg3, void* arg4, void* arg5, void* arg6) {
         CopyStringRange(&v3c, (char*)arg3 + 0xb0, 0, -1);
     }
     fn_800CBF24(&v24, (char*)(lbl_80273DF8 + 0x450), (char*)arg3 + 0xb0);
-    fn_800CB90C(&v18, &v24, (char*)(lbl_80273DF8 + 0x454));
+    ConcatString(&v18, &v24, (char*)(lbl_80273DF8 + 0x454));
     CopyStringRange(&v48, &v18, 0, -1);
     fn_800C9A60(&v18, -1);
     fn_800C9A60(&v24, -1);
-    fn_800CB90C(&vc, &v3c, (char*)(lbl_80273DF8 + 0x456));
+    ConcatString(&vc, &v3c, (char*)(lbl_80273DF8 + 0x456));
     fn_800C99A0(&v48, &vc, 0, -1);
     fn_800C9A60(&vc, -1);
     fn_800E5044(arg3, GetStringData(&v48));

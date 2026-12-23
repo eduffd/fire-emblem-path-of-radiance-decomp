@@ -36,7 +36,7 @@ extern void GXSetZMode(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_800C6E44(...);
 extern void fn_80201FC4(...);
-extern void fn_802025C0(...);
+extern void BuildScaleMatrix(...);
 extern void fn_80202B3C(...);
 
 extern int lbl_80369D70;
@@ -259,7 +259,7 @@ asm void fn_800C6028(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x250
     li r4, 0x1e
     li r5, 0x1
@@ -478,7 +478,7 @@ asm void fn_800C6028(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x1e0
     li r4, 0x1e
     li r5, 0x1
@@ -697,7 +697,7 @@ asm void fn_800C6028(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x170
     li r4, 0x1e
     li r5, 0x1
@@ -919,7 +919,7 @@ asm void fn_800C6028(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x100
     li r4, 0x1e
     li r5, 0x1
@@ -1155,7 +1155,7 @@ asm void fn_800C6E44(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x70
     li r4, 0x1e
     li r5, 0x1
@@ -1301,7 +1301,7 @@ asm void fn_800C6E44(...) {
     fdivs f1, f3, f1
     fsubs f0, f0, f2
     fdivs f2, f3, f0
-    bl fn_802025C0
+    bl BuildScaleMatrix
     addi r3, r1, 0x40
     li r4, 0x1e
     li r5, 0x1

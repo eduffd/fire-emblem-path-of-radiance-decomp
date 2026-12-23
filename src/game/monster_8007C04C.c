@@ -11,7 +11,7 @@ extern void Prim2DSetStateTransform(...);
 extern void fn_80009EB0(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8006EDD8(...);
+extern void GetEntryByIndex(...);
 extern void fn_8007C318(...);
 extern float lbl_80366E00;
 extern float lbl_803693D4;
@@ -30,7 +30,7 @@ asm void fn_8007C04C(...) {
     stmw r27, 0x3c(r1)
     mr r27, r3
     lwz r3, 0x30(r3)
-    bl fn_8006EDD8
+    bl GetEntryByIndex
     lwz r4, 0x0(r3)
     lis r3, 0x4330
     stw r3, 0x8(r1)

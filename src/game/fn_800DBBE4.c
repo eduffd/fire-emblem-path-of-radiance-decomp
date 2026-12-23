@@ -1,5 +1,5 @@
 
-extern void fn_800C8DCC(...);
+extern void FindTableRecord(...);
 extern void fn_800C9A60(...);
 extern void fn_800C9ABC(...);
 extern void fn_800DF7A0(...);
@@ -39,7 +39,7 @@ asm void fn_800DBBE4(...) {
     mr r4, r31
     addi r3, r1, 0x78
     addi r5, r1, 0x2c
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x78(r1)
     addi r3, r1, 0x2c
     lwz r10, 0x7c(r1)
@@ -74,7 +74,7 @@ asm void fn_800DBBE4(...) {
     mr r4, r31
     addi r3, r1, 0x58
     addi r5, r1, 0x20
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x58(r1)
     addi r3, r1, 0x20
     lwz r10, 0x5c(r1)
@@ -111,7 +111,7 @@ asm void fn_800DBBE4(...) {
     mr r4, r31
     addi r3, r1, 0x38
     addi r5, r1, 0x14
-    bl fn_800C8DCC
+    bl FindTableRecord
     lwz r11, 0x38(r1)
     addi r3, r1, 0x14
     lwz r10, 0x3c(r1)

@@ -1,7 +1,7 @@
 
 extern void atan(...);
 extern void Prim2DCompleteQuad(...);
-extern void fn_8000770C(...);
+extern void Prim2DSetQuadOffset(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern float lbl_80369104;
@@ -67,7 +67,7 @@ asm void fn_8005926C(...) {
     stw r7, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     b L59424
@@ -120,7 +120,7 @@ asm void fn_8005926C(...) {
     stw r29, 0x8(r1)
     lfd f0, 0x8(r1)
     fsubs f6, f0, f31
-    bl fn_8000770C
+    bl Prim2DSetQuadOffset
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     mulhw r0, r31, r27

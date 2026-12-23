@@ -28,7 +28,7 @@ extern const float lbl_80368FC0;
 extern void fn_80015320(int, void*);
 extern int fn_8010424C(unsigned char*);
 extern void BuildAxisRotationMatrix(void*, int, float);
-extern void fn_802025C0(void*, float, float, float);
+extern void BuildScaleMatrix(void*, float, float, float);
 extern void BuildTranslationMatrix(void*, float, float, float);
 extern void MatrixMultiply(void*, void*, void*);
 extern void fn_8005F7B0(void*, unsigned char);
@@ -76,7 +76,7 @@ void fn_8004B218(void) {
                 if (count > 0) {
                     *(void**)(sub + 4) = &lbl_802EFFE8[count - 1];
                     BuildAxisRotationMatrix(&stack70, 0x58, lbl_80368FB8);
-                    fn_802025C0(&stack40, lbl_80368FBC, lbl_80368FBC, lbl_80368FBC);
+                    BuildScaleMatrix(&stack40, lbl_80368FBC, lbl_80368FBC, lbl_80368FBC);
                     BuildTranslationMatrix(&stack10, entry->field04 + entry->field10, entry->field08 + entry->field14, entry->field0C + entry->field18 - lbl_80368FC0);
                     MatrixMultiply(&stack70, &stack40, &stack40);
                     MatrixMultiply(&stack10, &stack40, sub + 0x10);

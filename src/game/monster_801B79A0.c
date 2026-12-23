@@ -18,7 +18,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8000C188(...);
 extern void fn_8000E0E4(...);
 extern void DrawFormattedText(...);
-extern void fn_80010B78(...);
+extern void MeasureTextWidth(...);
 extern void fn_80016B7C(...);
 extern void fn_8001F85C(...);
 extern void fn_80038128(...);
@@ -474,7 +474,7 @@ asm void fn_801B7B5C(...) {
     lfs f1, lbl_8036B228(r0)
     addi r3, r31, 0x94
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f0, lbl_8036B248(r0)
     extrwi r0, r3, 15, 16
     lis r3, lbl_8027C5A8@ha
@@ -499,7 +499,7 @@ asm void fn_801B7B5C(...) {
     lfs f1, lbl_8036B228(r0)
     addi r3, r31, 0x94
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f0, lbl_8036B24C(r0)
     extrwi r0, r3, 15, 16
     lis r3, lbl_8027C5A8@ha
@@ -522,7 +522,7 @@ asm void fn_801B7B5C(...) {
     lfs f1, lbl_8036B228(r0)
     addi r3, r31, 0x114
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f0, lbl_8036B250(r0)
     lis r3, lbl_8027C5A8@ha
     addi r4, r3, lbl_8027C5A8@l
@@ -589,7 +589,7 @@ asm void fn_801B7B5C(...) {
     lfs f1, lbl_8036B228(r0)
     addi r3, r31, 0x94
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lfs f0, lbl_8036B268(r0)
     extrwi r0, r3, 15, 16
     lis r3, lbl_8027C5A8@ha
@@ -729,7 +729,7 @@ asm void fn_801B839C(...) {
     lfs f1, lbl_8036B228(r0)
     addi r3, r28, 0x94
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     lwz r0, 0x194(r28)
     mr r30, r3
     cmpwi r0, 0x2
@@ -737,7 +737,7 @@ asm void fn_801B839C(...) {
     lfs f1, lbl_8036B228(r0)
     addi r3, r28, 0x114
     li r4, -0x1
-    bl fn_80010B78
+    bl MeasureTextWidth
     b Lb8490
     Lb848c:
     li r3, 0x0
