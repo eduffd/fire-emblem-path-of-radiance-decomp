@@ -91,7 +91,7 @@ FILES = {
         "game/old_unit.c\t.text\t0x80001000\t0x80001010\t"
         "-Dfn_8000ABCD=fn_JP01 -Dfn_8000BEEF=fn_8000ABCD\t"
         "game/template_old.c\n"
-        "game/fn_8000BEEF.c\t.text\t0x80002000\t0x80002010\t"
+        "game/fn_8000BEEF.c\t.text\t0x8000BEEF\t0x8000BEF8\t"
         "-Dfn_8000ABCD=fn_JP01\tgame/template_old.c\n"
         "game/other.c\t.text\t0x80003000\t0x80003010\t"
         "-Dlbl_8000CAFE=lbl_JP03\tgame/template_old.c\n"),
@@ -249,6 +249,8 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
             "reuse path not updated", fails)
     _expect("-DGXTestHelper=fn_JP01 -DGXOtherHelper=fn_8000ABCD" in reuse,
             "reuse flags LHS/RHS wrong", fails)
+    _expect("-DGXOtherHelper=fn_8000BEEF" in reuse,
+            "same-address reuse self-map not added", fails)
     _expect("-Dlbl_80200000=lbl_JP03" in reuse, "label flag not updated",
             fails)
     reuse_ep = _read(root, "config/GFEP01/reuse.tsv")

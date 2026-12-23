@@ -238,6 +238,53 @@ def _edit_reuse_flags(text: str, sym_map: dict[str, str]) -> str:
     return pat.sub(repl, text)
 
 
+def _symbol_addresses(text: str) -> dict[str, int]:
+    out: dict[str, int] = {}
+    pat = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\.text:(0x[0-9A-Fa-f]+)")
+    for line in text.splitlines():
+        m = pat.match(line.strip())
+        if m:
+            out[m.group(1)] = int(m.group(2), 16)
+    return out
+
+
+def _add_reuse_self_maps(text: str, sym_map: dict[str, str],
+                         gfee_addrs: dict[str, int],
+                         version_addrs: dict[str, int]) -> str:
+    """Add a -D<new>=<old> remap when a renamed symbol shares the
+    version symbol's address/name and the row had no explicit remap."""
+    if not sym_map:
+        return text
+    out = []
+    for body, end in _lines(text):
+        fields = body.split("\t")
+        if len(fields) < 5 or fields[1] != ".text":
+            out.append(body + end)
+            continue
+        try:
+            start = int(fields[2], 16)
+            stop = int(fields[3], 16)
+        except ValueError:
+            out.append(body + end)
+            continue
+        flags = fields[4]
+        added = False
+        for old, new in sym_map.items():
+            addr = gfee_addrs.get(new)
+            if addr is None or not (start <= addr < stop):
+                continue
+            if f"-D{new}=" in flags:
+                continue
+            if old in version_addrs and start <= version_addrs[old] < stop:
+                flags += ("" if not flags else " ") + f"-D{new}={old}"
+                added = True
+        if added:
+            fields[4] = flags
+            body = "\t".join(fields)
+        out.append(body + end)
+    return "".join(out)
+
+
 def _edit_reuse_paths(text: str, variants: dict[str, str]) -> str:
     if not variants:
         return text
@@ -750,6 +797,20 @@ def apply_manifest(root: Path, manifest: Path,
             for rel in _code_files(root, include_version=True):
                 _edit(modified, root, rel,
                       lambda t: _edit_includes(t, include_variants))
+    if pending_syms:
+        sym_text = modified.get(SYMBOLS)
+        if sym_text is None:
+            sym_text = _read_text(root / SYMBOLS)
+        gfee_addrs = _symbol_addresses(sym_text)
+        for rel in REUSE:
+            version = "GFEJ01" if "GFEJ01" in rel else "GFEP01"
+            vsyms = root / "config" / version / "symbols.txt"
+            if not vsyms.is_file():
+                continue
+            version_addrs = _symbol_addresses(_read_text(vsyms))
+            _edit(modified, root, rel,
+                  lambda t: _add_reuse_self_maps(
+                      t, pending_syms, gfee_addrs, version_addrs))
 
     sym_olds = {r.old for r in sym_rows}
     old_variants = sorted({v for r in file_rows
