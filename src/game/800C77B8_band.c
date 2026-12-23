@@ -72,23 +72,23 @@ void fn_800C7960(void) {
     }
 }
 
-extern void fn_8020119C(void);
+extern void IsEuRgb60HzProcPresent(void);
 extern void fn_801FEF6C(void);
 
 void fn_800C7994(void) {
     if (lbl_803682A4 & 0x60000) {
-        fn_8020119C();
+        IsEuRgb60HzProcPresent();
     } else {
         fn_801FEF6C();
     }
 }
 
-extern void fn_802011D0(void);
+extern void CreateEuRgb60HzProc(void);
 extern void fn_801FEFA0(void);
 
 void fn_800C79C8(void) {
     if (lbl_803682A4 & 0x60000) {
-        fn_802011D0();
+        CreateEuRgb60HzProc();
     } else {
         fn_801FEFA0();
     }

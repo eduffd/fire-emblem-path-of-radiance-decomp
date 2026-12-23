@@ -7774,14 +7774,14 @@ fn_80204F3C	.text	0x80204F3C	0x6E4	shape	high	fn_80200A7C	.text	0x80200A7C	0x6E4
 fn_80205620	.text	0x80205620	0x14	exact	high	fn_80201160	.text	0x80201160	0x14	game/fn_80201160.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_80205634	.text	0x80205634	0x14	exact	high	fn_80201174	.text	0x80201174	0x14	game/fn_80201174.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_80205648	.text	0x80205648	0x14	exact	high	fn_80201188	.text	0x80201188	0x14	game/fn_80201188.c	1.0000	none	align: sim=1.0000; call_sig=none
-fn_8020565C	.text	0x8020565C	0x34	shape	high	fn_8020119C	.text	0x8020119C	0x34	game/fn_8020119C.c	1.0000	match	align: sim=1.0000; call_sig=match
-fn_80205690	.text	0x80205690	0x6C	near	low	fn_802011D0	.text	0x802011D0	0x58	game/fn_802011D0.c	0.8163	match	align: sim=0.8163; call_sig=match
-fn_802056FC	.text	0x802056FC	0x54	shape	high	fn_80201228	.text	0x80201228	0x54	game/fn_80201228.c	1.0000	match	align: sim=1.0000; call_sig=match
+fn_8020565C	.text	0x8020565C	0x34	shape	high	IsEuRgb60HzProcPresent	.text	0x8020119C	0x34	game/is_eu_rgb60hz_proc_present.c	1.0000	match	align: sim=1.0000; call_sig=match
+fn_80205690	.text	0x80205690	0x6C	near	low	CreateEuRgb60HzProc	.text	0x802011D0	0x58	game/create_eu_rgb60hz_proc.c	0.8163	match	align: sim=0.8163; call_sig=match
+fn_802056FC	.text	0x802056FC	0x54	shape	high	DestroyEuRgb60HzProc	.text	0x80201228	0x54	game/destroy_eu_rgb60hz_proc.c	1.0000	match	align: sim=1.0000; call_sig=match
 fn_80205750	.text	0x80205750	0x14	shape	high	fn_8020127C	.text	0x8020127C	0x14	game/fn_8020127C.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_80205764	.text	0x80205764	0xA0	near	low	PushEuRgb60HzState	.text	0x80201290	0x98	game/push_eu_rgb60hz_state.c	0.8718	differ	align: sim=0.8718; call_sig=differ
 fn_80205804	.text	0x80205804	0xA8	unmatched	none								anchor-window alignment: no pair >= 0.75
 fn_802058AC	.text	0x802058AC	0x1C0	unmatched	none								anchor-window alignment: no pair >= 0.75
-fn_80205A6C	.text	0x80205A6C	0x6C	shape	high	fn_80201534	.text	0x80201534	0x6C	game/fn_80201534.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
+fn_80205A6C	.text	0x80205A6C	0x6C	shape	high	ApplyEuRgb60HzMode	.text	0x80201534	0x6C	game/apply_eu_rgb60hz_mode.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80205AD8	.text	0x80205AD8	0x48	unmatched	none								anchor-window alignment: no pair >= 0.75
 fn_80205B20	.text	0x80205B20	0x6C	shape	high	fn_802015A4	.text	0x802015A4	0x6C	game/monster_802015A4.c	1.0000	match	align: sim=1.0000; call_sig=match
 fn_80205B8C	.text	0x80205B8C	0x74	unmatched	none								anchor-window alignment: no pair >= 0.75

@@ -1,4 +1,4 @@
-/* fn_80201534 (108B, .text 0x80201534-0x802015A0) carved from
+/* ApplyEuRgb60HzMode (108B, .text 0x80201534-0x802015A0) carved from
    game/monster_80201328.s. EuRgb60HzProc mode applier: switches on
    the video-mode byte lbl_802EF4C8[8] (lbz) - 0x81 sets bit 8
    (0x100) of the system flags word lbl_803682A4 (lwz/ori/stw over
@@ -15,7 +15,7 @@ extern unsigned char lbl_802EF4C8[0x18];
 extern int lbl_803682A4;
 extern void OSSetEuRgb60Mode(int);
 
-void fn_80201534(void) {
+void ApplyEuRgb60HzMode(void) {
     switch (lbl_802EF4C8[8]) {
     case 0x81:
         lbl_803682A4 |= 0x100;

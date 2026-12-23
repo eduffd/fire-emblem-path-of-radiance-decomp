@@ -1,4 +1,4 @@
-/* fn_80201328 (152B, .text 0x80201328-0x802013C0) carved from
+/* InitEuRgb60HzProc (152B, .text 0x80201328-0x802013C0) carved from
    game/monster_80201174.s. EuRgb60HzProc gated init: both resource
    strings must resolve - fn_8005BA10("window/eurgb60hz.tpl") &&
    fn_8005BA10("Mess/videomode.m") (lbl_802820B8 + 0x53/+0x68; the
@@ -26,7 +26,7 @@ extern void fn_8000C188(void*);
 extern unsigned int lbl_80368448;
 extern unsigned char lbl_802820B8[0xA4];
 
-void fn_80201328(void* arg0) {
+void InitEuRgb60HzProc(void* arg0) {
     if (!fn_8005BA10(lbl_802820B8 + 0x53)) {
         goto exit;
     }

@@ -8936,13 +8936,13 @@ game/fn_80201174.c:
 game/fn_80201188.c:
 	.text       start:0x80201188 end:0x8020119C
 
-game/fn_8020119C.c:
+game/is_eu_rgb60hz_proc_present.c:
 	.text       start:0x8020119C end:0x802011D0
 
-game/fn_802011D0.c:
+game/create_eu_rgb60hz_proc.c:
 	.text       start:0x802011D0 end:0x80201228
 
-game/fn_80201228.c:
+game/destroy_eu_rgb60hz_proc.c:
 	.text       start:0x80201228 end:0x8020127C
 
 game/fn_8020127C.c:
@@ -8951,13 +8951,13 @@ game/fn_8020127C.c:
 game/push_eu_rgb60hz_state.c:
 	.text       start:0x80201290 end:0x80201328
 
-game/fn_80201328.c:
+game/init_eu_rgb60hz_proc.c:
 	.text       start:0x80201328 end:0x802013C0
 
 game/monster_802013C0.c:
 	.text       start:0x802013C0 end:0x80201534
 
-game/fn_80201534.c:
+game/apply_eu_rgb60hz_mode.c:
 	.text       start:0x80201534 end:0x802015A0
 
 game/fn_802015A0.c:

@@ -1,4 +1,4 @@
-/* fn_802011D0 (88B, .text 0x802011D0-0x80201228) carved from
+/* CreateEuRgb60HzProc (88B, .text 0x802011D0-0x80201228) carved from
    game/monster_80201174.s. EuRgb60HzProc instance constructor (class
    table lbl_8029B7A4): allocates through fn_8000CAF0(desc, 3), fills
    the 0x34 field with fn_800C4740() and the 0x38 field with the
@@ -11,7 +11,7 @@ extern void* fn_800C4304(void*);
 extern unsigned char lbl_8029B7A4[];
 extern unsigned char lbl_802820B8[0xA4];
 
-void* fn_802011D0(void) {
+void* CreateEuRgb60HzProc(void) {
     void* obj = fn_8000CAF0(&lbl_8029B7A4, 3);
     *(int*)((char*)obj + 0x34) = fn_800C4740();
     *(void**)((char*)obj + 0x38) = fn_800C4304(lbl_802820B8 + 0x79);
