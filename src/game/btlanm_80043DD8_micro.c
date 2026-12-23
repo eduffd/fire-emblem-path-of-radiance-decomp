@@ -13,7 +13,7 @@ float fn_80043DD8(void) {
     return *(float*)((char*)lbl_803672A8 + 0x10) / *(float*)((char*)lbl_803672A8 + 0x8);
 }
 
-void fn_80043DEC(void) {
+void GXCopyFrameToTempTex(void) {
     int a = (int)*(float*)((char*)lbl_803672A8 + 0x10);
     int b = (int)*(float*)((char*)lbl_803672A8 + 0x14);
 

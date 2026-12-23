@@ -12,13 +12,13 @@ extern unsigned char lbl_803121C8[0xA8];
 extern char lbl_8026D8D8[0x500];
 extern void* lbl_803682F0;
 
-void fn_8009E9A0(void) {
+void GXMetricRecordElapsedTicks(void) {
     int t;
     t = OSGetTick();
     *(int*)((char*)lbl_80312100 + 0x14) = t - *(int*)lbl_80312100;
 }
 
-void fn_8009E9D0(void) {
+void GXMetricBeginSample(void) {
     void* readPtr;
     *(int*)lbl_80312100 = OSGetTick();
     GXClearGPMetric();

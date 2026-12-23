@@ -2601,7 +2601,7 @@ gfej01/auto/auto_03_80098BE0_text.c:
 game/8009E574_band.c:
 	.text       start:0x8009CA24 end:0x8009CD20
 
-game/monster_8009E870.c:
+game/gx_metric_sample_frame.c:
 	.text       start:0x8009CD20 end:0x8009CE50
 
 gfej01/auto/auto_03_8009CE50_text.c:
