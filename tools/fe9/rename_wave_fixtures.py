@@ -11,6 +11,8 @@ Cases:
   dry      --dry-run validates and reports the plan without writing
   rerun    a second apply over the same manifest is a no-op
   census   the naming and raw-offset census tracks the fixture tree
+  triage   candidates rank eligible symbols first, mark address-named
+           owners, and publish tracked-file stale blockers
   stale-symbol  a leftover old identifier in an unowned file refuses and
                 leaves every file unchanged
   stale-path    a leftover old path in an unowned file refuses and leaves
@@ -32,7 +34,7 @@ if __package__ is None or not __package__:
 
 from tools.fe9 import cli
 from tools.fe9.rename_wave import (
-    RenameError, _add_reuse_self_maps, apply_manifest, census,
+    RenameError, _add_reuse_self_maps, apply_manifest, census, triage,
 )
 
 REPO = Path(__file__).resolve().parents[2]
@@ -395,6 +397,29 @@ def _case_census(tmp: Path) -> tuple[bool, str]:
             if ok else f"RED  census: before={before} after={after}")
 
 
+def _case_triage(tmp: Path) -> tuple[bool, str]:
+    root = _make_root(tmp)
+    _write(root, "COORDINATION.md", "historical lbl_8000CAFE row\n")
+    rows = triage(root, min_occurrences=1)
+    by = {str(row["symbol"]): row for row in rows}
+    fails: list[str] = []
+    _expect("fn_8000BEEF" in by
+            and by["fn_8000BEEF"]["owner"] == "game/fn_8000BEEF.c",
+            "owner mapping wrong for fn_8000BEEF", fails)
+    _expect(by.get("fn_8000BEEF", {}).get("address_named") == "yes",
+            "address-named owner not marked", fails)
+    _expect("lbl_8000CAFE" in by
+            and "COORDINATION.md" in str(by["lbl_8000CAFE"]["blocked_by"]),
+            "blocked symbol not flagged with COORDINATION.md", fails)
+    _expect(bool(rows) and rows[0]["blocked_by"] == "",
+            "blocked rows sorted before eligible rows", fails)
+    _expect(int(by.get("fn_8000ABCD", {}).get("occurrences", 0)) > 0,
+            "occurrence count missing for fn_8000ABCD", fails)
+    return (not fails, "ok   triage: candidates ranked, owners mapped, "
+            "blockers marked"
+            if not fails else "RED  triage: " + " | ".join(fails[:6]))
+
+
 def _extra_symbol(r: Path) -> None:
     rel = "config/GFEE01/symbols.txt"
     _write(r, rel, _read(r, rel)
@@ -440,6 +465,9 @@ def run() -> int:
     def t_census(tmp):
         return _case_census(tmp)
 
+    def t_triage(tmp):
+        return _case_triage(tmp)
+
     def t_collision(tmp):
         return _case_refusal(tmp, "collision", _extra_symbol)
 
@@ -468,6 +496,7 @@ def run() -> int:
             ("stale-symbol", t_stale_symbol),
             ("stale-path", t_stale_path),
             ("census", t_census),
+            ("triage", t_triage),
             ("collision", t_collision),
             ("file-collision", t_file_collision),
             ("missing", t_missing),
