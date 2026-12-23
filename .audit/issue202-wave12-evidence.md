@@ -75,4 +75,4 @@ After wave 12 (`.verify/issue202-wave12-census-after.txt`): `fn_` 62,394 (-4,633
 
 ## Trail
 
-Manifest `.audit/issue202-rename-manifest.tsv`; trail `.audit/issue202-rename.tsv`; DECISIONS row 3182 records wave 12 via `cite`; triage baseline `.verify/issue202-wave12-triage-before.tsv`; workers requested sonnet but ran on `tensorfold/DeepSeek-V4.1-Flash-TF`, so independent cross-family review is BLOCKED; comments and header banners are preserved by the codemod. Wave 12 manifest commit and PR record follow in the audit/docs commit.
+Manifest `.audit/issue202-rename-manifest.tsv`; trail `.audit/issue202-rename.tsv`; DECISIONS row 3182 records wave 12 via `cite`; triage baseline `.verify/issue202-wave12-triage-before.tsv`; workers requested sonnet but ran on `tensorfold/DeepSeek-V4.1-Flash-TF`, so independent cross-family review is BLOCKED; comments and header banners are preserved by the codemod. Wave 12 manifest commit `5c5b9d7d`; PR #231 is open at `https://github.com/eduffd/fire-emblem-path-of-radiance-decomp/pull/231` with the evidence comment and CI babysit pending.
