@@ -6579,7 +6579,7 @@
 	.4byte 0x00012011
 	.4byte fn_8020127C
 	.4byte 0x0000200F
-	.4byte fn_80201290
+	.4byte PushEuRgb60HzState
 	.4byte 0x0000200F
 	.4byte fn_80014E78
 	.4byte 0x0000201A

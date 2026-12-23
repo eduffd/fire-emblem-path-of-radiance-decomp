@@ -92,7 +92,7 @@ gfep01/auto/auto_fn_8000625C_text.c:
 game/render_80006264.c:
 	.text       start:0x800063A4 end:0x80006454
 
-game/fn_80006314.c:
+game/start_render_thread.c:
 	.text       start:0x80006454 end:0x800064C8
 
 game/render_80006388.c:
@@ -2945,7 +2945,7 @@ game/monster_800AEB90.c:
 game/fn_800AF704.c:
 	.text       start:0x800AFC44 end:0x800AFC5C
 
-game/fn_800AF71C.c:
+game/queue_voice_record.c:
 	.text       start:0x800AFC5C end:0x800AFD30
 
 game/monster_800AF71C.c:

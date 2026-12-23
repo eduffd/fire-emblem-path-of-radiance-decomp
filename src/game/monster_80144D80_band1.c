@@ -4,7 +4,7 @@ extern unsigned int fn_800AF704();
 extern int fn_800AFAFC();
 extern int fn_800AF7F0();
 extern int fn_800AF96C();
-extern int fn_800AF71C();
+extern int QueueVoiceRecord();
 
 int fn_80149734(void) {
     int i;
@@ -30,5 +30,5 @@ int fn_801497D4(void* arg0) {
 }
 
 int fn_801497FC(void* arg0) {
-    return fn_800AF71C((int)*(signed char*)((char*)arg0 + 0x4));
+    return QueueVoiceRecord((int)*(signed char*)((char*)arg0 + 0x4));
 }

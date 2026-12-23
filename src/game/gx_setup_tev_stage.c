@@ -34,7 +34,7 @@ extern void GXSetTevColorOp(int, int, int, int, int, int);
 extern void GXSetTevAlphaIn(int, int, int, int, int);
 extern void GXSetTevAlphaOp(int, int, int, int, int, int);
 
-int fn_8004B3DC(Unk* a, int b) {
+int GXSetupTevStage(Unk* a, int b) {
     Unk2* c;
     void* e;
     Unk3* d;

@@ -89,13 +89,47 @@ def _lines(text: str):
         yield body, line[len(body):]
 
 
+def _comment_tokens(text: str, start: int, end: int, out: list) -> None:
+    """Append identifier tokens inside a comment span without treating
+    apostrophes or quotes as literals."""
+    i = start
+    while i < end:
+        ch = text[i]
+        if ch.isalpha() or ch == "_":
+            j = i + 1
+            while j < end and (text[j].isalnum() or text[j] == "_"):
+                j += 1
+            out.append((i, j, text[i:j],
+                        text[i - 1] if i else "",
+                        text[j] if j < len(text) else ""))
+            i = j
+            continue
+        i += 1
+
+
 def _code_tokens(text: str):
     """Yield (start, end, token, prev_char, next_char) outside C/asm
     string and character literals. Comments are scanned on purpose: a
-    stale name in a comment is still a stale reference."""
+    stale name in a comment is still a stale reference, but quotes and
+    apostrophes inside comments never hide later tokens."""
     out = []
     i, n = 0, len(text)
     while i < n:
+        if text.startswith("//", i):
+            j = text.find("\n", i + 2)
+            if j == -1:
+                j = n
+            _comment_tokens(text, i + 2, j, out)
+            i = j
+            continue
+        if text.startswith("/*", i):
+            close = text.find("*/", i + 2)
+            if close == -1:
+                _comment_tokens(text, i + 2, n, out)
+                break
+            _comment_tokens(text, i + 2, close, out)
+            i = close + 2
+            continue
         ch = text[i]
         if ch in ('"', "'"):
             quote = ch
@@ -202,6 +236,53 @@ def _edit_reuse_flags(text: str, sym_map: dict[str, str]) -> str:
         return m.group(1) + sym_map.get(lhs, lhs) + "="
 
     return pat.sub(repl, text)
+
+
+def _symbol_addresses(text: str) -> dict[str, int]:
+    out: dict[str, int] = {}
+    pat = re.compile(r"^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\.text:(0x[0-9A-Fa-f]+)")
+    for line in text.splitlines():
+        m = pat.match(line.strip())
+        if m:
+            out[m.group(1)] = int(m.group(2), 16)
+    return out
+
+
+def _add_reuse_self_maps(text: str, sym_map: dict[str, str],
+                         gfee_addrs: dict[str, int],
+                         version_addrs: dict[str, int]) -> str:
+    """Add a -D<new>=<old> remap when a renamed symbol shares the
+    version symbol's address/name and the row had no explicit remap."""
+    if not sym_map:
+        return text
+    out = []
+    for body, end in _lines(text):
+        fields = body.split("\t")
+        if len(fields) < 5 or fields[1] != ".text":
+            out.append(body + end)
+            continue
+        try:
+            start = int(fields[2], 16)
+            stop = int(fields[3], 16)
+        except ValueError:
+            out.append(body + end)
+            continue
+        flags = fields[4]
+        added = False
+        for old, new in sym_map.items():
+            addr = gfee_addrs.get(new)
+            if addr is None or not (start <= addr < stop):
+                continue
+            if f"-D{new}=" in flags:
+                continue
+            if version_addrs.get(old) == addr:
+                flags += ("" if not flags else " ") + f"-D{new}={old}"
+                added = True
+        if added:
+            fields[4] = flags
+            body = "\t".join(fields)
+        out.append(body + end)
+    return "".join(out)
 
 
 def _edit_reuse_paths(text: str, variants: dict[str, str]) -> str:
@@ -716,6 +797,20 @@ def apply_manifest(root: Path, manifest: Path,
             for rel in _code_files(root, include_version=True):
                 _edit(modified, root, rel,
                       lambda t: _edit_includes(t, include_variants))
+    if pending_syms:
+        sym_text = modified.get(SYMBOLS)
+        if sym_text is None:
+            sym_text = _read_text(root / SYMBOLS)
+        gfee_addrs = _symbol_addresses(sym_text)
+        for rel in REUSE:
+            version = "GFEJ01" if "GFEJ01" in rel else "GFEP01"
+            vsyms = root / "config" / version / "symbols.txt"
+            if not vsyms.is_file():
+                continue
+            version_addrs = _symbol_addresses(_read_text(vsyms))
+            _edit(modified, root, rel,
+                  lambda t: _add_reuse_self_maps(
+                      t, pending_syms, gfee_addrs, version_addrs))
 
     sym_olds = {r.old for r in sym_rows}
     old_variants = sorted({v for r in file_rows

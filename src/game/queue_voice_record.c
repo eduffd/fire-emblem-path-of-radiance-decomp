@@ -1,5 +1,5 @@
 /*
-  fn_800AF71C (.text 0x800AF71C-0x800AF7F0, 212B), carved out of
+  QueueVoiceRecord (.text 0x800AF71C-0x800AF7F0, 212B), carved out of
   game/monster_800AEB90.s. Marks record `id` queued (stores the key at
   +0x1c), bumps the work-area pending count under a one-entry interrupt
   guard, and notifies fn_8024D3C4 for the record's main (+0x50) and, when
@@ -17,7 +17,7 @@ extern u32 OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(u32);
 extern void fn_8024D3C4(u32, u16);
 
-void fn_800AF71C(s32 id, s32 value) {
+void QueueVoiceRecord(s32 id, s32 value) {
     u8* work = lbl_80317338;
     u8* rec = (u8*)(*(u32*)(work + 0xf8) + id * 0x13c);
     u16 count;

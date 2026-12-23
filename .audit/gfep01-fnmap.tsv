@@ -45,7 +45,7 @@ fn_800063D8	.text	0x800063D8	0x18	exact	high	fn_80006298	.text	0x80006298	0x18	g
 fn_800063F0	.text	0x800063F0	0x1C	exact	high	fn_800062B0	.text	0x800062B0	0x1C	game/render_80006264.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
 fn_8000640C	.text	0x8000640C	0x20	exact	high	fn_800062CC	.text	0x800062CC	0x20	game/render_80006264.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
 fn_8000642C	.text	0x8000642C	0x28	exact	high	fn_800062EC	.text	0x800062EC	0x28	game/render_80006264.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
-fn_80006454	.text	0x80006454	0x74	shape	high	fn_80006314	.text	0x80006314	0x74	game/fn_80006314.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
+fn_80006454	.text	0x80006454	0x74	shape	high	StartRenderThread	.text	0x80006314	0x74	game/start_render_thread.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800064C8	.text	0x800064C8	0x228	shape	high	fn_80006388	.text	0x80006388	0x228	game/render_80006388.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800066F0	.text	0x800066F0	0x58	shape	high	fn_800065B0	.text	0x800065B0	0x58	game/fn_800065B0.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_80006748	.text	0x80006748	0x48	exact	high	fn_80006608	.text	0x80006608	0x48	game/fn_80006608.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
@@ -1104,7 +1104,7 @@ fn_8004B318	.text	0x8004B318	0x48	shape	high	fn_8004B158	.text	0x8004B158	0x48	g
 fn_8004B360	.text	0x8004B360	0x14	shape	high	fn_8004B1A0	.text	0x8004B1A0	0x14	game/fn_8004B1A0.c	1.0000	none	align: sim=1.0000; call_sig=none
 fn_8004B374	.text	0x8004B374	0x64	shape	high	fn_8004B1B4	.text	0x8004B1B4	0x64	game/fn_8004B1B4.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_8004B3D8	.text	0x8004B3D8	0x1C4	shape	high	fn_8004B218	.text	0x8004B218	0x1C4	game/fn_8004B218.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
-fn_8004B59C	.text	0x8004B59C	0x1A4	near	medium	fn_8004B3DC	.text	0x8004B3DC	0x1AC	game/fn_8004B3DC.c	0.9811	differ	align: sim=0.9811; call_sig=differ
+fn_8004B59C	.text	0x8004B59C	0x1A4	near	medium	GXSetupTevStage	.text	0x8004B3DC	0x1AC	game/gx_setup_tev_stage.c	0.9811	differ	align: sim=0.9811; call_sig=differ
 fn_8004B740	.text	0x8004B740	0x368	near	medium	fn_8004B588	.text	0x8004B588	0x370	game/btlanm_8004B588.c	0.9954	differ	align: sim=0.9954; call_sig=differ
 fn_8004BAA8	.text	0x8004BAA8	0x8C	exact	high	fn_8004B8F8	.text	0x8004B8F8	0x8C	game/btlanm_8004B588.c	1.0000	none	anchor: 1:1 shape, VMA-order consistent; exact bytes; call_sig=none
 fn_8004BB34	.text	0x8004BB34	0x140	shape	high	fn_8004B984	.text	0x8004B984	0x140	game/btlanm_8004B588.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
@@ -2880,7 +2880,7 @@ fn_800AF0D0	.text	0x800AF0D0	0x130	near	low	fn_800AEB90	.text	0x800AEB90	0x130	g
 fn_800AF200	.text	0x800AF200	0x3F4	shape	high	fn_800AECC0	.text	0x800AECC0	0x3F4	game/monster_800AEB90.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AF5F4	.text	0x800AF5F4	0x650	shape	high	fn_800AF0B4	.text	0x800AF0B4	0x650	game/monster_800AEB90.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AFC44	.text	0x800AFC44	0x18	shape	high	fn_800AF704	.text	0x800AF704	0x18	game/fn_800AF704.c	1.0000	none	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=none
-fn_800AFC5C	.text	0x800AFC5C	0xD4	shape	high	fn_800AF71C	.text	0x800AF71C	0xD4	game/fn_800AF71C.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
+fn_800AFC5C	.text	0x800AFC5C	0xD4	shape	high	QueueVoiceRecord	.text	0x800AF71C	0xD4	game/queue_voice_record.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AFD30	.text	0x800AFD30	0x17C	shape	high	fn_800AF7F0	.text	0x800AF7F0	0x17C	game/monster_800AF71C.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800AFEAC	.text	0x800AFEAC	0x190	shape	high	fn_800AF96C	.text	0x800AF96C	0x190	game/monster_800AF71C.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800B003C	.text	0x800B003C	0x158	shape	high	fn_800AFAFC	.text	0x800AFAFC	0x158	game/monster_800AF71C.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
@@ -3860,7 +3860,7 @@ fn_800EA230	.text	0x800EA230	0x2C	shape	high	fn_800E99E4	.text	0x800E99E4	0x2C	g
 fn_800EA25C	.text	0x800EA25C	0x84	shape	high	fn_800E9A10	.text	0x800E9A10	0x84	game/fn_800E9A10.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800EA2E0	.text	0x800EA2E0	0x50	near	medium	fn_800E9A94	.text	0x800E9A94	0x50	game/fn_800E9A94.c	0.9500	differ	align: sim=0.9500; call_sig=differ
 fn_800EA330	.text	0x800EA330	0x2C	shape	high	fn_800E9AE4	.text	0x800E9AE4	0x2C	game/fn_800E9AE4.c	1.0000	match	align: sim=1.0000; call_sig=match
-fn_800EA35C	.text	0x800EA35C	0x70	near	medium	fn_800E9B10	.text	0x800E9B10	0x70	game/fn_800E9B10.c	0.9643	match	align: sim=0.9643; call_sig=match
+fn_800EA35C	.text	0x800EA35C	0x70	near	medium	CARDOpenAndClose	.text	0x800E9B10	0x70	game/card_open_and_close.c	0.9643	match	align: sim=0.9643; call_sig=match
 fn_800EA3CC	.text	0x800EA3CC	0x4C	shape	high	fn_800E9B80	.text	0x800E9B80	0x4C	game/fn_800E9B80.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match
 fn_800EA418	.text	0x800EA418	0x118	near	medium	fn_800E9BCC	.text	0x800E9BCC	0x118	game/monster_800E9BCC.c	0.9857	match	align: sim=0.9857; call_sig=match
 fn_800EA530	.text	0x800EA530	0x598	near	medium	fn_800E9CE4	.text	0x800E9CE4	0x598	game/monster_800E9BCC.c	0.9916	match	align: sim=0.9916; call_sig=match
@@ -7778,7 +7778,7 @@ fn_8020565C	.text	0x8020565C	0x34	shape	high	fn_8020119C	.text	0x8020119C	0x34	g
 fn_80205690	.text	0x80205690	0x6C	near	low	fn_802011D0	.text	0x802011D0	0x58	game/fn_802011D0.c	0.8163	match	align: sim=0.8163; call_sig=match
 fn_802056FC	.text	0x802056FC	0x54	shape	high	fn_80201228	.text	0x80201228	0x54	game/fn_80201228.c	1.0000	match	align: sim=1.0000; call_sig=match
 fn_80205750	.text	0x80205750	0x14	shape	high	fn_8020127C	.text	0x8020127C	0x14	game/fn_8020127C.c	1.0000	none	align: sim=1.0000; call_sig=none
-fn_80205764	.text	0x80205764	0xA0	near	low	fn_80201290	.text	0x80201290	0x98	game/fn_80201290.c	0.8718	differ	align: sim=0.8718; call_sig=differ
+fn_80205764	.text	0x80205764	0xA0	near	low	PushEuRgb60HzState	.text	0x80201290	0x98	game/push_eu_rgb60hz_state.c	0.8718	differ	align: sim=0.8718; call_sig=differ
 fn_80205804	.text	0x80205804	0xA8	unmatched	none								anchor-window alignment: no pair >= 0.75
 fn_802058AC	.text	0x802058AC	0x1C0	unmatched	none								anchor-window alignment: no pair >= 0.75
 fn_80205A6C	.text	0x80205A6C	0x6C	shape	high	fn_80201534	.text	0x80201534	0x6C	game/fn_80201534.c	1.0000	match	anchor: 1:1 normalized shape, VMA-order consistent; call_sig=match

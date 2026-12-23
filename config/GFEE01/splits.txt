@@ -110,7 +110,7 @@ game/fn_80006258.c:
 game/render_80006264.c:
 	.text       start:0x80006264 end:0x80006314
 
-game/fn_80006314.c:
+game/start_render_thread.c:
 	.text       start:0x80006314 end:0x80006388
 
 game/render_80006388.c:
@@ -1451,7 +1451,7 @@ game/fn_8004B1B4.c:
 game/fn_8004B218.c:
 	.text       start:0x8004B218 end:0x8004B3DC
 
-game/fn_8004B3DC.c:
+game/gx_setup_tev_stage.c:
 	.text       start:0x8004B3DC end:0x8004B588
 
 game/btlanm_8004B588.c:
@@ -3261,7 +3261,7 @@ game/monster_800AEB90.c:
 game/fn_800AF704.c:
 	.text       start:0x800AF704 end:0x800AF71C
 
-game/fn_800AF71C.c:
+game/queue_voice_record.c:
 	.text       start:0x800AF71C end:0x800AF7F0
 
 game/monster_800AF71C.c:
@@ -4552,7 +4552,7 @@ game/fn_800E9A94.c:
 game/fn_800E9AE4.c:
 	.text       start:0x800E9AE4 end:0x800E9B10
 
-game/fn_800E9B10.c:
+game/card_open_and_close.c:
 	.text       start:0x800E9B10 end:0x800E9B80
 
 game/fn_800E9B80.c:
@@ -8948,7 +8948,7 @@ game/fn_80201228.c:
 game/fn_8020127C.c:
 	.text       start:0x8020127C end:0x80201290
 
-game/fn_80201290.c:
+game/push_eu_rgb60hz_state.c:
 	.text       start:0x80201290 end:0x80201328
 
 game/fn_80201328.c:

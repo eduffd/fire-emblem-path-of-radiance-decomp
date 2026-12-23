@@ -1,4 +1,4 @@
-/* fn_80201290 (152B, .text 0x80201290-0x80201328) carved from
+/* PushEuRgb60HzState (152B, .text 0x80201290-0x80201328) carved from
    game/monster_80201174.s. EuRgb60HzProc state pusher: the interrupt
    sandwich around two resource notifications - OSDisableInterrupts/
    OSDisableScheduler/OSRestoreInterrupts, fn_8005BA08 on the 0x38
@@ -16,7 +16,7 @@ extern void fn_8005BA08(char);
 extern void fn_8005C870(void*, int);
 extern unsigned char lbl_802820B8[0xA4];
 
-void fn_80201290(void* arg0) {
+void PushEuRgb60HzState(void* arg0) {
     int ints = OSDisableInterrupts();
     OSDisableScheduler();
     OSRestoreInterrupts(ints);

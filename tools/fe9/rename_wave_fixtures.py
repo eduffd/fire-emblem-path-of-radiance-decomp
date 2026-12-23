@@ -6,7 +6,8 @@ Cases:
   rewrite  symbol labels, .s data, reuse LHS, asm_patch old_fn, maps, units,
            and file/include moves update every owned surface; literals,
            JP/EP namespaces, DECISIONS.tsv, docs/lessons.tsv and .audit
-           run logs stay byte-for-byte untouched
+           run logs stay byte-for-byte untouched; an apostrophe in a
+           comment does not hide the definition that follows it
   dry      --dry-run validates and reports the plan without writing
   rerun    a second apply over the same manifest is a no-op
   census   the naming and raw-offset census tracks the fixture tree
@@ -30,7 +31,9 @@ if __package__ is None or not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from tools.fe9 import cli
-from tools.fe9.rename_wave import RenameError, apply_manifest, census
+from tools.fe9.rename_wave import (
+    RenameError, _add_reuse_self_maps, apply_manifest, census,
+)
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -57,7 +60,7 @@ FILES = {
         '#include "game/old_unit.h"\n'
         'extern const char *tag;\n'
         'const char *tag = "fn_8000ABCD";\n'
-        "/* path note: game/fn_8000ABCD.c names a file */\n"
+        "/* path note: game/fn_8000ABCD.c names a file; caller's unit follows */\n"
         "void fn_8000ABCD(void) {\n"
         "    fn_8000BEEF();\n"
         "    lbl_8000CAFE = 1;\n"
@@ -90,7 +93,7 @@ FILES = {
         "game/old_unit.c\t.text\t0x80001000\t0x80001010\t"
         "-Dfn_8000ABCD=fn_JP01 -Dfn_8000BEEF=fn_8000ABCD\t"
         "game/template_old.c\n"
-        "game/fn_8000BEEF.c\t.text\t0x80002000\t0x80002010\t"
+        "game/fn_8000BEEF.c\t.text\t0x8000BEEF\t0x8000BEF8\t"
         "-Dfn_8000ABCD=fn_JP01\tgame/template_old.c\n"
         "game/other.c\t.text\t0x80003000\t0x80003010\t"
         "-Dlbl_8000CAFE=lbl_JP03\tgame/template_old.c\n"),
@@ -103,7 +106,7 @@ FILES = {
     "config/GFEE01/splits.txt": (
         "game/old_unit.c:\n\t.text start:0x80001000 end:0x80001010\n"
         "game/template_old.c:\n\t.text start:0x80002000 end:0x80002010\n"
-        "game/fn_8000BEEF.c:\n\t.text start:0x80003000 end:0x80003010\n"),
+        "game/fn_8000BEEF.c:\n\t.text start:0x8000BEEF end:0x8000BEF8\n"),
     "config/GFEJ01/splits.txt": (
         "game/old_unit.c:\n\t.text start:0x80001000 end:0x80001010\n"
         "game/template_old.c:\n\t.text start:0x80002000 end:0x80002010\n"),
@@ -248,6 +251,17 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
             "reuse path not updated", fails)
     _expect("-DGXTestHelper=fn_JP01 -DGXOtherHelper=fn_8000ABCD" in reuse,
             "reuse flags LHS/RHS wrong", fails)
+    _expect("-DGXOtherHelper=fn_8000BEEF" in reuse,
+            "same-address reuse self-map not added", fails)
+    probe = _add_reuse_self_maps(
+        "unit\tsection\tstart\tend\tflags\ttemplate\n"
+        "game/fn_8000BEEF.c\t.text\t0x8000BEEF\t0x8000BEF8\t\tgame/template_old.c\n",
+        {"fn_8000BEEF": "GXOtherHelper"},
+        {"GXOtherHelper": 0x8000BEEF},
+        {"fn_8000BEEF": 0x8000BEF0},
+    )
+    _expect("-DGXOtherHelper=" not in probe,
+            "wrong-address reuse self-map added", fails)
     _expect("-Dlbl_80200000=lbl_JP03" in reuse, "label flag not updated",
             fails)
     reuse_ep = _read(root, "config/GFEP01/reuse.tsv")

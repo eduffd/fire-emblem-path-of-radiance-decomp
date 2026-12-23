@@ -92,7 +92,7 @@ gfej01/auto/auto_fn_80006258_text.c:
 game/render_80006264.c:
 	.text       start:0x80006264 end:0x80006314
 
-game/fn_80006314.c:
+game/start_render_thread.c:
 	.text       start:0x80006314 end:0x80006388
 
 game/render_80006388.c:
@@ -1334,7 +1334,7 @@ game/fn_8004B1B4.c:
 game/fn_8004B218.c:
 	.text       start:0x8004A4D4 end:0x8004A698
 
-game/fn_8004B3DC.c:
+game/gx_setup_tev_stage.c:
 	.text       start:0x8004A698 end:0x8004A844
 
 game/btlanm_8004B588.c:
@@ -2954,7 +2954,7 @@ game/monster_800AEB90.c:
 game/fn_800AF704.c:
 	.text       start:0x800ADA38 end:0x800ADA50
 
-game/fn_800AF71C.c:
+game/queue_voice_record.c:
 	.text       start:0x800ADA50 end:0x800ADB24
 
 game/monster_800AF71C.c:
