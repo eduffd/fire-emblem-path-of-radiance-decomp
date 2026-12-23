@@ -89,13 +89,47 @@ def _lines(text: str):
         yield body, line[len(body):]
 
 
+def _comment_tokens(text: str, start: int, end: int, out: list) -> None:
+    """Append identifier tokens inside a comment span without treating
+    apostrophes or quotes as literals."""
+    i = start
+    while i < end:
+        ch = text[i]
+        if ch.isalpha() or ch == "_":
+            j = i + 1
+            while j < end and (text[j].isalnum() or text[j] == "_"):
+                j += 1
+            out.append((i, j, text[i:j],
+                        text[i - 1] if i else "",
+                        text[j] if j < len(text) else ""))
+            i = j
+            continue
+        i += 1
+
+
 def _code_tokens(text: str):
     """Yield (start, end, token, prev_char, next_char) outside C/asm
     string and character literals. Comments are scanned on purpose: a
-    stale name in a comment is still a stale reference."""
+    stale name in a comment is still a stale reference, but quotes and
+    apostrophes inside comments never hide later tokens."""
     out = []
     i, n = 0, len(text)
     while i < n:
+        if text.startswith("//", i):
+            j = text.find("\n", i + 2)
+            if j == -1:
+                j = n
+            _comment_tokens(text, i + 2, j, out)
+            i = j
+            continue
+        if text.startswith("/*", i):
+            close = text.find("*/", i + 2)
+            if close == -1:
+                _comment_tokens(text, i + 2, n, out)
+                break
+            _comment_tokens(text, i + 2, close, out)
+            i = close + 2
+            continue
         ch = text[i]
         if ch in ('"', "'"):
             quote = ch

@@ -6,7 +6,8 @@ Cases:
   rewrite  symbol labels, .s data, reuse LHS, asm_patch old_fn, maps, units,
            and file/include moves update every owned surface; literals,
            JP/EP namespaces, DECISIONS.tsv, docs/lessons.tsv and .audit
-           run logs stay byte-for-byte untouched
+           run logs stay byte-for-byte untouched; an apostrophe in a
+           comment does not hide the definition that follows it
   dry      --dry-run validates and reports the plan without writing
   rerun    a second apply over the same manifest is a no-op
   census   the naming and raw-offset census tracks the fixture tree
@@ -57,7 +58,7 @@ FILES = {
         '#include "game/old_unit.h"\n'
         'extern const char *tag;\n'
         'const char *tag = "fn_8000ABCD";\n'
-        "/* path note: game/fn_8000ABCD.c names a file */\n"
+        "/* path note: game/fn_8000ABCD.c names a file; caller's unit follows */\n"
         "void fn_8000ABCD(void) {\n"
         "    fn_8000BEEF();\n"
         "    lbl_8000CAFE = 1;\n"
