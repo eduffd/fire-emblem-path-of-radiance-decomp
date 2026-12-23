@@ -1,4 +1,3 @@
-
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
@@ -7,7 +6,7 @@ extern void fn_800102BC(...);
 extern void fn_80071D28(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008C1D8(...);
-extern void IsHelpProcActive(...);
+extern int IsHelpProcActive(unsigned char*);
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_80330D68[];
 extern char lbl_80367A48;
@@ -18,10 +17,8 @@ extern float lbl_8036A238;
 extern float lbl_8036A23C;
 extern double lbl_8036A1E8;
 
-asm void fn_8011B578(...) {
-    nofralloc
-    li r3, 0xb0
-    blr
+int fn_8011B578(void) {
+    return 0xb0;
 }
 
 asm void fn_8011B580(...) {
@@ -151,29 +148,12 @@ asm void fn_8011B710(...) {
     blr
 }
 
-asm void fn_8011B74C(...) {
-    nofralloc
-    li r3, 0x40
-    blr
+int fn_8011B74C(void) {
+    return 0x40;
 }
 
-asm void fn_8011B754(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80330D68@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80330D68@l
-    bl IsHelpProcActive
-    clrlwi. r0, r3, 24
-    li r3, 0x10
-    beq L1B77C
-    li r3, 0x40
-    L1B77C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8011B754(void) {
+    return (IsHelpProcActive(lbl_80330D68) & 0xff) ? 0x40 : 0x10;
 }
 
 asm void fn_8011B78C(...) {
