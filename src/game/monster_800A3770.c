@@ -1,7 +1,7 @@
 
 extern void fn_8005B8AC(...);
 extern void fn_8005B8CC(...);
-extern void fn_8005B918(...);
+extern void DVDLoadDirectory(...);
 extern void fn_8005C0AC(...);
 extern unsigned char lbl_8026D8D8[];
 extern unsigned char lbl_80312290[];
@@ -16,7 +16,7 @@ asm void fn_800A3770(...) {
     addi r3, r3, lbl_8026D8D8@l
     addi r3, r3, 0x7e0
     stmw r27, 0xc(r1)
-    bl fn_8005B918
+    bl DVDLoadDirectory
     bl fn_8005B8CC
     li r0, 0x0
     lis r5, lbl_8026D8D8@ha

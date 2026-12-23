@@ -1,5 +1,5 @@
 
-extern void fn_80043838(...);
+extern void GXSetupTempTexture(...);
 extern float lbl_80368F00;
 extern float lbl_80368EF0;
 
@@ -50,7 +50,7 @@ asm void fn_80043A00(...) {
     stw r10, 0x30(r1)
     lfd f0, 0x30(r1)
     fsubs f6, f0, f6
-    bl fn_80043838
+    bl GXSetupTempTexture
     lwz r0, 0x44(r1)
     mtlr r0
     addi r1, r1, 0x40

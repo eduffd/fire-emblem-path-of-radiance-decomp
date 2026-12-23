@@ -1,4 +1,4 @@
-/* game/monster_800EA418_band.c: .text 0x800EA418-0x800EA540 (0x128, 1 fn).
+/* game/card_write_save_file.c: .text 0x800EA418-0x800EA540 (0x128, 1 fn).
    CARD open+write wrapper. Same struct-typed-extern lever as the landed
    monster_800EB028_band.c (row 1597): the flag member stores must alias the
    chan/fileInfo member loads under mwcc TBAA, and volatile on status
@@ -40,7 +40,7 @@ static inline unsigned char card_check(void* arg) {
     return 0;
 }
 
-void fn_800EA418(void* arg0) {
+void CARDWriteSaveFile(void* arg0) {
     if (card_check(arg0)) {
         return;
     }

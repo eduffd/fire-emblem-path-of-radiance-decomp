@@ -7,7 +7,7 @@ extern void strncpy(...);
 extern unsigned char lbl_8026B330[];
 extern int lbl_803672F4;
 
-asm void fn_8005B918(...) {
+asm void DVDLoadDirectory(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0

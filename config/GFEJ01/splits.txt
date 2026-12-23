@@ -1766,7 +1766,7 @@ game/fn_8005B8CC.c:
 game/fn_8005B8E8.c:
 	.text       start:0x8005AC04 end:0x8005AC34
 
-game/gutil_8005B8AC.c:
+game/dvd_load_directory.c:
 	.text       start:0x8005AC34 end:0x8005AD18
 
 game/fn_8005BA00.c:

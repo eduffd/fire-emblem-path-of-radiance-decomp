@@ -32,7 +32,7 @@ extern void fn_8003A398(...);
 extern void fn_8003B2D0(...);
 extern void fn_80040844(...);
 extern void GXInitTempTexObj(...);
-extern void fn_80043838(...);
+extern void GXSetupTempTexture(...);
 extern void fn_80043A00(...);
 extern void fn_80043D18(...);
 extern void fn_80043DD8(...);
@@ -213,7 +213,7 @@ asm void fn_8016C1EC(...) {
     lfs f4, lbl_8036AA60(r0)
     lfs f5, lbl_8036AA64(r0)
     lfs f6, lbl_8036AA68(r0)
-    bl fn_80043838
+    bl GXSetupTempTexture
     b L8016C320
     L8016C294:
     bl fn_80040844
@@ -224,7 +224,7 @@ asm void fn_8016C1EC(...) {
     lfs f4, lbl_8036AA78(r0)
     lfs f5, lbl_8036AA64(r0)
     lfs f6, lbl_8036AA68(r0)
-    bl fn_80043838
+    bl GXSetupTempTexture
     b L8016C320
     L8016C2BC:
     bl fn_80040844
@@ -235,7 +235,7 @@ asm void fn_8016C1EC(...) {
     lfs f4, lbl_8036AA88(r0)
     lfs f5, lbl_8036AA64(r0)
     lfs f6, lbl_8036AA68(r0)
-    bl fn_80043838
+    bl GXSetupTempTexture
     b L8016C320
     L8016C2E4:
     bl fn_80040844
@@ -246,7 +246,7 @@ asm void fn_8016C1EC(...) {
     lfs f4, lbl_8036AA78(r0)
     lfs f5, lbl_8036AA64(r0)
     lfs f6, lbl_8036AA68(r0)
-    bl fn_80043838
+    bl GXSetupTempTexture
     b L8016C320
     L8016C30C:
     bl fn_80040844

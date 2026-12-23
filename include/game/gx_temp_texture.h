@@ -1,6 +1,6 @@
 /* Shared struct type for the 0x20-byte temporary texture record rooted at
  * lbl_803672A8. Offsets come from the C bodies and matching GFEE01
- * disassembly: fn_80043838 allocates the 0x20-byte record and stores width
+ * disassembly: GXSetupTempTexture allocates the 0x20-byte record and stores width
  * and height at 0x10/0x14; GXInitTempTexObj initializes GXInitTexObj from
  * those fields and the buffer at 0x1c; GXCopyFrameToTempTex passes that
  * buffer to GXCopyTex; GXDestroyTempTex frees it with fn_800C4588. Unnamed

@@ -12,7 +12,7 @@ extern void DCInvalidateRange(void*, int);
 extern void fn_800432D8(void*);
 extern void fn_8000CAA0(void*, void*);
 
-void fn_80043838(void* arg0, void* arg1, float arg2, float arg3, float arg4, float arg5, float arg6,
+void GXSetupTempTexture(void* arg0, void* arg1, float arg2, float arg3, float arg4, float arg5, float arg6,
                  float arg7) {
     int size;
     float t;

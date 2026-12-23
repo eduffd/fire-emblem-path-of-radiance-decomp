@@ -1220,7 +1220,7 @@ game/btlanm_800431E4_micro.c:
 game/btlanm_800432D8.c:
 	.text       start:0x800434A0 end:0x80043A00
 
-game/fn_80043838.c:
+game/gx_setup_temp_texture.c:
 	.text       start:0x80043A00 end:0x80043BC8
 
 game/btlanm_80043A00.c:
@@ -1787,7 +1787,7 @@ game/fn_8005B8CC.c:
 game/fn_8005B8E8.c:
 	.text       start:0x8005B780 end:0x8005B7B0
 
-game/gutil_8005B8AC.c:
+game/dvd_load_directory.c:
 	.text       start:0x8005B7B0 end:0x8005B898
 
 game/fn_8005BA00.c:
