@@ -25,7 +25,7 @@ extern void fn_800639B4(...);
 extern void fn_800C45B8(...);
 extern void HasSkill(...);
 extern void fn_80147578(...);
-extern void fn_80185060(...);
+extern void fn_80185060(void *a, void *b);
 extern void DestroyMatchingProcInstance(...);
 extern void fn_8018851C(...);
 
@@ -1242,14 +1242,11 @@ asm void fn_80184F20(...) {
     blr
 }
 
-asm void fn_80185060(...) {
-    nofralloc
-    lwz r5, 0x30(r3)
-    lwz r0, 0x30(r4)
-    cmplw r5, r0
-    bnelr
-    stw r3, 0x34(r4)
-    blr
+void fn_80185060(void *a, void *b) {
+    if (*(unsigned int *)((char *)a + 0x30) != *(unsigned int *)((char *)b + 0x30)) {
+        return;
+    }
+    *(void **)((char *)b + 0x34) = a;
 }
 
 asm void DestroyMatchingProcInstance(...) {
