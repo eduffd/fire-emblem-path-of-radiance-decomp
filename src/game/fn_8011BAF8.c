@@ -1,6 +1,6 @@
 extern unsigned char lbl_80274508[0x101];
 extern unsigned char lbl_80367A48;
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern unsigned int lbl_80367110;
 extern unsigned char lbl_80331FB8[0x48];
 
@@ -16,7 +16,7 @@ void* fn_8011BB24(void) {
 }
 
 unsigned char fn_8011BB34(void) {
-    if (lbl_80330708[0x10] > 0x1f) {
+    if (BMapState[0x10] > 0x1f) {
         return 2;
     }
     if ((lbl_80367110 & 0x10) == 0 && fn_801E3620(&lbl_80331FB8) == 0) {

@@ -12,7 +12,7 @@ extern void fn_80071740(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008D510(...);
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern float lbl_80369378;
 extern float lbl_8036937C;
 extern float lbl_80369380;
@@ -142,10 +142,10 @@ asm void fn_80074DEC(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     clrlwi r4, r5, 24
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x4(r3)
     bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
@@ -179,9 +179,9 @@ asm void fn_80074E4C(...) {
     lwz r12, 0x4c(r12)
     mtctr r12
     bctrl
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lbz r4, 0x3a(r31)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x4(r3)
     bl GetItemSlotByIndex
     lbz r0, 0x39(r31)
@@ -205,9 +205,9 @@ asm void fn_80074EB0(...) {
     li r3, 0x10
     blr
     L74EC4:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lbz r0, 0x3a(r5)
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5
     stb r0, 0x14(r4)
     blr
@@ -217,9 +217,9 @@ asm void fn_80074EDC(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lbz r4, 0x3a(r4)
     lwz r3, 0x4(r3)
     bl GetItemSlotByIndex

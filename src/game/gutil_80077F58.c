@@ -4,7 +4,7 @@ extern void fn_80019E04(...);
 extern void fn_8010FF24(...);
 extern void fn_80166AE8(...);
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8032BB58[];
 
 asm void fn_80078224(...) {
@@ -45,9 +45,9 @@ asm void fn_80078224(...) {
     li r3, 0x0
     b L78320
     L782B0:
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lis r3, lbl_8032BB58@ha
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     li r6, 0x7
     lwz r4, 0x0(r4)
     addi r3, r3, lbl_8032BB58@l
@@ -63,15 +63,15 @@ asm void fn_80078224(...) {
     lhz r0, 0xe(r3)
     cmpw r4, r0
     bne L7830C
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x31
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stb r0, 0x8(r3)
     b L7831C
     L7830C:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x2a
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stb r0, 0x8(r3)
     L7831C:
     li r3, 0x5

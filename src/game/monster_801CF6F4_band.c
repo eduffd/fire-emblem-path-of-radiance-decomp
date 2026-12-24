@@ -7,7 +7,7 @@ extern unsigned char lbl_8028FDB0[0x10];
 /* fn_801CF6F4: three-level vtable-chain dtor, same shape as the landed
  * fn_80134DA8 (4-level): each level's inlined body re-tests the object
  * pointer before overwriting the vtable pointer at +0, then the destroy
- * flag gates fn_800C428C. Returns the object pointer. */
+ * flag gates OperatorDelete. Returns the object pointer. */
 void* fn_801CF6F4(void* arg0, short arg1) {
     void* p = arg0;
     if (p != 0) {

@@ -1,10 +1,10 @@
 extern void ProcClearCallback(void*);
 extern void ProcJumpToLabel(void*, int);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 void fn_801B97C8(void* arg0) {
-    switch (lbl_802EF4C8[8]) {
+    switch (BMapMenuState[8]) {
     case 0x81:
         ProcClearCallback(arg0);
         break;

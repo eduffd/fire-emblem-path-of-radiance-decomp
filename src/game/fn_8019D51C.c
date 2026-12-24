@@ -8,7 +8,7 @@ extern void fn_80098094(...);
 extern void fn_8009809C(...);
 extern void strcpy(...);
 
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 asm void fn_8019D51C(...) {
     nofralloc
@@ -89,9 +89,9 @@ asm void fn_8019D51C(...) {
     cmplwi r5, 0x0
     beq L9D65C
     lbz r3, 0x19e(r5)
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     lbz r0, 0x19f(r5)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     extsb r3, r3
     extsb r0, r0
     add r3, r4, r3
@@ -106,9 +106,9 @@ asm void fn_8019D51C(...) {
     cmplwi r5, 0x0
     beq L9D69C
     lbz r3, 0x19e(r5)
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     lbz r0, 0x19f(r5)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     extsb r3, r3
     extsb r0, r0
     add r3, r4, r3

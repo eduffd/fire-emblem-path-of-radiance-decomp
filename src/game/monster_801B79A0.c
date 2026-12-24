@@ -35,7 +35,7 @@ extern void strcpy(...);
 
 extern unsigned char lbl_8027C5A8[];
 extern unsigned char lbl_8027C5C8[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_803301A8[];
 extern int lbl_80367214;
 extern int lbl_80367240;
@@ -805,9 +805,9 @@ asm void fn_801B8550(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r0, 0x24(r1)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     mr r30, r3
@@ -844,9 +844,9 @@ asm void fn_801B8550(...) {
     b Lb8630
     Lb85e0:
     li r0, 0x0
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stb r0, 0x4eea(r28)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lbz r4, 0x19e(r30)
     lbz r5, 0x19f(r30)
     lbz r6, 0x19e(r29)
@@ -892,9 +892,9 @@ asm void fn_801B8674(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r0, 0x24(r1)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     stmw r26, 0x8(r1)
     mr r28, r3
     addis r31, r4, 0x2
@@ -934,9 +934,9 @@ asm void fn_801B8674(...) {
     b Lb875c
     Lb870c:
     li r0, 0x0
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stb r0, 0x4eea(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lbz r4, 0x19e(r27)
     lbz r5, 0x19f(r27)
     lbz r6, 0x19e(r26)

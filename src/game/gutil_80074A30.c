@@ -1,4 +1,4 @@
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 
 extern int HasSkill(void* arg0, int arg1);
@@ -7,10 +7,10 @@ extern void* fn_80019DF0();
 extern int fn_8010586C();
 
 int fn_80074A38(void) {
-    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x18) == 0) {
+    if ((unsigned char)HasSkill((char*)*(void**)BMapMenuState + 0x1bc, 0x18) == 0) {
         return 3;
     }
-    fn_80029C08(*(void**)lbl_802EF4C8);
+    fn_80029C08(*(void**)BMapMenuState);
     return *(void**)lbl_802EF4E0 != 0 ? 0 : 2;
 }
 

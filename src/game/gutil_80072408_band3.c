@@ -22,10 +22,10 @@ typedef struct FeObj {
     unsigned short unk3a;
 } FeObj;
 
-extern Tbl lbl_802EF4C8;
+extern Tbl BMapMenuState;
 extern unsigned short lbl_80311D50[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8036723A;
 extern void* lbl_80367240;
 extern void* lbl_8036737C;

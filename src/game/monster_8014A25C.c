@@ -1,6 +1,6 @@
 
 extern void fn_80023068(...);
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern float lbl_8036A7F0;
 extern double lbl_8036A7F8;
 
@@ -19,14 +19,14 @@ asm void fn_8014CB14(...) {
     lbz r6, 0x19f(r4)
     mr r31, r3
     extsb r0, r0
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     xoris r0, r0, 0x8000
     stw r5, 0x10(r1)
     extsb r6, r6
     lfd f2, lbl_8036A7F8(r0)
     stw r0, 0x14(r1)
     xoris r0, r6, 0x8000
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     lfd f0, 0x10(r1)
     stw r0, 0xc(r1)
     fsubs f31, f0, f2
@@ -69,9 +69,9 @@ asm void fn_8014CBD8(...) {
     stw r31, 0xc(r1)
     lfs f0, lbl_8036A7F0(r0)
     mr r31, r3
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     fadds f30, f1, f0
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     fadds f31, f2, f0
     stfs f30, 0x524(r31)
     fmr f1, f30

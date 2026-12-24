@@ -6,7 +6,7 @@ extern void fn_80165E90(...);
 extern void fn_801660A8(...);
 extern void fn_801660C4(...);
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_80038A48(...) {
     nofralloc
@@ -1038,8 +1038,8 @@ asm void fn_80039408(...) {
     subf r0, r0, r31
     extsb r31, r0
     L3984c:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c0
     bl fn_801660A8
     lwz r6, 0x188(r30)

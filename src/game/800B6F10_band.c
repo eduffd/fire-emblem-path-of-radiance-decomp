@@ -31,11 +31,11 @@ extern void* lbl_803682F0;
 extern unsigned int lbl_80367110;
 extern unsigned char lbl_8028D26C[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_8031FFC0[];
-extern unsigned char lbl_80330EAC[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BattleAnimState[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 
 int fn_800B6F10(void) {
     CreateProcChild(lbl_8028D26C, GetEventProcInstance());
@@ -110,7 +110,7 @@ int fn_800B7140(void* arg0) {
 }
 
 unsigned char fn_800B719C(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -123,9 +123,9 @@ unsigned char fn_800B7200(void) {
 
 int fn_800B7210(void) {
     fn_800162B8();
-    fn_801A7CDC(lbl_80330EAC);
+    fn_801A7CDC(BattleAnimState);
     fn_80016DE0();
-    fn_8002297C(lbl_802CA518);
+    fn_8002297C(MapGrid);
     return 1;
 }
 
@@ -138,7 +138,7 @@ int fn_800B7250(void) {
 
 int fn_800B727C(void) {
     char buf[0x78];
-    fn_800BDED8(lbl_80330708 + 0xB4);
+    fn_800BDED8(BMapState + 0xB4);
     fn_800162B8();
     fn_801E3654(buf, lbl_80367840);
     HeapFree(lbl_80367840);

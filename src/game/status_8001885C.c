@@ -1,5 +1,5 @@
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern char lbl_803671C8;
 extern int lbl_803671C4;
 extern float lbl_80368C8C;
@@ -17,8 +17,8 @@ asm void fn_800188A4(...) {
     lbz r0, lbl_803671C8(r0)
     cmplwi r0, 0x0
     bne L188E4
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r4, r4, BMapState@l
     lfs f0, 0x52c(r4)
     stfs f0, 0x4c(r5)
     lfs f0, 0x530(r4)

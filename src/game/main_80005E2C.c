@@ -15,7 +15,7 @@ extern void fn_801E379C(...);
 extern void fn_801ED3D4(...);
 extern unsigned char jumptable_80283748[];
 extern unsigned char lbl_802832FC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_803682F0;
 extern double lbl_80368B60;
 
@@ -40,16 +40,16 @@ asm void fn_80005F04(...) {
     lwzx r0, r3, r0
     mtctr r0
     bctr
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lbz r0, 0x9f(r3)
     rlwimi r0, r4, 3, 28, 28
     stb r0, 0x9f(r3)
     lbz r4, 0x64(r31)
     bl fn_8014D2B0
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D41C
     la r3, lbl_803682F0
     bl fn_801E2594
@@ -88,9 +88,9 @@ asm void fn_80005F04(...) {
     stw r0, 0x60(r3)
     b L060E4
     L0600C:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lis r4, 0x4330
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r4, 0x8(r1)
     lbz r5, 0x52(r3)
     lbz r0, 0x53(r3)

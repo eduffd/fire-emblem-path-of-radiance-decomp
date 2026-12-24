@@ -1,8 +1,8 @@
 /* Band of game/monster_801A30C0.s: .text 0x801A3668-0x801A3978. */
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern unsigned char lbl_802EF4E0[0x7D8];
-extern unsigned char lbl_80330EAC[0xCC4];
+extern unsigned char BattleAnimState[0xCC4];
 extern unsigned char lbl_8027B368[];
 
 extern void fn_8002AA34(void);
@@ -28,10 +28,10 @@ int fn_801A3668(void) {
 }
 
 int fn_801A36A0(void* arg) {
-    fn_801A7794(lbl_80330EAC, *(void**)lbl_802EF4C8, *(void**)(lbl_802EF4C8 + 4));
-    fn_801A49AC(lbl_80330EAC, lbl_802EF4C8[0xa]);
-    fn_80036150(lbl_80330EAC);
-    fn_801A3B40(*(void**)fn_800285C0(lbl_802EF4C8), arg, fn_801A372C);
+    fn_801A7794(BattleAnimState, *(void**)BMapMenuState, *(void**)(BMapMenuState + 4));
+    fn_801A49AC(BattleAnimState, BMapMenuState[0xa]);
+    fn_80036150(BattleAnimState);
+    fn_801A3B40(*(void**)fn_800285C0(BMapMenuState), arg, fn_801A372C);
     return 0;
 }
 
@@ -40,8 +40,8 @@ void fn_801A372C(void) {
     register int hi;
     unsigned char* q;
     asm {
-        lis hi, lbl_80330EAC@ha
-        addi p, hi, lbl_80330EAC@l
+        lis hi, BattleAnimState@ha
+        addi p, hi, BattleAnimState@l
     }
     fn_80104480(p + 0x484);
     q = *(unsigned char**)(p + 0x560) + 0x1a4;
@@ -60,8 +60,8 @@ int fn_801A37A4(void* arg) {
     int nv;
     int i;
     char* q;
-    v1 = *(char**)lbl_802EF4C8;
-    v2 = *(char**)fn_800285C0(lbl_802EF4C8);
+    v1 = *(char**)BMapMenuState;
+    v2 = *(char**)fn_800285C0(BMapMenuState);
     if (v2 == fn_80019E04(lbl_8027B368 + 0x1e6)) {
         sel = 0xa;
     } else if (v2 == fn_80019E04(lbl_8027B368 + 0x1ef)) {
@@ -85,9 +85,9 @@ int fn_801A37A4(void* arg) {
         q = fn_8002F740();
         fn_800381EC(q, (int)v2 + (signed char)q[0x1a8]);
     }
-    fn_801A75DC(lbl_80330EAC, *(char**)lbl_802EF4C8, -1);
-    fn_801A49AC(lbl_80330EAC, lbl_802EF4C8[0xa]);
-    fn_80036150(lbl_80330EAC);
-    fn_801A3B40(*(char**)fn_800285C0(lbl_802EF4C8), arg, 0);
+    fn_801A75DC(BattleAnimState, *(char**)BMapMenuState, -1);
+    fn_801A49AC(BattleAnimState, BMapMenuState[0xa]);
+    fn_80036150(BattleAnimState);
+    fn_801A3B40(*(char**)fn_800285C0(BMapMenuState), arg, 0);
     return 0;
 }

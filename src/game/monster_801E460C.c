@@ -82,8 +82,8 @@ extern void fn_801EA430(...);
 extern void fn_80230BCC(...);
 
 extern char lbl_8027EB78[];
-extern char lbl_80330708[];
-extern char lbl_80330D68[];
+extern char BMapState[];
+extern char HelpWindowState[];
 extern char lbl_80332000[];
 extern char lbl_80332020[];
 extern char lbl_80332260[];
@@ -179,8 +179,8 @@ L801E4644:
     lbz r0, 0x31(r29)
     cmpwi r0, 0x1
     bne L801E4698
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E4698
@@ -191,8 +191,8 @@ L801E4644:
 L801E4698:
     rlwinm. r0, r31, 0, 25, 25
     beq L801E46F8
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E46F8
@@ -218,8 +218,8 @@ L801E46E0:
 L801E46F8:
     rlwinm. r0, r31, 0, 26, 26
     beq L801E475C
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E475C
@@ -246,8 +246,8 @@ L801E4744:
 L801E475C:
     rlwinm. r0, r31, 0, 20, 20
     beq L801E4830
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E4830
@@ -278,13 +278,13 @@ L801E47CC:
     lha r3, 0xc(r1)
     lis r6, 0x4330
     lha r0, 0xe(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r4, r3, 0x8000
     stw r6, 0x10(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B6E0(r0)
     stw r4, 0x14(r1)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     mr r4, r29
     lfd f0, 0x10(r1)
     stw r0, 0x1c(r1)
@@ -293,9 +293,9 @@ L801E47CC:
     lfd f0, 0x18(r1)
     fsubs f2, f0, f2
     bl fn_8016758C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -303,20 +303,20 @@ L801E47CC:
 L801E4830:
     andi. r0, r31, 0xa00
     beq L801E485C
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E485C
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b L801E48E4
 L801E485C:
     rlwinm. r0, r31, 0, 22, 22
     beq L801E489C
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L801E489C
@@ -1290,10 +1290,10 @@ L801E55C8:
     extsh r26, r0
     bl GetScaledFontHeight
     subfic r0, r3, 0x20
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     srawi r0, r0, 1
     la r29, lbl_8036833C(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     extsh r0, r0
     add r27, r26, r0
     addi r23, r3, 0x74
@@ -2022,10 +2022,10 @@ L801E6098:
     extsh r26, r0
     bl GetScaledFontHeight
     subfic r0, r3, 0x20
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     srawi r0, r0, 1
     la r28, lbl_8036833C(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     extsh r0, r0
     add r29, r26, r0
     addi r23, r3, 0x74
@@ -2467,10 +2467,10 @@ L801E6710:
     extsh r26, r0
     bl GetScaledFontHeight
     subfic r0, r3, 0x20
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     srawi r0, r0, 1
     la r29, lbl_8036833C(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     extsh r0, r0
     add r27, r26, r0
     addi r23, r3, 0x74
@@ -4271,8 +4271,8 @@ L801E825C:
     lwz r3, 0x5c(r29)
     bl fn_80057860
 L801E8270:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E831C
@@ -4303,13 +4303,13 @@ L801E82D8:
     lha r3, 0x1c(r1)
     lis r5, 0x4330
     lha r0, 0x1e(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r6, r3, 0x8000
     stw r5, 0x20(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B6E0(r0)
     stw r6, 0x24(r1)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     lfd f0, 0x20(r1)
     stw r0, 0x2c(r1)
     fsubs f1, f0, f2
@@ -4444,8 +4444,8 @@ L801E84BC:
     li r4, 0x4
     bl ProcJumpToLabel
 L801E84C8:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E8574
@@ -4476,13 +4476,13 @@ L801E8530:
     lha r3, 0x18(r1)
     lis r5, 0x4330
     lha r0, 0x1a(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r6, r3, 0x8000
     stw r5, 0x28(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B6E0(r0)
     stw r6, 0x2c(r1)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     lfd f0, 0x28(r1)
     stw r0, 0x24(r1)
     fsubs f1, f0, f2
@@ -5201,8 +5201,8 @@ L801E8EDC:
     lwz r3, 0x5c(r30)
     bl fn_80057860
 L801E8EFC:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E8FA8
@@ -5233,13 +5233,13 @@ L801E8F64:
     lha r3, 0x14(r1)
     lis r5, 0x4330
     lha r0, 0x16(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r6, r3, 0x8000
     stw r5, 0x18(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B6E0(r0)
     stw r6, 0x1c(r1)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     lfd f0, 0x18(r1)
     stw r0, 0x24(r1)
     fsubs f1, f0, f2
@@ -5348,8 +5348,8 @@ L801E9100:
     li r4, 0x4
     bl ProcJumpToLabel
 L801E910C:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L801E91B8
@@ -5380,13 +5380,13 @@ L801E9174:
     lha r3, 0x10(r1)
     lis r5, 0x4330
     lha r0, 0x12(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r6, r3, 0x8000
     stw r5, 0x20(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B6E0(r0)
     stw r6, 0x24(r1)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     lfd f0, 0x20(r1)
     stw r0, 0x1c(r1)
     fsubs f1, f0, f2
@@ -5753,8 +5753,8 @@ L801E9658:
     blt L801E9650
 L801E9660:
     lwz r3, 0x8(r31)
-    lis r4, lbl_80330708@ha
-    addi r5, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r5, r4, BMapState@l
     lbz r4, 0x0(r3)
     addi r3, r5, 0x84
     bl fn_80105D4C
@@ -5811,8 +5811,8 @@ L801E971C:
     blt L801E9714
 L801E9724:
     lwz r3, 0x8(r31)
-    lis r4, lbl_80330708@ha
-    addi r5, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r5, r4, BMapState@l
     lbz r4, 0x0(r3)
     addi r3, r5, 0x74
     bl HasSkill

@@ -1,4 +1,4 @@
-extern char lbl_802B14E4[];
+extern char UnitTable[];
 
 void* fn_8002F62C(void* a, int b) {
     int n = *(int*)((char*)a + 4);
@@ -54,7 +54,7 @@ void* fn_8002F740(void* a) {
     unsigned char c = ((unsigned char*)a)[2];
 
     if (c != 0) {
-        return lbl_802B14E4 + (c - 1) * 0x280;
+        return UnitTable + (c - 1) * 0x280;
     }
     return 0;
 }

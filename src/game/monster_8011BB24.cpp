@@ -21,8 +21,8 @@ extern unsigned char fn_801E3620(void* arg0);
 
 extern char lbl_80274508[];
 extern char lbl_80331FB8[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 
 int fn_8011BBA4(void* arg0, void* arg1, void* arg2) {
@@ -33,7 +33,7 @@ int fn_8011BBA4(void* arg0, void* arg1, void* arg2) {
         int res2 = ((B*)*(void**)((char*)arg1 + 0x3c))->m2();
         short v32 = *(short*)((char*)arg2 + 0x32);
         float d2 = (float)((short)res2 + v32);
-        if (lbl_80330708[0x10] > 0x1f) {
+        if (BMapState[0x10] > 0x1f) {
             fn_80176888(lbl_80274508 + 0x398, arg1, d1, d2);
         } else {
             if ((lbl_80367110 & 0x10) == 0) {
@@ -44,7 +44,7 @@ int fn_8011BBA4(void* arg0, void* arg1, void* arg2) {
         }
         return 0;
     }
-    lbl_802EF4C8[8] = 0x87;
+    BMapMenuState[8] = 0x87;
     return 5;
 }
 

@@ -1,7 +1,7 @@
 /* Fourteen-function band of game/debug_800A39F8.s: .text 0x800A6720-0x800A6B44. */
 
-extern unsigned char lbl_802EF4C8[0x18];
-extern unsigned char lbl_80330EAC[0xCC4];
+extern unsigned char BMapMenuState[0x18];
+extern unsigned char BattleAnimState[0xCC4];
 extern unsigned char lbl_8028C750[0xA8];
 extern void fn_801A75DC(void*, void*, int);
 extern void fn_801A4714(void*, int);
@@ -24,23 +24,23 @@ typedef struct MenuBits {
 } MenuBits;
 
 int fn_800A6720(void* arg0) {
-    void* base = *(void**)lbl_802EF4C8;
-    fn_801A75DC(lbl_80330EAC, base, -1);
-    fn_801A4714(lbl_80330EAC, lbl_802EF4C8[0xa]);
-    ((MenuBits*)&lbl_80330EAC[0x1a6])->mode = 7;
+    void* base = *(void**)BMapMenuState;
+    fn_801A75DC(BattleAnimState, base, -1);
+    fn_801A4714(BattleAnimState, BMapMenuState[0xa]);
+    ((MenuBits*)&BattleAnimState[0x1a6])->mode = 7;
     fn_8019CA24(arg0, 0);
     return 1;
 }
 
 void fn_800A67A4(void) {
-    fn_801044C4((char*)*(void**)lbl_802EF4C8 + 0x1a4);
+    fn_801044C4((char*)*(void**)BMapMenuState + 0x1a4);
 }
 
 int fn_800A67D4(void* arg0) {
-    void* base = *(void**)lbl_802EF4C8;
-    fn_801A75DC(lbl_80330EAC, base, -1);
-    fn_801A4714(lbl_80330EAC, lbl_802EF4C8[0xa]);
-    fn_8010446C((char*)lbl_80330EAC + 0x1a4);
+    void* base = *(void**)BMapMenuState;
+    fn_801A75DC(BattleAnimState, base, -1);
+    fn_801A4714(BattleAnimState, BMapMenuState[0xa]);
+    fn_8010446C((char*)BattleAnimState + 0x1a4);
     fn_8019CA6C(arg0, 0);
     return 1;
 }
@@ -50,9 +50,9 @@ int fn_800A6850(void* arg0) {
 }
 
 int fn_800A6868(void* arg0) {
-    void* base = *(void**)lbl_802EF4C8;
-    fn_801A75DC(lbl_80330EAC, base, -1);
-    fn_801A47B0(lbl_80330EAC, lbl_802EF4C8[0xa], 0x7f);
+    void* base = *(void**)BMapMenuState;
+    fn_801A75DC(BattleAnimState, base, -1);
+    fn_801A47B0(BattleAnimState, BMapMenuState[0xa], 0x7f);
     fn_8019C994(arg0, 0);
     return 1;
 }
@@ -63,9 +63,9 @@ int fn_800A68D8(void* arg0) {
 }
 
 int fn_800A6920(void* arg0) {
-    void* base = *(void**)lbl_802EF4C8;
-    fn_801A75DC(lbl_80330EAC, base, -1);
-    fn_801A47B0(lbl_80330EAC, lbl_802EF4C8[0xa], 0xa);
+    void* base = *(void**)BMapMenuState;
+    fn_801A75DC(BattleAnimState, base, -1);
+    fn_801A47B0(BattleAnimState, BMapMenuState[0xa], 0xa);
     fn_8019C9DC(arg0, 0);
     return 1;
 }

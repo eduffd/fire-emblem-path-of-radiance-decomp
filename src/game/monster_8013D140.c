@@ -30,7 +30,7 @@ extern void GetPaletteColor(...);
 
 extern unsigned char lbl_80276908[];
 extern unsigned char lbl_802F0308[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036A6C0;
@@ -331,8 +331,8 @@ asm void fn_8013D2E0(...) {
     lwz r12, 0x40(r12)
     mtctr r12
     bctrl
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L3d69c
@@ -379,9 +379,9 @@ asm void fn_8013D2E0(...) {
     mr. r4, r3
     beq L3d658
     fmr f1, f31
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     fmr f2, f30
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl fn_80167190
     b L3d69c
     L3d658:
@@ -397,10 +397,10 @@ asm void fn_8013D2E0(...) {
     mtctr r12
     bctrl
     fmr f1, f31
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     fmr f2, f30
     mr r4, r3
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     bl fn_80166DD0
     L3d69c:
     lis r3, lbl_80276908@ha

@@ -9,7 +9,7 @@ extern void fn_8002D780(int arg0);
 extern void fn_8000BD98(void* arg0);
 extern void DestroyProcInstances(void* arg0);
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8026ECB8[];
 extern unsigned char lbl_8028E7F8[];
 
@@ -23,27 +23,27 @@ int fn_800B6CD8(void* arg0) {
 }
 
 int fn_800B6D20(void* arg0) {
-    fn_8014CC5C(lbl_80330708, arg0);
+    fn_8014CC5C(BMapState, arg0);
     return 1;
 }
 
 int fn_800B6D50(signed char arg0, signed char arg1) {
-    fn_8014CF10(lbl_80330708, arg0, arg1);
+    fn_8014CF10(BMapState, arg0, arg1);
     return 1;
 }
 
 int fn_800B6D88(void* arg0) {
-    fn_8014CF48(lbl_80330708, arg0);
+    fn_8014CF48(BMapState, arg0);
     return 1;
 }
 
 int fn_800B6DB8(signed char arg0, signed char arg1) {
-    fn_8014D204(lbl_80330708, arg0, arg1);
+    fn_8014D204(BMapState, arg0, arg1);
     return 1;
 }
 
 unsigned char fn_800B6DF0(void) {
-    return lbl_80330708[0x56];
+    return BMapState[0x56];
 }
 
 int fn_800B6E00(int arg0) {
@@ -59,7 +59,7 @@ int fn_800B6E00(int arg0) {
         v = 7;
         break;
     }
-    lbl_80330708[0x54] = v;
+    BMapState[0x54] = v;
     fn_8002D780(2);
     fn_8000BD98(lbl_8026ECB8 + 0x98B);
     DestroyProcInstances(lbl_8028E7F8);

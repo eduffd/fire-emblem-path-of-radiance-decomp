@@ -20,20 +20,20 @@ extern void fn_8010FF24(...);
 extern void IsHelpProcActive(...);
 
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 
 asm void fn_80076398(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lis r3, lbl_8032BB58@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     li r6, 0x7
     addi r3, r3, lbl_8032BB58@l
     lwz r4, 0x0(r4)
@@ -57,9 +57,9 @@ asm void fn_800763DC(...) {
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
     bl fn_80070EE0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lis r4, lbl_8032BB58@ha
-    addi r5, r3, lbl_802EF4C8@l
+    addi r5, r3, BMapMenuState@l
     li r6, 0x7
     addi r3, r4, lbl_8032BB58@l
     lbz r4, 0xd(r5)
@@ -72,17 +72,17 @@ asm void fn_800763DC(...) {
     lbz r29, 0x1(r31)
     lbz r28, 0x0(r31)
     bl fn_8001DDBC
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r29
     mr r4, r28
     mr r6, r30
     bl fn_8002011C
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x0(r31)
     lbz r5, 0x1(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lbz r6, 0x3(r31)
     bl fn_8001EF80
     bl fn_8004A224
@@ -114,10 +114,10 @@ asm void fn_800764B8(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     clrlwi r4, r5, 24
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stw r31, 0xc(r1)
     lwz r3, 0x0(r3)
     bl GetItemSlot
@@ -128,8 +128,8 @@ asm void fn_800764B8(...) {
     li r3, 0x3
     b L76560
 L764f4:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8009339C
     clrlwi. r0, r3, 24
@@ -137,8 +137,8 @@ L764f4:
     li r3, 0x2
     b L76560
 L76514:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0x8(r3)
     cmplwi r0, 0x27
     bne L76538
@@ -178,9 +178,9 @@ asm void fn_80076574(...) {
     li r3, 0x10
     b L765ac
 L76594:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lbz r4, 0x3a(r5)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_800951D0
     li r3, 0x5
@@ -207,9 +207,9 @@ asm void fn_800765BC(...) {
     li r3, 0x0
     b L76694
 L765f0:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lbz r4, 0x3a(r29)
-    lwz r29, lbl_802EF4C8@l(r3)
+    lwz r29, BMapMenuState@l(r3)
     mr r3, r29
     bl GetItemSlot
     lwz r3, 0x0(r3)
@@ -229,24 +229,24 @@ L7661c:
 L76634:
     li r31, 0x0
 L76638:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x5
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     li r5, -0x1
     bl fn_80022DAC
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x8
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     li r5, 0x0
     bl fn_80022DAC
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x19e(r29)
     lbz r5, 0x19f(r29)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     mr r6, r30
     clrlwi r7, r31, 24
     bl fn_8002011C
@@ -279,22 +279,22 @@ asm void fn_800766D4(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L766fc
     li r3, 0x40
     b L76730
 L766fc:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     bl fn_800281F4
     clrlwi. r0, r3, 24
     bne L7672c
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0x16(r3)
     cmplwi r0, 0x0
     beq L7672c
@@ -343,9 +343,9 @@ asm void fn_80076798(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r5, r3, lbl_802EF4C8@l
+    addi r5, r3, BMapMenuState@l
     lbz r0, 0x12(r5)
     extsb. r0, r0
     beq L767c0

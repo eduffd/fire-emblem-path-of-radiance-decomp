@@ -2,7 +2,7 @@
 extern void GetProcInstanceByIndex(...);
 extern void IsHelpProcActive(...);
 
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 
@@ -47,8 +47,8 @@ asm void fn_8016A9D4(...) {
     and r29, r4, r0
     rlwinm. r0, r29, 0, 23, 23
     beq L6AA9C
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L6AA9C
@@ -107,8 +107,8 @@ asm void fn_8016A9D4(...) {
     L6AB3C:
     rlwinm. r0, r29, 0, 19, 19
     beq L6AB78
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L6AB78

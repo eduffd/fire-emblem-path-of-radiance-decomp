@@ -6,7 +6,7 @@ extern void CreateProcChild(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
 extern unsigned char lbl_80294604[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern double lbl_8036AB60;
 
 asm void fn_80177D50(...) {
@@ -55,9 +55,9 @@ asm void fn_80177D50(...) {
     lis r3, lbl_80294604@ha
     addi r3, r3, lbl_80294604@l
     bl FindProcInstance
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     li r0, 0x85
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     mr r31, r3
     stb r0, 0x8(r4)
     li r4, 0x16

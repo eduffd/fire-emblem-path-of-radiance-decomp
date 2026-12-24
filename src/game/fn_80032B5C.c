@@ -2,7 +2,7 @@
    Head of the claim: the two float functions behind it (fn_80032B90, fn_80032C80,
    7 float instructions each) stay asm — dance class. */
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 int fn_80032B5C(void* arg0, void* arg1) {
     void* p;
@@ -15,7 +15,7 @@ int fn_80032B5C(void* arg0, void* arg1) {
     if (p == 0) {
         result = 0x10;
     } else {
-        w = lbl_802EF4C8;
+        w = BMapMenuState;
         v0 = *(unsigned char*)p;
         v1 = *(unsigned char*)((char*)p + 1);
         result = 5;

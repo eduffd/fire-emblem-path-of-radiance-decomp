@@ -14,15 +14,15 @@ extern void fn_801B79A0(...);
 extern void snprintf(...);
 
 extern unsigned char lbl_80268E40[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 
 asm void fn_80026BD0(...) {
     nofralloc
     stwu r1, -0xa0(r1)
     mflr r0
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     stw r0, 0xa4(r1)
-    addi r4, r4, lbl_80330EAC@l
+    addi r4, r4, BattleAnimState@l
     addi r5, r4, 0x2e0
     stmw r27, 0x8c(r1)
     mr r30, r3
@@ -33,8 +33,8 @@ asm void fn_80026BD0(...) {
     bne L26c08
     mr r31, r4
 L26c08:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     andi. r0, r0, 0x5
     bne L26c30
@@ -118,11 +118,11 @@ asm void fn_80026D24(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330EAC@l
+    addi r3, r4, BattleAnimState@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
@@ -145,8 +145,8 @@ L26d74:
     li r3, 0x0
     b L26e0c
 L26d8c:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     bl fn_801A46BC
     li r28, 0x0
     mr r29, r3

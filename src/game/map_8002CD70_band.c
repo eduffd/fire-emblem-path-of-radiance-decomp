@@ -21,12 +21,12 @@ extern unsigned char fn_80015610(SSub* a, SSub* b);
 extern unsigned char fn_800BF1E8(void* arg);
 extern unsigned char fn_8003DC80(void* a, void* b);
 extern unsigned char fn_80093088(void* arg);
-extern unsigned char lbl_802EF4C8[0x20];
+extern unsigned char BMapMenuState[0x20];
 extern unsigned char lbl_802EF4E0[];
 
 void fn_8002CD70(void* arg0, SWork* arg1) {
-    ((SWork**)lbl_802EF4C8)[1] = arg1;
-    if (fn_800BF1E8(lbl_802EF4C8) != 0) {
+    ((SWork**)BMapMenuState)[1] = arg1;
+    if (fn_800BF1E8(BMapMenuState) != 0) {
         fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
                     ((unsigned char*)arg1)[0x19F],
                     ((unsigned char*)arg1)[0x198], 0);

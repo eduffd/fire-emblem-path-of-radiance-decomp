@@ -2,7 +2,7 @@
 extern void ResolveMessageText(...);
 extern void fn_80166AE8(...);
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 
 asm void fn_80076A88(...) {
     nofralloc
@@ -42,9 +42,9 @@ asm void fn_80076A88(...) {
     li r3, 0x0
     b L76B28
     L76B14:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x1e
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5
     stb r0, 0x8(r4)
     L76B28:

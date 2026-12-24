@@ -15,9 +15,9 @@ extern void SetObjectText(...);
 extern void fn_801AFD60(...);
 
 extern unsigned char lbl_8027BD18[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 
@@ -490,9 +490,9 @@ asm void fn_801AF020(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x24(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     mr r30, r3
@@ -516,8 +516,8 @@ asm void fn_801AF020(...) {
     bl fn_80094ABC
     b LAF0AC
     LAF088:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq LAF0AC
@@ -526,9 +526,9 @@ asm void fn_801AF020(...) {
     addi r3, r3, lbl_803200AC@l
     bl fn_800C3C1C
     LAF0AC:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r0, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stb r0, 0x51(r3)
     b LAF130
     LAF0C0:

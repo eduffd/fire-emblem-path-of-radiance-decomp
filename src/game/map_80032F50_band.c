@@ -3,7 +3,7 @@
    pointer at work+0x40, a bare fn_8004A224 call, and a fn_8001D818 setter
    seeded from the lbl_802695F0 key table. */
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_802695F0[];
 extern char lbl_80367278[8];
 
@@ -15,7 +15,7 @@ extern void* fn_80019E04(char* arg0);
 extern void fn_8001D818(char* arg0, void* arg1);
 
 void fn_80032F50(void) {
-    fn_80037D54(*(void**)lbl_802EF4C8);
+    fn_80037D54(*(void**)BMapMenuState);
 }
 
 int fn_80032F7C(void* arg0, void* arg1) {
@@ -31,7 +31,7 @@ int fn_80032F7C(void* arg0, void* arg1) {
     } else if (fn_8002F740(p) != 0) {
         result = fn_8002F480(arg0, arg1);
     } else if (*(unsigned char*)((char*)p + 3) != 0) {
-        w = lbl_802EF4C8;
+        w = BMapMenuState;
         v0 = *(unsigned char*)p;
         v1 = *(unsigned char*)((char*)p + 1);
         result = 5;

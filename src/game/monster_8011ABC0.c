@@ -20,7 +20,7 @@ extern char lbl_80274508[];
 extern char lbl_8028F814[];
 extern char lbl_8028F7D8[];
 extern int lbl_802CA264;
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern float lbl_8036A1E8;
 extern float lbl_8036A1F8;
 extern float lbl_8036A200;
@@ -248,9 +248,9 @@ asm void fn_8011AE6C(...) {
     stw r0, 0x44(r1)
     stw r31, 0x3c(r1)
     mr r31, r3
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r4, 0x30(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfs f0, 0x4(r4)
     stfs f0, 0x34(r31)
     lwz r4, 0x30(r31)
@@ -261,10 +261,10 @@ asm void fn_8011AE6C(...) {
     bl fn_80023430
     stfs f1, 0x3c(r31)
     lis r0, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lfd f2, lbl_8036A1E8+8(r0)
     lbz r4, 0x58(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stw r0, 0x10(r1)
     extsb r4, r4
     lfs f1, lbl_8036A200(r0)

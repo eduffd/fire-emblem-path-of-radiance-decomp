@@ -1,5 +1,5 @@
 /* fn_80026E88 (128B, .text 0x80026E88-0x80026F08) carved from
-   game/item_80026A80.s. Over the lbl_802EF4C8 global: sub0 = *base;
+   game/item_80026A80.s. Over the BMapMenuState global: sub0 = *base;
    v = sub0->0x194; base->0x4 = v; fn_8003EA24(sub0, base->0xF,
    base->0x10); then fn_80183D7C(*base, v, base->0xF, base->0x10, arg).
    The two-signedness-view spelling is load-bearing (6 variants): the
@@ -16,7 +16,7 @@
    callee-saved r30 across the first call; global reads re-materialize
    at point-of-use (cannot CSE across calls). */
 
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 extern void fn_8003EA24(void*, unsigned char, unsigned char);
 extern void fn_80183D7C(void*, int, int, int, int);
 
@@ -34,11 +34,11 @@ struct Sub06E88 {
 };
 
 void fn_80026E88(int arg) {
-    struct Gbl6E88* g = (struct Gbl6E88*)lbl_802EF4C8;
+    struct Gbl6E88* g = (struct Gbl6E88*)BMapMenuState;
     struct Sub06E88* sub0 = g->sub0;
     int v = sub0->field194;
 
     g->field4 = v;
     fn_8003EA24(sub0, g->fF, g->f10);
-    fn_80183D7C(*(struct Sub06E88**)lbl_802EF4C8, v, g->fF, g->f10, arg);
+    fn_80183D7C(*(struct Sub06E88**)BMapMenuState, v, g->fF, g->f10, arg);
 }

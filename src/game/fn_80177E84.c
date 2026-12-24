@@ -1,5 +1,5 @@
 /* fn_80177E84.c - head carve of game/monster_80177E84.s: fn_80177E84
-   (.text 0x80177E84-0x80177F84, 0x100). work = *(char**)lbl_802EF4C8;
+   (.text 0x80177E84-0x80177F84, 0x100). work = *(char**)BMapMenuState;
    an 8-iteration scan over GetItemSlotByIndex(work, i): the item's first word
    gates, then two GetItemFlags(item) u64 gates (& 4, & 0x200, the
    and/and/xor/xor/or. lowering of fn_8004ABD4.c's u64 test), then the
@@ -12,10 +12,10 @@
 extern void* GetItemSlotByIndex(void*, int);
 extern void* GetItemFlags(void*);
 extern int fn_80091EF0(void*, void*);
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 unsigned char fn_80177E84(void) {
-    char* work = *(char**)lbl_802EF4C8;
+    char* work = *(char**)BMapMenuState;
     int found = 0;
     int i;
     void* item;

@@ -29,9 +29,9 @@ extern unsigned char lbl_8028FDB0[];
 extern unsigned char lbl_80292230[];
 extern unsigned char lbl_80295478[];
 extern unsigned char lbl_80299D90[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80367098[];
 extern int lbl_80367110;
 extern int lbl_80367240;
@@ -269,9 +269,9 @@ asm void fn_801DE474(...) {
     addi r3, r1, 0x20
     stw r0, 0x20(r1)
     bl Prim2DCopyColor
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r3, r15
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     mr r4, r16
     lwz r7, 0x68(r5)
     li r5, 0x0
@@ -336,9 +336,9 @@ asm void fn_801DE474(...) {
     addi r3, r1, 0x1c
     stw r0, 0x1c(r1)
     bl Prim2DCopyColor
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r3, r15
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     mr r4, r16
     lwz r7, 0x6c(r5)
     li r5, 0x0
@@ -403,9 +403,9 @@ asm void fn_801DE474(...) {
     addi r3, r1, 0x18
     stw r0, 0x18(r1)
     bl Prim2DCopyColor
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r3, r15
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     mr r4, r16
     lwz r7, 0x18(r5)
     li r5, 0x0
@@ -470,9 +470,9 @@ asm void fn_801DE474(...) {
     addi r3, r1, 0x14
     stw r0, 0x14(r1)
     bl Prim2DCopyColor
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r3, r15
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     mr r4, r16
     lha r7, 0x70(r5)
     li r5, 0x0
@@ -537,9 +537,9 @@ asm void fn_801DE474(...) {
     addi r3, r1, 0x10
     stw r0, 0x10(r1)
     bl Prim2DCopyColor
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r3, r15
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     mr r4, r16
     lha r7, 0x72(r5)
     li r5, 0x0
@@ -588,13 +588,13 @@ asm void fn_801DE474(...) {
     extsh r4, r15
     crxor 6, 6, 6
     bl DrawText
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014C604
     cmplwi r3, 0x0
     beq LDec44
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014C604
     lwz r3, 0x188(r3)
     bl fn_800A8A88
@@ -696,9 +696,9 @@ asm void fn_801DE474(...) {
     clrlwi. r3, r19, 24
     beq LDeda8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r17, r0, r4
     b LDedac
     LDeda8:

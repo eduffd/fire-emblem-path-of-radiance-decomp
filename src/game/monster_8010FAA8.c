@@ -1,6 +1,6 @@
 
 extern void fn_8001F91C(...);
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_8032BB58[];
 
 asm void fn_8010FAA8(...) {
@@ -26,18 +26,18 @@ asm void fn_8010FAA8(...) {
     b L0FB4C
     L0FAF0:
     lbz r0, 0x3(r29)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x0(r29)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lbz r5, 0x1(r29)
     extsb r6, r0
     bl fn_8001F91C
     b L0FB4C
     L0FB10:
     lbz r0, 0x1(r29)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x0(r29)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     extsb r4, r4
     add r3, r3, r4

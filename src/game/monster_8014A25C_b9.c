@@ -10,7 +10,7 @@ typedef struct Entry {
 } Entry;
 
 extern unsigned char lbl_802CA264[];
-extern Entry lbl_802B14E4[];
+extern Entry UnitTable[];
 
 extern unsigned char* fn_80019F04(unsigned char);
 extern void BuildPhaseForceMask(int, void*);
@@ -32,7 +32,7 @@ int fn_8014BEE0(void* arg) {
     BuildPhaseForceMask(4, local);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* q = (unsigned char*)entry->field190;
             if (local[q[8]] != 0) {

@@ -4,7 +4,7 @@ extern void fn_800F0BFC(int a, int b);
 extern void fn_800F0BC8(void);
 extern unsigned char fn_800AA188(void);
 extern unsigned long lbl_80367110[2];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 typedef struct S297C0 {
     void* field0;
@@ -22,8 +22,8 @@ extern void OperatorDelete(void* arg);
 void fn_80029730(void) {
     fn_800F214C();
     fn_800F20E0();
-    fn_800F0BFC(*(float*)((char*)lbl_80330708 + 0x524),
-                *(float*)((char*)lbl_80330708 + 0x528));
+    fn_800F0BFC(*(float*)((char*)BMapState + 0x524),
+                *(float*)((char*)BMapState + 0x528));
     fn_800F0BC8();
 }
 

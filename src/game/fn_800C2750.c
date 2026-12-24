@@ -15,7 +15,7 @@ extern void fn_8019DB68(...);
 
 extern unsigned char lbl_8026FE18[];
 extern unsigned char lbl_80320040[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800C2750(...) {
     nofralloc
@@ -48,8 +48,8 @@ asm void fn_800C2750(...) {
     addi r3, r3, lbl_8026FE18@l
     addi r3, r3, 0x167
     bl fn_80013E24
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r31, r3, 0xb4
     mr r3, r31
     bl fn_800BE228

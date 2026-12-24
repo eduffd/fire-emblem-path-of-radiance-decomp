@@ -52,7 +52,7 @@ extern unsigned char jumptable_80285804[];
 extern unsigned char lbl_8026A600[];
 extern unsigned char lbl_8026A660[];
 extern unsigned char lbl_80285738[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern char lbl_80367288;
 extern char lbl_80367289;
 extern char lbl_8036728A;
@@ -1134,8 +1134,8 @@ asm void fn_80048A3C(...) {
 
 asm void fn_80048A70(...) {
     nofralloc
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r4, r4, BMapState@l
     lbz r0, 0xa6(r4)
     cmplwi r0, 0x1
     beq L48a88

@@ -1,16 +1,16 @@
 
 extern void fn_800299B8(...);
 extern void HasSkill(...);
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 
 asm void fn_80074BA4(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     stw r31, 0xc(r1)
     lwz r12, 0x0(r3)
     lwz r4, 0x0(r4)
@@ -26,8 +26,8 @@ asm void fn_80074BA4(...) {
     li r3, 0x3
     b L74C1C
     L74BF0:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_800299B8
     lis r3, lbl_802EF4E0@ha

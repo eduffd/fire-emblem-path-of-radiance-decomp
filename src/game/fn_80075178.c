@@ -4,7 +4,7 @@ extern int fn_8003DBA8(void* arg0, void* arg1);
 extern void* ResolveMessageText(void* arg0);
 extern void fn_80166AE8(int arg0, int arg1, void* arg2, void* arg3);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_8026C0B8[];
 
 int fn_80075178(void* arg0, void* arg1, void* arg2) {
@@ -14,14 +14,14 @@ int fn_80075178(void* arg0, void* arg1, void* arg2) {
         lbz r0, 0x39(r5)
         cmplwi r0, 0
         beq L_else
-        lis r3, lbl_802EF4C8@ha
+        lis r3, BMapMenuState@ha
         lbz r4, 0x3a(r28)
-        addi r3, r3, lbl_802EF4C8@l
+        addi r3, r3, BMapMenuState@l
         lwz r3, 0x4(r3)
         bl GetItemSlotByIndex
-        lis r4, lbl_802EF4C8@ha
+        lis r4, BMapMenuState@ha
         li r27, 0
-        addi r5, r4, lbl_802EF4C8@l
+        addi r5, r4, BMapMenuState@l
         mr r4, r3
         lwz r3, 0(r5)
         bl fn_8003DBA8
@@ -71,9 +71,9 @@ int fn_80075178(void* arg0, void* arg1, void* arg2) {
         li r3, 0
         b L_ret
     L_else:
-        lis r3, lbl_802EF4C8@ha
+        lis r3, BMapMenuState@ha
         lbz r0, 0x3a(r28)
-        addi r4, r3, lbl_802EF4C8@l
+        addi r4, r3, BMapMenuState@l
         stb r0, 0xa(r4)
         li r3, 5
     L_ret:

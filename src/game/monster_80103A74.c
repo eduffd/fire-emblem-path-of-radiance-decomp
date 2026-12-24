@@ -9,7 +9,7 @@ extern void ConstructString(...);
 extern void fn_801EAABC(...);
 extern void strlen(...);
 extern unsigned char lbl_802734D0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_80103A74(...) {
     nofralloc
@@ -21,9 +21,9 @@ asm void fn_80103A74(...) {
     addi r3, r3, 0xc4
     stw r31, 0x1c(r1)
     bl FindProcInstanceByName
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r0, r3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     addi r3, r1, 0xc
     mr r31, r0
     addi r5, r1, 0x8

@@ -8,7 +8,7 @@ extern void fn_800381EC(char*, int);
 extern signed char CalculateMaxHp(char*);
 extern void fn_8003B6F0(void*, int);
 extern char lbl_802CA264[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 void fn_8003E8DC(char* arg0) {
     if (*(signed char*)(arg0 + 0x1a8) != 0) {
@@ -25,7 +25,7 @@ void fn_8003E8DC(char* arg0) {
         fn_800156A0(*(void**)(arg0 + 0x190), arg0);
         fn_800157DC(lbl_802CA264 + 0x48, arg0);
         *(int*)(arg0 + 0x1a0) |= 0x8000;
-        *(unsigned char*)(arg0 + 0x234) = lbl_80330708[0x10];
+        *(unsigned char*)(arg0 + 0x234) = BMapState[0x10];
         fn_8003670C(arg0);
         return;
     }

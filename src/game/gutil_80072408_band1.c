@@ -22,10 +22,10 @@ typedef struct FeObj {
     unsigned short unk3a;
 } FeObj;
 
-extern Tbl lbl_802EF4C8;
+extern Tbl BMapMenuState;
 extern unsigned short lbl_80311D50[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8036723A;
 extern void* lbl_80367240;
 extern void* lbl_8036737C;
@@ -72,35 +72,35 @@ void fn_800725F8(void* arg) {
 }
 
 void fn_80072624(void) {
-    if ((lbl_802EF4C8.unk0->unk1a0 & 0x800000) && (fn_80091D74(lbl_802EF4C8.unk0) & 0xFF) == 0) {
-        fn_8003BE50(lbl_802EF4C8.unk0);
+    if ((BMapMenuState.unk0->unk1a0 & 0x800000) && (fn_80091D74(BMapMenuState.unk0) & 0xFF) == 0) {
+        fn_8003BE50(BMapMenuState.unk0);
     }
-    if ((lbl_802EF4C8.unk4->unk1a0 & 0x800000) && (fn_80091D74(lbl_802EF4C8.unk4) & 0xFF) == 0) {
-        fn_8003BE50(lbl_802EF4C8.unk4);
+    if ((BMapMenuState.unk4->unk1a0 & 0x800000) && (fn_80091D74(BMapMenuState.unk4) & 0xFF) == 0) {
+        fn_8003BE50(BMapMenuState.unk4);
     }
 }
 
 void fn_800726A8(void* arg) {
-    if ((lbl_802EF4C8.unk0->unk1a0 & 0x800000) && (fn_80091D74(lbl_802EF4C8.unk0) & 0xFF) == 0) {
-        fn_80183BE4(lbl_802EF4C8.unk0, arg);
+    if ((BMapMenuState.unk0->unk1a0 & 0x800000) && (fn_80091D74(BMapMenuState.unk0) & 0xFF) == 0) {
+        fn_80183BE4(BMapMenuState.unk0, arg);
     }
-    if ((lbl_802EF4C8.unk4->unk1a0 & 0x800000) && (fn_80091D74(lbl_802EF4C8.unk4) & 0xFF) == 0) {
-        fn_80183BE4(lbl_802EF4C8.unk4, arg);
+    if ((BMapMenuState.unk4->unk1a0 & 0x800000) && (fn_80091D74(BMapMenuState.unk4) & 0xFF) == 0) {
+        fn_80183BE4(BMapMenuState.unk4, arg);
     }
 }
 
 void fn_80072740(void* arg) {
-    fn_8001C878(lbl_802EF4C8.unk0, fn_800285C0(&lbl_802EF4C8)->unk0, arg);
+    fn_8001C878(BMapMenuState.unk0, fn_800285C0(&BMapMenuState)->unk0, arg);
 }
 
 void fn_8007278C(void) {
-    if (lbl_802EF4C8.unk4 != 0) {
-        fn_80091A1C(fn_800A8A88(lbl_802EF4C8.unk4->unk188));
+    if (BMapMenuState.unk4 != 0) {
+        fn_80091A1C(fn_800A8A88(BMapMenuState.unk4->unk188));
     } else {
         fn_80091A1C(ResolveMessageText(&lbl_8026BC88[0x1a5]));
     }
 }
 
 void fn_800727E0(void) {
-    fn_80091A1C(fn_8001D2C8(fn_800285C0(&lbl_802EF4C8)));
+    fn_80091A1C(fn_8001D2C8(fn_800285C0(&BMapMenuState)));
 }

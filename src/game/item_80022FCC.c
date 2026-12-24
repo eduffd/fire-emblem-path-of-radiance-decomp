@@ -13,7 +13,7 @@ extern void fn_80203290(...);
 
 extern unsigned char lbl_80268CE8[];
 extern unsigned char lbl_80284548[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern double lbl_80368D80;
 extern float lbl_80368D88;
 extern float lbl_80368D8C;
@@ -544,11 +544,11 @@ asm void fn_80023430(...) {
 asm void fn_800237A0(...) {
     nofralloc
     stwu r1, -0x30(r1)
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r5, r3
     li r8, 0x0
     stmw r26, 0x18(r1)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     b L23A34
     L237BC:
     addis r9, r5, 0x1
@@ -888,8 +888,8 @@ asm void fn_80023B80(...) {
     bl fn_800062B0
     mr r3, r31
     bl fn_800237A0
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     lbz r27, 0x9(r30)
     extsb r27, r27
     b L23CEC
@@ -981,9 +981,9 @@ asm void fn_80023DC0(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     lwz r0, 0x14(r1)
     mtlr r0

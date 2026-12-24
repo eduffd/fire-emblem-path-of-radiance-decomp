@@ -22,9 +22,9 @@ extern void MatrixTransformPoint(...);
 extern unsigned char lbl_80275688[];
 extern unsigned char lbl_80275734[];
 extern unsigned char lbl_80275740[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 extern float lbl_8036A410;
 extern float lbl_8036A420;
 extern float lbl_8036A42C;
@@ -273,9 +273,9 @@ asm void fn_8012A530(...) {
     mr r5, r4
     bl MatrixTransformPoint
     lwz r4, 0x30(r27)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lfs f2, lbl_8036A450(r0)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfs f0, 0x2c(r4)
     lfs f1, lbl_8036A454(r0)
     fmuls f2, f2, f0
@@ -412,9 +412,9 @@ asm void fn_8012A530(...) {
     bctrl
     b L2A82C
     L2A7A4:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r0, r28
-    addi r4, r3, lbl_802CA518@l
+    addi r4, r3, MapGrid@l
     extsb r3, r29
     add r3, r4, r3
     slwi r0, r0, 6
@@ -423,9 +423,9 @@ asm void fn_8012A530(...) {
     cmplwi r3, 0x0
     beq L2A7E4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r28, r0, r4
     b L2A7E8
     L2A7E4:
@@ -450,9 +450,9 @@ asm void fn_8012A530(...) {
     bl fn_80184688
     L2A82C:
     lwz r4, 0x30(r27)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lfs f2, lbl_8036A410(r0)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfs f1, 0x10(r4)
     lfs f0, 0x14(r4)
     fadds f1, f2, f1
@@ -580,8 +580,8 @@ asm void fn_8012A530(...) {
     bl fn_80147578
     L2AA20:
     lwz r4, 0x30(r27)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lfs f1, 0x38(r4)
     lfs f0, 0x2c(r4)
     fadds f0, f1, f0

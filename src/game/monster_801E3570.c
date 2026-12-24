@@ -35,11 +35,11 @@ extern unsigned char lbl_8027E980[];
 extern unsigned char lbl_802842A4[];
 extern unsigned char lbl_802842B8[];
 extern unsigned char lbl_80284C98[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char lbl_803206EC[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80331FB8[];
 extern int lbl_803682F0;
 
@@ -133,9 +133,9 @@ asm void fn_801E3654(...) {
     addi r4, r4, lbl_8027E980@l
     addi r4, r4, 0x14f
     bl fn_8017A6C4
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     addi r4, r1, 0x8
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C1B8
     lis r4, lbl_8027E980@ha
     addi r3, r1, 0x8
@@ -183,9 +183,9 @@ asm void fn_801E3654(...) {
     addi r4, r4, lbl_8027E980@l
     addi r4, r4, 0x1c2
     bl fn_8017A6C4
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     addi r4, r1, 0x8
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_80025C5C
     lis r3, lbl_802842B8@ha
     lbz r0, 0x14(r1)
@@ -218,18 +218,18 @@ asm void fn_801E379C(...) {
     addi r3, r1, 0x8
     addi r4, r31, 0xb8
     bl fn_8017A7D4
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lbz r0, 0x61(r31)
-    addi r5, r3, lbl_80330708@l
+    addi r5, r3, BMapState@l
     lis r3, lbl_8027E980@ha
     addi r4, r3, lbl_8027E980@l
     stb r0, 0x51c(r5)
     addi r3, r1, 0x8
     addi r4, r4, 0x14f
     bl fn_8017A6C4
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     addi r4, r1, 0x8
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C1B8
     lis r4, lbl_8027E980@ha
     addi r3, r1, 0x8
@@ -320,9 +320,9 @@ asm void fn_801E38E0(...) {
     addi r4, r5, 0x14f
     stw r0, 0x10(r1)
     bl fn_8017A38C
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     addi r4, r1, 0x8
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C39C
     lis r4, lbl_8027E980@ha
     addi r3, r1, 0x8
@@ -370,9 +370,9 @@ asm void fn_801E38E0(...) {
     addi r4, r4, lbl_8027E980@l
     addi r4, r4, 0x1c2
     bl fn_8017A38C
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     addi r4, r1, 0x8
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_80025DCC
     lis r3, lbl_80284C98@ha
     lbz r0, 0x14(r1)

@@ -23,7 +23,7 @@ extern void fn_8017A430(...);
 extern void fn_8017A5C4(...);
 extern void fn_8017A5EC(...);
 extern unsigned char lbl_8026A520[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 asm void fn_8003CA94(...) {
     nofralloc
@@ -180,9 +180,9 @@ asm void fn_8003CCB0(...) {
     stw r0, 0x44(r1)
     stmw r18, 0x8(r1)
     mr r29, r3
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     mr r30, r4
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     mr r31, r5
     addi r23, r3, 0xd
     lbz r0, 0x19f(r29)
@@ -196,33 +196,33 @@ asm void fn_8003CCB0(...) {
     li r4, 0x5
     stbx r0, r23, r5
     bl SetActiveMapGrid
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x0
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_80022748
     lis r3, lbl_8026A520@ha
     addi r3, r3, lbl_8026A520@l
     addi r3, r3, 0x50
     bl fn_80019E48
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     mr r4, r3
-    addi r3, r5, lbl_802CA518@l
+    addi r3, r5, MapGrid@l
     bl fn_800227F8
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x0(r30)
     lbz r5, 0x0(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     li r6, 0x40
     li r7, 0x0
     li r8, 0x0
     bl fn_800213D0
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r4, 0x18c(r29)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_800227F8
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r20, 0x270f
-    addi r28, r3, lbl_802CA518@l
+    addi r28, r3, MapGrid@l
     lbz r19, 0x9(r28)
     addis r24, r28, 0x1
     extsb r19, r19
@@ -254,9 +254,9 @@ asm void fn_8003CCB0(...) {
     lbz r0, 0xd(r22)
     cmplwi r0, 0x0
     bne L3CE28
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r4, r18
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     extsb r5, r19
     bl fn_8002134C
     extsh r0, r3
@@ -307,25 +307,25 @@ asm void fn_8003CE88(...) {
     stw r0, 0x44(r1)
     stmw r20, 0x10(r1)
     mr r23, r3
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     mr r20, r4
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     li r4, 0x5
     lbz r21, 0x19e(r23)
     lbz r22, 0x19f(r23)
     bl SetActiveMapGrid
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x5
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     li r5, -0x1
     bl fn_80022DAC
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r4, 0x18c(r23)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_800227F8
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r25, r22
-    addi r29, r3, lbl_802CA518@l
+    addi r29, r3, MapGrid@l
     extsb r24, r21
     lbz r22, 0x9(r29)
     addis r23, r29, 0x1
@@ -366,9 +366,9 @@ asm void fn_8003CE88(...) {
     lbz r0, 0x200d(r4)
     cmplwi r0, 0x0
     beq L3CFAC
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     mr r4, r31
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     extsb r5, r22
     bl fn_8002134C
     extsh r0, r3

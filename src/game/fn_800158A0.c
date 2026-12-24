@@ -11,7 +11,7 @@ typedef struct Entry {
     void* field190;
     unsigned char pad3[0x280 - 0x194];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 void fn_800158A0(Head* arg) {
     Entry* entry;
     int i;
@@ -19,7 +19,7 @@ void fn_800158A0(Head* arg) {
     arg->field004 = 0;
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (arg->field008 == ((unsigned char*)entry->field190)[8]) {
             if (entry->field180 != 0 || entry->field184 != 0) {
                 if (entry->field180 == 0) {

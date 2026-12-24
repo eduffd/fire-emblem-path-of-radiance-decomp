@@ -1,11 +1,11 @@
 /* Two-function band of game/monster_800A96D8.s: .text 0x800A96D8-0x800A9728. */
 
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern unsigned char lbl_80331FB8[0x48];
 
 int fn_800A96D8(void) {
-    *(unsigned char*)(lbl_80330708 + 0xa6) = *(unsigned char*)(lbl_80330708 + 0xa6) + 1;
-    *(unsigned char*)(lbl_80330708 + 0xa6) = *(unsigned char*)(lbl_80330708 + 0xa6) % 4;
+    *(unsigned char*)(BMapState + 0xa6) = *(unsigned char*)(BMapState + 0xa6) + 1;
+    *(unsigned char*)(BMapState + 0xa6) = *(unsigned char*)(BMapState + 0xa6) % 4;
     return 0;
 }
 

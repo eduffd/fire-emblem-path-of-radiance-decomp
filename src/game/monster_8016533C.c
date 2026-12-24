@@ -22,7 +22,7 @@ extern void strcpy(...);
 extern void strlen(...);
 extern void strstr(...);
 extern unsigned char lbl_80277720[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern float lbl_8036A8B4;
 extern float lbl_8036A8B8;
 extern double lbl_8036A8C0;
@@ -44,13 +44,13 @@ asm void fn_8016533C(...) {
     addi r3, r1, 0x10
     addi r5, r1, 0x8
     bl ConstructString
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L65424
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     lha r0, 0xd8(r3)
     cmpwi r0, 0x0
     bne L653F8

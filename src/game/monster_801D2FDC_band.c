@@ -3,7 +3,7 @@
 extern int sprintf(char*, const char*, ...);
 
 extern char lbl_8027E148[];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern int lbl_80367110;
 extern void* lbl_80367240;
 extern signed char lbl_803682C4;
@@ -72,7 +72,7 @@ void fn_801D3750(void* arg0)
         lbl_803682C4 = 1;
         lbl_803682C0 = lbl_8027E148 + 0xB9;
     }
-    sprintf(lbl_803682C0, lbl_8027E148 + 0xCA, lbl_80330708[0x10]);
+    sprintf(lbl_803682C0, lbl_8027E148 + 0xCA, BMapState[0x10]);
     fn_8011D908(lbl_803682C0, r31);
 }
 

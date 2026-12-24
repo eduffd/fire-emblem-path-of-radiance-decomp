@@ -31,7 +31,7 @@ extern unsigned char lbl_8028A2E8[0x34];
 extern unsigned char lbl_8028A2D0[0x18];
 extern unsigned char lbl_8028A2B0[0x20];
 extern unsigned char lbl_8028A298[0x18];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 typedef int (*VTableFn)(void);
 
 extern void* lbl_803682F0;

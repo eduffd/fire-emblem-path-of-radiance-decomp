@@ -19,7 +19,7 @@ extern void GetPaletteColor(...);
 extern void fn_801C13F0(...);
 extern unsigned char lbl_80277BC0[];
 extern unsigned char lbl_80293D8C[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern float lbl_8036A9CC;
 extern float lbl_8036A9D8;
 extern float lbl_8036A9DC;
@@ -30,11 +30,11 @@ asm void fn_8016B000(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     lbz r0, 0x55(r3)
     cmplwi r0, 0x0
     beq L6B030

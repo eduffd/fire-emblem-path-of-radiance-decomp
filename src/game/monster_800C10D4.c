@@ -1,6 +1,6 @@
 /* monster_800C10D4 (288B, .text 0x800C10D4-0x800C11F4) carved out of
    game/monster_800C0CDC.s: bump obj[0x60] by 0x10, seed the 8-byte scratch
-   through fn_800152F8, then walk the lbl_802B14E4 table and push one
+   through fn_800152F8, then walk the UnitTable table and push one
    clamped byte into each live record. Five shape facts carry its bytes.
    The scratch has to be a real 8-byte array whose address lands in the call's
    argument area at 0x8(r1) - that is the DOL's `stw r0, 0x8(r1)` before the
@@ -14,7 +14,7 @@
    different constants (0 on the 0x40 arm, 0xFF on the other). The call
    itself is spelled once, after the block: both arms fall or jump into the
    DOL's single `addi r3, r5, 0x1c / clrlwi r4, r4, 24 / bl`. */
-extern char lbl_802B14E4[];
+extern char UnitTable[];
 extern void fn_800152F8(unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char *);
@@ -32,7 +32,7 @@ void fn_800C10D4(void *arg0) {
     fn_800152F8(0, 1, 0, 0, 0, 0, 0, 0, local);
     for (i = 1; i <= 0x9F; i++) {
         rec = (unsigned char)i != 0
-                  ? lbl_802B14E4 + ((unsigned char)i - 1) * 0x280
+                  ? UnitTable + ((unsigned char)i - 1) * 0x280
                   : 0;
         if (*(unsigned int *)(rec + 0x188) == 0)
             continue;

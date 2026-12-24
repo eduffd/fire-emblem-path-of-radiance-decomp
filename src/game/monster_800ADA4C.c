@@ -9,8 +9,8 @@ extern void CalculateMaxHp(...);
 extern void HasSkill(...);
 
 extern unsigned char lbl_8028CFA0[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_802EF4E0[];
 
 asm void fn_800ADEB0(...) {
@@ -31,9 +31,9 @@ asm void fn_800ADEB0(...) {
     clrlwi. r3, r30, 24
     beq LADF00
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LADF04
     LADF00:
@@ -52,9 +52,9 @@ asm void fn_800ADEB0(...) {
     rlwinm. r0, r0, 0, 29, 29
     bne LAE088
     lbz r4, 0x19e(r31)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r0, 0x19f(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     extsb r4, r4
     extsb r0, r0
     add r3, r3, r4

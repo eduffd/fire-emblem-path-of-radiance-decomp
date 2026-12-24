@@ -11,8 +11,8 @@ extern void fn_8022CF78(...);
 extern void fprintf(...);
 extern unsigned char __files[];
 extern unsigned char lbl_8027E0F8[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char BMapState[];
 
 asm void fn_801D2FE4(...) {
     nofralloc
@@ -106,10 +106,10 @@ asm void fn_801D3124(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     li r3, 0xa
     stw r0, 0x24(r1)
-    addi r12, r4, lbl_80330708@l
+    addi r12, r4, BMapState@l
     stw r31, 0x1c(r1)
     lbz r4, 0x10(r12)
     subi r0, r4, 0xa
@@ -141,9 +141,9 @@ asm void fn_801D3124(...) {
     clrlwi. r3, r5, 24
     beq LD31C8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r6, r0, r4
     b LD31CC
     LD31C8:

@@ -36,9 +36,9 @@ extern unsigned char lbl_80292230[];
 extern unsigned char lbl_80296150[];
 extern unsigned char lbl_8029625C[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036AE20;
@@ -246,8 +246,8 @@ asm void fn_80191F2C(...) {
     sth r0, 0x28(r1)
     sth r7, 0x2a(r1)
     bl CreateBasesWindowSlideProcMode2
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L92048
@@ -289,8 +289,8 @@ asm void fn_80191F2C(...) {
     lwz r12, 0x34(r12)
     mtctr r12
     bctrl
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L920e0
@@ -422,8 +422,8 @@ asm void fn_80191F2C(...) {
     lha r0, 0x4e(r28)
     cmpwi r0, 0x7fff
     bne L92398
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     bne L9231c
@@ -701,8 +701,8 @@ asm void fn_801925A0(...) {
     bl fn_8014027C
     b L9270c
     L926a0:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L9270c
@@ -956,8 +956,8 @@ asm void fn_801927DC(...) {
     L92a58:
     cmplwi r30, 0x0
     bne L92a48
-    lis r3, lbl_802EF4C8@ha
-    lwz r4, lbl_802EF4C8@l(r3)
+    lis r3, BMapMenuState@ha
+    lwz r4, BMapMenuState@l(r3)
     cmplwi r4, 0x0
     beq L92a78
     mr r3, r28
@@ -1139,8 +1139,8 @@ asm void fn_801927DC(...) {
     bl fn_8014027C
     b L92d64
     L92d14:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L92d64

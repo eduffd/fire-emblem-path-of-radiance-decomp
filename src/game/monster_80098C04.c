@@ -1,5 +1,5 @@
-extern unsigned char lbl_80330EAC[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BattleAnimState[];
+extern unsigned char BMapMenuState[];
 extern void fn_80097AB4(void);
 extern void* fn_800980E8(int arg0);
 extern void fn_80184618(void* arg0, void* arg1);
@@ -25,14 +25,14 @@ void fn_80098C04(void* arg0) {
             fn_80184618(fn_800980E8(i), arg0);
         }
     }
-    if (*(int*)((char*)lbl_80330EAC + 0xcac) & 0x100) {
+    if (*(int*)((char*)BattleAnimState + 0xcac) & 0x100) {
         *(unsigned char*)((char*)arg0 + 0x34) = 1;
-        p = GetBMap(lbl_80330EAC);
+        p = GetBMap(BattleAnimState);
         if (p != 0) {
             *(void**)((char*)arg0 + 0x30) = fn_8004721C(
                 p,
-                (void*)(*(signed char*)((char*)lbl_802EF4C8 + 0xF)),
-                (void*)(*(signed char*)((char*)lbl_802EF4C8 + 0x10)),
+                (void*)(*(signed char*)((char*)BMapMenuState + 0xF)),
+                (void*)(*(signed char*)((char*)BMapMenuState + 0x10)),
                 0x1000,
                 0x10);
         } else {

@@ -6,7 +6,7 @@ typedef struct Work {
     float f53c;
 } Work;
 
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 extern void ResolveMessageText(void*);
 extern float fn_80023068(void*);
@@ -33,5 +33,5 @@ void fn_8014CA98(void* base, int idx, char* src) {
 void fn_8014CAD4(Work* obj, float a, float b) {
     obj->f52c = a;
     obj->f530 = b;
-    obj->f53c = fn_80023068(&lbl_802CA518);
+    obj->f53c = fn_80023068(&MapGrid);
 }

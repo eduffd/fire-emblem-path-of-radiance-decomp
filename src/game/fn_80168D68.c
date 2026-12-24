@@ -11,7 +11,7 @@ extern struct S80330D68 {
     float f10C;
     float f110;
     unsigned char pad3[0x128 - 0x114];
-} lbl_80330D68;
+} HelpWindowState;
 
 extern int fn_8005C6A0(void* arg0);
 extern void fn_8006EEFC(void* arg0, void* arg1);
@@ -23,7 +23,7 @@ void fn_80168D68(void* arg) {
     if ((fn_8005C6A0(&lbl_80277A20[0x42]) & 0x2000) == 0) {
         flag = 0;
     } else {
-        fn_8006EEFC(&lbl_80330D68.fC4, &alt_80277A20[0x42]);
+        fn_8006EEFC(&HelpWindowState.fC4, &alt_80277A20[0x42]);
         flag = 1;
     }
     if (flag) {

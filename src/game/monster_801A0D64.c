@@ -5,7 +5,7 @@ extern void GetEventProcInstance(...);
 extern void fn_80127C48(...);
 extern void fn_80184750(...);
 extern unsigned char lbl_80296FA8[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern int lbl_80367110;
 extern float lbl_8036AF74;
 extern double lbl_8036AF78;
@@ -23,9 +23,9 @@ asm void fn_801A0D64(...) {
     mr r29, r4
     beq LA0DA4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LA0DA8
     LA0DA4:

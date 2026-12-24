@@ -141,7 +141,7 @@ extern char lbl_8028DA7C[];
 extern char lbl_8028DA94[];
 extern char lbl_8028DAA4[];
 extern char lbl_8032FF08[];
-extern char lbl_80330EAC[];
+extern char BattleAnimState[];
 
 extern int lbl_80366E48;
 extern int lbl_80367240;
@@ -315,8 +315,8 @@ asm void fn_800CF5B8(...) {
     sth r0, 0x0(r3)
     mr r20, r4
     lha r6, 0x0(r3)
-    lis r4, lbl_80330EAC@ha
-    addi r5, r4, lbl_80330EAC@l
+    lis r4, BattleAnimState@ha
+    addi r5, r4, BattleAnimState@l
     slwi r4, r6, 2
     addi r0, r6, 0x1
     addi r4, r4, 0x6

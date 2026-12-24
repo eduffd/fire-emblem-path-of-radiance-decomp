@@ -34,10 +34,10 @@ struct T_80330708 {
     unsigned char b9f0:1;
 };
 
-extern struct T_80330708 lbl_80330708;
+extern struct T_80330708 BMapState;
 
 void fn_801268D4(int arg0) {
-    struct T_80330708 *p = &lbl_80330708;
+    struct T_80330708 *p = &BMapState;
     if (arg0 == 1) {
         p->f9c2 = 1;
     } else {

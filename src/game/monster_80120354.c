@@ -13,7 +13,7 @@ extern int lbl_80367A60;
 extern char lbl_80367A64;
 extern char lbl_80274BB0[0x1D];
 extern unsigned char lbl_8028FE30[0x20];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 asm void fn_80120354(...) {
     nofralloc
@@ -33,8 +33,8 @@ asm void fn_80120354(...) {
     li r3, 0x1
     b L801203B8
     L80120390:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x9c(r3)
     extrwi r0, r0, 2, 27
     cmplwi r0, 0x3
@@ -124,8 +124,8 @@ asm void fn_80120354(...) {
     li r0, 0x5
     b L80120528
     L801204CC:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x9c(r3)
     extrwi r0, r0, 2, 27
     cmpwi r0, 0x2
@@ -187,9 +187,9 @@ asm void fn_80120354(...) {
     cmplw r0, r3
     beq L80120640
     bl VIGetRetraceCount
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r3, lbl_80367A60(r0)
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     lbz r0, 0x9f(r3)
     extrwi. r0, r0, 1, 26
     bne L80120640

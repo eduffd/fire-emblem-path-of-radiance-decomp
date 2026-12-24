@@ -4,7 +4,7 @@ extern void fn_800F214C(...);
 extern void StartSoundEffect(...);
 extern void fn_8014CBD8(...);
 extern unsigned char lbl_80274508[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern double lbl_8036A1E8;
@@ -13,10 +13,10 @@ asm void fn_8011B310(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x34(r1)
     stmw r27, 0x1c(r1)
-    addi r31, r4, lbl_80330708@l
+    addi r31, r4, BMapState@l
     mr r27, r3
     li r3, 0x0
     lfs f1, 0x524(r31)
@@ -44,10 +44,10 @@ asm void fn_8011B310(...) {
     beq L1B3E0
     lwz r4, 0x30(r27)
     lis r0, 0x4330
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x10(r1)
     lwz r5, 0x4(r4)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r0, 0x8(r1)
     lfd f2, lbl_8036A1E8+8(r0)
     stw r5, 0x30(r27)
@@ -69,10 +69,10 @@ asm void fn_8011B310(...) {
     beq L1B440
     lwz r4, 0x30(r27)
     lis r0, 0x4330
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x10(r1)
     lwz r5, 0xc(r4)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r0, 0x8(r1)
     lfd f2, lbl_8036A1E8+8(r0)
     stw r5, 0x30(r27)
@@ -94,10 +94,10 @@ asm void fn_8011B310(...) {
     beq L1B4A0
     lwz r4, 0x30(r27)
     lis r0, 0x4330
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x10(r1)
     lwz r5, 0x8(r4)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r0, 0x8(r1)
     lfd f2, lbl_8036A1E8+8(r0)
     stw r5, 0x30(r27)
@@ -119,10 +119,10 @@ asm void fn_8011B310(...) {
     beq L1B500
     lwz r4, 0x30(r27)
     lis r0, 0x4330
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x10(r1)
     lwz r5, 0x10(r4)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r0, 0x8(r1)
     lfd f2, lbl_8036A1E8+8(r0)
     stw r5, 0x30(r27)

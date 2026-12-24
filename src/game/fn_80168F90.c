@@ -4,9 +4,9 @@ extern struct S80330708 {
     unsigned char pad1[0xb0 - 0x56];
     void* fB0;
     unsigned char pad2[0x578 - 0xb4];
-} lbl_80330708;
+} BMapState;
 
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 extern char lbl_80277B7C[];
 extern char lbl_802CA264[];
 extern float lbl_8036A9A0;
@@ -28,8 +28,8 @@ void fn_80168F90(void* arg) {
     void* r30;
 
     fn_80162054();
-    fn_8016A5DC(arg, *(void**)(fn_8014D8FC(&lbl_80330708) + 0x44), lbl_8036A9A0);
-    if (*(unsigned char*)(lbl_802EF4C8 + 0x14) == 0) {
+    fn_8016A5DC(arg, *(void**)(fn_8014D8FC(&BMapState) + 0x44), lbl_8036A9A0);
+    if (*(unsigned char*)(BMapMenuState + 0x14) == 0) {
         fn_80176888(&lbl_80277B7C[0x2B], arg, lbl_8036A9A4, lbl_8036A9A8);
         ProcJumpToLabel(arg, 1);
     } else {

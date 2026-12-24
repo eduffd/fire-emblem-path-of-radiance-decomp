@@ -8,6 +8,8 @@ Cases:
            JP/EP namespaces, DECISIONS.tsv, docs/lessons.tsv and .audit
            run logs stay byte-for-byte untouched; an apostrophe in a
            comment does not hide the definition that follows it
+  comment-cleanup applied-row stale prose in code is cleaned once and reruns
+           no-op
   dry      --dry-run validates and reports the plan without writing
   rerun    a second apply over the same manifest is a no-op
   census   the naming and raw-offset census tracks the fixture tree
@@ -76,8 +78,10 @@ FILES = {
         "extern void fn_8000BEEF(void);\n"
         "void other(void) { fn_8000BEEF(); lbl_8000CAFE = 2; }\n"),
     "src/game/label_user.c": (
-        "extern unsigned char lbl_8000CAFE[];\n"
-        "void label_user(void) { lbl_8000CAFE[0] = 0; }\n"),
+        "typedef struct LabelUser { unsigned char b8; } LabelUser;\n"
+        "extern LabelUser lbl_8000CAFE;\n"
+        "/* pair lbl_8000CAFE/lbl_8000CAFE and lbl_8000CAFE.b8 */\n"
+        "void label_user(void) { lbl_8000CAFE.b8 = 0; }\n"),
     "src/game/data.s": (
         '.include "macros.inc"\n'
         ".text\n"
@@ -271,6 +275,11 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
     _expect("void GXTestHelper(void)" in unit and "GXOtherHelper();" in unit
             and "lbl_80200000 = 1;" in unit,
             "old_unit body not renamed", fails)
+    label_user = _read(root, "src/game/label_user.c")
+    _expect("lbl_80200000.b8 = 0;" in label_user
+            and "lbl_80200000/lbl_80200000" in label_user
+            and "lbl_8000CAFE" not in label_user,
+            "label member/prose rename wrong", fails)
     data = _read(root, "src/game/data.s")
     _expect(".4byte GXTestHelper" in data and ".4byte lbl_80200000" in data
             and '.asciz "fn_8000ABCD"' in data, "data.s rewrite wrong",
@@ -443,6 +452,25 @@ def _case_stale(tmp: Path, kind: str) -> tuple[bool, str]:
     return False, f"RED  stale-{kind}: apply accepted a leftover {stale}"
 
 
+def _case_comment_cleanup(tmp: Path) -> tuple[bool, str]:
+    root = _make_root(tmp)
+    manifest = _manifest(root)
+    apply_manifest(root, manifest, dry_run=False)
+    other = root / "src/game/other.c"
+    with other.open("a", encoding="utf-8", newline="") as fh:
+        fh.write("/* leftover fn_8000ABCD. */\n")
+    second = apply_manifest(root, manifest, dry_run=False)
+    text = _read(root, "src/game/other.c")
+    third = apply_manifest(root, manifest, dry_run=False)
+    ok = (second["changed"] == ["src/game/other.c"]
+          and "/* leftover GXTestHelper. */" in text
+          and "fn_8000ABCD." not in text
+          and third["changed"] == [])
+    return (ok, "ok   comment-cleanup: applied-row stale prose cleaned once"
+            if ok else f"RED  comment-cleanup: second={second['changed']} "
+                       f"third={third['changed']} text={text[-80:]!r}")
+
+
 def _case_refusal(tmp: Path, label: str, mutate, manifest_rows=None,
                   want=("collision", "missing", "required", "header",
                         "manifest")) -> tuple[bool, str]:
@@ -574,6 +602,7 @@ def run() -> int:
 
     for name, fn in (
             ("rewrite", t_rewrite),
+            ("comment-cleanup", lambda td: _case_comment_cleanup(td)),
             ("stale-symbol", t_stale_symbol),
             ("stale-path", t_stale_path),
             ("census", t_census),

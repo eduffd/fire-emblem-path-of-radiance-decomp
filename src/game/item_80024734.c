@@ -24,7 +24,7 @@ extern void fn_8016758C(...);
 
 extern unsigned char lbl_80268D90[];
 extern unsigned char lbl_80284548[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 
 extern int lbl_80367110;
 extern char lbl_80367238;
@@ -285,9 +285,9 @@ asm void fn_80024768(...) {
     mr. r5, r3
     beq L24AC8
     fmr f1, f31
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     fmr f2, f30
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     mr r4, r30
     bl fn_8016758C
     b L24B10
@@ -304,16 +304,16 @@ asm void fn_80024768(...) {
     mtctr r12
     bctrl
     fmr f1, f31
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     fmr f2, f30
     mr r5, r3
-    addi r3, r4, lbl_80330D68@l
+    addi r3, r4, HelpWindowState@l
     mr r4, r30
     bl fn_8016746C
     L24B10:
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -321,8 +321,8 @@ asm void fn_80024768(...) {
     L24B2C:
     rlwinm. r0, r29, 0, 25, 25
     beq L24B40
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     L24B40:
     psq_l f31, 0x48(r1), 0, 0
@@ -360,8 +360,8 @@ asm void fn_80024B6C(...) {
     rlwinm. r0, r30, 0, 23, 23
     mr r29, r3
     beq L24BF0
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L24BF0
@@ -600,8 +600,8 @@ asm void fn_80024DE4(...) {
     lwz r12, 0x40(r12)
     mtctr r12
     bctrl
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L25030
@@ -648,9 +648,9 @@ asm void fn_80024DE4(...) {
     mr. r4, r3
     beq L24FEC
     fmr f1, f31
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     fmr f2, f30
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl fn_80167190
     b L25030
     L24FEC:
@@ -666,10 +666,10 @@ asm void fn_80024DE4(...) {
     mtctr r12
     bctrl
     fmr f1, f31
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     fmr f2, f30
     mr r4, r3
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     bl fn_80166DD0
     L25030:
     lis r3, lbl_80268D90@ha

@@ -38,8 +38,8 @@
 
 /* Sliced from game/monster_8010D384.s (.text 0x8010E804-0x8010EA20). */
 
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char MapGrid[];
+extern unsigned char UnitTable[];
 
 extern void SetActiveMapGrid(unsigned char *, int);
 extern void fn_80022DAC(unsigned char *, int, int);
@@ -58,27 +58,27 @@ int fn_8010E804(void *arg0, short arg1, short arg2, int arg3, short arg4) {
     int n;
 
     n = 0;
-    SetActiveMapGrid(lbl_802CA518, 6);
-    fn_80022DAC(lbl_802CA518, 11, -1);
-    fn_8001F9C4(lbl_802CA518, (signed char)arg1, (signed char)arg2, (signed char)arg4, 1);
-    fn_8001F9C4(lbl_802CA518, (signed char)arg1, (signed char)arg2, (signed char)(arg3 - 1), -1);
-    SetActiveMapGrid(lbl_802CA518, 5);
+    SetActiveMapGrid(MapGrid, 6);
+    fn_80022DAC(MapGrid, 11, -1);
+    fn_8001F9C4(MapGrid, (signed char)arg1, (signed char)arg2, (signed char)arg4, 1);
+    fn_8001F9C4(MapGrid, (signed char)arg1, (signed char)arg2, (signed char)(arg3 - 1), -1);
+    SetActiveMapGrid(MapGrid, 5);
 
     x0 = arg1 - arg4;
-    if (x0 < (signed char)lbl_802CA518[8]) {
-        x0 = (signed char)lbl_802CA518[8];
+    if (x0 < (signed char)MapGrid[8]) {
+        x0 = (signed char)MapGrid[8];
     }
     y0 = arg2 - arg4;
-    if (y0 < (signed char)lbl_802CA518[9]) {
-        y0 = (signed char)lbl_802CA518[9];
+    if (y0 < (signed char)MapGrid[9]) {
+        y0 = (signed char)MapGrid[9];
     }
     x1 = arg1 + arg4;
-    if (x1 > (signed char)lbl_802CA518[0xa] - 1) {
-        x1 = (signed char)lbl_802CA518[0xa] - 1;
+    if (x1 > (signed char)MapGrid[0xa] - 1) {
+        x1 = (signed char)MapGrid[0xa] - 1;
     }
     y1 = arg2 + arg4;
-    if (y1 > (signed char)lbl_802CA518[0xb] - 1) {
-        y1 = (signed char)lbl_802CA518[0xb] - 1;
+    if (y1 > (signed char)MapGrid[0xb] - 1) {
+        y1 = (signed char)MapGrid[0xb] - 1;
     }
 
     for (y = y0; y <= y1; y++) {
@@ -88,11 +88,11 @@ int fn_8010E804(void *arg0, short arg1, short arg2, int arg3, short arg4) {
         void *t;
 
         y6 = (signed char)y << 6;
-        row = lbl_802CA518 + y6;
+        row = MapGrid + y6;
         for (x = x0; x <= x1; x++) {
             char *cell;
 
-            h = *(short *)(lbl_802CA518 + (((signed char)x + y6) * 2) + 0x818e);
+            h = *(short *)(MapGrid + (((signed char)x + y6) * 2) + 0x818e);
             if (h < 0) {
                 continue;
             }
@@ -108,7 +108,7 @@ int fn_8010E804(void *arg0, short arg1, short arg2, int arg3, short arg4) {
                 continue;
             }
             if (c != 0) {
-                t = (void *)(lbl_802B14E4 + (c - 1) * 0x280);
+                t = (void *)(UnitTable + (c - 1) * 0x280);
             } else {
                 t = 0;
             }

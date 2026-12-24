@@ -8,7 +8,7 @@ extern void fn_8017A9F0(...);
 extern void fn_8017BB94(...);
 extern void fn_8017BC94(...);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern float lbl_8036B2D8;
 extern float lbl_8036B2DC;
 
@@ -193,8 +193,8 @@ asm void fn_801B9748(...) {
     mr r3, r31
     bl FindWorkValue
     lfs f0, lbl_8036B2DC(r0)
-    lis r4, lbl_802EF4C8@ha
-    addi r4, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    addi r4, r4, BMapMenuState@l
     stfs f0, 0x30(r3)
     lbz r3, 0x14(r4)
     bl fn_80019DF0

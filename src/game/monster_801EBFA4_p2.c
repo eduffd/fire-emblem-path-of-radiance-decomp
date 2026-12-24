@@ -3,8 +3,8 @@ typedef unsigned char u8;
 typedef struct { u8 pad[0x40]; u8 f40; } SMonEntry;
 typedef unsigned int u32;
 
-extern u8 lbl_802EF4C8[0x18];
-extern u8 lbl_80330D68[0x128];
+extern u8 BMapMenuState[0x18];
+extern u8 HelpWindowState[0x128];
 extern u32 lbl_80367110;
 extern u32 lbl_80367240[2];
 extern u8 lbl_803683B8;
@@ -138,7 +138,7 @@ int fn_801EC3AC(void) {
 
 int fn_801EC3C0(void* unused, void* arg0) {
     ((u8*)((void**)arg0)[6])[0x54] = 1;
-    lbl_802EF4C8[8] = 0x86;
+    BMapMenuState[8] = 0x86;
     return 5;
 }
 

@@ -3,17 +3,17 @@ extern void fn_8001D2C8(...);
 extern void fn_80091A1C(...);
 extern void fn_8010FA2C(...);
 extern void fn_8010FF24(...);
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8032BB58[];
 
 asm void fn_80072810(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lis r3, lbl_8032BB58@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     li r6, 0x7
     addi r3, r3, lbl_8032BB58@l
     lwz r4, 0x0(r4)

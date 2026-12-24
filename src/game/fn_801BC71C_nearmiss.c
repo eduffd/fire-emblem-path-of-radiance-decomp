@@ -4,7 +4,7 @@
    (fn_801BC71C stays inside game/monster_801B9818.s .text 0x801B9818-0x801BCC60).
 
    Register-home mapping (DOL): arg0 r31, x (the *(int*)(lbl+0x1c) load) r31
-   (borrows arg0's home after the mr r3,r31 arg0 copy), &lbl_80330708 shared
+   (borrows arg0's home after the mr r3,r31 arg0 copy), &BMapState shared
    r5 (call arg3 AND load base), @ha scratch r4, extsh'd call result r0,
    srawi r4 = x>>31 (left operand), srwi r3 = t>>31 (right operand),
    subfc r0 = x - t, adde r3 = r4 + r3 + carry -- the row-338 >= idiom with
@@ -34,7 +34,7 @@
 
 extern int fn_8003D13C(void*);
 extern short fn_8017D604(void*, int, void*);
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 int fn_801BC71C(void* arg0) {
     int* p;
@@ -42,7 +42,7 @@ int fn_801BC71C(void* arg0) {
     if ((unsigned char)fn_8003D13C(arg0) == 0) {
         return 0;
     }
-    p = (int*)lbl_80330708;
+    p = (int*)BMapState;
     x = p[7];
     return x >= (short)fn_8017D604(arg0, 1, p);
 }

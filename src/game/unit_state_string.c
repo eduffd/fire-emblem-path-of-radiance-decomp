@@ -1,5 +1,5 @@
 extern char lbl_80268128[];
-extern unsigned char lbl_80330708[0x600];
+extern unsigned char BMapState[0x600];
 
 void* fn_8014C5A8(const void* arg0, int arg1);
 void* ResolveMessageText(void* arg);
@@ -16,7 +16,7 @@ void* unit_state_string(unsigned char* arg) {
     case 0:
     case 5:
     case 6:
-        entry = fn_8014C5A8(lbl_80330708, arg[0]);
+        entry = fn_8014C5A8(BMapState, arg[0]);
         if (entry == 0) {
             state = 0;
         } else {
@@ -54,7 +54,7 @@ void* unit_state_string(unsigned char* arg) {
         }
         break;
     case 3:
-        entry = fn_8014C5A8(lbl_80330708, arg[0]);
+        entry = fn_8014C5A8(BMapState, arg[0]);
         if (entry == 0) {
             state = 0;
         } else {

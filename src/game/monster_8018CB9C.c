@@ -35,7 +35,7 @@ extern unsigned char lbl_80284E20[];
 extern unsigned char lbl_80296018[];
 extern unsigned char lbl_80296078[];
 extern unsigned char lbl_80296088[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8032B3C0[];
 extern double lbl_8036AD50;
@@ -725,9 +725,9 @@ asm void fn_8018D4CC(...) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x64(r1)
-    addi r0, r5, lbl_802CA518@l
+    addi r0, r5, MapGrid@l
     stmw r19, 0x2c(r1)
     mr r31, r3
     mr r21, r4
@@ -989,9 +989,9 @@ asm void fn_8018D864(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r6, lbl_802CA518@ha
+    lis r6, MapGrid@ha
     extsb r9, r4
-    addi r7, r6, lbl_802CA518@l
+    addi r7, r6, MapGrid@l
     stw r0, 0x14(r1)
     addis r6, r7, 0x1
     extsb r0, r5

@@ -8,7 +8,7 @@ extern void fn_8003B6F0(...);
 extern void fn_8003C830(...);
 extern void fn_800A8A88(...);
 extern unsigned char lbl_802680A8[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
 
 asm void fn_80016538(...) {
@@ -127,9 +127,9 @@ asm void fn_80016628(...) {
     addi r3, r3, lbl_802CA264@l
     addi r3, r3, 0x54
     bl fn_8001594C
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     li r29, 0x0
-    addi r31, r3, lbl_802B14E4@l
+    addi r31, r3, UnitTable@l
     mr r28, r31
     L166EC:
     mr r3, r28

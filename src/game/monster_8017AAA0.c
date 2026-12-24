@@ -64,7 +64,7 @@ extern unsigned char lbl_80295404[];
 extern unsigned char lbl_80295448[];
 extern unsigned char lbl_80295478[];
 extern unsigned char lbl_802F0350[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036AB90;
@@ -2043,8 +2043,8 @@ asm void fn_8017C4BC(...) {
     srwi. r0, r0, 31
     beq L8017C5EC
     addi r0, r4, 0x1
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r27, 0x40(r31)
     extsh. r0, r0
     lwz r29, 0x1c(r3)
@@ -2105,8 +2105,8 @@ asm void fn_8017C4BC(...) {
     and. r0, r28, r0
     beq L8017C6F4
     lha r4, 0x3e(r31)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r0, r4, 0x1
     sth r0, 0x3e(r31)
     lha r0, 0x3e(r31)
@@ -2177,8 +2177,8 @@ asm void fn_8017C4BC(...) {
     and. r0, r28, r0
     beq L8017C800
     lha r4, 0x3e(r31)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     subi r0, r4, 0x1
     sth r0, 0x3e(r31)
     lha r0, 0x3e(r31)
@@ -2250,8 +2250,8 @@ asm void fn_8017C4BC(...) {
     srwi. r0, r0, 31
     beq L8017C8F0
     lha r3, 0x3e(r31)
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r4, r4, BMapState@l
     lwz r30, 0x40(r31)
     addi r0, r3, 0x1
     lwz r29, 0x1c(r4)
@@ -2312,8 +2312,8 @@ asm void fn_8017C4BC(...) {
     addi r0, r3, 0x2
     and. r0, r28, r0
     beq L8017CB08
-    lis r3, lbl_80330708@ha
-    addi r30, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r30, r3, BMapState@l
     b L8017C9F4
     L8017C914:
     lha r3, 0x3e(r31)
@@ -2460,8 +2460,8 @@ asm void fn_8017C4BC(...) {
     addi r0, r3, 0x1
     and. r0, r28, r0
     beq L8017CC3C
-    lis r3, lbl_80330708@ha
-    addi r30, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r30, r3, BMapState@l
     b L8017CC10
     L8017CB30:
     lha r3, 0x3e(r31)
@@ -2590,8 +2590,8 @@ asm void fn_8017CC50(...) {
     srwi. r3, r0, 31
     beq L8017CDB4
     addi r0, r4, 0x1
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r28, 0x40(r29)
     extsh. r0, r0
     lwz r31, 0x1c(r3)
@@ -3292,8 +3292,8 @@ asm void fn_8017D6D8(...) {
     srwi. r3, r0, 31
     beq L8017D7E4
     addi r0, r4, 0x1
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r30, 0x40(r29)
     extsh. r0, r0
     lwz r31, 0x1c(r3)

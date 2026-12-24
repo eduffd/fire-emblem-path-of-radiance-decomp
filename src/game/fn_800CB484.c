@@ -6,7 +6,7 @@ typedef struct {
 
 extern unsigned char lbl_80367878;
 extern void* lbl_8036787C;
-extern char lbl_80330EAC[];
+extern char BattleAnimState[];
 extern char lbl_802704F8[];
 extern void ConstructString(void* arg0, void* arg1, void* arg2);
 extern void DestroyString(void* arg0, int arg1);
@@ -21,7 +21,7 @@ void fn_800CB484(void* arg0, void* arg1) {
     if (lbl_80367878 != 0) {
         ConstructString(arg0, (char*)lbl_8036787C + 0x2d0, &t10);
     } else {
-        void* p = *(void**)((char*)lbl_80330EAC + 0x74c);
+        void* p = *(void**)((char*)BattleAnimState + 0x74c);
         if (p == 0) {
             ConstructString(arg0, &lbl_802704F8[0x1b0], &t12);
         } else {

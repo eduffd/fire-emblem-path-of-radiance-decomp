@@ -133,7 +133,7 @@ extern unsigned char lbl_802961F4[];
 extern unsigned char lbl_80296228[];
 extern unsigned char lbl_802CA264[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_8018DD3C(...) {
     nofralloc
@@ -212,9 +212,9 @@ asm void fn_8018DE24(...) {
     stfd f29, 0x2f0(r1)
     psq_st f29, 0x2f8(r1), 0, 0
     stmw r14, 0x2a8(r1)
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r5, lbl_80279900@ha
-    addi r14, r4, lbl_80330708@l
+    addi r14, r4, BMapState@l
     mr r30, r3
     lbz r0, 0x9d(r14)
     addi r31, r5, lbl_80279900@l
@@ -1966,9 +1966,9 @@ asm void fn_8018F6E8(...) {
     lwz r4, 0x3c(r27)
     cmpwi r4, 0x0
     blt L8018F858
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r26, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lwz r0, 0x18(r3)
     cmpw r4, r0
     bgt L8018F818
@@ -2038,9 +2038,9 @@ L8018F894:
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
     bl Prim2DCopyColor
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     addi r0, r26, 0x20
-    addi r5, r3, lbl_80330708@l
+    addi r5, r3, BMapState@l
     li r6, 0x0
     lwz r7, 0x18(r5)
     mr r3, r31
@@ -2167,9 +2167,9 @@ asm void fn_8018F9E4(...) {
     addi r3, r1, 0x10
     stw r0, 0x10(r1)
     bl Prim2DCopyColor
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     extsh r31, r31
-    addi r4, r3, lbl_80330708@l
+    addi r4, r3, BMapState@l
     mr r3, r28
     lwz r7, 0x18(r4)
     mr r4, r31

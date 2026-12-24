@@ -71,7 +71,7 @@ extern unsigned char lbl_80280D38[];
 extern unsigned char lbl_80281028[];
 extern unsigned char lbl_8029B41C[];
 extern unsigned char lbl_8029B438[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80331FB8[];
 extern int lbl_80367240;
 extern char lbl_80367708;
@@ -367,9 +367,9 @@ asm void fn_801F690C(...) {
     crset 6
     bl DrawFormattedText
     lfs f1, lbl_8036B958(r0)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lfs f0, lbl_8036B95C(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     fadds f2, f1, f29
     lis r4, lbl_80280D38@ha
     fadds f0, f0, f30
@@ -439,8 +439,8 @@ asm void fn_801F690C(...) {
     lwz r4, 0x7c(r1)
     crset 6
     bl DrawFormattedText
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl monster_stat_grade_letter
     lis r4, lbl_80280D38@ha
     clrlwi r30, r3, 24
@@ -499,8 +499,8 @@ asm void fn_801F690C(...) {
     lwz r3, 0x9c(r1)
     crset 6
     bl DrawFormattedText
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014C078
     lis r4, lbl_80280D38@ha
     clrlwi r30, r3, 24
@@ -557,8 +557,8 @@ asm void fn_801F690C(...) {
     lwz r4, 0xcc(r1)
     crset 6
     bl DrawFormattedText
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014BEE0
     lis r4, lbl_80280D38@ha
     clrlwi r30, r3, 24
@@ -619,8 +619,8 @@ asm void fn_801F690C(...) {
     lwz r4, 0xf4(r1)
     crset 6
     bl DrawFormattedText
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014BC10
     lis r4, lbl_80280D38@ha
     clrlwi r30, r3, 24
@@ -685,8 +685,8 @@ asm void fn_801F690C(...) {
     li r4, 0x13
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x10(r3)
     cmpwi r0, 0x5e
     beq LF7070
@@ -844,11 +844,11 @@ asm void fn_801F7200(...) {
     li r3, 0x3e8
     bl fn_80147188
     li r0, 0x0
-    lis r5, lbl_80330708@ha
+    lis r5, BMapState@ha
     stw r0, 0x0(r31)
     lis r3, lbl_80280D38@ha
     addi r4, r3, lbl_80280D38@l
-    addi r5, r5, lbl_80330708@l
+    addi r5, r5, BMapState@l
     stw r0, 0x4(r31)
     addi r3, r31, 0x10
     addi r4, r4, 0x173
@@ -2303,7 +2303,7 @@ void fn_801F8798(void *arg0) {
 }
 
 int fn_801F87C4(void) {
-    return (unsigned int)__cntlzw(0x20 - lbl_80330708[0x10]) >> 5;
+    return (unsigned int)__cntlzw(0x20 - BMapState[0x10]) >> 5;
 }
 
 asm void fn_801F87E0(...) {

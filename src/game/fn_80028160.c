@@ -4,10 +4,10 @@
    field band (0x4 word 0; 0x8/0x14/0x15/0x16 0; 0x12 = 1; the
    0xA-0x10 signed band -1) in DOL store order, then re-reads
    self->0xB/0xC (lbz+extsb, signed) and zeroes the byte at
-   lbl_802CA518 + x + (y << 6) + 0xD - the map cell at the copied
+   MapGrid + x + (y << 6) + 0xD - the map cell at the copied
    coordinates. */
 
-extern char lbl_802CA518[];
+extern char MapGrid[];
 
 struct Sub8160 {
     unsigned char pad00[0x19E];
@@ -55,5 +55,5 @@ void fn_80028160(struct Item8160* self) {
     self->f16 = 0;
     x = (signed char)self->fB;
     y = (signed char)self->fC;
-    lbl_802CA518[x + (y << 6) + 0xD] = 0;
+    MapGrid[x + (y << 6) + 0xD] = 0;
 }

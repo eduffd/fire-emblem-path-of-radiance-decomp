@@ -34,9 +34,9 @@
 */
 /* game/monster_800BBD9C.c: .text 0x800BBD9C-0x800BCADC (0xD40, 25 fns). */
 
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 extern void* fn_80019DD0(void*);
 extern void fn_80105CEC(char*, int);
@@ -71,7 +71,7 @@ extern void fn_8001D780(void*, void*);
 extern void fn_80094A54(void*, void*);
 
 int fn_800BBD9C(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -82,7 +82,7 @@ int fn_800BBD9C(unsigned char arg0, void* arg1) {
 }
 
 unsigned char fn_800BBE1C(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -92,7 +92,7 @@ unsigned char fn_800BBE1C(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BBE9C(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -101,12 +101,12 @@ int fn_800BBE9C(unsigned char arg0) {
 }
 
 int fn_800BBF04(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
-    if ((unsigned char)fn_8014D8DC(lbl_80330708) == 0) {
+    if ((unsigned char)fn_8014D8DC(BMapState) == 0) {
         return 0;
     }
     q = GetItemSlotByIndex(p, arg1);
@@ -119,7 +119,7 @@ int fn_800BBF04(unsigned char arg0, int arg1) {
 }
 
 int fn_800BBFD0(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     int i;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
@@ -137,7 +137,7 @@ int fn_800BBFD0(unsigned char arg0) {
 }
 
 int fn_800BC0A4(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -150,7 +150,7 @@ int fn_800BC0A4(unsigned char arg0, int arg1) {
 }
 
 int fn_800BC11C(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     int i;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
@@ -171,7 +171,7 @@ int fn_800BC11C(unsigned char arg0, int arg1) {
 }
 
 int fn_800BC204(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     int idx;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -185,7 +185,7 @@ int fn_800BC204(unsigned char arg0) {
 }
 
 int fn_800BC29C(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     int idx;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
@@ -207,7 +207,7 @@ int fn_800BC29C(unsigned char arg0) {
 }
 
 int fn_800BC380(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     int v;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -220,7 +220,7 @@ int fn_800BC380(unsigned char arg0) {
 }
 
 int fn_800BC3F4(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -228,7 +228,7 @@ int fn_800BC3F4(unsigned char arg0) {
 }
 
 int fn_800BC458(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -240,7 +240,7 @@ int fn_800BC458(unsigned char arg0, int arg1) {
 }
 
 unsigned char fn_800BC4FC(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     unsigned int v;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
@@ -255,7 +255,7 @@ unsigned char fn_800BC4FC(unsigned char arg0, int arg1) {
 }
 
 int fn_800BC588(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -265,7 +265,7 @@ int fn_800BC588(unsigned char arg0, int arg1) {
 }
 
 unsigned char fn_800BC5FC(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     unsigned char a;
     unsigned char b;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
@@ -277,7 +277,7 @@ unsigned char fn_800BC5FC(unsigned char arg0) {
 }
 
 unsigned char fn_800BC684(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -285,7 +285,7 @@ unsigned char fn_800BC684(unsigned char arg0) {
 }
 
 int fn_800BC6E8(unsigned char arg0, int arg1, void* arg2) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
@@ -296,7 +296,7 @@ int fn_800BC6E8(unsigned char arg0, int arg1, void* arg2) {
 }
 
 int fn_800BC760(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -305,7 +305,7 @@ int fn_800BC760(unsigned char arg0, int arg1) {
 }
 
 int fn_800BC7C8(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -314,7 +314,7 @@ int fn_800BC7C8(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BC82C(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -322,7 +322,7 @@ int fn_800BC82C(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BC8A8(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -331,7 +331,7 @@ int fn_800BC8A8(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BC90C(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -340,7 +340,7 @@ int fn_800BC90C(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BC970(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -349,7 +349,7 @@ int fn_800BC970(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BC9D4(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -358,7 +358,7 @@ int fn_800BC9D4(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BCA38(unsigned char arg0, int arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* r;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;

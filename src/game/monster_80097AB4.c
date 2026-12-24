@@ -1,6 +1,6 @@
 extern void fn_800340E4(...);
 extern unsigned char lbl_803120C0[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern int lbl_80367500;
 extern int lbl_80367504;
 extern float lbl_803697BC;
@@ -16,8 +16,8 @@ asm void fn_80097AB4(...) {
     stmw r25, 0x14(r1)
     addi r31, r3, lbl_803120C0@l
     li r26, 0x0
-    lis r3, lbl_80330EAC@ha
-    addi r4, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r4, r3, BattleAnimState@l
     addi r28, r31, 0x14
     addi r30, r4, 0x8a0
     mr r3, r30
@@ -39,8 +39,8 @@ asm void fn_80097AB4(...) {
     stfs f0, 0x38(r31)
     stw r4, 0x0(r31)
     bl fn_800340E4
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addi r29, r3, 0x2e0
     L97B3C:
     lha r0, 0x0(r30)
@@ -62,9 +62,9 @@ asm void fn_80097AB4(...) {
     b L97BC0
     L97B7C:
     lis r3, lbl_803120C0@ha
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     lwz r0, lbl_803120C0@l(r3)
-    addi r3, r4, lbl_80330EAC@l
+    addi r3, r4, BattleAnimState@l
     cmplw r3, r0
     bne L97BC0
     addi r0, r5, 0x6
@@ -119,9 +119,9 @@ asm void fn_80097AB4(...) {
     b L97C8C
     L97C48:
     lis r3, lbl_803120C0@ha
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     lwz r0, lbl_803120C0@l(r3)
-    addi r3, r4, lbl_80330EAC@l
+    addi r3, r4, BattleAnimState@l
     cmplw r3, r0
     bne L97C8C
     addi r0, r5, 0x6
@@ -181,9 +181,9 @@ asm void fn_80097AB4(...) {
     beq L97D78
     b L97D68
     L97D2C:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lwz r0, 0x0(r28)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     cmplw r3, r0
     bne L97D68
     addi r0, r4, 0x6
@@ -234,9 +234,9 @@ asm void fn_80097AB4(...) {
     beq L97E34
     b L97E24
     L97DE8:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lwz r0, 0x0(r28)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     cmplw r3, r0
     bne L97E24
     addi r0, r4, 0x6
@@ -259,8 +259,8 @@ asm void fn_80097AB4(...) {
     xoris r3, r25, 0x8000
     lis r0, 0x4330
     stw r3, 0xc(r1)
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lfs f1, 0x18(r31)
     stw r0, 0x8(r1)
     addi r0, r3, 0x5c0
@@ -296,9 +296,9 @@ asm void fn_80097AB4(...) {
     beq L97F14
     b L97F04
     L97EC8:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lwz r0, 0x28(r31)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     cmplw r3, r0
     bne L97F04
     addi r0, r4, 0x6
@@ -349,9 +349,9 @@ asm void fn_80097AB4(...) {
     beq L97FD0
     b L97FC0
     L97F84:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lwz r0, 0x28(r31)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     cmplw r3, r0
     bne L97FC0
     addi r0, r4, 0x6

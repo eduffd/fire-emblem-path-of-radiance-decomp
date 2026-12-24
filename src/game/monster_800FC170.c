@@ -10,20 +10,20 @@ extern void fn_80102EA8(...);
 extern void memset(...);
 
 extern unsigned char lbl_8028E6F8[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8032B3C0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800FC170(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x24(r1)
     li r0, 0x0
     stmw r26, 0x8(r1)
     mr r28, r3
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     mr r29, r3
     lwz r30, 0x0(r3)
     stb r0, 0x30(r28)
@@ -115,11 +115,11 @@ asm void fn_800FC2C4(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     li r4, 0x2
     lwz r3, 0x0(r3)
     bl fn_800FCF74
@@ -139,9 +139,9 @@ asm void fn_800FC310(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_800FD774
     lwz r0, 0x14(r1)
@@ -154,14 +154,14 @@ asm void fn_800FC33C(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lis r5, lbl_8032B3C0@ha
     stw r0, 0x24(r1)
-    addi r0, r4, lbl_802EF4C8@l
-    lis r4, lbl_80330708@ha
+    addi r0, r4, BMapMenuState@l
+    lis r4, BMapState@ha
     stw r31, 0x1c(r1)
     addi r31, r5, lbl_8032B3C0@l
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     mr r29, r3

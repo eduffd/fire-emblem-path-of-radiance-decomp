@@ -6,7 +6,7 @@ extern void OSGetTick(...);
 
 extern unsigned char jumptable_802844D0[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern char lbl_80367289;
 extern float lbl_80368D78;
 extern float lbl_80368D7C;
@@ -16,10 +16,10 @@ asm void fn_8001EF80(...) {
     nofralloc
     stwu r1, -0x40(r1)
     mflr r0
-    lis r7, lbl_802CA518@ha
+    lis r7, MapGrid@ha
     stw r0, 0x44(r1)
     stmw r20, 0x10(r1)
-    addi r31, r7, lbl_802CA518@l
+    addi r31, r7, MapGrid@l
     mr r20, r3
     clrlwi r27, r6, 24
     addis r28, r31, 0x1

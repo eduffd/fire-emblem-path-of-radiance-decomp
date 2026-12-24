@@ -3,18 +3,18 @@ extern void ProcClearCallback(...);
 extern void fn_8011D650(...);
 extern void fn_8011D79C(...);
 extern unsigned char lbl_80275048[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 
 asm void fn_80126A98(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     lbz r0, 0x8(r3)
     cmpwi r0, 0x81
     beq L26AD0
@@ -23,9 +23,9 @@ asm void fn_80126A98(...) {
     bge L26AFC
     b L26B18
     L26AD0:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r3, lbl_80275048@ha
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     li r5, 0x0
     lbz r0, 0x9d(r4)
     rlwimi r0, r5, 1, 30, 30
@@ -35,9 +35,9 @@ asm void fn_80126A98(...) {
     bl fn_8011D79C
     b L26B18
     L26AFC:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lbz r0, 0x9d(r3)
     rlwimi r0, r4, 1, 30, 30
     stb r0, 0x9d(r3)

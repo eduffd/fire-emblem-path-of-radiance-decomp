@@ -20,7 +20,7 @@ typedef struct Entry {
 typedef struct EffEntry {
     unsigned char pad[0xA0];
 } EffEntry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 extern EffEntry lbl_802EFFE8[5];
 extern const float lbl_80368FB8;
 extern const float lbl_80368FBC;
@@ -49,7 +49,7 @@ void fn_8004B218(void) {
     BuildPhaseForceMask(3, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* s = (unsigned char*)entry->field190;
             if (buffer[s[8]] != 0) {

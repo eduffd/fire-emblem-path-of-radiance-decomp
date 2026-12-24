@@ -50,7 +50,7 @@ extern void GXSetTevSwapMode(int, int, int);
 extern void GXSetTevSwapModeTable(int, int, int, int, int);
 extern int lbl_803674F0;
 extern void GXInitTexObjFromEntry(int, void*, int);
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern float fn_8002300C(void*, signed char, signed char, int);
 extern void GXBegin(int, int, int);
 extern void fn_80066D00(int);
@@ -103,7 +103,7 @@ void fn_80049E24(void) {
         GXInitTexObjFromEntry(p, q, i + 1);
         q += 0x20;
     }
-    p8 = lbl_802CA518;
+    p8 = MapGrid;
     o = (signed char)(*(u32*)(p8 + 4) - 1);
     for (; o >= 0; o--) {
         c = (signed char)(*(u32*)p8 - 1);
@@ -118,16 +118,16 @@ void fn_80049E24(void) {
                 xf1 = lbl_80368F8C + xf;
                 yf1 = lbl_80368F8C + yf;
                 GXBegin(0x98, 0, 4);
-                GXPosition3f32(xf, yf, fn_8002300C(lbl_802CA518, c, o, 0));
+                GXPosition3f32(xf, yf, fn_8002300C(MapGrid, c, o, 0));
                 GXWGFifo.u8 = 0;
                 GXWGFifo.u8 = 0;
-                GXPosition3f32(xf1, yf, fn_8002300C(lbl_802CA518, c, o, 1));
+                GXPosition3f32(xf1, yf, fn_8002300C(MapGrid, c, o, 1));
                 GXWGFifo.u8 = 1;
                 GXWGFifo.u8 = 0;
-                GXPosition3f32(xf, yf1, fn_8002300C(lbl_802CA518, c, o, 2));
+                GXPosition3f32(xf, yf1, fn_8002300C(MapGrid, c, o, 2));
                 GXWGFifo.u8 = 0;
                 GXWGFifo.u8 = 1;
-                GXPosition3f32(xf1, yf1, fn_8002300C(lbl_802CA518, c, o, 3));
+                GXPosition3f32(xf1, yf1, fn_8002300C(MapGrid, c, o, 3));
                 GXWGFifo.u8 = 1;
                 GXWGFifo.u8 = 1;
             }

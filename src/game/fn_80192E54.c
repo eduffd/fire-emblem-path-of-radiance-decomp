@@ -1,5 +1,5 @@
 /* fn_80192E54 (148B, .text 0x80192E54-0x80192EE8) carved from
-   game/monster_80191CFC.s. lbl_802EF4C8[8] mode gate: the body runs only
+   game/monster_80191CFC.s. BMapMenuState[8] mode gate: the body runs only
    for 0x80. The DOL cascade (cmpwi 0x81 / beq END / bge END / cmpwi 0x80
    / bge BODY / b END) is the fn_801B97C8 switch shape with case 0x81
    EMPTY (beq and bge both land on END) - an if-chain collapses the empty
@@ -13,10 +13,10 @@ extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void SetObjectText(unsigned int, void*);
 extern void ProcJumpToLabel(void*, int);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 void fn_80192E54(void* self) {
-    int v = lbl_802EF4C8[8];
+    int v = BMapMenuState[8];
     void* p;
     unsigned int res;
 

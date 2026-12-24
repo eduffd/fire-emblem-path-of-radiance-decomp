@@ -1,5 +1,5 @@
 /* fn_80026AF4 (220B, .text 0x80026AF4-0x80026BD0) carved from
-   game/item_80026A80.s. Two-candidate item picker over the lbl_80330EAC
+   game/item_80026A80.s. Two-candidate item picker over the BattleAnimState
    global (.bss, ha/l materialization): candidate 1 = base when
    base->f190->f8 == 0 && base->f2C6 != 0; candidate 2 = base+0x2E0
    (named local, addi hoisted early) gated on the low bit of the
@@ -30,15 +30,15 @@ struct S26AF4 {
     unsigned int flagC;      /* 0xCAC */
 };
 
-extern struct S26AF4 lbl_80330EAC;
+extern struct S26AF4 BattleAnimState;
 
 int fn_80026AF4(int a) {
-    struct S26AF4* second = (struct S26AF4*)((char*)&lbl_80330EAC + 0x2E0);
+    struct S26AF4* second = (struct S26AF4*)((char*)&BattleAnimState + 0x2E0);
     struct S26AF4* cand = 0;
 
-    if (lbl_80330EAC.f190->f8 == 0 && lbl_80330EAC.f2C6 != 0)
-        cand = &lbl_80330EAC;
-    if ((lbl_80330EAC.flagC & 1) == 0) {
+    if (BattleAnimState.f190->f8 == 0 && BattleAnimState.f2C6 != 0)
+        cand = &BattleAnimState;
+    if ((BattleAnimState.flagC & 1) == 0) {
         if (second->f190->f8 == 0 && second->f2C6 != 0)
             cand = second;
     }

@@ -13,7 +13,7 @@ extern void sprintf(...);
 extern unsigned char lbl_80274D20[];
 extern unsigned char lbl_80290250[];
 extern unsigned char lbl_8032BDE8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern float lbl_8036A278;
 asm void fn_80121414(...) {
@@ -61,9 +61,9 @@ asm void fn_801214A4(...) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x64(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014D8FC
     bl fn_801662F0
     lis r4, lbl_80274D20@ha

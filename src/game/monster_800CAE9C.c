@@ -9,7 +9,7 @@ extern void strlen(...);
 
 extern char lbl_80367878;
 extern unsigned char lbl_802704F8[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern int lbl_8036787C;
 
 asm void fn_800CAF74(...) {
@@ -39,8 +39,8 @@ asm void fn_800CAF74(...) {
     bl SetString
     b LCB040
     LCAFD4:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addic. r3, r3, 0x56c
     beq LCB040
     lwz r4, 0x0(r3)
@@ -110,8 +110,8 @@ asm void fn_800CB070(...) {
     bl SetString
     b LCB13C
     LCB0D0:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addic. r3, r3, 0x28c
     beq LCB13C
     lwz r4, 0x0(r3)

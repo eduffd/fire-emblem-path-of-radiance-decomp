@@ -15,7 +15,7 @@ extern void fn_8008CD64(...);
 extern void fn_8008FFB0(...);
 extern void fn_8014D8DC(...);
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367468;
 extern int lbl_8036746C;
 extern float lbl_80369378;
@@ -146,8 +146,8 @@ asm void fn_800743B4(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     L74574:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L745AC
@@ -227,8 +227,8 @@ asm void fn_800745E8(...) {
     li r3, 0x2
     b L74740
     L7468C:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     bne L74728

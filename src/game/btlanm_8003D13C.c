@@ -6,17 +6,17 @@ extern void fn_800386B0(...);
 extern void CalculateMaxHp(...);
 extern void HasSkill(...);
 extern void fn_80105CEC(...);
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_8003D13C(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     stw r30, 0x8(r1)
     lbz r0, 0x9f(r3)
     extrwi. r0, r0, 1, 28

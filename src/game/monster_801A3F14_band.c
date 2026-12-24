@@ -11,7 +11,7 @@
  */
 
 extern char lbl_802CA264[];
-extern char lbl_802CA518[];
+extern char MapGrid[];
 
 extern unsigned char HasSkill(void*, int);
 extern unsigned char fn_80038128(char*, char*);
@@ -69,7 +69,7 @@ int fn_801A3F14(void* arg0) {
             if (fn_80038128(arr[i], p + 0x2e0) != 1) {
                 return 0;
             }
-            if (fn_8001F85C(lbl_802CA518,
+            if (fn_8001F85C(MapGrid,
                     *(unsigned char*)(arr[i] + 0x19e),
                     *(unsigned char*)(arr[i] + 0x19f),
                     *(unsigned char*)(p + 0x47e),
@@ -116,14 +116,14 @@ int fn_801A3F14(void* arg0) {
             if (b != 3) {
                 return 0;
             }
-            SetActiveMapGrid(lbl_802CA518, 6);
-            fn_80022DAC(lbl_802CA518, 8, 0);
+            SetActiveMapGrid(MapGrid, 6);
+            fn_80022DAC(MapGrid, 8, 0);
             t = (*(char**)d != 0) ? fn_8001DD54(*(char**)d, arr[i]) : 0;
             b1 = (*(char**)d != 0) ? *(unsigned char*)(*(char**)d + 0x1d) : 0;
-            fn_8002011C(lbl_802CA518,
+            fn_8002011C(MapGrid,
                     *(unsigned char*)(arr[i] + 0x19e),
                     *(unsigned char*)(arr[i] + 0x19f), b1, t);
-            if (*(unsigned short*)(lbl_802CA518 + (((signed char)*(unsigned char*)(p + 0x47f) << 6)
+            if (*(unsigned short*)(MapGrid + (((signed char)*(unsigned char*)(p + 0x47f) << 6)
                     + (signed char)*(unsigned char*)(p + 0x47e)) * 2 + 0xC18E) == 0) {
                 return 0;
             }

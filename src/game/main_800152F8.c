@@ -8,7 +8,7 @@ static inline unsigned char sel(unsigned char x) {
     }
 }
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern char lbl_80268018[];
 
 void BuildPhaseForceMask(unsigned char mode, unsigned char* p) {
@@ -23,7 +23,7 @@ void BuildPhaseForceMask(unsigned char mode, unsigned char* p) {
     p[5] = 0;
     p[6] = 0;
     p[7] = 0;
-    x = lbl_80330708[0x11];
+    x = BMapState[0x11];
     t = 0;
     switch (mode) {
     case 0:

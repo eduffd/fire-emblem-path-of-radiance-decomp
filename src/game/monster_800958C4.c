@@ -10,7 +10,7 @@ extern void fn_80096EEC(...);
 extern void fn_800973F0(...);
 
 extern unsigned char lbl_8026D030[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern int lbl_80367500;
 extern int lbl_80367504;
 
@@ -123,8 +123,8 @@ asm void fn_80095934(...) {
     li r0, 0x1
     b L95ac0
     L95a38:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xca8(r3)
     cmpwi r0, 0x1
     ble L95abc
@@ -818,8 +818,8 @@ asm void fn_80096264(...) {
     li r0, 0x1
     b L963dc
     L96354:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xca8(r3)
     cmpwi r0, 0x1
     ble L963d8
@@ -896,9 +896,9 @@ asm void fn_80096418(...) {
     L96458:
     li r30, 0x0
     L9645c:
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     extsh r3, r25
-    addi r5, r4, lbl_80330EAC@l
+    addi r5, r4, BattleAnimState@l
     li r4, 0x0
     addi r23, r5, 0x8a0
     addi r0, r3, 0x1
@@ -1127,11 +1127,11 @@ asm void fn_80096418(...) {
     sth r0, 0x0(r23)
     b L9654c
     L96784:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     sth r24, 0x0(r23)
     addi r29, r1, 0x60
     li r28, 0x0
-    addi r27, r3, lbl_80330EAC@l
+    addi r27, r3, BattleAnimState@l
     b L96a9c
     L9679c:
     lwz r3, lbl_80367500(r0)

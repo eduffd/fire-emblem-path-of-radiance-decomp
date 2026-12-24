@@ -67,7 +67,7 @@ extern unsigned char lbl_80290480[];
 extern unsigned char lbl_802905F8[];
 extern unsigned char lbl_80320060[];
 extern unsigned char lbl_8032FE48[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern char lbl_80367A6C;
 
@@ -211,9 +211,9 @@ asm void fn_801261AC(...) {
     addi r3, r31, 0x30
     addi r4, r4, 0x30
     bl strcpy
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     mr r4, r31
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C718
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -279,9 +279,9 @@ asm void fn_801262A8(...) {
     lis r3, lbl_80290480@ha
     addi r3, r3, lbl_80290480@l
     bl DestroyProcInstances
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     mr r4, r31
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C718
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -632,8 +632,8 @@ asm void fn_801262F0(...) {
 
 asm void fn_80126830(...) {
     nofralloc
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x9d(r3)
     extrwi r0, r0, 1, 30
     cntlzw r0, r0
@@ -645,9 +645,9 @@ asm void fn_8012684C(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     stb r3, 0xa5(r4)
     addi r3, r4, 0x9c
     bl fn_80199818

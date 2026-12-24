@@ -9,7 +9,7 @@ extern void StartSoundEffect(...);
 extern void SetObjectText(...);
 
 extern unsigned char lbl_8027BD18[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern unsigned short lbl_80367A58;
@@ -306,9 +306,9 @@ asm void fn_801AE878(...) {
     mr r29, r3
     lwz r31, 0x54(r3)
     bl FindWorkValue
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r0, r3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     mr r3, r31
     lwz r4, 0xb0(r4)
     mr r30, r0
@@ -344,9 +344,9 @@ asm void fn_801AE908(...) {
     stw r30, 0x8(r1)
     lwz r31, 0x54(r3)
     bl FindWorkValue
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r0, r3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     mr r3, r31
     lwz r4, 0xac(r4)
     mr r30, r0
