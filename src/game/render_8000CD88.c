@@ -373,15 +373,10 @@ asm void fn_8000D048(...) {
     blr
 }
 
-asm void fn_8000D1B4(...) {
-    nofralloc
-    lis r4, lbl_802ADB20@ha
-    slwi r0, r3, 4
-    addi r3, r4, lbl_802ADB20@l
-    lwz r3, 0x4(r3)
-    add r3, r3, r0
-    lwz r3, 0x8(r3)
-    blr
+char *fn_8000D1B4(int arg0) {
+    char *base = *(char **)((char *)lbl_802ADB20 + 4);
+    base = base + (arg0 << 4);
+    return *(char **)(base + 8);
 }
 
 asm void fn_8000D1D0(...) {
@@ -672,22 +667,14 @@ asm void fn_8000D3EC(...) {
     blr
 }
 
-asm void fn_8000D598(...) {
-    nofralloc
-    li r5, 0x0
-    b L0d5b4
-    L0d5a0:
-    lbz r4, 0x0(r3)
-    mulli r0, r5, 0x25
-    addi r3, r3, 0x1
-    extsb r4, r4
-    add r5, r4, r0
-    L0d5b4:
-    lbz r0, 0x0(r3)
-    extsb. r0, r0
-    bne L0d5a0
-    mr r3, r5
-    blr
+int fn_8000D598(volatile char *arg0) {
+    int r = 0;
+
+    while (*arg0 != 0) {
+        r = *arg0 + r * 0x25;
+        arg0 = arg0 + 1;
+    }
+    return r;
 }
 
 asm void fn_8000D5C8(...) {
