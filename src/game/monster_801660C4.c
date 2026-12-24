@@ -215,37 +215,36 @@ asm void fn_8016614C(...) {
     blr
 }
 
-asm void fn_801661CC(...) {
-    nofralloc
-    lis r4, BMapState@ha
-    addi r4, r4, BMapState@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq L80166210
-    bge L801661F4
-    cmpwi r0, 0x0
-    beq L80166200
-    bge L80166208
-    b L80166220
-    L801661F4:
-    cmpwi r0, 0x4
-    bge L80166220
-    b L80166218
-    L80166200:
-    lbz r3, 0x3d(r3)
-    blr
-    L80166208:
-    lbz r3, 0x3e(r3)
-    blr
-    L80166210:
-    lbz r3, 0x3f(r3)
-    blr
-    L80166218:
-    lbz r3, 0x40(r3)
-    blr
-    L80166220:
-    li r3, 0x0
-    blr
+unsigned char fn_801661CC(unsigned char* p) {
+    int v = BMapState[0xa6];
+    if (v == 2) {
+        goto case2;
+    }
+    if (v >= 2) {
+        goto gt2;
+    }
+    if (v == 0) {
+        goto case0;
+    }
+    if (v >= 0) {
+        goto case1;
+    }
+    goto def;
+gt2:
+    if (v >= 4) {
+        goto def;
+    }
+    goto case3;
+case0:
+    return p[0x3d];
+case1:
+    return p[0x3e];
+case2:
+    return p[0x3f];
+case3:
+    return p[0x40];
+def:
+    return 0;
 }
 
 asm void fn_80166228(...) {
