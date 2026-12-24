@@ -22,7 +22,7 @@ typedef struct Unit {
     unsigned char pad1A6[0xDA];
 } Unit;
 
-extern Unit lbl_802B14E4[];
+extern Unit UnitTable[];
 extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8028D028[];
 
@@ -42,7 +42,7 @@ int fn_800ADA4C(void* arg0) {
     fn_8002F728(lbl_802EF4E0);
     BuildPhaseForceMask(0, buf);
     for (i = 1; i <= 0x9F; i++) {
-        unit = ((unsigned char)i != 0) ? &lbl_802B14E4[(unsigned char)i - 1] : (Unit*)0;
+        unit = ((unsigned char)i != 0) ? &UnitTable[(unsigned char)i - 1] : (Unit*)0;
         if (unit->unk188 == 0) {
             continue;
         }

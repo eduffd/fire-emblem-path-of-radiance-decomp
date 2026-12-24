@@ -18,7 +18,7 @@ extern void HasSkill(...);
 extern void GetPaletteColor(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802F0308[];
 extern float lbl_8036AB6C;
 extern float lbl_8036AB8C;
@@ -28,12 +28,12 @@ asm void fn_8017762C(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r4, 0x8
     stw r0, 0x24(r1)
     stmw r27, 0xc(r1)
     li r30, 0x1
-    lwz r29, lbl_802EF4C8@l(r3)
+    lwz r29, BMapMenuState@l(r3)
     addi r3, r29, 0x1bc
     bl HasSkill
     clrlwi. r0, r3, 24
@@ -165,9 +165,9 @@ asm void fn_80177784(...) {
     li r3, 0x0
     b L77834
     L77820:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x87
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x6
     stb r0, 0x8(r4)
     L77834:

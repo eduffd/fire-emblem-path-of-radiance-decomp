@@ -16,8 +16,8 @@ extern void SetObjectText(...);
 extern void fn_801905FC(...);
 
 extern unsigned char lbl_8027BD18[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 
 extern int lbl_80367110;
 extern int lbl_80367240;
@@ -65,9 +65,9 @@ asm void fn_801B1218(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x34(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     stw r31, 0x2c(r1)
     stw r30, 0x28(r1)
     mr r30, r3
@@ -100,9 +100,9 @@ asm void fn_801B1218(...) {
     li r4, 0x2
     li r5, 0x0
     bl FindWorkValue
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r28, r3
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     lwz r4, 0x3c(r3)
     lwz r0, 0x18(r5)
     mr r3, r5

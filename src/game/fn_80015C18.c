@@ -7,7 +7,7 @@ typedef struct Entry {
     void* field190;
     unsigned char pad3[0xEC];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 extern void BuildPhaseForceMask(int, void*);
 extern void fn_80184C7C(void*, int, int, int);
 void fn_80015C18(void) {
@@ -17,7 +17,7 @@ void fn_80015C18(void) {
     BuildPhaseForceMask(3, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* s = (unsigned char*)entry->field190;
             if (buffer[s[8]] != 0) {

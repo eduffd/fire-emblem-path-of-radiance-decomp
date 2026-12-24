@@ -26,7 +26,7 @@ extern void HasSkill(...);
 
 extern unsigned char lbl_8027B650[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_80331B70[];
 extern unsigned char lbl_80331BD4[];
 
@@ -38,9 +38,9 @@ asm void fn_801A94B0(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r0, 0x24(r1)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     stw r31, 0x1c(r1)
     mr r31, r3
     stw r30, 0x18(r1)

@@ -38,8 +38,8 @@ extern unsigned char lbl_8026C7D0[];
 extern unsigned char lbl_8026C7DC[];
 extern unsigned char lbl_8026C86C[];
 extern unsigned char lbl_80288FE8[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char BMapState[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367240;
 extern int lbl_803674F4;
 extern int lbl_80369400;
@@ -3184,9 +3184,9 @@ asm void fn_80088300(...) {
     beq L8835c
     L88344:
     li r0, 0x0
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     sth r0, 0x4(r31)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b L88888
     L8835c:
@@ -3576,9 +3576,9 @@ asm void fn_800888A4(...) {
     stw r29, 0x34(r1)
     stw r28, 0x30(r1)
     mr r28, r3
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r4, lbl_80367240(r0)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     lwz r29, 0x30(r28)
     lwz r5, 0x4(r4)
     lwz r0, 0x8(r4)
@@ -3776,13 +3776,13 @@ asm void fn_800888A4(...) {
     cmpwi r0, 0x0
     beq L88aa8
     lbz r4, 0x9(r29)
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, 0x1c(r29)
     lis r5, lbl_80288FE8@ha
     extsb r6, r4
     lis r4, lbl_8026C86C@ha
     mulli r7, r6, 0x2e4
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     addi r6, r5, lbl_80288FE8@l
     addi r5, r4, lbl_8026C86C@l
     mulli r0, r0, 0x14
@@ -3798,8 +3798,8 @@ asm void fn_800888A4(...) {
     bl fn_8007DAC4
     b L88ca4
     L88bfc:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x57(r3)
     cmplwi r0, 0x2
     blt L88ca4

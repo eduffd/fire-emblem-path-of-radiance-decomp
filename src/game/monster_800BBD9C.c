@@ -31,9 +31,9 @@ extern void fn_80105DAC(...);
 extern void fn_8014D8DC(...);
 extern void fn_80184C7C(...);
 
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800BBD9C(...) {
     nofralloc
@@ -44,9 +44,9 @@ asm void fn_800BBD9C(...) {
     stw r31, 0xc(r1)
     beq LBbdcc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r5
     b LBbdd0
     LBbdcc:
@@ -85,9 +85,9 @@ asm void fn_800BBE1C(...) {
     stw r31, 0xc(r1)
     beq LBbe4c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r5
     b LBbe50
     LBbe4c:
@@ -125,9 +125,9 @@ asm void fn_800BBE9C(...) {
     stw r0, 0x14(r1)
     beq LBbec8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBbecc
     LBbec8:
@@ -163,9 +163,9 @@ asm void fn_800BBF04(...) {
     mr r30, r4
     beq LBbf3c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LBbf40
     LBbf3c:
@@ -180,8 +180,8 @@ asm void fn_800BBF04(...) {
     li r3, 0x0
     b LBbfb8
     LBbf5c:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     bne LBbf78
@@ -226,9 +226,9 @@ asm void fn_800BBFD0(...) {
     stw r28, 0x10(r1)
     beq LBc00c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r30, r0, r4
     b LBc010
     LBc00c:
@@ -286,9 +286,9 @@ asm void fn_800BC0A4(...) {
     stw r0, 0x14(r1)
     beq LBc0d0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc0d4
     LBc0d0:
@@ -330,9 +330,9 @@ asm void fn_800BC11C(...) {
     mr r29, r4
     beq LBc158
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LBc15c
     LBc158:
@@ -397,9 +397,9 @@ asm void fn_800BC204(...) {
     stw r31, 0xc(r1)
     beq LBc234
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LBc238
     LBc234:
@@ -446,9 +446,9 @@ asm void fn_800BC29C(...) {
     stw r30, 0x8(r1)
     beq LBc2d0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LBc2d4
     LBc2d0:
@@ -513,9 +513,9 @@ asm void fn_800BC380(...) {
     stw r0, 0x14(r1)
     beq LBc3ac
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r4
     b LBc3b0
     LBc3ac:
@@ -552,9 +552,9 @@ asm void fn_800BC3F4(...) {
     stw r0, 0x14(r1)
     beq LBc420
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r4
     b LBc424
     LBc420:
@@ -589,9 +589,9 @@ asm void fn_800BC458(...) {
     mr r30, r4
     beq LBc490
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LBc494
     LBc490:
@@ -638,9 +638,9 @@ asm void fn_800BC4FC(...) {
     stw r31, 0xc(r1)
     beq LBc52c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r5
     b LBc530
     LBc52c:
@@ -682,9 +682,9 @@ asm void fn_800BC588(...) {
     stw r0, 0x14(r1)
     beq LBc5b4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc5b8
     LBc5b4:
@@ -722,9 +722,9 @@ asm void fn_800BC5FC(...) {
     stw r30, 0x8(r1)
     beq LBc630
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r30, r0, r4
     b LBc634
     LBc630:
@@ -763,9 +763,9 @@ asm void fn_800BC684(...) {
     stw r0, 0x14(r1)
     beq LBc6b0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r4
     b LBc6b4
     LBc6b0:
@@ -799,9 +799,9 @@ asm void fn_800BC6E8(...) {
     mr r31, r5
     beq LBc71c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc720
     LBc71c:
@@ -836,9 +836,9 @@ asm void fn_800BC760(...) {
     stw r0, 0x14(r1)
     beq LBc78c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc790
     LBc78c:
@@ -871,9 +871,9 @@ asm void fn_800BC7C8(...) {
     stw r0, 0x14(r1)
     beq LBc7f4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc7f8
     LBc7f4:
@@ -906,9 +906,9 @@ asm void fn_800BC82C(...) {
     stw r31, 0xc(r1)
     beq LBc85c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r5
     b LBc860
     LBc85c:
@@ -945,9 +945,9 @@ asm void fn_800BC8A8(...) {
     stw r0, 0x14(r1)
     beq LBc8d4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc8d8
     LBc8d4:
@@ -979,9 +979,9 @@ asm void fn_800BC90C(...) {
     stw r0, 0x14(r1)
     beq LBc938
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc93c
     LBc938:
@@ -1013,9 +1013,9 @@ asm void fn_800BC970(...) {
     stw r0, 0x14(r1)
     beq LBc99c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBc9a0
     LBc99c:
@@ -1047,9 +1047,9 @@ asm void fn_800BC9D4(...) {
     stw r0, 0x14(r1)
     beq LBca00
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b LBca04
     LBca00:
@@ -1084,9 +1084,9 @@ asm void fn_800BCA38(...) {
     mr r30, r4
     beq LBca70
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LBca74
     LBca70:

@@ -50,11 +50,11 @@ extern unsigned char lbl_8026ECB8[];
 extern unsigned char lbl_8028D1D8[];
 extern unsigned char lbl_8028D1EC[];
 extern unsigned char lbl_8028D200[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802EFDB8[];
 extern unsigned char lbl_80320060[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 
@@ -161,9 +161,9 @@ asm void fn_800B841C(...) {
     mr r31, r5
     beq LB8450
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r6, r0, r5
     b LB8454
     LB8450:
@@ -172,37 +172,37 @@ asm void fn_800B841C(...) {
     clrlwi. r3, r4, 24
     beq LB8474
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r5, r0, r4
     b LB8478
     LB8474:
     li r5, 0x0
     LB8478:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     mr r4, r6
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     bl fn_801A7794
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     li r4, 0xf
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     bl fn_801A5268
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addi r3, r3, 0x8a0
     bl DumpBattleAnimFields
     clrlwi. r0, r31, 24
     beq LB84c8
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     oris r0, r0, 0x8000
     stw r0, 0xcac(r3)
     b LB84dc
     LB84c8:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     clrlwi r0, r0, 1
     stw r0, 0xcac(r3)

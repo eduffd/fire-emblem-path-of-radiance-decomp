@@ -1,9 +1,9 @@
 extern int lbl_80367468;
 extern char lbl_8036746C[8];
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 extern char lbl_8026C0B8[];
 extern char lbl_80312010[];
-extern char lbl_80330708[];
+extern char BMapState[];
 
 extern int sprintf(char*, char*, ...);
 extern void fn_8000D864(int, char*);
@@ -41,7 +41,7 @@ void fn_800748E8(void) {
     void* q;
     int idx;
 
-    n = lbl_802EF4C8[0xa];
+    n = BMapMenuState[0xa];
     if (n == 4) {
         p = lbl_8036746C;
     } else {
@@ -66,7 +66,7 @@ void fn_800748E8(void) {
 }
 
 void fn_800749D4(void) {
-    if ((unsigned char)fn_8014D8DC(lbl_80330708) != 0) {
+    if ((unsigned char)fn_8014D8DC(BMapState) != 0) {
         ResolveMessageText(lbl_8026C0B8 + 0x134);
     } else {
         ResolveMessageText(lbl_8026C0B8 + 0x141);

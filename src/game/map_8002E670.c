@@ -15,21 +15,21 @@ extern void fn_8014C5A8(...);
 extern void fn_8014D678(...);
 extern void fn_80184AFC(...);
 extern unsigned char lbl_80284AC8[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern float lbl_80368DE8;
 
 asm void fn_8002E670(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
-    addi r31, r4, lbl_80330708@l
+    addi r31, r4, BMapState@l
     stw r30, 0x18(r1)
     addi r30, r31, 0x14
     stw r29, 0x14(r1)
@@ -85,9 +85,9 @@ asm void fn_8002E738(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     lbz r0, 0x11(r4)
     add r4, r4, r0
     lbz r0, 0x14(r4)
@@ -115,16 +115,16 @@ asm void fn_8002E780(...) {
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     bl BuildPhaseForceMask
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r30, 0x1
-    addi r31, r3, lbl_80330708@l
+    addi r31, r3, BMapState@l
     L2E7B0:
     clrlwi. r3, r30, 24
     beq L2E7D0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r29, r0, r4
     b L2E7D4
     L2E7D0:
@@ -145,10 +145,10 @@ asm void fn_8002E780(...) {
     lbz r0, 0x9e(r31)
     extrwi. r0, r0, 1, 27
     bne L2E840
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x19e(r29)
     lbz r5, 0x19f(r29)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_8001F4CC
     clrlwi. r0, r3, 24
     beq L2E840
@@ -165,8 +165,8 @@ asm void fn_8002E780(...) {
     addi r30, r30, 0x1
     cmpwi r30, 0x9f
     ble L2E7B0
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -188,9 +188,9 @@ asm void fn_8002E880(...) {
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     bl BuildPhaseForceMask
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     addi r31, r1, 0x8
-    addi r30, r3, lbl_802B14E4@l
+    addi r30, r3, UnitTable@l
     li r29, 0x1
     L2E8B4:
     clrlwi. r3, r29, 24
@@ -215,8 +215,8 @@ asm void fn_8002E880(...) {
     addi r29, r29, 0x1
     cmpwi r29, 0x9f
     ble L2E8B4
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x11(r3)
     cmplwi r0, 0x0
     bne L2E920
@@ -237,9 +237,9 @@ asm void fn_8002E93C(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r31, 0x1c(r1)
     lbz r0, 0x10(r3)
     cmplwi r0, 0x1d
@@ -256,8 +256,8 @@ asm void fn_8002E93C(...) {
     addi r3, r3, lbl_802CA264@l
     bl fn_80015234
     L2E988:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D678
     addi r0, r1, 0x10
     li r3, 0x1
@@ -275,9 +275,9 @@ asm void fn_8002E93C(...) {
     clrlwi. r3, r31, 24
     beq L2E9E4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r6, r0, r4
     b L2E9E8
     L2E9E4:

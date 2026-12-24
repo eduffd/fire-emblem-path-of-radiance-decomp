@@ -1,10 +1,10 @@
 extern void* ResolveMessageText(void*);
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_8026C0B8[];
 extern int lbl_802EF4E0[];
 
 int fn_80077B24(void) {
-    lbl_802EF4C8[8] = 0x1b;
+    BMapMenuState[8] = 0x1b;
     return 5;
 }
 

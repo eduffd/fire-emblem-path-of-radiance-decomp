@@ -9,7 +9,7 @@ typedef struct Entry {
     unsigned char field1EC[0x20];
     unsigned char pad3[0x74];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 extern void fn_800152F8(unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char*);
@@ -32,7 +32,7 @@ void fn_800167E4(int arg) {
     fn_800152F8(0, 1, 1, 1, 0, 0, 0, 0, buf1);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        Entry* entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* s = (unsigned char*)entry->field190;
             if (buf1[s[8]] != 0) {
@@ -47,14 +47,14 @@ void fn_800167E4(int arg) {
     fn_80016F78(&x);
     fn_8003B6F0(&x, -1);
     for (i = 0; i < 0x9F; i++) {
-        unsigned char* s = (unsigned char*)lbl_802B14E4[i].field190;
+        unsigned char* s = (unsigned char*)UnitTable[i].field190;
         unsigned char c = s[8];
         switch (c) {
         case 0:
         case 5:
         case 6:
         case 7:
-            fn_8003CA94(&lbl_802B14E4[i], arg);
+            fn_8003CA94(&UnitTable[i], arg);
             break;
         case 1:
         case 2:

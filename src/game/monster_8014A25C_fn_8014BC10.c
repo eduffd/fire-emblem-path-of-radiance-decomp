@@ -1,7 +1,7 @@
 
 extern void BuildPhaseForceMask(...);
 extern void fn_80019F04(...);
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
 
 asm void fn_8014BC10(...) {
@@ -97,9 +97,9 @@ L4BD4C:
     li r29, 0x0
     li r3, 0x4
     bl BuildPhaseForceMask
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     li r0, 0x35
-    addi r5, r3, lbl_802B14E4@l
+    addi r5, r3, UnitTable@l
     addi r3, r1, 0x8
     li r6, 0x1
     mtctr r0

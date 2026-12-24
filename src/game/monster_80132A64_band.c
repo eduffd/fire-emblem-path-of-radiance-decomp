@@ -21,7 +21,7 @@ extern void fn_801CE070(void*, void*, void*);
 
 extern unsigned char lbl_80331FB8[0x48];
 extern char lbl_80276270[0x6C];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern float lbl_8036A5A0;
 extern char lbl_8032FE80[0x40];
 extern char lbl_802762DC[0x1D];
@@ -72,7 +72,7 @@ void fn_80132BD8(void* arg) {
 void fn_80132C14(void* arg) {
     unsigned char* p;
     fn_80162054(arg);
-    p = fn_8014D8FC(lbl_80330708);
+    p = fn_8014D8FC(BMapState);
     fn_8016A5DC(arg, *(int*)(p + 0x44), lbl_8036A5A0);
 }
 

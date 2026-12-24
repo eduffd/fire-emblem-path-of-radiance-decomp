@@ -2,7 +2,7 @@
    Head of the claim: the two functions behind it (fn_80032DB4, fn_80032E3C) stay
    asm — both open a vtable bctrl chain, which mwcc will not chain through r12. */
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern unsigned char lbl_8032BB58[];
 extern char lbl_80367278[8];
 
@@ -15,7 +15,7 @@ char* fn_80032D5C(void) {
     unsigned char* p;
     void* q;
 
-    w = lbl_802EF4C8;
+    w = BMapMenuState;
     p = fn_8010FF24(lbl_8032BB58, w[0xd], w[0xe], 7);
     q = fn_80019E24(p[4]);
     fn_8001D818(lbl_80367278, q);

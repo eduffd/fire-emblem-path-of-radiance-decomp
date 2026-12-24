@@ -1,7 +1,7 @@
 /* Band of game/monster_800BDDCC.s: .text 0x800BE658-0x800BE968. */
 
 extern unsigned char lbl_8031FFC0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8026FC78[];
 extern unsigned char lbl_8028D4F8[];
 extern unsigned int lbl_80367110;
@@ -39,7 +39,7 @@ void fn_800BE658(int arg1, void* arg2) {
     }
     lbl_8031FFC0[0xa] = 0;
     *(void**)((char*)CreateProcChild(lbl_8028D4F8, arg2) + 0x30) = p;
-    fn_800BDBC8(lbl_80330708 + 0xb4, lbl_8026FC78 + 0x11c);
+    fn_800BDBC8(BMapState + 0xb4, lbl_8026FC78 + 0x11c);
     lbl_80367110 &= ~1;
 }
 
@@ -99,7 +99,7 @@ void fn_800BE890(int arg0) {
         }
         p = fn_80013B60(p);
     }
-    fn_800BDD08(lbl_80330708 + 0xb4, fn_800C273C(p, (unsigned short)p->f14));
+    fn_800BDD08(BMapState + 0xb4, fn_800C273C(p, (unsigned short)p->f14));
 }
 
 int fn_800BE914(void) {

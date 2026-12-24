@@ -19,21 +19,21 @@ extern void* ResolveMessageText(void* arg0);
 extern void fn_80166AE8(int arg0, int arg1, void* arg2, void* arg3);
 extern void fn_8008D510(void* arg0, int arg1, short arg2, short arg3);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_8026C0B8[];
 
 void fn_800750D8(void* arg0, void* arg1, void* arg2) {
-    GetItemSlotByIndex(*(void**)(lbl_802EF4C8 + 4), *(unsigned char*)((char*)arg1 + 0x3a));
+    GetItemSlotByIndex(*(void**)(BMapMenuState + 4), *(unsigned char*)((char*)arg1 + 0x3a));
 }
 
 int fn_80075108(void* arg0, void* arg1, int arg2) {
     void* p;
 
-    p = GetItemSlotByIndex(*(void**)(lbl_802EF4C8 + 4), arg2 & 0xFF);
+    p = GetItemSlotByIndex(*(void**)(BMapMenuState + 4), arg2 & 0xFF);
     if (*(unsigned int*)p == 0) {
         return 3;
     }
-    if (fn_8003DAC4(*(void**)lbl_802EF4C8, p) == 0) {
+    if (fn_8003DAC4(*(void**)BMapMenuState, p) == 0) {
         return 2;
     }
     return 0;

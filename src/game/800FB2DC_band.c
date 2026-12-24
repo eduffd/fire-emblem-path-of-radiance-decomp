@@ -18,12 +18,12 @@ void fn_800FB308(char* arg0) {
 }
 
 extern void* lbl_803678F8;
-extern void* lbl_802EF4C8[6];
+extern void* BMapMenuState[6];
 extern unsigned char fn_80015610(void* arg0, void* arg1);
 extern int strcmp(const char* arg0, const char* arg1);
 
 int fn_800FB334(void* arg0) {
-    void* other = *(void**)lbl_802EF4C8;
+    void* other = *(void**)BMapMenuState;
     if (strcmp(*(char**)((char*)lbl_803678F8 + 0x14),
                *(char**)*(void**)((char*)arg0 + 0x18c)) == 0) {
         return 0;
@@ -40,7 +40,7 @@ int fn_800FB3AC(void* arg0) {
 
 
 int fn_800FB3E4(void* arg0) {
-    void* other = *(void**)lbl_802EF4C8;
+    void* other = *(void**)BMapMenuState;
     if (strcmp(*(char**)((char*)lbl_803678F8 + 0x14),
                *(char**)*(void**)((char*)arg0 + 0x188)) == 0) {
         return 0;

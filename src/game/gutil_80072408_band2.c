@@ -22,10 +22,10 @@ typedef struct FeObj {
     unsigned short unk3a;
 } FeObj;
 
-extern Tbl lbl_802EF4C8;
+extern Tbl BMapMenuState;
 extern unsigned short lbl_80311D50[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8036723A;
 extern void* lbl_80367240;
 extern void* lbl_8036737C;
@@ -68,35 +68,35 @@ extern void fn_801D3B14(void*);
 extern void* fn_800A8A88(void*);
 
 void fn_8007285C(void) {
-    fn_80091A1C(fn_8001D2C8(fn_80037D54(lbl_802EF4C8.unk0)));
+    fn_80091A1C(fn_8001D2C8(fn_80037D54(BMapMenuState.unk0)));
 }
 
 void fn_80072890(void) {
-    fn_80184C7C(lbl_802EF4C8.unk4, 0, 4, 0);
+    fn_80184C7C(BMapMenuState.unk4, 0, 4, 0);
 }
 
 void fn_800728C8(void) {
-    fn_80184C7C(lbl_802EF4C8.unk0, 0, 4, 0);
+    fn_80184C7C(BMapMenuState.unk0, 0, 4, 0);
 }
 
 void fn_80072900(void* arg) {
-    lbl_802EF4C8.unk8 = 0;
+    BMapMenuState.unk8 = 0;
     BuildMenuItems(&lbl_8036737C, arg, 0);
 }
 
 void fn_8007293C(void) {
-    lbl_80330708[0x54] &= 0x7F;
+    BMapState[0x54] &= 0x7F;
 }
 
 void fn_80072954(void* arg) {
-    lbl_80330708[0x54] |= 0x80;
+    BMapState[0x54] |= 0x80;
     fn_801D3B14(arg);
 }
 
 void fn_80072988(void) {
     void* entry;
 
-    if (lbl_802EF4C8.unk8 == 1) {
+    if (BMapMenuState.unk8 == 1) {
         switch (lbl_8036723A & 8) {
         case 0:
             entry = FindProcInstanceByName(&lbl_8026BE40[0x101]);
@@ -110,7 +110,7 @@ void fn_80072988(void) {
 }
 
 void fn_800729FC(void* arg) {
-    lbl_802EF4C8.unk8 = 1;
+    BMapMenuState.unk8 = 1;
     fn_80073C44(arg);
 }
 

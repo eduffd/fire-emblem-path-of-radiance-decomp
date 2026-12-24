@@ -4,7 +4,7 @@
    strings lbl_80279DF0+0x4EE / lbl_80279DF0+0x4F6 instead of (0, 0).
    Same sth 0x178@0x8 + sth 0x3C@0xA + stb 1@0x24 + BuildMenuItems tail,
    same pre-call (self->0x68)->0x4C load and cmplwi guard into
-   fn_801658DC. */
+   SetObjectText. */
 
 extern void* fn_8013BC10(const char*, const char*);
 extern void BuildMenuItems(void*, void*, int);

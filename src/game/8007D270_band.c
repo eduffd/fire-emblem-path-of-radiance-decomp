@@ -8,8 +8,8 @@
    +8 shift, 15960 differing bytes). */
 
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char MapGrid[];
+extern unsigned char BattleAnimState[];
 
 extern void fn_8007B990(void*);
 extern void* fn_8003A114(void*);
@@ -64,7 +64,7 @@ void fn_8007D270(void* arg0) {
             q = *(char**)(p + 0x58);
             v = *(int*)(q + 0x1A0);
             if ((v & 0x40) == 0 && (v & 0x80) == 0 && (v & 0x18) == 0) {
-                if (fn_8001F4CC(lbl_802CA518, *(unsigned char*)(q + 0x19E), *(unsigned char*)(q + 0x19F)) != 0) {
+                if (fn_8001F4CC(MapGrid, *(unsigned char*)(q + 0x19E), *(unsigned char*)(q + 0x19F)) != 0) {
                     break;
                 }
             }
@@ -107,7 +107,7 @@ void fn_8007D270(void* arg0) {
             q = *(char**)(p + 0x58);
             v = *(int*)(q + 0x1A0);
             if ((v & 0x40) == 0 && (v & 0x80) == 0 && (v & 0x18) == 0) {
-                if (fn_8001F4CC(lbl_802CA518, *(unsigned char*)(q + 0x19E), *(unsigned char*)(q + 0x19F)) != 0) {
+                if (fn_8001F4CC(MapGrid, *(unsigned char*)(q + 0x19E), *(unsigned char*)(q + 0x19F)) != 0) {
                     break;
                 }
             }
@@ -132,7 +132,7 @@ void fn_8007D270(void* arg0) {
         *(int*)(*(char**)(p + 0x60)) |= 0x50028400;
         *(void**)(*(char**)(p + 0x60) + 0x44) = fn_800639B4(fn_800506E0(*(char**)(p + 0x58), 0));
         fn_8006140C(*(char**)(p + 0x60));
-        fn_801A7218(lbl_80330EAC, *(char**)(p + 0x58), -1);
+        fn_801A7218(BattleAnimState, *(char**)(p + 0x58), -1);
     }
     {
         char* m = *(char**)(p + 0x58);

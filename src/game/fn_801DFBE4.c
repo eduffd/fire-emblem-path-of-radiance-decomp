@@ -7,7 +7,7 @@
    stmw r26 frame + beq-on-equal polarity at once). Res band =
    fn_801E4268's proven spelling verbatim (u8 res; f50==0x12345678
    or f60==1 -> skip; else CRC band HeapAllocWrapper/fn_800EC1F8/
-   fn_800EC0A4(v,card+0x70,f4c-0x70)/fn_800C4588 with f50==got ->
+   fn_800EC0A4(v,card+0x70,f4c-0x70)/HeapFree with f50==got ->
    skip). Tail if (res==0) { memset(card,0,0x2000);
    fn_800E9B80(card,0x2000,card-base,-1,arg0); return 1; }.
    The loop2 home-swap wall (row 1997): a plain `off = 0x1A000`

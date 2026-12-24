@@ -47,9 +47,9 @@ extern unsigned char fn_800A5C88(void);
 extern void* lbl_80367840;
 extern unsigned int lbl_80367110;
 extern char lbl_8026ECB8[];
-extern unsigned char lbl_80330EAC[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BattleAnimState[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8032BB58[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char lbl_803206EC[];
@@ -63,14 +63,14 @@ int fn_800B72CC(void) {
     lbl_80367840 = HeapAllocWrapper(0xA000, lbl_8026ECB8 + 0x996, 0);
     fn_801E38E0(&local, lbl_80367840);
     fn_800162B8();
-    fn_801A7CDC(lbl_80330EAC);
+    fn_801A7CDC(BattleAnimState);
     fn_80016DE0();
-    fn_8002297C(lbl_802CA518);
-    fn_800BDED8(lbl_80330708 + 0xB4);
+    fn_8002297C(MapGrid);
+    fn_800BDED8(BMapState + 0xB4);
     fn_8010FF90(lbl_8032BB58);
     fn_800C341C(lbl_803200AC);
     fn_800C32A4(lbl_803206EC);
-    fn_8002297C(lbl_802CA518);
+    fn_8002297C(MapGrid);
     return 1;
 }
 

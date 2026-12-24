@@ -31,7 +31,7 @@ extern void HasSkill(...);
 extern void fn_80105DAC(...);
 extern void fn_801E35EC(...);
 extern void strcmp(...);
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80331FB8[];
 
 asm void fn_8003EAE8(...) {
@@ -207,11 +207,11 @@ asm void fn_8003EAE8(...) {
     stb r0, 0xf(r1)
     bl fn_8003708C
     lwz r4, 0x188(r28)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     mr r31, r29
     li r30, 0x0
     lbz r0, 0x2d(r4)
-    addi r27, r3, lbl_80330708@l
+    addi r27, r3, BMapState@l
     stb r0, 0x1b4(r28)
     lwz r3, 0x188(r28)
     lbz r0, 0x2e(r3)

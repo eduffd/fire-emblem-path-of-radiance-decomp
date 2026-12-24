@@ -4,7 +4,7 @@ extern void fn_800536B0(...);
 extern void fn_80053C30(...);
 extern void fn_80147578(...);
 extern unsigned char lbl_80275740[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern float lbl_8036A410;
 extern double lbl_8036A418;
 
@@ -21,10 +21,10 @@ asm void fn_8012AC88(...) {
     psq_st f29, 0x28(r1), 0, 0
     lwz r6, 0x30(r3)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r4, 0x8(r1)
     lbz r5, 0x0(r6)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lbz r0, 0x1(r6)
     extsb r5, r5
     stw r4, 0x10(r1)

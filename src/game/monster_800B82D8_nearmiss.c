@@ -1,9 +1,9 @@
 
 extern unsigned char lbl_8028D200[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802EFDB8[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern void* lbl_80367240;
 
 extern int fn_80019E04(int);
@@ -51,18 +51,18 @@ int fn_800B841C(int arg0, int arg1, int arg2) {
     void* p0;
     void* p1;
     p0 = ((unsigned char)arg0 != 0)
-             ? lbl_802B14E4 + ((unsigned char)arg0 - 1) * 0x280
+             ? UnitTable + ((unsigned char)arg0 - 1) * 0x280
              : 0;
     p1 = ((unsigned char)arg1 != 0)
-             ? lbl_802B14E4 + ((unsigned char)arg1 - 1) * 0x280
+             ? UnitTable + ((unsigned char)arg1 - 1) * 0x280
              : 0;
-    fn_801A7794(lbl_80330EAC, p0, p1);
-    fn_801A5268(lbl_80330EAC, 0xf);
-    DumpBattleAnimFields(lbl_80330EAC + 0x8a0);
+    fn_801A7794(BattleAnimState, p0, p1);
+    fn_801A5268(BattleAnimState, 0xf);
+    DumpBattleAnimFields(BattleAnimState + 0x8a0);
     if ((unsigned char)arg2 != 0) {
-        *(unsigned int*)(lbl_80330EAC + 0xcac) |= 0x8000;
+        *(unsigned int*)(BattleAnimState + 0xcac) |= 0x8000;
     } else {
-        *(unsigned int*)(lbl_80330EAC + 0xcac) &= 0x7fffffff;
+        *(unsigned int*)(BattleAnimState + 0xcac) &= 0x7fffffff;
     }
     CreateProcChild(lbl_8028D200, GetEventProcInstance());
     fn_80013864();

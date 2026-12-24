@@ -5,8 +5,8 @@ extern void fn_8014D8FC(...);
 extern void strcmp(...);
 
 extern unsigned char lbl_80276BC8[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapState[];
+extern unsigned char BattleAnimState[];
 
 asm void fn_80145EBC(...) {
     nofralloc
@@ -102,12 +102,12 @@ asm void fn_80145FE8(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
-    lis r4, lbl_80330EAC@ha
+    lis r3, BMapState@ha
+    lis r4, BattleAnimState@ha
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r31, 0x1c(r1)
-    addi r31, r4, lbl_80330EAC@l
+    addi r31, r4, BattleAnimState@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
@@ -829,9 +829,9 @@ asm void fn_80145FE8(...) {
     cmpwi r3, 0x0
     bne L46a80
     L46a3c:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r3, lbl_80276BC8@ha
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     addi r4, r3, lbl_80276BC8@l
     addi r3, r5, 0xb4
     addi r4, r4, 0x2af

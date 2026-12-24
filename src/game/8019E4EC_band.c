@@ -18,7 +18,7 @@ extern void fn_8018CFA4(void* arg0, int arg1, void* arg2, int arg3, int arg4);
 extern char lbl_80297040[];
 extern char lbl_80297058[];
 extern char lbl_80297070[];
-extern char lbl_802B14E4[];
+extern char UnitTable[];
 extern int lbl_80367110;
 extern unsigned char lbl_8036728B;
 extern float lbl_8036AF74;
@@ -61,7 +61,7 @@ int fn_8019E5D4(unsigned char arg0, int arg1) {
     char* p;
 
     if (arg0 != 0) {
-        p = lbl_802B14E4 + (arg0 - 1) * 0x280;
+        p = UnitTable + (arg0 - 1) * 0x280;
     } else {
         p = 0;
     }

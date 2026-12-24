@@ -1,7 +1,7 @@
 
 extern void fn_8003816C(...);
 extern void fn_80050C90(...);
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 asm void fn_800280C8(...) {
     nofralloc
@@ -23,9 +23,9 @@ asm void fn_800280C8(...) {
     lbz r0, 0x12(r29)
     extsb. r0, r0
     bne L28144
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r0, r31
-    addi r4, r3, lbl_802CA518@l
+    addi r4, r3, MapGrid@l
     addis r4, r4, 0x1
     extsb r3, r30
     slwi r0, r0, 6

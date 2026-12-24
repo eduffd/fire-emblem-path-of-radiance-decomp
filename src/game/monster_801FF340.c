@@ -32,7 +32,7 @@ extern void fn_801FE84C(...);
 extern unsigned char lbl_80291DA0[];
 extern unsigned char lbl_802920E0[];
 extern unsigned char lbl_8029B69C[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80368438;
 extern int lbl_8036BB50;
 extern float lbl_8036BB58;
@@ -116,13 +116,13 @@ asm void fn_801FF3E8(...) {
     lwz r0, 0x2c(r3)
     cmplw r5, r0
     blt LFF468
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LFF434
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     LFF434:
     lbz r0, 0x62(r31)

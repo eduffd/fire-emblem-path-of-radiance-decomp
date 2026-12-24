@@ -4,17 +4,17 @@ extern void ResolveMessageText(void*);
 extern void* fn_800AA80C(void*);
 
 extern char lbl_8026C0B8[];
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 
 int fn_80076910(int arg0, int arg1, void* arg2) {
     if (((unsigned char*)arg2)[0x39])
         return 0x10;
-    lbl_802EF4C8[8] = 0x1d;
+    BMapMenuState[8] = 0x1d;
     return 5;
 }
 
 int fn_8007693C(void) {
-    fn_8004A224(fn_800AA80C(*(void**)lbl_802EF4C8));
+    fn_8004A224(fn_800AA80C(*(void**)BMapMenuState));
     return 0;
 }
 

@@ -46,7 +46,7 @@ extern unsigned char lbl_802764BC[];
 extern unsigned char lbl_80291744[];
 extern unsigned char lbl_80291794[];
 extern unsigned char lbl_802F0308[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036A5A8;
@@ -1690,11 +1690,11 @@ asm void fn_801343F8(...) {
     lis r3, lbl_80291794@ha
     lis r4, lbl_802764BC@ha
     addi r0, r3, lbl_80291794@l
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x0(r29)
     addi r4, r4, lbl_802764BC@l
     addi r31, r4, 0x218
-    addi r5, r3, lbl_80330708@l
+    addi r5, r3, BMapState@l
     stw r30, 0x4c(r29)
     mr r3, r31
     addi r4, r4, 0x228

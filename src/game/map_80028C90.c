@@ -6,17 +6,17 @@ extern void fn_80027F98(...);
 extern void fn_8002807C(...);
 extern void fn_800AA4F8(...);
 extern void fn_8014CBD8(...);
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern double lbl_80368DD8;
 
 asm void fn_80028D04(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x24(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     lbz r0, 0x8(r4)
     cmpwi r0, 0x34
     bge L28D3C
@@ -28,21 +28,21 @@ asm void fn_80028D04(...) {
     bl ProcJumpToLabel
     b L28DAC
     L28D3C:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     bl fn_80027038
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r4, 0x1
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_80027F98
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lis r4, 0x4330
-    addi r6, r3, lbl_802EF4C8@l
+    addi r6, r3, BMapMenuState@l
     stw r4, 0x8(r1)
     lbz r5, 0xd(r6)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lbz r0, 0xe(r6)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     extsb r5, r5
     stw r4, 0x10(r1)
     extsb r0, r0
@@ -67,9 +67,9 @@ asm void fn_80028DBC(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     stw r31, 0xc(r1)
     stw r30, 0x8(r1)
     mr r30, r3
@@ -120,8 +120,8 @@ asm void fn_80028DBC(...) {
     stb r0, 0x16(r4)
     b L28EA0
     L28E7C:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0x16(r3)
     ori r0, r0, 0x2
     stb r0, 0x16(r3)
@@ -131,9 +131,9 @@ asm void fn_80028DBC(...) {
     ori r0, r0, 0x4
     stb r0, 0x16(r4)
     L28EA0:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     mr r4, r30
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_800271C8
     L28EB0:
     lwz r0, 0x14(r1)

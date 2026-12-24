@@ -2,7 +2,7 @@
 extern void fn_8000CEE4(...);
 extern void fn_80022DAC(...);
 extern int lbl_80366DB8;
-extern char lbl_802B14E4[];
+extern char UnitTable[];
 
 
 asm void fn_8001FC7C(...) {
@@ -1585,9 +1585,9 @@ asm void fn_8002134C(...) {
     beq L800213C8
     beq L800213A0
     subi r0, r6, 0x1
-    lis r4, lbl_802B14E4@ha
+    lis r4, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r4, lbl_802B14E4@l
+    addi r0, r4, UnitTable@l
     add r4, r0, r5
     b L800213A4
     L800213A0:

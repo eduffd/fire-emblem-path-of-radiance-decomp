@@ -4,16 +4,16 @@ extern void FindProcInstance(...);
 extern void ResolveMessageText(...);
 extern unsigned char lbl_80277BC0[];
 extern unsigned char lbl_80293D8C[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 
 asm void fn_8016A834(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r5, lbl_802EF4C8@ha
+    lis r5, BMapMenuState@ha
     lis r3, lbl_80293D8C@ha
     stw r0, 0x14(r1)
-    addi r5, r5, lbl_802EF4C8@l
+    addi r5, r5, BMapMenuState@l
     li r0, 0x81
     addi r3, r3, lbl_80293D8C@l
     stw r31, 0xc(r1)

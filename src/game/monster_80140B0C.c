@@ -19,7 +19,7 @@ extern void fn_801673D0(...);
 extern unsigned char lbl_80292258[];
 extern unsigned char lbl_80292278[];
 extern unsigned char lbl_80292298[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 
 extern float lbl_8036A730;
 extern double lbl_8036A738;
@@ -1796,8 +1796,8 @@ asm void fn_801422C0(...) {
     lwz r12, 0x2c(r12)
     mtctr r12
     bctrl
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L42454
@@ -1866,10 +1866,10 @@ asm void fn_801422C0(...) {
     bctrl
     lwz r0, 0x8(r1)
     lis r5, 0x4330
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     stw r5, 0x10(r1)
     lfd f2, lbl_8036A750(r0)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     stw r0, 0xc(r1)
     lwz r4, 0x0(r30)
     lha r6, 0xc(r1)
@@ -1886,8 +1886,8 @@ asm void fn_801422C0(...) {
     bl fn_80166DD0
     b L42454
     L42448:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     L42454:
     lwz r0, 0x34(r1)

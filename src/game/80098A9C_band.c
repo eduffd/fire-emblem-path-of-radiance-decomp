@@ -1,4 +1,4 @@
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern void fn_8019A7E8(void);
 extern void* CreateProcChild(void*, void*);
 extern unsigned char lbl_80289C54[];
@@ -13,7 +13,7 @@ extern void fn_800956A0(void*);
 extern void fn_801B61CC(void*);
 
 void fn_80098A9C(void* arg0) {
-    if (*(int*)((char*)lbl_80330EAC + 0xcac) & 0x200) {
+    if (*(int*)((char*)BattleAnimState + 0xcac) & 0x200) {
         fn_8019A7E8();
     } else {
         CreateProcChild(&lbl_80289C54, arg0);

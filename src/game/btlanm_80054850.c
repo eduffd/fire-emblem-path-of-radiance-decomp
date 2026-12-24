@@ -15,7 +15,7 @@ extern void fn_8018CFA4(...);
 extern unsigned char jumptable_80285A50[];
 extern unsigned char lbl_8026ABF0[];
 extern unsigned char lbl_802859E0[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern int lbl_80367240;
 extern float lbl_80369084;
 extern float lbl_80369098;
@@ -146,14 +146,14 @@ asm void fn_80054C14(...) {
     beq L54E78
     lbz r0, 0x19e(r5)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r4, 0x70(r1)
     extsb r0, r0
     lfd f4, lbl_80369088+8(r0)
     xoris r0, r0, 0x8000
     lfs f3, lbl_80369098(r0)
     stw r0, 0x74(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfd f0, 0x70(r1)
     stw r0, 0x84(r1)
     fsubs f0, f0, f4
@@ -183,14 +183,14 @@ asm void fn_80054C14(...) {
     beq L54F08
     lbz r0, 0x19e(r31)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r4, 0x88(r1)
     extsb r0, r0
     lfd f4, lbl_80369088+8(r0)
     xoris r0, r0, 0x8000
     lfs f3, lbl_80369098(r0)
     stw r0, 0x8c(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfd f0, 0x88(r1)
     stw r0, 0x7c(r1)
     fsubs f0, f0, f4
@@ -279,7 +279,7 @@ asm void fn_80054C14(...) {
     L54FE4:
     lbz r0, 0x19e(r5)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r6, 0x19f(r5)
     extsb r0, r0
     stw r4, 0x88(r1)
@@ -290,7 +290,7 @@ asm void fn_80054C14(...) {
     xoris r0, r0, 0x8000
     lfs f3, lbl_80369098(r0)
     lfd f0, 0x88(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stw r0, 0x84(r1)
     fsubs f1, f0, f4
     stw r4, 0x80(r1)

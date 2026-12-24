@@ -4,9 +4,9 @@ extern void ProcJumpToLabel(...);
 extern void fn_800A8400(...);
 extern void fn_80168E90(...);
 extern unsigned char lbl_802734D0[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 
 asm void fn_801039A0(...) {
     nofralloc
@@ -20,18 +20,18 @@ asm void fn_801039A0(...) {
     li r3, 0x10
     b L03A48
     L039C4:
-    lis r3, lbl_80330708@ha
-    lis r6, lbl_802CA518@ha
-    addi r5, r3, lbl_80330708@l
-    lis r4, lbl_802EF4C8@ha
+    lis r3, BMapState@ha
+    lis r6, MapGrid@ha
+    addi r5, r3, BMapState@l
+    lis r4, BMapMenuState@ha
     lfs f1, 0x534(r5)
     lis r3, lbl_802734D0@ha
     lfs f0, 0x538(r5)
     addi r3, r3, lbl_802734D0@l
     fctiwz f1, f1
-    addi r6, r6, lbl_802CA518@l
+    addi r6, r6, MapGrid@l
     fctiwz f0, f0
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     addi r3, r3, 0xc4
     stfd f1, 0x8(r1)
     stfd f0, 0x10(r1)

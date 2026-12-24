@@ -18,7 +18,7 @@ extern RandCtx lbl_80331FB8;
 extern unsigned char lbl_8027E980[0x500];
 extern unsigned char lbl_80299E10[0x50];
 extern unsigned char lbl_80299DE8[0x28];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern s32 lbl_80367110;
 extern void *lbl_803682F0;
 
@@ -38,14 +38,14 @@ void fn_801E2014(void *arg0, u8 arg1, void *arg2) {
 void fn_801E204C(void *arg0) {
     u8 *dst;
 
-    if (lbl_80330708[0x54] != 4) {
+    if (BMapState[0x54] != 4) {
         return;
     }
-    if (lbl_80330708[0x10] == 0x20) {
+    if (BMapState[0x10] == 0x20) {
         return;
     }
     dst = *(u8 **)((char *)arg0 + 0x54);
-    dst[0x64] = lbl_80330708[0x51e];
+    dst[0x64] = BMapState[0x51e];
     dst[0x65] = 9;
 }
 

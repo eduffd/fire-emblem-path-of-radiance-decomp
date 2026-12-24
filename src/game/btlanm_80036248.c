@@ -15,7 +15,7 @@ extern void fn_801F1C5C(...);
 extern void fn_801F1CE8(...);
 
 extern unsigned char lbl_8026A120[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_80036248(...) {
     nofralloc
@@ -116,10 +116,10 @@ asm void fn_80036248(...) {
     extsb r5, r29
     li r4, 0x28
     bl AppendAnimField
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     clrlwi r30, r29, 24
     stb r29, 0x2c9(r31)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     mr r4, r30
     bl fn_8014C5F4
     bl fn_801F1C5C
@@ -276,10 +276,10 @@ asm void fn_80036248(...) {
     extsb r5, r29
     li r4, 0x28
     bl AppendAnimField
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     clrlwi r30, r29, 24
     stb r29, 0x5a9(r31)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     mr r4, r30
     bl fn_8014C5F4
     bl fn_801F1C5C

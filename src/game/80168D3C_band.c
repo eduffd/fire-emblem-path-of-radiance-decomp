@@ -8,10 +8,10 @@ extern struct S80330D68 {
     float f10C;
     float f110;
     unsigned char pad3[0x128 - 0x114];
-} lbl_80330D68;
+} HelpWindowState;
 
 extern void fn_801676AC(void*, void*);
 
 void fn_80168D3C(void* arg) {
-    fn_801676AC(&lbl_80330D68, arg);
+    fn_801676AC(&HelpWindowState, arg);
 }

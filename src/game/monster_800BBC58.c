@@ -1,7 +1,7 @@
 
 extern void fn_800227F8(...);
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
 
 asm void fn_800BBC58(...) {
     nofralloc
@@ -13,9 +13,9 @@ asm void fn_800BBC58(...) {
     mr r31, r4
     beq LBBC8C
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b LBBC90
     LBBC8C:
@@ -30,13 +30,13 @@ asm void fn_800BBC58(...) {
     li r3, 0x0
     b LBBCE8
     LBBCAC:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r4, 0x18c(r4)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_800227F8
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     slwi r0, r31, 1
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     addis r3, r3, 0x1
     add r3, r3, r0
     lhz r0, 0x4214(r3)
@@ -54,13 +54,13 @@ asm void fn_800BBC58(...) {
 }
 
 unsigned char fn_800BBCFC(int a0, int a1) {
-    return lbl_802CA518[(signed char)a0 + ((signed char)a1 << 6) + 0x200d];
+    return MapGrid[(signed char)a0 + ((signed char)a1 << 6) + 0x200d];
 }
 
 unsigned char fn_800BBD20(int a0, int a1) {
-    return lbl_802CA518[(signed char)a0 + ((signed char)a1 << 6) + 0x100d];
+    return MapGrid[(signed char)a0 + ((signed char)a1 << 6) + 0x100d];
 }
 
 unsigned char fn_800BBD44(int a0, int a1) {
-    return lbl_802CA518[(signed char)a0 + ((signed char)a1 << 6) + 0xd];
+    return MapGrid[(signed char)a0 + ((signed char)a1 << 6) + 0xd];
 }

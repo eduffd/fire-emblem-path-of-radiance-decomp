@@ -59,11 +59,11 @@ extern char jumptable_8028FF00[];
 extern char jumptable_8028FFF0[];
 extern char lbl_80274BB0[0x1D];
 extern char lbl_8028FED0[0x1C];
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern unsigned char lbl_80312060[0x40];
 extern unsigned char lbl_8032BDE8[0x401C];
 extern unsigned char lbl_8032FE24[0x24];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern void fn_8011DDCC(...);
 extern void fn_8011DED8(...);
 extern void fn_8011E12C(...);
@@ -1270,9 +1270,9 @@ asm void fn_8011E4B8(...) {
     cmpwi r3, 0x0
     bne L8011EE90
     lis r4, lbl_80274BB0@ha
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     addi r4, r4, lbl_80274BB0@l
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     addi r27, r4, 0x82
     bl fn_8014D8FC
     cmplwi r3, 0x0
@@ -2224,8 +2224,8 @@ asm void fn_8011FB58(...) {
     bl strcmp
     cmpwi r3, 0x0
     bne L8011FBAC
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8003A114
     mr r31, r3
@@ -2238,8 +2238,8 @@ asm void fn_8011FB58(...) {
     bl strcmp
     cmpwi r3, 0x0
     bne L8011FBE0
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8003A064
     mr r31, r3

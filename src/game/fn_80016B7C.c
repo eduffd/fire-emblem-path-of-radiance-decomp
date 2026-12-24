@@ -4,7 +4,7 @@ typedef struct Entry {
     unsigned char pad2[0xF4];
 } Entry;
 
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 
 Entry* fn_80016B7C(unsigned int key) {
     int i;
@@ -13,9 +13,9 @@ Entry* fn_80016B7C(unsigned int key) {
         return 0;
     }
     for (i = 0; i < 0x9F; i++) {
-        v = lbl_802B14E4[i].field188;
+        v = UnitTable[i].field188;
         if (v != 0 && v == key) {
-            return &lbl_802B14E4[i];
+            return &UnitTable[i];
         }
     }
     return 0;

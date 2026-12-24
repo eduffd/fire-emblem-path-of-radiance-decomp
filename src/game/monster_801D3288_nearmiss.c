@@ -26,9 +26,9 @@ typedef struct Entry {
     unsigned short field22C;
     unsigned char pad5[0x52];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 extern unsigned short lbl_80367A58;
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern unsigned int lbl_80367110;
 extern char lbl_8027E148[0x1D];
 extern void fn_8003F670(void*);
@@ -56,18 +56,18 @@ void fn_801D3288(void* arg0)
     lbl_80367A58 &= ~0x10;
     fn_8003F670(*(void**)((char*)arg0 + 0x44));
     fn_80161F7C();
-    fn_80109020(*(void**)((char*)fn_8014D8FC(lbl_80330708) + 0x44));
+    fn_80109020(*(void**)((char*)fn_8014D8FC(BMapState) + 0x44));
     if (arg0 != 0) {
         DestroyString((char*)arg0 + 0x48, -1);
         fn_80140304(arg0, 0);
     }
-    *(unsigned int*)(lbl_80330708 + 0x6c) = 0;
-    *(unsigned int*)(lbl_80330708 + 0x68) = 0;
-    *(unsigned short*)(lbl_80330708 + 0x70) = 0;
-    *(unsigned short*)(lbl_80330708 + 0x72) = 0;
+    *(unsigned int*)(BMapState + 0x6c) = 0;
+    *(unsigned int*)(BMapState + 0x68) = 0;
+    *(unsigned short*)(BMapState + 0x70) = 0;
+    *(unsigned short*)(BMapState + 0x72) = 0;
     fn_800152F8(1, 0, 0, 0, 0, 1, 1, 1, local);
     for (i = 1; i <= 0x9F; i++) {
-        entry = (unsigned char)i != 0 ? &lbl_802B14E4[(unsigned char)i - 1] : 0;
+        entry = (unsigned char)i != 0 ? &UnitTable[(unsigned char)i - 1] : 0;
         if (entry->field188 != 0) {
             s = (unsigned char*)entry->field190;
             if (local[s[8]] != 0) {
@@ -76,7 +76,7 @@ void fn_801D3288(void* arg0)
             }
         }
     }
-    fn_800BDBC8(lbl_80330708 + 0xb4, lbl_8027E148 + 0x2d);
+    fn_800BDBC8(BMapState + 0xb4, lbl_8027E148 + 0x2d);
     lbl_80367110 &= ~3;
     fn_80089650(0, 0);
     fn_8008A290(1, 0);

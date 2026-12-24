@@ -19,9 +19,9 @@ extern void fn_802033AC(...);
 extern void fn_80203604(...);
 extern unsigned char lbl_8028E578[];
 extern unsigned char lbl_8028E588[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_8032AC58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern float lbl_8036A010;
 extern float lbl_8036A014;
 extern float lbl_8036A030;
@@ -49,12 +49,12 @@ asm void fn_800F1C24(...) {
     stfd f26, 0x240(r1)
     psq_st f26, 0x248(r1), 0, 0
     stmw r23, 0x21c(r1)
-    lis r5, lbl_80330708@ha
-    lis r4, lbl_802CA518@ha
-    addi r31, r5, lbl_80330708@l
+    lis r5, BMapState@ha
+    lis r4, MapGrid@ha
+    addi r31, r5, BMapState@l
     mr r28, r3
     lfs f26, 0x538(r31)
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     lfs f27, 0x534(r31)
     fmr f2, f26
     fmr f1, f27
@@ -169,13 +169,13 @@ asm void fn_800F1C24(...) {
     lis r4, lbl_8028E578@ha
     addi r29, r3, lbl_8028E588@l
     lfs f30, lbl_8036A014(r0)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r31, r4, lbl_8028E578@l
     lfs f29, lbl_8036A010(r0)
     mr r25, r29
     mr r24, r31
     mr r23, r28
-    addi r27, r3, lbl_802CA518@l
+    addi r27, r3, MapGrid@l
     clrlwi r30, r30, 24
     li r26, 0x0
     LF1E5C:

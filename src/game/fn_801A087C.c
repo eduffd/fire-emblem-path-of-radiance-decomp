@@ -1,8 +1,8 @@
 /* fn_801A087C (208B, .text 0x801A087C-0x801A094C) carved from
    game/monster_801A06EC.s. Twin of fn_801A094C (that tail is
    fn_80183B24(entry, p)): the lbl_80367110 bit-0 guard (clrlwi. 31),
-   the lbl_802B14E4[(arg0&0xFF)-1] self-lookup behind the 0x188
-   guard, the fn_80127C48/fn_800C0658 lazy init under
+   the UnitTable[(arg0&0xFF)-1] self-lookup behind the 0x188
+   guard, the fn_80127C48/GetEventProcInstance lazy init under
    FindProcInstance(lbl_80296FA8), tail fn_80183AB4(entry, 4, -1, -1, p)
    with p in the fifth slot (r7), return 1. */
 
@@ -18,7 +18,7 @@ typedef struct Entry {
     unsigned int field188;
     unsigned char pad2[0x280 - 0x18C];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 
 static inline unsigned char* initp(void) {
     unsigned int q = (unsigned int)fn_80127C48();
@@ -38,7 +38,7 @@ int fn_801A087C(int arg0) {
         return 0;
     }
     idx = (unsigned char)arg0;
-    entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+    entry = idx != 0 ? &UnitTable[idx - 1] : 0;
     if (entry == 0 || entry->field188 == 0) {
         return 0;
     }

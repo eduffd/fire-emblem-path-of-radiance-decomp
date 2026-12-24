@@ -1,7 +1,7 @@
 /* Seven-function band of game/monster_8019ED7C.s: .text 0x801A25C4-0x801A27F8. */
 
 extern unsigned char lbl_80296F90[0x18];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern int lbl_80367110;
 extern char lbl_8027AD98[0xCE];
 extern void* FindProcInstance(void*);
@@ -26,7 +26,7 @@ static inline unsigned char* initbits(unsigned char* q) {
     q[0x31] = 0;
     q[0x32] = 0;
     *(unsigned short*)(q + 0x34) = 0;
-    q[0x33] = lbl_80330708[0xa0];
+    q[0x33] = BMapState[0xa0];
     q[0x36] = 1;
     *(unsigned int*)(q + 0x3c) = 1;
     q[0x37] = 0;
@@ -56,7 +56,7 @@ int fn_801A2690(void) {
 }
 
 void fn_801A26CC(void* arg0) {
-    lbl_80330708[0xa0] = *(unsigned char*)((char*)arg0 + 0x33);
+    BMapState[0xa0] = *(unsigned char*)((char*)arg0 + 0x33);
     if (*(unsigned char*)((char*)arg0 + 0x36) == 0) {
         lbl_80367110 &= ~0x1000;
         if ((unsigned char)fn_80040824() != 0) {

@@ -19,7 +19,7 @@ extern void fn_8016746C(...);
 
 extern unsigned char lbl_8026E858[];
 extern unsigned char lbl_80312ACC[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367240;
 extern int lbl_80368DC4;
 extern double lbl_80369C28;
@@ -530,8 +530,8 @@ asm void fn_800ABE74(...) {
     stw r29, 0x24(r1)
     bl fn_800AC0C0
     lwz r4, lbl_80367240(r0)
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     lwz r5, 0x4(r4)
     lwz r0, 0x8(r4)
     xor r0, r0, r5
@@ -541,8 +541,8 @@ asm void fn_800ABE74(...) {
     beq LAbed4
     andi. r0, r31, 0xa00
     beq LAc0a4
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b LAc0a4
     LAbed4:
@@ -643,11 +643,11 @@ asm void fn_800ABE74(...) {
     lha r4, 0x0(r7)
     lis r6, 0x4330
     lha r3, 0x2(r7)
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     xoris r4, r4, 0x8000
     stw r6, 0x8(r1)
     addi r0, r3, 0x28
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     stw r4, 0xc(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_80369C28(r0)
@@ -660,9 +660,9 @@ asm void fn_800ABE74(...) {
     lfd f0, 0x10(r1)
     fsubs f2, f0, f2
     bl fn_8016746C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -859,8 +859,8 @@ asm void fn_800AC0C0(...) {
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0x10f
     bl StartSoundEffect
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LAc3ec
@@ -880,14 +880,14 @@ asm void fn_800AC0C0(...) {
     lha r4, 0x0(r7)
     lis r5, 0x4330
     lha r3, 0x2(r7)
-    lis r6, lbl_80330D68@ha
+    lis r6, HelpWindowState@ha
     xoris r4, r4, 0x8000
     stw r5, 0x8(r1)
     addi r0, r3, 0x28
     lfd f2, lbl_80369C28(r0)
     stw r4, 0xc(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330D68@l
+    addi r3, r6, HelpWindowState@l
     addi r4, r7, 0x4
     lfd f0, 0x8(r1)
     stw r0, 0x14(r1)
@@ -898,8 +898,8 @@ asm void fn_800AC0C0(...) {
     bl fn_80166DD0
     b LAc3ec
     LAc3e0:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     LAc3ec:
     lwz r0, 0x24(r1)
@@ -1056,8 +1056,8 @@ asm void fn_800AC5DC(...) {
     stw r29, 0x24(r1)
     bl fn_800AC810
     lwz r4, lbl_80367240(r0)
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     lwz r5, 0x4(r4)
     lwz r0, 0x8(r4)
     xor r0, r0, r5
@@ -1067,8 +1067,8 @@ asm void fn_800AC5DC(...) {
     beq LAc63c
     andi. r0, r31, 0xa00
     beq LAc7f4
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b LAc7f4
     LAc63c:
@@ -1155,7 +1155,7 @@ asm void fn_800AC5DC(...) {
     lbz r0, 0x3d(r30)
     lis r4, lbl_80312ACC@ha
     extsb r5, r3
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     extsb r0, r0
     addi r4, r4, lbl_80312ACC@l
     slwi r5, r5, 7
@@ -1165,7 +1165,7 @@ asm void fn_800AC5DC(...) {
     add r8, r4, r0
     stw r6, 0x10(r1)
     lha r5, 0x2(r8)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     lha r7, 0x0(r8)
     mr r4, r30
     addi r0, r5, 0x28
@@ -1180,9 +1180,9 @@ asm void fn_800AC5DC(...) {
     fsubs f1, f1, f2
     fsubs f2, f0, f2
     bl fn_8016746C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -1427,8 +1427,8 @@ asm void fn_800AC810(...) {
     addi r3, r3, lbl_8026E858@l
     addi r3, r3, 0x10f
     bl StartSoundEffect
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LAcbc4
@@ -1437,7 +1437,7 @@ asm void fn_800AC810(...) {
     lbz r0, 0x3d(r31)
     lis r4, lbl_80312ACC@ha
     extsb r5, r3
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     extsb r0, r0
     addi r4, r4, lbl_80312ACC@l
     slwi r5, r5, 7
@@ -1447,7 +1447,7 @@ asm void fn_800AC810(...) {
     add r4, r4, r0
     stw r6, 0x10(r1)
     lha r5, 0x2(r4)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     lha r7, 0x0(r4)
     addi r4, r4, 0x4
     addi r0, r5, 0x28

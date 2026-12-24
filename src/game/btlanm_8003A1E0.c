@@ -29,7 +29,7 @@ extern char jumptable_80285680[];
 extern char jumptable_802856A4[];
 extern unsigned char lbl_8026A458[];
 extern unsigned char lbl_8026A4D0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_8003A1E0(...) {
     nofralloc
@@ -624,8 +624,8 @@ asm void fn_8003A778(...) {
     extsb r30, r0
     L3a9bc:
     lbz r0, 0x1a6(r29)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     extrwi r0, r0, 3, 24
     add r0, r30, r0
     addi r3, r3, 0x3c0
@@ -826,8 +826,8 @@ asm void fn_8003AA40(...) {
     subf r0, r0, r30
     extsb r30, r0
     L3ac84:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c0
     bl fn_801660A8
     lwz r6, 0x188(r29)
@@ -1231,8 +1231,8 @@ asm void fn_8003AFA0(...) {
     subf r0, r0, r30
     extsb r30, r0
     L3b1e4:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c0
     bl fn_801660A8
     lwz r6, 0x188(r29)

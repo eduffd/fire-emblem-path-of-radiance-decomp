@@ -11,17 +11,17 @@ extern void strcpy(...);
 
 extern unsigned char lbl_80277060[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_8014D920(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x24(r1)
     li r0, 0x2
     stw r31, 0x1c(r1)
-    addi r31, r3, lbl_80330708@l
+    addi r31, r3, BMapState@l
     li r3, 0x1
     stw r30, 0x18(r1)
     li r30, 0x0
@@ -54,18 +54,18 @@ asm void fn_8014D920(...) {
     addi r29, r29, 0xc
     cmpwi r30, 0x4
     blt L4D980
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x94
     bl fn_8001520C
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x3
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x98
     bl fn_8001520C
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r29, r3, 0xb4
     mr r3, r29
     bl fn_800BDED8

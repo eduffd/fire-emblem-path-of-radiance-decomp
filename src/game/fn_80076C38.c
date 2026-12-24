@@ -1,6 +1,6 @@
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 
 int fn_80076C38(void) {
-    lbl_802EF4C8[8] = 0x21;
+    BMapMenuState[8] = 0x21;
     return 5;
 }

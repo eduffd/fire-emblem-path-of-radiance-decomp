@@ -32,7 +32,7 @@ extern void fn_80195880(void);
 extern void fn_8019588C(int arg0, int arg1);
 extern char lbl_802968E8[];
 extern char lbl_8027AC44[];
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern int lbl_80367110;
 extern char lbl_80296F50[];
 extern float lbl_8036AF40;

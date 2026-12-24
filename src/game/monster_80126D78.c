@@ -14,18 +14,18 @@ extern void fn_8005BA08(char);
 extern void fn_80013E24(void *);
 extern void fn_8005C4C4(void *, int);
 extern void fn_8003FCCC(void *);
-extern char lbl_80330708[];
+extern char BMapState[];
 extern char lbl_80290550[];
 extern char lbl_8029053C[];
 extern char lbl_80290528[];
 
 int fn_80126DB0(int arg0) {
-    fn_80105CEC(lbl_80330708 + 0x74, arg0);
+    fn_80105CEC(BMapState + 0x74, arg0);
     return 1;
 }
 
 int fn_80126DE8(int arg0) {
-    fn_80105D4C(lbl_80330708 + 0x74, arg0);
+    fn_80105D4C(BMapState + 0x74, arg0);
     return 1;
 }
 

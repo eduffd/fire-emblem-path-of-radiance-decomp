@@ -1,5 +1,5 @@
 extern char lbl_80277238[];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern unsigned char lbl_802937EC[0xA4];
 extern unsigned char lbl_80367700;
 extern unsigned char lbl_80367701;
@@ -64,7 +64,7 @@ void fn_8014DF68(void* arg) {
     if (lbl_8036723A == 9) {
         ProcJumpToLabel(arg, 0x63);
     } else {
-        fn_800BDBC8(lbl_80330708 + 0xb4, lbl_80277238 + 0x79);
+        fn_800BDBC8(BMapState + 0xb4, lbl_80277238 + 0x79);
         lbl_80367110 &= ~1;
         fn_8011D908(lbl_80367B70[lbl_80367B84], arg);
     }

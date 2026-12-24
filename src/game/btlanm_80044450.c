@@ -7,7 +7,7 @@ extern void fn_80023B80(...);
 extern void fn_80045604(...);
 extern void fn_8005B7A4(...);
 extern unsigned char lbl_8026A660[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 asm void fn_80044450(...) {
     nofralloc
@@ -46,9 +46,9 @@ asm void fn_80044450(...) {
     bl FindNamedData
     mr r29, r3
     L444D8:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r28, 0x0
-    addi r21, r3, lbl_802CA518@l
+    addi r21, r3, MapGrid@l
     b L445D8
     L444E8:
     extsb r0, r28
@@ -194,10 +194,10 @@ asm void fn_80044450(...) {
     addi r3, r4, lbl_8026A660@l
     addi r3, r3, 0x27a
     bl FindNamedData
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r22, r3
     mr r18, r16
-    addi r16, r4, lbl_802CA518@l
+    addi r16, r4, MapGrid@l
     b L447E8
     L44708:
     lha r3, 0x0(r25)
@@ -278,10 +278,10 @@ asm void fn_80044450(...) {
     addi r3, r4, lbl_8026A660@l
     addi r3, r3, 0x27a
     bl FindNamedData
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r22, r3
     mr r17, r16
-    addi r24, r4, lbl_802CA518@l
+    addi r24, r4, MapGrid@l
     b L44904
     L44844:
     lha r3, 0x0(r25)
@@ -345,13 +345,13 @@ asm void fn_80044450(...) {
     cmpw r30, r0
     blt L445FC
     L44920:
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_80023B80
     mr r3, r25
     bl fn_80045604
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_80023A4C
     clrlwi. r0, r26, 24
     beq L44958

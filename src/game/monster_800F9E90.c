@@ -10,7 +10,7 @@ extern void fn_80100BA4(...);
 extern void fn_801014BC(...);
 extern void fn_801021F0(...);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8032B3C0[];
 extern int lbl_803678F4;
 extern int lbl_803678F8;
@@ -50,9 +50,9 @@ asm void fn_800F9E90(...) {
     li r9, 0x0
     li r10, -0x1
     bl fn_801014BC
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lha r3, 0xa(r1)
-    addi r6, r4, lbl_802EF4C8@l
+    addi r6, r4, BMapMenuState@l
     lha r4, 0x8(r1)
     lbz r5, 0xd(r6)
     lbz r6, 0xe(r6)
@@ -68,9 +68,9 @@ asm void fn_800F9E90(...) {
     beq LF9F80
     lwz r3, 0x14(r31)
     bl fn_80016BDC
-    lis r5, lbl_802EF4C8@ha
+    lis r5, BMapMenuState@ha
     lis r4, lbl_8032B3C0@ha
-    addi r6, r5, lbl_802EF4C8@l
+    addi r6, r5, BMapMenuState@l
     li r5, 0x2
     addi r4, r4, lbl_8032B3C0@l
     li r0, 0x0
@@ -135,8 +135,8 @@ asm void fn_800F9FC4(...) {
     lbz r0, 0x21c(r3)
     cmplwi r0, 0x0
     beq LFA09C
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0xe(r3)
     lbz r4, 0xd(r3)
     extsb r0, r0

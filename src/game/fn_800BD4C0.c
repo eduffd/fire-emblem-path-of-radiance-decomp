@@ -16,7 +16,7 @@ struct S_802B14E4 {
     unsigned char pad04[0x280 - 0x1A4];
 };
 
-extern struct S_802B14E4 lbl_802B14E4[159];
+extern struct S_802B14E4 UnitTable[159];
 
 int fn_800BD4C0(int arg0, int arg1) {
     struct S_802B14E4* found;
@@ -27,7 +27,7 @@ int fn_800BD4C0(int arg0, int arg1) {
     found = 0;
     BuildPhaseForceMask(3, buf);
     for (i = 1; i < 0xA0; i++) {
-        p = (i & 0xFF) ? &lbl_802B14E4[(i & 0xFF) - 1] : 0;
+        p = (i & 0xFF) ? &UnitTable[(i & 0xFF) - 1] : 0;
         if (p->f188 != 0 && buf[p->f190[8]] != 0 && (p->f1A0 & 0x1C) == 0 && arg0 == p->f19E && arg1 == p->f19F) {
             found = p;
         }

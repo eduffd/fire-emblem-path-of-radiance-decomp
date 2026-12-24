@@ -13,9 +13,9 @@ extern void fn_8014D268(...);
 extern void fn_8014D8DC(...);
 extern void SetObjectText(...);
 extern void fn_801925A0(...);
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern double lbl_8036AE28;
 
 asm void fn_801919B8(...) {
@@ -104,8 +104,8 @@ asm void fn_80191AD0(...) {
     stw r30, 0x28(r1)
     stw r29, 0x24(r1)
     bl FindWorkValue
-    lis r4, lbl_802EF4C8@ha
-    addi r4, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    addi r4, r4, BMapMenuState@l
     lbz r0, 0x8(r4)
     mr r4, r3
     cmpwi r0, 0x81
@@ -128,9 +128,9 @@ asm void fn_80191AD0(...) {
     xoris r3, r3, 0x8000
     stw r0, 0x10(r1)
     lfd f1, lbl_8036AE28(r0)
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r3, 0x14(r1)
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     lfs f2, 0x64(r31)
     lfd f0, 0x10(r1)
     lwz r0, 0x18(r3)
@@ -157,8 +157,8 @@ asm void fn_80191AD0(...) {
     bl fn_80094A54
     b L91C60
     L91BBC:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L91C60

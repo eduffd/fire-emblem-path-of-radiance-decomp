@@ -5,7 +5,7 @@ extern void CreateProcChild(...);
 extern void fn_800C3E54(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
 extern double lbl_8036AB60;
 
@@ -75,9 +75,9 @@ asm void fn_801792C8(...) {
     li r3, 0x0
     b L79390
     L7936C:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x80
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     mr r3, r31
     stb r0, 0x8(r4)
     bl fn_8000C5B8

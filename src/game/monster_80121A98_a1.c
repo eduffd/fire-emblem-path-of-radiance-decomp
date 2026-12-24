@@ -38,7 +38,7 @@ extern unsigned char lbl_80290298[];
 extern unsigned char lbl_802902AC[];
 extern unsigned char lbl_802902C4[];
 extern unsigned char lbl_802902D8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern short lbl_80367A58;
@@ -92,8 +92,8 @@ asm void fn_80122170(...) {
     L221a0:
     rlwinm. r0, r3, 0, 18, 18
     bne L221c0
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x9c(r3)
     extrwi r0, r0, 2, 27
     cmplwi r0, 0x3

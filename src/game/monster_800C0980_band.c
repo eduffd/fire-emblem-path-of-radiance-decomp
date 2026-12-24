@@ -6,7 +6,7 @@ extern void* lbl_80367240;
 extern char lbl_8026FC78[];
 extern char lbl_8028D4D0[];
 extern char lbl_8028D5B8[];
-extern char lbl_80330708[];
+extern char BMapState[];
 
 extern void fn_80018AE4(void);
 extern void fn_80018AF4(void);
@@ -82,11 +82,11 @@ int fn_800C0AE0(void) {
 }
 
 int fn_800C0AF4(void) {
-    if ((lbl_80367110 & 1) == 0 && (unsigned char)fn_800BDD08((char*)lbl_80330708 + 0xb4, (char*)((int)lbl_8026FC78 + 0x11c), lbl_80330708) == 0 && FindProcInstance(lbl_8028D4D0) == 0) {
+    if ((lbl_80367110 & 1) == 0 && (unsigned char)fn_800BDD08((char*)BMapState + 0xb4, (char*)((int)lbl_8026FC78 + 0x11c), BMapState) == 0 && FindProcInstance(lbl_8028D4D0) == 0) {
         return 0;
     }
     DestroyProcInstances(lbl_8028D4D0);
-    fn_800BDBC8((char*)lbl_80330708 + 0xb4, (char*)((int)lbl_8026FC78 + 0x11c), lbl_80330708);
+    fn_800BDBC8((char*)BMapState + 0xb4, (char*)((int)lbl_8026FC78 + 0x11c), BMapState);
     lbl_80367110 &= ~1;
     fn_80089650(0, 0);
     fn_8008A290(0, 0);
@@ -98,7 +98,7 @@ void fn_800C0BAC(void* arg0) {
 }
 
 void fn_800C0BD8(void) {
-    fn_800BDC68((char*)lbl_80330708 + 0xb4, (char*)((int)lbl_8026FC78 + 0x11c), lbl_80330708);
+    fn_800BDC68((char*)BMapState + 0xb4, (char*)((int)lbl_8026FC78 + 0x11c), BMapState);
     lbl_80367110 |= 1;
 }
 

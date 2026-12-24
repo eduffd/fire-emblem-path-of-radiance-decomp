@@ -1,10 +1,10 @@
 /* Band of game/monster_800FE904.s: .text 0x800FE904-0x800FF424. */
 
 extern char lbl_802CA264[];
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern char lbl_8032B3C0[];
-extern char lbl_80330708[];
-extern char lbl_802EF4C8[];
+extern char BMapState[];
+extern char BMapMenuState[];
 extern int lbl_80366E78;
 extern int lbl_80366E7C;
 
@@ -38,13 +38,13 @@ void fn_800FF0D4(int* lo, int* hi, unsigned char (*cmp)(void*, void*));
 
 void fn_800FF2EC(void) {
     void* a;
-    fn_80027038(lbl_802EF4C8);
-    fn_80027F98(lbl_802EF4C8, 1);
-    a = *(void**)lbl_802EF4C8;
+    fn_80027038(BMapMenuState);
+    fn_80027F98(BMapMenuState, 1);
+    a = *(void**)BMapMenuState;
     if (a != 0 && *(void**)((char*)a + 0x188) != 0) {
         fn_801007A0(a);
     }
-    a = *(void**)(lbl_802EF4C8 + 4);
+    a = *(void**)(BMapMenuState + 4);
     if (a != 0 && *(void**)((char*)a + 0x188) != 0) {
         fn_801007A0(a);
     }

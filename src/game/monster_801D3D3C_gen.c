@@ -14,7 +14,7 @@
    registers with named locals: rv0_801D3D3C, rv3_801D3D3C, rv24_801D3D3C, rv25_801D3D3C, rv28_801D3D3C, rv29_801D3D3C, rvself, rv31_801D3D3C, rv3_801D4344, rv24_801D4418, rv25_801D4418, rv26_801D4418, rv28_801D44B4, rv0_801D45CC, rv26_801D4868, rv27_801D4868, rv0_801D49A0, rv3_801D4A38, rv24_801D517C, rv25_801D517C, rv29_801D51A4, rv27_801D53E8, rv24_801D5568, rv25_801D5568, rv3_801D5704, rv27_801D5704, rv26_801D59A4, rv27_801D59A4, rv0_801D5B00, rv26_801D5BF8, rv27_801D5BF8, rv0_801D5D3C, rv3_801D5DD4, rv24_801D6004, rv25_801D6004, rv26_801D6020, rv3_801D61B0, rv27_801D61B0, rv24_801D6480, rv25_801D6480, rv24_801D66DC, rv25_801D66DC, rv24_801D67D8, rv25_801D67D8, rv3_801D68C0, rv27_801D68C0, rv3_801D6AA8, rv27_801D6AA8, rv3_801D6ED4, rv27_801D6ED4, rv3_801D7064, rv24_801D72C0, rv25_801D72C0, rv27_801D740C, rv24_801D7720, rv25_801D7720, rv27_801D79C8, rv5_801D7C20, rv3_801D7C30, rv4_801D7C30, rv24_801D7C74, rv25_801D7C74, rv24_801D7E14, rv27_801D7E14, rv5_801D8168, rv3_801D8178, rv4_801D8178, rv5_801D81D4, rv3_801D81E4, rv4_801D81E4, rv5_801D8280, rv3_801D8290, rv4_801D8290, rv26_801D83B4, rv27_801D83B4, rv0_801D8574, rv26_801D861C, rv27_801D861C, rv0_801D8740
 */
 extern char lbl_8027E258[0x50];
-extern char lbl_80330708[0x578];
+extern char BMapState[0x578];
 extern char lbl_80331FB8[0x48];
 extern int lbl_80367240;
 extern int lbl_803682E0;
@@ -816,17 +816,17 @@ L_801D44C0:
 L_801D44EC:
     rv25_801D4418 = (rv25_801D4418 + 0x1);
     if (rv25_801D4418 < 0x5) goto L_801D44C0;
-    if ((((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x2)) < 0x1) goto L_801D4538;
-    *(int*)((buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x2));
+    if ((((((int)((unsigned)(fn_801DE3D0((int)BMapState)) & 0xFFu))) - 0x2)) < 0x1) goto L_801D4538;
+    *(int*)((buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)BMapState)) & 0xFFu))) - 0x2));
     rv28_801D44B4 = (rv28_801D44B4 + 0x1);
 L_801D4538:
-    if ((((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x1)) < 0x1) goto L_801D4578;
-    *(int*)((buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu))) - 0x1));
+    if ((((((int)((unsigned)(fn_801DE3D0((int)BMapState)) & 0xFFu))) - 0x1)) < 0x1) goto L_801D4578;
+    *(int*)((buf8) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((((int)((unsigned)(fn_801DE3D0((int)BMapState)) & 0xFFu))) - 0x1));
     rv28_801D44B4 = (rv28_801D44B4 + 0x1);
 L_801D4578:
     t_801D4588 = (buf8);
     t_801D4590 = (rv28_801D44B4 + 0x1);
-    *(int*)((t_801D4588) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((int)((unsigned)(fn_801DE3D0((int)lbl_80330708)) & 0xFFu)));
+    *(int*)((t_801D4588) + (((int)((unsigned)rv28_801D44B4 << 2)))) = (((int)((unsigned)(fn_801DE3D0((int)BMapState)) & 0xFFu)));
     t_801D45A0 = (rv28_801D44B4 + 0x2);
     *(int*)((t_801D4588) + (((int)((unsigned)t_801D4590 << 2)))) = 0x20;
     t_801D45AC = 0x63;
@@ -3027,7 +3027,7 @@ L_801D87AC:
 L_801D87D8:
     fn_801DE338((int)lbl_80331FB8);
     fn_801E1440((int)(&lbl_803682F0), 0x0, 0x0);
-    fn_8014D2B0((int)lbl_80330708, (((int)((unsigned)(lbl_803682E8) & 0xFFu))));
+    fn_8014D2B0((int)BMapState, (((int)((unsigned)(lbl_803682E8) & 0xFFu))));
     fn_80006220(0xA);
     fn_8008A290(0x3, 0xFA);
     ProcClearCallback(rvself);

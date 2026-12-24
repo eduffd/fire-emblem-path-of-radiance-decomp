@@ -11,8 +11,8 @@ extern void BuildAxisRotationMatrix(...);
 extern void MatrixTransformPoint(...);
 extern unsigned char lbl_80268330[];
 extern unsigned char lbl_802CA2C8[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 extern char lbl_803671C0;
 extern char lbl_803671C1;
 extern char lbl_803671C8;
@@ -62,9 +62,9 @@ asm void fn_80018B24(...) {
     stfs f0, 0x68(r31)
     b L18C4C
     L18B80:
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     lis r3, 0x4330
-    addi r5, r4, lbl_802CA518@l
+    addi r5, r4, MapGrid@l
     stw r3, 0x68(r1)
     lwz r4, 0x4(r5)
     lwz r0, 0x0(r5)
@@ -523,9 +523,9 @@ asm void fn_80019208(...) {
     bctrl
     L19244:
     lfs f5, lbl_80368CCC(r0)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lfs f0, 0x70(r31)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lfs f4, lbl_80368C8C(r0)
     lfs f2, lbl_80368CD0(r0)
     fmadds f3, f5, f0, f4

@@ -7,7 +7,7 @@ typedef struct {
     unsigned char pad9[0x17];
 } Work_802EF4C8;
 
-extern Work_802EF4C8 lbl_802EF4C8;
+extern Work_802EF4C8 BMapMenuState;
 
 extern void* ResolveMessageText(void*);
 extern unsigned int FindNamedEntry(void*);
@@ -25,7 +25,7 @@ unsigned char fn_8011BD44(void) {
 }
 
 int fn_8011BD58(void) {
-    lbl_802EF4C8.b8 = 0x86;
+    BMapMenuState.b8 = 0x86;
     return 5;
 }
 
@@ -42,7 +42,7 @@ unsigned char fn_8011BDAC(void) {
 }
 
 int fn_8011BDC0(void) {
-    lbl_802EF4C8.b8 = 0x85;
+    BMapMenuState.b8 = 0x85;
     return 5;
 }
 
@@ -62,7 +62,7 @@ unsigned char fn_8011BE14(void) {
 }
 
 int fn_8011BE60(void) {
-    lbl_802EF4C8.b8 = 0x84;
+    BMapMenuState.b8 = 0x84;
     return 5;
 }
 
@@ -79,7 +79,7 @@ unsigned char fn_8011BEB4(void) {
 }
 
 int fn_8011BEC8(void) {
-    lbl_802EF4C8.b8 = 0x83;
+    BMapMenuState.b8 = 0x83;
     return 5;
 }
 
@@ -96,7 +96,7 @@ unsigned char fn_8011BF1C(void) {
 }
 
 int fn_8011BF30(void) {
-    lbl_802EF4C8.b8 = 0x82;
+    BMapMenuState.b8 = 0x82;
     return 5;
 }
 
@@ -113,7 +113,7 @@ unsigned char fn_8011BF84(void) {
 }
 
 int fn_8011BF98(void) {
-    lbl_802EF4C8.b8 = 0x81;
+    BMapMenuState.b8 = 0x81;
     return 5;
 }
 
@@ -130,6 +130,6 @@ unsigned char fn_8011BFEC(void) {
 }
 
 int fn_8011C000(void) {
-    lbl_802EF4C8.b8 = 0x80;
+    BMapMenuState.b8 = 0x80;
     return 5;
 }

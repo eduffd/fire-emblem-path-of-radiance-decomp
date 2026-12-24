@@ -9,9 +9,9 @@ extern void fn_800951D0(...);
 extern void fn_800C35C4(...);
 extern void fn_8014D8DC(...);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367468;
 extern char lbl_8036746C;
 
@@ -19,16 +19,16 @@ asm void fn_80073A60(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stw r31, 0xc(r1)
     lbz r31, 0xa(r3)
     extsb r31, r31
     cmpwi r31, 0x4
     bne L3AB0
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L3B60
@@ -63,8 +63,8 @@ asm void fn_80073A60(...) {
     bl GetItemSlotByIndex
     mr r31, r3
     L3B04:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq L3B28

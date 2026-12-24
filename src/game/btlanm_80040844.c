@@ -73,12 +73,12 @@ extern void strlen(...);
 extern unsigned char jumptable_802857BC[];
 extern unsigned char lbl_8026A660[];
 extern unsigned char lbl_802856C8[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_802EFE20[];
 extern unsigned char lbl_802EFE60[];
 extern unsigned char lbl_802EFF14[];
 extern unsigned char lbl_8032BB58[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern char lbl_80366E90;
 extern char lbl_80367288;
 extern char lbl_80367289;
@@ -608,9 +608,9 @@ asm void fn_80040F90(...) {
     beq L40FEC
     b L41034
     L40FC8:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     li r5, 0x1
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     lbz r0, 0xa6(r4)
     cmplwi r0, 0x1
     beq L40FE4
@@ -619,9 +619,9 @@ asm void fn_80040F90(...) {
     stb r5, lbl_80367289(r0)
     b L4104C
     L40FEC:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     li r5, 0x2
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     lbz r0, 0xa6(r4)
     cmplwi r0, 0x1
     beq L41008
@@ -630,9 +630,9 @@ asm void fn_80040F90(...) {
     stb r5, lbl_80367289(r0)
     b L4104C
     L41010:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     li r5, 0x3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     lbz r0, 0xa6(r4)
     cmplwi r0, 0x1
     beq L4102C
@@ -641,9 +641,9 @@ asm void fn_80040F90(...) {
     stb r5, lbl_80367289(r0)
     b L4104C
     L41034:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     li r5, 0x0
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     lbz r0, 0xa6(r4)
     cmplwi r0, 0x1
     stb r5, lbl_80367289(r0)
@@ -1237,9 +1237,9 @@ asm void fn_80041514(...) {
     lfs f0, lbl_80368F10(r0)
     fdivs f31, f0, f1
     L41890:
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     lis r3, lbl_8026A660@ha
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     addis r4, r4, 0x2
     addi r3, r3, lbl_8026A660@l
     stfs f31, -0x3d2c(r4)
@@ -2872,8 +2872,8 @@ asm void fn_80042558(...) {
     mr r3, r26
     li r4, 0x1
     bl fn_80044450
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     lwz r3, 0x30(r26)
     bl fn_8012391C

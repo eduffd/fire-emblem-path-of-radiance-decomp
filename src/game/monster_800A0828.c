@@ -6,7 +6,7 @@ extern void fn_800498A4(...);
 extern void fn_80049D58(...);
 extern void fn_80049D6C(...);
 extern unsigned char lbl_8026D8D8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800A0828(...) {
     nofralloc
@@ -18,8 +18,8 @@ asm void fn_800A0828(...) {
     stfd f30, 0x20(r1)
     psq_st f30, 0x28(r1), 0, 0
     stw r31, 0x1c(r1)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lfs f31, 0x538(r3)
     lfs f30, 0x534(r3)
     bl GetBMap
@@ -78,8 +78,8 @@ asm void fn_800A08FC(...) {
     stfd f30, 0x20(r1)
     psq_st f30, 0x28(r1), 0, 0
     stw r31, 0x1c(r1)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lfs f31, 0x538(r3)
     lfs f30, 0x534(r3)
     bl GetBMap
@@ -138,8 +138,8 @@ asm void fn_800A09B8(...) {
     li r3, 0x0
     b LA0A84
     LA09EC:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lfs f31, 0x538(r3)
     lfs f30, 0x534(r3)
     bl GetBMap

@@ -15,8 +15,8 @@ extern char jumptable_80297088[];
 extern unsigned char lbl_8027AD98[];
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80296FA8[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
 extern int lbl_80367110;
 
 asm void fn_801A1198(...) {
@@ -29,9 +29,9 @@ asm void fn_801A1198(...) {
     mr r26, r4
     beq La11cc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b La11d0
     La11cc:
@@ -221,8 +221,8 @@ asm void fn_801A1198(...) {
     La1450:
     mr r3, r27
     bl HeapFree
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     li r3, 0x1
     La1468:

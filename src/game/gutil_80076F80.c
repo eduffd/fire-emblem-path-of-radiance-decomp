@@ -4,14 +4,14 @@ extern int fn_8014D8BC(void *);
 extern int GetPaletteColor(int);
 extern int Prim2DCopyColor(void *);
 
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 extern char lbl_802CA264[];
-extern char lbl_80330708[];
+extern char BMapState[];
 
 int fn_80076F80(void) {
-    if ((unsigned char)HasSkill((char *)*(void **)lbl_802EF4C8 + 0x1bc, 0) == 0) return 3;
+    if ((unsigned char)HasSkill((char *)*(void **)BMapMenuState + 0x1bc, 0) == 0) return 3;
     if (fn_80015680(&lbl_802CA264[0x24]) == 0) return 3;
-    return (unsigned char)fn_8014D8BC(lbl_80330708) == 0 ? 3 : 0;
+    return (unsigned char)fn_8014D8BC(BMapState) == 0 ? 3 : 0;
 }
 
 int fn_80077008(void) {

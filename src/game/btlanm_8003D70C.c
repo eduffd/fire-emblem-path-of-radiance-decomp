@@ -4,7 +4,7 @@ extern unsigned char* fn_8014D8FC(void*);
 extern int fn_801661CC(void*);
 extern int fn_8000CEE4(int);
 extern signed char fn_801F1A2C(void);
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 static inline int fn_8003D70C_scale(short s) {
     int f = 100 - (10 - fn_8000CEE4(20));
@@ -25,7 +25,7 @@ void fn_8003D70C(char* arg0) {
     char* p;
     char* q;
 
-    v = fn_801661CC(fn_8014D8FC(lbl_80330708));
+    v = fn_801661CC(fn_8014D8FC(BMapState));
     if (*(unsigned char*)(*(char**)(arg0 + 0x190) + 8) != 1) {
         v = 0;
     }
@@ -57,7 +57,7 @@ void fn_8003D70C(char* arg0) {
             HasSkill(arg0 + 0x1bc, 8) == 0 &&
             HasSkill(q + 0x1c, 2) == 0) {
             m = fn_801F1A2C();
-            m = m + fn_801661CC(fn_8014D8FC(lbl_80330708));
+            m = m + fn_801661CC(fn_8014D8FC(BMapState));
             a0 = a0 + m * *(unsigned char*)(q + 0x54);
             a1 = a1 + m * *(unsigned char*)(q + 0x55);
             a2 = a2 + m * *(unsigned char*)(q + 0x56);

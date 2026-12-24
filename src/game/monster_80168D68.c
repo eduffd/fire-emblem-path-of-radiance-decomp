@@ -1,7 +1,7 @@
 
 extern void GXSetScissor(...);
 extern void __cvt_fp2unsigned(...);
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern float lbl_8036A95C;
 extern float lbl_8036A964;
 extern float lbl_8036A970;
@@ -10,33 +10,33 @@ asm void fn_80168DE0(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lfs f0, lbl_8036A964(r0)
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     lfs f1, 0x110(r3)
     fsubs f1, f1, f0
     bl __cvt_fp2unsigned
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     lfs f0, lbl_8036A95C(r0)
-    addi r4, r4, lbl_80330D68@l
+    addi r4, r4, HelpWindowState@l
     mr r29, r3
     lfs f1, 0x10c(r4)
     fsubs f1, f1, f0
     bl __cvt_fp2unsigned
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     lfs f1, lbl_8036A970(r0)
-    addi r4, r4, lbl_80330D68@l
+    addi r4, r4, HelpWindowState@l
     mr r30, r3
     lfs f0, 0xf8(r4)
     fadds f1, f1, f0
     bl __cvt_fp2unsigned
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     lfs f1, lbl_8036A970(r0)
-    addi r4, r4, lbl_80330D68@l
+    addi r4, r4, HelpWindowState@l
     mr r31, r3
     lfs f0, 0xf4(r4)
     fadds f1, f1, f0

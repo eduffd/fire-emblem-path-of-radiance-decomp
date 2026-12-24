@@ -28,8 +28,8 @@ extern void StartSoundEffect(...);
 extern void fn_8018DC58(...);
 extern unsigned char lbl_8026BB84[];
 extern unsigned char lbl_80286860[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BattleAnimState[];
 extern char lbl_80366DE9;
 extern int lbl_80367240;
 extern float lbl_803692E0;
@@ -524,7 +524,7 @@ asm void fn_800708F8(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     L70AB4:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     addic. r3, r3, 0x0eac
     mr r27, r3
     beq L70B0C
@@ -618,9 +618,9 @@ asm void fn_80070BF4(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lbz r4, 0x3a(r4)
     lwz r3, 0x0(r3)
     bl GetItemSlotByIndex
@@ -778,7 +778,7 @@ asm void fn_80070C98(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     L70E54:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     addic. r3, r3, 0x0eac
     mr r27, r3
     beq L70EAC

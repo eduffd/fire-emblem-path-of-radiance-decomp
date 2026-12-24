@@ -4,7 +4,7 @@ extern void fn_8002F62C(...);
 extern void fn_8002F740(...);
 extern void fn_8014CBD8(...);
 extern unsigned char lbl_802EF4E0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern double lbl_80369C60;
 
 asm void fn_800AD92C(...) {
@@ -28,7 +28,7 @@ asm void fn_800AD92C(...) {
     lbz r5, 0x19e(r3)
     lis r4, 0x4330
     lbz r0, 0x19f(r3)
-    lis r6, lbl_80330708@ha
+    lis r6, BMapState@ha
     extsb r5, r5
     stw r4, 0x8(r1)
     extsb r0, r0
@@ -36,7 +36,7 @@ asm void fn_800AD92C(...) {
     xoris r5, r5, 0x8000
     stw r4, 0x10(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330708@l
+    addi r3, r6, BMapState@l
     stw r5, 0xc(r1)
     stw r0, 0x14(r1)
     lfd f1, 0x8(r1)

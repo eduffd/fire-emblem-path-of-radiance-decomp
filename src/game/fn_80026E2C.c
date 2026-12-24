@@ -3,11 +3,11 @@
    coordinate bytes (0x19E/0x19F, lbz+extsb) plus the raw incoming
    arg, then sets the sub's 0x1A5 low-3-bit field to 1 (rlwimi
    0,29,31; MSB-first char bitfield). The sub pointer re-reads the
-   lbl_802EF4C8 global at point-of-use after the call (global reads
+   BMapMenuState global at point-of-use after the call (global reads
    cannot CSE across calls); the base address lives in callee-saved
    r31 across the call. */
 
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 extern void fn_8012AA90(int, int, int);
 
 struct Sub6E2C {
@@ -22,8 +22,8 @@ struct Sub6E2C {
 void fn_80026E2C(int arg) {
     struct Sub6E2C* sub;
 
-    sub = *(struct Sub6E2C**)(lbl_802EF4C8 + 4);
+    sub = *(struct Sub6E2C**)(BMapMenuState + 4);
     fn_8012AA90(sub->f19E, sub->f19F, arg);
-    sub = *(struct Sub6E2C**)(lbl_802EF4C8 + 4);
+    sub = *(struct Sub6E2C**)(BMapMenuState + 4);
     sub->lo3 = 1;
 }

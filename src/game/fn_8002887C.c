@@ -29,10 +29,10 @@ extern void fn_8014876C(void* arg, unsigned long a, unsigned long b);
 extern void fn_801481CC(void* arg, unsigned long size);
 extern void fn_80146AF0(void);
 extern void fn_80183A90(SWork* work);
-extern unsigned char lbl_802EF4C8[0x20];
+extern unsigned char BMapMenuState[0x20];
 extern void fn_8018DC18(void);
 extern void DestroyProcInstance(unsigned long arg);
-extern unsigned char lbl_80330708[0x600];
+extern unsigned char BMapState[0x600];
 extern float lbl_80330708_f[];
 extern void fn_8014CBD8(void* a, float x, float y);
 
@@ -59,13 +59,13 @@ void fn_800288E4(void) {
 }
 
 void fn_80028950(void) {
-    SWork* work = ((SWork**)lbl_802EF4C8)[0];
+    SWork* work = ((SWork**)BMapMenuState)[0];
 
     fn_80183A90(work);
-    fn_8014CBD8(&lbl_80330708, work->field19E, work->field19F);
+    fn_8014CBD8(&BMapState, work->field19E, work->field19F);
 }
 
-extern unsigned char lbl_802CA518[0x100];
+extern unsigned char MapGrid[0x100];
 extern void fn_8001FC34(void* arg);
 extern void fn_800F0B18(void);
 extern void* HasSkill(unsigned char* dst, unsigned long size);
@@ -80,22 +80,22 @@ void fn_800289D0(unsigned long arg) {
     unsigned char ret;
     void* sub;
 
-    work = ((SWork**)lbl_802EF4C8)[0];
-    lbl_80330708[0x51D] = 0;
-    fn_8001FC34(&lbl_802CA518);
+    work = ((SWork**)BMapMenuState)[0];
+    BMapState[0x51D] = 0;
+    fn_8001FC34(&MapGrid);
     fn_800F0B18();
     sub = HasSkill(&work->pad00[0x1BC], 4);
     e = work->field19E;
     f = work->field19F;
-    ret = fn_8001FB04(&lbl_802CA518, &e, &f, sub, 0);
+    ret = fn_8001FB04(&MapGrid, &e, &f, sub, 0);
     switch (ret) {
     case 1:
-        fn_8014CBD8(&lbl_80330708, e, f);
-        lbl_802EF4C8[8] = 0x24;
+        fn_8014CBD8(&BMapState, e, f);
+        BMapMenuState[8] = 0x24;
         break;
     case 2:
-        fn_8014CBD8(&lbl_80330708, e, f);
-        lbl_802EF4C8[8] = 0x2D;
+        fn_8014CBD8(&BMapState, e, f);
+        BMapMenuState[8] = 0x2D;
         break;
     }
     fn_80183F30(work, arg);
@@ -129,7 +129,7 @@ unsigned long fn_80029848(unsigned long* arg) {
 }
 
 void fn_80028B4C(unsigned long arg) {
-    if (lbl_802EF4C8[8] == 0x35) {
+    if (BMapMenuState[8] == 0x35) {
         fn_8018DC18();
         DestroyProcInstance(arg);
     }
@@ -143,11 +143,11 @@ extern void fn_800AA4F8();
 void fn_80028B94(unsigned long arg) {
     SWork* work;
 
-    switch (lbl_802EF4C8[8]) {
+    switch (BMapMenuState[8]) {
     case 7:
-        work = ((SWork**)lbl_802EF4C8)[0];
+        work = ((SWork**)BMapMenuState)[0];
         if (work->field190->field8 != 0) {
-            lbl_802EF4C8[8] = 1;
+            BMapMenuState[8] = 1;
             goto rest;
         }
         /* fall through */
@@ -159,11 +159,11 @@ void fn_80028B94(unsigned long arg) {
         break;
     default:
     rest:
-        if (fn_800281F4(lbl_802EF4C8) != 0) {
-            fn_800281D8(lbl_802EF4C8);
-            work = ((SWork**)lbl_802EF4C8)[0];
+        if (fn_800281F4(BMapMenuState) != 0) {
+            fn_800281D8(BMapMenuState);
+            work = ((SWork**)BMapMenuState)[0];
             fn_800AA4F8(work);
-            fn_800F0C30(work->field19E, work->field19F, lbl_802EF4C8[0x11]);
+            fn_800F0C30(work->field19E, work->field19F, BMapMenuState[0x11]);
             ProcJumpToLabel(arg, 3);
         }
         break;
@@ -190,17 +190,17 @@ typedef struct S297C0 {
 } S297C0;
 
 void fn_80028C90(unsigned long arg) {
-    SWork* work = ((SWork**)lbl_802EF4C8)[0];
+    SWork* work = ((SWork**)BMapMenuState)[0];
 
     work->field1A0 |= 1;
-    if ((unsigned char)((lbl_80330708[0x9E] >> 5) & 1) != 1 && fn_800AA5F0(0) == 0) {
+    if ((unsigned char)((BMapState[0x9E] >> 5) & 1) != 1 && fn_800AA5F0(0) == 0) {
         fn_8018DC18();
         DestroyProcInstance(arg);
     }
 }
 
 void fn_80028D04(unsigned long arg) {
-    int state = lbl_802EF4C8[8];
+    int state = BMapMenuState[8];
 
     switch (state) {
     case 0x32:
@@ -210,22 +210,22 @@ void fn_80028D04(unsigned long arg) {
     default:
         break;
     }
-    fn_80027038(lbl_802EF4C8);
-    fn_80027F98(lbl_802EF4C8, 1);
-    fn_8014CBD8(&lbl_80330708, (signed char)lbl_802EF4C8[0xD],
-                (signed char)lbl_802EF4C8[0xE]);
+    fn_80027038(BMapMenuState);
+    fn_80027F98(BMapMenuState, 1);
+    fn_8014CBD8(&BMapState, (signed char)BMapMenuState[0xD],
+                (signed char)BMapMenuState[0xE]);
 }
 
 void fn_80028EC8(unsigned long arg) {
-    if (lbl_802EF4C8[8] != 0x24 && lbl_802EF4C8[8] != 0x2D) {
+    if (BMapMenuState[8] != 0x24 && BMapMenuState[8] != 0x2D) {
         StartSoundEffect(lbl_80269070_audio + 0xF0, 0x64);
         fn_800725F8(arg);
     }
 }
 
 void fn_80028F28(void) {
-    fn_800280C8(lbl_802EF4C8, lbl_80330708_f[0x149], lbl_80330708_f[0x14A]);
-    fn_8014CBD8(&lbl_80330708, (signed char)lbl_80330708_f[0x149],
+    fn_800280C8(BMapMenuState, lbl_80330708_f[0x149], lbl_80330708_f[0x14A]);
+    fn_8014CBD8(&BMapState, (signed char)lbl_80330708_f[0x149],
                 (signed char)lbl_80330708_f[0x14A]);
 }
 
@@ -256,20 +256,20 @@ extern unsigned char lbl_802EF4E0[];
 
 void fn_800294E8(void) {
     if (fn_800AA794() != 0) {
-        lbl_80330708[0x51D] = 0xB;
+        BMapState[0x51D] = 0xB;
     } else {
-        lbl_80330708[0x51D] = 9;
+        BMapState[0x51D] = 9;
     }
-    if ((signed char)lbl_802EF4C8[0x12] != 0) {
-        switch (lbl_80330708[0x51D]) {
+    if ((signed char)BMapMenuState[0x12] != 0) {
+        switch (BMapState[0x51D]) {
         case 9:
-            lbl_80330708[0x51D] = 0xC;
+            BMapState[0x51D] = 0xC;
             break;
         case 0xA:
-            lbl_80330708[0x51D] = 0xD;
+            BMapState[0x51D] = 0xD;
             break;
         case 0xB:
-            lbl_80330708[0x51D] = 0xE;
+            BMapState[0x51D] = 0xE;
             break;
         default:
             break;
@@ -314,8 +314,8 @@ void fn_8002CB50(void* arg0, SWork* arg1) {
 }
 
 void fn_8002CBDC(void* arg0, unsigned char arg1, unsigned char arg2) {
-    if (lbl_802CA518[(signed char)arg1 + ((signed char)arg2 << 6) + 0xD] == 0 &&
-        (short)fn_8002134C(lbl_802CA518) <= 0x7530) {
+    if (MapGrid[(signed char)arg1 + ((signed char)arg2 << 6) + 0xD] == 0 &&
+        (short)fn_8002134C(MapGrid) <= 0x7530) {
         fn_8002F6E8(&lbl_802EF4E0, arg1, arg2, 0, 0);
     }
 }
@@ -352,8 +352,8 @@ extern unsigned char fn_801044FC(void* arg);
 extern signed char CalculateMaxHp(SWork* arg);
 
 void fn_8002CD70(void* arg0, SWork* arg1) {
-    ((SWork**)lbl_802EF4C8)[1] = arg1;
-    if (fn_800BF1E8(lbl_802EF4C8) != 0) {
+    ((SWork**)BMapMenuState)[1] = arg1;
+    if (fn_800BF1E8(BMapMenuState) != 0) {
         fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
                     ((unsigned char*)arg1)[0x19F],
                     ((unsigned char*)arg1)[0x198], 0);

@@ -19,7 +19,7 @@ extern void DrawText(...);
 extern void fn_800EB884(...);
 extern unsigned char lbl_8026E470[];
 extern unsigned char lbl_802832E0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80369B88;
 extern int lbl_80369B8C;
 extern int lbl_80369B90;
@@ -123,8 +123,8 @@ asm void fn_800A9728(...) {
     li r4, 0x13
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0xa6(r3)
     cmpwi r0, 0x2
     beq LA98CC

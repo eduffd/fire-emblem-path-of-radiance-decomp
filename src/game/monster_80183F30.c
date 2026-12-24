@@ -39,7 +39,7 @@ extern unsigned char lbl_80295AC0[];
 extern unsigned char lbl_80295AE8[];
 extern unsigned char lbl_80295B64[];
 extern unsigned char lbl_80295BC0[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern float lbl_8036ACD8;
 extern float lbl_8036ACE8;
 extern float lbl_8036ACEC;
@@ -48,13 +48,13 @@ extern float lbl_8036ACF4;asm void fn_80183F30(...) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x64(r1)
     stw r31, 0x5c(r1)
     stw r30, 0x58(r1)
     stw r29, 0x54(r1)
     mr r29, r3
-    addi r3, r5, lbl_802CA518@l
+    addi r3, r5, MapGrid@l
     stw r28, 0x50(r1)
     mr r28, r4
     bl fn_8001FC34

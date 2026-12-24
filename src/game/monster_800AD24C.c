@@ -16,11 +16,11 @@ extern void fn_801A4BE0(...);
 extern unsigned char lbl_8026E988[];
 extern unsigned char lbl_8028D064[];
 extern unsigned char lbl_8028D110[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char UnitTable[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapState[];
+extern unsigned char BattleAnimState[];
 extern double lbl_80369C60;
 
 asm void fn_800AD310(...) {
@@ -71,9 +71,9 @@ asm void fn_800AD310(...) {
     clrlwi. r3, r29, 24
     beq LAD3D8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LAD3DC
     LAD3D8:
@@ -208,8 +208,8 @@ asm void fn_800AD554(...) {
     b LAD634
     LAD5B0:
     cmpwi r4, 0xc
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     blt LAD5C8
     li r4, 0x0
     b LAD5D4
@@ -236,15 +236,15 @@ asm void fn_800AD554(...) {
     bge LAD610
     b LAD634
     LAD610:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     mr r4, r30
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_8002629C
     b LAD634
     LAD624:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     mr r4, r30
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_800264BC
     LAD634:
     lwz r0, 0x14(r1)
@@ -274,9 +274,9 @@ asm void fn_800AD678(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     ori r0, r0, 0x1
     stw r0, 0xcac(r3)
@@ -302,9 +302,9 @@ asm void fn_800AD6AC(...) {
     bl ProcJumpToLabel
     b LAD6F0
     LAD6DC:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lbz r5, 0x3a(r6)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     li r7, 0x1
     bl fn_80034A8C
     LAD6F0:
@@ -322,9 +322,9 @@ asm void fn_800AD700(...) {
     lfd f2, lbl_80369C60(r0)
     stw r0, 0x24(r1)
     lwz r5, 0x30(r3)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r4, 0x8(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lbz r0, 0x19f(r5)
     lbz r5, 0x19e(r5)
     extsb r0, r0

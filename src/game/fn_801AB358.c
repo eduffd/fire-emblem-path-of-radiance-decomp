@@ -30,10 +30,10 @@ struct G {
     unsigned char bA5;
 };
 
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 void fn_801AB358(void* self) {
-    struct G* g = (struct G*)lbl_80330708;
+    struct G* g = (struct G*)BMapState;
 
     *(unsigned short*)((char*)self + 0x5c) = 0;
     *(unsigned char*)((char*)self + 0x5e) = g->q9c67;

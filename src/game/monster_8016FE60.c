@@ -18,7 +18,7 @@ extern void fn_80184C7C(...);
 
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294B10[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
 
 asm void fn_8016FE60(...) {
@@ -54,8 +54,8 @@ asm void fn_8016FE60(...) {
     addi r4, r4, 0x1fd
     bl SetObjectText
 L6FED8:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     cmplwi r3, 0x0
     beq L6FEFC
@@ -85,13 +85,13 @@ asm void fn_8016FF34(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x24(r1)
     stmw r27, 0xc(r1)
     mr r27, r3
     li r29, 0x0
     lwz r30, 0x4c(r3)
-    lwz r31, lbl_802EF4C8@l(r4)
+    lwz r31, BMapMenuState@l(r4)
     b L6FFDC
 L6FF5C:
     mr r3, r31
@@ -137,9 +137,9 @@ L6FFE8:
     mr r3, r30
     li r4, 0x0
     bl fn_80164E78
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     sth r3, 0x4c(r30)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     li r0, 0x0
     lis r3, lbl_80294B10@ha
     stw r0, 0x4(r5)

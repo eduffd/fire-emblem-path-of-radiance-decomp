@@ -6,7 +6,7 @@ extern void GetItemSlot(...);
 extern void fn_8003CFF0(...);
 extern void fn_800BE968(...);
 extern void HasSkill(...);
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern char lbl_802EF4E0[];
 
 asm void fn_8002CFB0(...) {
@@ -278,10 +278,10 @@ asm void fn_8002D33C(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r0, 0x14(r1)
     extsb r0, r5
-    addi r6, r3, lbl_802CA518@l
+    addi r6, r3, MapGrid@l
     extsb r3, r4
     add r3, r6, r3
     slwi r0, r0, 6

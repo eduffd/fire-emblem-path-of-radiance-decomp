@@ -2,7 +2,7 @@ extern void ResolveMessageText(void*);
 extern void fn_800919D8(void);
 extern void StartSoundEffect(void*, int);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_8026C0B8[];
 
 void fn_800752F4(void) {
@@ -14,7 +14,7 @@ void fn_80075320(void) {
 }
 
 int fn_8007534C(void) {
-    lbl_802EF4C8[8] = 0;
+    BMapMenuState[8] = 0;
     return 9;
 }
 
@@ -27,7 +27,7 @@ void fn_80075390(void) {
 }
 
 int fn_800753BC(void) {
-    lbl_802EF4C8[8] = 0;
+    BMapMenuState[8] = 0;
     return 9;
 }
 
@@ -40,7 +40,7 @@ void fn_80075400(void) {
 }
 
 int fn_8007542C(void) {
-    lbl_802EF4C8[8] = 0;
+    BMapMenuState[8] = 0;
     return 9;
 }
 
@@ -53,7 +53,7 @@ void fn_80075470(void) {
 }
 
 int fn_8007549C(void) {
-    lbl_802EF4C8[8] = 0;
+    BMapMenuState[8] = 0;
     return 9;
 }
 
@@ -78,7 +78,7 @@ int fn_8007551C(void) {
 }
 
 int fn_80075524(void) {
-    lbl_802EF4C8[8] = 0;
+    BMapMenuState[8] = 0;
     return 9;
 }
 

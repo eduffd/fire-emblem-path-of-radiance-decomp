@@ -16,7 +16,7 @@ typedef struct Entry {
     signed char field19f;
     unsigned char pad3[0x280 - 0x1A0];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 
 static inline unsigned char* initp(void) {
     unsigned int q = (unsigned int)fn_80127C48();
@@ -38,9 +38,9 @@ int fn_801A06EC(int arg0, int arg1, int arg2) {
     unsigned char* p;
 
     idx = (unsigned char)arg0;
-    entryA = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+    entryA = idx != 0 ? &UnitTable[idx - 1] : 0;
     idx = (unsigned char)arg1;
-    entryB = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+    entryB = idx != 0 ? &UnitTable[idx - 1] : 0;
     if (entryA == 0 || entryA->field188 == 0) {
         return 0;
     }

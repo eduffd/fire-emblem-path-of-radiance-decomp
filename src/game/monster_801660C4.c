@@ -86,8 +86,8 @@ extern unsigned char lbl_8028DED0[];
 extern unsigned char lbl_80293CD0[];
 extern unsigned char lbl_80293D20[];
 extern unsigned char lbl_80293D40[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char BMapState[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367240;
 extern int lbl_803680E8;
 extern int lbl_80368DC4;
@@ -189,8 +189,8 @@ asm void fn_8016614C(...) {
     bne L80166174
     li r4, 0x2
     L80166174:
-    lis r5, lbl_80330708@ha
-    addi r5, r5, lbl_80330708@l
+    lis r5, BMapState@ha
+    addi r5, r5, BMapState@l
     lbz r0, 0xa6(r5)
     cmplwi r0, 0x1
     bne L801661A4
@@ -217,8 +217,8 @@ asm void fn_8016614C(...) {
 
 asm void fn_801661CC(...) {
     nofralloc
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r4, r4, BMapState@l
     lbz r0, 0xa6(r4)
     cmpwi r0, 0x2
     beq L80166210
@@ -903,21 +903,21 @@ asm void fn_80166AE8(...) {
     mr r4, r28
     addi r3, r3, lbl_80293D20@l
     bl CreateProcInstance
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     li r5, 0x124
     bl memset
     lis r5, 0x4330
     xoris r6, r29, 0x8000
     xoris r0, r30, 0x8000
     stw r6, 0xc(r1)
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     lis r3, lbl_80277A20@ha
     stw r5, 0x8(r1)
     addi r3, r3, lbl_80277A20@l
     lfd f5, lbl_8036A930(r0)
-    addi r4, r4, lbl_80330D68@l
+    addi r4, r4, HelpWindowState@l
     lfd f1, 0x8(r1)
     addi r3, r3, 0x42
     lfs f0, lbl_8036A92C(r0)
@@ -950,10 +950,10 @@ asm void fn_80166AE8(...) {
     xoris r3, r29, 0x8000
     stw r3, 0x2c(r1)
     xoris r0, r30, 0x8000
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lfd f2, lbl_8036A930(r0)
     stw r5, 0x28(r1)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     mr r4, r31
     lfd f0, 0x28(r1)
     stw r0, 0x34(r1)
@@ -963,9 +963,9 @@ asm void fn_80166AE8(...) {
     fsubs f2, f0, f2
     bl fn_80167190
     L80166C70:
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     li r5, 0x1
     lwz r3, 0x0(r4)
     sth r5, 0xd8(r4)
@@ -997,8 +997,8 @@ asm void fn_80166CB0(...) {
     and r3, r4, r3
     and. r0, r3, r0
     beq L80166D78
-    lis r3, lbl_80330D68@ha
-    addi r6, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r6, r3, HelpWindowState@l
     lwz r5, 0x0(r6)
     clrlwi. r0, r5, 31
     bne L80166D70
@@ -1580,9 +1580,9 @@ asm void fn_8016746C(...) {
     mr r4, r30
     addi r3, r3, lbl_80293D20@l
     bl CreateProcInstance
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     li r5, 0x124
     bl memset
     stfs f30, 0xdc(r29)
@@ -1660,9 +1660,9 @@ asm void fn_8016758C(...) {
     mr r4, r30
     addi r3, r3, lbl_80293D20@l
     bl CreateProcInstance
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     li r5, 0x124
     bl memset
     stfs f30, 0xdc(r29)
@@ -1734,9 +1734,9 @@ asm void fn_801676AC(...) {
     lwz r0, 0xcc(r31)
     cmpwi r0, 0x0
     bgt L8016774C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     li r5, 0x124
     bl memset
     mr r3, r27

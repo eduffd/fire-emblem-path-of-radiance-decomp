@@ -10,7 +10,7 @@ extern void ResolveMessageText(void*);
 extern void fn_801AA120(void*);
 
 extern char lbl_8026BE40[];
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern unsigned char lbl_80286EF0[0x50];
 extern char lbl_80367390[8];
 extern unsigned char lbl_80331FB8[0x48];
@@ -40,8 +40,8 @@ void* fn_800733FC(void) {
 
 int fn_8007340C(int arg0, void* arg1) {
     void* v = *(void**)((char*)fn_800241C8(arg1) + 0x18);
-    lbl_802EF4C8[8] = 0;
-    fn_8018DC18(lbl_802EF4C8);
+    BMapMenuState[8] = 0;
+    fn_8018DC18(BMapMenuState);
     BuildMenuItems(&lbl_80367390, v, 0);
     return 5;
 }
@@ -73,7 +73,7 @@ void fn_80073518(void) {
 }
 
 int fn_80073544(void) {
-    lbl_802EF4C8[8] = 0x35;
+    BMapMenuState[8] = 0x35;
     return 5;
 }
 

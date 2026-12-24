@@ -92,7 +92,7 @@ extern float lbl_8036A888;
 extern float lbl_8036A88C;
 
 extern unsigned char lbl_80330CE8[];
-extern unsigned char lbl_80330D18[];
+extern unsigned char MonsterTexObj[];
 extern unsigned char lbl_80330D38[];
 extern unsigned char lbl_80330D48[];
 extern unsigned char lbl_80330D58[];
@@ -145,9 +145,9 @@ asm void fn_8015BAA8(...) {
     lfs f1, lbl_8036A888(r0)
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x98
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367ED0(r0)
@@ -162,9 +162,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r16
     beq L8015BC5C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -209,9 +209,9 @@ asm void fn_8015BAA8(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015BC5C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9e
     bl GXInitTexObjFromEntry
     la r25, lbl_80367F00
@@ -230,9 +230,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r17
     beq L8015BD64
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -276,9 +276,9 @@ asm void fn_8015BAA8(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015BD64:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x97
     bl GXInitTexObjFromEntry
     la r23, lbl_80367EC8
@@ -296,9 +296,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r18
     beq L8015BE68
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -342,9 +342,9 @@ asm void fn_8015BAA8(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015BE68:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9d
     bl GXInitTexObjFromEntry
     lha r5, 0x2(r24)
@@ -364,9 +364,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r22
     beq L8015BF70
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -409,9 +409,9 @@ asm void fn_8015BAA8(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015BF70:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9b
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367ED0(r0)
@@ -431,9 +431,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r18
     beq L8015C0DC
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -501,9 +501,9 @@ asm void fn_8015BAA8(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015C0DC:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9c
     bl GXInitTexObjFromEntry
     la r18, lbl_80367EF0
@@ -524,9 +524,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r16
     beq L8015C244
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -592,9 +592,9 @@ asm void fn_8015BAA8(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015C244:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x99
     bl GXInitTexObjFromEntry
     la r19, lbl_80367ED8
@@ -614,9 +614,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r17
     beq L8015C3B0
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -684,9 +684,9 @@ asm void fn_8015BAA8(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015C3B0:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9a
     bl GXInitTexObjFromEntry
     la r19, lbl_80367EE0
@@ -708,9 +708,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r17
     beq L8015C51C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -776,9 +776,9 @@ asm void fn_8015BAA8(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015C51C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9f
     bl GXInitTexObjFromEntry
     extsh. r16, r24
@@ -787,9 +787,9 @@ asm void fn_8015BAA8(...) {
     extsh. r0, r15
     beq L8015C654
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -913,9 +913,9 @@ asm void fn_8015C674(...) {
     lfs f1, lbl_8036A888(r0)
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x8f
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367E88(r0)
@@ -930,9 +930,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r16
     beq L8015C828
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -977,9 +977,9 @@ asm void fn_8015C674(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015C828:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x95
     bl GXInitTexObjFromEntry
     la r25, lbl_80367EB8
@@ -998,9 +998,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r17
     beq L8015C930
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1044,9 +1044,9 @@ asm void fn_8015C674(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015C930:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x8e
     bl GXInitTexObjFromEntry
     la r23, lbl_80367E80
@@ -1064,9 +1064,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r18
     beq L8015CA34
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1110,9 +1110,9 @@ asm void fn_8015C674(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015CA34:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x94
     bl GXInitTexObjFromEntry
     lha r5, 0x2(r24)
@@ -1132,9 +1132,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r22
     beq L8015CB3C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1177,9 +1177,9 @@ asm void fn_8015C674(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015CB3C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x92
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367E88(r0)
@@ -1199,9 +1199,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r18
     beq L8015CCA8
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1269,9 +1269,9 @@ asm void fn_8015C674(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015CCA8:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x93
     bl GXInitTexObjFromEntry
     la r18, lbl_80367EA8
@@ -1292,9 +1292,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r16
     beq L8015CE10
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1360,9 +1360,9 @@ asm void fn_8015C674(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015CE10:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x90
     bl GXInitTexObjFromEntry
     la r19, lbl_80367E90
@@ -1382,9 +1382,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r17
     beq L8015CF7C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1452,9 +1452,9 @@ asm void fn_8015C674(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015CF7C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x91
     bl GXInitTexObjFromEntry
     la r19, lbl_80367E98
@@ -1476,9 +1476,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r17
     beq L8015D0E8
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1544,9 +1544,9 @@ asm void fn_8015C674(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015D0E8:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x96
     bl GXInitTexObjFromEntry
     extsh. r16, r24
@@ -1555,9 +1555,9 @@ asm void fn_8015C674(...) {
     extsh. r0, r15
     beq L8015D220
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r31, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1682,9 +1682,9 @@ asm void fn_8015D240(...) {
     lfs f1, lbl_8036A888(r0)
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x78
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367E40(r0)
@@ -1699,9 +1699,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r19
     beq L8015D3F8
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1746,9 +1746,9 @@ asm void fn_8015D240(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015D3F8:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7e
     bl GXInitTexObjFromEntry
     la r30, lbl_80367E70
@@ -1767,9 +1767,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r25
     beq L8015D500
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1813,9 +1813,9 @@ asm void fn_8015D240(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015D500:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x77
     bl GXInitTexObjFromEntry
     la r19, lbl_80367E38
@@ -1833,9 +1833,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r25
     beq L8015D604
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1879,9 +1879,9 @@ asm void fn_8015D240(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015D604:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7d
     bl GXInitTexObjFromEntry
     lha r5, 0x2(r18)
@@ -1901,9 +1901,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r31
     beq L8015D70C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -1946,9 +1946,9 @@ asm void fn_8015D240(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015D70C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7b
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367E40(r0)
@@ -1968,9 +1968,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r26
     beq L8015D874
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -2037,9 +2037,9 @@ asm void fn_8015D240(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015D874:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7c
     bl GXInitTexObjFromEntry
     la r26, lbl_80367E60
@@ -2060,9 +2060,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r19
     beq L8015D9DC
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -2128,9 +2128,9 @@ asm void fn_8015D240(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015D9DC:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x79
     bl GXInitTexObjFromEntry
     lha r0, 0x54(r1)
@@ -2151,9 +2151,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r18
     beq L8015DB48
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -2220,9 +2220,9 @@ asm void fn_8015D240(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015DB48:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7a
     bl GXInitTexObjFromEntry
     la r18, lbl_80367E50
@@ -2244,9 +2244,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r15
     beq L8015DCB4
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -2312,9 +2312,9 @@ asm void fn_8015D240(...) {
     bl fn_80007358
     bl Prim2DIncrementPrimCount
     L8015DCB4:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7f
     bl GXInitTexObjFromEntry
     extsh. r15, r14
@@ -2323,9 +2323,9 @@ asm void fn_8015D240(...) {
     extsh. r0, r14
     beq L8015DDEC
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r17, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3115,9 +3115,9 @@ asm void fn_8015E848(...) {
     sth r0, 0x4e(r1)
     bl fn_80009E44
     mr r0, r3
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     stw r0, 0x48(r1)
     li r5, 0x36
     bl GXInitTexObjFromEntry
@@ -3133,9 +3133,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r20
     beq L8015E9FC
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3180,9 +3180,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015E9FC:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x3c
     bl GXInitTexObjFromEntry
     la r30, lbl_80367CE0
@@ -3201,9 +3201,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r26
     beq L8015EB04
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3247,9 +3247,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015EB04:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x35
     bl GXInitTexObjFromEntry
     la r20, lbl_80367CA8
@@ -3267,9 +3267,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r26
     beq L8015EC08
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3313,9 +3313,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015EC08:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x3b
     bl GXInitTexObjFromEntry
     lha r5, 0x2(r19)
@@ -3335,9 +3335,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r31
     beq L8015ED10
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3380,9 +3380,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015ED10:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x39
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367CB0(r0)
@@ -3402,9 +3402,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r19
     beq L8015EE1C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3448,9 +3448,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015EE1C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x3a
     bl GXInitTexObjFromEntry
     la r27, lbl_80367CD0
@@ -3471,9 +3471,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r20
     beq L8015EF28
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3516,9 +3516,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015EF28:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x37
     bl GXInitTexObjFromEntry
     lha r3, 0x4e(r1)
@@ -3540,9 +3540,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r19
     beq L8015F040
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -3587,9 +3587,9 @@ asm void fn_8015E848(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015F040:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x38
     bl GXInitTexObjFromEntry
     la r3, lbl_80367CC0
@@ -3611,9 +3611,9 @@ asm void fn_8015E848(...) {
     extsh. r0, r20
     beq L8015F154
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r18, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4430,9 +4430,9 @@ asm void fn_8015FC7C(...) {
     addi r3, r1, 0x14
     bl fn_80009E44
     mr r0, r3
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     stw r0, 0x58(r1)
     li r5, 0x4
     bl GXInitTexObjFromEntry
@@ -4448,9 +4448,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r16
     beq L8015FE28
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4495,9 +4495,9 @@ asm void fn_8015FC7C(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015FE28:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x9
     bl GXInitTexObjFromEntry
     la r21, lbl_80367C60
@@ -4516,9 +4516,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r17
     beq L8015FF30
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4562,9 +4562,9 @@ asm void fn_8015FC7C(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8015FF30:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x3
     bl GXInitTexObjFromEntry
     la r26, lbl_80367C30
@@ -4582,9 +4582,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r22
     beq L80160034
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4628,9 +4628,9 @@ asm void fn_8015FC7C(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80160034:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x8
     bl GXInitTexObjFromEntry
     lha r5, 0x2(r25)
@@ -4650,9 +4650,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r22
     beq L8016013C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4695,9 +4695,9 @@ asm void fn_8015FC7C(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L8016013C:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x7
     bl GXInitTexObjFromEntry
     lha r3, lbl_80367C38(r0)
@@ -4717,9 +4717,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r16
     beq L80160248
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4780,9 +4780,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r17
     beq L80160340
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4826,9 +4826,9 @@ asm void fn_8015FC7C(...) {
     bl fn_800076CC
     bl Prim2DIncrementPrimCount
     L80160340:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x5
     bl GXInitTexObjFromEntry
     la r3, lbl_80367C40
@@ -4848,9 +4848,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r15
     beq L80160454
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4896,9 +4896,9 @@ asm void fn_8015FC7C(...) {
     bl Prim2DSetQuadOffset
     bl Prim2DIncrementPrimCount
     L80160454:
-    lis r4, lbl_80330D18@ha
+    lis r4, MonsterTexObj@ha
     lwz r3, lbl_803680C8(r0)
-    addi r4, r4, lbl_80330D18@l
+    addi r4, r4, MonsterTexObj@l
     li r5, 0x6
     bl GXInitTexObjFromEntry
     la r3, lbl_80367C48
@@ -4921,9 +4921,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r15
     beq L8016056C
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -4971,9 +4971,9 @@ asm void fn_8015FC7C(...) {
     lfs f1, lbl_8036A888(r0)
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     addi r0, r28, 0x1
-    addi r4, r3, lbl_80330D18@l
+    addi r4, r3, MonsterTexObj@l
     lwz r3, lbl_803680C8(r0)
     extsh r14, r0
     li r5, 0xa7
@@ -4994,9 +4994,9 @@ asm void fn_8015FC7C(...) {
     extsh. r0, r15
     beq L801606EC
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r24, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -5597,10 +5597,10 @@ asm void fn_80160F00(...) {
     stmw r26, 0x38(r1)
     mr r28, r5
     mr r26, r3
-    lis r5, lbl_80330D18@ha
+    lis r5, MonsterTexObj@ha
     clrlwi. r0, r28, 24
     mr r27, r4
-    addi r0, r5, lbl_80330D18@l
+    addi r0, r5, MonsterTexObj@l
     mr r29, r6
     li r5, 0x15
     mr r4, r0
@@ -5641,9 +5641,9 @@ asm void fn_80160F00(...) {
     extsh. r0, r31
     beq L80161094
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r29, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -6186,9 +6186,9 @@ asm void fn_80161778(...) {
     extsh. r0, r31
     beq L801618A4
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r26, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
@@ -6311,9 +6311,9 @@ asm void fn_80161778(...) {
     extsh. r0, r30
     beq L80161A94
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r26, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup

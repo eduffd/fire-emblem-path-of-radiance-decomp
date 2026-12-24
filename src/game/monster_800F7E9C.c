@@ -3,16 +3,16 @@ extern void fn_800F773C(...);
 extern void fn_800F7A60(...);
 extern void fn_800FE84C(...);
 
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 asm void fn_800F7F00(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x34(r1)
     stmw r22, 0x8(r1)
-    addi r30, r5, lbl_802CA518@l
+    addi r30, r5, MapGrid@l
     mr r23, r3
     mr r24, r4
     lis r27, 0x8000
@@ -107,10 +107,10 @@ asm void fn_800F805C(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x34(r1)
     stmw r22, 0x8(r1)
-    addi r30, r5, lbl_802CA518@l
+    addi r30, r5, MapGrid@l
     mr r23, r3
     mr r24, r4
     lis r27, 0x8000
@@ -205,10 +205,10 @@ asm void fn_800F81B8(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x34(r1)
     stmw r22, 0x8(r1)
-    addi r31, r5, lbl_802CA518@l
+    addi r31, r5, MapGrid@l
     mr r24, r3
     mr r25, r4
     lis r28, 0x8000

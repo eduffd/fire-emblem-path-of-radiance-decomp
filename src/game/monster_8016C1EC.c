@@ -75,9 +75,9 @@ extern void strcpy(...);
 
 extern unsigned char lbl_80277E60[];
 extern unsigned char lbl_80277EA0[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 extern int lbl_8036A9E8;
 extern int lbl_8036A9EC;
 extern int lbl_8036A9F0;
@@ -173,15 +173,15 @@ asm void fn_8016C1EC(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     bl fn_8014D8FC
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lwz r4, lbl_8036AA2C(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lwz r0, lbl_8036AA30(r0)
     lbz r5, 0x10(r3)
     stw r4, 0x8(r1)
@@ -489,9 +489,9 @@ asm void fn_8016C3C8(...) {
     clrlwi. r3, r28, 24
     beq L8016C694
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b L8016C698
     L8016C694:
@@ -512,10 +512,10 @@ asm void fn_8016C3C8(...) {
     mr r29, r3
     andi. r0, r0, 0xd8
     bne L8016CB0C
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x19e(r31)
     lbz r5, 0x19f(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_8001F4CC
     clrlwi. r0, r3, 24
     beq L8016CB0C
@@ -1622,9 +1622,9 @@ asm void fn_8016D5A8(...) {
     li r4, 0x13
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA68
     mr r4, r3
     addi r3, r1, 0x24c
@@ -1699,9 +1699,9 @@ asm void fn_8016D5A8(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     L8016D7FC:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA68
     mr r4, r3
     addi r3, r1, 0x18c
@@ -1776,9 +1776,9 @@ asm void fn_8016D5A8(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     L8016D91C:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA20
     mr r4, r3
     addi r3, r1, 0xcc
@@ -1853,9 +1853,9 @@ asm void fn_8016D5A8(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     L8016DA3C:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA20
     mr r4, r3
     addi r3, r1, 0xc
@@ -2030,9 +2030,9 @@ asm void fn_8016DBA4(...) {
     clrlwi. r3, r26, 24
     beq L8016DCEC
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r29, r0, r4
     b L8016DCF0
     L8016DCEC:
@@ -2403,8 +2403,8 @@ asm void fn_8016E1B4(...) {
     lbz r3, 0x58(r30)
     bl Prim2DSetAlphaScale
     bl Prim2DEndStateSetup
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8FC
     mr r31, r3
     li r3, 0x1
@@ -2523,9 +2523,9 @@ asm void fn_8016E1B4(...) {
     li r7, 0x0
     creqv 6, 6, 6
     bl DrawFormattedText
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lis r4, lbl_80277EA0@ha
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lfs f1, lbl_8036AAB4(r0)
     addi r4, r4, lbl_80277EA0@l
     lfs f2, lbl_8036AA34(r0)
@@ -2538,9 +2538,9 @@ asm void fn_8016E1B4(...) {
     li r7, 0x0
     creqv 6, 6, 6
     bl DrawFormattedText
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lis r4, lbl_80277EA0@ha
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lfs f1, lbl_8036AAB4(r0)
     addi r4, r4, lbl_80277EA0@l
     lfs f2, lbl_8036AA34(r0)

@@ -84,7 +84,7 @@ extern char lbl_802704F8[];
 extern unsigned char lbl_80284668[];
 extern unsigned char lbl_8028DA48[];
 extern unsigned char lbl_8028DA70[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern float lbl_80369DC8;
 extern float lbl_80369DD0;
 extern float lbl_80369E20;
@@ -1174,8 +1174,8 @@ asm void fn_800D38BC(...) {
     stb r0, 0x278(r31)
     b Ld45f0
     Ld45dc:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     extrwi r0, r0, 1, 1
     stb r0, 0x278(r31)
@@ -1188,8 +1188,8 @@ asm void fn_800D38BC(...) {
     stw r0, 0x228(r31)
     b Ld461c
     Ld460c:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xca8(r3)
     stw r0, 0x228(r31)
     Ld461c:
@@ -1226,8 +1226,8 @@ asm void fn_800D38BC(...) {
     bl GetStringData
     b Ld46a8
     Ld469c:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r3, 0xcb0(r3)
     Ld46a8:
     mr r4, r3
@@ -1302,8 +1302,8 @@ asm void fn_800D38BC(...) {
     bl fn_800056CC
     bl OSGetTime
     lbz r0, lbl_80367878(r0)
-    lis r5, lbl_80330EAC@ha
-    addi r5, r5, lbl_80330EAC@l
+    lis r5, BattleAnimState@ha
+    addi r5, r5, BattleAnimState@l
     mr r24, r4
     cmplwi r0, 0x0
     mr r23, r3
@@ -1321,8 +1321,8 @@ asm void fn_800D38BC(...) {
     addi r5, r5, 0x633
     bl fn_800CCEBC
     lbz r0, lbl_80367878(r0)
-    lis r4, lbl_80330EAC@ha
-    addi r4, r4, lbl_80330EAC@l
+    lis r4, BattleAnimState@ha
+    addi r4, r4, BattleAnimState@l
     mr r28, r3
     cmplwi r0, 0x0
     addi r25, r4, 0x56c
@@ -1339,8 +1339,8 @@ asm void fn_800D38BC(...) {
     addi r5, r5, 0x63b
     bl fn_800CCEBC
     lbz r0, lbl_80367878(r0)
-    lis r4, lbl_80330EAC@ha
-    addi r4, r4, lbl_80330EAC@l
+    lis r4, BattleAnimState@ha
+    addi r4, r4, BattleAnimState@l
     mr r29, r3
     cmplwi r0, 0x0
     addi r25, r4, 0x84c
@@ -1866,8 +1866,8 @@ asm void fn_800D38BC(...) {
     addi r3, r3, 0x1bc
     b Ld504c
     Ld503c:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r3, 0x188(r3)
     bl fn_800A8A88
     Ld504c:
@@ -1898,8 +1898,8 @@ asm void fn_800D38BC(...) {
     addi r3, r3, 0x1bc
     b Ld50c4
     Ld50b4:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r3, 0x468(r3)
     bl fn_800A8A88
     Ld50c4:
@@ -1930,8 +1930,8 @@ asm void fn_800D38BC(...) {
     stw r0, 0x1fc(r31)
     b Ld513c
     Ld512c:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addi r0, r3, 0x8a0
     stw r0, 0x1fc(r31)
     Ld513c:

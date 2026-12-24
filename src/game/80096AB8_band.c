@@ -3,7 +3,7 @@ extern void fn_8004FC70(void*, int);
 extern void fn_800340E4(void*);
 
 extern unsigned char lbl_803120C0[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern void* lbl_80367504;
 extern void* lbl_80367500;
 extern float lbl_803697BC;
@@ -36,7 +36,7 @@ int fn_80096B80(void) {
     int ret;
     unsigned char* p;
     ret = 0;
-    p = (unsigned char*)lbl_80330EAC + 0x8a0;
+    p = (unsigned char*)BattleAnimState + 0x8a0;
     save = *(short*)p;
     fn_800340E4(p);
     for (;;) {
@@ -58,7 +58,7 @@ done:
 
 int fn_80096C18(void) {
     void* p;
-    p = (*(int*)((char*)lbl_80330EAC + 0xcac) & 0x100)
+    p = (*(int*)((char*)BattleAnimState + 0xcac) & 0x100)
         ? (void*)((char*)lbl_803120C0 + 0x14)
         : (lbl_80367504 != 0 ? lbl_80367504 : lbl_80367500);
     if (p == 0) {

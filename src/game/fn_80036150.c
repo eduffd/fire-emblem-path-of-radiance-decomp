@@ -1,4 +1,4 @@
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 int fn_8003D13C(char*);
 void AppendAnimField(void*, int, char);
@@ -21,6 +21,6 @@ void fn_80036150(char* arg0) {
     }
     AppendAnimField(arg0 + 0x8a0, 0x28, v);
     *(char*)(arg0 + 0x2c9) = (char) v;
-    fn_8014C5F4(lbl_80330708, v);
+    fn_8014C5F4(BMapState, v);
     fn_800351FC(arg0, v, 0, arg0 + 0x8a0);
 }

@@ -41,9 +41,9 @@ extern unsigned char lbl_802913BC[];
 extern unsigned char lbl_802913E0[];
 extern unsigned char lbl_80291404[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
+extern unsigned char BattleAnimState[];
 extern int lbl_8036A4E0;
 extern int lbl_8036A4E4;
 extern float lbl_8036A500;
@@ -423,9 +423,9 @@ asm void fn_8012DFA8(...) {
     cmplwi r26, 0x0
     bne L2e468
     L2e4d4:
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lwz r29, 0x3c(r31)
-    addi r27, r3, lbl_80330EAC@l
+    addi r27, r3, BattleAnimState@l
     li r28, 0x0
     addi r30, r27, 0x28c
     b L2e5c8
@@ -884,8 +884,8 @@ asm void fn_8012DFA8(...) {
     blt L2eb58
     L2eb74:
     lwz r5, 0x38(r31)
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r4, r4, BMapState@l
     stw r3, 0x1c(r5)
     lbz r3, 0xaa(r4)
     rlwinm. r0, r3, 0, 24, 24
@@ -895,8 +895,8 @@ asm void fn_8012DFA8(...) {
     li r0, -0x1
     stb r0, 0x67(r31)
     L2eba0:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0xa9(r3)
     stb r0, 0x63(r31)
     L2ebb0:
@@ -912,8 +912,8 @@ asm void fn_8012DFA8(...) {
     mr r3, r31
     bl fn_801305F8
     L2ebd8:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r4, 0xb0(r3)
     cmplwi r4, 0x0
     bne L2ebf4
@@ -1126,9 +1126,9 @@ asm void fn_8012DFA8(...) {
     mr r4, r31
     addi r3, r3, fn_8012F360@l
     bl fn_80059208
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r3, 0x34(r31)
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     li r0, 0x80
     stb r0, 0x8(r3)
     L2eef0:

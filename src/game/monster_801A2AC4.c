@@ -15,8 +15,8 @@ extern void fn_801A7794(...);
 extern int lbl_80367289;
 extern unsigned char lbl_8027B368[];
 extern unsigned char lbl_80297118[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BattleAnimState[];
 
 asm void fn_801A2AC4(...) {
     nofralloc
@@ -117,28 +117,28 @@ asm void fn_801A2C30(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
-    lis r5, lbl_80330EAC@ha
+    lis r4, BMapMenuState@ha
+    lis r5, BattleAnimState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r5, lbl_80330EAC@l
+    addi r3, r5, BattleAnimState@l
     li r5, -0x1
     lwz r4, 0x0(r4)
     bl fn_801A75DC
-    lis r3, lbl_802EF4C8@ha
-    lis r5, lbl_80330EAC@ha
-    addi r4, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    lis r5, BattleAnimState@ha
+    addi r4, r3, BMapMenuState@l
     lbz r4, 0xa(r4)
-    addi r3, r5, lbl_80330EAC@l
+    addi r3, r5, BattleAnimState@l
     bl fn_801A49AC
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     bl fn_80036150
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     li r4, 0x4
-    addi r5, r3, lbl_80330EAC@l
+    addi r5, r3, BattleAnimState@l
     mr r3, r31
     lbz r0, 0x1a6(r5)
     rlwimi r0, r4, 2, 27, 29
@@ -175,8 +175,8 @@ asm void fn_801A2CC0(...) {
     li r3, 0x0
     b L801A2D1C
     L801A2D08:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     addi r3, r3, 0x1a4
     bl fn_801044E0
@@ -191,11 +191,11 @@ asm void fn_801A2D2C(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     stw r30, 0x8(r1)
     bl fn_800285C0
     bl fn_8001D2C8
@@ -205,8 +205,8 @@ asm void fn_801A2D2C(...) {
     addi r3, r5, 0x1d4
     crxor 6,6,6
     bl fn_800056CC
-    lis r3, lbl_802EF4C8@ha
-    addi r30, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r30, r3, BMapMenuState@l
     lwz r3, 0x4(r30)
     lbz r4, 0x14(r30)
     bl GetItemSlot
@@ -229,24 +229,24 @@ asm void fn_801A2D2C(...) {
     li r0, 0x0
     L801A2DC0:
     stb r0, 0x4(r3)
-    lis r3, lbl_802EF4C8@ha
-    addi r4, r3, lbl_802EF4C8@l
-    lis r3, lbl_80330EAC@ha
+    lis r3, BMapMenuState@ha
+    addi r4, r3, BMapMenuState@l
+    lis r3, BattleAnimState@ha
     lwz r4, 0x0(r4)
     lwz r5, 0x4(r30)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     bl fn_801A7794
-    lis r3, lbl_802EF4C8@ha
-    lis r5, lbl_80330EAC@ha
-    addi r4, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    lis r5, BattleAnimState@ha
+    addi r4, r3, BMapMenuState@l
     lbz r4, 0xa(r4)
-    addi r3, r5, lbl_80330EAC@l
+    addi r3, r5, BattleAnimState@l
     bl fn_801A49AC
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     bl fn_80036150
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     bl fn_800285C0
     lwz r3, 0x0(r3)
     mr r4, r31

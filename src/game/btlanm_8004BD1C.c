@@ -4,7 +4,7 @@ extern void fn_80059440(...);
 extern void fn_8005FEE8(...);
 extern void fn_80060664(...);
 extern void fn_8014CBD8(...);
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern float lbl_80368FC4;
 extern float lbl_80368FCC;
 extern float lbl_80368FF4;
@@ -133,13 +133,13 @@ asm void fn_8004BE88(...) {
     lfs f1, 0x4(r3)
     lis r4, 0x4330
     lfs f0, 0x8(r3)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     fctiwz f1, f1
     stw r4, 0x10(r1)
     fctiwz f0, f0
     lfd f2, lbl_80368FE0(r0)
     stw r4, 0x20(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stfd f1, 0x8(r1)
     stfd f0, 0x18(r1)
     lwz r5, 0xc(r1)

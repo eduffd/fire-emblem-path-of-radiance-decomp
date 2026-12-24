@@ -7,7 +7,7 @@
    list global loads into r3 before the key-base load reads the spilled arg
    home (DECISIONS row 1399 names this as the open lever). */
 extern void * volatile lbl_803678F8;
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 
 extern int strcmp(const char *, const char *);
 extern unsigned char fn_80015610(void *, void *);
@@ -24,7 +24,7 @@ int fn_800FB494(void *arg0) {
     key = *(void * volatile *)((char *)arg0 + 0x188);
     node = *(char ***)((char *)g + 0x14);
     name = *(char **)key;
-    exclude = *(void **)lbl_802EF4C8;
+    exclude = *(void **)BMapMenuState;
     for (;;) {
         char *cur = *node;
         node++;

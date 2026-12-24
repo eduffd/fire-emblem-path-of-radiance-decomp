@@ -6,25 +6,25 @@ extern void HasSkill(...);
 extern void fn_8014CBD8(...);
 extern void fn_80183A90(...);
 extern void fn_80183F30(...);
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern double lbl_80368DD8;
 
 asm void fn_80028950(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
-    lwz r31, lbl_802EF4C8@l(r3)
+    lwz r31, BMapMenuState@l(r3)
     mr r3, r31
     bl fn_80183A90
     lbz r3, 0x19e(r31)
     lis r4, 0x4330
     lbz r0, 0x19f(r31)
-    lis r6, lbl_80330708@ha
+    lis r6, BMapState@ha
     extsb r5, r3
     stw r4, 0x8(r1)
     extsb r0, r0
@@ -32,7 +32,7 @@ asm void fn_80028950(...) {
     xoris r5, r5, 0x8000
     stw r4, 0x10(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330708@l
+    addi r3, r6, BMapState@l
     stw r5, 0xc(r1)
     stw r0, 0x14(r1)
     lfd f1, 0x8(r1)
@@ -51,18 +51,18 @@ asm void fn_800289D0(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
-    lis r5, lbl_80330708@ha
+    lis r4, BMapMenuState@ha
+    lis r5, BMapState@ha
     stw r0, 0x34(r1)
-    addi r6, r4, lbl_802EF4C8@l
-    lis r4, lbl_802CA518@ha
-    addi r5, r5, lbl_80330708@l
+    addi r6, r4, BMapMenuState@l
+    lis r4, MapGrid@ha
+    addi r5, r5, BMapState@l
     stw r31, 0x2c(r1)
     li r0, 0x0
     stw r30, 0x28(r1)
     mr r30, r3
     stb r0, 0x51d(r5)
-    addi r0, r4, lbl_802CA518@l
+    addi r0, r4, MapGrid@l
     lwz r31, 0x0(r6)
     mr r3, r0
     bl fn_8001FC34
@@ -71,11 +71,11 @@ asm void fn_800289D0(...) {
     li r4, 0x4
     bl HasSkill
     lbz r0, 0x19e(r31)
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     mr r6, r3
     addi r4, r1, 0x9
     stb r0, 0x9(r1)
-    addi r3, r5, lbl_802CA518@l
+    addi r3, r5, MapGrid@l
     addi r5, r1, 0x8
     li r7, 0x0
     lbz r0, 0x19f(r31)
@@ -92,7 +92,7 @@ asm void fn_800289D0(...) {
     lbz r3, 0x9(r1)
     lis r4, 0x4330
     lbz r0, 0x8(r1)
-    lis r6, lbl_80330708@ha
+    lis r6, BMapState@ha
     extsb r5, r3
     stw r4, 0x10(r1)
     extsb r0, r0
@@ -100,7 +100,7 @@ asm void fn_800289D0(...) {
     xoris r5, r5, 0x8000
     stw r4, 0x18(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330708@l
+    addi r3, r6, BMapState@l
     stw r5, 0x14(r1)
     stw r0, 0x1c(r1)
     lfd f1, 0x10(r1)
@@ -108,16 +108,16 @@ asm void fn_800289D0(...) {
     fsubs f1, f1, f2
     fsubs f2, f0, f2
     bl fn_8014CBD8
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x24
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stb r0, 0x8(r3)
     b L28B28
     L28ACC:
     lbz r3, 0x9(r1)
     lis r4, 0x4330
     lbz r0, 0x8(r1)
-    lis r6, lbl_80330708@ha
+    lis r6, BMapState@ha
     extsb r5, r3
     stw r4, 0x18(r1)
     extsb r0, r0
@@ -125,7 +125,7 @@ asm void fn_800289D0(...) {
     xoris r5, r5, 0x8000
     stw r4, 0x10(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330708@l
+    addi r3, r6, BMapState@l
     stw r5, 0x1c(r1)
     stw r0, 0x14(r1)
     lfd f1, 0x18(r1)
@@ -133,9 +133,9 @@ asm void fn_800289D0(...) {
     fsubs f1, f1, f2
     fsubs f2, f0, f2
     bl fn_8014CBD8
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x2d
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stb r0, 0x8(r3)
     L28B28:
     mr r3, r31

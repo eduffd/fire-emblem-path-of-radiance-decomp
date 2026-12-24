@@ -3,14 +3,14 @@ extern void fn_800340E4(...);
 extern void fn_8004ABD4(...);
 
 extern unsigned char lbl_803120C0[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 
 asm void fn_80097970(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x8a0
     bl fn_800340E4
@@ -55,10 +55,10 @@ asm void fn_800979FC(...) {
     stwu r1, -0x20(r1)
     mflr r0
     lis r4, lbl_803120C0@ha
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
-    addi r31, r3, lbl_80330EAC@l
+    addi r31, r3, BattleAnimState@l
     stw r30, 0x18(r1)
     addi r30, r4, lbl_803120C0@l
     stw r29, 0x14(r1)

@@ -11,7 +11,7 @@ extern void fn_8003D13C(...);
 extern void fn_8014DA68(...);
 
 extern unsigned char lbl_8026A120[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 
 extern float lbl_80368E88;
 extern float lbl_80368E8C;
@@ -188,8 +188,8 @@ asm void fn_800351FC(...) {
     bne L352f0
     clrlwi. r0, r29, 24
     beq L35250
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     ori r0, r0, 0x400
     stw r0, 0xcac(r3)
@@ -201,8 +201,8 @@ asm void fn_800351FC(...) {
     cmplwi r0, 0x64
     blt L352d0
     lbz r4, 0x19a(r28)
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     subi r29, r29, 0x64
     addi r0, r4, 0x1
     stb r0, 0x19a(r28)
@@ -1117,8 +1117,8 @@ asm void fn_800351FC(...) {
     bl fn_800056CC
     clrlwi. r0, r29, 24
     beq L36094
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xcac(r3)
     ori r0, r0, 0x400
     stw r0, 0xcac(r3)
@@ -1130,8 +1130,8 @@ asm void fn_800351FC(...) {
     cmplwi r0, 0x64
     blt L36114
     lbz r4, 0x19a(r28)
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     subi r29, r29, 0x64
     addi r0, r4, 0x1
     stb r0, 0x19a(r28)

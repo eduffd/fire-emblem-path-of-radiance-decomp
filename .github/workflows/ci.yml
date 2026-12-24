@@ -151,7 +151,16 @@ jobs:
           rm -rf orig
           mkdir orig
           cp -r "$HOME/$DUMP_STORE" orig/
-          python3 configure.py --map -v "$VERSION"
+          if ! python3 configure.py --map -v "$VERSION"; then
+            # dtk split skips unchanged fragments; drop the split cache and
+            # regenerate fresh fragments before validating a symbol rename.
+            rm -f build/"$VERSION"/config.json
+            find "build/$VERSION/asm" -maxdepth 1 -name 'auto_*.s' -delete 2>/dev/null || true
+            rm -f .ninja_deps .ninja_log
+            python3 configure.py --map -v "$VERSION"
+            ninja -j 6 "build/$VERSION/config.json"
+            python3 configure.py --map -v "$VERSION"
+          fi
           # Ninja state files are gitignored caches; reset them so a job
           # killed mid-build cannot leave them stale.
           rm -f .ninja_deps .ninja_log

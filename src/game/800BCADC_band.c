@@ -1,4 +1,4 @@
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern short lbl_8031FFC0[8];
 
 extern void fn_8014CA98(void* base, int idx, char* src);
@@ -22,50 +22,50 @@ short fn_800BCAEC(void) {
 }
 
 int fn_800BCAFC(void) {
-    return lbl_80330708[0x10];
+    return BMapState[0x10];
 }
 
 short fn_800BCB0C(int i, short v) {
-    return ((short*)lbl_80330708)[i] = v;
+    return ((short*)BMapState)[i] = v;
 }
 
 short fn_800BCB24(int i) {
-    return ((short*)lbl_80330708)[i];
+    return ((short*)BMapState)[i];
 }
 
 int fn_800BCB38(int idx, char* src) {
-    fn_8014CA98(lbl_80330708, idx, src);
+    fn_8014CA98(BMapState, idx, src);
     return 1;
 }
 
 int fn_800BCB70(void) {
-    return *(int*)(lbl_80330708 + 0x18);
+    return *(int*)(BMapState + 0x18);
 }
 
 int fn_800BCB80(int p) {
-    fn_8014D268(lbl_80330708, p);
+    fn_8014D268(BMapState, p);
     return p;
 }
 
 int fn_800BCBBC(int a, int b, int c, int d) {
-    fn_8014D254(lbl_80330708, a, b, c, d);
+    fn_8014D254(BMapState, a, b, c, d);
     return 1;
 }
 
 int fn_800BCC04(void) {
-    return lbl_80330708[0x11];
+    return BMapState[0x11];
 }
 
 void fn_800BCC14(unsigned char v) {
-    lbl_80330708[0x11] = v;
+    BMapState[0x11] = v;
 }
 
 short fn_800BCC24(void) {
-    return *(short*)(lbl_80330708 + 0x12);
+    return *(short*)(BMapState + 0x12);
 }
 
 void fn_800BCC34(short v) {
-    *(short*)(lbl_80330708 + 0x12) = v;
+    *(short*)(BMapState + 0x12) = v;
 }
 
 int fn_800BCC44(char* str) {

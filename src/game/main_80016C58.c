@@ -5,7 +5,7 @@ extern void fn_8001594C(...);
 extern void fn_8003816C(...);
 extern void fn_8003B6F0(...);
 extern void fn_8003D68C(...);
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
 
 asm void fn_80016C58(...) {
@@ -29,10 +29,10 @@ asm void fn_80016C58(...) {
     cmplwi r3, 0x0
     bne L16C80
     lis r3, lbl_802CA264@ha
-    lis r4, lbl_802B14E4@ha
+    lis r4, UnitTable@ha
     addi r3, r3, lbl_802CA264@l
     li r29, 0x0
-    addi r31, r4, lbl_802B14E4@l
+    addi r31, r4, UnitTable@l
     addi r30, r3, 0x30
     L16CB0:
     lwz r0, 0x188(r31)

@@ -8,7 +8,7 @@ extern void fn_80068548(...);
 extern void fn_802031E8(...);
 extern void fn_80203290(...);
 extern unsigned char lbl_8026A590[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern int lbl_803672A8;
 extern float lbl_80368EE4;
 extern float lbl_80368F00;
@@ -106,10 +106,10 @@ asm void fn_80043F9C(...) {
     stw r29, 0xd4(r1)
     stw r28, 0xd0(r1)
     fmr f29, f1
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     fmr f30, f2
     lis r5, lbl_8026A590@ha
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     mr r28, r4
     fctiwz f1, f29
     addi r31, r5, lbl_8026A590@l
@@ -123,11 +123,11 @@ asm void fn_80043F9C(...) {
     mr r5, r29
     bl fn_8002300C
     lwz r4, 0x94(r31)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r5, 0x98(r31)
     fmr f31, f1
     lwz r0, 0x9c(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stw r4, 0x50(r1)
     mr r4, r30
     li r6, 0x1
@@ -138,9 +138,9 @@ asm void fn_80043F9C(...) {
     fsubs f0, f1, f31
     lwz r11, 0x50(r1)
     lwz r10, 0x54(r1)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r8, 0xa0(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stfs f0, 0x58(r1)
     mr r4, r30
     lwz r7, 0xa4(r31)
@@ -167,18 +167,18 @@ asm void fn_80043F9C(...) {
     stw r6, 0x48(r1)
     stw r0, 0x4c(r1)
     bl fn_80203290
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     mr r4, r30
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     mr r5, r29
     li r6, 0x3
     bl fn_8002300C
     lwz r4, 0x7c(r31)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r5, 0x80(r31)
     fmr f31, f1
     lwz r0, 0x84(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stw r4, 0x20(r1)
     mr r4, r30
     li r6, 0x2
@@ -189,9 +189,9 @@ asm void fn_80043F9C(...) {
     fsubs f0, f1, f31
     lwz r11, 0x20(r1)
     lwz r10, 0x24(r1)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r8, 0x88(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stfs f0, 0x28(r1)
     mr r4, r30
     lwz r7, 0x8c(r31)

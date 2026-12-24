@@ -1,6 +1,6 @@
 /* Shared struct types for game/monster_800AD24C.c (monster/battle unit helpers).
  * Offsets and sizes are facts banked in DECISIONS.tsv rows 1178-1179:
- * the Unit table lbl_802B14E4 is .bss 0x18D80 = 0x280 * 0x9F exactly, and
+ * the Unit table UnitTable is .bss 0x18D80 = 0x280 * 0x9F exactly, and
  * both halfword tests read the same u16 member at +0x1A4 (the +0x1A5 byte
  * test is its big-endian low byte, spelled `unk1A4 & 7`). Fields
  * +0x180..+0x236 back the block copied by CopyUnitState; unnamed spans stay

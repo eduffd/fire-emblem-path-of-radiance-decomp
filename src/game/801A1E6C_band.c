@@ -4,7 +4,7 @@ extern double fn_80023430(char* arg0, double arg1, double arg2);
 extern double fn_80023068(char* arg0, double arg1, double arg2);
 
 extern char lbl_80296F90[];
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern double lbl_8036AF78;
 
 int fn_801A1E6C(int arg0, int arg1) {
@@ -32,10 +32,10 @@ int fn_801A1E6C(int arg0, int arg1) {
         extsb r0, r30
         stw r3, p4+4(r1)
         xoris r0, r0, 0x8000
-        lis r5, lbl_802CA518@ha
+        lis r5, MapGrid@ha
         lfd f2, lbl_8036AF78(r0)
         stw r4, p4(r1)
-        addi r3, r5, lbl_802CA518@l
+        addi r3, r5, MapGrid@l
         lfd f0, p4(r1)
         stw r0, p3+4(r1)
         fsubs f1, f0, f2
@@ -82,10 +82,10 @@ int fn_801A1F38(int arg0, int arg1) {
         extsb r0, r30
         stw r3, p4+4(r1)
         xoris r0, r0, 0x8000
-        lis r5, lbl_802CA518@ha
+        lis r5, MapGrid@ha
         lfd f2, lbl_8036AF78(r0)
         stw r4, p4(r1)
-        addi r3, r5, lbl_802CA518@l
+        addi r3, r5, MapGrid@l
         lfd f0, p4(r1)
         stw r0, p3+4(r1)
         fsubs f1, f0, f2

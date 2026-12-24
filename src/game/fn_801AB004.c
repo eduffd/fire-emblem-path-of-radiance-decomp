@@ -1,6 +1,6 @@
 /* fn_801AB004 (852B, .text 0x801AB004-0x801AB358) carved from
    game/monster_801AADA4.s. Bitfield pack of the self bytes/flags into
-   the lbl_80330708+0x9c..0xa5 state block: 6 inserts + 3 byte copies +
+   the BMapState+0x9c..0xa5 state block: 6 inserts + 3 byte copies +
    15 inverted-flag conditionals (if/else 0/1 stores; li r5 constant in
    every arm while self is live in r3). Void signature: the tail arm's
    li r3 is just the store value in the self register (dead after the
@@ -39,10 +39,10 @@ struct G {
     unsigned char bA5;
 };
 
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 void fn_801AB004(void* self) {
-    struct G* g = (struct G*)lbl_80330708;
+    struct G* g = (struct G*)BMapState;
 
     g->q9c67 = *(unsigned char*)((char*)self + 0x5e);
     if (*(unsigned short*)((char*)self + 0x5c) & 0x4000) {

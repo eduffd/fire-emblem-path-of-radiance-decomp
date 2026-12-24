@@ -4,12 +4,12 @@ struct M {
     unsigned char slots[30];
 };
 
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 void fn_801E3400(struct M* r3, unsigned char value) {
     int i;
 
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 1:
         r3->f10 |= 4;
         /* fallthrough */

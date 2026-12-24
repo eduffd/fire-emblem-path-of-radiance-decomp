@@ -3,7 +3,7 @@ extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
 extern unsigned char lbl_80294604[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 
 asm void fn_80177588(...) {
     nofralloc
@@ -17,9 +17,9 @@ asm void fn_80177588(...) {
     mr r30, r4
     bl FindProcInstance
     mr r31, r3
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r30, 0x60(r3)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     li r0, 0x88
     li r4, 0x2d
     stb r0, 0x8(r5)

@@ -43,8 +43,8 @@ extern unsigned char lbl_8029A734[];
 extern unsigned char lbl_8029A758[];
 extern unsigned char lbl_8029A7F4[];
 extern unsigned char lbl_8029A874[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80339270[];
 extern unsigned char lbl_803392B8[];
 extern void *lbl_803683D8;
@@ -415,7 +415,7 @@ void *fn_801F16A0(void *p) {
 }
 
 int fn_801F16D4(void *a, void *b, void *c) {
-    lbl_802EF4C8[0x14] = *(unsigned char *)((char *)c + 0x3a);
+    BMapMenuState[0x14] = *(unsigned char *)((char *)c + 0x3a);
     return 5;
 }
 
@@ -581,7 +581,7 @@ unsigned char fn_801F19A0(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;
@@ -606,7 +606,7 @@ unsigned char fn_801F1A2C(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;
@@ -631,7 +631,7 @@ unsigned char fn_801F1AB8(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;
@@ -656,7 +656,7 @@ unsigned char fn_801F1B44(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;
@@ -681,7 +681,7 @@ unsigned char fn_801F1BD0(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;
@@ -706,7 +706,7 @@ unsigned char fn_801F1C5C(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;
@@ -731,7 +731,7 @@ unsigned char fn_801F1CE8(void) {
     char m;
 
     p = FindNamedEntry(&lbl_8027F710[0x15]);
-    switch (lbl_80330708[0xa6]) {
+    switch (BMapState[0xa6]) {
     case 3:
         m = 3;
         break;

@@ -3,7 +3,7 @@ extern void fn_80026770(...);
 extern void fn_8009226C(...);
 extern void fn_8009233C(...);
 extern void fn_80166AE8(...);
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 
 asm void fn_800776A0(...) {
     nofralloc
@@ -48,22 +48,22 @@ asm void fn_800776A0(...) {
     lwz r12, 0x58(r12)
     mtctr r12
     bctrl
-    lis r4, lbl_802EF4C8@ha
-    addi r4, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    addi r4, r4, BMapMenuState@l
     stb r3, 0x8(r4)
     addi r3, r1, 0x10
     lwz r4, 0x0(r4)
     bl fn_8009233C
     lbz r0, 0x10(r1)
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     addi r4, r1, 0xc
     stb r0, 0xc(r1)
     bl fn_80026770
     mr r4, r27
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r12, 0x0(r27)
-    addi r5, r3, lbl_802EF4C8@l
+    addi r5, r3, BMapMenuState@l
     addi r3, r1, 0x8
     lwz r28, 0x0(r5)
     lwz r12, 0x5c(r12)
@@ -77,8 +77,8 @@ asm void fn_800776A0(...) {
     blt L777B0
     addi r0, r3, 0x4
     L777B0:
-    lis r3, lbl_802EF4C8@ha
-    addi r4, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r4, r3, BMapMenuState@l
     stb r0, 0xa(r4)
     li r3, 0x5
     L777C0:

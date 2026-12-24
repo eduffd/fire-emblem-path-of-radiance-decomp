@@ -89,7 +89,7 @@ extern unsigned char lbl_80274F5C[];
 extern unsigned char lbl_80274F74[];
 extern unsigned char lbl_80290328[];
 extern unsigned char lbl_80290388[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern int lbl_8036A300;
 extern int lbl_8036A304;
 extern float lbl_8036A308;
@@ -650,9 +650,9 @@ asm void fn_80124424(...) {
     blt L24494
     b L24570
     L244e0:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lfs f31, lbl_8036A328(r0)
-    addi r26, r3, lbl_802CA518@l
+    addi r26, r3, MapGrid@l
     li r29, 0x0
     b L24564
     L244f4:
@@ -826,9 +826,9 @@ asm void fn_801246FC(...) {
     b L24788
     L24760:
     li r0, 0x0
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stb r0, 0x4d(r27)
-    addi r4, r3, lbl_802CA518@l
+    addi r4, r3, MapGrid@l
     li r0, 0x1
     lwz r3, 0x0(r4)
     stb r3, 0x50(r27)

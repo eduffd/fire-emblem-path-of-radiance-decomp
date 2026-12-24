@@ -3,14 +3,14 @@
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void ProcJumpToLabel(void* arg0, int arg1);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 
 void fn_8017FE84(void* arg0)
 {
     FindWorkValue(arg0, 0x81, 0);
     FindWorkValue(arg0, 0x82, 0);
 
-    switch (*(unsigned char*)(lbl_802EF4C8 + 8)) {
+    switch (*(unsigned char*)(BMapMenuState + 8)) {
     case 0x80:
         ProcJumpToLabel(arg0, 5);
         break;

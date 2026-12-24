@@ -7,8 +7,8 @@ extern void fn_80019384(...);
 extern void fn_8014CBD8(...);
 extern unsigned char lbl_80289B00[];
 extern unsigned char lbl_803120C0[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapState[];
+extern unsigned char BattleAnimState[];
 extern char lbl_8036728B;
 extern float lbl_803697B8;
 extern float lbl_803697BC;
@@ -54,8 +54,8 @@ asm void fn_800956D8(...) {
     bge L9571C
     stfs f0, 0x8(r31)
     L9571C:
-    lis r3, lbl_80330EAC@ha
-    addi r30, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r30, r3, BattleAnimState@l
     lwz r0, 0xca8(r30)
     cmpwi r0, 0x5
     blt L95748
@@ -114,9 +114,9 @@ asm void fn_800956D8(...) {
     xoris r4, r5, 0x8000
     lis r0, 0x4330
     stw r4, 0x14(r1)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lfd f4, lbl_803697C4+4(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r0, 0x10(r1)
     lfd f0, 0x10(r1)
     stw r4, 0xc(r1)

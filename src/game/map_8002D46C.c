@@ -70,11 +70,11 @@ extern unsigned char lbl_80269210[];
 extern unsigned char lbl_80284E30[];
 extern unsigned char lbl_80284E5C[];
 extern unsigned char lbl_80284E78[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_8032FF08[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80331FB8[];
 extern int lbl_80367250;
 extern int lbl_80367254;
@@ -160,8 +160,8 @@ asm void fn_8002D548(...) {
     stw r0, 0x14(r1)
     addi r3, r3, 0x176
     bl fn_800C50FC
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r3, 0x10(r3)
     bl fn_80166258
     lis r3, lbl_80269210@ha
@@ -239,8 +239,8 @@ asm void fn_8002D648(...) {
     bl CreateProcInstance
     li r3, 0x10
     bl fn_80006220
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r4, r3, 0x504
     bl fn_8014C7C0
     la r3, lbl_803682F0
@@ -248,9 +248,9 @@ asm void fn_8002D648(...) {
     bl fn_801E379C
     la r3, lbl_803682F0
     bl fn_801E2594
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lis r4, 0x4330
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r4, 0x8(r1)
     lbz r5, 0x52(r3)
     lbz r0, 0x53(r3)
@@ -268,8 +268,8 @@ asm void fn_8002D648(...) {
     fsubs f2, f0, f2
     bl fn_8014CBD8
     bl fn_800187F0
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014C798
     bl fn_800163F8
     bl fn_80016180
@@ -329,11 +329,11 @@ asm void fn_8002D7BC(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     bl fn_8002297C
     lbz r3, lbl_80367289(r0)
     li r4, 0x1
@@ -512,9 +512,9 @@ asm void fn_8002DA30(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
@@ -591,9 +591,9 @@ asm void fn_8002DA30(...) {
     L2db5c:
     cmpwi r0, 0x33
     beq L2dc54
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA54
     lis r4, lbl_80269210@ha
     addi r4, r4, lbl_80269210@l
@@ -601,9 +601,9 @@ asm void fn_8002DA30(...) {
     bl strstr
     cmplwi r3, 0x0
     bne L2dc54
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA54
     lis r4, lbl_80269210@ha
     addi r4, r4, lbl_80269210@l
@@ -611,9 +611,9 @@ asm void fn_8002DA30(...) {
     bl strstr
     cmplwi r3, 0x0
     bne L2dc54
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA54
     lis r4, lbl_80269210@ha
     addi r4, r4, lbl_80269210@l
@@ -621,9 +621,9 @@ asm void fn_8002DA30(...) {
     bl strstr
     cmplwi r3, 0x0
     bne L2dc54
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA54
     lis r4, lbl_80269210@ha
     addi r4, r4, lbl_80269210@l
@@ -631,9 +631,9 @@ asm void fn_8002DA30(...) {
     bl strstr
     cmplwi r3, 0x0
     bne L2dc54
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA54
     lis r4, lbl_80269210@ha
     addi r4, r4, lbl_80269210@l
@@ -641,9 +641,9 @@ asm void fn_8002DA30(...) {
     bl strstr
     cmplwi r3, 0x0
     bne L2dc54
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014CA54
     lis r4, lbl_80269210@ha
     addi r4, r4, lbl_80269210@l
@@ -659,9 +659,9 @@ asm void fn_8002DA30(...) {
     addi r3, r3, lbl_80269210@l
     addi r29, r3, 0x260
     L2dc68:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r3, lbl_80269210@ha
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     addi r4, r3, lbl_80269210@l
     addi r3, r5, 0xb4
     addi r4, r4, 0x26d
@@ -895,9 +895,9 @@ asm void fn_8002DF8C(...) {
     clrlwi. r3, r31, 24
     beq L2dfd4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r30, r0, r4
     b L2dfd8
     L2dfd4:
@@ -949,14 +949,14 @@ asm void fn_8002DF8C(...) {
     addi r31, r31, 0x1
     cmpwi r31, 0x9f
     ble L2dfb4
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c4
     bl fn_8014DA88
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     li r0, 0x0
     sth r4, 0x12(r3)
     stb r0, 0x11(r3)
@@ -973,10 +973,10 @@ asm void fn_8002E0D0(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x34(r1)
     stw r31, 0x2c(r1)
-    addi r31, r3, lbl_80330708@l
+    addi r31, r3, BMapState@l
     stw r30, 0x28(r1)
     stw r29, 0x24(r1)
     stw r28, 0x20(r1)
@@ -998,9 +998,9 @@ asm void fn_8002E0D0(...) {
     clrlwi. r3, r30, 24
     beq L2e148
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r29, r0, r4
     b L2e14c
     L2e148:
@@ -1052,14 +1052,14 @@ asm void fn_8002E0D0(...) {
     addi r30, r30, 0x1
     cmpwi r30, 0x9f
     ble L2e128
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c4
     bl fn_8014DA88
     lbz r4, 0x10(r31)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     li r6, 0x1
     li r5, 0x0
     addi r0, r4, 0x1
@@ -1067,9 +1067,9 @@ asm void fn_8002E0D0(...) {
     clrlwi r4, r0, 24
     stb r5, 0x11(r3)
     bl fn_8014D2B0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r0, 0x4
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stb r0, 0x54(r3)
     b L2e3e8
     L2e24c:
@@ -1108,9 +1108,9 @@ asm void fn_8002E0D0(...) {
     clrlwi. r3, r30, 24
     beq L2e2d8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r28, r0, r4
     b L2e2dc
     L2e2d8:
@@ -1163,20 +1163,20 @@ asm void fn_8002E0D0(...) {
     cmpwi r30, 0x9f
     ble L2e2b8
     bl fn_80016C58
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c4
     bl fn_8014DA88
     lbz r4, 0x10(r31)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r0, r4, 0x1
     clrlwi r4, r0, 24
     bl fn_8014D2B0
     lbz r0, 0x10(r31)
-    lis r3, lbl_80330708@ha
-    addi r4, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r4, r3, BMapState@l
     li r3, 0x4
     cmplwi r0, 0x20
     stb r3, 0x54(r4)
@@ -1200,9 +1200,9 @@ asm void fn_8002E408(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     lbz r0, 0x11(r4)
     add r4, r4, r0
     lbz r0, 0x14(r4)
@@ -1220,9 +1220,9 @@ asm void fn_8002E444(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r31, 0x1c(r1)
     lbz r4, 0x11(r3)
     cmplwi r4, 0x0
@@ -1251,7 +1251,7 @@ asm void fn_8002E444(...) {
     lbz r3, 0x19e(r31)
     lis r4, 0x4330
     lbz r0, 0x19f(r31)
-    lis r6, lbl_80330708@ha
+    lis r6, BMapState@ha
     extsb r5, r3
     stw r4, 0x8(r1)
     extsb r0, r0
@@ -1259,7 +1259,7 @@ asm void fn_8002E444(...) {
     xoris r5, r5, 0x8000
     stw r4, 0x10(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330708@l
+    addi r3, r6, BMapState@l
     stw r5, 0xc(r1)
     stw r0, 0x14(r1)
     lfd f1, 0x8(r1)
@@ -1300,7 +1300,7 @@ asm void fn_8002E510(...) {
     lbz r3, 0x19e(r31)
     lis r4, 0x4330
     lbz r0, 0x19f(r31)
-    lis r6, lbl_80330708@ha
+    lis r6, BMapState@ha
     extsb r5, r3
     stw r4, 0x8(r1)
     extsb r0, r0
@@ -1308,7 +1308,7 @@ asm void fn_8002E510(...) {
     xoris r5, r5, 0x8000
     stw r4, 0x10(r1)
     xoris r0, r0, 0x8000
-    addi r3, r6, lbl_80330708@l
+    addi r3, r6, BMapState@l
     stw r5, 0xc(r1)
     stw r0, 0x14(r1)
     lfd f1, 0x8(r1)
@@ -1328,14 +1328,14 @@ asm void fn_8002E5B4(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r5, lbl_802CA264@ha
     stw r0, 0x24(r1)
-    addi r6, r4, lbl_80330708@l
+    addi r6, r4, BMapState@l
     addi r5, r5, lbl_802CA264@l
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r31, 0x1c(r1)
-    addi r31, r4, lbl_802CA518@l
+    addi r31, r4, MapGrid@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     mr r29, r3

@@ -7,7 +7,7 @@ extern void fn_80022748(char *, int);
 extern void fn_800213D0(char *, int, int, int, int, int);
 extern short fn_8002134C(char *, signed char, signed char);
 
-extern char lbl_802CA518[];
+extern char MapGrid[];
 
 void fn_8003DDF8(char *arg0, char *arg1, char *arg2) {
     char *p;
@@ -19,17 +19,17 @@ void fn_8003DDF8(char *arg0, char *arg1, char *arg2) {
     int x;
 
     p = *(char **)(arg0 + 0x194);
-    q = lbl_802CA518 + 0xd;
+    q = MapGrid + 0xd;
     q[*(signed char *)(arg0 + 0x19e) + (*(signed char *)(arg0 + 0x19f) << 6)] = 0;
-    SetActiveMapGrid(lbl_802CA518, 5);
-    fn_800227F8(lbl_802CA518, *(char **)(arg0 + 0x18c));
-    fn_80022748(lbl_802CA518, 0);
-    fn_800213D0(lbl_802CA518, *(unsigned char *)(arg0 + 0x19e),
+    SetActiveMapGrid(MapGrid, 5);
+    fn_800227F8(MapGrid, *(char **)(arg0 + 0x18c));
+    fn_80022748(MapGrid, 0);
+    fn_800213D0(MapGrid, *(unsigned char *)(arg0 + 0x19e),
                 *(unsigned char *)(arg0 + 0x19f), 0x3e8, 0, 0);
-    fn_800227F8(lbl_802CA518, *(char **)(p + 0x18c));
-    fn_80022748(lbl_802CA518, *(int *)(p + 0x190));
+    fn_800227F8(MapGrid, *(char **)(p + 0x18c));
+    fn_80022748(MapGrid, *(int *)(p + 0x190));
     *arg1 = -1;
-    p = lbl_802CA518;
+    p = MapGrid;
     min = 0x7fff;
     *arg2 = -1;
     hi = p + 0x10000;

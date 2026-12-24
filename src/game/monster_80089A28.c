@@ -170,7 +170,7 @@ extern unsigned char lbl_80289A8C[];
 extern unsigned char lbl_80289AB8[];
 extern unsigned char lbl_802F0308[];
 extern unsigned char lbl_803120A0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_803674E0;
 extern int lbl_803674E8;
@@ -3771,11 +3771,11 @@ asm void fn_8008D264(...) {
     li r4, -0x1
     bl MeasureTextWidth
     clrlwi r5, r30, 24
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     neg r0, r5
     extsh r31, r3
     or r0, r0, r5
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     srwi r0, r0, 31
     lwz r26, 0x18(r3)
     mr r25, r0
@@ -9213,8 +9213,8 @@ asm void fn_80092198(...) {
     bl HasSkill
     clrlwi. r0, r3, 24
     beq L92204
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r0, 0x18(r3)
     cmpwi r0, 0x32
     blt L92204
@@ -9276,8 +9276,8 @@ asm void fn_8009226C(...) {
     bl HasSkill
     clrlwi. r0, r3, 24
     beq L922D8
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r0, 0x18(r3)
     cmpwi r0, 0x32
     blt L922D8
@@ -9341,8 +9341,8 @@ asm void fn_8009233C(...) {
     bl HasSkill
     clrlwi. r0, r3, 24
     beq L923C0
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r0, 0x18(r3)
     cmpwi r0, 0x32
     bge L923B4

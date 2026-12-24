@@ -10,9 +10,9 @@ extern void fn_800BF694(...);
 extern void fn_800C273C(...);
 
 extern unsigned char lbl_8028D544[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8031FFC0[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800BE968(...) {
     nofralloc
@@ -32,9 +32,9 @@ asm void fn_800BE968(...) {
     sth r4, 0x2(r31)
     sth r0, 0x4(r31)
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r30, r3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     addi r29, r4, 0xb4
     b LBea98
     LBe9bc:
@@ -133,9 +133,9 @@ asm void fn_800BEAC0(...) {
     sth r5, 0x2(r31)
     sth r0, 0x4(r31)
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r30, r3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     addi r29, r4, 0xb4
     b LBebf8
     LBeb1c:
@@ -277,8 +277,8 @@ asm void fn_800BEC5C(...) {
     mr r3, r31
     clrlwi r4, r0, 16
     bl fn_800C273C
-    lis r4, lbl_80330708@ha
-    addi r5, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r5, r4, BMapState@l
     mr r4, r3
     addi r3, r5, 0xb4
     bl fn_800BDD08
@@ -317,12 +317,12 @@ asm void fn_800BED64(...) {
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r30, r3
-    addi r5, r4, lbl_80330708@l
-    lis r4, lbl_802EF4C8@ha
+    addi r5, r4, BMapState@l
+    lis r4, BMapMenuState@ha
     addi r29, r5, 0xb4
-    addi r31, r4, lbl_802EF4C8@l
+    addi r31, r4, BMapMenuState@l
     b LBeec8
     LBeda4:
     lbz r0, 0xc(r30)
@@ -357,9 +357,9 @@ asm void fn_800BED64(...) {
     clrlwi r4, r0, 16
     bl fn_800C273C
     bl fn_80019E8C
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lha r0, 0x18(r30)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     lwz r4, 0x4(r31)
     lwz r5, 0x0(r5)
     cmpwi r0, 0x0
@@ -430,12 +430,12 @@ asm void fn_800BEEF4(...) {
     mr r28, r3
     li r3, 0x0
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r30, r3
-    addi r5, r4, lbl_80330708@l
-    lis r4, lbl_802EF4C8@ha
+    addi r5, r4, BMapState@l
+    lis r4, BMapMenuState@ha
     addi r29, r5, 0xb4
-    addi r31, r4, lbl_802EF4C8@l
+    addi r31, r4, BMapMenuState@l
     b LBf050
     LBef2c:
     lbz r0, 0xc(r30)
@@ -470,9 +470,9 @@ asm void fn_800BEEF4(...) {
     clrlwi r4, r0, 16
     bl fn_800C273C
     bl fn_80019E8C
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lha r0, 0x18(r30)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     lwz r4, 0x4(r31)
     lwz r5, 0x0(r5)
     cmpwi r0, 0x0
@@ -559,8 +559,8 @@ asm void fn_800BF0A8(...) {
     lha r0, 0x1a(r3)
     clrlwi r4, r0, 16
     bl fn_800C273C
-    lis r4, lbl_80330708@ha
-    addi r5, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r5, r4, BMapState@l
     mr r4, r3
     addi r3, r5, 0xb4
     bl fn_800BDD08
@@ -569,8 +569,8 @@ asm void fn_800BF0A8(...) {
     li r3, 0x0
     b LBf1cc
     LBf0f4:
-    lis r3, lbl_802EF4C8@ha
-    addi r30, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r30, r3, BMapMenuState@l
     lwz r0, 0x4(r30)
     cmplwi r0, 0x0
     bne LBf110
@@ -588,9 +588,9 @@ asm void fn_800BF0A8(...) {
     clrlwi r4, r0, 16
     bl fn_800C273C
     bl fn_80019E8C
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lha r0, 0x18(r29)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     lwz r4, 0x4(r30)
     lwz r5, 0x0(r5)
     cmpwi r0, 0x0
@@ -649,12 +649,12 @@ asm void fn_800BF1E8(...) {
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r30, r3
-    addi r5, r4, lbl_80330708@l
-    lis r4, lbl_802EF4C8@ha
+    addi r5, r4, BMapState@l
+    lis r4, BMapMenuState@ha
     addi r29, r5, 0xb4
-    addi r31, r4, lbl_802EF4C8@l
+    addi r31, r4, BMapMenuState@l
     b LBf300
     LBf228:
     lbz r0, 0xc(r30)
@@ -683,9 +683,9 @@ asm void fn_800BF1E8(...) {
     clrlwi r4, r0, 16
     bl fn_800C273C
     bl fn_80019E8C
-    lis r5, lbl_802EF4C8@ha
+    lis r5, BMapMenuState@ha
     lwz r4, 0x4(r31)
-    addi r5, r5, lbl_802EF4C8@l
+    addi r5, r5, BMapMenuState@l
     lwz r5, 0x0(r5)
     lwz r6, 0x188(r4)
     lwz r4, 0x188(r5)
@@ -740,12 +740,12 @@ asm void fn_800BF32C(...) {
     mr r28, r3
     li r3, 0x0
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r30, r3
-    addi r5, r4, lbl_80330708@l
-    lis r4, lbl_802EF4C8@ha
+    addi r5, r4, BMapState@l
+    lis r4, BMapMenuState@ha
     addi r29, r5, 0xb4
-    addi r31, r4, lbl_802EF4C8@l
+    addi r31, r4, BMapMenuState@l
     b LBf43c
     LBf364:
     lbz r0, 0xc(r30)
@@ -774,9 +774,9 @@ asm void fn_800BF32C(...) {
     clrlwi r4, r0, 16
     bl fn_800C273C
     bl fn_80019E8C
-    lis r5, lbl_802EF4C8@ha
+    lis r5, BMapMenuState@ha
     lwz r4, 0x4(r31)
-    addi r5, r5, lbl_802EF4C8@l
+    addi r5, r5, BMapMenuState@l
     lwz r5, 0x0(r5)
     lwz r6, 0x188(r4)
     lwz r4, 0x188(r5)
@@ -846,8 +846,8 @@ asm void fn_800BF494(...) {
     lha r0, 0x1a(r3)
     clrlwi r4, r0, 16
     bl fn_800C273C
-    lis r4, lbl_80330708@ha
-    addi r5, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r5, r4, BMapState@l
     mr r4, r3
     addi r3, r5, 0xb4
     bl fn_800BDD08
@@ -867,8 +867,8 @@ asm void fn_800BF494(...) {
     clrlwi r4, r0, 16
     bl fn_800C273C
     bl fn_80019E8C
-    lis r4, lbl_802EF4C8@ha
-    lwzu r5, lbl_802EF4C8@l(r4)
+    lis r4, BMapMenuState@ha
+    lwzu r5, BMapMenuState@l(r4)
     lwz r5, 0x188(r5)
     lwz r4, 0x4(r4)
     cmplw r5, r31
