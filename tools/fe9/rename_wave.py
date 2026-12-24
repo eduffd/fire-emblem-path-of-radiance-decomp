@@ -169,6 +169,25 @@ def _code_tokens(text: str):
     return out
 
 
+_PATH_EXTS = frozenset({
+    "c", "cc", "cpp", "h", "hpp", "s", "inc", "md", "py", "tsv", "jsonl",
+    "json", "toml", "yml", "yaml", "txt", "sh", "dol", "elf", "map", "o",
+    "ld", "mk", "cmake",
+})
+
+
+def _path_mention(text: str, e: int, prev: str, nxt: str) -> bool:
+    if nxt == ".":
+        j = e + 1
+        while j < len(text) and (text[j].isalnum() or text[j] == "_"):
+            j += 1
+        ext = text[e + 1:j].lower()
+        if ext in _PATH_EXTS and (
+                j >= len(text) or not (text[j].isalnum() or text[j] == "_")):
+            return True
+    return prev in ("/", "\\") and nxt in ("/", "\\")
+
+
 def rewrite_identifiers(text: str, mapping: dict[str, str]) -> str:
     """Simultaneous identifier rename outside literals, skipping paths."""
     if not mapping:
@@ -178,7 +197,7 @@ def rewrite_identifiers(text: str, mapping: dict[str, str]) -> str:
         return text
     out, pos = [], 0
     for s, e, tok, prev, nxt in toks:
-        if tok in mapping and prev != "/" and nxt != ".":
+        if tok in mapping and not _path_mention(text, e, prev, nxt):
             out.append(text[pos:s])
             out.append(mapping[tok])
             pos = e
@@ -190,7 +209,7 @@ def _identifier_hits(text: str, old: str, code: bool) -> list[int]:
     hits = []
     if code:
         for s, e, tok, prev, nxt in _code_tokens(text):
-            if tok == old and prev != "/" and nxt != ".":
+            if tok == old and not _path_mention(text, e, prev, nxt):
                 hits.append(text.count("\n", 0, s) + 1)
         return hits
     pat = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(old)
@@ -261,7 +280,7 @@ def _rewrite_symbols_fulltext(text: str, sym_map: dict[str, str]) -> str:
         s, e = m.span()
         prev = text[s - 1] if s else ""
         nxt = text[e] if e < len(text) else ""
-        if prev in ("/", ".") or nxt == ".":
+        if _path_mention(text, e, prev, nxt):
             continue
         out.append(text[pos:s])
         out.append(sym_map[tok])
@@ -831,12 +850,15 @@ def apply_manifest(root: Path, manifest: Path,
      pending_paths, include_variants, moves) = _resolve(rows, root)
 
     modified: dict[str, str] = {}
+    sym_all = {r.old: r.new for r in sym_rows}
     if pending_syms:
         _edit(modified, root, SYMBOLS,
               lambda t: rewrite_identifiers(t, pending_syms))
+    if sym_all:
         for rel in _code_files(root, include_version=False):
             _edit(modified, root, rel,
-                  lambda t: rewrite_identifiers(t, pending_syms))
+                  lambda t: rewrite_identifiers(t, sym_all))
+    if pending_syms:
         for rel in REUSE:
             _edit(modified, root, rel,
                   lambda t: _edit_reuse_flags(t, pending_syms))
