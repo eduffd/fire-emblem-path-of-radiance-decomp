@@ -13,6 +13,7 @@
 ###
 
 import argparse
+import re
 from pathlib import Path
 from typing import List
 
@@ -24,6 +25,177 @@ from tools.project import (
     is_windows,
 )
 from tools.fe9.target import VERSIONS, resolve
+
+_ALIAS_TOKEN = re.compile(
+    r"\balt_[0-9A-Fa-f]{8}(?:_[A-Za-z0-9_]+)?\b")
+_EXTERN_DECL = re.compile(r"\bextern\b[^;]*;", re.DOTALL)
+_TOKEN = re.compile(r"[A-Za-z_]\w*")
+_ASM_OBJ_VMA = re.compile(
+    r"^#\s+\.\w+:0x[0-9A-Fa-f]+\s+\|\s+0x([0-9A-Fa-f]+)\s+\|")
+_ASM_OBJ_LINE = re.compile(r"^\.obj\s+\w+,")
+_SYMBOL_ROW = re.compile(
+    r"^(\S+)\s*=\s*\.?(\w+):0x([0-9A-Fa-f]+);(?:\s*//\s*(.*))?$")
+_FILE_RANGE = re.compile(
+    r"^#\s+0x([0-9A-Fa-f]+)\.\.0x([0-9A-Fa-f]+)\s+\|", re.MULTILINE)
+_SECTION_LINE = re.compile(
+    r"^(?:\.section\s+(\.\w+)|\.(rodata|data|sdata2?|bss))\b", re.MULTILINE)
+
+
+def _strip_c_comments(text: str) -> str:
+    text = re.sub(r"/\*.*?\*/", " ", text, flags=re.DOTALL)
+    return re.sub(r"//[^\n]*", "", text)
+
+
+def _gfee01_symbol_plan(root: Path, ref_texts: dict[str, str],
+                        c_sources: list[str]):
+    endpoints: dict[tuple[str, int], list[str]] = {}
+    generated_defs: set[str] = set()
+    for unit, text in ref_texts.items():
+        r = _FILE_RANGE.search(text)
+        s = _SECTION_LINE.search(text)
+        if r and s:
+            section = (s.group(1) or "." + s.group(2)).lstrip(".")
+            endpoints.setdefault((section, int(r.group(2), 16)),
+                                 []).append(unit)
+        generated_defs.update(
+            re.findall(r"^\s*\.(?:obj|sym|fn)\s+(\w+)", text, re.MULTILINE))
+    endpoint_symbols: dict[tuple[str, int], set[str]] = {}
+    symbols = root / "config" / "GFEE01" / "symbols.txt"
+    for line in symbols.open(
+            encoding="utf-8", errors="replace", newline="").read().splitlines():
+        m = _SYMBOL_ROW.match(line)
+        if not m:
+            continue
+        name, section, addr, attrs = (
+            m.group(1), m.group(2), int(m.group(3), 16), m.group(4) or "")
+        key = (section, addr)
+        if ("type:object" in attrs and "scope:local" not in attrs
+                and key in endpoints):
+            endpoint_symbols.setdefault(key, set()).add(name)
+    candidates = {n for names in endpoint_symbols.values() for n in names}
+    def_re = None
+    if candidates:
+        def_re = re.compile(
+            r"\b(" + "|".join(re.escape(n) for n in sorted(candidates))
+            + r")\b\s*(?:\[[^\]]*\]\s*)*"
+            r"(?:__attribute__\s*\(\(.*?\)\)\s*)?=", re.DOTALL)
+    alias_sites: dict[int, set[str]] = {}
+    extern_names: set[str] = set()
+    defined_by_c: set[str] = set()
+    for source in c_sources:
+        path = root / "src" / source
+        if not path.is_file():
+            continue
+        text = path.open(
+            encoding="utf-8", errors="replace", newline="").read()
+        for decl in _EXTERN_DECL.findall(text):
+            for token in _TOKEN.findall(decl):
+                if token in candidates:
+                    extern_names.add(token)
+            if "alt_" in decl:
+                for name in _ALIAS_TOKEN.findall(decl):
+                    alias_sites.setdefault(int(name[4:12], 16),
+                                           set()).add(name)
+        if def_re is not None:
+            for m in def_re.finditer(_strip_c_comments(text)):
+                defined_by_c.add(m.group(1))
+    boundary: dict[tuple[str, int], list[str]] = {}
+    for key, names in endpoint_symbols.items():
+        keep = sorted(n for n in names
+                      if n in extern_names
+                      and n not in defined_by_c
+                      and n not in generated_defs)
+        if keep:
+            boundary[key] = keep
+    return ({addr: sorted(names) for addr, names in alias_sites.items()},
+            boundary)
+
+
+def _inject_generated_symbols(text: str, alias_sites: dict[int, list[str]],
+                              boundary: dict[tuple[str, int], list[str]],
+                              placed: set[str]) -> str:
+    out = []
+    vma = None
+    for line in text.splitlines(keepends=True):
+        m = _ASM_OBJ_VMA.match(line)
+        if m:
+            vma = int(m.group(1), 16)
+        out.append(line)
+        if _ASM_OBJ_LINE.match(line) and vma in alias_sites:
+            eol = "\r\n" if line.endswith("\r\n") else "\n"
+            for name in alias_sites[vma]:
+                if name not in placed:
+                    out.append(f".sym {name}, global{eol}")
+                    placed.add(name)
+    text = "".join(out)
+    range_m = _FILE_RANGE.search(text)
+    section_m = _SECTION_LINE.search(text)
+    if range_m and section_m:
+        section = (section_m.group(1)
+                   or "." + section_m.group(2)).lstrip(".")
+        end = int(range_m.group(2), 16)
+        for name in boundary.get((section, end), []):
+            if re.search(rf"^\s*\.(?:obj|sym|fn)\s+{re.escape(name)}\b",
+                         text, re.MULTILINE):
+                continue
+            eol = "\r\n" if "\r\n" in text else "\n"
+            if not text.endswith(("\n", "\r")):
+                text += eol
+            text += (f".obj {name}, global{eol}"
+                     f".endobj {name}{eol}")
+    return text
+
+
+def _write_generated(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = text.encode("utf-8")
+    if not path.exists() or path.read_bytes() != data:
+        path.write_bytes(data)
+
+
+def materialize_gfee01_asm(config: ProjectConfig) -> None:
+    if config.version != "GFEE01":
+        return
+    out_dir = config.out_path()
+    gen_dir = out_dir / "gen"
+    asm_dir = out_dir / "asm"
+    asm_units: list[str] = []
+    c_sources: list[str] = []
+    for lib in config.libs or []:
+        for obj in lib["objects"]:
+            source = obj.options.get("source") or obj.name
+            if source.endswith(".s"):
+                obj.options["src_dir"] = gen_dir.as_posix()
+                obj.options["source"] = source
+                asm_units.append(source)
+            elif source.lower().endswith((".c", ".cpp")):
+                c_sources.append(source)
+    if not (out_dir / "config.json").is_file():
+        return
+    ref_texts: dict[str, str] = {}
+    for source in asm_units:
+        ref = asm_dir / source
+        if not ref.is_file():
+            raise SystemExit(
+                f"generated source missing: {ref.as_posix()}\n"
+                f"    fix: rm build/GFEE01/config.json && "
+                "ninja build/GFEE01/config.json")
+        ref_texts[source] = ref.open(
+            encoding="utf-8", errors="replace", newline="").read()
+    alias_sites, boundary = _gfee01_symbol_plan(
+        Path("."), ref_texts, c_sources)
+    placed: set[str] = set()
+    for source, text in ref_texts.items():
+        _write_generated(
+            gen_dir / source,
+            _inject_generated_symbols(text, alias_sites, boundary, placed))
+    missing = sorted(
+        {name for names in alias_sites.values() for name in names} - placed)
+    if missing:
+        raise SystemExit(
+            "alias symbol(s) have no generated .obj at their address: "
+            + ", ".join(missing))
+
 
 # Game versions
 DEFAULT_VERSION = VERSIONS.index("GFEE01")
@@ -3919,6 +4091,7 @@ def build_config(args=None) -> ProjectConfig:
         import shlex
 
         from tools.fe9 import gfep01_reuse
+        from tools.fe9 import gfep01_auto
 
         manifest_path = target.reuse
         manifest = gfep01_reuse.read_manifest(manifest_path)
@@ -3940,6 +4113,7 @@ def build_config(args=None) -> ProjectConfig:
         gfep_syms = gfep01_reuse.load_symbols(gfep01_reuse.SYMBOLS_B)
         decl_types = gfep01_reuse.load_decl_types()
         gen_dir = config.out_path() / "gen"
+        gfep01_auto.materialize_sources(config.out_path())
         reconfig = list(config.reconfig_deps or [])
         reconfig.append(manifest_path)
         if patch_path.is_file():
@@ -3952,7 +4126,8 @@ def build_config(args=None) -> ProjectConfig:
             for obj in lib["objects"]:
                 known[obj.name] = (lib, obj)
 
-        def prepare_source(unit, opts, src_path, template_lib=None):
+        def prepare_source(unit, opts, src_path, template_lib=None,
+                           track_source=True):
             row = by_unit[unit]
             remap = gfep01_reuse.parse_remap_flags(
                 shlex.split(row.get("flags", "")))
@@ -3971,7 +4146,8 @@ def build_config(args=None) -> ProjectConfig:
             opts["src_dir"] = gen_dir.as_posix()
             opts["source"] = unit
             opts["extra_cflags"] = list(opts.get("extra_cflags") or [])
-            reconfig.append(src_path)
+            if track_source:
+                reconfig.append(src_path)
             return opts
 
         gfep_libs = []
@@ -4003,8 +4179,13 @@ def build_config(args=None) -> ProjectConfig:
                 raise SystemExit(
                     "GFEP01 manifest unit " + unit + " has no GFEE01 template")
             tlib, tobj = known[template]
-            src_path = Path(config.src_dir) / unit
-            if not src_path.is_file():
+            is_auto = unit.startswith("gfep01/auto/")
+            has_config = (config.out_path() / "config.json").is_file()
+            if is_auto:
+                src_path = gen_dir / unit
+            else:
+                src_path = Path(config.src_dir) / unit
+            if not src_path.is_file() and (not is_auto or has_config):
                 raise SystemExit(
                     "GFEP01 generated source missing: " + src_path.as_posix())
             opts = dict(tobj.options)
@@ -4015,7 +4196,13 @@ def build_config(args=None) -> ProjectConfig:
             if opts.get("extra_cflags"):
                 opts["extra_cflags"] = [f for f in opts["extra_cflags"]
                                         if not f.startswith("-lang")]
-            opts = prepare_source(unit, opts, src_path)
+            if src_path.is_file():
+                opts = prepare_source(unit, opts, src_path,
+                                      track_source=not is_auto)
+            else:
+                opts["src_dir"] = gen_dir.as_posix()
+                opts["source"] = unit
+                opts["extra_cflags"] = list(opts.get("extra_cflags") or [])
             key = id(tlib)
             if key not in extra_libs:
                 new_lib = {k: v for k, v in tlib.items() if k != "objects"}
@@ -4042,6 +4229,7 @@ def build_config(args=None) -> ProjectConfig:
         import shlex
 
         from tools.fe9 import gfej01_reuse
+        from tools.fe9 import gfej01_auto
 
         manifest_path = target.reuse
         manifest = gfej01_reuse.read_manifest(manifest_path)
@@ -4063,6 +4251,7 @@ def build_config(args=None) -> ProjectConfig:
         gfej_syms = gfej01_reuse.load_symbols(gfej01_reuse.SYMBOLS_B)
         decl_types = gfej01_reuse.load_decl_types()
         gen_dir = config.out_path() / "gen"
+        gfej01_auto.materialize_sources(config.out_path())
         reconfig = list(config.reconfig_deps or [])
         reconfig.append(manifest_path)
         if patch_path.is_file():
@@ -4075,7 +4264,8 @@ def build_config(args=None) -> ProjectConfig:
             for obj in lib["objects"]:
                 known[obj.name] = (lib, obj)
 
-        def prepare_source(unit, opts, src_path, template_lib=None):
+        def prepare_source(unit, opts, src_path, template_lib=None,
+                           track_source=True):
             row = by_unit[unit]
             remap = gfej01_reuse.parse_remap_flags(
                 shlex.split(row.get("flags", "")))
@@ -4094,7 +4284,8 @@ def build_config(args=None) -> ProjectConfig:
             opts["src_dir"] = gen_dir.as_posix()
             opts["source"] = unit
             opts["extra_cflags"] = list(opts.get("extra_cflags") or [])
-            reconfig.append(src_path)
+            if track_source:
+                reconfig.append(src_path)
             return opts
 
         gfej_libs = []
@@ -4126,8 +4317,13 @@ def build_config(args=None) -> ProjectConfig:
                 raise SystemExit(
                     "GFEJ01 manifest unit " + unit + " has no GFEE01 template")
             tlib, tobj = known[template]
-            src_path = Path(config.src_dir) / unit
-            if not src_path.is_file():
+            is_auto = unit.startswith("gfej01/auto/")
+            has_config = (config.out_path() / "config.json").is_file()
+            if is_auto:
+                src_path = gen_dir / unit
+            else:
+                src_path = Path(config.src_dir) / unit
+            if not src_path.is_file() and (not is_auto or has_config):
                 raise SystemExit(
                     "GFEJ01 generated source missing: " + src_path.as_posix())
             opts = dict(tobj.options)
@@ -4138,7 +4334,13 @@ def build_config(args=None) -> ProjectConfig:
             if opts.get("extra_cflags"):
                 opts["extra_cflags"] = [f for f in opts["extra_cflags"]
                                         if not f.startswith("-lang")]
-            opts = prepare_source(unit, opts, src_path)
+            if src_path.is_file():
+                opts = prepare_source(unit, opts, src_path,
+                                      track_source=not is_auto)
+            else:
+                opts["src_dir"] = gen_dir.as_posix()
+                opts["source"] = unit
+                opts["extra_cflags"] = list(opts.get("extra_cflags") or [])
             key = id(tlib)
             if key not in extra_libs:
                 new_lib = {k: v for k, v in tlib.items() if k != "objects"}
@@ -4299,6 +4501,7 @@ def build_config(args=None) -> ProjectConfig:
 if __name__ == "__main__":
     args = parser.parse_args()
     config = build_config(args)
+    materialize_gfee01_asm(config)
     # Write build.ninja and objdiff.json
     generate_build(config)
     # Edit-time validation of splits/registry state (tools/fe9/check.py):

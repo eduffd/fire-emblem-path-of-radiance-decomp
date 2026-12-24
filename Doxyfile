@@ -9,9 +9,8 @@
 
 PROJECT_NAME           = "Fire Emblem: Path of Radiance"
 PROJECT_BRIEF          = "Matching decompilation of Fire Emblem: Path of Radiance for the Nintendo GameCube (GFEE01 USA, GFEP01 Europe, GFEJ01 Japan)"
-# Square 256x256 crop of Ike from the official key art
-# FEPR_official_artwork_powers_of_tellius.jpg (Fire Emblem Wiki), matching
-# the square icon style of zeldaret/tp's docs/midna.png.
+# Original 256x256 repository artwork released under the repository's CC0
+# licence (LICENSE); no official game artwork is included.
 PROJECT_LOGO           = docs/logo.png
 OUTPUT_DIRECTORY       = docs/doxygen/
 OUTPUT_LANGUAGE        = English
@@ -31,8 +30,6 @@ FILE_PATTERNS          = *.c \
                          *.dox \
                          *.inc
 RECURSIVE              = YES
-EXCLUDE                = src/gfep01/auto \
-                         src/gfej01/auto
 
 EXTRACT_ALL            = YES
 EXTRACT_PRIVATE        = YES
