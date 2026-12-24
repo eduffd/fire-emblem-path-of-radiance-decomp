@@ -1478,21 +1478,17 @@ asm void fn_8003B4D4(...) {
     blr
 }
 
-asm void fn_8003B518(...) {
-    nofralloc
-    lwz r4, 0x188(r3)
-    lbz r0, 0x1b0(r3)
-    lbz r3, 0x22(r4)
-    add r0, r3, r0
-    extsb r3, r0
-    cmpwi r3, 0x28
-    ble L3b538
-    li r3, 0x28
-    L3b538:
-    extsb. r0, r3
-    bgelr
-    li r3, 0x0
-    blr
+signed char fn_8003B518(void *p) {
+    unsigned char *q = (unsigned char *)p;
+    unsigned char *a = *(unsigned char **)((char *)p + 0x188);
+    signed char v = (signed char)(a[0x22] + q[0x1b0]);
+    if (v > 0x28) {
+        v = 0x28;
+    }
+    if (v < 0) {
+        v = 0;
+    }
+    return v;
 }
 
 asm void fn_8003B548(...) {

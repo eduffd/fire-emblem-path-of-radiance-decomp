@@ -1,27 +1,21 @@
-extern void fn_8005F84C(...);
-extern void fn_8005F894(...);
+extern void fn_8005F84C(void *, int, int);
+extern int fn_8005F894(void *, int);
 extern void CompareStringRange(...);
-extern void ConstructString(...);
-extern void fn_800C9B6C(...);
+extern void ConstructString(void *, void *, void *);
+extern void fn_800C9B6C(void *, void *);
 extern void strlen(...);
 
 extern unsigned char lbl_802720E0[];
 
-asm void fn_800E5070(...) {
-    nofralloc
-    cmpwi r4, 0x0
-    blt L5084
-    lwz r0, 0xf8(r3)
-    cmplw r4, r0
-    blt L508C
-L5084:
-    li r3, 0x0
-    blr
-L508C:
-    mulli r0, r4, 0x1c
-    lwz r3, 0xfc(r3)
-    add r3, r3, r0
-    blr
+int fn_800E5070(void *a, int idx) {
+    if (idx < 0)
+        goto L_ret0;
+    if ((unsigned)idx < *(unsigned *)((char *)a + 0xf8))
+        goto L_compute;
+L_ret0:
+    return 0;
+L_compute:
+    return *(int *)((char *)a + 0xfc) + idx * 0x1c;
 }
 
 asm void fn_800E509C(...) {
@@ -102,54 +96,19 @@ L5194:
     blr
 }
 
-asm void fn_800E51A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r6, 0x100(r4)
-    cmplwi r6, 0x0
-    beq L51DC
-    lwz r5, 0x18(r6)
-    lwz r0, 0xcc(r4)
-    cmpw r5, r0
-    bne L51DC
-    mr r4, r6
-    bl fn_800C9B6C
-    b L51F0
-L51DC:
-    lis r4, lbl_802720E0@ha
-    addi r5, r1, 0x8
-    addi r4, r4, lbl_802720E0@l
-    addi r4, r4, 0x5
-    bl ConstructString
-L51F0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800E51A8(void *a3, void *a4) {
+    void *p = *(void **)((char *)a4 + 0x100);
+    if (p != 0 && *(int *)((char *)p + 0x18) == *(int *)((char *)a4 + 0xcc)) {
+        fn_800C9B6C(a3, p);
+    } else {
+        int x;
+        ConstructString(a3, lbl_802720E0 + 5, &x);
+    }
 }
 
-asm void fn_800E5200(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r5, 0x0
-    stw r0, 0x14(r1)
-    mr r0, r4
-    beq L522C
-    lwz r3, 0xe0(r3)
-    mr r4, r5
-    clrlwi r5, r0, 16
-    bl fn_8005F84C
-    b L5238
-L522C:
-    lwz r3, 0xe0(r3)
-    clrlwi r4, r0, 16
-    bl fn_8005F894
-L5238:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800E5200(void *a3, int a4, int a5) {
+    if (a5 != 0)
+        fn_8005F84C(*(void **)((char *)a3 + 0xe0), a5, a4 & 0xffff);
+    else
+        fn_8005F894(*(void **)((char *)a3 + 0xe0), a4 & 0xffff);
 }

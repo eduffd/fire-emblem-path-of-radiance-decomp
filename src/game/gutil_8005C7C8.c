@@ -91,7 +91,7 @@ extern void fn_8005F12C(...);
 
 extern void fn_8005F230(...);
 
-extern void fn_8005F378(...);
+int fn_8005F378(void *arg0);
 
 extern void fn_8005F3B8(...);
 
@@ -3256,27 +3256,30 @@ asm void fn_8005F230(...) {
     blr
 }
 
-asm void fn_8005F378(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    cmplwi r4, 0x0
-    beq L8005F398
-    lwz r0, 0x8c(r4)
-    cmplwi r0, 0x0
-    beq L8005F398
-    mr r3, r4
-    b fn_8005F378
-    L8005F398:
-    li r4, 0x0
-    L8005F39C:
-    lwz r3, 0x8c(r3)
-    cmplwi r3, 0x0
-    beq L8005F3B0
-    addi r4, r4, 0x1
-    b L8005F39C
-    L8005F3B0:
-    mr r3, r4
-    blr
+int fn_8005F378(void *arg0) {
+    void *p;
+    void *n;
+    void *q;
+    int c;
+
+    p = arg0;
+    for (;;) {
+        n = *(void **)((char *)p + 4);
+        if (n == 0 || *(void **)((char *)n + 0x8c) == 0) {
+            break;
+        }
+        p = n;
+    }
+    c = 0;
+    for (;;) {
+        q = *(void **)((char *)p + 0x8c);
+        if (q == 0) {
+            break;
+        }
+        c = c + 1;
+        p = q;
+    }
+    return c;
 }
 
 asm void fn_8005F3B8(...) {
