@@ -19,14 +19,14 @@
 // game/monster_800E8714.cpp: .text 0x800E8714-0x800E8888 (0x174, 1 fn).
 // Dtor-family shape per row 1517 (fn_800E86A4 / fn_800E8488 recipe): virtual
 // dispatch through the vtable at obj+0x40, then a constructed local object
-// (ctor fn_800C9ABC / consumer fn_800E7FB4 / dtor fn_800C9A60), then the
+// (ctor ConstructString / consumer fn_800E7FB4 / dtor DestroyString), then the
 // conditional fn_800E3040 call with five stack args. Sum/assignment shapes
 // follow the landed monster_800EDF58.c spelling (named sum temps, res temp
 // before the obj reassign).
 
-extern "C" void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
+extern "C" void ConstructString(void* arg0, void* arg1, void* arg2);
 extern "C" int fn_800E7FB4(void* arg0, void* arg1);
-extern "C" void fn_800C9A60(void* arg0, short arg1);
+extern "C" void DestroyString(void* arg0, short arg1);
 extern "C" void fn_800E3040(int a, void* b, int c, int d, int e, int f,
                             int g, int h, int i, int j, int k, int l, int m);
 
@@ -59,10 +59,10 @@ extern "C" void fn_800E8714(void* arg0, void* arg1) {
     vfn const* vt = *(vfn const**)((char*)arg0 + 0x40);
     vt[8](arg0, s1, s2, (char*)arg0 + 0xac, 1, lbl_80369F70, 0xff);
     obj = *(int*)arg0;
-    fn_800C9ABC(x, lbl_802723E8, y);
+    ConstructString(x, lbl_802723E8, y);
     res = fn_800E7FB4((void*)obj, x);
     obj = res;
-    fn_800C9A60(x, -1);
+    DestroyString(x, -1);
     if (*(unsigned char*)((char*)arg0 + 0x9c) != 0) {
         fn_800E3040(obj, arg1, flag, *(int*)((char*)arg0 + 0x48),
                     *(int*)((char*)arg0 + 0x4c), *(int*)((char*)arg0 + 0x44),

@@ -1,6 +1,6 @@
 
 extern void fn_8001D2A4(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern unsigned char lbl_802CA264[];
 
 asm void fn_8014D2CC(...) {
@@ -22,7 +22,7 @@ asm void fn_8014D2CC(...) {
     L4D300:
     mr r3, r29
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L4D324
@@ -47,7 +47,7 @@ asm void fn_8014D2CC(...) {
     L4D354:
     mr r3, r28
     mr r4, r29
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L4D378

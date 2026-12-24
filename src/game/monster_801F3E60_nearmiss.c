@@ -24,7 +24,7 @@ extern void Prim2DBeginStateSetup(void);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DSetStateTransform(float, float, float, float);
 extern void Prim2DSetAlphaScale(unsigned char);
-extern void fn_80009B80(int);
+extern void Prim2DSetRgbScale(int);
 extern void fn_80009B98(void);
 extern void Prim2DAddStateDepth(float);
 extern void Prim2DLoadTexture(void*, int, int);
@@ -41,7 +41,7 @@ extern void* GetEntryByIndex(void*, int);
 extern int GetPaletteColor(int);
 extern void fn_80009BC0(void*, void*);
 extern void fn_80152010(int, int, int, int, int);
-extern char* fn_8000E0E4(char*);
+extern char* ResolveMessageText(char*);
 extern char* fn_80019E8C(char*);
 extern int fn_801E3570(char*, char*);
 extern int fn_800A8A88(void*);
@@ -258,7 +258,7 @@ void fn_801F3E60(void* arg0) {
         Prim2DBeginStateSetup();
         Prim2DSetTextureObject(0, 0x13);
         Prim2DEndStateSetup();
-        DrawFormattedText(0xb4, 0x3d, 2, 0, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(p + 0x3c));
+        DrawFormattedText(0xb4, 0x3d, 2, 0, 0, lbl_8036B854, lbl_8036B858, ResolveMessageText(p + 0x3c));
         Prim2DBeginStateSetup();
         Prim2DAddStateDepth(lbl_8036B850);
         Prim2DEndStateSetup();
@@ -322,9 +322,9 @@ void fn_801F3E60(void* arg0) {
             }
             Prim2DBeginStateSetup();
             if (i == *(short*)(p + 0xc)) {
-                fn_80009B80(0x80);
+                Prim2DSetRgbScale(0x80);
             } else {
-                fn_80009B80(0x40);
+                Prim2DSetRgbScale(0x40);
             }
             Prim2DAddStateDepth(lbl_8036B850);
             Prim2DEndStateSetup();
@@ -345,10 +345,10 @@ void fn_801F3E60(void* arg0) {
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B850);
             Prim2DEndStateSetup();
-            DrawFormattedText((short)(0xb0 - MeasureTextWidth(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
-                        (short)(y + 7), 1, 1, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(str));
+            DrawFormattedText((short)(0xb0 - MeasureTextWidth(ResolveMessageText(str), -1, lbl_8036B854) / 2),
+                        (short)(y + 7), 1, 1, 0, lbl_8036B854, lbl_8036B858, ResolveMessageText(str));
             Prim2DBeginStateSetup();
-            fn_80009B80(0x80);
+            Prim2DSetRgbScale(0x80);
             Prim2DAddStateDepth(lbl_8036B854);
             Prim2DEndStateSetup();
             y += 0x30;
@@ -397,8 +397,8 @@ void fn_801F3E60(void* arg0) {
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B850);
             Prim2DEndStateSetup();
-            DrawFormattedText((short)(0x130 - MeasureTextWidth(fn_8000E0E4(str), -1, lbl_8036B854) / 2),
-                        0x77, 1, 1, 0, lbl_8036B854, lbl_8036B858, fn_8000E0E4(str));
+            DrawFormattedText((short)(0x130 - MeasureTextWidth(ResolveMessageText(str), -1, lbl_8036B854) / 2),
+                        0x77, 1, 1, 0, lbl_8036B854, lbl_8036B858, ResolveMessageText(str));
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B85C);
             Prim2DEndStateSetup();
@@ -464,7 +464,7 @@ void fn_801F3E60(void* arg0) {
                 }
             } else {
                 DrawFormattedText((short)(s23 + 0xc), fval, 1, 1, 0, lbl_8036B854, lbl_8036B858,
-                            fn_8000E0E4((char*)*(unsigned int*)((char*)*(void**)(p + 0x34) + idx * 8)));
+                            ResolveMessageText((char*)*(unsigned int*)((char*)*(void**)(p + 0x34) + idx * 8)));
             }
             Prim2DBeginStateSetup();
             Prim2DAddStateDepth(lbl_8036B8A8);

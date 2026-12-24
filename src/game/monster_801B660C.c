@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void LinearInterpolate(...);
 extern void StartSoundEffect(...);
 extern unsigned char lbl_8027C248[];
@@ -61,7 +61,7 @@ asm void fn_801B660C(...) {
     cmpw r3, r0
     bne LB66E0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LB66E0:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)

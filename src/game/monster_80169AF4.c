@@ -3,17 +3,17 @@ extern void fn_8000A408(...);
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);
 extern void fn_8000BD98(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_8000C5B8(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_80023FF4(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8003FCCC(...);
 extern void fn_8005BA10(...);
 extern void fn_8005C8B4(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void fn_80109020(...);
@@ -106,7 +106,7 @@ asm void fn_80169B34(...) {
     mr r3, r31
     bl fn_8013FEC0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -173,7 +173,7 @@ asm void fn_80169BF4(...) {
     lwz r4, 0x50(r30)
     mr r3, r30
     stb r31, 0x62(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -221,7 +221,7 @@ asm void fn_80169C94(...) {
     lwz r4, 0x50(r30)
     mr r3, r30
     stb r31, 0x62(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -278,7 +278,7 @@ asm void fn_80169D58(...) {
     mr r3, r31
     bl fn_8013FEC0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -318,7 +318,7 @@ asm void fn_80169DEC(...) {
     mr r3, r31
     bl fn_8013FEC0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -389,7 +389,7 @@ asm void fn_80169EB4(...) {
     mr r4, r31
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     mr r3, r31
     li r4, -0x1000
     li r5, 0x0
@@ -426,7 +426,7 @@ asm void fn_80169F30(...) {
     b L69fac
     L69f68:
     li r4, 0x11
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L69fac
     L69f74:
     lwz r3, 0x4c(r31)
@@ -443,7 +443,7 @@ asm void fn_80169F30(...) {
     bl SetObjectText
     L69fa4:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L69fac:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -467,7 +467,7 @@ asm void fn_80169FC0(...) {
     li r5, 0x0
     stfs f0, 0x18(r3)
     sth r0, 0x1e(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     mr r31, r3
     bl fn_8000C5B8
     li r0, 0x0
@@ -594,7 +594,7 @@ asm void fn_8016A0CC(...) {
     bl fn_8003FCCC
     stw r3, 0x48(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L6a1a8:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)
@@ -772,7 +772,7 @@ asm void fn_8016A400(...) {
     li r5, 0x0
     stfs f0, 0x18(r3)
     sth r0, 0x1e(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     mr r31, r3
     bl fn_8000C5B8
     li r4, 0x1
@@ -847,7 +847,7 @@ asm void fn_8016A400(...) {
     sth r6, 0x14(r3)
     stfs f0, 0x18(r3)
     sth r0, 0x1e(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     li r0, 0x0
     stb r0, 0x61(r3)
     stw r3, 0x50(r30)
@@ -943,7 +943,7 @@ asm void fn_8016A650(...) {
     extsh. r0, r31
     ble L6a688
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L6a688:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -991,7 +991,7 @@ asm void fn_8016A6DC(...) {
     extsh. r0, r4
     ble L6a720
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L6a720:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -1067,7 +1067,7 @@ asm void fn_8016A7F8(...) {
     addi r3, r3, lbl_80277BC0@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x16b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

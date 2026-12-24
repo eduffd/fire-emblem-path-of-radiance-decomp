@@ -17,7 +17,7 @@ extern void OSGetTick(...);
 extern void fn_800056CC(...);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800EBF58(...);
 extern void fn_8017A310(...);
 extern void fn_8017A600(...);
@@ -84,7 +84,7 @@ asm void fn_800EB884(...) {
     li r5, 0x0
     addi r3, r6, 0x6000
     addi r4, r4, 0x97
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lis r5, lbl_80320C20@ha
     lis r4, 0x2
     addi r5, r5, lbl_80320C20@l
@@ -446,7 +446,7 @@ asm void fn_800EBD78(...) {
     stw r6, 0x8(r29)
     stb r6, 0xc(r29)
     stw r0, 0x10(r29)
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x0(r29)
     li r0, 0x1
     lwz r3, 0x0(r29)

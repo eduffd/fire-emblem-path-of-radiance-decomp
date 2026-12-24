@@ -1,13 +1,13 @@
 
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80015610(...);
 extern void fn_8001DD04(...);
 extern void fn_8001DD54(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
-extern void fn_80037BBC(...);
+extern void SetActiveMapGrid(...);
+extern void GetItemSlot(...);
 extern void fn_8003863C(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_800F7838(...);
 extern void fn_800F7994(...);
 extern void fn_800FB96C(...);
@@ -53,7 +53,7 @@ asm void fn_8010CACC(...) {
     bl fn_80022DAC
     lwz r3, 0x2c(r1)
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r3, 0x2c(r1)
     li r5, 0x0
     lbz r0, 0x19f(r15)
@@ -74,7 +74,7 @@ asm void fn_8010CACC(...) {
     L0CB70:
     lwz r4, 0x10(r1)
     mr r3, r15
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     mr r3, r15
     li r5, -0x1
@@ -88,7 +88,7 @@ asm void fn_8010CACC(...) {
     stw r0, 0x24(r1)
     li r19, 0x0
     extsb r20, r20
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r3, 0x0(r3)
     cmplwi r3, 0x0
     beq L0CBD0
@@ -100,7 +100,7 @@ asm void fn_8010CACC(...) {
     li r18, 0x0
     L0CBD4:
     mr r3, r15
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -348,7 +348,7 @@ asm void fn_8010CF28(...) {
     addi r4, r1, 0x8
     li r20, 0x0
     li r3, 0x0
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802CA518@ha
     li r21, 0x1
     addi r26, r3, lbl_802CA518@l

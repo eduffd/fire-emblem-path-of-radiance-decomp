@@ -1,4 +1,4 @@
-extern void fn_8000C188(void);
+extern void ProcClearCallback(void);
 extern void* lbl_80367240;
 
 void fn_800C5F9C(void* arg0) {
@@ -7,6 +7,6 @@ void fn_800C5F9C(void* arg0) {
         ((*(unsigned int*)((char*)lbl_80367240 + 4) &
           (*(unsigned int*)((char*)lbl_80367240 + 8) ^ *(unsigned int*)((char*)lbl_80367240 + 4))) & 0x1f70)) {
         *(unsigned int*)((char*)arg0 + 0x3c) = 0;
-        fn_8000C188();
+        ProcClearCallback();
     }
 }

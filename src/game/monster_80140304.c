@@ -1,8 +1,8 @@
 
 extern void EvaluateEaseCurve(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_800C428C(...);
+extern void CreateProcInstance(...);
+extern void OperatorDelete(...);
 extern void fn_80136F2C(...);
 extern void fn_8013FC68(...);
 extern void fn_8013FCE0(...);
@@ -74,7 +74,7 @@ asm void fn_80140304(...) {
     extsh. r0, r31
     ble L403D4
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L403D4:
     lwz r0, 0x34(r1)
     mr r3, r30
@@ -409,7 +409,7 @@ asm void fn_80140830(...) {
     lis r5, lbl_802922B8@ha
     mr r4, r3
     addi r3, r5, lbl_802922B8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r26, r3
     L40884:
     cmplwi r26, 0x0

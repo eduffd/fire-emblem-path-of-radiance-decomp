@@ -1,7 +1,7 @@
 
 extern void HeapAlloc(...);
-extern void fn_800C9400(...);
-extern void fn_800C9A60(...);
+extern void CompareStringRange(...);
+extern void DestroyString(...);
 extern void fn_800DF6DC(...);
 extern void fn_800E01C8(...);
 
@@ -80,14 +80,14 @@ asm void fn_800E4454(...) {
     lwz r6, 0x8(r28)
     addi r3, r1, 0x8
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne Le44f8
     li r30, 0x1
     Le44f8:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     clrlwi. r0, r30, 24
     beq Le4514
     mr r3, r31

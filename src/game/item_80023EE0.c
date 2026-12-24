@@ -9,10 +9,10 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void fn_8000B920(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern unsigned char lbl_80284588[];
 extern float lbl_80368DA8;
 extern float lbl_80368DAC;
@@ -111,7 +111,7 @@ asm void fn_80023FF4(...) {
     L24010:
     addi r0, r25, 0x40
     lbzx r3, r28, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     bl DestroyProcInstance
     addi r25, r25, 0x1
     L24024:
@@ -157,7 +157,7 @@ asm void fn_80023FF4(...) {
     lis r3, lbl_80284588@ha
     mr r4, r28
     addi r3, r3, lbl_80284588@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r27, r3
     mr r3, r29
     stw r25, 0x34(r27)
@@ -207,7 +207,7 @@ asm void fn_80023FF4(...) {
     extsb r0, r0
     add r3, r28, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r28
@@ -255,7 +255,7 @@ asm void fn_800241C8(...) {
     blr
 }
 
-asm void fn_80024214(...) {
+asm void MenuItemDrawLabel(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0

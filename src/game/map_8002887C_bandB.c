@@ -20,7 +20,7 @@ extern void fn_800F0C30(unsigned char a, unsigned char b, signed char c);
 extern unsigned char lbl_802EF4C8[0x20];
 extern void fn_8018DC18(void);
 extern void DestroyProcInstance(unsigned long arg);
-extern void fn_8000C070(unsigned long a, unsigned long b);
+extern void ProcJumpToLabel(unsigned long a, unsigned long b);
 extern unsigned char fn_800281F4(void* arg);
 extern void fn_800281D8(void* arg);
 
@@ -46,7 +46,7 @@ void fn_80028B94(unsigned long arg) {
     case 0x1B:
     case 0x1C:
     case 0x28:
-        fn_8000C070(arg, 6);
+        ProcJumpToLabel(arg, 6);
         break;
     default:
     rest:
@@ -56,7 +56,7 @@ void fn_80028B94(unsigned long arg) {
             fn_800AA4F8(work);
             fn_800F0C30(work->field19E, work->field19F,
                         (signed char)lbl_802EF4C8[0x11]);
-            fn_8000C070(arg, 3);
+            ProcJumpToLabel(arg, 3);
         }
         break;
     }

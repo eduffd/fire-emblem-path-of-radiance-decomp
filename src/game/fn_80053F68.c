@@ -11,7 +11,7 @@ extern void Prim2DSetStateTransform(float, float, float, float);
 extern void fn_8005F7B0(void*, unsigned char);
 extern void fn_8005F7E0(void*, unsigned char, unsigned char, unsigned char);
 extern void fn_80060060(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern unsigned char fn_800AA188(void*);
 extern void fn_8005E644(void*);
 extern void fn_800609DC(void*);
@@ -91,7 +91,7 @@ void fn_80053F68(void* arg) {
         *(signed char*)((char*)*(void**)((char*)arg + 0x30) + 3) = b;
         n = (int)LinearInterpolate(lbl_80369084, lbl_803690C4, lbl_803690C8, (float)*(signed char*)((char*)*(void**)((char*)arg + 0x30) + 3));
         if (n == 0) {
-            fn_8000C188(arg);
+            ProcClearCallback(arg);
         }
     }
 
@@ -142,6 +142,6 @@ void fn_80053F68(void* arg) {
     if ((signed char)*(unsigned char*)((char*)node2 + 4) >= 0) {
         *(unsigned char*)((char*)node2 + 4) = *(unsigned char*)((char*)node2 + 4) - 1;
     } else {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }

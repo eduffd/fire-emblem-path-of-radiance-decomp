@@ -1,10 +1,10 @@
 
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_800213D0(...);
 extern void fn_80022748(...);
 extern void fn_800227F8(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
+extern void SetActiveMapGrid(...);
 extern void fn_80028160(...);
 extern void fn_800283C8(...);
 extern void fn_8004A1F0(...);
@@ -137,7 +137,7 @@ asm void fn_800AA4F8(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x5
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r30)
     addi r3, r3, lbl_802CA518@l
@@ -157,7 +157,7 @@ asm void fn_800AA4F8(...) {
     lis r3, lbl_8026E770@ha
     addi r3, r3, lbl_8026E770@l
     addi r3, r3, 0xce
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_80091A1C
     b LAA5D4
     LAA5B0:
@@ -168,7 +168,7 @@ asm void fn_800AA4F8(...) {
     lis r3, lbl_8026E770@ha
     addi r3, r3, lbl_8026E770@l
     addi r3, r3, 0xd9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_80091A1C
     LAA5D4:
     bl fn_8004A224

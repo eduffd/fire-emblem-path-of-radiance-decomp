@@ -1,5 +1,5 @@
 
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void strcmp(...);
 
 extern unsigned char jumptable_80284470[];
@@ -578,55 +578,55 @@ asm void fn_8001E5D0(...) {
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x317
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x31e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x325
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x32c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x333
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x33a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x341
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     clrlwi. r0, r4, 24
     beq L_8001E6A8
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x348
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     L_8001E6A8:
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x34f
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l
     addi r3, r3, 0x356
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001E70C
     lis r3, lbl_80268820@ha
     addi r3, r3, lbl_80268820@l

@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
@@ -77,7 +77,7 @@ asm void fn_800CA7F4(...) {
     bl memcpy
     LCA8E0:
     lwz r3, 0x8(r29)
-    bl fn_800C428C
+    bl OperatorDelete
     LCA8E8:
     stw r28, 0x8(r29)
     stw r27, 0x4(r29)

@@ -3,10 +3,10 @@
    (game/monster_801651D8.c): guard on arg0, first field store, the DOL's
    duplicate arg0 null test (kept by the source, dead in the object),
    second field store + call, then the signed-short arg1 > 0 gate on
-   fn_800C428C; returns arg0. */
+   OperatorDelete; returns arg0. */
 
 extern void fn_80165100(void*, int);
-extern void fn_800C428C(void*);
+extern void OperatorDelete(void*);
 
 extern unsigned char lbl_8029656C[];
 extern unsigned char lbl_80293B74[];
@@ -23,7 +23,7 @@ void* fn_80193AF0(V* arg0, short arg1) {
             fn_80165100(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

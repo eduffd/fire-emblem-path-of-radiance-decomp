@@ -1,16 +1,16 @@
 extern void FindProcInstance(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void GetBMap(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DF724(...);
 extern void fn_800E2CF4(...);
 extern void fn_800E2E60(...);
@@ -59,7 +59,7 @@ asm void fn_80122E80(...) {
     addi r0, r4, lbl_802902E8@l
     li r4, -0x1
     stw r0, 0x40(r30)
-    bl fn_800C9A60
+    bl DestroyString
     cmplwi r30, 0x0
     beq L22ed8
     lis r4, lbl_8028E090@ha
@@ -72,7 +72,7 @@ asm void fn_80122E80(...) {
     extsh. r0, r31
     ble L22ee8
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L22ee8:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -380,7 +380,7 @@ asm void fn_80123308(...) {
     mr r4, r3
     addi r3, r1, 0x34
     addi r5, r1, 0x24
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r5, 0x38(r25)
     lis r0, 0x4330
     lwz r4, 0x48(r25)
@@ -491,7 +491,7 @@ asm void fn_80123308(...) {
     bge L23480
     addi r3, r1, 0x34
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     b L23620
     L23504:
     lwz r3, 0x68(r25)
@@ -501,7 +501,7 @@ asm void fn_80123308(...) {
     mr r4, r3
     addi r3, r1, 0x28
     addi r5, r1, 0x20
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r6, 0x38(r25)
     lis r3, 0x4330
     lbz r0, 0x53(r25)
@@ -566,7 +566,7 @@ asm void fn_80123308(...) {
     blt L235a8
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L23620:
     lmw r24, 0xe0(r1)
     lwz r0, 0x104(r1)
@@ -651,7 +651,7 @@ asm void fn_801236CC(...) {
     stw r0, 0x48(r1)
     stw r0, 0x50(r1)
     stw r0, 0x4c(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xc0
     addi r5, r1, 0x3c
@@ -665,13 +665,13 @@ asm void fn_801236CC(...) {
     bl SetString
     addi r3, r1, 0x3c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80274DB0@ha
     addi r3, r1, 0x30
     addi r4, r4, lbl_80274DB0@l
     addi r5, r1, 0x10
     addi r4, r4, 0x1a
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xa0
     addi r5, r1, 0x30
@@ -685,13 +685,13 @@ asm void fn_801236CC(...) {
     bl SetString
     addi r3, r1, 0x30
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80274DB0@ha
     addi r3, r1, 0x24
     addi r4, r4, lbl_80274DB0@l
     addi r5, r1, 0xc
     addi r4, r4, 0x1f
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x80
     addi r5, r1, 0x24
@@ -700,7 +700,7 @@ asm void fn_801236CC(...) {
     addi r3, r1, 0x24
     li r4, -0x1
     stw r0, 0x68(r29)
-    bl fn_800C9A60
+    bl DestroyString
     lfs f1, lbl_8036A2F8(r0)
     lis r3, lbl_80274DB0@ha
     addi r4, r3, lbl_80274DB0@l
@@ -719,7 +719,7 @@ asm void fn_801236CC(...) {
     stfs f0, 0x88(r29)
     stfs f0, 0x8c(r29)
     stw r0, 0x90(r29)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x60
     addi r5, r1, 0x18
@@ -728,7 +728,7 @@ asm void fn_801236CC(...) {
     addi r3, r1, 0x18
     li r4, -0x1
     stw r0, 0x94(r29)
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, lbl_80274DB0@ha
     addi r3, r3, lbl_80274DB0@l
     addi r3, r3, 0x2b
@@ -740,7 +740,7 @@ asm void fn_801236CC(...) {
     addi r3, r1, 0x48
     li r4, 0x0
     addi r6, r6, 0x2b
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne L238c8
     li r0, 0x1
@@ -756,10 +756,10 @@ asm void fn_801236CC(...) {
     stw r3, 0x60(r29)
     addi r3, r1, 0x48
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x54
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0xf4(r1)
     mr r3, r29
     lwz r31, 0xec(r1)
@@ -836,7 +836,7 @@ asm void fn_80123988(...) {
     lfs f0, lbl_8036A30C(r0)
     stfs f1, 0x44(r29)
     stfs f0, 0x48(r29)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, 0x30(r29)
     lbz r0, lbl_8036728A(r0)
     stw r0, 0x34(r29)
@@ -860,34 +860,34 @@ asm void fn_80123988(...) {
     L23a54:
     lwz r4, 0x30(r29)
     addi r3, r31, 0xb4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x3c
     stb r0, 0x4f(r3)
     b L23b8c
     L23a6c:
     lwz r4, 0x30(r29)
     addi r3, r31, 0xb4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x1e
     stb r0, 0x4f(r3)
     b L23b8c
     L23a84:
     lwz r4, 0x30(r29)
     addi r3, r31, 0xb4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x64
     stb r0, 0x4f(r3)
     b L23b8c
     L23a9c:
     lwz r4, 0x30(r29)
     addi r3, r31, 0x8c
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stb r30, 0x4c(r3)
     b L23b8c
     L23ab0:
     lwz r4, 0x30(r29)
     addi r3, r31, 0x60
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x0
     stb r0, 0x4c(r3)
     b L23b8c
@@ -903,44 +903,44 @@ asm void fn_80123988(...) {
     bctr
     lwz r4, 0x30(r29)
     addi r3, r31, 0x0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0x0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0xb4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x3c
     stb r0, 0x4f(r3)
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0xb4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x1e
     stb r0, 0x4f(r3)
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0xb4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x64
     stb r0, 0x4f(r3)
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0x8c
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stb r30, 0x4c(r3)
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0x60
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x0
     stb r0, 0x4c(r3)
     b L23b8c
     lwz r4, 0x30(r29)
     addi r3, r31, 0x3c
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L23b8c:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -959,7 +959,7 @@ asm void fn_80123BA8(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80290408@l
     stw r31, 0xc(r1)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     bl fn_80123988
     lwz r0, 0x14(r1)

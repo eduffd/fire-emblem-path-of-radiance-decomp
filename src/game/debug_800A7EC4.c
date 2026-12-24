@@ -11,7 +11,7 @@ extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
 extern void fn_80007770(...);
 extern void Prim2DSetQuadRect(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetStateTransform(...);
@@ -19,13 +19,13 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000BCA4(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
+extern void FindProcInstanceByName(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
 extern void fn_8000CEE4(...);
-extern void fn_8000D354(...);
-extern void fn_8000E0E4(...);
+extern void FindNamedEntry(...);
+extern void ResolveMessageText(...);
 extern void fn_8005C7C8(...);
 extern void fn_8005C84C(...);
 extern void GXInitTexObjFromEntry(...);
@@ -129,7 +129,7 @@ asm void fn_800A7EC4(...) {
     stw r0, 0x84(r1)
     addi r3, r5, lbl_8028C7F8@l
     stmw r22, 0x58(r1)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r4, lbl_80369B28(r0)
     mr r25, r3
     lwz r0, lbl_80369B2C(r0)
@@ -216,7 +216,7 @@ asm void fn_800A7EC4(...) {
     lis r3, lbl_8028C814@ha
     mr r4, r25
     addi r3, r3, lbl_8028C814@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lha r4, 0x0(r22)
     lis r0, 0x4330
     stw r0, 0x38(r1)
@@ -367,7 +367,7 @@ asm void fn_800A80F0(...) {
     lwz r6, 0x5c(r1)
     bl Prim2DSetColor
     lfs f1, lbl_80369B54(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     bl Prim2DIncrementPrimCount
     psq_l f31, 0x78(r1), 0, 0
     lwz r0, 0x84(r1)
@@ -435,7 +435,7 @@ asm void fn_800A82B0(...) {
     fadds f4, f0, f2
     bl fn_80007770
     lfs f1, lbl_80369B7C(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     lwz r3, 0x30(r31)
@@ -456,7 +456,7 @@ asm void fn_800A82B0(...) {
     li r6, 0x0
     bl Prim2DSetColor
     lfs f1, lbl_80369B80(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     bl Prim2DIncrementPrimCount
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -473,7 +473,7 @@ asm void fn_800A83C8(...) {
     addi r3, r3, lbl_8026E3C0@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x39
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -897,7 +897,7 @@ asm void fn_800A893C(...) {
     addi r3, r3, 0x5f
     b La8968
     La8964:
-    bl fn_8000E0E4
+    bl ResolveMessageText
     La8968:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -913,11 +913,11 @@ asm void fn_800A8978(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     lwz r3, 0x4(r3)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq La89a8
     lwz r3, 0x4(r31)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b La89ac
     La89a8:
     lwz r3, 0x0(r31)
@@ -988,7 +988,7 @@ asm void fn_800A8A64(...) {
     mflr r0
     stw r0, 0x14(r1)
     lwz r3, 0x8(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -1005,11 +1005,11 @@ asm void fn_800A8A88(...) {
     lwz r3, 0x4(r3)
     cmplwi r3, 0x0
     beq La8ab0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b La8ad0
     La8ab0:
     lwz r3, 0xc(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq La8acc
     lwz r3, 0xc(r31)
@@ -1070,7 +1070,7 @@ asm void fn_800A8B18(...) {
     bne La8b84
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     La8b84:
     li r0, 0x1
     stb r0, lbl_803677FC(r0)
@@ -1124,7 +1124,7 @@ asm void fn_800A8BD8(...) {
     mr r3, r31
     stb r0, 0x38(r31)
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     La8c38:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1390,7 +1390,7 @@ asm void fn_800A8FE8(...) {
     and r0, r5, r0
     andi. r0, r0, 0x1100
     beq La9020
-    bl fn_8000C188
+    bl ProcClearCallback
     b La9038
     La9020:
     bl fn_800A5C88
@@ -1398,7 +1398,7 @@ asm void fn_800A8FE8(...) {
     bne La9038
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     La9038:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

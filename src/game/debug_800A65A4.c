@@ -1,6 +1,6 @@
 
 extern void fn_801044E0(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8019C8A4(...);
 extern void fn_801A4714(...);
 extern void fn_801A75DC(...);
@@ -17,7 +17,7 @@ asm void fn_800A65D4(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LA6604
     li r3, 0x0
@@ -25,7 +25,7 @@ asm void fn_800A65D4(...) {
     LA6604:
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r0, r3, 24
     cntlzw r0, r0
     srwi r3, r0, 5

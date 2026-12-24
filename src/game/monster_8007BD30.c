@@ -1,7 +1,7 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void ProcJumpToLabel(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void fn_802002F0(...);
 extern unsigned char lbl_8026C640[];
 extern unsigned char lbl_80288AD8[];
@@ -24,7 +24,7 @@ asm void fn_8007BD30(...) {
     mr r25, r9
     mr r3, r4
     addi r27, r8, lbl_80288AD8@l
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L7BD74
     mr r28, r3
@@ -33,7 +33,7 @@ asm void fn_8007BD30(...) {
     lis r3, lbl_8026C640@ha
     addi r3, r3, lbl_8026C640@l
     addi r3, r3, 0xef
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r28, r3
     L7BD88:
     lis r3, lbl_80312040@ha
@@ -53,7 +53,7 @@ asm void fn_8007BD30(...) {
     L7BDBC:
     mr r4, r25
     addi r3, r27, 0x0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r7, 0x4330
     xoris r0, r22, 0x8000
     stw r0, 0xc(r1)
@@ -106,7 +106,7 @@ asm void fn_8007BD30(...) {
     L7BE84:
     mr r4, r25
     addi r3, r27, 0x18
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r6, 0x4330
     xoris r0, r22, 0x8000
     stw r0, 0x14(r1)
@@ -157,7 +157,7 @@ asm void fn_8007BD30(...) {
     beq L7BF5C
     mr r4, r25
     addi r3, r27, 0xc8
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, 0x50(r25)
     L7BF5C:
     lhz r0, 0x18(r28)
@@ -165,7 +165,7 @@ asm void fn_8007BD30(...) {
     beq L7BFEC
     mr r4, r25
     addi r3, r27, 0xe4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     rlwinm r0, r24, 0, 28, 29
     stw r3, 0x54(r25)
     cmpwi r0, 0x8
@@ -187,7 +187,7 @@ asm void fn_8007BD30(...) {
     sth r4, 0x36(r3)
     li r4, 0x8
     sth r0, 0x38(r3)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L7BFEC
     L7BFC8:
     lwz r3, 0x54(r25)
@@ -198,7 +198,7 @@ asm void fn_8007BD30(...) {
     sth r4, 0x36(r3)
     li r4, 0x9
     sth r0, 0x38(r3)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L7BFEC:
     stwx r25, r30, r29
     lwz r3, 0x34(r25)

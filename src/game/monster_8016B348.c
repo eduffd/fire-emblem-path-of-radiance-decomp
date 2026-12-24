@@ -8,9 +8,9 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_801533F8(...);
 extern void fn_80176888(...);
@@ -58,7 +58,7 @@ asm void fn_8016B348(...) {
     lfs f1, lbl_8036A9CC(r0)
     srawi r31, r0, 1
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r5, 0x30(r29)
     lis r4, 0x4330
     lha r0, 0x32(r29)
@@ -195,7 +195,7 @@ asm void fn_8016B538(...) {
     bl FindProcInstance
     stw r31, 0x50(r3)
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x4
     L6B5D4:
     lwz r0, 0x24(r1)

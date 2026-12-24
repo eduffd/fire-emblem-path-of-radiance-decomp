@@ -1,6 +1,6 @@
 
-extern void fn_8000D354(...);
-extern void fn_8000E0E4(...);
+extern void FindNamedEntry(...);
+extern void ResolveMessageText(...);
 
 extern unsigned char lbl_80268820[];
 extern unsigned char jumptable_8028439C[];
@@ -77,11 +77,11 @@ asm void fn_8001D070(...) {
     b L_8001D1D0
     L_8001D168:
     lwz r3, 0x4(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L_8001D184
     lwz r3, 0x4(r31)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L_8001D188
     L_8001D184:
     lwz r3, 0x0(r31)

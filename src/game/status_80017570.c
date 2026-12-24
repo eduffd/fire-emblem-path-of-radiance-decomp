@@ -1,4 +1,4 @@
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 
 extern char jumptable_80284150[];
 
@@ -113,7 +113,7 @@ asm void fn_80017570(...) {
     addi r3, r3, lbl_80268128@l
     addi r3, r3, 0x195
     L17718:
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

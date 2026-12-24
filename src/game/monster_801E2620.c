@@ -8,7 +8,7 @@ extern void fn_800056CC(...);
 extern void CreateProcChild(...);
 extern void HeapFree(...);
 extern void fn_800C4604(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800EA540(...);
 extern void fn_800EB520(...);
 extern void fn_800EB760(...);
@@ -99,7 +99,7 @@ asm void fn_801E2620(...) {
     addi r4, r4, lbl_8027E980@l
     li r5, 0x0
     addi r4, r4, 0x14e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r27, r3
     bl fn_800EC1F8
     lwz r5, 0x4c(r30)
@@ -296,7 +296,7 @@ asm void fn_801E2620(...) {
     addi r4, r4, lbl_8027E980@l
     li r5, 0x0
     addi r4, r4, 0x14e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r23, r3
     bl fn_800EC1F8
     lwz r5, 0x4c(r28)

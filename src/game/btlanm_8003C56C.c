@@ -1,21 +1,21 @@
-extern void* fn_8000D354(int);
+extern void* FindNamedEntry(int);
 
 void fn_8003C56C(void* arg, int id) {
-    void* res = fn_8000D354(id);
+    void* res = FindNamedEntry(id);
     if (res != 0) {
         *(void**)((char*)arg + 0x244) = *(void**)res;
     }
 }
 
 void fn_8003C5AC(void* arg, int id) {
-    void* res = fn_8000D354(id);
+    void* res = FindNamedEntry(id);
     if (res != 0) {
         *(void**)((char*)arg + 0x240) = *(void**)res;
     }
 }
 
 void fn_8003C5EC(void* arg, int id) {
-    void* res = fn_8000D354(id);
+    void* res = FindNamedEntry(id);
     if (res != 0) {
         *(void**)((char*)arg + 0x23c) = *(void**)((char*)res + 0x14);
         *(unsigned char*)((char*)arg + 0x251) = 0;
@@ -23,7 +23,7 @@ void fn_8003C5EC(void* arg, int id) {
 }
 
 void fn_8003C634(void* arg, int id) {
-    void* res = fn_8000D354(id);
+    void* res = FindNamedEntry(id);
     if (res != 0) {
         *(void**)((char*)arg + 0x238) = *(void**)((char*)res + 0x14);
         *(unsigned char*)((char*)arg + 0x250) = 0;

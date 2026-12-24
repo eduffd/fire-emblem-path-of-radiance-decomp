@@ -1,5 +1,5 @@
 
-extern void fn_8000BCA4(...);
+extern void FindProcInstanceByName(...);
 extern void fn_8018DC98(...);
 extern void fn_8018DCC0(...);
 extern unsigned char lbl_8026D8D8[];
@@ -25,7 +25,7 @@ asm void fn_800A0260(...) {
     lis r3, lbl_8026D8D8@ha
     addi r3, r3, lbl_8026D8D8@l
     addi r3, r3, 0x3d0
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     bl fn_8018DCC0
     b LA02B4
     LA02B0:

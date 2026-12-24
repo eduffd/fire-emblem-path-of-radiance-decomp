@@ -4,14 +4,14 @@
    at lbl_80275048+0x472 and picks between a one-arg and a two-arg
    dispatch of the argument (the DOL's cmplwi test wants a pointer-typed
    return). */
-extern void *fn_8000BCA4(char *);
+extern void *FindProcInstanceByName(char *);
 extern void fn_8003FCCC(void *);
 extern void fn_8011D5EC(void *);
 extern void fn_8011D87C(void *);
 extern void fn_8011D908(void *, int);
 extern void fn_8008D6D8(void *, int);
 extern void fn_8000BE54(void *);
-extern void fn_8000CAF0(void *, int);
+extern void CreateProcInstance(void *, int);
 extern unsigned char lbl_80275048[];
 extern char lbl_80290510[];
 
@@ -26,7 +26,7 @@ int fn_80126F7C(void *arg0) {
 }
 
 int fn_80126FA0(void *arg0) {
-    if (fn_8000BCA4((char *)((int)lbl_80275048 + 0x472))) {
+    if (FindProcInstanceByName((char *)((int)lbl_80275048 + 0x472))) {
         fn_8011D87C(arg0);
         return 1;
     }
@@ -45,6 +45,6 @@ int fn_80127028(void) {
 }
 
 int fn_80127054(void) {
-    fn_8000CAF0(lbl_80290510, 4);
+    CreateProcInstance(lbl_80290510, 4);
     return 0;
 }

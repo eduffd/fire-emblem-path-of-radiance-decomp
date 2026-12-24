@@ -6,10 +6,10 @@
    {store B + inner check + store C}, beq2 skips {store C}, both landing on
    the extsh. arg guard. The FLAT sibling form instead emits cmplwi for the
    second check (112B vs the DOL's 108B); only the nested spelling reproduces
-   both dead beqs. Then extsh. r0,r4 / ble guard calls fn_800C428C(this) when
+   both dead beqs. Then extsh. r0,r4 / ble guard calls OperatorDelete(this) when
    (short)arg > 0; returns this. */
 
-extern void fn_800C428C(void*);
+extern void OperatorDelete(void*);
 
 extern unsigned char lbl_802941E4[];
 extern unsigned char lbl_80291F60[];
@@ -24,7 +24,7 @@ void* fn_8016A918(void* this, int arg) {
                 *(void**)((char*)this + 4) = &lbl_802920E0;
             }
         }
-        if ((short)arg > 0) fn_800C428C(this);
+        if ((short)arg > 0) OperatorDelete(this);
     }
     return this;
 }

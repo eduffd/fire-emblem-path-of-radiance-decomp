@@ -9,7 +9,7 @@
  *   arg0 -> r3 (unused), arg1 -> r4 (unused), arg2 -> r5, returns 0 (li r3,0 in
  *   epilogue). Block 1: preset v=2, toggle lbl_80366E24 ^= 1, if != 0 -> v=0,
  *   store v to *(u8*)(arg2 + 0x39). Block 2: reload lbl_80366E24, if != 0 ->
- *   fn_8000BCA4(&lbl_8026D8D8[0x3d0]); fn_8018DCC0(); else fn_8018DC98().
+ *   FindProcInstanceByName(&lbl_8026D8D8[0x3d0]); fn_8018DCC0(); else fn_8018DC98().
  *
  * First diff: +0x0008 (obj li r4,2 vs dol stw r0,0x14(r1)). DOL colors the
  * preset variable v -> r0, sda21 load temp -> r3, xor temp -> r4, clrlwi. mask
@@ -42,7 +42,7 @@
  *     (the hoist is int-web-specific) and leaves the same cascade. 15 raw of 26.
  *   - Short-circuit merge lbl && (v = 0); (wave-23 vf): same 15-raw class as
  *     vd/ve. Last untried parse tree for the merge.
- *   - Typed prototypes for fn_8000BCA4/fn_8018DCC0/fn_8018DC98 (lane kit
+ *   - Typed prototypes for FindProcInstanceByName/fn_8018DCC0/fn_8018DC98 (lane kit
  *     route c): skipped WITHOUT a compile - none of the three is a registered
  *     matched TU (no splits entries; every reader extern-declares them
  *     void/void*), and all three calls sit after the store, past the cascade,
@@ -59,7 +59,7 @@
  * two waves (v1-v8, va-vf); the family is exhausted. A future lane needs
  * IR-level insight into mwcc's web ordering (why the DOL's compile did not
  * merge v's two defs into a merge-point web), not another spelling.
-extern void fn_8000BCA4(void*);
+extern void FindProcInstanceByName(void*);
 extern void fn_8018DCC0(void);
 extern void fn_8018DC98(void);
 
@@ -73,7 +73,7 @@ int fn_800A0260(void* arg0, void* arg1, void* arg2) {
     lbl_80366E24 && (v = 0);
     *(unsigned char*)((char*)arg2 + 0x39) = v;
     if (lbl_80366E24 != 0) {
-        fn_8000BCA4(&lbl_8026D8D8[0x3d0]);
+        FindProcInstanceByName(&lbl_8026D8D8[0x3d0]);
         fn_8018DCC0();
     } else {
         fn_8018DC98();

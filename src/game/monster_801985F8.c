@@ -9,9 +9,9 @@ extern void fn_800656C8(...);
 extern void fn_8006D378(...);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
-extern void fn_800C9400(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void CompareStringRange(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800DB964(...);
 extern void fn_800DBBC8(...);
@@ -30,7 +30,7 @@ extern void fn_80151D50(...);
 extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802032CC(...);
 extern void sin(...);
 extern void strcmp(...);
@@ -299,7 +299,7 @@ asm void fn_80198910(...) {
     addi r4, r1, 0x8
     addi r3, r1, 0x44
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, lbl_8036AEC4(r0)
     addi r3, r1, 0x14
     lfs f0, 0x58(r31)
@@ -309,7 +309,7 @@ asm void fn_80198910(...) {
     addi r4, r1, 0x8
     addi r3, r1, 0x14
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x8(r1)
     lfs f0, lbl_8036AEA8(r0)
     stfs f1, 0x84(r31)
@@ -430,7 +430,7 @@ asm void fn_80198910(...) {
     fdivs f0, f1, f0
     fneg f0, f0
     stfs f0, 0x10(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     xoris r3, r30, 0x8000
     lis r0, 0x4330
     stw r3, 0x84(r1)
@@ -881,7 +881,7 @@ asm void fn_8019914C(...) {
     stw r0, 0x1c(r1)
     lwz r0, 0x8(r28)
     stw r0, 0x20(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r4, 0xac(r27)
     mr r3, r31
     addi r5, r1, 0xc
@@ -898,7 +898,7 @@ asm void fn_8019914C(...) {
     beq L99208
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L99208:
     lwz r3, 0xac(r27)
     lwz r4, 0x144(r27)
@@ -934,7 +934,7 @@ asm void fn_80199240(...) {
     addi r3, r31, 0x12c
     li r4, 0x0
     addi r6, r6, 0x7a
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     beq L99298
     addi r3, r31, 0x12c
@@ -952,7 +952,7 @@ asm void fn_80199240(...) {
     addi r3, r31, 0x138
     li r4, 0x0
     addi r6, r6, 0x7a
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     beq L992dc
     addi r3, r31, 0x138

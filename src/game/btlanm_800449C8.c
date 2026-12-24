@@ -25,8 +25,8 @@ extern void GXSetVtxDesc(...);
 extern void GXSetZCompLoc(...);
 extern void GXSetZMode(...);
 extern void fn_800056CC(...);
-extern void fn_8000D2BC(...);
-extern void fn_8000D354(...);
+extern void FindNamedData(...);
+extern void FindNamedEntry(...);
 extern void fn_8002300C(...);
 extern void fn_80044BE4(...);
 extern void fn_80066D00(...);
@@ -38,7 +38,7 @@ extern void fn_80069EA8(...);
 extern void fn_800C15A8(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void MatrixMultiply(...);
 extern void fn_80202238(...);
 extern void BuildTranslationMatrix(...);
@@ -838,7 +838,7 @@ asm void fn_80044BE4(...) {
     addi r4, r4, lbl_8026A660@l
     li r5, 0x0
     addi r4, r4, 0x245
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0xa4(r27)
     mr r4, r23
     stw r23, 0xa8(r27)
@@ -880,13 +880,13 @@ asm void fn_80045604(...) {
     addi r3, r3, lbl_8026A660@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x2d3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L4580c
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x2d3
-    bl fn_8000D2BC
+    bl FindNamedData
     lha r6, 0x0(r3)
     addi r0, r3, 0x2
     mr r4, r0
@@ -1011,13 +1011,13 @@ asm void fn_80045604(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x2db
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L45924
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x2db
-    bl fn_8000D2BC
+    bl FindNamedData
     lha r6, 0x0(r3)
     addi r0, r3, 0x2
     lis r4, lbl_802CA518@ha
@@ -1085,13 +1085,13 @@ asm void fn_80045604(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x2e5
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L45b8c
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x2e5
-    bl fn_8000D2BC
+    bl FindNamedData
     lha r6, 0x0(r3)
     addi r0, r3, 0x2
     mr r4, r0

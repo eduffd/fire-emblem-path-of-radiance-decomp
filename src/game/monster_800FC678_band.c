@@ -1,7 +1,7 @@
 
 extern void DCZeroRange(...);
 extern void fn_80015610(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D500(...);
 extern void fn_8001DD54(...);
 extern void fn_800213D0(...);
@@ -9,17 +9,17 @@ extern void fn_80022748(...);
 extern void fn_800227D0(...);
 extern void fn_800227F8(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
-extern void fn_80037BBC(...);
-extern void fn_8003A398(...);
+extern void SetActiveMapGrid(...);
+extern void GetItemSlot(...);
+extern void CalculateMovement(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
 extern void fn_8003FCCC(...);
 extern void fn_8009339C(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80100D18(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8010F970(...);
 extern void fn_80129374(...);
 
@@ -74,7 +74,7 @@ asm void fn_800FC6B0(...) {
     addi r0, r3, 0x1f
     clrrwi r16, r0, 5
     mr r3, r16
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r4, r16
     mr r30, r3
     bl DCZeroRange
@@ -124,7 +124,7 @@ asm void fn_800FC6B0(...) {
     LFc7b8:
     mr r3, r29
     mr r4, r23
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r22, r3
     cmplwi r4, 0x0
@@ -236,14 +236,14 @@ asm void fn_800FC6B0(...) {
     addi r3, r29, 0x1bc
     addi r19, r4, lbl_802CA518@l
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r29, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r23, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -251,7 +251,7 @@ asm void fn_800FC6B0(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r22, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r29)
     addi r3, r3, lbl_802CA518@l
@@ -271,7 +271,7 @@ asm void fn_800FC6B0(...) {
     lbz r18, 0x19f(r29)
     mr r3, r29
     lbz r17, 0x19e(r29)
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     mr r3, r19
     clrlwi r6, r0, 16
@@ -284,7 +284,7 @@ asm void fn_800FC6B0(...) {
     bl fn_8001D500
     clrlwi r17, r3, 24
     mr r3, r25
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -325,7 +325,7 @@ asm void fn_800FC6B0(...) {
     li r22, 0x0
     LFca8c:
     mr r3, r29
-    bl fn_8003A398
+    bl CalculateMovement
     lbz r4, 0x8(r28)
     extsb r3, r3
     clrlwi r0, r22, 24
@@ -418,14 +418,14 @@ asm void fn_800FC6B0(...) {
     addi r3, r29, 0x1bc
     addi r19, r4, lbl_802CA518@l
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r29, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r18, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -433,7 +433,7 @@ asm void fn_800FC6B0(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r17, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r29)
     addi r3, r3, lbl_802CA518@l
@@ -453,7 +453,7 @@ asm void fn_800FC6B0(...) {
     lbz r22, 0x19f(r29)
     mr r3, r29
     lbz r23, 0x19e(r29)
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     mr r3, r19
     clrlwi r6, r0, 16
@@ -466,7 +466,7 @@ asm void fn_800FC6B0(...) {
     bl fn_8001D500
     clrlwi r17, r3, 24
     mr r3, r26
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -507,7 +507,7 @@ asm void fn_800FC6B0(...) {
     li r22, 0x0
     LFcd1c:
     mr r3, r29
-    bl fn_8003A398
+    bl CalculateMovement
     lbz r4, 0x8(r28)
     extsb r3, r3
     clrlwi r0, r22, 24
@@ -705,7 +705,7 @@ asm void fn_800FCF74(...) {
     addi r0, r3, 0x1f
     clrrwi r16, r0, 5
     mr r3, r16
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r4, r16
     mr r26, r3
     bl DCZeroRange
@@ -714,21 +714,21 @@ asm void fn_800FCF74(...) {
     lbz r19, 0x19f(r20)
     extsb r18, r18
     extsb r19, r19
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r22, r3
     addi r17, r4, lbl_802CA518@l
     addi r3, r20, 0x1bc
     li r25, 0x0
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r20, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r16, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -736,7 +736,7 @@ asm void fn_800FCF74(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r23, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r20)
     addi r3, r3, lbl_802CA518@l
@@ -756,7 +756,7 @@ asm void fn_800FCF74(...) {
     lbz r24, 0x19f(r20)
     mr r3, r20
     lbz r20, 0x19e(r20)
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     mr r3, r17
     clrlwi r6, r0, 16
@@ -780,21 +780,21 @@ asm void fn_800FCF74(...) {
     LFd0dc:
     addi r3, r27, 0x1bc
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r27, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r17, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     mr r3, r20
     neg r0, r5
     li r4, 0x5
     or r0, r0, r5
     srwi r16, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0x18c(r27)
     lwz r3, 0xc(r1)
     bl fn_800227F8
@@ -812,7 +812,7 @@ asm void fn_800FCF74(...) {
     lbz r18, 0x19f(r27)
     mr r3, r27
     lbz r19, 0x19e(r27)
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     mr r3, r20
     clrlwi r6, r0, 16
@@ -826,7 +826,7 @@ asm void fn_800FCF74(...) {
     blt LFd380
     mr r3, r27
     extsb r4, r4
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r23, 0x6(r24)
     mr r4, r3
     mr r3, r27
@@ -970,7 +970,7 @@ asm void fn_800FCF74(...) {
     blt LFd57c
     mr r3, r27
     extsb r4, r4
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r16, 0x7(r24)
     mr r4, r3
     mr r3, r27

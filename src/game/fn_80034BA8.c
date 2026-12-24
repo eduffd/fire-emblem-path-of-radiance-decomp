@@ -1,4 +1,4 @@
-extern int fn_80105BC0(const void*, int);
+extern int HasSkill(const void*, int);
 extern int fn_8003B658(void*);
 extern int fn_8003B614(void*);
 extern int fn_8003B5D0(void*);
@@ -23,7 +23,7 @@ void fn_80034BA8(unsigned char* arg0, char* arg1) {
     *(signed char*)(arg0 + 0x2d9) = 0;
     *(signed char*)(arg0 + 0x2d8) = 0;
     *(signed char*)(arg0 + 0x2d7) = 0;
-    cap = ((unsigned char)fn_80105BC0(arg0 + 0x1bc, 0x4b) != 0) ? 0x5a : 0x64;
+    cap = ((unsigned char)HasSkill(arg0 + 0x1bc, 0x4b) != 0) ? 0x5a : 0x64;
     for (i = 0; i < 2; i++) {
         if (arg0[0x1b4 + 0] >= cap) {
             arg0[0x1b4 + 0] -= cap;

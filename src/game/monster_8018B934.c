@@ -1,11 +1,11 @@
 
 extern void fn_800056CC(...);
-extern void fn_8000A388(...);
-extern void fn_8000C070(...);
+extern void ForEachProcInstanceByDescriptor(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_8000CA64(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80025624(...);
 extern void fn_8004AE28(...);
 extern void fn_8004B8F8(...);
@@ -32,7 +32,7 @@ extern void fn_800A883C(...);
 extern void fn_800A8A88(...);
 extern void fn_80105C5C(...);
 extern void fn_80147578(...);
-extern void fn_80185078(...);
+extern void DestroyMatchingProcInstance(...);
 extern void fn_8018CF08(...);
 extern void fn_8018CF48(...);
 extern void fn_8018CFA4(...);
@@ -114,7 +114,7 @@ asm void fn_8018B934(...) {
     stfd f0, 0x28(r1)
     lwz r0, 0x2c(r1)
     sth r0, 0x15c(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     L8ba20:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -1011,19 +1011,19 @@ asm void fn_8018C6C0(...) {
     clrlwi. r0, r3, 24
     beq L8c944
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r30
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -1182,7 +1182,7 @@ asm void fn_8018C964(...) {
     clrlwi. r0, r3, 24
     beq L8c990
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L8c990:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1238,7 +1238,7 @@ asm void fn_8018C9CC(...) {
     cmpw r3, r0
     blt L8ca54
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L8ca54:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -1298,14 +1298,14 @@ asm void fn_8018CAD8(...) {
     lis r3, lbl_80296044@ha
     mr r4, r30
     addi r3, r3, lbl_80296044@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     b L8cb3c
     L8cb2c:
     lwz r0, 0x30(r31)
     li r4, 0x0
     stw r0, 0x34(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L8cb3c:
     cmpwi r29, 0x0
     stw r28, 0x38(r31)

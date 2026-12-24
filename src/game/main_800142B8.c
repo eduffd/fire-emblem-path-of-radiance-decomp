@@ -50,12 +50,12 @@ extern void fn_8000A284(...);
 extern void fn_8000A2A8(...);
 extern void fn_8000A440(...);
 extern void fn_8000A860(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8000C194(...);
 extern void fn_8000CC88(...);
 extern void fn_8000CD80(...);
 extern void fn_8000CF4C(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_8000D5C8(...);
 extern void fn_80010FF0(...);
 extern void fn_800142E4(...);
@@ -237,7 +237,7 @@ asm void fn_80014398(...) {
     addi r0, r3, 0x8
     stw r0, 0x4(r30)
     mr r3, r31
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L143D8
     li r3, 0x1
@@ -271,12 +271,12 @@ asm void fn_80014400(...) {
     srwi r4, r4, 16
     stw r0, 0x4(r30)
     extsh r31, r4
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L1444C
     mr r3, r30
     clrlwi r4, r31, 24
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L1444C:
     lwz r0, 0x14(r1)
     li r3, 0x1
@@ -302,12 +302,12 @@ asm void fn_80014468(...) {
     srwi r4, r4, 16
     stw r0, 0x4(r30)
     extsh r31, r4
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L144B4
     mr r3, r30
     clrlwi r4, r31, 24
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L144B4:
     lwz r0, 0x14(r1)
     li r3, 0x1

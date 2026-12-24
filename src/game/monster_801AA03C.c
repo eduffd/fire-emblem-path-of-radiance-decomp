@@ -1,5 +1,5 @@
 
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern unsigned char lbl_80297278[];
 extern unsigned char lbl_8032B3C0[];
 
@@ -16,7 +16,7 @@ asm void fn_801AA064(...) {
     addi r3, r29, 0x1bc
     lbz r31, 0x18(r4)
     mr r4, r31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LAA0D0
     lis r3, lbl_80297278@ha

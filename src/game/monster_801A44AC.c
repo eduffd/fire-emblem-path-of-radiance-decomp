@@ -1,5 +1,5 @@
 
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_801A7FF4(...);
 
 asm void fn_801A44AC(...) {
@@ -32,7 +32,7 @@ asm void fn_801A44AC(...) {
     mr r3, r31
     li r30, 0x1
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -79,7 +79,7 @@ asm void fn_801A44AC(...) {
     addi r3, r31, 0x2e0
     li r30, 0x1
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)

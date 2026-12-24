@@ -36,7 +36,7 @@
      where m44 = vtbl at *(obj+4) method +0x44 (called TWICE per iteration:
      the while-condition call result is discarded and the body re-calls,
      mwcc does not CSE calls), m50 = *(a+0) vtbl +0x50, m58 = +0x58; then
-     fn_80024398(obj, arg, 0); res = FindWorkValue(arg, 0x82, 0);
+     BuildMenuItems(obj, arg, 0); res = FindWorkValue(arg, 0x82, 0);
      strlen(&lbl_8027C698[0xf7]) (row-971 split-asm recipe site);
      SetString(res + 0x3c, &lbl_8027C698[0xf7], len);
      res2 = FindWorkValue(arg, -0x1000, 0); if (res2) SetObjectText(res2, &lbl_8027C698[0xf8]).
@@ -64,7 +64,7 @@
 typedef int (*TMethod)(void*, int);
 
 extern void* fn_8013BC10(const char* arg0, const char* arg1);
-extern void fn_80024398(void* arg0, void* arg1, int arg2);
+extern void BuildMenuItems(void* arg0, void* arg1, int arg2);
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern unsigned int strlen(const char* arg0);
 extern void SetString(void* arg0, void* arg1, int arg2);
@@ -110,7 +110,7 @@ void fn_801B9818(void* arg) {
         call58(a, 3);
         i++;
     }
-    fn_80024398(obj, arg, 0);
+    BuildMenuItems(obj, arg, 0);
     res = FindWorkValue(arg, 0x82, 0);
     asm { lis s, lbl_8027C698@ha; }
     asm { addi s, s, lbl_8027C698@l; }

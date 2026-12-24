@@ -2,7 +2,7 @@
 extern void CreateProcChild(...);
 extern void fn_80015234(...);
 extern void fn_800152F8(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_800163F8(...);
 extern void fn_8001F4CC(...);
 extern void fn_8002297C(...);
@@ -114,7 +114,7 @@ asm void fn_8002E780(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_80330708@ha
     li r30, 0x1
     addi r31, r3, lbl_80330708@l
@@ -187,7 +187,7 @@ asm void fn_8002E880(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802B14E4@ha
     addi r31, r1, 0x8
     addi r30, r3, lbl_802B14E4@l

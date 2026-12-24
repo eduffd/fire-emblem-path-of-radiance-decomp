@@ -1,8 +1,8 @@
 extern void fn_80017318(...);
 extern void fn_8001D500(...);
 extern void fn_8001DD54(...);
-extern void fn_80037BBC(...);
-extern void fn_8003A398(...);
+extern void GetItemSlot(...);
+extern void CalculateMovement(...);
 extern void fn_8009339C(...);
 extern void fn_800934CC(...);
 extern void fn_800951D0(...);
@@ -14,7 +14,7 @@ extern void fn_800FEC9C(...);
 extern void fn_800FEFD4(...);
 extern void fn_800FF0D4(...);
 extern void fn_80102EA8(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8010C4B0(...);
 extern unsigned char lbl_802CA264[];
 extern unsigned char lbl_802CA518[];
@@ -97,7 +97,7 @@ asm void fn_800FE904(...) {
     bl fn_800FCF48
     clrlwi r27, r3, 16
     mr r3, r25
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     addi r3, r25, 0x1bc
     add r0, r0, r27
@@ -110,7 +110,7 @@ asm void fn_800FE904(...) {
     slwi r0, r0, 16
     add r0, r6, r0
     stw r0, 0x8(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LFEA54
     lwz r3, 0x8(r1)
@@ -146,7 +146,7 @@ asm void fn_800FE904(...) {
     LFEAB4:
     addi r3, r25, 0x1bc
     li r4, 0x3c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LFEAD4
     lwz r3, 0x8(r1)
@@ -158,13 +158,13 @@ asm void fn_800FE904(...) {
     LFEADC:
     mr r3, r25
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq LFEBA8
     mr r3, r25
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r27, 0x0(r3)
     mr r3, r25
     mr r4, r27
@@ -695,7 +695,7 @@ asm void fn_800FF178(...) {
     LFF21C:
     mr r3, r31
     extsb r4, r28
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r27, r3
     cmplwi r4, 0x0

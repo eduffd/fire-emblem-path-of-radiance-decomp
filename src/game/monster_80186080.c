@@ -2,18 +2,18 @@
 extern float lbl_8036ACD8;
 extern char lbl_80278E24[];
 extern char lbl_80295AE8[];
-extern void fn_80185078(void);
+extern void DestroyMatchingProcInstance(void);
 extern unsigned char fn_8005F9B8(void* arg0, int arg1);
-extern void fn_8000A388(void* arg0, void* arg1, void* arg2);
+extern void ForEachProcInstanceByDescriptor(void* arg0, void* arg1, void* arg2);
 extern void* fn_8000CA64(void* arg0, void* arg1);
 extern int GetColorTableEntry(int arg0);
-extern int fn_8000C188(void* arg0);
+extern int ProcClearCallback(void* arg0);
 extern void* fn_80053C30(char* arg0, void* arg1);
 extern void fn_800536B0(void* arg0, float arg1, float arg2, float arg3);
 extern void fn_80050C50(void* arg0, float arg1, float arg2);
 extern void fn_80050BCC(void* arg0, int arg1);
 extern void fn_8004BE88(void* arg0, int arg1);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern int fn_8005F894(void* arg0, int arg1);
 extern void fn_8005FEE8(void* arg0, float arg1);
 
@@ -65,7 +65,7 @@ void fn_80186080(void* arg0) {
         b L80_end
     L80_case2:
         li r4, 0x2
-        bl fn_8000C070
+        bl ProcJumpToLabel
     L80_end:
     }
 }
@@ -81,7 +81,7 @@ void fn_8018614C(void* arg0) {
     if (fn_8005F9B8(node, 0) != 0) {
         src = (char*)*(void**)((char*)arg0 + 0x30);
         *(void**)(work + 0x30) = src;
-        fn_8000A388(lbl_80295AE8, fn_80185078, work);
+        ForEachProcInstanceByDescriptor(lbl_80295AE8, DestroyMatchingProcInstance, work);
         out = (char*)fn_8000CA64(lbl_80295AE8, 0);
         *(void**)(out + 0x30) = src;
         *(int*)(out + 0x3c) = 0x10;
@@ -101,7 +101,7 @@ void fn_8018614C(void* arg0) {
     if (fn_8005F9B8(node, 8) != 0) {
         int f = *(int*)node;
         *(int*)node = f | 0x40;
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 
@@ -135,11 +135,11 @@ void fn_80186260(void* arg0) {
         bl fn_8005FEE8
         mr r3, r30
         li r4, 0x1
-        bl fn_8000C070
+        bl ProcJumpToLabel
         b L86_tail
     L86_else:
         li r4, 0x0
-        bl fn_8000C070
+        bl ProcJumpToLabel
     L86_tail:
         lhz r0, 0x38(r30)
         rlwinm. r0, r0, 0, 27, 27

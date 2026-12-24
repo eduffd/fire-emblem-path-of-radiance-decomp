@@ -1,10 +1,10 @@
 
 extern void CreateProcChild(...);
 extern void fn_8000CE68(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80019E04(...);
 extern void fn_80019E24(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001C7F0(...);
 extern void fn_8001D780(...);
@@ -22,12 +22,12 @@ extern void fn_8002F658(...);
 extern void fn_8002F6E8(...);
 extern void fn_8002F728(...);
 extern void fn_8002F740(...);
-extern void fn_80033418(...);
+extern void DumpBattleAnimFields(...);
 extern void fn_80036248(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80037E00(...);
 extern void fn_8003816C(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
 extern void fn_8003DCDC(...);
@@ -44,7 +44,7 @@ extern void fn_800BE968(...);
 extern void fn_800BEAC0(...);
 extern void fn_800BF32C(...);
 extern void fn_800C1060(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80105F0C(...);
 extern void fn_8010FF24(...);
 extern void fn_80110030(...);
@@ -318,7 +318,7 @@ asm void fn_800271C8(...) {
     li r27, 0x1
     li r4, 0x11
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L272e0
     lwz r3, 0x4(r31)
@@ -333,7 +333,7 @@ asm void fn_800271C8(...) {
     li r4, 0x4
     lwz r3, 0x4(r31)
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L2737c
     cmpwi r27, 0x1
@@ -412,7 +412,7 @@ asm void fn_800271C8(...) {
     li r27, 0x2
     li r4, 0x11
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L27448
     lwz r3, 0x4(r31)
@@ -427,7 +427,7 @@ asm void fn_800271C8(...) {
     li r4, 0x4
     lwz r3, 0x4(r31)
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L274e4
     cmpwi r27, 0x1
@@ -579,7 +579,7 @@ asm void fn_800271C8(...) {
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addi r3, r3, 0x8a0
-    bl fn_80033418
+    bl DumpBattleAnimFields
     mr r4, r30
     addi r3, r29, 0x1a8
     bl CreateProcChild
@@ -601,7 +601,7 @@ asm void fn_800271C8(...) {
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addi r3, r3, 0x8a0
-    bl fn_80033418
+    bl DumpBattleAnimFields
     mr r4, r30
     addi r3, r29, 0x230
     bl CreateProcChild
@@ -654,7 +654,7 @@ asm void fn_800271C8(...) {
     bl fn_800AD64C
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     b L27f80
     L277d4:
     lis r3, lbl_80330EAC@ha
@@ -676,13 +676,13 @@ asm void fn_800271C8(...) {
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addi r3, r3, 0x8a0
-    bl fn_80033418
+    bl DumpBattleAnimFields
     mr r4, r30
     addi r3, r29, 0x1a8
     bl CreateProcChild
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     b L27f80
     addi r3, r29, 0xf8
     bl CreateProcChild
@@ -697,7 +697,7 @@ asm void fn_800271C8(...) {
     lbz r4, 0xa(r31)
     lwz r3, 0x0(r31)
     extsb r4, r4
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r4, r3
     lwz r3, 0x0(r31)
     lwz r4, 0x0(r4)
@@ -780,7 +780,7 @@ asm void fn_800271C8(...) {
     lbz r4, 0xa(r3)
     lwz r3, 0x4(r3)
     extsb r4, r4
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r27, r3
     mr r4, r30
     addi r3, r29, 0x130
@@ -976,13 +976,13 @@ asm void fn_800271C8(...) {
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addi r3, r3, 0x8a0
-    bl fn_80033418
+    bl DumpBattleAnimFields
     mr r4, r30
     addi r3, r29, 0x1a8
     bl CreateProcChild
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     b L27f80
     lbz r5, 0xd(r31)
     mr r3, r30
@@ -1046,7 +1046,7 @@ asm void fn_800271C8(...) {
     lbz r4, 0xa(r31)
     lwz r3, 0x0(r31)
     extsb r4, r4
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r4, r3
     lwz r3, 0x0(r31)
     lwz r4, 0x0(r4)
@@ -1176,7 +1176,7 @@ asm void fn_800271C8(...) {
     cmplwi r26, 0x0
     beq L27f80
     mr r3, r26
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L27f80
     mr r3, r26
@@ -1237,7 +1237,7 @@ asm void fn_80027F98(...) {
     lbz r0, 0x1a8(r3)
     extsb. r0, r0
     beq L28064
-    bl fn_8003A398
+    bl CalculateMovement
     lwz r4, 0x0(r30)
     clrlwi. r0, r31, 24
     extsb r6, r3

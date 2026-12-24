@@ -1,4 +1,4 @@
-extern void fn_80024398(void*, int, int);
+extern void BuildMenuItems(void*, int, int);
 extern void* fn_800AA794(void);
 extern void fn_80037AB8(void*);
 
@@ -22,7 +22,7 @@ char* fn_800A1AC0(void) {
 
 int fn_800A1AD0(void) {
     int uninit;
-    fn_80024398(&lbl_80367628, uninit, 0);
+    BuildMenuItems(&lbl_80367628, uninit, 0);
     return 0;
 }
 
@@ -32,7 +32,7 @@ char* fn_800A1AFC(void) {
 
 int fn_800A1B0C(void) {
     int uninit;
-    fn_80024398(&lbl_80367618, uninit, 0);
+    BuildMenuItems(&lbl_80367618, uninit, 0);
     return 0;
 }
 
@@ -42,7 +42,7 @@ char* fn_800A1B38(void) {
 
 int fn_800A1B48(void) {
     int uninit;
-    fn_80024398(&lbl_8036760C, uninit, 0);
+    BuildMenuItems(&lbl_8036760C, uninit, 0);
     return 0;
 }
 
@@ -52,7 +52,7 @@ char* fn_800A1B74(void) {
 
 int fn_800A1B84(void) {
     int uninit;
-    fn_80024398(&lbl_803675FC, uninit, 0);
+    BuildMenuItems(&lbl_803675FC, uninit, 0);
     return 0;
 }
 
@@ -62,7 +62,7 @@ char* fn_800A1BB0(void) {
 
 int fn_800A1BC0(void) {
     int uninit;
-    fn_80024398(&lbl_803675EC, uninit, 0);
+    BuildMenuItems(&lbl_803675EC, uninit, 0);
     return 0;
 }
 
@@ -72,7 +72,7 @@ char* fn_800A1BEC(void) {
 
 int fn_800A1BFC(void) {
     int uninit;
-    fn_80024398(&lbl_803675D8, uninit, 0);
+    BuildMenuItems(&lbl_803675D8, uninit, 0);
     return 0;
 }
 
@@ -82,7 +82,7 @@ char* fn_800A1C28(void) {
 
 int fn_800A1C38(void) {
     int uninit;
-    fn_80024398(&lbl_803675D0, uninit, 0);
+    BuildMenuItems(&lbl_803675D0, uninit, 0);
     return 0;
 }
 
@@ -95,7 +95,7 @@ int fn_800A1C74(int arg0, int arg1, void* arg2) {
     if (*(unsigned char*)((char*)arg2 + 0x39) != 0) {
         return 0x10;
     }
-    fn_80024398(&lbl_80367588, uninit, 0);
+    BuildMenuItems(&lbl_80367588, uninit, 0);
     return 0;
 }
 

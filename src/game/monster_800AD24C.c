@@ -1,8 +1,8 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80019E04(...);
 extern void fn_8002629C(...);
 extern void fn_800264BC(...);
@@ -10,7 +10,7 @@ extern void fn_800283C8(...);
 extern void fn_8002AB9C(...);
 extern void fn_8002AD04(...);
 extern void fn_80034A8C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8014CBD8(...);
 extern void fn_801A4BE0(...);
 extern unsigned char lbl_8026E988[];
@@ -65,7 +65,7 @@ asm void fn_800AD310(...) {
     stb r0, 0x6a(r30)
     stw r0, 0x5c(r30)
     stb r0, 0x6b(r30)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r29, 0x1
     LAD3B8:
     clrlwi. r3, r29, 24
@@ -99,7 +99,7 @@ asm void fn_800AD310(...) {
     bne LAD50C
     addi r3, r31, 0x1bc
     li r4, 0x4a
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LAD498
     lis r3, lbl_8026E988@ha
@@ -129,7 +129,7 @@ asm void fn_800AD310(...) {
     LAD498:
     addi r3, r31, 0x1bc
     li r4, 0x49
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LAD50C
     lis r3, lbl_8026E988@ha
@@ -204,7 +204,7 @@ asm void fn_800AD554(...) {
     bne LAD5B0
     mr r3, r30
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LAD634
     LAD5B0:
     cmpwi r4, 0xc
@@ -299,7 +299,7 @@ asm void fn_800AD6AC(...) {
     cmplwi r0, 0x0
     beq LAD6DC
     li r4, 0x64
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LAD6F0
     LAD6DC:
     lis r3, lbl_80330EAC@ha

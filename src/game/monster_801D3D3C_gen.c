@@ -23,8 +23,8 @@ extern signed char lbl_803682EC;
 extern int lbl_803682F0;
 extern int fn_80006160();
 extern int fn_80006220();
-extern int fn_8000C188();
-extern int fn_8000E0E4();
+extern int ProcClearCallback();
+extern int ResolveMessageText();
 extern int fn_8008A290();
 extern int fn_800D3590();
 extern int fn_800E99E4();
@@ -878,8 +878,8 @@ L_801D46A4:
     goto L_801D882C;
 L_801D46BC:
     t_801D46CC = (lbl_8027E258);
-    t_801D46D0 = (fn_8000E0E4((int)(lbl_8027E258 + 0x2CD)));
-    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (fn_8000E0E4((int)(lbl_8027E258 + 0x2C3), (int)t_801D46CC)), t_801D46D0);
+    t_801D46D0 = (ResolveMessageText((int)(lbl_8027E258 + 0x2CD)));
+    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (ResolveMessageText((int)(lbl_8027E258 + 0x2C3), (int)t_801D46CC)), t_801D46D0);
     *(int*)((char*)rv31_801D3D3C) = 0x7;
 L_801D4708:
     if (((((int)((unsigned)rv28_801D3D3C & 0x100u)))) == 0) goto L_801D4740;
@@ -894,7 +894,7 @@ L_801D4740:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D4768;
     fn_80006220(0x1B);
 L_801D4768:
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     StartSoundEffect((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
@@ -906,7 +906,7 @@ L_801D4790:
 L_801D47C4:
     if ((((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14)))) != 0) goto L_801D4834;
     *(int*)((char*)rv31_801D3D3C) = 0xA;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (ResolveMessageText((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
     t_801D4804 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D4804, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -917,7 +917,7 @@ L_801D4834:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D4854;
     fn_80006220(0x1B);
 L_801D4854:
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D4868:
@@ -944,7 +944,7 @@ L_801D48C8:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D4904;
     fn_80006220(0x1B);
 L_801D4904:
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
 L_801D4914:
     if ((((rv29_801D3D3C & (((0x100 << 16)) + 0x1)))) == 0) goto L_801D4958;
@@ -1028,7 +1028,7 @@ L_801D4ABC:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D4AFC;
     fn_80006220(0x1A);
 L_801D4AFC:
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D4B10:
@@ -1162,13 +1162,13 @@ L_801D500C:
 L_801D5054:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) != (unsigned)0x1)) goto L_801D50A8;
     t_801D5070 = (lbl_8027E258);
-    t_801D5074 = (fn_8000E0E4((int)(lbl_8027E258 + 0x43E)));
-    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (fn_8000E0E4((int)(lbl_8027E258 + 0x435), (int)t_801D5070)), t_801D5074);
+    t_801D5074 = (ResolveMessageText((int)(lbl_8027E258 + 0x43E)));
+    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (ResolveMessageText((int)(lbl_8027E258 + 0x435), (int)t_801D5070)), t_801D5074);
     goto L_801D50EC;
 L_801D50A8:
     t_801D50B8 = (lbl_8027E258);
-    t_801D50BC = (fn_8000E0E4((int)(lbl_8027E258 + 0x2CD)));
-    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (fn_8000E0E4((int)(lbl_8027E258 + 0x435), (int)t_801D50B8)), t_801D50BC);
+    t_801D50BC = (ResolveMessageText((int)(lbl_8027E258 + 0x2CD)));
+    sprintf((rv31_801D3D3C + 0x1A), (int)(lbl_8027E258 + 0x2B2), (ResolveMessageText((int)(lbl_8027E258 + 0x435), (int)t_801D50B8)), t_801D50BC);
 L_801D50EC:
     *(int*)((char*)rv31_801D3D3C) = 0x2E;
 L_801D50F4:
@@ -1184,7 +1184,7 @@ L_801D512C:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D5154;
     fn_80006220(0x1B);
 L_801D5154:
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     StartSoundEffect((int)(lbl_8027E258 + 0x2E4), 0x64);
     goto L_801D882C;
@@ -1431,7 +1431,7 @@ L_801D58E4:
     *(int*)((char*)rv31_801D3D3C) = 0x69;
     goto L_801D882C;
 L_801D592C:
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (ResolveMessageText((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
     t_801D5958 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D5958, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -1513,7 +1513,7 @@ L_801D5B6C:
     fn_801DE3BC((rv31_801D3D3C + 0x330), ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
     goto L_801D882C;
 L_801D5B98:
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x49B))), 0x1, 0x0, 0x2);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (ResolveMessageText((int)(lbl_8027E258 + 0x49B))), 0x1, 0x0, 0x2);
     t_801D5BC4 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D5BC4, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -1659,7 +1659,7 @@ L_801D5FD8:
     fn_8008A290(0x3, 0xFA);
     fn_80006220(0x1C);
     fn_80006160(((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))));
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     goto L_801D882C;
 L_801D6004:
     fn_801DBEA8(rv31_801D3D3C, 0x1);
@@ -1799,7 +1799,7 @@ L_801D6400:
     fn_8008A290(0x3, 0xFA);
     fn_80006220(0x1C);
     fn_80006160(((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))));
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     goto L_801D882C;
 L_801D6438:
     StartSoundEffect((int)(lbl_8027E258 + 0x290), 0x64);
@@ -1876,7 +1876,7 @@ L_801D6654:
     fn_8008A290(0x3, 0xFA);
     fn_80006220(0x1D);
     fn_80006160(((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x12))));
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     goto L_801D882C;
 L_801D6694:
     StartSoundEffect((int)(lbl_8027E258 + 0x290), 0x64);
@@ -2412,7 +2412,7 @@ L_801D76C4:
 L_801D7700:
     fn_8008A290(0x3, 0xFA);
     fn_801E2594((int)(&lbl_803682F0));
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     goto L_801D882C;
 L_801D7720:
     rv25_801D7720 = 0x0;
@@ -2565,7 +2565,7 @@ L_801D7B60:
     *(int*)((char*)rv31_801D3D3C) = 0x2D5;
 L_801D7B74:
     fn_80006220(0x21);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D7B90:
@@ -2573,7 +2573,7 @@ L_801D7B90:
     *(int*)((char*)rv31_801D3D3C) = 0x2E9;
 L_801D7BA4:
     fn_80006220(0x23);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D7BC0:
@@ -2581,7 +2581,7 @@ L_801D7BC0:
     *(int*)((char*)rv31_801D3D3C) = 0x2F3;
 L_801D7BD4:
     fn_80006220(0x22);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D7BF0:
@@ -2589,7 +2589,7 @@ L_801D7BF0:
     *(int*)((char*)rv31_801D3D3C) = 0x2FD;
 L_801D7C04:
     fn_80006220(0x25);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D7C20:
@@ -2738,7 +2738,7 @@ L_801D809C:
     if ((fn_800EB774()) != 0x0) goto L_801D80D0;
     fn_8008A290(0x3, 0xFA);
     fn_80006220(0x1E);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D80D0:
@@ -2781,7 +2781,7 @@ L_801D8184:
     *(int*)((char*)rv31_801D3D3C) = 0x389;
 L_801D81B8:
     fn_80006220(0x1B);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
     goto L_801D882C;
 L_801D81D4:
@@ -2860,7 +2860,7 @@ L_801D8344:
     goto L_801D882C;
 L_801D8350:
     *(int*)((char*)rv31_801D3D3C) = 0x3ED;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x561))), 0x1, 0x0, 0x3);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (ResolveMessageText((int)(lbl_8027E258 + 0x561))), 0x1, 0x0, 0x3);
     t_801D8384 = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D8384, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -2896,7 +2896,7 @@ L_801D8430:
     lbl_803682E8 = 0x11;
 L_801D8438:
     *(int*)((char*)rv31_801D3D3C) = 0x3F2;
-    fn_801DDBA8((rv31_801D3D3C + 0x330), (fn_8000E0E4((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
+    fn_801DDBA8((rv31_801D3D3C + 0x330), (ResolveMessageText((int)(lbl_8027E258 + 0x307))), 0x1, 0x0, 0x1);
     t_801D846C = (rv31_801D3D3C + 0x330);
     *(unsigned char*)((char*)rv31_801D3D3C + 0x14) = 0x0;
     fn_801DE3BC(t_801D846C, ((int)(signed char)(*(unsigned char*)((char*)rv31_801D3D3C + 0x14))));
@@ -2909,7 +2909,7 @@ L_801D849C:
     if (((unsigned)(*(unsigned char*)((char*)rv31_801D3D3C + 0x10)) == (unsigned)0x1)) goto L_801D84D8;
     fn_80006220(0x1B);
 L_801D84D8:
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
 L_801D84E8:
     if ((((rv29_801D3D3C & (((0x100 << 16)) + 0x1)))) == 0) goto L_801D852C;
@@ -3030,7 +3030,7 @@ L_801D87D8:
     fn_8014D2B0((int)lbl_80330708, (((int)((unsigned)(lbl_803682E8) & 0xFFu))));
     fn_80006220(0xA);
     fn_8008A290(0x3, 0xFA);
-    fn_8000C188(rvself);
+    ProcClearCallback(rvself);
     fn_801E2594((int)(&lbl_803682F0));
 L_801D882C:
     ;

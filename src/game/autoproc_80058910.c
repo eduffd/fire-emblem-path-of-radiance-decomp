@@ -1,11 +1,11 @@
 
 extern void autoproc_setup_draw_state(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_800581A4(...);
 extern void fn_80060F70(...);
 extern void fn_8006135C(...);
 extern void fn_80067708(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void strcpy(...);
 
 extern char lbl_8026AD80[];
@@ -88,7 +88,7 @@ asm void fn_80058A0C(...) {
     sth r0, 0x54(r30)
     lhz r0, 0x4e(r30)
     mulli r3, r0, 0x28
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x40(r30)
     lis r3, lbl_8026AD80@ha
     addi r3, r3, lbl_8026AD80@l
@@ -98,7 +98,7 @@ asm void fn_80058A0C(...) {
     lbz r0, 0x51(r30)
     mullw r0, r6, r0
     mulli r3, r0, 0x28
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x44(r30)
     lwz r0, lbl_803690D0(r0)
     stw r0, 0x8(r1)
@@ -143,7 +143,7 @@ asm void fn_80058A0C(...) {
     lis r3, lbl_80285B54@ha
     li r4, 0x4
     addi r3, r3, lbl_80285B54@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, 0x30(r30)
     lwz r31, 0x30(r30)
     stw r30, 0x30(r31)

@@ -17,7 +17,7 @@ typedef struct SWork {
 
 extern SWork* fn_800AA794(void);
 extern void fn_800AA4F8(SWork* work);
-extern signed char fn_8003A398(SWork* work);
+extern signed char CalculateMovement(SWork* work);
 extern void fn_800F0C30(unsigned char a, unsigned char b, signed char c);
 extern void fn_8003B69C(SWork* work);
 extern unsigned char lbl_80269070_audio[];
@@ -37,7 +37,7 @@ void fn_8002887C(void) {
     fn_800AA4F8(work);
     a = work->field19F;
     b = work->field19E;
-    fn_800F0C30(b, a, fn_8003A398(work));
+    fn_800F0C30(b, a, CalculateMovement(work));
     fn_8003B69C(work);
 }
 

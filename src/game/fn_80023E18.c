@@ -1,5 +1,5 @@
-extern void fn_8000C188(void);
+extern void ProcClearCallback(void);
 
 void fn_80023E18(void) {
-    fn_8000C188();
+    ProcClearCallback();
 }

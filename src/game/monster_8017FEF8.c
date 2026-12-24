@@ -1,8 +1,8 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8000D864(...);
 extern void fn_80016B7C(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_80036DE0(...);
 extern void fn_80036F5C(...);
 extern void fn_800A8A88(...);
@@ -122,7 +122,7 @@ asm void fn_8017FEF8(...) {
     mr r3, r28
     mr r4, r31
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -357,7 +357,7 @@ asm void fn_80180084(...) {
     L803A0:
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_802789F0@ha
     li r4, 0x64
     addi r3, r3, lbl_802789F0@l
@@ -447,7 +447,7 @@ asm void fn_80180084(...) {
     sth r0, 0x54(r3)
     mr r3, r31
     sth r5, 0x14(r1)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_802789F0@ha
     li r4, 0x64
     addi r3, r3, lbl_802789F0@l

@@ -41,7 +41,7 @@ extern void fn_8006C748(...);
 extern void fn_8006DA64(...);
 extern void GXInitTexObjFromEntry(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_8014EFB8(...);
 extern void fn_801502EC(...);
 extern void fn_80201FC4(...);
@@ -51,7 +51,7 @@ extern void fn_802020F0(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802031A8(...);
 extern void fn_802033AC(...);
 extern float lbl_8036A818;
@@ -1183,7 +1183,7 @@ asm void fn_8014EFB8(...) {
     addi r4, r1, 0x20
     addi r3, r1, 0x52c
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, lbl_8036A838(r0)
     lfs f2, 0x20(r1)
     fcmpu cr0, f1, f2
@@ -1242,7 +1242,7 @@ asm void fn_8014EFB8(...) {
     stw r0, 0x18(r1)
     lwz r0, 0x8(r28)
     stw r0, 0x1c(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x14(r1)
     addi r3, r1, 0x25c
     lfs f2, 0x18(r1)
@@ -2845,7 +2845,7 @@ asm void fn_80150FEC(...) {
     addi r4, r4, lbl_80277320@l
     li r5, 0x0
     addi r4, r4, 0x5e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x54(r30)
     lis r3, lbl_80277320@ha
     addi r3, r3, lbl_80277320@l
@@ -2855,7 +2855,7 @@ asm void fn_80150FEC(...) {
     lwz r26, 0x54(r30)
     li r5, 0x0
     slwi r3, r0, 2
-    bl fn_800C4638
+    bl HeapAllocWrapper
     li r27, 0x0
     lis r4, lbl_80277320@ha
     stw r3, 0x38(r26)
@@ -2874,7 +2874,7 @@ asm void fn_80150FEC(...) {
     mulli r3, r0, 0x2c
     addi r4, r29, 0x5e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lwz r4, 0x38(r26)
     stwx r3, r4, r27
     L80151168:

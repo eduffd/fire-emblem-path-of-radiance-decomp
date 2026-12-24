@@ -2,7 +2,7 @@
 extern void CARDCheckAsync(...);
 extern void CARDMountAsync(...);
 extern void CARDProbeEx(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_800EB7E4(...);
 extern void fn_800EB80C(...);
 extern void strcmp(...);
@@ -71,7 +71,7 @@ asm void fn_800EB2DC(...) {
     bge LEB35C
     mr r3, r30
     li r4, 0x50
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LEB35C:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -102,7 +102,7 @@ asm void fn_800EB374(...) {
     clrlwi. r0, r5, 24
     bne LEB3C4
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LEB414
     LEB3C4:
     lis r4, lbl_80320C20@ha
@@ -114,7 +114,7 @@ asm void fn_800EB374(...) {
     li r0, -0x41
     li r4, 0x63
     stw r0, -0x5ffc(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LEB414
     LEB3F0:
     li r0, 0x1
@@ -186,7 +186,7 @@ asm void fn_800EB428(...) {
     bne LEB4EC
     mr r3, r30
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x1
     b LEB508
     LEB4EC:

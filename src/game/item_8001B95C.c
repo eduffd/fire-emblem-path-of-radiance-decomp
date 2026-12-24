@@ -1,6 +1,6 @@
 
 extern void fn_800C29D0(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapFree(...);
 
 extern char jumptable_802842D0[];
@@ -44,7 +44,7 @@ asm void fn_8001B964(...) {
     extsh. r0, r31
     ble L1b9c0
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L1b9c0:
     lwz r0, 0x14(r1)
     mr r3, r30

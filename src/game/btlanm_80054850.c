@@ -1,5 +1,5 @@
 
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80018ADC(...);
 extern void fn_80019384(...);
 extern void fn_80023430(...);
@@ -359,7 +359,7 @@ asm void fn_80054C14(...) {
     lis r3, lbl_802859E0@ha
     mr r4, r27
     addi r3, r3, lbl_802859E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, 0x14(r1)
     lfs f0, 0x18(r1)
     stfs f1, 0x34(r3)

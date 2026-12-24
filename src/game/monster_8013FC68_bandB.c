@@ -11,7 +11,7 @@ int fn_80140234(void* a, void* b, unsigned char c) {
     return fn_80140E58(a, b, c, 0);
 }
 
-int fn_80140258(void* a, void* b, void* c, void* d) {
+int CreateBasesWindowSlideProcMode2(void* a, void* b, void* c, void* d) {
     return fn_801414F8(a, b, c, d, 2);
 }
 

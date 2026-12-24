@@ -1,7 +1,7 @@
 
 extern void fn_800056A0(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8001B9F4(...);
 extern void fn_80025624(...);
 extern void fn_8004BF80(...);
@@ -178,7 +178,7 @@ asm void fn_80098E9C(...) {
     li r6, 0x0
     bl fn_80184C7C
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     L99074:
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)
@@ -783,7 +783,7 @@ asm void fn_8009933C(...) {
     li r6, 0x0
     bl fn_80184C7C
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L99908:
     lmw r27, 0x5c(r1)
     lwz r0, 0x74(r1)
@@ -903,7 +903,7 @@ asm void fn_80099994(...) {
     bl fn_800056A0
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L99ab4
     L99aac:
     mr r3, r29

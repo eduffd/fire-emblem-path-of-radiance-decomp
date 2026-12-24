@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
 extern void fn_80016180(...);
 extern void fn_800162B8(...);
@@ -89,7 +89,7 @@ asm void fn_800286C8(...) {
     rlwinm. r0, r4, 0, 3, 3
     beq L286F8
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L286F8:
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l

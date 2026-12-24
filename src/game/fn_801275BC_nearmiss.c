@@ -6,7 +6,7 @@
  * Everything else matched on the first spelling: the eight-fold re-load of
  * lbl_80367240 (one lwz before every store, no CSE across them), the nested
  * `lwz r4, 0(r4)` deref for the six byte stores, the node stores, and the
- * fn_8000CAF0 prologue. 34 raw differing words of 47, but they are two
+ * CreateProcInstance prologue. 34 raw differing words of 47, but they are two
  * consequences of one missing word, not two independent gaps.
  *
  * WALL — DEAD CONSTANT MATERIALISATION (single, named).
@@ -33,15 +33,15 @@
  * will not do it: that is a memory store, not a register materialisation.
  *
  * Type facts used here, all confirmed against landed files:
- *   fn_8000CAF0 is `void* (void*, int)` (src/game/800894F8_band.c:2).
+ *   CreateProcInstance is `void* (void*, int)` (src/game/800894F8_band.c:2).
  *   lbl_80367240 is `void*` (src/game/8009F000_band.c:8, and four more).
  *   lbl_802904C0 is passed by address as the first argument, so `char[]`.
- *   The node from fn_8000CAF0: owner void*@0x30, int@0x34, u8@0x38, u8@0x39.
+ *   The node from CreateProcInstance: owner void*@0x30, int@0x34, u8@0x38, u8@0x39.
  *   lbl_80367240 points at a block with int@0x4, int@0x8, int@0xC, int@0x10
  *   and a nested pointer@0x0 whose target takes u8@0x2..0x7.
  */
 
-extern void* fn_8000CAF0(void* arg0, int arg1);
+extern void* CreateProcInstance(void* arg0, int arg1);
 
 extern char lbl_802904C0[];
 extern void* lbl_80367240;
@@ -49,7 +49,7 @@ extern void* lbl_80367240;
 void fn_801275BC(void* arg0) {
     void* node;
 
-    node = fn_8000CAF0(lbl_802904C0, 2);
+    node = CreateProcInstance(lbl_802904C0, 2);
     *(void**)((char*)node + 0x30) = arg0;
     *(int*)((char*)node + 0x34) = 0;
     *(unsigned char*)((char*)node + 0x38) = 0x10;

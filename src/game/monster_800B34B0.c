@@ -8,7 +8,7 @@ extern void fn_800B49D0(...);
 extern void fn_800B4A14(...);
 extern void fn_800B4A84(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80258D74(...);
 extern void fn_80258D94(...);
 
@@ -56,7 +56,7 @@ asm void fn_800B34B0(...) {
     addi r4, r3, lbl_8026EB70@l
     mr r3, r27
     addi r4, r4, 0x2e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r29, r3
     bne LB354C
     li r29, 0x0

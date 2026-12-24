@@ -6,7 +6,7 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
 extern void Prim2DSetPosition(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetAlphaScale(...);
@@ -18,10 +18,10 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_800102BC(...);
+extern void GetProcInstanceByIndex(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_80023EE0(...);
 extern void fn_8005AC24(...);
 extern void GetEntryByIndex(...);
@@ -428,7 +428,7 @@ asm void fn_80071410(...) {
     beq L71480
     addic. r3, r31, 0x28c
     beq L71480
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -492,7 +492,7 @@ asm void fn_8007149C(...) {
     L71520:
     addi r0, r30, 0x40
     lbzx r3, r27, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     cmplwi r31, 0x2
     lbz r5, 0x3a(r3)
     bne L7153c
@@ -771,7 +771,7 @@ asm void fn_800717EC(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369314(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     fmr f1, f25
     fmr f2, f26
     fmr f3, f31
@@ -877,7 +877,7 @@ asm void fn_800719E4(...) {
     fctiwz f0, f0
     stfd f0, 0x10(r1)
     lwz r29, 0x14(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r31, 0x3a(r30)
     add r0, r0, r3
@@ -939,7 +939,7 @@ asm void fn_80071B54(...) {
     blr
 }
 
-asm void fn_80071B88(...) {
+asm void MenuItemSetupRenderState(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -1068,13 +1068,13 @@ asm void fn_80071D28(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x62(r31)
     lha r30, 0x30(r3)
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r0, 0x3a(r31)
     lha r4, 0x32(r3)
     cmpwi r0, 0x0
@@ -1177,7 +1177,7 @@ asm void fn_80071E0C(...) {
     fctiwz f0, f0
     stfd f0, 0x10(r1)
     lwz r29, 0x14(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r31, 0x3a(r30)
     add r0, r0, r3

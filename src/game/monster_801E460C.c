@@ -11,7 +11,7 @@ extern void fn_800077B0(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
@@ -21,12 +21,12 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_800138F4(...);
 extern void fn_80013A6C(...);
@@ -43,7 +43,7 @@ extern void GXInitTexObjFromEntry(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_800C08AC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80105D4C(...);
 extern void fn_80136F2C(...);
 extern void fn_8013FCE0(...);
@@ -186,7 +186,7 @@ L801E4644:
     bne L801E4698
     mr r3, r29
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L801E48E4
 L801E4698:
     rlwinm. r0, r31, 0, 25, 25
@@ -322,7 +322,7 @@ L801E485C:
     bne L801E489C
     mr r3, r29
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027EB78@ha
     li r4, 0x64
     addi r3, r3, lbl_8027EB78@l
@@ -415,7 +415,7 @@ L801E4998:
     addze r0, r0
     subf r0, r0, r4
     extsb r31, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     slwi r0, r31, 5
     srawi r3, r3, 1
@@ -436,7 +436,7 @@ L801E49F4:
     extsb r0, r0
     subf r0, r4, r0
     extsb r31, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     slwi r0, r31, 5
     srawi r3, r3, 1
@@ -623,7 +623,7 @@ L801E4C84:
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x182
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r31)
     bl fn_80056AE0
@@ -632,7 +632,7 @@ L801E4CA4:
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x18d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r31)
     bl fn_80056AE0
@@ -1015,7 +1015,7 @@ asm void fn_801E50E4(...) {
     li r3, 0x80
 L801E51F4:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r30)
@@ -1072,7 +1072,7 @@ L801E51F4:
     li r3, 0x80
 L801E52D4:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r30)
@@ -1128,7 +1128,7 @@ L801E52D4:
     li r3, 0x80
 L801E53B0:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lis r4, lbl_80332000@ha
     lwz r3, 0x64(r30)
@@ -1178,7 +1178,7 @@ L801E53B0:
     bl Prim2DSetQuadOffset
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r3, 0x60(r30)
     bl fn_80056B0C
@@ -1288,7 +1288,7 @@ L801E55C8:
     add r0, r0, r4
     subfic r0, r0, 0x8
     extsh r26, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     lis r3, lbl_80330708@ha
     srawi r0, r0, 1
@@ -1494,7 +1494,7 @@ L801E58E8:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lbz r0, 0x33(r31)
     mr r9, r3
     lwz r4, 0x8(r30)
@@ -1584,13 +1584,13 @@ L801E5A40:
     mr r3, r23
     li r19, 0x0
     lbz r4, 0x0(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801E5A80
     lwz r4, 0x8(r30)
     mr r3, r24
     lbz r4, 0x0(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     li r3, 0x14
     beq L801E5A7C
@@ -1605,7 +1605,7 @@ L801E5A80:
     bl Prim2DEndStateSetup
     lwz r3, 0x8(r30)
     lwz r3, 0xc(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r8, r3
     lfs f2, lbl_8036B6EC(r0)
@@ -1627,7 +1627,7 @@ L801E5A80:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r20, r3
     li r4, -0x1
@@ -1657,7 +1657,7 @@ L801E5A80:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r8, r3
     lfs f2, lbl_8036B6EC(r0)
@@ -1735,7 +1735,7 @@ asm void fn_801E5C1C(...) {
     lfs f1, lbl_8036B6E8(r0)
     extsh r24, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r6, r20
     extsh r31, r18
     subf r4, r24, r6
@@ -2020,7 +2020,7 @@ L801E6098:
     add r0, r0, r4
     subfic r0, r0, 0x8
     extsh r26, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     lis r3, lbl_80330708@ha
     srawi r0, r0, 1
@@ -2226,7 +2226,7 @@ L801E63B8:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lbz r0, 0x33(r31)
     mr r9, r3
     lwz r4, 0x8(r30)
@@ -2316,13 +2316,13 @@ L801E6510:
     mr r3, r23
     li r19, 0x0
     lbz r4, 0x0(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801E6550
     lwz r4, 0x8(r30)
     mr r3, r24
     lbz r4, 0x0(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     li r3, 0x14
     beq L801E654C
@@ -2337,7 +2337,7 @@ L801E6550:
     bl Prim2DEndStateSetup
     lwz r3, 0x8(r30)
     lwz r3, 0xc(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r8, r3
     lfs f2, lbl_8036B6EC(r0)
@@ -2359,7 +2359,7 @@ L801E6550:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r20, r3
     li r4, -0x1
@@ -2465,7 +2465,7 @@ L801E6710:
     add r0, r0, r4
     subfic r0, r0, 0x8
     extsh r26, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     lis r3, lbl_80330708@ha
     srawi r0, r0, 1
@@ -2671,7 +2671,7 @@ L801E6A30:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lbz r0, 0x33(r31)
     mr r9, r3
     lwz r4, 0x8(r30)
@@ -2761,13 +2761,13 @@ L801E6B88:
     mr r3, r23
     li r19, 0x0
     lbz r4, 0x0(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801E6BC8
     lwz r4, 0x8(r30)
     mr r3, r24
     lbz r4, 0x0(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     li r3, 0x14
     beq L801E6BC4
@@ -2782,7 +2782,7 @@ L801E6BC8:
     bl Prim2DEndStateSetup
     lwz r3, 0x8(r30)
     lwz r3, 0xc(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r8, r3
     lfs f2, lbl_8036B6EC(r0)
@@ -2804,7 +2804,7 @@ L801E6BC8:
     extsb r0, r0
     slwi r0, r0, 2
     lwzx r3, r4, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B6E8(r0)
     mr r8, r3
     lfs f2, lbl_8036B6EC(r0)
@@ -3938,7 +3938,7 @@ L801E7D90:
     extsb r0, r0
     subf r0, r4, r0
     extsb r30, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     lha r5, 0x3c(r31)
     srawi r0, r0, 1
@@ -4097,7 +4097,7 @@ asm void fn_801E7FC0(...) {
     addze r0, r0
     subf r0, r0, r4
     extsb r30, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     lha r4, 0x3c(r31)
     srawi r0, r0, 1
@@ -4222,7 +4222,7 @@ L801E8174:
     cmpw r4, r0
     bne L801E81D0
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801E8220
 L801E81D0:
     extsh r3, r4
@@ -4246,11 +4246,11 @@ L801E81FC:
     cmpw r3, r0
     bne L801E8220
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
 L801E8220:
     mr r3, r29
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L801E8270
 L801E8230:
     lbz r0, 0x0(r30)
@@ -4387,7 +4387,7 @@ L801E83F4:
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x182
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r29)
     bl fn_80056AE0
@@ -4396,7 +4396,7 @@ L801E8414:
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x18d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r29)
     bl fn_80056AE0
@@ -4414,7 +4414,7 @@ L801E8430:
     cmpw r4, r0
     bne L801E846C
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801E84BC
 L801E846C:
     extsh r3, r4
@@ -4438,11 +4438,11 @@ L801E8498:
     cmpw r3, r0
     bne L801E84BC
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
 L801E84BC:
     mr r3, r29
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
 L801E84C8:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
@@ -5148,7 +5148,7 @@ L801E8DF0:
     cmpw r4, r0
     bne L801E8E4C
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801E8E9C
 L801E8E4C:
     extsh r3, r4
@@ -5172,11 +5172,11 @@ L801E8E78:
     cmpw r3, r0
     bne L801E8E9C
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
 L801E8E9C:
     mr r3, r30
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L801E8EFC
 L801E8EAC:
     lbz r4, 0x32(r30)
@@ -5278,7 +5278,7 @@ L801E900C:
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x182
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r30)
     bl fn_80056AE0
@@ -5287,7 +5287,7 @@ L801E902C:
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x18d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r30)
     bl fn_80056AE0
@@ -5318,7 +5318,7 @@ L801E9078:
     cmpw r4, r0
     bne L801E90B0
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801E9100
 L801E90B0:
     extsh r3, r4
@@ -5342,11 +5342,11 @@ L801E90DC:
     cmpw r3, r0
     bne L801E9100
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
 L801E9100:
     mr r3, r30
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
 L801E910C:
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
@@ -5815,12 +5815,12 @@ L801E9724:
     addi r5, r4, lbl_80330708@l
     lbz r4, 0x0(r3)
     addi r3, r5, 0x74
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801E9768
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027EB78@ha
     li r4, 0x64
     addi r3, r3, lbl_8027EB78@l
@@ -5838,7 +5838,7 @@ L801E9768:
 L801E9784:
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027EB78@ha
     li r4, 0x64
     addi r3, r3, lbl_8027EB78@l
@@ -5871,7 +5871,7 @@ asm void fn_801E97D4(...) {
     lha r0, 0x38(r3)
     cmpw r4, r0
     bne L801E9800
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801E9850
 L801E9800:
     extsh r3, r4
@@ -5895,7 +5895,7 @@ L801E982C:
     cmpw r3, r0
     bne L801E9850
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
 L801E9850:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

@@ -1,17 +1,17 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000BCA4(...);
-extern void fn_8000C188(...);
+extern void FindProcInstanceByName(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void fn_80013864(...);
 extern void fn_80013874(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_800187F0(...);
 extern void fn_8001885C(...);
 extern void fn_800188A4(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C690(...);
 extern void fn_8001C76C(...);
 extern void fn_8001D780(...);
@@ -25,7 +25,7 @@ extern void fn_800A87D4(...);
 extern void fn_800B9CD4(...);
 extern void GetEventProcInstance(...);
 extern void fn_800C1060(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80109020(...);
 extern void fn_801090C0(...);
 extern void fn_80109180(...);
@@ -328,7 +328,7 @@ asm void fn_800B9CD4(...) {
     lis r5, lbl_8028D1B0@ha
     mr r4, r3
     addi r3, r5, lbl_8028D1B0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r5, 0x4330
     xoris r0, r27, 0x8000
     stw r0, 0x14(r1)
@@ -403,7 +403,7 @@ asm void fn_800B9EA8(...) {
     mr. r31, r3
     bne Lb9f3c
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b Lba0fc
     Lb9f20:
     lwz r3, 0x54(r29)
@@ -411,7 +411,7 @@ asm void fn_800B9EA8(...) {
     mr. r30, r3
     bne Lb9f3c
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b Lba0fc
     Lb9f3c:
     lwz r3, 0x60(r29)
@@ -528,7 +528,7 @@ asm void fn_800B9EA8(...) {
     cmpw r3, r0
     blt Lba0fc
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     Lba0fc:
     psq_l f31, 0x98(r1), 0, 0
     lfd f31, 0x90(r1)
@@ -1012,10 +1012,10 @@ asm void fn_800BA69C(...) {
     bl fn_8007386C
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x10
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     li r3, 0x1
     Lba744:
     lwz r0, 0x24(r1)
@@ -1050,7 +1050,7 @@ asm void fn_800BA784(...) {
     stw r31, 0x2c(r1)
     stw r30, 0x28(r1)
     stw r29, 0x24(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r31, 0x1
     Lba7ac:
     clrlwi. r3, r31, 24
@@ -1104,7 +1104,7 @@ asm void fn_800BA784(...) {
     bne Lba848
     addi r4, r1, 0x8
     li r3, 0x3
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802B14E4@ha
     addi r31, r1, 0x8
     addi r30, r3, lbl_802B14E4@l
@@ -1200,7 +1200,7 @@ asm void fn_800BA96C(...) {
     Lba994:
     lwz r3, 0x188(r3)
     bl fn_800A87D4
-    bl fn_8000D354
+    bl FindNamedEntry
     neg r0, r3
     or r0, r0, r3
     srwi r3, r0, 31
@@ -1229,7 +1229,7 @@ asm void fn_800BA9BC(...) {
     lwz r3, 0x188(r31)
     bl fn_800A87D4
     mr r30, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne Lbaa0c
     li r3, 0x0
@@ -1238,7 +1238,7 @@ asm void fn_800BA9BC(...) {
     lis r3, lbl_8026ECB8@ha
     addi r3, r3, lbl_8026ECB8@l
     addi r3, r3, 0xa50
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq Lbaa30
     mr r3, r30
@@ -1266,7 +1266,7 @@ asm void fn_800BA9BC(...) {
     bl fn_80148980
     addi r3, r31, 0x1bc
     li r4, 0x0
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq Lbaaa0
     lis r3, lbl_8026ECB8@ha
@@ -1311,13 +1311,13 @@ asm void fn_800BAAD4(...) {
     lwz r3, 0x188(r3)
     bl fn_800A876C
     mr r31, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq Lbab4c
     lis r3, lbl_8026ECB8@ha
     addi r3, r3, lbl_8026ECB8@l
     addi r3, r3, 0xa50
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq Lbab3c
     mr r3, r31
@@ -1431,7 +1431,7 @@ asm void fn_800BAC70(...) {
     clrlwi. r0, r3, 24
     bne Lbaca0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b Lbacb8
     Lbaca0:
     lwz r0, lbl_80367110(r0)
@@ -1439,7 +1439,7 @@ asm void fn_800BAC70(...) {
     beq Lbacb8
     bl fn_800187F0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     Lbacb8:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1496,7 +1496,7 @@ asm void fn_800BAD40(...) {
     clrlwi. r0, r3, 24
     bne Lbad70
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b Lbad88
     Lbad70:
     lwz r0, lbl_80367110(r0)
@@ -1504,7 +1504,7 @@ asm void fn_800BAD40(...) {
     beq Lbad88
     bl fn_800187F0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     Lbad88:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1599,7 +1599,7 @@ asm void fn_800BAEAC(...) {
     addi r3, r3, lbl_8026ECB8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0xa50
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     bne Lbaed8
     li r3, 0x0

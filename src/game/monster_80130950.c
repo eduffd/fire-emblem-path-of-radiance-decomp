@@ -10,7 +10,7 @@ extern void fn_8001CDE4(...);
 extern void fn_8001ED58(...);
 extern void fn_800386B0(...);
 extern void fn_8003A1E0(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
 extern void fn_8003A778(...);
 extern void fn_8003AA40(...);
@@ -19,7 +19,7 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8005AC24(...);
 extern void fn_80092ADC(...);
 extern void fn_800A8978(...);
@@ -1043,7 +1043,7 @@ asm void fn_801315B0(...) {
     bl sprintf
     b L316fc
     mr r3, r7
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_80275AC0@ha
     extsb r5, r3
     addi r4, r4, lbl_80275AC0@l
@@ -1108,7 +1108,7 @@ asm void fn_80131714(...) {
     mulli r0, r0, 0x64
     add r3, r3, r0
     b L317a0
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     b L317a0
     bl fn_8003A5B4
@@ -1948,7 +1948,7 @@ asm void fn_801321F4(...) {
     b L32350
     L322f0:
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lwz r4, 0x18c(r30)
     extsb r6, r3
     lbz r0, 0x4c(r4)
@@ -2026,7 +2026,7 @@ asm void fn_8013236C(...) {
     extsb r3, r3
     b L32404
     L323f4:
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     b L32404
     L32400:

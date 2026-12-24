@@ -2,7 +2,7 @@ extern void fn_80019E24(...);
 extern void fn_8001D580(...);
 extern void fn_8001D5F4(...);
 extern void fn_8001D818(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_800AA794(...);
 
 extern int lbl_803671E0;
@@ -28,7 +28,7 @@ asm void fn_800A1EB4(...) {
     LA1EF0:
     bl fn_800AA794
     lbz r4, 0x3a(r29)
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr. r30, r3
     beq LA1F10
     lwz r4, 0x0(r30)

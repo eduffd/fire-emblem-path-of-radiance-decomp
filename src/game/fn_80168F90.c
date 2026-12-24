@@ -17,7 +17,7 @@ extern void fn_80162054(void);
 extern unsigned char* fn_8014D8FC(void* arg);
 extern void fn_8016A5DC(void* arg0, void* arg1, float arg2);
 extern void fn_80176888(void* arg0, void* arg1, float arg2, float arg3);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void* HeapAlloc(int arg0);
 extern void* fn_80169104(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern void fn_8013B064(void* arg0, void* arg1);
@@ -31,7 +31,7 @@ void fn_80168F90(void* arg) {
     fn_8016A5DC(arg, *(void**)(fn_8014D8FC(&lbl_80330708) + 0x44), lbl_8036A9A0);
     if (*(unsigned char*)(lbl_802EF4C8 + 0x14) == 0) {
         fn_80176888(&lbl_80277B7C[0x2B], arg, lbl_8036A9A4, lbl_8036A9A8);
-        fn_8000C070(arg, 1);
+        ProcJumpToLabel(arg, 1);
     } else {
         r29 = HeapAlloc(0xD8);
         if (r29 != 0) {

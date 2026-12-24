@@ -2,7 +2,7 @@
 extern void fn_8000CE68(...);
 extern void AppendAnimField(...);
 extern void fn_80037C20(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
 extern void fn_8003B490(...);
 extern void fn_8003B4D4(...);
@@ -13,7 +13,7 @@ extern void fn_8003B5D0(...);
 extern void fn_8003B614(...);
 extern void fn_8003B658(...);
 extern void fn_8003D2C4(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_801A442C(...);
 extern void fn_801A7794(...);
 extern void fn_801A981C(...);
@@ -28,7 +28,7 @@ asm void fn_80034130(...) {
     mr r30, r4
     li r4, 0x4b
     addi r3, r29, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     lwz r11, 0x188(r29)
     mr r31, r3
     mr r3, r29
@@ -619,10 +619,10 @@ asm void fn_80034864(...) {
     subf r0, r3, r27
     addi r3, r28, 0x2e0
     extsb r22, r0
-    bl fn_8003A398
+    bl CalculateMovement
     mr r27, r3
     mr r3, r28
-    bl fn_8003A398
+    bl CalculateMovement
     subf r0, r3, r27
     addi r3, r28, 0x2e0
     extsb r21, r0

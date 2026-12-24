@@ -8,7 +8,7 @@ extern void fn_800DC3B0(void* arg0);
 extern void fn_800DAA38(void);
 extern void fn_800C9B6C(void* arg0);
 extern void fn_800DC518(void* arg0, void* arg1, int arg2);
-extern void fn_800C9A60(void* arg0, int arg1);
+extern void DestroyString(void* arg0, int arg1);
 extern void fn_800D7254(void* arg0, void* arg1, void* arg2, void* arg3);
 
 int fn_8010866C(void) {
@@ -28,7 +28,7 @@ void fn_801086CC(void* arg0) {
 
     fn_800C9B6C((void*)buf);
     fn_800DC518(*(void**)((char*)arg0 + 0x424), (void*)buf, 0);
-    fn_800C9A60((void*)buf, -1);
+    DestroyString((void*)buf, -1);
 }
 
 void fn_80108718(void* arg0, void* arg1, void* arg2, void* arg3) {

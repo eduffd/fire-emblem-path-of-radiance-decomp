@@ -1,7 +1,7 @@
 
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C690(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_80179BC8(...);
 extern void fn_8017A000(...);
@@ -107,11 +107,11 @@ asm void fn_80193C3C(...) {
     L93ca0:
     addi r3, r3, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lwz r3, 0x0(r30)
     lwz r0, 0x4(r3)
     stw r0, 0x0(r30)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r29)
     subi r0, r3, 0x1
     stw r0, 0x0(r29)
@@ -179,7 +179,7 @@ asm void fn_80193CFC(...) {
     stw r0, 0x0(r31)
     stw r5, 0x0(r30)
     b L93dac
-    bl fn_800C428C
+    bl OperatorDelete
     L93dac:
     lmw r26, 0x18(r1)
     lwz r0, 0x34(r1)

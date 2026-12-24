@@ -1,4 +1,4 @@
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern int fn_8007A524(void*, int, int);
 
 struct s7A {
@@ -31,7 +31,7 @@ void fn_8007A1A4(void* arg0) {
             r31 = 1;
             break;
         case 10:
-            fn_8000C070(arg0, 1);
+            ProcJumpToLabel(arg0, 1);
             break;
         }
         fn_8007A524(arg0, r31, 7);
@@ -41,7 +41,7 @@ void fn_8007A1A4(void* arg0) {
         fn_8007A524(arg0, 2, 7);
         fn_8007A524(arg0, 2, 10);
         if (p->a36 != 3) {
-            fn_8000C070(arg0, 2);
+            ProcJumpToLabel(arg0, 2);
         }
     }
 }

@@ -1,5 +1,5 @@
 extern void fn_8013F2A4(void* arg0, int arg1);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 extern unsigned char lbl_80293BB8[];
 
@@ -12,7 +12,7 @@ V* fn_80165100(V* arg0, short arg1) {
         arg0->f0 = (void*)&lbl_80293BB8;
         fn_8013F2A4(arg0, 0);
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

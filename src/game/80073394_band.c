@@ -3,10 +3,10 @@ extern void fn_8002D780(int);
 extern void fn_8000BD98(void*);
 extern void* fn_800241C8(void*);
 extern void fn_8018DC18(void*);
-extern void fn_80024398(void*, void*, int);
+extern void BuildMenuItems(void*, void*, int);
 extern void CreateProcChild(void*, void*);
 extern unsigned char fn_801E3620(void*);
-extern void fn_8000E0E4(void*);
+extern void ResolveMessageText(void*);
 extern void fn_801AA120(void*);
 
 extern char lbl_8026BE40[];
@@ -42,7 +42,7 @@ int fn_8007340C(int arg0, void* arg1) {
     void* v = *(void**)((char*)fn_800241C8(arg1) + 0x18);
     lbl_802EF4C8[8] = 0;
     fn_8018DC18(lbl_802EF4C8);
-    fn_80024398(&lbl_80367390, v, 0);
+    BuildMenuItems(&lbl_80367390, v, 0);
     return 5;
 }
 
@@ -65,11 +65,11 @@ unsigned char fn_800734B0(void) {
 }
 
 void fn_800734EC(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x20c]);
+    ResolveMessageText(&lbl_8026BE40[0x20c]);
 }
 
 void fn_80073518(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x215]);
+    ResolveMessageText(&lbl_8026BE40[0x215]);
 }
 
 int fn_80073544(void) {
@@ -78,11 +78,11 @@ int fn_80073544(void) {
 }
 
 void fn_8007355C(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x21e]);
+    ResolveMessageText(&lbl_8026BE40[0x21e]);
 }
 
 void fn_80073588(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x226]);
+    ResolveMessageText(&lbl_8026BE40[0x226]);
 }
 
 int fn_800735B4(int arg0, void* arg1) {
@@ -91,9 +91,9 @@ int fn_800735B4(int arg0, void* arg1) {
 }
 
 void fn_800735E4(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x22f]);
+    ResolveMessageText(&lbl_8026BE40[0x22f]);
 }
 
 void fn_80073610(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x238]);
+    ResolveMessageText(&lbl_8026BE40[0x238]);
 }

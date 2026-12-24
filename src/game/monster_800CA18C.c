@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_800CA59C(...);
 extern void fn_800CA644(...);
@@ -297,7 +297,7 @@ asm void fn_800CA18C(...) {
     lwz r3, 0x58(r1)
     cmplwi r3, 0x0
     beq Lca588
-    bl fn_800C428C
+    bl OperatorDelete
     Lca588:
     lmw r22, 0x68(r1)
     lwz r0, 0x94(r1)

@@ -1,8 +1,8 @@
 
 extern void fn_800056CC(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80016180(...);
 extern void fn_800163F8(...);
 extern void fn_80016BDC(...);
@@ -39,7 +39,7 @@ asm void fn_80105E88(...) {
     mr r31, r4
     stw r30, 0x8(r1)
     mr r30, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L05eb8
     li r3, 0x0
@@ -86,7 +86,7 @@ asm void fn_80105F0C(...) {
     crxor 6, 6, 6
     bl fn_800056CC
     mr r3, r28
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L0627c
     bl fn_801A1CC8
@@ -649,7 +649,7 @@ asm void fn_80106690(...) {
     blt L066cc
     L066f8:
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     L06700:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

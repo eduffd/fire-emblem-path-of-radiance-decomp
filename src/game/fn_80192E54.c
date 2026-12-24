@@ -6,12 +6,12 @@
    arm and loses the b END word, the switch keeps it. Body: fn_8011D79C
    on (self->0x68)->0xC, then the row-1965 guard family - (self->0x68)->
    0x44 loaded before the FindWorkValue(self, -0x1000, 0) call, cmplwi
-   guard into SetObjectText(res, p), fn_8000C070(self, 3) tail. */
+   guard into SetObjectText(res, p), ProcJumpToLabel(self, 3) tail. */
 
 extern void fn_8011D79C(void*);
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void SetObjectText(unsigned int, void*);
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 
 extern unsigned char lbl_802EF4C8[0x18];
 
@@ -30,7 +30,7 @@ void fn_80192E54(void* self) {
         if (res != 0) {
             SetObjectText(res, p);
         }
-        fn_8000C070(self, 3);
+        ProcJumpToLabel(self, 3);
         break;
     }
 }

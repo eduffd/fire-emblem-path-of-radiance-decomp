@@ -9,7 +9,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000D2BC(...);
+extern void FindNamedData(...);
 extern char lbl_80367B0D;
 extern int lbl_80367B00;
 extern int lbl_80367B04;
@@ -38,7 +38,7 @@ asm void fn_8014AAC8(...) {
     lwz r3, lbl_80367B00(r0)
     slwi r0, r5, 2
     lwzx r3, r3, r0
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x5(r3)
     rlwinm. r0, r0, 0, 28, 28
     beq L4AB2C

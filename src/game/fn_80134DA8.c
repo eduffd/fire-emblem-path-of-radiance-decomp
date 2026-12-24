@@ -1,5 +1,5 @@
-extern void fn_8001C5F8(void* q, int v);
-extern void fn_800C428C(void* arg0);
+extern void DestroyItemFlags(void* q, int v);
+extern void OperatorDelete(void* arg0);
 
 extern unsigned char lbl_80291758[0x3C];
 extern unsigned char lbl_8029180C[0x3C];
@@ -10,7 +10,7 @@ void* fn_80134DA8(void* arg0, short arg1) {
     void* p = arg0;
     if (p != 0) {
         *(void**)p = lbl_80291758;
-        fn_8001C5F8((char*)p + 0x60, -1);
+        DestroyItemFlags((char*)p + 0x60, -1);
         if (p != 0) {
             *(void**)p = lbl_8029180C;
             if (p != 0) {
@@ -21,7 +21,7 @@ void* fn_80134DA8(void* arg0, short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

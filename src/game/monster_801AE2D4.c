@@ -1,5 +1,5 @@
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_801403F0(...);
 
 extern unsigned char lbl_802975D0[];
@@ -101,7 +101,7 @@ asm void fn_801AE3F8(...) {
     lis r5, lbl_802975D0@ha
     mr r4, r3
     addi r3, r5, lbl_802975D0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     LAE43C:
     cmplwi r31, 0x0

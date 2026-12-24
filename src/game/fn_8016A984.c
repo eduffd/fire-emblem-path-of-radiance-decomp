@@ -2,7 +2,7 @@
    game/monster_8016A8C4.s. Flag probe + find/remove pair: clrlwi. 24 tests
    the low byte of IsHelpProcActive(lbl_80330D68) (the item_80025440_band.c
    fn_80025440 idiom); nonzero returns 0x40, else FindProcInstance(&lbl_80293D8C)
-   + fn_8000C070(p, 0xc) and returns 8. Branch-when-false layout: beq jumps
+   + ProcJumpToLabel(p, 0xc) and returns 8. Branch-when-false layout: beq jumps
    to the else block, then-branch (li 0x40; b end) falls through first. */
 
 extern char lbl_80330D68[];
@@ -10,7 +10,7 @@ extern unsigned char lbl_80293D8C[];
 
 extern int IsHelpProcActive(void*);
 extern void* FindProcInstance(void*);
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 
 int fn_8016A984(void) {
     void* p;
@@ -19,6 +19,6 @@ int fn_8016A984(void) {
         return 0x40;
     }
     p = FindProcInstance(&lbl_80293D8C);
-    fn_8000C070(p, 0xc);
+    ProcJumpToLabel(p, 0xc);
     return 8;
 }

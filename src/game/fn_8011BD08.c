@@ -9,11 +9,11 @@ typedef struct {
 
 extern Work_802EF4C8 lbl_802EF4C8;
 
-extern void* fn_8000E0E4(void*);
-extern unsigned int fn_8000D354(void*);
+extern void* ResolveMessageText(void*);
+extern unsigned int FindNamedEntry(void*);
 
 void* fn_8011BD08(void) {
-    return fn_8000E0E4(&lbl_80274508[0x3be]);
+    return ResolveMessageText(&lbl_80274508[0x3be]);
 }
 
 void* fn_8011BD34(void) {
@@ -30,7 +30,7 @@ int fn_8011BD58(void) {
 }
 
 void* fn_8011BD70(void) {
-    return fn_8000E0E4(&lbl_80274508[0x3cf]);
+    return ResolveMessageText(&lbl_80274508[0x3cf]);
 }
 
 void* fn_8011BD9C(void) {
@@ -47,7 +47,7 @@ int fn_8011BDC0(void) {
 }
 
 void* fn_8011BDD8(void) {
-    return fn_8000E0E4(&lbl_80274508[0x3e1]);
+    return ResolveMessageText(&lbl_80274508[0x3e1]);
 }
 
 void* fn_8011BE04(void) {
@@ -55,7 +55,7 @@ void* fn_8011BE04(void) {
 }
 
 unsigned char fn_8011BE14(void) {
-    if (fn_8000D354(&lbl_80274508[0x3f9]) == 0) {
+    if (FindNamedEntry(&lbl_80274508[0x3f9]) == 0) {
         return 3;
     }
     return lbl_80367A48 == 0x84;
@@ -67,7 +67,7 @@ int fn_8011BE60(void) {
 }
 
 void* fn_8011BE78(void) {
-    return fn_8000E0E4(&lbl_80274508[0x402]);
+    return ResolveMessageText(&lbl_80274508[0x402]);
 }
 
 void* fn_8011BEA4(void) {
@@ -84,7 +84,7 @@ int fn_8011BEC8(void) {
 }
 
 void* fn_8011BEE0(void) {
-    return fn_8000E0E4(&lbl_80274508[0x41d]);
+    return ResolveMessageText(&lbl_80274508[0x41d]);
 }
 
 void* fn_8011BF0C(void) {
@@ -101,7 +101,7 @@ int fn_8011BF30(void) {
 }
 
 void* fn_8011BF48(void) {
-    return fn_8000E0E4(&lbl_80274508[0x435]);
+    return ResolveMessageText(&lbl_80274508[0x435]);
 }
 
 void* fn_8011BF74(void) {
@@ -118,7 +118,7 @@ int fn_8011BF98(void) {
 }
 
 void* fn_8011BFB0(void) {
-    return fn_8000E0E4(&lbl_80274508[0x44f]);
+    return ResolveMessageText(&lbl_80274508[0x44f]);
 }
 
 void* fn_8011BFDC(void) {

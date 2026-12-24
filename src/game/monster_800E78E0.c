@@ -1,7 +1,7 @@
 
 extern void GetStringData(...);
-extern void fn_800C9400(...);
-extern void fn_800C9A60(...);
+extern void CompareStringRange(...);
+extern void DestroyString(...);
 extern void fn_800DF5E0(...);
 extern void fn_800DF60C(...);
 extern void fn_800DF638(...);
@@ -248,14 +248,14 @@ asm void fn_800E7B80(...) {
     mr r7, r29
     addi r3, r1, 0x8
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne L800E7C28
     li r30, 0x1
     L800E7C28:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     clrlwi. r0, r30, 24
     beq L800E7C48
     mr r3, r28

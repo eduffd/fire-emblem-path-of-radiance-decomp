@@ -3,14 +3,14 @@
    getter + lazy init in the 801A2004_band.c idiom, but the init
    value is fn_80127C48() (the lbl_80290480 getter) falling back
    to GetEventProcInstance() when null: p = FindProcInstance(lbl_80296FA8), on
-   null p = fn_8000CAF0(lbl_80296FA8, q) with q = getter ?:
+   null p = CreateProcInstance(lbl_80296FA8, q) with q = getter ?:
    GetEventProcInstance(). Then fn_80105F0C(self, p, 0) - the twins' helper
    - and return 1; self stays live in r31 across the calls. */
 
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern int fn_80105F0C(void*, void*, int);
 extern unsigned char lbl_80296FA8[];
 
@@ -20,7 +20,7 @@ static inline unsigned char* initp(void) {
     if (q == 0) {
         q = GetEventProcInstance();
     }
-    return fn_8000CAF0(lbl_80296FA8, (int)q);
+    return CreateProcInstance(lbl_80296FA8, (int)q);
 }
 
 int fn_801A1960(void* arg0) {

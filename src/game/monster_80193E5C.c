@@ -1,13 +1,13 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8003BE50(...);
 extern void fn_8003C15C(...);
 extern void fn_80091D74(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8011D79C(...);
 extern void fn_8013FE0C(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_80140304(...);
 extern void StartSoundEffect(...);
@@ -50,7 +50,7 @@ asm void fn_80193E88(...) {
     li r4, 0x9
     lwz r31, 0x4(r3)
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93ed0
     ori r0, r30, 0x1
@@ -73,7 +73,7 @@ asm void fn_80193E88(...) {
     bl fn_8003C15C
     mr r3, r29
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L93f20
     L93f14:
     mr r3, r31
@@ -171,7 +171,7 @@ asm void fn_80193FE0(...) {
     addi r3, r3, 0x17c
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L94050:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -220,7 +220,7 @@ asm void fn_801940C0(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
     rlwinm. r0, r4, 0, 27, 27
@@ -240,7 +240,7 @@ asm void fn_801940C0(...) {
     beq L94160
     lwz r4, 0x40(r31)
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r3, 0x44(r31)
     lwz r3, 0x1c(r3)
     bl fn_8011D79C
@@ -250,7 +250,7 @@ asm void fn_801940C0(...) {
     addi r3, r3, 0x17c
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L94160:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

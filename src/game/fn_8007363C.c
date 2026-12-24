@@ -1,6 +1,6 @@
 
 extern void CreateProcChild(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_80166AE8(...);
 extern unsigned char lbl_8026BE40[];
 extern unsigned char lbl_80286ED8[];
@@ -19,7 +19,7 @@ asm void fn_8007363C(...) {
     lis r3, lbl_8026BE40@ha
     addi r3, r3, lbl_8026BE40@l
     addi r3, r3, 0x242
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r31, 0x3c(r26)
     mr r29, r3
     lha r28, 0x30(r27)

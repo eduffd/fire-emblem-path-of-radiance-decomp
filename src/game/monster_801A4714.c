@@ -4,12 +4,12 @@ extern void __register_global_object(...);
 extern void fn_800056CC(...);
 extern void fn_8000CD88(...);
 extern void fn_8000CE68(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80015610(...);
 extern void fn_80016F78(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D2C8(...);
 extern void fn_8001D37C(...);
 extern void fn_8001D3FC(...);
@@ -20,7 +20,7 @@ extern void fn_8001D8A8(...);
 extern void fn_8001DDC4(...);
 extern void fn_8001DDE8(...);
 extern void fn_8002011C(...);
-extern void fn_80022FD8(...);
+extern void SetActiveMapGrid(...);
 extern void fn_800331D4(...);
 extern void fn_8003333C(...);
 extern void fn_800333DC(...);
@@ -51,7 +51,7 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003B8D4(...);
 extern void fn_8003C7D0(...);
 extern void fn_8004E670(...);
@@ -62,8 +62,8 @@ extern void fn_80092ADC(...);
 extern void fn_80092DC4(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
-extern void fn_800C428C(...);
-extern void fn_80105BC0(...);
+extern void OperatorDelete(...);
+extern void HasSkill(...);
 extern void fn_80105CEC(...);
 extern void fn_80105D4C(...);
 extern void fn_801A3F14(...);
@@ -132,7 +132,7 @@ asm void fn_801A5008(...) {
     mr r4, r31
     bl fn_801A601C
     addi r3, r31, 0x2e0
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     mr r5, r3
     addi r3, r31, 0x8a0
     li r4, 0xf
@@ -216,7 +216,7 @@ asm void fn_801A5008(...) {
     cmplwi r0, 0x0
     beq L801A51A8
     addi r3, r31, 0x28c
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x0(r3)
     li r0, 0x80
     lwz r5, 0x4(r3)
@@ -426,7 +426,7 @@ asm void fn_801A5268(...) {
     cmplwi r0, 0x0
     beq L801A54A4
     addi r3, r30, 0x28c
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x0(r3)
     li r0, 0x80
     lwz r5, 0x4(r3)
@@ -539,12 +539,12 @@ asm void fn_801A55D4(...) {
     bne L801A56C0
     addi r3, r31, 0x1bc
     li r4, 0x10
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5644
     lbz r26, 0x1a8(r31)
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     extsb r0, r26
     srwi r3, r4, 31
@@ -559,12 +559,12 @@ asm void fn_801A55D4(...) {
     L801A5644:
     addi r3, r31, 0x1bc
     li r4, 0x2b
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5690
     lbz r26, 0x1a8(r31)
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     extsb r0, r26
     srwi r3, r4, 31
@@ -629,7 +629,7 @@ asm void fn_801A55D4(...) {
     bne L801A57B8
     addi r3, r31, 0x1bc
     li r4, 0x33
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A57D0
     lbz r0, 0x295(r31)
@@ -674,7 +674,7 @@ asm void fn_801A55D4(...) {
     bne L801A5838
     addi r3, r31, 0x1bc
     li r4, 0x30
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5878
     lwz r0, 0xcac(r29)
@@ -716,7 +716,7 @@ asm void fn_801A55D4(...) {
     L801A5878:
     addi r3, r31, 0x1bc
     li r4, 0x5a
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5930
     mr r3, r31
@@ -773,7 +773,7 @@ asm void fn_801A55D4(...) {
     bne L801A59D4
     addi r3, r31, 0x1bc
     li r4, 0x38
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5A08
     mr r3, r30
@@ -791,7 +791,7 @@ asm void fn_801A55D4(...) {
     blt L801A5A08
     addi r3, r30, 0x1bc
     li r4, 0x5f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A5A08
     mr r3, r31
@@ -831,7 +831,7 @@ asm void fn_801A55D4(...) {
     bne L801A5A64
     addi r3, r31, 0x1bc
     li r4, 0x34
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5ABC
     mr r3, r31
@@ -882,7 +882,7 @@ asm void fn_801A55D4(...) {
     bne L801A5B40
     addi r3, r31, 0x1bc
     li r4, 0x39
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5B60
     mr r3, r31
@@ -927,12 +927,12 @@ asm void fn_801A55D4(...) {
     bne L801A5BDC
     addi r3, r30, 0x1bc
     li r4, 0x37
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5BE4
     addi r3, r31, 0x1bc
     li r4, 0x5f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A5BE4
     mr r3, r30
@@ -959,7 +959,7 @@ asm void fn_801A55D4(...) {
     L801A5BE4:
     mr r3, r31
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -990,7 +990,7 @@ asm void fn_801A55D4(...) {
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L801A5CB8
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1003,7 +1003,7 @@ asm void fn_801A55D4(...) {
     beq L801A5CB8
     addi r3, r31, 0x1bc
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5CB8
     lha r3, 0x2aa(r31)
@@ -1019,7 +1019,7 @@ asm void fn_801A55D4(...) {
     bne L801A5D28
     addi r3, r30, 0x1bc
     li r4, 0x2e
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5D50
     lbz r0, 0x1a8(r30)
@@ -1056,7 +1056,7 @@ asm void fn_801A55D4(...) {
     L801A5D50:
     addi r3, r30, 0x1bc
     li r4, 0x53
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5D74
     li r3, 0x0
@@ -1092,7 +1092,7 @@ asm void fn_801A55D4(...) {
     bne L801A5E1C
     addi r3, r31, 0x1bc
     li r4, 0x2c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5E34
     mr r3, r31
@@ -1120,7 +1120,7 @@ asm void fn_801A55D4(...) {
     L801A5E34:
     addi r3, r31, 0x1bc
     li r4, 0x35
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5EB8
     mr r3, r31
@@ -1161,7 +1161,7 @@ asm void fn_801A55D4(...) {
     bne L801A5F14
     addi r3, r30, 0x1bc
     li r4, 0x2d
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5F2C
     mr r3, r30
@@ -1189,7 +1189,7 @@ asm void fn_801A55D4(...) {
     L801A5F2C:
     mr r3, r31
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x10
     lwz r3, 0x4(r3)
@@ -1214,7 +1214,7 @@ asm void fn_801A55D4(...) {
     bne L801A5FE0
     addi r3, r31, 0x1bc
     li r4, 0x2f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A5FF8
     lwz r0, 0xcac(r29)
@@ -1358,7 +1358,7 @@ asm void fn_801A601C(...) {
     extsb. r0, r5
     bge L801A6090
     addi r3, r29, 0x28c
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1383,7 +1383,7 @@ asm void fn_801A601C(...) {
     sth r0, 0x2c2(r30)
     L801A61DC:
     addi r3, r30, 0x28c
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1419,7 +1419,7 @@ asm void fn_801A601C(...) {
     L801A6260:
     addi r3, r29, 0x1bc
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A6290
     mr r3, r29
@@ -1466,13 +1466,13 @@ asm void fn_801A601C(...) {
     li r4, 0x55
     bl fn_80033E90
     mr r3, r29
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lbz r0, 0x2b7(r29)
     extsb r3, r3
     cmpw r0, r3
     beq L801A6344
     mr r3, r29
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     mr r5, r3
     addi r3, r28, 0x8a0
     li r4, 0x59
@@ -1527,13 +1527,13 @@ asm void fn_801A601C(...) {
     clrlwi. r0, r0, 31
     bne L801A64C8
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lbz r0, 0x2b7(r30)
     extsb r3, r3
     cmpw r0, r3
     beq L801A6420
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     mr r5, r3
     addi r3, r28, 0x8a0
     li r4, 0x60
@@ -1626,13 +1626,13 @@ asm void fn_801A64F8(...) {
     bne L801A6BF4
     addi r3, r30, 0x1bc
     li r4, 0x60
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A6BF4
     mr r3, r30
     li r28, 0x1
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1673,7 +1673,7 @@ asm void fn_801A64F8(...) {
     bne L801A6650
     addi r3, r30, 0x1bc
     li r4, 0x31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6664
     mr r3, r30
@@ -1726,7 +1726,7 @@ asm void fn_801A64F8(...) {
     bne L801A66FC
     addi r3, r30, 0x1bc
     li r4, 0x4c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6710
     mr r3, r30
@@ -1771,7 +1771,7 @@ asm void fn_801A64F8(...) {
     bne L801A6798
     addi r3, r30, 0x1bc
     li r4, 0x32
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A67AC
     mr r3, r30
@@ -1817,12 +1817,12 @@ asm void fn_801A64F8(...) {
     bl fn_801A601C
     addi r3, r30, 0x1bc
     li r4, 0x2b
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A684C
     lbz r23, 0x1a8(r30)
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     extsb r0, r23
     srwi r3, r4, 31
@@ -1915,12 +1915,12 @@ asm void fn_801A64F8(...) {
     mr r3, r30
     extsb r0, r0
     add r24, r24, r0
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r0, r3
     cmpw r24, r0
     ble L801A697C
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r24, r3
     L801A697C:
     lbz r0, 0x1a8(r30)
@@ -2057,12 +2057,12 @@ asm void fn_801A64F8(...) {
     lbz r22, 0x1a8(r31)
     mr r3, r31
     extsb r22, r22
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r0, r3
     cmpw r22, r0
     ble L801A6B84
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r22, r3
     L801A6B84:
     lbz r0, 0x1a8(r31)
@@ -2125,7 +2125,7 @@ asm void fn_801A6C18(...) {
     bl fn_80033E90
     addi r3, r30, 0x1bc
     li r4, 0x17
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6C68
     mr r3, r30
@@ -2134,7 +2134,7 @@ asm void fn_801A6C18(...) {
     addi r31, r30, 0x49c
     li r4, 0x17
     mr r3, r31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6C88
     addi r3, r30, 0x2e0
@@ -2150,7 +2150,7 @@ asm void fn_801A6C18(...) {
     L801A6CA4:
     addi r3, r30, 0x1bc
     li r4, 0x2a
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6CD8
     addi r3, r30, 0x2e0
@@ -2164,7 +2164,7 @@ asm void fn_801A6C18(...) {
     L801A6CD8:
     mr r3, r31
     li r4, 0x2a
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6D0C
     mr r3, r30
@@ -2200,7 +2200,7 @@ asm void fn_801A6C18(...) {
     bne L801A6D7C
     addi r3, r30, 0x1bc
     li r4, 0x3f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6D7C
     addi r3, r30, 0x8a0
@@ -2210,18 +2210,18 @@ asm void fn_801A6C18(...) {
     L801A6D7C:
     addi r3, r30, 0x1bc
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A6DA4
     mr r3, r31
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6E34
     L801A6DA4:
     addi r3, r30, 0x1bc
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6DC8
     addi r3, r30, 0x8a0
@@ -2231,7 +2231,7 @@ asm void fn_801A6C18(...) {
     L801A6DC8:
     mr r3, r31
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6DEC
     addi r3, r30, 0x8a0
@@ -2260,7 +2260,7 @@ asm void fn_801A6C18(...) {
     L801A6E34:
     mr r3, r31
     li r4, 0x29
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A6E6C
     addi r3, r30, 0x2e0
@@ -2278,7 +2278,7 @@ asm void fn_801A6C18(...) {
     blt L801A6EF0
     mr r3, r30
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x0(r3)
     li r5, 0x40
     lwz r3, 0x4(r3)
@@ -2294,7 +2294,7 @@ asm void fn_801A6C18(...) {
     L801A6EB4:
     addi r3, r30, 0x2e0
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x0(r3)
     li r5, 0x40
     lwz r3, 0x4(r3)
@@ -2440,7 +2440,7 @@ asm void fn_801A6FB4(...) {
     mr r4, r29
     bl fn_801A9600
     mr r3, r29
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2453,7 +2453,7 @@ asm void fn_801A6FB4(...) {
     beq L801A714C
     mr r3, r30
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2481,7 +2481,7 @@ asm void fn_801A6FB4(...) {
     mr r4, r31
     bl fn_801A9600
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2494,7 +2494,7 @@ asm void fn_801A6FB4(...) {
     beq L801A71E8
     mr r3, r30
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2599,7 +2599,7 @@ asm void fn_801A7218(...) {
     mr r4, r30
     bl fn_801A9600
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2612,7 +2612,7 @@ asm void fn_801A7218(...) {
     beq L801A73A4
     mr r3, r31
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2684,7 +2684,7 @@ asm void fn_801A73E4(...) {
     stw r0, 0x560(r30)
     addi r3, r3, lbl_802CA518@l
     li r4, 0x6
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lbz r4, 0x19e(r30)
     lbz r5, 0x19f(r30)
@@ -2745,7 +2745,7 @@ asm void fn_801A7528(...) {
     mr r30, r4
     bl fn_801A9600
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2758,7 +2758,7 @@ asm void fn_801A7528(...) {
     beq L801A75C4
     mr r3, r31
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2857,7 +2857,7 @@ asm void fn_801A75DC(...) {
     mr r4, r30
     bl fn_801A9600
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2870,7 +2870,7 @@ asm void fn_801A75DC(...) {
     beq L801A7768
     mr r3, r31
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2975,7 +2975,7 @@ asm void fn_801A7794(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lbz r4, 0x19e(r31)
     lbz r5, 0x19f(r31)
@@ -3019,7 +3019,7 @@ asm void fn_801A7794(...) {
     mr r4, r30
     bl fn_801A9600
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -3032,7 +3032,7 @@ asm void fn_801A7794(...) {
     beq L801A79D0
     mr r3, r31
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -3142,7 +3142,7 @@ asm void fn_801A7A68(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lbz r4, 0x19e(r29)
     lbz r5, 0x19f(r29)
@@ -3186,7 +3186,7 @@ asm void fn_801A7A68(...) {
     mr r4, r28
     bl fn_801A9600
     mr r3, r28
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -3199,7 +3199,7 @@ asm void fn_801A7A68(...) {
     beq L801A7C3C
     mr r3, r29
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -3329,10 +3329,10 @@ asm void fn_801A7D78(...) {
     bl fn_801A9EB8
     addi r3, r30, 0x84c
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r30, 0x844
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addic. r0, r30, 0x5c0
     beq L801A7E28
     addic. r0, r30, 0x5c0
@@ -3347,15 +3347,15 @@ asm void fn_801A7D78(...) {
     beq L801A7E28
     addic. r0, r30, 0x5c0
     beq L801A7E28
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r3, r30, 0x7ac
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     li r5, 0x8
     li r6, 0x4
     bl fn_8022C1E8
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r3, r30, 0x78c
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     li r5, 0x8
     li r6, 0x4
     bl fn_8022C1E8
@@ -3366,10 +3366,10 @@ asm void fn_801A7D78(...) {
     bl fn_801A9EB8
     addi r3, r30, 0x56c
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r30, 0x564
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addic. r0, r30, 0x2e0
     beq L801A7EB8
     addic. r0, r30, 0x2e0
@@ -3384,15 +3384,15 @@ asm void fn_801A7D78(...) {
     beq L801A7EB8
     addic. r0, r30, 0x2e0
     beq L801A7EB8
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r3, r30, 0x4cc
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     li r5, 0x8
     li r6, 0x4
     bl fn_8022C1E8
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r3, r30, 0x4ac
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     li r5, 0x8
     li r6, 0x4
     bl fn_8022C1E8
@@ -3403,10 +3403,10 @@ asm void fn_801A7D78(...) {
     bl fn_801A9EB8
     addi r3, r30, 0x28c
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r30, 0x284
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     cmplwi r30, 0x0
     beq L801A7F30
     beq L801A7F30
@@ -3415,15 +3415,15 @@ asm void fn_801A7D78(...) {
     beq L801A7F30
     beq L801A7F30
     beq L801A7F30
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r3, r30, 0x1ec
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     li r5, 0x8
     li r6, 0x4
     bl fn_8022C1E8
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r3, r30, 0x1cc
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     li r5, 0x8
     li r6, 0x4
     bl fn_8022C1E8
@@ -3431,7 +3431,7 @@ asm void fn_801A7D78(...) {
     extsh. r0, r31
     ble L801A7F40
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L801A7F40:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -3517,7 +3517,7 @@ asm void fn_801A8010(...) {
     L801A8040:
     addi r3, r31, 0x284
     L801A8044:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x100
     lwz r3, 0x4(r3)
@@ -3576,7 +3576,7 @@ asm void fn_801A80D8(...) {
     addi r4, r1, 0x8
     stw r0, 0x0(r5)
     stw r0, 0x0(r6)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r31, 0x1
     L801A8118:
     clrlwi. r3, r31, 24
@@ -3609,7 +3609,7 @@ asm void fn_801A80D8(...) {
     blt L801A81C4
     addi r3, r26, 0x1bc
     li r4, 0x3b
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A81C4
     lwz r3, 0x190(r27)
@@ -3646,7 +3646,7 @@ asm void fn_801A80D8(...) {
     beq L801A8254
     addi r3, r26, 0x1bc
     li r4, 0x3a
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A8254
     mr r3, r27
@@ -3701,7 +3701,7 @@ asm void fn_801A8268(...) {
     lbz r26, 0x1a8(r31)
     mr r3, r31
     lbz r27, 0x19a(r31)
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r25, r3
     mr r3, r31
     bl fn_800386B0
@@ -3901,7 +3901,7 @@ asm void fn_801A859C(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     stb r3, 0x2b7(r31)
     lbz r0, 0x1a8(r31)
     stb r0, 0x2b8(r31)
@@ -3970,107 +3970,107 @@ asm void fn_801A8688(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x4c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x2f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x30
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x32
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x3f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x10
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x35
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x2b
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x2c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x2e
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x33
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x38
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x34
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x39
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x36
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x42
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x5a
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     addi r3, r31, 0x1bc
     li r4, 0x2d
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A8848
     li r3, 0x0
@@ -4310,7 +4310,7 @@ asm void fn_801A8B48(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     addi r3, r30, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A8B84
     lha r0, 0x2a2(r30)
@@ -4319,7 +4319,7 @@ asm void fn_801A8B48(...) {
     L801A8B84:
     addi r3, r30, 0x1bc
     li r4, 0x3f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A8BB8
     lha r3, 0x2a2(r30)
@@ -4341,7 +4341,7 @@ asm void fn_801A8B48(...) {
     cmplwi r0, 0x0
     beq L801A8C0C
     addi r3, r31, 0x28c
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -4361,7 +4361,7 @@ asm void fn_801A8B48(...) {
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L801A8C58
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -4376,11 +4376,11 @@ asm void fn_801A8B48(...) {
     L801A8C58:
     addi r3, r31, 0x1bc
     li r4, 0x5f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A8CA0
     addi r3, r30, 0x28c
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x20
     lwz r3, 0x4(r3)
@@ -4686,7 +4686,7 @@ asm void fn_801A8F80(...) {
     L801A90A0:
     addi r3, r30, 0x284
     L801A90A4:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -4866,7 +4866,7 @@ asm void fn_801A8F80(...) {
     li r4, 0x61
     add r0, r0, r5
     sth r0, 0x2a4(r30)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A9354
     bl fn_801F19A0
@@ -4883,7 +4883,7 @@ asm void fn_801A8F80(...) {
     L801A9368:
     addi r3, r30, 0x284
     L801A936C:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -4902,12 +4902,12 @@ asm void fn_801A8F80(...) {
     addi r3, r30, 0x1bc
     sth r0, 0x2a6(r30)
     li r4, 0x41
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L801A9480
     addi r3, r30, 0x1bc
     li r4, 0x52
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A93E0
     lha r3, 0x2a0(r30)
@@ -4916,7 +4916,7 @@ asm void fn_801A8F80(...) {
     L801A93E0:
     addi r3, r30, 0x1bc
     li r4, 0x51
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L801A9400
     lha r3, 0x29e(r30)

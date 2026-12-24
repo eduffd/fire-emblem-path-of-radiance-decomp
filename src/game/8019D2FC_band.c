@@ -1,7 +1,7 @@
 /* Band of game/monster_8019D2FC.s: .text 0x8019D2FC-0x8019D9BC. */
 
-extern void* fn_8000CAF0(char* arg0, void* arg1);
-extern void fn_8000C188(void* arg0);
+extern void* CreateProcInstance(char* arg0, void* arg1);
+extern void ProcClearCallback(void* arg0);
 extern unsigned char fn_8005F9B8(void* arg0, int arg1);
 extern unsigned char fn_8004BF80(void* arg0);
 extern void fn_800056A0(int arg0);
@@ -18,7 +18,7 @@ extern void* fn_80098094(void);
 extern void* fn_8009809C(void);
 extern void fn_80050BA8(void* arg0, int arg1, int arg2);
 extern char* strcpy(char* arg0, const char* arg1);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void RegisterScriptCommand(char* arg0, void* arg1, int arg2, void* arg3);
 extern unsigned char fn_80194E38(void);
 extern int GetEventProcInstance(void);
@@ -50,7 +50,7 @@ extern int fn_8019D90C(void);
 
 void fn_8019D2FC(void* arg0) {
     char* p = (char*)arg0;
-    void* r = fn_8000CAF0(lbl_802968E8, p);
+    void* r = CreateProcInstance(lbl_802968E8, p);
     void* t = *(void**)(p + 0x30);
 
     *(void**)((char*)r + 0x30) = (*(void**)t != 0) ? *(void**)((char*)*(void**)t + 0x280) : 0;
@@ -83,7 +83,7 @@ void fn_8019D388(void* arg0) {
         }
     } else {
         if (fn_8004BF80(*(void**)(p + 0x30)) != 0) {
-            fn_8000C188(p);
+            ProcClearCallback(p);
         }
     }
     if (*(unsigned char*)(p + 0x34) == 1) {

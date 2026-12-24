@@ -17,7 +17,7 @@ typedef struct SWork {
 
 extern SWork* fn_800AA794(void);
 extern void fn_800AA4F8();
-extern signed char fn_8003A398(SWork* work);
+extern signed char CalculateMovement(SWork* work);
 extern void fn_800F0C30(unsigned char a, unsigned char b, signed char c);
 extern void fn_8003B69C(SWork* work);
 extern unsigned char lbl_80269070[];
@@ -45,7 +45,7 @@ void fn_8002887C(void) {
     fn_800AA4F8();
     a = work->field19F;
     b = work->field19E;
-    fn_800F0C30(b, a, fn_8003A398(work));
+    fn_800F0C30(b, a, CalculateMovement(work));
     fn_8003B69C(work);
 }
 
@@ -68,7 +68,7 @@ void fn_80028950(void) {
 extern unsigned char lbl_802CA518[0x100];
 extern void fn_8001FC34(void* arg);
 extern void fn_800F0B18(void);
-extern void* fn_80105BC0(unsigned char* dst, unsigned long size);
+extern void* HasSkill(unsigned char* dst, unsigned long size);
 extern unsigned char fn_8001FB04(void* a, signed char* b, signed char* c,
                                  void* d, unsigned long e);
 extern void fn_80183F30(SWork* work, unsigned long arg);
@@ -84,7 +84,7 @@ void fn_800289D0(unsigned long arg) {
     lbl_80330708[0x51D] = 0;
     fn_8001FC34(&lbl_802CA518);
     fn_800F0B18();
-    sub = fn_80105BC0(&work->pad00[0x1BC], 4);
+    sub = HasSkill(&work->pad00[0x1BC], 4);
     e = work->field19E;
     f = work->field19F;
     ret = fn_8001FB04(&lbl_802CA518, &e, &f, sub, 0);
@@ -135,7 +135,7 @@ void fn_80028B4C(unsigned long arg) {
     }
 }
 
-extern void fn_8000C070(unsigned long a, unsigned long b);
+extern void ProcJumpToLabel(unsigned long a, unsigned long b);
 extern unsigned char fn_800281F4(void* arg);
 extern void fn_800281D8(void* arg);
 extern void fn_800AA4F8();
@@ -155,7 +155,7 @@ void fn_80028B94(unsigned long arg) {
     case 0x1B:
     case 0x1C:
     case 0x28:
-        fn_8000C070(arg, 6);
+        ProcJumpToLabel(arg, 6);
         break;
     default:
     rest:
@@ -164,7 +164,7 @@ void fn_80028B94(unsigned long arg) {
             work = ((SWork**)lbl_802EF4C8)[0];
             fn_800AA4F8(work);
             fn_800F0C30(work->field19E, work->field19F, lbl_802EF4C8[0x11]);
-            fn_8000C070(arg, 3);
+            ProcJumpToLabel(arg, 3);
         }
         break;
     }
@@ -177,7 +177,7 @@ extern void fn_800280C8(void* arg, int b, int c);
 extern void StartSoundEffect(void* arg, unsigned long size);
 extern void fn_800725F8(unsigned long arg);
 extern void HeapFree(void* arg);
-extern void fn_800C428C(void* arg);
+extern void OperatorDelete(void* arg);
 extern unsigned char lbl_80284C98[];
 extern unsigned char lbl_802842A4[];
 
@@ -205,7 +205,7 @@ void fn_80028D04(unsigned long arg) {
     switch (state) {
     case 0x32:
     case 0x33:
-        fn_8000C070(arg, 6);
+        ProcJumpToLabel(arg, 6);
         return;
     default:
         break;
@@ -241,7 +241,7 @@ void* fn_800297C0(void* arg0, signed short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;
@@ -349,7 +349,7 @@ extern unsigned char fn_800BF1E8(void* arg);
 extern unsigned char fn_8003DC80(void* a, void* b);
 extern unsigned char fn_80093088(void* arg);
 extern unsigned char fn_801044FC(void* arg);
-extern signed char fn_8003B2D0(SWork* arg);
+extern signed char CalculateMaxHp(SWork* arg);
 
 void fn_8002CD70(void* arg0, SWork* arg1) {
     ((SWork**)lbl_802EF4C8)[1] = arg1;
@@ -377,7 +377,7 @@ void fn_8002CE5C(void* arg0, SWork* arg1) {
     if (fn_80015610((*(SWork**)((unsigned char*)arg0 + 4))->field190,
                     arg1->field190) != 1) {
         c = arg1->field1A8;
-        if ((signed char)c != fn_8003B2D0(arg1)) {
+        if ((signed char)c != CalculateMaxHp(arg1)) {
             fn_8002F6E8(&lbl_802EF4E0, ((unsigned char*)arg1)[0x19E],
                         ((unsigned char*)arg1)[0x19F],
                         ((unsigned char*)arg1)[0x198], 0);

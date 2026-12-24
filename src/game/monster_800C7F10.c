@@ -5,12 +5,12 @@ extern void HeapAlloc(...);
 extern void fn_800C7B04(...);
 extern void fn_800C7D3C(...);
 extern void GetStringData(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void fn_800C94F8(...);
 extern void CopyStringRange(...);
 extern void fn_800C9874(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800C9BC4(...);
 extern void fn_800CA018(...);
 extern void fn_800CA18C(...);
@@ -51,7 +51,7 @@ asm void fn_800C7F10(...) {
     mr r3, r27
     mr r6, r28
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LC7f50
     mulli r29, r26, 0xc
@@ -85,12 +85,12 @@ asm void fn_800C7F10(...) {
     mr r3, r27
     addi r6, r28, 0x2
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LC7f9c
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r26
     lmw r26, 0x138(r1)
     lwz r0, 0x154(r1)
@@ -149,7 +149,7 @@ asm void fn_800C802C(...) {
     addi r3, r1, 0xc
     addi r4, r28, 0x28
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     cmplwi r31, 0x0
     beq LC8188
     li r26, 0x0
@@ -173,7 +173,7 @@ asm void fn_800C802C(...) {
     mr r6, r25
     addi r3, r1, 0xc
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LC8174
     stw r26, 0x24(r28)
@@ -238,7 +238,7 @@ asm void fn_800C802C(...) {
     stw r6, 0x6c(r1)
     stw r5, 0x70(r1)
     stw r0, 0x74(r1)
-    bl fn_800C9A60
+    bl DestroyString
     li r0, 0x8
     addi r6, r1, 0x58
     li r5, 0x1
@@ -908,7 +908,7 @@ asm void fn_800C8A9C(...) {
     mr r6, r28
     addi r3, r1, 0xc
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LC8bf4
     addi r31, r31, 0x1
@@ -920,7 +920,7 @@ asm void fn_800C8A9C(...) {
     blt LC8bb0
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r4, r31
     addi r3, r30, 0xc
     bl fn_800CA018
@@ -954,7 +954,7 @@ asm void fn_800C8A9C(...) {
     blt LC8c28
     addi r3, r1, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x24
     li r4, 0x0
     bl fn_800CA6C8

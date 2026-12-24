@@ -4,11 +4,11 @@ extern unsigned char lbl_80330708[0x578];
 extern unsigned int lbl_80367110;
 extern unsigned char lbl_80331FB8[0x48];
 
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 extern unsigned char fn_801E3620(void*);
 
 void* fn_8011BAF8(void) {
-    return fn_8000E0E4(&lbl_80274508[0x385]);
+    return ResolveMessageText(&lbl_80274508[0x385]);
 }
 
 void* fn_8011BB24(void) {

@@ -6,7 +6,7 @@ extern void fn_800285C0(...);
 extern void fn_80037040(...);
 extern void fn_8003708C(...);
 extern void fn_80037D54(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
 extern void fn_8003A778(...);
 extern void fn_8003AA40(...);
@@ -306,7 +306,7 @@ asm void fn_80196420(...) {
     mr r30, r4
     stw r29, 0x14(r1)
     mr r29, r3
-    bl fn_8003A398
+    bl CalculateMovement
     mr r31, r3
     mr r3, r29
     bl fn_8003A5B4

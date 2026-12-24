@@ -1,5 +1,5 @@
-unsigned char fn_80105BC0(const void*, int);
-void* fn_8000D354(void*);
+unsigned char HasSkill(const void*, int);
+void* FindNamedEntry(void*);
 extern unsigned char* fn_8014D8FC(void*);
 extern int fn_801661CC(void*);
 extern int fn_8000CEE4(int);
@@ -48,14 +48,14 @@ void fn_8003D70C(char* arg0) {
     a7 = v * *(unsigned char*)(p + 0x5b);
     q = *(char**)(p + 0xc);
     if (q != 0) {
-        q = fn_8000D354(q);
+        q = FindNamedEntry(q);
     } else {
         q = 0;
     }
     if (q != 0) {
-        if (fn_80105BC0(arg0 + 0x1bc, 2) != 0 &&
-            fn_80105BC0(arg0 + 0x1bc, 8) == 0 &&
-            fn_80105BC0(q + 0x1c, 2) == 0) {
+        if (HasSkill(arg0 + 0x1bc, 2) != 0 &&
+            HasSkill(arg0 + 0x1bc, 8) == 0 &&
+            HasSkill(q + 0x1c, 2) == 0) {
             m = fn_801F1A2C();
             m = m + fn_801661CC(fn_8014D8FC(lbl_80330708));
             a0 = a0 + m * *(unsigned char*)(q + 0x54);

@@ -1,13 +1,13 @@
 
 extern void fn_800056CC(...);
 extern void fn_80006220(...);
-extern void fn_8000BCA4(...);
-extern void fn_8000C070(...);
+extern void FindProcInstanceByName(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_80015320(...);
+extern void CreateProcInstance(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80015680(...);
 extern void fn_80015D54(...);
 extern void fn_80016180(...);
@@ -20,7 +20,7 @@ extern void fn_80018F08(...);
 extern void fn_8001F4CC(...);
 extern void fn_8002297C(...);
 extern void fn_800381EC(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003BBD4(...);
 extern void fn_8003C1B4(...);
 extern void fn_8003D68C(...);
@@ -39,7 +39,7 @@ extern void fn_800C4B8C(...);
 extern void fn_800C50FC(...);
 extern void fn_800C52C8(...);
 extern void fn_80104410(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80146AE4(...);
 extern void fn_80146AF0(...);
 extern void fn_80146BE4(...);
@@ -232,11 +232,11 @@ asm void fn_8002D648(...) {
     bl CreateProcChild
     li r4, 0x4
     mr r31, r3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80284E30@ha
     mr r4, r31
     addi r3, r3, lbl_80284E30@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r3, 0x10
     bl fn_80006220
     lis r3, lbl_80330708@ha
@@ -293,7 +293,7 @@ asm void fn_8002D72C(...) {
     lis r5, lbl_80284E30@ha
     mr r4, r3
     addi r3, r5, lbl_80284E30@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r5, lbl_80284E5C@ha
     mr r4, r3
     addi r3, r5, lbl_80284E5C@l
@@ -317,7 +317,7 @@ asm void fn_8002D780(...) {
     addi r3, r4, lbl_80284E78@l
     bl FindProcInstance
     clrlwi r4, r31, 24
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -431,7 +431,7 @@ asm void fn_8002D854(...) {
     clrlwi. r0, r0, 24
     bne L2d92c
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L2d92c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -499,7 +499,7 @@ asm void fn_8002D940(...) {
     cmplwi r0, 0x1
     bne L2da1c
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L2da1c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -558,7 +558,7 @@ asm void fn_8002DA30(...) {
     lis r3, lbl_80269210@ha
     addi r3, r3, lbl_80269210@l
     addi r3, r3, 0x23b
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq L2db10
     lis r3, lbl_80269210@ha
@@ -889,7 +889,7 @@ asm void fn_8002DF8C(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r31, 0x1
     L2dfb4:
     clrlwi. r3, r31, 24
@@ -936,7 +936,7 @@ asm void fn_8002DF8C(...) {
     stw r0, 0x1a0(r30)
     bl fn_80104410
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     mr r3, r30
     bl fn_800381EC
@@ -992,7 +992,7 @@ asm void fn_8002E0D0(...) {
     bne L2e24c
     addi r4, r1, 0x8
     li r3, 0x4
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r30, 0x1
     L2e128:
     clrlwi. r3, r30, 24
@@ -1039,7 +1039,7 @@ asm void fn_8002E0D0(...) {
     stw r0, 0x1a0(r29)
     bl fn_80104410
     mr r3, r29
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     mr r3, r29
     bl fn_800381EC
@@ -1102,7 +1102,7 @@ asm void fn_8002E0D0(...) {
     L2e2a8:
     addi r4, r1, 0x10
     li r3, 0x4
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r30, 0x1
     L2e2b8:
     clrlwi. r3, r30, 24
@@ -1149,7 +1149,7 @@ asm void fn_8002E0D0(...) {
     stw r0, 0x1a0(r28)
     bl fn_80104410
     mr r3, r28
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     mr r3, r28
     bl fn_800381EC
@@ -1238,7 +1238,7 @@ asm void fn_8002E444(...) {
     L2e488:
     addi r3, r31, 0x1bc
     li r4, 0x0
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L2e4a8
     lwz r31, 0x184(r31)
@@ -1287,7 +1287,7 @@ asm void fn_8002E510(...) {
     L2e52c:
     addi r3, r31, 0x1bc
     li r4, 0x0
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L2e54c
     lwz r31, 0x184(r31)
@@ -1357,7 +1357,7 @@ asm void fn_8002E5B4(...) {
     bne L2e5f8
     mr r3, r29
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2e62c:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

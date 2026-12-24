@@ -1,5 +1,5 @@
 
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_801E09B4(...);
 extern void fn_801E2324(...);
 extern void fn_801E3A60(...);
@@ -189,7 +189,7 @@ asm void fn_801D88B8(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x585
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x18
     bl strcpy
@@ -197,7 +197,7 @@ asm void fn_801D88B8(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x58e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x18
     bl strcpy
@@ -205,7 +205,7 @@ asm void fn_801D88B8(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x597
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x18
     bl strcpy
@@ -213,7 +213,7 @@ asm void fn_801D88B8(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x5a0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x18
     bl strcpy
@@ -221,7 +221,7 @@ asm void fn_801D88B8(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x5a9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x18
     bl strcpy
@@ -229,7 +229,7 @@ asm void fn_801D88B8(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x5b2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x18
     bl strcpy
@@ -332,7 +332,7 @@ asm void fn_801D8C64(...) {
     addi r3, r1, 0x8
     slwi r0, r0, 2
     lwzx r3, r3, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r29, 0x18
     bl strcat

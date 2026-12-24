@@ -2,7 +2,7 @@
 
 extern const float lbl_8036ACEC;
 extern double sin(double);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void fn_8005F7B0(void*, unsigned char);
 extern void fn_8005F7E0(void*, unsigned char, unsigned char, unsigned char);
 
@@ -36,7 +36,7 @@ void fn_8018B89C(void* arg0) {
     *(float*)((char*)p + 0x14) = lbl_8036ACEC;
     *(float*)((char*)p + 0x18) = lbl_8036ACEC;
     if (*(int*)((char*)arg0 + 0x40) >= *(int*)((char*)arg0 + 0x38)) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 

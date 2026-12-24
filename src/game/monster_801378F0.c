@@ -5,7 +5,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void fn_8003A114(...);
 extern void fn_8003A778(...);
@@ -26,7 +26,7 @@ extern void fn_8007B4D8(...);
 extern void fn_8007B990(...);
 extern void fn_8007BA4C(...);
 extern void fn_8007CCE8(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void fn_80154370(...);
@@ -63,7 +63,7 @@ asm void fn_801378F0(...) {
     extsh. r0, r4
     ble L37944
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L37944:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -361,7 +361,7 @@ asm void fn_80137D74(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     mr r3, r28
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A620(r0)
     mr r8, r3
     lfs f2, lbl_8036A628(r0)

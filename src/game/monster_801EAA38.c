@@ -1,12 +1,12 @@
 
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000E0E4(...);
+extern void CreateProcInstance(...);
+extern void ResolveMessageText(...);
 extern void fn_80015648(...);
 extern void fn_80015680(...);
 extern void fn_80018AE4(...);
@@ -14,7 +14,7 @@ extern void fn_80018AF4(...);
 extern void fn_80018B04(...);
 extern void fn_80018B18(...);
 extern void fn_8002297C(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8002833C(...);
 extern void fn_8002F6E8(...);
 extern void fn_8002F728(...);
@@ -32,8 +32,8 @@ extern void fn_800AACDC(...);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_80106BCC(...);
 extern void fn_80106DC8(...);
 extern void fn_8012C788(...);
@@ -123,13 +123,13 @@ asm void fn_801EAA38(...) {
     mr r31, r3
     addi r3, r4, lbl_8027EE08@l
     addi r3, r3, 0x12b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_8013BFFC
     li r0, 0x1
     mr r4, r31
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -184,7 +184,7 @@ asm void fn_801EAABC(...) {
     lis r3, lbl_8029A164@ha
     mr r4, r31
     addi r3, r3, lbl_8029A164@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     LEab2c:
     cmplwi r31, 0x0
@@ -196,7 +196,7 @@ asm void fn_801EAABC(...) {
     addi r4, r4, lbl_8027EE08@l
     addi r5, r1, 0x8
     addi r4, r4, 0x147
-    bl fn_800C9ABC
+    bl ConstructString
     li r0, 0x0
     stw r0, 0x4c(r31)
     LEab5c:
@@ -267,7 +267,7 @@ asm void fn_801EAC14(...) {
     bl fn_8013FEC0
     lbz r4, 0x54(r31)
     mr r3, r31
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -312,7 +312,7 @@ asm void fn_801EAC90(...) {
     b LEaccc
     LEacc0:
     li r4, 0xb
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LEae50
     LEaccc:
     lwz r3, 0x50(r30)
@@ -413,7 +413,7 @@ asm void fn_801EAC90(...) {
     LEae44:
     bl fn_801EBE88
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     LEae50:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -472,12 +472,12 @@ asm void fn_801EAEC8(...) {
     LEaf04:
     mr r3, r31
     li r4, 0xb
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LEaf20
     LEaf14:
     lbz r4, 0x54(r31)
     mr r3, r31
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LEaf20:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -498,13 +498,13 @@ asm void fn_801EAF34(...) {
     lis r3, lbl_8027EE08@ha
     addi r3, r3, lbl_8027EE08@l
     addi r3, r3, 0x12b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_8013BFFC
     li r0, 0x1
     mr r4, r31
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     mr r3, r31
     li r4, -0x1000
     li r5, 0x0
@@ -533,7 +533,7 @@ asm void fn_801EAFB4(...) {
     bl fn_8013FEC0
     bl fn_800A8400
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -568,7 +568,7 @@ asm void fn_801EB020(...) {
     bl fn_8013FEC0
     bl fn_800A8400
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -698,7 +698,7 @@ asm void fn_801EB08C(...) {
     lwz r3, 0x50(r30)
     bl fn_8000A420
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -932,7 +932,7 @@ asm void fn_801EB294(...) {
     mr r3, r30
     stb r0, 0x54(r30)
     li r4, 0xa
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LEb710
     LEb564:
     rlwinm. r0, r3, 0, 23, 23
@@ -1038,7 +1038,7 @@ asm void fn_801EB294(...) {
     bl StartSoundEffect
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LEb710
     LEb6e8:
     rlwinm. r0, r3, 0, 19, 19
@@ -1051,7 +1051,7 @@ asm void fn_801EB294(...) {
     mr r3, r30
     stb r0, 0x54(r30)
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LEb710:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -1232,7 +1232,7 @@ asm void fn_801EB81C(...) {
     stb r0, 0x8(r5)
     la r3, lbl_803683B0
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -1381,7 +1381,7 @@ asm void fn_801EBB00(...) {
     beq LEbba0
     addi r3, r31, 0x40
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r31
     li r4, 0x0
     bl fn_80140304
@@ -1434,7 +1434,7 @@ asm void fn_801EBBB8(...) {
     lis r3, lbl_8029A128@ha
     mr r4, r30
     addi r3, r3, lbl_8029A128@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, 0x50(r30)
     li r3, 0x5c
     lwz r4, 0x50(r30)
@@ -1569,7 +1569,7 @@ asm void fn_801EBE00(...) {
     bl fn_8003FCCC
     stw r3, 0x4c(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LEbe4c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

@@ -6,8 +6,8 @@ extern void GetStringData(...);
 extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void strcpy(...);
 extern void strlen(...);
 extern void strncpy(...);
@@ -119,7 +119,7 @@ asm void fn_800C91EC(...) {
     addi r4, r4, lbl_80270350@l
     addi r5, r1, 0x8
     addi r4, r4, 0x5
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0xc
     li r5, 0x0
@@ -137,7 +137,7 @@ asm void fn_800C91EC(...) {
     bl fn_800C992C
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LC93C8:
     lwz r0, 0x74(r1)
     mr r3, r30

@@ -13,7 +13,7 @@ extern void fn_80048C5C(...);
 extern void fn_800C2980(...);
 extern void fn_800C33C0(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800E9B80(...);
 extern void fn_800EB788(...);
 extern void fn_800EC0A4(...);
@@ -232,7 +232,7 @@ asm void fn_801E0154(...) {
     addi r4, r4, lbl_8027E980@l
     li r5, 0x0
     addi r4, r4, 0x14e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r24, r3
     bl fn_800EC1F8
     lwz r5, 0x4c(r28)
@@ -350,7 +350,7 @@ asm void fn_801E047C(...) {
     addi r4, r4, lbl_8027E980@l
     li r5, 0x0
     addi r4, r4, 0x14e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r25, r3
     bl fn_800EC1F8
     lwz r5, 0x4c(r29)

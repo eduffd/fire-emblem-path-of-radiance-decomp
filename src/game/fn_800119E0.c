@@ -6,7 +6,7 @@ typedef struct TwoPtr {
 extern unsigned char lbl_80283EFC[0x44];
 extern unsigned char lbl_80283948[0x44];
 extern void fn_8006EDA0(void*);
-extern void fn_800C428C(void*);
+extern void OperatorDelete(void*);
 
 TwoPtr* fn_800119E0(TwoPtr* obj, short flag) {
     if (obj) {
@@ -18,7 +18,7 @@ TwoPtr* fn_800119E0(TwoPtr* obj, short flag) {
             }
         }
         if (flag > 0) {
-            fn_800C428C(obj);
+            OperatorDelete(obj);
         }
     }
     return obj;

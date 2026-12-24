@@ -5,10 +5,10 @@ extern void fn_800EB578(void);
 extern void fn_800EBF58(void);
 extern void* fn_800241C8(void*);
 extern void fn_8014A030(void*);
-extern void fn_80024398(void*, int, int);
+extern void BuildMenuItems(void*, int, int);
 extern int fn_80018AAC(void);
 extern void fn_80018E0C(void);
-extern void fn_8000BCA4(void*);
+extern void FindProcInstanceByName(void*);
 extern void fn_8018DCC0(void);
 extern void fn_8018DC98(void);
 extern void fn_800C418C(void);
@@ -159,7 +159,7 @@ void* fn_8009FFE0(void) {
 }
 
 int fn_8009FFF0(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_8036773C, arg1, 0);
+    BuildMenuItems(&lbl_8036773C, arg1, 0);
     return 0;
 }
 
@@ -168,7 +168,7 @@ void* fn_800A001C(void) {
 }
 
 int fn_800A002C(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_80367550, arg1, 0);
+    BuildMenuItems(&lbl_80367550, arg1, 0);
     return 0;
 }
 
@@ -177,7 +177,7 @@ void* fn_800A0058(void) {
 }
 
 int fn_800A0068(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_8036757C, arg1, 0);
+    BuildMenuItems(&lbl_8036757C, arg1, 0);
     return 0;
 }
 
@@ -186,7 +186,7 @@ void* fn_800A0094(void) {
 }
 
 int fn_800A00A4(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_803676D4, arg1, 0);
+    BuildMenuItems(&lbl_803676D4, arg1, 0);
     return 0;
 }
 
@@ -195,7 +195,7 @@ void* fn_800A00D0(void) {
 }
 
 int fn_800A00E0(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_803676F8, arg1, 0);
+    BuildMenuItems(&lbl_803676F8, arg1, 0);
     return 0;
 }
 

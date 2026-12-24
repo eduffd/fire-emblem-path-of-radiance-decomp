@@ -1,7 +1,7 @@
 
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_80037C20(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern unsigned char lbl_80330708[];
 
 asm void fn_800281F4(...) {
@@ -15,7 +15,7 @@ asm void fn_800281F4(...) {
     mr r30, r3
     lwz r31, 0x0(r3)
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L8274
     mr r3, r31
@@ -25,7 +25,7 @@ asm void fn_800281F4(...) {
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L826C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x4
     lwz r3, 0x4(r3)

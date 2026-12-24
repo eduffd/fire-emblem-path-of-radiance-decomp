@@ -1,6 +1,6 @@
 
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void GetEventProcInstance(...);
 extern void fn_800C1060(...);
 extern void fn_80127C48(...);
@@ -27,7 +27,7 @@ asm void fn_801A251C(...) {
     lis r5, lbl_80296FA8@ha
     mr r4, r3
     addi r3, r5, lbl_80296FA8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     LA2560:
     lwz r0, 0x14(r1)
     mtlr r0

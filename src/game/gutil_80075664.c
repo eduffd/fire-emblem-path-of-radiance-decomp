@@ -3,19 +3,19 @@ extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000E0E4(...);
-extern void fn_800102BC(...);
-extern void fn_8001CB64(...);
+extern void ResolveMessageText(...);
+extern void GetScaledFontHeight(...);
+extern void GetItemFlags(...);
 extern void fn_80023EE0(...);
 extern void fn_80023FF4(...);
 extern void fn_800241C8(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_800285C0(...);
 extern void fn_8002C194(...);
-extern void fn_80037BBC(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlot(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80037E00(...);
 extern void fn_80070F54(...);
 extern void fn_80071410(...);
@@ -69,7 +69,7 @@ asm void fn_80075664(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     bl fn_800285C0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x1
     lwz r3, 0x4(r3)
@@ -120,7 +120,7 @@ asm void fn_80075664(...) {
     lwz r3, 0x18(r3)
     bl fn_80023FF4
     lwz r3, 0x18(r30)
-    bl fn_8000C188
+    bl ProcClearCallback
     clrlwi. r0, r31, 24
     beq L75768
     lis r3, lbl_802872B0@ha
@@ -147,7 +147,7 @@ asm void fn_80075784(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802EF4C8@l
     lwz r3, 0x0(r3)
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     bne L757b8
@@ -199,7 +199,7 @@ asm void fn_80075814(...) {
     mr r4, r31
     la r3, lbl_8036743C
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     li r4, 0x180
     li r0, 0x46
     sth r4, 0x30(r3)
@@ -220,7 +220,7 @@ asm void fn_80075878(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x220
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -235,7 +235,7 @@ asm void fn_800758A4(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x22a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -250,7 +250,7 @@ asm void fn_800758D0(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802EF4C8@l
     bl fn_800285C0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x200
     lwz r3, 0x4(r3)
@@ -288,7 +288,7 @@ asm void fn_80075930(...) {
     lha r31, 0x32(r5)
     lha r28, 0x30(r5)
     addi r3, r3, 0x235
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r29, r3
     mr r3, r27
     lwz r12, 0x4(r27)
@@ -314,7 +314,7 @@ asm void fn_80075930(...) {
     lis r3, lbl_80311F80@ha
     li r5, 0x0
     addi r3, r3, lbl_80311F80@l
-    bl fn_80024398
+    bl BuildMenuItems
     li r3, 0x4
     L759d4:
     lmw r26, 0x8(r1)
@@ -356,7 +356,7 @@ asm void fn_800759E8(...) {
     lis r3, lbl_802EF4C8@ha
     addi r3, r3, lbl_802EF4C8@l
     bl fn_800285C0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -394,7 +394,7 @@ asm void fn_80075A9C(...) {
     lha r31, 0x32(r5)
     lha r28, 0x30(r5)
     addi r3, r3, 0x23c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r29, r3
     mr r3, r27
     lwz r12, 0x4(r27)
@@ -438,7 +438,7 @@ asm void fn_80075B54(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x244
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -453,7 +453,7 @@ asm void fn_80075B80(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x24f
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -468,7 +468,7 @@ asm void fn_80075BAC(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x25b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -483,7 +483,7 @@ asm void fn_80075BD8(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x267
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -504,7 +504,7 @@ asm void fn_80075C04(...) {
     li r3, 0x3
     b L75c68
     L75c30:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -542,7 +542,7 @@ asm void fn_80075C78(...) {
     lha r30, 0x32(r5)
     lha r27, 0x30(r5)
     addi r3, r3, 0x270
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r28, r3
     mr r3, r26
     lwz r12, 0x4(r26)
@@ -580,7 +580,7 @@ asm void fn_80075C78(...) {
     stb r0, 0x5(r3)
     addi r3, r4, lbl_802EF4C8@l
     bl fn_800285C0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x1
     lwz r3, 0x4(r3)
@@ -618,7 +618,7 @@ asm void fn_80075DAC(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x28a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -633,7 +633,7 @@ asm void fn_80075DD8(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x295
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -659,7 +659,7 @@ asm void fn_80075E04(...) {
     li r3, 0x3
     b L75e9c
     L75e44:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -733,7 +733,7 @@ asm void fn_80075EB4(...) {
     rlwinm. r0, r0, 0, 8, 8
     bne L75f78
     bl fn_800285C0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x1
     lwz r3, 0x4(r3)
@@ -773,7 +773,7 @@ asm void fn_80075FB8(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x2b0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -788,7 +788,7 @@ asm void fn_80075FE4(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x2b9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -871,7 +871,7 @@ asm void fn_800760E4(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802EF4C8@l
     lwz r3, 0x0(r3)
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     bne L76118
@@ -977,7 +977,7 @@ asm void fn_80076174(...) {
     fctiwz f0, f0
     stfd f0, 0x10(r1)
     lwz r28, 0x14(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r30, 0x3a(r29)
     add r0, r0, r3

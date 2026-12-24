@@ -20,7 +20,7 @@
 .L_80037844:
 /* 80037844 000347A4  38 7E 01 BC */	addi r3, r30, 0x1bc
 /* 80037848 000347A8  38 80 00 02 */	li r4, 0x2
-/* 8003784C 000347AC  48 0C E3 75 */	bl fn_80105BC0
+/* 8003784C 000347AC  48 0C E3 75 */	bl HasSkill
 /* 80037850 000347B0  54 60 06 3F */	clrlwi. r0, r3, 24
 /* 80037854 000347B4  41 82 00 14 */	beq .L_80037868
 /* 80037858 000347B8  88 7E 01 9A */	lbz r3, 0x19a(r30)
@@ -88,5 +88,5 @@
 	.double 4503599627370496
 .endobj lbl_80368EB8
 
-# sliced fn_80037BBC (.text 0x80037BBC-0x80037BD0) -> game/fn_80037BBC.c
+# sliced GetItemSlot (.text 0x80037BBC-0x80037BD0) -> game/get_item_slot.c
 # sliced fn_800378CC, fn_80037904, fn_80037960, fn_80037AB8 (.text 0x800378CC-0x80037BBC) -> game/fn_800378CC.c

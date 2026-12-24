@@ -1,16 +1,16 @@
 
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8003A064(...);
 extern void fn_8003A114(...);
 extern void fn_8007B4D8(...);
@@ -80,7 +80,7 @@ asm void fn_8014284C(...) {
     li r3, 0x6
     b L42924
     mr r3, r4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -426,7 +426,7 @@ asm void fn_80142C00(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036A758(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     lha r0, 0x7e(r25)
     srawi r4, r3, 1
@@ -478,13 +478,13 @@ asm void fn_80142C00(...) {
     slwi r4, r4, 5
     add r0, r4, r0
     extsh r25, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     srawi r0, r0, 1
     extsh r26, r0
     bl Prim2DBeginStateSetup
     li r3, 0x40
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     extsh r3, r31
     add r4, r25, r26
@@ -493,7 +493,7 @@ asm void fn_80142C00(...) {
     L42eac:
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r25, 0x34(r1)
     lwz r0, 0x54(r1)
@@ -726,7 +726,7 @@ asm void fn_80142ED0(...) {
     lis r3, lbl_80276B3C@ha
     addi r3, r3, lbl_80276B3C@l
     addi r3, r3, 0x39
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lha r5, 0x12(r29)
     mr r19, r3
     lha r0, 0x16(r29)

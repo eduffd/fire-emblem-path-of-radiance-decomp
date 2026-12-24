@@ -43,8 +43,8 @@ extern void GXSetZMode(...);
 extern void OSDisableInterrupts(...);
 extern void OSRestoreInterrupts(...);
 extern void THPInit(...);
-extern void fn_8000BCA4(...);
-extern void fn_8000CAF0(...);
+extern void FindProcInstanceByName(...);
+extern void CreateProcInstance(...);
 extern void fn_800A3B90(...);
 extern void fn_800A4878(...);
 extern void fn_80201FC4(...);
@@ -1323,13 +1323,13 @@ asm void fn_800A58F0(...) {
     mr r31, r3
     addi r3, r4, lbl_8026E1B0@l
     addi r3, r3, 0x15
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq LA5930
     lis r5, lbl_8028C6A8@ha
     mr r4, r3
     addi r3, r5, lbl_8028C6A8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r31, 0x30(r3)
     LA5930:
     lwz r0, 0x14(r1)

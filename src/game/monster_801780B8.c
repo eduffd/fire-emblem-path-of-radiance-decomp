@@ -1,13 +1,13 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
 extern void CreateProcChild(...);
-extern void fn_8001CB64(...);
-extern void fn_80037BD0(...);
+extern void GetItemFlags(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80093088(...);
 extern void fn_800C3E54(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8014D8DC(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
@@ -39,7 +39,7 @@ asm void fn_801780B8(...) {
     lwz r26, lbl_802EF4C8@l(r3)
     li r4, 0x8
     addi r3, r26, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L78178
     li r28, 0x0
@@ -49,11 +49,11 @@ asm void fn_801780B8(...) {
     L78120:
     mr r3, r26
     extsb r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L78164
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     lwz r3, 0x4(r3)
     and r0, r0, r30
@@ -191,7 +191,7 @@ asm void fn_801781DC(...) {
     mr r31, r3
     stb r0, 0x8(r4)
     li r4, 0x28
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r3, 0x5c(r31)
     bl fn_8000C5B8
     li r3, 0x4

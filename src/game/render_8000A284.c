@@ -1,5 +1,5 @@
 
-extern void fn_800C4638(int, void *, int);
+extern void HeapAllocWrapper(int, void *, int);
 
 extern void *lbl_80367140;
 extern void *(*lbl_80366DA0)(int);
@@ -36,10 +36,10 @@ void *fn_8000A2A8(unsigned int size) {
 }
 
 void fn_8000A358(int a) {
-    fn_800C4638(a, &lbl_80267C70[0x3a], 0);
+    HeapAllocWrapper(a, &lbl_80267C70[0x3a], 0);
 }
 
-void fn_8000A388(void *key, void (*cb)(void *, void *), void *arg) {
+void ForEachProcInstanceByDescriptor(void *key, void (*cb)(void *, void *), void *arg) {
     unsigned char *e = lbl_802A66D8;
     int i;
     for (i = 0; i < 0x100; i++) {

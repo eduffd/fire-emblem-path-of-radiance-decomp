@@ -37,8 +37,8 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
 extern void fn_8000CD60(...);
 extern void fn_800233D0(...);
 extern void GetBMap(...);
@@ -60,7 +60,7 @@ extern void fn_8006D948(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_800AA188(...);
 extern void fn_800C426C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_800C42AC(...);
 extern void HeapAlloc(...);
 extern void fn_80124E58(...);
@@ -958,7 +958,7 @@ asm void fn_801248E4(...) {
     stw r0, 0x4(r31)
     L24940:
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L24948:
     lis r3, lbl_80274F74@ha
     li r4, 0xfa
@@ -1563,7 +1563,7 @@ asm void fn_80125130(...) {
     lfs f0, lbl_8036A378(r0)
     stfs f1, 0x3c(r30)
     stfs f0, 0x40(r30)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r0, 0x1
     lis r4, lbl_80274F74@ha
     stb r0, 0x4c(r3)
@@ -2396,7 +2396,7 @@ asm void fn_80125DD8(...) {
     li r0, 0x0
     mr r3, r31
     stb r0, 0x49(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L25e20:
     lfs f2, 0x38(r31)
     lfs f1, 0x34(r31)
@@ -2463,7 +2463,7 @@ asm void fn_80125EB8(...) {
     li r0, 0x80
     mr r3, r31
     stb r0, 0x49(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L25f00:
     lfs f2, 0x38(r31)
     lfs f1, 0x34(r31)

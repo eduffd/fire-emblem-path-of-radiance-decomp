@@ -9,14 +9,14 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8001059C(...);
 extern void MeasureTextWidth(...);
 extern void fn_800152F8(...);
 extern void fn_800A8A88(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void fn_8014C604(...);
@@ -202,7 +202,7 @@ asm void fn_801DE474(...) {
     lfs f1, lbl_8036B6CC(r0)
     add r0, r14, r0
     extsh r30, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r27, r3
     lis r3, lbl_8027E8D0@ha
     subfic r0, r27, 0x1c
@@ -245,7 +245,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x24
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r16, r30, r28
     mr r6, r3
     mr r3, r24
@@ -312,7 +312,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x35
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r16, r16, r28
     mr r6, r3
     mr r3, r24
@@ -379,7 +379,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x44
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r16, r16, r28
     mr r6, r3
     mr r3, r24
@@ -446,7 +446,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x54
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r16, r16, r28
     mr r6, r3
     mr r3, r24
@@ -513,7 +513,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x66
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r16, r16, r28
     mr r6, r3
     mr r3, r24
@@ -580,7 +580,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x76
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r15, r15, r28
     mr r6, r3
     mr r3, r24
@@ -651,7 +651,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x8d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r15, r17, r28
     mr r6, r3
     mr r3, r24
@@ -746,7 +746,7 @@ asm void fn_801DE474(...) {
     clrlwi. r0, r4, 24
     beq LDee6c
     mr r3, r26
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r0, r16, r28
     mr r6, r3
     mr r3, r20
@@ -905,7 +905,7 @@ asm void fn_801DE474(...) {
     lis r3, lbl_8027E8D0@ha
     addi r3, r3, lbl_8027E8D0@l
     addi r3, r3, 0x9c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r16, r15, r28
     mr r6, r3
     mr r3, r24
@@ -973,7 +973,7 @@ asm void fn_801DE474(...) {
     clrlwi. r0, r4, 24
     beq LDf1b8
     mr r3, r26
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r0, r20, r28
     mr r6, r3
     mr r3, r23
@@ -1268,7 +1268,7 @@ asm void fn_801DF50C(...) {
     extsh. r0, r31
     ble LDf5bc
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     LDf5bc:
     lwz r0, 0x14(r1)
     mr r3, r30

@@ -1,6 +1,6 @@
 
-extern void fn_8001CB64(...);
-extern void fn_80037BD0(...);
+extern void GetItemFlags(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8008D510(...);
 extern int lbl_80367468;
 extern int lbl_8036746C;
@@ -24,7 +24,7 @@ asm void fn_800747AC(...) {
     b L7482C
     L747E8:
     la r3, lbl_8036746C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x4(r3)
     li r0, 0x5
     lwz r6, 0x0(r3)
@@ -41,7 +41,7 @@ asm void fn_800747AC(...) {
     li r5, 0x4
     L74824:
     add r4, r5, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     L7482C:
     lbz r0, 0x39(r30)
     lha r5, 0x30(r30)

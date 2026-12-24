@@ -1,7 +1,7 @@
 extern void HeapFree(void* arg0);
 extern void fn_80109020(int arg0);
 extern void DestroyProcInstances(void* arg0);
-extern void* fn_800C4638(int arg0, void* arg1, int arg2);
+extern void* HeapAllocWrapper(int arg0, void* arg1, int arg2);
 extern void* memset(void* arg0, int arg1, int arg2);
 extern void fn_80109180(void* arg0, void* arg1);
 extern void Prim2DBeginStateSetup(void);
@@ -9,7 +9,7 @@ extern void Prim2DSetStateTransform(float arg0, float arg1, float arg2, float ar
 extern void Prim2DEndStateSetup(void);
 extern void fn_801DDAC8(void* arg0);
 extern void fn_801DCD3C(void* arg0);
-extern void fn_8000CAF0(void* arg0, int arg1);
+extern void CreateProcInstance(void* arg0, int arg1);
 
 extern char lbl_8029B068[];
 extern unsigned char lbl_80280B58[];
@@ -31,7 +31,7 @@ void fn_801F5C04(void* arg0) {
     void* var_r30;
 
     var_r30 = arg0;
-    *(int*)((char*)var_r30 + 0x50) = (int)fn_800C4638(0x1EA, &lbl_80280B58[0x12A], 0);
+    *(int*)((char*)var_r30 + 0x50) = (int)HeapAllocWrapper(0x1EA, &lbl_80280B58[0x12A], 0);
     var_r31 = *(void**)((char*)var_r30 + 0x50);
     memset(var_r31, 0, 0x1EA);
     *(short*)((char*)var_r31 + 2) = 0;
@@ -52,7 +52,7 @@ void fn_801F5C88(void* arg0) {
 }
 
 void fn_801F5CDC(void* arg0) {
-    fn_8000CAF0(lbl_8029B068, 3);
+    CreateProcInstance(lbl_8029B068, 3);
 }
 
 void fn_801F5D08(void* arg0) {
@@ -74,33 +74,33 @@ struct GbaSave {
 extern int GBAGetStatus(int arg0, unsigned char* arg1);
 extern int GBARead(int arg0, void* arg1, unsigned char* arg2);
 extern int GBAWrite(int arg0, void* arg1, unsigned char* arg2);
-extern void fn_8000C070(void* arg0, int arg1);
-extern void fn_8000C188(void* arg0);
+extern void ProcJumpToLabel(void* arg0, int arg1);
+extern void ProcClearCallback(void* arg0);
 extern void fn_800056CC(char* arg0, ...);
 
 void fn_801F5D14(struct GbaSave* arg0) {
     if (GBAGetStatus(arg0->f38, &arg0->b4b) != 0 || (arg0->b4b & 0x30) != 0x30) {
-        fn_8000C070(arg0, 2);
+        ProcJumpToLabel(arg0, 2);
     } else if (arg0->b4b == 0x38) {
         GBARead(arg0->f38, (void*)&arg0->f40, &arg0->b4b);
         fn_800056CC((char*)&lbl_80280B58[0x136], arg0->f40);
         if (arg0->f40 != 0xFFFFFFFF) {
-            fn_8000C070(arg0, 3);
+            ProcJumpToLabel(arg0, 3);
             arg0->b4c = 3;
         } else {
-            fn_8000C188(arg0);
+            ProcClearCallback(arg0);
         }
     }
 }
 
 void fn_801F5DD0(struct GbaSave* arg0) {
     if (GBAGetStatus(arg0->f38, &arg0->b4b) != 0 || (arg0->b4b & 0x30) != 0x30) {
-        fn_8000C070(arg0, 2);
+        ProcJumpToLabel(arg0, 2);
     } else if (!(arg0->b4b & 2)) {
         if (GBAWrite(arg0->f38, (void*)&arg0->f44, &arg0->b4b) != 0 || (arg0->b4b & 0x30) != 0x30) {
-            fn_8000C070(arg0, 2);
+            ProcJumpToLabel(arg0, 2);
         } else {
-            fn_8000C188(arg0);
+            ProcClearCallback(arg0);
         }
     }
 }
@@ -112,7 +112,7 @@ void fn_801F5E74(struct GbaSave* arg0) {
 
     arg0->f48++;
     if (arg0->f48 > 0xF0) {
-        fn_8000C070(arg0, 2);
+        ProcJumpToLabel(arg0, 2);
         return;
     }
     if (GBAGetStatus(arg0->f38, &arg0->b4b) != 0) {
@@ -130,7 +130,7 @@ void fn_801F5E74(struct GbaSave* arg0) {
     }
     data = (signed char*)lbl_803683F0;
     fn_800056CC((char*)&lbl_80280B58[0x149], data[0], data[1], data[2], data[3]);
-    fn_8000C188(arg0);
+    ProcClearCallback(arg0);
     arg0->f48 = 0;
 }
 
@@ -146,6 +146,6 @@ void fn_801F5F58(struct GbaSave* arg0) {
         (var_r6 & 0xFF) == data[3]) {
         arg0->f40 = 0xFFFFFFFF;
     } else {
-        fn_8000C070(arg0, 2);
+        ProcJumpToLabel(arg0, 2);
     }
 }

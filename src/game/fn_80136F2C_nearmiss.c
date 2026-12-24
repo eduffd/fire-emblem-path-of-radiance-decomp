@@ -4,7 +4,7 @@
    a = (*arg3)->f0 through b = (*arg4)->f0 (a->f4 = b->f4, then
    (b->f4)->f0 = a, with the DOL reloading both through the arg
    pointers), then frees every node from *arg3 up to *arg4 through
-   fn_800C428C while decrementing *arg2, and finally *arg1 takes *arg4
+   OperatorDelete while decrementing *arg2, and finally *arg1 takes *arg4
    (the loop-head compare's loaded word, no reload at the exit store). */
 
 typedef struct N2 {
@@ -12,7 +12,7 @@ typedef struct N2 {
     struct N2* f4;
 } N2;
 
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 void fn_80136F2C(N2** arg1, int* arg2, N2** arg3, N2** arg4) {
     register N2* p3 = *arg3;
@@ -30,7 +30,7 @@ void fn_80136F2C(N2** arg1, int* arg2, N2** arg3, N2** arg4) {
     while (*arg3 != *arg4) {
         n = *arg3;
         *arg3 = n->f4;
-        fn_800C428C(n);
+        OperatorDelete(n);
         *arg2 = *arg2 - 1;
     }
     *arg1 = *arg4;

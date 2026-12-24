@@ -7,7 +7,7 @@ extern void fn_8001779C(void);
 extern int GetEventProcInstance(void);
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
-extern int fn_8000C188(void* arg0);
+extern int ProcClearCallback(void* arg0);
 
 int fn_8019FC08(void) {
     if ((unsigned char)fn_8001772C() != 0) {
@@ -19,7 +19,7 @@ int fn_8019FC08(void) {
 
 void fn_8019FC4C(int param_1) {
     if ((unsigned char)fn_8001772C() == 0) {
-        fn_8000C188((void*)param_1);
+        ProcClearCallback((void*)param_1);
     }
 }
 

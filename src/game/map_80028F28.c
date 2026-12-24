@@ -1,10 +1,10 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8002297C(...);
 extern void fn_800280C8(...);
 extern void fn_800283C8(...);
 extern void fn_800284B4(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8004A1F0(...);
 extern void fn_80072900(...);
 extern void fn_8007D064(...);
@@ -105,7 +105,7 @@ asm void fn_80028FE4(...) {
     beq L29058
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     mr r3, r29
     mr r4, r31
     li r5, 0x0
@@ -137,7 +137,7 @@ asm void fn_80028FE4(...) {
     L290AC:
     mr r3, r31
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     bl fn_8004A1F0
     bl fn_800919D8
     lis r3, lbl_80269070_audio@ha
@@ -159,7 +159,7 @@ asm void fn_80028FE4(...) {
     bl fn_8002297C
     mr r3, r31
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     bl fn_8004A1F0
     bl fn_800919D8
     lis r3, lbl_80269070_audio@ha
@@ -177,7 +177,7 @@ asm void fn_80028FE4(...) {
     lbz r30, 0x19f(r29)
     mr r3, r29
     lbz r31, 0x19e(r29)
-    bl fn_8003A398
+    bl CalculateMovement
     mr r5, r3
     mr r3, r31
     mr r4, r30
@@ -240,7 +240,7 @@ asm void fn_800291D8(...) {
     beq L2924C
     mr r3, r29
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     mr r3, r30
     mr r4, r29
     li r5, 0x0
@@ -275,7 +275,7 @@ asm void fn_800291D8(...) {
     bl fn_8014CBD8
     mr r3, r29
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80269070_audio@ha
     li r4, 0x64
     addi r3, r3, lbl_80269070_audio@l
@@ -336,7 +336,7 @@ asm void fn_800291D8(...) {
     bl StartSoundEffect
     mr r3, r29
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L294CC
     L293B0:
     rlwinm. r0, r31, 0, 22, 22
@@ -416,7 +416,7 @@ asm void fn_800291D8(...) {
     bl fn_80072900
     mr r3, r29
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L294CC:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)

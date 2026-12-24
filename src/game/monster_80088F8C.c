@@ -27,7 +27,7 @@ extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
 extern void EvaluateEaseCurve(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_800C45B8(...);
 extern void BuildTranslationMatrix(...);
 extern void fn_80202B3C(...);
@@ -317,7 +317,7 @@ asm void fn_800892E8(...) {
     lis r3, lbl_80289998@ha
     li r4, 0x6
     addi r3, r3, lbl_80289998@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r30, 0x54(r3)
     li r0, 0x0
     lfs f1, lbl_803696A8(r0)

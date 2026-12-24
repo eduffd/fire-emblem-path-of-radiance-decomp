@@ -1,7 +1,7 @@
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 
-extern void fn_80022FD8(char *, int);
+extern void SetActiveMapGrid(char *, int);
 extern void fn_800227F8(char *, void *);
 extern void fn_80022748(char *, int);
 extern void fn_800213D0(char *, int, int, int, int, int);
@@ -21,7 +21,7 @@ void fn_8003DDF8(char *arg0, char *arg1, char *arg2) {
     p = *(char **)(arg0 + 0x194);
     q = lbl_802CA518 + 0xd;
     q[*(signed char *)(arg0 + 0x19e) + (*(signed char *)(arg0 + 0x19f) << 6)] = 0;
-    fn_80022FD8(lbl_802CA518, 5);
+    SetActiveMapGrid(lbl_802CA518, 5);
     fn_800227F8(lbl_802CA518, *(char **)(arg0 + 0x18c));
     fn_80022748(lbl_802CA518, 0);
     fn_800213D0(lbl_802CA518, *(unsigned char *)(arg0 + 0x19e),

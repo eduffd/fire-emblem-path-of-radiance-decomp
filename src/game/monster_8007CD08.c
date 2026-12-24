@@ -4,7 +4,7 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DAddStateDepth(...);
@@ -119,7 +119,7 @@ asm void fn_8007CD08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     fadds f25, f30, f25
     lfs f3, lbl_80369418(r0)
     fmr f2, f31

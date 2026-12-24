@@ -22,7 +22,7 @@
 extern unsigned char fn_8005BA10(void*);
 extern void fn_8006EEFC(void*, void*);
 extern void* fn_8003FCCC(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern unsigned int lbl_80368448;
 extern unsigned char lbl_802820B8[0xA4];
 
@@ -41,5 +41,5 @@ found:
         fn_8006EEFC(&lbl_80368448, lbl_802820B8 + 0x53);
     }
     *(void**)((char*)arg0 + 0x30) = fn_8003FCCC(lbl_802820B8 + 0x68);
-    fn_8000C188(arg0);
+    ProcClearCallback(arg0);
 }

@@ -13,7 +13,7 @@ extern unsigned char lbl_802CA264[];
 extern Entry lbl_802B14E4[];
 
 extern unsigned char* fn_80019F04(unsigned char);
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 
 #define UNIT(arg) (*(unsigned char*)((char*)(arg) + 0x10))
 
@@ -29,7 +29,7 @@ int fn_8014BEE0(void* arg) {
         return 0x2D;
     }
     sum = 0;
-    fn_80015320(4, local);
+    BuildPhaseForceMask(4, local);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

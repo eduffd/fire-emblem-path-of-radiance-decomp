@@ -19,9 +19,9 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_8000E7FC(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_801047D0(...);
 extern void fn_801047DC(...);
 extern void fn_8010494C(...);
@@ -455,7 +455,7 @@ asm void fn_8000D1D0(...) {
     blr
 }
 
-asm void fn_8000D2BC(...) {
+asm void FindNamedData(...) {
     nofralloc
     cmplwi r3, 0x0
     bne L0d2cc
@@ -503,7 +503,7 @@ asm void fn_8000D2BC(...) {
     blr
 }
 
-asm void fn_8000D354(...) {
+asm void FindNamedEntry(...) {
     nofralloc
     cmplwi r3, 0x0
     bne L0d364
@@ -746,7 +746,7 @@ asm void fn_8000D5C8(...) {
     addi r3, r3, -0x8000
     addi r4, r4, 0x78
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lis r4, lbl_802ADB20@ha
     li r0, 0x500
     addi r4, r4, lbl_802ADB20@l
@@ -928,7 +928,7 @@ asm void fn_8000D910(...) {
     stw r28, 0x90(r1)
     mr r28, r3
     bne L0dbac
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L0d94c
     mr r3, r28
@@ -1122,11 +1122,11 @@ asm void fn_8000D910(...) {
     crxor 6, 6, 6
     bl snprintf
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L0de50
     mr r3, r28
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L0dbf0
     mr r3, r28
@@ -1313,7 +1313,7 @@ asm void fn_8000D910(...) {
     b L0e0c4
     L0de50:
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L0de68
     addi r3, r1, 0x8
@@ -1508,7 +1508,7 @@ asm void fn_8000D910(...) {
     blr
 }
 
-asm void fn_8000E0E4(...) {
+asm void ResolveMessageText(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -1518,7 +1518,7 @@ asm void fn_8000E0E4(...) {
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
     mr r28, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L0e118
     mr r3, r28
@@ -3852,7 +3852,7 @@ asm void DrawText(...) {
     blr
 }
 
-asm void fn_800102BC(...) {
+asm void GetScaledFontHeight(...) {
     nofralloc
     stwu r1, -0x40(r1)
     mflr r0
@@ -4198,7 +4198,7 @@ asm void fn_80010710(...) {
     blr
 }
 
-asm void fn_80010770(...) {
+asm void MeasureTextHeight(...) {
     nofralloc
     stwu r1, -0x50(r1)
     mflr r0

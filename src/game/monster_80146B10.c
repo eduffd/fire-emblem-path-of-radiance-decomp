@@ -3,7 +3,7 @@ extern void OSGetSoundMode(...);
 extern void VISetPostRetraceCallback(...);
 extern void fn_800056A0(...);
 extern void EvaluateEaseCurve(...);
-extern void fn_8000D2BC(...);
+extern void FindNamedData(...);
 extern void fn_8000D3EC(...);
 extern void fn_8003FCCC(...);
 extern void fn_80068548(...);
@@ -29,7 +29,7 @@ extern void fn_80148D54(...);
 extern void fn_801490C8(...);
 extern void fn_8014953C(...);
 extern void fn_801696E0(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802031A8(...);
 extern void fn_8020322C(...);
 
@@ -81,7 +81,7 @@ asm void fn_80146B10(...) {
     mr r30, r3
     addi r3, r4, lbl_80276BC8@l
     addi r3, r3, 0x30b
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r3)
     addi r0, r3, 0x4
     mr r3, r0
@@ -165,11 +165,11 @@ asm void fn_80146BE4(...) {
     clrlwi. r0, r31, 24
     beq L46c70
     mr r3, r27
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r29)
     mr r31, r3
     lwz r3, 0x0(r4)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplw r31, r3
     bne L46c70
     extsb r3, r28
@@ -217,11 +217,11 @@ asm void fn_80146C94(...) {
     clrlwi. r0, r31, 24
     beq L46d20
     mr r3, r27
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r29)
     mr r31, r3
     lwz r3, 0x0(r4)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplw r31, r3
     bne L46d20
     extsb r3, r28
@@ -968,7 +968,7 @@ asm void StartSoundEffect(...) {
     mulli r5, r0, 0x30
     addi r0, r4, lbl_803301A8@l
     add r30, r0, r5
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x5(r3)
     clrlwi r0, r0, 30
     cmpwi r0, 0x1
@@ -1189,11 +1189,11 @@ asm void fn_801479C4(...) {
     clrlwi. r0, r30, 24
     beq L47a54
     mr r3, r26
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r27)
     mr r30, r3
     lwz r3, 0x0(r4)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplw r30, r3
     bne L47a54
     extsb r3, r28
@@ -1382,7 +1382,7 @@ asm void fn_80147B9C(...) {
     mulli r5, r0, 0x30
     addi r0, r4, lbl_8032FFC8@l
     add r30, r0, r5
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x5(r3)
     clrlwi r0, r0, 30
     cmpwi r0, 0x1
@@ -1775,11 +1775,11 @@ asm void fn_801481CC(...) {
     clrlwi. r0, r30, 24
     beq L4825c
     mr r3, r26
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r27)
     mr r30, r3
     lwz r3, 0x0(r4)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplw r30, r3
     bne L4825c
     extsb r3, r28
@@ -1879,11 +1879,11 @@ asm void fn_8014832C(...) {
     clrlwi. r0, r26, 24
     beq L483d0
     mr r3, r28
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r23)
     mr r26, r3
     lwz r3, 0x0(r4)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplw r26, r3
     bne L483d0
     extsb r0, r24
@@ -1922,7 +1922,7 @@ asm void fn_8014832C(...) {
     bctrl
     L48440:
     mr r3, r28
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x5(r3)
     clrlwi r0, r0, 30
     cmpwi r0, 0x1
@@ -2089,11 +2089,11 @@ asm void fn_80148618(...) {
     clrlwi. r0, r29, 24
     beq L486a8
     mr r3, r30
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r4, 0x0(r26)
     mr r29, r3
     lwz r3, 0x0(r4)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplw r29, r3
     bne L486a8
     extsb r0, r27
@@ -3148,11 +3148,11 @@ asm void fn_8014953C(...) {
     add r0, r0, r3
     addi r3, r31, 0xa4
     stb r0, 0x10(r30)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r31, 0xa4
     addi r4, r31, 0xe0
     addi r5, r1, 0x8
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x14
     addi r4, r1, 0x8
     addi r5, r1, 0x20

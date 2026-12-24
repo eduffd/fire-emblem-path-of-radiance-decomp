@@ -1,11 +1,11 @@
 
-extern void fn_8000E0E4(char* arg0);
+extern void ResolveMessageText(char* arg0);
 extern void fn_8013BFFC(void);
-extern void fn_80024398(void* arg0, void* arg1, int arg2);
+extern void BuildMenuItems(void* arg0, void* arg1, int arg2);
 extern void* FindProcInstance(char* arg0);
 extern void DestroyProcInstance(void);
 extern void* CreateProcChild(char* arg0, void* arg1);
-extern void* fn_8000CAF0(char* arg0, void* arg1);
+extern void* CreateProcInstance(char* arg0, void* arg1);
 extern void fn_801403F0(void* arg0);
 extern void fn_8001594C(void* arg0, int arg1);
 extern void fn_800156A0(void* arg0, void* arg1);
@@ -13,7 +13,7 @@ extern void fn_80015718(void* arg0, void* arg1);
 extern void fn_8003816C(void* arg0, int arg1, int arg2);
 extern void fn_80050C90(void* arg0);
 extern double fn_80023430(void* arg0, double arg1, double arg2);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern float __float_nan;
 
 extern char lbl_80274508[];
@@ -43,13 +43,13 @@ asm void fn_8011ABC0(...) {
     mr r31, r3
     addi r3, r4, lbl_80274508@l
     addi r3, r3, 0x17c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_8013BFFC
     li r0, 0x1
     mr r4, r31
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -110,7 +110,7 @@ LACA8:
     lis r5, lbl_8028F814@ha
     mr r4, r3
     addi r3, r5, lbl_8028F814@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
 LACBC:
     cmplwi r31, 0x0
@@ -123,7 +123,7 @@ LACD4:
     lis r3, lbl_8028F7D8@ha
     mr r4, r31
     addi r3, r3, lbl_8028F7D8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     mr r3, r31
     lwz r31, 0xc(r1)
@@ -550,7 +550,7 @@ asm void fn_8011B204(...) {
     lha r0, 0x5c(r3)
     cmpw r4, r0
     bne LB2DC
-    bl fn_8000C188
+    bl ProcClearCallback
 LB2DC:
     lwz r0, 0x24(r1)
     mtlr r0

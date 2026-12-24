@@ -17,13 +17,13 @@
    chain exactly where the DOL schedules it. Body: fn_8006EEFC
    (arg0+0x38, desc), then the fn_801B91D8.c shape
    fn_80059208(fn_8016E0E4, arg0) stored as the int at 0x60, then
-   fn_8000C188(arg0). fn_8016C168 is the twin that passes
+   ProcClearCallback(arg0). fn_8016C168 is the twin that passes
    fn_8016E1B4 and adds StartSoundEffect(lbl_80277EA0 + 0xD2, 0x64). */
 
 extern int fn_8005C6A0(void* arg0);
 extern void fn_8006EEFC(void* arg0, void* arg1);
 extern int fn_80059208(void (*)(void*), void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern char lbl_80277EA0[];
 extern char alt_80277EA0[];
 extern void fn_8016E0E4(void*);
@@ -32,6 +32,6 @@ void fn_8016B9EC(void* arg0) {
     if (fn_8005C6A0(lbl_80277EA0 + 0x78) & 0x2000) {
         fn_8006EEFC((char*)arg0 + 0x38, alt_80277EA0 + 0x78);
         *(int*)((char*)arg0 + 0x60) = fn_80059208(fn_8016E0E4, arg0);
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }

@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_80050BA8(...);
 extern void fn_800975C4(...);
 extern void fn_80097740(...);
@@ -123,7 +123,7 @@ asm void fn_8019D51C(...) {
     bne L9D6B0
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L9D6B0:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

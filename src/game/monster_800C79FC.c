@@ -8,10 +8,10 @@ extern void fn_800C7B04(...);
 extern void fn_800C7EF8(...);
 extern void fn_800C7F10(...);
 extern void fn_800C8328(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void CopyStringRange(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_8022C414(...);
 extern void strcpy(...);
 extern void strlen(...);
@@ -316,7 +316,7 @@ asm void fn_800C7D3C(...) {
     mr r3, r25
     mr r6, r26
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne Lc7db4
     mulli r27, r30, 0xc
@@ -345,7 +345,7 @@ asm void fn_800C7D3C(...) {
     mr r4, r25
     addi r3, r1, 0x10
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r28
     mr r4, r23
     mr r5, r22
@@ -353,7 +353,7 @@ asm void fn_800C7D3C(...) {
     bl fn_800C8328
     addi r3, r1, 0x10
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r25, r25, 0x20
     addi r22, r22, 0x1
     Lc7e78:
@@ -378,12 +378,12 @@ asm void fn_800C7D3C(...) {
     mr r3, r25
     addi r6, r26, 0x2
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne Lc7e00
     addi r3, r1, 0x1c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r30
     lmw r22, 0x148(r1)
     lwz r0, 0x174(r1)

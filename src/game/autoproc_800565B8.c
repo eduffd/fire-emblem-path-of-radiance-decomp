@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_800566D4(...);
 extern void fn_80067708(...);
 extern float lbl_80369108;
@@ -60,7 +60,7 @@ asm void fn_800565B8(...) {
     li r0, 0x0
     mr r3, r31
     stb r0, 0x35(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L56684:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

@@ -34,7 +34,8 @@ if __package__ is None or not __package__:
 
 from tools.fe9 import cli
 from tools.fe9.rename_wave import (
-    RenameError, _add_reuse_self_maps, apply_manifest, census, triage,
+    RenameError, _add_reuse_self_maps, _symbol_addresses, apply_manifest,
+    census, triage,
 )
 
 REPO = Path(__file__).resolve().parents[2]
@@ -74,6 +75,9 @@ FILES = {
         "/* path note: game/fn_8000BEEF.c is a filename */\n"
         "extern void fn_8000BEEF(void);\n"
         "void other(void) { fn_8000BEEF(); lbl_8000CAFE = 2; }\n"),
+    "src/game/label_user.c": (
+        "extern unsigned char lbl_8000CAFE[];\n"
+        "void label_user(void) { lbl_8000CAFE[0] = 0; }\n"),
     "src/game/data.s": (
         '.include "macros.inc"\n'
         ".text\n"
@@ -98,11 +102,15 @@ FILES = {
         "game/fn_8000BEEF.c\t.text\t0x8000BEEF\t0x8000BEF8\t"
         "-Dfn_8000ABCD=fn_JP01\tgame/template_old.c\n"
         "game/other.c\t.text\t0x80003000\t0x80003010\t"
-        "-Dlbl_8000CAFE=lbl_JP03\tgame/template_old.c\n"),
+        "-Dlbl_8000CAFE=lbl_JP03\tgame/template_old.c\n"
+        "game/label_user.c\t.text\t0x80006000\t0x80006010\t\t"
+        "game/template_old.c\n"),
     "config/GFEP01/reuse.tsv": (
         "unit\tsection\tstart\tend\tflags\ttemplate\n"
         "game/old_unit.c\t.text\t0x80001000\t0x80001010\t"
         "-Dfn_8000ABCD=fn_EP01\tgame/template_old.c\n"
+        "game/label_user.c\t.text\t0x80006000\t0x80006010\t\t"
+        "game/template_old.c\n"
         "gfep01/auto/auto_x.c\t.text\t0x80004000\t0x80004010\t\t"
         "game/template_old.c\n"),
     "config/GFEE01/splits.txt": (
@@ -121,6 +129,8 @@ FILES = {
         '        Object(Matching, "game/old_unit.c"),\n'
         '        Object(Matching, "game/template_old.c"),\n'
         '        Object(Matching, "game/fn_8000BEEF.c"),\n'
+        '        {"variables": {"sites": "0x6de:lbl_8000CAFE:R_PPC_ADDR16_LO,'
+        '0xa7e:lbl_8000CAFE:R_PPC_ADDR16_LO"}},\n'
         "    ]\n"),
     "config/GFEE01/units.toml": (
         '[Group]\nunits = ["game/template_old.c", "game/fn_8000BEEF.c"]\n'),
@@ -128,6 +138,22 @@ FILES = {
         '[Group]\nunits = ["game/template_old.c"]\n'),
     "config/GFEP01/units.toml": (
         '[Group]\nunits = ["game/template_old.c"]\n'),
+    "config/GFEE01/config.yml": (
+        "hash: abc\n"
+        "force_active:\n"
+        "  - fn_8000ABCD\n"
+        "  - fn_8000BEEF\n"
+        "  - other_symbol\n"),
+    "config/GFEJ01/config.yml": (
+        "hash: def\n"
+        "force_active:\n"
+        "  - fn_8000ABCD\n"
+        "  - fn_8000BEEF\n"),
+    "config/GFEP01/config.yml": (
+        "hash: ghi\n"
+        "force_active:\n"
+        "  - fn_8000ABCD\n"
+        "  - fn_8000BEEF\n"),
     "config/GFEJ01/asm_patch.jsonl": (
         '{"jp_name":"fn_JP01","old_fn":"fn_8000ABCD",'
         '"unit":"game/old_unit.c","lines":["bl fn_8000ABCD","li r3, 0x4"]}\n'
@@ -171,6 +197,7 @@ FILES = {
         "ts\twhat\twhy\tevidence\tresult\n"
         "old\tfn_8000ABCD game/old_unit.c\thistory\te\tresult\n"),
     "docs/lessons.tsv": "fn_8000ABCD game/old_unit.c history\n",
+    "COORDINATION.md": "historical fn_8000ABCD game/old_unit.c and lbl_8000CAFE row\n",
     ".audit/old-run.tsv": "fn_8000ABCD game/old_unit.c history\n",
     ".verify/ignored.txt": "fn_8000ABCD game/old_unit.c ignored\n",
 }
@@ -292,11 +319,25 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
             "unused caller-row reuse self-map added", fails)
     _expect("-Dlbl_80200000=lbl_JP03" in reuse, "label flag not updated",
             fails)
+    label_row = [ln for ln in reuse.splitlines()
+                 if ln.startswith("game/label_user.c\t")]
+    _expect(bool(label_row)
+            and "-Dlbl_80200000=lbl_8000CAFE" in label_row[0],
+            "label-row reuse self-map missing on label_user.c", fails)
+    addrs = _symbol_addresses(SYMBOLS_TEXT)
+    _expect(addrs.get("lbl_8000CAFE") == 0x8000CAFE
+            and addrs.get("fn_8000ABCD") == 0x8000ABCD,
+            "symbol address parser skips non-.text labels", fails)
     reuse_ep = _read(root, "config/GFEP01/reuse.tsv")
     _expect("-DGXTestHelper=fn_EP01" in reuse_ep
             and "game/new_unit.c" in reuse_ep
             and "game/template_new.c" in reuse_ep,
             "GFEP01 reuse not updated", fails)
+    label_ep = [ln for ln in reuse_ep.splitlines()
+                if ln.startswith("game/label_user.c\t")]
+    _expect(bool(label_ep)
+            and "-Dlbl_80200000=lbl_8000CAFE" in label_ep[0],
+            "GFEP01 label self-map missing", fails)
     patch = _read(root, "config/GFEJ01/asm_patch.jsonl")
     _expect('"old_fn": "GXTestHelper"' in patch
             and '"old_fn": "GXOtherHelper"' in patch
@@ -321,6 +362,14 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
     _expect('"game/new_unit.c"' in conf and '"game/template_new.c"' in conf
             and '"game/fn_8000BEEF.c"' in conf,
             "configure.py paths wrong", fails)
+    _expect(
+        '"0x6de:lbl_80200000:R_PPC_ADDR16_LO,0xa7e:lbl_80200000:'
+        'R_PPC_ADDR16_LO"' in conf,
+        "configure.py relocation site labels not updated", fails)
+    gfy = _read(root, "config/GFEE01/config.yml")
+    _expect("  - GXTestHelper\n" in gfy and "  - GXOtherHelper\n" in gfy
+            and "  - other_symbol\n" in gfy,
+            "GFEE01 config.yml force_active not updated", fails)
     for splits in ("config/GFEE01/splits.txt", "config/GFEJ01/splits.txt",
                    "config/GFEP01/splits.txt"):
         text = _read(root, splits)
@@ -350,11 +399,14 @@ def _case_rewrite(tmp: Path) -> tuple[bool, str]:
     for rel in ("config/GFEJ01/symbols.txt", "config/GFEP01/symbols.txt"):
         _expect(_read(root, rel) == SYMBOLS_TEXT,
                 f"{rel} version namespace rewritten", fails)
+    for rel in ("config/GFEJ01/config.yml", "config/GFEP01/config.yml"):
+        _expect(_read(root, rel) == FILES[rel],
+                f"{rel} version config rewritten", fails)
     for rel in ("src/gfep01/auto/auto_x.c", "src/gfej01/auto/auto_y.c"):
         _expect(_read(root, rel) == FILES[rel],
                 f"{rel} version source rewritten", fails)
-    for rel in ("DECISIONS.tsv", "docs/lessons.tsv", ".audit/old-run.tsv",
-                ".verify/ignored.txt"):
+    for rel in ("DECISIONS.tsv", "docs/lessons.tsv", "COORDINATION.md",
+                ".audit/old-run.tsv", ".verify/ignored.txt"):
         _expect(_read(root, rel) == FILES[rel],
                 f"{rel} history/ignored surface rewritten", fails)
     for rel in ("include/game/new_unit.h",):
@@ -425,7 +477,7 @@ def _case_census(tmp: Path) -> tuple[bool, str]:
 
 def _case_triage(tmp: Path) -> tuple[bool, str]:
     root = _make_root(tmp)
-    _write(root, "COORDINATION.md", "historical lbl_8000CAFE row\n")
+    _write(root, "docs/notes.md", "leftover lbl_8000CAFE mention\n")
     rows = triage(root, min_occurrences=1)
     by = {str(row["symbol"]): row for row in rows}
     fails: list[str] = []
@@ -435,8 +487,11 @@ def _case_triage(tmp: Path) -> tuple[bool, str]:
     _expect(by.get("fn_8000BEEF", {}).get("address_named") == "yes",
             "address-named owner not marked", fails)
     _expect("lbl_8000CAFE" in by
-            and "COORDINATION.md" in str(by["lbl_8000CAFE"]["blocked_by"]),
-            "blocked symbol not flagged with COORDINATION.md", fails)
+            and "docs/notes.md" in str(by["lbl_8000CAFE"]["blocked_by"])
+            and "COORDINATION.md" not in str(by["lbl_8000CAFE"]["blocked_by"]),
+            "blocked symbol not flagged with docs/notes.md", fails)
+    _expect("COORDINATION.md" not in str(by["fn_8000ABCD"]["blocked_by"]),
+            "COORDINATION.md history flagged as blocker", fails)
     _expect(bool(rows) and rows[0]["blocked_by"] == "",
             "blocked rows sorted before eligible rows", fails)
     _expect(int(by.get("fn_8000ABCD", {}).get("occurrences", 0)) > 0,

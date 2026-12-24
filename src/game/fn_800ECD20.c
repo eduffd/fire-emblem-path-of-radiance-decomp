@@ -37,7 +37,7 @@ extern void fn_800C992C(void*, void*, int);
 extern int fn_8011C9E4(void*);
 extern void fn_800C9B6C(void*, void*);
 extern void fn_800DC518(void*, void*, int);
-extern void fn_800C9A60(void*, short);
+extern void DestroyString(void*, short);
 
 int fn_800ECD20(void) {
     struct { int f0; int f1; int f2; } buf14;
@@ -74,7 +74,7 @@ int fn_800ECD20(void) {
     packed = (unsigned char)a | ((unsigned char)b << 8) |
              ((unsigned char)c << 16) | ((unsigned char)d << 24);
     fn_800DC518(*(void**)((char*)lbl_803678C0 + 0x478), &buf8, packed);
-    fn_800C9A60(&buf8, -1);
-    fn_800C9A60(&buf14, -1);
+    DestroyString(&buf8, -1);
+    DestroyString(&buf14, -1);
     return 0;
 }

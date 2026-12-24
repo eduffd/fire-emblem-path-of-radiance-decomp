@@ -1,7 +1,7 @@
 extern void fn_800E2CF4(void* arg0);
-extern void fn_800C9ABC(void* arg0, char* arg1, void* arg2);
+extern void ConstructString(void* arg0, char* arg1, void* arg2);
 extern void FindTableRecord(void* arg0, void* arg1, void* arg2);
-extern void fn_800C9A60(void* arg0, int arg1);
+extern void DestroyString(void* arg0, int arg1);
 extern char lbl_80271D58[];
 extern char lbl_8028E058[];
 
@@ -23,14 +23,14 @@ void* fn_800E2884(void* arg0, int arg1, void* arg2) {
     *(int*)((char*)arg0 + 0x5c) = 0;
     *(int*)((char*)arg0 + 0x58) = 0;
     *(int*)((char*)arg0 + 0x54) = 0;
-    fn_800C9ABC(str1, lbl_80271D58, &d);
+    ConstructString(str1, lbl_80271D58, &d);
     FindTableRecord(&x1, arg2, str1);
     buf = x1;
-    fn_800C9A60(str1, -1);
-    fn_800C9ABC(str2, lbl_80271D58 + 5, &c);
+    DestroyString(str1, -1);
+    ConstructString(str2, lbl_80271D58 + 5, &c);
     FindTableRecord(&x2, arg2, str2);
     *(unsigned char*)((char*)arg0 + 0x64) = (x2.w[0] != 0);
-    fn_800C9A60(str2, -1);
+    DestroyString(str2, -1);
     *(int*)((char*)arg0 + 0x54) = buf.w[0];
     *(int*)((char*)arg0 + 0x58) = buf.w[1];
     *(int*)((char*)arg0 + 0x5c) = buf.w[2];

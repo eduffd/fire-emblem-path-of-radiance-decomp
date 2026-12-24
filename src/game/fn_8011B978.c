@@ -9,10 +9,10 @@ typedef struct {
 
 extern Work_802EF4C8 lbl_802EF4C8;
 
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 
 void* fn_8011B978(void) {
-    return fn_8000E0E4(&lbl_80274508[0x357]);
+    return ResolveMessageText(&lbl_80274508[0x357]);
 }
 
 void* fn_8011B9A4(void) {

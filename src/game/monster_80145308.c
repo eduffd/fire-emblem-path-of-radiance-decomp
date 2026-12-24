@@ -1,8 +1,8 @@
 
 extern void EvaluateEaseCurve(...);
 extern void DestroyProcInstances(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
 extern unsigned char lbl_80276BC8[];
 extern unsigned char lbl_80292558[];
 extern unsigned char lbl_8029256C[];
@@ -112,7 +112,7 @@ asm void fn_801453F0(...) {
     bl DestroyProcInstances
     addi r3, r31, 0x8c
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -154,7 +154,7 @@ asm void fn_80145488(...) {
     bl DestroyProcInstances
     addi r3, r31, 0x78
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -196,7 +196,7 @@ asm void fn_80145520(...) {
     bl DestroyProcInstances
     addi r3, r31, 0x64
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -246,7 +246,7 @@ asm void fn_801455B8(...) {
     L4561C:
     addi r3, r31, 0x50
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r0, 0x4330
     xoris r4, r30, 0x8000
     stw r4, 0xc(r1)
@@ -295,7 +295,7 @@ asm void fn_80145684(...) {
     bl DestroyProcInstances
     addi r3, r31, 0x3c
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -337,7 +337,7 @@ asm void fn_8014571C(...) {
     bl DestroyProcInstances
     addi r3, r31, 0x28
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -371,7 +371,7 @@ asm void fn_801457B4(...) {
     lis r3, lbl_8029256C@ha
     li r4, 0x3
     addi r3, r3, lbl_8029256C@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -404,7 +404,7 @@ asm void fn_80145828(...) {
     lis r3, lbl_80292558@ha
     li r4, 0x3
     addi r3, r3, lbl_80292558@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, lbl_8036A778(r0)
     lis r0, 0x4330
     lfs f0, lbl_8036A77C(r0)
@@ -439,7 +439,7 @@ asm void fn_8014589C(...) {
     beq L458DC
     li r0, 0x64
     stb r0, lbl_80367AEE(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45948
     L458DC:
     lfs f1, 0x30(r31)
@@ -468,7 +468,7 @@ asm void fn_8014589C(...) {
     cror eq, gt, eq
     bne L45948
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45948:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -493,7 +493,7 @@ asm void fn_8014595C(...) {
     beq L4599C
     li r0, 0x78
     stb r0, lbl_80367AEE(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45A08
     L4599C:
     lfs f1, 0x30(r31)
@@ -522,7 +522,7 @@ asm void fn_8014595C(...) {
     cror eq, gt, eq
     bne L45A08
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45A08:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -547,7 +547,7 @@ asm void fn_80145A1C(...) {
     beq L45A5C
     li r0, 0x64
     stb r0, lbl_80367AEE(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45AC8
     L45A5C:
     lfs f1, 0x30(r31)
@@ -576,7 +576,7 @@ asm void fn_80145A1C(...) {
     cror eq, gt, eq
     bne L45AC8
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45AC8:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -601,7 +601,7 @@ asm void fn_80145ADC(...) {
     beq L45B1C
     li r0, 0x0
     stb r0, lbl_80367AEE(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45B88
     L45B1C:
     lfs f1, 0x30(r31)
@@ -630,7 +630,7 @@ asm void fn_80145ADC(...) {
     cror eq, gt, eq
     bne L45B88
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45B88:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -655,7 +655,7 @@ asm void fn_80145B9C(...) {
     beq L45BDC
     li r0, 0x64
     stb r0, lbl_80367AEE(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45C48
     L45BDC:
     lfs f1, 0x30(r31)
@@ -684,7 +684,7 @@ asm void fn_80145B9C(...) {
     cror eq, gt, eq
     bne L45C48
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45C48:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -709,7 +709,7 @@ asm void fn_80145C5C(...) {
     beq L45C9C
     li r0, 0x46
     stb r0, lbl_80367AEE(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45D08
     L45C9C:
     lfs f1, 0x30(r31)
@@ -738,7 +738,7 @@ asm void fn_80145C5C(...) {
     cror eq, gt, eq
     bne L45D08
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45D08:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -763,7 +763,7 @@ asm void fn_80145D1C(...) {
     beq L45D5C
     li r0, 0x64
     stb r0, lbl_80367AEC(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45DC8
     L45D5C:
     lfs f1, 0x30(r31)
@@ -792,7 +792,7 @@ asm void fn_80145D1C(...) {
     cror eq, gt, eq
     bne L45DC8
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45DC8:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -817,7 +817,7 @@ asm void fn_80145DDC(...) {
     beq L45E1C
     li r0, 0x46
     stb r0, lbl_80367AEC(r0)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L45E88
     L45E1C:
     lfs f1, 0x30(r31)
@@ -846,7 +846,7 @@ asm void fn_80145DDC(...) {
     cror eq, gt, eq
     bne L45E88
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L45E88:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

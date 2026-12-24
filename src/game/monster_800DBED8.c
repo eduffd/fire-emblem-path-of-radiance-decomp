@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_800DF724(...);
 extern void sin(...);
 extern float lbl_80369E88;
@@ -25,7 +25,7 @@ asm void fn_800DBED8(...) {
     extsh. r0, r31
     ble LDBF1C
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     LDBF1C:
     lwz r0, 0x14(r1)
     mr r3, r30

@@ -4,7 +4,7 @@ extern void fn_8003F670(...);
 extern void fn_80089650(...);
 extern void fn_8008A290(...);
 extern void fn_800BDBC8(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_80109020(...);
 extern void fn_80140304(...);
 extern void fn_80146C94(...);
@@ -39,7 +39,7 @@ asm void fn_801D3288(...) {
     beq LD32E8
     addi r3, r31, 0x48
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r31
     li r4, 0x0
     bl fn_80140304

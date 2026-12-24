@@ -1,5 +1,5 @@
 
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8013F748(...);
 
 extern float lbl_8036A5AC;
@@ -36,7 +36,7 @@ asm void fn_80134C24(...) {
     extsh r28, r5
     add r0, r4, r0
     extsh r27, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r29
     sth r28, 0x8(r1)
     subf r0, r3, r0

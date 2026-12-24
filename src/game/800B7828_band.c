@@ -3,7 +3,7 @@
 extern void* GetEventProcInstance(void);
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern void fn_801453F0(void);
 extern void fn_80145488(void);
 extern void fn_80145520(void);
@@ -33,7 +33,7 @@ void fn_800B7890(void* arg0) {
     volatile int* p = (volatile int*)((char*)arg0 + 0x60);
     (*p)--;
     if (*p < 0 || (lbl_80367110 & 1) != 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 

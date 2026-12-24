@@ -1,6 +1,6 @@
 
 extern void fn_800299B8(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_802EF4E0[];
 
@@ -20,7 +20,7 @@ asm void fn_80074BA4(...) {
     bctrl
     mr r4, r3
     mr r3, r31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L74BF0
     li r3, 0x3

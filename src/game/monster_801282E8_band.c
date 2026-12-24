@@ -12,7 +12,7 @@ typedef struct {
 } Pay;
 
 extern unsigned int fn_801090C0(char*);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern unsigned char lbl_80290598[];
 extern float lbl_8036A3C8[2];
 
@@ -22,7 +22,7 @@ void fn_801282E8(char* arg0, int arg1, int arg2) {
 
     v = fn_801090C0(arg0);
     if (v != 0) {
-        p = (Pay*)fn_8000CAF0(lbl_80290598, v);
+        p = (Pay*)CreateProcInstance(lbl_80290598, v);
         p->f38 = arg1;
         p->f3c = (float)arg2;
     }
@@ -34,7 +34,7 @@ void fn_8012835C(char* arg0, int arg1, int arg2) {
 
     v = fn_801090C0(arg0);
     if (v != 0) {
-        p = (Pay*)fn_8000CAF0(lbl_80290598, v);
+        p = (Pay*)CreateProcInstance(lbl_80290598, v);
         p->f38 = arg1;
         p->f3c = (float)-arg2;
     }

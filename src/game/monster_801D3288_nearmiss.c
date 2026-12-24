@@ -35,7 +35,7 @@ extern void fn_8003F670(void*);
 extern void fn_80161F7C(void);
 extern void* fn_8014D8FC(void*);
 extern void fn_80109020(void*);
-extern void fn_800C9A60(void*, int);
+extern void DestroyString(void*, int);
 extern void fn_80140304(void*, int);
 extern void fn_800152F8(unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char, unsigned char, unsigned char, unsigned char,
@@ -58,7 +58,7 @@ void fn_801D3288(void* arg0)
     fn_80161F7C();
     fn_80109020(*(void**)((char*)fn_8014D8FC(lbl_80330708) + 0x44));
     if (arg0 != 0) {
-        fn_800C9A60((char*)arg0 + 0x48, -1);
+        DestroyString((char*)arg0 + 0x48, -1);
         fn_80140304(arg0, 0);
     }
     *(unsigned int*)(lbl_80330708 + 0x6c) = 0;

@@ -17,7 +17,7 @@
    highest free callee-saved register (monster_800E0020 loops); extra unused
    locals each steal one home and shift the base down. */
 
-extern "C" void fn_800C428C(void* arg0);
+extern "C" void OperatorDelete(void* arg0);
 
 extern char lbl_8028FDB0[];
 extern char lbl_80291794[];
@@ -124,7 +124,7 @@ extern "C" void* fn_80134F74(void* arg, short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

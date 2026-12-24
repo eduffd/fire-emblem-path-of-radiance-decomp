@@ -27,7 +27,7 @@ extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8028D028[];
 
 extern void fn_8002F728(void* arg0);
-extern void fn_80015320(int arg0, void* arg1);
+extern void BuildPhaseForceMask(int arg0, void* arg1);
 extern int fn_80104628(unsigned char* arg0, int arg1);
 extern void fn_8010455C(unsigned char* arg0, int arg1);
 extern void fn_8002F6E8(void* arg0, unsigned char arg1, unsigned char arg2,
@@ -40,7 +40,7 @@ int fn_800ADA4C(void* arg0) {
     Unit* unit;
     int i;
     fn_8002F728(lbl_802EF4E0);
-    fn_80015320(0, buf);
+    BuildPhaseForceMask(0, buf);
     for (i = 1; i <= 0x9F; i++) {
         unit = ((unsigned char)i != 0) ? &lbl_802B14E4[(unsigned char)i - 1] : (Unit*)0;
         if (unit->unk188 == 0) {

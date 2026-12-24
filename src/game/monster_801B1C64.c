@@ -21,26 +21,26 @@ extern void Prim2DLoadTexture(void);
 extern void Prim2DSetTextureObject(void);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DBeginStateSetup(void);
-extern void fn_8000BCA4(void);
-extern void fn_8000C070(void);
-extern void fn_8000C188(void);
+extern void FindProcInstanceByName(void);
+extern void ProcJumpToLabel(void);
+extern void ProcClearCallback(void);
 extern void CreateProcChild(void);
-extern void fn_8000CAF0(void);
-extern void fn_8000D354(void);
-extern void fn_8000E0E4(void);
+extern void CreateProcInstance(void);
+extern void FindNamedEntry(void);
+extern void ResolveMessageText(void);
 extern void DrawFormattedText(void);
-extern void fn_80010770(void);
+extern void MeasureTextHeight(void);
 extern void MeasureTextWidth(void);
 extern void fn_800152F8(void);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(void);
 extern void fn_8001D2A4(void);
 extern void fn_8001D818(void);
-extern void fn_80024398(void);
+extern void BuildMenuItems(void);
 extern void fn_80028640(void);
 extern void fn_80037960(void);
 extern void fn_8003A064(void);
-extern void fn_8003A398(void);
+extern void CalculateMovement(void);
 extern void fn_8003A5B4(void);
 extern void fn_8003B490(void);
 extern void fn_8003B4D4(void);
@@ -76,7 +76,7 @@ extern void fn_800AA188(void);
 extern void fn_800C3D48(void);
 extern void HeapAlloc(void);
 extern void HeapFree(void);
-extern void fn_800C4638(void);
+extern void HeapAllocWrapper(void);
 extern void SetString(void);
 extern void fn_8011D79C(void);
 extern void fn_8011D908(void);
@@ -86,10 +86,10 @@ extern void fn_80134CE8(void);
 extern void fn_80134E48(void);
 extern void fn_8013BC10(void);
 extern void fn_8013FDA0(void);
-extern void fn_8013FF00(void);
+extern void MoveWorkValueToEnd(void);
 extern void FindWorkValue(void);
 extern void AddWorkValue(void);
-extern void fn_80140258(void);
+extern void CreateBasesWindowSlideProcMode2(void);
 extern void fn_8014027C(void);
 extern void fn_801402C4(void);
 extern void fn_801402E4(void);
@@ -246,7 +246,7 @@ asm void fn_801B1C64(...) {
     lha r7, 0xc(r4)
     sth r0, 0x14(r1)
     sth r7, 0x16(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r3, 0x4c(r31)
     cmplwi r3, 0x0
     beq LB1d00
@@ -280,7 +280,7 @@ asm void fn_801B1C64(...) {
     li r6, 0x0
     sth r0, 0x10(r1)
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r3, 0x50(r31)
     cmplwi r3, 0x0
     beq LB1d80
@@ -329,7 +329,7 @@ asm void fn_801B1C64(...) {
     bl fn_8014027C
     mr r3, r31
     mr r4, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r3, 0x6c(r31)
     lwz r3, 0xc(r3)
     bl fn_8011D79C
@@ -346,7 +346,7 @@ asm void fn_801B1C64(...) {
     LB1e30:
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LB1e3c:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -374,7 +374,7 @@ asm void fn_801B1E54(...) {
     li r5, 0x0
     sth r6, 0xa(r3)
     stb r0, 0x24(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r6, 0x6c(r31)
     mr r3, r31
     li r4, -0x1000
@@ -757,7 +757,7 @@ asm void fn_801B224C(...) {
     LB2428:
     mr r3, r30
     li r4, 0x1c
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LB2628
     LB2438:
     lis r3, lbl_8027BD18@ha
@@ -773,7 +773,7 @@ asm void fn_801B224C(...) {
     li r6, 0x0
     sth r0, 0x10(r1)
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r4, 0x44(r30)
     li r5, 0x8
     li r0, 0x260
@@ -784,9 +784,9 @@ asm void fn_801B224C(...) {
     lha r7, 0xc(r4)
     sth r0, 0xc(r1)
     sth r7, 0xe(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b LB2628
     LB24a8:
     rlwinm. r0, r29, 0, 20, 20
@@ -880,10 +880,10 @@ asm void fn_801B224C(...) {
     mr r3, r30
     lfs f0, lbl_8036B0A8(r0)
     stfs f0, 0x30(r4)
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027BD18@ha
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
@@ -1096,7 +1096,7 @@ asm void fn_801B27B0(...) {
     addi r3, r3, 0x37e
     bl StartSoundEffect
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b LB2a60
     LB2914:
     rlwinm. r0, r28, 0, 20, 20
@@ -1175,10 +1175,10 @@ asm void fn_801B27B0(...) {
     li r6, 0x0
     sth r0, 0x8(r1)
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     mr r3, r29
     li r4, 0x24
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027BD18@ha
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
@@ -1299,7 +1299,7 @@ asm void fn_801B2A80(...) {
     bl fn_8014027C
     mr r3, r29
     mr r4, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r6, 0x6c(r29)
     mr r3, r29
     li r4, -0x1000
@@ -1407,7 +1407,7 @@ asm void fn_801B2C58(...) {
     LB2d80:
     mr r3, r31
     li r4, 0x20
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LB2d8c:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -1452,7 +1452,7 @@ asm void fn_801B2DA8(...) {
     LB2e18:
     mr r3, r30
     li r4, 0x25
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LB2e24:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1480,7 +1480,7 @@ asm void fn_801B2E3C(...) {
     li r5, 0x0
     sth r6, 0xa(r3)
     stb r0, 0x24(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r6, 0x6c(r31)
     mr r3, r31
     li r4, -0x1000
@@ -1744,9 +1744,9 @@ asm void fn_801B3220(...) {
     la r3, lbl_80368230
     stw r0, 0x14(r1)
     bl fn_8001C76C
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     lis r5, lbl_80331C60@ha
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     addi r5, r5, lbl_80331C60@l
     bl __register_global_object
     lwz r0, 0x14(r1)
@@ -1772,7 +1772,7 @@ asm void fn_801B3258(...) {
     li r3, 0x114
     addi r4, r4, 0x68
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x30(r31)
     li r0, 0x1
     lwz r3, 0x30(r31)
@@ -1804,7 +1804,7 @@ asm void fn_801B32C8(...) {
     li r3, 0x114
     addi r4, r4, 0x68
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x30(r31)
     li r0, 0x0
     lwz r3, 0x30(r31)
@@ -2029,7 +2029,7 @@ asm void fn_801B3378(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq LB3664
-    bl fn_8000D354
+    bl FindNamedEntry
     b LB3668
     LB3664:
     mr r3, r4
@@ -2287,7 +2287,7 @@ asm void fn_801B3378(...) {
     lwz r27, 0x24(r1)
     blt LB3a38
     mr r3, r25
-    bl fn_8000C188
+    bl ProcClearCallback
     LB3a38:
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B0C4(r0)
@@ -2941,7 +2941,7 @@ asm void fn_801B3DC8(...) {
     lwz r27, 0x24(r1)
     blt LB4404
     mr r3, r25
-    bl fn_8000C188
+    bl ProcClearCallback
     LB4404:
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036B0C4(r0)
@@ -3163,7 +3163,7 @@ asm void fn_801B46FC(...) {
     lis r3, lbl_8027C128@ha
     addi r3, r3, lbl_8027C128@l
     addi r3, r3, 0xbd
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq LB4794
     lis r3, lbl_8027C128@ha
@@ -3814,7 +3814,7 @@ asm void fn_801B484C(...) {
     lis r3, lbl_8027C128@ha
     addi r3, r3, lbl_8027C128@l
     addi r3, r3, 0xdb
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f2, lbl_8036B17C(r0)
     fctiwz f0, f30
     lfs f1, lbl_8036B0E0(r0)
@@ -3881,12 +3881,12 @@ asm void fn_801B484C(...) {
     extsh r20, r0
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     lfs f1, lbl_8036B0E0(r0)
     mr r19, r3
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     lbz r0, 0x1c(r31)
     lis r4, 0x4330
     li r6, 0xa
@@ -3986,7 +3986,7 @@ asm void fn_801B484C(...) {
     crxor 6, 6, 6
     bl sprintf
     lwz r3, 0x0(r28)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lha r5, 0x0(r26)
     lis r4, 0x4330
     lha r0, 0x0(r27)
@@ -4083,7 +4083,7 @@ asm void fn_801B484C(...) {
     crxor 6, 6, 6
     bl sprintf
     lwz r3, 0x0(r28)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lha r5, 0x0(r26)
     lis r4, 0x4330
     lha r0, 0x0(r27)
@@ -4181,12 +4181,12 @@ asm void fn_801B484C(...) {
     extsh r20, r0
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     lfs f1, lbl_8036B0E0(r0)
     mr r21, r3
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     lha r6, 0x0(r26)
     lis r0, 0x4330
     lbz r5, 0x1d(r19)
@@ -4652,7 +4652,7 @@ asm void fn_801B5DB0(...) {
     addi r4, r4, 0xe1
     bl fn_8006EEFC
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     LB5e14:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -4719,7 +4719,7 @@ asm void fn_801B5E2C(...) {
     bl fn_8003A5B4
     stb r3, 0x25(r31)
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     stb r3, 0x26(r31)
     addi r3, r1, 0x8
     bl fn_801B6BE4
@@ -4911,7 +4911,7 @@ asm void fn_801B6164(...) {
     lis r3, lbl_80297AC8@ha
     li r4, 0x3
     addi r3, r3, lbl_80297AC8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     b LB61b8
     LB61a8:
     lis r5, lbl_80297AC8@ha
@@ -4975,7 +4975,7 @@ asm void fn_801B61CC(...) {
     lis r3, lbl_80297B3C@ha
     li r4, 0x3
     addi r3, r3, lbl_80297B3C@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     b LB627c
     LB626c:
     lis r5, lbl_80297B3C@ha
@@ -5037,7 +5037,7 @@ asm void fn_801B6290(...) {
     LB6328:
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LB6334:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -5127,7 +5127,7 @@ asm void fn_801B6414(...) {
     lis r3, lbl_80297AC8@ha
     li r4, 0x3
     addi r3, r3, lbl_80297AC8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     b LB6468
     LB6458:
     lis r5, lbl_80297AC8@ha
@@ -5247,7 +5247,7 @@ asm void fn_801B657C(...) {
     cmplwi r0, 0x8
     bne LB65ec
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LB65ec:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

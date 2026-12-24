@@ -2,10 +2,10 @@
    game/monster_80138AC0.s. Vtable-init twin of fn_80138CA8 (first vtable
    lbl_80291988 vs lbl_802919B0): guard on arg0, three overwriting vtable
    stores (the DOL's duplicate arg0 null tests kept by the source, dead in
-   the object), then the signed-short arg1 > 0 gate on fn_800C428C; returns
+   the object), then the signed-short arg1 > 0 gate on OperatorDelete; returns
    arg0. Same shape as the landed fn_801CD414. */
 
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 extern char lbl_80291988[];
 extern char lbl_80292230[];
@@ -23,7 +23,7 @@ void* fn_80138C3C(void* obj, short flag) {
             }
         }
         if (flag > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

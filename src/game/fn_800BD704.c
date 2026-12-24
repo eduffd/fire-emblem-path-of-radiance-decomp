@@ -3,7 +3,7 @@ extern void fn_80017318(...);
 extern void fn_80037904(...);
 extern void fn_800386B0(...);
 extern void fn_8003A1C4(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
 extern void fn_8003A778(...);
 extern void fn_8003AA40(...);
@@ -12,10 +12,10 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003C114(...);
 extern void fn_80092ADC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern char jumptable_8028D40C[];
 extern unsigned char lbl_802B14E4[];
 extern float lbl_80369D18;
@@ -94,7 +94,7 @@ asm void fn_800BD704(...) {
     b L800BDA88
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     li r0, 0x64
     neg r4, r5
@@ -122,7 +122,7 @@ asm void fn_800BD704(...) {
     lwz r3, 0xc(r1)
     b L800BDA88
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     b L800BDA88
     lbz r3, 0x1a8(r31)
@@ -161,7 +161,7 @@ asm void fn_800BD704(...) {
     extsb r3, r3
     b L800BDA88
     mr r3, r31
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     b L800BDA88
     mr r3, r31
@@ -235,7 +235,7 @@ asm void fn_800BD704(...) {
     b L800BDA88
     addi r3, r31, 0x1bc
     li r4, 0x28
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L800BDA5C
     mr r3, r31
@@ -248,7 +248,7 @@ asm void fn_800BD704(...) {
     b L800BDA88
     addi r3, r31, 0x1bc
     li r4, 0x22
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3

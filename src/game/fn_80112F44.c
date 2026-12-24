@@ -1,6 +1,6 @@
 extern unsigned char lbl_80273DF8[];
 extern unsigned int strlen(const char*);
-extern int fn_800C9400(void* arg0, int arg1, int arg2, void* arg3, int arg4);
+extern int CompareStringRange(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern unsigned int fn_800D5948(void* arg0, void* arg1, int arg2, int arg3);
 extern unsigned char fn_800E56C4(void* arg0);
 
@@ -8,7 +8,7 @@ int fn_80112F44(void* mon) {
     unsigned int n;
 
     n = strlen((char*)(lbl_80273DF8 + 0x43F));
-    if (fn_800C9400((char*)mon + 0x178, 0, *(int*)((char*)mon + 0x178),
+    if (CompareStringRange((char*)mon + 0x178, 0, *(int*)((char*)mon + 0x178),
                     (char*)(lbl_80273DF8 + 0x43F), n) == 0) {
         goto ret1;
     }

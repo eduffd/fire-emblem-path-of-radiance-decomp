@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(void *, int);
+extern void ProcJumpToLabel(void *, int);
 
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_8036723A;
@@ -30,7 +30,7 @@ int fn_80079004(void *p) {
 
 int fn_80079018(void *p) {
     if (lbl_8036723A == 9) {
-        fn_8000C070(p, (*(unsigned int *)*(void **)((char *)p + 4) >> 16) & 0xff);
+        ProcJumpToLabel(p, (*(unsigned int *)*(void **)((char *)p + 4) >> 16) & 0xff);
     }
     *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 4;
     return 1;
@@ -39,7 +39,7 @@ int fn_80079018(void *p) {
 int fn_8007906C(void *p) {
     unsigned int v = *(unsigned int *)*(void **)((char *)p + 4);
     if ((v >> 24) == lbl_802EF4C8[8]) {
-        fn_8000C070(p, (v >> 16) & 0xff);
+        ProcJumpToLabel(p, (v >> 16) & 0xff);
     }
     *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 4;
     return 1;

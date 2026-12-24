@@ -11,19 +11,19 @@ extern void fn_800076EC(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void GXInitTexObjFromEntry(...);
 extern void GetStringData(...);
 extern void fn_800C9874(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_80104970(...);
 extern void fn_8013CD90(...);
 extern void GetPaletteColor(...);
@@ -214,7 +214,7 @@ asm void fn_80201778(...) {
     bne L01908
     lfs f1, lbl_8036BBD8(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     xoris r3, r3, 0x8000
     lis r0, 0x4330
     stw r3, 0x24(r1)
@@ -225,19 +225,19 @@ asm void fn_80201778(...) {
     lfd f0, 0x20(r1)
     fsubs f0, f0, f1
     fadds f30, f30, f0
-    bl fn_800C9A60
+    bl DestroyString
     b L0192c
     L01908:
     extsb. r0, r3
     bne L01920
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     b L01934
     L01920:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L0192c:
     addi r29, r29, 0x1
     b L01804
@@ -246,7 +246,7 @@ asm void fn_80201778(...) {
     lfs f1, lbl_8036BC14(r0)
     bl Prim2DAddStateDepth
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)
@@ -276,13 +276,13 @@ asm void fn_8020197C(...) {
     extsb r0, r0
     add r3, r29, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r28, r3
     lfs f1, lbl_8036BBD8(r0)
     lha r25, 0x30(r3)
     li r3, -0x1
     lha r26, 0x32(r28)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r27, r3
     lwz r3, 0x34(r28)
     lwz r12, 0x0(r3)
@@ -1394,7 +1394,7 @@ asm void fn_8020293C(...) {
     blr
 }
 
-asm void fn_802029C4(...) {
+asm void MatrixTransformPoint(...) {
     nofralloc
     psq_l f0, 0x0(r4), 0, 0
     psq_l f2, 0x0(r3), 0, 0

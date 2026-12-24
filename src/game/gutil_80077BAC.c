@@ -1,6 +1,6 @@
 
 extern void fn_8001C914(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_8009326C(...);
 extern unsigned char lbl_802EF4C8[];
 
@@ -26,7 +26,7 @@ asm void fn_80077BAC(...) {
     L77BEC:
     mr r3, r29
     mr r4, r28
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r31, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0

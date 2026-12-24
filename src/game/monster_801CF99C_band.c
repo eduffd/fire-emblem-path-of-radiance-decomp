@@ -4,7 +4,7 @@ extern char alt_8027DF20[];
 
 extern int fn_8005C6A0(void* arg0);
 extern void fn_8006EEFC(void* arg0, void* arg1);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 
 struct S12C {
     unsigned char pad[0x12c];
@@ -27,6 +27,6 @@ void fn_801CF99C(void* arg0) {
         result = 1;
     }
     if (result != 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }

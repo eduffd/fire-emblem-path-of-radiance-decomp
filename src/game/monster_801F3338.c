@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ResolveMessageText(...);
 extern void fn_80019E8C(...);
 extern void fn_80057A10(...);
 extern void fn_80057E64(...);
@@ -67,7 +67,7 @@ asm void fn_801F3338(...) {
     bl StartSoundEffect
     mr r3, r28
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x3
     li r4, 0xb4
     bl fn_8008A290
@@ -85,7 +85,7 @@ asm void fn_801F3338(...) {
     bl StartSoundEffect
     mr r3, r28
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x3
     li r4, 0xb4
     bl fn_8008A290
@@ -350,7 +350,7 @@ asm void fn_801F363C(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x11ef
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x54
     bl strcat
@@ -362,7 +362,7 @@ asm void fn_801F363C(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x1267
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x54
     bl strcat
@@ -374,7 +374,7 @@ asm void fn_801F363C(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x1209
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x54
     bl strcat
@@ -442,7 +442,7 @@ asm void fn_801F3890(...) {
     bl StartSoundEffect
     mr r3, r27
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x3
     li r4, 0xb4
     bl fn_8008A290
@@ -460,7 +460,7 @@ asm void fn_801F3890(...) {
     bl StartSoundEffect
     mr r3, r27
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF3A74
     LF3990:
     lis r3, 0x800
@@ -603,7 +603,7 @@ asm void fn_801F3A88(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x11ef
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x54
     bl strcat
@@ -615,7 +615,7 @@ asm void fn_801F3A88(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x1267
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x54
     bl strcat
@@ -627,7 +627,7 @@ asm void fn_801F3A88(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x128b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x54
     bl strcat

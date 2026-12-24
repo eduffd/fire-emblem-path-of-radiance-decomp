@@ -3,7 +3,7 @@ extern void Prim2DCompleteQuad(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DAddStateDepth(...);
@@ -12,14 +12,14 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapFree(...);
 extern void StartSoundEffect(...);
 extern void GetPaletteColor(...);
@@ -60,7 +60,7 @@ asm void fn_801B88D4(...) {
     mr r30, r3
     lwz r31, 0x30(r3)
     lwz r3, 0xc(r31)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x34(r30)
     cmplwi r3, 0x0
     beq LB8908
@@ -242,7 +242,7 @@ asm void fn_801B893C(...) {
     rlwinm. r0, r5, 0, 22, 22
     beq LB8B7C
     LB8B78:
-    bl fn_8000C188
+    bl ProcClearCallback
     LB8B7C:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -322,7 +322,7 @@ asm void fn_801B8B94(...) {
     lis r3, lbl_8027C5E8@ha
     addi r3, r3, lbl_8027C5E8@l
     addi r3, r3, 0x6c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B280(r0)
     mr r29, r3
     li r4, -0x1
@@ -392,7 +392,7 @@ asm void fn_801B8B94(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036B278(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036B278(r0)
     lfs f1, lbl_8036B2A4(r0)
     fmr f4, f3
@@ -484,7 +484,7 @@ asm void fn_801B8B94(...) {
     lis r3, lbl_8027C5E8@ha
     addi r3, r3, lbl_8027C5E8@l
     addi r3, r3, 0x7d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B280(r0)
     mr r8, r3
     lfs f2, lbl_8036B278(r0)
@@ -563,7 +563,7 @@ asm void fn_801B8B94(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036B278(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036B278(r0)
     lfs f1, lbl_8036B288(r0)
     fmr f4, f3
@@ -603,7 +603,7 @@ asm void fn_801B8B94(...) {
     lis r3, lbl_8027C5E8@ha
     addi r3, r3, lbl_8027C5E8@l
     addi r3, r3, 0x8e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_8036B2B4(r0)
     mr r8, r3
     lfs f1, lbl_8036B280(r0)

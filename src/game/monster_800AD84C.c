@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8002F62C(...);
 extern void fn_8002F740(...);
 extern void fn_8014CBD8(...);
@@ -21,7 +21,7 @@ asm void fn_800AD92C(...) {
     bne LAD964
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LAD9B4
     LAD964:
     bl fn_8002F740

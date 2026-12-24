@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_80050BCC(...);
 extern void LinearInterpolate(...);
 extern void fn_80059F78(...);
@@ -55,7 +55,7 @@ asm void fn_8018B060(...) {
     cmpw r0, r4
     blt L8B0B4
     stw r4, 0x50(r30)
-    bl fn_8000C188
+    bl ProcClearCallback
     L8B0B4:
     lwz r5, 0x54(r30)
     lis r4, 0x4330

@@ -1,6 +1,6 @@
 
 extern void fn_80019DBC(void);
-extern int fn_80105BC0(void* arg0, int arg1);
+extern int HasSkill(void* arg0, int arg1);
 
 int fn_800227F8(void* arg0, void* arg1) {
     asm {
@@ -89,7 +89,7 @@ int fn_800227F8(void* arg0, void* arg1) {
         bdnz L_8002290C
         addi r3, r30, 0x1c
         li r4, 0x4
-        bl fn_80105BC0
+        bl HasSkill
         clrlwi r4, r3, 24
         addis r3, r31, 0x2
         neg r0, r4

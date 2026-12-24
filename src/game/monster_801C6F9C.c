@@ -3,9 +3,9 @@ extern void GXGetTexBufferSize(...);
 extern void GXSetCopyClear(...);
 extern void DestroyProcInstances(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8005376C(...);
 extern void fn_80055D94(...);
 extern void fn_80057EDC(...);
@@ -29,7 +29,7 @@ extern void fn_800675E0(...);
 extern void fn_80067708(...);
 extern void fn_80067984(...);
 extern void fn_80067EDC(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
@@ -460,7 +460,7 @@ asm void fn_801C7210(...) {
     b LC7584
     LC757c:
     mr r3, r25
-    bl fn_8000C188
+    bl ProcClearCallback
     LC7584:
     lmw r25, 0x94(r1)
     lwz r0, 0xb4(r1)
@@ -633,7 +633,7 @@ asm void fn_801C77A4(...) {
     li r4, 0x4
     stw r0, 0x14(r1)
     addi r3, r3, lbl_802981D0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -680,7 +680,7 @@ asm void fn_801C77D0(...) {
     cmpwi r30, 0x20
     blt LC7834
     mr r3, r29
-    bl fn_800C428C
+    bl OperatorDelete
     LC7864:
     li r0, 0x0
     stw r0, 0x30(r27)

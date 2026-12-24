@@ -8,12 +8,12 @@ typedef struct Work {
 
 extern unsigned char lbl_802CA518[];
 
-extern void fn_8000E0E4(void*);
+extern void ResolveMessageText(void*);
 extern float fn_80023068(void*);
 extern int strcpy(char*, const char*);
 
 void fn_8014CA20(void* base, int idx) {
-    fn_8000E0E4((char*)base + (idx + 2) * 0xC + 0x20);
+    ResolveMessageText((char*)base + (idx + 2) * 0xC + 0x20);
 }
 
 void* fn_8014CA54(void* base, int idx) {
@@ -21,7 +21,7 @@ void* fn_8014CA54(void* base, int idx) {
 }
 
 void fn_8014CA68(void* base, int idx) {
-    fn_8000E0E4((char*)base + idx * 0xC + 0x20);
+    ResolveMessageText((char*)base + idx * 0xC + 0x20);
 }
 
 void fn_8014CA98(void* base, int idx, char* src) {

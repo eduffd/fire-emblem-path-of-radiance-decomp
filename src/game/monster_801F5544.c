@@ -9,10 +9,10 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DestroyProcInstances(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void StartSoundEffect(...);
 extern void fn_801DDBA8(...);
 extern unsigned char lbl_80280B58[];
@@ -55,7 +55,7 @@ asm void fn_801F5544(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x9a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -64,7 +64,7 @@ asm void fn_801F5544(...) {
     bl fn_801DDBA8
     mr r3, r31
     li r4, 0x59
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF5810
     LF55CC:
     lis r3, lbl_8029B068@ha
@@ -126,7 +126,7 @@ asm void fn_801F5544(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xbb
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -148,7 +148,7 @@ asm void fn_801F5544(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xc8
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -170,7 +170,7 @@ asm void fn_801F5544(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xd5
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -192,7 +192,7 @@ asm void fn_801F5544(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xe2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -201,7 +201,7 @@ asm void fn_801F5544(...) {
     bl fn_801DDBA8
     mr r3, r31
     li r4, 0x59
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF5810
     LF57C8:
     lis r3, lbl_80280B58@ha
@@ -212,7 +212,7 @@ asm void fn_801F5544(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0xf1
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -221,7 +221,7 @@ asm void fn_801F5544(...) {
     bl fn_801DDBA8
     mr r3, r31
     li r4, 0x59
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LF5810:
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
@@ -252,7 +252,7 @@ asm void fn_801F5830(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x104
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -326,7 +326,7 @@ asm void fn_801F5830(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x9a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -335,7 +335,7 @@ asm void fn_801F5830(...) {
     bl fn_801DDBA8
     mr r3, r31
     li r4, 0x59
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
     bl DestroyProcInstances
@@ -360,7 +360,7 @@ asm void fn_801F5830(...) {
     li r0, 0xc8
     mr r3, r31
     sth r0, 0x2(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     LF5A10:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -395,7 +395,7 @@ asm void fn_801F5A28(...) {
     mr r3, r31
     lwz r4, 0x50(r31)
     sth r0, 0x2(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     b LF5AD8
     LF5A84:
     lwz r3, lbl_80367240(r0)
@@ -415,7 +415,7 @@ asm void fn_801F5A28(...) {
     mr r3, r31
     li r4, 0x0
     sth r0, 0x2(r5)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8029B068@ha
     addi r3, r3, lbl_8029B068@l
     bl DestroyProcInstances
@@ -449,7 +449,7 @@ asm void fn_801F5AEC(...) {
     lis r3, lbl_80280B58@ha
     addi r3, r3, lbl_80280B58@l
     addi r3, r3, 0x121
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     li r5, 0x0
@@ -457,7 +457,7 @@ asm void fn_801F5AEC(...) {
     li r7, 0x0
     bl fn_801DDBA8
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b LF5B98
     LF5B64:
     rlwinm. r0, r3, 0, 22, 22
@@ -472,7 +472,7 @@ asm void fn_801F5AEC(...) {
     mr r3, r31
     li r4, 0x63
     sth r0, 0x2(r5)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LF5B98:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

@@ -1,19 +1,19 @@
 extern void OSGetTick(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D2BC(...);
+extern void CreateProcInstance(...);
+extern void FindNamedData(...);
 extern void fn_80018ADC(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
+extern void SetActiveMapGrid(...);
 extern void fn_8002C47C(...);
 extern void fn_8002C6F4(...);
 extern void fn_8002F658(...);
 extern void fn_8002F6E8(...);
 extern void fn_8002F728(...);
 extern void fn_8002F740(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8003DAC4(...);
 extern void fn_8003DC80(...);
 extern void fn_80050BA8(...);
@@ -23,7 +23,7 @@ extern void fn_800673E4(...);
 extern void fn_80067440(...);
 extern void fn_800FB96C(...);
 extern void fn_800FE2A0(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8010F3F4(...);
 extern void sin(...);
 extern void strcmp(...);
@@ -283,7 +283,7 @@ asm void fn_8018CCB8(...) {
     b L8ceec
     L8cee4:
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     L8ceec:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -370,7 +370,7 @@ asm void fn_8018CFA4(...) {
     lis r3, lbl_80296018@ha
     mr r4, r31
     addi r3, r3, lbl_80296018@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     cmpwi r28, 0x0
     li r0, 0x1
     beq L8d010
@@ -570,7 +570,7 @@ asm void fn_8018D294(...) {
     subi r26, r3, 0x1
     li r4, 0x3c
     addi r3, r21, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L8d2d0
     li r3, 0x0
@@ -613,7 +613,7 @@ asm void fn_8018D294(...) {
     L8d354:
     mr r3, r22
     extsb r4, r29
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r30, r3
     cmplwi r0, 0x0
@@ -621,7 +621,7 @@ asm void fn_8018D294(...) {
     lis r3, lbl_802798D0@ha
     addi r3, r3, lbl_802798D0@l
     addi r3, r3, 0x1d
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r19, r3
     mr r3, r21
     mr r4, r30
@@ -734,7 +734,7 @@ asm void fn_8018D4CC(...) {
     mr r19, r0
     addi r3, r31, 0x1bc
     li r4, 0x3c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L8d50c
     li r3, 0x0
@@ -755,7 +755,7 @@ asm void fn_8018D4CC(...) {
     bl fn_80022DAC
     mr r3, r19
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r31)
     addis r4, r19, 0x1
     lbz r3, 0x19e(r31)
@@ -778,7 +778,7 @@ asm void fn_8018D4CC(...) {
     addi r3, r31, 0x1bc
     subi r25, r4, 0x1
     li r4, 0x3c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L8d5ac
     li r3, 0x0
@@ -820,7 +820,7 @@ asm void fn_8018D4CC(...) {
     L8d62c:
     mr r3, r29
     extsb r4, r22
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r23, r3
     cmplwi r0, 0x0
@@ -828,7 +828,7 @@ asm void fn_8018D4CC(...) {
     lis r3, lbl_802798D0@ha
     addi r3, r3, lbl_802798D0@l
     addi r3, r3, 0x1d
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r19, r3
     mr r3, r31
     mr r4, r23

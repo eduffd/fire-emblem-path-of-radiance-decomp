@@ -6,9 +6,9 @@ extern void* lbl_803671DC;
 extern void* lbl_803671D4;
 extern int lbl_80367208;
 extern void* lbl_80367204;
-extern void* fn_8000D354();
+extern void* FindNamedEntry();
 extern void HeapFree(void* arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern unsigned char lbl_802842B8[0x18];
 extern unsigned char lbl_802842A4[0x14];
 
@@ -21,7 +21,7 @@ void* fn_80019DBC(unsigned char id) {
 }
 
 void* fn_80019DD0(void* arg0) {
-    return fn_8000D354(arg0);
+    return FindNamedEntry(arg0);
 }
 
 void* fn_80019DF0(unsigned char id) {
@@ -29,7 +29,7 @@ void* fn_80019DF0(unsigned char id) {
 }
 
 void* fn_80019E04(void* arg0) {
-    return fn_8000D354(arg0);
+    return FindNamedEntry(arg0);
 }
 
 void* fn_80019E24(int id) {
@@ -40,7 +40,7 @@ void* fn_80019E24(int id) {
 }
 
 void* fn_80019E48(void* arg0) {
-    return fn_8000D354(arg0);
+    return FindNamedEntry(arg0);
 }
 
 void* fn_80019E68(int id) {
@@ -51,7 +51,7 @@ void* fn_80019E68(int id) {
 }
 
 void* fn_80019E8C(void* arg0) {
-    return fn_8000D354(arg0);
+    return FindNamedEntry(arg0);
 }
 
 void* fn_80019EAC(int id) {
@@ -101,7 +101,7 @@ void* fn_80019F3C(void* arg0, short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

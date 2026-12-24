@@ -1,7 +1,7 @@
 
-extern void fn_8000D354(...);
-extern void fn_8001CB64(...);
-extern void fn_80105BC0(...);
+extern void FindNamedEntry(...);
+extern void GetItemFlags(...);
+extern void HasSkill(...);
 extern void fn_80165E90(...);
 extern void fn_801660A8(...);
 extern void fn_801660C4(...);
@@ -155,7 +155,7 @@ asm void fn_80038A48(...) {
     bgt L38ca4
     addi r3, r30, 0x1bc
     li r4, 0x10
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L38ca4
     lwz r5, 0x18c(r30)
@@ -187,7 +187,7 @@ asm void fn_80038A48(...) {
     beq L38d24
     addi r3, r30, 0x1bc
     li r4, 0x16
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L38d24
     lwz r5, 0x18c(r30)
@@ -325,7 +325,7 @@ asm void fn_80038A48(...) {
     lwz r4, 0x0(r3)
     lbz r0, 0x23(r4)
     add r31, r31, r0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x2
     lwz r3, 0x4(r3)
@@ -340,7 +340,7 @@ asm void fn_80038A48(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L38edc
-    bl fn_8000D354
+    bl FindNamedEntry
     b L38ee0
     L38edc:
     mr r3, r4
@@ -513,7 +513,7 @@ asm void fn_80038F28(...) {
     bgt L39184
     addi r3, r30, 0x1bc
     li r4, 0x10
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L39184
     lwz r5, 0x18c(r30)
@@ -545,7 +545,7 @@ asm void fn_80038F28(...) {
     beq L39204
     addi r3, r30, 0x1bc
     li r4, 0x16
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L39204
     lwz r5, 0x18c(r30)
@@ -683,7 +683,7 @@ asm void fn_80038F28(...) {
     lwz r4, 0x0(r3)
     lbz r0, 0x22(r4)
     add r31, r31, r0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x2
     lwz r3, 0x4(r3)
@@ -698,7 +698,7 @@ asm void fn_80038F28(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L393bc
-    bl fn_8000D354
+    bl FindNamedEntry
     b L393c0
     L393bc:
     mr r3, r4
@@ -871,7 +871,7 @@ asm void fn_80039408(...) {
     bgt L39664
     addi r3, r30, 0x1bc
     li r4, 0x10
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L39664
     lwz r5, 0x18c(r30)
@@ -1006,7 +1006,7 @@ asm void fn_80039408(...) {
     lwz r4, 0x0(r3)
     lbz r0, 0x20(r4)
     add r31, r31, r0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x2
     lwz r3, 0x4(r3)
@@ -1021,7 +1021,7 @@ asm void fn_80039408(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3981c
-    bl fn_8000D354
+    bl FindNamedEntry
     b L39820
     L3981c:
     mr r3, r4

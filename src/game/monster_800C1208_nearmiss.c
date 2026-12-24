@@ -3,14 +3,14 @@
    monster_800C0CDC.s slice: two passes over the lbl_80320030 rotation-buffer
    table. fn_800C1208 walks 0x2000 bytes applying a nibble blend; fn_800C1360
    walks the same 0x2000 with a weighted blend against the previous rotation
-   and calls fn_8000C188 once the weight wraps. Both inner loops are pointer
+   and calls ProcClearCallback once the weight wraps. Both inner loops are pointer
    walks the DOL unrolls 8x (counter 8) and 2x (counter 32); both re-read
    lbl_8036785C for the flush target. */
 extern void *lbl_80320030[];
 extern int lbl_8036785C;
 
 extern void DCFlushRange(void *, unsigned int);
-extern void fn_8000C188(void *);
+extern void ProcClearCallback(void *);
 
 void fn_800C1208(void) {
     int idx;
@@ -68,5 +68,5 @@ void fn_800C1360(void *arg0) {
     }
     DCFlushRange(lbl_80320030[lbl_8036785C], 0x2000);
     if (w == 0x10)
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
 }

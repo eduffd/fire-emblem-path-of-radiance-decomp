@@ -2,12 +2,12 @@
 
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DSetTextureObject(int arg0, int arg1);
-extern void fn_80009B80(int);
+extern void Prim2DSetRgbScale(int);
 extern void Prim2DEndStateSetup(void);
 
 void fn_801793B4(void) {
     Prim2DBeginStateSetup();
     Prim2DSetTextureObject(0, 0x13);
-    fn_80009B80(0x80);
+    Prim2DSetRgbScale(0x80);
     Prim2DEndStateSetup();
 }

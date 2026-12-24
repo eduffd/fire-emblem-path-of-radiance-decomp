@@ -15,13 +15,13 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000CA64(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80079380(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_80109180(...);
 extern void fn_80109BB4(...);
@@ -129,7 +129,7 @@ asm void fn_801221E4(...) {
     beq L22224
     L2221c:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L22224:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -226,7 +226,7 @@ asm void fn_80122314(...) {
     beq L223c0
     L22358:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x40(r31)
     cmpwi r0, 0x0
     bne L2243c
@@ -381,7 +381,7 @@ asm void fn_80122524(...) {
     bl fn_80109BB4
     L22584:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lhz r0, lbl_80367A58(r0)
     rlwinm r0, r0, 0, 23, 21
     sth r0, lbl_80367A58(r0)
@@ -689,7 +689,7 @@ asm void fn_80122998(...) {
     mr r4, r3
     stw r0, 0x14(r1)
     addi r3, r5, lbl_80290288@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -910,7 +910,7 @@ asm void fn_80122C84(...) {
     li r29, 0x0
     L22ca8:
     lwz r3, 0x30(r30)
-    bl fn_800C428C
+    bl OperatorDelete
     addi r29, r29, 0x1
     stw r31, 0x30(r30)
     cmpwi r29, 0x5

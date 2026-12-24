@@ -49,21 +49,21 @@ extern int fn_8010FF24(unsigned char*, unsigned char, unsigned char, int);
 extern void* fn_8010FA2C(int);
 extern void* fn_80037D54(Work*);
 extern void fn_80184C7C(Work*, int, int, int);
-extern void fn_80024398(void*, void*, int);
-extern void* fn_8000BCA4(char*);
+extern void BuildMenuItems(void*, void*, int);
+extern void* FindProcInstanceByName(char*);
 extern void fn_80023DE8(void*);
 extern void fn_80073C44(void*);
-extern void* fn_8000E0E4(char*);
+extern void* ResolveMessageText(char*);
 extern void fn_8000BD98(char*);
 extern void fn_80006220(int);
 extern void fn_8002D780(int);
 extern void fn_801480D8(int);
 extern void fn_8008A290(int, int);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void fn_801DDBA8(void*, char*, int, int, int);
 extern int fn_800EB774(void*);
 extern void* fn_801E2594(void*);
-extern void fn_8000C070(FeObj*, int);
+extern void ProcJumpToLabel(FeObj*, int);
 extern void fn_801D3B14(void*);
 extern void* fn_800A8A88(void*);
 
@@ -81,7 +81,7 @@ void fn_800728C8(void) {
 
 void fn_80072900(void* arg) {
     lbl_802EF4C8.unk8 = 0;
-    fn_80024398(&lbl_8036737C, arg, 0);
+    BuildMenuItems(&lbl_8036737C, arg, 0);
 }
 
 void fn_8007293C(void) {
@@ -99,7 +99,7 @@ void fn_80072988(void) {
     if (lbl_802EF4C8.unk8 == 1) {
         switch (lbl_8036723A & 8) {
         case 0:
-            entry = fn_8000BCA4(&lbl_8026BE40[0x101]);
+            entry = FindProcInstanceByName(&lbl_8026BE40[0x101]);
             if (entry != 0) {
                 fn_80023DE8(entry);
                 CreateProcChild(lbl_80286DA8, entry);

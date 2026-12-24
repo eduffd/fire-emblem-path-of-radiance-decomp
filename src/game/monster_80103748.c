@@ -1,6 +1,6 @@
 
-extern void fn_8000BCA4(...);
-extern void fn_8000C070(...);
+extern void FindProcInstanceByName(...);
+extern void ProcJumpToLabel(...);
 extern void fn_800A8400(...);
 extern void fn_80168E90(...);
 extern unsigned char lbl_802734D0[];
@@ -44,12 +44,12 @@ asm void fn_801039A0(...) {
     add r5, r5, r0
     lbz r0, 0xd(r5)
     stb r0, 0x14(r4)
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     mr r31, r3
     bl fn_800A8400
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     mr r3, r31
     bl fn_80168E90
     li r3, 0x6

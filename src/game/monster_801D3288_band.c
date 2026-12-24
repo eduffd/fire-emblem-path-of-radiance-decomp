@@ -10,8 +10,8 @@ extern char* lbl_803682D0;
 extern signed char lbl_803682CC;
 extern char* lbl_803682C8;
 extern void fn_8011D79C(char*);
-extern void fn_8000C188(void*);
-extern void fn_8000C070(void*, int);
+extern void ProcClearCallback(void*);
+extern void ProcJumpToLabel(void*, int);
 extern int sprintf(char*, char*, ...);
 
 void fn_801D341C(void)
@@ -32,7 +32,7 @@ void fn_801D3488(void* arg0)
     }
     sprintf(lbl_803682D0, &lbl_8027E148[0x76], lbl_80330708[0x10]);
     fn_8011D79C(lbl_803682D0);
-    fn_8000C188(arg0);
+    ProcClearCallback(arg0);
 }
 
 void fn_801D3508(void* arg0)
@@ -43,7 +43,7 @@ void fn_801D3508(void* arg0)
     }
     sprintf(lbl_803682C8, &lbl_8027E148[0x98], lbl_80330708[0x10]);
     fn_8011D79C(lbl_803682C8);
-    fn_8000C188(arg0);
+    ProcClearCallback(arg0);
 }
 
 void fn_801D3588(void* arg0)
@@ -54,9 +54,9 @@ void fn_801D3588(void* arg0)
         unsigned int bits = *(unsigned int*)((char*)p + 0x1A0);
         p = *(void**)((char*)p + 0x184);
         if (bits & 0x8000) {
-            fn_8000C070(arg0, 2);
+            ProcJumpToLabel(arg0, 2);
             return;
         }
     }
-    fn_8000C070(arg0, 3);
+    ProcJumpToLabel(arg0, 3);
 }

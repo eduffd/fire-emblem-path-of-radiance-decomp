@@ -3,19 +3,19 @@
    row-1321/1513 recipe): re-seat the vptr slot at obj+0x40, release the
    member subobject at +0xac, then conditionally release the object. */
 
-extern "C" void fn_800C9A60(void* arg0, short arg1);
+extern "C" void DestroyString(void* arg0, short arg1);
 extern "C" void fn_800E45EC(void* arg0, int arg1);
-extern "C" void fn_800C428C(void* arg0);
+extern "C" void OperatorDelete(void* arg0);
 
 extern char lbl_8028E250[];
 
 extern "C" void* fn_800E86A4(void* arg0, short arg1) {
     if (arg0) {
         *(void**)((char*)arg0 + 0x40) = lbl_8028E250;
-        fn_800C9A60((char*)arg0 + 0xac, -1);
+        DestroyString((char*)arg0 + 0xac, -1);
         fn_800E45EC(arg0, 0);
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

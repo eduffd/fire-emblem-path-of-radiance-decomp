@@ -1,6 +1,6 @@
 
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800E3040(...);
 extern void fn_800E7FB4(...);
 extern unsigned char lbl_802723E8[];
@@ -49,7 +49,7 @@ asm void fn_800E8714(...) {
     addi r4, r3, lbl_802723E8@l
     addi r5, r1, 0x20
     addi r3, r1, 0x24
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r28
     addi r4, r1, 0x24
     bl fn_800E7FB4
@@ -57,7 +57,7 @@ asm void fn_800E8714(...) {
     addi r3, r1, 0x24
     mr r28, r0
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lbz r0, 0x9c(r29)
     cmplwi r0, 0x0
     beq L8828

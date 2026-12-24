@@ -92,7 +92,7 @@
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
 extern void* HeapAlloc(int arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern void fn_800CA728(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
 extern void fn_800CA644(void* arg0, void* arg1, int arg2);
 extern void fn_800CA59C(void* arg0, unsigned int arg1, int arg2);
@@ -268,7 +268,7 @@ void fn_800CA18C(void* arg0, char* pos, unsigned int n, char* value) {
         }
         fn_800CA91C(&tmp);
         if (tmp.ptr != 0) {
-            fn_800C428C(tmp.ptr);
+            OperatorDelete(tmp.ptr);
         }
     }
 }

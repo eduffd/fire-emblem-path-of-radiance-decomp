@@ -10,8 +10,8 @@
    cascade; ~14 masked real diffs), same score w17-l3 measured (row 1461).
 
    fn_800DB338 recipe (all measured this lane, apply first next time):
-   - fn_800C9A60 takes TWO args: (ptr, -1) — every DOL call carries li r4,-1.
-   - A's dtor fn_800C9A60(&A, -1) fires AFTER the C = D struct copy, BEFORE
+   - DestroyString takes TWO args: (ptr, -1) — every DOL call carries li r4,-1.
+   - A's dtor DestroyString(&A, -1) fires AFTER the C = D struct copy, BEFORE
      the strlen; block order: C9ABC, C8DCC, C=D, dtor(A), C96F8.
    - fn_800DB338 RETURNS obj (mr r3, r30 before the tail mulli); tail then
      loads vac into r4 (not r3).
@@ -53,9 +53,9 @@ extern void fn_800E4688(char *);
 extern int *fn_800E7E4C(int, char *);
 extern int GetStringData(char *);
 extern int MeasureTextWidth(int, float, int);
-extern void fn_800C9ABC(char *, char *, char *);
+extern void ConstructString(char *, char *, char *);
 extern void FindTableRecord(char *, void *, char *);
-extern void fn_800C9A60(char *, int);
+extern void DestroyString(char *, int);
 extern void SetString(char *, char *, int);
 extern int strlen(char *);
 
@@ -106,23 +106,23 @@ char *fn_800DB338(char *obj, void *arg1, void *p2) {
     C.w[2] = 0;
     C.w[1] = 0;
     C.w[0] = 0;
-    fn_800C9ABC((char *)&A, lbl_80271560, (char *)&w1);
+    ConstructString((char *)&A, lbl_80271560, (char *)&w1);
     FindTableRecord((char *)&D, p2, (char *)&A);
     C = D;
-    fn_800C9A60((char *)&A, -1);
+    DestroyString((char *)&A, -1);
     SetString(obj + 0xac, (char *)&C, strlen((char *)&C));
-    fn_800C9ABC((char *)&E, lbl_80271560 + 5, (char *)&w2);
+    ConstructString((char *)&E, lbl_80271560 + 5, (char *)&w2);
     FindTableRecord((char *)&G, p2, (char *)&E);
     *(u8 *)(obj + 0xb8) = (G.w[0] != 0);
-    fn_800C9A60((char *)&E, -1);
-    fn_800C9ABC((char *)&K, lbl_80271560 + 0xa, (char *)&w3);
+    DestroyString((char *)&E, -1);
+    ConstructString((char *)&K, lbl_80271560 + 0xa, (char *)&w3);
     FindTableRecord((char *)&H, p2, (char *)&K);
     *(u8 *)(obj + 0xb9) = (H.w[0] != 0);
-    fn_800C9A60((char *)&K, -1);
-    fn_800C9ABC((char *)&J, lbl_80271560 + 0x11, (char *)&w4);
+    DestroyString((char *)&K, -1);
+    ConstructString((char *)&J, lbl_80271560 + 0x11, (char *)&w4);
     FindTableRecord((char *)&I, p2, (char *)&J);
     *(int *)(obj + 0xbc) = I.w[0];
-    fn_800C9A60((char *)&J, -1);
+    DestroyString((char *)&J, -1);
     if (*(int *)(obj + 0xbc) == 0) {
         *(int *)(obj + 0xbc) = 0x10;
     }

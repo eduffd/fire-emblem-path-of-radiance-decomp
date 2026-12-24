@@ -21,12 +21,12 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000A388(...);
-extern void fn_8000C188(...);
+extern void ForEachProcInstanceByDescriptor(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000E0E4(...);
+extern void CreateProcInstance(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_8003F670(...);
@@ -45,10 +45,10 @@ extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void fn_8007CB3C(...);
 extern void fn_8008AB7C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_801090C0(...);
 extern void fn_80109180(...);
 extern void fn_80109BB4(...);
@@ -176,7 +176,7 @@ asm void fn_801C18FC(...) {
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
     stw r0, 0x4(r6)
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lwz r0, 0x24(r1)
     mtlr r0
     addi r1, r1, 0x20
@@ -209,7 +209,7 @@ asm void fn_801C1970(...) {
     stfd f0, 0x10(r1)
     lwz r0, 0x14(r1)
     stw r0, 0x4(r6)
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lwz r0, 0x24(r1)
     mtlr r0
     addi r1, r1, 0x20
@@ -250,7 +250,7 @@ asm void fn_801C1A18(...) {
     mr r31, r8
     mr r3, r0
     mr r4, r9
-    bl fn_8000CAF0
+    bl CreateProcInstance
     xoris r4, r31, 0x8000
     lis r0, 0x4330
     stw r4, 0xc(r1)
@@ -299,7 +299,7 @@ asm void fn_801C1AC8(...) {
     mr r31, r9
     mr r3, r0
     mr r4, r10
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r6, 0x4330
     xoris r0, r29, 0x8000
     stw r0, 0xc(r1)
@@ -363,7 +363,7 @@ asm void fn_801C1BC0(...) {
     mr r31, r7
     mr r3, r0
     mr r4, r8
-    bl fn_8000CAF0
+    bl CreateProcInstance
     xoris r0, r31, 0x8000
     lis r5, 0x4330
     stw r0, 0xc(r1)
@@ -409,7 +409,7 @@ asm void fn_801C1C64(...) {
     mr r31, r8
     mr r3, r0
     mr r4, r9
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r6, 0x4330
     xoris r0, r29, 0x8000
     stw r0, 0xc(r1)
@@ -472,7 +472,7 @@ asm void fn_801C1D54(...) {
     mr r31, r7
     mr r3, r0
     li r4, 0x3
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, 0x4330
     xoris r0, r30, 0x8000
     stw r0, 0xc(r1)
@@ -615,7 +615,7 @@ asm void fn_801C1E0C(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     lwz r3, 0x44(r31)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B340(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -645,7 +645,7 @@ asm void fn_801C1E0C(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x44(r31)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B340(r0)
     mr r8, r3
     lfs f2, lbl_8036B338(r0)
@@ -682,7 +682,7 @@ asm void fn_801C2084(...) {
     lwz r4, lbl_80367110(r0)
     clrlwi. r0, r4, 31
     beq L801C20B8
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801C223C
     L801C20B8:
     rlwinm. r0, r4, 0, 30, 30
@@ -786,7 +786,7 @@ asm void fn_801C2084(...) {
     cmpw r3, r0
     blt L801C223C
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L801C223C:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -805,7 +805,7 @@ asm void fn_801C2250(...) {
     li r0, 0x0
     stb r0, 0x31(r3)
     sth r0, 0x34(r3)
-    bl fn_8000C188
+    bl ProcClearCallback
     L801C2274:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -826,7 +826,7 @@ asm void fn_801C2284(...) {
     mr r26, r3
     lwz r30, lbl_803674F4(r0)
     lwz r3, 0x44(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B340(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -1050,7 +1050,7 @@ asm void fn_801C2284(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x44(r26)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B340(r0)
     mr r8, r3
     lfs f2, lbl_8036B338(r0)
@@ -1269,7 +1269,7 @@ asm void fn_801C2284(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x44(r26)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B340(r0)
     mr r8, r3
     lfs f2, lbl_8036B338(r0)
@@ -1312,7 +1312,7 @@ asm void fn_801C29E8(...) {
     li r3, 0x160
     addi r4, r4, 0x3f1
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x30(r31)
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1675,7 +1675,7 @@ asm void fn_801C2AD0(...) {
     addi r3, r3, 0x3f2
     bl StartSoundEffect
     mr r3, r27
-    bl fn_8000C188
+    bl ProcClearCallback
     b L801C32B0
     L801C2F68:
     rlwinm. r0, r31, 0, 21, 21
@@ -1932,7 +1932,7 @@ asm void fn_801C32D4(...) {
     beq L801C3318
     bl fn_80162054
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L801C3318:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -2056,7 +2056,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x42b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x3c
     bl strcat
@@ -2068,7 +2068,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x43d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x3c
     bl strcat
@@ -2080,7 +2080,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x44d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x3c
     bl strcat
@@ -2092,7 +2092,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x45c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x3c
     bl strcat
@@ -2104,7 +2104,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x42b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0xbc
     bl strcat
@@ -2116,7 +2116,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x43d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0xbc
     bl strcat
@@ -2128,7 +2128,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x465
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0xbc
     bl strcat
@@ -2140,7 +2140,7 @@ asm void fn_801C332C(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x45c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0xbc
     bl strcat
@@ -2341,7 +2341,7 @@ asm void fn_801C36E8(...) {
     lis r3, lbl_8027D030@ha
     addi r3, r3, lbl_8027D030@l
     addi r3, r3, 0x46e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B388(r0)
     mr r8, r3
     lfs f2, lbl_8036B374(r0)
@@ -2691,7 +2691,7 @@ asm void fn_801C36E8(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     addi r3, r1, 0x28
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r28, 0x24
     lfs f1, lbl_8036B388(r0)
     mr r8, r3
@@ -2809,7 +2809,7 @@ asm void fn_801C36E8(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     addi r3, r1, 0x28
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r29, 0x24
     lfs f1, lbl_8036B388(r0)
     mr r8, r3
@@ -3042,7 +3042,7 @@ asm void fn_801C43C8(...) {
     extsh. r0, r31
     ble L801C440C
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L801C440C:
     lwz r0, 0x14(r1)
     mr r3, r30

@@ -5,7 +5,7 @@ extern void CARDReadAsync(...);
 extern void CARDUnmount(...);
 extern void OSGetTick(...);
 extern void fn_800056CC(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void DestroyProcInstance(...);
 extern void fn_800EB80C(...);
 extern void memset(...);
@@ -26,7 +26,7 @@ asm void fn_800EA57C(...) {
     cmpwi r0, 0x0
     bge LEA5C8
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80320C20@ha
     li r0, 0x0
     addi r3, r3, lbl_80320C20@l
@@ -105,7 +105,7 @@ asm void fn_800EA694(...) {
     cmpwi r0, 0x0
     bge LEA6E4
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80320C20@ha
     li r0, 0x0
     addi r3, r3, lbl_80320C20@l
@@ -167,7 +167,7 @@ asm void fn_800EA694(...) {
     bge LEA7B8
     mr r3, r30
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r0, 0x0
     stb r0, -0x5fe6(r29)
     LEA7B8:

@@ -18,7 +18,7 @@ extern double lbl_80368D80;
 extern float lbl_80368D88;
 extern float lbl_80368D8C;
 
-asm void fn_80022FD8(...) {
+asm void SetActiveMapGrid(...) {
     nofralloc
     cmpwi r4, 0x6
     beq L22FFC

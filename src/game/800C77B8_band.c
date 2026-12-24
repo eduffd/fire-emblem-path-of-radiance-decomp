@@ -1,10 +1,10 @@
 extern unsigned char fn_8005BA10(void* arg0);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern char lbl_8028D788[0x1c];
 
 void fn_800C77B8(void* arg0) {
     if (fn_8005BA10(*(void**)(lbl_8028D788 + 4))) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 

@@ -1,7 +1,7 @@
 
 extern void __register_global_object(...);
 extern void fn_80019E24(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001D5F4(...);
 extern void fn_8001D818(...);
@@ -21,9 +21,9 @@ asm void fn_8010FA2C(...) {
     bne L0FA70
     la r3, lbl_803679E4
     bl fn_8001C76C
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     lis r5, lbl_8032BDDC@ha
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     addi r5, r5, lbl_8032BDDC@l
     bl __register_global_object
     li r0, 0x1

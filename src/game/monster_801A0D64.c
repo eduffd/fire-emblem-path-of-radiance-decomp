@@ -1,6 +1,6 @@
 
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void GetEventProcInstance(...);
 extern void fn_80127C48(...);
 extern void fn_80184750(...);
@@ -66,7 +66,7 @@ asm void fn_801A0D64(...) {
     lis r5, lbl_80296FA8@ha
     mr r4, r3
     addi r3, r5, lbl_80296FA8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r6, r3
     LA0E28:
     xoris r3, r30, 0x8000

@@ -1,6 +1,6 @@
 /* Band of game/monster_8017762C.s: .text 0x80179D70-0x80179DEC. */
 
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 extern unsigned char lbl_8029518C[];
 extern unsigned char lbl_802951B8[];
@@ -28,7 +28,7 @@ void* fn_80179D70(W* arg0, short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

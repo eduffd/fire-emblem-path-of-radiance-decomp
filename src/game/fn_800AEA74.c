@@ -23,7 +23,7 @@ extern void Prim2DSetTextureObject(int arg0, int arg1);
 extern void Prim2DSetAlphaScale(unsigned char arg0);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DAddPrimitive(int arg0);
-extern void fn_80007870(float arg0);
+extern void Prim2DSetZ(float arg0);
 extern void Prim2DSetQuadRect(float arg0, float arg1, float arg2, float arg3);
 extern void Prim2DCompleteQuad(void);
 extern void fn_800072B0(void* arg0, void* arg1, void* arg2, void* arg3);
@@ -55,7 +55,7 @@ void fn_800AEA74(void* arg0) {
     Prim2DSetAlphaScale((unsigned char)v);
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(3);
-    fn_80007870(lbl_80369C94);
+    Prim2DSetZ(lbl_80369C94);
     Prim2DSetQuadRect(lbl_80369C7C, lbl_80369C98, lbl_80369C9C, lbl_80369CA0);
     Prim2DCompleteQuad();
     d = lbl_80369C6C;
@@ -65,7 +65,7 @@ void fn_800AEA74(void* arg0) {
     fn_800072B0(&a, &b, &c, &d);
     Prim2DIncrementPrimCount();
     Prim2DAddPrimitive(3);
-    fn_80007870(lbl_80369C94);
+    Prim2DSetZ(lbl_80369C94);
     Prim2DSetQuadRect(lbl_80369C7C, lbl_80369CA4, lbl_80369C9C, lbl_80369CA0);
     Prim2DCompleteQuad();
     h = lbl_8036C494;

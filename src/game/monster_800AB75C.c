@@ -1,11 +1,11 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void fn_8001C4FC(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
 extern void fn_800ABA3C(...);
 extern void fn_800AC0C0(...);
@@ -217,7 +217,7 @@ asm void fn_800AB75C(...) {
     LAba1c:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     mtlr r0
@@ -290,16 +290,16 @@ asm void fn_800ABA3C(...) {
     blt LAbafc
     mr r3, r26
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r25
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r24
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x68
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x48
     bl fn_8001C76C
     addi r22, r1, 0x50
@@ -361,16 +361,16 @@ asm void fn_800ABA3C(...) {
     blt LAbc04
     mr r3, r26
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r23
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r22
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x48
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x28
     bl fn_8001C76C
     addi r26, r1, 0x30
@@ -432,16 +432,16 @@ asm void fn_800ABA3C(...) {
     blt LAbd0c
     mr r3, r24
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r25
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r26
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x8
     bl fn_8001C76C
     addi r26, r1, 0x10
@@ -502,16 +502,16 @@ asm void fn_800ABA3C(...) {
     blt LAbe10
     mr r3, r24
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r25
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r26
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lmw r21, 0x94(r1)
     lwz r0, 0xc4(r1)
     mtlr r0
@@ -563,7 +563,7 @@ asm void fn_800ABE74(...) {
     cmplwi r0, 0x0
     beq LAbf48
     addi r3, r3, 0x4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -587,7 +587,7 @@ asm void fn_800ABE74(...) {
     addi r3, r3, 0xe7
     slwi r31, r4, 4
     slwi r29, r0, 7
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_80312ACC@ha
     mr r5, r3
     addi r0, r4, lbl_80312ACC@l
@@ -601,7 +601,7 @@ asm void fn_800ABE74(...) {
     b LAc0a4
     LAbfa4:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lis r3, lbl_8026E858@ha
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
@@ -617,7 +617,7 @@ asm void fn_800ABE74(...) {
     stb r0, 0x3c(r30)
     lbz r0, 0x3f(r30)
     stb r0, 0x3d(r30)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8026E858@ha
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
@@ -1089,7 +1089,7 @@ asm void fn_800AC5DC(...) {
     cmplwi r0, 0x0
     beq LAc6b0
     addi r3, r3, 0x4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1113,7 +1113,7 @@ asm void fn_800AC5DC(...) {
     addi r3, r3, 0xe7
     slwi r31, r4, 4
     slwi r29, r0, 7
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_80312ACC@ha
     mr r5, r3
     addi r0, r4, lbl_80312ACC@l
@@ -1128,7 +1128,7 @@ asm void fn_800AC5DC(...) {
     LAc70c:
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8026E858@ha
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l
@@ -1140,7 +1140,7 @@ asm void fn_800AC5DC(...) {
     beq LAc75c
     mr r3, r30
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8026E858@ha
     li r4, 0x64
     addi r3, r3, lbl_8026E858@l

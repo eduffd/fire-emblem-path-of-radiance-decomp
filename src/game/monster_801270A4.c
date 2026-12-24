@@ -2,7 +2,7 @@
    game/monster_80126F58.s: the class-name resolver - zero the phase
    global lbl_80367A68, look up four pool names (E_BMapPlph at +0x467,
    E_CP_PhaseMain at +0x15b, E_BMapMain at +0x479, GameController at
-   +0x484 of the lbl_80275048 string pool) through fn_8000BCA4 until one
+   +0x484 of the lbl_80275048 string pool) through FindProcInstanceByName until one
    returns nonzero, dispatch fn_80127150 on the winner through
    fn_8000B950 (which may set the global), and return the global if the
    callback set it, else the found object.
@@ -22,7 +22,7 @@
      cmplwi where an int decl emits cmpwi; the ternary return g ? g : p
      emits the DOL's tail polarity (beq over a b onto an out-of-line
      mr r3,r31 block). */
-extern unsigned int fn_8000BCA4(char *);
+extern unsigned int FindProcInstanceByName(char *);
 extern void fn_8000B950(void *, void *);
 extern void fn_80127150(void *);
 extern unsigned char lbl_80275048[];
@@ -32,16 +32,16 @@ void *fn_801270A4(void) {
     void *p;
 
     lbl_80367A68 = 0;
-    p = (void *)fn_8000BCA4((char *)((int)lbl_80275048 + 0x467));
+    p = (void *)FindProcInstanceByName((char *)((int)lbl_80275048 + 0x467));
     if (p)
         goto out;
-    p = (void *)fn_8000BCA4((char *)((int)lbl_80275048 + 0x15b));
+    p = (void *)FindProcInstanceByName((char *)((int)lbl_80275048 + 0x15b));
     if (p)
         goto out;
-    p = (void *)fn_8000BCA4((char *)((int)lbl_80275048 + 0x479));
+    p = (void *)FindProcInstanceByName((char *)((int)lbl_80275048 + 0x479));
     if (p)
         goto out;
-    p = (void *)fn_8000BCA4((char *)((int)lbl_80275048 + 0x484));
+    p = (void *)FindProcInstanceByName((char *)((int)lbl_80275048 + 0x484));
 out:
     fn_8000B950(p, fn_80127150);
     return lbl_80367A68 ? lbl_80367A68 : p;

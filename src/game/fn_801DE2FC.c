@@ -3,11 +3,11 @@
    monster_801D8E18.s keeps .text 0x801D8E18-0x801DE2FC. */
 
 extern int fn_8005BB2C(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 
 void fn_801DE2FC(void* arg0)
 {
     if (fn_8005BB2C(arg0) & 0xFF) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }

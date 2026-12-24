@@ -4,7 +4,7 @@ extern char lbl_80270350[];
 extern char lbl_80366E40;
 extern char lbl_80366E41;
 extern int fprintf(void* arg0, const char* arg1, ...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void memcmp(...);
@@ -12,7 +12,7 @@ extern void memcpy(...);
 extern void memmove(...);
 extern void memset(...);
 
-asm void fn_800C9400(...) {
+asm void CompareStringRange(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -190,7 +190,7 @@ asm void fn_800C94F8(...) {
     lwz r3, 0x8(r25)
     cmplwi r3, 0x0
     beq Lc9680
-    bl fn_800C428C
+    bl OperatorDelete
     Lc9680:
     stw r24, 0x8(r25)
     stw r31, 0x4(r25)

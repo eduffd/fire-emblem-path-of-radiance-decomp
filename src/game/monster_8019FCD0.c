@@ -1,6 +1,6 @@
 
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80013864(...);
 extern void fn_80016180(...);
 extern void fn_800177E0(...);
@@ -21,7 +21,7 @@ extern void fn_8004E9D8(...);
 extern void fn_80050C90(...);
 extern void fn_800590D8(...);
 extern void GetEventProcInstance(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80127C48(...);
 extern void fn_8014C798(...);
 extern void fn_8014C7C0(...);
@@ -491,7 +491,7 @@ asm void fn_801A0298(...) {
     lis r5, lbl_80296F90@ha
     mr r4, r3
     addi r3, r5, lbl_80296F90@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r6, 0x1
     lis r4, lbl_80330708@ha
     stb r6, 0x30(r3)
@@ -623,7 +623,7 @@ asm void fn_801A0434(...) {
     beq LA04AC
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LA04E4
     LA04AC:
@@ -631,7 +631,7 @@ asm void fn_801A0434(...) {
     bne LA04C8
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA04E4
     LA04C8:
@@ -670,7 +670,7 @@ asm void fn_801A0434(...) {
     beq LA0550
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA0550
     li r3, 0x0
@@ -680,7 +680,7 @@ asm void fn_801A0434(...) {
     bne LA0574
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LA0574
     li r3, 0x0
@@ -701,7 +701,7 @@ asm void fn_801A0434(...) {
     lis r5, lbl_80296FA8@ha
     mr r4, r3
     addi r3, r5, lbl_80296FA8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     LA05AC:
     lis r5, fn_801A06CC@ha
     mr r4, r31
@@ -756,7 +756,7 @@ asm void fn_801A05F4(...) {
     beq LA0670
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA0670
     li r3, 0x0
@@ -766,7 +766,7 @@ asm void fn_801A05F4(...) {
     bne LA0694
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LA0694
     li r3, 0x0

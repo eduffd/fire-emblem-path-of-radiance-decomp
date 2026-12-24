@@ -8,7 +8,7 @@ extern void fn_801A601C(void*, void*, void*, int);
 extern void AppendAnimField(char*, int, signed char);
 extern void fn_801A8268(void*);
 extern void fn_801A8010(void*);
-extern int fn_8003B2D0(char*);
+extern int CalculateMaxHp(char*);
 extern int fn_800AA76C(int, int, int);
 extern void fn_800381EC(char*, int);
 extern int fn_8003D094(char*);
@@ -39,7 +39,7 @@ void fn_801A47B0(char* p, int arg1, char arg2) {
     AppendAnimField(p + 0x8a0, 0x54, 0);
     fn_801A8268(p);
     u = *(unsigned char*)(p + 0x1a8);
-    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p), arg2);
+    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)CalculateMaxHp(p), arg2);
     fn_800381EC(p, arg2 + *(signed char*)(p + 0x1a8));
     AppendAnimField(p + 0x8a0, 0x20, 0);
     AppendAnimField(p + 0x8a0, 9, arg2);
@@ -92,7 +92,7 @@ void fn_801A4A88(char* p, char arg2) {
     int u;
 
     u = *(unsigned char*)(p + 0x1a8);
-    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p), arg2);
+    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)CalculateMaxHp(p), arg2);
     fn_800381EC(p, arg2 + *(signed char*)(p + 0x1a8));
     AppendAnimField(p + 0x8a0, 0x20, 0);
     AppendAnimField(p + 0x8a0, 9, arg2);
@@ -112,7 +112,7 @@ void fn_801A4B40(char* p, char arg2) {
     int u;
 
     u = *(unsigned char*)(p + 0x488);
-    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)fn_8003B2D0(p + 0x2e0), arg2);
+    arg2 = (signed char)fn_800AA76C((signed char)u, (signed char)CalculateMaxHp(p + 0x2e0), arg2);
     fn_800381EC(p + 0x2e0, arg2 + *(signed char*)(p + 0x488));
     AppendAnimField(p + 0x8a0, 0x20, 0);
     AppendAnimField(p + 0x8a0, 0x15, arg2);
@@ -143,7 +143,7 @@ void fn_801A4BE0(char* p) {
     }
 }
 
-extern int fn_80105BC0(void*, int);
+extern int HasSkill(void*, int);
 extern void fn_801A64F8(char*, char*, char*);
 extern unsigned char lbl_80330708[0x578];
 
@@ -154,7 +154,7 @@ void fn_801A4C8C(char* p) {
         AppendAnimField(p + 0x8a0, 0x17, 0);
         return;
     }
-    if ((unsigned char)fn_80105BC0(p + 0x49c, 0x29) != 0) {
+    if ((unsigned char)HasSkill(p + 0x49c, 0x29) != 0) {
         *(unsigned char*)(p + 0xca4) = 1;
         AppendAnimField(p + 0x8a0, 0x21, 0);
         fn_801A64F8(p, p + 0x2e0, p);

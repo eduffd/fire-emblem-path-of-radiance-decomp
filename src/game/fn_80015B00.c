@@ -10,7 +10,7 @@ typedef struct Ctx {
     unsigned int field060;
 } Ctx;
 extern Entry lbl_802B14E4[0x9F];
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 extern int fn_8004F128(void*);
 extern void fn_8004F5EC(void*, int);
 void fn_80015B00(Ctx* arg) {
@@ -20,7 +20,7 @@ void fn_80015B00(Ctx* arg) {
     int j;
     int i;
     arg->field060 = 0;
-    fn_80015320(3, buffer);
+    BuildPhaseForceMask(3, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
@@ -33,7 +33,7 @@ void fn_80015B00(Ctx* arg) {
             }
         }
     }
-    fn_80015320(5, buffer2);
+    BuildPhaseForceMask(5, buffer2);
     for (j = 1; j <= 0x9F; j++) {
         unsigned char idx = j;
         entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

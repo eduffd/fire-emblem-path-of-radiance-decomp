@@ -3,8 +3,8 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
 extern void DrawText(...);
 extern void fn_801090C0(...);
 extern void fn_80109180(...);
@@ -42,7 +42,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -67,7 +67,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -92,7 +92,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -117,7 +117,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -140,7 +140,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -163,7 +163,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -186,7 +186,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -209,7 +209,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -232,7 +232,7 @@ asm void fn_801271B0(...) {
     lis r3, lbl_802904E0@ha
     mr r4, r31
     addi r3, r3, lbl_802904E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r29, r3
     addi r3, r4, lbl_80275048@l
@@ -267,7 +267,7 @@ asm void fn_801271B0(...) {
     cmplwi r0, 0x160
     bne L80127578
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L80127578:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

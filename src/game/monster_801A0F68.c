@@ -1,6 +1,6 @@
 
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8002297C(...);
 extern void fn_8003816C(...);
 extern void fn_8004FE98(...);
@@ -211,7 +211,7 @@ asm void fn_801A1198(...) {
     lis r5, lbl_80296FA8@ha
     mr r4, r3
     addi r3, r5, lbl_80296FA8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r6, r3
     La1440:
     mr r3, r31

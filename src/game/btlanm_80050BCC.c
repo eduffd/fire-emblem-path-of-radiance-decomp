@@ -1,7 +1,7 @@
 
 extern void DCFlushRange(...);
 extern void GXGetTexBufferSize(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_800162B8(...);
 extern void fn_80023430(...);
 extern void fn_80040824(...);
@@ -21,7 +21,7 @@ extern void fn_80067708(...);
 extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
 extern void fn_800C426C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_800C42AC(...);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
@@ -31,7 +31,7 @@ extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_8022C414(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026AA98[];
@@ -264,7 +264,7 @@ asm void fn_80050E80(...) {
     stw r0, 0x4(r31)
     L50F34:
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L50F3C:
     li r0, 0x0
     lwz r3, lbl_803672B0(r0)
@@ -485,7 +485,7 @@ asm void fn_80050F64(...) {
     blt L51110
     addi r4, r1, 0x8
     li r3, 0x5
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r0, 0x9f
     li r6, 0x1
     mtctr r0
@@ -599,7 +599,7 @@ asm void fn_80051328(...) {
     addi r4, r1, 0x20
     addi r3, r1, 0xa4
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     L5141C:
     addi r3, r1, 0x74
     addi r4, r1, 0x14

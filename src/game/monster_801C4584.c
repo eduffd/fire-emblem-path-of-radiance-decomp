@@ -1,7 +1,7 @@
 
 extern void DCFlushRange(...);
 extern void fn_800056A0(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8000CD60(...);
 extern void GetBMap(...);
 extern void LinearInterpolate(...);
@@ -18,7 +18,7 @@ extern void fn_8006140C(...);
 extern void fn_80061824(...);
 extern void fn_80061870(...);
 extern void fn_800C426C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_800C42AC(...);
 extern void HeapAlloc(...);
 extern void fn_801C7BF8(...);
@@ -1826,7 +1826,7 @@ asm void fn_801C6008(...) {
     mr r31, r3
     addi r3, r4, lbl_80298224@l
     li r4, 0x4
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r31, 0x30(r3)
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1864,7 +1864,7 @@ asm void fn_801C6044(...) {
     stw r0, 0x4(r31)
     Lc60a0:
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     Lc60a8:
     li r0, 0x0
     stw r0, 0x44(r30)

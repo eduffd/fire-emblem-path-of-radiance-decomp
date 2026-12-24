@@ -17,7 +17,7 @@ typedef struct S297C0 {
 extern unsigned char lbl_80284C98[];
 extern unsigned char lbl_802842A4[];
 extern void HeapFree(void* arg);
-extern void fn_800C428C(void* arg);
+extern void OperatorDelete(void* arg);
 
 void fn_80029730(void) {
     fn_800F214C();
@@ -46,7 +46,7 @@ void* fn_800297C0(void* arg0, signed short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

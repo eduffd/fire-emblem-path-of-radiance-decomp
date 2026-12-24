@@ -1,6 +1,6 @@
 
 extern unsigned int OSGetEuRgb60Mode(void);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void HeapAlloc(...);
 extern void fn_8013CE10(...);
 extern void fn_8013CE7C(...);
@@ -98,7 +98,7 @@ asm void fn_802013C0(...) {
     addi r0, r5, 0xa3
     li r5, 0x0
     stw r0, 0x20(r30)
-    bl fn_80024398
+    bl BuildMenuItems
     mr r31, r3
     bl OSGetEuRgb60Mode
     cntlzw r0, r3

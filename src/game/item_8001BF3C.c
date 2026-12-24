@@ -1,5 +1,5 @@
 
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80019E24(...);
 extern void fn_800C2ACC(...);
 extern void fn_800C2BA8(...);
@@ -9,7 +9,7 @@ extern void fn_800C30CC(...);
 extern void fn_800C30DC(...);
 extern void fn_800C3220(...);
 extern void fn_800C3260(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_8017A574(...);
 extern void fn_8017A5C4(...);
 extern void fn_8017A9B0(...);
@@ -494,7 +494,7 @@ asm void fn_8001C4FC(...) {
     blr
 }
 
-asm void fn_8001C5F8(...) {
+asm void DestroyItemFlags(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -527,7 +527,7 @@ asm void fn_8001C5F8(...) {
     extsh. r0, r31
     ble L1C674
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L1C674:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -661,7 +661,7 @@ asm void fn_8001C7F0(...) {
     L1C83C:
     lis r3, lbl_802CA4FC@ha
     addi r3, r3, lbl_802CA4FC@l
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L1C854
     li r3, 0x0
@@ -701,7 +701,7 @@ asm void fn_8001C878(...) {
     L1C8C4:
     lis r3, lbl_802CA4FC@ha
     addi r3, r3, lbl_802CA4FC@l
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L1C8DC
     li r3, 0x0
@@ -750,7 +750,7 @@ asm void fn_8001C914(...) {
     L1C968:
     lis r3, lbl_802CA4FC@ha
     addi r3, r3, lbl_802CA4FC@l
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L1C980
     li r3, 0x0
@@ -797,7 +797,7 @@ asm void fn_8001C9BC(...) {
     L1CA04:
     lis r3, lbl_802CA4FC@ha
     addi r3, r3, lbl_802CA4FC@l
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L1CA1C
     li r3, 0x0
@@ -906,7 +906,7 @@ asm void fn_8001CA2C(...) {
     blr
 }
 
-asm void fn_8001CB64(...) {
+asm void GetItemFlags(...) {
     nofralloc
     lbz r0, lbl_80367220(r0)
     extsb. r0, r0

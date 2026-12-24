@@ -1,14 +1,14 @@
 
 extern void fn_800639B4(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_800C8D58(...);
 extern void fn_800C8EFC(...);
 extern void GetStringData(...);
 extern void fn_800C94F8(...);
 extern void CopyStringRange(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CA7F4(...);
 extern void ConcatString(...);
@@ -358,7 +358,7 @@ asm void fn_800DC9E0(...) {
     mr r4, r3
     addi r3, r1, 0x74
     addi r5, r1, 0x2c
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r27
     mr r4, r24
     lwz r12, 0x40(r27)
@@ -372,7 +372,7 @@ asm void fn_800DC9E0(...) {
     bctrl
     addi r3, r1, 0x74
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r25, r25, 0x10
     LDca84:
     addi r29, r29, 0x1
@@ -468,7 +468,7 @@ asm void fn_800DC9E0(...) {
     add r24, r5, r6
     addi r5, r1, 0x28
     subf r25, r6, r0
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r30
     addi r4, r1, 0x48
     bl fn_800E7FB4
@@ -476,7 +476,7 @@ asm void fn_800DC9E0(...) {
     addi r3, r1, 0x48
     mr r29, r0
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lbz r0, 0x9c(r27)
     cmplwi r0, 0x0
     beq LDcc5c
@@ -561,14 +561,14 @@ asm void fn_800DC9E0(...) {
     addi r4, r4, lbl_80271730@l
     addi r5, r1, 0x24
     addi r4, r4, 0x7
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r30
     addi r4, r1, 0x3c
     bl fn_800E7FB4
     mr r24, r3
     addi r3, r1, 0x3c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     li r6, 0xff
     li r0, 0x0
     stw r6, 0x8(r1)
@@ -596,14 +596,14 @@ asm void fn_800DC9E0(...) {
     addi r3, r1, 0x30
     addi r4, r4, 0x12
     addi r5, r1, 0x20
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r30
     addi r4, r1, 0x30
     bl fn_800E7FB4
     mr r24, r3
     addi r3, r1, 0x30
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     li r6, 0xff
     li r0, 0x0
     stw r6, 0x8(r1)
@@ -1074,14 +1074,14 @@ asm void fn_800DD3E8(...) {
     mr r4, r30
     addi r3, r1, 0xc
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     addi r4, r1, 0xc
     li r5, 0x0
     bl fn_800DC518
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LDd4bc:
     mr r3, r29
     bl fn_800C8EFC
@@ -1242,7 +1242,7 @@ asm void fn_800DD598(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq LDd708
-    bl fn_800C428C
+    bl OperatorDelete
     LDd708:
     addi r31, r31, 0xc
     LDd70c:
@@ -1297,7 +1297,7 @@ asm void fn_800DD598(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq LDd7c0
-    bl fn_800C428C
+    bl OperatorDelete
     LDd7c0:
     cmplw r31, r27
     bgt LDd7a8
@@ -1306,7 +1306,7 @@ asm void fn_800DD598(...) {
     lwz r3, 0x8(r28)
     cmplwi r3, 0x0
     beq LDd7ec
-    bl fn_800C428C
+    bl OperatorDelete
     li r0, 0x0
     stw r0, 0x8(r28)
     stw r0, 0x0(r28)
@@ -1502,7 +1502,7 @@ asm void fn_800DD948(...) {
     lwz r3, 0x8(r3)
     cmplwi r3, 0x0
     beq LDda8c
-    bl fn_800C428C
+    bl OperatorDelete
     LDda8c:
     mr r3, r30
     lmw r25, 0x14(r1)
@@ -1560,7 +1560,7 @@ asm void fn_800DDAE0(...) {
     bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x14
     bl GetStringData
     mr r4, r30
@@ -1573,7 +1573,7 @@ asm void fn_800DDAE0(...) {
     stw r3, 0xc(r31)
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     lwz r30, 0x28(r1)
@@ -1605,7 +1605,7 @@ asm void fn_800DDB94(...) {
     mr r31, r3
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x24(r1)
     mr r3, r31
     lwz r31, 0x1c(r1)

@@ -1,7 +1,7 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_80176888(...);
 extern void fn_801E3620(...);
 extern unsigned char lbl_80277BC0[];
@@ -87,7 +87,7 @@ asm void fn_8016ACA8(...) {
     bl FindProcInstance
     stw r31, 0x50(r3)
     li r4, 0xb
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x4
     L6AD8C:
     psq_l f31, 0x28(r1), 0, 0
@@ -108,7 +108,7 @@ asm void fn_8016ADAC(...) {
     addi r3, r3, lbl_80277BC0@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x1e2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

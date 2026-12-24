@@ -1,12 +1,12 @@
 
 extern void fn_8005C7E8(...);
 extern void fn_8005C82C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void fn_800C992C(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800CA728(...);
 extern void fn_800D5C88(...);
 extern void fn_800D6374(...);
@@ -56,7 +56,7 @@ asm void fn_800D58C0(...) {
     stw r31, 0x1c(r1)
     mr r31, r3
     addi r3, r1, 0xc
-    bl fn_800C9ABC
+    bl ConstructString
     lis r3, lbl_802704F8@ha
     addi r3, r3, lbl_802704F8@l
     addi r3, r3, 0x66b
@@ -74,7 +74,7 @@ asm void fn_800D58C0(...) {
     stw r3, 0x0(r31)
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     mtlr r0
@@ -301,17 +301,17 @@ asm void fn_800D59CC(...) {
     cmplwi r0, 0x0
     beq LD5c48
     mr r3, r0
-    bl fn_800C428C
+    bl OperatorDelete
     LD5c48:
     lwz r3, 0x54(r1)
     cmplwi r3, 0x0
     beq LD5c58
-    bl fn_800C428C
+    bl OperatorDelete
     LD5c58:
     lwz r3, 0x48(r1)
     cmplwi r3, 0x0
     beq LD5c68
-    bl fn_800C428C
+    bl OperatorDelete
     LD5c68:
     mr r3, r23
     b LD5c74
@@ -340,19 +340,19 @@ asm void fn_800D5C88(...) {
     lwz r3, 0x14(r30)
     cmplwi r3, 0x0
     beq LD5cc0
-    bl fn_800C428C
+    bl OperatorDelete
     LD5cc0:
     cmplwi r30, 0x0
     beq LD5cd8
     lwz r3, 0x8(r30)
     cmplwi r3, 0x0
     beq LD5cd8
-    bl fn_800C428C
+    bl OperatorDelete
     LD5cd8:
     extsh. r0, r31
     ble LD5ce8
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     LD5ce8:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -791,7 +791,7 @@ asm void fn_800D5DB0(...) {
     lwz r3, 0x10(r1)
     cmplwi r3, 0x0
     beq LD6300
-    bl fn_800C428C
+    bl OperatorDelete
     LD6300:
     lmw r26, 0x18(r1)
     lwz r0, 0x34(r1)
@@ -814,12 +814,12 @@ asm void fn_800D6314(...) {
     lwz r3, 0x8(r30)
     cmplwi r3, 0x0
     beq LD6348
-    bl fn_800C428C
+    bl OperatorDelete
     LD6348:
     extsh. r0, r31
     ble LD6358
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     LD6358:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -901,7 +901,7 @@ asm void fn_800D6374(...) {
     mr r3, r31
     bl fn_800D6810
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     LD6474:
     lwz r27, 0x4(r29)
     cmplwi r27, 0x0
@@ -964,7 +964,7 @@ asm void fn_800D6374(...) {
     mr r3, r31
     bl fn_800D6810
     mr r3, r27
-    bl fn_800C428C
+    bl OperatorDelete
     LD6554:
     mr r3, r31
     bl fn_800D67E8
@@ -972,15 +972,15 @@ asm void fn_800D6374(...) {
     beq LD657c
     addi r3, r29, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r29, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LD657c:
     addi r3, r31, 0x4
     bl fn_800D67E4
     mr r3, r29
-    bl fn_800C428C
+    bl OperatorDelete
     LD658c:
     lwz r27, 0x4(r30)
     cmplwi r27, 0x0
@@ -1046,7 +1046,7 @@ asm void fn_800D6374(...) {
     mr r3, r31
     bl fn_800D6810
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     LD6678:
     lwz r28, 0x4(r27)
     cmplwi r28, 0x0
@@ -1109,7 +1109,7 @@ asm void fn_800D6374(...) {
     mr r3, r31
     bl fn_800D6810
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     LD6758:
     mr r3, r31
     bl fn_800D67E8
@@ -1117,15 +1117,15 @@ asm void fn_800D6374(...) {
     beq LD6780
     addi r3, r27, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r27, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LD6780:
     addi r3, r31, 0x4
     bl fn_800D67E4
     mr r3, r27
-    bl fn_800C428C
+    bl OperatorDelete
     LD6790:
     addic. r0, r30, 0xc
     beq LD67c8
@@ -1134,17 +1134,17 @@ asm void fn_800D6374(...) {
     lwz r3, 0x20(r30)
     cmplwi r3, 0x0
     beq LD67b0
-    bl fn_800C428C
+    bl OperatorDelete
     LD67b0:
     addic. r0, r30, 0xc
     beq LD67c8
     lwz r3, 0x14(r30)
     cmplwi r3, 0x0
     beq LD67c8
-    bl fn_800C428C
+    bl OperatorDelete
     LD67c8:
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     lmw r27, 0xc(r1)
     lwz r0, 0x24(r1)
     mtlr r0

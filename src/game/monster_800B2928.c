@@ -5,7 +5,7 @@ extern void fn_800B49D0(...);
 extern void fn_800B4A14(...);
 extern void fn_800B4A84(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 
 extern unsigned char lbl_8026EB70[];
 extern unsigned char lbl_80317338[];
@@ -58,7 +58,7 @@ asm void fn_800B2928(...) {
     addi r4, r3, lbl_8026EB70@l
     mr r3, r28
     addi r4, r4, 0x2e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r27, r3
     bne Lb29e4
     li r27, 0x0
@@ -100,7 +100,7 @@ asm void fn_800B2928(...) {
     addi r4, r29, 0x2e
     li r3, 0x10
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne Lb2a74
     Lb2a70:
@@ -168,7 +168,7 @@ asm void fn_800B2928(...) {
     addi r4, r3, lbl_8026EB70@l
     mr r3, r28
     addi r4, r4, 0x2e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r27, r3
     bne Lb2b64
     li r27, 0x0
@@ -232,7 +232,7 @@ asm void fn_800B2928(...) {
     addi r4, r3, lbl_8026EB70@l
     mr r3, r28
     addi r4, r4, 0x2e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r27, r3
     bne Lb2c4c
     li r27, 0x0

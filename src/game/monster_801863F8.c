@@ -1,9 +1,9 @@
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);
-extern void fn_8000A388(...);
-extern void fn_8000C188(...);
+extern void ForEachProcInstanceByDescriptor(...);
+extern void ProcClearCallback(...);
 extern void fn_8000CA64(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80023430(...);
 extern void fn_80025624(...);
 extern void fn_8004BDA8(...);
@@ -34,7 +34,7 @@ extern void fn_800639B4(...);
 extern void HeapFree(...);
 extern void fn_8014746C(...);
 extern void fn_80147578(...);
-extern void fn_80185078(...);
+extern void DestroyMatchingProcInstance(...);
 extern void fn_8018CFA4(...);
 extern void fn_80230BCC(...);
 extern void strcmp(...);
@@ -74,19 +74,19 @@ asm void fn_801863F8(...) {
     clrlwi. r0, r3, 24
     beq L8662c
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r30
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -286,7 +286,7 @@ asm void fn_80186648(...) {
     fcmpu cr0, f1, f0
     bne L8675c
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     L8675c:
     psq_l f31, 0x38(r1), 0, 0
     lwz r0, 0x44(r1)
@@ -314,19 +314,19 @@ asm void fn_80186780(...) {
     clrlwi. r0, r3, 24
     beq L869b4
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r30
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -501,12 +501,12 @@ asm void fn_801869D0(...) {
     bl fn_8004BDA8
     fmr f31, f1
     lis r3, lbl_80295A78@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x40
-    addi r4, r4, fn_80185078@l
-    bl fn_8000A388
+    addi r4, r4, DestroyMatchingProcInstance@l
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r30)
     lis r0, 0x4330
     stw r0, 0x88(r1)
@@ -550,12 +550,12 @@ asm void fn_801869D0(...) {
     bl fn_8004BDA8
     fmr f31, f1
     lis r3, lbl_80295A78@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x8
-    addi r4, r4, fn_80185078@l
-    bl fn_8000A388
+    addi r4, r4, DestroyMatchingProcInstance@l
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r30)
     lis r0, 0x4330
     stw r0, 0x78(r1)
@@ -603,19 +603,19 @@ asm void fn_80186BC0(...) {
     clrlwi. r0, r3, 24
     beq L86df4
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r30
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -800,7 +800,7 @@ asm void fn_80186E10(...) {
     fcmpu cr0, f1, f0
     bne L86ee8
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     L86ee8:
     psq_l f31, 0x28(r1), 0, 0
     lwz r0, 0x34(r1)
@@ -828,19 +828,19 @@ asm void fn_80186F0C(...) {
     clrlwi. r0, r3, 24
     beq L87140
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r30
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -997,12 +997,12 @@ asm void fn_8018715C(...) {
     bl fn_8004BE18
     fmr f31, f1
     lis r3, lbl_80295A78@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x40
-    addi r4, r4, fn_80185078@l
-    bl fn_8000A388
+    addi r4, r4, DestroyMatchingProcInstance@l
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r30)
     lis r0, 0x4330
     stw r0, 0x78(r1)
@@ -1032,12 +1032,12 @@ asm void fn_8018715C(...) {
     bl fn_8004BE18
     fmr f31, f1
     lis r3, lbl_80295A78@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x8
-    addi r4, r4, fn_80185078@l
-    bl fn_8000A388
+    addi r4, r4, DestroyMatchingProcInstance@l
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r30)
     lis r0, 0x4330
     stw r0, 0x78(r1)
@@ -1122,19 +1122,19 @@ asm void fn_80187344(...) {
     clrlwi. r0, r3, 24
     beq L8757c
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r29, 0xe0(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0xb0
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r29, 0xa8(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x78
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r29
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -1264,19 +1264,19 @@ asm void fn_80187344(...) {
     clrlwi. r0, r3, 24
     beq L8779c
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r29, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r29, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r29
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -1447,18 +1447,18 @@ asm void fn_801877C4(...) {
     bl fn_8004C0F0
     clrlwi. r0, r3, 24
     beq L87998
-    lis r3, fn_80185078@ha
+    lis r3, DestroyMatchingProcInstance@ha
     stw r28, 0xac(r1)
-    addi r4, r3, fn_80185078@l
+    addi r4, r3, DestroyMatchingProcInstance@l
     addi r5, r1, 0x7c
     addi r3, r31, 0x0
-    bl fn_8000A388
-    lis r3, fn_80185078@ha
+    bl ForEachProcInstanceByDescriptor
+    lis r3, DestroyMatchingProcInstance@ha
     stw r28, 0x74(r1)
-    addi r4, r3, fn_80185078@l
+    addi r4, r3, DestroyMatchingProcInstance@l
     addi r5, r1, 0x44
     addi r3, r31, 0x20
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r28
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -1534,20 +1534,20 @@ asm void fn_801877C4(...) {
     bl fn_8004FE90
     L87998:
     lwz r27, 0x34(r30)
-    lis r3, fn_80185078@ha
-    addi r4, r3, fn_80185078@l
+    lis r3, DestroyMatchingProcInstance@ha
+    addi r4, r3, DestroyMatchingProcInstance@l
     mr r28, r30
     stw r27, 0x3c(r1)
     addi r3, r31, 0xc0
     addi r5, r1, 0xc
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     cmplwi r30, 0x0
     bne L879c4
     li r28, 0x3
     L879c4:
     mr r4, r28
     addi r3, r31, 0xc0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r29, r3
     li r0, 0x2
     stw r27, 0x30(r3)
@@ -1565,7 +1565,7 @@ asm void fn_801877C4(...) {
     lbz r0, 0xb(r1)
     stb r5, 0x3a(r29)
     stb r0, 0x3b(r29)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     b L87a9c
     L87a1c:
     lbz r5, 0x3a(r30)
@@ -1658,7 +1658,7 @@ asm void fn_801877C4(...) {
     li r4, 0x8
     bl fn_80025624
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L87ba0
     L87b80:
     lwz r3, 0x30(r30)
@@ -1668,7 +1668,7 @@ asm void fn_801877C4(...) {
     li r3, 0x0
     bl fn_800056A0
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L87ba0:
     psq_l f31, 0x128(r1), 0, 0
     lfd f31, 0x120(r1)
@@ -1700,19 +1700,19 @@ asm void fn_80187BD4(...) {
     clrlwi. r0, r3, 24
     beq L87d54
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r31, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r31, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r31
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -1821,12 +1821,12 @@ asm void fn_80187D70(...) {
     bl fn_8004BE18
     fmr f31, f1
     lis r3, lbl_80295A78@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x40
-    addi r4, r4, fn_80185078@l
-    bl fn_8000A388
+    addi r4, r4, DestroyMatchingProcInstance@l
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r30)
     lis r0, 0x4330
     stw r0, 0x78(r1)
@@ -1889,12 +1889,12 @@ asm void fn_80187D70(...) {
     bl fn_8004BDA8
     fmr f31, f1
     lis r3, lbl_80295A78@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x8
-    addi r4, r4, fn_80185078@l
-    bl fn_8000A388
+    addi r4, r4, DestroyMatchingProcInstance@l
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r30)
     lis r0, 0x4330
     stw r0, 0x88(r1)
@@ -1969,19 +1969,19 @@ asm void fn_80187FBC(...) {
     clrlwi. r0, r3, 24
     beq L881f0
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r30, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r30
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -2191,7 +2191,7 @@ asm void fn_8018820C(...) {
     cmpwi r0, 0x8
     blt L88348
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L88348:
     psq_l f31, 0x48(r1), 0, 0
     lwz r0, 0x54(r1)
@@ -2221,19 +2221,19 @@ asm void fn_80188368(...) {
     clrlwi. r0, r3, 24
     beq L884f4
     lis r3, lbl_80295A00@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r31, 0x70(r1)
     addi r3, r3, lbl_80295A00@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x40
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295A20@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stw r31, 0x38(r1)
     addi r3, r3, lbl_80295A20@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     addi r5, r1, 0x8
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     mr r3, r31
     bl fn_800508C4
     lbz r3, 0x9(r3)
@@ -2816,14 +2816,14 @@ asm void fn_80188B4C(...) {
     lis r3, lbl_80295A78@ha
     lfd f1, lbl_8036ACD8+8(r0)
     stw r4, 0x44(r1)
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     addi r3, r3, lbl_80295A78@l
     addi r5, r1, 0x8
     lfd f0, 0x40(r1)
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     stw r31, 0x38(r1)
     fsubs f31, f0, f1
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lha r3, 0x15c(r31)
     lis r0, 0x4330
     stw r0, 0x48(r1)

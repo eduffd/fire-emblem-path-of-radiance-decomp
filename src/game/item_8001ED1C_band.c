@@ -1,7 +1,7 @@
 /* Three-function band of game/item_8001DDE8.s: .text 0x8001ED1C-0x8001EDB8. */
 
-extern void* fn_8000D354(void*);
-extern void* fn_8000E0E4(void*);
+extern void* FindNamedEntry(void*);
+extern void* ResolveMessageText(void*);
 
 extern unsigned char lbl_80268820[0x4C8];
 
@@ -10,12 +10,12 @@ void* fn_8001ED1C(void* arg) {
     if (p == 0) {
         return &lbl_80268820[0x4be];
     }
-    return fn_8000E0E4(p);
+    return ResolveMessageText(p);
 }
 
 void* fn_8001ED58(void* arg) {
-    if (fn_8000D354(*(void**)((char*)arg + 0x4)) != 0) {
-        return fn_8000E0E4(*(void**)((char*)arg + 0x4));
+    if (FindNamedEntry(*(void**)((char*)arg + 0x4)) != 0) {
+        return ResolveMessageText(*(void**)((char*)arg + 0x4));
     }
     return *(void**)((char*)arg + 0x0);
 }

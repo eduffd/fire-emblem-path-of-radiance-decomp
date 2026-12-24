@@ -1,14 +1,14 @@
 
 
 extern void fn_8000A408(...);
-extern void fn_8000BCA4(...);
-extern void fn_8000C070(...);
+extern void FindProcInstanceByName(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_80024398(...);
+extern void CreateProcInstance(...);
+extern void BuildMenuItems(...);
 extern void fn_8003F670(...);
 extern void fn_8007D064(...);
 extern void fn_800AA208(...);
@@ -66,7 +66,7 @@ asm void fn_80169644(...) {
     lis r3, lbl_80277BC0@ha
     addi r3, r3, lbl_80277BC0@l
     addi r3, r3, 0xbe
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq L69678
     bl fn_8000A408
@@ -144,10 +144,10 @@ asm void fn_80169714(...) {
     lis r3, lbl_80293D50@ha
     mr r4, r31
     addi r3, r3, lbl_80293D50@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r3, r31
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     mr r3, r31
     lwz r31, 0xc(r1)
@@ -179,10 +179,10 @@ asm void fn_8016978C(...) {
     lis r3, lbl_80293D50@ha
     mr r4, r31
     addi r3, r3, lbl_80293D50@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r3, r31
     li r4, 0x10
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     mr r3, r31
     lwz r31, 0xc(r1)
@@ -214,7 +214,7 @@ asm void fn_80169804(...) {
     lis r3, lbl_80293D50@ha
     mr r4, r31
     addi r3, r3, lbl_80293D50@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     mr r3, r31
     lwz r31, 0xc(r1)
@@ -275,7 +275,7 @@ asm void fn_801698EC(...) {
     li r5, 0x0
     stfs f0, 0x18(r3)
     sth r0, 0x1e(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     mr r31, r3
     bl fn_8000C5B8
     stw r31, 0x4c(r30)

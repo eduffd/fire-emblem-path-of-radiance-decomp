@@ -1,16 +1,16 @@
 
 extern void DestroyProcInstances(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8000D8BC(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D2A4(...);
 extern void fn_8001D580(...);
-extern void fn_80024398(...);
-extern void fn_80037BBC(...);
+extern void BuildMenuItems(...);
+extern void GetItemSlot(...);
 extern void fn_8006785C(...);
 extern void fn_800947E0(...);
 extern void fn_800C426C(...);
@@ -21,10 +21,10 @@ extern void fn_8011D79C(...);
 extern void fn_8011D908(...);
 extern void fn_8013BC10(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_8014027C(...);
 extern void fn_80143570(...);
 extern void fn_801436AC(...);
@@ -112,7 +112,7 @@ asm void fn_80194178(...) {
     extrwi. r0, r0, 1, 24
     beq L94278
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x1
     lwz r3, 0x4(r3)
@@ -177,7 +177,7 @@ asm void fn_80194178(...) {
     L94304:
     mr r3, r28
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L94354
     L94314:
     lwz r3, 0x44(r28)
@@ -196,7 +196,7 @@ asm void fn_80194178(...) {
     L94348:
     mr r3, r28
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L94354:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -228,7 +228,7 @@ asm void fn_80194374(...) {
     li r5, 0x0
     sth r6, 0xa(r3)
     stb r0, 0x24(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r6, 0x44(r31)
     mr r3, r31
     li r4, -0x1000
@@ -354,7 +354,7 @@ asm void fn_801943FC(...) {
     addi r3, r3, 0x1a0
     bl StartSoundEffect
     mr r3, r27
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x200
     lwz r3, 0x4(r3)
@@ -381,7 +381,7 @@ asm void fn_801943FC(...) {
     L945ec:
     mr r3, r28
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L94768
     L945fc:
     mr r3, r27
@@ -393,7 +393,7 @@ asm void fn_801943FC(...) {
     lwz r3, 0x14(r3)
     bl fn_8011D79C
     mr r3, r28
-    bl fn_8000C188
+    bl ProcClearCallback
     b L94768
     L94628:
     rlwinm. r0, r27, 0, 20, 20
@@ -469,10 +469,10 @@ asm void fn_801943FC(...) {
     li r6, 0x0
     sth r0, 0x8(r1)
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     mr r3, r28
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027A360@ha
     li r4, 0x64
     addi r3, r3, lbl_8027A360@l
@@ -606,7 +606,7 @@ asm void fn_8019477C(...) {
     L94938:
     mr r3, r29
     mr r4, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r6, 0x44(r29)
     mr r3, r29
     li r4, -0x1000
@@ -672,7 +672,7 @@ asm void fn_80194988(...) {
     L94a1c:
     mr r3, r30
     mr r4, r28
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     mr r4, r3
     cmplwi r0, 0x0
@@ -713,7 +713,7 @@ asm void fn_80194988(...) {
     L94aa8:
     mr r3, r29
     mr r4, r28
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     mr r4, r3
     cmplwi r0, 0x0
@@ -1062,7 +1062,7 @@ asm void fn_80194F54(...) {
     lis r3, lbl_802966D8@ha
     li r4, 0x3
     addi r3, r3, lbl_802966D8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L94f8c:
     mulli r0, r31, 0x3250
     lwz r3, 0x30(r3)

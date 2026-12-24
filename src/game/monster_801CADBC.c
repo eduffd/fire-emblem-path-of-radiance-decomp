@@ -1,5 +1,5 @@
 
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_800DF6DC(...);
 extern void fn_800E7B80(...);
 extern void fn_800E8BB4(...);
@@ -52,7 +52,7 @@ asm void fn_801CADBC(...) {
     bl fn_800E7B80
     addi r3, r1, 0x20
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     Lcae5c:
     lwz r3, 0x6c(r29)
     bl fn_800E8BB4

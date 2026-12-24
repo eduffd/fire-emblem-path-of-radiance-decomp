@@ -6,7 +6,7 @@ extern void fn_80061870(...);
 extern void fn_800639B4(...);
 extern void fn_8007BA4C(...);
 extern void fn_8007DD78(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_801A7218(...);
 extern unsigned char lbl_8026C86C[];
 extern unsigned char lbl_80330708[];
@@ -29,7 +29,7 @@ asm void fn_80088D0C(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     li r3, 0x68
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x30(r31)
     cmplwi r31, 0x0
     lwz r0, 0x34(r31)

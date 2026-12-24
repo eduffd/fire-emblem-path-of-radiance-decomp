@@ -6,7 +6,7 @@ extern void fn_8014DE70(void*);
 extern void DestroyProcInstance(void*);
 extern void fn_800C28A0(void*);
 extern void fn_800C221C(void);
-extern void fn_80024398(void*, int, int);
+extern void BuildMenuItems(void*, int, int);
 
 extern char lbl_8026D8D8[0x1000];
 extern void* lbl_80367240;
@@ -60,7 +60,7 @@ void* fn_800A31C0(void) {
 int fn_800A31D0(void* arg0, int arg1) {
     lbl_80367558 = 0;
     lbl_80367559 = 5;
-    fn_80024398(&lbl_80367564, arg1, 0);
+    BuildMenuItems(&lbl_80367564, arg1, 0);
     return 0;
 }
 

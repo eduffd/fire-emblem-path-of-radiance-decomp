@@ -6,7 +6,7 @@ extern int lbl_80367110;
 extern char lbl_8027AD98[0xCE];
 extern void* FindProcInstance(void*);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern void DestroyProcInstance(void);
 extern void fn_800C1BDC(void);
 extern void fn_80016180(void);
@@ -45,7 +45,7 @@ void fn_801A25C4(void) {
 
 int fn_801A25FC(int param_1) {
     unsigned char* p = FindProcInstance(lbl_80296F90);
-    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, GetEventProcInstance()));
+    p = p != 0 ? p : initbits(CreateProcInstance(lbl_80296F90, GetEventProcInstance()));
     p[0x38] = param_1;
     return 1;
 }
