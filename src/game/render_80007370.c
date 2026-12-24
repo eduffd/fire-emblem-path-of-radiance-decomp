@@ -3,7 +3,7 @@ extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 
-extern int lbl_80367140;
+extern void *lbl_80367140;
 extern float lbl_80368B98;
 extern float lbl_80368B9C;
 
@@ -125,100 +125,73 @@ asm void fn_80007370(...) {
     blr
 }
 
-asm void fn_80007538(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    lfs f1, 0x18(r3)
-    lfs f2, 0x1c(r3)
-    lfs f0, 0x48(r3)
-    stfs f0, 0x18(r3)
-    lfs f0, 0x4c(r3)
-    stfs f0, 0x1c(r3)
-    lfs f0, 0x28(r3)
-    stfs f0, 0x48(r3)
-    lfs f0, 0x2c(r3)
-    stfs f0, 0x4c(r3)
-    lfs f0, 0x38(r3)
-    stfs f0, 0x28(r3)
-    lfs f0, 0x3c(r3)
-    stfs f0, 0x2c(r3)
-    stfs f1, 0x38(r3)
-    stfs f2, 0x3c(r3)
-    blr
+void fn_80007538(void) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    float *f = (float *)q;
+    float t1 = f[6];
+    float t2 = f[7];
+    f[6] = f[18];
+    f[7] = f[19];
+    f[18] = f[10];
+    f[19] = f[11];
+    f[10] = f[14];
+    f[11] = f[15];
+    f[14] = t1;
+    f[15] = t2;
 }
 
-asm void fn_80007588(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    lfs f1, 0x18(r3)
-    lfs f2, 0x1c(r3)
-    lfs f0, 0x38(r3)
-    stfs f0, 0x18(r3)
-    lfs f0, 0x3c(r3)
-    stfs f0, 0x1c(r3)
-    lfs f0, 0x28(r3)
-    stfs f0, 0x38(r3)
-    lfs f0, 0x2c(r3)
-    stfs f0, 0x3c(r3)
-    lfs f0, 0x48(r3)
-    stfs f0, 0x28(r3)
-    lfs f0, 0x4c(r3)
-    stfs f0, 0x2c(r3)
-    stfs f1, 0x48(r3)
-    stfs f2, 0x4c(r3)
-    blr
+void fn_80007588(void) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    float *f = (float *)q;
+    float t1 = f[6];
+    float t2 = f[7];
+    f[6] = f[14];
+    f[7] = f[15];
+    f[14] = f[10];
+    f[15] = f[11];
+    f[10] = f[18];
+    f[11] = f[19];
+    f[18] = t1;
+    f[19] = t2;
 }
 
-asm void Prim2DCompleteQuad(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    lfs f0, 0x20(r3)
-    stfs f0, 0x30(r3)
-    lfs f0, 0x14(r3)
-    stfs f0, 0x34(r3)
-    lfs f0, 0x10(r3)
-    stfs f0, 0x40(r3)
-    lfs f0, 0x24(r3)
-    stfs f0, 0x44(r3)
-    lfs f0, 0x28(r3)
-    stfs f0, 0x38(r3)
-    lfs f0, 0x1c(r3)
-    stfs f0, 0x3c(r3)
-    lfs f0, 0x18(r3)
-    stfs f0, 0x48(r3)
-    lfs f0, 0x2c(r3)
-    stfs f0, 0x4c(r3)
-    blr
+void Prim2DCompleteQuad(void) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    float *f = (float *)q;
+    f[12] = f[8];
+    f[13] = f[5];
+    f[16] = f[4];
+    f[17] = f[9];
+    f[14] = f[10];
+    f[15] = f[7];
+    f[18] = f[6];
+    f[19] = f[11];
 }
 
-asm void fn_80007628(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x40(r3)
-    stfs f2, 0x44(r3)
-    stfs f3, 0x48(r3)
-    stfs f4, 0x4c(r3)
-    blr
+void fn_80007628(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x40) = arg0;
+    *(float *)((char *)q + 0x44) = arg1;
+    *(float *)((char *)q + 0x48) = arg2;
+    *(float *)((char *)q + 0x4c) = arg3;
 }
 
-asm void fn_80007648(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x30(r3)
-    stfs f2, 0x34(r3)
-    stfs f3, 0x38(r3)
-    stfs f4, 0x3c(r3)
-    blr
+void fn_80007648(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x30) = arg0;
+    *(float *)((char *)q + 0x34) = arg1;
+    *(float *)((char *)q + 0x38) = arg2;
+    *(float *)((char *)q + 0x3c) = arg3;
 }
 
 asm void Prim2DCopyColor(...) {
