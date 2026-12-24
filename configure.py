@@ -4304,7 +4304,7 @@ if __name__ == "__main__":
     # Edit-time validation of splits/registry state (tools/fe9/check.py):
     # hard-fails with a named fix instead of surfacing as relink drift.
     from tools.fe9 import check
-    check.validate(config, Path("."))
+    check.validate_or_refresh(config, Path("."), lambda: generate_build(config))
     # Generated doc slots (tools/fe9/docgen.py, PT3): fail configure with
     # the docgen fix command when a slot is stale; skips the DOL-derived
     # slot on a dumpless tree, like check.py's degrade.

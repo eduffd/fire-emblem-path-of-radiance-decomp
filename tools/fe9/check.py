@@ -8,9 +8,10 @@ import re
 import sys
 import time
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 
-from tools.fe9 import decisions, dol, target
+from tools.fe9 import decisions, dol, proc, target
 from tools.fe9.model.ids import Region
 from tools.fe9.model.parse import (
     CheckfileError,
@@ -155,6 +156,7 @@ def config_yml_check(root: Path, version: str | None = None) -> list[str]:
 
 _ZERO_SHA = "0" * 40
 RELINK_BOOTSTRAP_ENV = "FE9_RELINK_BOOTSTRAP"
+STALE_REPAIR_GUARD_ENV = "FE9_STALE_AUTO_REPAIR"
 
 
 def checkfile_text_errors(text: str,
@@ -325,8 +327,31 @@ def _scan_dangling(jobs: list[tuple[str, Path]]) -> list[list[str]]:
         return serial()
 
 
+@dataclass(frozen=True)
+class ReferentialReport:
+    """Referential check verdict split by cause. stale_fragments names the
+    auto fragment filenames carrying stale references; only those are
+    refresh candidates."""
+    stale_errors: tuple[str, ...]
+    missed_errors: tuple[str, ...]
+    summary: str
+    stale_fragments: tuple[str, ...]
+
+
+class StaleAutoFragments(SystemExit):
+    """The configure validation failure when stale auto fragments are the
+    only errors."""
+
+    def __init__(self, fragments, errors):
+        self.fragments = tuple(fragments)
+        self.errors = tuple(errors)
+        super().__init__(
+            f"configure validation failed ({len(self.errors)}):\n  "
+            + "\n  ".join(self.errors))
+
+
 def referential_check(root: Path, splits: dict, config,
-                      version: str | None = None) -> tuple[list[str], str]:
+                      version: str | None = None) -> ReferentialReport:
     """Post-generate referential check (PT2). Every fn_/lbl_ name referenced
     in a live dtk auto fragment or a claimed .s TU must resolve in
     symbols.txt. Live = the fragment's filename VMA is not covered by a
@@ -338,11 +363,11 @@ def referential_check(root: Path, splits: dict, config,
     version = version if version is not None else config.version
     t = target.resolve(version)
     sym_name = t.symbols.as_posix()
-    errors: list[str] = []
     t0 = time.perf_counter()
     sym_path = root / t.symbols
     if not sym_path.exists():
-        return errors, f"referential check: skipped (no {sym_name})"
+        return ReferentialReport(
+            (), (), f"referential check: skipped (no {sym_name})", ())
     defined = frozenset(_SYM_DEF.findall(sym_path.open(encoding="utf-8", newline="").read()))
     claims = [r for rs in splits.values() for r in rs]
 
@@ -379,9 +404,10 @@ def referential_check(root: Path, splits: dict, config,
             per = bucket.setdefault(name, {})
             per[label] = count
 
+    stale_errors: list[str] = []
     for name, frags in sorted(stale.items()):
         where = ", ".join(f"{f} ({n} refs)" for f, n in sorted(frags.items()))
-        errors.append(
+        stale_errors.append(
             f"stale auto fragment(s) reference {name}, absent from "
             f"{sym_name}: {where}\n"
             f"    fix: dtk does not regenerate unchanged fragments on a "
@@ -390,9 +416,10 @@ def referential_check(root: Path, splits: dict, config,
             f"re-run configure.py — do not patch dtk's generated files by "
             f"hand")
 
+    missed_errors: list[str] = []
     for name, tus in sorted(missed.items()):
         where = ", ".join(f"{t} ({n} refs)" for t, n in sorted(tus.items()))
-        errors.append(
+        missed_errors.append(
             f"{sym_name} has no row for {name}, referenced by claimed .s "
             f"TU(s): {where}\n"
             f"    fix: take the label name from the DOL auto disassembly at "
@@ -408,7 +435,10 @@ def referential_check(root: Path, splits: dict, config,
         summary = (f"referential check: {len(stale) + len(missed)} dangling "
                    f"references ({len(frag_jobs)} auto fragments, "
                    f"{len(tu_jobs)} claimed .s TUs) in {dt:.2f}s")
-    return errors, summary
+    stale_fragments = tuple(sorted(
+        {label for frags in stale.values() for label in frags}))
+    return ReferentialReport(tuple(stale_errors), tuple(missed_errors),
+                             summary, stale_fragments)
 
 
 def _gaps(lo: int, hi: int,
@@ -714,11 +744,49 @@ def validate(config, root: Path) -> None:
     print(cov_summary)
     errors += cov_errors
 
-    ref_errors, ref_summary = referential_check(
-        root, splits, config, version=version)
-    print(ref_summary)
-    errors += ref_errors
+    ref = referential_check(root, splits, config, version=version)
+    print(ref.summary)
+    if ref.stale_errors and not errors and not ref.missed_errors:
+        raise StaleAutoFragments(ref.stale_fragments, ref.stale_errors)
+    errors += list(ref.stale_errors) + list(ref.missed_errors)
 
     if errors:
         sys.exit(f"configure validation failed ({len(errors)}):\n  "
                  + "\n  ".join(errors))
+
+
+def refresh_stale_auto_fragments(config, root: Path, fragments) -> None:
+    t = target.resolve(config.version)
+    for name in fragments:
+        (root / t.asm_dir / name).unlink()
+    config_json = root / t.config_json
+    config_json.unlink(missing_ok=True)
+    ninja = str(config.ninja_path) if config.ninja_path else "ninja"
+    argv = [ninja, t.config_json.as_posix()]
+    code, out = proc.sh(
+        argv, cwd=root,
+        env={**os.environ, STALE_REPAIR_GUARD_ENV: t.version})
+    if code != 0:
+        tail = "\n".join(out.splitlines()[-20:])
+        rm_targets = " ".join(
+            [(t.asm_dir / name).as_posix() for name in fragments]
+            + [t.config_json.as_posix()])
+        sys.exit(
+            f"stale auto fragment refresh failed: {' '.join(argv)} exited "
+            f"{code}\n{tail}\n"
+            f"    fix: rm -f {rm_targets} && {ninja} "
+            f"{t.config_json.as_posix()}")
+
+
+def validate_or_refresh(config, root: Path, regenerate) -> None:
+    try:
+        validate(config, root)
+    except StaleAutoFragments as stale:
+        if os.environ.get(STALE_REPAIR_GUARD_ENV) == str(config.version):
+            sys.exit(str(stale))
+        print(f"configure: refreshing {len(stale.fragments)} stale auto "
+              f"fragment(s) after a symbol rename: "
+              f"{', '.join(stale.fragments)}")
+        refresh_stale_auto_fragments(config, root, stale.fragments)
+        regenerate()
+        validate(config, root)

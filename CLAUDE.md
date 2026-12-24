@@ -31,6 +31,7 @@ Read the refusal and fix what it names, never hand-fight it.
 - Accept GFEE01 only with `.claude/skills/verify/scripts/dol_check.py --relink` PASS.
 - Accept GFEP01 only with `.claude/skills/verify/scripts/dol_check.py --version GFEP01 --relink` PASS.
 - Accept GFEJ01 only with `.claude/skills/verify/scripts/dol_check.py --version GFEJ01 --relink` PASS.
+- A symbol rename on a warm worktree (including `rename_wave`) can leave dtk auto fragments stale; `python3 configure.py` repairs only a stale-auto-only validation failure by deleting the named stale fragments and `build/<version>/config.json`, rerunning the ninja split rule, and validating again. Unrelated configure errors still fail with their original message, and CI runs the same configure step with no retry fallback.
 - Hosted dump-independent CI lane: with Python, ruff `0.16.10`, and ninja `1.13.2` on `PATH`, a clean clone (no `orig/`, `build/`, or dump store) reproduces the hosted job with `python3 -m tools.fe9.ci_lanes --run`; `--list` prints the inventory and `--check` validates the hosted/self-hosted split; pushes to `main` run the hosted lane and verdict trailer audit so the README badge follows main HEAD, while report-dependent model checks stay on the self-hosted verify lane, which skips push events.
 <!-- docgen:re-seal:start -->
 A CHECK failure names one fix per half. The pin half: run `.claude/skills/verify/scripts/dol_check.py --relink`; if PASS, re-seal with `python3 -m tools.fe9.seal` (the only writer of `config/GFEE01/build.sha1`, behind a fresh relink PASS). The identity half's fix names `python3 -m tools.fe9.worktree provision --dol` and never advises re-seal (the rule is check_gate.py's identity fix; DECISIONS row 84 is the class-L incident behind it).
@@ -56,6 +57,7 @@ A commit touching build inputs (`config/GFEE01/asm_patch.jsonl`, `config/GFEE01/
 | Agent docs links and derived slots | `python3 -m tools.fe9.doclink --check`, `python3 -m tools.fe9.docgen --check` |
 | Tracked text line endings | `python3 -m tools.fe9.eol_check --check`, `python3 -m tools.fe9.eol_fixtures` |
 | Hosted CI lane split | `python3 -m tools.fe9.ci_lanes --check`, `python3 -m tools.fe9.check_fixtures` |
+| Stale dtk split auto-fragment refresh | `python3 configure.py`, `python3 -m tools.fe9.check_fixtures stale-auto` |
 | Rule-to-enforcer table drift | `python3 -m tools.fe9.check_fixtures rule-enforcers` |
 <!-- rule-enforcer-table:end -->
 
