@@ -13,23 +13,17 @@ extern void fn_802032CC(...);
 
 extern float lbl_80369F78;
 
-asm void fn_800E8BC4(...) {
-    nofralloc
-    lwz r0, 0x160(r3)
-    cmpwi r0, 0x0
-    bne LE8BE8
-    lwz r0, 0x1c0(r3)
-    cmpwi r0, 0x0
-    bne LE8BE8
-    lwz r0, 0x280(r3)
-    cmpwi r0, 0x0
-    beq LE8BF0
-    LE8BE8:
-    li r3, 0x1
-    blr
-    LE8BF0:
-    li r3, 0x0
-    blr
+int fn_800E8BC4(void *a) {
+    if (*(int *)((char *)a + 0x160) != 0)
+        goto L_ret1;
+    if (*(int *)((char *)a + 0x1c0) != 0)
+        goto L_ret1;
+    if (*(int *)((char *)a + 0x280) == 0)
+        goto L_ret0;
+L_ret1:
+    return 1;
+L_ret0:
+    return 0;
 }
 
 asm void fn_800E8BF8(...) {
