@@ -6,7 +6,7 @@ extern void fn_8013F0F0(...);
 extern void fn_8013F1A0(...);
 extern void fn_8013F2A4(...);
 extern void fn_80144610(...);
-extern void fn_80144B1C(...);
+extern void fn_80144B1C(void *, void *);
 extern void fn_80144B38(void *, void *);
 extern void fn_80144B5C(...);
 extern void fn_80144D74(...);
@@ -23,19 +23,16 @@ extern unsigned char lbl_80292504[];
 extern unsigned char lbl_80295478[];
 extern int lbl_80367AE0;
 
-asm void fn_80144698(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r12, 0x0(r3)
-    lwz r12, 0x30(r12)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef void (*VCall)(void *);
+
+static inline void call30(register void *obj) {
+    register VCall method;
+    asm { lwz r12, 0x0(obj); lwz method, 0x30(r12); }
+    method(obj);
+}
+
+void fn_80144698(void *obj) {
+    call30(obj);
 }
 
 asm void fn_801446C4(...) {
@@ -154,20 +151,15 @@ int fn_80144850(void *p) {
     return *(unsigned int *)((*(unsigned int *)((char *)p + 0x128)) + 0x3c);
 }
 
-asm void fn_8014485C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r12, 0x0(r3)
-    lwz r4, lbl_80367AE0(r0)
-    lwz r12, 0x2c(r12)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+static inline void call2c_g(register void *obj) {
+    register int v;
+    register void (*method)(void *, int);
+    asm { lwz r12, 0x0(obj); lwz v, lbl_80367AE0(r0); lwz method, 0x2c(r12); }
+    method(obj, v);
+}
+
+void fn_8014485C(void *obj) {
+    call2c_g(obj);
 }
 
 asm void fn_8014488C(...) {
@@ -281,35 +273,21 @@ asm void fn_80144918(...) {
     blr
 }
 
-asm void fn_80144A0C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L44A58
-    lis r4, lbl_80292504@ha
-    addi r0, r4, lbl_80292504@l
-    stw r0, 0x44(r30)
-    lwz r12, 0x44(r3)
-    lwz r12, 0x10(r12)
-    mtctr r12
-    bctrl
-    extsh. r0, r31
-    ble L44A58
-    mr r3, r30
-    bl OperatorDelete
-    L44A58:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+static inline void call10_at44(void) {
+    register void (*method)(void);
+    asm { lwz r12, 0x44(r3); lwz method, 0x10(r12); }
+    method();
+}
+
+void *fn_80144A0C(void *p, int v) {
+    if (p != 0) {
+        *(void **)((char *)p + 0x44) = lbl_80292504;
+        call10_at44();
+        if ((short)v > 0) {
+            OperatorDelete(p);
+        }
+    }
+    return p;
 }
 
 asm void fn_80144A74(...) {
@@ -361,15 +339,9 @@ asm void fn_80144A74(...) {
     blr
 }
 
-asm void fn_80144B1C(...) {
-    nofralloc
-    lwz r0, 0x4(r4)
-    lwz r5, 0x0(r3)
-    stw r0, 0x4(r5)
-    lwz r0, 0x0(r3)
-    lwz r3, 0x4(r4)
-    stw r0, 0x0(r3)
-    blr
+void fn_80144B1C(void *a, void *b) {
+    *(unsigned int *)((*(unsigned int *)a) + 0x4) = *(unsigned int *)((char *)b + 0x4);
+    *(unsigned int *)(*(unsigned int *)((char *)b + 0x4)) = *(unsigned int *)a;
 }
 
 void fn_80144B38(void *a, void *b) {
