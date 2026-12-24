@@ -18,22 +18,24 @@ extern double lbl_80368D80;
 extern float lbl_80368D88;
 extern float lbl_80368D8C;
 
-asm void SetActiveMapGrid(...) {
-    nofralloc
-    cmpwi r4, 0x6
-    beq L22FFC
-    bgelr
-    cmpwi r4, 0x5
-    bltlr
-    addi r0, r3, 0x610e
-    addis r3, r3, 0x1
-    stw r0, 0x4190(r3)
-    blr
-    L22FFC:
-    addis r3, r3, 0x1
-    subi r0, r3, 0x7e72
-    stw r0, 0x4190(r3)
-    blr
+void SetActiveMapGrid(unsigned char* base, int grid) {
+    int t;
+    if (grid == 6) {
+        goto six;
+    }
+    if (grid >= 6) {
+        return;
+    }
+    if (grid < 5) {
+        return;
+    }
+    t = (int)base + 0x610e;
+    base = base + 0x10000;
+    *(int*)(base + 0x4190) = t;
+    return;
+six:
+    base = base + 0x10000;
+    *(int*)(base + 0x4190) = (int)base - 0x7e72;
 }
 
 asm void fn_8002300C(...) {
