@@ -323,11 +323,8 @@ asm void fn_80052EBC(...) {
     blr
 }
 
-asm void fn_80052F90(...) {
-    nofralloc
-    lfs f0, lbl_80369084(r0)
-    stfs f0, 0x50(r3)
-    blr
+void fn_80052F90(void *p) {
+    *(float *)((char *)p + 0x50) = lbl_80369084;
 }
 
 int fn_80052F9C(void *p) {
