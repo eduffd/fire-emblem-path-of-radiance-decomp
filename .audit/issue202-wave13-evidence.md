@@ -82,3 +82,9 @@ After wave 13 (`.verify/issue202-wave13-census-after.txt`): fn_ occurrences: 529
 ## Trail
 DECISIONS row 3183 records wave 13 via `cite` (`.verify/issue202-wave13-cite.txt`).
 Manifest `.audit/issue202-rename-manifest.tsv`; trail `.audit/issue202-rename.tsv`; pre-wave census/triage `.verify/issue202-wave13-census-before.txt`, `.verify/issue202-wave13-triage-before.tsv`; proposed rows `.verify/issue202-wave13-proposed-rows.tsv`. Worker analysis/verify run IDs and transcripts live in the session subagent workflow transcript.
+
+## Main integration after PR #242 opened
+- PR #242 opened at `2026-12-24T03:11:53Z` from commit `61c66087` and reported `CONFLICTING` against `main` `7ed024e1`; `main` had advanced with asm-to-C conversions #233.
+- Merged `origin/main` (`7ed024e1`) into `fleet/issue202-wave13` with a merge commit (`76877ce7`) rather than rebasing or force-pushing.
+- Four content conflicts (`src/game/gutil_80078F88.c`, `src/game/monster_801F1110.c`, `src/game/render_8000A284.c`, `src/game/render_8000ACE0.c`) and all 11 main-touched files were reconciled by taking `origin/main` content and applying the wave 13 symbol map with token boundaries. A mapping-only check confirmed all 11 files differed from base solely by wave 13 renames.
+- Fresh merged-tree verification: GFEE01 (`dol_check.py --relink`) PASS 0 differing bytes of 0x2A5DC0; GFEP01 PASS 0 of 0x2B04A0; GFEJ01 PASS 0 of 0x2A40A0. Logs: `.verify/issue202-wave13-merged-config-*.log`, `.verify/issue202-wave13-merged-ninja-*.log`, `.verify/issue202-wave13-merged-check-gfee.txt`, `.verify/issue202-wave13-merged-check-gfep01.txt`, `.verify/issue202-wave13-merged-check-gfej01.txt`, `.verify/issue202-wave13-merge-commit.txt`, `.verify/issue202-wave13-merge-msg.txt`, `.verify/issue202-wave13-merge-repair.txt`.
