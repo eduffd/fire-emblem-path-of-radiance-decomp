@@ -5,13 +5,13 @@ extern void DestroyString(...);
 extern void fn_800DF2D8(void *);
 extern void fn_800DF410(void *, void *);
 extern void fn_800DF41C(void *, float, void *, void *);
-extern void fn_800DF44C(...);
+extern void fn_800DF44C(void *, float, float, float, void *);
 extern void fn_802031A8(...);
 extern void fn_802031CC(...);
 extern void fn_802031E8(...);
 extern void fn_802032CC(...);
 
-extern float lbl_80369F78;
+extern const float lbl_80369F78;
 
 int fn_800E8BC4(void *a) {
     if (*(int *)((char *)a + 0x160) != 0)
@@ -26,71 +26,16 @@ L_ret0:
     return 0;
 }
 
-asm void fn_800E8BF8(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stfd f31, 0x20(r1)
-    psq_st f31, 0x28(r1), 0, 0
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    lfs f2, lbl_80369F78(r0)
-    fmr f31, f1
-    lfs f1, 0x0(r4)
-    mr r29, r3
-    mr r30, r5
-    mr r31, r6
-    fcmpu cr0, f2, f1
-    bne LE8C50
-    lfs f0, 0x4(r4)
-    fcmpu cr0, f2, f0
-    bne LE8C50
-    lfs f0, 0x8(r4)
-    fcmpu cr0, f2, f0
-    beq LE8C64
-    LE8C50:
-    lfs f2, 0x4(r4)
-    addi r3, r29, 0x134
-    lfs f3, 0x8(r4)
-    mr r4, r31
-    bl fn_800DF44C
-    LE8C64:
-    lfs f1, 0x0(r30)
-    mr r4, r31
-    lfs f2, 0x4(r30)
-    addi r3, r29, 0x194
-    lfs f3, 0x8(r30)
-    bl fn_800DF44C
-    lfs f2, lbl_80369F78(r0)
-    fmr f1, f31
-    mr r4, r31
-    addi r3, r29, 0x254
-    fmr f3, f2
-    bl fn_800DF44C
-    lfs f1, 0xf8(r29)
-    addi r3, r29, 0x134
-    addi r4, r29, 0xf0
-    addi r5, r29, 0xf4
-    bl fn_800DF41C
-    lfs f1, 0x5c(r29)
-    addi r3, r29, 0x194
-    addi r4, r29, 0x54
-    addi r5, r29, 0x58
-    bl fn_800DF41C
-    addi r3, r29, 0x254
-    addi r4, r29, 0x104
-    bl fn_800DF410
-    psq_l f31, 0x28(r1), 0, 0
-    lwz r0, 0x34(r1)
-    lfd f31, 0x20(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_800E8BF8(void *a3, float f, void *a4, void *a5, void *a6) {
+    char *p = (char *)a3;
+    if (lbl_80369F78 != *(float *)((char *)a4 + 0x0) || lbl_80369F78 != *(float *)((char *)a4 + 0x4) || lbl_80369F78 != *(float *)((char *)a4 + 0x8)) {
+        fn_800DF44C(p + 0x134, *(float *)((char *)a4 + 0x0), *(float *)((char *)a4 + 0x4), *(float *)((char *)a4 + 0x8), a6);
+    }
+    fn_800DF44C(p + 0x194, *(float *)((char *)a5 + 0x0), *(float *)((char *)a5 + 0x4), *(float *)((char *)a5 + 0x8), a6);
+    fn_800DF44C(p + 0x254, f, lbl_80369F78, lbl_80369F78, a6);
+    fn_800DF41C(p + 0x134, *(float *)(p + 0xf8), p + 0xf0, p + 0xf4);
+    fn_800DF41C(p + 0x194, *(float *)(p + 0x5c), p + 0x54, p + 0x58);
+    fn_800DF410(p + 0x254, p + 0x104);
 }
 
 void fn_800E8CEC(void *a) {
