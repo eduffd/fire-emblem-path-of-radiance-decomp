@@ -1755,14 +1755,9 @@ asm void fn_80181D88(...) {
     blr
 }
 
-asm void fn_80181DD8(...) {
-    nofralloc
-    lwz r3, 0x188(r3)
-    lwz r3, 0x50(r3)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    blr
+int fn_80181DD8(void *p) {
+    int v = *(int *)((char *)*(void **)((char *)p + 0x188) + 0x50);
+    return v != 0;
 }
 
 asm void fn_80181DF0(...) {
