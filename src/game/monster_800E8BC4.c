@@ -2,9 +2,9 @@
 extern void GetStringData(...);
 extern void CopyStringRange(...);
 extern void DestroyString(...);
-extern void fn_800DF2D8(...);
-extern void fn_800DF410(...);
-extern void fn_800DF41C(...);
+extern void fn_800DF2D8(void *);
+extern void fn_800DF410(void *, void *);
+extern void fn_800DF41C(void *, float, void *, void *);
 extern void fn_800DF44C(...);
 extern void fn_802031A8(...);
 extern void fn_802031CC(...);
@@ -93,77 +93,31 @@ asm void fn_800E8BF8(...) {
     blr
 }
 
-asm void fn_800E8CEC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, 0x9c(r3)
-    cmpwi r0, 0x0
-    beq LE8D6C
-    lfs f1, 0xe4(r31)
-    lfs f0, 0x84(r31)
-    fadds f0, f1, f0
-    stfs f0, 0xe4(r31)
-    lfs f1, 0xe8(r31)
-    lfs f0, 0x88(r31)
-    fadds f0, f1, f0
-    stfs f0, 0xe8(r31)
-    lfs f1, 0xec(r31)
-    lfs f0, 0x8c(r31)
-    fadds f0, f1, f0
-    stfs f0, 0xec(r31)
-    lwz r3, 0x9c(r31)
-    subic. r0, r3, 0x1
-    stw r0, 0x9c(r31)
-    bgt LE8D6C
-    lfs f0, 0x78(r31)
-    li r0, 0x0
-    stfs f0, 0xe4(r31)
-    lfs f0, 0x7c(r31)
-    stfs f0, 0xe8(r31)
-    lfs f0, 0x80(r31)
-    stfs f0, 0xec(r31)
-    stw r0, 0x9c(r31)
-    LE8D6C:
-    lwz r0, 0x160(r31)
-    cmpwi r0, 0x0
-    beq LE8D94
-    addi r3, r31, 0x134
-    bl fn_800DF2D8
-    lfs f1, 0xf8(r31)
-    addi r3, r31, 0x134
-    addi r4, r31, 0xf0
-    addi r5, r31, 0xf4
-    bl fn_800DF41C
-    LE8D94:
-    lwz r0, 0x1c0(r31)
-    cmpwi r0, 0x0
-    beq LE8DBC
-    addi r3, r31, 0x194
-    bl fn_800DF2D8
-    lfs f1, 0x5c(r31)
-    addi r3, r31, 0x194
-    addi r4, r31, 0x54
-    addi r5, r31, 0x58
-    bl fn_800DF41C
-    LE8DBC:
-    lwz r0, 0x280(r31)
-    cmpwi r0, 0x0
-    beq LE8DDC
-    addi r3, r31, 0x254
-    bl fn_800DF2D8
-    addi r3, r31, 0x254
-    addi r4, r31, 0x104
-    bl fn_800DF410
-    LE8DDC:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800E8CEC(void *a) {
+    char *p = (char *)a;
+    if (*(int *)(p + 0x9c) != 0) {
+        *(float *)(p + 0xe4) += *(float *)(p + 0x84);
+        *(float *)(p + 0xe8) += *(float *)(p + 0x88);
+        *(float *)(p + 0xec) += *(float *)(p + 0x8c);
+        if (--*(int *)(p + 0x9c) <= 0) {
+            *(float *)(p + 0xe4) = *(float *)(p + 0x78);
+            *(float *)(p + 0xe8) = *(float *)(p + 0x7c);
+            *(float *)(p + 0xec) = *(float *)(p + 0x80);
+            *(int *)(p + 0x9c) = 0;
+        }
+    }
+    if (*(int *)(p + 0x160) != 0) {
+        fn_800DF2D8(p + 0x134);
+        fn_800DF41C(p + 0x134, *(float *)(p + 0xf8), p + 0xf0, p + 0xf4);
+    }
+    if (*(int *)(p + 0x1c0) != 0) {
+        fn_800DF2D8(p + 0x194);
+        fn_800DF41C(p + 0x194, *(float *)(p + 0x5c), p + 0x54, p + 0x58);
+    }
+    if (*(int *)(p + 0x280) != 0) {
+        fn_800DF2D8(p + 0x254);
+        fn_800DF410(p + 0x254, p + 0x104);
+    }
 }
 
 asm void fn_800E8DF0(...) {
