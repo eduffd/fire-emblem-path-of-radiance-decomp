@@ -19,7 +19,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void CreateProcChild(...);
+extern void CreateProcChild(void *, void *);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
@@ -2298,19 +2298,8 @@ asm void fn_801F7A60(...) {
     blr
 }
 
-asm void fn_801F8798(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8029B438@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_8029B438@l
-    bl CreateProcChild
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F8798(void *arg0) {
+    CreateProcChild(&lbl_8029B438, arg0);
 }
 
 int fn_801F87C4(void) {
