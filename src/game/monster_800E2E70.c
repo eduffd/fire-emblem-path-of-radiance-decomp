@@ -10,10 +10,10 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
-extern void fn_8006EEFC(...);
+extern void fn_8006EEFC(void *, void *);
 extern void OperatorDelete(...);
 extern void FindTableRecord(...);
-extern void GetStringData(...);
+extern void *GetStringData(void *);
 extern void SetString(...);
 extern void CopyStringRange(...);
 extern void DestroyString(...);
@@ -24,7 +24,7 @@ extern void fn_800CBF24(...);
 extern void fn_800DF724(...);
 extern void fn_800DF7A0(...);
 extern void fn_800E3040(...);
-extern void fn_800E378C(...);
+int fn_800E378C(void *, void *);
 extern void fn_800E4550(...);
 extern void fn_800E45EC(...);
 extern void fn_800E4688(...);
@@ -653,24 +653,9 @@ asm void fn_800E35F4(...) {
     blr
 }
 
-asm void fn_800E378C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r3, r4
-    bl GetStringData
-    mr r4, r3
-    addi r3, r31, 0x48
-    bl fn_8006EEFC
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800E378C(void *arg0, void *arg1) {
+    fn_8006EEFC((char *)arg0 + 0x48, GetStringData(arg1));
+    return 1;
 }
 
 asm void fn_800E37CC(...) {
