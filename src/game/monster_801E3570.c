@@ -19,7 +19,7 @@ extern void HeapAllocWrapper(...);
 extern void fn_800EC0A4(...);
 extern void fn_800EC1F8(...);
 extern void HasSkill(...);
-extern void fn_80105D4C(...);
+extern void fn_80105D4C(char *, int);
 extern void fn_8010FB7C(...);
 extern void fn_8010FBA8(...);
 extern void fn_8014C1B8(...);
@@ -68,39 +68,17 @@ asm void fn_801E3570(...) {
     blr
 }
 
-asm void fn_801E35BC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r4, 0x80
-    stw r0, 0x14(r1)
-    bge LE35dc
-    addi r3, r3, 0x30
-    clrlwi r4, r4, 24
-    bl fn_80105D4C
-    LE35dc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E35BC(void *arg0, int arg1) {
+    if (arg1 < 0x80) {
+        fn_80105D4C((char *)arg0 + 0x30, arg1 & 0xff);
+    }
 }
 
-asm void fn_801E35EC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lhz r0, 0x18(r4)
-    cmplwi r0, 0x80
-    bge LE3610
-    addi r3, r3, 0x30
-    clrlwi r4, r0, 24
-    bl fn_80105D4C
-    LE3610:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E35EC(void *arg0, void *arg1) {
+    unsigned short v = *(unsigned short *)((char *)arg1 + 0x18);
+    if (v < 0x80) {
+        fn_80105D4C((char *)arg0 + 0x30, v & 0xff);
+    }
 }
 
 asm void fn_801E3620(...) {
@@ -873,12 +851,7 @@ asm void fn_801E3CA8(...) {
     blr
 }
 
-asm void fn_801E417C(...) {
-    nofralloc
-    lwz r3, 0x48(r3)
-    lis r0, 0x10
-    subfc r0, r3, r0
-    subfe r0, r0, r0
-    andc r3, r3, r0
-    blr
+int fn_801E417C(void *arg0) {
+    unsigned int v = *(unsigned int *)((char *)arg0 + 0x48);
+    return v > 0x100000 ? 0 : v;
 }
