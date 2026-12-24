@@ -10,9 +10,10 @@ cannot decode never blanks out a guard's evidence (cp1252 incident,
 6aafe61f). `capture=False` leaves the child's streams on the caller's
 terminal, for commits and pushes whose hook output the agent must see.
 
-`sh(cmd, cwd=None)` runs an argv list without a shell and returns
+`sh(cmd, cwd=None, env=None)` runs an argv list without a shell and returns
 `(returncode, output)` with stdout and stderr joined and stripped, routing
 `#!` scripts through sh on Windows where CreateProcess cannot see them.
+`env` is passed to the child; None inherits the caller's environment.
 """
 import os
 import shutil
@@ -62,11 +63,11 @@ def _nt_shebang_fallback(argv: list[str]) -> list[str]:
     return argv
 
 
-def sh(cmd, cwd=None) -> tuple[int, str]:
+def sh(cmd, cwd=None, env=None) -> tuple[int, str]:
     argv = [str(c) for c in cmd]
     if os.name == "nt":
         argv = _nt_shebang_fallback(argv)
     r = subprocess.run(argv, capture_output=True, text=True,
                        cwd=str(cwd) if cwd else None, encoding="utf-8",
-                       errors="replace")
+                       errors="replace", env=env)
     return r.returncode, (r.stdout + r.stderr).strip()

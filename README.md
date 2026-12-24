@@ -115,6 +115,15 @@ Docker or Wine is needed.
    unchanged tree. After a batch changes the DOL, the CHECK step fails with
    a message naming the fix (verify, then re-seal).
 
+   A symbol rename on a warm worktree, including one applied by
+   `rename_wave`, can leave dtk's cached auto fragments referencing the old
+   label. When stale auto-fragment errors are the only configure validation
+   failures, `python3 configure.py` deletes just the named stale fragments
+   and `build/<version>/config.json`, reruns the ninja split rule, and
+   validates again. Unrelated configure validation errors still fail with
+   their original message, and CI runs the same `configure.py` step without
+   a retry fallback.
+
 3. Generate the build files and build GFEP01:
 
    ```sh
