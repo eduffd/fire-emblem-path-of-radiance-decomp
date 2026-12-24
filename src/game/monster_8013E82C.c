@@ -42,16 +42,12 @@ extern double lbl_8036A6F8;
 extern double lbl_8036A700;
 extern double lbl_8036A710;
 
-asm void fn_8013E82C(...) {
-    nofralloc
-    lha r3, 0x1e(r3)
-    blr
+int fn_8013E82C(void *p) {
+    return *(short *)((char *)p + 0x1e);
 }
 
-asm void fn_8013E834(...) {
-    nofralloc
-    lha r3, 0x1e(r3)
-    blr
+int fn_8013E834(void *p) {
+    return *(short *)((char *)p + 0x1e);
 }
 
 asm void fn_8013E83C(...) {
@@ -533,22 +529,12 @@ asm void fn_8013EDD4(...) {
     blr
 }
 
-asm void fn_8013EED8(...) {
-    nofralloc
-    lha r4, 0xa(r3)
-    lha r0, 0xe(r3)
-    subf r0, r4, r0
-    extsh r3, r0
-    blr
+int fn_8013EED8(void *p) {
+    return (short)(*(short *)((char *)p + 0xe) - *(short *)((char *)p + 0xa));
 }
 
-asm void fn_8013EEEC(...) {
-    nofralloc
-    lha r4, 0x14(r3)
-    lha r0, 0x18(r3)
-    subf r0, r4, r0
-    extsh r3, r0
-    blr
+int fn_8013EEEC(void *p) {
+    return (short)(*(short *)((char *)p + 0x18) - *(short *)((char *)p + 0x14));
 }
 
 asm void fn_8013EF00(...) {
