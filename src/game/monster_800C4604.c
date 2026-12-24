@@ -1,27 +1,18 @@
-
 extern void strcmp(...);
 extern unsigned char lbl_80320B88[];
 extern int lbl_80367868;
 extern int lbl_80367870;
 
-asm void fn_800C4664(...) {
-    nofralloc
-    lwz r5, lbl_80367868(r0)
-    lwz r4, 0x18(r5)
-    b LC4674
-    LC4670:
-    mr r4, r0
-    LC4674:
-    lwz r0, 0xc(r4)
-    cmplwi r0, 0x0
-    bne LC4670
-    lwz r0, 0x1c(r5)
-    add r0, r0, r3
-    stw r0, 0x1c(r5)
-    lwz r0, 0x10(r4)
-    add r0, r0, r3
-    stw r0, 0x10(r4)
-    blr
+void fn_800C4664(unsigned int arg)
+{
+    unsigned int* node;
+    unsigned int* base;
+    base = (unsigned int*)lbl_80367868;
+    node = (unsigned int*)base[6];
+    while (node[3] != 0)
+        node = (unsigned int*)node[3];
+    base[7] += arg;
+    node[4] += arg;
 }
 
 asm void fn_800C469C(...) {
