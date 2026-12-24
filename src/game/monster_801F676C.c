@@ -2313,15 +2313,8 @@ asm void fn_801F8798(...) {
     blr
 }
 
-asm void fn_801F87C4(...) {
-    nofralloc
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
-    lbz r0, 0x10(r3)
-    subfic r0, r0, 0x20
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    blr
+int fn_801F87C4(void) {
+    return (unsigned int)__cntlzw(0x20 - lbl_80330708[0x10]) >> 5;
 }
 
 asm void fn_801F87E0(...) {

@@ -951,19 +951,9 @@ asm void fn_800E3B68(...) {
     blr
 }
 
-asm void fn_800E3BD8(...) {
-    nofralloc
-    lwz r6, 0x74(r3)
-    lwz r0, 0x7c(r3)
-    subf r0, r6, r0
-    add r0, r4, r0
-    stw r0, 0x58(r3)
-    lwz r4, 0x78(r3)
-    lwz r0, 0x80(r3)
-    subf r0, r4, r0
-    add r0, r5, r0
-    stw r0, 0x5c(r3)
-    blr
+void fn_800E3BD8(void *arg0, int arg1, int arg2) {
+    *(int *)((char *)arg0 + 0x58) = arg1 + (*(int *)((char *)arg0 + 0x7c) - *(int *)((char *)arg0 + 0x74));
+    *(int *)((char *)arg0 + 0x5c) = arg2 + (*(int *)((char *)arg0 + 0x80) - *(int *)((char *)arg0 + 0x78));
 }
 
 asm void fn_800E3C04(...) {
