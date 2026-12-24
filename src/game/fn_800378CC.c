@@ -1,3 +1,5 @@
+#include "game/fn_800378CC.h"
+
 typedef struct Entry {
     unsigned char pad[0x188];
     unsigned int field188;
@@ -25,25 +27,25 @@ extern unsigned char BMapState[];
 extern unsigned int lbl_803200AC[];
 extern Entry UnitTable[0x9F];
 
-Raw5 fn_800378CC(char *arg0) {
+Raw5 fn_800378CC(Unit *arg0) {
     Raw5 raw;
 
-    fn_80165E90(&raw, arg0 + 0x1bc);
+    fn_80165E90(&raw, &arg0->unk1BC);
     return raw;
 }
 
-void fn_80037904(char *arg0, int arg1) {
-    char *q;
+void fn_80037904(Unit *arg0, int arg1) {
+    UnitRef188 *q;
 
     if (arg1 < 0) {
         arg1 = fn_801660A8(BMapState + 0x3c0);
     }
-    q = *(char **)(arg0 + 0x188);
-    fn_801660C4(arg1, *(unsigned short *)(q + 0x58), *(unsigned short *)(arg0 + 0x228),
-                *(unsigned char *)(q + 0x55));
+    q = (UnitRef188 *)arg0->unk188;
+    fn_801660C4(arg1, q->unk58, arg0->unk228[0],
+                q->unk55);
 }
 
-int fn_80037960(char *arg0, unsigned int arg1) {
+int fn_80037960(Unit *arg0, unsigned int arg1) {
     unsigned char buffer[8];
     Entry *entry;
     unsigned int v;
@@ -51,10 +53,10 @@ int fn_80037960(char *arg0, unsigned int arg1) {
 
     switch ((unsigned char)item_id_category(arg1)) {
     case 1:
-        v = *(unsigned int *)(arg0 + 0x188);
+        v = arg0->unk188;
         return v == fn_80019E8C(arg1);
     case 2:
-        v = *(unsigned int *)(arg0 + 0x18c);
+        v = arg0->unk18C;
         return v == fn_80019E48(arg1);
     case 3:
         if (fn_800C388C(lbl_803200AC, arg1) >= 0) {
@@ -79,28 +81,28 @@ int fn_80037960(char *arg0, unsigned int arg1) {
     }
 }
 
-void fn_80037AB8(char *arg0) {
-    *(unsigned char *)(arg0 + 0x1ab) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x4c) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x44) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x1d);
-    *(unsigned char *)(arg0 + 0x1ac) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x4d) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x45) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x1e);
-    *(unsigned char *)(arg0 + 0x1ad) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x4e) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x46) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x1f);
-    *(unsigned char *)(arg0 + 0x1ae) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x4f) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x47) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x20);
-    *(unsigned char *)(arg0 + 0x1af) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x50) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x48) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x21);
-    *(unsigned char *)(arg0 + 0x1b0) = 0x28 - *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x22);
-    *(unsigned char *)(arg0 + 0x1b1) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x52) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x4a) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x23);
-    *(unsigned char *)(arg0 + 0x1b2) = *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x53) -
-        *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x4b) -
-        *(unsigned char *)(*(int *)(arg0 + 0x188) + 0x24);
-    *(unsigned char *)(arg0 + 0x1aa) = 0x14 - *(unsigned char *)(*(int *)(arg0 + 0x18c) + 0x3e);
+void fn_80037AB8(Unit *arg0) {
+    arg0->unk1A8[3] = ((UnitRef18C *)arg0->unk18C)->unk4C -
+        ((UnitRef18C *)arg0->unk18C)->unk44 -
+        ((UnitRef188 *)arg0->unk188)->unk1D;
+    arg0->unk1A8[4] = ((UnitRef18C *)arg0->unk18C)->unk4D -
+        ((UnitRef18C *)arg0->unk18C)->unk45 -
+        ((UnitRef188 *)arg0->unk188)->unk1E;
+    arg0->unk1A8[5] = ((UnitRef18C *)arg0->unk18C)->unk4E -
+        ((UnitRef18C *)arg0->unk18C)->unk46 -
+        ((UnitRef188 *)arg0->unk188)->unk1F;
+    arg0->unk1A8[6] = ((UnitRef18C *)arg0->unk18C)->unk4F -
+        ((UnitRef18C *)arg0->unk18C)->unk47 -
+        ((UnitRef188 *)arg0->unk188)->unk20;
+    arg0->unk1A8[7] = ((UnitRef18C *)arg0->unk18C)->unk50 -
+        ((UnitRef18C *)arg0->unk18C)->unk48 -
+        ((UnitRef188 *)arg0->unk188)->unk21;
+    arg0->unk1A8[8] = 0x28 - ((UnitRef188 *)arg0->unk188)->unk22;
+    arg0->unk1A8[9] = ((UnitRef18C *)arg0->unk18C)->unk52 -
+        ((UnitRef18C *)arg0->unk18C)->unk4A -
+        ((UnitRef188 *)arg0->unk188)->unk23;
+    arg0->unk1A8[10] = ((UnitRef18C *)arg0->unk18C)->unk53 -
+        ((UnitRef18C *)arg0->unk18C)->unk4B -
+        ((UnitRef188 *)arg0->unk188)->unk24;
+    arg0->unk1A8[2] = 0x14 - ((UnitRef18C *)arg0->unk18C)->unk3E;
 }
