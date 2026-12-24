@@ -3,9 +3,9 @@ extern char lbl_80285968[];
 extern char lbl_80285990[];
 extern int lbl_803682A4;
 
-extern void fn_8000A388(void*, void*, void*);
-extern void fn_8000C188(void*);
-extern void* fn_8000CAF0(void*, int);
+extern void ForEachProcInstanceByDescriptor(void*, void*, void*);
+extern void ProcClearCallback(void*);
+extern void* CreateProcInstance(void*, int);
 extern void fn_800536E4(void*, void*);
 extern void fn_80055D9C(void*);
 extern void fn_80059138(void*, void*, int, int);
@@ -35,7 +35,7 @@ void fn_80053D98(void* arg) {
         lbl_803682A4 = lbl_803682A4 & ~1;
     }
     if (*(unsigned char*)((char*)*(void**)((char*)*(void**)((char*)arg + 0x30) + 0x2c) + 5) != 0) {
-        void* mgr = fn_8000CAF0(lbl_80285968, 4);
+        void* mgr = CreateProcInstance(lbl_80285968, 4);
         *(unsigned int*)((char*)mgr + 0x60) = 0x708;
     }
     sub = *(void**)((char*)arg + 0x30);
@@ -70,8 +70,8 @@ void fn_80053F08(void* arg) {
     struct BtlAnmFind local;
     local.key = arg;
     local.out = 0;
-    fn_8000A388(lbl_80285990, fn_800536E4, &local);
+    ForEachProcInstanceByDescriptor(lbl_80285990, fn_800536E4, &local);
     if (local.out == 0) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }

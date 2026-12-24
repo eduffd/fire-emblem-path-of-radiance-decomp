@@ -1,9 +1,9 @@
 
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8008BF68(...);
 extern void StartSoundEffect(...);
 
@@ -258,7 +258,7 @@ asm void fn_80134988(...) {
     lha r26, 0x46(r25)
     li r3, -0x1
     lfs f1, lbl_8036A5AC(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r26
     lha r0, 0x42(r25)
     subf r4, r3, r4
@@ -287,7 +287,7 @@ asm void fn_80134988(...) {
     L34b34:
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)

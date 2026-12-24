@@ -3,10 +3,10 @@ extern void fn_8001DD54(...);
 extern void fn_8001F85C(...);
 extern void fn_8002011C(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
+extern void SetActiveMapGrid(...);
 extern void fn_80037D54(...);
 extern void fn_80038128(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 
 extern unsigned char lbl_802CA264[];
 extern unsigned char lbl_802CA518[];
@@ -27,7 +27,7 @@ asm void fn_801A3F14(...) {
     LA3F40:
     addi r3, r31, 0x1bc
     li r4, 0x54
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA40D0
     lis r3, lbl_802CA264@ha
@@ -40,7 +40,7 @@ asm void fn_801A3F14(...) {
     lwz r26, 0x184(r28)
     addi r3, r28, 0x1bc
     li r4, 0x54
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA3F98
     cmpwi r27, 0x3
@@ -86,7 +86,7 @@ asm void fn_801A3F14(...) {
     LA400C:
     addi r3, r3, 0x1bc
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LA4028
     li r3, 0x0
@@ -144,7 +144,7 @@ asm void fn_801A3F14(...) {
     LA40D0:
     addi r3, r31, 0x1bc
     li r4, 0x55
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA43BC
     lis r3, lbl_802CA264@ha
@@ -157,7 +157,7 @@ asm void fn_801A3F14(...) {
     lwz r26, 0x184(r28)
     addi r3, r28, 0x1bc
     li r4, 0x55
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA4128
     cmpwi r27, 0x3
@@ -227,7 +227,7 @@ asm void fn_801A3F14(...) {
     LA41E8:
     mr r3, r29
     li r4, 0x6
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     mr r3, r29
     li r4, 0x8
     li r5, 0x0

@@ -33,7 +33,7 @@ int fn_8013FEF0(void) {
     return lbl_80367AD8++;
 }
 
-void fn_8013FF00(Work* work, void* val) {
+void MoveWorkValueToEnd(Work* work, void* val) {
     void* a;
     void* b;
     void* c;

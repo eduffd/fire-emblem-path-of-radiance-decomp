@@ -1,22 +1,22 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009C20(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DestroyProcInstances(...);
 extern void fn_8000BF6C(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D2BC(...);
+extern void CreateProcInstance(...);
+extern void FindNamedData(...);
 extern void fn_8005C8B4(...);
 extern void fn_800AA1CC(...);
 extern void fn_800AA208(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void ConcatString(...);
 extern void fn_800D75FC(...);
 extern void fn_800D764C(...);
@@ -78,7 +78,7 @@ asm void fn_80108A18(...) {
     stw r28, 0x70(r1)
     mr r28, r4
     mr r4, r0
-    bl fn_800C9ABC
+    bl ConstructString
     lis r4, lbl_80273A58@ha
     addi r3, r1, 0x4c
     addi r5, r4, lbl_80273A58@l
@@ -90,7 +90,7 @@ asm void fn_80108A18(...) {
     addi r4, r4, lbl_80273A58@l
     addi r5, r1, 0x14
     addi r4, r4, 0x12
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     mr r4, r28
     mr r5, r29
@@ -100,13 +100,13 @@ asm void fn_80108A18(...) {
     bl fn_800D764C
     addi r3, r1, 0x40
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x4c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x58
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, lbl_8028F350@ha
     lis r4, lbl_80273A58@ha
     addi r0, r3, lbl_8028F350@l
@@ -115,20 +115,20 @@ asm void fn_80108A18(...) {
     stw r0, 0xc(r31)
     addi r4, r4, 0x19
     addi r5, r1, 0x10
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     addi r4, r1, 0x34
     bl fn_800D75FC
     stw r3, 0x424(r31)
     addi r3, r1, 0x34
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80273A58@ha
     addi r3, r1, 0x28
     addi r4, r4, lbl_80273A58@l
     addi r5, r1, 0xc
     addi r4, r4, 0x25
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     addi r4, r1, 0x28
     bl fn_800D75FC
@@ -136,13 +136,13 @@ asm void fn_80108A18(...) {
     li r4, -0x1
     stw r3, 0x418(r31)
     addi r3, r1, 0x28
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80273A58@ha
     addi r3, r1, 0x1c
     addi r4, r4, lbl_80273A58@l
     addi r5, r1, 0x8
     addi r4, r4, 0x2b
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     addi r4, r1, 0x1c
     bl fn_800D75FC
@@ -150,7 +150,7 @@ asm void fn_80108A18(...) {
     li r4, -0x1
     stw r3, 0x41c(r31)
     addi r3, r1, 0x1c
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, fn_80108970@ha
     lwz r4, 0x428(r31)
     addi r0, r3, fn_80108970@l
@@ -185,7 +185,7 @@ asm void fn_80108BD0(...) {
     mr r30, r5
     stw r29, 0x14(r1)
     mr r29, r4
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r7, 0x14(r3)
     addi r4, r29, 0x2
     add r6, r29, r31
@@ -254,7 +254,7 @@ asm void fn_80108CB8(...) {
     and r0, r5, r0
     rlwinm. r0, r0, 0, 22, 22
     beq L80108CEC
-    bl fn_8000C188
+    bl ProcClearCallback
     L80108CEC:
     lwz r4, lbl_80367240(r0)
     lis r0, 0x4330
@@ -453,7 +453,7 @@ asm void fn_80108FA8(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r29, r3
     li r31, 0x0
     mr r30, r29
@@ -606,7 +606,7 @@ asm void fn_80109180(...) {
     L801091AC:
     li r4, 0x3
     L801091B0:
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r31
     mr r31, r3
     bl fn_80109F88
@@ -693,7 +693,7 @@ asm void fn_80109244(...) {
     lbz r3, 0x60(r31)
     bl Prim2DSetAlphaScale
     lbz r3, 0x61(r31)
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r30, 0x30(r31)
     lfs f4, 0x3c(r31)
@@ -781,7 +781,7 @@ asm void fn_80109244(...) {
     li r3, 0xff
     bl Prim2DSetAlphaScale
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -903,7 +903,7 @@ asm void fn_80109448(...) {
     lis r3, lbl_8028F374@ha
     mr r4, r30
     addi r3, r3, lbl_8028F374@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r4, 0x18(r3)
     clrlwi r0, r31, 24
     lfs f0, lbl_8036A138(r0)
@@ -1098,7 +1098,7 @@ asm void fn_80109890(...) {
     cror eq, gt, eq
     bne L801098D0
     stfs f1, 0x38(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L801098D0:
     lbz r3, 0x35(r31)
     lfs f1, 0x40(r31)

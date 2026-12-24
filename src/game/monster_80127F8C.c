@@ -7,7 +7,7 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern float lbl_8036A404;
 extern double lbl_8036A3C0;
@@ -34,7 +34,7 @@ asm void fn_80127F8C(...) {
     lfs f1, lbl_8036A404(r0)
     extsh r29, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lwz r5, 0x3c(r31)
     subf r3, r3, r29
     lha r0, 0x32(r28)

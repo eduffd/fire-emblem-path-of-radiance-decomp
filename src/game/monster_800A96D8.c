@@ -14,7 +14,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void DrawText(...);
 extern void fn_800EB884(...);
 extern unsigned char lbl_8026E470[];
@@ -198,7 +198,7 @@ asm void fn_800A9950(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r30, r3
     lwz r3, 0x3c(r31)
     lwz r12, 0x4(r3)

@@ -2,7 +2,7 @@
 
 extern unsigned char lbl_8028CDF0[0xA0];
 extern void DestroyProcInstances(void*);
-extern void fn_8000CAF0(void*, int);
+extern void CreateProcInstance(void*, int);
 extern void* FindProcInstance(void*);
 extern void fn_800F2E70(void);
 extern void fn_800F0774(void);
@@ -12,7 +12,7 @@ void fn_800AA134(void) {
 }
 
 void fn_800AA15C(void) {
-    fn_8000CAF0(lbl_8028CDF0, 4);
+    CreateProcInstance(lbl_8028CDF0, 4);
 }
 
 int fn_800AA188(void) {

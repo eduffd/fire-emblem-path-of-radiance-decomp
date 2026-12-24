@@ -11,7 +11,7 @@ extern unsigned char lbl_80296FA8[];
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern void fn_80183AB4(void*, int, int, int, void*);
 typedef struct Entry {
     unsigned char pad[0x188];
@@ -26,7 +26,7 @@ static inline unsigned char* initp(void) {
     if (q == 0) {
         q = GetEventProcInstance();
     }
-    return fn_8000CAF0(lbl_80296FA8, (int)q);
+    return CreateProcInstance(lbl_80296FA8, (int)q);
 }
 
 int fn_801A087C(int arg0) {

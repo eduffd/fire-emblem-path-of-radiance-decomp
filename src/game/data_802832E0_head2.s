@@ -395,7 +395,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80025540
 	.4byte fn_80025548
 	.4byte fn_80025550

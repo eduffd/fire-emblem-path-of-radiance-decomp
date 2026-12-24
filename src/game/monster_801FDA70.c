@@ -1,6 +1,6 @@
 
 extern void fn_8000C510(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8000CD60(...);
 extern unsigned char lbl_8029B540[];
 extern unsigned char lbl_8029B550[];
@@ -24,7 +24,7 @@ asm void fn_801FDA70(...) {
     stw r0, 0x34(r1)
     addi r3, r5, lbl_8029B550@l
     stmw r22, 0x8(r1)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr. r23, r3
     beq LFDC64
     lis r4, 0x1
@@ -61,7 +61,7 @@ asm void fn_801FDA70(...) {
     blt LFDC64
     mr r3, r26
     mr r4, r23
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r25, 0x0
     mr r24, r3
     LFDB28:
@@ -188,7 +188,7 @@ asm void fn_801FDC78(...) {
     blt LFDE40
     mr r3, r28
     mr r4, r25
-    bl fn_8000CAF0
+    bl CreateProcInstance
     li r27, 0x0
     mr r26, r3
     LFDD00:

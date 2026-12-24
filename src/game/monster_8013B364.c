@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8013692C(...);
 extern void fn_8013BA08(...);
@@ -73,7 +73,7 @@ asm void fn_8013B364(...) {
     extsh. r0, r30
     ble L3B448
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L3B448:
     lwz r0, 0x24(r1)
     mr r3, r31

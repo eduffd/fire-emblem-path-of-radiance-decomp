@@ -1,5 +1,5 @@
 extern void fn_8006D8E8(void* arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern char lbl_80285BF0[];
 
 void* fn_800578F0(void* arg0, short arg1) {
@@ -12,18 +12,18 @@ void* fn_800578F0(void* arg0, short arg1) {
         if (r31 != 0) {
             if (r31 != 0) {
                 fn_8006D8E8(*(void**)((char*)r31 + 0x30));
-                fn_800C428C(r31);
+                OperatorDelete(r31);
             }
         }
         r31 = *(void**)((char*)arg0 + 0x28);
         if (r31 != 0) {
             if (r31 != 0) {
                 fn_8006D8E8(*(void**)((char*)r31 + 0x30));
-                fn_800C428C(r31);
+                OperatorDelete(r31);
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

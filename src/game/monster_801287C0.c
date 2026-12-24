@@ -1,9 +1,9 @@
 
 extern void fn_800056A0(...);
 extern void DestroyProcInstances(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80016180(...);
 extern void fn_80019E04(...);
 extern void fn_8001FC40(...);
@@ -42,7 +42,7 @@ extern void fn_801001B8(...);
 extern void fn_801001F0(...);
 extern void fn_80100BA4(...);
 extern void fn_801014BC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8010FE08(...);
 extern void fn_8010FEEC(...);
 extern void fn_801287C0(...);
@@ -96,7 +96,7 @@ asm void fn_801287C0(...) {
     stmw r26, 0x18(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L287f0
     li r3, 0x0
@@ -114,7 +114,7 @@ asm void fn_801287C0(...) {
     L28814:
     addi r3, r31, 0x1bc
     li r4, 0x5b
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L28a28
     mr r3, r31
@@ -516,7 +516,7 @@ asm void fn_80128D98(...) {
     L28dc4:
     addi r3, r26, 0x1bc
     li r4, 0x5b
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L28fe8
     mr r3, r26
@@ -1107,7 +1107,7 @@ asm void fn_80129588(...) {
     lis r3, lbl_80290BD0@ha
     li r4, 0x3
     addi r3, r3, lbl_80290BD0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L295c4:
     stw r31, 0x30(r3)
     lwz r0, 0x14(r1)
@@ -1186,7 +1186,7 @@ asm void fn_8012961C(...) {
     lis r3, lbl_80290B70@ha
     li r4, 0x3
     addi r3, r3, lbl_80290B70@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     L296d8:
     bl GetBMap
@@ -1221,7 +1221,7 @@ asm void fn_80129708(...) {
     lis r3, lbl_80290BA4@ha
     li r4, 0x3
     addi r3, r3, lbl_80290BA4@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L29744:
     stw r31, 0x30(r3)
     lwz r0, 0x14(r1)
@@ -1300,7 +1300,7 @@ asm void fn_8012979C(...) {
     lis r3, lbl_80290B3C@ha
     li r4, 0x3
     addi r3, r3, lbl_80290B3C@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     L29858:
     bl GetBMap
@@ -1337,7 +1337,7 @@ asm void fn_80129888(...) {
     lis r3, lbl_80290B70@ha
     li r4, 0x3
     addi r3, r3, lbl_80290B70@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     L298d0:
     bl GetBMap
@@ -1441,7 +1441,7 @@ asm void fn_80129984(...) {
     cmpwi r0, 0x3c
     bne L29a2c
     mr r3, r27
-    bl fn_8000C188
+    bl ProcClearCallback
     L29a2c:
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)
@@ -1492,7 +1492,7 @@ asm void fn_80129A84(...) {
     lis r3, lbl_80290B3C@ha
     li r4, 0x3
     addi r3, r3, lbl_80290B3C@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     L29acc:
     bl GetBMap
@@ -1596,7 +1596,7 @@ asm void fn_80129B80(...) {
     cmpwi r0, 0x3c
     bne L29c28
     mr r3, r27
-    bl fn_8000C188
+    bl ProcClearCallback
     L29c28:
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)
@@ -1739,7 +1739,7 @@ asm void fn_80129CA8(...) {
     lis r3, lbl_80290AE0@ha
     li r4, 0x3
     addi r3, r3, lbl_80290AE0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     L29e14:
     lis r4, lbl_80275740@ha

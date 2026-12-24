@@ -5,7 +5,7 @@ extern void fn_800A58F0(void* arg0);
 extern void* GetEventProcInstance(void);
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern unsigned char fn_800A5C88(void);
 
 extern unsigned int lbl_80367110;
@@ -41,5 +41,5 @@ void fn_800B7748(void* arg0) {
     if (fn_800A5C88() != 0 && (lbl_80367110 & 1) == 0) {
         return;
     }
-    fn_8000C188(arg0);
+    ProcClearCallback(arg0);
 }

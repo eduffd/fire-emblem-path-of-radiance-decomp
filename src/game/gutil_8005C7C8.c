@@ -31,7 +31,7 @@ extern void fn_801505A8(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
 extern void fn_800616A0(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_8006DA64(...);
 extern void fn_800618E4(...);
 extern void fn_8006140C(...);
@@ -2725,7 +2725,7 @@ asm void fn_8005EC18(...) {
     addi r4, r4, lbl_8026B590@l
     li r5, 0x0
     addi r4, r4, 0x27
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r31, r3
     bne L8005EC74
     lis r3, lbl_8026B590@ha
@@ -2828,7 +2828,7 @@ asm void fn_8005EC18(...) {
     addi r4, r4, lbl_8026B590@l
     li r5, 0x0
     addi r4, r4, 0x27
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r29, r3
     bne L8005EDE0
     lis r3, lbl_8026B590@ha

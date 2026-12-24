@@ -1,5 +1,5 @@
 
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void IsHelpProcActive(...);
 
 extern unsigned char lbl_80330D68[];
@@ -19,7 +19,7 @@ asm void fn_8016A9D4(...) {
     extsb r0, r0
     add r3, r30, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r4, lbl_80367110(r0)
     mr r31, r3
     li r3, 0x0

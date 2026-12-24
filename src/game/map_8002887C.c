@@ -2,7 +2,7 @@
 extern void fn_8001FB04(...);
 extern void fn_8001FC34(...);
 extern void fn_800F0B18(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8014CBD8(...);
 extern void fn_80183A90(...);
 extern void fn_80183F30(...);
@@ -69,7 +69,7 @@ asm void fn_800289D0(...) {
     bl fn_800F0B18
     addi r3, r31, 0x1bc
     li r4, 0x4
-    bl fn_80105BC0
+    bl HasSkill
     lbz r0, 0x19e(r31)
     lis r5, lbl_802CA518@ha
     mr r6, r3

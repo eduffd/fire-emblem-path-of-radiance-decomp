@@ -4,18 +4,18 @@
    0x64 burst) plus the unconditional tail at .L_8016E9B0 - reached
    from BOTH the p==0 beq and the burst fallthrough: stb 6 at 0x64
    (the DOL keeps the earlier stb -1 despite no call between: the
-   plain two-store spelling reproduces it) then fn_8000C070(p,
+   plain two-store spelling reproduces it) then ProcJumpToLabel(p,
    0x1d). On p==0 the tail stores 6 through 0x64(0) and calls
-   fn_8000C070(0, 0x1d) - DOL behaviour, preserved. v1 declared it
+   ProcJumpToLabel(0, 0x1d) - DOL behaviour, preserved. v1 declared it
    void and missed by ONE word: the DOL epilogue carries mr r3, r31
    after the tail call - fn_8016E92C RETURNS p (void* like its twin
    fn_8016E9DC); a void declaration lets mwcc drop the dead r3
    setup. */
 
 extern void* CreateProcChild(void*, void*);
-extern void* fn_8000CAF0(void*, void*);
+extern void* CreateProcInstance(void*, void*);
 extern void fn_801403F0(void* arg0);
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern char lbl_80294604[];
 
 void* fn_8016E92C(void* arg0) {
@@ -24,7 +24,7 @@ void* fn_8016E92C(void* arg0) {
     if (arg0 != 0) {
         p = CreateProcChild(lbl_80294604, arg0);
     } else {
-        p = fn_8000CAF0(lbl_80294604, arg0);
+        p = CreateProcInstance(lbl_80294604, arg0);
     }
     if (p != 0) {
         fn_801403F0(p);
@@ -40,6 +40,6 @@ void* fn_8016E92C(void* arg0) {
         *(char*)((char*)p + 0x64) = -1;
     }
     *(char*)((char*)p + 0x64) = 6;
-    fn_8000C070(p, 0x1d);
+    ProcJumpToLabel(p, 0x1d);
     return p;
 }

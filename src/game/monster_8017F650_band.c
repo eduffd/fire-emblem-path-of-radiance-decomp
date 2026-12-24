@@ -24,7 +24,7 @@ typedef struct {
     float x, y, z;
 } V3;
 
-extern void* fn_8000CAF0(void* arg0, int arg1);
+extern void* CreateProcInstance(void* arg0, int arg1);
 extern void fn_8009822C(void* arg0, void* arg1);
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DSetStateTransform(float arg0, float arg1, float arg2, float arg3);
@@ -64,6 +64,6 @@ void fn_8017F650(S* arg0) {
 }
 
 void fn_8017F70C(S* arg0, int arg1) {
-    void* mgr = fn_8000CAF0(&lbl_802954B0, arg1);
+    void* mgr = CreateProcInstance(&lbl_802954B0, arg1);
     *(void**)((char*)mgr + 0x30) = arg0;
 }

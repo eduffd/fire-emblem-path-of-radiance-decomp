@@ -12,7 +12,7 @@ typedef struct {
     TV4* f3c;
 } TF;
 
-extern void fn_8000E0E4(char*);
+extern void ResolveMessageText(char*);
 extern void StartSoundEffect(char*, int);
 extern unsigned char lbl_80367A6C;
 extern unsigned char lbl_80275048[];
@@ -33,7 +33,7 @@ int fn_80127EC0(void) {
 }
 
 void fn_80127EF4(void) {
-    fn_8000E0E4((char*)((int)lbl_80275048 + 0x580));
+    ResolveMessageText((char*)((int)lbl_80275048 + 0x580));
 }
 
 int fn_80127F20(int arg0, TF* arg1, void* arg2) {

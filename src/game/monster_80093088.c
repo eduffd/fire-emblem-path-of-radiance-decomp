@@ -1,5 +1,5 @@
 
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 
 asm void fn_80093088(...) {
     nofralloc
@@ -13,7 +13,7 @@ asm void fn_80093088(...) {
     L930A4:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     bne L930C0

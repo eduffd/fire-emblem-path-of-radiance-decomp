@@ -1,6 +1,6 @@
 
-extern void fn_8000A388(...);
-extern void fn_8000CAF0(...);
+extern void ForEachProcInstanceByDescriptor(...);
+extern void CreateProcInstance(...);
 extern void fn_80055DB0(...);
 extern void fn_80067304(...);
 extern void fn_80067440(...);
@@ -41,7 +41,7 @@ asm void fn_80055DC0(...) {
     stb r8, 0x11(r1)
     stb r8, 0x12(r1)
     stb r8, 0x13(r1)
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lbz r0, 0x10(r1)
     cmplwi r0, 0x0
     bne L80055E5C
@@ -80,7 +80,7 @@ asm void fn_80055DC0(...) {
     lis r3, lbl_80285BB0@ha
     mr r4, r30
     addi r3, r3, lbl_80285BB0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x0(r28)
     mr r30, r3
     lwz r5, 0x4(r28)
@@ -178,7 +178,7 @@ asm void fn_80055FB4(...) {
     stb r8, 0x11(r1)
     stb r8, 0x12(r1)
     stb r8, 0x13(r1)
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lbz r0, 0x10(r1)
     cmplwi r0, 0x0
     bne L80056050
@@ -217,7 +217,7 @@ asm void fn_80055FB4(...) {
     lis r3, lbl_80285BB0@ha
     mr r4, r30
     addi r3, r3, lbl_80285BB0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x0(r28)
     mr r30, r3
     lwz r5, 0x4(r28)

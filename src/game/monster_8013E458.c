@@ -1,6 +1,6 @@
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DAddStateDepth(float);
-extern void fn_80009B80(int);
+extern void Prim2DSetRgbScale(int);
 extern void Prim2DEndStateSetup(void);
 
 extern float lbl_8036A6D0;
@@ -18,7 +18,7 @@ void fn_8013E478(void* arg0) {
     method(obj);
     Prim2DBeginStateSetup();
     Prim2DAddStateDepth(lbl_8036A6D0);
-    fn_80009B80(0x80);
+    Prim2DSetRgbScale(0x80);
     Prim2DEndStateSetup();
 }
 

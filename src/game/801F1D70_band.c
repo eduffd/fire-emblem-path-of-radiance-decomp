@@ -4,10 +4,10 @@ typedef struct Mon {
 } Mon;
 
 extern void* CreateProcChild(void*, void*);
-extern void* fn_800C4638(int, void*, int);
+extern void* HeapAllocWrapper(int, void*, int);
 extern unsigned char fn_800A5C88(void);
 extern void fn_800A5D1C(void*, int, int);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void fn_8006EDA0(void*);
 extern void HeapFree(void*);
 
@@ -18,7 +18,7 @@ extern char lbl_8029A8C8[];
 
 void* fn_801F1D70(void* arg) {
     Mon* p = CreateProcChild(lbl_8029A910, arg);
-    return p->unk30 = fn_800C4638(0xb0, &lbl_8027F730[0xa4], 0);
+    return p->unk30 = HeapAllocWrapper(0xb0, &lbl_8027F730[0xa4], 0);
 }
 
 void fn_801F1DC4(Mon* arg) {
@@ -32,7 +32,7 @@ void fn_801F1DD8(void* arg) {
     int m = (b ^ a) & a;
 
     if (fn_800A5C88() == 0 || (m & 0x1000) != 0) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }
 

@@ -2,7 +2,7 @@
 
 extern unsigned char fn_800A69D8(void* arg0, void* arg1);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(char* arg0, void* arg1);
+extern void* CreateProcInstance(char* arg0, void* arg1);
 extern void DestroyProcInstances(char* arg0);
 extern int fn_8000A274(int arg0);
 extern void fn_8018CF08(void);
@@ -10,7 +10,7 @@ extern void* CreateProcChild(char* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_8005376C(void);
 extern int fn_800537E8(void);
-extern int fn_8000C188(void* arg0);
+extern int ProcClearCallback(void* arg0);
 extern void fn_800558D8(void* arg0);
 extern char* strcpy(char* arg0, const char* arg1);
 extern void fn_8018CFA4(void* arg0, int arg1, void* arg2, int arg3, int arg4);
@@ -46,7 +46,7 @@ int fn_8019E528(void) {
 
 int fn_8019E564(int arg0) {
     if (arg0 != 0) {
-        fn_8000CAF0(lbl_80297070, (void*)GetEventProcInstance());
+        CreateProcInstance(lbl_80297070, (void*)GetEventProcInstance());
     } else {
         DestroyProcInstances(lbl_80297070);
     }
@@ -164,11 +164,11 @@ int fn_8019E7C0(void* arg0) {
 
     if ((lbl_80367110 & 1) != 0) {
         fn_8005376C();
-        ret = fn_8000C188(arg0);
+        ret = ProcClearCallback(arg0);
     } else {
         ret = fn_800537E8();
         if ((ret & 0xFF) == 0) {
-            ret = fn_8000C188(arg0);
+            ret = ProcClearCallback(arg0);
         }
     }
     return ret;

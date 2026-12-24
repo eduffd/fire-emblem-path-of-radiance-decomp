@@ -12,8 +12,8 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_8000C188(...);
+extern void GetProcInstanceByIndex(...);
+extern void ProcClearCallback(...);
 extern void StartSoundEffect(...);
 extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
@@ -109,14 +109,14 @@ asm void fn_80024768(...) {
     extsb r0, r0
     add r3, r30, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x3a(r3)
     stb r0, lbl_80367238(r0)
     lbz r0, 0x62(r30)
     extsb r0, r0
     add r3, r30, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x3b(r3)
     stb r0, lbl_80367239(r0)
     L24844:
@@ -168,12 +168,12 @@ asm void fn_80024768(...) {
     clrlwi. r0, r29, 31
     beq L24964
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lbz r0, 0x62(r30)
     extsb r0, r0
     add r3, r30, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r30
@@ -220,7 +220,7 @@ asm void fn_80024768(...) {
     b L249E4
     L249B4:
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     lbz r3, 0x2c(r29)
     rlwinm. r0, r3, 0, 30, 30
     beq L249E0
@@ -246,7 +246,7 @@ asm void fn_80024768(...) {
     extsb r0, r0
     add r3, r30, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x30(r30)
     lis r4, 0x4330
     lha r3, 0x30(r3)
@@ -261,7 +261,7 @@ asm void fn_80024768(...) {
     lfd f0, 0x8(r1)
     lbz r3, 0x40(r3)
     fsubs f31, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x32(r30)
     lis r4, 0x4330
     lha r3, 0x32(r3)
@@ -276,7 +276,7 @@ asm void fn_80024768(...) {
     lfd f0, 0x10(r1)
     lbz r3, 0x40(r3)
     fsubs f30, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
     lwz r12, 0x10(r12)
@@ -296,7 +296,7 @@ asm void fn_80024768(...) {
     extsb r0, r0
     add r3, r30, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r4, r3
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
@@ -356,7 +356,7 @@ asm void fn_80024B6C(...) {
     xor r0, r4, r5
     lbz r3, 0x40(r3)
     and r30, r5, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     rlwinm. r0, r30, 0, 23, 23
     mr r29, r3
     beq L24BF0
@@ -501,7 +501,7 @@ asm void fn_80024D74(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -580,7 +580,7 @@ asm void fn_80024DE4(...) {
     beq L25044
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -592,7 +592,7 @@ asm void fn_80024DE4(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -609,7 +609,7 @@ asm void fn_80024DE4(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x30(r31)
     lis r4, 0x4330
     lha r3, 0x30(r3)
@@ -624,7 +624,7 @@ asm void fn_80024DE4(...) {
     lfd f0, 0x8(r1)
     lbz r3, 0x40(r3)
     fsubs f31, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x32(r31)
     lis r4, 0x4330
     lha r3, 0x32(r3)
@@ -639,7 +639,7 @@ asm void fn_80024DE4(...) {
     lfd f0, 0x10(r1)
     lbz r3, 0x40(r3)
     fsubs f30, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
     lwz r12, 0x10(r12)
@@ -658,7 +658,7 @@ asm void fn_80024DE4(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r4, r3
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
@@ -700,7 +700,7 @@ asm void fn_80025068(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r4, 0x3a(r31)
     lha r3, 0x32(r3)
     extsh. r0, r4
@@ -904,13 +904,13 @@ asm void fn_80025338(...) {
     L25380:
     addi r0, r30, 0x40
     lbzx r3, r29, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x62(r29)
     mr r31, r3
     extsb r3, r0
     addi r0, r3, 0x40
     lbzx r3, r29, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     subf r0, r31, r3
     mr r4, r29
     cntlzw r0, r0

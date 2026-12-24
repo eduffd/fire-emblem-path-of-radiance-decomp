@@ -6,7 +6,7 @@ extern unsigned char lbl_80285778[];
 
 extern void DestroyProcInstances(void*);
 extern void HeapFree(void*);
-extern void fn_800C428C(void*);
+extern void OperatorDelete(void*);
 void GXInitTexObj(void*, void*, int, int, int, int, int, int);
 void GXInitTexObjLOD(void*, int, int, float, float, float, int, int, int);
 
@@ -26,7 +26,7 @@ void GXDestroyTempTex(void) {
         DestroyProcInstances(&lbl_80285778);
         HeapFree(lbl_803672A8->texBuffer);
         lbl_803672A8->texBuffer = 0;
-        fn_800C428C(lbl_803672A8);
+        OperatorDelete(lbl_803672A8);
         lbl_803672A8 = 0;
     }
 }

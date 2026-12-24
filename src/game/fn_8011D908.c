@@ -10,7 +10,7 @@ extern unsigned short lbl_80367A58;
 extern unsigned long lbl_80367110;
 
 extern void fn_800056CC(char* fmt, ...);
-extern void* fn_8000E0E4(void* arg0);
+extern void* ResolveMessageText(void* arg0);
 extern void fn_80120CE0(void* arg0);
 extern void* fn_8000CA64(void* arg0, void* arg1);
 extern void fn_8012205C(void* arg0);
@@ -25,7 +25,7 @@ void fn_8011D908(void* arg0, void* arg1) {
     void* node;
 
     fn_800056CC(&lbl_80274BB0[0x52], arg0);
-    owner = fn_8000E0E4(arg0);
+    owner = ResolveMessageText(arg0);
     strncpy(lbl_8032FE04, arg0, 0x1e);
     fn_80120CE0(&lbl_80367A58);
     node = fn_8000CA64(lbl_8028FE50, arg1);

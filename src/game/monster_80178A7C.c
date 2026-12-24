@@ -1,12 +1,12 @@
 
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetStateTransform(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_80010770(...);
+extern void GetProcInstanceByIndex(...);
+extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
@@ -76,7 +76,7 @@ asm void fn_80178AFC(...) {
     extsb r3, r4
     addi r0, r3, 0x40
     lbzx r3, r31, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x39(r3)
     cmplwi r0, 0x2
     bne L78B64
@@ -122,7 +122,7 @@ asm void fn_80178B98(...) {
     L78BC0:
     addi r0, r30, 0x40
     lbzx r3, r28, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r31, r3
     lwz r3, 0x3c(r28)
     lwz r12, 0x4(r3)
@@ -229,7 +229,7 @@ asm void fn_80178C5C(...) {
     li r3, 0x80
     L78D54:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x38(r1), 0, 0
     lfd f31, 0x30(r1)
@@ -256,7 +256,7 @@ asm void fn_80178D88(...) {
     lfs f1, lbl_8036AB80(r0)
     bl Prim2DAddStateDepth
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r0, 0x14(r1)
     mtlr r0
@@ -276,7 +276,7 @@ asm void fn_80178DCC(...) {
     extsb r0, r0
     add r3, r29, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r27, r3
     lwz r3, 0x34(r3)
     lha r26, 0x30(r27)
@@ -301,7 +301,7 @@ asm void fn_80178DCC(...) {
     bctrl
     lfs f1, lbl_8036AB6C(r0)
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     subfic r3, r3, 0x1c
     lha r4, 0x38(r29)
     srwi r0, r3, 31
@@ -349,7 +349,7 @@ asm void fn_80178DCC(...) {
     li r3, 0x80
     L78F00:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lbz r0, 0x2d(r29)
     li r5, 0x0
@@ -406,7 +406,7 @@ asm void fn_80178DCC(...) {
     bl Prim2DEndStateSetup
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r26, 0x8(r1)
     lwz r0, 0x24(r1)
@@ -482,7 +482,7 @@ asm void fn_80178FFC(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x30(r31)
     lis r4, 0x4330
     lha r3, 0x30(r3)
@@ -497,7 +497,7 @@ asm void fn_80178FFC(...) {
     lfd f0, 0x8(r1)
     lbz r3, 0x40(r3)
     fsubs f31, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x32(r31)
     lis r4, 0x4330
     lha r3, 0x32(r3)
@@ -512,7 +512,7 @@ asm void fn_80178FFC(...) {
     lfd f0, 0x10(r1)
     lbz r3, 0x40(r3)
     fsubs f30, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
     lwz r12, 0x10(r12)
@@ -534,7 +534,7 @@ asm void fn_80178FFC(...) {
     beq L79224
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -546,7 +546,7 @@ asm void fn_80178FFC(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31

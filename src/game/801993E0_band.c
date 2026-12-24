@@ -8,9 +8,9 @@ extern void fn_80198CA4(void*);
 extern void fn_800E5B68(void*);
 extern void fn_801986E0(void*);
 extern void fn_800E5DEC(void*, void*);
-extern void fn_800C9A60(void*, int);
+extern void DestroyString(void*, int);
 extern void fn_800E5F84(void*, int);
-extern void fn_800C428C(void*);
+extern void OperatorDelete(void*);
 
 extern char lbl_80296840[];
 
@@ -49,12 +49,12 @@ void fn_801994B8(void* arg0, void* arg1) {
 void* fn_80199508(void* arg0, int arg1) {
     if (arg0 != 0) {
         *(void**)((char*)arg0 + 0x40) = lbl_80296840;
-        fn_800C9A60((char*)arg0 + 0x138, -1);
-        fn_800C9A60((char*)arg0 + 0x12c, -1);
-        fn_800C9A60((char*)arg0 + 0x118, -1);
+        DestroyString((char*)arg0 + 0x138, -1);
+        DestroyString((char*)arg0 + 0x12c, -1);
+        DestroyString((char*)arg0 + 0x118, -1);
         fn_800E5F84(arg0, 0);
         if ((short)arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

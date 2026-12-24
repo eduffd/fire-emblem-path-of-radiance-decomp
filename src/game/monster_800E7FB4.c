@@ -4,10 +4,10 @@ extern void fn_800C8F48(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
 extern void GetStringData(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void CopyStringRange(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DC010(...);
 extern void fn_800DC018(...);
 extern void fn_800DF6DC(...);
@@ -40,11 +40,11 @@ asm void fn_800E81A0(...) {
     addi r3, r1, 0x14
     li r4, 0x0
     addi r6, r6, 0x6
-    bl fn_800C9400
+    bl CompareStringRange
     mr r31, r3
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     cmpwi r31, 0x0
     bne L800E82B0
     mr r4, r30
@@ -64,7 +64,7 @@ asm void fn_800E81A0(...) {
     mr r31, r3
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     cmplwi r31, 0x0
     bne L800E8268
     b L800E828C
@@ -122,19 +122,19 @@ asm void fn_800E82D8(...) {
     addi r4, r4, lbl_80272230@l
     addi r5, r1, 0x14
     addi r4, r4, 0xae
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r29
     addi r3, r1, 0x88
     addi r5, r1, 0x3c
     bl fn_800C91EC
     addi r3, r1, 0x3c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80272230@ha
     addi r3, r1, 0x24
     addi r4, r4, lbl_80272230@l
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     addi r3, r1, 0x48
     addi r4, r1, 0x88
     addi r5, r1, 0x24
@@ -142,10 +142,10 @@ asm void fn_800E82D8(...) {
     addi r4, r1, 0x48
     addi r3, r1, 0x18
     addi r5, r1, 0xc
-    bl fn_800C9ABC
+    bl ConstructString
     addi r3, r1, 0x24
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, lbl_80272230@ha
     addi r3, r3, lbl_80272230@l
     addi r3, r3, 0xa0
@@ -157,7 +157,7 @@ asm void fn_800E82D8(...) {
     addi r3, r1, 0x18
     li r4, 0x0
     addi r6, r6, 0xa0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne L800E8400
     lis r4, lbl_80272230@ha
@@ -165,7 +165,7 @@ asm void fn_800E82D8(...) {
     addi r4, r4, lbl_80272230@l
     addi r5, r1, 0x10
     addi r4, r4, 0xa5
-    bl fn_800C9ABC
+    bl ConstructString
     addi r3, r1, 0x68
     addi r4, r1, 0x88
     addi r5, r1, 0x30
@@ -174,7 +174,7 @@ asm void fn_800E82D8(...) {
     addi r3, r1, 0x30
     li r4, -0x1
     stw r0, 0x40(r30)
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x88
     bl fn_800C8F48
     b L800E8408
@@ -184,7 +184,7 @@ asm void fn_800E82D8(...) {
     L800E8408:
     addi r3, r1, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L800E8414:
     mr r3, r30
     addi r4, r1, 0x88

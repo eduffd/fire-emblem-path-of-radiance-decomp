@@ -3,9 +3,9 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_800A8A88(...);
 extern void fn_800C3E54(...);
@@ -64,7 +64,7 @@ L78818:
     lis r3, lbl_80278080@ha
     addi r3, r3, lbl_80278080@l
     addi r3, r3, 0x58d
-    bl fn_8000E0E4
+    bl ResolveMessageText
 L78828:
     mr r31, r3
 L7882C:
@@ -81,7 +81,7 @@ L7882C:
     srawi r0, r0, 1
     li r3, -0x1
     extsh r30, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x16
     mr r3, r30
     srawi r0, r0, 1
@@ -125,7 +125,7 @@ asm void fn_801788A0(...) {
     addi r3, r3, lbl_80278080@l
     lha r30, 0x3e(r30)
     addi r3, r3, 0x618
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     mr r3, r31
     mr r4, r30
@@ -150,7 +150,7 @@ asm void fn_801788A0(...) {
     lis r3, lbl_80278080@ha
     addi r3, r3, lbl_80278080@l
     addi r3, r3, 0x63e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r31, 0xa0
     mr r6, r3
     mr r4, r30

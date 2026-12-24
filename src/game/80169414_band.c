@@ -16,7 +16,7 @@ extern void fn_800C08AC(char*, void*);
 extern void* CreateProcChild(void*, void*);
 extern void StartSoundEffect(char*, int);
 extern void fn_8013FEF0(void);
-extern void* fn_8000BCA4(char*);
+extern void* FindProcInstanceByName(char*);
 extern void fn_8000A408(void);
 extern void fn_8012C964(void*);
 extern void fn_8013FEE0(void);
@@ -48,7 +48,7 @@ void fn_801694E4(void) {
 
 void fn_80169514(void) {
     fn_8013FEF0();
-    if (fn_8000BCA4(&lbl_80277BC0[0xbe]) != 0) {
+    if (FindProcInstanceByName(&lbl_80277BC0[0xbe]) != 0) {
         fn_8000A408();
     }
 }
@@ -60,7 +60,7 @@ void fn_80169550(void* arg) {
 
 void fn_80169580(void) {
     fn_8013FEE0();
-    if (fn_8000BCA4(&lbl_80277BC0[0xbe]) != 0) {
+    if (FindProcInstanceByName(&lbl_80277BC0[0xbe]) != 0) {
         fn_8000A3F8();
     }
 }

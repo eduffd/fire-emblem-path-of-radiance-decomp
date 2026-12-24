@@ -1,5 +1,5 @@
 
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8013BC10(...);
 
 extern unsigned char lbl_80275048[];
@@ -68,7 +68,7 @@ asm void fn_80126B34(...) {
     mr r3, r31
     mr r4, r28
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

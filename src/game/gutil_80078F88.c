@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 
 extern unsigned char lbl_802EF4C8[];
 extern char lbl_8036723A;
@@ -66,7 +66,7 @@ asm void fn_80079018(...) {
     lwz r4, 0x4(r31)
     lwz r0, 0x0(r4)
     extrwi r4, r0, 8, 8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L9048:
     lwz r4, 0x4(r31)
     li r3, 0x1
@@ -95,7 +95,7 @@ asm void fn_8007906C(...) {
     cmplw r4, r0
     bne L90A8
     extrwi r4, r5, 8, 8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L90A8:
     lwz r4, 0x4(r31)
     li r3, 0x1

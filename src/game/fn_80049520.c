@@ -1,5 +1,5 @@
 extern void* CreateProcChild(void*);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern unsigned char lbl_802856E8[];
 
 void fn_80049520(void* obj, unsigned int flag, float value, void* arg) {
@@ -7,7 +7,7 @@ void fn_80049520(void* obj, unsigned int flag, float value, void* arg) {
     if (flag != 0) {
         result = CreateProcChild(&lbl_802856E8);
     } else {
-        result = fn_8000CAF0(&lbl_802856E8, 3);
+        result = CreateProcInstance(&lbl_802856E8, 3);
     }
     *(float*)((char*)result + 0x38) = value;
     *(void**)((char*)result + 0x3c) = arg;

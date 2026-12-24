@@ -5,14 +5,14 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
-extern void fn_8000E0E4(...);
-extern void fn_800102BC(...);
+extern void ResolveMessageText(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void HeapAlloc(...);
 extern void fn_8013E2C8(...);
 extern void fn_8013E300(...);
@@ -136,7 +136,7 @@ asm void fn_80176EB4(...) {
     sth r6, 0x14(r3)
     stfs f0, 0x18(r3)
     sth r0, 0x1e(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     li r3, 0x4
     lwz r31, 0xc(r1)
@@ -172,7 +172,7 @@ asm void fn_80177028(...) {
     lfs f1, lbl_8036AB6C(r0)
     extsh r29, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r29
     lwz r3, 0x34(r30)
     srawi r0, r0, 1
@@ -252,7 +252,7 @@ asm void fn_80177028(...) {
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lfd f31, 0x50(r1)
@@ -326,7 +326,7 @@ asm void fn_8017729C(...) {
     addi r3, r3, lbl_80278080@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x46a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

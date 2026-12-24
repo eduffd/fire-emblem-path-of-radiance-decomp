@@ -4,7 +4,7 @@
    0x8036AD10-0x8036AD18. Orders consistently with monster_80188DBC_band (text 88DBC < 88EF4,
    sdata2 ACE0 < AD10), closing the row-1674 wall. */
 
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern float LinearInterpolate(float, float, float, float);
 extern void fn_8005F7B0(void*, int);
 
@@ -27,7 +27,7 @@ void fn_80188EF4(struct e8* arg0) {
     arg0->f3c = arg0->f3c + lbl_8036ACF8;
     if (arg0->f3c >= arg0->f38) {
         arg0->f3c = arg0->f38;
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
     dest = (char*)arg0->f30 + 0x1c;
     fn_8005F7B0(dest,

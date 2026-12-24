@@ -1,6 +1,6 @@
 
 extern void FindProcInstance(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void FindWorkValue(...);
 extern void fn_80176888(...);
 extern void fn_8017BC94(...);
@@ -86,7 +86,7 @@ asm void fn_801BE8F0(...) {
     addi r3, r3, lbl_8027C698@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x16e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

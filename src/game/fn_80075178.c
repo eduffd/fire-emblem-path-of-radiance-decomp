@@ -1,7 +1,7 @@
 
-extern void* fn_80037BD0(char* arg0, int arg1);
+extern void* GetItemSlotByIndex(char* arg0, int arg1);
 extern int fn_8003DBA8(void* arg0, void* arg1);
-extern void* fn_8000E0E4(void* arg0);
+extern void* ResolveMessageText(void* arg0);
 extern void fn_80166AE8(int arg0, int arg1, void* arg2, void* arg3);
 
 extern unsigned char lbl_802EF4C8[0x18];
@@ -18,7 +18,7 @@ int fn_80075178(void* arg0, void* arg1, void* arg2) {
         lbz r4, 0x3a(r28)
         addi r3, r3, lbl_802EF4C8@l
         lwz r3, 0x4(r3)
-        bl fn_80037BD0
+        bl GetItemSlotByIndex
         lis r4, lbl_802EF4C8@ha
         li r27, 0
         addi r5, r4, lbl_802EF4C8@l
@@ -55,7 +55,7 @@ int fn_80075178(void* arg0, void* arg1, void* arg2) {
         mr r3, r27
         lha r28, 0x30(r28)
         lwz r27, 0x3c(r31)
-        bl fn_8000E0E4
+        bl ResolveMessageText
         mr r30, r3
         mr r3, r27
         lwz r12, 0x4(r27)

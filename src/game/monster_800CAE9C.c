@@ -1,8 +1,8 @@
 
 extern void fn_8001D2C8(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void sprintf(...);
 extern void strlen(...);
@@ -25,7 +25,7 @@ asm void fn_800CAF74(...) {
     mr r31, r3
     addi r3, r1, 0xc
     stw r30, 0x58(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     lbz r0, lbl_80367878(r0)
     cmplwi r0, 0x0
     beq LCAFD4
@@ -74,7 +74,7 @@ asm void fn_800CAF74(...) {
     bl fn_800C9B6C
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x64(r1)
     lwz r31, 0x5c(r1)
     lwz r30, 0x58(r1)
@@ -96,7 +96,7 @@ asm void fn_800CB070(...) {
     mr r31, r3
     addi r3, r1, 0xc
     stw r30, 0x58(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     lbz r0, lbl_80367878(r0)
     cmplwi r0, 0x0
     beq LCB0D0
@@ -145,7 +145,7 @@ asm void fn_800CB070(...) {
     bl fn_800C9B6C
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x64(r1)
     lwz r31, 0x5c(r1)
     lwz r30, 0x58(r1)

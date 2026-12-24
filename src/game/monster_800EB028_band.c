@@ -18,7 +18,7 @@ struct CardWork {
     void* fileInfo;        /* lbl+0xA01C */
 };
 
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern s32 CARDCreateAsync(s32 chan, const char* path, unsigned long size, void* fileInfo, void* callback);
 
 extern struct CardWork lbl_80320C20;
@@ -27,7 +27,7 @@ extern void fn_800EB80C(void);
 
 static inline unsigned char card_check(void* arg) {
     if (lbl_80320C20.status < 0) {
-        fn_8000C070(arg, 0x63);
+        ProcJumpToLabel(arg, 0x63);
         lbl_80320C20.flag = 0;
         return 1;
     }
@@ -43,7 +43,7 @@ void fn_800EB028(void* arg0) {
         lbl_80320C20.chan, lbl_802725D8 + 0x70, 0x26000,
         &lbl_80320C20.fileInfo, fn_800EB80C);
     if (lbl_80320C20.status < 0) {
-        fn_8000C070(arg0, 0x63);
+        ProcJumpToLabel(arg0, 0x63);
         lbl_80320C20.flag = 0;
     }
 }

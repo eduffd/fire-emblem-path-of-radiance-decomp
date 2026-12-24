@@ -11,7 +11,7 @@ static inline unsigned char sel(unsigned char x) {
 extern unsigned char lbl_80330708[];
 extern char lbl_80268018[];
 
-void fn_80015320(unsigned char mode, unsigned char* p) {
+void BuildPhaseForceMask(unsigned char mode, unsigned char* p) {
     unsigned char t;
     unsigned char x;
 

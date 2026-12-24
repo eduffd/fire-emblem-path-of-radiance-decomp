@@ -1,9 +1,9 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void FindTableRecord(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DF724(...);
 extern void fn_800E4688(...);
 extern void fn_8022C1E8(...);
@@ -58,7 +58,7 @@ LE8914:
     srawi r6, r0, 1
     subi r0, r6, 0x8
     stw r0, 0x6c(r30)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x48
     addi r5, r1, 0x1c
@@ -72,13 +72,13 @@ LE8914:
     bl SetString
     addi r3, r1, 0x1c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_802723E8@ha
     addi r3, r1, 0x10
     addi r4, r4, lbl_802723E8@l
     addi r5, r1, 0x8
     addi r4, r4, 0xc
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x28
     addi r5, r1, 0x10
@@ -90,7 +90,7 @@ LE8914:
     or r0, r0, r5
     srwi r0, r0, 31
     stb r0, 0xb8(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x84(r1)
     mr r3, r30
     lwz r31, 0x7c(r1)
@@ -112,17 +112,17 @@ asm void fn_800E89EC(...) {
     mr. r30, r3
     beq LE8A6C
     lis r3, lbl_8028E2B0@ha
-    lis r4, fn_800C9A60@ha
+    lis r4, DestroyString@ha
     addi r0, r3, lbl_8028E2B0@l
     li r5, 0xc
     stw r0, 0x40(r30)
     addi r3, r30, 0xbc
-    addi r4, r4, fn_800C9A60@l
+    addi r4, r4, DestroyString@l
     li r6, 0x3
     bl fn_8022C1E8
     addi r3, r30, 0xb0
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     cmplwi r30, 0x0
     beq LE8A5C
     lis r4, lbl_8028DED0@ha
@@ -135,7 +135,7 @@ LE8A5C:
     extsh. r0, r31
     ble LE8A6C
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
 LE8A6C:
     lwz r0, 0x14(r1)
     mr r3, r30

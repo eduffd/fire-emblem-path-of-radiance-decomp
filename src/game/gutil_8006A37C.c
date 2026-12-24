@@ -29,7 +29,7 @@ extern void BuildAxisRotationMatrix(...);
 extern void fn_802024D0(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802031A8(...);
 extern void fn_802031E8(...);
 extern void fn_80203270(...);
@@ -756,7 +756,7 @@ asm void fn_8006A930(...) {
     stfs f0, 0x100(r1)
     stfs f0, 0x110(r1)
     stfs f0, 0x120(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x44(r1)
     lfs f0, 0x48(r1)
     fmuls f2, f1, f1
@@ -810,11 +810,11 @@ asm void fn_8006A930(...) {
     addi r4, r1, 0x5c
     addi r3, r1, 0xf4
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x5c
     addi r3, r1, 0x124
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x5c(r1)
     addi r3, r1, 0x3c4
     lfs f2, 0x60(r1)
@@ -891,7 +891,7 @@ asm void fn_8006A930(...) {
     addi r4, r1, 0x74
     addi r3, r1, 0x2a4
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f0, lbl_8036929C(r0)
     lfs f1, 0x74(r1)
     fcmpu cr0, f0, f1
@@ -965,7 +965,7 @@ asm void fn_8006A930(...) {
     stfs f0, 0xa0(r1)
     stfs f0, 0xb0(r1)
     stfs f0, 0xc0(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x14(r1)
     lfs f0, 0x18(r1)
     fmuls f2, f1, f1
@@ -1019,11 +1019,11 @@ asm void fn_8006A930(...) {
     addi r4, r1, 0x2c
     addi r3, r1, 0x94
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x2c
     addi r3, r1, 0xc4
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x2c(r1)
     addi r3, r1, 0x244
     lfs f2, 0x30(r1)
@@ -1079,7 +1079,7 @@ asm void fn_8006A930(...) {
     addi r4, r1, 0x68
     addi r3, r1, 0x154
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, lbl_8036929C(r0)
     lfs f2, 0x68(r1)
     fcmpu cr0, f1, f2
@@ -1673,7 +1673,7 @@ asm void fn_8006B39C(...) {
     stfs f0, 0xec(r1)
     stfs f0, 0xfc(r1)
     stfs f0, 0x10c(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x44(r1)
     lfs f0, 0x48(r1)
     fmuls f2, f1, f1
@@ -1727,11 +1727,11 @@ asm void fn_8006B39C(...) {
     addi r4, r1, 0x5c
     addi r3, r1, 0xe0
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x5c
     addi r3, r1, 0x110
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x5c(r1)
     addi r3, r1, 0x3b0
     lfs f2, 0x60(r1)
@@ -1805,7 +1805,7 @@ asm void fn_8006B39C(...) {
     addi r4, r1, 0x74
     addi r3, r1, 0x290
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f0, lbl_8036929C(r0)
     lfs f1, 0x74(r1)
     fcmpu cr0, f0, f1
@@ -1876,7 +1876,7 @@ asm void fn_8006B39C(...) {
     stfs f0, 0x8c(r1)
     stfs f0, 0x9c(r1)
     stfs f0, 0xac(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x14(r1)
     lfs f0, 0x18(r1)
     fmuls f2, f1, f1
@@ -1930,11 +1930,11 @@ asm void fn_8006B39C(...) {
     addi r4, r1, 0x2c
     addi r3, r1, 0x80
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x2c
     addi r3, r1, 0xb0
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x2c(r1)
     addi r3, r1, 0x230
     lfs f2, 0x30(r1)
@@ -1987,7 +1987,7 @@ asm void fn_8006B39C(...) {
     addi r4, r1, 0x68
     addi r3, r1, 0x140
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, lbl_8036929C(r0)
     lfs f2, 0x68(r1)
     fcmpu cr0, f1, f2
@@ -2097,7 +2097,7 @@ asm void fn_8006C100(...) {
     stfs f0, 0x44(r1)
     stfs f0, 0x54(r1)
     stfs f0, 0x64(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x14(r1)
     lfs f0, 0x18(r1)
     fmuls f2, f1, f1
@@ -2151,11 +2151,11 @@ asm void fn_8006C100(...) {
     addi r4, r1, 0x2c
     addi r3, r1, 0x38
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x2c
     addi r3, r1, 0x68
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x2c(r1)
     mr r3, r30
     lfs f2, 0x30(r1)

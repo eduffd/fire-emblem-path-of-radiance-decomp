@@ -1,5 +1,5 @@
 /* fn_8012767C (132B, .text 0x8012767C-0x80127700) carved from
-   game/monster_801275BC.s. Pair-flag leave with fn_80127700 (which sets
+   game/monster_801275BC.s. Pair-flag leave with UpdatePadActorInput (which sets
    0x20 / clears 0x80): clears lbl_80367110 value-bit 0x20 via the rlwinm
    wrap mask MB=27/ME=25, then sets 0x80 via ori — two register-forwarded
    RMWs on the same global with no reload between them (row-1912

@@ -15,7 +15,7 @@ extern const float lbl_803690C0;
 
 extern void* CreateProcChild(void*, unsigned int);
 extern void* HeapAlloc(void*);
-extern void* fn_8000D354(void*);
+extern void* FindNamedEntry(void*);
 
 typedef struct BtlAnmSub BtlAnmSub;
 
@@ -87,7 +87,7 @@ void* fn_80053AE8(void* arg, unsigned int type) {
     sub->unk39 = color.g;
     sub->unk3A = color.b;
     sub->unk3B = color.a;
-    sub->unk2C = fn_8000D354(arg);
+    sub->unk2C = FindNamedEntry(arg);
     sub->unk20 = lbl_80369084;
     sub->unk24 = lbl_80369084;
     sub->unk28 = lbl_80369084;

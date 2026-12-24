@@ -5,7 +5,7 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern char jumptable_80285658[];
 
 asm void fn_800398B0(...) {
@@ -439,7 +439,7 @@ asm void fn_800398B0(...) {
     lbz r31, 0x3e(r5)
     extsb r0, r0
     add r31, r31, r0
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lbz r0, 0x1d1(r30)
     neg r4, r5

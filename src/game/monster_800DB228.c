@@ -3,8 +3,8 @@ extern void MeasureTextWidth(...);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800E4688(...);
 extern void fn_800E7E4C(...);
 extern void strlen(...);
@@ -112,7 +112,7 @@ asm void fn_800DB338(...) {
     stw r0, 0xd0(r1)
     stw r0, 0xcc(r1)
     stw r0, 0xc8(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0xa8
     addi r5, r1, 0x3c
@@ -135,7 +135,7 @@ asm void fn_800DB338(...) {
     stw r6, 0xdc(r1)
     stw r5, 0xe0(r1)
     stw r0, 0xe4(r1)
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0xc8
     bl strlen
     mr r5, r3
@@ -147,7 +147,7 @@ asm void fn_800DB338(...) {
     addi r4, r4, lbl_80271560@l
     addi r5, r1, 0x10
     addi r4, r4, 0x5
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x88
     addi r5, r1, 0x30
@@ -159,13 +159,13 @@ asm void fn_800DB338(...) {
     or r0, r0, r5
     srwi r0, r0, 31
     stb r0, 0xb8(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271560@ha
     addi r3, r1, 0x24
     addi r4, r4, lbl_80271560@l
     addi r5, r1, 0xc
     addi r4, r4, 0xa
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x68
     addi r5, r1, 0x24
@@ -177,13 +177,13 @@ asm void fn_800DB338(...) {
     or r0, r0, r5
     srwi r0, r0, 31
     stb r0, 0xb9(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271560@ha
     addi r3, r1, 0x18
     addi r4, r4, lbl_80271560@l
     addi r5, r1, 0x8
     addi r4, r4, 0x11
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x48
     addi r5, r1, 0x18
@@ -192,7 +192,7 @@ asm void fn_800DB338(...) {
     addi r3, r1, 0x18
     li r4, -0x1
     stw r0, 0xbc(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0xbc(r30)
     cmpwi r0, 0x0
     bne LDB4F0

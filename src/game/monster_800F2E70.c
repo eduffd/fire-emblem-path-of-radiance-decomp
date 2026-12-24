@@ -1,20 +1,20 @@
 
-extern void fn_8000D354(void);
-extern void fn_80015320(void);
+extern void FindNamedEntry(void);
+extern void BuildPhaseForceMask(void);
 extern void fn_80015610(void);
 extern void fn_80019DBC(void);
 extern void fn_80019E04(void);
 extern void fn_80019E24(void);
-extern void fn_8001C5F8(void);
+extern void DestroyItemFlags(void);
 extern void fn_8001C76C(void);
-extern void fn_8001CB64(void);
+extern void GetItemFlags(void);
 extern void fn_8001D780(void);
 extern void fn_8001D818(void);
 extern void fn_8001DD54(void);
 extern void fn_8001DDBC(void);
 extern void fn_8001EF80(void);
 extern void fn_80022DAC(void);
-extern void fn_80022FD8(void);
+extern void SetActiveMapGrid(void);
 extern void fn_8002C47C(void);
 extern void fn_8002C530(void);
 extern void fn_8002C6F4(void);
@@ -23,13 +23,13 @@ extern void fn_8002F680(void);
 extern void fn_8002F6E8(void);
 extern void fn_8002F728(void);
 extern void fn_8002F740(void);
-extern void fn_80037BBC(void);
+extern void GetItemSlot(void);
 extern void fn_80037D54(void);
 extern void fn_80037E00(void);
 extern void fn_8003863C(void);
 extern void fn_800386E0(void);
-extern void fn_8003A398(void);
-extern void fn_8003B2D0(void);
+extern void CalculateMovement(void);
+extern void CalculateMaxHp(void);
 extern void fn_8005C890(void);
 extern void fn_8006140C(void);
 extern void fn_800616A0(void);
@@ -71,7 +71,7 @@ extern void fn_800FDF38(void);
 extern void fn_800FE2A0(void);
 extern void fn_800FE84C(void);
 extern void fn_800FFC00(void);
-extern void fn_80105BC0(void);
+extern void HasSkill(void);
 extern void fn_8010FA2C(void);
 extern void fn_8010FF24(void);
 extern void fn_80110030(void);
@@ -318,7 +318,7 @@ asm void fn_800F30E0(...) {
     bl fn_80022DAC
     mr r3, r22
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r31)
     addis r4, r22, 0x1
     lbz r3, 0x19e(r31)
@@ -446,7 +446,7 @@ asm void fn_800F32A4(...) {
     LF3314:
     addi r4, r1, 0x8
     li r3, 0x1
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802CA518@ha
     li r25, 0x1
     addi r30, r3, lbl_802CA518@l
@@ -497,7 +497,7 @@ asm void fn_800F32A4(...) {
     li r23, 0x0
     LF33d0:
     mr r3, r22
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r23, 24
     add r0, r3, r0
@@ -659,7 +659,7 @@ asm void fn_800F35B0(...) {
     li r3, 0x1
     lhz r0, 0xe(r5)
     sth r0, 0x1a(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802CA518@ha
     li r28, 0x1
     addi r31, r3, lbl_802CA518@l
@@ -716,7 +716,7 @@ asm void fn_800F35B0(...) {
     li r25, 0x0
     LF36e0:
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r25, 24
     add r0, r3, r0
@@ -811,7 +811,7 @@ asm void fn_800F35B0(...) {
     neg r0, r5
     or r0, r0, r5
     srwi r25, r0, 31
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r25
     lmw r24, 0x30(r1)
     lwz r0, 0x54(r1)
@@ -852,7 +852,7 @@ asm void fn_800F3860(...) {
     bl fn_80022DAC
     mr r3, r19
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r29)
     addis r4, r19, 0x1
     lbz r3, 0x19e(r29)
@@ -881,7 +881,7 @@ asm void fn_800F3860(...) {
     li r3, 0x1
     lhz r0, 0xe(r5)
     sth r0, 0x22(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802CA518@ha
     li r22, 0x1
     addi r31, r3, lbl_802CA518@l
@@ -938,7 +938,7 @@ asm void fn_800F3860(...) {
     li r20, 0x0
     LF3a0c:
     mr r3, r29
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r20, 24
     add r0, r3, r0
@@ -1040,7 +1040,7 @@ asm void fn_800F3860(...) {
     addi r5, r4, lbl_8032B3C0@l
     lbz r19, 0x21c(r5)
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r19
     lmw r19, 0x3c(r1)
     lwz r0, 0x74(r1)
@@ -1078,7 +1078,7 @@ asm void fn_800F3BA4(...) {
     bl fn_80022DAC
     mr r3, r29
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r20)
     addis r4, r29, 0x1
     lbz r3, 0x19e(r20)
@@ -1142,7 +1142,7 @@ asm void fn_800F3BA4(...) {
     lbz r17, 0x19f(r20)
     extsb r16, r16
     extsb r17, r17
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -1347,7 +1347,7 @@ asm void fn_800F3F50(...) {
     bl fn_80022DAC
     mr r3, r14
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r29)
     addis r4, r14, 0x1
     lbz r3, 0x19e(r29)
@@ -1372,7 +1372,7 @@ asm void fn_800F3F50(...) {
     lis r28, 0x8000
     extsb r17, r17
     extsb r16, r16
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -1509,7 +1509,7 @@ asm void fn_800F3F50(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
@@ -1661,7 +1661,7 @@ asm void fn_800F43D8(...) {
     stb r4, 0x8(r3)
     addi r3, r24, 0x1bc
     li r4, 0x4f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LF4430
     li r3, 0x0
@@ -1682,7 +1682,7 @@ asm void fn_800F43D8(...) {
     bl fn_80022DAC
     mr r3, r14
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r24)
     addis r4, r14, 0x1
     lbz r3, 0x19e(r24)
@@ -1707,7 +1707,7 @@ asm void fn_800F43D8(...) {
     lis r23, 0x8000
     extsb r14, r14
     extsb r15, r15
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r0, r3
     addi r3, r4, lbl_802CA518@l
@@ -1832,7 +1832,7 @@ asm void fn_800F43D8(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r3, 0x4(r15)
     bl fn_80019E24
     mr r14, r3
@@ -2042,7 +2042,7 @@ asm void fn_800F4954(...) {
     stb r4, 0x8(r3)
     addi r3, r27, 0x1bc
     li r4, 0x4f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LF49ac
     li r3, 0x0
@@ -2063,7 +2063,7 @@ asm void fn_800F4954(...) {
     bl fn_80022DAC
     mr r3, r14
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r27)
     addis r4, r14, 0x1
     lbz r3, 0x19e(r27)
@@ -2089,7 +2089,7 @@ asm void fn_800F4954(...) {
     extsb r14, r14
     li r22, 0x0
     extsb r15, r15
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -2205,7 +2205,7 @@ asm void fn_800F4954(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r3, 0x4(r30)
     bl fn_80019E24
     mr r31, r3
@@ -2349,7 +2349,7 @@ asm void fn_800F4D78(...) {
     li r31, 0x0
     LF4df8:
     mr r3, r28
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r31, 24
     add r0, r3, r0
@@ -2398,7 +2398,7 @@ asm void fn_800F4E3C(...) {
     bl fn_80022DAC
     mr r3, r17
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r19)
     addis r4, r17, 0x1
     lbz r3, 0x19e(r19)
@@ -2423,7 +2423,7 @@ asm void fn_800F4E3C(...) {
     LF4efc:
     mr r3, r19
     mr r4, r26
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r23, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -2435,7 +2435,7 @@ asm void fn_800F4E3C(...) {
     sth r26, 0x1a(r1)
     addi r4, r1, 0x10
     li r3, 0x1
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r25, 0x1
     LF4f3c:
     clrlwi. r3, r25, 24
@@ -2490,7 +2490,7 @@ asm void fn_800F4E3C(...) {
     li r17, 0x0
     LF4ff8:
     mr r3, r19
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r17, 24
     add r0, r3, r0
@@ -2639,7 +2639,7 @@ asm void fn_800F51A0(...) {
     bl fn_80022DAC
     mr r3, r17
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r19)
     addis r4, r17, 0x1
     lbz r3, 0x19e(r19)
@@ -2664,7 +2664,7 @@ asm void fn_800F51A0(...) {
     LF5260:
     mr r3, r19
     mr r4, r26
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r23, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -2676,7 +2676,7 @@ asm void fn_800F51A0(...) {
     sth r26, 0x1a(r1)
     addi r4, r1, 0x10
     li r3, 0x1
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r25, 0x1
     LF52a0:
     clrlwi. r3, r25, 24
@@ -2731,7 +2731,7 @@ asm void fn_800F51A0(...) {
     li r17, 0x0
     LF535c:
     mr r3, r19
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r17, 24
     add r0, r3, r0
@@ -2880,7 +2880,7 @@ asm void fn_800F5504(...) {
     bl fn_80022DAC
     mr r3, r17
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r31)
     addis r4, r17, 0x1
     lbz r3, 0x19e(r31)
@@ -2905,7 +2905,7 @@ asm void fn_800F5504(...) {
     LF55c4:
     mr r3, r31
     mr r4, r25
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r22, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -2917,7 +2917,7 @@ asm void fn_800F5504(...) {
     sth r25, 0x1a(r1)
     addi r4, r1, 0x10
     li r3, 0x1
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r24, 0x1
     LF5604:
     clrlwi. r3, r24, 24
@@ -2972,7 +2972,7 @@ asm void fn_800F5504(...) {
     li r17, 0x0
     LF56c0:
     mr r3, r31
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     clrlwi r0, r17, 24
     add r0, r3, r0
@@ -3062,7 +3062,7 @@ asm void fn_800F5504(...) {
     LF5800:
     addi r3, r31, 0x1bc
     li r4, 0x43
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LF5874
     lis r3, lbl_80272DB0@ha
@@ -3298,7 +3298,7 @@ asm void fn_800F5B14(...) {
     stmw r24, 0xb0(r1)
     mr r31, r4
     lwz r3, 0x244(r3)
-    bl fn_8000D354
+    bl FindNamedEntry
     li r4, 0x1
     mr r24, r3
     bl fn_800F6F94
@@ -3307,7 +3307,7 @@ asm void fn_800F5B14(...) {
     addi r3, r4, lbl_80330EAC@l
     addi r25, r3, 0x2e0
     mr r3, r25
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     lis r0, 0x4330
     xoris r4, r3, 0x8000
@@ -3317,7 +3317,7 @@ asm void fn_800F5B14(...) {
     stw r4, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f31, f0, f1
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lbz r6, 0x1a8(r25)
     lis r5, 0x4330
     extsb r7, r3
@@ -3620,7 +3620,7 @@ asm void fn_800F5B14(...) {
     stfd f0, 0x78(r1)
     lwz r0, 0x7c(r1)
     subf r28, r0, r28
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     lis r0, 0x4330
     xoris r4, r3, 0x8000
@@ -3631,7 +3631,7 @@ asm void fn_800F5B14(...) {
     addi r3, r3, lbl_80330EAC@l
     lfd f0, 0x80(r1)
     fsubs f31, f0, f1
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     extsb r0, r25
     subf r0, r0, r3
@@ -3687,7 +3687,7 @@ asm void fn_800F60D4(...) {
     stmw r24, 0x70(r1)
     mr r24, r4
     lwz r3, 0x244(r3)
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r28, r3
     li r4, 0x1
     bl fn_800F6F94
@@ -3696,7 +3696,7 @@ asm void fn_800F60D4(...) {
     addi r3, r4, lbl_80330EAC@l
     addi r25, r3, 0x2e0
     mr r3, r25
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     lis r0, 0x4330
     xoris r4, r3, 0x8000
@@ -3706,7 +3706,7 @@ asm void fn_800F60D4(...) {
     stw r4, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f31, f0, f1
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lbz r6, 0x1a8(r25)
     lis r5, 0x4330
     extsb r7, r3
@@ -3995,7 +3995,7 @@ asm void fn_800F6550(...) {
     stmw r24, 0xb0(r1)
     mr r31, r4
     lwz r3, 0x244(r3)
-    bl fn_8000D354
+    bl FindNamedEntry
     li r4, 0x1
     mr r24, r3
     bl fn_800F6F94
@@ -4004,7 +4004,7 @@ asm void fn_800F6550(...) {
     addi r3, r4, lbl_80330EAC@l
     addi r25, r3, 0x2e0
     mr r3, r25
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     lis r0, 0x4330
     xoris r4, r3, 0x8000
@@ -4014,7 +4014,7 @@ asm void fn_800F6550(...) {
     stw r4, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f31, f0, f1
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lbz r6, 0x1a8(r25)
     lis r5, 0x4330
     extsb r7, r3
@@ -4317,7 +4317,7 @@ asm void fn_800F6550(...) {
     stfd f0, 0x78(r1)
     lwz r0, 0x7c(r1)
     subf r28, r0, r28
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     lis r0, 0x4330
     xoris r4, r3, 0x8000
@@ -4328,7 +4328,7 @@ asm void fn_800F6550(...) {
     addi r3, r3, lbl_80330EAC@l
     lfd f0, 0x80(r1)
     fsubs f31, f0, f1
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     extsb r0, r25
     subf r0, r0, r3
@@ -4449,7 +4449,7 @@ asm void fn_800F6B10(...) {
     subfc r0, r6, r0
     adde r24, r5, r4
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x0(r3)
     li r6, 0x0
     lwz r5, 0x4(r3)
@@ -4583,7 +4583,7 @@ asm void fn_800F6B10(...) {
     subfc r0, r27, r0
     adde r25, r5, r4
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     li r6, 0x20
     li r5, 0x0
     bl fn_800F8328
@@ -4705,7 +4705,7 @@ asm void fn_800F6F94(...) {
     subfc r0, r0, r6
     adde r29, r5, r4
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r7, 0x0
     lwz r5, 0x4(r3)
@@ -4855,7 +4855,7 @@ asm void fn_800F6F94(...) {
     subfc r0, r0, r27
     adde r27, r5, r4
     bl fn_801A7FF4
-    bl fn_8001CB64
+    bl GetItemFlags
     li r6, 0x20
     li r5, 0x0
     bl fn_800F8328
@@ -5125,7 +5125,7 @@ asm void fn_800F74C0(...) {
     bl fn_800F5B14
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lwz r0, 0x44(r1)
     li r3, 0x1
     lwz r31, 0x3c(r1)
@@ -5407,7 +5407,7 @@ asm void fn_800F7994(...) {
     mr r31, r3
     addi r3, r30, 0x1bc
     li r4, 0x4
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LF7a18
     lwz r6, 0x8(r31)
@@ -5509,7 +5509,7 @@ asm void fn_800F7A60(...) {
     mr r26, r3
     addi r3, r23, 0x1bc
     li r4, 0x4
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LF7b7c
     lwz r6, 0x8(r26)

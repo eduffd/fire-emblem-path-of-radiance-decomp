@@ -4,7 +4,7 @@
    writes the state byte from its type/bits switch. */
 
 extern void* fn_800AA794(void);
-extern void fn_80015320(int a, unsigned char* b);
+extern void BuildPhaseForceMask(int a, unsigned char* b);
 
 extern char lbl_802B14E4[];
 extern char lbl_80330708[];
@@ -18,7 +18,7 @@ void fn_80029598(void) {
     w = fn_800AA794();
     if (w == 0) {
         found = 0;
-        fn_80015320(1, buf);
+        BuildPhaseForceMask(1, buf);
         for (j = 1; j <= 0x9f; j++) {
             char* e = ((unsigned char)j != 0)
                           ? (char*)lbl_802B14E4 + ((unsigned char)j - 1) * 0x280

@@ -21,7 +21,7 @@ extern const float lbl_80369478;
 extern const float lbl_8036947C;
 
 extern float EvaluateEaseCurve(int, float, float, float, float);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 
 void fn_8007D638(void* arg0) {
     char* p = *(char**)((char*)arg0 + 0x30);
@@ -37,7 +37,7 @@ void fn_8007D638(void* arg0) {
     *(float*)(p + 0x14) = lbl_80369468;
     *(char*)(p + 8) = *(char*)(p + 0xA) = EvaluateEaseCurve(4, lbl_8036946C, lbl_80369418, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     if (*(short*)(p + 6) <= 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 
@@ -54,7 +54,7 @@ extern const float lbl_80369478;
 extern const float lbl_8036947C;
 
 extern float EvaluateEaseCurve(int, float, float, float, float);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 
 void fn_8007D7F8(void* arg0) {
     char* p = *(char**)((char*)arg0 + 0x30);
@@ -67,7 +67,7 @@ void fn_8007D7F8(void* arg0) {
     *(float*)(p + 0x18) = lbl_80369458;
     *(char*)(p + 0xA) = EvaluateEaseCurve(4, lbl_80369418, lbl_8036946C, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     if (*(short*)(p + 6) <= 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 
@@ -99,6 +99,6 @@ void fn_8007D988(void* arg0) {
     *(float*)(p + 0x18) = lbl_80369458;
     *(char*)(p + 0xA) = EvaluateEaseCurve(4, lbl_8036946C, lbl_80369418, (float)(7 - *(short*)(p + 6)), lbl_80369450);
     if (*(short*)(p + 6) <= 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }

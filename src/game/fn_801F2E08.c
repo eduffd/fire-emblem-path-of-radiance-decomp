@@ -5,7 +5,7 @@
    fn_8008A59C() (bit 0 of the u16 at lbl_803674E0+0x32, u8-masked at
    every call site). The gate fails when bit 0x100 or bit 0x200 is set
    with fn_8008A59C() == 0 -> StartSoundEffect(str+0x11bd, 0x64),
-   fn_8000C070(arg0, 1), fn_8008A290(3, 0xb4). Otherwise an else-if
+   ProcJumpToLabel(arg0, 1), fn_8008A290(3, 0xb4). Otherwise an else-if
    chain on fC & 0x08000008 /
    fC & 0x04000004 (each && fn_8008A59C() == 0): the countdown arm walks
    p->fE down (wrapping to p->f29 - 1) matching the name table
@@ -17,13 +17,13 @@
    mwcc the CR-branch pred the DOL uses) and the tail (fn_80057E6C of
    p->fDC/p->fE0,
    f16 = 0, f12/f14 from v = fE - f2C*3, StartSoundEffect(str+0x11cd, 0x64),
-   fn_8000C070(arg0, 3)). */
+   ProcJumpToLabel(arg0, 3)). */
 
 extern unsigned char fn_8008A59C(void);
 extern char* fn_80019E8C(char* str);
 extern unsigned char fn_801E3570(char* arg0, char* arg1);
 extern void StartSoundEffect(void* arg0, int arg1);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void fn_8008A290(int arg0, int arg1);
 extern void fn_80057E6C(void* arg0);
 
@@ -55,7 +55,7 @@ void fn_801F2E08(void* arg0) {
     if (((flags & 0x100) != 0 && fn_8008A59C() == 0)
             || ((flags & 0x200) != 0 && fn_8008A59C() == 0)) {
         StartSoundEffect(lbl_8027F868 + 0x11bd, 0x64);
-        fn_8000C070(arg0, 1);
+        ProcJumpToLabel(arg0, 1);
         fn_8008A290(3, 0xb4);
     } else {
         if ((fC & 0x08000008) != 0 && fn_8008A59C() == 0) {
@@ -85,7 +85,7 @@ void fn_801F2E08(void* arg0) {
             *(short*)(p + 0x12) = (v % 3) * 0xa0 + 0x45;
             *(short*)(p + 0x14) = (v / 3) * 0x1c + 0x9c;
             StartSoundEffect(lbl_8027F868 + 0x11cd, 0x64);
-            fn_8000C070(arg0, 3);
+            ProcJumpToLabel(arg0, 3);
         } else if ((fC & 0x04000004) != 0 && fn_8008A59C() == 0) {
             int v;
 
@@ -113,7 +113,7 @@ void fn_801F2E08(void* arg0) {
             *(short*)(p + 0x12) = (v % 3) * 0xa0 + 0x45;
             *(short*)(p + 0x14) = (v / 3) * 0x1c + 0x9c;
             StartSoundEffect(lbl_8027F868 + 0x11cd, 0x64);
-            fn_8000C070(arg0, 3);
+            ProcJumpToLabel(arg0, 3);
         }
     }
 }

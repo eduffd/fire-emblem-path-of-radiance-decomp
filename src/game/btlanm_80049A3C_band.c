@@ -6,7 +6,7 @@ extern void fn_8005FEE8(void*, float);
 extern void fn_8005F7B0(void*, unsigned char);
 extern void fn_8005F7E0(void*, unsigned char, unsigned char, unsigned char);
 extern void fn_80060060(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern unsigned char fn_8005F9B8(void*, int);
 extern void fn_8004AE28(void*, float, float, float);
 extern void fn_80044450(void*, int);
@@ -25,11 +25,11 @@ void fn_80049A3C(void* arg) {
 void fn_80049A98(void* arg) {
     fn_80060060(*(void**)((char*)arg + 0x34));
     if ((*(unsigned int*)((char*)*(void**)((char*)arg + 0x34)) & 0x10) != 0) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     } else {
         if (fn_8005F9B8(*(void**)((char*)arg + 0x34), 8) != 0) {
             *(unsigned char*)((char*)arg + 0x48) = 1;
-            fn_8000C188(arg);
+            ProcClearCallback(arg);
         } else {
             fn_8004AE28(*(void**)((char*)arg + 0x34), *(float*)((char*)arg + 0x38), *(float*)((char*)arg + 0x3c), *(float*)((char*)arg + 0x40));
         }

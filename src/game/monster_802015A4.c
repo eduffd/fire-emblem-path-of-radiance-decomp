@@ -1,7 +1,7 @@
 
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void fn_80024B6C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_8013CD7C(...);
 extern void IsHelpProcActive(...);
 extern void fn_801673D0(...);
@@ -34,7 +34,7 @@ asm void fn_802015A4(...) {
     extsh. r0, r4
     ble L15F8
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L15F8:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -89,7 +89,7 @@ asm void fn_8020164C(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31

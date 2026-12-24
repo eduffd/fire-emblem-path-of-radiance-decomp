@@ -1,7 +1,7 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void LinearInterpolate(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
@@ -44,7 +44,7 @@ asm void fn_80049174(...) {
     lis r3, lbl_80285710@ha
     li r4, 0x3
     addi r3, r3, lbl_80285710@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L491F4:
     lbz r4, 0x0(r30)
     lbz r0, 0x1(r30)
@@ -214,7 +214,7 @@ asm void fn_80049238(...) {
     cmpw r3, r0
     bne L49484
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L49484:
     lwz r0, 0xc4(r1)
     lwz r31, 0xbc(r1)

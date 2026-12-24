@@ -1,6 +1,6 @@
 
 extern void BuildAxisRotationMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern float lbl_80369E70;
 extern float lbl_80369E80;
 extern float lbl_80369E84;
@@ -28,7 +28,7 @@ asm void fn_800DBAB8(...) {
     addi r4, r1, 0x8
     addi r3, r1, 0x14
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f0, 0x8(r1)
     stfs f0, 0x60(r31)
     lfs f0, 0xc(r1)

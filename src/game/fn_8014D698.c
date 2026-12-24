@@ -64,7 +64,7 @@ extern unsigned char lbl_8032BB58[];
 extern void fn_801998B0(void* arg);
 extern void* fn_801E45FC(void);
 extern void* fn_8003FCCC(void*);
-extern void* fn_8000D2BC(void*);
+extern void* FindNamedData(void*);
 extern void fn_80105D4C(void*, unsigned char);
 extern void fn_8005C4C4(void*, int);
 extern void fn_8003F670(void*);
@@ -115,7 +115,7 @@ void fn_8014D698(Obj* obj, unsigned char arg1, unsigned char arg2, unsigned int 
     obj->f88 = 0;
     obj->f84 = 0;
     fnret = fn_8003FCCC(fn_801E45FC());
-    tbl = (unsigned char*)fn_8000D2BC(&lbl_80277060[0x1af]);
+    tbl = (unsigned char*)FindNamedData(&lbl_80277060[0x1af]);
     base = tbl + 4;
     names = base;
     flags = base + arg2;

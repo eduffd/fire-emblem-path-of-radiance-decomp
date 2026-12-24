@@ -4,7 +4,7 @@ extern int lbl_803678F4;
 extern void* lbl_803678F8;
 extern unsigned char lbl_8032B3C0[];
 extern int fn_8000CEE4(int);
-extern void* fn_8000D2BC(void*);
+extern void* FindNamedData(void*);
 extern int fn_800F43D8(void*, int);
 extern void fn_800F4954(void*, int);
 extern void fn_801AA064(void*, void*, void*);
@@ -40,7 +40,7 @@ void fn_800FA424(void* arg) {
             ? fn_800FB5C8
             : (*(s32*)((char*)w + 0x10) != 0 ? fn_800FB494 : fn_800FB548);
         lbl_8032B3C0[1] |= 2;
-        res = fn_8000D2BC(*(void**)((char*)lbl_803678F8 + 0x18));
+        res = FindNamedData(*(void**)((char*)lbl_803678F8 + 0x18));
         fn_801AA064(arg, res, cb);
         lbl_8032B3C0[1] &= ~2;
     }
@@ -60,7 +60,7 @@ void fn_800FA510(void* arg) {
         cb = (*(unsigned int*)((char*)w + 0x14) == 0)
             ? fn_800FB5C8
             : (*(s32*)((char*)w + 0x10) != 0 ? fn_800FB494 : fn_800FB548);
-        res = fn_8000D2BC(*(void**)((char*)lbl_803678F8 + 0x18));
+        res = FindNamedData(*(void**)((char*)lbl_803678F8 + 0x18));
         fn_801AA064(arg, res, cb);
     }
     if (lbl_803678F4 == 0) {

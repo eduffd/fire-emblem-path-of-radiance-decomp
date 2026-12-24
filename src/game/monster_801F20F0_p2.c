@@ -11,12 +11,12 @@ extern char lbl_8027F730[];
 extern char lbl_8027F868[];
 extern char lbl_8029AF78[];
 extern void* CreateProcChild(void* arg0, void* arg1);
-extern void* fn_800C4638(int arg0, char* arg1, int arg2);
+extern void* HeapAllocWrapper(int arg0, char* arg1, int arg2);
 
 extern char* strcpy(char* dst, const char* src);
 extern char* strcat(char* dst, const char* src);
 extern void fn_80147188(int arg);
-extern char* fn_8000E0E4(char* arg);
+extern char* ResolveMessageText(char* arg);
 extern void fn_8006EEFC(void* arg0, void* arg1);
 
 void fn_801F2DB4(void* arg0) {
@@ -24,6 +24,6 @@ void fn_801F2DB4(void* arg0) {
     void* obj;
 
     p = CreateProcChild(lbl_8029AF78, arg0);
-    obj = fn_800C4638(0xe8, lbl_8027F868 + 0x11bc, 0);
+    obj = HeapAllocWrapper(0xe8, lbl_8027F868 + 0x11bc, 0);
     *(void**)((char*)p + 0x30) = obj;
 }

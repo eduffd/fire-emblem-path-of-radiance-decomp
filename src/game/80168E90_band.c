@@ -9,7 +9,7 @@ extern void fn_80162018(void*);
 extern void fn_801620AC(void);
 extern int fn_8003FCCC(void);
 extern int fn_80161FB8(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 
 void* fn_80168E90(void* arg) {
     void* p = CreateProcChild(lbl_80277B10, arg);
@@ -35,6 +35,6 @@ void fn_80168F1C(void* arg) {
 
 void fn_80168F54(void* arg) {
     if (fn_80161FB8(arg) != 0) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }

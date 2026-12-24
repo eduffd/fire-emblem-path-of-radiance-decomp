@@ -1,5 +1,5 @@
 extern void DestroyProcInstances(void*);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DSetStateTransform(float, float, float, float);
 extern void Prim2DSetTextureObject(int, int);
@@ -20,7 +20,7 @@ int fn_800894F8(void) {
 }
 
 int fn_80089524(void) {
-    fn_8000CAF0(lbl_802899C0, 4);
+    CreateProcInstance(lbl_802899C0, 4);
     return 1;
 }
 

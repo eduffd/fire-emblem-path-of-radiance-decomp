@@ -1,7 +1,7 @@
 extern char lbl_8026B308[];
 
-extern char* fn_8000D2BC(char*);
-extern void* fn_8000D354(char*);
+extern char* FindNamedData(char*);
+extern void* FindNamedEntry(char*);
 extern char* fn_8001B894(char**);
 extern void fn_8001B940(char**);
 
@@ -29,8 +29,8 @@ char* fn_8005B4D8(int count) {
     char* fp;
     int i;
 
-    if (fn_8000D354(&lbl_8026B308[8]) != 0) {
-        fp = fn_8000D2BC(&lbl_8026B308[8]);
+    if (FindNamedEntry(&lbl_8026B308[8]) != 0) {
+        fp = FindNamedData(&lbl_8026B308[8]);
         fn_8001B940(&fp);
         fn_8001B940(&fp);
         fn_8001B940(&fp);

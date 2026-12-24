@@ -7,7 +7,7 @@
    byte it saved. */
 extern void fn_80105CEC(void *, unsigned char);
 extern void fn_80105D4C(void *, unsigned char);
-extern void fn_8000CAF0(void *, int);
+extern void CreateProcInstance(void *, int);
 extern char fn_8005BA00(void);
 extern int fn_800C4740(void);
 extern void fn_8005BA08(char);
@@ -30,17 +30,17 @@ int fn_80126DE8(int arg0) {
 }
 
 int fn_80126E20(void) {
-    fn_8000CAF0(lbl_80290550, 3);
+    CreateProcInstance(lbl_80290550, 3);
     return 1;
 }
 
 int fn_80126E50(void) {
-    fn_8000CAF0(lbl_8029053C, 3);
+    CreateProcInstance(lbl_8029053C, 3);
     return 1;
 }
 
 int fn_80126E80(void) {
-    fn_8000CAF0(lbl_80290528, 3);
+    CreateProcInstance(lbl_80290528, 3);
     return 1;
 }
 

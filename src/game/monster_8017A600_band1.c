@@ -17,10 +17,10 @@ typedef struct O {
 
 extern void* fn_801FFD74(void* arg0, void* arg1, void* arg2);
 extern void* fn_801FFD54(void* arg0, int arg1, int arg2);
-extern void* fn_800C4638(void* arg0, void* arg1, int arg2);
+extern void* HeapAllocWrapper(void* arg0, void* arg1, int arg2);
 extern void fn_801FFD64(void* arg0, int arg1, void* arg2, void* arg3);
 extern void fn_801FFD6C(void* arg0);
-extern void* fn_8000D2BC(void* arg0);
+extern void* FindNamedData(void* arg0);
 
 extern unsigned char lbl_80278778[];
 extern unsigned char lbl_802842A4[];
@@ -34,7 +34,7 @@ void* fn_8017A600(O* arg0, void* arg1) {
     }
     p2 = fn_801FFD54(handle, 0, 2);
     fn_801FFD54(handle, 0, 0);
-    arg0->f0 = fn_800C4638(p2, (char*)((int)lbl_80278778 + 3), 0);
+    arg0->f0 = HeapAllocWrapper(p2, (char*)((int)lbl_80278778 + 3), 0);
     arg0->fC = 1;
     fn_801FFD64(arg0->f0, 1, p2, handle);
     fn_801FFD6C(handle);
@@ -71,7 +71,7 @@ void* fn_8017A764(W* arg0, void* arg1) {
     arg0->f8 = 0;
     arg0->fC = 0;
     arg0->f10 = &lbl_802842B8;
-    p = fn_8000D2BC(arg1);
+    p = FindNamedData(arg1);
     arg0->f4 = p;
     arg0->f0 = p;
     arg0->fC = 0;

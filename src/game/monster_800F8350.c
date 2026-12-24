@@ -1,6 +1,6 @@
 
 extern void fn_8000CEE4(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80016BDC(...);
 extern void fn_80019E04(...);
 extern void fn_8001D500(...);
@@ -9,8 +9,8 @@ extern void fn_8001F9C4(...);
 extern void fn_8001FC7C(...);
 extern void fn_80022DAC(...);
 extern void fn_8002F680(...);
-extern void fn_80037BBC(...);
-extern void fn_8003A398(...);
+extern void GetItemSlot(...);
+extern void CalculateMovement(...);
 extern void fn_80091DE0(...);
 extern void fn_80091F70(...);
 extern void fn_8009339C(...);
@@ -37,7 +37,7 @@ extern void fn_80101F0C(...);
 extern void fn_801021F0(...);
 extern void fn_80102810(...);
 extern void fn_80102ACC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8010AD94(...);
 extern void fn_8010AEC8(...);
 extern void fn_8010BDE0(...);
@@ -68,11 +68,11 @@ asm void fn_800F8390(...) {
     lwz r30, 0x10(r3)
     bne LF83d0
     lwz r3, 0x238(r29)
-    bl fn_8000D354
+    bl FindNamedEntry
     b LF83d8
     LF83d0:
     lwz r3, 0x23c(r29)
-    bl fn_8000D354
+    bl FindNamedEntry
     LF83d8:
     cmpwi r30, 0x0
     beq LF8420
@@ -133,11 +133,11 @@ asm void fn_800F8464(...) {
     lwz r30, 0x10(r3)
     bne LF84a4
     lwz r3, 0x238(r29)
-    bl fn_8000D354
+    bl FindNamedEntry
     b LF84ac
     LF84a4:
     lwz r3, 0x23c(r29)
-    bl fn_8000D354
+    bl FindNamedEntry
     LF84ac:
     cmpwi r30, 0x0
     beq LF84f4
@@ -196,7 +196,7 @@ asm void fn_800F8538(...) {
     extsb r0, r0
     add r0, r4, r0
     stb r0, 0x1aa(r3)
-    bl fn_8003A398
+    bl CalculateMovement
     lwz r4, 0x4(r31)
     lis r5, lbl_8032B3C0@ha
     lwz r0, lbl_803678F4(r0)
@@ -312,7 +312,7 @@ asm void fn_800F86D4(...) {
     addi r3, r31, 0x1bc
     stw r30, 0x8(r1)
     lwz r30, lbl_803678F8(r0)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LF8724
     lwz r0, 0x4(r30)
@@ -604,7 +604,7 @@ asm void fn_800F8994(...) {
     LF8b00:
     mr r3, r31
     mr r4, r27
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -644,7 +644,7 @@ asm void fn_800F8994(...) {
     li r5, -0x1
     bl fn_800FE2A0
     mr r3, r31
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r3, r3
     lha r4, 0xe(r1)
     addi r0, r3, 0x1
@@ -713,7 +713,7 @@ asm void fn_800F8C3C(...) {
     lwz r26, 0x14(r28)
     extsh. r0, r4
     bge LF8c94
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     b LF8c98
     LF8c94:
@@ -1103,7 +1103,7 @@ asm void fn_800F9178(...) {
     LF91e0:
     mr r3, r23
     extsb r4, r28
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r27, r3
     cmplwi r4, 0x0
@@ -1145,7 +1145,7 @@ asm void fn_800F9178(...) {
     lbz r16, 0x19f(r23)
     extsb r15, r15
     extsb r16, r16
-    bl fn_8003A398
+    bl CalculateMovement
     lwz r4, 0x28(r1)
     extsb r5, r3
     subf r0, r5, r15
@@ -1382,7 +1382,7 @@ asm void fn_800F9574(...) {
     li r25, -0x1
     extsb r20, r20
     extsb r28, r28
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -1555,7 +1555,7 @@ asm void fn_800F977C(...) {
     slwi r0, r0, 1
     add r4, r5, r0
     lha r28, -0x7e72(r4)
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     cmpw r28, r0
     bgt LF9864

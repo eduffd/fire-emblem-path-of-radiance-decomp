@@ -1,16 +1,16 @@
 
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80016B7C(...);
 extern void fn_80036A24(...);
@@ -31,7 +31,7 @@ extern void fn_8005C8B4(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_800A8A88(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void fn_80136F2C(...);
@@ -42,7 +42,7 @@ extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void fn_8013FCE0(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
 extern void fn_80140304(...);
@@ -241,7 +241,7 @@ asm void fn_80180624(...) {
     sth r0, 0x52(r3)
     mr r3, r29
     sth r4, 0x34(r1)
-    bl fn_8000C188
+    bl ProcClearCallback
     lis r3, lbl_802789F0@ha
     li r4, 0x64
     addi r3, r3, lbl_802789F0@l
@@ -259,7 +259,7 @@ asm void fn_80180624(...) {
     bl fn_801695BC
     mr r3, r29
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L80914
     L808c0:
     rlwinm. r0, r3, 0, 21, 21
@@ -271,14 +271,14 @@ asm void fn_80180624(...) {
     bl fn_801694AC
     mr r3, r29
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L80914
     L808ec:
     rlwinm. r0, r3, 0, 22, 22
     beq L80914
     mr r3, r29
     li r4, 0xa
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_802789F0@ha
     li r4, 0x64
     addi r3, r3, lbl_802789F0@l
@@ -383,11 +383,11 @@ asm void fn_80180928(...) {
     mr r3, r30
     stw r0, 0x48(r29)
     mr r4, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lis r3, lbl_802789F0@ha
     addi r3, r3, lbl_802789F0@l
     addi r3, r3, 0xf3
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r27, r3
     mr r3, r30
     li r4, -0x1000
@@ -732,7 +732,7 @@ asm void fn_80180F24(...) {
     extsh. r0, r31
     ble L80f68
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L80f68:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -929,7 +929,7 @@ asm void fn_80180F84(...) {
     lis r3, lbl_802789F0@ha
     addi r3, r3, lbl_802789F0@l
     addi r3, r3, 0xf3
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r29, r3
     mr r3, r30
     li r4, -0x1000
@@ -983,7 +983,7 @@ asm void fn_801812CC(...) {
     bl fn_8003FCCC
     stw r3, 0x44(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L81314:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1161,7 +1161,7 @@ asm void fn_80181454(...) {
     lha r26, 0x54(r25)
     li r3, -0x1
     lfs f1, lbl_8036ACA8(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r26
     lha r0, 0x52(r25)
     subf r4, r3, r4
@@ -1192,7 +1192,7 @@ asm void fn_80181454(...) {
     bl Prim2DBeginStateSetup
     bl fn_80009B98
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)
@@ -1302,7 +1302,7 @@ asm void fn_80181608(...) {
     bl Prim2DBeginStateSetup
     bl fn_80009B98
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r23, 0xc(r1)
     lwz r0, 0x34(r1)
@@ -1390,7 +1390,7 @@ asm void fn_80181840(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036ACA8(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r25
     cmplwi r23, 0x0
     subf r0, r3, r0
@@ -1699,7 +1699,7 @@ asm void fn_80181CA4(...) {
     extsh. r0, r31
     ble L81d28
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L81d28:
     lwz r0, 0x24(r1)
     mr r3, r30
@@ -1977,7 +1977,7 @@ asm void fn_80181DF0(...) {
     L820f8:
     mr r3, r25
     lwz r25, 0x4(r25)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x14(r1)
     subi r0, r3, 0x1
     stw r0, 0x14(r1)

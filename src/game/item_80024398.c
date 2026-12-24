@@ -1,12 +1,12 @@
 
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void fn_8000B920(...);
 extern void fn_8000CA64(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void StartSoundEffect(...);
 extern unsigned char lbl_80284548[];
 extern unsigned char lbl_80284588[];
-asm void fn_80024398(...) {
+asm void BuildMenuItems(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -59,7 +59,7 @@ asm void fn_80024398(...) {
     lis r3, lbl_80284588@ha
     mr r4, r29
     addi r3, r3, lbl_80284588@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r27, r3
     mr r3, r28
     stw r25, 0x34(r27)
@@ -176,13 +176,13 @@ asm void fn_80024398(...) {
     extsb r0, r0
     add r3, r29, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x62(r29)
     mr r25, r3
     extsb r0, r0
     add r3, r29, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     mr r4, r29
     mr r5, r25

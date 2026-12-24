@@ -8,7 +8,7 @@ extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_800D588C(...);
 extern void fn_800DA31C(...);
 extern void fn_800DA340(...);
@@ -52,7 +52,7 @@ asm void fn_800EC2E0(...) {
     bl CopyStringRange
     addi r3, r1, 0x44
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x50
     bl GetStringData
     mr r4, r3
@@ -71,7 +71,7 @@ asm void fn_800EC2E0(...) {
     bl CopyStringRange
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x50
     bl GetStringData
     mr r4, r3
@@ -138,7 +138,7 @@ asm void fn_800EC2E0(...) {
     bl CopyStringRange
     addi r3, r1, 0x2c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x50
     bl GetStringData
     mr r4, r3
@@ -157,7 +157,7 @@ asm void fn_800EC2E0(...) {
     bl CopyStringRange
     addi r3, r1, 0x20
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x50
     bl GetStringData
     mr r4, r3
@@ -229,7 +229,7 @@ asm void fn_800EC2E0(...) {
     bl CopyStringRange
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x50
     bl GetStringData
     mr r4, r3
@@ -248,7 +248,7 @@ asm void fn_800EC2E0(...) {
     bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x50
     bl GetStringData
     mr r4, r3
@@ -704,7 +704,7 @@ asm void fn_800EC2E0(...) {
     LECC94:
     addi r3, r1, 0x50
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lmw r22, 0x68(r1)
     li r3, 0x0
     lwz r0, 0x94(r1)

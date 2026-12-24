@@ -1,6 +1,6 @@
 
 extern void fn_8001C4FC(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001D780(...);asm void fn_800C3AB0(...) {
     nofralloc
@@ -101,7 +101,7 @@ extern void fn_8001D780(...);asm void fn_800C3AB0(...) {
     LC3BF4:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lwz r0, 0x24(r1)
     mr r3, r31
     lwz r31, 0x1c(r1)

@@ -10,9 +10,9 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DLoadTexture(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_8005C6A0(...);
 extern void fn_8005C8B4(...);
 extern void fn_8006EEFC(...);
@@ -121,7 +121,7 @@ asm void fn_800A5968(...) {
     cmpwi r0, 0xdc
     ble LA5ABC
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LA5ABC:
     bl Prim2DBeginStateSetup
     lfs f1, lbl_80369A5C(r0)
@@ -202,7 +202,7 @@ asm void fn_800A5BB4(...) {
     addi r4, r31, 0x44
     bl fn_8006EEFC
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LA5BEC:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -277,7 +277,7 @@ asm void fn_800A5CBC(...) {
     cmplwi r3, 0x0
     beq LA5CE4
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LA5CE4:
     lwz r0, 0x14(r1)
     mtlr r0

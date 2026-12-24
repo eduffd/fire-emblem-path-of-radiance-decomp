@@ -22,7 +22,7 @@ extern void fn_800AF0B4(...);
 extern void fn_800B22D8(...);
 extern void fn_800B4794(...);
 extern void fn_800B47F0(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_8024B714(...);
 extern void fn_8024B7DC(...);
 extern void fn_8024B8EC(...);
@@ -244,7 +244,7 @@ asm void fn_800B412C(...) {
     sth r7, 0x13c(r8)
     stw r7, 0xe8(r8)
     stw r7, 0x444(r8)
-    bl fn_800C4638
+    bl HeapAllocWrapper
     addi r5, r31, 0x4768
     li r0, 0x0
     lis r4, lbl_8026EB70@ha
@@ -254,7 +254,7 @@ asm void fn_800B412C(...) {
     stw r0, 0xec(r5)
     addi r4, r4, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r7, r3
     addi r4, r31, 0x4768
     stw r7, 0xf0(r4)
@@ -285,7 +285,7 @@ asm void fn_800B412C(...) {
     stw r0, 0x68(r7)
     stw r6, 0x70(r7)
     stw r0, 0x78(r7)
-    bl fn_800C4638
+    bl HeapAllocWrapper
     addi r4, r31, 0x4768
     cmplwi r3, 0x0
     stw r3, 0xf4(r4)
@@ -357,7 +357,7 @@ asm void fn_800B412C(...) {
     addi r4, r4, lbl_8026EB70@l
     li r5, 0x0
     addi r4, r4, 0x2e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     addi r4, r31, 0x4768
     cmplwi r3, 0x0
     stw r3, 0xf8(r4)
@@ -376,7 +376,7 @@ asm void fn_800B412C(...) {
     sth r0, 0x0(r27)
     addi r4, r30, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne L800B4550
     L800B454C:
@@ -386,7 +386,7 @@ asm void fn_800B412C(...) {
     addi r3, r29, -0x8000
     addi r4, r30, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne L800B4570
     L800B456C:
@@ -398,7 +398,7 @@ asm void fn_800B412C(...) {
     bl fn_8024CE1C
     addi r4, r30, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne L800B4598
     L800B4594:
@@ -408,7 +408,7 @@ asm void fn_800B412C(...) {
     addi r3, r29, -0x8000
     addi r4, r30, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne L800B45B8
     L800B45B4:
@@ -418,7 +418,7 @@ asm void fn_800B412C(...) {
     addi r3, r29, -0x8000
     addi r4, r30, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne L800B45D8
     L800B45D4:
@@ -430,7 +430,7 @@ asm void fn_800B412C(...) {
     bl fn_8024CE1C
     addi r4, r30, 0x2e
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     bne L800B4600
     L800B45FC:

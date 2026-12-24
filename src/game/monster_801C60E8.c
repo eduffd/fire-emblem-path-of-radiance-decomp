@@ -17,9 +17,9 @@ extern void GXSetTexCoordGen2(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void acos(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void GetBMap(...);
 extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
@@ -39,7 +39,7 @@ extern void fn_801C7C08(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802031E8(...);
 extern void fn_8020322C(...);
 extern void fn_80203270(...);
@@ -227,7 +227,7 @@ asm void fn_801C6234(...) {
     stfs f0, 0x60(r1)
     stfs f0, 0x70(r1)
     stfs f0, 0x80(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f0, lbl_8036B424(r0)
     addi r3, r1, 0x20
     stfs f0, 0x24(r1)
@@ -920,13 +920,13 @@ asm void fn_801C6CBC(...) {
     cmpw r0, r30
     blt LC6da4
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LC6d1c
     LC6d08:
     lis r3, lbl_802981F4@ha
     mr r4, r29
     addi r3, r3, lbl_802981F4@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     LC6d1c:
     li r0, 0x0

@@ -36,7 +36,7 @@ extern void fn_800C426C(void*);
 extern void fn_80146AF0(void);
 extern unsigned char* fn_80109180(void*, void*);
 extern void fn_800AA1CC(void);
-extern void fn_80024398(void*, void*, int);
+extern void BuildMenuItems(void*, void*, int);
 extern void fn_80146B00(void);
 extern void Prim2DBeginStateSetup(void*);
 extern void Prim2DSetStateTransform(float, float, float, float);
@@ -91,7 +91,7 @@ void fn_8014A0D4(void* arg) {
     lbl_80367705 = 1;
     lbl_80367700 = 0;
     lbl_80367701 = 0;
-    fn_80024398(&lbl_80367B60, arg, 0);
+    BuildMenuItems(&lbl_80367B60, arg, 0);
     fn_80146B00();
     ((Work80149FB8*)arg)->field30 = 0;
 }

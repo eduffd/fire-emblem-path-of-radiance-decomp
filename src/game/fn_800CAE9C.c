@@ -1,7 +1,7 @@
 extern unsigned char lbl_80367878;
 extern void* lbl_8036787C;
 extern char lbl_80330EAC[];
-extern int fn_80105BC0(void* bitset, int id);
+extern int HasSkill(void* bitset, int id);
 
 void fn_800CAE9C(void* arg0) {
     if (lbl_80367878 != 0) {
@@ -15,10 +15,10 @@ void fn_800CAE9C(void* arg0) {
         } else {
             *(unsigned int*)((char*)arg0 + 0x274) = 0;
         }
-        if ((unsigned char)fn_80105BC0((char*)lbl_80330EAC + 0x1bc, 0x5c) != 0) {
+        if ((unsigned char)HasSkill((char*)lbl_80330EAC + 0x1bc, 0x5c) != 0) {
             *(unsigned char*)((char*)arg0 + 0x70) = 1;
         }
-        if ((unsigned char)fn_80105BC0((char*)lbl_80330EAC + 0x49c, 0x5c) != 0) {
+        if ((unsigned char)HasSkill((char*)lbl_80330EAC + 0x49c, 0x5c) != 0) {
             *(unsigned char*)((char*)arg0 + 0x71) = 1;
         }
     }

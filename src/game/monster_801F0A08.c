@@ -1,15 +1,15 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8005376C(...);
 extern void LinearInterpolate(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_800C992C(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800E8154(...);
 extern void fn_800E8504(...);
 extern void fn_801CAF2C(...);
@@ -27,13 +27,13 @@ asm void fn_801F0A08(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     lwz r3, 0x38(r3)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x3c(r31)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x40(r31)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x44(r31)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x30(r31)
     cmplwi r3, 0x0
     beq LF0A5C
@@ -70,7 +70,7 @@ asm void fn_801F0A74(...) {
     addi r4, r4, lbl_8027F26C@l
     addi r5, r1, 0x8
     addi r4, r4, 0x221
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     addi r5, r1, 0x1c
     li r29, 0x1
@@ -83,14 +83,14 @@ asm void fn_801F0A74(...) {
     beq LF0AEC
     addi r3, r1, 0x1c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LF0AEC:
     lis r4, lbl_8027F26C@ha
     addi r3, r1, 0x10
     addi r4, r4, lbl_8027F26C@l
     addi r5, r1, 0xc
     addi r4, r4, 0x273
-    bl fn_800C9ABC
+    bl ConstructString
     lis r3, lbl_8027F26C@ha
     addi r3, r3, lbl_8027F26C@l
     addi r3, r3, 0x279
@@ -131,7 +131,7 @@ asm void fn_801F0A74(...) {
     stw r3, 0x44(r30)
     addi r3, r1, 0x10
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
     lwz r30, 0x38(r1)
@@ -153,7 +153,7 @@ asm void fn_801F0BC4(...) {
     cmplw r4, r0
     blt LF0BF4
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF0E38
     LF0BF4:
     lwz r3, 0x34(r31)
@@ -330,7 +330,7 @@ asm void fn_801F0E4C(...) {
     lwz r0, 0x38(r3)
     cmpw r4, r0
     blt LF0E8C
-    bl fn_8000C188
+    bl ProcClearCallback
     LF0E8C:
     lwz r3, 0x38(r30)
     lis r5, 0x4330

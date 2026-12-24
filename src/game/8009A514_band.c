@@ -10,9 +10,9 @@ struct S {
 
 extern unsigned char lbl_80289EB8[];
 extern void* FindProcInstance(void*);
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern void DestroyProcInstances(void*);
-extern void fn_8000CAF0(void*, int);
+extern void CreateProcInstance(void*, int);
 extern const float lbl_803697E0;
 extern const float lbl_803697E4;
 
@@ -20,7 +20,7 @@ void fn_8009A514(void) {
     void* p;
     p = FindProcInstance(&lbl_80289EB8);
     if (p != 0) {
-        fn_8000C070(p, 4);
+        ProcJumpToLabel(p, 4);
     }
 }
 
@@ -28,7 +28,7 @@ void fn_8009A54C(void) {
     void* p;
     p = FindProcInstance(&lbl_80289EB8);
     if (p != 0) {
-        fn_8000C070(p, 3);
+        ProcJumpToLabel(p, 3);
     }
 }
 
@@ -36,7 +36,7 @@ void fn_8009A584(void) {
     void* p;
     p = FindProcInstance(&lbl_80289EB8);
     if (p != 0) {
-        fn_8000C070(p, 2);
+        ProcJumpToLabel(p, 2);
     }
 }
 
@@ -44,7 +44,7 @@ void fn_8009A5BC(void) {
     void* p;
     p = FindProcInstance(&lbl_80289EB8);
     if (p != 0) {
-        fn_8000C070(p, 1);
+        ProcJumpToLabel(p, 1);
     }
 }
 
@@ -53,7 +53,7 @@ void fn_8009A5F4(void) {
 }
 
 void fn_8009A61C(void* arg0) {
-    fn_8000CAF0(&lbl_80289EB8, (int)arg0);
+    CreateProcInstance(&lbl_80289EB8, (int)arg0);
 }
 
 void fn_8009A648(struct S* arg0) {

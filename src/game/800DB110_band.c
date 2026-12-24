@@ -3,9 +3,9 @@ extern void* fn_800675E0(void);
 extern void* HeapAlloc(int size);
 extern void* fn_800D9B10(void* arg0);
 extern void CreateProcChild(void* arg0, void* arg1);
-extern void fn_800C9A60(void* arg0, int arg1);
+extern void DestroyString(void* arg0, int arg1);
 extern void fn_800E45EC(void* arg0, int arg1);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern char lbl_802711B0[];
 extern char lbl_8028DDF8[];
 extern char lbl_8028DE70[];
@@ -30,10 +30,10 @@ void fn_800DB110(void* arg0) {
 void* fn_800DB18C(void* arg0, short arg1) {
     if (arg0 != 0) {
         *(void**)((char*)arg0 + 0x40) = lbl_8028DE70;
-        fn_800C9A60((char*)arg0 + 0xac, -1);
+        DestroyString((char*)arg0 + 0xac, -1);
         fn_800E45EC(arg0, 0);
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

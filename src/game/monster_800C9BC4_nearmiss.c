@@ -24,7 +24,7 @@
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
 extern void* HeapAlloc(int arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern char __files[];
 extern char lbl_80270350[];
 
@@ -112,7 +112,7 @@ void fn_800C9BC4(void* arg0, char* arg1, unsigned int arg2, unsigned int* arg3) 
                     s += 4;
                     d += 4;
                 }
-                fn_800C428C(old);
+                OperatorDelete(old);
             }
             *(unsigned int*)((char*)arg0 + 4) = needed;
             *(unsigned int*)arg0 = newcap;

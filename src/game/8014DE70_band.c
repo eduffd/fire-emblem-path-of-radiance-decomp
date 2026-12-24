@@ -14,8 +14,8 @@ extern int lbl_80367B84;
 extern unsigned char lbl_80367B94;
 
 extern void CreateProcChild(void*, void*);
-extern void fn_8000C070(void*, int);
-extern void fn_80024398(void*, void*, int);
+extern void ProcJumpToLabel(void*, int);
+extern void BuildMenuItems(void*, void*, int);
 extern void fn_800BDBC8(void*, void*);
 extern void fn_8011D908(char*, void*);
 extern int DVDLoadDirectory(char*);
@@ -28,7 +28,7 @@ extern void fn_8005C4C4(char*, int);
 extern void fn_8003FCCC(char*);
 extern void fn_800C426C(void*);
 extern void* fn_800C42AC(int);
-extern char* fn_8000E0E4(char*);
+extern char* ResolveMessageText(char*);
 extern char* fn_8000D1B4(int);
 extern int item_id_category(char*);
 extern int sprintf(char*, char*, ...);
@@ -62,7 +62,7 @@ void fn_8014DEA8(void) {
 
 void fn_8014DF68(void* arg) {
     if (lbl_8036723A == 9) {
-        fn_8000C070(arg, 0x63);
+        ProcJumpToLabel(arg, 0x63);
     } else {
         fn_800BDBC8(lbl_80330708 + 0xb4, lbl_80277238 + 0x79);
         lbl_80367110 &= ~1;
@@ -71,7 +71,7 @@ void fn_8014DF68(void* arg) {
 }
 
 void fn_8014DFE8(void* arg) {
-    fn_80024398(&lbl_80367B94, arg, 0);
+    BuildMenuItems(&lbl_80367B94, arg, 0);
 }
 
 static inline unsigned char check_prefix(void) {
@@ -81,7 +81,7 @@ static inline unsigned char check_prefix(void) {
     if (item == 0) {
         return 0;
     }
-    p = fn_8000E0E4(item);
+    p = ResolveMessageText(item);
     if (p[0] != '$') {
         return 0;
     }
@@ -98,7 +98,7 @@ static inline unsigned char check_suffix(void) {
     if (item == 0) {
         return 0;
     }
-    p = fn_8000E0E4(item);
+    p = ResolveMessageText(item);
     p = p + strlen(p) - 5;
     if (p[0] == '$' && p[1] == 'U' && p[2] == 'B' && p[3] == '$' && p[4] == 'H') {
         return 1;
@@ -113,7 +113,7 @@ static inline unsigned char check_contains(void) {
     if (item == 0) {
         return 0;
     }
-    p = fn_8000E0E4(item);
+    p = ResolveMessageText(item);
     while (*p != 0) {
         if (p[0] == '$' && p[1] == 'U' && p[2] == 'B' && p[3] == '$' && p[4] == 'H') {
             return 1;

@@ -6,7 +6,7 @@
    !=-chain + u8 all-path assignment -> flag in r0 scratch + 6-NV
    stmw r26 frame + beq-on-equal polarity at once). Res band =
    fn_801E4268's proven spelling verbatim (u8 res; f50==0x12345678
-   or f60==1 -> skip; else CRC band fn_800C4638/fn_800EC1F8/
+   or f60==1 -> skip; else CRC band HeapAllocWrapper/fn_800EC1F8/
    fn_800EC0A4(v,card+0x70,f4c-0x70)/fn_800C4588 with f50==got ->
    skip). Tail if (res==0) { memset(card,0,0x2000);
    fn_800E9B80(card,0x2000,card-base,-1,arg0); return 1; }.
@@ -43,7 +43,7 @@ extern void *lbl_803682F0;
 extern unsigned char lbl_8027E980[];
 
 extern int fn_800EB788(void *);
-extern void *fn_800C4638(s32, void *, s32);
+extern void *HeapAllocWrapper(s32, void *, s32);
 extern void fn_800EC1F8(void);
 extern u32 fn_800EC0A4(void *, void *, s32);
 extern void HeapFree(void *);
@@ -80,7 +80,7 @@ s32 fn_801DFBE4(void *arg0) {
             } else if (card->f60 == 1) {
                 res = 1;
             } else {
-                v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
+                v = HeapAllocWrapper(0x400, &lbl_8027E980[0x14e], 0);
                 fn_800EC1F8();
                 got = fn_800EC0A4(v, (u8 *)card + 0x70, card->f4c - 0x70);
                 HeapFree(v);
@@ -120,7 +120,7 @@ s32 fn_801DFBE4(void *arg0) {
             } else if (card->f60 == 1) {
                 res = 1;
             } else {
-                v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
+                v = HeapAllocWrapper(0x400, &lbl_8027E980[0x14e], 0);
                 fn_800EC1F8();
                 got = fn_800EC0A4(v, (u8 *)card + 0x70, card->f4c - 0x70);
                 HeapFree(v);

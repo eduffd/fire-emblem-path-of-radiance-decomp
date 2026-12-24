@@ -6,16 +6,16 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void fn_80009C20(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_8000E0E4(...);
-extern void fn_800102BC(...);
+extern void GetProcInstanceByIndex(...);
+extern void ResolveMessageText(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80023EE0(...);
 extern void fn_8008AB7C(...);
@@ -120,7 +120,7 @@ asm void fn_8013C3B4(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x30(r31)
     lis r4, 0x4330
     lha r3, 0x30(r3)
@@ -135,7 +135,7 @@ asm void fn_8013C3B4(...) {
     lfd f0, 0x8(r1)
     lbz r3, 0x40(r3)
     fsubs f31, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r5, 0x32(r31)
     lis r4, 0x4330
     lha r3, 0x32(r3)
@@ -150,7 +150,7 @@ asm void fn_8013C3B4(...) {
     lfd f0, 0x10(r1)
     lbz r3, 0x40(r3)
     fsubs f30, f0, f1
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
     lwz r12, 0x10(r12)
@@ -172,7 +172,7 @@ asm void fn_8013C3B4(...) {
     beq L3c5dc
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -184,7 +184,7 @@ asm void fn_8013C3B4(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -221,13 +221,13 @@ asm void fn_8013C600(...) {
     extsb r0, r0
     add r3, r28, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r29, r3
     lfs f1, lbl_8036A6C0(r0)
     lha r26, 0x30(r3)
     li r3, -0x1
     lha r31, 0x32(r29)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r30, r3
     lwz r3, 0x34(r29)
     lwz r12, 0x0(r3)
@@ -371,7 +371,7 @@ asm void fn_8013C814(...) {
     lwz r3, 0x20(r31)
     cmplwi r3, 0x0
     beq L3c864
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L3c870
     L3c864:
     lis r3, lbl_80276908@ha
@@ -390,7 +390,7 @@ asm void fn_8013C814(...) {
     lwz r3, 0x20(r31)
     cmplwi r3, 0x0
     beq L3c8ac
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r29, r3
     b L3c8b8
     L3c8ac:
@@ -430,7 +430,7 @@ asm void fn_8013C814(...) {
     lfs f1, lbl_8036A6C0(r0)
     extsh r29, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r4, r3, r29
     mr r3, r31
     lwz r12, 0x4(r31)
@@ -469,7 +469,7 @@ asm void fn_8013C814(...) {
     lwz r3, 0x20(r31)
     cmplwi r3, 0x0
     beq L3c9dc
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L3c9e8
     L3c9dc:
     lis r3, lbl_80276908@ha
@@ -481,7 +481,7 @@ asm void fn_8013C814(...) {
     L3c9f0:
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x48(r1), 0, 0
     lfd f31, 0x40(r1)
@@ -641,7 +641,7 @@ asm void fn_8013CA68(...) {
     li r3, 0x80
     L3cc4c:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x98(r1), 0, 0
     lfd f31, 0x90(r1)
@@ -676,7 +676,7 @@ asm void fn_8013CCA0(...) {
     L3ccc0:
     addi r0, r29, 0x40
     lbzx r3, r28, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r30, r3
     lwz r3, 0x3c(r28)
     lwz r12, 0x4(r3)
@@ -741,7 +741,7 @@ asm void fn_8013CD90(...) {
     stw r0, 0x14(r1)
     cmplwi r3, 0x0
     beq L3cdb0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L3cdbc
     L3cdb0:
     lis r3, lbl_80276908@ha
@@ -905,7 +905,7 @@ asm void fn_8013CF50(...) {
     lfs f1, lbl_8036A6C0(r0)
     srawi r31, r0, 1
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r5, 0x30(r29)
     lis r4, 0x4330
     lha r0, 0x32(r29)

@@ -3,10 +3,10 @@ extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
-extern void fn_8001CB64(...);
+extern void GetScaledFontHeight(...);
+extern void GetItemFlags(...);
 extern void fn_80023EE0(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8007149C(...);
 extern void fn_80071740(...);
 extern void fn_8008AB7C(...);
@@ -119,7 +119,7 @@ asm void fn_800743B4(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r29, 0xc(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r31, 0x3a(r30)
     add r0, r0, r3
@@ -194,7 +194,7 @@ asm void fn_800745E8(...) {
     b L74658
     L74614:
     la r3, lbl_8036746C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x4(r3)
     li r0, 0x5
     lwz r6, 0x0(r3)
@@ -211,9 +211,9 @@ asm void fn_800745E8(...) {
     li r5, 0x4
     L74650:
     add r4, r5, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     L74658:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -238,7 +238,7 @@ asm void fn_800745E8(...) {
     b L746F4
     L746B0:
     la r3, lbl_8036746C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x4(r3)
     li r0, 0x5
     lwz r6, 0x0(r3)
@@ -255,9 +255,9 @@ asm void fn_800745E8(...) {
     li r5, 0x4
     L746EC:
     add r4, r5, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     L746F4:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x200
     lwz r3, 0x4(r3)

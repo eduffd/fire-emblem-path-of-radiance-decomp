@@ -1,6 +1,6 @@
 extern void* fn_800AA794(void);
 extern int fn_80104338(void*, unsigned char);
-extern void fn_80024214(void*, void*, void*);
+extern void MenuItemDrawLabel(void*, void*, void*);
 extern void Prim2DAddPrimitive(int);
 extern void Prim2DSetPosition(float, float);
 extern int Prim2DSetText(char*);
@@ -17,7 +17,7 @@ int fn_800A2BA8(void* arg0, void* arg1, void* arg2) {
     void* work = fn_800AA794();
     int v = fn_80104338((char*)work + 0x1a4, *(unsigned char*)((char*)arg2 + 0x3a));
     sprintf(buf, &lbl_8026D8D8[0x6e5], v);
-    fn_80024214(arg0, arg1, arg2);
+    MenuItemDrawLabel(arg0, arg1, arg2);
     Prim2DAddPrimitive(5);
     Prim2DSetPosition((float)(*(short*)((char*)arg2 + 0x30) + 100), (float)(*(short*)((char*)arg2 + 0x32)));
     fn_8000727C(Prim2DSetText(buf), lbl_803699E8);

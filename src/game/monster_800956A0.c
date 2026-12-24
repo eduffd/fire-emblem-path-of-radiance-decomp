@@ -1,5 +1,5 @@
 
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80018ADC(...);
 extern void fn_80018AE4(...);
 extern void fn_80018AF4(...);
@@ -26,7 +26,7 @@ asm void fn_800956A0(...) {
     lis r5, lbl_80289B00@ha
     mr r4, r3
     addi r3, r5, lbl_80289B00@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L956C8:
     lwz r0, 0x14(r1)
     mtlr r0

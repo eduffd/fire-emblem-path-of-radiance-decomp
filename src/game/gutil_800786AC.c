@@ -1,9 +1,9 @@
 
-extern void fn_8000E0E4(...);
-extern void fn_8001CB64(...);
+extern void ResolveMessageText(...);
+extern void GetItemFlags(...);
 extern void fn_8002BEFC(...);
 extern void fn_8002C034(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_8009339C(...);
 
 extern unsigned char lbl_8026C0B8[];
@@ -30,12 +30,12 @@ asm void fn_800786AC(...) {
     L786E4:
     lwz r3, 0x0(r31)
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L78780
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -88,7 +88,7 @@ asm void fn_800787A0(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x4fe
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -103,7 +103,7 @@ asm void fn_800787CC(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x509
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -140,12 +140,12 @@ asm void fn_80078810(...) {
     L78848:
     lwz r3, 0x0(r31)
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L788E4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)

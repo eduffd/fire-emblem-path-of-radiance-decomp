@@ -1,4 +1,4 @@
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 const float lbl_80368EA8 = 0.0f;
 const float lbl_80368EAC = 1.2f;
 const float lbl_80368EB0 = 0.025f;
@@ -21,7 +21,7 @@ asm void fn_80037818(...) {
     L37844:
     addi r3, r30, 0x1bc
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L37868
     lbz r3, 0x19a(r30)

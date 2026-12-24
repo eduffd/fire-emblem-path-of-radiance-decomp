@@ -2,10 +2,10 @@
 extern unsigned int strlen(const char* arg0);
 extern void* HeapAlloc(int arg0);
 extern void fn_800C9B6C(void* arg0, void* arg1);
-extern void fn_800C9A60(void* arg0, int arg1);
-extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
+extern void DestroyString(void* arg0, int arg1);
+extern void ConstructString(void* arg0, void* arg1, void* arg2);
 extern void CopyStringRange(void* arg0, void* arg1, int arg2, int arg3);
-extern int fn_800C9400(void* arg0, int arg1, int arg2, int arg3, int arg4);
+extern int CompareStringRange(void* arg0, int arg1, int arg2, int arg3, int arg4);
 extern void SetString(void* arg0, void* arg1, int arg2);
 extern void FindTableRecord(void* arg0, void* arg1, void* arg2);
 extern unsigned char fn_800C8F48(void* arg0);
@@ -75,10 +75,10 @@ int fn_800E5270(M* arg0, Str* arg1, Str* arg2, int arg3) {
     rec.fieldC.field8 = 0;
     rec.fieldC.field4 = 0;
     fn_800C9B6C(&s18, arg2);
-    fn_800C9ABC(&s0c, lbl_802720E0 + 5, &t8);
+    ConstructString(&s0c, lbl_802720E0 + 5, &t8);
     p = fn_800E509C(arg0, &s18, &s0c);
-    fn_800C9A60(&s0c, -1);
-    fn_800C9A60(&s18, -1);
+    DestroyString(&s0c, -1);
+    DestroyString(&s18, -1);
     if (p != 0) {
         CopyStringRange(p, arg1, 0, -1);
         CopyStringRange(&p->fieldC, arg2, 0, -1);
@@ -94,15 +94,15 @@ int fn_800E5270(M* arg0, Str* arg1, Str* arg2, int arg3) {
     cnt = arg0->fieldBC;
     ok = 0;
     if ((unsigned int)cnt == (unsigned int)arg2->field0) {
-        if (fn_800C9400(&arg0->fieldBC, 0, cnt, arg2->field8, arg2->field0) == 0) {
+        if (CompareStringRange(&arg0->fieldBC, 0, cnt, arg2->field8, arg2->field0) == 0) {
             ok = 1;
         }
     }
     if (ok != 0) {
         arg0->field100 = p;
     }
-    fn_800C9A60(&rec.fieldC, -1);
-    fn_800C9A60(&rec.field0, -1);
+    DestroyString(&rec.fieldC, -1);
+    DestroyString(&rec.field0, -1);
     return ret;
 }
 
@@ -132,12 +132,12 @@ void fn_800E5418(M* arg0, void* arg1) {
     flag = 0;
     reader = HeapAlloc(0x60);
     if (reader != 0) {
-        fn_800C9ABC(&s54, lbl_802720E0 + 6, &t14);
+        ConstructString(&s54, lbl_802720E0 + 6, &t14);
         flag = 1;
         reader = fn_800C91EC(reader, arg1, &s54);
     }
     if (flag != 0) {
-        fn_800C9A60(&s54, -1);
+        DestroyString(&s54, -1);
     }
     pc = bb8;
     fmt = lbl_802720E0;
@@ -154,27 +154,27 @@ void fn_800E5418(M* arg0, void* arg1) {
     s60.field8 = 0;
     s60.field4 = 0;
     do {
-        fn_800C9ABC(&s48, fmt + 0xb, &t10);
+        ConstructString(&s48, fmt + 0xb, &t10);
         FindTableRecord(bb8, reader, &s48);
         SetString(&s6c, pc, strlen(pc));
-        fn_800C9A60(&s48, -1);
-        fn_800C9ABC(&s3c, fmt + 0x10, &tC);
+        DestroyString(&s48, -1);
+        ConstructString(&s3c, fmt + 0x10, &tC);
         FindTableRecord(b98, reader, &s3c);
         SetString(&s60, pb, strlen(pb));
-        fn_800C9A60(&s3c, -1);
-        fn_800C9ABC(&s30, fmt + 0x17, &t8);
+        DestroyString(&s3c, -1);
+        ConstructString(&s30, fmt + 0x17, &t8);
         FindTableRecord(b78, reader, &s30);
         t78 = *(int*)&b78[0];
-        fn_800C9A60(&s30, -1);
+        DestroyString(&s30, -1);
         fn_800C9B6C(&s24, &s6c);
         fn_800C9B6C(&s18, &s60);
         fn_800E5270(arg0, &s24, &s18, t78);
-        fn_800C9A60(&s18, -1);
-        fn_800C9A60(&s24, -1);
+        DestroyString(&s18, -1);
+        DestroyString(&s24, -1);
     } while (fn_800C8F48(reader) != 0);
     fn_800C9120(reader, 1);
-    fn_800C9A60(&s60, -1);
-    fn_800C9A60(&s6c, -1);
+    DestroyString(&s60, -1);
+    DestroyString(&s6c, -1);
 }
 
 void fn_800E5600(M* arg0, int arg1, unsigned int arg2) {

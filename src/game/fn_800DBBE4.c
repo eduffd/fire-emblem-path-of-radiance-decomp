@@ -1,7 +1,7 @@
 
 extern void FindTableRecord(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DF7A0(...);
 extern unsigned char lbl_80271658[];
 extern unsigned char lbl_8028DED0[];
@@ -35,7 +35,7 @@ asm void fn_800DBBE4(...) {
     stfs f0, 0x98(r30)
     stfs f0, 0x94(r30)
     stfs f0, 0x90(r30)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x78
     addi r5, r1, 0x2c
@@ -58,7 +58,7 @@ asm void fn_800DBBE4(...) {
     stw r6, 0xac(r1)
     stw r5, 0xb0(r1)
     stw r0, 0xb4(r1)
-    bl fn_800C9A60
+    bl DestroyString
     lfs f0, 0x98(r1)
     lis r3, lbl_80271658@ha
     addi r4, r3, lbl_80271658@l
@@ -70,7 +70,7 @@ asm void fn_800DBBE4(...) {
     stfs f1, 0x4c(r30)
     addi r5, r1, 0xc
     stfs f0, 0x50(r30)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x58
     addi r5, r1, 0x20
@@ -93,7 +93,7 @@ asm void fn_800DBBE4(...) {
     stw r6, 0xac(r1)
     stw r5, 0xb0(r1)
     stw r0, 0xb4(r1)
-    bl fn_800C9A60
+    bl DestroyString
     lfs f0, 0x98(r1)
     lis r3, lbl_80271658@ha
     addi r4, r3, lbl_80271658@l
@@ -107,7 +107,7 @@ asm void fn_800DBBE4(...) {
     addi r5, r1, 0x8
     stfs f0, 0x5c(r30)
     stw r0, 0x9c(r30)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x38
     addi r5, r1, 0x14
@@ -130,7 +130,7 @@ asm void fn_800DBBE4(...) {
     stw r6, 0xac(r1)
     stw r5, 0xb0(r1)
     stw r0, 0xb4(r1)
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x98(r1)
     cmpwi r0, 0x0
     bne LDBE00

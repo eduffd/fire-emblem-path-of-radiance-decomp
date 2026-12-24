@@ -8,12 +8,12 @@ extern void OSGetTick(...);
 extern void fn_800056CC(...);
 extern void fn_80006298(...);
 extern void fn_800062CC(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800EB80C(...);
 
 extern unsigned char lbl_802725D8[];
@@ -32,7 +32,7 @@ asm void fn_800E9BCC(...) {
     cmpwi r0, 0x0
     bge LE9C18
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80320C20@ha
     li r0, 0x0
     addi r3, r3, lbl_80320C20@l
@@ -115,7 +115,7 @@ asm void fn_800E9CE4(...) {
     cmpwi r0, 0x0
     bge LE9D40
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80320C20@ha
     li r0, 0x0
     addi r3, r3, lbl_80320C20@l
@@ -146,7 +146,7 @@ asm void fn_800E9CE4(...) {
     addi r4, r4, lbl_802725D8@l
     li r5, 0x0
     addi r4, r4, 0x97
-    bl fn_800C4638
+    bl HeapAllocWrapper
     li r0, 0x100
     li r5, 0x0
     mr r6, r3
@@ -330,7 +330,7 @@ asm void fn_800E9CE4(...) {
     addi r4, r4, lbl_802725D8@l
     li r5, 0x0
     addi r4, r4, 0x97
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r31, r3
     li r0, 0x100
     li r4, 0x0
@@ -471,7 +471,7 @@ asm void fn_800E9CE4(...) {
     bge LEA25C
     mr r3, r28
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r0, 0x0
     stb r0, -0x5fe6(r31)
     LEA25C:
@@ -499,7 +499,7 @@ asm void fn_800EA27C(...) {
     cmpwi r0, 0x0
     bge LEA2CC
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80320C20@ha
     li r0, 0x0
     addi r3, r3, lbl_80320C20@l
@@ -584,7 +584,7 @@ asm void fn_800EA27C(...) {
     bge LEA404
     mr r3, r28
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r0, 0x0
     stb r0, -0x5fe6(r27)
     LEA404:

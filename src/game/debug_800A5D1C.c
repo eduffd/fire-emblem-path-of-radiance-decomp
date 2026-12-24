@@ -1,6 +1,6 @@
 
 extern void fn_8005C144(void* arg0);
-extern void* fn_8000CAF0(char* arg0, void* arg1);
+extern void* CreateProcInstance(char* arg0, void* arg1);
 extern void fn_800C42AC(int arg0);
 extern char* strncpy(char* arg0, const char* arg1, unsigned int arg2);
 extern void fn_801C9724(void);
@@ -77,7 +77,7 @@ L5D60:
     lis r3, lbl_8028C678@ha
     li r4, 0x5
     addi r3, r3, lbl_8028C678@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     li r3, 0x100
     bl fn_800C42AC

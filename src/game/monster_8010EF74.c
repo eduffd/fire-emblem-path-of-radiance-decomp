@@ -1,10 +1,10 @@
 
 extern void fn_8001DD54(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
-extern void fn_80037BBC(...);
-extern void fn_8003A398(...);
-extern void fn_8003B2D0(...);
+extern void SetActiveMapGrid(...);
+extern void GetItemSlot(...);
+extern void CalculateMovement(...);
+extern void CalculateMaxHp(...);
 extern void fn_8009326C(...);
 extern void fn_800F7838(...);
 extern void fn_800F7994(...);
@@ -49,7 +49,7 @@ asm void fn_8010EF74(...) {
     bl fn_80022DAC
     lwz r3, 0x48(r1)
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r3, 0x48(r1)
     li r5, 0x0
     lbz r0, 0x19f(r15)
@@ -70,7 +70,7 @@ asm void fn_8010EF74(...) {
     L0F020:
     lwz r4, 0x10(r1)
     mr r3, r15
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     mr r3, r15
     li r5, -0x1
@@ -84,7 +84,7 @@ asm void fn_8010EF74(...) {
     stw r0, 0x40(r1)
     li r14, 0x64
     extsb r18, r18
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r3, 0x0(r3)
     cmplwi r3, 0x0
     beq L0F080
@@ -96,7 +96,7 @@ asm void fn_8010EF74(...) {
     li r21, 0x0
     L0F084:
     mr r3, r15
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -194,7 +194,7 @@ asm void fn_8010EF74(...) {
     clrlwi. r0, r0, 31
     beq L0F360
     mr r3, r22
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lbz r5, 0x1a8(r22)
     lis r4, 0x4330
     extsb r0, r3
@@ -434,7 +434,7 @@ asm void fn_8010F52C(...) {
     L0F558:
     mr r3, r28
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r27, r3
     lwz r26, 0x0(r3)
     cmplwi r26, 0x0
@@ -533,7 +533,7 @@ asm void fn_8010F670(...) {
     L0F69C:
     mr r3, r28
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r27, r3
     lwz r26, 0x0(r3)
     cmplwi r26, 0x0
@@ -634,7 +634,7 @@ asm void fn_8010F7B4(...) {
     L0F7E8:
     mr r3, r24
     mr r4, r26
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r31, r3
     lwz r30, 0x0(r3)
     cmplwi r30, 0x0

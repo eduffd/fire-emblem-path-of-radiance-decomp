@@ -49,21 +49,21 @@ extern int fn_8010FF24(unsigned char*, unsigned char, unsigned char, int);
 extern void* fn_8010FA2C(int);
 extern void* fn_80037D54(Work*);
 extern void fn_80184C7C(Work*, int, int, int);
-extern void fn_80024398(void*, void*, int);
-extern void* fn_8000BCA4(char*);
+extern void BuildMenuItems(void*, void*, int);
+extern void* FindProcInstanceByName(char*);
 extern void fn_80023DE8(void*);
 extern void fn_80073C44(void*);
-extern void* fn_8000E0E4(char*);
+extern void* ResolveMessageText(char*);
 extern void fn_8000BD98(char*);
 extern void fn_80006220(int);
 extern void fn_8002D780(int);
 extern void fn_801480D8(int);
 extern void fn_8008A290(int, int);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void fn_801DDBA8(void*, char*, int, int, int);
 extern int fn_800EB774(void*);
 extern void* fn_801E2594(void*);
-extern void fn_8000C070(FeObj*, int);
+extern void ProcJumpToLabel(FeObj*, int);
 extern void fn_801D3B14(void*);
 extern void* fn_800A8A88(void*);
 
@@ -82,27 +82,27 @@ void fn_80072A94(void) {
 
 void fn_80072AD4(void* arg) {
     if (((unsigned int*)lbl_80367240)[1] & 0x300) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }
 
 void fn_80072B04(FeObj* arg) {
     fn_801DDBA8(&lbl_80311D50, &lbl_8026BE40[0x11A], 0, 0, 0);
     arg->unk28 = 0x258;
-    arg->unk34 = fn_8000E0E4(&lbl_8026BE40[0x127]);
+    arg->unk34 = ResolveMessageText(&lbl_8026BE40[0x127]);
 }
 
 void fn_80072B6C(FeObj* arg) {
     switch (fn_800EB774(fn_801E2594(&lbl_803682F0))) {
     case -3:
         fn_801DDBA8(&lbl_80311D50, &lbl_8026BE40[0x12D], 0, 1, 0);
-        arg->unk34 = fn_8000E0E4(&lbl_8026BE40[0x13B]);
-        fn_8000C070(arg, 0xA);
+        arg->unk34 = ResolveMessageText(&lbl_8026BE40[0x13B]);
+        ProcJumpToLabel(arg, 0xA);
         break;
     default:
         fn_801DDBA8(&lbl_80311D50, &lbl_8026BE40[0x141], 0, 1, 0);
-        arg->unk34 = fn_8000E0E4(&lbl_8026BE40[0x13B]);
-        fn_8000C070(arg, 0xA);
+        arg->unk34 = ResolveMessageText(&lbl_8026BE40[0x13B]);
+        ProcJumpToLabel(arg, 0xA);
         break;
     case -0x42:
     case 0:

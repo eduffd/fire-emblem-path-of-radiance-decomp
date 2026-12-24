@@ -11,10 +11,10 @@ extern int lbl_80366E7C;
 extern unsigned char fn_80102EA8(void* arg);
 extern unsigned char fn_80017318(void* arg);
 extern unsigned short fn_800FCF48(unsigned char arg0, unsigned char arg1);
-extern signed char fn_8003A398(void* arg);
-extern unsigned char fn_80105BC0(void* arg0, int arg1);
+extern signed char CalculateMovement(void* arg);
+extern unsigned char HasSkill(void* arg0, int arg1);
 extern unsigned char fn_8010C4B0(void* arg);
-extern void* fn_80037BBC(void* arg0, int arg1);
+extern void* GetItemSlot(void* arg0, int arg1);
 extern unsigned char fn_800934CC(void* arg0, void* arg1);
 extern unsigned char fn_8001DD54(char* arg0, char* arg1);
 extern unsigned char fn_8009339C(void* arg);
@@ -23,7 +23,7 @@ extern void fn_800951D0(char* arg0, int arg1);
 extern void fn_80027038(void* arg);
 extern void fn_80027F98(void* arg0, int arg1);
 extern void fn_801007A0(void* arg);
-extern void fn_8000C188(void* arg);
+extern void ProcClearCallback(void* arg);
 extern void fn_800271C8(char* arg);
 extern void fn_800FC6B0(void* arg);
 extern unsigned char fn_800FE8E8(void* arg0, void* arg1);
@@ -60,6 +60,6 @@ void fn_800FF36C(void* arg0) {
         ret = 1;
     }
     if (ret == 1) {
-        fn_8000C188(r31);
+        ProcClearCallback(r31);
     }
 }

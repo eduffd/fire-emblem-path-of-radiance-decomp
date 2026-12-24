@@ -1,5 +1,5 @@
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
@@ -155,7 +155,7 @@ asm void fn_801910B4(...) {
     addi r3, r3, 0x4ac
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L91124:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -222,7 +222,7 @@ asm void fn_80191194(...) {
     bctrl
     lbz r4, 0x5d(r29)
     mr r3, r29
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

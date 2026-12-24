@@ -1,6 +1,6 @@
 
-extern void fn_8000E0E4(...);
-extern void fn_80024398(...);
+extern void ResolveMessageText(...);
+extern void BuildMenuItems(...);
 extern void fn_800BE968(...);
 
 extern unsigned char lbl_8026C0B8[];
@@ -15,7 +15,7 @@ asm void fn_800773E0(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x38c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -30,7 +30,7 @@ asm void fn_8007740C(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x394
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -80,7 +80,7 @@ asm void fn_8007749C(...) {
     addi r3, r3, lbl_80311FA4@l
     stb r0, 0x8(r5)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     li r3, 0x4
     mtlr r0
@@ -96,7 +96,7 @@ asm void fn_800774DC(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x39d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -111,7 +111,7 @@ asm void fn_80077508(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x3a6
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -126,7 +126,7 @@ asm void fn_80077534(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x3ae
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

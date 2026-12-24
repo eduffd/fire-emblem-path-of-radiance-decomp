@@ -3,7 +3,7 @@ extern void fn_80015610(...);
 extern void fn_8001D500(...);
 extern void fn_8001DD54(...);
 extern void fn_80022DAC(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_80037E00(...);
 extern void fn_8009339C(...);
 extern void fn_80100F10(...);
@@ -80,7 +80,7 @@ asm void fn_800FD774(...) {
     LFD834:
     mr r3, r26
     mr r4, r23
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r22, r3
     cmplwi r4, 0x0

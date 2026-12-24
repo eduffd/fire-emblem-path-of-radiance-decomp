@@ -1,7 +1,7 @@
 extern unsigned char lbl_802EF4C8[0x18];
 extern unsigned char lbl_80330EAC[];
 extern unsigned char lbl_802CA518[];
-extern void* fn_80037BD0(void*, int);
+extern void* GetItemSlotByIndex(void*, int);
 extern void fn_8001C7F0(void*, void*, void*);
 extern void fn_800913D4(void*, void*, void*);
 extern char* fn_801A46BC(char*);
@@ -13,7 +13,7 @@ extern void fn_8003EA24(void*, int, int);
 void fn_800267A0(void* arg0) {
     void* r;
 
-    r = fn_80037BD0(*(void**)lbl_802EF4C8,
+    r = GetItemSlotByIndex(*(void**)lbl_802EF4C8,
                     *(signed char*)((char*)lbl_802EF4C8 + 0x0a));
     fn_8001C7F0(*(void**)lbl_802EF4C8, *(void**)r, arg0);
 }
@@ -21,7 +21,7 @@ void fn_800267A0(void* arg0) {
 void fn_800267F8(void* arg0) {
     void* r;
 
-    r = fn_80037BD0(*(void**)lbl_802EF4C8,
+    r = GetItemSlotByIndex(*(void**)lbl_802EF4C8,
                     *(signed char*)((char*)lbl_802EF4C8 + 0x0a));
     fn_8001C7F0(*(void**)lbl_802EF4C8, *(void**)r, arg0);
 }
@@ -29,7 +29,7 @@ void fn_800267F8(void* arg0) {
 void fn_80026850(void* arg0) {
     void* p = *(void**)lbl_802EF4C8;
 
-    fn_800913D4(fn_80037BD0(p, *(signed char*)((char*)lbl_802EF4C8 + 0x0a)),
+    fn_800913D4(GetItemSlotByIndex(p, *(signed char*)((char*)lbl_802EF4C8 + 0x0a)),
                 arg0, p);
 }
 

@@ -17,13 +17,13 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void CreateProcChild(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80015648(...);
 extern void fn_80019E04(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001D2C8(...);
 extern void fn_8001D780(...);
@@ -373,7 +373,7 @@ asm void fn_8002F8DC(...) {
     bl fn_8002FC64
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     L8002FA40:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -455,7 +455,7 @@ asm void fn_8002FAB0(...) {
     mr r3, r31
     stb r0, lbl_8036723A(r0)
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L8002FB94
     L8002FB64:
     rlwinm. r0, r5, 0, 22, 22
@@ -469,7 +469,7 @@ asm void fn_8002FAB0(...) {
     mr r3, r31
     stb r0, lbl_8036723A(r0)
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L8002FB94:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -2306,7 +2306,7 @@ asm void fn_80031668(...) {
     mr r3, r31
     stb r0, lbl_8036723A(r0)
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L80031734
     L80031718:
     rlwinm. r0, r5, 0, 22, 22
@@ -2315,7 +2315,7 @@ asm void fn_80031668(...) {
     mr r3, r31
     stb r0, lbl_8036723A(r0)
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L80031734:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

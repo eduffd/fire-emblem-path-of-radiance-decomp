@@ -5,13 +5,13 @@ typedef struct Entry {
 } Entry;
 
 extern Entry lbl_802B14E4[0x9F];
-extern unsigned int fn_8000D354(void);
+extern unsigned int FindNamedEntry(void);
 
 Entry* fn_80016BDC(void) {
     unsigned int key;
     int i;
     unsigned int v;
-    key = fn_8000D354();
+    key = FindNamedEntry();
     if (key == 0) {
         return 0;
     }

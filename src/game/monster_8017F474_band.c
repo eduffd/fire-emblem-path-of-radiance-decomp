@@ -24,13 +24,13 @@ typedef struct {
     float x, y, z;
 } V3;
 
-extern void* fn_8000CAF0(void* arg0, int arg1);
+extern void* CreateProcInstance(void* arg0, int arg1);
 
 extern unsigned char lbl_802954DC[];
 
 void fn_8017F474(S* arg0, int arg1) {
     if (arg0 != 0) {
-        void* mgr = fn_8000CAF0(&lbl_802954DC, arg1);
+        void* mgr = CreateProcInstance(&lbl_802954DC, arg1);
         *(void**)((char*)mgr + 0x30) = arg0;
     }
 }

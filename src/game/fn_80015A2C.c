@@ -10,16 +10,16 @@ typedef struct Entry {
     unsigned char pad3[0xEC];
 } Entry;
 extern Entry lbl_802B14E4[0x9F];
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 extern int fn_8004F128(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 void fn_80015A2C(Ctx* arg) {
     Entry* entry;
     unsigned char buffer[8];
     int i;
     unsigned char result;
     arg->field060 += 1;
-    fn_80015320(5, buffer);
+    BuildPhaseForceMask(5, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
@@ -36,6 +36,6 @@ void fn_80015A2C(Ctx* arg) {
     result = 1;
 done:
     if (result != 0 || arg->field060 > 0x4650) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }

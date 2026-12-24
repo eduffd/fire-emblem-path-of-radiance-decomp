@@ -1,7 +1,7 @@
 
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetQuadOffset(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_8000A03C(...);
@@ -9,8 +9,8 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void CreateProcChild(...);
-extern void fn_80037BBC(...);
-extern void fn_800C428C(...);
+extern void GetItemSlot(...);
+extern void OperatorDelete(...);
 extern void fn_8013F2A4(...);
 extern void fn_8013F748(...);
 extern void AddWorkValue(...);
@@ -308,7 +308,7 @@ asm void fn_80143784(...) {
     L43890:
     mr r3, r28
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     mr r26, r3
     cmplwi r0, 0x0
@@ -1213,7 +1213,7 @@ asm void fn_8014433C(...) {
     stw r3, 0x44(r1)
     lfd f0, 0x40(r1)
     fsubs f1, f0, f1
-    bl fn_80007870
+    bl Prim2DSetZ
     lwz r0, 0x0(r31)
     addi r3, r1, 0x8
     stw r0, 0x8(r1)
@@ -1262,7 +1262,7 @@ asm void fn_80144584(...) {
     extsh. r0, r31
     ble L445f4
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L445f4:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -1298,7 +1298,7 @@ asm void fn_80144610(...) {
     extsh. r0, r31
     ble L4466c
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L4466c:
     lwz r0, 0x24(r1)
     mr r3, r30

@@ -5,7 +5,7 @@ extern unsigned short lbl_80367A58;
 
 extern void* FindProcInstance(void* arg0);
 extern void fn_80120CCC(void* arg0);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 
 void fn_8011D5EC(void) {
     void* var_r31;
@@ -14,5 +14,5 @@ void fn_8011D5EC(void) {
     fn_80120CCC(&lbl_80367A58);
     *(int*)((char*)var_r31 + 0x30) += 2;
     lbl_80367A58 &= ~0x10;
-    fn_8000C070(var_r31, 1);
+    ProcJumpToLabel(var_r31, 1);
 }

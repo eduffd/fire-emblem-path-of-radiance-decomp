@@ -5,13 +5,13 @@ extern void fn_80007290(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80024214(...);
+extern void MenuItemDrawLabel(...);
 extern void fn_8003712C(...);
 extern void fn_80037904(...);
 extern void fn_800386B0(...);
 extern void fn_800386E0(...);
 extern void fn_8003A1E0(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
 extern void fn_8003B490(...);
 extern void fn_8003B4D4(...);
@@ -333,7 +333,7 @@ asm void fn_800A2410(...) {
     bl fn_8003A5B4
     extsb r5, r3
     b LA2544
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r5, r3
     b LA2544
     bl fn_8003C114
@@ -364,7 +364,7 @@ asm void fn_800A2410(...) {
     mr r3, r29
     mr r4, r30
     mr r5, r31
-    bl fn_80024214
+    bl MenuItemDrawLabel
     li r3, 0x5
     bl Prim2DAddPrimitive
     lha r4, 0x30(r31)

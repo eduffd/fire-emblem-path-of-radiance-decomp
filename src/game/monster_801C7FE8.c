@@ -20,9 +20,9 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8005BA10(...);
 extern void fn_8005C8B4(...);
 extern void fn_8006E650(...);
@@ -421,7 +421,7 @@ asm void fn_801C84BC(...) {
     clrlwi. r0, r3, 24
     beq LC84F0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LC84F0:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -690,7 +690,7 @@ asm void fn_801C85E0(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036B478(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x30
     cmpwi r23, 0x0
     srawi r3, r0, 1
@@ -840,7 +840,7 @@ asm void fn_801C85E0(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036B478(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x30
     cmpwi r25, 0x0
     srawi r3, r0, 1
@@ -991,7 +991,7 @@ asm void fn_801C85E0(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036B478(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x30
     cmpwi r25, 0x0
     srawi r3, r0, 1
@@ -1430,7 +1430,7 @@ asm void fn_801C9170(...) {
     stb r6, 0xa1(r5)
     bl StartSoundEffect
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b LC9444
     LC93F8:
     rlwinm. r0, r31, 0, 22, 22
@@ -1451,7 +1451,7 @@ asm void fn_801C9170(...) {
     stb r0, 0x34(r29)
     bl StartSoundEffect
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     LC9444:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

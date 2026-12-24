@@ -19,8 +19,8 @@ extern void Prim2DLoadTexture(void);
 extern void Prim2DSetTextureObject(void);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DBeginStateSetup(void);
-extern void fn_8000C188(void);
-extern void fn_8000E0E4(void);
+extern void ProcClearCallback(void);
+extern void ResolveMessageText(void);
 extern void DrawText(void);
 extern void MeasureTextWidth(void);
 extern void fn_80019DBC(void);
@@ -239,7 +239,7 @@ asm void fn_8009A67C(...) {
     cmplwi r0, 0x0
     bne L9a758
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L9a758:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -307,7 +307,7 @@ asm void fn_8009A76C(...) {
     cmplw r3, r0
     bne L9a850
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L9a850:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -1009,22 +1009,22 @@ asm void fn_8009B028(...) {
     addi r3, r3, lbl_8026D404@l
     sth r0, 0x48(r28)
     addi r3, r3, 0x122
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8026D404@ha
     stw r3, 0x4c(r28)
     addi r3, r4, lbl_8026D404@l
     addi r3, r3, 0x12e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8026D404@ha
     stw r3, 0x50(r28)
     addi r3, r4, lbl_8026D404@l
     addi r3, r3, 0x13a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8026D404@ha
     stw r3, 0x54(r28)
     addi r3, r4, lbl_8026D404@l
     addi r3, r3, 0x146
-    bl fn_8000E0E4
+    bl ResolveMessageText
     stw r3, 0x58(r28)
     L9b2f0:
     li r0, 0x4

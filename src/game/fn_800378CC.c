@@ -20,7 +20,7 @@ extern int fn_80019E48(unsigned int);
 extern int fn_80019E04(unsigned int);
 extern int fn_80091DE0(Entry *arg0, int arg1);
 extern int fn_800C388C(void *arg0, unsigned int arg1);
-extern void fn_80015320(int, void *);
+extern void BuildPhaseForceMask(int, void *);
 extern unsigned char lbl_80330708[];
 extern unsigned int lbl_803200AC[];
 extern Entry lbl_802B14E4[0x9F];
@@ -60,7 +60,7 @@ int fn_80037960(char *arg0, unsigned int arg1) {
         if (fn_800C388C(lbl_803200AC, arg1) >= 0) {
             return 1;
         }
-        fn_80015320(4, buffer);
+        BuildPhaseForceMask(4, buffer);
         for (i = 1; i <= 0x9f; i++) {
             unsigned char idx = i;
             entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

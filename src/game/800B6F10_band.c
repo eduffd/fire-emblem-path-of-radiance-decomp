@@ -5,7 +5,7 @@ extern void CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
 extern void fn_801E2594(void* arg0);
 extern int fn_800EB774(void);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern void fn_801E047C(void* arg0, void* arg1);
 extern void fn_801E3118(void* arg0, void* arg1, int arg2);
 extern void fn_801EAABC(void* arg0, void* arg1);
@@ -49,7 +49,7 @@ void fn_800B6F48(void) {
 
 void fn_800B6F6C(void* arg0) {
     if (fn_800EB774() < 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     } else {
         fn_801E047C(&lbl_803682F0, arg0);
     }

@@ -1,6 +1,6 @@
 
-extern void fn_8000E0E4(...);
-extern void fn_80024398(...);
+extern void ResolveMessageText(...);
+extern void BuildMenuItems(...);
 extern void HeapAlloc(...);
 extern unsigned char lbl_80277BC0[];
 extern unsigned char lbl_802845E8[];
@@ -97,7 +97,7 @@ asm void fn_8016AE7C(...) {
     sth r6, 0x14(r3)
     stfs f0, 0x18(r3)
     sth r0, 0x1e(r3)
-    bl fn_80024398
+    bl BuildMenuItems
     li r3, 0x4
     L6AFB0:
     lwz r0, 0x14(r1)
@@ -115,7 +115,7 @@ asm void fn_8016AFC4(...) {
     addi r3, r3, lbl_80277BC0@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x20b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

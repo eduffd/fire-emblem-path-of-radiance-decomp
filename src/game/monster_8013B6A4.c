@@ -9,15 +9,15 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
-extern void fn_80010770(...);
+extern void ResolveMessageText(...);
+extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_800506E0(...);
 extern void fn_8006140C(...);
 extern void fn_800616A0(...);
 extern void fn_80061870(...);
 extern void fn_800639B4(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8013692C(...);
 extern void fn_8013BA08(...);
@@ -205,7 +205,7 @@ asm void fn_8013B7E8(...) {
     extsh. r0, r31
     ble L3b8bc
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L3b8bc:
     lwz r0, 0x24(r1)
     mr r3, r30
@@ -337,7 +337,7 @@ asm void fn_8013BA08(...) {
     lwz r3, 0x0(r30)
     lwz r0, 0x4(r3)
     stw r0, 0x0(r30)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r29)
     subi r0, r3, 0x1
     stw r0, 0x0(r29)
@@ -430,7 +430,7 @@ asm void fn_8013BAD4(...) {
     stw r0, 0x0(r30)
     stw r5, 0x0(r29)
     b L3bbe4
-    bl fn_800C428C
+    bl OperatorDelete
     L3bbe4:
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)
@@ -885,7 +885,7 @@ asm void fn_8013C194(...) {
     bctrl
     lfs f1, lbl_8036A6C0(r0)
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     subf r4, r3, r30
     lis r0, 0x4330
     srwi r3, r4, 31
@@ -964,7 +964,7 @@ asm void fn_8013C388(...) {
     mflr r0
     stw r0, 0x14(r1)
     lwz r3, 0x4(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

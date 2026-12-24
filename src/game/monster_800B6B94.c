@@ -10,7 +10,7 @@ extern float lbl_80369CF4;
 extern int GetEventProcInstance();
 extern void CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern int fn_801F89AC(int arg0, int arg1);
 extern int fn_801F9D1C(int arg0, int arg1);
 extern int fn_801FA4B8(int arg0, int arg1);
@@ -36,7 +36,7 @@ void fn_800B6B58(void* arg0) {
     int a = p->f4;
     int b = p->f8;
     if ((b ^ a) & a & 0x1f70) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 

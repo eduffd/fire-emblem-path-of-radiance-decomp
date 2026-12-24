@@ -2,7 +2,7 @@
 
 extern unsigned char lbl_8026E168[0x40];
 extern unsigned char lbl_803677A4[0x8];
-extern void fn_80024398(void*, void*, int);
+extern void BuildMenuItems(void*, void*, int);
 extern void fn_8007982C(int);
 
 void* fn_800A39F8(void) {
@@ -10,7 +10,7 @@ void* fn_800A39F8(void) {
 }
 
 int fn_800A3A04(int arg0, void* arg1) {
-    fn_80024398(lbl_803677A4, arg1, 0);
+    BuildMenuItems(lbl_803677A4, arg1, 0);
     return 0;
 }
 

@@ -1,5 +1,5 @@
 
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern unsigned char lbl_80289950[];
 extern int lbl_803674E0;
 extern int lbl_803674E4;
@@ -16,21 +16,21 @@ asm void fn_800895B8(...) {
     stw r31, 0xc(r1)
     addi r31, r3, lbl_80289950@l
     addi r3, r31, 0x0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, lbl_803674E0(r0)
     addi r3, r31, 0x58
     li r4, 0x7
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, lbl_803674E4(r0)
     addi r3, r31, 0x18
     li r4, 0x7
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, lbl_803674E8(r0)
     li r0, 0x0
     li r4, 0x7
     sth r0, 0x32(r3)
     addi r3, r31, 0x30
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r3, lbl_803674EC(r0)
     li r0, 0x0
     sth r0, 0x32(r3)

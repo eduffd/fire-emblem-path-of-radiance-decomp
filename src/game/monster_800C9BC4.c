@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
@@ -307,7 +307,7 @@ asm void fn_800C9BC4(...) {
     bdnz Lc9fe0
     Lc9ff4:
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     Lc9ffc:
     stw r30, 0x4(r26)
     stw r29, 0x0(r26)

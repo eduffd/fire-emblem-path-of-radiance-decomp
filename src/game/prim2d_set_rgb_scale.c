@@ -1,5 +1,5 @@
 extern void *lbl_80367140;
 
-void fn_80009B80(int arg0) {
+void Prim2DSetRgbScale(int arg0) {
     *(unsigned char *)((char *)lbl_80367140 + 0x24) = (unsigned char)arg0;
 }

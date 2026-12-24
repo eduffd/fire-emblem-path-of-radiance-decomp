@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void StartSoundEffect(...);
 
 extern int lbl_80367240;
@@ -30,7 +30,7 @@ asm void fn_801F1EC4(...) {
     bl StartSoundEffect
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF2094
     LF1F24:
     rlwinm. r4, r6, 0, 22, 22
@@ -41,7 +41,7 @@ asm void fn_801F1EC4(...) {
     addi r3, r3, 0xb5
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b LF2094
     LF1F4C:
     lis r4, 0x100

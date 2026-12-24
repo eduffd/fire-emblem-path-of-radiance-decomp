@@ -13,11 +13,11 @@
 extern char lbl_802CA264[];
 extern char lbl_802CA518[];
 
-extern unsigned char fn_80105BC0(void*, int);
+extern unsigned char HasSkill(void*, int);
 extern unsigned char fn_80038128(char*, char*);
 extern unsigned char fn_8001F85C(char*, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void* fn_80037D54(char*);
-extern void fn_80022FD8(char*, int);
+extern void SetActiveMapGrid(char*, int);
 extern void fn_80022DAC(char*, int, int);
 extern unsigned char fn_8001DD54(char*, char*);
 extern void fn_8002011C(char*, unsigned char, unsigned char, unsigned char, unsigned char);
@@ -40,12 +40,12 @@ int fn_801A3F14(void* arg0) {
     if (*(unsigned char*)(*(char**)(p + 0x190) + 8) != 0) {
         return 0;
     }
-    if (fn_80105BC0(p + 0x1bc, 0x54) != 0) {
+    if (HasSkill(p + 0x1bc, 0x54) != 0) {
         count = 0;
         cur = *(char**)lbl_802CA264;
         while (cur != 0) {
             next = *(char**)(cur + 0x184);
-            if (fn_80105BC0(cur + 0x1bc, 0x54) != 0 && count < 3) {
+            if (HasSkill(cur + 0x1bc, 0x54) != 0 && count < 3) {
                 arr[count++] = cur;
             }
             cur = next;
@@ -63,7 +63,7 @@ int fn_801A3F14(void* arg0) {
             if (*(unsigned char*)(arr[i] + 0x1a5) & 7) {
                 return 0;
             }
-            if (fn_80105BC0(arr[i] + 0x1bc, 2) == 0) {
+            if (HasSkill(arr[i] + 0x1bc, 2) == 0) {
                 return 0;
             }
             if (fn_80038128(arr[i], p + 0x2e0) != 1) {
@@ -85,12 +85,12 @@ int fn_801A3F14(void* arg0) {
                 return 0;
             }
         }
-    } else if (fn_80105BC0(p + 0x1bc, 0x55) != 0) {
+    } else if (HasSkill(p + 0x1bc, 0x55) != 0) {
         count = 0;
         cur = *(char**)lbl_802CA264;
         while (cur != 0) {
             next = *(char**)(cur + 0x184);
-            if (fn_80105BC0(cur + 0x1bc, 0x55) != 0 && count < 3) {
+            if (HasSkill(cur + 0x1bc, 0x55) != 0 && count < 3) {
                 arr[count++] = cur;
             }
             cur = next;
@@ -116,7 +116,7 @@ int fn_801A3F14(void* arg0) {
             if (b != 3) {
                 return 0;
             }
-            fn_80022FD8(lbl_802CA518, 6);
+            SetActiveMapGrid(lbl_802CA518, 6);
             fn_80022DAC(lbl_802CA518, 8, 0);
             t = (*(char**)d != 0) ? fn_8001DD54(*(char**)d, arr[i]) : 0;
             b1 = (*(char**)d != 0) ? *(unsigned char*)(*(char**)d + 0x1d) : 0;

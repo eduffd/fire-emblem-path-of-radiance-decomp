@@ -8,7 +8,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DLoadTexture(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8006EEFC(...);
 extern unsigned char lbl_80281EC8[];
 extern unsigned char lbl_8029B590[];
@@ -37,7 +37,7 @@ asm void fn_801FC980(...) {
     lis r5, lbl_8029B590@ha
     mr r4, r3
     addi r3, r5, lbl_8029B590@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f0, lbl_8036BADC(r0)
     fcmpo cr0, f31, f0
     cror eq, lt, eq

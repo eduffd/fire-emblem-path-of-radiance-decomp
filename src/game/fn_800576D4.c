@@ -1,5 +1,5 @@
 extern void fn_8006D8E8(void* arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern void* HeapAlloc(int arg0);
 extern void* fn_8006D948(char* arg0);
 extern float lbl_80369108;
@@ -12,7 +12,7 @@ void fn_800576D4(void* arg0, unsigned char arg1) {
     if (r30 != 0) {
         if (r30 != 0) {
             fn_8006D8E8(*(void**)((char*)r30 + 0x30));
-            fn_800C428C(r30);
+            OperatorDelete(r30);
         }
         *(int*)((char*)arg0 + 0x24) = 0;
     }
@@ -20,7 +20,7 @@ void fn_800576D4(void* arg0, unsigned char arg1) {
     if (r30 != 0) {
         if (r30 != 0) {
             fn_8006D8E8(*(void**)((char*)r30 + 0x30));
-            fn_800C428C(r30);
+            OperatorDelete(r30);
         }
         *(int*)((char*)arg0 + 0x28) = 0;
     }

@@ -54,7 +54,7 @@ extern unsigned char lbl_8027E980[0x500];
 extern unsigned char lbl_80299FE0[0x148];
 extern RandCtx lbl_80331FB8;
 
-extern void *fn_800C4638(s32, void *, s32);
+extern void *HeapAllocWrapper(s32, void *, s32);
 extern void fn_800EC1F8(void);
 extern u32 fn_800EC0A4(void *, void *, s32);
 extern void HeapFree(void *);
@@ -70,7 +70,7 @@ extern void fn_8008A290(s32, s32);
 extern void *fn_801270A4(void);
 extern void *CreateProcChild(void *, void *);
 extern void fn_80142060(void *);
-extern void fn_8000C070(void *, s32);
+extern void ProcJumpToLabel(void *, s32);
 
 s32 fn_801E4194(Mon *mon) {
     void *v;
@@ -86,7 +86,7 @@ s32 fn_801E4194(Mon *mon) {
             ((Sub *)sub)->f04 = 0x20050201;
         }
     }
-    v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
+    v = HeapAllocWrapper(0x400, &lbl_8027E980[0x14e], 0);
     fn_800EC1F8();
     mon->f50 = fn_800EC0A4(v, sub, mon->f4c - 0x70);
     HeapFree(v);
@@ -107,7 +107,7 @@ s32 fn_801E4268(Mon *mon) {
     } else if (mon->f60 == 1) {
         res = 1;
     } else {
-        v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
+        v = HeapAllocWrapper(0x400, &lbl_8027E980[0x14e], 0);
         fn_800EC1F8();
         got = fn_800EC0A4(v, (u8 *)mon + 0x70, mon->f4c - 0x70);
         HeapFree(v);
@@ -209,7 +209,7 @@ void fn_801E4540(void) {
         obj->f60 = 0;
         obj->f64 = 0;
     }
-    fn_8000C070(obj, 3);
+    ProcJumpToLabel(obj, 3);
 }
 
 typedef void (*TInitFunc)(void);

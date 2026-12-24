@@ -1,6 +1,6 @@
 /* Four-function band of game/monster_80132A64.s: .text 0x80134FF0-0x80135084. */
 
-extern void fn_800C428C(void*);
+extern void OperatorDelete(void*);
 
 extern unsigned char lbl_802917D0[0x3C];
 extern unsigned char lbl_8029180C[0x3C];
@@ -25,7 +25,7 @@ void* fn_80134FF8(void* arg, short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

@@ -9,22 +9,22 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8001059C(...);
 extern void fn_80010710(...);
 extern void fn_8005AC24(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_8013F6B8(...);
 extern void fn_8013F748(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
 extern void fn_80140210(...);
@@ -476,7 +476,7 @@ asm void fn_801CD940(...) {
     lfs f1, lbl_8036B4F0(r0)
     li r29, 0x0
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lwz r6, 0x78(r28)
     subfic r0, r3, 0x20
     srawi r0, r0, 1
@@ -919,7 +919,7 @@ asm void fn_801CDF5C(...) {
     extsh. r0, r4
     ble LCdfb0
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     LCdfb0:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -1139,7 +1139,7 @@ asm void fn_801CE1D0(...) {
     LCe2ac:
     addi r3, r30, 0x54
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r30
     li r4, 0x0
     bl fn_80140304
@@ -1347,7 +1347,7 @@ asm void fn_801CE380(...) {
     lha r0, 0x2(r3)
     mr r3, r31
     sth r0, 0x40(r29)
-    bl fn_8000C188
+    bl ProcClearCallback
     lis r3, lbl_8027DE48@ha
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
@@ -1436,7 +1436,7 @@ asm void fn_801CE380(...) {
     lha r0, 0x2(r3)
     mr r3, r31
     sth r0, 0x40(r29)
-    bl fn_8000C188
+    bl ProcClearCallback
     lis r3, lbl_8027DE48@ha
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
@@ -1489,7 +1489,7 @@ asm void fn_801CE744(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -1615,7 +1615,7 @@ asm void fn_801CE7F4(...) {
     bl fn_80140234
     mr r3, r28
     mr r4, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     LCe9bc:
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
@@ -1644,7 +1644,7 @@ asm void fn_801CE7F4(...) {
     extsh. r0, r3
     blt LCea2c
     mr r3, r28
-    bl fn_8000C188
+    bl ProcClearCallback
     b LCea90
     LCea2c:
     lha r0, 0x3c(r30)
@@ -1675,7 +1675,7 @@ asm void fn_801CE7F4(...) {
     bl fn_801CDDC8
     mr r3, r28
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LCea90:
     lis r3, lbl_8027DE48@ha
     li r4, 0x64
@@ -1772,7 +1772,7 @@ asm void fn_801CE7F4(...) {
     mr r3, r28
     stb r0, 0x8(r4)
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027DE48@ha
     li r4, 0x64
     addi r3, r3, lbl_8027DE48@l
@@ -1798,7 +1798,7 @@ asm void fn_801CEC28(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -2027,7 +2027,7 @@ asm void fn_801CEC68(...) {
     bl AddWorkValue
     lwz r4, 0x40(r30)
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
     mr r4, r31
     li r5, 0x0

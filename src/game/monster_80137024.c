@@ -5,17 +5,17 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8001CDE4(...);
 extern void fn_8001E5D0(...);
 extern void fn_80038748(...);
 extern void fn_800388C8(...);
 extern void fn_8003A114(...);
 extern void fn_8003A1E0(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
 extern void fn_8003A778(...);
 extern void fn_8003AA40(...);
@@ -24,7 +24,7 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003B490(...);
 extern void fn_8003B4D4(...);
 extern void fn_8003B518(...);
@@ -40,7 +40,7 @@ extern void fn_8007B990(...);
 extern void fn_8007BA4C(...);
 extern void fn_8007CCE8(...);
 extern void fn_80092ADC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void fn_80154370(...);
@@ -124,14 +124,14 @@ asm void fn_80137024(...) {
     bne L37148
     addi r3, r26, 0x1bc
     li r4, 0x23
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L37148
     lis r3, lbl_802767E0@ha
     li r26, 0x53
     addi r3, r3, lbl_802767E0@l
     addi r3, r3, 0x3b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L3716C
     L37148:
     lis r3, lbl_802F0308@ha
@@ -146,7 +146,7 @@ asm void fn_80137024(...) {
     L3716C:
     lfs f1, lbl_8036A620(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subi r0, r3, 0x18
     lis r3, lbl_802F0308@ha
     extsh r25, r31
@@ -184,7 +184,7 @@ asm void fn_80137024(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x3c(r23)
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802767E0@ha
     extsb r7, r3
     addi r5, r4, lbl_802767E0@l
@@ -291,7 +291,7 @@ asm void fn_8013729C(...) {
     bl Prim2DEndStateSetup
     lwz r30, 0x44(r31)
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     mr r28, r3
     mr r3, r30
     bl fn_8003B658
@@ -371,10 +371,10 @@ asm void fn_8013729C(...) {
     mtctr r12
     bctrl
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     mr r29, r3
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     mr r28, r3
     mr r3, r30
     bl fn_80038748
@@ -577,7 +577,7 @@ asm void fn_801377BC(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     mr r3, r28
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A620(r0)
     mr r8, r3
     lfs f2, lbl_8036A628(r0)

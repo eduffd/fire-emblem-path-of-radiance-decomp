@@ -1,5 +1,5 @@
-extern void fn_8000E0E4(void*);
-extern void fn_80024398(void*, void*, int);
+extern void ResolveMessageText(void*);
+extern void BuildMenuItems(void*, void*, int);
 
 extern char lbl_8026C0B8[];
 extern char lbl_802EF4C8[];
@@ -7,14 +7,14 @@ extern unsigned char lbl_80311FB0[];
 
 int fn_800772AC(int arg0, void* arg1) {
     lbl_802EF4C8[8] = 0x20;
-    fn_80024398(lbl_80311FB0, arg1, 0);
+    BuildMenuItems(lbl_80311FB0, arg1, 0);
     return 4;
 }
 
 void fn_800772EC(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x377]);
+    ResolveMessageText(&lbl_8026C0B8[0x377]);
 }
 
 void fn_80077318(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x381]);
+    ResolveMessageText(&lbl_8026C0B8[0x381]);
 }

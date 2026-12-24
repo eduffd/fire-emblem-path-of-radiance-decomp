@@ -15,8 +15,8 @@ extern void fn_8016B700(void);
 extern void CreateProcChild(void*, void*);
 extern void fn_80013864(void);
 extern void fn_80013874(void*);
-extern unsigned int fn_8000BCA4(char*);
-extern void fn_8000C188(void*);
+extern unsigned int FindProcInstanceByName(char*);
+extern void ProcClearCallback(void*);
 extern void fn_8010FD70(void*, signed char, signed char, unsigned char, int);
 extern void fn_8010FEEC(void*, signed char, signed char, int, int);
 
@@ -55,8 +55,8 @@ int fn_800B81C0(void) {
 }
 
 int fn_800B8208(void* arg0) {
-    if (fn_8000BCA4((char*)((int)lbl_8026ECB8 + 0xa29)) == 0) {
-        fn_8000C188(arg0);
+    if (FindProcInstanceByName((char*)((int)lbl_8026ECB8 + 0xa29)) == 0) {
+        ProcClearCallback(arg0);
     }
 }
 

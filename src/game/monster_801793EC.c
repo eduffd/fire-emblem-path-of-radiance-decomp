@@ -4,7 +4,7 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80010770(...);
+extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void GetPaletteColor(...);
 extern float lbl_8036AB6C;
@@ -67,7 +67,7 @@ asm void fn_801793EC(...) {
     bctrl
     lfs f1, lbl_8036AB6C(r0)
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     subfic r4, r3, 0x1c
     lis r0, 0x4330
     srwi r3, r4, 31

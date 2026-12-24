@@ -1,6 +1,6 @@
 extern char lbl_8026BB84[];
 extern float lbl_80369360;
-extern void* fn_8000E0E4(void* arg);
+extern void* ResolveMessageText(void* arg);
 
 int fn_80072194(void) {
     return 0xa0;
@@ -19,7 +19,7 @@ int fn_800721AC(void) {
 }
 
 void* fn_800721B4(void *p) {
-    return fn_8000E0E4(*(void **)((char *)p + 0xc));
+    return ResolveMessageText(*(void **)((char *)p + 0xc));
 }
 
 int fn_800721D8(void) {
@@ -207,5 +207,5 @@ int fn_800723DC(void) {
 }
 
 void* fn_800723E4(void *p) {
-    return fn_8000E0E4(*(void **)((char *)p + 4));
+    return ResolveMessageText(*(void **)((char *)p + 4));
 }

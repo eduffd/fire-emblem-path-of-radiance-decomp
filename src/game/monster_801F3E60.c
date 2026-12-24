@@ -9,7 +9,7 @@ extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
@@ -19,7 +19,7 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80019E8C(...);
@@ -460,7 +460,7 @@ asm void fn_801F3E60(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     addi r3, r31, 0x3c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B854(r0)
     mr r8, r3
     lfs f2, lbl_8036B858(r0)
@@ -620,28 +620,28 @@ asm void fn_801F3E60(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12a9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r23, r3
     b Lf46cc
     Lf4680:
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12b2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r23, r3
     b Lf46cc
     Lf4698:
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12bb
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r23, r3
     b Lf46cc
     Lf46b0:
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12c4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r23, r3
     b Lf46cc
     Lf46c8:
@@ -655,11 +655,11 @@ asm void fn_801F3E60(...) {
     cmpw r27, r0
     bne Lf46f4
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     b Lf46fc
     Lf46f4:
     li r3, 0x40
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     Lf46fc:
     lfs f1, lbl_8036B850(r0)
     bl Prim2DAddStateDepth
@@ -736,10 +736,10 @@ asm void fn_801F3E60(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     mr r3, r23
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r25, r3
     mr r3, r23
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B854(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -760,7 +760,7 @@ asm void fn_801F3E60(...) {
     bl DrawFormattedText
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     lfs f1, lbl_8036B854(r0)
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
@@ -794,28 +794,28 @@ asm void fn_801F3E60(...) {
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12a9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r27, r3
     b Lf4958
     Lf490c:
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12b2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r27, r3
     b Lf4958
     Lf4924:
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12bb
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r27, r3
     b Lf4958
     Lf493c:
     lis r3, lbl_8027F868@ha
     addi r3, r3, lbl_8027F868@l
     addi r3, r3, 0x12c4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r27, r3
     b Lf4958
     Lf4954:
@@ -888,10 +888,10 @@ asm void fn_801F3E60(...) {
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
     mr r3, r27
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r26, r3
     mr r3, r27
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B854(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -1074,7 +1074,7 @@ asm void fn_801F3E60(...) {
     b Lf4d60
     Lf4d2c:
     lwzx r3, r29, r30
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r23, 0xc
     lfs f1, lbl_8036B854(r0)
     mr r8, r3

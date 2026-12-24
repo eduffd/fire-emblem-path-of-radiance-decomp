@@ -6,7 +6,7 @@ extern void strlen(...);
 extern unsigned char __files[];
 extern unsigned char lbl_80270350[];
 
-asm void fn_800C9ABC(...) {
+asm void ConstructString(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

@@ -1,4 +1,4 @@
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 extern char lbl_8027DD60[];
 extern char lbl_8028FDB0[];
@@ -18,7 +18,7 @@ void* fn_801CD414(void* obj, short flag) {
             }
         }
         if (flag > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

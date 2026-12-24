@@ -1,6 +1,6 @@
 
 extern void GetStringData(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800DF664(...);
 extern void fn_800DF670(...);
@@ -61,7 +61,7 @@ asm void fn_800D75FC(...) {
     mr r31, r3
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x24(r1)
     mr r3, r31
     lwz r31, 0x1c(r1)

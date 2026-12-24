@@ -8,7 +8,7 @@ extern void PADRecalibrate(...);
 extern void PADReset(...);
 extern void SISetSamplingRate(...);
 extern void __div2i(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void CreateProcChild(...);
 extern void fn_80019E04(...);
 extern void fn_800256CC(...);
@@ -20,7 +20,7 @@ extern void fn_8002AB9C(...);
 extern void fn_8002AD04(...);
 extern void fn_8002F658(...);
 extern void fn_8002F740(...);
-extern void fn_80033418(...);
+extern void DumpBattleAnimFields(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003E8DC(...);
 extern void fn_80050C90(...);
@@ -1128,7 +1128,7 @@ asm void fn_800263A0(...) {
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addi r3, r3, 0x8a0
-    bl fn_80033418
+    bl DumpBattleAnimFields
     mr r3, r31
     li r4, 0x0
     bl fn_8019C00C
@@ -1137,7 +1137,7 @@ asm void fn_800263A0(...) {
     li r4, 0x0
     addi r0, r5, 0x1
     stw r0, 0x60(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L264a0:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -1245,7 +1245,7 @@ asm void fn_80026570(...) {
     li r4, 0x0
     addi r0, r5, 0x1
     stw r0, 0x60(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L26618:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

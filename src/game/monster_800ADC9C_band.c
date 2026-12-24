@@ -5,7 +5,7 @@ extern void* fn_8002F61C(void* arg0);
 extern void* fn_8002F62C(void* arg0);
 extern void* fn_8002F740(void);
 extern void fn_8003E8DC(void* arg0);
-extern void* fn_80033418(void* arg0);
+extern void* DumpBattleAnimFields(void* arg0);
 extern void fn_8010455C(unsigned char* arg0, int arg1);
 extern void fn_8019B6B4(void* arg0, void* arg1);
 extern void fn_801A4958(void* arg0);
@@ -41,5 +41,5 @@ void fn_800ADD48(void) {
 
 void fn_800ADD84(void) {
     fn_801A4BE0(lbl_80330EAC);
-    fn_80033418(lbl_80330EAC + 0x8a0);
+    DumpBattleAnimFields(lbl_80330EAC + 0x8a0);
 }

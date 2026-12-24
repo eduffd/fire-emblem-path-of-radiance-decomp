@@ -4,8 +4,8 @@ extern void __div2i(...);
 extern void fn_800056CC(...);
 extern void DestroyProcInstances(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000D2BC(...);
-extern void fn_8000D354(...);
+extern void FindNamedData(...);
+extern void FindNamedEntry(...);
 extern void fn_80016180(...);
 extern void fn_8001B84C(...);
 extern void fn_8001B894(...);
@@ -1205,13 +1205,13 @@ asm void fn_80041514(...) {
     lfs f31, lbl_80368F10(r0)
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x171
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41890
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x171
-    bl fn_8000D2BC
+    bl FindNamedData
     stw r3, 0x14(r1)
     addi r0, r3, 0x2
     stw r0, 0x14(r1)
@@ -1244,13 +1244,13 @@ asm void fn_80041514(...) {
     addi r3, r3, lbl_8026A660@l
     stfs f31, -0x3d2c(r4)
     addi r3, r3, 0x17d
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41914
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x17d
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x0(r3)
     stb r0, 0x5c(r26)
     lbz r0, 0x1(r3)
@@ -1288,7 +1288,7 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x186
-    bl fn_8000D2BC
+    bl FindNamedData
     stw r3, 0x10(r1)
     lha r0, 0x4(r26)
     mulli r3, r0, 0xc0
@@ -1439,13 +1439,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1b8
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41C14
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1b8
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x0(r3)
     extsb. r0, r0
     beq L41C48
@@ -1486,13 +1486,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1c1
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41CD8
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1c1
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r5, 0x0(r3)
     la r4, lbl_80367290
     lbz r0, 0x1(r3)
@@ -1526,13 +1526,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1c8
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41D2C
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1c8
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x0(r3)
     stb r0, 0xa3(r26)
     lbz r0, 0x1(r3)
@@ -1611,13 +1611,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1d7
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41E9C
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1d7
-    bl fn_8000D2BC
+    bl FindNamedData
     stw r3, 0xc(r1)
     addi r0, r3, 0x2
     stw r0, 0xc(r1)
@@ -1644,13 +1644,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1e4
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L41F10
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1e4
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x0(r3)
     stb r0, 0x5c(r26)
     lbz r0, 0x1(r3)
@@ -1688,7 +1688,7 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x1ee
-    bl fn_8000D2BC
+    bl FindNamedData
     stw r3, 0x8(r1)
     lha r0, 0x4(r26)
     mulli r3, r0, 0xc0
@@ -1835,13 +1835,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x20a
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L42200
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x20a
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r0, 0x0(r3)
     extsb. r0, r0
     beq L42234
@@ -1882,13 +1882,13 @@ asm void fn_80041514(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x214
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L422C4
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x214
-    bl fn_8000D2BC
+    bl FindNamedData
     lbz r5, 0x0(r3)
     la r4, lbl_80367290
     lbz r0, 0x1(r3)

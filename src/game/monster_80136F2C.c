@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 
 asm void fn_80136F2C(...) {
     nofralloc
@@ -32,7 +32,7 @@ asm void fn_80136F2C(...) {
     L36F90:
     lwz r0, 0x4(r3)
     stw r0, 0x0(r30)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r29)
     subi r0, r3, 0x1
     stw r0, 0x0(r29)

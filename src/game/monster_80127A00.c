@@ -1,10 +1,10 @@
 
-extern void fn_8000BCA4(...);
+extern void FindProcInstanceByName(...);
 extern void fn_8000BD98(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void fn_800162B8(...);
 extern void fn_8004A1F0(...);
 extern void fn_8008D988(...);
@@ -30,11 +30,11 @@ asm void fn_80127A00(...) {
     stw r0, lbl_80367110(r0)
     rlwinm r0, r0, 0, 27, 25
     stw r0, lbl_80367110(r0)
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq L27A40
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L27A40:
     lis r3, lbl_80275048@ha
     addi r3, r3, lbl_80275048@l
@@ -151,7 +151,7 @@ asm void fn_80127BA8(...) {
     addi r3, r3, 0x15b
     bl fn_8000BD98
     mr r3, r30
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne L27BE8
     li r3, 0x0
@@ -160,14 +160,14 @@ asm void fn_80127BA8(...) {
     lis r3, lbl_80290480@ha
     li r4, 0x2
     addi r3, r3, lbl_80290480@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     mr r4, r30
     addi r3, r31, 0x30
     li r5, 0x20
     bl strncpy
     addi r3, r31, 0x30
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x50(r31)
     li r0, 0x1
     lis r4, lbl_80320060@ha

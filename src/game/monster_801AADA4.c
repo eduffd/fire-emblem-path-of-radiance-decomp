@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_80057A64(...);
 extern void fn_80057E54(...);
 extern void fn_80057E5C(...);
@@ -45,7 +45,7 @@ asm void fn_801AADA4(...) {
     bl fn_80059208
     stw r3, 0x6c(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAAE00:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

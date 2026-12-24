@@ -1,6 +1,6 @@
 
 
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
@@ -285,7 +285,7 @@ asm void fn_801ADFCC(...) {
     Lae124:
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

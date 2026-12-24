@@ -1,7 +1,7 @@
 
 extern void fn_800616A0(...);
 extern void fn_800C426C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 
 asm void fn_801C44A4(...) {
     nofralloc
@@ -47,7 +47,7 @@ asm void fn_801C44A4(...) {
     stw r0, 0x4(r31)
     LC4538:
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     LC4540:
     li r0, 0x0
     stw r0, 0x44(r29)

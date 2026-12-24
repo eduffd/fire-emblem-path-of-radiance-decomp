@@ -8,15 +8,15 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000D354(...);
-extern void fn_8000E0E4(...);
+extern void FindNamedEntry(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_80019E04(...);
 extern void fn_8001BFB8(...);
 extern void fn_8001BFFC(...);
@@ -540,7 +540,7 @@ asm void fn_80133230(...) {
     lha r24, 0x46(r23)
     li r3, -0x1
     lfs f1, lbl_8036A5AC(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r24
     lha r0, 0x42(r23)
     subf r4, r3, r4
@@ -592,7 +592,7 @@ asm void fn_80133230(...) {
     lha r24, 0x46(r23)
     li r3, -0x1
     lfs f1, lbl_8036A5AC(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r4, 0x3e(r23)
     extsh r0, r24
     subf r0, r3, r0
@@ -742,7 +742,7 @@ asm void fn_80133230(...) {
     L336a0:
     lfs f1, lbl_8036A5AC(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     clrlwi. r0, r25, 24
     add r3, r24, r3
     extsh r0, r3
@@ -822,7 +822,7 @@ asm void fn_80133760(...) {
     lha r25, 0x4a(r24)
     lfs f1, lbl_8036A5AC(r0)
     extsh r29, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r30
     lha r0, 0x48(r24)
     subf r3, r3, r4
@@ -864,7 +864,7 @@ asm void fn_80133760(...) {
     lis r3, lbl_802764BC@ha
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x1fb
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
@@ -937,7 +937,7 @@ asm void fn_80133760(...) {
     lis r3, lbl_802764BC@ha
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x202
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
@@ -1011,7 +1011,7 @@ asm void fn_80133760(...) {
     lis r3, lbl_802764BC@ha
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x209
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
@@ -1083,7 +1083,7 @@ asm void fn_80133760(...) {
     lis r3, lbl_802764BC@ha
     addi r3, r3, lbl_802764BC@l
     addi r3, r3, 0x211
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl Prim2DSetText
     bl Prim2DIncrementPrimCount
     li r3, 0x6
@@ -1195,12 +1195,12 @@ asm void fn_80133C74(...) {
     add r0, r26, r0
     extsh r23, r5
     extsh r22, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r30
     lfs f1, lbl_8036A5AC(r0)
     srawi r20, r0, 1
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r4, 0x48(r21)
     li r0, 0xff
     add r3, r3, r20
@@ -1323,7 +1323,7 @@ asm void fn_80133EA4(...) {
     extsh r28, r5
     add r0, r4, r0
     extsh r27, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r0, 0x3e(r31)
     extsh r4, r29
     subf r3, r3, r4
@@ -1459,7 +1459,7 @@ asm void fn_8013406C(...) {
     divw r0, r4, r0
     extsh r17, r5
     extsh r28, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r23, r29
     lfs f1, lbl_8036A5AC(r0)
     subf r0, r3, r23
@@ -1467,7 +1467,7 @@ asm void fn_8013406C(...) {
     srawi r0, r0, 1
     add r0, r18, r0
     extsh r18, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x18
     mr r3, r31
     lwz r12, 0x0(r31)
@@ -1520,7 +1520,7 @@ asm void fn_8013406C(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x4(r27)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r16, 0x18
     lfs f1, lbl_8036A5AC(r0)
     mr r8, r3
@@ -1552,7 +1552,7 @@ asm void fn_8013406C(...) {
     L3425c:
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r15, 0xc(r1)
     lwz r0, 0x54(r1)
@@ -1708,7 +1708,7 @@ asm void fn_801343F8(...) {
     crxor 6, 6, 6
     bl sprintf
     mr r3, r31
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x50(r29)
     lwz r0, 0x50(r29)
     cmplwi r0, 0x0
@@ -1761,7 +1761,7 @@ asm void fn_801344AC(...) {
     add r0, r4, r0
     extsh r29, r5
     extsh r28, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x18
     srawi r0, r0, 1
     extsh r27, r0
@@ -1806,7 +1806,7 @@ asm void fn_801344AC(...) {
     stw r0, 0x40(r1)
     sth r30, 0x8(r1)
     sth r28, 0xa(r1)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     extsh r0, r30
     lis r4, lbl_802764BC@ha
     add r21, r0, r29
@@ -1815,7 +1815,7 @@ asm void fn_801344AC(...) {
     sth r21, 0x14(r1)
     addi r3, r3, 0x241
     sth r28, 0x16(r1)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     add r22, r28, r31
     lis r4, lbl_802764BC@ha
     stw r3, 0x1c(r1)
@@ -1823,14 +1823,14 @@ asm void fn_801344AC(...) {
     addi r3, r3, 0x248
     sth r30, 0x20(r1)
     sth r22, 0x22(r1)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_802764BC@ha
     stw r3, 0x28(r1)
     addi r3, r4, lbl_802764BC@l
     sth r21, 0x2c(r1)
     addi r3, r3, 0x24f
     sth r22, 0x2e(r1)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r0, r22
     lis r4, lbl_802764BC@ha
     add r0, r31, r0
@@ -1839,7 +1839,7 @@ asm void fn_801344AC(...) {
     sth r30, 0x38(r1)
     addi r3, r3, 0x256
     sth r0, 0x3a(r1)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_802F0308@ha
     stw r3, 0x40(r1)
     addi r21, r1, 0x8
@@ -1878,7 +1878,7 @@ asm void fn_801344AC(...) {
     blt L3467c
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r21, 0x54(r1)
     lwz r0, 0x84(r1)

@@ -3,7 +3,7 @@
 extern int fprintf(void* arg0, const char* arg1, ...);
 extern void fn_8022CF78(void);
 extern void* HeapAlloc(int arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern char __files[];
 extern char lbl_80270350[];
 
@@ -35,7 +35,7 @@ void fn_800CA018(void* arg0, unsigned int arg1) {
                 s += 4;
                 d += 4;
             }
-            fn_800C428C(old);
+            OperatorDelete(old);
         }
         *(unsigned int*)arg0 = arg1;
     }

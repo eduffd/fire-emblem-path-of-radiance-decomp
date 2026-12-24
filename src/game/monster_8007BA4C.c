@@ -1,6 +1,6 @@
 
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void fn_802002F0(...);
 
 extern unsigned char lbl_8026C640[];
@@ -94,11 +94,11 @@ asm void fn_8007BA4C(...) {
     lis r3, lbl_80288AD8@ha
     li r4, 0x3
     addi r3, r3, lbl_80288AD8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r0, r3
     mr r3, r28
     mr r28, r0
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L7BB8C
     b L7BB9C
@@ -106,7 +106,7 @@ asm void fn_8007BA4C(...) {
     lis r3, lbl_8026C640@ha
     addi r3, r3, lbl_8026C640@l
     addi r3, r3, 0xef
-    bl fn_8000D354
+    bl FindNamedEntry
     L7BB9C:
     stw r3, 0x34(r28)
     li r3, 0xff

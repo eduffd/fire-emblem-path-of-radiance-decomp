@@ -1,6 +1,6 @@
 #pragma force_active on
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_80059EB8(...);
 extern void LinearInterpolate(...);
 extern void fn_8005F7B0(...);
@@ -145,7 +145,7 @@ asm void fn_80048ECC(...) {
     cmpw r3, r0
     bne L490D8
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
 L490D8:
     lwz r0, 0xa4(r1)
     lwz r31, 0x9c(r1)

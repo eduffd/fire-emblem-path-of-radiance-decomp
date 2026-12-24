@@ -1,8 +1,8 @@
 extern void GXSetScissor(int, int, int, int);
 extern char* strcpy(char* arg0, const char* arg1);
 extern char* strcat(char* arg0, const char* arg1);
-extern void* fn_8000D354();
-extern void fn_8000E0E4(void*);
+extern void* FindNamedEntry();
+extern void ResolveMessageText(void*);
 
 extern char lbl_8026C640[0xB];
 extern unsigned int lbl_80312040[8];
@@ -29,16 +29,16 @@ void fn_8007C34C(void) {
 void fn_8007C378(void) {
     void* list;
 
-    list = fn_8000D354();
-    list = list != 0 ? list : fn_8000D354(&lbl_8026C640[0xef]);
-    fn_8000E0E4(*(void**)((char*)list + 4));
+    list = FindNamedEntry();
+    list = list != 0 ? list : FindNamedEntry(&lbl_8026C640[0xef]);
+    ResolveMessageText(*(void**)((char*)list + 4));
 }
 
 void* fn_8007C3BC(void) {
     void* list;
 
-    list = fn_8000D354();
-    return list != 0 ? list : fn_8000D354(&lbl_8026C640[0xef]);
+    list = FindNamedEntry();
+    return list != 0 ? list : FindNamedEntry(&lbl_8026C640[0xef]);
 }
 
 void* fn_8007C3F8(void) {

@@ -17,7 +17,7 @@ typedef struct S78 {
     unsigned char pad[0x64];
 } S78;
 
-extern void* fn_800C4638(int arg0, const char* arg1, int arg2);
+extern void* HeapAllocWrapper(int arg0, const char* arg1, int arg2);
 extern void fn_801E38E0(void* arg0, void* arg1);
 extern void fn_800162B8(void);
 extern void fn_801A7CDC(void* arg0);
@@ -41,7 +41,7 @@ extern void fn_800A58F0(void* arg0);
 extern void* GetEventProcInstance(void);
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80013864(void);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern unsigned char fn_800A5C88(void);
 
 extern void* lbl_80367840;
@@ -60,7 +60,7 @@ extern unsigned char lbl_8028D244[];
 
 int fn_800B72CC(void) {
     S78 local;
-    lbl_80367840 = fn_800C4638(0xA000, lbl_8026ECB8 + 0x996, 0);
+    lbl_80367840 = HeapAllocWrapper(0xA000, lbl_8026ECB8 + 0x996, 0);
     fn_801E38E0(&local, lbl_80367840);
     fn_800162B8();
     fn_801A7CDC(lbl_80330EAC);

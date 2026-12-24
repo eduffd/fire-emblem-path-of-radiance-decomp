@@ -1,5 +1,5 @@
 
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 
 extern int lbl_80367140;
 extern int lbl_80366DA0;
@@ -80,14 +80,14 @@ asm void fn_8000A358(...) {
     addi r4, r4, lbl_80267C70@l
     stw r0, 0x14(r1)
     addi r4, r4, 0x3a
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
     blr
 }
 
-asm void fn_8000A388(...) {
+asm void ForEachProcInstanceByDescriptor(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

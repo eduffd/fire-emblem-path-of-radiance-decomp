@@ -5,7 +5,7 @@ extern unsigned char jumptable_80285490[];
 extern unsigned char lbl_80269750[];
 extern unsigned char lbl_802B14E4[];
 
-asm void fn_80033418(...) {
+asm void DumpBattleAnimFields(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0

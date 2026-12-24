@@ -12,12 +12,12 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_8000D354(...);
+extern void GetProcInstanceByIndex(...);
+extern void FindNamedEntry(...);
 extern void fn_8000D864(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_8006F9F4(...);
 extern void fn_800A8504(...);
@@ -76,7 +76,7 @@ asm void fn_801F1110(...) {
     LF1140:
     addi r0, r30, 0x40
     lbzx r3, r29, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r31, r3
     mr r3, r28
     lwz r12, 0x4(r28)
@@ -327,20 +327,20 @@ asm void fn_801F11A4(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x3a(r3)
     lis r3, lbl_8029A734@ha
     addi r3, r3, lbl_8029A734@l
     slwi r0, r0, 2
     lwzx r3, r3, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     li r3, 0x0
     bl fn_8000D864
     lis r3, lbl_8027F26C@ha
     addi r3, r3, lbl_8027F26C@l
     addi r3, r3, 0x42d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0x8
     bl strcpy
@@ -441,7 +441,7 @@ asm void fn_801F16A0(...) {
     addi r3, r3, lbl_8029A710@l
     slwi r0, r0, 2
     lwzx r3, r3, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -497,7 +497,7 @@ asm void fn_801F16EC(...) {
     lfs f1, lbl_8036B7C8(r0)
     extsh r31, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r31
     mr r3, r28
     lwz r12, 0x0(r28)
@@ -661,7 +661,7 @@ asm void fn_801F19A0(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)
@@ -706,7 +706,7 @@ asm void fn_801F1A2C(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)
@@ -751,7 +751,7 @@ asm void fn_801F1AB8(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)
@@ -796,7 +796,7 @@ asm void fn_801F1B44(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)
@@ -841,7 +841,7 @@ asm void fn_801F1BD0(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)
@@ -886,7 +886,7 @@ asm void fn_801F1C5C(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)
@@ -931,7 +931,7 @@ asm void fn_801F1CE8(...) {
     addi r3, r3, lbl_8027F710@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x15
-    bl fn_8000D354
+    bl FindNamedEntry
     lis r4, lbl_80330708@ha
     addi r4, r4, lbl_80330708@l
     lbz r0, 0xa6(r4)

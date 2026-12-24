@@ -1,7 +1,7 @@
-extern void* fn_8000BCA4(char*);
+extern void* FindProcInstanceByName(char*);
 extern void fn_800A8400(void);
-extern void fn_8000C070(void*, int);
-extern void fn_80024398(void*, void*, int);
+extern void ProcJumpToLabel(void*, int);
+extern void BuildMenuItems(void*, void*, int);
 extern char lbl_802734D0[];
 extern signed char lbl_80367964;
 extern void* lbl_80367968;
@@ -21,9 +21,9 @@ extern char lbl_8028ED04[];
 int fn_80103820(void) {
     void* h;
 
-    h = fn_8000BCA4(lbl_802734D0 + 0xc4);
+    h = FindProcInstanceByName(lbl_802734D0 + 0xc4);
     fn_800A8400();
-    fn_8000C070(h, 0);
+    ProcJumpToLabel(h, 0);
     if (lbl_80367964 == 0) {
         lbl_80367968 = lbl_8028EE28;
         lbl_80367964 = 1;
@@ -42,6 +42,6 @@ int fn_80103820(void) {
         lbl_80367980[1] = lbl_8028ED04;
         lbl_8036797C = 1;
     }
-    fn_80024398(lbl_80367980, h, 0);
+    BuildMenuItems(lbl_80367980, h, 0);
     return 6;
 }

@@ -1,5 +1,5 @@
 extern void fn_8000B850(void *);
-extern void fn_8000C188(void *);
+extern void ProcClearCallback(void *);
 extern void *lbl_802ADAFC[];
 
 void fn_8000C1CC(void *arg0) {
@@ -33,7 +33,7 @@ void fn_8000C1CC(void *arg0) {
                 if (w >= 0) {
                     *(short *)((char *)child + 0x28) = (short)(w - 1);
                     if (*(short *)((char *)child + 0x28) < 0) {
-                        fn_8000C188(child);
+                        ProcClearCallback(child);
                         continue;
                     }
                 }
@@ -121,7 +121,7 @@ void fn_8000C1CC(void *arg0) {
                     if (w >= 0) {
                         *(short *)((char *)sib + 0x28) = (short)(w - 1);
                         if (*(short *)((char *)sib + 0x28) < 0) {
-                            fn_8000C188(sib);
+                            ProcClearCallback(sib);
                             continue;
                         }
                     }

@@ -1,6 +1,6 @@
 
 extern void VIGetRetraceCount(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void fn_8007ACE4(...);
 extern void fn_8007AD30(...);
@@ -113,7 +113,7 @@ asm void fn_80120354(...) {
     clrlwi. r0, r3, 30
     beq L801204B0
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L80120740
     L801204B0:
     lbz r0, 0x5f(r30)

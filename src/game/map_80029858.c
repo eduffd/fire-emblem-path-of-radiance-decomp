@@ -6,7 +6,7 @@ extern void fn_8001EDA0(...);
 extern void fn_8001EF80(...);
 extern void fn_8002011C(...);
 extern void fn_800227F8(...);
-extern void fn_80022FD8(...);
+extern void SetActiveMapGrid(...);
 extern void fn_8002F6E8(...);
 extern void fn_8002F728(...);
 extern void fn_80093088(...);
@@ -1231,7 +1231,7 @@ asm void fn_8002A8CC(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
     lbz r22, 0x1d(r25)
@@ -1332,7 +1332,7 @@ asm void fn_8002AA34(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
     lbz r22, 0x1d(r25)
@@ -1433,7 +1433,7 @@ asm void fn_8002AB9C(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
     lbz r22, 0x1d(r25)
@@ -1534,7 +1534,7 @@ asm void fn_8002AD04(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
     lbz r22, 0x1d(r25)
@@ -2703,7 +2703,7 @@ asm void fn_8002BD44(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r3, 0x4(r23)
     bl fn_80019E24
     mr r22, r3
@@ -2812,7 +2812,7 @@ asm void fn_8002BEFC(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r24
     lbz r27, 0x1d(r24)
@@ -2896,7 +2896,7 @@ asm void fn_8002C034(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
     lbz r22, 0x1d(r25)

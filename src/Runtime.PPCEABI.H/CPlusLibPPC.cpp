@@ -11,7 +11,7 @@
 // extabindex fragments; that is also what makes the compiler append the
 // deleting-dtor tail (extsh flag; ble skip; bl operator delete) to the
 // out-of-line destructor. The tail's operator delete is routed to the game's
-// override fn_800C428C through an inlined member operator delete, since no TU
+// override OperatorDelete through an inlined member operator delete, since no TU
 // in this build exposes a linkable ::operator delete.
 //
 // LAYOUT. The unit is compiled with -inline deferred,auto (extra_cflags on the
@@ -27,7 +27,7 @@
 
 typedef void* ConstructorDestructor;
 
-extern "C" void fn_800C428C(void* block);
+extern "C" void OperatorDelete(void* block);
 
 // Stack guard over an array under construction: destroys the elements built
 // so far when unwound early. The public counter i is driven by the callers'
@@ -54,7 +54,7 @@ public:
 
     ~__partial_array_destructor();
 
-    void operator delete(void* ptr) { fn_800C428C(ptr); }
+    void operator delete(void* ptr) { OperatorDelete(ptr); }
 };
 
 // __construct_new_array: writes the {size, n} header and constructs n elements

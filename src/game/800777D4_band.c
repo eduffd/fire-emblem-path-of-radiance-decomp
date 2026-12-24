@@ -1,4 +1,4 @@
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 extern unsigned char fn_800BE968(int, int, int);
 extern void fn_8002B2E8(void);
 extern void fn_8002B520(void);
@@ -12,23 +12,23 @@ int fn_800777D4(void) {
 }
 
 void fn_800777DC(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3b6]);
+    ResolveMessageText(&lbl_8026C0B8[0x3b6]);
 }
 
 void fn_80077808(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3be]);
+    ResolveMessageText(&lbl_8026C0B8[0x3be]);
 }
 
 void fn_80077834(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3c7]);
+    ResolveMessageText(&lbl_8026C0B8[0x3c7]);
 }
 
 void fn_80077860(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3cf]);
+    ResolveMessageText(&lbl_8026C0B8[0x3cf]);
 }
 
 void fn_8007788C(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3d9]);
+    ResolveMessageText(&lbl_8026C0B8[0x3d9]);
 }
 
 int fn_800778B8(void) {
@@ -49,11 +49,11 @@ int fn_80077934(void) {
 }
 
 void fn_8007793C(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3e4]);
+    ResolveMessageText(&lbl_8026C0B8[0x3e4]);
 }
 
 void fn_80077968(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3ee]);
+    ResolveMessageText(&lbl_8026C0B8[0x3ee]);
 }
 
 int fn_80077994(void) {
@@ -80,9 +80,9 @@ int fn_80077A30(void) {
 }
 
 void fn_80077A38(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x3f6]);
+    ResolveMessageText(&lbl_8026C0B8[0x3f6]);
 }
 
 void fn_80077A64(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x400]);
+    ResolveMessageText(&lbl_8026C0B8[0x400]);
 }

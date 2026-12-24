@@ -1,6 +1,6 @@
 
-extern void fn_8000D2BC(...);
-extern void fn_8000D354(...);
+extern void FindNamedData(...);
+extern void FindNamedEntry(...);
 extern void fn_80015DEC(...);
 extern void fn_80023A4C(...);
 extern void fn_80023B80(...);
@@ -20,30 +20,30 @@ asm void fn_80044450(...) {
     addi r3, r5, lbl_8026A660@l
     mr r26, r4
     addi r3, r3, 0x289
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8026A660@ha
     mr r20, r3
     addi r4, r4, lbl_8026A660@l
     addi r3, r4, 0x295
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8026A660@ha
     mr r31, r3
     addi r3, r4, lbl_8026A660@l
     mr r30, r20
     mr r29, r31
     addi r3, r3, 0x2a0
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L444D8
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x2a0
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8026A660@ha
     mr r30, r3
     addi r4, r4, lbl_8026A660@l
     addi r3, r4, 0x2b0
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r29, r3
     L444D8:
     lis r3, lbl_802CA518@ha
@@ -182,18 +182,18 @@ asm void fn_80044450(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x26a
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L4490C
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x26a
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8026A660@ha
     mr r23, r3
     addi r3, r4, lbl_8026A660@l
     addi r3, r3, 0x27a
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_802CA518@ha
     mr r22, r3
     mr r18, r16
@@ -266,18 +266,18 @@ asm void fn_80044450(...) {
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x26a
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L4490C
     lis r3, lbl_8026A660@ha
     addi r3, r3, lbl_8026A660@l
     addi r3, r3, 0x26a
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8026A660@ha
     mr r21, r3
     addi r3, r4, lbl_8026A660@l
     addi r3, r3, 0x27a
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_802CA518@ha
     mr r22, r3
     mr r17, r16

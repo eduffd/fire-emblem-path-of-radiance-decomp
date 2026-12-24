@@ -24,11 +24,11 @@
 
 extern void fn_801A601C(void*, void*, void*, int);
 extern void AppendAnimField(char*, int, int);
-extern int fn_8003B2D0(char*);
+extern int CalculateMaxHp(char*);
 extern void fn_801A64F8(char*, char*, char*);
 extern unsigned char lbl_802EFDB8[];
 extern unsigned char lbl_80330708[0x578];
-extern void* fn_8001CB64(void*);
+extern void* GetItemFlags(void*);
 
 void fn_801A5008(char* p) {
     unsigned long long v;
@@ -38,7 +38,7 @@ void fn_801A5008(char* p) {
     int j;
 
     fn_801A601C(p, p, 0, 0);
-    AppendAnimField(p + 0x8a0, 0xf, fn_8003B2D0(p + 0x2e0));
+    AppendAnimField(p + 0x8a0, 0xf, CalculateMaxHp(p + 0x2e0));
     AppendAnimField(p + 0x8a0, 0x10, *(unsigned char*)(p + 0x488));
     AppendAnimField(p + 0x8a0, 0x54, 0);
     *(unsigned char*)(p + 0xca4) = 0;
@@ -62,7 +62,7 @@ void fn_801A5008(char* p) {
         goto set8;
     }
     if (*(unsigned int*)(p + 0x28c) != 0) {
-        v = *(unsigned long long*)fn_8001CB64(p + 0x28c);
+        v = *(unsigned long long*)GetItemFlags(p + 0x28c);
         if ((v & 0x800000400ULL) != 0) {
             goto set8;
         }

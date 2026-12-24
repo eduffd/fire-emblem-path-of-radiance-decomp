@@ -1,6 +1,6 @@
 extern void fn_800C426C(void* arg0);
-extern void fn_800C428C(void* arg0);
-extern void* fn_800C9A60(void* arg0, short arg1);
+extern void OperatorDelete(void* arg0);
+extern void* DestroyString(void* arg0, short arg1);
 
 struct S_C9120 {
     unsigned char pad[0xc];
@@ -24,20 +24,20 @@ void* fn_800C9120(struct S_C9120* arg0, int arg1) {
             if (*(void**)((char*)elem + 4)) {
                 fn_800C426C(*(char**)((char*)elem + 4) - 0x10);
             }
-            fn_800C428C(elem);
+            OperatorDelete(elem);
         }
         if (arg0->arr) {
             if (arg0->arr) {
                 if (arg0->arr) {
                     if (arg0->table) {
-                        fn_800C428C(arg0->table);
+                        OperatorDelete(arg0->table);
                     }
                 }
             }
         }
-        fn_800C9A60(arg0, -1);
+        DestroyString(arg0, -1);
         if ((short)arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

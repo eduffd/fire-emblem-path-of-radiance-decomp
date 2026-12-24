@@ -1,7 +1,7 @@
 
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80037E00(...);
 extern void fn_800947E0(...);
 extern void fn_80094ABC(...);
@@ -43,7 +43,7 @@ asm void fn_80073A60(...) {
     b L3B04
     L3ABC:
     la r3, lbl_8036746C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x4(r3)
     li r0, 0x5
     lwz r6, 0x0(r3)
@@ -60,7 +60,7 @@ asm void fn_80073A60(...) {
     li r5, 0x4
     L3AF8:
     add r4, r5, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r31, r3
     L3B04:
     lis r3, lbl_80330708@ha

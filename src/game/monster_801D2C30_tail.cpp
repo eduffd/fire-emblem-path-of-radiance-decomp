@@ -48,7 +48,7 @@ extern void* lbl_8029998C[];
 extern void* lbl_80295478[];
 extern void fn_801C1824(void* arg0, void* arg1, void* arg2, void* arg3);
 extern void fn_8013F2A4(void* arg0, int arg1);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 }
 
 extern "C" void* fn_801D2ED0(void* arg0, int arg1) {
@@ -78,7 +78,7 @@ extern "C" void* fn_801D2ED0(void* arg0, int arg1) {
         }
         fn_8013F2A4(arg0, 0);
         if ((short)arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

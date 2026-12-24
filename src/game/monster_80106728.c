@@ -1,9 +1,9 @@
 
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
-extern void fn_8000D2BC(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
+extern void FindNamedData(...);
 extern void fn_80015680(...);
 extern void fn_80016BDC(...);
 extern void fn_80019DBC(...);
@@ -52,7 +52,7 @@ asm void fn_80106728(...) {
     lbz r30, 0x63(r3)
     cmplw r4, r30
     blt L06754
-    bl fn_8000C188
+    bl ProcClearCallback
     b L0698c
     L06754:
     lbz r0, 0x60(r28)
@@ -245,7 +245,7 @@ asm void fn_801069A0(...) {
     bne L06a08
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L06bb8
     L06a08:
     bl fn_801A2300
@@ -254,7 +254,7 @@ asm void fn_801069A0(...) {
     li r30, 0x0
     addi r3, r31, 0x30
     mr r31, r30
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L06a38
@@ -406,7 +406,7 @@ asm void fn_80106BCC(...) {
     stw r0, 0x3c(r1)
     stb r0, 0x47(r1)
     stw r0, 0x74(r1)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L06c5c
@@ -530,7 +530,7 @@ asm void fn_80106DC8(...) {
     stw r29, 0x84(r1)
     stw r28, 0x80(r1)
     mr r28, r4
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L06e00
@@ -649,7 +649,7 @@ asm void fn_80106F68(...) {
     mr r29, r5
     li r31, 0x0
     li r30, 0x0
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L06fa0
@@ -785,7 +785,7 @@ asm void fn_801070FC(...) {
     stw r0, 0x3c(r1)
     stb r0, 0x47(r1)
     stw r0, 0x74(r1)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L07188
@@ -905,7 +905,7 @@ asm void fn_80107294(...) {
     stw r0, 0x3c(r1)
     stb r0, 0x47(r1)
     stw r0, 0x74(r1)
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L07324
@@ -1359,7 +1359,7 @@ asm void fn_80107874(...) {
     clrlwi r26, r0, 24
     L0794c:
     mr r3, r25
-    bl fn_8000D2BC
+    bl FindNamedData
     cmplwi r3, 0x0
     stw r3, 0x8(r1)
     bne L07968

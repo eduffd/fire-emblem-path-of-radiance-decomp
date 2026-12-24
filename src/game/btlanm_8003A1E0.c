@@ -1,12 +1,12 @@
 
-extern void fn_8000D2BC(...);
-extern void fn_8000D354(...);
-extern void fn_8000E0E4(...);
+extern void FindNamedData(...);
+extern void FindNamedEntry(...);
+extern void ResolveMessageText(...);
 extern void fn_800173B4(...);
 extern void fn_80019E8C(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_80038A48(...);
 extern void fn_80038F28(...);
 extern void fn_80039408(...);
@@ -14,7 +14,7 @@ extern void fn_80091CD8(...);
 extern void fn_80091D74(...);
 extern void fn_80094A54(...);
 extern void fn_80104410(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80165E90(...);
 extern void fn_801660A8(...);
 extern void fn_801660C4(...);
@@ -162,7 +162,7 @@ asm void fn_8003A1E0(...) {
     blr
 }
 
-asm void fn_8003A398(...) {
+asm void CalculateMovement(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -183,7 +183,7 @@ asm void fn_8003A398(...) {
     lbz r31, 0x3e(r5)
     extsb r0, r0
     add r31, r31, r0
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lbz r0, 0x1d1(r30)
     neg r4, r5
@@ -591,7 +591,7 @@ asm void fn_8003A778(...) {
     lwz r4, 0x0(r3)
     lbz r0, 0x26(r4)
     add r30, r30, r0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x2
     lwz r3, 0x4(r3)
@@ -606,7 +606,7 @@ asm void fn_8003A778(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3a98c
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3a990
     L3a98c:
     mr r3, r4
@@ -794,7 +794,7 @@ asm void fn_8003AA40(...) {
     lwz r4, 0x0(r3)
     lbz r0, 0x25(r4)
     add r30, r30, r0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x2
     lwz r3, 0x4(r3)
@@ -809,7 +809,7 @@ asm void fn_8003AA40(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3ac54
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3ac58
     L3ac54:
     mr r3, r4
@@ -1199,7 +1199,7 @@ asm void fn_8003AFA0(...) {
     lwz r4, 0x0(r3)
     lbz r0, 0x21(r4)
     add r30, r30, r0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x2
     lwz r3, 0x4(r3)
@@ -1214,7 +1214,7 @@ asm void fn_8003AFA0(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3b1b4
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3b1b8
     L3b1b4:
     mr r3, r4
@@ -1300,7 +1300,7 @@ asm void fn_8003B258(...) {
     blr
 }
 
-asm void fn_8003B2D0(...) {
+asm void CalculateMaxHp(...) {
     nofralloc
     lwz r6, 0x18c(r3)
     lwz r4, 0x188(r3)
@@ -1885,7 +1885,7 @@ asm void fn_8003B9AC(...) {
     addi r3, r3, 0x43
     b L3ba70
     L3ba6c:
-    bl fn_8000E0E4
+    bl ResolveMessageText
     L3ba70:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -2002,12 +2002,12 @@ asm void fn_8003BBD4(...) {
     stw r30, 0x8(r1)
     mr r30, r4
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3bd40
     addi r3, r31, 0x1bc
     li r4, 0xa
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L3bd40
     mr r3, r31
@@ -2018,14 +2018,14 @@ asm void fn_8003BBD4(...) {
     beq L3bc48
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3bc5c
     b L3bd40
     L3bc48:
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3bd40
     L3bc5c:
@@ -2050,7 +2050,7 @@ asm void fn_8003BBD4(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3bcb8
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3bcbc
     L3bcb8:
     li r3, 0x0
@@ -2078,7 +2078,7 @@ asm void fn_8003BBD4(...) {
     lwz r0, 0x1a0(r31)
     rlwinm r0, r0, 0, 19, 17
     stw r0, 0x1a0(r31)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3bd30
     li r0, 0x14
@@ -2109,14 +2109,14 @@ asm void fn_8003BD58(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     addi r3, r30, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3be38
     li r31, 0x0
     L3bd88:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     bl fn_8001D580
     addi r31, r31, 0x1
     cmpwi r31, 0x4
@@ -2133,7 +2133,7 @@ asm void fn_8003BD58(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3bdd8
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3bddc
     L3bdd8:
     li r3, 0x0
@@ -2145,7 +2145,7 @@ asm void fn_8003BD58(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3be00
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3be04
     L3be00:
     li r3, 0x0
@@ -2159,7 +2159,7 @@ asm void fn_8003BD58(...) {
     bl fn_80094A54
     mr r3, r30
     li r4, 0x0
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r0, 0x5(r3)
     li r4, 0x1
     rlwimi r0, r4, 7, 24, 24
@@ -2201,7 +2201,7 @@ asm void fn_8003BE50(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3bec0
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3bec4
     L3bec0:
     li r3, 0x0
@@ -2229,7 +2229,7 @@ asm void fn_8003BE50(...) {
     lwz r0, 0x1a0(r31)
     rlwinm r0, r0, 0, 19, 17
     stw r0, 0x1a0(r31)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3bf38
     li r0, 0x14
@@ -2257,7 +2257,7 @@ asm void fn_8003BF5C(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L3bf8c
     li r3, 0x0
@@ -2265,7 +2265,7 @@ asm void fn_8003BF5C(...) {
     L3bf8c:
     addi r3, r31, 0x1bc
     li r4, 0xa
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3bfa8
     li r3, 0x0
@@ -2280,7 +2280,7 @@ asm void fn_8003BF5C(...) {
     L3bfc0:
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     li r3, 0x4
     beq L3bfdc
@@ -2323,7 +2323,7 @@ asm void fn_8003C038(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L3c068
     li r3, 0x0
@@ -2331,7 +2331,7 @@ asm void fn_8003C038(...) {
     L3c068:
     addi r3, r31, 0x1bc
     li r4, 0xa
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3c084
     li r3, 0x0
@@ -2346,7 +2346,7 @@ asm void fn_8003C038(...) {
     L3c09c:
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     li r3, 0x2
     beq L3c0b8
@@ -2389,7 +2389,7 @@ asm void fn_8003C114(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3c144
     li r3, 0x14
@@ -2413,7 +2413,7 @@ asm void fn_8003C15C(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3c190
     li r0, 0x14
@@ -2441,12 +2441,12 @@ asm void fn_8003C1B4(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3c208
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3c1fc
     li r0, 0x14
@@ -2492,13 +2492,13 @@ asm void fn_8003C21C(...) {
     sth r5, 0x25a(r30)
     stw r5, 0x25c(r30)
     stb r0, 0x260(r30)
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r29, r3
     mr r3, r31
     bl fn_8017A9DC
     clrlslwi r0, r3, 24, 2
     lwzx r3, r29, r0
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c2b8
     lwz r3, 0x14(r3)
@@ -2509,13 +2509,13 @@ asm void fn_8003C21C(...) {
     lis r3, lbl_8026A4D0@ha
     addi r3, r3, lbl_8026A4D0@l
     addi r3, r3, 0x17
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r29, r3
     mr r3, r31
     bl fn_8017A9DC
     clrlslwi r0, r3, 24, 2
     lwzx r3, r29, r0
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c2f8
     lwz r3, 0x14(r3)
@@ -2526,13 +2526,13 @@ asm void fn_8003C21C(...) {
     lis r3, lbl_8026A4D0@ha
     addi r3, r3, lbl_8026A4D0@l
     addi r3, r3, 0x26
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r29, r3
     mr r3, r31
     bl fn_8017A9DC
     clrlslwi r0, r3, 24, 2
     lwzx r3, r29, r0
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c330
     lwz r0, 0x0(r3)
@@ -2541,13 +2541,13 @@ asm void fn_8003C21C(...) {
     lis r3, lbl_8026A4D0@ha
     addi r3, r3, lbl_8026A4D0@l
     addi r3, r3, 0x36
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r29, r3
     mr r3, r31
     bl fn_8017A9DC
     clrlslwi r0, r3, 24, 2
     lwzx r3, r29, r0
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c368
     lwz r0, 0x0(r3)
@@ -2590,27 +2590,27 @@ asm void fn_8003C3CC(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     lwz r3, 0x238(r3)
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r4, r3
     mr r3, r31
     lwz r0, 0x20(r4)
     clrlwi r4, r0, 24
     bl fn_8017A5EC
     lwz r3, 0x23c(r30)
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r4, r3
     mr r3, r31
     lwz r0, 0x20(r4)
     clrlwi r4, r0, 24
     bl fn_8017A5EC
     lwz r3, 0x240(r30)
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r4, r3
     mr r3, r31
     lbz r4, 0x4(r4)
     bl fn_8017A5EC
     lwz r3, 0x244(r30)
-    bl fn_8000D2BC
+    bl FindNamedData
     mr r4, r3
     mr r3, r31
     lbz r4, 0x4(r4)
@@ -2655,7 +2655,7 @@ asm void fn_8003C4B0(...) {
     lwz r30, 0x40(r4)
     lwz r31, 0x3c(r4)
     lwz r3, 0x38(r4)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c4fc
     lwz r3, 0x14(r3)
@@ -2664,7 +2664,7 @@ asm void fn_8003C4B0(...) {
     stb r0, 0x250(r28)
     L3c4fc:
     mr r3, r31
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c51c
     lwz r3, 0x14(r3)
@@ -2673,14 +2673,14 @@ asm void fn_8003C4B0(...) {
     stb r0, 0x251(r28)
     L3c51c:
     mr r3, r30
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c534
     lwz r0, 0x0(r3)
     stw r0, 0x240(r28)
     L3c534:
     lwz r3, 0x44(r29)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L3c54c
     lwz r0, 0x0(r3)

@@ -1,15 +1,15 @@
 
 extern void fn_800056A0(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_8001753C(...);
 extern void fn_80028854(...);
 extern void fn_80036834(...);
 extern void fn_8003708C(...);
-extern void fn_80037BBC(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlot(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8003816C(...);
 extern void fn_800381EC(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003BD58(...);
 extern void fn_8003BE50(...);
 extern void fn_8003C1B4(...);
@@ -27,7 +27,7 @@ extern void fn_80094A54(...);
 extern void fn_80095070(...);
 extern void fn_800951D0(...);
 extern void fn_80104410(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80105DAC(...);
 extern void fn_801E35EC(...);
 extern void strcmp(...);
@@ -43,7 +43,7 @@ asm void fn_8003EAE8(...) {
     mr r28, r3
     mr r29, r4
     lwz r3, 0x0(r4)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x188(r28)
     li r0, 0x0
     addi r3, r28, 0x1a4
@@ -71,11 +71,11 @@ asm void fn_8003EAE8(...) {
     bne L3EB80
     lwz r3, 0x188(r28)
     lwz r3, 0x10(r3)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x18c(r28)
     b L3EB88
     L3EB80:
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x18c(r28)
     L3EB88:
     lbz r4, 0xb(r29)
@@ -150,7 +150,7 @@ asm void fn_8003EAE8(...) {
     L3EC8C:
     addi r3, r28, 0x1bc
     li r4, 0x4e
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3ECD8
     bl fn_80028854
@@ -160,7 +160,7 @@ asm void fn_8003EAE8(...) {
     L3ECB0:
     addi r3, r28, 0x1bc
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3ECD0
     li r0, 0x1
@@ -257,7 +257,7 @@ asm void fn_8003EAE8(...) {
     bl fn_800946F0
     mr r3, r28
     mr r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lbz r0, 0x5(r3)
     li r4, 0x1
     rlwimi r0, r4, 6, 25, 25
@@ -270,7 +270,7 @@ asm void fn_8003EAE8(...) {
     bne L3EE68
     mr r3, r28
     mr r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lbz r0, 0x5(r3)
     li r4, 0x1
     rlwimi r0, r4, 6, 25, 25
@@ -337,7 +337,7 @@ asm void fn_8003EAE8(...) {
     L3EF44:
     mr r3, r28
     mr r4, r27
-    bl fn_80037BBC
+    bl GetItemSlot
     mr. r30, r3
     beq L3F064
     lwz r4, 0x0(r30)
@@ -434,7 +434,7 @@ asm void fn_8003EAE8(...) {
     li r4, -0x1
     bl fn_80095070
     mr r3, r28
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     mr r3, r28
     bl fn_800381EC
@@ -444,7 +444,7 @@ asm void fn_8003EAE8(...) {
     beq L3F0D0
     addi r3, r28, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L3F0D0
     mr r3, r28

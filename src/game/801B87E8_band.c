@@ -12,7 +12,7 @@ extern int fn_801B7734(void* arg0);
 extern void* fn_801B767C(void* arg0);
 extern int fn_801E33F4(void* arg0);
 extern void* CreateProcChild(void* arg0, void* arg1);
-extern void* fn_800C4638(int arg0, void* arg1, int arg2);
+extern void* HeapAllocWrapper(int arg0, void* arg1, int arg2);
 void fn_801B87E8(void* arg0) {
     void* ptr;
     void* obj;
@@ -26,7 +26,7 @@ void fn_801B87E8(void* arg0) {
     if ((*(unsigned char*)((char*)lbl_80330708 + 0x9e) & 1) != 1u) {
         if ((fn_801E33F4(lbl_80331FB8) & 0xFF) != 0) {
             obj = CreateProcChild(lbl_80297BA8, arg0);
-            *(void**)((char*)obj + 0x30) = fn_800C4638(0x2c, lbl_8027C5E8 + 0x57, 0);
+            *(void**)((char*)obj + 0x30) = HeapAllocWrapper(0x2c, lbl_8027C5E8 + 0x57, 0);
             *(int*)((char*)obj + 0x34) = 0;
             slot = *(void**)((char*)obj + 0x30);
             *(int*)((char*)slot + 8) = 0;

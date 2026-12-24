@@ -1,10 +1,10 @@
 
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_800381EC(...);
 extern void fn_8003868C(...);
 extern void fn_800386B0(...);
-extern void fn_8003B2D0(...);
-extern void fn_80105BC0(...);
+extern void CalculateMaxHp(...);
+extern void HasSkill(...);
 extern void fn_80105CEC(...);
 extern unsigned char lbl_80330708[];
 
@@ -50,7 +50,7 @@ asm void fn_8003D13C(...) {
     addi r3, r31, 0x1bc
     li r30, 0x76c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3D1E0
     li r0, 0x0
@@ -58,7 +58,7 @@ asm void fn_8003D13C(...) {
     L3D1E0:
     addi r3, r31, 0x1bc
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3D1FC
     li r0, 0x0
@@ -66,7 +66,7 @@ asm void fn_8003D13C(...) {
     L3D1FC:
     addi r3, r31, 0x1bc
     li r4, 0x4d
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L3D218
     li r0, 0x0
@@ -76,7 +76,7 @@ asm void fn_8003D13C(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3D230
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3D234
     L3D230:
     li r3, 0x0
@@ -154,7 +154,7 @@ asm void fn_8003D2C4(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L3D334
-    bl fn_8000D354
+    bl FindNamedEntry
     b L3D338
     L3D334:
     li r3, 0x0
@@ -179,7 +179,7 @@ asm void fn_8003D2C4(...) {
     lwz r0, 0x28(r6)
     or r0, r5, r0
     stw r0, 0x1c8(r31)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L3D3A0
     addi r3, r31, 0x1bc
@@ -284,7 +284,7 @@ asm void fn_8003D2C4(...) {
     lwz r0, 0x1a0(r31)
     rlwinm r0, r0, 0, 14, 12
     stw r0, 0x1a0(r31)
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r4, r3
     mr r3, r31
     bl fn_800381EC

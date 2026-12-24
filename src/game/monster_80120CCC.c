@@ -1,10 +1,10 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000BCA4(...);
+extern void FindProcInstanceByName(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern unsigned char lbl_80274CE0[];
 extern unsigned char lbl_80290200[];
 extern unsigned char lbl_8029023C[];
@@ -33,7 +33,7 @@ asm void fn_80120CFC(...) {
     lis r3, lbl_80274CE0@ha
     addi r3, r3, lbl_80274CE0@l
     addi r3, r3, 0x34
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     bne L20DC0
     lwz r0, lbl_80367110(r0)
@@ -94,7 +94,7 @@ asm void fn_80120DD4(...) {
     lis r3, lbl_8029023C@ha
     mr r4, r29
     addi r3, r3, lbl_8029023C@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r29, 0x30(r3)
     li r4, 0x0
     li r0, 0x4
@@ -156,7 +156,7 @@ asm void fn_80120E4C(...) {
     cmplw r3, r0
     bne L20EF8
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L20EF8:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -192,7 +192,7 @@ asm void fn_80120F0C(...) {
     bl DestroyProcInstance
     b L20F70
     L20F6C:
-    bl fn_8000C188
+    bl ProcClearCallback
     L20F70:
     sth r30, lbl_80367A58(r0)
     sth r31, 0x2(r29)

@@ -10,11 +10,11 @@ typedef struct {
 extern void fn_80013778(int, void*);
 extern void fn_800138BC(void*);
 extern int fn_800142B8(void);
-extern int fn_8000C188(void*);
+extern int ProcClearCallback(void*);
 extern int fn_80089634(void);
 extern int fn_8008A56C(void);
-extern unsigned int fn_8000BCA4(char*);
-extern void* fn_8000CAF0(void*, int);
+extern unsigned int FindProcInstanceByName(char*);
+extern void* CreateProcInstance(void*, int);
 
 extern void* lbl_80367240;
 extern int lbl_80367110;
@@ -28,7 +28,7 @@ void fn_80127C78(TC78* arg) {
     }
     fn_800138BC(arg->f54);
     if (fn_800142B8() != 6) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }
 
@@ -48,8 +48,8 @@ void fn_80127CDC(void) {
         if ((s & 0xD) == 0) {
             if (((lbl_80367110 & 0x10) != 0) &&
                 ((lbl_80367110 & 0x4) == 0)) {
-                if (fn_8000BCA4((char*)((int)lbl_80275048 + 0x156)) == 0) {
-                    p = fn_8000CAF0(lbl_80290608, 2);
+                if (FindProcInstanceByName((char*)((int)lbl_80275048 + 0x156)) == 0) {
+                    p = CreateProcInstance(lbl_80290608, 2);
                     *(unsigned char*)((char*)p + 0x2b) = 0x7b;
                 }
             }

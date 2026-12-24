@@ -8,7 +8,7 @@
    loop condition (i >= 0) is extsh.+bge on r31 - r4 is call-clobbered
    inside the body, so no operand-fold is possible here (the E78 clamp
    wall does not exist in this shape). */
-extern void *fn_80037BD0(char *, int);
+extern void *GetItemSlotByIndex(char *, int);
 
 short fn_80164FBC(void *arg0, short arg1) {
     short i = arg1;
@@ -28,12 +28,12 @@ short fn_80164FBC(void *arg0, short arg1) {
                 goto test;
             }
         }
-        ptr = fn_80037BD0(*(char **)((char *)arg0 + 0x58), i);
+        ptr = GetItemSlotByIndex(*(char **)((char *)arg0 + 0x58), i);
         f5c = *(int *)((char *)arg0 + 0x5c);
         if (f5c != 1 || *ptr != 0) goto notfound;
         if (i == 0) goto found;
         if (i == 4) goto found;
-        if (*(unsigned int *)fn_80037BD0(*(char **)((char *)arg0 + 0x58), i - 1) == 0) goto notfound;
+        if (*(unsigned int *)GetItemSlotByIndex(*(char **)((char *)arg0 + 0x58), i - 1) == 0) goto notfound;
 found:
         result = 1;
         goto test;

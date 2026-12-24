@@ -1,4 +1,4 @@
-extern void fn_80024398(void*, int, int);
+extern void BuildMenuItems(void*, int, int);
 extern void fn_8001E4D0(int, int);
 extern void* fn_800AA794(void);
 extern unsigned char fn_80092ADC(void*, int);
@@ -21,7 +21,7 @@ void* fn_8009F86C(void) {
 }
 
 int fn_8009F87C(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_80367788, arg1, 0);
+    BuildMenuItems(&lbl_80367788, arg1, 0);
     return 0;
 }
 

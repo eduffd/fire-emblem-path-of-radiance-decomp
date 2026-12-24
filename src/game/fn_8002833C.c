@@ -1,12 +1,12 @@
 /* fn_8002833C (140B, .text 0x8002833C-0x800283C8) carved from
    game/item_800281F4.s. Two-arg init: self->sub = sub; copies the
    sub's 0x19E/0x19F bytes to self->0xB/0xC; stores the low byte of
-   fn_8003A398(sub) into self->0x11; then the field band (0x4 word 0,
+   CalculateMovement(sub) into self->0x11; then the field band (0x4 word 0,
    0x8/0x14/0x15/0x12 zero, 0xA/0xF/0x10 = -1) with 0xD/0xE re-read
    from sub->0x19E/0x19F after the call (the call can clobber the
    opaque sub, so the reads reload - no CSE across calls). */
 
-extern signed char fn_8003A398(void*);
+extern signed char CalculateMovement(void*);
 
 struct Sub833C {
     unsigned char pad00[0x19E];
@@ -37,7 +37,7 @@ void fn_8002833C(struct Item833C* self, struct Sub833C* sub) {
     self->sub = sub;
     self->fB = sub->f19E;
     self->fC = sub->f19F;
-    self->f11 = fn_8003A398(sub);
+    self->f11 = CalculateMovement(sub);
     self->field4 = 0;
     self->f8 = 0;
     self->fA = -1;

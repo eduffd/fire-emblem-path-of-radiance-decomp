@@ -18,7 +18,7 @@ extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
 extern void GXSetZMode(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80018ADC(...);
 extern void fn_80019384(...);
 extern void fn_80051328(...);
@@ -42,7 +42,7 @@ extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_80202C18(...);
 extern void fn_8020310C(...);
 extern void fn_802033AC(...);
@@ -1069,7 +1069,7 @@ asm void fn_80048518(...) {
     stw r7, 0x10(r1)
     stw r6, 0x14(r1)
     stw r0, 0x18(r1)
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x10(r1)
     addi r4, r1, 0x18c
     lfs f30, 0x14(r1)
@@ -1414,7 +1414,7 @@ asm void fn_80048E08(...) {
     lis r3, lbl_80285738@ha
     li r4, 0x3
     addi r3, r3, lbl_80285738@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L48e88:
     lbz r4, 0x0(r30)
     lbz r0, 0x1(r30)

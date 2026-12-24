@@ -1,6 +1,6 @@
 
 extern void __register_global_object(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern unsigned char lbl_802845E8[];
 extern unsigned char lbl_80286338[];
@@ -406,9 +406,9 @@ asm void InitBMapObjectRegistry(...) {
     stw r14, 0x4(r23)
     stw r22, lbl_80367464(r0)
     bl fn_8001C76C
-    lis r4, fn_8001C5F8@ha
+    lis r4, DestroyItemFlags@ha
     addi r5, r31, 0xa8
-    addi r4, r4, fn_8001C5F8@l
+    addi r4, r4, DestroyItemFlags@l
     bl __register_global_object
     lis r4, lbl_802845E8@ha
     lis r3, lbl_80286664@ha

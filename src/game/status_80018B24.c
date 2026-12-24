@@ -8,7 +8,7 @@ extern void fn_80068548(...);
 extern void StartSoundEffect(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern unsigned char lbl_80268330[];
 extern unsigned char lbl_802CA2C8[];
 extern unsigned char lbl_802CA518[];
@@ -186,12 +186,12 @@ asm void fn_80018B24(...) {
     addi r3, r1, 0x38
     addi r4, r4, 0xd4
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lwz r4, 0x0(r31)
     addi r3, r1, 0x38
     addi r4, r4, 0xec
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lwz r3, 0x0(r31)
     lfs f1, 0xd4(r3)
     lfs f0, 0xe0(r3)

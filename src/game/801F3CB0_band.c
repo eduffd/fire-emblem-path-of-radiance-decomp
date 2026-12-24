@@ -4,12 +4,12 @@ extern int fn_8008A59C(void);
 extern char* fn_80019E8C(char* str);
 extern int fn_801E3570(char* arg0, char* arg1);
 extern void StartSoundEffect(void* arg0, int arg1);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void fn_8008A290(int arg0, int arg1);
 extern void fn_80057E64(void* arg0, int arg1);
 extern char* strcpy(char* arg0, const char* arg1);
 extern char* strcat(char* arg0, const char* arg1);
-extern char* fn_8000E0E4(char* arg0);
+extern char* ResolveMessageText(char* arg0);
 extern void fn_8006EDA0(void* arg0);
 extern void fn_80161F7C(void);
 extern void fn_80057A10(void* arg0, int arg1);
@@ -17,7 +17,7 @@ extern void HeapFree(void* arg0);
 extern int fn_8005C6A0(char* arg0);
 extern int fn_80161FB8(void);
 extern void fn_80162054(void);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern void* HeapAlloc(int size);
 extern int fn_80057A64(void* arg0, int arg1);
 extern void fn_80057E98(void* arg0, int arg1, int arg2);
@@ -43,7 +43,7 @@ void fn_801F3CB0(char* arg0) {
     if (fn_8005C6A0(lbl_8027F868 + 0x1293) & 0x2000) {
         if (fn_80161FB8() != 0) {
             fn_80162054();
-            fn_8000C188(arg0);
+            ProcClearCallback(arg0);
         }
     }
 }

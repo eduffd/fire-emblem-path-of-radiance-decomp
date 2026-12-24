@@ -1,7 +1,7 @@
 
 extern void CreateProcChild(...);
 extern void fn_8001C4FC(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_800916B8(...);
 extern void fn_80091788(...);
 extern void fn_80094ABC(...);
@@ -36,7 +36,7 @@ asm void fn_8007386C(...) {
     L738C4:
     mr r3, r29
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L738E8

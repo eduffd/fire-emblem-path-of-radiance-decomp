@@ -1,12 +1,12 @@
 
 extern void CreateProcChild(...);
 extern void fn_8000CEE4(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80019DBC(...);
 extern void fn_8002F6E8(...);
 extern void fn_8002F728(...);
-extern void fn_8003B2D0(...);
-extern void fn_80105BC0(...);
+extern void CalculateMaxHp(...);
+extern void HasSkill(...);
 
 extern unsigned char lbl_8028CFA0[];
 extern unsigned char lbl_802B14E4[];
@@ -25,7 +25,7 @@ asm void fn_800ADEB0(...) {
     bl fn_8002F728
     addi r4, r1, 0x8
     li r3, 0x0
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r30, 0x1
     LADEE0:
     clrlwi. r3, r30, 24
@@ -69,13 +69,13 @@ asm void fn_800ADEB0(...) {
     beq LADFDC
     lbz r27, 0x1a8(r31)
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     extsb r0, r27
     cmpw r0, r3
     beq LADFDC
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lwz r6, 0x8(r28)
     lis r5, 0x51ec
     extsb r7, r3
@@ -96,18 +96,18 @@ asm void fn_800ADEB0(...) {
     LADFDC:
     addi r3, r31, 0x1bc
     li r4, 0xc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LAE04C
     lbz r27, 0x1a8(r31)
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r3, r3
     extsb r0, r27
     cmpw r0, r3
     beq LAE04C
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lis r5, 0x6666
     extsb r0, r3
     addi r5, r5, 0x6667

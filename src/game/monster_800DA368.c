@@ -3,7 +3,7 @@ extern void GetStringData(...);
 extern void SetString(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800D8D94(...);
 extern void fn_800E5068(...);
@@ -66,7 +66,7 @@ asm void fn_800DA368(...) {
     bne Lda424
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     b Lda51c
     Lda424:
     lwz r3, 0x10(r31)
@@ -132,7 +132,7 @@ asm void fn_800DA368(...) {
     bl fn_801FFD6C
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     Lda51c:
     lmw r24, 0x20(r1)
     lwz r0, 0x44(r1)
@@ -164,10 +164,10 @@ asm void fn_800DA530(...) {
     bl fn_800D8D94
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
     lwz r30, 0x28(r1)

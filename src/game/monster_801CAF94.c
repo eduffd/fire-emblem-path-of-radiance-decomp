@@ -1,10 +1,10 @@
 
 extern void GetStringData(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
 extern void fn_800C99A0(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void ConcatString(...);
 extern void fn_800D5D04(...);
 extern void fn_800DF6DC(...);
@@ -46,7 +46,7 @@ asm void fn_801CAF94(...) {
     bl fn_800E7B80
     addi r3, r1, 0x2c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LCAFF8:
     lwz r3, 0x6c(r29)
     bl fn_800E8BB4
@@ -101,10 +101,10 @@ asm void fn_801CAF94(...) {
     bl CopyStringRange
     addi r3, r1, 0x14
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x20
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, lbl_8027DAB0@ha
     addi r3, r3, lbl_8027DAB0@l
     addi r3, r3, 0xcb
@@ -116,7 +116,7 @@ asm void fn_801CAF94(...) {
     addi r3, r1, 0x44
     li r4, 0x0
     addi r6, r6, 0xcb
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LCB138
     lis r3, lbl_8027DAB0@ha
@@ -142,7 +142,7 @@ asm void fn_801CAF94(...) {
     bl CopyStringRange
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, lbl_8027DAB0@ha
     addi r3, r3, lbl_8027DAB0@l
     addi r3, r3, 0xd3
@@ -154,7 +154,7 @@ asm void fn_801CAF94(...) {
     addi r3, r1, 0x38
     li r4, 0x0
     addi r6, r6, 0xd3
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LCB1CC
     lis r3, lbl_8027DAB0@ha
@@ -186,10 +186,10 @@ asm void fn_801CAF94(...) {
     LCB208:
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x44
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LCB220:
     li r0, 0x0
     mr r3, r29

@@ -15,8 +15,8 @@ extern void fn_801A49AC(void*, unsigned char);
 extern void fn_80036150(void*);
 extern void* fn_800285C0(void*);
 extern void fn_801A3B40(void*, void*, void (*callback)(void));
-extern void fn_80015320(int, void*);
-extern signed char fn_8003B2D0(char*);
+extern void BuildPhaseForceMask(int, void*);
+extern signed char CalculateMaxHp(char*);
 extern void fn_800381EC(char*, int);
 extern void fn_80104480(void*);
 
@@ -69,18 +69,18 @@ int fn_801A2F54(void* arg) {
 void fn_801A2FE0(void) {
     unsigned char buffer[8];
     int i;
-    fn_80015320(2, buffer);
+    BuildPhaseForceMask(2, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* s = (unsigned char*)entry->field190;
             if (buffer[s[8]] != 0) {
-                fn_800381EC((char*)entry, fn_8003B2D0((char*)entry));
+                fn_800381EC((char*)entry, CalculateMaxHp((char*)entry));
                 fn_80104480((char*)entry + 0x1a4);
             }
         }
     }
-    fn_800381EC((char*)lbl_80330EAC, fn_8003B2D0((char*)lbl_80330EAC));
+    fn_800381EC((char*)lbl_80330EAC, CalculateMaxHp((char*)lbl_80330EAC));
     fn_80104480(lbl_80330EAC + 0x1a4);
 }

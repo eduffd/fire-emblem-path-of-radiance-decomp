@@ -8,10 +8,10 @@ typedef struct Q {
 
 extern void GXSetScissor(int arg0, int arg1, int arg2, int arg3);
 extern void CreateProcChild(void* arg0, void* arg1);
-extern void fn_8000C188(void* arg0);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcClearCallback(void* arg0);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern int fn_800EB774(void);
-extern char* fn_8000E0E4(char* arg0);
+extern char* ResolveMessageText(char* arg0);
 extern void StartSoundEffect(void* arg0, int arg1);
 extern void fn_801DDBA8(void* arg0, char* arg1, int arg2, int arg3, int arg4);
 extern void fn_801DFE60(void* arg0, void* arg1);
@@ -40,7 +40,7 @@ void fn_801F5308(char* arg0) {
         StartSoundEffect(lbl_80280B58 + 0x5a, 0x64);
         w = *(short**)(arg0 + 0x50);
         w[1] = 0xc8;
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 
@@ -54,17 +54,17 @@ void fn_801F5374(char* arg0) {
         StartSoundEffect(lbl_80280B58 + 0x5a, 0x64);
         w = *(short**)(arg0 + 0x50);
         w[1] = 0xc8;
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 
 void fn_801F53E0(char* arg0) {
     fn_801E2594(&lbl_803682F0);
     if (fn_800EB774() == 0) {
-        fn_801DDBA8(*(void**)(arg0 + 0x50), fn_8000E0E4(lbl_80280B58 + 0x6a), 0, 0, 0);
+        fn_801DDBA8(*(void**)(arg0 + 0x50), ResolveMessageText(lbl_80280B58 + 0x6a), 0, 0, 0);
     } else {
         StartSoundEffect(lbl_80280B58 + 0x77, 0x64);
-        fn_801DDBA8(*(void**)(arg0 + 0x50), fn_8000E0E4(lbl_80280B58 + 0x8a), 0, 1, 0);
+        fn_801DDBA8(*(void**)(arg0 + 0x50), ResolveMessageText(lbl_80280B58 + 0x8a), 0, 1, 0);
     }
 }
 
@@ -74,8 +74,8 @@ void fn_801F5484(char* arg0) {
     } else {
         fn_801E2594(&lbl_803682F0);
         StartSoundEffect(lbl_80280B58 + 0x77, 0x64);
-        fn_801DDBA8(*(void**)(arg0 + 0x50), fn_8000E0E4(lbl_80280B58 + 0x8a), 0, 1, 0);
-        fn_8000C070(arg0, 0x4b);
+        fn_801DDBA8(*(void**)(arg0 + 0x50), ResolveMessageText(lbl_80280B58 + 0x8a), 0, 1, 0);
+        ProcJumpToLabel(arg0, 0x4b);
     }
 }
 

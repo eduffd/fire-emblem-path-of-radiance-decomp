@@ -8,7 +8,7 @@ typedef struct W {
     void* f10;
 } W;
 
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern void* fn_801FFD74(int arg0, void* arg1);
 extern void* fn_801FFD5C(void* arg0, int arg1, void* arg2, void* arg3);
 extern void* fn_801FFD6C(void* arg0);
@@ -31,7 +31,7 @@ void* fn_8017A238(W* arg0, short arg1) {
             arg0->f4 = (unsigned char*)&lbl_802920E0;
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;
@@ -50,7 +50,7 @@ void* fn_8017A294(W* arg0, short arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

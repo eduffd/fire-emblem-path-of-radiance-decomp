@@ -1,9 +1,9 @@
 
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8002C034(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_8009339C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_802EF4E0[];
@@ -27,7 +27,7 @@ asm void fn_800784B4(...) {
     lwz r3, 0x0(r29)
     li r4, 0x3f
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L78508
     li r3, 0x3
@@ -45,12 +45,12 @@ asm void fn_800784B4(...) {
     L78528:
     lwz r3, 0x0(r31)
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L785C4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)

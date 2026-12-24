@@ -4,7 +4,7 @@ extern int fn_800A8A88(void*);
 extern void fn_8003C6BC(void*, void*, void*);
 extern void* fn_80019DF0(int);
 extern int fn_8010586C(void*);
-extern unsigned char fn_80105BC0(void*, unsigned long);
+extern unsigned char HasSkill(void*, unsigned long);
 extern void fn_80105D4C(unsigned char*, unsigned char);
 extern int fn_801043FC(unsigned char);
 extern int sprintf(char*, char*, ...);
@@ -81,7 +81,7 @@ int fn_800A2974(void) {
 int fn_800A29E8(void) {
     unsigned char* p = fn_800AA794();
     fn_80019DF0(lbl_80366E08);
-    if ((unsigned char)fn_80105BC0(p + 0x1bc, lbl_80366E08) == 0) {
+    if ((unsigned char)HasSkill(p + 0x1bc, lbl_80366E08) == 0) {
         fn_80105D4C(p + 0x1bc, lbl_80366E08);
     }
     return 5;

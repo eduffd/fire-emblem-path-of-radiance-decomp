@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_80059EB8(...);
 extern void LinearInterpolate(...);
 extern float lbl_8036AC2C;
@@ -38,7 +38,7 @@ asm void fn_8017F098(...) {
     cmpwi r0, 0x8
     bne L7F10C
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L7F10C:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -89,7 +89,7 @@ asm void fn_8017F120(...) {
     li r0, 0x0
     mr r3, r31
     stw r0, 0x38(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L7F1C0:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

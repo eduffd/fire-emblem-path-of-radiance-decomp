@@ -13,8 +13,8 @@ extern float lbl_8036A9D0;
 extern float lbl_8036A9D4;
 
 extern void* HeapAlloc(int arg0);
-extern void fn_80024398(void* arg0, int arg1, int arg2);
-extern void fn_8000E0E4(void* arg0);
+extern void BuildMenuItems(void* arg0, int arg1, int arg2);
+extern void ResolveMessageText(void* arg0);
 
 extern char lbl_80277BC0[];
 
@@ -59,10 +59,10 @@ int fn_8016AE7C(void* arg0, int arg1, void* arg2) {
     f = lbl_8036A9D4;
     *(float*)((char*)p + 0x18) = f;
     *(unsigned short*)((char*)p + 0x1e) = 4;
-    fn_80024398(p, arg1, 0);
+    BuildMenuItems(p, arg1, 0);
     return 4;
 }
 
 void fn_8016AFC4(void) {
-    fn_8000E0E4(&lbl_80277BC0[0x20b]);
+    ResolveMessageText(&lbl_80277BC0[0x20b]);
 }

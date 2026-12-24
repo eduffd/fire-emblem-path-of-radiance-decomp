@@ -1,6 +1,6 @@
 
 extern void OSSetSoundMode(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_80025624(...);
 extern void fn_80057E6C(...);
 extern void fn_80145E9C(...);
@@ -39,7 +39,7 @@ asm void fn_801AA228(...) {
     bl StartSoundEffect
     mr r3, r27
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L_801AAD60
     L_801AA284:
     lis r3, 0x800
@@ -168,7 +168,7 @@ asm void fn_801AA228(...) {
     bne L_801AA46C
     mr r3, r27
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027B838@ha
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l
@@ -518,7 +518,7 @@ asm void fn_801AA228(...) {
     beq L_801AAD60
     mr r3, r27
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027B838@ha
     li r4, 0x64
     addi r3, r3, lbl_8027B838@l

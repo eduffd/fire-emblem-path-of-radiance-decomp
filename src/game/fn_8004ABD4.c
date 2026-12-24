@@ -19,7 +19,7 @@ typedef struct T {
 } T;
 
 extern int fn_8001DDBC(void*);
-extern void* fn_8001CB64(void*);
+extern void* GetItemFlags(void*);
 
 int fn_8004ABD4(struct Q* q, unsigned char arg1) {
     unsigned long p = (unsigned long)q;
@@ -27,7 +27,7 @@ int fn_8004ABD4(struct Q* q, unsigned char arg1) {
         if (arg1 == 0) {
             unsigned char x = ((struct Q*)p)->f0 ? (unsigned char)fn_8001DDBC(((struct Q*)p)->f0) : 0;
             if (x > 1) {
-                unsigned long long v = *(unsigned long long*)fn_8001CB64((struct Q*)p);
+                unsigned long long v = *(unsigned long long*)GetItemFlags((struct Q*)p);
                 if ((v & 0x40) == 0) {
                     unsigned char y = ((struct Q*)p)->f0 ? ((struct T*)((struct Q*)p)->f0)->f12 : 12;
                     switch (y) {

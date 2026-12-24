@@ -14,7 +14,7 @@ extern void CreateProcChild(void*, void*);
 extern void fn_80013864(void);
 extern void fn_801A7794(void*, void*, void*);
 extern void fn_801A5268(void*, int);
-extern void fn_80033418(void*);
+extern void DumpBattleAnimFields(void*);
 extern int fn_800B864C(void);
 extern void fn_80025680(void*, int);
 extern void fn_80025690(void*, int);
@@ -58,7 +58,7 @@ int fn_800B841C(int arg0, int arg1, int arg2) {
              : 0;
     fn_801A7794(lbl_80330EAC, p0, p1);
     fn_801A5268(lbl_80330EAC, 0xf);
-    fn_80033418(lbl_80330EAC + 0x8a0);
+    DumpBattleAnimFields(lbl_80330EAC + 0x8a0);
     if ((unsigned char)arg2 != 0) {
         *(unsigned int*)(lbl_80330EAC + 0xcac) |= 0x8000;
     } else {

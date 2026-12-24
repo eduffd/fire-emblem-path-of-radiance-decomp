@@ -1,4 +1,4 @@
-extern void fn_8000E0E4(void*);
+extern void ResolveMessageText(void*);
 extern void fn_801832F8(void*);
 
 extern char lbl_8026C0B8[];
@@ -11,9 +11,9 @@ int fn_80077184(int arg0, void* arg1) {
 }
 
 void fn_800771BC(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x366]);
+    ResolveMessageText(&lbl_8026C0B8[0x366]);
 }
 
 void fn_800771E8(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x36f]);
+    ResolveMessageText(&lbl_8026C0B8[0x36f]);
 }

@@ -15,7 +15,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DrawFormattedText(...);
-extern void fn_80010770(...);
+extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80057AE0(...);
 
@@ -347,7 +347,7 @@ asm void fn_80056B0C(...) {
     lwz r3, 0x14(r31)
     lfs f1, lbl_8036912C(r0)
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     lha r0, 0x4(r31)
     subfic r5, r30, 0x260
     srwi r4, r5, 31

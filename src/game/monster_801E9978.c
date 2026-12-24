@@ -1,7 +1,7 @@
 
-extern void fn_8000C188(...);
-extern void fn_8000D2BC(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void FindNamedData(...);
+extern void ResolveMessageText(...);
 extern void fn_8003FCCC(...);
 extern void fn_80056A60(...);
 extern void fn_80056AE0(...);
@@ -43,22 +43,22 @@ asm void fn_801E9978(...) {
     mr r31, r3
     addi r3, r4, lbl_8027EB78@l
     addi r3, r3, 0x201
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8027EB78@ha
     stw r3, 0x44(r31)
     addi r3, r4, lbl_8027EB78@l
     addi r3, r3, 0x20d
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8027EB78@ha
     stw r3, 0x48(r31)
     addi r3, r4, lbl_8027EB78@l
     addi r3, r3, 0x21a
-    bl fn_8000D2BC
+    bl FindNamedData
     lis r4, lbl_8027EB78@ha
     stw r3, 0x4c(r31)
     addi r3, r4, lbl_8027EB78@l
     addi r3, r3, 0x226
-    bl fn_8000D2BC
+    bl FindNamedData
     lwz r28, 0x0(r3)
     addi r30, r3, 0x4
     addi r29, r31, 0x54
@@ -134,7 +134,7 @@ asm void fn_801E9978(...) {
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x182
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r31)
     bl fn_80056AE0
@@ -143,7 +143,7 @@ asm void fn_801E9978(...) {
     lis r3, lbl_8027EB78@ha
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x18d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x60(r31)
     bl fn_80056AE0
@@ -210,7 +210,7 @@ asm void fn_801E9B80(...) {
     bl fn_8006D948
     stw r3, 0x64(r29)
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     LE9C08:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

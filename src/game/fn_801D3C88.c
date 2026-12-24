@@ -4,7 +4,7 @@
 extern char lbl_8027E258[0x50];
 extern int lbl_803682E4;
 
-extern void* fn_800C4638(int, void*, int);
+extern void* HeapAllocWrapper(int, void*, int);
 extern void fn_8006EEFC(void*, void*);
 extern void fn_80162054(void);
 extern void fn_80145828(void);
@@ -16,7 +16,7 @@ void fn_801D3C88(void* arg0)
 {
     char* obj;
 
-    obj = fn_800C4638(0x544, lbl_8027E258 + 0x27B, 0);
+    obj = HeapAllocWrapper(0x544, lbl_8027E258 + 0x27B, 0);
     *(char**)((char*)arg0 + 0x30) = obj;
     *(int*)(obj + 0xC) = 0;
     *(int*)(obj + 8) = 0;

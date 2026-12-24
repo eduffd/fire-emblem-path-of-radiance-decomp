@@ -12,17 +12,17 @@ extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_800102BC(...);
+extern void GetProcInstanceByIndex(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80024B6C(...);
 extern void GXInitTexObjFromEntry(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_8013CD7C(...);
 extern void fn_8013CD90(...);
 extern void IsHelpProcActive(...);
@@ -74,7 +74,7 @@ asm void fn_801FF340(...) {
     extsh. r0, r4
     ble LFF394
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     LFF394:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -129,7 +129,7 @@ asm void fn_801FF3E8(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -243,7 +243,7 @@ asm void fn_801FF50C(...) {
     lfs f1, lbl_8036BB58(r0)
     extsh r30, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r30
     mr r3, r29
     lwz r12, 0x4(r29)
@@ -284,7 +284,7 @@ asm void fn_801FF50C(...) {
     lfs f1, lbl_8036BB90(r0)
     bl Prim2DAddStateDepth
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x48(r1), 0, 0
     lfd f31, 0x40(r1)
@@ -313,13 +313,13 @@ asm void fn_801FF6B8(...) {
     extsb r0, r0
     add r3, r29, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r28, r3
     lfs f1, lbl_8036BB58(r0)
     lha r25, 0x30(r3)
     li r3, -0x1
     lha r26, 0x32(r28)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r27, r3
     lwz r3, 0x34(r28)
     lwz r12, 0x0(r3)

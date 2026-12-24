@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_80144F78(...);
 extern void fn_8014510C(...);
 
@@ -137,7 +137,7 @@ asm void fn_80144B60(...) {
     L44D40:
     mr r3, r28
     lwz r28, 0x4(r28)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x14(r1)
     subi r0, r3, 0x1
     stw r0, 0x14(r1)

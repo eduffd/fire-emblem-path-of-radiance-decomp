@@ -12,18 +12,18 @@ extern void fn_80009E64(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
-extern void fn_80010770(...);
+extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80053658(...);
 extern void fn_80053C30(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8007CF98(...);
 extern void GetStringData(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DBE34(...);
 extern void fn_8015C674(...);
 extern void fn_8015FC7C(...);
@@ -100,13 +100,13 @@ asm void fn_80151D50(...) {
     addi r3, r1, 0x1c
     addi r4, r9, 0x8
     addi r5, r1, 0xc
-    bl fn_800C9ABC
+    bl ConstructString
     lis r4, lbl_80277430@ha
     addi r3, r1, 0x10
     addi r4, r4, lbl_80277430@l
     addi r5, r1, 0x8
     addi r4, r4, 0xf
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r29
     mr r4, r26
     mr r6, r27
@@ -115,10 +115,10 @@ asm void fn_80151D50(...) {
     bl fn_800DBE34
     addi r3, r1, 0x10
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x1c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r3, lbl_80293A88@ha
     lfs f0, lbl_8036A850(r0)
     addi r3, r3, lbl_80293A88@l
@@ -2648,7 +2648,7 @@ asm void fn_80154370(...) {
     mr r22, r3
     addi r4, r4, lbl_802774F0@l
     addi r3, r4, 0x1da
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A874(r0)
     mr r21, r3
     li r4, -0x1
@@ -2657,7 +2657,7 @@ asm void fn_80154370(...) {
     mr r30, r3
     mr r3, r21
     li r4, -0x1
-    bl fn_80010770
+    bl MeasureTextHeight
     mr r31, r3
     bl Prim2DBeginStateSetup
     lfs f1, lbl_8036A87C(r0)
@@ -3037,7 +3037,7 @@ asm void fn_801547E4(...) {
     lis r3, lbl_802774F0@ha
     addi r3, r3, lbl_802774F0@l
     addi r3, r3, 0x1e8
-    bl fn_8000E0E4
+    bl ResolveMessageText
     extsh r27, r24
     extsh r24, r25
     lfs f1, lbl_8036A874(r0)
@@ -3055,7 +3055,7 @@ asm void fn_801547E4(...) {
     lis r3, lbl_802774F0@ha
     addi r3, r3, lbl_802774F0@l
     addi r3, r3, 0x1ef
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r4, r27, 0x8c
     addi r0, r24, 0x2f
     mr r8, r3

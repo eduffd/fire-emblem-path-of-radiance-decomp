@@ -7,7 +7,7 @@ extern void* fn_8002F62C(void* arg0);
 extern void* fn_8002F740(void);
 extern void fn_801A7218();
 extern void fn_801A4958(void* arg0);
-extern signed char fn_8003B2D0(void* arg0);
+extern signed char CalculateMaxHp(void* arg0);
 extern void fn_801A4A88(void* arg0, char arg1);
 extern void fn_8019B704(void* arg0, int arg1);
 
@@ -23,8 +23,8 @@ void fn_800AD84C(void* arg0) {
     eac = lbl_80330EAC;
     v = *(short*)((char*)arg0 + 0x34) - *(short*)((char*)eac + 0x29a);
     v = v / (int)*(unsigned char*)((char*)p + 3);
-    if (v > (int)fn_8003B2D0(eac)) {
-        v = (int)fn_8003B2D0(eac);
+    if (v > (int)CalculateMaxHp(eac)) {
+        v = (int)CalculateMaxHp(eac);
     }
     if (v < 1) {
         v = 1;

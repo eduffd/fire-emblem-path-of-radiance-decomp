@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8001CB64(...);
+extern void ProcJumpToLabel(...);
+extern void GetItemFlags(...);
 extern void fn_80092F38(...);
 extern void fn_80092F9C(...);
 extern void fn_800C3D48(...);
@@ -11,10 +11,10 @@ extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
 extern void fn_8013B064(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
 extern void fn_80143A84(...);
@@ -68,7 +68,7 @@ asm void fn_80191CFC(...) {
     addi r5, r1, 0x10
     sth r6, 0x12(r1)
     li r6, 0x0
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     li r3, 0x138
     li r0, 0x74
     sth r3, 0xc(r1)
@@ -245,7 +245,7 @@ asm void fn_80191F2C(...) {
     li r6, 0x1
     sth r0, 0x28(r1)
     sth r7, 0x2a(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lis r3, lbl_80330708@ha
     addi r3, r3, lbl_80330708@l
     bl fn_8014D8DC
@@ -266,7 +266,7 @@ asm void fn_80191F2C(...) {
     L92048:
     mr r3, r31
     mr r4, r28
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     b L920ec
     L92058:
     lwz r4, 0x54(r31)
@@ -302,11 +302,11 @@ asm void fn_80191F2C(...) {
     li r6, 0x0
     sth r0, 0x1c(r1)
     sth r7, 0x1e(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     L920e0:
     mr r3, r31
     mr r4, r28
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     L920ec:
     mr r3, r28
     bl fn_8013AC54
@@ -339,7 +339,7 @@ asm void fn_80191F2C(...) {
     addi r3, r3, 0x4bc
     bl StartSoundEffect
     mr r3, r28
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -371,11 +371,11 @@ asm void fn_80191F2C(...) {
     L921d4:
     mr r3, r31
     li r4, 0xc
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L921e4:
     mr r3, r28
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -407,12 +407,12 @@ asm void fn_80191F2C(...) {
     L9225c:
     mr r3, r31
     li r4, 0xc
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L9226c:
     mr r3, r31
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L9227c:
     cmplwi r0, 0x0
@@ -482,12 +482,12 @@ asm void fn_80191F2C(...) {
     L92378:
     mr r3, r31
     li r4, 0xe
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L92388:
     mr r3, r31
     li r4, 0xa
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L92398:
     rlwinm. r0, r3, 0, 20, 20
@@ -502,7 +502,7 @@ asm void fn_80191F2C(...) {
     mr r3, r31
     stb r0, 0x5d(r31)
     li r4, 0xf
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L923d0:
     rlwinm. r0, r3, 0, 21, 21
@@ -516,7 +516,7 @@ asm void fn_80191F2C(...) {
     mr r3, r31
     stb r0, 0x5d(r31)
     li r4, 0x10
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L92580
     L92404:
     rlwinm. r0, r3, 0, 22, 22
@@ -529,7 +529,7 @@ asm void fn_80191F2C(...) {
     addi r5, r1, 0x14
     li r6, 0x0
     sth r7, 0x16(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     mr r3, r31
     li r4, 0x5
     li r5, 0x0
@@ -544,7 +544,7 @@ asm void fn_80191F2C(...) {
     li r6, 0x0
     sth r0, 0x10(r1)
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     L9246c:
     lwz r3, 0x54(r31)
     cmplwi r3, 0x0
@@ -578,7 +578,7 @@ asm void fn_80191F2C(...) {
     li r6, 0x0
     sth r0, 0xc(r1)
     sth r7, 0xe(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     L924e8:
     lwz r3, 0x58(r31)
     cmplwi r3, 0x0
@@ -606,7 +606,7 @@ asm void fn_80191F2C(...) {
     addi r5, r1, 0x8
     li r6, 0x0
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r3, 0x68(r31)
     lwz r3, 0xc(r3)
     bl fn_8011D79C
@@ -614,7 +614,7 @@ asm void fn_80191F2C(...) {
     bl fn_80193344
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80279DF0@ha
     li r4, 0x64
     addi r3, r3, lbl_80279DF0@l
@@ -765,7 +765,7 @@ asm void fn_801925A0(...) {
     stb r0, 0x48(r29)
     mr r4, r31
     stb r0, 0x44(r29)
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r6, 0x68(r30)
     mr r3, r30
     li r4, -0x1000
@@ -982,7 +982,7 @@ asm void fn_801927DC(...) {
     bl fn_8014027C
     L92abc:
     mr r3, r29
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1110,7 +1110,7 @@ asm void fn_801927DC(...) {
     stw r6, 0x40(r5)
     lwz r5, 0x58(r31)
     stw r0, 0x3c(r5)
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lha r0, 0x4e(r28)
     cmpwi r0, 0x7fff
     beq L92d14

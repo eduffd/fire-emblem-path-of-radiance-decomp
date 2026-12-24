@@ -47,9 +47,9 @@ extern void fn_80007290(unsigned char, unsigned char, unsigned char, unsigned ch
 extern int Prim2DSetText(char*);
 extern char* GetStringData(void*);
 extern void fn_800DF7A0(void*);
-extern void fn_800C9ABC(void*, void*, void*);
+extern void ConstructString(void*, void*, void*);
 extern void FindTableRecord(void*, void*, void*);
-extern void fn_800C9A60(void*, int);
+extern void DestroyString(void*, int);
 
 extern float lbl_80369F00;
 extern float lbl_80369F04;
@@ -126,16 +126,16 @@ void* fn_800E2CF4(void* arg0, int arg1, void* arg2) {
 
     fn_800DF7A0(arg0);
     *(void**)((char*)arg0 + 0x40) = lbl_8028E090;
-    fn_800C9ABC(&t1c, lbl_80271DB0, &tC);
+    ConstructString(&t1c, lbl_80271DB0, &tC);
     FindTableRecord(&t48, arg2, &t1c);
     res = t48;
-    fn_800C9A60(&t1c, -1);
+    DestroyString(&t1c, -1);
     *(int*)((char*)arg0 + 0x48) = res.w[0];
     *(int*)((char*)arg0 + 0x4c) = res.w[1];
-    fn_800C9ABC(&t10, lbl_80271DB0 + 4, &t8);
+    ConstructString(&t10, lbl_80271DB0 + 4, &t8);
     FindTableRecord(&t28, arg2, &t10);
     res = t28;
-    fn_800C9A60(&t10, -1);
+    DestroyString(&t10, -1);
     *(unsigned char*)((char*)arg0 + 0x50) = res.w[0];
     *(unsigned char*)((char*)arg0 + 0x51) = res.w[1];
     *(unsigned char*)((char*)arg0 + 0x52) = res.w[2];

@@ -1,8 +1,8 @@
 extern void fn_80091CD8(void*);
-extern void fn_80024398(void*, void*, int);
+extern void BuildMenuItems(void*, void*, int);
 extern void fn_80091788(void*, void*, void*);
 extern void fn_8003BE50(void*);
-extern void fn_8003A398(void*);
+extern void CalculateMovement(void*);
 extern void fn_800F0A3C(void);
 
 extern void* lbl_80367468;
@@ -16,7 +16,7 @@ extern unsigned char lbl_80312000[];
 
 void fn_80073B74(void* arg0) {
     fn_80091CD8(lbl_80367468);
-    fn_80024398(lbl_80312000, arg0, 0);
+    BuildMenuItems(lbl_80312000, arg0, 0);
 }
 
 void fn_80073BB8(void* arg0) {
@@ -24,23 +24,23 @@ void fn_80073BB8(void* arg0) {
 }
 
 void fn_80073BE4(void* arg0) {
-    fn_80024398(lbl_80311FD8, arg0, 0);
+    BuildMenuItems(lbl_80311FD8, arg0, 0);
 }
 
 void fn_80073C14(void* arg0) {
-    fn_80024398(lbl_80311FC8, arg0, 0);
+    BuildMenuItems(lbl_80311FC8, arg0, 0);
 }
 
 void fn_80073C44(void* arg0) {
-    fn_80024398(lbl_80311FBC, arg0, 0);
+    BuildMenuItems(lbl_80311FBC, arg0, 0);
 }
 
 void fn_80073C74(void* arg0) {
-    fn_80024398(lbl_80311F70, arg0, 0);
+    BuildMenuItems(lbl_80311F70, arg0, 0);
 }
 
 void fn_80073CA4(void) {
     fn_8003BE50(*(void**)lbl_802EF4C8);
-    fn_8003A398(*(void**)lbl_802EF4C8);
+    CalculateMovement(*(void**)lbl_802EF4C8);
     fn_800F0A3C();
 }

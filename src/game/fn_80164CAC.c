@@ -5,12 +5,12 @@
    r30/r31 + 16B) falls to the minimal body: a single signed-char
    counter (extsb promotions everywhere) + this, no other long-lived
    locals (qwen1aa, 1 variant). */
-extern void *fn_80037BD0(char *, int);
+extern void *GetItemSlotByIndex(char *, int);
 
 short fn_80164CAC(void *arg0) {
     signed char i = 4;
     for (; i < 8; i++) {
-        if (*(unsigned int *)fn_80037BD0(*(char **)((char *)arg0 + 0x58), i) == 0) break;
+        if (*(unsigned int *)GetItemSlotByIndex(*(char **)((char *)arg0 + 0x58), i) == 0) break;
     }
     return i >= 8 ? -1 : i;
 }

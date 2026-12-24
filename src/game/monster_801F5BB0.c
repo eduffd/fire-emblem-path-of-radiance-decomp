@@ -3,8 +3,8 @@ extern void GBAGetStatus(...);
 extern void GBARead(...);
 extern void GBAReset(...);
 extern void fn_800056CC(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern unsigned char lbl_80280B58[];
 
 asm void fn_801F5FE0(...) {
@@ -21,7 +21,7 @@ asm void fn_801F5FE0(...) {
     cmpwi r0, 0xf0
     ble LF6018
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF609C
     LF6018:
     lwz r3, 0x38(r31)
@@ -56,7 +56,7 @@ asm void fn_801F5FE0(...) {
     li r0, 0x0
     mr r3, r31
     sth r0, 0x48(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     LF609C:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

@@ -20,7 +20,7 @@ extern void fn_8001F85C(...);
 extern void fn_8001FC40(...);
 extern void fn_8002134C(...);
 extern void fn_800213D0(...);
-extern void fn_80022FD8(...);
+extern void SetActiveMapGrid(...);
 extern void fn_8002300C(...);
 extern void fn_80023068(...);
 extern void GetBMap(...);
@@ -396,7 +396,7 @@ asm void fn_800F0F90(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x6
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x100(r31)
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
@@ -412,7 +412,7 @@ asm void fn_800F0F90(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x5
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
     addis r0, r3, 0x1
@@ -423,7 +423,7 @@ asm void fn_800F0F90(...) {
     li r0, 0x0
     li r4, 0x6
     stb r0, 0x100(r31)
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x100(r31)
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
@@ -446,7 +446,7 @@ asm void fn_800F0F90(...) {
     addi r0, r4, lbl_802CA518@l
     li r4, 0x5
     mr r3, r0
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x100(r31)
     lis r3, jumptable_8028E670@ha
     addi r26, r3, jumptable_8028E670@l
@@ -479,7 +479,7 @@ asm void fn_800F0F90(...) {
     b LF1480
     LF1280:
     li r4, 0x6
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     mr r4, r29
     addi r3, r3, lbl_802CA518@l
@@ -490,7 +490,7 @@ asm void fn_800F0F90(...) {
     addi r0, r4, lbl_802CA518@l
     li r4, 0x5
     mr r3, r0
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x100(r31)
     lis r3, jumptable_8028E62C@ha
     mr r27, r25
@@ -563,7 +563,7 @@ asm void fn_800F0F90(...) {
     stb r0, 0x100(r31)
     addi r3, r3, lbl_802CA518@l
     li r4, 0x6
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x100(r31)
     lis r3, lbl_802CA518@ha
     addi r3, r3, lbl_802CA518@l
@@ -586,7 +586,7 @@ asm void fn_800F0F90(...) {
     addi r0, r4, lbl_802CA518@l
     li r4, 0x5
     mr r3, r0
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x100(r31)
     lis r3, jumptable_8028E5E8@ha
     addi r26, r3, jumptable_8028E5E8@l

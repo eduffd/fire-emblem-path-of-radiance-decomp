@@ -25,7 +25,7 @@ extern unsigned char lbl_802CA518[];
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern void* fn_80107D64(void*, void*, void*, int, int, int);
 extern void fn_8003816C(void*, unsigned char, unsigned char);
 extern void fn_8004FE98(void*, int);
@@ -46,7 +46,7 @@ static inline unsigned char* initp(void) {
     if (q == 0) {
         q = GetEventProcInstance();
     }
-    return fn_8000CAF0(lbl_80296FA8, (int)q);
+    return CreateProcInstance(lbl_80296FA8, (int)q);
 }
 
 int fn_801A0F68(int arg0, int arg1, int arg2) {

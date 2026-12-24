@@ -1,6 +1,6 @@
 extern unsigned char lbl_802A66D8[];
 
-void fn_8000C070(void* arg0, int arg1) {
+void ProcJumpToLabel(void* arg0, int arg1) {
     unsigned int tag;
     unsigned int v;
     char* node;

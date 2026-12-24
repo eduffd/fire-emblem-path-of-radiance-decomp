@@ -9,12 +9,12 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
 extern void fn_8001059C(...);
 extern void MeasureTextWidth(...);
 extern void fn_800386B0(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8004BD1C(...);
 extern void fn_8004DDB8(...);
 extern void fn_800506E0(...);
@@ -31,7 +31,7 @@ extern void fn_800639B4(...);
 extern void fn_80069F04(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_801388D4(...);
 extern void fn_80138908(...);
 extern void fn_8013893C(...);
@@ -90,7 +90,7 @@ asm void fn_80137EA8(...) {
     extsh. r0, r4
     ble L37efc
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L37efc:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -232,7 +232,7 @@ asm void fn_80137F14(...) {
     lis r3, lbl_802767E0@ha
     addi r3, r3, lbl_802767E0@l
     addi r3, r3, 0x97
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
@@ -280,7 +280,7 @@ asm void fn_80137F14(...) {
     lis r3, lbl_802767E0@ha
     addi r3, r3, lbl_802767E0@l
     addi r3, r3, 0x9e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
@@ -362,7 +362,7 @@ asm void fn_80137F14(...) {
     lis r3, lbl_802767E0@ha
     addi r3, r3, lbl_802767E0@l
     addi r3, r3, 0xaa
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1
@@ -402,7 +402,7 @@ asm void fn_80137F14(...) {
     crxor 6, 6, 6
     bl DrawText
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lfs f1, lbl_8036A640(r0)
     fctiwz f0, f30
     lis r4, lbl_802767E0@ha
@@ -427,7 +427,7 @@ asm void fn_80137F14(...) {
     lis r3, lbl_802767E0@ha
     addi r3, r3, lbl_802767E0@l
     addi r3, r3, 0xb6
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036A620(r0)
     mr r28, r3
     li r4, -0x1

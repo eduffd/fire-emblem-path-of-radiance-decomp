@@ -9,7 +9,7 @@ extern char alt_8027C5E8[];
 extern int fn_8005C6A0(void* arg0);
 extern void fn_8006EEFC(void* arg0, void* arg1);
 extern int fn_80059208(void (*)(void*), void*);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 
 extern void fn_801B8B94(void*);
 
@@ -20,6 +20,6 @@ void fn_801B91D8(void* arg0) {
     if (fn_8005C6A0(&lbl_8027C5E8[0x9c]) & 0x2000) {
         fn_8006EEFC((char*)ptr + 8, &alt_8027C5E8[0x9c]);
         *(int*)((char*)arg0 + 0x34) = fn_80059208(fn_801B8B94, arg0);
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }

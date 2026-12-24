@@ -8,7 +8,7 @@ extern void Prim2DSetStateTransform(...);
 extern void fn_80009EB0(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8000CD60(...);
 extern void fn_8000CEE4(...);
 extern void GetEntryByIndex(...);
@@ -56,7 +56,7 @@ asm void fn_8007A2AC(...) {
     b L7A324
     L7A31C:
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L7A324:
     mr r3, r30
     mr r4, r31
@@ -99,7 +99,7 @@ asm void fn_8007A368(...) {
     beq L7A3C0
     mr r3, r31
     clrlwi r4, r0, 24
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L7A458
     L7A3C0:
     lwz r0, 0x3c(r31)
@@ -147,7 +147,7 @@ asm void fn_8007A368(...) {
     mr r3, r31
     li r4, 0x2
     sth r0, 0x38(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L7A458:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

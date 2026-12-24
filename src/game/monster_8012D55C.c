@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ResolveMessageText(...);
 extern void fn_8004BE88(...);
 extern void fn_80056AE0(...);
 extern void fn_80057860(...);
@@ -49,13 +49,13 @@ asm void fn_8012D6A4(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x155
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
     mr r3, r31
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2D73C:
     cmplwi r0, 0x2
@@ -65,20 +65,20 @@ asm void fn_8012D6A4(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x155
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
     mr r3, r31
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2D778:
     rlwinm. r0, r7, 0, 20, 20
     beq L2D790
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2D790:
     lis r3, 0x100
@@ -153,12 +153,12 @@ asm void fn_8012D6A4(...) {
     bge L2D8AC
     mr r3, r31
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2D8B8
     L2D8AC:
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2D8B8:
     li r0, 0x1
     L2D8BC:
@@ -173,7 +173,7 @@ asm void fn_8012D6A4(...) {
     bl fn_80057E6C
     mr r3, r31
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2D8F0:
     lis r3, 0x200
@@ -238,12 +238,12 @@ asm void fn_8012D6A4(...) {
     bge L2D9E8
     mr r3, r31
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2D9F4
     L2D9E8:
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2D9F4:
     li r0, 0x1
     L2D9F8:
@@ -258,7 +258,7 @@ asm void fn_8012D6A4(...) {
     bl fn_80057E6C
     mr r3, r31
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2DA2C:
     lis r3, 0x800
@@ -272,7 +272,7 @@ asm void fn_8012D6A4(...) {
     beq L2DC60
     mr r3, r31
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80275AC0@ha
     li r4, 0x64
     addi r3, r3, lbl_80275AC0@l
@@ -304,7 +304,7 @@ asm void fn_8012D6A4(...) {
     bl fn_80057860
     mr r3, r31
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2DADC:
     lis r3, 0x400
@@ -359,7 +359,7 @@ asm void fn_8012D6A4(...) {
     bl fn_80057860
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2DBB0:
     rlwinm. r0, r7, 0, 22, 22
@@ -371,7 +371,7 @@ asm void fn_8012D6A4(...) {
     bl StartSoundEffect
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DC60
     L2DBDC:
     rlwinm. r0, r7, 0, 23, 23
@@ -408,7 +408,7 @@ asm void fn_8012D6A4(...) {
     bl fn_8004BE88
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2DC60:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -482,12 +482,12 @@ asm void fn_8012DC74(...) {
     bge L2DD70
     mr r3, r31
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DD7C
     L2DD70:
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2DD7C:
     li r3, 0x1
     L2DD80:
@@ -573,12 +573,12 @@ asm void fn_8012DD94(...) {
     bge L2DEB4
     mr r3, r31
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2DEC0
     L2DEB4:
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2DEC0:
     li r3, 0x1
     L2DEC4:

@@ -25,7 +25,7 @@ extern EffEntry lbl_802EFFE8[5];
 extern const float lbl_80368FB8;
 extern const float lbl_80368FBC;
 extern const float lbl_80368FC0;
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 extern int fn_8010424C(unsigned char*);
 extern void BuildAxisRotationMatrix(void*, int, float);
 extern void BuildScaleMatrix(void*, float, float, float);
@@ -46,7 +46,7 @@ void fn_8004B218(void) {
     int count;
     char* sub;
     unsigned char res;
-    fn_80015320(3, buffer);
+    BuildPhaseForceMask(3, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

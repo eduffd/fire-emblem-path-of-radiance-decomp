@@ -1,17 +1,17 @@
 
 extern void fn_8000BD98(...);
 extern void DestroyProcInstances(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void RegisterScriptCommand(...);
 extern void fn_80013BD4(...);
 extern void fn_80013C78(...);
 extern void fn_80013D4C(...);
 extern void fn_80013E24(...);
 extern void fn_80013F48(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_80088F34(...);
 extern void fn_8008D988(...);
 extern void fn_8008D9B8(...);
@@ -94,7 +94,7 @@ asm void fn_80126050(...) {
     mflr r0
     stw r0, 0x14(r1)
     lbz r4, lbl_80367A6C(r0)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -117,11 +117,11 @@ asm void fn_80126074(...) {
     addi r3, r3, lbl_8032FE48@l
     mr r4, r31
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lis r3, lbl_802905F8@ha
     mr r4, r31
     addi r3, r3, lbl_802905F8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -153,20 +153,20 @@ asm void fn_801260E4(...) {
     addi r3, r3, 0x15b
     bl fn_8000BD98
     addi r3, r30, 0x30
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L2616C
     lis r3, lbl_80290480@ha
     li r4, 0x2
     addi r3, r3, lbl_80290480@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     addi r4, r30, 0x30
     addi r3, r31, 0x30
     li r5, 0x20
     bl strncpy
     addi r3, r31, 0x30
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x50(r31)
     li r0, 0x1
     lis r3, lbl_80320060@ha
@@ -238,13 +238,13 @@ asm void fn_80126204(...) {
     lis r3, lbl_80275048@ha
     addi r3, r3, lbl_80275048@l
     addi r3, r3, 0x16a
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L26294
     lis r3, lbl_80290480@ha
     li r4, 0x2
     addi r3, r3, lbl_80290480@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_80275048@ha
     mr r31, r3
     addi r4, r4, lbl_80275048@l
@@ -253,7 +253,7 @@ asm void fn_80126204(...) {
     addi r4, r4, 0x16a
     bl strncpy
     addi r3, r31, 0x30
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x50(r31)
     li r0, 0x1
     lis r3, lbl_80320060@ha

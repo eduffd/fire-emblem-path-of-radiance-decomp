@@ -2,20 +2,20 @@
 extern void GetBMap(...);
 extern void fn_80041254(...);
 extern void fn_80041514(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void FindTableRecord(...);
 extern void fn_800C9120(...);
 extern void fn_800C91EC(...);
 extern void GetStringData(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void ConcatString(...);
 extern void fn_800DF724(...);
 extern void fn_800DF7A0(...);
 extern void fn_800DFAE0(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void strlen(...);
 
 extern unsigned char lbl_802777C8[];
@@ -48,7 +48,7 @@ asm void fn_80165B40(...) {
     extsh. r0, r31
     ble L65B90
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L65B90:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -82,7 +82,7 @@ asm void fn_80165BAC(...) {
     stw r0, 0x18(r1)
     stw r0, 0x20(r1)
     stw r0, 0x1c(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x24
     addi r5, r1, 0xc
@@ -96,7 +96,7 @@ asm void fn_80165BAC(...) {
     bl SetString
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x18
     bl GetStringData
     mr r31, r3
@@ -107,7 +107,7 @@ asm void fn_80165BAC(...) {
     addi r3, r1, 0x18
     stb r0, lbl_803680E0(r0)
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x54(r1)
     mr r3, r30
     lwz r31, 0x4c(r1)
@@ -132,13 +132,13 @@ asm void fn_80165C84(...) {
     addi r3, r1, 0x68
     addi r4, r7, 0x35
     addi r5, r1, 0x1c
-    bl fn_800C9ABC
+    bl ConstructString
     lis r4, lbl_802777C8@ha
     addi r3, r1, 0x5c
     addi r4, r4, lbl_802777C8@l
     addi r5, r1, 0x18
     addi r4, r4, 0x43
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r31
     mr r4, r28
     mr r6, r30
@@ -147,10 +147,10 @@ asm void fn_80165C84(...) {
     bl fn_800DFAE0
     addi r3, r1, 0x5c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x68
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80293CB0@ha
     mr r3, r29
     addi r0, r4, lbl_80293CB0@l
@@ -172,7 +172,7 @@ asm void fn_80165C84(...) {
     addi r3, r1, 0x20
     addi r4, r4, lbl_802777C8@l
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     lis r3, lbl_802777C8@ha
     mr r4, r29
     addi r5, r3, lbl_802777C8@l
@@ -191,20 +191,20 @@ asm void fn_80165C84(...) {
     beq L65DA4
     addi r3, r1, 0x2c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L65DA4:
     extsb. r0, r28
     beq L65DB8
     addi r3, r1, 0x20
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L65DB8:
     lis r4, lbl_802777C8@ha
     addi r3, r1, 0x38
     addi r4, r4, lbl_802777C8@l
     addi r5, r1, 0xc
     addi r4, r4, 0xf
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x74
     addi r5, r1, 0x38
@@ -213,13 +213,13 @@ asm void fn_80165C84(...) {
     addi r3, r1, 0x38
     li r4, -0x1
     stw r0, 0x48(r31)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_802777C8@ha
     addi r3, r1, 0x44
     addi r4, r4, lbl_802777C8@l
     addi r5, r1, 0x10
     addi r4, r4, 0x18
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x94
     addi r5, r1, 0x44
@@ -228,13 +228,13 @@ asm void fn_80165C84(...) {
     addi r3, r1, 0x44
     li r4, -0x1
     stw r0, 0x4c(r31)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_802777C8@ha
     addi r3, r1, 0x50
     addi r4, r4, lbl_802777C8@l
     addi r5, r1, 0x14
     addi r4, r4, 0x23
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xb4
     addi r5, r1, 0x50
@@ -243,7 +243,7 @@ asm void fn_80165C84(...) {
     addi r3, r1, 0x50
     li r4, -0x1
     stw r0, 0x50(r31)
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r30
     li r4, 0x1
     bl fn_800C9120
@@ -336,7 +336,7 @@ asm void fn_80165E90(...) {
     lbzx r0, r5, r9
     stb r6, 0x3(r30)
     stb r0, 0x4(r30)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L66004
     lbz r0, 0x0(r30)
@@ -357,7 +357,7 @@ asm void fn_80165E90(...) {
     L66004:
     mr r3, r31
     li r4, 0x13
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L66090
     lbz r0, 0x0(r30)
