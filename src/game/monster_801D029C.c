@@ -93,38 +93,22 @@ asm void fn_801D029C(...) {
     blr
 }
 
-asm void fn_801D03E4(...) {
-    nofralloc
-    clrlwi. r0, r5, 24
-    beq LD0404
-    li r0, 0x800
-    lwz r5, 0x8(r3)
-    slw r0, r0, r4
-    or r0, r5, r0
-    stw r0, 0x8(r3)
-    blr
-    LD0404:
-    li r0, 0x800
-    lwz r5, 0x8(r3)
-    slw r0, r0, r4
-    andc r0, r5, r0
-    stw r0, 0x8(r3)
-    blr
+void fn_801D03E4(void *arg1, int arg2, unsigned char arg3) {
+    unsigned int *reg = (unsigned int *)((char *)arg1 + 0x8);
+    if (arg3) {
+        *reg = *reg | (0x800 << arg2);
+    } else {
+        *reg = *reg & ~(0x800 << arg2);
+    }
 }
 
-asm void fn_801D041C(...) {
-    nofralloc
-    clrlwi. r0, r4, 24
-    beq LD0434
-    lwz r0, 0x8(r3)
-    rlwinm r0, r0, 0, 30, 28
-    stw r0, 0x8(r3)
-    blr
-    LD0434:
-    lwz r0, 0x8(r3)
-    ori r0, r0, 0x4
-    stw r0, 0x8(r3)
-    blr
+void fn_801D041C(void *arg1, unsigned char arg2) {
+    unsigned int *reg = (unsigned int *)((char *)arg1 + 0x8);
+    if (arg2) {
+        *reg &= ~4u;
+    } else {
+        *reg |= 4u;
+    }
 }
 
 asm void fn_801D0444(...) {
