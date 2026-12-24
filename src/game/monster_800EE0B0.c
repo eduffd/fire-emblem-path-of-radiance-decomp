@@ -107,9 +107,9 @@ extern char lbl_80272C64[];
 extern char lbl_80272D08[];
 extern char lbl_8028E4F8[];
 extern char lbl_8028E558[];
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern char lbl_8032B2B8[];
-extern char lbl_80330708[];
+extern char BMapState[];
 extern int lbl_803678D0;
 extern int lbl_803678D4;
 extern int lbl_803678DC;
@@ -2746,17 +2746,17 @@ asm void fn_800F07C0(...) {
     stfd f30, 0x20(r1)
     psq_st f30, 0x28(r1), 0, 0
     stw r31, 0x1c(r1)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8BC
     clrlwi. r0, r3, 24
     beq L800F0984
     lwz r31, lbl_803678E8
     cmplwi r31, 0x0
     beq L800F08BC
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C5A8
     lbz r0, 0x0(r3)
     cmplwi r0, 0x3
@@ -2769,10 +2769,10 @@ asm void fn_800F07C0(...) {
     L800F0830:
     lwz r7, 0x30(r31)
     lis r5, 0x4330
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r5, 0x8(r1)
     lwz r6, 0x8(r7)
-    addi r0, r4, lbl_802CA518@l
+    addi r0, r4, MapGrid@l
     stw r5, 0x10(r1)
     rlwinm r4, r6, 0, 28, 26
     lfd f2, lbl_8036A018
@@ -2806,9 +2806,9 @@ asm void fn_800F07C0(...) {
     lwz r31, lbl_803678EC
     cmplwi r31, 0x0
     beq L800F0984
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x3
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C5A8
     lbz r0, 0x0(r3)
     cmplwi r0, 0x3
@@ -2821,10 +2821,10 @@ asm void fn_800F07C0(...) {
     L800F08F8:
     lwz r7, 0x30(r31)
     lis r5, 0x4330
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     stw r5, 0x10(r1)
     lwz r6, 0x8(r7)
-    addi r0, r4, lbl_802CA518@l
+    addi r0, r4, MapGrid@l
     stw r5, 0x8(r1)
     rlwinm r4, r6, 0, 28, 26
     lfd f2, lbl_8036A018
@@ -2870,11 +2870,11 @@ asm void fn_800F09A8(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     bl fn_8014D8BC
     clrlwi. r0, r3, 24
     beq L800F0A28

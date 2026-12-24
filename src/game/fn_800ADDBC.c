@@ -1,7 +1,7 @@
 /* fn_800ADDBC (244B, .text 0x800ADDBC-0x800ADEB0) carved from
-   game/monster_800ADA4C.s. Head fn over the lbl_802EF4E0/lbl_80330EAC
+   game/monster_800ADA4C.s. Head fn over the lbl_802EF4E0/BattleAnimState
    globals: p = fn_8002F62C(lbl_802EF4E0), p2 = fn_8002F740(); registers
-   p2 into fn_801A75DC(lbl_80330EAC, p2, -1), then fn_801A4958(lbl_80330EAC).
+   p2 into fn_801A75DC(BattleAnimState, p2, -1), then fn_801A4958(BattleAnimState).
    The p[1] signed byte gates fn_801A4A88 (char-typed slot local: the
    row-1735 law - a char-typed local kills the extsb an unsigned-char
    local forces, landing the byte in the arg register r4 like the DOL's
@@ -10,7 +10,7 @@
    via a switch (case order 0,1,2 = the DOL's arm layout order). */
 
 extern unsigned char lbl_802EF4E0[];
-extern unsigned char lbl_80330EAC[0xCC4];
+extern unsigned char BattleAnimState[0xCC4];
 
 extern void* fn_8002F62C(void* arg0);
 extern void* fn_8002F740(void);
@@ -28,11 +28,11 @@ void fn_800ADDBC(void* arg0) {
 
     p = fn_8002F62C(lbl_802EF4E0);
     p2 = fn_8002F740();
-    fn_801A75DC(lbl_80330EAC, p2, -1);
-    fn_801A4958(lbl_80330EAC);
+    fn_801A75DC(BattleAnimState, p2, -1);
+    fn_801A4958(BattleAnimState);
     c = ((char*)p)[1];
     if (c != 0) {
-        fn_801A4A88(lbl_80330EAC, c);
+        fn_801A4A88(BattleAnimState, c);
     }
     if (((unsigned int*)((unsigned char*)p2 + 0x1a0))[0] & 0x10000DC) {
         return;

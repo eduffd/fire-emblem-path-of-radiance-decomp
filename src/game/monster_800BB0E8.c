@@ -87,7 +87,7 @@ extern void fn_800BD638(...);
 extern void fn_800BD704(...);
 
 extern unsigned char lbl_8026F728[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 
 asm void fn_800BB0E8(...) {
     nofralloc
@@ -678,9 +678,9 @@ asm void fn_800BB9E8(...) {
     clrlwi. r3, r3, 24
     beq L_800BBA08
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L_800BBA0C
     L_800BBA08:

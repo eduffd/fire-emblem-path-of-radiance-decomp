@@ -4,13 +4,13 @@ extern void fn_801403F0(void);
 
 extern char lbl_80297C14[];
 extern char lbl_80297E78[];
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern unsigned char lbl_80368274;
 
 void* fn_801BE6A8(int arg0) {
     void* v;
 
-    lbl_802EF4C8[8] = 0x80;
+    BMapMenuState[8] = 0x80;
     v = CreateProcChild(lbl_80297C14, arg0);
     if (v != 0) {
         fn_801403F0();

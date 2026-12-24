@@ -30,9 +30,9 @@ extern void fn_80183B5C(...);
 extern void fn_801A06CC(...);
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80296FA8[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80330E90[];
 extern char lbl_8036728A;
 extern char lbl_80367298;
@@ -459,8 +459,8 @@ asm void fn_801A0258(...) {
     mflr r0
     stw r0, 0x14(r1)
     bl fn_80048A70
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     bl GetBMap
     bl fn_80040DA4
@@ -493,10 +493,10 @@ asm void fn_801A0298(...) {
     addi r3, r5, lbl_80296F90@l
     bl CreateProcInstance
     li r6, 0x1
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stb r6, 0x30(r3)
     li r5, 0x0
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     stb r5, 0x31(r3)
     stb r5, 0x32(r3)
     sth r5, 0x34(r3)
@@ -540,17 +540,17 @@ asm void fn_801A0374(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014C7C0
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014C798
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lis r4, 0x4330
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r4, 0x8(r1)
     lbz r5, 0x52(r3)
     lbz r0, 0x53(r3)
@@ -579,10 +579,10 @@ asm void fn_801A0400(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r5, lbl_80330708@ha
+    lis r5, BMapState@ha
     mr r4, r3
     stw r0, 0x14(r1)
-    addi r3, r5, lbl_80330708@l
+    addi r3, r5, BMapState@l
     bl fn_8014C7C0
     bl fn_80013864
     lwz r0, 0x14(r1)
@@ -606,9 +606,9 @@ asm void fn_801A0434(...) {
     clrlwi. r3, r3, 24
     beq LA0478
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LA047C
     LA0478:
@@ -649,9 +649,9 @@ asm void fn_801A0434(...) {
     clrlwi. r3, r3, 24
     beq LA050C
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LA0510
     LA050C:
@@ -735,9 +735,9 @@ asm void fn_801A05F4(...) {
     mr r30, r4
     beq LA062C
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b LA0630
     LA062C:

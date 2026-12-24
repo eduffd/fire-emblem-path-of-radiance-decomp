@@ -19,7 +19,7 @@
    with the args passed through raw (int params, no extsb), then
    fn_80050C90(sub); stores arg2/arg3 raw bytes to 0xD/0xE; when
    self->0x12 (signed char) is zero, indexes the short table at
-   lbl_802CA518+0x14190 by (signed char)arg2 + ((signed char)arg3 << 6)
+   MapGrid+0x14190 by (signed char)arg2 + ((signed char)arg3 << 6)
    (lhax, slwi 1) and subtracts the entry from self->0x11 (byte).
    All three args live in callee-saved r29/r30/r31 across the calls;
    the table pointer loads through the ha/l + addis 0x1 + 0x4190
@@ -27,7 +27,7 @@
 
 extern void fn_8003816C(void*, int, int);
 extern void fn_80050C90(void*);
-extern char lbl_802CA518[];
+extern char MapGrid[];
 
 struct Item80C8 {
     void* sub;              /* 0x0 */
@@ -53,7 +53,7 @@ void fn_800280C8(struct Item80C8* self, int arg2, int arg3) {
     if (self->f12 == 0) {
         x = (signed char)arg3;
         y = (signed char)arg2;
-        tbl = *(short**)(lbl_802CA518 + 0x14190);
+        tbl = *(short**)(MapGrid + 0x14190);
         idx = (x << 6) + y;
         self->f11 -= tbl[idx];
     }

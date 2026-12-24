@@ -1,7 +1,7 @@
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 void fn_80028864(void) {
-    unsigned char* p = lbl_802EF4C8;
+    unsigned char* p = BMapMenuState;
 
     p[0x13] = 0;
     p[0x16] = 0;

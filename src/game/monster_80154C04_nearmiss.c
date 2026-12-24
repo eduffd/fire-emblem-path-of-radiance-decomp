@@ -9,12 +9,12 @@ extern void Prim2DIncrementPrimCount(void);
 extern short lbl_80367BD8;
 extern short lbl_80367BD0;
 extern void* lbl_803680C8;
-extern unsigned char lbl_80330D18[];
+extern unsigned char MonsterTexObj[];
 
 void fn_8015B820(short a, short b, int c) {
     register short dy, dx;
 
-    GXInitTexObjFromEntry(lbl_803680C8, &lbl_80330D18, 0x76);
+    GXInitTexObjFromEntry(lbl_803680C8, &MonsterTexObj, 0x76);
     dx = (&lbl_80367BD8)[2] - lbl_80367BD8;
     dy = (&lbl_80367BD8)[3] - (&lbl_80367BD8)[1];
     if (dx == 0) {
@@ -24,7 +24,7 @@ void fn_8015B820(short a, short b, int c) {
         return;
     }
     Prim2DBeginStateSetup();
-    Prim2DSetTextureObject(&lbl_80330D18, c | 1);
+    Prim2DSetTextureObject(&MonsterTexObj, c | 1);
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(1);
     Prim2DSetQuadOffset(a, b, lbl_80367BD8, (&lbl_80367BD8)[1], dx, dy);
@@ -34,7 +34,7 @@ void fn_8015B820(short a, short b, int c) {
 void fn_8015B954(short a, short b, int c) {
     register short dy, dx;
 
-    GXInitTexObjFromEntry(lbl_803680C8, &lbl_80330D18, 0x75);
+    GXInitTexObjFromEntry(lbl_803680C8, &MonsterTexObj, 0x75);
     dx = (&lbl_80367BD0)[2] - lbl_80367BD0;
     dy = (&lbl_80367BD0)[3] - (&lbl_80367BD0)[1];
     if (dx == 0) {
@@ -44,7 +44,7 @@ void fn_8015B954(short a, short b, int c) {
         return;
     }
     Prim2DBeginStateSetup();
-    Prim2DSetTextureObject(&lbl_80330D18, c | 1);
+    Prim2DSetTextureObject(&MonsterTexObj, c | 1);
     Prim2DEndStateSetup();
     Prim2DAddPrimitive(1);
     Prim2DSetQuadOffset(a, b, lbl_80367BD0, (&lbl_80367BD0)[1], dx, dy);

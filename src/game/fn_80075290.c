@@ -8,7 +8,7 @@ typedef void (*VCall)(void*);
 extern void* GetItemSlotByIndex(char* arg0, int arg1);
 extern void fn_8008D510(void* arg0, int arg1, short arg2, short arg3);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 static inline void call4c(register void* obj) {
     register VCall method;
@@ -21,7 +21,7 @@ void fn_80075290(void* arg0, void* arg1, void* arg2) {
 
     call4c(arg0);
     flag = *(unsigned char*)((char*)arg2 + 0x39);
-    fn_8008D510(GetItemSlotByIndex(*(void**)(lbl_802EF4C8 + 4), *(unsigned char*)((char*)arg2 + 0x3a)),
+    fn_8008D510(GetItemSlotByIndex(*(void**)(BMapMenuState + 4), *(unsigned char*)((char*)arg2 + 0x3a)),
                 !flag,
                 *(short*)((char*)arg2 + 0x30),
                 *(short*)((char*)arg2 + 0x32));

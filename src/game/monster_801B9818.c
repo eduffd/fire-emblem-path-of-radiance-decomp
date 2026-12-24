@@ -86,12 +86,12 @@ extern unsigned char lbl_80297C08[];
 extern unsigned char lbl_80297E6C[];
 extern unsigned char lbl_80297E84[];
 extern unsigned char lbl_80297ED4[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char BMapState[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern char lbl_80368260;
@@ -226,9 +226,9 @@ asm void fn_801B9978(...) {
     beq LB9a78
     mr r3, r31
     bl fn_8017B908
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     mr r29, r3
-    addi r0, r4, lbl_80330D68@l
+    addi r0, r4, HelpWindowState@l
     mr r3, r0
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
@@ -248,13 +248,13 @@ asm void fn_801B9978(...) {
     lha r4, 0x1c(r1)
     lis r5, 0x4330
     lha r0, 0x1e(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r6, r4, 0x8000
     mr r4, r3
     stw r6, 0x24(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B2D0(r0)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     stw r5, 0x20(r1)
     lfd f0, 0x20(r1)
     stw r0, 0x2c(r1)
@@ -265,8 +265,8 @@ asm void fn_801B9978(...) {
     bl fn_80167190
     b LB9a78
     LB9a6c:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     LB9a78:
     stw r29, 0x3c(r30)
@@ -289,14 +289,14 @@ asm void fn_801B9978(...) {
     beq LB9b08
     cmplwi r29, 0x0
     beq LB9b08
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB9b08
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lbz r0, 0x18(r29)
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     lis r3, lbl_8027C698@ha
     addi r3, r3, lbl_8027C698@l
     stb r0, 0x14(r4)
@@ -309,8 +309,8 @@ asm void fn_801B9978(...) {
     LB9b08:
     rlwinm. r0, r27, 0, 20, 20
     beq LB9bbc
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB9bbc
@@ -329,13 +329,13 @@ asm void fn_801B9978(...) {
     lha r4, 0x18(r1)
     lis r6, 0x4330
     lha r0, 0x1a(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r4, r4, 0x8000
     mr r5, r3
     stw r4, 0x2c(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B2D0(r0)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     stw r6, 0x28(r1)
     mr r4, r28
     lfd f0, 0x28(r1)
@@ -345,9 +345,9 @@ asm void fn_801B9978(...) {
     lfd f0, 0x20(r1)
     fsubs f2, f0, f2
     bl fn_8016758C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -355,20 +355,20 @@ asm void fn_801B9978(...) {
     LB9bbc:
     andi. r0, r27, 0xa00
     beq LB9be8
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LB9be8
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b LB9c7c
     LB9be8:
     rlwinm. r0, r27, 0, 22, 22
     beq LB9c7c
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LB9c7c
@@ -719,9 +719,9 @@ asm void fn_801BA0C4(...) {
     li r6, 0x0
     sth r7, 0xe(r1)
     bl CreateBasesWindowSlideProcMode2
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lwz r3, 0x60(r31)
-    lwz r30, lbl_802EF4C8@l(r4)
+    lwz r30, BMapMenuState@l(r4)
     bl fn_8017BD58
     cmplwi r3, 0x5
     blt LBa144
@@ -807,8 +807,8 @@ asm void fn_801BA200(...) {
     stfs f0, 0x30(r3)
     mr r3, r29
     bl FindWorkValue
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lbz r3, 0x14(r3)
     bl fn_80019DF0
     mr r0, r3
@@ -817,9 +817,9 @@ asm void fn_801BA200(...) {
     mr r5, r29
     mr r4, r30
     bl fn_8017AA48
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     mr r3, r30
-    lwz r30, lbl_802EF4C8@l(r4)
+    lwz r30, BMapMenuState@l(r4)
     bl fn_80105710
     mr. r31, r3
     beq LBa3cc
@@ -836,8 +836,8 @@ asm void fn_801BA200(...) {
     bl fn_800949A4
     b LBa3cc
     LBa2c8:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq LBa318
@@ -873,9 +873,9 @@ asm void fn_801BA200(...) {
     clrlwi. r3, r29, 24
     beq LBa368
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r30, r0, r4
     b LBa36c
     LBa368:
@@ -926,8 +926,8 @@ asm void fn_801BA3E8(...) {
     stw r31, 0x1c(r1)
     mr r31, r3
     bl FindWorkValue
-    lis r4, lbl_802EF4C8@ha
-    addi r4, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    addi r4, r4, BMapMenuState@l
     lbz r0, 0x8(r4)
     mr r4, r3
     cmpwi r0, 0x81
@@ -1027,8 +1027,8 @@ asm void fn_801BA47C(...) {
     mtctr r12
     bctrl
     LBa57c:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lbz r3, 0x14(r3)
     bl fn_80019DF0
     li r4, 0x108
@@ -1140,7 +1140,7 @@ asm void fn_801BA71C(...) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x64(r1)
     stw r31, 0x5c(r1)
     mr r31, r3
@@ -1148,7 +1148,7 @@ asm void fn_801BA71C(...) {
     stw r29, 0x54(r1)
     stw r28, 0x50(r1)
     lwz r3, 0x68(r3)
-    lwz r30, lbl_802EF4C8@l(r4)
+    lwz r30, BMapMenuState@l(r4)
     bl fn_801362C8
     mr r0, r3
     mr r3, r31
@@ -1160,9 +1160,9 @@ asm void fn_801BA71C(...) {
     beq LBa818
     lwz r3, 0x68(r31)
     bl fn_801362C8
-    lis r4, lbl_80330D68@ha
+    lis r4, HelpWindowState@ha
     mr r29, r3
-    addi r0, r4, lbl_80330D68@l
+    addi r0, r4, HelpWindowState@l
     mr r3, r0
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
@@ -1182,13 +1182,13 @@ asm void fn_801BA71C(...) {
     lha r4, 0x38(r1)
     lis r5, 0x4330
     lha r0, 0x3a(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r6, r4, 0x8000
     mr r4, r3
     stw r6, 0x44(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B2D0(r0)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     stw r5, 0x40(r1)
     lfd f0, 0x40(r1)
     stw r0, 0x4c(r1)
@@ -1199,8 +1199,8 @@ asm void fn_801BA71C(...) {
     bl fn_80167190
     b LBa818
     LBa80c:
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     LBa818:
     lwz r4, lbl_80367110(r0)
@@ -1224,8 +1224,8 @@ asm void fn_801BA71C(...) {
     beq LBaa08
     cmplwi r29, 0x0
     beq LBaa08
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LBaa08
@@ -1300,9 +1300,9 @@ asm void fn_801BA71C(...) {
     bl fn_80176888
     b LBac20
     LBa990:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lbz r4, 0x18(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     li r0, 0x260
     stb r4, 0x14(r3)
     mr r3, r31
@@ -1333,8 +1333,8 @@ asm void fn_801BA71C(...) {
     LBaa08:
     rlwinm. r0, r28, 0, 20, 20
     beq LBaabc
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LBaabc
@@ -1353,13 +1353,13 @@ asm void fn_801BA71C(...) {
     lha r4, 0x2c(r1)
     lis r6, 0x4330
     lha r0, 0x2e(r1)
-    lis r7, lbl_80330D68@ha
+    lis r7, HelpWindowState@ha
     xoris r4, r4, 0x8000
     mr r5, r3
     stw r4, 0x4c(r1)
     xoris r0, r0, 0x8000
     lfd f2, lbl_8036B2D0(r0)
-    addi r3, r7, lbl_80330D68@l
+    addi r3, r7, HelpWindowState@l
     stw r6, 0x48(r1)
     mr r4, r31
     lfd f0, 0x48(r1)
@@ -1369,9 +1369,9 @@ asm void fn_801BA71C(...) {
     lfd f0, 0x40(r1)
     fsubs f2, f0, f2
     bl fn_8016758C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -1379,20 +1379,20 @@ asm void fn_801BA71C(...) {
     LBaabc:
     andi. r0, r28, 0xa00
     beq LBaae8
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq LBaae8
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b LBac20
     LBaae8:
     rlwinm. r0, r28, 0, 22, 22
     beq LBac20
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne LBac20
@@ -1626,9 +1626,9 @@ asm void fn_801BADB0(...) {
     sth r0, 0x16(r1)
     bl fn_801402A0
     LBae4c:
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     li r3, 0xd0
-    lwz r31, lbl_802EF4C8@l(r4)
+    lwz r31, BMapMenuState@l(r4)
     bl HeapAlloc
     mr. r0, r3
     beq LBae7c
@@ -2069,9 +2069,9 @@ asm void fn_801BB400(...) {
     beq LBb558
     cmplwi r31, 0x0
     beq LBb558
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     mr r4, r31
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     bl fn_8002833C
     lfs f0, lbl_8036B2E4(r0)
     li r0, 0x260
@@ -2671,9 +2671,9 @@ asm void fn_801BBDA0(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x24(r1)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     li r4, -0x1000
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
@@ -2756,9 +2756,9 @@ asm void fn_801BBDA0(...) {
     lwz r3, 0x48(r30)
     mr r4, r31
     bl fn_8013AD70
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lis r3, fn_801BC71C@ha
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     lwz r5, 0x48(r30)
     lbz r6, 0x15(r4)
     addi r4, r3, fn_801BC71C@l
@@ -3311,9 +3311,9 @@ asm void fn_801BC71C(...) {
     li r3, 0x0
     b LBc770
     LBc744:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r3, r31
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     li r4, 0x1
     lwz r31, 0x1c(r5)
     bl fn_8017D604
@@ -3456,8 +3456,8 @@ asm void fn_801BC924(...) {
     stw r0, 0x44(r1)
     stmw r26, 0x28(r1)
     mr r26, r3
-    lis r3, lbl_802EF4C8@ha
-    addi r4, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5c
     lwz r29, 0x4c(r26)
     lwz r28, 0x54(r26)

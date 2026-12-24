@@ -1,5 +1,5 @@
 /* fn_80177CB4.c - head carve of game/monster_80177CB4.s: fn_80177CB4
-   (.text 0x80177CB4-0x80177D50, 0x9C). work = *(char**)lbl_802EF4C8;
+   (.text 0x80177CB4-0x80177D50, 0x9C). work = *(char**)BMapMenuState;
    the HasSkill(work+0x1bc, 8) byte gates the two flag computations:
    branch-A flag = fn_80037C20(work) != 0, branch-B flag =
    fn_80037D54(work) != 0 || fn_80037C20(work) != 0 (li r31,0 hoisted
@@ -17,11 +17,11 @@
 extern int HasSkill(void*, int);
 extern void* fn_80037C20(char*);
 extern void* fn_80037D54(char*);
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 unsigned char fn_80177CB4(void) {
     int flag;
-    char* work = *(char**)lbl_802EF4C8;
+    char* work = *(char**)BMapMenuState;
 
     if ((unsigned char)HasSkill(work + 0x1bc, 8) != 0) {
         flag = fn_80037C20(work) != 0;

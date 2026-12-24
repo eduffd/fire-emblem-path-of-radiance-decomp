@@ -2,7 +2,7 @@
    game/monster_80128630.s: an entry-gated result pass - test a 3-bit
    field of the 0x1a4 byte, pull two 16-bit values out of fn_801025BC,
    and hand them (sign-extended to bytes) to fn_800FB96C, which records
-   them in lbl_802EF4C8 and raises lbl_8032B3C0[0x21c], the byte this
+   them in BMapMenuState and raises lbl_8032B3C0[0x21c], the byte this
    function returns. Codegen facts (measured, probe128718, 9 shapes):
    - The gate is a bitfield test: mwcc extracts a 3-bit field at bit
      offset 2 as rlwinm. r0,r0,27,29,31 (rotate-to-top). mwcc allocates

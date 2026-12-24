@@ -19,7 +19,7 @@ extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
 extern unsigned char lbl_802859E0[];
 extern unsigned char lbl_80285A00[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern int lbl_80369080;
 extern float lbl_80369084;
 extern float lbl_8036908C;
@@ -159,7 +159,7 @@ asm void fn_80052CA8(...) {
     L52D18:
     lbz r0, 0x19e(r5)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r6, 0x19f(r5)
     extsb r0, r0
     stw r4, 0x38(r1)
@@ -170,7 +170,7 @@ asm void fn_80052CA8(...) {
     xoris r0, r0, 0x8000
     lfs f3, lbl_80369098(r0)
     lfd f0, 0x38(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stw r0, 0x44(r1)
     fsubs f1, f0, f4
     stw r4, 0x40(r1)
@@ -413,14 +413,14 @@ asm void fn_8005306C(...) {
     beq L53130
     lbz r0, 0x19e(r5)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r4, 0x20(r1)
     extsb r0, r0
     lfd f4, lbl_80369088+8(r0)
     xoris r0, r0, 0x8000
     lfs f3, lbl_80369098(r0)
     stw r0, 0x24(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfd f0, 0x20(r1)
     stw r0, 0x34(r1)
     fsubs f0, f0, f4
@@ -450,14 +450,14 @@ asm void fn_8005306C(...) {
     beq L531C0
     lbz r0, 0x19e(r29)
     lis r4, 0x4330
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stw r4, 0x38(r1)
     extsb r0, r0
     lfd f4, lbl_80369088+8(r0)
     xoris r0, r0, 0x8000
     lfs f3, lbl_80369098(r0)
     stw r0, 0x3c(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfd f0, 0x38(r1)
     stw r0, 0x2c(r1)
     fsubs f0, f0, f4

@@ -1,11 +1,11 @@
 /* fn_801A0B20 (284B, .text 0x801A0B20-0x801A0C3C) carved from
    game/monster_801A0A10.s (the mid-range slice residual). Twin of
    fn_801A0A10 (that one stages returns in r4): the
-   lbl_802B14E4[(arg0&0xFF)-1] self-lookup behind the 0x188 guard,
+   UnitTable[(arg0&0xFF)-1] self-lookup behind the 0x188 guard,
    ForEachProcInstanceByDescriptor(lbl_80296FE0, fn_801A0C3C, entry), then the
    short-circuit (lbl_80367110 & 1) || arg2 < 0 test: true ->
    fn_8004FE98(entry, arg1) + fn_8004BF24(entry), return 0
-   directly in r3; false -> the fn_80127C48/fn_800C0658 lazy init
+   directly in r3; false -> the fn_80127C48/GetEventProcInstance lazy init
    under FindProcInstance(lbl_80296FA8), CreateProcChild(lbl_80296FE0, p)
    and the 0x54/0x60/0x64 word stores (entry, arg1, arg2),
    return 1. */
@@ -27,7 +27,7 @@ typedef struct Entry {
     unsigned int field188;
     unsigned char pad2[0x280 - 0x18C];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 
 static inline unsigned char* initp(void) {
     unsigned int q = (unsigned int)fn_80127C48();
@@ -45,7 +45,7 @@ int fn_801A0B20(int arg0, int arg1, int arg2) {
     void* result;
 
     idx = (unsigned char)arg0;
-    entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+    entry = idx != 0 ? &UnitTable[idx - 1] : 0;
     if (entry == 0 || entry->field188 == 0) {
         return 0;
     }

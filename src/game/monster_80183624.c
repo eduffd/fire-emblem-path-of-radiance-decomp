@@ -4,17 +4,17 @@ extern void fn_80091A1C(...);
 extern void fn_8014C5A8(...);
 extern void GetPaletteColor(...);
 
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern char lbl_803681F0;
 
 asm void fn_80183624(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x24(r1)
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     mr r30, r3
@@ -70,8 +70,8 @@ asm void fn_801836D4(...) {
     lwz r12, 0x54(r12)
     mtctr r12
     bctrl
-    lis r4, lbl_802EF4C8@ha
-    addi r4, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    addi r4, r4, BMapMenuState@l
     stb r3, 0x14(r4)
     mr r3, r31
     lwz r12, 0x0(r31)

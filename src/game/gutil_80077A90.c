@@ -1,15 +1,15 @@
 
 extern void fn_8002B520(...);
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 
 asm void fn_80077A90(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0x16(r3)
     rlwinm. r0, r0, 0, 29, 29
     beq L77AB8

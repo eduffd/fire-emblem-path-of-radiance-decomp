@@ -6,13 +6,13 @@ extern unsigned char fn_80018A08(int);
 extern void fn_80091A1C(void*);
 extern void Prim2DBeginStateSetup(void);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_80311F8C[];
 extern char lbl_8026C0B8[];
 extern char lbl_80288AA8[];
 
 int fn_80078D48(void* arg0, void* arg1) {
-    lbl_802EF4C8[8] = 0xd;
+    BMapMenuState[8] = 0xd;
     BuildMenuItems(lbl_80311F8C, arg1, 0);
     return 4;
 }
@@ -26,7 +26,7 @@ void fn_80078DB4(void) {
 }
 
 int fn_80078DE0(void) {
-    lbl_802EF4C8[8] = 1;
+    BMapMenuState[8] = 1;
     return 5;
 }
 

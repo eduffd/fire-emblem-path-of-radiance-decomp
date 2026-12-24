@@ -48,7 +48,7 @@ extern unsigned char lbl_802982F0[];
 extern unsigned char lbl_8029832C[];
 extern unsigned char lbl_80298368[];
 extern unsigned char lbl_802983A4[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80331FB8[];
 extern short lbl_80366E98;
 extern short lbl_80366E9A;
@@ -1416,9 +1416,9 @@ asm void fn_801C9170(...) {
     addi r3, r3, lbl_80331FB8@l
     lbz r6, lbl_80366E9C(r0)
     bl fn_801E3560
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lbz r6, lbl_80366E9C(r0)
-    addi r5, r3, lbl_80330708@l
+    addi r5, r3, BMapState@l
     lbz r4, lbl_803682B1(r0)
     lbz r0, lbl_803682B0(r0)
     lis r3, lbl_8027D740@ha
@@ -1435,9 +1435,9 @@ asm void fn_801C9170(...) {
     LC93F8:
     rlwinm. r0, r31, 0, 22, 22
     beq LC9444
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r3, lbl_8027D740@ha
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     li r0, 0x1
     lbz r7, 0xa2(r4)
     addi r3, r3, lbl_8027D740@l

@@ -14,7 +14,7 @@
      takes r3, second takes r0 (statement order v4, v0, dy, dx gives DOL's 0xc->r0, 0x8->r3).
    - v4/v0 must be plain `l = *(int*)((char*)arg1 + N);` statements; spelling f[4] as an
      operand inside dx's tree (CSE) colors its web LAST (r27) and breaks the pool.
-   - Prim2DSetStateTransform/fn_800077D8/fn_80007858 take float params; the int args convert via the
+   - Prim2DSetStateTransform/fn_800077D8/Prim2DSetPosition take float params; the int args convert via the
      signed dance ending in fsubs (double-typed params emit fsub and mismatch).
    - fn_8000727C is a 1-arg float call (r3 inherits); GetStringData's return feeds
      Prim2DSetText directly (mr r3, r31; bl; bl).

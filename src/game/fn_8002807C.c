@@ -3,12 +3,12 @@
    self->0xC) with the bytes zero-extended (lbz, no extsb - unsigned
    char reads); the sub pointer reloads after the call (global-reads-
    cannot-CSE-across-calls); then fn_80050C90(sub) and fn_8002297C
-   over the lbl_802CA518 global. */
+   over the MapGrid global. */
 
 extern void fn_8003816C(void*, int, int);
 extern void fn_80050C90(void*);
 extern void fn_8002297C(void*);
-extern char lbl_802CA518[];
+extern char MapGrid[];
 
 struct Item807C {
     void* sub;              /* 0x00 */
@@ -20,5 +20,5 @@ struct Item807C {
 void fn_8002807C(struct Item807C* self) {
     fn_8003816C(self->sub, self->fB, self->fC);
     fn_80050C90(self->sub);
-    fn_8002297C(lbl_802CA518);
+    fn_8002297C(MapGrid);
 }

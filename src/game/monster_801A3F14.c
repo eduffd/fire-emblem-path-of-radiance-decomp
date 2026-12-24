@@ -9,7 +9,7 @@ extern void fn_80038128(...);
 extern void HasSkill(...);
 
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 asm void fn_801A3F14(...) {
     nofralloc
@@ -59,11 +59,11 @@ asm void fn_801A3F14(...) {
     b LA4418
     LA3FB4:
     lis r4, 0x100
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r28, r1, 0x14
     li r26, 0x0
     addi r25, r4, 0xdc
-    addi r24, r3, lbl_802CA518@l
+    addi r24, r3, MapGrid@l
     LA3FCC:
     lwz r3, 0x0(r28)
     lwz r0, 0x1a0(r3)
@@ -175,9 +175,9 @@ asm void fn_801A3F14(...) {
     li r3, 0x0
     b LA4418
     LA4144:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r26, r1, 0x14
-    addi r29, r3, lbl_802CA518@l
+    addi r29, r3, MapGrid@l
     li r25, 0x0
     lis r3, 0x100
     mr r27, r26

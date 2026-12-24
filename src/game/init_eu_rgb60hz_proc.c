@@ -6,7 +6,7 @@
    lazily register the window singleton fn_8006EEFC(&lbl_80368448,
    tpl) while the global is still zero (cmplwi = unsigned int decl,
    the row-2040 law), store fn_8003FCCC(videomode) into the 0x30
-   field, and hand the object to fn_8000C188. Two levers land the DOL
+   field, and hand the object to ProcClearCallback. Two levers land the DOL
    shape (qwen1ad): (1) the nocse tier [-opt level=4,peep,schedule,
    nocse] defeats the address-CSE cascade - the DOL rematerializes
    lbl_802820B8+0x53/+0x68 at every site (r31-only, 16B frame) while

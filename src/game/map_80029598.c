@@ -1,13 +1,13 @@
 /* game/map_80029598.c: .text 0x80029598-0x80029730 (0x198, 1 fn fn_80029598).
    Map-state classifier: with no work object, scans the 0x9f-entry
-   lbl_802B14E4 table for an active entry and writes state 2/1; with one,
+   UnitTable table for an active entry and writes state 2/1; with one,
    writes the state byte from its type/bits switch. */
 
 extern void* fn_800AA794(void);
 extern void BuildPhaseForceMask(int a, unsigned char* b);
 
-extern char lbl_802B14E4[];
-extern char lbl_80330708[];
+extern char UnitTable[];
+extern char BMapState[];
 
 void fn_80029598(void) {
     char* w;
@@ -21,7 +21,7 @@ void fn_80029598(void) {
         BuildPhaseForceMask(1, buf);
         for (j = 1; j <= 0x9f; j++) {
             char* e = ((unsigned char)j != 0)
-                          ? (char*)lbl_802B14E4 + ((unsigned char)j - 1) * 0x280
+                          ? (char*)UnitTable + ((unsigned char)j - 1) * 0x280
                           : 0;
             if (*(unsigned int*)(e + 0x188) != 0 &&
                 buf[*(unsigned char*)(*(char**)(e + 0x190) + 8)] != 0 &&
@@ -31,32 +31,32 @@ void fn_80029598(void) {
             }
         }
         if (found != 0) {
-            lbl_80330708[0x51d] = 2;
+            BMapState[0x51d] = 2;
         } else {
-            lbl_80330708[0x51d] = 1;
+            BMapState[0x51d] = 1;
         }
     } else {
         bits = *(int*)(w + 0x1a0);
         if ((bits & 1) != 0) {
-            lbl_80330708[0x51d] = 4;
+            BMapState[0x51d] = 4;
             return;
         }
         switch (*(unsigned char*)(*(char**)(w + 0x190) + 8)) {
         case 0:
-            lbl_80330708[0x51d] = 3;
+            BMapState[0x51d] = 3;
             break;
         case 1:
             if ((bits & 0x800) != 0) {
-                lbl_80330708[0x51d] = 6;
+                BMapState[0x51d] = 6;
             } else {
-                lbl_80330708[0x51d] = 5;
+                BMapState[0x51d] = 5;
             }
             break;
         case 2:
-            lbl_80330708[0x51d] = 8;
+            BMapState[0x51d] = 8;
             break;
         case 3:
-            lbl_80330708[0x51d] = 7;
+            BMapState[0x51d] = 7;
             break;
         }
     }

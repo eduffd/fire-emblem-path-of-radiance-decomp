@@ -14,8 +14,8 @@ extern void fn_801EAA2C(...);
 extern void fn_8022C260(...);
 
 extern unsigned char lbl_8027EB78[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_80330708[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80332020[];
 extern short lbl_803682FC;
 extern short lbl_80368304;
@@ -35,12 +35,12 @@ asm void fn_801E9D68(...) {
     stwu r1, -0x20(r1)
     mflr r0
     lis r3, lbl_8027EB78@ha
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x24(r1)
     addi r3, r3, lbl_8027EB78@l
     addi r3, r3, 0x24c
     stmw r27, 0xc(r1)
-    addi r31, r4, lbl_80330708@l
+    addi r31, r4, BMapState@l
     lwz r27, 0x84(r31)
     lwz r28, 0x88(r31)
     lwz r29, 0x8c(r31)
@@ -62,8 +62,8 @@ asm void fn_801E9D68(...) {
     addi r3, r3, 0x26c
     bl fn_80013A90
     bl fn_800138F4
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     lwz r0, 0x84(r31)
     lwz r4, 0x88(r31)

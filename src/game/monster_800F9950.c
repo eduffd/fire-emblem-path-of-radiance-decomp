@@ -14,7 +14,7 @@ extern void fn_801025BC(...);
 extern void HasSkill(...);
 extern void fn_80129104(...);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8032B3C0[];
 extern int lbl_803678F4;
 extern int lbl_803678F8;
@@ -269,9 +269,9 @@ asm void fn_800F9C14(...) {
     lbz r0, 0x21c(r3)
     cmplwi r0, 0x0
     beq Lf9d34
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lha r5, 0x12(r1)
-    addi r8, r3, lbl_802EF4C8@l
+    addi r8, r3, BMapMenuState@l
     lbz r4, 0xd(r8)
     extsb r0, r4
     cmpw r5, r0

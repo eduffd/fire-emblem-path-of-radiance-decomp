@@ -36,8 +36,8 @@ extern unsigned char lbl_80291E48[];
 extern unsigned char lbl_80291EAC[];
 extern unsigned char lbl_80292090[];
 extern unsigned char lbl_802920E0[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char BMapMenuState[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036A6B8;
@@ -111,8 +111,8 @@ asm void fn_8013C3B4(...) {
     extsb r0, r0
     cmpw r3, r0
     beq L3c558
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L3c558
@@ -159,9 +159,9 @@ asm void fn_8013C3B4(...) {
     mr. r4, r3
     beq L3c558
     fmr f1, f31
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     fmr f2, f30
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl fn_80167190
     L3c558:
     lbz r0, 0x62(r31)
@@ -726,9 +726,9 @@ asm void fn_8013CCA0(...) {
 
 asm void fn_8013CD7C(...) {
     nofralloc
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x80
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stb r0, 0x8(r3)
     blr
 }
@@ -758,11 +758,11 @@ asm void fn_8013CDCC(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     lis r3, lbl_80276908@ha
     stw r0, 0x14(r1)
     addi r3, r3, lbl_80276908@l
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     li r0, 0x80
     stb r0, 0x8(r4)
     addi r3, r3, 0x73
@@ -802,9 +802,9 @@ asm void fn_8013CE10(...) {
 
 asm void fn_8013CE64(...) {
     nofralloc
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x81
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5
     stb r0, 0x8(r4)
     blr

@@ -90,8 +90,8 @@ extern unsigned char lbl_8029B2F4[];
 extern unsigned char lbl_8029B32C[];
 extern unsigned char lbl_8029B378[];
 extern unsigned char lbl_8029B394[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036BA00;
@@ -156,10 +156,10 @@ asm void fn_801F897C(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x1f
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     bl fn_8014D2B0
     bl fn_8002D548
     lwz r0, 0x14(r1)
@@ -262,9 +262,9 @@ asm void fn_801F8A98(...) {
     clrlwi. r3, r30, 24
     beq L801F8B00
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r28, r0, r4
     b L801F8B04
     L801F8B00:
@@ -1590,9 +1590,9 @@ asm void fn_801F9E00(...) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x64(r1)
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     li r0, 0x0
     li r4, 0xff
     stmw r25, 0x44(r1)

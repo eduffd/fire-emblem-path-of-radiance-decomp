@@ -3,7 +3,7 @@
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void fn_8013AD70(unsigned int arg0, void* arg1);
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 void fn_8017FC00(void* arg0)
 {
@@ -11,6 +11,6 @@ void fn_8017FC00(void* arg0)
     char* base;
 
     work = FindWorkValue(arg0, 0x81, 0);
-    base = (char*)lbl_80330708;
+    base = (char*)BMapState;
     fn_8013AD70(work, *(void**)(base + 0xb0));
 }

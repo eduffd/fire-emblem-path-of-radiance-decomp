@@ -1,7 +1,7 @@
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern void ProcJumpToLabel(...);
 extern void fn_80094ABC(...);
 extern void fn_800C3C1C(...);
@@ -100,8 +100,8 @@ asm void fn_801AF2E0(...) {
     stw r30, 0x18(r1)
     mr r30, r3
     bl FindWorkValue
-    lis r4, lbl_802EF4C8@ha
-    addi r4, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    addi r4, r4, BMapMenuState@l
     lbz r0, 0x8(r4)
     mr r4, r3
     cmpwi r0, 0x81
@@ -122,8 +122,8 @@ asm void fn_801AF2E0(...) {
     bl fn_80094ABC
     b LAF378
     LAF354:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     beq LAF378
@@ -132,9 +132,9 @@ asm void fn_801AF2E0(...) {
     addi r3, r3, lbl_803200AC@l
     bl fn_800C3C1C
     LAF378:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r0, 0x1
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stb r0, 0x51(r3)
     b LAF3F4
     LAF38C:

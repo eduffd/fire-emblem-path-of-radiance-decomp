@@ -3,19 +3,19 @@
  * game/item_800285EC.s (relink-proven). FIED-12A lane, wave w12a-g800285ec.
  *
  * Decode (confident): guard byte lbl_80367707 == 0 gates the body; loads
- * the u32 at lbl_80330EAC+0xcac; bit31 set -> fn_80098A9C(), else stores
+ * the u32 at BattleAnimState+0xcac; bit31 set -> fn_80098A9C(), else stores
  * v|0x10000000 back to the same slot and calls fn_800D5818(). No args, no
- * return value. lbl_80330EAC is full-address materialized (lis/addi pair),
+ * return value. BattleAnimState is full-address materialized (lis/addi pair),
  * NOT r13-sda21 like the guard byte.
  *
  * Best shape (this file, the if/else mask form):
  *   void fn_800285EC(void) {
  *       if (lbl_80367707 == 0) {
- *           int v = *(int*)(lbl_80330EAC + 0xcac);
+ *           int v = *(int*)(BattleAnimState + 0xcac);
  *           if (v & 0x80000000) {
  *               fn_80098A9C();
  *           } else {
- *               *(int*)(lbl_80330EAC + 0xcac) = v | 0x10000000;
+ *               *(int*)(BattleAnimState + 0xcac) = v | 0x10000000;
  *               fn_800D5818();
  *           }
  *       }
@@ -38,14 +38,14 @@
  *      cmpwi r0,0 + bge where the DOL has clrrwi. + beq);
  *   v2 mask test, int v (the banked shape above);
  *   v3 mask test, unsigned int v — identical 4 diffs;
- *   v4 pointer-var base (int* p = (int*)(lbl_80330EAC + 0xcac)) — the
+ *   v4 pointer-var base (int* p = (int*)(BattleAnimState + 0xcac)) — the
  *      materialization still folds into r3;
  *   v5 |= compound store form (slot |= 0x10000000) — identical;
  *   v6 early return with the decl mid-block — mwcc -lang=c C89 declaration
  *      placement rejects it (syntax error, no object);
  *   v7 early return, C89-legal top declarations — identical 4 diffs;
  *   v8 swapped if/else arms — identical;
- *   v9 extern int lbl_80330EAC[] + index 811 (0xcac/4), the row-152
+ *   v9 extern int BattleAnimState[] + index 811 (0xcac/4), the row-152
  *      declaration-type lever — identical 4 diffs; declared type is inert
  *      for this allocation.
  *
@@ -74,17 +74,17 @@
  * standalone mwcc harness, listings reproduced in the diff above).
  */
 extern unsigned char lbl_80367707;
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern void fn_80098A9C(void);
 extern void fn_800D5818(void);
 
 void fn_800285EC(void) {
     if (lbl_80367707 == 0) {
-        int v = *(int*)(lbl_80330EAC + 0xcac);
+        int v = *(int*)(BattleAnimState + 0xcac);
         if (v & 0x80000000) {
             fn_80098A9C();
         } else {
-            *(int*)(lbl_80330EAC + 0xcac) = v | 0x10000000;
+            *(int*)(BattleAnimState + 0xcac) = v | 0x10000000;
             fn_800D5818();
         }
     }

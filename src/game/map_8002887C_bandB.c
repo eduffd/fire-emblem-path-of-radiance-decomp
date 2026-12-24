@@ -17,7 +17,7 @@ typedef struct SWork {
 
 extern void fn_800AA4F8(SWork* work);
 extern void fn_800F0C30(unsigned char a, unsigned char b, signed char c);
-extern unsigned char lbl_802EF4C8[0x20];
+extern unsigned char BMapMenuState[0x20];
 extern void fn_8018DC18(void);
 extern void DestroyProcInstance(unsigned long arg);
 extern void ProcJumpToLabel(unsigned long a, unsigned long b);
@@ -25,7 +25,7 @@ extern unsigned char fn_800281F4(void* arg);
 extern void fn_800281D8(void* arg);
 
 void fn_80028B4C(unsigned long arg) {
-    if (lbl_802EF4C8[8] == 0x35) {
+    if (BMapMenuState[8] == 0x35) {
         fn_8018DC18();
         DestroyProcInstance(arg);
     }
@@ -34,11 +34,11 @@ void fn_80028B4C(unsigned long arg) {
 void fn_80028B94(unsigned long arg) {
     SWork* work;
 
-    switch (lbl_802EF4C8[8]) {
+    switch (BMapMenuState[8]) {
     case 7:
-        work = *(SWork**)lbl_802EF4C8;
+        work = *(SWork**)BMapMenuState;
         if (work->field190->field8 != 0) {
-            lbl_802EF4C8[8] = 1;
+            BMapMenuState[8] = 1;
             goto rest;
         }
         /* fall through */
@@ -50,12 +50,12 @@ void fn_80028B94(unsigned long arg) {
         break;
     default:
     rest:
-        if (fn_800281F4(lbl_802EF4C8) != 0) {
-            fn_800281D8(lbl_802EF4C8);
-            work = *(SWork**)lbl_802EF4C8;
+        if (fn_800281F4(BMapMenuState) != 0) {
+            fn_800281D8(BMapMenuState);
+            work = *(SWork**)BMapMenuState;
             fn_800AA4F8(work);
             fn_800F0C30(work->field19E, work->field19F,
-                        (signed char)lbl_802EF4C8[0x11]);
+                        (signed char)BMapMenuState[0x11]);
             ProcJumpToLabel(arg, 3);
         }
         break;

@@ -6,7 +6,7 @@ extern void fn_80176888(...);
 extern void fn_8017BC94(...);
 extern unsigned char lbl_8027C698[];
 extern unsigned char lbl_80297C14[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern double lbl_8036B2D0;
 
 asm void fn_801BE808(...) {
@@ -66,9 +66,9 @@ asm void fn_801BE854(...) {
     li r3, 0x0
     b LBE8E0
     LBE8CC:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x83
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5
     stb r0, 0x8(r4)
     LBE8E0:

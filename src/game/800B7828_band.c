@@ -13,7 +13,7 @@ extern void fn_8014571C(void);
 extern void StartSoundEffect(void* arg0, int arg1);
 
 extern unsigned int lbl_80367110;
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_8028D22C[];
 
 int fn_800B7828(int arg0) {
@@ -38,20 +38,20 @@ void fn_800B7890(void* arg0) {
 }
 
 unsigned char fn_800B78D4(void) {
-    return lbl_80330708[0xA6] == 2;
+    return BMapState[0xA6] == 2;
 }
 
 unsigned char fn_800B78F0(void) {
-    return lbl_80330708[0xA6] == 1;
+    return BMapState[0xA6] == 1;
 }
 
 unsigned char fn_800B790C(void) {
-    int x = lbl_80330708[0xA6];
+    int x = BMapState[0xA6];
     return x == 0 || x == 3;
 }
 
 unsigned char fn_800B7938(void) {
-    return lbl_80330708[0xA6];
+    return BMapState[0xA6];
 }
 
 int fn_800B7948(void) {

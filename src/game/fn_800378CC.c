@@ -21,9 +21,9 @@ extern int fn_80019E04(unsigned int);
 extern int fn_80091DE0(Entry *arg0, int arg1);
 extern int fn_800C388C(void *arg0, unsigned int arg1);
 extern void BuildPhaseForceMask(int, void *);
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned int lbl_803200AC[];
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 
 Raw5 fn_800378CC(char *arg0) {
     Raw5 raw;
@@ -36,7 +36,7 @@ void fn_80037904(char *arg0, int arg1) {
     char *q;
 
     if (arg1 < 0) {
-        arg1 = fn_801660A8(lbl_80330708 + 0x3c0);
+        arg1 = fn_801660A8(BMapState + 0x3c0);
     }
     q = *(char **)(arg0 + 0x188);
     fn_801660C4(arg1, *(unsigned short *)(q + 0x58), *(unsigned short *)(arg0 + 0x228),
@@ -63,7 +63,7 @@ int fn_80037960(char *arg0, unsigned int arg1) {
         BuildPhaseForceMask(4, buffer);
         for (i = 1; i <= 0x9f; i++) {
             unsigned char idx = i;
-            entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+            entry = idx != 0 ? &UnitTable[idx - 1] : 0;
             if (entry->field188 != 0) {
                 unsigned char *s = (unsigned char *)entry->field190;
                 if (buffer[s[8]] != 0) {

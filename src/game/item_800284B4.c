@@ -1,7 +1,7 @@
 
 extern void fn_80015648(...);
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800284B4(...) {
     nofralloc
@@ -27,8 +27,8 @@ asm void fn_800284B4(...) {
     b L85A4
     L84FC:
     lwz r4, 0x190(r29)
-    lis r3, lbl_80330708@ha
-    addi r31, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r31, r3, BMapState@l
     lbz r30, 0x8(r4)
     lbz r4, 0x11(r31)
     mr r3, r30
@@ -44,8 +44,8 @@ asm void fn_800284B4(...) {
     lbz r0, 0x11(r31)
     cmplwi r0, 0x2
     bne L8554
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x16(r3)
     cmplwi r0, 0x1
     beq L855C
@@ -58,8 +58,8 @@ asm void fn_800284B4(...) {
     lbz r0, 0x11(r31)
     cmplwi r0, 0x3
     bne L8584
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x17(r3)
     cmplwi r0, 0x1
     beq L858C

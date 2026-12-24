@@ -4,8 +4,8 @@ extern void HasSkill(...);
 extern void fn_8019C8A4(...);
 extern void fn_801A4714(...);
 extern void fn_801A75DC(...);
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BattleAnimState[];
 extern char lbl_80367289;
 
 asm void fn_800A65D4(...) {
@@ -41,25 +41,25 @@ asm void fn_800A6630(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
-    lis r5, lbl_80330EAC@ha
+    lis r4, BMapMenuState@ha
+    lis r5, BattleAnimState@ha
     stw r0, 0x14(r1)
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r5, lbl_80330EAC@l
+    addi r3, r5, BattleAnimState@l
     li r5, -0x1
     lwz r4, 0x0(r4)
     bl fn_801A75DC
-    lis r3, lbl_802EF4C8@ha
-    lis r5, lbl_80330EAC@ha
-    addi r4, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    lis r5, BattleAnimState@ha
+    addi r4, r3, BMapMenuState@l
     lbz r4, 0xa(r4)
-    addi r3, r5, lbl_80330EAC@l
+    addi r3, r5, BattleAnimState@l
     bl fn_801A4714
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     li r4, 0x4
-    addi r5, r3, lbl_80330EAC@l
+    addi r5, r3, BattleAnimState@l
     mr r3, r31
     lbz r0, 0x1a6(r5)
     rlwimi r0, r4, 2, 27, 29
@@ -96,8 +96,8 @@ asm void fn_800A66B4(...) {
     li r3, 0x0
     b LA6710
     LA66FC:
-    lis r3, lbl_802EF4C8@ha
-    addi r3, r3, lbl_802EF4C8@l
+    lis r3, BMapMenuState@ha
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     addi r3, r3, 0x1a4
     bl fn_801044E0

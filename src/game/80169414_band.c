@@ -4,7 +4,7 @@ extern struct S80330708 {
     unsigned char pad1[0xb0 - 0x56];
     void* fB0;
     unsigned char pad2[0x578 - 0xb4];
-} lbl_80330708;
+} BMapState;
 extern char lbl_80277BC0[];
 extern char lbl_80294060[0x4C];
 
@@ -23,7 +23,7 @@ extern void fn_8013FEE0(void);
 extern void fn_8000A3F8(void);
 
 void fn_80169414(void* arg) {
-    fn_8014C7C0(&lbl_80330708, 0);
+    fn_8014C7C0(&BMapState, 0);
     fn_801455B8(0);
     fn_80013A90(&lbl_80277BC0[0x85]);
     fn_800138F4();
@@ -31,11 +31,11 @@ void fn_80169414(void* arg) {
 }
 
 int fn_8016947C(void) {
-    return lbl_80330708.f55 != 0;
+    return BMapState.f55 != 0;
 }
 
 void fn_80169498(void) {
-    lbl_80330708.f55 = 1;
+    BMapState.f55 = 1;
 }
 
 void fn_801694AC(void* arg0, void* arg1) {
@@ -54,7 +54,7 @@ void fn_80169514(void) {
 }
 
 void fn_80169550(void* arg) {
-    lbl_80330708.fB0 = *(void**)((char*)arg + 0x30);
+    BMapState.fB0 = *(void**)((char*)arg + 0x30);
     fn_8012C964(arg);
 }
 

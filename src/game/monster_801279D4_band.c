@@ -2,9 +2,9 @@
 
 extern void fn_8014D55C(void*);
 
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 int fn_801279D4(void) {
-    fn_8014D55C(lbl_80330708);
+    fn_8014D55C(BMapState);
     return 1;
 }

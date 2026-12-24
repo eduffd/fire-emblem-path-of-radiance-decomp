@@ -4,16 +4,16 @@ extern void fn_800973F0(...);
 
 extern unsigned char jumptable_80289B20[];
 extern unsigned char lbl_803120C0[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern int lbl_80367500;
 extern float lbl_803697BC;
 extern float lbl_803697C4;
 
 asm void fn_80096C78(...) {
     nofralloc
-    lis r5, lbl_80330EAC@ha
+    lis r5, BattleAnimState@ha
     extsh r4, r3
-    addi r5, r5, lbl_80330EAC@l
+    addi r5, r5, BattleAnimState@l
     li r7, 0x0
     addi r6, r5, 0x8a0
     addi r0, r4, 0x1
@@ -146,8 +146,8 @@ asm void fn_80096D64(...) {
     li r3, 0x1
     b L96ed8
     L96e50:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r0, 0xca8(r3)
     cmpwi r0, 0x1
     ble L96ed4
@@ -334,9 +334,9 @@ asm void fn_80096EEC(...) {
 
 asm void fn_800970C8(...) {
     nofralloc
-    lis r5, lbl_80330EAC@ha
+    lis r5, BattleAnimState@ha
     extsh r4, r3
-    addi r5, r5, lbl_80330EAC@l
+    addi r5, r5, BattleAnimState@l
     li r6, -0x1
     addi r7, r5, 0x8a0
     addi r0, r4, 0x1
@@ -384,9 +384,9 @@ asm void fn_800970C8(...) {
 
 asm void fn_80097168(...) {
     nofralloc
-    lis r5, lbl_80330EAC@ha
+    lis r5, BattleAnimState@ha
     extsh r4, r3
-    addi r5, r5, lbl_80330EAC@l
+    addi r5, r5, BattleAnimState@l
     li r6, 0x0
     addi r0, r4, 0x1
     lhau r4, 0x8a0(r5)
@@ -431,13 +431,13 @@ asm void fn_800971F8(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     mr r29, r3
-    addi r3, r4, lbl_80330EAC@l
+    addi r3, r4, BattleAnimState@l
     li r4, 0x0
     addi r30, r3, 0x8a0
     stw r4, 0x8(r1)
@@ -696,9 +696,9 @@ asm void fn_800973F0(...) {
 
 asm void fn_800975C4(...) {
     nofralloc
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     stwu r1, -0x20(r1)
-    addi r4, r4, lbl_80330EAC@l
+    addi r4, r4, BattleAnimState@l
     cmpwi r3, 0x0
     lha r6, 0x8a0(r4)
     addi r7, r4, 0x8a0

@@ -42,11 +42,11 @@ typedef struct Mgr {
     struct Rec* head3;
 } Mgr;
 
-extern Entry lbl_802B14E4[];
+extern Entry UnitTable[];
 extern unsigned char lbl_80277060[];
 extern Mgr lbl_802CA264;
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapState[];
+extern unsigned char BattleAnimState[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char lbl_803206EC[];
 extern unsigned char lbl_8032BB58[];
@@ -86,7 +86,7 @@ void fn_8014D41C(Obj* obj) {
     BuildPhaseForceMask(4, local);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        Entry* entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* q = (unsigned char*)entry->field190;
             if (local[q[8]] != 0) {
@@ -134,7 +134,7 @@ void fn_8014D55C(Obj* obj) {
     fn_800BDED8(obj->fb4);
     fn_800BDBC8(obj->fb4, &lbl_80277060[0x17e]);
     fn_800BDBC8(obj->fb4, &lbl_80277060[0x18a]);
-    fn_801A7CDC(&lbl_80330EAC);
+    fn_801A7CDC(&BattleAnimState);
     fn_80016DE0();
     fn_800C341C(&lbl_803200AC);
     fn_800C32A4(&lbl_803206EC);
@@ -144,6 +144,6 @@ void fn_8014D55C(Obj* obj) {
 void fn_8014D678(Obj* obj) {
     obj->f64 = 0;
     obj->f60 = 0;
-    lbl_80330708[0x55] = 0;
-    lbl_80330708[0x51] = 0;
+    BMapState[0x55] = 0;
+    BMapState[0x51] = 0;
 }

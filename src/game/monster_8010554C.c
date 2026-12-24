@@ -26,8 +26,8 @@ extern void strstr(...);
 
 extern unsigned char lbl_802738F8[];
 extern unsigned char lbl_8028F2E0[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
 
 extern int lbl_80367110;
 asm void fn_80105E88(...) {
@@ -201,9 +201,9 @@ asm void fn_80105F0C(...) {
     beq L06104
     beq L06130
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L06130
     L06104:
@@ -297,8 +297,8 @@ asm void fn_80105F0C(...) {
     L06230:
     mr r3, r30
     bl HeapFree
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     bl fn_800163F8
     bl fn_80016180
@@ -426,9 +426,9 @@ asm void fn_80106290(...) {
     beq L0641c
     beq L06448
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L06448
     L0641c:
@@ -532,8 +532,8 @@ asm void fn_80106290(...) {
     lbz r0, 0x63(r31)
     cmpw r26, r0
     blt L064f0
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     bl fn_800163F8
     L06584:
@@ -601,8 +601,8 @@ asm void fn_801065A8(...) {
     lbz r0, 0x63(r28)
     cmpw r29, r0
     blt L06600
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     bl fn_8002297C
     li r0, 0x1
     stb r0, 0x61(r28)

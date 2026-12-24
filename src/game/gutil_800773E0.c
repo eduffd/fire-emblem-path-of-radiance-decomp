@@ -4,7 +4,7 @@ extern void BuildMenuItems(...);
 extern void fn_800BE968(...);
 
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_80311FA4[];
 
 asm void fn_800773E0(...) {
@@ -41,9 +41,9 @@ asm void fn_80077438(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0x12(r3)
     extsb. r0, r0
     beq L77460
@@ -72,10 +72,10 @@ asm void fn_8007749C(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r5, lbl_802EF4C8@ha
+    lis r5, BMapMenuState@ha
     lis r3, lbl_80311FA4@ha
     stw r0, 0x14(r1)
-    addi r5, r5, lbl_802EF4C8@l
+    addi r5, r5, BMapMenuState@l
     li r0, 0xe
     addi r3, r3, lbl_80311FA4@l
     stb r0, 0x8(r5)

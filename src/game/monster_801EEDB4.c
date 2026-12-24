@@ -69,7 +69,7 @@ extern void strncpy(...);
 extern unsigned char lbl_8027F250[];
 extern unsigned char lbl_8027F25C[];
 extern unsigned char lbl_8027F26C[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern float lbl_8036B7B8;
 extern float lbl_8036B7C8;
 extern float lbl_8036B7CC;
@@ -410,9 +410,9 @@ asm void fn_801EEF74(...) {
     bl fn_8005F7B0
     lwz r4, 0xbc(r31)
     li r0, 0x0
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     stb r0, 0x87(r4)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     addic. r4, r3, 0x28c
     lwz r3, 0xbc(r31)
     lwz r0, 0x0(r3)
@@ -705,9 +705,9 @@ asm void fn_801EF6BC(...) {
     stw r0, 0xe0(r1)
     stw r0, 0xdc(r1)
     bl ConstructString
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     li r29, 0x0
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     stw r29, 0xc0(r30)
     addic. r31, r3, 0x28c
     stw r29, 0xc4(r30)
@@ -1346,8 +1346,8 @@ asm void fn_801EFDC8(...) {
     lis r3, lbl_8027F25C@ha
     li r9, 0x0
     addi r5, r3, lbl_8027F25C@l
-    lis r3, lbl_80330EAC@ha
-    addi r4, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r4, r3, BattleAnimState@l
     stw r9, 0x134(r1)
     lwz r8, 0x0(r5)
     addi r0, r4, 0x2e0

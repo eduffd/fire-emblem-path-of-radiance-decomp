@@ -52,7 +52,7 @@ extern unsigned char lbl_8029B5D0[];
 extern unsigned char lbl_8029B5DC[];
 extern unsigned char lbl_8029B634[];
 extern unsigned char lbl_8029B69C[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803392D0[];
 extern unsigned char lbl_803392DC[];
 
@@ -1474,9 +1474,9 @@ asm void fn_801FF2D0(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lbz r0, 0x8(r3)
     cmpwi r0, 0x81
     beq Lff300

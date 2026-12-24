@@ -5,7 +5,7 @@
    stb 1@0x24, then BuildMenuItems(buf, self, 0); the tail loads
    (self->0x68)->0x4C BEFORE the FindWorkValue(self, -0x1000, 0) call and
    guards it with cmplwi (unsigned return per the row-969-family lesson),
-   passing the result + the loaded field to fn_801658DC. */
+   passing the result + the loaded field to SetObjectText. */
 
 extern void* fn_8013BC10(const char*, const char*);
 extern void BuildMenuItems(void*, void*, int);

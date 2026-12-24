@@ -27,7 +27,7 @@ extern void AppendAnimField(char*, int, int);
 extern int CalculateMaxHp(char*);
 extern void fn_801A64F8(char*, char*, char*);
 extern unsigned char lbl_802EFDB8[];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern void* GetItemFlags(void*);
 
 void fn_801A5008(char* p) {
@@ -67,7 +67,7 @@ void fn_801A5008(char* p) {
             goto set8;
         }
     }
-    switch ((*(unsigned char*)(lbl_80330708 + 0x9c) >> 6) & 3) {
+    switch ((*(unsigned char*)(BMapState + 0x9c) >> 6) & 3) {
     case 0:
         goto clr;
     case 1:
@@ -94,7 +94,7 @@ set8:
     *(int*)(p + 0xcac) |= 0x80000000;
     return;
 clr:
-    if (((*(unsigned char*)(lbl_80330708 + 0x9f) >> 4) & 1) != 0) {
+    if (((*(unsigned char*)(BMapState + 0x9f) >> 4) & 1) != 0) {
         *(int*)(p + 0xcac) |= 0x40000000;
     }
     *(int*)(p + 0xcac) &= 0x7fffffff;

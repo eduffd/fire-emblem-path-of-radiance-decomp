@@ -1,7 +1,7 @@
 /* game/fn_800E7D10.cpp: .text 0x800E7D10-0x800E7DA4 (0x94, 1 fn).
    fn_800E7D10 builds a string via ConstructString, makes one virtual call
    through the vptr at obj+0x10 with the unadjusted this (row-1321/1513
-   recipe), and tears the string down with fn_800C9A60. Slot = (vtable
+   recipe), and tears the string down with DestroyString. Slot = (vtable
    offset / 4) - 2; method at vptr+0x10 is slot 2 (v2). */
 
 extern "C" void ConstructString(void* arg0, void* arg1, void* arg2, void* arg3);

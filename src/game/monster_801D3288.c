@@ -12,8 +12,8 @@ extern void fn_801480D8(...);
 extern void fn_8014D8FC(...);
 extern void fn_80161F7C(...);
 extern unsigned char lbl_8027E148[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char BMapState[];
 extern short lbl_80367A58;
 extern int lbl_80367110;
 
@@ -30,8 +30,8 @@ asm void fn_801D3288(...) {
     lwz r3, 0x44(r3)
     bl fn_8003F670
     bl fn_80161F7C
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     bl fn_8014D8FC
     lwz r3, 0x44(r3)
     bl fn_80109020
@@ -44,9 +44,9 @@ asm void fn_801D3288(...) {
     li r4, 0x0
     bl fn_80140304
     LD32E8:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r12, 0x0
-    addi r11, r3, lbl_80330708@l
+    addi r11, r3, BMapState@l
     addi r0, r1, 0x10
     stw r12, 0x6c(r11)
     li r3, 0x1
@@ -69,9 +69,9 @@ asm void fn_801D3288(...) {
     clrlwi. r3, r5, 24
     beq LD335C
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r6, r0, r4
     b LD3360
     LD335C:
@@ -96,9 +96,9 @@ asm void fn_801D3288(...) {
     LD33A0:
     addi r5, r5, 0x1
     bdnz LD333C
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r3, lbl_8027E148@ha
-    addi r5, r4, lbl_80330708@l
+    addi r5, r4, BMapState@l
     addi r4, r3, lbl_8027E148@l
     addi r3, r5, 0xb4
     addi r4, r4, 0x2d

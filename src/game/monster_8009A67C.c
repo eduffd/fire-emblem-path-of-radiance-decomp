@@ -48,14 +48,14 @@ extern void strlen(void);
 extern char lbl_8026D3F8[];
 extern char lbl_8026D404[];
 extern char lbl_8026D568[];
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern char lbl_80312100[];
 extern char lbl_803121C8[];
 extern char lbl_8032BB58[];
 extern char lbl_8032FF08[];
 extern char lbl_8032FFC8[];
 extern char lbl_803301A8[];
-extern char lbl_80330708[];
+extern char BMapState[];
 extern int lbl_80367110;
 extern float lbl_803697E4;
 extern float lbl_803697E8;
@@ -415,8 +415,8 @@ asm void fn_8009A970(...) {
     lwz r4, 0x38(r30)
     cmplwi r4, 0x0
     beq L9ad94
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x9c(r3)
     extrwi r0, r0, 1, 29
     cmplwi r0, 0x1
@@ -525,8 +525,8 @@ asm void fn_8009A970(...) {
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
     bl fn_80009B28
-    lis r3, lbl_80330708@ha
-    addi r28, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r28, r3, BMapState@l
     lha r0, 0x12(r28)
     cmpwi r0, 0x0
     beq L9ad90
@@ -697,13 +697,13 @@ asm void fn_8009ADC0(...) {
     stw r30, 0x38(r1)
     stw r29, 0x34(r1)
     li r0, 0x0
-    lis r5, lbl_80330708@ha
+    lis r5, BMapState@ha
     fmr f30, f1
     stb r0, 0x9(r1)
     mr r29, r4
     fmr f31, f2
     stb r0, 0x8(r1)
-    addi r0, r5, lbl_80330708@l
+    addi r0, r5, BMapState@l
     mr r31, r3
     mr r3, r0
     addi r5, r1, 0x9
@@ -863,11 +863,11 @@ asm void fn_8009B028(...) {
     clrlwi r3, r25, 24
     bl Prim2DSetAlphaScale
     bl Prim2DEndStateSetup
-    lis r4, lbl_80330708@ha
-    lis r3, lbl_802CA518@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    lis r3, MapGrid@ha
+    addi r4, r4, BMapState@l
     lfs f1, 0x524(r4)
-    addi r0, r3, lbl_802CA518@l
+    addi r0, r3, MapGrid@l
     lfs f0, 0x528(r4)
     fctiwz f1, f1
     fctiwz f0, f0

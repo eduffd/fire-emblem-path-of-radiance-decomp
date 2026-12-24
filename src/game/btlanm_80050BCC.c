@@ -36,8 +36,8 @@ extern void fn_8022C414(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026AA98[];
 extern unsigned char lbl_8026AB18[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_802EFFE8[];
 extern char lbl_80367289;
 extern char lbl_803672BC;
@@ -58,9 +58,9 @@ asm void fn_80050C50(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     stfs f1, 0x4(r31)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     stfs f2, 0x8(r31)
     bl fn_80023430
     stfs f1, 0xc(r31)
@@ -86,13 +86,13 @@ asm void fn_80050C90(...) {
     lbz r31, 0x19e(r29)
     lis r0, 0x4330
     lbz r30, 0x19f(r29)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r31, r31
     stw r0, 0x8(r1)
     xoris r4, r31, 0x8000
     extsb r30, r30
     stw r4, 0xc(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfd f2, lbl_80368FE0(r0)
     stw r0, 0x10(r1)
     xoris r0, r30, 0x8000
@@ -133,9 +133,9 @@ asm void fn_80050C90(...) {
     lbz r0, 0x8(r3)
     cmplwi r0, 0x1
     bne L50DB4
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     slwi r0, r30, 6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     add r3, r3, r31
     add r3, r3, r0
     lbz r0, 0x200d(r3)
@@ -493,9 +493,9 @@ asm void fn_80050F64(...) {
     clrlwi. r3, r6, 24
     beq L512A0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r5, r0, r4
     b L512A4
     L512A0:

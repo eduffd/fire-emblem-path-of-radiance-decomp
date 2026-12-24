@@ -14,8 +14,8 @@ extern void StartSoundEffect(...);
 extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern unsigned char lbl_80278080[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char BMapMenuState[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern float lbl_8036AB6C;
@@ -64,10 +64,10 @@ asm void fn_80178AFC(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x14(r1)
     li r0, 0x0
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stw r31, 0xc(r1)
     mr r31, r4
     stb r0, 0x8(r3)
@@ -473,8 +473,8 @@ asm void fn_80178FFC(...) {
     extsb r0, r0
     cmpw r3, r0
     beq L791A0
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L791A0
@@ -521,9 +521,9 @@ asm void fn_80178FFC(...) {
     mr. r4, r3
     beq L791A0
     fmr f1, f31
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     fmr f2, f30
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl fn_80167190
     L791A0:
     lbz r0, 0x62(r31)

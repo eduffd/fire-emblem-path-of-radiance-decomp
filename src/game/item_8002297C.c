@@ -8,8 +8,8 @@ extern void fn_8003A1C4(...);
 extern void fn_8010FAA8(...);
 
 extern unsigned char jumptable_80284514[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_80330708[];
+extern unsigned char UnitTable[];
+extern unsigned char BMapState[];
 extern char lbl_80367289;
 
 asm void fn_8002297C(...) {
@@ -66,9 +66,9 @@ asm void fn_8002297C(...) {
     clrlwi. r3, r30, 24
     beq L22A58
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r4
     b L22A5C
     L22A58:
@@ -147,8 +147,8 @@ asm void fn_8002297C(...) {
     subi r30, r30, 0x1
     cmpwi r30, 0x1
     bge L22A38
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x11(r3)
     cmplwi r0, 0x1
     beq L22C90
@@ -170,9 +170,9 @@ asm void fn_8002297C(...) {
     clrlwi. r3, r4, 24
     beq L22BCC
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r5
     b L22BD0
     L22BCC:
@@ -247,9 +247,9 @@ asm void fn_8002297C(...) {
     clrlwi. r4, r3, 24
     beq L22CE8
     subi r0, r4, 0x1
-    lis r4, lbl_802B14E4@ha
+    lis r4, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r4, lbl_802B14E4@l
+    addi r0, r4, UnitTable@l
     add r6, r0, r5
     b L22CEC
     L22CE8:

@@ -11,7 +11,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_800BDB9C(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026D8D8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern char lbl_80367558;
 extern float lbl_803699E8;
 extern float lbl_80369A04;
@@ -20,9 +20,9 @@ asm void fn_800A3314(...) {
     nofralloc
     stwu r1, -0x50(r1)
     mflr r0
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stw r0, 0x54(r1)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stw r31, 0x4c(r1)
     mr r31, r5
     stw r30, 0x48(r1)

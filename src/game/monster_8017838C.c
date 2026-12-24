@@ -2,7 +2,7 @@
 extern void CreateProcChild(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern double lbl_8036AB60;
 
 asm void fn_801783CC(...) {
@@ -47,9 +47,9 @@ asm void fn_801783CC(...) {
     li r3, 0x0
     b L7847C
     L78468:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x82
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x6
     stb r0, 0x8(r4)
     L7847C:

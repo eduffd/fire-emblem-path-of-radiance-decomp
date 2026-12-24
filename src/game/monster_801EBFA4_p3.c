@@ -3,8 +3,8 @@ typedef unsigned char u8;
 typedef struct { u8 pad[0x40]; u8 f40; } SMonEntry;
 typedef unsigned int u32;
 
-extern u8 lbl_802EF4C8[0x18];
-extern u8 lbl_80330D68[0x128];
+extern u8 BMapMenuState[0x18];
+extern u8 HelpWindowState[0x128];
 extern u32 lbl_80367110;
 extern u32 lbl_80367240[2];
 extern u8 lbl_803683B8;
@@ -136,7 +136,7 @@ int fn_801EC52C(void) {
 }
 
 int fn_801EC540(void) {
-    lbl_802EF4C8[8] = 0x85;
+    BMapMenuState[8] = 0x85;
     return 5;
 }
 
@@ -153,7 +153,7 @@ int fn_801EC594(void) {
 }
 
 int fn_801EC5A8(void) {
-    lbl_802EF4C8[8] = 0x84;
+    BMapMenuState[8] = 0x84;
     return 5;
 }
 
@@ -170,7 +170,7 @@ int fn_801EC5FC(void) {
 }
 
 int fn_801EC610(void) {
-    lbl_802EF4C8[8] = 0x83;
+    BMapMenuState[8] = 0x83;
     return 5;
 }
 
@@ -187,7 +187,7 @@ int fn_801EC664(void) {
 }
 
 int fn_801EC678(void) {
-    lbl_802EF4C8[8] = 0x82;
+    BMapMenuState[8] = 0x82;
     return 5;
 }
 

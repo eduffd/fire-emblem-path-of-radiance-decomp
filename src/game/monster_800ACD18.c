@@ -14,7 +14,7 @@ extern void fn_8008D510(...);
 extern void fn_80093DA8(...);
 extern void IsHelpProcActive(...);
 extern unsigned char lbl_80312ACC[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern int lbl_8036C480;
 extern int lbl_8036C484;
 extern float lbl_80369C30;
@@ -286,8 +286,8 @@ asm void fn_800ACD18(...) {
     lfs f1, lbl_80369C54(r0)
     bl Prim2DAddStateDepth
     bl Prim2DEndStateSetup
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi r0, r3, 24
     lha r3, 0x38(r31)

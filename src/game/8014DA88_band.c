@@ -5,7 +5,7 @@ typedef struct Sub {
     unsigned int d;
 } Sub;
 
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 static inline int find_free(Sub* s) {
     int n;
@@ -21,10 +21,10 @@ static inline int find_free(Sub* s) {
 void fn_8014DA88(Sub* s, unsigned char b) {
     int n = find_free(s);
 
-    s[n].a = lbl_80330708[0x10];
+    s[n].a = BMapState[0x10];
     s[n].b = b;
-    s[n].c = *(short*)(lbl_80330708 + 0x12);
-    s[n].d = (unsigned int)(*(long long*)(lbl_80330708 + 0x58) / (*(unsigned int*)0x800000F8 >> 2));
+    s[n].c = *(short*)(BMapState + 0x12);
+    s[n].d = (unsigned int)(*(long long*)(BMapState + 0x58) / (*(unsigned int*)0x800000F8 >> 2));
 }
 
 void fn_8014DBE0(Sub* s, int i, unsigned char* out0, unsigned short* out2, unsigned int* out4) {

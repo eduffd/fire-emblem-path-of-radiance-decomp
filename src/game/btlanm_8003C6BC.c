@@ -46,11 +46,11 @@ extern void fn_800381EC(char *, signed char);
 extern unsigned char fn_800386B0(char *);
 extern void fn_8003868C(char *, int);
 
-extern char lbl_802CA518[];
+extern char MapGrid[];
 extern char lbl_802CA264[];
-extern char lbl_802B14E4[];
+extern char UnitTable[];
 extern char lbl_8026A520[];
-extern char lbl_80330708[];
+extern char BMapState[];
 
 void fn_8003C6BC(char *arg0, char *arg1, char *arg2) {
     char *r;
@@ -125,11 +125,11 @@ int fn_8003C830(char *arg0, char *arg1) {
     *(void **)(arg0 + 0x18c) = p;
     fn_8003B6C4(arg0, lbl_802CA264 + fn_8017A9DC(arg1) * 0xC);
     v = fn_8017A9DC(arg1);
-    *(void **)(arg0 + 0x180) = v != 0 ? lbl_802B14E4 + (v - 1) * 0x280 : 0;
+    *(void **)(arg0 + 0x180) = v != 0 ? UnitTable + (v - 1) * 0x280 : 0;
     v = fn_8017A9DC(arg1);
-    *(void **)(arg0 + 0x184) = v != 0 ? lbl_802B14E4 + (v - 1) * 0x280 : 0;
+    *(void **)(arg0 + 0x184) = v != 0 ? UnitTable + (v - 1) * 0x280 : 0;
     v = fn_8017A9DC(arg1);
-    *(void **)(arg0 + 0x194) = v != 0 ? lbl_802B14E4 + (v - 1) * 0x280 : 0;
+    *(void **)(arg0 + 0x194) = v != 0 ? UnitTable + (v - 1) * 0x280 : 0;
     *(unsigned char *)(arg0 + 0x199) = fn_8017A9DC(arg1);
     *(unsigned char *)(arg0 + 0x19a) = fn_8017A9DC(arg1);
     *(unsigned char *)(arg0 + 0x19b) = fn_8017A9DC(arg1);

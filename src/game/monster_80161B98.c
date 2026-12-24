@@ -13,7 +13,7 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern unsigned char lbl_80330D18[];
+extern unsigned char MonsterTexObj[];
 extern double lbl_8036A860;
 
 asm void fn_80161B98(...) {
@@ -37,9 +37,9 @@ asm void fn_80161B98(...) {
     b L61E44
     L61BDC:
     bl Prim2DBeginStateSetup
-    lis r3, lbl_80330D18@ha
+    lis r3, MonsterTexObj@ha
     ori r0, r26, 0x1
-    addi r3, r3, lbl_80330D18@l
+    addi r3, r3, MonsterTexObj@l
     clrlwi r4, r0, 16
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup

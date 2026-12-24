@@ -1,7 +1,7 @@
 extern void* lbl_80367500;
 extern void* lbl_80367504;
 extern unsigned char lbl_803120C0[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern int fn_800A8A88(void*);
 
 void* fn_80098094(void) {
@@ -9,7 +9,7 @@ void* fn_80098094(void) {
 }
 
 void* fn_8009809C(void) {
-    if (*(int*)((char*)lbl_80330EAC + 0xcac) & 0x100) {
+    if (*(int*)((char*)BattleAnimState + 0xcac) & 0x100) {
         return (char*)lbl_803120C0 + 0x14;
     }
     if (lbl_80367504 != 0) {

@@ -1,15 +1,15 @@
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_80126944(...) {
     nofralloc
     stwu r1, -0x10(r1)
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r12, 0x0
     stw r31, 0xc(r1)
     li r31, 0x1
     stw r30, 0x8(r1)
-    addi r30, r3, lbl_80330708@l
+    addi r30, r3, BMapState@l
     lbz r3, 0x9c(r30)
     rlwimi r3, r31, 6, 24, 25
     lbz r5, 0x9d(r30)

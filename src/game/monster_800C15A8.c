@@ -46,10 +46,10 @@ extern unsigned char jumptable_8028D6E8[];
 extern unsigned char jumptable_8028D724[];
 extern unsigned char lbl_8026FDC0[];
 extern unsigned char lbl_8026FE18[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_8031FFD0[];
 extern unsigned char lbl_80320030[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367289;
 extern int lbl_80367850;
 extern int lbl_80367854;
@@ -558,8 +558,8 @@ asm void fn_800C1BDC(...) {
     mullw r5, r5, r0
     bl fn_800062B0
     lwz r0, lbl_80367858(r0)
-    lis r3, lbl_802CA518@ha
-    addi r5, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r5, r3, MapGrid@l
     li r8, 0x1
     add r9, r31, r0
     b LC1d3c
@@ -604,8 +604,8 @@ asm void fn_800C1BDC(...) {
     mullw r5, r5, r0
     bl fn_800062B0
     lwz r0, lbl_80367858(r0)
-    lis r3, lbl_802CA518@ha
-    addi r5, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r5, r3, MapGrid@l
     li r7, 0x1
     add r6, r31, r0
     b LC1dec
@@ -738,9 +738,9 @@ asm void fn_800C1F1C(...) {
     li r26, 0x0
     li r3, 0x0
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r29, r3
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     addi r31, r4, 0xb4
     b LC2028
     LC1f58:
@@ -824,9 +824,9 @@ asm void fn_800C2048(...) {
     mr r28, r3
     li r3, 0x0
     bl fn_80013B60
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     extsb r29, r28
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     mr r28, r3
     extsb r30, r30
     addi r31, r4, 0xb4

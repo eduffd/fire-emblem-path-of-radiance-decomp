@@ -96,9 +96,9 @@ extern unsigned char lbl_8026C848[];
 extern unsigned char lbl_8026C86C[];
 extern unsigned char lbl_802F0308[];
 extern unsigned char lbl_802F0350[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330D68[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapState[];
+extern unsigned char HelpWindowState[];
+extern unsigned char BattleAnimState[];
 extern float lbl_803674C4;
 extern int lbl_803674C8;
 extern float lbl_803674CC;
@@ -268,10 +268,10 @@ asm void fn_8007DAC4(...) {
     li r0, 0x0
     stb r0, 0x8(r1)
     L8007DBA8:
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lfs f1, 0x0(r31)
     lfs f2, 0x4(r31)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     addi r4, r1, 0x8
     bl fn_80167190
     b L8007DD64
@@ -283,11 +283,11 @@ asm void fn_8007DAC4(...) {
     lwz r3, 0x58(r3)
     subi r4, r4, 0x2
     bl GetItemSlotByIndex
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     lfs f1, 0x0(r31)
     mr r4, r3
     lfs f2, 0x4(r31)
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     bl fn_80166DD0
     b L8007DD64
     L8007DBFC:
@@ -305,11 +305,11 @@ asm void fn_8007DAC4(...) {
     lwz r3, 0x38(r3)
     bl fn_80105814
     lfs f1, lbl_80369480(r0)
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     lfs f0, 0x0(r31)
     mr r4, r3
     lfs f2, 0x4(r31)
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     fadds f1, f1, f0
     bl fn_80167190
     b L8007DD64
@@ -318,11 +318,11 @@ asm void fn_8007DAC4(...) {
     add r3, r3, r0
     lwz r3, 0x38(r3)
     bl fn_80105814
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     lfs f1, 0x0(r31)
     mr r4, r3
     lfs f2, 0x4(r31)
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     bl fn_80167190
     b L8007DD64
     L8007DC80:
@@ -334,11 +334,11 @@ asm void fn_8007DAC4(...) {
     rlwinm. r0, r0, 0, 26, 26
     beq L8007DCC0
     lis r4, lbl_8026C86C@ha
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     addi r4, r4, lbl_8026C86C@l
     lfs f1, 0x0(r31)
     lfs f2, 0x4(r31)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     addi r4, r4, 0x18e
     bl fn_80167190
     b L8007DD64
@@ -346,11 +346,11 @@ asm void fn_8007DAC4(...) {
     lfs f2, 0x4(r31)
     lis r4, lbl_8026C86C@ha
     lfs f0, lbl_80369484(r0)
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     addi r4, r4, lbl_8026C86C@l
     lfs f1, 0x0(r31)
     fsubs f2, f2, f0
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     addi r4, r4, 0x194
     bl fn_80167190
     b L8007DD64
@@ -360,11 +360,11 @@ asm void fn_8007DAC4(...) {
     lwz r3, 0x58(r3)
     lwz r3, 0x188(r3)
     bl fn_800A8A64
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     lfs f1, 0x0(r31)
     mr r4, r3
     lfs f2, 0x4(r31)
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     bl fn_80167190
     b L8007DD64
     L8007DD1C:
@@ -373,18 +373,18 @@ asm void fn_8007DAC4(...) {
     lwz r3, 0x58(r3)
     lwz r3, 0x18c(r3)
     bl fn_800A893C
-    lis r5, lbl_80330D68@ha
+    lis r5, HelpWindowState@ha
     lfs f1, 0x0(r31)
     mr r4, r3
     lfs f2, 0x4(r31)
-    addi r3, r5, lbl_80330D68@l
+    addi r3, r5, HelpWindowState@l
     bl fn_80167190
     b L8007DD64
     L8007DD4C:
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lfs f1, 0x0(r31)
     lfs f2, 0x4(r31)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     lwz r4, 0x10(r31)
     bl fn_80167190
     L8007DD64:
@@ -548,9 +548,9 @@ asm void fn_8007DF6C(...) {
     lwz r31, 0x30(r3)
     lwz r3, 0x58(r31)
     bl fn_8004BE88
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lbz r0, 0x9(r31)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     stb r0, 0xa8(r3)
     lwz r0, 0x58(r31)
     stw r0, 0xac(r3)
@@ -791,9 +791,9 @@ asm void fn_8007E2C4(...) {
     stw r30, 0x88(r1)
     stw r29, 0x84(r1)
     lfs f1, lbl_8036948C(r0)
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     lfs f0, 0x14(r3)
-    addi r0, r4, lbl_80330EAC@l
+    addi r0, r4, BattleAnimState@l
     lfs f30, 0x18(r3)
     mr r3, r0
     fadds f31, f1, f0
@@ -1092,9 +1092,9 @@ asm void fn_8007E764(...) {
     stw r29, 0x44(r1)
     stw r28, 0x40(r1)
     mr r29, r3
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lfs f1, lbl_803694C0(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lfs f0, 0x18(r29)
     li r4, 0x0
     lwz r5, 0x58(r29)
@@ -1102,9 +1102,9 @@ asm void fn_8007E764(...) {
     lfs f31, 0x14(r29)
     addi r31, r5, 0x236
     bl fn_8014C5A8
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     mr r28, r3
-    addi r0, r4, lbl_80330708@l
+    addi r0, r4, BMapState@l
     li r4, 0x3
     mr r3, r0
     bl fn_8014C5A8
@@ -1213,8 +1213,8 @@ asm void fn_8007E764(...) {
     b L8007EA98
     L8007E96C:
     lwz r4, 0x58(r29)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lwz r4, 0x190(r4)
     lbz r4, 0x8(r4)
     bl fn_8014C5A8
@@ -1544,8 +1544,8 @@ asm void fn_8007EAD8(...) {
     cmpwi r24, 0x5
     blt L8007EDFC
     lfs f29, lbl_803694F4(r0)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     li r28, 0x0
     fadds f22, f29, f20
     lfd f30, lbl_80369468+8(r0)

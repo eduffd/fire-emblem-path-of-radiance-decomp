@@ -2,7 +2,7 @@
 
 extern unsigned char fn_80091F70(void*, void*);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 
 unsigned char fn_80177B10(void) {
     char* p;
@@ -11,7 +11,7 @@ unsigned char fn_80177B10(void) {
     int i;
     int res;
 
-    base = *(void**)lbl_802EF4C8;
+    base = *(void**)BMapMenuState;
     p = (char*)base;
     found = 0;
     for (i = 0; i < 4; i++) {

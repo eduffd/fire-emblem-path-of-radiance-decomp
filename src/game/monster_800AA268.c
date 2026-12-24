@@ -13,11 +13,11 @@ extern void fn_80091A1C(...);
 extern void fn_800AACDC(...);
 
 extern unsigned char lbl_8026E770[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern int lbl_80367240;
 extern int lbl_80367800;
 extern char lbl_80367804;
@@ -35,11 +35,11 @@ asm void fn_800AA3C0(...) {
     stw r3, lbl_80367800(r0)
     stb r0, lbl_80367804(r0)
     LAA3E8:
-    lis r3, lbl_80330708@ha
-    lis r4, lbl_802CA518@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    lis r4, MapGrid@ha
+    addi r3, r3, BMapState@l
     lfs f1, 0x524(r3)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     lfs f0, 0x528(r3)
     fctiwz f1, f1
     fctiwz f0, f0
@@ -56,9 +56,9 @@ asm void fn_800AA3C0(...) {
     cmplwi r3, 0x0
     beq LAA450
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r4
     b LAA454
     LAA450:
@@ -86,8 +86,8 @@ asm void fn_800AA3C0(...) {
     stw r0, lbl_80367800(r0)
     b LAA4E8
     LAA4A4:
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
+    lis r4, BMapState@ha
+    addi r4, r4, BMapState@l
     lbz r0, 0x9f(r4)
     extrwi r0, r0, 1, 25
     cmplwi r0, 0x1
@@ -116,40 +116,40 @@ asm void fn_800AA4F8(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     stw r30, 0x8(r1)
     mr r30, r3
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     lbz r0, 0x12(r3)
     extsb. r0, r0
     beq LAA5B0
     bl fn_80028160
-    lis r4, lbl_802EF4C8@ha
-    lis r3, lbl_802CA518@ha
-    addi r5, r4, lbl_802EF4C8@l
+    lis r4, BMapMenuState@ha
+    lis r3, MapGrid@ha
+    addi r5, r4, BMapMenuState@l
     lbz r31, 0x11(r5)
     li r4, 0x8
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     li r5, 0x0
     bl fn_80022DAC
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x5
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r4, 0x18c(r30)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_800227F8
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lwz r4, 0x190(r30)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl fn_80022748
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x19e(r30)
     lbz r5, 0x19f(r30)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     mr r6, r31
     li r7, 0x0
     li r8, 0x0

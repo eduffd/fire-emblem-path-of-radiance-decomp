@@ -5,19 +5,19 @@ extern void GetItemSlot(...);
 extern void fn_8009339C(...);
 extern void HasSkill(...);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 
 asm void fn_800784B4(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    addi r29, r3, lbl_802EF4C8@l
+    addi r29, r3, BMapMenuState@l
     lbz r0, 0x12(r29)
     extsb. r0, r0
     beq L784E8
@@ -39,9 +39,9 @@ asm void fn_800784B4(...) {
     li r3, 0x3
     b L785C8
     L7851C:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r30, 0x0
-    addi r31, r3, lbl_802EF4C8@l
+    addi r31, r3, BMapMenuState@l
     L78528:
     lwz r3, 0x0(r31)
     mr r4, r30
@@ -61,16 +61,16 @@ asm void fn_800784B4(...) {
     xor r0, r0, r4
     or. r0, r3, r0
     beq L785B8
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r4, 0x0(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8009339C
     clrlwi. r0, r3, 24
     beq L785B8
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r4, 0x0(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8002C034
     lis r3, lbl_802EF4E0@ha

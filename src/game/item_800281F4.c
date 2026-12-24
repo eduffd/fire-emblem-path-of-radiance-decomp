@@ -2,7 +2,7 @@
 extern void GetItemFlags(...);
 extern void fn_80037C20(...);
 extern void HasSkill(...);
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 asm void fn_800281F4(...) {
     nofralloc
@@ -85,8 +85,8 @@ L82F0:
     b L8324
 L8304:
     lwz r4, 0x190(r31)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r4, 0x8(r4)
     lbz r0, 0x11(r3)
     subf r0, r4, r0

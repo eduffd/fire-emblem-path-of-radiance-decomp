@@ -12,20 +12,20 @@ extern void fn_8014D8DC(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
 extern unsigned char lbl_80294604[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern double lbl_8036AB60;
 
 asm void fn_801780B8(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     stw r0, 0x24(r1)
     stmw r26, 0x8(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     bl fn_8014D8DC
     clrlwi. r0, r3, 24
     bne L780F0
@@ -34,9 +34,9 @@ asm void fn_801780B8(...) {
     stb r0, 0x4(r31)
     b L781C8
     L780F0:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r27, 0x1
-    lwz r26, lbl_802EF4C8@l(r3)
+    lwz r26, BMapMenuState@l(r3)
     li r4, 0x8
     addi r3, r26, 0x1bc
     bl HasSkill
@@ -185,9 +185,9 @@ asm void fn_801781DC(...) {
     lis r3, lbl_80294604@ha
     addi r3, r3, lbl_80294604@l
     bl FindProcInstance
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     li r0, 0x83
-    addi r4, r4, lbl_802EF4C8@l
+    addi r4, r4, BMapMenuState@l
     mr r31, r3
     stb r0, 0x8(r4)
     li r4, 0x28

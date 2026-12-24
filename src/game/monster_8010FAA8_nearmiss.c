@@ -18,7 +18,7 @@
  */
 extern void fn_8001F91C(void*, unsigned char, unsigned char, char);
 
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_8032BB58[];
 
 void fn_8010FAA8(void) {
@@ -31,10 +31,10 @@ void fn_8010FAA8(void) {
 
         switch (type) {
         case 6:
-            fn_8001F91C(lbl_802CA518, p[0], p[1], (signed char)p[3]);
+            fn_8001F91C(MapGrid, p[0], p[1], (signed char)p[3]);
             break;
         case 9: {
-            unsigned char* q = lbl_802CA518 + (signed char)p[0] + ((signed char)p[1] << 6);
+            unsigned char* q = MapGrid + (signed char)p[0] + ((signed char)p[1] << 6);
 
             if (q[0xd] == 0) {
                 q[0x300d] |= 2;

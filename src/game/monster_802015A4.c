@@ -9,7 +9,7 @@ extern void fn_801673D0(...);
 extern unsigned char lbl_80291DA0[];
 extern unsigned char lbl_802920E0[];
 extern unsigned char lbl_8029B864[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 
 asm void fn_802015A4(...) {
     nofralloc
@@ -76,13 +76,13 @@ asm void fn_8020164C(...) {
     lwz r0, 0x2c(r3)
     cmplw r5, r0
     blt L16CC
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L1698
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     L1698:
     lbz r0, 0x62(r31)

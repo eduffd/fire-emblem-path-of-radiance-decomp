@@ -44,7 +44,7 @@ extern char lbl_80278E24[];
 extern unsigned char lbl_80295A00[];
 extern unsigned char lbl_80295A20[];
 extern unsigned char lbl_80296044[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern int lbl_80367240;
 extern float lbl_8036ACD8;
 extern float lbl_8036ACE8;
@@ -185,8 +185,8 @@ asm void fn_8018BAC8(...) {
     clrlwi. r0, r3, 24
     beq L8bc0c
     lwz r5, 0x30(r30)
-    lis r3, lbl_802CA518@ha
-    addi r4, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r4, r3, MapGrid@l
     lfs f1, 0x4(r5)
     lfs f0, 0x8(r5)
     fctiwz f1, f1
@@ -313,9 +313,9 @@ asm void fn_8018BC28(...) {
     li r28, 0x1
     L8bce4:
     fctiwz f1, f31
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     fctiwz f0, f30
-    addi r4, r3, lbl_802CA518@l
+    addi r4, r3, MapGrid@l
     stfd f1, 0x38(r1)
     stfd f0, 0x40(r1)
     lwz r3, 0x3c(r1)

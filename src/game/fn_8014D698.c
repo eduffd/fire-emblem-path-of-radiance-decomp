@@ -56,7 +56,7 @@ typedef struct Obj {
 } Obj;
 
 extern unsigned char lbl_80277060[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char lbl_803206EC[];
 extern unsigned char lbl_8032BB58[];
@@ -133,7 +133,7 @@ void fn_8014D698(Obj* obj, unsigned char arg1, unsigned char arg2, unsigned int 
     fn_8005C4C4(fn_801E45FC(), 4);
     fn_8003F670(fnret);
     fn_800BE068(obj->fb4);
-    fn_801A7CDC(&lbl_80330EAC);
+    fn_801A7CDC(&BattleAnimState);
     fn_80016DE0();
     fn_8010FF90(&lbl_8032BB58);
     fn_800C341C(&lbl_803200AC);

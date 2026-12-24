@@ -1,11 +1,11 @@
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 void* fn_8014C5A8(const void* arg0, int arg1);
 
 int fn_80017318(const unsigned char* arg) {
     void* entry;
     unsigned char state;
-    entry = fn_8014C5A8(lbl_80330708, arg[0]);
+    entry = fn_8014C5A8(BMapState, arg[0]);
     if (entry == 0) {
         return 0;
     }

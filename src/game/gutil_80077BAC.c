@@ -2,17 +2,17 @@
 extern void fn_8001C914(...);
 extern void GetItemSlot(...);
 extern void fn_8009326C(...);
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 
 asm void fn_80077BAC(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
-    addi r30, r3, lbl_802EF4C8@l
+    addi r30, r3, BMapMenuState@l
     stw r29, 0x14(r1)
     stw r28, 0x10(r1)
     lbz r0, 0x12(r30)

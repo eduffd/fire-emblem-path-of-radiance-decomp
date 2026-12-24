@@ -9,8 +9,8 @@ extern void fn_8007DD78(...);
 extern void HeapAllocWrapper(...);
 extern void fn_801A7218(...);
 extern unsigned char lbl_8026C86C[];
-extern unsigned char lbl_80330708[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BMapState[];
+extern unsigned char BattleAnimState[];
 extern float lbl_80369418;
 extern float lbl_8036944C;
 extern float lbl_80369458;
@@ -70,9 +70,9 @@ asm void fn_80088D0C(...) {
     stw r3, 0x44(r4)
     lwz r3, 0x60(r31)
     bl fn_8006140C
-    lis r3, lbl_80330EAC@ha
+    lis r3, BattleAnimState@ha
     lwz r4, 0x58(r31)
-    addi r3, r3, lbl_80330EAC@l
+    addi r3, r3, BattleAnimState@l
     li r5, -0x1
     bl fn_801A7218
     lwz r3, 0x58(r31)
@@ -143,9 +143,9 @@ asm void fn_80088D0C(...) {
     mr r3, r31
     bl fn_8007DD78
     li r4, 0xff
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     stb r4, 0x8(r31)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lfs f1, lbl_80369464(r0)
     lfs f0, lbl_8036944C(r0)
     stfs f1, 0xc(r31)

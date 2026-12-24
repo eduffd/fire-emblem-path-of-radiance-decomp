@@ -1,5 +1,5 @@
-extern char lbl_802EF4C8[];
+extern char BMapMenuState[];
 
 void fn_800FBF54(void) {
-    *(int*)(*(char**)(lbl_802EF4C8 + 0) + 0x1a0) |= 1;
+    *(int*)(*(char**)(BMapMenuState + 0) + 0x1a0) |= 1;
 }

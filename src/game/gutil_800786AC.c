@@ -7,17 +7,17 @@ extern void GetItemSlot(...);
 extern void fn_8009339C(...);
 
 extern unsigned char lbl_8026C0B8[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 
 asm void fn_800786AC(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
-    addi r31, r3, lbl_802EF4C8@l
+    addi r31, r3, BMapMenuState@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     lbz r0, 0x12(r31)
@@ -46,16 +46,16 @@ asm void fn_800786AC(...) {
     xor r0, r0, r4
     or. r0, r3, r0
     beq L78774
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r4, 0x0(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8009339C
     clrlwi. r0, r3, 24
     beq L78774
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r4, 0x0(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8002BEFC
     lis r3, lbl_802EF4E0@ha
@@ -112,9 +112,9 @@ asm void fn_800787CC(...) {
 
 asm void fn_800787F8(...) {
     nofralloc
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0xf
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5
     stb r0, 0x8(r4)
     blr
@@ -124,10 +124,10 @@ asm void fn_80078810(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
-    addi r31, r3, lbl_802EF4C8@l
+    addi r31, r3, BMapMenuState@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     lbz r0, 0x12(r31)
@@ -156,16 +156,16 @@ asm void fn_80078810(...) {
     xor r0, r0, r4
     or. r0, r3, r0
     beq L788D8
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r4, 0x0(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8009339C
     clrlwi. r0, r3, 24
     beq L788D8
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     lwz r4, 0x0(r29)
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     lwz r3, 0x0(r3)
     bl fn_8002C034
     lis r3, lbl_802EF4E0@ha

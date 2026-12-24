@@ -3,7 +3,7 @@ extern void fn_800056CC(...);
 extern void fn_800A8A88(...);
 extern unsigned char jumptable_80285490[];
 extern unsigned char lbl_80269750[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 
 asm void DumpBattleAnimFields(...) {
     nofralloc
@@ -595,9 +595,9 @@ asm void DumpBattleAnimFields(...) {
     clrlwi. r3, r0, 24
     beq L33D48
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r3, r0, r4
     b L33D4C
     L33D48:

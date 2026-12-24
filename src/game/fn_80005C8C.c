@@ -1,7 +1,7 @@
 extern unsigned char lbl_80267B80[];
 extern unsigned char lbl_802F0308[];
 extern unsigned char lbl_802F0350[];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern unsigned char lbl_80367AEC;
 extern unsigned char lbl_80367AEE;
 extern unsigned char lbl_80367AF6;
@@ -55,5 +55,5 @@ void fn_80005C8C(void) {
     lbl_80367AEE = 0x64;
     lbl_80367AF6 = 0;
     fn_80146AF0();
-    lbl_80330708[0xa1] = 0x40;
+    BMapState[0xa1] = 0x40;
 }

@@ -46,7 +46,7 @@ extern void fn_8022C518(...);
 extern unsigned char lbl_802768A0[];
 extern unsigned char lbl_80291A68[];
 extern unsigned char lbl_803200AC[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern unsigned char lbl_80367098[];
 extern int lbl_80367110;
 extern int lbl_80367240;
@@ -854,11 +854,11 @@ asm void fn_80139884(...) {
     lfs f1, lbl_8036A674(r0)
     bl GetScaledFontHeight
     extsh r0, r29
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     subf r0, r3, r0
     li r29, 0x0
     srawi r0, r0, 1
-    addi r3, r4, lbl_80330708@l
+    addi r3, r4, BMapState@l
     extsh r28, r0
     bl fn_8014D8DC
     clrlwi. r0, r3, 24

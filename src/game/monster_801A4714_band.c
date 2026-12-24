@@ -145,7 +145,7 @@ void fn_801A4BE0(char* p) {
 
 extern int HasSkill(void*, int);
 extern void fn_801A64F8(char*, char*, char*);
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 void fn_801A4C8C(char* p) {
     unsigned char skip;
@@ -244,14 +244,14 @@ tail:
         {
             *(unsigned short*)(*(char**)(p + 0x560) + 0x22c) += 1;
             *(unsigned short*)(*(char**)(p + 0x560) + 0x22a) += 1;
-            *(unsigned char*)(*(char**)(p + 0x560) + 0x234) = *(unsigned char*)(lbl_80330708 + 0x10);
+            *(unsigned char*)(*(char**)(p + 0x560) + 0x234) = *(unsigned char*)(BMapState + 0x10);
         }
     } else if (*(signed char*)(p + 0x488) == 0) {
         AppendAnimField(p + 0x8a0, 0x17, 0);
         {
             *(unsigned short*)(*(char**)(p + 0x280) + 0x22c) += 1;
             *(unsigned short*)(*(char**)(p + 0x280) + 0x22a) += 1;
-            *(unsigned char*)(*(char**)(p + 0x280) + 0x234) = *(unsigned char*)(lbl_80330708 + 0x10);
+            *(unsigned char*)(*(char**)(p + 0x280) + 0x234) = *(unsigned char*)(BMapState + 0x10);
         }
     }
 }

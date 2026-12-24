@@ -39,7 +39,7 @@ extern void CreateProcChild(char* arg0, void* arg1);
 extern char lbl_8026E1B0[];
 extern char lbl_8028C678[];
 extern int lbl_803682A4;
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern double lbl_80369A68;
 extern double lbl_80369A78;
 extern double lbl_80369A80;
@@ -51,8 +51,8 @@ extern short lbl_8036C47C;
 extern char lbl_8036C47E;
 extern char lbl_8026E208[];
 extern char lbl_8028C6D8[];
-extern unsigned char lbl_802EF4C8[];
-extern int lbl_80330EAC;
+extern unsigned char BMapMenuState[];
+extern int BattleAnimState;
 
 asm void fn_800A5D1C(...) {
     nofralloc
@@ -124,9 +124,9 @@ asm void fn_800A5DC4(...) {
     rlwinm. r0, r0, 0, 25, 25
     beq L6090
     bl fn_8006E658
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r0, 0x4330
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     stw r0, 0x18(r1)
     lbz r0, 0xa1(r4)
     li r4, 0x2
@@ -342,9 +342,9 @@ asm void fn_800A6114(...) {
     rlwinm. r0, r0, 0, 25, 25
     beq L63B0
     bl fn_8006E658
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r0, 0x4330
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     stw r0, 0x18(r1)
     lbz r0, 0xa1(r4)
     li r5, 0x2
@@ -608,18 +608,18 @@ asm void fn_800A6510(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    addi r3, r4, lbl_802EF4C8@l
+    addi r3, r4, BMapMenuState@l
     lbz r4, 0xa(r3)
     lwz r3, 0x0(r3)
     extsb r4, r4
     bl fn_80094A08
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     lis r3, lbl_8028C6D8@ha
-    addi r5, r4, lbl_80330EAC@l
+    addi r5, r4, BattleAnimState@l
     lwz r0, 0xcac(r5)
     mr r4, r31
     addi r3, r3, lbl_8028C6D8@l

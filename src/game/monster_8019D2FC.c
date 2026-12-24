@@ -3,7 +3,7 @@ extern void fn_80023068(...);
 extern void fn_80194F54(...);
 extern void fn_801958C8(...);
 extern unsigned char lbl_8027AC38[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern float lbl_8036AF48;
 extern float lbl_8036AF58;
 extern float lbl_8036AF5C;
@@ -27,10 +27,10 @@ asm void fn_8019D9BC(...) {
     xoris r3, r28, 0x8000
     stw r3, 0x24(r1)
     xoris r0, r29, 0x8000
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lfd f2, lbl_8036AF50(r0)
     stw r4, 0x20(r1)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lfs f3, lbl_8036AF58(r0)
     lfd f0, 0x20(r1)
     stw r0, 0x2c(r1)

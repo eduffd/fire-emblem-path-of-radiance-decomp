@@ -17,7 +17,7 @@ extern void fn_8003C114(...);
 extern void fn_80092ADC(...);
 extern void HasSkill(...);
 extern char jumptable_8028D40C[];
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 extern float lbl_80369D18;
 
 asm void fn_800BD704(...) {
@@ -29,9 +29,9 @@ asm void fn_800BD704(...) {
     stw r31, 0x1c(r1)
     beq L800BD734
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r5, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r31, r0, r5
     b L800BD738
     L800BD734:

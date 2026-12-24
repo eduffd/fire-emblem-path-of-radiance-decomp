@@ -7,8 +7,8 @@ extern void fn_8003868C(void* arg0, void* arg1);
 extern void fn_800381EC(void* arg0, void* arg1);
 extern int CalculateMaxHp(void* arg0);
 
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char UnitTable[];
+extern unsigned char BMapMenuState[];
 
 typedef struct {
     unsigned char pad0[0x188];
@@ -18,7 +18,7 @@ typedef struct {
 } Mon;
 
 int fn_800BCC88(unsigned char arg0) {
-    register Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    register Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
@@ -29,11 +29,11 @@ int fn_800BCC88(unsigned char arg0) {
 }
 
 unsigned char fn_800BCD24(void) {
-    return lbl_802EF4C8[9];
+    return BMapMenuState[9];
 }
 
 unsigned char fn_800BCD34(void) {
-    void* p = *(void**)(lbl_802EF4C8 + 4);
+    void* p = *(void**)(BMapMenuState + 4);
     if (p != 0) {
         return *(unsigned char*)((char*)p + 0x198);
     }
@@ -41,7 +41,7 @@ unsigned char fn_800BCD34(void) {
 }
 
 unsigned char fn_800BCD58(void) {
-    void* p = *(void**)(lbl_802EF4C8 + 0);
+    void* p = *(void**)(BMapMenuState + 0);
     if (p != 0) {
         return *(unsigned char*)((char*)p + 0x198);
     }
@@ -49,7 +49,7 @@ unsigned char fn_800BCD58(void) {
 }
 
 int fn_800BCD7C(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -66,7 +66,7 @@ int fn_800BCD7C(unsigned char arg0) {
 }
 
 int fn_800BCDF0(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -83,7 +83,7 @@ int fn_800BCDF0(unsigned char arg0) {
 }
 
 unsigned char fn_800BCE64(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -94,7 +94,7 @@ unsigned char fn_800BCE64(unsigned char arg0, void* arg1) {
 }
 
 unsigned char fn_800BCED4(unsigned char arg0, char* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -105,7 +105,7 @@ unsigned char fn_800BCED4(unsigned char arg0, char* arg1) {
 }
 
 int fn_800BCF44(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -114,7 +114,7 @@ int fn_800BCF44(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BCF9C(unsigned char arg0, void* arg1) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -123,7 +123,7 @@ int fn_800BCF9C(unsigned char arg0, void* arg1) {
 }
 
 int fn_800BCFF4(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -131,7 +131,7 @@ int fn_800BCFF4(unsigned char arg0) {
 }
 
 signed char fn_800BD034(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -139,7 +139,7 @@ signed char fn_800BD034(unsigned char arg0) {
 }
 
 int fn_800BD08C(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }
@@ -147,7 +147,7 @@ int fn_800BD08C(unsigned char arg0) {
 }
 
 int fn_800BD0CC(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0) {
         return 0;
     }

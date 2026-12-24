@@ -6,15 +6,15 @@ extern void CreateProcChild(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
 extern unsigned char lbl_80294604[];
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapMenuState[];
+extern unsigned char BMapState[];
 extern double lbl_8036AB60;
 
 asm void fn_801772D8(...) {
     nofralloc
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     li r4, 0x0
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lbz r0, 0x51(r3)
     cmplwi r0, 0x0
     beq L772F4
@@ -73,9 +73,9 @@ asm void fn_801772FC(...) {
     addi r3, r3, lbl_80294604@l
     bl FindProcInstance
     mr r31, r3
-    lis r4, lbl_802EF4C8@ha
+    lis r4, BMapMenuState@ha
     stw r30, 0x60(r3)
-    addi r5, r4, lbl_802EF4C8@l
+    addi r5, r4, BMapMenuState@l
     li r0, 0x8b
     li r4, 0x30
     stb r0, 0x8(r5)

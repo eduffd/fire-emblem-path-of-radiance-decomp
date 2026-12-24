@@ -4227,7 +4227,7 @@ def build_config(args=None) -> ProjectConfig:
                 "outputs": build_out / "src" / "game" / "gutil_800703DC.reloc",
                 "rule": "reloc_insert",
                 "inputs": build_out / "src" / "game" / "gutil_800703DC.o",
-                "variables": {"sites": "0x6de:lbl_80330EAC:R_PPC_ADDR16_LO,0xa7e:lbl_80330EAC:R_PPC_ADDR16_LO"},
+                "variables": {"sites": "0x6de:BattleAnimState:R_PPC_ADDR16_LO,0xa7e:BattleAnimState:R_PPC_ADDR16_LO"},
             },
             {
                 "outputs": build_out / "src" / "game" / "monster_80097AB4.reloc",

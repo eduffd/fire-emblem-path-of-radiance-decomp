@@ -40,10 +40,10 @@ typedef struct Entry {
 } Entry;
 
 extern void* lbl_80367B68[2];
-extern Entry lbl_802B14E4[];
+extern Entry UnitTable[];
 extern unsigned char lbl_80277060[];
 extern unsigned char lbl_80293760[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 
 extern void fn_8001520C(void*, int);
 extern void BuildPhaseForceMask(int, void*);
@@ -93,7 +93,7 @@ void* fn_8014C604(void) {
     BuildPhaseForceMask(4, local);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        Entry* entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* q = (unsigned char*)entry->field190;
             if (local[q[8]] != 0) {
@@ -160,7 +160,7 @@ void fn_8014C7C0(Obj* obj, char* name) {
     fn_800408A8(0);
     fn_8004084C();
     fn_80041514(GetBMap(), buf);
-    fn_80023D14(&lbl_802CA518);
+    fn_80023D14(&MapGrid);
     fn_800AA15C();
     fn_800056CC((const char*)&lbl_80277060[0x15e], name);
 }

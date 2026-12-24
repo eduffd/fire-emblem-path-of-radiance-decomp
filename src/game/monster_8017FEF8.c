@@ -17,7 +17,7 @@ extern void fn_801673D0(...);
 extern void fn_8016758C(...);
 extern void fn_80176888(...);
 extern unsigned char lbl_802789F0[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char HelpWindowState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 extern int lbl_80368DC4;
@@ -217,9 +217,9 @@ asm void fn_80180084(...) {
     extsh. r0, r6
     blt L80180
     L80190:
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r29, 0x8(r5)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L80218
@@ -232,11 +232,11 @@ asm void fn_80180084(...) {
     lwz r0, 0x10(r1)
     lis r5, 0x4330
     lis r4, lbl_802789F0@ha
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     stw r0, 0x20(r1)
     addi r4, r4, lbl_802789F0@l
     lfd f2, lbl_8036ACA0(r0)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     lha r6, 0x20(r1)
     addi r4, r4, 0x3e
     lha r0, 0x22(r1)
@@ -271,8 +271,8 @@ asm void fn_80180084(...) {
     beq L803C4
     cmplwi r29, 0x0
     beq L803C4
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L803C4
@@ -369,8 +369,8 @@ asm void fn_80180084(...) {
     beq L80478
     cmplwi r29, 0x0
     beq L80478
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L80478
@@ -383,11 +383,11 @@ asm void fn_80180084(...) {
     lwz r0, 0x8(r1)
     lis r6, 0x4330
     lis r4, lbl_802789F0@ha
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     stw r0, 0x18(r1)
     addi r5, r4, lbl_802789F0@l
     lfd f2, lbl_8036ACA0(r0)
-    addi r3, r3, lbl_80330D68@l
+    addi r3, r3, HelpWindowState@l
     lha r7, 0x18(r1)
     mr r4, r31
     lha r0, 0x1a(r1)
@@ -403,9 +403,9 @@ asm void fn_80180084(...) {
     lfd f0, 0x28(r1)
     fsubs f2, f0, f2
     bl fn_8016758C
-    lis r3, lbl_80330D68@ha
+    lis r3, HelpWindowState@ha
     lwz r0, lbl_80368DC4(r0)
-    addi r4, r3, lbl_80330D68@l
+    addi r4, r3, HelpWindowState@l
     lwz r3, 0x0(r4)
     or r0, r3, r0
     stw r0, 0x0(r4)
@@ -413,20 +413,20 @@ asm void fn_80180084(...) {
     L80478:
     andi. r0, r28, 0xa00
     beq L804A4
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     beq L804A4
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl fn_801673D0
     b L8051C
     L804A4:
     rlwinm. r0, r28, 0, 22, 22
     beq L8051C
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L8051C

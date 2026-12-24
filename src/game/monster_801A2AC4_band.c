@@ -1,9 +1,9 @@
 /* Tail band of game/monster_801A2AC4.s: .text 0x801A2E3C-0x801A30B8. */
 
 extern unsigned char lbl_80297144[0xFC];
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern unsigned char lbl_802EF4E0[0x7D8];
-extern unsigned char lbl_80330EAC[0xCC4];
+extern unsigned char BattleAnimState[0xCC4];
 
 extern void CreateProcChild(void*, void*);
 extern void fn_8002A084(void);
@@ -27,7 +27,7 @@ typedef struct Entry {
     void* field190;
     unsigned char pad3[0xEC];
 } Entry;
-extern Entry lbl_802B14E4[0x9F];
+extern Entry UnitTable[0x9F];
 
 void fn_801A2FE0(void);
 
@@ -43,7 +43,7 @@ int fn_801A2E68(void) {
 void fn_801A2EA0(void* arg) {
     unsigned char var8;
     var8 = 0x43;
-    fn_80026770(lbl_802EF4C8, &var8);
+    fn_80026770(BMapMenuState, &var8);
     fn_800319E8(arg);
 }
 
@@ -52,17 +52,17 @@ int fn_801A2EEC(void) {
     unsigned char varC[4];
     unsigned char* p8 = &var8;
     varC[0] = 0x43;
-    fn_80026770(lbl_802EF4C8, varC);
-    var8 = lbl_802EF4C8[0x13];
-    fn_8002A784(*(void**)lbl_802EF4C8, p8);
+    fn_80026770(BMapMenuState, varC);
+    var8 = BMapMenuState[0x13];
+    fn_8002A784(*(void**)BMapMenuState, p8);
     return *(int*)lbl_802EF4E0 != 0;
 }
 
 int fn_801A2F54(void* arg) {
-    fn_801A75DC(lbl_80330EAC, *(void**)lbl_802EF4C8, -1);
-    fn_801A49AC(lbl_80330EAC, lbl_802EF4C8[0xa]);
-    fn_80036150(lbl_80330EAC);
-    fn_801A3B40(*(void**)fn_800285C0(lbl_802EF4C8), arg, fn_801A2FE0);
+    fn_801A75DC(BattleAnimState, *(void**)BMapMenuState, -1);
+    fn_801A49AC(BattleAnimState, BMapMenuState[0xa]);
+    fn_80036150(BattleAnimState);
+    fn_801A3B40(*(void**)fn_800285C0(BMapMenuState), arg, fn_801A2FE0);
     return 0;
 }
 
@@ -72,7 +72,7 @@ void fn_801A2FE0(void) {
     BuildPhaseForceMask(2, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
-        Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;
+        Entry* entry = idx != 0 ? &UnitTable[idx - 1] : 0;
         if (entry->field188 != 0) {
             unsigned char* s = (unsigned char*)entry->field190;
             if (buffer[s[8]] != 0) {
@@ -81,6 +81,6 @@ void fn_801A2FE0(void) {
             }
         }
     }
-    fn_800381EC((char*)lbl_80330EAC, CalculateMaxHp((char*)lbl_80330EAC));
-    fn_80104480(lbl_80330EAC + 0x1a4);
+    fn_800381EC((char*)BattleAnimState, CalculateMaxHp((char*)BattleAnimState));
+    fn_80104480(BattleAnimState + 0x1a4);
 }

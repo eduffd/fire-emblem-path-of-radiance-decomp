@@ -13,7 +13,7 @@ extern int fn_801E3308(void*);
 extern int sprintf(char*, char*, ...);
 
 extern char lbl_8026D8D8[0x1000];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 extern unsigned char lbl_8032BB58[0x204];
 extern char lbl_80312270[0x20];
 extern char lbl_80312338[0x20];
@@ -79,9 +79,9 @@ int fn_800A0BFC(int arg0, int arg1, void* arg2) {
 }
 
 char* fn_800A0C44(int arg0, void* arg1) {
-    int y = *(float*)((char*)lbl_80330708 + 0x528);
-    int x = *(float*)((char*)lbl_80330708 + 0x524);
-    void* q = GetBMap(lbl_80330708);
+    int y = *(float*)((char*)BMapState + 0x528);
+    int x = *(float*)((char*)BMapState + 0x524);
+    void* q = GetBMap(BMapState);
     q = fn_80047178(q, (signed char)x, (signed char)y);
     *(unsigned char*)((char*)arg1 + 0x39) = 2;
     if (q == 0) {

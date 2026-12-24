@@ -3,7 +3,7 @@ extern void fn_800056CC(...);
 extern void fn_800EB774(...);
 extern void fn_801E0B48(...);
 extern unsigned char lbl_8026D8D8[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_803682F0;
 
 asm void fn_8009EAB4(...) {
@@ -23,9 +23,9 @@ asm void fn_8009EAB4(...) {
     bl fn_800056CC
     b L9EB68
     L9EAEC:
-    lis r4, lbl_80330708@ha
+    lis r4, BMapState@ha
     lis r3, 0x6666
-    addi r4, r4, lbl_80330708@l
+    addi r4, r4, BMapState@l
     mr r6, r31
     lfs f1, 0x524(r4)
     addi r7, r3, 0x6667

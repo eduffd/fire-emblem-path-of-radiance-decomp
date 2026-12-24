@@ -35,9 +35,9 @@ extern unsigned char lbl_80284DF0[];
 extern unsigned char lbl_80284E00[];
 extern unsigned char lbl_80284E10[];
 extern unsigned char lbl_80284E20[];
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8032BB58[];
 
@@ -62,9 +62,9 @@ asm void fn_80029858(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r31, r29
-    addi r0, r3, lbl_802CA518@l
+    addi r0, r3, MapGrid@l
     extsb r30, r28
     add r3, r0, r30
     slwi r0, r31, 6
@@ -91,9 +91,9 @@ asm void fn_80029858(...) {
     mtctr r12
     bctrl
     L29910:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r4, r30, 0x1
-    lwz r0, lbl_802CA518@l(r3)
+    lwz r0, MapGrid@l(r3)
     cmpw r4, r0
     bge L29940
     lwz r12, 0x8(r1)
@@ -104,9 +104,9 @@ asm void fn_80029858(...) {
     mtctr r12
     bctrl
     L29940:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r5, r31, 0x1
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lwz r0, 0x4(r3)
     cmpw r5, r0
     bge L29974
@@ -165,8 +165,8 @@ asm void fn_800299B8(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -188,9 +188,9 @@ asm void fn_800299B8(...) {
     cmplwi r3, 0x0
     beq L29a8c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29a90
     L29a8c:
@@ -208,8 +208,8 @@ asm void fn_800299B8(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L29b14
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -217,9 +217,9 @@ asm void fn_800299B8(...) {
     cmplwi r3, 0x0
     beq L29af4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29af8
     L29af4:
@@ -237,8 +237,8 @@ asm void fn_800299B8(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L29b80
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -247,9 +247,9 @@ asm void fn_800299B8(...) {
     cmplwi r3, 0x0
     beq L29b60
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29b64
     L29b60:
@@ -267,8 +267,8 @@ asm void fn_800299B8(...) {
     clrlwi. r0, r0, 31
     beq L29be8
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -276,9 +276,9 @@ asm void fn_800299B8(...) {
     cmplwi r3, 0x0
     beq L29bc8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29bcc
     L29bc8:
@@ -326,8 +326,8 @@ asm void fn_80029C08(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -349,9 +349,9 @@ asm void fn_80029C08(...) {
     cmplwi r3, 0x0
     beq L29cd0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29cd4
     L29cd0:
@@ -369,8 +369,8 @@ asm void fn_80029C08(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L29d58
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -378,9 +378,9 @@ asm void fn_80029C08(...) {
     cmplwi r3, 0x0
     beq L29d38
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29d3c
     L29d38:
@@ -398,8 +398,8 @@ asm void fn_80029C08(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L29dc4
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -408,9 +408,9 @@ asm void fn_80029C08(...) {
     cmplwi r3, 0x0
     beq L29da4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29da8
     L29da4:
@@ -428,8 +428,8 @@ asm void fn_80029C08(...) {
     clrlwi. r0, r0, 31
     beq L29e2c
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -437,9 +437,9 @@ asm void fn_80029C08(...) {
     cmplwi r3, 0x0
     beq L29e0c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29e10
     L29e0c:
@@ -484,8 +484,8 @@ asm void fn_80029E4C(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -507,9 +507,9 @@ asm void fn_80029E4C(...) {
     cmplwi r3, 0x0
     beq L29f08
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29f0c
     L29f08:
@@ -527,8 +527,8 @@ asm void fn_80029E4C(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L29f90
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -536,9 +536,9 @@ asm void fn_80029E4C(...) {
     cmplwi r3, 0x0
     beq L29f70
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29f74
     L29f70:
@@ -556,8 +556,8 @@ asm void fn_80029E4C(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L29ffc
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -566,9 +566,9 @@ asm void fn_80029E4C(...) {
     cmplwi r3, 0x0
     beq L29fdc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L29fe0
     L29fdc:
@@ -586,8 +586,8 @@ asm void fn_80029E4C(...) {
     clrlwi. r0, r0, 31
     beq L2a064
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -595,9 +595,9 @@ asm void fn_80029E4C(...) {
     cmplwi r3, 0x0
     beq L2a044
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a048
     L2a044:
@@ -642,8 +642,8 @@ asm void fn_8002A084(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -665,9 +665,9 @@ asm void fn_8002A084(...) {
     cmplwi r3, 0x0
     beq L2a140
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a144
     L2a140:
@@ -685,8 +685,8 @@ asm void fn_8002A084(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2a1c8
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -694,9 +694,9 @@ asm void fn_8002A084(...) {
     cmplwi r3, 0x0
     beq L2a1a8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a1ac
     L2a1a8:
@@ -714,8 +714,8 @@ asm void fn_8002A084(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2a234
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -724,9 +724,9 @@ asm void fn_8002A084(...) {
     cmplwi r3, 0x0
     beq L2a214
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a218
     L2a214:
@@ -744,8 +744,8 @@ asm void fn_8002A084(...) {
     clrlwi. r0, r0, 31
     beq L2a29c
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -753,9 +753,9 @@ asm void fn_8002A084(...) {
     cmplwi r3, 0x0
     beq L2a27c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a280
     L2a27c:
@@ -800,8 +800,8 @@ asm void fn_8002A2BC(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -823,9 +823,9 @@ asm void fn_8002A2BC(...) {
     cmplwi r3, 0x0
     beq L2a378
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a37c
     L2a378:
@@ -843,8 +843,8 @@ asm void fn_8002A2BC(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2a400
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -852,9 +852,9 @@ asm void fn_8002A2BC(...) {
     cmplwi r3, 0x0
     beq L2a3e0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a3e4
     L2a3e0:
@@ -872,8 +872,8 @@ asm void fn_8002A2BC(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2a46c
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -882,9 +882,9 @@ asm void fn_8002A2BC(...) {
     cmplwi r3, 0x0
     beq L2a44c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a450
     L2a44c:
@@ -902,8 +902,8 @@ asm void fn_8002A2BC(...) {
     clrlwi. r0, r0, 31
     beq L2a4d4
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -911,9 +911,9 @@ asm void fn_8002A2BC(...) {
     cmplwi r3, 0x0
     beq L2a4b4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a4b8
     L2a4b4:
@@ -979,9 +979,9 @@ asm void map_tile_dispatch(...) {
     mtctr r12
     bctrl
     L2a590:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r28, r30
-    lwz r0, lbl_802CA518@l(r3)
+    lwz r0, MapGrid@l(r3)
     addi r4, r28, 0x1
     cmpw r4, r0
     bge L2a5c4
@@ -993,9 +993,9 @@ asm void map_tile_dispatch(...) {
     mtctr r12
     bctrl
     L2a5c4:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r5, r29, 0x1
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lwz r0, 0x4(r3)
     cmpw r5, r0
     bge L2a5f8
@@ -1069,9 +1069,9 @@ asm void fn_8002A63C(...) {
     mtctr r12
     bctrl
     L2a6d8:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r28, r30
-    lwz r0, lbl_802CA518@l(r3)
+    lwz r0, MapGrid@l(r3)
     addi r4, r28, 0x1
     cmpw r4, r0
     bge L2a70c
@@ -1083,9 +1083,9 @@ asm void fn_8002A63C(...) {
     mtctr r12
     bctrl
     L2a70c:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r5, r29, 0x1
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lwz r0, 0x4(r3)
     cmpw r5, r0
     bge L2a740
@@ -1159,9 +1159,9 @@ asm void fn_8002A784(...) {
     mtctr r12
     bctrl
     L2a820:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r28, r30
-    lwz r0, lbl_802CA518@l(r3)
+    lwz r0, MapGrid@l(r3)
     addi r4, r28, 0x1
     cmpw r4, r0
     bge L2a854
@@ -1173,9 +1173,9 @@ asm void fn_8002A784(...) {
     mtctr r12
     bctrl
     L2a854:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r5, r29, 0x1
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lwz r0, 0x4(r3)
     cmpw r5, r0
     bge L2a888
@@ -1228,9 +1228,9 @@ asm void fn_8002A8CC(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
@@ -1238,16 +1238,16 @@ asm void fn_8002A8CC(...) {
     lbz r23, 0x19f(r4)
     lbz r24, 0x19e(r4)
     bl fn_8001DD54
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r23
     mr r4, r24
     mr r6, r22
     bl fn_8002011C
     lbz r0, 0x1d(r25)
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     li r28, 0x0
     mr r25, r28
     extsb r31, r0
@@ -1270,9 +1270,9 @@ asm void fn_8002A8CC(...) {
     beq L2a9e4
     beq L2a9cc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2a9d0
     L2a9cc:
@@ -1329,9 +1329,9 @@ asm void fn_8002AA34(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
@@ -1339,16 +1339,16 @@ asm void fn_8002AA34(...) {
     lbz r23, 0x19f(r4)
     lbz r24, 0x19e(r4)
     bl fn_8001DD54
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r23
     mr r4, r24
     mr r6, r22
     bl fn_8002011C
     lbz r0, 0x1d(r25)
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     li r28, 0x0
     mr r25, r28
     extsb r31, r0
@@ -1371,9 +1371,9 @@ asm void fn_8002AA34(...) {
     beq L2ab4c
     beq L2ab34
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2ab38
     L2ab34:
@@ -1430,9 +1430,9 @@ asm void fn_8002AB9C(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
@@ -1440,16 +1440,16 @@ asm void fn_8002AB9C(...) {
     lbz r23, 0x19f(r4)
     lbz r24, 0x19e(r4)
     bl fn_8001DD54
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r23
     mr r4, r24
     mr r6, r22
     bl fn_8002011C
     lbz r0, 0x1d(r25)
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     li r28, 0x0
     mr r25, r28
     extsb r31, r0
@@ -1472,9 +1472,9 @@ asm void fn_8002AB9C(...) {
     beq L2acb4
     beq L2ac9c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2aca0
     L2ac9c:
@@ -1531,9 +1531,9 @@ asm void fn_8002AD04(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
@@ -1541,16 +1541,16 @@ asm void fn_8002AD04(...) {
     lbz r23, 0x19f(r4)
     lbz r24, 0x19e(r4)
     bl fn_8001DD54
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r23
     mr r4, r24
     mr r6, r22
     bl fn_8002011C
     lbz r0, 0x1d(r25)
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     li r28, 0x0
     mr r25, r28
     extsb r31, r0
@@ -1573,9 +1573,9 @@ asm void fn_8002AD04(...) {
     beq L2ae1c
     beq L2ae04
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2ae08
     L2ae04:
@@ -1632,8 +1632,8 @@ asm void fn_8002AE6C(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -1655,9 +1655,9 @@ asm void fn_8002AE6C(...) {
     cmplwi r3, 0x0
     beq L2af28
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2af2c
     L2af28:
@@ -1675,8 +1675,8 @@ asm void fn_8002AE6C(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2afb0
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -1684,9 +1684,9 @@ asm void fn_8002AE6C(...) {
     cmplwi r3, 0x0
     beq L2af90
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2af94
     L2af90:
@@ -1704,8 +1704,8 @@ asm void fn_8002AE6C(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2b01c
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -1714,9 +1714,9 @@ asm void fn_8002AE6C(...) {
     cmplwi r3, 0x0
     beq L2affc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b000
     L2affc:
@@ -1734,8 +1734,8 @@ asm void fn_8002AE6C(...) {
     clrlwi. r0, r0, 31
     beq L2b084
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -1743,9 +1743,9 @@ asm void fn_8002AE6C(...) {
     cmplwi r3, 0x0
     beq L2b064
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b068
     L2b064:
@@ -1790,9 +1790,9 @@ asm void fn_8002B0A4(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lbz r31, 0x19f(r28)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r30, 0x19e(r28)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     extsb r31, r31
     extsb r30, r30
     slwi r28, r31, 6
@@ -1812,9 +1812,9 @@ asm void fn_8002B0A4(...) {
     cmplwi r3, 0x0
     beq L2b15c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b160
     L2b15c:
@@ -1832,8 +1832,8 @@ asm void fn_8002B0A4(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2b1e4
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -1841,9 +1841,9 @@ asm void fn_8002B0A4(...) {
     cmplwi r3, 0x0
     beq L2b1c4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b1c8
     L2b1c4:
@@ -1861,8 +1861,8 @@ asm void fn_8002B0A4(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2b250
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -1871,9 +1871,9 @@ asm void fn_8002B0A4(...) {
     cmplwi r3, 0x0
     beq L2b230
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b234
     L2b230:
@@ -1891,8 +1891,8 @@ asm void fn_8002B0A4(...) {
     clrlwi. r0, r0, 31
     beq L2b2b8
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -1900,9 +1900,9 @@ asm void fn_8002B0A4(...) {
     cmplwi r3, 0x0
     beq L2b298
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b29c
     L2b298:
@@ -1916,9 +1916,9 @@ asm void fn_8002B0A4(...) {
     mtctr r12
     bctrl
     L2b2b8:
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x0
-    addi r3, r3, lbl_802EF4C8@l
+    addi r3, r3, BMapMenuState@l
     stw r0, 0x4(r3)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -1951,8 +1951,8 @@ asm void fn_8002B2E8(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -1974,9 +1974,9 @@ asm void fn_8002B2E8(...) {
     cmplwi r3, 0x0
     beq L2b3a4
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b3a8
     L2b3a4:
@@ -1994,8 +1994,8 @@ asm void fn_8002B2E8(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2b42c
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -2003,9 +2003,9 @@ asm void fn_8002B2E8(...) {
     cmplwi r3, 0x0
     beq L2b40c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b410
     L2b40c:
@@ -2023,8 +2023,8 @@ asm void fn_8002B2E8(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2b498
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -2033,9 +2033,9 @@ asm void fn_8002B2E8(...) {
     cmplwi r3, 0x0
     beq L2b478
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b47c
     L2b478:
@@ -2053,8 +2053,8 @@ asm void fn_8002B2E8(...) {
     clrlwi. r0, r0, 31
     beq L2b500
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -2062,9 +2062,9 @@ asm void fn_8002B2E8(...) {
     cmplwi r3, 0x0
     beq L2b4e0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b4e4
     L2b4e0:
@@ -2109,8 +2109,8 @@ asm void fn_8002B520(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r0, 0x19f(r4)
     lbz r30, 0x19e(r4)
     extsb r31, r0
@@ -2132,9 +2132,9 @@ asm void fn_8002B520(...) {
     cmplwi r3, 0x0
     beq L2b5dc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b5e0
     L2b5dc:
@@ -2152,8 +2152,8 @@ asm void fn_8002B520(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2b664
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -2161,9 +2161,9 @@ asm void fn_8002B520(...) {
     cmplwi r3, 0x0
     beq L2b644
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b648
     L2b644:
@@ -2181,8 +2181,8 @@ asm void fn_8002B520(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2b6d0
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -2191,9 +2191,9 @@ asm void fn_8002B520(...) {
     cmplwi r3, 0x0
     beq L2b6b0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b6b4
     L2b6b0:
@@ -2211,8 +2211,8 @@ asm void fn_8002B520(...) {
     clrlwi. r0, r0, 31
     beq L2b738
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -2220,9 +2220,9 @@ asm void fn_8002B520(...) {
     cmplwi r3, 0x0
     beq L2b718
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b71c
     L2b718:
@@ -2264,14 +2264,14 @@ asm void fn_8002B758(...) {
     stw r5, 0x8(r1)
     bl fn_8002F728
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lwz r4, 0x194(r4)
     lwz r4, 0x18c(r4)
     bl fn_800227F8
     lwz r4, 0xc(r1)
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     lbz r31, 0x19f(r4)
     lbz r29, 0x19e(r4)
     extsb r28, r31
@@ -2356,9 +2356,9 @@ asm void fn_8002B89C(...) {
     stw r28, 0xc(r1)
     bl fn_8002F728
     lbz r3, 0x19e(r28)
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     lbz r0, 0x19f(r28)
-    addi r4, r4, lbl_802CA518@l
+    addi r4, r4, MapGrid@l
     extsb r3, r3
     extsb r0, r0
     add r3, r4, r3
@@ -2389,9 +2389,9 @@ asm void fn_8002B89C(...) {
     cmplwi r3, 0x0
     beq L2b980
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b984
     L2b980:
@@ -2409,8 +2409,8 @@ asm void fn_8002B89C(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2ba08
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -2418,9 +2418,9 @@ asm void fn_8002B89C(...) {
     cmplwi r3, 0x0
     beq L2b9e8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2b9ec
     L2b9e8:
@@ -2438,8 +2438,8 @@ asm void fn_8002B89C(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2ba74
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -2448,9 +2448,9 @@ asm void fn_8002B89C(...) {
     cmplwi r3, 0x0
     beq L2ba54
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2ba58
     L2ba54:
@@ -2468,8 +2468,8 @@ asm void fn_8002B89C(...) {
     clrlwi. r0, r0, 31
     beq L2badc
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -2477,9 +2477,9 @@ asm void fn_8002B89C(...) {
     cmplwi r3, 0x0
     beq L2babc
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2bac0
     L2babc:
@@ -2525,9 +2525,9 @@ asm void fn_8002BAFC(...) {
     stw r4, 0x10(r1)
     bl fn_8002F728
     lbz r0, 0x19f(r28)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x19e(r28)
-    addi r5, r3, lbl_802CA518@l
+    addi r5, r3, MapGrid@l
     extsb r30, r0
     extsb r29, r4
     add r4, r5, r29
@@ -2551,9 +2551,9 @@ asm void fn_8002BAFC(...) {
     cmplwi r3, 0x0
     beq L2bbc8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2bbcc
     L2bbc8:
@@ -2571,8 +2571,8 @@ asm void fn_8002BAFC(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2bc50
     addi r0, r29, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r31
@@ -2580,9 +2580,9 @@ asm void fn_8002BAFC(...) {
     cmplwi r3, 0x0
     beq L2bc30
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2bc34
     L2bc30:
@@ -2600,8 +2600,8 @@ asm void fn_8002BAFC(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2bcbc
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r29
     slwi r0, r0, 6
@@ -2610,9 +2610,9 @@ asm void fn_8002BAFC(...) {
     cmplwi r3, 0x0
     beq L2bc9c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2bca0
     L2bc9c:
@@ -2630,8 +2630,8 @@ asm void fn_8002BAFC(...) {
     clrlwi. r0, r0, 31
     beq L2bd24
     subi r0, r29, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r31
@@ -2639,9 +2639,9 @@ asm void fn_8002BAFC(...) {
     cmplwi r3, 0x0
     beq L2bd04
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2bd08
     L2bd04:
@@ -2700,9 +2700,9 @@ asm void fn_8002BD44(...) {
     stw r5, 0x8(r1)
     stw r0, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lbz r3, 0x4(r23)
     bl fn_80019E24
@@ -2711,22 +2711,22 @@ asm void fn_8002BD44(...) {
     lbz r24, 0x1d(r3)
     lbz r26, 0x0(r23)
     bl fn_8001DDBC
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r25
     mr r4, r26
     mr r6, r24
     bl fn_8002011C
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r4, 0x0(r23)
     lbz r5, 0x1(r23)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lbz r6, 0x3(r23)
     bl fn_8001EF80
     lbz r0, 0x1d(r22)
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     li r28, 0x0
     mr r25, r28
     extsb r31, r0
@@ -2749,9 +2749,9 @@ asm void fn_8002BD44(...) {
     beq L2beac
     beq L2be94
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2be98
     L2be94:
@@ -2809,9 +2809,9 @@ asm void fn_8002BEFC(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r24
@@ -2819,16 +2819,16 @@ asm void fn_8002BEFC(...) {
     lbz r28, 0x19f(r4)
     lbz r29, 0x19e(r4)
     bl fn_8001DDBC
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r28
     mr r4, r29
     mr r6, r27
     bl fn_8002011C
     lbz r0, 0x1d(r24)
-    lis r3, lbl_802CA518@ha
-    addi r29, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r29, r3, MapGrid@l
     li r27, 0x0
     stw r0, 0x10(r1)
     mr r25, r27
@@ -2893,9 +2893,9 @@ asm void fn_8002C034(...) {
     mr r3, r0
     stw r6, 0x8(r1)
     bl fn_8002F728
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     li r4, 0x6
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     bl SetActiveMapGrid
     lwz r4, 0xc(r1)
     mr r3, r25
@@ -2903,16 +2903,16 @@ asm void fn_8002C034(...) {
     lbz r23, 0x19f(r4)
     lbz r24, 0x19e(r4)
     bl fn_8001DDBC
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     mr r7, r3
-    addi r3, r4, lbl_802CA518@l
+    addi r3, r4, MapGrid@l
     mr r5, r23
     mr r4, r24
     mr r6, r22
     bl fn_8002011C
     lbz r0, 0x1d(r25)
-    lis r3, lbl_802CA518@ha
-    addi r30, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r30, r3, MapGrid@l
     li r28, 0x0
     stw r0, 0x10(r1)
     mr r25, r28
@@ -2936,9 +2936,9 @@ asm void fn_8002C034(...) {
     beq L2c144
     beq L2c12c
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c130
     L2c12c:
@@ -2993,9 +2993,9 @@ asm void fn_8002C194(...) {
     stb r4, 0x10(r1)
     bl fn_8002F728
     lbz r31, 0x19f(r27)
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     lbz r30, 0x19e(r27)
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     extsb r31, r31
     extsb r30, r30
     slwi r28, r31, 6
@@ -3015,9 +3015,9 @@ asm void fn_8002C194(...) {
     cmplwi r3, 0x0
     beq L2c244
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c248
     L2c244:
@@ -3035,8 +3035,8 @@ asm void fn_8002C194(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2c2cc
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -3044,9 +3044,9 @@ asm void fn_8002C194(...) {
     cmplwi r3, 0x0
     beq L2c2ac
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c2b0
     L2c2ac:
@@ -3064,8 +3064,8 @@ asm void fn_8002C194(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2c338
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -3074,9 +3074,9 @@ asm void fn_8002C194(...) {
     cmplwi r3, 0x0
     beq L2c318
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c31c
     L2c318:
@@ -3094,8 +3094,8 @@ asm void fn_8002C194(...) {
     clrlwi. r0, r0, 31
     beq L2c3a0
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -3103,9 +3103,9 @@ asm void fn_8002C194(...) {
     cmplwi r3, 0x0
     beq L2c380
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c384
     L2c380:
@@ -3188,10 +3188,10 @@ asm void fn_8002C47C(...) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x34(r1)
     stmw r23, 0xc(r1)
-    addi r30, r5, lbl_802CA518@l
+    addi r30, r5, MapGrid@l
     mr r23, r3
     extsb r26, r4
     addis r27, r30, 0x1
@@ -3242,10 +3242,10 @@ asm void fn_8002C530(...) {
     nofralloc
     stwu r1, -0x40(r1)
     mflr r0
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     stw r0, 0x44(r1)
     stmw r21, 0x14(r1)
-    addi r31, r5, lbl_802CA518@l
+    addi r31, r5, MapGrid@l
     mr r22, r3
     extsb r25, r4
     mr r27, r31
@@ -3269,9 +3269,9 @@ asm void fn_8002C530(...) {
     beq L2c5c8
     beq L2c5b0
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c5b4
     L2c5b0:
@@ -3325,9 +3325,9 @@ asm void fn_8002C618(...) {
     mtctr r12
     bctrl
     L2c654:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     extsb r30, r28
-    lwz r0, lbl_802CA518@l(r3)
+    lwz r0, MapGrid@l(r3)
     addi r4, r30, 0x1
     cmpw r4, r0
     bge L2c688
@@ -3339,9 +3339,9 @@ asm void fn_8002C618(...) {
     mtctr r12
     bctrl
     L2c688:
-    lis r3, lbl_802CA518@ha
+    lis r3, MapGrid@ha
     addi r5, r31, 0x1
-    addi r3, r3, lbl_802CA518@l
+    addi r3, r3, MapGrid@l
     lwz r0, 0x4(r3)
     cmpw r5, r0
     bge L2c6bc
@@ -3378,11 +3378,11 @@ asm void fn_8002C6F4(...) {
     stmw r27, 0xc(r1)
     extsb r31, r5
     extsb r30, r4
-    lis r5, lbl_802CA518@ha
+    lis r5, MapGrid@ha
     slwi r28, r31, 6
     mr r27, r3
     add r0, r30, r28
-    addi r3, r5, lbl_802CA518@l
+    addi r3, r5, MapGrid@l
     slwi r0, r0, 1
     add r29, r3, r0
     lhz r0, 0x408e(r29)
@@ -3398,9 +3398,9 @@ asm void fn_8002C6F4(...) {
     cmplwi r3, 0x0
     beq L2c770
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c774
     L2c770:
@@ -3418,8 +3418,8 @@ asm void fn_8002C6F4(...) {
     rlwinm. r0, r0, 0, 30, 30
     beq L2c7f8
     addi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -3427,9 +3427,9 @@ asm void fn_8002C6F4(...) {
     cmplwi r3, 0x0
     beq L2c7d8
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c7dc
     L2c7d8:
@@ -3447,8 +3447,8 @@ asm void fn_8002C6F4(...) {
     rlwinm. r0, r0, 0, 29, 29
     beq L2c864
     addi r0, r31, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r3, r3, r30
     slwi r0, r0, 6
@@ -3457,9 +3457,9 @@ asm void fn_8002C6F4(...) {
     cmplwi r3, 0x0
     beq L2c844
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c848
     L2c844:
@@ -3477,8 +3477,8 @@ asm void fn_8002C6F4(...) {
     clrlwi. r0, r0, 31
     beq L2c8cc
     subi r0, r30, 0x1
-    lis r3, lbl_802CA518@ha
-    addi r3, r3, lbl_802CA518@l
+    lis r3, MapGrid@ha
+    addi r3, r3, MapGrid@l
     extsb r0, r0
     add r0, r3, r0
     add r3, r0, r28
@@ -3486,9 +3486,9 @@ asm void fn_8002C6F4(...) {
     cmplwi r3, 0x0
     beq L2c8ac
     subi r0, r3, 0x1
-    lis r3, lbl_802B14E4@ha
+    lis r3, UnitTable@ha
     mulli r4, r0, 0x280
-    addi r0, r3, lbl_802B14E4@l
+    addi r0, r3, UnitTable@l
     add r4, r0, r4
     b L2c8b0
     L2c8ac:

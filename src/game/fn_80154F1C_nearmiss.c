@@ -11,7 +11,7 @@ extern void Prim2DIncrementPrimCount(void);
 extern short lbl_80367F98;
 extern short lbl_80367F9C;
 extern void* lbl_803680C8;
-extern unsigned char lbl_80330D18[];
+extern unsigned char MonsterTexObj[];
 
 /* dance-magic home grant (rows 1100/1455): this TU emits the shared
    int-to-double bias literal; the data_8036A868.c placeholder retires. */
@@ -43,7 +43,7 @@ void fn_80154F1C(short a, short b, int mode, int value, int flag) {
         break;
     }
 
-    GXInitTexObjFromEntry(lbl_803680C8, &lbl_80330D18, 0x21);
+    GXInitTexObjFromEntry(lbl_803680C8, &MonsterTexObj, 0x21);
     p = buf;
     flag |= 1;
     while (*p != 0) {
@@ -58,7 +58,7 @@ void fn_80154F1C(short a, short b, int mode, int value, int flag) {
         dx = q[2] - q[0];
         if (dx != 0 && dy != 0) {
             Prim2DBeginStateSetup();
-            Prim2DSetTextureObject(&lbl_80330D18, flag);
+            Prim2DSetTextureObject(&MonsterTexObj, flag);
             Prim2DEndStateSetup();
             Prim2DAddPrimitive(1);
             Prim2DSetQuadOffset(a, b, q[0], q[1], dx, dy);

@@ -3,7 +3,7 @@
    trampolines, three lbl_80268D90 string-offset getters, constant thunks and
    one array indexer. */
 
-extern char lbl_80330D68[];
+extern char HelpWindowState[];
 extern char lbl_80268D90[];
 
 extern int IsHelpProcActive(void* arg0);
@@ -17,11 +17,11 @@ struct B {
 };
 
 int fn_80025440(void) {
-    return (IsHelpProcActive(lbl_80330D68) & 0xFF) != 0 ? 0x40 : 0x20;
+    return (IsHelpProcActive(HelpWindowState) & 0xFF) != 0 ? 0x40 : 0x20;
 }
 
 int fn_80025478(void) {
-    return (IsHelpProcActive(lbl_80330D68) & 0xFF) != 0 ? 0x40 : 0x9;
+    return (IsHelpProcActive(HelpWindowState) & 0xFF) != 0 ? 0x40 : 0x9;
 }
 
 /* the two trampolines chain both loads through r12 with this held in r3;

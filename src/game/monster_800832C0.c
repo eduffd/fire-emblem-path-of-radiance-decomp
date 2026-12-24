@@ -72,7 +72,7 @@ extern void MatrixTransformPoint(...);
 
 extern unsigned char lbl_8026C86C[];
 extern unsigned char lbl_802F0308[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern char lbl_803674B8;
 extern short lbl_803674BC;
 extern int lbl_803674F4;
@@ -1291,8 +1291,8 @@ asm void fn_80083F08(...) {
     bl Prim2DSetColor
     bl Prim2DCompleteQuad
     bl Prim2DIncrementPrimCount
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     addi r3, r3, 0x3c0
     bl fn_801660A8
     mr r4, r3

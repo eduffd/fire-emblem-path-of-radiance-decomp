@@ -3,7 +3,7 @@
  * disassembly: GXSetupTempTexture allocates the 0x20-byte record and stores width
  * and height at 0x10/0x14; GXInitTempTexObj initializes GXInitTexObj from
  * those fields and the buffer at 0x1c; GXCopyFrameToTempTex passes that
- * buffer to GXCopyTex; GXDestroyTempTex frees it with fn_800C4588. Unnamed
+ * buffer to GXCopyTex; GXDestroyTempTex frees it with HeapFree. Unnamed
  * spans stay padded. */
 #ifndef GAME_GX_TEMP_TEXTURE_H
 #define GAME_GX_TEMP_TEXTURE_H

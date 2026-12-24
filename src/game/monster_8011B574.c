@@ -7,8 +7,8 @@ extern void fn_80071D28(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008C1D8(...);
 extern int IsHelpProcActive(unsigned char*);
-extern unsigned char lbl_802EF4C8[];
-extern unsigned char lbl_80330D68[];
+extern unsigned char BMapMenuState[];
+extern unsigned char HelpWindowState[];
 extern char lbl_80367A48;
 extern int lbl_80367110;
 extern int lbl_80367240;
@@ -153,7 +153,7 @@ int fn_8011B74C(void) {
 }
 
 int fn_8011B754(void) {
-    return (IsHelpProcActive(lbl_80330D68) & 0xff) ? 0x40 : 0x10;
+    return (IsHelpProcActive(HelpWindowState) & 0xff) ? 0x40 : 0x10;
 }
 
 asm void fn_8011B78C(...) {
@@ -200,8 +200,8 @@ asm void fn_8011B78C(...) {
     and r29, r5, r3
     rlwinm. r0, r29, 0, 23, 23
     beq L1B860
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L1B860
@@ -260,17 +260,17 @@ asm void fn_8011B78C(...) {
     L1B900:
     rlwinm. r0, r29, 0, 19, 19
     beq L1B940
-    lis r3, lbl_80330D68@ha
-    addi r3, r3, lbl_80330D68@l
+    lis r3, HelpWindowState@ha
+    addi r3, r3, HelpWindowState@l
     bl IsHelpProcActive
     clrlwi. r0, r3, 24
     bne L1B940
     lwz r4, 0x18(r30)
     li r5, 0x1
-    lis r3, lbl_802EF4C8@ha
+    lis r3, BMapMenuState@ha
     li r0, 0x88
     stb r5, 0x48(r4)
-    addi r4, r3, lbl_802EF4C8@l
+    addi r4, r3, BMapMenuState@l
     li r3, 0x5
     stb r0, 0x8(r4)
     b L1B95C

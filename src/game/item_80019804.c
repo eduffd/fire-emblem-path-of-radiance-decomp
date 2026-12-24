@@ -4,7 +4,7 @@ extern void StartSoundEffect(...);
 extern unsigned char jumptable_80284258[];
 extern unsigned char lbl_802682F8[];
 extern unsigned char lbl_80268330[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_80367240;
 extern float lbl_80368C88;
 extern float lbl_80368C8C;
@@ -191,9 +191,9 @@ asm void fn_800199F8(...) {
     bctrl
     stfs f1, 0xc(r31)
     L19A54:
-    lis r3, lbl_80330708@ha
+    lis r3, BMapState@ha
     lwz r4, lbl_80367240(r0)
-    addi r3, r3, lbl_80330708@l
+    addi r3, r3, BMapState@l
     lbz r0, 0x9e(r3)
     lwz r5, 0x4(r4)
     lwz r3, 0x8(r4)
@@ -264,8 +264,8 @@ asm void fn_800199F8(...) {
     lfs f0, lbl_80368C88(r0)
     stfs f0, 0x4(r31)
     L19B5C:
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     lbz r0, 0x9d(r3)
     clrlwi. r0, r0, 31
     beq L19BB0

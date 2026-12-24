@@ -6,7 +6,7 @@ extern void fn_8014CBD8(...);
 extern void fn_802031E8(...);
 extern unsigned char lbl_8027A580[];
 extern unsigned char lbl_8027A58C[];
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 extern int lbl_8036AE4C;
 extern float lbl_8036AE50;
 extern float lbl_8036AE54;
@@ -467,8 +467,8 @@ asm void fn_80195178(...) {
     cror eq, gt, eq
     beq L95854
     lha r4, 0xa(r26)
-    lis r3, lbl_80330708@ha
-    addi r3, r3, lbl_80330708@l
+    lis r3, BMapState@ha
+    addi r3, r3, BMapState@l
     subi r0, r4, 0x1
     mulli r4, r0, 0xc
     addi r4, r4, 0x220

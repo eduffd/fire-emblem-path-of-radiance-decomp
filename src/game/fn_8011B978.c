@@ -7,7 +7,7 @@ typedef struct {
     unsigned char pad9[0x17];
 } Work_802EF4C8;
 
-extern Work_802EF4C8 lbl_802EF4C8;
+extern Work_802EF4C8 BMapMenuState;
 
 extern void* ResolveMessageText(void*);
 
@@ -26,6 +26,6 @@ unsigned char fn_8011B9B4(void) {
 int fn_8011B9C8(void* a, void* arg) {
     void* p = *(void**)((char*)arg + 0x18);
     *(unsigned char*)((char*)p + 0x48) = 1;
-    lbl_802EF4C8.b8 = 0x88;
+    BMapMenuState.b8 = 0x88;
     return 5;
 }

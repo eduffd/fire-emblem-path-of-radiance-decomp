@@ -16,7 +16,7 @@ extern void MatrixTransformPoint(...);
 extern void sin(...);
 extern unsigned char lbl_802756F8[];
 extern unsigned char lbl_80275740[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char MapGrid[];
 extern float lbl_8036A410;
 extern float lbl_8036A420;
 extern float lbl_8036A424;
@@ -290,10 +290,10 @@ asm void fn_8012B230(...) {
     fadds f1, f5, f1
     fadds f30, f1, f0
     bl fn_80053C30
-    lis r4, lbl_802CA518@ha
+    lis r4, MapGrid@ha
     fmr f1, f31
     fmr f2, f30
-    addi r0, r4, lbl_802CA518@l
+    addi r0, r4, MapGrid@l
     mr r31, r3
     mr r3, r0
     bl fn_80023068

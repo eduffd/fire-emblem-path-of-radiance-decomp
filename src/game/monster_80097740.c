@@ -1,4 +1,4 @@
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern unsigned char lbl_803120C0[];
 extern void* lbl_80367500;
 extern void* lbl_80367504;
@@ -14,7 +14,7 @@ int fn_80097740(void) {
     int idx;
     int cmd;
 
-    p = (unsigned char*)lbl_80330EAC + 0x8a0;
+    p = (unsigned char*)BattleAnimState + 0x8a0;
     ret = *(short*)p;
     if (ret != 0) {
         *(short*)p = ret + 1;

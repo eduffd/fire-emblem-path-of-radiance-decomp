@@ -4,7 +4,7 @@
    (btlanm_80033F18.c precedent). fn_800BD704 stays in game/fn_800BD704.s
    (case-8 wall, DECISIONS row). */
 
-extern unsigned char lbl_802B14E4[];
+extern unsigned char UnitTable[];
 
 extern void fn_8003868C(void* arg0, int arg1);
 extern void fn_800381EC(void* arg0, int arg1);
@@ -44,7 +44,7 @@ typedef struct {
 
 int fn_800BD638(unsigned char arg0, unsigned int arg1, int val)
 {
-    register Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    register Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     if (p == 0 || p->f188 == 0) {
         return 0;
     }

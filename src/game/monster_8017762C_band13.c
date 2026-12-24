@@ -2,10 +2,10 @@
 
 extern int fn_8014D8DC(void*);
 
-extern unsigned char lbl_80330708[];
+extern unsigned char BMapState[];
 
 int fn_8017838C(void) {
-    unsigned char res = fn_8014D8DC(lbl_80330708);
+    unsigned char res = fn_8014D8DC(BMapState);
 
     return res != 0 ? 0 : 2;
 }

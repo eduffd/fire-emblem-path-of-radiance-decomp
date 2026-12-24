@@ -1,5 +1,5 @@
 extern unsigned char lbl_802CA264[0x64];
-extern unsigned char lbl_802B14E4[0x18D80];
+extern unsigned char UnitTable[0x18D80];
 extern void fn_8001594C(void*, int);
 extern void fn_8003B6F0(void*, int);
 extern void fn_80015718(void*, void*);
@@ -17,7 +17,7 @@ void fn_80016DE0(void) {
     fn_8001594C(lbl_802CA264 + 0x48, 6);
     fn_8001594C(lbl_802CA264 + 0x54, 7);
     for (i = 0; i < 0x9F; i++) {
-        fn_8003B6F0(lbl_802B14E4 + i * 0x280, i + 1);
-        fn_80015718(p, lbl_802B14E4 + i * 0x280);
+        fn_8003B6F0(UnitTable + i * 0x280, i + 1);
+        fn_80015718(p, UnitTable + i * 0x280);
     }
 }

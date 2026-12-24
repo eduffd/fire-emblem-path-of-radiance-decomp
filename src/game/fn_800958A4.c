@@ -1,5 +1,5 @@
-extern int lbl_80330EAC[];
+extern int BattleAnimState[];
 
 int fn_800958A4(int x) {
-    return lbl_80330EAC[0x32f + (x != 0)];
+    return BattleAnimState[0x32f + (x != 0)];
 }

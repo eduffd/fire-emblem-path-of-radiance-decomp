@@ -4,7 +4,7 @@ extern unsigned char fn_8005F9B8(int arg0, int arg1);
 extern void fn_8002297C(void* arg0, void* arg1);
 extern void fn_800C1060(void* arg0);
 extern void fn_80054C14(void* arg0);
-extern char lbl_802CA518[];
+extern char MapGrid[];
 
 struct F38 {
     unsigned char pad[0x1a6];
@@ -23,7 +23,7 @@ int fn_8019CC80(void* arg0) {
 
             if (fp != 0) {
                 fp->f = 4;
-                fn_8002297C(lbl_802CA518, fp);
+                fn_8002297C(MapGrid, fp);
                 fn_800C1060(q);
             }
             if (*(void**)((char*)q + 0x58) != 0) {

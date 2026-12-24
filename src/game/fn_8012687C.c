@@ -1,5 +1,5 @@
-extern char lbl_80330708[];
+extern char BMapState[];
 
 int fn_8012687C(void) {
-    return *(unsigned char *)(lbl_80330708 + 0xa5);
+    return *(unsigned char *)(BMapState + 0xa5);
 }

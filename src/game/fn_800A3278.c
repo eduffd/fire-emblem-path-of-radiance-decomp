@@ -1,4 +1,4 @@
-extern char lbl_80330708[];
+extern char BMapState[];
 extern char lbl_80367558;
 extern int fn_800BDB9C(void* arg0, int arg1);
 extern void fn_800BDB54(void* arg0, int arg1);
@@ -10,7 +10,7 @@ int fn_800A3278(int arg0, int arg1, void* arg2) {
     int gshift;
     int idx;
     void* base;
-    base = (char*)lbl_80330708 + 0xb4;
+    base = (char*)BMapState + 0xb4;
     g = lbl_80367558;
     b = *(unsigned char*)((char*)arg2 + 0x3a);
     gshift = g << 4;

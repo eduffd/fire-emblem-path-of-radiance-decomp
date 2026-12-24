@@ -26,7 +26,7 @@ extern unsigned char lbl_803671B8;
 extern void* lbl_80367210;
 extern char lbl_80268018[];
 extern unsigned char lbl_802CA264[];
-extern unsigned char lbl_80330708[0x578];
+extern unsigned char BMapState[0x578];
 
 void fn_80014E78(void) {
     while (lbl_803671B8 == 0) {
@@ -105,7 +105,7 @@ unsigned char fn_8001512C(unsigned char* arg) {
     List* node;
     int count;
 
-    if (fn_8014D8BC(lbl_80330708) == 0) {
+    if (fn_8014D8BC(BMapState) == 0) {
         return 0;
     }
     switch (arg[1]) {

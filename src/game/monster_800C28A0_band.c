@@ -1,7 +1,7 @@
 /* Band of game/monster_800BE968.s: .text 0x800C28A0-0x800C29E8. */
 
 extern unsigned char lbl_8028D768[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern unsigned char lbl_80270000[];
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern int fn_80013880(void);
@@ -29,12 +29,12 @@ void fn_800C28EC(void* arg0) {
 }
 
 void fn_800C2930(void* arg0, void* arg1) {
-    fn_801A7CDC(lbl_80330EAC);
+    fn_801A7CDC(BattleAnimState);
     fn_8017A810(arg1, 0x480, arg0);
 }
 
 void fn_800C2980(void* arg0, void* arg1) {
-    fn_801A7CDC(lbl_80330EAC);
+    fn_801A7CDC(BattleAnimState);
     fn_8017A430(arg1, 0x480, arg0);
 }
 

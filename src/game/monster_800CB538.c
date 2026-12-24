@@ -58,7 +58,7 @@ extern void strlen(...);
 extern void strncpy(...);
 
 extern unsigned char lbl_802704F8[];
-extern unsigned char lbl_80330EAC[];
+extern unsigned char BattleAnimState[];
 extern char lbl_80367878;
 extern int lbl_8036787C;
 extern int lbl_80368278;
@@ -81,9 +81,9 @@ asm void fn_800CB5CC(...) {
     bl ConstructString
     b LCb644
     LCb604:
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     addi r3, r1, 0x10
-    addi r4, r4, lbl_80330EAC@l
+    addi r4, r4, BattleAnimState@l
     addi r5, r1, 0x8
     lwz r4, 0x18c(r4)
     lwz r4, 0x0(r4)
@@ -325,11 +325,11 @@ asm void fn_800CB978(...) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
-    lis r4, lbl_80330EAC@ha
+    lis r4, BattleAnimState@ha
     stw r0, 0x24(r1)
     stw r31, 0x1c(r1)
     mr r31, r3
-    addi r3, r4, lbl_80330EAC@l
+    addi r3, r4, BattleAnimState@l
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
     lwz r3, 0x188(r3)
@@ -340,8 +340,8 @@ asm void fn_800CB978(...) {
     mr r4, r30
     addi r3, r31, 0x20
     bl SetString
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r3, 0x468(r3)
     lwz r30, 0x0(r3)
     mr r3, r30
@@ -350,8 +350,8 @@ asm void fn_800CB978(...) {
     mr r4, r30
     addi r3, r31, 0x2c
     bl SetString
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     bl fn_80050AB8
     mr r30, r3
     bl strlen
@@ -359,8 +359,8 @@ asm void fn_800CB978(...) {
     mr r4, r30
     addi r3, r31, 0x44
     bl SetString
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addi r3, r3, 0x2e0
     bl fn_80050AB8
     mr r30, r3
@@ -369,8 +369,8 @@ asm void fn_800CB978(...) {
     mr r4, r30
     addi r3, r31, 0x50
     bl SetString
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     addi r29, r3, 0x5c0
     lwz r0, 0x840(r3)
     cmplwi r0, 0x0
@@ -1077,8 +1077,8 @@ asm void fn_800CC3D8(...) {
     bl CopyStringRange
     b LCc4b4
     LCc490:
-    lis r3, lbl_80330EAC@ha
-    addi r3, r3, lbl_80330EAC@l
+    lis r3, BattleAnimState@ha
+    addi r3, r3, BattleAnimState@l
     lwz r31, 0xcb4(r3)
     mr r3, r31
     bl strlen

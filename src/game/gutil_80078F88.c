@@ -1,7 +1,7 @@
 
 extern void ProcJumpToLabel(void *, int);
 
-extern unsigned char lbl_802EF4C8[];
+extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8036723A;
 
 int fn_80078F88(void *p) {
@@ -38,7 +38,7 @@ int fn_80079018(void *p) {
 
 int fn_8007906C(void *p) {
     unsigned int v = *(unsigned int *)*(void **)((char *)p + 4);
-    if ((v >> 24) == lbl_802EF4C8[8]) {
+    if ((v >> 24) == BMapMenuState[8]) {
         ProcJumpToLabel(p, (v >> 16) & 0xff);
     }
     *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 4;

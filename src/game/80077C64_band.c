@@ -3,12 +3,12 @@ extern int HasSkill(void*, int);
 extern void fn_8002B758(void);
 extern void fn_8002B89C(void);
 
-extern unsigned char lbl_802EF4C8[0x18];
+extern unsigned char BMapMenuState[0x18];
 extern char lbl_8026C0B8[];
 extern int lbl_802EF4E0[];
 
 int fn_80077C64(void) {
-    lbl_802EF4C8[8] = 0x10;
+    BMapMenuState[8] = 0x10;
     return 5;
 }
 
@@ -31,10 +31,10 @@ void fn_80077CC0(void) {
 int fn_80077CEC(void) {
     void* p;
 
-    if ((signed char)lbl_802EF4C8[0x12] != 0) {
+    if ((signed char)BMapMenuState[0x12] != 0) {
         return 3;
     }
-    p = *(void**)lbl_802EF4C8;
+    p = *(void**)BMapMenuState;
     if (*(unsigned int*)((char*)p + 0x194) == 0) {
         return 3;
     }
@@ -46,7 +46,7 @@ int fn_80077CEC(void) {
 }
 
 int fn_80077D70(void) {
-    lbl_802EF4C8[8] = 0x1a;
+    BMapMenuState[8] = 0x1a;
     return 5;
 }
 
@@ -59,7 +59,7 @@ int fn_80077D98(void) {
 }
 
 void fn_80077DA0(void) {
-    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x16) != 0) {
+    if ((unsigned char)HasSkill((char*)*(void**)BMapMenuState + 0x1bc, 0x16) != 0) {
         ResolveMessageText(&lbl_8026C0B8[0x44d]);
     } else {
         ResolveMessageText(&lbl_8026C0B8[0x459]);
@@ -67,7 +67,7 @@ void fn_80077DA0(void) {
 }
 
 void fn_80077E00(void) {
-    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x16) != 0) {
+    if ((unsigned char)HasSkill((char*)*(void**)BMapMenuState + 0x1bc, 0x16) != 0) {
         ResolveMessageText(&lbl_8026C0B8[0x464]);
     } else {
         ResolveMessageText(&lbl_8026C0B8[0x46e]);
@@ -77,10 +77,10 @@ void fn_80077E00(void) {
 int fn_80077E60(void) {
     void* p;
 
-    if ((signed char)lbl_802EF4C8[0x12] != 0) {
+    if ((signed char)BMapMenuState[0x12] != 0) {
         return 3;
     }
-    p = *(void**)lbl_802EF4C8;
+    p = *(void**)BMapMenuState;
     if ((*(int*)((char*)p + 0x1a0) & 6) != 0) {
         return 3;
     }
@@ -89,7 +89,7 @@ int fn_80077E60(void) {
 }
 
 int fn_80077ED0(void) {
-    lbl_802EF4C8[8] = 0x19;
+    BMapMenuState[8] = 0x19;
     return 5;
 }
 

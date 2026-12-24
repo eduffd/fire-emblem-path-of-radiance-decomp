@@ -1,7 +1,7 @@
 /* Band of game/monster_800BCAEC.s: .text 0x800BD10C-0x800BD638. */
 
-extern unsigned char lbl_802B14E4[];
-extern unsigned char lbl_802CA518[];
+extern unsigned char UnitTable[];
+extern unsigned char MapGrid[];
 extern unsigned char lbl_802CA264[];
 
 extern int HasSkill(void* bitset, int id);
@@ -32,7 +32,7 @@ typedef struct {
 } Mon;
 
 int fn_800BD10C(unsigned char arg0) {
-    register Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    register Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
@@ -46,22 +46,22 @@ int fn_800BD10C(unsigned char arg0) {
 
 int fn_800BD1A4(unsigned char arg0, unsigned char arg1) {
     register Mon* q;
-    register Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    register Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
-    q = (arg1 != 0) ? (Mon*)(lbl_802B14E4 + (arg1 - 1) * 0x280) : 0;
+    q = (arg1 != 0) ? (Mon*)(UnitTable + (arg1 - 1) * 0x280) : 0;
     if (q == 0 || q->f188 == 0) {
         return 0;
     }
     fn_8003816C(q, p->f19e + 1, p->f19f);
     fn_8003EA84(p, q);
-    fn_8002297C(lbl_802CA518);
+    fn_8002297C(MapGrid);
     return 1;
 }
 
 int fn_800BD284(unsigned char arg0) {
-    Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     register Mon* t;
     register Mon* q = p;
     if (p == 0 || p->f188 == 0) {
@@ -78,7 +78,7 @@ int fn_800BD284(unsigned char arg0) {
 }
 
 int fn_800BD334(unsigned char arg0, unsigned int arg1) {
-    Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
@@ -87,7 +87,7 @@ int fn_800BD334(unsigned char arg0, unsigned int arg1) {
 }
 
 int fn_800BD388(unsigned char arg0, unsigned int arg1) {
-    Mon* p = (arg0 != 0) ? (Mon*)(lbl_802B14E4 + (arg0 - 1) * 0x280) : 0;
+    Mon* p = (arg0 != 0) ? (Mon*)(UnitTable + (arg0 - 1) * 0x280) : 0;
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
@@ -96,7 +96,7 @@ int fn_800BD388(unsigned char arg0, unsigned int arg1) {
 }
 
 int fn_800BD3DC(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -104,7 +104,7 @@ int fn_800BD3DC(unsigned char arg0) {
 }
 
 unsigned char fn_800BD424(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
@@ -112,7 +112,7 @@ unsigned char fn_800BD424(unsigned char arg0) {
 }
 
 unsigned char fn_800BD470(unsigned char arg0) {
-    void* p = (arg0 != 0) ? lbl_802B14E4 + (arg0 - 1) * 0x280 : 0;
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
     void* q;
     if (p == 0) {
         return 0;
