@@ -1,6 +1,6 @@
 
 extern void fn_80072408(...);
-extern void fn_800725C8(...);
+extern void fn_800725C8(void*);
 extern void fn_8022C260(...);
 
 extern unsigned char lbl_8026BB84[];
@@ -134,18 +134,11 @@ asm void fn_80072408(...) {
     blr
 }
 
-asm void fn_800725C8(...) {
-    nofralloc
-    lis r4, lbl_8028459C@ha
-    lis r5, lbl_80285FE8@ha
-    addi r0, r4, lbl_8028459C@l
-    addi r5, r5, lbl_80285FE8@l
-    stw r0, 0x0(r3)
-    addi r0, r5, 0x628
-    stw r0, 0x0(r3)
-    addi r4, r5, 0x2fc
-    addi r0, r5, 0xc
-    stw r4, 0x0(r3)
-    stw r0, 0x0(r3)
-    blr
+void fn_800725C8(void* arg0) {
+    char* a = (char*)lbl_8028459C;
+    char* b = (char*)lbl_80285FE8;
+    *(void* volatile*)arg0 = (void*)a;
+    *(void* volatile*)arg0 = (void*)(b + 0x628);
+    *(void* volatile*)arg0 = (void*)(b + 0x2fc);
+    *(void* volatile*)arg0 = (void*)(b + 0xc);
 }
