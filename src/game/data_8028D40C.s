@@ -1917,7 +1917,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028EB9C
 
@@ -1968,7 +1968,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_801037B0
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -1991,7 +1991,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103818
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103820
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2058,7 +2058,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028ED80
 
@@ -2083,7 +2083,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028EDD4
 
@@ -2108,7 +2108,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028EE28
 
@@ -2124,7 +2124,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103998
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_801039A0
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2147,7 +2147,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103A6C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103A74
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2170,7 +2170,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103B30
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103B38
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2193,7 +2193,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103B9C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103BA4
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2216,7 +2216,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103C14
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103C1C
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2239,7 +2239,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103C8C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103C94
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2262,7 +2262,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103D04
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103D0C
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2285,7 +2285,7 @@
 	.4byte fn_80025538
 	.4byte fn_80103D74
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103D7C
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2308,7 +2308,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103E30
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2331,7 +2331,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80103E48
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2354,7 +2354,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80025540
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2377,7 +2377,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80025540
 	.4byte fn_80025548
 	.4byte fn_80025550

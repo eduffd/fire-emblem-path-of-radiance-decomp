@@ -13,8 +13,8 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DF7A0(...);
 extern unsigned char lbl_80271DB0[];
 extern unsigned char lbl_8028E090[];
@@ -242,7 +242,7 @@ asm void fn_800E2CF4(...) {
     stw r0, 0x40(r30)
     addi r3, r1, 0x1c
     addi r4, r4, lbl_80271DB0@l
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x48
     addi r5, r1, 0x1c
@@ -265,7 +265,7 @@ asm void fn_800E2CF4(...) {
     stw r6, 0x7c(r1)
     stw r5, 0x80(r1)
     stw r0, 0x84(r1)
-    bl fn_800C9A60
+    bl DestroyString
     lwz r5, 0x68(r1)
     lis r3, lbl_80271DB0@ha
     addi r4, r3, lbl_80271DB0@l
@@ -275,7 +275,7 @@ asm void fn_800E2CF4(...) {
     addi r4, r4, 0x4
     addi r5, r1, 0x8
     stw r0, 0x4c(r30)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x28
     addi r5, r1, 0x10
@@ -298,7 +298,7 @@ asm void fn_800E2CF4(...) {
     stw r6, 0x7c(r1)
     stw r5, 0x80(r1)
     stw r0, 0x84(r1)
-    bl fn_800C9A60
+    bl DestroyString
     lwz r4, 0x68(r1)
     mr r3, r30
     lwz r0, 0x6c(r1)

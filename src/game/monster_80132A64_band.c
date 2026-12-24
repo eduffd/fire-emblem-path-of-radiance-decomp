@@ -12,7 +12,7 @@ extern void fn_80162018(void*);
 extern void fn_801620AC(void);
 extern int fn_8003FCCC(void);
 extern int fn_80161FB8(void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void fn_80162054(void*);
 extern unsigned char* fn_8014D8FC(void*);
 extern void fn_8016A5DC(void*, int, float);
@@ -65,7 +65,7 @@ void fn_80132BA0(void* arg) {
 
 void fn_80132BD8(void* arg) {
     if (fn_80161FB8(arg) != 0) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }
 
@@ -89,5 +89,5 @@ void fn_80132C5C(void* arg) {
 }
 
 void fn_80132CDC(void* arg) {
-    fn_8000C188(arg);
+    ProcClearCallback(arg);
 }

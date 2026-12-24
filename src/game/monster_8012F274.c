@@ -18,7 +18,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8000D8BC(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
 extern void fn_8004BD1C(...);
@@ -704,7 +704,7 @@ asm void fn_8012FA3C(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x1c8
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     li r3, 0x40
     li r4, 0x10
@@ -729,7 +729,7 @@ asm void fn_8012FA3C(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x1e7
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     li r3, 0x40
     li r4, 0x10
@@ -816,7 +816,7 @@ asm void fn_8012FA3C(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x208
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     li r3, 0x40
     li r4, 0x10
@@ -841,7 +841,7 @@ asm void fn_8012FA3C(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x21e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     li r3, 0x40
     li r4, 0x10

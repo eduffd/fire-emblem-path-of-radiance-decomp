@@ -1,5 +1,5 @@
 
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_800AA794(...);
 extern void fn_80105C5C(...);
 extern void fn_80105CEC(...);
@@ -86,7 +86,7 @@ asm void fn_8009FB4C(...) {
     mr r4, r27
     la r3, lbl_803675E4
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     LFBC8:
     lmw r27, 0xc(r1)
     li r3, 0x0

@@ -1,5 +1,5 @@
 
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 
 extern unsigned char lbl_80267B60[];
 extern int lbl_80367100;
@@ -26,7 +26,7 @@ asm void fn_80005A84(...) {
     addi r4, r4, lbl_80267B60@l
     li r5, 0x0
     addi r4, r4, 0x1c
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r31, r3
     addi r0, r29, 0x8
     stw r31, lbl_80367100(r0)
@@ -51,7 +51,7 @@ asm void fn_80005A84(...) {
     slwi r30, r3, 2
     mullw r0, r0, r3
     add r3, r30, r0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x0(r31)
     li r5, 0x0
     mr r6, r5

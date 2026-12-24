@@ -3,14 +3,14 @@
    fn_801659D4 (152B) + fn_80165A6C (152B), 552B byte-exact. The three
    fn_801659xX store chains reproduce the DOL's right-spanning nested re-tests:
    every guard branch folds to the same CR0 from mr. r30,r3, except after
-   fn_800C9A60 where CR0 is clobbered and the guard re-compares with cmplwi.
+   DestroyString where CR0 is clobbered and the guard re-compares with cmplwi.
    SetObjectText colors str->r31 before self->r30 (declaration order). */
 
 extern char* GetStringData(char* arg0);
-extern void fn_800C9A60(void* arg0, int arg1);
+extern void DestroyString(void* arg0, int arg1);
 extern void SetString(void* arg0, void* arg1, int arg2);
-extern char* fn_8000E0E4(char* arg0);
-extern void fn_800C428C(void* arg0);
+extern char* ResolveMessageText(char* arg0);
+extern void OperatorDelete(void* arg0);
 extern unsigned int strlen(const char* arg0);
 
 extern char lbl_80293C00[];
@@ -23,7 +23,7 @@ extern char lbl_8028FDB0[];
 void SetObjectText(void* arg0, char* arg1) {
     char* str;
     void* self;
-    str = fn_8000E0E4(arg1);
+    str = ResolveMessageText(arg1);
     self = arg0;
     SetString((char*)self + 0x3c, str, strlen(str));
 }
@@ -36,7 +36,7 @@ void* fn_8016592C(void* arg0, int arg1) {
             *(void**)self = lbl_80293C2C;
             if (self != 0) {
                 *(void**)self = lbl_80293C84;
-                fn_800C9A60((char*)self + 0x3c, -1);
+                DestroyString((char*)self + 0x3c, -1);
                 if (self != 0) {
                     *(void**)self = lbl_80292230;
                     if (self != 0) {
@@ -46,7 +46,7 @@ void* fn_8016592C(void* arg0, int arg1) {
             }
         }
         if ((short)arg1 > 0) {
-            fn_800C428C(self);
+            OperatorDelete(self);
         }
     }
     return self;
@@ -58,7 +58,7 @@ void* fn_801659D4(void* arg0, int arg1) {
         *(void**)self = lbl_80293C2C;
         if (self != 0) {
             *(void**)self = lbl_80293C84;
-            fn_800C9A60((char*)self + 0x3c, -1);
+            DestroyString((char*)self + 0x3c, -1);
             if (self != 0) {
                 *(void**)self = lbl_80292230;
                 if (self != 0) {
@@ -67,7 +67,7 @@ void* fn_801659D4(void* arg0, int arg1) {
             }
         }
         if ((short)arg1 > 0) {
-            fn_800C428C(self);
+            OperatorDelete(self);
         }
     }
     return self;
@@ -79,7 +79,7 @@ void* fn_80165A6C(void* arg0, int arg1) {
         *(void**)self = lbl_80293C58;
         if (self != 0) {
             *(void**)self = lbl_80293C84;
-            fn_800C9A60((char*)self + 0x3c, -1);
+            DestroyString((char*)self + 0x3c, -1);
             if (self != 0) {
                 *(void**)self = lbl_80292230;
                 if (self != 0) {
@@ -88,7 +88,7 @@ void* fn_80165A6C(void* arg0, int arg1) {
             }
         }
         if ((short)arg1 > 0) {
-            fn_800C428C(self);
+            OperatorDelete(self);
         }
     }
     return self;

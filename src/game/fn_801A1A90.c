@@ -4,12 +4,12 @@
    801A2004_band.c idiom (ternary + static-inline initbits, the
    nine-store burst verbatim from fn_801A1B58.c), then the 0x37
    flag tail behind a second null guard: p[0x37] = arg0, re-read
-   and if == 1 call fn_8000CAF0(lbl_80296F68, p), else
+   and if == 1 call CreateProcInstance(lbl_80296F68, p), else
    DestroyProcInstances(lbl_80296F68). Return 1. */
 
 extern void* FindProcInstance(void*);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern void DestroyProcInstances(void*);
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80296F68[];
@@ -31,11 +31,11 @@ static inline unsigned char* initbits(unsigned char* q) {
 int fn_801A1A90(int arg0) {
     unsigned char* p = FindProcInstance(lbl_80296F90);
 
-    p = p != 0 ? p : initbits(fn_8000CAF0(lbl_80296F90, GetEventProcInstance()));
+    p = p != 0 ? p : initbits(CreateProcInstance(lbl_80296F90, GetEventProcInstance()));
     if (p != 0) {
         p[0x37] = arg0;
         if (p[0x37] == 1) {
-            fn_8000CAF0(lbl_80296F68, (int)p);
+            CreateProcInstance(lbl_80296F68, (int)p);
         } else {
             DestroyProcInstances(lbl_80296F68);
         }

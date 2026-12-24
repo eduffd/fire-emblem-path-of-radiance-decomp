@@ -8,7 +8,7 @@ typedef struct Entry {
 
 extern Entry lbl_802B14E4[0x9F];
 extern void fn_8004DF04(void);
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 extern void fn_8004E178(Entry*);
 
 void fn_80016ADC(void) {
@@ -16,7 +16,7 @@ void fn_80016ADC(void) {
     unsigned char buffer[8];
     int i;
     fn_8004DF04();
-    fn_80015320(3, buffer);
+    BuildPhaseForceMask(3, buffer);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

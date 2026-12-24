@@ -4,8 +4,8 @@ extern char lbl_80280B58[];
 extern char lbl_80280B48[];
 extern void* lbl_803683F4;
 
-extern void fn_8000C070(void* arg0, int arg1);
-extern void fn_8000C188(void* arg0);
+extern void ProcJumpToLabel(void* arg0, int arg1);
+extern void ProcClearCallback(void* arg0);
 extern int GBAJoyBootAsync(int arg0, int arg1, int arg2, void* arg3, void* arg4, void* arg5, void* arg6);
 extern int GBAGetProcessStatus(int arg0, void* arg1);
 extern int SIProbe(int arg0);
@@ -35,7 +35,7 @@ void fn_801F60B0(struct GbaSaveU* arg0) {
     int status;
 
     if (arg0->f3c == 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
         arg0->f48 = 0;
         arg0->b4a = 0x64;
         return;
@@ -47,7 +47,7 @@ void fn_801F60B0(struct GbaSaveU* arg0) {
     arg0->f48++;
     if (arg0->f48 > 0xF0) {
         if (status == 0) {
-            fn_8000C070(arg0, 1);
+            ProcJumpToLabel(arg0, 1);
         }
     }
 }
@@ -70,7 +70,7 @@ void fn_801F6170(struct GbaSaveU* arg0) {
             arg0->f38 = var_sel.w[var_r29];
             arg0->f3c = 2;
             arg0->f48 = 0;
-            fn_8000C188(arg0);
+            ProcClearCallback(arg0);
             break;
         }
     }

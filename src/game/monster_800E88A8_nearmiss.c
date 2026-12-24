@@ -42,13 +42,13 @@ typedef struct M3 {
 } M3;
 
 extern void fn_800E4688(void* arg0, int arg1, void* arg2);
-extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
+extern void ConstructString(void* arg0, void* arg1, void* arg2);
 extern void FindTableRecord(void* arg0, void* arg1, void* arg2);
 extern void SetString(void* arg0, void* arg1, int arg2);
-extern void fn_800C9A60(void* arg0, int arg1);
+extern void DestroyString(void* arg0, int arg1);
 extern void fn_8022C1E8(void* arg0, void (*arg1)(void*, int), int arg2, int arg3);
 extern void fn_800DF724(void* arg0, int arg1);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern unsigned int strlen(const char* arg0);
 
 extern char lbl_8028E250[];
@@ -79,29 +79,29 @@ void* fn_800E88A8(M3* arg0, int arg1, void* arg2) {
     }
     arg0->field68 = 6;
     arg0->field6C = arg0->field64 / 2 - 8;
-    fn_800C9ABC(&s1c, lbl_802723E8 + 7, &t0c);
+    ConstructString(&s1c, lbl_802723E8 + 7, &t0c);
     FindTableRecord(buf48, arg2, &s1c);
     p = buf48;
     SetString(&arg0->fieldAC, p, strlen(p));
-    fn_800C9A60(&s1c, -1);
-    fn_800C9ABC(&s10, lbl_802723E8 + 0xc, &t8);
+    DestroyString(&s1c, -1);
+    ConstructString(&s10, lbl_802723E8 + 0xc, &t8);
     FindTableRecord(s28, arg2, &s10);
     arg0->fieldB8 = (*(int*)s28 != 0);
-    fn_800C9A60(&s10, -1);
+    DestroyString(&s10, -1);
     return arg0;
 }
 
 void* fn_800E89EC(M3* arg0, short arg1) {
     if (arg0 != 0) {
         arg0->field40 = lbl_8028E2B0;
-        fn_8022C1E8(&arg0->fieldBC, fn_800C9A60, 0xc, 3);
-        fn_800C9A60(&arg0->fieldB0, -1);
+        fn_8022C1E8(&arg0->fieldBC, DestroyString, 0xc, 3);
+        DestroyString(&arg0->fieldB0, -1);
         if (arg0 != 0) {
             arg0->field40 = lbl_8028DED0;
             fn_800DF724(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

@@ -1,6 +1,6 @@
 extern void fn_8018CAD8(int, int, void*);
 extern void fn_80055204(void*, int);
-extern void fn_8000D354(void);
+extern void FindNamedEntry(void);
 extern void* fn_80098140(void);
 extern void* fn_80098110(void);
 extern void fn_8018CA68(void*);
@@ -20,7 +20,7 @@ void fn_80098D30(void* arg0) {
     void* a;
     void* b;
     fn_80055204(*(void**)(*(void**)((char*)arg0 + 0x38)), 0);
-    fn_8000D354();
+    FindNamedEntry();
     a = fn_80098140();
     b = fn_80098110();
     fn_8018CAD8(0x32, 0x1E, arg0);

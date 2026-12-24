@@ -5,9 +5,9 @@
    jumptable_80295EA8 lives in data_8028F2D0.s and references this fn by offset, so the
    case blocks must sit at their exact offsets. */
 
-extern void fn_8000A388(void*, void*, void*);
+extern void ForEachProcInstanceByDescriptor(void*, void*, void*);
 extern void* fn_8000CA64(void*, void*);
-extern void fn_80185078(void);
+extern void DestroyMatchingProcInstance(void);
 extern char lbl_80295A78[];
 extern const float lbl_8036ACE8; /* 50.0f */
 
@@ -25,7 +25,7 @@ struct dbc {
     unsigned char b5a;
 };
 
-/* 0x38-byte work block handed to fn_8000A388; the +0x30 slot holds node
+/* 0x38-byte work block handed to ForEachProcInstanceByDescriptor; the +0x30 slot holds node
    (the DOL keeps the store: the block's address escapes into the callee). */
 struct dbcWork {
     char pad[0x30];
@@ -72,7 +72,7 @@ void fn_80188DBC(struct dbc* arg0) {
         }
         first = (float)(short)v;
         work.node = node;
-        fn_8000A388(lbl_80295A78, fn_80185078, &work);
+        ForEachProcInstanceByDescriptor(lbl_80295A78, DestroyMatchingProcInstance, &work);
         second = (float)node->h15c;
         if (first != second / lbl_8036ACE8) {
             void* out = fn_8000CA64(lbl_80295A78, 0);

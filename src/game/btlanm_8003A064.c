@@ -1,4 +1,4 @@
-extern unsigned char fn_80105BC0(void *bitset, int id);
+extern unsigned char HasSkill(void *bitset, int id);
 extern char *fn_80019E8C(char *str);
 extern char *fn_800A88E0(void *obj);
 extern char lbl_8026A3A8[];
@@ -7,7 +7,7 @@ char *fn_8003A064(char *arg0) {
     char *r;
     void *v;
 
-    if ((unsigned char)fn_80105BC0(arg0 + 0x1bc, 2) == 0) {
+    if ((unsigned char)HasSkill(arg0 + 0x1bc, 2) == 0) {
         return fn_800A88E0(*(void **)(arg0 + 0x188));
     }
     v = *(void **)(arg0 + 0x188);
@@ -28,7 +28,7 @@ char *fn_8003A114(char *arg0) {
     char *r;
     void *v;
 
-    if ((unsigned char)fn_80105BC0(arg0 + 0x1bc, 2) == 0) {
+    if ((unsigned char)HasSkill(arg0 + 0x1bc, 2) == 0) {
         return *(char **)((char *)*(void **)(arg0 + 0x188) + 0xc);
     }
     v = *(void **)(arg0 + 0x188);

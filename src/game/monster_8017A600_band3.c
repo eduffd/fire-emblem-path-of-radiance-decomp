@@ -27,7 +27,7 @@ typedef struct M {
 } M;
 
 extern void* CreateProcChild(void* arg0, int arg1);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 
 extern unsigned char lbl_80295370[];
 
@@ -41,12 +41,12 @@ void fn_8017A9F0(void* arg0, void* arg1, int arg2) {
     M* m = (M*)CreateProcChild(lbl_80295370, arg2);
     m->f30 = arg0;
     m->f38 = arg1;
-    fn_8000C070(m, 3);
+    ProcJumpToLabel(m, 3);
 }
 
 void fn_8017AA48(void* arg0, void* arg1, int arg2) {
     M* m = (M*)CreateProcChild(lbl_80295370, arg2);
     m->f30 = arg0;
     m->f38 = arg1;
-    fn_8000C070(m, 0);
+    ProcJumpToLabel(m, 0);
 }

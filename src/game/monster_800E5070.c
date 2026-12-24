@@ -1,7 +1,7 @@
 extern void fn_8005F84C(...);
 extern void fn_8005F894(...);
-extern void fn_800C9400(...);
-extern void fn_800C9ABC(...);
+extern void CompareStringRange(...);
+extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void strlen(...);
 
@@ -47,7 +47,7 @@ L50C4:
     lwz r6, 0x8(r29)
     addi r3, r26, 0xc
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne L50FC
     li r25, 0x1
@@ -65,7 +65,7 @@ L50FC:
     mr r3, r30
     li r4, 0x0
     addi r6, r6, 0x5
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     beq L5174
     lwz r5, 0x0(r26)
@@ -76,7 +76,7 @@ L50FC:
     lwz r6, 0x8(r30)
     mr r3, r26
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne L516C
     li r25, 0x1
@@ -122,7 +122,7 @@ L51DC:
     addi r5, r1, 0x8
     addi r4, r4, lbl_802720E0@l
     addi r4, r4, 0x5
-    bl fn_800C9ABC
+    bl ConstructString
 L51F0:
     lwz r0, 0x14(r1)
     mtlr r0

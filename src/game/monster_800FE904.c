@@ -1,13 +1,13 @@
 
-extern void fn_8000C070(void);
-extern void fn_8000C188(void);
+extern void ProcJumpToLabel(void);
+extern void ProcClearCallback(void);
 extern void CreateProcChild(void);
-extern void fn_80015320(void);
+extern void BuildPhaseForceMask(void);
 extern void fn_80015610(void);
 extern void fn_80016BDC(void);
 extern void fn_80019E04(void);
 extern void fn_80019E48(void);
-extern void fn_8001CB64(void);
+extern void GetItemFlags(void);
 extern void fn_8001DD54(void);
 extern void fn_8001F85C(void);
 extern void fn_8001FB04(void);
@@ -17,7 +17,7 @@ extern void fn_8002134C(void);
 extern void fn_800227F8(void);
 extern void fn_80022DAC(void);
 extern void fn_80022FCC(void);
-extern void fn_80022FD8(void);
+extern void SetActiveMapGrid(void);
 extern void fn_800271C8(void);
 extern void fn_800280C8(void);
 extern void fn_800288E4(void);
@@ -26,9 +26,9 @@ extern void fn_8002C618(void);
 extern void fn_8002C6F4(void);
 extern void fn_8002F6E8(void);
 extern void fn_8002F728(void);
-extern void fn_80037BBC(void);
+extern void GetItemSlot(void);
 extern void fn_80037D54(void);
-extern void fn_8003A398(void);
+extern void CalculateMovement(void);
 extern void fn_8003DD20(void);
 extern void fn_8003FF90(void);
 extern void fn_80092F38(void);
@@ -56,7 +56,7 @@ extern void fn_801007A0(...);
 extern void fn_80101530(...);
 extern void fn_80101960(...);
 extern void fn_80102810(...);
-extern void fn_80105BC0(void);
+extern void HasSkill(void);
 extern void fn_8010C504(void);
 extern void fn_8010FF88(void);
 extern void fn_8014CBD8(void);
@@ -221,7 +221,7 @@ asm void fn_800FF564(...) {
     stw r28, 0x20(r1)
     lwz r30, 0x0(r31)
     addi r3, r30, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     lbz r0, 0x19e(r30)
     mr r28, r3
     stb r0, 0x9(r1)
@@ -494,7 +494,7 @@ asm void fn_800FF948(...) {
     ble LFf984
     LFf978:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b LFf994
     LFf984:
     bl fn_800F20E0
@@ -552,7 +552,7 @@ asm void fn_800FF9A8(...) {
     cmplwi r0, 0x0
     bne LFfa50
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LFfa68
     LFfa50:
     lis r4, lbl_80330708@ha
@@ -720,7 +720,7 @@ asm void fn_800FFC58(...) {
     mr r21, r3
     mr r20, r5
     mr r3, r22
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r29, r3
     lis r3, 0x4330
     xoris r4, r29, 0x8000
@@ -758,7 +758,7 @@ asm void fn_800FFC58(...) {
     LFfd04:
     mr r3, r22
     mr r4, r20
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r23, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -1547,7 +1547,7 @@ asm void fn_801007A0(...) {
     L007dc:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -1590,7 +1590,7 @@ asm void fn_801007A0(...) {
     L00868:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -1622,7 +1622,7 @@ asm void fn_801007A0(...) {
     L008d4:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r29, r3
     cmplwi r4, 0x0
@@ -1632,7 +1632,7 @@ asm void fn_801007A0(...) {
     clrlwi. r0, r3, 24
     beq L00940
     mr r3, r29
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1656,7 +1656,7 @@ asm void fn_801007A0(...) {
     L00950:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -1711,7 +1711,7 @@ asm void fn_801007A0(...) {
     L00a18:
     mr r3, r30
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r31, r3
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
@@ -1790,7 +1790,7 @@ asm void fn_80100B08(...) {
     stw r31, 0x1c(r1)
     stw r30, 0x18(r1)
     stw r29, 0x14(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802B14E4@ha
     addi r31, r1, 0x8
     addi r30, r3, lbl_802B14E4@l
@@ -1984,7 +1984,7 @@ asm void fn_80100D18(...) {
     lbz r28, 0x19f(r21)
     extsb r20, r20
     extsb r28, r28
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -2073,7 +2073,7 @@ asm void fn_80100D18(...) {
     ble L00e60
     mr r3, r25
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lmw r20, 0x10(r1)
     lwz r0, 0x44(r1)
     mtlr r0
@@ -2116,10 +2116,10 @@ asm void fn_80100F10(...) {
     li r30, 0x0
     L00f88:
     mr r3, r28
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r31, r3
     mr r3, r27
-    bl fn_8003A398
+    bl CalculateMovement
     clrlwi r0, r30, 24
     extsb r4, r3
     add r0, r31, r0
@@ -2258,7 +2258,7 @@ asm void fn_80101014(...) {
     li r22, 0x7fff
     bge L01194
     mr r3, r15
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r5, r3
     b L01198
     L01194:
@@ -2618,7 +2618,7 @@ asm void fn_80101530(...) {
     li r22, 0x7fff
     bge L016ac
     mr r3, r15
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r5, r3
     b L016b0
     L016ac:
@@ -2911,7 +2911,7 @@ asm void fn_80101960(...) {
     li r22, 0x7fff
     bge L01ad8
     mr r3, r15
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r5, r3
     b L01adc
     L01ad8:
@@ -3563,7 +3563,7 @@ asm void fn_80102360(...) {
     bl fn_80022DAC
     mr r3, r22
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     b L023e0
     L023d4:
     mr r5, r14
@@ -3586,7 +3586,7 @@ asm void fn_80102360(...) {
     lbz r24, 0x19f(r29)
     extsb r23, r23
     extsb r24, r24
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l
@@ -3732,7 +3732,7 @@ asm void fn_801025BC(...) {
     bl fn_80022DAC
     mr r3, r23
     li r4, 0x5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lbz r0, 0x19f(r29)
     addis r4, r23, 0x1
     lbz r3, 0x19e(r29)
@@ -3755,7 +3755,7 @@ asm void fn_801025BC(...) {
     lbz r25, 0x19f(r29)
     extsb r24, r24
     extsb r25, r25
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l

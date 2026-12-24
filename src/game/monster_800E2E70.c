@@ -11,13 +11,13 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void ConcatString(...);
 extern void fn_800CBF24(...);
@@ -694,7 +694,7 @@ asm void fn_800E37CC(...) {
     extsh. r0, r31
     ble Le381c
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     Le381c:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -736,7 +736,7 @@ asm void fn_800E3838(...) {
     stw r6, 0x90(r1)
     stw r0, 0x28(r30)
     stw r6, 0x48(r30)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x144
     addi r5, r1, 0x80
@@ -750,13 +750,13 @@ asm void fn_800E3838(...) {
     bl SetString
     addi r3, r1, 0x80
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271DF8@ha
     addi r3, r1, 0x74
     addi r4, r4, lbl_80271DF8@l
     addi r5, r1, 0x18
     addi r4, r4, 0x11
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x124
     addi r5, r1, 0x74
@@ -765,13 +765,13 @@ asm void fn_800E3838(...) {
     addi r3, r1, 0x74
     li r4, -0x1
     stw r0, 0x54(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271DF8@ha
     addi r3, r1, 0x68
     addi r4, r4, lbl_80271DF8@l
     addi r5, r1, 0x14
     addi r4, r4, 0x11
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x104
     addi r5, r1, 0x68
@@ -780,13 +780,13 @@ asm void fn_800E3838(...) {
     addi r3, r1, 0x68
     li r4, -0x1
     stw r0, 0x58(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271DF8@ha
     addi r3, r1, 0x5c
     addi r4, r4, lbl_80271DF8@l
     addi r5, r1, 0x10
     addi r4, r4, 0x1a
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0xe4
     addi r5, r1, 0x5c
@@ -795,13 +795,13 @@ asm void fn_800E3838(...) {
     addi r3, r1, 0x5c
     li r4, -0x1
     stw r0, 0x64(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271DF8@ha
     addi r3, r1, 0x50
     addi r4, r4, lbl_80271DF8@l
     addi r5, r1, 0xc
     addi r4, r4, 0x1a
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0xc4
     addi r5, r1, 0x50
@@ -810,13 +810,13 @@ asm void fn_800E3838(...) {
     addi r3, r1, 0x50
     li r4, -0x1
     stw r0, 0x68(r30)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271DF8@ha
     addi r3, r1, 0x44
     addi r4, r4, lbl_80271DF8@l
     addi r5, r1, 0x8
     addi r4, r4, 0x21
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0xa4
     addi r5, r1, 0x44
@@ -824,7 +824,7 @@ asm void fn_800E3838(...) {
     lwz r29, 0xa4(r1)
     addi r3, r1, 0x44
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271DF8@ha
     addi r3, r1, 0x38
     addi r4, r4, lbl_80271DF8@l
@@ -844,10 +844,10 @@ asm void fn_800E3838(...) {
     bl CopyStringRange
     addi r3, r1, 0x2c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x20
     addi r4, r1, 0x8c
     bl fn_800C9B6C
@@ -856,7 +856,7 @@ asm void fn_800E3838(...) {
     bl fn_800E378C
     addi r3, r1, 0x20
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r3, 0x48(r30)
     cmplwi r3, 0x0
     beq Le3abc
@@ -904,10 +904,10 @@ asm void fn_800E3838(...) {
     divw r0, r5, r0
     mullw r0, r6, r0
     stw r0, 0x60(r30)
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x98
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x184(r1)
     mr r3, r30
     lwz r31, 0x17c(r1)
@@ -933,14 +933,14 @@ asm void fn_800E3B68(...) {
     addi r0, r4, lbl_8028E0E8@l
     li r4, -0x1
     stw r0, 0x40(r30)
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r30
     li r4, 0x0
     bl fn_800E45EC
     extsh. r0, r31
     ble Le3bbc
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     Le3bbc:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -1000,7 +1000,7 @@ asm void fn_800E3C04(...) {
     addi r3, r1, 0x44
     addi r4, r4, lbl_80271F28@l
     addi r5, r1, 0x28
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r30
     addi r4, r1, 0x44
     bl fn_800E7FB4
@@ -1008,7 +1008,7 @@ asm void fn_800E3C04(...) {
     addi r3, r1, 0x44
     mr r27, r0
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     li r6, 0xff
     li r0, 0x0
     stw r6, 0x8(r1)
@@ -1033,14 +1033,14 @@ asm void fn_800E3C04(...) {
     addi r4, r4, lbl_80271F28@l
     addi r5, r1, 0x24
     addi r4, r4, 0x6
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r30
     addi r4, r1, 0x38
     bl fn_800E7FB4
     mr r27, r3
     addi r3, r1, 0x38
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     stw r31, 0x8(r1)
     li r6, 0xff
     li r0, 0x0
@@ -1062,14 +1062,14 @@ asm void fn_800E3C04(...) {
     addi r4, r4, lbl_80271F28@l
     addi r5, r1, 0x20
     addi r4, r4, 0xb
-    bl fn_800C9ABC
+    bl ConstructString
     mr r3, r30
     addi r4, r1, 0x2c
     bl fn_800E7FB4
     mr r30, r3
     addi r3, r1, 0x2c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     li r6, 0xff
     li r0, 0x0
     stw r6, 0x8(r1)
@@ -1153,7 +1153,7 @@ asm void fn_800E3DEC(...) {
     addi r4, r4, lbl_80271F28@l
     addi r5, r1, 0x8
     addi r4, r4, 0x22
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r31
     addi r3, r1, 0x18
     addi r5, r1, 0xc
@@ -1167,7 +1167,7 @@ asm void fn_800E3DEC(...) {
     bl SetString
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r5, 0x58(r30)
     li r4, 0x10
     li r0, 0x1

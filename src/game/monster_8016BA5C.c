@@ -1,6 +1,6 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8003A114(...);
 extern void fn_8007B990(...);
 extern void fn_8007BA4C(...);
@@ -151,7 +151,7 @@ asm void fn_8016BBB8(...) {
     beq L6C154
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80277EA0@ha
     li r4, 0x64
     addi r3, r3, lbl_80277EA0@l

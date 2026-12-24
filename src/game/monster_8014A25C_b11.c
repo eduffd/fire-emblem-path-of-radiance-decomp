@@ -46,7 +46,7 @@ extern unsigned char lbl_80293760[];
 extern unsigned char lbl_802CA518[];
 
 extern void fn_8001520C(void*, int);
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 extern void* GetBMap(void);
 extern void fn_80040854(void);
 extern int fn_80040824(void);
@@ -90,7 +90,7 @@ void* fn_8014C604(void) {
 
     best = 0;
     bestval = 0;
-    fn_80015320(4, local);
+    BuildPhaseForceMask(4, local);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

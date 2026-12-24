@@ -1,6 +1,6 @@
 
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_80017C1C(...);
 extern void LinearInterpolate(...);
 extern void fn_80059F78(...);
@@ -125,7 +125,7 @@ asm void fn_80017998(...) {
     blt L179F0
     stw r3, 0x34(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     li r0, 0x1
     stb r0, 0x3c(r31)
     L179F0:

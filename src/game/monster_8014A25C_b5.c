@@ -9,7 +9,7 @@ extern signed char lbl_80367B0D;
 extern unsigned char lbl_80367B0B;
 extern unsigned char lbl_80367B0C;
 
-extern unsigned char* fn_8000D2BC(void*);
+extern unsigned char* FindNamedData(void*);
 extern signed char fn_80146BE4(void*);
 extern void StartSoundEffect(void*, int);
 
@@ -53,7 +53,7 @@ int fn_8014A98C(int a0, int a1, unsigned char* arg) {
         return 0;
     }
     obj = (void*)((u32*)lbl_80367B00)[idx];
-    if (fn_8000D2BC(obj)[5] & 0x4) {
+    if (FindNamedData(obj)[5] & 0x4) {
         if (fn_80146BE4(obj) >= 0) {
             goto done;
         }

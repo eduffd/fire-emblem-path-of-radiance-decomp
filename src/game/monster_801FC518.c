@@ -9,7 +9,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DLoadTexture(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8006EEFC(...);
 extern void HeapAlloc(...);
 extern void fn_800D6C1C(...);
@@ -134,7 +134,7 @@ asm void fn_801FC634(...) {
     lis r5, lbl_8029B5B0@ha
     mr r4, r3
     addi r3, r5, lbl_8029B5B0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f0, lbl_8036BADC(r0)
     fcmpo cr0, f31, f0
     cror eq, lt, eq
@@ -183,7 +183,7 @@ asm void fn_801FC6E0(...) {
     lis r5, lbl_8029B5B0@ha
     mr r4, r3
     addi r3, r5, lbl_8029B5B0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f0, lbl_8036BADC(r0)
     fcmpo cr0, f31, f0
     cror eq, lt, eq

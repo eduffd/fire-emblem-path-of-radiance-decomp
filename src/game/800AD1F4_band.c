@@ -4,9 +4,9 @@ extern unsigned char lbl_80312AC0[0xC];
 extern void fn_8022C260(void*, void*, void*, int, int);
 extern void fn_8022C1E8(void* arg0, void* arg1, int arg2, int arg3);
 extern void __register_global_object(void* object, void* destructor, void* handle);
-extern void fn_8001C5F8(void* q, int v);
+extern void DestroyItemFlags(void* q, int v);
 extern void fn_8001C76C(void* q);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 void* fn_800AD2DC(void* obj);
 void* fn_800AD284(void* obj, short flag);
@@ -29,9 +29,9 @@ void* fn_800AD284(void* obj, short flag) {
     void* p;
     p = obj;
     if (p != 0) {
-        fn_8001C5F8((char*)p + 4, -1);
+        DestroyItemFlags((char*)p + 4, -1);
         if (flag > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

@@ -6,12 +6,12 @@
    and again inside the guard body); fn_8004FA88's result tested
    as (unsigned char) - the clrlwi. r0, r3, 24 family shape. On
    true: fn_80184C7C(f, 0x60, 0x64, self), then self->0x60 = -1
-   and fn_8000C188(self). */
+   and ProcClearCallback(self). */
 
 extern void fn_8004FC70(void*, int);
 extern int fn_8004FA88(void*, int);
 extern void fn_80184C7C(void*, int, int, void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 
 void fn_801A0CA8(void* arg0) {
     void* f = *(void**)((char*)arg0 + 0x54);
@@ -21,6 +21,6 @@ void fn_801A0CA8(void* arg0) {
         fn_80184C7C(f, *(int*)((char*)arg0 + 0x60),
                     *(int*)((char*)arg0 + 0x64), arg0);
         *(int*)((char*)arg0 + 0x60) = -1;
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }

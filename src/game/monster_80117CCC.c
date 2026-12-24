@@ -1,8 +1,8 @@
 
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_800138F4(...);
 extern void fn_80013A90(...);
 extern void fn_80016180(...);
@@ -226,7 +226,7 @@ asm void fn_80117F1C(...) {
     bl fn_8013FEC0
     lbz r4, 0x48(r31)
     mr r3, r31
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -271,7 +271,7 @@ asm void fn_80117F98(...) {
     b L17fd4
     L17fc8:
     li r4, 0x13
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L18158
     L17fd4:
     lwz r3, 0x44(r30)
@@ -372,7 +372,7 @@ asm void fn_80117F98(...) {
     L1814c:
     bl fn_8011ACFC
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L18158:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

@@ -1,6 +1,6 @@
 /* Thirty-function band of game/monster_80127C74.s: .text 0x80132800-0x80132A64. */
 
-extern void fn_80024398(void*, int, int);
+extern void BuildMenuItems(void*, int, int);
 extern void fn_801C1C64(int, int, void*, int, int, int, int);
 extern void fn_8006F09C(void*, void*, void*);
 extern void fn_8006F10C(void*, void*);
@@ -19,7 +19,7 @@ void* fn_80132810(void) {
 }
 
 int fn_80132820(int arg0, int arg1, void* arg2) {
-    fn_80024398(&lbl_80367AC4, arg1, 0);
+    BuildMenuItems(&lbl_80367AC4, arg1, 0);
     return 4;
 }
 

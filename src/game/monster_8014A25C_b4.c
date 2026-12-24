@@ -14,7 +14,7 @@ extern void* lbl_80367B44;
 extern void fn_800C426C(void*);
 extern void* fn_800C42AC(int);
 extern unsigned char* fn_8003FCCC(void*);
-extern void fn_80024398(void*, void*, int);
+extern void BuildMenuItems(void*, void*, int);
 
 #define NEXT(rec) ((rec)[0x4] == 0 ? (u8*)0 : (rec) + (rec)[0x4])
 
@@ -63,6 +63,6 @@ next_rec:
     }
     lbl_80367B0D = lbl_80367B08 == 0 ? lbl_80367B09 : lbl_80367B0A;
     lbl_80367B0E = (lbl_80367B04 + 0x17) / 24;
-    fn_80024398(&lbl_80367B44, param, 0);
+    BuildMenuItems(&lbl_80367B44, param, 0);
     return 0;
 }

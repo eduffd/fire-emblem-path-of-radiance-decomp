@@ -7,7 +7,7 @@
    0x10 vcall on (obj+0xAC); same for arr[0x84]; triple-nested arr[0x70]
    guards then fn_8013BA08(&out, obj+0x70, &node, &anchor, obj+0x74) with
    anchor = obj+0x74, node = *(obj+0x78); fn_8013F2A4(obj, 0); then
-   if ((short)arg1 > 0) fn_800C428C(obj); return obj.
+   if ((short)arg1 > 0) OperatorDelete(obj); return obj.
 
    27 real word diffs (38 raw; lis/addi label pairs and bl targets are
    masked reloc slots), TWO mechanisms:
@@ -25,7 +25,7 @@
    a class offsets ascend in reverse declaration order) predicts the DOL
    layout from declaration order (anchor, node, out); untested.
    Both mechanisms must fall together for the unit to land. */
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern void fn_8013F2A4(void* arg0, int arg1);
 extern void fn_8013BA08(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
 
@@ -81,7 +81,7 @@ void* fn_8013B59C(W* arg0, short arg1) {
             fn_8013F2A4(arg0, 0);
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

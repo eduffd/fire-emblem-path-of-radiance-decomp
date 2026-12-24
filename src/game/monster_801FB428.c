@@ -20,7 +20,7 @@ extern void GXSetVtxDesc(...);
 extern void OSGetFontEncode(...);
 extern void OSGetFontTexel(...);
 extern void OSLoadFont(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_800C4604(...);
@@ -1006,7 +1006,7 @@ asm void fn_801FC038(...) {
     mr r3, r31
     bl fn_801FC42C
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     LFc12c:
     lwz r27, 0x4(r29)
     cmplwi r27, 0x0
@@ -1066,14 +1066,14 @@ asm void fn_801FC038(...) {
     mr r3, r31
     bl fn_801FC42C
     mr r3, r27
-    bl fn_800C428C
+    bl OperatorDelete
     LFc200:
     mr r3, r31
     bl fn_801FC404
     addi r3, r31, 0x4
     bl fn_801FC400
     mr r3, r29
-    bl fn_800C428C
+    bl OperatorDelete
     LFc218:
     lwz r27, 0x4(r30)
     cmplwi r27, 0x0
@@ -1136,7 +1136,7 @@ asm void fn_801FC038(...) {
     mr r3, r31
     bl fn_801FC42C
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     LFc2f8:
     lwz r28, 0x4(r27)
     cmplwi r28, 0x0
@@ -1196,17 +1196,17 @@ asm void fn_801FC038(...) {
     mr r3, r31
     bl fn_801FC42C
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     LFc3cc:
     mr r3, r31
     bl fn_801FC404
     addi r3, r31, 0x4
     bl fn_801FC400
     mr r3, r27
-    bl fn_800C428C
+    bl OperatorDelete
     LFc3e4:
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     lmw r27, 0xc(r1)
     lwz r0, 0x24(r1)
     mtlr r0

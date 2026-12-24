@@ -32,18 +32,18 @@ extern unsigned int lbl_802F0308[];
 extern void fn_801546B0(int, int, short, short, int);
 extern void* fn_80092ADC(void*, int);
 extern void* fn_8001CDE4(void*);
-extern int fn_80105BC0(const void*, int);
-extern void* fn_8000E0E4(void*);
+extern int HasSkill(const void*, int);
+extern void* ResolveMessageText(void*);
 extern int fn_8005A310(unsigned int*, int, int);
 extern void fn_8001E5D0(int, int);
-extern int fn_800102BC(int, float);
+extern int GetScaledFontHeight(int, float);
 extern void fn_8005AC24(void*, int, int, int);
 extern void Prim2DBeginStateSetup(void);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DSetTextureObject(int, int);
 extern void DrawText(int, int, int, ...);
 extern void Prim2DAddStateDepth(float);
-extern signed char fn_8003A398(void*);
+extern signed char CalculateMovement(void*);
 extern signed char fn_8003A1E0(void*);
 extern signed char fn_8003A5B4(void*);
 
@@ -77,14 +77,14 @@ void fn_80137024(Mon* self, void* arg) {
         }
         t1 = ((short*)tbl)[idx + 4];
         t0 = ((short*)tbl)[idx];
-        if (i == 7 && fn_80105BC0((char*)self->f3C + 0x1BC, 0x23)) {
+        if (i == 7 && HasSkill((char*)self->f3C + 0x1BC, 0x23)) {
             flag = 0x53;
-            fn_8000E0E4(&lbl_802767E0[0x3B]);
+            ResolveMessageText(&lbl_802767E0[0x3B]);
         } else {
             flag = fn_8005A310(lbl_802F0308, (unsigned char)i, 0);
             fn_8001E5D0((unsigned char)i, 0);
         }
-        x = fn_800102BC(-1, lbl_8036A620);
+        x = GetScaledFontHeight(-1, lbl_8036A620);
         fn_8005AC24(lbl_802F0308, t0, t1 + ((x - 0x18) >> 1), flag);
         Prim2DBeginStateSetup();
         Prim2DSetTextureObject(0, (int)((self->f34 | 3) & 0xFFFF));
@@ -96,7 +96,7 @@ void fn_80137024(Mon* self, void* arg) {
     Prim2DBeginStateSetup();
     Prim2DSetTextureObject(0, (int)((self->f34 | 3) & 0xFFFF));
     Prim2DEndStateSetup();
-    DrawText(0xE0, 0x12, 2, &lbl_802767E0[0x44], fn_8003A398(self->f3C));
+    DrawText(0xE0, 0x12, 2, &lbl_802767E0[0x44], CalculateMovement(self->f3C));
     DrawText(0xE0, 0x34, 2, &lbl_802767E0[0x44], fn_8003A1E0(self->f3C));
     DrawText(0xE0, 0x54, 2, &lbl_802767E0[0x44], fn_8003A5B4(self->f3C));
 }

@@ -1,5 +1,5 @@
 
-extern void fn_8000D2BC(...);
+extern void FindNamedData(...);
 extern void fn_800BDD08(...);
 extern void fn_8014D8FC(...);
 extern void strcmp(...);
@@ -21,7 +21,7 @@ asm void fn_80145EBC(...) {
     mr r28, r3
     addi r3, r4, lbl_80276BC8@l
     addi r3, r3, 0x94
-    bl fn_8000D2BC
+    bl FindNamedData
     addi r0, r3, 0x4
     lwz r31, 0x0(r3)
     mr r30, r0
@@ -66,7 +66,7 @@ asm void fn_80145F58(...) {
     addi r3, r5, lbl_80276BC8@l
     mr r27, r4
     addi r3, r3, 0x9d
-    bl fn_8000D2BC
+    bl FindNamedData
     addi r0, r3, 0x4
     lwz r31, 0x0(r3)
     mr r30, r0

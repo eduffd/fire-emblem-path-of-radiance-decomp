@@ -1,18 +1,18 @@
 
-extern void fn_8000BCA4(...);
+extern void FindProcInstanceByName(...);
 extern void fn_8000BD98(...);
 extern void DestroyProcInstances(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void fn_80013B60(...);
 extern void fn_800142D4(...);
 extern void fn_8001520C(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80018AE4(...);
 extern void fn_80018AF4(...);
 extern void fn_80019E8C(...);
@@ -30,7 +30,7 @@ extern void fn_800BFECC(...);
 extern void fn_800C0190(...);
 extern void fn_800C03DC(...);
 extern void fn_800C273C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8011D908(...);
 extern void fn_801270A4(...);
 extern void fn_80127AC4(...);
@@ -313,7 +313,7 @@ asm void fn_800BF9D8(...) {
     lwz r30, 0x280(r3)
     li r4, 0x54
     addi r3, r30, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LBfa6c
     lis r4, lbl_80330708@ha
@@ -337,7 +337,7 @@ asm void fn_800BF9D8(...) {
     LBfa6c:
     addi r3, r30, 0x1bc
     li r4, 0x55
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LBfac4
     lis r4, lbl_80330708@ha
@@ -362,7 +362,7 @@ asm void fn_800BF9D8(...) {
     lwz r3, 0x188(r30)
     bl fn_800A8704
     mr r29, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     bne LBfae4
     li r3, 0x0
@@ -806,7 +806,7 @@ asm void fn_800C000C(...) {
     LC00a4:
     addi r4, r1, 0x8
     li r3, 0x3
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r0, 0x9f
     li r6, 0x1
     mtctr r0
@@ -1217,7 +1217,7 @@ asm void fn_800C054C(...) {
     bne LC0568
     LC0604:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     LC060c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1309,7 +1309,7 @@ asm void fn_800C068C(...) {
     addi r3, r5, lbl_8028D4F8@l
     bl CreateProcChild
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     bl fn_80018AE4
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1342,7 +1342,7 @@ asm void fn_800C0750(...) {
     lis r3, lbl_8026FC78@ha
     addi r3, r3, lbl_8026FC78@l
     addi r3, r3, 0x138
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     lis r5, lbl_80284E78@ha
     mr r4, r3
     addi r3, r5, lbl_80284E78@l
@@ -1350,7 +1350,7 @@ asm void fn_800C0750(...) {
     lis r5, lbl_80284E30@ha
     mr r4, r3
     addi r3, r5, lbl_80284E30@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     LC07c4:
     lis r3, lbl_80284AC8@ha
     addi r3, r3, lbl_80284AC8@l
@@ -1428,7 +1428,7 @@ asm void fn_800C08AC(...) {
     stw r31, 0xc(r1)
     stw r30, 0x8(r1)
     mr r30, r4
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r31, r3
     beq LC090c
     lis r3, lbl_8028D4F8@ha

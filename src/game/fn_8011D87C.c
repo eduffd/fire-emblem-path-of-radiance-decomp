@@ -8,9 +8,9 @@ extern unsigned char lbl_8028FE50[0x80];
 extern unsigned short lbl_80367A58;
 
 extern void fn_800056CC(char* fmt, ...);
-extern void* fn_8000E0E4(void* arg0);
+extern void* ResolveMessageText(void* arg0);
 extern void* FindProcInstance(void* arg0);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 
 void fn_8011D87C(void* arg0) {
     void* var_r31;
@@ -18,10 +18,10 @@ void fn_8011D87C(void* arg0) {
     void* var_r3;
 
     fn_800056CC(&lbl_80274BB0[0x35], arg0);
-    var_r31 = fn_8000E0E4(arg0);
+    var_r31 = ResolveMessageText(arg0);
     strncpy(lbl_8032FE04, arg0, 0x1e);
     var_r3 = FindProcInstance(lbl_8028FE50);
     *(void**)((char*)var_r3 + 0x30) = var_r31;
     lbl_80367A58 &= ~0x10;
-    fn_8000C070(var_r3, 1);
+    ProcJumpToLabel(var_r3, 1);
 }

@@ -32,7 +32,7 @@ extern int sprintf(char*, char*, ...);
 extern char* strcpy(char*, char*);
 extern void* fn_800B4A84(void*, int, int);
 extern unsigned int fn_800B49C8(void*);
-extern void* fn_800C4638(int, char*, int);
+extern void* HeapAllocWrapper(int, char*, int);
 extern int fn_800B4A14(void*, void*, int, int);
 extern void HeapFree(void*);
 extern void fn_800B49D0(void*);
@@ -52,7 +52,7 @@ extern void fn_800B49D0(void*);
                 buf = 0; \
             } else { \
                 aligned = (size + 31) & ~31; \
-                buf = fn_800C4638(aligned, lbl_8026EB70 + 0x2e, 0); \
+                buf = HeapAllocWrapper(aligned, lbl_8026EB70 + 0x2e, 0); \
                 if (buf == 0) { \
                     buf = 0; \
                 } else { \

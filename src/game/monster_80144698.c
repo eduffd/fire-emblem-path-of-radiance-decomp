@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(void *);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void fn_8013692C(...);
 extern void fn_8013F0F0(...);
@@ -139,7 +139,7 @@ asm void fn_801447B4(...) {
     extsh. r0, r31
     ble L44834
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L44834:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -200,7 +200,7 @@ asm void fn_8014488C(...) {
     extsh. r0, r31
     ble L448FC
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L448FC:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -270,7 +270,7 @@ asm void fn_80144918(...) {
     extsh. r0, r31
     ble L449F0
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L449F0:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -301,7 +301,7 @@ asm void fn_80144A0C(...) {
     extsh. r0, r31
     ble L44A58
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L44A58:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -373,6 +373,6 @@ asm void fn_80144B1C(...) {
 }
 
 void fn_80144B38(void *a, void *b) {
-    fn_800C428C(b);
+    OperatorDelete(b);
 }
 

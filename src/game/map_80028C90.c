@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_80027038(...);
 extern void fn_800271C8(...);
 extern void fn_80027F98(...);
@@ -25,7 +25,7 @@ asm void fn_80028D04(...) {
     b L28D3C
     L28D30:
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L28DAC
     L28D3C:
     lis r3, lbl_802EF4C8@ha
@@ -99,7 +99,7 @@ asm void fn_80028DBC(...) {
     b L28EA0
     L28E30:
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L28EB0
     L28E3C:
     lbz r0, 0x16(r4)
@@ -112,7 +112,7 @@ asm void fn_80028DBC(...) {
     bl fn_800AA4F8
     mr r3, r30
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L28EB0
     L28E6C:
     lbz r0, 0x16(r4)

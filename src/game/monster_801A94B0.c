@@ -2,12 +2,12 @@
 extern void fn_800056CC(...);
 extern void fn_80019DBC(...);
 extern void fn_8001C4FC(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
 extern void fn_8001D5F4(...);
 extern void fn_8001DDBC(...);
-extern void fn_80037BBC(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlot(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80037C20(...);
 extern void fn_80037E00(...);
 extern void CopyUnitState(...);
@@ -22,7 +22,7 @@ extern void fn_800951D0(...);
 extern void fn_800A89C0(...);
 extern void fn_800A8A2C(...);
 extern void fn_800A8A88(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 
 extern unsigned char lbl_8027B650[];
 extern unsigned char lbl_802CA264[];
@@ -67,7 +67,7 @@ asm void fn_801A94B0(...) {
     L_801A9520:
     addi r3, r31, 0x1bc
     li r4, 0x4
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L_801A9568
     lwz r3, 0x2b0(r31)
@@ -218,14 +218,14 @@ asm void fn_801A96FC(...) {
     b L_801A9808
     L_801A9734:
     extsb r4, r4
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r4, r3
     addi r3, r31, 0x284
     bl fn_8001C4FC
     lbz r4, 0x294(r31)
     mr r3, r31
     extsb r4, r4
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r4, r3
     addi r3, r31, 0x28c
     bl fn_8001C4FC
@@ -312,14 +312,14 @@ asm void fn_801A981C(...) {
     L_801A9870:
     mr r3, r31
     extsb r4, r4
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     addi r3, r31, 0x284
     bl fn_8001C4FC
     lbz r4, 0x294(r31)
     mr r3, r31
     extsb r4, r4
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     addi r3, r31, 0x28c
     bl fn_8001C4FC
@@ -440,7 +440,7 @@ asm void fn_801A99E8(...) {
     L_801A9A18:
     addi r3, r31, 0x284
     L_801A9A1C:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -462,7 +462,7 @@ asm void fn_801A99E8(...) {
     L_801A9A64:
     addi r3, r30, 0x284
     L_801A9A68:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -481,7 +481,7 @@ asm void fn_801A99E8(...) {
     L_801A9AA8:
     addi r3, r31, 0x284
     L_801A9AAC:
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -524,7 +524,7 @@ asm void fn_801A9AF8(...) {
     bne L_801A9B60
     addi r3, r31, 0x1bc
     li r4, 0x5c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L_801A9B60
     lwz r3, 0x280(r31)

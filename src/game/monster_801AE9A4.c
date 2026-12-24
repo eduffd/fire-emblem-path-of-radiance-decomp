@@ -1,13 +1,13 @@
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_80094ABC(...);
 extern void fn_800C3C1C(...);
 extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_801402A0(...);
 extern void StartSoundEffect(...);
 extern void fn_8014D8DC(...);
@@ -33,7 +33,7 @@ asm void fn_801AE9A4(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
     rlwinm. r0, r4, 0, 27, 27
@@ -53,7 +53,7 @@ asm void fn_801AE9A4(...) {
     beq LAEA44
     lwz r4, 0x54(r31)
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r3, 0x6c(r31)
     lwz r3, 0x68(r3)
     bl fn_8011D79C
@@ -63,7 +63,7 @@ asm void fn_801AE9A4(...) {
     addi r3, r3, 0x36e
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAEA44:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -85,7 +85,7 @@ asm void fn_801AEA58(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
     rlwinm. r0, r4, 0, 27, 27
@@ -123,7 +123,7 @@ asm void fn_801AEA58(...) {
     bl SetObjectText
     LAEB10:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     LAEB18:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -146,7 +146,7 @@ asm void fn_801AEB30(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
     rlwinm. r0, r4, 0, 27, 27
@@ -166,7 +166,7 @@ asm void fn_801AEB30(...) {
     beq LAEBFC
     lwz r4, 0x54(r30)
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r3, 0x6c(r30)
     lwz r3, 0x4c(r3)
     bl fn_8011D79C
@@ -187,7 +187,7 @@ asm void fn_801AEB30(...) {
     addi r3, r3, 0x36e
     bl StartSoundEffect
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     LAEBFC:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -210,7 +210,7 @@ asm void fn_801AEC14(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
     rlwinm. r0, r4, 0, 27, 27
@@ -230,7 +230,7 @@ asm void fn_801AEC14(...) {
     beq LAECE0
     lwz r4, 0x54(r30)
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r3, 0x6c(r30)
     lwz r3, 0x44(r3)
     bl fn_8011D79C
@@ -251,7 +251,7 @@ asm void fn_801AEC14(...) {
     addi r3, r3, 0x36e
     bl StartSoundEffect
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     LAECE0:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -273,7 +273,7 @@ asm void fn_801AECF8(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367240(r0)
     li r3, 0x0
     lwz r6, lbl_80367110(r0)
@@ -293,14 +293,14 @@ asm void fn_801AECF8(...) {
     beq LAED8C
     lwz r4, 0x48(r31)
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lis r3, lbl_8027BD18@ha
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x36e
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAED8C:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -321,7 +321,7 @@ asm void fn_801AEDA0(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r4, lbl_80367110(r0)
     li r3, 0x0
     rlwinm. r0, r4, 0, 27, 27
@@ -345,14 +345,14 @@ asm void fn_801AEDA0(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lis r3, lbl_8027BD18@ha
     li r4, 0x64
     addi r3, r3, lbl_8027BD18@l
     addi r3, r3, 0x36e
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAEE44:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -403,7 +403,7 @@ asm void fn_801AEE58(...) {
     addi r5, r1, 0x14
     li r6, 0x0
     sth r7, 0x16(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     cmplwi r27, 0x0
     beq LAEF28
     lha r7, 0xc(r27)
@@ -414,7 +414,7 @@ asm void fn_801AEE58(...) {
     addi r5, r1, 0x10
     li r6, 0x0
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     LAEF28:
     cmplwi r26, 0x0
     beq LAEF54
@@ -426,7 +426,7 @@ asm void fn_801AEE58(...) {
     addi r5, r1, 0xc
     li r6, 0x0
     sth r7, 0xe(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     LAEF54:
     lwz r3, 0x60(r30)
     cmplwi r3, 0x0
@@ -456,7 +456,7 @@ asm void fn_801AEE58(...) {
     addi r5, r1, 0x8
     li r6, 0x0
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     LAEFC0:
     lwz r3, 0x64(r30)
     cmplwi r3, 0x0
@@ -478,7 +478,7 @@ asm void fn_801AEE58(...) {
     LAF000:
     mr r3, r30
     li r4, 0x26
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lmw r26, 0x18(r1)
     lwz r0, 0x34(r1)
     mtlr r0
@@ -560,7 +560,7 @@ asm void fn_801AF020(...) {
     LAF124:
     mr r3, r30
     li r4, 0x18
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LAF130:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

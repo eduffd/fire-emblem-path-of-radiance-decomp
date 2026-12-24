@@ -4,16 +4,16 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8003A064(...);
 extern void fn_8003A114(...);
 extern void fn_8007B4D8(...);
@@ -150,7 +150,7 @@ asm void fn_80163228(...) {
     L633a8:
     lwz r3, 0x58(r28)
     extsh r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r25, r3
     cmplwi r0, 0x0
@@ -331,7 +331,7 @@ asm void fn_801635CC(...) {
     extsh r28, r31
     lwz r3, 0x58(r30)
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r30)
     mr r29, r3
     cmpwi r0, 0x1
@@ -346,7 +346,7 @@ asm void fn_801635CC(...) {
     beq L636a0
     lwz r3, 0x58(r30)
     subi r4, r28, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L636a8
@@ -473,7 +473,7 @@ asm void fn_80163728(...) {
     lha r24, 0x54(r25)
     li r3, -0x1
     lfs f1, lbl_8036A8A0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r24
     lha r0, 0x52(r25)
     subf r4, r3, r4
@@ -527,14 +527,14 @@ asm void fn_80163728(...) {
     lfs f1, lbl_8036A8A0(r0)
     add r0, r4, r0
     extsh r24, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r25
     subf r0, r3, r0
     srawi r0, r0, 1
     extsh r25, r0
     bl Prim2DBeginStateSetup
     li r3, 0x40
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     extsh r3, r28
     add r4, r24, r25
@@ -542,7 +542,7 @@ asm void fn_80163728(...) {
     bl fn_8008BF68
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     L63960:
     lmw r24, 0x10(r1)
@@ -645,7 +645,7 @@ asm void fn_80163974(...) {
     extsh r25, r28
     lwz r3, 0x58(r27)
     mr r4, r25
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r27)
     mr r26, r3
     cmpwi r0, 0x1
@@ -660,7 +660,7 @@ asm void fn_80163974(...) {
     beq L63b20
     lwz r3, 0x58(r27)
     subi r4, r25, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L63b28
@@ -677,7 +677,7 @@ asm void fn_80163974(...) {
     beq L63ba0
     lwz r3, 0x58(r27)
     extsh r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r26, r3
     cmplwi r0, 0x0
@@ -842,7 +842,7 @@ asm void fn_80163D14(...) {
     extsh r28, r31
     lwz r3, 0x58(r30)
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r30)
     mr r29, r3
     cmpwi r0, 0x1
@@ -857,7 +857,7 @@ asm void fn_80163D14(...) {
     beq L63de8
     lwz r3, 0x58(r30)
     subi r4, r28, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L63df0
@@ -975,7 +975,7 @@ asm void fn_80163E9C(...) {
     extsh r26, r31
     lwz r3, 0x58(r28)
     mr r4, r26
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r28)
     mr r27, r3
     cmpwi r0, 0x1
@@ -990,7 +990,7 @@ asm void fn_80163E9C(...) {
     beq L63fb8
     lwz r3, 0x58(r28)
     subi r4, r26, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L63fc0
@@ -1045,7 +1045,7 @@ asm void fn_80163E9C(...) {
     extsh r26, r31
     lwz r3, 0x58(r28)
     mr r4, r26
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r28)
     mr r27, r3
     cmpwi r0, 0x1
@@ -1060,7 +1060,7 @@ asm void fn_80163E9C(...) {
     beq L640b0
     lwz r3, 0x58(r28)
     subi r4, r26, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L640b8
@@ -1121,7 +1121,7 @@ asm void fn_80163E9C(...) {
     extsh r26, r31
     lwz r3, 0x58(r28)
     mr r4, r26
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r28)
     mr r27, r3
     cmpwi r0, 0x1
@@ -1136,7 +1136,7 @@ asm void fn_80163E9C(...) {
     beq L641b8
     lwz r3, 0x58(r28)
     subi r4, r26, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L641c0
@@ -1197,7 +1197,7 @@ asm void fn_80163E9C(...) {
     extsh r26, r31
     lwz r3, 0x58(r28)
     mr r4, r26
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r28)
     mr r30, r3
     cmpwi r0, 0x1
@@ -1212,7 +1212,7 @@ asm void fn_80163E9C(...) {
     beq L642c4
     lwz r3, 0x58(r28)
     subi r4, r26, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L642cc
@@ -1351,7 +1351,7 @@ asm void fn_80164350(...) {
     lha r24, 0x54(r25)
     li r3, -0x1
     lfs f1, lbl_8036A8A0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r24
     lha r0, 0x52(r25)
     subf r4, r3, r4
@@ -1400,7 +1400,7 @@ asm void fn_80164350(...) {
     lfs f1, lbl_8036A8A0(r0)
     add r0, r4, r0
     extsh r24, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r26
     extsh r0, r27
     subf r3, r3, r4
@@ -1419,7 +1419,7 @@ asm void fn_80164350(...) {
     L64590:
     bl Prim2DBeginStateSetup
     li r3, 0x40
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     extsh r0, r24
     extsh r3, r28
@@ -1428,7 +1428,7 @@ asm void fn_80164350(...) {
     bl fn_8008BF68
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     L645c4:
     lmw r24, 0x10(r1)
@@ -1488,7 +1488,7 @@ asm void fn_801645D8(...) {
     srawi r0, r0, 1
     li r3, -0x1
     extsh r28, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x1a
     li r3, 0x6
     srawi r0, r0, 1
@@ -1576,7 +1576,7 @@ asm void fn_801645D8(...) {
     L647e8:
     lwz r3, 0x58(r30)
     extsh r4, r25
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r28, r3
     cmplwi r0, 0x0

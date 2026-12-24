@@ -1,5 +1,5 @@
 
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_800FB918(...);
 
 extern unsigned char lbl_80272F90[];
@@ -20,7 +20,7 @@ asm void fn_800FB64C(...) {
     stw r31, 0x1c(r1)
     lwz r31, lbl_802EF4C8@l(r3)
     lwz r3, 0x23c(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, lbl_803678F8(r0)
     li r4, 0x0
     li r0, 0x1
@@ -69,7 +69,7 @@ asm void fn_800FB6FC(...) {
     stw r31, 0x1c(r1)
     lwz r31, lbl_802EF4C8@l(r3)
     lwz r3, 0x238(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, lbl_803678F8(r0)
     li r0, 0x0
     lbz r4, 0x250(r31)

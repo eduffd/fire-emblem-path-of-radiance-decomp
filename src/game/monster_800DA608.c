@@ -1,13 +1,13 @@
 
 extern void HeapAlloc(...);
 extern void GetStringData(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800D8E14(...);
 extern void fn_800E5044(...);
 extern void fn_80151D50(...);
@@ -68,7 +68,7 @@ asm void fn_800DA608(...) {
     stw r7, 0x30(r1)
     stw r6, 0x34(r1)
     stw r0, 0x38(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r4, 0x4(r30)
     mr r3, r31
     addi r5, r1, 0x48
@@ -90,11 +90,11 @@ asm void fn_800DA608(...) {
     beq LDA720
     addi r3, r1, 0x48
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LDA720:
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x74(r1)
     lwz r31, 0x6c(r1)
     lwz r30, 0x68(r1)
@@ -132,7 +132,7 @@ asm void fn_800DA748(...) {
     addi r3, r31, 0x70
     li r4, 0x0
     addi r6, r6, 0x184
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LDA870
     lis r3, lbl_802711B0@ha
@@ -183,7 +183,7 @@ asm void fn_800DA748(...) {
     LDA870:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -263,7 +263,7 @@ asm void fn_800DA894(...) {
     addi r4, r4, lbl_802711B0@l
     addi r5, r1, 0x8
     addi r4, r4, 0x1c5
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r4, 0x4(r31)
     mr r3, r29
     addi r5, r1, 0x24
@@ -276,7 +276,7 @@ asm void fn_800DA894(...) {
     beq LDA9DC
     addi r3, r1, 0x24
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LDA9DC:
     lwz r3, 0x4(r31)
     mr r4, r29
@@ -286,10 +286,10 @@ asm void fn_800DA894(...) {
     bctrl
     addi r3, r1, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r3, lbl_803678B8(r0)
     mr r4, r30
     bl fn_800D8E14

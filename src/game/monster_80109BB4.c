@@ -10,7 +10,7 @@ extern void fn_80007698(...);
 extern void fn_80007770(...);
 extern void fn_80007790(...);
 extern void Prim2DSetPosition(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_80009EB0(...);
@@ -18,10 +18,10 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D2BC(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
+extern void FindNamedData(...);
+extern void ResolveMessageText(...);
 extern void MeasureTextWidth(...);
 extern void fn_8005C4C4(...);
 extern void fn_8006EBA4(...);
@@ -71,7 +71,7 @@ asm void fn_80109BB4(...) {
     mr r30, r3
     addi r3, r5, lbl_8028F360@l
     mr r4, r30
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r30, 0x30(r3)
     li r4, 0x0
     clrlwi r5, r31, 24
@@ -101,7 +101,7 @@ asm void fn_80109C1C(...) {
     mr r30, r3
     addi r3, r5, lbl_8028F360@l
     mr r4, r30
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r30, 0x30(r3)
     li r4, 0x0
     clrlwi r0, r31, 24
@@ -130,7 +130,7 @@ asm void fn_80109C80(...) {
     mr r30, r3
     addi r3, r5, lbl_8028F360@l
     mr r4, r30
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r30, 0x30(r3)
     li r5, 0x0
     clrlwi r4, r31, 24
@@ -197,7 +197,7 @@ asm void fn_80109CE8(...) {
     cmpw r3, r0
     blt L09da8
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L09da8:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -359,7 +359,7 @@ asm void fn_80109F88(...) {
     stfs f1, 0x5c(r28)
     stb r5, 0x60(r28)
     stb r0, 0x61(r28)
-    bl fn_8000D2BC
+    bl FindNamedData
     stw r3, 0x30(r28)
     li r31, 0x0
     lwz r30, 0x30(r28)
@@ -757,7 +757,7 @@ asm void fn_8010A53C(...) {
     lfs f31, lbl_8036A130(r0)
     lwz r3, 0x8(r3)
     mr r30, r4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lbz r0, 0x14(r29)
     mr r31, r3
     extsb. r0, r0
@@ -837,7 +837,7 @@ asm void fn_8010A53C(...) {
     stw r0, 0x1c(r1)
     lfd f0, 0x18(r1)
     fsubs f1, f0, f1
-    bl fn_80007870
+    bl Prim2DSetZ
     lbz r3, 0x12(r29)
     bl GetPaletteColor
     lwz r0, 0x0(r3)

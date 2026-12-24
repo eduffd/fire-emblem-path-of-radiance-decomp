@@ -41,7 +41,7 @@
 extern unsigned char lbl_802CA518[];
 extern unsigned char lbl_802B14E4[];
 
-extern void fn_80022FD8(unsigned char *, int);
+extern void SetActiveMapGrid(unsigned char *, int);
 extern void fn_80022DAC(unsigned char *, int, int);
 extern void fn_8001F9C4(unsigned char *, signed char, signed char, signed char, int);
 extern int fn_800FE84C(signed char, signed char);
@@ -58,11 +58,11 @@ int fn_8010E804(void *arg0, short arg1, short arg2, int arg3, short arg4) {
     int n;
 
     n = 0;
-    fn_80022FD8(lbl_802CA518, 6);
+    SetActiveMapGrid(lbl_802CA518, 6);
     fn_80022DAC(lbl_802CA518, 11, -1);
     fn_8001F9C4(lbl_802CA518, (signed char)arg1, (signed char)arg2, (signed char)arg4, 1);
     fn_8001F9C4(lbl_802CA518, (signed char)arg1, (signed char)arg2, (signed char)(arg3 - 1), -1);
-    fn_80022FD8(lbl_802CA518, 5);
+    SetActiveMapGrid(lbl_802CA518, 5);
 
     x0 = arg1 - arg4;
     if (x0 < (signed char)lbl_802CA518[8]) {

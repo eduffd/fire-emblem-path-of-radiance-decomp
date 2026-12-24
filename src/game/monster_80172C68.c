@@ -1,15 +1,15 @@
 
 extern void fn_8000A420(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8000C5E0(...);
 extern void CreateProcChild(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_80023FF4(...);
 extern void fn_80094CDC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80138808(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void StartSoundEffect(...);
 extern void fn_80164BB0(...);
@@ -83,7 +83,7 @@ asm void fn_80172C9C(...) {
     sth r3, 0x4c(r31)
     mr r3, r29
     mr r4, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lis r3, lbl_802EF4C8@ha
     addi r3, r3, lbl_802EF4C8@l
     lwz r3, 0x0(r3)
@@ -234,7 +234,7 @@ asm void fn_80172DA4(...) {
     mr r3, r31
     bl fn_80094CDC
     mr r3, r29
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -263,7 +263,7 @@ asm void fn_80172DA4(...) {
     sth r27, 0x4c(r30)
     L72FB4:
     mr r3, r29
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x1
     lwz r3, 0x4(r3)
@@ -349,7 +349,7 @@ asm void fn_80172DA4(...) {
     bne L73118
     mr r3, r28
     li r4, 0x15
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80278080@ha
     li r4, 0x64
     addi r3, r3, lbl_80278080@l
@@ -380,7 +380,7 @@ asm void fn_8017312C(...) {
     lwz r3, 0x0(r3)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L73184
     li r3, 0x2
@@ -401,7 +401,7 @@ asm void fn_8017312C(...) {
     sth r3, 0x4c(r31)
     mr r3, r30
     mr r4, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0

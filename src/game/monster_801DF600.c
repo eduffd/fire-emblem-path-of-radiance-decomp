@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern int lbl_803682F0;
 
 asm void fn_801DF960(...) {
@@ -140,7 +140,7 @@ asm void fn_801DF960(...) {
     clrlwi. r0, r0, 24
     bne LDFB3C
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LDFB3C:
     lwz r0, 0x14(r1)
     mtlr r0

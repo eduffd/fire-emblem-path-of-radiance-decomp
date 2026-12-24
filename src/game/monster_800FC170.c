@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8002807C(...);
 extern void fn_800283C8(...);
 extern void fn_800FC4C8(...);
@@ -93,11 +93,11 @@ asm void fn_800FC170(...) {
     bl fn_8002807C
     mr r3, r28
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LFC2B0
     LFC298:
     mr r3, r28
-    bl fn_8000C188
+    bl ProcClearCallback
     b LFC2B0
     LFC2A4:
     lis r3, lbl_8032B3C0@ha
@@ -126,7 +126,7 @@ asm void fn_800FC2C4(...) {
     clrlwi. r0, r3, 24
     beq LFC2FC
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LFC2FC:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -231,12 +231,12 @@ asm void fn_800FC33C(...) {
     li r4, 0x0
     addi r0, r5, 0x18
     stw r0, 0x218(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LFC474
     LFC468:
     mr r3, r29
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LFC474:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

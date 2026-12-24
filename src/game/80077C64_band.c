@@ -1,5 +1,5 @@
-extern void* fn_8000E0E4(void*);
-extern int fn_80105BC0(void*, int);
+extern void* ResolveMessageText(void*);
+extern int HasSkill(void*, int);
 extern void fn_8002B758(void);
 extern void fn_8002B89C(void);
 
@@ -21,11 +21,11 @@ int fn_80077C8C(void) {
 }
 
 void fn_80077C94(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x42d]);
+    ResolveMessageText(&lbl_8026C0B8[0x42d]);
 }
 
 void fn_80077CC0(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x439]);
+    ResolveMessageText(&lbl_8026C0B8[0x439]);
 }
 
 int fn_80077CEC(void) {
@@ -59,18 +59,18 @@ int fn_80077D98(void) {
 }
 
 void fn_80077DA0(void) {
-    if ((unsigned char)fn_80105BC0((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x16) != 0) {
-        fn_8000E0E4(&lbl_8026C0B8[0x44d]);
+    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x16) != 0) {
+        ResolveMessageText(&lbl_8026C0B8[0x44d]);
     } else {
-        fn_8000E0E4(&lbl_8026C0B8[0x459]);
+        ResolveMessageText(&lbl_8026C0B8[0x459]);
     }
 }
 
 void fn_80077E00(void) {
-    if ((unsigned char)fn_80105BC0((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x16) != 0) {
-        fn_8000E0E4(&lbl_8026C0B8[0x464]);
+    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x16) != 0) {
+        ResolveMessageText(&lbl_8026C0B8[0x464]);
     } else {
-        fn_8000E0E4(&lbl_8026C0B8[0x46e]);
+        ResolveMessageText(&lbl_8026C0B8[0x46e]);
     }
 }
 
@@ -102,9 +102,9 @@ int fn_80077EF8(void) {
 }
 
 void fn_80077F00(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x484]);
+    ResolveMessageText(&lbl_8026C0B8[0x484]);
 }
 
 void fn_80077F2C(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x490]);
+    ResolveMessageText(&lbl_8026C0B8[0x490]);
 }

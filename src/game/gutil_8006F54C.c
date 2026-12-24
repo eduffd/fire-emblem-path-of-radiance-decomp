@@ -3,19 +3,19 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_800102BC(...);
+extern void GetProcInstanceByIndex(...);
+extern void GetScaledFontHeight(...);
 extern void fn_80010428(...);
 extern void MeasureTextWidth(...);
 extern void fn_80023EE0(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8008AF9C(...);
 extern void fn_8008B1B0(...);
 extern void fn_800C426C(...);
@@ -61,7 +61,7 @@ asm void fn_8006F54C(...) {
     L6f594:
     addi r0, r28, 0x40
     lbzx r3, r31, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     lwz r12, 0x0(r3)
     lwz r12, 0xc(r12)
@@ -108,10 +108,10 @@ asm void fn_8006F54C(...) {
     L6f644:
     addi r29, r28, 0x40
     lbzx r3, r31, r29
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r27, 0x30(r3)
     lbzx r3, r31, r29
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r26, 0x32(r3)
     mr r3, r30
     lwz r12, 0x4(r30)
@@ -160,7 +160,7 @@ asm void fn_8006F6A4(...) {
     mr r4, r3
     addi r3, r5, lbl_80311CE0@l
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -220,7 +220,7 @@ asm void fn_8006F710(...) {
     li r3, 0x80
     L6f7d0:
     clrlwi r3, r3, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -318,7 +318,7 @@ asm void fn_8006F7F0(...) {
     stw r0, 0xc(r1)
     lfd f0, 0x8(r1)
     fsubs f31, f0, f2
-    bl fn_800102BC
+    bl GetScaledFontHeight
     addi r3, r3, 0x2
     lis r0, 0x4330
     xoris r3, r3, 0x8000
@@ -379,10 +379,10 @@ asm void fn_8006F9F4(...) {
     L6fa18:
     addi r27, r25, 0x40
     lbzx r3, r31, r27
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r26, r3
     lbzx r3, r31, r27
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     mr r4, r26
     lwz r12, 0x0(r3)
@@ -426,10 +426,10 @@ asm void fn_8006F9F4(...) {
     L6fac8:
     addi r24, r27, 0x40
     lbzx r3, r31, r24
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r26, 0x30(r3)
     lbzx r3, r31, r24
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r29, 0x32(r3)
     add r26, r26, r25
     addi r27, r27, 0x1
@@ -529,7 +529,7 @@ asm void fn_8006FBE4(...) {
     mr r4, r3
     addi r3, r5, lbl_80311CB8@l
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -619,7 +619,7 @@ asm void fn_8006FC50(...) {
     bl Prim2DIncrementPrimCount
     lfs f1, lbl_803692E0(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     addi r3, r3, 0x2
     lis r0, 0x4330
     xoris r3, r3, 0x8000
@@ -682,10 +682,10 @@ asm void fn_8006FE44(...) {
     L6fe68:
     addi r27, r25, 0x40
     lbzx r3, r31, r27
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r26, r3
     lbzx r3, r31, r27
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     mr r4, r26
     lwz r12, 0x0(r3)
@@ -729,10 +729,10 @@ asm void fn_8006FE44(...) {
     L6ff18:
     addi r24, r27, 0x40
     lbzx r3, r31, r24
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r26, 0x30(r3)
     lbzx r3, r31, r24
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r29, 0x32(r3)
     add r26, r26, r25
     addi r27, r27, 0x1
@@ -827,7 +827,7 @@ asm void fn_80070018(...) {
     mr r4, r3
     addi r3, r5, lbl_80311CA8@l
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -873,7 +873,7 @@ asm void fn_80070084(...) {
     lfs f1, lbl_803692E0(r0)
     extsh r31, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r31
     mr r3, r28
     lwz r12, 0x0(r28)

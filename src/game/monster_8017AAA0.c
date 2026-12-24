@@ -11,7 +11,7 @@ extern void Prim2DCompleteQuad(...);
 extern void Prim2DCopyColor(...);
 extern void fn_800077B0(...);
 extern void Prim2DSetQuadRect(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetAlphaScale(...);
@@ -22,11 +22,11 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80037818(...);
 extern void fn_8003863C(...);
@@ -39,10 +39,10 @@ extern void fn_8008AB7C(...);
 extern void fn_8008B464(...);
 extern void fn_8008BA80(...);
 extern void fn_8008BF68(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_8010586C(...);
 extern void fn_80105A5C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80105C5C(...);
 extern void fn_80105CEC(...);
 extern void fn_80105D4C(...);
@@ -150,7 +150,7 @@ asm void fn_8017AACC(...) {
     lbz r4, 0x18(r26)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017AB6C
     L8017AB68:
     li r3, 0x0
@@ -270,7 +270,7 @@ asm void fn_8017AC8C(...) {
     lbz r4, 0x18(r28)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017AD0C
     L8017AD08:
     li r3, 0x0
@@ -342,7 +342,7 @@ asm void fn_8017AC8C(...) {
     lbz r4, 0x18(r28)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017AE08
     L8017AE04:
     li r3, 0x0
@@ -402,7 +402,7 @@ asm void fn_8017AC8C(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036AB94(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     lha r0, 0x42(r29)
     srawi r4, r3, 1
@@ -577,7 +577,7 @@ asm void fn_8017AF30(...) {
     lbz r4, 0x18(r26)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017B154
     L8017B150:
     li r3, 0x0
@@ -665,7 +665,7 @@ asm void fn_8017AF30(...) {
     lbz r4, 0x18(r24)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017B290
     L8017B28C:
     li r3, 0x0
@@ -933,7 +933,7 @@ asm void fn_8017B5F4(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036AB94(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     mr r3, r27
     srawi r0, r0, 1
@@ -1014,7 +1014,7 @@ asm void fn_8017B728(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036AB94(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     mr r3, r27
     srawi r0, r0, 1
@@ -1077,7 +1077,7 @@ asm void fn_8017B810(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036AB94(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     mr r3, r27
     srawi r0, r0, 1
@@ -1145,7 +1145,7 @@ asm void fn_8017B908(...) {
     lbz r4, 0x18(r30)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017B968
     L8017B964:
     li r3, 0x0
@@ -1198,7 +1198,7 @@ asm void fn_8017B908(...) {
     lbz r4, 0x18(r30)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017BA1C
     L8017BA18:
     li r3, 0x0
@@ -1266,7 +1266,7 @@ asm void fn_8017BA98(...) {
     lbz r4, 0x18(r29)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017BB00
     L8017BAFC:
     li r3, 0x0
@@ -1337,7 +1337,7 @@ asm void fn_8017BB94(...) {
     lbz r4, 0x18(r30)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017BBF4
     L8017BBF0:
     li r3, 0x0
@@ -1414,7 +1414,7 @@ asm void fn_8017BC94(...) {
     lbz r4, 0x18(r31)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017BCF4
     L8017BCF0:
     li r3, 0x0
@@ -1476,7 +1476,7 @@ asm void fn_8017BD58(...) {
     lbz r4, 0x18(r3)
     lwz r3, 0x18c(r5)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017BDC4
     L8017BDC0:
     li r3, 0x0
@@ -1560,7 +1560,7 @@ asm void fn_8017BE54(...) {
     lbz r4, 0x18(r29)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017BEE0
     L8017BEDC:
     li r3, 0x0
@@ -1573,7 +1573,7 @@ asm void fn_8017BE54(...) {
     lwz r3, 0x4c(r27)
     lbz r4, 0x18(r29)
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     L8017BF00:
     clrlwi. r0, r3, 24
     beq L8017BF24
@@ -1635,7 +1635,7 @@ asm void fn_8017BF6C(...) {
     addi r3, r5, 0x1bc
     bl fn_80105D4C
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b L8017C014
     L8017BFD8:
     lwz r4, 0x34(r31)
@@ -1694,7 +1694,7 @@ asm void fn_8017C05C(...) {
     stw r0, 0x34(r31)
     lwz r4, 0x30(r31)
     stw r0, 0x58(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L8017C0D8
     L8017C09C:
     lwz r4, 0x34(r31)
@@ -1788,7 +1788,7 @@ asm void fn_8017C170(...) {
     addi r3, r5, 0x1bc
     bl fn_80105CEC
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b L8017C218
     L8017C1DC:
     lwz r4, 0x34(r31)
@@ -1843,7 +1843,7 @@ asm void fn_8017C22C(...) {
     lbz r4, 0x18(r29)
     lwz r3, 0x18c(r3)
     addi r3, r3, 0x1c
-    bl fn_80105BC0
+    bl HasSkill
     b L8017C29C
     L8017C298:
     li r3, 0x0
@@ -1856,7 +1856,7 @@ asm void fn_8017C22C(...) {
     lwz r3, 0x4c(r28)
     lbz r4, 0x18(r29)
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     L8017C2BC:
     clrlwi. r0, r3, 24
     beq L8017C2E0
@@ -1913,7 +1913,7 @@ asm void fn_8017C338(...) {
     stw r0, 0x34(r31)
     lwz r4, 0x30(r31)
     stw r0, 0x58(r4)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L8017C3B4
     L8017C378:
     lwz r4, 0x34(r31)
@@ -1983,7 +1983,7 @@ asm void fn_8017C40C(...) {
     extsh. r0, r4
     ble L8017C460
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L8017C460:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -2062,7 +2062,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r30, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C5A0
     extsh r0, r30
@@ -2078,7 +2078,7 @@ asm void fn_8017C4BC(...) {
     L8017C5A0:
     addi r3, r27, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C5C8
     extsh r3, r30
@@ -2127,7 +2127,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r29, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C690
     extsh r0, r29
@@ -2143,7 +2143,7 @@ asm void fn_8017C4BC(...) {
     L8017C690:
     addi r3, r28, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C6B8
     extsh r3, r29
@@ -2199,7 +2199,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r29, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C79C
     extsh r0, r29
@@ -2215,7 +2215,7 @@ asm void fn_8017C4BC(...) {
     L8017C79C:
     addi r3, r28, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C7C4
     extsh r3, r29
@@ -2270,7 +2270,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r27, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C8A4
     extsh r0, r27
@@ -2286,7 +2286,7 @@ asm void fn_8017C4BC(...) {
     L8017C8A4:
     addi r3, r30, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C8CC
     extsh r3, r27
@@ -2337,7 +2337,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r27, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C998
     extsh r0, r27
@@ -2353,7 +2353,7 @@ asm void fn_8017C4BC(...) {
     L8017C998:
     addi r3, r28, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017C9C0
     extsh r3, r27
@@ -2404,7 +2404,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r28, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017CA90
     extsh r0, r28
@@ -2420,7 +2420,7 @@ asm void fn_8017C4BC(...) {
     L8017CA90:
     addi r3, r27, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017CAB8
     extsh r3, r28
@@ -2485,7 +2485,7 @@ asm void fn_8017C4BC(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r28, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017CBB4
     extsh r0, r28
@@ -2501,7 +2501,7 @@ asm void fn_8017C4BC(...) {
     L8017CBB4:
     addi r3, r27, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017CBDC
     extsh r3, r28
@@ -2609,7 +2609,7 @@ asm void fn_8017CC50(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r27, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017CD68
     extsh r0, r27
@@ -2625,7 +2625,7 @@ asm void fn_8017CC50(...) {
     L8017CD68:
     addi r3, r28, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017CD90
     extsh r3, r27
@@ -2711,11 +2711,11 @@ asm void fn_8017CE1C(...) {
     lis r3, lbl_80278838@ha
     addi r3, r3, lbl_80278838@l
     addi r3, r3, 0x36
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036ABE0(r0)
     mr r26, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     mr r6, r26
     srawi r4, r0, 1
@@ -2733,7 +2733,7 @@ asm void fn_8017CE1C(...) {
     extsh r4, r0
     subi r0, r4, 0x34
     extsh r26, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     li r3, 0x6
     srawi r4, r0, 1
@@ -2782,7 +2782,7 @@ asm void fn_8017CE1C(...) {
     subf r0, r4, r0
     extsh r30, r5
     extsh r26, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r4, 0x14(r27)
     lis r8, 0x4330
     lha r0, 0x18(r27)
@@ -2874,7 +2874,7 @@ asm void fn_8017CE1C(...) {
     lis r3, lbl_80278838@ha
     addi r3, r3, lbl_80278838@l
     addi r3, r3, 0x4d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036ABE0(r0)
     mr r25, r3
     li r4, -0x1
@@ -3005,7 +3005,7 @@ asm void fn_8017CE1C(...) {
     lis r3, lbl_80278838@ha
     addi r3, r3, lbl_80278838@l
     addi r3, r3, 0x58
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036ABE0(r0)
     mr r25, r3
     li r4, -0x1
@@ -3172,7 +3172,7 @@ asm void fn_8017D52C(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r30, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017D5B0
     extsh r0, r30
@@ -3188,7 +3188,7 @@ asm void fn_8017D52C(...) {
     L8017D5B0:
     addi r3, r31, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017D5D8
     extsh r3, r30
@@ -3233,7 +3233,7 @@ asm void fn_8017D604(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r31, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017D684
     extsh r0, r31
@@ -3249,7 +3249,7 @@ asm void fn_8017D604(...) {
     L8017D684:
     addi r3, r30, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017D6AC
     extsh r3, r31
@@ -3311,7 +3311,7 @@ asm void fn_8017D6D8(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r29, 0xc(r1)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017D798
     extsh r0, r29
@@ -3327,7 +3327,7 @@ asm void fn_8017D6D8(...) {
     L8017D798:
     addi r3, r30, 0x1bc
     li r4, 0xb
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8017D7C0
     extsh r3, r29
@@ -3404,7 +3404,7 @@ asm void fn_8017D800(...) {
     extsh. r0, r31
     ble L8017D8B0
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L8017D8B0:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -3583,7 +3583,7 @@ asm void fn_8017D9D8(...) {
     fsubs f28, f0, f1
     bl Prim2DAddPrimitive
     fmr f1, f27
-    bl fn_80007870
+    bl Prim2DSetZ
     fmr f1, f25
     fmr f2, f26
     fmr f3, f31

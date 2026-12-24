@@ -10,7 +10,7 @@ extern void fn_80065484(...);
 extern void fn_8006555C(...);
 extern void fn_80065634(...);
 extern void fn_8006DA64(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80201FF0(...);
 
 extern unsigned char lbl_8026B590[];
@@ -465,7 +465,7 @@ asm void fn_8005FC74(...) {
     addi r4, r4, lbl_8026B590@l
     li r5, 0x0
     addi r4, r4, 0x27
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr. r29, r3
     bne L5fd24
     lis r3, lbl_8026B590@ha

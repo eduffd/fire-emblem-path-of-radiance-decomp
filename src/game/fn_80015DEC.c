@@ -4,7 +4,7 @@ typedef int s32;
 
 extern char lbl_802B14E4[];
 extern const float lbl_80368C78;
-extern void fn_80015320(int, void *);
+extern void BuildPhaseForceMask(int, void *);
 extern void fn_80050C50(char *, float, float);
 
 void fn_80015DEC(void) {
@@ -12,7 +12,7 @@ void fn_80015DEC(void) {
     char *entry;
     int i;
 
-    fn_80015320(3, stk);
+    BuildPhaseForceMask(3, stk);
     for (i = 1; i <= 0x9F; i++) {
         entry = (i & 0xFF) != 0 ? lbl_802B14E4 + ((i & 0xFF) - 1) * 0x280 : 0;
         if (*(u32 *)(entry + 0x188) != 0) {

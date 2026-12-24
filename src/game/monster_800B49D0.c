@@ -179,7 +179,7 @@ extern void fn_800C0ACC(...);
 extern void fn_800C0AE0(...);
 extern void fn_800C0AF4(...);
 extern void fn_800C4384(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800EB774(...);
 extern void fn_80108FA8(...);
 extern void fn_80110048(...);
@@ -662,7 +662,7 @@ asm void fn_800B503C(...) {
     li r5, 0x0
     subi r3, r6, 0x6800
     addi r4, r4, 0x3a
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lis r4, 0x1
     stw r3, lbl_80367820(r0)
     subi r5, r4, 0x6800

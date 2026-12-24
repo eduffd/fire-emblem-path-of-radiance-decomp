@@ -2,14 +2,14 @@
 extern void fn_8000A420(...);
 extern void fn_8000C5E0(...);
 extern void CreateProcChild(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
 extern void fn_80023FF4(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_800C3C1C(...);
 extern void fn_800C3D48(...);
 extern void fn_80138808(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_80164A48(...);
 extern void fn_80164E78(...);
@@ -42,7 +42,7 @@ asm void fn_8016FE60(...) {
     bl fn_8000C5E0
     lwz r4, 0x40(r29)
     mr r3, r29
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r29
     li r4, -0x1000
     li r5, 0x0
@@ -96,12 +96,12 @@ asm void fn_8016FF34(...) {
 L6FF5C:
     mr r3, r31
     extsb r4, r29
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r28, r3
     cmplwi r0, 0x0
     beq L6FFD8
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)

@@ -1,6 +1,6 @@
 extern int fn_80019DF0(int);
 
-int fn_80105BC0(const void* base, int bit) {
+int HasSkill(const void* base, int bit) {
     int idx = bit & 0xFF;
     int result;
     if (idx < 0) {

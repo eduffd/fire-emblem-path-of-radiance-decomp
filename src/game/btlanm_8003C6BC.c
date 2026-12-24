@@ -1,6 +1,6 @@
 extern void *fn_80019E48(void *);
-extern void *fn_8000D354(void *);
-extern unsigned char fn_80105BC0(const void *, int);
+extern void *FindNamedEntry(void *);
+extern unsigned char HasSkill(const void *, int);
 extern void fn_800951D0(char *, int);
 extern void fn_8004E9D8(char *, int);
 extern void fn_80050C90(char *);
@@ -15,7 +15,7 @@ extern void fn_80104160(char *, char *);
 extern void fn_80105A04(char *, char *);
 extern void fn_80105A30(char *, char *);
 extern void fn_80105CEC(char *, int);
-extern void *fn_80037BD0(char *, int);
+extern void *GetItemSlotByIndex(char *, int);
 extern void fn_8001C15C(void *, char *);
 extern void fn_8001C21C(void *, char *);
 extern void fn_8001D018(char *, char *);
@@ -30,7 +30,7 @@ extern void fn_8003B69C(char *);
 extern void fn_8017A5C4(char *, int);
 extern void fn_8017A5EC(char *, int);
 extern void fn_8017A430(char *, int, void *);
-extern void fn_80022FD8(char *, int);
+extern void SetActiveMapGrid(char *, int);
 extern void fn_80022DAC(char *, int, int);
 extern void fn_80022748(char *, int);
 extern void fn_800227F8(char *, void *);
@@ -41,7 +41,7 @@ extern signed char fn_8003AFA0(char *);
 extern signed char fn_8003A778(char *);
 extern signed char fn_8003AF28(char *);
 extern unsigned char fn_80038128(char *, char *);
-extern signed char fn_8003B2D0(char *);
+extern signed char CalculateMaxHp(char *);
 extern void fn_800381EC(char *, signed char);
 extern unsigned char fn_800386B0(char *);
 extern void fn_8003868C(char *, int);
@@ -62,26 +62,26 @@ void fn_8003C6BC(char *arg0, char *arg1, char *arg2) {
         r = fn_80019E48(*(void **)(arg1 + 0x10));
         p = *(void **)(r + 0xc);
         if (p != 0) {
-            p = fn_8000D354(p);
+            p = FindNamedEntry(p);
         } else {
             p = 0;
         }
         if (p != 0) {
-            if (fn_80105BC0(*(char **)(arg0 + 0x18c) + 0x1c, 2) != 0) {
-                if (fn_80105BC0(r + 0x1c, 2) == 0) {
+            if (HasSkill(*(char **)(arg0 + 0x18c) + 0x1c, 2) != 0) {
+                if (HasSkill(r + 0x1c, 2) == 0) {
                     p = *(void **)(r + 0xc);
                     if (p != 0) {
-                        p = fn_8000D354(p);
+                        p = FindNamedEntry(p);
                     } else {
                         p = 0;
                     }
                     r = p;
                 }
             } else {
-                if (fn_80105BC0(r + 0x1c, 2) != 0) {
+                if (HasSkill(r + 0x1c, 2) != 0) {
                     p = *(void **)(r + 0xc);
                     if (p != 0) {
-                        p = fn_8000D354(p);
+                        p = FindNamedEntry(p);
                     } else {
                         p = 0;
                     }
@@ -101,10 +101,10 @@ void fn_8003C6BC(char *arg0, char *arg1, char *arg2) {
 int fn_8003C7D0(char *arg0) {
     unsigned char r;
 
-    if (fn_80105BC0(arg0 + 0x1bc, 6) != 0) {
+    if (HasSkill(arg0 + 0x1bc, 6) != 0) {
         return 1;
     }
-    r = fn_80105BC0(arg0 + 0x1bc, 7);
+    r = HasSkill(arg0 + 0x1bc, 7);
     return r != 0;
 }
 
@@ -146,7 +146,7 @@ int fn_8003C830(char *arg0, char *arg1) {
     fn_8017A810(arg1, 8, arg0 + 0x1b4);
     fn_80105A04(arg0 + 0x1bc, arg1);
     for (i = 0; i < 8; i++) {
-        fn_8001C15C(fn_80037BD0(arg0, i), arg1);
+        fn_8001C15C(GetItemSlotByIndex(arg0, i), arg1);
     }
     fn_8001D018(arg0 + 0x20c, arg1);
     fn_80017414(arg0 + 0x228, arg1);

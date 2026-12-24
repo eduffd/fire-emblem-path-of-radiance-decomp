@@ -3,9 +3,9 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DrawFormattedText(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8005BCD0(...);
 extern void fn_8005C7C8(...);
 extern void fn_8005C84C(...);
@@ -50,7 +50,7 @@ asm void fn_800A90E4(...) {
     addi r3, r3, 0x82
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L09130:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -152,7 +152,7 @@ asm void fn_800A9274(...) {
     la r3, lbl_803677EC
     stw r0, 0x14(r1)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

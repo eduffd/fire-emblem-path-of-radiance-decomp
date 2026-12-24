@@ -9,7 +9,7 @@ typedef void (*TVirt)(void*, int);
 extern char lbl_80297E78[];
 
 extern void fn_80140304(void* arg0, int arg1);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 void* fn_801BE21C(void* obj, short arg1) {
     register void* p;
@@ -149,7 +149,7 @@ void* fn_801BE21C(void* obj, short arg1) {
         }
         fn_80140304(obj, 0);
         if (arg1 > 0) {
-            fn_800C428C(obj);
+            OperatorDelete(obj);
         }
     }
     return obj;

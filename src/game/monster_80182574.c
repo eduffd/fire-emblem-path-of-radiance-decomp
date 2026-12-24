@@ -1,7 +1,7 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void CreateProcChild(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_80015610(...);
 extern void fn_80017240(...);
 extern void fn_80017290(...);
@@ -12,9 +12,9 @@ extern void fn_800213D0(...);
 extern void fn_80022748(...);
 extern void fn_800227F8(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
-extern void fn_80024398(...);
-extern void fn_80037BBC(...);
+extern void SetActiveMapGrid(...);
+extern void BuildMenuItems(...);
+extern void GetItemSlot(...);
 extern void fn_80037E00(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
@@ -30,7 +30,7 @@ extern void fn_80101448(...);
 extern void fn_801014BC(...);
 extern void fn_80101F0C(...);
 extern void fn_801025BC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8010AC58(...);
 extern void fn_8010B658(...);
 extern void fn_8010B8E4(...);
@@ -608,7 +608,7 @@ asm void fn_80182C84(...) {
     bne L82ccc
     addi r3, r31, 0x1bc
     li r4, 0x6
-    bl fn_80105BC0
+    bl HasSkill
     b L82cd0
     L82ccc:
     li r3, 0x0
@@ -659,7 +659,7 @@ asm void fn_80182CE4(...) {
     L82d68:
     mr r3, r28
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r26, r3
     cmplwi r4, 0x0
@@ -907,7 +907,7 @@ asm void fn_80182FC4(...) {
     li r4, 0x63
     stb r0, 0xf(r6)
     stb r5, 0x10(r6)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80278BB8@ha
     li r4, 0x64
     addi r3, r3, lbl_80278BB8@l
@@ -935,7 +935,7 @@ asm void fn_80182FC4(...) {
     stb r0, 0x2(r5)
     lbz r0, 0x37(r30)
     stb r0, 0x3(r5)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80278BB8@ha
     li r4, 0x64
     addi r3, r3, lbl_80278BB8@l
@@ -968,7 +968,7 @@ asm void fn_80183184(...) {
     lis r3, lbl_802CA518@ha
     li r4, 0x5
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0xee
@@ -1066,20 +1066,20 @@ asm void fn_801832F8(...) {
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0xf8
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_80091A1C
     b L83350
     L8333c:
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0x102
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_80091A1C
     L83350:
     mr r4, r31
     la r3, lbl_80368208
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0

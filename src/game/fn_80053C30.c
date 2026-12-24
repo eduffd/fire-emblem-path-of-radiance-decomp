@@ -12,9 +12,9 @@ extern const float lbl_80369084;
 extern const float lbl_80369088;
 extern const float lbl_8036908C;
 
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern void* HeapAlloc(void*);
-extern void* fn_8000D354(void*);
+extern void* FindNamedEntry(void*);
 
 typedef struct BtlAnmSub BtlAnmSub;
 
@@ -67,7 +67,7 @@ void* fn_80053C30(void* arg, unsigned int type) {
     if (type == 0) {
         type = 4;
     }
-    obj = fn_8000CAF0(lbl_80285990, type);
+    obj = CreateProcInstance(lbl_80285990, type);
     obj->sub = HeapAlloc((void*)0x60);
     sub = obj->sub;
     sub->unk0C = lbl_80369084;
@@ -89,7 +89,7 @@ void* fn_80053C30(void* arg, unsigned int type) {
     sub->unk39 = color.g;
     sub->unk3A = color.b;
     sub->unk3B = color.a;
-    sub->unk2C = fn_8000D354(arg);
+    sub->unk2C = FindNamedEntry(arg);
     sub->unk20 = lbl_80369084;
     sub->unk24 = lbl_80369084;
     sub->unk28 = lbl_80369084;

@@ -9,12 +9,12 @@
    lbl_80330708[0xa0] = p[0x33] and the tail store is skipped;
    arg0 >= 0 -> p = FindProcInstance(lbl_80296F90), if p == 0 the
    initbits nine-store burst (verbatim fn_801A1B58.c) on
-   fn_8000CAF0(lbl_80296F90, GetEventProcInstance()), then in both sub-cases
+   CreateProcInstance(lbl_80296F90, GetEventProcInstance()), then in both sub-cases
    lbl_80330708[0xa0] = arg0. Return 1. */
 
 extern void* FindProcInstance(void*);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern unsigned char lbl_80296F90[];
 extern unsigned char lbl_80330708[0x578];
 
@@ -45,7 +45,7 @@ int fn_801A1BF4(int arg0) {
     } else {
         p = FindProcInstance(lbl_80296F90);
         if (p == 0) {
-            initbits(fn_8000CAF0(lbl_80296F90, GetEventProcInstance()));
+            initbits(CreateProcInstance(lbl_80296F90, GetEventProcInstance()));
         }
         lbl_80330708[0xa0] = arg0;
     }

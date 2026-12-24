@@ -5,7 +5,7 @@ extern void fn_8006140C(...);
 extern void fn_800616A0(...);
 extern void fn_80061870(...);
 extern void fn_800639B4(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
@@ -93,7 +93,7 @@ asm void fn_801D2FE4(...) {
     stw r0, 0x0(r30)
     stw r5, 0x0(r29)
     b LD3110
-    bl fn_800C428C
+    bl OperatorDelete
     LD3110:
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)

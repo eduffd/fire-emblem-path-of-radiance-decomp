@@ -1,5 +1,5 @@
 
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 
 asm void fn_80164D9C(...) {
     nofralloc
@@ -41,7 +41,7 @@ asm void fn_80164D9C(...) {
     L64E14:
     lwz r3, 0x58(r28)
     extsb r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L64E3C
@@ -110,7 +110,7 @@ asm void fn_80164E78(...) {
     extsh r28, r31
     lwz r3, 0x58(r30)
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x5c(r30)
     mr r29, r3
     cmpwi r0, 0x1
@@ -125,7 +125,7 @@ asm void fn_80164E78(...) {
     beq L64F54
     lwz r3, 0x58(r30)
     subi r4, r28, 0x1
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L64F5C

@@ -1,6 +1,6 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void StartSoundEffect(...);
 extern unsigned char lbl_8026C86C[];
@@ -149,7 +149,7 @@ asm void fn_8007D0C0(...) {
     cmpwi r0, 0x0
     bgt L7D258
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L7D258:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

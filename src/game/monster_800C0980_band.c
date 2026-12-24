@@ -13,11 +13,11 @@ extern void fn_80018AF4(void);
 extern void fn_80013778(int, void*);
 extern void fn_80013880(void*);
 extern int fn_800142B8(void);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void DestroyProcInstances(void*);
 extern void* FindProcInstance(void*);
 extern void* CreateProcChild(void*, void*);
-extern void fn_8000CAF0(void*, int);
+extern void CreateProcInstance(void*, int);
 extern int fn_80089634(void);
 extern int fn_80089640(void);
 extern void fn_80089650(int, int);
@@ -41,7 +41,7 @@ void fn_800C09A0(void) {
 void fn_800C09E4(void* arg0) {
     fn_80013880(arg0);
     if (fn_800142B8() != 6) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
     }
 }
 
@@ -112,7 +112,7 @@ void fn_800C0C54(void) {
     if (FindProcInstance(lbl_8028D5B8) != 0) {
         DestroyProcInstances(lbl_8028D5B8);
     } else {
-        fn_8000CAF0(lbl_8028D5B8, 7);
+        CreateProcInstance(lbl_8028D5B8, 7);
     }
 }
 

@@ -77,7 +77,7 @@ extern void fn_80109020(void *);
 extern void DestroyProcInstance(void *);
 extern void fn_80120F0C(void);
 extern void fn_800AA208(void);
-extern void fn_8000C070(void *, int);
+extern void ProcJumpToLabel(void *, int);
 extern void fn_80122000(void *);
 extern void fn_80089650(int, int);
 extern void fn_80120F94(void);
@@ -127,7 +127,7 @@ void fn_8011DED8(Monster *arg0) {
         fn_8011E12C(arg0);
     }
     if (lbl_80367A58 & 0x10) {
-        fn_8000C070(arg0, 2);
+        ProcJumpToLabel(arg0, 2);
         return;
     }
     fn_80122000(lbl_8032BDE8);
@@ -163,11 +163,11 @@ void fn_8011DED8(Monster *arg0) {
         }
         lbl_80367A58 = 0;
         lbl_80367110 &= ~2;
-        fn_8000C070(arg0, 4);
+        ProcJumpToLabel(arg0, 4);
         return;
     }
     if (arg0->f63 != 0) {
-        fn_8000C070(arg0, 3);
+        ProcJumpToLabel(arg0, 3);
         return;
     }
     fn_80120F94();

@@ -1,13 +1,13 @@
 
 extern void fn_800056CC(...);
-extern void fn_8000A388(...);
+extern void ForEachProcInstanceByDescriptor(...);
 extern void fn_8000CA64(...);
 extern void GetColorTableEntry(...);
 extern void fn_80053658(...);
 extern void fn_800536B0(...);
 extern void fn_80053C30(...);
 extern void fn_80147578(...);
-extern void fn_80185078(...);
+extern void DestroyMatchingProcInstance(...);
 extern void fn_80185B94(...);
 extern void fn_80185BD4(...);
 extern unsigned char lbl_80278E24[];
@@ -48,17 +48,17 @@ asm void fn_80185674(...) {
     lwz r5, 0x30(r28)
     li r0, 0x4
     lis r3, lbl_80295AE8@ha
-    lis r4, fn_80185078@ha
+    lis r4, DestroyMatchingProcInstance@ha
     stb r0, 0x5(r5)
     li r5, 0x10
     addi r3, r3, lbl_80295AE8@l
-    addi r4, r4, fn_80185078@l
+    addi r4, r4, DestroyMatchingProcInstance@l
     lwz r0, 0x34(r31)
     lwz r29, 0x30(r31)
     divw r28, r5, r0
     addi r5, r1, 0xc
     stw r29, 0x3c(r1)
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295AE8@ha
     mr r4, r31
     addi r3, r3, lbl_80295AE8@l

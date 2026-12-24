@@ -25,7 +25,7 @@ extern void GXSetTevDirect(...);
 extern void GXSetTevOp(...);
 extern void GXSetTevOrder(...);
 extern void GXSetTexCoordGen2(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_8006060C(...);
 extern void fn_80063C2C(...);
 extern void fn_80063EC8(...);
@@ -42,7 +42,7 @@ extern void fn_8006DA64(...);
 extern void fn_8006EBC4(...);
 extern void GXInitTexObjFromEntry(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80201FC4(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
@@ -198,7 +198,7 @@ asm void fn_80068558(...) {
     cmplwi r28, 0x0
     bne L68720
     mr r3, r26
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r30, r3
     b L68768
     L68720:
@@ -354,7 +354,7 @@ asm void fn_800688D4(...) {
     li r3, 0x20
     addi r4, r4, lbl_8026B7F8@l
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x18(r31)
     li r0, 0x0
     lwz r3, 0x18(r31)
@@ -471,7 +471,7 @@ asm void fn_800688D4(...) {
     cmplwi r26, 0x0
     bne L68aec
     mr r3, r25
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r29, r3
     b L68b34
     L68aec:
@@ -508,7 +508,7 @@ asm void fn_800688D4(...) {
     li r3, 0x20
     addi r4, r4, lbl_8026B7F8@l
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x18(r29)
     li r0, 0x0
     lwz r3, 0x18(r29)

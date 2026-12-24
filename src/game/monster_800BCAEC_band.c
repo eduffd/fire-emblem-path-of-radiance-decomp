@@ -1,11 +1,11 @@
 /* Band of game/monster_800BCAEC.s: .text 0x800BCC88-0x800BD0CC. */
 
-extern int fn_80105BC0(void* bitset, int id);
+extern int HasSkill(void* bitset, int id);
 extern void* fn_80019E48(void* arg0);
 extern char* fn_80019E8C(char* str);
 extern void fn_8003868C(void* arg0, void* arg1);
 extern void fn_800381EC(void* arg0, void* arg1);
-extern int fn_8003B2D0(void* arg0);
+extern int CalculateMaxHp(void* arg0);
 
 extern unsigned char lbl_802B14E4[];
 extern unsigned char lbl_802EF4C8[];
@@ -22,10 +22,10 @@ int fn_800BCC88(unsigned char arg0) {
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
-    if ((unsigned char)fn_80105BC0(&p->f1bc, 9) != 0) {
+    if ((unsigned char)HasSkill(&p->f1bc, 9) != 0) {
         return 2;
     }
-    return (unsigned char)fn_80105BC0(&p->f1bc, 8) != 0;
+    return (unsigned char)HasSkill(&p->f1bc, 8) != 0;
 }
 
 unsigned char fn_800BCD24(void) {
@@ -135,7 +135,7 @@ signed char fn_800BD034(unsigned char arg0) {
     if (p == 0) {
         return 0;
     }
-    return fn_8003B2D0(p);
+    return CalculateMaxHp(p);
 }
 
 int fn_800BD08C(unsigned char arg0) {

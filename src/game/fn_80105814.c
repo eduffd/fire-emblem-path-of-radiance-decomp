@@ -1,4 +1,4 @@
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 
 extern unsigned char lbl_802738A8[];
 
@@ -13,7 +13,7 @@ void* fn_80105814(void* arg0) {
     if (v == 0) {
         return home;
     }
-    v = fn_8000E0E4(v);
+    v = ResolveMessageText(v);
     if (v != 0) {
         return v;
     }

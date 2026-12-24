@@ -32,7 +32,7 @@ extern void GXSetTexCopyDst(...);
 extern void GXSetTexCopySrc(...);
 extern void fn_800056A0(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80023430(...);
 extern void GetBMap(...);
 extern void fn_80046360(...);
@@ -95,7 +95,7 @@ extern void BuildAxisRotationMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_80202870(...);
 extern void fn_8020293C(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802031A8(...);
 extern void fn_802031E8(...);
 extern void fn_8020322C(...);
@@ -422,7 +422,7 @@ asm void fn_800EE490(...) {
     stw r0, 0x14(r1)
     addi r3, r3, lbl_8028E558@l
     stw r31, 0xc(r1)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     bl fn_800EE124
     lwz r0, 0x14(r1)
@@ -751,15 +751,15 @@ asm void fn_800EE72C(...) {
     addi r4, r1, 0x4c
     mr r5, r4
     addi r3, r24, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x58
     addi r3, r24, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x64
     addi r3, r24, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x12c
     addi r4, r1, 0x4c
     addi r5, r1, 0x64
@@ -1034,15 +1034,15 @@ asm void fn_800EE72C(...) {
     addi r4, r1, 0x10
     mr r5, r4
     addi r3, r25, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x1c
     addi r3, r25, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x28
     addi r3, r25, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0xcc
     addi r4, r1, 0x10
     addi r5, r1, 0x28
@@ -1195,15 +1195,15 @@ asm void fn_800EEEF0(...) {
     addi r4, r1, 0x8
     mr r5, r4
     addi r3, r31, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x14
     addi r3, r31, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x20
     addi r3, r31, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x64
     addi r4, r1, 0x8
     addi r5, r1, 0x20
@@ -1565,15 +1565,15 @@ asm void fn_800EF364(...) {
     addi r4, r1, 0x90
     mr r5, r4
     addi r3, r29, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x9c
     addi r3, r29, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0xa8
     addi r3, r29, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x1c4
     addi r4, r1, 0x90
     addi r5, r1, 0xa8
@@ -1726,15 +1726,15 @@ asm void fn_800EF364(...) {
     addi r4, r1, 0x54
     mr r5, r4
     addi r3, r29, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x60
     addi r3, r29, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x6c
     addi r3, r29, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x164
     addi r4, r1, 0x54
     addi r5, r1, 0x6c
@@ -1869,15 +1869,15 @@ asm void fn_800EF364(...) {
     addi r4, r1, 0x18
     mr r5, r4
     addi r3, r26, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x24
     addi r3, r26, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x30
     addi r3, r26, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x104
     addi r4, r1, 0x18
     addi r5, r1, 0x30
@@ -2052,15 +2052,15 @@ asm void fn_800EFC2C(...) {
     addi r4, r1, 0x8
     mr r5, r4
     addi r3, r31, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x14
     addi r3, r31, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x20
     addi r3, r31, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x64
     addi r4, r1, 0x8
     addi r5, r1, 0x20
@@ -2218,15 +2218,15 @@ asm void fn_800EFEE0(...) {
     addi r4, r1, 0x18
     mr r5, r4
     addi r3, r31, 0x70
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x24
     addi r3, r31, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r4, r1, 0x30
     addi r3, r31, 0x70
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x74
     addi r4, r1, 0x18
     addi r5, r1, 0x30
@@ -2614,11 +2614,11 @@ asm void fn_800F047C(...) {
     mr r4, r31
     mr r5, r31
     addi r3, r1, 0x44
-    bl fn_802029C4
+    bl MatrixTransformPoint
     mr r4, r30
     mr r5, r30
     addi r3, r1, 0x44
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x148(r1)
     lfs f0, 0x154(r1)
     lfs f3, 0x14c(r1)

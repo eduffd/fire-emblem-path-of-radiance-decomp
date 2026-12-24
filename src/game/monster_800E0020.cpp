@@ -8,7 +8,7 @@
 
 extern "C" unsigned char fn_800DF298(void* arg0, void* arg1);
 extern "C" unsigned char fn_800DF258(void* arg0, void* arg1);
-extern "C" void fn_800C428C(void* arg0);
+extern "C" void OperatorDelete(void* arg0);
 
 extern char lbl_8028DFE8[];
 
@@ -75,10 +75,10 @@ extern "C" void* fn_800E0140(void* arg0, short arg1) {
         *(void**)((char*)arg0 + 0x10) = lbl_8028DFE8;
         ((Mon*)arg0)->v9();
         if (arg0 && arg0 && arg0 && ((Mon*)arg0)->field08) {
-            fn_800C428C(((Mon*)arg0)->field08);
+            OperatorDelete(((Mon*)arg0)->field08);
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

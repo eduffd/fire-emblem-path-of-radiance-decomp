@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern unsigned char lbl_8032BDE8[];
 extern int lbl_80367110;
@@ -117,7 +117,7 @@ asm void fn_801218B4(...) {
     li r0, 0x8
     sth r5, 0x4016(r4)
     sth r0, 0x28(r3)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L21A60
     L21A50:
     lwz r0, lbl_80367110(r0)

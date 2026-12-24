@@ -20,7 +20,7 @@ extern void *lbl_803682F0;
 extern unsigned char lbl_8027E980[];
 
 extern int fn_800EB788(void *);
-extern void *fn_800C4638(s32, void *, s32);
+extern void *HeapAllocWrapper(s32, void *, s32);
 extern void fn_800EC1F8(void);
 extern u32 fn_800EC0A4(void *, void *, s32);
 extern void HeapFree(void *);
@@ -56,7 +56,7 @@ s32 fn_801DFBE4(void *arg0) {
             } else if (card->f60 == 1) {
                 res = 1;
             } else {
-                v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
+                v = HeapAllocWrapper(0x400, &lbl_8027E980[0x14e], 0);
                 fn_800EC1F8();
                 got = fn_800EC0A4(v, (u8 *)card + 0x70, card->f4c - 0x70);
                 HeapFree(v);
@@ -96,7 +96,7 @@ s32 fn_801DFBE4(void *arg0) {
             } else if (card->f60 == 1) {
                 res = 1;
             } else {
-                v = fn_800C4638(0x400, &lbl_8027E980[0x14e], 0);
+                v = HeapAllocWrapper(0x400, &lbl_8027E980[0x14e], 0);
                 fn_800EC1F8();
                 got = fn_800EC0A4(v, (u8 *)card + 0x70, card->f4c - 0x70);
                 HeapFree(v);

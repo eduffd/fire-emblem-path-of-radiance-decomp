@@ -1,6 +1,6 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern unsigned char lbl_80312040[];
 extern double lbl_803693C0;
 
@@ -54,7 +54,7 @@ asm void fn_8007AE18(...) {
     cmpw r3, r0
     bne L7AEE0
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     b L7AEE8
     L7AEE0:
     addi r0, r3, 0x1

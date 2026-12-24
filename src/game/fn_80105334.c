@@ -7,7 +7,7 @@ struct S {
 
 void HeapFree(void*);
 void fn_8005C7E8(void*);
-void fn_800C428C(void*);
+void OperatorDelete(void*);
 
 void* fn_80105334(struct S* obj, short flag) {
     if (obj != 0) {
@@ -22,7 +22,7 @@ void* fn_80105334(struct S* obj, short flag) {
         obj->f8 = 0;
         obj->fC = 0;
         if (flag > 0) {
-            fn_800C428C(obj);
+            OperatorDelete(obj);
         }
     }
     return obj;

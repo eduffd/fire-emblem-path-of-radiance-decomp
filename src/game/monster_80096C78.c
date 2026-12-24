@@ -1,5 +1,5 @@
 
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_800973F0(...);
 
 extern unsigned char jumptable_80289B20[];
@@ -102,7 +102,7 @@ asm void fn_80096D64(...) {
     cmplwi r31, 0x0
     beq L96ed4
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -117,7 +117,7 @@ asm void fn_80096D64(...) {
     b L96ed8
     L96de0:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x8
     lwz r3, 0x4(r3)
@@ -132,7 +132,7 @@ asm void fn_80096D64(...) {
     b L96ed8
     L96e18:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x80
     lwz r3, 0x4(r3)
@@ -152,7 +152,7 @@ asm void fn_80096D64(...) {
     cmpwi r0, 0x1
     ble L96ed4
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -167,7 +167,7 @@ asm void fn_80096D64(...) {
     b L96ed8
     L96e9c:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x40
     lwz r3, 0x4(r3)

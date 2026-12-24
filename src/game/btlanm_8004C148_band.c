@@ -41,7 +41,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80018ADC(...);
 extern void fn_80023068(...);
 extern void GetBMap(...);
@@ -82,7 +82,7 @@ extern void fn_8006DA64(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_800F2E50(...);
 extern void fn_800F2E60(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80184F20(...);
 extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
@@ -91,7 +91,7 @@ extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
 extern void fn_802026E4(...);
 extern void fn_8020293C(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_802031E8(...);
 extern void fn_80203270(...);
 extern void fn_802033AC(...);
@@ -280,7 +280,7 @@ asm void fn_8004C148(...) {
     bl GXSetTevOp
     addi r4, r1, 0x10
     li r3, 0x3
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r30, 0x1
     L8004C340:
     clrlwi. r3, r30, 24
@@ -737,7 +737,7 @@ asm void fn_8004C80C(...) {
     L8004C9E8:
     addi r4, r1, 0x8
     li r3, 0x3
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r30, 0x1
     L8004C9F8:
     clrlwi. r3, r30, 24
@@ -994,7 +994,7 @@ asm void fn_8004CACC(...) {
     addi r4, r1, 0x130
     addi r3, r1, 0x340
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f0, lbl_80369014(r0)
     lfs f2, lbl_80369010(r0)
     lfs f1, 0x130(r1)
@@ -1054,7 +1054,7 @@ asm void fn_8004CACC(...) {
     addi r4, r1, 0xe8
     addi r3, r1, 0x2e0
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r3, r1, 0x2b0
     addi r4, r1, 0xdc
     addi r5, r1, 0xe8
@@ -1717,7 +1717,7 @@ asm void fn_8004D688(...) {
     bl GXSetZMode
     addi r4, r1, 0x8
     li r3, 0x3
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r31, 0x1
     L8004D870:
     clrlwi. r3, r31, 24
@@ -2421,7 +2421,7 @@ asm void fn_8004E178(...) {
     L8004E23C:
     addi r3, r31, 0x1bc
     li r4, 0x7
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8004E258
     lfs f0, lbl_80369044(r0)

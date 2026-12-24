@@ -1,6 +1,6 @@
 /* fn_80177CB4.c - head carve of game/monster_80177CB4.s: fn_80177CB4
    (.text 0x80177CB4-0x80177D50, 0x9C). work = *(char**)lbl_802EF4C8;
-   the fn_80105BC0(work+0x1bc, 8) byte gates the two flag computations:
+   the HasSkill(work+0x1bc, 8) byte gates the two flag computations:
    branch-A flag = fn_80037C20(work) != 0, branch-B flag =
    fn_80037D54(work) != 0 || fn_80037C20(work) != 0 (li r31,0 hoisted
    above the first bl, the || short-circuit shares the set1 tail).
@@ -14,7 +14,7 @@
    clrlwi./li r3,2/beq/li r3,0 branchy tail (4 words) plus the epilogue
    clrlwi r3,r3,24 byte-extract. */
 
-extern int fn_80105BC0(void*, int);
+extern int HasSkill(void*, int);
 extern void* fn_80037C20(char*);
 extern void* fn_80037D54(char*);
 extern unsigned char lbl_802EF4C8[0x18];
@@ -23,7 +23,7 @@ unsigned char fn_80177CB4(void) {
     int flag;
     char* work = *(char**)lbl_802EF4C8;
 
-    if ((unsigned char)fn_80105BC0(work + 0x1bc, 8) != 0) {
+    if ((unsigned char)HasSkill(work + 0x1bc, 8) != 0) {
         flag = fn_80037C20(work) != 0;
     } else {
         flag = 0;

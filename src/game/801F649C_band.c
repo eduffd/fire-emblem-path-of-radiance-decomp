@@ -11,7 +11,7 @@ extern signed char lbl_80368404;
 
 extern void* CreateProcChild(void* arg0, void* arg1);
 extern void fn_80109020(void* arg0);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 extern void fn_801480D8(int arg0);
 extern void fn_8014832C(int arg0, void* arg1, int arg2, int arg3);
 extern void fn_80147188(int arg0);
@@ -19,7 +19,7 @@ extern void fn_80109180(void* arg0, void* arg1);
 extern void fn_800A84A0(void);
 extern void fn_8018DC98(void);
 extern void fn_80108FA8(void* arg0);
-extern void* fn_800C4638(int arg0, void* arg1, int arg2);
+extern void* HeapAllocWrapper(int arg0, void* arg1, int arg2);
 extern void fn_80161F7C(void* arg0);
 extern void DestroyProcInstance(int arg0);
 extern void fn_8006EDA0(void* arg0);
@@ -42,7 +42,7 @@ void fn_801F64F4(void* arg0) {
     f4 = *(int*)(p + 4);
     f8 = *(int*)(p + 8);
     if (((f4 & (f8 ^ f4)) & 0x300) != 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
         fn_801480D8(0x1388);
     }
 }
@@ -64,14 +64,14 @@ void fn_801F65C8(void* arg0) {
     void* obj;
 
     obj = CreateProcChild(lbl_8029B27C, arg0);
-    *(void**)((char*)obj + 0x30) = fn_800C4638(0x18, &lbl_80280D38[0x6a], 0);
+    *(void**)((char*)obj + 0x30) = HeapAllocWrapper(0x18, &lbl_80280D38[0x6a], 0);
 }
 
 void fn_801F661C(void* arg0) {
     void* obj;
 
     obj = CreateProcChild(lbl_8029B1F8, arg0);
-    *(void**)((char*)obj + 0x30) = fn_800C4638(0x210, &lbl_80280D38[0x6a], 0);
+    *(void**)((char*)obj + 0x30) = HeapAllocWrapper(0x210, &lbl_80280D38[0x6a], 0);
 }
 
 struct Mgr {
@@ -121,7 +121,7 @@ void fn_801F66D4(void* arg0) {
         break;
     case 1:
         if (((t & 0x100) != 0) || ((t & 0x200) != 0)) {
-            fn_8000C188(arg0);
+            ProcClearCallback(arg0);
         }
         break;
     }

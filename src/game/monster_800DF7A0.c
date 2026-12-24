@@ -1,11 +1,11 @@
 
 extern void FindTableRecord(...);
 extern void GetStringData(...);
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800DC018(...);
 extern void strlen(...);
 
@@ -57,7 +57,7 @@ asm void fn_800DF7A0(...) {
     stw r0, 0x48(r1)
     stw r0, 0x50(r1)
     stw r0, 0x4c(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xcc
     addi r5, r1, 0x3c
@@ -71,13 +71,13 @@ asm void fn_800DF7A0(...) {
     bl SetString
     addi r3, r1, 0x3c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271A30@ha
     addi r3, r1, 0x30
     addi r4, r4, lbl_80271A30@l
     addi r5, r1, 0x10
     addi r4, r4, 0x7
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xac
     addi r5, r1, 0x30
@@ -91,13 +91,13 @@ asm void fn_800DF7A0(...) {
     bl SetString
     addi r3, r1, 0x30
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271A30@ha
     addi r3, r1, 0x24
     addi r4, r4, lbl_80271A30@l
     addi r5, r1, 0xc
     addi r4, r4, 0xc
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x8c
     addi r5, r1, 0x24
@@ -111,13 +111,13 @@ asm void fn_800DF7A0(...) {
     bl SetString
     addi r3, r1, 0x24
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271A30@ha
     addi r3, r1, 0x18
     addi r4, r4, lbl_80271A30@l
     addi r5, r1, 0x8
     addi r4, r4, 0x12
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x6c
     addi r5, r1, 0x18
@@ -125,7 +125,7 @@ asm void fn_800DF7A0(...) {
     lwz r28, 0x6c(r1)
     addi r3, r1, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     stw r29, 0x0(r31)
     addi r3, r31, 0x4
     addi r4, r1, 0x60
@@ -146,7 +146,7 @@ asm void fn_800DF7A0(...) {
     addi r3, r1, 0x48
     addi r6, r4, lbl_80271A30@l
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LDF9E8
     lis r3, lbl_80271A30@ha
@@ -210,13 +210,13 @@ asm void fn_800DF7A0(...) {
     LDFA98:
     addi r3, r1, 0x48
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x54
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0x60
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x104(r1)
     mr r3, r31
     lwz r31, 0xfc(r1)

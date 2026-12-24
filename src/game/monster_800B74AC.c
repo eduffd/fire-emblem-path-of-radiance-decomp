@@ -8,7 +8,7 @@ typedef struct S14 {
     void* f10;
 } S14;
 
-extern void* fn_800C4638(int arg0, const char* arg1, int arg2);
+extern void* HeapAllocWrapper(int arg0, const char* arg1, int arg2);
 extern void fn_80016A3C(void* arg0);
 extern void fn_800C2980(void* arg0, void* arg1);
 extern void HeapFree(void* arg0);
@@ -23,7 +23,7 @@ extern unsigned char lbl_80284C98[];
 int fn_800B74AC(void) {
     S14 local;
     register S14* p;
-    lbl_80367840 = fn_800C4638(0xA000, lbl_8026ECB8 + 0x996, 0);
+    lbl_80367840 = HeapAllocWrapper(0xA000, lbl_8026ECB8 + 0x996, 0);
     local.f10 = &lbl_802842A4;
     local.f4 = 0;
     local.f0 = 0;
@@ -52,7 +52,7 @@ int fn_800B74AC(void) {
 int fn_800B7580(void) {
     S14 local;
     register S14* p;
-    lbl_80367840 = fn_800C4638(0xA000, lbl_8026ECB8 + 0x996, 0);
+    lbl_80367840 = HeapAllocWrapper(0xA000, lbl_8026ECB8 + 0x996, 0);
     local.f10 = &lbl_802842A4;
     local.f4 = 0;
     local.f0 = 0;

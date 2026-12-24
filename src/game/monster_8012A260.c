@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8001F53C(...);
 extern void fn_80023068(...);
 extern void fn_80040824(...);
@@ -18,7 +18,7 @@ extern void MatrixMultiply(...);
 extern void fn_802024D0(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern unsigned char lbl_80275688[];
 extern unsigned char lbl_80275734[];
 extern unsigned char lbl_80275740[];
@@ -61,7 +61,7 @@ asm void fn_8012A260(...) {
     cmpwi r0, 0x10
     bne L2A2A4
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2A44C
     L2A2A4:
     lfs f1, lbl_8036A410(r0)
@@ -193,7 +193,7 @@ asm void fn_8012A45C(...) {
     cmplwi r0, 0x0
     bne L2A488
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2A4BC
     L2A488:
     lfs f1, 0x10(r4)
@@ -271,7 +271,7 @@ asm void fn_8012A530(...) {
     addi r4, r1, 0x8
     addi r3, r1, 0xd4
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lwz r4, 0x30(r27)
     lis r3, lbl_802CA518@ha
     lfs f2, lbl_8036A450(r0)
@@ -394,7 +394,7 @@ asm void fn_8012A530(...) {
     stfs f0, 0x14(r3)
     L2A764:
     mr r3, r27
-    bl fn_8000C188
+    bl ProcClearCallback
     L2A76C:
     cmpw r31, r29
     bne L2A77C

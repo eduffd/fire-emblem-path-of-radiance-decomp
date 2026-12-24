@@ -11,7 +11,7 @@ extern void fn_80101D8C(...);
 extern void fn_80101F0C(...);
 extern void fn_8010207C(...);
 extern void fn_801025BC(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80129104(...);
 
 extern unsigned char lbl_802EF4C8[];
@@ -243,7 +243,7 @@ asm void fn_800F9C14(...) {
     bne Lf9d34
     addi r3, r30, 0x1bc
     li r4, 0x5
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq Lf9d24
     mr r3, r30

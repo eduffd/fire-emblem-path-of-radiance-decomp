@@ -1,8 +1,8 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80136F2C(...);
 extern void fn_8013FC68(...);
 extern void fn_8013FCE0(...);
@@ -299,7 +299,7 @@ asm void fn_80140E58(...) {
     lis r5, lbl_80292298@ha
     mr r4, r3
     addi r3, r5, lbl_80292298@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r3
     L40eb8:
     cmplwi r4, 0x0
@@ -774,7 +774,7 @@ asm void fn_801414F8(...) {
     lis r5, lbl_80292278@ha
     mr r4, r3
     addi r3, r5, lbl_80292278@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r3
     L41548:
     cmplwi r4, 0x0
@@ -1223,7 +1223,7 @@ asm void fn_80141B00(...) {
     lis r5, lbl_80292258@ha
     mr r4, r3
     addi r3, r5, lbl_80292258@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r3
     L41b60:
     cmplwi r4, 0x0
@@ -1412,7 +1412,7 @@ asm void fn_80141D94(...) {
     lis r5, lbl_80292258@ha
     mr r4, r3
     addi r3, r5, lbl_80292258@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r3
     L41df4:
     cmplwi r4, 0x0
@@ -1703,7 +1703,7 @@ asm void fn_80142078(...) {
     cmpw r4, r3
     blt L421c4
     mr r3, r28
-    bl fn_8000C188
+    bl ProcClearCallback
     b L422a0
     L421c4:
     addi r0, r4, 0x1
@@ -1997,7 +1997,7 @@ asm void fn_8014246C(...) {
     cmpw r4, r3
     blt L425b8
     mr r3, r28
-    bl fn_8000C188
+    bl ProcClearCallback
     b L42694
     L425b8:
     addi r0, r4, 0x1

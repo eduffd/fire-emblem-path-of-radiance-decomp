@@ -6,7 +6,7 @@ extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetStateTransform(...);
@@ -14,7 +14,7 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void GetEntryByIndex(...);
@@ -123,7 +123,7 @@ asm void fn_801F20F0(...) {
     lis r3, lbl_8027F730@ha
     addi r3, r3, lbl_8027F730@l
     addi r3, r3, 0xfc
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x50
     bl strcat
@@ -135,7 +135,7 @@ asm void fn_801F20F0(...) {
     lis r3, lbl_8027F730@ha
     addi r3, r3, lbl_8027F730@l
     addi r3, r3, 0x10f
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x50
     bl strcat
@@ -147,7 +147,7 @@ asm void fn_801F20F0(...) {
     lis r3, lbl_8027F730@ha
     addi r3, r3, lbl_8027F730@l
     addi r3, r3, 0x120
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x50
     bl strcat
@@ -517,7 +517,7 @@ asm void fn_801F230C(...) {
     lis r3, lbl_8027F730@ha
     addi r3, r3, lbl_8027F730@l
     addi r3, r3, 0x128
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B814(r0)
     mr r8, r3
     lfs f2, lbl_8036B80C(r0)
@@ -736,7 +736,7 @@ asm void fn_801F230C(...) {
     bl Prim2DBeginStateSetup
     lha r0, 0x1e(r31)
     clrlwi r3, r0, 24
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     bl Prim2DBeginStateSetup
     li r3, 0x0
@@ -744,13 +744,13 @@ asm void fn_801F230C(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x4(r30)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B814(r0)
     li r4, -0x1
     bl MeasureTextWidth
     clrlwi r24, r3, 16
     lwz r3, 0x4(r30)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lha r5, 0x1a(r31)
     extrwi r6, r24, 15, 16
     lha r4, 0x1c(r31)
@@ -835,7 +835,7 @@ asm void fn_801F230C(...) {
     bl Prim2DIncrementPrimCount
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     addi r29, r29, 0x1
     addi r30, r30, 0xc

@@ -1,23 +1,23 @@
 extern char lbl_8026C0B8[];
 extern unsigned char lbl_802EF4C8[0x18];
 extern int lbl_802EF4E0[];
-extern void fn_8000E0E4(void*);
-extern int fn_80105BC0(void*, int);
+extern void ResolveMessageText(void*);
+extern int HasSkill(void*, int);
 extern int fn_80029C08(void*);
 
 void fn_80076D64(void) {
-    fn_8000E0E4((char*)lbl_8026C0B8 + 0x329);
+    ResolveMessageText((char*)lbl_8026C0B8 + 0x329);
 }
 
 void fn_80076D90(void) {
-    fn_8000E0E4((char*)lbl_8026C0B8 + 0x333);
+    ResolveMessageText((char*)lbl_8026C0B8 + 0x333);
 }
 
 int fn_80076DBC(void) {
     if ((signed char)lbl_802EF4C8[0x12] != 0) {
         return 3;
     }
-    if ((unsigned char)fn_80105BC0((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x18) != 0) {
+    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x18) != 0) {
         fn_80029C08(*(void**)lbl_802EF4C8);
         if (lbl_802EF4E0[0] != 0) {
             return 0;
@@ -27,7 +27,7 @@ int fn_80076DBC(void) {
 }
 
 int fn_80076E38(void) {
-    if ((unsigned char)fn_80105BC0((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x9) != 0) {
+    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x9) != 0) {
         lbl_802EF4C8[8] = 0x2b;
     } else {
         lbl_802EF4C8[8] = 0x12;

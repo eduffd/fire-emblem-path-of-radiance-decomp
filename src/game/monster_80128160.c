@@ -1,5 +1,5 @@
 
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_801090C0(...);
 extern unsigned char lbl_802905C0[];
 extern float lbl_8036A3C4;
@@ -22,7 +22,7 @@ asm void fn_80128160(...) {
     lis r5, lbl_802905C0@ha
     mr r4, r3
     addi r3, r5, lbl_802905C0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     xoris r4, r31, 0x8000
     lis r0, 0x4330
     stw r4, 0xc(r1)
@@ -60,7 +60,7 @@ asm void fn_801281E4(...) {
     lis r5, lbl_802905C0@ha
     mr r4, r3
     addi r3, r5, lbl_802905C0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     xoris r4, r31, 0x8000
     lis r0, 0x4330
     stw r4, 0xc(r1)
@@ -98,7 +98,7 @@ asm void fn_80128268(...) {
     lis r5, lbl_802905C0@ha
     mr r4, r3
     addi r3, r5, lbl_802905C0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     xoris r4, r31, 0x8000
     lis r0, 0x4330
     stw r4, 0xc(r1)

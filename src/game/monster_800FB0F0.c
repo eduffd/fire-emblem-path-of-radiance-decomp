@@ -1,5 +1,5 @@
 
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern char lbl_8032B3C0[];
 extern int lbl_803678F4;
 extern int lbl_803678F8;
@@ -90,11 +90,11 @@ asm void fn_800FB0F0(...) {
     cmpwi r0, 0x0
     bne Lfb224
     lwz r3, 0x238(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     b Lfb22c
     Lfb224:
     lwz r3, 0x23c(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     Lfb22c:
     cmpwi r29, 0x0
     beq Lfb274

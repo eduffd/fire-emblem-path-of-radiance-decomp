@@ -40,7 +40,7 @@ extern void fn_8006EEFC(void*, int);
 extern OtherObj* GetEntryByIndex(void*, int);
 extern void fn_8006EBC4(void*, void*, void*, int, int);
 extern void GXInitTexObjFromEntry(void*, void*, int);
-extern void* fn_800C4638(int, const char*, int);
+extern void* HeapAllocWrapper(int, const char*, int);
 extern void* GXGetTlutObjData(const GXTlutObj*);
 extern unsigned short GXGetTlutObjNumEntries(const GXTlutObj*);
 extern void GXInitTlutObj(GXTlutObj*, void*, int, unsigned short);
@@ -60,7 +60,7 @@ extern "C" void fn_8005AC88(Getters* obj) {
         fn_8006EBC4(obj->field00, &obj->field04, &obj->field24, 0, obj->v9());
         GXGetTlutObjData(&obj->field24);
         n = GXGetTlutObjNumEntries(&obj->field24);
-        obj->field3C = fn_800C4638(n * 2, lbl_8026AE88 + 8, 0);
+        obj->field3C = HeapAllocWrapper(n * 2, lbl_8026AE88 + 8, 0);
         GXInitTlutObj(&obj->field30, obj->field3C, 2, n);
     } else {
         obj->field40 = 0;

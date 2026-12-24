@@ -19,7 +19,7 @@ struct CardWork {
     void* work;               /* lbl+0xA034 */
 };
 
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void fn_80006298(void* dst, int val, s32 size);
 extern s32 CARDWriteAsync(void* fileInfo, void* buf, s32 len, s32 pos, void* callback);
 extern char* strcpy(char* dst, const char* src);
@@ -32,7 +32,7 @@ extern void fn_800EB80C(void);
 
 static inline unsigned char card_check(void* arg) {
     if (lbl_80320C20.status < 0) {
-        fn_8000C070(arg, 0x63);
+        ProcJumpToLabel(arg, 0x63);
         lbl_80320C20.activeFlag = 0;
         return 1;
     }
@@ -52,7 +52,7 @@ void CARDInitSaveFile(void* arg0) {
     lbl_80320C20.status = CARDWriteAsync(
         &lbl_80320C20.fileInfo, lbl_80320C20.work, 0x26000, 0, fn_800EB80C);
     if (lbl_80320C20.status < 0) {
-        fn_8000C070(arg0, 0x63);
+        ProcJumpToLabel(arg0, 0x63);
         lbl_80320C20.activeFlag = 0;
     }
 }

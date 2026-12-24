@@ -11,7 +11,7 @@ extern int DVDReadPrio(void* fileInfo, void* addr, int length, int offset, int p
 extern int DVDClose(void* fileInfo);
 extern void fn_802590E0(void);
 extern void HeapFree(void*);
-extern void* fn_800C4638(int, char*, int);
+extern void* HeapAllocWrapper(int, char*, int);
 extern int fn_800B49C8(void*);
 extern int fn_800B4A14(void*, void*, int, int);
 extern void* fn_800B4A84(void*, int, int);

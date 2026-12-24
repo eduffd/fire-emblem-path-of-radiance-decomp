@@ -1,6 +1,6 @@
 /* Sliced from game/monster_800BCAEC.s: .text 0x800BD4C0-0x800BD5AC. */
 
-extern void fn_80015320(int arg0, void* arg1);
+extern void BuildPhaseForceMask(int arg0, void* arg1);
 
 struct S_802B14E4 {
     unsigned char pad00[0x188];
@@ -25,7 +25,7 @@ int fn_800BD4C0(int arg0, int arg1) {
     struct S_802B14E4* p;
 
     found = 0;
-    fn_80015320(3, buf);
+    BuildPhaseForceMask(3, buf);
     for (i = 1; i < 0xA0; i++) {
         p = (i & 0xFF) ? &lbl_802B14E4[(i & 0xFF) - 1] : 0;
         if (p->f188 != 0 && buf[p->f190[8]] != 0 && (p->f1A0 & 0x1C) == 0 && arg0 == p->f19E && arg1 == p->f19F) {

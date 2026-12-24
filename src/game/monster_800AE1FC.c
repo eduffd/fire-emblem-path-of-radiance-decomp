@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void fn_800288E4(...);
 extern void fn_8002DEB4(...);
@@ -95,7 +95,7 @@ asm void fn_800AE278(...) {
     bne LAE2B0
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LAE314
     LAE2B0:
     bl fn_8002F740
@@ -271,7 +271,7 @@ asm void fn_800AE444(...) {
     cmpwi r0, 0x0
     bgt LAE518
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAE518:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -293,7 +293,7 @@ asm void fn_800AE52C(...) {
     lwz r0, 0x48(r3)
     cmpwi r0, 0x0
     bne LAE560
-    bl fn_8000C188
+    bl ProcClearCallback
     b LAE594
     LAE560:
     lwz r3, lbl_80367240(r0)
@@ -309,7 +309,7 @@ asm void fn_800AE52C(...) {
     bl fn_800535B0
     LAE58C:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAE594:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -373,7 +373,7 @@ asm void fn_800AE5A8(...) {
     cmpw r3, r0
     blt LAE680
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAE680:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -616,7 +616,7 @@ asm void fn_800AE918(...) {
     clrlwi. r0, r3, 24
     beq LAE9B8
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LAE9B8:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

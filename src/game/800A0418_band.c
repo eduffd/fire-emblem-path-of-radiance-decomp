@@ -1,6 +1,6 @@
 extern int fn_80018AAC(void);
 extern void fn_80018E0C(void);
-extern void fn_8000BCA4(void*);
+extern void FindProcInstanceByName(void*);
 extern void fn_8018DCC0(void);
 extern void fn_8018DC98(void);
 

@@ -1,8 +1,8 @@
 
 extern void fn_80006160(...);
 extern void fn_80006220(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void fn_8008A290(...);
 extern void fn_800D3590(...);
 extern void fn_800E99E4(...);
@@ -763,12 +763,12 @@ asm void fn_801D3D3C(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2cd
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8027E258@ha
     mr r24, r3
     addi r3, r4, lbl_8027E258@l
     addi r3, r3, 0x2c3
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8027E258@ha
     mr r5, r3
     addi r4, r4, lbl_8027E258@l
@@ -807,7 +807,7 @@ asm void fn_801D3D3C(...) {
     bl fn_80006220
     L_801D4768:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     lis r3, lbl_8027E258@ha
@@ -839,7 +839,7 @@ asm void fn_801D3D3C(...) {
     addi r3, r3, lbl_8027E258@l
     stw r0, 0x0(r31)
     addi r3, r3, 0x307
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x330
     li r5, 0x1
@@ -870,7 +870,7 @@ asm void fn_801D3D3C(...) {
     bl fn_80006220
     L_801D4854:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -917,7 +917,7 @@ asm void fn_801D3D3C(...) {
     bl fn_80006220
     L_801D4904:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     L_801D4914:
@@ -1062,7 +1062,7 @@ asm void fn_801D3D3C(...) {
     bl fn_80006220
     L_801D4AFC:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -1436,12 +1436,12 @@ asm void fn_801D3D3C(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x43e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8027E258@ha
     mr r24, r3
     addi r3, r4, lbl_8027E258@l
     addi r3, r3, 0x435
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8027E258@ha
     mr r5, r3
     addi r4, r4, lbl_8027E258@l
@@ -1455,12 +1455,12 @@ asm void fn_801D3D3C(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x2cd
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8027E258@ha
     mr r24, r3
     addi r3, r4, lbl_8027E258@l
     addi r3, r3, 0x435
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_8027E258@ha
     mr r5, r3
     addi r4, r4, lbl_8027E258@l
@@ -1500,7 +1500,7 @@ asm void fn_801D3D3C(...) {
     bl fn_80006220
     L_801D5154:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     lis r3, lbl_8027E258@ha
@@ -2041,7 +2041,7 @@ asm void fn_801D3D3C(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x307
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x330
     li r5, 0x1
@@ -2211,7 +2211,7 @@ asm void fn_801D3D3C(...) {
     lis r3, lbl_8027E258@ha
     addi r3, r3, lbl_8027E258@l
     addi r3, r3, 0x49b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x330
     li r5, 0x1
@@ -2517,7 +2517,7 @@ asm void fn_801D3D3C(...) {
     extsb r3, r3
     bl fn_80006160
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L_801D882C
     L_801D6004:
     mr r3, r31
@@ -2807,7 +2807,7 @@ asm void fn_801D3D3C(...) {
     extsb r3, r3
     bl fn_80006160
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L_801D882C
     L_801D6438:
     lis r3, lbl_8027E258@ha
@@ -2971,7 +2971,7 @@ asm void fn_801D3D3C(...) {
     extsb r3, r3
     bl fn_80006160
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L_801D882C
     L_801D6694:
     lis r3, lbl_8027E258@ha
@@ -4114,7 +4114,7 @@ asm void fn_801D3D3C(...) {
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L_801D882C
     L_801D7720:
     li r25, 0x0
@@ -4423,7 +4423,7 @@ asm void fn_801D3D3C(...) {
     li r3, 0x21
     bl fn_80006220
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -4437,7 +4437,7 @@ asm void fn_801D3D3C(...) {
     li r3, 0x23
     bl fn_80006220
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -4451,7 +4451,7 @@ asm void fn_801D3D3C(...) {
     li r3, 0x22
     bl fn_80006220
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -4465,7 +4465,7 @@ asm void fn_801D3D3C(...) {
     li r3, 0x25
     bl fn_80006220
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -4788,7 +4788,7 @@ asm void fn_801D3D3C(...) {
     li r3, 0x1e
     bl fn_80006220
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -4860,7 +4860,7 @@ asm void fn_801D3D3C(...) {
     li r3, 0x1b
     bl fn_80006220
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     b L_801D882C
@@ -4975,7 +4975,7 @@ asm void fn_801D3D3C(...) {
     addi r3, r3, lbl_8027E258@l
     stw r0, 0x0(r31)
     addi r3, r3, 0x561
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x330
     li r5, 0x1
@@ -5040,7 +5040,7 @@ asm void fn_801D3D3C(...) {
     addi r3, r3, lbl_8027E258@l
     stw r0, 0x0(r31)
     addi r3, r3, 0x307
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x330
     li r5, 0x1
@@ -5078,7 +5078,7 @@ asm void fn_801D3D3C(...) {
     bl fn_80006220
     L_801D84D8:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     L_801D84E8:
@@ -5312,7 +5312,7 @@ asm void fn_801D3D3C(...) {
     li r4, 0xfa
     bl fn_8008A290
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     la r3, lbl_803682F0(r13)
     bl fn_801E2594
     L_801D882C:

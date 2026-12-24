@@ -1,7 +1,7 @@
 
 extern void fn_800056A0(...);
 extern void fn_80019DF0(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8004FC70(...);
 extern void fn_80055204(...);
 extern void fn_800558D8(...);
@@ -79,7 +79,7 @@ asm void fn_80095934(...) {
     cmplwi r31, 0x0
     beq L95abc
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -94,7 +94,7 @@ asm void fn_80095934(...) {
     b L95ac0
     L959c8:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x8
     lwz r3, 0x4(r3)
@@ -109,7 +109,7 @@ asm void fn_80095934(...) {
     b L95ac0
     L95a00:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x80
     lwz r3, 0x4(r3)
@@ -129,7 +129,7 @@ asm void fn_80095934(...) {
     cmpwi r0, 0x1
     ble L95abc
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -144,7 +144,7 @@ asm void fn_80095934(...) {
     b L95ac0
     L95a84:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x40
     lwz r3, 0x4(r3)
@@ -774,7 +774,7 @@ asm void fn_80096264(...) {
     cmplwi r31, 0x0
     beq L963d8
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -789,7 +789,7 @@ asm void fn_80096264(...) {
     b L963dc
     L962e4:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x8
     lwz r3, 0x4(r3)
@@ -804,7 +804,7 @@ asm void fn_80096264(...) {
     b L963dc
     L9631c:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x80
     lwz r3, 0x4(r3)
@@ -824,7 +824,7 @@ asm void fn_80096264(...) {
     cmpwi r0, 0x1
     ble L963d8
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -839,7 +839,7 @@ asm void fn_80096264(...) {
     b L963dc
     L963a0:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x40
     lwz r3, 0x4(r3)
@@ -1152,7 +1152,7 @@ asm void fn_80096418(...) {
     cmplwi r23, 0x0
     beq L968fc
     mr r3, r23
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1167,7 +1167,7 @@ asm void fn_80096418(...) {
     b L96900
     L96810:
     mr r3, r23
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x8
     lwz r3, 0x4(r3)
@@ -1182,7 +1182,7 @@ asm void fn_80096418(...) {
     b L96900
     L96848:
     mr r3, r23
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x80
     lwz r3, 0x4(r3)
@@ -1200,7 +1200,7 @@ asm void fn_80096418(...) {
     cmpwi r0, 0x1
     ble L968fc
     mr r3, r23
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1215,7 +1215,7 @@ asm void fn_80096418(...) {
     b L96900
     L968c4:
     mr r3, r23
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x40
     lwz r3, 0x4(r3)

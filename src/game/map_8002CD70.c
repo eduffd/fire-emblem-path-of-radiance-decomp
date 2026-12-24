@@ -2,10 +2,10 @@
 extern void fn_80015610(...);
 extern void fn_8001C0C8(...);
 extern void fn_8002F6E8(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_8003CFF0(...);
 extern void fn_800BE968(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern char lbl_802CA518[];
 extern char lbl_802EF4E0[];
 
@@ -151,7 +151,7 @@ asm void fn_8002D15C(...) {
     L8002D194:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     bl fn_8001C0C8
     clrlwi. r0, r3, 24
     beq L8002D1CC
@@ -251,12 +251,12 @@ asm void fn_8002D2B4(...) {
     bne L8002D328
     addi r3, r31, 0x1bc
     li r4, 0x6
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L8002D328
     addi r3, r31, 0x1bc
     li r4, 0x7
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L8002D328
     lis r3, lbl_802EF4E0@ha

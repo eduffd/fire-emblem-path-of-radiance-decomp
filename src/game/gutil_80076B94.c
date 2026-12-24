@@ -1,7 +1,7 @@
 extern unsigned char lbl_802EF4C8[0x18];
 extern char lbl_8026C0B8[];
 extern int lbl_802EF4E0[];
-extern int fn_80105BC0(void*, int);
+extern int HasSkill(void*, int);
 extern void* fn_80019E04(void*);
 extern int fn_8002AD04(void*, void*);
 
@@ -11,7 +11,7 @@ int fn_80076B94(void) {
     if ((signed char)lbl_802EF4C8[0x12] != 0) {
         return 3;
     }
-    if ((unsigned char)fn_80105BC0((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x4a) == 0) {
+    if ((unsigned char)HasSkill((char*)*(void**)lbl_802EF4C8 + 0x1bc, 0x4a) == 0) {
         return 3;
     }
     p = *(void**)lbl_802EF4C8;

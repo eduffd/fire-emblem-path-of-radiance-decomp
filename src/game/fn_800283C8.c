@@ -2,7 +2,7 @@
    game/item_800283C8.s. Two-arg init + cell clear (composite of the
    fn_8002833C init band and the fn_80028160 cell clear): self->sub =
    sub; copies the sub's 0x19E/0x19F coordinate bytes into self->0xB/0xC;
-   stores the low byte of fn_8003A398(sub) into self->0x11; resets the
+   stores the low byte of CalculateMovement(sub) into self->0x11; resets the
    field band in DOL store order (0x4 word 0; 0x8 0; the 0xA-0x10 signed
    band -1; 0x14/0x15/0x12/0x16 0) - the lbl_802CA518 base materializes
    mid-band (lis after the call, addi held to the tail); then re-reads
@@ -10,7 +10,7 @@
    lbl_802CA518 + x + (y << 6) + 0xD - the map cell at the copied
    coordinates. */
 
-extern signed char fn_8003A398(void*);
+extern signed char CalculateMovement(void*);
 extern char lbl_802CA518[];
 
 struct Sub83C8 {
@@ -46,7 +46,7 @@ void fn_800283C8(struct Item83C8* self, struct Sub83C8* sub) {
     self->sub = sub;
     self->fB = sub->f19E;
     self->fC = sub->f19F;
-    self->f11 = fn_8003A398(sub);
+    self->f11 = CalculateMovement(sub);
     self->field4 = 0;
     self->f8 = 0;
     self->fA = -1;

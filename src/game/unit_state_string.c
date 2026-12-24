@@ -2,7 +2,7 @@ extern char lbl_80268128[];
 extern unsigned char lbl_80330708[0x600];
 
 void* fn_8014C5A8(const void* arg0, int arg1);
-void* fn_8000E0E4(void* arg);
+void* ResolveMessageText(void* arg);
 
 void* unit_state_string(unsigned char* arg) {
     char* result;
@@ -96,7 +96,7 @@ void* unit_state_string(unsigned char* arg) {
         break;
     }
     if (result != 0) {
-        result = fn_8000E0E4(result);
+        result = ResolveMessageText(result);
     }
     return result;
 }

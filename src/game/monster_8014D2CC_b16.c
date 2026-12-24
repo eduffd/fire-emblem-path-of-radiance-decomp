@@ -52,7 +52,7 @@ extern unsigned char lbl_803206EC[];
 extern unsigned char lbl_8032BB58[];
 
 extern void fn_8001520C(void*, int);
-extern void fn_80015320(int, void*);
+extern void BuildPhaseForceMask(int, void*);
 extern void fn_800BDED8(void*);
 extern void fn_800BDBC8(void*, void*);
 extern void fn_801A7CDC(void*);
@@ -83,7 +83,7 @@ void fn_8014D41C(Obj* obj) {
     unsigned char local[4];
     int i;
 
-    fn_80015320(4, local);
+    BuildPhaseForceMask(4, local);
     for (i = 1; i <= 0x9F; i++) {
         unsigned char idx = i;
         Entry* entry = idx != 0 ? &lbl_802B14E4[idx - 1] : 0;

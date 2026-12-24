@@ -17,10 +17,10 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80013D4C(...);
@@ -200,7 +200,7 @@ asm void fn_801F676C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x6b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B934(r0)
     mr r31, r3
     li r4, -0x1
@@ -347,7 +347,7 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x7d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B950(r0)
     mr r8, r3
     lfs f0, lbl_8036B954(r0)
@@ -392,7 +392,7 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0xb4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B960(r0)
     lis r4, lbl_80280D38@ha
     lfs f0, lbl_8036B964(r0)
@@ -422,7 +422,7 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0xc9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_8036B968(r0)
     fctiwz f3, f31
     lfs f1, lbl_8036B918(r0)
@@ -446,7 +446,7 @@ asm void fn_801F690C(...) {
     clrlwi r30, r3, 24
     addi r3, r4, lbl_80280D38@l
     addi r3, r3, 0xc9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -482,7 +482,7 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0xe2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f2, lbl_8036B974(r0)
     fctiwz f0, f28
     lfs f1, lbl_8036B918(r0)
@@ -506,7 +506,7 @@ asm void fn_801F690C(...) {
     clrlwi r30, r3, 24
     addi r3, r4, lbl_80280D38@l
     addi r3, r3, 0xe2
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -540,7 +540,7 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0xf9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_8036B978(r0)
     fctiwz f3, f31
     lfs f1, lbl_8036B918(r0)
@@ -564,7 +564,7 @@ asm void fn_801F690C(...) {
     clrlwi r30, r3, 24
     addi r3, r4, lbl_80280D38@l
     addi r3, r3, 0xf9
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -600,7 +600,7 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x10e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B980(r0)
     mr r8, r3
     lfs f0, lbl_8036B984(r0)
@@ -626,7 +626,7 @@ asm void fn_801F690C(...) {
     clrlwi r30, r3, 24
     addi r3, r4, lbl_80280D38@l
     addi r3, r3, 0x10e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -706,42 +706,42 @@ asm void fn_801F690C(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x125
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     b LF70b4
     LF7040:
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x132
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     b LF70b4
     LF7058:
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x13f
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     b LF70b4
     LF7070:
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x14c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     b LF70b4
     LF7088:
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x159
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     b LF70b4
     LF70a0:
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x166
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     LF70b4:
     lfs f1, lbl_8036B918(r0)
@@ -825,7 +825,7 @@ asm void fn_801F7194(...) {
     bl fn_80059208
     stw r3, 0x34(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LF71ec:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -917,7 +917,7 @@ asm void fn_801F72A4(...) {
     bl fn_80006220
     mr r3, r30
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF741c
     LF732c:
     lis r3, lbl_80280D38@ha
@@ -927,7 +927,7 @@ asm void fn_801F72A4(...) {
     bl StartSoundEffect
     mr r3, r30
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF741c
     LF7350:
     rlwinm. r0, r3, 0, 22, 22
@@ -939,7 +939,7 @@ asm void fn_801F72A4(...) {
     bl StartSoundEffect
     mr r3, r30
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF741c
     LF737c:
     lis r3, 0x100
@@ -1020,7 +1020,7 @@ asm void fn_801F7434(...) {
     slwi r0, r0, 2
     add r3, r31, r0
     lwz r3, 0xb0(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     li r29, 0x0
     mr r30, r3
     slwi r0, r29, 6
@@ -1071,7 +1071,7 @@ asm void fn_801F7434(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x1f1
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x28
     bl strcat
@@ -1083,7 +1083,7 @@ asm void fn_801F7434(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x204
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x28
     bl strcat
@@ -1095,7 +1095,7 @@ asm void fn_801F7434(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x217
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x28
     bl strcat
@@ -1131,7 +1131,7 @@ asm void fn_801F75D4(...) {
     bl StartSoundEffect
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF7738
     LF7638:
     rlwinm. r0, r3, 0, 22, 22
@@ -1145,7 +1145,7 @@ asm void fn_801F75D4(...) {
     bl fn_80006220
     mr r3, r30
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LF7738
     LF766c:
     lis r3, 0x800
@@ -1237,7 +1237,7 @@ asm void fn_801F7750(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x1f1
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x28
     bl strcat
@@ -1249,7 +1249,7 @@ asm void fn_801F7750(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x204
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x28
     bl strcat
@@ -1261,7 +1261,7 @@ asm void fn_801F7750(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x244
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r31, 0x28
     bl strcat
@@ -1286,7 +1286,7 @@ asm void fn_801F7838(...) {
     rlwinm. r0, r3, 0, 18, 18
     beq LF786c
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LF786c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1654,7 +1654,7 @@ asm void fn_801F7A60(...) {
     b LF7dfc
     LF7dc0:
     lwz r3, 0x98(r29)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)
@@ -1981,7 +1981,7 @@ asm void fn_801F7A60(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x2c4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)
@@ -1999,7 +1999,7 @@ asm void fn_801F7A60(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x2d4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)
@@ -2013,7 +2013,7 @@ asm void fn_801F7A60(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x2e0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)
@@ -2027,7 +2027,7 @@ asm void fn_801F7A60(...) {
     lis r3, lbl_80280D38@ha
     addi r3, r3, lbl_80280D38@l
     addi r3, r3, 0x2e8
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)
@@ -2144,7 +2144,7 @@ asm void fn_801F7A60(...) {
     slwi r0, r0, 2
     add r3, r30, r0
     lwz r3, 0x98(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     li r4, -0x1
     bl MeasureTextWidth
@@ -2153,7 +2153,7 @@ asm void fn_801F7A60(...) {
     slwi r0, r0, 2
     add r3, r30, r0
     lwz r3, 0x98(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     srwi r0, r28, 31
     lfs f1, lbl_8036B918(r0)
     add r0, r0, r28
@@ -2181,7 +2181,7 @@ asm void fn_801F7A60(...) {
     mr r3, r28
     li r4, 0x0
     bl fn_8016614C
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)
@@ -2201,7 +2201,7 @@ asm void fn_801F7A60(...) {
     mr r3, r28
     li r4, 0x1
     bl fn_8016614C
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036B918(r0)
     mr r8, r3
     lfs f2, lbl_8036B910(r0)

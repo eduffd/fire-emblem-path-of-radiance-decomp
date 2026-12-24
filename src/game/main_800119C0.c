@@ -1,6 +1,6 @@
 
 extern void fn_800056CC(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80011A5C(...);
 extern void fn_80011D20(...);
 extern void fn_800142B0(...);
@@ -218,7 +218,7 @@ asm void fn_80011D20(...) {
     lwz r3, 0x8(r3)
     lwz r0, 0x24(r3)
     add r3, r0, r5
-    bl fn_8000D354
+    bl FindNamedEntry
     lwz r5, lbl_80367180(r0)
     cmplwi r3, 0x0
     lwz r4, 0xc(r5)

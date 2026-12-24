@@ -1,4 +1,4 @@
-extern void fn_80024398(void*, int, int);
+extern void BuildMenuItems(void*, int, int);
 extern void fn_8002D780(int);
 extern void fn_8000BD98(void*);
 extern void fn_800056A0(int);
@@ -51,7 +51,7 @@ char* fn_800A0B34(void) {
 
 int fn_800A0B44(void) {
     int uninit;
-    fn_80024398(&lbl_803676A4, uninit, 0);
+    BuildMenuItems(&lbl_803676A4, uninit, 0);
     return 0;
 }
 
@@ -97,7 +97,7 @@ int fn_800A0D08(int arg0, int arg1, void* arg2) {
     if (*(unsigned char*)((char*)arg2 + 0x39) != 0) {
         return 0;
     }
-    fn_80024398(&lbl_80367670, uninit, 0);
+    BuildMenuItems(&lbl_80367670, uninit, 0);
     return 0;
 }
 
@@ -124,7 +124,7 @@ int fn_800A0DE4(int arg0, int arg1, void* arg2) {
     if (*(unsigned char*)((char*)arg2 + 0x39) != 0) {
         return 0;
     }
-    fn_80024398(&lbl_80367660, uninit, 0);
+    BuildMenuItems(&lbl_80367660, uninit, 0);
     return 0;
 }
 

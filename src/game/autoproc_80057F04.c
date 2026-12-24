@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_8005E644(...);
 extern void fn_8005EB5C(...);
 extern int lbl_803690D4;
@@ -28,7 +28,7 @@ asm void fn_8005806C(...) {
     blt L580A4
     li r0, 0x14
     stb r0, 0x53(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L580A4:
     lbz r0, 0x53(r31)
     lis r3, 0x4330

@@ -6,7 +6,7 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void fn_80009C20(...);
@@ -14,12 +14,12 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D2BC(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
+extern void FindNamedData(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_8003F670(...);
 extern void fn_8003FCCC(...);
@@ -29,7 +29,7 @@ extern void GXInitTexObjFromEntry(...);
 extern void fn_8006EDA0(...);
 extern void fn_8006EEFC(...);
 extern void fn_800C426C(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_801E2568(...);
 extern void fn_801E2580(...);
 extern void fn_801E4194(...);
@@ -96,7 +96,7 @@ asm void fn_801FFF30(...) {
     li r3, 0x4000
     addi r4, r4, 0x91
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lbz r0, 0x230(r29)
     mr r28, r3
     cmpwi r0, 0x4d
@@ -185,7 +185,7 @@ asm void fn_801FFF30(...) {
     li r3, 0x6000
     addi r4, r4, 0x91
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     lbz r0, 0x230(r30)
     mr r27, r3
     cmpwi r0, 0x4d
@@ -304,7 +304,7 @@ asm void fn_80200270(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     addi r31, r4, lbl_803392E8@l
-    bl fn_8000D2BC
+    bl FindNamedData
     li r0, 0x8
     addi r5, r31, 0x20
     li r6, 0x0
@@ -343,7 +343,7 @@ asm void fn_802002F0(...) {
     stw r0, 0x64(r1)
     stmw r27, 0x4c(r1)
     addi r30, r4, lbl_803392E8@l
-    bl fn_8000D2BC
+    bl FindNamedData
     li r0, 0x8
     mr r31, r3
     addi r4, r30, 0x20
@@ -502,7 +502,7 @@ asm void fn_80200494(...) {
     stw r0, 0x1c(r7)
     sth r0, 0xe(r6)
     sth r0, 0xe(r5)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -542,7 +542,7 @@ asm void fn_80200590(...) {
     lis r3, lbl_8029B7FC@ha
     li r4, 0x3
     addi r3, r3, lbl_8029B7FC@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_802820B8@ha
     addi r4, r4, lbl_802820B8@l
     addi r0, r4, 0x2b
@@ -552,7 +552,7 @@ asm void fn_80200590(...) {
     lis r3, lbl_8029B7FC@ha
     li r4, 0x3
     addi r3, r3, lbl_8029B7FC@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_802820B8@ha
     addi r4, r4, lbl_802820B8@l
     addi r0, r4, 0x3f
@@ -657,7 +657,7 @@ asm void fn_802006B8(...) {
     bl fn_8003FCCC
     stw r3, 0x44(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L0073c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -675,14 +675,14 @@ asm void fn_80200750(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     lwz r3, 0x34(r3)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036BBD8(r0)
     li r4, -0x1
     bl MeasureTextWidth
     lfs f1, lbl_8036BBD8(r0)
     extsh r31, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     addi r0, r31, 0x20
     extsh r3, r3
     sth r0, 0x3e(r30)
@@ -841,7 +841,7 @@ asm void fn_802007E0(...) {
     lwz r3, 0x34(r1)
     bl Prim2DSetAlphaScale
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r0, lbl_8036BBD4(r0)
     addi r7, r1, 0x8
@@ -861,7 +861,7 @@ asm void fn_802007E0(...) {
     bl Prim2DSetTextureObject
     bl Prim2DEndStateSetup
     lwz r3, 0x34(r31)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036BBD8(r0)
     mr r8, r3
     lfs f2, lbl_8036BBE0(r0)

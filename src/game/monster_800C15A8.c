@@ -34,7 +34,7 @@ extern void fn_800C19E8(...);
 extern void fn_800C1BDC(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80201FC4(...);
 extern void MatrixMultiply(...);
 extern void BuildTranslationMatrix(...);
@@ -686,7 +686,7 @@ asm void fn_800C1E24(...) {
     addi r4, r31, 0x53
     li r3, 0x2000
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x0(r30)
     mr r3, r29
     li r5, 0x80

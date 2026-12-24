@@ -1,4 +1,4 @@
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 void fn_800CA91C(void* arg0) {
     int count = *(int*)((char*)arg0 + 4);
@@ -10,7 +10,7 @@ void fn_800CA91C(void* arg0) {
             continue;
         }
         if (*(unsigned int*)(ptr + 8) != 0) {
-            fn_800C428C(*(void**)(ptr + 8));
+            OperatorDelete(*(void**)(ptr + 8));
         }
     }
     *(int*)((char*)arg0 + 4) = 0;

@@ -1,7 +1,7 @@
 
 extern void fn_800056A0(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void GetBMap(...);
 extern void fn_80046F14(...);
 extern void fn_8004721C(...);
@@ -59,7 +59,7 @@ asm void fn_8012ADAC(...) {
     lis r3, lbl_80290A58@ha
     li r4, 0x3
     addi r3, r3, lbl_80290A58@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r6, r3
     L2AE64:
     lis r4, 0x4330

@@ -89,7 +89,7 @@ extern int Prim2DSetText(char*);
 extern void fn_8000727C(int, float);
 extern void fn_80007290(int, int, int, int);
 extern void Prim2DIncrementPrimCount(void);
-extern char* fn_8000E0E4(char*);
+extern char* ResolveMessageText(char*);
 
 void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
     register char* a1 = (char*)arg1;
@@ -150,7 +150,7 @@ void fn_8014E568(void* arg0, void* arg1, u8* arg2) {
             src = lbl_80277238 + 0x85;
         } else {
             a2 = lbl_80330C80;
-            src = fn_8000E0E4(src);
+            src = ResolveMessageText(src);
             end = lbl_80330C80 + 0x46;
             while ((signed char)(b = *(u8*)src) != 0) {
                 if ((signed char)b != 0x0A && b >= 0x80) {

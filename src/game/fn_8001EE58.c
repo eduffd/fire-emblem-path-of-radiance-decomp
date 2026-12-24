@@ -1,6 +1,6 @@
 
 extern void __register_global_object(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_800C3220(...);
 extern unsigned char lbl_802CA4B0[];
 extern unsigned char lbl_803206EC[];
@@ -35,9 +35,9 @@ asm void fn_8001EE58(...) {
     rlwimi r0, r3, 0, 26, 31
     stb r0, 0x5(r31)
     L1EEC0:
-    lis r3, fn_8001C5F8@ha
+    lis r3, DestroyItemFlags@ha
     lis r5, lbl_802CA4B0@ha
-    addi r4, r3, fn_8001C5F8@l
+    addi r4, r3, DestroyItemFlags@l
     la r3, lbl_80367218
     addi r5, r5, lbl_802CA4B0@l
     bl __register_global_object

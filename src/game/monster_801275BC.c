@@ -1,5 +1,5 @@
 
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern unsigned char lbl_802904C0[];
 extern int lbl_80367240;
 
@@ -13,7 +13,7 @@ asm void fn_801275BC(...) {
     mr r31, r3
     addi r3, r4, lbl_802904C0@l
     li r4, 0x2
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r31, 0x30(r3)
     li r5, 0x0
     li r4, 0x10

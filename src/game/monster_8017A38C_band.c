@@ -8,7 +8,7 @@ typedef struct W {
     void* f10;
 } W;
 
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 extern void* fn_801FFD74(int arg0, void* arg1);
 extern void* fn_801FFD5C(void* arg0, int arg1, void* arg2, void* arg3);
 extern void* fn_801FFD6C(void* arg0);

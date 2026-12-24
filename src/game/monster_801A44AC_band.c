@@ -50,7 +50,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern void *fn_801A7FF4(void *arg);
-extern void *fn_8001CB64(void *arg);
+extern void *GetItemFlags(void *arg);
 
 int fn_801A44AC(void *arg0, int arg1) {
     int r30;
@@ -67,7 +67,7 @@ int fn_801A44AC(void *arg0, int arg1) {
             u32 *q;
             u32 a, b;
             r30 = 1;
-            q = (u32 *)fn_8001CB64(fn_801A7FF4(arg0));
+            q = (u32 *)GetItemFlags(fn_801A7FF4(arg0));
             a = q[0];
             asm { li z, 0 }
             b = q[1];
@@ -93,7 +93,7 @@ int fn_801A44AC(void *arg0, int arg1) {
             u32 *q;
             u32 a, b;
             r30 = 1;
-            q = (u32 *)fn_8001CB64(fn_801A7FF4((char *)arg0 + 0x2e0));
+            q = (u32 *)GetItemFlags(fn_801A7FF4((char *)arg0 + 0x2e0));
             a = q[0];
             asm { li z, 0 }
             b = q[1];

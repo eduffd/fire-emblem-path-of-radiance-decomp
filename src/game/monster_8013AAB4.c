@@ -4,7 +4,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_800506E0(...);
 extern void fn_8006140C(...);
 extern void fn_800616A0(...);
@@ -57,7 +57,7 @@ asm void fn_8013AAB4(...) {
     mr r26, r3
     lfs f1, lbl_8036A674(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r28
     lis r4, lbl_802768A0@ha
     subf r0, r3, r0

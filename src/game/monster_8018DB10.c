@@ -17,7 +17,7 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetAlphaScale(...);
@@ -31,18 +31,18 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
-extern void fn_8000E0E4(...);
+extern void ProcClearCallback(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001D2C8(...);
 extern void fn_8001D818(...);
 extern void fn_8001ED58(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_80059208(...);
 extern void fn_8005C6A0(...);
 extern void fn_8005C7E8(...);
@@ -63,11 +63,11 @@ extern void fn_8006EEFC(...);
 extern void fn_8008CDE0(...);
 extern void fn_8008CFB4(...);
 extern void fn_800C3E54(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void GetStringData(...);
 extern void fn_800C992C(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void ConcatString(...);
 extern void fn_80104E58(...);
 extern void fn_80105710(...);
@@ -154,7 +154,7 @@ asm void fn_8018DD3C(...) {
     addi r4, r4, 0x105
     bl fn_8006EEFC
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lis r3, fn_8018DE24@ha
     mr r4, r31
     addi r3, r3, fn_8018DE24@l
@@ -366,7 +366,7 @@ L8018E084:
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036ADA0(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036ADA0(r0)
     fmr f1, f31
     fmr f2, f30
@@ -442,7 +442,7 @@ L8018E1AC:
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036ADA0(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036ADA0(r0)
     fmr f1, f30
     fmr f2, f31
@@ -606,7 +606,7 @@ L8018E430:
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036ADA0(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036ADA0(r0)
     fmr f1, f30
     fmr f2, f31
@@ -701,7 +701,7 @@ L8018E5A0:
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036ADA0(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036ADA0(r0)
     fmr f1, f29
     fmr f2, f30
@@ -911,7 +911,7 @@ L8018E8C8:
     slwi r4, r0, 2
     subi r0, r4, 0x20
     lwzx r3, r3, r0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0x124
     bl strcat
@@ -999,7 +999,7 @@ asm void fn_8018E9E8(...) {
     lha r31, 0x46(r30)
     li r3, -0x1
     lfs f1, lbl_8036ADF0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x1c
     extsh r0, r31
     add r0, r0, r3
@@ -1135,7 +1135,7 @@ asm void fn_8018EBC0(...) {
     lha r31, 0x44(r29)
     li r3, -0x1
     lfs f1, lbl_8036ADF0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x1c
     addi r3, r1, 0x8
     srawi r0, r0, 1
@@ -1160,7 +1160,7 @@ asm void fn_8018EBC0(...) {
     bl fn_8008CFB4
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -1182,14 +1182,14 @@ asm void fn_8018EC8C(...) {
     mr r29, r5
     lha r31, 0x44(r3)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x1c
     lis r3, lbl_80279C40@ha
     srawi r0, r0, 1
     addi r3, r3, lbl_80279C40@l
     extsh r30, r0
     addi r3, r3, 0x53
-    bl fn_8000E0E4
+    bl ResolveMessageText
     extsh r0, r28
     mr r6, r3
     add r30, r0, r30
@@ -1306,7 +1306,7 @@ L8018EE70:
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0x66
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r31, 0xb0
     mr r6, r3
     extsh r4, r30
@@ -1334,7 +1334,7 @@ asm void fn_8018EEB0(...) {
     li r3, -0x1
     subf r0, r5, r0
     extsh r31, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r30, r3
     lis r3, lbl_80279C40@ha
     subfic r0, r30, 0x1c
@@ -1342,7 +1342,7 @@ asm void fn_8018EEB0(...) {
     addi r3, r3, lbl_80279C40@l
     extsh r28, r0
     addi r3, r3, 0x78
-    bl fn_8000E0E4
+    bl ResolveMessageText
     extsh r27, r27
     mr r6, r3
     add r28, r27, r28
@@ -1369,7 +1369,7 @@ asm void fn_8018EEB0(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0x66
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r29, 0xb0
     mr r6, r3
     extsh r4, r28
@@ -1412,7 +1412,7 @@ asm void fn_8018EFE0(...) {
     stw r29, 0x14(r1)
     mr r29, r4
     addi r3, r3, 0xa0
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036ADF0(r0)
     mr r31, r3
     li r4, -0x1
@@ -1427,7 +1427,7 @@ asm void fn_8018EFE0(...) {
     subf r0, r5, r0
     srawi r0, r0, 1
     extsh r30, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x1c
     mr r3, r30
     srawi r0, r0, 1
@@ -1484,7 +1484,7 @@ asm void fn_8018F0CC(...) {
     bctrl
     lfs f1, lbl_8036ADF0(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     lha r4, 0x12(r28)
     srawi r3, r3, 1
@@ -1545,7 +1545,7 @@ asm void fn_8018F0CC(...) {
     bl Prim2DEndStateSetup
     addi r3, r1, 0x10
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     b L8018F230
 L8018F210:
     lis r4, lbl_80279C40@ha
@@ -1560,7 +1560,7 @@ L8018F230:
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0x53
-    bl fn_8000E0E4
+    bl ResolveMessageText
     extsh r27, r30
     mr r6, r3
     addi r0, r27, 0x20
@@ -1572,7 +1572,7 @@ L8018F230:
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0x66
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r4, r29, 0x8
     addi r0, r27, 0x20
     mr r6, r3
@@ -1686,7 +1686,7 @@ L8018F3CC:
 L8018F3FC:
     mr r3, r29
     mr r4, r28
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     beq L8018F4CC
@@ -1767,7 +1767,7 @@ L8018F4EC:
 L8018F51C:
     mr r3, r29
     mr r4, r27
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     beq L8018F5EC
@@ -1915,7 +1915,7 @@ asm void fn_8018F6E8(...) {
     bctrl
     lfs f1, lbl_8036ADF0(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     lha r4, 0x12(r27)
     srawi r3, r3, 1
@@ -1945,7 +1945,7 @@ asm void fn_8018F6E8(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0xbe
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     mr r3, r29
     mr r4, r28
@@ -1955,7 +1955,7 @@ asm void fn_8018F6E8(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0xd1
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r30, r31, 0x8
     mr r6, r3
     mr r4, r28
@@ -2010,7 +2010,7 @@ L8018F894:
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0xed
-    bl fn_8000E0E4
+    bl ResolveMessageText
     extsh r26, r28
     mr r6, r3
     addi r0, r26, 0x20
@@ -2022,7 +2022,7 @@ L8018F894:
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0xd1
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r26, 0x20
     mr r6, r3
     extsh r3, r30
@@ -2111,7 +2111,7 @@ asm void fn_8018F9E4(...) {
     bctrl
     lfs f1, lbl_8036ADF0(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     lha r4, 0x12(r27)
     srawi r3, r3, 1
@@ -2141,7 +2141,7 @@ asm void fn_8018F9E4(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0xed
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
     mr r3, r29
     mr r4, r31
@@ -2151,7 +2151,7 @@ asm void fn_8018F9E4(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0xd1
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r30, r28, 0x8
     mr r6, r3
     mr r4, r31
@@ -2180,7 +2180,7 @@ asm void fn_8018F9E4(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0x53
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r31, 0x20
     mr r6, r3
     mr r3, r29
@@ -2191,7 +2191,7 @@ asm void fn_8018F9E4(...) {
     lis r3, lbl_80279C40@ha
     addi r3, r3, lbl_80279C40@l
     addi r3, r3, 0x66
-    bl fn_8000E0E4
+    bl ResolveMessageText
     addi r0, r31, 0x20
     mr r6, r3
     extsh r3, r30
@@ -2296,7 +2296,7 @@ L8018FC90:
 L8018FCC0:
     mr r3, r31
     mr r4, r27
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     beq L8018FD90
@@ -2378,7 +2378,7 @@ L8018FDB4:
 L8018FDE4:
     mr r3, r29
     mr r4, r26
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     beq L8018FEB4
@@ -2530,7 +2530,7 @@ L8018FFF8:
     extsh. r0, r4
     ble L80190008
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
 L80190008:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -2586,7 +2586,7 @@ L801900B8:
     extsh. r0, r4
     ble L801900C8
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
 L801900C8:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -2641,7 +2641,7 @@ L80190174:
     extsh. r0, r4
     ble L80190184
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
 L80190184:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -2696,7 +2696,7 @@ L80190230:
     extsh. r0, r4
     ble L80190240
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
 L80190240:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -3008,7 +3008,7 @@ L80190688:
     addi r3, r1, 0x3c
     addi r4, r1, 0x48
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r3, 0x3c(r30)
     lwz r3, 0x0(r3)
     lwz r3, 0x0(r3)
@@ -3031,7 +3031,7 @@ L80190688:
     stw r3, 0x54(r30)
     addi r3, r1, 0x30
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80279D50@ha
     addi r3, r1, 0x24
     addi r5, r4, lbl_80279D50@l
@@ -3045,7 +3045,7 @@ L80190688:
     bl fn_8005F4F4
     addi r3, r1, 0x24
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80279D50@ha
     addi r3, r1, 0x18
     addi r5, r4, lbl_80279D50@l
@@ -3059,7 +3059,7 @@ L80190688:
     bl fn_8005F554
     addi r3, r1, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80279D50@ha
     addi r3, r1, 0xc
     addi r5, r4, lbl_80279D50@l
@@ -3073,7 +3073,7 @@ L80190688:
     bl fn_8005F494
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r3, 0x40(r30)
     lwz r0, 0x0(r3)
     oris r0, r0, 0x4000
@@ -3087,7 +3087,7 @@ L80190688:
     stw r31, 0x3c(r30)
     addi r3, r1, 0x3c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
 L801907FC:
     lwz r0, 0xa4(r1)
     lwz r31, 0x9c(r1)
@@ -3133,7 +3133,7 @@ L80190888:
     extsh. r0, r31
     ble L80190898
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
 L80190898:
     lwz r0, 0x14(r1)
     mr r3, r30

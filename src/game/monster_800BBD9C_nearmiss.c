@@ -40,11 +40,11 @@ extern unsigned char lbl_80330708[];
 
 extern void* fn_80019DD0(void*);
 extern void fn_80105CEC(char*, int);
-extern int fn_80105BC0(void*, int);
+extern int HasSkill(void*, int);
 extern void fn_80105DAC(void*);
 extern int fn_8014D8DC(void*);
-extern void* fn_80037BD0(void*, int);
-extern void* fn_80037BBC(void*, int);
+extern void* GetItemSlotByIndex(void*, int);
+extern void* GetItemSlot(void*, int);
 extern signed char fn_80037CCC(void*);
 extern signed char fn_80037E00(void*);
 extern void fn_800C35C4(void*, void*);
@@ -88,7 +88,7 @@ unsigned char fn_800BBE1C(unsigned char arg0, void* arg1) {
         return 0;
     }
     q = fn_80019DD0(arg1);
-    return fn_80105BC0((char*)p + 0x1bc, *(unsigned char*)((char*)q + 0x18));
+    return HasSkill((char*)p + 0x1bc, *(unsigned char*)((char*)q + 0x18));
 }
 
 int fn_800BBE9C(unsigned char arg0) {
@@ -109,7 +109,7 @@ int fn_800BBF04(unsigned char arg0, int arg1) {
     if ((unsigned char)fn_8014D8DC(lbl_80330708) == 0) {
         return 0;
     }
-    q = fn_80037BD0(p, arg1);
+    q = GetItemSlotByIndex(p, arg1);
     if (*(unsigned int*)q == 0) {
         return 0;
     }
@@ -126,7 +126,7 @@ int fn_800BBFD0(unsigned char arg0) {
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        q = fn_80037BD0(p, i);
+        q = GetItemSlotByIndex(p, i);
         if (q != 0 && *(unsigned int*)q != 0) {
             fn_800C35C4(lbl_803200AC, q);
             fn_8001D580(q);
@@ -142,7 +142,7 @@ int fn_800BC0A4(unsigned char arg0, int arg1) {
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
-    q = fn_80037BD0(p, arg1);
+    q = GetItemSlotByIndex(p, arg1);
     if (*(unsigned int*)q == 0) {
         return 0;
     }
@@ -157,12 +157,12 @@ int fn_800BC11C(unsigned char arg0, int arg1) {
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        q = fn_80037BD0(p, i);
+        q = GetItemSlotByIndex(p, i);
         if (*(unsigned int*)q != 0 && ((unsigned char)((unsigned char*)q)[5] >> 6) & 1) {
             return 0;
         }
     }
-    q = fn_80037BD0(p, arg1);
+    q = GetItemSlotByIndex(p, arg1);
     if (*(unsigned int*)q == 0) {
         return 0;
     }
@@ -191,14 +191,14 @@ int fn_800BC29C(unsigned char arg0) {
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
-    if ((unsigned char)fn_80105BC0((char*)p + 0x1bc, 8) != 0) {
+    if ((unsigned char)HasSkill((char*)p + 0x1bc, 8) != 0) {
         return -1;
     }
     idx = fn_80037E00(p);
     if (idx < 0) {
         return -1;
     }
-    q = fn_80037BBC(p, idx);
+    q = GetItemSlot(p, idx);
     ((unsigned char*)q)[5] &= ~0x80;
     if (idx >= 0 && idx <= 3) {
         fn_80184C7C(p, 0, 4, 0);
@@ -246,7 +246,7 @@ unsigned char fn_800BC4FC(unsigned char arg0, int arg1) {
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
-    q = fn_80037BD0(p, arg1);
+    q = GetItemSlotByIndex(p, arg1);
     v = *(unsigned int*)q;
     if (v == 0) {
         return 0;
@@ -260,7 +260,7 @@ int fn_800BC588(unsigned char arg0, int arg1) {
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
-    q = fn_80037BD0(p, arg1);
+    q = GetItemSlotByIndex(p, arg1);
     return ((unsigned int)((unsigned char*)((unsigned char*)q)[5]) << 24) >> 31;
 }
 
@@ -290,7 +290,7 @@ int fn_800BC6E8(unsigned char arg0, int arg1, void* arg2) {
     if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
         return 0;
     }
-    q = fn_80037BD0(p, arg1);
+    q = GetItemSlotByIndex(p, arg1);
     fn_8001D780(q, arg2);
     return 1;
 }

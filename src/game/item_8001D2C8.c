@@ -1,6 +1,6 @@
 
-extern void fn_8000D354(...);
-extern void fn_8000E0E4(...);
+extern void FindNamedEntry(...);
+extern void ResolveMessageText(...);
 extern void fn_800C2ACC(...);
 extern void fn_800C2BA8(...);
 extern void fn_800C2C84(...);
@@ -49,11 +49,11 @@ asm void fn_8001D2C8(...) {
     bne L1D354
     lwz r31, 0x0(r31)
     lwz r3, 0x4(r31)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L1D34C
     lwz r3, 0x4(r31)
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L1D368
     L1D34C:
     lwz r3, 0x0(r31)
@@ -397,7 +397,7 @@ asm void fn_8001D780(...) {
     stw r30, 0x8(r1)
     mr r30, r3
     mr r3, r4
-    bl fn_8000D354
+    bl FindNamedEntry
     li r4, 0x0
     mr r31, r3
     stw r4, 0x0(r30)

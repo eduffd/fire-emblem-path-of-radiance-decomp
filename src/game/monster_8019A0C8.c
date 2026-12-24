@@ -1,7 +1,7 @@
 
 extern void fn_800056A0(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void fn_80018ADC(...);
 extern void fn_80023068(...);
@@ -58,7 +58,7 @@ extern void fn_8019B9F0(...);
 extern void fn_8019BF5C(...);
 extern void fn_8019D51C(...);
 extern void BuildAxisRotationMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_8020322C(...);
 
 extern unsigned char lbl_8027AA08[];
@@ -200,7 +200,7 @@ asm void fn_8019A1E0(...) {
     bl fn_800056A0
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L9a350
     L9a258:
     lbz r5, 0x0(r3)
@@ -415,7 +415,7 @@ asm void fn_8019A364(...) {
     addi r4, r1, 0x10
     addi r3, r1, 0x1c
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lha r0, 0x4a(r31)
     lis r4, 0x4330
     lha r5, 0x48(r31)
@@ -860,7 +860,7 @@ asm void fn_8019ABBC(...) {
     subi r0, r4, 0x4
     cmpw r5, r0
     blt L9abe0
-    bl fn_8000C188
+    bl ProcClearCallback
     L9abe0:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -1149,7 +1149,7 @@ asm void fn_8019ADD8(...) {
     addi r4, r1, 0x10
     addi r3, r1, 0x1c
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lha r0, 0x6a(r31)
     lis r3, 0x4330
     lha r5, 0x68(r31)
@@ -1333,7 +1333,7 @@ asm void fn_8019B29C(...) {
     beq L9b2e4
     L9b2dc:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L9b2e4:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1532,7 +1532,7 @@ asm void fn_8019B51C(...) {
     bl fn_800056A0
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L9b698
     L9b5b8:
     lbz r0, 0x0(r3)

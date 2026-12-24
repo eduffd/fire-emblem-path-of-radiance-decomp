@@ -4,7 +4,7 @@ extern void fn_8000B9A4(...);
 extern void DestroyProcInstances(...);
 extern void DestroyProcInstance(void *);
 extern void CreateProcChild(void *, void *);
-extern void fn_8000CAF0(void *, void *);
+extern void CreateProcInstance(void *, void *);
 
 extern unsigned char lbl_802A66D8[];
 extern unsigned char lbl_802ADAFC[];
@@ -170,7 +170,7 @@ asm void fn_8000AEB4(...) {
     lwz r3, 0x4(r3)
     srwi r0, r0, 16
     extsh r4, r0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r4, 0x4(r31)
     li r3, 0x1
     addi r0, r4, 0x8
@@ -189,7 +189,7 @@ int fn_8000AF04(void *p) {
 }
 
 int fn_8000AF4C(void *p) {
-    fn_8000CAF0(*(void **)((char *)*(char **)((char *)p + 4) + 4), p);
+    CreateProcInstance(*(void **)((char *)*(char **)((char *)p + 4) + 4), p);
     *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
     return 1;
 }
@@ -800,7 +800,7 @@ asm void fn_8000B850(...) {
     blr
 }
 
-unsigned char* fn_8000B908(unsigned char idx) {
+unsigned char* GetProcInstanceByIndex(unsigned char idx) {
     return lbl_802A66D8 + idx * 0x70;
 }
 
@@ -1046,7 +1046,7 @@ asm void fn_8000B9A4(...) {
     blr
 }
 
-asm void fn_8000BCA4(...) {
+asm void FindProcInstanceByName(...) {
     nofralloc
     lis r4, lbl_802A66D8@ha
     li r0, 0x80

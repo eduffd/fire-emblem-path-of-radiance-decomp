@@ -5,12 +5,12 @@ extern int fn_80049D84(void*);
 extern int fn_80049D08(void*);
 extern int fn_80049D30(void*);
 extern void* fn_800AA794(void);
-extern int fn_80105BC0(void*, int);
+extern int HasSkill(void*, int);
 extern void fn_8003BD58(void*);
 extern void* fn_800241C8(void*);
 extern void fn_801B79A0(void*, int, int, int);
-extern void* fn_8000BCA4(void*);
-extern void fn_8000C070(void*, int);
+extern void* FindProcInstanceByName(void*);
+extern void ProcJumpToLabel(void*, int);
 extern void fn_800A6A3C(void);
 extern void fn_800283C8(void*, void*);
 extern void fn_80027F98(void*, int);
@@ -89,7 +89,7 @@ int fn_800A1920(int arg0, void* arg1) {
     if (r == 0) {
         return 16;
     }
-    if ((unsigned char)fn_80105BC0((char*)r + 0x1bc, 8) == 0) {
+    if ((unsigned char)HasSkill((char*)r + 0x1bc, 8) == 0) {
         return 16;
     }
     fn_8003BD58(r);
@@ -105,11 +105,11 @@ char* fn_800A19B0(void) {
 int fn_800A19C0(void) {
     void* r;
     void* s;
-    r = fn_8000BCA4(&lbl_8026D8D8[0x531]);
+    r = FindProcInstanceByName(&lbl_8026D8D8[0x531]);
     if (r == 0) {
         return 16;
     }
-    fn_8000C070(r, 9);
+    ProcJumpToLabel(r, 9);
     fn_800A6A3C();
     s = fn_800AA794();
     fn_800283C8(&lbl_802EF4C8, s);

@@ -1,6 +1,6 @@
 
 extern void GXSetScissor(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009C20(...);
 extern void Prim2DSetTextureObject(...);
@@ -109,7 +109,7 @@ asm void fn_8013F3D0(...) {
     bl Prim2DSetAlphaScale
     mr r3, r31
     bl fn_8013FA10
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lwz r0, 0x64(r1)
@@ -205,7 +205,7 @@ asm void fn_8013F54C(...) {
     bl Prim2DSetAlphaScale
     mr r3, r31
     bl fn_8013FA10
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x58(r1), 0, 0
     lwz r0, 0x64(r1)

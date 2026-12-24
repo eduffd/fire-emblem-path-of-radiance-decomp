@@ -16,7 +16,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void MeasureTextWidth(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8007C378(...);
@@ -71,7 +71,7 @@ asm void fn_80120FE8(...) {
     lis r3, lbl_80290200@ha
     mr r4, r31
     addi r3, r3, lbl_80290200@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     mr r3, r28
     stw r28, 0x44(r31)

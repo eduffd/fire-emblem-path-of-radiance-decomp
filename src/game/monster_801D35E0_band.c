@@ -9,7 +9,7 @@ typedef struct {
     VTBL* vtbl;
 } S35E0;
 
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern S35E0* FindWorkValue(void*, int, int);
 extern void fn_80140210(void*, void*, int);
 extern void StartSoundEffect(void*, int);
@@ -25,7 +25,7 @@ void fn_801D35E0(void* arg0)
     unsigned char t;
 
     if ((lbl_80367110 & 3) != 0) {
-        fn_8000C188(arg0);
+        ProcClearCallback(arg0);
         return;
     }
     p = FindWorkValue(r31, 0x10, 0);
@@ -43,7 +43,7 @@ void fn_801D35E0(void* arg0)
         if (((*(int*)((char*)q + 8) ^ *(int*)((char*)q + 4)) & *(int*)((char*)q + 4)) & 0x300) {
             StartSoundEffect(lbl_8027E148 + 0xA9, 0x64);
             fn_80140210(r31, FindWorkValue(r31, 0x10, 0), 0);
-            fn_8000C188(r31);
+            ProcClearCallback(r31);
         }
     }
 }

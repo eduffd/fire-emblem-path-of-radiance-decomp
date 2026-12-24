@@ -1,7 +1,7 @@
 extern unsigned char fn_801E3620(void*);
 extern void* FindProcInstance(void*);
-extern void fn_8000C070(void*, int);
-extern void fn_8000E0E4(void*);
+extern void ProcJumpToLabel(void*, int);
+extern void ResolveMessageText(void*);
 extern void fn_80176888(void* arg0, void* arg1, float arg2, float arg3);
 
 extern unsigned char lbl_80331FB8[0x48];
@@ -79,12 +79,12 @@ int fn_8016ACA8(void* arg0, void* arg1, void* arg2) {
         bl FindProcInstance
         stw r31, 0x50(r3)
         li r4, 0xb
-        bl fn_8000C070
+        bl ProcJumpToLabel
         li r3, 0x4
     L_join:
     }
 }
 
 void fn_8016ADAC(void) {
-    fn_8000E0E4(&lbl_80277BC0[0x1e2]);
+    ResolveMessageText(&lbl_80277BC0[0x1e2]);
 }

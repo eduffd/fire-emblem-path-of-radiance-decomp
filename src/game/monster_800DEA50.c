@@ -1,6 +1,6 @@
 
-extern void fn_800C428C(...);
-extern void fn_800C9A60(...);
+extern void OperatorDelete(...);
+extern void DestroyString(...);
 extern void fn_800DE99C(...);
 extern void fn_800DEE90(...);
 extern void fn_800DEE94(...);
@@ -80,7 +80,7 @@ asm void fn_800DEA50(...) {
     mr r3, r31
     bl fn_800DEEBC
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     Ldeb50:
     lwz r27, 0x4(r29)
     cmplwi r27, 0x0
@@ -143,7 +143,7 @@ asm void fn_800DEA50(...) {
     mr r3, r31
     bl fn_800DEEBC
     mr r3, r27
-    bl fn_800C428C
+    bl OperatorDelete
     Ldec30:
     mr r3, r31
     bl fn_800DEE94
@@ -151,12 +151,12 @@ asm void fn_800DEA50(...) {
     beq Ldec4c
     addi r3, r29, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     Ldec4c:
     addi r3, r31, 0x4
     bl fn_800DEE90
     mr r3, r29
-    bl fn_800C428C
+    bl OperatorDelete
     Ldec5c:
     lwz r27, 0x4(r30)
     cmplwi r27, 0x0
@@ -222,7 +222,7 @@ asm void fn_800DEA50(...) {
     mr r3, r31
     bl fn_800DEEBC
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     Lded48:
     lwz r28, 0x4(r27)
     cmplwi r28, 0x0
@@ -285,7 +285,7 @@ asm void fn_800DEA50(...) {
     mr r3, r31
     bl fn_800DEEBC
     mr r3, r28
-    bl fn_800C428C
+    bl OperatorDelete
     Ldee28:
     mr r3, r31
     bl fn_800DEE94
@@ -293,12 +293,12 @@ asm void fn_800DEA50(...) {
     beq Ldee44
     addi r3, r27, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     Ldee44:
     addi r3, r31, 0x4
     bl fn_800DEE90
     mr r3, r27
-    bl fn_800C428C
+    bl OperatorDelete
     Ldee54:
     addic. r0, r30, 0xc
     beq Ldee74
@@ -307,10 +307,10 @@ asm void fn_800DEA50(...) {
     lwz r3, 0x14(r30)
     cmplwi r3, 0x0
     beq Ldee74
-    bl fn_800C428C
+    bl OperatorDelete
     Ldee74:
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     lmw r27, 0xc(r1)
     lwz r0, 0x24(r1)
     mtlr r0

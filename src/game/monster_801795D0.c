@@ -2,12 +2,12 @@
 extern void fn_8000A430(...);
 extern void fn_8000C5B8(...);
 extern void CreateProcChild(...);
-extern void fn_8001CB64(...);
-extern void fn_80037BD0(...);
+extern void GetItemFlags(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80093088(...);
 extern void fn_800C3D48(...);
 extern void HeapAlloc(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8013F1A0(...);
 extern void fn_80142060(...);
 extern void fn_80143B24(...);
@@ -46,7 +46,7 @@ asm void fn_801795D0(...) {
     lwz r26, lbl_802EF4C8@l(r4)
     li r4, 0x8
     addi r3, r26, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L7966C
     li r28, 0x0
@@ -56,11 +56,11 @@ asm void fn_801795D0(...) {
     L79614:
     mr r3, r26
     extsb r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L79658
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     lwz r3, 0x4(r3)
     and r0, r0, r30

@@ -4,11 +4,11 @@ extern void fn_8000A420(...);
 extern void fn_8000A430(...);
 extern void fn_8000BD98(...);
 extern void fn_8000C060(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000E0E4(...);
+extern void CreateProcInstance(...);
+extern void ResolveMessageText(...);
 extern void fn_80015648(...);
 extern void fn_80015680(...);
 extern void fn_80016BDC(...);
@@ -17,7 +17,7 @@ extern void fn_80018AF4(...);
 extern void fn_80018B04(...);
 extern void fn_80018B18(...);
 extern void fn_8002297C(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8002833C(...);
 extern void fn_8002F62C(...);
 extern void fn_8002F658(...);
@@ -157,11 +157,11 @@ asm void fn_801181F8(...) {
     b L1823c
     L18228:
     li r4, 0x12
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L1823c
     L18234:
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L1823c:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -179,13 +179,13 @@ asm void fn_8011824C(...) {
     mr r31, r3
     addi r3, r4, lbl_80274508@l
     addi r3, r3, 0x162
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_8013BFFC
     li r0, 0x1
     mr r4, r31
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -213,12 +213,12 @@ asm void fn_8011829C(...) {
     L182d8:
     mr r3, r31
     li r4, 0x13
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L182f4
     L182e8:
     lbz r4, 0x48(r31)
     mr r3, r31
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L182f4:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -239,13 +239,13 @@ asm void fn_80118308(...) {
     lis r3, lbl_80274508@ha
     addi r3, r3, lbl_80274508@l
     addi r3, r3, 0x17c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     bl fn_8013BFFC
     li r0, 0x1
     mr r4, r31
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     mr r3, r31
     li r4, -0x1000
     li r5, 0x0
@@ -274,7 +274,7 @@ asm void fn_80118388(...) {
     bl fn_8013FEC0
     bl fn_800A8400
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -313,7 +313,7 @@ asm void fn_80118404(...) {
     bl fn_8013FEC0
     bl fn_800A8400
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -348,7 +348,7 @@ asm void fn_80118470(...) {
     bl fn_8013FEC0
     bl fn_800A8400
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -478,7 +478,7 @@ asm void fn_801184DC(...) {
     lwz r3, 0x44(r30)
     bl fn_8000A420
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -712,7 +712,7 @@ asm void fn_801186E4(...) {
     mr r3, r30
     stb r0, 0x48(r30)
     li r4, 0x11
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L18b60
     L189b4:
     rlwinm. r0, r3, 0, 23, 23
@@ -818,7 +818,7 @@ asm void fn_801186E4(...) {
     bl StartSoundEffect
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L18b60
     L18b38:
     rlwinm. r0, r3, 0, 19, 19
@@ -831,7 +831,7 @@ asm void fn_801186E4(...) {
     mr r3, r30
     stb r0, 0x48(r30)
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L18b60:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -865,7 +865,7 @@ asm void fn_80118B7C(...) {
     bl fn_8000C060
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     mr r3, r30
     li r4, 0x40
     li r5, 0x0
@@ -1232,7 +1232,7 @@ asm void fn_80118C84(...) {
     mr r3, r30
     stb r0, 0x48(r30)
     li r4, 0x11
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L19694
     L190ec:
     rlwinm. r0, r3, 0, 23, 23
@@ -1413,7 +1413,7 @@ asm void fn_80118C84(...) {
     lis r3, lbl_8028F7B8@ha
     li r4, 0x4
     addi r3, r3, lbl_8028F7B8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L19364:
     stw r18, 0x30(r3)
     stb r26, 0x58(r3)
@@ -1432,7 +1432,7 @@ asm void fn_80118C84(...) {
     lis r3, lbl_8028F7B8@ha
     li r4, 0x4
     addi r3, r3, lbl_8028F7B8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L193a4:
     stw r31, 0x30(r3)
     stb r28, 0x58(r3)
@@ -1444,7 +1444,7 @@ asm void fn_80118C84(...) {
     addi r3, r3, 0x2ad
     bl StartSoundEffect
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b L19694
     L193d0:
     rlwinm. r0, r3, 0, 22, 22
@@ -1591,7 +1591,7 @@ asm void fn_80118C84(...) {
     bl fn_8014CBD8
     mr r3, r30
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L19694
     L195e4:
     rlwinm. r0, r3, 0, 27, 27
@@ -1628,7 +1628,7 @@ asm void fn_80118C84(...) {
     bl fn_8014CBD8
     mr r3, r30
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L19694
     L1966c:
     rlwinm. r0, r3, 0, 19, 19
@@ -1641,7 +1641,7 @@ asm void fn_80118C84(...) {
     mr r3, r30
     stb r0, 0x48(r30)
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L19694:
     lmw r18, 0x18(r1)
     lwz r0, 0x54(r1)
@@ -1667,7 +1667,7 @@ asm void fn_801196A8(...) {
     bl fn_8000C060
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     mr r3, r30
     li r4, 0x40
     li r5, 0x0
@@ -2064,7 +2064,7 @@ asm void fn_80119884(...) {
     mr r3, r27
     stb r0, 0x48(r27)
     li r4, 0x11
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L1a0b8
     L19c64:
     rlwinm. r0, r3, 0, 23, 23
@@ -2225,7 +2225,7 @@ asm void fn_80119884(...) {
     li r4, 0x6
     stb r30, 0xd(r5)
     stb r29, 0xe(r5)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80274508@ha
     li r4, 0x64
     addi r3, r3, lbl_80274508@l
@@ -2364,7 +2364,7 @@ asm void fn_80119884(...) {
     bl StartSoundEffect
     mr r3, r27
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L1a0b8
     L1a090:
     rlwinm. r0, r3, 0, 19, 19
@@ -2377,7 +2377,7 @@ asm void fn_80119884(...) {
     mr r3, r27
     stb r0, 0x48(r27)
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L1a0b8:
     lmw r23, 0x1c(r1)
     lwz r0, 0x44(r1)
@@ -2410,7 +2410,7 @@ asm void fn_8011A0CC(...) {
     bl fn_8000C060
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     mr r3, r30
     li r4, 0x40
     li r5, 0x0
@@ -2797,7 +2797,7 @@ asm void fn_8011A4E4(...) {
     stb r0, 0x8(r5)
     la r3, lbl_80367A40
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -2995,7 +2995,7 @@ asm void fn_8011A7FC(...) {
     lis r3, lbl_8028F790@ha
     mr r4, r30
     addi r3, r3, lbl_8028F790@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr. r31, r3
     beq L1a94c
     lis r3, lbl_802EF4E0@ha
@@ -3152,7 +3152,7 @@ asm void fn_8011AB38(...) {
     bl fn_8003FCCC
     stw r3, 0x40(r31)
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L1ab84:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

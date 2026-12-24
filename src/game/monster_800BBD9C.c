@@ -5,8 +5,8 @@ extern void fn_80019E04(...);
 extern void fn_8001CA2C(...);
 extern void fn_8001D580(...);
 extern void fn_8001D780(...);
-extern void fn_80037BBC(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlot(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80037CCC(...);
 extern void fn_80037E00(...);
 extern void fn_8003C56C(...);
@@ -25,7 +25,7 @@ extern void fn_800949A4(...);
 extern void fn_80094A54(...);
 extern void fn_80094CDC(...);
 extern void fn_800C35C4(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80105CEC(...);
 extern void fn_80105DAC(...);
 extern void fn_8014D8DC(...);
@@ -107,7 +107,7 @@ asm void fn_800BBE1C(...) {
     mr r4, r3
     addi r3, r31, 0x1bc
     lbz r4, 0x18(r4)
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     LBbe88:
     lwz r0, 0x14(r1)
@@ -190,7 +190,7 @@ asm void fn_800BBF04(...) {
     LBbf78:
     mr r3, r31
     mr r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     bne LBbf98
@@ -249,7 +249,7 @@ asm void fn_800BBFD0(...) {
     LBc038:
     mr r3, r30
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr. r29, r3
     beq LBc06c
     lwz r0, 0x0(r29)
@@ -303,7 +303,7 @@ asm void fn_800BC0A4(...) {
     li r3, 0x0
     b LBc10c
     LBc0f0:
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     bne LBc108
@@ -351,7 +351,7 @@ asm void fn_800BC11C(...) {
     LBc17c:
     mr r3, r31
     mr r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq LBc1a8
@@ -366,7 +366,7 @@ asm void fn_800BC11C(...) {
     blt LBc17c
     mr r3, r31
     mr r4, r29
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     bne LBc1d4
@@ -465,7 +465,7 @@ asm void fn_800BC29C(...) {
     LBc2f0:
     addi r3, r31, 0x1bc
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LBc30c
     li r3, -0x1
@@ -480,7 +480,7 @@ asm void fn_800BC29C(...) {
     LBc324:
     mr r3, r31
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r0, 0x5(r3)
     li r4, 0x0
     rlwimi r0, r4, 7, 24, 24
@@ -656,7 +656,7 @@ asm void fn_800BC4FC(...) {
     b LBc574
     LBc54c:
     mr r3, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     beq LBc570
@@ -699,7 +699,7 @@ asm void fn_800BC588(...) {
     li r3, 0x0
     b LBc5ec
     LBc5d4:
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lbz r0, 0x5(r3)
     extrwi r3, r0, 1, 24
     neg r0, r3
@@ -816,7 +816,7 @@ asm void fn_800BC6E8(...) {
     li r3, 0x0
     b LBc74c
     LBc73c:
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r4, r31
     bl fn_8001D780
     li r3, 0x1

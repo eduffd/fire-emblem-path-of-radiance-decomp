@@ -1,9 +1,9 @@
 /* Three-function band of game/monster_80185564.s: .text 0x80185564-0x80185674. */
 
 extern void fn_8004E9D8(void*, int);
-extern void fn_8000A388(void*, void*, void*);
+extern void ForEachProcInstanceByDescriptor(void*, void*, void*);
 extern void* fn_8000CA64(void*, void*);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern int fn_8004BF80(void*);
 extern void* fn_80053C30(char*, void*);
 extern void fn_800536B0(void*, float, float, float);
@@ -12,7 +12,7 @@ extern void fn_80147578(void*, int, float, float, float);
 extern void fn_800056CC(char*, void*);
 extern void* fn_80185BD4(void*);
 extern void fn_80185B94();
-extern void fn_80185078();
+extern void DestroyMatchingProcInstance();
 extern char lbl_80278E24[];
 extern char lbl_80295AE8[];
 extern float lbl_8036ACFC;
@@ -46,7 +46,7 @@ void fn_80185564(void* arg0) {
     p = *(void**)((char*)arg0 + 0x30);
     q = 0x10 / n;
     c.m = p;
-    fn_8000A388(lbl_80295AE8, fn_80185078, &c);
+    ForEachProcInstanceByDescriptor(lbl_80295AE8, DestroyMatchingProcInstance, &c);
     h = fn_8000CA64(lbl_80295AE8, arg0);
     *(void**)((char*)h + 0x30) = p;
     *(int*)((char*)h + 0x3C) = q;

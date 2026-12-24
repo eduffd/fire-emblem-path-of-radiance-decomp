@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_8001D2A4(...);
 extern void fn_80094A54(...);
 extern void fn_800C3AB0(...);
@@ -7,7 +7,7 @@ extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_801402A0(...);
 extern void fn_8014D268(...);
 extern void fn_8014D8DC(...);
@@ -61,7 +61,7 @@ asm void fn_80191590(...) {
     addi r5, r1, 0x14
     li r6, 0x0
     sth r7, 0x16(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     cmplwi r27, 0x0
     beq L91660
     lha r7, 0xc(r27)
@@ -72,7 +72,7 @@ asm void fn_80191590(...) {
     addi r5, r1, 0x10
     li r6, 0x0
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     L91660:
     cmplwi r26, 0x0
     beq L9168C
@@ -84,7 +84,7 @@ asm void fn_80191590(...) {
     addi r5, r1, 0xc
     li r6, 0x0
     sth r7, 0xe(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     L9168C:
     lwz r3, 0x54(r30)
     cmplwi r3, 0x0
@@ -114,7 +114,7 @@ asm void fn_80191590(...) {
     addi r5, r1, 0x8
     li r6, 0x0
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     L916F8:
     lwz r3, 0x58(r30)
     cmplwi r3, 0x0
@@ -152,7 +152,7 @@ asm void fn_80191590(...) {
     L91774:
     mr r3, r30
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lmw r26, 0x18(r1)
     lwz r0, 0x34(r1)
     mtlr r0
@@ -267,7 +267,7 @@ asm void fn_80191794(...) {
     L91910:
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L9191C:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)

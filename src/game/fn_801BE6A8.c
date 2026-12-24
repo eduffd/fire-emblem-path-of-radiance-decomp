@@ -1,4 +1,4 @@
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern void* CreateProcChild(void*, int);
 extern void fn_801403F0(void);
 
@@ -27,6 +27,6 @@ void* fn_801BE6A8(int arg0) {
         *(int*)((char*)v + 0x6C) = 0;
         lbl_80368274 = 0x80;
     }
-    fn_8000C070(v, 0xb);
+    ProcJumpToLabel(v, 0xb);
     return v;
 }

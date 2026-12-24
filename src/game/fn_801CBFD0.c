@@ -9,16 +9,16 @@
    short locals, all locals) - see the DECISIONS park row. */
 
 extern void fn_801CC030(void* arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 void* fn_801CBFD0(void* arg0, short arg1) {
     if (arg0 != 0) {
         fn_801CC030(arg0);
         if (*(void**)((char*)arg0 + 8) != 0) {
-            fn_800C428C(*(void**)((char*)arg0 + 8));
+            OperatorDelete(*(void**)((char*)arg0 + 8));
         }
         if (arg1 > 0) {
-            fn_800C428C(arg0);
+            OperatorDelete(arg0);
         }
     }
     return arg0;

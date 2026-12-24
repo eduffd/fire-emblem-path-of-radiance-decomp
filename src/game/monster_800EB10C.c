@@ -1,7 +1,7 @@
 
 typedef int s32;
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_800EB80C(...);
 extern s32 CARDOpen(s32 chan, const char* fileName, void* fileInfo);
 extern s32 CARDClose(void* fileInfo);
@@ -25,7 +25,7 @@ asm void fn_800EB10C(...) {
     cmpwi r0, 0x0
     bge LB160
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80320C20@ha
     li r0, 0x0
     addi r3, r3, lbl_80320C20@l

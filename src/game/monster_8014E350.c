@@ -9,7 +9,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern unsigned char lbl_80277238[];
 extern unsigned char lbl_80330C80[];
 extern int lbl_80367B70;
@@ -155,7 +155,7 @@ asm void fn_8014E568(...) {
     L4E754:
     lis r4, lbl_80330C80@ha
     addi r27, r4, lbl_80330C80@l
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lis r4, lbl_80330C80@ha
     addi r4, r4, lbl_80330C80@l
     addi r4, r4, 0x46

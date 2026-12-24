@@ -10,15 +10,15 @@ extern void fn_80009EB0(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000CA64(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_8000CD60(...);
-extern void fn_8000D354(...);
-extern void fn_80024398(...);
+extern void FindNamedEntry(...);
+extern void BuildMenuItems(...);
 extern void fn_8007A524(...);
 extern void fn_8007B4D8(...);
 extern void fn_8007BD30(...);
@@ -232,7 +232,7 @@ asm void fn_800793EC(...) {
     mr r30, r4
     stw r29, 0x14(r1)
     mr r29, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L7941c
     b L7942c
@@ -240,7 +240,7 @@ asm void fn_800793EC(...) {
     lis r3, lbl_8026C640@ha
     addi r3, r3, lbl_8026C640@l
     addi r3, r3, 0xef
-    bl fn_8000D354
+    bl FindNamedEntry
     L7942c:
     lhz r31, 0x1a(r3)
     addis r0, r31, 0x0
@@ -373,7 +373,7 @@ asm void fn_8007947C(...) {
     stwx r0, r30, r29
     L79610:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L79618:
     lwz r0, 0x134(r1)
     lwz r31, 0x12c(r1)
@@ -468,12 +468,12 @@ asm void fn_80079634(...) {
     lis r3, lbl_80288AD8@ha
     li r4, 0x3
     addi r3, r3, lbl_80288AD8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lis r4, lbl_8026C640@ha
     mr r29, r3
     addi r4, r4, lbl_8026C640@l
     addi r3, r4, 0x105
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq L79774
     b L79784
@@ -481,7 +481,7 @@ asm void fn_80079634(...) {
     lis r3, lbl_8026C640@ha
     addi r3, r3, lbl_8026C640@l
     addi r3, r3, 0xef
-    bl fn_8000D354
+    bl FindNamedEntry
     L79784:
     stw r3, 0x34(r29)
     li r3, 0x0
@@ -608,14 +608,14 @@ asm void fn_8007982C(...) {
     li r4, 0x3
     lbz r31, 0x40(r3)
     mr r3, r0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r31, 0x60(r3)
     li r0, 0x8
     mr r4, r30
     li r5, 0x0
     stw r0, 0x64(r3)
     la r3, lbl_803674B0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -768,7 +768,7 @@ asm void fn_80079974(...) {
     li r4, 0x3
     lbz r30, 0x40(r3)
     mr r3, r0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     stw r30, 0x60(r3)
     li r0, 0x8
     stw r0, 0x64(r3)
@@ -902,7 +902,7 @@ asm void fn_80079CD8(...) {
     b L79dc4
     L79d3c:
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r0, 0x1
     sth r0, 0x36(r30)
     bl fn_8000CD60

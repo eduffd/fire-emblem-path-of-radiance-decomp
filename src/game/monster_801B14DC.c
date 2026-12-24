@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8001C284(...);
 extern void fn_8001D2A4(...);
 extern void HeapAlloc(...);
@@ -8,7 +8,7 @@ extern void fn_8011D79C(...);
 extern void fn_80133FBC(...);
 extern void fn_8013893C(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
 extern void fn_80140210(...);
@@ -225,7 +225,7 @@ asm void fn_801B14DC(...) {
     LB17B8:
     mr r3, r29
     li r4, 0x1d
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LB1A5C
     LB17C8:
     lis r3, lbl_8027BD18@ha
@@ -234,7 +234,7 @@ asm void fn_801B14DC(...) {
     addi r3, r3, 0x37e
     bl StartSoundEffect
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b LB1A5C
     LB17E8:
     rlwinm. r0, r31, 0, 19, 19
@@ -402,7 +402,7 @@ asm void fn_801B14DC(...) {
     LB1A50:
     mr r3, r29
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LB1A5C:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -444,7 +444,7 @@ asm void fn_801B1A7C(...) {
     LB1ADC:
     mr r3, r30
     mr r4, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r3, 0x6c(r30)
     lwz r3, 0x14(r3)
     bl fn_8011D79C

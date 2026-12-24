@@ -2,8 +2,8 @@
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
-extern void fn_800102BC(...);
+extern void GetProcInstanceByIndex(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 
@@ -23,7 +23,7 @@ asm void fn_8006F398(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lbz r0, 0x62(r31)
     lha r4, 0x30(r3)
     extsb r0, r0
@@ -31,7 +31,7 @@ asm void fn_8006F398(...) {
     subi r0, r4, 0x10
     lbz r3, 0x40(r3)
     extsh r28, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r27, 0x32(r3)
     mr r3, r30
     lwz r12, 0x4(r30)
@@ -41,7 +41,7 @@ asm void fn_8006F398(...) {
     lfs f1, lbl_803692E0(r0)
     extsh r29, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r0, 0x3a(r31)
     subf r3, r3, r29
     srawi r3, r3, 1
@@ -87,7 +87,7 @@ asm void fn_8006F398(...) {
     lfs f1, lbl_803692E0(r0)
     addi r0, r4, 0x40
     extsh r27, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r28, r3
     bl Prim2DBeginStateSetup
     lfs f1, lbl_803692F4(r0)

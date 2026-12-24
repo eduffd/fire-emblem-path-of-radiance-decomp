@@ -2,8 +2,8 @@
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
-extern void fn_800102BC(...);
+extern void ResolveMessageText(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008C1D8(...);
 extern void fn_800919D8(...);
@@ -90,7 +90,7 @@ asm void fn_80183434(...) {
     fctiwz f0, f0
     stfd f0, 0x10(r1)
     lwz r29, 0x14(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r31, 0x3a(r30)
     add r0, r0, r3
@@ -134,13 +134,13 @@ asm void fn_80183584(...) {
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0x129
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L835C0
     L835B0:
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0x12f
-    bl fn_8000E0E4
+    bl ResolveMessageText
     L835C0:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -159,13 +159,13 @@ asm void fn_801835D0(...) {
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0x135
-    bl fn_8000E0E4
+    bl ResolveMessageText
     b L8360C
     L835FC:
     lis r3, lbl_80278BB8@ha
     addi r3, r3, lbl_80278BB8@l
     addi r3, r3, 0x13b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     L8360C:
     lwz r0, 0x14(r1)
     mtlr r0

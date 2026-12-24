@@ -8,7 +8,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void GetStringData(...);
 extern void GetPaletteColor(...);
@@ -109,7 +109,7 @@ asm void fn_801656E4(...) {
     subf r0, r4, r0
     lfs f1, lbl_8036A8B8(r0)
     extsh r28, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r3, r3, r28
     extsh r0, r29
     add r0, r0, r3

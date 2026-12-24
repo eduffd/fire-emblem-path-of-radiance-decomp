@@ -12,11 +12,11 @@ extern void fn_8019CA24(void*, int);
 extern void fn_8019CA6C(void*, int);
 extern void fn_8019C994(void*, int);
 extern void fn_8019C9DC(void*, int);
-extern char fn_8003B2D0(void);
+extern char CalculateMaxHp(void);
 extern void* FindProcInstance(void*);
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern void DestroyProcInstances(void*);
-extern void fn_8000CAF0(void*, int);
+extern void CreateProcInstance(void*, int);
 
 typedef struct MenuBits {
     unsigned char mode:3;
@@ -59,7 +59,7 @@ int fn_800A6868(void* arg0) {
 
 int fn_800A68D8(void* arg0) {
     char c = *(char*)((char*)arg0 + 0x1a8);
-    return c < fn_8003B2D0();
+    return c < CalculateMaxHp();
 }
 
 int fn_800A6920(void* arg0) {
@@ -72,7 +72,7 @@ int fn_800A6920(void* arg0) {
 
 int fn_800A6990(void* arg0) {
     char c = *(char*)((char*)arg0 + 0x1a8);
-    return c < fn_8003B2D0();
+    return c < CalculateMaxHp();
 }
 
 int fn_800A69D8(int* arg0, int* arg1) {
@@ -88,28 +88,28 @@ int fn_800A69D8(int* arg0, int* arg1) {
 void fn_800A6A3C(void) {
     void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
-        fn_8000C070(s, 7);
+        ProcJumpToLabel(s, 7);
     }
 }
 
 void fn_800A6A74(void) {
     void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
-        fn_8000C070(s, 6);
+        ProcJumpToLabel(s, 6);
     }
 }
 
 void fn_800A6AAC(void) {
     void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
-        fn_8000C070(s, 5);
+        ProcJumpToLabel(s, 5);
     }
 }
 
 void fn_800A6AE4(void) {
     void* s = FindProcInstance(lbl_8028C750);
     if (s != 0) {
-        fn_8000C070(s, 4);
+        ProcJumpToLabel(s, 4);
     }
 }
 

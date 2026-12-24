@@ -1,7 +1,7 @@
 
 extern void CARDProbeEx(...);
-extern void fn_8000C070(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ResolveMessageText(...);
 extern void fn_800EB74C(...);
 extern void fn_800EB774(...);
 
@@ -19,7 +19,7 @@ asm void fn_80072F28(...) {
     mr r31, r3
     addi r3, r4, lbl_8026BE40@l
     addi r3, r3, 0x13b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     stw r3, 0x34(r31)
     lwz r3, lbl_80367240(r0)
     lwz r4, 0x4(r3)
@@ -34,7 +34,7 @@ asm void fn_80072F28(...) {
     mr r3, r31
     sth r0, 0x2(r4)
     li r4, 0x9
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73028
     L72F8C:
     bl fn_800EB74C
@@ -70,17 +70,17 @@ asm void fn_80072F28(...) {
     L72FFC:
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73028
     L7300C:
     mr r3, r31
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73028
     L7301C:
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L73028:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -131,47 +131,47 @@ asm void fn_8007303C(...) {
     L730C4:
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L730D4:
     mr r3, r31
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L730E4:
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L730F4:
     mr r3, r31
     li r4, 0x4
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L73104:
     mr r3, r31
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L73114:
     mr r3, r31
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L73124:
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L73134:
     mr r3, r31
     li r4, 0x8
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L73150
     L73144:
     mr r3, r31
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L73150:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

@@ -6,7 +6,7 @@ extern void GXSetScissor(...);
 extern void GXSetViewport(...);
 extern void fn_800661A8(...);
 extern void fn_8006DA64(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80201FC4(...);
 extern void fn_80201FF0(...);
 extern void fn_802026E4(...);
@@ -938,7 +938,7 @@ asm void fn_8006826C(...) {
     stw r29, 0xb4(r1)
     mr r29, r3
     li r3, 0x190
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r30, r3
     li r4, 0x2
     stw r30, lbl_803672F8(r0)
@@ -1063,7 +1063,7 @@ asm void fn_8006826C(...) {
     addi r4, r4, lbl_8026B768@l
     li r5, 0x0
     addi r4, r4, 0x88
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x114(r30)
     cmplwi r30, 0x0
     mr r3, r30

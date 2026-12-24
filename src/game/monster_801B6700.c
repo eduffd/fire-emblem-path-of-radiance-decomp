@@ -11,8 +11,8 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DLoadTexture(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void RegisterScriptCommand(...);
 extern void fn_800152F8(...);
 extern void fn_80028640(...);
@@ -91,7 +91,7 @@ asm void fn_801B6700(...) {
     cmplwi r0, 0x8
     bne LB6770
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LB6770:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -251,7 +251,7 @@ asm void fn_801B67D0(...) {
     bne LB6994
     mr r3, r30
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LB69dc
     LB6994:
     lha r3, 0x48(r30)

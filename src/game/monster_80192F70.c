@@ -1,8 +1,8 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8000D8BC(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80019E04(...);
 extern void fn_8001D2A4(...);
 extern void fn_80091DE0(...);
@@ -12,10 +12,10 @@ extern void SetString(...);
 extern void fn_8011D79C(...);
 extern void fn_8011D908(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_8014027C(...);
 extern void fn_80142060(...);
 extern void fn_80143570(...);
@@ -187,7 +187,7 @@ asm void fn_80192F70(...) {
     L93170:
     mr r3, r28
     li r4, 0xb
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L93330
     L93180:
     lis r3, lbl_80279DF0@ha
@@ -216,7 +216,7 @@ asm void fn_80192F70(...) {
     lwz r3, 0x10(r3)
     bl fn_8011D79C
     mr r3, r28
-    bl fn_8000C188
+    bl ProcClearCallback
     b L93330
     L931F0:
     rlwinm. r0, r27, 0, 20, 20
@@ -292,10 +292,10 @@ asm void fn_80192F70(...) {
     li r6, 0x0
     sth r0, 0x8(r1)
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     mr r3, r28
     li r4, 0x11
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80279DF0@ha
     li r4, 0x64
     addi r3, r3, lbl_80279DF0@l
@@ -424,7 +424,7 @@ asm void fn_80193344(...) {
     L934F0:
     mr r3, r29
     mr r4, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r6, 0x68(r29)
     mr r3, r29
     li r4, -0x1000
@@ -644,7 +644,7 @@ asm void fn_80193668(...) {
     mr r28, r3
     addi r4, r1, 0x8
     li r3, 0x4
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r29, 0x1
     L93830:
     clrlwi. r3, r29, 24

@@ -13,8 +13,8 @@ extern int OSSuspendThread(void* thread);
 extern int OSResumeThread(void* thread);
 extern void VIWaitForRetrace(void);
 
-extern void* fn_8000D354(char* str);
-extern char* fn_8000E0E4(char* str);
+extern void* FindNamedEntry(char* str);
+extern char* ResolveMessageText(char* str);
 extern void fn_80146F0C(void);
 extern void fn_80146D44(void);
 extern unsigned char fn_8014D8BC(void* arg);
@@ -51,8 +51,8 @@ void* fn_80014EDC(int arg) {
 
     table = (Ent*)lbl_80367210;
     node = table[(arg & 0xFF) + 1].field00;
-    if (fn_8000D354((char*)node) != 0) {
-        node = (List*)fn_8000E0E4((char*)node);
+    if (FindNamedEntry((char*)node) != 0) {
+        node = (List*)ResolveMessageText((char*)node);
     }
     return node;
 }
@@ -87,15 +87,15 @@ char* fn_80014FF8(unsigned char* arg) {
 
     switch (arg[0]) {
     case 0:
-        return fn_8000E0E4(sel != 0 ? lbl_80268018 + 0x1d : lbl_80268018 + 0x22);
+        return ResolveMessageText(sel != 0 ? lbl_80268018 + 0x1d : lbl_80268018 + 0x22);
     case 1:
-        return fn_8000E0E4(sel != 0 ? lbl_80268018 + 0x28 : lbl_80268018 + 0x2e);
+        return ResolveMessageText(sel != 0 ? lbl_80268018 + 0x28 : lbl_80268018 + 0x2e);
     case 2:
-        return fn_8000E0E4(sel != 0 ? lbl_80268018 + 0x34 : lbl_80268018 + 0x3a);
+        return ResolveMessageText(sel != 0 ? lbl_80268018 + 0x34 : lbl_80268018 + 0x3a);
     case 3:
-        return fn_8000E0E4(sel != 0 ? lbl_80268018 + 0x40 : lbl_80268018 + 0x46);
+        return ResolveMessageText(sel != 0 ? lbl_80268018 + 0x40 : lbl_80268018 + 0x46);
     case 4:
-        return fn_8000E0E4(sel != 0 ? lbl_80268018 + 0x4c : lbl_80268018 + 0x52);
+        return ResolveMessageText(sel != 0 ? lbl_80268018 + 0x4c : lbl_80268018 + 0x52);
     default:
         return lbl_80268018 + 0x1d;
     }

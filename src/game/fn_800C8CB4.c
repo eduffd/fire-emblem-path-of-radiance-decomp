@@ -1,7 +1,7 @@
 extern unsigned int strlen(const char* arg0);
 extern void SetString(void* arg0, void* arg1, int arg2);
 extern void fn_800C9B6C(void* arg0, void* arg1);
-extern void fn_800C9A60(void* arg0, short arg1);
+extern void DestroyString(void* arg0, short arg1);
 
 void fn_800C8CB4(void* arg0, void* arg1) {
     struct { int f0; int f1; int f2; } buf;
@@ -21,5 +21,5 @@ void fn_800C8CB4(void* arg0, void* arg1) {
     }
     SetString(&buf, name, strlen(name));
     fn_800C9B6C(arg0, &buf);
-    fn_800C9A60(&buf, -1);
+    DestroyString(&buf, -1);
 }

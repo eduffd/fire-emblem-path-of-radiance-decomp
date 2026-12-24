@@ -6,7 +6,7 @@ extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void fn_8001CDE4(...);
-extern void fn_80024214(...);
+extern void MenuItemDrawLabel(...);
 extern void fn_80092ADC(...);
 extern void fn_800AA794(...);
 extern void sprintf(...);
@@ -42,7 +42,7 @@ asm void fn_8009F980(...) {
     mr r3, r28
     mr r4, r29
     mr r5, r30
-    bl fn_80024214
+    bl MenuItemDrawLabel
     li r3, 0x5
     bl Prim2DAddPrimitive
     lha r4, 0x30(r30)

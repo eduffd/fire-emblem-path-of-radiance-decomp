@@ -11,10 +11,10 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
-extern void fn_800102BC(...);
+extern void ResolveMessageText(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_80136F2C(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
@@ -69,7 +69,7 @@ asm void fn_8013E83C(...) {
     extsh. r0, r4
     ble L3E880
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L3E880:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -98,7 +98,7 @@ asm void fn_8013E898(...) {
     extsh. r0, r4
     ble L3E8DC
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L3E8DC:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -131,7 +131,7 @@ asm void fn_8013E8F4(...) {
     extsh. r0, r4
     ble L3E948
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L3E948:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -186,7 +186,7 @@ asm void fn_8013E9BC(...) {
     li r3, -0x1
     lha r29, 0x46(r28)
     lfs f1, lbl_8036A6F0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lwz r4, 0x40(r28)
     subfic r3, r3, 0x40
     extsh r0, r29
@@ -196,7 +196,7 @@ asm void fn_8013E9BC(...) {
     extsh r29, r0
     beq L3EA30
     mr r3, r4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r31, r3
     b L3EA38
     L3EA30:
@@ -518,7 +518,7 @@ asm void fn_8013EDD4(...) {
     extsh. r0, r31
     ble L3EEBC
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L3EEBC:
     lwz r0, 0x14(r1)
     mr r3, r30
@@ -615,7 +615,7 @@ asm void fn_8013EFCC(...) {
     extsh. r0, r4
     ble L3F020
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L3F020:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -876,7 +876,7 @@ asm void fn_8013F2A4(...) {
     extsh. r0, r31
     ble L3F3A4
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L3F3A4:
     lwz r0, 0x34(r1)
     mr r3, r30

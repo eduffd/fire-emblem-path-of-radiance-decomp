@@ -1,5 +1,5 @@
 
-extern void fn_8000D2BC(...);
+extern void FindNamedData(...);
 extern void fn_8001B84C(...);
 extern void fn_8004781C(...);
 extern void fn_8005FEE8(...);
@@ -115,7 +115,7 @@ asm void fn_80045D50(...) {
     stmw r25, 0xf4(r1)
     mr r25, r3
     mr r3, r4
-    bl fn_8000D2BC
+    bl FindNamedData
     stw r3, 0x8(r1)
     lha r0, 0x6(r25)
     mulli r3, r0, 0xb4

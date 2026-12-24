@@ -1,7 +1,7 @@
 extern int fn_800971F8(int);
 extern int fn_80096EEC(int*, int);
 extern void* CreateProcChild(void*, void*);
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern void fn_800056A0(int);
 extern void* fn_80095BB0(void*);
 extern void* fn_80095FF8(void*);
@@ -42,7 +42,7 @@ void fn_80099BF8(void* arg0) {
         }
     }
     if (flag & 2) {
-        fn_8000C070(arg0, 6);
+        ProcJumpToLabel(arg0, 6);
     }
 }
 
@@ -66,15 +66,15 @@ void fn_80099D2C(void* arg0) {
     *(unsigned char*)((char*)arg0 + 0x42) += 1;
     if (*(signed char*)((char*)arg0 + 0x42) >= 10) {
         fn_800056A0(0);
-        fn_8000C070(arg0, 7);
+        ProcJumpToLabel(arg0, 7);
     } else {
         if (*(signed char*)((char*)arg0 + 0x43) != 0) {
             fn_800056A0(0);
         }
         if (*(signed char*)((char*)arg0 + 0x41) > 0) {
-            fn_8000C070(arg0, 1);
+            ProcJumpToLabel(arg0, 1);
         } else {
-            fn_8000C070(arg0, 0);
+            ProcJumpToLabel(arg0, 0);
         }
     }
 }
@@ -82,16 +82,16 @@ void fn_80099D2C(void* arg0) {
 void fn_80099DC4(void* arg0) {
     switch (fn_80096D64(arg0)) {
     case 0:
-        fn_8000C070(arg0, 3);
+        ProcJumpToLabel(arg0, 3);
         break;
     case 1:
-        fn_8000C070(arg0, 2);
+        ProcJumpToLabel(arg0, 2);
         break;
     case 2:
-        fn_8000C070(arg0, 4);
+        ProcJumpToLabel(arg0, 4);
         break;
     case 3:
-        fn_8000C070(arg0, 5);
+        ProcJumpToLabel(arg0, 5);
         break;
     }
 }
@@ -102,7 +102,7 @@ void fn_80099E54(void* arg0) {
     *(int*)((char*)arg0 + 0x3c) = fn_8009809C();
     *(unsigned char*)((char*)arg0 + 0x43) = 0;
     if (fn_800970C8(*(short*)((char*)arg0 + 0x46)) == 0) {
-        fn_8000C070(arg0, 7);
+        ProcJumpToLabel(arg0, 7);
     } else {
         *(unsigned char*)((char*)arg0 + 0x41) = fn_80097168(*(short*)((char*)arg0 + 0x46));
         *(unsigned char*)((char*)arg0 + 0x42) = 0;

@@ -1,6 +1,6 @@
 extern signed char fn_8003B258(void*, void*);
 extern unsigned char fn_8001D37C(void*);
-extern void* fn_8001CB64(void*);
+extern void* GetItemFlags(void*);
 extern int fn_80095614(void*);
 extern int fn_800955BC(void*);
 
@@ -18,7 +18,7 @@ int fn_8003DAC4(void* arg0, void* arg1) {
             result = 1;
             break;
         }
-        p = (unsigned long long*)fn_8001CB64(arg1);
+        p = (unsigned long long*)GetItemFlags(arg1);
         if ((*p & 5) != 0) {
             if (fn_80095614(arg0) < 0) {
                 result = 3;
@@ -49,7 +49,7 @@ unsigned char fn_8003DBA8(void* arg0, void* arg1) {
             result = 1;
             break;
         }
-        p = (unsigned long long*)fn_8001CB64(arg1);
+        p = (unsigned long long*)GetItemFlags(arg1);
         if ((*p & 5) != 0) {
             if (fn_80095614(arg0) < 0) {
                 result = 3;

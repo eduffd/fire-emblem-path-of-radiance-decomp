@@ -2,16 +2,16 @@
 extern void fn_800061F4(...);
 extern void fn_80019E48(...);
 extern void fn_8001C4FC(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001C914(...);
 extern void fn_8001C9BC(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
 extern void fn_8001D684(...);
 extern void fn_8001D780(...);
-extern void fn_80037BBC(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlot(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80037E00(...);
 extern void fn_80093708(...);
 extern void fn_800940B0(...);
@@ -19,7 +19,7 @@ extern void fn_800947E0(...);
 extern void fn_80094ABC(...);
 extern void fn_80094C10(...);
 extern void fn_8009542C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 
 extern unsigned char lbl_8026CFE8[];
 
@@ -53,7 +53,7 @@ asm void fn_8009326C(...) {
     beq L932f4
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L932ec
     li r6, 0x1
@@ -143,7 +143,7 @@ asm void fn_8009339C(...) {
     beq L93424
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L9341c
     li r6, 0x1
@@ -234,7 +234,7 @@ asm void fn_800934CC(...) {
     beq L9355c
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93554
     li r5, 0x1
@@ -309,7 +309,7 @@ asm void fn_800934CC(...) {
     beq L9365c
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93654
     li r5, 0x1
@@ -410,7 +410,7 @@ asm void fn_80093708(...) {
     beq L937b0
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L937a8
     li r3, 0x1
@@ -483,7 +483,7 @@ asm void fn_80093708(...) {
     beq L938ac
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L938a4
     li r3, 0x1
@@ -691,7 +691,7 @@ asm void fn_800939FC(...) {
     beq L93b68
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93b60
     li r3, 0x1
@@ -764,7 +764,7 @@ asm void fn_800939FC(...) {
     beq L93c64
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93c5c
     li r3, 0x1
@@ -919,7 +919,7 @@ asm void fn_80093DA8(...) {
     beq L93e70
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93e68
     li r3, 0x1
@@ -992,7 +992,7 @@ asm void fn_80093DA8(...) {
     beq L93f6c
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L93f64
     li r3, 0x1
@@ -1135,7 +1135,7 @@ asm void fn_800940B0(...) {
     beq L94148
     addi r3, r30, 0x1bc
     li r4, 0x0
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94148
     li r3, 0x0
@@ -1168,7 +1168,7 @@ asm void fn_800940B0(...) {
     beq L941c4
     addi r3, r30, 0x1bc
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L941c4
     li r3, 0x0
@@ -1201,7 +1201,7 @@ asm void fn_800940B0(...) {
     beq L94240
     addi r3, r30, 0x1bc
     li r4, 0x4f
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94240
     li r3, 0x0
@@ -1219,7 +1219,7 @@ asm void fn_800940B0(...) {
     beq L94284
     addi r3, r30, 0x1bc
     li r4, 0x56
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94284
     li r3, 0x0
@@ -1237,7 +1237,7 @@ asm void fn_800940B0(...) {
     beq L942c8
     addi r3, r30, 0x1bc
     li r4, 0x57
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L942c8
     li r3, 0x0
@@ -1255,7 +1255,7 @@ asm void fn_800940B0(...) {
     beq L9430c
     addi r3, r30, 0x1bc
     li r4, 0x58
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L9430c
     li r3, 0x0
@@ -1273,7 +1273,7 @@ asm void fn_800940B0(...) {
     beq L94350
     addi r3, r30, 0x1bc
     li r4, 0x5d
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94350
     li r3, 0x0
@@ -1291,7 +1291,7 @@ asm void fn_800940B0(...) {
     beq L94394
     addi r3, r30, 0x1bc
     li r4, 0x5e
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L94394
     li r3, 0x0
@@ -1309,7 +1309,7 @@ asm void fn_800940B0(...) {
     beq L943d8
     addi r3, r30, 0x1bc
     li r4, 0x7
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L943d8
     li r3, 0x0
@@ -1351,17 +1351,17 @@ asm void fn_800940B0(...) {
     L94454:
     addi r3, r30, 0x1bc
     li r4, 0x22
-    bl fn_80105BC0
+    bl HasSkill
     b L945f4
     L94464:
     addi r3, r30, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     b L945f4
     L94474:
     addi r3, r30, 0x1bc
     li r4, 0x23
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L944a0
     li r3, 0x0
@@ -1380,7 +1380,7 @@ asm void fn_800940B0(...) {
     bne L944c8
     addi r3, r30, 0x1bc
     li r4, 0x28
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L945bc
     L944c8:
@@ -1405,7 +1405,7 @@ asm void fn_800940B0(...) {
     L9450c:
     addi r3, r30, 0x1bc
     li r4, 0x24
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94598
     li r28, 0x0
@@ -1413,7 +1413,7 @@ asm void fn_800940B0(...) {
     L94528:
     addi r3, r30, 0x1bc
     li r4, 0x25
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94598
     li r28, 0x0
@@ -1421,7 +1421,7 @@ asm void fn_800940B0(...) {
     L94544:
     addi r3, r30, 0x1bc
     li r4, 0x26
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94598
     li r28, 0x0
@@ -1429,7 +1429,7 @@ asm void fn_800940B0(...) {
     L94560:
     addi r3, r30, 0x1bc
     li r4, 0x27
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94598
     li r28, 0x0
@@ -1437,7 +1437,7 @@ asm void fn_800940B0(...) {
     L9457c:
     addi r3, r30, 0x1bc
     li r4, 0x28
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne L94598
     li r28, 0x0
@@ -1445,7 +1445,7 @@ asm void fn_800940B0(...) {
     L94598:
     addi r3, r30, 0x1bc
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L945bc
     cmplwi r28, 0xfb
@@ -1496,7 +1496,7 @@ asm void fn_80094614(...) {
     beq L94668
     addi r3, r3, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3
@@ -1558,7 +1558,7 @@ asm void fn_800946F0(...) {
     L94714:
     mr r3, r29
     mr r4, r30
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     cmplwi r3, 0x0
     beq L94740
     lwz r0, 0x0(r3)
@@ -1592,7 +1592,7 @@ asm void fn_80094768(...) {
     L94784:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     cmplwi r3, 0x0
     beq L947b8
     lwz r0, 0x0(r3)
@@ -1655,13 +1655,13 @@ asm void fn_800947E0(...) {
     L94864:
     mr r3, r24
     mr r4, r19
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     mr r3, r23
     bl fn_8001C4FC
     mr r3, r24
     mr r4, r19
-    bl fn_80037BBC
+    bl GetItemSlot
     bl fn_8001D580
     mr r3, r21
     addi r4, r22, 0x1ec
@@ -1710,28 +1710,28 @@ asm void fn_800947E0(...) {
     blt L948fc
     mr r3, r30
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r29
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r28
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r27
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r26
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r25
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x28
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lmw r19, 0x4c(r1)
     lwz r0, 0x84(r1)
     mtlr r0
@@ -1749,7 +1749,7 @@ asm void fn_800949A4(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     bge L949d8
-    bl fn_80037BBC
+    bl GetItemSlot
     bl fn_8001D580
     mr r3, r31
     bl fn_800947E0
@@ -1777,7 +1777,7 @@ asm void fn_80094A08(...) {
     stw r0, 0x14(r1)
     stw r31, 0xc(r1)
     mr r31, r3
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     bl fn_8001D684
     clrlwi. r0, r3, 24
     beq L94a3c
@@ -1815,7 +1815,7 @@ asm void fn_80094A54(...) {
     mr r31, r3
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     lwz r0, 0x24(r1)
     mr r3, r31
     lwz r31, 0x1c(r1)
@@ -1849,7 +1849,7 @@ asm void fn_80094ABC(...) {
     L94b08:
     mr r3, r30
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     bne L94b24
@@ -1867,7 +1867,7 @@ asm void fn_80094ABC(...) {
     L94b44:
     mr r3, r30
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r29, r3
     b L94bc8
     L94b58:
@@ -1945,7 +1945,7 @@ asm void fn_80094C10(...) {
     b L94cc4
     L94c44:
     mr r3, r31
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -2003,12 +2003,12 @@ asm void fn_80094CDC(...) {
     bge L94f2c
     addi r3, r31, 0x1bc
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L94d2c
     mr r3, r31
     li r4, 0x0
-    bl fn_80037BBC
+    bl GetItemSlot
     b L95050
     L94d2c:
     li r29, 0x0
@@ -2016,7 +2016,7 @@ asm void fn_80094CDC(...) {
     L94d34:
     mr r3, r31
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r0, 0x5(r3)
     addi r29, r29, 0x1
     rlwimi r0, r28, 7, 24, 24
@@ -2027,7 +2027,7 @@ asm void fn_80094CDC(...) {
     blt L94dcc
     mr r3, r31
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r29, r3
     li r5, 0x1
@@ -2060,7 +2060,7 @@ asm void fn_80094CDC(...) {
     L94dd0:
     mr r3, r31
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r28, 0x0(r3)
     mr r29, r3
     neg r0, r28
@@ -2087,7 +2087,7 @@ asm void fn_80094CDC(...) {
     beq L94e5c
     addi r3, r31, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L94e54
     li r0, 0x1
@@ -2365,12 +2365,12 @@ asm void fn_800951D0(...) {
     stw r28, 0x10(r1)
     mr r28, r3
     addi r3, r28, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L95218
     mr r3, r28
     li r4, 0x0
-    bl fn_80037BBC
+    bl GetItemSlot
     b L9540c
     L95218:
     li r30, 0x0
@@ -2378,7 +2378,7 @@ asm void fn_800951D0(...) {
     L95220:
     mr r3, r28
     mr r4, r30
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r0, 0x5(r3)
     addi r30, r30, 0x1
     rlwimi r0, r29, 7, 24, 24
@@ -2389,7 +2389,7 @@ asm void fn_800951D0(...) {
     blt L952b8
     mr r3, r28
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     mr r30, r3
     li r5, 0x1
@@ -2422,7 +2422,7 @@ asm void fn_800951D0(...) {
     L952bc:
     mr r3, r28
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r31, 0x0(r3)
     mr r30, r3
     cmplwi r31, 0x0
@@ -2447,7 +2447,7 @@ asm void fn_800951D0(...) {
     beq L95340
     addi r3, r28, 0x1bc
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L95338
     li r0, 0x1
@@ -2559,26 +2559,26 @@ asm void fn_8009542C(...) {
     extsb r29, r25
     mr r3, r30
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     addi r3, r1, 0x8
     bl fn_8001C4FC
     mr r3, r30
     mr r4, r29
-    bl fn_80037BBC
+    bl GetItemSlot
     bl fn_8001D580
     li r25, 0x0
     li r29, 0x8
     L954c4:
     mr r3, r30
     mr r4, r25
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L954fc
     mr r3, r30
     mr r4, r25
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r4, r3
     addi r3, r1, 0x8
     add r3, r3, r29
@@ -2598,19 +2598,19 @@ asm void fn_8009542C(...) {
     bl fn_8001C4FC
     mr r3, r30
     mr r4, r25
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L95564
     mr r3, r30
     mr r4, r25
-    bl fn_80037BBC
+    bl GetItemSlot
     lbz r0, 0x5(r3)
     extrwi. r0, r0, 1, 24
     beq L95564
     mr r3, r30
     mr r4, r25
-    bl fn_80037BBC
+    bl GetItemSlot
     mr r31, r3
     L95564:
     addi r25, r25, 0x1
@@ -2619,16 +2619,16 @@ asm void fn_8009542C(...) {
     blt L95510
     mr r3, r28
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r27
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r26
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r31
     L955a8:
     lmw r25, 0x34(r1)
@@ -2680,7 +2680,7 @@ asm void fn_80095614(...) {
     L95630:
     mr r3, r30
     mr r4, r31
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     bne L95650

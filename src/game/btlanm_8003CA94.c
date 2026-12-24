@@ -8,8 +8,8 @@ extern void fn_800213D0(...);
 extern void fn_80022748(...);
 extern void fn_800227F8(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
-extern void fn_80037BD0(...);
+extern void SetActiveMapGrid(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80038128(...);
 extern void fn_8003A778(...);
 extern void fn_8003AF28(...);
@@ -138,7 +138,7 @@ asm void fn_8003CA94(...) {
     L3CC28:
     mr r3, r30
     mr r4, r29
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr r4, r31
     bl fn_8001C21C
     addi r29, r29, 0x1
@@ -195,7 +195,7 @@ asm void fn_8003CCB0(...) {
     lbzx r27, r23, r5
     li r4, 0x5
     stbx r0, r23, r5
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     li r4, 0x0
     addi r3, r3, lbl_802CA518@l
@@ -313,7 +313,7 @@ asm void fn_8003CE88(...) {
     li r4, 0x5
     lbz r21, 0x19e(r23)
     lbz r22, 0x19f(r23)
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     li r4, 0x5
     addi r3, r3, lbl_802CA518@l

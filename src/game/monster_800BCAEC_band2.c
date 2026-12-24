@@ -4,7 +4,7 @@ extern unsigned char lbl_802B14E4[];
 extern unsigned char lbl_802CA518[];
 extern unsigned char lbl_802CA264[];
 
-extern int fn_80105BC0(void* bitset, int id);
+extern int HasSkill(void* bitset, int id);
 extern void* GetEventProcInstance(void);
 extern void fn_801EDA88(void* arg0, void* arg1);
 extern void fn_80013864(void);
@@ -12,7 +12,7 @@ extern void fn_8003816C(void* arg0, signed char arg1, unsigned char arg2);
 extern void fn_8003EA84(void* arg0, void* arg1);
 extern void fn_8002297C(void* arg0);
 extern void fn_8003EA24(void* arg0, int arg1, int arg2);
-extern void fn_80015320(int arg0, void* arg1);
+extern void BuildPhaseForceMask(int arg0, void* arg1);
 extern void* fn_80016BDC(void);
 extern void fn_80015680(void* arg0);
 
@@ -36,7 +36,7 @@ int fn_800BD10C(unsigned char arg0) {
     if (p == 0 || p->f188 == 0) {
         return 0;
     }
-    if ((unsigned char)fn_80105BC0(&p->f1bc, 0x4d) == 0) {
+    if ((unsigned char)HasSkill(&p->f1bc, 0x4d) == 0) {
         return 0;
     }
     fn_801EDA88(p, GetEventProcInstance());

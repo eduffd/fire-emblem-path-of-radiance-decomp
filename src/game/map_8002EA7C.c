@@ -1,8 +1,8 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80022DAC(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
@@ -105,7 +105,7 @@ asm void fn_8002EB54(...) {
     lis r3, lbl_80285028@ha
     li r4, 0x3
     addi r3, r3, lbl_80285028@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     L2EB94:
     lis r5, lbl_80330708@ha
     lis r4, lbl_802EF4E0@ha
@@ -462,7 +462,7 @@ asm void fn_8002EF10(...) {
     beq L2F09C
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L2F09C:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

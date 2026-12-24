@@ -1,7 +1,7 @@
 /* fn_801A1604 (184B, .text 0x801A1604-0x801A16BC) carved from
    game/monster_801A06EC.s. Twin of fn_801A16E8 (K=2): the
    fn_801A1960 lazy-init shape (ternary + static-inline initp,
-   q = fn_80127C48() ?: GetEventProcInstance(), fn_8000CAF0(lbl_80296FA8,
+   q = fn_80127C48() ?: GetEventProcInstance(), CreateProcInstance(lbl_80296FA8,
    q)) feeding fn_80105F0C(self, p, 3), then a second phase: the
    fresh FindProcInstance(lbl_80296FA8) re-query (re-materialized
    after the call, never CSE'd) gates a short-circuit
@@ -13,7 +13,7 @@
 extern void* FindProcInstance(void*);
 extern void* fn_80127C48(void);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern int fn_80105F0C(void*, void*, int);
 extern unsigned char fn_80183974(void);
 extern void fn_80013864(void);
@@ -27,7 +27,7 @@ static inline unsigned char* initp(void) {
     if (q == 0) {
         q = GetEventProcInstance();
     }
-    return fn_8000CAF0(lbl_80296FA8, (int)q);
+    return CreateProcInstance(lbl_80296FA8, (int)q);
 }
 
 int fn_801A1604(void* arg0) {

@@ -9,13 +9,13 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000B908(...);
+extern void GetProcInstanceByIndex(...);
 extern void FindProcInstance(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_8001CB64(...);
+extern void GetItemFlags(...);
 extern void fn_80023EE0(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_80070F54(...);
 extern void fn_8007149C(...);
 extern void fn_8007CFB8(...);
@@ -93,7 +93,7 @@ asm void fn_800703DC(...) {
     beq L704DC
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -105,7 +105,7 @@ asm void fn_800703DC(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r5, r3
     lwz r3, 0x34(r3)
     mr r4, r31
@@ -138,7 +138,7 @@ asm void fn_800704F0(...) {
     extsb r0, r0
     add r3, r31, r0
     lbz r3, 0x40(r3)
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r4, 0x8(r30)
     lbz r0, 0x62(r31)
     lha r3, 0x30(r3)
@@ -149,7 +149,7 @@ asm void fn_800704F0(...) {
     subi r0, r4, 0x10
     lbz r3, 0x40(r3)
     extsh r28, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lha r27, 0x32(r3)
     mr r3, r30
     lwz r12, 0x4(r30)
@@ -159,7 +159,7 @@ asm void fn_800704F0(...) {
     lfs f1, lbl_803692E0(r0)
     extsh r29, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lha r0, 0x3a(r31)
     subf r3, r3, r29
     srawi r3, r3, 1
@@ -205,7 +205,7 @@ asm void fn_800704F0(...) {
     lfs f1, lbl_803692E0(r0)
     addi r0, r4, 0x40
     extsh r27, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r28, r3
     bl Prim2DBeginStateSetup
     lfs f1, lbl_803692F4(r0)
@@ -322,10 +322,10 @@ asm void fn_80070798(...) {
     L707C0:
     addi r31, r29, 0x40
     lbzx r3, r25, r31
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r30, r3
     lbzx r3, r25, r31
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     lwz r3, 0x34(r3)
     mr r4, r30
     lwz r12, 0x0(r3)
@@ -369,10 +369,10 @@ asm void fn_80070798(...) {
     L70870:
     addi r29, r26, 0x40
     lbzx r3, r25, r29
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r27, 0x30(r3)
     lbzx r3, r25, r29
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     sth r31, 0x32(r3)
     add r27, r27, r28
     addi r26, r26, 0x1
@@ -497,7 +497,7 @@ asm void fn_800708F8(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r28, 0xc(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r30, 0x3a(r29)
     add r0, r0, r3
@@ -530,7 +530,7 @@ asm void fn_800708F8(...) {
     beq L70B0C
     addic. r3, r3, 0x28c
     beq L70B0C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -575,7 +575,7 @@ asm void fn_80070B3C(...) {
     L70B60:
     addi r0, r30, 0x40
     lbzx r3, r29, r0
-    bl fn_8000B908
+    bl GetProcInstanceByIndex
     mr r31, r3
     lbz r0, 0x3a(r3)
     cmplwi r0, 0x4
@@ -623,7 +623,7 @@ asm void fn_80070BF4(...) {
     addi r3, r3, lbl_802EF4C8@l
     lbz r4, 0x3a(r4)
     lwz r3, 0x0(r3)
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -751,7 +751,7 @@ asm void fn_80070C98(...) {
     fctiwz f0, f0
     stfd f0, 0x8(r1)
     lwz r28, 0xc(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r30, 0x3a(r29)
     add r0, r0, r3
@@ -784,7 +784,7 @@ asm void fn_80070C98(...) {
     beq L70EAC
     addic. r3, r3, 0x28c
     beq L70EAC
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)

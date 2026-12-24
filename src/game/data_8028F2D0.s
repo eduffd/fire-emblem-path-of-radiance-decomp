@@ -676,7 +676,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FABC
 
@@ -701,7 +701,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FB10
 
@@ -726,7 +726,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FB64
 
@@ -751,7 +751,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FBB8
 
@@ -776,7 +776,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FC0C
 
@@ -801,7 +801,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FC60
 
@@ -826,7 +826,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FCB4
 
@@ -851,7 +851,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FD08
 
@@ -876,7 +876,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8028FD5C
 
@@ -1454,7 +1454,7 @@
 	.4byte 0x00002004
 	.4byte fn_8012767C
 	.4byte 0x0000201A
-	.4byte fn_80127700
+	.4byte UpdatePadActorInput
 	.4byte 0x00000000
 .endobj lbl_802904C0
 
@@ -1621,102 +1621,102 @@
 
 # .data:0x3298 | 0x802906A4 | size: 0x180
 .obj jumptable_802906A4, global
-	.4byte fn_80127700+0x198
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0xD8
-	.4byte fn_80127700+0xE4
-	.4byte fn_80127700+0xF0
-	.4byte fn_80127700+0xFC
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x108
-	.4byte fn_80127700+0x114
-	.4byte fn_80127700+0x120
-	.4byte fn_80127700+0x12C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x188
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x178
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x138
-	.4byte fn_80127700+0x140
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x160
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x168
-	.4byte fn_80127700+0x170
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x148
-	.4byte fn_80127700+0x150
-	.4byte fn_80127700+0x158
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
-	.4byte fn_80127700+0x19C
+	.4byte UpdatePadActorInput+0x198
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0xD8
+	.4byte UpdatePadActorInput+0xE4
+	.4byte UpdatePadActorInput+0xF0
+	.4byte UpdatePadActorInput+0xFC
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x108
+	.4byte UpdatePadActorInput+0x114
+	.4byte UpdatePadActorInput+0x120
+	.4byte UpdatePadActorInput+0x12C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x188
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x178
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x138
+	.4byte UpdatePadActorInput+0x140
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x160
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x168
+	.4byte UpdatePadActorInput+0x170
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x148
+	.4byte UpdatePadActorInput+0x150
+	.4byte UpdatePadActorInput+0x158
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
+	.4byte UpdatePadActorInput+0x19C
 .endobj jumptable_802906A4
 
 # .data:0x3418 | 0x80290824 | size: 0x80
@@ -1776,7 +1776,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_802908A4
 
@@ -1801,7 +1801,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_802908F8
 
@@ -1826,7 +1826,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029094C
 
@@ -1851,7 +1851,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 	.4byte 0x00000000
 .endobj lbl_802909A0
@@ -2136,7 +2136,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_80290D34
 
@@ -2161,7 +2161,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_80290D88
 
@@ -2186,7 +2186,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_80290DDC
 
@@ -2211,7 +2211,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 	.4byte 0x00000000
 .endobj lbl_80290E30
@@ -2709,7 +2709,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_80291448
 
@@ -2760,7 +2760,7 @@
 	.4byte fn_80025538
 	.4byte fn_8013286C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80132874
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2783,7 +2783,7 @@
 	.4byte fn_80025538
 	.4byte fn_8013289C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_801328A4
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2806,7 +2806,7 @@
 	.4byte fn_80025538
 	.4byte fn_8013290C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80132914
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2829,7 +2829,7 @@
 	.4byte fn_80025538
 	.4byte fn_8013296C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80132974
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2852,7 +2852,7 @@
 	.4byte fn_80025538
 	.4byte fn_801329C8
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_801329D0
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2875,7 +2875,7 @@
 	.4byte fn_80025538
 	.4byte fn_80132A2C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80132A34
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -2898,7 +2898,7 @@
 	.4byte fn_80025538
 	.4byte fn_80132A5C
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80132A64
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4394,7 +4394,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80025540
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4417,7 +4417,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014A3A8
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4440,7 +4440,7 @@
 	.4byte fn_80025538
 	.4byte fn_8014A4D8
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014A4E0
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4463,7 +4463,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014A4F8
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4486,7 +4486,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014A70C
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4567,7 +4567,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte fn_8014ACE8
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014AD88
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4586,7 +4586,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte fn_8014ACE8
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_80025540
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -4801,7 +4801,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014B328
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -5465,7 +5465,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014E3C0
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -5488,7 +5488,7 @@
 	.4byte fn_80025538
 	.4byte fn_80024390
 	.4byte MenuItemCallVtableSlot20
-	.4byte fn_80024214
+	.4byte MenuItemDrawLabel
 	.4byte fn_8014E414
 	.4byte fn_80025548
 	.4byte fn_80025550
@@ -7834,7 +7834,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80183624
 	.4byte fn_8018361C
 .endobj lbl_80295848
@@ -7860,7 +7860,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80183624
 	.4byte fn_801837CC
 .endobj lbl_802958A0
@@ -7886,7 +7886,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80183624
 	.4byte fn_8018386C
 .endobj lbl_802958F8
@@ -7912,7 +7912,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80183624
 	.4byte fn_801838CC
 .endobj lbl_80295950
@@ -7938,7 +7938,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80183624
 	.4byte fn_8018394C
 .endobj lbl_802959A8

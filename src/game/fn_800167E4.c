@@ -13,12 +13,12 @@ extern Entry lbl_802B14E4[0x9F];
 extern void fn_800152F8(unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char, unsigned char, unsigned char, unsigned char,
                         unsigned char*);
-extern unsigned char fn_80105BC0(void*, int);
+extern unsigned char HasSkill(void*, int);
 extern void fn_8003D60C(void*, int);
 extern void fn_80016F78(void*);
 extern void fn_8003B6F0(void*, int);
 extern void fn_8003CA94(void*, int);
-extern void fn_8001C5F8(void);
+extern void DestroyItemFlags(void);
 extern void fn_8022C1E8(void*, void*, int, int);
 void fn_800167E4(int arg) {
     unsigned char buf2[8];
@@ -36,7 +36,7 @@ void fn_800167E4(int arg) {
         if (entry->field188 != 0) {
             unsigned char* s = (unsigned char*)entry->field190;
             if (buf1[s[8]] != 0) {
-                if ((unsigned char)fn_80105BC0(&entry->field1BC, 0x59) != 0) {
+                if ((unsigned char)HasSkill(&entry->field1BC, 0x59) != 0) {
                     entries[count] = entry;
                     buf2[count++] = ((unsigned char*)entry->field190)[8];
                     fn_8003D60C(entry, 7);
@@ -67,6 +67,6 @@ void fn_800167E4(int arg) {
     for (j = 0; j < count; j++) {
         fn_8003D60C(entries[j], buf2[j]);
     }
-    fn_8022C1E8(&x.field1EC, fn_8001C5F8, 8, 4);
-    fn_8022C1E8(&x.field1CC, fn_8001C5F8, 8, 4);
+    fn_8022C1E8(&x.field1EC, DestroyItemFlags, 8, 4);
+    fn_8022C1E8(&x.field1CC, DestroyItemFlags, 8, 4);
 }

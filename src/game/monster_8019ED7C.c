@@ -1,7 +1,7 @@
 
 extern void fn_800056A0(...);
 extern void FindProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_80013864(...);
 extern void fn_80016180(...);
 extern void GetBMap(...);
@@ -1072,7 +1072,7 @@ asm void fn_8019FA50(...) {
     lis r5, lbl_80296FA8@ha
     mr r4, r3
     addi r3, r5, lbl_80296FA8@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r3
     L9fbc4:
     mr r3, r31

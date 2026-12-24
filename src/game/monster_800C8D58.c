@@ -1,5 +1,5 @@
 
-extern void fn_800C9400(...);
+extern void CompareStringRange(...);
 extern void strlen(...);
 
 asm void fn_800C8D58(...) {
@@ -70,7 +70,7 @@ asm void FindTableRecord(...) {
     mr r3, r26
     mr r6, r28
     li r4, 0x0
-    bl fn_800C9400
+    bl CompareStringRange
     cmpwi r3, 0x0
     bne LC8E90
     stw r30, 0x24(r25)

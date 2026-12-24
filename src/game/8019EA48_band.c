@@ -1,7 +1,7 @@
 /* Band of game/monster_8019D2FC.s: .text 0x8019EA48-0x8019ED74. */
 
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(char* arg0, void* arg1);
+extern void* CreateProcInstance(char* arg0, void* arg1);
 extern void DestroyProcInstances(char* arg0);
 extern void* GetBMap(void* arg0);
 extern void* fn_80046F14(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
@@ -28,7 +28,7 @@ int fn_8019EA48(void) {
 }
 
 int fn_8019EA74(void* arg0, void* arg1) {
-    void* p = fn_8000CAF0(lbl_80297024, (void*)GetEventProcInstance());
+    void* p = CreateProcInstance(lbl_80297024, (void*)GetEventProcInstance());
 
     *(void**)((char*)p + 0x30) = arg0;
     *(void**)((char*)p + 0x34) = arg1;

@@ -1,5 +1,5 @@
 
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_800BE968(...);
 extern void fn_80105C5C(...);
 extern unsigned char lbl_8026C0B8[];
@@ -13,7 +13,7 @@ asm void fn_80078C94(...) {
     addi r3, r3, lbl_8026C0B8@l
     stw r0, 0x14(r1)
     addi r3, r3, 0x557
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10

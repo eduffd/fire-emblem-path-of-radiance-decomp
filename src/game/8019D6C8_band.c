@@ -1,7 +1,7 @@
 /* Band of game/monster_8019D2FC.s: .text 0x8019D6C8-0x8019D9BC. */
 
-extern void* fn_8000CAF0(char* arg0, void* arg1);
-extern void fn_8000C188(void* arg0);
+extern void* CreateProcInstance(char* arg0, void* arg1);
+extern void ProcClearCallback(void* arg0);
 extern unsigned char fn_8005F9B8(void* arg0, int arg1);
 extern unsigned char fn_8004BF80(void* arg0);
 extern void fn_800056A0(int arg0);
@@ -18,7 +18,7 @@ extern void* fn_80098094(void);
 extern void* fn_8009809C(void);
 extern void fn_80050BA8(void* arg0, int arg1, int arg2);
 extern char* strcpy(char* arg0, const char* arg1);
-extern void fn_8000C070(void* arg0, int arg1);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void RegisterScriptCommand(char* arg0, void* arg1, int arg2, void* arg3);
 extern unsigned char fn_80194E38(void);
 extern int GetEventProcInstance(void);
@@ -73,9 +73,9 @@ void fn_8019D800(void* arg0) {
     char* p = (char*)arg0;
 
     if ((lbl_80367110 & 1) != 0) {
-        fn_8000C188(p);
+        ProcClearCallback(p);
     } else if (fn_80194E38() == 0) {
-        fn_8000C188(p);
+        ProcClearCallback(p);
     }
 }
 

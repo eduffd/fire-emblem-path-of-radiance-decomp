@@ -1,11 +1,11 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 
 extern char jumptable_802906A4[];
 extern int lbl_80367110;
 extern int lbl_80367240;
 
-asm void fn_80127700(...) {
+asm void UpdatePadActorInput(...) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -127,7 +127,7 @@ asm void fn_80127700(...) {
     lbz r0, 0x0(r4)
     extsb. r0, r0
     bne L278DC
-    bl fn_8000C188
+    bl ProcClearCallback
     L278DC:
     lwz r0, 0x14(r1)
     mtlr r0

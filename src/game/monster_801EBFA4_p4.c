@@ -19,14 +19,14 @@ extern void Prim2DEndStateSetup(void);
 extern void Prim2DAddStateDepth(float);
 extern void fn_8008C1D8(int, int, int, int, int);
 extern void fn_8008AB7C(int, int, int, int, int, int, int);
-extern int fn_8000B908(int);
+extern int GetProcInstanceByIndex(int);
 extern void fn_80071D28(void*, void*);
-extern int fn_800102BC(int);
+extern int GetScaledFontHeight(int);
 extern int MeasureTextWidth(int, float, int);
 extern void Prim2DAddPrimitive(int);
 extern void Prim2DSetPosition(float, float);
 extern int Prim2DSetText(char*);
-extern char* fn_8000E0E4(char*);
+extern char* ResolveMessageText(char*);
 extern int IsHelpProcActive(void*);
 extern void fn_80176888(void*, void*, float, float);
 
@@ -122,7 +122,7 @@ static inline unsigned int call4c(register void* obj, void* a) {
 }
 
 char* fn_801EC74C(void) {
-    register char* s; s = fn_8000E0E4(&lbl_8027EE08[0x31d]); return s;
+    register char* s; s = ResolveMessageText(&lbl_8027EE08[0x31d]); return s;
 }
 
 char* fn_801EC778(void) {

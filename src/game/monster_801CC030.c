@@ -6,7 +6,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DrawFormattedText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8001059C(...);
 extern void MeasureTextWidth(...);
 extern void fn_8013F748(...);
@@ -662,7 +662,7 @@ asm void fn_801CC844(...) {
     lfs f1, lbl_8036B4CC(r0)
     extsh r19, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     lfs f2, 0x58(r31)
     subf r0, r3, r19
     lfs f0, lbl_8036B4D0(r0)
@@ -899,11 +899,11 @@ asm void fn_801CC844(...) {
     lfs f1, lbl_8036B4CC(r0)
     fsubs f2, f2, f3
     fmuls f30, f0, f2
-    bl fn_800102BC
+    bl GetScaledFontHeight
     fmr f1, f31
     mr r19, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r3, r3, r19
     lis r0, 0x4330
     xoris r3, r3, 0x8000

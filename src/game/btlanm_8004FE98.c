@@ -2,7 +2,7 @@
 extern void btlanm_tex_path(...);
 extern void fn_800056A0(...);
 extern void fn_800056CC(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80037D54(...);
 extern void fn_8004ABD4(...);
 extern void fn_8004AFB4(...);
@@ -13,7 +13,7 @@ extern void fn_8005C144(...);
 extern void fn_8005F434(...);
 extern void fn_8005F5B4(...);
 extern void fn_8005FA14(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void sprintf(...);
 
 extern char lbl_8026AB18[];
@@ -47,7 +47,7 @@ asm void fn_8004FE98(...) {
     lwz r3, 0xc(r27)
     cmplwi r3, 0x0
     beq L8004FF00
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8004FF04
     L8004FF00:
     li r3, 0x0
@@ -57,12 +57,12 @@ asm void fn_8004FE98(...) {
     addi r3, r31, 0x1bc
     li r30, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8004FF3C
     addi r3, r27, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8004FF54
     li r30, 0x1
@@ -70,7 +70,7 @@ asm void fn_8004FE98(...) {
     L8004FF3C:
     addi r3, r27, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8004FF54
     li r30, 0x1
@@ -100,7 +100,7 @@ asm void fn_8004FE98(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005006C
     L8004FFB4:
     mr r3, r28
@@ -114,7 +114,7 @@ asm void fn_8004FE98(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0x28
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r28, r3
     bne L80050008
     li r3, 0x0
@@ -122,7 +122,7 @@ asm void fn_8004FE98(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005006C
     L80050008:
     bl fn_8004B158
@@ -147,7 +147,7 @@ asm void fn_8004FE98(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005006C
     L80050068:
     mr r3, r28
@@ -172,7 +172,7 @@ asm void fn_8004FE98(...) {
     lwz r3, 0xc(r26)
     cmplwi r3, 0x0
     beq L800500BC
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800500C0
     L800500BC:
     li r3, 0x0
@@ -182,12 +182,12 @@ asm void fn_8004FE98(...) {
     addi r3, r31, 0x1bc
     li r27, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L800500F8
     addi r3, r26, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050110
     li r27, 0x1
@@ -195,7 +195,7 @@ asm void fn_8004FE98(...) {
     L800500F8:
     addi r3, r26, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050110
     li r27, 0x1
@@ -225,7 +225,7 @@ asm void fn_8004FE98(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050228
     L80050170:
     mr r3, r28
@@ -239,7 +239,7 @@ asm void fn_8004FE98(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r28, r3
     bne L800501C4
     li r3, 0x0
@@ -247,7 +247,7 @@ asm void fn_8004FE98(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050228
     L800501C4:
     bl fn_8004B158
@@ -272,7 +272,7 @@ asm void fn_8004FE98(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050228
     L80050224:
     mr r3, r28
@@ -324,7 +324,7 @@ asm void fn_80050268(...) {
     lwz r3, 0xc(r27)
     cmplwi r3, 0x0
     beq L800502D0
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800502D4
     L800502D0:
     li r3, 0x0
@@ -334,12 +334,12 @@ asm void fn_80050268(...) {
     addi r3, r31, 0x1bc
     li r28, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L8005030C
     addi r3, r27, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050324
     li r28, 0x1
@@ -347,7 +347,7 @@ asm void fn_80050268(...) {
     L8005030C:
     addi r3, r27, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050324
     li r28, 0x1
@@ -377,7 +377,7 @@ asm void fn_80050268(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005043C
     L80050384:
     mr r3, r29
@@ -391,7 +391,7 @@ asm void fn_80050268(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r29, r3
     bne L800503D8
     li r3, 0x0
@@ -399,7 +399,7 @@ asm void fn_80050268(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005043C
     L800503D8:
     bl fn_8004B158
@@ -424,7 +424,7 @@ asm void fn_80050268(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005043C
     L80050438:
     mr r3, r29
@@ -514,7 +514,7 @@ asm void fn_800504FC(...) {
     lwz r3, 0xc(r28)
     cmplwi r3, 0x0
     beq L80050558
-    bl fn_8000D354
+    bl FindNamedEntry
     b L8005055C
     L80050558:
     li r3, 0x0
@@ -524,12 +524,12 @@ asm void fn_800504FC(...) {
     addi r3, r27, 0x1bc
     li r29, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050594
     addi r3, r28, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L800505AC
     li r29, 0x1
@@ -537,7 +537,7 @@ asm void fn_800504FC(...) {
     L80050594:
     addi r3, r28, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L800505AC
     li r29, 0x1
@@ -567,7 +567,7 @@ asm void fn_800504FC(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800506C4
     L8005060C:
     mr r3, r30
@@ -581,7 +581,7 @@ asm void fn_800504FC(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r30, r3
     bne L80050660
     li r3, 0x0
@@ -589,7 +589,7 @@ asm void fn_800504FC(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800506C4
     L80050660:
     bl fn_8004B158
@@ -614,7 +614,7 @@ asm void fn_800504FC(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800506C4
     L800506C0:
     mr r3, r30
@@ -653,7 +653,7 @@ asm void fn_800506E0(...) {
     lwz r3, 0xc(r28)
     cmplwi r3, 0x0
     beq L8005073C
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050740
     L8005073C:
     li r3, 0x0
@@ -663,12 +663,12 @@ asm void fn_800506E0(...) {
     addi r3, r27, 0x1bc
     li r29, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050778
     addi r3, r28, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050790
     li r29, 0x1
@@ -676,7 +676,7 @@ asm void fn_800506E0(...) {
     L80050778:
     addi r3, r28, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050790
     li r29, 0x1
@@ -706,7 +706,7 @@ asm void fn_800506E0(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800508A8
     L800507F0:
     mr r3, r30
@@ -720,7 +720,7 @@ asm void fn_800506E0(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r30, r3
     bne L80050844
     li r3, 0x0
@@ -728,7 +728,7 @@ asm void fn_800506E0(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800508A8
     L80050844:
     bl fn_8004B158
@@ -753,7 +753,7 @@ asm void fn_800506E0(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L800508A8
     L800508A4:
     mr r3, r30
@@ -795,7 +795,7 @@ asm void fn_800508C4(...) {
     lwz r3, 0xc(r29)
     cmplwi r3, 0x0
     beq L8005092C
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050930
     L8005092C:
     li r3, 0x0
@@ -805,12 +805,12 @@ asm void fn_800508C4(...) {
     addi r3, r28, 0x1bc
     li r30, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050968
     addi r3, r29, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050980
     li r30, 0x1
@@ -818,7 +818,7 @@ asm void fn_800508C4(...) {
     L80050968:
     addi r3, r29, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050980
     li r30, 0x1
@@ -848,7 +848,7 @@ asm void fn_800508C4(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050A98
     L800509E0:
     mr r3, r31
@@ -862,7 +862,7 @@ asm void fn_800508C4(...) {
     crxor 6, 6, 6
     bl sprintf
     addi r3, r1, 0x8
-    bl fn_8000D354
+    bl FindNamedEntry
     mr. r29, r3
     bne L80050A34
     li r3, 0x0
@@ -870,7 +870,7 @@ asm void fn_800508C4(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050A98
     L80050A34:
     bl fn_8004B158
@@ -895,7 +895,7 @@ asm void fn_800508C4(...) {
     lis r3, lbl_8026AB18@ha
     addi r3, r3, lbl_8026AB18@l
     addi r3, r3, 0x53
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050A98
     L80050A94:
     mr r3, r29
@@ -927,7 +927,7 @@ asm void fn_80050AB8(...) {
     lwz r3, 0xc(r3)
     cmplwi r3, 0x0
     beq L80050AFC
-    bl fn_8000D354
+    bl FindNamedEntry
     b L80050B00
     L80050AFC:
     li r3, 0x0
@@ -937,12 +937,12 @@ asm void fn_80050AB8(...) {
     addi r3, r29, 0x1bc
     li r30, 0x0
     li r4, 0x8
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050B38
     addi r3, r31, 0x1c
     li r4, 0x9
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050B50
     li r30, 0x1
@@ -950,7 +950,7 @@ asm void fn_80050AB8(...) {
     L80050B38:
     addi r3, r31, 0x1c
     li r4, 0x2
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L80050B50
     li r30, 0x1

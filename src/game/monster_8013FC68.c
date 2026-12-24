@@ -2,12 +2,12 @@
 extern char __files[];
 extern char lbl_80367AD8;
 extern int fprintf(void* arg0, const char* arg1, ...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009B98(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_8022CF78(...);
 extern unsigned char lbl_80276A80[];
@@ -31,7 +31,7 @@ asm void fn_8013FC68(...) {
     lwz r0, 0x0(r3)
     lwz r4, 0x4(r3)
     stw r0, 0x0(r4)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r30)
     lwz r0, 0x0(r31)
     subi r3, r3, 0x1
@@ -92,7 +92,7 @@ asm void fn_8013FCE0(...) {
     stw r0, 0x0(r31)
     stw r5, 0x0(r30)
     b L3FD8C
-    bl fn_800C428C
+    bl OperatorDelete
     L3FD8C:
     lmw r26, 0x18(r1)
     lwz r0, 0x34(r1)
@@ -178,7 +178,7 @@ asm void fn_8013FE0C(...) {
     li r3, 0xff
     bl Prim2DSetAlphaScale
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

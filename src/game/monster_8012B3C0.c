@@ -3,18 +3,18 @@ extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetPosition(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void fn_8000CEE4(...);
 extern void DrawFormattedText(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8003F224(...);
 extern void fn_8003F47C(...);
 extern void fn_8005C84C(...);
@@ -560,7 +560,7 @@ asm void fn_8012B7DC(...) {
     mullw r0, r0, r4
     subf r0, r0, r5
     stw r0, 0x34(r30)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L2bf08
     L2bbe8:
     rlwinm. r0, r3, 0, 29, 30
@@ -575,7 +575,7 @@ asm void fn_8012B7DC(...) {
     mullw r0, r0, r4
     subf r0, r0, r5
     stw r0, 0x34(r30)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L2bf08
     L2bc20:
     lwz r3, 0x4(r4)
@@ -585,7 +585,7 @@ asm void fn_8012B7DC(...) {
     li r0, 0x270f
     mr r3, r30
     stw r0, 0x34(r30)
-    bl fn_8000C188
+    bl ProcClearCallback
     b L2bf08
     L2bc44:
     lwz r0, 0x8(r4)
@@ -784,7 +784,7 @@ asm void fn_8012B7DC(...) {
     mr r4, r30
     la r3, lbl_80367A9C
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     b L2c208
     L2bf08:
     lbz r0, 0x40(r30)
@@ -978,7 +978,7 @@ asm void fn_8012B7DC(...) {
     li r6, 0xb4
     bl Prim2DSetColor
     lfs f1, lbl_8036A4C4(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     bl Prim2DIncrementPrimCount
     L2c208:
     lmw r27, 0x7c(r1)

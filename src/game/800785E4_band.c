@@ -1,7 +1,7 @@
 extern void fn_800AAB3C(void*);
 extern void fn_8004A224(void);
 extern void fn_8004A1F0(void);
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 
 extern unsigned char lbl_802EF4C8[0x18];
 extern char lbl_8026C0B8[];
@@ -18,11 +18,11 @@ int fn_80078618(void) {
 }
 
 void fn_8007863C(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x4ee]);
+    ResolveMessageText(&lbl_8026C0B8[0x4ee]);
 }
 
 void fn_80078668(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x4f6]);
+    ResolveMessageText(&lbl_8026C0B8[0x4f6]);
 }
 
 int fn_80078694(void) {

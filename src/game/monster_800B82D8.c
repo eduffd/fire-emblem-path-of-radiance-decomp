@@ -1,15 +1,15 @@
 
-extern void fn_8000BCA4(...);
+extern void FindProcInstanceByName(...);
 extern void fn_8000BD98(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_80013864(...);
 extern void fn_80013874(...);
 extern void fn_80019E04(...);
 extern void fn_80025680(...);
 extern void fn_80025690(...);
-extern void fn_80033418(...);
+extern void DumpBattleAnimFields(...);
 extern void fn_8006F014(...);
 extern void fn_8006F020(...);
 extern void fn_8006F09C(...);
@@ -191,7 +191,7 @@ asm void fn_800B841C(...) {
     lis r3, lbl_80330EAC@ha
     addi r3, r3, lbl_80330EAC@l
     addi r3, r3, 0x8a0
-    bl fn_80033418
+    bl DumpBattleAnimFields
     clrlwi. r0, r31, 24
     beq LB84c8
     lis r3, lbl_80330EAC@ha
@@ -388,7 +388,7 @@ asm void fn_800B870C(...) {
     li r3, 0x0
     b LB873c
     LB8738:
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     LB873c:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -469,7 +469,7 @@ asm void fn_800B8804(...) {
     clrlwi. r0, r3, 24
     bne LB882c
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LB882c:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -574,7 +574,7 @@ asm void fn_800B8938(...) {
     clrlwi. r0, r3, 24
     bne LB8960
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LB8960:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -1048,7 +1048,7 @@ asm void fn_800B8ED0(...) {
     li r3, 0x0
     b LB8f84
     LB8f04:
-    bl fn_8000E0E4
+    bl ResolveMessageText
     li r4, 0xa
     bl strchr
     cmplwi r3, 0x0
@@ -1056,7 +1056,7 @@ asm void fn_800B8ED0(...) {
     lis r3, lbl_8026ECB8@ha
     addi r3, r3, lbl_8026ECB8@l
     addi r3, r3, 0xa3c
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     mr r4, r31
     li r5, 0x0
     li r6, 0x0
@@ -1066,7 +1066,7 @@ asm void fn_800B8ED0(...) {
     lis r3, lbl_8026ECB8@ha
     addi r3, r3, lbl_8026ECB8@l
     addi r3, r3, 0xa3c
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     mr r4, r31
     li r5, 0x0
     li r6, 0x0

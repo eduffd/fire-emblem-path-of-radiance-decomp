@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_8005A028(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
@@ -165,7 +165,7 @@ asm void fn_80049594(...) {
     cmpw r3, r0
     bne L497F0
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     L497F0:
     psq_l f31, 0x148(r1), 0, 0
     lfd f31, 0x140(r1)

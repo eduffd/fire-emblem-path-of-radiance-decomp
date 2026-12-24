@@ -1,6 +1,6 @@
 
 extern void EvaluateEaseCurve(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern int lbl_80367110;
 extern float lbl_8036AA34;
@@ -105,7 +105,7 @@ asm void fn_8016B800(...) {
     clrlwi. r0, r0, 31
     beq L6B96C
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r3, 0x60(r31)
     bl DestroyProcInstance
     b L6B9D8
@@ -134,7 +134,7 @@ asm void fn_8016B800(...) {
     cmpwi r0, 0x1e
     blt L6B9D8
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r3, 0x60(r31)
     bl DestroyProcInstance
     L6B9D8:

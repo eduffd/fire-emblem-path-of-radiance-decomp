@@ -4,7 +4,7 @@ extern void fn_8000D3EC(...);
 extern void fn_8001D2C8(...);
 extern void fn_800285C0(...);
 extern void fn_80036150(...);
-extern void fn_80037BBC(...);
+extern void GetItemSlot(...);
 extern void fn_801044E0(...);
 extern void fn_8019C85C(...);
 extern void fn_801A3B40(...);
@@ -209,7 +209,7 @@ asm void fn_801A2D2C(...) {
     addi r30, r3, lbl_802EF4C8@l
     lwz r3, 0x4(r30)
     lbz r4, 0x14(r30)
-    bl fn_80037BBC
+    bl GetItemSlot
     bl fn_8001D2C8
     lis r4, lbl_8027B368@ha
     addi r5, r4, lbl_8027B368@l
@@ -219,7 +219,7 @@ asm void fn_801A2D2C(...) {
     bl fn_800056CC
     lwz r3, 0x4(r30)
     lbz r4, 0x14(r30)
-    bl fn_80037BBC
+    bl GetItemSlot
     lwz r4, 0x0(r3)
     cmplwi r4, 0x0
     beq L801A2DBC

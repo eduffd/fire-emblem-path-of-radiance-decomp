@@ -1,6 +1,6 @@
 
 extern void fn_8000D1D0(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_8000D3EC(...);
 extern void fn_80011A5C(...);
 extern void fn_80011EDC(...);
@@ -10,7 +10,7 @@ extern void fn_8005C4C4(...);
 extern void fn_8005C6A0(...);
 extern void fn_8005C7E8(...);
 extern void fn_8005C84C(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void strcmp(...);
 
 extern unsigned char lbl_80267E28[];
@@ -192,7 +192,7 @@ asm void fn_80013A90(...) {
     stw r4, lbl_80367180(r0)
     lwz r0, 0x18(r4)
     stw r0, lbl_8036718C(r0)
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     stw r3, lbl_80367184(r0)
     bne L_80013ACC
@@ -577,7 +577,7 @@ asm void fn_80013F6C(...) {
     mr r30, r3
     slwi r3, r31, 2
     stw r0, lbl_803671A8(r0)
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x0(r30)
     lwz r0, 0x0(r30)
     cmplwi r0, 0x0
@@ -623,7 +623,7 @@ asm void fn_80014000(...) {
     stw r6, lbl_803671A8(r0)
     stw r6, lbl_80367190(r0)
     sth r6, lbl_80367196(r0)
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     stw r3, lbl_80367198(r0)
     bne L_80014060
@@ -639,7 +639,7 @@ asm void fn_80014000(...) {
     slwi r3, r31, 4
     li r5, 0x0
     sth r0, lbl_8036719E(r0)
-    bl fn_800C4638
+    bl HeapAllocWrapper
     cmplwi r3, 0x0
     stw r3, lbl_803671A0(r0)
     bne L_8001409C

@@ -1,5 +1,5 @@
 
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_80019F04(...);
 extern unsigned char lbl_802B14E4[];
 extern unsigned char lbl_802CA264[];
@@ -96,7 +96,7 @@ L4BD4C:
     addi r4, r1, 0x8
     li r29, 0x0
     li r3, 0x4
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lis r3, lbl_802B14E4@ha
     li r0, 0x35
     addi r5, r3, lbl_802B14E4@l

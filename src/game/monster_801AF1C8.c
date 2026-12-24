@@ -2,13 +2,13 @@
 extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char lbl_80330708[];
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_80094ABC(...);
 extern void fn_800C3C1C(...);
 extern void fn_8011D79C(...);
 extern void fn_8013AC54(...);
 extern void FindWorkValue(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
 extern void fn_8014D8DC(...);
@@ -39,7 +39,7 @@ asm void fn_801AF1C8(...) {
     addi r5, r1, 0x10
     li r6, 0x0
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     li r3, 0x138
     li r0, 0x74
     sth r3, 0xc(r1)
@@ -145,7 +145,7 @@ asm void fn_801AF2E0(...) {
     sth r0, 0x8(r1)
     li r6, 0x0
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r3, 0x6c(r30)
     lwz r3, 0x2c(r3)
     bl fn_8011D79C
@@ -164,7 +164,7 @@ asm void fn_801AF2E0(...) {
     LAF3E8:
     mr r3, r30
     li r4, 0x18
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LAF3F4:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)

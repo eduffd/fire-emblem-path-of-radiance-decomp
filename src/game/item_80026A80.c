@@ -1,13 +1,13 @@
 
 extern void fn_8000D864(...);
 extern void fn_8000D910(...);
-extern void fn_8001C5F8(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C690(...);
 extern void fn_8001D070(...);
 extern void fn_8001D2C8(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8007386C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_801A4624(...);
 extern void fn_801A46BC(...);
 extern void fn_801B79A0(...);
@@ -93,7 +93,7 @@ L26c84:
     bl fn_8000D864
     addi r3, r31, 0x1bc
     li r4, 0x1
-    bl fn_80105BC0
+    bl HasSkill
     lis r4, lbl_80268E40@ha
     addi r5, r4, lbl_80268E40@l
     mr r4, r3
@@ -153,7 +153,7 @@ L26d8c:
 L26da0:
     mr r3, r29
     mr r4, r28
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     cmplwi r3, 0x0
     beq L26dfc
     lwz r0, 0x0(r3)
@@ -171,7 +171,7 @@ L26da0:
     bl fn_8007386C
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     li r3, 0x1
     b L26e0c
 L26dfc:

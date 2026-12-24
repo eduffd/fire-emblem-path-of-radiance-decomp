@@ -5062,7 +5062,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A354
 
@@ -5087,7 +5087,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A3A8
 
@@ -5112,7 +5112,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A3FC
 
@@ -5137,7 +5137,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A450
 
@@ -5162,7 +5162,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A4A4
 
@@ -5187,7 +5187,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A4F8
 
@@ -5212,7 +5212,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_80071CE8
 .endobj lbl_8029A54C
 
@@ -5458,7 +5458,7 @@
 	.4byte fn_80025568
 	.4byte fn_80025570
 	.4byte fn_80025578
-	.4byte fn_80071B88
+	.4byte MenuItemSetupRenderState
 	.4byte fn_801F1848
 .endobj lbl_8029A874
 

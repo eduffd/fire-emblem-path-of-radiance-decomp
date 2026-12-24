@@ -1,4 +1,4 @@
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 extern void CreateProcChild(void*);
 extern void* fn_800241C8(void*);
 extern unsigned char fn_801E3620(void*);
@@ -25,11 +25,11 @@ unsigned char fn_800736F0(void) {
 }
 
 void fn_80073740(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x24c]);
+    ResolveMessageText(&lbl_8026BE40[0x24c]);
 }
 
 void fn_8007376C(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x254]);
+    ResolveMessageText(&lbl_8026BE40[0x254]);
 }
 
 int fn_80073798(int arg0, void* arg1, void* arg2) {
@@ -41,9 +41,9 @@ int fn_80073798(int arg0, void* arg1, void* arg2) {
 }
 
 void fn_800737DC(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x25d]);
+    ResolveMessageText(&lbl_8026BE40[0x25d]);
 }
 
 void fn_80073808(void) {
-    fn_8000E0E4(&lbl_8026BE40[0x267]);
+    ResolveMessageText(&lbl_8026BE40[0x267]);
 }

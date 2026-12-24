@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
 extern void fn_8000C5B8(...);
 extern void CreateProcChild(...);
@@ -61,7 +61,7 @@ asm void fn_80177D50(...) {
     mr r31, r3
     stb r0, 0x8(r4)
     li r4, 0x16
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r3, 0x5c(r31)
     bl fn_8000C5B8
     li r3, 0x4

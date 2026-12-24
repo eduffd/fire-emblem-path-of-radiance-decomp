@@ -1,8 +1,8 @@
 
 extern void FindTableRecord(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800E2CF4(...);
 extern void fn_800E2E60(...);
 extern void fn_800E2E68(...);
@@ -138,7 +138,7 @@ asm void fn_800E2370(...) {
     stw r0, 0x68(r1)
     stw r0, 0x70(r1)
     stw r0, 0x6c(r1)
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x114
     addi r5, r1, 0x5c
@@ -152,13 +152,13 @@ asm void fn_800E2370(...) {
     bl SetString
     addi r3, r1, 0x5c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271C50@ha
     addi r3, r1, 0x50
     addi r4, r4, lbl_80271C50@l
     addi r5, r1, 0x18
     addi r4, r4, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xf4
     addi r5, r1, 0x50
@@ -167,13 +167,13 @@ asm void fn_800E2370(...) {
     addi r3, r1, 0x50
     li r4, -0x1
     stw r0, 0x64(r29)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271C50@ha
     addi r3, r1, 0x44
     addi r4, r4, lbl_80271C50@l
     addi r5, r1, 0x14
     addi r4, r4, 0xd
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xd4
     addi r5, r1, 0x44
@@ -182,13 +182,13 @@ asm void fn_800E2370(...) {
     addi r3, r1, 0x44
     li r4, -0x1
     stfs f0, 0x6c(r29)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271C50@ha
     addi r3, r1, 0x38
     addi r4, r4, lbl_80271C50@l
     addi r5, r1, 0x10
     addi r4, r4, 0x13
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0xb4
     addi r5, r1, 0x38
@@ -197,13 +197,13 @@ asm void fn_800E2370(...) {
     addi r3, r1, 0x38
     li r4, -0x1
     stw r0, 0x68(r29)
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271C50@ha
     addi r3, r1, 0x2c
     addi r4, r4, lbl_80271C50@l
     addi r5, r1, 0xc
     addi r4, r4, 0x1a
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x94
     addi r5, r1, 0x2c
@@ -211,13 +211,13 @@ asm void fn_800E2370(...) {
     lwz r28, 0x94(r1)
     addi r3, r1, 0x2c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lis r4, lbl_80271C50@ha
     addi r3, r1, 0x20
     addi r4, r4, lbl_80271C50@l
     addi r5, r1, 0x8
     addi r4, r4, 0x21
-    bl fn_800C9ABC
+    bl ConstructString
     mr r4, r30
     addi r3, r1, 0x74
     addi r5, r1, 0x20
@@ -226,7 +226,7 @@ asm void fn_800E2370(...) {
     addi r3, r1, 0x20
     li r4, -0x1
     stw r0, 0x78(r29)
-    bl fn_800C9A60
+    bl DestroyString
     cmpwi r28, 0x0
     beq LE2620
     mr r3, r31
@@ -295,7 +295,7 @@ asm void fn_800E2370(...) {
     stw r3, 0x60(r29)
     addi r3, r1, 0x68
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x174(r1)
     mr r3, r29
     lwz r31, 0x16c(r1)

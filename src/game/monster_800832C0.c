@@ -5,7 +5,7 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetAlphaScale(...);
@@ -17,13 +17,13 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80037904(...);
 extern void fn_800386B0(...);
 extern void fn_8003A1E0(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_8003A778(...);
 extern void fn_8003AA40(...);
 extern void fn_8003ACF8(...);
@@ -31,7 +31,7 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003B490(...);
 extern void fn_8003B4D4(...);
 extern void fn_8003B518(...);
@@ -68,7 +68,7 @@ extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 
 extern unsigned char lbl_8026C86C[];
 extern unsigned char lbl_802F0308[];
@@ -189,7 +189,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x31b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r29, r3
     bl Prim2DBeginStateSetup
     li r3, 0x0
@@ -263,7 +263,7 @@ asm void fn_800832C0(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f0, lbl_803694D4(r0)
     fmr f2, f31
     lfs f3, lbl_80369418(r0)
@@ -340,7 +340,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x329
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_803695D8(r0)
     mr r8, r3
     lfs f0, lbl_8036944C(r0)
@@ -419,7 +419,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x330
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_80369574(r0)
     fctiwz f3, f31
     lfs f1, lbl_80369430(r0)
@@ -492,7 +492,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x338
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_80369578(r0)
     fctiwz f3, f31
     lfs f1, lbl_80369430(r0)
@@ -565,7 +565,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x340
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_803695DC(r0)
     mr r8, r3
     lfs f0, lbl_803694A4(r0)
@@ -640,7 +640,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x349
-    bl fn_8000E0E4
+    bl ResolveMessageText
     fctiwz f3, f27
     lfs f1, lbl_80369430(r0)
     fctiwz f0, f30
@@ -709,7 +709,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x351
-    bl fn_8000E0E4
+    bl ResolveMessageText
     fctiwz f3, f27
     lfs f1, lbl_80369430(r0)
     fctiwz f0, f29
@@ -778,7 +778,7 @@ asm void fn_800832C0(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x358
-    bl fn_8000E0E4
+    bl ResolveMessageText
     fctiwz f3, f27
     lfs f1, lbl_80369430(r0)
     fctiwz f0, f31
@@ -1053,7 +1053,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f1, lbl_803695E4(r0)
     lfs f0, lbl_803695E8(r0)
     fadds f25, f1, f28
@@ -1129,7 +1129,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_80369418(r0)
     fmr f1, f28
     fmr f2, f27
@@ -1268,7 +1268,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f1, lbl_80369524(r0)
     lfs f0, lbl_8036949C(r0)
     fadds f24, f1, f28
@@ -1351,7 +1351,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f1, lbl_803695FC(r0)
     fmr f4, f26
     lfs f0, lbl_803694CC(r0)
@@ -1428,7 +1428,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f1, lbl_803695FC(r0)
     lfs f0, lbl_803694CC(r0)
     fadds f23, f1, f28
@@ -1505,7 +1505,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f1, lbl_80369608(r0)
     fmr f4, f26
     lfs f0, lbl_80369480(r0)
@@ -1582,7 +1582,7 @@ asm void fn_80083F08(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_80369418(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f1, lbl_80369608(r0)
     lfs f0, lbl_80369480(r0)
     fadds f24, f1, f28
@@ -1713,7 +1713,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x364
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_80369620(r0)
     mr r8, r3
     lfs f0, lbl_8036959C(r0)
@@ -1755,7 +1755,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x36a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f2, lbl_80369628(r0)
     fctiwz f0, f23
     lfs f1, lbl_80369430(r0)
@@ -1822,7 +1822,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x370
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_803695FC(r0)
     mr r8, r3
     lfs f0, lbl_80369634(r0)
@@ -1862,7 +1862,7 @@ asm void fn_80083F08(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     mr r3, r30
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lfs f1, lbl_80369498(r0)
     fctiwz f0, f31
     lis r4, lbl_8026C86C@ha
@@ -1885,7 +1885,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x376
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036963C(r0)
     mr r8, r3
     lfs f0, lbl_80369438(r0)
@@ -1905,7 +1905,7 @@ asm void fn_80083F08(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     lfs f1, lbl_80369640(r0)
     fctiwz f0, f23
     lis r4, lbl_8026C86C@ha
@@ -1928,7 +1928,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x37d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f2, lbl_80369644(r0)
     fctiwz f0, f23
     lfs f1, lbl_80369430(r0)
@@ -1967,7 +1967,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x384
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_80369648(r0)
     fctiwz f3, f29
     lfs f1, lbl_80369430(r0)
@@ -2024,7 +2024,7 @@ asm void fn_80083F08(...) {
     lis r3, lbl_8026C86C@ha
     addi r3, r3, lbl_8026C86C@l
     addi r3, r3, 0x38c
-    bl fn_8000E0E4
+    bl ResolveMessageText
     fctiwz f3, f29
     lfs f1, lbl_80369430(r0)
     fctiwz f0, f31
@@ -2128,7 +2128,7 @@ asm void fn_80083F08(...) {
     addi r4, r1, 0x24
     addi r3, r1, 0x120
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, lbl_8036943C(r0)
     addi r3, r1, 0xf0
     lfs f24, 0x24(r1)

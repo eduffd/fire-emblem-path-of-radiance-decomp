@@ -3,7 +3,7 @@ extern void OSGetTime(...);
 extern void OSTicksToCalendarTime(...);
 extern void __div2i(...);
 extern void fn_800056CC(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void fn_80016628(...);
 extern void fn_80016A3C(...);
 extern void fn_80025C5C(...);
@@ -15,10 +15,10 @@ extern void fn_800C2980(...);
 extern void fn_800C3364(...);
 extern void fn_800C33C0(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800EC0A4(...);
 extern void fn_800EC1F8(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80105D4C(...);
 extern void fn_8010FB7C(...);
 extern void fn_8010FBA8(...);
@@ -56,7 +56,7 @@ asm void fn_801E3570(...) {
     LE3590:
     addi r3, r3, 0x30
     clrlwi r4, r0, 24
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3
@@ -498,7 +498,7 @@ asm void fn_801E3B08(...) {
     lis r3, lbl_8027E980@ha
     addi r3, r3, lbl_8027E980@l
     addi r3, r3, 0x1c7
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r30, r3
     bl OSGetTime
     addi r5, r1, 0x30
@@ -750,7 +750,7 @@ asm void fn_801E3CA8(...) {
     lis r3, lbl_8027E980@ha
     addi r3, r3, lbl_8027E980@l
     addi r3, r3, 0x1c7
-    bl fn_8000E0E4
+    bl ResolveMessageText
     li r0, 0x3
     mr r31, r3
     li r3, 0x0
@@ -846,7 +846,7 @@ asm void fn_801E3CA8(...) {
     addi r4, r4, lbl_8027E980@l
     li r5, 0x0
     addi r4, r4, 0x14e
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r30, r3
     bl fn_800EC1F8
     lwz r5, 0x4c(r28)

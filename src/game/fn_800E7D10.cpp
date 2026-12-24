@@ -1,12 +1,12 @@
 /* game/fn_800E7D10.cpp: .text 0x800E7D10-0x800E7DA4 (0x94, 1 fn).
-   fn_800E7D10 builds a string via fn_800C9ABC, makes one virtual call
+   fn_800E7D10 builds a string via ConstructString, makes one virtual call
    through the vptr at obj+0x10 with the unadjusted this (row-1321/1513
    recipe), and tears the string down with fn_800C9A60. Slot = (vtable
    offset / 4) - 2; method at vptr+0x10 is slot 2 (v2). */
 
-extern "C" void fn_800C9ABC(void* arg0, void* arg1, void* arg2, void* arg3);
+extern "C" void ConstructString(void* arg0, void* arg1, void* arg2, void* arg3);
 extern "C" char* GetStringData(void* arg0);
-extern "C" void fn_800C9A60(void* arg0, int arg1);
+extern "C" void DestroyString(void* arg0, int arg1);
 extern "C" void fn_800DF664(void);
 
 extern char lbl_80272230[];
@@ -49,9 +49,9 @@ extern "C" void fn_800E7D10(Mon* arg0, void* arg1) {
     Str s0c;
     int t8;
 
-    fn_800C9ABC(&s0c, lbl_80272230 + 6, &t8, lbl_80272230);
+    ConstructString(&s0c, lbl_80272230 + 6, &t8, lbl_80272230);
     if (arg0->v2(GetStringData(&s0c), GetStringData(arg1)) != 0) {
         fn_800DF664();
     }
-    fn_800C9A60(&s0c, -1);
+    DestroyString(&s0c, -1);
 }

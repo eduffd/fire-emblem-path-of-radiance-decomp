@@ -1,16 +1,16 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_80040854(...);
 extern void fn_8005C7E8(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
 extern void fn_800C992C(...);
 extern void fn_800C99A0(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void fn_800CA6C8(...);
 extern void fn_800D5894(...);
 extern void fn_800D74FC(...);
@@ -67,7 +67,7 @@ asm void fn_800DAB50(...) {
     bl fn_801C777C
     mr r3, r31
     li r4, 0x1
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lbz r0, lbl_803678BD(r0)
     cmplwi r0, 0x0
     bne LDB0F0
@@ -90,7 +90,7 @@ asm void fn_800DAB50(...) {
     bctrl
     mr r3, r31
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r0, 0x0
     stb r0, lbl_803678BE(r0)
     b LDB0F0
@@ -158,7 +158,7 @@ asm void fn_800DAB50(...) {
     addi r4, r4, lbl_802711B0@l
     addi r5, r1, 0x8
     addi r4, r4, 0x1c5
-    bl fn_800C9ABC
+    bl ConstructString
     lwz r4, 0x4(r30)
     mr r3, r29
     addi r5, r1, 0x24
@@ -171,7 +171,7 @@ asm void fn_800DAB50(...) {
     beq LDAD48
     addi r3, r1, 0x24
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     LDAD48:
     lwz r3, 0x4(r30)
     mr r4, r29
@@ -181,10 +181,10 @@ asm void fn_800DAB50(...) {
     bctrl
     addi r3, r1, 0x18
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r1, 0xc
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     li r0, 0x1
     stb r0, lbl_803678BF(r0)
     LDAD80:
@@ -351,15 +351,15 @@ asm void fn_800DAB50(...) {
     beq LDAFF0
     addi r3, r29, 0x1a8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r29, 0x19c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r29
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     mr r3, r29
-    bl fn_800C428C
+    bl OperatorDelete
     LDAFF0:
     bl fn_801C777C
     lwz r3, 0x8c(r30)
@@ -373,10 +373,10 @@ asm void fn_800DAB50(...) {
     bl fn_80040854
     addi r3, r30, 0x7c
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addi r3, r30, 0x70
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     addic. r0, r30, 0x64
     beq LDB048
     addic. r0, r30, 0x64
@@ -426,13 +426,13 @@ asm void fn_800DAB50(...) {
     lwz r3, 0x24(r30)
     cmplwi r3, 0x0
     beq LDB0E0
-    bl fn_800C428C
+    bl OperatorDelete
     LDB0E0:
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     LDB0E8:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LDB0F0:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)

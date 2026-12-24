@@ -2,7 +2,7 @@
 extern void fn_80015648(...);
 extern void fn_80017318(...);
 extern void fn_80037814(...);
-extern void fn_8003A398(...);
+extern void CalculateMovement(...);
 extern void fn_800FB64C(...);
 extern void fn_800FB6FC(...);
 extern void fn_800FB7A8(...);
@@ -333,7 +333,7 @@ asm void fn_800FBD38(...) {
     lbz r27, 0x19f(r19)
     extsb r20, r20
     extsb r27, r27
-    bl fn_8003A398
+    bl CalculateMovement
     lis r4, lbl_802CA518@ha
     extsb r5, r3
     addi r3, r4, lbl_802CA518@l

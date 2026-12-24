@@ -19,7 +19,7 @@ extern void* lbl_80367B8C;
 extern void* lbl_80367B90;
 extern void* lbl_80367B94[2];
 
-extern char* fn_8000E0E4(char*);
+extern char* ResolveMessageText(char*);
 extern int sprintf(char*, char*, ...);
 
 void fn_8014E350(void) {
@@ -82,7 +82,7 @@ static inline unsigned char check_prefix_at(int i) {
     if (item == 0) {
         return 0;
     }
-    p = fn_8000E0E4(item);
+    p = ResolveMessageText(item);
     if (p[0] != '$') {
         return 0;
     }

@@ -15,7 +15,7 @@ extern struct S80330D68 {
 
 extern int fn_8005C6A0(void* arg0);
 extern void fn_8006EEFC(void* arg0, void* arg1);
-extern void fn_8000C188(void* arg0);
+extern void ProcClearCallback(void* arg0);
 
 void fn_80168D68(void* arg) {
     unsigned char flag;
@@ -27,6 +27,6 @@ void fn_80168D68(void* arg) {
         flag = 1;
     }
     if (flag) {
-        fn_8000C188(arg);
+        ProcClearCallback(arg);
     }
 }

@@ -1,5 +1,5 @@
 
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_8011D650(...);
 extern void fn_8011D79C(...);
 extern unsigned char lbl_80275048[];
@@ -44,7 +44,7 @@ asm void fn_80126A98(...) {
     bl fn_8011D650
     L26B18:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0

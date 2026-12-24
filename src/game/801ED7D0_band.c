@@ -10,7 +10,7 @@ typedef struct Work {
 } Work;
 
 extern int fn_8005E55C(void);
-extern char* fn_8000E0E4(char*);
+extern char* ResolveMessageText(char*);
 extern void fn_8000D864(int, char*);
 extern void fn_801B79A0(void*, int, int, int);
 extern void ARQPostRequest(void*, int, int, int, int, int, int, void (*)(int));
@@ -46,6 +46,6 @@ void fn_801ED848(Work* arg, void* dst, void (*cb)(int), int cbarg) {
 }
 
 void fn_801ED8CC(Work* arg) {
-    fn_8000D864(0, fn_8000E0E4(lbl_8029A734[lbl_802EF4C8[0x14]]));
-    fn_801B79A0(fn_8000E0E4(&lbl_8027F26C[0x17e]), 0, (int)arg, 0);
+    fn_8000D864(0, ResolveMessageText(lbl_8029A734[lbl_802EF4C8[0x14]]));
+    fn_801B79A0(ResolveMessageText(&lbl_8027F26C[0x17e]), 0, (int)arg, 0);
 }

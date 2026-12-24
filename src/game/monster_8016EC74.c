@@ -3,21 +3,21 @@ extern void fn_8000A3F8(...);
 extern void fn_8000A408(...);
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8000C5E0(...);
 extern void CreateProcChild(...);
-extern void fn_8000D354(...);
-extern void fn_8001CB64(...);
+extern void FindNamedEntry(...);
+extern void GetItemFlags(...);
 extern void fn_8001D580(...);
 extern void fn_80023FF4(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_80037E00(...);
 extern void fn_8003BE50(...);
 extern void fn_8003C15C(...);
 extern void fn_80091D74(...);
 extern void fn_800951D0(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_80138808(...);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
@@ -25,7 +25,7 @@ extern void fn_8013BE3C(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
 extern void fn_8013FED0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void StartSoundEffect(...);
 extern void fn_80164A48(...);
@@ -240,7 +240,7 @@ asm void fn_8016EEA8(...) {
     lwz r31, lbl_802EF4C8@l(r4)
     li r4, 0x9
     addi r3, r31, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L6eeec
     ori r0, r30, 0x1
@@ -263,7 +263,7 @@ asm void fn_8016EEA8(...) {
     bl fn_8003C15C
     mr r3, r29
     li r4, 0x35
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L6ef3c
     L6ef30:
     mr r3, r31
@@ -324,7 +324,7 @@ asm void fn_8016EF58(...) {
     L6eff0:
     lbz r4, 0x65(r30)
     mr r3, r30
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -390,7 +390,7 @@ asm void fn_8016F0C4(...) {
     mflr r0
     stw r0, 0x14(r1)
     lbz r4, 0x65(r3)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -432,9 +432,9 @@ asm void fn_8016F0E8(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r29
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)
@@ -479,7 +479,7 @@ asm void fn_8016F1D4(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -515,7 +515,7 @@ asm void fn_8016F220(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lis r3, lbl_802EF4C8@ha
     addi r3, r3, lbl_802EF4C8@l
     lwz r3, 0x0(r3)
@@ -535,7 +535,7 @@ asm void fn_8016F220(...) {
     bl fn_80138808
     L6f2cc:
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -579,7 +579,7 @@ asm void fn_8016F32C(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -615,9 +615,9 @@ asm void fn_8016F378(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -649,7 +649,7 @@ asm void fn_8016F404(...) {
     crxor 6, 6, 6
     bl sprintf
     mr r3, r31
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r0, r3
     mr r3, r30
     mr r4, r0
@@ -677,7 +677,7 @@ asm void fn_8016F484(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -713,9 +713,9 @@ asm void fn_8016F4D0(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -747,7 +747,7 @@ asm void fn_8016F55C(...) {
     crxor 6, 6, 6
     bl sprintf
     mr r3, r31
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r0, r3
     mr r3, r30
     mr r4, r0
@@ -775,7 +775,7 @@ asm void fn_8016F5DC(...) {
     bl FindWorkValue
     mr r4, r3
     mr r3, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -805,7 +805,7 @@ asm void fn_8016F628(...) {
     sth r3, 0x4c(r31)
     mr r3, r30
     mr r4, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -841,7 +841,7 @@ asm void fn_8016F694(...) {
     sth r3, 0x4c(r29)
     mr r3, r31
     li r4, 0x2b
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L6f774
     L6f6fc:
     lis r3, lbl_802EF4C8@ha
@@ -876,7 +876,7 @@ asm void fn_8016F694(...) {
     L6f768:
     mr r3, r31
     li r4, 0x2c
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L6f774:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -922,7 +922,7 @@ asm void fn_8016F790(...) {
     lbz r0, 0x5(r31)
     extrwi. r0, r0, 1, 24
     beq L6f870
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x1
     lwz r3, 0x4(r3)
@@ -952,7 +952,7 @@ asm void fn_8016F790(...) {
     b L6f884
     L6f87c:
     li r4, 0x2b
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L6f884:
     mr r3, r30
     li r4, -0x1000
@@ -1064,7 +1064,7 @@ asm void fn_8016F8CC(...) {
     clrlwi. r0, r3, 24
     bne L6fb68
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x200
     lwz r3, 0x4(r3)
@@ -1076,7 +1076,7 @@ asm void fn_8016F8CC(...) {
     or. r0, r3, r0
     bne L6fa78
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -1130,7 +1130,7 @@ asm void fn_8016F8CC(...) {
     mr r4, r29
     stb r0, 0x24(r3)
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     mr r3, r29
     li r4, -0x1000
     li r5, 0x0
@@ -1143,7 +1143,7 @@ asm void fn_8016F8CC(...) {
     bl SetObjectText
     L6fb48:
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     lis r3, lbl_80278080@ha
     li r4, 0x64
     addi r3, r3, lbl_80278080@l
@@ -1246,7 +1246,7 @@ asm void fn_8016F8CC(...) {
     L6fcc8:
     mr r3, r29
     li r4, 0x2c
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_80278080@ha
     li r4, 0x64
     addi r3, r3, lbl_80278080@l
@@ -1287,7 +1287,7 @@ asm void fn_8016FD08(...) {
     sth r3, 0x4c(r31)
     mr r3, r30
     mr r4, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
@@ -1324,7 +1324,7 @@ asm void fn_8016FDA4(...) {
     b L6fe44
     L6fdd4:
     li r31, 0x0
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r4, 0x0(r3)
     li r0, 0x200
     lwz r3, 0x4(r3)
@@ -1337,7 +1337,7 @@ asm void fn_8016FDA4(...) {
     or. r0, r3, r0
     bne L6fe40
     mr r3, r30
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r5, 0x0
     lwz r6, 0x4(r3)

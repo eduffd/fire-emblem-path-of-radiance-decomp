@@ -1,5 +1,5 @@
-extern int fn_8000E0E4(int);
+extern int ResolveMessageText(int);
 
 int fn_8005B73C(int* a) {
-    return fn_8000E0E4(a[1]);
+    return ResolveMessageText(a[1]);
 }

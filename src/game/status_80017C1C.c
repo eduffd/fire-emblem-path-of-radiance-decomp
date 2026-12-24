@@ -1,5 +1,5 @@
 
-extern void fn_8000C070(...);
+extern void ProcJumpToLabel(...);
 extern void fn_80017C1C(...);
 extern void fn_80018594(...);
 extern void fn_80059500(...);
@@ -569,7 +569,7 @@ asm void fn_800180F4(...) {
     bl fn_80017C1C
     mr r3, r30
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lwz r0, 0x54(r1)
     lwz r31, 0x4c(r1)
     lwz r30, 0x48(r1)

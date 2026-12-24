@@ -1,5 +1,5 @@
 
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern unsigned char lbl_8026AD80[];
 extern float lbl_80369108;
 extern float lbl_80369140;
@@ -17,7 +17,7 @@ asm void fn_80056A60(...) {
     stw r31, 0xc(r1)
     mr r31, r3
     li r3, 0x80
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x14(r31)
     li r4, 0xff
     lfs f0, lbl_80369108(r0)

@@ -11,19 +11,19 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8005AC24(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void fn_800C9874(...);
-extern void fn_800C9A60(...);
+extern void DestroyString(...);
 extern void fn_80104970(...);
 extern void fn_801057BC(...);
 extern void fn_8010586C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8013692C(...);
 extern void fn_80136AC4(...);
 extern void fn_80136F2C(...);
@@ -140,13 +140,13 @@ asm void fn_80135084(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036A5DC(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x1a
     lfs f1, lbl_8036A5DC(r0)
     srawi r0, r0, 1
     li r3, -0x1
     extsh r29, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     slwi r0, r3, 1
     mr r3, r31
     add r0, r0, r28
@@ -213,19 +213,19 @@ asm void fn_80135084(...) {
     addi r3, r1, 0x8
     li r4, -0x1
     addi r28, r28, 0x1a
-    bl fn_800C9A60
+    bl DestroyString
     b L352c8
     L352a4:
     extsb. r0, r3
     bne L352bc
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     b L352d0
     L352bc:
     addi r3, r1, 0x8
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     L352c8:
     addi r27, r27, 0x1
     b L351d4
@@ -290,7 +290,7 @@ asm void fn_8013535C(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036A5DC(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x1a
     mr r3, r29
     srawi r0, r0, 1
@@ -403,7 +403,7 @@ asm void fn_801354E8(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036A5DC(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r0, r3, 0x20
     mr r3, r27
     srawi r0, r0, 1
@@ -500,7 +500,7 @@ asm void fn_80135664(...) {
     lwz r3, 0xcc(r5)
     lbz r4, 0x18(r4)
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r0, r3, 24
     cntlzw r0, r0
     srwi r3, r0, 5
@@ -882,7 +882,7 @@ asm void fn_80135AC0(...) {
     bl Prim2DEndStateSetup
     lfs f1, lbl_8036A5DC(r0)
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subfic r3, r3, 0x20
     lha r0, 0x52(r26)
     srawi r4, r3, 1
@@ -1452,7 +1452,7 @@ asm void fn_801363C4(...) {
     extsh. r0, r4
     ble L36418
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L36418:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -1560,7 +1560,7 @@ asm void fn_801364A0(...) {
     extsh. r0, r30
     ble L36584
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L36584:
     lwz r0, 0x24(r1)
     mr r3, r31
@@ -1729,7 +1729,7 @@ asm void fn_8013670C(...) {
     extsh. r0, r31
     ble L367e0
     mr r3, r30
-    bl fn_800C428C
+    bl OperatorDelete
     L367e0:
     lwz r0, 0x24(r1)
     mr r3, r30

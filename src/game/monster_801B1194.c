@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8001BDC8(...);
 extern void fn_8001BE44(...);
 extern void fn_8001BEC0(...);
@@ -8,7 +8,7 @@ extern void fn_8001BF3C(...);
 extern void fn_8011D79C(...);
 extern void FindWorkValue(...);
 extern void fn_8014017C(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_801402A0(...);
 extern void StartSoundEffect(...);
 extern void fn_8014D268(...);
@@ -52,7 +52,7 @@ asm void fn_801B1194(...) {
     addi r3, r3, 0x36e
     bl StartSoundEffect
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LB1204:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
@@ -140,7 +140,7 @@ asm void fn_801B1218(...) {
     lha r7, 0xc(r28)
     sth r0, 0x10(r1)
     sth r7, 0x12(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r3, 0x40(r30)
     lha r0, 0x3e(r3)
     cmpwi r0, 0x4
@@ -180,7 +180,7 @@ asm void fn_801B1218(...) {
     b LB13E0
     LB13D8:
     li r4, 0xb
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LB13E0:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)

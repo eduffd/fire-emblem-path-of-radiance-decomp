@@ -2,10 +2,10 @@ extern char lbl_8026AC0C[];
 extern char lbl_80285968[];
 extern char lbl_80285990[];
 
-extern void fn_8000A388(void*, void*, void*);
+extern void ForEachProcInstanceByDescriptor(void*, void*, void*);
 extern void DestroyProcInstances(void*);
 extern unsigned int FindProcInstance(void*);
-extern void* fn_8000CAF0(void*, int);
+extern void* CreateProcInstance(void*, int);
 extern int fn_80145308(void);
 extern int fn_801451BC(void);
 extern void fn_800056CC(const char*, ...);
@@ -42,7 +42,7 @@ void* fn_800536FC(unsigned short id) {
     struct BtlAnmFind16 local;
     local.key = id;
     local.out = 0;
-    fn_8000A388(lbl_80285990, fn_80053750, &local);
+    ForEachProcInstanceByDescriptor(lbl_80285990, fn_80053750, &local);
     return local.out != 0 ? local.out : 0;
 }
 
@@ -59,7 +59,7 @@ void fn_8005376C(void) {
         fn_801451BC();
         fn_800056CC(lbl_8026AC0C + 0x12e);
     } else {
-        void* mgr = fn_8000CAF0(lbl_80285968, 4);
+        void* mgr = CreateProcInstance(lbl_80285968, 4);
         *(unsigned int*)((char*)mgr + 0x60) = 0;
     }
 }

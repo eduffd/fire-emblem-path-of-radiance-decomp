@@ -1,7 +1,7 @@
 
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void HeapAlloc(...);
 extern unsigned char lbl_80285990[];
 extern int lbl_80369080;
@@ -55,7 +55,7 @@ asm void fn_8005381C(...) {
     lbz r0, 0xb(r1)
     stb r4, 0x3a(r30)
     stb r0, 0x3b(r30)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x2c(r30)
     li r3, 0x3
     lfs f2, lbl_80369084(r0)
@@ -118,7 +118,7 @@ asm void fn_8005397C(...) {
     L539A4:
     lis r3, lbl_80285990@ha
     addi r3, r3, lbl_80285990@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     li r3, 0x60
     bl HeapAlloc
@@ -152,7 +152,7 @@ asm void fn_8005397C(...) {
     lbz r0, 0xb(r1)
     stb r4, 0x3a(r30)
     stb r0, 0x3b(r30)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x2c(r30)
     li r3, 0x3
     lfs f2, lbl_80369084(r0)

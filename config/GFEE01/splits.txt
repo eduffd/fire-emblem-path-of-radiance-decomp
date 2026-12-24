@@ -180,7 +180,7 @@ game/render_800076AC.c:
 game/prim2d_set_position.c:
 	.text       start:0x80007858 end:0x80007870
 
-game/fn_80007870.c:
+game/prim2d_set_z.c:
 	.text       start:0x80007870 end:0x80007884
 
 game/prim2d_increment_prim_count.c:
@@ -201,7 +201,7 @@ game/render_80009728.c:
 game/render_80009B28_band.c:
 	.text       start:0x80009B28 end:0x80009B80
 
-game/fn_80009B80.c:
+game/prim2d_set_rgb_scale.c:
 	.text       start:0x80009B80 end:0x80009B8C
 
 game/prim2d_set_alpha_scale.c:
@@ -261,7 +261,7 @@ game/fn_8000C068.c:
 game/render_8000C068.c:
 	.text       start:0x8000C070 end:0x8000C188
 
-game/fn_8000C188.c:
+game/proc_clear_callback.c:
 	.text       start:0x8000C188 end:0x8000C194
 
 game/fn_8000C194.c:
@@ -1034,7 +1034,7 @@ game/btlanm_800330F8.c:
 game/btlanm_800331D4_band.c:
 	.text       start:0x800331D4 end:0x80033418
 
-game/btlanm_80033418.c:
+game/dump_battle_anim_fields.c:
 	.text       start:0x80033418 end:0x80033E70
 
 game/btlanm_80033E70_band.c:
@@ -1141,10 +1141,10 @@ game/btlanm_80037818.c:
 game/fn_800378CC.c:
 	.text       start:0x800378CC end:0x80037BBC
 
-game/fn_80037BBC.c:
+game/get_item_slot.c:
 	.text       start:0x80037BBC end:0x80037BD0
 
-game/fn_80037BD0.c:
+game/get_item_slot_by_index.c:
 	.text       start:0x80037BD0 end:0x80037C20
 
 game/btlanm_80037BD0.c:
@@ -3696,7 +3696,7 @@ game/fn_800C4240.c:
 game/fn_800C426C.c:
 	.text       start:0x800C426C end:0x800C428C
 
-game/fn_800C428C.c:
+game/operator_delete.c:
 	.text       start:0x800C428C end:0x800C42AC
 
 game/fn_800C42AC.c:
@@ -3714,7 +3714,7 @@ game/fn_800C45B8.c:
 game/fn_800C4604.c:
 	.text       start:0x800C4604 end:0x800C4638
 
-game/fn_800C4638.c:
+game/heap_alloc_wrapper.c:
 	.text       start:0x800C4638 end:0x800C4664
 
 game/monster_800C4604.c:
@@ -3804,10 +3804,10 @@ game/fn_800C992C.c:
 game/fn_800C99A0.c:
 	.text       start:0x800C99A0 end:0x800C9A60
 
-game/fn_800C9A60.c:
+game/destroy_string.c:
 	.text       start:0x800C9A60 end:0x800C9ABC
 
-game/monster_800C9ABC.c:
+game/construct_string.c:
 	.text       start:0x800C9ABC end:0x800C9B6C
 
 game/fn_800C9B6C.c:
@@ -5195,7 +5195,7 @@ game/fn_80105A30.c:
 game/fn_80105A5C.c:
 	.text       start:0x80105A5C end:0x80105BC0
 
-game/fn_80105BC0.c:
+game/has_skill.c:
 	.text       start:0x80105BC0 end:0x80105C5C
 
 game/fn_80105C5C.c:
@@ -5735,7 +5735,7 @@ game/monster_801275BC.c:
 game/fn_8012767C.c:
 	.text       start:0x8012767C end:0x80127700
 
-game/fn_80127700.c:
+game/update_pad_actor_input.c:
 	.text       start:0x80127700 end:0x801278EC
 
 game/monster_801278EC_band.c:
@@ -6734,7 +6734,7 @@ game/monster_801620BC.c:
 game/fn_80163200.c:
 	.text       start:0x80163200 end:0x80163214
 
-game/fn_80163214.c:
+game/set_quad_rect_shorts.c:
 	.text       start:0x80163214 end:0x80163228
 
 game/monster_80163214.c:

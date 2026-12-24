@@ -3,7 +3,7 @@ extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_80023EE0(...);
 extern void fn_8007149C(...);
 extern void fn_80071740(...);
@@ -88,7 +88,7 @@ asm void fn_80074F20(...) {
     fctiwz f0, f0
     stfd f0, 0x10(r1)
     lwz r29, 0x14(r1)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     srwi r0, r3, 31
     lha r31, 0x3a(r30)
     add r0, r0, r3

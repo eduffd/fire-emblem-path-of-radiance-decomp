@@ -1,7 +1,7 @@
 
 extern void fprintf(...);
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_80145124(...);
 extern void fn_8022CF78(...);
@@ -40,7 +40,7 @@ asm void fn_80144D84(...) {
     L80144DE8:
     lwz r0, 0x4(r3)
     stw r0, 0x0(r30)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r29)
     subi r0, r3, 0x1
     stw r0, 0x0(r29)
@@ -79,7 +79,7 @@ asm void fn_80144E34(...) {
     lwz r0, 0x0(r3)
     lwz r4, 0x4(r3)
     stw r0, 0x0(r4)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r30)
     lwz r0, 0x0(r31)
     subi r3, r3, 0x1
@@ -142,7 +142,7 @@ asm void fn_80144EAC(...) {
     stw r0, 0x0(r31)
     stw r5, 0x0(r30)
     b L80144F64
-    bl fn_800C428C
+    bl OperatorDelete
     L80144F64:
     lmw r26, 0x18(r1)
     lwz r0, 0x34(r1)

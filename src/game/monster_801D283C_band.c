@@ -2,9 +2,9 @@
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawText(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_800A8A88(...);
 extern void fn_800BE728(...);
 extern void fn_800BE798(...);
@@ -67,7 +67,7 @@ asm void fn_801D28A8(...) {
     lha r29, 0x56(r26)
     li r3, -0x1
     lfs f1, lbl_8036B5E0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r29
     subf r0, r3, r0
     lwz r3, 0x0(r28)
@@ -87,7 +87,7 @@ asm void fn_801D28A8(...) {
 L_801D2934:
     lwz r3, 0x0(r28)
     bl fn_800BE728
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r6, r3
 L_801D2944:
     extsh r31, r30
@@ -112,13 +112,13 @@ L_801D2944:
     extsh r27, r0
     extsh r25, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r26
     lfs f1, lbl_8036B5E0(r0)
     subf r0, r3, r0
     li r3, -0x1
     srawi r26, r0, 1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     add r0, r3, r26
     li r10, 0xff
     extsh r0, r0
@@ -265,7 +265,7 @@ L_801D2B60:
 L_801D2B78:
     lwz r3, 0x8(r4)
     bl fn_800BE728
-    bl fn_8000E0E4
+    bl ResolveMessageText
 L_801D2B84:
     lwz r0, 0x14(r1)
     mtlr r0

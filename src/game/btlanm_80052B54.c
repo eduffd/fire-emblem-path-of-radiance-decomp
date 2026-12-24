@@ -1,7 +1,7 @@
 
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
-extern void fn_8000D354(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
+extern void FindNamedEntry(...);
 extern void fn_80023430(...);
 extern void GetBMap(...);
 extern void fn_80043F9C(...);
@@ -48,7 +48,7 @@ asm void fn_80052B54(...) {
     L52B7C:
     lis r3, lbl_80285A00@ha
     addi r3, r3, lbl_80285A00@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r0, r3
     li r3, 0x60
     mr r31, r0
@@ -83,7 +83,7 @@ asm void fn_80052B54(...) {
     lbz r0, 0xb(r1)
     stb r4, 0x3a(r30)
     stb r0, 0x3b(r30)
-    bl fn_8000D354
+    bl FindNamedEntry
     stw r3, 0x2c(r30)
     li r3, 0x3
     lfs f2, lbl_80369084(r0)
@@ -239,7 +239,7 @@ asm void fn_80052CA8(...) {
     lis r3, lbl_802859E0@ha
     mr r4, r31
     addi r3, r3, lbl_802859E0@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f1, 0x14(r1)
     lfs f0, 0x18(r1)
     stfs f1, 0x34(r3)
@@ -310,7 +310,7 @@ asm void fn_80052EBC(...) {
     cror eq, gt, eq
     bne L52F6C
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L52F6C:
     psq_l f31, 0x28(r1), 0, 0
     lfd f31, 0x20(r1)

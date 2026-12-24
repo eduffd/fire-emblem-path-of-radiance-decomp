@@ -3,10 +3,10 @@
    vtable lbl_80291A3C, then fn_800616A0(p->0x50) under a null test (the
    load is CSE'd across the test and the call), then the two overwriting
    vtable stores under the DOL's duplicate arg0 null tests, then the
-   signed-short arg1 > 0 gate on fn_800C428C; returns arg0. */
+   signed-short arg1 > 0 gate on OperatorDelete; returns arg0. */
 
 extern void* fn_800616A0(void* arg0);
-extern void fn_800C428C(void* arg0);
+extern void OperatorDelete(void* arg0);
 
 extern char lbl_80291A3C[];
 extern char lbl_80292230[];
@@ -27,7 +27,7 @@ void* fn_80138DCC(void* obj, short flag) {
             }
         }
         if (flag > 0) {
-            fn_800C428C(p);
+            OperatorDelete(p);
         }
     }
     return p;

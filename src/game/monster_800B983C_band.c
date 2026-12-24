@@ -9,7 +9,7 @@ extern int fn_801D0444(int, int);
 extern int fn_801D0460(int, int);
 extern unsigned int fn_801090C0(void);
 extern int fn_80109BB4(int, unsigned char);
-extern void fn_8000C188(void*);
+extern void ProcClearCallback(void*);
 extern void* GetEventProcInstance(void);
 extern void* CreateProcChild(void*, void*);
 extern void fn_80013864(void);
@@ -65,7 +65,7 @@ void fn_800B995C(void* arg0) {
             return;
         }
     }
-    fn_8000C188(arg0);
+    ProcClearCallback(arg0);
 }
 
 int fn_800B99B8(unsigned int arg0, int arg1) {

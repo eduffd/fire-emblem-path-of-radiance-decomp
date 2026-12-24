@@ -16,18 +16,18 @@ extern void SetString(void* arg0, void* arg1, int arg2);
 extern int fn_80199310(void);
 extern void fn_800DF670(void* arg0);
 extern void fn_800E4FE8(void* arg0, void* arg1, void* arg2);
-extern void fn_800C9ABC(void* arg0, void* arg1, void* arg2);
+extern void ConstructString(void* arg0, void* arg1, void* arg2);
 extern void* fn_801992F8(void* arg0);
 extern void fn_800CBF24(void* arg0, void* arg1, void* arg2);
 extern void CopyStringRange(void* arg0, void* arg1, int arg2, int arg3);
-extern void fn_800C9A60(void* arg0, int arg1);
+extern void DestroyString(void* arg0, int arg1);
 extern void ConcatString(void* arg0, void* arg1, void* arg2);
 extern int fn_800DDAA4(void* arg0, void* arg1);
 extern void fn_801134EC(void* arg0, void* arg1, void* arg2);
 extern int fn_800DDC04(void* arg0, void* arg1);
 extern void* GetStringData(void* arg0);
 extern void fn_80113298(void* arg0, void* arg1, int arg2, int arg3, int arg4);
-extern int fn_800C9400(void* arg0, int arg1, int arg2, void* arg3, int arg4);
+extern int CompareStringRange(void* arg0, int arg1, int arg2, void* arg3, int arg4);
 extern void fn_802032CC(void* arg0, void* arg1);
 extern void fn_802031CC(void* arg0, void* arg1);
 extern void fn_80203184(void* arg0, void* arg1, void* arg2);
@@ -94,34 +94,34 @@ void fn_80114124(void* mon, int arg1) {
         } else {
             fn_800E4FE8(*(void**)((char*)mon + 0x11C), mon, lbl_80273DF8 + 0xF5);
         }
-        fn_800C9ABC(&vA4, lbl_80273DF8 + 0xFC, &iC);
+        ConstructString(&vA4, lbl_80273DF8 + 0xFC, &iC);
         fn_800CBF24(&vB0, fn_801992F8(*(void**)((char*)mon + 0x11C)), &vA4);
         CopyStringRange((char*)mon + 0x154, &vB0, 0, -1);
-        fn_800C9A60(&vB0, -1);
-        fn_800C9A60(&vA4, -1);
+        DestroyString(&vB0, -1);
+        DestroyString(&vA4, -1);
     }
 
     ConcatString(&vBC, (char*)mon + 0x154, lbl_80273DF8 + 0xFE);
     result = fn_800DDAA4(*(void**)((char*)mon + 0xDC), &vBC);
-    fn_800C9A60(&vBC, -1);
+    DestroyString(&vBC, -1);
     if (result == 0) {
         *(unsigned char*)((char*)mon + 0x1A4) = 1;
     }
 
-    fn_800C9ABC(&vE0, lbl_80273DF8 + 0x444, &i10);
+    ConstructString(&vE0, lbl_80273DF8 + 0x444, &i10);
     fn_801134EC(&vD4, mon, &vE0);
     CopyStringRange(&v104, &vD4, 0, -1);
-    fn_800C9A60(&vD4, -1);
-    fn_800C9A60(&vE0, -1);
+    DestroyString(&vD4, -1);
+    DestroyString(&vE0, -1);
 
     if (rarg1 == 0) {
         SetString((char*)mon + 0x16C, lbl_80273DF8 + 0x43F, strlen((char*)lbl_80273DF8 + 0x43F));
     } else {
-        fn_800C9ABC(&v8C, lbl_80273DF8 + 0x49D, &i8);
+        ConstructString(&v8C, lbl_80273DF8 + 0x49D, &i8);
         fn_800CB8A4(&v98, (char*)mon + 0x154, &v8C);
         result2 = fn_800DDC04(*(void**)((char*)mon + 0xDC), &v98);
-        fn_800C9A60(&v98, -1);
-        fn_800C9A60(&v8C, -1);
+        DestroyString(&v98, -1);
+        DestroyString(&v8C, -1);
         if (result2 == 0) {
             SetString((char*)mon + 0x16C, lbl_80273DF8 + 0x43F, strlen((char*)lbl_80273DF8 + 0x43F));
         }
@@ -129,7 +129,7 @@ void fn_80114124(void* mon, int arg1) {
 
     fn_80113298(mon, GetStringData(&v104), *(int*)((char*)mon + 0x188), 0, 1);
 
-    if (fn_800C9400(&v104, 0, v104.a, lbl_80273DF8 + 0x49D, strlen((char*)lbl_80273DF8 + 0x49D)) == 0) {
+    if (CompareStringRange(&v104, 0, v104.a, lbl_80273DF8 + 0x49D, strlen((char*)lbl_80273DF8 + 0x49D)) == 0) {
         SetString((char*)mon + 0x160, lbl_80273DF8 + 0x1C, strlen((char*)lbl_80273DF8 + 0x1C));
     } else {
         SetString((char*)mon + 0x160, lbl_80273DF8 + 0x444, strlen((char*)lbl_80273DF8 + 0x444));
@@ -204,7 +204,7 @@ void fn_80114124(void* mon, int arg1) {
     *(int*)((char*)mon + 0x140) = 0;
     fn_80147578(lbl_80273DF8 + 0x4A7, 100, px, py, pz);
     *(unsigned char*)((char*)mon + 0x1A4) = 1;
-    fn_800C9A60(&v104, -1);
+    DestroyString(&v104, -1);
 }
 
 void fn_801137AC(void) {}

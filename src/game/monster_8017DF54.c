@@ -1,10 +1,10 @@
 
-extern void fn_8000A388(...);
-extern void fn_8000C070(...);
+extern void ForEachProcInstanceByDescriptor(...);
+extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CAF0(...);
+extern void CreateProcInstance(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
 extern void LinearInterpolate(...);
@@ -150,11 +150,11 @@ asm void fn_8017E0C0(...) {
     addi r3, r3, lbl_80295580@l
     mr r5, r29
     addi r4, r4, fn_8017E1B8@l
-    bl fn_8000A388
+    bl ForEachProcInstanceByDescriptor
     lis r3, lbl_80295580@ha
     mr r4, r31
     addi r3, r3, lbl_80295580@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r31, r3
     xoris r4, r30, 0x8000
     stw r29, 0x30(r31)
@@ -185,7 +185,7 @@ asm void fn_8017E0C0(...) {
     bne L7E188
     mr r3, r31
     li r4, 0x63
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L7E188:
     lwz r0, 0x38(r31)
     cmpwi r0, 0x0
@@ -265,7 +265,7 @@ asm void fn_8017E1E4(...) {
     cmpw r3, r0
     blt L7E298
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     L7E298:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -343,7 +343,7 @@ asm void fn_8017E35C(...) {
     cmplwi r3, 0x0
     beq L7E384
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     L7E384:
     lwz r0, 0x14(r1)
     mtlr r0
@@ -366,7 +366,7 @@ asm void fn_8017E394(...) {
     stw r29, 0x14(r1)
     mr r29, r3
     mr r3, r0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r4, r29
     mr r5, r30
     mr r6, r31
@@ -395,7 +395,7 @@ asm void fn_8017E3F8(...) {
     bne L7E430
     li r0, 0x10
     stb r0, 0x31(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L7E430:
     lbz r3, 0x31(r31)
     lis r0, 0x4330
@@ -443,7 +443,7 @@ asm void fn_8017E49C(...) {
     bne L7E4D4
     li r0, 0x8
     stb r0, 0x31(r31)
-    bl fn_8000C188
+    bl ProcClearCallback
     L7E4D4:
     lbz r3, 0x31(r31)
     lis r0, 0x4330
@@ -670,7 +670,7 @@ asm void fn_8017E5B0(...) {
     lis r3, lbl_80295538@ha
     mr r4, r27
     addi r3, r3, lbl_80295538@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lfs f0, lbl_8036AC30(r0)
     lis r4, 0x4330
     lwz r5, 0x0(r30)

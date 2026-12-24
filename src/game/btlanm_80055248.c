@@ -1,5 +1,5 @@
 
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80055AC0(...);
 extern void fn_80055C74(...);
 extern void fn_80055C7C(...);
@@ -16,7 +16,7 @@ asm void fn_80055248(...) {
     mflr r0
     stw r0, 0x1d4(r1)
     stw r31, 0x1cc(r1)
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r31, r3
     lis r3, lbl_8026AC0C@ha
     addi r5, r3, lbl_8026AC0C@l
@@ -45,7 +45,7 @@ asm void fn_80055248(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L800555D4
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r31, r3
     lis r3, lbl_8026AC0C@ha
     addi r5, r3, lbl_8026AC0C@l
@@ -74,7 +74,7 @@ asm void fn_80055248(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L800555C0
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r31, r3
     lis r3, lbl_8026AC0C@ha
     addi r5, r3, lbl_8026AC0C@l
@@ -103,7 +103,7 @@ asm void fn_80055248(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L800555AC
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r31, r3
     lis r3, lbl_8026AC0C@ha
     addi r5, r3, lbl_8026AC0C@l
@@ -132,7 +132,7 @@ asm void fn_80055248(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L80055598
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r31, r3
     lis r3, lbl_8026AC0C@ha
     addi r5, r3, lbl_8026AC0C@l
@@ -161,7 +161,7 @@ asm void fn_80055248(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L80055584
-    bl fn_8000D354
+    bl FindNamedEntry
     mr r31, r3
     bl fn_80055C84
     lis r4, lbl_8026AC0C@ha
@@ -191,7 +191,7 @@ asm void fn_80055248(...) {
     lwz r3, 0x8(r31)
     cmplwi r3, 0x0
     beq L80055570
-    bl fn_8000D354
+    bl FindNamedEntry
     addi r4, r1, 0x8
     mr r31, r3
     bl fn_80055AC0

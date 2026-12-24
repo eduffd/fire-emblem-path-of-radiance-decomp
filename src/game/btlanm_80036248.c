@@ -9,7 +9,7 @@ extern void fn_8003863C(...);
 extern void fn_800386B0(...);
 extern void fn_8003D094(...);
 extern void fn_8003D13C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8014C5F4(...);
 extern void fn_801F1C5C(...);
 extern void fn_801F1CE8(...);
@@ -34,7 +34,7 @@ asm void fn_80036248(...) {
     addi r30, r31, 0x8a0
     addi r3, r31, 0x49c
     li r4, 0x7
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L36298
     li r29, 0x0
@@ -194,7 +194,7 @@ asm void fn_80036248(...) {
     addi r30, r31, 0x8a0
     addi r3, r31, 0x1bc
     li r4, 0x7
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L364e0
     li r29, 0x0

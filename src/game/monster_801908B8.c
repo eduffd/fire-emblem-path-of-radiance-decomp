@@ -2,15 +2,15 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void CreateProcChild(...);
-extern void fn_8000CAF0(...);
-extern void fn_800102BC(...);
-extern void fn_8001C5F8(...);
+extern void CreateProcInstance(...);
+extern void GetScaledFontHeight(...);
+extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001D780(...);
 extern void fn_8008BD90(...);
 extern void fn_8008D510(...);
 extern void fn_80093DA8(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_801403F0(...);
 extern void fn_801583D0(...);
 extern void fn_80193C3C(...);
@@ -74,7 +74,7 @@ asm void fn_80190920(...) {
     lha r31, 0x46(r28)
     li r3, -0x1
     lfs f1, lbl_8036ADFC(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r0, r31
     lwz r30, 0x3c(r28)
     subf r0, r3, r0
@@ -242,7 +242,7 @@ asm void fn_80190B50(...) {
     extsh. r0, r4
     ble L90BA4
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L90BA4:
     lwz r0, 0x14(r1)
     mr r3, r31
@@ -304,7 +304,7 @@ asm void fn_80190C24(...) {
     L90C68:
     mr r4, r3
     addi r3, r31, 0x0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r30, r3
     L90C78:
     cmplwi r30, 0x0
@@ -374,7 +374,7 @@ asm void fn_80190C24(...) {
     bne L90D34
     addi r3, r1, 0x1c
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r30
     b L90D7C
     b L90D58
@@ -411,7 +411,7 @@ asm void fn_80190D9C(...) {
     L90DE0:
     mr r4, r3
     addi r3, r31, 0x0
-    bl fn_8000CAF0
+    bl CreateProcInstance
     mr r30, r3
     L90DF0:
     cmplwi r30, 0x0
@@ -481,7 +481,7 @@ asm void fn_80190D9C(...) {
     bne L90EAC
     addi r3, r1, 0x1c
     li r4, -0x1
-    bl fn_8001C5F8
+    bl DestroyItemFlags
     mr r3, r30
     b L90EF4
     b L90ED0

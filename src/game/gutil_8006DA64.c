@@ -59,7 +59,7 @@ extern void fn_8006DFD8(...);
 extern void fn_8006E478(...);
 extern void GXMetricSampleFrame(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_800C50FC(...);
 extern void fn_800C5300(...);
 extern void fn_8022C1B8(...);
@@ -124,7 +124,7 @@ asm void fn_8006DA98(...) {
     stw r28, 0xa0(r1)
     mr r28, r3
     lis r3, 0x1
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r31, r3
     bl GXGetCPUFifo
     mr r29, r3
@@ -513,7 +513,7 @@ asm void fn_8006DFD8(...) {
     addi r4, r3, lbl_8026B990@l
     li r5, 0x0
     lis r3, 0x1
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r28, r3
     bl GXGetCPUFifo
     mr r30, r3
@@ -1216,7 +1216,7 @@ asm void fn_8006E838(...) {
     addi r4, r4, lbl_8026B990@l
     lis r5, 0x8
     addi r4, r4, 0x170
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, lbl_8036731C(r0)
     lis r4, 0x8
     bl GXInit

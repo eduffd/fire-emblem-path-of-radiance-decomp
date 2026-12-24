@@ -9,7 +9,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_8001D2C8(...);
-extern void fn_80037BD0(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_800AA794(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026D8D8[];
@@ -27,7 +27,7 @@ asm void fn_800A1D28(...) {
     mr r30, r5
     bl fn_800AA794
     lbz r4, 0x3a(r30)
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     mr. r31, r3
     beq LA1E9C
     lwz r0, 0x0(r31)

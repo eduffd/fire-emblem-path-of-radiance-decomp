@@ -1,6 +1,6 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000E0E4(...);
+extern void ProcJumpToLabel(...);
+extern void ResolveMessageText(...);
 extern void fn_8001DDBC(...);
 extern void fn_8003FCCC(...);
 extern void fn_800506E0(...);
@@ -178,7 +178,7 @@ asm void fn_8012DFA8(...) {
     bne L2e170
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L2eef0
     L2e170:
     mulli r3, r0, 0x24
@@ -1060,7 +1060,7 @@ asm void fn_8012DFA8(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x5a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
@@ -1069,7 +1069,7 @@ asm void fn_8012DFA8(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x6b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
@@ -1078,7 +1078,7 @@ asm void fn_8012DFA8(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x7b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
@@ -1099,7 +1099,7 @@ asm void fn_8012DFA8(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x8a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
@@ -1108,7 +1108,7 @@ asm void fn_8012DFA8(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0x9b
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0
@@ -1117,7 +1117,7 @@ asm void fn_8012DFA8(...) {
     lis r3, lbl_80275AC0@ha
     addi r3, r3, lbl_80275AC0@l
     addi r3, r3, 0xab
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     lwz r3, 0x50(r31)
     bl fn_80056AE0

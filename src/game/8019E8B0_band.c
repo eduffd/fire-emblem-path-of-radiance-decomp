@@ -1,10 +1,10 @@
 
-extern int fn_8000C188(void* arg0);
+extern int ProcClearCallback(void* arg0);
 extern unsigned char fn_80055248(void* arg0);
 extern void* FindProcInstance(char* arg0);
 extern void* fn_80127C48(void);
 extern int GetEventProcInstance(void);
-extern void* fn_8000CAF0(char* arg0, void* arg1);
+extern void* CreateProcInstance(char* arg0, void* arg1);
 extern void* fn_80053AE8(void* arg0, void* arg1);
 extern int fn_80052F9C(void);
 extern double fn_80023068(char* arg0, double arg1, double arg2);
@@ -28,7 +28,7 @@ void fn_8019E8B0(void* arg0) {
         lwz r0, lbl_80367110(r0)
         clrlwi. r0, r0, 31
         beq L_flag_skip
-        bl fn_8000C188
+        bl ProcClearCallback
         b L_ret
     L_flag_skip:
         addi r3, r30, 0x30
@@ -50,7 +50,7 @@ void fn_8019E8B0(void* arg0) {
         lis r5, lbl_80296FA8@ha
         mr r4, r3
         addi r3, r5, lbl_80296FA8@l
-        bl fn_8000CAF0
+        bl CreateProcInstance
     L_after:
         mr r4, r3
         addi r3, r30, 0x30
@@ -121,7 +121,7 @@ void fn_8019E8B0(void* arg0) {
         bl fn_800536B0
     L_join:
         mr r3, r30
-        bl fn_8000C188
+        bl ProcClearCallback
     L_ret:
     }
 }

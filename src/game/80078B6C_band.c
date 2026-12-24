@@ -1,17 +1,17 @@
-extern void* fn_8000E0E4(void*);
+extern void* ResolveMessageText(void*);
 extern unsigned char fn_800BE968(int, int, int);
-extern void fn_80024398(void*, void*, int);
+extern void BuildMenuItems(void*, void*, int);
 
 extern unsigned char lbl_802EF4C8[0x18];
 extern char lbl_8026C0B8[];
 extern char lbl_80311F98[];
 
 void fn_80078B6C(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x53d]);
+    ResolveMessageText(&lbl_8026C0B8[0x53d]);
 }
 
 void fn_80078B98(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x545]);
+    ResolveMessageText(&lbl_8026C0B8[0x545]);
 }
 
 int fn_80078BC4(void) {
@@ -24,10 +24,10 @@ int fn_80078BC4(void) {
 
 int fn_80078C28(void* arg0, void* arg1) {
     lbl_802EF4C8[8] = 0x29;
-    fn_80024398(lbl_80311F98, arg1, 0);
+    BuildMenuItems(lbl_80311F98, arg1, 0);
     return 4;
 }
 
 void fn_80078C68(void) {
-    fn_8000E0E4(&lbl_8026C0B8[0x54e]);
+    ResolveMessageText(&lbl_8026C0B8[0x54e]);
 }

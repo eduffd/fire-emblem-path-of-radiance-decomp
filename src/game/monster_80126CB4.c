@@ -3,7 +3,7 @@
    handler through the lbl_80275048 string pool or the lbl_80330708
    table, dispatches it, and returns 1. fn_80126D40's handler takes the
    argument as an unsigned byte (clrlwi r4, r0, 24 in the DOL). */
-extern unsigned int fn_8000BCA4(char *);
+extern unsigned int FindProcInstanceByName(char *);
 extern void fn_80169804(void);
 extern void fn_8011AC44(void);
 extern void fn_8011AC78(void);
@@ -12,7 +12,7 @@ extern unsigned char lbl_80275048[];
 extern char lbl_80330708[];
 
 int fn_80126CB4(void) {
-    fn_8000BCA4((char *)((int)lbl_80275048 + 0x467));
+    FindProcInstanceByName((char *)((int)lbl_80275048 + 0x467));
     fn_80169804();
     return 1;
 }
@@ -23,7 +23,7 @@ int fn_80126CE8(void) {
 }
 
 int fn_80126D0C(void) {
-    fn_8000BCA4((char *)((int)lbl_80275048 + 0x467));
+    FindProcInstanceByName((char *)((int)lbl_80275048 + 0x467));
     fn_8011AC78();
     return 1;
 }

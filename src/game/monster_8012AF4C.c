@@ -1,6 +1,6 @@
 
 extern void cos(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern void fn_80023068(...);
 extern void fn_800498A4(...);
 extern void fn_80049D84(...);
@@ -12,7 +12,7 @@ extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void sin(...);
 extern unsigned char lbl_802756F8[];
 extern unsigned char lbl_80275740[];
@@ -201,7 +201,7 @@ asm void fn_8012AF4C(...) {
     cror eq, gt, eq
     bne L2B1F8
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     L2B1F8:
     psq_l f31, 0x158(r1), 0, 0
     lfd f31, 0x150(r1)
@@ -263,7 +263,7 @@ asm void fn_8012B230(...) {
     addi r4, r1, 0x8
     addi r3, r1, 0x14
     mr r5, r4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lwz r4, 0x30(r31)
     lis r5, 0x4330
     lwz r0, 0x34(r31)

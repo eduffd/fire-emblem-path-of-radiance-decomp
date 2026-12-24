@@ -1,5 +1,5 @@
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8000C5B8(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
@@ -177,7 +177,7 @@ asm void fn_8011DED8(...) {
     beq L8011DF28
     mr r3, r31
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L8011E10C
     L8011DF28:
     lis r3, lbl_8032BDE8@ha
@@ -258,7 +258,7 @@ asm void fn_8011DED8(...) {
     rlwinm r0, r4, 0, 31, 29
     li r4, 0x4
     stw r0, lbl_80367110(r0)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L8011E10C
     L8011E048:
     lbz r0, 0x63(r31)
@@ -266,7 +266,7 @@ asm void fn_8011DED8(...) {
     beq L8011E064
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b L8011E10C
     L8011E064:
     bl fn_80120F94
@@ -355,7 +355,7 @@ asm void fn_8011E12C(...) {
     b L8011E1A0
     L8011E188:
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     li r3, 0x0
     b L8011E49C
     L8011E198:
@@ -1224,7 +1224,7 @@ asm void fn_8011E4B8(...) {
     bne L8011EDCC
     mr r3, r31
     li r4, 0x0
-    bl fn_8000C070
+    bl ProcJumpToLabel
     li r3, 0x2
     b L8011F170
     L8011EDCC:

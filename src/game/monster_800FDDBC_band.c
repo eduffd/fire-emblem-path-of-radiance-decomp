@@ -5,9 +5,9 @@ extern void fn_80022748(...);
 extern void fn_800227D0(...);
 extern void fn_800227F8(...);
 extern void fn_80022DAC(...);
-extern void fn_80022FD8(...);
-extern void fn_8003A398(...);
-extern void fn_80105BC0(...);
+extern void SetActiveMapGrid(...);
+extern void CalculateMovement(...);
+extern void HasSkill(...);
 
 extern unsigned char jumptable_8028E838[];
 extern unsigned char lbl_802CA518[];
@@ -33,7 +33,7 @@ asm void fn_800FDDBC(...) {
     lis r3, lbl_802CA518@ha
     mr r4, r27
     addi r3, r3, lbl_802CA518@l
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     extsb r4, r28
     addi r3, r3, lbl_802CA518@l
@@ -135,7 +135,7 @@ asm void fn_800FDF38(...) {
     mr r30, r7
     mr r3, r31
     mr r4, r6
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     extsb r0, r28
     addi r3, r3, lbl_802CA518@l
@@ -224,14 +224,14 @@ asm void fn_800FE074(...) {
     addi r3, r29, 0x1bc
     mr r31, r0
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r29, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r28, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -239,7 +239,7 @@ asm void fn_800FE074(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r27, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r29)
     addi r3, r3, lbl_802CA518@l
@@ -267,7 +267,7 @@ asm void fn_800FE074(...) {
     b LFe150
     LFe144:
     mr r3, r29
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     LFe150:
     lbz r4, 0x19e(r29)
@@ -298,14 +298,14 @@ asm void fn_800FE180(...) {
     addi r3, r28, 0x1bc
     mr r31, r0
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r28, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r30, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -313,7 +313,7 @@ asm void fn_800FE180(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r27, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r28)
     addi r3, r3, lbl_802CA518@l
@@ -346,7 +346,7 @@ asm void fn_800FE180(...) {
     b LFe270
     LFe264:
     mr r3, r28
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     LFe270:
     lbz r4, 0x19e(r28)
@@ -377,14 +377,14 @@ asm void fn_800FE2A0(...) {
     addi r3, r30, 0x1bc
     mr r29, r0
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r30, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r28, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -392,7 +392,7 @@ asm void fn_800FE2A0(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r27, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r30)
     addi r3, r3, lbl_802CA518@l
@@ -415,7 +415,7 @@ asm void fn_800FE2A0(...) {
     b LFe368
     LFe35c:
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     LFe368:
     lbz r4, 0x19e(r30)
@@ -446,14 +446,14 @@ asm void fn_800FE398(...) {
     addi r3, r30, 0x1bc
     mr r29, r0
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r30, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r28, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -461,7 +461,7 @@ asm void fn_800FE398(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r27, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r30)
     addi r3, r3, lbl_802CA518@l
@@ -484,7 +484,7 @@ asm void fn_800FE398(...) {
     b LFe460
     LFe454:
     mr r3, r30
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     LFe460:
     lbz r4, 0x19e(r30)
@@ -517,14 +517,14 @@ asm void fn_800FE490(...) {
     mr r31, r0
     addi r3, r29, 0x1bc
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r29, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r26, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -532,7 +532,7 @@ asm void fn_800FE490(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r25, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r29)
     addi r3, r3, lbl_802CA518@l
@@ -555,7 +555,7 @@ asm void fn_800FE490(...) {
     b LFe560
     LFe554:
     mr r3, r29
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     LFe560:
     mr r3, r31
@@ -588,14 +588,14 @@ asm void fn_800FE590(...) {
     mr r31, r0
     addi r3, r29, 0x1bc
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     addi r3, r29, 0x1bc
     neg r0, r5
     li r4, 0x15
     or r0, r0, r5
     srwi r26, r0, 31
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r5, r3, 24
     lis r3, lbl_802CA518@ha
     neg r0, r5
@@ -603,7 +603,7 @@ asm void fn_800FE590(...) {
     or r0, r0, r5
     addi r3, r3, lbl_802CA518@l
     srwi r25, r0, 31
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     lwz r4, 0x18c(r29)
     addi r3, r3, lbl_802CA518@l
@@ -626,7 +626,7 @@ asm void fn_800FE590(...) {
     b LFe660
     LFe654:
     mr r3, r29
-    bl fn_8003A398
+    bl CalculateMovement
     extsb r0, r3
     LFe660:
     mr r3, r31
@@ -659,7 +659,7 @@ asm void fn_800FE690(...) {
     mr r27, r0
     mr r3, r0
     mr r4, r7
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     mr r4, r26
     addi r3, r3, lbl_802CA518@l
@@ -672,7 +672,7 @@ asm void fn_800FE690(...) {
     beq LFe714
     addi r3, r26, 0x1c
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3
@@ -685,7 +685,7 @@ asm void fn_800FE690(...) {
     beq LFe740
     addi r3, r26, 0x1c
     li r4, 0x15
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3
@@ -722,7 +722,7 @@ asm void fn_800FE770(...) {
     mr r27, r0
     mr r3, r0
     mr r4, r6
-    bl fn_80022FD8
+    bl SetActiveMapGrid
     lis r3, lbl_802CA518@ha
     mr r4, r26
     addi r3, r3, lbl_802CA518@l
@@ -735,7 +735,7 @@ asm void fn_800FE770(...) {
     beq LFe7f0
     addi r3, r26, 0x1c
     li r4, 0x14
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3
@@ -748,7 +748,7 @@ asm void fn_800FE770(...) {
     beq LFe81c
     addi r3, r26, 0x1c
     li r4, 0x15
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi r3, r3, 24
     neg r0, r3
     or r0, r0, r3

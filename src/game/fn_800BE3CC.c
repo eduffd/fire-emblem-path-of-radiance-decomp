@@ -1,6 +1,6 @@
 
 extern void CreateProcChild(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void fn_80013B60(...);
 extern void fn_80019E8C(...);
 extern void fn_80019EAC(...);
@@ -119,7 +119,7 @@ asm void fn_800BE3CC(...) {
     mr r5, r29
     bl fn_800A8524
     mr r23, r3
-    bl fn_8000D354
+    bl FindNamedEntry
     cmplwi r3, 0x0
     beq LBE564
     mr r3, r23

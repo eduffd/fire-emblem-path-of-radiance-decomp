@@ -7,8 +7,8 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
-extern void fn_80024398(...);
+extern void GetScaledFontHeight(...);
+extern void BuildMenuItems(...);
 extern void GetEventProcInstance(...);
 extern unsigned char lbl_80311CA8[];
 extern float lbl_803692E0;
@@ -41,7 +41,7 @@ asm void fn_8006F020(...) {
     mr r4, r3
     addi r3, r31, 0x94
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -73,7 +73,7 @@ asm void fn_8006F09C(...) {
     mr r4, r3
     addi r3, r31, 0x80
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -102,7 +102,7 @@ asm void fn_8006F10C(...) {
     mr r4, r3
     addi r3, r31, 0x80
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     mtlr r0
@@ -143,7 +143,7 @@ asm void fn_8006F170(...) {
     lfs f1, lbl_803692E0(r0)
     extsh r31, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r31
     lha r3, 0x32(r30)
     srawi r4, r0, 1

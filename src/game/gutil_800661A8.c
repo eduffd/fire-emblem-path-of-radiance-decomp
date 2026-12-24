@@ -19,7 +19,7 @@ extern void GXSetZCompLoc(...);
 extern void GXSetZMode(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
-extern void fn_802029C4(...);
+extern void MatrixTransformPoint(...);
 extern void fn_80202A18(...);
 extern void fn_802031CC(...);
 
@@ -133,7 +133,7 @@ asm void fn_800661A8(...) {
     addi r4, r29, 0x8
     addi r5, r1, 0x68
     addi r3, r3, 0xa4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x68(r1)
     addi r3, r1, 0x10c
     lfs f2, 0x6c(r1)
@@ -1129,7 +1129,7 @@ asm void fn_80067058(...) {
     addi r4, r31, 0x8
     addi r5, r1, 0x18
     addi r3, r3, 0xa4
-    bl fn_802029C4
+    bl MatrixTransformPoint
     lfs f1, 0x18(r1)
     addi r3, r1, 0x24
     lfs f2, 0x1c(r1)
@@ -1218,7 +1218,7 @@ asm void fn_8006720C(...) {
     addi r3, r1, 0x14
     addi r4, r1, 0x8
     addi r5, r30, 0x14
-    bl fn_802029C4
+    bl MatrixTransformPoint
     addi r29, r29, 0x1
     addi r30, r30, 0x2c
     cmpwi r29, 0x8

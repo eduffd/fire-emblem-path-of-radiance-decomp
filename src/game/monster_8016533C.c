@@ -8,13 +8,13 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000E0E4(...);
-extern void fn_800102BC(...);
+extern void ResolveMessageText(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void GetStringData(...);
 extern void SetString(...);
-extern void fn_800C9A60(...);
-extern void fn_800C9ABC(...);
+extern void DestroyString(...);
+extern void ConstructString(...);
 extern void IsHelpProcActive(...);
 extern void GetPaletteColor(...);
 extern void strcat(...);
@@ -43,7 +43,7 @@ asm void fn_8016533C(...) {
     mr r4, r3
     addi r3, r1, 0x10
     addi r5, r1, 0x8
-    bl fn_800C9ABC
+    bl ConstructString
     lis r3, lbl_80330D68@ha
     addi r3, r3, lbl_80330D68@l
     bl IsHelpProcActive
@@ -71,7 +71,7 @@ asm void fn_8016533C(...) {
     stb r0, 0x5(r3)
     addi r3, r4, lbl_80277720@l
     addi r3, r3, 0x22
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0x1c
     bl strcat
@@ -174,7 +174,7 @@ asm void fn_8016533C(...) {
     subf r0, r4, r0
     lfs f1, lbl_8036A8B8(r0)
     extsh r28, r0
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r3, r3, r28
     extsh r0, r30
     add r0, r0, r3
@@ -217,7 +217,7 @@ asm void fn_8016533C(...) {
     bl SetString
     addi r3, r1, 0x10
     li r4, -0x1
-    bl fn_800C9A60
+    bl DestroyString
     lwz r0, 0x144(r1)
     lwz r31, 0x13c(r1)
     lwz r30, 0x138(r1)

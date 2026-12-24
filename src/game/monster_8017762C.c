@@ -5,16 +5,16 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void CreateProcChild(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_8001CB64(...);
-extern void fn_80037BD0(...);
+extern void GetItemFlags(...);
+extern void GetItemSlotByIndex(...);
 extern void fn_8005AC24(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void GetPaletteColor(...);
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
@@ -35,7 +35,7 @@ asm void fn_8017762C(...) {
     li r30, 0x1
     lwz r29, lbl_802EF4C8@l(r3)
     addi r3, r29, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq L776F8
     li r31, 0x0
@@ -43,12 +43,12 @@ asm void fn_8017762C(...) {
     L77664:
     mr r3, r29
     extsb r4, r31
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     mr r27, r3
     cmplwi r0, 0x0
     beq L776E4
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r5, 0x0(r3)
     li r0, 0x200
     lwz r3, 0x4(r3)
@@ -60,7 +60,7 @@ asm void fn_8017762C(...) {
     or. r0, r3, r0
     bne L776E4
     mr r3, r27
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     li r4, 0x0
     lwz r5, 0x4(r3)
@@ -88,11 +88,11 @@ asm void fn_8017762C(...) {
     L77708:
     mr r3, r29
     extsb r4, r27
-    bl fn_80037BD0
+    bl GetItemSlotByIndex
     lwz r0, 0x0(r3)
     cmplwi r0, 0x0
     beq L7774C
-    bl fn_8001CB64
+    bl GetItemFlags
     lwz r0, 0x0(r3)
     lwz r3, 0x4(r3)
     and r0, r0, r31
@@ -216,7 +216,7 @@ asm void fn_80177854(...) {
     lfs f1, lbl_8036AB6C(r0)
     extsh r26, r3
     li r3, -0x1
-    bl fn_800102BC
+    bl GetScaledFontHeight
     subf r0, r3, r26
     lwz r3, 0x3c(r28)
     srawi r0, r0, 1
@@ -335,7 +335,7 @@ asm void fn_80177854(...) {
     L77AA0:
     bl Prim2DBeginStateSetup
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     psq_l f31, 0x68(r1), 0, 0
     lfd f31, 0x60(r1)

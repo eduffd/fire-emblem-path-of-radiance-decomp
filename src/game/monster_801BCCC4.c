@@ -1,8 +1,8 @@
 
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
 extern void fn_8000D8BC(...);
-extern void fn_80024398(...);
+extern void BuildMenuItems(...);
 extern void fn_8002833C(...);
 extern void fn_80034A8C(...);
 extern void fn_8003D13C(...);
@@ -14,13 +14,13 @@ extern void fn_8013AC54(...);
 extern void fn_8013B064(...);
 extern void fn_8013BC10(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FF00(...);
+extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
 extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
-extern void fn_80140258(...);
+extern void CreateBasesWindowSlideProcMode2(...);
 extern void fn_8014027C(...);
 extern void StartSoundEffect(...);
 extern void SetObjectText(...);
@@ -149,7 +149,7 @@ asm void fn_801BCD8C(...) {
     sth r8, 0x16(r1)
     neg r0, r0
     sth r0, 0x14(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lha r6, 0xa(r29)
     mr r3, r30
     lha r0, 0xe(r29)
@@ -162,7 +162,7 @@ asm void fn_801BCD8C(...) {
     sth r7, 0x12(r1)
     neg r0, r0
     sth r0, 0x10(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lha r7, 0xc(r31)
     li r0, 0x260
     mr r3, r30
@@ -171,7 +171,7 @@ asm void fn_801BCD8C(...) {
     addi r5, r1, 0xc
     li r6, 0x0
     sth r7, 0xe(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r4, 0x5c(r30)
     li r0, 0x260
     mr r3, r30
@@ -180,9 +180,9 @@ asm void fn_801BCD8C(...) {
     li r6, 0x0
     sth r0, 0x8(r1)
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     mr r3, r30
-    bl fn_8000C188
+    bl ProcClearCallback
     b LBcea8
     LBce90:
     lfs f0, lbl_8036B2D8(r0)
@@ -190,7 +190,7 @@ asm void fn_801BCD8C(...) {
     stfs f0, 0x30(r6)
     stfs f0, 0x30(r29)
     stfs f0, 0x30(r31)
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LBcea8:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -262,7 +262,7 @@ asm void fn_801BCEC4(...) {
     mr r3, r31
     mr r4, r28
     li r5, 0x0
-    bl fn_80024398
+    bl BuildMenuItems
     mr r3, r28
     li r4, -0x1000
     li r5, 0x0
@@ -341,7 +341,7 @@ asm void fn_801BCFF4(...) {
     addi r3, r3, 0x10c
     bl StartSoundEffect
     mr r3, r29
-    bl fn_8000C188
+    bl ProcClearCallback
     b LBd270
     LBd0d4:
     rlwinm. r0, r31, 0, 20, 20
@@ -415,7 +415,7 @@ asm void fn_801BCFF4(...) {
     addi r5, r1, 0xc
     li r6, 0x0
     sth r0, 0xe(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r4, 0x5c(r29)
     li r0, 0x260
     mr r3, r29
@@ -424,7 +424,7 @@ asm void fn_801BCFF4(...) {
     li r6, 0x1
     sth r0, 0x8(r1)
     sth r7, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r3, 0x5c(r29)
     cmplwi r3, 0x0
     beq LBd250
@@ -450,7 +450,7 @@ asm void fn_801BCFF4(...) {
     bl StartSoundEffect
     mr r3, r29
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
     LBd270:
     lwz r0, 0x44(r1)
     lwz r31, 0x3c(r1)
@@ -508,7 +508,7 @@ asm void fn_801BD28C(...) {
     LBd330:
     lwz r4, 0x5c(r30)
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
@@ -663,7 +663,7 @@ asm void fn_801BD37C(...) {
     bl AddWorkValue
     lwz r4, 0x5c(r30)
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)
     lwz r30, 0x8(r1)
@@ -817,14 +817,14 @@ asm void fn_801BD5A0(...) {
     sth r0, 0x8(r1)
     neg r0, r7
     sth r0, 0xa(r1)
-    bl fn_80140258
+    bl CreateBasesWindowSlideProcMode2
     lwz r4, 0x50(r30)
     mr r3, r30
     li r5, 0x0
     bl fn_80140210
     mr r3, r30
     li r4, 0x5
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027C698@ha
     li r4, 0x64
     addi r3, r3, lbl_8027C698@l
@@ -844,7 +844,7 @@ asm void fn_801BD5A0(...) {
     mr r3, r30
     stb r0, 0x44(r30)
     li r4, 0x1d
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LBd898
     LBd83c:
     rlwinm. r0, r3, 0, 21, 21
@@ -858,14 +858,14 @@ asm void fn_801BD5A0(...) {
     mr r3, r30
     stb r0, 0x44(r30)
     li r4, 0x1e
-    bl fn_8000C070
+    bl ProcJumpToLabel
     b LBd898
     LBd870:
     rlwinm. r0, r3, 0, 22, 22
     beq LBd898
     mr r3, r30
     li r4, 0xc
-    bl fn_8000C070
+    bl ProcJumpToLabel
     lis r3, lbl_8027C698@ha
     li r4, 0x64
     addi r3, r3, lbl_8027C698@l
@@ -1020,7 +1020,7 @@ asm void fn_801BD8B4(...) {
     LBdaa8:
     mr r3, r30
     mr r4, r31
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     mr r3, r30
     li r4, -0x1000
     li r5, 0x0
@@ -1495,7 +1495,7 @@ asm void fn_801BDAF8(...) {
     bl AddWorkValue
     lwz r4, 0x48(r30)
     mr r3, r30
-    bl fn_8013FF00
+    bl MoveWorkValueToEnd
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
     lwz r30, 0x18(r1)

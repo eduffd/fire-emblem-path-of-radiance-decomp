@@ -2,7 +2,7 @@
 extern void fn_800138F4(...);
 extern void fn_80013A90(...);
 extern void fn_8002297C(...);
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern void fn_80182514(...);
 extern void fn_801E9E30(...);
 extern void fn_801EA018(...);
@@ -202,7 +202,7 @@ asm void fn_801E9E30(...) {
     LE9fdc:
     mr r3, r29
     lwz r29, 0x4(r29)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x14(r1)
     subi r0, r3, 0x1
     stw r0, 0x14(r1)
@@ -357,7 +357,7 @@ asm void fn_801EA018(...) {
     LEa20c:
     mr r3, r29
     lwz r29, 0x4(r29)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x14(r1)
     subi r0, r3, 0x1
     stw r0, 0x14(r1)
@@ -492,7 +492,7 @@ asm void fn_801EA248(...) {
     LEa3f4:
     mr r3, r29
     lwz r29, 0x4(r29)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x14(r1)
     subi r0, r3, 0x1
     stw r0, 0x14(r1)
@@ -554,7 +554,7 @@ asm void fn_801EA430(...) {
     LEa4bc:
     mr r3, r30
     lwz r30, 0x4(r30)
-    bl fn_800C428C
+    bl OperatorDelete
     lwz r3, 0x0(r29)
     subi r0, r3, 0x1
     stw r0, 0x0(r29)

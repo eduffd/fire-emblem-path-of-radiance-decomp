@@ -23,16 +23,16 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000C070(...);
-extern void fn_8000C188(...);
-extern void fn_8000CAF0(...);
+extern void ProcJumpToLabel(...);
+extern void ProcClearCallback(...);
+extern void CreateProcInstance(...);
 extern void fn_8000CEE4(...);
-extern void fn_8000D354(...);
+extern void FindNamedEntry(...);
 extern void DrawFormattedText(...);
 extern void fn_8001D2C8(...);
 extern void fn_80037D54(...);
 extern void fn_8003A114(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMaxHp(...);
 extern void fn_8003C114(...);
 extern void fn_8004E670(...);
 extern void fn_80055C8C(...);
@@ -57,7 +57,7 @@ extern void fn_800C426C(...);
 extern void fn_800C42AC(...);
 extern void fn_8010418C(...);
 extern void fn_8010424C(...);
-extern void fn_80105BC0(...);
+extern void HasSkill(...);
 extern void fn_8022C414(...);
 
 extern unsigned char lbl_8026E358[];
@@ -117,7 +117,7 @@ asm void fn_800A6B44(...) {
     mr r4, r3
     stw r0, 0x14(r1)
     addi r3, r5, lbl_8028C750@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r0, 0x14(r1)
     mtlr r0
     addi r1, r1, 0x10
@@ -164,7 +164,7 @@ LA6B98:
     cmplwi r0, 0x0
     bne LA6C10
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     li r0, 0x0
     stw r0, 0x30(r31)
 LA6C10:
@@ -214,7 +214,7 @@ LA6C9C:
     cmplwi r0, 0x0
     bne LA6CB4
     li r4, 0x7
-    bl fn_8000C070
+    bl ProcJumpToLabel
 LA6CB4:
     lwz r0, 0x24(r1)
     mtlr r0
@@ -264,7 +264,7 @@ LA6CF0:
     cmplw r3, r0
     bne LA6D64
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
 LA6D64:
     lwz r0, 0x34(r1)
     lwz r31, 0x2c(r1)
@@ -314,7 +314,7 @@ LA6DF0:
     cmplwi r0, 0x0
     bne LA6E10
     li r4, 0x6
-    bl fn_8000C070
+    bl ProcJumpToLabel
 LA6E10:
     lwz r0, 0x24(r1)
     mtlr r0
@@ -366,7 +366,7 @@ LA6EA4:
     bne LA6EC4
     mr r3, r31
     li r4, 0x2
-    bl fn_8000C070
+    bl ProcJumpToLabel
 LA6EC4:
     lwz r0, 0x30(r31)
     cmplw r0, r30
@@ -382,7 +382,7 @@ LA6EE0:
     beq LA6EF8
     mr r3, r31
     li r4, 0x3
-    bl fn_8000C070
+    bl ProcJumpToLabel
 LA6EF8:
     lwz r0, 0x24(r1)
     lwz r31, 0x1c(r1)
@@ -728,7 +728,7 @@ LA739C:
     lwz r3, 0x30(r30)
     li r4, 0x8
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     bne LA73E0
     lwz r3, 0x30(r30)
@@ -870,7 +870,7 @@ LA73E0:
     lfs f1, lbl_80369AC0(r0)
     bl fn_8000727C
     lwz r3, 0x30(r30)
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     extsb r7, r3
     li r3, 0x7d
     li r4, -0x5e
@@ -891,7 +891,7 @@ LA73E0:
     lwz r3, 0x30(r30)
     li r4, 0x8
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA7678
     lfs f1, lbl_80369AE4(r0)
@@ -1148,7 +1148,7 @@ asm void fn_800A7938(...) {
     li r26, 0x3
     li r4, 0x9
     addi r3, r3, 0x1bc
-    bl fn_80105BC0
+    bl HasSkill
     clrlwi. r0, r3, 24
     beq LA7A30
     li r26, 0x4
@@ -1157,7 +1157,7 @@ LA7A30:
     lwz r3, 0xc(r30)
     cmplwi r3, 0x0
     beq LA7A44
-    bl fn_8000D354
+    bl FindNamedEntry
     b LA7A48
 LA7A44:
     li r3, 0x0
@@ -1324,7 +1324,7 @@ asm void fn_800A7C94(...) {
     stw r0, 0x84(r1)
     addi r3, r5, lbl_8028C7F8@l
     stmw r22, 0x58(r1)
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lwz r4, lbl_80369B2C(r0)
     mr r25, r3
     lwz r0, lbl_80369B28(r0)
@@ -1411,7 +1411,7 @@ LA7DE4:
     lis r3, lbl_8028C814@ha
     mr r4, r25
     addi r3, r3, lbl_8028C814@l
-    bl fn_8000CAF0
+    bl CreateProcInstance
     lha r4, 0x0(r22)
     lis r0, 0x4330
     stw r0, 0x38(r1)

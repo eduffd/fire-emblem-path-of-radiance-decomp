@@ -1,6 +1,6 @@
 
 extern void DCFlushRange(...);
-extern void fn_8000C188(...);
+extern void ProcClearCallback(...);
 extern unsigned char lbl_80320030[];
 extern int lbl_8036785C;
 
@@ -186,7 +186,7 @@ asm void fn_800C1360(...) {
     cmpwi r0, 0x10
     bne LC14BC
     mr r3, r31
-    bl fn_8000C188
+    bl ProcClearCallback
     LC14BC:
     lwz r0, 0x14(r1)
     lwz r31, 0xc(r1)

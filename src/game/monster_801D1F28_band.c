@@ -1,11 +1,11 @@
 
 extern void fn_80009E44(...);
-extern void fn_80009B80(...);
+extern void Prim2DSetRgbScale(...);
 extern void fn_80009B98(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_800102BC(...);
+extern void GetScaledFontHeight(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_80202574(...);
@@ -112,7 +112,7 @@ L_801D2068:
     lha r26, 0x56(r25)
     li r3, -0x1
     lfs f1, lbl_8036B5E0(r0)
-    bl fn_800102BC
+    bl GetScaledFontHeight
     extsh r4, r26
     lha r0, 0x52(r25)
     subf r4, r3, r4
@@ -143,7 +143,7 @@ L_801D20F0:
     bl Prim2DBeginStateSetup
     bl fn_80009B98
     li r3, 0x80
-    bl fn_80009B80
+    bl Prim2DSetRgbScale
     bl Prim2DEndStateSetup
     lmw r25, 0x14(r1)
     lwz r0, 0x34(r1)

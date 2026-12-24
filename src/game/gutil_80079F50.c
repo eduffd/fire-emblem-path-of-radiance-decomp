@@ -1,4 +1,4 @@
-extern void fn_8000C070(void*, int);
+extern void ProcJumpToLabel(void*, int);
 extern unsigned int fn_8000CD60(void);
 extern int fn_8007A524(void*, int, int);
 
@@ -20,7 +20,7 @@ void fn_80079F50(void* arg0) {
     if (p->a36 == 5) {
         return;
     }
-    fn_8000C070(arg0, 1);
+    ProcJumpToLabel(arg0, 1);
     t = (int)(fn_8000CD60() >> 16);
     switch (p->a34) {
     case 3:
@@ -70,7 +70,7 @@ void fn_8007A024(void* arg0) {
             r31 = 1;
             break;
         case 10:
-            fn_8000C070(arg0, 1);
+            ProcJumpToLabel(arg0, 1);
             break;
         }
         fn_8007A524(arg0, r31, 7);
@@ -82,7 +82,7 @@ void fn_8007A024(void* arg0) {
         if (p->a36 == 4) {
             return;
         }
-        fn_8000C070(arg0, 1);
+        ProcJumpToLabel(arg0, 1);
         t = (int)(fn_8000CD60() >> 16);
         switch (p->a34) {
         case 3:

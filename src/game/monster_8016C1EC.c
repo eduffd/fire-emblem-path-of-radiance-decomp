@@ -6,7 +6,7 @@ extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
-extern void fn_80007870(...);
+extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetAlphaScale(...);
@@ -16,20 +16,20 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000BCA4(...);
+extern void FindProcInstanceByName(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000E0E4(...);
+extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
-extern void fn_80015320(...);
+extern void BuildPhaseForceMask(...);
 extern void fn_8001D2C8(...);
 extern void fn_8001F4CC(...);
 extern void fn_80037710(...);
 extern void fn_800377D8(...);
 extern void fn_80037D54(...);
 extern void fn_8003A1E0(...);
-extern void fn_8003A398(...);
-extern void fn_8003B2D0(...);
+extern void CalculateMovement(...);
+extern void CalculateMaxHp(...);
 extern void GetBMap(...);
 extern void GXInitTempTexObj(...);
 extern void GXSetupTempTexture(...);
@@ -51,7 +51,7 @@ extern void fn_8008BF68(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
 extern void HeapFree(...);
-extern void fn_800C4638(...);
+extern void HeapAllocWrapper(...);
 extern void fn_80145828(...);
 extern void fn_8014CA20(...);
 extern void fn_8014CA68(...);
@@ -280,7 +280,7 @@ asm void fn_8016C1EC(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0xed
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq L8016C398
     li r0, 0x3e7
@@ -312,7 +312,7 @@ asm void fn_8016C3C8(...) {
     stmw r25, 0x24(r1)
     mr r27, r3
     li r3, 0x3c
-    bl fn_800C4638
+    bl HeapAllocWrapper
     stw r3, 0x3c(r27)
     li r4, 0x0
     li r5, 0x3c
@@ -340,7 +340,7 @@ asm void fn_8016C3C8(...) {
     addi r4, r4, lbl_80277EA0@l
     li r5, 0x0
     addi r4, r4, 0xf8
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r28, r3
     li r4, 0x0
     li r5, 0x3c
@@ -378,7 +378,7 @@ asm void fn_8016C3C8(...) {
     addi r4, r4, lbl_80277EA0@l
     li r5, 0x0
     addi r4, r4, 0xf8
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r28, r3
     li r4, 0x0
     li r5, 0x3c
@@ -416,7 +416,7 @@ asm void fn_8016C3C8(...) {
     addi r4, r4, lbl_80277EA0@l
     li r5, 0x0
     addi r4, r4, 0xf8
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r28, r3
     li r4, 0x0
     li r5, 0x3c
@@ -454,7 +454,7 @@ asm void fn_8016C3C8(...) {
     addi r4, r4, lbl_80277EA0@l
     li r5, 0x0
     addi r4, r4, 0xf8
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r28, r3
     li r4, 0x0
     li r5, 0x3c
@@ -483,7 +483,7 @@ asm void fn_8016C3C8(...) {
     stw r6, 0x30(r28)
     lwz r0, lbl_8036C4F0(r0)
     stw r0, 0x8(r1)
-    bl fn_80015320
+    bl BuildPhaseForceMask
     li r28, 0x1
     L8016C674:
     clrlwi. r3, r28, 24
@@ -616,7 +616,7 @@ asm void fn_8016C3C8(...) {
     li r3, 0x3c
     addi r4, r4, 0xf8
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r30, r3
     li r4, 0x0
     li r5, 0x3c
@@ -673,7 +673,7 @@ asm void fn_8016C3C8(...) {
     li r3, 0x3c
     addi r4, r4, 0xf8
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r30, r3
     li r4, 0x0
     li r5, 0x3c
@@ -730,7 +730,7 @@ asm void fn_8016C3C8(...) {
     li r3, 0x3c
     addi r4, r4, 0xf8
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r30, r3
     li r4, 0x0
     li r5, 0x3c
@@ -787,7 +787,7 @@ asm void fn_8016C3C8(...) {
     li r3, 0x3c
     addi r4, r4, 0xf8
     li r5, 0x0
-    bl fn_800C4638
+    bl HeapAllocWrapper
     mr r30, r3
     li r4, 0x0
     li r5, 0x3c
@@ -1319,7 +1319,7 @@ asm void fn_8016CD1C(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x12e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036AAC8(r0)
     mr r8, r3
     lfs f0, lbl_8036AAD0(r0)
@@ -1361,7 +1361,7 @@ asm void fn_8016CD1C(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x138
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f2, lbl_8036AAD4(r0)
     fctiwz f0, f31
     lfs f1, lbl_8036AAB4(r0)
@@ -1399,7 +1399,7 @@ asm void fn_8016CD1C(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     mr r3, r31
-    bl fn_8003B2D0
+    bl CalculateMaxHp
     lfs f1, lbl_8036AADC(r0)
     fctiwz f0, f31
     lis r4, lbl_80277EA0@ha
@@ -1422,7 +1422,7 @@ asm void fn_8016CD1C(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x143
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f0, lbl_8036AAE0(r0)
     fctiwz f3, f30
     lfs f1, lbl_8036AAB4(r0)
@@ -1440,7 +1440,7 @@ asm void fn_8016CD1C(...) {
     creqv 6, 6, 6
     bl DrawFormattedText
     mr r3, r31
-    bl fn_8003A398
+    bl CalculateMovement
     lfs f1, lbl_8036AAE4(r0)
     fctiwz f0, f30
     lis r4, lbl_80277EA0@ha
@@ -1463,7 +1463,7 @@ asm void fn_8016CD1C(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x14a
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f2, lbl_8036AAE8(r0)
     fctiwz f0, f30
     lfs f1, lbl_8036AAB4(r0)
@@ -1987,7 +1987,7 @@ asm void fn_8016DBA4(...) {
     li r3, 0x1
     bl Prim2DAddPrimitive
     lfs f1, lbl_8036AA34(r0)
-    bl fn_80007870
+    bl Prim2DSetZ
     lfs f3, lbl_8036AA34(r0)
     fmr f1, f27
     fmr f2, f28
@@ -2018,7 +2018,7 @@ asm void fn_8016DBA4(...) {
     fmr f29, f1
     addi r4, r1, 0x18
     li r3, 0x3
-    bl fn_80015320
+    bl BuildPhaseForceMask
     lfs f2, lbl_8036AB1C(r0)
     li r26, 0x1
     lfs f1, lbl_8036AAB4(r0)
@@ -2141,7 +2141,7 @@ asm void fn_8016DBA4(...) {
     bl fn_800377D8
     mr r31, r3
     addi r3, r28, 0x14
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r31
     bl strcmp
     cmpwi r3, 0x0
@@ -2468,7 +2468,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0xed
-    bl fn_8000BCA4
+    bl FindProcInstanceByName
     cmplwi r3, 0x0
     beq L8016E354
     li r3, 0x38
@@ -2498,7 +2498,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x1ac
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036AAB4(r0)
     mr r8, r3
     lfs f2, lbl_8036AA34(r0)
@@ -2512,7 +2512,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x1b4
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, lbl_8036AAB4(r0)
     mr r8, r3
     lfs f2, lbl_8036AA34(r0)
@@ -2609,7 +2609,7 @@ asm void fn_8016E1B4(...) {
     extsb. r0, r0
     bne L8016E580
     addi r3, r31, 0x14
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, 0x4(r31)
     lfs f2, lbl_8036AAA4(r0)
     lfs f0, 0x8(r31)
@@ -2621,7 +2621,7 @@ asm void fn_8016E1B4(...) {
     b L8016E5CC
     L8016E580:
     addi r3, r31, 0x14
-    bl fn_8000E0E4
+    bl ResolveMessageText
     lfs f1, 0x4(r31)
     mr r8, r3
     lfs f0, 0x8(r31)
@@ -2694,7 +2694,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x17d
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0xc
     bl strcat
@@ -2706,7 +2706,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x18f
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0xc
     bl strcat
@@ -2720,7 +2720,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x19e
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0xc
     bl strcat
@@ -2732,7 +2732,7 @@ asm void fn_8016E1B4(...) {
     lis r3, lbl_80277EA0@ha
     addi r3, r3, lbl_80277EA0@l
     addi r3, r3, 0x1a5
-    bl fn_8000E0E4
+    bl ResolveMessageText
     mr r4, r3
     addi r3, r1, 0xc
     bl strcat

@@ -1,5 +1,5 @@
 
-extern void fn_800C428C(...);
+extern void OperatorDelete(...);
 extern unsigned char lbl_80291C50[];
 extern unsigned char lbl_80291DA0[];
 extern unsigned char lbl_802920E0[];
@@ -27,7 +27,7 @@ asm void fn_8013E314(...) {
     extsh. r0, r4
     ble L3E368
     mr r3, r31
-    bl fn_800C428C
+    bl OperatorDelete
     L3E368:
     lwz r0, 0x14(r1)
     mr r3, r31
