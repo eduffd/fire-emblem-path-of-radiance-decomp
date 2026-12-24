@@ -1,10 +1,10 @@
 
-extern void fn_8000B4D0(...);
+extern void fn_8000B4D0(void);
 extern void fn_8000B9A4(...);
 extern void DestroyProcInstances(...);
-extern void DestroyProcInstance(...);
-extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
+extern void DestroyProcInstance(void *);
+extern void CreateProcChild(void *, void *);
+extern void CreateProcInstance(void *, void *);
 
 extern unsigned char lbl_802A66D8[];
 extern unsigned char lbl_802ADAFC[];
@@ -182,111 +182,50 @@ asm void fn_8000AEB4(...) {
     blr
 }
 
-asm void fn_8000AF04(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r4, r31
-    lwz r3, 0x4(r3)
-    lwz r3, 0x4(r3)
-    bl CreateProcChild
-    lwz r4, 0x4(r31)
-    li r3, 0x0
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000AF04(void *p) {
+    CreateProcChild(*(void **)((char *)*(char **)((char *)p + 4) + 4), p);
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 0;
 }
 
-asm void fn_8000AF4C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r4, r31
-    lwz r3, 0x4(r3)
-    lwz r3, 0x4(r3)
-    bl CreateProcInstance
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000AF4C(void *p) {
+    CreateProcInstance(*(void **)((char *)*(char **)((char *)p + 4) + 4), p);
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
-asm void fn_8000AF94(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    lwz r0, 0x0(r4)
-    srwi r0, r0, 16
-    sth r0, 0x28(r3)
-    li r3, 0x1
-    blr
+int fn_8000AF94(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    *(char **)((char *)p + 4) = q + 4;
+    *(short *)((char *)p + 0x28) = (short)(*(unsigned int *)q >> 16);
+    return 1;
 }
 
-asm void fn_8000AFB4(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    lwz r0, 0x4(r4)
-    stw r0, 0x10(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    li r3, 0x0
-    blr
+int fn_8000AFB4(void *p) {
+    *(unsigned int *)((char *)p + 0x10) = *(unsigned int *)(*(char **)((char *)p + 4) + 4);
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 0;
 }
 
-asm void fn_8000AFD4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x4(r3)
-    lwz r5, 0x0(r4)
-    addi r0, r4, 0xc
-    lwz r12, 0x4(r4)
-    lwz r4, 0x8(r4)
-    srwi r5, r5, 16
-    extsh r5, r5
-    stw r0, 0x4(r3)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000AFD4(void *p) {
+    char *q;
+    short a;
+    int (*method)(void *, void *, short);
+    void *arg;
+    q = *(char **)((char *)p + 4);
+    a = (short)(*(unsigned int *)q >> 16);
+    method = *(int (**)(void *, void *, short))(q + 4);
+    arg = *(void **)(q + 8);
+    *(char **)((char *)p + 4) = q + 0xc;
+    return method(p, arg, a);
 }
 
-asm void fn_8000B018(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x4(r3)
-    lwz r12, 0x4(r4)
-    addi r0, r4, 0xc
-    lwz r4, 0x8(r4)
-    stw r0, 0x4(r3)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B018(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    int (*method)(void *, void *) = *(int (**)(void *, void *))(q + 4);
+    void *arg = *(void **)(q + 8);
+    *(char **)((char *)p + 4) = q + 0xc;
+    return method(p, arg);
 }
 
 asm void fn_8000B050(...) {
@@ -309,117 +248,53 @@ asm void fn_8000B050(...) {
     blr
 }
 
-asm void fn_8000B090(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r5, 0x4(r3)
-    lwz r4, 0x0(r5)
-    addi r0, r5, 0x8
-    lwz r12, 0x4(r5)
-    srwi r4, r4, 16
-    extsh r4, r4
-    stw r0, 0x4(r3)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B090(void *p) {
+    char *q;
+    short a;
+    int (*method)(void *, short);
+    q = *(char **)((char *)p + 4);
+    a = (short)(*(unsigned int *)q >> 16);
+    method = *(int (**)(void *, short))(q + 4);
+    *(char **)((char *)p + 4) = q + 8;
+    return method(p, a);
 }
 
-asm void fn_8000B0D0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x4(r3)
-    lwz r12, 0x4(r4)
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    bne L0b104
-    li r3, 0x0
-    b L0b114
-    L0b104:
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    L0b114:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B0D0(void *p) {
+    char *q;
+    int (*method)(void *);
+    q = *(char **)((char *)p + 4);
+    method = *(int (**)(void *))(q + 4);
+    if ((unsigned char)method(p) == 0) {
+        return 0;
+    }
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
-asm void fn_8000B128(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x4(r3)
-    lwz r12, 0x4(r4)
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    beq L0b15c
-    li r3, 0x0
-    b L0b16c
-    L0b15c:
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    L0b16c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B128(void *p) {
+    char *q;
+    int (*method)(void *);
+    q = *(char **)((char *)p + 4);
+    method = *(int (**)(void *))(q + 4);
+    if ((unsigned char)method(p)) {
+        return 0;
+    }
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
-asm void fn_8000B180(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x4(r3)
-    lwz r12, 0x4(r4)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    mtctr r12
-    bctrl
-    clrlwi r0, r3, 24
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B180(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    int (*method)(void *) = *(int (**)(void *))(q + 4);
+    *(char **)((char *)p + 4) = q + 8;
+    return !(unsigned char)method(p);
 }
 
-asm void fn_8000B1C0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x4(r3)
-    lwz r12, 0x4(r4)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B1C0(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    int (*method)(void *) = *(int (**)(void *))(q + 4);
+    *(char **)((char *)p + 4) = q + 8;
+    return method(p);
 }
 
 asm void fn_8000B1F4(...) {
@@ -524,34 +399,21 @@ asm void fn_8000B29C(...) {
     blr
 }
 
-asm void fn_8000B344(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x4(r3)
-    lwz r12, 0x4(r4)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B344(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    int (*method)(void *) = *(int (**)(void *))(q + 4);
+    *(char **)((char *)p + 4) = q + 8;
+    method(p);
+    return 1;
 }
 
-asm void fn_8000B37C(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    li r0, 0x0
-    lwz r4, 0x4(r4)
-    stw r4, 0x0(r3)
-    stw r4, 0x4(r3)
-    stw r0, 0x10(r3)
-    li r3, 0x1
-    blr
+int fn_8000B37C(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    char *r = *(char **)(q + 4);
+    *(char **)((char *)p + 0) = r;
+    *(char **)((char *)p + 4) = r;
+    *(unsigned int *)((char *)p + 0x10) = 0;
+    return 1;
 }
 
 asm void fn_8000B39C(...) {
@@ -624,50 +486,33 @@ asm void fn_8000B418(...) {
     blr
 }
 
-asm void fn_8000B474(...) {
-    nofralloc
-    lis r4, fn_8000B4D0@ha
-    addi r0, r4, fn_8000B4D0@l
-    stw r0, 0x10(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    li r3, 0x0
-    blr
+int fn_8000B474(void *p) {
+    *(void (**)(void))((char *)p + 0x10) = fn_8000B4D0;
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 4;
+    return 0;
 }
 
-asm void fn_8000B494(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    lwz r0, 0x0(r4)
-    srwi r0, r0, 16
-    extsh. r0, r0
-    bne L0b4b8
-    li r3, 0x0
-    blr
-    L0b4b8:
-    lis r4, fn_8000B4D0@ha
-    sth r0, 0x28(r3)
-    addi r0, r4, fn_8000B4D0@l
-    stw r0, 0x10(r3)
-    li r3, 0x0
-    blr
+int fn_8000B494(void *p) {
+    char *q;
+    short v;
+    q = *(char **)((char *)p + 4);
+    *(char **)((char *)p + 4) = q + 4;
+    v = (short)(*(unsigned int *)q >> 16);
+    if (v == 0) {
+        return 0;
+    }
+    *(short *)((char *)p + 0x28) = v;
+    *(void (**)(void))((char *)p + 0x10) = fn_8000B4D0;
+    return 0;
 }
 
-asm void fn_8000B4D0(...) {
-    nofralloc
-    blr
+void fn_8000B4D0(void) {
 }
 
-asm void fn_8000B4D4(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000B4D4(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    *(char **)((char *)p + 4) = q + 4;
+    return 1;
 }
 
 asm void fn_8000B4E8(...) {
@@ -860,89 +705,47 @@ asm void fn_8000B660(...) {
     blr
 }
 
-asm void fn_8000B76C(...) {
-    nofralloc
-    lbz r0, 0x2c(r3)
-    ori r0, r0, 0x4
-    stb r0, 0x2c(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000B76C(void *p) {
+    *(unsigned char *)((char *)p + 0x2c) |= 4;
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 4;
+    return 1;
 }
 
-asm void fn_8000B78C(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    lwz r0, 0x4(r4)
-    stw r0, 0xc(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000B78C(void *p) {
+    *(unsigned int *)((char *)p + 0xc) = *(unsigned int *)(*(char **)((char *)p + 4) + 4);
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
-asm void fn_8000B7AC(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    lwz r0, 0x4(r4)
-    stw r0, 0x8(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000B7AC(void *p) {
+    *(unsigned int *)((char *)p + 8) = *(unsigned int *)(*(char **)((char *)p + 4) + 4);
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
-asm void fn_8000B7CC(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    lwz r0, 0x4(r4)
-    stw r0, 0x14(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x8
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000B7CC(void *p) {
+    *(unsigned int *)((char *)p + 0x14) = *(unsigned int *)(*(char **)((char *)p + 4) + 4);
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
-asm void fn_8000B7EC(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    lwz r0, 0x0(r4)
-    srwi r0, r0, 16
-    stb r0, 0x2b(r3)
-    li r3, 0x1
-    blr
+int fn_8000B7EC(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    *(char **)((char *)p + 4) = q + 4;
+    *(unsigned char *)((char *)p + 0x2b) = (short)(*(unsigned int *)q >> 16);
+    return 1;
 }
 
-asm void fn_8000B80C(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    lwz r0, 0x0(r4)
-    srwi r0, r0, 16
-    stb r0, 0x2a(r3)
-    li r3, 0x1
-    blr
+int fn_8000B80C(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    *(char **)((char *)p + 4) = q + 4;
+    *(unsigned char *)((char *)p + 0x2a) = (short)(*(unsigned int *)q >> 16);
+    return 1;
 }
 
-asm void fn_8000B82C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl DestroyProcInstance
-    lwz r0, 0x14(r1)
-    li r3, 0x0
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B82C(void *p) {
+    DestroyProcInstance(p);
+    return 0;
 }
 
 asm void fn_8000B850(...) {
@@ -997,30 +800,12 @@ asm void fn_8000B850(...) {
     blr
 }
 
-asm void GetProcInstanceByIndex(...) {
-    nofralloc
-    clrlwi r0, r3, 24
-    lis r3, lbl_802A66D8@ha
-    mulli r4, r0, 0x70
-    addi r0, r3, lbl_802A66D8@l
-    add r3, r0, r4
-    blr
+unsigned char* GetProcInstanceByIndex(unsigned char idx) {
+    return lbl_802A66D8 + idx * 0x70;
 }
 
-asm void fn_8000B920(...) {
-    nofralloc
-    lis r5, lbl_802A66D8@ha
-    lis r4, 0x9249
-    addi r0, r5, lbl_802A66D8@l
-    subf r0, r0, r3
-    addi r3, r4, 0x2493
-    mulhw r3, r3, r0
-    add r0, r3, r0
-    srawi r0, r0, 6
-    srwi r3, r0, 31
-    add r0, r0, r3
-    clrlwi r3, r0, 24
-    blr
+unsigned char fn_8000B920(void *arg) {
+    return (unsigned char)(((char *)arg - (char *)lbl_802A66D8) / 0x70);
 }
 
 asm void fn_8000B950(...) {

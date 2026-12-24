@@ -1,6 +1,6 @@
 
 extern void Prim2DSetText(...);
-extern void Prim2DCopyColor(...);
+extern void Prim2DCopyColor(void *);
 extern void fn_80007698(...);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetQuadRect(...);
@@ -13,18 +13,18 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetProcInstanceByIndex(...);
-extern void FindNamedEntry(...);
+extern unsigned char *FindNamedEntry(void *);
 extern void fn_8000D864(...);
-extern void ResolveMessageText(...);
+extern void *ResolveMessageText(void *);
 extern void DrawText(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_8006F9F4(...);
-extern void fn_800A8504(...);
-extern void fn_800D6374(...);
+extern int fn_800A8504(void *, unsigned char);
+extern void fn_800D6374(void *, void *);
 extern void fn_8015A2D8(...);
-extern void GetPaletteColor(...);
-extern void fn_801F196C(...);
+extern void *GetPaletteColor(int);
+extern void fn_801F196C(void *);
 extern void fn_8022C260(...);
 extern void strcpy(...);
 
@@ -47,7 +47,7 @@ extern unsigned char lbl_802EF4C8[];
 extern unsigned char lbl_80330708[];
 extern unsigned char lbl_80339270[];
 extern unsigned char lbl_803392B8[];
-extern int lbl_803683D8;
+extern void *lbl_803683D8;
 extern float lbl_8036B7B8;
 extern float lbl_8036B7C8;
 extern double lbl_8036B7E0;
@@ -402,60 +402,21 @@ asm void fn_801F11A4(...) {
     blr
 }
 
-asm void fn_801F1644(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r5
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r4, lbl_803683D8(r0)
-    lwz r3, 0x18c(r4)
-    mr r4, r31
-    bl fn_800A8504
-    clrlwi. r0, r3, 24
-    bne LF1680
-    li r3, 0x3
-    b LF1688
-    LF1680:
-    stb r31, 0x4(r30)
-    li r3, 0x0
-    LF1688:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801F1644(void *a, void *b, unsigned char c) {
+    if ((fn_800A8504(*(void **)((char *)lbl_803683D8 + 0x18c), c) & 0xff) == 0) {
+        return 3;
+    }
+    *(unsigned char *)((char *)a + 4) = c;
+    return 0;
 }
 
-asm void fn_801F16A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x4(r3)
-    lis r3, lbl_8029A710@ha
-    addi r3, r3, lbl_8029A710@l
-    slwi r0, r0, 2
-    lwzx r3, r3, r0
-    bl ResolveMessageText
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801F16A0(void *p) {
+    return ResolveMessageText(*(void **)(lbl_8029A710 + (*(unsigned char *)((char *)p + 4) << 2)));
 }
 
-asm void fn_801F16D4(...) {
-    nofralloc
-    lis r3, lbl_802EF4C8@ha
-    lbz r0, 0x3a(r5)
-    addi r4, r3, lbl_802EF4C8@l
-    li r3, 0x5
-    stb r0, 0x14(r4)
-    blr
+int fn_801F16D4(void *a, void *b, void *c) {
+    lbl_802EF4C8[0x14] = *(unsigned char *)((char *)c + 0x3a);
+    return 5;
 }
 
 asm void fn_801F16EC(...) {
@@ -549,49 +510,21 @@ asm void fn_801F16EC(...) {
     blr
 }
 
-asm void fn_801F1848(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x38(r4)
-    cmplwi r0, 0x0
-    beq LF1878
-    li r3, 0x7
-    bl GetPaletteColor
-    lwz r0, 0x0(r3)
-    addi r3, r1, 0x8
-    stw r0, 0x8(r1)
-    bl Prim2DCopyColor
-    LF1878:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F1848(void *a, void *b) {
+    int color;
+    if (*(unsigned char *)((char *)b + 0x38) != 0) {
+        color = *(int *)GetPaletteColor(7);
+        Prim2DCopyColor(&color);
+    }
 }
 
-asm void fn_801F1888(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x4(r3)
-    cmplwi r4, 0x0
-    beq LF18c0
-    bl fn_800D6374
-    li r3, 0x0
-    addi r0, r31, 0x4
-    stw r3, 0x0(r31)
-    stw r3, 0x4(r31)
-    stw r0, 0xc(r31)
-    LF18c0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F1888(char *p) {
+    if (*(void **)(p + 4) != 0) {
+        fn_800D6374(p, *(void **)(p + 4));
+        *(int *)p = 0;
+        *(int *)(p + 4) = 0;
+        *(void **)(p + 0xc) = p + 4;
+    }
 }
 
 asm void fn_801F18D4(...) {
@@ -636,335 +569,186 @@ asm void fn_801F18D4(...) {
     blr
 }
 
-asm void fn_801F196C(...) {
-    nofralloc
-    lis r5, lbl_8028459C@ha
-    lis r4, lbl_80286610@ha
-    addi r0, r5, lbl_8028459C@l
-    lis r5, lbl_802862E4@ha
-    stw r0, 0x0(r3)
-    addi r0, r4, lbl_80286610@l
-    lis r4, lbl_8029A874@ha
-    addi r5, r5, lbl_802862E4@l
-    stw r0, 0x0(r3)
-    addi r0, r4, lbl_8029A874@l
-    stw r5, 0x0(r3)
-    stw r0, 0x0(r3)
-    blr
+void fn_801F196C(void *p) {
+    *(unsigned char * volatile *)p = lbl_8028459C;
+    *(unsigned char * volatile *)p = lbl_80286610;
+    *(unsigned char * volatile *)p = lbl_802862E4;
+    *(unsigned char * volatile *)p = lbl_8029A874;
 }
 
-asm void fn_801F19A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1a04
-    bge LF19e4
-    cmpwi r0, 0x0
-    beq LF19f4
-    bge LF19fc
-    b LF1a0c
-    LF19e4:
-    cmpwi r0, 0x4
-    bge LF1a0c
-    li r0, 0x3
-    b LF1a10
-    LF19f4:
-    li r0, 0x0
-    b LF1a10
-    LF19fc:
-    li r0, 0x1
-    b LF1a10
-    LF1a04:
-    li r0, 0x2
-    b LF1a10
-    LF1a0c:
-    li r0, 0x0
-    LF1a10:
-    extsb r0, r0
-    add r3, r3, r0
-    lbz r3, 0x18(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F19A0(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[0x18 + m];
 }
 
-asm void fn_801F1A2C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1a90
-    bge LF1a70
-    cmpwi r0, 0x0
-    beq LF1a80
-    bge LF1a88
-    b LF1a98
-    LF1a70:
-    cmpwi r0, 0x4
-    bge LF1a98
-    li r0, 0x3
-    b LF1a9c
-    LF1a80:
-    li r0, 0x0
-    b LF1a9c
-    LF1a88:
-    li r0, 0x1
-    b LF1a9c
-    LF1a90:
-    li r0, 0x2
-    b LF1a9c
-    LF1a98:
-    li r0, 0x0
-    LF1a9c:
-    extsb r0, r0
-    add r3, r3, r0
-    lbz r3, 0x14(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F1A2C(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[0x14 + m];
 }
 
-asm void fn_801F1AB8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1b1c
-    bge LF1afc
-    cmpwi r0, 0x0
-    beq LF1b0c
-    bge LF1b14
-    b LF1b24
-    LF1afc:
-    cmpwi r0, 0x4
-    bge LF1b24
-    li r0, 0x3
-    b LF1b28
-    LF1b0c:
-    li r0, 0x0
-    b LF1b28
-    LF1b14:
-    li r0, 0x1
-    b LF1b28
-    LF1b1c:
-    li r0, 0x2
-    b LF1b28
-    LF1b24:
-    li r0, 0x0
-    LF1b28:
-    extsb r0, r0
-    add r3, r3, r0
-    lbz r3, 0x10(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F1AB8(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[0x10 + m];
 }
 
-asm void fn_801F1B44(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1ba8
-    bge LF1b88
-    cmpwi r0, 0x0
-    beq LF1b98
-    bge LF1ba0
-    b LF1bb0
-    LF1b88:
-    cmpwi r0, 0x4
-    bge LF1bb0
-    li r0, 0x3
-    b LF1bb4
-    LF1b98:
-    li r0, 0x0
-    b LF1bb4
-    LF1ba0:
-    li r0, 0x1
-    b LF1bb4
-    LF1ba8:
-    li r0, 0x2
-    b LF1bb4
-    LF1bb0:
-    li r0, 0x0
-    LF1bb4:
-    extsb r0, r0
-    add r3, r3, r0
-    lbz r3, 0xc(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F1B44(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[0xc + m];
 }
 
-asm void fn_801F1BD0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1c34
-    bge LF1c14
-    cmpwi r0, 0x0
-    beq LF1c24
-    bge LF1c2c
-    b LF1c3c
-    LF1c14:
-    cmpwi r0, 0x4
-    bge LF1c3c
-    li r0, 0x3
-    b LF1c40
-    LF1c24:
-    li r0, 0x0
-    b LF1c40
-    LF1c2c:
-    li r0, 0x1
-    b LF1c40
-    LF1c34:
-    li r0, 0x2
-    b LF1c40
-    LF1c3c:
-    li r0, 0x0
-    LF1c40:
-    extsb r0, r0
-    add r3, r3, r0
-    lbz r3, 0x8(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F1BD0(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[0x8 + m];
 }
 
-asm void fn_801F1C5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1cc0
-    bge LF1ca0
-    cmpwi r0, 0x0
-    beq LF1cb0
-    bge LF1cb8
-    b LF1cc8
-    LF1ca0:
-    cmpwi r0, 0x4
-    bge LF1cc8
-    li r0, 0x3
-    b LF1ccc
-    LF1cb0:
-    li r0, 0x0
-    b LF1ccc
-    LF1cb8:
-    li r0, 0x1
-    b LF1ccc
-    LF1cc0:
-    li r0, 0x2
-    b LF1ccc
-    LF1cc8:
-    li r0, 0x0
-    LF1ccc:
-    extsb r0, r0
-    add r3, r3, r0
-    lbz r3, 0x4(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F1C5C(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[0x4 + m];
 }
 
-asm void fn_801F1CE8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027F710@ha
-    addi r3, r3, lbl_8027F710@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x15
-    bl FindNamedEntry
-    lis r4, lbl_80330708@ha
-    addi r4, r4, lbl_80330708@l
-    lbz r0, 0xa6(r4)
-    cmpwi r0, 0x2
-    beq LF1d4c
-    bge LF1d2c
-    cmpwi r0, 0x0
-    beq LF1d3c
-    bge LF1d44
-    b LF1d54
-    LF1d2c:
-    cmpwi r0, 0x4
-    bge LF1d54
-    li r0, 0x3
-    b LF1d58
-    LF1d3c:
-    li r0, 0x0
-    b LF1d58
-    LF1d44:
-    li r0, 0x1
-    b LF1d58
-    LF1d4c:
-    li r0, 0x2
-    b LF1d58
-    LF1d54:
-    li r0, 0x0
-    LF1d58:
-    extsb r0, r0
-    lbzx r3, r3, r0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801F1CE8(void) {
+    unsigned char *p;
+    char m;
+
+    p = FindNamedEntry(&lbl_8027F710[0x15]);
+    switch (lbl_80330708[0xa6]) {
+    case 3:
+        m = 3;
+        break;
+    case 0:
+        m = 0;
+        break;
+    case 1:
+        m = 1;
+        break;
+    case 2:
+        m = 2;
+        break;
+    default:
+        m = 0;
+        break;
+    }
+    return p[m];
 }
 
 typedef void (*TInitFunc)(void);

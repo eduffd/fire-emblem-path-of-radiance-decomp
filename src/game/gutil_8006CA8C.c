@@ -1,31 +1,30 @@
-
 extern void DCFlushRange(...);
 extern void LCLoadBlocks(...);
 extern void LCQueueWait(...);
 extern void LCStoreBlocks(...);
-extern void fn_8003F670(...);
+extern void fn_8003F670(void*);
 extern void fn_8003F87C(...);
-extern void fn_8003FCF0(...);
-extern void fn_8005C368(...);
+extern void fn_8003FCF0(void*);
+extern int fn_8005C368(void);
 extern void fn_8005C6A0(...);
 extern void fn_80060470(...);
 extern void fn_80060520(...);
 extern void fn_80060638(...);
 extern void fn_80067708(...);
-extern void fn_80068558(...);
+extern void fn_80068558(void*, int, int);
 extern void fn_8006C944(...);
 extern void fn_8006C9E8(...);
 extern void fn_8006CA68(...);
 extern void fn_8006CA8C(...);
 extern void fn_8006CAB0(...);
 extern void fn_8006CAD4(...);
-extern void fn_8006D52C(...);
-extern void fn_8006D53C(...);
+extern void fn_8006D52C(register unsigned int);
+extern void fn_8006D53C(register unsigned int);
 extern void fn_8006D54C(...);
 extern void fn_8006D66C(...);
 extern void fn_8006D828(...);
-extern void fn_8006EDA0(...);
-extern void fn_8006EDE8(...);
+extern void fn_8006EDA0(int*);
+extern void fn_8006EDE8(int*, int, int);
 extern void fn_8014E824(...);
 extern void memcpy(...);
 
@@ -150,29 +149,12 @@ asm void fn_8006CAD4(...) {
     blr
 }
 
-asm void fn_8006CC6C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8003FCF0
-    bl fn_8005C368
-    cmpwi r3, 0x1
-    bgt L6cca0
-    mr r3, r31
-    li r4, 0x0
-    li r5, 0x0
-    bl fn_80068558
-    L6cca0:
-    mr r3, r31
-    bl fn_8003F670
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8006CC6C(void* arg0) {
+    fn_8003FCF0(arg0);
+    if (fn_8005C368() <= 1) {
+        fn_80068558(arg0, 0, 0);
+    }
+    fn_8003F670(arg0);
 }
 
 asm void fn_8006CCBC(...) {
@@ -759,20 +741,20 @@ asm void fn_8006D378(...) {
     blr
 }
 
-asm void fn_8006D52C(...) {
-    nofralloc
-    slwi r4, r3, 16
-    add r4, r4, r3
-    mtspr GQR6, r4
-    blr
+void fn_8006D52C(register unsigned int x) {
+    asm {
+        slwi r4, x, 16
+        add r4, r4, x
+        mtspr GQR6, r4
+    }
 }
 
-asm void fn_8006D53C(...) {
-    nofralloc
-    slwi r4, r3, 16
-    add r4, r4, r3
-    mtspr GQR7, r4
-    blr
+void fn_8006D53C(register unsigned int x) {
+    asm {
+        slwi r4, x, 16
+        add r4, r4, x
+        mtspr GQR7, r4
+    }
 }
 
 asm void fn_8006D54C(...) {
@@ -1028,54 +1010,21 @@ asm void fn_8006D828(...) {
     blr
 }
 
-asm void fn_8006D8E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r3, 0x8(r1)
-    addi r3, r1, 0x8
-    bl fn_8006EDA0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8006D8E8(int x) {
+    int local = x;
+    fn_8006EDA0(&local);
 }
 
-asm void fn_8006D910(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r4
-    mr r4, r3
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    addi r3, r1, 0x8
-    stw r0, 0x8(r1)
-    bl fn_8006EDE8
-    lwz r0, 0x14(r1)
-    lwz r3, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8006D910(int a, int b) {
+    int out = 0;
+    fn_8006EDE8(&out, a, b);
+    return out;
 }
 
-asm void fn_8006D948(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    addi r3, r1, 0x8
-    stw r0, 0x8(r1)
-    bl fn_8006EDE8
-    lwz r0, 0x14(r1)
-    lwz r3, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8006D948(int a) {
+    int out = 0;
+    fn_8006EDE8(&out, a, 0);
+    return out;
 }
 
 asm void fn_8006D980(...) {
