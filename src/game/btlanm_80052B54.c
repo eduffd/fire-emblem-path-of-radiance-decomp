@@ -330,13 +330,10 @@ asm void fn_80052F90(...) {
     blr
 }
 
-asm void fn_80052F9C(...) {
-    nofralloc
-    lwz r3, 0x30(r3)
-    lwz r3, 0x2c(r3)
-    lbz r0, 0x4(r3)
-    clrlwi r3, r0, 30
-    blr
+int fn_80052F9C(void *p) {
+    void **q = *(void **)((char *)p + 0x30);
+    void *r = *(void **)((char *)q + 0x2c);
+    return ((unsigned char *)r)[0x4] & 0x3;
 }
 
 asm void fn_80052FB0(...) {

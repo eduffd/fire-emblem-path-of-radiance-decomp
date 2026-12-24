@@ -1193,15 +1193,9 @@ asm void fn_801950FC(...) {
     blr
 }
 
-asm void fn_8019514C(...) {
-    nofralloc
-    lbz r5, 0x0(r4)
-    lbz r0, 0x1(r4)
-    stb r5, 0x0(r3)
-    lbz r5, 0x2(r4)
-    stb r0, 0x1(r3)
-    lbz r0, 0x3(r4)
-    stb r5, 0x2(r3)
-    stb r0, 0x3(r3)
-    blr
+void fn_8019514C(char *dst, const char *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
 }
