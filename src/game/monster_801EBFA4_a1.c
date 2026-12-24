@@ -146,10 +146,8 @@ asm void fn_801EC140(...) {
     blr
 }
 
-asm void fn_801EC17C(...) {
-    nofralloc
-    li r3, 0x60
-    blr
+int fn_801EC17C(void) {
+    return 0x60;
 }
 
 asm void fn_801EC184(...) {

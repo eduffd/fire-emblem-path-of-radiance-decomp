@@ -53,41 +53,14 @@ asm void fn_800BBC58(...) {
     blr
 }
 
-asm void fn_800BBCFC(...) {
-    nofralloc
-    lis r5, lbl_802CA518@ha
-    extsb r0, r4
-    addi r4, r5, lbl_802CA518@l
-    extsb r3, r3
-    add r3, r4, r3
-    slwi r0, r0, 6
-    add r3, r3, r0
-    lbz r3, 0x200d(r3)
-    blr
+unsigned char fn_800BBCFC(int a0, int a1) {
+    return lbl_802CA518[(signed char)a0 + ((signed char)a1 << 6) + 0x200d];
 }
 
-asm void fn_800BBD20(...) {
-    nofralloc
-    lis r5, lbl_802CA518@ha
-    extsb r0, r4
-    addi r4, r5, lbl_802CA518@l
-    extsb r3, r3
-    add r3, r4, r3
-    slwi r0, r0, 6
-    add r3, r3, r0
-    lbz r3, 0x100d(r3)
-    blr
+unsigned char fn_800BBD20(int a0, int a1) {
+    return lbl_802CA518[(signed char)a0 + ((signed char)a1 << 6) + 0x100d];
 }
 
-asm void fn_800BBD44(...) {
-    nofralloc
-    lis r5, lbl_802CA518@ha
-    extsb r0, r4
-    addi r4, r5, lbl_802CA518@l
-    extsb r3, r3
-    add r3, r4, r3
-    slwi r0, r0, 6
-    add r3, r3, r0
-    lbz r3, 0xd(r3)
-    blr
+unsigned char fn_800BBD44(int a0, int a1) {
+    return lbl_802CA518[(signed char)a0 + ((signed char)a1 << 6) + 0xd];
 }
