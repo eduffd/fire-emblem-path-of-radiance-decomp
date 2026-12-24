@@ -313,17 +313,11 @@ asm void fn_8012F360(...) {
     addi r1, r1, 0x50
     blr
 }
-asm void fn_8012F5A8(...) {
-    nofralloc
-    li r0, 0x0
-    li r4, 0x14
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x28
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
+void fn_8012F5A8(int arg0, int arg1, int* arg2, int* arg3, int* arg4, int* arg5) {
+    *arg2 = 0;
+    *arg3 = 0x14;
+    *arg4 = 0x30;
+    *arg5 = 0x28;
 }
 asm void fn_8012F5CC(...) {
     nofralloc

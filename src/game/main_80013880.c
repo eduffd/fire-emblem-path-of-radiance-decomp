@@ -552,17 +552,14 @@ asm void fn_80013E24(...) {
     blr
 }
 
-asm void fn_80013F48(...) {
-    nofralloc
-    lwz r4, 0x0(r3)
-    li r0, 0x0
-    stw r4, 0x18(r3)
-    stw r0, 0x10(r3)
-    stw r0, 0x14(r3)
-    stw r0, 0xc(r3)
-    stw r0, 0x8(r3)
-    stb r0, 0x1c(r3)
-    blr
+void fn_80013F48(void* arg) {
+    void** p = (void**)arg;
+    *(void**)((char*)p + 0x18) = *p;
+    *(int*)((char*)p + 0x10) = 0;
+    *(int*)((char*)p + 0x14) = 0;
+    *(int*)((char*)p + 0xc) = 0;
+    *(int*)((char*)p + 0x8) = 0;
+    *(unsigned char*)((char*)p + 0x1c) = 0;
 }
 
 asm void fn_80013F6C(...) {

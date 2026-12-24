@@ -642,14 +642,9 @@ asm void fn_801FBAD4(...) {
     blr
 }
 
-asm void fn_801FBC30(...) {
-    nofralloc
-    lis r4, lbl_8029B520@ha
-    slwi r0, r3, 2
-    addi r3, r4, lbl_8029B520@l
-    lwz r3, 0x4(r3)
-    lwzx r3, r3, r0
-    blr
+int fn_801FBC30(int idx) {
+    int* base = *(int**)(lbl_8029B520 + 4);
+    return base[idx];
 }
 
 asm void fn_801FBC48(...) {

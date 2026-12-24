@@ -724,13 +724,8 @@ asm void fn_8013CCA0(...) {
     blr
 }
 
-asm void fn_8013CD7C(...) {
-    nofralloc
-    lis r3, lbl_802EF4C8@ha
-    li r0, 0x80
-    addi r3, r3, lbl_802EF4C8@l
-    stb r0, 0x8(r3)
-    blr
+void fn_8013CD7C(void) {
+    lbl_802EF4C8[0x8] = 0x80;
 }
 
 asm void fn_8013CD90(...) {
@@ -800,14 +795,9 @@ asm void fn_8013CE10(...) {
     blr
 }
 
-asm void fn_8013CE64(...) {
-    nofralloc
-    lis r3, lbl_802EF4C8@ha
-    li r0, 0x81
-    addi r4, r3, lbl_802EF4C8@l
-    li r3, 0x5
-    stb r0, 0x8(r4)
-    blr
+int fn_8013CE64(void) {
+    lbl_802EF4C8[0x8] = 0x81;
+    return 5;
 }
 
 asm void fn_8013CE7C(...) {

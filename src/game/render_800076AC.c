@@ -1,42 +1,35 @@
-
-extern int lbl_80367140;
+extern void *lbl_80367140;
 extern float lbl_80368B94;
 extern float lbl_80368B98;
 
-asm void Prim2DSetColor(...) {
-    nofralloc
-    lwz r7, lbl_80367140(r0)
-    lwz r7, 0xc(r7)
-    lwz r7, 0x4(r7)
-    stb r3, 0xc(r7)
-    stb r4, 0xd(r7)
-    stb r5, 0xe(r7)
-    stb r6, 0xf(r7)
-    blr
+void Prim2DSetColor(unsigned char arg0, unsigned char arg1, unsigned char arg2, unsigned char arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(unsigned char *)((char *)q + 0xc) = arg0;
+    *(unsigned char *)((char *)q + 0xd) = arg1;
+    *(unsigned char *)((char *)q + 0xe) = arg2;
+    *(unsigned char *)((char *)q + 0xf) = arg3;
 }
 
-asm void fn_800076CC(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    lfs f1, 0x1c(r3)
-    lfs f0, 0x2c(r3)
-    stfs f0, 0x1c(r3)
-    stfs f1, 0x2c(r3)
-    blr
+void fn_800076CC(void) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    float a = *(float *)((char *)q + 0x1c);
+    float b = *(float *)((char *)q + 0x2c);
+    *(float *)((char *)q + 0x1c) = b;
+    *(float *)((char *)q + 0x2c) = a;
 }
 
-asm void fn_800076EC(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    lfs f1, 0x18(r3)
-    lfs f0, 0x28(r3)
-    stfs f0, 0x18(r3)
-    stfs f1, 0x28(r3)
-    blr
+void fn_800076EC(void) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    float a = *(float *)((char *)q + 0x18);
+    float b = *(float *)((char *)q + 0x28);
+    *(float *)((char *)q + 0x18) = b;
+    *(float *)((char *)q + 0x28) = a;
 }
 
 asm void Prim2DSetQuadOffset(...) {
@@ -68,42 +61,36 @@ asm void Prim2DSetQuadOffset(...) {
     blr
 }
 
-asm void fn_80007770(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x18(r3)
-    stfs f2, 0x1c(r3)
-    stfs f3, 0x28(r3)
-    stfs f4, 0x2c(r3)
-    blr
+void fn_80007770(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x18) = arg0;
+    *(float *)((char *)q + 0x1c) = arg1;
+    *(float *)((char *)q + 0x28) = arg2;
+    *(float *)((char *)q + 0x2c) = arg3;
 }
 
-asm void fn_80007790(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x10(r3)
-    stfs f2, 0x14(r3)
-    stfs f3, 0x20(r3)
-    stfs f4, 0x24(r3)
-    blr
+void fn_80007790(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x10) = arg0;
+    *(float *)((char *)q + 0x14) = arg1;
+    *(float *)((char *)q + 0x20) = arg2;
+    *(float *)((char *)q + 0x24) = arg3;
 }
 
-asm void fn_800077B0(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    fadds f3, f1, f3
-    fadds f0, f2, f4
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x18(r3)
-    stfs f2, 0x1c(r3)
-    stfs f3, 0x28(r3)
-    stfs f0, 0x2c(r3)
-    blr
+void fn_800077B0(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    float t0 = arg0 + arg2;
+    float t1 = arg1 + arg3;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x18) = arg0;
+    *(float *)((char *)q + 0x1c) = arg1;
+    *(float *)((char *)q + 0x28) = t0;
+    *(float *)((char *)q + 0x2c) = t1;
 }
 
 asm void Prim2DSetQuadRect(...) {
@@ -126,26 +113,22 @@ asm void Prim2DSetQuadRect(...) {
     blr
 }
 
-asm void Prim2DSetVertex1(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x20(r3)
-    stfs f2, 0x24(r3)
-    stfs f3, 0x28(r3)
-    stfs f4, 0x2c(r3)
-    blr
+void Prim2DSetVertex1(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x20) = arg0;
+    *(float *)((char *)q + 0x24) = arg1;
+    *(float *)((char *)q + 0x28) = arg2;
+    *(float *)((char *)q + 0x2c) = arg3;
 }
 
-asm void Prim2DSetVertex0(...) {
-    nofralloc
-    lwz r3, lbl_80367140(r0)
-    lwz r3, 0xc(r3)
-    lwz r3, 0x4(r3)
-    stfs f1, 0x10(r3)
-    stfs f2, 0x14(r3)
-    stfs f3, 0x18(r3)
-    stfs f4, 0x1c(r3)
-    blr
+void Prim2DSetVertex0(float arg0, float arg1, float arg2, float arg3) {
+    void *g = lbl_80367140;
+    void *p = *(void **)((char *)g + 0xc);
+    void *q = *(void **)((char *)p + 4);
+    *(float *)((char *)q + 0x10) = arg0;
+    *(float *)((char *)q + 0x14) = arg1;
+    *(float *)((char *)q + 0x18) = arg2;
+    *(float *)((char *)q + 0x1c) = arg3;
 }

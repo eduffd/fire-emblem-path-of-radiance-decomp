@@ -12,32 +12,18 @@ extern float lbl_80368BD4;
 extern void Prim2DSetStateTransform(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000A454(...);
 extern void DestroyProcInstance(...);
 extern void fn_8014BB58(...);
-asm void fn_8000A420(...) {
-    nofralloc
-    lbz r4, 0x2d(r3)
-    subi r0, r4, 0x1
-    stb r0, 0x2d(r3)
-    blr
+void fn_8000A420(unsigned char *arg0) {
+    arg0[0x2d] -= 1;
 }
 
-asm void fn_8000A430(...) {
-    nofralloc
-    lbz r4, 0x2d(r3)
-    addi r0, r4, 0x1
-    stb r0, 0x2d(r3)
-    blr
+void fn_8000A430(unsigned char *arg0) {
+    arg0[0x2d] += 1;
 }
 
-asm void fn_8000A440(...) {
-    nofralloc
-    lis r5, lbl_802ADAFC@ha
-    slwi r0, r3, 2
-    addi r3, r5, lbl_802ADAFC@l
-    stwx r4, r3, r0
-    blr
+void fn_8000A440(int arg0, int arg1) {
+    ((int *)lbl_802ADAFC)[arg0] = arg1;
 }
 
 asm void fn_8000A454(...) {
@@ -385,16 +371,10 @@ asm void fn_8000A860(...) {
     blr
 }
 
-asm void fn_8000A930(...) {
-    nofralloc
-    lbz r0, 0x2c(r3)
-    ori r0, r0, 0x10
-    stb r0, 0x2c(r3)
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000A930(unsigned char *arg0) {
+    arg0[0x2c] |= 0x10;
+    *(int *)((char *)arg0 + 0x4) = *(int *)((char *)arg0 + 0x4) + 4;
+    return 1;
 }
 
 asm void fn_8000A950(...) {
@@ -660,21 +640,14 @@ asm void fn_8000AB90(...) {
     blr
 }
 
-asm void fn_8000ACA0(...) {
-    nofralloc
-    lbz r4, 0x2c(r3)
-    rlwinm. r0, r4, 0, 30, 30
-    beq L0ACC4
-    rlwinm r0, r4, 0, 31, 29
-    stb r0, 0x2c(r3)
-    lwz r5, 0x18(r3)
-    lbz r4, 0x2d(r5)
-    subi r0, r4, 0x1
-    stb r0, 0x2d(r5)
-    L0ACC4:
-    lwz r4, 0x4(r3)
-    addi r0, r4, 0x4
-    stw r0, 0x4(r3)
-    li r3, 0x1
-    blr
+int fn_8000ACA0(unsigned char *arg0) {
+    unsigned char *q;
+
+    if ((arg0[0x2c] & 0x02) != 0) {
+        arg0[0x2c] &= ~0x02;
+        q = *(unsigned char **)((char *)arg0 + 0x18);
+        q[0x2d] -= 1;
+    }
+    *(int *)((char *)arg0 + 0x4) = *(int *)((char *)arg0 + 0x4) + 4;
+    return 1;
 }

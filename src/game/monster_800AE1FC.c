@@ -18,7 +18,7 @@ extern void fn_800555EC(...);
 extern void fn_80059208(...);
 extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
-extern void fn_800AE904(...);
+extern void fn_800AE904(void *);
 extern void fn_800AEA74(...);
 extern void fn_80146C94(...);
 extern void fn_8014832C(...);
@@ -562,13 +562,10 @@ asm void fn_800AE694(...) {
     blr
 }
 
-asm void fn_800AE904(...) {
-    nofralloc
-    lwz r3, 0x30(r3)
-    li r0, 0x0
-    lwz r3, 0x4c(r3)
-    stw r0, 0x4c(r3)
-    blr
+void fn_800AE904(void *p) {
+    void **q = *(void **)((char *)p + 0x30);
+    void **z = *(void **)((char *)q + 0x4c);
+    *(void **)((char *)z + 0x4c) = 0;
 }
 
 asm void fn_800AE918(...) {
