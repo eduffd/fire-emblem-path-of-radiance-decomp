@@ -92,14 +92,9 @@ asm void fn_80070EE0(...) {
     blr
 }
 
-asm void fn_80070F3C(...) {
-    nofralloc
-    lis r4, BMapMenuState@ha
-    lwz r0, BMapMenuState@l(r4)
-    stw r0, 0xc(r3)
-    lwz r0, lbl_803674F4(r0)
-    stw r0, 0x8(r3)
-    blr
+void fn_80070F3C(void *p) {
+    *(int *)((char *)p + 0xc) = *(int *)BMapMenuState;
+    *(int *)((char *)p + 0x8) = lbl_803674F4;
 }
 
 asm void fn_80070F54(...) {

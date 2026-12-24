@@ -923,16 +923,12 @@ asm void fn_8006E568(...) {
     blr
 }
 
-asm void fn_8006E650(...) {
-    nofralloc
-    lwz r3, lbl_80367318(r0)
-    blr
+int fn_8006E650(void) {
+    return lbl_80367318;
 }
 
-asm void fn_8006E658(...) {
-    nofralloc
-    lwz r3, lbl_80367324(r0)
-    blr
+int fn_8006E658(void) {
+    return lbl_80367324;
 }
 
 asm void fn_8006E660(...) {
@@ -1304,10 +1300,8 @@ asm void fn_8006E838(...) {
     blr
 }
 
-asm void fn_8006EB9C(...) {
-    nofralloc
-    lwz r3, lbl_80367320(r0)
-    blr
+int fn_8006EB9C(void) {
+    return lbl_80367320;
 }
 
 asm void fn_8006EBA4(...) {

@@ -1,8 +1,6 @@
 
-asm void fn_8013E67C(...) {
-    nofralloc
-    lha r3, 0x20(r3)
-    blr
+int fn_8013E67C(void *p) {
+    return *(short *)((char *)p + 0x20);
 }
 
 asm void fn_8013E684(...) {
@@ -30,28 +28,20 @@ asm void fn_8013E684(...) {
     blr
 }
 
-asm void fn_8013E6D8(...) {
-    nofralloc
-    lha r3, 0x16(r3)
-    blr
+int fn_8013E6D8(void *p) {
+    return *(short *)((char *)p + 0x16);
 }
 
-asm void fn_8013E6E0(...) {
-    nofralloc
-    lha r3, 0x12(r3)
-    blr
+int fn_8013E6E0(void *p) {
+    return *(short *)((char *)p + 0x12);
 }
 
-asm void fn_8013E6E8(...) {
-    nofralloc
-    lha r3, 0x14(r3)
-    blr
+int fn_8013E6E8(void *p) {
+    return *(short *)((char *)p + 0x14);
 }
 
-asm void fn_8013E6F0(...) {
-    nofralloc
-    lha r3, 0x1c(r3)
-    blr
+int fn_8013E6F0(void *p) {
+    return *(short *)((char *)p + 0x1c);
 }
 
 asm void fn_8013E6F8(...) {
@@ -122,9 +112,6 @@ asm void fn_8013E780(...) {
     blr
 }
 
-asm void fn_8013E7E8(...) {
-    nofralloc
-    lbz r3, 0x60(r4)
-    extsb r3, r3
-    blr
+int fn_8013E7E8(void *arg0, void *arg1) {
+    return *(signed char *)((char *)arg1 + 0x60);
 }

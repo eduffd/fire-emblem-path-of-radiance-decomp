@@ -591,13 +591,8 @@ asm void fn_8020060C(...) {
     blr
 }
 
-asm void fn_80200660(...) {
-    nofralloc
-    lwz r0, lbl_803682A4(r0)
-    rlwinm r0, r0, 0, 26, 26
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    blr
+int fn_80200660(void) {
+    return !(lbl_803682A4 & 0x20);
 }
 
 asm void fn_80200674(...) {

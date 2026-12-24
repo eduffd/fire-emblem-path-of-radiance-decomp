@@ -90,20 +90,12 @@ asm void fn_80025624(...) {
     blr
 }
 
-asm void fn_80025680(...) {
-    nofralloc
-    lwz r0, 0x18(r3)
-    andc r0, r0, r4
-    stw r0, 0x18(r3)
-    blr
+void fn_80025680(void *p, unsigned int v) {
+    *(unsigned int *)((char *)p + 0x18) &= ~v;
 }
 
-asm void fn_80025690(...) {
-    nofralloc
-    lwz r0, 0x18(r3)
-    or r0, r0, r4
-    stw r0, 0x18(r3)
-    blr
+void fn_80025690(void *p, unsigned int v) {
+    *(unsigned int *)((char *)p + 0x18) |= v;
 }
 
 asm void fn_800256A0(...) {
@@ -306,13 +298,8 @@ asm void fn_800256CC(...) {
     blr
 }
 
-asm void fn_8002595C(...) {
-    nofralloc
-    mulli r4, r3, 0x24
-    lis r3, lbl_802EF438@ha
-    addi r0, r3, lbl_802EF438@l
-    add r3, r0, r4
-    blr
+unsigned char *fn_8002595C(int idx) {
+    return &lbl_802EF438[idx * 0x24];
 }
 
 asm void fn_80025970(...) {

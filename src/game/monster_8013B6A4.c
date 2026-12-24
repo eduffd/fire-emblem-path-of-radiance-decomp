@@ -439,14 +439,11 @@ asm void fn_8013BAD4(...) {
     blr
 }
 
-asm void fn_8013BBF8(...) {
-    nofralloc
-    li r0, 0x0
-    addi r4, r3, 0x4
-    stw r0, 0x0(r3)
-    stw r4, 0x4(r4)
-    stw r4, 0x0(r4)
-    blr
+void fn_8013BBF8(void *p) {
+    void *q = (char *)p + 0x4;
+    *(void **)p = 0;
+    *(void **)((char *)q + 0x4) = q;
+    *(void **)q = q;
 }
 
 asm void fn_8013BC10(...) {

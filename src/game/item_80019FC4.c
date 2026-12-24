@@ -5,7 +5,7 @@ extern void FindNamedData(...);
 extern void FindNamedEntry(...);
 extern void fn_8000D3EC(...);
 extern void fn_80019FC4(...);
-extern void fn_8001A5D0(...);
+extern void fn_8001A5D0(void *);
 extern void fn_8001A5E4(...);
 extern void fn_8001AC18(...);
 extern void fn_8001B9DC(...);
@@ -480,13 +480,10 @@ asm void fn_80019FC4(...) {
     blr
 }
 
-asm void fn_8001A5D0(...) {
-    nofralloc
-    li r0, 0x0
-    sth r0, 0xc(r3)
-    stw r0, 0x3c(r3)
-    stw r0, 0x38(r3)
-    blr
+void fn_8001A5D0(void *p) {
+    *(unsigned short *)((char *)p + 0xc) = 0;
+    *(unsigned int *)((char *)p + 0x3c) = 0;
+    *(unsigned int *)((char *)p + 0x38) = 0;
 }
 
 asm void fn_8001A5E4(...) {
@@ -1836,11 +1833,8 @@ asm void fn_8001B91C(...) {
     blr
 }
 
-asm void fn_8001B940(...) {
-    nofralloc
-    lwz r4, 0x0(r3)
-    addi r0, r4, 0x1
-    stw r0, 0x0(r3)
-    lbz r3, 0x0(r4)
-    blr
+unsigned char fn_8001B940(unsigned char **p) {
+    unsigned char *q = *p;
+    *p = q + 1;
+    return *q;
 }

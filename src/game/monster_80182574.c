@@ -1120,10 +1120,8 @@ asm void fn_80183374(...) {
     blr
 }
 
-asm void fn_801833E8(...) {
-    nofralloc
-    lfs f1, lbl_8036ACC0(r0)
-    blr
+float fn_801833E8(void) {
+    return lbl_8036ACC0;
 }
 
 typedef void (*TInitFunc)(void);

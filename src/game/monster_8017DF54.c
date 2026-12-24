@@ -274,12 +274,9 @@ asm void fn_8017E1E4(...) {
     blr
 }
 
-asm void fn_8017E2AC(...) {
-    nofralloc
-    lfs f0, 0x44(r3)
-    lwz r3, 0x30(r3)
-    stfs f0, 0x4(r3)
-    blr
+void fn_8017E2AC(void *p) {
+    float v = *(float *)((char *)p + 0x44);
+    *(float *)((char *)(*(void **)((char *)p + 0x30)) + 0x4) = v;
 }
 
 asm void fn_8017E2BC(...) {

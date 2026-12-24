@@ -1113,12 +1113,8 @@ asm void fn_8017B810(...) {
     blr
 }
 
-asm void fn_8017B8F8(...) {
-    nofralloc
-    neg r0, r4
-    or r0, r0, r4
-    srwi r3, r0, 31
-    blr
+int fn_8017B8F8(void *arg0, unsigned int v) {
+    return (-v | v) >> 31;
 }
 
 asm void fn_8017B908(...) {

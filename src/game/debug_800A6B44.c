@@ -442,15 +442,11 @@ LA6FB0:
     blr
 }
 
-asm void fn_800A6FB8(...) {
-    nofralloc
-    li r4, 0x0
-    li r0, -0x1
-    stb r4, 0x39(r3)
-    stb r4, 0x38(r3)
-    sth r0, 0x36(r3)
-    stw r4, 0x30(r3)
-    blr
+void fn_800A6FB8(void *p) {
+    *(unsigned char *)((char *)p + 0x39) = 0;
+    *(unsigned char *)((char *)p + 0x38) = 0;
+    *(short *)((char *)p + 0x36) = -1;
+    *(int *)((char *)p + 0x30) = 0;
 }
 
 asm void fn_800A6FD4(...) {

@@ -129,12 +129,8 @@ asm void fn_80126074(...) {
     blr
 }
 
-asm void fn_801260D4(...) {
-    nofralloc
-    lwz r0, lbl_80367110(r0)
-    rlwinm r0, r0, 0, 25, 23
-    stw r0, lbl_80367110(r0)
-    blr
+void fn_801260D4(void) {
+    lbl_80367110 &= ~0x80;
 }
 
 asm void fn_801260E4(...) {

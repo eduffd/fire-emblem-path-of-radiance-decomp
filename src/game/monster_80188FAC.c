@@ -1737,14 +1737,12 @@ asm void fn_8018A6F4(...) {
     blr
 }
 
-asm void fn_8018A7E4(...) {
-    nofralloc
-    lwz r3, 0x30(r3)
-    lfs f0, lbl_8036ACEC(r0)
-    stfs f0, 0x10(r3)
-    stfs f0, 0x14(r3)
-    stfs f0, 0x18(r3)
-    blr
+void fn_8018A7E4(void *p) {
+    float *q = *(float **)((char *)p + 0x30);
+    float v = lbl_8036ACEC;
+    *(float *)((char *)q + 0x10) = v;
+    *(float *)((char *)q + 0x14) = v;
+    *(float *)((char *)q + 0x18) = v;
 }
 
 asm void fn_8018A7FC(...) {
