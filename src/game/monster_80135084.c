@@ -1483,19 +1483,11 @@ asm void fn_80136430(...) {
     blr
 }
 
-asm void fn_80136474(...) {
-    nofralloc
-    lha r4, 0x14(r3)
-    lha r0, 0x18(r3)
-    lha r3, 0x5e(r3)
-    subf r0, r4, r0
-    slwi r3, r3, 1
-    extsh r0, r0
-    subf r0, r3, r0
-    srawi r0, r0, 5
-    addze r0, r0
-    extsh r3, r0
-    blr
+short fn_80136474(void *p) {
+    char *q = (char *)p;
+    int v = (short)(*(short *)(q + 0x18) - *(short *)(q + 0x14)) - 2 * *(short *)(q + 0x5e);
+
+    return (short)(v / 32);
 }
 
 asm void fn_801364A0(...) {
@@ -1658,18 +1650,11 @@ asm void fn_801365A0(...) {
     blr
 }
 
-asm void fn_801366E4(...) {
-    nofralloc
-    lha r4, 0x14(r3)
-    lha r0, 0x18(r3)
-    lha r3, 0x5e(r3)
-    subf r0, r4, r0
-    extsh r0, r0
-    subf r0, r3, r0
-    srawi r0, r0, 5
-    addze r0, r0
-    extsh r3, r0
-    blr
+short fn_801366E4(void *p) {
+    char *q = (char *)p;
+    int v = (short)(*(short *)(q + 0x18) - *(short *)(q + 0x14)) - *(short *)(q + 0x5e);
+
+    return (short)(v / 32);
 }
 
 asm void fn_8013670C(...) {
