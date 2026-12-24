@@ -187,9 +187,7 @@ asm void fn_80005720(...) {
     blr
 }
 
-asm void fn_800059B0(...) {
-    nofralloc
-    blr
+void fn_800059B0(void) {
 }
 
 asm void fn_800059B4(...) {

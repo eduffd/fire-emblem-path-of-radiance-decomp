@@ -737,18 +737,12 @@ asm void fn_80067EDC(...) {
     blr
 }
 
-asm void fn_80067FD0(...) {
-    nofralloc
-    lwz r3, lbl_803672F8(r0)
-    addi r3, r3, 0x64
-    blr
+int fn_80067FD0(void) {
+    return lbl_803672F8 + 0x64;
 }
 
-asm void fn_80067FDC(...) {
-    nofralloc
-    lwz r3, lbl_803672F8(r0)
-    addi r3, r3, 0xa4
-    blr
+int fn_80067FDC(void) {
+    return lbl_803672F8 + 0xa4;
 }
 
 asm void fn_80067FE8(...) {
@@ -784,13 +778,9 @@ asm void fn_80067FE8(...) {
     blr
 }
 
-asm void fn_8006805C(...) {
-    nofralloc
-    lwz r3, lbl_803672F8(r0)
-    stfs f1, 0x180(r3)
-    lwz r3, lbl_803672F8(r0)
-    stfs f2, 0x184(r3)
-    blr
+void fn_8006805C(float arg0, float arg1) {
+    ((float *)lbl_803672F8)[0x60] = arg0;
+    ((float *)lbl_803672F8)[0x61] = arg1;
 }
 
 asm void fn_80068070(...) {
@@ -812,17 +802,11 @@ asm void fn_80068070(...) {
     blr
 }
 
-asm void fn_800680AC(...) {
-    nofralloc
-    lwz r7, lbl_803672F8(r0)
-    sth r3, 0x1c(r7)
-    lwz r3, lbl_803672F8(r0)
-    sth r4, 0x1e(r3)
-    lwz r3, lbl_803672F8(r0)
-    sth r5, 0x20(r3)
-    lwz r3, lbl_803672F8(r0)
-    sth r6, 0x22(r3)
-    blr
+void fn_800680AC(short arg0, short arg1, short arg2, short arg3) {
+    ((short *)lbl_803672F8)[0xe] = arg0;
+    ((short *)lbl_803672F8)[0xf] = arg1;
+    ((short *)lbl_803672F8)[0x10] = arg2;
+    ((short *)lbl_803672F8)[0x11] = arg3;
 }
 
 asm void fn_800680D0(...) {

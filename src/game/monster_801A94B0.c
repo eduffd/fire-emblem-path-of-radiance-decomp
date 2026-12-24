@@ -836,14 +836,10 @@ asm void fn_801A9EB8(...) {
     blr
 }
 
-asm void fn_801A9FC8(...) {
-    nofralloc
-    li r3, 0x0
-    blr
+int fn_801A9FC8(void) {
+    return 0;
 }
 
-asm void fn_801A9FD0(...) {
-    nofralloc
-    li r3, 0x0
-    blr
+int fn_801A9FD0(void) {
+    return 0;
 }

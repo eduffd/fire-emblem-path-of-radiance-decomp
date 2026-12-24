@@ -14,14 +14,14 @@ extern void fn_80037BBC(...);
 extern void fn_8003A398(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void fn_8003FCCC(...);
+extern void* fn_8003FCCC(void*);
 extern void fn_8009339C(...);
 extern void HeapFree(...);
 extern void fn_800C4638(...);
 extern void fn_80100D18(...);
 extern void fn_80105BC0(...);
-extern void fn_8010F970(...);
-extern void fn_80129374(...);
+extern void fn_8010F970(void);
+extern void fn_80129374(void);
 
 extern unsigned char lbl_802731D0[];
 extern unsigned char lbl_80273230[];
@@ -31,22 +31,10 @@ extern unsigned char lbl_80330708[];
 extern int lbl_80367900;
 extern int lbl_80367908;
 
-asm void fn_800FC678(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802731D0@ha
-    addi r3, r3, lbl_802731D0@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x2d
-    bl fn_8003FCCC
-    stw r3, lbl_80367900(r0)
-    bl fn_8010F970
-    bl fn_80129374
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800FC678(void) {
+    lbl_80367900 = (int)fn_8003FCCC(&lbl_802731D0[0x2d]);
+    fn_8010F970();
+    fn_80129374();
 }
 
 asm void fn_800FC6B0(...) {
