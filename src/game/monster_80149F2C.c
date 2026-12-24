@@ -5,10 +5,8 @@ extern void fn_8014A008(...);
 extern void fn_8022C260(...);
 extern unsigned char lbl_8032FF08[];
 
-asm void fn_80149F30(...) {
-    nofralloc
-    li r3, -0x1
-    blr
+int fn_80149F30(void) {
+    return -1;
 }
 
 asm void fn_80149F38(...) {

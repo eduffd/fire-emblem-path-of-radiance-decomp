@@ -24,10 +24,8 @@ extern float lbl_80368D2C;
 extern double lbl_80368C98;
 extern double lbl_80368D18;
 
-asm void fn_80019804(...) {
-    nofralloc
-    lfs f1, lbl_80368CE8(r0)
-    blr
+float fn_80019804(void) {
+    return lbl_80368CE8;
 }
 
 asm void fn_8001980C(...) {
@@ -157,12 +155,8 @@ asm void fn_8001980C(...) {
     blr
 }
 
-asm void fn_800199E8(...) {
-    nofralloc
-    lis r3, lbl_80268330@ha
-    addi r3, r3, lbl_80268330@l
-    addi r3, r3, 0x1d0
-    blr
+void *fn_800199E8(void) {
+    return &lbl_80268330[0x1d0];
 }
 
 asm void fn_800199F8(...) {

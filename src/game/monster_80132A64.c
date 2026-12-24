@@ -1360,14 +1360,8 @@ asm void fn_80133EA4(...) {
     blr
 }
 
-asm void fn_80133FA4(...) {
-    nofralloc
-    lha r0, 0x3e(r3)
-    lis r3, lbl_80291744@ha
-    addi r3, r3, lbl_80291744@l
-    slwi r0, r0, 2
-    lwzx r3, r3, r0
-    blr
+int fn_80133FA4(void* arg0) {
+    return ((int*)lbl_80291744)[*(short*)((char*)arg0 + 0x3e)];
 }
 
 asm void fn_80133FBC(...) {

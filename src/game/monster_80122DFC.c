@@ -351,16 +351,12 @@ asm void fn_8012323C(...) {
     addi r1, r1, 0x10
     blr
 }
-asm void fn_801232F4(...) {
-    nofralloc
-    stfs f1, 0x70(r3)
-    stfs f2, 0x74(r3)
-    blr
+void fn_801232F4(void *p, float a, float b) {
+    *(float *)((char *)p + 0x70) = a;
+    *(float *)((char *)p + 0x74) = b;
 }
-asm void fn_80123300(...) {
-    nofralloc
-    stw r4, 0x68(r3)
-    blr
+void fn_80123300(void *p, int v) {
+    *(int *)((char *)p + 0x68) = v;
 }
 asm void fn_80123308(...) {
     nofralloc

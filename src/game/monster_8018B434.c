@@ -167,11 +167,8 @@ asm void fn_8018B434(...) {
     blr
 }
 
-asm void fn_8018B698(...) {
-    nofralloc
-    li r0, 0x0
-    stw r0, 0x40(r3)
-    blr
+void fn_8018B698(void *p) {
+    *(unsigned int *)((char *)p + 0x40) = 0;
 }
 
 asm void fn_8018B6A4(...) {

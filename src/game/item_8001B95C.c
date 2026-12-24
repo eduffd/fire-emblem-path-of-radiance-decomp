@@ -55,14 +55,10 @@ asm void fn_8001B964(...) {
     blr
 }
 
-asm void fn_8001B9DC(...) {
-    nofralloc
-    li r4, 0x14
-    li r0, 0x0
-    stb r4, 0x9(r3)
-    stb r0, 0xa(r3)
-    stb r0, 0xb(r3)
-    blr
+void fn_8001B9DC(unsigned char *arg0) {
+    arg0[0x9] = 0x14;
+    arg0[0xa] = 0;
+    arg0[0xb] = 0;
 }
 
 asm void fn_8001B9F4(...) {

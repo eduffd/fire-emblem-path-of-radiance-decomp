@@ -12,9 +12,9 @@ extern void fn_80138AC0(...);
 extern void fn_8013F748(...);
 extern void fn_8013FA10(...);
 extern void fn_8013FA44(...);
-extern void fn_8013FBC0(...);
-extern void fn_8013FBC8(...);
-extern void fn_8013FBD4(...);
+extern void *fn_8013FBC0(void *);
+extern void fn_8013FBC8(void *, void *);
+extern void *fn_8013FBD4(void *);
 extern void fn_8013FBDC(...);
 extern void fn_8013FC00(...);
 extern void fn_8013FC14(...);
@@ -582,23 +582,16 @@ asm void fn_8013FA44(...) {
     blr
 }
 
-asm void fn_8013FBC0(...) {
-    nofralloc
-    addi r3, r3, 0x12
-    blr
+void *fn_8013FBC0(void *p) {
+    return (char *)p + 0x12;
 }
 
-asm void fn_8013FBC8(...) {
-    nofralloc
-    lwz r0, 0x0(r4)
-    stw r0, 0x0(r3)
-    blr
+void fn_8013FBC8(void *dst, void *src) {
+    *(int *)dst = *(int *)src;
 }
 
-asm void fn_8013FBD4(...) {
-    nofralloc
-    addi r3, r3, 0xa
-    blr
+void *fn_8013FBD4(void *p) {
+    return (char *)p + 0xa;
 }
 
 asm void fn_8013FBDC(...) {

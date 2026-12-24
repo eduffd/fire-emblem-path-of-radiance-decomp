@@ -19,7 +19,7 @@ extern void fn_8003A114(...);
 extern void fn_8007B4D8(...);
 extern void fn_8007B990(...);
 extern void fn_8007BA4C(...);
-extern void fn_8008AB7C(...);
+extern void fn_8008AB7C(int, int, int, int, int, int, int);
 extern void fn_8008B464(...);
 extern void fn_8008BA80(...);
 extern void fn_8008BBF8(...);
@@ -384,16 +384,11 @@ asm void fn_801635CC(...) {
     blr
 }
 
-asm void fn_80163708(...) {
-    nofralloc
-    li r5, 0x2
-    li r4, 0x106
-    sth r5, 0x12(r3)
-    li r0, 0x10e
-    sth r5, 0x14(r3)
-    sth r4, 0x16(r3)
-    sth r0, 0x18(r3)
-    blr
+void fn_80163708(void* arg0) {
+    *(short*)((char*)arg0 + 0x12) = 2;
+    *(short*)((char*)arg0 + 0x14) = 2;
+    *(short*)((char*)arg0 + 0x16) = 0x106;
+    *(short*)((char*)arg0 + 0x18) = 0x10e;
 }
 
 asm void fn_80163728(...) {
@@ -900,16 +895,11 @@ asm void fn_80163D14(...) {
     blr
 }
 
-asm void fn_80163E50(...) {
-    nofralloc
-    li r5, 0x2
-    li r4, 0x106
-    sth r5, 0x12(r3)
-    li r0, 0x86
-    sth r5, 0x14(r3)
-    sth r4, 0x16(r3)
-    sth r0, 0x18(r3)
-    blr
+void fn_80163E50(void* arg0) {
+    *(short*)((char*)arg0 + 0x12) = 2;
+    *(short*)((char*)arg0 + 0x14) = 2;
+    *(short*)((char*)arg0 + 0x16) = 0x106;
+    *(short*)((char*)arg0 + 0x18) = 0x86;
 }
 
 asm void fn_80163E70(...) {
@@ -1675,29 +1665,8 @@ asm void fn_801645D8(...) {
     blr
 }
 
-asm void fn_80164940(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    extsh r9, r6
-    extsh r6, r5
-    stw r0, 0x14(r1)
-    extsh r0, r7
-    srawi r3, r9, 1
-    extsh r4, r4
-    mr r5, r9
-    mr r9, r8
-    srawi r0, r0, 1
-    add r3, r4, r3
-    add r4, r6, r0
-    li r6, 0x18
-    li r7, 0x19
-    li r8, 0x4c
-    bl fn_8008AB7C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80164940(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7) {
+    fn_8008AB7C((short)arg1 + ((short)arg3 >> 1), (short)arg2 + ((short)arg4 >> 1), (short)arg3, 0x18, 0x19, 0x4c, arg5);
 }
 
 asm void fn_80164994(...) {

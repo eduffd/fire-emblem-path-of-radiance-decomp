@@ -1978,10 +1978,6 @@ asm void fn_80013778(...) {
     blr
 }
 
-asm void fn_80013864(...) {
-    nofralloc
-    lwz r3, lbl_803671A4(r0)
-    li r0, 0x1
-    stb r0, 0x1c(r3)
-    blr
+void fn_80013864(void) {
+    ((signed char*)lbl_803671A4)[0x1c] = 1;
 }

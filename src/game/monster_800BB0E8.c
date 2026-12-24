@@ -2,14 +2,14 @@
 
 extern void fn_8000CEE4(...);
 extern void RegisterScriptCommand(...);
-extern void fn_80016BDC(...);
-extern void fn_80036DE0(...);
-extern void fn_80036F5C(...);
-extern void fn_80036FC4(...);
-extern void fn_800BB9E0(...);
+extern int fn_80016BDC(int);
+extern int fn_80036DE0(int, int);
+extern int fn_80036F5C(int, int);
+extern int fn_80036FC4(int, int);
+extern int fn_800BB9E0(void);
 extern void fn_800BB9E8(...);
 extern void fn_800BBA38(...);
-extern void fn_800BBB58(...);
+extern int fn_800BBB58(int, int);
 extern void fn_800BBC14(...);
 extern void fn_800BBC40(...);
 extern void fn_800BBC50(...);
@@ -667,10 +667,8 @@ asm void fn_800BB0E8(...) {
     blr
 }
 
-asm void fn_800BB9E0(...) {
-    nofralloc
-    li r3, 0x1
-    blr
+int fn_800BB9E0(void) {
+    return 1;
 }
 
 asm void fn_800BB9E8(...) {
@@ -788,58 +786,15 @@ asm void fn_800BBA38(...) {
     blr
 }
 
-asm void fn_800BBB58(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r4
-    bl fn_80016BDC
-    mr r0, r3
-    mr r3, r29
-    mr r30, r0
-    bl fn_80016BDC
-    cmplwi r30, 0x0
-    mr r29, r3
-    beq L_800BBB9C
-    cmplwi r29, 0x0
-    bne L_800BBBA4
-    L_800BBB9C:
-    li r3, -0x1
-    b L_800BBBF8
-    L_800BBBA4:
-    mr r3, r30
-    mr r4, r29
-    bl fn_80036DE0
-    mr r31, r3
-    mr r3, r29
-    mr r4, r30
-    bl fn_80036DE0
-    extsb. r0, r31
-    blt L_800BBBD0
-    extsb. r0, r3
-    bge L_800BBBD8
-    L_800BBBD0:
-    li r3, -0x1
-    b L_800BBBF8
-    L_800BBBD8:
-    extsb r31, r31
-    mr r3, r30
-    mr r4, r31
-    bl fn_80036FC4
-    mr r3, r30
-    mr r4, r31
-    bl fn_80036F5C
-    clrlwi r3, r3, 24
-    L_800BBBF8:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BBB58(int a, int b) {
+    unsigned int x, y;
+    int p, q;
+    x = fn_80016BDC(a);
+    y = fn_80016BDC(b);
+    if (!x || !y) return -1;
+    p = fn_80036DE0(x, y);
+    q = fn_80036DE0(y, x);
+    if ((signed char)p < 0 || (signed char)q < 0) return -1;
+    fn_80036FC4(x, (signed char)p);
+    return (unsigned char)fn_80036F5C(x, (signed char)p);
 }

@@ -1,5 +1,5 @@
 
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void fn_8013692C(...);
 extern void fn_8013F0F0(...);
@@ -7,7 +7,7 @@ extern void fn_8013F1A0(...);
 extern void fn_8013F2A4(...);
 extern void fn_80144610(...);
 extern void fn_80144B1C(...);
-extern void fn_80144B38(...);
+extern void fn_80144B38(void *, void *);
 extern void fn_80144B5C(...);
 extern void fn_80144D74(...);
 extern void fn_80144D7C(...);
@@ -100,12 +100,9 @@ asm void fn_801446C4(...) {
     blr
 }
 
-asm void fn_801447A4(...) {
-    nofralloc
-    lwz r3, 0x128(r3)
-    stw r4, 0x3c(r3)
-    stw r4, lbl_80367AE0(r0)
-    blr
+void fn_801447A4(void *p, int v) {
+    *(unsigned int *)((*(unsigned int *)((char *)p + 0x128)) + 0x3c) = v;
+    lbl_80367AE0 = v;
 }
 
 asm void fn_801447B4(...) {
@@ -153,11 +150,8 @@ asm void fn_801447B4(...) {
     blr
 }
 
-asm void fn_80144850(...) {
-    nofralloc
-    lwz r3, 0x128(r3)
-    lwz r3, 0x3c(r3)
-    blr
+int fn_80144850(void *p) {
+    return *(unsigned int *)((*(unsigned int *)((char *)p + 0x128)) + 0x3c);
 }
 
 asm void fn_8014485C(...) {
@@ -378,16 +372,7 @@ asm void fn_80144B1C(...) {
     blr
 }
 
-asm void fn_80144B38(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r3, r4
-    stw r0, 0x14(r1)
-    bl OperatorDelete
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80144B38(void *a, void *b) {
+    OperatorDelete(b);
 }
 

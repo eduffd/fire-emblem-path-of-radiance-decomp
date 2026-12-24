@@ -11,7 +11,7 @@ extern void fn_80140CC8(...);
 extern void fn_801411AC(...);
 extern void fn_8014127C(...);
 extern void fn_801418A0(...);
-extern void fn_80142060(...);
+extern void fn_80142060(int *);
 extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
@@ -1596,14 +1596,12 @@ asm void fn_8014203C(...) {
     blr
 }
 
-asm void fn_80142060(...) {
-    nofralloc
-    li r0, 0x0
-    addi r4, r3, 0x4
-    stw r0, 0x0(r3)
-    stw r4, 0x4(r4)
-    stw r4, 0x0(r4)
-    blr
+void fn_80142060(int *arg0) {
+    int *p = arg0 + 1;
+
+    arg0[0] = 0;
+    p[1] = (int)p;
+    p[0] = (int)p;
 }
 
 asm void fn_80142078(...) {

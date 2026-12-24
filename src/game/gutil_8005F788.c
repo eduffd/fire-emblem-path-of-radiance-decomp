@@ -18,43 +18,30 @@ extern float lbl_803691C8;
 extern double lbl_803691D0;
 extern float lbl_803691D8;
 
-asm void fn_8005F788(...) {
-    nofralloc
-    clrlwi. r0, r5, 24
-    li r5, 0x1
-    stb r4, 0x86(r3)
-    slw r5, r5, r4
-    stb r5, 0x85(r3)
-    beqlr
-    lbz r0, 0x85(r3)
-    ori r0, r0, 0xf0
-    stb r0, 0x85(r3)
-    blr
+void fn_8005F788(void *p, int a, int b) {
+    unsigned char c = b;
+    *(unsigned char *)((char *)p + 0x86) = a;
+    *(unsigned char *)((char *)p + 0x85) = 1 << a;
+    if (!c) {
+        return;
+    }
+    *(unsigned char *)((char *)p + 0x85) |= 0xf0;
 }
 
-asm void fn_8005F7B0(...) {
-    nofralloc
-    clrlwi r0, r4, 24
-    stb r4, 0xb(r3)
-    cmplwi r0, 0xff
-    beq L5f7d0
-    lwz r0, 0x0(r3)
-    ori r0, r0, 0x20
-    stw r0, 0x0(r3)
-    blr
-    L5f7d0:
-    lwz r0, 0x0(r3)
-    rlwinm r0, r0, 0, 27, 25
-    stw r0, 0x0(r3)
-    blr
+void fn_8005F7B0(void *p, int v) {
+    unsigned char c = v;
+    *(unsigned char *)((char *)p + 0xb) = v;
+    if (c != 0xff) {
+        *(int *)p |= 0x20;
+    } else {
+        *(int *)p &= 0xFFFFFFDF;
+    }
 }
 
-asm void fn_8005F7E0(...) {
-    nofralloc
-    stb r4, 0x8(r3)
-    stb r5, 0x9(r3)
-    stb r6, 0xa(r3)
-    blr
+void fn_8005F7E0(void *p, int a, int b, int c) {
+    *(unsigned char *)((char *)p + 0x8) = a;
+    *(unsigned char *)((char *)p + 0x9) = b;
+    *(unsigned char *)((char *)p + 0xa) = c;
 }
 
 asm void fn_8005F7F0(...) {
