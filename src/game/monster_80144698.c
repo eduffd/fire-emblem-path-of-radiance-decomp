@@ -6,7 +6,7 @@ extern void fn_8013F0F0(...);
 extern void fn_8013F1A0(...);
 extern void fn_8013F2A4(...);
 extern void fn_80144610(...);
-extern void fn_80144B1C(...);
+extern void fn_80144B1C(void *, void *);
 extern void fn_80144B38(void *, void *);
 extern void fn_80144B5C(...);
 extern void fn_80144D74(...);
@@ -23,19 +23,16 @@ extern unsigned char lbl_80292504[];
 extern unsigned char lbl_80295478[];
 extern int lbl_80367AE0;
 
-asm void fn_80144698(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r12, 0x0(r3)
-    lwz r12, 0x30(r12)
-    mtctr r12
-    bctrl
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef void (*VCall)(void *);
+
+static inline void call30(register void *obj) {
+    register VCall method;
+    asm { lwz r12, 0x0(obj); lwz method, 0x30(r12); }
+    method(obj);
+}
+
+void fn_80144698(void *obj) {
+    call30(obj);
 }
 
 asm void fn_801446C4(...) {
@@ -361,15 +358,9 @@ asm void fn_80144A74(...) {
     blr
 }
 
-asm void fn_80144B1C(...) {
-    nofralloc
-    lwz r0, 0x4(r4)
-    lwz r5, 0x0(r3)
-    stw r0, 0x4(r5)
-    lwz r0, 0x0(r3)
-    lwz r3, 0x4(r4)
-    stw r0, 0x0(r3)
-    blr
+void fn_80144B1C(void *a, void *b) {
+    *(unsigned int *)((*(unsigned int *)a) + 0x4) = *(unsigned int *)((char *)b + 0x4);
+    *(unsigned int *)(*(unsigned int *)((char *)b + 0x4)) = *(unsigned int *)a;
 }
 
 void fn_80144B38(void *a, void *b) {
