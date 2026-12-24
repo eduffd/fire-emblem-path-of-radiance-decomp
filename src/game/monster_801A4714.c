@@ -84,7 +84,7 @@ extern void fn_801A85F4(...);
 extern void fn_801A8688(...);
 extern void fn_801A895C(...);
 extern void fn_801A8A28(...);
-extern void fn_801A8AF4(...);
+extern void fn_801A8AF4(void *);
 extern void fn_801A8B48(...);
 extern void fn_801A8DA4(...);
 extern void fn_801A8F14(...);
@@ -4271,32 +4271,15 @@ asm void fn_801A8A28(...) {
     blr
 }
 
-asm void fn_801A8AF4(...) {
-    nofralloc
-    lha r0, 0x2a2(r3)
-    cmpwi r0, 0x64
-    ble L801A8B08
-    li r0, 0x64
-    sth r0, 0x2a2(r3)
-    L801A8B08:
-    lha r0, 0x2a2(r3)
-    cmpwi r0, 0x0
-    bge L801A8B1C
-    li r0, 0x0
-    sth r0, 0x2a2(r3)
-    L801A8B1C:
-    lha r0, 0x2a8(r3)
-    cmpwi r0, 0x64
-    ble L801A8B30
-    li r0, 0x64
-    sth r0, 0x2a8(r3)
-    L801A8B30:
-    lha r0, 0x2a8(r3)
-    cmpwi r0, 0x0
-    bgelr
-    li r0, 0x0
-    sth r0, 0x2a8(r3)
-    blr
+void fn_801A8AF4(void *p) {
+    if (*(short *)((char *)p + 0x2a2) > 100)
+        *(short *)((char *)p + 0x2a2) = 100;
+    if (*(short *)((char *)p + 0x2a2) < 0)
+        *(short *)((char *)p + 0x2a2) = 0;
+    if (*(short *)((char *)p + 0x2a8) > 100)
+        *(short *)((char *)p + 0x2a8) = 100;
+    if (*(short *)((char *)p + 0x2a8) < 0)
+        *(short *)((char *)p + 0x2a8) = 0;
 }
 
 asm void fn_801A8B48(...) {

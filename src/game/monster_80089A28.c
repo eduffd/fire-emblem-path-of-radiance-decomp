@@ -119,7 +119,7 @@ extern void fn_8007BA4C(...);
 extern void fn_8007D004(...);
 extern void fn_8007D044(...);
 extern void fn_8008A32C(...);
-extern void fn_8008A56C(...);
+extern int fn_8008A56C(void);
 extern void fn_8008A998(...);
 extern void fn_8008B1B0(...);
 extern void fn_8008B2B0(...);
@@ -172,8 +172,8 @@ extern unsigned char lbl_802F0308[];
 extern unsigned char lbl_803120A0[];
 extern unsigned char BMapState[];
 extern int lbl_80367110;
-extern int lbl_803674E0;
-extern int lbl_803674E8;
+extern void* lbl_803674E0;
+extern void* lbl_803674E8;
 extern int lbl_803674F0;
 extern int lbl_803674F4;
 extern int lbl_803674F8;
@@ -240,20 +240,11 @@ extern double lbl_80369740;
 extern double lbl_80369770;
 extern double lbl_803697B0;
 
-asm void fn_80089ED8(...) {
-    nofralloc
-    lwz r3, lbl_803674E8(r0)
-    lhz r0, 0x32(r3)
-    cmplwi r0, 0x1
-    beq L89EF0
-    cmplwi r0, 0x2
-    bne L89EF8
-    L89EF0:
-    li r3, 0x1
-    blr
-    L89EF8:
-    li r3, 0x0
-    blr
+int fn_80089ED8(void) {
+    unsigned short v = *(unsigned short *)((char *)lbl_803674E8 + 0x32);
+    if (v == 1 || v == 2)
+        return 1;
+    return 0;
 }
 
 asm void fn_80089F00(...) {
@@ -699,32 +690,20 @@ asm void fn_8008A32C(...) {
     blr
 }
 
-asm void fn_8008A56C(...) {
-    nofralloc
-    lwz r3, lbl_803674E0(r0)
-    lhz r3, 0x32(r3)
-    blr
+int fn_8008A56C(void) {
+    return *(unsigned short *)((char *)lbl_803674E0 + 0x32);
 }
 
-asm void fn_8008A578(...) {
-    nofralloc
-    lwz r4, lbl_803674E0(r0)
-    li r3, 0x0
-    lhz r4, 0x32(r4)
-    rlwinm. r0, r4, 0, 30, 30
-    beqlr
-    rlwinm. r0, r4, 0, 29, 29
-    beqlr
-    li r3, 0x1
-    blr
+int fn_8008A578(void) {
+    int result = 0;
+    unsigned short v = *(unsigned short *)((char *)lbl_803674E0 + 0x32);
+    if ((v & 2) && (v & 4))
+        result = 1;
+    return result;
 }
 
-asm void fn_8008A59C(...) {
-    nofralloc
-    lwz r3, lbl_803674E0(r0)
-    lhz r0, 0x32(r3)
-    clrlwi r3, r0, 31
-    blr
+int fn_8008A59C(void) {
+    return *(unsigned short *)((char *)lbl_803674E0 + 0x32) & 1;
 }
 
 asm void fn_8008A5AC(...) {
@@ -4141,36 +4120,20 @@ asm void fn_8008D7EC(...) {
     blr
 }
 
-asm void fn_8008D834(...) {
-    nofralloc
-    li r0, 0x10
-    li r4, 0x0
-    stb r0, 0x3a(r3)
-    li r0, -0x1
-    stb r4, 0x3b(r3)
-    stb r0, 0x3c(r3)
-    blr
+void fn_8008D834(void *p) {
+    *(char *)((char *)p + 0x3a) = 0x10;
+    *(char *)((char *)p + 0x3b) = 0;
+    *(char *)((char *)p + 0x3c) = -1;
 }
 
-asm void fn_8008D850(...) {
-    nofralloc
-    li r0, 0x0
-    li r4, 0x10
-    stb r0, 0x3a(r3)
-    li r0, 0x1
-    stb r4, 0x3b(r3)
-    stb r0, 0x3c(r3)
-    blr
+void fn_8008D850(void *p) {
+    *(char *)((char *)p + 0x3a) = 0;
+    *(char *)((char *)p + 0x3b) = 0x10;
+    *(char *)((char *)p + 0x3c) = 1;
 }
 
-asm void fn_8008D86C(...) {
-    nofralloc
-    lbz r0, 0x3d(r3)
-    li r4, 0x0
-    la r3, lbl_803674FC
-    extsb r0, r0
-    stbx r4, r3, r0
-    blr
+void fn_8008D86C(void *p) {
+    ((char *)&lbl_803674FC)[*(signed char *)((char *)p + 0x3d)] = 0;
 }
 
 asm void fn_8008D884(...) {

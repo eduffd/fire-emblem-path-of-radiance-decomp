@@ -1766,33 +1766,14 @@ asm void fn_8003B844(...) {
     blr
 }
 
-asm void fn_8003B8D4(...) {
-    nofralloc
-    lbz r0, 0x4(r3)
-    extsb r0, r0
-    srawi r0, r0, 1
-    stb r0, 0x4(r3)
-    lbz r0, 0x5(r3)
-    extsb r0, r0
-    srawi r0, r0, 1
-    stb r0, 0x5(r3)
-    lbz r0, 0x6(r3)
-    extsb r0, r0
-    srawi r0, r0, 1
-    stb r0, 0x6(r3)
-    lbz r0, 0x7(r3)
-    extsb r0, r0
-    srawi r0, r0, 1
-    stb r0, 0x7(r3)
-    lbz r0, 0x8(r3)
-    extsb r0, r0
-    srawi r0, r0, 1
-    stb r0, 0x8(r3)
-    lbz r0, 0x9(r3)
-    extsb r0, r0
-    srawi r0, r0, 1
-    stb r0, 0x9(r3)
-    blr
+void fn_8003B8D4(void *p) {
+    signed char *q = (signed char *)p;
+    q[4] = (signed char)(q[4] >> 1);
+    q[5] = (signed char)(q[5] >> 1);
+    q[6] = (signed char)(q[6] >> 1);
+    q[7] = (signed char)(q[7] >> 1);
+    q[8] = (signed char)(q[8] >> 1);
+    q[9] = (signed char)(q[9] >> 1);
 }
 
 asm void fn_8003B938(...) {
