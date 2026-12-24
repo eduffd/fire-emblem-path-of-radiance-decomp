@@ -572,16 +572,9 @@ asm void fn_800A84C8(...) {
     blr
 }
 
-asm void fn_800A8504(...) {
-    nofralloc
-    lwz r3, 0x34(r3)
-    clrlwi r0, r4, 24
-    lbzx r0, r3, r0
-    extsb r0, r0
-    subfic r0, r0, 0x2a
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    blr
+int fn_800A8504(void *arg0, unsigned char arg1)
+{
+    return (unsigned int)__cntlzw(0x2a - *(signed char*)((unsigned char*)(*(int*)((char*)arg0 + 0x34)) + (arg1 & 0xff))) >> 5;
 }
 
 asm void fn_800A8524(...) {
