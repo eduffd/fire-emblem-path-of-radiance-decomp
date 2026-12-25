@@ -24,7 +24,7 @@ extern void fn_800E5200(...);
 extern void fn_800E56BC(...);
 extern void fn_80147578(...);
 extern void fn_801518B4(...);
-extern void fn_801518D0(...);
+extern int fn_801518D0(void *, int);
 extern void fn_80151948(...);
 extern void fn_80151D50(...);
 extern void fn_80201FF0(...);
@@ -780,44 +780,20 @@ asm void fn_8019906C(...) {
     blr
 }
 
-asm void fn_801990A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x144(r3)
-    cmplwi r3, 0x0
-    beq L990c8
-    li r4, 0x1
-    bl fn_801518D0
-    b L990cc
-    L990c8:
-    li r3, 0x0
-    L990cc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801990A4(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x144);
+    if (p != 0) {
+        return fn_801518D0(p, 1);
+    }
+    return 0;
 }
 
-asm void fn_801990DC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x144(r3)
-    cmplwi r3, 0x0
-    beq L99100
-    li r4, 0x0
-    bl fn_801518D0
-    b L99104
-    L99100:
-    li r3, 0x0
-    L99104:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801990DC(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x144);
+    if (p != 0) {
+        return fn_801518D0(p, 0);
+    }
+    return 0;
 }
 
 asm void fn_80199114(...) {

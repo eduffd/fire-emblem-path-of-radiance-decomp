@@ -13,7 +13,7 @@ extern void fn_800162B8(...);
 extern void fn_80016358(...);
 extern void fn_800163F8(...);
 extern void DestroyItemFlags(...);
-extern void BuildMenuItems(...);
+extern void BuildMenuItems(void *, void *, int);
 extern void fn_80034864(...);
 extern void fn_8003D2C4(...);
 extern void fn_80040824(...);
@@ -59,9 +59,9 @@ extern void fn_800D6878(...);
 extern void fn_800E99CC(...);
 extern void fn_80105D4C(...);
 extern void fn_80146AF0(...);
-extern void fn_80146B00(...);
-extern void fn_801478D0(...);
-extern void fn_80147FA8(...);
+extern void fn_80146B00(void);
+extern void fn_801478D0(int);
+extern void fn_80147FA8(int);
 extern void fn_80148618(...);
 extern void fn_8014876C(...);
 extern void fn_801487D0(...);
@@ -122,20 +122,8 @@ extern float lbl_8036B7C0;
 extern float lbl_8036B7C4;
 extern float lbl_8036B7C8;
 
-asm void fn_801ED940(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_803392B8@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_803392B8@l
-    li r5, 0x0
-    bl BuildMenuItems
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801ED940(void *arg0) {
+    BuildMenuItems(lbl_803392B8, arg0, 0);
 }
 
 asm void fn_801ED970(...) {
@@ -677,20 +665,10 @@ asm void fn_801EE054(...) {
     blr
 }
 
-asm void fn_801EE098(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x3e8
-    stw r0, 0x14(r1)
-    bl fn_80147FA8
-    li r3, 0x3e8
-    bl fn_801478D0
-    bl fn_80146B00
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EE098(void) {
+    fn_80147FA8(0x3e8);
+    fn_801478D0(0x3e8);
+    fn_80146B00();
 }
 
 asm void fn_801EE0C8(...) {

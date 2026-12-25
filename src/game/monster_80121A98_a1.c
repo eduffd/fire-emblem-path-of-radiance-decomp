@@ -1,5 +1,5 @@
 
-extern void GXSetScissor(...);
+extern void GXSetScissor(int, int, int, int);
 extern void EvaluateEaseCurve(...);
 extern void Prim2DSetText(...);
 extern void fn_800071D8(...);
@@ -19,7 +19,7 @@ extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void fn_8000CA64(...);
 extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, void *);
 extern void fn_80079380(...);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
@@ -29,7 +29,7 @@ extern void fn_80109C80(...);
 extern void fn_80120C2C(...);
 extern void fn_80120CFC(...);
 extern void fn_80121630(...);
-extern void fn_80122A74(...);
+extern void fn_80122A74(void *arg0, void *arg1);
 extern void StartSoundEffect(...);
 
 extern unsigned char lbl_80274D60[];
@@ -681,19 +681,8 @@ asm void fn_8012282C(...) {
     blr
 }
 
-asm void fn_80122998(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80290288@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80290288@l
-    bl CreateProcInstance
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80122998(void *arg0) {
+    CreateProcInstance(lbl_80290288, arg0);
 }
 
 asm void fn_801229C4(...) {
@@ -752,21 +741,9 @@ asm void fn_80122A2C(...) {
     blr
 }
 
-asm void fn_80122A74(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r6, r4
-    stw r0, 0x14(r1)
-    lha r3, 0x0(r4)
-    lha r5, 0x4(r6)
-    lha r4, 0x2(r4)
-    lha r6, 0x6(r6)
-    bl GXSetScissor
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80122A74(void *arg0, void *arg1) {
+    short *p = (short *)arg1;
+    GXSetScissor(p[0], p[1], p[2], p[3]);
 }
 
 asm void fn_80122AA8(...) {

@@ -1605,19 +1605,9 @@ void fn_8003B69C(void *p) {
     fn_800173B4((char *)p + 0x236, p);
 }
 
-asm void fn_8003B6C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r4, 0x190(r3)
-    mr r4, r3
-    addi r3, r3, 0x236
-    bl fn_800173B4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8003B6C4(void *arg0, void *arg1) {
+    *(void **)((char *)arg0 + 0x190) = arg1;
+    fn_800173B4((char *)arg0 + 0x236, arg0);
 }
 
 asm void fn_8003B6F0(...) {

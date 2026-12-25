@@ -18,7 +18,7 @@ extern void CalculateMaxHp(...);
 extern void fn_8004BD1C(...);
 extern void fn_8004DDB8(...);
 extern void fn_800506E0(...);
-extern void fn_80059C2C(...);
+extern void fn_80059C2C(void *, void *, int, int, int);
 extern void fn_8005F780(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
@@ -32,7 +32,7 @@ extern void fn_80069F04(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
 extern void OperatorDelete(...);
-extern void fn_801388D4(...);
+extern void fn_801388D4(void);
 extern void fn_80138908(...);
 extern void fn_8013893C(...);
 extern void fn_80138AB8(...);
@@ -752,21 +752,8 @@ void fn_80138898(void *p) {
     *(short *)((char *)p + 0x18) = 0x4f;
 }
 
-asm void fn_801388D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    li r5, 0x260
-    li r6, 0x1c0
-    li r7, 0x0
-    bl fn_80059C2C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801388D4(void) {
+    fn_80059C2C(0, 0, 0x260, 0x1c0, 0);
 }
 
 asm void fn_80138908(...) {

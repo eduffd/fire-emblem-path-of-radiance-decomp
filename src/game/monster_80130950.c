@@ -186,21 +186,13 @@ asm void fn_80130A40(...) {
     blr
 }
 
-asm void fn_80130AE4(...) {
-    nofralloc
-    cmpwi r4, 0x1
-    beq L30af0
-    b L30b00
-    L30af0:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x232
-    blr
-    L30b00:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x247
-    blr
+unsigned char *fn_80130AE4(void *arg0, int arg1) {
+    switch (arg1) {
+    case 1:
+        return lbl_80275AC0 + 0x232;
+    default:
+        return lbl_80275AC0 + 0x247;
+    }
 }
 
 asm void fn_80130B10(...) {
@@ -332,21 +324,13 @@ asm void fn_80130C54(...) {
     blr
 }
 
-asm void fn_80130CB0(...) {
-    nofralloc
-    cmpwi r4, 0x1
-    beq L30cbc
-    b L30ccc
-    L30cbc:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x267
-    blr
-    L30ccc:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x247
-    blr
+unsigned char *fn_80130CB0(void *arg0, int arg1) {
+    switch (arg1) {
+    case 1:
+        return lbl_80275AC0 + 0x267;
+    default:
+        return lbl_80275AC0 + 0x247;
+    }
 }
 
 asm void fn_80130CDC(...) {

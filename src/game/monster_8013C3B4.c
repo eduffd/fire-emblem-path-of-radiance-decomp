@@ -10,9 +10,9 @@ extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void fn_80009C20(...);
-extern void Prim2DSetTextureObject(...);
-extern void Prim2DEndStateSetup(...);
-extern void Prim2DBeginStateSetup(...);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DBeginStateSetup(void);
 extern void GetProcInstanceByIndex(...);
 extern void ResolveMessageText(...);
 extern void GetScaledFontHeight(...);
@@ -978,18 +978,8 @@ asm void fn_8013CF50(...) {
     blr
 }
 
-asm void fn_8013D10C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl Prim2DBeginStateSetup
-    li r3, 0x0
-    li r4, 0x13
-    bl Prim2DSetTextureObject
-    bl Prim2DEndStateSetup
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8013D10C(void) {
+    Prim2DBeginStateSetup();
+    Prim2DSetTextureObject(0, 0x13);
+    Prim2DEndStateSetup();
 }

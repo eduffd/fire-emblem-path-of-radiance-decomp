@@ -5,7 +5,7 @@ extern void fn_8000A430(...);
 extern void fn_8000BD98(...);
 extern void fn_8000C060(...);
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
 extern void ResolveMessageText(...);
@@ -35,7 +35,7 @@ extern void fn_8005BA10(...);
 extern void fn_8006785C(...);
 extern void fn_800A6AAC(...);
 extern void fn_800A6AE4(...);
-extern void fn_800A8400(...);
+extern void fn_800A8400(void);
 extern void fn_800A8450(...);
 extern void fn_800A8478(...);
 extern void fn_800AA794(...);
@@ -53,8 +53,8 @@ extern void fn_8011C164(...);
 extern void fn_8011C2B8(...);
 extern void fn_8011C404(...);
 extern void fn_8013BFFC(...);
-extern void fn_8013FEC0(...);
-extern void fn_8013FED0(...);
+extern void fn_8013FEC0(void *);
+extern void fn_8013FED0(void *);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
 extern void AddWorkValue(...);
@@ -71,10 +71,10 @@ extern void fn_80161FB8(...);
 extern void fn_80162054(...);
 extern void fn_801620AC(...);
 extern void SetObjectText(...);
-extern void fn_8016B730(...);
+extern void fn_8016B730(void *);
 extern void fn_8016E9DC(...);
 extern void fn_8018DB4C(...);
-extern void fn_801AA120(...);
+extern void fn_801AA120(void *);
 extern void fn_801D3B14(...);
 extern void strlen(...);
 
@@ -264,22 +264,10 @@ asm void fn_80118308(...) {
     blr
 }
 
-asm void fn_80118388(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013FEC0
-    bl fn_800A8400
-    mr r3, r31
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80118388(void *arg0) {
+    fn_8013FEC0(arg0);
+    fn_800A8400();
+    ProcClearCallback(arg0);
 }
 
 asm void fn_801183C0(...) {
@@ -303,74 +291,26 @@ asm void fn_801183C0(...) {
     blr
 }
 
-asm void fn_80118404(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013FEC0
-    bl fn_800A8400
-    mr r3, r31
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80118404(void *arg0) {
+    fn_8013FEC0(arg0);
+    fn_800A8400();
+    ProcClearCallback(arg0);
 }
 
-asm void fn_8011843C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013FED0
-    mr r3, r31
-    bl fn_801AA120
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8011843C(void *arg0) {
+    fn_8013FED0(arg0);
+    fn_801AA120(arg0);
 }
 
-asm void fn_80118470(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013FEC0
-    bl fn_800A8400
-    mr r3, r31
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80118470(void *arg0) {
+    fn_8013FEC0(arg0);
+    fn_800A8400();
+    ProcClearCallback(arg0);
 }
 
-asm void fn_801184A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013FED0
-    mr r3, r31
-    bl fn_8016B730
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801184A8(void *arg0) {
+    fn_8013FED0(arg0);
+    fn_8016B730(arg0);
 }
 
 asm void fn_801184DC(...) {

@@ -2,7 +2,7 @@
 extern void fn_800056A0(...);
 extern void DestroyProcInstances(...);
 extern void ProcClearCallback(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void fn_80016180(...);
 extern void fn_80019E04(...);
@@ -991,22 +991,9 @@ asm void fn_801293C0(...) {
     blr
 }
 
-asm void fn_8012942C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80290BFC@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80290BFC@l
-    bl CreateProcChild
-    stw r31, 0x30(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012942C(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_80290BFC, arg1);
+    *(void **)((char *)p + 0x30) = arg0;
 }
 
 asm void fn_80129464(...) {

@@ -1,18 +1,36 @@
 
-extern void OperatorDelete(...);
+extern void OperatorDelete(void* arg0);
 extern void FindTableRecord(...);
 extern void SetString(...);
-extern void DestroyString(...);
+extern void DestroyString(void* arg0, int arg1);
 extern void ConstructString(...);
-extern void fn_800DF724(...);
+extern void fn_800DF724(void* arg0, int arg1);
 extern void fn_800E4688(...);
-extern void fn_8022C1E8(...);
+extern void fn_8022C1E8(void* arg0, void (*arg1)(void*, int), int arg2, int arg3);
 extern void strlen(...);
 
 extern unsigned char lbl_802723E8[];
-extern unsigned char lbl_8028DED0[];
+extern char lbl_8028DED0[];
 extern unsigned char lbl_8028E250[];
-extern unsigned char lbl_8028E2B0[];
+extern char lbl_8028E2B0[];
+
+
+typedef struct M3 {
+    unsigned char pad00[0x40];
+    void* field40;
+    unsigned char pad44[0x1c];
+    int field60;
+    int field64;
+    int field68;
+    int field6C;
+    unsigned char pad70[0x3c];
+    int fieldAC;
+    int fieldB0;
+    int fieldB4;
+    unsigned char fieldB8;
+    unsigned char padB9[3];
+    unsigned char fieldBC[0x10];
+} M3;
 
 asm void fn_800E88A8(...) {
     nofralloc
@@ -101,47 +119,18 @@ LE8914:
     blr
 }
 
-asm void fn_800E89EC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq LE8A6C
-    lis r3, lbl_8028E2B0@ha
-    lis r4, DestroyString@ha
-    addi r0, r3, lbl_8028E2B0@l
-    li r5, 0xc
-    stw r0, 0x40(r30)
-    addi r3, r30, 0xbc
-    addi r4, r4, DestroyString@l
-    li r6, 0x3
-    bl fn_8022C1E8
-    addi r3, r30, 0xb0
-    li r4, -0x1
-    bl DestroyString
-    cmplwi r30, 0x0
-    beq LE8A5C
-    lis r4, lbl_8028DED0@ha
-    mr r3, r30
-    addi r0, r4, lbl_8028DED0@l
-    li r4, 0x0
-    stw r0, 0x40(r30)
-    bl fn_800DF724
-LE8A5C:
-    extsh. r0, r31
-    ble LE8A6C
-    mr r3, r30
-    bl OperatorDelete
-LE8A6C:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800E89EC(M3* arg0, short arg1) {
+    if (arg0 != 0) {
+        arg0->field40 = lbl_8028E2B0;
+        fn_8022C1E8(&arg0->fieldBC, DestroyString, 0xc, 3);
+        DestroyString(&arg0->fieldB0, -1);
+        if (arg0 != 0) {
+            arg0->field40 = lbl_8028DED0;
+            fn_800DF724(arg0, 0);
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }

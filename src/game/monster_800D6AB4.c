@@ -1,8 +1,14 @@
 
 
+typedef struct Node {
+    struct Node* left;
+    struct Node* right;
+    volatile unsigned int parent;
+} Node;
+
 extern void HeapAlloc(...);
-extern void fn_800D6E0C(...);
-extern void fn_800D6E8C(...);
+extern void fn_800D6E0C(Node* x, Node** rootp);
+extern void fn_800D6E8C(Node* x, Node** rootp);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
 extern void memcpy(...);
@@ -107,142 +113,58 @@ asm void fn_800D6AB4(...) {
     addi r1, r1, 0x20
     blr
 }
-asm void fn_800D6C1C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    stw r4, 0x8(r1)
-    lwz r0, 0x8(r3)
-    ori r0, r0, 0x1
-    stw r0, 0x8(r3)
-    b Ld6dc8
-    Ld6c44:
-    lwz r0, 0x8(r3)
-    clrrwi r5, r0, 1
-    lwz r4, 0x0(r5)
-    cmplw r3, r4
-    bne Ld6d14
-    lwz r4, 0x4(r5)
-    cmplwi r4, 0x0
-    beq Ld6cb0
-    lwz r0, 0x8(r4)
-    clrlwi r0, r0, 31
-    cmplwi r0, 0x1
-    bne Ld6cb0
-    lwz r0, 0x8(r3)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r3)
-    lwz r0, 0x8(r4)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r4)
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    mr r31, r3
-    ori r0, r0, 0x1
-    stw r0, 0x8(r3)
-    b Ld6dc8
-    Ld6cb0:
-    lwz r0, 0x4(r3)
-    cmplw r31, r0
-    bne Ld6cc8
-    mr r31, r3
-    addi r4, r1, 0x8
-    bl fn_800D6E8C
-    Ld6cc8:
-    lwz r0, 0x8(r31)
-    addi r4, r1, 0x8
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r3)
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    ori r0, r0, 0x1
-    stw r0, 0x8(r3)
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r3, r0, 1
-    bl fn_800D6E0C
-    b Ld6dc8
-    Ld6d14:
-    cmplwi r4, 0x0
-    beq Ld6d68
-    lwz r0, 0x8(r4)
-    clrlwi r0, r0, 31
-    cmplwi r0, 0x1
-    bne Ld6d68
-    lwz r0, 0x8(r3)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r3)
-    lwz r0, 0x8(r4)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r4)
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    mr r31, r3
-    ori r0, r0, 0x1
-    stw r0, 0x8(r3)
-    b Ld6dc8
-    Ld6d68:
-    lwz r0, 0x0(r3)
-    cmplw r31, r0
-    bne Ld6d80
-    mr r31, r3
-    addi r4, r1, 0x8
-    bl fn_800D6E0C
-    Ld6d80:
-    lwz r0, 0x8(r31)
-    addi r4, r1, 0x8
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r3)
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    ori r0, r0, 0x1
-    stw r0, 0x8(r3)
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrrwi r3, r0, 1
-    bl fn_800D6E8C
-    Ld6dc8:
-    lwz r4, 0x8(r1)
-    cmplw r31, r4
-    beq Ld6dec
-    lwz r0, 0x8(r31)
-    clrrwi r3, r0, 1
-    lwz r0, 0x8(r3)
-    clrlwi r0, r0, 31
-    cmplwi r0, 0x1
-    beq Ld6c44
-    Ld6dec:
-    lwz r0, 0x8(r4)
-    clrrwi r0, r0, 1
-    stw r0, 0x8(r4)
-    lwz r31, 0x1c(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800D6C1C(Node* x, Node* root) {
+    Node* y;
+    Node* g;
+    Node* w;
+    x->parent |= 1u;
+    while (x != root && (y = (Node*)(x->parent & ~1u), (y->parent & 1u) == 1u)) {
+        g = (Node*)(y->parent & ~1u);
+        if (y == g->left) {
+            w = g->right;
+            if (w != 0 && (w->parent & 1u) == 1u) {
+                y->parent &= ~1u;
+                w->parent &= ~1u;
+                g = (Node*)(((Node*)(x->parent & ~1u))->parent & ~1u);
+                g->parent |= 1u;
+                x = g;
+            } else {
+                if (x == y->right) {
+                    x = y;
+                    fn_800D6E8C(x, &root);
+                }
+                y = (Node*)(x->parent & ~1u);
+                y->parent &= ~1u;
+                g = (Node*)(((Node*)(x->parent & ~1u))->parent & ~1u);
+                g->parent |= 1u;
+                g = (Node*)(((Node*)(x->parent & ~1u))->parent & ~1u);
+                fn_800D6E0C(g, &root);
+            }
+        } else {
+            w = g->left;
+            if (w != 0 && (w->parent & 1u) == 1u) {
+                y->parent &= ~1u;
+                w->parent &= ~1u;
+                g = (Node*)(((Node*)(x->parent & ~1u))->parent & ~1u);
+                g->parent |= 1u;
+                x = g;
+            } else {
+                if (x == y->left) {
+                    x = y;
+                    fn_800D6E0C(x, &root);
+                }
+                y = (Node*)(x->parent & ~1u);
+                y->parent &= ~1u;
+                g = (Node*)(((Node*)(x->parent & ~1u))->parent & ~1u);
+                g->parent |= 1u;
+                g = (Node*)(((Node*)(x->parent & ~1u))->parent & ~1u);
+                fn_800D6E8C(g, &root);
+            }
+        }
+    }
+    root->parent &= ~1u;
 }
-asm void fn_800D6E0C(...) {
+asm void fn_800D6E0C(Node* x, Node** rootp) {
     nofralloc
     lwz r0, 0x0(r4)
     lwz r5, 0x0(r3)
@@ -281,7 +203,7 @@ asm void fn_800D6E0C(...) {
     stw r0, 0x8(r3)
     blr
 }
-asm void fn_800D6E8C(...) {
+asm void fn_800D6E8C(Node* x, Node** rootp) {
     nofralloc
     lwz r0, 0x0(r4)
     lwz r5, 0x4(r3)

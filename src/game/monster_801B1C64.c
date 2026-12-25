@@ -108,7 +108,7 @@ extern void fn_801B31E4(...);
 extern void fn_801B3220(...);
 extern void fn_801B32C8(...);
 extern void fn_801B484C(...);
-extern void fn_801B5E2C(...);
+extern void fn_801B5E2C(void *);
 extern void fn_801B6064(...);
 extern void fn_801B6BE4(void);
 extern void fn_8022CB78(void);
@@ -2478,22 +2478,10 @@ asm void fn_801B3378(...) {
     blr
 }
 
-asm void fn_801B3D30(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x30(r3)
-    mr r3, r31
-    bl fn_801B5E2C
-    li r0, 0x0
-    stw r0, 0x18(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B3D30(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x30);
+    fn_801B5E2C(p);
+    *(int *)((char *)p + 0x18) = 0;
 }
 
 asm void fn_801B3D68(...) {
@@ -4659,7 +4647,7 @@ asm void fn_801B5DB0(...) {
     blr
 }
 
-asm void fn_801B5E2C(...) {
+asm void fn_801B5E2C(void *) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0

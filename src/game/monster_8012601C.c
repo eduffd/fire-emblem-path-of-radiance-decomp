@@ -12,12 +12,12 @@ extern void fn_80013D4C(...);
 extern void fn_80013E24(...);
 extern void fn_80013F48(...);
 extern void BuildMenuItems(...);
-extern void fn_80088F34(...);
+extern void fn_80088F34(void *);
 extern void fn_8008D988(...);
 extern void fn_8008D9B8(...);
 extern void fn_8008F400(...);
 extern unsigned char fn_80126830(void);
-extern void fn_8012684C(...);
+extern void fn_8012684C(unsigned char arg0);
 extern void fn_8012687C(...);
 extern void fn_8012688C(...);
 extern void fn_8012689C(...);
@@ -57,7 +57,7 @@ extern void fn_80128268(...);
 extern void fn_801282E8(...);
 extern void fn_8012835C(...);
 extern void fn_8014C718(...);
-extern void fn_80199818(...);
+extern void fn_80199818(void *);
 extern void fn_8019DB28(...);
 extern void strcpy(...);
 extern void strncpy(...);
@@ -71,21 +71,9 @@ extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern unsigned char lbl_80367A6C;
 
-asm void fn_8012601C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80088F34
-    lwz r0, 0x6c(r31)
-    stw r0, lbl_80367110(r0)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012601C(void *arg0) {
+    fn_80088F34(arg0);
+    lbl_80367110 = *(int *)((char *)arg0 + 0x6c);
 }
 
 void fn_80126050(void *proc) {
@@ -611,18 +599,7 @@ unsigned char fn_80126830(void) {
     return !((BMapState[0x9d] >> 1) & 1);
 }
 
-asm void fn_8012684C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BMapState@l
-    stb r3, 0xa5(r4)
-    addi r3, r4, 0x9c
-    bl fn_80199818
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012684C(unsigned char arg0) {
+    BMapState[0xa5] = arg0;
+    fn_80199818(BMapState + 0x9c);
 }

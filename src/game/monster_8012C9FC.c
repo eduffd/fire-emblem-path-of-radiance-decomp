@@ -2,7 +2,7 @@
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void ResolveMessageText(...);
 extern void fn_8003F670(...);
 extern void fn_80056A04(...);
@@ -60,19 +60,8 @@ asm void fn_8012C9FC(...) {
     blr
 }
 
-asm void fn_8012CA40(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80290E88@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80290E88@l
-    bl CreateProcChild
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012CA40(void *arg0) {
+    CreateProcChild(lbl_80290E88, arg0);
 }
 
 asm void fn_8012CA6C(...) {

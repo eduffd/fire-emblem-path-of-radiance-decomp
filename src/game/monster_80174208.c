@@ -17,7 +17,7 @@ extern void GetItemSlotByIndex(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_80093088(...);
-extern void fn_80093DA8(...);
+extern int fn_80093DA8(void *, void *);
 extern void fn_800AAE78(...);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
@@ -59,7 +59,7 @@ extern void fn_801694AC(...);
 extern void fn_801695BC(...);
 extern void fn_80174998(...);
 extern void fn_801758C4(...);
-extern void fn_80175924(...);
+extern unsigned char fn_80175924(void **arg0, void *arg1);
 extern void fn_80175A2C(...);
 extern void fn_80175CA0(...);
 extern void fn_80179800(...);
@@ -1802,20 +1802,8 @@ asm void fn_801758C4(...) {
     blr
 }
 
-asm void fn_80175924(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r5, 0x0(r3)
-    mr r3, r4
-    lwz r4, 0x0(r5)
-    bl fn_80093DA8
-    lwz r0, 0x14(r1)
-    clrlwi r3, r3, 24
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_80175924(void **arg0, void *arg1) {
+    return (unsigned char)fn_80093DA8(arg1, *(void **)(*arg0));
 }
 
 asm void fn_80175954(...) {

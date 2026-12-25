@@ -2,8 +2,8 @@
 extern void ResolveMessageText(char* arg0);
 extern void fn_8013BFFC(void);
 extern void BuildMenuItems(void* arg0, void* arg1, int arg2);
-extern void* FindProcInstance(char* arg0);
-extern void DestroyProcInstance(void);
+extern void *FindProcInstance(void *);
+extern void DestroyProcInstance(void *);
 extern void* CreateProcChild(char* arg0, void* arg1);
 extern void* CreateProcInstance(char* arg0, void* arg1);
 extern void fn_801403F0(void* arg0);
@@ -17,7 +17,7 @@ extern void ProcClearCallback(void* arg0);
 extern float __float_nan;
 
 extern char lbl_80274508[];
-extern char lbl_8028F814[];
+extern unsigned char lbl_8028F814[];
 extern char lbl_8028F7D8[];
 extern int lbl_802CA264;
 extern char MapGrid[];
@@ -74,22 +74,11 @@ asm int fn_8011AC10(...) {
     blr
 }
 
-asm void fn_8011AC44(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8028F814@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_8028F814@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq LAC68
-    bl DestroyProcInstance
-LAC68:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8011AC44(void) {
+    void *p = FindProcInstance(lbl_8028F814);
+    if (p != 0) {
+        DestroyProcInstance(p);
+    }
 }
 
 asm void* fn_8011AC78(...) {

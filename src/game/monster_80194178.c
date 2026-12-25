@@ -13,7 +13,7 @@ extern void BuildMenuItems(...);
 extern void GetItemSlot(...);
 extern void fn_8006785C(...);
 extern void fn_800947E0(...);
-extern void fn_800C426C(...);
+extern void fn_800C426C(void *);
 extern void fn_800C42AC(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
@@ -1142,21 +1142,11 @@ asm void fn_80194FAC(...) {
     blr
 }
 
-asm void fn_801950CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x30(r3)
-    cmplwi r3, 0x0
-    beq L950ec
-    subi r3, r3, 0x10
-    bl fn_800C426C
-    L950ec:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801950CC(void *arg0) {
+    unsigned char *p = *(unsigned char **)((char *)arg0 + 0x30);
+    if (p != 0) {
+        fn_800C426C(p - 0x10);
+    }
 }
 
 asm void fn_801950FC(...) {

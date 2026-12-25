@@ -1,7 +1,7 @@
 
 extern void FindProcInstance(...);
 extern void CreateProcInstance(...);
-extern void fn_80013864(...);
+extern void fn_80013864(void);
 extern void fn_80016180(...);
 extern void fn_800177E0(void);
 extern void fn_80017840(...);
@@ -10,8 +10,8 @@ extern void fn_80018ADC(...);
 extern void fn_800193CC(...);
 extern void fn_8002297C(...);
 extern void fn_8003BE50(...);
-extern void GetBMap(...);
-extern void fn_80040DA4(...);
+extern void *GetBMap(void);
+extern void fn_80040DA4(void *);
 extern void fn_8004496C(...);
 extern void fn_80045B9C(...);
 extern void fn_80045C68(...);
@@ -24,7 +24,7 @@ extern void GetEventProcInstance(void);
 extern void HasSkill(...);
 extern void fn_80127C48(...);
 extern void fn_8014C798(...);
-extern void fn_8014C7C0(...);
+extern void fn_8014C7C0(void *, void *);
 extern void fn_8014CBD8(...);
 extern void fn_80183B5C(...);
 extern void fn_801A06CC(...);
@@ -405,20 +405,11 @@ asm void fn_801A016C(...) {
     blr
 }
 
-asm void fn_801A01D8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stb r3, lbl_8036728A(r0)
-    bl GetBMap
-    bl fn_80040DA4
-    bl fn_80013864
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A01D8(unsigned char arg0) {
+    lbl_8036728A = arg0;
+    fn_80040DA4(GetBMap());
+    fn_80013864();
+    return 1;
 }
 
 asm void fn_801A0208(...) {
@@ -567,21 +558,10 @@ asm void fn_801A0374(...) {
     blr
 }
 
-asm void fn_801A0400(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, BMapState@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, BMapState@l
-    bl fn_8014C7C0
-    bl fn_80013864
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A0400(void *arg0) {
+    fn_8014C7C0(BMapState, arg0);
+    fn_80013864();
+    return 1;
 }
 
 asm void fn_801A0434(...) {

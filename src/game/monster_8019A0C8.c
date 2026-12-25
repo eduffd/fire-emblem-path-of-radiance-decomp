@@ -2,7 +2,7 @@
 extern void fn_800056A0(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void fn_80018ADC(...);
 extern void fn_80023068(...);
 extern void fn_80025624(...);
@@ -11,7 +11,7 @@ extern void fn_8002F740(...);
 extern void GetBMap(...);
 extern void fn_80046F14(...);
 extern void fn_80049520(...);
-extern void fn_800498A4(...);
+extern void fn_800498A4(void *, int, int);
 extern void fn_80049D30(...);
 extern void fn_8004FC70(...);
 extern void fn_80052CA8(...);
@@ -56,7 +56,7 @@ extern void fn_8019ADD8(...);
 extern void fn_8019B25C(...);
 extern void fn_8019B9F0(...);
 extern void fn_8019BF5C(...);
-extern void fn_8019D51C(...);
+extern void fn_8019D51C(void *, void *, void *);
 extern void BuildAxisRotationMatrix(...);
 extern void MatrixTransformPoint(...);
 extern void fn_8020322C(...);
@@ -575,22 +575,9 @@ asm void fn_8019A7A8(...) {
     blr
 }
 
-asm void fn_8019A7E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80296DF0@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80296DF0@l
-    bl CreateProcChild
-    li r4, 0x0
-    li r5, 0x0
-    bl fn_8019D51C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8019A7E8(void *arg0) {
+    void *p = CreateProcChild(lbl_80296DF0, arg0);
+    fn_8019D51C(p, 0, 0);
 }
 
 asm void fn_8019A820(...) {
@@ -835,19 +822,8 @@ asm void fn_8019A820(...) {
     blr
 }
 
-asm void fn_8019AB90(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x2
-    stw r0, 0x14(r1)
-    lwz r3, 0x5c(r3)
-    bl fn_800498A4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8019AB90(void *arg0) {
+    fn_800498A4(*(void **)((char *)arg0 + 0x5c), 0, 2);
 }
 
 asm void fn_8019ABBC(...) {

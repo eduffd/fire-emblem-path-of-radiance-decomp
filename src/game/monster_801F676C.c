@@ -42,7 +42,7 @@ extern void fn_8007CB3C(...);
 extern void fn_8007D024(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
-extern void fn_800C08AC(...);
+extern void fn_800C08AC(char *, void *);
 extern void HeapFree(...);
 extern void fn_800C469C(...);
 extern void fn_800C4B8C(...);
@@ -2340,20 +2340,8 @@ asm void fn_801F87E0(...) {
     blr
 }
 
-asm void fn_801F8850(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80281028@ha
-    addi r5, r4, lbl_80281028@l
-    stw r0, 0x14(r1)
-    mr r4, r3
-    addi r3, r5, 0x20e
-    bl fn_800C08AC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F8850(void *arg0) {
+    fn_800C08AC((char *)lbl_80281028 + 0x20e, arg0);
 }
 
 asm void fn_801F8880(...) {

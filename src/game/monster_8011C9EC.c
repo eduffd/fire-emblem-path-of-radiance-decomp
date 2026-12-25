@@ -1,6 +1,6 @@
 
-extern void fn_800C9BC4(...);
-extern void fn_800CA18C(...);
+extern void fn_800C9BC4(void *, void *, int, int *);
+extern void fn_800CA18C(void *, void *, int, void *);
 extern void fn_800CA91C(...);
 extern void fn_800DD598(...);
 
@@ -37,33 +37,13 @@ asm void fn_8011CA3C(...) {
     blr
 }
 
-asm void fn_8011CAAC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    mr r6, r4
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    stw r5, 0x8(r1)
-    li r5, 0x1
-    lwz r0, 0xb0(r3)
-    lwz r4, 0xb4(r3)
-    addi r3, r31, 0xac
-    mulli r0, r0, 0xc
-    add r4, r4, r0
-    bl fn_800CA18C
-    lwz r0, 0xbc(r31)
-    addi r3, r31, 0xb8
-    lwz r4, 0xc0(r31)
-    addi r6, r1, 0x8
-    slwi r0, r0, 2
-    li r5, 0x1
-    add r4, r4, r0
-    bl fn_800C9BC4
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8011CAAC(void *obj, void *arg1, int arg2) {
+    int local = arg2;
+
+    fn_800CA18C((char *)obj + 0xac,
+                *(char **)((char *)obj + 0xb4) + *(int *)((char *)obj + 0xb0) * 0xc,
+                1, arg1);
+    fn_800C9BC4((char *)obj + 0xb8,
+                *(char **)((char *)obj + 0xc0) + *(int *)((char *)obj + 0xbc) * 4,
+                1, &local);
 }

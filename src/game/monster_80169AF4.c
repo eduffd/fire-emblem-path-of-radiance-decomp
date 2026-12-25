@@ -28,7 +28,7 @@ extern void fn_8013FED0(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
 extern void fn_80140304(...);
-extern void fn_801403F0(...);
+extern void fn_801403F0(void *);
 extern void fn_801455B8(...);
 extern void fn_8014832C(...);
 extern void fn_8014D8FC(...);
@@ -936,22 +936,10 @@ asm void fn_8016A650(...) {
     blr
 }
 
-asm void fn_8016A6A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_801403F0
-    li r0, 0x0
-    mr r3, r31
-    stw r0, 0x40(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_8016A6A4(void *arg0) {
+    fn_801403F0(arg0);
+    *(int *)((char *)arg0 + 0x40) = 0;
+    return arg0;
 }
 
 asm void fn_8016A6DC(...) {

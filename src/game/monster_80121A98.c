@@ -1,5 +1,5 @@
 
-extern void GXSetScissor(...);
+extern void GXSetScissor(int, int, int, int);
 extern void Prim2DSetText(...);
 extern void Prim2DCopyColor(...);
 extern void Prim2DSetColor(...);
@@ -17,7 +17,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_80057020(...);
 extern void fn_80057860(...);
 extern void fn_8007C378(...);
-extern void fn_80121D30(...);
+extern void fn_80121D30(void);
 extern void GetPaletteColor(...);
 extern void sprintf(...);
 extern void strrchr(...);
@@ -212,20 +212,8 @@ asm void fn_80121A98(...) {
     blr
 }
 
-asm void fn_80121D30(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    li r4, 0x33
-    stw r0, 0x14(r1)
-    li r5, 0x260
-    li r6, 0x177
-    bl GXSetScissor
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80121D30(void) {
+    GXSetScissor(0, 0x33, 0x260, 0x177);
 }
 
 asm void fn_80121D60(...) {

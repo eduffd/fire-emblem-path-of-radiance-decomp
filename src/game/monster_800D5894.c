@@ -1,5 +1,5 @@
 
-extern void fn_8005C7E8(...);
+extern void fn_8005C7E8(void *);
 extern void fn_8005C82C(...);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
@@ -28,20 +28,11 @@ extern char __files[];
 
 extern unsigned char lbl_802704F8[];
 
-asm void fn_800D5894(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq LD58b0
-    bl fn_8005C7E8
-    LD58b0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800D5894(void *arg0) {
+    void *p = *(void **)arg0;
+    if (p != 0) {
+        fn_8005C7E8(p);
+    }
 }
 
 asm void fn_800D58C0(...) {

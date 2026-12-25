@@ -4,7 +4,7 @@ extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcInstance(...);
 extern void FindNamedData(...);
-extern void fn_80018ADC(...);
+extern void *fn_80018ADC(void);
 extern void fn_80022DAC(...);
 extern void SetActiveMapGrid(...);
 extern void fn_8002C47C(...);
@@ -540,22 +540,9 @@ asm void fn_8018D218(...) {
     blr
 }
 
-asm void fn_8018D25C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r31, 0xc(r1)
-    mr r31, r3
-    stw r0, 0x30(r3)
-    bl fn_80018ADC
-    stw r3, 0x44(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018D25C(void *arg0) {
+    *(int *)((char *)arg0 + 0x30) = 0;
+    *(void **)((char *)arg0 + 0x44) = fn_80018ADC();
 }
 
 asm void fn_8018D294(...) {

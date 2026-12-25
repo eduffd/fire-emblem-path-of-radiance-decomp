@@ -9,7 +9,7 @@ extern void fn_8001C76C(...);
 extern void fn_8001D780(...);
 extern void fn_8008BD90(...);
 extern void fn_8008D510(...);
-extern void fn_80093DA8(...);
+extern int fn_80093DA8(void *, void *);
 extern void OperatorDelete(...);
 extern void fn_801403F0(...);
 extern void fn_801583D0(...);
@@ -111,24 +111,12 @@ asm void fn_80190920(...) {
     blr
 }
 
-asm void fn_801909E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x40(r3)
-    cmplwi r3, 0x0
-    beq L90A08
-    lwz r4, 0x0(r4)
-    bl fn_80093DA8
-    b L90A0C
-    L90A08:
-    li r3, 0x1
-    L90A0C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801909E4(void *arg0, void **arg1) {
+    void *p = *(void **)((char *)arg0 + 0x40);
+    if (p != 0) {
+        return fn_80093DA8(p, *arg1);
+    }
+    return 1;
 }
 
 asm void fn_80190A1C(...) {

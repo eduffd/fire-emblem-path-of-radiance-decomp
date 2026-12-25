@@ -31,7 +31,7 @@ extern void fn_8005926C(void);
 extern void LinearInterpolate(void);
 extern void fn_8005A028(void);
 extern void fn_8005B73C(void);
-extern void fn_8006D8E8(void);
+extern void fn_8006D8E8(void *);
 extern void fn_8006D948(void);
 extern void fn_8009A934(...);
 extern void fn_8009A970(...);
@@ -316,20 +316,11 @@ asm void fn_8009A76C(...) {
     blr
 }
 
-asm void fn_8009A864(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x38(r3)
-    cmplwi r3, 0x0
-    beq L9a880
-    bl fn_8006D8E8
-    L9a880:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8009A864(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x38);
+    if (p != 0) {
+        fn_8006D8E8(p);
+    }
 }
 
 asm void fn_8009A890(...) {
