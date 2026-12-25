@@ -15,6 +15,8 @@ the shape was a warning (what-column jaccard) that exits 0.
             near-duplicate warning (RED on the pre-fix tree: it did)
   park dup  a re-pasted non-gate row still raises the near-duplicate
             warning; the Gate exclusion is scoped to templated gate rows
+  jaccard   the 0.9 warning threshold includes an exact boundary and
+            excludes a nearby sub-threshold pair after token masking
   plan      the dedupe plan deletes the later row, shifts the survivors,
             and maps every citation token in the log and its citers
   apply     --apply-citers writes citing files only; the log bytes are
@@ -97,6 +99,26 @@ def _park_dup_case() -> tuple[bool, str]:
         return False, ("RED  park dup: a re-pasted non-gate row produced "
                        f"{len(warns)} warning(s), none naming rows 2 and 3")
     return True, f"ok   park dup: {hit.splitlines()[0]}"
+
+
+def _jaccard_case() -> tuple[bool, str]:
+    boundary = " ".join(f"token{i}" for i in range(10))
+    below = " ".join(f"token{i}" for i in range(9))
+    rows = (
+        decisions.Row(2, (boundary, "why", "ev1", "done")),
+        decisions.Row(3, (below, "why", "ev2", "done")),
+    )
+    warns = decisions.near_dup_warnings(rows)
+    hit = _named(warns, "rows 2 and 3", "jaccard 0.90")
+    if hit is None:
+        return False, ("RED  jaccard: the 9-of-10-token boundary was not "
+                       f"warned at 0.90: {warns}")
+    eight = " ".join(f"token{i}" for i in range(8))
+    rows = (rows[0], decisions.Row(3, (eight, "why", "ev2", "done")))
+    warns = decisions.near_dup_warnings(rows)
+    if warns:
+        return False, f"RED  jaccard: an 8-of-10-token subset warned: {warns}"
+    return True, "ok   jaccard: exact 0.90 boundary warns; 0.80 stays silent"
 
 
 def _plan_repo(tmp: Path) -> Path:
@@ -226,8 +248,8 @@ def run() -> int:
         lines.append(msg)
         print(msg)
 
-    for case in (_verbatim_case, _rerun_case, _park_dup_case, _live_case,
-                 _cite_formats_case):
+    for case in (_verbatim_case, _rerun_case, _park_dup_case, _jaccard_case,
+                 _live_case, _cite_formats_case):
         good, text = case()
         ok = ok and good
         say(text)

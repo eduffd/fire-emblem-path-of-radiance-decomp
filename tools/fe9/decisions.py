@@ -216,21 +216,33 @@ def near_dup_warnings(rows: tuple[Row, ...]) -> list[str]:
     seen = [r for r in rows
             if len(r.columns) == len(HEADER)
             and not _GATE_WHAT.match(what_column(r))]
-    out = []
-    words = {}
+    token_bits: dict[str, int] = {}
+    indexed: list[tuple[int, int, int]] = []
     for r in seen:
-        words[r.line] = frozenset(
+        words = frozenset(
             w for w in re.split(r"[^0-9A-Za-z_]+",
                                 what_column(r).lower()) if w)
-    for i, a in enumerate(seen):
-        for b in seen[i + 1:]:
-            wa, wb = words[a.line], words[b.line]
-            if not wa or not wb:
+        if not words:
+            continue
+        mask = 0
+        for word in words:
+            bit = token_bits.get(word)
+            if bit is None:
+                bit = len(token_bits)
+                token_bits[word] = bit
+            mask |= 1 << bit
+        indexed.append((r.line, len(words), mask))
+    out = []
+    for i, (a_line, a_size, a_mask) in enumerate(indexed):
+        for b_line, b_size, b_mask in indexed[i + 1:]:
+            # jaccard <= min/max, so 0.9 requires 10*min >= 9*max.
+            if 10 * min(a_size, b_size) < 9 * max(a_size, b_size):
                 continue
-            j = len(wa & wb) / len(wa | wb)
+            shared = (a_mask & b_mask).bit_count()
+            j = shared / (a_size + b_size - shared)
             if j >= 0.9:
                 out.append(
-                    f"{DECISIONS} rows {a.line} and {b.line} are near "
+                    f"{DECISIONS} rows {a_line} and {b_line} are near "
                     f"duplicates (what-column jaccard {j:.2f})\n"
                     f"    fix: if one is a stale re-paste, python3 -m "
                     f"tools.fe9.decisions dedupe --plan prints the repair; "
