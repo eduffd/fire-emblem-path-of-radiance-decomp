@@ -39,7 +39,7 @@ extern void fn_80057898(...);
 extern void fn_800578A8(...);
 extern void fn_800578F0(...);
 extern void fn_80057998(...);
-extern void fn_8005C6A0(...);
+extern int fn_8005C6A0(void *);
 extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
@@ -61,13 +61,13 @@ extern void fn_80148980(...);
 extern void fn_80152010(...);
 extern void fn_8015E848(...);
 extern void fn_80161F7C(...);
-extern void fn_80161FB8(...);
+extern int fn_80161FB8(void);
 extern void fn_80162018(...);
-extern void fn_80162054(...);
+extern void fn_80162054(void);
 extern void GetPaletteColor(...);
 extern void fn_801C18FC(...);
 extern void fn_801C1970(...);
-extern void fn_801C19E4(...);
+extern void fn_801C19E4(void *, void *);
 extern void fn_801C1A18(...);
 extern void fn_801C1AC8(...);
 extern void fn_801C1BC0(...);
@@ -80,7 +80,7 @@ extern void fn_801C2284(...);
 extern void fn_801C29E8(...);
 extern void fn_801C2A3C(...);
 extern void fn_801C2AD0(...);
-extern void fn_801C32D4(...);
+extern void fn_801C32D4(void *);
 extern void fn_801C332C(...);
 extern void fn_801C36E8(...);
 extern void fn_801C4394(void *arg0, void *arg1);
@@ -216,22 +216,12 @@ asm void fn_801C1970(...) {
     blr
 }
 
-asm void fn_801C19E4(...) {
-    nofralloc
-    lbz r0, 0x30(r3)
-    lbz r6, 0x0(r4)
-    extsb r5, r0
-    extsb r0, r6
-    cmpw r5, r0
-    beq L801C1A04
-    cmpwi r0, -0x1
-    bnelr
-    L801C1A04:
-    li r0, 0xa
-    stb r0, 0x31(r3)
-    lwz r0, 0x4(r4)
-    sth r0, 0x3a(r3)
-    blr
+void fn_801C19E4(void *arg0, void *arg1) {
+    if (*(signed char *)((char *)arg0 + 0x30) == *(signed char *)((char *)arg1)
+        || *(signed char *)((char *)arg1) == -1) {
+        *(unsigned char *)((char *)arg0 + 0x31) = 0xa;
+        *(short *)((char *)arg0 + 0x3a) = *(int *)((char *)arg1 + 4);
+    }
 }
 
 asm void fn_801C1A18(...) {
@@ -1904,31 +1894,11 @@ asm void fn_801C2AD0(...) {
     blr
 }
 
-asm void fn_801C32D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8027D030@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_8027D030@l
-    addi r3, r3, 0x402
-    bl fn_8005C6A0
-    rlwinm. r0, r3, 0, 18, 18
-    beq L801C3318
-    bl fn_80161FB8
-    cmpwi r3, 0x0
-    beq L801C3318
-    bl fn_80162054
-    mr r3, r31
-    bl ProcClearCallback
-    L801C3318:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C32D4(void *arg0) {
+    if ((fn_8005C6A0(lbl_8027D030 + 0x402) & 0x2000) != 0 && fn_80161FB8() != 0) {
+        fn_80162054();
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801C332C(...) {
