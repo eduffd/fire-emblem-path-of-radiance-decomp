@@ -27,7 +27,7 @@ extern void fn_8003F670(...);
 extern void fn_8003FCCC(...);
 extern void fn_8005AC24(...);
 extern void fn_8005BA10(...);
-extern void fn_8005C8B4(...);
+extern void fn_8005C8B4(unsigned char*);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_800A8A88(...);
@@ -949,19 +949,8 @@ asm void fn_80180F84(...) {
     blr
 }
 
-asm void fn_801812A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802789F0@ha
-    addi r3, r3, lbl_802789F0@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x116
-    bl fn_8005C8B4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801812A0(void) {
+    fn_8005C8B4(lbl_802789F0 + 0x116);
 }
 
 asm void fn_801812CC(...) {

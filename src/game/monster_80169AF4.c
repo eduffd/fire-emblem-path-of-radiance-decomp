@@ -17,7 +17,7 @@ extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void fn_80109020(...);
-extern void fn_801090C0(...);
+extern void* fn_801090C0(void*);
 extern void fn_80109180(...);
 extern void fn_80109A54(...);
 extern void fn_8013BFFC(...);
@@ -841,38 +841,18 @@ asm void fn_8016A400(...) {
     blr
 }
 
-asm void fn_8016A57C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x40(r3)
-    cmplwi r3, 0x0
-    beq L6a59c
-    bl fn_801090C0
-    bl fn_8000A420
-    L6a59c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016A57C(void* arg0) {
+    void* p = *(void**)((char*)arg0 + 0x40);
+    if (p != 0) {
+        fn_8000A420(fn_801090C0(p));
+    }
 }
 
-asm void fn_8016A5AC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x40(r3)
-    cmplwi r3, 0x0
-    beq L6a5cc
-    bl fn_801090C0
-    bl fn_8000A430
-    L6a5cc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016A5AC(void* arg0) {
+    void* p = *(void**)((char*)arg0 + 0x40);
+    if (p != 0) {
+        fn_8000A430(fn_801090C0(p));
+    }
 }
 
 asm void fn_8016A5DC(...) {

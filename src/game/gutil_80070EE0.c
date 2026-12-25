@@ -34,8 +34,8 @@ extern void fn_8008BF68(...);
 extern void fn_8008C1D8(...);
 extern void GetPaletteColor(...);
 extern void fn_8018DAD4(void);
-extern void fn_8018DB10(...);
-extern void fn_8018DBD8(...);
+extern void fn_8018DB10(void);
+extern void fn_8018DBD8(void);
 extern void fn_801A6FB4(...);
 
 extern unsigned char lbl_8026BB08[];
@@ -909,21 +909,10 @@ void fn_80071B34(void) {
     fn_8018DAD4();
 }
 
-asm void fn_80071B54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapState@ha
-    stw r0, 0x14(r1)
-    li r0, 0xf
-    addi r3, r3, BMapState@l
-    stb r0, 0x51d(r3)
-    bl fn_8018DBD8
-    bl fn_8018DB10
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80071B54(void) {
+    BMapState[0x51d] = 0xf;
+    fn_8018DBD8();
+    fn_8018DB10();
 }
 
 void MenuItemSetupRenderState(void) {

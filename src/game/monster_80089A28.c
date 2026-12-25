@@ -61,10 +61,10 @@ extern void fn_80009BC0(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetStateTransform(...);
 extern void fn_80009E44(...);
-extern void Prim2DSetTextureObject(...);
-extern void Prim2DEndStateSetup(...);
-extern void Prim2DBeginStateSetup(...);
-extern void fn_8000BD98(...);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DBeginStateSetup(void);
+extern void fn_8000BD98(void*);
 extern void DestroyProcInstances(...);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(...);
@@ -126,7 +126,7 @@ extern void fn_8008B2B0(...);
 extern void fn_8008BA50(...);
 extern void fn_8008BA80(...);
 extern void fn_8008BBF8(...);
-extern void fn_8008CD34(...);
+extern void fn_8008CD34(void);
 extern void fn_8008CD64(...);
 extern void fn_8008CE28(...);
 extern void fn_8008D510(...);
@@ -3326,20 +3326,10 @@ asm void fn_8008C1D8(...) {
     blr
 }
 
-asm void fn_8008CD34(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl Prim2DBeginStateSetup
-    li r3, 0x0
-    li r4, 0x13
-    bl Prim2DSetTextureObject
-    bl Prim2DEndStateSetup
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008CD34(void) {
+    Prim2DBeginStateSetup();
+    Prim2DSetTextureObject(0, 0x13);
+    Prim2DEndStateSetup();
 }
 
 asm void fn_8008CD64(...) {
@@ -4206,20 +4196,9 @@ asm void fn_8008D884(...) {
     blr
 }
 
-asm void fn_8008D988(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0xe3
-    bl fn_8000BD98
-    lwz r0, 0x14(r1)
-    li r3, 0x0
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8008D988(void) {
+    fn_8000BD98(lbl_8026CD60 + 0xe3);
+    return 0;
 }
 
 asm void fn_8008D9B8(...) {

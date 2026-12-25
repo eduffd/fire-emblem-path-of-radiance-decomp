@@ -1,8 +1,8 @@
 
 extern void ProcJumpToLabel(...);
-extern void FindProcInstance(...);
+extern void *FindProcInstance(void *);
 extern void fn_80016180(...);
-extern void fn_800162B8(...);
+extern void fn_800162B8(void);
 extern void fn_800163F8(...);
 extern void fn_8004B1B4(...);
 extern void fn_800BDD08(...);
@@ -18,7 +18,7 @@ extern void fn_80147FA8(...);
 extern void fn_801481CC(...);
 extern void fn_8014876C(...);
 extern void fn_801487D0(...);
-extern void fn_8014C718(...);
+extern void fn_8014C718(void*, void*);
 extern void fn_8014C798(...);
 extern void fn_8014C7C0(...);
 extern void fn_801A46BC(...);
@@ -30,21 +30,8 @@ extern unsigned char lbl_8032FF08[];
 extern unsigned char BMapState[];
 extern unsigned char BattleAnimState[];
 
-asm void fn_80028640(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80284668@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80284668@l
-    bl FindProcInstance
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80028640(void) {
+    return FindProcInstance(lbl_80284668) != 0;
 }
 
 void fn_80028674(void) {
@@ -175,20 +162,9 @@ asm void fn_800287E4(...) {
     blr
 }
 
-asm void fn_80028824(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, BMapState@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, BMapState@l
-    bl fn_8014C718
-    bl fn_800162B8
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80028824(void* arg0) {
+    fn_8014C718(BMapState, arg0);
+    fn_800162B8();
 }
 
 unsigned int fn_80028854(void) {

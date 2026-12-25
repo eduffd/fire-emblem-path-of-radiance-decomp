@@ -50,7 +50,7 @@ extern void fn_8006469C(...);
 extern void fn_80066D00(...);
 extern void fn_80067478(...);
 extern void fn_80067708(...);
-extern void fn_8006785C(...);
+extern void fn_8006785C(int, void*, void*);
 extern void fn_80067984(...);
 extern void fn_80067DA4(...);
 extern void fn_80067FDC(...);
@@ -86,7 +86,7 @@ extern void fn_800EFC2C(...);
 extern void fn_800EFEE0(...);
 extern void fn_800F047C(...);
 extern void fn_800F0C54(...);
-extern void fn_800F0F90(...);
+extern void fn_800F0F90(void*, int, int);
 extern void fn_8014C5A8(...);
 extern void fn_8014D8BC(...);
 extern void fn_80201FF0(...);
@@ -3026,37 +3026,10 @@ asm void fn_800F0B18(...) {
     blr
 }
 
-asm void fn_800F0BC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, fn_800F0C54@ha
-    lis r5, lbl_8032B2B8@ha
-    stw r0, 0x14(r1)
-    addi r4, r3, fn_800F0C54@l
-    li r3, 0x1
-    addi r5, r5, lbl_8032B2B8@l
-    bl fn_8006785C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F0BC8(void) {
+    fn_8006785C(1, (void*)fn_800F0C54, lbl_8032B2B8);
 }
 
-asm void fn_800F0BFC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8032B2B8@ha
-    stw r0, 0x14(r1)
-    mr r0, r3
-    addi r3, r5, lbl_8032B2B8@l
-    mr r5, r4
-    mr r4, r0
-    bl fn_800F0F90
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F0BFC(int arg0, int arg1) {
+    fn_800F0F90(lbl_8032B2B8, arg0, arg1);
 }
-

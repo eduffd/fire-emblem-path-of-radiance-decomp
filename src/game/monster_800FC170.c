@@ -5,7 +5,7 @@ extern void fn_8002807C(...);
 extern void fn_800283C8(...);
 extern void fn_800FC4C8(...);
 extern void fn_800FCF74(...);
-extern void fn_800FD774(...);
+extern void fn_800FD774(void*);
 extern void fn_80102EA8(...);
 extern void memset(...);
 
@@ -135,19 +135,8 @@ asm void fn_800FC2C4(...) {
     blr
 }
 
-asm void fn_800FC310(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_800FD774
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800FC310(void) {
+    fn_800FD774(*(void**)BMapMenuState);
 }
 
 asm void fn_800FC33C(...) {

@@ -8,9 +8,9 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void fn_80138908(...);
 extern void fn_80138AB8(...);
-extern void fn_80138AC0(...);
+extern float fn_80138AC0(void);
 extern void fn_8013F748(...);
-extern void fn_8013FA10(...);
+extern int fn_8013FA10(void);
 extern void fn_8013FA44(...);
 extern void *fn_8013FBC0(void *);
 extern void fn_8013FBC8(void *, void *);
@@ -457,21 +457,8 @@ asm void fn_8013F920(...) {
     blr
 }
 
-asm void fn_8013FA10(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80138AC0
-    lfs f0, lbl_8036A728(r0)
-    fmuls f0, f0, f1
-    fctiwz f0, f0
-    stfd f0, 0x8(r1)
-    lwz r3, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8013FA10(void) {
+    return fn_80138AC0() * lbl_8036A728;
 }
 
 asm void fn_8013FA44(...) {

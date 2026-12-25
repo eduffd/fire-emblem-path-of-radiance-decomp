@@ -32,7 +32,7 @@ extern void fn_8004A224(...);
 extern void fn_8004A864(...);
 extern void fn_8004AAA4(...);
 extern void fn_8005BA10(...);
-extern void fn_8006785C(...);
+extern void fn_8006785C(int, void*, void*);
 extern void fn_800A6AAC(...);
 extern void fn_800A6AE4(...);
 extern void fn_800A8400(void);
@@ -43,7 +43,7 @@ extern void fn_800AACDC(...);
 extern void fn_800C1060(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
-extern void fn_80119738(...);
+extern void fn_80119738(void*);
 extern void fn_80119768(...);
 extern void fn_8011A2FC(...);
 extern void fn_8011A4E4(...);
@@ -1631,20 +1631,8 @@ asm void fn_801196A8(...) {
     blr
 }
 
-asm void fn_80119738(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, fn_80119768@ha
-    mr r5, r3
-    stw r0, 0x14(r1)
-    addi r4, r4, fn_80119768@l
-    li r3, 0x2
-    bl fn_8006785C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80119738(void* arg0) {
+    fn_8006785C(2, (void*)fn_80119768, arg0);
 }
 
 asm void fn_80119768(...) {

@@ -33,8 +33,8 @@ extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
 extern void OperatorDelete(...);
 extern void fn_801388D4(void);
-extern void fn_80138908(...);
-extern void fn_8013893C(...);
+extern int fn_80138908(void);
+extern float fn_8013893C(void);
 extern void fn_80138AB8(...);
 extern void fn_80138AC0(...);
 extern void fn_8013F748(...);
@@ -756,24 +756,11 @@ void fn_801388D4(void) {
     fn_80059C2C(0, 0, 0x260, 0x1c0, 0);
 }
 
-asm void fn_80138908(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8013893C
-    lfs f0, lbl_8036A618(r0)
-    fmuls f0, f0, f1
-    fctiwz f0, f0
-    stfd f0, 0x8(r1)
-    lwz r3, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80138908(void) {
+    return fn_8013893C() * lbl_8036A618;
 }
 
-asm void fn_8013893C(...) {
+asm float fn_8013893C(void) {
     nofralloc
     stwu r1, -0xa0(r1)
     mflr r0

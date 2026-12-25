@@ -1,5 +1,5 @@
 
-extern void fn_80006220(...);
+extern void fn_80006220(int);
 extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void fn_800072B0(...);
@@ -16,7 +16,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetProcInstanceByIndex(...);
 extern void DrawText(...);
-extern void fn_800EB884(...);
+extern void fn_800EB884(void);
 extern unsigned char lbl_8026E470[];
 extern unsigned char lbl_802832E0[];
 extern unsigned char BMapState[];
@@ -307,19 +307,10 @@ asm void fn_800A9AFC(...) {
     blr
 }
 
-asm void fn_800A9B0C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_800EB884
-    li r3, 0x3
-    bl fn_80006220
-    lwz r0, 0x14(r1)
-    li r3, 0x5
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800A9B0C(void) {
+    fn_800EB884();
+    fn_80006220(3);
+    return 5;
 }
 
 asm void fn_800A9B38(...) {

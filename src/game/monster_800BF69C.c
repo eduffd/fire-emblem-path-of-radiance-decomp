@@ -3,13 +3,13 @@ extern void FindProcInstanceByName(...);
 extern void fn_8000BD98(...);
 extern void DestroyProcInstances(...);
 extern void ProcJumpToLabel(...);
-extern void FindProcInstance(...);
+extern void* FindProcInstance(void*);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
 extern void FindNamedEntry(...);
-extern void fn_80013B60(...);
+extern void* fn_80013B60(void*);
 extern void fn_800142D4(...);
 extern void fn_8001520C(...);
 extern void BuildPhaseForceMask(...);
@@ -32,7 +32,7 @@ extern void fn_800C03DC(...);
 extern void fn_800C273C(...);
 extern void HasSkill(...);
 extern void fn_8011D908(...);
-extern void fn_801270A4(...);
+extern void* fn_801270A4(void);
 extern void fn_80127AC4(...);
 extern void fn_801A46BC(...);
 
@@ -1227,39 +1227,16 @@ asm void fn_800C054C(...) {
     blr
 }
 
-asm void fn_800C0624(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    bl fn_80013B60
-    stw r3, 0x30(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C0624(void* arg0) {
+    *(void**)((char*)arg0 + 0x30) = fn_80013B60(0);
 }
 
-asm void GetEventProcInstance(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8028D4F8@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_8028D4F8@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne LC067c
-    bl fn_801270A4
-    LC067c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* GetEventProcInstance(void) {
+    void* p = FindProcInstance(lbl_8028D4F8);
+    if (p == 0) {
+        p = fn_801270A4();
+    }
+    return p;
 }
 
 asm void fn_800C068C(...) {
