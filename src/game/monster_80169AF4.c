@@ -8,7 +8,7 @@ extern void FindProcInstance(...);
 extern void ProcClearCallback(void *);
 extern void fn_8000C5B8(...);
 extern void ResolveMessageText(...);
-extern void fn_80023FF4(...);
+extern void fn_80023FF4(void *);
 extern void BuildMenuItems(...);
 extern void fn_8003FCCC(...);
 extern void fn_8005BA10(...);
@@ -98,32 +98,14 @@ void fn_80169BB4(void *arg0) {
     fn_8017FB80(arg0);
 }
 
-asm void fn_80169BF4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x4c(r3)
-    bl fn_8000A3F8
-    mr r3, r30
-    bl fn_8013FEC0
-    lwz r3, 0x50(r30)
-    lbz r31, 0x62(r3)
-    extsb r31, r31
-    bl fn_80023FF4
-    lwz r4, 0x50(r30)
-    mr r3, r30
-    stb r31, 0x62(r4)
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80169BF4(void *arg0) {
+    int c;
+    fn_8000A3F8(*(void **)((char *)arg0 + 0x4c));
+    fn_8013FEC0(arg0);
+    c = *(char *)(*(char **)((char *)arg0 + 0x50) + 0x62);
+    fn_80023FF4(*(void **)((char *)arg0 + 0x50));
+    *(char *)(*(char **)((char *)arg0 + 0x50) + 0x62) = c;
+    ProcClearCallback(arg0);
 }
 
 void fn_80169C54(void *arg0) {
@@ -132,32 +114,14 @@ void fn_80169C54(void *arg0) {
     fn_801C1464(arg0);
 }
 
-asm void fn_80169C94(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x4c(r3)
-    bl fn_8000A3F8
-    mr r3, r30
-    bl fn_8013FEC0
-    lwz r3, 0x50(r30)
-    lbz r31, 0x62(r3)
-    extsb r31, r31
-    bl fn_80023FF4
-    lwz r4, 0x50(r30)
-    mr r3, r30
-    stb r31, 0x62(r4)
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80169C94(void *arg0) {
+    int c;
+    fn_8000A3F8(*(void **)((char *)arg0 + 0x4c));
+    fn_8013FEC0(arg0);
+    c = *(char *)(*(char **)((char *)arg0 + 0x50) + 0x62);
+    fn_80023FF4(*(void **)((char *)arg0 + 0x50));
+    *(char *)(*(char **)((char *)arg0 + 0x50) + 0x62) = c;
+    ProcClearCallback(arg0);
 }
 
 asm void fn_80169CF4(...) {

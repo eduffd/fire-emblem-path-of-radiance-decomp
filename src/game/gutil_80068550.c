@@ -13,7 +13,7 @@ extern void GXSetChanCtrl(...);
 extern void GXSetChanMatColor(...);
 extern void GXSetCullMode(...);
 extern void GXSetNumChans(...);
-extern void GXSetNumIndStages(...);
+extern void GXSetNumIndStages(int);
 extern void GXSetNumTevStages(...);
 extern void GXSetNumTexGens(...);
 extern void GXSetTevAlphaIn(...);
@@ -21,7 +21,7 @@ extern void GXSetTevAlphaOp(...);
 extern void GXSetTevColor(...);
 extern void GXSetTevColorIn(...);
 extern void GXSetTevColorOp(...);
-extern void GXSetTevDirect(...);
+extern void GXSetTevDirect(int);
 extern void GXSetTevOp(...);
 extern void GXSetTevOrder(...);
 extern void GXSetTexCoordGen2(...);
@@ -58,7 +58,7 @@ extern char lbl_80367300;
 extern char lbl_80367301;
 extern char lbl_80367302;
 extern char lbl_80367303;
-extern char lbl_80367304;
+extern unsigned char lbl_80367304;
 extern int lbl_80369260;
 extern float lbl_80369264;
 extern double lbl_80369268;
@@ -1731,35 +1731,15 @@ void fn_80069C7C(void) {
     lbl_80367304 = 0;
 }
 
-asm void fn_80069C98(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    lbz r0, lbl_80367304(r0)
-    cmplwi r0, 0x0
-    beq L69ce4
-    lis r3, lbl_80285E88@ha
-    li r30, 0x0
-    addi r31, r3, lbl_80285E88@l
-    L69cc4:
-    lwz r3, 0x0(r31)
-    bl GXSetTevDirect
-    addi r30, r30, 0x1
-    addi r31, r31, 0x4
-    cmpwi r30, 0x8
-    blt L69cc4
-    li r3, 0x0
-    bl GXSetNumIndStages
-    L69ce4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80069C98(void) {
+    int i;
+
+    if (lbl_80367304 != 0) {
+        for (i = 0; i < 8; i++) {
+            GXSetTevDirect(*(int *)(lbl_80285E88 + i * 4));
+        }
+        GXSetNumIndStages(0);
+    }
 }
 
 asm void fn_80069CFC(...) {
