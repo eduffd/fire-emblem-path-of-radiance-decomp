@@ -1,0 +1,1 @@
+GREEN fuzz: 2500/2500 synthetic cases identical, including empty, malformed, gate and duplicate rows
