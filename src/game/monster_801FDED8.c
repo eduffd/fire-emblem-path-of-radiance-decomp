@@ -451,13 +451,8 @@ asm void fn_801FE3DC(...) {
     blr
 }
 
-asm void fn_801FE430(...) {
-    nofralloc
-    lwz r0, lbl_803682A4(r0)
-    rlwinm r0, r0, 0, 26, 26
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    blr
+int fn_801FE430(void) {
+    return !(lbl_803682A4 & 0x20);
 }
 
 asm void fn_801FE444(...) {
@@ -1190,13 +1185,9 @@ asm void fn_801FE84C(...) {
     blr
 }
 
-asm void fn_801FEF30(...) {
-    nofralloc
-    li r4, 0x0
-    li r0, 0x4
-    stb r4, 0x30(r3)
-    sth r0, 0x28(r3)
-    blr
+void fn_801FEF30(void *p) {
+    *(unsigned char *)((char *)p + 0x30) = 0;
+    *(unsigned short *)((char *)p + 0x28) = 4;
 }
 
 asm void fn_801FEF44(...) {
@@ -1208,13 +1199,9 @@ asm void fn_801FEF44(...) {
     blr
 }
 
-asm void fn_801FEF58(...) {
-    nofralloc
-    li r4, 0x2
-    li r0, 0x4
-    stb r4, 0x30(r3)
-    sth r0, 0x28(r3)
-    blr
+void fn_801FEF58(void *p) {
+    *(unsigned char *)((char *)p + 0x30) = 2;
+    *(unsigned short *)((char *)p + 0x28) = 4;
 }
 
 asm void fn_801FEF6C(...) {
@@ -1287,13 +1274,8 @@ asm void fn_801FEFF8(...) {
     blr
 }
 
-asm void fn_801FF04C(...) {
-    nofralloc
-    lwz r0, lbl_803682A4(r0)
-    rlwinm r0, r0, 0, 26, 26
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    blr
+int fn_801FF04C(void) {
+    return !(lbl_803682A4 & 0x20);
 }
 
 asm void fn_801FF060(...) {

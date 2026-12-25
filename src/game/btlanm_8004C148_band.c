@@ -1983,10 +1983,8 @@ asm void fn_8004DAFC(...) {
     blr
 }
 
-asm void fn_8004DC54(...) {
-    nofralloc
-    stb r3, lbl_803672BC(r0)
-    blr
+void fn_8004DC54(char v) {
+    lbl_803672BC = v;
 }
 
 asm void fn_8004DC5C(...) {
@@ -2186,15 +2184,11 @@ asm void fn_8004DEAC(...) {
     blr
 }
 
-asm void fn_8004DF04(...) {
-    nofralloc
-    li r3, 0x3e8
-    li r0, -0x3e8
-    sth r3, lbl_803672C4(r0)
-    sth r3, lbl_803672C6(r0)
-    sth r0, lbl_803672C8(r0)
-    sth r0, lbl_803672CA(r0)
-    blr
+void fn_8004DF04(void) {
+    lbl_803672C4 = 1000;
+    lbl_803672C6 = 1000;
+    lbl_803672C8 = -1000;
+    lbl_803672CA = -1000;
 }
 
 asm void fn_8004DF20(...) {

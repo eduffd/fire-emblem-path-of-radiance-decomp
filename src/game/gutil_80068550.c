@@ -1723,15 +1723,12 @@ asm void fn_80069810(...) {
     blr
 }
 
-asm void fn_80069C7C(...) {
-    nofralloc
-    li r0, 0x0
-    stb r0, lbl_80367300(r0)
-    stb r0, lbl_80367301(r0)
-    stb r0, lbl_80367302(r0)
-    stb r0, lbl_80367303(r0)
-    stb r0, lbl_80367304(r0)
-    blr
+void fn_80069C7C(void) {
+    lbl_80367300 = 0;
+    lbl_80367301 = 0;
+    lbl_80367302 = 0;
+    lbl_80367303 = 0;
+    lbl_80367304 = 0;
 }
 
 asm void fn_80069C98(...) {

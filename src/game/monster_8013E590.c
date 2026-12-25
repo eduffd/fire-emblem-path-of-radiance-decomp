@@ -50,14 +50,10 @@ asm void fn_8013E5BC(...) {
     blr
 }
 
-asm void fn_8013E63C(...) {
-    nofralloc
-    lha r3, 0x10(r3)
-    blr
+int fn_8013E63C(void *p) {
+    return *(short *)((char *)p + 0x10);
 }
 
-asm void fn_8013E644(...) {
-    nofralloc
-    lha r3, 0xc(r3)
-    blr
+int fn_8013E644(void *p) {
+    return *(short *)((char *)p + 0xc);
 }

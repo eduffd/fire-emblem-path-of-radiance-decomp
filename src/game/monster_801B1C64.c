@@ -997,12 +997,9 @@ asm void fn_801B26A0(...) {
     blr
 }
 
-asm void fn_801B27A0(...) {
-    nofralloc
-    lfs f0, lbl_8036B0B8(r0)
-    lwz r3, 0x40(r3)
-    stfs f0, 0x30(r3)
-    blr
+void fn_801B27A0(void *p) {
+    float v = lbl_8036B0B8;
+    *(float *)((char *)(*(void **)((char *)p + 0x40)) + 0x30) = v;
 }
 
 asm void fn_801B27B0(...) {

@@ -1068,12 +1068,9 @@ asm void fn_80170DB0(...) {
     blr
 }
 
-asm void fn_80170E08(...) {
-    nofralloc
-    lwz r3, 0x54(r3)
-    li r0, 0x1
-    stb r0, 0x4c(r3)
-    blr
+void fn_80170E08(void *p) {
+    void *q = *(void **)((char *)p + 0x54);
+    *(unsigned char *)((char *)q + 0x4c) = 1;
 }
 
 asm void fn_80170E18(...) {

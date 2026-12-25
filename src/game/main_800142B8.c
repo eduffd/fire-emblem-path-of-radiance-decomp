@@ -148,21 +148,15 @@ extern float lbl_80368C70;
 extern float lbl_80368C74;
 extern double lbl_80368C68;
 
-asm void fn_800142C0(...) {
-    nofralloc
-    lwz r0, lbl_803671A0(r0)
-    stw r0, 0x0(r3)
-    lha r0, lbl_8036719E(r0)
-    sth r0, 0x0(r4)
-    blr
+void fn_800142C0(void *p, void *q) {
+    *(int *)p = lbl_803671A0;
+    *(short *)q = lbl_8036719E;
 }
 
-asm void fn_800142D4(...) {
-    nofralloc
-    lwz r0, lbl_803671A4(r0)
-    stw r3, lbl_803671A4(r0)
-    mr r3, r0
-    blr
+int fn_800142D4(int v) {
+    int old = lbl_803671A4;
+    lbl_803671A4 = v;
+    return old;
 }
 
 asm void fn_800142E4(...) {

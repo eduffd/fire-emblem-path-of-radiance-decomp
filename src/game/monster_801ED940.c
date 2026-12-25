@@ -536,15 +536,9 @@ asm void fn_801EDDF0(...) {
     blr
 }
 
-asm void fn_801EDEC8(...) {
-    nofralloc
-    lwz r0, lbl_80367110(r0)
-    rlwinm r0, r0, 0, 29, 29
-    stw r0, 0x34(r3)
-    lwz r0, lbl_80367110(r0)
-    ori r0, r0, 0x4
-    stw r0, lbl_80367110(r0)
-    blr
+void fn_801EDEC8(void *p) {
+    *(int *)((char *)p + 0x34) = lbl_80367110 & 4;
+    lbl_80367110 |= 4;
 }
 
 asm void fn_801EDEE4(...) {

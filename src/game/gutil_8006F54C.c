@@ -1054,10 +1054,7 @@ asm void fn_800701FC(...) {
     blr
 }
 
-asm void fn_800703C4(...) {
-    nofralloc
-    li r0, 0x0
-    li r3, 0x9
-    stb r0, lbl_80366DE8(r0)
-    blr
+int fn_800703C4(void) {
+    lbl_80366DE8 = 0;
+    return 9;
 }

@@ -936,10 +936,8 @@ asm void fn_8001FB04(...) {
     blr
 }
 
-asm void fn_8001FC24(...) {
-    nofralloc
-    li r0, 0x10
-    addis r3, r3, 0x1
-    stbu r0, 0x4194(r3)
-    blr
+unsigned char *fn_8001FC24(unsigned char *p) {
+    p += 0x14194;
+    *p = 0x10;
+    return p;
 }
