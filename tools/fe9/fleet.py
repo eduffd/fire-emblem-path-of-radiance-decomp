@@ -37,6 +37,7 @@ pid and retiring a timer takes its sleep child with it.
 
 Usage: python3 -m tools.fe9.fleet <command> ...
 """
+import base64
 import json
 import os
 import re
@@ -125,6 +126,31 @@ def _nt_cim(args: list[str]) -> str:
     return (r.stdout or "").strip()
 
 
+def _nt_process_table() -> dict[int, str]:
+    """One Win32 process read: pid -> raw CommandLine.
+
+    PowerShell emits UTF-8 base64 so embedded newlines do not split one
+    command line into several output records.
+    """
+    out = _nt_cim([
+        'Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID } | '
+        'ForEach-Object { '
+        '"$($_.ProcessId)|" + [Convert]::ToBase64String('
+        '[Text.Encoding]::UTF8.GetBytes([string]$_.CommandLine)) }'])
+    table: dict[int, str] = {}
+    for line in out.splitlines():
+        pid_s, sep, encoded = line.strip().partition("|")
+        if not sep or not pid_s.isdigit():
+            continue
+        try:
+            raw = base64.b64decode(encoded).decode("utf-8", errors="replace")
+        except ValueError:
+            continue
+        if raw:
+            table[int(pid_s)] = raw
+    return table
+
+
 _STUB_EXE_NAMES = {"sh.exe", "bash.exe", "cmd.exe", "conhost.exe",
                    "OpenConsole.exe"}
 
@@ -161,13 +187,17 @@ def _nt_worker_pid(stub_pid: int, wait_s: float = 10.0) -> int | None:
     return None
 
 
-def _ps(pid: int) -> str | None:
+def _ps(pid: int, table: dict[int, str] | None = None) -> str | None:
     """The live process's ps args line, or None. The args form is load-
     bearing: Linux `ps -p` prints the process name only, so a match on
     the default line never sees a command path. A defunct line is dead:
     the process exited and only its exit status is left."""
     if os.name == "nt":
-        out = _nt_cim([f"Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -eq {int(pid)} }} | Select-Object -ExpandProperty CommandLine"])
+        if table is not None:
+            out = table.get(int(pid), "")
+        else:
+            out = _nt_cim([
+                f"Get-CimInstance Win32_Process | Where-Object {{ $_.ProcessId -eq {int(pid)} }} | Select-Object -ExpandProperty CommandLine"])
         return out.replace("\\", "/") or None
     r = subprocess.run(["ps", "-p", str(pid), "-o", "args="],
                        capture_output=True, text=True, check=False, encoding="utf-8", errors="replace")
@@ -186,6 +216,10 @@ def resolve_wt(root: Path, slot: str, override: str | None) -> Path:
                       f"    fix: pass the slot's worktree path, or register "
                       f"the slot with "
                       f"python3 -m tools.fe9.worktree new {slot}")
+    wt = root / wtmod.FLEET / slot
+    rec = wtmod._read_record(wt) if wt.exists() else None
+    if rec is not None and rec.get("name", wt.name) == slot:
+        return wt
     for row in wtmod.list_worktrees(root):
         if row["name"] == slot and row["exists"]:
             return Path(row["path"])
@@ -341,16 +375,20 @@ def arm(root: Path, slot: str, seconds: int) -> int:
     return 0
 
 
-def live_slots(root: Path) -> list[tuple[SlotRecord, str]]:
+def live_slots(root: Path,
+               table: dict[int, str] | None = None
+               ) -> list[tuple[SlotRecord, str]]:
     """Every recorded slot whose worker pid has a live ps line, with the
     line. Pure read: the record pids probed with _ps are the repo-owned
     truth, the same law verify runs on."""
+    if os.name == "nt" and table is None:
+        table = _nt_process_table()
     out = []
     for p in sorted((root / FLEET).glob("*.json")):
         rec = load_slot(root, p.stem)
         if rec is None or not rec.pid:
             continue
-        line = _ps(rec.pid)
+        line = _ps(rec.pid, table)
         if line:
             out.append((rec, line))
     return out
@@ -369,15 +407,16 @@ def _cap_refusal(root: Path, live: list[tuple[SlotRecord, str]]) -> Refusal:
         f"python3 -m tools.fe9.fleet fanout re-measures")
 
 
-def _cap_preflight(root: Path, exclude_slot: str) -> list[tuple[SlotRecord,
-                                                                 str]]:
+def _cap_preflight(root: Path, exclude_slot: str,
+                   table: dict[int, str] | None = None
+                   ) -> list[tuple[SlotRecord, str]]:
     """The fan-out check lives inside launch (dispatch inherits it), not
     in a command the coordinator must remember: the whole /tmp era failed
     as checks the operator had to run. Counts live recorded slots; the
     in-process subagent half of the cap stays prose (the FORBIDDEN brief
     line) because no repo tool can see it - the refusal says so via the
     fanout floor note, never by pretending."""
-    live = [pair for pair in live_slots(root)
+    live = [pair for pair in live_slots(root, table)
             if pair[0].slot != exclude_slot]
     try:
         cap = DispatchPolicy.load(root).cap
@@ -406,7 +445,8 @@ def fanout(root: Path) -> int:
     except PolicyError as e:
         print(f"fanout: {e}", file=sys.stderr)
         return 2
-    live = live_slots(root)
+    table = _nt_process_table() if os.name == "nt" else None
+    live = live_slots(root, table)
     for rec, line in live:
         print(f"{rec.slot}  worker pid {rec.pid}: live  [{line}]")
     recorded = {rec.pid for rec, _ in live}
@@ -416,7 +456,7 @@ def fanout(root: Path) -> int:
             continue
         print(f"{rec.slot}  worker pid {rec.pid}: "
               f"{'DEAD' if rec.pid else 'none recorded'}")
-    unrec = _unrecorded_claude(recorded)
+    unrec = _unrecorded_claude(recorded, table)
     # At cap is already the state where launch would refuse (>=, the same
     # boundary _cap_preflight enforces), so the readout signals it too.
     full = len(live) >= cap
@@ -432,24 +472,25 @@ def fanout(root: Path) -> int:
     return 0
 
 
-def _ps_list_raw() -> str:
-    if os.name == "nt":
-        out = _nt_cim(["Get-CimInstance Win32_Process | ForEach-Object { \"$($_.ProcessId) $($_.CommandLine)\" }"])
-        return out
-    r = subprocess.run(["ps", "-axo", "pid=,args="], capture_output=True,
-                       text=True, check=False, encoding="utf-8", errors="replace")
-    return r.stdout
-
-
-def _unrecorded_claude(recorded: set[int]) -> list[tuple[int, str]]:
+def _unrecorded_claude(recorded: set[int],
+                       table: dict[int, str] | None = None
+                       ) -> list[tuple[int, str]]:
     """Live claude processes no slot record claims. Advisory input only:
     the coordinator's own chats are in here by design (see fanout)."""
+    if table is None:
+        if os.name == "nt":
+            table = _nt_process_table()
+        else:
+            r = subprocess.run(["ps", "-axo", "pid=,args="],
+                               capture_output=True, text=True, check=False,
+                               encoding="utf-8", errors="replace")
+            table = {}
+            for line in r.stdout.splitlines():
+                pid_s, _, args = line.strip().partition(" ")
+                if pid_s.isdigit():
+                    table[int(pid_s)] = args
     out = []
-    for line in _ps_list_raw().splitlines():
-        pid_s, _, args = line.strip().partition(" ")
-        if not pid_s.isdigit():
-            continue
-        pid = int(pid_s)
+    for pid, args in table.items():
         if pid in recorded or pid == os.getpid():
             continue
         toks = args.split()
@@ -479,8 +520,9 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
             f"landed in the wrong tree)\n"
             f"    fix: python3 -m tools.fe9.worktree new {slot}, then "
             f"re-dispatch (or pass --wt <worktree dir>)")
+    table = _nt_process_table() if os.name == "nt" else None
     rec = load_slot(root, slot)
-    if rec and rec.pid and _ps(rec.pid):
+    if rec and rec.pid and _ps(rec.pid, table):
         raise Refusal(
             f"launch refused: slot {slot} already holds live worker pid "
             f"{rec.pid} (.audit/decomp-fleet-2026-10-22.tsv row 18: two "
@@ -489,7 +531,7 @@ def launch(root: Path, slot: str, cmd: list[str], wt: str | None = None,
             f"    fix: python3 -m tools.fe9.fleet verify   (see who is "
             f"live), then retire the stale one: python3 -m tools.fe9.fleet "
             f"kill {slot} --reason duplicate")
-    _cap_preflight(root, slot)
+    _cap_preflight(root, slot, table)
     r = git(worktree, "rev-parse", "HEAD")
     out = (r.stdout + r.stderr).strip()
     if r.returncode != 0:
@@ -737,6 +779,7 @@ def verify(root: Path) -> int:
         print("verify: no slot records under .fleet/")
         return 0
     print("pickup law: ps probe first, never assume a wave ended clean")
+    table = _nt_process_table() if os.name == "nt" else None
     warns = 0
     for p in paths:
         rec = load_slot(root, p.stem)
@@ -744,8 +787,8 @@ def verify(root: Path) -> int:
             continue
         size = (os.path.getsize(rec.log)
                 if rec.log and os.path.exists(rec.log) else 0)
-        line = _ps(rec.pid) if rec.pid else None
-        tline = _ps(rec.timer_pid) if rec.timer_pid else None
+        line = _ps(rec.pid, table) if rec.pid else None
+        tline = _ps(rec.timer_pid, table) if rec.timer_pid else None
         print(f"{rec.slot}  worker pid {rec.pid}: "
               f"{'live' if line else 'DEAD'}"
               + (f"  [{line}]" if line else ""))
