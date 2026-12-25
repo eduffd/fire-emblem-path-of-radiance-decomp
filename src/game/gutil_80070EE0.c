@@ -10,14 +10,14 @@ extern void Prim2DSetZ(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetAlphaScale(...);
-extern void Prim2DAddStateDepth(...);
+extern void Prim2DAddStateDepth(float);
 extern void fn_80009C20(...);
 extern void Prim2DSetStateTransform(...);
 extern void fn_80009EB0(...);
 extern void Prim2DLoadTexture(...);
-extern void Prim2DSetTextureObject(...);
-extern void Prim2DEndStateSetup(...);
-extern void Prim2DBeginStateSetup(...);
+extern void Prim2DSetTextureObject(int, int);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DBeginStateSetup(void);
 extern void GetProcInstanceByIndex(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
@@ -926,22 +926,11 @@ asm void fn_80071B54(...) {
     blr
 }
 
-asm void MenuItemSetupRenderState(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl Prim2DBeginStateSetup
-    lfs f1, lbl_80369300(r0)
-    bl Prim2DAddStateDepth
-    li r3, 0x0
-    li r4, 0x13
-    bl Prim2DSetTextureObject
-    bl Prim2DEndStateSetup
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void MenuItemSetupRenderState(void) {
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_80369300);
+    Prim2DSetTextureObject(0, 0x13);
+    Prim2DEndStateSetup();
 }
 
 asm void fn_80071BC0(...) {

@@ -1,9 +1,9 @@
 
 extern void ForEachProcInstanceByDescriptor(...);
-extern void ProcJumpToLabel(...);
-extern void FindProcInstance(...);
+extern void ProcJumpToLabel(void *, int);
+extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
-extern void DestroyProcInstance(...);
+extern void DestroyProcInstance(void *);
 extern void CreateProcInstance(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
@@ -12,7 +12,7 @@ extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
 extern void fn_8009822C(...);
 extern void StartSoundEffect(...);
-extern void fn_8017E1B8(...);
+extern void fn_8017E1B8(void *arg0, void *arg1);
 extern void fn_8017E5B0(...);
 extern unsigned char lbl_802788B8[];
 extern unsigned char lbl_80295538[];
@@ -116,21 +116,8 @@ asm void fn_8017DF54(...) {
     blr
 }
 
-asm void fn_8017E08C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80295580@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80295580@l
-    bl FindProcInstance
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8017E08C(void) {
+    return FindProcInstance(lbl_80295580) != 0;
 }
 
 asm void fn_8017E0C0(...) {
@@ -202,20 +189,10 @@ asm void fn_8017E0C0(...) {
     blr
 }
 
-asm void fn_8017E1B8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, 0x30(r3)
-    cmplw r0, r4
-    bne L7E1D4
-    bl DestroyProcInstance
-    L7E1D4:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017E1B8(void *arg0, void *arg1) {
+    if (*(void **)((char *)arg0 + 0x30) == arg1) {
+        DestroyProcInstance(arg0);
+    }
 }
 
 asm void fn_8017E1E4(...) {
@@ -312,40 +289,15 @@ asm void fn_8017E2BC(...) {
     blr
 }
 
-asm void fn_8017E328(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80295550@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80295550@l
-    bl FindProcInstance
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8017E328(void) {
+    return FindProcInstance(lbl_80295550) != 0;
 }
 
-asm void fn_8017E35C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80295550@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80295550@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq L7E384
-    li r4, 0x0
-    bl ProcJumpToLabel
-    L7E384:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017E35C(void) {
+    void *p = FindProcInstance(lbl_80295550);
+    if (p != 0) {
+        ProcJumpToLabel(p, 0);
+    }
 }
 
 asm void fn_8017E394(...) {

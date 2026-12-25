@@ -42,20 +42,14 @@ asm void fn_8011CB6C(...) {
     blr
 }
 
-asm void fn_8011CC04(...) {
-    nofralloc
-    li r0, 0x1
-    stb r0, 0xf0(r3)
-    lwz r0, 0xb0(r3)
-    lwz r4, 0xf8(r3)
-    cmpw r0, r4
-    ble L1CC20
-    mr r0, r4
-    L1CC20:
-    slwi r4, r0, 4
-    lwz r5, 0xc8(r3)
-    addi r0, r4, 0x2
-    add r0, r5, r0
-    stw r0, 0x64(r3)
-    blr
+void fn_8011CC04(void *obj) {
+    int a;
+    int b;
+
+    *(unsigned char *)((char *)obj + 0xf0) = 1;
+    a = *(int *)((char *)obj + 0xb0);
+    b = *(int *)((char *)obj + 0xf8);
+    if (a > b)
+        a = b;
+    *(int *)((char *)obj + 0x64) = *(int *)((char *)obj + 0xc8) + (a << 4) + 2;
 }

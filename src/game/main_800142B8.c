@@ -48,7 +48,7 @@ extern void fn_80008B94(...);
 extern void fn_8000A280(...);
 extern void fn_8000A284(...);
 extern void fn_8000A2A8(...);
-extern void fn_8000A440(...);
+extern void fn_8000A440(int, void *);
 extern void fn_8000A860(...);
 extern void ProcJumpToLabel(...);
 extern void fn_8000C194(...);
@@ -58,7 +58,7 @@ extern void fn_8000CF4C(...);
 extern void FindNamedEntry(...);
 extern void fn_8000D5C8(...);
 extern void fn_80010FF0(...);
-extern void fn_800142E4(...);
+extern void fn_800142E4(void);
 extern void fn_80014790(...);
 extern void fn_80014EA8(...);
 extern void fn_80025970(...);
@@ -159,19 +159,8 @@ int fn_800142D4(int v) {
     return old;
 }
 
-asm void fn_800142E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80284098@ha
-    li r3, 0x1
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_80284098@l
-    bl fn_8000A440
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800142E4(void) {
+    fn_8000A440(1, lbl_80284098);
 }
 
 asm void fn_80014310(...) {

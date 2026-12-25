@@ -25,13 +25,13 @@ extern void DrawText(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_800152F8(...);
-extern void fn_8002D548(...);
-extern void fn_8003F670(...);
+extern void fn_8002D548(void);
+extern void fn_8003F670(void *);
 extern void fn_8003FCCC(...);
 extern void fn_8004BD1C(...);
 extern void fn_8004DDB8(...);
 extern void fn_800506E0(...);
-extern void fn_80059C2C(...);
+extern void fn_80059C2C(void *, void *, int, int, int);
 extern void fn_8005F780(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
@@ -48,7 +48,7 @@ extern void fn_8006EEFC(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A00(...);
 extern void fn_800A8A88(...);
-extern void fn_800C08AC(...);
+extern void fn_800C08AC(char *, void *);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_80108FA8(...);
@@ -58,12 +58,12 @@ extern void fn_80109448(...);
 extern void fn_801099A0(...);
 extern void fn_80109C1C(...);
 extern void fn_80109C80(...);
-extern void fn_8014D2B0(...);
+extern void fn_8014D2B0(void *, unsigned char);
 extern void fn_8014DBE0(...);
 extern void fn_8014DC04(...);
 extern void fn_801F8D38(...);
-extern void fn_801F9464(...);
-extern void fn_801F9D50(...);
+extern void fn_801F9464(void);
+extern void *fn_801F9D50(void *);
 extern void fn_801FA8B4(...);
 extern void fn_801FAA9C(...);
 extern void fn_801FB048(...);
@@ -136,36 +136,13 @@ extern float lbl_8036BAAC;
 extern float lbl_8036BAB0;
 
 
-asm void fn_801F894C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80281028@ha
-    addi r5, r4, lbl_80281028@l
-    stw r0, 0x14(r1)
-    mr r4, r3
-    addi r3, r5, 0x24d
-    bl fn_800C08AC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F894C(void *arg0) {
+    fn_800C08AC((char *)lbl_80281028 + 0x24d, arg0);
 }
 
-asm void fn_801F897C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapState@ha
-    li r4, 0x1f
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapState@l
-    bl fn_8014D2B0
-    bl fn_8002D548
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F897C(void) {
+    fn_8014D2B0(BMapState, 0x1f);
+    fn_8002D548();
 }
 
 asm void fn_801F89AC(...) {
@@ -905,21 +882,8 @@ asm void fn_801F8E30(...) {
     blr
 }
 
-asm void fn_801F9464(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    li r5, 0x260
-    li r6, 0x1c0
-    li r7, 0x0
-    bl fn_80059C2C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F9464(void) {
+    fn_80059C2C(0, 0, 0x260, 0x1c0, 0);
 }
 
 asm void fn_801F9498(...) {
@@ -1515,24 +1479,12 @@ asm void fn_801F9CE0(...) {
     blr
 }
 
-asm void fn_801F9D1C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r3, r4
-    bl fn_801F9D50
-    stw r31, 0x48(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F9D1C(void *arg0, void *arg1) {
+    void *p = fn_801F9D50(arg1);
+    *(void **)((char *)p + 0x48) = arg0;
 }
 
-asm void fn_801F9D50(...) {
+asm void* fn_801F9D50(void *) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -2070,20 +2022,11 @@ asm void fn_801FA4B8(...) {
     blr
 }
 
-asm void fn_801FA508(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x30(r3)
-    cmplwi r3, 0x0
-    beq L801FA524
-    bl fn_8003F670
-    L801FA524:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FA508(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x30);
+    if (p != 0) {
+        fn_8003F670(p);
+    }
 }
 
 asm void fn_801FA534(...) {

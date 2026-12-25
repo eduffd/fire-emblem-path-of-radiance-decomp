@@ -1,7 +1,7 @@
 
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void fn_8003BE50(...);
+extern void fn_8003BE50(void *);
 extern void fn_8003C15C(...);
 extern void fn_80091D74(...);
 extern void HasSkill(...);
@@ -20,19 +20,8 @@ extern int lbl_80367110;
 extern int lbl_80367240;
 extern unsigned short lbl_80367A58;
 
-asm void fn_80193E5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x4(r3)
-    bl fn_8003BE50
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80193E5C(void) {
+    fn_8003BE50(*(void **)(BMapMenuState + 4));
 }
 
 asm void fn_80193E88(...) {

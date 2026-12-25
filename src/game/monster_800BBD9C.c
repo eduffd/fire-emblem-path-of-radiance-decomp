@@ -1,120 +1,59 @@
 
-extern void fn_80016A9C(...);
-extern void fn_80019DD0(...);
+extern void* fn_80016A9C(void*);
+extern void* fn_80019DD0(void*);
 extern void fn_80019E04(...);
-extern void fn_8001CA2C(...);
-extern void fn_8001D580(...);
-extern void fn_8001D780(...);
+extern int fn_8001CA2C(void*);
+extern void fn_8001D580(void*);
+extern void fn_8001D780(void*, void*);
 extern void GetItemSlot(...);
-extern void GetItemSlotByIndex(...);
+extern void* GetItemSlotByIndex(void*, int);
 extern void fn_80037CCC(...);
-extern void fn_80037E00(...);
-extern void fn_8003C56C(...);
-extern void fn_8003C5AC(...);
-extern void fn_8003C5EC(...);
-extern void fn_8003C634(...);
-extern void fn_8003D5FC(...);
-extern void fn_8003D60C(...);
-extern void fn_80050268(...);
+extern signed char fn_80037E00(void*);
+extern void fn_8003C56C(void*, void*);
+extern void fn_8003C5AC(void*, void*);
+extern void fn_8003C5EC(void*, void*);
+extern void fn_8003C634(void*, void*);
+extern void fn_8003D5FC(void*, unsigned char);
+extern void fn_8003D60C(void*, int);
+extern void fn_80050268(void*);
 extern void fn_80092F38(...);
-extern void fn_80092F9C(...);
+extern int fn_80092F9C(void*);
 extern void fn_80093010(...);
 extern void fn_800939FC(...);
-extern void fn_800947E0(...);
-extern void fn_800949A4(...);
-extern void fn_80094A54(...);
-extern void fn_80094CDC(...);
-extern void fn_800C35C4(...);
-extern void HasSkill(...);
-extern void fn_80105CEC(...);
+extern void fn_800947E0(void*);
+extern void fn_800949A4(void*, signed char);
+extern void fn_80094A54(void*, void*);
+extern void fn_80094CDC(void*, int);
+extern void fn_800C35C4(void*, void*);
+extern int HasSkill(void*, int);
+extern void fn_80105CEC(char*, int);
 extern void fn_80105DAC(...);
-extern void fn_8014D8DC(...);
-extern void fn_80184C7C(...);
+extern int fn_8014D8DC(void*);
+extern void fn_80184C7C(void*, int, int, int);
 
 extern unsigned char UnitTable[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char BMapState[];
 
-asm void fn_800BBD9C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    beq LBbdcc
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r5
-    b LBbdd0
-    LBbdcc:
-    li r31, 0x0
-    LBbdd0:
-    cmplwi r31, 0x0
-    beq LBbde4
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne LBbdec
-    LBbde4:
-    li r3, 0x0
-    b LBbe08
-    LBbdec:
-    mr r3, r4
-    bl fn_80019DD0
-    mr r4, r3
-    addi r3, r31, 0x1bc
-    lbz r4, 0x18(r4)
-    bl fn_80105CEC
-    li r3, 0x1
-    LBbe08:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BBD9C(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* q;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    q = fn_80019DD0(arg1);
+    fn_80105CEC((char*)p + 0x1bc, *(unsigned char*)((char*)q + 0x18));
+    return 1;
 }
 
-asm void fn_800BBE1C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    beq LBbe4c
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r5
-    b LBbe50
-    LBbe4c:
-    li r31, 0x0
-    LBbe50:
-    cmplwi r31, 0x0
-    beq LBbe64
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne LBbe6c
-    LBbe64:
-    li r3, 0x0
-    b LBbe88
-    LBbe6c:
-    mr r3, r4
-    bl fn_80019DD0
-    mr r4, r3
-    addi r3, r31, 0x1bc
-    lbz r4, 0x18(r4)
-    bl HasSkill
-    clrlwi r3, r3, 24
-    LBbe88:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_800BBE1C(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* q;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    q = fn_80019DD0(arg1);
+    return HasSkill((char*)p + 0x1bc, *(unsigned char*)((char*)q + 0x18));
 }
 
 asm void fn_800BBE9C(...) {
@@ -152,170 +91,53 @@ asm void fn_800BBE9C(...) {
     blr
 }
 
-asm void fn_800BBF04(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    beq LBbf3c
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r4
-    b LBbf40
-    LBbf3c:
-    li r31, 0x0
-    LBbf40:
-    cmplwi r31, 0x0
-    beq LBbf54
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne LBbf5c
-    LBbf54:
-    li r3, 0x0
-    b LBbfb8
-    LBbf5c:
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    bl fn_8014D8DC
-    clrlwi. r0, r3, 24
-    bne LBbf78
-    li r3, 0x0
-    b LBbfb8
-    LBbf78:
-    mr r3, r31
-    mr r4, r30
-    bl GetItemSlotByIndex
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne LBbf98
-    li r3, 0x0
-    b LBbfb8
-    LBbf98:
-    lis r5, lbl_803200AC@ha
-    mr r4, r3
-    addi r3, r5, lbl_803200AC@l
-    bl fn_800C35C4
-    mr r3, r31
-    extsb r4, r30
-    bl fn_800949A4
-    li r3, 0x1
-    LBbfb8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BBF04(unsigned char arg0, int arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* q;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    if ((unsigned char)fn_8014D8DC(BMapState) == 0) {
+        return 0;
+    }
+    q = GetItemSlotByIndex(p, arg1);
+    if (*(unsigned int*)q == 0) {
+        return 0;
+    }
+    fn_800C35C4(lbl_803200AC, q);
+    fn_800949A4(p, (signed char)arg1);
+    return 1;
 }
 
-asm void fn_800BBFD0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    beq LBc00c
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r30, r0, r4
-    b LBc010
-    LBc00c:
-    li r30, 0x0
-    LBc010:
-    cmplwi r30, 0x0
-    beq LBc024
-    lwz r0, 0x188(r30)
-    cmplwi r0, 0x0
-    bne LBc02c
-    LBc024:
-    li r3, 0x0
-    b LBc084
-    LBc02c:
-    lis r3, lbl_803200AC@ha
-    li r28, 0x0
-    addi r31, r3, lbl_803200AC@l
-    LBc038:
-    mr r3, r30
-    mr r4, r28
-    bl GetItemSlotByIndex
-    mr. r29, r3
-    beq LBc06c
-    lwz r0, 0x0(r29)
-    cmplwi r0, 0x0
-    beq LBc06c
-    mr r3, r31
-    mr r4, r29
-    bl fn_800C35C4
-    mr r3, r29
-    bl fn_8001D580
-    LBc06c:
-    addi r28, r28, 0x1
-    cmpwi r28, 0x8
-    blt LBc038
-    mr r3, r30
-    bl fn_800947E0
-    li r3, 0x1
-    LBc084:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BBFD0(unsigned char arg0) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* q;
+    int i;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    for (i = 0; i < 8; i++) {
+        q = GetItemSlotByIndex(p, i);
+        if (q != 0 && *(unsigned int*)q != 0) {
+            fn_800C35C4(lbl_803200AC, q);
+            fn_8001D580(q);
+        }
+    }
+    fn_800947E0(p);
+    return 1;
 }
 
-asm void fn_800BC0A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc0d0
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc0d4
-    LBc0d0:
-    li r3, 0x0
-    LBc0d4:
-    cmplwi r3, 0x0
-    beq LBc0e8
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc0f0
-    LBc0e8:
-    li r3, 0x0
-    b LBc10c
-    LBc0f0:
-    bl GetItemSlotByIndex
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne LBc108
-    li r3, 0x0
-    b LBc10c
-    LBc108:
-    bl fn_8001CA2C
-    LBc10c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC0A4(unsigned char arg0, int arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* q;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    q = GetItemSlotByIndex(p, arg1);
+    if (*(unsigned int*)q == 0) {
+        return 0;
+    }
+    return fn_8001CA2C(q);
 }
 
 asm void fn_800BC11C(...) {
@@ -544,89 +366,24 @@ asm void fn_800BC380(...) {
     blr
 }
 
-asm void fn_800BC3F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc420
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r4
-    b LBc424
-    LBc420:
-    li r3, 0x0
-    LBc424:
-    cmplwi r3, 0x0
-    beq LBc438
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc440
-    LBc438:
-    li r3, 0x0
-    b LBc448
-    LBc440:
-    bl fn_80037E00
-    extsb r3, r3
-    LBc448:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC3F4(unsigned char arg0) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    return fn_80037E00(p);
 }
 
-asm void fn_800BC458(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    beq LBc490
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r4
-    b LBc494
-    LBc490:
-    li r31, 0x0
-    LBc494:
-    cmplwi r31, 0x0
-    beq LBc4a8
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne LBc4b0
-    LBc4a8:
-    li r3, 0x0
-    b LBc4e4
-    LBc4b0:
-    mr r3, r31
-    mr r4, r30
-    bl fn_80094CDC
-    cmpwi r30, 0x0
-    blt LBc4e0
-    cmpwi r30, 0x3
-    bgt LBc4e0
-    mr r3, r31
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    LBc4e0:
-    li r3, 0x1
-    LBc4e4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC458(unsigned char arg0, int arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_80094CDC(p, arg1);
+    if (arg1 >= 0 && arg1 <= 3) {
+        fn_80184C7C(p, 0, 4, 0);
+    }
+    return 1;
 }
 
 asm void fn_800BC4FC(...) {
@@ -755,146 +512,41 @@ asm void fn_800BC5FC(...) {
     blr
 }
 
-asm void fn_800BC684(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc6b0
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r4
-    b LBc6b4
-    LBc6b0:
-    li r3, 0x0
-    LBc6b4:
-    cmplwi r3, 0x0
-    beq LBc6c8
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc6d0
-    LBc6c8:
-    li r3, 0x0
-    b LBc6d8
-    LBc6d0:
-    bl fn_80092F9C
-    clrlwi r3, r3, 24
-    LBc6d8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_800BC684(unsigned char arg0) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    return fn_80092F9C(p);
 }
 
-asm void fn_800BC6E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r5
-    beq LBc71c
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc720
-    LBc71c:
-    li r3, 0x0
-    LBc720:
-    cmplwi r3, 0x0
-    beq LBc734
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc73c
-    LBc734:
-    li r3, 0x0
-    b LBc74c
-    LBc73c:
-    bl GetItemSlotByIndex
-    mr r4, r31
-    bl fn_8001D780
-    li r3, 0x1
-    LBc74c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC6E8(unsigned char arg0, int arg1, void* arg2) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* q;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    q = GetItemSlotByIndex(p, arg1);
+    fn_8001D780(q, arg2);
+    return 1;
 }
 
-asm void fn_800BC760(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc78c
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc790
-    LBc78c:
-    li r3, 0x0
-    LBc790:
-    cmplwi r3, 0x0
-    beq LBc7a4
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc7ac
-    LBc7a4:
-    li r3, 0x0
-    b LBc7b8
-    LBc7ac:
-    extsb r4, r4
-    bl fn_800949A4
-    li r3, 0x1
-    LBc7b8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC760(unsigned char arg0, int arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_800949A4(p, (signed char)arg1);
+    return 1;
 }
 
-asm void fn_800BC7C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc7f4
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc7f8
-    LBc7f4:
-    li r3, 0x0
-    LBc7f8:
-    cmplwi r3, 0x0
-    beq LBc80c
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc814
-    LBc80c:
-    li r3, 0x0
-    b LBc81c
-    LBc814:
-    bl fn_80094A54
-    li r3, 0x1
-    LBc81c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC7C8(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_80094A54(p, arg1);
+    return 1;
 }
 
 asm void fn_800BC82C(...) {
@@ -937,189 +589,53 @@ asm void fn_800BC82C(...) {
     blr
 }
 
-asm void fn_800BC8A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc8d4
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc8d8
-    LBc8d4:
-    li r3, 0x0
-    LBc8d8:
-    cmplwi r3, 0x0
-    beq LBc8ec
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc8f4
-    LBc8ec:
-    li r3, 0x0
-    b LBc8fc
-    LBc8f4:
-    bl fn_8003C56C
-    li r3, 0x1
-    LBc8fc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC8A8(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_8003C56C(p, arg1);
+    return 1;
 }
 
-asm void fn_800BC90C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc938
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc93c
-    LBc938:
-    li r3, 0x0
-    LBc93c:
-    cmplwi r3, 0x0
-    beq LBc950
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc958
-    LBc950:
-    li r3, 0x0
-    b LBc960
-    LBc958:
-    bl fn_8003C5AC
-    li r3, 0x1
-    LBc960:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC90C(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_8003C5AC(p, arg1);
+    return 1;
 }
 
-asm void fn_800BC970(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBc99c
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBc9a0
-    LBc99c:
-    li r3, 0x0
-    LBc9a0:
-    cmplwi r3, 0x0
-    beq LBc9b4
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBc9bc
-    LBc9b4:
-    li r3, 0x0
-    b LBc9c4
-    LBc9bc:
-    bl fn_8003C5EC
-    li r3, 0x1
-    LBc9c4:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC970(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_8003C5EC(p, arg1);
+    return 1;
 }
 
-asm void fn_800BC9D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq LBca00
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r5
-    b LBca04
-    LBca00:
-    li r3, 0x0
-    LBca04:
-    cmplwi r3, 0x0
-    beq LBca18
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne LBca20
-    LBca18:
-    li r3, 0x0
-    b LBca28
-    LBca20:
-    bl fn_8003C634
-    li r3, 0x1
-    LBca28:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BC9D4(unsigned char arg0, void* arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    fn_8003C634(p, arg1);
+    return 1;
 }
 
-asm void fn_800BCA38(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    beq LBca70
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r4
-    b LBca74
-    LBca70:
-    li r31, 0x0
-    LBca74:
-    cmplwi r31, 0x0
-    beq LBca88
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne LBca90
-    LBca88:
-    li r3, 0x0
-    b LBcac4
-    LBca90:
-    mr r3, r30
-    bl fn_80016A9C
-    cmplwi r3, 0x0
-    beq LBcaac
-    lbz r4, 0x199(r3)
-    mr r3, r31
-    bl fn_8003D5FC
-    LBcaac:
-    mr r3, r31
-    mr r4, r30
-    bl fn_8003D60C
-    mr r3, r31
-    bl fn_80050268
-    li r3, 0x1
-    LBcac4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BCA38(unsigned char arg0, int arg1) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    void* r;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    r = fn_80016A9C((void*)arg1);
+    if (r != 0) {
+        fn_8003D5FC(p, *(unsigned char*)((char*)r + 0x199));
+    }
+    fn_8003D60C(p, arg1);
+    fn_80050268(p);
+    return 1;
 }

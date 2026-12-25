@@ -51,14 +51,14 @@ extern void fn_8004C80C(...);
 extern void fn_8004CACC(...);
 extern void fn_8004D688(...);
 extern void fn_8004DAFC(...);
-extern void fn_8004DC8C(...);
+extern void fn_8004DC8C(void);
 extern void fn_8004DEAC(...);
 extern void fn_8004EB14(...);
 extern void fn_80051564(...);
 extern void fn_80055D94(...);
 extern void fn_8005956C(...);
 extern void GXCopyFrameToTex(...);
-extern void fn_80059C2C(...);
+extern void fn_80059C2C(void *, void *, int, int, int);
 extern void fn_80059EB8(...);
 extern void LinearInterpolate(...);
 extern void GXProjectPoint(...);
@@ -71,7 +71,7 @@ extern void fn_80060F70(...);
 extern void fn_800616A0(...);
 extern void fn_80066D00(...);
 extern void fn_80067440(...);
-extern void fn_80067708(...);
+extern void fn_80067708(int, int, void *, int);
 extern void fn_80067984(...);
 extern void fn_80067EDC(...);
 extern void fn_80067FDC(...);
@@ -1987,23 +1987,11 @@ void fn_8004DC54(char v) {
     lbl_803672BC = v;
 }
 
-asm void fn_8004DC5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, fn_8004DC8C@ha
-    li r4, 0x1
-    stw r0, 0x14(r1)
-    addi r5, r5, fn_8004DC8C@l
-    li r6, 0x0
-    bl fn_80067708
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8004DC5C(int arg0) {
+    fn_80067708(arg0, 1, fn_8004DC8C, 0);
 }
 
-asm void fn_8004DC8C(...) {
+asm void fn_8004DC8C(void) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -2141,21 +2129,8 @@ asm void fn_8004DDB8(...) {
     blr
 }
 
-asm void fn_8004DE78(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    li r5, 0x260
-    li r6, 0x1c0
-    li r7, 0x0
-    bl fn_80059C2C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8004DE78(void) {
+    fn_80059C2C(0, 0, 0x260, 0x1c0, 0);
 }
 
 asm void fn_8004DEAC(...) {

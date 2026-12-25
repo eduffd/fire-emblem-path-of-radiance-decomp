@@ -2,7 +2,7 @@
 extern void ForEachProcInstanceByDescriptor(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void DestroyProcInstance(...);
+extern void DestroyProcInstance(void *);
 extern void fn_8000CA64(...);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
@@ -26,7 +26,7 @@ extern void fn_800C45B8(...);
 extern void HasSkill(...);
 extern void fn_80147578(...);
 extern void fn_80185060(void *a, void *b);
-extern void DestroyMatchingProcInstance(...);
+extern void DestroyMatchingProcInstance(void *arg0, void *arg1);
 extern void fn_8018851C(...);
 
 extern char jumptable_80295E50[];
@@ -1249,21 +1249,10 @@ void fn_80185060(void *a, void *b) {
     *(void **)((char *)b + 0x34) = a;
 }
 
-asm void DestroyMatchingProcInstance(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r5, 0x30(r3)
-    lwz r0, 0x30(r4)
-    cmplw r5, r0
-    bne L85098
-    bl DestroyProcInstance
-    L85098:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void DestroyMatchingProcInstance(void *arg0, void *arg1) {
+    if (*(void **)((char *)arg0 + 0x30) == *(void **)((char *)arg1 + 0x30)) {
+        DestroyProcInstance(arg0);
+    }
 }
 
 asm void fn_801850A8(...) {

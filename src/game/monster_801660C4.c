@@ -23,7 +23,7 @@ extern void CreateProcInstance(...);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
-extern void fn_80013D4C(...);
+extern void fn_80013D4C(void);
 extern void fn_80013E24(...);
 extern void fn_80019F04(...);
 extern void GetItemFlags(...);
@@ -36,7 +36,7 @@ extern void fn_8001DDB4(...);
 extern void fn_8001DDBC(...);
 extern void fn_8001E5D0(...);
 extern void fn_8001ED1C(...);
-extern void fn_8003F670(...);
+extern void fn_8003F670(void *);
 extern void fn_8003FCCC(...);
 extern void fn_8005C4C4(...);
 extern void fn_8005C8B4(...);
@@ -89,7 +89,7 @@ extern unsigned char lbl_80293D40[];
 extern unsigned char BMapState[];
 extern unsigned char HelpWindowState[];
 extern int lbl_80367240;
-extern int lbl_803680E8;
+extern void *lbl_803680E8;
 extern int lbl_80368DC4;
 extern float lbl_8036A8D8;
 extern double lbl_8036A8E0;
@@ -247,21 +247,11 @@ def:
     return 0;
 }
 
-asm void fn_80166228(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, lbl_803680E8(r0)
-    cmplwi r3, 0x0
-    beq L80166244
-    bl fn_8003F670
-    L80166244:
-    bl fn_80013D4C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80166228(void) {
+    if (lbl_803680E8 != 0) {
+        fn_8003F670(lbl_803680E8);
+    }
+    fn_80013D4C();
 }
 
 asm void fn_80166258(...) {

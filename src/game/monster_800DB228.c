@@ -1,17 +1,24 @@
 
 extern void MeasureTextWidth(...);
-extern void FindTableRecord(...);
+extern void FindTableRecord(char *, void *, char *);
 extern void GetStringData(...);
-extern void SetString(...);
-extern void DestroyString(...);
-extern void ConstructString(...);
-extern void fn_800E4688(...);
+extern void SetString(char *, char *, int);
+extern void DestroyString(char *, int);
+extern void ConstructString(char *, char *, char *);
+extern void fn_800E4688(char *);
 extern void fn_800E7E4C(...);
-extern void strlen(...);
-extern unsigned char lbl_80271560[];
-extern unsigned char lbl_8028DE70[];
+extern int strlen(char *);
+extern char lbl_80271560[];
+extern char lbl_8028DE70[];
 extern float lbl_80369E60;
 extern double lbl_80369E68;
+
+
+typedef unsigned char u8;
+
+typedef struct { int a, b, c; } S12;
+
+typedef struct { int w[8]; } S20;
 
 asm void fn_800DB228(...) {
     nofralloc
@@ -86,129 +93,52 @@ asm void fn_800DB228(...) {
     blr
 }
 
-asm void fn_800DB338(...) {
-    nofralloc
-    stwu r1, -0xf0(r1)
-    mflr r0
-    stw r0, 0xf4(r1)
-    stw r31, 0xec(r1)
-    mr r31, r5
-    stw r30, 0xe8(r1)
-    mr r30, r3
-    bl fn_800E4688
-    lis r4, lbl_8028DE70@ha
-    li r0, 0x0
-    addi r4, r4, lbl_8028DE70@l
-    lis r3, lbl_80271560@ha
-    stw r4, 0x40(r30)
-    addi r4, r3, lbl_80271560@l
-    addi r3, r1, 0x3c
-    addi r5, r1, 0x14
-    stw r0, 0xac(r30)
-    stw r0, 0xb0(r30)
-    stw r0, 0xb4(r30)
-    stw r0, 0xb0(r30)
-    stw r0, 0xd4(r1)
-    stw r0, 0xd0(r1)
-    stw r0, 0xcc(r1)
-    stw r0, 0xc8(r1)
-    bl ConstructString
-    mr r4, r31
-    addi r3, r1, 0xa8
-    addi r5, r1, 0x3c
-    bl FindTableRecord
-    lwz r11, 0xa8(r1)
-    addi r3, r1, 0x3c
-    lwz r10, 0xac(r1)
-    li r4, -0x1
-    lwz r9, 0xb0(r1)
-    lwz r8, 0xb4(r1)
-    lwz r7, 0xb8(r1)
-    lwz r6, 0xbc(r1)
-    lwz r5, 0xc0(r1)
-    lwz r0, 0xc4(r1)
-    stw r11, 0xc8(r1)
-    stw r10, 0xcc(r1)
-    stw r9, 0xd0(r1)
-    stw r8, 0xd4(r1)
-    stw r7, 0xd8(r1)
-    stw r6, 0xdc(r1)
-    stw r5, 0xe0(r1)
-    stw r0, 0xe4(r1)
-    bl DestroyString
-    addi r3, r1, 0xc8
-    bl strlen
-    mr r5, r3
-    addi r3, r30, 0xac
-    addi r4, r1, 0xc8
-    bl SetString
-    lis r4, lbl_80271560@ha
-    addi r3, r1, 0x30
-    addi r4, r4, lbl_80271560@l
-    addi r5, r1, 0x10
-    addi r4, r4, 0x5
-    bl ConstructString
-    mr r4, r31
-    addi r3, r1, 0x88
-    addi r5, r1, 0x30
-    bl FindTableRecord
-    lwz r5, 0x88(r1)
-    addi r3, r1, 0x30
-    li r4, -0x1
-    neg r0, r5
-    or r0, r0, r5
-    srwi r0, r0, 31
-    stb r0, 0xb8(r30)
-    bl DestroyString
-    lis r4, lbl_80271560@ha
-    addi r3, r1, 0x24
-    addi r4, r4, lbl_80271560@l
-    addi r5, r1, 0xc
-    addi r4, r4, 0xa
-    bl ConstructString
-    mr r4, r31
-    addi r3, r1, 0x68
-    addi r5, r1, 0x24
-    bl FindTableRecord
-    lwz r5, 0x68(r1)
-    addi r3, r1, 0x24
-    li r4, -0x1
-    neg r0, r5
-    or r0, r0, r5
-    srwi r0, r0, 31
-    stb r0, 0xb9(r30)
-    bl DestroyString
-    lis r4, lbl_80271560@ha
-    addi r3, r1, 0x18
-    addi r4, r4, lbl_80271560@l
-    addi r5, r1, 0x8
-    addi r4, r4, 0x11
-    bl ConstructString
-    mr r4, r31
-    addi r3, r1, 0x48
-    addi r5, r1, 0x18
-    bl FindTableRecord
-    lwz r0, 0x48(r1)
-    addi r3, r1, 0x18
-    li r4, -0x1
-    stw r0, 0xbc(r30)
-    bl DestroyString
-    lwz r0, 0xbc(r30)
-    cmpwi r0, 0x0
-    bne LDB4F0
-    li r0, 0x10
-    stw r0, 0xbc(r30)
-    LDB4F0:
-    lwz r4, 0xac(r30)
-    li r0, 0x10
-    mr r3, r30
-    mulli r4, r4, 0xb
-    stw r4, 0x60(r30)
-    stw r0, 0x64(r30)
-    lwz r31, 0xec(r1)
-    lwz r30, 0xe8(r1)
-    lwz r0, 0xf4(r1)
-    mtlr r0
-    addi r1, r1, 0xf0
-    blr
+char *fn_800DB338(char *obj, void *arg1, void *p2) {
+    S20 C;
+    S20 D;
+    S20 G;
+    S20 H;
+    S20 I;
+    S12 A;
+    S12 E;
+    S12 K;
+    S12 J;
+    int w1;
+    int w2;
+    int w3;
+    int w4;
+
+    fn_800E4688(obj);
+    *(void **)(obj + 0x40) = lbl_8028DE70;
+    *(int *)(obj + 0xac) = 0;
+    *(int *)(obj + 0xb0) = 0;
+    *(int *)(obj + 0xb4) = 0;
+    *(int *)(obj + 0xb0) = 0;
+    C.w[3] = 0;
+    C.w[2] = 0;
+    C.w[1] = 0;
+    C.w[0] = 0;
+    ConstructString((char *)&A, lbl_80271560, (char *)&w1);
+    FindTableRecord((char *)&D, p2, (char *)&A);
+    C = D;
+    DestroyString((char *)&A, -1);
+    SetString(obj + 0xac, (char *)&C, strlen((char *)&C));
+    ConstructString((char *)&E, lbl_80271560 + 5, (char *)&w2);
+    FindTableRecord((char *)&G, p2, (char *)&E);
+    *(u8 *)(obj + 0xb8) = (G.w[0] != 0);
+    DestroyString((char *)&E, -1);
+    ConstructString((char *)&K, lbl_80271560 + 0xa, (char *)&w3);
+    FindTableRecord((char *)&H, p2, (char *)&K);
+    *(u8 *)(obj + 0xb9) = (H.w[0] != 0);
+    DestroyString((char *)&K, -1);
+    ConstructString((char *)&J, lbl_80271560 + 0x11, (char *)&w4);
+    FindTableRecord((char *)&I, p2, (char *)&J);
+    *(int *)(obj + 0xbc) = I.w[0];
+    DestroyString((char *)&J, -1);
+    if (*(int *)(obj + 0xbc) == 0) {
+        *(int *)(obj + 0xbc) = 0x10;
+    }
+    *(int *)(obj + 0x60) = *(int *)(obj + 0xac) * 0xb;
+    *(int *)(obj + 0x64) = 0x10;
+    return obj;
 }

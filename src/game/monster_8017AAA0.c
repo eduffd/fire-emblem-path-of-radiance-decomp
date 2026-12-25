@@ -33,8 +33,8 @@ extern void fn_8003863C(...);
 extern void fn_800386B0(...);
 extern void fn_8003D13C(...);
 extern void fn_8005AC24(...);
-extern void fn_8006D8E8(...);
-extern void fn_8006D948(...);
+extern void fn_8006D8E8(void *);
+extern void *fn_8006D948(void *);
 extern void fn_8008AB7C(...);
 extern void fn_8008B464(...);
 extern void fn_8008BA80(...);
@@ -44,8 +44,8 @@ extern void fn_8010586C(...);
 extern void fn_80105A5C(...);
 extern void HasSkill(...);
 extern void fn_80105C5C(...);
-extern void fn_80105CEC(...);
-extern void fn_80105D4C(...);
+extern void fn_80105CEC(void *, unsigned char);
+extern void fn_80105D4C(void *, unsigned char);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void StartSoundEffect(...);
@@ -1657,21 +1657,11 @@ asm void fn_8017BF6C(...) {
     blr
 }
 
-asm void fn_8017C028(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x30(r3)
-    lwz r3, 0x38(r3)
-    lwz r5, 0x4c(r4)
-    lbz r4, 0x18(r3)
-    addi r3, r5, 0x1bc
-    bl fn_80105D4C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017C028(void *arg0) {
+    void *r = *(void **)((char *)arg0 + 0x30);
+    unsigned char *s = *(unsigned char **)((char *)arg0 + 0x38);
+    fn_80105D4C((char *)*(void **)((char *)r + 0x4c) + 0x1bc,
+                *(unsigned char *)(s + 0x18));
 }
 
 asm void fn_8017C05C(...) {
@@ -1869,21 +1859,11 @@ asm void fn_8017C22C(...) {
     blr
 }
 
-asm void fn_8017C304(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x30(r3)
-    lwz r3, 0x38(r3)
-    lwz r5, 0x4c(r4)
-    lbz r4, 0x18(r3)
-    addi r3, r5, 0x1bc
-    bl fn_80105CEC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017C304(void *arg0) {
+    void *r = *(void **)((char *)arg0 + 0x30);
+    unsigned char *s = *(unsigned char **)((char *)arg0 + 0x38);
+    fn_80105CEC((char *)*(void **)((char *)r + 0x4c) + 0x1bc,
+                *(unsigned char *)(s + 0x18));
 }
 
 asm void fn_8017C338(...) {
@@ -3821,36 +3801,13 @@ asm void fn_8017DC60(...) {
     blr
 }
 
-asm void fn_8017DEE8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x4(r3)
-    cmplwi r3, 0x0
-    beq L8017DF04
-    bl fn_8006D8E8
-    L8017DF04:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017DEE8(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 4);
+    if (p != 0) {
+        fn_8006D8E8(p);
+    }
 }
 
-asm void fn_8017DF14(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802788A0@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_802788A0@l
-    bl fn_8006D948
-    stw r3, 0x4(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017DF14(void *arg0) {
+    *(void **)((char *)arg0 + 4) = fn_8006D948(lbl_802788A0);
 }

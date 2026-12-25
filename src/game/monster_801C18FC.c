@@ -1,5 +1,5 @@
 
-extern void GXSetScissor(...);
+extern void GXSetScissor(int, int, int, int);
 extern void OSGetTime(...);
 extern void __div2i(...);
 extern void __mod2i(...);
@@ -22,7 +22,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ForEachProcInstanceByDescriptor(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
@@ -75,7 +75,7 @@ extern void fn_801C1C64(...);
 extern void fn_801C1D54(...);
 extern void fn_801C1E0C(...);
 extern void fn_801C2084(...);
-extern void fn_801C2250(...);
+extern void fn_801C2250(void *arg0);
 extern void fn_801C2284(...);
 extern void fn_801C29E8(...);
 extern void fn_801C2A3C(...);
@@ -83,7 +83,7 @@ extern void fn_801C2AD0(...);
 extern void fn_801C32D4(...);
 extern void fn_801C332C(...);
 extern void fn_801C36E8(...);
-extern void fn_801C4394(...);
+extern void fn_801C4394(void *arg0, void *arg1);
 extern void fn_801C43C8(...);
 extern void fn_8022CB78(...);
 extern void memset(...);
@@ -795,22 +795,12 @@ asm void fn_801C2084(...) {
     blr
 }
 
-asm void fn_801C2250(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r3, 0x0
-    stw r0, 0x14(r1)
-    beq L801C2274
-    li r0, 0x0
-    stb r0, 0x31(r3)
-    sth r0, 0x34(r3)
-    bl ProcClearCallback
-    L801C2274:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C2250(void *arg0) {
+    if (arg0 != 0) {
+        *(unsigned char *)((char *)arg0 + 0x31) = 0;
+        *(unsigned short *)((char *)arg0 + 0x34) = 0;
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801C2284(...) {
@@ -3007,21 +2997,9 @@ asm void fn_801C36E8(...) {
     blr
 }
 
-asm void fn_801C4394(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r6, r4
-    stw r0, 0x14(r1)
-    lha r3, 0x0(r4)
-    lha r5, 0x4(r6)
-    lha r4, 0x2(r4)
-    lha r6, 0x6(r6)
-    bl GXSetScissor
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C4394(void *arg0, void *arg1) {
+    short *p = (short *)arg1;
+    GXSetScissor(p[0], p[1], p[2], p[3]);
 }
 
 asm void fn_801C43C8(...) {

@@ -19,7 +19,7 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void FindProcInstanceByName(...);
+extern void *FindProcInstanceByName(void *);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
 extern void CreateProcInstance(...);
@@ -49,10 +49,10 @@ extern void fn_800A6B44(...);
 extern void fn_800A7EC0(...);
 extern void fn_800C426C(...);
 extern void fn_800C42AC(...);
-extern void fn_80109020(...);
+extern void fn_80109020(void *);
 extern void fn_80109180(...);
 extern void StartSoundEffect(...);
-extern void fn_801481CC(...);
+extern void fn_801481CC(void *, unsigned long);
 extern void fn_80148618(...);
 extern void fn_8018DB4C(void);
 extern void fn_8018DB90(void);
@@ -61,9 +61,9 @@ extern void fn_8018DC58(void);
 extern void fn_8018DC98(void);
 extern void fn_8018DCC0(...);
 extern void fn_8022C414(...);
-extern void memset(...);
+extern void *memset(void *, int, int);
 extern void strcat(...);
-extern void strchr(...);
+extern char *strchr(const char *, int);
 extern void strcpy(...);
 
 extern unsigned char jumptable_8028C828[];
@@ -456,22 +456,8 @@ asm void fn_800A82B0(...) {
     blr
 }
 
-asm void fn_800A83C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8026E3C0@ha
-    addi r3, r3, lbl_8026E3C0@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x39
-    bl FindProcInstanceByName
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800A83C8(void) {
+    return FindProcInstanceByName((char *)lbl_8026E3C0 + 0x39) != 0;
 }
 
 void fn_800A8400(void) {
@@ -893,37 +879,13 @@ asm void fn_800A89C0(...) {
     blr
 }
 
-asm void fn_800A8A00(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x5f
-    stw r0, 0x14(r1)
-    lwz r3, 0x0(r3)
-    bl strchr
-    lwz r0, 0x14(r1)
-    addi r3, r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_800A8A00(char **arg0) {
+    return strchr(*arg0, 0x5f) + 1;
 }
 
-asm void fn_800A8A2C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x64
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl memset
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_800A8A2C(void *arg0) {
+    memset(arg0, 0, 0x64);
+    return arg0;
 }
 
 void fn_800A8A64(void *p) {
@@ -1016,22 +978,9 @@ asm void fn_800A8B18(...) {
     blr
 }
 
-asm void fn_800A8BA0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    stw r0, 0x14(r1)
-    bl fn_80109020
-    lis r3, lbl_8026E470@ha
-    li r4, 0x1f4
-    addi r3, r3, lbl_8026E470@l
-    addi r3, r3, 0x73
-    bl fn_801481CC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8BA0(void) {
+    fn_80109020(0);
+    fn_801481CC((char *)lbl_8026E470 + 0x73, 0x1f4);
 }
 
 asm void fn_800A8BD8(...) {

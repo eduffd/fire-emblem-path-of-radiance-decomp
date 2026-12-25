@@ -51,11 +51,11 @@ extern void fn_800FE590(void);
 extern void fn_800FE690(void);
 extern void fn_800FE770(void);
 extern void fn_800FE84C(void);
-extern void fn_80100284(...);
+extern void fn_80100284(void *, int, void *, void *, void *);
 extern void fn_801007A0(...);
 extern void fn_80101530(...);
 extern void fn_80101960(...);
-extern void fn_80102810(...);
+extern void fn_80102810(void *, void *, int, void *, void *);
 extern void HasSkill(void);
 extern void fn_8010C504(void);
 extern void fn_8010FF88(void);
@@ -1045,19 +1045,8 @@ asm void fn_800FFEFC(...) {
     blr
 }
 
-asm void fn_80100104(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r7, r6
-    mr r6, r5
-    stw r0, 0x14(r1)
-    li r5, 0x25
-    bl fn_80102810
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80100104(void *a, void *b, void *c, void *d) {
+    fn_80102810(a, b, 0x25, c, d);
 }
 
 asm void fn_80100130(...) {
@@ -1098,22 +1087,8 @@ asm void fn_80100130(...) {
     blr
 }
 
-asm void fn_801001B8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r8, r4
-    mr r7, r6
-    stw r0, 0x14(r1)
-    mr r0, r5
-    li r4, 0x2
-    mr r5, r8
-    mr r6, r0
-    bl fn_80100284
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801001B8(void *a, void *b, void *c, void *d) {
+    fn_80100284(a, 2, b, c, d);
 }
 
 asm void fn_801001F0(...) {
@@ -1160,7 +1135,7 @@ asm void fn_801001F0(...) {
     blr
 }
 
-asm void fn_80100284(...) {
+asm void fn_80100284(void *, int, void *, void *, void *) {
     nofralloc
     stwu r1, -0x80(r1)
     mflr r0
@@ -3518,19 +3493,8 @@ asm void fn_801021F0(...) {
     blr
 }
 
-asm void fn_80102334(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r7, r6
-    mr r6, r5
-    stw r0, 0x14(r1)
-    li r5, 0x2c
-    bl fn_80102810
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80102334(void *a, void *b, void *c, void *d) {
+    fn_80102810(a, b, 0x2c, c, d);
 }
 
 asm void fn_80102360(...) {
@@ -3871,7 +3835,7 @@ asm void fn_801025BC(...) {
     blr
 }
 
-asm void fn_80102810(...) {
+asm void fn_80102810(void *, void *, int, void *, void *) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0

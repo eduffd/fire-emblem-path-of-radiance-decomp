@@ -26,7 +26,7 @@ extern void fn_80123034(...);
 extern void fn_801232F4(...);
 extern void fn_80123300(...);
 extern void StartSoundEffect(...);
-extern void fn_801517F4(...);
+extern void fn_801517F4(void *);
 extern void fn_80196AD0(...);
 extern void fn_80196F10(...);
 extern void fn_801976A4(...);
@@ -84,22 +84,16 @@ asm void fn_80196848(...) {
     blr
 }
 
-asm void fn_801968CC(...) {
-    nofralloc
-    lwz r0, 0x7c(r3)
-    lwz r5, 0x78(r3)
-    cmpw r0, r5
-    beq L968e8
-    add r0, r0, r4
-    stw r0, 0x7c(r3)
-    b L968f0
-    L968e8:
-    add r0, r5, r4
-    stw r0, 0x7c(r3)
-    L968f0:
-    li r0, 0x3
-    stw r0, 0x8c(r3)
-    blr
+void fn_801968CC(void *arg0, int arg1) {
+    unsigned char *p = (unsigned char *)arg0;
+    int a = *(int *)(p + 0x7c);
+    int b = *(int *)(p + 0x78);
+    if (a != b) {
+        *(int *)(p + 0x7c) = a + arg1;
+    } else {
+        *(int *)(p + 0x7c) = b + arg1;
+    }
+    *(int *)(p + 0x8c) = 3;
 }
 
 asm void fn_801968FC(...) {
@@ -2008,18 +2002,9 @@ asm void fn_80198288(...) {
     blr
 }
 
-asm void fn_801985C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x144(r3)
-    cmplwi r3, 0x0
-    beq L985e0
-    bl fn_801517F4
-    L985e0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801985C4(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x144);
+    if (p != 0) {
+        fn_801517F4(p);
+    }
 }

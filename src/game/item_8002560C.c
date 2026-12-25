@@ -1,4 +1,10 @@
 
+typedef struct {
+    unsigned char pad00[0x1A5];
+    unsigned char hi5 : 5;
+    unsigned char lo3 : 3;
+} Sub626C;
+
 extern void OSGetTime(...);
 extern void PADClamp(...);
 extern void PADControlMotor(...);
@@ -53,7 +59,7 @@ extern unsigned char UnitTable[];
 extern unsigned char MapGrid[];
 extern unsigned char lbl_802EF408[];
 extern unsigned char lbl_802EF438[];
-extern unsigned char BMapMenuState[];
+extern char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 extern unsigned char BMapState[];
 extern unsigned char BattleAnimState[];
@@ -939,20 +945,11 @@ asm void fn_80026204(...) {
     blr
 }
 
-asm void fn_8002626C(...) {
-    nofralloc
-    lis r3, BMapMenuState@ha
-    li r5, 0x1
-    addi r4, r3, BMapMenuState@l
-    lwz r3, 0x4(r4)
-    lbz r0, 0x1a5(r3)
-    rlwimi r0, r5, 0, 29, 31
-    stb r0, 0x1a5(r3)
-    lwz r3, 0x0(r4)
-    lwz r0, 0x1a0(r3)
-    ori r0, r0, 0x1000
-    stw r0, 0x1a0(r3)
-    blr
+void fn_8002626C(void) {
+    Sub626C *sub;
+    sub = *(Sub626C **)(BMapMenuState + 4);
+    sub->lo3 = 1;
+    *(int *)(*(char **)BMapMenuState + 0x1a0) |= 0x1000;
 }
 
 asm void fn_8002629C(...) {

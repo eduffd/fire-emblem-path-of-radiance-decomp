@@ -5,7 +5,7 @@ extern void DestroyProcInstances(void *);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, int);
 extern void fn_8005376C(...);
 extern void fn_80055D94(...);
 extern void fn_80057EDC(...);
@@ -615,19 +615,8 @@ void fn_801C777C(void) {
     DestroyProcInstances(lbl_802981D0);
 }
 
-asm void fn_801C77A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802981D0@ha
-    li r4, 0x4
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_802981D0@l
-    bl CreateProcInstance
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C77A4(void) {
+    CreateProcInstance(lbl_802981D0, 4);
 }
 
 asm void fn_801C77D0(...) {

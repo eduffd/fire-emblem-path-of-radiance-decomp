@@ -25,7 +25,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void CreateProcInstance(...);
+extern void* CreateProcInstance(void *, void *);
 extern void fn_8000CEE4(...);
 extern void FindNamedEntry(...);
 extern void DrawFormattedText(...);
@@ -109,19 +109,8 @@ extern float lbl_80369B30;
 extern float lbl_80369B34;
 extern double lbl_80369B38;
 
-asm void fn_800A6B44(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8028C750@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_8028C750@l
-    bl CreateProcInstance
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A6B44(void *arg0) {
+    CreateProcInstance(lbl_8028C750, arg0);
 }
 
 asm void fn_800A6B70(...) {

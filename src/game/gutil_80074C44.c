@@ -6,7 +6,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void GetScaledFontHeight(...);
 extern void fn_8001C0C8(...);
 extern void fn_80023EE0(...);
-extern void GetItemSlotByIndex(...);
+extern void *GetItemSlotByIndex(char *, int);
 extern void fn_8007149C(...);
 extern void fn_80071740(...);
 extern void fn_8008AB7C(...);
@@ -205,18 +205,7 @@ int fn_80074EB0(void *a, void *b, void *c) {
     return 5;
 }
 
-asm void fn_80074EDC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    lbz r4, 0x3a(r4)
-    lwz r3, 0x4(r3)
-    bl GetItemSlotByIndex
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80074EDC(void *arg0, void *arg1) {
+    return GetItemSlotByIndex((char *)*(void **)(BMapMenuState + 4),
+                              *(unsigned char *)((char *)arg1 + 0x3a));
 }

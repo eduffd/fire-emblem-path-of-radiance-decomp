@@ -1,6 +1,6 @@
 
 
-extern void GXSetScissor(...);
+extern void GXSetScissor(int, int, int, int);
 extern void EvaluateEaseCurve(...);
 extern void fn_80007358(...);
 extern void Prim2DCopyColor(...);
@@ -59,7 +59,7 @@ extern void fn_801E4CF8(...);
 extern void fn_801E4D54(...);
 extern void fn_801E4E8C(...);
 extern void fn_801E4FB8(...);
-extern void fn_801E551C(...);
+extern void fn_801E551C(void);
 extern void fn_801E554C(...);
 extern void fn_801E5C1C(...);
 extern void fn_801E601C(...);
@@ -1225,20 +1225,8 @@ L801E54F8:
     blr
 }
 
-asm void fn_801E551C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x20
-    li r4, 0x5a
-    stw r0, 0x14(r1)
-    li r5, 0x220
-    li r6, 0x136
-    bl GXSetScissor
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E551C(void) {
+    GXSetScissor(0x20, 0x5a, 0x220, 0x136);
 }
 
 asm void fn_801E554C(...) {
