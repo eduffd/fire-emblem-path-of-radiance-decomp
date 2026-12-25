@@ -63,9 +63,9 @@ extern void fn_80014790(...);
 extern void fn_80014EA8(...);
 extern void fn_80025970(...);
 extern void fn_80025BA0(...);
-extern void fn_80059208(...);
+extern void fn_80059208(void (*)(void *), void *);
 extern void fn_8005AE78(...);
-extern void fn_8005BB2C(...);
+extern int fn_8005BB2C(void *);
 extern void fn_8005BCF0(...);
 extern void fn_80066124(...);
 extern void fn_800675E8(...);
@@ -77,9 +77,9 @@ extern void fn_8006E660(...);
 extern void fn_8006E748(...);
 extern void fn_80078DF8(...);
 extern void fn_800895B8(...);
-extern void fn_80089640(...);
+extern int fn_80089640(void);
 extern void fn_8008A290(...);
-extern void fn_8008A59C(...);
+extern unsigned char fn_8008A59C(void);
 extern void fn_8009B738(...);
 extern void fn_8009B900(...);
 extern void fn_8009CF28(...);
@@ -102,7 +102,7 @@ extern void fn_800B27BC(...);
 extern void fn_800B28DC(...);
 extern void fn_800C08AC(...);
 extern void fn_800C4B8C(void *);
-extern void fn_800C50FC(...);
+extern void fn_800C50FC(unsigned char *, unsigned int);
 extern void fn_8014702C(...);
 extern void GetPaletteColor(...);
 extern void fn_801C9460(...);
@@ -163,48 +163,20 @@ void fn_800142E4(void) {
     fn_8000A440(1, lbl_80284098);
 }
 
-asm void fn_80014310(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    stw r0, 0x14(r1)
-    lwz r5, 0x4(r3)
-    lwz r6, 0x4(r5)
-    addi r0, r5, 0x8
-    stw r0, 0x4(r3)
-    mr r3, r6
-    bl fn_80059208
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80014310(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    void (*fn)(void *) = *(void (**)(void *))(p + 4);
+    *(char **)((char *)arg0 + 4) = p + 8;
+    fn_80059208(fn, arg0);
+    return 1;
 }
 
-asm void fn_8001434C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8005BB2C
-    clrlwi. r0, r3, 24
-    bne L14374
-    li r3, 0x0
-    b L14384
-    L14374:
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x4
-    stw r0, 0x4(r31)
-    L14384:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001434C(void *arg0) {
+    if ((fn_8005BB2C(arg0) & 0xFF) == 0) {
+        return 0;
+    }
+    *(int *)((char *)arg0 + 4) += 4;
+    return 1;
 }
 
 asm void fn_80014398(...) {
@@ -301,29 +273,12 @@ asm void fn_80014468(...) {
     blr
 }
 
-asm void fn_800144D0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80089640
-    clrlwi. r0, r3, 24
-    beq L144F8
-    li r3, 0x0
-    b L14508
-    L144F8:
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x4
-    stw r0, 0x4(r31)
-    L14508:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800144D0(void *arg0) {
+    if ((unsigned char)fn_80089640() != 0) {
+        return 0;
+    }
+    *(int *)((char *)arg0 + 4) += 4;
+    return 1;
 }
 
 int fn_8001451C(void *arg0) {
@@ -332,48 +287,21 @@ int fn_8001451C(void *arg0) {
     return 1;
 }
 
-asm void fn_80014558(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r5, 0x4(r3)
-    lwz r4, 0x8(r5)
-    addi r0, r5, 0xc
-    lwz r5, 0x4(r5)
-    stw r0, 0x4(r3)
-    mr r3, r5
-    bl fn_800C50FC
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80014558(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    unsigned int b = *(unsigned int *)(p + 8);
+    unsigned char *a = *(unsigned char **)(p + 4);
+    *(char **)((char *)arg0 + 4) = p + 0xc;
+    fn_800C50FC(a, b);
+    return 1;
 }
 
-asm void fn_80014594(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8008A59C
-    clrlwi. r0, r3, 24
-    beq L145BC
-    li r3, 0x0
-    b L145CC
-    L145BC:
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x4
-    stw r0, 0x4(r31)
-    L145CC:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80014594(void *arg0) {
+    if (fn_8008A59C() != 0) {
+        return 0;
+    }
+    *(int *)((char *)arg0 + 4) += 4;
+    return 1;
 }
 
 asm void fn_800145E0(...) {

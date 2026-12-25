@@ -62,9 +62,9 @@ extern void fn_8018DC98(void);
 extern void fn_8018DCC0(void *);
 extern void fn_8022C414(...);
 extern void *memset(void *, int, int);
-extern void strcat(...);
+extern char *strcat(char *arg0, const char *arg1);
 extern char *strchr(const char *, int);
-extern void strcpy(...);
+extern char *strcpy(char *arg0, const char *arg1);
 
 extern unsigned char jumptable_8028C828[];
 extern unsigned char lbl_8026E3C0[];
@@ -632,94 +632,22 @@ asm void fn_800A8524(...) {
     blr
 }
 
-asm void fn_800A8704(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E408@ha
-    lis r5, lbl_80312A80@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_8026E408@l
-    addi r4, r4, 0x26
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80312A80@l
-    bl strcpy
-    lwz r3, 0x0(r31)
-    li r4, 0x5f
-    bl strchr
-    lis r4, lbl_80312A80@ha
-    mr r5, r3
-    addi r3, r4, lbl_80312A80@l
-    addi r4, r5, 0x1
-    bl strcat
-    lwz r0, 0x14(r1)
-    lis r3, lbl_80312A80@ha
-    addi r3, r3, lbl_80312A80@l
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_800A8704(char **arg0) {
+    strcpy((char *)lbl_80312A80, (char *)lbl_8026E408 + 0x26);
+    strcat((char *)lbl_80312A80, strchr(*arg0, 0x5f) + 1);
+    return (char *)lbl_80312A80;
 }
 
-asm void fn_800A876C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E408@ha
-    lis r5, lbl_80312A80@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_8026E408@l
-    addi r4, r4, 0x2c
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80312A80@l
-    bl strcpy
-    lwz r3, 0x0(r31)
-    li r4, 0x5f
-    bl strchr
-    lis r4, lbl_80312A80@ha
-    mr r5, r3
-    addi r3, r4, lbl_80312A80@l
-    addi r4, r5, 0x1
-    bl strcat
-    lwz r0, 0x14(r1)
-    lis r3, lbl_80312A80@ha
-    addi r3, r3, lbl_80312A80@l
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_800A876C(char **arg0) {
+    strcpy((char *)lbl_80312A80, (char *)lbl_8026E408 + 0x2c);
+    strcat((char *)lbl_80312A80, strchr(*arg0, 0x5f) + 1);
+    return (char *)lbl_80312A80;
 }
 
-asm void fn_800A87D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E408@ha
-    lis r5, lbl_80312A80@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_8026E408@l
-    addi r4, r4, 0x32
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80312A80@l
-    bl strcpy
-    lwz r3, 0x0(r31)
-    li r4, 0x5f
-    bl strchr
-    lis r4, lbl_80312A80@ha
-    mr r5, r3
-    addi r3, r4, lbl_80312A80@l
-    addi r4, r5, 0x1
-    bl strcat
-    lwz r0, 0x14(r1)
-    lis r3, lbl_80312A80@ha
-    addi r3, r3, lbl_80312A80@l
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_800A87D4(char **arg0) {
+    strcpy((char *)lbl_80312A80, (char *)lbl_8026E408 + 0x32);
+    strcat((char *)lbl_80312A80, strchr(*arg0, 0x5f) + 1);
+    return (char *)lbl_80312A80;
 }
 
 asm void fn_800A883C(...) {
@@ -774,31 +702,10 @@ asm void fn_800A886C(...) {
     blr
 }
 
-asm void fn_800A88E0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E408@ha
-    lis r5, lbl_80312A80@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_8026E408@l
-    addi r4, r4, 0x58
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80312A80@l
-    bl strcpy
-    lwz r4, 0xc(r31)
-    lis r3, lbl_80312A80@ha
-    addi r3, r3, lbl_80312A80@l
-    addi r4, r4, 0x4
-    bl strcat
-    lwz r0, 0x14(r1)
-    lis r3, lbl_80312A80@ha
-    addi r3, r3, lbl_80312A80@l
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_800A88E0(void *arg0) {
+    strcpy((char *)lbl_80312A80, (char *)lbl_8026E408 + 0x58);
+    strcat((char *)lbl_80312A80, *(char **)((char *)arg0 + 0xc) + 4);
+    return (char *)lbl_80312A80;
 }
 
 char *fn_800A893C(void *arg0) {
