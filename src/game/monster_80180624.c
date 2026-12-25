@@ -31,7 +31,7 @@ extern void fn_8005C8B4(unsigned char*);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_800A8A88(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *arg0);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void fn_80136F2C(...);
@@ -45,7 +45,7 @@ extern void fn_8013FDA0(...);
 extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
-extern void fn_80140304(...);
+extern void fn_80140304(void *arg0, int arg1);
 extern void fn_80142060(...);
 extern void StartSoundEffect(...);
 extern void fn_80157700(...);
@@ -714,33 +714,15 @@ asm void fn_80180ED4(...) {
     blr
 }
 
-asm void fn_80180F24(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L80f68
-    lis r5, lbl_80295764@ha
-    li r4, 0x0
-    addi r0, r5, lbl_80295764@l
-    stw r0, 0x40(r30)
-    bl fn_80140304
-    extsh. r0, r31
-    ble L80f68
-    mr r3, r30
-    bl OperatorDelete
-    L80f68:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_80180F24(void* arg0, short arg1) {
+    if (arg0) {
+        *(void**)((char*)arg0 + 0x40) = lbl_80295764;
+        fn_80140304(arg0, 0);
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_80180F84(...) {
@@ -1679,25 +1661,13 @@ asm void fn_80181CA4(...) {
     blr
 }
 
-asm void fn_80181D44(...) {
-    nofralloc
-    lha r8, 0xc(r3)
-    li r4, 0x3
-    lha r7, 0x10(r3)
-    li r0, 0x5
-    lha r6, 0xa(r3)
-    lha r5, 0xe(r3)
-    subf r7, r8, r7
-    extsh r7, r7
-    sth r4, 0x12(r3)
-    subf r4, r6, r5
-    extsh r4, r4
-    subi r5, r7, 0x5
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x3
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    blr
+void fn_80181D44(void* self) {
+    short d18 = (short)(*(short*)((char*)self + 0x10) - *(short*)((char*)self + 0xc)) - 5;
+    short d16 = (short)(*(short*)((char*)self + 0xe) - *(short*)((char*)self + 0xa)) - 3;
+    *(short*)((char*)self + 0x12) = 3;
+    *(short*)((char*)self + 0x14) = 5;
+    *(short*)((char*)self + 0x16) = d16;
+    *(short*)((char*)self + 0x18) = d18;
 }
 
 asm void fn_80181D88(...) {

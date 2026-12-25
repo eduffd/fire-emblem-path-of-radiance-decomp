@@ -1,10 +1,10 @@
 
-extern void GXSetScissor(void);
+extern void GXSetScissor(int, int, int, int);
 extern void OSGetTick(void);
 extern void OSGetTime(void);
 extern void __div2i(void);
 extern void __mod2i(void);
-extern void __register_global_object(void);
+extern void __register_global_object(void *object, void *destructor, void *handle);
 extern void EvaluateEaseCurve(void);
 extern void Prim2DCompleteQuad(void);
 extern void Prim2DSetColor(void);
@@ -24,7 +24,7 @@ extern void Prim2DBeginStateSetup(void);
 extern void FindProcInstanceByName(void);
 extern void ProcJumpToLabel(void);
 extern void ProcClearCallback(void);
-extern void CreateProcChild(void);
+extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(void);
 extern void FindNamedEntry(void);
 extern void ResolveMessageText(void);
@@ -33,7 +33,7 @@ extern void MeasureTextHeight(void);
 extern void MeasureTextWidth(void);
 extern void fn_800152F8(void);
 extern void DestroyItemFlags(...);
-extern void fn_8001C76C(void);
+extern void *fn_8001C76C(void *q);
 extern void fn_8001D2A4(void);
 extern void fn_8001D818(void);
 extern void BuildMenuItems(void);
@@ -76,14 +76,14 @@ extern void fn_800AA188(void);
 extern void fn_800C3D48(void);
 extern void HeapAlloc(void);
 extern void HeapFree(void *);
-extern void HeapAllocWrapper(void);
+extern void *HeapAllocWrapper(int, const char *, int);
 extern void SetString(void);
 extern void fn_8011D79C(void);
 extern void fn_8011D908(void);
 extern void fn_80134280(void);
 extern void fn_801343F8(void);
 extern void fn_80134CE8(void);
-extern void fn_80134E48(void);
+extern void fn_80134E48(void *);
 extern void fn_8013BC10(void);
 extern void fn_8013FDA0(void);
 extern void MoveWorkValueToEnd(void);
@@ -94,7 +94,7 @@ extern void fn_8014027C(void);
 extern void fn_801402C4(void);
 extern void fn_801402E4(void);
 extern void StartSoundEffect(void);
-extern void fn_8014876C(void);
+extern void fn_8014876C(void *arg, unsigned long a, unsigned long b);
 extern void SetObjectText(void);
 extern void IsHelpProcActive(void);
 extern void fn_80166DD0(void);
@@ -104,12 +104,12 @@ extern void fn_8016746C(void);
 extern void fn_8016758C(void);
 extern void GetPaletteColor(void);
 extern void fn_801905FC(void);
-extern void fn_801B31E4(...);
-extern void fn_801B3220(...);
+extern void *fn_801B31E4(void *);
+extern void fn_801B3220(void);
 extern void fn_801B32C8(...);
 extern void fn_801B484C(...);
 extern void fn_801B5E2C(void *);
-extern void fn_801B6064(...);
+extern void fn_801B6064(void *, short *);
 extern void fn_801B6BE4(void);
 extern void fn_8022CB78(void);
 extern void memset(void);
@@ -1715,73 +1715,21 @@ asm void fn_801B3150(...) {
     blr
 }
 
-asm void fn_801B31E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80134E48
-    lis r4, lbl_802917D0@ha
-    mr r3, r31
-    addi r0, r4, lbl_802917D0@l
-    stw r0, 0x0(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801B31E4(void *arg0) {
+    fn_80134E48(arg0);
+    *(char **)arg0 = lbl_802917D0;
+    return arg0;
 }
 
-asm void fn_801B3220(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    la r3, lbl_80368230
-    stw r0, 0x14(r1)
-    bl fn_8001C76C
-    lis r4, DestroyItemFlags@ha
-    lis r5, lbl_80331C60@ha
-    addi r4, r4, DestroyItemFlags@l
-    addi r5, r5, lbl_80331C60@l
-    bl __register_global_object
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B3220(void) {
+    __register_global_object(fn_8001C76C(&lbl_80368230), DestroyItemFlags, lbl_80331C60);
 }
 
-asm void fn_801B3258(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_802979C8@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r5, lbl_802979C8@l
-    bl CreateProcChild
-    lis r4, lbl_8027C128@ha
-    mr r31, r3
-    addi r4, r4, lbl_8027C128@l
-    li r3, 0x114
-    addi r4, r4, 0x68
-    li r5, 0x0
-    bl HeapAllocWrapper
-    stw r3, 0x30(r31)
-    li r0, 0x1
-    lwz r3, 0x30(r31)
-    stw r30, 0x14(r3)
-    lwz r3, 0x30(r31)
-    stw r0, 0x10(r3)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B3258(void *arg0, void *arg1) {
+    void *proc = CreateProcChild(lbl_802979C8, arg1);
+    *(void **)((char *)proc + 0x30) = HeapAllocWrapper(0x114, lbl_8027C128 + 0x68, 0);
+    *(void **)((char *)*(void **)((char *)proc + 0x30) + 0x14) = arg0;
+    *(int *)((char *)*(void **)((char *)proc + 0x30) + 0x10) = 1;
 }
 
 asm void fn_801B32C8(...) {
@@ -2472,33 +2420,13 @@ void fn_801B3D30(void *arg0) {
     *(int *)((char *)p + 0x18) = 0;
 }
 
-asm void fn_801B3D68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x64
-    li r5, 0x3e8
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x30(r3)
-    lis r3, lbl_8032FF08@ha
-    addi r0, r3, lbl_8032FF08@l
-    lbz r3, 0x10c(r31)
-    mulli r3, r3, 0x30
-    add r3, r0, r3
-    bl fn_8014876C
-    lwz r3, 0x18(r31)
-    cmplwi r3, 0x0
-    beq LB3dac
-    bl fn_8005C7E8
-    LB3dac:
-    mr r3, r31
-    bl HeapFree
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B3D68(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x30);
+    fn_8014876C(lbl_8032FF08 + *(unsigned char *)((char *)p + 0x10c) * 0x30, 0x64, 0x3e8);
+    if (*(void **)((char *)p + 0x18) != 0) {
+        fn_8005C7E8(*(void **)((char *)p + 0x18));
+    }
+    HeapFree(p);
 }
 
 asm void fn_801B3DC8(...) {
@@ -4772,21 +4700,8 @@ asm void fn_801B5E2C(void *) {
     blr
 }
 
-asm void fn_801B6064(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r6, r4
-    stw r0, 0x14(r1)
-    lha r3, 0x0(r4)
-    lha r5, 0x4(r6)
-    lha r4, 0x2(r4)
-    lha r6, 0x6(r6)
-    bl GXSetScissor
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B6064(void *arg0, short *arg1) {
+    GXSetScissor(arg1[0], arg1[1], arg1[2], arg1[3]);
 }
 
 asm void fn_801B6098(...) {
