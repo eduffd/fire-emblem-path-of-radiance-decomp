@@ -19,7 +19,7 @@ extern void fn_80006AC0(...);
 extern void fn_800065B0(...);
 extern void OSWakeupThread(...);
 extern void DVDClose(...);
-extern void OSCancelThread(...);
+extern void OSCancelThread(void *);
 extern void DVDOpen(...);
 extern void DVDReadAsyncPrio(...);
 extern void fn_8005BC8C(...);
@@ -36,8 +36,8 @@ extern void fn_8006DA64(...);
 extern void fn_800618E4(...);
 extern void fn_8006140C(...);
 extern void fn_80061870(...);
-extern void fn_8006D910(...);
-extern void fn_8006D8E8(...);
+extern int fn_8006D910(int, int);
+extern void fn_8006D8E8(int);
 extern void fn_80065E88(...);
 extern void fn_80065E68(...);
 extern void fn_8006CCBC(...);
@@ -83,9 +83,9 @@ extern void fn_8005E594(...);
 
 extern void fn_8005E644(...);
 
-extern void fn_8005EA14(...);
+extern void fn_8005EA14(void *);
 
-extern void fn_8005EC18(...);
+extern void fn_8005EC18(void *, void *, int);
 
 extern void fn_8005F12C(...);
 
@@ -1871,24 +1871,11 @@ asm void fn_8005E070(...) {
     blr
 }
 
-asm void fn_8005E0F0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, lbl_803672E9(r0)
-    cmplwi r0, 0x0
-    beq L8005E11C
-    lis r3, lbl_8030F7E0@ha
-    addi r3, r3, lbl_8030F7E0@l
-    bl OSCancelThread
-    li r0, 0x0
-    stb r0, lbl_803672E9(r0)
-    L8005E11C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005E0F0(void) {
+    if ((unsigned char)lbl_803672E9 != 0) {
+        OSCancelThread(lbl_8030F7E0);
+        lbl_803672E9 = 0;
+    }
 }
 
 asm void fn_8005E12C(...) {
@@ -2553,7 +2540,7 @@ asm void fn_8005E644(...) {
     blr
 }
 
-asm void fn_8005EA14(...) {
+asm void fn_8005EA14(void *arg0) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -2661,28 +2648,11 @@ asm void fn_8005EB5C(...) {
     blr
 }
 
-asm void fn_8005EB80(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L8005EBB4
-    bl fn_8005EA14
-    mr r3, r30
-    mr r4, r31
-    lis r5, 0x4080
-    bl fn_8005EC18
-    L8005EBB4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005EB80(void *arg0, void *arg1) {
+    if (arg0 != 0) {
+        fn_8005EA14(arg0);
+        fn_8005EC18(arg0, arg1, 0x40800000);
+    }
 }
 
 asm void fn_8005EBCC(...) {
@@ -2709,7 +2679,7 @@ asm void fn_8005EBCC(...) {
     blr
 }
 
-asm void fn_8005EC18(...) {
+asm void fn_8005EC18(void *arg0, void *arg1, int arg2) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -3356,34 +3326,15 @@ asm void fn_8005F434(...) {
     blr
 }
 
-asm void fn_8005F494(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x4c(r3)
-    mr r3, r4
-    li r4, 0x0
-    bl fn_8006D910
-    lwz r0, 0x4c(r30)
-    cmplw r3, r0
-    beq L8005F4CC
-    stw r3, 0x4c(r30)
-    L8005F4CC:
-    cmplwi r31, 0x0
-    beq L8005F4DC
-    mr r3, r31
-    bl fn_8006D8E8
-    L8005F4DC:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005F494(void *arg0, int arg1) {
+    unsigned int old = *(unsigned int *)((char *)arg0 + 0x4c);
+    unsigned int cur = fn_8006D910(arg1, 0);
+    if (cur != *(unsigned int *)((char *)arg0 + 0x4c)) {
+        *(unsigned int *)((char *)arg0 + 0x4c) = cur;
+    }
+    if (old != 0) {
+        fn_8006D8E8(old);
+    }
 }
 
 asm void fn_8005F4F4(...) {

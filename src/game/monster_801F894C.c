@@ -14,7 +14,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
@@ -886,25 +886,11 @@ void fn_801F9464(void) {
     fn_80059C2C(0, 0, 0x260, 0x1c0, 0);
 }
 
-asm void fn_801F9498(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lfs f1, 0x3c(r3)
-    lfs f0, 0x44(r3)
-    fsubs f0, f1, f0
-    stfs f0, 0x3c(r3)
-    lwz r4, 0x48(r3)
-    subic. r0, r4, 0x1
-    stw r0, 0x48(r3)
-    bge L801F94C8
-    bl ProcClearCallback
-    L801F94C8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F9498(void *arg0) {
+    *(float *)((char *)arg0 + 0x3c) -= *(float *)((char *)arg0 + 0x44);
+    if (--*(int *)((char *)arg0 + 0x48) < 0) {
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801F94D8(...) {

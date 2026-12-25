@@ -5,7 +5,7 @@ extern void ProcJumpToLabel(...);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void fn_80015D54(...);
 extern void fn_80016180(...);
@@ -71,7 +71,7 @@ extern void fn_8014C798(...);
 extern void fn_8014C7C0(...);
 extern void fn_8014D8FC(...);
 extern void fn_80162018(...);
-extern void fn_8016969C(...);
+extern void fn_8016969C(void *);
 extern void fn_80169714(...);
 extern void fn_8016978C(...);
 extern void fn_801A7FA4(...);
@@ -188,24 +188,10 @@ asm void fn_801ED9DC(...) {
     blr
 }
 
-asm void fn_801EDA48(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8029A5FC@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_8029A5FC@l
-    bl CreateProcChild
-    stw r31, 0x30(r3)
-    li r0, 0x1
-    stb r0, 0x38(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDA48(void *arg0, void *arg1) {
+    void *child = CreateProcChild(lbl_8029A5FC, arg1);
+    *(void **)((char *)child + 0x30) = arg0;
+    *(unsigned char *)((char *)child + 0x38) = 1;
 }
 
 asm void fn_801EDA88(...) {
@@ -263,24 +249,14 @@ asm void fn_801EDAC8(...) {
     blr
 }
 
-asm void fn_801EDB38(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x38(r3)
-    cmpwi r0, 0x4
-    bge LEdb60
-    cmpwi r0, 0x2
-    bge LEdb5c
-    b LEdb60
-    LEdb5c:
-    bl fn_8016969C
-    LEdb60:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDB38(void *arg0) {
+    int state = *(unsigned char *)((char *)arg0 + 0x38);
+    switch (state) {
+    case 2:
+    case 3:
+        fn_8016969C(arg0);
+        break;
+    }
 }
 
 asm void fn_801EDB70(...) {

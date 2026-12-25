@@ -55,10 +55,10 @@ extern void fn_800536B0(void);
 extern void fn_8005381C(void);
 extern void fn_8005397C(void);
 extern void fn_80053C30(void);
-extern void fn_800558D8(void);
+extern void fn_800558D8(void *);
 extern void LinearInterpolate(void);
 extern void fn_8005C6A0(void);
-extern void fn_8005C7E8(void);
+extern void fn_8005C7E8(void *);
 extern void fn_8005C8B4(void);
 extern void fn_8006D8E8(void);
 extern void GetEntryByIndex(void);
@@ -75,7 +75,7 @@ extern void fn_800A8A88(void);
 extern void fn_800AA188(void);
 extern void fn_800C3D48(void);
 extern void HeapAlloc(void);
-extern void HeapFree(void);
+extern void HeapFree(void *);
 extern void HeapAllocWrapper(void);
 extern void SetString(void);
 extern void fn_8011D79C(void);
@@ -1816,25 +1816,13 @@ asm void fn_801B32C8(...) {
     blr
 }
 
-asm void fn_801B3338(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x30(r3)
-    lwz r3, 0x18(r31)
-    cmplwi r3, 0x0
-    beq LB335c
-    bl fn_8005C7E8
-    LB335c:
-    mr r3, r31
-    bl HeapFree
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B3338(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x30);
+    void *q = *(void **)((char *)p + 0x18);
+    if (q != 0) {
+        fn_8005C7E8(q);
+    }
+    HeapFree(p);
 }
 
 asm void fn_801B3378(...) {
@@ -3196,23 +3184,9 @@ asm void fn_801B46FC(...) {
     blr
 }
 
-asm void fn_801B4810(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8027C128@ha
-    addi r3, r3, lbl_8027C128@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0xb1
-    bl fn_800558D8
-    lis r3, lbl_8027C128@ha
-    addi r3, r3, lbl_8027C128@l
-    addi r3, r3, 0x95
-    bl fn_800558D8
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B4810(void) {
+    fn_800558D8(lbl_8027C128 + 0xb1);
+    fn_800558D8(lbl_8027C128 + 0x95);
 }
 
 asm void fn_801B484C(...) {

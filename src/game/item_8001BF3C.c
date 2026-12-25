@@ -1,7 +1,7 @@
 
 extern void FindNamedEntry(...);
 extern void fn_80019E24(...);
-extern void fn_800C2ACC(...);
+extern signed char fn_800C2ACC(char *, int);
 extern void fn_800C2BA8(...);
 extern void fn_800C2C84(...);
 extern void fn_800C2D60(...);
@@ -31,27 +31,15 @@ extern double lbl_80368D68;
 extern double lbl_80368D70;
 
 
-asm void fn_8001BFB8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x5(r3)
-    clrlwi. r4, r0, 26
-    bne L1BFD8
-    li r0, 0x0
-    b L1BFE8
-    L1BFD8:
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2ACC
-    extsb r0, r3
-    L1BFE8:
-    extsb r3, r0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+signed char fn_8001BFB8(unsigned char *arg0) {
+    int v = arg0[5] & 0x3f;
+    int result;
+    if (v == 0) {
+        result = 0;
+    } else {
+        result = fn_800C2ACC((char *)lbl_803206EC, v);
+    }
+    return result;
 }
 
 asm void fn_8001BFFC(...) {

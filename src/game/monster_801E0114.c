@@ -15,16 +15,16 @@ extern void fn_800C33C0(...);
 extern void HeapFree(...);
 extern void HeapAllocWrapper(...);
 extern void fn_800E9B80(...);
-extern void fn_800EB788(...);
+extern int fn_800EB788(void);
 extern void fn_800EC0A4(...);
 extern void fn_800EC1F8(...);
 extern void fn_8010FBA8(...);
 extern void fn_8014C39C(...);
 extern void fn_8014D698(...);
 extern void fn_8017A38C(...);
-extern void fn_801E0154(...);
+extern void fn_801E0154(void *, void *);
 extern void fn_801E0D78(...);
-extern void fn_801E11AC(...);
+extern void fn_801E11AC(void *, void *, void *);
 extern void fn_801E1540(...);
 extern void fn_801E3CA8(...);
 extern void memset(...);
@@ -42,28 +42,13 @@ extern unsigned char BMapState[];
 extern unsigned char lbl_80331FB8[];
 extern int lbl_803682F0;
 
-asm void fn_801E0114(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800EB788
-    clrlwi. r0, r3, 24
-    bne LE0140
-    mr r4, r31
-    la r3, lbl_803682F0
-    bl fn_801E0154
-    LE0140:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E0114(void *arg0) {
+    if ((fn_800EB788() & 0xFF) == 0) {
+        fn_801E0154(&lbl_803682F0, arg0);
+    }
 }
 
-asm void fn_801E0154(...) {
+asm void fn_801E0154(void *, void *) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -1259,29 +1244,13 @@ asm void fn_801E1018(...) {
     blr
 }
 
-asm void fn_801E1168(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800EB788
-    clrlwi. r0, r3, 24
-    bne LE1198
-    lwz r5, 0x60(r31)
-    mr r4, r31
-    la r3, lbl_803682F0
-    bl fn_801E11AC
-    LE1198:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E1168(void *arg0) {
+    if ((fn_800EB788() & 0xFF) == 0) {
+        fn_801E11AC(&lbl_803682F0, arg0, *(void **)((char *)arg0 + 0x60));
+    }
 }
 
-asm void fn_801E11AC(...) {
+asm void fn_801E11AC(void *, void *, void *) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
