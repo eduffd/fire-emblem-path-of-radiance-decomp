@@ -1,0 +1,296 @@
+{
+  "basis": {
+    "worktree": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+    "base": "origin/main",
+    "argv": [
+      "python3",
+      "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+      "verify",
+      "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+    ],
+    "files": {
+      "tools/fe9/fleet.py": {
+        "base_sha256": "e5ac2415e3ac270d",
+        "candidate_sha256": "493614cac82e541f"
+      }
+    }
+  },
+  "sequence": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+  ],
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 91.901416,
+      "cpu_s": 1.109375,
+      "peak_tree_rss_bytes": 117596160,
+      "peak_tree_processes": 2,
+      "samples": 2579,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 1
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 0.703486,
+      "cpu_s": 0.609375,
+      "peak_tree_rss_bytes": 118468608,
+      "peak_tree_processes": 2,
+      "samples": 19,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 2
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 0.673739,
+      "cpu_s": 0.640625,
+      "peak_tree_rss_bytes": 120328192,
+      "peak_tree_processes": 2,
+      "samples": 18,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 3
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 112.231929,
+      "cpu_s": 1.21875,
+      "peak_tree_rss_bytes": 116330496,
+      "peak_tree_processes": 2,
+      "samples": 3266,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 4
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 36.465839,
+      "cpu_s": 0.875,
+      "peak_tree_rss_bytes": 118091776,
+      "peak_tree_processes": 2,
+      "samples": 1016,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 5
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 0.653695,
+      "cpu_s": 0.53125,
+      "peak_tree_rss_bytes": 120004608,
+      "peak_tree_processes": 2,
+      "samples": 18,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 6
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 0.609119,
+      "cpu_s": 0.53125,
+      "peak_tree_rss_bytes": 120385536,
+      "peak_tree_processes": 2,
+      "samples": 17,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 7
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 35.591484,
+      "cpu_s": 0.953125,
+      "peak_tree_rss_bytes": 117878784,
+      "peak_tree_processes": 2,
+      "samples": 996,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 8
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 40.669592,
+      "cpu_s": 1.046875,
+      "peak_tree_rss_bytes": 117886976,
+      "peak_tree_processes": 2,
+      "samples": 1076,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 9
+    },
+    {
+      "argv": [
+        "python3",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet_probe_cli.py",
+        "verify",
+        "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.fleet\\scratch\\compute-wins\\fleet-bench-root"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-tiling",
+      "exit_code": 1,
+      "wall_s": 0.631098,
+      "cpu_s": 0.5625,
+      "peak_tree_rss_bytes": 118652928,
+      "peak_tree_processes": 2,
+      "samples": 17,
+      "stdout_bytes": 9761,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 10
+    }
+  ],
+  "stats": {
+    "A": {
+      "count": 5,
+      "wall_s": [
+        91.901416,
+        112.231929,
+        36.465839,
+        35.591484,
+        40.669592
+      ],
+      "cpu_s": [
+        1.109375,
+        1.21875,
+        0.875,
+        0.953125,
+        1.046875
+      ],
+      "rss_mb": [
+        112.1484375,
+        110.94140625,
+        112.62109375,
+        112.41796875,
+        112.42578125
+      ],
+      "exit_codes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wall_median": 40.669592,
+      "cpu_median": 1.046875,
+      "rss_median_mb": 112.41796875
+    },
+    "B": {
+      "count": 5,
+      "wall_s": [
+        0.703486,
+        0.673739,
+        0.653695,
+        0.609119,
+        0.631098
+      ],
+      "cpu_s": [
+        0.609375,
+        0.640625,
+        0.53125,
+        0.53125,
+        0.5625
+      ],
+      "rss_mb": [
+        112.98046875,
+        114.75390625,
+        114.4453125,
+        114.80859375,
+        113.15625
+      ],
+      "exit_codes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wall_median": 0.653695,
+      "cpu_median": 0.5625,
+      "rss_median_mb": 114.4453125
+    }
+  },
+  "output_equal": {
+    "stdout": true,
+    "stderr": true
+  }
+}
