@@ -19,7 +19,7 @@ extern void fn_8004721C(...);
 extern void fn_80049174(...);
 extern void fn_800498A4(...);
 extern void fn_80049B1C(void *, unsigned char);
-extern void fn_80049B78(...);
+extern void fn_80049B78(void *, int);
 extern void fn_80049BD4(...);
 extern void fn_80049C30(...);
 extern void fn_80049CB4(...);
@@ -1160,52 +1160,21 @@ asm void fn_8012961C(...) {
     blr
 }
 
-asm void fn_80129708(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    beq L29734
-    lis r3, lbl_80290BA4@ha
-    addi r3, r3, lbl_80290BA4@l
-    bl CreateProcChild
-    b L29744
-    L29734:
-    lis r3, lbl_80290BA4@ha
-    li r4, 0x3
-    addi r3, r3, lbl_80290BA4@l
-    bl CreateProcInstance
-    L29744:
-    stw r31, 0x30(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129708(void *arg0, void *arg1) {
+    void *p;
+
+    if (arg1 != 0) {
+        p = CreateProcChild(lbl_80290BA4, arg1);
+    } else {
+        p = CreateProcInstance(lbl_80290BA4, 3);
+    }
+    *(void **)((char *)p + 0x30) = arg0;
 }
 
-asm void fn_8012975C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80040824
-    clrlwi. r0, r3, 24
-    beq L29788
-    lwz r3, 0x30(r31)
-    li r4, 0x1
-    bl fn_80049B78
-    L29788:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012975C(void *arg0) {
+    if ((unsigned char)fn_80040824() != 0) {
+        fn_80049B78(*(void **)((char *)arg0 + 0x30), 1);
+    }
 }
 
 asm void fn_8012979C(...) {
@@ -1396,39 +1365,16 @@ void fn_80129A48(void *arg0) {
     }
 }
 
-asm void fn_80129A84(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    beq L29ab8
-    lis r3, lbl_80290B3C@ha
-    addi r3, r3, lbl_80290B3C@l
-    bl CreateProcChild
-    mr r31, r3
-    b L29acc
-    L29ab8:
-    lis r3, lbl_80290B3C@ha
-    li r4, 0x3
-    addi r3, r3, lbl_80290B3C@l
-    bl CreateProcInstance
-    mr r31, r3
-    L29acc:
-    bl GetBMap
-    mr r4, r30
-    addi r5, r31, 0x30
-    bl fn_80046400
-    stw r3, 0x50(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129A84(void *arg0, void *arg1) {
+    void *desc;
+
+    if (arg1 != 0) {
+        desc = CreateProcChild(lbl_80290B3C, arg1);
+    } else {
+        desc = CreateProcInstance(lbl_80290B3C, 3);
+    }
+    *(void **)((char *)desc + 0x50) =
+        fn_80046400(GetBMap(), arg0, (char *)desc + 0x30);
 }
 
 asm void fn_80129AF8(...) {
