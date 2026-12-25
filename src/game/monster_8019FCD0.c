@@ -2,13 +2,13 @@
 extern void FindProcInstance(...);
 extern void CreateProcInstance(...);
 extern void fn_80013864(void);
-extern void fn_80016180(...);
+extern void fn_80016180(void);
 extern void fn_800177E0(void);
 extern void fn_80017840(...);
 extern void fn_800187F0(...);
-extern void fn_80018ADC(...);
+extern void *fn_80018ADC(void);
 extern void fn_800193CC(...);
-extern void fn_8002297C(...);
+extern void fn_8002297C(void *);
 extern void fn_8003BE50(...);
 extern void *GetBMap(void);
 extern void fn_80040DA4(void *);
@@ -16,7 +16,7 @@ extern void fn_8004496C(...);
 extern void fn_80045B9C(...);
 extern void fn_80045C68(...);
 extern void fn_80048A3C(...);
-extern void fn_80048A70(...);
+extern void fn_80048A70(void);
 extern void fn_8004E9D8(...);
 extern void fn_80050C90(...);
 extern void fn_800590D8(...);
@@ -228,30 +228,15 @@ asm void fn_8019FEB8(...) {
     blr
 }
 
-asm void fn_8019FF68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80018ADC
-    cmplwi r3, 0x0
-    beq L9FFA8
-    lis r4, lbl_80330E90@ha
-    lfs f0, 0x4(r3)
-    addi r4, r4, lbl_80330E90@l
-    li r0, 0x1
-    stfs f0, 0x4(r4)
-    lfs f0, 0x8(r3)
-    stfs f0, 0x8(r4)
-    lfs f0, 0xc(r3)
-    stfs f0, 0xc(r4)
-    stb r0, 0x0(r4)
-    L9FFA8:
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8019FF68(void) {
+    void *p = fn_80018ADC();
+    if (p != 0) {
+        *(float *)(lbl_80330E90 + 4) = *(float *)((char *)p + 4);
+        *(float *)(lbl_80330E90 + 8) = *(float *)((char *)p + 8);
+        *(float *)(lbl_80330E90 + 12) = *(float *)((char *)p + 12);
+        lbl_80330E90[0] = 1;
+    }
+    return 1;
 }
 
 asm void fn_8019FFBC(...) {
@@ -436,24 +421,13 @@ asm void fn_801A0208(...) {
     blr
 }
 
-asm void fn_801A0258(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80048A70
-    lis r3, MapGrid@ha
-    addi r3, r3, MapGrid@l
-    bl fn_8002297C
-    bl GetBMap
-    bl fn_80040DA4
-    bl fn_80016180
-    bl fn_80013864
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A0258(void) {
+    fn_80048A70();
+    fn_8002297C(MapGrid);
+    fn_80040DA4(GetBMap());
+    fn_80016180();
+    fn_80013864();
+    return 1;
 }
 
 asm void fn_801A0298(...) {

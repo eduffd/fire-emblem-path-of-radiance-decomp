@@ -9,9 +9,9 @@ extern void ResolveMessageText(...);
 extern void fn_80019DF0(...);
 extern void BuildMenuItems(...);
 extern void fn_800BE658(...);
-extern void fn_800BE800(...);
-extern void fn_800BE890(...);
-extern void fn_800BE914(...);
+extern unsigned char fn_800BE800(int);
+extern unsigned char fn_800BE890(int);
+extern int fn_800BE914(void);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void FindTableRecord(...);
@@ -2937,41 +2937,15 @@ asm void fn_801C10D4(...) {
     blr
 }
 
-asm void fn_801C13F0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    bl fn_800BE914
-    mr r31, r3
-    li r30, 0x0
-    b LC1440
-    LC1414:
-    mr r3, r30
-    bl fn_800BE800
-    clrlwi. r0, r3, 24
-    beq LC143c
-    mr r3, r30
-    bl fn_800BE890
-    clrlwi. r0, r3, 24
-    bne LC143c
-    li r3, 0x1
-    b LC144c
-    LC143c:
-    addi r30, r30, 0x1
-    LC1440:
-    cmpw r30, r31
-    blt LC1414
-    li r3, 0x0
-    LC144c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801C13F0(void) {
+    int n = fn_800BE914();
+    int i;
+    for (i = 0; i < n; i++) {
+        if (fn_800BE800(i) && !fn_800BE890(i)) {
+            return 1;
+        }
+    }
+    return 0;
 }
 
 asm void fn_801C1464(...) {

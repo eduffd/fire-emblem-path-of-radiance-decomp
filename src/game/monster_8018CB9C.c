@@ -1,5 +1,5 @@
 extern void OSGetTick(...);
-extern void FindProcInstance(...);
+extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void CreateProcInstance(...);
@@ -294,25 +294,12 @@ asm void fn_8018CCB8(...) {
     blr
 }
 
-asm void fn_8018CF08(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80296018@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80296018@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq L8cf38
-    li r4, 0x1
-    li r0, 0x0
-    stw r4, 0x3c(r3)
-    stw r0, 0x40(r3)
-    L8cf38:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018CF08(void) {
+    void *p = FindProcInstance(lbl_80296018);
+    if (p != 0) {
+        *(int *)((char *)p + 0x3c) = 1;
+        *(int *)((char *)p + 0x40) = 0;
+    }
 }
 
 asm void fn_8018CF48(...) {

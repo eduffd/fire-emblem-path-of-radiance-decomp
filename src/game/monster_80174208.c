@@ -18,7 +18,7 @@ extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_80093088(...);
 extern int fn_80093DA8(void *, void *);
-extern void fn_800AAE78(...);
+extern void fn_800AAE78(void *p, int a, int b, int c);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void SetString(...);
@@ -33,7 +33,7 @@ extern void fn_8013E2C8(...);
 extern void fn_8013E300(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
-extern void fn_8013FED0(...);
+extern void fn_8013FED0(void *p);
 extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
@@ -1008,24 +1008,9 @@ asm void fn_80174CF4(...) {
     blr
 }
 
-asm void fn_80174E0C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0xcc
-    li r5, -0x1
-    stw r0, 0x14(r1)
-    li r6, -0x1
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800AAE78
-    mr r3, r31
-    bl fn_8013FED0
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80174E0C(void *p) {
+    fn_800AAE78(p, 0xcc, -1, -1);
+    fn_8013FED0(p);
 }
 
 asm void fn_80174E4C(...) {

@@ -24,8 +24,8 @@ extern void DestroyString(...);
 extern void fn_8013F6B8(...);
 extern void fn_8013F748(...);
 extern void fn_8013FDA0(...);
-extern void MoveWorkValueToEnd(...);
-extern void FindWorkValue(...);
+extern void MoveWorkValueToEnd(void* arg0, void* arg1);
+extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
@@ -1786,24 +1786,8 @@ asm void fn_801CE7F4(...) {
     blr
 }
 
-asm void fn_801CEC28(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801CEC28(void* arg0) {
+    MoveWorkValueToEnd(arg0, (void*)FindWorkValue(arg0, 0, 0));
 }
 
 asm void fn_801CEC68(...) {

@@ -21,7 +21,7 @@ extern void fn_800256CC(...);
 extern void fn_80026204(...);
 extern void fn_80026374(void *);
 extern void fn_80026544(void *);
-extern void fn_8002662C(...);
+extern void fn_8002662C(void);
 extern void fn_8002AB9C(...);
 extern void fn_8002AD04(...);
 extern void fn_8002F658(...);
@@ -31,7 +31,7 @@ extern void fn_8003AFA0(...);
 extern void fn_8003E8DC(void *);
 extern void fn_80050C90(...);
 extern void fn_800BEAC0(...);
-extern void fn_80104480(...);
+extern void fn_80104480(void *);
 extern void fn_8017A430(...);
 extern void fn_8017A5EC(...);
 extern void fn_8017A810(...);
@@ -1189,22 +1189,7 @@ asm void fn_80026570(...) {
     blr
 }
 
-asm void fn_8002662C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x1a4
-    bl fn_80104480
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r3, 0x280(r3)
-    addi r3, r3, 0x1a4
-    bl fn_80104480
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002662C(void) {
+    fn_80104480(BattleAnimState + 0x1a4);
+    fn_80104480((char *)*(void **)(BattleAnimState + 0x280) + 0x1a4);
 }
