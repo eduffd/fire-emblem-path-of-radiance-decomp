@@ -66,6 +66,7 @@ be shipped while the real config fails it.
 
 Usage: python3 -m tools.fe9.check_fixtures [name ...]
 """
+from bisect import bisect_right
 import importlib.util
 import json
 import os
@@ -581,10 +582,17 @@ def check_resolve():
                 (int(m.group(3), 16), i))
     splits = read_splits(REPO / SPLITS)
 
+    # Live tiling makes positive-width claim intervals disjoint.
+    intervals = sorted(
+        (int(r.start), int(r.end), name)
+        for name, regions in splits.items() for r in regions
+        if int(r.start) < int(r.end))
+    starts = [start for start, _, _ in intervals]
+
     def owner(vma: int) -> str:
-        for name, regions in splits.items():
-            if any(r.start <= vma < r.end for r in regions):
-                return name
+        index = bisect_right(starts, vma) - 1
+        if index >= 0 and vma < intervals[index][1]:
+            return intervals[index][2]
         return "(no unit claim)"
 
     dups = {name: rows for name, rows in by_name.items() if len(rows) > 1}
