@@ -1962,25 +1962,11 @@ asm void fn_801FA00C(...) {
     blr
 }
 
-asm void fn_801FA478(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lfs f1, 0x3c(r3)
-    lfs f0, 0x44(r3)
-    fsubs f0, f1, f0
-    stfs f0, 0x3c(r3)
-    lwz r4, 0x48(r3)
-    subic. r0, r4, 0x1
-    stw r0, 0x48(r3)
-    bge L801FA4A8
-    bl ProcClearCallback
-    L801FA4A8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FA478(void *arg0) {
+    *(float *)((char *)arg0 + 0x3c) -= *(float *)((char *)arg0 + 0x44);
+    if (--*(int *)((char *)arg0 + 0x48) < 0) {
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801FA4B8(...) {
@@ -2239,25 +2225,11 @@ asm void fn_801FA5DC(...) {
     blr
 }
 
-asm void fn_801FA874(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lfs f1, 0x38(r3)
-    lfs f0, 0x40(r3)
-    fsubs f0, f1, f0
-    stfs f0, 0x38(r3)
-    lwz r4, 0x44(r3)
-    subic. r0, r4, 0x1
-    stw r0, 0x44(r3)
-    bge L801FA8A4
-    bl ProcClearCallback
-    L801FA8A4:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FA874(void *arg0) {
+    *(float *)((char *)arg0 + 0x38) -= *(float *)((char *)arg0 + 0x40);
+    if (--*(int *)((char *)arg0 + 0x44) < 0) {
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801FA8B4(...) {

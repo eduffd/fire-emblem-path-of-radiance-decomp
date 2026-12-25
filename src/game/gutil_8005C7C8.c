@@ -2655,28 +2655,11 @@ void fn_8005EB80(void *arg0, void *arg1) {
     }
 }
 
-asm void fn_8005EBCC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L8005EC00
-    bl fn_8005EA14
-    mr r3, r30
-    mr r4, r31
-    lis r5, 0x4040
-    bl fn_8005EC18
-    L8005EC00:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005EBCC(void *arg0, void *arg1) {
+    if (arg0 != 0) {
+        fn_8005EA14(arg0);
+        fn_8005EC18(arg0, arg1, 0x40400000);
+    }
 }
 
 asm void fn_8005EC18(void *arg0, void *arg1, int arg2) {

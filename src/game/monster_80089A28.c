@@ -67,7 +67,7 @@ extern void Prim2DBeginStateSetup(void);
 extern void fn_8000BD98(void*);
 extern void DestroyProcInstances(...);
 extern void FindProcInstance(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
 extern void CreateProcInstance(...);
 extern void fn_8000D864(...);
@@ -102,8 +102,8 @@ extern void fn_8003DAC4(...);
 extern void fn_80059EB8(...);
 extern void fn_8005A310(...);
 extern void fn_8005AC24(...);
-extern void fn_80060638(...);
-extern void fn_800688D4(...);
+extern void *fn_80060638(void *);
+extern void fn_800688D4(void *, void *, void *, int, void *);
 extern void fn_80069010(...);
 extern void fn_800690D4(...);
 extern void fn_80069354(...);
@@ -112,7 +112,7 @@ extern void fn_80069EA8(...);
 extern void fn_8006A374(...);
 extern void fn_8006A37C(...);
 extern void GXInitTexObjFromEntry(...);
-extern void fn_8006EEFC(...);
+extern void fn_8006EEFC(void *, void *);
 extern void fn_8007AD6C(...);
 extern void fn_8007B4D8(...);
 extern void fn_8007BA4C(...);
@@ -3326,48 +3326,16 @@ void fn_8008CD64(float arg0) {
     Prim2DEndStateSetup();
 }
 
-asm void fn_8008CD9C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026CC88@ha
-    la r3, lbl_803674F0
-    addi r4, r4, lbl_8026CC88@l
-    stw r0, 0x14(r1)
-    addi r4, r4, 0x5b
-    bl fn_8006EEFC
-    lis r4, lbl_8026CC88@ha
-    la r3, lbl_803674F4
-    addi r4, r4, lbl_8026CC88@l
-    addi r4, r4, 0x6c
-    bl fn_8006EEFC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008CD9C(void) {
+    fn_8006EEFC(&lbl_803674F0, lbl_8026CC88 + 0x5b);
+    fn_8006EEFC(&lbl_803674F4, lbl_8026CC88 + 0x6c);
 }
 
-asm void fn_8008CDE0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r3, 0x0
-    stw r0, 0x14(r1)
-    beq L8CE18
-    stw r4, 0x90(r3)
-    bl fn_80060638
-    lis r5, lbl_8026CD08@ha
-    lis r4, fn_8008CE28@ha
-    addi r7, r5, lbl_8026CD08@l
-    li r6, 0x4000
-    addi r5, r4, fn_8008CE28@l
-    addi r4, r7, 0x1d
-    bl fn_800688D4
-    L8CE18:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008CDE0(void *arg0, void *arg1) {
+    if (arg0 != 0) {
+        *(void **)((char *)arg0 + 0x90) = arg1;
+        fn_800688D4(fn_80060638(arg0), lbl_8026CD08 + 0x1d, (void *)fn_8008CE28, 0x4000, lbl_8026CD08);
+    }
 }
 
 asm void fn_8008CE28(...) {
@@ -4063,27 +4031,12 @@ asm void fn_8008D6D8(...) {
     blr
 }
 
-asm void fn_8008D7EC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r4, 0x3a(r3)
-    lbz r0, 0x3c(r3)
-    add r0, r4, r0
-    stb r0, 0x3a(r3)
-    lbz r4, 0x3a(r3)
-    lbz r0, 0x3b(r3)
-    extsb r4, r4
-    extsb r0, r0
-    cmpw r4, r0
-    bne L8D824
-    bl ProcClearCallback
-    L8D824:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008D7EC(void *p) {
+    unsigned char *q = (unsigned char *)p;
+    q[0x3a] += q[0x3c];
+    if ((signed char)q[0x3a] == (signed char)q[0x3b]) {
+        ProcClearCallback(p);
+    }
 }
 
 void fn_8008D834(void *p) {
@@ -8467,55 +8420,23 @@ asm void fn_800918B0(...) {
     blr
 }
 
-asm void fn_8009197C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_803120A0@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    addi r31, r3, lbl_803120A0@l
-    b L919B8
-    L91998:
-    cmpwi r0, 0x0
-    beq L919B8
-    lwz r3, lbl_803674F8(r0)
-    subi r3, r3, 0x1
-    slwi r0, r3, 2
-    stw r3, lbl_803674F8(r0)
-    lwzx r3, r31, r0
-    bl ProcClearCallback
-    L919B8:
-    lwz r0, lbl_803674F8(r0)
-    cmpwi r0, 0x0
-    bne L91998
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8009197C(void) {
+    while (lbl_803674F8 != 0) {
+        if (lbl_803674F8 == 0) {
+            continue;
+        }
+        lbl_803674F8--;
+        ProcClearCallback(((void **)lbl_803120A0)[lbl_803674F8]);
+    }
 }
 
-asm void fn_800919D8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, lbl_803674F8(r0)
-    cmpwi r3, 0x0
-    beq L91A0C
-    subi r4, r3, 0x1
-    lis r3, lbl_803120A0@ha
-    slwi r0, r4, 2
-    stw r4, lbl_803674F8(r0)
-    addi r3, r3, lbl_803120A0@l
-    lwzx r3, r3, r0
-    bl ProcClearCallback
-    L91A0C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800919D8(void) {
+    int count = lbl_803674F8;
+    if (count != 0) {
+        int idx = count - 1;
+        lbl_803674F8 = idx;
+        ProcClearCallback(((void **)lbl_803120A0)[idx]);
+    }
 }
 
 asm void fn_80091A1C(...) {
