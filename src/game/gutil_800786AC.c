@@ -110,14 +110,9 @@ asm void fn_800787CC(...) {
     blr
 }
 
-asm void fn_800787F8(...) {
-    nofralloc
-    lis r3, BMapMenuState@ha
-    li r0, 0xf
-    addi r4, r3, BMapMenuState@l
-    li r3, 0x5
-    stb r0, 0x8(r4)
-    blr
+int fn_800787F8(void) {
+    BMapMenuState[8] = 0xf;
+    return 5;
 }
 
 asm void fn_80078810(...) {

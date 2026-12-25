@@ -9,7 +9,7 @@ extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ResolveMessageText(...);
+extern void ResolveMessageText(void *);
 extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_800506E0(...);
@@ -955,15 +955,6 @@ asm void fn_8013C194(...) {
     blr
 }
 
-asm void fn_8013C388(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x4(r3)
-    bl ResolveMessageText
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8013C388(void *p) {
+    ResolveMessageText(*(void **)((char *)p + 4));
 }

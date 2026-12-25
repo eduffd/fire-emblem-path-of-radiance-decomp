@@ -2,7 +2,7 @@
 extern void FindNamedData(...);
 extern void FindNamedEntry(...);
 extern void ResolveMessageText(...);
-extern void fn_800173B4(...);
+extern void fn_800173B4(void *, void *);
 extern void fn_80019E8C(...);
 extern void GetItemFlags(...);
 extern void fn_8001D580(...);
@@ -1601,18 +1601,8 @@ asm void fn_8003B658(...) {
     blr
 }
 
-asm void fn_8003B69C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    addi r3, r3, 0x236
-    stw r0, 0x14(r1)
-    bl fn_800173B4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8003B69C(void *p) {
+    fn_800173B4((char *)p + 0x236, p);
 }
 
 asm void fn_8003B6C4(...) {

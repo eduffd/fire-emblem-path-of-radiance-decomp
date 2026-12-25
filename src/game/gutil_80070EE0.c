@@ -33,7 +33,7 @@ extern void fn_8008BBF8(...);
 extern void fn_8008BF68(...);
 extern void fn_8008C1D8(...);
 extern void GetPaletteColor(...);
-extern void fn_8018DAD4(...);
+extern void fn_8018DAD4(void);
 extern void fn_8018DB10(...);
 extern void fn_8018DBD8(...);
 extern void fn_801A6FB4(...);
@@ -905,16 +905,8 @@ asm void fn_800719E4(...) {
     blr
 }
 
-asm void fn_80071B34(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8018DAD4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80071B34(void) {
+    fn_8018DAD4();
 }
 
 asm void fn_80071B54(...) {

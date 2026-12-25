@@ -75,7 +75,7 @@ extern void fn_801A6C18(...);
 extern void fn_801A7D78(...);
 extern void fn_801A7F5C(...);
 extern void fn_801A7FA4(...);
-extern void fn_801A7FF4(...);
+extern void *fn_801A7FF4(void *);
 extern void fn_801A8010(...);
 extern void fn_801A80D8(...);
 extern void fn_801A8268(...);
@@ -3488,16 +3488,11 @@ asm void fn_801A7FA4(...) {
     blr
 }
 
-asm void fn_801A7FF4(...) {
-    nofralloc
-    lbz r0, 0x2c8(r3)
-    extsb. r0, r0
-    bgt L801A8008
-    la r3, lbl_80367218(r13)
-    blr
-    L801A8008:
-    addi r3, r3, 0x284
-    blr
+void *fn_801A7FF4(void *p) {
+    if (*(signed char *)((char *)p + 0x2c8) <= 0) {
+        return &lbl_80367218;
+    }
+    return (char *)p + 0x284;
 }
 
 asm void fn_801A8010(...) {

@@ -9,12 +9,12 @@ extern void PADReset(...);
 extern void SISetSamplingRate(...);
 extern void __div2i(...);
 extern void ProcJumpToLabel(...);
-extern void CreateProcChild(...);
+extern void CreateProcChild(void *, void *);
 extern void fn_80019E04(...);
 extern void fn_800256CC(...);
 extern void fn_80026204(...);
-extern void fn_80026374(...);
-extern void fn_80026544(...);
+extern void fn_80026374(void *);
+extern void fn_80026544(void *);
 extern void fn_8002662C(...);
 extern void fn_8002AB9C(...);
 extern void fn_8002AD04(...);
@@ -22,7 +22,7 @@ extern void fn_8002F658(...);
 extern void fn_8002F740(...);
 extern void DumpBattleAnimFields(...);
 extern void fn_8003AFA0(...);
-extern void fn_8003E8DC(...);
+extern void fn_8003E8DC(void *);
 extern void fn_80050C90(...);
 extern void fn_800BEAC0(...);
 extern void fn_80104480(...);
@@ -39,7 +39,7 @@ extern void fn_8019C110(...);
 extern void fn_801A48A4(...);
 extern void fn_801A4958(...);
 extern void fn_801A4A88(...);
-extern void fn_801A4BE0(...);
+extern void fn_801A4BE0(void *);
 extern void fn_801A75DC(...);
 extern void fn_801EDA48(...);
 extern void fn_801EDA88(...);
@@ -737,31 +737,12 @@ asm void fn_80025F0C(...) {
     blr
 }
 
-asm void fn_80025FA4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x30(r3)
-    bl fn_8003E8DC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80025FA4(void *p) {
+    fn_8003E8DC(*(void **)((char *)p + 0x30));
 }
 
-asm void fn_80025FC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A4BE0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80025FC8(void) {
+    fn_801A4BE0(BattleAnimState);
 }
 
 asm void fn_80025FF0(...) {
@@ -1034,19 +1015,8 @@ asm void fn_8002629C(...) {
     blr
 }
 
-asm void fn_80026374(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_802847EC@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_802847EC@l
-    bl CreateProcChild
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80026374(void *p) {
+    CreateProcChild(lbl_802847EC, p);
 }
 
 asm void fn_800263A0(...) {
@@ -1165,19 +1135,8 @@ asm void fn_800264BC(...) {
     blr
 }
 
-asm void fn_80026544(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_802847C8@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_802847C8@l
-    bl CreateProcChild
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80026544(void *p) {
+    CreateProcChild(lbl_802847C8, p);
 }
 
 asm void fn_80026570(...) {

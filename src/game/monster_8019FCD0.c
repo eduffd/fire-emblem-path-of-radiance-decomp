@@ -3,7 +3,7 @@ extern void FindProcInstance(...);
 extern void CreateProcInstance(...);
 extern void fn_80013864(...);
 extern void fn_80016180(...);
-extern void fn_800177E0(...);
+extern void fn_800177E0(void);
 extern void fn_80017840(...);
 extern void fn_800187F0(...);
 extern void fn_80018ADC(...);
@@ -20,7 +20,7 @@ extern void fn_80048A70(...);
 extern void fn_8004E9D8(...);
 extern void fn_80050C90(...);
 extern void fn_800590D8(...);
-extern void GetEventProcInstance(...);
+extern void GetEventProcInstance(void);
 extern void HasSkill(...);
 extern void fn_80127C48(...);
 extern void fn_8014C798(...);
@@ -142,18 +142,10 @@ asm void fn_8019FD40(...) {
     blr
 }
 
-asm void fn_8019FE2C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl GetEventProcInstance
-    bl fn_800177E0
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8019FE2C(void) {
+    GetEventProcInstance();
+    fn_800177E0();
+    return 1;
 }
 
 asm void fn_8019FE54(...) {

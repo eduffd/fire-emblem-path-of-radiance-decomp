@@ -2,8 +2,8 @@
 extern void fn_800156A0(...);
 extern void fn_80015718(...);
 extern void fn_8001594C(...);
-extern void fn_800F20E0(...);
-extern void fn_800F214C(...);
+extern void fn_800F20E0(void);
+extern void fn_800F214C(void);
 
 extern unsigned char lbl_802CA264[];
 
@@ -80,15 +80,7 @@ asm void fn_801EBE88(...) {
     blr
 }
 
-asm void fn_801EBF7C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_800F214C
-    bl fn_800F20E0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EBF7C(void) {
+    fn_800F214C();
+    fn_800F20E0();
 }

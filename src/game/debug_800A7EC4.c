@@ -25,26 +25,26 @@ extern void ProcClearCallback(...);
 extern void CreateProcInstance(...);
 extern void fn_8000CEE4(...);
 extern void FindNamedEntry(...);
-extern void ResolveMessageText(...);
+extern void ResolveMessageText(void *);
 extern void fn_8005C7C8(...);
 extern void fn_8005C84C(...);
 extern void GXInitTexObjFromEntry(...);
-extern void fn_8006EDA0(...);
+extern void fn_8006EDA0(void *);
 extern void fn_8006EEFC(...);
 extern void fn_8007C378(...);
-extern void fn_8009A514(...);
-extern void fn_8009A54C(...);
-extern void fn_8009A584(...);
-extern void fn_8009A5BC(...);
-extern void fn_8009A5F4(...);
+extern void fn_8009A514(void);
+extern void fn_8009A54C(void);
+extern void fn_8009A584(void);
+extern void fn_8009A5BC(void);
+extern void fn_8009A5F4(void);
 extern void fn_8009A61C(...);
 extern void fn_800A5C88(...);
 extern void fn_800A5D1C(...);
-extern void fn_800A6A3C(...);
-extern void fn_800A6A74(...);
-extern void fn_800A6AAC(...);
-extern void fn_800A6AE4(...);
-extern void fn_800A6B1C(...);
+extern void fn_800A6A3C(void);
+extern void fn_800A6A74(void);
+extern void fn_800A6AAC(void);
+extern void fn_800A6AE4(void);
+extern void fn_800A6B1C(void);
 extern void fn_800A6B44(...);
 extern void fn_800A7EC0(...);
 extern void fn_800C426C(...);
@@ -54,11 +54,11 @@ extern void fn_80109180(...);
 extern void StartSoundEffect(...);
 extern void fn_801481CC(...);
 extern void fn_80148618(...);
-extern void fn_8018DB4C(...);
-extern void fn_8018DB90(...);
-extern void fn_8018DC18(...);
-extern void fn_8018DC58(...);
-extern void fn_8018DC98(...);
+extern void fn_8018DB4C(void);
+extern void fn_8018DB90(void);
+extern void fn_8018DC18(void);
+extern void fn_8018DC58(void);
+extern void fn_8018DC98(void);
 extern void fn_8018DCC0(...);
 extern void fn_8022C414(...);
 extern void memset(...);
@@ -378,17 +378,8 @@ asm void fn_800A80F0(...) {
     blr
 }
 
-asm void fn_800A828C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    addi r3, r3, 0x30
-    stw r0, 0x14(r1)
-    bl fn_8006EDA0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A828C(void *p) {
+    fn_8006EDA0((char *)p + 0x30);
 }
 
 asm void fn_800A82B0(...) {
@@ -483,74 +474,34 @@ asm void fn_800A83C8(...) {
     blr
 }
 
-asm void fn_800A8400(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8009A514
-    bl fn_800A6A3C
-    bl fn_8018DB4C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8400(void) {
+    fn_8009A514();
+    fn_800A6A3C();
+    fn_8018DB4C();
 }
 
-asm void fn_800A8428(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8009A54C
-    bl fn_800A6A74
-    bl fn_8018DB90
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8428(void) {
+    fn_8009A54C();
+    fn_800A6A74();
+    fn_8018DB90();
 }
 
-asm void fn_800A8450(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8009A584
-    bl fn_800A6AAC
-    bl fn_8018DC18
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8450(void) {
+    fn_8009A584();
+    fn_800A6AAC();
+    fn_8018DC18();
 }
 
-asm void fn_800A8478(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8009A5BC
-    bl fn_800A6AE4
-    bl fn_8018DC58
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8478(void) {
+    fn_8009A5BC();
+    fn_800A6AE4();
+    fn_8018DC58();
 }
 
-asm void fn_800A84A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8009A5F4
-    bl fn_800A6B1C
-    bl fn_8018DC98
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A84A0(void) {
+    fn_8009A5F4();
+    fn_800A6B1C();
+    fn_8018DC98();
 }
 
 asm void fn_800A84C8(...) {
@@ -975,17 +926,8 @@ asm void fn_800A8A2C(...) {
     blr
 }
 
-asm void fn_800A8A64(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x8(r3)
-    bl ResolveMessageText
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8A64(void *p) {
+    ResolveMessageText(*(void **)((char *)p + 8));
 }
 
 asm void fn_800A8A88(...) {

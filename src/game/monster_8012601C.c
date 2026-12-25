@@ -1,7 +1,7 @@
 
 extern void fn_8000BD98(...);
-extern void DestroyProcInstances(...);
-extern void ProcJumpToLabel(...);
+extern void DestroyProcInstances(void *);
+extern void ProcJumpToLabel(void *, int);
 extern void FindProcInstance(...);
 extern void CreateProcInstance(...);
 extern void FindNamedEntry(...);
@@ -69,7 +69,7 @@ extern unsigned char lbl_80320060[];
 extern unsigned char lbl_8032FE48[];
 extern unsigned char BMapState[];
 extern int lbl_80367110;
-extern char lbl_80367A6C;
+extern unsigned char lbl_80367A6C;
 
 asm void fn_8012601C(...) {
     nofralloc
@@ -88,17 +88,8 @@ asm void fn_8012601C(...) {
     blr
 }
 
-asm void fn_80126050(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r4, lbl_80367A6C(r0)
-    bl ProcJumpToLabel
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80126050(void *proc) {
+    ProcJumpToLabel(proc, lbl_80367A6C);
 }
 
 asm void fn_80126074(...) {
@@ -178,18 +169,8 @@ asm void fn_801260E4(...) {
     blr
 }
 
-asm void fn_80126184(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80290480@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80290480@l
-    bl DestroyProcInstances
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80126184(void) {
+    DestroyProcInstances(lbl_80290480);
 }
 
 asm void fn_801261AC(...) {

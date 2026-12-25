@@ -3,7 +3,7 @@ extern void fn_8000A3F8(...);
 extern void fn_8000A408(...);
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *, int);
 extern void ProcClearCallback(...);
 extern void fn_8000C5E0(...);
 extern void CreateProcChild(...);
@@ -384,17 +384,8 @@ asm void fn_8016F014(...) {
     blr
 }
 
-asm void fn_8016F0C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r4, 0x65(r3)
-    bl ProcJumpToLabel
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F0C4(void *proc) {
+    ProcJumpToLabel(proc, *(unsigned char *)((char *)proc + 0x65));
 }
 
 asm void fn_8016F0E8(...) {
