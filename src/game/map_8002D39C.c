@@ -1,6 +1,6 @@
 
 extern void fn_800C08AC(...);
-extern void fn_8014C718(...);
+extern void fn_8014C718(void*, void*);
 extern unsigned char lbl_80269210[];
 extern unsigned char BMapState[];
 
@@ -45,17 +45,6 @@ asm void fn_8002D3A0(...) {
     blr
 }
 
-asm void fn_8002D420(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, BMapState@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, BMapState@l
-    bl fn_8014C718
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002D420(void* arg0) {
+    fn_8014C718(BMapState, arg0);
 }

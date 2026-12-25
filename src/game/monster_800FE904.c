@@ -1,7 +1,7 @@
 
 extern void ProcJumpToLabel(void);
 extern void ProcClearCallback(void);
-extern void CreateProcChild(void);
+extern void CreateProcChild(void*, void*);
 extern void BuildPhaseForceMask(void);
 extern void fn_80015610(void);
 extern void fn_80016BDC(void);
@@ -462,20 +462,9 @@ asm void fn_800FF75C(...) {
     blr
 }
 
-asm void fn_800FF918(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8028E888@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_8028E888@l
-    bl CreateProcChild
-    bl fn_800288E4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800FF918(void* arg0) {
+    CreateProcChild(lbl_8028E888, arg0);
+    fn_800288E4();
 }
 
 asm void fn_800FF948(...) {

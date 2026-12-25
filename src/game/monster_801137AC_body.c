@@ -34,9 +34,9 @@ extern void fn_80151D50(void);
 extern void fn_801985C4(void);
 extern void fn_80198910(void);
 extern void fn_8019914C(void);
-extern void fn_801992F0(void);
+extern int fn_801992F0(void*);
 extern void fn_801992F8(void);
-extern void fn_80199310(void);
+extern int fn_80199310(void*);
 extern void fn_80199318(void);
 extern void fn_80203184(void);
 extern void fn_802031CC(void);
@@ -3052,42 +3052,14 @@ asm void fn_8011631C(...) {
     blr
 }
 
-asm void fn_8011654C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x11c(r3)
-    cmplwi r3, 0x0
-    beq L8011656C
-    bl fn_801992F0
-    b L80116570
-    L8011656C:
-    li r3, 0x0
-    L80116570:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8011654C(void* arg0) {
+    int* p = *(int**)((char*)arg0 + 0x11c);
+    return p ? fn_801992F0(p) : 0;
 }
 
-asm void fn_80116580(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x11c(r3)
-    cmplwi r3, 0x0
-    beq L801165A0
-    bl fn_80199310
-    b L801165A4
-    L801165A0:
-    li r3, -0x1
-    L801165A4:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80116580(void* arg0) {
+    int* p = *(int**)((char*)arg0 + 0x11c);
+    return p ? fn_80199310(p) : -1;
 }
 
 asm void fn_801165B4(...) {

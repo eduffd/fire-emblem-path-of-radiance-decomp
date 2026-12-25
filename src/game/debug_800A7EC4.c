@@ -26,7 +26,7 @@ extern void CreateProcInstance(...);
 extern void fn_8000CEE4(...);
 extern void FindNamedEntry(...);
 extern void ResolveMessageText(void *);
-extern void fn_8005C7C8(...);
+extern void fn_8005C7C8(void*);
 extern void fn_8005C84C(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8006EDA0(void *);
@@ -922,21 +922,9 @@ asm void fn_800A8A88(...) {
     blr
 }
 
-asm void fn_800A8AE4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    addi r3, r3, 0x30
-    stw r0, 0x14(r1)
-    bl fn_8006EDA0
-    lis r3, lbl_8026E470@ha
-    addi r3, r3, lbl_8026E470@l
-    addi r3, r3, 0x58
-    bl fn_8005C7C8
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8AE4(void* arg0) {
+    fn_8006EDA0((char*)arg0 + 0x30);
+    fn_8005C7C8(lbl_8026E470 + 0x58);
 }
 
 asm void fn_800A8B18(...) {
