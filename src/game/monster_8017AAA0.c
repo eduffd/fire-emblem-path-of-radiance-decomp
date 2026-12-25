@@ -1741,20 +1741,13 @@ asm void fn_8017C0EC(...) {
     blr
 }
 
-asm void fn_8017C140(...) {
-    nofralloc
-    li r4, 0x0
-    li r0, 0x2
-    stw r4, 0x34(r3)
-    lfs f0, lbl_8036AB94(r0)
-    lwz r4, 0x30(r3)
-    stw r0, 0x58(r4)
-    lwz r0, 0x38(r3)
-    lwz r4, 0x30(r3)
-    stw r0, 0x5c(r4)
-    lwz r3, 0x30(r3)
-    stfs f0, 0x60(r3)
-    blr
+void fn_8017C140(void *p) {
+    float v;
+    *(int *)((char *)p + 0x34) = 0;
+    v = lbl_8036AB94;
+    *(int *)((char *)(*(void **)((char *)p + 0x30)) + 0x58) = 2;
+    *(int *)((char *)(*(void **)((char *)p + 0x30)) + 0x5c) = *(int *)((char *)p + 0x38);
+    *(float *)((char *)(*(void **)((char *)p + 0x30)) + 0x60) = v;
 }
 
 asm void fn_8017C170(...) {

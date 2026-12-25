@@ -10,18 +10,12 @@ extern unsigned char BMapMenuState[];
 extern unsigned char BMapState[];
 extern double lbl_8036AB60;
 
-asm void fn_801772D8(...) {
-    nofralloc
-    lis r3, BMapState@ha
-    li r4, 0x0
-    addi r3, r3, BMapState@l
-    lbz r0, 0x51(r3)
-    cmplwi r0, 0x0
-    beq L772F4
-    li r4, 0x2
-    L772F4:
-    clrlwi r3, r4, 24
-    blr
+unsigned char fn_801772D8(void) {
+    int v = 0;
+    if (BMapState[0x51] != 0) {
+        v = 2;
+    }
+    return v;
 }
 
 asm void fn_801772FC(...) {

@@ -296,20 +296,17 @@ asm void fn_8004FC70(...) {
     blr
 }
 
-asm void fn_8004FE58(...) {
-    nofralloc
-    li r4, 0x0
-    li r0, -0x1
-    stb r4, 0x3(r3)
-    lfs f0, lbl_80368FCC(r0)
-    sth r4, 0x15c(r3)
-    sth r4, 0x0(r3)
-    sth r0, 0x16e(r3)
-    stb r0, 0x16d(r3)
-    stb r0, 0x16c(r3)
-    stfs f0, 0x170(r3)
-    stfs f0, 0x174(r3)
-    stfs f0, 0x178(r3)
-    stw r4, 0x17c(r3)
-    blr
+void fn_8004FE58(void *p) {
+    float v;
+    *(char *)((char *)p + 0x3) = 0;
+    v = lbl_80368FCC;
+    *(short *)((char *)p + 0x15c) = 0;
+    *(short *)((char *)p + 0x0) = 0;
+    *(short *)((char *)p + 0x16e) = -1;
+    *(char *)((char *)p + 0x16d) = -1;
+    *(char *)((char *)p + 0x16c) = -1;
+    *(float *)((char *)p + 0x170) = v;
+    *(float *)((char *)p + 0x174) = v;
+    *(float *)((char *)p + 0x178) = v;
+    *(int *)((char *)p + 0x17c) = 0;
 }

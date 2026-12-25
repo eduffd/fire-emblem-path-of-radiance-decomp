@@ -98,19 +98,11 @@ void fn_80025690(void *p, unsigned int v) {
     *(unsigned int *)((char *)p + 0x18) |= v;
 }
 
-asm void fn_800256A0(...) {
-    nofralloc
-    lwz r0, 0x4(r3)
-    nor r4, r4, r4
-    and r0, r0, r4
-    stw r0, 0x4(r3)
-    lwz r0, 0xc(r3)
-    and r0, r0, r4
-    stw r0, 0xc(r3)
-    lwz r0, 0x10(r3)
-    and r0, r0, r4
-    stw r0, 0x10(r3)
-    blr
+void fn_800256A0(void *p, unsigned int v) {
+    unsigned int mask = ~v;
+    *(unsigned int *)((char *)p + 0x4) &= mask;
+    *(unsigned int *)((char *)p + 0xc) &= mask;
+    *(unsigned int *)((char *)p + 0x10) &= mask;
 }
 
 asm void fn_800256CC(...) {

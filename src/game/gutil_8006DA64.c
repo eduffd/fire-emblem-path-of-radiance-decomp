@@ -1304,16 +1304,9 @@ int fn_8006EB9C(void) {
     return lbl_80367320;
 }
 
-asm void fn_8006EBA4(...) {
-    nofralloc
-    slwi r4, r4, 3
-    lwz r3, 0x8(r3)
-    addi r0, r4, 0x4
-    lwzx r3, r3, r0
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    blr
+int fn_8006EBA4(void *p, int idx) {
+    unsigned int v = *(unsigned int *)((char *)(*(void **)((char *)p + 0x8)) + (idx << 3) + 0x4);
+    return (-v | v) >> 31;
 }
 
 asm void fn_8006EBC4(...) {

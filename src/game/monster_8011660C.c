@@ -68,16 +68,12 @@ extern float lbl_8036A1C8;
 extern float lbl_8036A1D8;
 extern float lbl_8036A1DC;
 
-asm void fn_8011660C(...) {
-    nofralloc
-    stw r4, 0x1b8(r3)
-    lwz r0, 0x1b8(r3)
-    cmpwi r0, 0x1
-    blelr
-    li r0, 0x1
-    stb r0, 0x1a4(r3)
-    stb r0, 0x1a5(r3)
-    blr
+void fn_8011660C(void *p, int v) {
+    *(int *)((char *)p + 0x1b8) = v;
+    if (*(int *)((char *)p + 0x1b8) > 1) {
+        *(unsigned char *)((char *)p + 0x1a4) = 1;
+        *(unsigned char *)((char *)p + 0x1a5) = 1;
+    }
 }
 
 asm void fn_8011662C(...) {

@@ -197,20 +197,12 @@ asm void fn_80074E4C(...) {
     blr
 }
 
-asm void fn_80074EB0(...) {
-    nofralloc
-    lbz r0, 0x39(r5)
-    cmplwi r0, 0x0
-    beq L74EC4
-    li r3, 0x10
-    blr
-    L74EC4:
-    lis r3, BMapMenuState@ha
-    lbz r0, 0x3a(r5)
-    addi r4, r3, BMapMenuState@l
-    li r3, 0x5
-    stb r0, 0x14(r4)
-    blr
+int fn_80074EB0(void *a, void *b, void *c) {
+    if (*(unsigned char *)((char *)c + 0x39) != 0) {
+        return 0x10;
+    }
+    BMapMenuState[0x14] = *(unsigned char *)((char *)c + 0x3a);
+    return 5;
 }
 
 asm void fn_80074EDC(...) {

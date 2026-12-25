@@ -956,36 +956,20 @@ asm void fn_800F8E5C(...) {
     blr
 }
 
-asm void fn_800F8FF4(...) {
-    nofralloc
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF9010
-    lbz r4, 0x250(r3)
-    addi r0, r4, 0x1
-    stb r0, 0x250(r3)
-    blr
-    LF9010:
-    lbz r4, 0x251(r3)
-    addi r0, r4, 0x1
-    stb r0, 0x251(r3)
-    blr
+void fn_800F8FF4(void *p) {
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)((char *)p + 0x250))++;
+    } else {
+        (*(unsigned char *)((char *)p + 0x251))++;
+    }
 }
 
-asm void fn_800F9020(...) {
-    nofralloc
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF903c
-    lbz r4, 0x250(r3)
-    addi r0, r4, 0x1
-    stb r0, 0x250(r3)
-    blr
-    LF903c:
-    lbz r4, 0x251(r3)
-    addi r0, r4, 0x1
-    stb r0, 0x251(r3)
-    blr
+void fn_800F9020(void *p) {
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)((char *)p + 0x250))++;
+    } else {
+        (*(unsigned char *)((char *)p + 0x251))++;
+    }
 }
 
 asm void fn_800F904C(...) {

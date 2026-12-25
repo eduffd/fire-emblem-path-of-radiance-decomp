@@ -925,15 +925,8 @@ asm void fn_80070084(...) {
     blr
 }
 
-asm void fn_800701E0(...) {
-    nofralloc
-    lbz r0, lbl_80366DE9(r0)
-    clrlwi r3, r5, 24
-    extsb r0, r0
-    subf r0, r3, r0
-    cntlzw r0, r0
-    extrwi r3, r0, 8, 19
-    blr
+unsigned char fn_800701E0(void *a, void *b, unsigned char c) {
+    return c == lbl_80366DE9;
 }
 
 asm void fn_800701FC(...) {
