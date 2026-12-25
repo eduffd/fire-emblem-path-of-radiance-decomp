@@ -1495,29 +1495,15 @@ asm void fn_8017BD58(...) {
     blr
 }
 
-asm void fn_8017BE00(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x30(r3)
-    lwz r3, 0x38(r3)
-    lwz r5, 0x4c(r4)
-    lbz r4, 0x18(r3)
-    addi r3, r5, 0x1bc
-    bl fn_80105D4C
-    lwz r3, 0x30(r31)
-    li r0, 0x0
-    stb r0, 0x3c(r3)
-    lwz r3, 0x30(r31)
-    stw r0, 0x58(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017BE00(void *arg0) {
+    void *r;
+    unsigned char *s;
+    r = *(void **)((char *)arg0 + 0x30);
+    s = *(unsigned char **)((char *)arg0 + 0x38);
+    fn_80105D4C((char *)*(void **)((char *)r + 0x4c) + 0x1bc,
+                *(unsigned char *)(s + 0x18));
+    *(unsigned char *)((char *)*(void **)((char *)arg0 + 0x30) + 0x3c) = 0;
+    *(unsigned int *)((char *)*(void **)((char *)arg0 + 0x30) + 0x58) = 0;
 }
 
 asm void fn_8017BE54(...) {
@@ -1706,29 +1692,15 @@ asm void fn_8017C05C(...) {
     blr
 }
 
-asm void fn_8017C0EC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x30(r3)
-    lwz r3, 0x38(r3)
-    lwz r5, 0x4c(r4)
-    lbz r4, 0x18(r3)
-    addi r3, r5, 0x1bc
-    bl fn_80105CEC
-    lwz r3, 0x30(r31)
-    li r0, 0x0
-    stb r0, 0x3c(r3)
-    lwz r3, 0x30(r31)
-    stw r0, 0x58(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8017C0EC(void *arg0) {
+    void *r;
+    unsigned char *s;
+    r = *(void **)((char *)arg0 + 0x30);
+    s = *(unsigned char **)((char *)arg0 + 0x38);
+    fn_80105CEC((char *)*(void **)((char *)r + 0x4c) + 0x1bc,
+                *(unsigned char *)(s + 0x18));
+    *(unsigned char *)((char *)*(void **)((char *)arg0 + 0x30) + 0x3c) = 0;
+    *(unsigned int *)((char *)*(void **)((char *)arg0 + 0x30) + 0x58) = 0;
 }
 
 void fn_8017C140(void *p) {

@@ -1,11 +1,11 @@
 
 extern void ProcJumpToLabel(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void ResolveMessageText(...);
 extern void fn_80056AE0(...);
 extern void fn_80109B54(...);
 extern void fn_80109BA8(...);
-extern void fn_8012C9E8(...);
+extern int fn_8012C9E8(void *, char *);
 extern unsigned char lbl_80275AC0[];
 extern unsigned char lbl_80290EB0[];
 extern unsigned char lbl_80290FA0[];
@@ -58,44 +58,16 @@ asm void fn_8012C700(...) {
     blr
 }
 
-asm void fn_8012C788(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80291084@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80291084@l
-    bl CreateProcChild
-    stw r31, 0x54(r3)
-    li r0, 0x2
-    stb r0, 0x6c(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012C788(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_80291084, arg1);
+    *(void **)((char *)p + 0x54) = arg0;
+    *(unsigned char *)((char *)p + 0x6c) = 2;
 }
 
-asm void fn_8012C7C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80291084@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_80291084@l
-    bl CreateProcChild
-    stw r31, 0x54(r3)
-    li r0, 0x1
-    stb r0, 0x6c(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012C7C8(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_80291084, arg1);
+    *(void **)((char *)p + 0x54) = arg0;
+    *(unsigned char *)((char *)p + 0x6c) = 1;
 }
 
 asm void fn_8012C808(...) {
@@ -200,43 +172,15 @@ asm void fn_8012C808(...) {
     blr
 }
 
-asm void fn_8012C964(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80290FA0@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80290FA0@l
-    bl CreateProcChild
-    li r4, 0x0
-    li r0, 0x3
-    stw r4, 0x54(r3)
-    stb r0, 0x6c(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012C964(void *arg0) {
+    void *p = CreateProcChild(lbl_80290FA0, arg0);
+    *(void **)((char *)p + 0x54) = 0;
+    *(unsigned char *)((char *)p + 0x6c) = 3;
 }
 
-asm void fn_8012C9A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80290EB0@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80290EB0@l
-    bl CreateProcChild
-    li r0, 0x0
-    lis r4, fn_8012C9E8@ha
-    stb r0, 0x60(r3)
-    addi r4, r4, fn_8012C9E8@l
-    li r0, 0x4
-    stw r4, 0x54(r3)
-    stb r0, 0x6c(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012C9A0(void *arg0) {
+    void *p = CreateProcChild(lbl_80290EB0, arg0);
+    *(unsigned char *)((char *)p + 0x60) = 0;
+    *(void **)((char *)p + 0x54) = (void *)fn_8012C9E8;
+    *(unsigned char *)((char *)p + 0x6c) = 4;
 }

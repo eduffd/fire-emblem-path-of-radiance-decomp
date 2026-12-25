@@ -7,7 +7,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void ResolveMessageText(...);
 extern void DrawText(...);
 extern void GetScaledFontHeight(...);
@@ -24,9 +24,9 @@ extern void fn_80037004(...);
 extern void fn_8003701C(...);
 extern void fn_8003B938(...);
 extern void fn_8003F670(...);
-extern void fn_8003FCCC(...);
+extern void *fn_8003FCCC(void *);
 extern void fn_8005AC24(...);
-extern void fn_8005BA10(...);
+extern unsigned char fn_8005BA10(void *);
 extern void fn_8005C8B4(unsigned char*);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
@@ -953,32 +953,12 @@ void fn_801812A0(void) {
     fn_8005C8B4(lbl_802789F0 + 0x116);
 }
 
-asm void fn_801812CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802789F0@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_802789F0@l
-    addi r3, r3, 0x116
-    bl fn_8005BA10
-    clrlwi. r0, r3, 24
-    beq L81314
-    lis r3, lbl_802789F0@ha
-    addi r3, r3, lbl_802789F0@l
-    addi r3, r3, 0x116
-    bl fn_8003FCCC
-    stw r3, 0x44(r31)
-    mr r3, r31
-    bl ProcClearCallback
-    L81314:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801812CC(void *arg0) {
+    if (fn_8005BA10(&lbl_802789F0[0x116])) {
+        *(void **)((char *)arg0 + 0x44) =
+            fn_8003FCCC((unsigned char *)((unsigned int)lbl_802789F0 + 0x116));
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_80181328(...) {

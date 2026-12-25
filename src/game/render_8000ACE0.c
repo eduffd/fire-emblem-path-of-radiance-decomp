@@ -1,7 +1,7 @@
 
 extern void fn_8000B4D0(void);
 extern void fn_8000B9A4(...);
-extern void DestroyProcInstances(...);
+extern void DestroyProcInstances(void *);
 extern void DestroyProcInstance(void *);
 extern void CreateProcChild(void *, void *);
 extern void CreateProcInstance(void *, void *);
@@ -70,25 +70,10 @@ asm void fn_8000ACE0(...) {
     blr
 }
 
-asm void fn_8000ADA0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4(r3)
-    lwz r3, 0x4(r3)
-    bl DestroyProcInstances
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000ADA0(void *p) {
+    DestroyProcInstances(*(void **)((char *)*(char **)((char *)p + 4) + 4));
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
 asm void fn_8000ADE4(...) {
@@ -158,28 +143,12 @@ asm void fn_8000ADE4(...) {
     blr
 }
 
-asm void fn_8000AEB4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4(r3)
-    lwz r0, 0x0(r3)
-    lwz r3, 0x4(r3)
-    srwi r0, r0, 16
-    extsh r4, r0
-    bl CreateProcInstance
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000AEB4(void *p) {
+    char *q;
+    q = *(char **)((char *)p + 4);
+    CreateProcInstance(*(void **)(q + 4), (void *)(short)(*(unsigned int *)q >> 16));
+    *(char **)((char *)p + 4) = *(char **)((char *)p + 4) + 8;
+    return 1;
 }
 
 int fn_8000AF04(void *p) {
@@ -1235,7 +1204,7 @@ asm void fn_8000BE54(...) {
     blr
 }
 
-asm void DestroyProcInstances(...) {
+asm void DestroyProcInstances(void *) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0

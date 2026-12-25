@@ -1,7 +1,7 @@
 
-extern void FindProcInstanceByName(...);
-extern void fn_8000BD98(...);
-extern void ProcClearCallback(...);
+extern void* FindProcInstanceByName(void*);
+extern void fn_8000BD98(void*);
+extern void ProcClearCallback(void*);
 extern void CreateProcChild(...);
 extern void ResolveMessageText(...);
 extern void fn_80013864(...);
@@ -38,8 +38,8 @@ extern void fn_801C1AC8(...);
 extern void fn_801C1BC0(...);
 extern void fn_801C1C64(...);
 extern void fn_801C1D54(...);
-extern void fn_801CF760(...);
-extern void fn_801CFCB4(...);
+extern void* fn_801CF760(const char*);
+extern void fn_801CFCB4(void*);
 extern void fn_801CFD40(...);
 extern void fn_801CFD60(...);
 extern void fn_801CFD8C(...);
@@ -325,51 +325,19 @@ asm int fn_800B864C(void) {
     blr
 }
 
-asm void fn_800B870C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lis r0, 0x8000
-    cmplw r3, r0
-    blt LB8730
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB8738
-    LB8730:
-    li r3, 0x0
-    b LB873c
-    LB8738:
-    bl FindProcInstanceByName
-    LB873c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800B870C(unsigned int arg0) {
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) {
+        return 0;
+    }
+    return FindProcInstanceByName((void*)arg0);
 }
 
-asm void fn_800B874C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lis r0, 0x8000
-    cmplw r3, r0
-    blt LB8770
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB8778
-    LB8770:
-    li r3, 0x0
-    b LB8780
-    LB8778:
-    bl fn_8000BD98
-    li r3, 0x0
-    LB8780:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B874C(unsigned int arg0) {
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) {
+        return 0;
+    }
+    fn_8000BD98((void*)arg0);
+    return 0;
 }
 
 unsigned char fn_800B8790(void) {
@@ -401,24 +369,10 @@ asm void fn_800B87B4(...) {
     blr
 }
 
-asm void fn_800B8804(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80089948
-    clrlwi. r0, r3, 24
-    bne LB882c
-    mr r3, r31
-    bl ProcClearCallback
-    LB882c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800B8804(void* arg0) {
+    if ((fn_80089948() & 0xFF) == 0) {
+        ProcClearCallback(arg0);
+    }
 }
 
 int fn_800B8840(void) {
@@ -471,24 +425,10 @@ asm void fn_800B88E8(...) {
     blr
 }
 
-asm void fn_800B8938(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80089ED8
-    clrlwi. r0, r3, 24
-    bne LB8960
-    mr r3, r31
-    bl ProcClearCallback
-    LB8960:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800B8938(void* arg0) {
+    if ((fn_80089ED8() & 0xFF) == 0) {
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_800B8974(...) {
@@ -1056,40 +996,21 @@ asm void fn_800B9060(...) {
     blr
 }
 
-asm void fn_800B90C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lis r0, 0x8000
-    cmplw r3, r0
-    blt LB90e8
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB90f0
-    LB90e8:
-    li r3, 0x0
-    b LB9120
-    LB90f0:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq LB9104
-    li r3, 0x0
-    b LB9120
-    LB9104:
-    bl fn_801CF760
-    cmplwi r3, 0x0
-    bne LB9118
-    li r3, 0x0
-    b LB9120
-    LB9118:
-    bl fn_801CFCB4
-    li r3, 0x1
-    LB9120:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B90C4(unsigned int arg0) {
+    void *r;
+
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) {
+        return 0;
+    }
+    if ((lbl_80367110 & 1) != 0) {
+        return 0;
+    }
+    r = fn_801CF760((char*)arg0);
+    if (r == 0) {
+        return 0;
+    }
+    fn_801CFCB4(r);
+    return 1;
 }
 
 asm void fn_800B9130(...) {

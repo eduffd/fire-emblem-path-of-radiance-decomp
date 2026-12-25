@@ -20,7 +20,7 @@ extern void MeasureTextWidth(...);
 extern void fn_80023EE0(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
-extern void StartSoundEffect(...);
+extern void StartSoundEffect(void *, int);
 extern void fn_801533F8(...);
 extern void fn_8015B954(...);
 extern void IsHelpProcActive(...);
@@ -749,25 +749,10 @@ asm void fn_8013CD90(...) {
     blr
 }
 
-asm void fn_8013CDCC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    lis r3, lbl_80276908@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80276908@l
-    addi r4, r4, BMapMenuState@l
-    li r0, 0x80
-    stb r0, 0x8(r4)
-    addi r3, r3, 0x73
-    li r4, 0x64
-    bl StartSoundEffect
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8013CDCC(void) {
+    BMapMenuState[0x8] = 0x80;
+    StartSoundEffect(lbl_80276908 + 0x73, 0x64);
+    return 1;
 }
 
 asm void fn_8013CE10(...) {

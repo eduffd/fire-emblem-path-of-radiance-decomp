@@ -702,21 +702,14 @@ asm void fn_801229C4(...) {
     blr
 }
 
-asm void fn_801229F8(...) {
-    nofralloc
-    lbz r4, 0x47(r3)
-    addi r0, r4, 0x1
-    stb r0, 0x47(r3)
-    lbz r4, 0x47(r3)
-    extsb r0, r4
-    cmpwi r0, 0x60
-    blelr
-    subi r0, r4, 0x40
-    stb r0, 0x47(r3)
-    lbz r4, 0x46(r3)
-    subi r0, r4, 0x40
-    stb r0, 0x46(r3)
-    blr
+void fn_801229F8(void *arg0) {
+    unsigned char *p;
+    p = (unsigned char *)arg0;
+    p[0x47] = p[0x47] + 1;
+    if ((signed char)p[0x47] > 0x60) {
+        p[0x47] = p[0x47] - 0x40;
+        p[0x46] = p[0x46] - 0x40;
+    }
 }
 
 asm void fn_80122A2C(...) {

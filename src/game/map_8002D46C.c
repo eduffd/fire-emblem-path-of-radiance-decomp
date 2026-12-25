@@ -44,7 +44,7 @@ extern void fn_80146AE4(...);
 extern void fn_80146AF0(void);
 extern void fn_80146BE4(...);
 extern void fn_80146C94(...);
-extern void fn_80147188(...);
+extern void fn_80147188(int);
 extern void fn_801481CC(...);
 extern void fn_8014832C(...);
 extern void fn_8014876C(...);
@@ -852,22 +852,11 @@ asm void fn_8002DEB4(...) {
     blr
 }
 
-asm void fn_8002DF54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    stw r0, 0x14(r1)
-    bl fn_80147188
-    li r3, 0x64
-    li r0, 0x0
-    stb r3, lbl_80367AEC(r0)
-    stb r3, lbl_80367AEE(r0)
-    stb r0, lbl_80367AF6(r0)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002DF54(void) {
+    fn_80147188(0);
+    lbl_80367AEC = 0x64;
+    lbl_80367AEE = 0x64;
+    lbl_80367AF6 = 0;
 }
 
 asm void fn_8002DF8C(...) {
