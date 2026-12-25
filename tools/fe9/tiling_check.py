@@ -65,6 +65,7 @@ verification files updated after that commit).
 Usage: python3 -m tools.fe9.tiling_check [--deep] [--only LAYER ...]
 """
 import contextlib
+import heapq
 import importlib.util
 import io
 import itertools
@@ -142,6 +143,33 @@ def _straddle_iv(claim, auto):
     if shares and not (auto[0] >= claim[0] and auto[1] <= claim[1]):
         return True
     return claim[0] == claim[1] and auto[0] < claim[0] < auto[1]
+
+
+def _overlap_pairs(claims):
+    """Every input-order (i, j) with i < j that check._overlaps rejects.
+
+    Sweep claims by start and keep positive-width regions whose end is past
+    the current start. Each active region satisfies both strict comparisons.
+    Zero-width markers sort before positive regions at the same start and
+    enter the active heap only when their own width is positive.
+    """
+    order = sorted(range(len(claims)),
+                   key=lambda i: (claims[i][1][0], claims[i][1][1]))
+    heap = []
+    active = set()
+    pairs = []
+    for i in order:
+        start, end, _ = claims[i][1]
+        while heap and heap[0][0] <= start:
+            _, old = heapq.heappop(heap)
+            active.discard(old)
+        for old in active:
+            pairs.append((old, i) if old < i else (i, old))
+        if end > start:
+            heapq.heappush(heap, (end, i))
+            active.add(i)
+    pairs.sort()
+    return pairs
 
 
 def _spec_gap_bytes(lo, hi, spans):
@@ -651,15 +679,11 @@ def run_live(report):
         t_claims = [(name, (int(r.start), int(r.end), r.section))
                     for name, rs in t_units.items() for r in rs]
         t_coll = 0
-        for i in range(len(t_claims)):
-            for j in range(i + 1, len(t_claims)):
-                a, b = t_claims[i][1], t_claims[j][1]
-                if check._overlaps(Region(a[2], a[0], a[1]),
-                                   Region(b[2], b[0], b[1])):
-                    t_coll += 1
-                    report.append(
-                        f"live {version} claims collide: "
-                        f"{t_claims[i][0]} and {t_claims[j][0]}")
+        for i, j in _overlap_pairs(t_claims):
+            t_coll += 1
+            report.append(
+                f"live {version} claims collide: "
+                f"{t_claims[i][0]} and {t_claims[j][0]}")
         target_notes.append(f"{version} {len(t_claims)} claims, {t_coll} "
                             f"collisions (auto join not live-checked)")
     return (f"{len(claims)} claims + {note}, {len(zeros)} zero-length "

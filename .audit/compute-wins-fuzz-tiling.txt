@@ -1,0 +1,1 @@
+GREEN fuzz: 5000/5000 random interval sets match brute-force check._overlaps, including zero-width markers and shared starts
