@@ -2515,29 +2515,17 @@ L80190008:
     addi r1, r1, 0x10
     blr
 }
-asm void fn_80190020(...) {
-    nofralloc
-    li r0, 0x8
-    li r5, 0x0
-    sth r0, 0x44(r3)
-    li r4, 0x1c
-    li r0, 0x14
-    sth r5, 0x46(r3)
-    lha r8, 0xc(r3)
-    lha r7, 0x10(r3)
-    lha r6, 0xa(r3)
-    lha r5, 0xe(r3)
-    subf r7, r8, r7
-    extsh r7, r7
-    sth r4, 0x12(r3)
-    subf r4, r6, r5
-    extsh r4, r4
-    subi r5, r7, 0x14
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x1c
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    blr
+void fn_80190020(void* self) {
+    *(short*)((char*)self + 0x44) = 8;
+    *(short*)((char*)self + 0x46) = 0;
+    {
+    short d18 = (short)(*(short*)((char*)self + 0x10) - *(short*)((char*)self + 0xc)) - 0x14;
+    short d16 = (short)(*(short*)((char*)self + 0xe) - *(short*)((char*)self + 0xa)) - 0x1c;
+    *(short*)((char*)self + 0x12) = 0x1c;
+    *(short*)((char*)self + 0x14) = 0x14;
+    *(short*)((char*)self + 0x16) = d16;
+    *(short*)((char*)self + 0x18) = d18;
+    }
 }
 asm void fn_80190074(...) {
     nofralloc
@@ -2571,28 +2559,17 @@ L801900C8:
     addi r1, r1, 0x10
     blr
 }
-asm void fn_801900E0(...) {
-    nofralloc
-    li r0, 0x18
-    li r4, 0x0
-    sth r0, 0x40(r3)
-    li r0, 0x2
-    sth r4, 0x42(r3)
-    lha r7, 0xc(r3)
-    lha r6, 0x10(r3)
-    lha r5, 0xa(r3)
-    lha r4, 0xe(r3)
-    subf r6, r7, r6
-    extsh r6, r6
-    subf r4, r5, r4
-    sth r0, 0x12(r3)
-    extsh r4, r4
-    subi r5, r6, 0x2
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x2
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    blr
+void fn_801900E0(void* self) {
+    *(short*)((char*)self + 0x40) = 0x18;
+    *(short*)((char*)self + 0x42) = 0;
+    {
+    short d18 = (short)(*(short*)((char*)self + 0x10) - *(short*)((char*)self + 0xc)) - 2;
+    short d16 = (short)(*(short*)((char*)self + 0xe) - *(short*)((char*)self + 0xa)) - 2;
+    *(short*)((char*)self + 0x12) = 2;
+    *(short*)((char*)self + 0x14) = 2;
+    *(short*)((char*)self + 0x16) = d16;
+    *(short*)((char*)self + 0x18) = d18;
+    }
 }
 asm void fn_80190130(...) {
     nofralloc
@@ -2626,28 +2603,17 @@ L80190184:
     addi r1, r1, 0x10
     blr
 }
-asm void fn_8019019C(...) {
-    nofralloc
-    li r0, 0x18
-    li r4, 0x0
-    sth r0, 0x40(r3)
-    li r0, 0x2
-    sth r4, 0x42(r3)
-    lha r7, 0xc(r3)
-    lha r6, 0x10(r3)
-    lha r5, 0xa(r3)
-    lha r4, 0xe(r3)
-    subf r6, r7, r6
-    extsh r6, r6
-    subf r4, r5, r4
-    sth r0, 0x12(r3)
-    extsh r4, r4
-    subi r5, r6, 0x2
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x2
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    blr
+void fn_8019019C(void* self) {
+    *(short*)((char*)self + 0x40) = 0x18;
+    *(short*)((char*)self + 0x42) = 0;
+    {
+    short d18 = (short)(*(short*)((char*)self + 0x10) - *(short*)((char*)self + 0xc)) - 2;
+    short d16 = (short)(*(short*)((char*)self + 0xe) - *(short*)((char*)self + 0xa)) - 2;
+    *(short*)((char*)self + 0x12) = 2;
+    *(short*)((char*)self + 0x14) = 2;
+    *(short*)((char*)self + 0x16) = d16;
+    *(short*)((char*)self + 0x18) = d18;
+    }
 }
 asm void fn_801901EC(...) {
     nofralloc
@@ -2681,28 +2647,17 @@ L80190240:
     addi r1, r1, 0x10
     blr
 }
-asm void fn_80190258(...) {
-    nofralloc
-    li r0, 0x18
-    li r4, 0x0
-    sth r0, 0x40(r3)
-    li r0, 0x2
-    sth r4, 0x42(r3)
-    lha r7, 0xc(r3)
-    lha r6, 0x10(r3)
-    lha r5, 0xa(r3)
-    lha r4, 0xe(r3)
-    subf r6, r7, r6
-    extsh r6, r6
-    subf r4, r5, r4
-    sth r0, 0x12(r3)
-    extsh r4, r4
-    subi r5, r6, 0x2
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x2
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    blr
+void fn_80190258(void* self) {
+    *(short*)((char*)self + 0x40) = 0x18;
+    *(short*)((char*)self + 0x42) = 0;
+    {
+    short d18 = (short)(*(short*)((char*)self + 0x10) - *(short*)((char*)self + 0xc)) - 2;
+    short d16 = (short)(*(short*)((char*)self + 0xe) - *(short*)((char*)self + 0xa)) - 2;
+    *(short*)((char*)self + 0x12) = 2;
+    *(short*)((char*)self + 0x14) = 2;
+    *(short*)((char*)self + 0x16) = d16;
+    *(short*)((char*)self + 0x18) = d18;
+    }
 }
 asm void fn_801902A8(...) {
     nofralloc

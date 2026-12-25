@@ -23,7 +23,7 @@ extern void fn_80089980(int);
 extern void fn_800899D4(int);
 extern int fn_80089ED8(void);
 extern void fn_80089F00(...);
-extern void fn_8008A290(...);
+extern void fn_8008A290(int arg0, int arg1);
 extern int fn_8008A59C(void);
 extern int fn_800B864C(void);
 extern void GetEventProcInstance(...);
@@ -483,22 +483,11 @@ unsigned char fn_800B8A04(void) {
     return fn_8008A59C();
 }
 
-asm void fn_800B8A28(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r4, 0x0
-    stw r0, 0x14(r1)
-    bge LB8a40
-    li r4, 0x1f4
-    LB8a40:
-    clrlwi r3, r3, 24
-    bl fn_8008A290
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B8A28(unsigned char arg0, int arg1) {
+    if (arg1 < 0)
+        arg1 = 0x1f4;
+    fn_8008A290(arg0, arg1);
+    return 1;
 }
 
 asm void fn_800B8A5C(...) {

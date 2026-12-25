@@ -23,7 +23,7 @@ extern void fn_8003FCCC(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
 extern void fn_8005BA10(...);
-extern void fn_8007D064(...);
+extern void fn_8007D064(void *, void *, int);
 extern void fn_800A8400(void);
 extern void fn_800A8450(...);
 extern void fn_800A8478(...);
@@ -249,25 +249,9 @@ void fn_801EAC14(void *arg0) {
     ProcJumpToLabel(arg0, *(unsigned char *)((char *)arg0 + 0x54));
 }
 
-asm void fn_801EAC4C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013FED0
-    lis r3, BMapMenuState@ha
-    mr r4, r31
-    addi r3, r3, BMapMenuState@l
-    li r5, 0x0
-    lwz r3, 0x0(r3)
-    bl fn_8007D064
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EAC4C(void *arg0) {
+    fn_8013FED0(arg0);
+    fn_8007D064(*(void **)BMapMenuState, arg0, 0);
 }
 
 asm void fn_801EAC90(...) {

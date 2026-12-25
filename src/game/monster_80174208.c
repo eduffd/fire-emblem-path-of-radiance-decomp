@@ -5,7 +5,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetProcInstanceByIndex(...);
 extern void ProcJumpToLabel(...);
-extern void FindProcInstance(...);
+extern void* FindProcInstance(void*);
 extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void ResolveMessageText(...);
@@ -29,7 +29,7 @@ extern void fn_8013893C(...);
 extern void fn_8013AC54(...);
 extern void fn_8013AF08(...);
 extern void fn_8013B064(...);
-extern void fn_8013E2C8(...);
+extern void fn_8013E2C8(void*, void*);
 extern void fn_8013E300(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
@@ -3250,29 +3250,11 @@ asm void fn_80176DDC(...) {
     blr
 }
 
-asm void fn_80176E24(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80294604@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r5, lbl_80294604@l
-    bl FindProcInstance
-    lbz r0, 0x62(r31)
-    mr r4, r31
-    stb r0, 0x64(r3)
-    mr r3, r30
-    bl fn_8013E2C8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80176E24(void* arg0, unsigned char* arg1) {
+    unsigned char* p;
+    p = FindProcInstance(lbl_80294604);
+    p[0x64] = arg1[0x62];
+    fn_8013E2C8(arg0, arg1);
 }
 
 asm void fn_80176E78(...) {
