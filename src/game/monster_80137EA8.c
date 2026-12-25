@@ -743,23 +743,13 @@ asm void fn_80138808(...) {
     blr
 }
 
-asm void fn_80138898(...) {
-    nofralloc
-    lha r7, 0xa(r3)
-    li r6, 0x0
-    li r5, 0x7
-    li r4, 0x108
-    addi r7, r7, 0x108
-    li r0, 0x4f
-    sth r7, 0xe(r3)
-    lha r7, 0xc(r3)
-    addi r7, r7, 0x55
-    sth r7, 0x10(r3)
-    sth r6, 0x12(r3)
-    sth r5, 0x14(r3)
-    sth r4, 0x16(r3)
-    sth r0, 0x18(r3)
-    blr
+void fn_80138898(void *p) {
+    *(short *)((char *)p + 0xe) = *(short *)((char *)p + 0xa) + 0x108;
+    *(short *)((char *)p + 0x10) = *(short *)((char *)p + 0xc) + 0x55;
+    *(short *)((char *)p + 0x12) = 0;
+    *(short *)((char *)p + 0x14) = 7;
+    *(short *)((char *)p + 0x16) = 0x108;
+    *(short *)((char *)p + 0x18) = 0x4f;
 }
 
 asm void fn_801388D4(...) {

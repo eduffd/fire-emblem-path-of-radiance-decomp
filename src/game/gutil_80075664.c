@@ -846,20 +846,12 @@ asm void fn_80076010(...) {
     blr
 }
 
-asm void fn_800760B8(...) {
-    nofralloc
-    lbz r0, 0x39(r5)
-    cmplwi r0, 0x0
-    beq L760cc
-    li r3, 0x10
-    blr
-    L760cc:
-    lis r3, BMapMenuState@ha
-    li r0, 0x4
-    addi r4, r3, BMapMenuState@l
-    li r3, 0x6
-    stb r0, 0x8(r4)
-    blr
+int fn_800760B8(void *a, void *b, void *c) {
+    if (*(unsigned char *)((char *)c + 0x39) != 0) {
+        return 0x10;
+    }
+    BMapMenuState[0x8] = 4;
+    return 6;
 }
 
 asm void fn_800760E4(...) {

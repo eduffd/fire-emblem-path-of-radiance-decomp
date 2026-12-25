@@ -16,7 +16,7 @@ extern void fn_80088F34(...);
 extern void fn_8008D988(...);
 extern void fn_8008D9B8(...);
 extern void fn_8008F400(...);
-extern void fn_80126830(...);
+extern unsigned char fn_80126830(void);
 extern void fn_8012684C(...);
 extern void fn_8012687C(...);
 extern void fn_8012688C(...);
@@ -626,15 +626,8 @@ asm void fn_801262F0(...) {
     blr
 }
 
-asm void fn_80126830(...) {
-    nofralloc
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lbz r0, 0x9d(r3)
-    extrwi r0, r0, 1, 30
-    cntlzw r0, r0
-    extrwi r3, r0, 8, 19
-    blr
+unsigned char fn_80126830(void) {
+    return !((BMapState[0x9d] >> 1) & 1);
 }
 
 asm void fn_8012684C(...) {
