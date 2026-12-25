@@ -101,7 +101,7 @@ extern void GXMetricBeginSample(...);
 extern void fn_800B27BC(...);
 extern void fn_800B28DC(...);
 extern void fn_800C08AC(...);
-extern void fn_800C4B8C(...);
+extern void fn_800C4B8C(void *);
 extern void fn_800C50FC(...);
 extern void fn_8014702C(...);
 extern void GetPaletteColor(...);
@@ -326,23 +326,10 @@ asm void fn_800144D0(...) {
     blr
 }
 
-asm void fn_8001451C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800C4B8C
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x4
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001451C(void *arg0) {
+    fn_800C4B8C(arg0);
+    *(int *)((char *)arg0 + 4) += 4;
+    return 1;
 }
 
 asm void fn_80014558(...) {

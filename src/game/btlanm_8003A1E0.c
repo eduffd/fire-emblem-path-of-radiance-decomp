@@ -10,11 +10,11 @@ extern void GetItemSlot(...);
 extern void fn_80038A48(...);
 extern void fn_80038F28(...);
 extern void fn_80039408(...);
-extern void fn_80091CD8(...);
+extern void fn_80091CD8(void *);
 extern void fn_80091D74(...);
 extern void fn_80094A54(...);
 extern void fn_80104410(...);
-extern void HasSkill(...);
+extern unsigned char HasSkill(void *, int);
 extern void fn_80165E90(...);
 extern void fn_801660A8(...);
 extern void fn_801660C4(...);
@@ -2337,56 +2337,20 @@ asm void fn_8003C038(...) {
     blr
 }
 
-asm void fn_8003C114(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0xa
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3c144
-    li r3, 0x14
-    b L3c148
-    L3c144:
-    lbz r3, 0x19c(r31)
-    L3c148:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_8003C114(void *arg0) {
+    if (HasSkill((char *)arg0 + 0x1bc, 0xa)) {
+        return 0x14;
+    }
+    return *(unsigned char *)((char *)arg0 + 0x19c);
 }
 
-asm void fn_8003C15C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x9
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3c190
-    li r0, 0x14
-    stb r0, 0x19c(r31)
-    b L3c198
-    L3c190:
-    li r0, 0x0
-    stb r0, 0x19c(r31)
-    L3c198:
-    mr r3, r31
-    bl fn_80091CD8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8003C15C(void *arg0) {
+    if (HasSkill((char *)arg0 + 0x1bc, 9)) {
+        *(unsigned char *)((char *)arg0 + 0x19c) = 0x14;
+    } else {
+        *(unsigned char *)((char *)arg0 + 0x19c) = 0;
+    }
+    fn_80091CD8(arg0);
 }
 
 asm void fn_8003C1B4(...) {

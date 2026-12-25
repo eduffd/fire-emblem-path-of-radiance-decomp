@@ -1,6 +1,6 @@
 
 extern void fn_8000A3F8(...);
-extern void fn_8000A408(...);
+extern void fn_8000A408(void *);
 extern void fn_8000A420(...);
 extern void fn_8000A430(...);
 extern void ProcJumpToLabel(void *, int);
@@ -24,7 +24,7 @@ extern void fn_8013AD70(...);
 extern void fn_8013BE3C(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
-extern void fn_8013FED0(...);
+extern void fn_8013FED0(void *);
 extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void StartSoundEffect(...);
@@ -42,8 +42,8 @@ extern void fn_80183BE4(...);
 extern void fn_80184C7C(...);
 extern void fn_80190C24(...);
 extern void fn_80190D9C(...);
-extern void fn_80193DD8(...);
-extern void fn_801AE3F8(...);
+extern void* fn_80193DD8(void *);
+extern void fn_801AE3F8(void *);
 extern void sprintf(...);
 
 extern unsigned char lbl_80278080[];
@@ -424,24 +424,10 @@ asm void fn_8016F0E8(...) {
     blr
 }
 
-asm void fn_8016F194(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x5c(r3)
-    bl fn_8000A408
-    mr r3, r31
-    bl fn_8013FED0
-    mr r3, r31
-    bl fn_801AE3F8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F194(void *arg0) {
+    fn_8000A408(*(void **)((char *)arg0 + 0x5c));
+    fn_8013FED0(arg0);
+    fn_801AE3F8(arg0);
 }
 
 asm void fn_8016F1D4(...) {
@@ -524,24 +510,10 @@ asm void fn_8016F220(...) {
     blr
 }
 
-asm void fn_8016F2EC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x5c(r3)
-    bl fn_8000A408
-    mr r3, r31
-    bl fn_8013FED0
-    mr r3, r31
-    bl fn_80193DD8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F2EC(void *arg0) {
+    fn_8000A408(*(void **)((char *)arg0 + 0x5c));
+    fn_8013FED0(arg0);
+    fn_80193DD8(arg0);
 }
 
 asm void fn_8016F32C(...) {

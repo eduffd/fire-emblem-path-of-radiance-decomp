@@ -17,7 +17,7 @@ extern void GXSetNumChans(...);
 extern void GXSetNumTevStages(...);
 extern void GXSetNumTexGens(...);
 extern void GXSetProjection(...);
-extern void GXSetScissor(...);
+extern void GXSetScissor(int, int, int, int);
 extern void GXSetTevAlphaIn(...);
 extern void GXSetTevAlphaOp(...);
 extern void GXSetTevColorIn(...);
@@ -58,7 +58,7 @@ extern void fn_80009B28(...);
 extern void Prim2DSetAlphaScale(...);
 extern void fn_80009B98(...);
 extern void fn_80009BC0(...);
-extern void Prim2DAddStateDepth(...);
+extern void Prim2DAddStateDepth(float);
 extern void Prim2DSetStateTransform(...);
 extern void fn_80009E44(...);
 extern void Prim2DSetTextureObject(int, int);
@@ -123,11 +123,11 @@ extern int fn_8008A56C(void);
 extern void fn_8008A998(...);
 extern void fn_8008B1B0(...);
 extern void fn_8008B2B0(...);
-extern void fn_8008BA50(...);
+extern void fn_8008BA50(int, int);
 extern void fn_8008BA80(...);
 extern void fn_8008BBF8(...);
 extern void fn_8008CD34(void);
-extern void fn_8008CD64(...);
+extern void fn_8008CD64(float);
 extern void fn_8008CE28(...);
 extern void fn_8008D510(...);
 extern void fn_8008DA80(void);
@@ -2073,20 +2073,8 @@ asm void fn_8008B464(...) {
     blr
 }
 
-asm void fn_8008BA50(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    subi r3, r4, 0x40
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    li r5, 0x87
-    li r6, 0x1e0
-    bl GXSetScissor
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008BA50(int arg0, int arg1) {
+    GXSetScissor(arg1 - 0x40, 0, 0x87, 0x1e0);
 }
 
 asm void fn_8008BA80(...) {
@@ -3332,22 +3320,10 @@ void fn_8008CD34(void) {
     Prim2DEndStateSetup();
 }
 
-asm void fn_8008CD64(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stfd f31, 0x8(r1)
-    fmr f31, f1
-    bl Prim2DBeginStateSetup
-    fmr f1, f31
-    bl Prim2DAddStateDepth
-    bl Prim2DEndStateSetup
-    lwz r0, 0x14(r1)
-    lfd f31, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008CD64(float arg0) {
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(arg0);
+    Prim2DEndStateSetup();
 }
 
 asm void fn_8008CD9C(...) {
