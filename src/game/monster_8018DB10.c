@@ -31,7 +31,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void FindProcInstance(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
@@ -43,8 +43,8 @@ extern void fn_8001D2C8(...);
 extern void fn_8001D818(...);
 extern void fn_8001ED58(...);
 extern void GetItemSlot(...);
-extern void fn_80059208(...);
-extern void fn_8005C6A0(...);
+extern void fn_80059208(void (*)(void *), void *);
+extern int fn_8005C6A0(char *);
 extern void fn_8005C7E8(...);
 extern void fn_8005C84C(...);
 extern void fn_8005C8B4(...);
@@ -59,7 +59,7 @@ extern void fn_800616A0(...);
 extern void fn_80061870(...);
 extern void fn_80069F04(...);
 extern void GetEntryByIndex(...);
-extern void fn_8006EEFC(...);
+extern void fn_8006EEFC(void *, void *);
 extern void fn_8008CDE0(...);
 extern void fn_8008CFB4(...);
 extern void fn_800C3E54(...);
@@ -79,7 +79,7 @@ extern void fn_80154004(...);
 extern void fn_80159898(...);
 extern void fn_80161AA8(...);
 extern void GetPaletteColor(...);
-extern void fn_8018DE24(...);
+extern void fn_8018DE24(void *);
 extern void fn_8018F374(...);
 extern void fn_8018FC58(...);
 extern void fn_801902A8(...);
@@ -135,36 +135,12 @@ extern unsigned char lbl_802CA264[];
 extern unsigned char lbl_803200AC[];
 extern unsigned char BMapState[];
 
-asm void fn_8018DD3C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80279B1C@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80279B1C@l
-    addi r3, r3, 0x105
-    bl fn_8005C6A0
-    rlwinm. r0, r3, 0, 18, 18
-    beq L8018DD94
-    lis r4, lbl_80279B1C@ha
-    addi r3, r31, 0x34
-    addi r4, r4, lbl_80279B1C@l
-    addi r4, r4, 0x105
-    bl fn_8006EEFC
-    mr r3, r31
-    bl ProcClearCallback
-    lis r3, fn_8018DE24@ha
-    mr r4, r31
-    addi r3, r3, fn_8018DE24@l
-    bl fn_80059208
-L8018DD94:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018DD3C(void *arg0) {
+    if (fn_8005C6A0((char *)lbl_80279B1C + 0x105) & 0x2000) {
+        fn_8006EEFC((char *)arg0 + 0x34, lbl_80279B1C + 0x105);
+        ProcClearCallback(arg0);
+        fn_80059208(fn_8018DE24, arg0);
+    }
 }
 asm void fn_8018DDA8(...) {
     nofralloc
@@ -200,7 +176,7 @@ asm void fn_8018DDA8(...) {
     addi r1, r1, 0x10
     blr
 }
-asm void fn_8018DE24(...) {
+asm void fn_8018DE24(void *arg0) {
     nofralloc
     stwu r1, -0x320(r1)
     mflr r0

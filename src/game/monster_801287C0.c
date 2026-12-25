@@ -3,22 +3,22 @@ extern void fn_800056A0(...);
 extern void DestroyProcInstances(...);
 extern void ProcClearCallback(...);
 extern void *CreateProcChild(void *, void *);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, int);
 extern void fn_80016180(...);
 extern void fn_80019E04(...);
 extern void fn_8001FC40(...);
 extern void fn_80023068(...);
 extern void fn_80025624(...);
 extern void fn_8002F658(...);
-extern void fn_80040824(...);
-extern void GetBMap(...);
+extern int fn_80040824(void);
+extern void *GetBMap(void);
 extern void fn_80044450(...);
-extern void fn_80046400(...);
+extern void *fn_80046400(void *, void *, void *);
 extern void fn_80046F14(...);
 extern void fn_8004721C(...);
 extern void fn_80049174(...);
 extern void fn_800498A4(...);
-extern void fn_80049B1C(...);
+extern void fn_80049B1C(void *, unsigned char);
 extern void fn_80049B78(...);
 extern void fn_80049BD4(...);
 extern void fn_80049C30(...);
@@ -1077,52 +1077,21 @@ asm void fn_8012955C(...) {
     blr
 }
 
-asm void fn_80129588(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    beq L295b4
-    lis r3, lbl_80290BD0@ha
-    addi r3, r3, lbl_80290BD0@l
-    bl CreateProcChild
-    b L295c4
-    L295b4:
-    lis r3, lbl_80290BD0@ha
-    li r4, 0x3
-    addi r3, r3, lbl_80290BD0@l
-    bl CreateProcInstance
-    L295c4:
-    stw r31, 0x30(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129588(void *arg0, void *arg1) {
+    void *p;
+
+    if (arg1 != 0) {
+        p = CreateProcChild(lbl_80290BD0, arg1);
+    } else {
+        p = CreateProcInstance(lbl_80290BD0, 3);
+    }
+    *(void **)((char *)p + 0x30) = arg0;
 }
 
-asm void fn_801295DC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80040824
-    clrlwi. r0, r3, 24
-    beq L29608
-    lwz r3, 0x30(r31)
-    li r4, 0x1
-    bl fn_80049B1C
-    L29608:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801295DC(void *arg0) {
+    if ((unsigned char)fn_80040824() != 0) {
+        fn_80049B1C(*(void **)((char *)arg0 + 0x30), 1);
+    }
 }
 
 asm void fn_8012961C(...) {
@@ -1305,39 +1274,16 @@ asm void fn_8012979C(...) {
     blr
 }
 
-asm void fn_80129888(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    beq L298bc
-    lis r3, lbl_80290B70@ha
-    addi r3, r3, lbl_80290B70@l
-    bl CreateProcChild
-    mr r31, r3
-    b L298d0
-    L298bc:
-    lis r3, lbl_80290B70@ha
-    li r4, 0x3
-    addi r3, r3, lbl_80290B70@l
-    bl CreateProcInstance
-    mr r31, r3
-    L298d0:
-    bl GetBMap
-    mr r4, r30
-    addi r5, r31, 0x30
-    bl fn_80046400
-    stw r3, 0x50(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129888(void *arg0, void *arg1) {
+    void *desc;
+
+    if (arg1 != 0) {
+        desc = CreateProcChild(lbl_80290B70, arg1);
+    } else {
+        desc = CreateProcInstance(lbl_80290B70, 3);
+    }
+    *(void **)((char *)desc + 0x50) =
+        fn_80046400(GetBMap(), arg0, (char *)desc + 0x30);
 }
 
 asm void fn_801298FC(...) {
@@ -1439,25 +1385,15 @@ asm void fn_80129984(...) {
     blr
 }
 
-asm void fn_80129A48(...) {
-    nofralloc
-    li r0, 0x0
-    mr r5, r3
-    stw r0, 0x54(r3)
-    li r6, 0x0
-    b L29a74
-    L29a5c:
-    lwz r4, 0x30(r5)
-    addi r5, r5, 0x4
-    addi r6, r6, 0x1
-    lbz r0, 0x2(r4)
-    rlwinm r0, r0, 0, 24, 29
-    stb r0, 0x2(r4)
-    L29a74:
-    lwz r0, 0x50(r3)
-    cmpw r6, r0
-    blt L29a5c
-    blr
+void fn_80129A48(void *arg0) {
+    int i;
+
+    *(int *)((char *)arg0 + 0x54) = 0;
+    for (i = 0; i < *(int *)((char *)arg0 + 0x50); i++) {
+        unsigned char *node =
+            *(unsigned char **)((char *)arg0 + 0x30 + i * 4);
+        node[2] &= 0xfc;
+    }
 }
 
 asm void fn_80129A84(...) {
