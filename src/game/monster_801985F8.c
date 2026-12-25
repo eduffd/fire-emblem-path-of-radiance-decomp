@@ -12,7 +12,7 @@ extern void GetStringData(...);
 extern void CompareStringRange(...);
 extern void DestroyString(...);
 extern void ConstructString(...);
-extern void fn_800C9B6C(...);
+extern void fn_800C9B6C(void *, void *);
 extern void fn_800DB964(...);
 extern void fn_800DBBC8(...);
 extern void fn_800DF664(...);
@@ -698,17 +698,8 @@ asm void fn_80198CA4(...) {
     blr
 }
 
-asm void fn_80198F8C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    addi r4, r4, 0x138
-    stw r0, 0x14(r1)
-    bl fn_800C9B6C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80198F8C(void *a, void *b) {
+    fn_800C9B6C(a, (char *)b + 0x138);
 }
 
 asm void fn_80198FB0(...) {

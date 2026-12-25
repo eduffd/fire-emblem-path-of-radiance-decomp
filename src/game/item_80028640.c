@@ -6,7 +6,7 @@ extern void fn_800162B8(...);
 extern void fn_800163F8(...);
 extern void fn_8004B1B4(...);
 extern void fn_800BDD08(...);
-extern void fn_800C4B8C(...);
+extern void fn_800C4B8C(void);
 extern void fn_800C50FC(...);
 extern void fn_800C52C8(...);
 extern void fn_80145FE8(...);
@@ -47,16 +47,8 @@ asm void fn_80028640(...) {
     blr
 }
 
-asm void fn_80028674(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_800C4B8C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80028674(void) {
+    fn_800C4B8C();
 }
 
 asm void fn_80028694(...) {
@@ -199,10 +191,6 @@ asm void fn_80028824(...) {
     blr
 }
 
-asm void fn_80028854(...) {
-    nofralloc
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    blr
+unsigned int fn_80028854(void) {
+    return *(unsigned int *)BMapMenuState;
 }

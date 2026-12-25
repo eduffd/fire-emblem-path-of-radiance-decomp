@@ -6,7 +6,7 @@ extern void DVDReadPrio(...);
 extern void OSCreateThread(...);
 extern void OSReport(...);
 extern void OSResumeThread(...);
-extern void OSYieldThread(...);
+extern void OSYieldThread(void);
 extern void RegisterScriptCommand(...);
 extern void fn_80016538(...);
 extern void fn_80023DC0(...);
@@ -15,9 +15,9 @@ extern void fn_8006F00C(...);
 extern void fn_8006F014(...);
 extern void fn_800894F8(...);
 extern void fn_80089524(...);
-extern void fn_800B4C20(...);
+extern void fn_800B4C20(void);
 extern void fn_800B4FF8(...);
-extern void fn_800B50E4(...);
+extern void fn_800B50E4(void);
 extern void fn_800B50FC(...);
 extern void fn_800B6A30(...);
 extern void fn_800B6A38(...);
@@ -354,7 +354,7 @@ asm void fn_800B4A84(...) {
     blr
 }
 
-asm void fn_800B4C20(...) {
+asm void fn_800B4C20(void) {
     nofralloc
     stwu r1, -0x140(r1)
     mflr r0
@@ -699,15 +699,11 @@ asm void fn_800B503C(...) {
     blr
 }
 
-asm void fn_800B50E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    LB50f0:
-    bl fn_800B4C20
-    bl OSYieldThread
-    b LB50f0
+void fn_800B50E4(void) {
+    while (1) {
+        fn_800B4C20();
+        OSYieldThread();
+    }
 }
 
 asm void fn_800B50FC(...) {

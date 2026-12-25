@@ -542,16 +542,12 @@ asm void fn_8014702C(...) {
     blr
 }
 
-asm void fn_8014716C(...) {
-    nofralloc
-    clrlwi. r3, r3, 24
-    lwz r0, lbl_80367AF8(r0)
-    rlwinm r3, r0, 0, 31, 29
-    beq L47180
-    ori r3, r0, 0x2
-    L47180:
-    stw r3, lbl_80367AF8(r0)
-    blr
+void fn_8014716C(int v) {
+    if (v & 0xff) {
+        lbl_80367AF8 |= 2;
+    } else {
+        lbl_80367AF8 &= ~2;
+    }
 }
 
 asm void fn_80147188(...) {

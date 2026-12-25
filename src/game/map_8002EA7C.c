@@ -6,7 +6,7 @@ extern void CreateProcInstance(...);
 extern void fn_80022DAC(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
-extern void fn_800F20E0(...);
+extern void fn_800F20E0(void);
 extern void fn_800F214C(...);
 extern void StartSoundEffect(...);
 extern void fn_8014CBD8(...);
@@ -471,16 +471,8 @@ asm void fn_8002EF10(...) {
     blr
 }
 
-asm void fn_8002F0B0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_800F20E0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002F0B0(void) {
+    fn_800F20E0();
 }
 
 asm void fn_8002F0D0(...) {
@@ -736,14 +728,9 @@ asm void fn_8002F0D0(...) {
     blr
 }
 
-asm void fn_8002F468(...) {
-    nofralloc
-    lis r3, BMapState@ha
-    li r0, 0xf
-    addi r4, r3, BMapState@l
-    li r3, 0x9
-    stb r0, 0x51d(r4)
-    blr
+int fn_8002F468(void) {
+    BMapState[0x51d] = 0xf;
+    return 9;
 }
 
 asm void fn_8002F480(...) {

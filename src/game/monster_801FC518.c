@@ -110,13 +110,9 @@ asm void fn_801FC518(...) {
     blr
 }
 
-asm void fn_801FC620(...) {
-    nofralloc
-    li r0, 0x0
-    la r3, lbl_80368410
-    stw r0, lbl_80368410(r0)
-    stw r0, 0x4(r3)
-    blr
+void fn_801FC620(void) {
+    lbl_80368410 = 0;
+    *(int *)((char *)&lbl_80368410 + 4) = 0;
 }
 
 asm void fn_801FC634(...) {

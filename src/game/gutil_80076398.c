@@ -10,7 +10,7 @@ extern void fn_800281F4(...);
 extern void fn_8002BEFC(...);
 extern void fn_8002C034(...);
 extern void GetItemSlot(...);
-extern void fn_8004A1F0(...);
+extern void fn_8004A1F0(void);
 extern void fn_8004A224(...);
 extern void fn_80070EE0(...);
 extern void fn_8009339C(...);
@@ -97,17 +97,9 @@ asm void fn_800763DC(...) {
     blr
 }
 
-asm void fn_80076494(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8004A1F0
-    lwz r0, 0x14(r1)
-    li r3, 0x0
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80076494(void) {
+    fn_8004A1F0();
+    return 0;
 }
 
 asm void fn_800764B8(...) {
@@ -262,17 +254,9 @@ L76694:
     blr
 }
 
-asm void fn_800766B0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8004A1F0
-    lwz r0, 0x14(r1)
-    li r3, 0x0
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800766B0(void) {
+    fn_8004A1F0();
+    return 0;
 }
 
 asm void fn_800766D4(...) {

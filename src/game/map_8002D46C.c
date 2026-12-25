@@ -41,7 +41,7 @@ extern void fn_800C52C8(...);
 extern void fn_80104410(...);
 extern void HasSkill(...);
 extern void fn_80146AE4(...);
-extern void fn_80146AF0(...);
+extern void fn_80146AF0(void);
 extern void fn_80146BE4(...);
 extern void fn_80146C94(...);
 extern void fn_80147188(...);
@@ -359,18 +359,9 @@ asm void fn_8002D7BC(...) {
     blr
 }
 
-asm void fn_8002D82C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80146AF0
-    li r0, 0x0
-    stw r0, lbl_80367254(r0)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002D82C(void) {
+    fn_80146AF0();
+    lbl_80367254 = 0;
 }
 
 asm void fn_8002D854(...) {

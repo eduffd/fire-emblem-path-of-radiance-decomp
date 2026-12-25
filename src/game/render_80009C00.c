@@ -160,17 +160,11 @@ asm void Prim2DSetStateTransform(...) {
     blr
 }
 
-asm void fn_80009E44(...) {
-    nofralloc
-    cmplwi r3, 0x0
-    beq L09E58
-    lwz r4, lbl_80367140(r0)
-    lfs f0, 0x28(r4)
-    stfs f0, 0x0(r3)
-    L09E58:
-    lwz r3, lbl_80367140(r0)
-    addi r3, r3, 0x60
-    blr
+void *fn_80009E44(float *p) {
+    if (p != 0) {
+        *p = *(float *)((char *)lbl_80367140 + 0x28);
+    }
+    return (char *)lbl_80367140 + 0x60;
 }
 
 asm void fn_80009E64(...) {

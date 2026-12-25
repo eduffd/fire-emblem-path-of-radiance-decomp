@@ -6,7 +6,7 @@ extern void fn_8003C15C(...);
 extern void fn_80091D74(...);
 extern void HasSkill(...);
 extern void fn_8011D79C(...);
-extern void fn_8013FE0C(...);
+extern void fn_8013FE0C(void);
 extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_80140304(...);
@@ -89,16 +89,8 @@ asm void fn_80193E88(...) {
     blr
 }
 
-asm void fn_80193F3C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8013FE0C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80193F3C(void) {
+    fn_8013FE0C();
 }
 
 asm void fn_80193F5C(...) {

@@ -5,7 +5,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcClearCallback(...);
 extern void DrawFormattedText(...);
-extern void BuildMenuItems(...);
+extern void BuildMenuItems(void *, void *, int);
 extern void fn_8005BCD0(...);
 extern void fn_8005C7C8(...);
 extern void fn_8005C84C(...);
@@ -15,8 +15,8 @@ extern void StartSoundEffect(...);
 extern void fn_801481CC(...);
 extern void fn_8017A764(...);
 extern void fn_8017A950(...);
-extern void fn_801E2594(...);
-extern void fn_801E3118(...);
+extern void fn_801E2594(void *);
+extern void fn_801E3118(void *, void *, int);
 
 extern unsigned char lbl_8026E470[];
 extern unsigned char lbl_802842A4[];
@@ -144,47 +144,16 @@ asm void fn_800A9174(...) {
     blr
 }
 
-asm void fn_800A9274(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    la r3, lbl_803677EC
-    stw r0, 0x14(r1)
-    li r5, 0x0
-    bl BuildMenuItems
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A9274(void *p) {
+    BuildMenuItems(&lbl_803677EC, p, 0);
 }
 
-asm void fn_800A92A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    la r3, lbl_803682F0
-    stw r0, 0x14(r1)
-    bl fn_801E2594
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A92A0(void) {
+    fn_801E2594(&lbl_803682F0);
 }
 
-asm void fn_800A92C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    la r3, lbl_803682F0
-    stw r0, 0x14(r1)
-    li r5, 0x0
-    bl fn_801E3118
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A92C4(void *p) {
+    fn_801E3118(&lbl_803682F0, p, 0);
 }
 
 asm void fn_800A92F0(...) {

@@ -14,7 +14,7 @@ extern void CreateProcInstance(...);
 extern void FindNamedData(...);
 extern void fn_8005C8B4(...);
 extern void fn_800AA1CC(...);
-extern void fn_800AA208(...);
+extern void fn_800AA208(void);
 extern void DestroyString(...);
 extern void ConstructString(...);
 extern void ConcatString(...);
@@ -409,16 +409,8 @@ asm void fn_80108CB8(...) {
     blr
 }
 
-asm void fn_80108F38(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_800AA208
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80108F38(void) {
+    fn_800AA208();
 }
 
 asm void fn_80108F58(...) {

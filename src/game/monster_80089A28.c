@@ -82,7 +82,7 @@ extern void fn_8001C0C8(...);
 extern void fn_8001C914(...);
 extern void fn_8001C9BC(...);
 extern void GetItemFlags(...);
-extern void fn_8001CBA0(...);
+extern void fn_8001CBA0(void *);
 extern void fn_8001CCE4(...);
 extern void fn_8001CFA8(...);
 extern void fn_8001D070(...);
@@ -130,8 +130,8 @@ extern void fn_8008CD34(...);
 extern void fn_8008CD64(...);
 extern void fn_8008CE28(...);
 extern void fn_8008D510(...);
-extern void fn_8008DA80(...);
-extern void fn_8008F4BC(...);
+extern void fn_8008DA80(void);
+extern void fn_8008F4BC(void);
 extern void fn_80090E0C(...);
 extern void fn_80093DA8(...);
 extern void fn_800940B0(...);
@@ -4270,19 +4270,11 @@ asm void fn_8008D9B8(...) {
     blr
 }
 
-asm void fn_8008DA60(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8008DA80
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008DA60(void) {
+    fn_8008DA80();
 }
 
-asm void fn_8008DA80(...) {
+asm void fn_8008DA80(void) {
     nofralloc
     stwu r1, -0x390(r1)
     mflr r0
@@ -6013,19 +6005,11 @@ asm void fn_8008F400(...) {
     blr
 }
 
-asm void fn_8008F49C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_8008F4BC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008F49C(void) {
+    fn_8008F4BC();
 }
 
-asm void fn_8008F4BC(...) {
+asm void fn_8008F4BC(void) {
     nofralloc
     stwu r1, -0x210(r1)
     mflr r0
@@ -9342,17 +9326,8 @@ asm void fn_8009233C(...) {
     blr
 }
 
-asm void fn_80092414(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    addi r3, r3, 0x20c
-    stw r0, 0x14(r1)
-    bl fn_8001CBA0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80092414(void *p) {
+    fn_8001CBA0((char *)p + 0x20c);
 }
 
 asm void fn_80092438(...) {
