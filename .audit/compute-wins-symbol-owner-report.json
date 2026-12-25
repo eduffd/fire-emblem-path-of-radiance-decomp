@@ -1,0 +1,285 @@
+{
+  "basis": {
+    "worktree": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+    "base": "origin/main",
+    "argv": [
+      "python3",
+      "-m",
+      "tools.fe9.check_fixtures"
+    ],
+    "files": {
+      "tools/fe9/check_fixtures.py": {
+        "base_sha256": "70ce989fc40eac3a",
+        "candidate_sha256": "4831c13efd019291"
+      }
+    }
+  },
+  "sequence": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+  ],
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 12.235435,
+      "cpu_s": 11.125,
+      "peak_tree_rss_bytes": 72515584,
+      "peak_tree_processes": 3,
+      "samples": 331,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 1
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 3.186114,
+      "cpu_s": 2.765625,
+      "peak_tree_rss_bytes": 74371072,
+      "peak_tree_processes": 3,
+      "samples": 82,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 2
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 3.160089,
+      "cpu_s": 2.65625,
+      "peak_tree_rss_bytes": 72044544,
+      "peak_tree_processes": 3,
+      "samples": 85,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 3
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 11.166144,
+      "cpu_s": 10.40625,
+      "peak_tree_rss_bytes": 68935680,
+      "peak_tree_processes": 3,
+      "samples": 304,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 4
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 10.951633,
+      "cpu_s": 10.21875,
+      "peak_tree_rss_bytes": 77553664,
+      "peak_tree_processes": 3,
+      "samples": 306,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 5
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 3.292245,
+      "cpu_s": 2.75,
+      "peak_tree_rss_bytes": 78700544,
+      "peak_tree_processes": 3,
+      "samples": 87,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 6
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 3.485374,
+      "cpu_s": 2.71875,
+      "peak_tree_rss_bytes": 75948032,
+      "peak_tree_processes": 3,
+      "samples": 95,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 7
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 11.669767,
+      "cpu_s": 10.6875,
+      "peak_tree_rss_bytes": 75120640,
+      "peak_tree_processes": 2,
+      "samples": 321,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 8
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 12.182614,
+      "cpu_s": 10.90625,
+      "peak_tree_rss_bytes": 71151616,
+      "peak_tree_processes": 3,
+      "samples": 339,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "A",
+      "order": 9
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "tools.fe9.check_fixtures"
+      ],
+      "cwd": "C:\\Users\\edufd\\code\\fire-emblem-decomp\\.claude\\worktrees\\compute-wins-decisions",
+      "exit_code": 0,
+      "wall_s": 3.786893,
+      "cpu_s": 2.703125,
+      "peak_tree_rss_bytes": 77553664,
+      "peak_tree_processes": 3,
+      "samples": 105,
+      "stdout_bytes": 5215,
+      "stderr_bytes": 0,
+      "side": "B",
+      "order": 10
+    }
+  ],
+  "stats": {
+    "A": {
+      "count": 5,
+      "wall_s": [
+        12.235435,
+        11.166144,
+        10.951633,
+        11.669767,
+        12.182614
+      ],
+      "cpu_s": [
+        11.125,
+        10.40625,
+        10.21875,
+        10.6875,
+        10.90625
+      ],
+      "rss_mb": [
+        69.15625,
+        65.7421875,
+        73.9609375,
+        71.640625,
+        67.85546875
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_median": 11.669767,
+      "cpu_median": 10.6875,
+      "rss_median_mb": 69.15625
+    },
+    "B": {
+      "count": 5,
+      "wall_s": [
+        3.186114,
+        3.160089,
+        3.292245,
+        3.485374,
+        3.786893
+      ],
+      "cpu_s": [
+        2.765625,
+        2.65625,
+        2.75,
+        2.71875,
+        2.703125
+      ],
+      "rss_mb": [
+        70.92578125,
+        68.70703125,
+        75.0546875,
+        72.4296875,
+        73.9609375
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_median": 3.292245,
+      "cpu_median": 2.71875,
+      "rss_median_mb": 72.4296875
+    }
+  },
+  "output_equal": {
+    "stdout": false,
+    "stderr": true
+  }
+}
