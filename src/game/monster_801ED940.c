@@ -1,7 +1,7 @@
 
 extern void FindProcInstanceByName(...);
 extern void DestroyProcInstances(...);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *, int);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
@@ -9,14 +9,14 @@ extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void fn_80015D54(...);
 extern void fn_80016180(...);
-extern void fn_800162B8(...);
+extern void fn_800162B8(void);
 extern void fn_80016358(...);
 extern void fn_800163F8(...);
 extern void DestroyItemFlags(...);
 extern void BuildMenuItems(void *, void *, int);
 extern void fn_80034864(...);
 extern void fn_8003D2C4(...);
-extern void fn_80040824(...);
+extern int fn_80040824(void);
 extern void GetBMap(...);
 extern void fn_8004084C(...);
 extern void fn_800408A8(...);
@@ -65,15 +65,15 @@ extern void fn_80147FA8(int);
 extern void fn_80148618(...);
 extern void fn_8014876C(...);
 extern void fn_801487D0(...);
-extern void fn_80148980(...);
-extern void fn_8014C718(...);
+extern void fn_80148980(void *, unsigned long);
+extern void fn_8014C718(void *, void *);
 extern void fn_8014C798(...);
 extern void fn_8014C7C0(...);
 extern void fn_8014D8FC(...);
 extern void fn_80162018(...);
 extern void fn_8016969C(void *);
-extern void fn_80169714(...);
-extern void fn_8016978C(...);
+extern void fn_80169714(void *);
+extern void fn_8016978C(void *);
 extern void fn_801A7FA4(...);
 extern void fn_801A9CF4(...);
 extern void fn_801A9EB8(...);
@@ -194,59 +194,24 @@ void fn_801EDA48(void *arg0, void *arg1) {
     *(unsigned char *)((char *)child + 0x38) = 1;
 }
 
-asm void fn_801EDA88(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8029A5FC@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, lbl_8029A5FC@l
-    bl CreateProcChild
-    stw r31, 0x30(r3)
-    li r0, 0x0
-    stb r0, 0x38(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDA88(void *arg0, void *arg1) {
+    void *child = CreateProcChild(lbl_8029A5FC, arg1);
+    *(void **)((char *)child + 0x30) = arg0;
+    *(unsigned char *)((char *)child + 0x38) = 0;
 }
 
-asm void fn_801EDAC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x38(r3)
-    cmpwi r0, 0x3
-    beq LEdb10
-    bge LEdb24
-    cmpwi r0, 0x2
-    bge LEdaf8
-    b LEdb24
-    LEdaf8:
-    lwz r3, 0x18(r31)
-    bl fn_80169714
-    mr r3, r31
-    li r4, 0x63
-    bl ProcJumpToLabel
-    b LEdb24
-    LEdb10:
-    lwz r3, 0x18(r31)
-    bl fn_8016978C
-    mr r3, r31
-    li r4, 0x63
-    bl ProcJumpToLabel
-    LEdb24:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDAC8(void *arg0) {
+    int state = *(unsigned char *)((char *)arg0 + 0x38);
+    switch (state) {
+    case 2:
+        fn_80169714(*(void **)((char *)arg0 + 0x18));
+        ProcJumpToLabel(arg0, 0x63);
+        break;
+    case 3:
+        fn_8016978C(*(void **)((char *)arg0 + 0x18));
+        ProcJumpToLabel(arg0, 0x63);
+        break;
+    }
 }
 
 void fn_801EDB38(void *arg0) {
@@ -259,30 +224,19 @@ void fn_801EDB38(void *arg0) {
     }
 }
 
-asm void fn_801EDB70(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x1
-    stw r0, 0x14(r1)
-    li r0, -0x1
-    sth r0, 0x3a(r3)
-    li r0, 0x0
-    stb r4, 0x39(r3)
-    stw r0, 0x4c(r3)
-    stw r0, 0x50(r3)
-    lbz r0, 0x38(r3)
-    cmpwi r0, 0x1
-    beq LEdba8
-    b LEdbb0
-    LEdba8:
-    li r4, 0xa
-    bl ProcJumpToLabel
-    LEdbb0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDB70(void *arg0) {
+    *(short *)((char *)arg0 + 0x3a) = -1;
+    *(unsigned char *)((char *)arg0 + 0x39) = 1;
+    *(int *)((char *)arg0 + 0x4c) = 0;
+    *(int *)((char *)arg0 + 0x50) = 0;
+    {
+        int state = *(unsigned char *)((char *)arg0 + 0x38);
+        switch (state) {
+        case 1:
+            ProcJumpToLabel(arg0, 0xa);
+            break;
+        }
+    }
 }
 
 asm void fn_801EDBC0(...) {
@@ -553,29 +507,11 @@ asm void fn_801EDEE4(...) {
     blr
 }
 
-asm void fn_801EDF7C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80040824
-    stb r3, 0x39(r31)
-    lbz r0, 0x39(r31)
-    cmplwi r0, 0x0
-    beq LEdfb4
-    lis r3, BMapState@ha
-    mr r4, r31
-    addi r3, r3, BMapState@l
-    bl fn_8014C718
-    LEdfb4:
-    bl fn_800162B8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDF7C(void *arg0) {
+    *(unsigned char *)((char *)arg0 + 0x39) = fn_80040824();
+    if (*(unsigned char *)((char *)arg0 + 0x39))
+        fn_8014C718(BMapState, arg0);
+    fn_800162B8();
 }
 
 asm void fn_801EDFCC(...) {
@@ -601,23 +537,8 @@ asm void fn_801EDFCC(...) {
     blr
 }
 
-asm void fn_801EE018(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x3e8
-    stw r0, 0x14(r1)
-    lha r5, 0x3a(r3)
-    lis r3, lbl_8032FF08@ha
-    addi r0, r3, lbl_8032FF08@l
-    clrlwi r3, r5, 24
-    mulli r3, r3, 0x30
-    add r3, r0, r3
-    bl fn_80148980
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EE018(void *arg0) {
+    fn_80148980(lbl_8032FF08 + (unsigned char)*(short *)((char *)arg0 + 0x3a) * 0x30, 0x3e8);
 }
 
 asm void fn_801EE054(...) {

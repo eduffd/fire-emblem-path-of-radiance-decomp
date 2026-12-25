@@ -38,10 +38,10 @@ extern void fn_8006140C(...);
 extern void fn_80061870(...);
 extern int fn_8006D910(int, int);
 extern void fn_8006D8E8(int);
-extern void fn_80065E88(...);
-extern void fn_80065E68(...);
-extern void fn_8006CCBC(...);
-extern void fn_8006CC6C(...);
+extern void *fn_80065E88(void *, int);
+extern void fn_80065E68(void *);
+extern void *fn_8006CCBC(void *, int);
+extern void fn_8006CC6C(void *);
 extern void fn_80063954(...);
 extern void fn_80065634(...);
 extern void fn_80063934(...);
@@ -3279,34 +3279,15 @@ asm void fn_8005F410(...) {
     blr
 }
 
-asm void fn_8005F434(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x4c(r3)
-    mr r3, r4
-    mr r4, r5
-    bl fn_8006D910
-    lwz r0, 0x4c(r30)
-    cmplw r3, r0
-    beq L8005F46C
-    stw r3, 0x4c(r30)
-    L8005F46C:
-    cmplwi r31, 0x0
-    beq L8005F47C
-    mr r3, r31
-    bl fn_8006D8E8
-    L8005F47C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005F434(void *arg0, int arg1, int arg2) {
+    unsigned int old = *(unsigned int *)((char *)arg0 + 0x4c);
+    unsigned int cur = fn_8006D910(arg1, arg2);
+    if (cur != *(unsigned int *)((char *)arg0 + 0x4c)) {
+        *(unsigned int *)((char *)arg0 + 0x4c) = cur;
+    }
+    if (old != 0) {
+        fn_8006D8E8(old);
+    }
 }
 
 void fn_8005F494(void *arg0, int arg1) {
@@ -3320,64 +3301,26 @@ void fn_8005F494(void *arg0, int arg1) {
     }
 }
 
-asm void fn_8005F4F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x40(r3)
-    mr r3, r4
-    li r4, 0x0
-    bl fn_80065E88
-    lwz r0, 0x40(r30)
-    cmplw r3, r0
-    beq L8005F52C
-    stw r3, 0x40(r30)
-    L8005F52C:
-    cmplwi r31, 0x0
-    beq L8005F53C
-    mr r3, r31
-    bl fn_80065E68
-    L8005F53C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005F4F4(void *arg0, void *arg1) {
+    void *old = *(void **)((char *)arg0 + 0x40);
+    void *cur = fn_80065E88(arg1, 0);
+    if (cur != *(void **)((char *)arg0 + 0x40)) {
+        *(void **)((char *)arg0 + 0x40) = cur;
+    }
+    if (old != 0) {
+        fn_80065E68(old);
+    }
 }
 
-asm void fn_8005F554(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x48(r3)
-    mr r3, r4
-    li r4, 0x0
-    bl fn_8006CCBC
-    lwz r0, 0x48(r30)
-    cmplw r3, r0
-    beq L8005F58C
-    stw r3, 0x48(r30)
-    L8005F58C:
-    cmplwi r31, 0x0
-    beq L8005F59C
-    mr r3, r31
-    bl fn_8006CC6C
-    L8005F59C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005F554(void *arg0, void *arg1) {
+    void *old = *(void **)((char *)arg0 + 0x48);
+    void *cur = fn_8006CCBC(arg1, 0);
+    if (cur != *(void **)((char *)arg0 + 0x48)) {
+        *(void **)((char *)arg0 + 0x48) = cur;
+    }
+    if (old != 0) {
+        fn_8006CC6C(old);
+    }
 }
 
 asm void fn_8005F5B4(...) {

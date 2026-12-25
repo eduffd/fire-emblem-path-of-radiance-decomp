@@ -31,7 +31,7 @@ extern void fn_8005C84C(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8006EDA0(void *);
 extern void fn_8006EEFC(...);
-extern void fn_8007C378(...);
+extern void *fn_8007C378(void *arg0);
 extern void fn_8009A514(void);
 extern void fn_8009A54C(void);
 extern void fn_8009A584(void);
@@ -50,10 +50,10 @@ extern void fn_800A7EC0(...);
 extern void fn_800C426C(...);
 extern void fn_800C42AC(...);
 extern void fn_80109020(void *);
-extern void fn_80109180(...);
+extern void *fn_80109180(void *arg0, void *arg1);
 extern void StartSoundEffect(...);
 extern void fn_801481CC(void *, unsigned long);
-extern void fn_80148618(...);
+extern void fn_80148618(void *arg0, int arg1);
 extern void fn_8018DB4C(void);
 extern void fn_8018DB90(void);
 extern void fn_8018DC18(void);
@@ -96,7 +96,7 @@ extern float lbl_80369B74;
 extern float lbl_80369B78;
 extern float lbl_80369B7C;
 extern float lbl_80369B80;
-extern float lbl_80369BA8;
+extern const float lbl_80369BA8;
 extern float lbl_80369BAC;
 extern float lbl_80369BB0;
 extern float lbl_80369BB4;
@@ -117,7 +117,7 @@ extern float lbl_80369BEC;
 extern float lbl_80369BF0;
 extern double lbl_80369BF8;
 extern double lbl_80369C00;
-extern float lbl_80369C08;
+extern const float lbl_80369C08;
 
 
 asm void fn_800A7EC4(...) {
@@ -723,24 +723,10 @@ char *fn_800A8978(void *arg0) {
     return *(char **)arg0;
 }
 
-asm void fn_800A89C0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x64
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r31, 0xc(r1)
-    mr r31, r3
-    sth r0, 0x3a(r3)
-    bl memset
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_800A89C0(void *arg0) {
+    *(short *)((char *)arg0 + 0x3a) = 0;
+    memset(arg0, 0, 0x64);
+    return arg0;
 }
 
 char *fn_800A8A00(char **arg0) {
@@ -756,34 +742,14 @@ void fn_800A8A64(void *p) {
     ResolveMessageText(*(void **)((char *)p + 8));
 }
 
-asm void fn_800A8A88(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4(r3)
-    cmplwi r3, 0x0
-    beq La8ab0
-    bl ResolveMessageText
-    b La8ad0
-    La8ab0:
-    lwz r3, 0xc(r31)
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq La8acc
-    lwz r3, 0xc(r31)
-    bl fn_8007C378
-    b La8ad0
-    La8acc:
-    lwz r3, 0x0(r31)
-    La8ad0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_800A8A88(void *arg0) {
+    if (*(void **)((char *)arg0 + 4) != 0) {
+        return ResolveMessageText(*(void **)((char *)arg0 + 4));
+    }
+    if (FindNamedEntry(*(void **)((char *)arg0 + 0xc)) != 0) {
+        return fn_8007C378(*(void **)((char *)arg0 + 0xc));
+    }
+    return *(void **)arg0;
 }
 
 void fn_800A8AE4(void* arg0) {
@@ -1087,29 +1053,11 @@ asm void fn_800A8C4C(...) {
     blr
 }
 
-asm void fn_800A8F94(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E470@ha
-    addi r5, r4, lbl_8026E470@l
-    stw r0, 0x14(r1)
-    mr r4, r3
-    addi r3, r5, 0x96
-    bl fn_80109180
-    lfs f1, lbl_80369C08(r0)
-    lis r4, lbl_8026E470@ha
-    lfs f0, lbl_80369BA8(r0)
-    addi r5, r4, lbl_8026E470@l
-    stfs f1, 0x40(r3)
-    li r4, 0x1f4
-    stfs f0, 0x44(r3)
-    addi r3, r5, 0x73
-    bl fn_80148618
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8F94(void *arg0) {
+    void *p = fn_80109180((char *)lbl_8026E470 + 0x96, arg0);
+    *(float *)((char *)p + 0x40) = lbl_80369C08;
+    *(float *)((char *)p + 0x44) = lbl_80369BA8;
+    fn_80148618((char *)lbl_8026E470 + 0x73, 0x1f4);
 }
 
 asm void fn_800A8FE8(...) {
