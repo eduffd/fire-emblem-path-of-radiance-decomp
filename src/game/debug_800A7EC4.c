@@ -20,7 +20,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void *FindProcInstanceByName(void *);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *, int);
 extern void ProcClearCallback(...);
 extern void CreateProcInstance(...);
 extern void fn_8000CEE4(...);
@@ -51,7 +51,7 @@ extern void fn_800C426C(...);
 extern void fn_800C42AC(...);
 extern void fn_80109020(void *);
 extern void *fn_80109180(void *arg0, void *arg1);
-extern void StartSoundEffect(...);
+extern void StartSoundEffect(void *, int);
 extern void fn_801481CC(void *, unsigned long);
 extern void fn_80148618(void *arg0, int arg1);
 extern void fn_8018DB4C(void);
@@ -801,38 +801,14 @@ void fn_800A8BA0(void) {
     fn_801481CC((char *)lbl_8026E470 + 0x73, 0x1f4);
 }
 
-asm void fn_800A8BD8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, lbl_80367240(r0)
-    lwz r0, 0x4(r4)
-    andi. r0, r0, 0x1100
-    beq La8c38
-    lis r3, lbl_8026E470@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8026E470@l
-    addi r3, r3, 0x82
-    bl StartSoundEffect
-    lis r3, lbl_8026E470@ha
-    li r4, 0x1f4
-    addi r3, r3, lbl_8026E470@l
-    addi r3, r3, 0x73
-    bl fn_801481CC
-    li r0, 0x1
-    mr r3, r31
-    stb r0, 0x38(r31)
-    li r4, 0x2
-    bl ProcJumpToLabel
-    La8c38:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8BD8(void *arg0) {
+    int *p = (int *)lbl_80367240;
+    if (*(int *)((char *)p + 4) & 0x1100) {
+        StartSoundEffect((char *)lbl_8026E470 + 0x82, 0x64);
+        fn_801481CC((char *)lbl_8026E470 + 0x73, 0x1f4);
+        *(unsigned char *)((char *)arg0 + 0x38) = 1;
+        ProcJumpToLabel(arg0, 2);
+    }
 }
 
 asm void fn_800A8C4C(...) {

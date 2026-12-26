@@ -32,11 +32,11 @@ extern void fn_80104FC4(...);
 extern void fn_80105124(...);
 extern void GetPaletteColor(...);
 extern void BuildScaleMatrix(...);
-extern void fn_80238ABC(...);
+extern int fn_80238ABC(int, char *, int);
 extern void sin(...);
 extern void snprintf(...);
-extern void strcpy(...);
-extern void strlen(...);
+extern char *strcpy(char *, const char *);
+extern unsigned int strlen(const char *);
 extern void vsprintf(...);
 
 extern unsigned char jumptable_8028398C[];
@@ -852,55 +852,17 @@ asm void fn_8000D5C8(...) {
     blr
 }
 
-asm void fn_8000D864(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mulli r5, r3, 0x44
-    lis r3, lbl_802AED10@ha
-    stw r0, 0x14(r1)
-    addi r0, r3, lbl_802AED10@l
-    stw r31, 0xc(r1)
-    add r31, r0, r5
-    stw r30, 0x8(r1)
-    mr r30, r4
-    mr r3, r30
-    bl strlen
-    stw r3, 0x0(r31)
-    mr r4, r30
-    addi r3, r31, 0x4
-    bl strcpy
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8000D864(int arg0, char *arg1) {
+    char *p = (char *)lbl_802AED10 + arg0 * 0x44;
+    *(unsigned int *)p = strlen(arg1);
+    strcpy(p + 4, arg1);
 }
 
-asm void fn_8000D8BC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mulli r5, r3, 0x44
-    lis r3, lbl_802AED10@ha
-    stw r0, 0x14(r1)
-    addi r0, r3, lbl_802AED10@l
-    stw r31, 0xc(r1)
-    add r31, r0, r5
-    mr r3, r4
-    li r5, 0xa
-    addi r4, r31, 0x4
-    bl fn_80238ABC
-    addi r3, r31, 0x4
-    bl strlen
-    stw r3, 0x0(r31)
-    addi r3, r31, 0x4
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_8000D8BC(int arg0, int arg1) {
+    char *p = (char *)lbl_802AED10 + arg0 * 0x44;
+    fn_80238ABC(arg1, p + 4, 10);
+    *(unsigned int *)p = strlen(p + 4);
+    return p + 4;
 }
 
 asm void fn_8000D910(...) {

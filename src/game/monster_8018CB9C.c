@@ -19,8 +19,8 @@ extern void fn_8003DC80(...);
 extern void fn_80050BA8(...);
 extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
-extern void fn_800673E4(...);
-extern void fn_80067440(...);
+extern void fn_800673E4(void *, void *);
+extern void *fn_80067440(int);
 extern void fn_800FB96C(...);
 extern void fn_800FE2A0(...);
 extern void HasSkill(...);
@@ -99,39 +99,12 @@ asm void fn_8018CB9C(...) {
     blr
 }
 
-asm void fn_8018CC3C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    li r3, 0x1
-    bl fn_80067440
-    mr r31, r3
-    li r3, 0x0
-    bl fn_80067440
-    mr r4, r31
-    bl fn_800673E4
-    li r3, 0x3
-    bl fn_80067440
-    mr r31, r3
-    li r3, 0x2
-    bl fn_80067440
-    mr r4, r31
-    bl fn_800673E4
-    li r3, 0x64
-    li r0, 0x0
-    stw r3, 0x30(r30)
-    stw r3, 0x34(r30)
-    stw r0, 0x44(r30)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018CC3C(void *arg0) {
+    fn_800673E4(fn_80067440(0), fn_80067440(1));
+    fn_800673E4(fn_80067440(2), fn_80067440(3));
+    *(int *)((char *)arg0 + 0x30) = 100;
+    *(int *)((char *)arg0 + 0x34) = 100;
+    *(int *)((char *)arg0 + 0x44) = 0;
 }
 
 asm void fn_8018CCB8(...) {
