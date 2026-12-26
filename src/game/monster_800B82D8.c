@@ -629,56 +629,21 @@ int fn_800B9130(unsigned int arg0, int arg1) {
     return 1;
 }
 
-asm void fn_800B91AC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    lis r0, 0x8000
-    cmplw r3, r0
-    stw r31, 0x1c(r1)
-    mr r31, r7
-    stw r30, 0x18(r1)
-    mr r30, r6
-    stw r29, 0x14(r1)
-    mr r29, r5
-    stw r28, 0x10(r1)
-    mr r28, r4
-    blt LB91f0
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB91f8
-    LB91f0:
-    li r3, 0x0
-    b LB9238
-    LB91f8:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq LB920c
-    li r3, 0x0
-    b LB9238
-    LB920c:
-    bl fn_801CF760
-    cmplwi r3, 0x0
-    bne LB9220
-    li r3, 0x0
-    b LB9238
-    LB9220:
-    mr r4, r28
-    mr r5, r29
-    mr r6, r30
-    mr r7, r31
-    bl fn_801CFD60
-    li r3, 0x1
-    LB9238:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800B91AC(unsigned int arg0, int arg1, short arg2, short arg3, unsigned char arg4) {
+    void *r;
+
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) {
+        return 0;
+    }
+    if ((lbl_80367110 & 1) != 0) {
+        return 0;
+    }
+    r = fn_801CF760((char*)arg0);
+    if (r == 0) {
+        return 0;
+    }
+    fn_801CFD60(r, arg1, arg2, arg3, arg4);
+    return 1;
 }
 
 int fn_800B9258(unsigned int arg0, int arg1, int arg2) {

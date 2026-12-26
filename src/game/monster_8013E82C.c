@@ -430,30 +430,24 @@ asm void fn_8013EBD8(...) {
     blr
 }
 
-asm void fn_8013ED84(...) {
-    nofralloc
-    lha r0, 0x3c(r3)
-    extsh. r0, r0
-    blelr
-    lha r5, 0x40(r3)
-    extsh r0, r4
-    cmpw r5, r0
-    beqlr
-    cmpw r0, r5
-    bge L3EDBC
-    li r5, 0x1
-    li r0, 0x0
-    sth r5, 0x62(r3)
-    stb r0, 0x59(r3)
-    b L3EDCC
-    L3EDBC:
-    li r5, 0x1
-    li r0, 0x0
-    sth r5, 0x8a(r3)
-    stb r0, 0x81(r3)
-    L3EDCC:
-    sth r4, 0x40(r3)
-    blr
+void fn_8013ED84(void *p, int arg) {
+    short cur;
+    int v;
+
+    if ((short)*(short *)((char *)p + 0x3c) <= 0)
+        return;
+    cur = *(short *)((char *)p + 0x40);
+    v = (short)arg;
+    if (cur == v)
+        return;
+    if (v < cur) {
+        *(short *)((char *)p + 0x62) = 1;
+        *(unsigned char *)((char *)p + 0x59) = 0;
+    } else {
+        *(short *)((char *)p + 0x8a) = 1;
+        *(unsigned char *)((char *)p + 0x81) = 0;
+    }
+    *(short *)((char *)p + 0x40) = arg;
 }
 
 asm void fn_8013EDD4(...) {
