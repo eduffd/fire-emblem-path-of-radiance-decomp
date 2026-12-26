@@ -1060,57 +1060,23 @@ asm void fn_80131714(...) {
     blr
 }
 
-asm void fn_801317B0(...) {
-    nofralloc
-    cmpwi r4, 0x4
-    beq L31814
-    bge L317d4
-    cmpwi r4, 0x2
-    beq L317f4
-    bge L31804
-    cmpwi r4, 0x1
-    bge L317e4
-    b L31844
-    L317d4:
-    cmpwi r4, 0x6
-    beq L31834
-    bge L31844
-    b L31824
-    L317e4:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x34b
-    blr
-    L317f4:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x35f
-    blr
-    L31804:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x376
-    blr
-    L31814:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x38b
-    blr
-    L31824:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x39f
-    blr
-    L31834:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x3b4
-    blr
-    L31844:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x247
-    blr
+unsigned char *fn_801317B0(void *arg0, int arg1) {
+    switch (arg1) {
+    case 1:
+        return lbl_80275AC0 + 0x34b;
+    case 2:
+        return lbl_80275AC0 + 0x35f;
+    case 3:
+        return lbl_80275AC0 + 0x376;
+    case 4:
+        return lbl_80275AC0 + 0x38b;
+    case 5:
+        return lbl_80275AC0 + 0x39f;
+    case 6:
+        return lbl_80275AC0 + 0x3b4;
+    default:
+        return lbl_80275AC0 + 0x247;
+    }
 }
 
 asm void fn_80131854(...) {
@@ -1281,87 +1247,41 @@ asm void fn_8013196C(...) {
     blr
 }
 
-asm void fn_80131AA8(...) {
-    nofralloc
-    cmpwi r5, 0x2
-    lwz r3, 0x0(r4)
-    beq L31b04
-    bge L31ac8
-    cmpwi r5, 0x0
-    beq L31ad8
-    bge L31ae8
-    b L31b1c
-    L31ac8:
-    cmpwi r5, 0x4
-    beq L31b14
-    bge L31b1c
-    b L31b0c
-    L31ad8:
-    lwz r3, 0x188(r3)
-    lhz r0, 0x5a(r3)
-    neg r3, r0
-    blr
-    L31ae8:
-    lwz r3, 0x8(r4)
-    cmplwi r3, 0x0
-    bne L31afc
-    li r3, 0x0
-    blr
-    L31afc:
-    lhz r3, 0xe(r3)
-    blr
-    L31b04:
-    lbz r3, 0x1c(r4)
-    blr
-    L31b0c:
-    lbz r3, 0x1d(r4)
-    blr
-    L31b14:
-    lbz r3, 0x1e(r4)
-    blr
-    L31b1c:
-    li r3, 0x0
-    blr
+int fn_80131AA8(void *arg0, void *arg1, int arg2) {
+    void *v = *(void **)arg1;
+    switch (arg2) {
+    case 0:
+        return -(int)*(unsigned short *)((char *)*(void **)((char *)v + 0x188) + 0x5a);
+    case 1: {
+        void *q = *(void **)((char *)arg1 + 8);
+        if (q == 0)
+            return 0;
+        return *(unsigned short *)((char *)q + 0xe);
+    }
+    case 2:
+        return *(unsigned char *)((char *)arg1 + 0x1c);
+    case 3:
+        return *(unsigned char *)((char *)arg1 + 0x1d);
+    case 4:
+        return *(unsigned char *)((char *)arg1 + 0x1e);
+    default:
+        return 0;
+    }
 }
 
-asm void fn_80131B24(...) {
-    nofralloc
-    cmpwi r4, 0x3
-    beq L31b6c
-    bge L31b40
-    cmpwi r4, 0x1
-    beq L31b4c
-    bge L31b5c
-    b L31b8c
-    L31b40:
-    cmpwi r4, 0x5
-    bge L31b8c
-    b L31b7c
-    L31b4c:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x3ce
-    blr
-    L31b5c:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x3e3
-    blr
-    L31b6c:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x3f5
-    blr
-    L31b7c:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x408
-    blr
-    L31b8c:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x247
-    blr
+unsigned char *fn_80131B24(void *arg0, int arg1) {
+    switch (arg1) {
+    case 1:
+        return lbl_80275AC0 + 0x3ce;
+    case 2:
+        return lbl_80275AC0 + 0x3e3;
+    case 3:
+        return lbl_80275AC0 + 0x3f5;
+    case 4:
+        return lbl_80275AC0 + 0x408;
+    default:
+        return lbl_80275AC0 + 0x247;
+    }
 }
 
 asm void fn_80131B9C(...) {
@@ -2136,38 +2056,18 @@ asm void fn_801325A8(...) {
     blr
 }
 
-asm void fn_80132624(...) {
-    nofralloc
-    cmpwi r5, 0x1
-    lwz r3, 0x0(r4)
-    beq L3265c
-    bge L32640
-    cmpwi r5, 0x0
-    bge L3264c
-    b L32680
-    L32640:
-    cmpwi r5, 0x3
-    bge L32680
-    b L3266c
-    L3264c:
-    lwz r3, 0x188(r3)
-    lhz r0, 0x5a(r3)
-    neg r3, r0
-    blr
-    L3265c:
-    lwz r3, 0x18c(r3)
-    lhz r0, 0x38(r3)
-    neg r3, r0
-    blr
-    L3266c:
-    lwz r0, 0x1a0(r3)
-    clrrwi r0, r0, 31
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    blr
-    L32680:
-    li r3, 0x0
-    blr
+int fn_80132624(void *arg0, void *arg1, int arg2) {
+    void *v = *(void **)arg1;
+    switch (arg2) {
+    case 0:
+        return -(int)*(unsigned short *)((char *)*(void **)((char *)v + 0x188) + 0x5a);
+    case 1:
+        return -(int)*(unsigned short *)((char *)*(void **)((char *)v + 0x18c) + 0x38);
+    case 2:
+        return !(*(unsigned int *)((char *)v + 0x1a0) & 0x80000000);
+    default:
+        return 0;
+    }
 }
 
 unsigned char *fn_80132688(void *arg0, int arg1) {

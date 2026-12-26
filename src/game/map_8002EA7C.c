@@ -733,39 +733,29 @@ int fn_8002F468(void) {
     return 9;
 }
 
-asm void fn_8002F480(...) {
-    nofralloc
-    lwz r4, 0x40(r4)
-    cmplwi r4, 0x0
-    bne L2F494
-    li r3, 0x10
-    blr
-    L2F494:
-    lis r3, BMapMenuState@ha
-    lbz r5, 0x1(r4)
-    lbz r0, 0x0(r4)
-    addi r3, r3, BMapMenuState@l
-    stb r0, 0xf(r3)
-    stb r5, 0x10(r3)
-    lbz r3, 0x2(r4)
-    cmplwi r3, 0x0
-    beq L2F4E4
-    beq L2F4D4
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r0, r0, r4
-    b L2F4D8
-    L2F4D4:
-    li r0, 0x0
-    L2F4D8:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    stw r0, 0x4(r3)
-    L2F4E4:
-    li r3, 0x5
-    blr
+int fn_8002F480(void *unused, void *arg1) {
+    void *p = *(void **)((char *)arg1 + 0x40);
+    unsigned char hi;
+    unsigned char lo;
+    unsigned char idx;
+    void *u;
+    if (p == 0) {
+        return 0x10;
+    }
+    hi = *(unsigned char *)((char *)p + 1);
+    lo = *(unsigned char *)p;
+    BMapMenuState[0xf] = lo;
+    BMapMenuState[0x10] = hi;
+    idx = *(unsigned char *)((char *)p + 2);
+    if (idx != 0) {
+        if (idx != 0) {
+            u = (void *)(UnitTable + (idx - 1) * 0x280);
+        } else {
+            u = 0;
+        }
+        *(void **)(BMapMenuState + 4) = u;
+    }
+    return 5;
 }
 
 asm void fn_8002F4EC(...) {

@@ -10,10 +10,10 @@ extern void fn_8000BF6C(...);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void *CreateProcChild(void *, void *);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, int);
 extern void FindNamedData(...);
 extern void fn_8005C8B4(...);
-extern void fn_800AA1CC(...);
+extern void fn_800AA1CC(void *);
 extern void fn_800AA208(void);
 extern void DestroyString(...);
 extern void ConstructString(...);
@@ -23,11 +23,11 @@ extern void fn_800D764C(...);
 extern void fn_800E3F54(...);
 extern void fn_80108948(...);
 extern void fn_80108970(...);
-extern void fn_8010913C(...);
-extern void fn_80109180(...);
-extern void fn_80109F88(...);
+extern void fn_8010913C(void *);
+extern void *fn_80109180(void *, void *);
+extern void fn_80109F88(void *, void *);
 extern void fn_8011D484(...);
-extern void strcmp(...);
+extern int strcmp(const char *, const char *);
 
 extern unsigned char jumptable_8028F40C[];
 extern unsigned char jumptable_8028F438[];
@@ -400,28 +400,17 @@ void fn_80108F38(void) {
     fn_800AA208();
 }
 
-asm void fn_80108F58(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r4, r31
-    lwz r3, 0x30(r3)
-    bl fn_80109180
-    stw r3, 0x34(r31)
-    lfs f0, lbl_8036A130(r0)
-    lwz r3, 0x34(r31)
-    stfs f0, 0x38(r3)
-    lwz r3, 0x34(r31)
-    stfs f0, 0x3c(r3)
-    bl fn_800AA1CC
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80108F58(void *arg0) {
+    float f;
+    void *p;
+
+    *(void **)((char *)arg0 + 0x34) =
+        fn_80109180(*(void **)((char *)arg0 + 0x30), arg0);
+    f = lbl_8036A130;
+    *(float *)((char *)*(void **)((char *)arg0 + 0x34) + 0x38) = f;
+    p = *(void **)((char *)arg0 + 0x34);
+    *(float *)((char *)p + 0x3c) = f;
+    fn_800AA1CC(p);
 }
 
 asm void fn_80108FA8(...) {
@@ -547,54 +536,17 @@ asm void fn_801090C0(...) {
     blr
 }
 
-asm void fn_8010913C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x30(r3)
-    lwz r4, lbl_803679D8(r0)
-    lwz r3, 0x0(r3)
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L8010916C
-    stw r31, lbl_803679DC(r0)
-    L8010916C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8010913C(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 0x30);
+    if (strcmp(*(char **)p, (char *)lbl_803679D8) == 0) {
+        lbl_803679DC = (int)arg0;
+    }
 }
 
-asm void fn_80109180(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8028F390@ha
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    addi r0, r5, lbl_8028F390@l
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r3, r0
-    beq L801091AC
-    b L801091B0
-    L801091AC:
-    li r4, 0x3
-    L801091B0:
-    bl CreateProcInstance
-    mr r4, r31
-    mr r31, r3
-    bl fn_80109F88
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80109180(void *arg0, void *arg1) {
+    void *p = CreateProcInstance(lbl_8028F390, arg1 != 0 ? (int)arg1 : 3);
+    fn_80109F88(p, arg0);
+    return p;
 }
 
 asm void fn_801091D8(...) {

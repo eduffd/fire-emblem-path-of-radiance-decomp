@@ -21,12 +21,12 @@ extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void fn_8003F670(...);
+extern void fn_8003F670(void *);
 extern void fn_8003FCCC(...);
 extern void fn_8005BA10(...);
-extern void fn_8005C870(...);
+extern void fn_8005C870(void *, int);
 extern void GXInitTexObjFromEntry(...);
-extern void fn_8006EDA0(...);
+extern void fn_8006EDA0(void *);
 extern void fn_8006EEFC(...);
 extern void fn_800C426C(...);
 extern void HeapAllocWrapper(...);
@@ -551,56 +551,25 @@ asm void fn_80200590(...) {
     blr
 }
 
-asm void fn_8020060C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80368448(r0)
-    cmplwi r0, 0x0
-    beq L00634
-    la r3, lbl_80368448
-    bl fn_8006EDA0
-    L00634:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L0064c
-    bl fn_8003F670
-    li r0, 0x0
-    stw r0, 0x44(r31)
-    L0064c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8020060C(void *arg0) {
+    void *p;
+    if ((unsigned int)lbl_80368448 != 0) {
+        fn_8006EDA0(&lbl_80368448);
+    }
+    p = *(void **)((char *)arg0 + 0x44);
+    if (p != 0) {
+        fn_8003F670(p);
+        *(void **)((char *)arg0 + 0x44) = 0;
+    }
 }
 
 int fn_80200660(void) {
     return !(lbl_803682A4 & 0x20);
 }
 
-asm void fn_80200674(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802820B8@ha
-    li r4, 0x0
-    addi r3, r3, lbl_802820B8@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x53
-    bl fn_8005C870
-    lis r3, lbl_802820B8@ha
-    li r4, 0x0
-    addi r3, r3, lbl_802820B8@l
-    addi r3, r3, 0x68
-    bl fn_8005C870
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80200674(void) {
+    fn_8005C870((char *)lbl_802820B8 + 0x53, 0);
+    fn_8005C870((char *)lbl_802820B8 + 0x68, 0);
 }
 
 asm void fn_802006B8(...) {
