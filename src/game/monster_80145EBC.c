@@ -1,101 +1,42 @@
 
-extern void FindNamedData(...);
+extern void* FindNamedData(void*);
 extern void fn_800BDD08(...);
 extern void fn_8014D8FC(...);
-extern void strcmp(...);
+extern int strcmp(const char*, const char*);
 
 extern unsigned char lbl_80276BC8[];
 extern unsigned char BMapState[];
 extern unsigned char BattleAnimState[];
 
-asm void fn_80145EBC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, lbl_80276BC8@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    mr r28, r3
-    addi r3, r4, lbl_80276BC8@l
-    addi r3, r3, 0x94
-    bl FindNamedData
-    addi r0, r3, 0x4
-    lwz r31, 0x0(r3)
-    mr r30, r0
-    li r29, 0x0
-    b L45f2c
-    L45f00:
-    lwz r3, 0x0(r30)
-    cmplwi r3, 0x0
-    beq L45f24
-    mr r4, r28
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L45f24
-    mr r3, r30
-    b L45f38
-    L45f24:
-    addi r29, r29, 0x1
-    addi r30, r30, 0x8
-    L45f2c:
-    cmpw r29, r31
-    blt L45f00
-    li r3, 0x0
-    L45f38:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void* fn_80145EBC(char* arg0) {
+    int count;
+    char* entry;
+    int i;
+    int* hdr = FindNamedData((char*)lbl_80276BC8 + 0x94);
+    count = *hdr++;
+    entry = (char*)hdr;
+    for (i = 0; i < count; i++, entry += 8) {
+        if (*(void**)entry != 0 && strcmp(*(char**)entry, arg0) == 0) return entry;
+    }
+    return 0;
 }
 
-asm void fn_80145F58(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r5, lbl_80276BC8@ha
-    stw r0, 0x24(r1)
-    stmw r26, 0x8(r1)
-    mr r26, r3
-    addi r3, r5, lbl_80276BC8@l
-    mr r27, r4
-    addi r3, r3, 0x9d
-    bl FindNamedData
-    addi r0, r3, 0x4
-    lwz r31, 0x0(r3)
-    mr r30, r0
-    li r29, 0x0
-    li r28, 0x0
-    b L45fc8
-    L45f98:
-    lwz r3, 0x0(r30)
-    cmplwi r3, 0x0
-    beq L45fc0
-    mr r4, r26
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L45fc0
-    stw r30, 0x0(r27)
-    addi r27, r27, 0x4
-    addi r29, r29, 0x1
-    L45fc0:
-    addi r28, r28, 0x1
-    addi r30, r30, 0x10
-    L45fc8:
-    cmpw r28, r31
-    blt L45f98
-    mr r3, r29
-    lmw r26, 0x8(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80145F58(char* arg0, void** out) {
+    int count;
+    char* entry;
+    int matches;
+    int i;
+    int* hdr = FindNamedData((char*)lbl_80276BC8 + 0x9d);
+    count = *hdr++;
+    entry = (char*)hdr;
+    matches = 0;
+    for (i = 0; i < count; i++, entry += 0x10) {
+        if (*(void**)entry != 0 && strcmp(*(char**)entry, arg0) == 0) {
+            *out++ = entry;
+            matches++;
+        }
+    }
+    return matches;
 }
 
 asm void fn_80145FE8(...) {

@@ -1,6 +1,6 @@
 
 extern void fn_800340E4(char *);
-extern void fn_8004ABD4(...);
+extern int fn_8004ABD4(void*, int);
 
 extern unsigned char lbl_803120C0[];
 extern unsigned char BattleAnimState[];
@@ -9,86 +9,42 @@ void fn_80097970(void) {
     fn_800340E4((char *)BattleAnimState + 0x8a0);
 }
 
-asm void fn_8009799C(...) {
-    nofralloc
-    lis r3, lbl_803120C0@ha
-    lwzu r4, lbl_803120C0@l(r3)
-    li r0, -0x1
-    cmplwi r4, 0x0
-    beq L979c0
-    lwz r4, 0x280(r4)
-    cmplwi r4, 0x0
-    beq L979c0
-    stb r0, 0x16c(r4)
-    L979c0:
-    lwzu r4, 0x14(r3)
-    cmplwi r4, 0x0
-    beq L979dc
-    lwz r4, 0x280(r4)
-    cmplwi r4, 0x0
-    beq L979dc
-    stb r0, 0x16c(r4)
-    L979dc:
-    lwz r4, 0x14(r3)
-    cmplwi r4, 0x0
-    beqlr
-    lwz r4, 0x280(r4)
-    cmplwi r4, 0x0
-    beqlr
-    stb r0, 0x16c(r4)
-    blr
+void fn_8009799C(void) {
+    int i = 0;
+    char* slot = (char*)lbl_803120C0;
+    void* p;
+    void* q;
+    while (i < 3) {
+        p = *(void**)slot;
+        if (p != 0) {
+            q = *(void**)((char*)p + 0x280);
+            if (q != 0) {
+                *(signed char*)((char*)q + 0x16c) = -1;
+            }
+        }
+        slot += 0x14;
+        i++;
+    }
 }
 
-asm void fn_800979FC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, lbl_803120C0@ha
-    lis r3, BattleAnimState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    addi r31, r3, BattleAnimState@l
-    stw r30, 0x18(r1)
-    addi r30, r4, lbl_803120C0@l
-    stw r29, 0x14(r1)
-    li r29, 0x0
-    L97a28:
-    lwz r3, 0x0(r30)
-    cmplwi r3, 0x0
-    beq L97a88
-    lwz r0, 0x280(r3)
-    cmplwi r0, 0x0
-    beq L97a88
-    cmplwi r3, 0x0
-    bne L97a50
-    li r3, 0x0
-    b L97a60
-    L97a50:
-    lwzu r0, 0x28c(r3)
-    cmplwi r0, 0x0
-    bne L97a60
-    li r3, 0x0
-    L97a60:
-    lwz r6, 0xca8(r31)
-    li r0, 0x1
-    srawi r5, r0, 31
-    srwi r4, r6, 31
-    subfc r0, r6, r0
-    adde r4, r5, r4
-    bl fn_8004ABD4
-    lwz r4, 0x0(r30)
-    lwz r4, 0x280(r4)
-    stb r3, 0x16c(r4)
-    L97a88:
-    addi r29, r29, 0x1
-    addi r30, r30, 0x14
-    cmpwi r29, 0x3
-    blt L97a28
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800979FC(void) {
+    int i;
+    void* p;
+    for (i = 0; i < 3; i++) {
+        p = *(void**)((char*)lbl_803120C0 + i * 0x14);
+        if (p != 0) {
+            if (*(void**)((char*)p + 0x280) != 0) {
+                void* t;
+                if (p == 0) {
+                    t = 0;
+                } else if (*(unsigned int*)((char*)p + 0x28c) == 0) {
+                    t = 0;
+                } else {
+                    t = (char*)p + 0x28c;
+                }
+                *(unsigned char*)((char*)*(void**)((char*)*(void**)((char*)lbl_803120C0 + i * 0x14) + 0x280) + 0x16c) =
+                    fn_8004ABD4(t, *(int*)((char*)BattleAnimState + 0xca8) <= 1);
+            }
+        }
+    }
 }

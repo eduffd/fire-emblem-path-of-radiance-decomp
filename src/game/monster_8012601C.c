@@ -2,8 +2,8 @@
 extern void fn_8000BD98(...);
 extern void DestroyProcInstances(void *);
 extern void ProcJumpToLabel(void *, int);
-extern void FindProcInstance(...);
-extern void CreateProcInstance(...);
+extern void *FindProcInstance(void *);
+extern void CreateProcInstance(void *, void *);
 extern void FindNamedEntry(...);
 extern void RegisterScriptCommand(...);
 extern void fn_80013BD4(...);
@@ -11,7 +11,7 @@ extern void fn_80013C78(...);
 extern void fn_80013D4C(...);
 extern void fn_80013E24(...);
 extern void fn_80013F48(...);
-extern void BuildMenuItems(...);
+extern void BuildMenuItems(void *, void *, int);
 extern void fn_80088F34(void *);
 extern void fn_8008D988(...);
 extern void fn_8008D9B8(...);
@@ -59,7 +59,7 @@ extern void fn_8012835C(...);
 extern void fn_8014C718(void*, void*);
 extern void fn_80199818(void *);
 extern void fn_8019DB28(void);
-extern void strcpy(...);
+extern void strcpy(char *, char *);
 extern void strncpy(...);
 
 extern unsigned char lbl_80275048[];
@@ -80,32 +80,12 @@ void fn_80126050(void *proc) {
     ProcJumpToLabel(proc, lbl_80367A6C);
 }
 
-asm void fn_80126074(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80367110(r0)
-    stw r0, 0x6c(r3)
-    bl fn_80088F34
-    li r0, 0x63
-    lis r3, lbl_8032FE48@ha
-    stb r0, lbl_80367A6C(r0)
-    addi r3, r3, lbl_8032FE48@l
-    mr r4, r31
-    li r5, 0x0
-    bl BuildMenuItems
-    lis r3, lbl_802905F8@ha
-    mr r4, r31
-    addi r3, r3, lbl_802905F8@l
-    bl CreateProcInstance
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80126074(void *arg0) {
+    *(int *)((char *)arg0 + 0x6c) = lbl_80367110;
+    fn_80088F34(arg0);
+    lbl_80367A6C = 0x63;
+    BuildMenuItems(lbl_8032FE48, arg0, 0);
+    CreateProcInstance(lbl_802905F8, arg0);
 }
 
 void fn_801260D4(void) {
@@ -161,30 +141,10 @@ void fn_80126184(void) {
     DestroyProcInstances(lbl_80290480);
 }
 
-asm void fn_801261AC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8019DB28
-    lis r3, lbl_80290480@ha
-    addi r3, r3, lbl_80290480@l
-    bl FindProcInstance
-    mr r4, r3
-    addi r3, r31, 0x30
-    addi r4, r4, 0x30
-    bl strcpy
-    lis r3, BMapState@ha
-    mr r4, r31
-    addi r3, r3, BMapState@l
-    bl fn_8014C718
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801261AC(void *arg0) {
+    fn_8019DB28();
+    strcpy((char *)arg0 + 0x30, (char *)FindProcInstance(lbl_80290480) + 0x30);
+    fn_8014C718(BMapState, arg0);
 }
 
 asm void fn_80126204(...) {

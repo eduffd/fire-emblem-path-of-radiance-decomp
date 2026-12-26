@@ -1801,23 +1801,11 @@ asm void fn_8001B894(...) {
     blr
 }
 
-asm void fn_8001B8E0(...) {
-    nofralloc
-    lwz r7, 0x0(r3)
-    lbz r6, 0x2(r7)
-    addi r0, r7, 0x4
-    lbz r4, 0x1(r7)
-    lbz r5, 0x0(r7)
-    slwi r6, r6, 8
-    slwi r4, r4, 16
-    lbz r7, 0x3(r7)
-    add r4, r4, r6
-    slwi r5, r5, 24
-    add r4, r4, r7
-    stw r0, 0x0(r3)
-    add r4, r5, r4
-    mr r3, r4
-    blr
+unsigned int fn_8001B8E0(unsigned char **p) {
+    unsigned char *q = *p;
+    unsigned int v = (q[0] << 24) + (q[1] << 16) + (q[2] << 8) + q[3];
+    *p = q + 4;
+    return v;
 }
 
 unsigned short fn_8001B91C(unsigned char **p) {

@@ -1,18 +1,28 @@
 
-extern void CreateProcChild(...);
-extern void fn_80013B60(...);
-extern void fn_80019E8C(...);
-extern void fn_800BDD08(...);
+extern void* CreateProcChild(void* arg0, void* arg1);
+extern void* fn_80013B60(void* arg0);
+extern unsigned int fn_80019E8C(void* arg0);
+extern int fn_800BDD08(void* arg0, void* arg1);
 extern void fn_800BEC5C(...);
 extern void fn_800BF0A8(...);
 extern void fn_800BF494(...);
-extern void fn_800BF694(...);
-extern void fn_800C273C(...);
+extern int fn_800BF694(void);
+extern void* fn_800C273C(void* arg0, unsigned short arg1);
 
 extern unsigned char lbl_8028D544[];
 extern unsigned char BMapMenuState[];
 extern unsigned char lbl_8031FFC0[];
 extern unsigned char BMapState[];
+
+typedef struct {
+    unsigned char pad0[0xc];
+    char f0c;
+    unsigned char pad1[7];
+    short f14;
+    short f16;
+    short f18;
+    short f1a;
+} MEntry;
 
 asm void fn_800BE968(...) {
     nofralloc
@@ -306,245 +316,120 @@ asm void fn_800BEC5C(...) {
     blr
 }
 
-asm void fn_800BED64(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r3, 0x0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    bl fn_80013B60
-    lis r4, BMapState@ha
-    mr r30, r3
-    addi r5, r4, BMapState@l
-    lis r4, BMapMenuState@ha
-    addi r29, r5, 0xb4
-    addi r31, r4, BMapMenuState@l
-    b LBeec8
-    LBeda4:
-    lbz r0, 0xc(r30)
-    cmpwi r0, 0x9
-    bne LBeebc
-    lha r0, 0x1a(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    mr r4, r3
-    mr r3, r29
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LBeddc
-    li r0, 0x0
-    b LBeeac
-    LBeddc:
-    lwz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne LBedf0
-    li r0, 0x0
-    b LBeeac
-    LBedf0:
-    lha r0, 0x14(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lha r0, 0x16(r30)
-    mr r28, r3
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lis r4, BMapMenuState@ha
-    lha r0, 0x18(r30)
-    addi r5, r4, BMapMenuState@l
-    lwz r4, 0x4(r31)
-    lwz r5, 0x0(r5)
-    cmpwi r0, 0x0
-    lwz r4, 0x188(r4)
-    lwz r0, 0x188(r5)
-    bne LBee68
-    cmplw r28, r0
-    beq LBee50
-    li r0, 0x0
-    b LBeeac
-    LBee50:
-    cmplwi r3, 0x0
-    beq LBeea8
-    cmplw r3, r4
-    beq LBeea8
-    li r0, 0x0
-    b LBeeac
-    LBee68:
-    cmplwi r28, 0x0
-    beq LBee88
-    cmplw r28, r0
-    beq LBee88
-    cmplw r28, r4
-    beq LBee88
-    li r0, 0x0
-    b LBeeac
-    LBee88:
-    cmplwi r3, 0x0
-    beq LBeea8
-    cmplw r3, r0
-    beq LBeea8
-    cmplw r3, r4
-    beq LBeea8
-    li r0, 0x0
-    b LBeeac
-    LBeea8:
-    li r0, 0x1
-    LBeeac:
-    clrlwi. r0, r0, 24
-    beq LBeebc
-    li r3, 0x1
-    b LBeed4
-    LBeebc:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LBeec8:
-    cmplwi r30, 0x0
-    bne LBeda4
-    li r3, 0x0
-    LBeed4:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BED64(void) {
+    MEntry* p;
+    unsigned char* state;
+    unsigned int a;
+    unsigned int b;
+    unsigned int d;
+    unsigned int c;
+    unsigned char ok;
+
+    p = fn_80013B60(0);
+    state = BMapState + 0xb4;
+    while (p != 0) {
+        if (p->f0c == 9) {
+            if ((fn_800BDD08(state, fn_800C273C(p, (unsigned short)p->f1a)) & 0xff) != 0) {
+                ok = 0;
+            } else if (*(void**)(BMapMenuState + 4) == 0) {
+                ok = 0;
+            } else {
+                a = fn_80019E8C(fn_800C273C(p, (unsigned short)p->f14));
+                b = fn_80019E8C(fn_800C273C(p, (unsigned short)p->f16));
+                d = (unsigned int)*(void**)((char*)*(void**)(BMapMenuState) + 0x188);
+                c = (unsigned int)*(void**)((char*)*(void**)(BMapMenuState + 4) + 0x188);
+                if (p->f18 == 0) {
+                    if (a != d) {
+                        ok = 0;
+                        goto check;
+                    }
+                    if (b != 0 && b != c) {
+                        ok = 0;
+                        goto check;
+                    }
+                } else {
+                    if (a != 0 && a != d && a != c) {
+                        ok = 0;
+                        goto check;
+                    }
+                    if (b != 0 && b != d && b != c) {
+                        ok = 0;
+                        goto check;
+                    }
+                }
+                ok = 1;
+            }
+check:
+            if (ok) {
+                return 1;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    return 0;
 }
 
-asm void fn_800BEEF4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stmw r27, 0xc(r1)
-    mr r28, r3
-    li r3, 0x0
-    bl fn_80013B60
-    lis r4, BMapState@ha
-    mr r30, r3
-    addi r5, r4, BMapState@l
-    lis r4, BMapMenuState@ha
-    addi r29, r5, 0xb4
-    addi r31, r4, BMapMenuState@l
-    b LBf050
-    LBef2c:
-    lbz r0, 0xc(r30)
-    cmpwi r0, 0x9
-    bne LBf044
-    lha r0, 0x1a(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    mr r4, r3
-    mr r3, r29
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LBef64
-    li r0, 0x0
-    b LBf034
-    LBef64:
-    lwz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne LBef78
-    li r0, 0x0
-    b LBf034
-    LBef78:
-    lha r0, 0x14(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lha r0, 0x16(r30)
-    mr r27, r3
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lis r4, BMapMenuState@ha
-    lha r0, 0x18(r30)
-    addi r5, r4, BMapMenuState@l
-    lwz r4, 0x4(r31)
-    lwz r5, 0x0(r5)
-    cmpwi r0, 0x0
-    lwz r4, 0x188(r4)
-    lwz r0, 0x188(r5)
-    bne LBeff0
-    cmplw r27, r0
-    beq LBefd8
-    li r0, 0x0
-    b LBf034
-    LBefd8:
-    cmplwi r3, 0x0
-    beq LBf030
-    cmplw r3, r4
-    beq LBf030
-    li r0, 0x0
-    b LBf034
-    LBeff0:
-    cmplwi r27, 0x0
-    beq LBf010
-    cmplw r27, r0
-    beq LBf010
-    cmplw r27, r4
-    beq LBf010
-    li r0, 0x0
-    b LBf034
-    LBf010:
-    cmplwi r3, 0x0
-    beq LBf030
-    cmplw r3, r0
-    beq LBf030
-    cmplw r3, r4
-    beq LBf030
-    li r0, 0x0
-    b LBf034
-    LBf030:
-    li r0, 0x1
-    LBf034:
-    clrlwi. r0, r0, 24
-    beq LBf044
-    li r0, 0x1
-    b LBf05c
-    LBf044:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LBf050:
-    cmplwi r30, 0x0
-    bne LBef2c
-    li r0, 0x0
-    LBf05c:
-    clrlwi. r0, r0, 24
-    bne LBf06c
-    li r3, 0x0
-    b LBf094
-    LBf06c:
-    lis r3, lbl_8028D544@ha
-    mr r4, r28
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0x9
-    lis r4, fn_800BF0A8@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800BF0A8@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LBf094:
-    lmw r27, 0xc(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BEEF4(void* arg0) {
+    MEntry* p;
+    unsigned char* state;
+    unsigned int a;
+    unsigned int b;
+    unsigned int d;
+    unsigned int c;
+    unsigned char found;
+    unsigned char ok;
+
+    p = fn_80013B60(0);
+    state = BMapState + 0xb4;
+    while (p != 0) {
+        if (p->f0c == 9) {
+            if ((fn_800BDD08(state, fn_800C273C(p, (unsigned short)p->f1a)) & 0xff) != 0) {
+                ok = 0;
+            } else if (*(void**)(BMapMenuState + 4) == 0) {
+                ok = 0;
+            } else {
+                a = fn_80019E8C(fn_800C273C(p, (unsigned short)p->f14));
+                b = fn_80019E8C(fn_800C273C(p, (unsigned short)p->f16));
+                d = (unsigned int)*(void**)((char*)*(void**)(BMapMenuState) + 0x188);
+                c = (unsigned int)*(void**)((char*)*(void**)(BMapMenuState + 4) + 0x188);
+                if (p->f18 == 0) {
+                    if (a != d) {
+                        ok = 0;
+                        goto pred_done;
+                    }
+                    if (b != 0 && b != c) {
+                        ok = 0;
+                        goto pred_done;
+                    }
+                } else {
+                    if (a != 0 && a != d && a != c) {
+                        ok = 0;
+                        goto pred_done;
+                    }
+                    if (b != 0 && b != d && b != c) {
+                        ok = 0;
+                        goto pred_done;
+                    }
+                }
+                ok = 1;
+            }
+pred_done:
+            if (ok) {
+                found = 1;
+                goto check;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+check:
+    if (!found) {
+        return 0;
+    }
+    p = CreateProcChild(lbl_8028D544, arg0);
+    *(int*)((char*)p + 0x34) = 9;
+    *(void**)((char*)p + 0x38) = (void*)fn_800BF0A8;
+    return 1;
 }
 
 asm void fn_800BF0A8(...) {
@@ -731,108 +616,51 @@ asm void fn_800BF1E8(...) {
     blr
 }
 
-asm void fn_800BF32C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stmw r27, 0xc(r1)
-    mr r28, r3
-    li r3, 0x0
-    bl fn_80013B60
-    lis r4, BMapState@ha
-    mr r30, r3
-    addi r5, r4, BMapState@l
-    lis r4, BMapMenuState@ha
-    addi r29, r5, 0xb4
-    addi r31, r4, BMapMenuState@l
-    b LBf43c
-    LBf364:
-    lbz r0, 0xc(r30)
-    cmpwi r0, 0x8
-    bne LBf430
-    lha r0, 0x1a(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    mr r4, r3
-    mr r3, r29
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LBf39c
-    li r0, 0x0
-    b LBf420
-    LBf39c:
-    lha r0, 0x14(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lha r0, 0x16(r30)
-    mr r27, r3
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lis r5, BMapMenuState@ha
-    lwz r4, 0x4(r31)
-    addi r5, r5, BMapMenuState@l
-    lwz r5, 0x0(r5)
-    lwz r6, 0x188(r4)
-    lwz r4, 0x188(r5)
-    cmplw r4, r27
-    bne LBf3f8
-    cmplw r6, r3
-    bne LBf3f8
-    li r0, 0x1
-    b LBf420
-    LBf3f8:
-    lha r0, 0x18(r30)
-    cmpwi r0, 0x0
-    beq LBf41c
-    cmplw r4, r3
-    bne LBf41c
-    cmplw r6, r27
-    bne LBf41c
-    li r0, 0x1
-    b LBf420
-    LBf41c:
-    li r0, 0x0
-    LBf420:
-    clrlwi. r0, r0, 24
-    beq LBf430
-    li r0, 0x1
-    b LBf448
-    LBf430:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LBf43c:
-    cmplwi r30, 0x0
-    bne LBf364
-    li r0, 0x0
-    LBf448:
-    clrlwi. r0, r0, 24
-    bne LBf458
-    li r3, 0x0
-    b LBf480
-    LBf458:
-    lis r3, lbl_8028D544@ha
-    mr r4, r28
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0x8
-    lis r4, fn_800BF494@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800BF494@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LBf480:
-    lmw r27, 0xc(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BF32C(void* arg0) {
+    MEntry* p;
+    unsigned char* state;
+    unsigned int a;
+    unsigned int b;
+    unsigned int d;
+    unsigned int c;
+    unsigned char found;
+    unsigned char ok;
+
+    p = fn_80013B60(0);
+    state = BMapState + 0xb4;
+    while (p != 0) {
+        if (p->f0c == 8) {
+            if ((fn_800BDD08(state, fn_800C273C(p, (unsigned short)p->f1a)) & 0xff) != 0) {
+                ok = 0;
+            } else {
+                a = fn_80019E8C(fn_800C273C(p, (unsigned short)p->f14));
+                b = fn_80019E8C(fn_800C273C(p, (unsigned short)p->f16));
+                d = (unsigned int)*(void**)((char*)*(void**)(BMapMenuState) + 0x188);
+                c = (unsigned int)*(void**)((char*)*(void**)(BMapMenuState + 4) + 0x188);
+                if (d == a && c == b) {
+                    ok = 1;
+                } else if (p->f18 != 0 && d == b && c == a) {
+                    ok = 1;
+                } else {
+                    ok = 0;
+                }
+            }
+            if (ok) {
+                found = 1;
+                goto check;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+check:
+    if (!found) {
+        return 0;
+    }
+    p = CreateProcChild(lbl_8028D544, arg0);
+    *(int*)((char*)p + 0x34) = 8;
+    *(void**)((char*)p + 0x38) = (void*)fn_800BF494;
+    return 1;
 }
 
 asm void fn_800BF494(...) {
@@ -899,94 +727,46 @@ asm void fn_800BF494(...) {
     blr
 }
 
-asm void fn_800BF574(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    bl fn_80013B60
-    b LBf5ac
-    LBf594:
-    lbz r0, 0xc(r3)
-    cmpwi r0, 0xf
-    bne LBf5a8
-    li r0, 0x1
-    b LBf5b8
-    LBf5a8:
-    bl fn_80013B60
-    LBf5ac:
-    cmplwi r3, 0x0
-    bne LBf594
-    li r0, 0x0
-    LBf5b8:
-    clrlwi. r0, r0, 24
-    bne LBf5c8
-    li r3, 0x0
-    b LBf5f0
-    LBf5c8:
-    lis r3, lbl_8028D544@ha
-    mr r4, r31
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0xf
-    lis r4, fn_800BF694@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800BF694@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LBf5f0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BF574(void* arg0) {
+    MEntry* p;
+    unsigned char found;
+    p = fn_80013B60(0);
+    while (p != 0) {
+        if (p->f0c == 0xf) {
+            found = 1;
+            goto check;
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+check:
+    if (!found) {
+        return 0;
+    }
+    p = CreateProcChild(lbl_8028D544, arg0);
+    *(int*)((char*)p + 0x34) = 0xf;
+    *(void**)((char*)p + 0x38) = fn_800BF694;
+    return 1;
 }
 
-asm void fn_800BF604(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    bl fn_80013B60
-    b LBf63c
-    LBf624:
-    lbz r0, 0xc(r3)
-    cmpwi r0, 0x7
-    bne LBf638
-    li r0, 0x1
-    b LBf648
-    LBf638:
-    bl fn_80013B60
-    LBf63c:
-    cmplwi r3, 0x0
-    bne LBf624
-    li r0, 0x0
-    LBf648:
-    clrlwi. r0, r0, 24
-    bne LBf658
-    li r3, 0x0
-    b LBf680
-    LBf658:
-    lis r3, lbl_8028D544@ha
-    mr r4, r31
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0x7
-    lis r4, fn_800BF694@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800BF694@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LBf680:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BF604(void* arg0) {
+    MEntry* p;
+    unsigned char found;
+    p = fn_80013B60(0);
+    while (p != 0) {
+        if (p->f0c == 0x7) {
+            found = 1;
+            goto check;
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+check:
+    if (!found) {
+        return 0;
+    }
+    p = CreateProcChild(lbl_8028D544, arg0);
+    *(int*)((char*)p + 0x34) = 0x7;
+    *(void**)((char*)p + 0x38) = fn_800BF694;
+    return 1;
 }
