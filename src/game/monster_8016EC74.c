@@ -658,27 +658,9 @@ asm void fn_8016F55C(...) {
     blr
 }
 
-asm void fn_8016F5DC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x60(r3)
-    bl fn_8000A430
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F5DC(void *arg0) {
+    fn_8000A430(*(void **)((char *)arg0 + 0x60));
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
 asm void fn_8016F628(...) {

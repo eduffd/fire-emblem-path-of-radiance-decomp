@@ -30,23 +30,23 @@ extern void DumpBattleAnimFields(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003E8DC(void *);
 extern void fn_80050C90(...);
-extern void fn_800BEAC0(...);
+extern void fn_800BEAC0(void *, unsigned char, unsigned char, unsigned char);
 extern void fn_80104480(void *);
 extern void fn_8017A430(...);
 extern void fn_8017A5EC(...);
 extern void fn_8017A810(...);
 extern void fn_8017A9DC(...);
-extern void fn_8019B704(...);
+extern void fn_8019B704(void *, int);
 extern void fn_8019BE54(...);
 extern void fn_8019C00C(...);
 extern void fn_8019C070(...);
 extern void fn_8019C0C0(...);
 extern void fn_8019C110(...);
 extern void fn_801A48A4(...);
-extern void fn_801A4958(...);
-extern void fn_801A4A88(...);
+extern void fn_801A4958(void *);
+extern void fn_801A4A88(void *, int);
 extern void fn_801A4BE0(void *);
-extern void fn_801A75DC(...);
+extern void fn_801A75DC(void *, void *, int);
 extern void fn_801EDA48(...);
 extern void fn_801EDA88(...);
 
@@ -751,56 +751,17 @@ void fn_80025FC8(void) {
     fn_801A4BE0(BattleAnimState);
 }
 
-asm void fn_80025FF0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r5, -0x1
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lis r3, BattleAnimState@ha
-    lwz r4, 0x30(r31)
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A75DC
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A4958
-    lis r3, BattleAnimState@ha
-    li r4, -0xa
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A4A88
-    mr r3, r31
-    li r4, 0x0
-    bl fn_8019B704
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80025FF0(void *arg0) {
+    fn_801A75DC(BattleAnimState, *(void **)((char *)arg0 + 0x30), -1);
+    fn_801A4958(BattleAnimState);
+    fn_801A4A88(BattleAnimState, -0xa);
+    fn_8019B704(arg0, 0);
 }
 
-asm void fn_80026054(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BattleAnimState@l
-    lbz r0, 0x488(r4)
-    extsb. r0, r0
-    bne L2608c
-    lis r5, BMapMenuState@ha
-    li r4, 0x0
-    addi r6, r5, BMapMenuState@l
-    lbz r5, 0xf(r6)
-    lbz r6, 0x10(r6)
-    bl fn_800BEAC0
-    L2608c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80026054(void *arg0) {
+    if ((signed char)BattleAnimState[0x488] == 0) {
+        fn_800BEAC0(arg0, 0, BMapMenuState[0xf], BMapMenuState[0x10]);
+    }
 }
 
 asm void fn_8002609C(...) {

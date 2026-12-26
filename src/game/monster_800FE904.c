@@ -4,7 +4,7 @@ extern void ProcClearCallback(void);
 extern void CreateProcChild(void*, void*);
 extern void BuildPhaseForceMask(void);
 extern void fn_80015610(void);
-extern void fn_80016BDC(void);
+extern void *fn_80016BDC(void *);
 extern void fn_80019E04(void);
 extern void fn_80019E48(void);
 extern void GetItemFlags(void);
@@ -1875,31 +1875,18 @@ asm void fn_80100BA4(...) {
     blr
 }
 
-asm void fn_80100CC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80016BDC
-    cmplwi r3, 0x0
-    bne L00ce8
-    li r3, 0x0
-    b L00d08
-    L00ce8:
-    lwz r3, 0x1a0(r3)
-    rlwinm. r0, r3, 0, 29, 29
-    beq L00cfc
-    li r3, 0x1
-    b L00d08
-    L00cfc:
-    andi. r0, r3, 0x98
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    L00d08:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned int fn_80100CC8(void *arg0) {
+    void *p = fn_80016BDC(arg0);
+    unsigned int flags;
+
+    if (p == 0) {
+        return 0;
+    }
+    flags = *(unsigned int *)((char *)p + 0x1a0);
+    if (flags & 4) {
+        return 1;
+    }
+    return (flags & 0x98) == 0;
 }
 
 asm void fn_80100D18(...) {
