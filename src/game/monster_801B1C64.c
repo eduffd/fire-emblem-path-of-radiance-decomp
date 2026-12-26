@@ -25,7 +25,7 @@ extern void FindProcInstanceByName(void);
 extern void ProcJumpToLabel(void);
 extern void ProcClearCallback(void);
 extern void *CreateProcChild(void *, void *);
-extern void CreateProcInstance(void);
+extern void *CreateProcInstance(void *, int);
 extern void FindNamedEntry(void);
 extern void ResolveMessageText(void);
 extern void DrawFormattedText(void);
@@ -36,7 +36,7 @@ extern void DestroyItemFlags(...);
 extern void *fn_8001C76C(void *q);
 extern void fn_8001D2A4(void);
 extern void fn_8001D818(void);
-extern void BuildMenuItems(void);
+extern void BuildMenuItems(void *, void *, int);
 extern void fn_80028640(void);
 extern void fn_80037960(void);
 extern void fn_8003A064(void);
@@ -60,7 +60,7 @@ extern void LinearInterpolate(void);
 extern void fn_8005C6A0(void);
 extern void fn_8005C7E8(void *);
 extern void fn_8005C8B4(void);
-extern void fn_8006D8E8(void);
+extern void fn_8006D8E8(void *arg0);
 extern void GetEntryByIndex(void);
 extern void fn_8006EEFC(void);
 extern void fn_8007AD6C(void);
@@ -84,10 +84,10 @@ extern void fn_80134280(void);
 extern void fn_801343F8(void);
 extern void fn_80134CE8(void);
 extern void fn_80134E48(void *);
-extern void fn_8013BC10(void);
+extern void *fn_8013BC10(const char *, const char *);
 extern void fn_8013FDA0(void);
 extern void MoveWorkValueToEnd(void);
-extern void FindWorkValue(void);
+extern unsigned int FindWorkValue(void *, int, int);
 extern void AddWorkValue(void);
 extern void CreateBasesWindowSlideProcMode2(void);
 extern void fn_8014027C(void);
@@ -95,7 +95,7 @@ extern void fn_801402C4(void);
 extern void fn_801402E4(void);
 extern void StartSoundEffect(void);
 extern void fn_8014876C(void *arg, unsigned long a, unsigned long b);
-extern void SetObjectText(void);
+extern void SetObjectText(unsigned int, void *);
 extern void IsHelpProcActive(void);
 extern void fn_80166DD0(void);
 extern void fn_80167190(void);
@@ -356,41 +356,20 @@ asm void fn_801B1C64(...) {
     blr
 }
 
-asm void fn_801B1E54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    bl fn_8013BC10
-    li r0, 0x178
-    li r6, 0x3c
-    sth r0, 0x8(r3)
-    li r0, 0x1
-    mr r4, r31
-    li r5, 0x0
-    sth r6, 0xa(r3)
-    stb r0, 0x24(r3)
-    bl BuildMenuItems
-    lwz r6, 0x6c(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x8c(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LB1ec0
-    mr r4, r31
-    bl SetObjectText
-    LB1ec0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B1E54(void *arg0) {
+    void *obj = fn_8013BC10(0, 0);
+    void *target;
+    unsigned int res;
+
+    *(short *)((char *)obj + 8) = 0x178;
+    *(short *)((char *)obj + 0xa) = 0x3c;
+    *(unsigned char *)((char *)obj + 0x24) = 1;
+    BuildMenuItems(obj, arg0, 0);
+    target = *(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0x8c);
+    res = FindWorkValue(arg0, -0x1000, 0);
+    if (res != 0) {
+        SetObjectText(res, target);
+    }
 }
 
 asm void fn_801B1ED4(...) {
@@ -1459,41 +1438,20 @@ asm void fn_801B2DA8(...) {
     blr
 }
 
-asm void fn_801B2E3C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    bl fn_8013BC10
-    li r0, 0x178
-    li r6, 0x3c
-    sth r0, 0x8(r3)
-    li r0, 0x1
-    mr r4, r31
-    li r5, 0x0
-    sth r6, 0xa(r3)
-    stb r0, 0x24(r3)
-    bl BuildMenuItems
-    lwz r6, 0x6c(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x8c(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LB2ea8
-    mr r4, r31
-    bl SetObjectText
-    LB2ea8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B2E3C(void *arg0) {
+    void *obj = fn_8013BC10(0, 0);
+    void *target;
+    unsigned int res;
+
+    *(short *)((char *)obj + 8) = 0x178;
+    *(short *)((char *)obj + 0xa) = 0x3c;
+    *(unsigned char *)((char *)obj + 0x24) = 1;
+    BuildMenuItems(obj, arg0, 0);
+    target = *(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0x8c);
+    res = FindWorkValue(arg0, -0x1000, 0);
+    if (res != 0) {
+        SetObjectText(res, target);
+    }
 }
 
 asm void fn_801B2EBC(...) {
@@ -4767,38 +4725,16 @@ asm void fn_801B6098(...) {
     blr
 }
 
-asm void fn_801B6164(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BattleAnimState@l
-    lwz r0, 0xcac(r4)
-    rlwinm. r0, r0, 0, 21, 21
-    bne LB618c
-    li r3, 0x0
-    b LB61bc
-    LB618c:
-    cmplwi r3, 0x0
-    bne LB61a8
-    lis r3, lbl_80297AC8@ha
-    li r4, 0x3
-    addi r3, r3, lbl_80297AC8@l
-    bl CreateProcInstance
-    b LB61b8
-    LB61a8:
-    lis r5, lbl_80297AC8@ha
-    mr r4, r3
-    addi r3, r5, lbl_80297AC8@l
-    bl CreateProcChild
-    LB61b8:
-    li r3, 0x1
-    LB61bc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801B6164(void *arg0) {
+    if ((*(int *)((char *)BattleAnimState + 0xcac) & 0x400) == 0) {
+        return 0;
+    }
+    if (arg0 == 0) {
+        CreateProcInstance(lbl_80297AC8, 3);
+    } else {
+        CreateProcChild(lbl_80297AC8, arg0);
+    }
+    return 1;
 }
 
 asm void fn_801B61CC(...) {
@@ -4983,38 +4919,16 @@ asm void fn_801B6348(...) {
     blr
 }
 
-asm void fn_801B6414(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BattleAnimState@l
-    lwz r0, 0xcac(r4)
-    rlwinm. r0, r0, 0, 21, 21
-    bne LB643c
-    li r3, 0x0
-    b LB646c
-    LB643c:
-    cmplwi r3, 0x0
-    bne LB6458
-    lis r3, lbl_80297AC8@ha
-    li r4, 0x3
-    addi r3, r3, lbl_80297AC8@l
-    bl CreateProcInstance
-    b LB6468
-    LB6458:
-    lis r5, lbl_80297AC8@ha
-    mr r4, r3
-    addi r3, r5, lbl_80297AC8@l
-    bl CreateProcChild
-    LB6468:
-    li r3, 0x1
-    LB646c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801B6414(void *arg0) {
+    if ((*(int *)((char *)BattleAnimState + 0xcac) & 0x400) == 0) {
+        return 0;
+    }
+    if (arg0 == 0) {
+        CreateProcInstance(lbl_80297AC8, 3);
+    } else {
+        CreateProcChild(lbl_80297AC8, arg0);
+    }
+    return 1;
 }
 
 asm void fn_801B647C(...) {
@@ -5059,37 +4973,14 @@ asm void fn_801B647C(...) {
     blr
 }
 
-asm void fn_801B6510(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x40(r3)
-    cmplwi r3, 0x0
-    beq LB6534
-    bl fn_8006D8E8
-    LB6534:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r0, 0xcac(r3)
-    rlwinm. r0, r0, 0, 27, 27
-    beq LB6568
-    lbz r5, 0x3a(r31)
-    lis r3, lbl_8032FF08@ha
-    addi r0, r3, lbl_8032FF08@l
-    li r4, 0x64
-    mulli r3, r5, 0x30
-    li r5, 0x3e8
-    add r3, r0, r3
-    bl fn_8014876C
-    LB6568:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B6510(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x40);
+    if (p != 0) {
+        fn_8006D8E8(p);
+    }
+    if (*(int *)((char *)BattleAnimState + 0xcac) & 0x10) {
+        fn_8014876C(lbl_8032FF08 + *(unsigned char *)((char *)arg0 + 0x3a) * 0x30, 0x64, 0x3e8);
+    }
 }
 
 asm void fn_801B657C(...) {

@@ -23,10 +23,10 @@ extern void CreateProcInstance(...);
 extern void FindNamedData(...);
 extern void ResolveMessageText(...);
 extern void MeasureTextWidth(...);
-extern void fn_8005C4C4(...);
-extern void fn_8006EBA4(...);
-extern void fn_8006EDA0(...);
-extern void fn_8006EEFC(...);
+extern void fn_8005C4C4(void *, int);
+extern int fn_8006EBA4(void *, int);
+extern void fn_8006EDA0(void *);
+extern void fn_8006EEFC(void *, void *);
 extern void GetPaletteColor(...);
 extern void fn_801FC634(...);
 extern void fn_801FC6E0(...);
@@ -1172,68 +1172,27 @@ asm void fn_8010A998(...) {
     blr
 }
 
-asm void fn_8010AB78(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x10(r3)
-    rlwinm. r0, r0, 0, 24, 24
-    beq L0abac
-    addi r3, r31, 0xc
-    bl fn_8006EDA0
-    lbz r0, 0x10(r31)
-    clrlwi r0, r0, 25
-    stb r0, 0x10(r31)
-    L0abac:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8010AB78(void *arg0) {
+    char *p = (char *)arg0;
+
+    if (*(unsigned char *)(p + 0x10) & 0x80) {
+        fn_8006EDA0(p + 0xc);
+        *(unsigned char *)(p + 0x10) &= 0x7f;
+    }
 }
 
-asm void fn_8010ABC0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x10(r3)
-    rlwinm. r0, r0, 0, 24, 24
-    bne L0ac38
-    lwz r4, 0x8(r31)
-    addi r3, r31, 0xc
-    bl fn_8006EEFC
-    lbz r0, 0x10(r31)
-    clrlwi. r0, r0, 31
-    beq L0ac04
-    lwz r3, 0x8(r31)
-    li r4, 0x4
-    bl fn_8005C4C4
-    L0ac04:
-    lwz r3, 0xc(r31)
-    lbz r4, 0x12(r31)
-    bl fn_8006EBA4
-    clrlwi. r0, r3, 24
-    beq L0ac2c
-    lbz r3, 0x10(r31)
-    li r0, 0x0
-    ori r3, r3, 0x2
-    stb r3, 0x10(r31)
-    stb r0, 0x11(r31)
-    L0ac2c:
-    lbz r0, 0x10(r31)
-    ori r0, r0, 0x80
-    stb r0, 0x10(r31)
-    L0ac38:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
-}
+void fn_8010ABC0(void *arg0) {
+    char *p = (char *)arg0;
 
+    if ((*(unsigned char *)(p + 0x10) & 0x80) == 0) {
+        fn_8006EEFC(p + 0xc, *(void **)(p + 0x8));
+        if (*(unsigned char *)(p + 0x10) & 1) {
+            fn_8005C4C4(*(void **)(p + 0x8), 4);
+        }
+        if ((unsigned char)fn_8006EBA4(*(void **)(p + 0xc), *(unsigned char *)(p + 0x12))) {
+            *(unsigned char *)(p + 0x10) |= 2;
+            *(unsigned char *)(p + 0x11) = 0;
+        }
+        *(unsigned char *)(p + 0x10) |= 0x80;
+    }
+}
