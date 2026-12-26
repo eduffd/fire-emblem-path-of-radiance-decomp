@@ -2,11 +2,11 @@
 
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
-extern void OSDisableInterrupts(...);
-extern void OSDisableScheduler(...);
-extern void OSEnableScheduler(...);
-extern void OSRestoreInterrupts(...);
-extern void OSSetProgressiveMode(...);
+extern int OSDisableInterrupts(void);
+extern void OSDisableScheduler(void);
+extern int OSEnableScheduler(void);
+extern int OSRestoreInterrupts(int);
+extern void OSSetProgressiveMode(int);
 extern void EvaluateEaseCurve(...);
 extern void Prim2DCopyColor(...);
 extern void fn_80007698(...);
@@ -25,19 +25,19 @@ extern void Prim2DBeginStateSetup(...);
 extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void CreateProcInstance(...);
+extern void* CreateProcInstance(void*, int);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void BuildMenuItems(...);
-extern void fn_8003F670(...);
+extern void fn_8003F670(void*);
 extern void fn_8003FCCC(...);
-extern void fn_8005BA08(...);
+extern void fn_8005BA08(char);
 extern void fn_8005BA10(...);
-extern void fn_8005C870(...);
+extern void fn_8005C870(void*, int);
 extern void GXInitTexObjFromEntry(...);
-extern void fn_8006EDA0(...);
+extern void fn_8006EDA0(void*);
 extern void fn_8006EEFC(...);
 extern void HeapAlloc(...);
 extern void fn_800C4304(...);
@@ -58,7 +58,7 @@ extern unsigned char lbl_803392DC[];
 
 extern int lbl_803682A4;
 extern int lbl_80368418;
-extern int lbl_80368438;
+extern unsigned int lbl_80368438;
 extern char lbl_8036843C;
 extern char lbl_8036843D;
 extern float lbl_8036BADC;
@@ -373,94 +373,40 @@ int fn_801FE32C(void) {
     return FindProcInstance(lbl_8029B634) != 0;
 }
 
-asm void fn_801FE360(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, lbl_803682A4(r0)
-    rlwinm. r0, r3, 0, 26, 26
-    beq Lfe380
-    li r3, 0x0
-    b Lfe3cc
-    Lfe380:
-    rlwinm. r0, r3, 0, 25, 25
-    beq Lfe3ac
-    lis r3, lbl_8029B634@ha
-    li r4, 0x3
-    addi r3, r3, lbl_8029B634@l
-    bl CreateProcInstance
-    lis r4, lbl_80281F00@ha
-    addi r4, r4, lbl_80281F00@l
-    addi r0, r4, 0x2f
-    stw r0, 0x34(r3)
-    b Lfe3cc
-    Lfe3ac:
-    lis r3, lbl_8029B634@ha
-    li r4, 0x3
-    addi r3, r3, lbl_8029B634@l
-    bl CreateProcInstance
-    lis r4, lbl_80281F00@ha
-    addi r4, r4, lbl_80281F00@l
-    addi r0, r4, 0x3e
-    stw r0, 0x34(r3)
-    Lfe3cc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801FE360(void) {
+    void *proc;
+    if (lbl_803682A4 & 0x20) {
+        return 0;
+    }
+    if (lbl_803682A4 & 0x40) {
+        proc = CreateProcInstance(lbl_8029B634, 3);
+        *(void **)((char *)proc + 0x34) = lbl_80281F00 + 0x2f;
+    } else {
+        proc = CreateProcInstance(lbl_8029B634, 3);
+        *(void **)((char *)proc + 0x34) = lbl_80281F00 + 0x3e;
+    }
+    return proc;
 }
 
-asm void fn_801FE3DC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80368438(r0)
-    cmplwi r0, 0x0
-    beq Lfe404
-    la r3, lbl_80368438
-    bl fn_8006EDA0
-    Lfe404:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq Lfe41c
-    bl fn_8003F670
-    li r0, 0x0
-    stw r0, 0x44(r31)
-    Lfe41c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FE3DC(void *arg0) {
+    void *f44;
+    if (lbl_80368438 != 0) {
+        fn_8006EDA0(&lbl_80368438);
+    }
+    f44 = *(void **)((char *)arg0 + 0x44);
+    if (f44 != 0) {
+        fn_8003F670(f44);
+        *(void **)((char *)arg0 + 0x44) = 0;
+    }
 }
 
 int fn_801FE430(void) {
     return !(lbl_803682A4 & 0x20);
 }
 
-asm void fn_801FE444(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80281F00@ha
-    li r4, 0x0
-    addi r3, r3, lbl_80281F00@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x4d
-    bl fn_8005C870
-    lis r3, lbl_80281F00@ha
-    li r4, 0x0
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x64
-    bl fn_8005C870
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FE444(void) {
+    fn_8005C870(lbl_80281F00 + 0x4d, 0);
+    fn_8005C870(lbl_80281F00 + 0x64, 0);
 }
 
 asm void fn_801FE488(...) {
@@ -1221,77 +1167,33 @@ asm void fn_801FEFA0(...) {
     blr
 }
 
-asm void fn_801FEFF8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80368438(r0)
-    cmplwi r0, 0x0
-    beq Lff020
-    la r3, lbl_80368438
-    bl fn_8006EDA0
-    Lff020:
-    lwz r3, 0x30(r31)
-    cmplwi r3, 0x0
-    beq Lff038
-    bl fn_8003F670
-    li r0, 0x0
-    stw r0, 0x30(r31)
-    Lff038:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FEFF8(void *arg0) {
+    void *f30;
+    if (lbl_80368438 != 0) {
+        fn_8006EDA0(&lbl_80368438);
+    }
+    f30 = *(void **)((char *)arg0 + 0x30);
+    if (f30 != 0) {
+        fn_8003F670(f30);
+        *(void **)((char *)arg0 + 0x30) = 0;
+    }
 }
 
 int fn_801FF04C(void) {
     return !(lbl_803682A4 & 0x20);
 }
 
-asm void fn_801FF060(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl OSDisableInterrupts
-    mr r31, r3
-    bl OSDisableScheduler
-    mr r3, r31
-    bl OSRestoreInterrupts
-    lwz r0, 0x38(r30)
-    extsb r3, r0
-    bl fn_8005BA08
-    lis r3, lbl_80281F00@ha
-    li r4, 0x0
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x4d
-    bl fn_8005C870
-    lis r3, lbl_80281F00@ha
-    li r4, 0x0
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x64
-    bl fn_8005C870
-    lwz r0, 0x34(r30)
-    extsb r3, r0
-    bl fn_8005BA08
-    bl OSDisableInterrupts
-    mr r31, r3
-    bl OSEnableScheduler
-    mr r3, r31
-    bl OSRestoreInterrupts
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FF060(void *arg0) {
+    int ints = OSDisableInterrupts();
+    OSDisableScheduler();
+    OSRestoreInterrupts(ints);
+    fn_8005BA08((char)*(int *)((char *)arg0 + 0x38));
+    fn_8005C870(lbl_80281F00 + 0x4d, 0);
+    fn_8005C870(lbl_80281F00 + 0x64, 0);
+    fn_8005BA08((char)*(int *)((char *)arg0 + 0x34));
+    ints = OSDisableInterrupts();
+    OSEnableScheduler();
+    OSRestoreInterrupts(ints);
 }
 
 asm void fn_801FF0F8(...) {
@@ -1426,36 +1328,15 @@ asm void fn_801FF190(...) {
     blr
 }
 
-asm void fn_801FF2D0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmpwi r0, 0x81
-    beq Lff300
-    bge Lff32c
-    cmpwi r0, 0x80
-    bge Lff318
-    b Lff32c
-    Lff300:
-    lwz r0, lbl_803682A4(r0)
-    li r3, 0x1
-    ori r0, r0, 0x40
-    stw r0, lbl_803682A4(r0)
-    bl OSSetProgressiveMode
-    b Lff32c
-    Lff318:
-    lwz r0, lbl_803682A4(r0)
-    li r3, 0x0
-    rlwinm r0, r0, 0, 26, 24
-    stw r0, lbl_803682A4(r0)
-    bl OSSetProgressiveMode
-    Lff32c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FF2D0(void) {
+    switch (BMapMenuState[8]) {
+    case 0x81:
+        lbl_803682A4 |= 0x40;
+        OSSetProgressiveMode(1);
+        break;
+    case 0x80:
+        lbl_803682A4 &= ~0x40;
+        OSSetProgressiveMode(0);
+        break;
+    }
 }

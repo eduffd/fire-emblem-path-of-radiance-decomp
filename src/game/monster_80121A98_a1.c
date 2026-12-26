@@ -17,11 +17,11 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void fn_8000CA64(...);
+extern void *fn_8000CA64(void *);
 extern void CreateProcChild(...);
 extern void *CreateProcInstance(void *, void *);
 extern void fn_80079380(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *arg0);
 extern void HeapAlloc(...);
 extern void fn_80109180(...);
 extern void fn_80109BB4(...);
@@ -138,71 +138,32 @@ asm void fn_801221E4(...) {
     blr
 }
 
-asm void fn_80122238(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 30
-    beq L22264
-    li r0, 0x0
-    stb r0, 0x68(r31)
-    b L22290
-    L22264:
-    lis r3, lbl_802902C4@ha
-    addi r3, r3, lbl_802902C4@l
-    bl fn_8000CA64
-    stw r31, 0x30(r3)
-    li r4, 0x0
-    li r0, 0x8
-    lbz r5, 0x68(r31)
-    stw r5, 0x3c(r3)
-    stw r4, 0x40(r3)
-    stw r4, 0x34(r3)
-    stw r0, 0x38(r3)
-    L22290:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80122238(void *arg0, void *arg1) {
+    char *p = (char *)arg0;
+    if (lbl_80367110 & 3) {
+        p[0x68] = 0;
+    } else {
+        char *obj = (char *)fn_8000CA64(lbl_802902C4);
+        *(void **)(obj + 0x30) = arg0;
+        *(int *)(obj + 0x3c) = (unsigned char)p[0x68];
+        *(int *)(obj + 0x40) = 0;
+        *(int *)(obj + 0x34) = 0;
+        *(int *)(obj + 0x38) = 8;
+    }
 }
 
-asm void fn_801222A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 30
-    beq L222d0
-    li r0, 0xff
-    stb r0, 0x68(r31)
-    b L22300
-    L222d0:
-    lis r3, lbl_802902C4@ha
-    addi r3, r3, lbl_802902C4@l
-    bl fn_8000CA64
-    stw r31, 0x30(r3)
-    li r5, 0xff
-    li r4, 0x0
-    li r0, 0x8
-    lbz r6, 0x68(r31)
-    stw r6, 0x3c(r3)
-    stw r5, 0x40(r3)
-    stw r4, 0x34(r3)
-    stw r0, 0x38(r3)
-    L22300:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801222A4(void *arg0, void *arg1) {
+    unsigned char *p = (unsigned char *)arg0;
+    if (lbl_80367110 & 3) {
+        p[0x68] = 0xff;
+    } else {
+        char *obj = (char *)fn_8000CA64(lbl_802902C4);
+        *(void **)(obj + 0x30) = arg0;
+        *(int *)(obj + 0x3c) = (unsigned char)p[0x68];
+        *(int *)(obj + 0x40) = 0xff;
+        *(int *)(obj + 0x34) = 0;
+        *(int *)(obj + 0x38) = 8;
+    }
 }
 
 asm void fn_80122314(...) {
@@ -685,21 +646,9 @@ void fn_80122998(void *arg0) {
     CreateProcInstance(lbl_80290288, arg0);
 }
 
-asm void fn_801229C4(...) {
-    nofralloc
-    lbz r5, 0x46(r3)
-    lbz r4, 0x47(r3)
-    lbz r0, 0x45(r3)
-    extsb r5, r5
-    extsb r3, r4
-    subf r5, r5, r3
-    extsb r0, r0
-    srawi r4, r5, 31
-    srwi r3, r0, 31
-    subfc r0, r0, r5
-    adde r0, r4, r3
-    clrlwi r3, r0, 24
-    blr
+unsigned char fn_801229C4(void *arg0) {
+    signed char *p = (signed char *)arg0;
+    return (unsigned char)((p[0x47] - p[0x46]) >= p[0x45]);
 }
 
 void fn_801229F8(void *arg0) {
@@ -867,32 +816,14 @@ asm void fn_80122AA8(...) {
     blr
 }
 
-asm void fn_80122C84(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    mr r30, r3
-    stw r29, 0x14(r1)
-    li r29, 0x0
-    L22ca8:
-    lwz r3, 0x30(r30)
-    bl OperatorDelete
-    addi r29, r29, 0x1
-    stw r31, 0x30(r30)
-    cmpwi r29, 0x5
-    addi r30, r30, 0x4
-    blt L22ca8
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80122C84(void *arg0) {
+    char *p = (char *)arg0;
+    int i;
+    for (i = 0; i < 5; i++) {
+        OperatorDelete(*(void **)(p + 0x30));
+        *(void **)(p + 0x30) = 0;
+        p += 4;
+    }
 }
 
 asm void fn_80122CE0(...) {
