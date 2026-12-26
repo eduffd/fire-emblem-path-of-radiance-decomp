@@ -1688,33 +1688,10 @@ void fn_8019B83C(void *arg0, void *arg1) {
     *(unsigned char *)((char *)p + 0x5c) = 3;
 }
 
-asm void fn_8019B8A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80296D5C@ha
-    stw r0, 0x14(r1)
-    mr r0, r3
-    addi r3, r5, lbl_80296D5C@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    mr r4, r0
-    bl CreateProcChild
-    lis r4, lbl_8027AA38@ha
-    mr r31, r3
-    addi r5, r4, lbl_8027AA38@l
-    mr r4, r30
-    addi r5, r5, 0x1a4
-    bl fn_8019D51C
-    li r0, 0x2
-    stb r0, 0x5c(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8019B8A0(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_80296D5C, arg0);
+    fn_8019D51C(p, arg1, lbl_8027AA38 + 0x1a4);
+    *(unsigned char *)((char *)p + 0x5c) = 2;
 }
 
 asm void fn_8019B904(...) {

@@ -49,7 +49,7 @@ extern void fn_800A8978(...);
 extern void fn_800A8A00(...);
 extern void fn_800A8A88(...);
 extern void fn_800C08AC(char *, void *);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void fn_80108FA8(...);
 extern void fn_80109020(...);
@@ -67,12 +67,12 @@ extern void *fn_801F9D50(void *);
 extern void fn_801FA8B4(...);
 extern void fn_801FAA9C(...);
 extern void fn_801FB048(...);
-extern void fn_801FB1C0(...);
+extern void *fn_801FB1C0(void *, short);
 extern void fn_801FB220(...);
 extern void fn_801FB2EC(...);
 extern void fn_801FB410(...);
 extern void fn_801FB428(...);
-extern void fn_801FB548(...);
+extern void fn_801FB548(void *);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void fn_80202574(...);
@@ -93,7 +93,7 @@ extern unsigned char lbl_8029B394[];
 extern unsigned char UnitTable[];
 extern unsigned char BMapState[];
 extern int lbl_80367110;
-extern int lbl_80367240;
+extern void *lbl_80367240;
 extern float lbl_8036BA00;
 extern float lbl_8036BA04;
 extern double lbl_8036BA08;
@@ -1445,24 +1445,13 @@ asm void fn_801F9C8C(...) {
     blr
 }
 
-asm void fn_801F9CE0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, lbl_80367240(r0)
-    lwz r5, 0x4(r4)
-    lwz r0, 0x8(r4)
-    xor r0, r0, r5
-    and r0, r5, r0
-    andi. r0, r0, 0x1f70
-    beq L801F9D0C
-    bl ProcClearCallback
-    L801F9D0C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F9CE0(void *arg0) {
+    int *p = (int *)lbl_80367240;
+    int a = *(int *)((char *)p + 4);
+    int b = *(int *)((char *)p + 8);
+    if ((a & (b ^ a)) & 0x1f70) {
+        ProcClearCallback(arg0);
+    }
 }
 
 void fn_801F9D1C(void *arg0, void *arg1) {
@@ -2876,34 +2865,19 @@ asm void fn_801FB048(...) {
     blr
 }
 
-asm void fn_801FB1C0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L801FB204
-    bl fn_801FB548
-    lwz r3, 0x8(r30)
-    cmplwi r3, 0x0
-    beq L801FB1F4
-    bl OperatorDelete
-    L801FB1F4:
-    extsh. r0, r31
-    ble L801FB204
-    mr r3, r30
-    bl OperatorDelete
-    L801FB204:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801FB1C0(void *arg0, short arg1) {
+    if (arg0 != 0) {
+        void *p;
+        fn_801FB548(arg0);
+        p = *(void **)((char *)arg0 + 8);
+        if (p != 0) {
+            OperatorDelete(p);
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_801FB220(...) {

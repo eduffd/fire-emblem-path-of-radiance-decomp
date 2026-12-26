@@ -27,7 +27,7 @@ extern void fn_8013FDA0(...);
 extern void MoveWorkValueToEnd(void* arg0, void* arg1);
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
 extern void AddWorkValue(...);
-extern void fn_80140210(...);
+extern void fn_80140210(void *, void *, int);
 extern void fn_80140234(...);
 extern void fn_80140304(...);
 extern void fn_801403F0(...);
@@ -1152,49 +1152,11 @@ asm void fn_801CE1D0(...) {
     blr
 }
 
-asm void fn_801CE2DC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x3
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    li r5, 0x0
-    bl fn_80140210
-    mr r3, r31
-    li r4, 0x2
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    li r5, 0x0
-    bl fn_80140210
-    mr r3, r31
-    li r4, 0x1
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    li r5, 0x0
-    bl fn_80140210
-    mr r3, r31
-    li r4, 0x0
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    li r5, 0x1
-    bl fn_80140210
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801CE2DC(void *arg0) {
+    fn_80140210(arg0, (void *)FindWorkValue(arg0, 3, 0), 0);
+    fn_80140210(arg0, (void *)FindWorkValue(arg0, 2, 0), 0);
+    fn_80140210(arg0, (void *)FindWorkValue(arg0, 1, 0), 0);
+    fn_80140210(arg0, (void *)FindWorkValue(arg0, 0, 0), 1);
 }
 
 asm void fn_801CE380(...) {
