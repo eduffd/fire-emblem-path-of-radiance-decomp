@@ -36,6 +36,9 @@ Cases (incident -> assertion):
                       sh stub (the stub dies with the wrapper layer while
                       the real worker lives on), so a dead stub cannot
                       read as a dead worker
+  resolve-wt-fallback targeted slot resolution preserves record-name
+                      precedence, registered-only rows, nested worktrees,
+                      stray records, malformed records, and refusals
 
 Usage: python3 -m tools.fe9.fleet_fixtures [name ...]
 """
@@ -508,6 +511,90 @@ def fx_launch_into_main() -> tuple[bool, str]:
         "worktree still launches")
 
 
+def fx_resolve_wt_fallback() -> tuple[bool, str]:
+    """Targeted fallback must answer as the old full inventory did.
+
+    Shape coverage: a direct record hit, a record whose name overrides its
+    directory, an unregistered directory carrying a record, a registered
+    worktree without a record, a malformed record, a nested registered
+    worktree with and without a record, an explicit --wt override, and a
+    missing slot refusal.
+    """
+    problems = []
+    root = _gitroot("fleet-resolve-fx-")
+    try:
+        fleet_dir = root / ".claude" / "worktrees"
+        fleet_dir.mkdir(parents=True)
+
+        def add(rel: str, branch: str, record: str | None = None) -> Path:
+            wt = fleet_dir / rel
+            wt.parent.mkdir(parents=True, exist_ok=True)
+            rc, out = _git(root, "worktree", "add", "-b", branch,
+                           str(wt), "HEAD")
+            assert rc == 0, f"fixture worktree add {rel}: {out}"
+            if record is not None:
+                (wt / ".fe9-worktree.json").write_text(
+                    record, encoding="utf-8", newline="")
+            return wt
+
+        def got(slot: str, override: str | None = None):
+            try:
+                return fleet.resolve_wt(root, slot, override), None
+            except fleet.Refusal as e:
+                return None, str(e)
+
+        def same(path: Path | None, expected: Path, label: str) -> None:
+            _check(problems, path is not None
+                   and os.path.realpath(path) == os.path.realpath(expected),
+                   f"{label}: got {path}, expected {expected}")
+
+        direct = add("direct", "fx-direct", '{"name": "direct"}')
+        alias = add("aliasdir", "fx-alias", '{"name": "alias-slot"}')
+        plain = add("registered-only", "fx-plain")
+        malformed = add("malformed", "fx-malformed", "{ not json")
+        stray = fleet_dir / "stray"
+        stray.mkdir()
+        (stray / ".fe9-worktree.json").write_text(
+            '{"name": "stray"}', encoding="utf-8", newline="")
+
+        add("outer", "fx-outer", '{"name": "outer"}')
+        inner = add("outer/.claude/worktrees/inner", "fx-inner",
+                    '{"name": "deep-slot"}')
+        inner_plain = add("outer/.claude/worktrees/inner-plain",
+                          "fx-inner-plain")
+
+        for slot, expected in (
+                ("direct", direct), ("alias-slot", alias),
+                ("registered-only", plain), ("malformed", malformed),
+                ("stray", stray), ("deep-slot", inner),
+                ("inner-plain", inner_plain)):
+            path, err = got(slot)
+            _check(problems, err is None, f"{slot}: unexpected refusal {err}")
+            same(path, expected, slot)
+
+        for slot in ("aliasdir", "inner", "ghost"):
+            path, err = got(slot)
+            _check(problems, path is None and err is not None
+                   and f"slot {slot} is not a live fleet worktree" in err
+                   and f"tools.fe9.worktree new {slot}" in err,
+                   f"{slot}: expected named refusal, got path={path} "
+                   f"err={err}")
+
+        path, err = got("ignored", str(alias))
+        _check(problems, err is None, f"--wt valid dir refused: {err}")
+        same(path, alias, "--wt override")
+        path, err = got("ignored", str(root / "absent"))
+        _check(problems, path is None and err is not None
+               and "--wt" in err and "is not a directory" in err,
+               f"--wt missing dir not refused by name: {err}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    return not problems, "\n".join(problems) or (
+        "ok  resolve-wt-fallback: record precedence, registered-only rows, "
+        "nested worktrees, stray and malformed records, --wt override and "
+        "named refusals all match")
+
+
 CASES = {
     "arm-exec-bit": fx_arm_exec_bit,
     "arm-zombie-timer": fx_arm_zombie_timer,
@@ -520,6 +607,7 @@ CASES = {
     "fanout-cap": fx_fanout_cap,
     "fanout-advisory": fx_fanout_advisory,
     "launch-into-main": fx_launch_into_main,
+    "resolve-wt-fallback": fx_resolve_wt_fallback,
 }
 
 
