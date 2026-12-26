@@ -35,7 +35,7 @@ extern void OSSuspendThread(...);
 extern void OSYieldThread(...);
 extern void PADControlMotor(...);
 extern void VIWaitForRetrace(...);
-extern void fn_800056CC(...);
+extern void fn_800056CC(void *, ...);
 extern void fn_800059B4(...);
 extern void fn_800059FC(...);
 extern void fn_80005A84(...);
@@ -69,7 +69,7 @@ extern int fn_8005BB2C(void *);
 extern void fn_8005BCF0(...);
 extern void fn_80066124(...);
 extern void fn_800675E8(...);
-extern void fn_8006785C(...);
+extern void fn_8006785C(int, void *, void *);
 extern void fn_80067DA4(...);
 extern void fn_80067EDC(...);
 extern void fn_8006E568(...);
@@ -291,109 +291,33 @@ int fn_800145E0(void *arg0) {
     return 1;
 }
 
-asm void fn_8001462C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x4(r3)
-    lwz r0, 0x0(r3)
-    lwz r4, 0x4(r3)
-    extrwi r31, r0, 8, 8
-    mr r3, r31
-    bl fn_8008A290
-    lwz r4, 0x4(r30)
-    subfic r3, r31, 0x7
-    subi r0, r31, 0x7
-    addi r4, r4, 0x8
-    or r0, r3, r0
-    stw r4, 0x4(r30)
-    srwi r3, r0, 31
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001462C(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    int value = (*(unsigned int *)p >> 16) & 0xff;
+    fn_8008A290(value, *(int *)(p + 4));
+    *(char **)((char *)arg0 + 4) += 8;
+    return value != 7;
 }
 
-asm void fn_80014690(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lis r3, lbl_80267FE8@ha
-    lwz r4, 0x4(r31)
-    addi r3, r3, lbl_80267FE8@l
-    lwz r5, 0x14(r31)
-    lwz r6, 0x4(r4)
-    mr r4, r31
-    crxor 6, 6, 6
-    bl fn_800056CC
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80014690(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    fn_800056CC(lbl_80267FE8, arg0, *(int *)((char *)arg0 + 0x14), *(int *)(p + 4));
+    *(char **)((char *)arg0 + 4) += 8;
+    return 1;
 }
 
-asm void fn_800146E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r5, r31
-    lwz r3, 0x4(r3)
-    lwz r0, 0x0(r3)
-    lwz r4, 0x4(r3)
-    srwi r0, r0, 16
-    extsh r3, r0
-    bl fn_8006785C
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800146E8(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    fn_8006785C((signed short)(*(unsigned int *)p >> 16), *(void **)(p + 4), arg0);
+    *(char **)((char *)arg0 + 4) += 8;
+    return 1;
 }
 
-asm void fn_8001473C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4(r3)
-    lwz r0, 0x0(r3)
-    lwz r4, 0x4(r3)
-    srwi r0, r0, 16
-    lwz r5, 0x8(r3)
-    extsh r3, r0
-    bl fn_8006785C
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0xc
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001473C(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    fn_8006785C((signed short)(*(unsigned int *)p >> 16), *(void **)(p + 4), *(void **)(p + 8));
+    *(char **)((char *)arg0 + 4) += 0xc;
+    return 1;
 }
 
 asm void fn_80014790(...) {

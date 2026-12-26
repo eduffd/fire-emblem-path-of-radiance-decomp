@@ -44,7 +44,7 @@ extern void fn_8017FB80(void *);
 extern void fn_801BE6A8(void *);
 extern void* fn_801BE748(void *);
 extern void fn_801C1464(void *);
-extern void fn_801D3B14(...);
+extern void fn_801D3B14(void *);
 extern void strcpy(...);
 extern void strlen(...);
 
@@ -124,60 +124,27 @@ void fn_80169C94(void *arg0) {
     ProcClearCallback(arg0);
 }
 
-asm void fn_80169CF4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4c(r3)
-    bl fn_8000A408
-    lwz r3, 0x40(r31)
-    cmplwi r3, 0x0
-    beq L69d24
-    bl fn_801090C0
-    bl fn_8000A430
-    L69d24:
-    mr r3, r31
-    bl fn_8013FED0
-    lis r3, BMapState@ha
-    li r0, 0x1
-    addi r4, r3, BMapState@l
-    mr r3, r31
-    stb r0, 0x54(r4)
-    bl fn_801D3B14
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80169CF4(void *arg0) {
+    void *p;
+    fn_8000A408(*(void **)((char *)arg0 + 0x4c));
+    p = *(void **)((char *)arg0 + 0x40);
+    if (p != 0) {
+        fn_8000A430(fn_801090C0(p));
+    }
+    fn_8013FED0(arg0);
+    BMapState[0x54] = 1;
+    fn_801D3B14(arg0);
 }
 
-asm void fn_80169D58(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4c(r3)
-    bl fn_8000A3F8
-    lwz r3, 0x40(r31)
-    cmplwi r3, 0x0
-    beq L69d88
-    bl fn_801090C0
-    bl fn_8000A420
-    L69d88:
-    mr r3, r31
-    bl fn_8013FEC0
-    mr r3, r31
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80169D58(void *arg0) {
+    void *p;
+    fn_8000A3F8(*(void **)((char *)arg0 + 0x4c));
+    p = *(void **)((char *)arg0 + 0x40);
+    if (p != 0) {
+        fn_8000A420(fn_801090C0(p));
+    }
+    fn_8013FEC0(arg0);
+    ProcClearCallback(arg0);
 }
 
 void fn_80169DAC(void *arg0) {

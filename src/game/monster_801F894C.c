@@ -16,7 +16,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void FindNamedData(...);
 extern void ResolveMessageText(...);
@@ -70,7 +70,7 @@ extern void fn_801FB048(...);
 extern void *fn_801FB1C0(void *, short);
 extern void fn_801FB220(...);
 extern void fn_801FB2EC(...);
-extern void fn_801FB410(...);
+extern void fn_801FB410(void *);
 extern void fn_801FB428(...);
 extern void fn_801FB548(void *);
 extern void MatrixMultiply(...);
@@ -145,36 +145,16 @@ void fn_801F897C(void) {
     fn_8002D548();
 }
 
-asm void fn_801F89AC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8029B394@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r5, lbl_8029B394@l
-    bl CreateProcChild
-    mr. r31, r3
-    beq L801F89FC
-    addi r3, r31, 0x30
-    bl fn_801FB410
-    lfs f0, lbl_8036BA00(r0)
-    li r3, 0x0
-    li r0, 0x5
-    stfs f0, 0x3c(r31)
-    stw r3, 0x4c(r31)
-    stw r3, 0x50(r31)
-    stb r0, 0x54(r31)
-    L801F89FC:
-    stw r30, 0x48(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F89AC(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_8029B394, arg1);
+    if (p != 0) {
+        fn_801FB410((char *)p + 0x30);
+        *(float *)((char *)p + 0x3c) = lbl_8036BA00;
+        *(int *)((char *)p + 0x4c) = 0;
+        *(int *)((char *)p + 0x50) = 0;
+        *(unsigned char *)((char *)p + 0x54) = 5;
+    }
+    *(void **)((char *)p + 0x48) = arg0;
 }
 
 asm void fn_801F8A18(...) {

@@ -2,18 +2,18 @@
 extern void* FindProcInstanceByName(void*);
 extern void fn_8000BD98(void*);
 extern void ProcClearCallback(void*);
-extern void CreateProcChild(...);
+extern void CreateProcChild(void*, void*);
 extern void ResolveMessageText(...);
-extern void fn_80013864(...);
-extern void fn_80013874(...);
+extern void fn_80013864(void);
+extern void fn_80013874(void*);
 extern void fn_80019E04(...);
 extern void fn_80025680(void*, int);
 extern void fn_80025690(void*, int);
 extern void DumpBattleAnimFields(...);
 extern void fn_8006F014(void);
-extern void fn_8006F020(...);
-extern void fn_8006F09C(...);
-extern void fn_8006F10C(...);
+extern void fn_8006F020(void*, void*, void*, void*);
+extern void fn_8006F09C(void*, void*, void*);
+extern void fn_8006F10C(void*, void*);
 extern void fn_8006F6A4(...);
 extern void fn_8006FBE4(...);
 extern void fn_80070018(...);
@@ -22,11 +22,11 @@ extern void fn_80089970(void);
 extern void fn_80089980(int);
 extern void fn_800899D4(int);
 extern int fn_80089ED8(void);
-extern void fn_80089F00(...);
+extern void fn_80089F00(unsigned char, unsigned char, unsigned char, int, int);
 extern void fn_8008A290(int arg0, int arg1);
 extern int fn_8008A59C(void);
 extern int fn_800B864C(void);
-extern void GetEventProcInstance(...);
+extern void* GetEventProcInstance(void);
 extern void fn_8010FDB8(...);
 extern void* fn_8010FEEC(void*, signed char, signed char, int, int);
 extern void fn_801A5268(...);
@@ -344,29 +344,13 @@ unsigned char fn_800B8790(void) {
     return fn_80089948();
 }
 
-asm void fn_800B87B4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80089948
-    clrlwi. r0, r3, 24
-    beq LB87f0
-    bl GetEventProcInstance
-    lis r5, lbl_8028D1EC@ha
-    mr r4, r3
-    addi r3, r5, lbl_8028D1EC@l
-    bl CreateProcChild
-    bl fn_80013864
-    lis r3, lbl_80320060@ha
-    addi r3, r3, lbl_80320060@l
-    bl fn_80013874
-    LB87f0:
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B87B4(void) {
+    if ((fn_80089948() & 0xFF) != 0) {
+        CreateProcChild(lbl_8028D1EC, GetEventProcInstance());
+        fn_80013864();
+        fn_80013874(lbl_80320060);
+    }
+    return 1;
 }
 
 void fn_800B8804(void* arg0) {
@@ -400,29 +384,13 @@ unsigned char fn_800B88C4(void) {
     return fn_80089ED8();
 }
 
-asm void fn_800B88E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80089ED8
-    clrlwi. r0, r3, 24
-    beq LB8924
-    bl GetEventProcInstance
-    lis r5, lbl_8028D1D8@ha
-    mr r4, r3
-    addi r3, r5, lbl_8028D1D8@l
-    bl CreateProcChild
-    bl fn_80013864
-    lis r3, lbl_80320060@ha
-    addi r3, r3, lbl_80320060@l
-    bl fn_80013874
-    LB8924:
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B88E8(void) {
+    if ((fn_80089ED8() & 0xFF) != 0) {
+        CreateProcChild(lbl_8028D1D8, GetEventProcInstance());
+        fn_80013864();
+        fn_80013874(lbl_80320060);
+    }
+    return 1;
 }
 
 void fn_800B8938(void* arg0) {
@@ -431,52 +399,17 @@ void fn_800B8938(void* arg0) {
     }
 }
 
-asm void fn_800B8974(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r3, 0x0
-    stw r0, 0x14(r1)
-    bge LB898c
-    li r3, 0x0
-    LB898c:
-    cmpwi r3, 0xff
-    ble LB8998
-    li r3, 0xff
-    LB8998:
-    cmpwi r4, 0x0
-    bge LB89a4
-    li r4, 0x0
-    LB89a4:
-    cmpwi r4, 0xff
-    ble LB89b0
-    li r4, 0xff
-    LB89b0:
-    cmpwi r5, 0x0
-    bge LB89bc
-    li r5, 0x0
-    LB89bc:
-    cmpwi r5, 0xff
-    ble LB89c8
-    li r5, 0xff
-    LB89c8:
-    cmpwi r6, 0x0
-    bge LB89d4
-    li r6, 0x1f4
-    LB89d4:
-    cmpwi r7, 0x0
-    bge LB89e0
-    li r7, 0x1f4
-    LB89e0:
-    clrlwi r3, r3, 24
-    clrlwi r4, r4, 24
-    clrlwi r5, r5, 24
-    bl fn_80089F00
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B8974(int arg0, int arg1, int arg2, int arg3, int arg4) {
+    if (arg0 < 0) arg0 = 0;
+    if (arg0 > 0xff) arg0 = 0xff;
+    if (arg1 < 0) arg1 = 0;
+    if (arg1 > 0xff) arg1 = 0xff;
+    if (arg2 < 0) arg2 = 0;
+    if (arg2 > 0xff) arg2 = 0xff;
+    if (arg3 < 0) arg3 = 0x1f4;
+    if (arg4 < 0) arg4 = 0x1f4;
+    fn_80089F00((unsigned char)arg0, (unsigned char)arg1, (unsigned char)arg2, arg3, arg4);
+    return 1;
 }
 
 unsigned char fn_800B8A04(void) {
@@ -702,127 +635,31 @@ void fn_800B8D34(void) {
     fn_8006F014();
 }
 
-asm void fn_800B8D54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r7, 0x8000
-    cmplw r3, r7
-    stw r0, 0x14(r1)
-    blt LB8d78
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB8d80
-    LB8d78:
-    li r3, 0x0
-    b LB8dd4
-    LB8d80:
-    cmplw r4, r7
-    blt LB8d90
-    cmplw r4, r0
-    blt LB8d98
-    LB8d90:
-    li r3, 0x0
-    b LB8dd4
-    LB8d98:
-    cmplw r5, r7
-    blt LB8da8
-    cmplw r5, r0
-    blt LB8db0
-    LB8da8:
-    li r3, 0x0
-    b LB8dd4
-    LB8db0:
-    cmplw r6, r7
-    blt LB8dc0
-    cmplw r6, r0
-    blt LB8dc8
-    LB8dc0:
-    li r3, 0x0
-    b LB8dd4
-    LB8dc8:
-    bl fn_8006F020
-    bl fn_80013864
-    li r3, 0x1
-    LB8dd4:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B8D54(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3) {
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) return 0;
+    if (arg1 < 0x80000000 || arg1 >= 0x81800000) return 0;
+    if (arg2 < 0x80000000 || arg2 >= 0x81800000) return 0;
+    if (arg3 < 0x80000000 || arg3 >= 0x81800000) return 0;
+    fn_8006F020((void*)arg0, (void*)arg1, (void*)arg2, (void*)arg3);
+    fn_80013864();
+    return 1;
 }
 
-asm void fn_800B8DE4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r6, 0x8000
-    cmplw r3, r6
-    stw r0, 0x14(r1)
-    blt LB8e08
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB8e10
-    LB8e08:
-    li r3, 0x0
-    b LB8e4c
-    LB8e10:
-    cmplw r4, r6
-    blt LB8e20
-    cmplw r4, r0
-    blt LB8e28
-    LB8e20:
-    li r3, 0x0
-    b LB8e4c
-    LB8e28:
-    cmplw r5, r6
-    blt LB8e38
-    cmplw r5, r0
-    blt LB8e40
-    LB8e38:
-    li r3, 0x0
-    b LB8e4c
-    LB8e40:
-    bl fn_8006F09C
-    bl fn_80013864
-    li r3, 0x1
-    LB8e4c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B8DE4(unsigned int arg0, unsigned int arg1, unsigned int arg2) {
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) return 0;
+    if (arg1 < 0x80000000 || arg1 >= 0x81800000) return 0;
+    if (arg2 < 0x80000000 || arg2 >= 0x81800000) return 0;
+    fn_8006F09C((void*)arg0, (void*)arg1, (void*)arg2);
+    fn_80013864();
+    return 1;
 }
 
-asm void fn_800B8E5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, 0x8000
-    cmplw r3, r5
-    stw r0, 0x14(r1)
-    blt LB8e80
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt LB8e88
-    LB8e80:
-    li r3, 0x0
-    b LB8eac
-    LB8e88:
-    cmplw r4, r5
-    blt LB8e98
-    cmplw r4, r0
-    blt LB8ea0
-    LB8e98:
-    li r3, 0x0
-    b LB8eac
-    LB8ea0:
-    bl fn_8006F10C
-    bl fn_80013864
-    li r3, 0x1
-    LB8eac:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800B8E5C(unsigned int arg0, unsigned int arg1) {
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) return 0;
+    if (arg1 < 0x80000000 || arg1 >= 0x81800000) return 0;
+    fn_8006F10C((void*)arg0, (void*)arg1);
+    fn_80013864();
+    return 1;
 }
 
 int fn_800B8EBC(void) {
