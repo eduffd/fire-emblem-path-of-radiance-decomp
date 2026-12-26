@@ -1,10 +1,10 @@
 
 extern void DestroyProcInstances(void *);
 extern void ProcJumpToLabel(...);
-extern void FindProcInstance(...);
+extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, int);
 extern void fn_8000D8BC(...);
 extern void GetItemFlags(...);
 extern void fn_8001D2A4(...);
@@ -14,7 +14,7 @@ extern void GetItemSlot(...);
 extern void fn_8006785C(...);
 extern void fn_800947E0(...);
 extern void fn_800C426C(void *);
-extern void fn_800C42AC(...);
+extern void *fn_800C42AC(int);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void fn_8011D79C(...);
@@ -45,8 +45,8 @@ extern void fn_80184C7C(...);
 extern void fn_80194DA0(...);
 extern void fn_80195178(...);
 extern void fn_801959FC(...);
-extern void fn_80196018(...);
-extern void fn_8022C414(...);
+extern void fn_80196018(void *);
+extern void *fn_8022C414(void *, void *, void *, unsigned long, unsigned long);
 extern void strlen(...);
 
 extern unsigned char lbl_8027A360[];
@@ -1037,31 +1037,17 @@ asm void fn_80194E38(...) {
     blr
 }
 
-asm void fn_80194F54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802966D8@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_802966D8@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne L94f8c
-    lis r3, lbl_802966D8@ha
-    li r4, 0x3
-    addi r3, r3, lbl_802966D8@l
-    bl CreateProcInstance
-    L94f8c:
-    mulli r0, r31, 0x3250
-    lwz r3, 0x30(r3)
-    add r3, r3, r0
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct {
+    char pad[0x30];
+    unsigned char *f30;
+} F94F54;
+
+void *fn_80194F54(int arg0) {
+    F94F54 *p = (F94F54 *)FindProcInstance(lbl_802966D8);
+    if (p == 0) {
+        p = (F94F54 *)CreateProcInstance(lbl_802966D8, 3);
+    }
+    return p->f30 + arg0 * 0x3250;
 }
 
 asm void fn_80194FAC(...) {
@@ -1149,28 +1135,9 @@ void fn_801950CC(void *arg0) {
     }
 }
 
-asm void fn_801950FC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, 0x2
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    subi r3, r4, 0x6d70
-    bl fn_800C42AC
-    lis r4, fn_80196018@ha
-    li r5, 0x0
-    addi r4, r4, fn_80196018@l
-    li r6, 0x3250
-    li r7, 0x8
-    bl fn_8022C414
-    stw r3, 0x30(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801950FC(void *arg0) {
+    *(void **)((char *)arg0 + 0x30) = fn_8022C414(
+        fn_800C42AC(0x19290), (void *)fn_80196018, 0, 0x3250, 8);
 }
 
 void fn_8019514C(char *dst, const char *src) {
