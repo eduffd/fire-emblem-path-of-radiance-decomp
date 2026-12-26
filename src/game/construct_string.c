@@ -1,56 +1,26 @@
+typedef struct {
+    int a;
+    int b;
+} S;
 
-extern void fn_800CA728(...);
-extern void fn_8022CF78(...);
-extern void fprintf(...);
-extern void strlen(...);
-extern unsigned char __files[];
-extern unsigned char lbl_80270350[];
+extern void fn_8022CF78(void);
+extern int fprintf(void* arg0, const char* arg1, ...);
+extern unsigned int strlen(const char* arg0);
+extern void fn_800CA728(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
+extern char __files[];
+extern char lbl_80270350[];
 
-asm void ConstructString(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, 0x0
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r5
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    stw r0, 0x4(r3)
-    mr r3, r29
-    bl strlen
-    mr r31, r3
-    li r0, -0x2
-    cmplw r31, r0
-    ble LC9B28
-    lis r4, __files@ha
-    lis r3, lbl_80270350@ha
-    addi r5, r4, __files@l
-    addi r4, r3, lbl_80270350@l
-    addi r3, r5, 0xa0
-    addi r4, r4, 0x114
-    crxor 6, 6, 6
-    bl fprintf
-    bl fn_8022CF78
-    LC9B28:
-    lbz r0, 0x8(r1)
-    mr r3, r28
-    mr r4, r29
-    mr r6, r30
-    stb r0, 0xc(r1)
-    add r5, r29, r31
-    addi r7, r1, 0xc
-    bl fn_800CA728
-    lwz r0, 0x24(r1)
-    mr r3, r28
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void* ConstructString(void* arg0, void* arg1, void* arg2) {
+    unsigned int len;
+    S s;
+
+    *(int*)((char*)arg0 + 4) = 0;
+    len = strlen((char*)arg1);
+    if (len > -2) {
+        fprintf((char*)__files + 0xa0, lbl_80270350 + 0x114, __files);
+        fn_8022CF78();
+    }
+    *(char*)&s.b = *(char*)&s.a;
+    fn_800CA728(arg0, arg1, (char*)arg1 + len, arg2, (char*)&s + 4);
+    return arg0;
 }

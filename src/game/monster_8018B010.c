@@ -1,6 +1,6 @@
 
 extern void ProcClearCallback(...);
-extern void fn_80050BCC(...);
+extern void fn_80050BCC(void*, unsigned int);
 extern void LinearInterpolate(...);
 extern void fn_80059F78(...);
 extern void fn_8005A028(...);
@@ -9,28 +9,39 @@ extern float lbl_8036AD00;
 extern float lbl_8036AD3C;
 extern double lbl_8036ACD8;
 
-asm void fn_8018B010(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0xff
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x30(r3)
-    bl fn_80050BCC
-    lfs f2, 0x48(r31)
-    lfs f1, 0x44(r31)
-    lwz r3, 0x30(r31)
-    lfs f0, 0x40(r31)
-    stfs f0, 0x4(r3)
-    stfs f1, 0x8(r3)
-    stfs f2, 0xc(r3)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct Sub {
+    unsigned char pad0[0x4];
+    float field4;
+    float field8;
+    float fieldC;
+} Sub;
+
+typedef struct Work {
+    unsigned char pad00[0x30];
+    Sub* field30;
+    float field34;
+    float field38;
+    float field3C;
+    float field40;
+    float field44;
+    float field48;
+    float field4C;
+    unsigned char pad50[0x8];
+} Work;
+
+void fn_8018B010(Work* arg0) {
+    Sub* sub;
+    float a;
+    float b;
+    float c;
+    fn_80050BCC(arg0->field30, 0xff);
+    a = arg0->field40;
+    c = arg0->field48;
+    b = arg0->field44;
+    sub = arg0->field30;
+    sub->field4 = a;
+    sub->field8 = b;
+    sub->fieldC = c;
 }
 
 asm void fn_8018B060(...) {
