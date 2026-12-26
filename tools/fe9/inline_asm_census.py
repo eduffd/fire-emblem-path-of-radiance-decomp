@@ -31,20 +31,41 @@ IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 # "parked near-miss" phrase.
 WALL_VERDICT_RE = re.compile(
     r"\bwall(?:ed|s|ing)?\b|\bpark(?:ed|s|ing)?\b|un-?converted|"
-    r"not\s+converted|no\s+landing|unlandable|not\s+landable|\bdead\b|"
-    r"revert(?:ed|s|ing)?|honest\s+negative|unreachable|blocked|refuted|"
-    r"ceiling|stays?\s+(?:as\s+)?asm\b|remains?\s+(?:as\s+)?asm\b|"
-    r"unclaimable",
+    r"not\s+converted|no\s+landing|unlandable|not\s+landable|"
+    r"\bmeasured\s+dead\b|\bdead\s+(?:plain-C\s+)?(?:spellings?|variants?)\b|"
+    r"revert(?:ed|s|ing)?|honest\s+negative|dance-blocked|\bblocked\b|"
+    r"stays?\s+(?:as\s+)?asm\b|remains?\s+(?:as\s+)?asm\b",
+    re.I,
+)
+LEGACY_WALL_RE = re.compile(
+    r"\bwall(?:ed|s)?\b|stays?\s+asm\b|remains?\s+asm\b|remain\s+asm\b|"
+    r"reverts?\b|reverted\b|honest\s+negative\b|parked\s+near-miss\b",
     re.I,
 )
 # Phrases that mention a wall without recording one for the row's subject.
 _NEGATED_WALL_RE = (
-    re.compile(r"\bno\s+(?:standing\s+)?walls?\b", re.I),
+    re.compile(r"\b(?:no|zero|without)\s+(?:[\w/-]+\s+){0,4}?"
+               r"(?:wall(?:ed|s|ing)?|park(?:ed|s|ing)?)\b", re.I),
     re.compile(r"\bno\s+recorded\s+wall\b", re.I),
+    re.compile(r"\bwall(?:ed|s)?\s+does\s+not\s+apply\b", re.I),
     re.compile(r"\bwall\s+check\s+clean\b", re.I),
     re.compile(r"\bwall(?:ed|s)?\s+not\s+hit\b", re.I),
     re.compile(r"\bnot\s+(?:a\s+)?wall\b", re.I),
-    re.compile(r"\bno\s+wall\b", re.I),
+    re.compile(r"\bblock(?:s|ed)?\s+remainder\b", re.I),
+    re.compile(r"\b(?:carve/)?park\s+history\b|\bwall\s+history\b|"
+               r"\bwalls?\s+per\s+candidate\b", re.I),
+    re.compile(r"\b(?:walls?\s+unchanged|unchanged\s+walls?)\b", re.I),
+    re.compile(r"\bif\s+[^.;]{0,100}?\b(?:wall|walls|park|parks|parked)\b",
+               re.I),
+    re.compile(r"\bno\s+longer\b[^.;]{0,40}?\b(?:wall|park)", re.I),
+    re.compile(r"\bcracked\b[^.;]{0,80}?\bwall\b", re.I),
+    re.compile(r"\bwall\b[^.;]{0,40}?\b(?:cracked|falls?|dissolv(?:ed|es)|"
+               r"bypass(?:ed)?|broken|solved)\b", re.I),
+    re.compile(r"\b(?:registered|auto|parked|dead|unclaimable)\s+"
+               r"\d[\d,]*\s*(?:->|/|\bpins?\b)", re.I),
+    re.compile(r"\bparked\s+(?:annotation|entry|entries|keys?|status|state)\b",
+               re.I),
+    re.compile(r"\bno\s+revert(?:ed|s)?\b", re.I),
     re.compile(r"\bwall\s+attempts?\b.*?\boutside\s+this\s+claim\b", re.I),
 )
 # A retained inline-asm spelling whose earlier plain-C shapes failed. Such a
@@ -53,19 +74,41 @@ _PLAIN_C_RE = re.compile(r"\b(?:pure|plain|natural)[- ]C\b|\basm[- ]idiom\b", re
 _PLAIN_C_FAIL_RE = re.compile(
     r"unreachable|all\s+(?:emit|allocate|fold)|wrong\s+(?:form|register)|"
     r"failed?|fails|remateriali[sz]|never\s+repro|does\s+not\s+model|"
-    r"drops?\s+(?:the|a)|standing\s+solution|stands?\s+for\s+pure\s+C|"
-    r"\bwall\b|\bparked?\b",
+    r"drops?\s+(?:the|a)|standing\s+solution|stands?\s+for\s+pure\s+C",
     re.I,
 )
 _CALL_PREFIX_RE = re.compile(
     r"\b(?:bl|calls?|call|extern|temporary|ret(?:ype|yped)?|prototype|"
-    r"makes?)\s+$",
+    r"makes?|wraps?|wrapping|wrapper\s+into)\s+$",
+    re.I,
+)
+_CALL_LIST_PREFIX_RE = re.compile(
+    r"\b(?:bl|calls?|call)\s+"
+    r"(?:(?:[A-Za-z_]\w*|\([^)]*\)|,|\band\b|\s))*$",
     re.I,
 )
 _SIZE_PAREN_RE = re.compile(r"\(\s*(?:0x)?[0-9A-Fa-f]+\s*B\b")
 _PROTOTYPE_AFTER_RE = re.compile(r"^\s+prototype\b", re.I)
-_CLAUSE_SPLIT_RE = re.compile(r"[;\n\t]+|(?<=[.!?])\s+")
+_RESULT_AFTER_RE = re.compile(r"^-\w+", re.I)
+_POSSESSIVE_AFTER_RE = re.compile(r"^'s\b", re.I)
+_ROLE_RE = re.compile(
+    r"\b(thunk|helper|getter|setter|wrapper|driver|pair|twin|copy)\b", re.I)
+_NEEDED_RE = re.compile(r"\bneeded\s+\d+\s+variants?\b", re.I)
+_FALLBACK_STATE_RE = re.compile(
+    r"\bparked\s+(?:after|at|with|as)\b|un-?converted|stays?\s+(?:as\s+)?asm\b|"
+    r"remains?\s+(?:as\s+)?asm\b|revert(?:ed|s|ing)?|honest\s+negative|"
+    r"measured\s+dead\b|\bwall(?:ed|s)?\b[^.;]{0,60}?\b(?:variants|retained)\b",
+    re.I,
+)
+_BATCH_FAIL_RE = re.compile(
+    r"\bconversion\s+attempted\b|\battempt\b.{0,60}?\bFAIL\b|"
+    r"\bNO\s+function\s+landed\b|\bcarve\s+reverted\b|"
+    r"\bwhole-unit\s+C\s+attempt\s+REVERTED\b|\bnear-miss\b",
+    re.I,
+)
 _GATE_WHAT_RE = re.compile(r"^(?:\d{4}-\d{2}-\d{2}\s+)?Gate\b")
+_READONLY_WHAT_RE = re.compile(r"\bCENSUS(?:-\d+)?\b|\bread-only\b", re.I)
+_FN_TOKEN_RE = re.compile(r"\b(?:fn|mov)_[0-9A-Za-z_]+\b")
 
 
 def mask_comments_and_strings(text: str) -> str:
@@ -195,27 +238,48 @@ def strip_wall_negations(text: str) -> str:
     return text
 
 
-def _segments(text: str):
-    """Yield (start, end) spans for semicolon/tab/sentence clauses."""
+def _clauses(text: str):
+    """Yield top-level clause spans, leaving parenthetical notes intact."""
+    depth = 0
     start = 0
-    for match in _CLAUSE_SPLIT_RE.finditer(text):
-        if text[start:match.start()].strip():
-            yield start, match.start()
-        start = match.end()
+    index = 0
+    n = len(text)
+    while index < n:
+        char = text[index]
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth = max(0, depth - 1)
+        if depth == 0:
+            cut = char in ";:,\n\t" or (
+                char == "." and (index + 1 == n or text[index + 1].isspace()))
+            if cut:
+                if text[start:index].strip():
+                    yield start, index
+                start = index + 1
+                index += 1
+                continue
+        index += 1
     if text[start:].strip():
-        yield start, len(text)
+        yield start, n
 
 
 def _subject_ok(name: str, text: str, start: int, end: int,
                 units_by_name: dict[str, str]) -> bool:
     """Reject callee, prototype, and argument-list mentions of a symbol."""
-    prefix = text[max(0, start - 30):start]
-    suffix = text[end:end + 40]
+    prefix = text[max(0, start - 40):start]
+    suffix = text[end:end + 50]
     if _CALL_PREFIX_RE.search(prefix):
+        return False
+    if _CALL_LIST_PREFIX_RE.search(prefix):
         return False
     if suffix.startswith("(") and not _SIZE_PAREN_RE.match(suffix):
         return False
     if _PROTOTYPE_AFTER_RE.match(suffix):
+        return False
+    if _RESULT_AFTER_RE.match(suffix):
+        return False
+    if _POSSESSIVE_AFTER_RE.match(suffix):
         return False
     if suffix.startswith("+") or prefix.rstrip().endswith("+"):
         stem = units_by_name.get(name, "").rsplit("/", 1)[-1].rsplit(".", 1)[0]
@@ -234,6 +298,39 @@ def _collect_wall_names(text: str, marked: set[str], names: set[str] | None,
             marked.add(name)
 
 
+def _collect_verdict_names(text: str, marked: set[str], names: set[str] | None,
+                           units_by_name: dict[str, str]) -> None:
+    """Attach verdicts to nearby subjects; distant list entries stay out."""
+    verdicts = list(WALL_VERDICT_RE.finditer(text))
+    if not verdicts:
+        return
+    fn_tokens = set(_FN_TOKEN_RE.findall(text))
+    after_window = 160 if len(fn_tokens) <= 1 else 50
+    before_window = 60 if len(fn_tokens) <= 1 else 30
+    for match in IDENT_RE.finditer(text):
+        name = match.group(0)
+        if names is not None and name not in names:
+            continue
+        if not _subject_ok(name, text, match.start(), match.end(),
+                           units_by_name):
+            continue
+        close = False
+        for verdict in verdicts:
+            if verdict.end() <= match.start():
+                if match.start() - verdict.end() <= before_window:
+                    close = True
+                    break
+            elif verdict.start() >= match.end():
+                if verdict.start() - match.end() <= after_window:
+                    close = True
+                    break
+            else:
+                close = True
+                break
+        if close:
+            marked.add(name)
+
+
 def classify_wall_rows(rows, names: set[str] | None = None,
                        units_by_name: dict[str, str] | None = None
                        ) -> dict[str, list[int]]:
@@ -249,37 +346,74 @@ def classify_wall_rows(rows, names: set[str] | None = None,
         what = decisions.what_column(row)
         if _GATE_WHAT_RE.match(what):
             continue
+        header = what.split(":", 1)[0]
+        if _READONLY_WHAT_RE.search(header + " " + what[:120]):
+            continue
         text = row.text
-        clean = strip_wall_negations(text)
-        plain_fail = bool(_PLAIN_C_RE.search(text)
-                          and _PLAIN_C_FAIL_RE.search(clean))
         marked: set[str] = set()
-
-        if WALL_VERDICT_RE.search(strip_wall_negations(what)) or plain_fail:
-            _collect_wall_names(what, marked, names, units_by_name)
-
-        for start, end in _segments(clean):
-            clause = clean[start:end]
-            if (not WALL_VERDICT_RE.search(clause)
-                    and not plain_fail):
-                continue
-            for match in IDENT_RE.finditer(text, start, end):
+        first_col = row.columns[0] if row.columns else ""
+        if LEGACY_WALL_RE.search(strip_wall_negations(first_col)):
+            for match in IDENT_RE.finditer(first_col):
                 name = match.group(0)
-                if names is not None and name not in names:
-                    continue
-                if _subject_ok(name, text, match.start(), match.end(),
-                               units_by_name):
+                if names is None or name in names:
                     marked.add(name)
 
-        if plain_fail:
-            _collect_wall_names(text, marked, names, units_by_name)
-        elif not marked and WALL_VERDICT_RE.search(clean):
-            # The row's sole subject inherits a verdict stated in another
-            # column, e.g. the mechanism column of a parked-function row.
-            what_names: set[str] = set()
-            _collect_wall_names(what, what_names, names, units_by_name)
-            if len(what_names) == 1:
-                marked.update(what_names)
+        header_text = strip_wall_negations(header)
+        if (_BATCH_FAIL_RE.search(header_text)
+                or WALL_VERDICT_RE.search(header_text)):
+            _collect_wall_names(what, marked, names, units_by_name)
+
+        roles: dict[str, set[str]] = {}
+        for match in IDENT_RE.finditer(what):
+            name = match.group(0)
+            if names is not None and name not in names:
+                continue
+            tail = what[match.end():match.end() + 70]
+            role = _ROLE_RE.search(tail)
+            if role:
+                roles.setdefault(role.group(1).lower(), set()).add(name)
+
+        clean = strip_wall_negations(text)
+        spans = list(_clauses(clean))
+        for start, end in spans:
+            clause = clean[start:end]
+            if not clause.strip():
+                continue
+            has_verdict = bool(WALL_VERDICT_RE.search(clause))
+            has_plain = bool(_PLAIN_C_RE.search(clause)
+                             and _PLAIN_C_FAIL_RE.search(clause))
+            if has_verdict or has_plain:
+                before = set(marked)
+                if has_verdict:
+                    _collect_verdict_names(clause, marked, names, units_by_name)
+                if has_plain:
+                    _collect_wall_names(clause, marked, names, units_by_name)
+                    for word in re.finditer(
+                            r"\b(?:the\s+)?([A-Za-z]+)(?:'s)?\b", clause, re.I):
+                        role = word.group(1).lower()
+                        if role in roles:
+                            marked.update(roles[role])
+                    if marked == before:
+                        subject = set()
+                        _collect_wall_names(what, subject, names, units_by_name)
+                        if len(subject) == 1:
+                            marked.update(subject)
+            if _NEEDED_RE.search(clause):
+                _collect_wall_names(clause, marked, names, units_by_name)
+
+        if not marked and WALL_VERDICT_RE.search(clean):
+            state_clauses = [
+                clean[start:end] for start, end in spans
+                if WALL_VERDICT_RE.search(clean[start:end])
+                and _FALLBACK_STATE_RE.search(clean[start:end])
+            ]
+            named_elsewhere = any(_FN_TOKEN_RE.search(clause)
+                                  for clause in state_clauses)
+            if state_clauses and not named_elsewhere:
+                subject = set()
+                _collect_wall_names(what, subject, names, units_by_name)
+                if len(subject) == 1:
+                    marked.update(subject)
 
         for name in marked:
             out[name].append(row.line)
@@ -547,6 +681,52 @@ def fixture_wall_row_columns():
             "function subject; callees, negated walls, and queue mentions stay out")
 
 
+def fixture_wall_row_scoping():
+    names = {
+        "fn_800AB001", "fn_800AB002", "fn_800AB003", "fn_800AB004",
+        "fn_800AB005", "fn_800AB006",
+    }
+    rows = (
+        decisions.Row(10, (
+            "fn_800AB001 probe",
+            "zero parked sites; no register-colouring wall; "
+            "row 66 wall does not apply",
+            "evidence", "res",
+        )),
+        decisions.Row(11, (
+            "queue correction: fn_800AB001 landed, fn_800AB002 dance-blocked, "
+            "fn_800AB003 untouched 2 variants",
+            "why", "evidence", "res",
+        )),
+        decisions.Row(12, (
+            "fn_800AB004 ledger",
+            "calls fn_800AB002 and fn_800AB005 at the wall",
+            "evidence", "res",
+        )),
+        decisions.Row(13, (
+            "fn_800AB005 ledger",
+            "wrapper into fn_800AB002 at the wall",
+            "evidence", "res",
+        )),
+        decisions.Row(14, (
+            "fn_800AB006 (200B) landed after the register-home wall cracked",
+            "why", "evidence", "res",
+        )),
+    )
+    got = classify_wall_rows(rows, names=names)
+    _require("fn_800AB001" not in got,
+             f"negated wall wording counted: {got.get('fn_800AB001')}")
+    _require(got.get("fn_800AB002") == [11]
+             and "fn_800AB003" not in got,
+             f"queue row did not isolate the blocked function: {got}")
+    _require("fn_800AB004" not in got and "fn_800AB005" not in got,
+             f"callee list leaked wall subjects: {got}")
+    _require("fn_800AB006" not in got,
+             f"resolved wall counted as wall state: {got.get('fn_800AB006')}")
+    return ("negated walls, queue siblings, callee lists, and resolved wall "
+            "wording stay out of wall subjects")
+
+
 def fixture_unit_wall_state():
     annotations = {
         "game/parked.c": {"status": "parked", "reason": "parked"},
@@ -573,6 +753,7 @@ FIXTURES = [("lexical-masking", fixture_lexical_masking),
             ("asm-types", fixture_asm_types),
             ("no-double-count", fixture_no_double_count),
             ("wall-row-columns", fixture_wall_row_columns),
+            ("wall-row-scoping", fixture_wall_row_scoping),
             ("unit-wall-state", fixture_unit_wall_state)]
 
 
