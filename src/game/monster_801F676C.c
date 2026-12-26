@@ -18,7 +18,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void CreateProcChild(void *, void *);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
@@ -32,10 +32,10 @@ extern void fn_80050E80(...);
 extern void fn_80050F64(...);
 extern void fn_80059208(...);
 extern void fn_8005BCAC(...);
-extern void fn_8005C6A0(...);
+extern int fn_8005C6A0(void *);
 extern void fn_8005C7C8(...);
 extern void fn_8005C84C(...);
-extern void fn_8006EDA0(...);
+extern void fn_8006EDA0(void *);
 extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void fn_8007CB3C(...);
@@ -43,7 +43,7 @@ extern void fn_8007D024(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_800C08AC(char *, void *);
-extern void HeapFree(...);
+extern void HeapFree(void *);
 extern void fn_800C469C(...);
 extern void fn_800C4B8C(...);
 extern void fn_800C50FC(...);
@@ -865,22 +865,10 @@ asm void fn_801F7200(...) {
     blr
 }
 
-asm void fn_801F726C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x30(r3)
-    mr r3, r31
-    bl fn_8006EDA0
-    mr r3, r31
-    bl HeapFree
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F726C(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x30);
+    fn_8006EDA0(p);
+    HeapFree(p);
 }
 
 asm void fn_801F72A4(...) {
@@ -1272,27 +1260,10 @@ asm void fn_801F7750(...) {
     blr
 }
 
-asm void fn_801F7838(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80280D38@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80280D38@l
-    addi r3, r3, 0x24f
-    bl fn_8005C6A0
-    rlwinm. r0, r3, 0, 18, 18
-    beq LF786c
-    mr r3, r31
-    bl ProcClearCallback
-    LF786c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F7838(void *arg0) {
+    if (fn_8005C6A0(lbl_80280D38 + 0x24f) & 0x2000) {
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801F7880(...) {

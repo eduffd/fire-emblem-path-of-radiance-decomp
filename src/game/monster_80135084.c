@@ -1322,34 +1322,15 @@ asm void fn_80136168(...) {
     blr
 }
 
-asm void fn_80136268(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r3
-    stw r0, 0x14(r1)
-    lwz r12, 0x74(r3)
-    cmplwi r12, 0x0
-    beq L362a8
-    mr r3, r4
-    lwz r4, 0x78(r5)
-    mtctr r12
-    bctrl
-    clrlwi r3, r3, 24
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    b L362b8
-    L362a8:
-    lbz r3, 0x19(r4)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    L362b8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80136268(void *arg0, void *arg1) {
+    char *p = (char *)arg0;
+    unsigned char (*method)(void *, void *);
+
+    if (*(void **)(p + 0x74) != 0) {
+        method = *(unsigned char (**)(void *, void *))(p + 0x74);
+        return method(arg1, *(void **)(p + 0x78)) != 0;
+    }
+    return *(unsigned char *)((char *)arg1 + 0x19) != 0;
 }
 
 asm void fn_801362C8(...) {
