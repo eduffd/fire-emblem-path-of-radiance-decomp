@@ -1,16 +1,16 @@
 
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void CreateProcChild(...);
 extern void fn_800288E4(...);
 extern void fn_8002DEB4(...);
-extern void fn_8002F61C(...);
-extern void fn_8002F62C(...);
-extern void fn_8002F740(...);
-extern void fn_8003BE50(...);
+extern void *fn_8002F61C(void *);
+extern void *fn_8002F62C(void *);
+extern void *fn_8002F740(void);
+extern void fn_8003BE50(void *);
 extern void fn_8003DDF8(...);
 extern void fn_8003EA24(...);
-extern void fn_800535B0(...);
+extern void fn_800535B0(void *);
 extern void fn_80053658(...);
 extern void fn_80053C30(...);
 extern void fn_80055248(...);
@@ -24,7 +24,7 @@ extern void fn_80146C94(...);
 extern void fn_8014832C(...);
 extern void fn_8014CBD8(...);
 extern void fn_8014D8FC(...);
-extern void fn_80183BE4(...);
+extern void fn_80183BE4(void *, void *);
 extern void fn_80183C6C(...);
 extern void fn_801A46BC(...);
 extern unsigned char lbl_8026EAA0[];
@@ -34,7 +34,7 @@ extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8032FF08[];
 extern unsigned char BMapState[];
 extern unsigned char BattleAnimState[];
-extern int lbl_80367240;
+extern void *lbl_80367240;
 extern float lbl_80369C78;
 extern float lbl_80369C7C;
 extern float lbl_80369C80;
@@ -42,43 +42,15 @@ extern float lbl_80369C90;
 extern double lbl_80369C60;
 extern double lbl_80369C88;
 
-asm void fn_800AE1FC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802EF4E0@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_802EF4E0@l
-    bl fn_8002F62C
-    bl fn_8002F740
-    bl fn_8003BE50
-    lis r3, lbl_802EF4E0@ha
-    addi r3, r3, lbl_802EF4E0@l
-    bl fn_8002F61C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AE1FC(void) {
+    fn_8002F62C(lbl_802EF4E0);
+    fn_8003BE50(fn_8002F740());
+    fn_8002F61C(lbl_802EF4E0);
 }
 
-asm void fn_800AE238(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802EF4E0@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_802EF4E0@l
-    bl fn_8002F62C
-    bl fn_8002F740
-    mr r4, r31
-    bl fn_80183BE4
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AE238(void *arg0) {
+    fn_8002F62C(lbl_802EF4E0);
+    fn_80183BE4(fn_8002F740(), arg0);
 }
 
 asm void fn_800AE278(...) {
@@ -280,42 +252,22 @@ asm void fn_800AE444(...) {
     blr
 }
 
-asm void fn_800AE52C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x48(r3)
-    subi r0, r4, 0x1
-    stw r0, 0x48(r3)
-    lwz r0, 0x48(r3)
-    cmpwi r0, 0x0
-    bne LAE560
-    bl ProcClearCallback
-    b LAE594
-    LAE560:
-    lwz r3, lbl_80367240(r0)
-    lwz r4, 0x4(r3)
-    lwz r0, 0x8(r3)
-    xor r0, r0, r4
-    and r0, r4, r0
-    rlwinm. r0, r0, 0, 23, 23
-    beq LAE594
-    lwz r3, 0x4c(r31)
-    cmplwi r3, 0x0
-    beq LAE58C
-    bl fn_800535B0
-    LAE58C:
-    mr r3, r31
-    bl ProcClearCallback
-    LAE594:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AE52C(void *self) {
+    *(int *)((char *)self + 0x48) = *(int *)((char *)self + 0x48) - 1;
+    if (*(int *)((char *)self + 0x48) == 0) {
+        ProcClearCallback(self);
+    } else {
+        void *g = lbl_80367240;
+        int f4 = *(int *)((char *)g + 4);
+        int f8 = *(int *)((char *)g + 8);
+        if ((f4 & (f8 ^ f4)) & 0x100) {
+            void *p = *(void **)((char *)self + 0x4c);
+            if (p != 0) {
+                fn_800535B0(p);
+            }
+            ProcClearCallback(self);
+        }
+    }
 }
 
 asm void fn_800AE5A8(...) {

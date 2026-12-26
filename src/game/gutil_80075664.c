@@ -11,7 +11,7 @@ extern void GetItemFlags(...);
 extern void fn_80023EE0(...);
 extern void fn_80023FF4(...);
 extern void fn_800241C8(...);
-extern void BuildMenuItems(...);
+extern void *BuildMenuItems(void *, void *, int);
 extern void fn_800285C0(...);
 extern void fn_8002C194(...);
 extern void GetItemSlot(...);
@@ -22,7 +22,7 @@ extern void fn_80071410(...);
 extern void fn_8007149C(...);
 extern void fn_80071740(...);
 extern void fn_8008AB7C(...);
-extern void fn_80091CD8(...);
+extern void fn_80091CD8(void *);
 extern void fn_80091EF0(...);
 extern void fn_80091F70(...);
 extern void fn_8009204C(...);
@@ -183,33 +183,15 @@ asm void fn_80075784(...) {
     blr
 }
 
-asm void fn_80075814(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    stw r31, 0xc(r1)
-    mr r31, r4
-    lbz r0, 0x3a(r5)
-    stb r0, 0xa(r3)
-    lwz r3, 0x0(r3)
-    bl fn_80091CD8
-    mr r4, r31
-    la r3, lbl_8036743C
-    li r5, 0x0
-    bl BuildMenuItems
-    li r4, 0x180
-    li r0, 0x46
-    sth r4, 0x30(r3)
-    sth r0, 0x32(r3)
-    li r3, 0x4
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80075814(void *arg0, void *arg1, void *arg2) {
+    char *p;
+
+    BMapMenuState[0xa] = *(unsigned char *)((char *)arg2 + 0x3a);
+    fn_80091CD8(*(void **)BMapMenuState);
+    p = (char *)BuildMenuItems(&lbl_8036743C, arg1, 0);
+    *(short *)(p + 0x30) = 0x180;
+    *(short *)(p + 0x32) = 0x46;
+    return 4;
 }
 
 asm void fn_80075878(...) {

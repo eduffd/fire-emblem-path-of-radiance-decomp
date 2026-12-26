@@ -30,7 +30,7 @@ extern unsigned int FindWorkValue(void *, int, int);
 extern void StartSoundEffect(...);
 extern void fn_80164A48(...);
 extern void fn_80164BB0(...);
-extern void fn_80164E78(...);
+extern short fn_80164E78(void *, short);
 extern void fn_80164FBC(...);
 extern void SetObjectText(...);
 extern void IsHelpProcActive(...);
@@ -530,43 +530,18 @@ void fn_8016F484(void *arg0) {
     MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
-asm void fn_8016F4D0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x5c(r3)
-    bl fn_8000A3F8
-    lwz r3, 0x5c(r30)
-    bl fn_8000C5E0
-    lwz r3, 0x5c(r30)
-    lbz r31, 0x62(r3)
-    extsb r31, r31
-    bl fn_80023FF4
-    lwz r3, 0x5c(r30)
-    stb r31, 0x62(r3)
-    lwz r3, 0x60(r30)
-    bl fn_8000A420
-    mr r3, r30
-    bl fn_8013FEC0
-    mr r3, r30
-    li r4, 0x100
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r30
-    bl MoveWorkValueToEnd
-    mr r3, r30
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F4D0(void *arg0) {
+    int v;
+
+    fn_8000A3F8(*(void **)((char *)arg0 + 0x5c));
+    fn_8000C5E0(*(void **)((char *)arg0 + 0x5c));
+    v = *(signed char *)((char *)*(void **)((char *)arg0 + 0x5c) + 0x62);
+    fn_80023FF4(*(void **)((char *)arg0 + 0x5c));
+    *(signed char *)((char *)*(void **)((char *)arg0 + 0x5c) + 0x62) = v;
+    fn_8000A420(*(void **)((char *)arg0 + 0x60));
+    fn_8013FEC0(arg0);
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, 0x100, 0));
+    ProcClearCallback(arg0);
 }
 
 asm void fn_8016F55C(...) {
@@ -610,35 +585,16 @@ void fn_8016F5DC(void *arg0) {
     MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
-asm void fn_8016F628(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r5, 0x0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    li r0, 0x3
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x4c(r3)
-    stb r5, 0x48(r31)
-    mr r3, r31
-    stw r0, 0x60(r31)
-    stb r5, 0x4b(r31)
-    stw r5, 0x70(r31)
-    stw r5, 0x74(r31)
-    bl fn_80164E78
-    sth r3, 0x4c(r31)
-    mr r3, r30
-    mr r4, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F628(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 0x4c);
+
+    p[0x48] = 0;
+    *(int *)(p + 0x60) = 3;
+    p[0x4b] = 0;
+    *(int *)(p + 0x70) = 0;
+    *(int *)(p + 0x74) = 0;
+    *(short *)(p + 0x4c) = fn_80164E78(p, 0);
+    MoveWorkValueToEnd(arg0, p);
 }
 
 asm void fn_8016F694(...) {
