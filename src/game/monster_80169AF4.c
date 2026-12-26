@@ -13,7 +13,7 @@ extern void BuildMenuItems(...);
 extern void fn_8003FCCC(...);
 extern void fn_8005BA10(...);
 extern void fn_8005C8B4(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void*);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void fn_80109020(...);
@@ -27,7 +27,7 @@ extern void fn_8013FEC0(void *);
 extern void fn_8013FED0(void *);
 extern void FindWorkValue(...);
 extern void AddWorkValue(...);
-extern void fn_80140304(...);
+extern void fn_80140304(void*, int);
 extern void fn_801403F0(void *);
 extern void fn_801455B8(...);
 extern void fn_8014832C(...);
@@ -709,30 +709,14 @@ asm void fn_8016A5DC(...) {
     blr
 }
 
-asm void fn_8016A650(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L6a688
-    li r4, 0x0
-    bl fn_80140304
-    extsh. r0, r31
-    ble L6a688
-    mr r3, r30
-    bl OperatorDelete
-    L6a688:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_8016A650(void *arg0, int arg1) {
+    if (arg0 != 0) {
+        fn_80140304(arg0, 0);
+        if ((short)arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 void *fn_8016A6A4(void *arg0) {

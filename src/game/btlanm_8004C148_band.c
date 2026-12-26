@@ -65,7 +65,7 @@ extern void GXProjectPoint(...);
 extern void fn_8005AC24(...);
 extern void fn_8005C7E8(...);
 extern void fn_8005F780(...);
-extern void fn_80060060(...);
+extern void fn_80060060(void *);
 extern void fn_800609DC(...);
 extern void fn_80060F70(...);
 extern void fn_800616A0(...);
@@ -2153,23 +2153,11 @@ void fn_8004DF04(void) {
     lbl_803672CA = -1000;
 }
 
-asm void fn_8004DF20(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r4, 0x3(r3)
-    rlwinm. r0, r4, 0, 30, 30
-    beq L8004DF48
-    rlwinm. r0, r4, 0, 28, 28
-    bne L8004DF48
-    addi r3, r3, 0x1c
-    bl fn_80060060
-    L8004DF48:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8004DF20(void *arg0) {
+    unsigned char flags = *(unsigned char *)((char *)arg0 + 3);
+    if ((flags & 2) != 0 && (flags & 8) == 0) {
+        fn_80060060((char *)arg0 + 0x1c);
+    }
 }
 
 asm void fn_8004DF58(...) {

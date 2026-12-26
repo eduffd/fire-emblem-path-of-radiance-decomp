@@ -3,7 +3,7 @@ extern void fn_8000D1D0(...);
 extern void FindNamedEntry(...);
 extern void fn_8000D3EC(...);
 extern void fn_80011A5C(...);
-extern void fn_80011EDC(...);
+extern void fn_80011EDC(void *);
 extern void fn_800140B4(...);
 extern void fn_800142B0(...);
 extern void fn_8005C4C4(...);
@@ -29,41 +29,28 @@ extern int lbl_803671A0;
 extern int lbl_803671A4;
 extern int lbl_803671A8;
 
-asm void fn_80013880(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, lbl_803671A4(r0)
-    stw r3, lbl_80367180(r0)
-    bl fn_80011EDC
-    lwz r4, lbl_80367180(r0)
-    lwz r3, 0x18(r4)
-    subi r3, r3, 0x4
-    stw r3, 0x18(r4)
-    lwz r3, 0x0(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80013880(void) {
+    void *p;
+    int **slotp;
+    int *slot;
+    p = (void *)lbl_803671A4;
+    lbl_80367180 = (int)p;
+    fn_80011EDC(p);
+    slotp = (int **)((char *)lbl_80367180 + 0x18);
+    slot = (int *)((char *)*slotp - 4);
+    *slotp = slot;
+    return *slot;
 }
 
-asm void fn_800138BC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r3, lbl_80367180(r0)
-    bl fn_80011EDC
-    lwz r4, lbl_80367180(r0)
-    lwz r3, 0x18(r4)
-    subi r3, r3, 0x4
-    stw r3, 0x18(r4)
-    lwz r3, 0x0(r3)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800138BC(void *arg0) {
+    int **slotp;
+    int *slot;
+    lbl_80367180 = (int)arg0;
+    fn_80011EDC(arg0);
+    slotp = (int **)((char *)lbl_80367180 + 0x18);
+    slot = (int *)((char *)*slotp - 4);
+    *slotp = slot;
+    return *slot;
 }
 
 asm void fn_800138F4(...) {
