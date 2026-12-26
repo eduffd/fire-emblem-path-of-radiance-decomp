@@ -2,7 +2,7 @@
 extern void GXGetTexBufferSize(...);
 extern void GXSetCopyClear(...);
 extern void DestroyProcInstances(void *);
-extern void FindProcInstance(...);
+extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void *CreateProcInstance(void *, int);
@@ -11,7 +11,7 @@ extern void fn_80055D94(...);
 extern void fn_80057EDC(...);
 extern void fn_8005956C(...);
 extern void GXCopyFrameToTex(...);
-extern void fn_80059A4C(...);
+extern void fn_80059A4C(int, int, int, int);
 extern void fn_80059C2C(...);
 extern void fn_8005A028(...);
 extern void fn_8005F788(...);
@@ -25,17 +25,17 @@ extern void fn_80060F70(...);
 extern void fn_8006135C(...);
 extern void fn_800673E4(...);
 extern void fn_80067440(...);
-extern void fn_800675E0(...);
-extern void fn_80067708(...);
-extern void fn_80067984(...);
-extern void fn_80067EDC(...);
+extern void *fn_800675E0(void);
+extern void fn_80067708(int, int, void *, void *);
+extern void fn_80067984(int);
+extern void fn_80067EDC(int);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
-extern void fn_801C7598(...);
-extern void fn_801C7604(...);
-extern void fn_801C7644(...);
+extern void fn_801C7598(void *);
+extern void fn_801C7604(void);
+extern void fn_801C7644(void *);
 extern void fn_802031A8(...);
 
 extern unsigned char lbl_8027D528[];
@@ -469,7 +469,7 @@ asm void fn_801C7210(...) {
     blr
 }
 
-asm void fn_801C7598(...) {
+asm void fn_801C7598(void *) {
     nofralloc
     stwu r1, -0x10(r1)
     mflr r0
@@ -501,27 +501,13 @@ asm void fn_801C7598(...) {
     blr
 }
 
-asm void fn_801C7604(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    stw r0, 0x14(r1)
-    bl fn_80067EDC
-    li r3, 0x0
-    li r4, 0x0
-    li r5, 0x260
-    li r6, 0x1c0
-    bl fn_80059A4C
-    li r3, 0x0
-    bl fn_80067984
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C7604(void) {
+    fn_80067EDC(0);
+    fn_80059A4C(0, 0, 0x260, 0x1c0);
+    fn_80067984(0);
 }
 
-asm void fn_801C7644(...) {
+asm void fn_801C7644(void *) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -567,48 +553,20 @@ asm void fn_801C7644(...) {
     blr
 }
 
-asm void fn_801C76E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802981D0@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_802981D0@l
-    stw r31, 0xc(r1)
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne LC7714
-    li r31, 0x0
-    b LC7718
-    LC7714:
-    lwz r31, 0x30(r3)
-    LC7718:
-    cmplwi r31, 0x0
-    beq LC7768
-    lis r4, fn_801C7598@ha
-    li r3, 0x3
-    addi r5, r4, fn_801C7598@l
-    li r6, 0x0
-    li r4, 0x0
-    bl fn_80067708
-    lis r3, fn_801C7644@ha
-    lwz r6, 0x0(r31)
-    addi r5, r3, fn_801C7644@l
-    li r4, 0x4
-    li r3, 0x1
-    bl fn_80067708
-    lis r4, fn_801C7604@ha
-    li r3, 0x2
-    addi r5, r4, fn_801C7604@l
-    li r6, 0x0
-    li r4, 0x0
-    bl fn_80067708
-    LC7768:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C76E8(void) {
+    void *p;
+    void *found = FindProcInstance(lbl_802981D0);
+    if (found == 0) {
+        p = 0;
+    } else {
+        p = *(void **)((char *)found + 0x30);
+    }
+    if (p == 0) {
+        return;
+    }
+    fn_80067708(3, 0, fn_801C7598, 0);
+    fn_80067708(1, 4, fn_801C7644, *(void **)p);
+    fn_80067708(2, 0, fn_801C7604, 0);
 }
 
 void fn_801C777C(void) {
