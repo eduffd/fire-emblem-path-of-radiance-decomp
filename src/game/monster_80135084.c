@@ -15,7 +15,7 @@ extern void GetScaledFontHeight(...);
 extern void fn_8005AC24(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void fn_800C9874(...);
@@ -1410,37 +1410,24 @@ asm void fn_80136320(...) {
     blr
 }
 
-asm void fn_801363C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L36418
-    lis r3, lbl_8029186C@ha
-    addi r0, r3, lbl_8029186C@l
-    stw r0, 0x0(r31)
-    beq L36408
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L36408
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-    L36408:
-    extsh. r0, r4
-    ble L36418
-    mr r3, r31
-    bl OperatorDelete
-    L36418:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct PtrObj_801363C4 {
+    void *field00;
+} PtrObj_801363C4;
+
+PtrObj_801363C4 *fn_801363C4(PtrObj_801363C4 *obj, short flag) {
+    if (obj) {
+        obj->field00 = lbl_8029186C;
+        if (obj) {
+            obj->field00 = lbl_80292230;
+            if (obj) {
+                obj->field00 = lbl_8028FDB0;
+            }
+        }
+        if (flag > 0) {
+            OperatorDelete(obj);
+        }
+    }
+    return obj;
 }
 
 asm void fn_80136430(...) {

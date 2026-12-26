@@ -63,7 +63,7 @@ extern void fn_8006EEFC(void *, void *);
 extern void fn_8008CDE0(...);
 extern void fn_8008CFB4(...);
 extern void fn_800C3E54(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void GetStringData(...);
 extern void fn_800C992C(...);
 extern void DestroyString(...);
@@ -2483,37 +2483,19 @@ L8018FFA0:
     addi r1, r1, 0x30
     blr
 }
-asm void fn_8018FFB4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L80190008
-    lis r3, lbl_80296150@ha
-    addi r0, r3, lbl_80296150@l
-    stw r0, 0x0(r31)
-    beq L8018FFF8
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L8018FFF8
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-L8018FFF8:
-    extsh. r0, r4
-    ble L80190008
-    mr r3, r31
-    bl OperatorDelete
-L80190008:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_8018FFB4(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)p = lbl_80296150;
+        if (p) {
+            *(void **)p = lbl_80292230;
+            if (p)
+                *(void **)p = lbl_8028FDB0;
+        }
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
 void fn_80190020(void* self) {
     *(short*)((char*)self + 0x44) = 8;
@@ -2527,37 +2509,19 @@ void fn_80190020(void* self) {
     *(short*)((char*)self + 0x18) = d18;
     }
 }
-asm void fn_80190074(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L801900C8
-    lis r3, lbl_80296194@ha
-    addi r0, r3, lbl_80296194@l
-    stw r0, 0x0(r31)
-    beq L801900B8
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L801900B8
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-L801900B8:
-    extsh. r0, r4
-    ble L801900C8
-    mr r3, r31
-    bl OperatorDelete
-L801900C8:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80190074(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)p = lbl_80296194;
+        if (p) {
+            *(void **)p = lbl_80292230;
+            if (p)
+                *(void **)p = lbl_8028FDB0;
+        }
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
 void fn_801900E0(void* self) {
     *(short*)((char*)self + 0x40) = 0x18;
@@ -2571,37 +2535,19 @@ void fn_801900E0(void* self) {
     *(short*)((char*)self + 0x18) = d18;
     }
 }
-asm void fn_80190130(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L80190184
-    lis r3, lbl_802961C4@ha
-    addi r0, r3, lbl_802961C4@l
-    stw r0, 0x0(r31)
-    beq L80190174
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L80190174
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-L80190174:
-    extsh. r0, r4
-    ble L80190184
-    mr r3, r31
-    bl OperatorDelete
-L80190184:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80190130(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)p = lbl_802961C4;
+        if (p) {
+            *(void **)p = lbl_80292230;
+            if (p)
+                *(void **)p = lbl_8028FDB0;
+        }
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
 void fn_8019019C(void* self) {
     *(short*)((char*)self + 0x40) = 0x18;
@@ -2615,37 +2561,19 @@ void fn_8019019C(void* self) {
     *(short*)((char*)self + 0x18) = d18;
     }
 }
-asm void fn_801901EC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L80190240
-    lis r3, lbl_802961F4@ha
-    addi r0, r3, lbl_802961F4@l
-    stw r0, 0x0(r31)
-    beq L80190230
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L80190230
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-L80190230:
-    extsh. r0, r4
-    ble L80190240
-    mr r3, r31
-    bl OperatorDelete
-L80190240:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801901EC(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)p = lbl_802961F4;
+        if (p) {
+            *(void **)p = lbl_80292230;
+            if (p)
+                *(void **)p = lbl_8028FDB0;
+        }
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
 void fn_80190258(void* self) {
     *(short*)((char*)self + 0x40) = 0x18;

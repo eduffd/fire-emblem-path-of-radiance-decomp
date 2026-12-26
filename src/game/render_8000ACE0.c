@@ -1,6 +1,6 @@
 
 extern void fn_8000B4D0(void);
-extern void fn_8000B9A4(...);
+extern void fn_8000B9A4(void *, void *);
 extern void DestroyProcInstances(void *);
 extern void DestroyProcInstance(void *);
 extern void CreateProcChild(void *, void *);
@@ -484,112 +484,18 @@ int fn_8000B4D4(void *p) {
     return 1;
 }
 
-asm void fn_8000B4E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802A66D8@ha
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    li r0, 0x20
-    addi r4, r4, lbl_802A66D8@l
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r3, r4
-    mtctr r0
-    L0b514:
-    cmplw r3, r31
-    beq L0b534
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b534
-    bl DestroyProcInstance
-    b L0b63c
-    L0b534:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b558
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b558
-    bl DestroyProcInstance
-    b L0b63c
-    L0b558:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b57c
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b57c
-    bl DestroyProcInstance
-    b L0b63c
-    L0b57c:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b5a0
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b5a0
-    bl DestroyProcInstance
-    b L0b63c
-    L0b5a0:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b5c4
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b5c4
-    bl DestroyProcInstance
-    b L0b63c
-    L0b5c4:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b5e8
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b5e8
-    bl DestroyProcInstance
-    b L0b63c
-    L0b5e8:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b60c
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b60c
-    bl DestroyProcInstance
-    b L0b63c
-    L0b60c:
-    addi r3, r3, 0x70
-    cmplw r3, r31
-    beq L0b630
-    lwz r4, 0x0(r3)
-    lwz r0, 0x0(r31)
-    cmplw r4, r0
-    bne L0b630
-    bl DestroyProcInstance
-    b L0b63c
-    L0b630:
-    addi r5, r5, 0x7
-    addi r3, r3, 0x70
-    bdnz L0b514
-    L0b63c:
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x4
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B4E8(void *arg0) {
+    unsigned char *entry = lbl_802A66D8;
+    int i;
+
+    for (i = 0; i < 0x100; i++, entry += 0x70) {
+        if (entry != arg0 && *(void **)entry == *(void **)arg0) {
+            DestroyProcInstance(entry);
+            break;
+        }
+    }
+    *(char **)((char *)arg0 + 4) += 4;
+    return 1;
 }
 
 asm void fn_8000B660(...) {
@@ -777,33 +683,17 @@ unsigned char fn_8000B920(void *arg) {
     return (unsigned char)(((char *)arg - (char *)lbl_802A66D8) / 0x70);
 }
 
-asm void fn_8000B950(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    mr r12, r31
-    stw r30, 0x8(r1)
-    mr r30, r3
-    mtctr r12
-    bctrl
-    lwz r3, 0x1c(r30)
-    cmplwi r3, 0x0
-    beq L0b98c
-    mr r4, r31
-    bl fn_8000B9A4
-    L0b98c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8000B950(void *arg0, void (*cb)(void *, void *)) {
+    void *child;
+
+    cb(arg0, cb);
+    child = *(void **)((char *)arg0 + 0x1c);
+    if (child != 0) {
+        fn_8000B9A4(child, cb);
+    }
 }
 
-asm void fn_8000B9A4(...) {
+asm void fn_8000B9A4(void *, void *) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -1148,60 +1038,15 @@ asm void fn_8000BD98(...) {
     blr
 }
 
-asm void fn_8000BE54(...) {
-    nofralloc
-    lis r4, lbl_802A66D8@ha
-    li r0, 0x20
-    addi r4, r4, lbl_802A66D8@l
-    li r6, 0x0
-    mr r5, r4
-    li r4, 0x0
-    mtctr r0
-    L0be70:
-    lwz r0, 0x0(r5)
-    cmplw r0, r3
-    bne L0be80
-    stw r4, 0x10(r5)
-    L0be80:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0be90
-    stw r4, 0x10(r5)
-    L0be90:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0bea0
-    stw r4, 0x10(r5)
-    L0bea0:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0beb0
-    stw r4, 0x10(r5)
-    L0beb0:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0bec0
-    stw r4, 0x10(r5)
-    L0bec0:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0bed0
-    stw r4, 0x10(r5)
-    L0bed0:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0bee0
-    stw r4, 0x10(r5)
-    L0bee0:
-    lwzu r0, 0x70(r5)
-    cmplw r0, r3
-    bne L0bef0
-    stw r4, 0x10(r5)
-    L0bef0:
-    addi r6, r6, 0x7
-    addi r5, r5, 0x70
-    bdnz L0be70
-    blr
+void fn_8000BE54(void *arg0) {
+    unsigned char *entry = lbl_802A66D8;
+    int i;
+
+    for (i = 0; i < 0x100; i++, entry += 0x70) {
+        if (*(void **)entry == arg0) {
+            *(void **)(entry + 0x10) = 0;
+        }
+    }
 }
 
 asm void DestroyProcInstances(void *) {
@@ -1237,75 +1082,24 @@ asm void DestroyProcInstances(void *) {
     blr
 }
 
-asm void fn_8000BF6C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r5, lbl_802A66D8@ha
-    stw r0, 0x24(r1)
-    addi r0, r5, lbl_802A66D8@l
-    stw r31, 0x1c(r1)
-    mr r31, r0
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    L0bfa0:
-    lwz r0, 0x0(r31)
-    cmplw r0, r28
-    bne L0bfbc
-    mr r12, r29
-    mr r3, r31
-    mtctr r12
-    bctrl
-    L0bfbc:
-    addi r30, r30, 0x1
-    addi r31, r31, 0x70
-    cmpwi r30, 0x100
-    blt L0bfa0
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8000BF6C(void *arg0, void (*cb)(void *)) {
+    unsigned char *entry = lbl_802A66D8;
+    int i;
+
+    for (i = 0; i < 0x100; i++, entry += 0x70) {
+        if (*(void **)entry == arg0) {
+            cb(entry);
+        }
+    }
 }
 
-asm void fn_8000BFEC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, lbl_802A66D8@ha
-    stw r0, 0x24(r1)
-    addi r0, r4, lbl_802A66D8@l
-    stw r31, 0x1c(r1)
-    mr r31, r0
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r3
-    L0c018:
-    lwz r0, 0x0(r31)
-    cmplwi r0, 0x0
-    beq L0c034
-    mr r12, r29
-    mr r3, r31
-    mtctr r12
-    bctrl
-    L0c034:
-    addi r30, r30, 0x1
-    addi r31, r31, 0x70
-    cmpwi r30, 0x100
-    blt L0c018
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8000BFEC(void (*cb)(void *)) {
+    unsigned char *entry = lbl_802A66D8;
+    int i;
+
+    for (i = 0; i < 0x100; i++, entry += 0x70) {
+        if (*(void **)entry != 0) {
+            cb(entry);
+        }
+    }
 }
