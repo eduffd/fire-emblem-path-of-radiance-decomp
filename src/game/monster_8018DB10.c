@@ -45,7 +45,7 @@ extern void fn_8001ED58(...);
 extern void GetItemSlot(...);
 extern void fn_80059208(void (*)(void *), void *);
 extern int fn_8005C6A0(char *);
-extern void fn_8005C7E8(...);
+extern void fn_8005C7E8(void *);
 extern void fn_8005C84C(...);
 extern void fn_8005C8B4(...);
 extern void fn_8005F494(...);
@@ -55,7 +55,7 @@ extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
 extern void fn_800609DC(...);
 extern void fn_8006140C(...);
-extern void fn_800616A0(...);
+extern void fn_800616A0(void *);
 extern void fn_80061870(...);
 extern void fn_80069F04(...);
 extern void GetEntryByIndex(...);
@@ -2956,49 +2956,21 @@ L801907FC:
     addi r1, r1, 0xa0
     blr
 }
-asm void fn_80190818(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L80190898
-    lis r3, lbl_80296228@ha
-    addi r0, r3, lbl_80296228@l
-    stw r0, 0x0(r30)
-    lwz r3, 0x40(r30)
-    cmplwi r3, 0x0
-    beq L80190854
-    bl fn_800616A0
-L80190854:
-    lwz r3, 0x54(r30)
-    cmplwi r3, 0x0
-    beq L80190864
-    bl fn_8005C7E8
-L80190864:
-    cmplwi r30, 0x0
-    beq L80190888
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r30)
-    beq L80190888
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r30)
-L80190888:
-    extsh. r0, r31
-    ble L80190898
-    mr r3, r30
-    bl OperatorDelete
-L80190898:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80190818(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)p = lbl_80296228;
+        if (*(void **)((char *)p + 0x40))
+            fn_800616A0(*(void **)((char *)p + 0x40));
+        if (*(void **)((char *)p + 0x54))
+            fn_8005C7E8(*(void **)((char *)p + 0x54));
+        if (p) {
+            *(void **)p = lbl_80292230;
+            if (p)
+                *(void **)p = lbl_8028FDB0;
+        }
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }

@@ -15,7 +15,7 @@ extern void BuildMenuItems(...);
 extern void fn_80037E00(...);
 extern void fn_8003BE50(void *);
 extern void fn_8003C15C(...);
-extern void fn_80091D74(...);
+extern int fn_80091D74(void *);
 extern void fn_800951D0(...);
 extern void HasSkill(...);
 extern void fn_80138808(void *, void *);
@@ -38,7 +38,7 @@ extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
 extern void fn_8016FDA4(...);
-extern void fn_80183BE4(...);
+extern void fn_80183BE4(void *, void *);
 extern void fn_80184C7C(void *, int, int, int);
 extern void fn_80190C24(...);
 extern void fn_80190D9C(...);
@@ -75,94 +75,50 @@ void fn_8016EC74(void *arg0) {
     }
 }
 
-asm void fn_8016ECDC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    lwzu r30, BMapMenuState@l(r3)
-    cmplwi r30, 0x0
-    lwz r31, 0x4(r3)
-    beq L6ed28
-    lwz r0, 0x1a0(r30)
-    rlwinm. r0, r0, 0, 8, 8
-    beq L6ed28
-    mr r3, r30
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    bne L6ed28
-    mr r3, r30
-    bl fn_8003BE50
-    L6ed28:
-    cmplwi r31, 0x0
-    beq L6ed54
-    lwz r0, 0x1a0(r31)
-    rlwinm. r0, r0, 0, 8, 8
-    beq L6ed54
-    mr r3, r31
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    bne L6ed54
-    mr r3, r31
-    bl fn_8003BE50
-    L6ed54:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016ECDC(void) {
+    typedef struct {
+        void *unk0;
+        void *unk4;
+    } MenuState;
+    MenuState *state = (MenuState *)BMapMenuState;
+    void *q;
+    void *p;
+    p = state->unk0;
+    q = state->unk4;
+
+    if (p != 0 && (*(unsigned int *)((char *)p + 0x1a0) & 0x800000)) {
+        if ((fn_80091D74(p) & 0xff) == 0) {
+            fn_8003BE50(p);
+        }
+    }
+    if (q != 0 && (*(unsigned int *)((char *)q + 0x1a0) & 0x800000)) {
+        if ((fn_80091D74(q) & 0xff) == 0) {
+            fn_8003BE50(q);
+        }
+    }
 }
 
-asm void fn_8016ED6C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    addi r3, r4, BMapMenuState@l
-    lwz r30, 0x0(r3)
-    lwz r31, 0x4(r3)
-    cmplwi r30, 0x0
-    beq L6edc8
-    lwz r0, 0x1a0(r30)
-    rlwinm. r0, r0, 0, 8, 8
-    beq L6edc8
-    mr r3, r30
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    bne L6edc8
-    mr r3, r30
-    mr r4, r29
-    bl fn_80183BE4
-    L6edc8:
-    cmplwi r31, 0x0
-    beq L6edf8
-    lwz r0, 0x1a0(r31)
-    rlwinm. r0, r0, 0, 8, 8
-    beq L6edf8
-    mr r3, r31
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    bne L6edf8
-    mr r3, r31
-    mr r4, r29
-    bl fn_80183BE4
-    L6edf8:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8016ED6C(void *arg) {
+    typedef struct {
+        void *unk0;
+        void *unk4;
+    } MenuState;
+    MenuState *state = (MenuState *)BMapMenuState;
+    void *q;
+    void *p;
+    p = state->unk0;
+    q = state->unk4;
+
+    if (p != 0 && (*(unsigned int *)((char *)p + 0x1a0) & 0x800000)) {
+        if ((fn_80091D74(p) & 0xff) == 0) {
+            fn_80183BE4(p, arg);
+        }
+    }
+    if (q != 0 && (*(unsigned int *)((char *)q + 0x1a0) & 0x800000)) {
+        if ((fn_80091D74(q) & 0xff) == 0) {
+            fn_80183BE4(q, arg);
+        }
+    }
 }
 
 void fn_8016EE14(void *arg0) {

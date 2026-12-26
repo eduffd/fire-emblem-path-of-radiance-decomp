@@ -424,35 +424,21 @@ asm void fn_8000B39C(...) {
     blr
 }
 
-asm void fn_8000B418(...) {
-    nofralloc
-    lwz r4, 0x4(r3)
-    lwz r5, 0x0(r3)
-    lwz r0, 0x0(r4)
-    extrwi r4, r0, 8, 8
-    b L0b460
-    L0b42c:
-    clrlwi r0, r6, 20
-    cmplwi r0, 0x1
-    bne L0b458
-    srwi r0, r6, 16
-    extsh r0, r0
-    cmpw r0, r4
-    bne L0b458
-    stw r5, 0x4(r3)
-    li r0, 0x0
-    stw r0, 0x10(r3)
-    b L0b46c
-    L0b458:
-    rlwinm r0, r6, 22, 26, 29
-    add r5, r5, r0
-    L0b460:
-    lwz r6, 0x0(r5)
-    cmplwi r6, 0x0
-    bne L0b42c
-    L0b46c:
-    li r3, 0x1
-    blr
+int fn_8000B418(void *p) {
+    char *q = *(char **)((char *)p + 4);
+    char *node = *(char **)p;
+    int tag = (*(unsigned int *)q >> 16) & 0xFF;
+    unsigned int v;
+
+    while ((v = *(unsigned int *)node) != 0) {
+        if ((v & 0xFFF) == 1 && (short)(v >> 16) == tag) {
+            *(char **)((char *)p + 4) = node;
+            *(unsigned int *)((char *)p + 0x10) = 0;
+            break;
+        }
+        node += ((v >> 12) & 0xF) << 2;
+    }
+    return 1;
 }
 
 int fn_8000B474(void *p) {
@@ -1049,37 +1035,15 @@ void fn_8000BE54(void *arg0) {
     }
 }
 
-asm void DestroyProcInstances(void *) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, lbl_802A66D8@ha
-    stw r0, 0x24(r1)
-    addi r0, r4, lbl_802A66D8@l
-    stw r31, 0x1c(r1)
-    mr r31, r0
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r3
-    L0bf2c:
-    lwz r0, 0x0(r31)
-    cmplw r0, r29
-    bne L0bf40
-    mr r3, r31
-    bl DestroyProcInstance
-    L0bf40:
-    addi r30, r30, 0x1
-    addi r31, r31, 0x70
-    cmpwi r30, 0x100
-    blt L0bf2c
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void DestroyProcInstances(void *arg0) {
+    unsigned char *entry = lbl_802A66D8;
+    int i;
+
+    for (i = 0; i < 0x100; i++, entry += 0x70) {
+        if (*(void **)entry == arg0) {
+            DestroyProcInstance(entry);
+        }
+    }
 }
 
 void fn_8000BF6C(void *arg0, void (*cb)(void *)) {
