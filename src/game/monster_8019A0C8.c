@@ -13,7 +13,7 @@ extern void fn_80046F14(...);
 extern void fn_80049520(...);
 extern void fn_800498A4(void *, int, int);
 extern void fn_80049D30(...);
-extern void fn_8004FC70(...);
+extern void fn_8004FC70(void *, int);
 extern void fn_80052CA8(...);
 extern void fn_8005306C(...);
 extern void fn_80053658(...);
@@ -1591,95 +1591,34 @@ void fn_8019B6B4(void *arg0, void *arg1) {
     fn_8019D51C(p, arg1, lbl_8027AA38 + 0x166);
 }
 
-asm void fn_8019B704(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80296D5C@ha
-    stw r0, 0x14(r1)
-    mr r0, r3
-    addi r3, r5, lbl_80296D5C@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    mr r4, r0
-    bl CreateProcChild
-    lis r4, lbl_8027AA38@ha
-    mr r31, r3
-    addi r5, r4, lbl_8027AA38@l
-    mr r4, r30
-    addi r5, r5, 0x17a
-    bl fn_8019D51C
-    li r30, 0x0
-    stb r30, 0x5c(r31)
-    lwz r3, 0x34(r31)
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L9b764
-    lwz r30, 0x280(r3)
-    L9b764:
-    cmplwi r30, 0x0
-    beq L9b784
-    mr r3, r30
-    li r4, 0x8
-    bl fn_8004FC70
-    mr r3, r30
-    li r4, 0x9
-    bl fn_8004FC70
-    L9b784:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8019B704(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_80296D5C, arg0);
+    void *v;
+    void *q;
+
+    fn_8019D51C(p, arg1, lbl_8027AA38 + 0x17a);
+    *(unsigned char *)((char *)p + 0x5c) = 0;
+    v = *(void **)*(void **)((char *)p + 0x34);
+    q = v ? *(void **)((char *)v + 0x280) : 0;
+    if (q != 0) {
+        fn_8004FC70(q, 8);
+        fn_8004FC70(q, 9);
+    }
 }
 
-asm void fn_8019B79C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80296D5C@ha
-    stw r0, 0x14(r1)
-    mr r0, r3
-    addi r3, r5, lbl_80296D5C@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    mr r4, r0
-    bl CreateProcChild
-    lis r4, lbl_8027AA38@ha
-    mr r31, r3
-    addi r5, r4, lbl_8027AA38@l
-    mr r4, r30
-    addi r5, r5, 0x185
-    bl fn_8019D51C
-    li r0, 0x1
-    stb r0, 0x5c(r31)
-    lwz r3, 0x34(r31)
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L9b800
-    lwz r31, 0x280(r3)
-    b L9b804
-    L9b800:
-    li r31, 0x0
-    L9b804:
-    cmplwi r31, 0x0
-    beq L9b824
-    mr r3, r31
-    li r4, 0x8
-    bl fn_8004FC70
-    mr r3, r31
-    li r4, 0x9
-    bl fn_8004FC70
-    L9b824:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8019B79C(void *arg0, void *arg1) {
+    void *p = CreateProcChild(lbl_80296D5C, arg0);
+    void *v;
+    void *q;
+
+    fn_8019D51C(p, arg1, lbl_8027AA38 + 0x185);
+    *(unsigned char *)((char *)p + 0x5c) = 1;
+    v = *(void **)*(void **)((char *)p + 0x34);
+    q = v ? *(void **)((char *)v + 0x280) : 0;
+    if (q != 0) {
+        fn_8004FC70(q, 8);
+        fn_8004FC70(q, 9);
+    }
 }
 
 void fn_8019B83C(void *arg0, void *arg1) {

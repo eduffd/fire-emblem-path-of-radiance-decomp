@@ -18,17 +18,17 @@ extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void GetScaledFontHeight(...);
 extern void fn_80019E04(...);
-extern void fn_8001BFB8(...);
-extern void fn_8001BFFC(...);
-extern void fn_8001C040(...);
-extern void fn_8001C084(...);
-extern void fn_8001C4FC(...);
+extern signed char fn_8001BFB8(unsigned char*);
+extern signed char fn_8001BFFC(unsigned char*);
+extern signed char fn_8001C040(unsigned char*);
+extern signed char fn_8001C084(unsigned char*);
+extern void fn_8001C4FC(void*, void*);
 extern void fn_8001D37C(...);
 extern void fn_8001D3FC(...);
 extern void fn_8001D47C(...);
 extern void fn_8001D500(...);
 extern void fn_8005AC24(...);
-extern void fn_8008AB7C(...);
+extern void fn_8008AB7C(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
 extern void fn_8008BF68(...);
 extern void fn_80134E48(...);
 extern void fn_8013F748(...);
@@ -1266,29 +1266,8 @@ asm void fn_80133C74(...) {
     blr
 }
 
-asm void fn_80133E50(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    extsh r9, r6
-    extsh r6, r5
-    stw r0, 0x14(r1)
-    extsh r0, r7
-    srawi r3, r9, 1
-    extsh r4, r4
-    mr r5, r9
-    mr r9, r8
-    srawi r0, r0, 1
-    add r3, r4, r3
-    add r4, r6, r0
-    li r6, 0x18
-    li r7, 0x19
-    li r8, 0x4c
-    bl fn_8008AB7C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80133E50(int arg0, short arg1, short arg2, short arg3, short arg4, int arg5) {
+    fn_8008AB7C(arg1 + (arg3 >> 1), arg2 + (arg4 >> 1), arg3, 0x18, 0x19, 0x4C, arg5);
 }
 
 asm void fn_80133EA4(...) {
@@ -1364,52 +1343,24 @@ int fn_80133FA4(void* arg0) {
     return ((int*)lbl_80291744)[*(short*)((char*)arg0 + 0x3e)];
 }
 
-asm void fn_80133FBC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r30, 0x60
-    bl fn_8001C4FC
-    li r0, 0x0
-    mr r3, r31
-    stb r0, 0x54(r30)
-    stb r0, 0x53(r30)
-    stb r0, 0x52(r30)
-    stb r0, 0x51(r30)
-    bl fn_8001C084
-    stb r3, 0x51(r30)
-    mr r3, r31
-    bl fn_8001C040
-    stb r3, 0x52(r30)
-    mr r3, r31
-    bl fn_8001BFFC
-    stb r3, 0x53(r30)
-    mr r3, r31
-    bl fn_8001BFB8
-    stb r3, 0x54(r30)
-    li r5, 0x5
-    li r4, -0x5
-    li r3, 0x3
-    stb r5, 0x55(r30)
-    li r0, -0x3
-    stb r4, 0x59(r30)
-    stb r5, 0x56(r30)
-    stb r4, 0x5a(r30)
-    stb r3, 0x57(r30)
-    stb r0, 0x5b(r30)
-    stb r5, 0x58(r30)
-    stb r4, 0x5c(r30)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80133FBC(signed char* arg0, unsigned char* arg1) {
+    fn_8001C4FC(arg0 + 0x60, arg1);
+    arg0[0x54] = 0;
+    arg0[0x53] = 0;
+    arg0[0x52] = 0;
+    arg0[0x51] = 0;
+    arg0[0x51] = fn_8001C084(arg1);
+    arg0[0x52] = fn_8001C040(arg1);
+    arg0[0x53] = fn_8001BFFC(arg1);
+    arg0[0x54] = fn_8001BFB8(arg1);
+    arg0[0x55] = 5;
+    arg0[0x59] = -5;
+    arg0[0x56] = 5;
+    arg0[0x5a] = -5;
+    arg0[0x57] = 3;
+    arg0[0x5b] = -3;
+    arg0[0x58] = 5;
+    arg0[0x5c] = -5;
 }
 
 asm void fn_8013406C(...) {
@@ -1607,68 +1558,38 @@ asm void fn_80134280(...) {
     blr
 }
 
-asm void fn_8013432C(...) {
-    nofralloc
-    lwz r0, 0x4c(r3)
-    li r4, 0x0
-    lwz r3, 0x50(r3)
-    mulli r0, r0, 0x48
-    add r3, r3, r0
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    beq L34350
-    li r4, 0x1
-    L34350:
-    lwz r0, 0x8(r3)
-    cmplwi r0, 0x0
-    beq L34364
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L34364:
-    lwz r0, 0x10(r3)
-    cmplwi r0, 0x0
-    beq L34378
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L34378:
-    lwz r0, 0x18(r3)
-    cmplwi r0, 0x0
-    beq L3438c
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L3438c:
-    lwz r0, 0x20(r3)
-    cmplwi r0, 0x0
-    beq L343a0
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L343a0:
-    lwz r0, 0x28(r3)
-    cmplwi r0, 0x0
-    beq L343b4
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L343b4:
-    lwz r0, 0x30(r3)
-    cmplwi r0, 0x0
-    beq L343c8
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L343c8:
-    lwz r0, 0x38(r3)
-    cmplwi r0, 0x0
-    beq L343dc
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L343dc:
-    lwz r0, 0x40(r3)
-    cmplwi r0, 0x0
-    beq L343f0
-    addi r0, r4, 0x1
-    extsh r4, r0
-    L343f0:
-    mr r3, r4
-    blr
+short fn_8013432C(unsigned char* arg0) {
+    unsigned int* p = (unsigned int*)((char*)*(void**)(arg0 + 0x50) + *(int*)(arg0 + 0x4c) * 0x48);
+    short count = 0;
+
+    if (p[0] != 0) {
+        count = 1;
+    }
+    if (p[2] != 0) {
+        count++;
+    }
+    if (p[4] != 0) {
+        count++;
+    }
+    if (p[6] != 0) {
+        count++;
+    }
+    if (p[8] != 0) {
+        count++;
+    }
+    if (p[10] != 0) {
+        count++;
+    }
+    if (p[12] != 0) {
+        count++;
+    }
+    if (p[14] != 0) {
+        count++;
+    }
+    if (p[16] != 0) {
+        count++;
+    }
+    return count;
 }
 
 asm void fn_801343F8(...) {
