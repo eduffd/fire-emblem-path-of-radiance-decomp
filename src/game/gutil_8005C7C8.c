@@ -1,7 +1,7 @@
 
 extern void fn_800056CC(...);
-extern void OSGetTime(...);
-extern void __div2i(...);
+extern long long OSGetTime(void);
+extern long long __div2i(long long, long long);
 extern void OSYieldThread(...);
 extern void fn_8003FED8(...);
 extern void HeapFree(...);
@@ -2187,22 +2187,8 @@ asm void fn_8005E12C(...) {
     blr
 }
 
-asm void fn_8005E55C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl OSGetTime
-    lis r6, 0x8000
-    li r5, 0x0
-    lwz r0, 0xf8(r6)
-    srwi r6, r0, 2
-    bl __div2i
-    lwz r0, 0x14(r1)
-    mr r3, r4
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8005E55C(void) {
+    return OSGetTime() / (*(unsigned int *)0x800000F8 / 4);
 }
 
 asm void fn_8005E594(...) {
