@@ -1,38 +1,25 @@
 
-extern void FindProcInstance(...);
-extern void CreateProcInstance(...);
-extern void GetEventProcInstance(...);
+extern void* FindProcInstance(void*);
+extern void* fn_80127C48(void);
+extern int GetEventProcInstance(void);
+extern void* CreateProcInstance(void*, int);
 extern void fn_800C1060(...);
-extern void fn_80127C48(...);
 extern unsigned char lbl_80296FA8[];
 extern char lbl_80367289;
 
-asm void fn_801A251C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80296FA8@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80296FA8@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq LA2540
-    b LA2560
-    LA2540:
-    bl fn_80127C48
-    cmplwi r3, 0x0
-    bne LA2550
-    bl GetEventProcInstance
-    LA2550:
-    lis r5, lbl_80296FA8@ha
-    mr r4, r3
-    addi r3, r5, lbl_80296FA8@l
-    bl CreateProcInstance
-    LA2560:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+static inline unsigned char* initp(void) {
+    unsigned int q = (unsigned int)fn_80127C48();
+
+    if (q == 0) {
+        q = GetEventProcInstance();
+    }
+    return CreateProcInstance(lbl_80296FA8, (int)q);
+}
+
+void* fn_801A251C(void) {
+    unsigned char* p = FindProcInstance(lbl_80296FA8);
+    p = p != 0 ? p : initp();
+    return p;
 }
 
 asm void fn_801A2570(...) {
