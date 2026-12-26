@@ -23,7 +23,7 @@ extern void DestroyString(...);
 extern void fn_80104970(...);
 extern void fn_801057BC(...);
 extern void fn_8010586C(...);
-extern void HasSkill(...);
+extern unsigned char HasSkill(void *, unsigned char);
 extern void fn_8013692C(...);
 extern void fn_80136AC4(...);
 extern void fn_80136F2C(...);
@@ -478,37 +478,15 @@ asm void fn_801354E8(...) {
     blr
 }
 
-asm void fn_80135664(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r3
-    stw r0, 0x14(r1)
-    lwz r12, 0x74(r3)
-    cmplwi r12, 0x0
-    beq L356a4
-    mr r3, r4
-    lwz r4, 0x78(r5)
-    mtctr r12
-    bctrl
-    clrlwi r3, r3, 24
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    b L356c0
-    L356a4:
-    lwz r3, 0xcc(r5)
-    lbz r4, 0x18(r4)
-    addi r3, r3, 0x1bc
-    bl HasSkill
-    clrlwi r0, r3, 24
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    L356c0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80135664(void *arg0, void *arg1) {
+    char *p = (char *)arg0;
+    unsigned char (*method)(void *, void *);
+
+    if (*(void **)(p + 0x74) != 0) {
+        method = *(unsigned char (**)(void *, void *))(p + 0x74);
+        return method(arg1, *(void **)(p + 0x78)) != 0;
+    }
+    return HasSkill((char *)*(void **)(p + 0xcc) + 0x1bc, *(unsigned char *)((char *)arg1 + 0x18)) == 0;
 }
 
 asm void fn_801356D0(...) {

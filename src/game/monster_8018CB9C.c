@@ -2,7 +2,7 @@ extern void OSGetTick(...);
 extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, void *);
 extern void FindNamedData(...);
 extern void *fn_80018ADC(void);
 extern void fn_80022DAC(...);
@@ -305,47 +305,19 @@ asm void fn_8018CF48(...) {
     blr
 }
 
-asm void fn_8018CFA4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stmw r27, 0xc(r1)
-    mr r27, r3
-    mr r28, r4
-    mr r29, r5
-    mr r30, r6
-    mr r31, r7
-    bl fn_80018ADC
-    cmplwi r3, 0x0
-    beq L8d020
-    clrlwi. r0, r30, 24
-    bne L8cff0
-    lis r3, lbl_80296018@ha
-    addi r3, r3, lbl_80296018@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne L8d020
-    L8cff0:
-    lis r3, lbl_80296018@ha
-    mr r4, r31
-    addi r3, r3, lbl_80296018@l
-    bl CreateProcInstance
-    cmpwi r28, 0x0
-    li r0, 0x1
-    beq L8d010
-    mr r0, r28
-    L8d010:
-    stw r0, 0x38(r3)
-    stw r27, 0x34(r3)
-    stw r27, 0x40(r3)
-    stw r29, 0x3c(r3)
-    L8d020:
-    lmw r27, 0xc(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8018CFA4(int arg0, int arg1, int arg2, int arg3, void *arg4) {
+    void *instance;
+    if (fn_80018ADC() == 0) {
+        return;
+    }
+    if ((arg3 & 0xff) == 0 && FindProcInstance(lbl_80296018) != 0) {
+        return;
+    }
+    instance = CreateProcInstance(lbl_80296018, arg4);
+    *(int *)((char *)instance + 0x38) = arg1 != 0 ? arg1 : 1;
+    *(int *)((char *)instance + 0x34) = arg0;
+    *(int *)((char *)instance + 0x40) = arg0;
+    *(int *)((char *)instance + 0x3c) = arg2;
 }
 
 asm void fn_8018D034(...) {

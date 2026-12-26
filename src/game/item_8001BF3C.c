@@ -10,8 +10,8 @@ extern void fn_800C30DC(...);
 extern void fn_800C3220(...);
 extern void fn_800C3260(...);
 extern void OperatorDelete(...);
-extern void fn_8017A574(...);
-extern void fn_8017A5C4(...);
+extern void fn_8017A574(void *, unsigned int);
+extern void fn_8017A5C4(void *, int);
 extern void fn_8017A9B0(...);
 extern void strcat(...);
 extern void strcmp(...);
@@ -176,36 +176,14 @@ asm void fn_8001C15C(...) {
     blr
 }
 
-asm void fn_8001C21C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    bne L1C254
-    mr r3, r31
-    li r4, 0x0
-    bl fn_8017A574
-    b L1C26C
-    L1C254:
-    lhz r4, 0xe(r3)
-    mr r3, r31
-    bl fn_8017A5C4
-    lhz r4, 0x4(r30)
-    mr r3, r31
-    bl fn_8017A5C4
-    L1C26C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8001C21C(void *arg0, void *arg1) {
+    void *p = *(void **)arg0;
+    if (p == 0) {
+        fn_8017A574(arg1, 0);
+        return;
+    }
+    fn_8017A5C4(arg1, *(unsigned short *)((char *)p + 0xe));
+    fn_8017A5C4(arg1, *(unsigned short *)((char *)arg0 + 4));
 }
 
 asm void fn_8001C284(...) {

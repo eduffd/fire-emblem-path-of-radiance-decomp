@@ -2,19 +2,36 @@
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ResolveMessageText(...);
+extern char* ResolveMessageText(void*);
 extern void DrawText(...);
 extern void GetScaledFontHeight(...);
-extern void fn_800A8A88(...);
-extern void fn_800BE728(...);
+extern void* fn_800A8A88(void*);
+extern void* fn_800BE728(int);
 extern void fn_800BE798(...);
-extern void fn_800BE890(...);
+extern int fn_800BE890(int);
 extern void fn_8013F748(...);
 extern void fn_80152B4C(...);
 extern void fn_8015BAA8(...);
 extern void fn_80161AA8(...);
 
 extern float lbl_8036B5E0;
+
+typedef struct ListNode {
+    struct ListNode* prev;
+    struct ListNode* next;
+    int value;
+    unsigned char pad[4];
+    void* text;
+} ListNode;
+
+typedef struct {
+    unsigned char pad0[0x4e];
+    short index;
+    unsigned char pad1[0x1c];
+    void* owner;
+    unsigned char pad2[4];
+    ListNode* list;
+} LookupOwner;
 
 asm void fn_801D283C(...) {
     nofralloc
@@ -153,124 +170,82 @@ L_801D2944:
     blr
 }
 
-asm void fn_801D2A38(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, 0x6c(r3)
-    cmplwi r0, 0x0
-    bne L_801D2A58
-    li r3, 0x0
-    b L_801D2A9C
-L_801D2A58:
-    lha r0, 0x4e(r3)
-    lwz r4, 0x74(r3)
-    extsh. r3, r0
-    blt L_801D2A8C
-    b L_801D2A74
-L_801D2A6C:
-    lwz r4, 0x4(r4)
-    subi r3, r3, 0x1
-L_801D2A74:
-    extsh. r0, r3
-    bgt L_801D2A6C
-    b L_801D2A94
-    b L_801D2A8C
-L_801D2A84:
-    lwz r4, 0x0(r4)
-    addi r3, r3, 0x1
-L_801D2A8C:
-    extsh. r0, r3
-    blt L_801D2A84
-L_801D2A94:
-    lwz r3, 0x8(r4)
-    bl fn_800BE890
-L_801D2A9C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801D2A38(LookupOwner* arg) {
+    int raw;
+    short index;
+    ListNode* node;
+
+    if (arg->owner == 0) {
+        return 0;
+    }
+    raw = *(short*)((char*)arg + 0x4e);
+    index = (short)raw;
+    node = *(ListNode**)((char*)arg + 0x74);
+    if (index >= 0) {
+        while (index > 0) {
+            node = node->next;
+            index--;
+        }
+    } else {
+        while (index < 0) {
+            node = node->prev;
+            index++;
+        }
+    }
+    return fn_800BE890(node->value);
 }
 
-asm void fn_801D2AAC(...) {
-    nofralloc
-    lwz r0, 0x6c(r3)
-    cmplwi r0, 0x0
-    bne L_801D2AC0
-    li r3, 0x0
-    blr
-L_801D2AC0:
-    lha r0, 0x4e(r3)
-    lwz r4, 0x74(r3)
-    extsh. r3, r0
-    blt L_801D2AF4
-    b L_801D2ADC
-L_801D2AD4:
-    lwz r4, 0x4(r4)
-    subi r3, r3, 0x1
-L_801D2ADC:
-    extsh. r0, r3
-    bgt L_801D2AD4
-    b L_801D2AFC
-    b L_801D2AF4
-L_801D2AEC:
-    lwz r4, 0x0(r4)
-    addi r3, r3, 0x1
-L_801D2AF4:
-    extsh. r0, r3
-    blt L_801D2AEC
-L_801D2AFC:
-    lwz r3, 0x8(r4)
-    blr
+int fn_801D2AAC(LookupOwner* arg) {
+    int raw;
+    short index;
+    ListNode* node;
+
+    if (arg->owner == 0) {
+        return 0;
+    }
+    raw = *(short*)((char*)arg + 0x4e);
+    index = (short)raw;
+    node = *(ListNode**)((char*)arg + 0x74);
+    if (index >= 0) {
+        while (index > 0) {
+            node = node->next;
+            index--;
+        }
+    } else {
+        while (index < 0) {
+            node = node->prev;
+            index++;
+        }
+    }
+    return node->value;
 }
 
-asm void fn_801D2B04(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, 0x6c(r3)
-    cmplwi r0, 0x0
-    bne L_801D2B24
-    li r3, 0x0
-    b L_801D2B84
-L_801D2B24:
-    lha r0, 0x4e(r3)
-    lwz r4, 0x74(r3)
-    extsh. r3, r0
-    blt L_801D2B58
-    b L_801D2B40
-L_801D2B38:
-    lwz r4, 0x4(r4)
-    subi r3, r3, 0x1
-L_801D2B40:
-    extsh. r0, r3
-    bgt L_801D2B38
-    b L_801D2B60
-    b L_801D2B58
-L_801D2B50:
-    lwz r4, 0x0(r4)
-    addi r3, r3, 0x1
-L_801D2B58:
-    extsh. r0, r3
-    blt L_801D2B50
-L_801D2B60:
-    lwz r3, 0x10(r4)
-    cmplwi r3, 0x0
-    beq L_801D2B78
-    lwz r3, 0x188(r3)
-    bl fn_800A8A88
-    b L_801D2B84
-L_801D2B78:
-    lwz r3, 0x8(r4)
-    bl fn_800BE728
-    bl ResolveMessageText
-L_801D2B84:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char* fn_801D2B04(LookupOwner* arg) {
+    int raw;
+    short index;
+    ListNode* node;
+
+    if (arg->owner == 0) {
+        return 0;
+    }
+    raw = *(short*)((char*)arg + 0x4e);
+    index = (short)raw;
+    node = *(ListNode**)((char*)arg + 0x74);
+    if (index >= 0) {
+        while (index > 0) {
+            node = node->next;
+            index--;
+        }
+    } else {
+        while (index < 0) {
+            node = node->prev;
+            index++;
+        }
+    }
+    if (node->text != 0) {
+        return (char*)fn_800A8A88(*(void**)((char*)node->text + 0x188));
+    }
+    return ResolveMessageText(fn_800BE728(node->value));
 }
 
 asm void fn_801D2B94(...) {
