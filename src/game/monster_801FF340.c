@@ -22,8 +22,8 @@ extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80024B6C(...);
 extern void GXInitTexObjFromEntry(...);
-extern void OperatorDelete(...);
-extern void fn_8013CD7C(...);
+extern void OperatorDelete(void *);
+extern void fn_8013CD7C(void);
 extern void fn_8013CD90(...);
 extern void IsHelpProcActive(...);
 extern void fn_801673D0(...);
@@ -51,56 +51,31 @@ extern float lbl_8036BBB0;
 extern double lbl_8036BB70;
 extern double lbl_8036BB80;
 
-asm void fn_801FF340(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq LFF394
-    lis r3, lbl_8029B69C@ha
-    addi r0, r3, lbl_8029B69C@l
-    stw r0, 0x4(r31)
-    beq LFF384
-    lis r3, lbl_80291DA0@ha
-    addi r0, r3, lbl_80291DA0@l
-    stw r0, 0x4(r31)
-    beq LFF384
-    lis r3, lbl_802920E0@ha
-    addi r0, r3, lbl_802920E0@l
-    stw r0, 0x4(r31)
-    LFF384:
-    extsh. r0, r4
-    ble LFF394
-    mr r3, r31
-    bl OperatorDelete
-    LFF394:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct {
+    int f0;
+    void *f4;
+} Ff340;
+
+void *fn_801FF340(Ff340 *arg0, short arg1) {
+    if (arg0 != 0) {
+        arg0->f4 = (void *)lbl_8029B69C;
+        if (arg0 != 0) {
+            arg0->f4 = (void *)lbl_80291DA0;
+            if (arg0 != 0) {
+                arg0->f4 = (void *)lbl_802920E0;
+            }
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
-asm void fn_801FF3AC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8013CD7C
-    li r3, 0x258
-    li r0, 0x0
-    stw r3, 0x2c(r31)
-    stw r0, 0x28(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FF3AC(void *arg0) {
+    fn_8013CD7C();
+    *(int *)((char *)arg0 + 0x2c) = 0x258;
+    *(int *)((char *)arg0 + 0x28) = 0;
 }
 
 asm void fn_801FF3E8(...) {

@@ -4261,42 +4261,25 @@ asm void fn_80102DFC(...) {
     blr
 }
 
-asm void fn_80102EA8(...) {
-    nofralloc
-    lis r4, lbl_8032B3C0@ha
-    addi r4, r4, lbl_8032B3C0@l
-    lbz r0, 0x1(r4)
-    rlwinm. r0, r0, 0, 28, 28
-    bne L02ec4
-    li r3, 0x0
-    blr
-    L02ec4:
-    cmplwi r3, 0x0
-    beq L02ed8
-    lwz r3, 0x190(r3)
-    lbz r0, 0x8(r3)
-    b L02ee4
-    L02ed8:
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lbz r0, 0x11(r3)
-    L02ee4:
-    clrlwi r0, r0, 24
-    cmpwi r0, 0x3
-    beq L02f10
-    bge L02f00
-    cmpwi r0, 0x1
-    bge L02f08
-    b L02f10
-    L02f00:
-    cmpwi r0, 0x5
-    bge L02f10
-    L02f08:
-    li r3, 0x0
-    blr
-    L02f10:
-    li r3, 0x1
-    blr
+int fn_80102EA8(void *arg0) {
+    unsigned char v;
+
+    if ((lbl_8032B3C0[1] & 8) == 0) {
+        return 0;
+    }
+    if (arg0 != 0) {
+        v = *(unsigned char *)((char *)*(void **)((char *)arg0 + 0x190) + 8);
+    } else {
+        v = BMapState[0x11];
+    }
+    switch (v) {
+    case 1:
+    case 2:
+    case 4:
+        return 0;
+    default:
+        return 1;
+    }
 }
 
 asm void fn_80102F18(...) {

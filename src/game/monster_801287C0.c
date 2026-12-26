@@ -4,19 +4,19 @@ extern void DestroyProcInstances(...);
 extern void ProcClearCallback(...);
 extern void *CreateProcChild(void *, void *);
 extern void *CreateProcInstance(void *, int);
-extern void fn_80016180(...);
-extern void fn_80019E04(...);
+extern void fn_80016180(void);
+extern void *fn_80019E04(void *);
 extern void fn_8001FC40(...);
 extern void fn_80023068(...);
 extern void fn_80025624(...);
 extern void fn_8002F658(...);
 extern int fn_80040824(void);
 extern void *GetBMap(void);
-extern void fn_80044450(...);
+extern void fn_80044450(void *, int);
 extern void *fn_80046400(void *, void *, void *);
 extern void fn_80046F14(...);
 extern void fn_8004721C(...);
-extern void fn_80049174(...);
+extern void fn_80049174(void *, void *, int *, int);
 extern void fn_800498A4(...);
 extern void fn_80049B1C(void *, unsigned char);
 extern void fn_80049B78(void *, int);
@@ -935,29 +935,13 @@ asm void fn_8012923C(...) {
     blr
 }
 
-asm void fn_80129374(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802909F8@ha
-    stw r0, 0x14(r1)
-    addi r0, r3, lbl_802909F8@l
-    stw r31, 0xc(r1)
-    mr r31, r0
-    b L293a0
-    L29394:
-    bl fn_80019E04
-    stw r3, 0x4(r31)
-    addi r31, r31, 0xc
-    L293a0:
-    lwz r3, 0x0(r31)
-    cmplwi r3, 0x0
-    bne L29394
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129374(void) {
+    unsigned char *p = lbl_802909F8;
+
+    while (*(void **)p != 0) {
+        *(void **)(p + 4) = fn_80019E04(*(void **)p);
+        p += 0xc;
+    }
 }
 
 asm void fn_801293C0(...) {
@@ -1476,35 +1460,17 @@ asm void fn_80129B80(...) {
     blr
 }
 
-asm void fn_80129C44(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r3
-    li r6, 0x0
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r0, 0x54(r3)
-    b L29c7c
-    L29c64:
-    lwz r4, 0x30(r5)
-    addi r5, r5, 0x4
-    addi r6, r6, 0x1
-    lbz r0, 0x2(r4)
-    ori r0, r0, 0x2
-    stb r0, 0x2(r4)
-    L29c7c:
-    lwz r0, 0x50(r3)
-    cmpw r6, r0
-    blt L29c64
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129C44(void *arg0) {
+    int i;
+
+    *(int *)((char *)arg0 + 0x54) = 0;
+    for (i = 0; i < *(int *)((char *)arg0 + 0x50); i++) {
+        unsigned char *node =
+            *(unsigned char **)((char *)arg0 + 0x30 + i * 4);
+        node[2] |= 2;
+    }
+    fn_80044450(GetBMap(), 1);
+    fn_80016180();
 }
 
 asm void fn_80129CA8(...) {
@@ -1699,23 +1665,11 @@ asm void fn_80129CA8(...) {
     blr
 }
 
-asm void fn_80129F68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    li r6, 0xa
-    stw r0, 0x14(r1)
-    addi r5, r1, 0x8
-    lwz r0, lbl_8036A40C(r0)
-    stw r0, 0x8(r1)
-    lwz r3, 0x30(r3)
-    lwz r3, 0x0(r3)
-    bl fn_80049174
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80129F68(void *arg0) {
+    int arg = lbl_8036A40C;
+
+    fn_80049174(*(void **)(*(void **)((char *)arg0 + 0x30)), arg0, &arg,
+                0xa);
 }
 
 asm void fn_80129FA4(...) {
