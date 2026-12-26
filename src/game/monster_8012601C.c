@@ -56,9 +56,9 @@ extern void fn_801281E4(...);
 extern void fn_80128268(...);
 extern void fn_801282E8(...);
 extern void fn_8012835C(...);
-extern void fn_8014C718(...);
+extern void fn_8014C718(void*, void*);
 extern void fn_80199818(void *);
-extern void fn_8019DB28(...);
+extern void fn_8019DB28(void);
 extern void strcpy(...);
 extern void strncpy(...);
 
@@ -233,26 +233,10 @@ asm void fn_80126204(...) {
     blr
 }
 
-asm void fn_801262A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8019DB28
-    lis r3, lbl_80290480@ha
-    addi r3, r3, lbl_80290480@l
-    bl DestroyProcInstances
-    lis r3, BMapState@ha
-    mr r4, r31
-    addi r3, r3, BMapState@l
-    bl fn_8014C718
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801262A8(void *arg0) {
+    fn_8019DB28();
+    DestroyProcInstances(lbl_80290480);
+    fn_8014C718(BMapState, arg0);
 }
 
 asm void fn_801262F0(...) {

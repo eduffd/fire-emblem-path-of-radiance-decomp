@@ -2,9 +2,9 @@
 extern void FindNamedEntry(...);
 extern void fn_80019E24(...);
 extern signed char fn_800C2ACC(char *, int);
-extern void fn_800C2BA8(...);
-extern void fn_800C2C84(...);
-extern void fn_800C2D60(...);
+extern signed char fn_800C2BA8(char *, int);
+extern signed char fn_800C2C84(char *, int);
+extern signed char fn_800C2D60(char *, int);
 extern void fn_800C30CC(...);
 extern void fn_800C30DC(...);
 extern void fn_800C3220(...);
@@ -42,73 +42,37 @@ signed char fn_8001BFB8(unsigned char *arg0) {
     return result;
 }
 
-asm void fn_8001BFFC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x5(r3)
-    clrlwi. r4, r0, 26
-    bne L1C01C
-    li r0, 0x0
-    b L1C02C
-    L1C01C:
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2BA8
-    extsb r0, r3
-    L1C02C:
-    extsb r3, r0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+signed char fn_8001BFFC(unsigned char *arg0) {
+    int v = arg0[5] & 0x3f;
+    int result;
+    if (v == 0) {
+        result = 0;
+    } else {
+        result = fn_800C2BA8((char *)lbl_803206EC, v);
+    }
+    return result;
 }
 
-asm void fn_8001C040(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x5(r3)
-    clrlwi. r4, r0, 26
-    bne L1C060
-    li r0, 0x0
-    b L1C070
-    L1C060:
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2C84
-    extsb r0, r3
-    L1C070:
-    extsb r3, r0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+signed char fn_8001C040(unsigned char *arg0) {
+    int v = arg0[5] & 0x3f;
+    int result;
+    if (v == 0) {
+        result = 0;
+    } else {
+        result = fn_800C2C84((char *)lbl_803206EC, v);
+    }
+    return result;
 }
 
-asm void fn_8001C084(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x5(r3)
-    clrlwi. r4, r0, 26
-    bne L1C0A4
-    li r0, 0x0
-    b L1C0B4
-    L1C0A4:
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2D60
-    extsb r0, r3
-    L1C0B4:
-    extsb r3, r0
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+signed char fn_8001C084(unsigned char *arg0) {
+    int v = arg0[5] & 0x3f;
+    int result;
+    if (v == 0) {
+        result = 0;
+    } else {
+        result = fn_800C2D60((char *)lbl_803206EC, v);
+    }
+    return result;
 }
 
 asm void fn_8001C0C8(...) {

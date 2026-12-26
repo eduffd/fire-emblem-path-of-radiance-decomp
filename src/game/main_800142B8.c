@@ -55,7 +55,7 @@ extern void fn_8000C194(...);
 extern void fn_8000CC88(...);
 extern void fn_8000CD80(...);
 extern void fn_8000CF4C(...);
-extern void FindNamedEntry(...);
+extern void *FindNamedEntry(void *);
 extern void fn_8000D5C8(...);
 extern void fn_80010FF0(...);
 extern void fn_800142E4(void);
@@ -78,7 +78,7 @@ extern void fn_8006E748(...);
 extern void fn_80078DF8(...);
 extern void fn_800895B8(...);
 extern int fn_80089640(void);
-extern void fn_8008A290(...);
+extern void fn_8008A290(int arg0, int arg1);
 extern unsigned char fn_8008A59C(void);
 extern void fn_8009B738(...);
 extern void fn_8009B900(...);
@@ -100,7 +100,7 @@ extern void GXMetricRecordElapsedTicks(...);
 extern void GXMetricBeginSample(...);
 extern void fn_800B27BC(...);
 extern void fn_800B28DC(...);
-extern void fn_800C08AC(...);
+extern void fn_800C08AC(void *, void *);
 extern void fn_800C4B8C(void *);
 extern void fn_800C50FC(unsigned char *, unsigned int);
 extern void fn_8014702C(...);
@@ -179,36 +179,15 @@ int fn_8001434C(void *arg0) {
     return 1;
 }
 
-asm void fn_80014398(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x4(r3)
-    lwz r31, 0x4(r3)
-    addi r0, r3, 0x8
-    stw r0, 0x4(r30)
-    mr r3, r31
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    bne L143D8
-    li r3, 0x1
-    b L143E8
-    L143D8:
-    mr r3, r31
-    mr r4, r30
-    bl fn_800C08AC
-    li r3, 0x0
-    L143E8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80014398(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    void *entry = *(void **)(p + 4);
+    *(char **)((char *)arg0 + 4) = p + 8;
+    if (FindNamedEntry(entry) == 0) {
+        return 1;
+    }
+    fn_800C08AC(entry, arg0);
+    return 0;
 }
 
 asm void fn_80014400(...) {
@@ -304,27 +283,12 @@ int fn_80014594(void *arg0) {
     return 1;
 }
 
-asm void fn_800145E0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x4(r3)
-    lwz r0, 0x0(r3)
-    lwz r4, 0x4(r3)
-    extrwi r3, r0, 8, 8
-    bl fn_8008A290
-    lwz r4, 0x4(r31)
-    li r3, 0x1
-    addi r0, r4, 0x8
-    stw r0, 0x4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800145E0(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 4);
+    int value = (*(unsigned int *)p >> 16) & 0xff;
+    fn_8008A290(value, *(int *)(p + 4));
+    *(char **)((char *)arg0 + 4) += 8;
+    return 1;
 }
 
 asm void fn_8001462C(...) {

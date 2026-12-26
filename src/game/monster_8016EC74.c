@@ -2,7 +2,7 @@
 extern void fn_8000A3F8(...);
 extern void fn_8000A408(void *);
 extern void fn_8000A420(...);
-extern void fn_8000A430(...);
+extern void fn_8000A430(void *);
 extern void ProcJumpToLabel(void *, int);
 extern void ProcClearCallback(...);
 extern void fn_8000C5E0(...);
@@ -25,8 +25,8 @@ extern void fn_8013BE3C(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
 extern void fn_8013FED0(void *);
-extern void MoveWorkValueToEnd(...);
-extern void FindWorkValue(...);
+extern void MoveWorkValueToEnd(void *, void *);
+extern unsigned int FindWorkValue(void *, int, int);
 extern void StartSoundEffect(...);
 extern void fn_80164A48(...);
 extern void fn_80164BB0(...);
@@ -430,27 +430,9 @@ void fn_8016F194(void *arg0) {
     fn_801AE3F8(arg0);
 }
 
-asm void fn_8016F1D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x60(r3)
-    bl fn_8000A430
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F1D4(void *arg0) {
+    fn_8000A430(*(void **)((char *)arg0 + 0x60));
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
 asm void fn_8016F220(...) {
@@ -516,27 +498,9 @@ void fn_8016F2EC(void *arg0) {
     fn_80193DD8(arg0);
 }
 
-asm void fn_8016F32C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x60(r3)
-    bl fn_8000A430
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F32C(void *arg0) {
+    fn_8000A430(*(void **)((char *)arg0 + 0x60));
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
 asm void fn_8016F378(...) {
@@ -614,27 +578,9 @@ asm void fn_8016F404(...) {
     blr
 }
 
-asm void fn_8016F484(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x60(r3)
-    bl fn_8000A430
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F484(void *arg0) {
+    fn_8000A430(*(void **)((char *)arg0 + 0x60));
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
 asm void fn_8016F4D0(...) {

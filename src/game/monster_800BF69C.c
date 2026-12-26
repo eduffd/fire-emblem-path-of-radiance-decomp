@@ -17,19 +17,19 @@ extern void fn_80018AE4(...);
 extern void fn_80018AF4(...);
 extern void fn_80019E8C(...);
 extern void fn_8002846C(...);
-extern void fn_80089650(...);
-extern void fn_8008A290(...);
+extern void fn_80089650(int, int);
+extern void fn_8008A290(int, int);
 extern void fn_800A8704(...);
 extern void fn_800BA96C(...);
 extern void fn_800BA9BC(...);
-extern void fn_800BDBC8(...);
+extern void fn_800BDBC8(void*, void*);
 extern void fn_800BDC68(...);
-extern void fn_800BDD08(...);
+extern int fn_800BDD08(unsigned char*, void*);
 extern void fn_800BF87C(...);
 extern void fn_800BFECC(...);
-extern void fn_800C0190(...);
+extern int fn_800C0190(void*);
 extern void fn_800C03DC(...);
-extern void fn_800C273C(...);
+extern void* fn_800C273C(void*, unsigned short);
 extern void HasSkill(...);
 extern void fn_8011D908(...);
 extern void* fn_801270A4(void);
@@ -870,23 +870,9 @@ asm void fn_800C000C(...) {
     blr
 }
 
-asm void fn_800C0190(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lha r0, 0x14(r3)
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    lis r4, BMapState@ha
-    addi r5, r4, BMapState@l
-    mr r4, r3
-    addi r3, r5, 0xb4
-    bl fn_800BDD08
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800C0190(void* arg0) {
+    void* p = fn_800C273C(arg0, (unsigned short)*(short*)((char*)arg0 + 0x14));
+    return fn_800BDD08(&BMapState[0xb4], p);
 }
 
 asm void fn_800C01CC(...) {
@@ -1432,29 +1418,9 @@ asm void fn_800C08AC(...) {
     blr
 }
 
-asm void fn_800C0924(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    lis r3, lbl_8026FC78@ha
-    addi r5, r4, BMapState@l
-    stw r0, 0x14(r1)
-    addi r4, r3, lbl_8026FC78@l
-    addi r3, r5, 0xb4
-    addi r4, r4, 0x11c
-    bl fn_800BDBC8
-    lwz r0, lbl_80367110(r0)
-    li r3, 0x0
-    li r4, 0x0
-    clrrwi r0, r0, 1
-    stw r0, lbl_80367110(r0)
-    bl fn_80089650
-    li r3, 0x0
-    li r4, 0x0
-    bl fn_8008A290
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C0924(void) {
+    fn_800BDBC8(&BMapState[0xb4], &lbl_8026FC78[0x11c]);
+    lbl_80367110 &= ~1;
+    fn_80089650(0, 0);
+    fn_8008A290(0, 0);
 }
