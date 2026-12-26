@@ -7,9 +7,9 @@ extern signed char fn_800C2C84(char *, int);
 extern signed char fn_800C2D60(char *, int);
 extern void fn_800C30CC(...);
 extern void fn_800C30DC(...);
-extern void fn_800C3220(...);
+extern void fn_800C3220(void *, int);
 extern void fn_800C3260(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void fn_8017A574(void *, unsigned int);
 extern void fn_8017A5C4(void *, int);
 extern void fn_8017A9B0(...);
@@ -424,48 +424,29 @@ asm void fn_8001C4FC(...) {
     blr
 }
 
-asm void DestroyItemFlags(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L1C674
-    li r3, 0x0
-    stw r3, 0x0(r30)
-    stb r3, 0x4(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 7, 24, 24
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 6, 25, 25
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    clrlwi. r4, r0, 26
-    beq L1C664
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r30)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r30)
-    L1C664:
-    extsh. r0, r31
-    ble L1C674
-    mr r3, r30
-    bl OperatorDelete
-    L1C674:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct {
+    unsigned int w0;
+    unsigned char b4;
+    unsigned char fA : 1;
+    unsigned char fB : 1;
+    unsigned char f6 : 6;
+} ItemFlags;
+
+ItemFlags *DestroyItemFlags(ItemFlags *arg0, short arg1) {
+    if (arg0 != 0) {
+        arg0->w0 = 0;
+        arg0->b4 = 0;
+        arg0->fA = 0;
+        arg0->fB = 0;
+        if (arg0->f6 != 0) {
+            fn_800C3220(lbl_803206EC, arg0->f6);
+            arg0->f6 = 0;
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_8001C690(...) {
@@ -529,42 +510,17 @@ asm void fn_8001C690(...) {
     blr
 }
 
-asm void fn_8001C76C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r31)
-    stw r3, 0x0(r31)
-    stb r3, 0x4(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 7, 24, 24
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 6, 25, 25
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    clrlwi. r4, r0, 26
-    beq L1C7D8
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r31)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r31)
-    L1C7D8:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+ItemFlags *fn_8001C76C(ItemFlags *arg0) {
+    arg0->f6 = 0;
+    arg0->w0 = 0;
+    arg0->b4 = 0;
+    arg0->fA = 0;
+    arg0->fB = 0;
+    if (arg0->f6 != 0) {
+        fn_800C3220(lbl_803206EC, arg0->f6);
+        arg0->f6 = 0;
+    }
+    return arg0;
 }
 
 asm void fn_8001C7F0(...) {

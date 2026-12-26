@@ -28,7 +28,8 @@ extern void fn_8010F3F4(...);
 extern void sin(...);
 extern void strcmp(...);
 
-extern unsigned char lbl_802797C0[];
+typedef struct { float x; float y; float z; } Vec3f_8018D218;
+extern Vec3f_8018D218 lbl_802797C0;
 extern unsigned char lbl_802797CC[];
 extern unsigned char lbl_802798D0[];
 extern unsigned char lbl_80284E20[];
@@ -451,25 +452,12 @@ asm void fn_8018D034(...) {
     blr
 }
 
-asm void fn_8018D218(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    lis r4, lbl_802797C0@ha
-    lwzu r0, lbl_802797C0@l(r4)
-    lwz r5, 0x44(r3)
-    stw r0, 0x8(r1)
-    lwz r3, 0x4(r4)
-    lwz r0, 0x8(r4)
-    stw r3, 0xc(r1)
-    lfs f0, 0x8(r1)
-    stw r0, 0x10(r1)
-    lfs f1, 0xc(r1)
-    stfs f0, 0x58(r5)
-    lfs f0, 0x10(r1)
-    stfs f1, 0x5c(r5)
-    stfs f0, 0x60(r5)
-    addi r1, r1, 0x20
-    blr
+void fn_8018D218(void *arg0) {
+    Vec3f_8018D218 *dst = (Vec3f_8018D218 *)((char *)*(void **)((char *)arg0 + 0x44) + 0x58);
+    Vec3f_8018D218 tmp = lbl_802797C0;
+    dst->x = tmp.x;
+    dst->y = tmp.y;
+    dst->z = tmp.z;
 }
 
 void fn_8018D25C(void *arg0) {

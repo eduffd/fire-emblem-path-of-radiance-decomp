@@ -87,7 +87,7 @@ extern void fn_801A8A28(...);
 extern void fn_801A8AF4(void *);
 extern void fn_801A8B48(...);
 extern void fn_801A8DA4(...);
-extern void fn_801A8F14(...);
+extern void fn_801A8F14(void *, void *);
 extern void fn_801A8F80(...);
 extern void fn_801A949C(...);
 extern void fn_801A94B0(...);
@@ -98,7 +98,7 @@ extern void fn_801A99E8(...);
 extern void fn_801A9C0C(...);
 extern void fn_801A9CB8(...);
 extern void fn_801A9EB8(void *);
-extern void fn_801B8550(...);
+extern unsigned char fn_801B8550(void *);
 extern void fn_801B8674(...);
 extern void fn_801F19A0(...);
 extern void fn_8022C1E8(...);
@@ -4454,36 +4454,14 @@ asm void fn_801A8DA4(...) {
     blr
 }
 
-asm void fn_801A8F14(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x280(r4)
-    bl fn_801B8550
-    clrlwi. r0, r3, 24
-    beq L801A8F48
-    li r0, 0x0
-    sth r0, 0x2a4(r30)
-    L801A8F48:
-    lha r3, 0x2a0(r31)
-    lha r0, 0x29e(r30)
-    subf r0, r3, r0
-    sth r0, 0x2a2(r30)
-    lha r3, 0x2a6(r31)
-    lha r0, 0x2a4(r30)
-    subf r0, r3, r0
-    sth r0, 0x2a8(r30)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801A8F14(void *arg0, void *arg1) {
+    if (fn_801B8550(*(void **)((char *)arg1 + 0x280)) != 0) {
+        *(short *)((char *)arg0 + 0x2a4) = 0;
+    }
+    *(short *)((char *)arg0 + 0x2a2) = *(short *)((char *)arg0 + 0x29e)
+        - *(short *)((char *)arg1 + 0x2a0);
+    *(short *)((char *)arg0 + 0x2a8) = *(short *)((char *)arg0 + 0x2a4)
+        - *(short *)((char *)arg1 + 0x2a6);
 }
 
 asm void fn_801A8F80(...) {
