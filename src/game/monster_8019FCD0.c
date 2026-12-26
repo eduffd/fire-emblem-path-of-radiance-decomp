@@ -7,7 +7,7 @@ extern void fn_800177E0(void);
 extern void fn_80017840(...);
 extern void fn_800187F0(...);
 extern void *fn_80018ADC(void);
-extern void fn_800193CC(...);
+extern void fn_800193CC(float);
 extern void fn_8002297C(void *);
 extern void fn_8003BE50(...);
 extern void *GetBMap(void);
@@ -148,84 +148,50 @@ int fn_8019FE2C(void) {
     return 1;
 }
 
-asm void fn_8019FE54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80330E90@ha
-    stw r0, 0x14(r1)
-    lbz r0, lbl_80330E90@l(r3)
-    cmplwi r0, 0x0
-    beq L9FEA4
-    bl fn_80018ADC
-    cmplwi r3, 0x0
-    beq L9FEA4
-    lis r4, lbl_80330E90@ha
-    addi r4, r4, lbl_80330E90@l
-    lfs f0, 0x4(r4)
-    stfs f0, 0x4(r3)
-    stfs f0, 0x10(r3)
-    lfs f0, 0x8(r4)
-    stfs f0, 0x8(r3)
-    stfs f0, 0x14(r3)
-    lfs f1, 0xc(r4)
-    bl fn_800193CC
-    L9FEA4:
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8019FE54(void) {
+    if (lbl_80330E90[0] != 0) {
+        void *p = fn_80018ADC();
+        if (p != 0) {
+            float x, y;
+            x = *(float *)(lbl_80330E90 + 4);
+            *(float *)((char *)p + 4) = x;
+            *(float *)((char *)p + 0x10) = x;
+            y = *(float *)(lbl_80330E90 + 8);
+            *(float *)((char *)p + 8) = y;
+            *(float *)((char *)p + 0x14) = y;
+            fn_800193CC(*(float *)(lbl_80330E90 + 12));
+        }
+    }
+    return 1;
 }
 
-asm void fn_8019FEB8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9FF18
-    lis r3, lbl_80330E90@ha
-    lbz r0, lbl_80330E90@l(r3)
-    cmplwi r0, 0x0
-    beq L9FF54
-    bl fn_80018ADC
-    cmplwi r3, 0x0
-    beq L9FF54
-    lis r4, lbl_80330E90@ha
-    addi r4, r4, lbl_80330E90@l
-    lfs f0, 0x4(r4)
-    stfs f0, 0x4(r3)
-    stfs f0, 0x10(r3)
-    lfs f0, 0x8(r4)
-    stfs f0, 0x8(r3)
-    stfs f0, 0x14(r3)
-    lfs f1, 0xc(r4)
-    bl fn_800193CC
-    b L9FF54
-    L9FF18:
-    lis r3, lbl_80330E90@ha
-    lbz r0, lbl_80330E90@l(r3)
-    cmplwi r0, 0x0
-    beq L9FF54
-    bl fn_80018ADC
-    cmplwi r3, 0x0
-    beq L9FF54
-    lis r4, lbl_80330E90@ha
-    addi r4, r4, lbl_80330E90@l
-    lfs f0, 0x4(r4)
-    stfs f0, 0x4(r3)
-    lfs f0, 0x8(r4)
-    stfs f0, 0x8(r3)
-    lfs f0, 0xc(r4)
-    stfs f0, 0xc(r3)
-    L9FF54:
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8019FEB8(void) {
+    void *p;
+    if (lbl_80367110 & 1) {
+        if (lbl_80330E90[0] != 0) {
+            p = fn_80018ADC();
+            if (p != 0) {
+                float x, y;
+                x = *(float *)(lbl_80330E90 + 4);
+                *(float *)((char *)p + 4) = x;
+                *(float *)((char *)p + 0x10) = x;
+                y = *(float *)(lbl_80330E90 + 8);
+                *(float *)((char *)p + 8) = y;
+                *(float *)((char *)p + 0x14) = y;
+                fn_800193CC(*(float *)(lbl_80330E90 + 12));
+            }
+        }
+    } else {
+        if (lbl_80330E90[0] != 0) {
+            p = fn_80018ADC();
+            if (p != 0) {
+                *(float *)((char *)p + 4) = *(float *)(lbl_80330E90 + 4);
+                *(float *)((char *)p + 8) = *(float *)(lbl_80330E90 + 8);
+                *(float *)((char *)p + 0xc) = *(float *)(lbl_80330E90 + 12);
+            }
+        }
+    }
+    return 1;
 }
 
 int fn_8019FF68(void) {

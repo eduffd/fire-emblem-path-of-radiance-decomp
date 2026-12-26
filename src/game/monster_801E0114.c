@@ -6,7 +6,7 @@ extern void OSGetTime(...);
 extern void VIGetRetraceCount(...);
 extern void fn_80006298(...);
 extern void fn_800062CC(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void fn_800167E4(...);
 extern void fn_80016A3C(...);
 extern void fn_80048C5C(...);
@@ -23,9 +23,9 @@ extern void fn_8014C39C(...);
 extern void fn_8014D698(...);
 extern void fn_8017A38C(...);
 extern void fn_801E0154(void *, void *);
-extern void fn_801E0D78(...);
+extern void fn_801E0D78(void *, void *, int, int);
 extern void fn_801E11AC(void *, void *, void *);
-extern void fn_801E1540(...);
+extern void fn_801E1540(void *, void *, int, int, int);
 extern void fn_801E3CA8(...);
 extern void memset(...);
 
@@ -785,27 +785,10 @@ asm void fn_801E09B4(...) {
     blr
 }
 
-asm void fn_801E0B48(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80299ED8@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80299ED8@l
-    stw r31, 0xc(r1)
-    mr r31, r5
-    stw r30, 0x8(r1)
-    mr r30, r4
-    mr r4, r6
-    bl CreateProcChild
-    stw r30, 0x60(r3)
-    stw r31, 0x64(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E0B48(void *arg0, int arg1, int arg2, void *arg3) {
+    void *p = CreateProcChild(lbl_80299ED8, arg3);
+    *(int *)((char *)p + 0x60) = arg1;
+    *(int *)((char *)p + 0x64) = arg2;
 }
 
 asm void fn_801E0B94(...) {
@@ -924,30 +907,13 @@ asm void fn_801E0B94(...) {
     blr
 }
 
-asm void fn_801E0D30(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800EB788
-    clrlwi. r0, r3, 24
-    bne LE0d64
-    lwz r5, 0x60(r31)
-    mr r4, r31
-    lwz r6, 0x64(r31)
-    la r3, lbl_803682F0
-    bl fn_801E0D78
-    LE0d64:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E0D30(void *arg0) {
+    if ((fn_800EB788() & 0xFF) == 0) {
+        fn_801E0D78(&lbl_803682F0, arg0, *(int *)((char *)arg0 + 0x60), *(int *)((char *)arg0 + 0x64));
+    }
 }
 
-asm void fn_801E0D78(...) {
+asm void fn_801E0D78(void *, void *, int, int) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -1495,31 +1461,13 @@ asm void fn_801E1498(...) {
     blr
 }
 
-asm void fn_801E14F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800EB788
-    clrlwi. r0, r3, 24
-    bne LE152c
-    lwz r5, 0x60(r31)
-    mr r4, r31
-    lwz r6, 0x64(r31)
-    la r3, lbl_803682F0
-    lwz r7, 0x68(r31)
-    bl fn_801E1540
-    LE152c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E14F4(void *arg0) {
+    if ((fn_800EB788() & 0xFF) == 0) {
+        fn_801E1540(&lbl_803682F0, arg0, *(int *)((char *)arg0 + 0x60), *(int *)((char *)arg0 + 0x64), *(int *)((char *)arg0 + 0x68));
+    }
 }
 
-asm void fn_801E1540(...) {
+asm void fn_801E1540(void *, void *, int, int, int) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0

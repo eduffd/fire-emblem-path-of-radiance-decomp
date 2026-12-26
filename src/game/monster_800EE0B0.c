@@ -31,8 +31,8 @@ extern void GXSetTexCoordGen2(...);
 extern void GXSetTexCopyDst(...);
 extern void GXSetTexCopySrc(...);
 extern void fn_800056A0(...);
-extern void DestroyProcInstance(...);
-extern void CreateProcInstance(...);
+extern void DestroyProcInstance(void *);
+extern void *CreateProcInstance(void *, int);
 extern void fn_80023430(...);
 extern void GetBMap(...);
 extern void fn_80046360(...);
@@ -77,7 +77,7 @@ extern void GXInitTexObjFromEntry(...);
 extern void HeapFree(...);
 extern void fn_800C45B8(...);
 extern void fn_800E4688(...);
-extern void fn_800EE124(...);
+extern void fn_800EE124(void *);
 extern void fn_800EE72C(...);
 extern void fn_800EEEF0(...);
 extern void fn_800EF1C0(...);
@@ -114,8 +114,8 @@ extern int lbl_803678D0;
 extern int lbl_803678D4;
 extern int lbl_803678DC;
 extern int lbl_803678E0;
-extern int lbl_803678E8;
-extern int lbl_803678EC;
+extern void *lbl_803678E8;
+extern void *lbl_803678EC;
 extern float lbl_80369F90;
 extern double lbl_80369F98;
 extern float lbl_80369FA0;
@@ -184,7 +184,7 @@ asm void fn_800EE0B0(...) {
     blr
 }
 
-asm void fn_800EE124(...) {
+asm void fn_800EE124(void *) {
     nofralloc
     stwu r1, -0x20(r1)
     mflr r0
@@ -413,24 +413,10 @@ asm void fn_800EE124(...) {
     blr
 }
 
-asm void fn_800EE490(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8028E558@ha
-    li r4, 0x4
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_8028E558@l
-    stw r31, 0xc(r1)
-    bl CreateProcInstance
-    mr r31, r3
-    bl fn_800EE124
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_800EE490(void) {
+    void *p = CreateProcInstance(lbl_8028E558, 4);
+    fn_800EE124(p);
+    return p;
 }
 
 asm void fn_800EE4D0(...) {
@@ -2711,29 +2697,15 @@ asm void fn_800F047C(...) {
     blr
 }
 
-asm void fn_800F0774(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, lbl_803678E8
-    cmplwi r3, 0x0
-    beq L800F0798
-    bl DestroyProcInstance
-    li r0, 0x0
-    stw r0, lbl_803678E8
-    L800F0798:
-    lwz r3, lbl_803678EC
-    cmplwi r3, 0x0
-    beq L800F07B0
-    bl DestroyProcInstance
-    li r0, 0x0
-    stw r0, lbl_803678EC
-    L800F07B0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F0774(void) {
+    if (lbl_803678E8 != 0) {
+        DestroyProcInstance(lbl_803678E8);
+        lbl_803678E8 = 0;
+    }
+    if (lbl_803678EC != 0) {
+        DestroyProcInstance(lbl_803678EC);
+        lbl_803678EC = 0;
+    }
 }
 
 asm void fn_800F07C0(...) {

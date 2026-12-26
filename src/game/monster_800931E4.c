@@ -7,15 +7,15 @@ extern void fn_8001C76C(...);
 extern void fn_8001C914(...);
 extern void fn_8001C9BC(...);
 extern void GetItemFlags(...);
-extern void fn_8001D580(...);
-extern void fn_8001D684(...);
+extern void fn_8001D580(void* arg0);
+extern unsigned char fn_8001D684(void* arg0);
 extern void fn_8001D780(...);
-extern void GetItemSlot(...);
-extern void GetItemSlotByIndex(...);
+extern void* GetItemSlot(void* arg0, int arg1);
+extern void* GetItemSlotByIndex(void* arg0, int arg1);
 extern void fn_80037E00(...);
 extern void fn_80093708(...);
 extern void fn_800940B0(...);
-extern void fn_800947E0(...);
+extern void fn_800947E0(void* arg0);
 extern void fn_80094ABC(...);
 extern void fn_80094C10(...);
 extern void fn_8009542C(...);
@@ -1617,7 +1617,7 @@ asm void fn_80094768(...) {
     blr
 }
 
-asm void fn_800947E0(...) {
+asm void fn_800947E0(void* arg0) {
     nofralloc
     stwu r1, -0x80(r1)
     mflr r0
@@ -1739,60 +1739,22 @@ asm void fn_800947E0(...) {
     blr
 }
 
-asm void fn_800949A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    extsb r4, r4
-    stw r0, 0x14(r1)
-    cmpwi r4, 0x4
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bge L949d8
-    bl GetItemSlot
-    bl fn_8001D580
-    mr r3, r31
-    bl fn_800947E0
-    b L949f4
-    L949d8:
-    subi r0, r4, 0x4
-    slwi r3, r0, 3
-    addi r3, r3, 0x1ec
-    add r3, r31, r3
-    bl fn_8001D580
-    mr r3, r31
-    bl fn_800947E0
-    L949f4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800949A4(void* arg0, signed char arg1) {
+    if (arg1 < 4) {
+        fn_8001D580(GetItemSlot(arg0, arg1));
+        fn_800947E0(arg0);
+    } else {
+        fn_8001D580((char*)arg0 + (arg1 - 4) * 8 + 0x1ec);
+        fn_800947E0(arg0);
+    }
 }
 
-asm void fn_80094A08(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl GetItemSlotByIndex
-    bl fn_8001D684
-    clrlwi. r0, r3, 24
-    beq L94a3c
-    mr r3, r31
-    bl fn_800947E0
-    li r3, 0x1
-    b L94a40
-    L94a3c:
-    li r3, 0x0
-    L94a40:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80094A08(void* arg0, int arg1) {
+    if (fn_8001D684(GetItemSlotByIndex(arg0, arg1))) {
+        fn_800947E0(arg0);
+        return 1;
+    }
+    return 0;
 }
 
 asm void fn_80094A54(...) {
@@ -2668,34 +2630,13 @@ asm void fn_800955BC(...) {
     blr
 }
 
-asm void fn_80095614(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    li r31, 0x0
-    stw r30, 0x8(r1)
-    mr r30, r3
-    L95630:
-    mr r3, r30
-    mr r4, r31
-    bl GetItemSlot
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L95650
-    mr r3, r31
-    b L95660
-    L95650:
-    addi r31, r31, 0x1
-    cmpwi r31, 0x4
-    blt L95630
-    li r3, -0x1
-    L95660:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80095614(void* arg0) {
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (*(unsigned int*)GetItemSlot(arg0, i) == 0) {
+            return i;
+        }
+    }
+    return -1;
 }
