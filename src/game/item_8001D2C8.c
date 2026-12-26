@@ -1,7 +1,7 @@
 
 extern void FindNamedEntry(...);
 extern void ResolveMessageText(...);
-extern void fn_800C2ACC(...);
+extern signed char fn_800C2ACC(char *, int);
 extern void fn_800C2BA8(...);
 extern void fn_800C2C84(...);
 extern void fn_800C2D60(...);
@@ -72,45 +72,25 @@ asm void fn_8001D2C8(...) {
     blr
 }
 
-asm void fn_8001D37C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L1D3A4
-    li r3, 0x0
-    b L1D3E8
-    L1D3A4:
-    lbz r0, 0x5(r31)
-    clrlwi. r4, r0, 26
-    bne L1D3B8
-    li r0, 0x0
-    b L1D3C8
-    L1D3B8:
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2ACC
-    extsb r0, r3
-    L1D3C8:
-    lwz r3, 0x0(r31)
-    extsb r4, r0
-    lbz r0, 0x1b(r3)
-    subf r0, r4, r0
-    cmpwi r0, 0x1
-    bge L1D3E4
-    li r0, 0x1
-    L1D3E4:
-    clrlwi r3, r0, 24
-    L1D3E8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_8001D37C(unsigned char *arg0) {
+    int result;
+    int v;
+    int out;
+
+    if (*(void **)arg0 == 0) {
+        return 0;
+    }
+    v = arg0[5] & 0x3f;
+    if (v == 0) {
+        result = 0;
+    } else {
+        result = fn_800C2ACC((char *)lbl_803206EC, v);
+    }
+    out = *(unsigned char *)((char *)*(void **)arg0 + 0x1b) - (signed char)result;
+    if (out < 1) {
+        out = 1;
+    }
+    return out;
 }
 
 asm void fn_8001D3FC(...) {

@@ -11,8 +11,8 @@ extern void fn_800973F0(...);
 
 extern unsigned char lbl_8026D030[];
 extern unsigned char BattleAnimState[];
-extern int lbl_80367500;
-extern int lbl_80367504;
+extern void* lbl_80367500;
+extern void* lbl_80367504;
 
 asm void fn_800958C4(...) {
     nofralloc
@@ -231,110 +231,37 @@ asm void fn_80095934(...) {
     blr
 }
 
-asm void fn_80095BB0(...) {
-    nofralloc
-    cmpwi r3, 0x4000
-    beq L95d0c
-    bge L95c54
-    cmpwi r3, 0x100
-    beq L95d04
-    bge L95c18
-    cmpwi r3, 0x10
-    beq L95d0c
-    bge L95c00
-    cmpwi r3, 0x2
-    beq L95d0c
-    bge L95bf4
-    lis r4, 0x8000
-    addi r0, r4, 0x1
-    cmpw r3, r0
-    bge L95d14
-    b L95d04
-    L95bf4:
-    cmpwi r3, 0x8
-    beq L95d0c
-    b L95d14
-    L95c00:
-    cmpwi r3, 0x80
-    beq L95d0c
-    bge L95d14
-    cmpwi r3, 0x20
-    beq L95d0c
-    b L95d14
-    L95c18:
-    cmpwi r3, 0x800
-    beq L95d04
-    bge L95c3c
-    cmpwi r3, 0x400
-    beq L95d04
-    bge L95d14
-    cmpwi r3, 0x200
-    beq L95d04
-    b L95d14
-    L95c3c:
-    cmpwi r3, 0x2000
-    beq L95d04
-    bge L95d14
-    cmpwi r3, 0x1000
-    beq L95d0c
-    b L95d14
-    L95c54:
-    lis r0, 0x200
-    cmpw r3, r0
-    beq L95d04
-    bge L95cb4
-    lis r0, 0x4
-    cmpw r3, r0
-    beq L95d04
-    bge L95c94
-    lis r4, 0x1
-    cmpw r3, r4
-    beq L95d0c
-    bge L95d14
-    addi r0, r4, -0x8000
-    cmpw r3, r0
-    beq L95d04
-    b L95d14
-    L95c94:
-    lis r0, 0x100
-    cmpw r3, r0
-    beq L95d04
-    bge L95d14
-    lis r0, 0x80
-    cmpw r3, r0
-    beq L95d04
-    b L95d14
-    L95cb4:
-    lis r0, 0x1000
-    cmpw r3, r0
-    beq L95d04
-    bge L95ce4
-    lis r0, 0x800
-    cmpw r3, r0
-    beq L95d04
-    bge L95d14
-    lis r0, 0x400
-    cmpw r3, r0
-    beq L95d04
-    b L95d14
-    L95ce4:
-    lis r0, 0x4000
-    cmpw r3, r0
-    beq L95d04
-    bge L95d14
-    lis r0, 0x2000
-    cmpw r3, r0
-    beq L95d04
-    b L95d14
-    L95d04:
-    lwz r3, lbl_80367500(r0)
-    blr
-    L95d0c:
-    lwz r3, lbl_80367504(r0)
-    blr
-    L95d14:
-    li r3, 0x0
-    blr
+void* fn_80095BB0(int arg0) {
+    switch (arg0) {
+    case 0x100:
+    case 0x200:
+    case 0x400:
+    case 0x800:
+    case 0x2000:
+    case 0x8000:
+    case 0x40000:
+    case 0x800000:
+    case 0x1000000:
+    case 0x2000000:
+    case 0x4000000:
+    case 0x8000000:
+    case 0x10000000:
+    case 0x20000000:
+    case 0x40000000:
+    case 0x80000000:
+        return lbl_80367500;
+    case 0x2:
+    case 0x8:
+    case 0x10:
+    case 0x20:
+    case 0x80:
+    case 0x1000:
+    case 0x4000:
+    case 0x10000:
+        return lbl_80367504;
+    default:
+        return 0;
+    }
 }
 
 asm void fn_80095D1C(...) {
