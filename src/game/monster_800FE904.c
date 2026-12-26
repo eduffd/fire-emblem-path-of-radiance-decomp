@@ -44,7 +44,7 @@ extern void fn_800FC5F8(void);
 extern void fn_800FCF48(void);
 extern void fn_800FE074(void);
 extern void fn_800FE180(void);
-extern void fn_800FE2A0(void);
+extern void fn_800FE2A0(void *, int, void *);
 extern void fn_800FE398(void);
 extern void fn_800FE490(void);
 extern void fn_800FE590(void);
@@ -53,8 +53,8 @@ extern void fn_800FE770(void);
 extern void fn_800FE84C(void);
 extern void fn_80100284(void *, int, void *, void *, void *);
 extern void fn_801007A0(...);
-extern void fn_80101530(...);
-extern void fn_80101960(...);
+extern void fn_80101530(void *, void *, void *, void *, void *, void *, void *, void *);
+extern void fn_80101960(void *, void *, void *, void *, void *, void *, void *, void *);
 extern void fn_80102810(void *, void *, int, void *, void *);
 extern void HasSkill(void);
 extern void fn_8010C504(void);
@@ -2383,73 +2383,17 @@ asm void fn_80101014(...) {
     blr
 }
 
-asm void fn_80101448(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stmw r24, 0x10(r1)
-    mr r25, r4
-    mr r31, r10
-    mr r26, r5
-    mr r24, r3
-    mr r27, r6
-    mr r28, r7
-    mr r29, r8
-    mr r30, r9
-    mr r5, r31
-    li r4, 0x5
-    bl fn_800FE2A0
-    mr r3, r24
-    mr r4, r25
-    mr r5, r26
-    mr r6, r27
-    mr r7, r28
-    mr r8, r29
-    mr r9, r30
-    mr r10, r31
-    bl fn_80101530
-    lmw r24, 0x10(r1)
-    lwz r0, 0x34(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_80101448(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7) {
+    fn_800FE2A0(arg0, 5, arg7);
+    fn_80101530(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-asm void fn_801014BC(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stmw r24, 0x10(r1)
-    mr r25, r4
-    mr r31, r10
-    mr r26, r5
-    mr r24, r3
-    mr r27, r6
-    mr r28, r7
-    mr r29, r8
-    mr r30, r9
-    mr r5, r31
-    li r4, 0x5
-    bl fn_800FE2A0
-    mr r3, r24
-    mr r4, r25
-    mr r5, r26
-    mr r6, r27
-    mr r7, r28
-    mr r8, r29
-    mr r9, r30
-    mr r10, r31
-    bl fn_80101960
-    lmw r24, 0x10(r1)
-    lwz r0, 0x34(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_801014BC(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7) {
+    fn_800FE2A0(arg0, 5, arg7);
+    fn_80101960(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-asm void fn_80101530(...) {
+asm void fn_80101530(void *, void *, void *, void *, void *, void *, void *, void *) {
     nofralloc
     stwu r1, -0x70(r1)
     mflr r0
@@ -2743,7 +2687,7 @@ asm void fn_80101530(...) {
     blr
 }
 
-asm void fn_80101960(...) {
+asm void fn_80101960(void *, void *, void *, void *, void *, void *, void *, void *) {
     nofralloc
     stwu r1, -0x70(r1)
     mflr r0

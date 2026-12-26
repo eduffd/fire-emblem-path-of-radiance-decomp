@@ -1895,81 +1895,45 @@ asm void fn_80132414(...) {
     blr
 }
 
-asm void fn_801324A0(...) {
-    nofralloc
-    cmpwi r4, 0x3
-    beq L3253c
-    bge L324c4
-    cmpwi r4, 0x1
-    beq L324f4
-    bge L32518
-    cmpwi r4, 0x0
-    bge L324d4
-    blr
-    L324c4:
-    cmpwi r4, 0x5
-    beq L32584
-    bgelr
-    b L32560
-    L324d4:
-    li r4, 0x0
-    li r3, 0x30
-    stw r4, 0x0(r5)
-    li r0, 0x14
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L324f4:
-    li r0, 0x0
-    li r4, 0x14
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x28
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L32518:
-    li r0, 0x0
-    li r4, 0x28
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x3c
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L3253c:
-    li r0, 0x0
-    li r4, 0x3c
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x50
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L32560:
-    li r0, 0x0
-    li r4, 0x50
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x64
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L32584:
-    li r0, 0x0
-    li r4, 0x64
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x78
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
+void fn_801324A0(int arg0, int arg1, int* arg2, int* arg3, int* arg4, int* arg5) {
+    switch (arg1) {
+    case 0:
+        *arg2 = 0;
+        *arg3 = 0;
+        *arg4 = 0x30;
+        *arg5 = 0x14;
+        break;
+    case 1:
+        *arg2 = 0;
+        *arg3 = 0x14;
+        *arg4 = 0x30;
+        *arg5 = 0x28;
+        break;
+    case 2:
+        *arg2 = 0;
+        *arg3 = 0x28;
+        *arg4 = 0x30;
+        *arg5 = 0x3c;
+        break;
+    case 3:
+        *arg2 = 0;
+        *arg3 = 0x3c;
+        *arg4 = 0x30;
+        *arg5 = 0x50;
+        break;
+    case 4:
+        *arg2 = 0;
+        *arg3 = 0x50;
+        *arg4 = 0x30;
+        *arg5 = 0x64;
+        break;
+    case 5:
+        *arg2 = 0;
+        *arg3 = 0x64;
+        *arg4 = 0x30;
+        *arg5 = 0x78;
+        break;
+    }
 }
 
 asm void fn_801325A8(...) {
