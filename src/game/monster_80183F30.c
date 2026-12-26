@@ -1,11 +1,11 @@
 
-extern void ForEachProcInstanceByDescriptor(...);
+extern void ForEachProcInstanceByDescriptor(void*, void*, void*);
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void*);
 extern void DestroyProcInstance(void *);
-extern void fn_8000CA64(...);
+extern void* fn_8000CA64(void*, void*);
 extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
+extern void* CreateProcInstance(void*, int);
 extern void fn_8001FC34(...);
 extern void fn_8004BDA8(...);
 extern void fn_8004BE18(...);
@@ -15,7 +15,9 @@ extern void fn_8004FE98(...);
 extern void fn_800506E0(...);
 extern void fn_800508C4(...);
 extern void fn_80050BCC(...);
-extern void GetColorTableEntry(...);
+struct bandR { unsigned char b[4]; };
+struct bandCB { char pad[0x30]; void* m; char tail[4]; };
+extern struct bandR GetColorTableEntry(int);
 extern void LinearInterpolate(...);
 extern void fn_8005FC74(...);
 extern void fn_8005FEE8(...);
@@ -24,7 +26,7 @@ extern void fn_80060664(...);
 extern void fn_800639B4(...);
 extern void fn_800C45B8(...);
 extern void HasSkill(...);
-extern void fn_80147578(...);
+extern void fn_80147578(void*, int, float, float, float);
 extern void fn_80185060(void *a, void *b);
 extern void DestroyMatchingProcInstance(void *arg0, void *arg1);
 extern void fn_8018851C(...);
@@ -521,92 +523,36 @@ asm void fn_80184578(...) {
     blr
 }
 
-asm void fn_80184618(...) {
-    nofralloc
-    stwu r1, -0x50(r1)
-    mflr r0
-    lis r5, DestroyMatchingProcInstance@ha
-    stw r0, 0x54(r1)
-    stw r31, 0x4c(r1)
-    mr r31, r4
-    addi r4, r5, DestroyMatchingProcInstance@l
-    addi r5, r1, 0x8
-    stw r30, 0x48(r1)
-    mr r30, r3
-    lis r3, lbl_80295A40@ha
-    stw r30, 0x38(r1)
-    addi r3, r3, lbl_80295A40@l
-    bl ForEachProcInstanceByDescriptor
-    cmplwi r31, 0x0
-    bne L8465c
-    li r31, 0x3
-    L8465c:
-    lis r3, lbl_80295A40@ha
-    mr r4, r31
-    addi r3, r3, lbl_80295A40@l
-    bl CreateProcInstance
-    stw r30, 0x30(r3)
-    lwz r0, 0x54(r1)
-    lwz r31, 0x4c(r1)
-    lwz r30, 0x48(r1)
-    mtlr r0
-    addi r1, r1, 0x50
-    blr
+void fn_80184618(void* arg0, void* arg1) {
+    struct bandCB c;
+    void* p;
+    c.m = arg0;
+    ForEachProcInstanceByDescriptor(lbl_80295A40, DestroyMatchingProcInstance, &c);
+    if (arg1 == 0) {
+        arg1 = (void*)3;
+    }
+    p = CreateProcInstance(lbl_80295A40, (int)arg1);
+    *(void**)((char*)p + 0x30) = arg0;
 }
 
-asm void fn_80184688(...) {
-    nofralloc
-    stwu r1, -0x60(r1)
-    mflr r0
-    lis r7, DestroyMatchingProcInstance@ha
-    stw r0, 0x64(r1)
-    addi r0, r7, DestroyMatchingProcInstance@l
-    stw r31, 0x5c(r1)
-    mr r31, r6
-    stw r30, 0x58(r1)
-    mr r30, r5
-    addi r5, r1, 0xc
-    stw r29, 0x54(r1)
-    mr r29, r4
-    mr r4, r0
-    stw r28, 0x50(r1)
-    mr r28, r3
-    lis r3, lbl_80295AC0@ha
-    stw r28, 0x3c(r1)
-    addi r3, r3, lbl_80295AC0@l
-    bl ForEachProcInstanceByDescriptor
-    cmplwi r31, 0x0
-    bne L846e0
-    li r31, 0x3
-    L846e0:
-    lis r3, lbl_80295AC0@ha
-    mr r4, r31
-    addi r3, r3, lbl_80295AC0@l
-    bl CreateProcInstance
-    mr r0, r3
-    mr r3, r29
-    mr r31, r0
-    stw r28, 0x30(r31)
-    stw r30, 0x40(r31)
-    bl GetColorTableEntry
-    stw r3, 0x8(r1)
-    mr r3, r31
-    lbz r4, 0x8(r1)
-    lbz r0, 0x9(r1)
-    stb r4, 0x38(r31)
-    lbz r4, 0xa(r1)
-    stb r0, 0x39(r31)
-    lbz r0, 0xb(r1)
-    stb r4, 0x3a(r31)
-    stb r0, 0x3b(r31)
-    lwz r31, 0x5c(r1)
-    lwz r30, 0x58(r1)
-    lwz r29, 0x54(r1)
-    lwz r28, 0x50(r1)
-    lwz r0, 0x64(r1)
-    mtlr r0
-    addi r1, r1, 0x60
-    blr
+void* fn_80184688(int arg0, int arg1, int arg2, void* arg3) {
+    struct bandCB c;
+    struct bandR res;
+    void* p;
+    c.m = (void*)arg0;
+    ForEachProcInstanceByDescriptor(lbl_80295AC0, DestroyMatchingProcInstance, &c);
+    if (arg3 == 0) {
+        arg3 = (void*)3;
+    }
+    p = CreateProcInstance(lbl_80295AC0, (int)arg3);
+    *(void**)((char*)p + 0x30) = (void*)arg0;
+    *(int*)((char*)p + 0x40) = arg2;
+    res = GetColorTableEntry(arg1);
+    *(unsigned char*)((char*)p + 0x38) = res.b[0];
+    *(unsigned char*)((char*)p + 0x39) = res.b[1];
+    *(unsigned char*)((char*)p + 0x3a) = res.b[2];
+    *(unsigned char*)((char*)p + 0x3b) = res.b[3];
+    return p;
 }
 
 asm void fn_80184750(...) {
@@ -934,46 +880,18 @@ asm void fn_80184AFC(...) {
     blr
 }
 
-asm void fn_80184BE8(...) {
-    nofralloc
-    stwu r1, -0x50(r1)
-    mflr r0
-    lis r7, DestroyMatchingProcInstance@ha
-    stw r0, 0x54(r1)
-    addi r0, r7, DestroyMatchingProcInstance@l
-    stw r31, 0x4c(r1)
-    mr r31, r6
-    stw r30, 0x48(r1)
-    mr r30, r5
-    addi r5, r1, 0x8
-    stw r29, 0x44(r1)
-    mr r29, r4
-    mr r4, r0
-    stw r28, 0x40(r1)
-    mr r28, r3
-    lis r3, lbl_80295A20@ha
-    stw r28, 0x38(r1)
-    addi r3, r3, lbl_80295A20@l
-    bl ForEachProcInstanceByDescriptor
-    cmplwi r31, 0x0
-    bne L84c40
-    li r31, 0x3
-    L84c40:
-    lis r3, lbl_80295A20@ha
-    mr r4, r31
-    addi r3, r3, lbl_80295A20@l
-    bl CreateProcInstance
-    stw r28, 0x30(r3)
-    stw r29, 0x38(r3)
-    stw r30, 0x3c(r3)
-    lwz r31, 0x4c(r1)
-    lwz r30, 0x48(r1)
-    lwz r29, 0x44(r1)
-    lwz r28, 0x40(r1)
-    lwz r0, 0x54(r1)
-    mtlr r0
-    addi r1, r1, 0x50
-    blr
+void fn_80184BE8(void* arg0, int arg1, int arg2, unsigned int arg3) {
+    struct bandCB c;
+    void* p;
+    c.m = arg0;
+    ForEachProcInstanceByDescriptor(lbl_80295A20, DestroyMatchingProcInstance, &c);
+    if (arg3 == 0) {
+        arg3 = 3;
+    }
+    p = CreateProcInstance(lbl_80295A20, arg3);
+    *(void**)((char*)p + 0x30) = arg0;
+    *(int*)((char*)p + 0x38) = arg1;
+    *(int*)((char*)p + 0x3c) = arg2;
 }
 
 asm void fn_80184C7C(...) {
@@ -1255,135 +1173,59 @@ void DestroyMatchingProcInstance(void *arg0, void *arg1) {
     }
 }
 
-asm void fn_801850A8(...) {
-    nofralloc
-    stwu r1, -0x50(r1)
-    mflr r0
-    lis r4, DestroyMatchingProcInstance@ha
-    stw r0, 0x54(r1)
-    addi r5, r1, 0xc
-    addi r4, r4, DestroyMatchingProcInstance@l
-    stw r31, 0x4c(r1)
-    mr r31, r3
-    lis r3, lbl_80295AE8@ha
-    stw r30, 0x48(r1)
-    addi r3, r3, lbl_80295AE8@l
-    lwz r30, 0x30(r31)
-    stw r30, 0x3c(r1)
-    bl ForEachProcInstanceByDescriptor
-    lis r3, lbl_80295AE8@ha
-    mr r4, r31
-    addi r3, r3, lbl_80295AE8@l
-    bl fn_8000CA64
-    mr r31, r3
-    li r0, 0x10
-    stw r30, 0x30(r3)
-    li r3, 0xc
-    stw r0, 0x3c(r31)
-    bl GetColorTableEntry
-    stw r3, 0x8(r1)
-    lbz r3, 0x8(r1)
-    lbz r0, 0x9(r1)
-    stb r3, 0x38(r31)
-    lbz r3, 0xa(r1)
-    stb r0, 0x39(r31)
-    lbz r0, 0xb(r1)
-    stb r3, 0x3a(r31)
-    stb r0, 0x3b(r31)
-    lbz r0, 0x24(r30)
-    stb r0, 0x34(r31)
-    lbz r0, 0x25(r30)
-    stb r0, 0x35(r31)
-    lbz r0, 0x26(r30)
-    stb r0, 0x36(r31)
-    lbz r0, 0x27(r30)
-    stb r0, 0x37(r31)
-    lwz r31, 0x4c(r1)
-    lwz r30, 0x48(r1)
-    lwz r0, 0x54(r1)
-    mtlr r0
-    addi r1, r1, 0x50
-    blr
+void fn_801850A8(void* arg0) {
+    struct bandCB c;
+    struct bandR res;
+    void* p;
+    void* h;
+    p = *(void**)((char*)arg0 + 0x30);
+    c.m = p;
+    ForEachProcInstanceByDescriptor(lbl_80295AE8, DestroyMatchingProcInstance, &c);
+    h = fn_8000CA64(lbl_80295AE8, arg0);
+    *(void**)((char*)h + 0x30) = p;
+    *(int*)((char*)h + 0x3c) = 0x10;
+    res = GetColorTableEntry(0xc);
+    *(unsigned char*)((char*)h + 0x38) = res.b[0];
+    *(unsigned char*)((char*)h + 0x39) = res.b[1];
+    *(unsigned char*)((char*)h + 0x3a) = res.b[2];
+    *(unsigned char*)((char*)h + 0x3b) = res.b[3];
+    *(unsigned char*)((char*)h + 0x34) = *(unsigned char*)((char*)p + 0x24);
+    *(unsigned char*)((char*)h + 0x35) = *(unsigned char*)((char*)p + 0x25);
+    *(unsigned char*)((char*)h + 0x36) = *(unsigned char*)((char*)p + 0x26);
+    *(unsigned char*)((char*)h + 0x37) = *(unsigned char*)((char*)p + 0x27);
 }
 
-asm void fn_80185164(...) {
-    nofralloc
-    stwu r1, -0x50(r1)
-    mflr r0
-    li r4, 0x64
-    stw r0, 0x54(r1)
-    stw r31, 0x4c(r1)
-    mr r31, r3
-    lis r3, lbl_80278E24@ha
-    stw r30, 0x48(r1)
-    addi r3, r3, lbl_80278E24@l
-    addi r3, r3, 0x1aa
-    lwz r5, 0x30(r31)
-    lfs f1, 0x4(r5)
-    lfs f2, 0x8(r5)
-    lfs f3, 0xc(r5)
-    bl fn_80147578
-    lwz r30, 0x30(r31)
-    lis r3, lbl_80295AE8@ha
-    lis r4, DestroyMatchingProcInstance@ha
-    addi r5, r1, 0xc
-    stw r30, 0x3c(r1)
-    addi r3, r3, lbl_80295AE8@l
-    addi r4, r4, DestroyMatchingProcInstance@l
-    bl ForEachProcInstanceByDescriptor
-    lis r3, lbl_80295AE8@ha
-    mr r4, r31
-    addi r3, r3, lbl_80295AE8@l
-    bl fn_8000CA64
-    mr r31, r3
-    li r0, 0x8
-    stw r30, 0x30(r3)
-    li r3, 0xb
-    stw r0, 0x3c(r31)
-    bl GetColorTableEntry
-    stw r3, 0x8(r1)
-    lbz r3, 0x8(r1)
-    lbz r0, 0x9(r1)
-    stb r3, 0x38(r31)
-    lbz r3, 0xa(r1)
-    stb r0, 0x39(r31)
-    lbz r0, 0xb(r1)
-    stb r3, 0x3a(r31)
-    stb r0, 0x3b(r31)
-    lbz r0, 0x24(r30)
-    stb r0, 0x34(r31)
-    lbz r0, 0x25(r30)
-    stb r0, 0x35(r31)
-    lbz r0, 0x26(r30)
-    stb r0, 0x36(r31)
-    lbz r0, 0x27(r30)
-    stb r0, 0x37(r31)
-    lwz r31, 0x4c(r1)
-    lwz r30, 0x48(r1)
-    lwz r0, 0x54(r1)
-    mtlr r0
-    addi r1, r1, 0x50
-    blr
+void fn_80185164(void* arg0) {
+    struct bandCB c;
+    struct bandR res;
+    void* p;
+    void* h;
+    p = *(void**)((char*)arg0 + 0x30);
+    fn_80147578(lbl_80278E24 + 0x1aa, 0x64, *(float*)((char*)p + 0x4),
+                *(float*)((char*)p + 0x8), *(float*)((char*)p + 0xc));
+    p = *(void**)((char*)arg0 + 0x30);
+    c.m = p;
+    ForEachProcInstanceByDescriptor(lbl_80295AE8, DestroyMatchingProcInstance, &c);
+    h = fn_8000CA64(lbl_80295AE8, arg0);
+    *(void**)((char*)h + 0x30) = p;
+    *(int*)((char*)h + 0x3c) = 8;
+    res = GetColorTableEntry(0xb);
+    *(unsigned char*)((char*)h + 0x38) = res.b[0];
+    *(unsigned char*)((char*)h + 0x39) = res.b[1];
+    *(unsigned char*)((char*)h + 0x3a) = res.b[2];
+    *(unsigned char*)((char*)h + 0x3b) = res.b[3];
+    *(unsigned char*)((char*)h + 0x34) = *(unsigned char*)((char*)p + 0x24);
+    *(unsigned char*)((char*)h + 0x35) = *(unsigned char*)((char*)p + 0x25);
+    *(unsigned char*)((char*)h + 0x36) = *(unsigned char*)((char*)p + 0x26);
+    *(unsigned char*)((char*)h + 0x37) = *(unsigned char*)((char*)p + 0x27);
 }
 
-asm void fn_80185244(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, 0x34(r3)
-    addi r0, r4, 0x1
-    stw r0, 0x34(r3)
-    lwz r4, 0x34(r3)
-    lwz r0, 0x3c(r3)
-    cmpw r4, r0
-    ble L85270
-    bl ProcClearCallback
-    L85270:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80185244(void* arg0) {
+    int* p = (int*)((char*)arg0 + 0x34);
+    (*p)++;
+    if (*p > *(int*)((char*)arg0 + 0x3c)) {
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_80185280(...) {

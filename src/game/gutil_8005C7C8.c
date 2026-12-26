@@ -17,8 +17,8 @@ extern void fn_800C4604(...);
 extern void fn_801ED848(...);
 extern void fn_80006AC0(...);
 extern void fn_800065B0(...);
-extern void OSWakeupThread(...);
-extern void DVDClose(...);
+extern void OSWakeupThread(void *);
+extern void DVDClose(void *);
 extern void OSCancelThread(void *);
 extern void DVDOpen(...);
 extern void DVDReadAsyncPrio(...);
@@ -57,7 +57,7 @@ extern char lbl_803691B0;
 extern char lbl_803691A8;
 extern char lbl_803691AC;
 extern char lbl_803672E8;
-extern char lbl_803672EB;
+extern volatile unsigned char lbl_803672EB;
 extern char lbl_803672EC;
 extern char lbl_803672E9;
 extern char lbl_803691D0;
@@ -73,9 +73,9 @@ extern void fn_8005DB40(...);
 
 extern void fn_8005DF60(...);
 
-extern void fn_8005E014(...);
+extern void fn_8005E014(void *);
 
-extern void fn_8005E070(...);
+extern void fn_8005E070(int, void *);
 
 extern void fn_8005E12C(...);
 
@@ -1780,95 +1780,58 @@ asm void fn_8005DF60(...) {
     blr
 }
 
-asm void fn_8005DFB8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8030F4E0@ha
-    stw r0, 0x14(r1)
-    addi r5, r5, lbl_8030F4E0@l
-    lbz r0, lbl_803672EB(r0)
-    lbz r4, lbl_803672EB(r0)
-    mulli r6, r0, 0xc
-    lwz r7, 0x6c(r3)
-    addi r0, r4, 0x1
-    li r4, 0x2
-    add r5, r5, r6
-    clrlwi r0, r0, 26
-    stb r4, 0x0(r5)
-    stw r3, 0x4(r5)
-    la r3, lbl_803672EC
-    stw r7, 0x8(r5)
-    stb r0, lbl_803672EB(r0)
-    bl OSWakeupThread
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005DFB8(void *arg0) {
+    typedef struct {
+        unsigned char type;
+        unsigned char pad[3];
+        void *arg;
+        int value;
+    } EventRecord;
+    int value = *(int *)((char *)arg0 + 0x6c);
+    EventRecord *ev = &((EventRecord *)lbl_8030F4E0)[lbl_803672EB];
+
+    ev->type = 2;
+    ev->arg = arg0;
+    ev->value = value;
+    lbl_803672EB = (lbl_803672EB + 1) & 0x3f;
+    OSWakeupThread(&lbl_803672EC);
 }
 
-asm void fn_8005E014(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8030F4E0@ha
-    stw r0, 0x14(r1)
-    addi r6, r5, lbl_8030F4E0@l
-    li r5, 0x1
-    lbz r0, lbl_803672EB(r0)
-    lbz r4, lbl_803672EB(r0)
-    mulli r7, r0, 0xc
-    addi r0, r4, 0x1
-    li r4, 0x0
-    add r6, r6, r7
-    clrlwi r0, r0, 26
-    stb r5, 0x0(r6)
-    stw r3, 0x4(r6)
-    la r3, lbl_803672EC
-    stw r4, 0x8(r6)
-    stb r0, lbl_803672EB(r0)
-    bl OSWakeupThread
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005E014(void *arg0) {
+    typedef struct {
+        unsigned char type;
+        unsigned char pad[3];
+        void *arg;
+        int value;
+    } EventRecord;
+    EventRecord *ev = &((EventRecord *)lbl_8030F4E0)[lbl_803672EB];
+
+    ev->type = 1;
+    ev->arg = arg0;
+    ev->value = 0;
+    lbl_803672EB = (lbl_803672EB + 1) & 0x3f;
+    OSWakeupThread(&lbl_803672EC);
 }
 
-asm void fn_8005E070(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    mr r3, r4
-    lwz r31, 0x2c(r4)
-    bl DVDClose
-    cmpwi r30, 0x0
-    blt L8005E0D8
-    lbz r0, lbl_803672EB(r0)
-    lis r4, lbl_8030F4E0@ha
-    lbz r3, lbl_803672EB(r0)
-    addi r5, r4, lbl_8030F4E0@l
-    mulli r6, r0, 0xc
-    li r4, 0x0
-    addi r0, r3, 0x1
-    la r3, lbl_803672EC
-    add r5, r5, r6
-    clrlwi r0, r0, 26
-    stb r4, 0x0(r5)
-    stw r31, 0x4(r5)
-    stw r4, 0x8(r5)
-    stb r0, lbl_803672EB(r0)
-    bl OSWakeupThread
-    L8005E0D8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8005E070(int arg0, void *arg1) {
+    typedef struct {
+        unsigned char type;
+        unsigned char pad[3];
+        void *arg;
+        int value;
+    } EventRecord;
+    void *value = *(void **)((char *)arg1 + 0x2c);
+
+    DVDClose(arg1);
+    if (arg0 >= 0) {
+        EventRecord *ev = &((EventRecord *)lbl_8030F4E0)[lbl_803672EB];
+
+        ev->type = 0;
+        ev->arg = value;
+        ev->value = 0;
+        lbl_803672EB = (lbl_803672EB + 1) & 0x3f;
+        OSWakeupThread(&lbl_803672EC);
+    }
 }
 
 void fn_8005E0F0(void) {

@@ -1,6 +1,6 @@
-extern void FindProcInstance(...);
-extern void DestroyProcInstance(...);
-extern void CreateProcInstance(...);
+extern void *FindProcInstance(void *);
+extern void DestroyProcInstance(void *);
+extern void *CreateProcInstance(void *, int);
 extern void GetBMap(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
@@ -19,7 +19,7 @@ extern void fn_800E3040(...);
 extern void fn_800E3428(...);
 extern void fn_800E7FB4(...);
 extern void fn_80117CC0(...);
-extern void fn_80123988(...);
+extern void fn_80123988(void *);
 extern void fn_80238ABC(...);
 extern void sin(...);
 extern void strlen(...);
@@ -766,40 +766,19 @@ asm void fn_801236CC(...) {
     addi r1, r1, 0xf0
     blr
 }
-asm void fn_8012391C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80290408@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80290408@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq L23954
-    lwz r3, 0x34(r3)
-    lbz r0, lbl_8036728A(r0)
-    cmpw r3, r0
-    beq L23974
-    L23954:
-    lwz r3, 0x30(r31)
-    cmplwi r3, 0x0
-    beq L23964
-    bl DestroyProcInstance
-    L23964:
-    li r0, 0x0
-    mr r3, r31
-    stw r0, 0x30(r31)
-    bl fn_80123988
-    L23974:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8012391C(void *p) {
+    void *proc = FindProcInstance(lbl_80290408);
+
+    if (proc == 0 || *(int *)((char *)proc + 0x34) != (unsigned char)lbl_8036728A) {
+        void *q = *(void **)((char *)p + 0x30);
+        if (q != 0) {
+            DestroyProcInstance(q);
+        }
+        *(void **)((char *)p + 0x30) = 0;
+        fn_80123988(p);
+    }
 }
-asm void fn_80123988(...) {
+asm void fn_80123988(void *) {
     nofralloc
     stwu r1, -0x30(r1)
     mflr r0
@@ -946,22 +925,8 @@ asm void fn_80123988(...) {
     addi r1, r1, 0x30
     blr
 }
-asm void fn_80123BA8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80290408@ha
-    li r4, 0x4
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80290408@l
-    stw r31, 0xc(r1)
-    bl CreateProcInstance
-    mr r31, r3
-    bl fn_80123988
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80123BA8(void) {
+    void *p = CreateProcInstance(lbl_80290408, 4);
+    fn_80123988(p);
+    return p;
 }

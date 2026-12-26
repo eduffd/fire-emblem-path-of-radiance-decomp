@@ -37,7 +37,7 @@ extern void fn_80057860(...);
 extern void fn_80057880(...);
 extern void fn_80057898(...);
 extern void fn_800578A8(...);
-extern void fn_800578F0(...);
+extern void *fn_800578F0(void *, short);
 extern void fn_80057998(...);
 extern int fn_8005C6A0(void *);
 extern void fn_8006EDA0(...);
@@ -45,7 +45,7 @@ extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void fn_8007CB3C(...);
 extern void fn_8008AB7C(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
 extern void *HeapAllocWrapper(int, void *, int);
@@ -84,7 +84,7 @@ extern void fn_801C32D4(void *);
 extern void fn_801C332C(...);
 extern void fn_801C36E8(...);
 extern void fn_801C4394(void *arg0, void *arg1);
-extern void fn_801C43C8(...);
+extern void *fn_801C43C8(void *, short);
 extern void fn_8022CB78(...);
 extern void memset(...);
 extern void sin(...);
@@ -2952,31 +2952,13 @@ void fn_801C4394(void *arg0, void *arg1) {
     GXSetScissor(p[0], p[1], p[2], p[3]);
 }
 
-asm void fn_801C43C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L801C440C
-    lis r5, lbl_802981AC@ha
-    li r4, 0x0
-    addi r0, r5, lbl_802981AC@l
-    stw r0, 0x2c(r30)
-    bl fn_800578F0
-    extsh. r0, r31
-    ble L801C440C
-    mr r3, r30
-    bl OperatorDelete
-    L801C440C:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801C43C8(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)((char *)p + 0x2c) = lbl_802981AC;
+        fn_800578F0(p, 0);
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
