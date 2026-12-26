@@ -45,13 +45,13 @@ extern void fn_801CDACC(...);
 extern void fn_801CDB74(...);
 extern void fn_801CDC54(...);
 extern void fn_801CDD10(...);
-extern void fn_801CDDC8(...);
+extern void fn_801CDDC8(void *arg0, char *arg1);
 extern void fn_801CDE2C(...);
 extern void fn_801CF614(...);
 extern void fn_801CF62C(...);
 extern void memset(...);
-extern void strcat(...);
-extern void strlen(...);
+extern char *strcat(char *dst, char *src);
+extern unsigned int strlen(char *str);
 
 extern unsigned char lbl_8027DD60[];
 extern unsigned char lbl_8027DE18[];
@@ -774,35 +774,14 @@ asm void fn_801CDD10(...) {
     blr
 }
 
-asm void fn_801CDDC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r31, 0xc(r1)
-    addi r31, r3, 0x3c
-    stw r30, 0x8(r1)
-    mr r30, r4
-    stb r0, 0x0(r4)
-    b LCde08
-    LCddf0:
-    mr r3, r31
-    bl strlen
-    mr r3, r30
-    mr r4, r31
-    bl strcat
-    addi r31, r31, 0x4
-    LCde08:
-    lwz r0, 0x0(r31)
-    cmplwi r0, 0x0
-    bne LCddf0
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801CDDC8(void *arg0, char *arg1) {
+    char *p = (char *)arg0 + 0x3c;
+    arg1[0] = 0;
+    while (*(void **)p != 0) {
+        strlen(p);
+        strcat(arg1, p);
+        p += 4;
+    }
 }
 
 asm void fn_801CDE2C(...) {

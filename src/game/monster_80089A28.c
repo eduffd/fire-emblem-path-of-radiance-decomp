@@ -65,7 +65,7 @@ extern void Prim2DSetTextureObject(int, int);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DBeginStateSetup(void);
 extern void fn_8000BD98(void*);
-extern void DestroyProcInstances(...);
+extern void DestroyProcInstances(void *);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
@@ -8335,30 +8335,18 @@ asm void fn_80091788(...) {
     blr
 }
 
-asm void fn_80091858(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_803120A0@ha
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    addi r4, r3, lbl_803120A0@l
-    lis r3, lbl_80289A38@ha
-    stw r0, lbl_803674F8(r0)
-    addi r3, r3, lbl_80289A38@l
-    stw r0, 0x0(r4)
-    stw r0, 0x4(r4)
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    stw r0, 0x10(r4)
-    stw r0, 0x14(r4)
-    stw r0, 0x18(r4)
-    stw r0, 0x1c(r4)
-    bl DestroyProcInstances
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80091858(void) {
+    unsigned int *p = (unsigned int *)lbl_803120A0;
+    lbl_803674F8 = 0;
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    DestroyProcInstances(lbl_80289A38);
 }
 
 asm void fn_800918B0(...) {

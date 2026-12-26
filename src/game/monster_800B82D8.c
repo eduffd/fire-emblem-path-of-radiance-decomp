@@ -33,11 +33,11 @@ extern void fn_801A5268(...);
 extern void fn_801A7794(...);
 extern void fn_801C18FC(void);
 extern void fn_801C1970(int);
-extern void fn_801C1A18(...);
-extern void fn_801C1AC8(...);
-extern void fn_801C1BC0(...);
-extern void fn_801C1C64(...);
-extern void fn_801C1D54(...);
+extern void fn_801C1A18(signed char, short, short, short, int, int, void*);
+extern void fn_801C1AC8(short, short, short, int, int, int, int, void*);
+extern void fn_801C1BC0(signed char, short, short, int, int, void*);
+extern void fn_801C1C64(short, short, int, int, int, int, void*);
+extern void fn_801C1D54(short, short, void*, int, int, void*);
 extern void* fn_801CF760(const char*);
 extern void fn_801CFCB4(void*);
 extern void fn_801CFD40(void*, int);
@@ -423,42 +423,12 @@ int fn_800B8A28(unsigned char arg0, int arg1) {
     return 1;
 }
 
-asm void fn_800B8A5C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    lis r0, 0x8000
-    stmw r27, 0xc(r1)
-    mr r29, r5
-    cmplw r29, r0
-    mr r27, r3
-    mr r28, r4
-    mr r30, r6
-    mr r31, r7
-    blt LB8a98
-    lis r0, 0x8180
-    cmplw r29, r0
-    blt LB8aa0
-    LB8a98:
-    li r3, 0x0
-    b LB8ac4
-    LB8aa0:
-    bl GetEventProcInstance
-    mr r8, r3
-    mr r5, r29
-    mr r6, r30
-    mr r7, r31
-    extsh r3, r27
-    extsh r4, r28
-    bl fn_801C1D54
-    li r3, 0x1
-    LB8ac4:
-    lmw r27, 0xc(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800B8A5C(int arg0, int arg1, unsigned int arg2, int arg3, int arg4) {
+    if (arg2 < 0x80000000 || arg2 >= 0x81800000) {
+        return 0;
+    }
+    fn_801C1D54((short)arg0, (short)arg1, (void *)arg2, arg3, arg4, GetEventProcInstance());
+    return 1;
 }
 
 int fn_800B8AD8(void) {
@@ -471,164 +441,36 @@ int fn_800B8AFC(int v) {
     return 1;
 }
 
-asm void fn_800B8B24(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    lis r0, 0x8000
-    stmw r26, 0x8(r1)
-    mr r30, r7
-    cmplw r30, r0
-    mr r26, r3
-    mr r27, r4
-    mr r28, r5
-    mr r29, r6
-    mr r31, r8
-    blt LB8b64
-    lis r0, 0x8180
-    cmplw r30, r0
-    blt LB8b6c
-    LB8b64:
-    li r3, 0x0
-    b LB8b94
-    LB8b6c:
-    bl GetEventProcInstance
-    mr r9, r3
-    mr r7, r30
-    mr r8, r31
-    extsb r3, r26
-    extsh r4, r27
-    extsh r5, r28
-    extsh r6, r29
-    bl fn_801C1A18
-    li r3, 0x1
-    LB8b94:
-    lmw r26, 0x8(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800B8B24(int arg0, int arg1, int arg2, int arg3, unsigned int arg4, int arg5) {
+    if (arg4 < 0x80000000 || arg4 >= 0x81800000) {
+        return 0;
+    }
+    fn_801C1A18((signed char)arg0, (short)arg1, (short)arg2, (short)arg3, arg4, arg5, GetEventProcInstance());
+    return 1;
 }
 
-asm void fn_800B8BA8(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    lis r0, 0x8000
-    stmw r25, 0x14(r1)
-    mr r28, r6
-    cmplw r28, r0
-    mr r25, r3
-    mr r26, r4
-    mr r27, r5
-    mr r29, r7
-    mr r30, r8
-    mr r31, r9
-    blt LB8bec
-    lis r0, 0x8180
-    cmplw r28, r0
-    blt LB8bf4
-    LB8bec:
-    li r3, 0x0
-    b LB8c20
-    LB8bf4:
-    bl GetEventProcInstance
-    mr r10, r3
-    mr r6, r28
-    mr r7, r29
-    mr r8, r30
-    mr r9, r31
-    extsh r3, r25
-    extsh r4, r26
-    extsh r5, r27
-    bl fn_801C1AC8
-    li r3, 0x1
-    LB8c20:
-    lmw r25, 0x14(r1)
-    lwz r0, 0x34(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+int fn_800B8BA8(int arg0, int arg1, int arg2, unsigned int arg3, int arg4, int arg5, int arg6) {
+    if (arg3 < 0x80000000 || arg3 >= 0x81800000) {
+        return 0;
+    }
+    fn_801C1AC8((short)arg0, (short)arg1, (short)arg2, arg3, arg4, arg5, arg6, GetEventProcInstance());
+    return 1;
 }
 
-asm void fn_800B8C34(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    lis r0, 0x8000
-    stmw r27, 0xc(r1)
-    mr r30, r6
-    cmplw r30, r0
-    mr r27, r3
-    mr r28, r4
-    mr r29, r5
-    mr r31, r7
-    blt LB8c70
-    lis r0, 0x8180
-    cmplw r30, r0
-    blt LB8c78
-    LB8c70:
-    li r3, 0x0
-    b LB8c9c
-    LB8c78:
-    bl GetEventProcInstance
-    mr r8, r3
-    mr r6, r30
-    mr r7, r31
-    extsb r3, r27
-    extsh r4, r28
-    extsh r5, r29
-    bl fn_801C1BC0
-    li r3, 0x1
-    LB8c9c:
-    lmw r27, 0xc(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800B8C34(int arg0, int arg1, int arg2, unsigned int arg3, int arg4) {
+    if (arg3 < 0x80000000 || arg3 >= 0x81800000) {
+        return 0;
+    }
+    fn_801C1BC0((signed char)arg0, (short)arg1, (short)arg2, arg3, arg4, GetEventProcInstance());
+    return 1;
 }
 
-asm void fn_800B8CB0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    lis r0, 0x8000
-    stmw r26, 0x8(r1)
-    mr r28, r5
-    cmplw r28, r0
-    mr r26, r3
-    mr r27, r4
-    mr r29, r6
-    mr r30, r7
-    mr r31, r8
-    blt LB8cf0
-    lis r0, 0x8180
-    cmplw r28, r0
-    blt LB8cf8
-    LB8cf0:
-    li r3, 0x0
-    b LB8d20
-    LB8cf8:
-    bl GetEventProcInstance
-    mr r9, r3
-    mr r5, r28
-    mr r6, r29
-    mr r7, r30
-    mr r8, r31
-    extsh r3, r26
-    extsh r4, r27
-    bl fn_801C1C64
-    li r3, 0x1
-    LB8d20:
-    lmw r26, 0x8(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800B8CB0(int arg0, int arg1, unsigned int arg2, int arg3, int arg4, int arg5) {
+    if (arg2 < 0x80000000 || arg2 >= 0x81800000) {
+        return 0;
+    }
+    fn_801C1C64((short)arg0, (short)arg1, arg2, arg3, arg4, arg5, GetEventProcInstance());
+    return 1;
 }
 
 void fn_800B8D34(void) {
