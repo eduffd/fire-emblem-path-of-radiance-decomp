@@ -15,7 +15,7 @@ extern void fn_8001520C(...);
 extern void BuildPhaseForceMask(...);
 extern void fn_80018AE4(...);
 extern void fn_80018AF4(...);
-extern void fn_80019E8C(...);
+extern unsigned int fn_80019E8C(void *);
 extern void fn_8002846C(...);
 extern void fn_80089650(int, int);
 extern void fn_8008A290(int, int);
@@ -26,7 +26,7 @@ extern void fn_800BDBC8(void*, void*);
 extern void fn_800BDC68(...);
 extern int fn_800BDD08(unsigned char*, void*);
 extern void fn_800BF87C(...);
-extern void fn_800BFECC(...);
+extern int fn_800BFECC(void *);
 extern int fn_800C0190(void*);
 extern void fn_800C03DC(...);
 extern void* fn_800C273C(void*, unsigned short);
@@ -34,7 +34,7 @@ extern void HasSkill(...);
 extern void fn_8011D908(...);
 extern void* fn_801270A4(void);
 extern void fn_80127AC4(...);
-extern void fn_801A46BC(...);
+extern char* fn_801A46BC(char *);
 
 extern unsigned char lbl_8026FC78[];
 extern unsigned char lbl_80284AC8[];
@@ -663,35 +663,16 @@ asm void fn_800BFCA8(...) {
     blr
 }
 
-asm void fn_800BFECC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lha r0, 0x14(r3)
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lis r4, BattleAnimState@ha
-    mr r31, r3
-    addi r3, r4, BattleAnimState@l
-    bl fn_801A46BC
-    cmplwi r3, 0x0
-    bne LBff0c
-    li r3, 0x0
-    b LBff1c
-    LBff0c:
-    lwz r0, 0x188(r3)
-    subf r0, r0, r31
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    LBff1c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BFECC(void *arg0) {
+    unsigned int a;
+    char *p;
+
+    a = fn_80019E8C(fn_800C273C(arg0, (unsigned short)*(short *)((char *)arg0 + 0x14)));
+    p = fn_801A46BC((char *)BattleAnimState);
+    if (p == 0) {
+        return 0;
+    }
+    return *(unsigned int *)(p + 0x188) == a;
 }
 
 asm void fn_800BFF30(...) {
@@ -1072,36 +1053,18 @@ asm void fn_800C03DC(...) {
     blr
 }
 
-asm void fn_800C044C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    li r31, 0x0
-    stw r30, 0x8(r1)
-    mr r30, r3
-    li r3, 0x0
-    bl fn_80013B60
-    b LC048c
-    LC0474:
-    lbz r0, 0xc(r3)
-    extsb r0, r0
-    cmpw r0, r30
-    bne LC0488
-    addi r31, r31, 0x1
-    LC0488:
-    bl fn_80013B60
-    LC048c:
-    cmplwi r3, 0x0
-    bne LC0474
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800C044C(int arg0) {
+    void *p;
+    int count = 0;
+
+    p = fn_80013B60(0);
+    while (p != 0) {
+        if ((signed char)((unsigned char *)p)[0xc] == arg0) {
+            count++;
+        }
+        p = fn_80013B60(p);
+    }
+    return count;
 }
 
 asm void fn_800C04B0(...) {

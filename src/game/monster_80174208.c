@@ -4,9 +4,9 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetProcInstanceByIndex(...);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *, int);
 extern void* FindProcInstance(void*);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void CreateProcChild(...);
 extern void ResolveMessageText(...);
 extern void GetItemFlags(...);
@@ -24,7 +24,7 @@ extern void HeapAlloc(...);
 extern void SetString(...);
 extern void HasSkill(...);
 extern void fn_8011AC10(...);
-extern void fn_80138808(...);
+extern void fn_80138808(void *, void *);
 extern void fn_8013893C(...);
 extern void fn_8013AC54(...);
 extern void fn_8013AF08(...);
@@ -53,8 +53,8 @@ extern void fn_8014D8DC(...);
 extern void fn_8015AD7C(...);
 extern void fn_80161AA8(...);
 extern void SetObjectText(...);
-extern void fn_801673D0(...);
-extern void fn_8016758C(...);
+extern void fn_801673D0(void *);
+extern void fn_8016758C(void *, void *, float, float, void *);
 extern void fn_801694AC(...);
 extern void fn_801695BC(...);
 extern void fn_80174998(...);
@@ -65,7 +65,7 @@ extern void fn_80175CA0(...);
 extern void fn_80179800(...);
 extern void fn_80179DEC(...);
 extern void fn_80179F8C(...);
-extern void fn_80184C7C(...);
+extern void fn_80184C7C(void *, int, int, int);
 extern void GetPaletteColor(...);
 extern void fn_801EAA88(...);
 
@@ -886,49 +886,28 @@ asm void fn_80174B10(...) {
     blr
 }
 
-asm void fn_80174C5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L80174C94
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L80174C94:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x4(r3)
-    cmplwi r3, 0x0
-    beq L80174CB8
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L80174CB8:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L80174CD4
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L80174CD4
-    bl fn_80138808
-    L80174CD4:
-    mr r3, r31
-    li r4, 0xb
-    bl ProcJumpToLabel
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80174C5C(void *arg0) {
+    char *inner = (char *)arg0;
+    void *menu;
+    void *p;
+    void *q;
+
+    menu = *(void **)BMapMenuState;
+    if (menu != 0) {
+        fn_80184C7C(menu, 0, 4, 0);
+    }
+    menu = *(void **)(BMapMenuState + 4);
+    if (menu != 0) {
+        fn_80184C7C(menu, 0, 4, 0);
+    }
+    p = *(void **)(inner + 0x44);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x3c);
+        if (q != 0) {
+            fn_80138808(p, q);
+        }
+    }
+    ProcJumpToLabel(arg0, 0xb);
 }
 
 asm void fn_80174CF4(...) {
@@ -2877,69 +2856,37 @@ asm void fn_80176888(...) {
     blr
 }
 
-asm void fn_801768E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    lwz r4, lbl_80367110(r0)
-    rlwinm. r0, r4, 0, 27, 27
-    beq L80176914
-    rlwinm. r0, r4, 0, 26, 26
-    bne L80176914
-    li r3, 0x1
-    L80176914:
-    clrlwi. r0, r3, 24
-    bne L80176954
-    lwz r4, lbl_80367240(r0)
-    lis r3, 0xf00
-    addi r0, r3, 0x1f7f
-    lwz r5, 0x4(r4)
-    lwz r3, 0x8(r4)
-    xor r3, r3, r5
-    and r3, r5, r3
-    and. r0, r3, r0
-    beq L80176954
-    lis r3, HelpWindowState@ha
-    addi r3, r3, HelpWindowState@l
-    bl fn_801673D0
-    mr r3, r31
-    bl ProcClearCallback
-    L80176954:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801768E4(void *arg0) {
+    int flags;
+    unsigned char v;
+    void *g;
+    int f4;
+    int f8;
+
+    flags = lbl_80367110;
+    v = 0;
+    if ((flags & 0x10) != 0 && (flags & 0x20) == 0) {
+        v = 1;
+    }
+    if (v) {
+        return;
+    }
+    g = (void *)lbl_80367240;
+    f4 = *(int *)((char *)g + 4);
+    f8 = *(int *)((char *)g + 8);
+    if ((f4 & (f8 ^ f4)) & 0x0f001f7f) {
+        fn_801673D0(HelpWindowState);
+        ProcClearCallback(arg0);
+    }
 }
 
-asm void fn_80176968(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    lis r3, HelpWindowState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, HelpWindowState@l
-    lfs f1, 0x30(r4)
-    lfs f2, 0x34(r4)
-    lwz r5, 0x54(r4)
-    bl fn_8016758C
-    lis r4, HelpWindowState@ha
-    lwz r3, lbl_80368DC4(r0)
-    addi r5, r4, HelpWindowState@l
-    li r0, 0x1
-    lwz r4, 0x0(r5)
-    sth r0, 0xd8(r5)
-    or r0, r4, r3
-    stw r0, 0x0(r5)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80176968(void *arg0) {
+    char *inner = (char *)arg0;
+    fn_8016758C(HelpWindowState, arg0,
+                *(float *)(inner + 0x30), *(float *)(inner + 0x34),
+                *(void **)(inner + 0x54));
+    *(int *)HelpWindowState |= lbl_80368DC4;
+    *(short *)(HelpWindowState + 0xd8) = 1;
 }
 
 asm void fn_801769C0(...) {

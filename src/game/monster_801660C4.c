@@ -16,11 +16,11 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void FindProcInstance(...);
+extern void *FindProcInstance(void *arg0);
 extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
-extern void ResolveMessageText(...);
+extern void *ResolveMessageText(void *arg0);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80013D4C(void);
@@ -175,44 +175,36 @@ asm void fn_801660C4(...) {
     blr
 }
 
-asm void fn_8016614C(...) {
-    nofralloc
-    slwi r0, r4, 2
-    cmpwi r4, 0x2
-    add r5, r3, r0
-    lwz r6, 0x14(r5)
-    bne L80166168
-    mr r3, r6
-    blr
-    L80166168:
-    cmpwi r4, 0x3
-    bne L80166174
-    li r4, 0x2
-    L80166174:
-    lis r5, BMapState@ha
-    addi r5, r5, BMapState@l
-    lbz r0, 0xa6(r5)
-    cmplwi r0, 0x1
-    bne L801661A4
-    slwi r0, r4, 2
-    add r3, r3, r0
-    lwz r0, 0x24(r3)
-    cmplwi r0, 0x0
-    beq L801661C4
-    mr r6, r0
-    b L801661C4
-    L801661A4:
-    cmplwi r0, 0x2
-    bne L801661C4
-    slwi r0, r4, 2
-    add r3, r3, r0
-    lwz r0, 0x30(r3)
-    cmplwi r0, 0x0
-    beq L801661C4
-    mr r6, r0
-    L801661C4:
-    mr r3, r6
-    blr
+void *fn_8016614C(void *arg0, int arg1) {
+    char *base;
+    void *p;
+    base = (char *)arg0;
+    base += arg1 * 4;
+    p = *(void **)(base + 0x14);
+    if (arg1 == 2) {
+        return p;
+    }
+    if (arg1 == 3) {
+        arg1 = 2;
+    }
+    if (BMapState[0xa6] == 1) {
+        void *q;
+        base = (char *)arg0;
+        base += arg1 * 4;
+        q = *(void **)(base + 0x24);
+        if (q != 0) {
+            p = q;
+        }
+    } else if (BMapState[0xa6] == 2) {
+        void *q;
+        base = (char *)arg0;
+        base += arg1 * 4;
+        q = *(void **)(base + 0x30);
+        if (q != 0) {
+            p = q;
+        }
+    }
+    return p;
 }
 
 unsigned char fn_801661CC(unsigned char* p) {
@@ -298,25 +290,12 @@ asm void fn_80166258(...) {
     blr
 }
 
-asm void fn_801662F0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    bne L80166318
-    lis r3, lbl_802778A8@ha
-    addi r3, r3, lbl_802778A8@l
-    addi r3, r3, 0xe7
-    b L8016631C
-    L80166318:
-    bl ResolveMessageText
-    L8016631C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801662F0(void *arg0) {
+    void *p = *(void **)arg0;
+    if (p == 0) {
+        return (char *)lbl_802778A8 + 0xe7;
+    }
+    return ResolveMessageText(p);
 }
 
 asm void fn_8016632C(...) {
@@ -1031,27 +1010,12 @@ asm void fn_80166CB0(...) {
     blr
 }
 
-asm void IsHelpProcActive(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80293D20@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80293D20@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne L80166DB4
-    li r3, 0x0
-    b L80166DC0
-    L80166DB4:
-    lbz r0, 0x2e(r3)
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    L80166DC0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int IsHelpProcActive(void) {
+    void *p = FindProcInstance(lbl_80293D20);
+    if (p == 0) {
+        return 0;
+    }
+    return *(unsigned char *)((char *)p + 0x2e) == 0;
 }
 
 asm void fn_80166DD0(...) {

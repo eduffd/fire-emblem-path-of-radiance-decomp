@@ -18,18 +18,18 @@ extern void ProcJumpToLabel(...);
 extern void CreateProcChild(void *, void *);
 extern void fn_80019E04(...);
 extern void fn_800256CC(...);
-extern void fn_80026204(...);
+extern void fn_80026204(void);
 extern void fn_80026374(void *);
 extern void fn_80026544(void *);
 extern void fn_8002662C(void);
 extern void fn_8002AB9C(...);
 extern void fn_8002AD04(...);
-extern void fn_8002F658(...);
-extern void fn_8002F740(...);
+extern void fn_8002F658(void *, int);
+extern void* fn_8002F740(void);
 extern void DumpBattleAnimFields(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003E8DC(void *);
-extern void fn_80050C90(...);
+extern void fn_80050C90(void *);
 extern void fn_800BEAC0(void *, unsigned char, unsigned char, unsigned char);
 extern void fn_80104480(void *);
 extern void fn_8017A430(...);
@@ -37,12 +37,12 @@ extern void fn_8017A5EC(...);
 extern void fn_8017A810(...);
 extern void fn_8017A9DC(...);
 extern void fn_8019B704(void *, int);
-extern void fn_8019BE54(...);
+extern void fn_8019BE54(void *, void *);
 extern void fn_8019C00C(...);
 extern void fn_8019C070(...);
 extern void fn_8019C0C0(...);
 extern void fn_8019C110(...);
-extern void fn_801A48A4(...);
+extern void fn_801A48A4(void *, int);
 extern void fn_801A4958(void *);
 extern void fn_801A4A88(void *, int);
 extern void fn_801A4BE0(void *);
@@ -811,99 +811,34 @@ asm void fn_8002609C(...) {
     blr
 }
 
-asm void fn_80026130(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A4BE0
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r0, 0xcac(r3)
-    rlwinm. r0, r0, 0, 27, 27
-    beq L26184
-    lwz r3, 0x280(r3)
-    cmplwi r3, 0x0
-    beq L2616c
-    bl fn_80050C90
-    L2616c:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r3, 0x560(r3)
-    cmplwi r3, 0x0
-    beq L26184
-    bl fn_80050C90
-    L26184:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80026130(void) {
+    fn_801A4BE0(BattleAnimState);
+    if (*(int *)(BattleAnimState + 0xcac) & 0x10) {
+        if (*(void **)(BattleAnimState + 0x280) != 0) {
+            fn_80050C90(*(void **)(BattleAnimState + 0x280));
+        }
+        if (*(void **)(BattleAnimState + 0x560) != 0) {
+            fn_80050C90(*(void **)(BattleAnimState + 0x560));
+        }
+    }
 }
 
-asm void fn_80026194(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    lis r5, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BMapMenuState@l
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r5, BattleAnimState@l
-    li r5, -0x1
-    lwz r4, 0x0(r4)
-    bl fn_801A75DC
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A4958
-    lis r3, BattleAnimState@ha
-    li r4, 0xa
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A48A4
-    lis r4, fn_80026204@ha
-    mr r3, r31
-    addi r4, r4, fn_80026204@l
-    bl fn_8019BE54
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80026194(void *arg0) {
+    fn_801A75DC(BattleAnimState, *(void **)BMapMenuState, -1);
+    fn_801A4958(BattleAnimState);
+    fn_801A48A4(BattleAnimState, 0xa);
+    fn_8019BE54(arg0, fn_80026204);
 }
 
-asm void fn_80026204(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_802EF4E0@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    addi r31, r3, lbl_802EF4E0@l
-    stw r30, 0x8(r1)
-    li r30, 0x0
-    b L26248
-    L26228:
-    mr r3, r31
-    mr r4, r30
-    bl fn_8002F658
-    bl fn_8002F740
-    lwz r0, 0x1a0(r3)
-    addi r30, r30, 0x1
-    clrrwi r0, r0, 1
-    stw r0, 0x1a0(r3)
-    L26248:
-    lwz r0, 0x0(r31)
-    cmpw r30, r0
-    blt L26228
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80026204(void) {
+    void *q;
+    int i;
+
+    for (i = 0; i < *(int *)lbl_802EF4E0; i++) {
+        fn_8002F658(lbl_802EF4E0, i);
+        q = fn_8002F740();
+        *(int *)((char *)q + 0x1a0) &= ~1;
+    }
 }
 
 void fn_8002626C(void) {

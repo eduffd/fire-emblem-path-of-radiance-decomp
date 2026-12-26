@@ -15,7 +15,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void *FindProcInstance(void *);
 extern void ProcClearCallback(...);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, int);
 extern void FindNamedData(...);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
@@ -260,40 +260,18 @@ asm void fn_801FFF30(...) {
     blr
 }
 
-asm void fn_802001F8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r6, lbl_803392E8@ha
-    lis r5, lbl_80339308@ha
-    stw r0, 0x24(r1)
-    stmw r26, 0x8(r1)
-    mr r26, r3
-    li r27, 0x0
-    addi r30, r6, lbl_803392E8@l
-    addi r29, r5, lbl_80339308@l
-    add r28, r26, r4
-    li r31, 0x0
-    L00228:
-    lwz r0, 0x0(r30)
-    cmplw r0, r26
-    blt L00248
-    cmplw r28, r0
-    ble L00248
-    mr r3, r30
-    bl fn_8006EDA0
-    stw r31, 0x0(r29)
-    L00248:
-    addi r27, r27, 0x1
-    addi r29, r29, 0x4
-    cmpwi r27, 0x8
-    addi r30, r30, 0x4
-    blt L00228
-    lmw r26, 0x8(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_802001F8(unsigned int start, unsigned int size) {
+    unsigned int *entries = (unsigned int *)lbl_803392E8;
+    unsigned int *marks = (unsigned int *)lbl_80339308;
+    unsigned int end = start + size;
+    int i;
+    for (i = 0; i < 8; i++) {
+        unsigned int entry = entries[i];
+        if (entry >= start && end > entry) {
+            fn_8006EDA0(&entries[i]);
+            marks[i] = 0;
+        }
+    }
 }
 
 asm void fn_80200270(...) {
@@ -513,42 +491,20 @@ int fn_8020055C(void) {
     return FindProcInstance(lbl_8029B7FC) != 0;
 }
 
-asm void fn_80200590(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, lbl_803682A4(r0)
-    rlwinm. r0, r3, 0, 26, 26
-    beq L005b0
-    li r3, 0x0
-    b L005fc
-    L005b0:
-    rlwinm. r0, r3, 0, 23, 23
-    beq L005dc
-    lis r3, lbl_8029B7FC@ha
-    li r4, 0x3
-    addi r3, r3, lbl_8029B7FC@l
-    bl CreateProcInstance
-    lis r4, lbl_802820B8@ha
-    addi r4, r4, lbl_802820B8@l
-    addi r0, r4, 0x2b
-    stw r0, 0x34(r3)
-    b L005fc
-    L005dc:
-    lis r3, lbl_8029B7FC@ha
-    li r4, 0x3
-    addi r3, r3, lbl_8029B7FC@l
-    bl CreateProcInstance
-    lis r4, lbl_802820B8@ha
-    addi r4, r4, lbl_802820B8@l
-    addi r0, r4, 0x3f
-    stw r0, 0x34(r3)
-    L005fc:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80200590(void) {
+    int flags = lbl_803682A4;
+    void *proc;
+    if (flags & 0x20) {
+        return 0;
+    }
+    if (flags & 0x100) {
+        proc = CreateProcInstance(lbl_8029B7FC, 3);
+        *(char **)((char *)proc + 0x34) = (char *)lbl_802820B8 + 0x2b;
+        return proc;
+    }
+    proc = CreateProcInstance(lbl_8029B7FC, 3);
+    *(char **)((char *)proc + 0x34) = (char *)lbl_802820B8 + 0x3f;
+    return proc;
 }
 
 void fn_8020060C(void *arg0) {
