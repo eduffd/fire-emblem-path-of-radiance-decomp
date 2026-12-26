@@ -6,7 +6,7 @@ extern void fn_8001EF80(...);
 extern void fn_8002011C(...);
 extern void fn_80022DAC(...);
 extern void SetActiveMapGrid(...);
-extern void fn_800281F4(...);
+extern unsigned char fn_800281F4(void *);
 extern void fn_8002BEFC(...);
 extern void fn_8002C034(...);
 extern void GetItemSlot(...);
@@ -14,10 +14,10 @@ extern void fn_8004A1F0(void);
 extern void fn_8004A224(...);
 extern void fn_80070EE0(...);
 extern void fn_8009339C(...);
-extern void fn_800951D0(...);
+extern void fn_800951D0(void *, int);
 extern void fn_8010FA2C(...);
-extern void fn_8010FF24(...);
-extern void IsHelpProcActive(...);
+extern int fn_8010FF24(void *, int, int, int);
+extern int IsHelpProcActive(void *);
 
 extern unsigned char lbl_8026C0B8[];
 extern unsigned char MapGrid[];
@@ -159,28 +159,12 @@ L76560:
     blr
 }
 
-asm void fn_80076574(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x39(r5)
-    cmplwi r0, 0x2
-    bne L76594
-    li r3, 0x10
-    b L765ac
-L76594:
-    lis r3, BMapMenuState@ha
-    lbz r4, 0x3a(r5)
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_800951D0
-    li r3, 0x5
-L765ac:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80076574(void *arg0, void *arg1, unsigned char *arg2) {
+    if (arg2[0x39] == 2) {
+        return 0x10;
+    }
+    fn_800951D0((void *)*(void **)BMapMenuState, arg2[0x3a]);
+    return 5;
 }
 
 asm void fn_800765BC(...) {
@@ -259,38 +243,14 @@ int fn_800766B0(void) {
     return 0;
 }
 
-asm void fn_800766D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, HelpWindowState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, HelpWindowState@l
-    bl IsHelpProcActive
-    clrlwi. r0, r3, 24
-    beq L766fc
-    li r3, 0x40
-    b L76730
-L766fc:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    bl fn_800281F4
-    clrlwi. r0, r3, 24
-    bne L7672c
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lbz r0, 0x16(r3)
-    cmplwi r0, 0x0
-    beq L7672c
-    li r3, 0x10
-    b L76730
-L7672c:
-    li r3, 0x9
-L76730:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800766D4(void) {
+    if ((IsHelpProcActive(HelpWindowState) & 0xFF) != 0) {
+        return 0x40;
+    }
+    if (fn_800281F4(BMapMenuState) == 0 && BMapMenuState[0x16] != 0) {
+        return 0x10;
+    }
+    return 9;
 }
 
 asm void fn_80076740(...) {
@@ -323,33 +283,9 @@ asm void fn_8007676C(...) {
     blr
 }
 
-asm void fn_80076798(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r5, r3, BMapMenuState@l
-    lbz r0, 0x12(r5)
-    extsb. r0, r0
-    beq L767c0
-    li r3, 0x3
-    b L767ec
-L767c0:
-    lis r3, lbl_8032BB58@ha
-    lbz r4, 0xd(r5)
-    lbz r5, 0xe(r5)
-    addi r3, r3, lbl_8032BB58@l
-    li r6, 0xa
-    bl fn_8010FF24
-    neg r4, r3
-    li r0, 0x3
-    or r3, r4, r3
-    srawi r3, r3, 31
-    andc r3, r0, r3
-L767ec:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80076798(void) {
+    if ((signed char)BMapMenuState[0x12] != 0) {
+        return 3;
+    }
+    return fn_8010FF24(lbl_8032BB58, BMapMenuState[0xd], BMapMenuState[0xe], 10) ? 0 : 3;
 }
