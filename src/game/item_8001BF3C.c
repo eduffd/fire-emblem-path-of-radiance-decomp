@@ -858,79 +858,28 @@ asm void fn_8001CA2C(...) {
     blr
 }
 
-asm void GetItemFlags(...) {
-    nofralloc
-    lbz r0, lbl_80367220(r0)
-    extsb. r0, r0
-    bne L1CB84
-    li r4, 0x0
-    li r0, 0x1
-    stw r4, lbl_8036722C(r0)
-    stw r4, lbl_80367228(r0)
-    stb r0, lbl_80367220(r0)
-    L1CB84:
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L1CB98
-    addi r3, r3, 0x38
-    blr
-    L1CB98:
-    la r3, lbl_80367228
-    blr
+void *GetItemFlags(void *arg0) {
+    void *p;
+    if (lbl_80367220 == 0) {
+        lbl_8036722C = 0;
+        lbl_80367228 = 0;
+        lbl_80367220 = 1;
+    }
+    p = *(void **)arg0;
+    if (p != 0) {
+        return (char *)p + 0x38;
+    }
+    return &lbl_80367228;
 }
 
-asm void fn_8001CBA0(...) {
-    nofralloc
-    lbz r0, 0x0(r3)
-    cmplwi r0, 0xfb
-    blt L1CBB4
-    li r3, 0x0
-    blr
-    L1CBB4:
-    lbz r0, 0x1(r3)
-    cmplwi r0, 0xfb
-    blt L1CBC8
-    li r3, 0x1
-    blr
-    L1CBC8:
-    lbz r0, 0x2(r3)
-    cmplwi r0, 0xfb
-    blt L1CBDC
-    li r3, 0x2
-    blr
-    L1CBDC:
-    lbz r0, 0x3(r3)
-    cmplwi r0, 0xfb
-    blt L1CBF0
-    li r3, 0x3
-    blr
-    L1CBF0:
-    lbz r0, 0x4(r3)
-    cmplwi r0, 0xfb
-    blt L1CC04
-    li r3, 0x4
-    blr
-    L1CC04:
-    lbz r0, 0x5(r3)
-    cmplwi r0, 0xfb
-    blt L1CC18
-    li r3, 0x5
-    blr
-    L1CC18:
-    lbz r0, 0x6(r3)
-    cmplwi r0, 0xfb
-    blt L1CC2C
-    li r3, 0x6
-    blr
-    L1CC2C:
-    lbz r0, 0x7(r3)
-    cmplwi r0, 0xfb
-    blt L1CC40
-    li r3, 0x7
-    blr
-    L1CC40:
-    li r3, -0x1
-    blr
+int fn_8001CBA0(unsigned char *arg0) {
+    int i;
+    for (i = 0; i < 8; i++) {
+        if (arg0[i] >= 0xfb) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 asm void fn_8001CC48(...) {

@@ -1,16 +1,16 @@
 
-extern void fn_8000A3F8(...);
+extern void fn_8000A3F8(void *);
 extern void fn_8000A408(void *);
-extern void fn_8000A420(...);
+extern void fn_8000A420(void *);
 extern void fn_8000A430(void *);
 extern void ProcJumpToLabel(void *, int);
-extern void ProcClearCallback(...);
-extern void fn_8000C5E0(...);
+extern void ProcClearCallback(void *);
+extern void fn_8000C5E0(void *);
 extern void CreateProcChild(...);
 extern void FindNamedEntry(...);
 extern void GetItemFlags(...);
 extern void fn_8001D580(...);
-extern void fn_80023FF4(...);
+extern void fn_80023FF4(void *);
 extern void BuildMenuItems(...);
 extern void fn_80037E00(...);
 extern void fn_8003BE50(void *);
@@ -18,12 +18,12 @@ extern void fn_8003C15C(...);
 extern void fn_80091D74(...);
 extern void fn_800951D0(...);
 extern void HasSkill(...);
-extern void fn_80138808(...);
+extern void fn_80138808(void *, void *);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
 extern void fn_8013BE3C(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FEC0(...);
+extern void fn_8013FEC0(void *);
 extern void fn_8013FED0(void *);
 extern void MoveWorkValueToEnd(void *, void *);
 extern unsigned int FindWorkValue(void *, int, int);
@@ -39,7 +39,7 @@ extern void fn_801673D0(...);
 extern void fn_8016746C(...);
 extern void fn_8016FDA4(...);
 extern void fn_80183BE4(...);
-extern void fn_80184C7C(...);
+extern void fn_80184C7C(void *, int, int, int);
 extern void fn_80190C24(...);
 extern void fn_80190D9C(...);
 extern void* fn_80193DD8(void *);
@@ -57,36 +57,22 @@ extern int lbl_80367240;
 extern int lbl_80368DC4;
 extern double lbl_8036AB60;
 
-asm void fn_8016EC74(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x18(r3)
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L6ecac
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L6ecac:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L6ecc8
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L6ecc8
-    bl fn_80138808
-    L6ecc8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016EC74(void *arg0) {
+    char *inner = (char *)*(void **)((char *)arg0 + 0x18);
+    void *menu = *(void **)BMapMenuState;
+    void *p;
+    void *q;
+
+    if (menu != 0) {
+        fn_80184C7C(menu, 0, 4, 0);
+    }
+    p = *(void **)(inner + 0x44);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x3c);
+        if (q != 0) {
+            fn_80138808(p, q);
+        }
+    }
 }
 
 asm void fn_8016ECDC(...) {
@@ -179,36 +165,22 @@ asm void fn_8016ED6C(...) {
     blr
 }
 
-asm void fn_8016EE14(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x18(r3)
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L6ee4c
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L6ee4c:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L6ee68
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L6ee68
-    bl fn_80138808
-    L6ee68:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016EE14(void *arg0) {
+    char *inner = (char *)*(void **)((char *)arg0 + 0x18);
+    void *menu = *(void **)BMapMenuState;
+    void *p;
+    void *q;
+
+    if (menu != 0) {
+        fn_80184C7C(menu, 0, 4, 0);
+    }
+    p = *(void **)(inner + 0x44);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x3c);
+        if (q != 0) {
+            fn_80138808(p, q);
+        }
+    }
 }
 
 void fn_8016EE7C(void) {
@@ -503,43 +475,18 @@ void fn_8016F32C(void *arg0) {
     MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
-asm void fn_8016F378(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x5c(r3)
-    bl fn_8000A3F8
-    lwz r3, 0x5c(r30)
-    bl fn_8000C5E0
-    lwz r3, 0x5c(r30)
-    lbz r31, 0x62(r3)
-    extsb r31, r31
-    bl fn_80023FF4
-    lwz r3, 0x5c(r30)
-    stb r31, 0x62(r3)
-    lwz r3, 0x60(r30)
-    bl fn_8000A420
-    mr r3, r30
-    bl fn_8013FEC0
-    mr r3, r30
-    li r4, 0x100
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r30
-    bl MoveWorkValueToEnd
-    mr r3, r30
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F378(void *arg0) {
+    int v;
+
+    fn_8000A3F8(*(void **)((char *)arg0 + 0x5c));
+    fn_8000C5E0(*(void **)((char *)arg0 + 0x5c));
+    v = *(signed char *)((char *)*(void **)((char *)arg0 + 0x5c) + 0x62);
+    fn_80023FF4(*(void **)((char *)arg0 + 0x5c));
+    *(signed char *)((char *)*(void **)((char *)arg0 + 0x5c) + 0x62) = v;
+    fn_8000A420(*(void **)((char *)arg0 + 0x60));
+    fn_8013FEC0(arg0);
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, 0x100, 0));
+    ProcClearCallback(arg0);
 }
 
 asm void fn_8016F404(...) {
