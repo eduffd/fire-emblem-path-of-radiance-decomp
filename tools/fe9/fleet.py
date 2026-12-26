@@ -220,9 +220,24 @@ def resolve_wt(root: Path, slot: str, override: str | None) -> Path:
     rec = wtmod._read_record(wt) if wt.exists() else None
     if rec is not None and rec.get("name", wt.name) == slot:
         return wt
-    for row in wtmod.list_worktrees(root):
-        if row["name"] == slot and row["exists"]:
-            return Path(row["path"])
+    registered = wtmod._registered(root)
+    for rec_path in sorted((root / wtmod.FLEET).glob(f"*/{wtmod.RECORD}")):
+        rec = wtmod._read_record(rec_path.parent) or {}
+        if (rec.get("name", rec_path.parent.name) == slot
+                and os.path.lexists(rec_path.parent)):
+            return Path(str(rec_path.parent))
+    reg_real = {os.path.realpath(p): (p, b)
+                for p, b in registered.items()}
+    fleet_prefix = str((root / wtmod.FLEET).resolve()) + os.sep
+    seen = {os.path.realpath(p.parent)
+            for p in (root / wtmod.FLEET).glob(f"*/{wtmod.RECORD}")}
+    for rp, (rpath, _branch) in sorted(reg_real.items()):
+        if rp in seen or not rp.startswith(fleet_prefix):
+            continue
+        cand = Path(rpath)
+        rec = wtmod._read_record(cand) or {}
+        if rec.get("name", cand.name) == slot and os.path.lexists(rpath):
+            return cand
     raise Refusal(
         f"slot {slot} is not a live fleet worktree\n"
         f"    fix: python3 -m tools.fe9.worktree new {slot}   (or pass "
