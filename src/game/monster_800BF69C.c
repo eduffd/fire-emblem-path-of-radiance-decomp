@@ -1,20 +1,20 @@
 
-extern void FindProcInstanceByName(...);
-extern void fn_8000BD98(...);
+extern void* FindProcInstanceByName(void*);
+extern void fn_8000BD98(void*);
 extern void DestroyProcInstances(...);
 extern void ProcJumpToLabel(...);
 extern void* FindProcInstance(void*);
 extern void ProcClearCallback(...);
-extern void DestroyProcInstance(...);
-extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
-extern void FindNamedEntry(...);
+extern void DestroyProcInstance(void*);
+extern void* CreateProcChild(void*, void*);
+extern void CreateProcInstance(void*, void*);
+extern void* FindNamedEntry(void*, void*);
 extern void* fn_80013B60(void*);
-extern void fn_800142D4(...);
+extern void fn_800142D4(void*);
 extern void fn_8001520C(...);
 extern void BuildPhaseForceMask(...);
 extern void fn_80018AE4(...);
-extern void fn_80018AF4(...);
+extern void fn_80018AF4(void);
 extern unsigned int fn_80019E8C(void *);
 extern void fn_8002846C(...);
 extern void fn_80089650(int, int);
@@ -28,7 +28,7 @@ extern int fn_800BDD08(unsigned char*, void*);
 extern void fn_800BF87C(...);
 extern int fn_800BFECC(void *);
 extern int fn_800C0190(void*);
-extern void fn_800C03DC(...);
+extern int fn_800C03DC(void*);
 extern void* fn_800C273C(void*, unsigned short);
 extern void HasSkill(...);
 extern void fn_8011D908(...);
@@ -1018,39 +1018,31 @@ asm void fn_800C02D4(...) {
     blr
 }
 
-asm void fn_800C03DC(...) {
-    nofralloc
-    lha r5, 0x18(r3)
-    extsh. r0, r5
-    blt LC0404
-    lis r4, BMapState@ha
-    addi r4, r4, BMapState@l
-    lbz r0, 0x11(r4)
-    cmpw r5, r0
-    beq LC0404
-    li r3, 0x0
-    blr
-    LC0404:
-    lha r5, 0x14(r3)
-    extsh. r0, r5
-    bne LC0418
-    li r3, 0x1
-    blr
-    LC0418:
-    lis r4, BMapState@ha
-    addi r4, r4, BMapState@l
-    lha r6, 0x12(r4)
-    cmpw r5, r6
-    ble LC0434
-    li r3, 0x0
-    blr
-    LC0434:
-    lha r0, 0x16(r3)
-    srwi r3, r6, 31
-    srawi r4, r0, 31
-    subfc r0, r6, r0
-    adde r3, r4, r3
-    blr
+int fn_800C03DC(void *arg0) {
+    short v18;
+    short v14;
+    short v16;
+    short limit;
+
+    v18 = *(short *)((char *)arg0 + 0x18);
+    if (v18 < 0) {
+        goto check_position;
+    }
+    if (v18 == BMapState[0x11]) {
+        goto check_position;
+    }
+    return 0;
+check_position:
+    v14 = *(short *)((char *)arg0 + 0x14);
+    if (v14 == 0) {
+        return 1;
+    }
+    limit = *(short *)(BMapState + 0x12);
+    if (v14 > limit) {
+        return 0;
+    }
+    v16 = *(short *)((char *)arg0 + 0x16);
+    return v16 >= limit;
 }
 
 int fn_800C044C(int arg0) {
@@ -1067,50 +1059,20 @@ int fn_800C044C(int arg0) {
     return count;
 }
 
-asm void fn_800C04B0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    li r3, 0x0
-    bl fn_80013B60
-    mr r30, r3
-    b LC0520
-    LC04e8:
-    lbz r0, 0xc(r30)
-    extsb r0, r0
-    cmpw r0, r28
-    bne LC0514
-    mr r12, r29
-    mr r3, r30
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    beq LC0514
-    addi r31, r31, 0x1
-    LC0514:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LC0520:
-    cmplwi r30, 0x0
-    bne LC04e8
-    lwz r0, 0x24(r1)
-    mr r3, r31
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800C04B0(int arg0, unsigned char (*cb)(void*)) {
+    int count = 0;
+    void* p;
+
+    p = fn_80013B60(0);
+    while (p != 0) {
+        if ((signed char)((unsigned char*)p)[0xc] == arg0) {
+            if (cb(p)) {
+                count++;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    return count;
 }
 
 asm void fn_800C054C(...) {
@@ -1244,141 +1206,58 @@ asm void fn_800C068C(...) {
     blr
 }
 
-asm void fn_800C0750(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80284E78@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80284E78@l
-    lwz r0, lbl_80367110(r0)
-    ori r0, r0, 0x10
-    stw r0, lbl_80367110(r0)
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq LC0784
-    lwz r0, 0x4(r3)
-    b LC0788
-    LC0784:
-    li r0, 0x0
-    LC0788:
-    cmplwi r3, 0x0
-    stw r0, lbl_80367848(r0)
-    bne LC07c4
-    lis r3, lbl_8026FC78@ha
-    addi r3, r3, lbl_8026FC78@l
-    addi r3, r3, 0x138
-    bl FindProcInstanceByName
-    lis r5, lbl_80284E78@ha
-    mr r4, r3
-    addi r3, r5, lbl_80284E78@l
-    bl CreateProcChild
-    lis r5, lbl_80284E30@ha
-    mr r4, r3
-    addi r3, r5, lbl_80284E30@l
-    bl CreateProcInstance
-    LC07c4:
-    lis r3, lbl_80284AC8@ha
-    addi r3, r3, lbl_80284AC8@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq LC07e0
-    lwz r0, 0x4(r3)
-    b LC07e4
-    LC07e0:
-    li r0, 0x0
-    LC07e4:
-    lis r3, lbl_8026FC78@ha
-    stw r0, lbl_8036784C(r0)
-    addi r3, r3, lbl_8026FC78@l
-    addi r3, r3, 0xe3
-    bl fn_8000BD98
-    lis r3, lbl_80320080@ha
-    addi r3, r3, lbl_80320080@l
-    bl fn_800142D4
-    bl fn_80018AF4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C0750(void) {
+    void* proc;
+    void* child;
+
+    lbl_80367110 |= 0x10;
+    proc = FindProcInstance(lbl_80284E78);
+    if (proc != 0) {
+        lbl_80367848 = *(int*)((char*)proc + 4);
+    } else {
+        lbl_80367848 = 0;
+    }
+    if (proc == 0) {
+        child = CreateProcChild(lbl_80284E78, FindProcInstanceByName(lbl_8026FC78 + 0x138));
+        CreateProcInstance(lbl_80284E30, child);
+    }
+    proc = FindProcInstance(lbl_80284AC8);
+    if (proc != 0) {
+        lbl_8036784C = *(int*)((char*)proc + 4);
+    } else {
+        lbl_8036784C = 0;
+    }
+    fn_8000BD98(lbl_8026FC78 + 0xe3);
+    fn_800142D4(lbl_80320080);
+    fn_80018AF4();
 }
 
-asm void fn_800C0818(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8028D4F8@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r4, lbl_8028D4F8@l
-    bl FindProcInstance
-    mr. r31, r3
-    beq LC0894
-    clrlwi. r0, r30, 24
-    beq LC088c
-    lis r4, BMapState@ha
-    lis r3, lbl_8026FC78@ha
-    addi r5, r4, BMapState@l
-    addi r4, r3, lbl_8026FC78@l
-    addi r3, r5, 0xb4
-    addi r4, r4, 0x11c
-    bl fn_800BDBC8
-    lwz r0, lbl_80367110(r0)
-    li r3, 0x0
-    li r4, 0x0
-    clrrwi r0, r0, 1
-    stw r0, lbl_80367110(r0)
-    bl fn_80089650
-    li r3, 0x0
-    li r4, 0x0
-    bl fn_8008A290
-    LC088c:
-    mr r3, r31
-    bl DestroyProcInstance
-    LC0894:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C0818(unsigned char flag) {
+    void* proc;
+
+    proc = FindProcInstance(lbl_8028D4F8);
+    if (proc == 0) {
+        return;
+    }
+    if (flag != 0) {
+        fn_800BDBC8(BMapState + 0xb4, lbl_8026FC78 + 0x11c);
+        lbl_80367110 &= ~1;
+        fn_80089650(0, 0);
+        fn_8008A290(0, 0);
+    }
+    DestroyProcInstance(proc);
 }
 
-asm void fn_800C08AC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    bl FindNamedEntry
-    mr. r31, r3
-    beq LC090c
-    lis r3, lbl_8028D4F8@ha
-    mr r4, r30
-    addi r3, r3, lbl_8028D4F8@l
-    bl CreateProcChild
-    lis r5, BMapState@ha
-    lis r4, lbl_8026FC78@ha
-    addi r4, r4, lbl_8026FC78@l
-    stw r31, 0x30(r3)
-    addi r3, r5, BMapState@l
-    addi r3, r3, 0xb4
-    addi r4, r4, 0x11c
-    bl fn_800BDBC8
-    lwz r0, lbl_80367110(r0)
-    clrrwi r0, r0, 1
-    stw r0, lbl_80367110(r0)
-    LC090c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C08AC(void* arg0, void* arg1) {
+    void* p;
+
+    p = FindNamedEntry(arg0, arg1);
+    if (p == 0) {
+        return;
+    }
+    *(void**)((char*)CreateProcChild(lbl_8028D4F8, arg1) + 0x30) = p;
+    fn_800BDBC8(BMapState + 0xb4, lbl_8026FC78 + 0x11c);
+    lbl_80367110 &= ~1;
 }
 
 void fn_800C0924(void) {

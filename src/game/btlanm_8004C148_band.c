@@ -2,8 +2,8 @@
 extern void GXBegin(...);
 extern void GXClearVtxDesc(...);
 extern void GXCopyTex(...);
-extern void GXInitTexObj(...);
-extern void GXInitTexObjLOD(...);
+extern void GXInitTexObj(void*, void*, int, int, int, int, int, int);
+extern void GXInitTexObjLOD(void*, int, int, float, float, float, int, int, int);
 extern void GXInvalidateTexAll(...);
 extern void GXLoadPosMtxImm(...);
 extern void GXLoadTexMtxImm(...);
@@ -44,7 +44,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void BuildPhaseForceMask(...);
 extern void fn_80018ADC(...);
 extern void fn_80023068(...);
-extern void GetBMap(...);
+extern void* GetBMap(void);
 extern void fn_80040B1C(...);
 extern void fn_8004C444(...);
 extern void fn_8004C80C(...);
@@ -1527,58 +1527,17 @@ asm void fn_8004D3A4(...) {
     blr
 }
 
-asm void fn_8004D5D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r5, 0xa0
-    li r6, 0x78
-    stw r0, 0x14(r1)
-    li r7, 0x0
-    li r8, 0x0
-    li r9, 0x0
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r10, 0x0
-    lwz r4, lbl_803672B8(r0)
-    bl GXInitTexObj
-    lfs f1, lbl_80368FCC(r0)
-    mr r3, r31
-    li r4, 0x1
-    li r5, 0x1
-    fmr f2, f1
-    li r6, 0x0
-    fmr f3, f1
-    li r7, 0x0
-    li r8, 0x0
-    bl GXInitTexObjLOD
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8004D5D4(void *arg0) {
+    GXInitTexObj(arg0, (void *)lbl_803672B8, 0xa0, 0x78, 0, 0, 0, 0);
+    GXInitTexObjLOD(arg0, 1, 1, lbl_80368FCC, lbl_80368FCC, lbl_80368FCC, 0, 0, 0);
 }
 
-asm void fn_8004D644(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl GetBMap
-    lwz r0, 0x64(r3)
-    rlwinm. r0, r0, 0, 27, 27
-    beq L8004D678
-    lis r4, fn_8004D688@ha
-    li r3, 0x3
-    addi r5, r4, fn_8004D688@l
-    li r6, 0x0
-    li r4, 0x1
-    bl fn_80067708
-    L8004D678:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8004D644(void) {
+    void *bmap = GetBMap();
+
+    if ((*(unsigned int *)((char *)bmap + 0x64) & 0x10) != 0) {
+        fn_80067708(3, 1, (void *)fn_8004D688, 0);
+    }
 }
 
 asm void fn_8004D688(...) {

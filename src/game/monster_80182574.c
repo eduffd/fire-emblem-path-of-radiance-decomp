@@ -72,12 +72,12 @@ extern unsigned char BattleAnimState[];
 extern char lbl_8036723A;
 extern int lbl_80367240;
 extern char lbl_803681F0;
-extern int lbl_803681F4;
-extern int lbl_803681F8;
-extern int lbl_803681FC;
-extern int lbl_80368200;
-extern int lbl_80368204;
-extern int lbl_80368208;
+extern void *lbl_803681F4;
+extern void *lbl_803681F8;
+extern void *lbl_803681FC;
+extern void *lbl_80368200;
+extern void *lbl_80368204;
+extern void *lbl_80368208[2];
 extern double lbl_8036ACB8;
 extern float lbl_8036ACC0;
 
@@ -997,37 +997,16 @@ void fn_801832F8(void *arg0) {
     BuildMenuItems(&lbl_80368208, arg0, 0);
 }
 
-asm void fn_80183374(...) {
-    nofralloc
-    lis r4, lbl_802845E8@ha
-    lis r3, lbl_80286664@ha
-    addi r0, r4, lbl_802845E8@l
-    la r10, lbl_80368208
-    stw r0, 0x4(r10)
-    addi r0, r3, lbl_80286664@l
-    lis r9, lbl_802959A8@ha
-    lis r8, lbl_80295950@ha
-    lis r7, lbl_802958F8@ha
-    lis r6, lbl_802958A0@ha
-    lis r5, lbl_80295848@ha
-    lis r4, lbl_80295770@ha
-    lis r3, lbl_802957C8@ha
-    addi r9, r9, lbl_802959A8@l
-    addi r8, r8, lbl_80295950@l
-    addi r7, r7, lbl_802958F8@l
-    addi r6, r6, lbl_802958A0@l
-    addi r5, r5, lbl_80295848@l
-    addi r4, r4, lbl_80295770@l
-    stw r0, 0x4(r10)
-    addi r0, r3, lbl_802957C8@l
-    stw r9, lbl_803681F4(r0)
-    stw r8, lbl_803681F8(r0)
-    stw r7, lbl_803681FC(r0)
-    stw r6, lbl_80368200(r0)
-    stw r5, lbl_80368204(r0)
-    stw r4, lbl_80368208(r0)
-    stw r0, 0x4(r10)
-    blr
+void fn_80183374(void) {
+    lbl_80368208[1] = lbl_802845E8;
+    lbl_80368208[1] = lbl_80286664;
+    lbl_803681F4 = lbl_802959A8;
+    lbl_803681F8 = lbl_80295950;
+    lbl_803681FC = lbl_802958F8;
+    lbl_80368200 = lbl_802958A0;
+    lbl_80368204 = lbl_80295848;
+    lbl_80368208[0] = lbl_80295770;
+    lbl_80368208[1] = lbl_802957C8;
 }
 
 float fn_801833E8(void) {
