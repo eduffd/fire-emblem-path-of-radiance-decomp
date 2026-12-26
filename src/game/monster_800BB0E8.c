@@ -7,7 +7,7 @@ extern int fn_80036DE0(int, int);
 extern int fn_80036F5C(int, int);
 extern int fn_80036FC4(int, int);
 extern int fn_800BB9E0(void);
-extern void fn_800BB9E8(...);
+extern unsigned int fn_800BB9E8(unsigned char arg0);
 extern void fn_800BBA38(...);
 extern int fn_800BBB58(int, int);
 extern void fn_800BBC14(...);
@@ -671,32 +671,12 @@ int fn_800BB9E0(void) {
     return 1;
 }
 
-asm void fn_800BB9E8(...) {
-    nofralloc
-    clrlwi. r3, r3, 24
-    beq L_800BBA08
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r4, r0, r4
-    b L_800BBA0C
-    L_800BBA08:
-    li r4, 0x0
-    L_800BBA0C:
-    cmplwi r4, 0x0
-    beq L_800BBA20
-    lwz r0, 0x188(r4)
-    cmplwi r0, 0x0
-    bne L_800BBA28
-    L_800BBA20:
-    li r3, 0x0
-    blr
-    L_800BBA28:
-    lwz r0, 0x254(r4)
-    rlwinm r3, r0, 0, 8, 5
-    stw r3, 0x254(r4)
-    blr
+unsigned int fn_800BB9E8(unsigned char arg0) {
+    void* p = (arg0 != 0) ? UnitTable + (arg0 - 1) * 0x280 : 0;
+    if (p == 0 || *(void**)((char*)p + 0x188) == 0) {
+        return 0;
+    }
+    return (*(unsigned int*)((char*)p + 0x254) &= 0xFCFFFFFF);
 }
 
 asm void fn_800BBA38(...) {

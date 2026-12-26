@@ -1,61 +1,59 @@
+typedef struct Node {
+    struct Node* left;
+    struct Node* right;
+    void* parent;
+    unsigned short key;
+} Node;
 
-extern void fn_801FC518(...);
-extern char lbl_80366F08;
-extern char lbl_80366F09;
+typedef struct Tree {
+    unsigned int count;
+    Node* root;
+    Node* last;
+    unsigned int flags;
+} Tree;
 
-asm void fn_801FC43C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r7, r5
-    addi r9, r4, 0x4
-    stw r0, 0x14(r1)
-    li r8, 0x0
-    li r6, 0x1
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lhz r3, 0x0(r5)
-    li r5, 0x1
-    lwz r10, 0x4(r4)
-    b LFC49C
-    LFC470:
-    lhz r0, 0xc(r10)
-    mr r9, r10
-    cmplw r3, r0
-    bge LFC48C
-    lwz r10, 0x0(r10)
-    li r5, 0x1
-    b LFC49C
-    LFC48C:
-    mr r8, r10
-    lwz r10, 0x4(r10)
-    li r5, 0x0
-    li r6, 0x0
-    LFC49C:
-    cmplwi r10, 0x0
-    bne LFC470
-    cmplwi r8, 0x0
-    beq LFC4BC
-    lhz r3, 0xc(r8)
-    lhz r0, 0x0(r7)
-    cmplw r3, r0
-    bge LFC4D8
-    LFC4BC:
-    mr r3, r4
-    mr r4, r9
-    bl fn_801FC518
-    stw r3, 0x0(r31)
-    lbz r0, lbl_80366F08(r0)
-    stb r0, 0x4(r31)
-    b LFC4E4
-    LFC4D8:
-    stw r8, 0x0(r31)
-    lbz r0, lbl_80366F09(r0)
-    stb r0, 0x4(r31)
-    LFC4E4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct Result {
+    Node* node;
+    unsigned char flag;
+} Result;
+
+extern Node* fn_801FC518(Tree* tree, Node* parent, int left, int update, unsigned short* key);
+extern unsigned char lbl_80366F08;
+extern unsigned char lbl_80366F09;
+
+void fn_801FC43C(Result* out, Tree* tree, unsigned short* key) {
+    Node* found;
+    Node* parent;
+    Node* node;
+    int left;
+    int update;
+
+    parent = (Node*)&tree->root;
+    found = 0;
+    update = 1;
+    left = 1;
+    node = tree->root;
+    {
+        unsigned short keyval;
+        keyval = *key;
+        while (node != 0) {
+            parent = node;
+            if (keyval < node->key) {
+                node = node->left;
+                left = 1;
+            } else {
+                found = node;
+                node = node->right;
+                left = 0;
+                update = 0;
+            }
+        }
+    }
+    if (found == 0 || found->key < *(unsigned short*)((char*)key + 0)) {
+        out->node = fn_801FC518(tree, parent, left, update, key);
+        out->flag = lbl_80366F08;
+    } else {
+        out->node = found;
+        out->flag = lbl_80366F09;
+    }
 }
