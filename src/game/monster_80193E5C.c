@@ -1,23 +1,23 @@
 
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void fn_8003BE50(void *);
 extern void fn_8003C15C(...);
 extern void fn_80091D74(...);
 extern void HasSkill(...);
-extern void fn_8011D79C(...);
+extern void fn_8011D79C(void *);
 extern void fn_8013FE0C(void);
-extern void MoveWorkValueToEnd(...);
-extern void FindWorkValue(...);
+extern void MoveWorkValueToEnd(void *, void *);
+extern unsigned int FindWorkValue(void *, int, int);
 extern void fn_80140304(...);
-extern void StartSoundEffect(...);
-extern void SetObjectText(...);
+extern void StartSoundEffect(void *, int);
+extern void SetObjectText(unsigned int, void *);
 extern void fn_80183BE4(...);
 
 extern unsigned char lbl_8027A360[];
 extern unsigned char BMapMenuState[];
 extern int lbl_80367110;
-extern int lbl_80367240;
+extern void *lbl_80367240;
 extern unsigned short lbl_80367A58;
 
 void fn_80193E5C(void) {
@@ -122,120 +122,65 @@ asm void fn_80193F5C(...) {
     blr
 }
 
-asm void fn_80193FE0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    lwz r4, lbl_80367110(r0)
-    rlwinm. r0, r4, 0, 27, 27
-    beq L94010
-    rlwinm. r0, r4, 0, 26, 26
-    bne L94010
-    li r3, 0x1
-    L94010:
-    clrlwi. r0, r3, 24
-    bne L94050
-    lwz r3, lbl_80367240(r0)
-    lwz r4, 0x4(r3)
-    lwz r0, 0x8(r3)
-    xor r0, r0, r4
-    and r0, r4, r0
-    rlwinm. r0, r0, 0, 22, 23
-    beq L94050
-    lis r3, lbl_8027A360@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027A360@l
-    addi r3, r3, 0x17c
-    bl StartSoundEffect
-    mr r3, r31
-    bl ProcClearCallback
-    L94050:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80193FE0(void *self) {
+    int flags;
+    unsigned char v;
+    void *g;
+    int f4;
+    int f8;
+
+    flags = lbl_80367110;
+    v = 0;
+    if ((flags & 0x10) != 0 && (flags & 0x20) == 0) {
+        v = 1;
+    }
+    if (v) {
+        return;
+    }
+    g = lbl_80367240;
+    f4 = *(int *)((char *)g + 4);
+    f8 = *(int *)((char *)g + 8);
+    if ((f4 & (f8 ^ f4)) & 0x300) {
+        StartSoundEffect((char *)lbl_8027A360 + 0x17c, 0x64);
+        ProcClearCallback(self);
+    }
 }
 
-asm void fn_80194064(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x44(r3)
-    lwz r3, 0x20(r3)
-    bl fn_8011D79C
-    lwz r6, 0x44(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x34(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq L940ac
-    mr r4, r31
-    bl SetObjectText
-    L940ac:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80194064(void *self) {
+    void *p;
+    unsigned int res;
+
+    fn_8011D79C(*(void **)((char *)*(void **)((char *)self + 0x44) + 0x20));
+    p = *(void **)((char *)*(void **)((char *)self + 0x44) + 0x34);
+    res = FindWorkValue(self, -0x1000, 0);
+    if (res != 0) {
+        SetObjectText(res, p);
+    }
 }
 
-asm void fn_801940C0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, -0x1000
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r4, lbl_80367110(r0)
-    li r3, 0x0
-    rlwinm. r0, r4, 0, 27, 27
-    beq L94108
-    rlwinm. r0, r4, 0, 26, 26
-    bne L94108
-    li r3, 0x1
-    L94108:
-    clrlwi. r0, r3, 24
-    bne L94160
-    lwz r3, lbl_80367240(r0)
-    lwz r4, 0x4(r3)
-    lwz r0, 0x8(r3)
-    xor r0, r0, r4
-    and r0, r4, r0
-    rlwinm. r0, r0, 0, 22, 23
-    beq L94160
-    lwz r4, 0x40(r31)
-    mr r3, r31
-    bl MoveWorkValueToEnd
-    lwz r3, 0x44(r31)
-    lwz r3, 0x1c(r3)
-    bl fn_8011D79C
-    lis r3, lbl_8027A360@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027A360@l
-    addi r3, r3, 0x17c
-    bl StartSoundEffect
-    mr r3, r31
-    bl ProcClearCallback
-    L94160:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801940C0(void *self) {
+    int flags;
+    unsigned char v;
+    void *g;
+    int f4;
+    int f8;
+
+    MoveWorkValueToEnd(self, (void *)FindWorkValue(self, -0x1000, 0));
+    flags = lbl_80367110;
+    v = 0;
+    if ((flags & 0x10) != 0 && (flags & 0x20) == 0) {
+        v = 1;
+    }
+    if (v) {
+        return;
+    }
+    g = lbl_80367240;
+    f4 = *(int *)((char *)g + 4);
+    f8 = *(int *)((char *)g + 8);
+    if ((f4 & (f8 ^ f4)) & 0x300) {
+        MoveWorkValueToEnd(self, *(void **)((char *)self + 0x40));
+        fn_8011D79C(*(void **)((char *)*(void **)((char *)self + 0x44) + 0x1c));
+        StartSoundEffect((char *)lbl_8027A360 + 0x17c, 0x64);
+        ProcClearCallback(self);
+    }
 }

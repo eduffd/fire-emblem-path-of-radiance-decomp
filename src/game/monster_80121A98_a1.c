@@ -15,7 +15,7 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *arg0);
 extern void DestroyProcInstance(...);
 extern void *fn_8000CA64(void *);
 extern void CreateProcChild(...);
@@ -26,8 +26,8 @@ extern void HeapAlloc(...);
 extern void fn_80109180(...);
 extern void fn_80109BB4(...);
 extern void fn_80109C80(...);
-extern void fn_80120C2C(...);
-extern void fn_80120CFC(...);
+extern unsigned char fn_80120C2C(void);
+extern void fn_80120CFC(void *arg0);
 extern void fn_80121630(...);
 extern void fn_80122A74(void *arg0, void *arg1);
 extern void StartSoundEffect(...);
@@ -41,7 +41,7 @@ extern unsigned char lbl_802902D8[];
 extern unsigned char BMapState[];
 extern int lbl_80367110;
 extern int lbl_80367240;
-extern short lbl_80367A58;
+extern unsigned short lbl_80367A58;
 extern double lbl_8036A2A8;
 extern float lbl_8036A2B0;
 extern float lbl_8036A2B4;
@@ -111,31 +111,12 @@ asm void fn_80122170(...) {
     blr
 }
 
-asm void fn_801221E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    la r3, lbl_80367A58
-    bl fn_80120CFC
-    bl fn_80120C2C
-    lhz r0, lbl_80367A58(r0)
-    rlwinm. r0, r0, 0, 22, 22
-    bne L2221c
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 30
-    beq L22224
-    L2221c:
-    mr r3, r31
-    bl ProcClearCallback
-    L22224:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801221E4(void *arg0) {
+    fn_80120CFC(&lbl_80367A58);
+    fn_80120C2C();
+    if ((lbl_80367A58 & 0x200) || (lbl_80367110 & 3)) {
+        ProcClearCallback(arg0);
+    }
 }
 
 void fn_80122238(void *arg0, void *arg1) {

@@ -23,7 +23,7 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *, int);
 extern void ProcClearCallback(...);
 extern void* CreateProcInstance(void *, void *);
 extern void fn_8000CEE4(...);
@@ -164,51 +164,23 @@ LA6C10:
     blr
 }
 
-asm void fn_800A6C24(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    lis r5, MapGrid@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, BMapState@l
-    addi r5, r5, MapGrid@l
-    lfs f1, 0x524(r4)
-    lfs f0, 0x528(r4)
-    fctiwz f1, f1
-    fctiwz f0, f0
-    stfd f1, 0x8(r1)
-    stfd f0, 0x10(r1)
-    lwz r4, 0xc(r1)
-    lwz r0, 0x14(r1)
-    extsb r4, r4
-    extsb r0, r0
-    add r4, r5, r4
-    slwi r0, r0, 6
-    add r4, r4, r0
-    lbz r4, 0xd(r4)
-    cmplwi r4, 0x0
-    beq LA6C98
-    subi r0, r4, 0x1
-    lis r4, UnitTable@ha
-    mulli r5, r0, 0x280
-    addi r0, r4, UnitTable@l
-    add r0, r0, r5
-    b LA6C9C
-LA6C98:
-    li r0, 0x0
-LA6C9C:
-    stw r0, 0x30(r3)
-    lwz r0, 0x30(r3)
-    cmplwi r0, 0x0
-    bne LA6CB4
-    li r4, 0x7
-    bl ProcJumpToLabel
-LA6CB4:
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800A6C24(void *arg0) {
+    unsigned char c;
+    void *unit;
+    signed char x;
+    signed char y;
+    x = *(float *)(BMapState + 0x524);
+    y = *(float *)(BMapState + 0x528);
+    c = MapGrid[(signed char)x + ((signed char)y << 6) + 0xd];
+    if (c != 0) {
+        unit = (void *)(UnitTable + (c - 1) * 0x280);
+    } else {
+        unit = 0;
+    }
+    *(void **)((char *)arg0 + 0x30) = unit;
+    if (*(void **)((char *)arg0 + 0x30) == 0) {
+        ProcJumpToLabel(arg0, 7);
+    }
 }
 
 asm void fn_800A6CC4(...) {

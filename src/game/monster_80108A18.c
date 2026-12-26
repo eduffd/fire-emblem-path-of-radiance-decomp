@@ -6,7 +6,7 @@ extern void fn_80009C20(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void DestroyProcInstances(...);
-extern void fn_8000BF6C(...);
+extern void fn_8000BF6C(void *, void (*)(void *));
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void *CreateProcChild(void *, void *);
@@ -26,7 +26,7 @@ extern void fn_80108970(...);
 extern void fn_8010913C(void *);
 extern void *fn_80109180(void *, void *);
 extern void fn_80109F88(void *, void *);
-extern void fn_8011D484(...);
+extern void *fn_8011D484(void);
 extern int strcmp(const char *, const char *);
 
 extern unsigned char jumptable_8028F40C[];
@@ -499,41 +499,17 @@ asm void fn_80109020(...) {
     blr
 }
 
-asm void fn_801090C0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x0(r3)
-    cmpwi r0, 0x54
-    bne L80109104
-    lbz r0, 0x1(r3)
-    cmpwi r0, 0x42
-    bne L80109104
-    lbz r0, 0x2(r3)
-    cmpwi r0, 0x47
-    bne L80109104
-    lbz r0, 0x3(r3)
-    extsb. r0, r0
-    bne L80109104
-    bl fn_8011D484
-    b L8010912C
-    L80109104:
-    li r0, 0x0
-    lis r5, lbl_8028F390@ha
-    lis r4, fn_8010913C@ha
-    stw r0, lbl_803679DC(r0)
-    addi r0, r5, lbl_8028F390@l
-    stw r3, lbl_803679D8(r0)
-    addi r4, r4, fn_8010913C@l
-    mr r3, r0
-    bl fn_8000BF6C
-    lwz r3, lbl_803679DC(r0)
-    L8010912C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801090C0(void *arg0) {
+    if (*(char *)((char *)arg0 + 0) == 0x54 &&
+        *(char *)((char *)arg0 + 1) == 0x42 &&
+        *(char *)((char *)arg0 + 2) == 0x47 &&
+        *(char *)((char *)arg0 + 3) == 0) {
+        return fn_8011D484();
+    }
+    lbl_803679DC = 0;
+    lbl_803679D8 = (int)arg0;
+    fn_8000BF6C(lbl_8028F390, fn_8010913C);
+    return (void *)lbl_803679DC;
 }
 
 void fn_8010913C(void *arg0) {
