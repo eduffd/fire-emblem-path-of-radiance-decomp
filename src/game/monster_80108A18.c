@@ -11,7 +11,7 @@ extern void ProcClearCallback(...);
 extern void DestroyProcInstance(...);
 extern void *CreateProcChild(void *, void *);
 extern void *CreateProcInstance(void *, int);
-extern void FindNamedData(...);
+extern void *FindNamedData(void *);
 extern void fn_8005C8B4(...);
 extern void fn_800AA1CC(void *);
 extern void fn_800AA208(void);
@@ -174,52 +174,30 @@ asm void fn_80108A18(...) {
     blr
 }
 
-asm void fn_80108BD0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r6
-    stw r30, 0x18(r1)
-    mr r30, r5
-    stw r29, 0x14(r1)
-    mr r29, r4
-    bl FindNamedData
-    lwz r7, 0x14(r3)
-    addi r4, r29, 0x2
-    add r6, r29, r31
-    addi r0, r30, 0x2
-    sth r4, 0x8(r7)
-    subi r5, r6, 0x4
-    addi r4, r30, 0x72
-    subi r6, r6, 0x32
-    sth r0, 0xa(r7)
-    addi r0, r29, 0x32
-    sth r5, 0xc(r7)
-    sth r4, 0xe(r7)
-    lwz r4, 0x18(r3)
-    sth r29, 0x18(r4)
-    sth r29, 0x14(r4)
-    sth r30, 0x1a(r4)
-    sth r30, 0x16(r4)
-    lwz r4, 0x1c(r3)
-    sth r6, 0x18(r4)
-    sth r6, 0x14(r4)
-    sth r30, 0x1a(r4)
-    sth r30, 0x16(r4)
-    lwz r3, 0x20(r3)
-    sth r0, 0x14(r3)
-    sth r6, 0x18(r3)
-    sth r30, 0x1a(r3)
-    sth r30, 0x16(r3)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80108BD0(void *arg0, int arg1, int arg2, int arg3) {
+    unsigned char *p = (unsigned char *)FindNamedData(arg0);
+    unsigned char *q = *(unsigned char **)(p + 0x14);
+    unsigned char *r;
+
+    *(unsigned short *)(q + 8) = arg1 + 2;
+    *(unsigned short *)(q + 0xa) = arg2 + 2;
+    *(unsigned short *)(q + 0xc) = arg1 + arg3 - 4;
+    *(unsigned short *)(q + 0xe) = arg2 + 0x72;
+    r = *(unsigned char **)(p + 0x18);
+    *(unsigned short *)(r + 0x18) = arg1;
+    *(unsigned short *)(r + 0x14) = arg1;
+    *(unsigned short *)(r + 0x1a) = arg2;
+    *(unsigned short *)(r + 0x16) = arg2;
+    r = *(unsigned char **)(p + 0x1c);
+    *(unsigned short *)(r + 0x18) = arg1 + arg3 - 0x32;
+    *(unsigned short *)(r + 0x14) = arg1 + arg3 - 0x32;
+    *(unsigned short *)(r + 0x1a) = arg2;
+    *(unsigned short *)(r + 0x16) = arg2;
+    r = *(unsigned char **)(p + 0x20);
+    *(unsigned short *)(r + 0x14) = arg1 + 0x32;
+    *(unsigned short *)(r + 0x18) = arg1 + arg3 - 0x32;
+    *(unsigned short *)(r + 0x1a) = arg2;
+    *(unsigned short *)(r + 0x16) = arg2;
 }
 
 void fn_80108C80(void *arg0, void *arg1) {
