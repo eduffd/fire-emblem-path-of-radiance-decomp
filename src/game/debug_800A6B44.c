@@ -39,8 +39,8 @@ extern void fn_80055C8C(...);
 extern void fn_80059208(...);
 extern void LinearInterpolate(...);
 extern void fn_8005AC24(...);
-extern void fn_8006D8E8(...);
-extern void fn_8006D948(...);
+extern void fn_8006D8E8(void *);
+extern void *fn_8006D948(void *);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8006EEFC(...);
 extern void fn_800793EC(...);
@@ -48,7 +48,7 @@ extern void fn_8007C3BC(...);
 extern void fn_8007C484(...);
 extern void fn_8007C4D4(...);
 extern void fn_8008CFB4(...);
-extern void fn_800A70A0(...);
+extern void fn_800A70A0(void *);
 extern void fn_800A70DC(...);
 extern void fn_800A7938(...);
 extern void fn_800A7EC0(...);
@@ -438,25 +438,12 @@ void fn_800A6FB8(void *p) {
     *(int *)((char *)p + 0x30) = 0;
 }
 
-asm void fn_800A6FD4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x40(r3)
-    cmplwi r3, 0x0
-    beq LA6FF8
-    bl fn_8006D8E8
-LA6FF8:
-    li r0, 0x0
-    stw r0, 0x40(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A6FD4(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x40);
+    if (p != 0) {
+        fn_8006D8E8(p);
+    }
+    *(void **)((char *)arg0 + 0x40) = 0;
 }
 
 asm void fn_800A7014(...) {
@@ -498,23 +485,8 @@ asm void fn_800A7014(...) {
     blr
 }
 
-asm void fn_800A70A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E378@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_8026E378@l
-    addi r3, r3, 0x28
-    bl fn_8006D948
-    stw r3, 0x40(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A70A0(void *arg0) {
+    *(void **)((char *)arg0 + 0x40) = fn_8006D948((char *)lbl_8026E378 + 0x28);
 }
 
 asm void fn_800A70DC(...) {
