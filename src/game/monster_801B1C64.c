@@ -78,7 +78,7 @@ extern void HeapAlloc(void);
 extern void HeapFree(void *);
 extern void *HeapAllocWrapper(int, const char *, int);
 extern void SetString(void);
-extern void fn_8011D79C(void);
+extern void fn_8011D79C(void *);
 extern void fn_8011D908(void);
 extern void fn_80134280(void);
 extern void fn_801343F8(void);
@@ -106,7 +106,7 @@ extern void GetPaletteColor(void);
 extern void fn_801905FC(void);
 extern void *fn_801B31E4(void *);
 extern void fn_801B3220(void);
-extern void fn_801B32C8(...);
+extern void fn_801B32C8(void *, void *);
 extern void fn_801B484C(...);
 extern void fn_801B5E2C(void *);
 extern void fn_801B6064(void *, short *);
@@ -878,32 +878,16 @@ asm void fn_801B224C(...) {
     blr
 }
 
-asm void fn_801B2644(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x6c(r3)
-    lwz r3, 0xc(r3)
-    bl fn_8011D79C
-    lwz r6, 0x6c(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x6c(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LB268c
-    mr r4, r31
-    bl SetObjectText
-    LB268c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B2644(void *arg0) {
+    void *target;
+    unsigned int res;
+
+    fn_8011D79C(*(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0xc));
+    target = *(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0x6c);
+    res = FindWorkValue(arg0, -0x1000, 0);
+    if (res != 0) {
+        SetObjectText(res, target);
+    }
 }
 
 asm void fn_801B26A0(...) {
@@ -1690,36 +1674,12 @@ void fn_801B3258(void *arg0, void *arg1) {
     *(int *)((char *)*(void **)((char *)proc + 0x30) + 0x10) = 1;
 }
 
-asm void fn_801B32C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80297984@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r5, lbl_80297984@l
-    bl CreateProcChild
-    lis r4, lbl_8027C128@ha
-    mr r31, r3
-    addi r4, r4, lbl_8027C128@l
-    li r3, 0x114
-    addi r4, r4, 0x68
-    li r5, 0x0
-    bl HeapAllocWrapper
-    stw r3, 0x30(r31)
-    li r0, 0x0
-    lwz r3, 0x30(r31)
-    stw r30, 0x14(r3)
-    lwz r3, 0x30(r31)
-    stw r0, 0x10(r3)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B32C8(void *arg0, void *arg1) {
+    void *proc = CreateProcChild(lbl_80297984, arg1);
+
+    *(void **)((char *)proc + 0x30) = HeapAllocWrapper(0x114, lbl_8027C128 + 0x68, 0);
+    *(void **)((char *)*(void **)((char *)proc + 0x30) + 0x14) = arg0;
+    *(int *)((char *)*(void **)((char *)proc + 0x30) + 0x10) = 0;
 }
 
 void fn_801B3338(void *arg0) {

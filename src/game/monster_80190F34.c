@@ -1,12 +1,12 @@
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void fn_8011D79C(...);
+extern void fn_8011D79C(void *arg0);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
-extern void FindWorkValue(...);
+extern void *FindWorkValue(void *arg0, int arg1, int arg2);
 extern void fn_80140304(...);
 extern void StartSoundEffect(...);
-extern void SetObjectText(...);
+extern void SetObjectText(void *arg0, void *arg1);
 extern void fn_80193C3C(...);
 
 extern unsigned char lbl_80279DF0[];
@@ -164,32 +164,15 @@ asm void fn_801910B4(...) {
     blr
 }
 
-asm void fn_80191138(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x68(r3)
-    lwz r3, 0x40(r3)
-    bl fn_8011D79C
-    lwz r6, 0x68(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x58(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq L91180
-    mr r4, r31
-    bl SetObjectText
-    L91180:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80191138(void *arg0) {
+    void *v;
+    void *found;
+    fn_8011D79C(*(void **)((char *)*(void **)((char *)arg0 + 0x68) + 0x40));
+    v = *(void **)((char *)*(void **)((char *)arg0 + 0x68) + 0x58);
+    found = FindWorkValue(arg0, -0x1000, 0);
+    if (found != 0) {
+        SetObjectText(found, v);
+    }
 }
 
 asm void fn_80191194(...) {
