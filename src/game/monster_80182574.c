@@ -1,9 +1,9 @@
 
 extern void ProcJumpToLabel(...);
-extern void CreateProcChild(...);
-extern void ResolveMessageText(...);
-extern void fn_80015610(...);
-extern void fn_80017240(...);
+extern void *CreateProcChild(void *, void *);
+extern void *ResolveMessageText(void *);
+extern unsigned char fn_80015610(void *, void *);
+extern void *fn_80017240(void *);
 extern void fn_80017290(...);
 extern void fn_800172D4(...);
 extern void fn_80019E48(...);
@@ -13,13 +13,13 @@ extern void fn_80022748(...);
 extern void fn_800227F8(...);
 extern void fn_80022DAC(...);
 extern void SetActiveMapGrid(...);
-extern void BuildMenuItems(...);
+extern void BuildMenuItems(void *, void *, int);
 extern void GetItemSlot(...);
 extern void fn_80037E00(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
 extern void fn_8009197C(...);
-extern void fn_80091A1C(...);
+extern void fn_80091A1C(void *);
 extern void fn_8009339C(...);
 extern void fn_800AA794(...);
 extern void fn_800BE968(...);
@@ -30,7 +30,7 @@ extern void fn_80101448(...);
 extern void fn_801014BC(...);
 extern void fn_80101F0C(...);
 extern void fn_801025BC(...);
-extern void HasSkill(...);
+extern int HasSkill(void *, int);
 extern void fn_8010AC58(...);
 extern void fn_8010B658(...);
 extern void fn_8010B8E4(...);
@@ -42,11 +42,11 @@ extern void fn_8010C504(...);
 extern void fn_8010F52C(...);
 extern void fn_8010F670(...);
 extern void StartSoundEffect(...);
-extern void fn_8014C5A8(...);
+extern void *fn_8014C5A8(void *, int);
 extern void fn_8014CBD8(...);
-extern void fn_80182C84(...);
+extern int fn_80182C84(void *);
 extern void fn_80182CE4(...);
-extern void fn_80182E80(...);
+extern int fn_80182E80(void *);
 extern void fn_8018D4CC(...);
 extern void fn_801A6F34(...);
 extern void fn_801A7A68(...);
@@ -590,34 +590,14 @@ asm void fn_80182B7C(...) {
     blr
 }
 
-asm void fn_80182C84(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BMapMenuState@l
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x0(r4)
-    lwz r3, 0x190(r3)
-    lwz r4, 0x190(r4)
-    bl fn_80015610
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    bne L82ccc
-    addi r3, r31, 0x1bc
-    li r4, 0x6
-    bl HasSkill
-    b L82cd0
-    L82ccc:
-    li r3, 0x0
-    L82cd0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80182C84(void *arg0) {
+    void *p = *(void **)BMapMenuState;
+
+    if (fn_80015610(*(void **)((char *)arg0 + 0x190),
+                    *(void **)((char *)p + 0x190)) == 1) {
+        return HasSkill((char *)arg0 + 0x1bc, 6);
+    }
+    return 0;
 }
 
 asm void fn_80182CE4(...) {
@@ -732,67 +712,22 @@ asm void fn_80182CE4(...) {
     blr
 }
 
-asm void fn_80182E80(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    addi r3, r3, 0x236
-    bl fn_80017240
-    subf r0, r31, r3
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80182E80(void *arg0) {
+    return arg0 == fn_80017240((char *)*(void **)BMapMenuState + 0x236);
 }
 
-asm void fn_80182EC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, BMapMenuState@l
-    stw r31, 0xc(r1)
-    lbz r0, 0x14(r4)
-    cmplwi r0, 0x3
-    bne L82f3c
-    lis r5, lbl_80295788@ha
-    mr r4, r3
-    addi r3, r5, lbl_80295788@l
-    bl CreateProcChild
-    lis r4, BMapMenuState@ha
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x32
-    bne L82f28
-    lis r3, BMapState@ha
-    li r4, 0x0
-    addi r3, r3, BMapState@l
-    bl fn_8014C5A8
-    b L82f38
-    L82f28:
-    lis r3, BMapState@ha
-    li r4, 0x3
-    addi r3, r3, BMapState@l
-    bl fn_8014C5A8
-    L82f38:
-    stw r3, 0x30(r31)
-    L82f3c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80182EC8(void *arg0) {
+    if (BMapMenuState[0x14] == 3) {
+        void *p = CreateProcChild(lbl_80295788, arg0);
+        void *entry;
+
+        if (BMapMenuState[8] == 0x32) {
+            entry = fn_8014C5A8(BMapState, 0);
+        } else {
+            entry = fn_8014C5A8(BMapState, 3);
+        }
+        *(void **)((char *)p + 0x30) = entry;
+    }
 }
 
 asm void fn_80182F50(...) {
@@ -1050,41 +985,16 @@ asm void fn_80183184(...) {
     blr
 }
 
-asm void fn_801832F8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x32
-    stb r0, lbl_803681F0(r0)
-    bne L8333c
-    lis r3, lbl_80278BB8@ha
-    addi r3, r3, lbl_80278BB8@l
-    addi r3, r3, 0xf8
-    bl ResolveMessageText
-    bl fn_80091A1C
-    b L83350
-    L8333c:
-    lis r3, lbl_80278BB8@ha
-    addi r3, r3, lbl_80278BB8@l
-    addi r3, r3, 0x102
-    bl ResolveMessageText
-    bl fn_80091A1C
-    L83350:
-    mr r4, r31
-    la r3, lbl_80368208
-    li r5, 0x0
-    bl BuildMenuItems
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801832F8(void *arg0) {
+    unsigned char state = BMapMenuState[8];
+
+    lbl_803681F0 = state;
+    if (state == 0x32) {
+        fn_80091A1C(ResolveMessageText(lbl_80278BB8 + 0xf8));
+    } else {
+        fn_80091A1C(ResolveMessageText(lbl_80278BB8 + 0x102));
+    }
+    BuildMenuItems(&lbl_80368208, arg0, 0);
 }
 
 asm void fn_80183374(...) {

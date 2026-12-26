@@ -1,6 +1,6 @@
 
 extern void ProcJumpToLabel(void);
-extern void ProcClearCallback(void);
+extern void ProcClearCallback(void *);
 extern void CreateProcChild(void*, void*);
 extern void BuildPhaseForceMask(void);
 extern void fn_80015610(void);
@@ -83,7 +83,7 @@ extern char lbl_802EF4E0[];
 extern char lbl_8032B3C0[];
 extern char lbl_8032BB58[];
 extern char BMapState[];
-extern int lbl_80367240;
+extern void *lbl_80367240;
 extern char lbl_80367289;
 extern double lbl_8036A0C8;
 extern double lbl_8036A0D0;
@@ -467,35 +467,14 @@ void fn_800FF918(void* arg0) {
     fn_800288E4();
 }
 
-asm void fn_800FF948(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, lbl_80367240(r0)
-    lwz r0, 0x4(r4)
-    andi. r0, r0, 0x1100
-    bne LFf978
-    lwz r0, 0x64(r31)
-    cmpwi r0, 0x2d
-    ble LFf984
-    LFf978:
-    mr r3, r31
-    bl ProcClearCallback
-    b LFf994
-    LFf984:
-    bl fn_800F20E0
-    lwz r3, 0x64(r31)
-    addi r0, r3, 0x1
-    stw r0, 0x64(r31)
-    LFf994:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800FF948(void *arg0) {
+    if ((*(unsigned int *)((char *)lbl_80367240 + 4) & 0x1100) != 0 ||
+        *(int *)((char *)arg0 + 0x64) > 0x2d) {
+        ProcClearCallback(arg0);
+    } else {
+        fn_800F20E0();
+        (*(int *)((char *)arg0 + 0x64))++;
+    }
 }
 
 asm void fn_800FF9A8(...) {

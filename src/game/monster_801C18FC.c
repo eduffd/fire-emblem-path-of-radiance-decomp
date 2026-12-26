@@ -24,7 +24,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void ForEachProcInstanceByDescriptor(...);
 extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
@@ -48,7 +48,7 @@ extern void fn_8008AB7C(...);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void HeapFree(...);
-extern void HeapAllocWrapper(...);
+extern void *HeapAllocWrapper(int, void *, int);
 extern void fn_801090C0(...);
 extern void fn_80109180(...);
 extern void fn_80109BB4(...);
@@ -77,7 +77,7 @@ extern void fn_801C1E0C(...);
 extern void fn_801C2084(...);
 extern void fn_801C2250(void *arg0);
 extern void fn_801C2284(...);
-extern void fn_801C29E8(...);
+extern void fn_801C29E8(void *);
 extern void fn_801C2A3C(...);
 extern void fn_801C2AD0(...);
 extern void fn_801C32D4(void *);
@@ -1276,29 +1276,9 @@ asm void fn_801C2284(...) {
     blr
 }
 
-asm void fn_801C29E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80298140@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80298140@l
-    stw r31, 0xc(r1)
-    bl CreateProcChild
-    lis r4, lbl_8027D030@ha
-    mr r31, r3
-    addi r4, r4, lbl_8027D030@l
-    li r3, 0x160
-    addi r4, r4, 0x3f1
-    li r5, 0x0
-    bl HeapAllocWrapper
-    stw r3, 0x30(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C29E8(void *arg0) {
+    void *child = CreateProcChild(lbl_80298140, arg0);
+    *(void **)((char *)child + 0x30) = HeapAllocWrapper(0x160, lbl_8027D030 + 0x3f1, 0);
 }
 
 asm void fn_801C2A3C(...) {

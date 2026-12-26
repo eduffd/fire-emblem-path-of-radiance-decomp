@@ -41,7 +41,7 @@ extern void fn_8008BA80(...);
 extern void fn_8008BF68(...);
 extern void OperatorDelete(...);
 extern void fn_8010586C(...);
-extern void fn_80105A5C(...);
+extern int fn_80105A5C(void *);
 extern void HasSkill(...);
 extern void fn_80105C5C(...);
 extern void fn_80105CEC(void *, unsigned char);
@@ -1880,25 +1880,10 @@ asm void fn_8017C338(...) {
     blr
 }
 
-asm void fn_8017C3C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    bl fn_80105A5C
-    lwz r4, 0x18c(r31)
-    mr r31, r3
-    addi r3, r4, 0x1c
-    bl fn_80105A5C
-    lwz r0, 0x14(r1)
-    subf r3, r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8017C3C8(void *arg0) {
+    int a = fn_80105A5C((char *)arg0 + 0x1bc);
+    int b = fn_80105A5C((char *)*(void **)((char *)arg0 + 0x18c) + 0x1c);
+    return a - b;
 }
 
 asm void fn_8017C40C(...) {
@@ -1934,25 +1919,13 @@ asm void fn_8017C40C(...) {
     blr
 }
 
-asm void fn_8017C478(...) {
-    nofralloc
-    lha r8, 0xc(r3)
-    li r4, 0x3
-    lha r7, 0x10(r3)
-    li r0, 0x5
-    lha r6, 0xa(r3)
-    lha r5, 0xe(r3)
-    subf r7, r8, r7
-    extsh r7, r7
-    sth r4, 0x12(r3)
-    subf r4, r6, r5
-    extsh r4, r4
-    subi r5, r7, 0x5
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x3
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    blr
+void fn_8017C478(void *arg0) {
+    short d18 = (short)(*(short *)((char *)arg0 + 0x10) - *(short *)((char *)arg0 + 0xc)) - 5;
+    short d16 = (short)(*(short *)((char *)arg0 + 0xe) - *(short *)((char *)arg0 + 0xa)) - 3;
+    *(short *)((char *)arg0 + 0x12) = 3;
+    *(short *)((char *)arg0 + 0x14) = 5;
+    *(short *)((char *)arg0 + 0x16) = d16;
+    *(short *)((char *)arg0 + 0x18) = d18;
 }
 
 asm void fn_8017C4BC(...) {

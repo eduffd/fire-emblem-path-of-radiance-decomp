@@ -1,6 +1,6 @@
 
 extern void fn_8000A420(...);
-extern void fn_8000A430(...);
+extern void fn_8000A430(void *);
 extern void ProcJumpToLabel(void *, int);
 extern void *FindProcInstance(void *);
 extern void ProcClearCallback(void *);
@@ -9,7 +9,7 @@ extern void CreateProcInstance(...);
 extern void ResolveMessageText(...);
 extern void fn_80015648(...);
 extern void fn_80015680(...);
-extern void fn_80018AE4(...);
+extern unsigned char fn_80018AE4(void);
 extern void fn_80018AF4(...);
 extern void fn_80018B04(...);
 extern void fn_80018B18(...);
@@ -36,12 +36,12 @@ extern void DestroyString(...);
 extern void ConstructString(...);
 extern void fn_80106BCC(...);
 extern void fn_80106DC8(...);
-extern void fn_8012C788(...);
+extern void fn_8012C788(void *, void *);
 extern void fn_8013BFFC(...);
 extern void fn_8013FEC0(void *);
 extern void fn_8013FED0(void *);
-extern void FindWorkValue(...);
-extern void fn_8014004C(...);
+extern void *FindWorkValue(void *, int, int);
+extern void fn_8014004C(void *, void *);
 extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
@@ -381,67 +381,26 @@ asm void fn_801EAC90(...) {
     blr
 }
 
-asm void fn_801EAE68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, fn_801EAB90@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, fn_801EAB90@l
-    mr r4, r31
-    bl fn_8012C788
-    lwz r3, 0x50(r31)
-    bl fn_8000A430
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    mr. r4, r3
-    beq LEaeb4
-    mr r3, r31
-    bl fn_8014004C
-    LEaeb4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EAE68(void *arg0) {
+    void *work;
+    fn_8012C788((void *)fn_801EAB90, arg0);
+    fn_8000A430(*(void **)((char *)arg0 + 0x50));
+    work = FindWorkValue(arg0, -0x1000, 0);
+    if (work != 0) {
+        fn_8014004C(arg0, work);
+    }
 }
 
-asm void fn_801EAEC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_80018AE4
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmpwi r0, 0x81
-    beq LEaf04
-    bge LEaf20
-    cmpwi r0, 0x80
-    bge LEaf14
-    b LEaf20
-    LEaf04:
-    mr r3, r31
-    li r4, 0xb
-    bl ProcJumpToLabel
-    b LEaf20
-    LEaf14:
-    lbz r4, 0x54(r31)
-    mr r3, r31
-    bl ProcJumpToLabel
-    LEaf20:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EAEC8(void *arg0) {
+    fn_80018AE4();
+    switch (BMapMenuState[8]) {
+    case 0x81:
+        ProcJumpToLabel(arg0, 0xb);
+        break;
+    case 0x80:
+        ProcJumpToLabel(arg0, *(unsigned char *)((char *)arg0 + 0x54));
+        break;
+    }
 }
 
 asm void fn_801EAF34(...) {
