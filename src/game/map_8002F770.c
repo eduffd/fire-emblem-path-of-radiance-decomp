@@ -34,7 +34,7 @@ extern void fn_80029E4C(void* arg0);
 extern void fn_8002A084(void *arg0, void *arg1);
 extern void fn_8002A2BC(void* arg0);
 extern void fn_8002A63C(void *arg0);
-extern void fn_8002A784(...);
+extern void fn_8002A784(void*, void*);
 extern void fn_8002A8CC(void* a, void* b);
 extern void fn_8002AA34(void *arg0, void *arg1);
 extern void fn_8002AB9C(void *a, void *b);
@@ -46,15 +46,15 @@ extern void fn_8002B520(void *arg0);
 extern void fn_8002B758(void *arg0);
 extern void fn_8002B89C(void *arg0);
 extern void fn_8002BAFC(void *arg0, int arg1);
-extern void fn_8002BD44(...);
-extern void fn_8002BEFC(...);
-extern void fn_8002C034(...);
-extern void fn_8002C194(...);
+extern void fn_8002BD44(void*, void*);
+extern void fn_8002BEFC(void*, void*);
+extern int fn_8002C034(void*, void*);
+extern void fn_8002C194(void*, int);
 extern void fn_8002EB54(void* dst, void* arg);
-extern void fn_8002F658(...);
-extern void fn_8002F740(...);
+extern void* fn_8002F658(void*, int);
+extern void* fn_8002F740(void*);
 extern void fn_8002FC64(...);
-extern void fn_80037D54(...);
+extern void* fn_80037D54(void*);
 extern void fn_8003AFA0(...);
 extern void fn_8003CE88(void* a, unsigned char b);
 extern void fn_8003CFF0(...);
@@ -75,7 +75,7 @@ extern void fn_80090AA4(...);
 extern void fn_80090C50(...);
 extern void fn_800A8A88(...);
 extern void StartSoundEffect(...);
-extern void fn_8014CB14(...);
+extern void fn_8014CB14(void*, void*);
 extern void GetPaletteColor(...);
 extern void fn_801A3E24(...);
 extern void fn_801A44AC(...);
@@ -229,55 +229,20 @@ asm void fn_8002F788(...) {
     blr
 }
 
-asm void fn_8002F82C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x31
-    bne L8002F86C
-    bl fn_8004A224
-    lis r3, lbl_802850C0@ha
-    mr r4, r31
-    addi r3, r3, lbl_802850C0@l
-    bl CreateProcChild
-    b L8002F8C8
-    L8002F86C:
-    lwz r3, 0x0(r3)
-    li r4, 0x0
-    bl fn_8002BD44
-    lbz r0, lbl_80367280(r0)
-    extsb. r0, r0
-    bne L8002F8B8
-    lis r4, lbl_80285050@ha
-    lis r3, lbl_802EFDA0@ha
-    addi r0, r4, lbl_80285050@l
-    lis r4, lbl_802853EC@ha
-    addi r5, r3, lbl_802EFDA0@l
-    lis r3, lbl_8028537C@ha
-    stw r0, 0x4(r5)
-    addi r4, r4, lbl_802853EC@l
-    li r0, 0x1
-    addi r3, r3, lbl_8028537C@l
-    stw r4, 0x4(r5)
-    stw r3, 0x4(r5)
-    stb r0, lbl_80367280(r0)
-    L8002F8B8:
-    lis r3, lbl_802EFDA0@ha
-    mr r4, r31
-    addi r3, r3, lbl_802EFDA0@l
-    bl fn_8002EB54
-    L8002F8C8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002F82C(void *p) {
+    if (*(unsigned char *)(BMapMenuState + 8) == 0x31) {
+        fn_8004A224();
+        CreateProcChild(lbl_802850C0, p);
+    } else {
+        fn_8002BD44(*(void **)BMapMenuState, 0);
+        if (lbl_80367280 == 0) {
+            *(void **)(lbl_802EFDA0 + 4) = lbl_80285050;
+            *(void **)(lbl_802EFDA0 + 4) = lbl_802853EC;
+            *(void **)(lbl_802EFDA0 + 4) = lbl_8028537C;
+            lbl_80367280 = 1;
+        }
+        fn_8002EB54(lbl_802EFDA0, p);
+    }
 }
 
 asm void fn_8002F8DC(...) {
@@ -382,32 +347,13 @@ asm void fn_8002F8DC(...) {
     blr
 }
 
-asm void fn_8002FA54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_8002BD44
-    lis r3, lbl_802EF4E0@ha
-    lwzu r0, lbl_802EF4E0@l(r3)
-    cmpwi r0, 0x0
-    beq L8002FAA0
-    li r4, 0x0
-    bl fn_8002F658
-    bl fn_8002F740
-    lis r5, BMapState@ha
-    mr r4, r3
-    addi r3, r5, BMapState@l
-    bl fn_8014CB14
-    L8002FAA0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002FA54(void) {
+    void *q;
+    fn_8002BD44(*(void **)BMapMenuState, 0);
+    if (*(int *)lbl_802EF4E0 != 0) {
+        q = fn_8002F658(lbl_802EF4E0, 0);
+        fn_8014CB14(BMapState, fn_8002F740(q));
+    }
 }
 
 asm void fn_8002FAB0(...) {
@@ -478,58 +424,20 @@ asm void fn_8002FAB0(...) {
     blr
 }
 
-asm void fn_8002FBA8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x27
-    bne L8002FBF0
-    lwz r3, 0x0(r3)
-    bl fn_80037D54
-    lis r4, BMapMenuState@ha
-    addi r5, r4, BMapMenuState@l
-    lwz r4, 0x0(r3)
-    lwz r3, 0x0(r5)
-    bl fn_8002BEFC
-    b L8002FC0C
-    L8002FBF0:
-    lwz r3, 0x0(r3)
-    bl fn_80037D54
-    lis r4, BMapMenuState@ha
-    addi r5, r4, BMapMenuState@l
-    lwz r4, 0x0(r3)
-    lwz r3, 0x0(r5)
-    bl fn_8002C034
-    L8002FC0C:
-    lbz r0, lbl_80367275(r0)
-    extsb. r0, r0
-    bne L8002FC40
-    lis r3, lbl_80285050@ha
-    lis r4, lbl_802EFD88@ha
-    addi r5, r3, lbl_80285050@l
-    lis r3, lbl_802853EC@ha
-    addi r4, r4, lbl_802EFD88@l
-    li r0, 0x1
-    stw r5, 0x4(r4)
-    addi r3, r3, lbl_802853EC@l
-    stw r3, 0x4(r4)
-    stb r0, lbl_80367275(r0)
-    L8002FC40:
-    lis r3, lbl_802EFD88@ha
-    mr r4, r31
-    addi r3, r3, lbl_802EFD88@l
-    bl fn_8002EB54
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8002FBA8(void *p) {
+    if (*(unsigned char *)(BMapMenuState + 8) == 0x27) {
+        void *q = fn_80037D54(*(void **)BMapMenuState);
+        fn_8002BEFC(*(void **)BMapMenuState, *(void **)q);
+    } else {
+        void *q = fn_80037D54(*(void **)BMapMenuState);
+        fn_8002C034(*(void **)BMapMenuState, *(void **)q);
+    }
+    if (lbl_80367275 == 0) {
+        *(void **)(lbl_802EFD88 + 4) = lbl_80285050;
+        *(void **)(lbl_802EFD88 + 4) = lbl_802853EC;
+        lbl_80367275 = 1;
+    }
+    fn_8002EB54(lbl_802EFD88, p);
 }
 
 asm void fn_8002FC64(...) {
@@ -2321,43 +2229,15 @@ void fn_8003196C(void *p) {
     fn_8002EB54(lbl_802EFD58, p);
 }
 
-asm void fn_800319E8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    addi r4, r1, 0x8
-    lbz r0, 0x13(r3)
-    lwz r3, 0x0(r3)
-    stb r0, 0x8(r1)
-    bl fn_8002A784
-    lbz r0, lbl_8036726A(r0)
-    extsb. r0, r0
-    bne L80031A4C
-    lis r3, lbl_80285050@ha
-    lis r4, lbl_802EFD4C@ha
-    addi r5, r3, lbl_80285050@l
-    lis r3, lbl_802852E0@ha
-    addi r4, r4, lbl_802EFD4C@l
-    li r0, 0x1
-    stw r5, 0x4(r4)
-    addi r3, r3, lbl_802852E0@l
-    stw r3, 0x4(r4)
-    stb r0, lbl_8036726A(r0)
-    L80031A4C:
-    lis r3, lbl_802EFD4C@ha
-    mr r4, r31
-    addi r3, r3, lbl_802EFD4C@l
-    bl fn_8002EB54
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800319E8(void *p) {
+    unsigned char x = *(unsigned char *)(BMapMenuState + 0x13);
+    fn_8002A784(*(void **)BMapMenuState, &x);
+    if (lbl_8036726A == 0) {
+        *(void **)(lbl_802EFD4C + 4) = lbl_80285050;
+        *(void **)(lbl_802EFD4C + 4) = lbl_802852E0;
+        lbl_8036726A = 1;
+    }
+    fn_8002EB54(lbl_802EFD4C, p);
 }
 
 void fn_80031A70(void *p) {
@@ -2471,40 +2351,14 @@ asm void fn_80031D28(...) {
     blr
 }
 
-asm void fn_80031DF8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwzu r3, BMapMenuState@l(r4)
-    lbz r4, 0xa(r4)
-    bl fn_8002C194
-    lbz r0, lbl_80367264(r0)
-    extsb. r0, r0
-    bne L80031E50
-    lis r3, lbl_80285050@ha
-    lis r4, lbl_802EFD00@ha
-    addi r5, r3, lbl_80285050@l
-    lis r3, lbl_80285174@ha
-    addi r4, r4, lbl_802EFD00@l
-    li r0, 0x1
-    stw r5, 0x4(r4)
-    addi r3, r3, lbl_80285174@l
-    stw r3, 0x4(r4)
-    stb r0, lbl_80367264(r0)
-    L80031E50:
-    lis r3, lbl_802EFD00@ha
-    mr r4, r31
-    addi r3, r3, lbl_802EFD00@l
-    bl fn_8002EB54
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80031DF8(void *p) {
+    fn_8002C194(*(void **)BMapMenuState, *(unsigned char *)(BMapMenuState + 0xa));
+    if (lbl_80367264 == 0) {
+        *(void **)(lbl_802EFD00 + 4) = lbl_80285050;
+        *(void **)(lbl_802EFD00 + 4) = lbl_80285174;
+        lbl_80367264 = 1;
+    }
+    fn_8002EB54(lbl_802EFD00, p);
 }
 
 void fn_80031E74(void *p) {
