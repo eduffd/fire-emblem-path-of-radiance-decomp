@@ -12,10 +12,10 @@ extern void HeapAllocWrapper(...);
 extern void fn_800EA540(...);
 extern void fn_800EB520(...);
 extern void fn_800EB760(...);
-extern void fn_800EB788(...);
+extern int fn_800EB788(void);
 extern void fn_800EC0A4(...);
 extern void fn_800EC1F8(...);
-extern void fn_801E2620(...);
+extern void fn_801E2620(void *, int);
 extern void fn_801E3014(...);
 extern void memset(...);
 
@@ -25,7 +25,7 @@ extern unsigned char lbl_80331FB8[];
 extern int lbl_80367110;
 extern int lbl_803682F0;
 
-asm void fn_801E2620(...) {
+asm void fn_801E2620(void *, int) {
     nofralloc
     stwu r1, -0x70(r1)
     mflr r0
@@ -855,26 +855,8 @@ asm void fn_801E3118(...) {
     blr
 }
 
-asm void fn_801E31C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800EB788
-    clrlwi. r0, r3, 24
-    bne LE3200
-    lwz r4, 0x60(r31)
-    la r3, lbl_803682F0
-    neg r0, r4
-    or r0, r0, r4
-    srwi r4, r0, 31
-    bl fn_801E2620
-    LE3200:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E31C8(void *arg0) {
+    if ((fn_800EB788() & 0xFF) == 0) {
+        fn_801E2620(&lbl_803682F0, *(int *)((char *)arg0 + 0x60) != 0);
+    }
 }

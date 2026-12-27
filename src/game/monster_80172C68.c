@@ -30,23 +30,11 @@ extern int lbl_80367240;
 extern int lbl_80368DC4;
 extern double lbl_8036AB60;
 
-asm void fn_80172C68(...) {
-    nofralloc
-    cmplwi r3, 0x0
-    beq L72C7C
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L72C84
-    L72C7C:
-    li r3, 0x0
-    blr
-    L72C84:
-    lbz r0, 0x5(r3)
-    extrwi r3, r0, 1, 24
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    blr
+int fn_80172C68(void *p) {
+    if (p == 0 || *(void **)p == 0) {
+        return 0;
+    }
+    return (*(unsigned char *)((char *)p + 5) & 0x80) >> 7 ? 1 : 0;
 }
 
 asm void fn_80172C9C(...) {

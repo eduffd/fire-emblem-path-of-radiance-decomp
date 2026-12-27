@@ -2,20 +2,20 @@
 extern void fn_800056CC(...);
 extern void ForEachProcInstanceByDescriptor(...);
 extern void ProcJumpToLabel(...);
-extern void FindProcInstance(...);
-extern void ProcClearCallback(...);
+extern void *FindProcInstance(void *);
+extern void ProcClearCallback(void *);
 extern void fn_8000CA64(...);
 extern void CreateProcInstance(...);
 extern void fn_80025624(...);
 extern void fn_8004AE28(...);
 extern void fn_8004B8F8(...);
-extern void fn_8004BF80(...);
+extern int fn_8004BF80(void *);
 extern void fn_8004C0F0(...);
 extern void fn_8004FE90(...);
 extern void fn_8004FE98(...);
 extern void fn_800506E0(...);
 extern void fn_800508C4(...);
-extern void fn_80050BA8(...);
+extern void fn_80050BA8(void *, int, int);
 extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_8005B760(...);
@@ -53,6 +53,12 @@ extern float lbl_8036ACF0;
 extern float lbl_8036ACF8;
 extern float lbl_8036AD2C;
 extern float lbl_8036AD48;
+
+struct ProcList {
+    unsigned char pad[0x44];
+    int count;
+    void *items[1];
+};
 
 asm void fn_8018B934(...) {
     nofralloc
@@ -1170,25 +1176,10 @@ asm void fn_8018C6C0(...) {
     addi r1, r1, 0xb0
     blr
 }
-asm void fn_8018C964(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x30(r3)
-    bl fn_8004BF80
-    clrlwi. r0, r3, 24
-    beq L8c990
-    mr r3, r31
-    bl ProcClearCallback
-    L8c990:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018C964(void *p) {
+    if (fn_8004BF80(*(void **)((char *)p + 0x30)) & 0xFF) {
+        ProcClearCallback(p);
+    }
 }
 void fn_8018C9A4(void *p) {
     fn_8005FA14(*(void **)((char *)p + 0x34), 1);
@@ -1236,37 +1227,13 @@ asm void fn_8018C9CC(...) {
     addi r1, r1, 0x20
     blr
 }
-asm void fn_8018CA68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80296044@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80296044@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq L8cac4
-    cmplwi r31, 0x0
-    beq L8cac4
-    lwz r0, 0x44(r3)
-    li r4, 0x1
-    li r5, 0x1
-    slwi r0, r0, 2
-    add r6, r3, r0
-    stw r31, 0x48(r6)
-    lwz r6, 0x44(r3)
-    addi r0, r6, 0x1
-    stw r0, 0x44(r3)
-    mr r3, r31
-    bl fn_80050BA8
-    L8cac4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018CA68(void *p) {
+    struct ProcList *proc = FindProcInstance(lbl_80296044);
+    if (proc != 0 && p != 0) {
+        proc->items[proc->count] = p;
+        proc->count = proc->count + 1;
+        fn_80050BA8(p, 1, 1);
+    }
 }
 asm void fn_8018CAD8(...) {
     nofralloc

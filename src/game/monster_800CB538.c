@@ -19,15 +19,15 @@ extern void GetStringData(...);
 extern void CompareStringRange(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
-extern void fn_800C992C(...);
+extern void* fn_800C992C(void* arg0, void* arg1, int arg2);
 extern void fn_800C99A0(...);
-extern void DestroyString(...);
+extern void DestroyString(void* arg0, int arg1);
 extern void ConstructString(...);
-extern void fn_800C9B6C(...);
+extern void* fn_800C9B6C(void* arg0, void* arg1);
 extern void fn_800CA18C(...);
 extern void fn_800CB65C(...);
 extern void fn_800CB8A4(...);
-extern void ConcatString(...);
+extern void ConcatString(void* arg0, void* arg1, char* arg2);
 extern void fn_800CBF24(...);
 extern void fn_800D5948(...);
 extern void fn_800D59CC(...);
@@ -54,7 +54,7 @@ extern void fn_801992F8(...);
 extern void fn_80199310(...);
 extern void fn_80199318(...);
 extern void fn_801CA1DC(...);
-extern void strlen(...);
+extern unsigned int strlen(const char* arg0);
 extern void strncpy(...);
 
 extern unsigned char lbl_802704F8[];
@@ -63,6 +63,12 @@ extern char lbl_80367878;
 extern int lbl_8036787C;
 extern int lbl_80368278;
 extern int lbl_803682B8;
+
+typedef struct {
+    int a;
+    int b;
+    int c;
+} TmpVec;
 
 asm void fn_800CB5CC(...) {
     nofralloc
@@ -290,35 +296,11 @@ asm void fn_800CB8A4(...) {
     blr
 }
 
-asm void ConcatString(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r5
-    stw r30, 0x18(r1)
-    mr r30, r3
-    addi r3, r1, 0x8
-    bl fn_800C9B6C
-    mr r3, r31
-    bl strlen
-    mr r5, r3
-    mr r4, r31
-    addi r3, r1, 0x8
-    bl fn_800C992C
-    mr r4, r3
-    mr r3, r30
-    bl fn_800C9B6C
-    addi r3, r1, 0x8
-    li r4, -0x1
-    bl DestroyString
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void ConcatString(void* arg0, void* arg1, char* arg2) {
+    TmpVec local;
+    fn_800C9B6C(&local, arg1);
+    fn_800C9B6C(arg0, fn_800C992C(&local, arg2, strlen(arg2)));
+    DestroyString(&local, -1);
 }
 
 asm void fn_800CB978(...) {

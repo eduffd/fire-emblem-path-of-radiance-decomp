@@ -1,5 +1,5 @@
 
-extern void fn_80006220(...);
+extern void fn_80006220(int);
 extern void Prim2DSetText(...);
 extern void fn_8000727C(...);
 extern void Prim2DSetColor(...);
@@ -10,16 +10,21 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void fn_8000CEE4(...);
-extern void fn_80016DE0(...);
-extern void fn_80019ED0(...);
-extern void fn_8014D2B0(...);
-extern void fn_8014D698(...);
+extern int fn_8000CEE4(int);
+extern void fn_80016DE0(void);
+extern unsigned char *fn_80019ED0(int);
+extern void fn_8014D2B0(void *, unsigned char);
+extern void fn_8014D698(void *, unsigned char, unsigned char, unsigned int, unsigned char);
 extern void fn_801662F0(...);
 extern void sprintf(...);
 extern unsigned char lbl_8026E470[];
 extern unsigned char BMapState[];
-extern unsigned char lbl_80331FB8[];
+typedef struct {
+    unsigned int f00;
+    unsigned int f04;
+    unsigned long long seed;
+} RandCtx;
+extern RandCtx lbl_80331FB8;
 extern float lbl_80369BB0;
 extern float lbl_80369C20;
 extern float lbl_80369C24;
@@ -147,53 +152,18 @@ asm void fn_800A9EA0(...) {
     blr
 }
 
-asm void fn_800AA078(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    addi r31, r4, BMapState@l
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lbz r30, 0xa6(r31)
-    bl fn_80016DE0
-    li r3, 0x1e
-    bl fn_8000CEE4
-    addi r0, r3, 0x1
-    lis r3, BMapState@ha
-    clrlwi r4, r0, 24
-    li r5, 0x0
-    addi r3, r3, BMapState@l
-    li r6, 0x0
-    li r7, 0x1
-    bl fn_8014D698
-    stb r30, 0xa6(r31)
-    lbz r3, 0x4(r29)
-    extsb r3, r3
-    bl fn_80019ED0
-    lis r5, BMapState@ha
-    lbz r4, 0x3c(r3)
-    addi r3, r5, BMapState@l
-    bl fn_8014D2B0
-    lis r6, 0x89ac
-    lis r5, 0x123
-    lis r4, lbl_80331FB8@ha
-    li r3, 0xa
-    subi r6, r6, 0x3211
-    addi r0, r5, 0x4567
-    addi r4, r4, lbl_80331FB8@l
-    stw r6, 0xc(r4)
-    stw r0, 0x8(r4)
-    bl fn_80006220
-    lwz r0, 0x24(r1)
-    li r3, 0x5
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+static inline int fn_800AA078_itemByte(int id) {
+    unsigned char *item = fn_80019ED0(id);
+    return item[0x3c];
+}
+
+int fn_800AA078(void *self) {
+    unsigned char saved = BMapState[0xa6];
+    fn_80016DE0();
+    fn_8014D698(BMapState, (unsigned char)(fn_8000CEE4(0x1e) + 1), 0, 0, 1);
+    BMapState[0xa6] = saved;
+    fn_8014D2B0(BMapState, fn_800AA078_itemByte(*(signed char *)((char *)self + 4)));
+    lbl_80331FB8.seed = 0x0123456789ABCDEFULL;
+    fn_80006220(0xa);
+    return 5;
 }

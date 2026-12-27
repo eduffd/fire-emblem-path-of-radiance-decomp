@@ -10,7 +10,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetProcInstanceByIndex(...);
-extern void FindProcInstance(...);
+extern unsigned int FindProcInstance(void* arg);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void GetItemFlags(...);
@@ -25,7 +25,7 @@ extern void fn_8008B464(...);
 extern void fn_8008BF68(...);
 extern void fn_8008D510(...);
 extern void StartSoundEffect(...);
-extern void fn_8018DC58(...);
+extern void fn_8018DC58(void);
 extern unsigned char lbl_8026BB84[];
 extern unsigned char lbl_80286860[];
 extern unsigned char BMapMenuState[];
@@ -386,27 +386,12 @@ asm void fn_80070798(...) {
     blr
 }
 
-asm void fn_800708B0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80286860@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, lbl_80286860@l
-    stw r31, 0xc(r1)
-    lwz r31, 0x18(r4)
-    bl FindProcInstance
-    cmplw r31, r3
-    bne L708DC
-    bl fn_8018DC58
-    L708DC:
-    li r0, -0x1
-    stb r0, lbl_80366DE9(r0)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800708B0(void* arg0, void* arg1) {
+    unsigned int v = *(unsigned int*)((char*)arg1 + 0x18);
+    if (v == FindProcInstance(lbl_80286860)) {
+        fn_8018DC58();
+    }
+    lbl_80366DE9 = -1;
 }
 
 asm void fn_800708F8(...) {

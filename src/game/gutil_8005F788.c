@@ -5,7 +5,7 @@ extern void fn_800616A0(...);
 extern void fn_800618E4(...);
 extern void fn_80064FC4(...);
 extern void fn_800651FC(...);
-extern void fn_800653C8(...);
+extern void fn_800653C8(void *);
 extern void fn_80065484(...);
 extern void fn_8006555C(...);
 extern void fn_80065634(...);
@@ -129,30 +129,19 @@ asm void fn_8005F894(...) {
     blr
 }
 
-asm void fn_8005F8E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    b L5f908
-    L5f8f4:
-    lwz r0, 0x44(r3)
-    cmplwi r0, 0x0
-    beq L5f904
-    b L5f914
-    L5f904:
-    lwz r3, 0x4(r3)
-    L5f908:
-    cmplwi r3, 0x0
-    bne L5f8f4
-    li r0, 0x0
-    L5f914:
-    mr r3, r0
-    bl fn_800653C8
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+static inline void *fn_8005F8E4_arg(void *p) {
+    while (p != 0) {
+        void *r = *(void **)((char *)p + 0x44);
+        if (r != 0) {
+            return r;
+        }
+        p = *(void **)((char *)p + 4);
+    }
+    return 0;
+}
+
+void fn_8005F8E4(void *p) {
+    fn_800653C8(fn_8005F8E4_arg(p));
 }
 
 asm void fn_8005F92C(...) {

@@ -1,6 +1,21 @@
 
+typedef struct Link {
+    struct Link* f0;
+    struct Link* f4;
+    unsigned long f8;
+} Link;
+
+typedef struct Work {
+    unsigned char pad00[0x30];
+    unsigned char f30;
+    unsigned char pad31[3];
+    unsigned long f34;
+    Link f38;
+} Work;
+
 extern void fn_8013FC68(...);
-extern void fn_8013FCE0(...);
+extern void fn_8013FCE0(void** out, unsigned long* count, void** n0,
+                        void** n1);
 extern void fn_80140830(...);
 
 extern unsigned char lbl_802922D8[];
@@ -111,46 +126,25 @@ L400E0:
     blr
 }
 
-asm void AddWorkValue(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    mr r6, r3
-    stw r0, 0x24(r1)
-    stw r4, 0x8(r1)
-    beq L4016C
-    addi r5, r6, 0x38
-    lwz r3, 0x3c(r6)
-    b L40120
-L4011C:
-    lwz r3, 0x4(r3)
-L40120:
-    cmplw r3, r5
-    beq L40134
-    lwz r0, 0x8(r3)
-    cmplw r0, r4
-    bne L4011C
-L40134:
-    cmplw r3, r5
-    bne L4016C
-    stw r5, 0x10(r1)
-    addi r3, r1, 0xc
-    addi r4, r6, 0x34
-    addi r5, r1, 0x10
-    addi r6, r1, 0x8
-    bl fn_8013FCE0
-    lwz r4, 0x8(r1)
-    cmplwi r4, 0x0
-    beq L4016C
-    lwz r3, 0x4(r4)
-    addi r0, r3, 0x1
-    stw r0, 0x4(r4)
-L4016C:
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void AddWorkValue(Work* work, void* val) {
+    void* c;
+    void* d;
+
+    if (val != 0) {
+        Link* it;
+        Link* end = &work->f38;
+        it = end->f4;
+        while (it != end && it->f8 != (unsigned long)val) {
+            it = it->f4;
+        }
+        if (it == end) {
+            c = end;
+            fn_8013FCE0(&d, &work->f34, &c, &val);
+            if (val != 0) {
+                *(unsigned int*)((char*)val + 4) += 1;
+            }
+        }
+    }
 }
 
 asm void fn_8014017C(...) {

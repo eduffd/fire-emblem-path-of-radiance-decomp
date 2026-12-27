@@ -16,7 +16,8 @@ extern void fn_8003A114(...);
 extern void fn_8007B4D8(...);
 extern void fn_8007B990(...);
 extern void fn_8007BA4C(...);
-extern void fn_8008AB7C(...);
+extern void fn_8008AB7C(int arg0, int arg1, int arg2, int arg3,
+                        int arg4, int arg5, int arg6);
 extern void fn_8008BF68(...);
 extern void fn_8013ED84(...);
 extern void fn_8013F748(...);
@@ -907,27 +908,8 @@ asm void fn_80143424(...) {
     blr
 }
 
-asm void fn_80143490(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    extsh r9, r6
-    extsh r6, r5
-    stw r0, 0x14(r1)
-    extsh r0, r7
-    srawi r3, r9, 1
-    extsh r4, r4
-    mr r5, r9
-    mr r9, r8
-    srawi r0, r0, 1
-    add r3, r4, r3
-    add r4, r6, r0
-    li r6, 0x18
-    li r7, 0x19
-    li r8, 0x4c
-    bl fn_8008AB7C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80143490(int arg0, short arg1, short arg2, short arg3,
+                 short arg4, int arg5) {
+    fn_8008AB7C(arg1 + (arg3 >> 1), arg2 + (arg4 >> 1),
+                arg3, 0x18, 0x19, 0x4C, arg5);
 }

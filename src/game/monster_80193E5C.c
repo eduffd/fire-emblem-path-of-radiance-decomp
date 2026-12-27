@@ -1,10 +1,10 @@
 
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *, int);
 extern void ProcClearCallback(void *);
 extern void fn_8003BE50(void *);
-extern void fn_8003C15C(...);
-extern void fn_80091D74(...);
-extern void HasSkill(...);
+extern void fn_8003C15C(void *);
+extern unsigned char fn_80091D74(void *);
+extern int HasSkill(void *, int);
 extern void fn_8011D79C(void *);
 extern void fn_8013FE0C(void);
 extern void MoveWorkValueToEnd(void *, void *);
@@ -12,7 +12,7 @@ extern unsigned int FindWorkValue(void *, int, int);
 extern void fn_80140304(...);
 extern void StartSoundEffect(void *, int);
 extern void SetObjectText(unsigned int, void *);
-extern void fn_80183BE4(...);
+extern void fn_80183BE4(void *, void *);
 
 extern unsigned char lbl_8027A360[];
 extern unsigned char BMapMenuState[];
@@ -24,58 +24,26 @@ void fn_80193E5C(void) {
     fn_8003BE50(*(void **)(BMapMenuState + 4));
 }
 
-asm void fn_80193E88(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r3
-    addi r3, r4, BMapMenuState@l
-    li r4, 0x9
-    lwz r31, 0x4(r3)
-    addi r3, r31, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L93ed0
-    ori r0, r30, 0x1
-    clrlwi r30, r0, 24
-    L93ed0:
-    mr r3, r31
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    beq L93ee8
-    ori r0, r30, 0x2
-    clrlwi r30, r0, 24
-    L93ee8:
-    clrlwi r0, r30, 24
-    cmpwi r0, 0x3
-    beq L93efc
-    bge L93f14
-    b L93f14
-    L93efc:
-    mr r3, r31
-    bl fn_8003C15C
-    mr r3, r29
-    li r4, 0x6
-    bl ProcJumpToLabel
-    b L93f20
-    L93f14:
-    mr r3, r31
-    mr r4, r29
-    bl fn_80183BE4
-    L93f20:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80193E88(void *self) {
+    void *g = *(void **)(BMapMenuState + 4);
+    unsigned char flags = 0;
+
+    if ((unsigned char)HasSkill((char *)g + 0x1bc, 9) != 0) {
+        flags |= 1;
+    }
+    if (fn_80091D74(g) != 0) {
+        flags |= 2;
+    }
+    switch (flags) {
+    case 3:
+        fn_8003C15C(g);
+        ProcJumpToLabel(self, 6);
+        break;
+    case 2:
+    default:
+        fn_80183BE4(g, self);
+        break;
+    }
 }
 
 void fn_80193F3C(void) {
