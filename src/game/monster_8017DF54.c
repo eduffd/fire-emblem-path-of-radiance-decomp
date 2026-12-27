@@ -8,7 +8,7 @@ extern void CreateProcInstance(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
 extern void LinearInterpolate(...);
-extern void fn_8006D8E8(...);
+extern void fn_8006D8E8(void *);
 extern void fn_8006D948(...);
 extern void fn_8009822C(...);
 extern void StartSoundEffect(...);
@@ -425,38 +425,18 @@ asm void fn_8017E49C(...) {
     blr
 }
 
-asm void fn_8017E540(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    mr r30, r29
-    L7E564:
-    lwz r3, 0x38(r30)
-    cmplwi r3, 0x0
-    beq L7E574
-    bl DestroyProcInstance
-    L7E574:
-    addi r31, r31, 0x1
-    addi r30, r30, 0x4
-    cmpwi r31, 0x2
-    blt L7E564
-    lwz r3, 0x34(r29)
-    bl fn_8006D8E8
-    li r0, 0x0
-    stw r0, 0x34(r29)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8017E540(void *arg0) {
+    int i;
+    void *p = arg0;
+    for (i = 0; i < 2; i++) {
+        void *q = *(void **)((char *)p + 0x38);
+        if (q != 0) {
+            DestroyProcInstance(q);
+        }
+        p = (char *)p + 4;
+    }
+    fn_8006D8E8(*(void **)((char *)arg0 + 0x34));
+    *(void **)((char *)arg0 + 0x34) = 0;
 }
 
 asm void fn_8017E5B0(...) {

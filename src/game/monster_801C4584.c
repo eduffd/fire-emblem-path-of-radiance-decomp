@@ -1,7 +1,7 @@
 
 extern void DCFlushRange(...);
 extern void fn_800056A0(...);
-extern void CreateProcInstance(...);
+extern void *CreateProcInstance(void *, int);
 extern void fn_8000CD60(...);
 extern void GetBMap(...);
 extern void LinearInterpolate(...);
@@ -17,8 +17,8 @@ extern void fn_8006135C(...);
 extern void fn_8006140C(...);
 extern void fn_80061824(...);
 extern void fn_80061870(...);
-extern void fn_800C426C(...);
-extern void OperatorDelete(...);
+extern void fn_800C426C(void *);
+extern void OperatorDelete(void *);
 extern void fn_800C42AC(...);
 extern void HeapAlloc(...);
 extern void fn_801C7BF8(...);
@@ -1816,62 +1816,29 @@ asm void fn_801C5B80(...) {
     blr
 }
 
-asm void fn_801C6008(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80298224@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80298224@l
-    li r4, 0x4
-    bl CreateProcInstance
-    stw r31, 0x30(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801C6008(void *arg0) {
+    char *p = (char *)CreateProcInstance(lbl_80298224, 4);
+
+    *(void **)(p + 0x30) = arg0;
+    return p;
 }
 
-asm void fn_801C6044(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x44(r3)
-    cmplwi r31, 0x0
-    beq Lc60a8
-    lwz r3, 0x0(r31)
-    cmplwi r3, 0x0
-    beq Lc6088
-    beq Lc6080
-    subi r3, r3, 0x10
-    bl fn_800C426C
-    Lc6080:
-    li r0, 0x0
-    stw r0, 0x0(r31)
-    Lc6088:
-    lwz r3, 0x4(r31)
-    cmplwi r3, 0x0
-    beq Lc60a0
-    bl fn_800C426C
-    li r0, 0x0
-    stw r0, 0x4(r31)
-    Lc60a0:
-    mr r3, r31
-    bl OperatorDelete
-    Lc60a8:
-    li r0, 0x0
-    stw r0, 0x44(r30)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C6044(void *arg0) {
+    char *p = (char *)arg0;
+    void **q = *(void ***)(p + 0x44);
+
+    if (q != 0) {
+        if (q[0] != 0) {
+            if (q[0] != 0) {
+                fn_800C426C((char *)q[0] - 0x10);
+            }
+            q[0] = 0;
+        }
+        if (q[1] != 0) {
+            fn_800C426C(q[1]);
+            q[1] = 0;
+        }
+        OperatorDelete(q);
+    }
+    *(void **)(p + 0x44) = 0;
 }

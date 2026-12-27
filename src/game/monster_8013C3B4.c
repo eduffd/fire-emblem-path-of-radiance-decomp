@@ -755,29 +755,14 @@ int fn_8013CDCC(void) {
     return 1;
 }
 
-asm void fn_8013CE10(...) {
-    nofralloc
-    lis r5, lbl_8028459C@ha
-    lis r4, lbl_80292090@ha
-    addi r0, r5, lbl_8028459C@l
-    lis r6, lbl_80291BEC@ha
-    stw r0, 0x0(r3)
-    addi r0, r4, lbl_80292090@l
-    lis r5, lbl_80276908@ha
-    lis r4, lbl_80291E48@ha
-    stw r0, 0x0(r3)
-    addi r0, r6, lbl_80291BEC@l
-    addi r5, r5, lbl_80276908@l
-    li r6, 0x2
-    stw r0, 0x0(r3)
-    addi r7, r5, 0x4e
-    li r5, 0x0
-    addi r0, r4, lbl_80291E48@l
-    stw r7, 0x4(r3)
-    stb r6, 0x8(r3)
-    stb r5, 0x9(r3)
-    stw r0, 0x0(r3)
-    blr
+void fn_8013CE10(void* arg0) {
+    *(void**)arg0 = lbl_8028459C;
+    *(void**)arg0 = lbl_80292090;
+    *(void**)arg0 = lbl_80291BEC;
+    *(void**)((char*)arg0 + 4) = lbl_80276908 + 0x4e;
+    *(unsigned char*)((char*)arg0 + 8) = 2;
+    *(unsigned char*)((char*)arg0 + 9) = 0;
+    *(void**)arg0 = lbl_80291E48;
 }
 
 int fn_8013CE64(void) {
@@ -785,29 +770,14 @@ int fn_8013CE64(void) {
     return 5;
 }
 
-asm void fn_8013CE7C(...) {
-    nofralloc
-    lis r5, lbl_8028459C@ha
-    lis r4, lbl_80292090@ha
-    addi r0, r5, lbl_8028459C@l
-    lis r6, lbl_80291BEC@ha
-    stw r0, 0x0(r3)
-    addi r0, r4, lbl_80292090@l
-    lis r5, lbl_80276908@ha
-    lis r4, lbl_80291EAC@ha
-    stw r0, 0x0(r3)
-    addi r0, r6, lbl_80291BEC@l
-    addi r5, r5, lbl_80276908@l
-    li r6, 0x2
-    stw r0, 0x0(r3)
-    addi r7, r5, 0x46
-    li r5, 0x0
-    addi r0, r4, lbl_80291EAC@l
-    stw r7, 0x4(r3)
-    stb r6, 0x8(r3)
-    stb r5, 0x9(r3)
-    stw r0, 0x0(r3)
-    blr
+void fn_8013CE7C(void* arg0) {
+    *(void**)arg0 = lbl_8028459C;
+    *(void**)arg0 = lbl_80292090;
+    *(void**)arg0 = lbl_80291BEC;
+    *(void**)((char*)arg0 + 4) = lbl_80276908 + 0x46;
+    *(unsigned char*)((char*)arg0 + 8) = 2;
+    *(unsigned char*)((char*)arg0 + 9) = 0;
+    *(void**)arg0 = lbl_80291EAC;
 }
 
 asm void fn_8013CED0(...) {

@@ -1,4 +1,9 @@
 
+typedef struct Vec2 {
+    short x;
+    short y;
+} Vec2;
+
 extern void GXSetScissor(...);
 extern void Prim2DSetRgbScale(...);
 extern void Prim2DSetAlphaScale(...);
@@ -9,7 +14,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void fn_80138908(...);
 extern void fn_80138AB8(...);
 extern float fn_80138AC0(void);
-extern void fn_8013F748(...);
+extern void fn_8013F748(void *, void *, void *);
 extern int fn_8013FA10(void);
 extern void fn_8013FA44(...);
 extern void *fn_8013FBC0(void *);
@@ -18,7 +23,7 @@ extern void *fn_8013FBD4(void *);
 extern void fn_8013FBDC(...);
 extern void fn_8013FC00(...);
 extern void fn_8013FC14(...);
-extern void fn_8013FC28(...);
+extern void fn_8013FC28(Vec2 *, Vec2 *, Vec2 *);
 extern void fn_8013FC64(...);
 extern float lbl_8036A718;
 extern float lbl_8036A728;
@@ -219,47 +224,24 @@ asm void fn_8013F54C(...) {
     blr
 }
 
-asm void fn_8013F6B8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, 0x0
-    stw r31, 0x1c(r1)
-    mr r31, r5
-    stw r30, 0x18(r1)
-    mr r30, r4
-    addi r4, r1, 0x10
-    sth r0, 0x10(r1)
-    mr r5, r4
-    sth r0, 0x12(r1)
-    bl fn_8013F748
-    lwz r0, 0x0(r31)
-    mr r3, r30
-    lha r6, 0x10(r1)
-    stw r0, 0x8(r1)
-    lha r4, 0x12(r1)
-    lha r5, 0x8(r1)
-    lha r0, 0xa(r1)
-    subf r5, r6, r5
-    subf r0, r4, r0
-    sth r5, 0x8(r1)
-    sth r0, 0xa(r1)
-    lwz r0, 0x8(r1)
-    stw r0, 0xc(r1)
-    lha r4, 0xc(r1)
-    lha r0, 0xe(r1)
-    sth r4, 0x0(r30)
-    sth r0, 0x2(r30)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+Vec2 *fn_8013F6B8(void *arg0, Vec2 *out, Vec2 *src) {
+    Vec2 v;
+    Vec2 tmp2;
+    Vec2 tmp;
+
+    v.x = 0;
+    v.y = 0;
+    fn_8013F748(arg0, &v, &v);
+    tmp = *src;
+    tmp.x -= v.x;
+    tmp.y -= v.y;
+    tmp2 = tmp;
+    out->x = tmp2.x;
+    out->y = tmp2.y;
+    return out;
 }
 
-asm void fn_8013F748(...) {
+asm void fn_8013F748(void *, void *, void *) {
     nofralloc
     stwu r1, -0x60(r1)
     mflr r0
@@ -612,21 +594,10 @@ asm void fn_8013FC14(...) {
     blr
 }
 
-asm void fn_8013FC28(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    lwz r0, 0x0(r4)
-    lha r6, 0x0(r5)
-    stw r0, 0x8(r1)
-    lha r0, 0x2(r5)
-    lha r5, 0x8(r1)
-    lha r4, 0xa(r1)
-    add r5, r5, r6
-    add r0, r4, r0
-    sth r5, 0x8(r1)
-    sth r0, 0xa(r1)
-    lwz r0, 0x8(r1)
-    stw r0, 0x0(r3)
-    addi r1, r1, 0x10
-    blr
+void fn_8013FC28(Vec2 *dst, Vec2 *a, Vec2 *b) {
+    Vec2 tmp = *a;
+
+    tmp.x += b->x;
+    tmp.y += b->y;
+    *dst = tmp;
 }

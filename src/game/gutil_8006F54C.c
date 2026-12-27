@@ -15,7 +15,7 @@ extern void GetScaledFontHeight(...);
 extern void fn_80010428(...);
 extern void MeasureTextWidth(...);
 extern void fn_80023EE0(...);
-extern void BuildMenuItems(...);
+extern void BuildMenuItems(void*, void*, int);
 extern void fn_8008AF9C(...);
 extern void fn_8008B1B0(...);
 extern void fn_800C426C(...);
@@ -502,38 +502,18 @@ asm void fn_8006F9F4(...) {
     blr
 }
 
-asm void fn_8006FBE4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    li r0, -0x1
-    stb r0, lbl_80366DE8(r0)
-    beq L6fc0c
-    lis r7, lbl_80311CB8@ha
-    addi r7, r7, lbl_80311CB8@l
-    stw r4, 0xc(r7)
-    L6fc0c:
-    cmplwi r5, 0x0
-    beq L6fc1c
-    la r4, lbl_80367350
-    stw r5, 0x4(r4)
-    L6fc1c:
-    cmplwi r6, 0x0
-    beq L6fc2c
-    la r4, lbl_80367358
-    stw r6, 0x4(r4)
-    L6fc2c:
-    lis r5, lbl_80311CB8@ha
-    mr r4, r3
-    addi r3, r5, lbl_80311CB8@l
-    li r5, 0x0
-    bl BuildMenuItems
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8006FBE4(void *arg0, void *arg1, void *arg2, void *arg3) {
+    lbl_80366DE8 = -1;
+    if (arg1 != 0) {
+        *(void **)(lbl_80311CB8 + 0xc) = arg1;
+    }
+    if (arg2 != 0) {
+        *(void **)((char *)&lbl_80367350 + 4) = arg2;
+    }
+    if (arg3 != 0) {
+        *(void **)((char *)&lbl_80367358 + 4) = arg3;
+    }
+    BuildMenuItems(lbl_80311CB8, arg0, 0);
 }
 
 asm void fn_8006FC50(...) {
@@ -800,38 +780,18 @@ asm void fn_8006FE44(...) {
     blr
 }
 
-asm void fn_80070018(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    li r0, -0x1
-    stb r0, lbl_80366DE8(r0)
-    beq L70040
-    lis r7, lbl_80311CA8@ha
-    addi r7, r7, lbl_80311CA8@l
-    stw r4, 0xc(r7)
-    L70040:
-    cmplwi r5, 0x0
-    beq L70050
-    la r4, lbl_80367350
-    stw r5, 0x4(r4)
-    L70050:
-    cmplwi r6, 0x0
-    beq L70060
-    la r4, lbl_80367358
-    stw r6, 0x4(r4)
-    L70060:
-    lis r5, lbl_80311CA8@ha
-    mr r4, r3
-    addi r3, r5, lbl_80311CA8@l
-    li r5, 0x0
-    bl BuildMenuItems
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80070018(void *arg0, void *arg1, void *arg2, void *arg3) {
+    lbl_80366DE8 = -1;
+    if (arg1 != 0) {
+        *(void **)(lbl_80311CA8 + 0xc) = arg1;
+    }
+    if (arg2 != 0) {
+        *(void **)((char *)&lbl_80367350 + 4) = arg2;
+    }
+    if (arg3 != 0) {
+        *(void **)((char *)&lbl_80367358 + 4) = arg3;
+    }
+    BuildMenuItems(lbl_80311CA8, arg0, 0);
 }
 
 asm void fn_80070084(...) {
