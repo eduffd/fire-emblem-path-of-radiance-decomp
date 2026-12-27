@@ -1,20 +1,20 @@
 
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void fn_8001C4FC(...);
 extern void DestroyItemFlags(...);
 extern void fn_8001C690(...);
-extern void GetItemFlags(...);
+extern void* GetItemFlags(void* arg0);
 extern void fn_8001D580(...);
 extern void GetItemSlotByIndex(...);
 extern void fn_80037E00(...);
-extern void fn_80091EF0(...);
+extern int fn_80091EF0(void* arg0, void* arg1);
 extern void fn_800951D0(...);
 extern void fn_800AAE78(...);
 extern void fn_800C3C1C(...);
 extern void fn_800C3D48(...);
-extern void fn_80138808(...);
+extern void fn_80138808(void* arg0, void* arg1);
 extern void fn_8013AF08(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
@@ -43,7 +43,7 @@ extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
-extern void fn_80184C7C(...);
+extern void fn_80184C7C(void* arg0, int arg1, int arg2, int arg3);
 
 extern unsigned char lbl_80278080[];
 extern unsigned char lbl_80294580[];
@@ -56,49 +56,10 @@ extern int lbl_80367240;
 extern int lbl_80368DC4;
 extern double lbl_8036AB60;
 
-asm void fn_80173220(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L7324c
-    lwz r0, 0x0(r30)
-    cmplwi r0, 0x0
-    bne L73254
-    L7324c:
-    li r3, 0x0
-    b L73298
-    L73254:
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L73284
-    b L73294
-    L73284:
-    lwz r4, 0x0(r30)
-    mr r3, r31
-    bl fn_80091EF0
-    clrlwi r4, r3, 24
-    L73294:
-    mr r3, r4
-    L73298:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80173220(void* arg0, void* arg1) {
+    if (arg0 == 0 || *(void**)arg0 == 0) return 0;
+    if ((*(unsigned long long*)GetItemFlags(arg0) & 4) != 0) return 0;
+    return (unsigned char)fn_80091EF0(arg1, *(void**)arg0);
 }
 
 asm void fn_801732B0(...) {
@@ -211,49 +172,23 @@ asm void fn_801732B0(...) {
     blr
 }
 
-asm void fn_80173440(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L73478
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L73478:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x4(r3)
-    cmplwi r3, 0x0
-    beq L7349c
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L7349c:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L734b8
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L734b8
-    bl fn_80138808
-    L734b8:
-    mr r3, r31
-    li r4, 0xf
-    bl ProcJumpToLabel
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80173440(void* arg0) {
+    void* p;
+    void* q;
+    if (*(void**)BMapMenuState != 0) {
+        fn_80184C7C(*(void**)BMapMenuState, 0, 4, 0);
+    }
+    if (*(void**)(BMapMenuState + 4) != 0) {
+        fn_80184C7C(*(void**)(BMapMenuState + 4), 0, 4, 0);
+    }
+    p = *(void**)((char*)arg0 + 0x44);
+    if (p != 0) {
+        q = *(void**)((char*)p + 0x3c);
+        if (q != 0) {
+            fn_80138808(p, q);
+        }
+    }
+    ProcJumpToLabel(arg0, 0xf);
 }
 
 asm void fn_801734D8(...) {

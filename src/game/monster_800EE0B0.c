@@ -74,9 +74,9 @@ extern void fn_8006A374(...);
 extern void fn_8006A37C(...);
 extern void fn_8006A384(...);
 extern void GXInitTexObjFromEntry(...);
-extern void HeapFree(...);
+extern void HeapFree(void* arg0);
 extern void fn_800C45B8(...);
-extern void fn_800E4688(...);
+extern void fn_800E4688(void);
 extern void fn_800EE124(void *);
 extern void fn_800EE72C(...);
 extern void fn_800EEEF0(...);
@@ -110,8 +110,8 @@ extern char lbl_8028E558[];
 extern char MapGrid[];
 extern char lbl_8032B2B8[];
 extern char BMapState[];
-extern int lbl_803678D0;
-extern int lbl_803678D4;
+extern void* lbl_803678D0;
+extern void* lbl_803678D4;
 extern int lbl_803678DC;
 extern int lbl_803678E0;
 extern void *lbl_803678E8;
@@ -149,39 +149,18 @@ extern double lbl_8036A018;
 extern int lbl_8036C4D0;
 extern int lbl_8036C4D4;
 
-asm void fn_800EE0B0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800E4688
-    lis r3, lbl_8028E4F8@ha
-    addi r0, r3, lbl_8028E4F8@l
-    stw r0, 0x40(r31)
-    lwz r0, 0x60(r31)
-    cmpwi r0, 0x0
-    bne L800EE0E8
-    li r0, 0x40
-    stw r0, 0x60(r31)
-    L800EE0E8:
-    lwz r0, 0x64(r31)
-    cmpwi r0, 0x0
-    bne L800EE0FC
-    li r0, 0x10
-    stw r0, 0x64(r31)
-    L800EE0FC:
-    li r3, 0x64
-    li r0, 0x0
-    stw r3, 0xb0(r31)
-    mr r3, r31
-    stw r0, 0xb4(r31)
-    lwz r31, 0xc(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800EE0B0(void* arg0) {
+    fn_800E4688();
+    *(void**)((char*)arg0 + 0x40) = lbl_8028E4F8;
+    if (*(int*)((char*)arg0 + 0x60) == 0) {
+        *(int*)((char*)arg0 + 0x60) = 0x40;
+    }
+    if (*(int*)((char*)arg0 + 0x64) == 0) {
+        *(int*)((char*)arg0 + 0x64) = 0x10;
+    }
+    *(int*)((char*)arg0 + 0xb0) = 0x64;
+    *(int*)((char*)arg0 + 0xb4) = 0;
+    return arg0;
 }
 
 asm void fn_800EE124(void *) {
@@ -549,39 +528,19 @@ asm void fn_800EE4D0(...) {
     blr
 }
 
-asm void fn_800EE6BC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r3, lbl_803678D0
-    cmplwi r3, 0x0
-    beq L800EE6E4
-    bl HeapFree
-    li r0, 0x0
-    stw r0, lbl_803678D0
-    L800EE6E4:
-    lwz r3, lbl_803678D4
-    cmplwi r3, 0x0
-    beq L800EE6FC
-    bl HeapFree
-    li r0, 0x0
-    stw r0, lbl_803678D4
-    L800EE6FC:
-    la r31, lbl_803678D4(r0)
-    lwz r3, 0x4(r31)
-    cmplwi r3, 0x0
-    beq L800EE718
-    bl HeapFree
-    li r0, 0x0
-    stw r0, 0x4(r31)
-    L800EE718:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800EE6BC(void) {
+    if (lbl_803678D0 != 0) {
+        HeapFree(lbl_803678D0);
+        lbl_803678D0 = 0;
+    }
+    if (lbl_803678D4 != 0) {
+        HeapFree(lbl_803678D4);
+        lbl_803678D4 = 0;
+    }
+    if (*(void**)((char*)&lbl_803678D4 + 4) != 0) {
+        HeapFree(*(void**)((char*)&lbl_803678D4 + 4));
+        *(void**)((char*)&lbl_803678D4 + 4) = 0;
+    }
 }
 
 asm void fn_800EE72C(...) {

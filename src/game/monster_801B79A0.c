@@ -15,16 +15,16 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *arg0);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80016B7C(...);
 extern void fn_8001F85C(...);
 extern void fn_80038128(...);
-extern void fn_8005C6A0(...);
+extern int fn_8005C6A0(char *);
 extern void fn_8005C8B4(...);
-extern void fn_8006EEFC(...);
+extern void fn_8006EEFC(void *, void *);
 extern void fn_800A8A88(...);
 extern void fn_80146BE4(...);
 extern void StartSoundEffect(...);
@@ -642,35 +642,12 @@ asm void fn_801B7B5C(...) {
     blr
 }
 
-asm void fn_801B8334(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lis r3, lbl_8027C5A8@ha
-    addi r3, r3, lbl_8027C5A8@l
-    lwz r31, 0x30(r30)
-    addi r3, r3, 0xa
-    bl fn_8005C6A0
-    rlwinm. r0, r3, 0, 18, 18
-    beq Lb8384
-    lis r4, lbl_8027C5A8@ha
-    addi r3, r31, 0x8
-    addi r4, r4, lbl_8027C5A8@l
-    addi r4, r4, 0xa
-    bl fn_8006EEFC
-    mr r3, r30
-    bl ProcClearCallback
-    Lb8384:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B8334(void *arg0) {
+    char *q = *(char **)((char *)arg0 + 0x30);
+    if (fn_8005C6A0((char *)lbl_8027C5A8 + 0xa) & 0x2000) {
+        fn_8006EEFC(q + 8, lbl_8027C5A8 + 0xa);
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801B839C(...) {

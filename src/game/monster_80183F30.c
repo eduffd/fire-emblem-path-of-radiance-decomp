@@ -478,49 +478,24 @@ asm void fn_80184264(...) {
     blr
 }
 
-asm void fn_80184578(...) {
-    nofralloc
-    stwu r1, -0x50(r1)
-    mflr r0
-    lis r6, DestroyMatchingProcInstance@ha
-    stw r0, 0x54(r1)
-    addi r0, r6, DestroyMatchingProcInstance@l
-    stw r31, 0x4c(r1)
-    mr r31, r5
-    addi r5, r1, 0x8
-    stw r30, 0x48(r1)
-    mr r30, r4
-    mr r4, r0
-    stw r29, 0x44(r1)
-    mr r29, r3
-    lis r3, lbl_80295B64@ha
-    stw r29, 0x38(r1)
-    addi r3, r3, lbl_80295B64@l
-    bl ForEachProcInstanceByDescriptor
-    cmplwi r31, 0x0
-    bne L845c8
-    li r31, 0x3
-    L845c8:
-    lis r3, lbl_80295B64@ha
-    mr r4, r31
-    addi r3, r3, lbl_80295B64@l
-    bl CreateProcInstance
-    stw r29, 0x30(r3)
-    lbz r4, 0x0(r30)
-    lbz r0, 0x1(r30)
-    stb r4, 0x34(r3)
-    lbz r4, 0x2(r30)
-    stb r0, 0x35(r3)
-    lbz r0, 0x3(r30)
-    stb r4, 0x36(r3)
-    stb r0, 0x37(r3)
-    lwz r31, 0x4c(r1)
-    lwz r30, 0x48(r1)
-    lwz r29, 0x44(r1)
-    lwz r0, 0x54(r1)
-    mtlr r0
-    addi r1, r1, 0x50
-    blr
+void fn_80184578(void* arg0, char* arg1, void* arg2) {
+    struct bandCB c;
+    void* p;
+    unsigned char a;
+    unsigned char b;
+    c.m = arg0;
+    ForEachProcInstanceByDescriptor(lbl_80295B64, DestroyMatchingProcInstance, &c);
+    if (arg2 == 0) arg2 = (void*)3;
+    p = CreateProcInstance(lbl_80295B64, (int)arg2);
+    *(void**)((char*)p + 0x30) = arg0;
+    a = arg1[0];
+    b = arg1[1];
+    *((unsigned char*)p + 0x34) = a;
+    a = arg1[2];
+    *((unsigned char*)p + 0x35) = b;
+    b = arg1[3];
+    *((unsigned char*)p + 0x36) = a;
+    *((unsigned char*)p + 0x37) = b;
 }
 
 void fn_80184618(void* arg0, void* arg1) {

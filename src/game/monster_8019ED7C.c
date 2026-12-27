@@ -1,28 +1,28 @@
 
-extern void fn_800056A0(...);
+extern void fn_800056A0(int arg0);
 extern void FindProcInstance(...);
 extern void CreateProcInstance(...);
-extern void fn_80013864(...);
-extern void fn_80016180(...);
-extern void GetBMap(...);
-extern void fn_80044450(...);
+extern void fn_80013864(void);
+extern void fn_80016180(void);
+extern void* GetBMap(void);
+extern void fn_80044450(void* arg0, int arg1);
 extern void fn_80046400(...);
 extern void fn_80046F14(...);
-extern void fn_8004721C(...);
+extern void* fn_8004721C(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
 extern void fn_800498A4(...);
 extern void fn_80049B1C(...);
 extern void fn_80049B78(...);
 extern void fn_80049BD4(...);
 extern void fn_80049C30(...);
-extern void fn_80049C8C(...);
+extern void fn_80049C8C(void* arg, unsigned char flag);
 extern void fn_80049D58(...);
 extern void fn_80049D6C(...);
-extern void GetEventProcInstance(...);
-extern void fn_8010FE08(...);
-extern void fn_8010FEEC(...);
+extern int GetEventProcInstance(void);
+extern void fn_8010FE08(unsigned char* arg0, char arg1, char arg2, int arg3);
+extern void fn_8010FEEC(unsigned char* arg0, char arg1, char arg2, int arg3, int arg4);
 extern void fn_8010FF24(...);
 extern void fn_80127C48(...);
-extern void fn_8012942C(...);
+extern void fn_8012942C(void* arg0, int arg1);
 extern void fn_80129588(...);
 extern void fn_80129708(...);
 extern void fn_80129888(...);
@@ -375,50 +375,16 @@ asm void fn_8019F13C(...) {
     blr
 }
 
-asm void fn_8019F230(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    bl GetBMap
-    mr r4, r29
-    mr r5, r30
-    li r6, 0x200
-    li r7, 0x410
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9f280
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9f2b4
-    L9f280:
-    bl GetEventProcInstance
-    mr r4, r3
-    mr r3, r31
-    bl fn_8012942C
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r29
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r30
-    li r6, 0x23
-    li r7, 0x0
-    bl fn_8010FEEC
-    bl fn_80013864
-    li r3, 0x1
-    L9f2b4:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_8019F230(void* arg0, void* arg1) {
+    void* p = fn_8004721C(GetBMap(), arg0, arg1, 0x200, 0x410);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_8012942C(p, GetEventProcInstance());
+    fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x23, 0);
+    fn_80013864();
+    return 1;
 }
 
 asm void fn_8019F2D0(...) {
@@ -920,49 +886,14 @@ asm void fn_8019F914(...) {
     blr
 }
 
-asm void fn_8019F9B4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    bl GetBMap
-    mr r4, r29
-    mr r5, r30
-    lis r6, 0x8
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9f9fc
-    li r3, 0x0
-    b L9fa34
-    L9f9fc:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r29
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r30
-    li r6, 0x29
-    bl fn_8010FE08
-    mr r3, r31
-    li r4, 0x1
-    bl fn_80049C8C
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    li r3, 0x1
-    L9fa34:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_8019F9B4(void* arg0, void* arg1) {
+    void* p = fn_8004721C(GetBMap(), arg0, arg1, 0x80000, 0x10);
+    if (p == 0) return 0;
+    fn_8010FE08(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x29);
+    fn_80049C8C(p, 1);
+    fn_80044450(GetBMap(), 1);
+    fn_80016180();
+    return 1;
 }
 
 asm void fn_8019FA50(...) {
