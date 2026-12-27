@@ -12,13 +12,13 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void *FindProcInstance(void *);
-extern void ProcClearCallback(...);
-extern void fn_8005C6A0(...);
-extern void fn_8005C8B4(...);
-extern void fn_8006EEFC(...);
-extern void sprintf(...);
-extern void strcat(...);
-extern void strcpy(...);
+extern void ProcClearCallback(void *);
+extern int fn_8005C6A0(void *);
+extern void fn_8005C8B4(void *);
+extern void fn_8006EEFC(void *, void *);
+extern int sprintf(char *, char *, ...);
+extern char *strcat(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern unsigned char lbl_8026E1B0[];
 extern unsigned char lbl_8028C678[];
 extern float lbl_80369A50;
@@ -187,66 +187,25 @@ asm void fn_800A5968(...) {
     blr
 }
 
-asm void fn_800A5BB4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x44
-    bl fn_8005C6A0
-    rlwinm. r0, r3, 0, 18, 18
-    beq LA5BEC
-    addi r3, r31, 0x34
-    addi r4, r31, 0x44
-    bl fn_8006EEFC
-    mr r3, r31
-    bl ProcClearCallback
-    LA5BEC:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A5BB4(void *arg0) {
+    char *p = (char *)arg0;
+
+    if (fn_8005C6A0(p + 0x44) & 0x2000) {
+        fn_8006EEFC(p + 0x34, p + 0x44);
+        ProcClearCallback(p);
+    }
 }
 
-asm void fn_800A5C00(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, 0x0
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    lis r3, lbl_8026E1B0@ha
-    addi r4, r3, lbl_8026E1B0@l
-    stw r0, 0x38(r31)
-    addi r3, r31, 0x44
-    addi r4, r4, 0x2e
-    bl strcpy
-    lis r3, lbl_8026E1B0@ha
-    lwz r5, 0x30(r31)
-    addi r4, r3, lbl_8026E1B0@l
-    addi r3, r1, 0x8
-    addi r4, r4, 0x42
-    crxor 6, 6, 6
-    bl sprintf
-    addi r3, r31, 0x44
-    addi r4, r1, 0x8
-    bl strcat
-    lis r4, lbl_8026E1B0@ha
-    addi r3, r31, 0x44
-    addi r4, r4, lbl_8026E1B0@l
-    addi r4, r4, 0x45
-    bl strcat
-    addi r3, r31, 0x44
-    bl fn_8005C8B4
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800A5C00(void *arg0) {
+    char *p = (char *)arg0;
+    char buf[0x10];
+
+    *(int *)(p + 0x38) = 0;
+    strcpy(p + 0x44, (char *)lbl_8026E1B0 + 0x2e);
+    sprintf(buf, (char *)lbl_8026E1B0 + 0x42, *(int *)(p + 0x30));
+    strcat(p + 0x44, buf);
+    strcat(p + 0x44, (char *)lbl_8026E1B0 + 0x45);
+    fn_8005C8B4(p + 0x44);
 }
 
 int fn_800A5C88(void) {

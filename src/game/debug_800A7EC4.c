@@ -2,7 +2,7 @@
 extern void GXGetTexObjHeight(...);
 extern void GXGetTexObjWidth(...);
 extern void cos(...);
-extern void fn_80005E2C(...);
+extern int fn_80005E2C(int);
 extern void fn_80006608(...);
 extern void fn_80006650(...);
 extern void GetFrameCounter(...);
@@ -21,16 +21,16 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void *FindProcInstanceByName(void *);
 extern void ProcJumpToLabel(void *, int);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void CreateProcInstance(...);
 extern void fn_8000CEE4(...);
 extern void *FindNamedEntry(void *);
 extern char *ResolveMessageText(void *);
 extern void fn_8005C7C8(void*);
-extern void fn_8005C84C(...);
+extern void fn_8005C84C(void *);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8006EDA0(void *);
-extern void fn_8006EEFC(...);
+extern void fn_8006EEFC(void *, void *);
 extern void *fn_8007C378(void *arg0);
 extern void fn_8009A514(void);
 extern void fn_8009A54C(void);
@@ -38,7 +38,7 @@ extern void fn_8009A584(void);
 extern void fn_8009A5BC(void);
 extern void fn_8009A5F4(void);
 extern void fn_8009A61C(void *);
-extern void fn_800A5C88(...);
+extern unsigned char fn_800A5C88(void);
 extern void fn_800A5D1C(...);
 extern void fn_800A6A3C(void);
 extern void fn_800A6A74(void);
@@ -74,7 +74,7 @@ extern unsigned char lbl_8028C7F8[];
 extern unsigned char lbl_8028C814[];
 extern unsigned char lbl_80312A80[];
 extern int lbl_80367240;
-extern char lbl_803677FC;
+extern unsigned char lbl_803677FC;
 extern int lbl_80369B28;
 extern int lbl_80369B2C;
 extern float lbl_80369B30;
@@ -757,43 +757,15 @@ void fn_800A8AE4(void* arg0) {
     fn_8005C7C8(lbl_8026E470 + 0x58);
 }
 
-asm void fn_800A8B18(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E470@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_8026E470@l
-    addi r3, r3, 0x58
-    bl fn_8005C84C
-    lis r4, lbl_8026E470@ha
-    addi r3, r31, 0x30
-    addi r4, r4, lbl_8026E470@l
-    addi r4, r4, 0x62
-    bl fn_8006EEFC
-    li r0, 0x0
-    stw r0, 0x34(r31)
-    stb r0, 0x38(r31)
-    lbz r0, lbl_803677FC(r0)
-    cmplwi r0, 0x0
-    bne La8b84
-    li r3, 0x0
-    bl fn_80005E2C
-    cmpwi r3, 0x0
-    bne La8b84
-    mr r3, r31
-    li r4, 0x1
-    bl ProcJumpToLabel
-    La8b84:
-    li r0, 0x1
-    stb r0, lbl_803677FC(r0)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8B18(void *arg0) {
+    fn_8005C84C(lbl_8026E470 + 0x58);
+    fn_8006EEFC((char *)arg0 + 0x30, lbl_8026E470 + 0x62);
+    *(int *)((char *)arg0 + 0x34) = 0;
+    *(unsigned char *)((char *)arg0 + 0x38) = 0;
+    if (lbl_803677FC == 0 && fn_80005E2C(0) == 0) {
+        ProcJumpToLabel(arg0, 1);
+    }
+    lbl_803677FC = 1;
 }
 
 void fn_800A8BA0(void) {
@@ -1036,35 +1008,15 @@ void fn_800A8F94(void *arg0) {
     fn_80148618((char *)lbl_8026E470 + 0x73, 0x1f4);
 }
 
-asm void fn_800A8FE8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, lbl_80367240(r0)
-    lwz r5, 0x4(r4)
-    lwz r0, 0x8(r4)
-    xor r0, r0, r5
-    and r0, r5, r0
-    andi. r0, r0, 0x1100
-    beq La9020
-    bl ProcClearCallback
-    b La9038
-    La9020:
-    bl fn_800A5C88
-    clrlwi. r0, r3, 24
-    bne La9038
-    mr r3, r31
-    li r4, 0x0
-    bl ProcJumpToLabel
-    La9038:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A8FE8(void *arg0) {
+    int *p = (int *)lbl_80367240;
+    int a = *(int *)((char *)p + 4);
+    int b = *(int *)((char *)p + 8);
+    if ((a & (b ^ a) & 0x1100) != 0) {
+        ProcClearCallback(arg0);
+    } else if (fn_800A5C88() == 0) {
+        ProcJumpToLabel(arg0, 0);
+    }
 }
 
 asm void fn_800A904C(...) {

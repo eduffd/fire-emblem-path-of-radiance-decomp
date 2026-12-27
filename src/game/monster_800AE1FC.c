@@ -2,19 +2,19 @@
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(void *);
 extern void CreateProcChild(...);
-extern void fn_800288E4(...);
-extern void fn_8002DEB4(...);
+extern void fn_800288E4(void);
+extern void fn_8002DEB4(void *);
 extern void *fn_8002F61C(void *);
 extern void *fn_8002F62C(void *);
 extern void *fn_8002F740(void);
 extern void fn_8003BE50(void *);
-extern void fn_8003DDF8(...);
-extern void fn_8003EA24(...);
+extern void fn_8003DDF8(char *, char *, char *);
+extern void fn_8003EA24(void *, int, int);
 extern void fn_800535B0(void *);
 extern void fn_80053658(...);
 extern void fn_80053C30(...);
-extern void fn_80055248(...);
-extern void fn_800555EC(...);
+extern unsigned char fn_80055248(void *);
+extern void fn_800555EC(void *, int);
 extern void fn_80059208(...);
 extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
@@ -25,8 +25,8 @@ extern void fn_8014832C(...);
 extern void fn_8014CBD8(...);
 extern void fn_8014D8FC(...);
 extern void fn_80183BE4(void *, void *);
-extern void fn_80183C6C(...);
-extern void fn_801A46BC(...);
+extern void fn_80183C6C(void *, int, int, int, int, void *);
+extern char *fn_801A46BC(char *);
 extern unsigned char lbl_8026EAA0[];
 extern unsigned char lbl_8028D138[];
 extern unsigned char lbl_802CA264[];
@@ -103,56 +103,25 @@ asm void fn_800AE278(...) {
     blr
 }
 
-asm void fn_800AE328(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r3
-    addi r3, r4, BattleAnimState@l
-    bl fn_801A46BC
-    cmplwi r3, 0x0
-    bne LAE35C
-    li r3, 0x0
-    b LAE3C4
-    LAE35C:
-    lwz r0, 0x1a0(r3)
-    rlwinm. r0, r0, 0, 30, 30
-    bne LAE370
-    li r3, 0x0
-    b LAE3C4
-    LAE370:
-    lwz r31, 0x280(r3)
-    addi r4, r1, 0x9
-    addi r5, r1, 0x8
-    mr r3, r31
-    bl fn_8003DDF8
-    lwz r3, 0x194(r31)
-    mr r8, r30
-    lbz r6, 0x9(r1)
-    lbz r4, 0x19e(r3)
-    lbz r5, 0x19f(r3)
-    extsb r6, r6
-    lbz r7, 0x8(r1)
-    extsb r4, r4
-    extsb r5, r5
-    extsb r7, r7
-    bl fn_80183C6C
-    lbz r4, 0x9(r1)
-    mr r3, r31
-    lbz r5, 0x8(r1)
-    bl fn_8003EA24
-    li r3, 0x1
-    LAE3C4:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800AE328(void *arg0) {
+    char *p;
+    char *r;
+    char e;
+    char f;
+
+    p = fn_801A46BC((char *)BattleAnimState);
+    if (p == 0) {
+        return 0;
+    }
+    if ((*(unsigned int *)(p + 0x1a0) & 0x2) == 0) {
+        return 0;
+    }
+    r = *(char **)(p + 0x280);
+    fn_8003DDF8(r, &e, &f);
+    p = *(char **)(r + 0x194);
+    fn_80183C6C(p, *(signed char *)(p + 0x19e), *(signed char *)(p + 0x19f), e, f, arg0);
+    fn_8003EA24(r, (unsigned char)e, (unsigned char)f);
+    return 1;
 }
 
 asm void fn_800AE3DC(...) {
@@ -520,112 +489,52 @@ void fn_800AE904(void *p) {
     *(void **)((char *)z + 0x4c) = 0;
 }
 
-asm void fn_800AE918(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapState@l
-    lbz r0, 0x11(r3)
-    cmpwi r0, 0x2
-    beq LAE980
-    bge LAE954
-    cmpwi r0, 0x0
-    beq LAE960
-    bge LAE970
-    b LAE9A0
-    LAE954:
-    cmpwi r0, 0x4
-    bge LAE9A0
-    b LAE990
-    LAE960:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0x90
-    b LAE9A4
-    LAE970:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0xa0
-    b LAE9A4
-    LAE980:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0xaf
-    b LAE9A4
-    LAE990:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0xbe
-    b LAE9A4
-    LAE9A0:
-    li r3, 0x0
-    LAE9A4:
-    bl fn_80055248
-    clrlwi. r0, r3, 24
-    beq LAE9B8
-    mr r3, r31
-    bl ProcClearCallback
-    LAE9B8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AE918(void *arg0) {
+    unsigned char *p;
+
+    switch (*(unsigned char *)(BMapState + 0x11)) {
+    case 0:
+        p = lbl_8026EAA0 + 0x90;
+        break;
+    case 1:
+        p = lbl_8026EAA0 + 0xa0;
+        break;
+    case 2:
+        p = lbl_8026EAA0 + 0xaf;
+        break;
+    case 3:
+        p = lbl_8026EAA0 + 0xbe;
+        break;
+    default:
+        p = 0;
+        break;
+    }
+    if (fn_80055248(p)) {
+        ProcClearCallback(arg0);
+    }
 }
 
-asm void fn_800AE9CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0xfa
-    stw r0, 0x14(r1)
-    bl fn_8002DEB4
-    bl fn_800288E4
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lbz r0, 0x11(r3)
-    cmpwi r0, 0x2
-    beq LAEA38
-    bge LAEA0C
-    cmpwi r0, 0x0
-    beq LAEA18
-    bge LAEA28
-    b LAEA58
-    LAEA0C:
-    cmpwi r0, 0x4
-    bge LAEA58
-    b LAEA48
-    LAEA18:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0x90
-    b LAEA5C
-    LAEA28:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0xa0
-    b LAEA5C
-    LAEA38:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0xaf
-    b LAEA5C
-    LAEA48:
-    lis r3, lbl_8026EAA0@ha
-    addi r3, r3, lbl_8026EAA0@l
-    addi r3, r3, 0xbe
-    b LAEA5C
-    LAEA58:
-    li r3, 0x0
-    LAEA5C:
-    li r4, 0x0
-    bl fn_800555EC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AE9CC(void) {
+    unsigned char *p;
+
+    fn_8002DEB4((void *)0xfa);
+    fn_800288E4();
+    switch (*(unsigned char *)(BMapState + 0x11)) {
+    case 0:
+        p = lbl_8026EAA0 + 0x90;
+        break;
+    case 1:
+        p = lbl_8026EAA0 + 0xa0;
+        break;
+    case 2:
+        p = lbl_8026EAA0 + 0xaf;
+        break;
+    case 3:
+        p = lbl_8026EAA0 + 0xbe;
+        break;
+    default:
+        p = 0;
+        break;
+    }
+    fn_800555EC(p, 0);
 }

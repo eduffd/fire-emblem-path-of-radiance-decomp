@@ -1,11 +1,11 @@
 
-extern void OSGetArenaHi(...);
-extern void OSGetArenaLo(...);
-extern void fn_800056CC(...);
-extern void FindProcInstance(...);
-extern void ProcClearCallback(...);
-extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
+extern void* OSGetArenaHi(void);
+extern void* OSGetArenaLo(void);
+extern int fn_800056CC(char*, ...);
+extern void* FindProcInstance(void*);
+extern void ProcClearCallback(void*);
+extern void* CreateProcChild(void*, void*);
+extern void* CreateProcInstance(void*, int);
 extern void fn_8005BA08(...);
 extern void fn_8005BC8C(...);
 extern void fn_8005C7A4(...);
@@ -13,12 +13,12 @@ extern void fn_800C55B0(...);
 extern void fn_802001F8(...);
 extern void strncpy(...);
 
-extern unsigned char lbl_802700D8[];
+extern char lbl_802700D8[];
 extern unsigned char lbl_8028D7A4[];
 extern unsigned char lbl_8028D908[];
-extern unsigned char lbl_80320B88[];
-extern int lbl_80367860;
-extern int lbl_80367864;
+extern void* lbl_80320B88[16];
+extern void* lbl_80367860;
+extern void* lbl_80367864;
 extern int lbl_80367868;
 extern int lbl_8036786C;
 extern int lbl_80367870;
@@ -910,52 +910,17 @@ asm void fn_800C52C8(...) {
     blr
 }
 
-asm void fn_800C5300(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl OSGetArenaLo
-    stw r3, lbl_80367860(r0)
-    bl OSGetArenaHi
-    lis r4, lbl_80320B88@ha
-    li r0, 0x0
-    addi r5, r4, lbl_80320B88@l
-    stw r3, lbl_80367864(r0)
-    lis r4, lbl_802700D8@ha
-    stw r0, 0x0(r5)
-    addi r4, r4, lbl_802700D8@l
-    addi r3, r4, 0x13d
-    stw r0, 0x4(r5)
-    stw r0, 0x8(r5)
-    stw r0, 0xc(r5)
-    stw r0, 0x10(r5)
-    stw r0, 0x14(r5)
-    stw r0, 0x18(r5)
-    stw r0, 0x1c(r5)
-    stw r0, 0x20(r5)
-    stw r0, 0x24(r5)
-    stw r0, 0x28(r5)
-    stw r0, 0x2c(r5)
-    stw r0, 0x30(r5)
-    stw r0, 0x34(r5)
-    stw r0, 0x38(r5)
-    stw r0, lbl_80367868(r0)
-    stw r0, lbl_8036786C(r0)
-    stw r0, 0x3c(r5)
-    crxor 6, 6, 6
-    bl fn_800056CC
-    lis r3, lbl_802700D8@ha
-    lwz r4, lbl_80367860(r0)
-    addi r3, r3, lbl_802700D8@l
-    lwz r5, lbl_80367864(r0)
-    addi r3, r3, 0x152
-    crxor 6, 6, 6
-    bl fn_800056CC
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C5300(void) {
+    int i;
+    lbl_80367860 = OSGetArenaLo();
+    lbl_80367864 = OSGetArenaHi();
+    lbl_80367868 = 0;
+    lbl_8036786C = 0;
+    for (i = 0; i < 16; i++) {
+        lbl_80320B88[i] = 0;
+    }
+    fn_800056CC(lbl_802700D8 + 0x13d);
+    fn_800056CC(lbl_802700D8 + 0x152, lbl_80367860, lbl_80367864);
 }
 
 asm void fn_800C53B0(...) {
@@ -1796,43 +1761,13 @@ asm void fn_800C5A48(...) {
     blr
 }
 
-asm void fn_800C5EF8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_8028D908@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_8028D908@l
-    bl CreateProcChild
-    lis r3, lbl_8028D7A4@ha
-    li r4, 0x5
-    addi r3, r3, lbl_8028D7A4@l
-    bl CreateProcInstance
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C5EF8(void* arg0) {
+    CreateProcChild(lbl_8028D908, arg0);
+    CreateProcInstance(lbl_8028D7A4, 5);
 }
 
-asm void fn_800C5F34(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8028D7A4@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_8028D7A4@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne LC5f64
-    mr r3, r31
-    bl ProcClearCallback
-    LC5f64:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C5F34(void* arg0) {
+    if (!FindProcInstance(lbl_8028D7A4)) {
+        ProcClearCallback(arg0);
+    }
 }

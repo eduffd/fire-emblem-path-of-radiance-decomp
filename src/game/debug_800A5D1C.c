@@ -13,11 +13,11 @@ extern void fn_800A4FF8(void);
 extern void fn_8009E638(void);
 extern void fn_801C9714(void);
 extern void fn_800C426C(void* arg0);
-extern void fn_8006E658(void);
+extern int fn_8006E658(void);
 extern void GXSetCopyFilter(unsigned char arg0, float arg1, unsigned char arg2, float arg3, unsigned char arg4, float arg5, unsigned char arg6, float arg7);
 extern void fn_8009E688(void* arg0);
 extern void fn_800A424C(void* arg0);
-extern void fn_800A41B4(int arg0, int arg1, int arg2, int arg3);
+extern void fn_800A41B4(int, int, int, int, int);
 extern void fn_8009E64C(void);
 extern void fn_800A46E0(void);
 extern void fn_800A5048(int arg0);
@@ -33,7 +33,7 @@ extern void fn_800A3D08(void);
 extern void fn_8000D3EC(char* arg0, void* arg1);
 extern void fn_8010554C(void);
 extern void fn_80196078(void);
-extern void fn_80094A08(void* arg0, int arg1, int arg2);
+extern void fn_80094A08(unsigned int, int);
 extern void CreateProcChild(char* arg0, void* arg1);
 
 extern char lbl_8026E1B0[];
@@ -52,7 +52,7 @@ extern char lbl_8036C47E;
 extern char lbl_8026E208[];
 extern char lbl_8028C6D8[];
 extern unsigned char BMapMenuState[];
-extern int BattleAnimState;
+extern unsigned char BattleAnimState[];
 
 asm void fn_800A5D1C(...) {
     nofralloc
@@ -298,37 +298,20 @@ L6090:
     blr
 }
 
-asm void fn_800A60A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_8009E688
-    lwz r3, 0x50(r31)
-    bl fn_800A424C
-    bl fn_8006E658
-    lwz r6, 0x30(r31)
-    lwz r7, 0x34(r31)
-    subfic r4, r6, 0x260
-    subfic r0, r7, 0x1c0
-    srwi r4, r4, 1
-    srwi r5, r0, 1
-    bl fn_800A41B4
-    bl fn_8009E64C
-    lbz r0, 0x55(r31)
-    cmplwi r0, 0x0
-    beq L6100
-    bl fn_800A46E0
-    li r0, 0x0
-    stb r0, 0x55(r31)
-L6100:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A60A4(void *arg0) {
+    int a;
+    unsigned int x, y;
+    fn_8009E688(arg0);
+    fn_800A424C(*(void **)((char *)arg0 + 0x50));
+    a = fn_8006E658();
+    x = *(unsigned int *)((char *)arg0 + 0x30);
+    y = *(unsigned int *)((char *)arg0 + 0x34);
+    fn_800A41B4(a, (0x260 - x) >> 1, (0x1c0 - y) >> 1, x, y);
+    fn_8009E64C();
+    if (*(unsigned char *)((char *)arg0 + 0x55) != 0) {
+        fn_800A46E0();
+        *(unsigned char *)((char *)arg0 + 0x55) = 0;
+    }
 }
 
 asm void fn_800A6114(...) {
@@ -604,32 +587,9 @@ asm void fn_800A6450(...) {
     blr
 }
 
-asm void fn_800A6510(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lbz r4, 0xa(r3)
-    lwz r3, 0x0(r3)
-    extsb r4, r4
-    bl fn_80094A08
-    lis r4, BattleAnimState@ha
-    lis r3, lbl_8028C6D8@ha
-    addi r5, r4, BattleAnimState@l
-    lwz r0, 0xcac(r5)
-    mr r4, r31
-    addi r3, r3, lbl_8028C6D8@l
-    ori r0, r0, 0x2000
-    stw r0, 0xcac(r5)
-    bl CreateProcChild
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800A6510(void *arg0) {
+    fn_80094A08(*(unsigned int *)BMapMenuState, *(signed char *)(BMapMenuState + 0xa));
+    *(unsigned int *)(BattleAnimState + 0xcac) |= 0x2000;
+    CreateProcChild(lbl_8028C6D8, arg0);
+    return 1;
 }
