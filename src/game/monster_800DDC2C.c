@@ -54,72 +54,30 @@ extern char __files[];
 extern unsigned char lbl_80271860[];
 extern unsigned char lbl_8028DFA8[];
 
-asm void fn_800DDC2C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r0, 0x40(r4)
-    stw r0, 0x48(r4)
-    stw r0, 0x44(r4)
-    lwz r0, 0x54(r3)
-    cmplwi r0, 0x0
-    beq LDdc74
-    lwz r3, 0x4c(r31)
-    cmplw r3, r0
-    bne LDdc74
-    bl fn_8006D8E8
-    li r0, 0x0
-    stw r0, 0x4c(r31)
-    LDdc74:
-    mr r3, r31
-    bl fn_800616A0
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800DDC2C(void* arg0, void* arg1) {
+    *(unsigned int*)((char*)arg1 + 0x40) = 0;
+    *(unsigned int*)((char*)arg1 + 0x48) = 0;
+    *(unsigned int*)((char*)arg1 + 0x44) = 0;
+    if (*(unsigned int*)((char*)arg0 + 0x54) != 0 &&
+        *(unsigned int*)((char*)arg1 + 0x4c) == *(unsigned int*)((char*)arg0 + 0x54)) {
+        ((void (*)(unsigned int))fn_8006D8E8)(*(unsigned int*)((char*)arg1 + 0x4c));
+        *(unsigned int*)((char*)arg1 + 0x4c) = 0;
+    }
+    ((void (*)(void*))fn_800616A0)(arg1);
 }
 
-asm void fn_800DDC90(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl fn_80061870
-    mr. r31, r3
-    beq LDdcec
-    lwz r0, 0x4c(r30)
-    cmplwi r0, 0x0
-    beq LDdcc4
-    stw r0, 0x40(r31)
-    LDdcc4:
-    lwz r0, 0x50(r30)
-    cmplwi r0, 0x0
-    beq LDdcd4
-    stw r0, 0x48(r31)
-    LDdcd4:
-    lwz r0, 0x54(r30)
-    cmplwi r0, 0x0
-    beq LDdce4
-    stw r0, 0x4c(r31)
-    LDdce4:
-    mr r3, r31
-    bl fn_8006140C
-    LDdcec:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800DDC90(void* arg0) {
+    void* p = ((void* (*)(void*))fn_80061870)(arg0);
+    if (p != 0) {
+        if (*(unsigned int*)((char*)arg0 + 0x4c) != 0)
+            *(unsigned int*)((char*)p + 0x40) = *(unsigned int*)((char*)arg0 + 0x4c);
+        if (*(unsigned int*)((char*)arg0 + 0x50) != 0)
+            *(unsigned int*)((char*)p + 0x48) = *(unsigned int*)((char*)arg0 + 0x50);
+        if (*(unsigned int*)((char*)arg0 + 0x54) != 0)
+            *(unsigned int*)((char*)p + 0x4c) = *(unsigned int*)((char*)arg0 + 0x54);
+        ((void (*)(void*))fn_8006140C)(p);
+    }
+    return p;
 }
 
 asm void fn_800DDD08(...) {

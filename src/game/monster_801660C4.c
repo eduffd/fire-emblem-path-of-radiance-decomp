@@ -246,48 +246,20 @@ void fn_80166228(void) {
     fn_80013D4C();
 }
 
-asm void fn_80166258(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    bl fn_80019F04
-    mr r31, r3
-    lis r3, lbl_802778A8@ha
-    addi r4, r3, lbl_802778A8@l
-    lwz r5, 0x8(r31)
-    addi r3, r1, 0x8
-    addi r4, r4, 0xce
-    crxor 6,6,6
-    bl sprintf
-    addi r3, r1, 0x8
-    bl fn_80013E24
-    lwz r5, 0xc(r31)
-    cmplwi r5, 0x0
-    bne L801662AC
-    li r0, 0x0
-    stw r0, lbl_803680E8(r0)
-    b L801662DC
-    L801662AC:
-    lis r3, lbl_802778A8@ha
-    addi r4, r3, lbl_802778A8@l
-    addi r3, r1, 0x8
-    addi r4, r4, 0xdd
-    crxor 6,6,6
-    bl sprintf
-    addi r3, r1, 0x8
-    bl fn_8003FCCC
-    stw r3, lbl_803680E8(r0)
-    addi r3, r1, 0x8
-    li r4, 0x4
-    bl fn_8005C4C4
-    L801662DC:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_80166258(int arg0) {
+    void *p;
+    char buf[0x20];
+
+    p = ((void *(*)(int))fn_80019F04)(arg0);
+    sprintf(buf, (char *)lbl_802778A8 + 0xce, *(int *)((char *)p + 8));
+    ((void (*)(void *))fn_80013E24)(buf);
+    if (*(unsigned int *)((char *)p + 0xc) == 0) {
+        lbl_803680E8 = 0;
+    } else {
+        sprintf(buf, (char *)lbl_802778A8 + 0xdd, *(unsigned int *)((char *)p + 0xc));
+        lbl_803680E8 = ((void *(*)(void *))fn_8003FCCC)(buf);
+        ((void (*)(void *, int))fn_8005C4C4)(buf, 4);
+    }
 }
 
 void *fn_801662F0(void *arg0) {
@@ -710,38 +682,18 @@ asm void fn_8016632C(...) {
     blr
 }
 
-asm void fn_80166940(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L80166994
-    lis r4, lbl_80293CD0@ha
-    addi r0, r4, lbl_80293CD0@l
-    stw r0, 0x40(r30)
-    beq L80166984
-    lis r5, lbl_8028DED0@ha
-    li r4, 0x0
-    addi r0, r5, lbl_8028DED0@l
-    stw r0, 0x40(r30)
-    bl fn_800DF724
-    L80166984:
-    extsh. r0, r31
-    ble L80166994
-    mr r3, r30
-    bl OperatorDelete
-    L80166994:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80166940(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)((char *)p + 0x40) = lbl_80293CD0;
+        if (p) {
+            *(void **)((char *)p + 0x40) = lbl_8028DED0;
+            ((void (*)(void *, int))fn_800DF724)(p, 0);
+        }
+        if (deleteFlag > 0)
+            ((void (*)(void *))OperatorDelete)(p);
+    }
+    return p;
 }
 
 asm void fn_801669B0(...) {

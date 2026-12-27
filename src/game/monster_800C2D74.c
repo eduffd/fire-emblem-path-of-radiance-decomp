@@ -10,61 +10,42 @@ extern float lbl_80369D5C;
 extern float lbl_80369D60;
 extern double lbl_80369D68;
 
-asm void fn_800C2D74(...) {
-    nofralloc
-    mulli r7, r4, 0x18
-    li r6, 0x0
-    add r8, r3, r7
-    stb r5, -0x8(r8)
-    lbz r0, -0x17(r8)
-    extsb. r0, r0
-    bne LC2DF4
-    lbz r0, -0x8(r8)
-    extsb. r0, r0
-    bne LC2DF4
-    lbz r0, -0x7(r8)
-    extsb. r0, r0
-    bne LC2DF4
-    lbz r0, -0x6(r8)
-    extsb. r0, r0
-    bne LC2DF4
-    lbz r0, -0x5(r8)
-    extsb. r0, r0
-    bne LC2DF4
-    lbz r0, -0x4(r8)
-    cmplwi r0, 0x80
-    bne LC2DF4
-    lbz r0, -0x3(r8)
-    cmplwi r0, 0x80
-    bne LC2DF4
-    lbz r0, -0x2(r8)
-    cmplwi r0, 0x80
-    bne LC2DF4
-    lbz r0, -0x1(r8)
-    cmplwi r0, 0xff
-    bne LC2DF4
-    li r6, 0x1
-    LC2DF4:
-    clrlwi. r0, r6, 24
-    beq LC2E34
-    add r5, r3, r7
-    li r4, 0x0
-    stb r4, -0x18(r5)
-    li r3, 0x80
-    li r0, 0xff
-    stb r4, -0x17(r8)
-    stb r4, -0x5(r5)
-    stb r4, -0x6(r5)
-    stb r4, -0x7(r5)
-    stb r4, -0x8(r8)
-    stb r3, -0x2(r5)
-    stb r3, -0x3(r5)
-    stb r3, -0x4(r5)
-    stb r0, -0x1(r5)
-    LC2E34:
-    mr r3, r4
-    blr
+#pragma opt_propagation off
+
+int fn_800C2D74(unsigned char* arg0, int arg1, int arg2) {
+    unsigned char ok;
+    int stride;
+    char* p;
+    unsigned char* q;
+    stride = arg1 * 0x18;
+    ok = 0;
+    p = (char*)arg0 + stride;
+    p[-8] = arg2;
+    if ((signed char)p[-0x17] == 0 && (signed char)p[-8] == 0 &&
+        (signed char)p[-7] == 0 && (signed char)p[-6] == 0 &&
+        (signed char)p[-5] == 0 && (unsigned char)p[-4] == 0x80 &&
+        (unsigned char)p[-3] == 0x80 && (unsigned char)p[-2] == 0x80 &&
+        (unsigned char)p[-1] == 0xff) {
+        ok = 1;
+    }
+    if (ok) {
+        q = arg0 + stride;
+        arg1 = 0;
+        q[-0x18] = arg1;
+        p[-0x17] = arg1;
+        q[-5] = arg1;
+        q[-6] = arg1;
+        q[-7] = arg1;
+        p[-8] = arg1;
+        q[-2] = 0x80;
+        q[-3] = 0x80;
+        q[-4] = 0x80;
+        q[-1] = 0xff;
+    }
+    return arg1;
 }
+
+#pragma opt_propagation on
 
 asm void fn_800C2E3C(...) {
     nofralloc

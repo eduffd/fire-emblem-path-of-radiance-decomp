@@ -13,6 +13,8 @@ extern float lbl_80368B94;
 extern float lbl_80368B98;
 extern float lbl_80368B9C;
 
+typedef struct { unsigned int words[8]; } Tex8;
+
 asm void fn_80009C20(...) {
     nofralloc
     stwu r1, -0x190(r1)
@@ -250,51 +252,14 @@ asm void fn_80009EB0(...) {
     blr
 }
 
-asm void Prim2DLoadTexture(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    mr r31, r5
-    mr r5, r4
-    addi r4, r1, 0x8
-    bl GXInitTexObjFromEntry
-    lwz r7, lbl_80367140(r0)
-    lis r3, 0xffff
-    lwz r6, 0x8(r1)
-    addi r0, r3, 0x7b0c
-    lwz r5, 0xc(r1)
-    li r4, 0xff
-    stw r6, 0x34(r7)
-    stw r5, 0x38(r7)
-    lwz r5, 0x10(r1)
-    lwz r3, 0x14(r1)
-    stw r5, 0x3c(r7)
-    stw r3, 0x40(r7)
-    lwz r5, 0x18(r1)
-    lwz r3, 0x1c(r1)
-    stw r5, 0x44(r7)
-    stw r3, 0x48(r7)
-    lwz r5, 0x20(r1)
-    lwz r3, 0x24(r1)
-    stw r5, 0x4c(r7)
-    stw r3, 0x50(r7)
-    lwz r3, lbl_80367140(r0)
-    stb r4, 0x22(r3)
-    lwz r4, lbl_80367140(r0)
-    lhz r3, 0x20(r4)
-    and r0, r3, r0
-    sth r0, 0x20(r4)
-    lwz r3, lbl_80367140(r0)
-    lhz r0, 0x20(r3)
-    or r0, r0, r31
-    sth r0, 0x20(r3)
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void Prim2DLoadTexture(void *arg0, int arg1, int arg2) {
+    Tex8 texObj;
+
+    ((void (*)(void *, void *, int))GXInitTexObjFromEntry)(arg0, &texObj, arg1);
+    *(Tex8 *)((char *)lbl_80367140 + 0x34) = texObj;
+    *(unsigned char *)((char *)lbl_80367140 + 0x22) = 0xff;
+    *(unsigned short *)((char *)lbl_80367140 + 0x20) &= ~0x84f3;
+    *(unsigned short *)((char *)lbl_80367140 + 0x20) |= arg2;
 }
 
 asm void fn_8000A03C(...) {
@@ -383,61 +348,17 @@ asm void fn_8000A03C(...) {
     blr
 }
 
-asm void Prim2DSetTextureObject(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r3, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    beq L0A1D8
-    lwz r5, lbl_80367140(r0)
-    lwz r4, 0x0(r3)
-    lwz r0, 0x4(r3)
-    stw r4, 0x34(r5)
-    stw r0, 0x38(r5)
-    lwz r4, 0x8(r3)
-    lwz r0, 0xc(r3)
-    stw r4, 0x3c(r5)
-    stw r0, 0x40(r5)
-    lwz r4, 0x10(r3)
-    lwz r0, 0x14(r3)
-    stw r4, 0x44(r5)
-    stw r0, 0x48(r5)
-    lwz r4, 0x18(r3)
-    lwz r0, 0x1c(r3)
-    stw r4, 0x4c(r5)
-    stw r0, 0x50(r5)
-    b L0A200
-    L0A1D8:
-    lwz r3, lbl_80367140(r0)
-    li r4, 0x0
-    li r5, 0x2c
-    addi r3, r3, 0x34
-    bl fn_80006298
-    clrlwi. r0, r31, 30
-    bne L0A200
-    rlwinm r31, r31, 0, 16, 29
-    ori r0, r31, 0x2
-    clrlwi r31, r0, 16
-    L0A200:
-    lwz r4, lbl_80367140(r0)
-    li r0, 0xff
-    lis r3, 0xffff
-    stb r0, 0x22(r4)
-    addi r0, r3, 0x7b0c
-    lwz r4, lbl_80367140(r0)
-    lhz r3, 0x20(r4)
-    and r0, r3, r0
-    sth r0, 0x20(r4)
-    lwz r3, lbl_80367140(r0)
-    lhz r0, 0x20(r3)
-    or r0, r0, r31
-    sth r0, 0x20(r3)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void Prim2DSetTextureObject(void *arg0, unsigned short arg1) {
+    if (arg0 != 0) {
+        *(Tex8 *)((char *)lbl_80367140 + 0x34) = *(Tex8 *)arg0;
+    } else {
+        ((void (*)(void *, int, int))fn_80006298)((char *)lbl_80367140 + 0x34, 0, 0x2c);
+        if ((arg1 & 3) == 0) {
+            arg1 &= 0xfffc;
+            arg1 |= 2;
+        }
+    }
+    *(unsigned char *)((char *)lbl_80367140 + 0x22) = 0xff;
+    *(unsigned short *)((char *)lbl_80367140 + 0x20) &= ~0x84f3;
+    *(unsigned short *)((char *)lbl_80367140 + 0x20) |= arg1;
 }

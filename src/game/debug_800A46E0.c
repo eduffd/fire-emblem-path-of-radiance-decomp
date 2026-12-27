@@ -411,87 +411,45 @@ asm void fn_800A49F4(...) {
     blr
 }
 
-asm void fn_800A4BC4(...) {
-    nofralloc
-    lis r3, lbl_803123A0@ha
-    addi r6, r3, lbl_803123A0@l
-    lwz r0, 0xa0(r6)
-    cmpwi r0, 0x0
-    beq LA4c40
-    lwz r3, 0x80(r6)
-    lwz r0, 0x84(r6)
-    lwz r4, 0x44(r6)
-    mullw r7, r3, r0
-    lbz r0, 0xa7(r6)
-    addi r3, r4, 0x1f
-    cmplwi r0, 0x0
-    clrrwi r5, r3, 5
-    addi r4, r7, 0x1f
-    srwi r3, r7, 2
-    addi r0, r3, 0x1f
-    clrrwi r3, r4, 5
-    mulli r4, r5, 0xa
-    clrrwi r0, r0, 5
-    add r4, r4, r3
-    add r4, r4, r0
-    add r4, r4, r0
-    beq LA4c38
-    lwz r0, 0x48(r6)
-    slwi r3, r0, 2
-    addi r0, r3, 0x1f
-    clrrwi r0, r0, 5
-    mulli r0, r0, 0x3
-    add r4, r4, r0
-    LA4c38:
-    addi r3, r4, 0x1000
-    blr
-    LA4c40:
-    li r3, 0x0
-    blr
+int fn_800A4BC4(void) {
+    char *p = (char *)lbl_803123A0;
+    unsigned int q;
+    unsigned int total;
+
+    if (*(int *)(p + 0xa0) != 0) {
+        total = ((*(unsigned int *)(p + 0x44) + 0x1f) & ~0x1f) * 10;
+        q = *(unsigned int *)(p + 0x80) * *(unsigned int *)(p + 0x84);
+        total += (q + 0x1f) & ~0x1f;
+        total += ((q >> 2) + 0x1f) & ~0x1f;
+        total += ((q >> 2) + 0x1f) & ~0x1f;
+        if (*(unsigned char *)(p + 0xa7) != 0) {
+            total += (((*(unsigned int *)(p + 0x48) << 2) + 0x1f) & ~0x1f) * 3;
+        }
+        return total + 0x1000;
+    }
+    return 0;
 }
 
-asm void fn_800A4C48(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_803123A0@ha
-    stw r0, 0x14(r1)
-    addi r4, r3, lbl_803123A0@l
-    lwz r0, 0xa0(r4)
-    cmpwi r0, 0x0
-    beq LA4cc4
-    lbz r0, 0xa4(r4)
-    cmplwi r0, 0x0
-    bne LA4cc4
-    lbz r0, 0xa7(r4)
-    cmplwi r0, 0x0
-    beq LA4c94
-    lbz r0, 0xa5(r4)
-    cmplwi r0, 0x1
-    bne LA4c9c
-    li r3, 0x0
-    b LA4cc8
-    LA4c94:
-    li r0, 0x0
-    stb r0, 0xa5(r4)
-    LA4c9c:
-    lis r3, lbl_803123A0@ha
-    addi r3, r3, lbl_803123A0@l
-    lwz r0, 0xb0(r3)
-    cmplwi r0, 0x0
-    bne LA4cc4
-    li r0, 0x0
-    stw r0, 0xa0(r4)
-    bl DVDClose
-    li r3, 0x1
-    b LA4cc8
-    LA4cc4:
-    li r3, 0x0
-    LA4cc8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800A4C48(void) {
+    unsigned char *p = lbl_803123A0;
+
+    if (*(int *)(p + 0xa0) != 0) {
+        if (*(unsigned char *)(p + 0xa4) == 0) {
+            if (*(unsigned char *)(p + 0xa7) != 0) {
+                if (*(unsigned char *)(p + 0xa5) == 1) {
+                    return 0;
+                }
+            } else {
+                *(unsigned char *)(p + 0xa5) = 0;
+            }
+            if (*(unsigned int *)(lbl_803123A0 + 0xb0) == 0) {
+                *(int *)(p + 0xa0) = 0;
+                ((void (*)(void *))DVDClose)(lbl_803123A0);
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 asm void fn_800A4CD8(...) {
@@ -714,105 +672,45 @@ asm void fn_800A4CD8(...) {
     blr
 }
 
-asm void fn_800A4FF8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    bl OSDisableInterrupts
-    lwz r0, lbl_803677B8(r0)
-    mr r31, r3
-    cmplwi r0, 0x0
-    beq LA5024
-    mr r3, r0
-    bl AIRegisterDMACallback
-    LA5024:
-    mr r3, r31
-    bl OSRestoreInterrupts
-    li r0, 0x0
-    stw r0, lbl_803677B0(r0)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A4FF8(void) {
+    unsigned int mask = ((unsigned int (*)(void))OSDisableInterrupts)();
+
+    if ((unsigned int)lbl_803677B8 != 0) {
+        ((void (*)(void *))AIRegisterDMACallback)((void *)lbl_803677B8);
+    }
+    ((void (*)(unsigned int))OSRestoreInterrupts)(mask);
+    lbl_803677B0 = 0;
 }
 
-asm void fn_800A5048(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_803123A0@ha
-    li r5, 0x188
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_803123A0@l
-    li r4, 0x0
-    bl memset
-    bl THPInit
-    cmpwi r3, 0x0
-    bne LA5084
-    li r3, 0x0
-    b LA5144
-    LA5084:
-    bl OSDisableInterrupts
-    li r5, 0x0
-    lis r4, fn_800A3B90@ha
-    stw r31, lbl_803677C4(r0)
-    addi r0, r4, fn_800A3B90@l
-    mr r31, r3
-    stw r5, lbl_803677B4(r0)
-    mr r3, r0
-    stw r5, lbl_803677BC(r0)
-    stw r5, lbl_803677C0(r0)
-    bl AIRegisterDMACallback
-    cmplwi r3, 0x0
-    stw r3, lbl_803677B8(r0)
-    bne LA50e0
-    lwz r0, lbl_803677C4(r0)
-    cmpwi r0, 0x0
-    beq LA50e0
-    li r3, 0x0
-    bl AIRegisterDMACallback
-    mr r3, r31
-    bl OSRestoreInterrupts
-    li r3, 0x0
-    b LA5144
-    LA50e0:
-    mr r3, r31
-    bl OSRestoreInterrupts
-    lwz r0, lbl_803677C4(r0)
-    cmpwi r0, 0x0
-    bne LA5138
-    lis r3, lbl_80312580@ha
-    li r4, 0x0
-    addi r3, r3, lbl_80312580@l
-    li r5, 0x500
-    bl memset
-    lis r3, lbl_80312580@ha
-    li r4, 0x500
-    addi r3, r3, lbl_80312580@l
-    bl DCFlushRange
-    lwz r5, lbl_803677B4(r0)
-    lis r3, lbl_80312580@ha
-    addi r0, r3, lbl_80312580@l
-    li r4, 0x280
-    mulli r3, r5, 0x280
-    add r3, r0, r3
-    bl AIInitDMA
-    bl AIStartDMA
-    LA5138:
-    li r0, 0x1
-    li r3, 0x1
-    stw r0, lbl_803677B0(r0)
-    LA5144:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800A5048(int arg0) {
+    unsigned int mask;
+    void *cb;
+
+    ((void *(*)(void *, int, unsigned int))memset)(lbl_803123A0, 0, 0x188);
+    if (((int (*)(void))THPInit)() == 0) {
+        return 0;
+    }
+    mask = ((unsigned int (*)(void))OSDisableInterrupts)();
+    lbl_803677C4 = arg0;
+    lbl_803677B4 = 0;
+    lbl_803677BC = 0;
+    lbl_803677C0 = 0;
+    cb = ((void *(*)(void *))AIRegisterDMACallback)((void *)fn_800A3B90);
+    lbl_803677B8 = (int)cb;
+    if (cb == 0 && lbl_803677C4 != 0) {
+        ((void (*)(void *))AIRegisterDMACallback)(0);
+        ((void (*)(unsigned int))OSRestoreInterrupts)(mask);
+        return 0;
+    }
+    ((void (*)(unsigned int))OSRestoreInterrupts)(mask);
+    if (lbl_803677C4 == 0) {
+        ((void *(*)(void *, int, unsigned int))memset)(lbl_80312580, 0, 0x500);
+        ((void (*)(void *, unsigned int))DCFlushRange)(lbl_80312580, 0x500);
+        ((void (*)(void *, unsigned int))AIInitDMA)(lbl_80312580 + lbl_803677B4 * 0x280, 0x280);
+        ((void (*)(void))AIStartDMA)();
+    }
+    lbl_803677B0 = 1;
+    return 1;
 }
 
 asm void fn_800A5158(...) {
@@ -1313,28 +1211,11 @@ asm void fn_800A57D8(...) {
     blr
 }
 
-asm void fn_800A58F0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E1B0@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_8026E1B0@l
-    addi r3, r3, 0x15
-    bl FindProcInstanceByName
-    cmplwi r3, 0x0
-    beq LA5930
-    lis r5, lbl_8028C6A8@ha
-    mr r4, r3
-    addi r3, r5, lbl_8028C6A8@l
-    bl CreateProcInstance
-    stw r31, 0x30(r3)
-    LA5930:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A58F0(void *arg0) {
+    void *p = ((void *(*)(char *))FindProcInstanceByName)((char *)lbl_8026E1B0 + 0x15);
+
+    if (p != 0) {
+        void *proc = ((void *(*)(void *, void *))CreateProcInstance)(lbl_8028C6A8, p);
+        *(void **)((char *)proc + 0x30) = arg0;
+    }
 }

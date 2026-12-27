@@ -59,6 +59,8 @@ extern float lbl_8036AEDC;
 extern float lbl_8036AEE0;
 extern double lbl_8036AEE8;
 
+typedef struct { char pad[0x7a]; char fld; } S7A;
+
 asm void fn_80198640(...) {
     nofralloc
     stwu r1, -0x40(r1)
@@ -702,62 +704,29 @@ void fn_80198F8C(void *a, void *b) {
     fn_800C9B6C(a, (char *)b + 0x138);
 }
 
-asm void fn_80198FB0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r5, lbl_802967E0@ha
-    lis r4, lbl_80296810@ha
-    stw r0, 0x24(r1)
-    addi r7, r5, lbl_802967E0@l
-    addi r5, r4, lbl_80296810@l
-    li r6, 0x1
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    lwz r0, 0x124(r3)
-    slwi r0, r0, 2
-    lwzx r4, r7, r0
-    lwzx r5, r5, r0
-    bl fn_800E4C5C
-    lwz r0, 0x148(r31)
-    mr r31, r3
-    cmplwi r0, 0x0
-    beq L99014
-    mr r3, r0
-    bl fn_8001B9F4
-    stw r3, 0x8(r1)
-    mr r3, r31
-    addi r4, r1, 0x8
-    bl fn_80058970
-    L99014:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80198FB0(void *arg0) {
+    int idx;
+    int p;
+    void *q;
+    int tmp;
+
+    idx = *(int *)((char *)arg0 + 0x124);
+    p = ((int (*)(void *, void *, void *, unsigned char))fn_800E4C5C)(
+        arg0, ((void **)lbl_802967E0)[idx], ((void **)lbl_80296810)[idx], 1);
+    q = *(void **)((char *)arg0 + 0x148);
+    if (q != 0) {
+        tmp = ((int (*)(void *))fn_8001B9F4)(q);
+        ((void (*)(int, void *))fn_80058970)(p, &tmp);
+    }
 }
 
-asm void fn_80199028(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r3, 0x144(r3)
-    cmplwi r3, 0x0
-    beq L99058
-    li r4, 0x37
-    bl fn_801518D0
-    clrlwi. r0, r3, 24
-    beq L99058
-    li r3, 0x1
-    b L9905c
-    L99058:
-    li r3, 0x0
-    L9905c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80199028(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x144);
+    if (p != 0) {
+        if ((fn_801518D0(p, 0x37) & 0xff) != 0)
+            return 1;
+    }
+    return 0;
 }
 
 asm void fn_8019906C(...) {
@@ -883,52 +852,23 @@ asm void fn_8019914C(...) {
     blr
 }
 
-asm void fn_80199240(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8027A858@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_8027A858@l
-    addi r3, r3, 0x7a
-    bl strlen
-    lis r4, lbl_8027A858@ha
-    mr r7, r3
-    addi r6, r4, lbl_8027A858@l
-    lwz r5, 0x12c(r31)
-    addi r3, r31, 0x12c
-    li r4, 0x0
-    addi r6, r6, 0x7a
-    bl CompareStringRange
-    cmpwi r3, 0x0
-    beq L99298
-    addi r3, r31, 0x12c
-    bl GetStringData
-    bl fn_800558D8
-    L99298:
-    lis r3, lbl_8027A858@ha
-    addi r3, r3, lbl_8027A858@l
-    addi r3, r3, 0x7a
-    bl strlen
-    lis r4, lbl_8027A858@ha
-    mr r7, r3
-    addi r6, r4, lbl_8027A858@l
-    lwz r5, 0x138(r31)
-    addi r3, r31, 0x138
-    li r4, 0x0
-    addi r6, r6, 0x7a
-    bl CompareStringRange
-    cmpwi r3, 0x0
-    beq L992dc
-    addi r3, r31, 0x138
-    bl GetStringData
-    bl fn_800558D8
-    L992dc:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80199240(char *arg0) {
+    unsigned int n;
+
+    n = ((unsigned int (*)(const char *))strlen)(
+        &((S7A *)lbl_8027A858)->fld);
+    if (((int (*)(void *, int, int, void *, int))CompareStringRange)(
+            arg0 + 0x12c, 0, *(int *)(arg0 + 0x12c),
+            (char *)(lbl_8027A858 + 0x7a), n) != 0) {
+        ((void (*)(void *))fn_800558D8)(
+            ((void *(*)(void *))GetStringData)(arg0 + 0x12c));
+    }
+    n = ((unsigned int (*)(const char *))strlen)(
+        (char *)(lbl_8027A858 + 0x70) + 0xa);
+    if (((int (*)(void *, int, int, void *, int))CompareStringRange)(
+            arg0 + 0x138, 0, *(int *)(arg0 + 0x138),
+            &((char *)lbl_8027A858)[0x7a], n) != 0) {
+        ((void (*)(void *))fn_800558D8)(
+            ((void *(*)(void *))GetStringData)(arg0 + 0x138));
+    }
 }

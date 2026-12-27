@@ -658,36 +658,16 @@ int fn_800E378C(void *arg0, void *arg1) {
     return 1;
 }
 
-asm void fn_800E37CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq Le381c
-    lis r4, lbl_8028E0C8@ha
-    addi r3, r30, 0x48
-    addi r0, r4, lbl_8028E0C8@l
-    stw r0, 0x40(r30)
-    bl fn_8006EDA0
-    mr r3, r30
-    li r4, 0x0
-    bl fn_800DF724
-    extsh. r0, r31
-    ble Le381c
-    mr r3, r30
-    bl OperatorDelete
-    Le381c:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800E37CC(void* arg0, short arg1) {
+    if (arg0 != 0) {
+        *(void**)((char*)arg0 + 0x40) = lbl_8028E0C8;
+        ((void (*)(void*))fn_8006EDA0)((char*)arg0 + 0x48);
+        ((void (*)(void*, short))fn_800DF724)(arg0, 0);
+        if (arg1 > 0) {
+            ((void (*)(void*))OperatorDelete)(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_800E3838(...) {
@@ -903,37 +883,16 @@ asm void fn_800E3838(...) {
     blr
 }
 
-asm void fn_800E3B68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq Le3bbc
-    lis r4, lbl_8028E0E8@ha
-    addi r3, r30, 0xac
-    addi r0, r4, lbl_8028E0E8@l
-    li r4, -0x1
-    stw r0, 0x40(r30)
-    bl DestroyString
-    mr r3, r30
-    li r4, 0x0
-    bl fn_800E45EC
-    extsh. r0, r31
-    ble Le3bbc
-    mr r3, r30
-    bl OperatorDelete
-    Le3bbc:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800E3B68(void* arg0, short arg1) {
+    if (arg0 != 0) {
+        *(void**)((char*)arg0 + 0x40) = lbl_8028E0E8;
+        ((void (*)(void*, short))DestroyString)((char*)arg0 + 0xac, -1);
+        ((void (*)(void*, int))fn_800E45EC)(arg0, 0);
+        if (arg1 > 0) {
+            ((void (*)(void*))OperatorDelete)(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_800E3BD8(void *arg0, int arg1, int arg2) {

@@ -10,106 +10,66 @@ extern unsigned char lbl_80290200[];
 extern unsigned char lbl_8029023C[];
 extern short lbl_80367A58;
 extern int lbl_80367110;
-extern int lbl_80367240;
+extern void *lbl_80367240;
 extern double lbl_8036A250;
 
-asm void fn_80120CFC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lhz r0, 0x0(r3)
-    rlwinm. r0, r0, 0, 28, 28
-    bne L20DC0
-    lwz r3, lbl_80367240(r0)
-    lwz r4, 0x4(r3)
-    lwz r0, 0x8(r3)
-    xor r0, r0, r4
-    and r0, r4, r0
-    rlwinm. r0, r0, 0, 22, 22
-    beq L20DC0
-    lis r3, lbl_80274CE0@ha
-    addi r3, r3, lbl_80274CE0@l
-    addi r3, r3, 0x34
-    bl FindProcInstanceByName
-    cmplwi r3, 0x0
-    bne L20DC0
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 30
-    beq L20D64
-    li r0, 0x0
-    b L20DA0
-    L20D64:
-    lis r3, lbl_80290200@ha
-    addi r3, r3, lbl_80290200@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne L20D80
-    li r0, 0x0
-    b L20DA0
-    L20D80:
-    lbz r0, 0x50(r3)
-    cmplwi r0, 0x0
-    beq L20D94
-    cmplwi r0, 0xff
-    bne L20D9C
-    L20D94:
-    li r0, 0x0
-    b L20DA0
-    L20D9C:
-    li r0, 0x1
-    L20DA0:
-    clrlwi. r0, r0, 24
-    bne L20DC0
-    lhz r0, 0x2(r31)
-    cmplwi r0, 0x3
-    blt L20DC0
-    lhz r0, 0x0(r31)
-    ori r0, r0, 0x4
-    sth r0, 0x0(r31)
-    L20DC0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80120CFC(void *arg0) {
+    void *g;
+    void *proc;
+    unsigned int f4;
+    unsigned int f8;
+    unsigned char state;
+    unsigned char ok;
+
+    if ((*(unsigned short *)arg0 & 8) != 0) {
+        return;
+    }
+    g = lbl_80367240;
+    f4 = *(unsigned int *)((char *)g + 4);
+    f8 = *(unsigned int *)((char *)g + 8);
+    if ((f4 & (f8 ^ f4) & 0x200) == 0) {
+        return;
+    }
+    if (((void *(*)(void *))FindProcInstanceByName)(lbl_80274CE0 + 0x34) != 0) {
+        return;
+    }
+    if (lbl_80367110 & 3) {
+        ok = 0;
+    } else {
+        proc = ((void *(*)(void *))FindProcInstance)(lbl_80290200);
+        if (proc == 0) {
+            ok = 0;
+        } else {
+            state = *(unsigned char *)((char *)proc + 0x50);
+            if (state == 0 || state == 0xff) {
+                ok = 0;
+            } else {
+                ok = 1;
+            }
+        }
+    }
+    if (ok != 0) {
+        return;
+    }
+    if (*(unsigned short *)((char *)arg0 + 2) >= 3) {
+        *(unsigned short *)arg0 |= 4;
+    }
 }
 
-asm void fn_80120DD4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    clrlwi r0, r4, 24
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lbz r31, 0x41(r3)
-    cmplw r31, r0
-    beq L20E30
-    lis r3, lbl_8029023C@ha
-    mr r4, r29
-    addi r3, r3, lbl_8029023C@l
-    bl CreateProcInstance
-    stw r29, 0x30(r3)
-    li r4, 0x0
-    li r0, 0x4
-    stb r4, 0x36(r3)
-    stb r0, 0x37(r3)
-    stb r31, 0x34(r3)
-    stb r30, 0x35(r3)
-    L20E30:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80120DD4(void *arg0, unsigned char arg1) {
+    unsigned char old;
+    void *proc;
+
+    old = *(unsigned char *)((char *)arg0 + 0x41);
+    if (old == arg1) {
+        return;
+    }
+    proc = ((void *(*)(void *, void *))CreateProcInstance)(lbl_8029023C, arg0);
+    *(void **)((char *)proc + 0x30) = arg0;
+    *(unsigned char *)((char *)proc + 0x36) = 0;
+    *(unsigned char *)((char *)proc + 0x37) = 4;
+    *(unsigned char *)((char *)proc + 0x34) = old;
+    *(unsigned char *)((char *)proc + 0x35) = arg1;
 }
 
 asm void fn_80120E4C(...) {
