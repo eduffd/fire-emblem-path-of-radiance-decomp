@@ -1434,31 +1434,11 @@ asm void fn_801E1440(...) {
     blr
 }
 
-asm void fn_801E1498(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r3, lbl_80299E60@ha
-    stw r0, 0x24(r1)
-    addi r3, r3, lbl_80299E60@l
-    stw r31, 0x1c(r1)
-    mr r31, r6
-    stw r30, 0x18(r1)
-    mr r30, r5
-    stw r29, 0x14(r1)
-    mr r29, r4
-    mr r4, r7
-    bl CreateProcChild
-    stw r29, 0x60(r3)
-    stw r30, 0x64(r3)
-    stw r31, 0x68(r3)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801E1498(void *arg0, int arg1, int arg2, int arg3, void *arg4) {
+    void *p = CreateProcChild(lbl_80299E60, arg4);
+    *(int *)((char *)p + 0x60) = arg1;
+    *(int *)((char *)p + 0x64) = arg2;
+    *(int *)((char *)p + 0x68) = arg3;
 }
 
 void fn_801E14F4(void *arg0) {

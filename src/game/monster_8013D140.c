@@ -6,13 +6,13 @@ extern void Prim2DCopyColor(...);
 extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
-extern void Prim2DSetRgbScale(...);
+extern void Prim2DSetRgbScale(int arg0);
 extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void fn_80009C20(...);
-extern void Prim2DSetTextureObject(...);
-extern void Prim2DEndStateSetup(...);
-extern void Prim2DBeginStateSetup(...);
+extern void Prim2DSetTextureObject(int arg0, int arg1);
+extern void Prim2DEndStateSetup(void);
+extern void Prim2DBeginStateSetup(void);
 extern void GetProcInstanceByIndex(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
@@ -842,39 +842,19 @@ asm void fn_8013DAD8(...) {
     addi r1, r1, 0x60
     blr
 }
-asm void fn_8013DD1C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    bl Prim2DBeginStateSetup
-    li r3, 0x0
-    li r4, 0x13
-    bl Prim2DSetTextureObject
-    lbz r0, 0x2d(r31)
-    li r3, 0x0
-    cmplwi r0, 0x0
-    bne L3dd60
-    lbz r0, 0x2e(r31)
-    cmplwi r0, 0x0
-    bne L3dd60
-    li r3, 0x1
-    L3dd60:
-    clrlwi. r0, r3, 24
-    li r3, 0x40
-    beq L3dd70
-    li r3, 0x80
-    L3dd70:
-    clrlwi r3, r3, 24
-    bl Prim2DSetRgbScale
-    bl Prim2DEndStateSetup
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8013DD1C(void* arg0, void* arg1) {
+    unsigned char flag;
+    unsigned char scale;
+    Prim2DBeginStateSetup();
+    Prim2DSetTextureObject(0, 0x13);
+    flag = 0;
+    if (*(unsigned char*)((char*)arg1 + 0x2d) == 0 &&
+        *(unsigned char*)((char*)arg1 + 0x2e) == 0) {
+        flag = 1;
+    }
+    scale = flag ? 0x80 : 0x40;
+    Prim2DSetRgbScale(scale);
+    Prim2DEndStateSetup();
 }
 asm void fn_8013DD90(...) {
     nofralloc

@@ -4,7 +4,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetScaledFontHeight(...);
-extern void fn_8001C0C8(...);
+extern unsigned char fn_8001C0C8(void *);
 extern void fn_80023EE0(...);
 extern void *GetItemSlotByIndex(char *, int);
 extern void fn_8007149C(...);
@@ -138,34 +138,12 @@ asm void fn_80074DDC(...) {
     blr
 }
 
-asm void fn_80074DEC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    clrlwi r4, r5, 24
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x4(r3)
-    bl GetItemSlotByIndex
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L74E20
-    li r3, 0x3
-    b L74E3C
-    L74E20:
-    bl fn_8001C0C8
-    clrlwi r3, r3, 24
-    li r0, 0x2
-    cntlzw r3, r3
-    extrwi r3, r3, 1, 26
-    neg r3, r3
-    and r3, r0, r3
-    L74E3C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80074DEC(void *arg0, void *arg1, unsigned char arg2) {
+    void *slot = GetItemSlotByIndex((char *)*(void **)(BMapMenuState + 4), arg2);
+    if (*(void **)slot == 0) {
+        return 3;
+    }
+    return fn_8001C0C8(slot) == 0 ? 2 : 0;
 }
 
 asm void fn_80074E4C(...) {

@@ -194,18 +194,17 @@ void fn_80007648(float arg0, float arg1, float arg2, float arg3) {
     *(float *)((char *)q + 0x3c) = arg3;
 }
 
-asm void Prim2DCopyColor(...) {
-    nofralloc
-    lwz r4, lbl_80367140(r0)
-    lbz r0, 0x0(r3)
-    lwz r4, 0xc(r4)
-    lbz r5, 0x1(r3)
-    lwz r6, 0x4(r4)
-    lbz r4, 0x2(r3)
-    stb r0, 0xc(r6)
-    lbz r0, 0x3(r3)
-    stb r5, 0xd(r6)
-    stb r4, 0xe(r6)
-    stb r0, 0xf(r6)
-    blr
+void Prim2DCopyColor(unsigned char *arg) {
+    void *g = lbl_80367140;
+    unsigned char b0 = *(volatile unsigned char *)(arg + 0);
+    void *p = *(void **)((char *)g + 0xc);
+    unsigned char b1 = *(volatile unsigned char *)(arg + 1);
+    void *q = *(void * volatile *)((char *)p + 4);
+    unsigned char b2 = *(volatile unsigned char *)(arg + 2);
+    unsigned char b3;
+    *(unsigned char *)((char *)q + 0xc) = b0;
+    b3 = *(volatile unsigned char *)(arg + 3);
+    *(unsigned char *)((char *)q + 0xd) = b1;
+    *(unsigned char *)((char *)q + 0xe) = b2;
+    *(unsigned char *)((char *)q + 0xf) = b3;
 }

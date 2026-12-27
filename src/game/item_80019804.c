@@ -337,24 +337,14 @@ asm void fn_800199F8(...) {
     blr
 }
 
-asm void fn_80019C80(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    lis r3, lbl_802682F8@ha
-    slwi r0, r4, 2
-    addi r4, r3, lbl_802682F8@l
-    addi r3, r1, 0x8
-    lwz r7, 0x0(r4)
-    lwz r6, 0x4(r4)
-    lwz r5, 0x8(r4)
-    lwz r4, 0xc(r4)
-    stw r7, 0x8(r1)
-    stw r6, 0xc(r1)
-    stw r5, 0x10(r1)
-    stw r4, 0x14(r1)
-    lfsx f1, r3, r0
-    addi r1, r1, 0x20
-    blr
+float fn_80019C80(int unused, int idx) {
+    int *src = (int *)lbl_802682F8;
+    int vals[4];
+    vals[0] = src[0];
+    vals[1] = src[1];
+    vals[2] = src[2];
+    vals[3] = src[3];
+    return ((float *)vals)[idx];
 }
 
 asm void item_id_category(...) {

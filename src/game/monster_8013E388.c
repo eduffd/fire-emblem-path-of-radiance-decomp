@@ -1,5 +1,5 @@
 
-extern void OperatorDelete(...);
+extern void OperatorDelete(void* arg0);
 extern void fn_8015B820(...);
 extern unsigned char lbl_80291CF8[];
 extern unsigned char lbl_80291DA0[];
@@ -24,35 +24,19 @@ asm void fn_8013E398(...) {
     blr
 }
 
-asm void fn_8013E3D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L3E428
-    lis r3, lbl_80291CF8@ha
-    addi r0, r3, lbl_80291CF8@l
-    stw r0, 0x4(r31)
-    beq L3E418
-    lis r3, lbl_80291DA0@ha
-    addi r0, r3, lbl_80291DA0@l
-    stw r0, 0x4(r31)
-    beq L3E418
-    lis r3, lbl_802920E0@ha
-    addi r0, r3, lbl_802920E0@l
-    stw r0, 0x4(r31)
-    L3E418:
-    extsh. r0, r4
-    ble L3E428
-    mr r3, r31
-    bl OperatorDelete
-    L3E428:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_8013E3D4(void* arg0, short arg1) {
+    void* p = arg0;
+    if (p != 0) {
+        *(void**)((char*)p + 4) = lbl_80291CF8;
+        if (p != 0) {
+            *(void**)((char*)p + 4) = lbl_80291DA0;
+            if (p != 0) {
+                *(void**)((char*)p + 4) = lbl_802920E0;
+            }
+        }
+        if (arg1 > 0) {
+            OperatorDelete(p);
+        }
+    }
+    return p;
 }

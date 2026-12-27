@@ -1,9 +1,9 @@
 
 extern void CreateProcInstance(...);
-extern void fn_80018ADC(...);
-extern void fn_80018AE4(...);
+extern void *fn_80018ADC(void);
+extern unsigned char fn_80018AE4(void);
 extern void fn_80018AF4(...);
-extern void fn_80019384(...);
+extern void fn_80019384(void *, int);
 extern void fn_8014CBD8(...);
 extern unsigned char lbl_80289B00[];
 extern unsigned char lbl_803120C0[];
@@ -139,27 +139,10 @@ asm void fn_800956D8(...) {
     blr
 }
 
-asm void fn_80095850(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl fn_80018ADC
-    lfs f0, 0x30(r30)
-    mr r31, r3
-    stfs f0, 0x8(r3)
-    lwz r4, 0x60(r30)
-    bl fn_80019384
-    lfs f0, lbl_803697C0(r0)
-    stfs f0, 0x70(r31)
-    bl fn_80018AE4
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80095850(void *arg0) {
+    void *p = fn_80018ADC();
+    *(float *)((char *)p + 8) = *(float *)((char *)arg0 + 0x30);
+    fn_80019384(p, *(int *)((char *)arg0 + 0x60));
+    *(float *)((char *)p + 0x70) = lbl_803697C0;
+    fn_80018AE4();
 }
