@@ -21,7 +21,7 @@ extern void fn_8013F748(...);
 extern void fn_8013F920(...);
 extern void fn_8014C604(...);
 extern void fn_80151EDC(...);
-extern void fn_80161AA8(...);
+extern void fn_80161AA8(short p1, short p2, short p3, short p4, int p5, void* p6);
 extern void GetPaletteColor(...);
 
 extern unsigned char lbl_8027E8D0[];
@@ -43,50 +43,27 @@ extern float lbl_8036B6C8;
 extern float lbl_8036B6CC;
 extern float lbl_8036B6D0;
 
-asm void fn_801DE3D8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    li r4, 0x0
-    lwz r5, lbl_80367110(r0)
-    rlwinm. r0, r5, 0, 27, 27
-    beq LDe3f8
-    rlwinm. r0, r5, 0, 26, 26
-    bne LDe3f8
-    li r4, 0x1
-    LDe3f8:
-    clrlwi. r0, r4, 24
-    bne LDe46c
-    lfs f0, 0x44(r3)
-    lwz r4, lbl_80367240(r0)
-    fctiwz f0, f0
-    lwz r5, 0xc(r4)
-    stfd f0, 0x8(r1)
-    lwz r0, 0xc(r1)
-    extsh. r0, r0
-    bne LDe46c
-    lis r4, 0x400
-    addi r0, r4, 0x4
-    and. r0, r5, r0
-    beq LDe448
-    lbz r0, 0x84(r3)
-    cmplwi r0, 0x0
-    beq LDe448
-    lfs f0, lbl_8036B6B8(r0)
-    stfs f0, 0x44(r3)
-    b LDe46c
-    LDe448:
-    lis r4, 0x800
-    addi r0, r4, 0x8
-    and. r0, r5, r0
-    beq LDe46c
-    lbz r0, 0x5c(r3)
-    cmplwi r0, 0x0
-    beq LDe46c
-    lfs f0, lbl_8036B6BC(r0)
-    stfs f0, 0x44(r3)
-    LDe46c:
-    addi r1, r1, 0x10
-    blr
+static inline unsigned char check(void) {
+    unsigned char r;
+    r = 0;
+    if ((lbl_80367110 & 0x10) && !(lbl_80367110 & 0x20)) r = 1;
+    return r;
+}
+
+void fn_801DE3D8(void* arg0) {
+    void* p;
+    int x;
+    if (check()) return;
+    p = (void*)lbl_80367240;
+    x = *(int*)((char*)p + 0xc);
+    if ((short)(int)*(float*)((char*)arg0 + 0x44) != 0) return;
+    if ((x & 0x04000004) && *(unsigned char*)((char*)arg0 + 0x84)) {
+        *(float*)((char*)arg0 + 0x44) = lbl_8036B6B8;
+        return;
+    }
+    if ((x & 0x08000008) && *(unsigned char*)((char*)arg0 + 0x5c)) {
+        *(float*)((char*)arg0 + 0x44) = lbl_8036B6BC;
+    }
 }
 
 asm void fn_801DE474(...) {
@@ -1190,34 +1167,17 @@ asm void fn_801DF468(...) {
     blr
 }
 
-asm void fn_801DF4A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r5, 0x80
-    li r7, 0x78
-    stw r0, 0x14(r1)
-    addi r8, r1, 0x8
-    lha r6, 0x12(r3)
-    lha r0, 0x16(r3)
-    li r3, 0x50
-    subf r6, r6, r0
-    li r0, 0xe6
-    stb r7, 0x9(r1)
-    extsh r6, r6
-    li r7, 0x10
-    stb r5, 0x8(r1)
-    subi r5, r6, 0x10
-    mr r6, r4
-    stb r3, 0xa(r1)
-    extsh r5, r5
-    li r3, 0x10
-    stb r0, 0xb(r1)
-    bl fn_80161AA8
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801DF4A4(void* arg0, short arg1) {
+    unsigned char buf[4];
+    short d;
+    short e;
+    d = (short)(*(short*)((char*)arg0 + 0x16) - *(short*)((char*)arg0 + 0x12));
+    e = d - 0x10;
+    buf[0] = 0x80;
+    buf[1] = 0x78;
+    buf[2] = 0x50;
+    buf[3] = 0xe6;
+    fn_80161AA8(0x10, arg1, e, arg1, 0x10, buf);
 }
 
 asm void fn_801DF50C(...) {

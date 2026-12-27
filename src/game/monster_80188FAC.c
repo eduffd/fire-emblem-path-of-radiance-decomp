@@ -1,7 +1,7 @@
 
 extern void fn_800056CC(...);
 extern void ForEachProcInstanceByDescriptor(...);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void ProcClearCallback(...);
 extern void fn_8000CA64(...);
 extern void CreateProcInstance(...);
@@ -52,12 +52,12 @@ extern unsigned char MapGrid[];
 extern unsigned char lbl_803301A8[];
 extern unsigned char BMapState[];
 extern int lbl_80367240;
-extern int lbl_80367289;
+extern unsigned char lbl_80367289;
 extern float lbl_8036ACD8;
 extern float lbl_8036ACE8;
-extern float lbl_8036ACEC;
+extern const float lbl_8036ACEC;
 extern float lbl_8036ACF0;
-extern float lbl_8036ACF4;
+extern const float lbl_8036ACF4;
 extern float lbl_8036ACF8;
 extern float lbl_8036AD08;
 extern float lbl_8036AD0C;
@@ -71,79 +71,42 @@ extern float lbl_8036AD30;
 extern float lbl_8036AD34;
 extern float lbl_8036AD38;
 
-asm void fn_80188FAC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lfs f1, lbl_8036ACF4(r0)
-    stw r0, 0x24(r1)
-    li r0, 0xff
-    lfs f0, lbl_8036ACEC(r0)
-    stfs f1, 0x38(r3)
-    stfs f0, 0x3c(r3)
-    stb r0, 0x50(r3)
-    stb r0, 0x51(r3)
-    lwz r4, 0x30(r3)
-    lhz r0, 0x52(r3)
-    lfs f1, 0x4(r4)
-    lfs f0, 0x8(r4)
-    rlwinm r0, r0, 0, 26, 27
-    fctiwz f1, f1
-    cmpwi r0, 0x20
-    fctiwz f0, f0
-    stfd f1, 0x8(r1)
-    stfd f0, 0x10(r1)
-    lwz r6, 0xc(r1)
-    lwz r7, 0x14(r1)
-    beq L89024
-    bge L8902c
-    cmpwi r0, 0x10
-    beq L89018
-    b L8902c
-    L89018:
-    li r0, 0x0
-    stb r0, 0x50(r3)
-    b L8902c
-    L89024:
-    li r0, 0x0
-    stb r0, 0x51(r3)
-    L8902c:
-    lbz r4, lbl_80367289(r0)
-    li r5, 0x1
-    subi r0, r4, 0x1
-    clrlwi r4, r0, 24
-    subfic r0, r4, 0x1
-    orc r4, r5, r4
-    srwi r0, r0, 1
-    subf r0, r0, r4
-    srwi. r0, r0, 31
-    bne L89058
-    li r5, 0x0
-    L89058:
-    clrlwi. r0, r5, 24
-    beq L890a4
-    lwz r4, 0x30(r3)
-    lwz r4, 0x190(r4)
-    lbz r0, 0x8(r4)
-    cmplwi r0, 0x1
-    bne L890a4
-    lis r4, MapGrid@ha
-    extsb r0, r7
-    addi r5, r4, MapGrid@l
-    extsb r4, r6
-    add r4, r5, r4
-    slwi r0, r0, 6
-    add r4, r4, r0
-    lbz r0, 0x200d(r4)
-    cmplwi r0, 0x0
-    bne L890a4
-    li r4, 0x0
-    bl ProcJumpToLabel
-    L890a4:
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+static inline unsigned char check(void) {
+    unsigned char r;
+    r = 1;
+    if (!((unsigned char)(lbl_80367289 - 1) <= 1)) r = 0;
+    return r;
+}
+
+void fn_80188FAC(void* arg0) {
+    unsigned short flags;
+    int x;
+    int y;
+    void* obj;
+    void* p;
+
+    *(float*)((char*)arg0 + 0x38) = lbl_8036ACF4;
+    *(float*)((char*)arg0 + 0x3c) = lbl_8036ACEC;
+    *(unsigned char*)((char*)arg0 + 0x50) = 0xff;
+    *(unsigned char*)((char*)arg0 + 0x51) = 0xff;
+    flags = *(unsigned short*)((char*)arg0 + 0x52) & 0x30;
+    obj = *(void**)((char*)arg0 + 0x30);
+    x = (int)*(float*)((char*)obj + 4);
+    y = (int)*(float*)((char*)obj + 8);
+    switch (flags) {
+    case 0x10:
+        *(unsigned char*)((char*)arg0 + 0x50) = 0;
+        break;
+    case 0x20:
+        *(unsigned char*)((char*)arg0 + 0x51) = 0;
+        break;
+    }
+    if (!check()) return;
+    p = *(void**)((char*)arg0 + 0x30);
+    p = *(void**)((char*)p + 0x190);
+    if (*(unsigned char*)((char*)p + 8) != 1) return;
+    if (MapGrid[0x200d + (signed char)x + ((signed char)y << 6)] != 0) return;
+    ProcJumpToLabel(arg0, 0);
 }
 
 asm void fn_801890B4(...) {

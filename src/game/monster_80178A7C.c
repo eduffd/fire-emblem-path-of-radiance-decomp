@@ -5,7 +5,7 @@ extern void Prim2DAddStateDepth(...);
 extern void Prim2DSetStateTransform(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void GetProcInstanceByIndex(...);
+extern unsigned char* GetProcInstanceByIndex(unsigned char);
 extern void MeasureTextHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_8008AB7C(...);
@@ -60,51 +60,16 @@ asm void fn_80178A7C(...) {
     blr
 }
 
-asm void fn_80178AFC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    addi r3, r3, BMapMenuState@l
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stb r0, 0x8(r3)
-    b L78B4C
-    L78B24:
-    extsb r3, r4
-    addi r0, r3, 0x40
-    lbzx r3, r31, r0
-    bl GetProcInstanceByIndex
-    lbz r0, 0x39(r3)
-    cmplwi r0, 0x2
-    bne L78B64
-    lbz r3, 0x62(r31)
-    addi r0, r3, 0x1
-    stb r0, 0x62(r31)
-    L78B4C:
-    lbz r4, 0x62(r31)
-    lbz r0, 0x60(r31)
-    extsb r3, r4
-    extsb r0, r0
-    cmpw r3, r0
-    blt L78B24
-    L78B64:
-    lbz r3, 0x62(r31)
-    lbz r0, 0x60(r31)
-    extsb r3, r3
-    extsb r0, r0
-    cmpw r3, r0
-    blt L78B84
-    li r0, 0x0
-    stb r0, 0x62(r31)
-    L78B84:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80178AFC(void *arg0, char *p) {
+    BMapMenuState[8] = 0;
+    while (p[0x62] < p[0x60]) {
+        unsigned char *proc = GetProcInstanceByIndex(p[0x40 + p[0x62]]);
+        if (proc[0x39] != 2)
+            break;
+        p[0x62]++;
+    }
+    if (p[0x62] >= p[0x60])
+        p[0x62] = 0;
 }
 
 asm void fn_80178B98(...) {

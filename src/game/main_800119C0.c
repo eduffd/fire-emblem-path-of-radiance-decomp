@@ -1912,70 +1912,28 @@ asm void fn_80011EDC(...) {
     blr
 }
 
-asm void fn_80013778(...) {
-    nofralloc
-    cmplwi r3, 0x0
-    bne L13784
-    lwz r3, lbl_803671A4(r0)
-    L13784:
-    lbz r0, 0xd(r4)
-    li r6, 0x0
-    lwz r9, 0x8(r4)
-    extsb r5, r0
-    lha r0, 0x12(r4)
-    lwz r7, 0x18(r3)
-    slwi r8, r5, 2
-    lhz r9, 0x20(r9)
-    slwi r5, r0, 2
-    subf r0, r8, r7
-    lwz r8, lbl_80367198(r0)
-    add r5, r0, r5
-    slwi r7, r9, 2
-    stw r5, 0x18(r3)
-    add r9, r8, r7
-    lbz r8, 0xd(r4)
-    extsb r8, r8
-    slwi r5, r8, 2
-    add r7, r0, r5
-    b L137e0
-    L137d4:
-    stw r6, 0x0(r7)
-    addi r7, r7, 0x4
-    addi r8, r8, 0x1
-    L137e0:
-    lha r5, 0x12(r4)
-    cmpw r8, r5
-    blt L137d4
-    stw r3, lbl_80367180(r0)
-    lwz r6, 0x18(r3)
-    lwz r7, 0xc(r3)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r3)
-    stw r7, 0x0(r6)
-    lwz r7, lbl_80367180(r0)
-    lwz r8, 0x8(r3)
-    lwz r6, 0x18(r7)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r7)
-    stw r8, 0x0(r6)
-    lwz r7, lbl_80367180(r0)
-    lwz r8, 0x10(r3)
-    lwz r6, 0x18(r7)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r7)
-    stw r8, 0x0(r6)
-    lwz r7, lbl_80367180(r0)
-    lwz r8, 0x14(r3)
-    lwz r6, 0x18(r7)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r7)
-    stw r8, 0x0(r6)
-    lwz r5, 0x4(r4)
-    stw r5, 0xc(r3)
-    stw r4, 0x8(r3)
-    stw r9, 0x10(r3)
-    stw r0, 0x14(r3)
-    blr
+void fn_80013778(void* arg0, void* arg1) {
+    void* obj;
+    char* base;
+    int i;
+
+    if (arg0 == 0) arg0 = (void*)lbl_803671A4;
+    obj = *(void**)((char*)arg1 + 0x8);
+    obj = (char*)lbl_80367198 + (*(unsigned short*)((char*)obj + 0x20) << 2);
+    base = (char*)(*(int**)((char*)arg0 + 0x18)) - (*(signed char*)((char*)arg1 + 0xd) << 2);
+    *(int**)((char*)arg0 + 0x18) = (int*)(base + (*(short*)((char*)arg1 + 0x12) << 2));
+    for (i = *(signed char*)((char*)arg1 + 0xd); i < *(short*)((char*)arg1 + 0x12); i++) {
+        *(int*)(base + i*4) = 0;
+    }
+    lbl_80367180 = (int)arg0;
+    *(*(int**)((char*)lbl_80367180 + 0x18))++ = *(int*)((char*)arg0 + 0xc);
+    *(*(int**)((char*)lbl_80367180 + 0x18))++ = *(int*)((char*)arg0 + 0x8);
+    *(*(int**)((char*)lbl_80367180 + 0x18))++ = *(int*)((char*)arg0 + 0x10);
+    *(*(int**)((char*)lbl_80367180 + 0x18))++ = *(int*)((char*)arg0 + 0x14);
+    *(int*)((char*)arg0 + 0xc) = *(int*)((char*)arg1 + 0x4);
+    *(void**)((char*)arg0 + 0x8) = arg1;
+    *(void**)((char*)arg0 + 0x10) = obj;
+    *(void**)((char*)arg0 + 0x14) = base;
 }
 
 void fn_80013864(void) {

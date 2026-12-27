@@ -6,10 +6,10 @@ extern void GetItemSlot(...);
 extern void CalculateMovement(...);
 extern void CalculateMaxHp(...);
 extern void fn_8009326C(...);
-extern void fn_800F7838(...);
-extern void fn_800F7994(...);
+extern int fn_800F7838(void *arg0, int arg1, int arg2);
+extern int fn_800F7994(void *arg0, int arg1, int arg2);
 extern void fn_800FB96C(...);
-extern void fn_800FCF48(...);
+extern int fn_800FCF48(signed char arg0, signed char arg1);
 extern void fn_800FE2A0(...);
 extern void fn_80100D18(...);
 extern unsigned char lbl_80273B78[];
@@ -333,89 +333,44 @@ asm void fn_8010EF74(...) {
     blr
 }
 
-asm void fn_8010F3F4(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    lis r9, MapGrid@ha
-    lis r8, lbl_80273B78@ha
-    stw r0, 0x44(r1)
-    stmw r19, 0xc(r1)
-    addi r30, r9, MapGrid@l
-    mr r19, r3
-    addi r29, r8, lbl_80273B78@l
-    mr r20, r6
-    mr r21, r7
-    extsh r28, r4
-    extsh r27, r5
-    addis r31, r30, 0x1
-    lis r24, 0x8000
-    li r23, 0x0
-    li r22, 0x0
-    L0F438:
-    lha r0, 0x2(r29)
-    lha r3, 0x0(r29)
-    add r0, r27, r0
-    lwz r4, 0x4190(r31)
-    add r3, r28, r3
-    extsh r25, r0
-    extsh r26, r3
-    extsb r0, r25
-    extsb r3, r26
-    slwi r0, r0, 6
-    add r3, r3, r0
-    slwi r0, r3, 1
-    lhax r0, r4, r0
-    cmpwi r0, 0x0
-    blt L0F4F0
-    add r4, r30, r3
-    addis r3, r4, 0x1
-    lbz r0, -0x1e72(r3)
-    extsb. r0, r0
-    bne L0F4F0
-    lbz r3, 0xd(r4)
-    cmplwi r3, 0x0
-    beq L0F4A0
-    lbz r0, 0x198(r19)
-    cmplw r3, r0
-    bne L0F4F0
-    L0F4A0:
-    mr r3, r19
-    mr r4, r26
-    mr r5, r25
-    bl fn_800F7994
-    add r23, r23, r3
-    mr r3, r19
-    mr r4, r26
-    mr r5, r25
-    bl fn_800F7838
-    add r23, r23, r3
-    extsb r3, r26
-    extsb r4, r25
-    bl fn_800FCF48
-    extrwi r0, r3, 12, 16
-    subf r23, r0, r23
-    cmpw r24, r23
-    bge L0F4F0
-    sth r26, 0x0(r20)
-    mr r24, r23
-    sth r25, 0x0(r21)
-    L0F4F0:
-    addi r22, r22, 0x1
-    li r23, 0x0
-    cmpwi r22, 0x4
-    addi r29, r29, 0x4
-    blt L0F438
-    lis r0, 0x8000
-    subf r3, r24, r0
-    subf r0, r0, r24
-    or r0, r3, r0
-    srwi r3, r0, 31
-    lmw r19, 0xc(r1)
-    lwz r0, 0x44(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_8010F3F4(void *unit, short a1, short a2, short *out1, short *out2) {
+    unsigned char *grid;
+    short *table;
+    short x;
+    short y;
+    int best;
+    int total;
+    int i;
+
+    grid = MapGrid;
+    table = (short *)lbl_80273B78;
+    best = 0x80000000;
+    total = 0;
+    for (i = 0; i < 4; i++) {
+        short v;
+        unsigned char b;
+        unsigned char *cell;
+
+        x = a1 + table[i * 2];
+        y = a2 + table[i * 2 + 1];
+        v = ((short *)*(void **)(grid + 0x10000 + 0x4190))[((signed char)x + ((signed char)y << 6))];
+        if (v < 0) goto skip;
+        cell = grid + ((signed char)x + ((signed char)y << 6));
+        if (*(signed char *)(cell + 0x10000 - 0x1e72) != 0) goto skip;
+        b = *(unsigned char *)(cell + 0xd);
+        if (b != 0 && b != *(unsigned char *)((char *)unit + 0x198)) goto skip;
+        total += fn_800F7994(unit, x, y);
+        total += fn_800F7838(unit, x, y);
+        total -= (fn_800FCF48((signed char)x, (signed char)y) >> 4) & 0xfff;
+        if (best < total) {
+            *out1 = x;
+            best = total;
+            *out2 = y;
+        }
+    skip:
+        total = 0;
+    }
+    return best != 0x80000000;
 }
 
 asm void fn_8010F52C(...) {

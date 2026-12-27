@@ -1,7 +1,7 @@
 
 extern void fn_8005C7E8(void *);
 extern void fn_8005C82C(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void fn_800C992C(...);
@@ -17,7 +17,7 @@ extern void fn_800D6810(...);
 extern void fn_800D6818(...);
 extern void fn_800D6874(...);
 extern void fn_800D6898(...);
-extern void fn_800D6940(...);
+extern void fn_800D6940(void *);
 extern void fn_800D697C(...);
 extern void fn_8022CF78(...);
 extern void fprintf(...);
@@ -791,34 +791,16 @@ asm void fn_800D5DB0(...) {
     blr
 }
 
-asm void fn_800D6314(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq LD6358
-    bl fn_800D6940
-    lwz r3, 0x8(r30)
-    cmplwi r3, 0x0
-    beq LD6348
-    bl OperatorDelete
-    LD6348:
-    extsh. r0, r31
-    ble LD6358
-    mr r3, r30
-    bl OperatorDelete
-    LD6358:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_800D6314(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        fn_800D6940(p);
+        if (*(void **)((char *)p + 8) != 0)
+            OperatorDelete(*(void **)((char *)p + 8));
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
 
 asm void fn_800D6374(...) {
