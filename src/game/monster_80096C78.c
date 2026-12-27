@@ -9,75 +9,46 @@ extern int lbl_80367500;
 extern float lbl_803697BC;
 extern float lbl_803697C4;
 
-asm void fn_80096C78(...) {
-    nofralloc
-    lis r5, BattleAnimState@ha
-    extsh r4, r3
-    addi r5, r5, BattleAnimState@l
-    li r7, 0x0
-    addi r6, r5, 0x8a0
-    addi r0, r4, 0x1
-    lha r5, 0x8a0(r5)
-    sth r3, 0x0(r6)
-    sth r0, 0x0(r6)
-    L96c9c:
-    lha r0, 0x0(r6)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r6, r0
-    cmpwi r0, 0x3d
-    beq L96d44
-    bge L96cfc
-    cmpwi r0, 0x23
-    beq L96d34
-    bge L96cdc
-    cmpwi r0, 0x0
-    beq L96d44
-    blt L96d34
-    cmpwi r0, 0x20
-    bge L96d44
-    b L96d34
-    L96cdc:
-    cmpwi r0, 0x37
-    bge L96cf0
-    cmpwi r0, 0x25
-    bge L96d34
-    b L96d44
-    L96cf0:
-    cmpwi r0, 0x3a
-    bge L96d34
-    b L96d44
-    L96cfc:
-    cmpwi r0, 0x48
-    beq L96d44
-    bge L96d1c
-    cmpwi r0, 0x43
-    bge L96d34
-    cmpwi r0, 0x3f
-    bge L96d44
-    b L96d34
-    L96d1c:
-    cmpwi r0, 0x53
-    bge L96d34
-    cmpwi r0, 0x50
-    bge L96d30
-    b L96d34
-    L96d30:
-    addi r7, r7, 0x1
-    L96d34:
-    lha r3, 0x0(r6)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r6)
-    b L96c9c
-    L96d44:
-    li r0, 0x2
-    srawi r4, r7, 31
-    srwi r3, r0, 31
-    sth r5, 0x0(r6)
-    subfc r0, r0, r7
-    adde r0, r4, r3
-    clrlwi r3, r0, 24
-    blr
+int fn_80096C78(int arg0) {
+    short save;
+    unsigned char *p;
+    int count;
+    int cmd;
+
+    p = (unsigned char *)BattleAnimState + 0x8a0;
+    save = *(short *)p;
+    *(short *)p = arg0;
+    *(short *)p += 1;
+    count = 0;
+    for (;;) {
+        cmd = *(unsigned char *)(p + *(short *)p * 4 + 4);
+        switch (cmd) {
+        case 0x00:
+        case 0x20:
+        case 0x21:
+        case 0x22:
+        case 0x24:
+        case 0x37:
+        case 0x38:
+        case 0x39:
+        case 0x3d:
+        case 0x3f:
+        case 0x40:
+        case 0x41:
+        case 0x42:
+        case 0x48:
+            goto done;
+        case 0x50:
+        case 0x51:
+        case 0x52:
+            count++;
+            break;
+        }
+        *(short *)p += 1;
+    }
+done:
+    *(short *)p = save;
+    return (unsigned char)(count >= 2);
 }
 
 asm void fn_80096D64(...) {

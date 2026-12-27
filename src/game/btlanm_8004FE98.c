@@ -910,73 +910,44 @@ asm void fn_800508C4(...) {
     blr
 }
 
-asm void fn_80050AB8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lbz r0, 0x3(r3)
-    lwz r3, 0x18c(r3)
-    rlwinm. r0, r0, 0, 29, 29
-    mr r31, r3
-    beq L80050B04
-    lwz r3, 0xc(r3)
-    cmplwi r3, 0x0
-    beq L80050AFC
-    bl FindNamedEntry
-    b L80050B00
-    L80050AFC:
-    li r3, 0x0
-    L80050B00:
-    mr r31, r3
-    L80050B04:
-    addi r3, r29, 0x1bc
-    li r30, 0x0
-    li r4, 0x8
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L80050B38
-    addi r3, r31, 0x1c
-    li r4, 0x9
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L80050B50
-    li r30, 0x1
-    b L80050B50
-    L80050B38:
-    addi r3, r31, 0x1c
-    li r4, 0x2
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L80050B50
-    li r30, 0x1
-    L80050B50:
-    lwz r3, 0x188(r29)
-    slwi r0, r30, 2
-    add r3, r3, r0
-    lwz r0, 0x5c(r3)
-    cmplwi r0, 0x0
-    mr r3, r0
-    bne L80050B70
-    lwz r3, 0x18(r31)
-    L80050B70:
-    cmplwi r3, 0x0
-    bne L80050B8C
-    li r3, 0x0
-    bl fn_800056A0
-    lis r3, lbl_8026AB18@ha
-    addi r3, r3, lbl_8026AB18@l
-    addi r3, r3, 0x52
-    L80050B8C:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void* fn_80050AB8(void* arg0) {
+    void* obj;
+    void* tmp;
+    void* result;
+    char* base;
+    int flag;
+
+    tmp = *(void**)((char*)arg0 + 0x18c);
+    obj = tmp;
+    if (*(unsigned char*)((char*)arg0 + 3) & 4) {
+        tmp = *(void**)((char*)obj + 0xc);
+        if (tmp != 0) {
+            tmp = ((void* (*)(void*))FindNamedEntry)(tmp);
+        } else {
+            tmp = 0;
+        }
+        obj = tmp;
+    }
+    flag = 0;
+    if ((unsigned char)((int (*)(void*, int))HasSkill)((char*)arg0 + 0x1bc, 8) != 0) {
+        if ((unsigned char)((int (*)(void*, int))HasSkill)((char*)obj + 0x1c, 9) != 0) {
+            flag = 1;
+        }
+    } else {
+        if ((unsigned char)((int (*)(void*, int))HasSkill)((char*)obj + 0x1c, 2) != 0) {
+            flag = 1;
+        }
+    }
+    base = *(char**)((char*)arg0 + 0x188);
+    base = base + flag * 4;
+    tmp = *(void**)(base + 0x5c);
+    result = tmp;
+    if (result == 0) {
+        result = *(void**)((char*)obj + 0x18);
+    }
+    if (result == 0) {
+        ((void (*)(int))fn_800056A0)(0);
+        return lbl_8026AB18 + 0x52;
+    }
+    return result;
 }

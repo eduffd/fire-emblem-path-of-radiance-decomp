@@ -42,7 +42,7 @@ extern void fn_801673D0(...);
 extern void fn_8016746C(...);
 extern void fn_80179800(...);
 extern void fn_80184C7C(...);
-extern void fn_80194DA0(...);
+extern void *fn_80194DA0(void *, int, int, int, int, int);
 extern void fn_80195178(...);
 extern void fn_801959FC(...);
 extern void fn_80196018(void *);
@@ -208,43 +208,23 @@ asm void fn_80194178(...) {
     blr
 }
 
-asm void fn_80194374(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8027A360@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_8027A360@l
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, 0x18c
-    addi r4, r4, 0x195
-    bl fn_8013BC10
-    li r0, 0x178
-    li r6, 0x3c
-    sth r0, 0x8(r3)
-    li r0, 0x1
-    mr r4, r31
-    li r5, 0x0
-    sth r6, 0xa(r3)
-    stb r0, 0x24(r3)
-    bl BuildMenuItems
-    lwz r6, 0x44(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x28(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq L943e8
-    mr r4, r31
-    bl SetObjectText
-    L943e8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80194374(void *arg0) {
+    unsigned char *menu;
+    void *obj;
+    void *text;
+    void *res;
+
+    menu = ((unsigned char *(*)(void *, void *))fn_8013BC10)(lbl_8027A360 + 0x18c, lbl_8027A360 + 0x195);
+    *(short *)(menu + 8) = 0x178;
+    *(short *)(menu + 0xa) = 0x3c;
+    *(unsigned char *)(menu + 0x24) = 1;
+    ((void (*)(void *, void *, int))BuildMenuItems)(menu, arg0, 0);
+    obj = *(void **)((char *)arg0 + 0x44);
+    text = *(void **)((char *)obj + 0x28);
+    res = ((void *(*)(void *, int, int))FindWorkValue)(arg0, -0x1000, 0);
+    if (res != 0) {
+        ((void (*)(void *, void *))SetObjectText)(res, text);
+    }
 }
 
 asm void fn_801943FC(...) {
@@ -917,36 +897,13 @@ asm void fn_80194BF8(...) {
     blr
 }
 
-asm void fn_80194DA0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r7
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl fn_80179800
-    lis r3, lbl_802923E0@ha
-    li r4, 0xc
-    addi r3, r3, lbl_802923E0@l
-    li r0, 0x0
-    stw r3, 0x0(r30)
-    mr r3, r30
-    sth r4, 0x88(r30)
-    sth r0, 0x8a(r30)
-    lha r4, 0x8a(r30)
-    addi r0, r4, 0xc
-    subf r0, r0, r31
-    srawi r0, r0, 5
-    addze r0, r0
-    sth r0, 0x80(r30)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80194DA0(void *arg0, int arg1, int arg2, int arg3, int arg4, int arg5) {
+    ((void (*)(void *, int, int, int, int, int))fn_80179800)(arg0, arg1, arg2, arg3, arg4, arg5);
+    *(void **)arg0 = lbl_802923E0;
+    *(short *)((char *)arg0 + 0x88) = 0xc;
+    *(short *)((char *)arg0 + 0x8a) = 0;
+    *(short *)((char *)arg0 + 0x80) = (arg4 - (*(short *)((char *)arg0 + 0x8a) + 0xc)) / 32;
+    return arg0;
 }
 
 void fn_80194E10(void) {
