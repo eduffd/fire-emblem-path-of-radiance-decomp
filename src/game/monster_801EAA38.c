@@ -11,14 +11,14 @@ extern void fn_80015648(...);
 extern void fn_80015680(...);
 extern unsigned char fn_80018AE4(void);
 extern void fn_80018AF4(...);
-extern void fn_80018B04(...);
+extern void fn_80018B04(void);
 extern void fn_80018B18(...);
-extern void fn_8002297C(...);
-extern void BuildMenuItems(...);
+extern void fn_8002297C(void *);
+extern void BuildMenuItems(void *, void *, int);
 extern void fn_8002833C(...);
 extern void fn_8002F6E8(...);
 extern void fn_8002F728(...);
-extern void fn_8003F670(...);
+extern void fn_8003F670(void *);
 extern void fn_8003FCCC(...);
 extern void fn_8004A1F0(...);
 extern void fn_8004A224(...);
@@ -26,15 +26,15 @@ extern void fn_8005BA10(...);
 extern void fn_8007D064(void *, void *, int);
 extern void fn_800A8400(void);
 extern void fn_800A8450(...);
-extern void fn_800A8478(...);
+extern void fn_800A8478(void);
 extern void fn_800AA794(...);
 extern void fn_800AACDC(...);
 extern void HeapAlloc(...);
-extern void GetStringData(...);
+extern char *GetStringData(char *);
 extern void SetString(...);
-extern void DestroyString(...);
+extern void DestroyString(char *, int);
 extern void ConstructString(...);
-extern void fn_80106BCC(...);
+extern void fn_80106BCC(void);
 extern void fn_80106DC8(...);
 extern void fn_8012C788(void *, void *);
 extern void fn_8013BFFC(...);
@@ -43,24 +43,24 @@ extern void fn_8013FED0(void *);
 extern void *FindWorkValue(void *, int, int);
 extern void fn_8014004C(void *, void *);
 extern void AddWorkValue(...);
-extern void fn_80140210(...);
+extern void fn_80140210(void *, void *, int);
 extern void fn_80140234(...);
-extern void fn_80140304(...);
+extern void fn_80140304(void *, int);
 extern void fn_801403F0(...);
 extern void StartSoundEffect(...);
-extern void fn_80161F7C(...);
+extern void fn_80161F7C(void);
 extern void fn_80161FB8(...);
 extern void fn_80162054(...);
 extern void fn_801620AC(...);
 extern void SetObjectText(...);
 extern void fn_8016B730(void *);
-extern void fn_8016E9DC(...);
-extern void fn_8018DB4C(...);
+extern void fn_8016E9DC(void *);
+extern void fn_8018DB4C(void);
 extern void fn_801AA120(void *);
-extern void fn_801EAB90(...);
-extern void fn_801EB81C(...);
+extern int fn_801EAB90(void *, void *);
+extern void fn_801EB81C(void *);
 extern void fn_801EB98C(...);
-extern void fn_801EBE88(...);
+extern void fn_801EBE88(void);
 extern void strlen(...);
 
 extern unsigned char lbl_8027EE08[];
@@ -89,26 +89,26 @@ extern unsigned char BMapMenuState[];
 extern unsigned char lbl_802EF4E0[];
 extern unsigned char BMapState[];
 extern int lbl_80367110;
-extern int lbl_803671C0;
+extern unsigned char lbl_803671C0;
 extern int lbl_80367240;
 extern int lbl_80368370;
 extern int lbl_80368374;
-extern int lbl_80368375;
-extern int lbl_80368378;
-extern int lbl_8036837C;
-extern int lbl_80368380;
-extern int lbl_80368384;
-extern int lbl_80368388;
-extern int lbl_8036838C;
-extern int lbl_80368390;
-extern int lbl_80368394;
-extern int lbl_80368398;
-extern int lbl_8036839C;
-extern int lbl_803683A0;
-extern int lbl_803683A4;
-extern int lbl_803683A8;
-extern int lbl_803683AC;
-extern int lbl_803683B0;
+extern signed char lbl_80368375;
+extern void * lbl_80368378;
+extern signed char lbl_8036837C;
+extern void * lbl_80368380;
+extern signed char lbl_80368384;
+extern void * lbl_80368388;
+extern signed char lbl_8036838C;
+extern void * lbl_80368390;
+extern signed char lbl_80368394;
+extern void * lbl_80368398;
+extern signed char lbl_8036839C;
+extern void * lbl_803683A0;
+extern signed char lbl_803683A4;
+extern void * lbl_803683A8;
+extern signed char lbl_803683AC;
+extern void * lbl_803683B0[2];
 extern int lbl_803683B8;
 extern float lbl_8036B780;
 extern float lbl_8036B784;
@@ -203,45 +203,34 @@ asm void fn_801EAABC(...) {
     blr
 }
 
-asm void fn_801EAB90(...) {
-    nofralloc
-    lwz r5, 0x1a0(r4)
-    li r3, 0x0
-    rlwinm. r0, r5, 0, 9, 9
-    beq LEabb0
-    rlwinm r0, r5, 0, 10, 8
-    li r3, 0x1
-    stw r0, 0x1a0(r4)
-    blr
-    LEabb0:
-    rlwinm. r0, r5, 0, 10, 10
-    beq LEabc0
-    li r3, 0x0
-    blr
-    LEabc0:
-    lis r5, lbl_802CA264@ha
-    li r6, 0x0
-    addi r5, r5, lbl_802CA264@l
-    lwz r5, 0x3c(r5)
-    b LEabe8
-    LEabd4:
-    lwz r0, 0x1a0(r5)
-    lwz r5, 0x184(r5)
-    rlwinm. r0, r0, 0, 9, 9
-    beq LEabe8
-    addi r6, r6, 0x1
-    LEabe8:
-    cmplwi r5, 0x0
-    bne LEabd4
-    lis r5, lbl_802EF4E0@ha
-    lwz r0, lbl_802EF4E0@l(r5)
-    cmpw r6, r0
-    bgelr
-    lwz r0, 0x1a0(r4)
-    li r3, 0x1
-    oris r0, r0, 0x40
-    stw r0, 0x1a0(r4)
-    blr
+int fn_801EAB90(void *arg0, void *arg1) {
+    void *node;
+    void *next;
+    unsigned int flags = *(unsigned int *)((char *)arg1 + 0x1a0);
+    int count;
+    int result = 0;
+    if ((flags & 0x400000) != 0) {
+        *(unsigned int *)((char *)arg1 + 0x1a0) = flags & ~0x400000;
+        result = 1;
+    } else if ((flags & 0x200000) != 0) {
+        result = 0;
+    } else {
+        count = 0;
+        node = *(void **)(lbl_802CA264 + 0x3c);
+        while (node != 0) {
+            unsigned int nodeFlags = *(unsigned int *)((char *)node + 0x1a0);
+            next = *(void **)((char *)node + 0x184);
+            if ((nodeFlags & 0x400000) != 0) {
+                count++;
+            }
+            node = next;
+        }
+        if (count < *(int *)((void *)lbl_802EF4E0)) {
+            *(unsigned int *)((char *)arg1 + 0x1a0) |= 0x400000;
+            result = 1;
+        }
+    }
+    return result;
 }
 
 void fn_801EAC14(void *arg0) {
@@ -576,31 +565,14 @@ asm void fn_801EB08C(...) {
     blr
 }
 
-asm void fn_801EB23C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r3, 0x50(r3)
-    bl fn_8000A430
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    mr. r4, r3
-    beq LEb278
-    mr r3, r31
-    bl fn_8014004C
-    LEb278:
-    mr r3, r31
-    bl fn_8016E9DC
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EB23C(void *arg0) {
+    void *value;
+    fn_8000A430(*(void **)((char *)arg0 + 0x50));
+    value = FindWorkValue(arg0, -0x1000, 0);
+    if (value != 0) {
+        fn_8014004C(arg0, value);
+    }
+    fn_8016E9DC(arg0);
 }
 
 asm void fn_801EB294(...) {
@@ -931,42 +903,15 @@ asm void fn_801EB294(...) {
     blr
 }
 
-asm void fn_801EB72C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    b LEb748
-    LEb744:
-    bl fn_80018AE4
-    LEb748:
-    lbz r0, lbl_803671C0(r0)
-    cmplwi r0, 0x0
-    bne LEb744
-    bl fn_800A8478
-    bl fn_8018DB4C
-    mr r3, r31
-    li r4, 0x40
-    li r5, 0x0
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LEb794
-    mr r3, r31
-    li r4, 0x40
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r31
-    li r5, 0x1
-    bl fn_80140210
-    LEb794:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EB72C(void *arg0) {
+    while (lbl_803671C0 != 0) {
+        fn_80018AE4();
+    }
+    fn_800A8478();
+    fn_8018DB4C();
+    if (FindWorkValue(arg0, 0x40, 0) != 0) {
+        fn_80140210(arg0, FindWorkValue(arg0, 0x40, 0), 1);
+    }
 }
 
 asm void fn_801EB7A8(...) {
@@ -1004,108 +949,45 @@ asm void fn_801EB7A8(...) {
     blr
 }
 
-asm void fn_801EB81C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, lbl_80368375(r0)
-    extsb. r0, r0
-    bne LEb848
-    lis r4, lbl_8029A54C@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A54C@l
-    stb r0, lbl_80368375(r0)
-    stw r4, lbl_80368378(r0)
-    LEb848:
-    lbz r0, lbl_8036837C(r0)
-    extsb. r0, r0
-    bne LEb868
-    lis r4, lbl_8029A4F8@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A4F8@l
-    stb r0, lbl_8036837C(r0)
-    stw r4, lbl_80368380(r0)
-    LEb868:
-    lbz r0, lbl_80368384(r0)
-    extsb. r0, r0
-    bne LEb888
-    lis r4, lbl_8029A4A4@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A4A4@l
-    stb r0, lbl_80368384(r0)
-    stw r4, lbl_80368388(r0)
-    LEb888:
-    lbz r0, lbl_8036838C(r0)
-    extsb. r0, r0
-    bne LEb8a8
-    lis r4, lbl_8029A450@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A450@l
-    stb r0, lbl_8036838C(r0)
-    stw r4, lbl_80368390(r0)
-    LEb8a8:
-    lbz r0, lbl_80368394(r0)
-    extsb. r0, r0
-    bne LEb8c8
-    lis r4, lbl_8029A3FC@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A3FC@l
-    stb r0, lbl_80368394(r0)
-    stw r4, lbl_80368398(r0)
-    LEb8c8:
-    lbz r0, lbl_8036839C(r0)
-    extsb. r0, r0
-    bne LEb8e8
-    lis r4, lbl_8029A3A8@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A3A8@l
-    stb r0, lbl_8036839C(r0)
-    stw r4, lbl_803683A0(r0)
-    LEb8e8:
-    lbz r0, lbl_803683A4(r0)
-    extsb. r0, r0
-    bne LEb908
-    lis r4, lbl_8029A354@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8029A354@l
-    stb r0, lbl_803683A4(r0)
-    stw r4, lbl_803683A8(r0)
-    LEb908:
-    lbz r0, lbl_803683AC(r0)
-    extsb. r0, r0
-    bne LEb95c
-    lis r5, lbl_802845E8@ha
-    lis r4, lbl_80286664@ha
-    addi r0, r5, lbl_802845E8@l
-    la r6, lbl_803683B0
-    stw r0, 0x4(r6)
-    addi r0, r4, lbl_80286664@l
-    lis r4, lbl_80286590@ha
-    lis r5, lbl_8029A144@ha
-    stw r0, 0x4(r6)
-    addi r0, r4, lbl_80286590@l
-    lis r4, lbl_8029A2D4@ha
-    addi r5, r5, lbl_8029A144@l
-    stw r0, 0x4(r6)
-    addi r4, r4, lbl_8029A2D4@l
-    li r0, 0x1
-    stw r5, lbl_803683B0(r0)
-    stw r4, 0x4(r6)
-    stb r0, lbl_803683AC(r0)
-    LEb95c:
-    lis r4, BMapMenuState@ha
-    li r0, 0x0
-    addi r5, r4, BMapMenuState@l
-    mr r4, r3
-    stb r0, 0x8(r5)
-    la r3, lbl_803683B0
-    li r5, 0x0
-    bl BuildMenuItems
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EB81C(void *arg0) {
+    if (lbl_80368375 == 0) {
+        lbl_80368378 = lbl_8029A54C;
+        lbl_80368375 = 1;
+    }
+    if (lbl_8036837C == 0) {
+        lbl_80368380 = lbl_8029A4F8;
+        lbl_8036837C = 1;
+    }
+    if (lbl_80368384 == 0) {
+        lbl_80368388 = lbl_8029A4A4;
+        lbl_80368384 = 1;
+    }
+    if (lbl_8036838C == 0) {
+        lbl_80368390 = lbl_8029A450;
+        lbl_8036838C = 1;
+    }
+    if (lbl_80368394 == 0) {
+        lbl_80368398 = lbl_8029A3FC;
+        lbl_80368394 = 1;
+    }
+    if (lbl_8036839C == 0) {
+        lbl_803683A0 = lbl_8029A3A8;
+        lbl_8036839C = 1;
+    }
+    if (lbl_803683A4 == 0) {
+        lbl_803683A8 = lbl_8029A354;
+        lbl_803683A4 = 1;
+    }
+    if (lbl_803683AC == 0) {
+        lbl_803683B0[1] = lbl_802845E8;
+        lbl_803683B0[1] = lbl_80286664;
+        lbl_803683B0[1] = lbl_80286590;
+        lbl_803683B0[0] = lbl_8029A144;
+        lbl_803683B0[1] = lbl_8029A2D4;
+        lbl_803683AC = 1;
+    }
+    BMapMenuState[8] = 0;
+    BuildMenuItems(lbl_803683B0, arg0, 0);
 }
 
 asm void fn_801EB98C(...) {
@@ -1208,59 +1090,29 @@ asm void fn_801EB98C(...) {
     blr
 }
 
-asm void fn_801EBB00(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802CA264@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_802CA264@l
-    lwz r4, 0xc(r3)
-    b LEbb38
-    LEbb24:
-    lwz r0, 0x1a0(r4)
-    lwz r3, 0x184(r4)
-    rlwinm r0, r0, 0, 21, 19
-    stw r0, 0x1a0(r4)
-    mr r4, r3
-    LEbb38:
-    cmplwi r4, 0x0
-    bne LEbb24
-    bl fn_801EBE88
-    addi r3, r31, 0x40
-    bl GetStringData
-    bl fn_80106BCC
-    bl fn_800A8400
-    lis r3, MapGrid@ha
-    addi r3, r3, MapGrid@l
-    bl fn_8002297C
-    bl fn_80161F7C
-    lwz r3, 0x4c(r31)
-    bl fn_8003F670
-    b LEbb74
-    LEbb70:
-    bl fn_80018AE4
-    LEbb74:
-    lbz r0, lbl_803671C0(r0)
-    cmplwi r0, 0x0
-    bne LEbb70
-    cmplwi r31, 0x0
-    beq LEbba0
-    addi r3, r31, 0x40
-    li r4, -0x1
-    bl DestroyString
-    mr r3, r31
-    li r4, 0x0
-    bl fn_80140304
-    LEbba0:
-    bl fn_80018B04
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EBB00(void *arg0) {
+    void *next;
+    void *p = *(void **)(lbl_802CA264 + 0xc);
+    while (p != 0) {
+        next = *(void **)((char *)p + 0x184);
+        *(int *)((char *)p + 0x1a0) &= ~0x800;
+        p = next;
+    }
+    fn_801EBE88();
+    GetStringData((char *)arg0 + 0x40);
+    fn_80106BCC();
+    fn_800A8400();
+    fn_8002297C(MapGrid);
+    fn_80161F7C();
+    fn_8003F670(*(void **)((char *)arg0 + 0x4c));
+    while (lbl_803671C0 != 0) {
+        fn_80018AE4();
+    }
+    if (arg0 != 0) {
+        DestroyString((char *)arg0 + 0x40U, -1);
+        fn_80140304(arg0, 0);
+    }
+    fn_80018B04();
 }
 
 asm void fn_801EBBB8(...) {

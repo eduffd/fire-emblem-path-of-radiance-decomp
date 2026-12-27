@@ -1,11 +1,11 @@
 
-extern void fn_800056A0(...);
-extern void fn_80019DF0(...);
-extern void GetItemFlags(...);
+extern void fn_800056A0(int);
+extern void* fn_80019DF0(unsigned char);
+extern void* GetItemFlags(void*);
 extern void fn_8004FC70(...);
-extern void fn_80055204(...);
-extern void fn_800558D8(...);
-extern void fn_80095FF8(...);
+extern void* fn_80055204(void*, int);
+extern void fn_800558D8(void*);
+extern void* fn_80095FF8(int);
 extern void fn_80096EEC(...);
 extern void fn_800973F0(...);
 
@@ -14,41 +14,20 @@ extern unsigned char BattleAnimState[];
 extern void* lbl_80367500;
 extern void* lbl_80367504;
 
-asm void fn_800958C4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    rlwinm. r0, r3, 0, 24, 24
-    beq L958e4
-    li r3, 0x80
-    bl fn_80095FF8
-    b L95924
-    L958e4:
-    rlwinm. r0, r3, 0, 26, 26
-    beq L958f8
-    li r3, 0x20
-    bl fn_80095FF8
-    b L95924
-    L958f8:
-    rlwinm. r0, r3, 0, 28, 28
-    beq L9590c
-    li r3, 0x8
-    bl fn_80095FF8
-    b L95924
-    L9590c:
-    rlwinm. r0, r3, 0, 27, 27
-    beq L95920
-    li r3, 0x10
-    bl fn_80095FF8
-    b L95924
-    L95920:
-    li r3, 0x0
-    L95924:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_800958C4(unsigned int arg0) {
+    if (arg0 & 0x80) {
+        return fn_80095FF8(0x80);
+    }
+    if (arg0 & 0x20) {
+        return fn_80095FF8(0x20);
+    }
+    if (arg0 & 0x08) {
+        return fn_80095FF8(0x08);
+    }
+    if (arg0 & 0x10) {
+        return fn_80095FF8(0x10);
+    }
+    return 0;
 }
 
 asm void fn_80095934(...) {
@@ -484,321 +463,151 @@ asm void fn_80095D1C(...) {
     blr
 }
 
-asm void fn_80095FF8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r3, 0x4000
-    li r5, 0xff
-    stw r0, 0x14(r1)
-    beq L961b4
-    bge L960ac
-    cmpwi r3, 0x100
-    beq L961c4
-    bge L96070
-    cmpwi r3, 0x10
-    beq L96204
-    bge L96058
-    cmpwi r3, 0x2
-    beq L961ec
-    bge L9604c
-    lis r4, 0x8000
-    addi r0, r4, 0x1
-    cmpw r3, r0
-    bge L96218
-    b L9617c
-    L9604c:
-    cmpwi r3, 0x8
-    beq L961f4
-    b L96218
-    L96058:
-    cmpwi r3, 0x80
-    beq L961fc
-    bge L96218
-    cmpwi r3, 0x20
-    beq L9620c
-    b L96218
-    L96070:
-    cmpwi r3, 0x800
-    beq L961d4
-    bge L96094
-    cmpwi r3, 0x400
-    beq L961a4
-    bge L96218
-    cmpwi r3, 0x200
-    beq L961cc
-    b L96218
-    L96094:
-    cmpwi r3, 0x2000
-    beq L961ac
-    bge L96218
-    cmpwi r3, 0x1000
-    beq L961bc
-    b L96218
-    L960ac:
-    lis r0, 0x200
-    cmpw r3, r0
-    beq L96184
-    bge L9610c
-    lis r0, 0x4
-    cmpw r3, r0
-    beq L96214
-    bge L960ec
-    lis r4, 0x1
-    cmpw r3, r4
-    beq L961e4
-    bge L96218
-    addi r0, r4, -0x8000
-    cmpw r3, r0
-    beq L961dc
-    b L96218
-    L960ec:
-    lis r0, 0x100
-    cmpw r3, r0
-    beq L96194
-    bge L96218
-    lis r0, 0x80
-    cmpw r3, r0
-    beq L9619c
-    b L96218
-    L9610c:
-    lis r0, 0x1000
-    cmpw r3, r0
-    beq L9616c
-    bge L9613c
-    lis r0, 0x800
-    cmpw r3, r0
-    beq L9615c
-    bge L96218
-    lis r0, 0x400
-    cmpw r3, r0
-    beq L9618c
-    b L96218
-    L9613c:
-    lis r0, 0x4000
-    cmpw r3, r0
-    beq L96174
-    bge L96218
-    lis r0, 0x2000
-    cmpw r3, r0
-    beq L96164
-    b L96218
-    L9615c:
-    li r5, 0x31
-    b L96218
-    L96164:
-    li r5, 0x30
-    b L96218
-    L9616c:
-    li r5, 0x2f
-    b L96218
-    L96174:
-    li r5, 0x38
-    b L96218
-    L9617c:
-    li r5, 0x39
-    b L96218
-    L96184:
-    li r5, 0x35
-    b L96218
-    L9618c:
-    li r5, 0x4c
-    b L96218
-    L96194:
-    li r5, 0x33
-    b L96218
-    L9619c:
-    li r5, 0x5a
-    b L96218
-    L961a4:
-    li r5, 0x32
-    b L96218
-    L961ac:
-    li r5, 0x2a
-    b L96218
-    L961b4:
-    li r5, 0x2a
-    b L96218
-    L961bc:
-    li r5, 0x29
-    b L96218
-    L961c4:
-    li r5, 0x2b
-    b L96218
-    L961cc:
-    li r5, 0x10
-    b L96218
-    L961d4:
-    li r5, 0x3f
-    b L96218
-    L961dc:
-    li r5, 0x41
-    b L96218
-    L961e4:
-    li r5, 0x41
-    b L96218
-    L961ec:
-    li r5, 0x37
-    b L96218
-    L961f4:
-    li r5, 0x34
-    b L96218
-    L961fc:
-    li r5, 0x2e
-    b L96218
-    L96204:
-    li r5, 0x2c
-    b L96218
-    L9620c:
-    li r5, 0x2d
-    b L96218
-    L96214:
-    li r5, 0x54
-    L96218:
-    clrlwi r0, r5, 24
-    cmplwi r0, 0xff
-    bne L96234
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L96254
-    L96234:
-    mr r3, r5
-    bl fn_80019DF0
-    lwz r3, 0x14(r3)
-    cmplwi r3, 0x0
-    bne L96254
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    L96254:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_80095FF8(int arg0) {
+    unsigned char v;
+    void* p;
+    void* result;
+    v = 0xff;
+    switch (arg0) {
+    case 0x8000000:
+        v = 0x31;
+        break;
+    case 0x20000000:
+        v = 0x30;
+        break;
+    case 0x10000000:
+        v = 0x2f;
+        break;
+    case 0x40000000:
+        v = 0x38;
+        break;
+    case 0x80000000:
+        v = 0x39;
+        break;
+    case 0x2000000:
+        v = 0x35;
+        break;
+    case 0x4000000:
+        v = 0x4c;
+        break;
+    case 0x1000000:
+        v = 0x33;
+        break;
+    case 0x800000:
+        v = 0x5a;
+        break;
+    case 0x400:
+        v = 0x32;
+        break;
+    case 0x2000:
+        v = 0x2a;
+        break;
+    case 0x4000:
+        v = 0x2a;
+        break;
+    case 0x1000:
+        v = 0x29;
+        break;
+    case 0x100:
+        v = 0x2b;
+        break;
+    case 0x200:
+        v = 0x10;
+        break;
+    case 0x800:
+        v = 0x3f;
+        break;
+    case 0x8000:
+        v = 0x41;
+        break;
+    case 0x10000:
+        v = 0x41;
+        break;
+    case 0x2:
+        v = 0x37;
+        break;
+    case 0x8:
+        v = 0x34;
+        break;
+    case 0x80:
+        v = 0x2e;
+        break;
+    case 0x10:
+        v = 0x2c;
+        break;
+    case 0x20:
+        v = 0x2d;
+        break;
+    case 0x40000:
+        v = 0x54;
+        break;
+    }
+    if (v == 0xff) {
+        fn_800056A0(0);
+        return 0;
+    }
+    p = fn_80019DF0(v);
+    result = *(void**)((char*)p + 0x14);
+    if (result == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    return result;
 }
 
-asm void fn_80096264(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    lwz r3, lbl_80367500(r0)
-    lwz r30, 0x0(r3)
-    cmplwi r30, 0x0
-    bne L96290
-    li r31, 0x0
-    b L962a4
-    L96290:
-    addi r31, r30, 0x28c
-    lwz r0, 0x28c(r30)
-    cmplwi r0, 0x0
-    bne L962a4
-    li r31, 0x0
-    L962a4:
-    cmplwi r31, 0x0
-    beq L963d8
-    mr r3, r31
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x2
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L962e4
-    li r0, 0x1
-    b L963dc
-    L962e4:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x8
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L9631c
-    li r0, 0x2
-    b L963dc
-    L9631c:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x80
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L96354
-    li r0, 0x1
-    b L963dc
-    L96354:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r0, 0xca8(r3)
-    cmpwi r0, 0x1
-    ble L963d8
-    mr r3, r31
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x40
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L963a0
-    li r0, 0x1
-    b L963dc
-    L963a0:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x40
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L963d8
-    li r0, 0x3
-    b L963dc
-    L963d8:
-    li r0, 0x0
-    L963dc:
-    cmpwi r0, 0x4
-    bge L96400
-    cmpwi r0, 0x1
-    bge L963f0
-    b L96400
-    L963f0:
-    mr r3, r30
-    li r4, 0x0
-    bl fn_80055204
-    bl fn_800558D8
-    L96400:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80096264(void) {
+    void* t;
+    void* p;
+    int result;
+    unsigned long long v;
+
+    p = *(void**)lbl_80367500;
+    if (p == 0) {
+        t = 0;
+    } else {
+        t = (char*)p + 0x28c;
+        if (*(unsigned int*)t == 0) {
+            t = 0;
+        }
+    }
+    if (t != 0) {
+        v = *(unsigned long long*)GetItemFlags(t);
+        if ((v & 0x2) != 0) {
+            result = 1;
+            goto done;
+        }
+        v = *(unsigned long long*)GetItemFlags(t);
+        if ((v & 0x0000000800000000ULL) != 0) {
+            result = 2;
+            goto done;
+        }
+        v = *(unsigned long long*)GetItemFlags(t);
+        if ((v & 0x0000008000000000ULL) != 0) {
+            result = 1;
+            goto done;
+        }
+        if (*(int*)((char*)BattleAnimState + 0xca8) > 1) {
+            v = *(unsigned long long*)GetItemFlags(t);
+            if ((v & 0x40) != 0) {
+                result = 1;
+                goto done;
+            }
+            v = *(unsigned long long*)GetItemFlags(t);
+            if ((v & 0x0000004000000000ULL) != 0) {
+                result = 3;
+                goto done;
+            }
+        }
+    }
+    result = 0;
+done:
+    switch (result) {
+    case 1:
+    case 2:
+    case 3:
+        fn_800558D8(fn_80055204(p, 0));
+        break;
+    }
 }
 
 asm void fn_80096418(...) {

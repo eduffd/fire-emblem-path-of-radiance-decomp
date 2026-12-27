@@ -1755,50 +1755,26 @@ asm void fn_8001B134(...) {
     blr
 }
 
-asm void fn_8001B84C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    lwz r7, 0x0(r3)
-    lbz r6, 0x2(r7)
-    addi r0, r7, 0x4
-    lbz r4, 0x1(r7)
-    lbz r5, 0x0(r7)
-    slwi r6, r6, 8
-    slwi r4, r4, 16
-    lbz r7, 0x3(r7)
-    add r4, r4, r6
-    slwi r5, r5, 24
-    add r4, r4, r7
-    stw r0, 0x0(r3)
-    add r0, r5, r4
-    stw r0, 0x8(r1)
-    lfs f1, 0x8(r1)
-    addi r1, r1, 0x10
-    blr
+float fn_8001B84C(unsigned char **p) {
+    unsigned char *q = *p;
+    union {
+        unsigned int u;
+        float f;
+    } c;
+    c.u = (q[0] << 24) + (q[1] << 16) + (q[2] << 8) + q[3];
+    *p = q + 4;
+    return c.f;
 }
 
-asm void fn_8001B894(...) {
-    nofralloc
-    lwz r7, 0x0(r3)
-    cmplwi r7, 0x0
-    bne L1b8a8
-    li r3, 0x0
-    blr
-    L1b8a8:
-    lbz r6, 0x2(r7)
-    addi r0, r7, 0x4
-    lbz r4, 0x1(r7)
-    lbz r5, 0x0(r7)
-    slwi r6, r6, 8
-    slwi r4, r4, 16
-    lbz r7, 0x3(r7)
-    add r4, r4, r6
-    slwi r5, r5, 24
-    add r4, r4, r7
-    stw r0, 0x0(r3)
-    add r4, r5, r4
-    mr r3, r4
-    blr
+unsigned int fn_8001B894(unsigned char **p) {
+    unsigned char *q = *p;
+    unsigned int v;
+    if (q == 0) {
+        return 0;
+    }
+    v = (q[0] << 24) + (q[1] << 16) + (q[2] << 8) + q[3];
+    *p = q + 4;
+    return v;
 }
 
 unsigned int fn_8001B8E0(unsigned char **p) {
