@@ -1,7 +1,7 @@
 extern void EvaluateEaseCurve(...);
 extern void Prim2DSetText(...);
 extern void Prim2DCompleteQuad(...);
-extern void Prim2DCopyColor(...);
+extern void Prim2DCopyColor(void*);
 extern void Prim2DSetColor(...);
 extern void Prim2DSetVertex1(...);
 extern void Prim2DSetVertex0(...);
@@ -18,7 +18,7 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(int, int);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DBeginStateSetup(void);
-extern void GetProcInstanceByIndex(...);
+extern void* GetProcInstanceByIndex(int);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void GetItemFlags(...);
@@ -30,9 +30,9 @@ extern void fn_8007CFB8(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008B464(...);
 extern void fn_8008BBF8(...);
-extern void fn_8008BF68(...);
+extern void fn_8008BF68(int, int, int);
 extern void fn_8008C1D8(...);
-extern void GetPaletteColor(...);
+extern int* GetPaletteColor(int);
 extern void fn_8018DAD4(void);
 extern void fn_8018DB10(void);
 extern void fn_8018DBD8(void);
@@ -1000,89 +1000,42 @@ asm void fn_80071BC0(...) {
     blr
 }
 
-asm void fn_80071CE8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x39(r4)
-    cmplwi r0, 0x2
-    bne L71d18
-    li r3, 0x0
-    bl GetPaletteColor
-    lwz r0, 0x0(r3)
-    addi r3, r1, 0x8
-    stw r0, 0x8(r1)
-    bl Prim2DCopyColor
-    L71d18:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80071CE8(void* unused, unsigned char* p) {
+    int color;
+
+    if (p[0x39] == 2) {
+        color = *(int*)GetPaletteColor(0);
+        Prim2DCopyColor(&color);
+    }
 }
 
-asm void fn_80071D28(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    lbz r0, 0x62(r4)
-    extsb r0, r0
-    add r3, r31, r0
-    lbz r3, 0x40(r3)
-    bl GetProcInstanceByIndex
-    lbz r0, 0x62(r31)
-    lha r30, 0x30(r3)
-    extsb r0, r0
-    add r3, r31, r0
-    lbz r3, 0x40(r3)
-    bl GetProcInstanceByIndex
-    lha r0, 0x3a(r31)
-    lha r4, 0x32(r3)
-    cmpwi r0, 0x0
-    bge L71d88
-    sth r30, 0x38(r31)
-    sth r4, 0x3a(r31)
-    b L71db8
-    L71d88:
-    lha r0, 0x38(r31)
-    add r3, r0, r30
-    srwi r0, r3, 31
-    add r0, r0, r3
-    srawi r0, r0, 1
-    sth r0, 0x38(r31)
-    lha r0, 0x3a(r31)
-    add r3, r0, r4
-    srwi r0, r3, 31
-    add r0, r0, r3
-    srawi r0, r0, 1
-    sth r0, 0x3a(r31)
-    L71db8:
-    bl Prim2DBeginStateSetup
-    lfs f1, lbl_803692F0(r0)
-    bl Prim2DAddStateDepth
-    bl Prim2DEndStateSetup
-    lbz r0, 0x2d(r31)
-    li r5, 0x0
-    lha r3, 0x38(r31)
-    cmplwi r0, 0x0
-    lha r4, 0x3a(r31)
-    bne L71df0
-    lbz r0, 0x2e(r31)
-    cmplwi r0, 0x0
-    bne L71df0
-    li r5, 0x1
-    L71df0:
-    bl fn_8008BF68
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80071D28(void* unused, unsigned char* obj) {
+    unsigned char* base;
+    int off;
+    void* inst;
+    short v30;
+    short v32;
+    int flag;
+
+    base = obj;
+    off = (signed char)base[0x62];
+    inst = GetProcInstanceByIndex(base[off + 0x40]);
+    v30 = *(short*)((char*)inst + 0x30);
+    off = (signed char)base[0x62];
+    inst = GetProcInstanceByIndex(base[off + 0x40]);
+    v32 = *(short*)((char*)inst + 0x32);
+    if (*(short*)(base + 0x3a) < 0) {
+        *(short*)(base + 0x38) = v30;
+        *(short*)(base + 0x3a) = v32;
+    } else {
+        *(short*)(base + 0x38) = (short)((*(short*)(base + 0x38) + v30) / 2);
+        *(short*)(base + 0x3a) = (short)((*(short*)(base + 0x3a) + v32) / 2);
+    }
+    Prim2DBeginStateSetup();
+    Prim2DAddStateDepth(lbl_803692F0);
+    Prim2DEndStateSetup();
+    flag = (base[0x2d] == 0 && base[0x2e] == 0);
+    fn_8008BF68(*(short*)(base + 0x38), *(short*)(base + 0x3a), flag);
 }
 
 asm void fn_80071E0C(...) {

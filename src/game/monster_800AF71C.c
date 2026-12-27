@@ -1,8 +1,8 @@
 
 extern void ARQPostRequest(...);
 extern void DCInvalidateRange(...);
-extern void OSDisableInterrupts(...);
-extern void OSRestoreInterrupts(...);
+extern unsigned int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(unsigned int);
 extern void sprintf(...);
 extern void fn_800062EC(...);
 extern void fn_800AFF28(...);
@@ -11,13 +11,13 @@ extern void fn_800B125C(...);
 extern void fn_800B16EC(...);
 extern void fn_800B1720(...);
 extern void fn_800B49C8(...);
-extern void fn_800B49D0(...);
+extern void fn_800B49D0(void*);
 extern void fn_800B49E0(...);
 extern void fn_800B4A84(...);
 extern void fn_8024C97C(...);
 extern void fn_8024CE1C(...);
 extern void fn_8024CE60(...);
-extern void fn_8024DA2C(...);
+extern void fn_8024DA2C(void*);
 
 extern float lbl_80369CB0;
 extern float lbl_80369CB4;
@@ -460,85 +460,43 @@ asm void fn_800AFCFC(...) {
     blr
 }
 
-asm void fn_800AFE0C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80317338@ha
-    stw r0, 0x14(r1)
-    addi r5, r4, lbl_80317338@l
-    mulli r0, r3, 0x13c
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    lwz r3, 0xf8(r5)
-    add r31, r3, r0
-    lhz r3, 0x0(r31)
-    cmplwi r3, 0x0
-    beq L800AFF10
-    rlwinm. r0, r3, 0, 28, 28
-    bne L800AFE54
-    ori r0, r3, 0x4
-    sth r0, 0x0(r31)
-    b L800AFF10
-    L800AFE54:
-    rlwinm. r0, r3, 0, 21, 21
-    beq L800AFE70
-    lhz r0, 0x2(r31)
-    li r4, 0x0
-    slwi r0, r0, 1
-    add r3, r5, r0
-    sth r4, 0x13e(r3)
-    L800AFE70:
-    li r0, 0x0
-    lis r3, lbl_80317338@ha
-    sth r0, 0x0(r31)
-    addi r30, r3, lbl_80317338@l
-    lhz r0, 0x124(r30)
-    cmplwi r0, 0x0
-    bne L800AFE9C
-    bl OSDisableInterrupts
-    lis r4, lbl_80317338@ha
-    addi r4, r4, lbl_80317338@l
-    stw r3, 0x128(r4)
-    L800AFE9C:
-    lhz r3, 0x124(r30)
-    addi r0, r3, 0x1
-    sth r0, 0x124(r30)
-    lwz r3, 0x2c(r31)
-    bl fn_800B49D0
-    lwz r3, 0xb4(r31)
-    bl fn_800B49D0
-    lwz r3, 0x50(r31)
-    bl fn_8024DA2C
-    lhz r0, 0x1e(r31)
-    cmplwi r0, 0x2
-    bne L800AFED4
-    lwz r3, 0xd8(r31)
-    bl fn_8024DA2C
-    L800AFED4:
-    lhz r3, 0x124(r30)
-    cmplwi r3, 0x0
-    beq L800AFF00
-    subi r3, r3, 0x1
-    clrlwi. r0, r3, 16
-    sth r3, 0x124(r30)
-    bne L800AFF00
-    lis r3, lbl_80317338@ha
-    addi r3, r3, lbl_80317338@l
-    lwz r3, 0x128(r3)
-    bl OSRestoreInterrupts
-    L800AFF00:
-    lis r3, lbl_80317338@ha
-    li r0, -0x1
-    addi r3, r3, lbl_80317338@l
-    stw r0, 0xfc(r3)
-    L800AFF10:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AFE0C(int id) {
+    unsigned short flags;
+    unsigned short count;
+    unsigned char* rec;
+
+    rec = (unsigned char*)(*(unsigned int*)(lbl_80317338 + 0xf8) + id * 0x13c);
+    flags = *(unsigned short*)(rec + 0);
+    if (flags == 0) {
+        return;
+    }
+    if (!(flags & 0x8)) {
+        *(unsigned short*)(rec + 0) = flags | 0x4;
+        return;
+    }
+    if (flags & 0x400) {
+        *(unsigned short*)(lbl_80317338 + 0x13e + (*(unsigned short*)(rec + 2) << 1)) = 0;
+    }
+    *(unsigned short*)(rec + 0) = 0;
+    if (*(unsigned short*)(lbl_80317338 + 0x124) == 0) {
+        *(unsigned int*)(lbl_80317338 + 0x128) = OSDisableInterrupts();
+    }
+    (*(unsigned short*)(lbl_80317338 + 0x124))++;
+    fn_800B49D0(*(void**)(rec + 0x2c));
+    fn_800B49D0(*(void**)(rec + 0xb4));
+    fn_8024DA2C(*(void**)(rec + 0x50));
+    if (*(unsigned short*)(rec + 0x1e) == 2) {
+        fn_8024DA2C(*(void**)(rec + 0xd8));
+    }
+    count = *(unsigned short*)(lbl_80317338 + 0x124);
+    if (count != 0) {
+        count--;
+        *(unsigned short*)(lbl_80317338 + 0x124) = count;
+        if (count == 0) {
+            OSRestoreInterrupts(*(unsigned int*)(lbl_80317338 + 0x128));
+        }
+    }
+    *(int*)(lbl_80317338 + 0xfc) = -1;
 }
 
 asm void fn_800AFF28(...) {

@@ -3,12 +3,12 @@ extern void fn_800062B0(...);
 extern void fn_8000BF6C(void *, void (*)(void));
 extern void fn_80019DBC(...);
 extern void fn_8002297C(void *);
-extern void fn_80022DAC(...);
+extern void fn_80022DAC(unsigned char*, int, int);
 extern void fn_800237A0(...);
 extern void fn_80023E18(void);
-extern void GetBMap(...);
-extern void fn_80044450(...);
-extern void fn_80047AF8(...);
+extern void* GetBMap(void);
+extern void fn_80044450(void*, int);
+extern unsigned char fn_80047AF8(void*);
 extern void fn_80203290(...);
 
 extern unsigned char lbl_80268CE8[];
@@ -932,51 +932,20 @@ asm void fn_80023B80(...) {
     blr
 }
 
-asm void fn_80023D14(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl GetBMap
-    lha r0, 0x0(r3)
-    mr r31, r3
-    stw r0, 0x0(r30)
-    lha r0, 0x2(r3)
-    stw r0, 0x4(r30)
-    bl fn_80047AF8
-    stb r3, 0x8(r30)
-    mr r3, r31
-    bl fn_80047AF8
-    lwz r0, 0x0(r30)
-    subf r0, r3, r0
-    mr r3, r31
-    stb r0, 0xa(r30)
-    bl fn_80047AF8
-    stb r3, 0x9(r30)
-    mr r3, r31
-    bl fn_80047AF8
-    lwz r5, 0x4(r30)
-    addi r0, r30, 0x610e
-    addis r6, r30, 0x1
-    li r4, 0x0
-    subf r5, r3, r5
-    mr r3, r30
-    stb r5, 0xb(r30)
-    li r5, 0x0
-    stw r0, 0x4190(r6)
-    bl fn_80022DAC
-    mr r3, r31
-    li r4, 0x1
-    bl fn_80044450
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80023D14(void *arg0) {
+    char *map;
+    unsigned char *base;
+    base = arg0;
+    map = GetBMap();
+    *(int *)(base) = *(short *)(map);
+    *(int *)(base + 4) = *(short *)(map + 2);
+    *(unsigned char *)(base + 8) = fn_80047AF8(map);
+    *(unsigned char *)(base + 0xa) = (unsigned char)(*(int *)base - fn_80047AF8(map));
+    *(unsigned char *)(base + 9) = fn_80047AF8(map);
+    *(unsigned char *)(base + 0xb) = (unsigned char)(*(int *)(base + 4) - fn_80047AF8(map));
+    *(int *)(base + 0x10000 + 0x4190) = (int)base + 0x610e;
+    fn_80022DAC(base, 0, 0);
+    fn_80044450(map, 1);
 }
 
 void fn_80023DC0(void) {

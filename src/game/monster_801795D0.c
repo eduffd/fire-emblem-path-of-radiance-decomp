@@ -6,7 +6,7 @@ extern void GetItemFlags(...);
 extern void GetItemSlotByIndex(...);
 extern void fn_80093088(...);
 extern void fn_800C3D48(...);
-extern void HeapAlloc(...);
+extern void* HeapAlloc(int arg0);
 extern void HasSkill(...);
 extern void fn_8013F1A0(...);
 extern void fn_80142060(...);
@@ -195,84 +195,25 @@ asm void fn_801796CC(...) {
     blr
 }
 
-asm void fn_80179800(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r7
-    stw r30, 0x18(r1)
-    mr r30, r3
-    stw r29, 0x14(r1)
-    mr r29, r6
-    bl fn_80179BC8
-    lis r4, lbl_80292434@ha
-    li r3, 0xd8
-    addi r0, r4, lbl_80292434@l
-    stw r0, 0x0(r30)
-    bl HeapAlloc
-    mr. r0, r3
-    beq L79860
-    lha r6, 0x22(r30)
-    subi r0, r29, 0x108
-    srawi r4, r0, 1
-    li r5, 0x0
-    subi r6, r6, 0x5
-    bl fn_8017992C
-    mr r0, r3
-    L79860:
-    stw r0, 0x128(r30)
-    subi r0, r29, 0x108
-    srawi r6, r0, 1
-    mr r3, r30
-    lwz r8, 0x128(r30)
-    lha r5, 0x12(r30)
-    lha r4, 0xa(r8)
-    lha r0, 0xe(r8)
-    neg r5, r5
-    add r7, r6, r5
-    lha r6, 0x14(r30)
-    subf r0, r4, r0
-    lha r5, 0xc(r8)
-    lha r4, 0x10(r8)
-    extsh r9, r7
-    extsh r0, r0
-    add r0, r9, r0
-    subf r4, r5, r4
-    sth r0, 0xe(r8)
-    extsh r0, r4
-    add r0, r6, r0
-    sth r7, 0xa(r8)
-    neg r5, r0
-    extsh r6, r5
-    lha r4, 0xc(r8)
-    lha r0, 0x10(r8)
-    subf r0, r4, r0
-    extsh r0, r0
-    add r0, r6, r0
-    sth r0, 0x10(r8)
-    sth r5, 0xc(r8)
-    lwz r4, 0x128(r30)
-    bl fn_8013F1A0
-    li r3, 0x14
-    li r0, 0x0
-    sth r3, 0x88(r30)
-    mr r3, r30
-    sth r0, 0x8a(r30)
-    lha r4, 0x8a(r30)
-    addi r0, r4, 0xc
-    subf r0, r0, r31
-    srawi r0, r0, 5
-    addze r0, r0
-    sth r0, 0x80(r30)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void* fn_80179800(void* arg0, int a1, int a2, int a3, int a4, int a5) {
+    void* q; unsigned char* ch; short x; short y;
+    ((void* (*)(void*, int, int, int, int, int))fn_80179BC8)(arg0, a1, a2, a3, a4, a5);
+    *(void**)arg0 = lbl_80292434;
+    q = HeapAlloc(0xd8);
+    if (q != 0) q = ((void* (*)(void*, int, int, int))fn_8017992C)(q, (a3 - 0x108) >> 1, 0, *(short*)((char*)arg0 + 0x22) - 5);
+    *(void**)((char*)arg0 + 0x128) = q;
+    ch = *(unsigned char**)((char*)arg0 + 0x128);
+    x = ((a3 - 0x108) >> 1) + (int)(-*(short*)((char*)arg0 + 0x12));
+    y = -(*(short*)((char*)arg0 + 0x14) + (short)(*(short*)(ch + 0x10) - *(short*)(ch + 0xc)));
+    *(short*)(ch + 0xe) = x + (short)(*(short*)(ch + 0xe) - *(short*)(ch + 0xa));
+    *(short*)(ch + 0xa) = x;
+    *(short*)(ch + 0x10) = y + (short)(*(short*)(ch + 0x10) - *(short*)(ch + 0xc));
+    *(short*)(ch + 0xc) = y;
+    ((void (*)(void*, void*))fn_8013F1A0)(arg0, *(void**)((char*)arg0 + 0x128));
+    *(short*)((char*)arg0 + 0x88) = 0x14;
+    *(short*)((char*)arg0 + 0x8a) = 0;
+    *(short*)((char*)arg0 + 0x80) = (short)((a4 - (*(short*)((char*)arg0 + 0x8a) + 0xc)) / 32);
+    return arg0;
 }
 
 asm void fn_8017992C(...) {

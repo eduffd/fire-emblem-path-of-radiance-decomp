@@ -17,21 +17,21 @@ extern void fn_800386B0(...);
 extern void CalculateMaxHp(...);
 extern void fn_8004BD1C(...);
 extern void fn_8004DDB8(...);
-extern void fn_800506E0(...);
+extern void* fn_800506E0(void*, int);
 extern void fn_80059C2C(void *, void *, int, int, int);
 extern void fn_8005F780(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
 extern void fn_80060060(...);
 extern void fn_800609DC(...);
-extern void fn_8006140C(...);
-extern void fn_800616A0(...);
-extern void fn_80061870(...);
-extern void fn_800639B4(...);
+extern void fn_8006140C(void*);
+extern void* fn_800616A0(void*);
+extern void* fn_80061870(void*);
+extern void* fn_800639B4(void*);
 extern void fn_80069F04(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void fn_801388D4(void);
 extern int fn_80138908(void);
 extern float fn_8013893C(void);
@@ -67,37 +67,19 @@ extern float lbl_8036A658;
 extern float lbl_8036A65C;
 extern float lbl_8036A660;
 
-asm void fn_80137EA8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L37efc
-    lis r3, lbl_80291A0C@ha
-    addi r0, r3, lbl_80291A0C@l
-    stw r0, 0x0(r31)
-    beq L37eec
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L37eec
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-    L37eec:
-    extsh. r0, r4
-    ble L37efc
-    mr r3, r31
-    bl OperatorDelete
-    L37efc:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80137EA8(void *self, short deleteFlag) {
+    void *p = self;
+    if (p) {
+        *(void **)p = lbl_80291A0C;
+        if (p) {
+            *(void **)p = lbl_80292230;
+            if (p)
+                *(void **)p = lbl_8028FDB0;
+        }
+        if (deleteFlag > 0)
+            OperatorDelete(p);
+    }
+    return p;
 }
 
 asm void fn_80137F14(...) {
@@ -702,45 +684,21 @@ asm void fn_80137F14(...) {
     blr
 }
 
-asm void fn_80138808(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    stw r4, 0x3c(r3)
-    lwz r3, 0x50(r3)
-    lwz r31, 0x3c(r30)
-    cmplwi r3, 0x0
-    beq L38838
-    bl fn_800616A0
-    L38838:
-    bl fn_80061870
-    stw r3, 0x50(r30)
-    addi r0, r31, 0x1c
-    mr r3, r31
-    li r4, 0x0
-    lwz r5, 0x50(r30)
-    stw r0, 0x4(r5)
-    lwz r5, 0x50(r30)
-    lwz r0, 0x0(r5)
-    oris r0, r0, 0x5002
-    ori r0, r0, 0x8400
-    stw r0, 0x0(r5)
-    bl fn_800506E0
-    bl fn_800639B4
-    lwz r4, 0x50(r30)
-    stw r3, 0x44(r4)
-    lwz r3, 0x50(r30)
-    bl fn_8006140C
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80138808(void *arg0, void *arg1) {
+    char *p = arg0;
+    char *q;
+    char *t;
+    *(void **)(p + 0x3c) = arg1;
+    t = *(char **)(p + 0x50);
+    q = *(char **)(p + 0x3c);
+    if (t != 0) {
+        t = fn_800616A0(t);
+    }
+    *(char **)(p + 0x50) = fn_80061870(t);
+    *(int *)(*(char **)(p + 0x50) + 4) = (int)q + 0x1c;
+    *(int *)(*(char **)(p + 0x50)) |= 0x50028400;
+    *(void **)(*(char **)(p + 0x50) + 0x44) = fn_800639B4(fn_800506E0(q, 0));
+    fn_8006140C(*(char **)(p + 0x50));
 }
 
 void fn_80138898(void *p) {

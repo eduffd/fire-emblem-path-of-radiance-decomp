@@ -1,8 +1,24 @@
 
+typedef int s32;
+
+struct CardWork {
+    char pad0[0xA000];
+    s32 chan;                 /* lbl+0xA000 */
+    volatile s32 status;      /* lbl+0xA004 */
+    char pad1[0x11];          /* lbl+0xA008 */
+    unsigned char openFlag;   /* lbl+0xA019 */
+    unsigned char activeFlag; /* lbl+0xA01A */
+    char pad2[1];
+    void* fileInfo;           /* lbl+0xA01C */
+    s32 fileNo;               /* lbl+0xA020 */
+    char pad3[0x10];
+    void* work;               /* lbl+0xA034 */
+};
+
 extern void CARDClose(...);
-extern void CARDGetAttributes(...);
+extern s32 CARDGetAttributes(s32 chan, s32 fileNo, unsigned char* attr);
 extern void CARDGetStatus(...);
-extern void CARDSetAttributesAsync(...);
+extern s32 CARDSetAttributesAsync(s32 chan, s32 fileNo, unsigned char attr, void* callback);
 extern void CARDSetStatusAsync(...);
 extern void CARDUnmount(...);
 extern void CARDWriteAsync(...);
@@ -10,15 +26,24 @@ extern void OSGetTick(...);
 extern void fn_800056CC(...);
 extern void fn_80006298(...);
 extern void fn_800062CC(...);
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void* arg0, int arg1);
 extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
 extern void HeapFree(...);
 extern void HeapAllocWrapper(...);
-extern void fn_800EB80C(...);
+extern void fn_800EB80C(void);
 extern unsigned char lbl_802725D8[];
-extern unsigned char lbl_80320C20[];
+extern struct CardWork lbl_80320C20;
+
+static inline unsigned char card_check(void* arg) {
+    if (lbl_80320C20.status < 0) {
+        ProcJumpToLabel(arg, 0x63);
+        lbl_80320C20.activeFlag = 0;
+        return 1;
+    }
+    return 0;
+}
 
 asm void fn_800EA808(...) {
     nofralloc
@@ -328,70 +353,23 @@ asm void fn_800EA8F4(...) {
     blr
 }
 
-asm void fn_800EAC7C(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    lis r4, lbl_80320C20@ha
-    stw r0, 0x34(r1)
-    addi r4, r4, lbl_80320C20@l
-    stmw r27, 0x1c(r1)
-    addis r31, r4, 0x1
-    mr r30, r3
-    lwz r0, -0x5ffc(r31)
-    cmpwi r0, 0x0
-    bge LEACCC
-    li r4, 0x63
-    bl ProcJumpToLabel
-    lis r3, lbl_80320C20@ha
-    li r0, 0x0
-    addi r3, r3, lbl_80320C20@l
-    li r4, 0x1
-    addis r3, r3, 0x1
-    stb r0, -0x5fe6(r3)
-    b LEACD0
-    LEACCC:
-    li r4, 0x0
-    LEACD0:
-    clrlwi. r0, r4, 24
-    bne LEAD54
-    lis r3, lbl_80320C20@ha
-    addi r5, r1, 0x8
-    addi r3, r3, lbl_80320C20@l
-    addis r29, r3, 0x1
-    lwz r27, -0x5fe0(r29)
-    lwz r3, -0x6000(r29)
-    mr r4, r27
-    bl CARDGetAttributes
-    lbz r0, 0x8(r1)
-    lis r3, lbl_80320C20@ha
-    addi r4, r3, lbl_80320C20@l
-    ori r5, r0, 0x8
-    lis r3, fn_800EB80C@ha
-    stb r5, 0x8(r1)
-    addis r28, r4, 0x1
-    li r0, 0x1
-    addi r6, r3, fn_800EB80C@l
-    stb r0, -0x5fe6(r28)
-    mr r4, r27
-    lwz r3, -0x6000(r29)
-    lbz r5, 0x8(r1)
-    bl CARDSetAttributesAsync
-    stw r3, -0x5ffc(r31)
-    lwz r0, -0x5ffc(r31)
-    cmpwi r0, 0x0
-    bge LEAD54
-    mr r3, r30
-    li r4, 0x63
-    bl ProcJumpToLabel
-    li r0, 0x0
-    stb r0, -0x5fe6(r28)
-    LEAD54:
-    lmw r27, 0x1c(r1)
-    lwz r0, 0x34(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_800EAC7C(void* arg0) {
+    unsigned char attr;
+    s32 fileNo;
+
+    if (card_check(arg0)) {
+        return;
+    }
+    fileNo = lbl_80320C20.fileNo;
+    CARDGetAttributes(lbl_80320C20.chan, fileNo, &attr);
+    attr |= 8;
+    lbl_80320C20.activeFlag = 1;
+    lbl_80320C20.status = CARDSetAttributesAsync(
+        lbl_80320C20.chan, fileNo, attr, fn_800EB80C);
+    if (lbl_80320C20.status < 0) {
+        ProcJumpToLabel(arg0, 0x63);
+        lbl_80320C20.activeFlag = 0;
+    }
 }
 
 asm void fn_800EAD68(...) {

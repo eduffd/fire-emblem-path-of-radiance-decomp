@@ -8,9 +8,9 @@ extern void fn_80060664(...);
 extern void fn_80060690(...);
 extern void fn_80062920(...);
 extern void fn_80063614(...);
-extern void fn_8006DA5C(...);
-extern void fn_8006DA64(...);
-extern void fn_80201FC4(...);
+extern void fn_8006DA5C(void*, int);
+extern void fn_8006DA64(void*, int, void*);
+extern void fn_80201FC4(void*);
 extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
@@ -23,8 +23,8 @@ extern void fn_80203604(...);
 extern unsigned char lbl_8026B590[];
 extern unsigned char lbl_8026B658[];
 extern int lbl_803691C0;
-extern float lbl_803691C8;
-extern float lbl_803691D8;
+extern const float lbl_803691C8;
+extern const float lbl_803691D8;
 extern float lbl_803691E0;
 extern float lbl_803691E4;
 extern float lbl_803691E8;
@@ -34,82 +34,53 @@ extern float lbl_803691F4;
 extern float lbl_803691F8;
 extern double lbl_80369200;
 
-asm void fn_800618E4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr. r31, r3
-    bne L61914
-    lis r3, lbl_8026B590@ha
-    li r4, 0x11
-    addi r5, r3, lbl_8026B590@l
-    addi r3, r5, 0x28
-    addi r5, r5, 0xab
-    bl fn_8006DA64
-    L61914:
-    li r9, 0x0
-    lis r3, 0x1
-    stw r9, 0x0(r31)
-    li r8, 0x80
-    lfs f1, lbl_803691C8(r0)
-    li r7, 0xff
-    stw r9, 0x4(r31)
-    subi r6, r3, 0x1
-    lfs f0, lbl_803691D8(r0)
-    li r5, 0x1
-    stw r9, 0x40(r31)
-    li r0, 0x2
-    addi r3, r31, 0xc
-    li r4, 0x7
-    stw r9, 0x44(r31)
-    stw r9, 0x48(r31)
-    stw r9, 0x4c(r31)
-    stw r9, 0x50(r31)
-    stw r9, 0x60(r31)
-    stw r9, 0x64(r31)
-    stw r9, 0x68(r31)
-    stw r9, 0x6c(r31)
-    stw r9, 0x54(r31)
-    stfs f1, 0x58(r31)
-    stfs f0, 0x5c(r31)
-    stw r9, 0x74(r31)
-    stfs f0, 0x78(r31)
-    stb r8, 0x8(r31)
-    stb r8, 0x9(r31)
-    stb r8, 0xa(r31)
-    stb r7, 0xb(r31)
-    sth r6, 0x7c(r31)
-    sth r6, 0x7e(r31)
-    sth r6, 0x80(r31)
-    sth r6, 0x82(r31)
-    stb r7, 0x84(r31)
-    stb r5, 0x85(r31)
-    stb r9, 0x86(r31)
-    stb r0, 0x87(r31)
-    lwz r0, lbl_803691C0(r0)
-    stw r0, 0x8(r1)
-    lbz r5, 0x8(r1)
-    lbz r0, 0x9(r1)
-    stb r5, 0x88(r31)
-    lbz r5, 0xa(r1)
-    stb r0, 0x89(r31)
-    lbz r0, 0xb(r1)
-    stb r5, 0x8a(r31)
-    stb r0, 0x8b(r31)
-    stw r9, 0x8c(r31)
-    stw r9, 0x90(r31)
-    stw r9, 0x94(r31)
-    bl fn_8006DA5C
-    addi r3, r31, 0x10
-    bl fn_80201FC4
-    lwz r0, 0x24(r1)
-    mr r3, r31
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void* fn_800618E4(void* arg0) {
+    unsigned char* p;
+    unsigned int color;
+
+    p = (unsigned char*)arg0;
+    if (!p) {
+        fn_8006DA64(lbl_8026B590 + 0x28, 0x11, lbl_8026B590 + 0xab);
+    }
+    *(unsigned int*)(p + 0x0) = 0;
+    *(unsigned int*)(p + 0x4) = 0;
+    *(unsigned int*)(p + 0x40) = 0;
+    *(unsigned int*)(p + 0x44) = 0;
+    *(unsigned int*)(p + 0x48) = 0;
+    *(unsigned int*)(p + 0x4c) = 0;
+    *(unsigned int*)(p + 0x50) = 0;
+    *(unsigned int*)(p + 0x60) = 0;
+    *(unsigned int*)(p + 0x64) = 0;
+    *(unsigned int*)(p + 0x68) = 0;
+    *(unsigned int*)(p + 0x6c) = 0;
+    *(unsigned int*)(p + 0x54) = 0;
+    *(float*)(p + 0x58) = lbl_803691C8;
+    *(float*)(p + 0x5c) = lbl_803691D8;
+    *(unsigned int*)(p + 0x74) = 0;
+    *(float*)(p + 0x78) = lbl_803691D8;
+    *(unsigned char*)(p + 0x8) = 0x80;
+    *(unsigned char*)(p + 0x9) = 0x80;
+    *(unsigned char*)(p + 0xa) = 0x80;
+    *(unsigned char*)(p + 0xb) = 0xff;
+    *(unsigned short*)(p + 0x7c) = 0xffff;
+    *(unsigned short*)(p + 0x7e) = 0xffff;
+    *(unsigned short*)(p + 0x80) = 0xffff;
+    *(unsigned short*)(p + 0x82) = 0xffff;
+    *(unsigned char*)(p + 0x84) = 0xff;
+    *(unsigned char*)(p + 0x85) = 1;
+    *(unsigned char*)(p + 0x86) = 0;
+    *(unsigned char*)(p + 0x87) = 2;
+    color = lbl_803691C0;
+    *(unsigned char*)(p + 0x88) = ((unsigned char*)&color)[0];
+    *(unsigned char*)(p + 0x89) = ((unsigned char*)&color)[1];
+    *(unsigned char*)(p + 0x8a) = ((unsigned char*)&color)[2];
+    *(unsigned char*)(p + 0x8b) = ((unsigned char*)&color)[3];
+    *(unsigned int*)(p + 0x8c) = 0;
+    *(unsigned int*)(p + 0x90) = 0;
+    *(unsigned int*)(p + 0x94) = 0;
+    fn_8006DA5C(p + 0xc, 7);
+    fn_80201FC4(p + 0x10);
+    return p;
 }
 
 asm void fn_80061A08(...) {

@@ -1,4 +1,17 @@
 
+typedef struct Node {
+    struct Node* left;
+    struct Node* right;
+    void* parent;
+    unsigned short key;
+} Node;
+
+typedef struct Tree {
+    unsigned int count;
+    Node* root;
+    Node* last;
+} Tree;
+
 extern void fn_800072B0(...);
 extern void Prim2DCompleteQuad(...);
 extern void fn_800077B0(...);
@@ -11,12 +24,12 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void CreateProcInstance(...);
 extern void fn_8006EEFC(...);
-extern void HeapAlloc(...);
-extern void fn_800D6C1C(...);
-extern void fn_8022CF78(...);
-extern void fprintf(...);
-extern unsigned char __files[];
-extern unsigned char lbl_80281420[];
+extern void* HeapAlloc(int arg0);
+extern void fn_800D6C1C(void* arg0, void* arg1);
+extern void fn_8022CF78(void);
+extern int fprintf(void* arg0, const char* arg1, ...);
+extern char __files[];
+extern char lbl_80281420[];
 extern unsigned char lbl_80281EC8[];
 extern unsigned char lbl_8029B5B0[];
 extern int lbl_80368410;
@@ -34,80 +47,38 @@ extern float lbl_8036BAEC;
 extern float lbl_8036BAF0;
 extern double lbl_8036BAF8;
 
-asm void fn_801FC518(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, -0x2
-    stmw r26, 0x8(r1)
-    mr r28, r3
-    mr r29, r4
-    mr r30, r5
-    mr r31, r6
-    mr r26, r7
-    lwz r3, 0x0(r3)
-    cmplw r3, r0
-    ble LFC570
-    lis r4, __files@ha
-    lis r3, lbl_80281420@ha
-    addi r5, r4, __files@l
-    addi r4, r3, lbl_80281420@l
-    addi r3, r5, 0xa0
-    addi r4, r4, 0xa6e
-    crxor 6, 6, 6
-    bl fprintf
-    bl fn_8022CF78
-    LFC570:
-    li r3, 0x10
-    bl HeapAlloc
-    mr. r27, r3
-    bne LFC5A4
-    lis r4, __files@ha
-    lis r3, lbl_80281420@ha
-    addi r5, r4, __files@l
-    addi r4, r3, lbl_80281420@l
-    addi r3, r5, 0xa0
-    addi r4, r4, 0xa89
-    crxor 6, 6, 6
-    bl fprintf
-    bl fn_8022CF78
-    LFC5A4:
-    addic. r3, r27, 0xc
-    beq LFC5B4
-    lhz r0, 0x0(r26)
-    sth r0, 0x0(r3)
-    LFC5B4:
-    li r3, 0x0
-    clrlwi. r0, r30, 24
-    stw r3, 0x4(r27)
-    stw r3, 0x0(r27)
-    lwz r0, 0x8(r27)
-    clrlwi r0, r0, 31
-    or r0, r29, r0
-    stw r0, 0x8(r27)
-    beq LFC5E0
-    stw r27, 0x0(r29)
-    b LFC5E4
-    LFC5E0:
-    stw r27, 0x4(r29)
-    LFC5E4:
-    lwz r4, 0x0(r28)
-    mr r3, r27
-    addi r0, r4, 0x1
-    stw r0, 0x0(r28)
-    lwz r4, 0x4(r28)
-    bl fn_800D6C1C
-    clrlwi. r0, r31, 24
-    beq LFC608
-    stw r27, 0x8(r28)
-    LFC608:
-    mr r3, r27
-    lmw r26, 0x8(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+Node* fn_801FC518(Tree* tree, Node* parent, unsigned char left, unsigned char update, unsigned short* key) {
+    Node* p;
+
+    if (tree->count > -2) {
+        fprintf((char*)__files + 0xa0, lbl_80281420 + 0xa6e);
+        fn_8022CF78();
+    }
+    if ((p = HeapAlloc(0x10)) == 0) {
+        fprintf((char*)__files + 0xa0, lbl_80281420 + 0xa89);
+        fn_8022CF78();
+    }
+    {
+        unsigned short* q;
+        q = (unsigned short*)((char*)p + 0xc);
+        if (q != 0) {
+            *q = *key;
+        }
+    }
+    p->right = 0;
+    p->left = 0;
+    p->parent = (void*)((unsigned long)parent | ((unsigned long)p->parent & 1));
+    if (left != 0) {
+        parent->left = p;
+    } else {
+        parent->right = p;
+    }
+    tree->count = tree->count + 1;
+    fn_800D6C1C(p, tree->root);
+    if (update != 0) {
+        tree->last = p;
+    }
+    return p;
 }
 
 void fn_801FC620(void) {

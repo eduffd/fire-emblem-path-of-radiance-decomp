@@ -39,7 +39,7 @@ extern void GXCallDisplayList(...);
 extern void GXClearVtxDesc(...);
 extern void GXLoadNrmMtxImm(...);
 extern void GXLoadPosMtxImm(...);
-extern void GXSetAlphaCompare(...);
+extern void GXSetAlphaCompare(int, int, int, int, int);
 extern void GXSetAlphaUpdate(...);
 extern void GXSetArray(...);
 extern void GXSetBlendMode(...);
@@ -48,7 +48,7 @@ extern void GXSetCurrentMtx(...);
 extern void GXSetNumChans(...);
 extern void GXSetVtxAttrFmtv(...);
 extern void GXSetVtxDescv(...);
-extern void GXSetZCompLoc(...);
+extern void GXSetZCompLoc(int);
 extern void GXSetZMode(...);
 extern void acos(...);
 extern void atan(...);
@@ -2659,85 +2659,38 @@ asm void fn_8006C748(...) {
     blr
 }
 
-asm void fn_8006C944(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lbz r30, 0xb(r3)
-    lwz r31, 0x0(r3)
-    cmplwi r30, 0x0
-    beq L8006C9CC
-    lis r3, 0x8fff
-    li r0, 0xff
-    addi r4, r3, 0x7fdf
-    li r3, 0x0
-    and r4, r31, r4
-    stw r4, 0x0(r29)
-    lwz r4, 0x0(r29)
-    oris r4, r4, 0x5000
-    ori r4, r4, 0x4000
-    stw r4, 0x0(r29)
-    stb r0, 0xb(r29)
-    bl GXSetZCompLoc
-    li r3, 0x6
-    li r4, 0x80
-    li r5, 0x1
-    li r6, 0x0
-    li r7, 0x0
-    bl GXSetAlphaCompare
-    mr r3, r29
-    li r4, 0x1
-    bl fn_8006C2A4
-    stb r30, 0xb(r29)
-    stw r31, 0x0(r29)
-    L8006C9CC:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8006C944(void* arg0) {
+    unsigned int flags;
+    unsigned char old;
+
+    old = *(unsigned char*)((char*)arg0 + 0xb);
+    flags = *(unsigned int*)arg0;
+    if (old == 0) {
+        return;
+    }
+    *(unsigned int*)arg0 &= 0x8fff7fdf;
+    *(unsigned int*)arg0 |= 0x50004000;
+    *(unsigned char*)((char*)arg0 + 0xb) = 0xff;
+    GXSetZCompLoc(0);
+    GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+    ((void (*)(void*, int))fn_8006C2A4)(arg0, 1);
+    *(unsigned char*)((char*)arg0 + 0xb) = old;
+    *(unsigned int*)arg0 = flags;
 }
 
-asm void fn_8006C9E8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lbz r30, 0xb(r3)
-    lwz r31, 0x0(r3)
-    cmplwi r30, 0x0
-    beq L8006CA4C
-    lis r4, 0x8fff
-    li r0, 0xff
-    addi r5, r4, 0x7fdf
-    li r4, 0x0
-    and r5, r31, r5
-    stw r5, 0x0(r29)
-    lwz r5, 0x0(r29)
-    oris r5, r5, 0x5000
-    ori r5, r5, 0x6000
-    stw r5, 0x0(r29)
-    stb r0, 0xb(r29)
-    bl fn_8006C2A4
-    stb r30, 0xb(r29)
-    stw r31, 0x0(r29)
-    L8006CA4C:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8006C9E8(void* arg0) {
+    unsigned int flags;
+    unsigned char old;
+
+    old = *(unsigned char*)((char*)arg0 + 0xb);
+    flags = *(unsigned int*)arg0;
+    if (old == 0) {
+        return;
+    }
+    *(unsigned int*)arg0 &= 0x8fff7fdf;
+    *(unsigned int*)arg0 |= 0x50006000;
+    *(unsigned char*)((char*)arg0 + 0xb) = 0xff;
+    ((void (*)(void*, int))fn_8006C2A4)(arg0, 0);
+    *(unsigned char*)((char*)arg0 + 0xb) = old;
+    *(unsigned int*)arg0 = flags;
 }

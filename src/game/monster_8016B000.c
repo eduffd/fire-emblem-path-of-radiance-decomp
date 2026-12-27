@@ -16,7 +16,7 @@ extern void MeasureTextWidth(...);
 extern void fn_801533F8(...);
 extern void fn_80176888(...);
 extern void GetPaletteColor(...);
-extern void fn_801C13F0(...);
+extern int fn_801C13F0(void);
 extern unsigned char lbl_80277BC0[];
 extern unsigned char lbl_80293D8C[];
 extern unsigned char BMapState[];
@@ -26,35 +26,17 @@ extern float lbl_8036A9DC;
 extern float lbl_8036A9E0;
 extern double lbl_8036A9B8;
 
-asm void fn_8016B000(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapState@l
-    lbz r0, 0x55(r3)
-    cmplwi r0, 0x0
-    beq L6B030
-    li r3, 0x3
-    b L6B04C
-    L6B030:
-    bl fn_801C13F0
-    clrlwi. r0, r3, 24
-    stb r3, 0x4(r31)
-    li r0, 0x2
-    beq L6B048
-    li r0, 0x0
-    L6B048:
-    clrlwi r3, r0, 24
-    L6B04C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_8016B000(void *self) {
+    int result;
+    unsigned char v;
+    if (BMapState[0x55] != 0)
+        return 3;
+    v = fn_801C13F0();
+    *(unsigned char *)((char *)self + 4) = v;
+    result = 2;
+    if (v != 0)
+        result = 0;
+    return result;
 }
 
 asm void fn_8016B060(...) {
