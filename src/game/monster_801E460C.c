@@ -22,7 +22,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
@@ -36,7 +36,7 @@ extern void fn_80056A04(...);
 extern void fn_80056AE0(...);
 extern void fn_80056B0C(...);
 extern void fn_80057020(...);
-extern void fn_80057860(...);
+extern void fn_80057860(void *, int);
 extern void fn_80057898(...);
 extern void fn_8006D8E8(...);
 extern void GXInitTexObjFromEntry(...);
@@ -55,7 +55,7 @@ extern void fn_8016758C(...);
 extern void fn_801E4900(...);
 extern void fn_801E4A60(...);
 extern void fn_801E4C48(...);
-extern void fn_801E4CF8(...);
+extern void fn_801E4CF8(void *);
 extern void fn_801E4D54(...);
 extern void fn_801E4E8C(...);
 extern void fn_801E4FB8(...);
@@ -653,36 +653,20 @@ L801E4CC0:
     blr
 }
 
-asm void fn_801E4CF8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, 0x30(r3)
-    extsb r0, r0
-    cmpwi r0, 0x1
-    beq L801E4D38
-    bge L801E4D24
-    cmpwi r0, 0x0
-    bge L801E4D30
-    b L801E4D44
-L801E4D24:
-    cmpwi r0, 0x3
-    bge L801E4D44
-    b L801E4D40
-L801E4D30:
-    bl fn_801E4FB8
-    b L801E4D44
-L801E4D38:
-    bl fn_801E4E8C
-    b L801E4D44
-L801E4D40:
-    bl fn_801E4D54
-L801E4D44:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E4CF8(void *arg0) {
+    signed char v = *(signed char *)((char *)arg0 + 0x30);
+
+    switch (v) {
+    case 0:
+        ((void (*)(void *))fn_801E4FB8)(arg0);
+        break;
+    case 1:
+        ((void (*)(void *))fn_801E4E8C)(arg0);
+        break;
+    case 2:
+        ((void (*)(void *))fn_801E4D54)(arg0);
+        break;
+    }
 }
 
 asm void fn_801E4D54(...) {
@@ -5848,48 +5832,25 @@ L801E97BC:
     blr
 }
 
-asm void fn_801E97D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lha r4, 0x36(r3)
-    lha r0, 0x38(r3)
-    cmpw r4, r0
-    bne L801E9800
-    bl ProcClearCallback
-    b L801E9850
-L801E9800:
-    extsh r3, r4
-    extsh r0, r0
-    cmpw r3, r0
-    bge L801E9820
-    lha r0, 0x3a(r31)
-    add r0, r0, r4
-    sth r0, 0x36(r31)
-    b L801E982C
-L801E9820:
-    lha r0, 0x3a(r31)
-    subf r0, r0, r4
-    sth r0, 0x36(r31)
-L801E982C:
-    lha r4, 0x36(r31)
-    lwz r3, 0x5c(r31)
-    bl fn_80057860
-    lha r3, 0x36(r31)
-    lha r0, 0x38(r31)
-    cmpw r3, r0
-    bne L801E9850
-    mr r3, r31
-    bl ProcClearCallback
-L801E9850:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801E97D4(void *arg0) {
+    int cur = (short)*(short *)((char *)arg0 + 0x36);
+    int target = (short)*(short *)((char *)arg0 + 0x38);
+    short updated;
+
+    if (cur == target) {
+        ProcClearCallback(arg0);
+    } else {
+        if ((short)cur < (short)target)
+            *(short *)((char *)arg0 + 0x36) =
+                *(short *)((char *)arg0 + 0x3a) + cur;
+        else
+            *(short *)((char *)arg0 + 0x36) =
+                cur - *(short *)((char *)arg0 + 0x3a);
+        updated = (short)*(short *)((char *)arg0 + 0x36);
+        fn_80057860(*(void **)((char *)arg0 + 0x5c), updated);
+        if (*(short *)((char *)arg0 + 0x36) == *(short *)((char *)arg0 + 0x38))
+            ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_801E9864(...) {

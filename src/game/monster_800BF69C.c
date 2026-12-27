@@ -1,8 +1,8 @@
 
 extern void* FindProcInstanceByName(void*);
 extern void fn_8000BD98(void*);
-extern void DestroyProcInstances(...);
-extern void ProcJumpToLabel(...);
+extern void DestroyProcInstances(void*);
+extern void ProcJumpToLabel(void*, int);
 extern void* FindProcInstance(void*);
 extern void ProcClearCallback(...);
 extern void DestroyProcInstance(void*);
@@ -13,10 +13,10 @@ extern void* fn_80013B60(void*);
 extern void fn_800142D4(void*);
 extern void fn_8001520C(...);
 extern void BuildPhaseForceMask(...);
-extern void fn_80018AE4(...);
+extern void fn_80018AE4(void);
 extern void fn_80018AF4(void);
 extern unsigned int fn_80019E8C(void *);
-extern void fn_8002846C(...);
+extern void fn_8002846C(void*);
 extern void fn_80089650(int, int);
 extern void fn_8008A290(int, int);
 extern void fn_800A8704(...);
@@ -33,7 +33,7 @@ extern void* fn_800C273C(void*, unsigned short);
 extern void HasSkill(...);
 extern void fn_8011D908(...);
 extern void* fn_801270A4(void);
-extern void fn_80127AC4(...);
+extern void fn_80127AC4(void);
 extern char* fn_801A46BC(char *);
 
 extern unsigned char lbl_8026FC78[];
@@ -675,69 +675,31 @@ int fn_800BFECC(void *arg0) {
     return *(unsigned int *)(p + 0x188) == a;
 }
 
-asm void fn_800BFF30(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    li r3, 0x0
-    bl fn_80013B60
-    lis r4, BMapState@ha
-    mr r31, r3
-    addi r4, r4, BMapState@l
-    addi r30, r4, 0xb4
-    b LBffac
-    LBff68:
-    lbz r0, 0xc(r31)
-    cmpwi r0, 0x2
-    bne LBffa0
-    lha r0, 0x14(r31)
-    mr r3, r31
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    mr r4, r3
-    mr r3, r30
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LBffa0
-    li r0, 0x1
-    b LBffb8
-    LBffa0:
-    mr r3, r31
-    bl fn_80013B60
-    mr r31, r3
-    LBffac:
-    cmplwi r31, 0x0
-    bne LBff68
-    li r0, 0x0
-    LBffb8:
-    clrlwi. r0, r0, 24
-    bne LBffc8
-    li r3, 0x0
-    b LBfff0
-    LBffc8:
-    lis r3, lbl_8028D544@ha
-    mr r4, r29
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0x2
-    lis r4, fn_800C0190@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800C0190@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LBfff0:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BFF30(void* arg0) {
+    void* p;
+    unsigned char* s;
+    short v;
+    void* c;
+    unsigned char found;
+    p = fn_80013B60(0);
+    s = BMapState + 0xb4;
+    while (p != 0) {
+        if (*((signed char*)p + 0xc) == 2) {
+            v = *((short*)((char*)p + 0x14));
+            if ((unsigned char)fn_800BDD08(s, fn_800C273C(p, (unsigned short)v))) {
+                found = 1;
+                goto done;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+done:
+    if (!found) { return 0; }
+    c = CreateProcChild(lbl_8028D544, arg0);
+    *((int*)((char*)c + 0x34)) = 2;
+    *((int*)((char*)c + 0x38)) = (int)fn_800C0190;
+    return 1;
 }
 
 asm void fn_800C000C(...) {
@@ -1150,60 +1112,29 @@ void* GetEventProcInstance(void) {
     return p;
 }
 
-asm void fn_800C068C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    stw r31, 0xc(r1)
-    bl fn_8002846C
-    bl fn_80127AC4
-    lwz r4, lbl_80367110(r0)
-    li r0, -0x891
-    lis r3, lbl_80284E78@ha
-    and r0, r4, r0
-    stw r0, lbl_80367110(r0)
-    addi r3, r3, lbl_80284E78@l
-    bl FindProcInstance
-    lwz r0, lbl_80367848(r0)
-    mr r31, r3
-    cmplwi r0, 0x0
-    beq LC06e0
-    stw r0, 0x4(r31)
-    b LC06ec
-    LC06e0:
-    lis r3, lbl_80284E78@ha
-    addi r3, r3, lbl_80284E78@l
-    bl DestroyProcInstances
-    LC06ec:
-    lwz r0, lbl_8036784C(r0)
-    cmplwi r0, 0x0
-    beq LC0710
-    lis r3, lbl_80284AC8@ha
-    mr r4, r31
-    addi r3, r3, lbl_80284AC8@l
-    bl CreateProcChild
-    lwz r0, lbl_8036784C(r0)
-    stw r0, 0x4(r3)
-    LC0710:
-    lis r3, lbl_80320040@ha
-    addi r3, r3, lbl_80320040@l
-    bl fn_800142D4
-    bl fn_801270A4
-    lis r5, lbl_8028D4F8@ha
-    mr r4, r3
-    addi r3, r5, lbl_8028D4F8@l
-    bl CreateProcChild
-    li r4, 0x0
-    bl ProcJumpToLabel
-    bl fn_80018AE4
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C068C(void) {
+    void *pb;
+    void *c;
+    void *q;
+    void *r;
+    fn_8002846C(BMapMenuState);
+    fn_80127AC4();
+    lbl_80367110 &= ~0x890;
+    pb = FindProcInstance(lbl_80284E78);
+    if ((unsigned int)lbl_80367848 != 0) {
+        *(int*)((char*)pb + 4) = lbl_80367848;
+    } else {
+        DestroyProcInstances(lbl_80284E78);
+    }
+    if ((unsigned int)lbl_8036784C != 0) {
+        c = CreateProcChild(lbl_80284AC8, pb);
+        *(int*)((char*)c + 4) = lbl_8036784C;
+    }
+    fn_800142D4(lbl_80320040);
+    q = fn_801270A4();
+    r = CreateProcChild(lbl_8028D4F8, q);
+    ProcJumpToLabel(r, 0);
+    fn_80018AE4();
 }
 
 void fn_800C0750(void) {

@@ -24,17 +24,17 @@ extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80013D4C(...);
-extern void fn_80013E24(...);
+extern void fn_80013E24(void *);
 extern void fn_80019F04(...);
 extern void fn_8003F670(...);
-extern void fn_8003FCCC(...);
+extern void *fn_8003FCCC(void *);
 extern void fn_80050E80(...);
-extern void fn_80050F64(...);
-extern void fn_80059208(...);
+extern void fn_80050F64(void);
+extern int fn_80059208(void *, void *);
 extern void fn_8005BCAC(...);
 extern int fn_8005C6A0(void *);
 extern void fn_8005C7C8(...);
-extern void fn_8005C84C(...);
+extern void fn_8005C84C(void *);
 extern void fn_8006EDA0(void *);
 extern void GetEntryByIndex(...);
 extern void fn_8006EEFC(...);
@@ -44,19 +44,19 @@ extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void fn_800C08AC(char *, void *);
 extern void HeapFree(void *);
-extern void fn_800C469C(...);
+extern void fn_800C469C(unsigned char *);
 extern void fn_800C4B8C(...);
-extern void fn_800C50FC(...);
-extern void fn_800C52C8(...);
+extern void fn_800C50FC(unsigned char *, unsigned int);
+extern unsigned int fn_800C52C8(void);
 extern void fn_80147188(...);
 extern void StartSoundEffect(...);
 extern void fn_8014BC10(...);
 extern void fn_8014BEE0(...);
 extern void fn_8014C078(...);
 extern void fn_8015A2D8(...);
-extern void fn_80161FB8(...);
+extern int fn_80161FB8(void);
 extern void fn_80162018(...);
-extern void fn_80162054(...);
+extern void fn_80162054(void);
 extern void fn_8016614C(...);
 extern void GetPaletteColor(...);
 extern void fn_801F676C(...);
@@ -802,36 +802,15 @@ asm void fn_801F690C(...) {
     blr
 }
 
-asm void fn_801F7194(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80280D38@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80280D38@l
-    addi r3, r3, 0x173
-    bl fn_8005C6A0
-    rlwinm. r0, r3, 0, 18, 18
-    beq LF71ec
-    bl fn_80161FB8
-    cmpwi r3, 0x0
-    beq LF71ec
-    bl fn_80162054
-    lis r3, fn_801F676C@ha
-    mr r4, r31
-    addi r3, r3, fn_801F676C@l
-    bl fn_80059208
-    stw r3, 0x34(r31)
-    mr r3, r31
-    bl ProcClearCallback
-    LF71ec:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F7194(void *arg0) {
+    if (fn_8005C6A0(lbl_80280D38 + 0x173) & 0x2000) {
+        if (fn_80161FB8() != 0) {
+            fn_80162054();
+            *(int *)((char *)arg0 + 0x34) =
+                fn_80059208((void *)fn_801F676C, arg0);
+            ProcClearCallback(arg0);
+        }
+    }
 }
 
 asm void fn_801F7200(...) {
@@ -2315,49 +2294,14 @@ void fn_801F8850(void *arg0) {
     fn_800C08AC((char *)lbl_80281028 + 0x20e, arg0);
 }
 
-asm void fn_801F8880(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_80281028@ha
-    lis r4, 0x18
-    addi r3, r3, lbl_80281028@l
-    stw r0, 0x14(r1)
-    addi r3, r3, 0x215
-    bl fn_800C50FC
-    bl fn_800C52C8
-    lis r4, lbl_80281028@ha
-    addi r5, r4, lbl_80281028@l
-    mr r4, r3
-    addi r3, r5, 0x220
-    bl fn_800C50FC
-    lis r3, lbl_80281028@ha
-    addi r3, r3, lbl_80281028@l
-    addi r3, r3, 0x215
-    bl fn_800C469C
-    lis r3, lbl_80281028@ha
-    addi r3, r3, lbl_80281028@l
-    addi r3, r3, 0x22c
-    bl fn_80013E24
-    lis r3, lbl_8029B41C@ha
-    addi r3, r3, lbl_8029B41C@l
-    lwz r3, 0x4(r3)
-    bl fn_8003FCCC
-    lis r4, lbl_80281028@ha
-    stw r3, lbl_80368408(r0)
-    addi r3, r4, lbl_80281028@l
-    addi r3, r3, 0x23f
-    bl fn_8003FCCC
-    lis r4, lbl_80281028@ha
-    stw r3, lbl_8036840C(r0)
-    addi r3, r4, lbl_80281028@l
-    addi r3, r3, 0x1fe
-    bl fn_8005C84C
-    bl fn_80050F64
-    li r0, 0x0
-    stb r0, lbl_80367708(r0)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F8880(void) {
+    fn_800C50FC(lbl_80281028 + 0x215, 0x180000);
+    fn_800C50FC(lbl_80281028 + 0x220, fn_800C52C8());
+    fn_800C469C((unsigned char *)((char *)lbl_80281028 + 0x215));
+    fn_80013E24(lbl_80281028 + 0x22c);
+    lbl_80368408 = (int)fn_8003FCCC(*(void **)(lbl_8029B41C + 4));
+    lbl_8036840C = (int)fn_8003FCCC(lbl_80281028 + 0x23f);
+    fn_8005C84C(lbl_80281028 + 0x1fe);
+    fn_80050F64();
+    lbl_80367708 = 0;
 }

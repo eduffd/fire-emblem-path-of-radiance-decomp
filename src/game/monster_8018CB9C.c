@@ -7,16 +7,16 @@ extern void FindNamedData(...);
 extern void *fn_80018ADC(void);
 extern void fn_80022DAC(...);
 extern void SetActiveMapGrid(...);
-extern void fn_8002C47C(...);
+extern void fn_8002C47C(void*, int);
 extern void fn_8002C6F4(...);
 extern void fn_8002F658(...);
 extern void fn_8002F6E8(...);
-extern void fn_8002F728(...);
+extern void fn_8002F728(unsigned char*);
 extern void fn_8002F740(...);
 extern void GetItemSlotByIndex(...);
 extern void fn_8003DAC4(...);
 extern void fn_8003DC80(...);
-extern void fn_80050BA8(...);
+extern void fn_80050BA8(void*, int, int);
 extern void LinearInterpolate(...);
 extern void fn_8005A028(...);
 extern void fn_800673E4(void *, void *);
@@ -29,6 +29,7 @@ extern void sin(...);
 extern void strcmp(...);
 
 typedef struct { float x; float y; float z; } Vec3f_8018D218;
+struct Obj_8018D7A4 { void* f0; void* f4; void* f8; };
 extern Vec3f_8018D218 lbl_802797C0;
 extern unsigned char lbl_802797CC[];
 extern unsigned char lbl_802798D0[];
@@ -54,50 +55,17 @@ extern float lbl_8036AD80;
 extern float lbl_8036AD84;
 extern double lbl_8036AD88;
 
-asm void fn_8018CB9C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    li r3, 0x0
-    bl fn_80067440
-    mr r31, r3
-    li r3, 0x1
-    bl fn_80067440
-    mr r4, r31
-    bl fn_800673E4
-    li r3, 0x2
-    bl fn_80067440
-    mr r31, r3
-    li r3, 0x3
-    bl fn_80067440
-    mr r4, r31
-    bl fn_800673E4
-    mr r30, r29
-    li r31, 0x0
-    b L8cc14
-    L8cbfc:
-    lwz r3, 0x48(r30)
-    li r4, 0x0
-    li r5, 0x0
-    bl fn_80050BA8
-    addi r30, r30, 0x4
-    addi r31, r31, 0x1
-    L8cc14:
-    lwz r0, 0x44(r29)
-    cmpw r31, r0
-    blt L8cbfc
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8018CB9C(void *arg0) {
+    int i;
+    void *p;
+
+    fn_800673E4(fn_80067440(1), fn_80067440(0));
+    fn_800673E4(fn_80067440(3), fn_80067440(2));
+    p = arg0;
+    for (i = 0; i < *(int *)((char *)arg0 + 0x44); i++) {
+        fn_80050BA8(*(void **)((char *)p + 0x48), 0, 0);
+        p = (char *)p + 4;
+    }
 }
 
 void fn_8018CC3C(void *arg0) {
@@ -835,30 +803,14 @@ asm void fn_8018D4CC(...) {
     blr
 }
 
-asm void fn_8018D7A4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r6, lbl_80296078@ha
-    lis r5, lbl_80284E20@ha
-    stw r0, 0x24(r1)
-    addi r0, r5, lbl_80284E20@l
-    lis r5, lbl_802EF4E0@ha
-    addi r6, r6, lbl_80296078@l
-    stw r0, 0x8(r1)
-    addi r0, r5, lbl_802EF4E0@l
-    stw r3, 0xc(r1)
-    mr r3, r0
-    stw r6, 0x8(r1)
-    stw r4, 0x10(r1)
-    bl fn_8002F728
-    addi r3, r1, 0x8
-    li r4, 0x0
-    bl fn_8002C47C
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8018D7A4(void *arg0, void *arg1) {
+    struct Obj_8018D7A4 obj;
+    obj.f0 = lbl_80284E20;
+    obj.f4 = arg0;
+    obj.f0 = lbl_80296078;
+    obj.f8 = arg1;
+    fn_8002F728(lbl_802EF4E0);
+    fn_8002C47C(&obj, 0);
 }
 
 asm void fn_8018D7FC(...) {

@@ -39,11 +39,11 @@ extern void fn_8008AB7C(...);
 extern void fn_8008B464(...);
 extern void fn_8008BA80(...);
 extern void fn_8008BF68(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void* arg0);
 extern void fn_8010586C(...);
 extern int fn_80105A5C(void *);
-extern void HasSkill(...);
-extern void fn_80105C5C(...);
+extern int HasSkill(void* arg0, int arg1);
+extern void* fn_80105C5C(void* arg0, unsigned char arg1);
 extern void fn_80105CEC(void *, unsigned char);
 extern void fn_80105D4C(void *, unsigned char);
 extern void fn_8013F748(...);
@@ -1886,37 +1886,22 @@ int fn_8017C3C8(void *arg0) {
     return a - b;
 }
 
-asm void fn_8017C40C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L8017C460
-    lis r3, lbl_80295404@ha
-    addi r0, r3, lbl_80295404@l
-    stw r0, 0x0(r31)
-    beq L8017C450
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L8017C450
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-    L8017C450:
-    extsh. r0, r4
-    ble L8017C460
-    mr r3, r31
-    bl OperatorDelete
-    L8017C460:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_8017C40C(void* obj, short flag) {
+    void* p;
+    p = obj;
+    if (p != 0) {
+        *(void**)p = lbl_80295404;
+        if (p != 0) {
+            *(void**)p = lbl_80292230;
+            if (p != 0) {
+                *(void**)p = lbl_8028FDB0;
+            }
+        }
+        if (flag > 0) {
+            OperatorDelete(p);
+        }
+    }
+    return p;
 }
 
 void fn_8017C478(void *arg0) {

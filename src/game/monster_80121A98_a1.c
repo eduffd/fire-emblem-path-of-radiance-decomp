@@ -48,31 +48,21 @@ extern float lbl_8036A2B4;
 extern float lbl_8036A2B8;
 extern float lbl_8036A2BC;
 
-asm void fn_80122114(...) {
-    nofralloc
-    lwz r0, lbl_80367110(r0)
-    rlwinm. r0, r0, 0, 20, 20
-    bnelr
-    li r6, 0x0
-    stb r6, 0x400c(r3)
-    lwz r7, 0x4004(r3)
-    cmpwi r7, 0x3e
-    bgtlr
-    lwz r5, 0x4000(r3)
-    addi r0, r5, 0x100
-    clrlslwi r0, r0, 24, 6
-    add r0, r0, r7
-    stbx r4, r3, r0
-    lwz r4, 0x4004(r3)
-    addi r0, r4, 0x1
-    stw r0, 0x4004(r3)
-    lwz r4, 0x4000(r3)
-    lwz r0, 0x4004(r3)
-    addi r4, r4, 0x100
-    clrlslwi r4, r4, 24, 6
-    add r0, r4, r0
-    stbx r6, r3, r0
-    blr
+void fn_80122114(void *arg0, unsigned char arg1) {
+    unsigned char *p;
+    int count;
+    p = (unsigned char *)arg0;
+    if (lbl_80367110 & 0x800) {
+        return;
+    }
+    *(unsigned char *)(p + 0x400c) = 0;
+    count = *(int *)(p + 0x4004);
+    if (count > 0x3e) {
+        return;
+    }
+    p[((unsigned char)(*(int *)(p + 0x4000) + 0x100) << 6) + count] = arg1;
+    *(int *)(p + 0x4004) = *(int *)(p + 0x4004) + 1;
+    p[((unsigned char)(*(int *)(p + 0x4000) + 0x100) << 6) + *(int *)(p + 0x4004)] = 0;
 }
 
 asm void fn_80122170(...) {

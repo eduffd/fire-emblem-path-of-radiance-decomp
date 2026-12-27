@@ -14,13 +14,13 @@ extern void fn_800271C8(...);
 extern void GetItemSlotByIndex(...);
 extern void fn_80037C20(...);
 extern void fn_80037D54(...);
-extern void fn_80037E00(...);
+extern int fn_80037E00(void *);
 extern void fn_800381EC(...);
 extern void CalculateMaxHp(...);
 extern void fn_80050C90(...);
 extern void fn_80091F70(...);
 extern void fn_800939FC(...);
-extern void fn_800951D0(...);
+extern void fn_800951D0(void *, int);
 extern void fn_800C3C1C(...);
 extern void fn_800C3D48(...);
 extern void HeapAlloc(...);
@@ -28,7 +28,7 @@ extern void HasSkill(...);
 extern void fn_80109020(...);
 extern void fn_80109180(...);
 extern void fn_801378E8(...);
-extern void fn_80138808(...);
+extern void fn_80138808(void *, void *);
 extern void fn_8013893C(...);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
@@ -70,7 +70,7 @@ extern void fn_80175924(...);
 extern void fn_80179800(...);
 extern void fn_80179DEC(...);
 extern void fn_80179F8C(...);
-extern void fn_80184C7C(...);
+extern void fn_80184C7C(void *, int, int, int);
 extern void GetPaletteColor(...);
 extern void fn_801EAA88(...);
 
@@ -615,79 +615,35 @@ asm void fn_8017073C(...) {
     blr
 }
 
-asm void fn_80170794(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    stw r0, 0x14(r1)
-    li r0, 0x1
-    stw r31, 0xc(r1)
-    lwz r31, 0x4c(r3)
-    stb r0, 0x48(r31)
-    mr r3, r31
-    bl fn_80164E78
-    sth r3, 0x4c(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80170794(void *arg0) {
+    void *p = *(void **)((char *)arg0 + 0x4c);
+
+    *(unsigned char *)((char *)p + 0x48) = 1;
+    *(short *)((char *)p + 0x4c) = ((short (*)(void *, int))fn_80164E78)(p, 0);
 }
 
-asm void fn_801707D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_80037E00
-    extsb. r0, r3
-    bge L70814
-    lis r3, BMapMenuState@ha
-    li r4, -0x1
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_800951D0
-    L70814:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L70838
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L70838:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L70854
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L70854
-    bl fn_80138808
-    L70854:
-    lwz r3, 0x54(r31)
-    li r5, 0x0
-    li r0, 0x3
-    li r4, 0x0
-    stb r5, 0x4c(r3)
-    lwz r31, 0x4c(r31)
-    stw r0, 0x60(r31)
-    mr r3, r31
-    stb r5, 0x4b(r31)
-    bl fn_80164E78
-    sth r3, 0x4c(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801707D4(void *arg0) {
+    void *p;
+    void *q;
+
+    if ((signed char)fn_80037E00(*(void **)BMapMenuState) < 0)
+        fn_800951D0(*(void **)BMapMenuState, -1);
+    p = *(void **)BMapMenuState;
+    if (p != 0)
+        fn_80184C7C(p, 0, 4, 0);
+    p = *(void **)((char *)arg0 + 0x44);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x3c);
+        if (q != 0)
+            fn_80138808(p, q);
+    }
+    p = *(void **)((char *)arg0 + 0x54);
+    *(unsigned char *)((char *)p + 0x4c) = 0;
+    p = *(void **)((char *)arg0 + 0x4c);
+    *(int *)((char *)p + 0x60) = 3;
+    *(unsigned char *)((char *)p + 0x4b) = 0;
+    *(short *)((char *)p + 0x4c) =
+        ((short (*)(void *, int))fn_80164E78)(p, 0);
 }
 
 asm void fn_80170894(...) {

@@ -3,11 +3,11 @@ extern void fn_800138F4(...);
 extern void fn_80013A90(...);
 extern void fn_8002297C(...);
 extern void OperatorDelete(...);
-extern void fn_80182514(...);
+extern void fn_80182514(void *, void *, void *);
 extern void fn_801E9E30(...);
 extern void fn_801EA018(...);
 extern void fn_801EA248(...);
-extern void fn_801EA514(...);
+extern void fn_801EA514(void *, void *);
 extern void fn_801EA618(...);
 extern void fn_801EA7BC(...);
 extern void fn_801EAA2C(...);
@@ -581,81 +581,54 @@ asm void fn_801EA430(...) {
     blr
 }
 
-asm void fn_801EA514(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplw r3, r4
-    stw r0, 0x14(r1)
-    beq LEa608
-    lwz r7, 0x8(r3)
-    addi r8, r3, 0x4
-    lwz r9, 0x8(r4)
-    addi r10, r4, 0x4
-    b LEa5e0
-    LEa53c:
-    lwz r6, 0x8(r9)
-    lwz r5, 0x8(r7)
-    lbz r0, 0x0(r6)
-    lbz r5, 0x0(r5)
-    extsb r0, r0
-    extsb r6, r5
-    cmpw r0, r6
-    bge LEa5dc
-    lwz r11, 0x4(r9)
-    li r12, 0x1
-    b LEa584
-    LEa568:
-    lwz r5, 0x8(r11)
-    lbz r0, 0x0(r5)
-    extsb r0, r0
-    cmpw r0, r6
-    bge LEa58c
-    lwz r11, 0x4(r11)
-    addi r12, r12, 0x1
-    LEa584:
-    cmplw r11, r10
-    bne LEa568
-    LEa58c:
-    lwz r6, 0x0(r11)
-    lwz r5, 0x0(r9)
-    lwz r0, 0x4(r6)
-    stw r0, 0x4(r5)
-    lwz r0, 0x0(r9)
-    lwz r5, 0x4(r6)
-    stw r0, 0x0(r5)
-    lwz r5, 0x0(r7)
-    stw r9, 0x4(r5)
-    lwz r0, 0x0(r7)
-    stw r0, 0x0(r9)
-    mr r9, r11
-    stw r6, 0x0(r7)
-    stw r7, 0x4(r6)
-    lwz r0, 0x0(r4)
-    subf r0, r12, r0
-    stw r0, 0x0(r4)
-    lwz r0, 0x0(r3)
-    add r0, r0, r12
-    stw r0, 0x0(r3)
-    LEa5dc:
-    lwz r7, 0x4(r7)
-    LEa5e0:
-    cmplw r7, r8
-    beq LEa5f0
-    cmplw r9, r10
-    bne LEa53c
-    LEa5f0:
-    cmplw r9, r10
-    beq LEa608
-    stw r7, 0x8(r1)
-    mr r5, r4
-    addi r4, r1, 0x8
-    bl fn_80182514
-    LEa608:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EA514(void *arg0, void *arg1) {
+    char *p;
+    char *s0;
+    char *q;
+    char *s1;
+    char *tmp;
+    char *after;
+    char *m;
+    int count;
+    char qc;
+    char pc;
+    if (arg0 == arg1) {
+        return;
+    }
+    p = *(char **)((char *)arg0 + 8);
+    s0 = (char *)arg0 + 4;
+    q = *(char **)((char *)arg1 + 8);
+    s1 = (char *)arg1 + 4;
+    while (p != s0 && q != s1) {
+        qc = (char)*(char *)(*(char **)(q + 8));
+        pc = (char)*(char *)(*(char **)(p + 8));
+        if (qc < pc) {
+            tmp = *(char **)(q + 4);
+            count = 1;
+            while (tmp != s1) {
+                if ((signed char)*(char *)(*(char **)(tmp + 8)) >= (signed char)*(char *)(*(char **)(p + 8))) {
+                    break;
+                }
+                tmp = *(char **)(tmp + 4);
+                count = count + 1;
+            }
+            after = *(char **)tmp;
+            *(char **)(*(char **)q + 4) = *(char **)(after + 4);
+            *(char **)(*(char **)(after + 4)) = *(char **)q;
+            *(char **)(*(char **)p + 4) = q;
+            *(char **)q = *(char **)p;
+            q = tmp;
+            *(char **)p = after;
+            *(char **)(after + 4) = p;
+            *(int *)arg1 = *(int *)arg1 - count;
+            *(int *)arg0 = *(int *)arg0 + count;
+        }
+        p = *(char **)(p + 4);
+    }
+    if (q != s1) {
+        m = p;
+        fn_80182514(arg0, &m, arg1);
+    }
 }
 
 asm void fn_801EA618(...) {
