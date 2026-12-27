@@ -1,3 +1,9 @@
+typedef struct {
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+    unsigned char a;
+} GXColor;
 
 extern void FindProcInstance(...);
 extern void CreateProcInstance(...);
@@ -13,9 +19,9 @@ extern void fn_8003BE50(...);
 extern void *GetBMap(void);
 extern void fn_80040DA4(void *);
 extern void fn_8004496C(...);
-extern void fn_80045B9C(...);
-extern void fn_80045C68(...);
-extern void fn_80048A3C(...);
+extern void fn_80045B9C(void *);
+extern void fn_80045C68(void *);
+extern void fn_80048A3C(unsigned char, unsigned char, unsigned char, void *);
 extern void fn_80048A70(void);
 extern void fn_8004E9D8(...);
 extern void fn_80050C90(...);
@@ -35,12 +41,12 @@ extern unsigned char MapGrid[];
 extern unsigned char BMapState[];
 extern unsigned char lbl_80330E90[];
 extern char lbl_8036728A;
-extern char lbl_80367298;
-extern char lbl_8036729C;
+extern GXColor lbl_80367298;
+extern GXColor lbl_8036729C;
 extern int lbl_80367110;
-extern int lbl_8036AF64;
-extern int lbl_8036AF68;
-extern int lbl_8036AF6C;
+extern GXColor lbl_8036AF64;
+extern GXColor lbl_8036AF68;
+extern GXColor lbl_8036AF6C;
 extern float lbl_8036AF80;
 extern float lbl_8036AF88;
 extern double lbl_8036AF78;
@@ -294,66 +300,38 @@ asm void fn_801A0060(...) {
     blr
 }
 
-asm void fn_801A0100(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    la r6, lbl_80367298
-    stw r0, 0x14(r1)
-    lwz r0, lbl_8036AF6C(r0)
-    stw r0, 0xc(r1)
-    stb r3, 0xc(r1)
-    stb r4, 0xd(r1)
-    stb r5, 0xe(r1)
-    lwz r0, 0xc(r1)
-    stw r0, 0x8(r1)
-    lbz r5, 0x8(r1)
-    lbz r4, 0x9(r1)
-    lbz r3, 0xa(r1)
-    lbz r0, 0xb(r1)
-    stb r5, lbl_80367298(r0)
-    stb r4, 0x1(r6)
-    stb r3, 0x2(r6)
-    stb r0, 0x3(r6)
-    bl GetBMap
-    bl fn_80045C68
-    bl fn_80013864
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A0100(unsigned char a0, unsigned char a1, unsigned char a2) {
+    GXColor color;
+    GXColor color2;
+    color = lbl_8036AF6C;
+    color.r = a0;
+    color.g = a1;
+    color.b = a2;
+    color2 = color;
+    lbl_80367298.r = color2.r;
+    lbl_80367298.g = color2.g;
+    lbl_80367298.b = color2.b;
+    lbl_80367298.a = color2.a;
+    fn_80045C68(GetBMap());
+    fn_80013864();
+    return 1;
 }
 
-asm void fn_801A016C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    la r6, lbl_8036729C
-    stw r0, 0x14(r1)
-    lwz r0, lbl_8036AF68(r0)
-    stw r0, 0xc(r1)
-    stb r3, 0xc(r1)
-    stb r4, 0xd(r1)
-    stb r5, 0xe(r1)
-    lwz r0, 0xc(r1)
-    stw r0, 0x8(r1)
-    lbz r5, 0x8(r1)
-    lbz r4, 0x9(r1)
-    lbz r3, 0xa(r1)
-    lbz r0, 0xb(r1)
-    stb r5, lbl_8036729C(r0)
-    stb r4, 0x1(r6)
-    stb r3, 0x2(r6)
-    stb r0, 0x3(r6)
-    bl GetBMap
-    bl fn_80045C68
-    bl fn_80013864
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A016C(unsigned char a0, unsigned char a1, unsigned char a2) {
+    GXColor color;
+    GXColor color2;
+    color = lbl_8036AF68;
+    color.r = a0;
+    color.g = a1;
+    color.b = a2;
+    color2 = color;
+    lbl_8036729C.r = color2.r;
+    lbl_8036729C.g = color2.g;
+    lbl_8036729C.b = color2.b;
+    lbl_8036729C.a = color2.a;
+    fn_80045C68(GetBMap());
+    fn_80013864();
+    return 1;
 }
 
 int fn_801A01D8(unsigned char arg0) {
@@ -363,28 +341,18 @@ int fn_801A01D8(unsigned char arg0) {
     return 1;
 }
 
-asm void fn_801A0208(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, lbl_8036AF64(r0)
-    stw r0, 0x8(r1)
-    stb r6, 0x8(r1)
-    addi r6, r1, 0xc
-    stb r7, 0x9(r1)
-    stb r8, 0xa(r1)
-    lwz r0, 0x8(r1)
-    stw r0, 0xc(r1)
-    bl fn_80048A3C
-    bl GetBMap
-    bl fn_80045B9C
-    bl fn_80013864
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A0208(unsigned char a0, unsigned char a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5) {
+    GXColor color2;
+    GXColor color;
+    color = lbl_8036AF64;
+    color.r = a3;
+    color.g = a4;
+    color.b = a5;
+    color2 = color;
+    fn_80048A3C(a0, a1, a2, &color2);
+    fn_80045B9C(GetBMap());
+    fn_80013864();
+    return 1;
 }
 
 int fn_801A0258(void) {

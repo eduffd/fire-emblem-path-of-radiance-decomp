@@ -6,7 +6,7 @@ extern void Prim2DSetPosition(...);
 extern void Prim2DIncrementPrimCount(...);
 extern void Prim2DAddPrimitive(...);
 extern void Prim2DSetStateTransform(...);
-extern void fn_80009EB0(...);
+extern void fn_80009EB0(void *, int, unsigned char, int);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
@@ -17,13 +17,13 @@ extern void fn_8000CA64(...);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
 extern void fn_8000CD60(...);
-extern void FindNamedEntry(...);
+extern void *FindNamedEntry(void *);
 extern void BuildMenuItems(...);
 extern void fn_8007A524(...);
 extern void fn_8007B4D8(...);
 extern void fn_8007BD30(...);
-extern void fn_80200270(...);
-extern void fn_802002F0(...);
+extern void fn_80200270(void *);
+extern void *fn_802002F0(void *);
 extern void sprintf(...);
 
 extern unsigned char lbl_8026C640[];
@@ -222,47 +222,16 @@ asm void fn_80079380(...) {
     blr
 }
 
-asm void fn_800793EC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq L7941c
-    b L7942c
-    L7941c:
-    lis r3, lbl_8026C640@ha
-    addi r3, r3, lbl_8026C640@l
-    addi r3, r3, 0xef
-    bl FindNamedEntry
-    L7942c:
-    lhz r31, 0x1a(r3)
-    addis r0, r31, 0x0
-    cmplwi r0, 0xffff
-    bne L79440
-    li r31, 0x0
-    L79440:
-    mr r3, r29
-    bl fn_802002F0
-    mr r4, r31
-    mr r6, r30
-    li r5, 0x0
-    bl fn_80009EB0
-    mr r3, r29
-    bl fn_80200270
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800793EC(void *arg0, int arg1) {
+    unsigned char *entry;
+    int x;
+    entry = (unsigned char *)FindNamedEntry(arg0);
+    entry = entry != 0 ? entry : (unsigned char *)FindNamedEntry((char *)lbl_8026C640 + 0xef);
+    x = *(unsigned short *)(entry + 0x1a);
+    if (x == 0xffff)
+        x = 0;
+    fn_80009EB0(fn_802002F0(arg0), x, 0, arg1);
+    fn_80200270(arg0);
 }
 
 asm void fn_8007947C(...) {

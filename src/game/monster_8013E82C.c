@@ -14,7 +14,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void ResolveMessageText(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void fn_80136F2C(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
@@ -50,95 +50,40 @@ int fn_8013E834(void *p) {
     return *(short *)((char *)p + 0x1e);
 }
 
-asm void fn_8013E83C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L3E880
-    lis r3, lbl_80291F60@ha
-    addi r0, r3, lbl_80291F60@l
-    stw r0, 0x4(r31)
-    beq L3E870
-    lis r3, lbl_802920E0@ha
-    addi r0, r3, lbl_802920E0@l
-    stw r0, 0x4(r31)
-    L3E870:
-    extsh. r0, r4
-    ble L3E880
-    mr r3, r31
-    bl OperatorDelete
-    L3E880:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_8013E83C(void* this, int arg) {
+    if (this != 0) {
+        *(void**)((char*)this + 4) = &lbl_80291F60;
+        if (this != 0) {
+            *(void**)((char*)this + 4) = &lbl_802920E0;
+        }
+        if ((short)arg > 0) OperatorDelete(this);
+    }
+    return this;
 }
 
-asm void fn_8013E898(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L3E8DC
-    lis r3, lbl_80291FF8@ha
-    addi r0, r3, lbl_80291FF8@l
-    stw r0, 0x4(r31)
-    beq L3E8CC
-    lis r3, lbl_802920E0@ha
-    addi r0, r3, lbl_802920E0@l
-    stw r0, 0x4(r31)
-    L3E8CC:
-    extsh. r0, r4
-    ble L3E8DC
-    mr r3, r31
-    bl OperatorDelete
-    L3E8DC:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_8013E898(void* this, int arg) {
+    if (this != 0) {
+        *(void**)((char*)this + 4) = &lbl_80291FF8;
+        if (this != 0) {
+            *(void**)((char*)this + 4) = &lbl_802920E0;
+        }
+        if ((short)arg > 0) OperatorDelete(this);
+    }
+    return this;
 }
 
-asm void fn_8013E8F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L3E948
-    lis r3, lbl_80292178@ha
-    addi r0, r3, lbl_80292178@l
-    stw r0, 0x0(r31)
-    beq L3E938
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L3E938
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-    L3E938:
-    extsh. r0, r4
-    ble L3E948
-    mr r3, r31
-    bl OperatorDelete
-    L3E948:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_8013E8F4(void* this, int arg) {
+    if (this != 0) {
+        *(void**)((char*)this) = &lbl_80292178;
+        if (this != 0) {
+            *(void**)((char*)this) = &lbl_80292230;
+            if (this != 0) {
+                *(void**)((char*)this) = &lbl_8028FDB0;
+            }
+        }
+        if ((short)arg > 0) OperatorDelete(this);
+    }
+    return this;
 }
 
 asm void fn_8013E960(...) {
@@ -586,37 +531,18 @@ asm void fn_8013EF00(...) {
     blr
 }
 
-asm void fn_8013EFCC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L3F020
-    lis r3, lbl_802921E0@ha
-    addi r0, r3, lbl_802921E0@l
-    stw r0, 0x0(r31)
-    beq L3F010
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq L3F010
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-    L3F010:
-    extsh. r0, r4
-    ble L3F020
-    mr r3, r31
-    bl OperatorDelete
-    L3F020:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void* fn_8013EFCC(void* this, int arg) {
+    if (this != 0) {
+        *(void**)((char*)this) = &lbl_802921E0;
+        if (this != 0) {
+            *(void**)((char*)this) = &lbl_80292230;
+            if (this != 0) {
+                *(void**)((char*)this) = &lbl_8028FDB0;
+            }
+        }
+        if ((short)arg > 0) OperatorDelete(this);
+    }
+    return this;
 }
 
 asm void fn_8013F038(...) {

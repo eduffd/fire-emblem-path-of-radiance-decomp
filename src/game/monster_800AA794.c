@@ -6,12 +6,12 @@ extern void fn_8001C4FC(...);
 extern void fn_8001D580(...);
 extern void fn_8001DDBC(...);
 extern void fn_8001EF80(...);
-extern void fn_8002011C(...);
-extern void fn_800213D0(...);
-extern void fn_80022748(...);
-extern void fn_800227F8(...);
-extern void fn_80022DAC(...);
-extern void SetActiveMapGrid(...);
+extern void fn_8002011C(unsigned char *, unsigned char, unsigned char, unsigned char, unsigned char);
+extern void fn_800213D0(unsigned char *, unsigned char, unsigned char, int, int, int);
+extern void fn_80022748(unsigned char *, int);
+extern void fn_800227F8(unsigned char *, int);
+extern void fn_80022DAC(unsigned char *, int, int);
+extern void SetActiveMapGrid(unsigned char *, int);
 extern void fn_800256A0(...);
 extern void GetItemSlot(...);
 extern void GetItemSlotByIndex(...);
@@ -24,7 +24,7 @@ extern void fn_800931E4(...);
 extern void fn_8009339C(...);
 extern void fn_800951D0(...);
 extern void fn_800AA89C(...);
-extern void HasSkill(...);
+extern int HasSkill(void *, int);
 extern void fn_8010FF88(...);
 extern void fn_8018DBD8(...);
 
@@ -75,45 +75,14 @@ asm void fn_800AA794(...) {
     blr
 }
 
-asm void fn_800AA80C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x43
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq LAa888
-    lis r3, MapGrid@ha
-    li r4, 0x5
-    addi r3, r3, MapGrid@l
-    li r5, -0x1
-    bl fn_80022DAC
-    lis r3, MapGrid@ha
-    li r4, 0x8
-    addi r3, r3, MapGrid@l
-    li r5, 0x0
-    bl fn_80022DAC
-    lis r3, MapGrid@ha
-    li r4, 0x6
-    addi r3, r3, MapGrid@l
-    bl SetActiveMapGrid
-    lis r3, MapGrid@ha
-    lbz r4, 0x19e(r31)
-    lbz r5, 0x19f(r31)
-    addi r3, r3, MapGrid@l
-    li r6, 0x1
-    li r7, 0x2
-    bl fn_8002011C
-    LAa888:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AA80C(void *arg0) {
+    if ((unsigned char)HasSkill((char *)arg0 + 0x1bc, 0x43) != 0) {
+        fn_80022DAC(MapGrid, 5, -1);
+        fn_80022DAC(MapGrid, 8, 0);
+        SetActiveMapGrid(MapGrid, 6);
+        fn_8002011C(MapGrid, *(unsigned char *)((char *)arg0 + 0x19e),
+                    *(unsigned char *)((char *)arg0 + 0x19f), 1, 2);
+    }
 }
 
 asm void fn_800AA89C(...) {
@@ -397,38 +366,12 @@ asm void fn_800AAB3C(...) {
     blr
 }
 
-asm void fn_800AAC64(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, MapGrid@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, MapGrid@l
-    li r4, 0x5
-    bl SetActiveMapGrid
-    lis r3, MapGrid@ha
-    lwz r4, 0x18c(r31)
-    addi r3, r3, MapGrid@l
-    bl fn_800227F8
-    lis r3, MapGrid@ha
-    li r4, 0x0
-    addi r3, r3, MapGrid@l
-    bl fn_80022748
-    lis r3, MapGrid@ha
-    lbz r4, 0x19e(r31)
-    lbz r5, 0x19f(r31)
-    addi r3, r3, MapGrid@l
-    li r6, 0x3e8
-    li r7, 0x0
-    li r8, 0x0
-    bl fn_800213D0
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AAC64(void *arg0) {
+    SetActiveMapGrid(MapGrid, 5);
+    fn_800227F8(MapGrid, *(int *)((char *)arg0 + 0x18c));
+    fn_80022748(MapGrid, 0);
+    fn_800213D0(MapGrid, *(unsigned char *)((char *)arg0 + 0x19e),
+                *(unsigned char *)((char *)arg0 + 0x19f), 0x3e8, 0, 0);
 }
 
 asm void fn_800AACDC(...) {

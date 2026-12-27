@@ -10,8 +10,8 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void CreateProcChild(...);
 extern void GetItemSlot(...);
-extern void OperatorDelete(...);
-extern void fn_8013F2A4(...);
+extern void OperatorDelete(void *);
+extern void fn_8013F2A4(void *, int);
 extern void fn_8013F748(...);
 extern void AddWorkValue(...);
 extern void fn_801403F0(...);
@@ -21,7 +21,7 @@ extern void fn_80144D84(...);
 extern void fn_80144E34(...);
 extern void fn_80144EAC(...);
 extern void StartSoundEffect(...);
-extern void fn_8022C1E8(...);
+extern void fn_8022C1E8(void *, void *, int, int);
 extern void fn_8022C518(...);
 extern void memcpy(...);
 extern void memset(...);
@@ -1232,45 +1232,23 @@ asm void fn_8014433C(...) {
     blr
 }
 
-asm void fn_80144584(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L445f4
-    lis r3, lbl_80292358@ha
-    addi r0, r3, lbl_80292358@l
-    stw r0, 0x0(r30)
-    beq L445e4
-    lis r3, lbl_80292488@ha
-    lis r4, fn_80144610@ha
-    addi r0, r3, lbl_80292488@l
-    li r5, 0xc
-    stw r0, 0x0(r30)
-    addi r3, r30, 0x90
-    addi r4, r4, fn_80144610@l
-    li r6, 0xb
-    bl fn_8022C1E8
-    mr r3, r30
-    li r4, 0x0
-    bl fn_8013F2A4
-    L445e4:
-    extsh. r0, r31
-    ble L445f4
-    mr r3, r30
-    bl OperatorDelete
-    L445f4:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct V {
+    void* f0;
+} V;
+
+V* fn_80144584(V* arg0, short arg1) {
+    if (arg0 != 0) {
+        arg0->f0 = (void*)&lbl_80292358;
+        if (arg0 != 0) {
+            arg0->f0 = (void*)&lbl_80292488;
+            fn_8022C1E8((char*)arg0 + 0x90, fn_80144610, 0xc, 0xb);
+            fn_8013F2A4(arg0, 0);
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_80144610(...) {

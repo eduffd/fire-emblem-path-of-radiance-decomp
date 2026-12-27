@@ -1,6 +1,6 @@
 
-extern void ProcJumpToLabel(...);
-extern void ProcClearCallback(...);
+extern void ProcJumpToLabel(void *, int);
+extern void ProcClearCallback(void *);
 extern void fn_800152F8(...);
 extern void fn_80019DF0(...);
 extern void BuildMenuItems(...);
@@ -30,12 +30,12 @@ extern void fn_8013BC10(...);
 extern void fn_8013FCE0(...);
 extern void fn_8013FDA0(...);
 extern void MoveWorkValueToEnd(...);
-extern void FindWorkValue(...);
+extern unsigned int FindWorkValue(void *, int, int);
 extern void fn_8014004C(...);
 extern void AddWorkValue(...);
 extern void fn_80140210(...);
 extern void fn_80140234(...);
-extern void CreateBasesWindowSlideProcMode2(...);
+extern int CreateBasesWindowSlideProcMode2(void *, void *, void *, void *);
 extern void fn_8014027C(...);
 extern void fn_801402A0(...);
 extern void StartSoundEffect(...);
@@ -916,48 +916,25 @@ asm void fn_801BA200(...) {
     blr
 }
 
-asm void fn_801BA3E8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r4, 0x108
-    li r5, 0x0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    bl FindWorkValue
-    lis r4, BMapMenuState@ha
-    addi r4, r4, BMapMenuState@l
-    lbz r0, 0x8(r4)
-    mr r4, r3
-    cmpwi r0, 0x81
-    beq LBa430
-    bge LBa468
-    cmpwi r0, 0x80
-    bge LBa43c
-    b LBa468
-    LBa430:
-    mr r3, r31
-    bl ProcClearCallback
-    b LBa468
-    LBa43c:
-    lha r7, 0xc(r4)
-    li r0, 0x260
-    mr r3, r31
-    addi r5, r1, 0x8
-    sth r0, 0x8(r1)
-    li r6, 0x0
-    sth r7, 0xa(r1)
-    bl CreateBasesWindowSlideProcMode2
-    mr r3, r31
-    li r4, 0x13
-    bl ProcJumpToLabel
-    LBa468:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801BA3E8(void *arg0) {
+    unsigned short pair[2];
+    void *v;
+    int mode;
+    short val;
+    v = (void *)FindWorkValue(arg0, 0x108, 0);
+    mode = BMapMenuState[8];
+    switch (mode) {
+    case 0x81:
+        ProcClearCallback(arg0);
+        break;
+    case 0x80:
+        val = *(short *)((char *)v + 0xc);
+        pair[0] = 0x260;
+        pair[1] = val;
+        CreateBasesWindowSlideProcMode2(arg0, v, pair, 0);
+        ProcJumpToLabel(arg0, 0x13);
+        break;
+    }
 }
 
 asm void fn_801BA47C(...) {
