@@ -9,56 +9,33 @@ extern int lbl_80367148;
 extern void fn_8000C52C(...);
 extern void fn_8000C540(...);
 extern void fn_8000C6AC(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 
-asm void DestroyProcInstance(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r3, 0x0
-    stw r0, 0x14(r1)
-    beq L0C69C
-    lwz r4, 0x20(r3)
-    cmplwi r4, 0x0
-    beq L0C634
-    lwz r0, 0x24(r3)
-    stw r0, 0x24(r4)
-    L0C634:
-    lwz r4, 0x24(r3)
-    cmplwi r4, 0x0
-    beq L0C648
-    lwz r0, 0x20(r3)
-    stw r0, 0x20(r4)
-    L0C648:
-    lwz r5, 0x18(r3)
-    cmplwi r5, 0x8
-    ble L0C66C
-    lwz r0, 0x1c(r5)
-    cmplw r0, r3
-    bne L0C68C
-    lwz r0, 0x24(r3)
-    stw r0, 0x1c(r5)
-    b L0C68C
-    L0C66C:
-    lis r4, lbl_802ADADC@ha
-    slwi r5, r5, 2
-    addi r4, r4, lbl_802ADADC@l
-    lwzx r0, r4, r5
-    cmplw r0, r3
-    bne L0C68C
-    lwz r0, 0x24(r3)
-    stwx r0, r4, r5
-    L0C68C:
-    li r0, 0x0
-    stw r0, 0x20(r3)
-    stw r0, 0x24(r3)
-    bl fn_8000C6AC
-    L0C69C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void DestroyProcInstance(void *arg0) {
+    void *p;
+    unsigned int idx;
+    void **slot;
+    if (arg0 == 0)
+        return;
+    p = *(void **)((char *)arg0 + 0x20);
+    if (p != 0)
+        *(void **)((char *)p + 0x24) = *(void **)((char *)arg0 + 0x24);
+    p = *(void **)((char *)arg0 + 0x24);
+    if (p != 0)
+        *(void **)((char *)p + 0x20) = *(void **)((char *)arg0 + 0x20);
+    idx = *(unsigned int *)((char *)arg0 + 0x18);
+    if (idx > 8) {
+        if (*(void **)((char *)idx + 0x1c) == arg0)
+            *(void **)((char *)idx + 0x1c) = *(void **)((char *)arg0 + 0x24);
+    } else {
+        slot = (void **)((char *)lbl_802ADADC + idx * 4);
+        if (*slot == arg0)
+            *slot = *(void **)((char *)arg0 + 0x24);
+    }
+    *(void **)((char *)arg0 + 0x20) = 0;
+    *(void **)((char *)arg0 + 0x24) = 0;
+    ((void (*)(void *))fn_8000C6AC)(arg0);
 }
 
 asm void fn_8000C6AC(...) {
@@ -347,30 +324,14 @@ asm void fn_8000CA64(...) {
     blr
 }
 
-asm void CreateProcChild(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl CreateProcInstance
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L0CAC4
-    li r3, 0x0
-    b L0CAE0
-    L0CAC4:
-    lbz r0, 0x2c(r3)
-    ori r0, r0, 0x2
-    stb r0, 0x2c(r3)
-    lwz r5, 0x18(r3)
-    lbz r4, 0x2d(r5)
-    addi r0, r4, 0x1
-    stb r0, 0x2d(r5)
-    L0CAE0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *CreateProcChild(void *arg0, void *arg1) {
+    void *p;
+    p = ((void *(*)(void *, void *))CreateProcInstance)(arg0, arg1);
+    if (*(void **)p == 0)
+        return 0;
+    *(unsigned char *)((char *)p + 0x2c) |= 2;
+    *(unsigned char *)((char *)*(void **)((char *)p + 0x18) + 0x2d) += 1;
+    return p;
 }
 
 asm void CreateProcInstance(...) {

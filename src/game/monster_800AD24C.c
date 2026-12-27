@@ -1,12 +1,14 @@
 
-extern void ProcJumpToLabel(...);
+#include "game/monster_800AD24C.h"
+
+extern void ProcJumpToLabel(void *, int);
 extern void DestroyProcInstance(...);
 extern void *CreateProcChild(void *, void *);
 extern void BuildPhaseForceMask(...);
 extern void fn_80019E04(...);
-extern void fn_8002629C(...);
-extern void fn_800264BC(...);
-extern void fn_800283C8(...);
+extern void fn_8002629C(void *, void *);
+extern void fn_800264BC(void *, void *);
+extern void fn_800283C8(void *, void *);
 extern void fn_8002AB9C(...);
 extern void fn_8002AD04(...);
 extern void fn_80034A8C(...);
@@ -179,80 +181,31 @@ asm void fn_800AD310(...) {
     blr
 }
 
-asm void fn_800AD554(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lha r31, 0x6e(r3)
-    addi r0, r31, 0x1
-    sth r0, 0x6e(r3)
-    lha r4, 0x6c(r3)
-    cmpwi r4, 0xc
-    blt LAD58C
-    li r0, 0x0
-    b LAD598
-    LAD58C:
-    slwi r0, r31, 2
-    add r3, r30, r0
-    lwz r0, 0x30(r3)
-    LAD598:
-    cmplwi r0, 0x0
-    bne LAD5B0
-    mr r3, r30
-    li r4, 0x63
-    bl ProcJumpToLabel
-    b LAD634
-    LAD5B0:
-    cmpwi r4, 0xc
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    blt LAD5C8
-    li r4, 0x0
-    b LAD5D4
-    LAD5C8:
-    slwi r0, r31, 2
-    add r4, r30, r0
-    lwz r4, 0x30(r4)
-    LAD5D4:
-    bl fn_800283C8
-    lha r0, 0x6c(r30)
-    cmpwi r0, 0xc
-    blt LAD5EC
-    li r0, 0x0
-    b LAD5F4
-    LAD5EC:
-    add r3, r30, r31
-    lbz r0, 0x60(r3)
-    LAD5F4:
-    clrlwi r0, r0, 24
-    cmpwi r0, 0x2
-    beq LAD624
-    bge LAD634
-    cmpwi r0, 0x1
-    bge LAD610
-    b LAD634
-    LAD610:
-    lis r3, BMapMenuState@ha
-    mr r4, r30
-    addi r3, r3, BMapMenuState@l
-    bl fn_8002629C
-    b LAD634
-    LAD624:
-    lis r3, BMapMenuState@ha
-    mr r4, r30
-    addi r3, r3, BMapMenuState@l
-    bl fn_800264BC
-    LAD634:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800AD554(void *arg0) {
+    MonsterCtx *p;
+    short idx;
+    short n;
+    unsigned int v;
+    int flag;
+    p = (MonsterCtx *)arg0;
+    idx = p->unk6E;
+    p->unk6E = idx + 1;
+    n = p->unk6C;
+    v = n >= 12 ? 0 : p->unk30[idx];
+    if (v == 0) {
+        ProcJumpToLabel(arg0, 0x63);
+        return;
+    }
+    fn_800283C8(&BMapMenuState, (void *)(n >= 12 ? 0 : p->unk30[idx]));
+    flag = (unsigned char)(p->unk6C >= 12 ? 0 : p->unk60[idx]);
+    switch (flag) {
+    case 1:
+        fn_8002629C(&BMapMenuState, arg0);
+        break;
+    case 2:
+        fn_800264BC(&BMapMenuState, arg0);
+        break;
+    }
 }
 
 void fn_800AD64C(void *arg0) {

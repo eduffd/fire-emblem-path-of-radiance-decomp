@@ -31,7 +31,7 @@ extern void GXSetDispCopySrc(...);
 extern void GXSetDispCopyYScale(...);
 extern void GXSetDrawSync(...);
 extern void GXSetGPFifo(...);
-extern void GXSetGPMetric(...);
+extern void GXSetGPMetric(unsigned int, unsigned int);
 extern void GXSetPixelFmt(...);
 extern void GXSetScissor(...);
 extern void GXSetViewport(...);
@@ -51,7 +51,7 @@ extern void VIGetTvFormat(...);
 extern void VIInit(...);
 extern void VISetBlack(...);
 extern void VISetNextFrameBuffer(...);
-extern void VISetPreRetraceCallback(...);
+extern void VISetPreRetraceCallback(void (*)(unsigned int));
 extern void VIWaitForRetrace(...);
 extern void fn_8005B010(...);
 extern void fn_8006DDDC(...);
@@ -859,68 +859,40 @@ asm void fn_8006E478(...) {
     blr
 }
 
-asm void fn_8006E568(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r3, 0x0
-    stw r0, 0x14(r1)
-    beq L6e5f4
-    li r0, 0x1
-    lis r4, fn_8006E478@ha
-    stw r0, lbl_8036732C(r0)
-    addi r0, r4, fn_8006E478@l
-    stw r3, lbl_80367334(r0)
-    mr r3, r0
-    bl VISetPreRetraceCallback
-    li r3, 0x23
-    li r4, 0x16
-    bl GXSetGPMetric
-    li r5, 0x61
-    lis r8, 0xcc01
-    lis r3, 0x2403
-    stb r5, -0x8000(r8)
-    subi r0, r3, 0x3ffc
-    lis r4, 0x2300
-    stw r0, -0x8000(r8)
-    lis r3, 0x8
-    addi r7, r4, 0x20
-    li r6, 0x10
-    stb r5, -0x8000(r8)
-    li r5, 0x0
-    li r4, 0x1006
-    addi r0, r3, 0x4400
-    stw r7, -0x8000(r8)
-    stb r6, -0x8000(r8)
-    sth r5, -0x8000(r8)
-    sth r4, -0x8000(r8)
-    stw r0, -0x8000(r8)
-    b L6e640
-    L6e5f4:
-    li r9, 0x0
-    li r8, 0x61
-    stw r9, lbl_8036732C(r0)
-    lis r7, 0xcc01
-    lis r6, 0x2400
-    lis r5, 0x2300
-    stw r9, lbl_80367334(r0)
-    li r4, 0x10
-    li r0, 0x1006
-    li r3, 0x0
-    stb r8, -0x8000(r7)
-    stw r6, -0x8000(r7)
-    stb r8, -0x8000(r7)
-    stw r5, -0x8000(r7)
-    stb r4, -0x8000(r7)
-    sth r9, -0x8000(r7)
-    sth r0, -0x8000(r7)
-    stw r9, -0x8000(r7)
-    bl VISetPreRetraceCallback
-    L6e640:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef union {
+    unsigned char u8;
+    unsigned short u16;
+    unsigned int u32;
+} PPCWGPipe;
+volatile PPCWGPipe GXWGFifo : (0xCC008000);
+
+void fn_8006E568(unsigned int arg0) {
+    if (arg0) {
+        lbl_8036732C = 1;
+        lbl_80367334 = arg0;
+        VISetPreRetraceCallback((void (*)(unsigned int))fn_8006E478);
+        GXSetGPMetric(0x23, 0x16);
+        GXWGFifo.u8 = 0x61;
+        GXWGFifo.u32 = 0x2402C004;
+        GXWGFifo.u8 = 0x61;
+        GXWGFifo.u32 = 0x23000020;
+        GXWGFifo.u8 = 0x10;
+        GXWGFifo.u16 = 0;
+        GXWGFifo.u16 = 0x1006;
+        GXWGFifo.u32 = 0x84400;
+    } else {
+        lbl_8036732C = 0;
+        lbl_80367334 = 0;
+        GXWGFifo.u8 = 0x61;
+        GXWGFifo.u32 = 0x24000000;
+        GXWGFifo.u8 = 0x61;
+        GXWGFifo.u32 = 0x23000000;
+        GXWGFifo.u8 = 0x10;
+        GXWGFifo.u16 = 0;
+        GXWGFifo.u16 = 0x1006;
+        GXWGFifo.u32 = 0;
+        VISetPreRetraceCallback(0);
+    }
 }
 
 int fn_8006E650(void) {

@@ -12,7 +12,7 @@ extern void fn_80201FF0(...);
 extern void fn_802026E4(...);
 extern void fn_80202A6C(...);
 extern void fn_80202B3C(...);
-extern void fn_80202BD4(...);
+extern void fn_80202BD4(void *, void *);
 extern void fn_80202C18(...);
 
 extern unsigned char lbl_8026B720[];
@@ -809,31 +809,13 @@ void fn_800680AC(short arg0, short arg1, short arg2, short arg3) {
     ((short *)lbl_803672F8)[0x11] = arg3;
 }
 
-asm void fn_800680D0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    clrlwi. r0, r4, 24
-    beq L680f8
-    lwz r4, lbl_803672F8(r0)
-    lhz r0, 0x0(r4)
-    ori r0, r0, 0x1
-    sth r0, 0x0(r4)
-    b L68108
-    L680f8:
-    lwz r4, lbl_803672F8(r0)
-    lhz r0, 0x0(r4)
-    rlwinm r0, r0, 0, 16, 30
-    sth r0, 0x0(r4)
-    L68108:
-    lwz r4, lbl_803672F8(r0)
-    addi r4, r4, 0x24
-    bl fn_80202BD4
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800680D0(void *arg0, unsigned char arg1) {
+    if (arg1 != 0) {
+        *(unsigned short *)lbl_803672F8 |= 1;
+    } else {
+        *(unsigned short *)lbl_803672F8 &= ~1;
+    }
+    fn_80202BD4(arg0, (char *)lbl_803672F8 + 0x24);
 }
 
 asm void fn_80068124(...) {

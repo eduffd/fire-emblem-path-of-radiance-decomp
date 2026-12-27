@@ -7,13 +7,13 @@ extern void Prim2DSetStateTransform(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void SetString(...);
-extern void DestroyString(...);
+extern void DestroyString(void *, int);
 extern void ConstructString(...);
-extern void fn_800DF724(...);
+extern void *fn_800DF724(void *, short);
 extern void fn_800E2CF4(...);
 extern void fn_800E2E50(...);
 extern void fn_800E2E58(...);
@@ -45,43 +45,18 @@ extern double lbl_8036AE98;
 extern float lbl_8036AEA0;
 extern float lbl_8036AEA4;
 
-asm void fn_80196848(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L968b0
-    lis r4, lbl_80296778@ha
-    addi r3, r30, 0x54
-    addi r0, r4, lbl_80296778@l
-    li r4, -0x1
-    stw r0, 0x40(r30)
-    bl DestroyString
-    cmplwi r30, 0x0
-    beq L968a0
-    lis r4, lbl_8028E090@ha
-    mr r3, r30
-    addi r0, r4, lbl_8028E090@l
-    li r4, 0x0
-    stw r0, 0x40(r30)
-    bl fn_800DF724
-    L968a0:
-    extsh. r0, r31
-    ble L968b0
-    mr r3, r30
-    bl OperatorDelete
-    L968b0:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80196848(void *arg0, short arg1) {
+    if (arg0 != 0) {
+        *(unsigned char **)((char *)arg0 + 0x40) = lbl_80296778;
+        DestroyString((char *)arg0 + 0x54, -1);
+        if (arg0 != 0) {
+            *(unsigned char **)((char *)arg0 + 0x40) = lbl_8028E090;
+            fn_800DF724(arg0, 0);
+        }
+        if (arg1 > 0)
+            OperatorDelete(arg0);
+    }
+    return arg0;
 }
 
 void fn_801968CC(void *arg0, int arg1) {
