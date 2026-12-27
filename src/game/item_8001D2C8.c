@@ -1,12 +1,20 @@
 
-extern void FindNamedEntry(...);
-extern void ResolveMessageText(...);
+typedef struct {
+    void *w0;
+    unsigned char b4;
+    unsigned char fA : 1;
+    unsigned char fB : 1;
+    unsigned char f6 : 6;
+} ItemFlags;
+
+extern void *FindNamedEntry(void *);
+extern void *ResolveMessageText(void *);
 extern signed char fn_800C2ACC(char *, int);
 extern void fn_800C2BA8(...);
 extern void fn_800C2C84(...);
 extern void fn_800C2D60(...);
-extern void fn_800C2E3C(...);
-extern void fn_800C3220(...);
+extern char *fn_800C2E3C(unsigned char *, int);
+extern void fn_800C3220(unsigned char *, int);
 extern void strcat(...);
 extern void strcmp(...);
 
@@ -17,59 +25,28 @@ extern char lbl_80367220;
 extern int lbl_80367228;
 extern int lbl_8036722C;
 
-asm void fn_8001D2C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L1D2F0
-    li r3, 0x0
-    b L1D368
-    L1D2F0:
-    lbz r0, 0x5(r31)
-    clrlwi. r4, r0, 26
-    beq L1D320
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2E3C
-    lbz r0, 0x0(r3)
-    extsb r3, r0
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    b L1D324
-    L1D320:
-    li r0, 0x0
-    L1D324:
-    clrlwi. r0, r0, 24
-    bne L1D354
-    lwz r31, 0x0(r31)
-    lwz r3, 0x4(r31)
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq L1D34C
-    lwz r3, 0x4(r31)
-    bl ResolveMessageText
-    b L1D368
-    L1D34C:
-    lwz r3, 0x0(r31)
-    b L1D368
-    L1D354:
-    lbz r0, 0x5(r31)
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    clrlwi r4, r0, 26
-    bl fn_800C2E3C
-    L1D368:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+char *fn_8001D2C8(ItemFlags *t) {
+    char *msg;
+    unsigned char cond;
+    void *entry;
+
+    if (t->w0 == 0) {
+        return 0;
+    }
+    if (t->f6 != 0) {
+        msg = fn_800C2E3C(lbl_803206EC, t->f6);
+        cond = (signed char)msg[0] != 0;
+    } else {
+        cond = 0;
+    }
+    if (cond == 0) {
+        entry = t->w0;
+        if (FindNamedEntry(*(void **)((char *)entry + 4)) != 0) {
+            return ResolveMessageText(*(void **)((char *)entry + 4));
+        }
+        return *(char **)((char *)entry + 0);
+    }
+    return fn_800C2E3C(lbl_803206EC, t->f6);
 }
 
 unsigned char fn_8001D37C(unsigned char *arg0) {
@@ -217,239 +194,110 @@ asm void fn_8001D500(...) {
     blr
 }
 
-asm void fn_8001D580(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    stw r3, 0x0(r31)
-    stb r3, 0x4(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 7, 24, 24
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 6, 25, 25
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    clrlwi. r4, r0, 26
-    beq L1D5E0
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r31)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r31)
-    L1D5E0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8001D580(ItemFlags *t) {
+    unsigned char v;
+
+    v = 0;
+    t->w0 = 0;
+    t->b4 = 0;
+    t->fA = v;
+    t->fB = v;
+    if (t->f6 != 0) {
+        fn_800C3220(lbl_803206EC, t->f6);
+        t->f6 = 0;
+    }
 }
 
-asm void fn_8001D5F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    stb r4, 0x4(r3)
-    lbz r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L1D66C
-    li r3, 0x0
-    stw r3, 0x0(r31)
-    stb r3, 0x4(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 7, 24, 24
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r3, 6, 25, 25
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    clrlwi. r4, r0, 26
-    beq L1D664
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r31)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r31)
-    L1D664:
-    li r3, 0x1
-    b L1D670
-    L1D66C:
-    li r3, 0x0
-    L1D670:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001D5F4(ItemFlags *t, unsigned char arg) {
+    unsigned char v;
+
+    t->b4 = arg;
+    if (t->b4 == 0) {
+        v = 0;
+        t->w0 = 0;
+        t->b4 = 0;
+        t->fA = v;
+        t->fB = v;
+        if (t->f6 != 0) {
+            fn_800C3220(lbl_803206EC, t->f6);
+            t->f6 = 0;
+        }
+        return 1;
+    }
+    return 0;
 }
 
-asm void fn_8001D684(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, lbl_80367220(r0)
-    extsb. r0, r0
-    bne L1D6B8
-    li r3, 0x0
-    li r0, 0x1
-    stw r3, lbl_8036722C(r0)
-    stw r3, lbl_80367228(r0)
-    stb r0, lbl_80367220(r0)
-    L1D6B8:
-    lwz r3, 0x0(r31)
-    cmplwi r3, 0x0
-    beq L1D6CC
-    addi r4, r3, 0x38
-    b L1D6D0
-    L1D6CC:
-    la r4, lbl_80367228
-    L1D6D0:
-    lwz r3, 0x0(r4)
-    li r0, 0x100
-    lwz r5, 0x4(r4)
-    li r4, 0x0
-    and r0, r3, r0
-    and r3, r5, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L1D700
-    li r3, 0x0
-    b L1D76C
-    L1D700:
-    lbz r3, 0x4(r31)
-    subi r0, r3, 0x1
-    stb r0, 0x4(r31)
-    lbz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne L1D768
-    stw r4, 0x0(r31)
-    stb r4, 0x4(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r4, 7, 24, 24
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    rlwimi r0, r4, 6, 25, 25
-    stb r0, 0x5(r31)
-    lbz r0, 0x5(r31)
-    clrlwi. r4, r0, 26
-    beq L1D760
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r31)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r31)
-    L1D760:
-    li r3, 0x1
-    b L1D76C
-    L1D768:
-    li r3, 0x0
-    L1D76C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001D684(ItemFlags *t) {
+    void *p;
+    void *q;
+    unsigned long long v;
+    unsigned char z;
+
+    if (lbl_80367220 == 0) {
+        lbl_8036722C = 0;
+        lbl_80367228 = 0;
+        lbl_80367220 = 1;
+    }
+    p = t->w0;
+    if (p != 0) {
+        q = (char *)p + 0x38;
+    } else {
+        q = &lbl_80367228;
+    }
+    v = *(unsigned long long *)q;
+    if ((v & 0x10000000000ULL) != 0) {
+        return 0;
+    }
+    t->b4 = t->b4 - 1;
+    if (t->b4 == 0) {
+        z = 0;
+        t->w0 = 0;
+        t->b4 = 0;
+        t->fA = z;
+        t->fB = z;
+        if (t->f6 != 0) {
+            fn_800C3220(lbl_803206EC, t->f6);
+            t->f6 = 0;
+        }
+        return 1;
+    }
+    return 0;
 }
 
-asm void fn_8001D780(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    mr r3, r4
-    bl FindNamedEntry
-    li r4, 0x0
-    mr r31, r3
-    stw r4, 0x0(r30)
-    stb r4, 0x4(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r4, 7, 24, 24
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r4, 6, 25, 25
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    clrlwi. r4, r0, 26
-    beq L1D7F0
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r30)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r30)
-    L1D7F0:
-    stw r31, 0x0(r30)
-    li r3, 0x1
-    lbz r0, 0x18(r31)
-    stb r0, 0x4(r30)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001D780(ItemFlags *t, void *arg) {
+    void *entry;
+    unsigned char z;
+
+    entry = FindNamedEntry(arg);
+    z = 0;
+    t->w0 = 0;
+    t->b4 = 0;
+    t->fA = z;
+    t->fB = z;
+    if (t->f6 != 0) {
+        fn_800C3220(lbl_803206EC, t->f6);
+        t->f6 = 0;
+    }
+    t->w0 = entry;
+    t->b4 = *(unsigned char *)((char *)entry + 0x18);
+    return 1;
 }
 
-asm void fn_8001D818(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    li r3, 0x0
-    stw r3, 0x0(r30)
-    stb r3, 0x4(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 7, 24, 24
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 6, 25, 25
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    clrlwi. r4, r0, 26
-    beq L1D880
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r30)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r30)
-    L1D880:
-    stw r31, 0x0(r30)
-    li r3, 0x1
-    lbz r0, 0x18(r31)
-    stb r0, 0x4(r30)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8001D818(ItemFlags *t, void *entry) {
+    unsigned char z;
+
+    z = 0;
+    t->w0 = 0;
+    t->b4 = 0;
+    t->fA = z;
+    t->fB = z;
+    if (t->f6 != 0) {
+        fn_800C3220(lbl_803206EC, t->f6);
+        t->f6 = 0;
+    }
+    t->w0 = entry;
+    t->b4 = *(unsigned char *)((char *)entry + 0x18);
+    return 1;
 }
 
 asm void fn_8001D8A8(...) {
