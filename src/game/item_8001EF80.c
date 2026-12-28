@@ -705,57 +705,17 @@ asm void fn_8001F85C(...) {
     blr
 }
 
-asm void fn_8001F91C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    extsb r8, r5
-    mr r7, r3
-    extsb r9, r4
-    stw r31, 0xc(r1)
-    extsb r10, r6
-    li r31, 0x0
-    stw r30, 0x8(r1)
-    b L1F9A4
-    L1F940:
-    subf r11, r8, r4
-    mr r5, r7
-    li r30, 0x0
-    li r4, 0x1
-    neg r6, r11
-    b L1F98C
-    L1F958:
-    cmpwi r11, 0x0
-    mr r0, r11
-    bge L1F968
-    mr r0, r6
-    L1F968:
-    subf. r12, r9, r12
-    bge L1F974
-    neg r12, r12
-    L1F974:
-    add r0, r12, r0
-    cmpw r0, r10
-    bgt L1F984
-    stb r4, 0x200d(r5)
-    L1F984:
-    addi r5, r5, 0x1
-    addi r30, r30, 0x1
-    L1F98C:
-    lwz r0, 0x0(r3)
-    extsb r12, r30
-    cmpw r12, r0
-    blt L1F958
-    addi r7, r7, 0x40
-    addi r31, r31, 0x1
-    L1F9A4:
-    lwz r0, 0x4(r3)
-    extsb r4, r31
-    cmpw r4, r0
-    blt L1F940
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    addi r1, r1, 0x10
-    blr
+void fn_8001F91C(void *arg0, signed char arg1, signed char arg2,
+                 signed char arg3) {
+    signed char i, j;
+
+    for (i = 0; i < *(int *)((char *)arg0 + 4); i++) {
+        for (j = 0; j < *(int *)arg0; j++) {
+            if (((j - arg1) < 0 ? -(j - arg1) : (j - arg1)) +
+                ((i - arg2) < 0 ? -(i - arg2) : (i - arg2)) <= arg3)
+                *(unsigned char *)((char *)arg0 + i * 0x40 + j + 0x200d) = 1;
+        }
+    }
 }
 
 asm void fn_8001F9C4(...) {

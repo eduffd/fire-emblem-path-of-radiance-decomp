@@ -353,49 +353,37 @@ asm void fn_800970C8(...) {
     blr
 }
 
-asm void fn_80097168(...) {
-    nofralloc
-    lis r5, BattleAnimState@ha
-    extsh r4, r3
-    addi r5, r5, BattleAnimState@l
-    li r6, 0x0
-    addi r0, r4, 0x1
-    lhau r4, 0x8a0(r5)
-    sth r3, 0x0(r5)
-    sth r0, 0x0(r5)
-    L97188:
-    lha r0, 0x0(r5)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r5, r0
-    cmpwi r0, 0x23
-    beq L971dc
-    bge L971bc
-    cmpwi r0, 0x0
-    beq L971ec
-    blt L971dc
-    cmpwi r0, 0x20
-    bge L971ec
-    b L971dc
-    L971bc:
-    cmpwi r0, 0x50
-    bge L971d0
-    cmpwi r0, 0x25
-    bge L971dc
-    b L971ec
-    L971d0:
-    cmpwi r0, 0x53
-    bge L971dc
-    addi r6, r6, 0x1
-    L971dc:
-    lha r3, 0x0(r5)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r5)
-    b L97188
-    L971ec:
-    sth r4, 0x0(r5)
-    mr r3, r6
-    blr
+int fn_80097168(int arg0) {
+    short save;
+    unsigned char *p;
+    int count;
+    int cmd;
+
+    p = (unsigned char *)BattleAnimState + 0x8a0;
+    save = *(short *)p;
+    *(short *)p = arg0;
+    *(short *)p += 1;
+    count = 0;
+    for (;;) {
+        cmd = *(unsigned char *)(p + *(short *)p * 4 + 4);
+        switch (cmd) {
+        case 0x00:
+        case 0x20:
+        case 0x21:
+        case 0x22:
+        case 0x24:
+            goto done;
+        case 0x50:
+        case 0x51:
+        case 0x52:
+            count++;
+            break;
+        }
+        *(short *)p += 1;
+    }
+done:
+    *(short *)p = save;
+    return count;
 }
 
 asm void fn_800971F8(...) {

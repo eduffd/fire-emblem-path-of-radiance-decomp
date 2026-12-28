@@ -39,7 +39,7 @@ extern void fn_80046360(...);
 extern void fn_80046EB8(...);
 extern void fn_80048478(...);
 extern void fn_8004D5D4(...);
-extern void fn_80052B54(...);
+extern void* fn_80052B54(void*, void*);
 extern void fn_800536B0(...);
 extern void LinearInterpolate(...);
 extern void fn_80060664(...);
@@ -88,7 +88,7 @@ extern void fn_800F047C(...);
 extern void fn_800F0C54(...);
 extern void fn_800F0F90(void*, int, int);
 extern void fn_8014C5A8(...);
-extern void fn_8014D8BC(...);
+extern unsigned char fn_8014D8BC(void*);
 extern void fn_80201FF0(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
@@ -2797,46 +2797,16 @@ asm void fn_800F07C0(...) {
     blr
 }
 
-asm void fn_800F09A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapState@l
-    bl fn_8014D8BC
-    clrlwi. r0, r3, 24
-    beq L800F0A28
-    lis r3, lbl_80272D08@ha
-    mr r4, r31
-    addi r3, r3, lbl_80272D08@l
-    addi r3, r3, 0x1d
-    bl fn_80052B54
-    lis r4, lbl_80272D08@ha
-    stw r3, lbl_803678E8
-    addi r3, r4, lbl_80272D08@l
-    mr r4, r31
-    addi r3, r3, 0x2a
-    bl fn_80052B54
-    stw r3, lbl_803678EC
-    lwz r3, lbl_803678E8
-    lwz r3, 0x30(r3)
-    lwz r0, 0x8(r3)
-    ori r0, r0, 0x164
-    stw r0, 0x8(r3)
-    lwz r3, lbl_803678EC
-    lwz r3, 0x30(r3)
-    lwz r0, 0x8(r3)
-    ori r0, r0, 0x164
-    stw r0, 0x8(r3)
-    L800F0A28:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F09A8(void *arg0) {
+    void *entry;
+    if (fn_8014D8BC(BMapState)) {
+        lbl_803678E8 = fn_80052B54(lbl_80272D08 + 0x1d, arg0);
+        lbl_803678EC = fn_80052B54(lbl_80272D08 + 0x2a, arg0);
+        entry = *(void **)((char *)lbl_803678E8 + 0x30);
+        *(unsigned int *)((char *)entry + 8) |= 0x164;
+        entry = *(void **)((char *)lbl_803678EC + 0x30);
+        *(unsigned int *)((char *)entry + 8) |= 0x164;
+    }
 }
 
 asm void fn_800F0A3C(...) {
@@ -2903,58 +2873,20 @@ asm void fn_800F0A3C(...) {
     blr
 }
 
-asm void fn_800F0B18(...) {
-    nofralloc
-    lis r4, lbl_8032B2B8@ha
-    li r7, 0x0
-    addi r6, r4, lbl_8032B2B8@l
-    mr r8, r6
-    b L800F0BAC
-    L800F0B2C:
-    lbz r5, 0x0(r8)
-    lbz r0, 0x1(r8)
-    lbz r4, 0x40(r8)
-    subf r5, r5, r0
-    lbz r0, 0x41(r8)
-    extsb. r5, r5
-    subf r0, r4, r0
-    extsb r4, r0
-    bge L800F0B60
-    li r0, 0x1
-    stb r0, 0x0(r3)
-    addi r3, r3, 0x1
-    b L800F0BA4
-    L800F0B60:
-    extsb. r0, r5
-    ble L800F0B78
-    li r0, 0x2
-    stb r0, 0x0(r3)
-    addi r3, r3, 0x1
-    b L800F0BA4
-    L800F0B78:
-    extsb. r0, r4
-    bge L800F0B90
-    li r0, 0x8
-    stb r0, 0x0(r3)
-    addi r3, r3, 0x1
-    b L800F0BA4
-    L800F0B90:
-    extsb. r0, r4
-    ble L800F0BA4
-    li r0, 0x4
-    stb r0, 0x0(r3)
-    addi r3, r3, 0x1
-    L800F0BA4:
-    addi r8, r8, 0x1
-    addi r7, r7, 0x1
-    L800F0BAC:
-    lbz r0, 0x100(r6)
-    extsb r0, r0
-    cmpw r7, r0
-    blt L800F0B2C
-    li r0, 0x10
-    stb r0, 0x0(r3)
-    blr
+void fn_800F0B18(char *arg0) {
+    int i = 0;
+    char *p = lbl_8032B2B8;
+    while (i < lbl_8032B2B8[0x100]) {
+        char dy = p[1] - p[0];
+        char dx = p[0x41] - p[0x40];
+        if (dy < 0) *arg0++ = 1;
+        else if (dy > 0) *arg0++ = 2;
+        else if (dx < 0) *arg0++ = 8;
+        else if (dx > 0) *arg0++ = 4;
+        p++;
+        i++;
+    }
+    *arg0 = 0x10;
 }
 
 void fn_800F0BC8(void) {
