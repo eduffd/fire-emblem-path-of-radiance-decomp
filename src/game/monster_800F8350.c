@@ -37,10 +37,10 @@ extern void fn_80101F0C(...);
 extern void fn_801021F0(...);
 extern void fn_80102810(...);
 extern void fn_80102ACC(...);
-extern void HasSkill(...);
-extern void fn_8010AD94(...);
+extern int HasSkill(void *, int);
+extern void fn_8010AD94(void *);
 extern void fn_8010AEC8(...);
-extern void fn_8010BDE0(...);
+extern int fn_8010BDE0(void *);
 
 extern unsigned char MapGrid[];
 extern unsigned char BMapMenuState[];
@@ -276,55 +276,20 @@ asm void fn_800F85C8(...) {
     blr
 }
 
-asm void fn_800F86D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x9
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    stw r30, 0x8(r1)
-    lwz r30, lbl_803678F8(r0)
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq LF8724
-    lwz r0, 0x4(r30)
-    lis r3, lbl_8032B3C0@ha
-    addi r3, r3, lbl_8032B3C0@l
-    li r4, 0xb
-    slwi r0, r0, 2
-    add r3, r3, r0
-    stw r4, 0x8(r3)
-    b LF8740
-    LF8724:
-    lwz r0, 0x4(r30)
-    lis r3, lbl_8032B3C0@ha
-    addi r3, r3, lbl_8032B3C0@l
-    li r4, 0x0
-    slwi r0, r0, 2
-    add r3, r3, r0
-    stw r4, 0x8(r3)
-    LF8740:
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF875c
-    lbz r3, 0x250(r31)
-    addi r0, r3, 0x1
-    stb r0, 0x250(r31)
-    b LF8768
-    LF875c:
-    lbz r3, 0x251(r31)
-    addi r0, r3, 0x1
-    stb r0, 0x251(r31)
-    LF8768:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F86D4(void *arg0) {
+    char *p = (char *)arg0;
+    char *g = (char *)lbl_803678F8;
+
+    if ((unsigned char)HasSkill(p + 0x1bc, 9) != 0) {
+        ((int *)((char *)lbl_8032B3C0 + 8))[*(int *)(g + 4)] = 0xb;
+    } else {
+        ((int *)((char *)lbl_8032B3C0 + 8))[*(int *)(g + 4)] = 0;
+    }
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)(p + 0x250))++;
+    } else {
+        (*(unsigned char *)(p + 0x251))++;
+    }
 }
 
 asm void fn_800F8780(...) {
@@ -1270,51 +1235,22 @@ asm void fn_800F9178(...) {
     blr
 }
 
-asm void fn_800F94D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8032B3C0@ha
-    stw r0, 0x14(r1)
-    addi r4, r4, lbl_8032B3C0@l
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x1(r4)
-    rlwinm. r0, r0, 0, 30, 30
-    bne LF9538
-    lwz r4, 0x254(r31)
-    rlwinm. r0, r4, 0, 6, 7
-    bne LF9538
-    ori r0, r4, 0x8
-    stw r0, 0x254(r31)
-    bl fn_8010BDE0
-    clrlwi. r0, r3, 24
-    beq LF9538
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x1
-    bne LF9538
-    mr r3, r31
-    bl fn_8010AD94
-    LF9538:
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF9554
-    lbz r3, 0x250(r31)
-    addi r0, r3, 0x1
-    stb r0, 0x250(r31)
-    b LF9560
-    LF9554:
-    lbz r3, 0x251(r31)
-    addi r0, r3, 0x1
-    stb r0, 0x251(r31)
-    LF9560:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F94D4(void *arg0) {
+    char *p = (char *)arg0;
+
+    if ((lbl_8032B3C0[1] & 2) == 0) {
+        if ((*(int *)(p + 0x254) & 0x03000000) == 0) {
+            *(int *)(p + 0x254) |= 0x8;
+            if ((unsigned char)fn_8010BDE0(p) != 0 && BMapMenuState[8] == 1) {
+                fn_8010AD94(p);
+            }
+        }
+    }
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)(p + 0x250))++;
+    } else {
+        (*(unsigned char *)(p + 0x251))++;
+    }
 }
 
 asm void fn_800F9574(...) {

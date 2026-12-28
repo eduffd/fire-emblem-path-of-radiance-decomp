@@ -2,11 +2,11 @@
 extern void EvaluateEaseCurve(...);
 extern void FindProcInstanceByName(...);
 extern void ProcClearCallback(void *);
-extern void CreateProcChild(...);
+extern void CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void *FindNamedEntry(void *);
-extern void fn_80013864(...);
-extern void fn_80013874(...);
+extern void fn_80013864(void);
+extern void fn_80013874(void *);
 extern void BuildPhaseForceMask(...);
 extern void fn_800187F0(void);
 extern void fn_8001885C(...);
@@ -23,18 +23,18 @@ extern void fn_8009149C(...);
 extern void fn_800A876C(...);
 extern char *fn_800A87D4(char **);
 extern void fn_800B9CD4(...);
-extern void GetEventProcInstance(...);
+extern void *GetEventProcInstance(void);
 extern void fn_800C1060(...);
 extern void HasSkill(...);
 extern void fn_80109020(...);
-extern void fn_801090C0(...);
+extern void *fn_801090C0(unsigned int);
 extern void fn_80109180(...);
 extern void fn_80109448(...);
 extern void fn_801099A0(...);
 extern void fn_80109A54(...);
 extern void fn_80109C1C(...);
 extern void fn_80109C80(...);
-extern void fn_80109DC0(...);
+extern void fn_80109DC0(void *, void *);
 extern void fn_8011D79C(...);
 extern void fn_8011D908(...);
 extern void fn_80146B00(...);
@@ -619,38 +619,18 @@ asm void fn_800BA138(...) {
     blr
 }
 
-asm void fn_800BA230(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lis r0, 0x8000
-    cmplw r3, r0
-    stw r31, 0xc(r1)
-    mr r31, r4
-    blt Lba25c
-    lis r0, 0x8180
-    cmplw r3, r0
-    blt Lba264
-    Lba25c:
-    li r3, 0x0
-    b Lba284
-    Lba264:
-    bl fn_801090C0
-    cmplwi r3, 0x0
-    bne Lba278
-    li r3, 0x0
-    b Lba284
-    Lba278:
-    mr r4, r31
-    bl fn_80109DC0
-    li r3, 0x1
-    Lba284:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BA230(unsigned int arg0, void *arg1) {
+    void *p;
+
+    if (arg0 < 0x80000000 || arg0 >= 0x81800000) {
+        return 0;
+    }
+    p = fn_801090C0(arg0);
+    if (p == 0) {
+        return 0;
+    }
+    fn_80109DC0(p, arg1);
+    return 1;
 }
 
 asm void fn_800BA298(...) {
@@ -1364,40 +1344,18 @@ asm void fn_800BAB64(...) {
     blr
 }
 
-asm void fn_800BABFC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq Lbac20
-    bl fn_800187F0
-    li r3, 0x0
-    b Lbac60
-    Lbac20:
-    li r3, 0x1
-    bl fn_800188A4
-    clrlwi. r0, r3, 24
-    bne Lbac38
-    li r3, 0x0
-    b Lbac60
-    Lbac38:
-    bl GetEventProcInstance
-    lis r5, lbl_8028D19C@ha
-    mr r4, r3
-    addi r3, r5, lbl_8028D19C@l
-    bl CreateProcChild
-    bl fn_80013864
-    lis r3, lbl_80320060@ha
-    addi r3, r3, lbl_80320060@l
-    bl fn_80013874
-    li r3, 0x1
-    Lbac60:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BABFC(void) {
+    if (lbl_80367110 & 1) {
+        fn_800187F0();
+        return 0;
+    }
+    if (!(unsigned char)fn_800188A4(1)) {
+        return 0;
+    }
+    CreateProcChild(lbl_8028D19C, GetEventProcInstance());
+    fn_80013864();
+    fn_80013874(lbl_80320060);
+    return 1;
 }
 
 void fn_800BAC70(void *arg0) {

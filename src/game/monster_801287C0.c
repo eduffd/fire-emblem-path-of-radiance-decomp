@@ -20,8 +20,8 @@ extern void fn_80049174(void *, void *, int *, int);
 extern void fn_800498A4(...);
 extern void fn_80049B1C(void *, unsigned char);
 extern void fn_80049B78(void *, int);
-extern void fn_80049BD4(...);
-extern void fn_80049C30(...);
+extern void fn_80049BD4(void *, int);
+extern void fn_80049C30(void *, int);
 extern void fn_80049CB4(...);
 extern void fn_80049D30(...);
 extern void fn_80049D58(...);
@@ -1239,47 +1239,21 @@ void fn_80129888(void *arg0, void *arg1) {
         fn_80046400(GetBMap(), arg0, (char *)desc + 0x30);
 }
 
-asm void fn_801298FC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    bl fn_80040824
-    clrlwi. r0, r3, 24
-    beq L29968
-    mr r31, r29
-    li r30, 0x0
-    b L2995c
-    L29930:
-    subi r0, r3, 0x1
-    lwz r3, 0x30(r31)
-    cmpw r30, r0
-    bne L2994c
-    li r4, 0x1
-    bl fn_80049BD4
-    b L29954
-    L2994c:
-    li r4, 0x0
-    bl fn_80049BD4
-    L29954:
-    addi r31, r31, 0x4
-    addi r30, r30, 0x1
-    L2995c:
-    lwz r3, 0x50(r29)
-    cmpw r30, r3
-    blt L29930
-    L29968:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801298FC(void *arg0) {
+    int i;
+    void *node;
+
+    if ((unsigned char)fn_80040824() == 0) {
+        return;
+    }
+    for (i = 0; i < *(int *)((char *)arg0 + 0x50); i++) {
+        node = *(void **)((char *)arg0 + 0x30 + i * 4);
+        if (i == *(int *)((char *)arg0 + 0x50) - 1) {
+            fn_80049BD4(node, 1);
+        } else {
+            fn_80049BD4(node, 0);
+        }
+    }
 }
 
 asm void fn_80129984(...) {
@@ -1361,47 +1335,21 @@ void fn_80129A84(void *arg0, void *arg1) {
         fn_80046400(GetBMap(), arg0, (char *)desc + 0x30);
 }
 
-asm void fn_80129AF8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    bl fn_80040824
-    clrlwi. r0, r3, 24
-    beq L29b64
-    mr r31, r29
-    li r30, 0x0
-    b L29b58
-    L29b2c:
-    subi r0, r3, 0x1
-    lwz r3, 0x30(r31)
-    cmpw r30, r0
-    bne L29b48
-    li r4, 0x1
-    bl fn_80049C30
-    b L29b50
-    L29b48:
-    li r4, 0x0
-    bl fn_80049C30
-    L29b50:
-    addi r31, r31, 0x4
-    addi r30, r30, 0x1
-    L29b58:
-    lwz r3, 0x50(r29)
-    cmpw r30, r3
-    blt L29b2c
-    L29b64:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80129AF8(void *arg0) {
+    int i;
+    void *node;
+
+    if ((unsigned char)fn_80040824() == 0) {
+        return;
+    }
+    for (i = 0; i < *(int *)((char *)arg0 + 0x50); i++) {
+        node = *(void **)((char *)arg0 + 0x30 + i * 4);
+        if (i == *(int *)((char *)arg0 + 0x50) - 1) {
+            fn_80049C30(node, 1);
+        } else {
+            fn_80049C30(node, 0);
+        }
+    }
 }
 
 asm void fn_80129B80(...) {

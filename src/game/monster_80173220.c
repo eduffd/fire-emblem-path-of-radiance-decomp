@@ -7,18 +7,18 @@ extern void DestroyItemFlags(...);
 extern void fn_8001C690(...);
 extern void* GetItemFlags(void* arg0);
 extern void fn_8001D580(...);
-extern void GetItemSlotByIndex(...);
+extern void *GetItemSlotByIndex(void *, int);
 extern void fn_80037E00(...);
 extern int fn_80091EF0(void* arg0, void* arg1);
 extern void fn_800951D0(...);
-extern void fn_800AAE78(...);
+extern void fn_800AAE78(void *, int, int, signed char);
 extern void fn_800C3C1C(...);
 extern void fn_800C3D48(...);
 extern void fn_80138808(void* arg0, void* arg1);
 extern void fn_8013AF08(...);
 extern void fn_8013FDA0(...);
 extern void fn_8013FEC0(...);
-extern void fn_8013FED0(...);
+extern void fn_8013FED0(void *);
 extern void MoveWorkValueToEnd(...);
 extern void FindWorkValue(...);
 extern void fn_8014004C(...);
@@ -30,7 +30,7 @@ extern void fn_801435E0(...);
 extern void fn_801436AC(...);
 extern void fn_80143784(...);
 extern void fn_801439F0(...);
-extern void fn_80143A84(...);
+extern void *fn_80143A84(void *);
 extern void fn_80143C58(...);
 extern void fn_80143C9C(...);
 extern void fn_80143E0C(...);
@@ -268,55 +268,24 @@ asm void fn_801734D8(...) {
     blr
 }
 
-asm void fn_801735F0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, BMapMenuState@l
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    mr r28, r3
-    lwz r3, 0x54(r3)
-    lwz r31, 0x4(r4)
-    bl fn_80143A84
-    lwz r30, 0x0(r3)
-    li r29, 0x0
-    b L73654
-    L73630:
-    mr r3, r31
-    extsb r4, r29
-    bl GetItemSlotByIndex
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    beq L73650
-    cmplw r3, r30
-    beq L73660
-    L73650:
-    addi r29, r29, 0x1
-    L73654:
-    extsb r0, r29
-    cmpwi r0, 0x8
-    blt L73630
-    L73660:
-    mr r3, r28
-    mr r6, r29
-    li r4, 0xcc
-    li r5, 0x1
-    bl fn_800AAE78
-    mr r3, r28
-    bl fn_8013FED0
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801735F0(void *arg0) {
+    void *state;
+    void *target;
+    void *slot;
+    signed char i;
+
+    state = *(void **)(BMapMenuState + 4);
+    target = *(void **)fn_80143A84(*(void **)((char *)arg0 + 0x54));
+    i = 0;
+    while (i < 8) {
+        slot = GetItemSlotByIndex(state, i);
+        if (*(unsigned int *)slot != 0 && slot == target) {
+            break;
+        }
+        i++;
+    }
+    fn_800AAE78(arg0, 0xcc, 1, i);
+    fn_8013FED0(arg0);
 }
 
 asm void fn_8017369C(...) {

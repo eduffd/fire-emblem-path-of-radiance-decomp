@@ -7,12 +7,12 @@ extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void ResolveMessageText(...);
 extern void GetScaledFontHeight(...);
-extern void GetItemFlags(...);
+extern void *GetItemFlags(void *);
 extern void fn_80023EE0(...);
 extern void fn_80023FF4(...);
 extern void fn_800241C8(...);
 extern void *BuildMenuItems(void *, void *, int);
-extern void fn_800285C0(...);
+extern void *fn_800285C0(void *);
 extern void fn_8002C194(...);
 extern void GetItemSlot(...);
 extern void GetItemSlotByIndex(...);
@@ -23,7 +23,7 @@ extern void fn_8007149C(...);
 extern void fn_80071740(...);
 extern void fn_8008AB7C(...);
 extern void fn_80091CD8(void *);
-extern void fn_80091EF0(...);
+extern int fn_80091EF0(void *, void *);
 extern void fn_80091F70(...);
 extern void fn_8009204C(...);
 extern void fn_80093088(...);
@@ -622,55 +622,29 @@ asm void fn_80075DD8(...) {
     blr
 }
 
-asm void fn_80075E04(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    bl fn_800285C0
-    lbz r0, 0x5(r3)
-    lis r4, BMapMenuState@ha
-    lwz r31, 0x0(r3)
-    extrwi. r0, r0, 1, 24
-    lwz r30, BMapMenuState@l(r4)
-    beq L75e44
-    li r3, 0x3
-    b L75e9c
-    L75e44:
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L75e78
-    li r3, 0x3
-    b L75e9c
-    L75e78:
-    mr r3, r30
-    mr r4, r31
-    bl fn_80091EF0
-    clrlwi r4, r3, 24
-    li r0, 0x3
-    neg r3, r4
-    or r3, r3, r4
-    srawi r3, r3, 31
-    andc r3, r0, r3
-    L75e9c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct {
+    void *unk0;
+    unsigned char unk4;
+    unsigned char bit7 : 1;
+    unsigned char bit6 : 1;
+    unsigned char rest : 6;
+} Slot;
+
+int fn_80075E04(void) {
+    Slot *slot;
+    void *item;
+    void *work;
+
+    slot = fn_800285C0(BMapMenuState);
+    item = slot->unk0;
+    work = *(void **)BMapMenuState;
+    if (slot->bit7) {
+        return 3;
+    }
+    if ((*(unsigned long long *)GetItemFlags(slot) & 4) != 0) {
+        return 3;
+    }
+    return (unsigned char)fn_80091EF0(work, item) != 0 ? 0 : 3;
 }
 
 asm void fn_80075EB4(...) {

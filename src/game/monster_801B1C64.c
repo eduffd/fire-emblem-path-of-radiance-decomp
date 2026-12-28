@@ -22,7 +22,7 @@ extern void Prim2DSetTextureObject(void);
 extern void Prim2DEndStateSetup(void);
 extern void Prim2DBeginStateSetup(void);
 extern void FindProcInstanceByName(void);
-extern void ProcJumpToLabel(void);
+extern void ProcJumpToLabel(void *, int);
 extern void ProcClearCallback(void);
 extern void *CreateProcChild(void *, void *);
 extern void *CreateProcInstance(void *, int);
@@ -137,7 +137,7 @@ extern char lbl_802979C8[];
 extern char lbl_80297AC8[];
 extern char lbl_80297B3C[];
 extern char UnitTable[];
-extern char BMapMenuState[];
+extern unsigned char BMapMenuState[];
 extern char lbl_803200AC[];
 extern char lbl_8032FF08[];
 extern char BMapState[];
@@ -1378,48 +1378,24 @@ asm void fn_801B2C58(...) {
     blr
 }
 
-asm void fn_801B2DA8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r4, BMapMenuState@l
-    lbz r0, 0x8(r3)
-    cmpwi r0, 0x81
-    beq LB2e24
-    bge LB2e24
-    cmpwi r0, 0x80
-    bge LB2de4
-    b LB2e24
-    LB2de4:
-    lwz r3, 0x6c(r30)
-    lwz r3, 0x58(r3)
-    bl fn_8011D79C
-    lwz r6, 0x6c(r30)
-    mr r3, r30
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x88(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LB2e18
-    mr r4, r31
-    bl SetObjectText
-    LB2e18:
-    mr r3, r30
-    li r4, 0x25
-    bl ProcJumpToLabel
-    LB2e24:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B2DA8(void *arg0) {
+    int v = BMapMenuState[8];
+    void *target;
+    unsigned int res;
+
+    switch (v) {
+    case 0x81:
+        break;
+    case 0x80:
+        fn_8011D79C(*(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0x58));
+        target = *(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0x88);
+        res = FindWorkValue(arg0, -0x1000, 0);
+        if (res != 0) {
+            SetObjectText(res, target);
+        }
+        ProcJumpToLabel(arg0, 0x25);
+        break;
+    }
 }
 
 void fn_801B2E3C(void *arg0) {

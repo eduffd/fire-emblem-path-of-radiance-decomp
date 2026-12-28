@@ -186,58 +186,27 @@ asm void fn_80170058(...) {
     blr
 }
 
-asm void fn_80170160(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_80037E00
-    extsb. r0, r3
-    bge L701a0
-    lis r3, BMapMenuState@ha
-    li r4, -0x1
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_800951D0
-    L701a0:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L701c4
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L701c4:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L701e0
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L701e0
-    bl fn_80138808
-    L701e0:
-    lwz r31, 0x4c(r31)
-    li r5, 0x0
-    li r0, 0x3
-    li r4, 0x0
-    stb r5, 0x48(r31)
-    mr r3, r31
-    stw r0, 0x60(r31)
-    stb r5, 0x4b(r31)
-    bl fn_80164E78
-    sth r3, 0x4c(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80170160(void *arg0) {
+    void *p;
+    void *q;
+
+    if ((signed char)fn_80037E00(*(void **)BMapMenuState) < 0)
+        fn_800951D0(*(void **)BMapMenuState, -1);
+    p = *(void **)BMapMenuState;
+    if (p != 0)
+        fn_80184C7C(p, 0, 4, 0);
+    p = *(void **)((char *)arg0 + 0x44);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x3c);
+        if (q != 0)
+            fn_80138808(p, q);
+    }
+    p = *(void **)((char *)arg0 + 0x4c);
+    *(unsigned char *)((char *)p + 0x48) = 0;
+    *(int *)((char *)p + 0x60) = 3;
+    *(unsigned char *)((char *)p + 0x4b) = 0;
+    *(short *)((char *)p + 0x4c) =
+        ((short (*)(void *, int))fn_80164E78)(p, 0);
 }
 
 asm void fn_8017021C(...) {

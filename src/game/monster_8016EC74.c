@@ -363,61 +363,32 @@ void fn_8016F1D4(void *arg0) {
     MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, -0x1000, 0));
 }
 
-asm void fn_8016F220(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x5c(r3)
-    bl fn_8000A3F8
-    lwz r3, 0x5c(r30)
-    bl fn_8000C5E0
-    lwz r3, 0x5c(r30)
-    lbz r31, 0x62(r3)
-    extsb r31, r31
-    bl fn_80023FF4
-    lwz r3, 0x5c(r30)
-    stb r31, 0x62(r3)
-    lwz r3, 0x60(r30)
-    bl fn_8000A420
-    mr r3, r30
-    bl fn_8013FEC0
-    mr r3, r30
-    li r4, 0x100
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r30
-    bl MoveWorkValueToEnd
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L6f2b0
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L6f2b0:
-    lwz r3, 0x44(r30)
-    cmplwi r3, 0x0
-    beq L6f2cc
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L6f2cc
-    bl fn_80138808
-    L6f2cc:
-    mr r3, r30
-    bl ProcClearCallback
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8016F220(void *arg0) {
+    int v;
+    void *menu;
+    void *p;
+    void *q;
+
+    fn_8000A3F8(*(void **)((char *)arg0 + 0x5c));
+    fn_8000C5E0(*(void **)((char *)arg0 + 0x5c));
+    v = *(signed char *)((char *)*(void **)((char *)arg0 + 0x5c) + 0x62);
+    fn_80023FF4(*(void **)((char *)arg0 + 0x5c));
+    *(signed char *)((char *)*(void **)((char *)arg0 + 0x5c) + 0x62) = v;
+    fn_8000A420(*(void **)((char *)arg0 + 0x60));
+    fn_8013FEC0(arg0);
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, 0x100, 0));
+    menu = *(void **)BMapMenuState;
+    if (menu != 0) {
+        fn_80184C7C(menu, 0, 4, 0);
+    }
+    p = *(void **)((char *)arg0 + 0x44);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x3c);
+        if (q != 0) {
+            fn_80138808(p, q);
+        }
+    }
+    ProcClearCallback(arg0);
 }
 
 void fn_8016F2EC(void *arg0) {
