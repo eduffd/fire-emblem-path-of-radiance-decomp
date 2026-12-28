@@ -22,7 +22,7 @@ extern void fn_8003B258(...);
 extern void CalculateMaxHp(...);
 extern void fn_8005AC24(...);
 extern void fn_80092ADC(...);
-extern void fn_800A8978(...);
+extern int fn_800A8978(void *);
 extern void fn_800A8A88(...);
 extern void fn_8010418C(...);
 extern int fn_8010424C(unsigned char *);
@@ -1936,45 +1936,19 @@ void fn_801324A0(int arg0, int arg1, int* arg2, int* arg3, int* arg4, int* arg5)
     }
 }
 
-asm void fn_801325A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r5, 0x1
-    stw r0, 0x14(r1)
-    lwz r3, 0x0(r4)
-    beq L325e4
-    bge L325d0
-    cmpwi r5, 0x0
-    bge L325dc
-    b L32610
-    L325d0:
-    cmpwi r5, 0x3
-    bge L32610
-    b L325f0
-    L325dc:
-    li r3, 0x0
-    b L32614
-    L325e4:
-    lwz r3, 0x18c(r3)
-    bl fn_800A8978
-    b L32614
-    L325f0:
-    lwz r0, 0x1a0(r3)
-    lis r3, lbl_80275AC0@ha
-    addi r4, r3, lbl_80275AC0@l
-    clrrwi. r0, r0, 31
-    addi r3, r4, 0x527
-    beq L32614
-    addi r3, r4, 0x523
-    b L32614
-    L32610:
-    li r3, 0x0
-    L32614:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801325A8(void *arg0, void *arg1, int arg2) {
+    void *v = *(void **)arg1;
+
+    switch (arg2) {
+    case 0:
+        return 0;
+    case 1:
+        return (void *)fn_800A8978(*(void **)((char *)v + 0x18c));
+    case 2:
+        return (*(unsigned int *)((char *)v + 0x1a0) & 0x80000000) ? lbl_80275AC0 + 0x523 : lbl_80275AC0 + 0x527;
+    default:
+        return 0;
+    }
 }
 
 int fn_80132624(void *arg0, void *arg1, int arg2) {

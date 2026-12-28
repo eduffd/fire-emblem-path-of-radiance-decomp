@@ -9,7 +9,7 @@ extern void fn_8005BCF0(...);
 extern void fn_8005BE48(...);
 extern void fn_8005BF8C(...);
 extern void fn_8005BFE4(...);
-extern void fn_8005C0AC(...);
+extern int fn_8005C0AC(char *, char *);
 extern void fn_8005C144(...);
 extern void fn_8005C268(...);
 extern void fn_8005C368(...);
@@ -23,10 +23,10 @@ extern void fn_8005DFB8(...);
 extern void HeapFree(...);
 extern void fn_801ECE40(...);
 extern void fn_801ECECC(...);
-extern void fn_80238ADC(...);
-extern void strcmp(...);
-extern void strcpy(...);
-extern void strrchr(...);
+extern char *fn_80238ADC(char *);
+extern int strcmp(const char *, const char *);
+extern char *strcpy(char *, const char *);
+extern char *strrchr(const char *, int);
 
 extern unsigned char lbl_802F04E0[];
 extern unsigned char lbl_8030F4E0[];
@@ -315,49 +315,24 @@ asm void fn_8005BFE4(...) {
     blr
 }
 
-asm void fn_8005C0AC(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    mr r31, r4
-    lbz r0, 0x0(r4)
-    cmpwi r0, 0x2e
-    bne L5C0D0
-    addi r31, r31, 0x1
-    L5C0D0:
-    li r4, 0x2e
-    bl strrchr
-    mr. r4, r3
-    bne L5C0F4
-    lbz r0, 0x0(r31)
-    extsb r0, r0
-    cntlzw r0, r0
-    srwi r3, r0, 5
-    b L5C130
-    L5C0F4:
-    addi r3, r1, 0x18
-    addi r4, r4, 0x1
-    bl strcpy
-    addi r3, r1, 0x18
-    bl fn_80238ADC
-    mr r4, r31
-    addi r3, r1, 0x8
-    bl strcpy
-    addi r3, r1, 0x8
-    bl fn_80238ADC
-    addi r3, r1, 0x18
-    addi r4, r1, 0x8
-    bl strcmp
-    cntlzw r0, r3
-    srwi r3, r0, 5
-    L5C130:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+int fn_8005C0AC(char *arg0, char *arg1) {
+    char buf1[16];
+    char buf2[16];
+    char *ext = arg1;
+    char *dot;
+
+    if (*ext == '.') {
+        ext++;
+    }
+    dot = strrchr(arg0, '.');
+    if (dot == 0) {
+        return *ext == 0;
+    }
+    strcpy(buf1, dot + 1);
+    fn_80238ADC(buf1);
+    strcpy(buf2, ext);
+    fn_80238ADC(buf2);
+    return strcmp(buf1, buf2) == 0;
 }
 
 asm void fn_8005C144(...) {

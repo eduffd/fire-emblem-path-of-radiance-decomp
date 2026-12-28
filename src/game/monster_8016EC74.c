@@ -14,10 +14,10 @@ extern void fn_80023FF4(void *);
 extern void BuildMenuItems(...);
 extern void fn_80037E00(...);
 extern void fn_8003BE50(void *);
-extern void fn_8003C15C(...);
+extern void fn_8003C15C(void *);
 extern int fn_80091D74(void *);
 extern void fn_800951D0(...);
-extern void HasSkill(...);
+extern int HasSkill(void *, int);
 extern void fn_80138808(void *, void *);
 extern void fn_8013AC54(...);
 extern void fn_8013AD70(...);
@@ -143,57 +143,26 @@ void fn_8016EE7C(void) {
     fn_8003BE50(*(void **)BMapMenuState);
 }
 
-asm void fn_8016EEA8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BMapMenuState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lwz r31, BMapMenuState@l(r4)
-    li r4, 0x9
-    addi r3, r31, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L6eeec
-    ori r0, r30, 0x1
-    clrlwi r30, r0, 24
-    L6eeec:
-    mr r3, r31
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    beq L6ef04
-    ori r0, r30, 0x2
-    clrlwi r30, r0, 24
-    L6ef04:
-    clrlwi r0, r30, 24
-    cmpwi r0, 0x3
-    beq L6ef18
-    bge L6ef30
-    b L6ef30
-    L6ef18:
-    mr r3, r31
-    bl fn_8003C15C
-    mr r3, r29
-    li r4, 0x35
-    bl ProcJumpToLabel
-    b L6ef3c
-    L6ef30:
-    mr r3, r31
-    mr r4, r29
-    bl fn_80183BE4
-    L6ef3c:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8016EEA8(void *arg0) {
+    void *menu = *(void **)BMapMenuState;
+    unsigned char flags = 0;
+
+    if ((unsigned char)HasSkill((char *)menu + 0x1bc, 9) != 0) {
+        flags |= 1;
+    }
+    if ((unsigned char)fn_80091D74(menu) != 0) {
+        flags |= 2;
+    }
+    switch (flags) {
+    case 3:
+        fn_8003C15C(menu);
+        ProcJumpToLabel(arg0, 0x35);
+        break;
+    case 2:
+    default:
+        fn_80183BE4(menu, arg0);
+        break;
+    }
 }
 
 asm void fn_8016EF58(...) {

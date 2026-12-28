@@ -13,7 +13,7 @@ extern void fn_80023FF4(...);
 extern void fn_800241C8(...);
 extern void *BuildMenuItems(void *, void *, int);
 extern void *fn_800285C0(void *);
-extern void fn_8002C194(...);
+extern void fn_8002C194(void *, int);
 extern void GetItemSlot(...);
 extern void GetItemSlotByIndex(...);
 extern void fn_80037E00(...);
@@ -24,10 +24,10 @@ extern void fn_80071740(...);
 extern void fn_8008AB7C(...);
 extern void fn_80091CD8(void *);
 extern int fn_80091EF0(void *, void *);
-extern void fn_80091F70(...);
+extern int fn_80091F70(void *, void *);
 extern void fn_8009204C(...);
 extern void fn_80093088(...);
-extern void fn_80093218(...);
+extern int fn_80093218(void *, void *);
 extern void fn_800939FC(...);
 extern void fn_800949A4(...);
 extern void fn_80094CDC(...);
@@ -306,58 +306,24 @@ asm void fn_80075930(...) {
     blr
 }
 
-asm void fn_800759E8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r4, r3, BMapMenuState@l
-    lbz r0, 0x12(r4)
-    extsb. r0, r0
-    beq L75a10
-    li r3, 0x3
-    b L75a8c
-    L75a10:
-    lbz r0, 0x16(r4)
-    rlwinm. r0, r0, 0, 30, 30
-    beq L75a24
-    li r3, 0x3
-    b L75a8c
-    L75a24:
-    lwz r3, 0x0(r4)
-    lbz r4, 0xa(r4)
-    bl fn_8002C194
-    lis r3, lbl_802EF4E0@ha
-    lwz r0, lbl_802EF4E0@l(r3)
-    cmpwi r0, 0x0
-    bne L75a48
-    li r3, 0x3
-    b L75a8c
-    L75a48:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    bl fn_800285C0
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x200
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L75a88
-    li r3, 0x2
-    b L75a8c
-    L75a88:
-    li r3, 0x0
-    L75a8c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800759E8(void *arg0, void *arg1, void *arg2) {
+    void *slot;
+
+    if (*(signed char *)(BMapMenuState + 0x12) != 0) {
+        return 3;
+    }
+    if ((BMapMenuState[0x16] & 2) != 0) {
+        return 3;
+    }
+    fn_8002C194(*(void **)BMapMenuState, BMapMenuState[0xa]);
+    if (*(int *)lbl_802EF4E0 == 0) {
+        return 3;
+    }
+    slot = (void *)fn_800285C0(BMapMenuState);
+    if ((*(unsigned long long *)GetItemFlags(slot) & 0x200) != 0) {
+        return 2;
+    }
+    return 0;
 }
 
 asm void fn_80075A9C(...) {
@@ -751,55 +717,23 @@ asm void fn_80075FE4(...) {
     blr
 }
 
-asm void fn_80076010(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    bl fn_800285C0
-    lwz r30, 0x0(r3)
-    lis r3, BMapMenuState@ha
-    lwz r31, BMapMenuState@l(r3)
-    cmplwi r30, 0x0
-    beq L7604c
-    lbz r0, 0x12(r30)
-    b L76050
-    L7604c:
-    li r0, 0xc
-    L76050:
-    clrlwi r0, r0, 24
-    cmplwi r0, 0x7
-    bne L76064
-    li r3, 0x3
-    b L760a0
-    L76064:
-    mr r3, r31
-    mr r4, r30
-    bl fn_80091F70
-    clrlwi. r0, r3, 24
-    beq L76080
-    li r3, 0x0
-    b L760a0
-    L76080:
-    mr r3, r31
-    mr r4, r30
-    bl fn_80093218
-    clrlwi r3, r3, 24
-    neg r0, r3
-    or r0, r0, r3
-    srawi r3, r0, 31
-    addi r3, r3, 0x3
-    L760a0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80076010(void *arg0, void *arg1, void *arg2) {
+    Slot *slot;
+    void *work;
+    void *item;
+    unsigned char v;
+
+    slot = (Slot *)fn_800285C0(BMapMenuState);
+    item = slot->unk0;
+    work = *(void **)BMapMenuState;
+    v = item ? *(unsigned char *)((char *)item + 0x12) : 0xc;
+    if (v == 7) {
+        return 3;
+    }
+    if ((unsigned char)fn_80091F70(work, item) != 0) {
+        return 0;
+    }
+    return (unsigned char)fn_80093218(work, item) != 0 ? 2 : 3;
 }
 
 int fn_800760B8(void *a, void *b, void *c) {

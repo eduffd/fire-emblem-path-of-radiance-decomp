@@ -24,13 +24,13 @@ extern void fn_80079380(...);
 extern void OperatorDelete(void *arg0);
 extern void HeapAlloc(...);
 extern void fn_80109180(...);
-extern void fn_80109BB4(...);
+extern void fn_80109BB4(void *, unsigned char);
 extern void fn_80109C80(...);
 extern unsigned char fn_80120C2C(void);
 extern void fn_80120CFC(void *arg0);
-extern void fn_80121630(...);
+extern void fn_80121630(void *);
 extern void fn_80122A74(void *arg0, void *arg1);
-extern void StartSoundEffect(...);
+extern void StartSoundEffect(void *, int);
 
 extern unsigned char lbl_80274D60[];
 extern unsigned char lbl_80290288[];
@@ -284,56 +284,29 @@ asm void fn_80122450(...) {
     blr
 }
 
-asm void fn_80122524(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    la r3, lbl_80367A58
-    bl fn_80120CFC
-    bl fn_80120C2C
-    clrlwi. r0, r3, 24
-    bne L22558
-    lhz r0, lbl_80367A58(r0)
-    rlwinm. r0, r0, 0, 29, 29
-    beq L2259c
-    L22558:
-    lis r3, lbl_80274D60@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80274D60@l
-    addi r3, r3, 0x3d
-    bl StartSoundEffect
-    lwz r0, 0x30(r31)
-    cmplwi r0, 0x0
-    beq L22584
-    lwz r3, 0x38(r31)
-    li r4, 0x8
-    bl fn_80109BB4
-    L22584:
-    mr r3, r31
-    bl ProcClearCallback
-    lhz r0, lbl_80367A58(r0)
-    rlwinm r0, r0, 0, 23, 21
-    sth r0, lbl_80367A58(r0)
-    b L225c0
-    L2259c:
-    lwz r3, lbl_80367240(r0)
-    lwz r4, 0x4(r3)
-    lwz r0, 0x8(r3)
-    xor r0, r0, r4
-    and r0, r4, r0
-    rlwinm. r0, r0, 0, 27, 27
-    beq L225c0
-    mr r3, r31
-    bl fn_80121630
-    L225c0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80122524(void *arg0) {
+    int a;
+    int b;
+    void *q;
+    int *p;
+
+    fn_80120CFC(&lbl_80367A58);
+    if (fn_80120C2C() || (lbl_80367A58 & 4)) {
+        StartSoundEffect(lbl_80274D60 + 0x3d, 0x64);
+        if (*(void **)((char *)arg0 + 0x30) != 0) {
+            fn_80109BB4(*(void **)((char *)arg0 + 0x38), 8);
+        }
+        ProcClearCallback(arg0);
+        lbl_80367A58 &= ~0x200;
+    } else {
+        q = (void *)lbl_80367240;
+        p = (int *)((char *)q + 4);
+        a = *p;
+        b = p[1];
+        if (a & (b ^ a) & 0x10) {
+            fn_80121630(arg0);
+        }
+    }
 }
 
 asm void fn_801225D4(...) {
