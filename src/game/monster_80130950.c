@@ -1849,50 +1849,21 @@ asm void fn_8013236C(...) {
     blr
 }
 
-asm void fn_80132414(...) {
-    nofralloc
-    cmpwi r4, 0x3
-    beq L32460
-    bge L32430
-    cmpwi r4, 0x1
-    beq L32440
-    bge L32450
-    b L32490
-    L32430:
-    cmpwi r4, 0x5
-    beq L32480
-    bge L32490
-    b L32470
-    L32440:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x4c4
-    blr
-    L32450:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x4d9
-    blr
-    L32460:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x4eb
-    blr
-    L32470:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x4fe
-    blr
-    L32480:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x510
-    blr
-    L32490:
-    lis r3, lbl_80275AC0@ha
-    addi r3, r3, lbl_80275AC0@l
-    addi r3, r3, 0x247
-    blr
+unsigned char *fn_80132414(void *arg0, int arg1) {
+    switch (arg1) {
+    case 1:
+        return lbl_80275AC0 + 0x4c4;
+    case 2:
+        return lbl_80275AC0 + 0x4d9;
+    case 3:
+        return lbl_80275AC0 + 0x4eb;
+    case 4:
+        return lbl_80275AC0 + 0x4fe;
+    case 5:
+        return lbl_80275AC0 + 0x510;
+    default:
+        return lbl_80275AC0 + 0x247;
+    }
 }
 
 void fn_801324A0(int arg0, int arg1, int* arg2, int* arg3, int* arg4, int* arg5) {
@@ -1976,47 +1947,27 @@ unsigned char *fn_80132688(void *arg0, int arg1) {
     }
 }
 
-asm void fn_801326D0(...) {
-    nofralloc
-    cmpwi r4, 0x1
-    beq L32714
-    bge L326e8
-    cmpwi r4, 0x0
-    bge L326f4
-    blr
-    L326e8:
-    cmpwi r4, 0x3
-    bgelr
-    b L32738
-    L326f4:
-    li r4, 0x0
-    li r3, 0x30
-    stw r4, 0x0(r5)
-    li r0, 0x14
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L32714:
-    li r0, 0x0
-    li r4, 0x14
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x28
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L32738:
-    li r0, 0x0
-    li r4, 0x2bc
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x2d0
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
+void fn_801326D0(int arg0, int arg1, int *arg2, int *arg3, int *arg4, int *arg5) {
+    switch (arg1) {
+    case 0:
+        *arg2 = 0;
+        *arg3 = 0;
+        *arg4 = 0x30;
+        *arg5 = 0x14;
+        break;
+    case 1:
+        *arg2 = 0;
+        *arg3 = 0x14;
+        *arg4 = 0x30;
+        *arg5 = 0x28;
+        break;
+    case 2:
+        *arg2 = 0;
+        *arg3 = 0x2bc;
+        *arg4 = 0x30;
+        *arg5 = 0x2d0;
+        break;
+    }
 }
 
 asm void fn_8013275C(...) {

@@ -837,90 +837,41 @@ asm void fn_8001CC48(...) {
     blr
 }
 
-asm void fn_8001CCE4(...) {
-    nofralloc
-    clrlwi r0, r3, 24
-    cmplwi r0, 0xfb
-    blt L1CCF8
-    li r0, 0xfb
-    b L1CD4C
-    L1CCF8:
-    cmplwi r0, 0xb5
-    blt L1CD08
-    li r0, 0xb5
-    b L1CD4C
-    L1CD08:
-    cmplwi r0, 0x79
-    blt L1CD18
-    li r0, 0x79
-    b L1CD4C
-    L1CD18:
-    cmplwi r0, 0x47
-    blt L1CD28
-    li r0, 0x47
-    b L1CD4C
-    L1CD28:
-    cmplwi r0, 0x1f
-    blt L1CD38
-    li r0, 0x1f
-    b L1CD4C
-    L1CD38:
-    cmplwi r0, 0x1
-    blt L1CD48
-    li r0, 0x1
-    b L1CD4C
-    L1CD48:
-    li r0, 0x0
-    L1CD4C:
-    clrlwi r0, r0, 24
-    cmpwi r0, 0x47
-    beq L1CDC4
-    bge L1CD80
-    cmpwi r0, 0x1
-    beq L1CDB4
-    bge L1CD74
-    cmpwi r0, 0x0
-    bge L1CDA4
-    b L1CDDC
-    L1CD74:
-    cmpwi r0, 0x1f
-    beq L1CDBC
-    b L1CDDC
-    L1CD80:
-    cmpwi r0, 0xb5
-    beq L1CDD4
-    bge L1CD98
-    cmpwi r0, 0x79
-    beq L1CDCC
-    b L1CDDC
-    L1CD98:
-    cmpwi r0, 0xfb
-    beq L1CDAC
-    b L1CDDC
-    L1CDA4:
-    li r3, 0x0
-    blr
-    L1CDAC:
-    li r3, 0xfb
-    blr
-    L1CDB4:
-    li r3, 0x1f
-    blr
-    L1CDBC:
-    li r3, 0x47
-    blr
-    L1CDC4:
-    li r3, 0x79
-    blr
-    L1CDCC:
-    li r3, 0xb5
-    blr
-    L1CDD4:
-    li r3, 0xfb
-    blr
-    L1CDDC:
-    li r3, 0x0
-    blr
+int fn_8001CCE4(unsigned char arg0) {
+    unsigned char v;
+    v = arg0;
+    if (v >= 0xfb) {
+        v = 0xfb;
+    } else if (v >= 0xb5) {
+        v = 0xb5;
+    } else if (v >= 0x79) {
+        v = 0x79;
+    } else if (v >= 0x47) {
+        v = 0x47;
+    } else if (v >= 0x1f) {
+        v = 0x1f;
+    } else if (v >= 1) {
+        v = 1;
+    } else {
+        v = 0;
+    }
+    switch (v) {
+    case 0:
+        return 0;
+    case 0xfb:
+        return 0xfb;
+    case 1:
+        return 0x1f;
+    case 0x1f:
+        return 0x47;
+    case 0x47:
+        return 0x79;
+    case 0x79:
+        return 0xb5;
+    case 0xb5:
+        return 0xfb;
+    }
+    return 0;
 }
 
 asm void fn_8001CDE4(...) {

@@ -1,6 +1,6 @@
 
 extern void fn_8000CEE4(...);
-extern void FindNamedEntry(...);
+extern void *FindNamedEntry(void *);
 extern void fn_80016BDC(...);
 extern void fn_80019E04(...);
 extern void fn_8001D500(...);
@@ -52,134 +52,68 @@ extern void *lbl_803678F8;
 extern float lbl_8036A0A0;
 extern double lbl_8036A0A8;
 
-asm void fn_800F8390(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lwz r0, lbl_803678F4(r0)
-    lwz r3, lbl_803678F8(r0)
-    cmpwi r0, 0x0
-    lwz r30, 0x10(r3)
-    bne LF83d0
-    lwz r3, 0x238(r29)
-    bl FindNamedEntry
-    b LF83d8
-    LF83d0:
-    lwz r3, 0x23c(r29)
-    bl FindNamedEntry
-    LF83d8:
-    cmpwi r30, 0x0
-    beq LF8420
-    b LF83ec
-    LF83e4:
-    addi r3, r3, 0x1c
-    addi r31, r31, 0x1
-    LF83ec:
-    lwz r0, 0x0(r3)
-    cmpwi r0, 0x0
-    bne LF83e4
-    lwz r0, 0xc(r3)
-    cmpw r0, r30
-    bne LF83e4
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF8418
-    stb r31, 0x250(r29)
-    b LF8440
-    LF8418:
-    stb r31, 0x251(r29)
-    b LF8440
-    LF8420:
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF8438
-    li r0, 0x0
-    stb r0, 0x250(r29)
-    b LF8440
-    LF8438:
-    li r0, 0x0
-    stb r0, 0x251(r29)
-    LF8440:
-    li r0, 0x1
-    stb r0, lbl_803678F0(r0)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800F8390(void *arg0) {
+    int counter;
+    int target;
+    void *list;
+
+    counter = 0;
+    target = *(int *)((char *)lbl_803678F8 + 0x10);
+    if (lbl_803678F4 == 0) {
+        list = FindNamedEntry(*(void **)((char *)arg0 + 0x238));
+    } else {
+        list = FindNamedEntry(*(void **)((char *)arg0 + 0x23c));
+    }
+    if (target != 0) {
+        while (*(int *)list != 0 || *(int *)((char *)list + 0xc) != target) {
+            list = (char *)list + 0x1c;
+            counter++;
+        }
+        if (lbl_803678F4 == 0) {
+            *(unsigned char *)((char *)arg0 + 0x250) = counter;
+        } else {
+            *(unsigned char *)((char *)arg0 + 0x251) = counter;
+        }
+    } else {
+        if (lbl_803678F4 == 0) {
+            *(unsigned char *)((char *)arg0 + 0x250) = 0;
+        } else {
+            *(unsigned char *)((char *)arg0 + 0x251) = 0;
+        }
+    }
+    lbl_803678F0 = 1;
 }
 
-asm void fn_800F8464(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lwz r0, lbl_803678F4(r0)
-    lwz r3, lbl_803678F8(r0)
-    cmpwi r0, 0x0
-    lwz r30, 0x10(r3)
-    bne LF84a4
-    lwz r3, 0x238(r29)
-    bl FindNamedEntry
-    b LF84ac
-    LF84a4:
-    lwz r3, 0x23c(r29)
-    bl FindNamedEntry
-    LF84ac:
-    cmpwi r30, 0x0
-    beq LF84f4
-    b LF84c0
-    LF84b8:
-    addi r3, r3, 0x1c
-    addi r31, r31, 0x1
-    LF84c0:
-    lwz r0, 0x0(r3)
-    cmpwi r0, 0x0
-    bne LF84b8
-    lwz r0, 0xc(r3)
-    cmpw r0, r30
-    bne LF84b8
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF84ec
-    stb r31, 0x250(r29)
-    b LF8514
-    LF84ec:
-    stb r31, 0x251(r29)
-    b LF8514
-    LF84f4:
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF850c
-    li r0, 0x0
-    stb r0, 0x250(r29)
-    b LF8514
-    LF850c:
-    li r0, 0x0
-    stb r0, 0x251(r29)
-    LF8514:
-    li r0, 0x1
-    stb r0, lbl_803678F0(r0)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800F8464(void *arg0) {
+    int counter;
+    int target;
+    void *list;
+
+    counter = 0;
+    target = *(int *)((char *)lbl_803678F8 + 0x10);
+    if (lbl_803678F4 == 0) {
+        list = FindNamedEntry(*(void **)((char *)arg0 + 0x238));
+    } else {
+        list = FindNamedEntry(*(void **)((char *)arg0 + 0x23c));
+    }
+    if (target != 0) {
+        while (*(int *)list != 0 || *(int *)((char *)list + 0xc) != target) {
+            list = (char *)list + 0x1c;
+            counter++;
+        }
+        if (lbl_803678F4 == 0) {
+            *(unsigned char *)((char *)arg0 + 0x250) = counter;
+        } else {
+            *(unsigned char *)((char *)arg0 + 0x251) = counter;
+        }
+    } else {
+        if (lbl_803678F4 == 0) {
+            *(unsigned char *)((char *)arg0 + 0x250) = 0;
+        } else {
+            *(unsigned char *)((char *)arg0 + 0x251) = 0;
+        }
+    }
+    lbl_803678F0 = 1;
 }
 
 void fn_800F8538(void *arg0) {

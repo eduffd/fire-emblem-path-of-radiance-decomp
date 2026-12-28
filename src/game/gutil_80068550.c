@@ -11,7 +11,7 @@ extern void GXLoadTlut(...);
 extern void GXSetChanAmbColor(...);
 extern void GXSetChanCtrl(...);
 extern void GXSetChanMatColor(...);
-extern void GXSetCullMode(...);
+extern void GXSetCullMode(int);
 extern void GXSetNumChans(...);
 extern void GXSetNumIndStages(int);
 extern void GXSetNumTevStages(...);
@@ -827,67 +827,32 @@ asm void fn_80068D84(...) {
     blr
 }
 
-asm void fn_80069010(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, 0x0(r3)
-    rlwinm. r0, r0, 0, 19, 19
-    beq L69078
-    lhz r0, 0x8(r4)
-    rlwinm r0, r0, 0, 19, 20
-    cmpwi r0, 0x1000
-    beq L69060
-    bge L69048
-    cmpwi r0, 0x800
-    beq L69054
-    b L690c4
-    L69048:
-    cmpwi r0, 0x1800
-    beq L6906c
-    b L690c4
-    L69054:
-    li r3, 0x2
-    bl GXSetCullMode
-    b L690c4
-    L69060:
-    li r3, 0x1
-    bl GXSetCullMode
-    b L690c4
-    L6906c:
-    li r3, 0x3
-    bl GXSetCullMode
-    b L690c4
-    L69078:
-    lhz r0, 0x8(r4)
-    rlwinm r0, r0, 0, 19, 20
-    cmpwi r0, 0x1000
-    beq L690b0
-    bge L69098
-    cmpwi r0, 0x800
-    beq L690a4
-    b L690c4
-    L69098:
-    cmpwi r0, 0x1800
-    beq L690bc
-    b L690c4
-    L690a4:
-    li r3, 0x1
-    bl GXSetCullMode
-    b L690c4
-    L690b0:
-    li r3, 0x2
-    bl GXSetCullMode
-    b L690c4
-    L690bc:
-    li r3, 0x0
-    bl GXSetCullMode
-    L690c4:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80069010(void *arg0, void *arg1) {
+    if (*(int *)arg0 & 0x1000) {
+        switch (*(unsigned short *)((char *)arg1 + 8) & 0x1800) {
+        case 0x800:
+            GXSetCullMode(2);
+            break;
+        case 0x1000:
+            GXSetCullMode(1);
+            break;
+        case 0x1800:
+            GXSetCullMode(3);
+            break;
+        }
+    } else {
+        switch (*(unsigned short *)((char *)arg1 + 8) & 0x1800) {
+        case 0x800:
+            GXSetCullMode(1);
+            break;
+        case 0x1000:
+            GXSetCullMode(2);
+            break;
+        case 0x1800:
+            GXSetCullMode(0);
+            break;
+        }
+    }
 }
 
 asm void fn_800690D4(...) {
