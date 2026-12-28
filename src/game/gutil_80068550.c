@@ -48,7 +48,7 @@ extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void BuildTranslationMatrix(...);
 extern void BuildScaleMatrix(...);
-extern void strcmp(...);
+extern int strcmp(const char *, const char *);
 
 extern unsigned char lbl_8026B7F8[];
 extern unsigned char lbl_80285E88[];
@@ -625,46 +625,18 @@ asm void fn_800688D4(...) {
     blr
 }
 
-asm void fn_80068CFC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    b L68d54
-    L68d2c:
-    lwz r3, 0x34(r28)
-    mr r4, r29
-    lwzx r3, r3, r31
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L68d4c
-    li r3, 0x1
-    b L68d64
-    L68d4c:
-    addi r31, r31, 0x20
-    addi r30, r30, 0x1
-    L68d54:
-    lhz r0, 0x54(r28)
-    cmpw r30, r0
-    blt L68d2c
-    li r3, 0x0
-    L68d64:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80068CFC(void *arg0, char *arg1) {
+    int offset = 0;
+    int i = 0;
+
+    while (i < *(unsigned short *)((char *)arg0 + 0x54)) {
+        if (strcmp(*(char **)((char *)*(char **)((char *)arg0 + 0x34) + offset), arg1) == 0) {
+            return 1;
+        }
+        offset += 0x20;
+        i++;
+    }
+    return 0;
 }
 
 asm void fn_80068D84(...) {

@@ -1,5 +1,5 @@
 
-extern void fn_800C4240(...);
+extern void *fn_800C4240(int, void *);
 extern void fn_800C426C(...);
 extern int fn_800DF6B0(int);
 extern int fn_800E0340(void *, int, int);
@@ -11,7 +11,7 @@ extern void fn_800E0A94(...);
 extern void fn_800E0C44(...);
 extern void fn_800E0EE0(int *arg0, int *arg1, int *arg2);
 extern void fn_800E0F2C(...);
-extern void fn_800E0FBC(...);
+extern void fn_800E0FBC(void *arg0, int arg1);
 extern void fn_800E103C(...);
 extern void fn_800E1340(...);
 extern void fn_800E14E4(...);
@@ -1021,44 +1021,20 @@ asm void fn_800E0F2C(...) {
     blr
 }
 
-asm void fn_800E0FBC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    li r3, 0x0
-    lwz r31, lbl_80366E60(r0)
-    b LE1010
-    LE0fe8:
-    slwi r3, r30, 2
-    la r4, lbl_803687D0
-    bl fn_800C4240
-    cmplwi r3, 0x0
-    beq LE1004
-    mr r31, r30
-    b LE1018
-    LE1004:
-    srwi r0, r30, 31
-    add r0, r0, r30
-    srawi r30, r0, 1
-    LE1010:
-    cmpwi r30, 0x0
-    bgt LE0fe8
-    LE1018:
-    stw r3, 0x0(r29)
-    stw r31, 0x4(r29)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800E0FBC(void *arg0, int arg1) {
+    void *result = 0;
+    int best = lbl_80366E60;
+
+    while (arg1 > 0) {
+        result = fn_800C4240(arg1 * 4, &lbl_803687D0);
+        if (result != 0) {
+            best = arg1;
+            break;
+        }
+        arg1 /= 2;
+    }
+    *(void **)arg0 = result;
+    *(int *)((char *)arg0 + 4) = best;
 }
 
 asm void fn_800E103C(...) {

@@ -1,6 +1,6 @@
 
 extern void FindNamedEntry(...);
-extern void fn_80019E24(...);
+extern unsigned int fn_80019E24(int);
 extern signed char fn_800C2ACC(char *, int);
 extern signed char fn_800C2BA8(char *, int);
 extern signed char fn_800C2C84(char *, int);
@@ -12,7 +12,7 @@ extern void fn_800C3260(...);
 extern void OperatorDelete(void *);
 extern void fn_8017A574(void *, unsigned int);
 extern void fn_8017A5C4(void *, int);
-extern void fn_8017A9B0(...);
+extern unsigned short fn_8017A9B0(void *);
 extern void strcat(...);
 extern void strcmp(...);
 extern void strcpy(...);
@@ -122,58 +122,34 @@ asm void fn_8001C0C8(...) {
     blr
 }
 
-asm void fn_8001C15C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    mr r3, r31
-    bl fn_8017A9B0
-    clrlwi. r3, r3, 16
-    bne L1C1F0
-    lwz r4, 0x4(r31)
-    li r3, 0x0
-    addi r0, r4, 0x2
-    stw r0, 0x4(r31)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r30)
-    stw r3, 0x0(r30)
-    stb r3, 0x4(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 7, 24, 24
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    rlwimi r0, r3, 6, 25, 25
-    stb r0, 0x5(r30)
-    lbz r0, 0x5(r30)
-    clrlwi. r4, r0, 26
-    beq L1C204
-    lis r3, lbl_803206EC@ha
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C3220
-    lbz r0, 0x5(r30)
-    li r3, 0x0
-    rlwimi r0, r3, 0, 26, 31
-    stb r0, 0x5(r30)
-    b L1C204
-    L1C1F0:
-    bl fn_80019E24
-    stw r3, 0x0(r30)
-    mr r3, r31
-    bl fn_8017A9B0
-    sth r3, 0x4(r30)
-    L1C204:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct {
+    unsigned int w0;
+    unsigned char b4;
+    unsigned char fA : 1;
+    unsigned char fB : 1;
+    unsigned char f6 : 6;
+} ItemFlagsC15C;
+
+void fn_8001C15C(void *arg0, void *arg1) {
+    ItemFlagsC15C *t = (ItemFlagsC15C *)arg0;
+    unsigned short v;
+
+    v = fn_8017A9B0(arg1);
+    if (v == 0) {
+        *(int *)((char *)arg1 + 4) += 2;
+        t->f6 = 0;
+        t->w0 = 0;
+        t->b4 = 0;
+        t->fA = 0;
+        t->fB = 0;
+        if (t->f6 != 0) {
+            fn_800C3220(lbl_803206EC, t->f6);
+            t->f6 = 0;
+        }
+    } else {
+        t->w0 = fn_80019E24(v);
+        *(unsigned short *)((char *)t + 4) = fn_8017A9B0(arg1);
+    }
 }
 
 void fn_8001C21C(void *arg0, void *arg1) {

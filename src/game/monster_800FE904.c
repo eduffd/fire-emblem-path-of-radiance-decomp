@@ -23,7 +23,7 @@ extern void fn_800280C8(void);
 extern void fn_800288E4(void);
 extern void fn_8002C47C(void *, int);
 extern void fn_8002C618(void);
-extern void fn_8002C6F4(void);
+extern void fn_8002C6F4(void **, signed char, signed char);
 extern void fn_8002F6E8(void);
 extern void fn_8002F728(void *);
 extern void GetItemSlot(void);
@@ -596,57 +596,15 @@ asm void fn_800FFA78(...) {
     blr
 }
 
-asm void fn_800FFB4C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r7, lbl_8028EAB8@ha
-    lis r6, lbl_80284E20@ha
-    stw r0, 0x24(r1)
-    addi r0, r6, lbl_80284E20@l
-    lis r6, lbl_802EF4E0@ha
-    addi r7, r7, lbl_8028EAB8@l
-    stw r31, 0x1c(r1)
-    addi r31, r1, 0x8
-    stw r30, 0x18(r1)
-    mr r30, r5
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    stw r0, 0x8(r1)
-    addi r0, r6, lbl_802EF4E0@l
-    mr r3, r0
-    stw r7, 0x8(r1)
-    bl fn_8002F728
-    extsh. r0, r30
-    bge LFfbb4
-    lbz r5, 0x19f(r28)
-    extsb r5, r5
-    b LFfbb8
-    LFfbb4:
-    extsh r5, r30
-    LFfbb8:
-    extsh. r0, r29
-    mr r3, r31
-    bge LFfbd0
-    lbz r0, 0x19e(r28)
-    extsb r0, r0
-    b LFfbd4
-    LFfbd0:
-    extsh r0, r29
-    LFfbd4:
-    extsb r4, r0
-    extsb r5, r5
-    bl fn_8002C6F4
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800FFB4C(void *arg0, short arg1, short arg2) {
+    void *local;
+    void **localp = &local;
+    local = lbl_80284E20;
+    local = lbl_8028EAB8;
+    fn_8002F728(lbl_802EF4E0);
+    fn_8002C6F4(localp,
+        (signed char)(arg1 < 0 ? *(signed char *)((char *)arg0 + 0x19e) : arg1),
+        (signed char)(arg2 < 0 ? *(signed char *)((char *)arg0 + 0x19f) : arg2));
 }
 
 typedef struct {

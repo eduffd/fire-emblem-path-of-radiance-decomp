@@ -47,7 +47,7 @@ extern void fn_800E5418(...);
 extern void fn_800E574C(...);
 extern void fn_800E6058(...);
 extern void *fn_800E6D68(void *, short);
-extern void fn_800E6DC8(...);
+extern void fn_800E6DC8(void *);
 extern void fn_800E8008(...);
 extern void fn_800E88A8(...);
 extern void fn_800E9464(...);
@@ -1637,48 +1637,38 @@ void *fn_800E6D68(void *arg0, short arg1) {
     return arg0;
 }
 
-asm void fn_800E6DC8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lwz r0, 0x4(r3)
-    lwz r31, 0x8(r3)
-    mulli r0, r0, 0x1c
-    add r30, r31, r0
-    b LE6e30
-    LE6df8:
-    subic. r30, r30, 0x1c
-    beq LE6e30
-    addic. r0, r30, 0xc
-    beq LE6e18
-    lwz r3, 0x14(r30)
-    cmplwi r3, 0x0
-    beq LE6e18
-    bl OperatorDelete
-    LE6e18:
-    cmplwi r30, 0x0
-    beq LE6e30
-    lwz r3, 0x8(r30)
-    cmplwi r3, 0x0
-    beq LE6e30
-    bl OperatorDelete
-    LE6e30:
-    cmplw r30, r31
-    bgt LE6df8
-    li r0, 0x0
-    stw r0, 0x4(r29)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+typedef struct {
+    unsigned char pad[8];
+    void *f8;
+    unsigned char arr[4];
+    unsigned char pad10[4];
+    void *f14;
+    unsigned char pad18[4];
+} Entry;
+
+void fn_800E6DC8(void *arg0) {
+    Entry *base;
+    Entry *p;
+    int count;
+
+    base = *(Entry **)((char *)arg0 + 8);
+    count = *(int *)((char *)arg0 + 4);
+    p = base + count;
+    while (p > base) {
+        if (--p) {
+            if (p->arr) {
+                if (*(void **)((char *)p + 0x14)) {
+                    OperatorDelete(*(void **)((char *)p + 0x14));
+                }
+            }
+            if (p) {
+                if (p->f8) {
+                    OperatorDelete(p->f8);
+                }
+            }
+        }
+    }
+    *(int *)((char *)arg0 + 4) = 0;
 }
 
 asm void fn_800E6E5C(...) {
