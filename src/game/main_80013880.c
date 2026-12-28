@@ -1,16 +1,16 @@
 
 extern void fn_8000D1D0(...);
-extern void FindNamedEntry(...);
+extern void* FindNamedEntry(void* arg0);
 extern void fn_8000D3EC(...);
 extern void fn_80011A5C(...);
 extern void fn_80011EDC(void *);
 extern void fn_800140B4(...);
-extern void fn_800142B0(...);
+extern void fn_800142B0(int arg0);
 extern void fn_8005C4C4(...);
 extern void fn_8005C6A0(...);
 extern void fn_8005C7E8(...);
 extern void fn_8005C84C(...);
-extern void HeapAllocWrapper(...);
+extern void* HeapAllocWrapper(int arg0, void* arg1, int arg2);
 extern void strcmp(...);
 
 extern unsigned char lbl_80267E28[];
@@ -170,32 +170,21 @@ asm void fn_80013A6C(...) {
     blr
 }
 
-asm void fn_80013A90(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r4, lbl_803671A4(r0)
-    stw r4, lbl_80367180(r0)
-    lwz r0, 0x18(r4)
-    stw r0, lbl_8036718C(r0)
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    stw r3, lbl_80367184(r0)
-    bne L_80013ACC
-    li r3, 0x5
-    bl fn_800142B0
-    li r3, 0x0
-    b L_80013AD8
-    L_80013ACC:
-    li r0, 0x0
-    li r3, 0x1
-    stw r0, lbl_80367188(r0)
-    L_80013AD8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80013A90(void *arg0) {
+    void *p;
+    void *result;
+
+    p = (void *)lbl_803671A4;
+    lbl_80367180 = (int)p;
+    lbl_8036718C = *(int *)((char *)p + 0x18);
+    result = FindNamedEntry(arg0);
+    lbl_80367184 = (int)result;
+    if (result == 0) {
+        fn_800142B0(5);
+        return 0;
+    }
+    lbl_80367188 = 0;
+    return 1;
 }
 
 asm void RegisterScriptCommand(...) {
@@ -539,47 +528,25 @@ void fn_80013F48(void* arg) {
     *(unsigned char*)((char*)p + 0x1c) = 0;
 }
 
-asm void fn_80013F6C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80267E28@ha
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r31, 0xc(r1)
-    mr r31, r4
-    addi r4, r5, lbl_80267E28@l
-    li r5, 0x0
-    stw r30, 0x8(r1)
-    mr r30, r3
-    slwi r3, r31, 2
-    stw r0, lbl_803671A8(r0)
-    bl HeapAllocWrapper
-    stw r3, 0x0(r30)
-    lwz r0, 0x0(r30)
-    cmplwi r0, 0x0
-    bne L_80013FC4
-    li r0, 0x4
-    li r3, 0x0
-    stw r0, lbl_803671A8(r0)
-    b L_80013FE8
-    L_80013FC4:
-    stw r31, 0x4(r30)
-    li r0, 0x0
-    li r3, 0x1
-    lwz r4, 0x0(r30)
-    stw r4, 0x18(r30)
-    stw r0, 0x10(r30)
-    stw r0, 0x14(r30)
-    stw r0, 0xc(r30)
-    stw r0, 0x8(r30)
-    L_80013FE8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80013F6C(void *arg0, int arg1) {
+    char *p;
+    void *alloc;
+
+    p = (char *)arg0;
+    lbl_803671A8 = 0;
+    alloc = HeapAllocWrapper(arg1 << 2, lbl_80267E28, 0);
+    *(void **)p = alloc;
+    if (*(void **)p == 0) {
+        lbl_803671A8 = 4;
+        return 0;
+    }
+    *(int *)(p + 4) = arg1;
+    *(int *)(p + 0x18) = *(int *)p;
+    *(int *)(p + 0x10) = 0;
+    *(int *)(p + 0x14) = 0;
+    *(int *)(p + 0xc) = 0;
+    *(int *)(p + 0x8) = 0;
+    return 1;
 }
 
 asm void fn_80014000(...) {

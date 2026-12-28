@@ -1544,40 +1544,24 @@ asm void fn_80094614(...) {
     blr
 }
 
-asm void fn_800946F0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r3
-    L94714:
-    mr r3, r29
-    mr r4, r30
-    bl GetItemSlotByIndex
-    cmplwi r3, 0x0
-    beq L94740
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    beq L94740
-    lbz r0, 0x5(r3)
-    rlwimi r0, r31, 6, 25, 25
-    stb r0, 0x5(r3)
-    L94740:
-    addi r30, r30, 0x1
-    cmpwi r30, 0x8
-    blt L94714
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+typedef struct {
+    void *unk0;
+    unsigned char unk4;
+    unsigned char bit7 : 1;
+    unsigned char bit6 : 1;
+    unsigned char rest : 6;
+} Slot946F0;
+
+void fn_800946F0(void *arg0) {
+    int i;
+    Slot946F0 *slot;
+
+    for (i = 0; i < 8; i++) {
+        slot = (Slot946F0 *)GetItemSlotByIndex(arg0, i);
+        if (slot != 0 && *(void **)slot != 0) {
+            slot->bit6 = 0;
+        }
+    }
 }
 
 asm void fn_80094768(...) {
