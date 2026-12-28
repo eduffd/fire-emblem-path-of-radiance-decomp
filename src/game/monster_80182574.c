@@ -23,13 +23,13 @@ extern void fn_80091A1C(void *);
 extern void fn_8009339C(...);
 extern void fn_800AA794(...);
 extern void fn_800BE968(...);
-extern void fn_800F5504(...);
-extern void fn_800FB5C8(...);
+extern unsigned char fn_800F5504(void *, int);
+extern int fn_800FB5C8(void *);
 extern void fn_800FB96C(char, char, char, int,
                         char, char, char, char, char);
 extern void fn_80101448(...);
-extern void fn_801014BC(...);
-extern void fn_80101F0C(...);
+extern void fn_801014BC(void *, int, int, int, int, int, int, int);
+extern unsigned char fn_80101F0C(void *, void *, short *, short *);
 extern int fn_801025BC(void *, void *, void *);
 extern int HasSkill(void *, int);
 extern void fn_8010AC58(void *);
@@ -40,7 +40,7 @@ extern unsigned char fn_8010BEB8(void *);
 extern unsigned char fn_8010C244(void *);
 extern unsigned char fn_8010C4B0(void *);
 extern unsigned char fn_8010C504(void *);
-extern void fn_8010F52C(...);
+extern unsigned char fn_8010F52C(void *, void *);
 extern unsigned char fn_8010F670(void *, void *);
 extern void StartSoundEffect(...);
 extern void *fn_8014C5A8(void *, int);
@@ -48,7 +48,7 @@ extern void fn_8014CBD8(...);
 extern int fn_80182C84(void *);
 extern void fn_80182CE4(...);
 extern int fn_80182E80(void *);
-extern void fn_8018D4CC(...);
+extern unsigned char fn_8018D4CC(void *, void *);
 extern void fn_801A6F34(...);
 extern void fn_801A7A68(...);
 
@@ -333,106 +333,32 @@ asm void fn_8018286C(...) {
     blr
 }
 
-asm void fn_80182A0C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, fn_80182C84@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, fn_80182C84@l
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    bl fn_8010F52C
-    clrlwi. r0, r3, 24
-    bne L82aac
-    lis r4, fn_80182C84@ha
-    mr r3, r31
-    addi r4, r4, fn_80182C84@l
-    bl fn_8018D4CC
-    clrlwi. r0, r3, 24
-    bne L82aac
-    lis r3, fn_80182C84@ha
-    li r4, 0xf
-    addi r3, r3, fn_80182C84@l
-    bl fn_800F5504
-    clrlwi. r0, r3, 24
-    bne L82aac
-    lis r3, fn_80182C84@ha
-    mr r4, r31
-    addi r3, r3, fn_80182C84@l
-    addi r5, r1, 0xa
-    addi r6, r1, 0x8
-    bl fn_80101F0C
-    clrlwi. r0, r3, 24
-    beq L82aac
-    lis r6, 0x1
-    lha r4, 0xa(r1)
-    lha r5, 0x8(r1)
-    mr r3, r31
-    subi r7, r6, 0x1
-    li r6, 0x1
-    li r8, 0x1
-    li r9, 0x0
-    li r10, -0x1
-    bl fn_801014BC
-    L82aac:
-    lwz r0, 0x24(r1)
-    li r3, 0x1
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80182A0C(void *arg0) {
+    short a, b;
+    if (!fn_8010F52C(arg0, (void *)fn_80182C84)) {
+        if (!fn_8018D4CC(arg0, (void *)fn_80182C84)) {
+            if (!fn_800F5504((void *)fn_80182C84, 0xf)) {
+                if (fn_80101F0C((void *)fn_80182C84, arg0, &a, &b)) {
+                    fn_801014BC(arg0, a, b, 1, 0xffff, 1, 0, -1);
+                }
+            }
+        }
+    }
+    return 1;
 }
 
-asm void fn_80182AC4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, fn_800FB5C8@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, fn_800FB5C8@l
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    bl fn_8010F52C
-    clrlwi. r0, r3, 24
-    bne L82b64
-    lis r4, fn_800FB5C8@ha
-    mr r3, r31
-    addi r4, r4, fn_800FB5C8@l
-    bl fn_8018D4CC
-    clrlwi. r0, r3, 24
-    bne L82b64
-    lis r3, fn_80182CE4@ha
-    li r4, 0xf
-    addi r3, r3, fn_80182CE4@l
-    bl fn_800F5504
-    clrlwi. r0, r3, 24
-    bne L82b64
-    lis r3, fn_80182CE4@ha
-    mr r4, r31
-    addi r3, r3, fn_80182CE4@l
-    addi r5, r1, 0xa
-    addi r6, r1, 0x8
-    bl fn_80101F0C
-    clrlwi. r0, r3, 24
-    beq L82b64
-    lis r6, 0x1
-    lha r4, 0xa(r1)
-    lha r5, 0x8(r1)
-    mr r3, r31
-    subi r7, r6, 0x1
-    li r6, 0x1
-    li r8, 0x1
-    li r9, 0x0
-    li r10, -0x1
-    bl fn_801014BC
-    L82b64:
-    lwz r0, 0x24(r1)
-    li r3, 0x1
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80182AC4(void *arg0) {
+    short a, b;
+    if (!fn_8010F52C(arg0, (void *)fn_800FB5C8)) {
+        if (!fn_8018D4CC(arg0, (void *)fn_800FB5C8)) {
+            if (!fn_800F5504((void *)fn_80182CE4, 0xf)) {
+                if (fn_80101F0C((void *)fn_80182CE4, arg0, &a, &b)) {
+                    fn_801014BC(arg0, a, b, 1, 0xffff, 1, 0, -1);
+                }
+            }
+        }
+    }
+    return 1;
 }
 
 asm void fn_80182B7C(...) {

@@ -15,12 +15,12 @@ extern void GXInitTexObjLOD(...);
 extern void GXInvalidateTexAll(...);
 extern void GXLoadPosMtxImm(...);
 extern void GXLoadTexObj(...);
-extern void GXSetBlendMode(...);
+extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetCurrentMtx(...);
 extern void GXSetDispCopyGamma(...);
-extern void GXSetNumChans(...);
-extern void GXSetNumTevStages(...);
-extern void GXSetNumTexGens(...);
+extern void GXSetNumChans(int);
+extern void GXSetNumTevStages(int);
+extern void GXSetNumTexGens(int);
 extern void GXSetProjection(...);
 extern void GXSetScissor(...);
 extern void GXSetTevAlphaIn(...);
@@ -31,15 +31,15 @@ extern void GXSetTevColorS10(...);
 extern void GXSetTevKAlphaSel(...);
 extern void GXSetTevKColor(...);
 extern void GXSetTevKColorSel(...);
-extern void GXSetTevOp(...);
-extern void GXSetTevOrder(...);
-extern void GXSetTevSwapMode(...);
-extern void GXSetTevSwapModeTable(...);
+extern void GXSetTevOp(int, int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetTevSwapMode(int, int, int);
+extern void GXSetTevSwapModeTable(int, int, int, int, int);
 extern void GXSetTexCoordGen2(...);
 extern void GXSetViewport(...);
 extern void GXSetVtxAttrFmt(...);
 extern void GXSetVtxDesc(...);
-extern void GXSetZMode(...);
+extern void GXSetZMode(int, int, int);
 extern void OSDisableInterrupts(...);
 extern void OSRestoreInterrupts(...);
 extern void THPInit(...);
@@ -1137,78 +1137,22 @@ asm void fn_800A5334(...) {
     blr
 }
 
-asm void fn_800A57D8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x1
-    li r4, 0x7
-    stw r0, 0x14(r1)
-    li r5, 0x1
-    bl GXSetZMode
-    li r3, 0x0
-    li r4, 0x1
-    li r5, 0x0
-    li r6, 0xf
-    bl GXSetBlendMode
-    li r3, 0x1
-    bl GXSetNumTexGens
-    li r3, 0x0
-    bl GXSetNumChans
-    li r3, 0x1
-    bl GXSetNumTevStages
-    li r3, 0x0
-    li r4, 0x0
-    li r5, 0x0
-    li r6, 0xff
-    bl GXSetTevOrder
-    li r3, 0x0
-    li r4, 0x3
-    bl GXSetTevOp
-    li r3, 0x0
-    li r4, 0x0
-    li r5, 0x0
-    bl GXSetTevSwapMode
-    li r3, 0x1
-    li r4, 0x0
-    li r5, 0x0
-    bl GXSetTevSwapMode
-    li r3, 0x2
-    li r4, 0x0
-    li r5, 0x0
-    bl GXSetTevSwapMode
-    li r3, 0x3
-    li r4, 0x0
-    li r5, 0x0
-    bl GXSetTevSwapMode
-    li r3, 0x0
-    li r4, 0x0
-    li r5, 0x1
-    li r6, 0x2
-    li r7, 0x3
-    bl GXSetTevSwapModeTable
-    li r3, 0x1
-    li r4, 0x0
-    li r5, 0x0
-    li r6, 0x0
-    li r7, 0x3
-    bl GXSetTevSwapModeTable
-    li r3, 0x2
-    li r4, 0x1
-    li r5, 0x1
-    li r6, 0x1
-    li r7, 0x3
-    bl GXSetTevSwapModeTable
-    li r3, 0x3
-    li r4, 0x2
-    li r5, 0x2
-    li r6, 0x2
-    li r7, 0x3
-    bl GXSetTevSwapModeTable
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A57D8(void) {
+    GXSetZMode(1, 7, 1);
+    GXSetBlendMode(0, 1, 0, 0xf);
+    GXSetNumTexGens(1);
+    GXSetNumChans(0);
+    GXSetNumTevStages(1);
+    GXSetTevOrder(0, 0, 0, 0xff);
+    GXSetTevOp(0, 3);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevSwapMode(1, 0, 0);
+    GXSetTevSwapMode(2, 0, 0);
+    GXSetTevSwapMode(3, 0, 0);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    GXSetTevSwapModeTable(1, 0, 0, 0, 3);
+    GXSetTevSwapModeTable(2, 1, 1, 1, 3);
+    GXSetTevSwapModeTable(3, 2, 2, 2, 3);
 }
 
 void fn_800A58F0(void *arg0) {

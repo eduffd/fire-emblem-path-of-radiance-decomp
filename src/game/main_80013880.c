@@ -549,56 +549,28 @@ int fn_80013F6C(void *arg0, int arg1) {
     return 1;
 }
 
-asm void fn_80014000(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r3
-    li r6, 0x0
-    stw r0, 0x14(r1)
-    lis r3, lbl_80267E28@ha
-    addi r0, r3, lbl_80267E28@l
-    stw r31, 0xc(r1)
-    mr r31, r4
-    mr r4, r0
-    slwi r3, r5, 2
-    sth r5, lbl_80367194(r0)
-    li r5, 0x0
-    stw r6, lbl_803671A8(r0)
-    stw r6, lbl_80367190(r0)
-    sth r6, lbl_80367196(r0)
-    bl HeapAllocWrapper
-    cmplwi r3, 0x0
-    stw r3, lbl_80367198(r0)
-    bne L_80014060
-    li r0, 0x4
-    li r3, 0x0
-    stw r0, lbl_803671A8(r0)
-    b L_800140A0
-    L_80014060:
-    li r0, 0x0
-    lis r3, lbl_80267E28@ha
-    sth r31, lbl_8036719C(r0)
-    addi r4, r3, lbl_80267E28@l
-    slwi r3, r31, 4
-    li r5, 0x0
-    sth r0, lbl_8036719E(r0)
-    bl HeapAllocWrapper
-    cmplwi r3, 0x0
-    stw r3, lbl_803671A0(r0)
-    bne L_8001409C
-    li r0, 0x4
-    li r3, 0x0
-    stw r0, lbl_803671A8(r0)
-    b L_800140A0
-    L_8001409C:
-    li r3, 0x1
-    L_800140A0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80014000(int arg0, int arg1) {
+    void *p;
+
+    lbl_803671A8 = 0;
+    lbl_80367190 = 0;
+    lbl_80367194 = arg0;
+    lbl_80367196 = 0;
+    p = HeapAllocWrapper(arg0 << 2, lbl_80267E28, 0);
+    lbl_80367198 = (int)p;
+    if (p == 0) {
+        lbl_803671A8 = 4;
+        return 0;
+    }
+    lbl_8036719C = arg1;
+    lbl_8036719E = 0;
+    p = HeapAllocWrapper(arg1 << 4, lbl_80267E28, 0);
+    lbl_803671A0 = (int)p;
+    if (p == 0) {
+        lbl_803671A8 = 4;
+        return 0;
+    }
+    return 1;
 }
 
 asm void fn_800140B4(...) {

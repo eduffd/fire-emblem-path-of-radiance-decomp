@@ -10,7 +10,7 @@ extern void fn_8001C76C(void);
 extern void GetItemFlags(void);
 extern void fn_8001D780(void);
 extern void fn_8001D818(void);
-extern void fn_8001DD54(void);
+extern unsigned char fn_8001DD54(void* arg0, void* arg1);
 extern void fn_8001DDBC(void);
 extern void fn_8001EF80(void);
 extern void fn_80022DAC(void);
@@ -29,7 +29,7 @@ extern void fn_80037D54(void);
 extern void fn_80037E00(void);
 extern void fn_8003863C(void);
 extern void fn_800386E0(void);
-extern void CalculateMovement(void);
+extern signed char CalculateMovement(void* arg0);
 extern void CalculateMaxHp(void);
 extern void fn_8005C890(void);
 extern void fn_8006140C(void);
@@ -52,7 +52,7 @@ extern void fn_800F73EC(...);
 extern void fn_800F74C0(...);
 extern void fn_800F7A60(...);
 extern void fn_800F7D28(...);
-extern void fn_800F7E78(void);
+extern int fn_800F7E78(void* arg0, void* arg1);
 extern void fn_800F7F00(void);
 extern void fn_800F805C(void);
 extern void fn_800F81B8(void);
@@ -80,7 +80,7 @@ extern void fn_801A6F34(void);
 extern void fn_801A7A68(void);
 extern void fn_801A7FF4(void);
 extern void fn_80230BBC(void);
-extern void fn_80230BCC(void);
+extern long fn_80230BCC(long x);
 extern void pow(void);
 
 extern char lbl_80272D08[];
@@ -1968,60 +1968,33 @@ asm void fn_800F43D8(...) {
     blr
 }
 
-asm void fn_800F488C(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    stw r30, 0x28(r1)
-    mr r30, r4
-    stw r29, 0x24(r1)
-    mr r29, r3
-    lwz r3, 0x8(r3)
-    lwz r4, 0x190(r4)
-    lwz r3, 0x190(r3)
-    bl fn_80015610
-    lwz r5, 0x4(r29)
-    clrlwi r0, r3, 24
-    subfic r3, r0, 0x1
-    addi r4, r1, 0x8
-    lbz r0, 0x0(r5)
-    cntlzw r3, r3
-    srwi r31, r3, 5
-    stb r0, 0x8(r1)
-    lbz r0, 0x1(r5)
-    stb r0, 0x9(r1)
-    stw r30, 0xc(r1)
-    lwz r3, 0xc(r29)
-    lhz r0, 0x2(r3)
-    sth r0, 0xa(r1)
-    lwz r3, 0x8(r29)
-    bl fn_800F7E78
-    clrlwi. r0, r3, 24
-    beq LF4938
-    clrlwi. r0, r31, 24
-    beq LF4924
-    lwz r4, 0xc(r29)
-    lwz r0, 0x10(r1)
-    lwz r3, 0x8(r4)
-    add r0, r3, r0
-    stw r0, 0x8(r4)
-    b LF4938
-    LF4924:
-    lwz r3, 0xc(r29)
-    lwz r4, 0x10(r1)
-    lwz r0, 0x8(r3)
-    subf r0, r4, r0
-    stw r0, 0x8(r3)
-    LF4938:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    lwz r29, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+struct F488CLocal {
+    unsigned char a;
+    unsigned char b;
+    unsigned short c;
+    void* d;
+    int e;
+};
+
+void fn_800F488C(void* arg0, void* arg1) {
+    struct F488CLocal local;
+    int flag;
+    unsigned char* p;
+
+    flag = (fn_80015610(*(void**)((char*)*(void**)((char*)arg0 + 8) + 0x190),
+                        *(void**)((char*)arg1 + 0x190)) == 1);
+    p = *(unsigned char**)((char*)arg0 + 4);
+    local.a = p[0];
+    local.b = p[1];
+    local.d = arg1;
+    local.c = *(unsigned short*)((char*)*(void**)((char*)arg0 + 0xc) + 2);
+    if ((unsigned char)fn_800F7E78(*(void**)((char*)arg0 + 8), &local)) {
+        if ((unsigned char)flag) {
+            *(int*)((char*)*(void**)((char*)arg0 + 0xc) + 8) += local.e;
+        } else {
+            *(int*)((char*)*(void**)((char*)arg0 + 0xc) + 8) -= local.e;
+        }
+    }
 }
 
 asm void fn_800F4954(...) {
@@ -2313,59 +2286,22 @@ asm void fn_800F4954(...) {
     blr
 }
 
-asm void fn_800F4D78(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r5
-    stw r28, 0x10(r1)
-    mr r28, r3
-    lbz r3, 0x19f(r4)
-    lbz r0, 0x19f(r28)
-    extsb r3, r3
-    lbz r31, 0x19e(r4)
-    extsb r0, r0
-    lbz r30, 0x19e(r28)
-    subf r3, r3, r0
-    bl fn_80230BCC
-    extsb r4, r31
-    extsb r0, r30
-    mr r31, r3
-    subf r3, r4, r0
-    bl fn_80230BCC
-    lwz r0, 0x0(r29)
-    add r30, r3, r31
-    cmplwi r0, 0x0
-    beq LF4df4
-    mr r3, r0
-    mr r4, r28
-    bl fn_8001DD54
-    clrlwi r31, r3, 24
-    b LF4df8
-    LF4df4:
-    li r31, 0x0
-    LF4df8:
-    mr r3, r28
-    bl CalculateMovement
-    extsb r3, r3
-    clrlwi r0, r31, 24
-    add r0, r3, r0
-    srwi r3, r30, 31
-    srawi r4, r0, 31
-    subfc r0, r30, r0
-    adde r3, r4, r3
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800F4D78(void* arg0, void* arg1, void* arg2) {
+    unsigned char b1 = ((unsigned char*)arg1)[0x19f];
+    unsigned char a1 = ((unsigned char*)arg0)[0x19f];
+    unsigned char b2 = ((unsigned char*)arg1)[0x19e];
+    unsigned char a2 = ((unsigned char*)arg0)[0x19e];
+    long total = fn_80230BCC((signed char)a2 - (signed char)b2) + fn_80230BCC((signed char)a1 - (signed char)b1);
+    unsigned char x;
+    signed char mv;
+    int sum;
+    if (*(void**)arg2 != 0)
+        x = (unsigned char)fn_8001DD54(*(void**)arg2, arg0);
+    else
+        x = 0;
+    mv = CalculateMovement(arg0);
+    sum = mv + x;
+    return sum >= total;
 }
 
 asm void fn_800F4E3C(...) {

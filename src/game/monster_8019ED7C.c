@@ -840,50 +840,14 @@ asm void fn_8019F7CC(...) {
     blr
 }
 
-asm void fn_8019F914(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    bl GetBMap
-    mr r4, r29
-    mr r5, r30
-    lis r6, 0x8
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9f95c
-    li r3, 0x0
-    b L9f998
-    L9f95c:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r29
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r30
-    li r6, 0x29
-    li r7, 0x0
-    bl fn_8010FEEC
-    mr r3, r31
-    li r4, 0x0
-    bl fn_80049C8C
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    li r3, 0x1
-    L9f998:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_8019F914(void* arg0, void* arg1) {
+    void* p = fn_8004721C(GetBMap(), arg0, arg1, 0x80000, 0x10);
+    if (p == 0) return 0;
+    fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x29, 0);
+    fn_80049C8C(p, 0);
+    fn_80044450(GetBMap(), 1);
+    fn_80016180();
+    return 1;
 }
 
 int fn_8019F9B4(void* arg0, void* arg1) {
