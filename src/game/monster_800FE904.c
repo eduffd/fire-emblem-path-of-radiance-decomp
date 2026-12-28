@@ -21,11 +21,11 @@ extern void SetActiveMapGrid(void);
 extern void fn_800271C8(void);
 extern void fn_800280C8(void);
 extern void fn_800288E4(void);
-extern void fn_8002C47C(void);
+extern void fn_8002C47C(void *, int);
 extern void fn_8002C618(void);
 extern void fn_8002C6F4(void);
 extern void fn_8002F6E8(void);
-extern void fn_8002F728(void);
+extern void fn_8002F728(void *);
 extern void GetItemSlot(void);
 extern void fn_80037D54(void);
 extern void CalculateMovement(void);
@@ -649,30 +649,20 @@ asm void fn_800FFB4C(...) {
     blr
 }
 
-asm void fn_800FFC00(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r6, lbl_8028EAA8@ha
-    lis r5, lbl_80284E20@ha
-    stw r0, 0x24(r1)
-    addi r0, r5, lbl_80284E20@l
-    lis r5, lbl_802EF4E0@ha
-    addi r6, r6, lbl_8028EAA8@l
-    stw r0, 0x8(r1)
-    addi r0, r5, lbl_802EF4E0@l
-    stw r3, 0xc(r1)
-    mr r3, r0
-    stw r6, 0x8(r1)
-    stw r4, 0x10(r1)
-    bl fn_8002F728
-    addi r3, r1, 0x8
-    li r4, 0x0
-    bl fn_8002C47C
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+typedef struct {
+    void *a;
+    void *b;
+    void *c;
+} Local;
+
+void fn_800FFC00(void *arg0, void *arg1) {
+    Local local;
+    local.a = lbl_80284E20;
+    local.b = arg0;
+    local.a = lbl_8028EAA8;
+    local.c = arg1;
+    fn_8002F728(lbl_802EF4E0);
+    fn_8002C47C(&local, 0);
 }
 
 asm void fn_800FFC58(...) {

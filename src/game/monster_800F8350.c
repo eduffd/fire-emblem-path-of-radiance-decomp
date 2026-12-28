@@ -10,7 +10,7 @@ extern void fn_8001FC7C(...);
 extern void fn_80022DAC(...);
 extern void fn_8002F680(...);
 extern void GetItemSlot(...);
-extern void CalculateMovement(...);
+extern signed char CalculateMovement(void *);
 extern void fn_80091DE0(...);
 extern void fn_80091F70(...);
 extern void fn_8009339C(...);
@@ -48,7 +48,7 @@ extern unsigned char lbl_802EF4E0[];
 extern unsigned char lbl_8032B3C0[];
 extern char lbl_803678F0;
 extern int lbl_803678F4;
-extern int lbl_803678F8;
+extern void *lbl_803678F8;
 extern float lbl_8036A0A0;
 extern double lbl_8036A0A8;
 
@@ -182,46 +182,21 @@ asm void fn_800F8464(...) {
     blr
 }
 
-asm void fn_800F8538(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, lbl_803678F8(r0)
-    lbz r0, 0x1aa(r3)
-    lwz r4, 0x10(r31)
-    extsb r0, r0
-    add r0, r4, r0
-    stb r0, 0x1aa(r3)
-    bl CalculateMovement
-    lwz r4, 0x4(r31)
-    lis r5, lbl_8032B3C0@ha
-    lwz r0, lbl_803678F4(r0)
-    addi r5, r5, lbl_8032B3C0@l
-    slwi r4, r4, 2
-    extsb r6, r3
-    add r3, r5, r4
-    cmpwi r0, 0x0
-    stw r6, 0x8(r3)
-    bne LF85a4
-    lbz r3, 0x250(r30)
-    addi r0, r3, 0x1
-    stb r0, 0x250(r30)
-    b LF85b0
-    LF85a4:
-    lbz r3, 0x251(r30)
-    addi r0, r3, 0x1
-    stb r0, 0x251(r30)
-    LF85b0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F8538(void *arg0) {
+    char *p = (char *)arg0;
+    char *g = (char *)lbl_803678F8;
+    int v = *(int *)(g + 0x10);
+    int d = (signed char)p[0x1aa];
+    int r = v + d;
+
+    v = r;
+    *(signed char *)(p + 0x1aa) = v;
+    ((int *)((char *)lbl_8032B3C0 + 8))[*(int *)(g + 4)] = CalculateMovement(arg0);
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)(p + 0x250))++;
+    } else {
+        (*(unsigned char *)(p + 0x251))++;
+    }
 }
 
 asm void fn_800F85C8(...) {

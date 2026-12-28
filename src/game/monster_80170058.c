@@ -19,7 +19,7 @@ extern void fn_800381EC(...);
 extern void CalculateMaxHp(...);
 extern void fn_80050C90(...);
 extern void fn_80091F70(...);
-extern void fn_800939FC(...);
+extern int fn_800939FC(void *, int);
 extern void fn_800951D0(void *, int);
 extern void fn_800C3C1C(...);
 extern void fn_800C3D48(...);
@@ -64,7 +64,7 @@ extern void fn_80166DD0(...);
 extern void fn_801673D0(...);
 extern void fn_8016746C(...);
 extern void fn_80171218(...);
-extern void fn_801723A0(...);
+extern int fn_801723A0(void *, void *);
 extern void fn_80172C68(...);
 extern void fn_80175924(...);
 extern void fn_80179800(...);
@@ -2502,29 +2502,11 @@ asm void fn_80172268(...) {
     blr
 }
 
-asm void fn_801723A0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r3, 0x0
-    stw r0, 0x14(r1)
-    beq L723c0
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L723c8
-    L723c0:
-    li r3, 0x0
-    b L723d8
-    L723c8:
-    mr r3, r4
-    mr r4, r0
-    bl fn_800939FC
-    clrlwi r3, r3, 24
-    L723d8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801723A0(void *arg0, void *arg1) {
+    if (arg0 == 0 || *(void **)arg0 == 0) {
+        return 0;
+    }
+    return fn_800939FC(arg1, (int)*(void **)arg0) & 0xff;
 }
 
 asm void fn_801723E8(...) {

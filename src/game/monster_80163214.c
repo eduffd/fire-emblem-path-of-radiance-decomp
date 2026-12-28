@@ -25,7 +25,7 @@ extern void fn_8008BA80(...);
 extern void fn_8008BBF8(...);
 extern void fn_8008BF68(...);
 extern void fn_8008D510(...);
-extern void fn_80093DA8(...);
+extern int fn_80093DA8(void *, void *);
 extern void fn_800A8A88(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
@@ -1686,31 +1686,13 @@ asm void fn_80164994(...) {
     blr
 }
 
-asm void fn_801649C8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r3
-    stw r0, 0x14(r1)
-    lwz r12, 0x70(r3)
-    cmplwi r12, 0x0
-    beq L64a08
-    mr r3, r4
-    lwz r4, 0x74(r5)
-    mtctr r12
-    bctrl
-    clrlwi r3, r3, 24
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    b L64a14
-    L64a08:
-    lwz r3, 0x58(r5)
-    lwz r4, 0x0(r4)
-    bl fn_80093DA8
-    L64a14:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef unsigned char (*TCallback)(void*, void*);
+
+int fn_801649C8(void* arg0, void* arg1) {
+    TCallback callback;
+    callback = *(TCallback*)((char*)arg0 + 0x70);
+    if (callback != 0) {
+        return ((unsigned char)callback(arg1, *(void**)((char*)arg0 + 0x74)) != 0);
+    }
+    return fn_80093DA8(*(void**)((char*)arg0 + 0x58), *(void**)arg1);
 }

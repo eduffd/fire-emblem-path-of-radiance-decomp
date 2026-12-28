@@ -9,7 +9,7 @@ extern void fn_800E069C(...);
 extern void fn_800E0728(...);
 extern void fn_800E0A94(...);
 extern void fn_800E0C44(...);
-extern void fn_800E0EE0(...);
+extern void fn_800E0EE0(int *arg0, int *arg1, int *arg2);
 extern void fn_800E0F2C(...);
 extern void fn_800E0FBC(...);
 extern void fn_800E103C(...);
@@ -952,29 +952,27 @@ asm void fn_800E0C44(...) {
     blr
 }
 
-asm void fn_800E0EE0(...) {
-    nofralloc
-    mr r7, r4
-    LE0ee4:
-    lwz r6, 0x0(r3)
-    lwz r0, 0x0(r7)
-    stw r0, 0x0(r3)
-    addi r3, r3, 0x4
-    cmplw r3, r4
-    stw r6, 0x0(r7)
-    bne LE0f14
-    addi r7, r7, 0x4
-    cmplw r7, r5
-    beqlr
-    mr r4, r7
-    b LE0ee4
-    LE0f14:
-    addi r7, r7, 0x4
-    cmplw r7, r5
-    bne LE0ee4
-    mr r7, r4
-    b LE0ee4
-    blr
+void fn_800E0EE0(int *arg0, int *arg1, int *arg2) {
+    int *p = arg0;
+    int *q = arg1;
+    int *end = arg2;
+    int t;
+    int *r = arg1;
+    for (;;) {
+        t = *p;
+        *p = *r;
+        p++;
+        *r = t;
+        if (p == q) {
+            r++;
+            if (r == end) return;
+            q = r;
+        } else {
+            r++;
+            if (r != end) continue;
+            r = q;
+        }
+    }
 }
 
 asm void fn_800E0F2C(...) {

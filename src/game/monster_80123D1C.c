@@ -41,8 +41,8 @@ extern void ProcClearCallback(...);
 extern void CreateProcInstance(...);
 extern void fn_8000CD60(...);
 extern void fn_800233D0(...);
-extern void GetBMap(...);
-extern void fn_800462FC(...);
+extern void* GetBMap(void);
+extern void fn_800462FC(void*, int, void*);
 extern void fn_80046360(...);
 extern void LinearInterpolate(...);
 extern void GXProjectPoint(...);
@@ -55,12 +55,12 @@ extern void fn_80069DBC(...);
 extern void fn_80069E18(...);
 extern void fn_80069EA8(...);
 extern void fn_8006A384(...);
-extern void fn_8006D8E8(...);
+extern void fn_8006D8E8(void*);
 extern void fn_8006D948(...);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_800AA188(...);
-extern void fn_800C426C(...);
-extern void OperatorDelete(...);
+extern void fn_800C426C(void *);
+extern void OperatorDelete(void *);
 extern void fn_800C42AC(...);
 extern void HeapAlloc(...);
 extern void fn_80124E58(...);
@@ -68,7 +68,7 @@ extern void fn_80125388(...);
 extern void fn_801258E4(...);
 extern void fn_80125BB0(...);
 extern void fn_8012600C(...);
-extern void fn_801479C4(...);
+extern void fn_801479C4(void*, int);
 extern void fn_80147B9C(...);
 extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
@@ -929,50 +929,24 @@ asm void fn_801246FC(...) {
     blr
 }
 
-asm void fn_801248E4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r31, 0x58(r3)
-    cmplwi r31, 0x0
-    beq L24948
-    lwz r3, 0x0(r31)
-    cmplwi r3, 0x0
-    beq L24928
-    beq L24920
-    subi r3, r3, 0x10
-    bl fn_800C426C
-    L24920:
-    li r0, 0x0
-    stw r0, 0x0(r31)
-    L24928:
-    lwz r3, 0x4(r31)
-    cmplwi r3, 0x0
-    beq L24940
-    bl fn_800C426C
-    li r0, 0x0
-    stw r0, 0x4(r31)
-    L24940:
-    mr r3, r31
-    bl OperatorDelete
-    L24948:
-    lis r3, lbl_80274F74@ha
-    li r4, 0xfa
-    addi r3, r3, lbl_80274F74@l
-    addi r3, r3, 0x94
-    bl fn_801479C4
-    lwz r3, 0x54(r30)
-    bl fn_8006D8E8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801248E4(void *arg0) {
+    char *p = (char *)arg0;
+    void **q = *(void ***)(p + 0x58);
+    if (q != 0) {
+        if (q[0] != 0) {
+            if (q[0] != 0) {
+                fn_800C426C((char *)q[0] - 0x10);
+            }
+            q[0] = 0;
+        }
+        if (q[1] != 0) {
+            fn_800C426C(q[1]);
+            q[1] = 0;
+        }
+        OperatorDelete(q);
+    }
+    fn_801479C4(lbl_80274F74 + 0x94, 0xfa);
+    fn_8006D8E8(*(void **)(p + 0x54));
 }
 
 asm void fn_8012497C(...) {
@@ -1823,29 +1797,11 @@ asm void fn_80125388(...) {
     blr
 }
 
-asm void fn_801255D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x4c(r3)
-    cmplwi r0, 0x0
-    bne L25608
-    lis r3, lbl_80274F74@ha
-    li r4, 0xfa
-    addi r3, r3, lbl_80274F74@l
-    addi r3, r3, 0xbb
-    bl fn_801479C4
-    L25608:
-    lwz r3, 0x6c(r31)
-    bl fn_8006D8E8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801255D4(void *arg0) {
+    if (*(unsigned char *)((char *)arg0 + 0x4c) == 0) {
+        fn_801479C4(lbl_80274F74 + 0xbb, 0xfa);
+    }
+    fn_8006D8E8(*(void **)((char *)arg0 + 0x6c));
 }
 
 asm void fn_80125624(...) {
@@ -2522,23 +2478,7 @@ asm void fn_80125F3C(...) {
     blr
 }
 
-asm void fn_80125FC8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl GetBMap
-    lis r5, fn_80125BB0@ha
-    li r4, 0x0
-    addi r5, r5, fn_80125BB0@l
-    bl fn_800462FC
-    lwz r3, 0x54(r31)
-    bl fn_8006D8E8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80125FC8(void *arg0) {
+    fn_800462FC(GetBMap(), 0, (void *)fn_80125BB0);
+    fn_8006D8E8(*(void **)((char *)arg0 + 0x54));
 }

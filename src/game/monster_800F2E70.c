@@ -20,7 +20,8 @@ extern void fn_8002C530(void);
 extern void fn_8002C6F4(void);
 extern void fn_8002F658(void);
 extern void fn_8002F680(void);
-extern void fn_8002F6E8(void);
+extern void fn_8002F6E8(void* arg0, unsigned char arg1, unsigned char arg2,
+                        unsigned char arg3, int arg4);
 extern void fn_8002F728(void);
 extern void fn_8002F740(void);
 extern void GetItemSlot(void);
@@ -3122,32 +3123,17 @@ asm void fn_800F5504(...) {
     blr
 }
 
-asm void fn_800F58DC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    lwz r12, 0x4(r3)
-    mr r3, r31
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    beq LF5924
-    lis r3, lbl_802EF4E0@ha
-    lbz r4, 0x19e(r31)
-    lbz r5, 0x19f(r31)
-    addi r3, r3, lbl_802EF4E0@l
-    lbz r6, 0x198(r31)
-    li r7, 0x0
-    bl fn_8002F6E8
-    LF5924:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef unsigned char (*TCallback)(void*);
+
+void fn_800F58DC(void* arg0, void* arg1) {
+    TCallback callback;
+    unsigned char* p;
+
+    callback = *(TCallback*)((char*)arg0 + 0x4);
+    if (callback(arg1)) {
+        p = (unsigned char*)arg1;
+        fn_8002F6E8(lbl_802EF4E0, p[0x19e], p[0x19f], p[0x198], 0);
+    }
 }
 
 asm void fn_800F5938(...) {
