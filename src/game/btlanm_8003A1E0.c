@@ -1,5 +1,5 @@
 
-extern void FindNamedData(...);
+extern void *FindNamedData(void *);
 extern void FindNamedEntry(...);
 extern void ResolveMessageText(...);
 extern void fn_800173B4(void *, void *);
@@ -18,9 +18,9 @@ extern unsigned char HasSkill(void *, int);
 extern void fn_80165E90(...);
 extern void fn_801660A8(...);
 extern void fn_801660C4(...);
-extern void fn_8017A574(...);
-extern void fn_8017A5C4(...);
-extern void fn_8017A5EC(...);
+extern void fn_8017A574(void *, unsigned int);
+extern void fn_8017A5C4(void *, unsigned int);
+extern void fn_8017A5EC(void *, unsigned char);
 extern void fn_8017A950(...);
 extern void fn_8017A9B0(...);
 extern void fn_8017A9DC(...);
@@ -2501,65 +2501,23 @@ asm void fn_8003C21C(...) {
     blr
 }
 
-asm void fn_8003C3CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x238(r3)
-    bl FindNamedData
-    mr r4, r3
-    mr r3, r31
-    lwz r0, 0x20(r4)
-    clrlwi r4, r0, 24
-    bl fn_8017A5EC
-    lwz r3, 0x23c(r30)
-    bl FindNamedData
-    mr r4, r3
-    mr r3, r31
-    lwz r0, 0x20(r4)
-    clrlwi r4, r0, 24
-    bl fn_8017A5EC
-    lwz r3, 0x240(r30)
-    bl FindNamedData
-    mr r4, r3
-    mr r3, r31
-    lbz r4, 0x4(r4)
-    bl fn_8017A5EC
-    lwz r3, 0x244(r30)
-    bl FindNamedData
-    mr r4, r3
-    mr r3, r31
-    lbz r4, 0x4(r4)
-    bl fn_8017A5EC
-    lbz r4, 0x250(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0x251(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lwz r4, 0x254(r30)
-    mr r3, r31
-    bl fn_8017A574
-    lhz r4, 0x258(r30)
-    mr r3, r31
-    bl fn_8017A5C4
-    lhz r4, 0x25a(r30)
-    mr r3, r31
-    bl fn_8017A5C4
-    lbz r4, 0x248(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8003C3CC(void *arg0, void *arg1) {
+    unsigned char *p = (unsigned char *)arg0;
+    unsigned char *np;
+    np = (unsigned char *)FindNamedData(*(void **)(p + 0x238));
+    fn_8017A5EC(arg1, (unsigned char)*(unsigned int *)(np + 0x20));
+    np = (unsigned char *)FindNamedData(*(void **)(p + 0x23c));
+    fn_8017A5EC(arg1, (unsigned char)*(unsigned int *)(np + 0x20));
+    np = (unsigned char *)FindNamedData(*(void **)(p + 0x240));
+    fn_8017A5EC(arg1, *(unsigned char *)(np + 4));
+    np = (unsigned char *)FindNamedData(*(void **)(p + 0x244));
+    fn_8017A5EC(arg1, *(unsigned char *)(np + 4));
+    fn_8017A5EC(arg1, *(unsigned char *)(p + 0x250));
+    fn_8017A5EC(arg1, *(unsigned char *)(p + 0x251));
+    fn_8017A574(arg1, *(unsigned int *)(p + 0x254));
+    fn_8017A5C4(arg1, *(unsigned short *)(p + 0x258));
+    fn_8017A5C4(arg1, *(unsigned short *)(p + 0x25a));
+    fn_8017A5EC(arg1, *(unsigned char *)(p + 0x248));
 }
 
 asm void fn_8003C4B0(...) {

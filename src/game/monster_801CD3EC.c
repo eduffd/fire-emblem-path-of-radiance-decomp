@@ -11,7 +11,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void CreateProcChild(...);
+extern void *CreateProcChild(void *arg0, void *arg1, void *arg2);
 extern void GetScaledFontHeight(...);
 extern void fn_8001059C(...);
 extern void fn_80010710(...);
@@ -19,7 +19,7 @@ extern void fn_8005AC24(...);
 extern void OperatorDelete(void *arg0);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
-extern void SetString(...);
+extern void SetString(char *arg0, char *arg1, unsigned int arg2);
 extern void DestroyString(...);
 typedef struct {
     short x;
@@ -35,7 +35,7 @@ extern void AddWorkValue(...);
 extern void fn_80140210(void *, void *, int);
 extern void fn_80140234(...);
 extern void fn_80140304(...);
-extern void fn_801403F0(...);
+extern void fn_801403F0(void *arg0);
 extern void StartSoundEffect(...);
 extern void fn_80152DE0(...);
 extern void fn_801583D0(...);
@@ -967,54 +967,26 @@ asm void fn_801CE070(...) {
     blr
 }
 
-asm void fn_801CE11C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r7, lbl_802986A8@ha
-    stw r0, 0x24(r1)
-    addi r0, r7, lbl_802986A8@l
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r5
-    stw r29, 0x14(r1)
-    mr r29, r4
-    mr r4, r6
-    stw r28, 0x10(r1)
-    mr r28, r3
-    mr r3, r0
-    bl CreateProcChild
-    mr. r31, r3
-    beq LCe18c
-    bl fn_801403F0
-    li r0, 0x0
-    stw r0, 0x40(r31)
-    stw r0, 0x44(r31)
-    stw r0, 0x4c(r31)
-    stw r0, 0x50(r31)
-    stw r0, 0x54(r31)
-    stw r0, 0x58(r31)
-    stw r0, 0x5c(r31)
-    stw r0, 0x58(r31)
-    stw r0, 0x48(r31)
-    LCe18c:
-    stw r30, 0x4c(r31)
-    mr r3, r29
-    stw r28, 0x50(r31)
-    bl strlen
-    mr r5, r3
-    mr r4, r29
-    addi r3, r31, 0x54
-    bl SetString
-    lwz r0, 0x24(r1)
-    mr r3, r31
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void *fn_801CE11C(void *arg0, char *arg1, void *arg2, void *arg3) {
+    char *child;
+
+    child = CreateProcChild(&lbl_802986A8, arg3, arg2);
+    if (child != (char *)0) {
+        fn_801403F0(child);
+        *(int *)(child + 0x40) = 0;
+        *(int *)(child + 0x44) = 0;
+        *(int *)(child + 0x4c) = 0;
+        *(int *)(child + 0x50) = 0;
+        *(int *)(child + 0x54) = 0;
+        *(int *)(child + 0x58) = 0;
+        *(int *)(child + 0x5c) = 0;
+        *(int *)(child + 0x58) = 0;
+        *(int *)(child + 0x48) = 0;
+    }
+    *(void **)(child + 0x4c) = arg2;
+    *(void **)(child + 0x50) = arg0;
+    SetString(child + 0x54, arg1, strlen(arg1));
+    return child;
 }
 
 asm void fn_801CE1D0(...) {

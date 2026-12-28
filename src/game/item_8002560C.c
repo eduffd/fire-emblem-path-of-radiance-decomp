@@ -8,11 +8,11 @@ typedef struct {
 extern void OSGetTime(...);
 extern void PADClamp(...);
 extern void PADControlMotor(...);
-extern void PADInit(...);
+extern void PADInit(void);
 extern void PADRead(...);
-extern void PADRecalibrate(...);
+extern void PADRecalibrate(unsigned int);
 extern void PADReset(...);
-extern void SISetSamplingRate(...);
+extern void SISetSamplingRate(int);
 extern void __div2i(...);
 extern void ProcJumpToLabel(...);
 extern void CreateProcChild(void *, void *);
@@ -454,55 +454,33 @@ asm void fn_80025970(...) {
     blr
 }
 
-asm void fn_80025BA0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x1
-    stw r0, 0x14(r1)
-    bl SISetSamplingRate
-    bl PADInit
-    la r3, lbl_80368DC8
-    lis r4, lbl_802EF408@ha
-    addi r10, r4, lbl_802EF408@l
-    lis r4, lbl_802EF438@ha
-    addi r11, r4, lbl_802EF438@l
-    li r9, 0x0
-    lbz r12, lbl_80368DC8(r0)
-    addi r7, r10, 0xc
-    lbz r8, 0x1(r3)
-    addi r5, r10, 0x18
-    lbz r6, 0x2(r3)
-    addi r0, r10, 0x24
-    lbz r4, 0x3(r3)
-    lis r3, 0xf000
-    stb r12, 0x1c(r11)
-    stw r10, 0x0(r11)
-    stw r9, 0x18(r11)
-    stb r9, 0x20(r11)
-    stb r8, 0x40(r11)
-    stw r7, 0x24(r11)
-    stw r9, 0x3c(r11)
-    stb r9, 0x44(r11)
-    stb r6, 0x64(r11)
-    stw r5, 0x48(r11)
-    stw r9, 0x60(r11)
-    stb r9, 0x68(r11)
-    stb r4, 0x88(r11)
-    stw r0, 0x6c(r11)
-    stw r9, 0x84(r11)
-    stb r9, 0x8c(r11)
-    bl PADRecalibrate
-    lis r3, lbl_802EF438@ha
-    li r4, 0x0
-    addi r0, r3, lbl_802EF438@l
-    stw r4, lbl_8036724C(r0)
-    stw r4, lbl_80367248(r0)
-    stw r0, lbl_80367240(r0)
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80025BA0(void) {
+    unsigned char *a;
+    unsigned char *b;
+    a = lbl_802EF408;
+    b = lbl_802EF438;
+    SISetSamplingRate(1);
+    PADInit();
+    b[0x1c] = *(unsigned char *)((char *)&lbl_80368DC8 + 0);
+    *(unsigned int *)(b + 0x00) = (unsigned int)a;
+    *(unsigned int *)(b + 0x18) = 0;
+    b[0x20] = 0;
+    b[0x40] = *(unsigned char *)((char *)&lbl_80368DC8 + 1);
+    *(unsigned int *)(b + 0x24) = (unsigned int)(a + 0xc);
+    *(unsigned int *)(b + 0x3c) = 0;
+    b[0x44] = 0;
+    b[0x64] = *(unsigned char *)((char *)&lbl_80368DC8 + 2);
+    *(unsigned int *)(b + 0x48) = (unsigned int)(a + 0x18);
+    *(unsigned int *)(b + 0x60) = 0;
+    b[0x68] = 0;
+    b[0x88] = *(unsigned char *)((char *)&lbl_80368DC8 + 3);
+    *(unsigned int *)(b + 0x6c) = (unsigned int)(a + 0x24);
+    *(unsigned int *)(b + 0x84) = 0;
+    b[0x8c] = 0;
+    PADRecalibrate(0xF0000000);
+    lbl_8036724C = 0;
+    lbl_80367248 = 0;
+    lbl_80367240 = (int)b;
 }
 
 asm void fn_80025C5C(...) {

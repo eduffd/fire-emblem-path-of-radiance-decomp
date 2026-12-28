@@ -9,13 +9,13 @@ extern void fn_80015610(...);
 extern void fn_80016F78(void *);
 extern void DestroyItemFlags(...);
 extern void fn_8001C76C(void *);
-extern void GetItemFlags(...);
+extern void *GetItemFlags(void *arg0);
 extern void fn_8001D2C8(...);
 extern void fn_8001D37C(...);
 extern void fn_8001D3FC(...);
 extern void fn_8001D47C(...);
 extern void fn_8001D500(...);
-extern void fn_8001D580(...);
+extern void fn_8001D580(void *arg0);
 extern void fn_8001D8A8(...);
 extern void fn_8001DDC4(...);
 extern void fn_8001DDE8(...);
@@ -91,7 +91,7 @@ extern void fn_801A8F14(void *, void *);
 extern void fn_801A8F80(...);
 extern void fn_801A949C(...);
 extern void fn_801A94B0(...);
-extern void fn_801A9600(...);
+extern void fn_801A9600(void *arg0);
 extern void fn_801A96FC(...);
 extern void fn_801A981C(...);
 extern void fn_801A99E8(...);
@@ -2734,54 +2734,18 @@ asm void fn_801A73E4(...) {
     blr
 }
 
-asm void fn_801A7528(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    stw r30, 0x8(r1)
-    mr r30, r4
-    bl fn_801A9600
-    mr r3, r30
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x1000
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A75C4
-    mr r3, r31
-    bl fn_801A7FF4
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4f
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A75C4
-    lwz r0, 0xcac(r31)
-    addi r3, r31, 0x2e0
-    ori r0, r0, 0x200
-    stw r0, 0xcac(r31)
-    bl fn_801A7FF4
-    bl fn_8001D580
-    L801A75C4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801A7528(void *arg0, void *arg1) {
+    unsigned long long v;
+
+    fn_801A9600(arg0);
+    v = *(unsigned long long *)GetItemFlags(arg1);
+    if ((v & 0x1000) != 0) {
+        v = *(unsigned long long *)GetItemFlags(fn_801A7FF4(arg0));
+        if ((v & 0x4f) != 0) {
+            *(int *)((char *)arg0 + 0xcac) |= 0x200;
+            fn_8001D580(fn_801A7FF4((char *)arg0 + 0x2e0));
+        }
+    }
 }
 
 asm void fn_801A75DC(...) {

@@ -35,14 +35,14 @@ extern void fn_8013AD70(...);
 extern void fn_8013B064(...);
 extern void fn_8013BC10(...);
 extern void fn_8013FDA0(...);
-extern void MoveWorkValueToEnd(...);
-extern void FindWorkValue(...);
+extern void MoveWorkValueToEnd(void* arg0, void* arg1);
+extern unsigned int FindWorkValue(void *, int, int);
 extern void fn_8014004C(...);
-extern void AddWorkValue(...);
-extern void fn_80140210(...);
+extern void AddWorkValue(void* arg0, void* arg1);
+extern int fn_80140210(void* a, void* b, int c);
 extern void fn_80140234(...);
-extern void CreateBasesWindowSlideProcMode2(...);
-extern void fn_8014027C(...);
+extern int CreateBasesWindowSlideProcMode2(void* a, void* b, void* c, void* d);
+extern int fn_8014027C(void* a, void* b, void* c, void* d);
 extern void fn_80143570(...);
 extern void fn_801435E0(...);
 extern void fn_801436AC(...);
@@ -56,7 +56,7 @@ extern void fn_80164A48(...);
 extern void fn_80164BB0(...);
 extern void fn_80164CAC(...);
 extern void fn_80164D24(...);
-extern void fn_80164E78(...);
+extern short fn_80164E78(void *p, short s);
 extern void fn_80164FBC(...);
 extern void SetObjectText(...);
 extern void IsHelpProcActive(...);
@@ -1910,69 +1910,34 @@ asm void fn_80171374(...) {
     blr
 }
 
-asm void fn_80171B18(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r3
-    lwz r31, 0x40(r3)
-    mr r4, r31
-    bl AddWorkValue
-    lha r5, 0xa(r31)
-    li r0, 0x10
-    mr r3, r30
-    mr r4, r31
-    sth r5, 0xc(r1)
-    addi r5, r1, 0xc
-    li r6, 0x0
-    sth r0, 0xe(r1)
-    bl fn_8014027C
-    lwz r31, 0x4c(r30)
-    li r5, 0x0
-    li r0, 0x3
-    li r4, 0x0
-    stb r5, 0x48(r31)
-    mr r3, r31
-    stw r0, 0x60(r31)
-    stb r5, 0x4b(r31)
-    stb r5, 0x4b(r31)
-    stw r5, 0x70(r31)
-    stw r5, 0x74(r31)
-    bl fn_80164E78
-    sth r3, 0x4c(r31)
-    mr r3, r30
-    li r4, 0x107
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    li r0, 0x260
-    lha r7, 0xc(r4)
-    mr r3, r30
-    addi r5, r1, 0x8
-    li r6, 0x0
-    sth r0, 0x8(r1)
-    sth r7, 0xa(r1)
-    bl CreateBasesWindowSlideProcMode2
-    mr r3, r30
-    li r4, 0x106
-    li r5, 0x0
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r30
-    li r5, 0x0
-    bl fn_80140210
-    mr r3, r30
-    mr r4, r31
-    bl MoveWorkValueToEnd
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80171B18(void *arg0) {
+    void *v = *(void **)((char *)arg0 + 0x40);
+    void *p;
+    void *res;
+    short pair1[2];
+    short pair2[2];
+    short val;
+
+    AddWorkValue(arg0, v);
+    pair1[0] = *(short *)((char *)v + 0xa);
+    pair1[1] = 0x10;
+    fn_8014027C(arg0, v, pair1, 0);
+    p = *(void **)((char *)arg0 + 0x4c);
+    *(unsigned char *)((char *)p + 0x48) = 0;
+    *(int *)((char *)p + 0x60) = 3;
+    *(unsigned char *)((char *)p + 0x4b) = 0;
+    *(unsigned char *)((char *)p + 0x4b) = 0;
+    *(int *)((char *)p + 0x70) = 0;
+    *(int *)((char *)p + 0x74) = 0;
+    *(short *)((char *)p + 0x4c) = fn_80164E78(p, 0);
+    res = (void *)FindWorkValue(arg0, 0x107, 0);
+    val = *(short *)((char *)res + 0xc);
+    pair2[0] = 0x260;
+    pair2[1] = val;
+    CreateBasesWindowSlideProcMode2(arg0, res, pair2, 0);
+    res = (void *)FindWorkValue(arg0, 0x106, 0);
+    fn_80140210(arg0, res, 0);
+    MoveWorkValueToEnd(arg0, p);
 }
 
 asm void fn_80171C0C(...) {

@@ -20,7 +20,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(void *);
 extern void CreateProcChild(void *, void *);
-extern void ResolveMessageText(...);
+extern char *ResolveMessageText(char *);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
 extern void fn_80013D4C(void);
@@ -64,8 +64,8 @@ extern void fn_801F690C(...);
 extern void memcpy(...);
 extern void memset(...);
 extern void monster_stat_grade_letter(...);
-extern void strcat(...);
-extern void strcpy(...);
+extern char *strcat(char *, const char *);
+extern char *strcpy(char *, const char *);
 
 extern unsigned char lbl_80280D38[];
 extern unsigned char lbl_80281028[];
@@ -1177,66 +1177,20 @@ asm void fn_801F75D4(...) {
     blr
 }
 
-asm void fn_801F7750(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r6, 0x0
-    li r5, 0x1
-    stw r0, 0x14(r1)
-    li r0, 0x31
-    stw r31, 0xc(r1)
-    lwz r31, 0x30(r3)
-    lis r3, lbl_80280D38@ha
-    addi r4, r3, lbl_80280D38@l
-    stb r6, 0x88(r31)
-    addi r3, r31, 0x28
-    addi r4, r4, 0x23e
-    stb r5, 0x4(r31)
-    stb r5, 0x5(r31)
-    sth r0, 0x8(r31)
-    lha r0, 0x6(r31)
-    mulli r5, r0, 0x18
-    addi r0, r5, 0x78
-    sth r0, 0xa(r31)
-    stb r6, 0x16(r31)
-    bl strcpy
-    lis r3, lbl_80280D38@ha
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x1f1
-    bl ResolveMessageText
-    mr r4, r3
-    addi r3, r31, 0x28
-    bl strcat
-    lis r4, lbl_80280D38@ha
-    addi r3, r31, 0x28
-    addi r4, r4, lbl_80280D38@l
-    addi r4, r4, 0x1fc
-    bl strcat
-    lis r3, lbl_80280D38@ha
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x204
-    bl ResolveMessageText
-    mr r4, r3
-    addi r3, r31, 0x28
-    bl strcat
-    lis r4, lbl_80280D38@ha
-    addi r3, r31, 0x28
-    addi r4, r4, lbl_80280D38@l
-    addi r4, r4, 0x20f
-    bl strcat
-    lis r3, lbl_80280D38@ha
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x244
-    bl ResolveMessageText
-    mr r4, r3
-    addi r3, r31, 0x28
-    bl strcat
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F7750(void *arg0) {
+    char *p = *(char **)((char *)arg0 + 0x30);
+    *(unsigned char *)(p + 0x88) = 0;
+    *(unsigned char *)(p + 4) = 1;
+    *(unsigned char *)(p + 5) = 1;
+    *(short *)(p + 8) = 0x31;
+    *(short *)(p + 0xa) = *(short *)(p + 6) * 0x18 + 0x78;
+    *(unsigned char *)(p + 0x16) = 0;
+    strcpy(p + 0x28, (char *)lbl_80280D38 + 0x23e);
+    strcat(p + 0x28, ResolveMessageText((char *)lbl_80280D38 + 0x1f1));
+    strcat(p + 0x28, (char *)lbl_80280D38 + 0x1fc);
+    strcat(p + 0x28, ResolveMessageText((char *)lbl_80280D38 + 0x204));
+    strcat(p + 0x28, (char *)lbl_80280D38 + 0x20f);
+    strcat(p + 0x28, ResolveMessageText((char *)lbl_80280D38 + 0x244));
 }
 
 void fn_801F7838(void *arg0) {
