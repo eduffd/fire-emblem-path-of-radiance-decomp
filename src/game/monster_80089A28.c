@@ -101,7 +101,7 @@ extern void CalculateMaxHp(...);
 extern void fn_8003DAC4(...);
 extern void fn_80059EB8(...);
 extern void fn_8005A310(...);
-extern void fn_8005AC24(...);
+extern void fn_8005AC24(void* arg0, int arg1, int arg2, int arg3);
 extern void *fn_80060638(void *);
 extern void fn_800688D4(void *, void *, void *, int, void *);
 extern void fn_80069010(...);
@@ -3445,30 +3445,11 @@ asm void fn_8008CE28(...) {
     blr
 }
 
-asm void fn_8008CFB4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r6, 0x0(r3)
-    cmplwi r6, 0x0
-    beq L8CFF0
-    lis r3, lbl_802F0308@ha
-    addi r3, r3, lbl_802F0308@l
-    beq L8CFE0
-    lbz r0, 0x15(r6)
-    b L8CFE4
-    L8CFE0:
-    li r0, 0x0
-    L8CFE4:
-    clrlwi r6, r0, 24
-    addi r6, r6, 0x61
-    bl fn_8005AC24
-    L8CFF0:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8008CFB4(void* arg0, int arg1, int arg2) {
+    unsigned char* p = *(unsigned char**)arg0;
+    if (p != 0) {
+        fn_8005AC24(lbl_802F0308, arg1, arg2, (unsigned char)(p != 0 ? p[0x15] : 0) + 0x61);
+    }
 }
 
 asm void fn_8008D000(...) {

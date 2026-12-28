@@ -1,8 +1,8 @@
 
 extern void FindNamedEntry(void);
 extern void BuildPhaseForceMask(void);
-extern void fn_80015610(void);
-extern void fn_80019DBC(void);
+extern unsigned char fn_80015610(void* arg0, void* arg1);
+extern void* fn_80019DBC(unsigned char arg0);
 extern void fn_80019E04(void);
 extern void fn_80019E24(void);
 extern void DestroyItemFlags(void);
@@ -19,7 +19,7 @@ extern void fn_8002C47C(void);
 extern void fn_8002C530(void);
 extern void fn_8002C6F4(void);
 extern void fn_8002F658(void);
-extern void fn_8002F680(void);
+extern void* fn_8002F680(void* arg0, unsigned char arg1, unsigned char arg2);
 extern void fn_8002F6E8(void* arg0, unsigned char arg1, unsigned char arg2,
                         unsigned char arg3, int arg4);
 extern void fn_8002F728(void);
@@ -72,7 +72,7 @@ extern void fn_800FDF38(void);
 extern void fn_800FE2A0(void);
 extern void fn_800FE84C(void);
 extern void fn_800FFC00(void);
-extern void HasSkill(void);
+extern int HasSkill(void* arg0, int arg1);
 extern void fn_8010FA2C(void);
 extern void fn_8010FF24(void);
 extern void fn_80110030(void);
@@ -3136,50 +3136,31 @@ void fn_800F58DC(void* arg0, void* arg1) {
     }
 }
 
-asm void fn_800F5938(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r12, 0x4(r3)
-    mr r3, r4
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    beq LF59c4
-    lis r3, lbl_802EF4E0@ha
-    lbz r4, 0x8(r31)
-    lbz r5, 0x9(r31)
-    addi r3, r3, lbl_802EF4E0@l
-    bl fn_8002F680
-    cmplwi r3, 0x0
-    bne LF59a0
-    lis r3, lbl_802EF4E0@ha
-    lbz r4, 0x8(r31)
-    lbz r5, 0x9(r31)
-    addi r3, r3, lbl_802EF4E0@l
-    li r6, 0x0
-    li r7, 0x1
-    bl fn_8002F6E8
-    b LF59c4
-    LF59a0:
-    lbz r5, 0x3(r3)
-    li r0, 0x0
-    lbz r6, 0x9(r31)
-    lbz r4, 0x8(r31)
-    addi r5, r5, 0x1
-    stb r4, 0x0(r3)
-    stb r6, 0x1(r3)
-    stb r0, 0x2(r3)
-    stb r5, 0x3(r3)
-    LF59c4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F5938(void* arg0, void* arg1) {
+    TCallback callback;
+    unsigned char* p;
+    unsigned char* res;
+
+    callback = *(TCallback*)((char*)arg0 + 4);
+    if (callback(arg1)) {
+        p = (unsigned char*)arg0;
+        res = (unsigned char*)fn_8002F680(lbl_802EF4E0, p[8], p[9]);
+        if (res == 0) {
+            fn_8002F6E8(lbl_802EF4E0, p[8], p[9], 0, 1);
+        } else {
+            unsigned char old;
+            unsigned char a8;
+            unsigned char a9;
+            old = res[3];
+            a8 = p[8];
+            a9 = p[9];
+            old = old + 1;
+            res[0] = a8;
+            res[1] = a9;
+            res[2] = 0;
+            res[3] = old;
+        }
+    }
 }
 
 asm void fn_800F59D8(...) {
@@ -3234,44 +3215,14 @@ asm void fn_800F59D8(...) {
     blr
 }
 
-asm void fn_800F5A8C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, BMapMenuState@l(r5)
-    lwz r4, 0x190(r31)
-    lwz r3, 0x190(r3)
-    bl fn_80015610
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    bne LF5ae0
-    lwz r12, 0x4(r30)
-    mr r3, r31
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    beq LF5afc
-    LF5ae0:
-    lis r3, lbl_802EF4E0@ha
-    lbz r4, 0x19e(r31)
-    lbz r5, 0x19f(r31)
-    addi r3, r3, lbl_802EF4E0@l
-    lbz r6, 0x198(r31)
-    li r7, 0x0
-    bl fn_8002F6E8
-    LF5afc:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800F5A8C(void* arg0, void* arg1) {
+    if (fn_80015610(*(void**)((char*)*(void**)BMapMenuState + 0x190),
+                    *(void**)((char*)arg1 + 0x190)) != 1 ||
+        (*(TCallback*)((char*)arg0 + 4))(arg1) != 0) {
+        unsigned char* p;
+        p = (unsigned char*)arg1;
+        fn_8002F6E8(lbl_802EF4E0, p[0x19e], p[0x19f], p[0x198], 0);
+    }
 }
 
 asm void fn_800F5B14(...) {
@@ -5373,61 +5324,25 @@ asm void fn_800F7838(...) {
     blr
 }
 
-asm void fn_800F7994(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r6, MapGrid@ha
-    extsb r4, r4
-    stw r0, 0x14(r1)
-    extsb r0, r5
-    addi r5, r6, MapGrid@l
-    stw r31, 0xc(r1)
-    add r4, r5, r4
-    slwi r0, r0, 6
-    stw r30, 0x8(r1)
-    add r4, r4, r0
-    mr r30, r3
-    lbz r3, 0x100d(r4)
-    bl fn_80019DBC
-    mr r31, r3
-    addi r3, r30, 0x1bc
-    li r4, 0x4
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq LF7a18
-    lwz r6, 0x8(r31)
-    lbz r4, 0x3(r6)
-    lbz r0, 0x4(r6)
-    lbz r3, 0x5(r6)
-    extsb r5, r4
-    extsb r4, r0
-    lbz r0, 0x6(r6)
-    add r4, r5, r4
-    extsb r3, r3
-    add r4, r4, r3
-    add r4, r4, r0
-    b LF7a44
-    LF7a18:
-    lwz r6, 0x8(r31)
-    lbz r4, 0x0(r6)
-    lbz r0, 0x1(r6)
-    lbz r3, 0x2(r6)
-    extsb r5, r4
-    extsb r4, r0
-    lbz r0, 0x6(r6)
-    add r4, r5, r4
-    extsb r3, r3
-    add r4, r4, r3
-    add r4, r4, r0
-    LF7a44:
-    lwz r0, 0x14(r1)
-    srawi r3, r4, 1
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800F7994(void* arg0, int arg1, int arg2) {
+    unsigned char* res;
+    unsigned char* p;
+    int sum;
+    res = (unsigned char*)fn_80019DBC(MapGrid[(signed char)arg1 + ((signed char)arg2 << 6) + 0x100d]);
+    if ((unsigned char)HasSkill((char*)arg0 + 0x1bc, 4) != 0) {
+        p = *(unsigned char**)(res + 8);
+        sum = (signed char)p[3];
+        sum += (signed char)p[4];
+        sum += (signed char)p[5];
+        sum += p[6];
+    } else {
+        p = *(unsigned char**)(res + 8);
+        sum = (signed char)p[0];
+        sum += (signed char)p[1];
+        sum += (signed char)p[2];
+        sum += p[6];
+    }
+    return sum >> 1;
 }
 
 asm void fn_800F7A60(...) {

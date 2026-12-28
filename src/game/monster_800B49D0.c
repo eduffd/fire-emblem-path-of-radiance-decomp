@@ -3,9 +3,9 @@ extern void DVDClose(...);
 extern void DVDConvertPathToEntrynum(...);
 extern void DVDOpen(...);
 extern void DVDReadPrio(...);
-extern void OSCreateThread(...);
+extern int OSCreateThread(void *, void (*)(void), void *, void *, unsigned int, int, int);
 extern void OSReport(...);
-extern void OSResumeThread(...);
+extern int OSResumeThread(void *);
 extern void OSYieldThread(void);
 extern void RegisterScriptCommand(...);
 extern void fn_80016538(...);
@@ -179,7 +179,7 @@ extern void fn_800C0ACC(...);
 extern void fn_800C0AE0(...);
 extern void fn_800C0AF4(...);
 extern void fn_800C4384(...);
-extern void HeapAllocWrapper(...);
+extern void *HeapAllocWrapper(unsigned int, unsigned char *, int);
 extern void fn_800EB774(...);
 extern void fn_80108FA8(...);
 extern void fn_80110048(...);
@@ -189,7 +189,7 @@ extern void fn_8014C6E0(...);
 extern void fn_801B6F44(...);
 extern void fn_801E4540(...);
 extern void memcpy(...);
-extern void memset(...);
+extern void *memset(void *, int, unsigned int);
 extern void strcpy(...);
 
 extern unsigned char lbl_8026EC50[];
@@ -638,52 +638,16 @@ int fn_800B4FF8(void *arg0, void *arg1) {
     return va > vb ? 1 : (va < vb ? -1 : 0);
 }
 
-asm void fn_800B503C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, lbl_8026EC50@ha
-    lis r6, 0x1
-    addi r4, r3, lbl_8026EC50@l
-    stw r0, 0x14(r1)
-    li r5, 0x0
-    subi r3, r6, 0x6800
-    addi r4, r4, 0x3a
-    bl HeapAllocWrapper
-    lis r4, 0x1
-    stw r3, lbl_80367820(r0)
-    subi r5, r4, 0x6800
-    li r4, 0x0
-    bl memset
-    lis r6, lbl_80319EC0@ha
-    lis r3, lbl_80319BA8@ha
-    lis r4, fn_800B50E4@ha
-    li r5, 0x0
-    addi r6, r6, lbl_80319EC0@l
-    addi r3, r3, lbl_80319BA8@l
-    addi r4, r4, fn_800B50E4@l
-    li r7, 0x4000
-    addi r6, r6, 0x4000
-    li r8, 0x10
-    li r9, 0x1
-    bl OSCreateThread
-    cmpwi r3, 0x0
-    bne LB50c8
-    lis r3, lbl_8026EC50@ha
-    addi r3, r3, lbl_8026EC50@l
-    addi r3, r3, 0x3b
-    crxor 6, 6, 6
-    bl OSReport
-    LB50c4:
-    b LB50c4
-    LB50c8:
-    lis r3, lbl_80319BA8@ha
-    addi r3, r3, lbl_80319BA8@l
-    bl OSResumeThread
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800B503C(void) {
+    unsigned char *p = (unsigned char *)HeapAllocWrapper(0x9800, lbl_8026EC50 + 0x3a, 0);
+    lbl_80367820 = (int)p;
+    memset(p, 0, 0x9800);
+    if (OSCreateThread(lbl_80319BA8, fn_800B50E4, 0, lbl_80319EC0 + 0x4000, 0x4000, 0x10, 1) == 0) {
+        OSReport(lbl_8026EC50 + 0x3b);
+        while (1) {
+        }
+    }
+    OSResumeThread(lbl_80319BA8);
 }
 
 void fn_800B50E4(void) {

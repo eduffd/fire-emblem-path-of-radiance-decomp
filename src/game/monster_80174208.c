@@ -19,7 +19,7 @@ extern void fn_8008BF68(...);
 extern void fn_80093088(...);
 extern int fn_80093DA8(void *, void *);
 extern void fn_800AAE78(void *p, int a, int b, int c);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void SetString(...);
 extern void HasSkill(...);
@@ -1976,37 +1976,20 @@ asm void fn_80175A2C(...) {
     blr
 }
 
-asm void fn_80175C34(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L80175C88
-    lis r3, lbl_80294BD0@ha
-    addi r0, r3, lbl_80294BD0@l
-    stw r0, 0x4(r31)
-    beq L80175C78
-    lis r3, lbl_80291FF8@ha
-    addi r0, r3, lbl_80291FF8@l
-    stw r0, 0x4(r31)
-    beq L80175C78
-    lis r3, lbl_802920E0@ha
-    addi r0, r3, lbl_802920E0@l
-    stw r0, 0x4(r31)
-    L80175C78:
-    extsh. r0, r4
-    ble L80175C88
-    mr r3, r31
-    bl OperatorDelete
-    L80175C88:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80175C34(void *arg0, short arg1) {
+    if (arg0) {
+        *(void **)((char *)arg0 + 4) = (void *)lbl_80294BD0;
+        if (arg0) {
+            *(void **)((char *)arg0 + 4) = (void *)lbl_80291FF8;
+            if (arg0) {
+                *(void **)((char *)arg0 + 4) = (void *)lbl_802920E0;
+            }
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_80175CA0(...) {
@@ -2889,41 +2872,23 @@ void fn_80176968(void *arg0) {
     *(short *)(HelpWindowState + 0xd8) = 1;
 }
 
-asm void fn_801769C0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq L80176A24
-    lis r3, lbl_80294B38@ha
-    addi r0, r3, lbl_80294B38@l
-    stw r0, 0x4(r31)
-    beq L80176A14
-    lis r3, lbl_80294BD0@ha
-    addi r0, r3, lbl_80294BD0@l
-    stw r0, 0x4(r31)
-    beq L80176A14
-    lis r3, lbl_80291FF8@ha
-    addi r0, r3, lbl_80291FF8@l
-    stw r0, 0x4(r31)
-    beq L80176A14
-    lis r3, lbl_802920E0@ha
-    addi r0, r3, lbl_802920E0@l
-    stw r0, 0x4(r31)
-    L80176A14:
-    extsh. r0, r4
-    ble L80176A24
-    mr r3, r31
-    bl OperatorDelete
-    L80176A24:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801769C0(void *arg0, short arg1) {
+    if (arg0) {
+        *(void **)((char *)arg0 + 4) = (void *)lbl_80294B38;
+        if (arg0) {
+            *(void **)((char *)arg0 + 4) = (void *)lbl_80294BD0;
+            if (arg0) {
+                *(void **)((char *)arg0 + 4) = (void *)lbl_80291FF8;
+                if (arg0) {
+                    *(void **)((char *)arg0 + 4) = (void *)lbl_802920E0;
+                }
+            }
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_80176A3C(...) {

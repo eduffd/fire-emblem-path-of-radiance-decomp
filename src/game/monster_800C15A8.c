@@ -19,9 +19,9 @@ extern void fn_800142C0(...);
 extern void fn_80015574(...);
 extern void fn_80016B7C(...);
 extern void fn_80019E8C(...);
-extern void GetBMap(...);
-extern void fn_800462FC(...);
-extern void fn_80046360(...);
+extern void *GetBMap(void);
+extern void fn_800462FC(void *arg0, int arg1, void *arg2);
+extern void fn_80046360(void *arg0, int arg1, void *arg2, int arg3, int arg4, int arg5);
 extern void fn_80047AF8(...);
 extern void fn_80069D58(...);
 extern void fn_80069DBC(...);
@@ -324,35 +324,12 @@ asm void fn_800C1730(...) {
     blr
 }
 
-asm void fn_800C1984(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lbz r0, lbl_80367289(r0)
-    cmplwi r0, 0x0
-    bne LC19b4
-    bl GetBMap
-    lis r5, fn_800C1730@ha
-    li r4, 0x0
-    addi r5, r5, fn_800C1730@l
-    bl fn_800462FC
-    b LC19d8
-    LC19b4:
-    bl GetBMap
-    lis r4, fn_800C1730@ha
-    lis r6, 0x1
-    addi r5, r4, fn_800C1730@l
-    li r7, 0x0
-    addi r8, r6, -0x8000
-    li r4, 0x0
-    li r6, 0x0
-    bl fn_80046360
-    LC19d8:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800C1984(void) {
+    if (*(unsigned char *)&lbl_80367289 == 0) {
+        fn_800462FC(GetBMap(), 0, (void *)fn_800C1730);
+    } else {
+        fn_80046360(GetBMap(), 0, (void *)fn_800C1730, 0, 0, 0x8000);
+    }
 }
 
 asm void fn_800C19E8(...) {

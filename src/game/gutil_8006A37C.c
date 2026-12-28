@@ -8,7 +8,7 @@ extern void fn_800605E0(...);
 extern void fn_80060638(...);
 extern void fn_80060664(...);
 extern void fn_80060690(...);
-extern void fn_80066D00(...);
+extern void fn_80066D00(int);
 extern void GXSetFogFromParam(...);
 extern void fn_80067FDC(...);
 extern void fn_80068548(...);
@@ -2486,30 +2486,14 @@ asm void fn_8006C2A4(...) {
     blr
 }
 
-asm void fn_8006C6F8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, 0xf026
-    stw r0, 0x14(r1)
-    subi r0, r4, 0x37e0
-    lwz r5, 0x0(r3)
-    and. r0, r5, r0
-    beq L8006C738
-    clrrwi. r0, r5, 31
-    beq L8006C730
-    lwz r12, 0x94(r3)
-    li r4, 0x1
-    mtctr r12
-    bctrl
-    L8006C730:
-    li r3, -0x1
-    bl fn_80066D00
-    L8006C738:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8006C6F8(void *arg0) {
+    unsigned int v = *(unsigned int *)arg0;
+    if ((v & 0xf025c820u) != 0) {
+        if ((v & 0x80000000u) != 0) {
+            ((void (*)(void*, int))(*(void**)((char *)arg0 + 0x94)))(arg0, 1);
+        }
+        fn_80066D00(-1);
+    }
 }
 
 asm void fn_8006C748(...) {

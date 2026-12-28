@@ -18,7 +18,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void ProcClearCallback(void *arg0);
 extern void DestroyProcInstance(...);
 extern void *fn_8000CA64(void *);
-extern void CreateProcChild(...);
+extern unsigned char *CreateProcChild(void *);
 extern void *CreateProcInstance(void *, void *);
 extern void fn_80079380(...);
 extern void OperatorDelete(void *arg0);
@@ -409,54 +409,23 @@ asm void fn_801225D4(...) {
     blr
 }
 
-asm void fn_801226D0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 30
-    beq L22738
-    lbz r3, 0x46(r31)
-    li r4, 0x0
-    lbz r0, 0x45(r31)
-    extsb r5, r3
-    extsb r3, r0
-    divw r0, r5, r3
-    mullw r0, r0, r3
-    subf r0, r0, r5
-    slwi r0, r0, 2
-    add r3, r31, r0
-    lwz r3, 0x30(r3)
-    stb r4, 0x0(r3)
-    stw r3, 0x40(r3)
-    lbz r3, 0x46(r31)
-    addi r0, r3, 0x1
-    stb r0, 0x46(r31)
-    stb r4, 0x48(r31)
-    b L2276c
-    L22738:
-    lis r3, lbl_80290298@ha
-    addi r3, r3, lbl_80290298@l
-    bl CreateProcChild
-    lbz r4, 0x49(r31)
-    li r0, 0x0
-    stw r4, 0x38(r3)
-    lbz r4, 0x44(r31)
-    extsb r4, r4
-    stw r4, 0x34(r3)
-    stw r31, 0x30(r3)
-    lwz r4, 0x38(r3)
-    sth r4, 0x28(r3)
-    stw r0, 0x3c(r3)
-    L2276c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801226D0(void *arg0) {
+    unsigned char *p = (unsigned char *)arg0;
+    if (lbl_80367110 & 3) {
+        int idx = (signed char)p[0x46] % (signed char)p[0x45];
+        unsigned char *slot = ((unsigned char **)(p + 0x30))[idx];
+        slot[0] = 0;
+        *(unsigned char **)(slot + 0x40) = slot;
+        p[0x46] = p[0x46] + 1;
+        p[0x48] = 0;
+    } else {
+        unsigned char *obj = (unsigned char *)CreateProcChild(lbl_80290298);
+        *(int *)(obj + 0x38) = (unsigned char)p[0x49];
+        *(int *)(obj + 0x34) = (signed char)p[0x44];
+        *(void **)(obj + 0x30) = arg0;
+        *(short *)(obj + 0x28) = *(int *)(obj + 0x38);
+        *(int *)(obj + 0x3c) = 0;
+    }
 }
 
 asm void fn_80122780(...) {
