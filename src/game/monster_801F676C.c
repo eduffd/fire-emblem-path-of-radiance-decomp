@@ -23,17 +23,17 @@ extern void CreateProcChild(void *, void *);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
-extern void fn_80013D4C(...);
+extern void fn_80013D4C(void);
 extern void fn_80013E24(void *);
 extern void fn_80019F04(...);
-extern void fn_8003F670(...);
+extern void fn_8003F670(void *);
 extern void *fn_8003FCCC(void *);
-extern void fn_80050E80(...);
+extern void fn_80050E80(void);
 extern void fn_80050F64(void);
 extern int fn_80059208(void *, void *);
-extern void fn_8005BCAC(...);
+extern void fn_8005BCAC(void);
 extern int fn_8005C6A0(void *);
-extern void fn_8005C7C8(...);
+extern void fn_8005C7C8(void *);
 extern void fn_8005C84C(void *);
 extern void fn_8006EDA0(void *);
 extern void GetEntryByIndex(...);
@@ -45,7 +45,7 @@ extern void fn_8008BF68(...);
 extern void fn_800C08AC(char *, void *);
 extern void HeapFree(void *);
 extern void fn_800C469C(unsigned char *);
-extern void fn_800C4B8C(...);
+extern void fn_800C4B8C(void);
 extern void fn_800C50FC(unsigned char *, unsigned int);
 extern unsigned int fn_800C52C8(void);
 extern void fn_80147188(...);
@@ -2256,38 +2256,21 @@ int fn_801F87C4(void) {
     return (unsigned int)__cntlzw(0x20 - BMapState[0x10]) >> 5;
 }
 
-asm void fn_801F87E0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    bl fn_80050E80
-    lis r3, lbl_80281028@ha
-    addi r3, r3, lbl_80281028@l
-    addi r3, r3, 0x1fe
-    bl fn_8005C7C8
-    lwz r3, lbl_80368408(r0)
-    cmplwi r3, 0x0
-    beq LF8818
-    bl fn_8003F670
-    li r0, 0x0
-    stw r0, lbl_80368408(r0)
-    LF8818:
-    lwz r3, lbl_8036840C(r0)
-    cmplwi r3, 0x0
-    beq LF8830
-    bl fn_8003F670
-    li r0, 0x0
-    stw r0, lbl_8036840C(r0)
-    LF8830:
-    bl fn_80013D4C
-    bl fn_8005BCAC
-    bl fn_800C4B8C
-    bl fn_800C4B8C
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F87E0(void) {
+    fn_80050E80();
+    fn_8005C7C8(lbl_80281028 + 0x1fe);
+    if ((unsigned int)lbl_80368408 != 0) {
+        fn_8003F670((void *)lbl_80368408);
+        lbl_80368408 = 0;
+    }
+    if ((unsigned int)lbl_8036840C != 0) {
+        fn_8003F670((void *)lbl_8036840C);
+        lbl_8036840C = 0;
+    }
+    fn_80013D4C();
+    fn_8005BCAC();
+    fn_800C4B8C();
+    fn_800C4B8C();
 }
 
 void fn_801F8850(void *arg0) {

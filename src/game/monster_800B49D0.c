@@ -16,7 +16,7 @@ extern void fn_8006F014(...);
 extern void fn_800894F8(...);
 extern void fn_80089524(...);
 extern void fn_800B4C20(void);
-extern void fn_800B4FF8(...);
+extern int fn_800B4FF8(void *, void *);
 extern void fn_800B50E4(void);
 extern void fn_800B50FC(...);
 extern void fn_800B6A30(...);
@@ -629,26 +629,13 @@ asm void fn_800B4C20(void) {
     blr
 }
 
-asm void fn_800B4FF8(...) {
-    nofralloc
-    lbz r3, 0x0(r3)
-    lbz r0, 0x0(r4)
-    lwz r4, lbl_80367820(r0)
-    mulli r3, r3, 0x98
-    addi r4, r4, 0x92
-    mulli r0, r0, 0x98
-    lhzx r3, r4, r3
-    clrlwi r3, r3, 24
-    lhzx r0, r4, r0
-    clrlwi r0, r0, 24
-    cmplw r3, r0
-    ble LB5030
-    li r3, 0x1
-    blr
-    LB5030:
-    subfc r0, r0, r3
-    subfe r3, r0, r0
-    blr
+int fn_800B4FF8(void *arg0, void *arg1) {
+    unsigned char a = *(unsigned char *)arg0;
+    unsigned char b = *(unsigned char *)arg1;
+    unsigned char *table = (unsigned char *)lbl_80367820 + 0x92;
+    unsigned int va = *(unsigned short *)(table + a * 0x98) & 0xff;
+    unsigned int vb = *(unsigned short *)(table + b * 0x98) & 0xff;
+    return va > vb ? 1 : (va < vb ? -1 : 0);
 }
 
 asm void fn_800B503C(...) {

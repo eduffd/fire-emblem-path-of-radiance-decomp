@@ -8,9 +8,9 @@ extern void *fn_80018ADC(void);
 extern void fn_80022DAC(...);
 extern void SetActiveMapGrid(...);
 extern void fn_8002C47C(void*, int);
-extern void fn_8002C6F4(...);
+extern void fn_8002C6F4(void);
 extern void fn_8002F658(...);
-extern void fn_8002F6E8(...);
+extern void fn_8002F6E8(void*, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void fn_8002F728(unsigned char*);
 extern void fn_8002F740(...);
 extern void GetItemSlotByIndex(...);
@@ -813,35 +813,11 @@ void fn_8018D7A4(void *arg0, void *arg1) {
     fn_8002C47C(&obj, 0);
 }
 
-asm void fn_8018D7FC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r12, 0x8(r3)
-    mr r3, r31
-    mtctr r12
-    bctrl
-    clrlwi. r0, r3, 24
-    beq L8d84c
-    lis r3, lbl_802EF4E0@ha
-    lbz r4, 0xc(r30)
-    lbz r5, 0xd(r30)
-    addi r3, r3, lbl_802EF4E0@l
-    lbz r6, 0x198(r31)
-    li r7, 0x0
-    bl fn_8002F6E8
-    L8d84c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8018D7FC(void *arg0, void *arg1) {
+    unsigned char (*cb)(void *) = *(unsigned char (**)(void *))((char *)arg0 + 8);
+    if (cb(arg1) != 0) {
+        fn_8002F6E8(lbl_802EF4E0, *(unsigned char *)((char *)arg0 + 0xc), *(unsigned char *)((char *)arg0 + 0xd), *(unsigned char *)((char *)arg1 + 0x198), 0);
+    }
 }
 
 asm void fn_8018D864(...) {

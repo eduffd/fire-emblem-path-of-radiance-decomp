@@ -4,14 +4,14 @@ extern void *CreateProcInstance(void *, int);
 extern void GetBMap(...);
 extern void fn_800536B0(...);
 extern void fn_8005397C(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void* arg0);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
 extern void CompareStringRange(...);
 extern void SetString(...);
-extern void DestroyString(...);
+extern void DestroyString(void* arg0, short arg1);
 extern void ConstructString(...);
-extern void fn_800DF724(...);
+extern void* fn_800DF724(void* arg0, short arg1);
 extern void fn_800E2CF4(...);
 extern void fn_800E2E60(...);
 extern void fn_800E2E68(...);
@@ -44,43 +44,17 @@ extern double lbl_8036A2F0;
 extern float lbl_8036A2F8;
 extern float lbl_8036A308;
 extern float lbl_8036A30C;
-asm void fn_80122E80(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq L22ee8
-    lis r4, lbl_802902E8@ha
-    addi r3, r30, 0x54
-    addi r0, r4, lbl_802902E8@l
-    li r4, -0x1
-    stw r0, 0x40(r30)
-    bl DestroyString
-    cmplwi r30, 0x0
-    beq L22ed8
-    lis r4, lbl_8028E090@ha
-    mr r3, r30
-    addi r0, r4, lbl_8028E090@l
-    li r4, 0x0
-    stw r0, 0x40(r30)
-    bl fn_800DF724
-    L22ed8:
-    extsh. r0, r31
-    ble L22ee8
-    mr r3, r30
-    bl OperatorDelete
-    L22ee8:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_80122E80(void *arg0, short arg1) {
+    if (arg0) {
+        *(void **)((char *)arg0 + 0x40) = lbl_802902E8;
+        DestroyString((char *)arg0 + 0x54, -1);
+        if (arg0) {
+            *(void **)((char *)arg0 + 0x40) = lbl_8028E090;
+            fn_800DF724(arg0, 0);
+        }
+        if (arg1 > 0) OperatorDelete(arg0);
+    }
+    return arg0;
 }
 asm void fn_80122F04(...) {
     nofralloc

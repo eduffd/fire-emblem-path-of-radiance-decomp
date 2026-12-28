@@ -1257,55 +1257,12 @@ asm void fn_801B767C(...) {
     blr
 }
 
-asm void fn_801B7734(...) {
-    nofralloc
-    lwz r6, 0x224(r3)
-    li r7, 0x0
-    li r8, 0x0
-    cmpwi r6, 0x0
-    ble LB77e0
-    cmpwi r6, 0x8
-    subi r4, r6, 0x8
-    ble LB77b8
-    addi r0, r4, 0x7
-    mr r5, r3
-    srwi r0, r0, 3
-    mtctr r0
-    cmpwi r4, 0x0
-    ble LB77b8
-    LB776c:
-    lwz r4, 0x200(r5)
-    addi r8, r8, 0x8
-    lwz r0, 0x204(r5)
-    add r7, r7, r4
-    lwz r4, 0x208(r5)
-    add r7, r7, r0
-    lwz r0, 0x20c(r5)
-    add r7, r7, r4
-    lwz r4, 0x210(r5)
-    add r7, r7, r0
-    lwz r0, 0x214(r5)
-    add r7, r7, r4
-    lwz r4, 0x218(r5)
-    add r7, r7, r0
-    lwz r0, 0x21c(r5)
-    add r7, r7, r4
-    addi r5, r5, 0x20
-    add r7, r7, r0
-    bdnz LB776c
-    LB77b8:
-    slwi r4, r8, 2
-    subf r0, r8, r6
-    add r3, r3, r4
-    mtctr r0
-    cmpw r8, r6
-    bge LB77e0
-    LB77d0:
-    lwz r0, 0x200(r3)
-    addi r3, r3, 0x4
-    add r7, r7, r0
-    bdnz LB77d0
-    LB77e0:
-    mr r3, r7
-    blr
+int fn_801B7734(void *p) {
+    int n = *(int *)((char *)p + 0x224);
+    int sum = 0;
+    int i;
+    for (i = 0; i < n; i++) {
+        sum += *(int *)((char *)p + 0x200 + i * 4);
+    }
+    return sum;
 }

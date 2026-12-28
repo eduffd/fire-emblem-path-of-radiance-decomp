@@ -23,7 +23,7 @@ extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void *FindProcInstance(void *);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void*);
 extern void DestroyProcInstance(...);
 extern void* CreateProcInstance(void*, int);
 extern void ResolveMessageText(...);
@@ -32,13 +32,13 @@ extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void BuildMenuItems(...);
 extern void fn_8003F670(void*);
-extern void fn_8003FCCC(...);
+extern void* fn_8003FCCC(void*);
 extern void fn_8005BA08(char);
-extern void fn_8005BA10(...);
+extern unsigned char fn_8005BA10(void*);
 extern void fn_8005C870(void*, int);
 extern void GXInitTexObjFromEntry(...);
 extern void fn_8006EDA0(void*);
-extern void fn_8006EEFC(...);
+extern void fn_8006EEFC(void*, void*);
 extern void HeapAlloc(...);
 extern void fn_800C4304(...);
 extern void fn_800C4740(...);
@@ -409,49 +409,15 @@ void fn_801FE444(void) {
     fn_8005C870(lbl_80281F00 + 0x64, 0);
 }
 
-asm void fn_801FE488(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80281F00@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80281F00@l
-    addi r3, r3, 0x4d
-    bl fn_8005BA10
-    clrlwi. r0, r3, 24
-    beq Lfe50c
-    lis r3, lbl_80281F00@ha
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x64
-    bl fn_8005BA10
-    clrlwi. r0, r3, 24
-    bne Lfe4d0
-    b Lfe50c
-    Lfe4d0:
-    lwz r0, lbl_80368438(r0)
-    cmplwi r0, 0x0
-    bne Lfe4f0
-    lis r4, lbl_80281F00@ha
-    la r3, lbl_80368438
-    addi r4, r4, lbl_80281F00@l
-    addi r4, r4, 0x4d
-    bl fn_8006EEFC
-    Lfe4f0:
-    lis r3, lbl_80281F00@ha
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x64
-    bl fn_8003FCCC
-    stw r3, 0x44(r31)
-    mr r3, r31
-    bl ProcClearCallback
-    Lfe50c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FE488(void *arg0) {
+    if (!fn_8005BA10(lbl_80281F00 + 0x4d)) goto exit;
+    if (fn_8005BA10(lbl_80281F00 + 0x64)) goto found;
+    goto exit;
+exit: return;
+found:
+    if (lbl_80368438 == 0) fn_8006EEFC(&lbl_80368438, (unsigned char *)((unsigned int)lbl_80281F00 + 0x4d));
+    *(void **)((char *)arg0 + 0x44) = fn_8003FCCC((unsigned char *)((unsigned int)lbl_80281F00 + 0x64));
+    ProcClearCallback(arg0);
 }
 
 asm void fn_801FE520(...) {
@@ -1196,49 +1162,15 @@ void fn_801FF060(void *arg0) {
     OSRestoreInterrupts(ints);
 }
 
-asm void fn_801FF0F8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_80281F00@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, lbl_80281F00@l
-    addi r3, r3, 0x4d
-    bl fn_8005BA10
-    clrlwi. r0, r3, 24
-    beq Lff17c
-    lis r3, lbl_80281F00@ha
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x64
-    bl fn_8005BA10
-    clrlwi. r0, r3, 24
-    bne Lff140
-    b Lff17c
-    Lff140:
-    lwz r0, lbl_80368438(r0)
-    cmplwi r0, 0x0
-    bne Lff160
-    lis r4, lbl_80281F00@ha
-    la r3, lbl_80368438
-    addi r4, r4, lbl_80281F00@l
-    addi r4, r4, 0x4d
-    bl fn_8006EEFC
-    Lff160:
-    lis r3, lbl_80281F00@ha
-    addi r3, r3, lbl_80281F00@l
-    addi r3, r3, 0x64
-    bl fn_8003FCCC
-    stw r3, 0x30(r31)
-    mr r3, r31
-    bl ProcClearCallback
-    Lff17c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FF0F8(void *arg0) {
+    if (!fn_8005BA10(lbl_80281F00 + 0x4d)) goto exit;
+    if (fn_8005BA10(lbl_80281F00 + 0x64)) goto found;
+    goto exit;
+exit: return;
+found:
+    if (lbl_80368438 == 0) fn_8006EEFC(&lbl_80368438, (unsigned char *)((unsigned int)lbl_80281F00 + 0x4d));
+    *(void **)((char *)arg0 + 0x30) = fn_8003FCCC((unsigned char *)((unsigned int)lbl_80281F00 + 0x64));
+    ProcClearCallback(arg0);
 }
 
 asm void fn_801FF190(...) {
