@@ -1,4 +1,12 @@
 
+typedef struct {
+    unsigned int w0;
+    unsigned char b4;
+    unsigned char fA : 1;
+    unsigned char fB : 1;
+    unsigned char f6 : 6;
+} ItemFlags;
+
 extern void EvaluateEaseCurve(...);
 extern void FindProcInstanceByName(...);
 extern void ProcClearCallback(void *);
@@ -11,14 +19,14 @@ extern void BuildPhaseForceMask(...);
 extern void fn_800187F0(void);
 extern void fn_8001885C(...);
 extern unsigned char fn_800188A4(int);
-extern void DestroyItemFlags(...);
-extern void fn_8001C690(...);
-extern void fn_8001C76C(...);
-extern void fn_8001D780(...);
-extern void fn_8002297C(...);
-extern void fn_8003DFB8(...);
+extern ItemFlags *DestroyItemFlags(ItemFlags *, short);
+extern ItemFlags *fn_8001C690(ItemFlags *, ItemFlags *);
+extern ItemFlags *fn_8001C76C(ItemFlags *);
+extern int fn_8001D780(ItemFlags *, void *);
+extern void fn_8002297C(void *);
+extern void fn_8003DFB8(void *);
 extern void fn_8003EA24(...);
-extern void fn_8007386C(...);
+extern void fn_8007386C(void *, ItemFlags *, void *);
 extern void fn_8009149C(...);
 extern void fn_800A876C(...);
 extern char *fn_800A87D4(char **);
@@ -43,7 +51,7 @@ extern void fn_80148618(...);
 extern void fn_80148980(...);
 extern void fn_8014CBD8(...);
 extern void fn_8014D268(...);
-extern void fn_801A251C(...);
+extern void fn_801A251C(void);
 extern char *fn_801A46BC(char *);
 extern void fn_801CF760(...);
 extern void fn_801CF7F0(...);
@@ -949,61 +957,26 @@ asm void fn_800BA638(...) {
     blr
 }
 
-asm void fn_800BA69C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    beq Lba6d4
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r4
-    b Lba6d8
-    Lba6d4:
-    li r31, 0x0
-    Lba6d8:
-    cmplwi r31, 0x0
-    beq Lba6ec
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne Lba6f4
-    Lba6ec:
-    li r3, 0x0
-    b Lba744
-    Lba6f4:
-    addi r3, r1, 0x10
-    bl fn_8001C76C
-    mr r4, r30
-    addi r3, r1, 0x10
-    bl fn_8001D780
-    addi r3, r1, 0x8
-    addi r4, r1, 0x10
-    bl fn_8001C690
-    bl GetEventProcInstance
-    mr r5, r3
-    mr r3, r31
-    addi r4, r1, 0x8
-    bl fn_8007386C
-    addi r3, r1, 0x8
-    li r4, -0x1
-    bl DestroyItemFlags
-    addi r3, r1, 0x10
-    li r4, -0x1
-    bl DestroyItemFlags
-    li r3, 0x1
-    Lba744:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BA69C(unsigned char arg0, void *arg1) {
+    void *unit;
+    ItemFlags a;
+    ItemFlags b;
+
+    if (arg0) {
+        unit = UnitTable + (arg0 - 1) * 0x280;
+    } else {
+        unit = 0;
+    }
+    if (unit == 0 || *(void **)((char *)unit + 0x188) == 0) {
+        return 0;
+    }
+    fn_8001C76C(&a);
+    fn_8001D780(&a, arg1);
+    fn_8001C690(&b, &a);
+    fn_8007386C(unit, &b, GetEventProcInstance());
+    DestroyItemFlags(&b, -1);
+    DestroyItemFlags(&a, -1);
+    return 1;
 }
 
 asm void fn_800BA75C(...) {
@@ -1127,42 +1100,21 @@ asm void fn_800BA784(...) {
     blr
 }
 
-asm void fn_800BA8F8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    beq Lba924
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r4
-    b Lba928
-    Lba924:
-    li r3, 0x0
-    Lba928:
-    cmplwi r3, 0x0
-    beq Lba93c
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne Lba944
-    Lba93c:
-    li r3, 0x0
-    b Lba95c
-    Lba944:
-    bl fn_8003DFB8
-    lis r3, MapGrid@ha
-    addi r3, r3, MapGrid@l
-    bl fn_8002297C
-    bl fn_801A251C
-    li r3, 0x1
-    Lba95c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BA8F8(unsigned char arg0) {
+    void *unit;
+
+    if (arg0) {
+        unit = UnitTable + (arg0 - 1) * 0x280;
+    } else {
+        unit = 0;
+    }
+    if (unit == 0 || *(void **)((char *)unit + 0x188) == 0) {
+        return 0;
+    }
+    fn_8003DFB8(unit);
+    fn_8002297C(MapGrid);
+    fn_801A251C();
+    return 1;
 }
 
 int fn_800BA96C(void) {
@@ -1367,40 +1319,18 @@ void fn_800BAC70(void *arg0) {
     }
 }
 
-asm void fn_800BACCC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq Lbacf0
-    bl fn_800187F0
-    li r3, 0x0
-    b Lbad30
-    Lbacf0:
-    li r3, 0x0
-    bl fn_800188A4
-    clrlwi. r0, r3, 24
-    bne Lbad08
-    li r3, 0x0
-    b Lbad30
-    Lbad08:
-    bl GetEventProcInstance
-    lis r5, lbl_8028D188@ha
-    mr r4, r3
-    addi r3, r5, lbl_8028D188@l
-    bl CreateProcChild
-    bl fn_80013864
-    lis r3, lbl_80320060@ha
-    addi r3, r3, lbl_80320060@l
-    bl fn_80013874
-    li r3, 0x1
-    Lbad30:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BACCC(void) {
+    if (lbl_80367110 & 1) {
+        fn_800187F0();
+        return 0;
+    }
+    if (!(unsigned char)fn_800188A4(0)) {
+        return 0;
+    }
+    CreateProcChild(lbl_8028D188, GetEventProcInstance());
+    fn_80013864();
+    fn_80013874(lbl_80320060);
+    return 1;
 }
 
 void fn_800BAD40(void *arg0) {

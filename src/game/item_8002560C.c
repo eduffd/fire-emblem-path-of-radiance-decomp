@@ -47,8 +47,8 @@ extern void fn_801A4958(void *);
 extern void fn_801A4A88(void *, int);
 extern void fn_801A4BE0(void *);
 extern void fn_801A75DC(void *, void *, int);
-extern void fn_801EDA48(...);
-extern void fn_801EDA88(...);
+extern void fn_801EDA48(void *, void *);
+extern void fn_801EDA88(void *, void *);
 
 extern unsigned char lbl_80268E30[];
 extern unsigned char lbl_80268E40[];
@@ -742,51 +742,27 @@ void fn_80026054(void *arg0) {
     }
 }
 
-asm void fn_8002609C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, BattleAnimState@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, BattleAnimState@l
-    li r5, 0x0
-    lwz r0, 0x1a0(r3)
-    rlwinm. r0, r0, 0, 13, 13
-    beq L260c8
-    mr r5, r3
-    L260c8:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    addi r3, r3, 0x2e0
-    lwz r0, 0x1a0(r3)
-    rlwinm. r0, r0, 0, 13, 13
-    beq L260e4
-    mr r5, r3
-    L260e4:
-    cmplwi r5, 0x0
-    bne L260f4
-    li r3, 0x0
-    b L26120
-    L260f4:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r0, 0xcac(r3)
-    rlwinm. r0, r0, 0, 3, 3
-    beq L26114
-    lwz r3, 0x280(r5)
-    bl fn_801EDA48
-    b L2611c
-    L26114:
-    lwz r3, 0x280(r5)
-    bl fn_801EDA88
-    L2611c:
-    li r3, 0x1
-    L26120:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8002609C(void *arg0) {
+    void *state;
+    void *ptr;
+
+    state = 0;
+    if (*(int *)(BattleAnimState + 0x1a0) & 0x40000) {
+        state = BattleAnimState;
+    }
+    ptr = (char *)BattleAnimState + 0x2e0;
+    if (*(int *)((char *)ptr + 0x1a0) & 0x40000) {
+        state = ptr;
+    }
+    if (state == 0) {
+        return 0;
+    }
+    if (*(int *)(BattleAnimState + 0xcac) & 0x10000000) {
+        fn_801EDA48(*(void **)((char *)state + 0x280), arg0);
+    } else {
+        fn_801EDA88(*(void **)((char *)state + 0x280), arg0);
+    }
+    return 1;
 }
 
 void fn_80026130(void) {

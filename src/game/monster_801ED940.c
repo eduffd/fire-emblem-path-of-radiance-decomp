@@ -14,8 +14,8 @@ extern void fn_80016358(...);
 extern void fn_800163F8(...);
 extern void DestroyItemFlags(...);
 extern void BuildMenuItems(void *, void *, int);
-extern void fn_80034864(...);
-extern void fn_8003D2C4(...);
+extern void fn_80034864(void *, void *);
+extern void fn_8003D2C4(void *);
 extern int fn_80040824(void);
 extern void GetBMap(...);
 extern void fn_8004084C(...);
@@ -38,7 +38,7 @@ extern void fn_80068548(...);
 extern void fn_80092438(...);
 extern void fn_800A8504(...);
 extern void OperatorDelete(...);
-extern void HeapAlloc(...);
+extern void *HeapAlloc(int);
 extern void fn_800C4384(...);
 extern void FindTableRecord(...);
 extern void fn_800C9120(...);
@@ -74,8 +74,8 @@ extern void fn_80162018(...);
 extern void fn_8016969C(void *);
 extern void fn_80169714(void *);
 extern void fn_8016978C(void *);
-extern void fn_801A7FA4(...);
-extern void fn_801A9CF4(...);
+extern void *fn_801A7FA4(void *);
+extern void fn_801A9CF4(void *, void *);
 extern void fn_801A9EB8(...);
 extern void fn_801B3258(...);
 extern void fn_801C4440(...);
@@ -392,66 +392,30 @@ asm void fn_801EDBC0(...) {
     blr
 }
 
-asm void fn_801EDDF0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r4, BattleAnimState@l
-    stw r30, 0x8(r1)
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    beq LEde48
-    li r3, 0x2e0
-    bl HeapAlloc
-    mr. r0, r3
-    beq LEde34
-    bl fn_801A7FA4
-    mr r0, r3
-    LEde34:
-    stw r0, 0x4c(r31)
-    lis r3, BattleAnimState@ha
-    addi r4, r3, BattleAnimState@l
-    lwz r3, 0x4c(r31)
-    bl fn_801A9CF4
-    LEde48:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    addi r30, r3, 0x2e0
-    lwz r0, 0x468(r3)
-    cmplwi r0, 0x0
-    beq LEde88
-    li r3, 0x2e0
-    bl HeapAlloc
-    mr. r0, r3
-    beq LEde78
-    bl fn_801A7FA4
-    mr r0, r3
-    LEde78:
-    stw r0, 0x50(r31)
-    mr r4, r30
-    lwz r3, 0x50(r31)
-    bl fn_801A9CF4
-    LEde88:
-    lis r4, BMapMenuState@ha
-    lis r3, BattleAnimState@ha
-    addi r4, r4, BMapMenuState@l
-    li r0, 0xff
-    stb r0, 0x14(r4)
-    addi r3, r3, BattleAnimState@l
-    lwz r4, 0x30(r31)
-    bl fn_80034864
-    lwz r3, 0x30(r31)
-    bl fn_8003D2C4
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801EDDF0(void *arg0) {
+    void *p;
+    unsigned char *anim;
+
+    if (*(unsigned int *)(BattleAnimState + 0x188) != 0) {
+        p = HeapAlloc(0x2e0);
+        if (p != 0) {
+            p = fn_801A7FA4(p);
+        }
+        *(void **)((char *)arg0 + 0x4c) = p;
+        fn_801A9CF4(*(void **)((char *)arg0 + 0x4c), BattleAnimState);
+    }
+    anim = BattleAnimState + 0x2e0;
+    if (*(unsigned int *)(anim + 0x188) != 0) {
+        p = HeapAlloc(0x2e0);
+        if (p != 0) {
+            p = fn_801A7FA4(p);
+        }
+        *(void **)((char *)arg0 + 0x50) = p;
+        fn_801A9CF4(*(void **)((char *)arg0 + 0x50), anim);
+    }
+    BMapMenuState[0x14] = 0xff;
+    fn_80034864(BattleAnimState, *(void **)((char *)arg0 + 0x30));
+    fn_8003D2C4(*(void **)((char *)arg0 + 0x30));
 }
 
 void fn_801EDEC8(void *p) {

@@ -74,25 +74,25 @@ extern void fn_800A8978(void);
 extern void fn_800A8A88(void);
 extern void fn_800AA188(void);
 extern void fn_800C3D48(void);
-extern void HeapAlloc(void);
+extern void *HeapAlloc(unsigned long);
 extern void HeapFree(void *);
 extern void *HeapAllocWrapper(int, const char *, int);
 extern void SetString(void);
 extern void fn_8011D79C(void *);
 extern void fn_8011D908(void);
 extern void fn_80134280(void);
-extern void fn_801343F8(void);
-extern void fn_80134CE8(void);
+extern void *fn_801343F8(void *, short, short, short, int, int, int);
+extern void fn_80134CE8(void *);
 extern void fn_80134E48(void *);
 extern void *fn_8013BC10(const char *, const char *);
 extern void fn_8013FDA0(void);
 extern void MoveWorkValueToEnd(void);
 extern unsigned int FindWorkValue(void *, int, int);
-extern void AddWorkValue(void);
+extern void AddWorkValue(void *, void *);
 extern void CreateBasesWindowSlideProcMode2(void);
 extern void fn_8014027C(void);
 extern void fn_801402C4(void);
-extern void fn_801402E4(void);
+extern void fn_801402E4(void *, void *, int, int);
 extern void StartSoundEffect(void);
 extern void fn_8014876C(void *arg, unsigned long a, unsigned long b);
 extern void SetObjectText(unsigned int, void *);
@@ -890,74 +890,27 @@ void fn_801B2644(void *arg0) {
     }
 }
 
-asm void fn_801B26A0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    li r3, 0x54
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    lwz r30, 0x40(r31)
-    lha r5, 0xa(r30)
-    lha r4, 0xc(r30)
-    subi r5, r5, 0x20
-    addi r0, r4, 0x20
-    extsh r29, r5
-    extsh r28, r0
-    bl HeapAlloc
-    mr. r0, r3
-    beq LB270c
-    lha r4, 0x3e(r30)
-    mr r5, r29
-    mr r6, r28
-    li r7, 0x108
-    li r8, 0xd0
-    li r9, 0x1f4
-    bl fn_801343F8
-    mr r0, r3
-    LB270c:
-    stw r0, 0x44(r31)
-    lwz r4, 0x44(r31)
-    cmplwi r4, 0x0
-    beq LB2728
-    lwz r3, 0x4(r4)
-    addi r0, r3, 0x1
-    stw r0, 0x4(r4)
-    LB2728:
-    lwz r3, 0x44(r31)
-    li r4, 0x1
-    li r0, 0x30
-    sth r4, 0x8(r3)
-    lwz r3, 0x44(r31)
-    sth r0, 0x46(r3)
-    lwz r3, 0x44(r31)
-    bl fn_80134CE8
-    lwz r4, 0x44(r31)
-    li r5, 0x4
-    li r0, 0x0
-    mr r3, r31
-    sth r5, 0x24(r4)
-    lwz r4, 0x44(r31)
-    stb r0, 0x3c(r4)
-    lwz r4, 0x44(r31)
-    bl AddWorkValue
-    lwz r4, 0x44(r31)
-    mr r3, r31
-    li r5, 0x0
-    li r6, 0x1
-    bl fn_801402E4
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801B26A0(void *arg0) {
+    char *p = (char *)arg0;
+    char *base = *(char **)(p + 0x40);
+    short a = *(short *)(base + 0xa) - 0x20;
+    short b = *(short *)(base + 0xc) + 0x20;
+    void *res = HeapAlloc(0x54);
+
+    if (res != 0) {
+        res = fn_801343F8(res, *(short *)(base + 0x3e), a, b, 0x108, 0xd0, 0x1f4);
+    }
+    *(void **)(p + 0x44) = res;
+    if (*(void **)(p + 0x44) != 0) {
+        *(int *)((char *)*(void **)(p + 0x44) + 4) += 1;
+    }
+    *(short *)((char *)*(void **)(p + 0x44) + 8) = 1;
+    *(short *)((char *)*(void **)(p + 0x44) + 0x46) = 0x30;
+    fn_80134CE8(*(void **)(p + 0x44));
+    *(short *)((char *)*(void **)(p + 0x44) + 0x24) = 4;
+    *(unsigned char *)((char *)*(void **)(p + 0x44) + 0x3c) = 0;
+    AddWorkValue(arg0, *(void **)(p + 0x44));
+    fn_801402E4(arg0, *(void **)(p + 0x44), 0, 1);
 }
 
 void fn_801B27A0(void *p) {

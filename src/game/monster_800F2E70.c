@@ -48,7 +48,7 @@ extern void fn_800F6550(...);
 extern void fn_800F6B10(...);
 extern void fn_800F6F94(...);
 extern void fn_800F738C(...);
-extern void fn_800F73EC(...);
+extern int fn_800F73EC(void *, void *, void *);
 extern void fn_800F74C0(...);
 extern void fn_800F7A60(...);
 extern void fn_800F7D28(...);
@@ -4863,66 +4863,17 @@ asm void fn_800F738C(...) {
     blr
 }
 
-asm void fn_800F73EC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r5
-    stw r28, 0x10(r1)
-    mr r28, r3
-    lbz r3, 0x19f(r4)
-    lbz r0, 0x19f(r28)
-    extsb r3, r3
-    lbz r31, 0x19e(r4)
-    extsb r0, r0
-    lbz r30, 0x19e(r28)
-    subf r3, r3, r0
-    bl fn_80230BCC
-    extsb r4, r31
-    extsb r0, r30
-    mr r31, r3
-    subf r3, r4, r0
-    bl fn_80230BCC
-    lwz r4, 0x0(r29)
-    add r30, r3, r31
-    cmplwi r4, 0x0
-    beq LF745c
-    lbz r0, 0x1d(r4)
-    b LF7460
-    LF745c:
-    li r0, 0x0
-    LF7460:
-    cmplwi r4, 0x0
-    clrlwi r31, r0, 24
-    beq LF7480
-    mr r3, r4
-    mr r4, r28
-    bl fn_8001DD54
-    clrlwi r0, r3, 24
-    b LF7484
-    LF7480:
-    li r0, 0x0
-    LF7484:
-    cmpw r31, r30
-    clrlwi r0, r0, 24
-    li r3, 0x0
-    bgt LF74a0
-    cmpw r30, r0
-    bgt LF74a0
-    li r3, 0x1
-    LF74a0:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800F73EC(void* arg0, void* arg1, void* arg2) {
+    unsigned char b1 = ((unsigned char*)arg1)[0x19f];
+    unsigned char a1 = ((unsigned char*)arg0)[0x19f];
+    unsigned char b2 = ((unsigned char*)arg1)[0x19e];
+    unsigned char a2 = ((unsigned char*)arg0)[0x19e];
+    long total = fn_80230BCC((signed char)a2 - (signed char)b2) + fn_80230BCC((signed char)a1 - (signed char)b1);
+    unsigned char lo = (*(void**)arg2 != 0)
+        ? (unsigned char)*((unsigned char*)(*(void**)arg2) + 0x1d) : 0;
+    unsigned char hi = (*(void**)arg2 != 0)
+        ? (unsigned char)fn_8001DD54(*(void**)arg2, arg0) : 0;
+    return lo <= total && total <= hi;
 }
 
 asm void fn_800F74C0(...) {
