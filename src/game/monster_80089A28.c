@@ -70,9 +70,9 @@ extern void FindProcInstance(...);
 extern void ProcClearCallback(void *);
 extern void DestroyProcInstance(...);
 extern void CreateProcInstance(...);
-extern void fn_8000D864(...);
+extern void fn_8000D864(int, char *);
 extern void fn_8000D910(...);
-extern void ResolveMessageText(...);
+extern char *ResolveMessageText(char *);
 extern void DrawFormattedText(...);
 extern void DrawText(...);
 extern void MeasureTextWidth(...);
@@ -145,13 +145,13 @@ extern void fn_8010418C(...);
 extern void fn_8010424C(...);
 extern void HasSkill(...);
 extern void GetPaletteColor(...);
-extern void fn_801B79A0(...);
+extern void fn_801B79A0(void *, int, int, int);
 extern void BuildTranslationMatrix(...);
 extern void fn_80202B3C(...);
 extern void fn_8022CB78(...);
 extern void fn_80230BCC(...);
 extern void sin(...);
-extern void snprintf(...);
+extern int snprintf(char *, int, const char *, ...);
 extern void sprintf(...);
 extern void strcat(...);
 extern void strcmp(...);
@@ -8068,39 +8068,12 @@ asm void fn_800913D4(...) {
     blr
 }
 
-asm void fn_8009149C(...) {
-    nofralloc
-    stwu r1, -0x90(r1)
-    mflr r0
-    lis r5, lbl_8026CD60@ha
-    mr r6, r3
-    stw r0, 0x94(r1)
-    addi r5, r5, lbl_8026CD60@l
-    addi r3, r1, 0x8
-    stw r31, 0x8c(r1)
-    mr r31, r4
-    addi r5, r5, 0x228
-    li r4, 0x80
-    crxor 6, 6, 6
-    bl snprintf
-    addi r4, r1, 0x8
-    li r3, 0x0
-    bl fn_8000D864
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x22b
-    bl ResolveMessageText
-    lis r4, lbl_8026CD60@ha
-    mr r5, r31
-    addi r4, r4, lbl_8026CD60@l
-    li r6, 0x0
-    addi r4, r4, 0x1ac
-    bl fn_801B79A0
-    lwz r0, 0x94(r1)
-    lwz r31, 0x8c(r1)
-    mtlr r0
-    addi r1, r1, 0x90
-    blr
+void fn_8009149C(void *arg0, int arg1) {
+    char buf[0x80];
+    snprintf(buf, 0x80, (char *)lbl_8026CD60 + 0x228, arg0);
+    fn_8000D864(0, buf);
+    fn_801B79A0(ResolveMessageText((char *)lbl_8026CD60 + 0x22b),
+                (int)((char *)lbl_8026CD60 + 0x1ac), arg1, 0);
 }
 
 asm void fn_80091518(...) {

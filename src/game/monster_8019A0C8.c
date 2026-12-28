@@ -555,24 +555,15 @@ asm void fn_8019A364(...) {
     blr
 }
 
-asm void fn_8019A7A8(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    lwz r0, lbl_8036AEF8(r0)
-    lwz r4, 0x30(r3)
-    li r3, 0x1
-    stw r0, 0x8(r1)
-    lwz r5, 0x5c(r4)
-    lbz r4, 0x8(r1)
-    lbz r0, 0x9(r1)
-    stb r4, 0x88(r5)
-    lbz r4, 0xa(r1)
-    stb r0, 0x89(r5)
-    lbz r0, 0xb(r1)
-    stb r4, 0x8a(r5)
-    stb r0, 0x8b(r5)
-    addi r1, r1, 0x10
-    blr
+int fn_8019A7A8(void *arg0) {
+    unsigned char buf[4];
+    unsigned char *dst = (unsigned char*)*(void**)((char*)*(void**)((char*)arg0 + 0x30) + 0x5c) + 0x88;
+    *(int*)buf = lbl_8036AEF8;
+    dst[0] = buf[0];
+    dst[1] = buf[1];
+    dst[2] = buf[2];
+    dst[3] = buf[3];
+    return 1;
 }
 
 void fn_8019A7E8(void *arg0) {

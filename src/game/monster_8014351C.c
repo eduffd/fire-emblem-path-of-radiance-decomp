@@ -41,31 +41,13 @@ extern float lbl_8036A774;
 extern int lbl_8036C4E8;
 extern int lbl_8036C4EC;
 
-asm void fn_8014351C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r5, r3
-    stw r0, 0x14(r1)
-    lwz r12, 0x120(r3)
-    cmplwi r12, 0x0
-    beq L4355c
-    mr r3, r4
-    lwz r4, 0x124(r5)
-    mtctr r12
-    bctrl
-    clrlwi r3, r3, 24
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    b L43560
-    L4355c:
-    li r3, 0x1
-    L43560:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8014351C(void *arg0, void *arg1) {
+    int (*fp)(void*, void*);
+    fp = *(int (**)(void*, void*))((char*)arg0 + 0x120);
+    if (fp != 0) {
+        return ((unsigned char)fp(arg1, *(void**)((char*)arg0 + 0x124))) != 0;
+    }
+    return 1;
 }
 
 asm void fn_80143570(...) {
