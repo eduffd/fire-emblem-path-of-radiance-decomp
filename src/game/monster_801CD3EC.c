@@ -908,51 +908,27 @@ asm void fn_801CDF5C(...) {
     blr
 }
 
-asm void fn_801CDFC8(...) {
-    nofralloc
-    lwz r0, 0x78(r3)
-    li r6, 0x128
-    cmpwi r0, 0x0
-    beq LCdfdc
-    li r6, 0x140
-    LCdfdc:
-    lha r5, 0xa(r3)
-    li r4, 0x10
-    li r0, 0x8
-    add r5, r5, r6
-    sth r5, 0xe(r3)
-    lha r8, 0xc(r3)
-    lha r7, 0x10(r3)
-    lha r6, 0xa(r3)
-    lha r5, 0xe(r3)
-    subf r7, r8, r7
-    extsh r7, r7
-    sth r4, 0x12(r3)
-    subf r4, r6, r5
-    extsh r4, r4
-    subi r5, r7, 0x8
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x10
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    lha r4, 0xa(r3)
-    lha r0, 0xe(r3)
-    lha r6, 0xc(r3)
-    subf r0, r4, r0
-    extsh r5, r0
-    subfic r0, r5, 0x200
-    srawi r4, r0, 1
-    extsh r0, r4
-    add r0, r0, r5
-    sth r0, 0xe(r3)
-    sth r4, 0xa(r3)
-    lha r4, 0xc(r3)
-    lha r0, 0x10(r3)
-    subf r0, r4, r0
-    extsh r0, r0
-    add r0, r6, r0
-    sth r0, 0x10(r3)
-    blr
+void fn_801CDFC8(void *arg0) {
+    char *p = (char *)arg0;
+    int extra;
+    short d18, d16, w, off, oldW;
+    extra = 0x128;
+    if (*(int *)(p + 0x78)) {
+        extra = 0x140;
+    }
+    *(short *)(p + 0xe) = *(short *)(p + 0xa) + extra;
+    d18 = (short)(*(short *)(p + 0x10) - *(short *)(p + 0xc)) - 8;
+    d16 = (short)(*(short *)(p + 0xe) - *(short *)(p + 0xa)) - 0x10;
+    *(short *)(p + 0x12) = 0x10;
+    *(short *)(p + 0x14) = 8;
+    *(short *)(p + 0x16) = d16;
+    *(short *)(p + 0x18) = d18;
+    oldW = *(short *)(p + 0xc);
+    w = (short)(*(short *)(p + 0xe) - *(short *)(p + 0xa));
+    off = (short)((0x200 - w) >> 1);
+    *(short *)(p + 0xe) = off + w;
+    *(short *)(p + 0xa) = off;
+    *(short *)(p + 0x10) = oldW + (short)(*(short *)(p + 0x10) - *(short *)(p + 0xc));
 }
 
 asm void fn_801CE070(...) {

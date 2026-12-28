@@ -44,8 +44,8 @@ extern void fn_801DB5B4(...);
 extern void fn_801DC588(...);
 extern void fn_801DCD3C(...);
 extern void fn_801DDBA8(...);
-extern void fn_801E09B4(...);
-extern void fn_801E2324(...);
+extern void *fn_801E09B4(void *);
+extern void *fn_801E2324(void *, void *);
 extern void fn_801E3A60(...);
 extern void fn_8022CB78(...);
 extern void memcpy(...);
@@ -103,38 +103,19 @@ extern float lbl_8036B6A8;
 extern float lbl_8036B6AC;
 extern float lbl_8036B6B0;
 
-asm void fn_801D8E18(...) {
-    nofralloc
-    lha r8, 0x0(r3)
-    clrlwi. r0, r6, 24
-    ori r0, r8, 0x1
-    sth r0, 0x0(r3)
-    beq L8E3C
-    lha r0, 0x0(r3)
-    ori r0, r0, 0x2
-    sth r0, 0x0(r3)
-    b L8E48
-    L8E3C:
-    lha r0, 0x0(r3)
-    rlwinm r0, r0, 0, 31, 29
-    sth r0, 0x0(r3)
-    L8E48:
-    clrlwi. r0, r7, 24
-    beq L8E60
-    lha r0, 0x0(r3)
-    ori r0, r0, 0x4
-    sth r0, 0x0(r3)
-    b L8E6C
-    L8E60:
-    lha r0, 0x0(r3)
-    rlwinm r0, r0, 0, 30, 28
-    sth r0, 0x0(r3)
-    L8E6C:
-    li r0, 0x64
-    sth r0, 0x2(r3)
-    sth r4, 0x8(r3)
-    sth r5, 0xa(r3)
-    blr
+void fn_801D8E18(short *p, short a, short b, unsigned char c, unsigned char d) {
+    *p |= 1;
+    if (c)
+        *p |= 2;
+    else
+        *p &= ~2;
+    if (d)
+        *p |= 4;
+    else
+        *p &= ~4;
+    *(short *)((char *)p + 2) = 100;
+    *(short *)((char *)p + 8) = a;
+    *(short *)((char *)p + 10) = b;
 }
 
 asm void fn_801D8E80(...) {
@@ -3561,49 +3542,18 @@ asm void fn_801DC070(...) {
     blr
 }
 
-asm void fn_801DC0CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    la r3, lbl_803682F0(r13)
-    stw r0, 0x14(r1)
-    bl fn_801E09B4
-    cmplwi r3, 0x0
-    beq LC0F8
-    lbz r0, 0x60(r3)
-    cmplwi r0, 0x3
-    bne LC0F8
-    b LC0FC
-    LC0F8:
-    li r3, 0x0
-    LC0FC:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801DC0CC(void) {
+    void *p = fn_801E09B4(&lbl_803682F0);
+    if (p != 0 && *(unsigned char *)((char *)p + 0x60) == 3)
+        return p;
+    return 0;
 }
 
-asm void fn_801DC10C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r4, r3
-    la r3, lbl_803682F0(r13)
-    stw r0, 0x14(r1)
-    bl fn_801E2324
-    cmplwi r3, 0x0
-    beq LC13C
-    lbz r0, 0x60(r3)
-    cmplwi r0, 0x2
-    bne LC13C
-    b LC140
-    LC13C:
-    li r3, 0x0
-    LC140:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801DC10C(void *arg0) {
+    void *p = fn_801E2324(&lbl_803682F0, arg0);
+    if (p != 0 && *(unsigned char *)((char *)p + 0x60) == 2)
+        return p;
+    return 0;
 }
 
 asm void fn_801DC150(...) {

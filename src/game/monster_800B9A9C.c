@@ -1,16 +1,16 @@
 
 extern void EvaluateEaseCurve(...);
 extern void FindProcInstanceByName(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void *);
 extern void CreateProcChild(...);
 extern void CreateProcInstance(...);
-extern void FindNamedEntry(...);
+extern void *FindNamedEntry(void *);
 extern void fn_80013864(...);
 extern void fn_80013874(...);
 extern void BuildPhaseForceMask(...);
-extern void fn_800187F0(...);
+extern void fn_800187F0(void);
 extern void fn_8001885C(...);
-extern void fn_800188A4(...);
+extern unsigned char fn_800188A4(int);
 extern void DestroyItemFlags(...);
 extern void fn_8001C690(...);
 extern void fn_8001C76C(...);
@@ -21,7 +21,7 @@ extern void fn_8003EA24(...);
 extern void fn_8007386C(...);
 extern void fn_8009149C(...);
 extern void fn_800A876C(...);
-extern void fn_800A87D4(...);
+extern char *fn_800A87D4(char **);
 extern void fn_800B9CD4(...);
 extern void GetEventProcInstance(...);
 extern void fn_800C1060(...);
@@ -44,7 +44,7 @@ extern void fn_80148980(...);
 extern void fn_8014CBD8(...);
 extern void fn_8014D268(...);
 extern void fn_801A251C(...);
-extern void fn_801A46BC(...);
+extern char *fn_801A46BC(char *);
 extern void fn_801CF760(...);
 extern void fn_801CF7F0(...);
 extern void fn_801CFA44(...);
@@ -1185,30 +1185,11 @@ asm void fn_800BA8F8(...) {
     blr
 }
 
-asm void fn_800BA96C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BattleAnimState@l
-    bl fn_801A46BC
-    cmplwi r3, 0x0
-    bne Lba994
-    li r3, 0x0
-    b Lba9ac
-    Lba994:
-    lwz r3, 0x188(r3)
-    bl fn_800A87D4
-    bl FindNamedEntry
-    neg r0, r3
-    or r0, r0, r3
-    srwi r3, r0, 31
-    Lba9ac:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BA96C(void) {
+    char *p = fn_801A46BC((char *)BattleAnimState);
+    if (p == 0)
+        return 0;
+    return FindNamedEntry(fn_800A87D4(*(char ***)((char *)p + 0x188))) != 0;
 }
 
 asm void fn_800BA9BC(...) {
@@ -1419,33 +1400,13 @@ asm void fn_800BABFC(...) {
     blr
 }
 
-asm void fn_800BAC70(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x1
-    bl fn_800188A4
-    clrlwi. r0, r3, 24
-    bne Lbaca0
-    mr r3, r31
-    bl ProcClearCallback
-    b Lbacb8
-    Lbaca0:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq Lbacb8
-    bl fn_800187F0
-    mr r3, r31
-    bl ProcClearCallback
-    Lbacb8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800BAC70(void *arg0) {
+    if (!(unsigned char)fn_800188A4(1)) {
+        ProcClearCallback(arg0);
+    } else if (lbl_80367110 & 1) {
+        fn_800187F0();
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_800BACCC(...) {
@@ -1484,33 +1445,13 @@ asm void fn_800BACCC(...) {
     blr
 }
 
-asm void fn_800BAD40(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    bl fn_800188A4
-    clrlwi. r0, r3, 24
-    bne Lbad70
-    mr r3, r31
-    bl ProcClearCallback
-    b Lbad88
-    Lbad70:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq Lbad88
-    bl fn_800187F0
-    mr r3, r31
-    bl ProcClearCallback
-    Lbad88:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800BAD40(void *arg0) {
+    if (!(unsigned char)fn_800188A4(0)) {
+        ProcClearCallback(arg0);
+    } else if (lbl_80367110 & 1) {
+        fn_800187F0();
+        ProcClearCallback(arg0);
+    }
 }
 
 asm void fn_800BAD9C(...) {

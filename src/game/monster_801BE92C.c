@@ -2655,35 +2655,14 @@ asm void fn_801C0F54(...) {
     blr
 }
 
-asm void fn_801C0FDC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0xc8
-    bl HeapAlloc
-    mr. r4, r3
-    beq LC1014
-    li r4, 0x80
-    li r5, 0x70
-    li r6, 0x1f4
-    bl fn_801C14B4
-    mr r4, r3
-    LC1014:
-    li r0, 0x81
-    mr r3, r31
-    sth r0, 0x8(r4)
-    lwz r0, 0x34(r4)
-    ori r0, r0, 0x10
-    stw r0, 0x34(r4)
-    bl AddWorkValue
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C0FDC(void *arg0) {
+    void *obj = ((void *(*)(int))HeapAlloc)(0xc8);
+    if (obj) {
+        obj = ((void *(*)(void *, int, int, int))fn_801C14B4)(obj, 0x80, 0x70, 0x1f4);
+    }
+    *(short *)((char *)obj + 8) = 0x81;
+    *(int *)((char *)obj + 0x34) |= 0x10;
+    ((void (*)(void *, void *))AddWorkValue)(arg0, obj);
 }
 
 asm void fn_801C1044(...) {
@@ -2702,33 +2681,15 @@ asm void fn_801C1044(...) {
     blr
 }
 
-asm void fn_801C1074(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq LC10b8
-    lis r5, lbl_80297FEC@ha
-    li r4, 0x0
-    addi r0, r5, lbl_80297FEC@l
-    stw r0, 0x40(r30)
-    bl fn_80140304
-    extsh. r0, r31
-    ble LC10b8
-    mr r3, r30
-    bl OperatorDelete
-    LC10b8:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801C1074(void *arg0, short arg1) {
+    if (arg0) {
+        *(void **)((char *)arg0 + 0x40) = lbl_80297FEC;
+        ((void (*)(void *, int))fn_80140304)(arg0, 0);
+        if (arg1 > 0) {
+            ((void (*)(void *))OperatorDelete)(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_801C10D4(...) {
@@ -2948,29 +2909,13 @@ int fn_801C13F0(void) {
     return 0;
 }
 
-asm void fn_801C1464(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r5, lbl_80297F28@ha
-    mr r4, r3
-    stw r0, 0x14(r1)
-    addi r3, r5, lbl_80297F28@l
-    stw r31, 0xc(r1)
-    bl CreateProcChild
-    mr. r31, r3
-    beq LC149c
-    bl fn_801403F0
-    lis r3, lbl_80297FEC@ha
-    addi r0, r3, lbl_80297FEC@l
-    stw r0, 0x40(r31)
-    LC149c:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801C1464(void *arg0) {
+    void *obj = ((void *(*)(void *, void *))CreateProcChild)(lbl_80297F28, arg0);
+    if (obj) {
+        ((void (*)(void *))fn_801403F0)(obj);
+        *(void **)((char *)obj + 0x40) = lbl_80297FEC;
+    }
+    return obj;
 }
 
 asm void fn_801C14B4(...) {
