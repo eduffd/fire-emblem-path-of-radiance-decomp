@@ -1,14 +1,14 @@
 
 
-extern void ProcJumpToLabel(...);
+extern void ProcJumpToLabel(void *arg0, int arg1);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(...);
 extern void CreateProcChild(...);
 extern void fn_8000D864(...);
-extern void ResolveMessageText(...);
+extern void *ResolveMessageText(void *arg0);
 extern void fn_80019DF0(...);
 extern void BuildMenuItems(...);
-extern void fn_800BE658(...);
+extern void fn_800BE658(int arg0, void *arg1);
 extern unsigned char fn_800BE800(int);
 extern unsigned char fn_800BE890(int);
 extern int fn_800BE914(void);
@@ -27,22 +27,22 @@ extern void fn_8013BC10(...);
 extern void fn_8013F0F0(...);
 extern void fn_8013F1A0(...);
 extern void fn_8013FDA0(...);
-extern void fn_8013FEE0(...);
-extern void fn_8013FEF0(...);
-extern void FindWorkValue(...);
+extern void fn_8013FEE0(void);
+extern void fn_8013FEF0(void);
+extern void *FindWorkValue(void *arg0, int arg1, int arg2);
 extern void AddWorkValue(...);
 extern void fn_80140304(...);
 extern void fn_801403F0(...);
 extern void fn_80142060(...);
 extern void StartSoundEffect(...);
-extern void fn_8014876C(...);
-extern void SetObjectText(...);
+extern void fn_8014876C(void *arg0, unsigned long arg1, unsigned long arg2);
+extern void SetObjectText(void *arg0, void *arg1);
 extern void IsHelpProcActive(...);
 extern void fn_80167190(...);
 extern void fn_801673D0(...);
 extern void fn_8016758C(...);
-extern void fn_8016A57C(...);
-extern void fn_8016A5AC(...);
+extern void fn_8016A57C(void *arg0);
+extern void fn_8016A5AC(void *arg0);
 extern void fn_80176888(...);
 extern void fn_8017BD58(...);
 extern void fn_8017C3C8(...);
@@ -50,7 +50,7 @@ extern void fn_801BEB9C(...);
 extern void fn_801C14B4(...);
 extern void fn_801C18E4(...);
 extern void fn_801D2A38(...);
-extern void fn_801D2AAC(...);
+extern int fn_801D2AAC(void *arg0);
 extern void fn_801D2B04(...);
 extern void fn_801D2C20(...);
 extern void fn_801D2C30(...);
@@ -2222,72 +2222,26 @@ asm void fn_801BEF90(...) {
     blr
 }
 
-asm void fn_801C09B0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x81
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl FindWorkValue
-    mr r31, r3
-    lwz r3, 0x18(r30)
-    bl fn_8016A57C
-    bl fn_8013FEE0
-    lwz r0, 0x6c(r31)
-    cmplwi r0, 0x0
-    bne LC09fc
-    mr r3, r30
-    li r4, 0x6
-    bl ProcJumpToLabel
-    LC09fc:
-    lis r3, lbl_8032FF08@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8032FF08@l
-    li r5, 0x2ee
-    bl fn_8014876C
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C09B0(void *arg0) {
+    void *work;
+
+    work = FindWorkValue(arg0, 0x81, 0);
+    fn_8016A57C(*(void **)((char *)arg0 + 0x18));
+    fn_8013FEE0();
+    if (*(unsigned int *)((char *)work + 0x6c) == 0) {
+        ProcJumpToLabel(arg0, 6);
+    }
+    fn_8014876C(lbl_8032FF08, 0x64, 0x2ee);
 }
 
-asm void fn_801C0A28(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x81
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl FindWorkValue
-    mr r0, r3
-    lwz r3, 0x18(r30)
-    mr r31, r0
-    bl fn_8016A5AC
-    bl fn_8013FEF0
-    lis r3, lbl_8032FF08@ha
-    li r4, 0x46
-    addi r3, r3, lbl_8032FF08@l
-    li r5, 0x2ee
-    bl fn_8014876C
-    mr r3, r31
-    bl fn_801D2AAC
-    mr r4, r30
-    bl fn_800BE658
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C0A28(void *arg0) {
+    void *work;
+
+    work = FindWorkValue(arg0, 0x81, 0);
+    fn_8016A5AC(*(void **)((char *)arg0 + 0x18));
+    fn_8013FEF0();
+    fn_8014876C(lbl_8032FF08, 0x46, 0x2ee);
+    fn_800BE658(fn_801D2AAC(work), arg0);
 }
 
 asm void fn_801C0A9C(...) {
@@ -2616,43 +2570,18 @@ asm void fn_801C0C58(...) {
     blr
 }
 
-asm void fn_801C0F54(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x80
-    li r5, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl FindWorkValue
-    li r0, 0x1
-    lis r4, lbl_8027CF10@ha
-    addi r4, r4, lbl_8027CF10@l
-    stw r0, 0x48(r3)
-    addi r4, r4, 0x86
-    bl SetObjectText
-    lis r3, lbl_8027CF10@ha
-    addi r3, r3, lbl_8027CF10@l
-    addi r3, r3, 0x99
-    bl ResolveMessageText
-    mr r31, r3
-    mr r3, r30
-    li r4, -0x1000
-    li r5, 0x0
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LC0fc4
-    mr r4, r31
-    bl SetObjectText
-    LC0fc4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801C0F54(void *arg0) {
+    void *a;
+    void *obj;
+
+    a = FindWorkValue(arg0, 0x80, 0);
+    *(int *)((char *)a + 0x48) = 1;
+    SetObjectText(a, lbl_8027CF10 + 0x86);
+    a = ResolveMessageText(lbl_8027CF10 + 0x99);
+    obj = FindWorkValue(arg0, -0x1000, 0);
+    if (obj != 0) {
+        SetObjectText(obj, a);
+    }
 }
 
 void fn_801C0FDC(void *arg0) {

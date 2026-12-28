@@ -16,13 +16,18 @@ extern void GetScaledFontHeight(...);
 extern void fn_8001059C(...);
 extern void fn_80010710(...);
 extern void fn_8005AC24(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *arg0);
 extern void HeapAlloc(...);
 extern void GetStringData(...);
 extern void SetString(...);
 extern void DestroyString(...);
-extern void fn_8013F6B8(...);
-extern void fn_8013F748(...);
+typedef struct {
+    short x;
+    short y;
+} Vec2;
+
+extern Vec2 *fn_8013F6B8(void *arg0, Vec2 *out, Vec2 *src);
+extern void fn_8013F748(void *arg0, void *out, void *src);
 extern void fn_8013FDA0(...);
 extern void MoveWorkValueToEnd(void* arg0, void* arg1);
 extern unsigned int FindWorkValue(void* arg0, int arg1, int arg2);
@@ -875,37 +880,20 @@ asm void fn_801CDE2C(...) {
     blr
 }
 
-asm void fn_801CDF5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    beq LCdfb0
-    lis r3, lbl_80298678@ha
-    addi r0, r3, lbl_80298678@l
-    stw r0, 0x0(r31)
-    beq LCdfa0
-    lis r3, lbl_80292230@ha
-    addi r0, r3, lbl_80292230@l
-    stw r0, 0x0(r31)
-    beq LCdfa0
-    lis r3, lbl_8028FDB0@ha
-    addi r0, r3, lbl_8028FDB0@l
-    stw r0, 0x0(r31)
-    LCdfa0:
-    extsh. r0, r4
-    ble LCdfb0
-    mr r3, r31
-    bl OperatorDelete
-    LCdfb0:
-    lwz r0, 0x14(r1)
-    mr r3, r31
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_801CDF5C(void *arg0, short arg1) {
+    if (arg0) {
+        *(void **)arg0 = lbl_80298678;
+        if (arg0) {
+            *(void **)arg0 = lbl_80292230;
+            if (arg0) {
+                *(void **)arg0 = lbl_8028FDB0;
+            }
+        }
+        if (arg1 > 0) {
+            ((void (*)(void *))OperatorDelete)(arg0);
+        }
+    }
+    return arg0;
 }
 
 void fn_801CDFC8(void *arg0) {
@@ -1367,52 +1355,20 @@ asm void fn_801CE380(...) {
     blr
 }
 
-asm void fn_801CE744(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r3
-    bl FindWorkValue
-    mr r0, r3
-    mr r3, r30
-    mr r31, r0
-    li r4, 0x2
-    li r5, 0x0
-    bl FindWorkValue
-    lwz r0, 0x3e(r31)
-    mr r5, r3
-    addi r4, r1, 0x8
-    mr r3, r31
-    stw r0, 0x8(r1)
-    mr r31, r5
-    mr r5, r4
-    bl fn_8013F748
-    addi r4, r1, 0x8
-    mr r3, r31
-    mr r5, r4
-    bl fn_8013F6B8
-    lha r0, 0x0(r3)
-    li r4, 0x2
-    li r5, 0x0
-    sth r0, 0x4c(r31)
-    lha r0, 0x2(r3)
-    mr r3, r30
-    sth r0, 0x4e(r31)
-    bl FindWorkValue
-    mr r4, r3
-    mr r3, r30
-    bl MoveWorkValueToEnd
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801CE744(void *arg0) {
+    void *work1;
+    void *work2;
+    Vec2 v;
+    Vec2 *out;
+
+    work1 = (void *)FindWorkValue(arg0, 0, 0);
+    work2 = (void *)FindWorkValue(arg0, 2, 0);
+    v = *(Vec2 *)((char *)work1 + 0x3e);
+    fn_8013F748(work1, &v, &v);
+    out = fn_8013F6B8(work2, &v, &v);
+    *(short *)((char *)work2 + 0x4c) = out->x;
+    *(short *)((char *)work2 + 0x4e) = out->y;
+    MoveWorkValueToEnd(arg0, (void *)FindWorkValue(arg0, 2, 0));
 }
 
 asm void fn_801CE7F4(...) {

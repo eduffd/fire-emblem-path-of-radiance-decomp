@@ -14,7 +14,7 @@ extern void fn_800656C8(...);
 extern void fn_80067440(...);
 extern void fn_80067478(...);
 extern void fn_8006CAD4(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void HeapAlloc(...);
 extern void FindTableRecord(...);
 extern void GetStringData(...);
@@ -46,7 +46,7 @@ extern void fn_800E4688(...);
 extern void fn_800E5418(...);
 extern void fn_800E574C(...);
 extern void fn_800E6058(...);
-extern void fn_800E6D68(...);
+extern void *fn_800E6D68(void *, short);
 extern void fn_800E6DC8(...);
 extern void fn_800E8008(...);
 extern void fn_800E88A8(...);
@@ -1624,34 +1624,17 @@ asm void fn_800E6554(...) {
     blr
 }
 
-asm void fn_800E6D68(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq LE6dac
-    bl fn_800E6DC8
-    lwz r3, 0x8(r30)
-    cmplwi r3, 0x0
-    beq LE6d9c
-    bl OperatorDelete
-    LE6d9c:
-    extsh. r0, r31
-    ble LE6dac
-    mr r3, r30
-    bl OperatorDelete
-    LE6dac:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void *fn_800E6D68(void *arg0, short arg1) {
+    if (arg0 != 0) {
+        ((void (*)(void *))fn_800E6DC8)(arg0);
+        if (*(void **)((char *)arg0 + 8) != 0) {
+            OperatorDelete(*(void **)((char *)arg0 + 8));
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_800E6DC8(...) {

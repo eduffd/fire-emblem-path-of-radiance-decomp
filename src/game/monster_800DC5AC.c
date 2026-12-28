@@ -1,20 +1,20 @@
 
-extern void fn_800639B4(...);
+extern void* fn_800639B4(void*);
 extern void OperatorDelete(...);
 extern void HeapAlloc(...);
 extern void fn_800C8D58(...);
 extern void fn_800C8EFC(...);
-extern void GetStringData(...);
+extern char* GetStringData(void*);
 extern void fn_800C94F8(...);
-extern void CopyStringRange(...);
-extern void DestroyString(...);
+extern void CopyStringRange(void*, void*, int, int);
+extern void DestroyString(void*, int);
 extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CA7F4(...);
-extern void ConcatString(...);
+extern void ConcatString(void*, void*, void*);
 extern void fn_800D59CC(...);
 extern void fn_800DC518(...);
-extern void fn_800DE73C(...);
+extern void* fn_800DE73C(void*, void*);
 extern void fn_800E3040(...);
 extern void fn_800E43EC(...);
 extern void fn_800E4688(...);
@@ -1533,53 +1533,28 @@ asm void fn_800DDAA4(...) {
     blr
 }
 
-asm void fn_800DDAE0(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    lis r6, lbl_80271860@ha
-    stw r0, 0x34(r1)
-    li r0, 0x0
-    addi r6, r6, lbl_80271860@l
-    stw r31, 0x2c(r1)
-    mr r31, r3
-    addi r3, r1, 0x8
-    stw r30, 0x28(r1)
-    mr r30, r4
-    mr r4, r5
-    addi r5, r6, 0x1
-    stw r0, 0x18(r1)
-    stw r0, 0x14(r1)
-    stw r0, 0x1c(r1)
-    stw r0, 0x18(r1)
-    bl ConcatString
-    addi r3, r1, 0x14
-    addi r4, r1, 0x8
-    li r5, 0x0
-    li r6, -0x1
-    bl CopyStringRange
-    addi r3, r1, 0x8
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x14
-    bl GetStringData
-    mr r4, r30
-    mr r30, r3
-    addi r3, r31, 0x58
-    bl fn_800DE73C
-    mr r31, r3
-    mr r3, r30
-    bl fn_800639B4
-    stw r3, 0xc(r31)
-    addi r3, r1, 0x14
-    li r4, -0x1
-    bl DestroyString
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+typedef struct {
+    int f0;
+    int f1;
+    int f2;
+} Str;
+
+void fn_800DDAE0(void* arg0, void* arg1, void* arg2) {
+    Str v2;
+    Str v1;
+    char* s;
+    void* p;
+    v2.f1 = 0;
+    v2.f0 = 0;
+    v2.f2 = 0;
+    v2.f1 = 0;
+    ConcatString(&v1, arg2, lbl_80271860 + 1);
+    CopyStringRange(&v2, &v1, 0, -1);
+    DestroyString(&v1, -1);
+    s = GetStringData(&v2);
+    p = fn_800DE73C((char*)arg0 + 0x58, arg1);
+    *(void**)((char*)p + 0xc) = fn_800639B4(s);
+    DestroyString(&v2, -1);
 }
 
 asm void fn_800DDB94(...) {

@@ -35,8 +35,8 @@ extern void fn_8003A114(...);
 extern void CalculateMaxHp(...);
 extern void fn_8003C114(...);
 extern void fn_8004E670(...);
-extern void fn_80055C8C(...);
-extern void fn_80059208(...);
+extern void fn_80055C8C(void*, void (*)(void*), void*);
+extern void fn_80059208(void (*)(void*), void*);
 extern void LinearInterpolate(...);
 extern void fn_8005AC24(...);
 extern void fn_8006D8E8(void *);
@@ -418,43 +418,19 @@ void fn_800A6FD4(void *arg0) {
     *(void **)((char *)arg0 + 0x40) = 0;
 }
 
-asm void fn_800A7014(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026E378@ha
-    li r8, -0x1
-    stw r0, 0x14(r1)
-    li r7, 0x0
-    addi r6, r4, lbl_8026E378@l
-    li r0, 0x4
-    stw r31, 0xc(r1)
-    mr r31, r3
-    mr r5, r31
-    sth r8, 0x36(r3)
-    lis r3, fn_800A70A0@ha
-    addi r4, r3, fn_800A70A0@l
-    stb r7, 0x38(r31)
-    li r3, 0xe0
-    stb r7, 0x39(r31)
-    stb r3, 0x3a(r31)
-    addi r3, r6, 0x28
-    stb r0, 0x3b(r31)
-    sth r7, 0x34(r31)
-    stw r7, 0x30(r31)
-    sth r8, 0x44(r31)
-    sth r8, 0x46(r31)
-    stw r7, 0x40(r31)
-    bl fn_80055C8C
-    lis r3, fn_800A70DC@ha
-    mr r4, r31
-    addi r3, r3, fn_800A70DC@l
-    bl fn_80059208
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800A7014(void *arg0) {
+    *(short *)((char *)arg0 + 0x36) = -1;
+    *(unsigned char *)((char *)arg0 + 0x38) = 0;
+    *(unsigned char *)((char *)arg0 + 0x39) = 0;
+    *(unsigned char *)((char *)arg0 + 0x3a) = 0xe0;
+    *(unsigned char *)((char *)arg0 + 0x3b) = 4;
+    *(short *)((char *)arg0 + 0x34) = 0;
+    *(int *)((char *)arg0 + 0x30) = 0;
+    *(short *)((char *)arg0 + 0x44) = -1;
+    *(short *)((char *)arg0 + 0x46) = -1;
+    *(int *)((char *)arg0 + 0x40) = 0;
+    fn_80055C8C(lbl_8026E378 + 0x28, fn_800A70A0, arg0);
+    fn_80059208((void (*)(void*))fn_800A70DC, arg0);
 }
 
 void fn_800A70A0(void *arg0) {

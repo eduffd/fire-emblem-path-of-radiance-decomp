@@ -12,7 +12,7 @@ extern void fn_8004BF80(...);
 extern void fn_8004C0F0(...);
 extern void fn_8004FC70(...);
 extern void fn_8004FE90(...);
-extern void fn_8004FE98(...);
+extern void fn_8004FE98(void *, int);
 extern void fn_800506E0(...);
 extern void fn_800508C4(...);
 extern void fn_80050BCC(...);
@@ -1069,40 +1069,20 @@ asm void fn_8018715C(...) {
     blr
 }
 
-asm void fn_801872CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x48(r3)
-    cmplwi r0, 0x0
-    bne L8730c
-    lwz r3, 0x30(r31)
-    li r4, 0x0
-    bl fn_8004FE98
-    lwz r3, 0x34(r31)
-    cmplwi r3, 0x0
-    beq L8730c
-    li r4, 0x0
-    bl fn_8004FE98
-    L8730c:
-    lbz r0, 0x49(r31)
-    cmplwi r0, 0x0
-    bne L87330
-    lwz r12, 0x40(r31)
-    cmplwi r12, 0x0
-    beq L87330
-    lwz r3, 0x44(r31)
-    mtctr r12
-    bctrl
-    L87330:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801872CC(void *arg0) {
+    unsigned char *p = (unsigned char *)arg0;
+    if (p[0x48] == 0) {
+        fn_8004FE98(*(void **)(p + 0x30), 0);
+        if (*(void **)(p + 0x34) != 0) {
+            fn_8004FE98(*(void **)(p + 0x34), 0);
+        }
+    }
+    if (p[0x49] == 0) {
+        void (*callback)(void *) = *(void (**)(void *))(p + 0x40);
+        if (callback != 0) {
+            callback(*(void **)(p + 0x44));
+        }
+    }
 }
 
 asm void fn_80187344(...) {
