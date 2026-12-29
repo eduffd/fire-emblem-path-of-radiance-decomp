@@ -22,7 +22,7 @@ extern unsigned char *CreateProcChild(void *);
 extern void *CreateProcInstance(void *, void *);
 extern void fn_80079380(...);
 extern void OperatorDelete(void *arg0);
-extern void HeapAlloc(...);
+extern void *HeapAlloc(int);
 extern void fn_80109180(...);
 extern void fn_80109BB4(void *, unsigned char);
 extern void fn_80109C80(...);
@@ -739,68 +739,32 @@ void fn_80122C84(void *arg0) {
     }
 }
 
-asm void fn_80122CE0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r5, 0x1
-    li r4, 0x190
-    stw r0, 0x24(r1)
-    li r0, 0x1c
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    stw r30, 0x18(r1)
-    li r30, 0x0
-    stw r29, 0x14(r1)
-    mr r29, r31
-    stw r28, 0x10(r1)
-    li r28, 0x0
-    stb r0, 0x44(r3)
-    li r0, 0x4
-    stb r0, 0x45(r3)
-    li r3, 0x20
-    li r0, 0xff
-    stb r30, 0x46(r31)
-    stb r30, 0x47(r31)
-    stb r30, 0x48(r31)
-    lbz r6, 0x44(r31)
-    extsb r6, r6
-    srawi r6, r6, 2
-    addze r6, r6
-    stb r6, 0x49(r31)
-    stb r30, 0x4a(r31)
-    stb r5, 0x4b(r31)
-    sth r4, 0x50(r31)
-    lbz r5, 0x44(r31)
-    lbz r4, 0x45(r31)
-    extsb r5, r5
-    extsb r4, r4
-    mullw r4, r5, r4
-    sth r4, 0x52(r31)
-    sth r3, 0x4c(r31)
-    sth r3, 0x4e(r31)
-    stb r30, 0x68(r31)
-    stb r0, 0x69(r31)
-    L22d80:
-    li r3, 0x44
-    bl HeapAlloc
-    cmplwi r3, 0x0
-    beq L22d98
-    stb r30, 0x0(r3)
-    stw r3, 0x40(r3)
-    L22d98:
-    addi r28, r28, 0x1
-    stw r3, 0x30(r29)
-    cmpwi r28, 0x5
-    addi r29, r29, 0x4
-    blt L22d80
-    lwz r0, 0x24(r1)
-    mr r3, r31
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void *fn_80122CE0(void *arg0) {
+    signed char *q = (signed char *)arg0;
+    int i;
+    void *r;
+    ((signed char *)arg0)[0x44] = 0x1c;
+    ((signed char *)arg0)[0x45] = 4;
+    ((signed char *)arg0)[0x46] = 0;
+    ((signed char *)arg0)[0x47] = 0;
+    ((signed char *)arg0)[0x48] = 0;
+    ((signed char *)arg0)[0x49] = (signed char)((signed char *)arg0)[0x44] / 4;
+    ((signed char *)arg0)[0x4a] = 0;
+    ((signed char *)arg0)[0x4b] = 1;
+    *(short *)((unsigned char *)arg0 + 0x50) = 0x190;
+    *(short *)((unsigned char *)arg0 + 0x52) = ((signed char *)arg0)[0x44] * ((signed char *)arg0)[0x45];
+    *(short *)((unsigned char *)arg0 + 0x4c) = 0x20;
+    *(short *)((unsigned char *)arg0 + 0x4e) = 0x20;
+    ((signed char *)arg0)[0x68] = 0;
+    ((unsigned char *)arg0)[0x69] = 0xff;
+    for (i = 0; i < 5; i++) {
+        r = HeapAlloc(0x44);
+        if (r != 0) {
+            *(unsigned char *)r = 0;
+            *(void **)((char *)r + 0x40) = r;
+        }
+        *(void **)(q + 0x30) = r;
+        q += 4;
+    }
+    return arg0;
 }

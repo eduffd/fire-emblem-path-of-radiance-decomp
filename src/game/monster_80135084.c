@@ -16,7 +16,7 @@ extern void fn_8005AC24(...);
 extern void fn_8008AB7C(...);
 extern void fn_8008BF68(...);
 extern void OperatorDelete(void *);
-extern void HeapAlloc(...);
+extern void *HeapAlloc(int);
 extern void GetStringData(...);
 extern void fn_800C9874(...);
 extern void DestroyString(...);
@@ -24,12 +24,12 @@ extern void fn_80104970(...);
 extern void fn_801057BC(...);
 extern void fn_8010586C(...);
 extern unsigned char HasSkill(void *, unsigned char);
-extern void fn_8013692C(...);
+extern void *fn_8013692C(void *, int, int, int, int, int);
 extern void fn_80136AC4(...);
 extern void fn_80136F2C(...);
 extern void fn_8013ED84(...);
-extern void fn_8013F0F0(...);
-extern void fn_8013F1A0(...);
+extern void fn_8013F0F0(void *, void *);
+extern void fn_8013F1A0(void *, void *);
 extern void fn_8013F2A4(...);
 extern void fn_8013F748(...);
 extern void fn_8013F920(...);
@@ -1671,89 +1671,41 @@ asm void fn_8013670C(...) {
     blr
 }
 
-asm void fn_801367FC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x2
-    li r6, 0x0
-    stw r0, 0x14(r1)
-    li r0, 0xc
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lha r9, 0xc(r3)
-    lha r8, 0x10(r3)
-    lha r7, 0xa(r3)
-    lha r5, 0xe(r3)
-    subf r8, r9, r8
-    extsh r8, r8
-    sth r4, 0x12(r3)
-    subf r4, r7, r5
-    extsh r4, r4
-    subi r5, r8, 0xc
-    sth r0, 0x14(r3)
-    subi r4, r4, 0x2
-    sth r4, 0x16(r3)
-    sth r5, 0x18(r3)
-    lha r4, 0x12(r3)
-    lha r0, 0x16(r3)
-    subf r0, r4, r0
-    extsh r0, r0
-    srawi r0, r0, 1
-    sth r0, 0x8a(r3)
-    sth r6, 0x8c(r3)
-    sth r6, 0x8e(r3)
-    lha r4, 0x12(r3)
-    lha r0, 0x16(r3)
-    lha r5, 0x14(r3)
-    subf r0, r4, r0
-    lha r4, 0x18(r3)
-    extsh r0, r0
-    srawi r0, r0, 1
-    subf r4, r5, r4
-    sth r0, 0xb2(r3)
-    sth r4, 0xb4(r3)
-    sth r6, 0xb6(r3)
-    lwz r4, 0x48(r3)
-    cmplwi r4, 0x0
-    beq L368b0
-    bl fn_8013F0F0
-    L368b0:
-    li r3, 0x9c
-    bl HeapAlloc
-    mr. r0, r3
-    beq L368fc
-    lha r4, 0x12(r31)
-    li r5, 0x0
-    lha r0, 0x16(r31)
-    li r6, 0x9
-    lha r9, 0x14(r31)
-    subf r4, r4, r0
-    lha r0, 0x18(r31)
-    lha r7, 0x22(r31)
-    extsh r4, r4
-    subf r0, r9, r0
-    subi r8, r7, 0x5
-    subi r4, r4, 0xb
-    extsh r7, r0
-    bl fn_8013692C
-    mr r0, r3
-    L368fc:
-    stw r0, 0x48(r31)
-    li r0, 0x1
-    mr r3, r31
-    lwz r4, 0x48(r31)
-    stw r0, 0x48(r4)
-    lwz r4, 0x48(r31)
-    bl fn_8013F1A0
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801367FC(void *arg0) {
+    short d18 = (short)(*(short *)((char *)arg0 + 0x10) - *(short *)((char *)arg0 + 0xc)) - 0xc;
+    short d16 = (short)(*(short *)((char *)arg0 + 0xe) - *(short *)((char *)arg0 + 0xa)) - 2;
+    short a18, half;
+    void *p;
+
+    *(short *)((char *)arg0 + 0x12) = 2;
+    *(short *)((char *)arg0 + 0x14) = 0xc;
+    *(short *)((char *)arg0 + 0x16) = d16;
+    *(short *)((char *)arg0 + 0x18) = d18;
+    *(short *)((char *)arg0 + 0x8a) =
+        (short)(*(short *)((char *)arg0 + 0x16) - *(short *)((char *)arg0 + 0x12)) >> 1;
+    *(short *)((char *)arg0 + 0x8c) = 0;
+    *(short *)((char *)arg0 + 0x8e) = 0;
+    a18 = *(short *)((char *)arg0 + 0x18) - *(short *)((char *)arg0 + 0x14);
+    half = (short)(*(short *)((char *)arg0 + 0x16) - *(short *)((char *)arg0 + 0x12)) >> 1;
+    *(short *)((char *)arg0 + 0xb2) = half;
+    *(short *)((char *)arg0 + 0xb4) = a18;
+    *(short *)((char *)arg0 + 0xb6) = 0;
+    if (*(void **)((char *)arg0 + 0x48) != 0)
+        fn_8013F0F0(arg0, *(void **)((char *)arg0 + 0x48));
+    p = HeapAlloc(0x9c);
+    if (p != 0) {
+        p = fn_8013692C(p,
+            (short)(*(short *)((char *)arg0 + 0x16) - *(short *)((char *)arg0 + 0x12)) - 0xb,
+            0, 9,
+            (short)(*(short *)((char *)arg0 + 0x18) - *(short *)((char *)arg0 + 0x14)),
+            *(short *)((char *)arg0 + 0x22) - 5);
+    }
+    *(void **)((char *)arg0 + 0x48) = p;
+    *(int *)(*(char **)((char *)arg0 + 0x48) + 0x48) = 1;
+    fn_8013F1A0(arg0, *(void **)((char *)arg0 + 0x48));
 }
 
-asm void fn_8013692C(...) {
+asm void *fn_8013692C(void *, int, int, int, int, int) {
     nofralloc
     stwu r1, -0x40(r1)
     mflr r0

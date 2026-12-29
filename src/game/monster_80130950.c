@@ -8,7 +8,7 @@ extern void Prim2DBeginStateSetup(...);
 extern void DrawFormattedText(...);
 extern void fn_8001CDE4(...);
 extern void fn_8001ED58(...);
-extern void fn_800386B0(...);
+extern unsigned char fn_800386B0(void *);
 extern void fn_8003A1E0(...);
 extern void CalculateMovement(...);
 extern void fn_8003A5B4(...);
@@ -19,14 +19,14 @@ extern void fn_8003AEB0(...);
 extern void fn_8003AF28(...);
 extern void fn_8003AFA0(...);
 extern void fn_8003B258(...);
-extern void CalculateMaxHp(...);
+extern signed char CalculateMaxHp(void *);
 extern void fn_8005AC24(...);
 extern void fn_80092ADC(...);
 extern int fn_800A8978(void *);
 extern void fn_800A8A88(...);
 extern void fn_8010418C(...);
 extern int fn_8010424C(unsigned char *);
-extern void fn_80105C5C(...);
+extern void *fn_80105C5C(void *, unsigned char);
 extern void fn_80130920(...);
 extern void sprintf(...);
 extern void strcat(...);
@@ -135,55 +135,24 @@ asm void fn_80130950(...) {
     blr
 }
 
-asm void fn_80130A40(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    cmpwi r5, 0x1
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    lwz r30, 0x0(r4)
-    beq L30a88
-    bge L30ac4
-    cmpwi r5, 0x0
-    bge L30a78
-    b L30ac4
-    L30a78:
-    lwz r3, 0x188(r30)
-    lhz r0, 0x5a(r3)
-    neg r3, r0
-    b L30ac8
-    L30a88:
-    li r29, 0x0
-    L30a8c:
-    addi r3, r30, 0x1bc
-    clrlwi r4, r29, 24
-    bl fn_80105C5C
-    cmplwi r3, 0x0
-    beq L30ab0
-    lbz r0, 0x19(r3)
-    cmplwi r0, 0x0
-    beq L30ab0
-    addi r31, r31, 0x1
-    L30ab0:
-    addi r29, r29, 0x1
-    cmpwi r29, 0x62
-    blt L30a8c
-    mr r3, r31
-    b L30ac8
-    L30ac4:
-    li r3, 0x0
-    L30ac8:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80130A40(void *arg0, void *arg1, int arg2) {
+    int count = 0;
+    char *v = *(char **)arg1;
+    switch (arg2) {
+    case 0:
+        return -(int)*(unsigned short *)(*(char **)(v + 0x188) + 0x5a);
+    case 1: {
+        int i;
+        for (i = 0; i < 0x62; i++) {
+            void *p = fn_80105C5C(v + 0x1bc, i);
+            if (p != 0 && *(unsigned char *)((char *)p + 0x19) != 0)
+                count++;
+        }
+        return count;
+    }
+    default:
+        return 0;
+    }
 }
 
 unsigned char *fn_80130AE4(void *arg0, int arg1) {
@@ -1241,69 +1210,41 @@ unsigned char *fn_80131B24(void *arg0, int arg1) {
     }
 }
 
-asm void fn_80131B9C(...) {
-    nofralloc
-    cmpwi r4, 0x2
-    beq L31c0c
-    bge L31bb8
-    cmpwi r4, 0x0
-    beq L31bc8
-    bge L31be8
-    blr
-    L31bb8:
-    cmpwi r4, 0x4
-    beq L31c54
-    bgelr
-    b L31c30
-    L31bc8:
-    li r4, 0x0
-    li r3, 0x30
-    stw r4, 0x0(r5)
-    li r0, 0x14
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L31be8:
-    li r0, 0x0
-    li r4, 0x104
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x118
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L31c0c:
-    li r0, 0x0
-    li r4, 0x118
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x12c
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L31c30:
-    li r0, 0x0
-    li r4, 0x12c
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x140
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
-    L31c54:
-    li r0, 0x0
-    li r4, 0x140
-    stw r0, 0x0(r5)
-    li r3, 0x30
-    li r0, 0x154
-    stw r4, 0x0(r6)
-    stw r3, 0x0(r7)
-    stw r0, 0x0(r8)
-    blr
+void fn_80131B9C(void *arg0, int arg1, int *arg2, int *arg3, int *arg4, int *arg5) {
+    switch (arg1) {
+    case 0:
+        *arg2 = 0;
+        *arg3 = 0;
+        *arg4 = 0x30;
+        *arg5 = 0x14;
+        break;
+    case 1:
+        *arg2 = 0;
+        *arg3 = 0x104;
+        *arg4 = 0x30;
+        *arg5 = 0x118;
+        break;
+    case 2:
+        *arg2 = 0;
+        *arg3 = 0x118;
+        *arg4 = 0x30;
+        *arg5 = 0x12c;
+        break;
+    case 3:
+        *arg2 = 0;
+        *arg3 = 0x12c;
+        *arg4 = 0x30;
+        *arg5 = 0x140;
+        break;
+    case 4:
+        *arg2 = 0;
+        *arg3 = 0x140;
+        *arg4 = 0x30;
+        *arg5 = 0x154;
+        break;
+    default:
+        break;
+    }
 }
 
 asm void fn_80131C78(...) {
@@ -1794,59 +1735,24 @@ asm void fn_801321F4(...) {
     blr
 }
 
-asm void fn_8013236C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r5, 0x3
-    stw r0, 0x14(r1)
-    lwz r3, 0x0(r4)
-    beq L323dc
-    bge L323a0
-    cmpwi r5, 0x1
-    beq L323c0
-    bge L323d0
-    cmpwi r5, 0x0
-    bge L323b0
-    b L32400
-    L323a0:
-    cmpwi r5, 0x5
-    beq L323f4
-    bge L32400
-    b L323e8
-    L323b0:
-    lwz r3, 0x188(r3)
-    lhz r0, 0x5a(r3)
-    neg r3, r0
-    b L32404
-    L323c0:
-    lwz r3, 0x18c(r3)
-    lhz r0, 0x38(r3)
-    neg r3, r0
-    b L32404
-    L323d0:
-    lbz r3, 0x19a(r3)
-    extsb r3, r3
-    b L32404
-    L323dc:
-    bl fn_800386B0
-    clrlwi r3, r3, 24
-    b L32404
-    L323e8:
-    lbz r3, 0x1a8(r3)
-    extsb r3, r3
-    b L32404
-    L323f4:
-    bl CalculateMaxHp
-    extsb r3, r3
-    b L32404
-    L32400:
-    li r3, 0x0
-    L32404:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8013236C(void *arg0, void *arg1, int arg2) {
+    char *v = *(char **)arg1;
+    switch (arg2) {
+    case 0:
+        return -(int)*(unsigned short *)(*(char **)(v + 0x188) + 0x5a);
+    case 1:
+        return -(int)*(unsigned short *)(*(char **)(v + 0x18c) + 0x38);
+    case 2:
+        return *(signed char *)(v + 0x19a);
+    case 3:
+        return fn_800386B0(v);
+    case 4:
+        return *(signed char *)(v + 0x1a8);
+    case 5:
+        return CalculateMaxHp(v);
+    default:
+        return 0;
+    }
 }
 
 unsigned char *fn_80132414(void *arg0, int arg1) {

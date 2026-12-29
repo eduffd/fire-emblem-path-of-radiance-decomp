@@ -6,17 +6,17 @@ extern void fn_80013864(void);
 extern void fn_80016180(void);
 extern void* GetBMap(void);
 extern void fn_80044450(void* arg0, int arg1);
-extern void fn_80046400(...);
+extern void *fn_80046400(void *, void *, void *);
 extern void fn_80046F14(...);
 extern void* fn_8004721C(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
 extern void fn_800498A4(...);
 extern void fn_80049B1C(...);
 extern void fn_80049B78(...);
-extern void fn_80049BD4(...);
-extern void fn_80049C30(...);
+extern void fn_80049BD4(void *, int);
+extern void fn_80049C30(void *, int);
 extern void fn_80049C8C(void* arg, unsigned char flag);
-extern void fn_80049D58(...);
-extern void fn_80049D6C(...);
+extern unsigned char fn_80049D58(void *);
+extern unsigned char fn_80049D6C(void *);
 extern int GetEventProcInstance(void);
 extern void fn_8010FE08(unsigned char* arg0, char arg1, char arg2, int arg3);
 extern void fn_8010FEEC(unsigned char* arg0, char arg1, char arg2, int arg3, int arg4);
@@ -236,143 +236,60 @@ asm void fn_8019EEE0(...) {
     blr
 }
 
-asm void fn_8019F04C(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    stw r30, 0x38(r1)
-    mr r30, r3
-    stw r29, 0x34(r1)
-    mr r29, r4
-    stw r28, 0x30(r1)
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x800
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r28, r3
-    bne L9f0a0
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9f11c
-    L9f0a0:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x22
-    bl fn_8010FE08
-    bl GetBMap
-    mr r4, r28
-    addi r5, r1, 0x8
-    bl fn_80046400
-    mr r31, r3
-    addi r28, r1, 0x8
-    li r30, 0x0
-    b L9f100
-    L9f0d8:
-    lwz r29, 0x0(r28)
-    mr r3, r29
-    bl fn_80049D58
-    clrlwi. r0, r3, 24
-    bne L9f0f8
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80049BD4
-    L9f0f8:
-    addi r28, r28, 0x4
-    addi r30, r30, 0x1
-    L9f100:
-    cmpw r30, r31
-    blt L9f0d8
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    li r3, 0x1
-    L9f11c:
-    lwz r0, 0x44(r1)
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    lwz r28, 0x30(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_8019F04C(void *arg0, void *arg1) {
+    void *entries[10];
+    int count;
+    int i;
+    void *node;
+    void **ptr;
+    void *p;
+
+    p = fn_8004721C(GetBMap(), arg0, arg1, 0x800, 0x10);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_8010FE08(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x22);
+    count = (int)fn_80046400(GetBMap(), p, entries);
+    ptr = entries;
+    for (i = 0; i < count; i++) {
+        node = *ptr;
+        if (!fn_80049D58(node)) {
+            fn_80049BD4(node, 0);
+        }
+        ptr++;
+    }
+    fn_80044450(GetBMap(), 1);
+    fn_80016180();
+    return 1;
 }
 
-asm void fn_8019F13C(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    stw r30, 0x38(r1)
-    mr r30, r3
-    stw r29, 0x34(r1)
-    mr r29, r4
-    stw r28, 0x30(r1)
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x800
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r28, r3
-    bne L9f190
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9f210
-    L9f190:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x22
-    li r7, 0x0
-    bl fn_8010FEEC
-    bl GetBMap
-    mr r4, r28
-    addi r5, r1, 0x8
-    bl fn_80046400
-    mr r31, r3
-    addi r28, r1, 0x8
-    li r30, 0x0
-    b L9f1f4
-    L9f1cc:
-    lwz r29, 0x0(r28)
-    mr r3, r29
-    bl fn_80049D6C
-    clrlwi. r0, r3, 24
-    bne L9f1ec
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80049C30
-    L9f1ec:
-    addi r28, r28, 0x4
-    addi r30, r30, 0x1
-    L9f1f4:
-    cmpw r30, r31
-    blt L9f1cc
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    li r3, 0x1
-    L9f210:
-    lwz r0, 0x44(r1)
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    lwz r28, 0x30(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_8019F13C(void *arg0, void *arg1) {
+    void *entries[10];
+    int count;
+    int i;
+    void *node;
+    void **ptr;
+    void *p;
+
+    p = fn_8004721C(GetBMap(), arg0, arg1, 0x800, 0x10);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x22, 0);
+    count = (int)fn_80046400(GetBMap(), p, entries);
+    ptr = entries;
+    for (i = 0; i < count; i++) {
+        node = *ptr;
+        if (!fn_80049D6C(node)) {
+            fn_80049C30(node, 0);
+        }
+        ptr++;
+    }
+    fn_80044450(GetBMap(), 1);
+    fn_80016180();
+    return 1;
 }
 
 int fn_8019F230(void* arg0, void* arg1) {

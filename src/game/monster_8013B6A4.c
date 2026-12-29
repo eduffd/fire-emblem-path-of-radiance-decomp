@@ -63,89 +63,40 @@ extern float lbl_8036A6C0;
 extern float lbl_8036A6C4;
 extern double lbl_8036A6C8;
 
-asm void fn_8013B6AC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r5, 0x20
-    li r4, 0x8
-    stw r0, 0x14(r1)
-    li r0, 0xc
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lha r9, 0xc(r3)
-    lha r8, 0x10(r3)
-    lha r7, 0xa(r3)
-    lha r6, 0xe(r3)
-    subf r8, r9, r8
-    extsh r8, r8
-    sth r5, 0x12(r3)
-    subf r5, r7, r6
-    extsh r5, r5
-    subi r6, r8, 0x8
-    sth r4, 0x14(r3)
-    subi r5, r5, 0x20
-    sth r5, 0x16(r3)
-    sth r6, 0x18(r3)
-    sth r4, 0x62(r3)
-    sth r0, 0x64(r3)
-    lwz r4, 0x48(r3)
-    cmplwi r4, 0x0
-    beq L3b71c
-    bl fn_8013F0F0
-    L3b71c:
-    li r3, 0x9c
-    bl HeapAlloc
-    mr. r0, r3
-    beq L3b768
-    lha r4, 0x12(r31)
-    li r5, 0x0
-    lha r0, 0x16(r31)
-    li r6, 0x9
-    lha r9, 0x14(r31)
-    subf r4, r4, r0
-    lha r0, 0x18(r31)
-    lha r7, 0x22(r31)
-    extsh r4, r4
-    subf r0, r9, r0
-    subi r8, r7, 0x5
-    addi r4, r4, 0x10
-    extsh r7, r0
-    bl fn_8013692C
-    mr r0, r3
-    L3b768:
-    stw r0, 0x48(r31)
-    li r0, 0x0
-    mr r3, r31
-    lwz r4, 0x48(r31)
-    stw r0, 0x48(r4)
-    lwz r4, 0x48(r31)
-    bl fn_8013F1A0
-    lha r3, 0x12(r31)
-    li r5, 0x0
-    lha r0, 0x16(r31)
-    subf r0, r3, r0
-    extsh r0, r0
-    srawi r0, r0, 1
-    sth r0, 0x92(r31)
-    sth r5, 0x94(r31)
-    sth r5, 0x96(r31)
-    lha r3, 0x12(r31)
-    lha r0, 0x16(r31)
-    lha r4, 0x14(r31)
-    subf r0, r3, r0
-    lha r3, 0x18(r31)
-    extsh r0, r0
-    srawi r0, r0, 1
-    subf r3, r4, r3
-    sth r0, 0xba(r31)
-    sth r3, 0xbc(r31)
-    sth r5, 0xbe(r31)
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8013B6AC(void *arg0) {
+    short d18 = (short)(*(short *)((char *)arg0 + 0x10) - *(short *)((char *)arg0 + 0xc)) - 8;
+    short d16 = (short)(*(short *)((char *)arg0 + 0xe) - *(short *)((char *)arg0 + 0xa)) - 0x20;
+    short a18, half;
+    void *p;
+
+    *(short *)((char *)arg0 + 0x12) = 0x20;
+    *(short *)((char *)arg0 + 0x14) = 8;
+    *(short *)((char *)arg0 + 0x16) = d16;
+    *(short *)((char *)arg0 + 0x18) = d18;
+    *(short *)((char *)arg0 + 0x62) = 8;
+    *(short *)((char *)arg0 + 0x64) = 0xc;
+    if (*(void **)((char *)arg0 + 0x48) != 0)
+        fn_8013F0F0(arg0, *(void **)((char *)arg0 + 0x48));
+    p = HeapAlloc(0x9c);
+    if (p != 0) {
+        p = fn_8013692C(p,
+            (short)(*(short *)((char *)arg0 + 0x16) - *(short *)((char *)arg0 + 0x12)) + 0x10,
+            0, 9,
+            (short)(*(short *)((char *)arg0 + 0x18) - *(short *)((char *)arg0 + 0x14)),
+            *(short *)((char *)arg0 + 0x22) - 5);
+    }
+    *(void **)((char *)arg0 + 0x48) = p;
+    *(int *)(*(char **)((char *)arg0 + 0x48) + 0x48) = 0;
+    fn_8013F1A0(arg0, *(void **)((char *)arg0 + 0x48));
+    *(short *)((char *)arg0 + 0x92) =
+        (short)(*(short *)((char *)arg0 + 0x16) - *(short *)((char *)arg0 + 0x12)) >> 1;
+    *(short *)((char *)arg0 + 0x94) = 0;
+    *(short *)((char *)arg0 + 0x96) = 0;
+    half = (short)(*(short *)((char *)arg0 + 0x16) - *(short *)((char *)arg0 + 0x12)) >> 1;
+    a18 = *(short *)((char *)arg0 + 0x18) - *(short *)((char *)arg0 + 0x14);
+    *(short *)((char *)arg0 + 0xba) = half;
+    *(short *)((char *)arg0 + 0xbc) = a18;
+    *(short *)((char *)arg0 + 0xbe) = 0;
 }
 
 asm void fn_8013B7E8(...) {
