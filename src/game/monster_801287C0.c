@@ -404,100 +404,35 @@ asm void fn_801287C0(...) {
     blr
 }
 
-asm void fn_80128C3C(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    stw r30, 0x28(r1)
-    mr r30, r4
-    stw r29, 0x24(r1)
-    stw r28, 0x20(r1)
-    mr r28, r3
-    lwz r0, 0x254(r3)
-    rlwinm. r0, r0, 0, 3, 3
-    bne L28c74
-    li r3, 0x0
-    b L28d78
-    L28c74:
-    addi r5, r1, 0x12
-    addi r6, r1, 0x10
-    li r4, 0x0
-    bl fn_801001B8
-    clrlwi. r0, r3, 24
-    bne L28c94
-    li r3, 0x0
-    b L28d78
-    L28c94:
-    lis r3, lbl_8032B3C0@ha
-    lha r4, 0x12(r1)
-    addi r3, r3, lbl_8032B3C0@l
-    lha r5, 0x10(r1)
-    lhz r7, 0x4(r3)
-    mr r3, r28
-    li r6, 0x1
-    li r8, 0x0
-    li r9, 0x0
-    li r10, -0x1
-    bl fn_801014BC
-    lis r3, lbl_8032B3C0@ha
-    addi r31, r3, lbl_8032B3C0@l
-    lbz r0, 0x21c(r31)
-    cmplwi r0, 0x0
-    beq L28d74
-    lis r3, BMapMenuState@ha
-    lha r4, 0x12(r1)
-    addi r29, r3, BMapMenuState@l
-    lbz r0, 0xd(r29)
-    extsb r0, r0
-    cmpw r4, r0
-    bne L28d74
-    lbz r0, 0xe(r29)
-    lha r3, 0x10(r1)
-    extsb r0, r0
-    cmpw r3, r0
-    bne L28d74
-    lis r3, lbl_802EF4E0@ha
-    li r4, 0x0
-    addi r3, r3, lbl_802EF4E0@l
-    bl fn_8002F658
-    lbz r28, 0x0(r3)
-    lis r3, lbl_802EF4E0@ha
-    addi r3, r3, lbl_802EF4E0@l
-    li r4, 0x0
-    extsb r28, r28
-    bl fn_8002F658
-    lbz r8, 0x1(r3)
-    li r0, 0x0
-    lis r3, BMapMenuState@ha
-    cmpwi r30, 0x0
-    stw r0, 0x8(r1)
-    addi r3, r3, BMapMenuState@l
-    extsb r8, r8
-    mr r7, r28
-    lwz r6, 0x4(r3)
-    addi r0, r30, 0x4
-    lbz r4, 0xd(r29)
-    li r3, 0xb
-    lbz r5, 0xe(r29)
-    bge L28d68
-    mr r0, r30
-    L28d68:
-    extsb r9, r0
-    li r10, 0x0
-    bl fn_800FB96C
-    L28d74:
-    lbz r3, 0x21c(r31)
-    L28d78:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    lwz r29, 0x24(r1)
-    lwz r28, 0x20(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+int fn_80128C3C(void *arg0, int arg1) {
+    short s1;
+    short s2;
+
+    if (!(*(int *)((char *)arg0 + 0x254) & 0x10000000))
+        return 0;
+    if (!((unsigned char (*)(void *, int, short *, short *))fn_801001B8)(
+            arg0, 0, &s1, &s2))
+        return 0;
+    ((void (*)(void *, int, int, int, int, int, int, int))fn_801014BC)(
+        arg0, s1, s2, 1, *(unsigned short *)(lbl_8032B3C0 + 4), 0, 0, -1);
+    if (lbl_8032B3C0[0x21c] != 0) {
+        if (s1 == (signed char)BMapMenuState[0xd] &&
+            s2 == (signed char)BMapMenuState[0xe]) {
+            int c1;
+            int c2;
+            c1 = *(signed char *)(((void *(*)(void *, int))fn_8002F658)(
+                     lbl_802EF4E0, 0));
+            c2 = *((signed char *)(((void *(*)(void *, int))fn_8002F658)(
+                     lbl_802EF4E0, 0)) + 1);
+            ((void (*)(unsigned char, unsigned char, unsigned char, int,
+                       signed char, signed char, signed char,
+                       unsigned char, unsigned char))fn_800FB96C)(
+                0xb, BMapMenuState[0xd], BMapMenuState[0xe],
+                *(int *)((char *)BMapMenuState + 4), c1, c2,
+                (signed char)(arg1 < 0 ? arg1 : arg1 + 4), 0, 0);
+        }
+    }
+    return lbl_8032B3C0[0x21c];
 }
 
 asm void fn_80128D98(...) {

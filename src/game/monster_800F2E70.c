@@ -1,15 +1,32 @@
+typedef struct S8 {
+    int f0;
+    int f4;
+} S8;
+
+typedef struct S16 {
+    void* f0;
+    unsigned char f4;
+    unsigned char f5;
+    unsigned char f6;
+    unsigned char pad7;
+    void* f8;
+    int fC;
+} S16;
+
+extern int fn_800F75F8(void* arg0, void* arg1);
+
 
 extern void FindNamedEntry(void);
 extern void BuildPhaseForceMask(void);
 extern unsigned char fn_80015610(void* arg0, void* arg1);
 extern void* fn_80019DBC(unsigned char arg0);
 extern void fn_80019E04(void);
-extern void fn_80019E24(void);
-extern void DestroyItemFlags(void);
-extern void fn_8001C76C(void);
+extern void* fn_80019E24(int);
+extern void DestroyItemFlags(void*, int);
+extern void fn_8001C76C(void*);
 extern void GetItemFlags(void);
 extern void fn_8001D780(void);
-extern void fn_8001D818(void);
+extern void fn_8001D818(void*, void*);
 extern unsigned char fn_8001DD54(void* arg0, void* arg1);
 extern void fn_8001DDBC(void);
 extern void fn_8001EF80(void);
@@ -26,7 +43,7 @@ extern void fn_8002F728(void);
 extern void fn_8002F740(void);
 extern void GetItemSlot(void);
 extern void fn_80037D54(void);
-extern void fn_80037E00(void);
+extern int fn_80037E00(void*);
 extern void fn_8003863C(void);
 extern void fn_800386E0(void);
 extern signed char CalculateMovement(void* arg0);
@@ -49,7 +66,7 @@ extern void fn_800F6B10(...);
 extern void fn_800F6F94(...);
 extern void fn_800F738C(...);
 extern int fn_800F73EC(void *, void *, void *);
-extern void fn_800F74C0(...);
+extern int fn_800F74C0(void* arg0, void* arg1);
 extern void fn_800F7A60(...);
 extern void fn_800F7D28(...);
 extern int fn_800F7E78(void* arg0, void* arg1);
@@ -73,11 +90,11 @@ extern void fn_800FE2A0(void);
 extern void fn_800FE84C(void);
 extern void fn_800FFC00(void);
 extern int HasSkill(void* arg0, int arg1);
-extern void fn_8010FA2C(void);
-extern void fn_8010FF24(void);
+extern void* fn_8010FA2C(void*);
+extern void* fn_8010FF24(void*, signed char, signed char, int);
 extern void fn_80110030(void);
-extern void fn_801A6F34(void);
-extern void fn_801A7A68(void);
+extern void fn_801A6F34(void*, unsigned char);
+extern void fn_801A7A68(void*, void*, void*);
 extern void fn_801A7FF4(void);
 extern void fn_80230BBC(void);
 extern long fn_80230BCC(long x);
@@ -4876,173 +4893,67 @@ int fn_800F73EC(void* arg0, void* arg1, void* arg2) {
     return lo <= total && total <= hi;
 }
 
-asm void fn_800F74C0(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    mr r31, r4
-    stw r30, 0x38(r1)
-    mr r30, r3
-    addi r3, r1, 0x8
-    bl fn_8001C76C
-    lhz r3, 0x2(r31)
-    bl fn_80019E24
-    mr r4, r3
-    addi r3, r1, 0x8
-    bl fn_8001D818
-    lis r3, lbl_80272F34@ha
-    addi r6, r3, lbl_80272F34@l
-    lwz r5, 0x0(r6)
-    lwz r4, 0x4(r6)
-    lwz r3, 0x8(r6)
-    lwz r0, 0xc(r6)
-    stw r5, 0x10(r1)
-    stw r4, 0x14(r1)
-    stw r3, 0x18(r1)
-    stw r0, 0x1c(r1)
-    lwz r3, 0x4(r31)
-    stw r3, 0x10(r1)
-    lbz r0, 0x19e(r3)
-    stb r0, 0x14(r1)
-    lbz r0, 0x19f(r3)
-    stb r0, 0x15(r1)
-    bl fn_80037E00
-    lis r5, lbl_80272F24@ha
-    stb r3, 0x16(r1)
-    addi r6, r5, lbl_80272F24@l
-    lis r4, BattleAnimState@ha
-    lwz r5, 0x0(r6)
-    addi r3, r4, BattleAnimState@l
-    lwz r8, 0x4(r6)
-    addi r0, r1, 0x8
-    stw r5, 0x20(r1)
-    addi r4, r1, 0x20
-    lwz r7, 0x8(r6)
-    addi r5, r1, 0x10
-    lwz r6, 0xc(r6)
-    stw r8, 0x24(r1)
-    stw r7, 0x28(r1)
-    stw r6, 0x2c(r1)
-    stw r30, 0x20(r1)
-    lbz r6, 0x0(r31)
-    stb r6, 0x24(r1)
-    lbz r6, 0x1(r31)
-    stb r6, 0x25(r1)
-    stw r0, 0x28(r1)
-    bl fn_801A7A68
-    lis r3, BMapMenuState@ha
-    lis r5, BattleAnimState@ha
-    addi r3, r3, BMapMenuState@l
-    li r4, 0xf
-    lbz r0, 0x8(r3)
-    addi r3, r5, BattleAnimState@l
-    cmplwi r0, 0x15
-    bne LF75bc
-    li r4, 0x15
-    LF75bc:
-    clrlwi r4, r4, 24
-    bl fn_801A6F34
-    mr r3, r30
-    mr r4, r31
-    bl fn_800F5B14
-    addi r3, r1, 0x8
-    li r4, -0x1
-    bl DestroyItemFlags
-    lwz r0, 0x44(r1)
-    li r3, 0x1
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_800F74C0(void* arg0, void* arg1) {
+    S8 local0;
+    S16 local2;
+    S16 local1;
+    void* p;
+
+    fn_8001C76C(&local0);
+    fn_8001D818(&local0, fn_80019E24(*(unsigned short*)((char*)arg1 + 2)));
+    local1 = *(S16*)lbl_80272F34;
+    p = *(void**)((char*)arg1 + 4);
+    local1.f0 = p;
+    local1.f4 = ((unsigned char*)p)[0x19e];
+    local1.f5 = ((unsigned char*)p)[0x19f];
+    local1.f6 = fn_80037E00(p);
+    {
+        unsigned int a;
+        unsigned int c;
+        unsigned int b;
+        unsigned int d;
+        a = ((unsigned int*)lbl_80272F24)[0];
+        b = ((unsigned int*)lbl_80272F24)[1];
+        c = ((unsigned int*)lbl_80272F24)[2];
+        d = ((unsigned int*)lbl_80272F24)[3];
+        ((unsigned int*)&local2)[0] = a;
+        ((unsigned int*)&local2)[1] = b;
+        ((unsigned int*)&local2)[2] = c;
+        ((unsigned int*)&local2)[3] = d;
+    }
+    local2.f0 = arg0;
+    local2.f4 = ((unsigned char*)arg1)[0];
+    local2.f5 = ((unsigned char*)arg1)[1];
+    local2.f8 = &local0;
+    fn_801A7A68((void*)BattleAnimState, &local2, &local1);
+    fn_801A6F34((void*)BattleAnimState, ((unsigned char*)BMapMenuState)[8] == 0x15 ? 0x15 : 0xf);
+    ((void (*)(void*, void*))fn_800F5B14)(arg0, arg1);
+    DestroyItemFlags(&local0, -1);
+    return 1;
 }
 
-asm void fn_800F75F8(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    lis r5, lbl_8032BB58@ha
-    li r6, 0x7
-    stw r0, 0x44(r1)
-    addi r5, r5, lbl_8032BB58@l
-    stw r31, 0x3c(r1)
-    mr r31, r4
-    stw r30, 0x38(r1)
-    mr r30, r3
-    mr r3, r5
-    stw r29, 0x34(r1)
-    lbz r4, 0x0(r4)
-    lbz r0, 0x1(r31)
-    extsb r4, r4
-    extsb r5, r0
-    bl fn_8010FF24
-    lis r4, lbl_80272F14@ha
-    mr r29, r3
-    addi r6, r4, lbl_80272F14@l
-    lwz r5, 0x0(r6)
-    lwz r4, 0x4(r6)
-    lwz r3, 0x8(r6)
-    lwz r0, 0xc(r6)
-    stw r5, 0x8(r1)
-    stw r4, 0xc(r1)
-    stw r3, 0x10(r1)
-    stw r0, 0x14(r1)
-    lwz r3, 0x4(r31)
-    stw r3, 0x8(r1)
-    lbz r0, 0x19e(r3)
-    stb r0, 0xc(r1)
-    lbz r0, 0x19f(r3)
-    stb r0, 0xd(r1)
-    bl fn_80037E00
-    lis r4, lbl_80272F04@ha
-    stb r3, 0xe(r1)
-    addi r6, r4, lbl_80272F04@l
-    mr r3, r29
-    lwz r0, 0x0(r6)
-    lwz r5, 0x4(r6)
-    stw r0, 0x18(r1)
-    lwz r4, 0x8(r6)
-    lwz r0, 0xc(r6)
-    stw r5, 0x1c(r1)
-    stw r4, 0x20(r1)
-    stw r0, 0x24(r1)
-    stw r30, 0x18(r1)
-    lbz r0, 0x0(r31)
-    stb r0, 0x1c(r1)
-    lbz r0, 0x1(r31)
-    stb r0, 0x1d(r1)
-    bl fn_8010FA2C
-    lis r4, BattleAnimState@ha
-    stw r3, 0x20(r1)
-    addi r3, r4, BattleAnimState@l
-    addi r5, r1, 0x8
-    addi r4, r1, 0x18
-    bl fn_801A7A68
-    lis r3, BMapMenuState@ha
-    lis r5, BattleAnimState@ha
-    addi r3, r3, BMapMenuState@l
-    li r4, 0xf
-    lbz r0, 0x8(r3)
-    addi r3, r5, BattleAnimState@l
-    cmplwi r0, 0x15
-    bne LF7708
-    li r4, 0x15
-    LF7708:
-    clrlwi r4, r4, 24
-    bl fn_801A6F34
-    mr r3, r30
-    mr r4, r31
-    bl fn_800F60D4
-    lwz r0, 0x44(r1)
-    li r3, 0x1
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_800F75F8(void* arg0, void* arg1) {
+    S16 local2;
+    S16 local1;
+    void* res;
+    void* p;
+
+    res = fn_8010FF24(lbl_8032BB58, ((unsigned char*)arg1)[0], ((unsigned char*)arg1)[1], 7);
+    local1 = *(S16*)lbl_80272F14;
+    p = *(void**)((char*)arg1 + 4);
+    local1.f0 = p;
+    local1.f4 = ((unsigned char*)p)[0x19e];
+    local1.f5 = ((unsigned char*)p)[0x19f];
+    local1.f6 = fn_80037E00(p);
+    local2 = *(S16*)lbl_80272F04;
+    local2.f0 = arg0;
+    local2.f4 = ((unsigned char*)arg1)[0];
+    local2.f5 = ((unsigned char*)arg1)[1];
+    local2.f8 = fn_8010FA2C(res);
+    fn_801A7A68((void*)BattleAnimState, &local2, &local1);
+    fn_801A6F34((void*)BattleAnimState, ((unsigned char*)BMapMenuState)[8] == 0x15 ? 0x15 : 0xf);
+    ((void (*)(void*, void*))fn_800F60D4)(arg0, arg1);
+    return 1;
 }
 
 asm void fn_800F773C(...) {

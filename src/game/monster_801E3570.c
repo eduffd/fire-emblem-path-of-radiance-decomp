@@ -1,32 +1,43 @@
+typedef struct S14 {
+    void* f0;
+    void* f4;
+    int f8;
+    unsigned char xC;
+    void* f10;
+} S14;
+
+extern void fn_801E3654(void);
+extern void fn_801E379C(void* arg0);
+
 
 extern void OSGetTime(...);
 extern void OSTicksToCalendarTime(...);
 extern void __div2i(...);
 extern void fn_800056CC(...);
 extern void ResolveMessageText(...);
-extern void fn_80016628(...);
+extern void fn_80016628(void* arg0);
 extern void fn_80016A3C(...);
-extern void fn_80025C5C(...);
+extern void fn_80025C5C(void* arg0, void* arg1);
 extern void fn_80025DCC(...);
-extern void fn_80048A90(...);
+extern void fn_80048A90(void* arg0);
 extern void fn_80048C5C(...);
-extern void fn_800C2930(...);
+extern void fn_800C2930(void* arg0, void* arg1);
 extern void fn_800C2980(...);
-extern void fn_800C3364(...);
+extern void fn_800C3364(void* arg0, void* arg1);
 extern void fn_800C33C0(...);
-extern void HeapFree(...);
+extern void HeapFree(void* arg0);
 extern void HeapAllocWrapper(...);
 extern void fn_800EC0A4(...);
 extern void fn_800EC1F8(...);
 extern void HasSkill(...);
 extern void fn_80105D4C(char *, int);
-extern void fn_8010FB7C(...);
+extern void fn_8010FB7C(void* arg0, void* arg1);
 extern void fn_8010FBA8(...);
-extern void fn_8014C1B8(...);
+extern void fn_8014C1B8(void* arg0, void* arg1);
 extern void fn_8014C39C(...);
 extern void fn_8017A38C(...);
-extern void fn_8017A6C4(...);
-extern void fn_8017A7D4(...);
+extern int fn_8017A6C4(void* arg0, unsigned char* arg1);
+extern void fn_8017A7D4(void* arg0, void* arg1);
 extern void memcpy(...);
 extern void snprintf(...);
 extern void strlen(...);
@@ -84,177 +95,55 @@ asm void fn_801E3620(...) {
     blr
 }
 
-asm void fn_801E3654(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    addi r3, r1, 0x8
-    bl fn_8017A7D4
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x14f
-    bl fn_8017A6C4
-    lis r3, BMapState@ha
-    addi r4, r1, 0x8
-    addi r3, r3, BMapState@l
-    bl fn_8014C1B8
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x154
-    bl fn_8017A6C4
-    addi r3, r1, 0x8
-    bl fn_80048A90
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x159
-    bl fn_8017A6C4
-    addi r3, r1, 0x8
-    bl fn_80016628
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x15e
-    bl fn_8017A6C4
-    lis r3, lbl_803200AC@ha
-    addi r4, r1, 0x8
-    addi r3, r3, lbl_803200AC@l
-    bl fn_800C3364
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x163
-    bl fn_8017A6C4
-    lis r3, lbl_803206EC@ha
-    addi r4, r1, 0x8
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2930
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x168
-    bl fn_8017A6C4
-    lis r3, lbl_8032BB58@ha
-    addi r4, r1, 0x8
-    addi r3, r3, lbl_8032BB58@l
-    bl fn_8010FB7C
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x1c2
-    bl fn_8017A6C4
-    lis r3, BMapMenuState@ha
-    addi r4, r1, 0x8
-    addi r3, r3, BMapMenuState@l
-    bl fn_80025C5C
-    lis r3, lbl_802842B8@ha
-    lbz r0, 0x14(r1)
-    addi r4, r3, lbl_802842B8@l
-    lis r3, lbl_802842A4@ha
-    stw r4, 0x18(r1)
-    addi r3, r3, lbl_802842A4@l
-    cmplwi r0, 0x0
-    stw r3, 0x18(r1)
-    beq LE378c
-    lwz r3, 0x8(r1)
-    bl HeapFree
-    li r0, 0x0
-    stw r0, 0x8(r1)
-    stb r0, 0x14(r1)
-    LE378c:
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801E3654(void) {
+    S14 local;
+    ((void (*)(void*))fn_8017A7D4)(&local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x14f);
+    fn_8014C1B8(BMapState, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x154);
+    fn_80048A90(&local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x159);
+    fn_80016628(&local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x15e);
+    fn_800C3364(lbl_803200AC, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x163);
+    fn_800C2930(lbl_803206EC, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x168);
+    fn_8010FB7C(lbl_8032BB58, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x1c2);
+    fn_80025C5C(BMapMenuState, &local);
+    local.f10 = &lbl_802842B8;
+    local.f10 = &lbl_802842A4;
+    if (local.xC != 0) {
+        HeapFree(local.f0);
+        local.f0 = 0;
+        local.xC = 0;
+    }
 }
 
-asm void fn_801E379C(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    mr r31, r3
-    addi r3, r1, 0x8
-    addi r4, r31, 0xb8
-    bl fn_8017A7D4
-    lis r3, BMapState@ha
-    lbz r0, 0x61(r31)
-    addi r5, r3, BMapState@l
-    lis r3, lbl_8027E980@ha
-    addi r4, r3, lbl_8027E980@l
-    stb r0, 0x51c(r5)
-    addi r3, r1, 0x8
-    addi r4, r4, 0x14f
-    bl fn_8017A6C4
-    lis r3, BMapState@ha
-    addi r4, r1, 0x8
-    addi r3, r3, BMapState@l
-    bl fn_8014C1B8
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x154
-    bl fn_8017A6C4
-    addi r3, r1, 0x8
-    bl fn_80048A90
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x159
-    bl fn_8017A6C4
-    addi r3, r1, 0x8
-    bl fn_80016628
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x15e
-    bl fn_8017A6C4
-    lis r3, lbl_803200AC@ha
-    addi r4, r1, 0x8
-    addi r3, r3, lbl_803200AC@l
-    bl fn_800C3364
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x163
-    bl fn_8017A6C4
-    lis r3, lbl_803206EC@ha
-    addi r4, r1, 0x8
-    addi r3, r3, lbl_803206EC@l
-    bl fn_800C2930
-    lis r4, lbl_8027E980@ha
-    addi r3, r1, 0x8
-    addi r4, r4, lbl_8027E980@l
-    addi r4, r4, 0x168
-    bl fn_8017A6C4
-    lis r3, lbl_8032BB58@ha
-    addi r4, r1, 0x8
-    addi r3, r3, lbl_8032BB58@l
-    bl fn_8010FB7C
-    lis r3, lbl_802842B8@ha
-    lbz r0, 0x14(r1)
-    addi r4, r3, lbl_802842B8@l
-    lis r3, lbl_802842A4@ha
-    stw r4, 0x18(r1)
-    addi r3, r3, lbl_802842A4@l
-    cmplwi r0, 0x0
-    stw r3, 0x18(r1)
-    beq LE38cc
-    lwz r3, 0x8(r1)
-    bl HeapFree
-    li r0, 0x0
-    stw r0, 0x8(r1)
-    stb r0, 0x14(r1)
-    LE38cc:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_801E379C(void* arg0) {
+    S14 local;
+    fn_8017A7D4(&local, (char*)arg0 + 0xb8);
+    BMapState[0x51c] = ((unsigned char*)arg0)[0x61];
+    fn_8017A6C4(&local, lbl_8027E980 + 0x14f);
+    fn_8014C1B8(BMapState, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x154);
+    fn_80048A90(&local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x159);
+    fn_80016628(&local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x15e);
+    fn_800C3364(lbl_803200AC, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x163);
+    fn_800C2930(lbl_803206EC, &local);
+    fn_8017A6C4(&local, lbl_8027E980 + 0x168);
+    fn_8010FB7C(lbl_8032BB58, &local);
+    local.f10 = &lbl_802842B8;
+    local.f10 = &lbl_802842A4;
+    if (local.xC != 0) {
+        HeapFree(local.f0);
+        local.f0 = 0;
+        local.xC = 0;
+    }
 }
 
 asm void fn_801E38E0(...) {

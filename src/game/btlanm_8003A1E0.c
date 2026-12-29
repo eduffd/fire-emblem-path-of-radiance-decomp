@@ -1610,95 +1610,70 @@ void fn_8003B6C4(void *arg0, void *arg1) {
     fn_800173B4((char *)arg0 + 0x236, arg0);
 }
 
-asm void fn_8003B6F0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, 0x0
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    stw r0, 0x180(r3)
-    addi r3, r28, 0x1a4
-    stw r0, 0x184(r28)
-    stw r0, 0x188(r28)
-    stw r0, 0x18c(r28)
-    stw r0, 0x190(r28)
-    stw r0, 0x194(r28)
-    stb r0, 0x19a(r28)
-    stb r0, 0x19b(r28)
-    stb r0, 0x19c(r28)
-    stb r0, 0x19d(r28)
-    stb r0, 0x19e(r28)
-    stb r0, 0x19f(r28)
-    stw r0, 0x1a0(r28)
-    bl fn_80104410
-    li r0, 0x0
-    mr r31, r28
-    stb r0, 0x1a8(r28)
-    li r30, 0x0
-    stb r0, 0x1b2(r28)
-    stb r0, 0x1b1(r28)
-    stb r0, 0x1b0(r28)
-    stb r0, 0x1af(r28)
-    stb r0, 0x1ae(r28)
-    stb r0, 0x1ad(r28)
-    stb r0, 0x1ac(r28)
-    stb r0, 0x1ab(r28)
-    stb r0, 0x1bb(r28)
-    stb r0, 0x1ba(r28)
-    stb r0, 0x1b9(r28)
-    stb r0, 0x1b8(r28)
-    stb r0, 0x1b7(r28)
-    stb r0, 0x1b6(r28)
-    stb r0, 0x1b5(r28)
-    stb r0, 0x1b4(r28)
-    stw r0, 0x1c8(r28)
-    stw r0, 0x1c4(r28)
-    stw r0, 0x1c0(r28)
-    stw r0, 0x1bc(r28)
-    L3b7b4:
-    addi r3, r31, 0x1cc
-    bl fn_8001D580
-    addi r3, r31, 0x1ec
-    bl fn_8001D580
-    addi r30, r30, 0x1
-    addi r31, r31, 0x8
-    cmpwi r30, 0x4
-    blt L3b7b4
-    li r0, 0x0
-    cmpwi r29, 0x0
-    stb r0, 0x20c(r28)
-    stb r0, 0x20d(r28)
-    stb r0, 0x20e(r28)
-    stb r0, 0x20f(r28)
-    stb r0, 0x210(r28)
-    stb r0, 0x211(r28)
-    stb r0, 0x212(r28)
-    stb r0, 0x213(r28)
-    sth r0, 0x228(r28)
-    sth r0, 0x22a(r28)
-    sth r0, 0x22c(r28)
-    sth r0, 0x22e(r28)
-    sth r0, 0x230(r28)
-    sth r0, 0x232(r28)
-    stb r0, 0x234(r28)
-    stb r0, 0x235(r28)
-    blt L3b824
-    stb r29, 0x198(r28)
-    L3b824:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8003B6F0(void *arg0, int arg1) {
+    char *p;
+    int i;
+
+    *(int *)((char *)arg0 + 0x180) = 0;
+    *(int *)((char *)arg0 + 0x184) = 0;
+    *(int *)((char *)arg0 + 0x188) = 0;
+    *(int *)((char *)arg0 + 0x18c) = 0;
+    *(int *)((char *)arg0 + 0x190) = 0;
+    *(int *)((char *)arg0 + 0x194) = 0;
+    *(unsigned char *)((char *)arg0 + 0x19a) = 0;
+    *(unsigned char *)((char *)arg0 + 0x19b) = 0;
+    *(unsigned char *)((char *)arg0 + 0x19c) = 0;
+    *(unsigned char *)((char *)arg0 + 0x19d) = 0;
+    *(unsigned char *)((char *)arg0 + 0x19e) = 0;
+    *(unsigned char *)((char *)arg0 + 0x19f) = 0;
+    *(int *)((char *)arg0 + 0x1a0) = 0;
+    ((void (*)(void *))fn_80104410)((char *)arg0 + 0x1a4);
+    *(unsigned char *)((char *)arg0 + 0x1a8) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b2) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b1) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b0) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1af) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1ae) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1ad) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1ac) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1ab) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1bb) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1ba) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b9) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b8) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b7) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b6) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b5) = 0;
+    *(unsigned char *)((char *)arg0 + 0x1b4) = 0;
+    *(int *)((char *)arg0 + 0x1c8) = 0;
+    *(int *)((char *)arg0 + 0x1c4) = 0;
+    *(int *)((char *)arg0 + 0x1c0) = 0;
+    *(int *)((char *)arg0 + 0x1bc) = 0;
+    p = (char *)arg0;
+    for (i = 0; i < 4; i++) {
+        fn_8001D580(p + 0x1cc);
+        fn_8001D580(p + 0x1ec);
+        p += 8;
+    }
+    *(unsigned char *)((char *)arg0 + 0x20c) = 0;
+    *(unsigned char *)((char *)arg0 + 0x20d) = 0;
+    *(unsigned char *)((char *)arg0 + 0x20e) = 0;
+    *(unsigned char *)((char *)arg0 + 0x20f) = 0;
+    *(unsigned char *)((char *)arg0 + 0x210) = 0;
+    *(unsigned char *)((char *)arg0 + 0x211) = 0;
+    *(unsigned char *)((char *)arg0 + 0x212) = 0;
+    *(unsigned char *)((char *)arg0 + 0x213) = 0;
+    *(short *)((char *)arg0 + 0x228) = 0;
+    *(short *)((char *)arg0 + 0x22a) = 0;
+    *(short *)((char *)arg0 + 0x22c) = 0;
+    *(short *)((char *)arg0 + 0x22e) = 0;
+    *(short *)((char *)arg0 + 0x230) = 0;
+    *(short *)((char *)arg0 + 0x232) = 0;
+    *(unsigned char *)((char *)arg0 + 0x234) = 0;
+    *(unsigned char *)((char *)arg0 + 0x235) = 0;
+    if (arg1 >= 0) {
+        *(unsigned char *)((char *)arg0 + 0x198) = arg1;
+    }
 }
 
 asm void fn_8003B844(...) {

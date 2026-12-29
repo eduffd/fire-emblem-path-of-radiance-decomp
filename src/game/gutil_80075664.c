@@ -3,14 +3,14 @@ extern void Prim2DSetAlphaScale(...);
 extern void Prim2DAddStateDepth(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ProcClearCallback(...);
-extern void CreateProcChild(...);
+extern void ProcClearCallback(void *);
+extern void CreateProcChild(void *, void *);
 extern void ResolveMessageText(...);
 extern void GetScaledFontHeight(...);
 extern void *GetItemFlags(void *);
 extern void fn_80023EE0(...);
-extern void fn_80023FF4(...);
-extern void fn_800241C8(...);
+extern void fn_80023FF4(void *);
+extern void *fn_800241C8(void *);
 extern void *BuildMenuItems(void *, void *, int);
 extern void *fn_800285C0(void *);
 extern void fn_8002C194(void *, int);
@@ -26,10 +26,10 @@ extern void fn_80091CD8(void *);
 extern int fn_80091EF0(void *, void *);
 extern int fn_80091F70(void *, void *);
 extern void fn_8009204C(...);
-extern void fn_80093088(...);
+extern unsigned char fn_80093088(void *);
 extern int fn_80093218(void *, void *);
 extern void fn_800939FC(...);
-extern void fn_800949A4(...);
+extern void fn_800949A4(void *, unsigned char);
 extern void fn_80094CDC(...);
 extern void fn_8010FF24(...);
 extern void StartSoundEffect(...);
@@ -57,85 +57,33 @@ extern float lbl_803693B0;
 extern float lbl_803693B4;
 extern float lbl_803693B8;
 
-asm void fn_80075664(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BMapMenuState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BMapMenuState@l
-    stw r31, 0xc(r1)
-    li r31, 0x0
-    stw r30, 0x8(r1)
-    mr r30, r4
-    bl fn_800285C0
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x1
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L756d4
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    lwz r0, 0x1a0(r3)
-    rlwinm. r0, r0, 0, 8, 8
-    beq L756d4
-    li r31, 0x1
-    L756d4:
-    lis r3, BMapMenuState@ha
-    addi r4, r3, BMapMenuState@l
-    lwz r3, 0x0(r4)
-    lbz r4, 0xa(r4)
-    bl fn_800949A4
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_80093088
-    clrlwi. r0, r3, 24
-    beq L7573c
-    clrlwi. r0, r31, 24
-    lis r3, BMapMenuState@ha
-    li r0, 0x0
-    addi r3, r3, BMapMenuState@l
-    stb r0, 0x8(r3)
-    beq L75734
-    mr r3, r30
-    bl fn_800241C8
-    lis r4, lbl_802872B0@ha
-    addi r0, r4, lbl_802872B0@l
-    lwz r4, 0x18(r3)
-    mr r3, r0
-    bl CreateProcChild
-    L75734:
-    li r3, 0x6
-    b L7576c
-    L7573c:
-    lwz r3, 0x18(r30)
-    lwz r3, 0x18(r3)
-    bl fn_80023FF4
-    lwz r3, 0x18(r30)
-    bl ProcClearCallback
-    clrlwi. r0, r31, 24
-    beq L75768
-    lis r3, lbl_802872B0@ha
-    lwz r4, 0x18(r30)
-    addi r3, r3, lbl_802872B0@l
-    bl CreateProcChild
-    L75768:
-    li r3, 0x5
-    L7576c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80075664(void *arg0, void *arg1) {
+    void *slot;
+    void *p;
+    unsigned char flag = 0;
+
+    slot = fn_800285C0(BMapMenuState);
+    if ((*(unsigned long long *)GetItemFlags(slot) & 0x100000000ULL) != 0) {
+        if ((*(unsigned int *)((char *)*(void **)BMapMenuState + 0x1a0) & 0x800000) != 0) {
+            flag = 1;
+        }
+    }
+    fn_800949A4(*(void **)BMapMenuState, BMapMenuState[0xa]);
+    if ((unsigned char)fn_80093088(*(void **)BMapMenuState) != 0) {
+        BMapMenuState[8] = 0;
+        if (flag != 0) {
+            p = fn_800241C8(arg1);
+            CreateProcChild(lbl_802872B0, *(void **)((char *)p + 0x18));
+        }
+        return 6;
+    }
+    p = *(void **)((char *)arg1 + 0x18);
+    fn_80023FF4(*(void **)((char *)p + 0x18));
+    ProcClearCallback(*(void **)((char *)arg1 + 0x18));
+    if (flag != 0) {
+        CreateProcChild(lbl_802872B0, *(void **)((char *)arg1 + 0x18));
+    }
+    return 5;
 }
 
 asm void fn_80075784(...) {

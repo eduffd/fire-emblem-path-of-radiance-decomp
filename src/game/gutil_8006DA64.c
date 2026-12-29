@@ -4,8 +4,8 @@ extern void DVDInit(...);
 extern void GXAbortFrame(...);
 extern void GXAdjustForOverscan(...);
 extern void GXClearGPMetric(...);
-extern void GXCopyDisp(...);
-extern void GXDrawDone(...);
+extern void GXCopyDisp(void *, int);
+extern void GXDrawDone(void);
 extern void GXGetCPUFifo(...);
 extern void GXGetFifoBase(...);
 extern void GXGetFifoSize(...);
@@ -23,7 +23,7 @@ extern void GXInvalidateVtxCache(...);
 extern void GXReadDrawSync(...);
 extern void GXReadXfRasMetric(...);
 extern void GXSetCPUFifo(...);
-extern void GXSetColorUpdate(...);
+extern void GXSetColorUpdate(int);
 extern void GXSetCopyFilter(...);
 extern void GXSetDispCopyDst(...);
 extern void GXSetDispCopyGamma(...);
@@ -36,7 +36,7 @@ extern void GXSetPixelFmt(...);
 extern void GXSetScissor(...);
 extern void GXSetViewport(...);
 extern void GXSetViewportJitter(...);
-extern void GXSetZMode(...);
+extern void GXSetZMode(int, int, int);
 extern void OSGetArenaHi(...);
 extern void OSGetArenaLo(...);
 extern void OSInit(...);
@@ -44,20 +44,20 @@ extern void OSPanic(...);
 extern void OSReport(...);
 extern void OSSetArenaLo(...);
 extern void VIConfigure(...);
-extern void VIFlush(...);
+extern void VIFlush(void);
 extern void VIGetNextField(...);
-extern void VIGetRetraceCount(...);
+extern unsigned int VIGetRetraceCount(void);
 extern void VIGetTvFormat(...);
 extern void VIInit(...);
-extern void VISetBlack(...);
-extern void VISetNextFrameBuffer(...);
+extern void VISetBlack(int);
+extern void VISetNextFrameBuffer(void *);
 extern void VISetPreRetraceCallback(void (*)(unsigned int));
-extern void VIWaitForRetrace(...);
+extern void VIWaitForRetrace(void);
 extern void fn_8005B010(...);
 extern void fn_8006DDDC(...);
 extern void fn_8006DFD8(...);
 extern void fn_8006E478(...);
-extern void GXMetricSampleFrame(...);
+extern void GXMetricSampleFrame(void);
 extern void HeapFree(...);
 extern void HeapAllocWrapper(...);
 extern void fn_800C50FC(...);
@@ -903,73 +903,37 @@ int fn_8006E658(void) {
     return lbl_80367324;
 }
 
-asm void fn_8006E660(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    lwz r0, lbl_8036732C(r0)
-    cmpwi r0, 0x0
-    beq L6e680
-    bl fn_8006DFD8
-    b L6e738
-    L6e680:
-    li r3, 0x1
-    li r4, 0x3
-    li r5, 0x1
-    bl GXSetZMode
-    li r3, 0x1
-    bl GXSetColorUpdate
-    lwz r3, lbl_80367318(r0)
-    li r4, 0x1
-    bl GXCopyDisp
-    bl GXDrawDone
-    bl GXMetricSampleFrame
-    bl VIGetRetraceCount
-    lwz r0, lbl_803682A0(r0)
-    cmplw r0, r3
-    beq L6e6d0
-    lwz r3, lbl_803682A4(r0)
-    rlwinm. r0, r3, 0, 28, 28
-    bne L6e6d0
-    ori r0, r3, 0x4
-    stw r0, lbl_803682A4(r0)
-    L6e6d0:
-    lwz r3, lbl_80367318(r0)
-    bl VISetNextFrameBuffer
-    lbz r0, lbl_80366DE0(r0)
-    cmplwi r0, 0x0
-    beq L6e6f4
-    li r3, 0x0
-    bl VISetBlack
-    li r0, 0x0
-    stb r0, lbl_80366DE0(r0)
-    L6e6f4:
-    bl VIFlush
-    lwz r3, lbl_803682A4(r0)
-    clrlwi. r0, r3, 31
-    beq L6e71c
-    rlwinm. r0, r3, 0, 29, 29
-    bne L6e710
-    bl VIWaitForRetrace
-    L6e710:
-    lwz r0, lbl_803682A4(r0)
-    rlwinm r0, r0, 0, 30, 28
-    stw r0, lbl_803682A4(r0)
-    L6e71c:
-    bl VIWaitForRetrace
-    lwz r0, lbl_80367318(r0)
-    lwz r3, lbl_80367310(r0)
-    cmplw r0, r3
-    bne L6e734
-    lwz r3, lbl_80367314(r0)
-    L6e734:
-    stw r3, lbl_80367318(r0)
-    L6e738:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8006E660(void) {
+    if (lbl_8036732C != 0) {
+        ((void (*)(void))fn_8006DFD8)();
+    } else {
+        GXSetZMode(1, 3, 1);
+        GXSetColorUpdate(1);
+        GXCopyDisp((void *)lbl_80367318, 1);
+        GXDrawDone();
+        GXMetricSampleFrame();
+        if ((unsigned int)lbl_803682A0 != VIGetRetraceCount()) {
+            if ((lbl_803682A4 & 8) == 0) {
+                lbl_803682A4 |= 4;
+            }
+        }
+        VISetNextFrameBuffer((void *)lbl_80367318);
+        if ((unsigned char)lbl_80366DE0 != 0) {
+            VISetBlack(0);
+            lbl_80366DE0 = 0;
+        }
+        VIFlush();
+        if ((lbl_803682A4 & 1) != 0) {
+            if ((lbl_803682A4 & 4) == 0) {
+                VIWaitForRetrace();
+            }
+            lbl_803682A4 &= ~4;
+        }
+        VIWaitForRetrace();
+        lbl_80367318 = (int)(*(void **)&lbl_80367318 == *(void **)&lbl_80367310
+                           ? *(void **)&lbl_80367314
+                           : *(void **)&lbl_80367310);
+    }
 }
 
 asm void fn_8006E748(...) {
