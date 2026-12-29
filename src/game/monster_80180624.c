@@ -14,8 +14,8 @@ extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
 extern void fn_80016B7C(...);
 extern void fn_80036A24(...);
-extern void fn_80036B20(...);
-extern void fn_80036DE0(...);
+extern int fn_80036B20(void *, int);
+extern signed char fn_80036DE0(void *, void *);
 extern void fn_80036E48(...);
 extern void fn_80036F5C(...);
 extern void fn_80036FC4(...);
@@ -1534,56 +1534,35 @@ asm void fn_80181840(...) {
     blr
 }
 
-asm void fn_80181B9C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmplwi r4, 0x0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    bne L81bbc
-    li r3, 0x0
-    b L81c2c
-    L81bbc:
-    lwz r5, 0x190(r4)
-    li r6, 0x0
-    lbz r0, 0x8(r5)
-    cmpwi r0, 0x5
-    beq L81be0
-    bge L81c28
-    cmpwi r0, 0x0
-    beq L81be0
-    b L81c28
-    L81be0:
-    lwz r5, 0x188(r4)
-    lwz r31, 0x48(r3)
-    lwz r0, 0x50(r5)
-    cmplwi r0, 0x0
-    bne L81bfc
-    li r3, 0x0
-    b L81c24
-    L81bfc:
-    mr r3, r31
-    bl fn_80036DE0
-    mr r4, r3
-    extsb. r0, r4
-    bge L81c18
-    li r3, 0x0
-    b L81c24
-    L81c18:
-    mr r3, r31
-    extsb r4, r4
-    bl fn_80036B20
-    L81c24:
-    mr r6, r3
-    L81c28:
-    mr r3, r6
-    L81c2c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80181B9C(void *arg0, void *arg1) {
+    int result;
+    int tmp;
+
+    if (arg1 == 0) {
+        return 0;
+    }
+    result = 0;
+    switch (*(unsigned char *)((char *)*(void **)((char *)arg1 + 0x190) + 8)) {
+    case 0:
+    case 5:
+        {
+            void *p = *(void **)((char *)arg1 + 0x188);
+            void *q = *(void **)((char *)arg0 + 0x48);
+            if (*(unsigned int *)((char *)p + 0x50) == 0) {
+                tmp = 0;
+            } else {
+                signed char v = fn_80036DE0(q, arg1);
+                if (v < 0) {
+                    tmp = 0;
+                } else {
+                    tmp = fn_80036B20(q, v);
+                }
+            }
+            result = tmp;
+        }
+        break;
+    }
+    return result;
 }
 
 asm void fn_80181C40(...) {

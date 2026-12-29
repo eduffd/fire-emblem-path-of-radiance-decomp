@@ -8303,63 +8303,17 @@ void fn_80091858(void) {
     DestroyProcInstances(lbl_80289A38);
 }
 
-asm void fn_800918B0(...) {
-    nofralloc
-    lwz r3, lbl_803674F8(r0)
-    cmpwi r3, 0x0
-    beqlr
-    subic. r7, r3, 0x1
-    lis r3, lbl_803120A0@ha
-    addi r0, r3, lbl_803120A0@l
-    li r6, 0x14
-    slwi r4, r7, 2
-    addi r3, r7, 0x1
-    add r5, r0, r4
-    blt L91970
-    srwi. r0, r3, 3
-    mtctr r0
-    beq L91958
-    L918E8:
-    lwz r4, 0x0(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0x4(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0x8(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0xc(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0x10(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0x14(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0x18(r5)
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    lwz r4, -0x1c(r5)
-    subi r5, r5, 0x20
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    bdnz L918E8
-    andi. r3, r3, 0x7
-    beq L91970
-    L91958:
-    mtctr r3
-    L9195C:
-    lwz r4, 0x0(r5)
-    subi r5, r5, 0x4
-    sth r6, 0x28(r4)
-    addi r6, r6, 0x4
-    bdnz L9195C
-    L91970:
-    li r0, 0x0
-    stw r0, lbl_803674F8(r0)
-    blr
+void fn_800918B0(void) {
+    unsigned short val;
+    int i;
+    if (lbl_803674F8 == 0)
+        return;
+    val = 0x14;
+    for (i = lbl_803674F8 - 1; i >= 0; i--) {
+        *(unsigned short *)((char *)((void **)lbl_803120A0)[i] + 0x28) = val;
+        val += 4;
+    }
+    lbl_803674F8 = 0;
 }
 
 void fn_8009197C(void) {
