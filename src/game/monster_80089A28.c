@@ -35,7 +35,7 @@ extern void __cvt_fp2unsigned(...);
 extern void __div2i(...);
 extern void __mod2i(...);
 extern void cos(...);
-extern void fn_800061F4(...);
+extern int fn_800061F4(void);
 extern void GetFrameCounter(...);
 extern void EvaluateEaseCurve(...);
 extern void Prim2DSetText(...);
@@ -79,8 +79,8 @@ extern void MeasureTextWidth(...);
 extern void fn_80017570(...);
 extern void fn_8001BC18(...);
 extern void fn_8001C0C8(...);
-extern void fn_8001C914(...);
-extern void fn_8001C9BC(...);
+extern int fn_8001C914(void *, void *);
+extern void *fn_8001C9BC(void *);
 extern void GetItemFlags(...);
 extern void fn_8001CBA0(void *);
 extern void fn_8001CCE4(...);
@@ -88,8 +88,8 @@ extern void fn_8001CFA8(...);
 extern void fn_8001D070(...);
 extern void fn_8001D2A4(...);
 extern void fn_8001D2C8(...);
-extern void fn_8001EDB8(...);
-extern void GetItemSlot(...);
+extern void fn_8001EDB8(unsigned char *, unsigned int);
+extern void *GetItemSlot(void *, int);
 extern void GetItemSlotByIndex(...);
 extern void fn_80037C20(...);
 extern void fn_800386B0(...);
@@ -143,7 +143,7 @@ extern void fn_800C45B8(...);
 extern void HeapAllocWrapper(...);
 extern void fn_8010418C(...);
 extern void fn_8010424C(...);
-extern void HasSkill(...);
+extern int HasSkill(void *, int);
 extern void GetPaletteColor(...);
 extern void fn_801B79A0(void *, int, int, int);
 extern void BuildTranslationMatrix(...);
@@ -8608,84 +8608,36 @@ asm void fn_80091D74(...) {
     blr
 }
 
-asm void fn_80091DE0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    li r0, 0x5
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    lwz r6, 0x3c(r4)
-    li r4, 0x0
-    lwz r5, 0x38(r30)
-    and r3, r6, r0
-    and r0, r5, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L91E60
-    li r31, 0x3
-    L91E2C:
-    mr r3, r29
-    mr r4, r31
-    bl GetItemSlot
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    beq L91E54
-    cmplw r0, r30
-    bne L91E54
-    extsb r3, r31
-    b L91ED4
-    L91E54:
-    subic. r31, r31, 0x1
-    bge L91E2C
-    b L91ED0
-    L91E60:
-    lwz r0, 0x204(r29)
-    cmplwi r0, 0x0
-    beq L91E7C
-    cmplw r0, r30
-    bne L91E7C
-    li r3, 0x7
-    b L91ED4
-    L91E7C:
-    lwz r0, 0x1fc(r29)
-    cmplwi r0, 0x0
-    beq L91E98
-    cmplw r0, r30
-    bne L91E98
-    li r3, 0x6
-    b L91ED4
-    L91E98:
-    lwz r0, 0x1f4(r29)
-    cmplwi r0, 0x0
-    beq L91EB4
-    cmplw r0, r30
-    bne L91EB4
-    li r3, 0x5
-    b L91ED4
-    L91EB4:
-    lwz r0, 0x1ec(r29)
-    cmplwi r0, 0x0
-    beq L91ED0
-    cmplw r0, r30
-    bne L91ED0
-    li r3, 0x4
-    b L91ED4
-    L91ED0:
-    li r3, -0x1
-    L91ED4:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80091DE0(void *arg0, void *arg1) {
+    int i;
+    unsigned int *p;
+
+    if ((*(unsigned long long *)((char *)arg1 + 0x38) & 5) != 0) {
+        for (i = 3; i >= 0; i--) {
+            p = GetItemSlot(arg0, i);
+            if (*p != 0 && *p == (unsigned int)arg1) {
+                return (signed char)i;
+            }
+        }
+    } else {
+        p = (unsigned int *)((char *)arg0 + 0x204);
+        if (*p != 0 && *p == (unsigned int)arg1) {
+            return 7;
+        }
+        p = (unsigned int *)((char *)arg0 + 0x1fc);
+        if (*p != 0 && *p == (unsigned int)arg1) {
+            return 6;
+        }
+        p = (unsigned int *)((char *)arg0 + 0x1f4);
+        if (*p != 0 && *p == (unsigned int)arg1) {
+            return 5;
+        }
+        p = (unsigned int *)((char *)arg0 + 0x1ec);
+        if (*p != 0 && *p == (unsigned int)arg1) {
+            return 4;
+        }
+    }
+    return -1;
 }
 
 asm void fn_80091EF0(...) {
@@ -8727,73 +8679,37 @@ asm void fn_80091EF0(...) {
     blr
 }
 
-asm void fn_80091F70(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl fn_800061F4
-    cmpwi r3, 0x10
-    bne L91FE8
-    mr r3, r31
-    bl fn_8001C9BC
-    cmplwi r3, 0x0
-    bne L91FB0
-    li r0, 0x0
-    b L91FC8
-    L91FB0:
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L91FC4
-    li r0, 0x0
-    b L91FC8
-    L91FC4:
-    lbz r0, 0x4(r3)
-    L91FC8:
-    clrlwi. r0, r0, 24
-    bne L91FD8
-    li r3, 0x0
-    b L92034
-    L91FD8:
-    mr r3, r30
-    mr r4, r31
-    bl fn_8001C914
-    b L92034
-    L91FE8:
-    mr r3, r31
-    bl fn_8001C9BC
-    cmplwi r3, 0x0
-    bne L92000
-    li r0, 0x0
-    b L92018
-    L92000:
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L92014
-    li r0, 0x0
-    b L92018
-    L92014:
-    lbz r0, 0x5(r3)
-    L92018:
-    clrlwi. r0, r0, 24
-    bne L92028
-    li r3, 0x0
-    b L92034
-    L92028:
-    mr r3, r30
-    mr r4, r31
-    bl fn_8001C914
-    L92034:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80091F70(void *arg0, void *arg1) {
+    void *p;
+    unsigned char v;
+
+    if (fn_800061F4() == 0x10) {
+        p = fn_8001C9BC(arg1);
+        if (p == 0) {
+            v = 0;
+        } else if (*(unsigned int *)p == 0) {
+            v = 0;
+        } else {
+            v = *(unsigned char *)((char *)p + 4);
+        }
+        if (v == 0) {
+            return 0;
+        }
+        return fn_8001C914(arg0, arg1);
+    } else {
+        p = fn_8001C9BC(arg1);
+        if (p == 0) {
+            v = 0;
+        } else if (*(unsigned int *)p == 0) {
+            v = 0;
+        } else {
+            v = *(unsigned char *)((char *)p + 5);
+        }
+        if (v == 0) {
+            return 0;
+        }
+        return fn_8001C914(arg0, arg1);
+    }
 }
 
 asm void fn_8009204C(...) {
@@ -8896,129 +8812,64 @@ asm void fn_8009204C(...) {
     blr
 }
 
-asm void fn_80092198(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    clrlwi r30, r4, 24
-    li r4, 0x5b
-    stw r29, 0x14(r1)
-    mr r29, r3
-    addi r3, r29, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L921D4
-    li r31, -0x2
-    b L9224C
-    L921D4:
-    addi r3, r29, 0x1bc
-    li r4, 0x50
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L92204
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lwz r0, 0x18(r3)
-    cmpwi r0, 0x32
-    blt L92204
-    li r31, -0x2
-    b L9224C
-    L92204:
-    li r31, 0x0
-    L92208:
-    lwz r4, 0x1ec(r29)
-    neg r0, r4
-    or r0, r0, r4
-    srwi. r0, r0, 31
-    beq L92248
-    addi r3, r1, 0x8
-    bl fn_8001EDB8
-    lbz r0, 0x8(r1)
-    and r0, r0, r30
-    clrlwi. r0, r0, 24
-    beq L92238
-    b L9224C
-    L92238:
-    addi r31, r31, 0x1
-    addi r29, r29, 0x8
-    cmpwi r31, 0x4
-    blt L92208
-    L92248:
-    li r31, -0x1
-    L9224C:
-    lwz r0, 0x24(r1)
-    mr r3, r31
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80092198(char *arg0, unsigned char arg1) {
+    unsigned char flags;
+    unsigned int v;
+    unsigned int exists;
+    int i;
+    unsigned char mask = (unsigned char)arg1;
+
+    if ((unsigned char)HasSkill(arg0 + 0x1bc, 0x5b) != 0) {
+        i = -2;
+        goto out;
+    }
+    if ((unsigned char)HasSkill(arg0 + 0x1bc, 0x50) != 0 &&
+        *(int *)((char *)BMapState + 0x18) >= 0x32) {
+        i = -2;
+        goto out;
+    }
+    for (i = 0; i < 4; i++, arg0 += 8) {
+        v = *(unsigned int *)(arg0 + 0x1ec);
+        exists = (-v | v) >> 31;
+        if (!exists) break;
+        fn_8001EDB8(&flags, v);
+        switch ((unsigned char)(flags & mask)) {
+        case 0:
+            break;
+        default:
+            goto out;
+        }
+    }
+    i = -1;
+out:
+    return i;
 }
 
-asm void fn_8009226C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r4
-    li r4, 0x5b
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L922A8
-    li r3, -0x2
-    b L92320
-    L922A8:
-    addi r3, r31, 0x1bc
-    li r4, 0x50
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L922D8
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lwz r0, 0x18(r3)
-    cmpwi r0, 0x32
-    blt L922D8
-    li r3, -0x2
-    b L92320
-    L922D8:
-    li r30, 0x0
-    L922DC:
-    lwz r4, 0x1ec(r31)
-    cmplwi r4, 0x0
-    beq L9231C
-    addi r3, r1, 0x8
-    bl fn_8001EDB8
-    lbz r3, 0x8(r1)
-    lbz r0, 0x0(r29)
-    and r0, r3, r0
-    clrlwi. r0, r0, 24
-    beq L9230C
-    mr r3, r30
-    b L92320
-    L9230C:
-    addi r30, r30, 0x1
-    addi r31, r31, 0x8
-    cmpwi r30, 0x4
-    blt L922DC
-    L9231C:
-    li r3, -0x1
-    L92320:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_8009226C(char *arg0, unsigned char *arg1) {
+    unsigned char *p;
+    unsigned char flags;
+    void *q;
+    int i;
+    p = (unsigned char *)arg0;
+
+    if ((unsigned char)HasSkill(p + 0x1bc, 0x5b) != 0) {
+        return -2;
+    }
+    if ((unsigned char)HasSkill(p + 0x1bc, 0x50) != 0 &&
+        *(int *)((char *)BMapState + 0x18) >= 0x32) {
+        return -2;
+    }
+    for (i = 0; i < 4; i++, p += 8) {
+        q = *(void **)(p + 0x1ec);
+        if (q == 0) {
+            break;
+        }
+        fn_8001EDB8(&flags, (unsigned int)q);
+        if ((unsigned char)(flags & *arg1) != 0) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 asm void fn_8009233C(...) {
@@ -9089,73 +8940,32 @@ void fn_80092414(void *p) {
     fn_8001CBA0((char *)p + 0x20c);
 }
 
-asm void fn_80092438(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r0, 0x20c(r3)
-    cmplwi r0, 0x0
-    bne L92474
-    addi r3, r31, 0x1bc
-    li r4, 0x24
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L92474
-    li r0, 0x1
-    stb r0, 0x20c(r31)
-    L92474:
-    lbz r0, 0x20d(r31)
-    cmplwi r0, 0x0
-    bne L9249C
-    addi r3, r31, 0x1bc
-    li r4, 0x25
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L9249C
-    li r0, 0x1
-    stb r0, 0x20d(r31)
-    L9249C:
-    lbz r0, 0x20e(r31)
-    cmplwi r0, 0x0
-    bne L924C4
-    addi r3, r31, 0x1bc
-    li r4, 0x26
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L924C4
-    li r0, 0x1
-    stb r0, 0x20e(r31)
-    L924C4:
-    lbz r0, 0x20f(r31)
-    cmplwi r0, 0x0
-    bne L924EC
-    addi r3, r31, 0x1bc
-    li r4, 0x27
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L924EC
-    li r0, 0x1
-    stb r0, 0x20f(r31)
-    L924EC:
-    lbz r0, 0x213(r31)
-    cmplwi r0, 0x0
-    bne L92514
-    addi r3, r31, 0x1bc
-    li r4, 0x28
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L92514
-    li r0, 0x1
-    stb r0, 0x213(r31)
-    L92514:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80092438(void *arg0) {
+    if (*(unsigned char *)((char *)arg0 + 0x20c) == 0) {
+        if ((unsigned char)HasSkill((char *)arg0 + 0x1bc, 0x24) != 0) {
+            *(unsigned char *)((char *)arg0 + 0x20c) = 1;
+        }
+    }
+    if (*(unsigned char *)((char *)arg0 + 0x20d) == 0) {
+        if ((unsigned char)HasSkill((char *)arg0 + 0x1bc, 0x25) != 0) {
+            *(unsigned char *)((char *)arg0 + 0x20d) = 1;
+        }
+    }
+    if (*(unsigned char *)((char *)arg0 + 0x20e) == 0) {
+        if ((unsigned char)HasSkill((char *)arg0 + 0x1bc, 0x26) != 0) {
+            *(unsigned char *)((char *)arg0 + 0x20e) = 1;
+        }
+    }
+    if (*(unsigned char *)((char *)arg0 + 0x20f) == 0) {
+        if ((unsigned char)HasSkill((char *)arg0 + 0x1bc, 0x27) != 0) {
+            *(unsigned char *)((char *)arg0 + 0x20f) = 1;
+        }
+    }
+    if (*(unsigned char *)((char *)arg0 + 0x213) == 0) {
+        if ((unsigned char)HasSkill((char *)arg0 + 0x1bc, 0x28) != 0) {
+            *(unsigned char *)((char *)arg0 + 0x213) = 1;
+        }
+    }
 }
 
 asm void fn_80092528(...) {

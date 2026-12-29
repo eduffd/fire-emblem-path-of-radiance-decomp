@@ -6,18 +6,18 @@ extern void DestroyItemFlags(...);
 extern void fn_8001C76C(...);
 extern void fn_8001C914(...);
 extern void fn_8001C9BC(...);
-extern void GetItemFlags(...);
+extern void *GetItemFlags(void *);
 extern void fn_8001D580(void* arg0);
 extern unsigned char fn_8001D684(void* arg0);
 extern void fn_8001D780(...);
 extern void* GetItemSlot(void* arg0, int arg1);
 extern void* GetItemSlotByIndex(void* arg0, int arg1);
-extern void fn_80037E00(...);
+extern int fn_80037E00(void *);
 extern void fn_80093708(...);
 extern void fn_800940B0(...);
 extern void fn_800947E0(void* arg0);
 extern void fn_80094ABC(...);
-extern void fn_80094C10(...);
+extern int fn_80094C10(void *, void *);
 extern void fn_8009542C(...);
 extern void HasSkill(...);
 
@@ -1849,65 +1849,21 @@ asm void fn_80094ABC(...) {
     blr
 }
 
-asm void fn_80094C10(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    beq L94c3c
-    lwz r0, 0x0(r31)
-    cmplwi r0, 0x0
-    bne L94c44
-    L94c3c:
-    li r3, 0x0
-    b L94cc4
-    L94c44:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x1
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    bne L94c7c
-    li r3, 0x0
-    b L94cc4
-    L94c7c:
-    mr r3, r30
-    bl fn_80037E00
-    extsb. r0, r3
-    blt L94c94
-    li r3, 0x0
-    b L94cc4
-    L94c94:
-    lwz r4, 0x0(r31)
-    mr r3, r30
-    bl fn_80093708
-    clrlwi. r0, r3, 24
-    bne L94cb0
-    li r3, 0x0
-    b L94cc4
-    L94cb0:
-    lbz r0, 0x5(r31)
-    li r3, 0x1
-    rlwimi r0, r3, 7, 24, 24
-    li r3, 0x1
-    stb r0, 0x5(r31)
-    L94cc4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80094C10(void *arg0, void *arg1) {
+    if (arg1 == 0 || *(unsigned int *)arg1 == 0) {
+        return 0;
+    }
+    if ((*(unsigned long long *)GetItemFlags(arg1) & 1) == 0) {
+        return 0;
+    }
+    if ((signed char)fn_80037E00(arg0) >= 0) {
+        return 0;
+    }
+    if (((unsigned char (*)(void *, void *))fn_80093708)(arg0, *(void **)arg1) == 0) {
+        return 0;
+    }
+    ((Slot946F0 *)arg1)->bit7 = 1;
+    return 1;
 }
 
 asm void fn_80094CDC(...) {

@@ -670,102 +670,47 @@ asm void fn_8001C9BC(...) {
     blr
 }
 
-asm void fn_8001CA2C(...) {
-    nofralloc
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne L1CA40
-    li r3, 0x0
-    blr
-    L1CA40:
-    lbz r0, lbl_80367220(r0)
-    li r4, 0x0
-    extsb. r0, r0
-    bne L1CA64
-    li r5, 0x0
-    li r0, 0x1
-    stw r5, lbl_8036722C(r0)
-    stw r5, lbl_80367228(r0)
-    stb r0, lbl_80367220(r0)
-    L1CA64:
-    lwz r6, 0x0(r3)
-    cmplwi r6, 0x0
-    beq L1CA78
-    addi r5, r6, 0x38
-    b L1CA7C
-    L1CA78:
-    la r5, lbl_80367228
-    L1CA7C:
-    lwz r8, 0x4(r5)
-    lis r5, 0x7ff8
-    li r7, 0x0
-    li r0, 0x300
-    and r5, r8, r5
-    and r0, r7, r0
-    xor r5, r5, r7
-    xor r0, r0, r7
-    or. r0, r5, r0
-    beq L1CAAC
-    addis r4, r4, 0x1
-    subi r4, r4, 0x3cb0
-    L1CAAC:
-    cmplwi r6, 0x0
-    li r5, 0x0
-    beq L1CABC
-    lhz r5, 0x10(r6)
-    L1CABC:
-    lbz r3, 0x4(r3)
-    rlwinm. r0, r8, 0, 29, 29
-    mullw r0, r5, r3
-    clrlwi r0, r0, 16
-    add r4, r4, r0
-    beq L1CAD8
-    addi r4, r4, 0x2710
-    L1CAD8:
-    rlwinm. r0, r8, 0, 27, 27
-    beq L1CAE4
-    addi r4, r4, 0x2710
-    L1CAE4:
-    rlwinm. r0, r8, 0, 28, 28
-    beq L1CAF0
-    addi r4, r4, 0x2710
-    L1CAF0:
-    rlwinm. r0, r8, 0, 26, 26
-    beq L1CAFC
-    addi r4, r4, 0x7d0
-    L1CAFC:
-    rlwinm. r0, r8, 0, 24, 24
-    beq L1CB08
-    addi r4, r4, 0x7d0
-    L1CB08:
-    li r5, 0x0
-    li r0, 0x10
-    and r3, r8, r5
-    and r0, r7, r0
-    xor r3, r3, r5
-    xor r0, r0, r5
-    or. r0, r3, r0
-    beq L1CB2C
-    addi r4, r4, 0x7d0
-    L1CB2C:
-    rlwinm. r0, r8, 0, 25, 25
-    beq L1CB38
-    addi r4, r4, 0x7d0
-    L1CB38:
-    rlwinm. r0, r8, 0, 21, 21
-    beq L1CB44
-    addi r4, r4, 0x7d0
-    L1CB44:
-    rlwinm. r0, r8, 0, 20, 20
-    beq L1CB50
-    addi r4, r4, 0x3e8
-    L1CB50:
-    rlwinm. r0, r8, 0, 17, 17
-    beq L1CB5C
-    addi r4, r4, 0x3e8
-    L1CB5C:
-    mr r3, r4
-    blr
+int fn_8001CA2C(void *arg0) {
+    int value;
+    unsigned char *flags;
+    unsigned int f;
+    int n;
+    if (*(void **)arg0 == 0) {
+        return 0;
+    }
+    value = 0;
+    if (lbl_80367220 == 0) {
+        lbl_8036722C = 0;
+        lbl_80367228 = 0;
+        lbl_80367220 = 1;
+    }
+    if (*(void **)arg0 != 0) {
+        flags = (unsigned char *)*(void **)arg0 + 0x38;
+    } else {
+        flags = (unsigned char *)&lbl_80367228;
+    }
+    f = *(unsigned int *)(flags + 4);
+    if ((unsigned long long)f & 0x000003007ff80000ULL) {
+        value += 0xc350;
+    }
+    n = 0;
+    if (*(void **)arg0 != 0) {
+        n = *(unsigned short *)((char *)*(void **)arg0 + 0x10);
+    }
+
+    value += (n * *(unsigned char *)((char *)arg0 + 4)) & 0xffff;
+    if (f & 0x4) value += 0x2710;
+    if (f & 0x10) value += 0x2710;
+    if (f & 0x8) value += 0x2710;
+    if (f & 0x20) value += 0x7d0;
+    if (f & 0x80) value += 0x7d0;
+    if ((unsigned long long)f & 0x0000001000000000ULL) value += 0x7d0;
+    if (f & 0x40) value += 0x7d0;
+    if (f & 0x400) value += 0x7d0;
+    if (f & 0x800) value += 0x3e8;
+    if (f & 0x4000) value += 0x3e8;
+
+    return value;
 }
 
 void *GetItemFlags(void *arg0) {
