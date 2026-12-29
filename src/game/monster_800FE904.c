@@ -3246,98 +3246,45 @@ asm void fn_8010207C(...) {
     blr
 }
 
-asm void fn_801021F0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r5
-    stw r30, 0x8(r1)
-    mr r30, r4
-    bl fn_80016BDC
-    cmplwi r3, 0x0
-    li r5, 0x1
-    beq L02228
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    bne L02244
-    L02228:
-    lis r3, lbl_8032B3C0@ha
-    li r0, 0x9
-    addi r4, r3, lbl_8032B3C0@l
-    li r3, 0x0
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    b L0231c
-    L02244:
-    lwz r4, 0x1a0(r3)
-    rlwinm. r0, r4, 0, 27, 28
-    beq L0226c
-    lis r4, lbl_8032B3C0@ha
-    li r0, 0x1
-    addi r4, r4, lbl_8032B3C0@l
-    li r5, 0x0
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    b L022f8
-    L0226c:
-    rlwinm. r0, r4, 0, 29, 29
-    beq L02290
-    lis r4, lbl_8032B3C0@ha
-    li r0, 0x4
-    addi r4, r4, lbl_8032B3C0@l
-    li r5, 0x1
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    b L022f8
-    L02290:
-    rlwinm. r0, r4, 0, 26, 26
-    beq L022b4
-    lis r4, lbl_8032B3C0@ha
-    li r0, 0x5
-    addi r4, r4, lbl_8032B3C0@l
-    li r5, 0x1
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    b L022f8
-    L022b4:
-    rlwinm. r0, r4, 0, 25, 25
-    beq L022d8
-    lis r4, lbl_8032B3C0@ha
-    li r0, 0x6
-    addi r4, r4, lbl_8032B3C0@l
-    li r5, 0x1
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    b L022f8
-    L022d8:
-    rlwinm. r0, r4, 0, 24, 24
-    beq L022f8
-    lis r4, lbl_8032B3C0@ha
-    li r0, 0x7
-    addi r4, r4, lbl_8032B3C0@l
-    li r5, 0x0
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    L022f8:
-    clrlwi. r0, r5, 24
-    beq L02318
-    lbz r0, 0x19e(r3)
-    extsb r0, r0
-    sth r0, 0x0(r30)
-    lbz r0, 0x19f(r3)
-    extsb r0, r0
-    sth r0, 0x0(r31)
-    L02318:
-    mr r3, r5
-    L0231c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char fn_801021F0(void *arg0, short *arg1, short *arg2) {
+    void *p;
+    unsigned int flags;
+    unsigned char result;
+
+    p = fn_80016BDC(arg0);
+    result = 1;
+    if (p == 0 || *(unsigned int *)((char *)p + 0x188) == 0) {
+        *(int *)(lbl_8032B3C0 + 8) = 9;
+        *(int *)(lbl_8032B3C0 + 0xc) = 9;
+        return 0;
+    }
+    flags = *(unsigned int *)((char *)p + 0x1a0);
+    if (flags & 0x18) {
+        *(int *)(lbl_8032B3C0 + 8) = 1;
+        *(int *)(lbl_8032B3C0 + 0xc) = 1;
+        result = 0;
+    } else if (flags & 4) {
+        *(int *)(lbl_8032B3C0 + 8) = 4;
+        *(int *)(lbl_8032B3C0 + 0xc) = 4;
+        result = 1;
+    } else if (flags & 0x20) {
+        *(int *)(lbl_8032B3C0 + 8) = 5;
+        *(int *)(lbl_8032B3C0 + 0xc) = 5;
+        result = 1;
+    } else if (flags & 0x40) {
+        *(int *)(lbl_8032B3C0 + 8) = 6;
+        *(int *)(lbl_8032B3C0 + 0xc) = 6;
+        result = 1;
+    } else if (flags & 0x80) {
+        *(int *)(lbl_8032B3C0 + 8) = 7;
+        *(int *)(lbl_8032B3C0 + 0xc) = 7;
+        result = 0;
+    }
+    if (result != 0) {
+        *arg1 = *(signed char *)((char *)p + 0x19e);
+        *arg2 = *(signed char *)((char *)p + 0x19f);
+    }
+    return result;
 }
 
 void fn_80102334(void *a, void *b, void *c, void *d) {

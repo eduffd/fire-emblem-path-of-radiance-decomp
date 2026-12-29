@@ -368,178 +368,85 @@ asm void fn_80146D44(...) {
     blr
 }
 
-asm void fn_80146F0C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, -0x1
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    bl fn_800C44F4
-    lis r4, lbl_80276BC8@ha
-    lis r0, 0xf0
-    addi r4, r4, lbl_80276BC8@l
-    subf r31, r3, r0
-    addi r3, r4, 0x326
-    bl fn_800B36D8
-    mr r3, r31
-    bl fn_800C4664
-    li r3, 0x0
-    bl fn_800B34B0
-    bl fn_800B3490
-    neg r3, r31
-    bl fn_800C4664
-    lis r3, lbl_80276BC8@ha
-    addi r3, r3, lbl_80276BC8@l
-    addi r3, r3, 0x326
-    bl fn_800B2928
-    lis r3, lbl_80276BC8@ha
-    addi r3, r3, lbl_80276BC8@l
-    addi r3, r3, 0x314
-    bl fn_8003FCCC
-    mr r31, r3
-    b L46fa4
-    L46f80:
-    lwz r3, 0x0(r31)
-    mr r4, r31
-    bl fn_8000D3EC
-    lbz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne L46fa0
-    li r31, 0x0
-    b L46fa4
-    L46fa0:
-    add r31, r31, r0
-    L46fa4:
-    lbz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne L46fb8
-    li r0, 0x0
-    b L46fbc
-    L46fb8:
-    add r0, r31, r0
-    L46fbc:
-    cmplwi r0, 0x0
-    bne L46f80
-    li r3, 0x64
-    li r0, 0x0
-    stb r3, lbl_80367AE8(r0)
-    stb r3, lbl_80367AEA(r0)
-    stb r3, lbl_80367AEC(r0)
-    stb r3, lbl_80367AEE(r0)
-    stb r3, lbl_80367AF0(r0)
-    stb r3, lbl_80367AF1(r0)
-    stb r3, lbl_80367AF2(r0)
-    stb r3, lbl_80367AF3(r0)
-    stb r3, lbl_80367AF4(r0)
-    stb r3, lbl_80367AF5(r0)
-    stb r0, lbl_80367AF6(r0)
-    bl OSGetSoundMode
-    cmplwi r3, 0x1
-    bne L47010
-    li r3, 0x1
-    bl fn_800B28FC
-    b L47018
-    L47010:
-    li r3, 0x0
-    bl fn_800B28FC
-    L47018:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80146F0C(void) {
+    int x;
+    unsigned char *p;
+
+    x = 0xf00000 - ((int (*)(int))fn_800C44F4)(-1);
+    ((void (*)(unsigned char *))fn_800B36D8)(lbl_80276BC8 + 0x326);
+    ((void (*)(int))fn_800C4664)(x);
+    ((void (*)(int))fn_800B34B0)(0);
+    ((void (*)(void))fn_800B3490)();
+    ((void (*)(int))fn_800C4664)(-x);
+    ((void (*)(unsigned char *))fn_800B2928)((unsigned char *)((unsigned int)lbl_80276BC8 + 0x326));
+    p = ((unsigned char *(*)(unsigned char *))fn_8003FCCC)(lbl_80276BC8 + 0x314);
+    while (p[4] == 0 ? 0 : p + p[4]) {
+        ((void (*)(void *, void *))fn_8000D3EC)(*(void **)p, p);
+        if (p[4] == 0) {
+            p = 0;
+        } else {
+            p += p[4];
+        }
+    }
+    lbl_80367AE8 = 0x64;
+    lbl_80367AEA = 0x64;
+    lbl_80367AEC = 0x64;
+    lbl_80367AEE = 0x64;
+    lbl_80367AF0 = 0x64;
+    lbl_80367AF1 = 0x64;
+    lbl_80367AF2 = 0x64;
+    lbl_80367AF3 = 0x64;
+    lbl_80367AF4 = 0x64;
+    lbl_80367AF5 = 0x64;
+    lbl_80367AF6 = 0;
+    if (((unsigned int (*)(void))OSGetSoundMode)() == 1) {
+        ((void (*)(int))fn_800B28FC)(1);
+    } else {
+        ((void (*)(int))fn_800B28FC)(0);
+    }
 }
 
-asm void fn_8014702C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    bl fn_800B503C
-    bl fn_800B412C
-    lis r3, fn_800B4060@ha
-    addi r3, r3, fn_800B4060@l
-    bl VISetPostRetraceCallback
-    clrlwi. r0, r31, 24
-    beq L47158
-    li r3, -0x1
-    bl fn_800C44F4
-    lis r4, lbl_80276BC8@ha
-    lis r0, 0xf0
-    addi r4, r4, lbl_80276BC8@l
-    subf r31, r3, r0
-    addi r3, r4, 0x326
-    bl fn_800B36D8
-    mr r3, r31
-    bl fn_800C4664
-    li r3, 0x0
-    bl fn_800B34B0
-    bl fn_800B3490
-    neg r3, r31
-    bl fn_800C4664
-    lis r3, lbl_80276BC8@ha
-    addi r3, r3, lbl_80276BC8@l
-    addi r3, r3, 0x326
-    bl fn_800B2928
-    lis r3, lbl_80276BC8@ha
-    addi r3, r3, lbl_80276BC8@l
-    addi r3, r3, 0x314
-    bl fn_8003FCCC
-    mr r31, r3
-    b L470e4
-    L470c0:
-    lwz r3, 0x0(r31)
-    mr r4, r31
-    bl fn_8000D3EC
-    lbz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne L470e0
-    li r31, 0x0
-    b L470e4
-    L470e0:
-    add r31, r31, r0
-    L470e4:
-    lbz r0, 0x4(r31)
-    cmplwi r0, 0x0
-    bne L470f8
-    li r0, 0x0
-    b L470fc
-    L470f8:
-    add r0, r31, r0
-    L470fc:
-    cmplwi r0, 0x0
-    bne L470c0
-    li r3, 0x64
-    li r0, 0x0
-    stb r3, lbl_80367AE8(r0)
-    stb r3, lbl_80367AEA(r0)
-    stb r3, lbl_80367AEC(r0)
-    stb r3, lbl_80367AEE(r0)
-    stb r3, lbl_80367AF0(r0)
-    stb r3, lbl_80367AF1(r0)
-    stb r3, lbl_80367AF2(r0)
-    stb r3, lbl_80367AF3(r0)
-    stb r3, lbl_80367AF4(r0)
-    stb r3, lbl_80367AF5(r0)
-    stb r0, lbl_80367AF6(r0)
-    bl OSGetSoundMode
-    cmplwi r3, 0x1
-    bne L47150
-    li r3, 0x1
-    bl fn_800B28FC
-    b L47158
-    L47150:
-    li r3, 0x0
-    bl fn_800B28FC
-    L47158:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8014702C(unsigned char arg0) {
+    ((void (*)(void))fn_800B503C)();
+    ((void (*)(void))fn_800B412C)();
+    ((void (*)(void *))VISetPostRetraceCallback)((void *)fn_800B4060);
+    if (arg0) {
+        int x;
+        unsigned char *p;
+
+        x = 0xf00000 - ((int (*)(int))fn_800C44F4)(-1);
+        ((void (*)(unsigned char *))fn_800B36D8)(lbl_80276BC8 + 0x326);
+        ((void (*)(int))fn_800C4664)(x);
+        ((void (*)(int))fn_800B34B0)(0);
+        ((void (*)(void))fn_800B3490)();
+        ((void (*)(int))fn_800C4664)(-x);
+        ((void (*)(unsigned char *))fn_800B2928)((unsigned char *)((unsigned int)lbl_80276BC8 + 0x326));
+        p = ((unsigned char *(*)(unsigned char *))fn_8003FCCC)(lbl_80276BC8 + 0x314);
+        while (p[4] == 0 ? 0 : p + p[4]) {
+            ((void (*)(void *, void *))fn_8000D3EC)(*(void **)p, p);
+            if (p[4] == 0) {
+                p = 0;
+            } else {
+                p += p[4];
+            }
+        }
+        lbl_80367AE8 = 0x64;
+        lbl_80367AEA = 0x64;
+        lbl_80367AEC = 0x64;
+        lbl_80367AEE = 0x64;
+        lbl_80367AF0 = 0x64;
+        lbl_80367AF1 = 0x64;
+        lbl_80367AF2 = 0x64;
+        lbl_80367AF3 = 0x64;
+        lbl_80367AF4 = 0x64;
+        lbl_80367AF5 = 0x64;
+        lbl_80367AF6 = 0;
+        if (((unsigned int (*)(void))OSGetSoundMode)() == 1) {
+            ((void (*)(int))fn_800B28FC)(1);
+        } else {
+            ((void (*)(int))fn_800B28FC)(0);
+        }
+    }
 }
 
 void fn_8014716C(int v) {

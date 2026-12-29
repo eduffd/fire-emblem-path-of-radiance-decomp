@@ -484,86 +484,21 @@ int fn_8000B4E8(void *arg0) {
     return 1;
 }
 
-asm void fn_8000B660(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_802A66D8@ha
-    mr r7, r3
-    stw r0, 0x14(r1)
-    li r0, 0x20
-    addi r4, r4, lbl_802A66D8@l
-    li r5, 0x0
-    li r6, 0x0
-    mtctr r0
-    L0b688:
-    lwz r3, 0x0(r4)
-    lwz r0, 0x0(r7)
-    cmplw r3, r0
-    bne L0b69c
-    addi r6, r6, 0x1
-    L0b69c:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b6b0
-    addi r6, r6, 0x1
-    L0b6b0:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b6c4
-    addi r6, r6, 0x1
-    L0b6c4:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b6d8
-    addi r6, r6, 0x1
-    L0b6d8:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b6ec
-    addi r6, r6, 0x1
-    L0b6ec:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b700
-    addi r6, r6, 0x1
-    L0b700:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b714
-    addi r6, r6, 0x1
-    L0b714:
-    lwz r0, 0x0(r7)
-    lwzu r3, 0x70(r4)
-    cmplw r3, r0
-    bne L0b728
-    addi r6, r6, 0x1
-    L0b728:
-    addi r5, r5, 0x7
-    addi r4, r4, 0x70
-    bdnz L0b688
-    cmpwi r6, 0x1
-    ble L0b74c
-    mr r3, r7
-    bl DestroyProcInstance
-    li r3, 0x0
-    b L0b75c
-    L0b74c:
-    lwz r4, 0x4(r7)
-    li r3, 0x1
-    addi r0, r4, 0x4
-    stw r0, 0x4(r7)
-    L0b75c:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8000B660(void *arg0) {
+    unsigned char *entry = lbl_802A66D8;
+    int i = 0;
+    int count = 0;
+    for (; i < 0x100; i++, entry += 0x70) {
+        if (*(void **)entry == *(void **)arg0) {
+            count++;
+        }
+    }
+    if (count > 1) {
+        DestroyProcInstance(arg0);
+        return 0;
+    }
+    *(char **)((char *)arg0 + 4) += 4;
+    return 1;
 }
 
 int fn_8000B76C(void *p) {
