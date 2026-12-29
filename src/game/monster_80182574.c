@@ -361,78 +361,27 @@ int fn_80182AC4(void *arg0) {
     return 1;
 }
 
-asm void fn_80182B7C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    addi r3, r31, 0x236
-    bl fn_80017240
-    lwz r3, 0x1a0(r3)
-    andi. r0, r3, 0x98
-    beq L82bbc
-    lis r3, lbl_8032B3C0@ha
-    li r0, 0x1
-    addi r4, r3, lbl_8032B3C0@l
-    li r3, 0x0
-    stw r0, 0x8(r4)
-    b L82c70
-    L82bbc:
-    rlwinm. r0, r3, 0, 29, 29
-    beq L82bdc
-    lis r3, lbl_8032B3C0@ha
-    li r0, 0x4
-    addi r4, r3, lbl_8032B3C0@l
-    li r3, 0x0
-    stw r0, 0x8(r4)
-    b L82c70
-    L82bdc:
-    lis r4, fn_80182E80@ha
-    mr r3, r31
-    addi r4, r4, fn_80182E80@l
-    bl fn_8010F52C
-    clrlwi. r0, r3, 24
-    bne L82c6c
-    lis r4, fn_80182E80@ha
-    mr r3, r31
-    addi r4, r4, fn_80182E80@l
-    bl fn_8018D4CC
-    clrlwi. r0, r3, 24
-    bne L82c6c
-    lis r3, fn_80182E80@ha
-    li r4, 0xf
-    addi r3, r3, fn_80182E80@l
-    bl fn_800F5504
-    clrlwi. r0, r3, 24
-    bne L82c6c
-    lis r3, fn_80182E80@ha
-    mr r4, r31
-    addi r3, r3, fn_80182E80@l
-    addi r5, r1, 0xa
-    addi r6, r1, 0x8
-    bl fn_80101F0C
-    clrlwi. r0, r3, 24
-    beq L82c6c
-    lis r6, 0x1
-    lha r4, 0xa(r1)
-    lha r5, 0x8(r1)
-    mr r3, r31
-    subi r7, r6, 0x1
-    li r6, 0x1
-    li r8, 0x1
-    li r9, 0x0
-    li r10, -0x1
-    bl fn_801014BC
-    L82c6c:
-    li r3, 0x1
-    L82c70:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80182B7C(void *arg0) {
+    unsigned int flags = *(unsigned int *)((char *)fn_80017240((char *)arg0 + 0x236) + 0x1a0);
+    if (flags & 0x98) {
+        *(unsigned int *)(lbl_8032B3C0 + 8) = 1;
+        return 0;
+    }
+    if (flags & 4) {
+        *(unsigned int *)(lbl_8032B3C0 + 8) = 4;
+        return 0;
+    }
+    if (!fn_8010F52C(arg0, (void *)fn_80182E80)) {
+        if (!fn_8018D4CC(arg0, (void *)fn_80182E80)) {
+            if (!fn_800F5504((void *)fn_80182E80, 0xf)) {
+                short a, b;
+                if (fn_80101F0C((void *)fn_80182E80, arg0, &a, &b)) {
+                    fn_801014BC(arg0, a, b, 1, 0xffff, 1, 0, -1);
+                }
+            }
+        }
+    }
+    return 1;
 }
 
 int fn_80182C84(void *arg0) {

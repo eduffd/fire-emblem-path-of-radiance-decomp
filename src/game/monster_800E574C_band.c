@@ -22,7 +22,7 @@ extern void CompareStringRange(...);
 extern void fn_800C94F8(...);
 extern void SetString(...);
 extern void CopyStringRange(...);
-extern void DestroyString(...);
+extern void DestroyString(void *, int);
 extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CA728(...);
@@ -33,10 +33,10 @@ extern void fn_800DBE34(...);
 extern void fn_800DC0BC(...);
 extern void fn_800DD3E8(...);
 extern void fn_800DDC04(...);
-extern void fn_800DDC2C(...);
+extern void fn_800DDC2C(void *, void *);
 extern void fn_800DDC90(...);
 extern void fn_800DDE28(...);
-extern void fn_800DF724(...);
+extern void fn_800DF724(void *, int);
 extern void fn_800DF7A0(...);
 extern void fn_800E2370(...);
 extern void fn_800E2884(...);
@@ -77,6 +77,11 @@ extern unsigned char lbl_802720E0[];
 extern unsigned char lbl_80272230[];
 extern unsigned char lbl_8028DED0[];
 extern unsigned char lbl_8028E1A8[];
+
+typedef struct {
+    unsigned char pad[0xf4];
+    unsigned char arr[4];
+} BandGuard_800E5F84;
 extern float lbl_80369F3C;
 extern float lbl_80369F40;
 extern float lbl_80369F44;
@@ -659,66 +664,31 @@ asm void fn_800E5DEC(...) {
     blr
 }
 
-asm void fn_800E5F84(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr. r30, r3
-    beq LE603c
-    lis r3, lbl_8028E1A8@ha
-    addi r0, r3, lbl_8028E1A8@l
-    stw r0, 0x40(r30)
-    lwz r4, 0xe0(r30)
-    cmplwi r4, 0x0
-    beq LE5fc4
-    lwz r3, 0xdc(r30)
-    bl fn_800DDC2C
-    LE5fc4:
-    lwz r4, 0xe4(r30)
-    cmplwi r4, 0x0
-    beq LE5fd8
-    lwz r3, 0xdc(r30)
-    bl fn_800DDC2C
-    LE5fd8:
-    addic. r0, r30, 0xf4
-    beq LE5ff4
-    addic. r0, r30, 0xf4
-    beq LE5ff4
-    addi r3, r30, 0xf4
-    li r4, 0x0
-    bl fn_800E6D68
-    LE5ff4:
-    addi r3, r30, 0xbc
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r30, 0xb0
-    li r4, -0x1
-    bl DestroyString
-    cmplwi r30, 0x0
-    beq LE602c
-    lis r4, lbl_8028DED0@ha
-    mr r3, r30
-    addi r0, r4, lbl_8028DED0@l
-    li r4, 0x0
-    stw r0, 0x40(r30)
-    bl fn_800DF724
-    LE602c:
-    extsh. r0, r31
-    ble LE603c
-    mr r3, r30
-    bl OperatorDelete
-    LE603c:
-    lwz r0, 0x14(r1)
-    mr r3, r30
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+BandGuard_800E5F84 *fn_800E5F84(BandGuard_800E5F84 *arg0, short arg1) {
+    if (arg0 != 0) {
+        *(void **)((char *)arg0 + 0x40) = lbl_8028E1A8;
+        if (*(void **)((char *)arg0 + 0xe0) != 0) {
+            fn_800DDC2C(*(void **)((char *)arg0 + 0xdc), *(void **)((char *)arg0 + 0xe0));
+        }
+        if (*(void **)((char *)arg0 + 0xe4) != 0) {
+            fn_800DDC2C(*(void **)((char *)arg0 + 0xdc), *(void **)((char *)arg0 + 0xe4));
+        }
+        if (arg0->arr) {
+            if (arg0->arr) {
+                fn_800E6D68((char *)arg0 + 0xf4, 0);
+            }
+        }
+        DestroyString((char *)arg0 + 0xbc, -1);
+        DestroyString((char *)arg0 + 0xb0, -1);
+        if (arg0 != 0) {
+            *(void **)((char *)arg0 + 0x40) = lbl_8028DED0;
+            fn_800DF724(arg0, 0);
+        }
+        if (arg1 > 0) {
+            OperatorDelete(arg0);
+        }
+    }
+    return arg0;
 }
 
 asm void fn_800E6058(...) {

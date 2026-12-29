@@ -14,7 +14,7 @@ extern void GXCopyFrameToTex(...);
 extern void fn_80059A4C(int, int, int, int);
 extern void fn_80059C2C(...);
 extern void fn_8005A028(...);
-extern void fn_8005F788(...);
+extern void fn_8005F788(void *, int, int);
 extern void fn_8005FA14(...);
 extern void fn_8005FC74(...);
 extern void fn_8005FEE8(...);
@@ -23,8 +23,8 @@ extern void fn_80060690(...);
 extern void fn_800608AC(...);
 extern void fn_80060F70(...);
 extern void fn_8006135C(...);
-extern void fn_800673E4(...);
-extern void fn_80067440(...);
+extern void fn_800673E4(void *, void *);
+extern void *fn_80067440(int);
 extern void *fn_800675E0(void);
 extern void fn_80067708(int, int, void *, void *);
 extern void fn_80067984(int);
@@ -51,70 +51,40 @@ extern double lbl_8036B440;
 extern double lbl_8036B470;
 extern int lbl_8036C510;
 
-asm void fn_801C6F9C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r3, lbl_802981D0@ha
-    stw r0, 0x24(r1)
-    addi r3, r3, lbl_802981D0@l
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    bne LC6fd0
-    li r3, 0x0
-    b LC6fd4
-    LC6fd0:
-    lwz r3, 0x30(r3)
-    LC6fd4:
-    cmplwi r3, 0x0
-    beq LC7064
-    addi r30, r3, 0x284
-    li r3, 0x0
-    bl fn_80067440
-    mr r31, r3
-    li r3, 0x1
-    bl fn_80067440
-    mr r4, r31
-    bl fn_800673E4
-    li r3, 0x2
-    bl fn_80067440
-    mr r31, r3
-    li r3, 0x3
-    bl fn_80067440
-    mr r4, r31
-    bl fn_800673E4
-    li r31, 0x0
-    mr r29, r30
-    LC7020:
-    lwz r3, 0xc(r29)
-    cmplwi r3, 0x0
-    beq LC7038
-    li r4, 0x0
-    li r5, 0x1
-    bl fn_8005F788
-    LC7038:
-    addi r31, r31, 0x1
-    addi r29, r29, 0x4
-    cmpwi r31, 0x40
-    blt LC7020
-    bl fn_800675E0
-    lbz r0, 0x8(r30)
-    stb r0, 0x1(r3)
-    lbz r0, 0x9(r30)
-    stb r0, 0x2(r3)
-    lbz r0, 0xa(r30)
-    stb r0, 0x3(r3)
-    LC7064:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801C6F9C(void) {
+    int i;
+    void *found;
+    void *p;
+    unsigned char *base;
+    unsigned char *ptr;
+    void *q;
+    unsigned char *dst;
+
+    found = FindProcInstance(lbl_802981D0);
+    if (found == 0) {
+        p = 0;
+    } else {
+        p = *(void **)((char *)found + 0x30);
+    }
+    if (p == 0) {
+        return;
+    }
+    base = (unsigned char *)p + 0x284;
+    fn_800673E4(fn_80067440(1), fn_80067440(0));
+    fn_800673E4(fn_80067440(3), fn_80067440(2));
+    i = 0;
+    ptr = base;
+    for (; i < 0x40; i++) {
+        q = *(void **)(ptr + 0xc);
+        if (q != 0) {
+            fn_8005F788(q, 0, 1);
+        }
+        ptr += 4;
+    }
+    dst = fn_800675E0();
+    dst[1] = base[8];
+    dst[2] = base[9];
+    dst[3] = base[10];
 }
 
 asm void fn_801C7080(...) {

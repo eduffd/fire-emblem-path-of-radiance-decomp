@@ -13,7 +13,7 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void GetScaledFontHeight(...);
 extern void MeasureTextWidth(...);
-extern void GetItemSlotByIndex(...);
+extern void *GetItemSlotByIndex(char *, int);
 extern void fn_8003A064(...);
 extern void fn_8003A114(...);
 extern void fn_8007B4D8(...);
@@ -803,96 +803,40 @@ asm void fn_80163C98(...) {
     blr
 }
 
-asm void fn_80163D14(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    li r31, 0x0
-    stw r30, 0x18(r1)
-    mr r30, r3
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    stw r4, 0x58(r3)
-    b L63e0c
-    L63d40:
-    extsh. r0, r31
-    blt L63d68
-    extsh r0, r31
-    cmpwi r0, 0x3
-    bgt L63d68
-    lwz r0, 0x60(r30)
-    clrlwi. r0, r0, 31
-    bne L63d68
-    li r0, 0x0
-    b L63e00
-    L63d68:
-    extsh r0, r31
-    cmpwi r0, 0x4
-    blt L63d90
-    cmpwi r0, 0x7
-    bgt L63d90
-    lwz r0, 0x60(r30)
-    rlwinm. r0, r0, 0, 30, 30
-    bne L63d90
-    li r0, 0x0
-    b L63e00
-    L63d90:
-    extsh r28, r31
-    lwz r3, 0x58(r30)
-    mr r4, r28
-    bl GetItemSlotByIndex
-    lwz r0, 0x5c(r30)
-    mr r29, r3
-    cmpwi r0, 0x1
-    bne L63df0
-    lwz r0, 0x0(r29)
-    cmplwi r0, 0x0
-    bne L63df0
-    extsh. r0, r31
-    beq L63de8
-    mr r0, r28
-    cmpwi r0, 0x4
-    beq L63de8
-    lwz r3, 0x58(r30)
-    subi r4, r28, 0x1
-    bl GetItemSlotByIndex
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    beq L63df0
-    L63de8:
-    li r0, 0x1
-    b L63e00
-    L63df0:
-    lwz r3, 0x0(r29)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    L63e00:
-    clrlwi. r0, r0, 24
-    bne L63e18
-    addi r31, r31, 0x1
-    L63e0c:
-    extsh r0, r31
-    cmpwi r0, 0x8
-    blt L63d40
-    L63e18:
-    extsh r0, r31
-    li r3, -0x1
-    cmpwi r0, 0x8
-    bge L63e2c
-    mr r3, r0
-    L63e2c:
-    sth r3, 0x4c(r30)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_80163D14(void *arg0, void *arg1) {
+    short i;
+    int result;
+    *(void **)((char *)arg0 + 0x58) = arg1;
+    for (i = 0; i < 8; i++) {
+        unsigned int *ptr;
+        int f5c;
+        if (i >= 0 && i <= 3) {
+            if ((*(int *)((char *)arg0 + 0x60) & 1) == 0) {
+                result = 0;
+                goto test;
+            }
+        }
+        if (i >= 4 && i <= 7) {
+            if ((*(int *)((char *)arg0 + 0x60) & 2) == 0) {
+                result = 0;
+                goto test;
+            }
+        }
+        ptr = GetItemSlotByIndex(*(char **)((char *)arg0 + 0x58), i);
+        f5c = *(int *)((char *)arg0 + 0x5c);
+        if (f5c != 1 || *ptr != 0) goto notfound;
+        if (i == 0) goto found;
+        if (i == 4) goto found;
+        if (*(unsigned int *)GetItemSlotByIndex(*(char **)((char *)arg0 + 0x58), i - 1) == 0) goto notfound;
+found:
+        result = 1;
+        goto test;
+notfound:
+        result = (*ptr != 0);
+test:
+        if ((unsigned char)result) break;
+    }
+    *(short *)((char *)arg0 + 0x4c) = i >= 8 ? -1 : i;
 }
 
 void fn_80163E50(void* arg0) {

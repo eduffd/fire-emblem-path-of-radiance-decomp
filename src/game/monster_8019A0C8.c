@@ -15,12 +15,12 @@ extern void fn_800498A4(void *, int, int);
 extern void fn_80049D30(...);
 extern void fn_8004FC70(void *, int);
 extern void fn_80052CA8(...);
-extern void fn_8005306C(...);
-extern void fn_80053658(...);
+extern void fn_8005306C(void *arg0);
+extern void fn_80053658(void *arg0, int arg1, void *arg2);
 extern void fn_80053680(...);
 extern void fn_800536B0(...);
-extern void fn_800536D8(...);
-extern void fn_80053C30(...);
+extern void fn_800536D8(void *arg0, void *arg1);
+extern void *fn_80053C30(void *arg0, void *arg1);
 extern void fn_80054C14(...);
 extern void fn_800558D8(...);
 extern void fn_80059440(...);
@@ -49,8 +49,8 @@ extern void fn_8017F70C(...);
 extern void fn_80183AB4(void*, unsigned short, int, int, void*);
 extern void fn_80184688(...);
 extern void fn_801848D8(...);
-extern void fn_80184BE8(...);
-extern void fn_80184C7C(...);
+extern void fn_80184BE8(void *arg0, int arg1, int arg2, int arg3);
+extern void fn_80184C7C(void *arg0, int arg1, int arg2, int arg3);
 extern void fn_8018CFA4(...);
 extern void fn_8019ADD8(...);
 extern void fn_8019B25C(...);
@@ -1624,72 +1624,32 @@ void fn_8019B8A0(void *arg0, void *arg1) {
     *(unsigned char *)((char *)p + 0x5c) = 2;
 }
 
-asm void fn_8019B904(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    mr r4, r30
-    addi r3, r30, 0x41
-    bl fn_80053C30
-    lwz r4, 0x34(r30)
-    mr r31, r3
-    lwz r4, 0x0(r4)
-    bl fn_800536D8
-    mr r3, r31
-    bl fn_8005306C
-    lis r3, fn_8019B9F0@ha
-    lwz r4, 0x30(r31)
-    addi r0, r3, fn_8019B9F0@l
-    mr r3, r31
-    stw r0, 0x40(r4)
-    mr r5, r30
-    li r4, 0x0
-    bl fn_80053658
-    lwz r3, 0x34(r30)
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L9b978
-    lwz r31, 0x280(r3)
-    b L9b97c
-    L9b978:
-    li r31, 0x0
-    L9b97c:
-    cmplwi r31, 0x0
-    beq L9b9d8
-    lis r3, 0x100
-    lwz r4, 0x1a0(r31)
-    addi r0, r3, 0xdc
-    and. r0, r4, r0
-    bne L9b9d8
-    lbz r0, 0x5c(r30)
-    cmpwi r0, 0x2
-    bge L9b9d8
-    cmpwi r0, 0x0
-    bge L9b9b0
-    b L9b9d8
-    L9b9b0:
-    mr r3, r31
-    li r4, 0x9
-    li r5, 0x10
-    li r6, 0x0
-    bl fn_80184C7C
-    mr r3, r31
-    li r4, 0x8
-    li r5, 0x10
-    li r6, 0x0
-    bl fn_80184BE8
-    L9b9d8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8019B904(void *arg0) {
+    void *p = fn_80053C30((char *)arg0 + 0x41, arg0);
+    void *unit;
+    void *q;
+
+    fn_800536D8(p, *(void **)*(void **)((char *)arg0 + 0x34));
+    fn_8005306C(p);
+    *(void **)((char *)*(void **)((char *)p + 0x30) + 0x40) = fn_8019B9F0;
+    fn_80053658(p, 0, arg0);
+    unit = *(void **)*(void **)((char *)arg0 + 0x34);
+    if (unit != 0) {
+        q = *(void **)((char *)unit + 0x280);
+    } else {
+        q = 0;
+    }
+    if (q != 0 && (*(unsigned int *)((char *)q + 0x1a0) & 0x10000dc) == 0) {
+        switch (*(unsigned char *)((char *)arg0 + 0x5c)) {
+        case 0:
+        case 1:
+            fn_80184C7C(q, 9, 0x10, 0);
+            fn_80184BE8(q, 8, 0x10, 0);
+            break;
+        }
+    }
 }
+
 
 asm void fn_8019B9F0(...) {
     nofralloc
