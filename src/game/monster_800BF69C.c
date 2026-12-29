@@ -19,19 +19,19 @@ extern unsigned int fn_80019E8C(void *);
 extern void fn_8002846C(void*);
 extern void fn_80089650(int, int);
 extern void fn_8008A290(int, int);
-extern void fn_800A8704(...);
+extern char* fn_800A8704(char **);
 extern void fn_800BA96C(...);
 extern void fn_800BA9BC(...);
 extern void fn_800BDBC8(void*, void*);
-extern void fn_800BDC68(...);
+extern void fn_800BDC68(void*, void*);
 extern int fn_800BDD08(unsigned char*, void*);
 extern void fn_800BF87C(...);
 extern int fn_800BFECC(void *);
 extern int fn_800C0190(void*);
 extern int fn_800C03DC(void*);
 extern void* fn_800C273C(void*, unsigned short);
-extern void HasSkill(...);
-extern void fn_8011D908(...);
+extern int HasSkill(void*, int);
+extern void fn_8011D908(void*, void*);
 extern void* fn_801270A4(void);
 extern void fn_80127AC4(void);
 extern char* fn_801A46BC(char *);
@@ -293,93 +293,38 @@ asm void fn_800BF87C(...) {
     blr
 }
 
-asm void fn_800BF9D8(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    addi r3, r4, BattleAnimState@l
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    lwz r0, 0xcac(r3)
-    rlwinm. r0, r0, 0, 19, 19
-    bne LBfa10
-    li r3, 0x0
-    b LBfaf4
-    LBfa10:
-    lwz r30, 0x280(r3)
-    li r4, 0x54
-    addi r3, r30, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq LBfa6c
-    lis r4, BMapState@ha
-    lis r3, lbl_8026FC78@ha
-    addi r4, r4, BMapState@l
-    addi r29, r4, 0xb4
-    addi r4, r3, lbl_8026FC78@l
-    mr r3, r29
-    addi r4, r4, 0x128
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LBfa58
-    li r3, 0x0
-    b LBfaf4
-    LBfa58:
-    lis r4, lbl_8026FC78@ha
-    mr r3, r29
-    addi r4, r4, lbl_8026FC78@l
-    addi r4, r4, 0x128
-    bl fn_800BDC68
-    LBfa6c:
-    addi r3, r30, 0x1bc
-    li r4, 0x55
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq LBfac4
-    lis r4, BMapState@ha
-    lis r3, lbl_8026FC78@ha
-    addi r4, r4, BMapState@l
-    addi r29, r4, 0xb4
-    addi r4, r3, lbl_8026FC78@l
-    mr r3, r29
-    addi r4, r4, 0x130
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LBfab0
-    li r3, 0x0
-    b LBfaf4
-    LBfab0:
-    lis r4, lbl_8026FC78@ha
-    mr r3, r29
-    addi r4, r4, lbl_8026FC78@l
-    addi r4, r4, 0x130
-    bl fn_800BDC68
-    LBfac4:
-    lwz r3, 0x188(r30)
-    bl fn_800A8704
-    mr r29, r3
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    bne LBfae4
-    li r3, 0x0
-    b LBfaf4
-    LBfae4:
-    mr r3, r29
-    mr r4, r31
-    bl fn_8011D908
-    li r3, 0x1
-    LBfaf4:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800BF9D8(void* arg0) {
+    char *unit;
+
+    if ((*(int *)(BattleAnimState + 0xcac) & 0x1000) == 0) {
+        return 0;
+    }
+    unit = *(char **)(BattleAnimState + 0x280);
+    if ((unsigned char)HasSkill(unit + 0x1bc, 0x54) != 0) {
+        char *p;
+        p = (char *)BMapState + 0xb4;
+        if ((unsigned char)fn_800BDD08((unsigned char *)p, lbl_8026FC78 + 0x128) != 0) {
+            return 0;
+        }
+        fn_800BDC68(p, (char *)lbl_8026FC78 + 0x128);
+    }
+    if ((unsigned char)HasSkill(unit + 0x1bc, 0x55) != 0) {
+        char *p;
+        p = (char *)BMapState + 0xb4;
+        if ((unsigned char)fn_800BDD08((unsigned char *)p, lbl_8026FC78 + 0x130) != 0) {
+            return 0;
+        }
+        fn_800BDC68(p, (char *)lbl_8026FC78 + 0x130);
+    }
+    {
+        char *s;
+        s = fn_800A8704(*(char ***)(unit + 0x188));
+        if (((void *(*)(void *))FindNamedEntry)(s) == 0) {
+            return 0;
+        }
+        fn_8011D908(s, arg0);
+        return 1;
+    }
 }
 
 asm void fn_800BFB10(...) {

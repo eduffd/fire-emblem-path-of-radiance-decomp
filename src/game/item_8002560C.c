@@ -32,10 +32,10 @@ extern void fn_8003E8DC(void *);
 extern void fn_80050C90(void *);
 extern void fn_800BEAC0(void *, unsigned char, unsigned char, unsigned char);
 extern void fn_80104480(void *);
-extern void fn_8017A430(...);
-extern void fn_8017A5EC(...);
-extern void fn_8017A810(...);
-extern void fn_8017A9DC(...);
+extern void fn_8017A430(char *, int, void *);
+extern void fn_8017A5EC(char *, int);
+extern void fn_8017A810(char *, int, void *);
+extern unsigned char fn_8017A9DC(char *);
 extern void fn_8019B704(void *, int);
 extern void fn_8019BE54(void *, void *);
 extern void fn_8019C00C(void *, int);
@@ -483,196 +483,74 @@ void fn_80025BA0(void) {
     lbl_80367240 = (int)b;
 }
 
-asm void fn_80025C5C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    mr r3, r31
-    bl fn_8017A9DC
-    clrlwi. r3, r3, 24
-    beq L25cb0
-    beq L25ca4
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r0, r0, r4
-    b L25ca8
-    L25ca4:
-    li r0, 0x0
-    L25ca8:
-    stw r0, 0x0(r30)
-    b L25cb8
-    L25cb0:
-    li r0, 0x0
-    stw r0, 0x0(r30)
-    L25cb8:
-    mr r3, r31
-    bl fn_8017A9DC
-    clrlwi. r3, r3, 24
-    beq L25cf0
-    beq L25ce4
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r0, r0, r4
-    b L25ce8
-    L25ce4:
-    li r0, 0x0
-    L25ce8:
-    stw r0, 0x4(r30)
-    b L25cf8
-    L25cf0:
-    li r0, 0x0
-    stw r0, 0x4(r30)
-    L25cf8:
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x8(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x9(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0xa(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0xb(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0xc(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0xd(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0xe(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0xf(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x10(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x11(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x12(r30)
-    mr r3, r31
-    addi r5, r30, 0x13
-    li r4, 0x1
-    bl fn_8017A810
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x14(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x15(r30)
-    mr r3, r31
-    addi r5, r30, 0x16
-    li r4, 0x1
-    bl fn_8017A810
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80025C5C(char *arg0, char *arg1) {
+    unsigned char v;
+    void *p;
+    v = fn_8017A9DC(arg1);
+    if (v != 0) {
+        if (v != 0) {
+            p = UnitTable + (v - 1) * 0x280;
+        } else {
+            p = 0;
+        }
+        *(void **)(arg0 + 0) = p;
+    } else {
+        *(void **)(arg0 + 0) = 0;
+    }
+    v = fn_8017A9DC(arg1);
+    if (v != 0) {
+        if (v != 0) {
+            p = UnitTable + (v - 1) * 0x280;
+        } else {
+            p = 0;
+        }
+        *(void **)(arg0 + 4) = p;
+    } else {
+        *(void **)(arg0 + 4) = 0;
+    }
+    *(unsigned char *)(arg0 + 8) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 9) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0xa) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0xb) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0xc) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0xd) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0xe) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0xf) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0x10) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0x11) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0x12) = fn_8017A9DC(arg1);
+    fn_8017A810(arg1, 1, arg0 + 0x13);
+    *(unsigned char *)(arg0 + 0x14) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0x15) = fn_8017A9DC(arg1);
+    fn_8017A810(arg1, 1, arg0 + 0x16);
 }
 
-asm void fn_80025DCC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L25e04
-    lbz r4, 0x198(r3)
-    mr r3, r31
-    bl fn_8017A5EC
-    b L25e10
-    L25e04:
-    mr r3, r31
-    li r4, 0x0
-    bl fn_8017A5EC
-    L25e10:
-    lwz r3, 0x4(r30)
-    cmplwi r3, 0x0
-    beq L25e2c
-    lbz r4, 0x198(r3)
-    mr r3, r31
-    bl fn_8017A5EC
-    b L25e38
-    L25e2c:
-    mr r3, r31
-    li r4, 0x0
-    bl fn_8017A5EC
-    L25e38:
-    lbz r4, 0x8(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0x9(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0xa(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0xb(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0xc(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0xd(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0xe(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0xf(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0x10(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0x11(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0x12(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    mr r3, r31
-    addi r5, r30, 0x13
-    li r4, 0x1
-    bl fn_8017A430
-    lbz r4, 0x14(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    lbz r4, 0x15(r30)
-    mr r3, r31
-    bl fn_8017A5EC
-    mr r3, r31
-    addi r5, r30, 0x16
-    li r4, 0x1
-    bl fn_8017A430
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80025DCC(char *arg0, char *arg1) {
+    if (*(void **)(arg0 + 0) != 0) {
+        fn_8017A5EC(arg1, *(unsigned char *)(*(char **)(arg0 + 0) + 0x198));
+    } else {
+        fn_8017A5EC(arg1, 0);
+    }
+    if (*(void **)(arg0 + 4) != 0) {
+        fn_8017A5EC(arg1, *(unsigned char *)(*(char **)(arg0 + 4) + 0x198));
+    } else {
+        fn_8017A5EC(arg1, 0);
+    }
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 8));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 9));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0xa));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0xb));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0xc));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0xd));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0xe));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0xf));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0x10));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0x11));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0x12));
+    fn_8017A430(arg1, 1, arg0 + 0x13);
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0x14));
+    fn_8017A5EC(arg1, *(unsigned char *)(arg0 + 0x15));
+    fn_8017A430(arg1, 1, arg0 + 0x16);
 }
 
 asm void fn_80025F0C(...) {

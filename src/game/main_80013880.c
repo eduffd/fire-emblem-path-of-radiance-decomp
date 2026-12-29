@@ -1,15 +1,15 @@
 
-extern void fn_8000D1D0(...);
+extern void fn_8000D1D0(void *);
 extern void* FindNamedEntry(void* arg0);
 extern void fn_8000D3EC(...);
-extern void fn_80011A5C(...);
+extern void fn_80011A5C(void *);
 extern void fn_80011EDC(void *);
 extern void fn_800140B4(...);
 extern void fn_800142B0(int arg0);
-extern void fn_8005C4C4(...);
-extern void fn_8005C6A0(...);
-extern void fn_8005C7E8(...);
-extern void fn_8005C84C(...);
+extern void fn_8005C4C4(void *, int);
+extern int fn_8005C6A0(void *);
+extern void fn_8005C7E8(void *);
+extern void *fn_8005C84C(void *);
 extern void* HeapAllocWrapper(int arg0, void* arg1, int arg2);
 extern void strcmp(...);
 
@@ -53,108 +53,60 @@ int fn_800138BC(void *arg0) {
     return *slot;
 }
 
-asm void fn_800138F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r3, 0x0
-    stw r0, 0x14(r1)
-    bl fn_800142B0
-    lwz r3, lbl_80367184(r0)
-    cmplwi r3, 0x0
-    bne L_80013930
-    lwz r0, lbl_8036718C(r0)
-    li r3, 0x5
-    lwz r4, lbl_80367180(r0)
-    stw r0, 0x18(r4)
-    bl fn_800142B0
-    li r3, 0x0
-    b L_80013A5C
-    L_80013930:
-    lwz r8, 0x8(r3)
-    cmplwi r8, 0x0
-    bne L_80013958
-    bl fn_80011A5C
-    lwz r4, lbl_80367180(r0)
-    lwz r3, 0x18(r4)
-    subi r3, r3, 0x4
-    stw r3, 0x18(r4)
-    lwz r3, 0x0(r3)
-    b L_80013A5C
-    L_80013958:
-    lwz r4, lbl_80367180(r0)
-    cmplwi r4, 0x0
-    bne L_80013968
-    lwz r4, lbl_803671A4(r0)
-    L_80013968:
-    lbz r0, 0xd(r3)
-    li r6, 0x0
-    lha r5, 0x12(r3)
-    extsb r7, r0
-    lwz r0, 0x18(r4)
-    slwi r7, r7, 2
-    lhz r8, 0x20(r8)
-    subf r0, r7, r0
-    slwi r5, r5, 2
-    lwz r9, lbl_80367198(r0)
-    add r5, r0, r5
-    slwi r7, r8, 2
-    stw r5, 0x18(r4)
-    add r9, r9, r7
-    lbz r7, 0xd(r3)
-    extsb r7, r7
-    slwi r5, r7, 2
-    add r8, r0, r5
-    b L_800139C0
-    L_800139B4:
-    stw r6, 0x0(r8)
-    addi r8, r8, 0x4
-    addi r7, r7, 0x1
-    L_800139C0:
-    lha r5, 0x12(r3)
-    cmpw r7, r5
-    blt L_800139B4
-    stw r4, lbl_80367180(r0)
-    lwz r6, 0x18(r4)
-    lwz r7, 0xc(r4)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r4)
-    stw r7, 0x0(r6)
-    lwz r7, lbl_80367180(r0)
-    lwz r8, 0x8(r4)
-    lwz r6, 0x18(r7)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r7)
-    stw r8, 0x0(r6)
-    lwz r7, lbl_80367180(r0)
-    lwz r8, 0x10(r4)
-    lwz r6, 0x18(r7)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r7)
-    stw r8, 0x0(r6)
-    lwz r7, lbl_80367180(r0)
-    lwz r8, 0x14(r4)
-    lwz r6, 0x18(r7)
-    addi r5, r6, 0x4
-    stw r5, 0x18(r7)
-    stw r8, 0x0(r6)
-    lwz r5, 0x4(r3)
-    stw r5, 0xc(r4)
-    stw r3, 0x8(r4)
-    stw r9, 0x10(r4)
-    stw r0, 0x14(r4)
-    lwz r3, lbl_80367180(r0)
-    bl fn_80011EDC
-    lwz r4, lbl_80367180(r0)
-    lwz r3, 0x18(r4)
-    subi r3, r3, 0x4
-    stw r3, 0x18(r4)
-    lwz r3, 0x0(r3)
-    L_80013A5C:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800138F4(void) {
+    void *node;
+    void *p;
+    void *state;
+    int base;
+    int i;
+    int val;
+    int *slot;
+    int **slotp;
+
+    fn_800142B0(0);
+    node = (void *)lbl_80367184;
+    if (node == 0) {
+        state = (void *)lbl_80367180;
+        *(int *)((char *)state + 0x18) = lbl_8036718C;
+        fn_800142B0(5);
+        return 0;
+    }
+    p = *(void **)((char *)node + 8);
+    if (p == 0) {
+        fn_80011A5C(node);
+        slotp = (int **)((char *)lbl_80367180 + 0x18);
+        slot = (int *)((char *)*slotp - 4);
+        *slotp = slot;
+        return *slot;
+    }
+    state = (void *)lbl_80367180;
+    if (state == 0) {
+        state = (void *)lbl_803671A4;
+    }
+    val = lbl_80367198 + *(unsigned short *)((char *)p + 0x20) * 4;
+    base = *(int *)((char *)state + 0x18) - *(signed char *)((char *)node + 0xd) * 4;
+    *(int *)((char *)state + 0x18) = base + *(short *)((char *)node + 0x12) * 4;
+    p = (void *)(long)*(signed char *)((char *)node + 0xd);
+    i = (int)((char *)base + (int)p * 4);
+    while ((int)p < *(short *)((char *)node + 0x12)) {
+        *(int *)(void *)i = 0;
+        i = (int)((char *)(void *)i + 4);
+        p = (void *)((int)p + 1);
+    }
+    lbl_80367180 = (int)state;
+    *((*(int **)((char *)lbl_80367180 + 0x18))++) = *(int *)((char *)state + 0xc);
+    *((*(int **)((char *)lbl_80367180 + 0x18))++) = *(int *)((char *)state + 8);
+    *((*(int **)((char *)lbl_80367180 + 0x18))++) = *(int *)((char *)state + 0x10);
+    *((*(int **)((char *)lbl_80367180 + 0x18))++) = *(int *)((char *)state + 0x14);
+    *(int *)((char *)state + 0xc) = *(int *)((char *)node + 4);
+    *(int *)((char *)state + 8) = (int)node;
+    *(int *)((char *)state + 0x10) = val;
+    *(int *)((char *)state + 0x14) = base;
+    fn_80011EDC((void *)lbl_80367180);
+    slotp = (int **)((char *)lbl_80367180 + 0x18);
+    slot = (int *)((char *)*slotp - 4);
+    *slotp = slot;
+    return *slot;
 }
 
 asm void fn_80013A6C(...) {
@@ -369,153 +321,107 @@ asm void fn_80013C78(...) {
     blr
 }
 
-asm void fn_80013D4C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    li r0, 0x0
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    lwz r31, lbl_80367190(r0)
-    stw r0, lbl_803671A8(r0)
-    b L_80013D74
-    L_80013D70:
-    mr r31, r0
-    L_80013D74:
-    lwz r0, 0x1c(r31)
-    cmplwi r0, 0x0
-    bne L_80013D70
-    cmplwi r31, 0x0
-    bne L_80013D98
-    li r0, 0x1
-    li r3, 0x0
-    stw r0, lbl_803671A8(r0)
-    b L_80013E0C
-    L_80013D98:
-    lhz r3, 0x22(r31)
-    li r30, 0x0
-    lhz r0, lbl_80367196(r0)
-    subf r0, r3, r0
-    sth r0, lbl_80367196(r0)
-    L_80013DAC:
-    lwz r3, 0x28(r31)
-    lwzx r3, r3, r30
-    cmplwi r3, 0x0
-    beq L_80013DD4
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L_80013DCC
-    bl fn_8000D1D0
-    L_80013DCC:
-    addi r30, r30, 0x4
-    b L_80013DAC
-    L_80013DD4:
-    lwz r0, lbl_80367190(r0)
-    cmplw r0, r31
-    beq L_80013E00
-    mr r3, r0
-    b L_80013DEC
-    L_80013DE8:
-    mr r3, r0
-    L_80013DEC:
-    lwz r0, 0x1c(r3)
-    cmplw r0, r31
-    bne L_80013DE8
-    li r0, 0x0
-    stw r0, 0x1c(r3)
-    L_80013E00:
-    mr r3, r31
-    bl fn_8005C7E8
-    li r3, 0x1
-    L_80013E0C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80013D4C(void) {
+    void *node;
+    void *p;
+    int i;
+
+    lbl_803671A8 = 0;
+    node = (void *)lbl_80367190;
+    while (*(void **)((char *)node + 0x1c) != 0) {
+        node = *(void **)((char *)node + 0x1c);
+    }
+    if (node == 0) {
+        lbl_803671A8 = 1;
+        return 0;
+    }
+    *(unsigned short *)&lbl_80367196 = *(unsigned short *)&lbl_80367196 - *(unsigned short *)((char *)node + 0x22);
+    i = 0;
+    while (1) {
+        p = *(void **)((char *)*(void ***)((char *)node + 0x28) + i);
+        if (p == 0) {
+            break;
+        }
+        p = *(void **)p;
+        if (p != 0) {
+            fn_8000D1D0(p);
+        }
+        i += 4;
+    }
+    if ((void *)lbl_80367190 != node) {
+        void *p;
+        p = (void *)lbl_80367190;
+        while (*(void **)((char *)p + 0x1c) != node) {
+            p = *(void **)((char *)p + 0x1c);
+        }
+        *(void **)((char *)p + 0x1c) = 0;
+    }
+    fn_8005C7E8(node);
+    return 1;
 }
 
-asm void fn_80013E24(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    bl fn_8005C6A0
-    extrwi r31, r3, 1, 17
-    mr r3, r30
-    bl fn_8005C84C
-    cmplwi r31, 0x0
-    bne L_80013EE4
-    lbz r4, 0x1a(r3)
-    lbz r5, 0x19(r3)
-    lbz r6, 0x18(r3)
-    lbz r0, 0x1b(r3)
-    stb r0, 0x18(r3)
-    stb r4, 0x19(r3)
-    stb r5, 0x1a(r3)
-    stb r6, 0x1b(r3)
-    lbz r4, 0x1e(r3)
-    lbz r5, 0x1d(r3)
-    lbz r6, 0x1c(r3)
-    lbz r0, 0x1f(r3)
-    stb r0, 0x1c(r3)
-    stb r4, 0x1d(r3)
-    stb r5, 0x1e(r3)
-    stb r6, 0x1f(r3)
-    lbz r4, 0x22(r3)
-    lbz r0, 0x23(r3)
-    stb r0, 0x22(r3)
-    stb r4, 0x23(r3)
-    lbz r4, 0x26(r3)
-    lbz r5, 0x25(r3)
-    lbz r6, 0x24(r3)
-    lbz r0, 0x27(r3)
-    stb r0, 0x24(r3)
-    stb r4, 0x25(r3)
-    stb r5, 0x26(r3)
-    stb r6, 0x27(r3)
-    lbz r4, 0x2a(r3)
-    lbz r5, 0x29(r3)
-    lbz r6, 0x28(r3)
-    lbz r0, 0x2b(r3)
-    stb r0, 0x28(r3)
-    stb r4, 0x29(r3)
-    stb r5, 0x2a(r3)
-    stb r6, 0x2b(r3)
-    L_80013EE4:
-    lwz r4, lbl_80367190(r0)
-    li r0, 0x0
-    stw r0, lbl_803671A8(r0)
-    cmplwi r4, 0x0
-    bne L_80013F08
-    stw r3, lbl_80367190(r0)
-    b L_80013F18
-    b L_80013F08
-    L_80013F04:
-    mr r4, r0
-    L_80013F08:
-    lwz r0, 0x1c(r4)
-    cmplwi r0, 0x0
-    bne L_80013F04
-    stw r3, 0x1c(r4)
-    L_80013F18:
-    mr r4, r31
-    bl fn_800140B4
-    mr r3, r30
-    li r4, 0x4000
-    bl fn_8005C4C4
-    lwz r0, 0x14(r1)
-    li r3, 0x1
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80013E24(void *arg0) {
+    unsigned char *p;
+    unsigned int flag;
+    void *node;
+    unsigned char a;
+    unsigned char b;
+    unsigned char c;
+    unsigned char d;
+
+    flag = (fn_8005C6A0(arg0) >> 14) & 1;
+    p = (unsigned char *)fn_8005C84C(arg0);
+    if (flag == 0) {
+        b = p[0x1a];
+        c = p[0x19];
+        d = p[0x18];
+        a = p[0x1b];
+        p[0x18] = a;
+        p[0x19] = b;
+        p[0x1a] = c;
+        p[0x1b] = d;
+        c = p[0x1e];
+        d = p[0x1d];
+        a = p[0x1c];
+        b = p[0x1f];
+        p[0x1c] = b;
+        p[0x1d] = c;
+        p[0x1e] = d;
+        p[0x1f] = a;
+        a = p[0x22];
+        b = p[0x23];
+        p[0x22] = b;
+        p[0x23] = a;
+        b = p[0x26];
+        c = p[0x25];
+        d = p[0x24];
+        a = p[0x27];
+        p[0x24] = a;
+        p[0x25] = b;
+        p[0x26] = c;
+        p[0x27] = d;
+        b = p[0x2a];
+        c = p[0x29];
+        d = p[0x28];
+        a = p[0x2b];
+        p[0x28] = a;
+        p[0x29] = b;
+        p[0x2a] = c;
+        p[0x2b] = d;
+    }
+    lbl_803671A8 = 0;
+    node = (void *)lbl_80367190;
+    if (node == 0) {
+        lbl_80367190 = (int)p;
+    } else {
+        while (*(void **)((char *)node + 0x1c) != 0) {
+            node = *(void **)((char *)node + 0x1c);
+        }
+        *(void **)((char *)node + 0x1c) = p;
+    }
+    ((void (*)(void *, int))fn_800140B4)(p, flag);
+    fn_8005C4C4(arg0, 0x4000);
+    return 1;
 }
 
 void fn_80013F48(void* arg) {

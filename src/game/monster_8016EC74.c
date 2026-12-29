@@ -12,11 +12,11 @@ extern void GetItemFlags(...);
 extern void fn_8001D580(...);
 extern void fn_80023FF4(void *);
 extern void BuildMenuItems(...);
-extern void fn_80037E00(...);
+extern signed char fn_80037E00(void *);
 extern void fn_8003BE50(void *);
 extern void fn_8003C15C(void *);
 extern int fn_80091D74(void *);
-extern void fn_800951D0(...);
+extern void fn_800951D0(void *, int);
 extern int HasSkill(void *, int);
 extern void fn_80138808(void *, void *);
 extern void fn_8013AC54(...);
@@ -28,10 +28,10 @@ extern void fn_8013FED0(void *);
 extern void MoveWorkValueToEnd(void *, void *);
 extern unsigned int FindWorkValue(void *, int, int);
 extern void StartSoundEffect(...);
-extern void fn_80164A48(...);
+extern void fn_80164A48(void *);
 extern void fn_80164BB0(...);
 extern short fn_80164E78(void *, short);
-extern void fn_80164FBC(...);
+extern short fn_80164FBC(void *, short);
 extern void SetObjectText(...);
 extern void IsHelpProcActive(...);
 extern void fn_80166DD0(...);
@@ -493,77 +493,43 @@ void fn_8016F628(void *arg0) {
     MoveWorkValueToEnd(arg0, p);
 }
 
-asm void fn_8016F694(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    lwz r29, 0x4c(r3)
-    lha r30, 0x4c(r29)
-    mr r3, r29
-    bl fn_80164A48
-    mr r3, r29
-    mr r4, r30
-    bl fn_80164FBC
-    extsh. r0, r3
-    bge L6f6e0
-    mr r3, r29
-    mr r4, r30
-    bl fn_80164E78
-    L6f6e0:
-    extsh. r0, r3
-    blt L6f6fc
-    sth r3, 0x4c(r29)
-    mr r3, r31
-    li r4, 0x2b
-    bl ProcJumpToLabel
-    b L6f774
-    L6f6fc:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_80037E00
-    extsb. r0, r3
-    bge L6f728
-    lis r3, BMapMenuState@ha
-    li r4, -0x1
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    bl fn_800951D0
-    L6f728:
-    lis r3, BMapMenuState@ha
-    addi r3, r3, BMapMenuState@l
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    beq L6f74c
-    li r4, 0x0
-    li r5, 0x4
-    li r6, 0x0
-    bl fn_80184C7C
-    L6f74c:
-    lwz r3, 0x44(r31)
-    cmplwi r3, 0x0
-    beq L6f768
-    lwz r4, 0x3c(r3)
-    cmplwi r4, 0x0
-    beq L6f768
-    bl fn_80138808
-    L6f768:
-    mr r3, r31
-    li r4, 0x2c
-    bl ProcJumpToLabel
-    L6f774:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8016F694(void *arg0) {
+    char *proc;
+    short v;
+    void *p;
+    void *q;
+    void *menu;
+    short res;
+
+    proc = (char *)arg0;
+    p = *(void **)(proc + 0x4c);
+    v = *(short *)((char *)p + 0x4c);
+    fn_80164A48(p);
+    res = fn_80164FBC(p, v);
+    if (res < 0) {
+        res = fn_80164E78(p, v);
+    }
+    if (res >= 0) {
+        *(short *)((char *)p + 0x4c) = res;
+        ProcJumpToLabel(proc, 0x2b);
+    } else {
+        menu = *(void **)BMapMenuState;
+        if (fn_80037E00(menu) < 0) {
+            fn_800951D0(*(void **)BMapMenuState, -1);
+        }
+        menu = *(void **)BMapMenuState;
+        if (menu != 0) {
+            fn_80184C7C(menu, 0, 4, 0);
+        }
+        p = *(void **)(proc + 0x44);
+        if (p != 0) {
+            q = *(void **)((char *)p + 0x3c);
+            if (q != 0) {
+                fn_80138808(p, q);
+            }
+        }
+        ProcJumpToLabel(proc, 0x2c);
+    }
 }
 
 asm void fn_8016F790(...) {

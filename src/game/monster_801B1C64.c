@@ -31,7 +31,7 @@ extern void ResolveMessageText(void);
 extern void DrawFormattedText(void);
 extern void MeasureTextHeight(void);
 extern void MeasureTextWidth(void);
-extern void fn_800152F8(void);
+extern void fn_800152F8(unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char, unsigned char *);
 extern void DestroyItemFlags(...);
 extern void *fn_8001C76C(void *q);
 extern void fn_8001D2A4(void);
@@ -69,17 +69,17 @@ extern void fn_8007BA4C(void);
 extern void fn_8007C3BC(void);
 extern void fn_8007C484(void);
 extern void fn_8007C4D4(void);
-extern void fn_80092F9C(void);
+extern unsigned char fn_80092F9C(void *);
 extern void fn_800A8978(void);
 extern void fn_800A8A88(void);
 extern void fn_800AA188(void);
-extern void fn_800C3D48(void);
+extern int fn_800C3D48(void *);
 extern void *HeapAlloc(unsigned long);
 extern void HeapFree(void *);
 extern void *HeapAllocWrapper(int, const char *, int);
 extern void SetString(void);
 extern void fn_8011D79C(void *);
-extern void fn_8011D908(void);
+extern void fn_8011D908(void *, void *);
 extern void fn_80134280(void);
 extern void *fn_801343F8(void *, short, short, short, int, int, int);
 extern void fn_80134CE8(void *);
@@ -1234,101 +1234,47 @@ asm void fn_801B2A80(...) {
     blr
 }
 
-asm void fn_801B2C58(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x0
-    stw r0, 0x34(r1)
-    addi r0, r1, 0x10
-    li r6, 0x0
-    li r7, 0x0
-    stw r31, 0x2c(r1)
-    mr r31, r3
-    li r3, 0x1
-    li r8, 0x1
-    stw r30, 0x28(r1)
-    li r30, 0x0
-    li r9, 0x0
-    li r10, 0x0
-    stw r29, 0x24(r1)
-    stw r0, 0x8(r1)
-    bl fn_800152F8
-    li r29, 0x1
-    LB2ca8:
-    clrlwi. r3, r29, 24
-    beq LB2cc8
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r4
-    b LB2ccc
-    LB2cc8:
-    li r3, 0x0
-    LB2ccc:
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    beq LB2d08
-    lwz r5, 0x190(r3)
-    addi r4, r1, 0x10
-    lbz r0, 0x8(r5)
-    lbzx r0, r4, r0
-    cmplwi r0, 0x0
-    beq LB2d08
-    bl fn_80092F9C
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x4
-    bge LB2d08
-    li r30, 0x1
-    b LB2d14
-    LB2d08:
-    addi r29, r29, 0x1
-    cmpwi r29, 0x9f
-    ble LB2ca8
-    LB2d14:
-    clrlwi. r0, r30, 24
-    bne LB2d34
-    lis r3, lbl_803200AC@ha
-    addi r3, r3, lbl_803200AC@l
-    bl fn_800C3D48
-    cmpwi r3, 0x0
-    blt LB2d34
-    li r30, 0x1
-    LB2d34:
-    clrlwi. r0, r30, 24
-    beq LB2d4c
-    lwz r3, 0x6c(r31)
-    lwz r3, 0x8(r3)
-    bl fn_8011D79C
-    b LB2d8c
-    LB2d4c:
-    lwz r3, 0x6c(r31)
-    lwz r3, 0x5c(r3)
-    bl fn_8011D79C
-    lwz r6, 0x6c(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r30, 0x84(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LB2d80
-    mr r4, r30
-    bl SetObjectText
-    LB2d80:
-    mr r3, r31
-    li r4, 0x20
-    bl ProcJumpToLabel
-    LB2d8c:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    lwz r29, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_801B2C58(void *arg0) {
+    unsigned char local[8];
+    char *proc = (char *)arg0;
+    unsigned char flag = 0;
+    char *rec;
+    unsigned char *s;
+    void *target;
+    unsigned int res;
+    int i;
+
+    fn_800152F8(1, 0, 0, 0, 0, 1, 0, 0, local);
+    for (i = 1; i <= 0x9f; i++) {
+        rec = (unsigned char)i != 0
+                  ? UnitTable + ((unsigned char)i - 1) * 0x280
+                  : 0;
+        if (*(unsigned int *)(rec + 0x188) == 0)
+            continue;
+        s = *(unsigned char **)(rec + 0x190);
+        if (local[s[8]] == 0)
+            continue;
+        if ((unsigned char)fn_80092F9C(rec) < 4) {
+            flag = 1;
+            break;
+        }
+    }
+    if (flag == 0) {
+        if (fn_800C3D48(lbl_803200AC) >= 0) {
+            flag = 1;
+        }
+    }
+    if (flag != 0) {
+        fn_8011D79C(*(void **)((char *)*(void **)(proc + 0x6c) + 8));
+    } else {
+        fn_8011D79C(*(void **)((char *)*(void **)(proc + 0x6c) + 0x5c));
+        target = *(void **)((char *)*(void **)(proc + 0x6c) + 0x84);
+        res = FindWorkValue(proc, -0x1000, 0);
+        if (res != 0) {
+            SetObjectText(res, target);
+        }
+        ProcJumpToLabel(proc, 0x20);
+    }
 }
 
 void fn_801B2DA8(void *arg0) {
@@ -1367,70 +1313,30 @@ void fn_801B2E3C(void *arg0) {
     }
 }
 
-asm void fn_801B2EBC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x4c
-    bl HeapAlloc
-    mr. r0, r3
-    beq LB2efc
-    li r4, 0x138
-    li r5, 0x6c
-    li r6, 0x108
-    li r7, 0xd0
-    li r8, 0x226
-    bl fn_801B31E4
-    mr r0, r3
-    LB2efc:
-    stw r0, 0x40(r31)
-    lwz r4, 0x40(r31)
-    cmplwi r4, 0x0
-    beq LB2f18
-    lwz r3, 0x4(r4)
-    addi r0, r3, 0x1
-    stw r0, 0x4(r4)
-    LB2f18:
-    lwz r3, 0x40(r31)
-    li r4, 0x0
-    li r0, 0x38
-    sth r4, 0x8(r3)
-    lwz r3, 0x40(r31)
-    sth r0, 0x46(r3)
-    lwz r3, 0x40(r31)
-    bl fn_80134CE8
-    lwz r4, 0x40(r31)
-    li r5, 0x8
-    li r0, 0x0
-    mr r3, r31
-    sth r5, 0x24(r4)
-    lwz r4, 0x40(r31)
-    stb r0, 0x3c(r4)
-    lwz r4, 0x40(r31)
-    bl AddWorkValue
-    lwz r3, 0x6c(r31)
-    mr r4, r31
-    lwz r3, 0x4(r3)
-    bl fn_8011D908
-    lwz r6, 0x6c(r31)
-    mr r3, r31
-    li r4, -0x1000
-    li r5, 0x0
-    lwz r31, 0x80(r6)
-    bl FindWorkValue
-    cmplwi r3, 0x0
-    beq LB2f94
-    mr r4, r31
-    bl SetObjectText
-    LB2f94:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B2EBC(void *arg0) {
+    void *res = HeapAlloc(0x4c);
+    void *target;
+    unsigned int found;
+
+    if (res != 0) {
+        res = ((void *(*)(void *, int, int, int, int, int))fn_801B31E4)(res, 0x138, 0x6c, 0x108, 0xd0, 0x226);
+    }
+    *(void **)((char *)arg0 + 0x40) = res;
+    if (*(void **)((char *)arg0 + 0x40) != 0) {
+        *(int *)((char *)*(void **)((char *)arg0 + 0x40) + 4) += 1;
+    }
+    *(short *)((char *)*(void **)((char *)arg0 + 0x40) + 8) = 0;
+    *(short *)((char *)*(void **)((char *)arg0 + 0x40) + 0x46) = 0x38;
+    fn_80134CE8(*(void **)((char *)arg0 + 0x40));
+    *(short *)((char *)*(void **)((char *)arg0 + 0x40) + 0x24) = 8;
+    *(unsigned char *)((char *)*(void **)((char *)arg0 + 0x40) + 0x3c) = 0;
+    AddWorkValue(arg0, *(void **)((char *)arg0 + 0x40));
+    fn_8011D908(*(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 4), arg0);
+    target = *(void **)((char *)*(void **)((char *)arg0 + 0x6c) + 0x80);
+    found = FindWorkValue(arg0, -0x1000, 0);
+    if (found != 0) {
+        SetObjectText(found, target);
+    }
 }
 
 asm void fn_801B2FA8(...) {

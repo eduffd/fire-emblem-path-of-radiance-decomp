@@ -850,114 +850,52 @@ void fn_801F726C(void *arg0) {
     HeapFree(p);
 }
 
-asm void fn_801F72A4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r4, lbl_80367240(r0)
-    lwz r31, 0x30(r3)
-    lwz r3, 0x4(r4)
-    lwz r0, 0x8(r4)
-    lwz r5, 0xc(r4)
-    xor r0, r0, r3
-    lha r6, 0x18(r31)
-    and r3, r3, r0
-    rlwinm. r0, r3, 0, 23, 23
-    beq LF7350
-    cmpwi r6, 0x0
-    bne LF732c
-    lis r3, lbl_80280D38@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x186
-    bl StartSoundEffect
-    lha r0, 0x6(r31)
-    add r3, r31, r0
-    lbz r3, 0xc8(r3)
-    addi r3, r3, 0x5b
-    bl fn_80006160
-    li r3, 0x1f
-    bl fn_80006220
-    mr r3, r30
-    li r4, 0x2
-    bl ProcJumpToLabel
-    b LF741c
-    LF732c:
-    lis r3, lbl_80280D38@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x196
-    bl StartSoundEffect
-    mr r3, r30
-    li r4, 0x0
-    bl ProcJumpToLabel
-    b LF741c
-    LF7350:
-    rlwinm. r0, r3, 0, 22, 22
-    beq LF737c
-    lis r3, lbl_80280D38@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x1a6
-    bl StartSoundEffect
-    mr r3, r30
-    li r4, 0x0
-    bl ProcJumpToLabel
-    b LF741c
-    LF737c:
-    lis r3, 0x100
-    addi r0, r3, 0x1
-    and. r0, r5, r0
-    beq LF73bc
-    li r0, 0x0
-    li r4, 0x4
-    sth r0, 0x18(r31)
-    li r3, 0x1bd
-    li r0, 0x3d
-    sth r4, 0x1e(r31)
-    lha r4, 0x1a(r31)
-    sth r4, 0x20(r31)
-    lha r4, 0x1c(r31)
-    sth r4, 0x22(r31)
-    sth r3, 0x24(r31)
-    sth r0, 0x26(r31)
-    LF73bc:
-    lis r3, 0x200
-    addi r0, r3, 0x2
-    and. r0, r5, r0
-    beq LF73fc
-    li r0, 0x1
-    li r4, 0x4
-    sth r0, 0x18(r31)
-    li r3, 0x1fe
-    li r0, 0x3d
-    sth r4, 0x1e(r31)
-    lha r4, 0x1a(r31)
-    sth r4, 0x20(r31)
-    lha r4, 0x1c(r31)
-    sth r4, 0x22(r31)
-    sth r3, 0x24(r31)
-    sth r0, 0x26(r31)
-    LF73fc:
-    lha r0, 0x18(r31)
-    cmpw r6, r0
-    beq LF741c
-    lis r3, lbl_80280D38@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x1b6
-    bl StartSoundEffect
-    LF741c:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F72A4(void *arg0) {
+    void *g = (void *)lbl_80367240;
+    unsigned char *p = *(unsigned char **)((char *)arg0 + 0x30);
+    int a = *(int *)((char *)g + 4);
+    int b = *(int *)((char *)g + 8);
+    int f = *(int *)((char *)g + 0xc);
+    int m = a & (b ^ a);
+    int old = *(short *)(p + 0x18);
+
+    if (m & 0x100) {
+        if (old == 0) {
+            ((void (*)(unsigned char *, int))StartSoundEffect)(
+                lbl_80280D38 + 0x186, 100);
+            ((void (*)(int))fn_80006160)(p[*(short *)(p + 6) + 0xc8] + 0x5b);
+            ((void (*)(int))fn_80006220)(31);
+            ((void (*)(void *, int))ProcJumpToLabel)(arg0, 2);
+        } else {
+            ((void (*)(unsigned char *, int))StartSoundEffect)(
+                lbl_80280D38 + 0x196, 100);
+            ((void (*)(void *, int))ProcJumpToLabel)(arg0, 0);
+        }
+    } else if (m & 0x200) {
+        ((void (*)(unsigned char *, int))StartSoundEffect)(
+            lbl_80280D38 + 0x1a6, 100);
+        ((void (*)(void *, int))ProcJumpToLabel)(arg0, 0);
+    } else {
+        if (f & 0x1000001) {
+            *(short *)(p + 0x18) = 0;
+            *(short *)(p + 0x1e) = 4;
+            *(short *)(p + 0x20) = *(short *)(p + 0x1a);
+            *(short *)(p + 0x22) = *(short *)(p + 0x1c);
+            *(short *)(p + 0x24) = 0x1bd;
+            *(short *)(p + 0x26) = 0x3d;
+        }
+        if (f & 0x2000002) {
+            *(short *)(p + 0x18) = 1;
+            *(short *)(p + 0x1e) = 4;
+            *(short *)(p + 0x20) = *(short *)(p + 0x1a);
+            *(short *)(p + 0x22) = *(short *)(p + 0x1c);
+            *(short *)(p + 0x24) = 0x1fe;
+            *(short *)(p + 0x26) = 0x3d;
+        }
+        if (old != *(short *)(p + 0x18))
+            ((void (*)(unsigned char *, int))StartSoundEffect)(
+                lbl_80280D38 + 0x1b6, 100);
+    }
 }
 
 asm void fn_801F7434(...) {
@@ -1073,108 +1011,51 @@ asm void fn_801F7434(...) {
     blr
 }
 
-asm void fn_801F75D4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r4, lbl_80367240(r0)
-    lwz r31, 0x30(r3)
-    lwz r3, 0x4(r4)
-    lwz r0, 0x8(r4)
-    lwz r4, 0xc(r4)
-    xor r0, r0, r3
-    lha r5, 0x6(r31)
-    and r3, r3, r0
-    rlwinm. r0, r3, 0, 23, 23
-    beq LF7638
-    lis r3, lbl_80280D38@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x196
-    bl StartSoundEffect
-    mr r3, r30
-    li r4, 0x1
-    bl ProcJumpToLabel
-    b LF7738
-    LF7638:
-    rlwinm. r0, r3, 0, 22, 22
-    beq LF766c
-    lis r3, lbl_80280D38@ha
-    li r4, 0x64
-    addi r3, r3, lbl_80280D38@l
-    addi r3, r3, 0x1a6
-    bl StartSoundEffect
-    li r3, 0x6
-    bl fn_80006220
-    mr r3, r30
-    li r4, 0x2
-    bl ProcJumpToLabel
-    b LF7738
-    LF766c:
-    lis r3, 0x800
-    addi r0, r3, 0x8
-    and. r0, r4, r0
-    beq LF7698
-    subi r0, r5, 0x1
-    sth r0, 0x6(r31)
-    lha r0, 0x6(r31)
-    cmpwi r0, 0x0
-    bge LF7698
-    li r0, 0x0
-    sth r0, 0x6(r31)
-    LF7698:
-    lis r3, 0x400
-    addi r0, r3, 0x4
-    and. r0, r4, r0
-    beq LF76cc
-    lha r3, 0x6(r31)
-    addi r0, r3, 0x1
-    sth r0, 0x6(r31)
-    lbz r3, 0x94(r31)
-    lha r0, 0x6(r31)
-    subi r3, r3, 0x1
-    cmpw r0, r3
-    ble LF76cc
-    sth r3, 0x6(r31)
-    LF76cc:
-    lha r4, 0x6(r31)
-    cmpw r5, r4
-    beq LF7738
-    li r0, 0x4
-    lis r3, lbl_80280D38@ha
-    sth r0, 0xc(r31)
-    mulli r4, r4, 0x18
-    addi r3, r3, lbl_80280D38@l
-    lha r6, 0x8(r31)
-    li r5, 0x31
-    addi r0, r4, 0x78
-    addi r3, r3, 0x222
-    sth r6, 0xe(r31)
-    li r4, 0x64
-    lha r6, 0xa(r31)
-    sth r6, 0x10(r31)
-    sth r5, 0x12(r31)
-    sth r0, 0x14(r31)
-    bl StartSoundEffect
-    lbz r3, 0x89(r31)
-    li r0, 0x0
-    stb r3, 0x8a(r31)
-    lha r3, 0x6(r31)
-    add r3, r31, r3
-    lbz r3, 0xc8(r3)
-    stb r3, 0x89(r31)
-    sth r0, 0x8c(r31)
-    LF7738:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F75D4(void *arg0) {
+    void *g = (void *)lbl_80367240;
+    unsigned char *p = *(unsigned char **)((char *)arg0 + 0x30);
+    int a = *(int *)((char *)g + 4);
+    int b = *(int *)((char *)g + 8);
+    int f = *(int *)((char *)g + 0xc);
+    int m = a & (b ^ a);
+    short old = *(short *)(p + 6);
+    short cur;
+
+    if (m & 0x100) {
+        ((void (*)(unsigned char *, int))StartSoundEffect)(
+            lbl_80280D38 + 0x196, 100);
+        ((void (*)(void *, int))ProcJumpToLabel)(arg0, 1);
+    } else if (m & 0x200) {
+        ((void (*)(unsigned char *, int))StartSoundEffect)(
+            lbl_80280D38 + 0x1a6, 100);
+        ((void (*)(int))fn_80006220)(6);
+        ((void (*)(void *, int))ProcJumpToLabel)(arg0, 2);
+    } else {
+        if (f & 0x08000008) {
+            *(short *)(p + 6) = old - 1;
+            if (*(short *)(p + 6) < 0)
+                *(short *)(p + 6) = 0;
+        }
+        if (f & 0x04000004) {
+            *(short *)(p + 6) = *(short *)(p + 6) + 1;
+            if (*(short *)(p + 6) > (int)*(unsigned char *)(p + 0x94) - 1)
+                *(short *)(p + 6) = (int)*(unsigned char *)(p + 0x94) - 1;
+        }
+        cur = *(short *)(p + 6);
+        if (old != cur) {
+            *(short *)(p + 0xc) = 4;
+            *(short *)(p + 0xe) = *(short *)(p + 8);
+            *(short *)(p + 0x10) = *(short *)(p + 0xa);
+            *(short *)(p + 0x12) = 0x31;
+            *(short *)(p + 0x14) = cur * 0x18 + 0x78;
+            ((void (*)(unsigned char *, int))StartSoundEffect)(
+                lbl_80280D38 + 0x222, 100);
+            *(unsigned char *)(p + 0x8a) = *(unsigned char *)(p + 0x89);
+            *(unsigned char *)(p + 0x89) =
+                p[*(short *)(p + 6) + 0xc8];
+            *(short *)(p + 0x8c) = 0;
+        }
+    }
 }
 
 void fn_801F7750(void *arg0) {

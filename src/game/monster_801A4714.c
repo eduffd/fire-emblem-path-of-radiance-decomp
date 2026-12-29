@@ -1,3 +1,4 @@
+extern void fn_801A73E4(char *arg0, void *arg1, void *arg2);
 
 
 extern void __register_global_object(...);
@@ -19,8 +20,8 @@ extern void fn_8001D580(void *arg0);
 extern void fn_8001D8A8(...);
 extern void fn_8001DDC4(...);
 extern void fn_8001DDE8(...);
-extern void fn_8002011C(...);
-extern void SetActiveMapGrid(...);
+extern void fn_8002011C(char *, unsigned char, unsigned char, unsigned char, unsigned char);
+extern void SetActiveMapGrid(char *, int);
 extern void fn_800331D4(...);
 extern void fn_8003333C(...);
 extern void fn_800333DC(...);
@@ -39,8 +40,8 @@ extern void fn_800378CC(...);
 extern void fn_80037904(...);
 extern void fn_80037C20(...);
 extern void fn_80038128(...);
-extern void fn_8003816C(...);
-extern void fn_800381EC(...);
+extern void fn_8003816C(void *, unsigned char, unsigned char);
+extern void fn_800381EC(void *, int);
 extern void fn_8003863C(...);
 extern void fn_800386B0(...);
 extern void fn_8003A5B4(...);
@@ -90,13 +91,13 @@ extern void fn_801A8DA4(...);
 extern void fn_801A8F14(void *, void *);
 extern void fn_801A8F80(...);
 extern void fn_801A949C(...);
-extern void fn_801A94B0(...);
+extern void fn_801A94B0(void *);
 extern void fn_801A9600(void *arg0);
 extern void fn_801A96FC(...);
-extern void fn_801A981C(...);
+extern void fn_801A981C(void *, int, int);
 extern void fn_801A99E8(...);
-extern void fn_801A9C0C(...);
-extern void fn_801A9CB8(...);
+extern void fn_801A9C0C(void *);
+extern void fn_801A9CB8(void *, void *);
 extern void fn_801A9EB8(void *);
 extern unsigned char fn_801B8550(void *);
 extern void fn_801B8674(...);
@@ -2649,89 +2650,30 @@ asm void fn_801A7218(...) {
     blr
 }
 
-asm void fn_801A73E4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r5
-    stw r30, 0x18(r1)
-    mr r30, r3
-    stw r29, 0x14(r1)
-    mr r29, r4
-    bl fn_801A9EB8
-    addi r3, r30, 0x2e0
-    bl fn_801A9EB8
-    addi r3, r30, 0x5c0
-    bl fn_801A9EB8
-    addi r3, r30, 0x8a0
-    bl fn_800340F0
-    li r0, 0x0
-    mr r3, r30
-    stw r0, 0xca8(r30)
-    mr r4, r29
-    stw r0, 0xcac(r30)
-    stw r0, 0xcb0(r30)
-    stw r0, 0xcb4(r30)
-    stw r0, 0xcbc(r30)
-    stw r0, 0xcc0(r30)
-    bl fn_801A9CB8
-    addi r3, r30, 0x2e0
-    bl fn_801A9C0C
-    li r0, 0x0
-    lis r3, MapGrid@ha
-    stw r0, 0x560(r30)
-    addi r3, r3, MapGrid@l
-    li r4, 0x6
-    bl SetActiveMapGrid
-    lis r3, MapGrid@ha
-    lbz r4, 0x19e(r30)
-    lbz r5, 0x19f(r30)
-    addi r3, r3, MapGrid@l
-    li r6, 0x64
-    li r7, 0xf
-    bl fn_8002011C
-    lbz r0, 0x1(r31)
-    lis r3, MapGrid@ha
-    lbz r4, 0x0(r31)
-    addi r5, r3, MapGrid@l
-    extsb r0, r0
-    addi r3, r30, 0x2e0
-    addis r5, r5, 0x1
-    extsb r4, r4
-    slwi r0, r0, 6
-    lwz r5, 0x4190(r5)
-    add r0, r4, r0
-    slwi r0, r0, 1
-    lhax r0, r5, r0
-    stw r0, 0xca8(r30)
-    lbz r0, 0x5(r31)
-    stb r0, 0x48b(r30)
-    lbz r4, 0x4(r31)
-    bl fn_800381EC
-    li r0, 0x0
-    addi r3, r30, 0x2e0
-    stw r0, 0x474(r30)
-    lbz r4, 0x0(r31)
-    lbz r5, 0x1(r31)
-    bl fn_8003816C
-    lwz r0, 0xcac(r30)
-    mr r3, r30
-    li r5, -0x1
-    ori r0, r0, 0x101
-    stw r0, 0xcac(r30)
-    lwz r4, 0xca8(r30)
-    bl fn_801A981C
-    mr r3, r30
-    bl fn_801A94B0
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801A73E4(char *arg0, void *arg1, void *arg2) {
+    fn_801A9EB8(arg0);
+    fn_801A9EB8(arg0 + 0x2e0);
+    fn_801A9EB8((char *)arg0 + 0x5c0);
+    fn_800340F0((char *)arg0 + 0x8a0);
+    *(int *)((char *)arg0 + 0xca8) = 0;
+    *(int *)((char *)arg0 + 0xcac) = 0;
+    *(int *)((char *)arg0 + 0xcb0) = 0;
+    *(int *)((char *)arg0 + 0xcb4) = 0;
+    *(int *)((char *)arg0 + 0xcbc) = 0;
+    *(int *)((char *)arg0 + 0xcc0) = 0;
+    fn_801A9CB8(arg0, arg1);
+    fn_801A9C0C(arg0 + 0x2e0);
+    *(int *)((char *)arg0 + 0x560) = 0;
+    SetActiveMapGrid(MapGrid, 6);
+    fn_8002011C(MapGrid, *(unsigned char *)((char *)arg0 + 0x19e), *(unsigned char *)((char *)arg0 + 0x19f), 0x64, 0xf);
+    *(int *)((char *)arg0 + 0xca8) = ((short *)*(int *)(MapGrid + 0x14190))[(signed char)((unsigned char *)arg2)[0] + ((signed char)((unsigned char *)arg2)[1] << 6)];
+    *(unsigned char *)((char *)arg0 + 0x48b) = ((unsigned char *)arg2)[5];
+    fn_800381EC(arg0 + 0x2e0, ((unsigned char *)arg2)[4]);
+    *(int *)((char *)arg0 + 0x474) = 0;
+    fn_8003816C(arg0 + 0x2e0, ((unsigned char *)arg2)[0], ((unsigned char *)arg2)[1]);
+    *(int *)((char *)arg0 + 0xcac) |= 0x101;
+    fn_801A981C(arg0, *(int *)((char *)arg0 + 0xca8), -1);
+    fn_801A94B0(arg0);
 }
 
 void fn_801A7528(void *arg0, void *arg1) {
