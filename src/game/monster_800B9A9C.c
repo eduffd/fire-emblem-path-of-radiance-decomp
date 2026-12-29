@@ -993,111 +993,60 @@ asm void fn_800BA75C(...) {
     blr
 }
 
-asm void fn_800BA784(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    li r3, 0x3
-    stw r0, 0x34(r1)
-    addi r4, r1, 0x10
-    stw r31, 0x2c(r1)
-    stw r30, 0x28(r1)
-    stw r29, 0x24(r1)
-    bl BuildPhaseForceMask
-    li r31, 0x1
-    Lba7ac:
-    clrlwi. r3, r31, 24
-    beq Lba7cc
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r3, r0, r4
-    b Lba7d0
-    Lba7cc:
-    li r3, 0x0
-    Lba7d0:
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    beq Lba82c
-    lwz r5, 0x190(r3)
-    addi r4, r1, 0x10
-    lbz r0, 0x8(r5)
-    lbzx r0, r4, r0
-    cmplwi r0, 0x0
-    beq Lba82c
-    lwz r30, 0x194(r3)
-    cmplwi r30, 0x0
-    beq Lba82c
-    lwz r0, 0x1a0(r3)
-    rlwinm. r0, r0, 0, 30, 30
-    beq Lba82c
-    lbz r4, 0x19e(r3)
-    lbz r5, 0x19f(r3)
-    bl fn_8003EA24
-    cmplwi r30, 0x0
-    beq Lba82c
-    lwz r0, 0x1a0(r30)
-    clrrwi r0, r0, 1
-    stw r0, 0x1a0(r30)
-    Lba82c:
-    addi r31, r31, 0x1
-    cmpwi r31, 0x9f
-    ble Lba7ac
-    lis r3, lbl_802CA264@ha
-    addi r3, r3, lbl_802CA264@l
-    lwz r3, 0x4(r3)
-    b Lba854
-    Lba848:
-    lwz r30, 0x180(r3)
-    bl fn_8003DFB8
-    mr r3, r30
-    Lba854:
-    cmplwi r3, 0x0
-    bne Lba848
-    addi r4, r1, 0x8
-    li r3, 0x3
-    bl BuildPhaseForceMask
-    lis r3, UnitTable@ha
-    addi r31, r1, 0x8
-    addi r30, r3, UnitTable@l
-    li r29, 0x1
-    Lba878:
-    clrlwi. r3, r29, 24
-    beq Lba890
-    subi r0, r3, 0x1
-    mulli r0, r0, 0x280
-    add r3, r30, r0
-    b Lba894
-    Lba890:
-    li r3, 0x0
-    Lba894:
-    lwz r0, 0x188(r3)
-    cmplwi r0, 0x0
-    beq Lba8b8
-    lwz r4, 0x190(r3)
-    lbz r0, 0x8(r4)
-    lbzx r0, r31, r0
-    cmplwi r0, 0x0
-    beq Lba8b8
-    bl fn_8003DFB8
-    Lba8b8:
-    addi r29, r29, 0x1
-    cmpwi r29, 0x9f
-    ble Lba878
-    lis r3, MapGrid@ha
-    addi r3, r3, MapGrid@l
-    bl fn_8002297C
-    bl GetEventProcInstance
-    bl fn_800C1060
-    lwz r0, 0x34(r1)
-    li r3, 0x1
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    lwz r29, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+int fn_800BA784(void) {
+    void *unit;
+    void *p;
+    void *sub;
+    void *node;
+    void *next;
+    int i;
+    int j;
+    unsigned char buffer[8];
+    unsigned char buffer2[8];
+
+    ((void (*)(int, void *))BuildPhaseForceMask)(3, buffer);
+    for (i = 1; i <= 0x9f; i++) {
+        unsigned char idx = i;
+        unit = idx != 0 ? UnitTable + (idx - 1) * 0x280 : 0;
+        if (*(unsigned int *)((char *)unit + 0x188) != 0) {
+            p = *(void **)((char *)unit + 0x190);
+            if (buffer[*(unsigned char *)((char *)p + 8)] != 0) {
+                sub = *(void **)((char *)unit + 0x194);
+                if (sub == 0) {
+                    continue;
+                }
+                if ((*(unsigned int *)((char *)unit + 0x1a0) & 2) != 0) {
+                    ((void (*)(void *, unsigned char, unsigned char))fn_8003EA24)(unit,
+                        *(unsigned char *)((char *)unit + 0x19e),
+                        *(unsigned char *)((char *)unit + 0x19f));
+                    if (sub == 0) {
+                        continue;
+                    }
+                    *(unsigned int *)((char *)sub + 0x1a0) &= ~1u;
+                }
+            }
+        }
+    }
+    node = *(void **)(lbl_802CA264 + 4);
+    while (node != 0) {
+        next = *(void **)((char *)node + 0x180);
+        fn_8003DFB8(node);
+        node = next;
+    }
+    ((void (*)(int, void *))BuildPhaseForceMask)(3, buffer2);
+    for (j = 1; j <= 0x9f; j++) {
+        unsigned char idx = j;
+        unit = idx != 0 ? UnitTable + (idx - 1) * 0x280 : 0;
+        if (*(unsigned int *)((char *)unit + 0x188) != 0) {
+            p = *(void **)((char *)unit + 0x190);
+            if (buffer2[*(unsigned char *)((char *)p + 8)] != 0) {
+                fn_8003DFB8(unit);
+            }
+        }
+    }
+    fn_8002297C(MapGrid);
+    ((void (*)(void *))fn_800C1060)(GetEventProcInstance());
+    return 1;
 }
 
 int fn_800BA8F8(unsigned char arg0) {

@@ -1,21 +1,39 @@
+typedef struct {
+    unsigned char pad[0x40];
+    void *vtable;
+    unsigned char pad44[4];
+    void *ptr48;
+    void *ptr4c;
+    void *ptr50;
+    void *ptr54;
+    unsigned char arr58[4];
+    void *ptr5c;
+    void *ptr60;
+    void *ptr64;
+    unsigned char arr68[4];
+    void *ptr6c;
+} Obj;
+
+
+extern void* fn_800DDD08(Obj* arg0, short arg1);
 
 extern void fn_800056CC(...);
 extern void fn_8005C144(...);
-extern void fn_8005C7E8(...);
+extern void fn_8005C7E8(void *);
 extern void fn_8005C82C(...);
 extern void fn_8005C84C(...);
 extern void fn_8006140C(...);
 extern void fn_800616A0(...);
 extern void fn_80061870(...);
-extern void fn_80063934(...);
+extern void fn_80063934(void *);
 extern void fn_800639B4(...);
-extern void fn_80065E68(...);
+extern void fn_80065E68(void *);
 extern void fn_80065EE8(...);
-extern void fn_8006CC6C(...);
+extern void fn_8006CC6C(void *);
 extern void fn_8006CE14(...);
 extern void fn_8006D8E8(...);
 extern void fn_8006D948(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void *);
 extern void fn_800C8CB4(...);
 extern void fn_800C8D58(...);
 extern void FindTableRecord(...);
@@ -33,15 +51,15 @@ extern void fn_800CB8A4(...);
 extern void ConcatString(...);
 extern void fn_800D59CC(...);
 extern void fn_800D5D04(...);
-extern void fn_800D6374(...);
+extern void fn_800D6374(void *, void *);
 extern void fn_800D6878(...);
 extern void fn_800DE73C(...);
-extern void fn_800DE9FC(...);
-extern void fn_800DEA50(...);
-extern void fn_800DEF00(...);
+extern void fn_800DE9FC(void **);
+extern void fn_800DEA50(void *, void *);
+extern void fn_800DEF00(void *);
 extern void fn_800DEF4C(...);
 extern void fn_800DEF6C(...);
-extern void fn_800DF724(...);
+extern void fn_800DF724(void *, short);
 extern void fn_800DF7A0(...);
 extern void fn_800DFAE0(...);
 extern void fn_800E788C(...);
@@ -80,89 +98,41 @@ void* fn_800DDC90(void* arg0) {
     return p;
 }
 
-asm void fn_800DDD08(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr. r31, r3
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r4
-    beq LDde08
-    lis r3, lbl_8028DFA8@ha
-    addi r0, r3, lbl_8028DFA8@l
-    stw r0, 0x40(r31)
-    lwz r3, 0x4c(r31)
-    cmplwi r3, 0x0
-    beq LDdd48
-    bl fn_80065E68
-    LDdd48:
-    lwz r3, 0x50(r31)
-    cmplwi r3, 0x0
-    beq LDdd58
-    bl fn_8006CC6C
-    LDdd58:
-    lwz r0, 0x64(r31)
-    addi r30, r31, 0x5c
-    stw r0, 0x8(r1)
-    b LDdd80
-    LDdd68:
-    lwz r3, 0x18(r3)
-    cmplwi r3, 0x0
-    beq LDdd78
-    bl fn_80063934
-    LDdd78:
-    addi r3, r1, 0x8
-    bl fn_800DE9FC
-    LDdd80:
-    lwz r3, 0x8(r1)
-    cmplw r3, r30
-    bne LDdd68
-    addi r3, r31, 0x58
-    bl fn_800DEF00
-    lwz r3, 0x48(r31)
-    cmplwi r3, 0x0
-    beq LDdda4
-    bl fn_8005C7E8
-    LDdda4:
-    addic. r0, r31, 0x68
-    beq LDddc8
-    addic. r0, r31, 0x68
-    beq LDddc8
-    lwz r4, 0x6c(r31)
-    cmplwi r4, 0x0
-    beq LDddc8
-    addi r3, r31, 0x68
-    bl fn_800D6374
-    LDddc8:
-    addic. r0, r31, 0x58
-    beq LDddec
-    addic. r0, r31, 0x58
-    beq LDddec
-    lwz r4, 0x0(r30)
-    cmplwi r4, 0x0
-    beq LDddec
-    addi r3, r31, 0x58
-    bl fn_800DEA50
-    LDddec:
-    mr r3, r31
-    li r4, 0x0
-    bl fn_800DF724
-    extsh. r0, r29
-    ble LDde08
-    mr r3, r31
-    bl OperatorDelete
-    LDde08:
-    lwz r0, 0x24(r1)
-    mr r3, r31
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void* fn_800DDD08(Obj* arg0, short arg1) {
+    void *node, *p;
+    if (arg0) {
+        arg0->vtable = lbl_8028DFA8;
+        if (arg0->ptr4c != 0)
+            fn_80065E68(arg0->ptr4c);
+        if (arg0->ptr50 != 0)
+            fn_8006CC6C(arg0->ptr50);
+        node = arg0->ptr64;
+        while (node != (void*)((char*)arg0 + 0x5c)) {
+            p = *(void**)((char*)node + 0x18);
+            if (p != 0)
+                fn_80063934(p);
+            fn_800DE9FC(&node);
+        }
+        fn_800DEF00(arg0->arr58);
+        if (arg0->ptr48 != 0)
+            fn_8005C7E8(arg0->ptr48);
+        if (arg0->arr68) {
+            if (arg0->arr68) {
+                if (arg0->ptr6c != 0)
+                    fn_800D6374(arg0->arr68, arg0->ptr6c);
+            }
+        }
+        if (arg0->arr58) {
+            if (arg0->arr58) {
+                if (*(void**)((char*)arg0 + 0x5c) != 0)
+                    fn_800DEA50(arg0->arr58, *(void**)((char*)arg0 + 0x5c));
+            }
+        }
+        fn_800DF724(arg0, 0);
+        if (arg1 > 0)
+            OperatorDelete(arg0);
+    }
+    return arg0;
 }
 
 asm void fn_800DDE28(...) {

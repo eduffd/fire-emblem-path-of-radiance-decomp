@@ -1,3 +1,15 @@
+typedef struct {
+    unsigned int a;
+    unsigned int b;
+} Elem;
+
+typedef struct {
+    unsigned int cap;
+    unsigned int count;
+    void *ptr;
+} Vec;
+
+
 
 
 extern void GXGetTexObjHeight(...);
@@ -50,7 +62,7 @@ extern void fn_800A8A00(...);
 extern void fn_800A8A88(...);
 extern void fn_800C08AC(char *, void *);
 extern void OperatorDelete(void *);
-extern void HeapAlloc(...);
+extern void* HeapAlloc(int arg0);
 extern void fn_80108FA8(...);
 extern void fn_80109020(...);
 extern void fn_80109180(...);
@@ -66,7 +78,7 @@ extern void fn_801F9464(void);
 extern void *fn_801F9D50(void *);
 extern void fn_801FA8B4(...);
 extern void fn_801FAA9C(...);
-extern void fn_801FB048(...);
+extern void fn_801FB048(void *arg0, unsigned int arg1);
 extern void *fn_801FB1C0(void *, short);
 extern void fn_801FB220(...);
 extern void fn_801FB2EC(...);
@@ -77,8 +89,8 @@ extern void MatrixMultiply(...);
 extern void BuildAxisRotationMatrix(...);
 extern void fn_80202574(...);
 extern void fn_802025E8(...);
-extern void fn_8022CF78(...);
-extern void fprintf(...);
+extern void fn_8022CF78(void);
+extern int fprintf(void* arg0, const char* arg1, ...);
 extern void memset(...);
 extern void pow(...);
 extern void sprintf(...);
@@ -2740,109 +2752,57 @@ asm void fn_801FAA9C(...) {
     blr
 }
 
-asm void fn_801FB048(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    stw r0, 0x34(r1)
-    stw r31, 0x2c(r1)
-    mr r31, r3
-    stw r30, 0x28(r1)
-    stw r29, 0x24(r1)
-    mr r29, r4
-    lwz r0, 0x0(r3)
-    cmplw r29, r0
-    ble L801FB1A4
-    lis r3, 0x2000
-    subi r0, r3, 0x1
-    cmplw r29, r0
-    ble L801FB0A8
-    lis r4, __files@ha
-    lis r3, lbl_80281028@ha
-    addi r5, r4, __files@l
-    addi r4, r3, lbl_80281028@l
-    addi r3, r5, 0xa0
-    addi r4, r4, 0x3d8
-    crxor 6,6,6
-    bl fprintf
-    bl fn_8022CF78
-    L801FB0A8:
-    li r0, 0x0
-    slwi r3, r29, 3
-    stw r0, 0x8(r1)
-    stw r0, 0xc(r1)
-    stw r0, 0x10(r1)
-    bl HeapAlloc
-    mr. r30, r3
-    bne L801FB0EC
-    lis r4, __files@ha
-    lis r3, lbl_80281028@ha
-    addi r5, r4, __files@l
-    addi r4, r3, lbl_80281028@l
-    addi r3, r5, 0xa0
-    addi r4, r4, 0x3be
-    crxor 6,6,6
-    bl fprintf
-    bl fn_8022CF78
-    L801FB0EC:
-    stw r30, 0x10(r1)
-    mr r5, r30
-    stw r29, 0x8(r1)
-    lwz r0, 0x4(r31)
-    lwz r4, 0x8(r31)
-    slwi r0, r0, 3
-    add r3, r4, r0
-    addi r0, r3, 0x7
-    subf r0, r4, r0
-    srwi r0, r0, 3
-    mtctr r0
-    cmplw r4, r3
-    bge L801FB150
-    L801FB120:
-    cmplwi r5, 0x0
-    beq L801FB138
-    lwz r3, 0x0(r4)
-    lwz r0, 0x4(r4)
-    stw r3, 0x0(r5)
-    stw r0, 0x4(r5)
-    L801FB138:
-    lwz r3, 0xc(r1)
-    addi r4, r4, 0x8
-    addi r5, r5, 0x8
-    addi r0, r3, 0x1
-    stw r0, 0xc(r1)
-    bdnz L801FB120
-    L801FB150:
-    addi r0, r1, 0x8
-    cmplw r0, r31
-    beq L801FB18C
-    lwz r3, 0x8(r1)
-    lwz r0, 0x0(r31)
-    stw r0, 0x8(r1)
-    stw r3, 0x0(r31)
-    lwz r3, 0x10(r1)
-    lwz r0, 0x8(r31)
-    stw r0, 0x10(r1)
-    stw r3, 0x8(r31)
-    lwz r3, 0xc(r1)
-    lwz r0, 0x4(r31)
-    stw r0, 0xc(r1)
-    stw r3, 0x4(r31)
-    L801FB18C:
-    addi r3, r1, 0x8
-    bl fn_801FB548
-    lwz r3, 0x10(r1)
-    cmplwi r3, 0x0
-    beq L801FB1A4
-    bl OperatorDelete
-    L801FB1A4:
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    lwz r29, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_801FB048(void *arg0, unsigned int arg1) {
+    Vec tmp;
+    char *src;
+    char *dest;
+    char *end;
+    void *newp;
+    unsigned int t;
+    char *tp;
+    if (arg1 <= *(unsigned int*)arg0) {
+        return;
+    }
+    if (arg1 > 0x1FFFFFFFu) {
+        fprintf((char*)__files + 0xa0, (char*)lbl_80281028 + 0x3d8);
+        fn_8022CF78();
+    }
+    tmp.cap = 0;
+    tmp.count = 0;
+    tmp.ptr = 0;
+    newp = HeapAlloc(arg1 * 8);
+    if (newp == 0) {
+        fprintf((char*)__files + 0xa0, (char*)lbl_80281028 + 0x3be);
+        fn_8022CF78();
+    }
+    tmp.ptr = newp;
+    dest = (char*)newp;
+    tmp.cap = arg1;
+    src = *(char**)((char*)arg0 + 8);
+    end = src + *(unsigned int*)((char*)arg0 + 4) * 8;
+    while (src < end) {
+        if (dest != 0) {
+            *(Elem*)dest = *(Elem*)src;
+        }
+        tmp.count = tmp.count + 1;
+        src += 8;
+        dest += 8;
+    }
+    if ((void*)&tmp != arg0) {
+        t = tmp.cap;
+        tmp.cap = *(unsigned int*)arg0;
+        *(unsigned int*)arg0 = t;
+        tp = tmp.ptr;
+        tmp.ptr = *(char**)((char*)arg0 + 8);
+        *(char**)((char*)arg0 + 8) = tp;
+        t = tmp.count;
+        tmp.count = *(unsigned int*)((char*)arg0 + 4);
+        *(unsigned int*)((char*)arg0 + 4) = t;
+    }
+    fn_801FB548(&tmp);
+    if (tmp.ptr != 0) {
+        OperatorDelete(tmp.ptr);
+    }
 }
 
 void *fn_801FB1C0(void *arg0, short arg1) {

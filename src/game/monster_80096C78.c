@@ -1,5 +1,5 @@
 
-extern void GetItemFlags(...);
+extern void *GetItemFlags(void *arg);
 extern void fn_800973F0(...);
 
 extern unsigned char jumptable_80289B20[];
@@ -51,114 +51,45 @@ done:
     return (unsigned char)(count >= 2);
 }
 
-asm void fn_80096D64(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r3, lbl_80367500(r0)
-    lwz r3, 0x0(r3)
-    cmplwi r3, 0x0
-    bne L96d8c
-    li r31, 0x0
-    b L96da0
-    L96d8c:
-    addi r31, r3, 0x28c
-    lwz r0, 0x28c(r3)
-    cmplwi r0, 0x0
-    bne L96da0
-    li r31, 0x0
-    L96da0:
-    cmplwi r31, 0x0
-    beq L96ed4
-    mr r3, r31
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x2
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L96de0
-    li r3, 0x1
-    b L96ed8
-    L96de0:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x8
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L96e18
-    li r3, 0x2
-    b L96ed8
-    L96e18:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x80
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L96e50
-    li r3, 0x1
-    b L96ed8
-    L96e50:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r0, 0xca8(r3)
-    cmpwi r0, 0x1
-    ble L96ed4
-    mr r3, r31
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x40
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L96e9c
-    li r3, 0x1
-    b L96ed8
-    L96e9c:
-    mr r3, r31
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x40
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L96ed4
-    li r3, 0x3
-    b L96ed8
-    L96ed4:
-    li r3, 0x0
-    L96ed8:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_80096D64(void *arg0) {
+    void *t;
+    void *p;
+    unsigned long long v;
+
+    p = *(void**)lbl_80367500;
+    if (p == 0) {
+        t = 0;
+    } else {
+        t = (char*)p + 0x28c;
+        if (*(unsigned int*)t == 0) {
+            t = 0;
+        }
+    }
+    if (t != 0) {
+        v = *(unsigned long long*)GetItemFlags(t);
+        if ((v & 0x2) != 0) {
+            return 1;
+        }
+        v = *(unsigned long long*)GetItemFlags(t);
+        if ((v & 0x0000000800000000ULL) != 0) {
+            return 2;
+        }
+        v = *(unsigned long long*)GetItemFlags(t);
+        if ((v & 0x0000008000000000ULL) != 0) {
+            return 1;
+        }
+        if (*(int*)((char*)BattleAnimState + 0xca8) > 1) {
+            v = *(unsigned long long*)GetItemFlags(t);
+            if ((v & 0x40) != 0) {
+                return 1;
+            }
+            v = *(unsigned long long*)GetItemFlags(t);
+            if ((v & 0x0000004000000000ULL) != 0) {
+                return 3;
+            }
+        }
+    }
+    return 0;
 }
 
 asm void fn_80096EEC(...) {
