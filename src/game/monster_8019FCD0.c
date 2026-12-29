@@ -15,7 +15,7 @@ extern void fn_800187F0(...);
 extern void *fn_80018ADC(void);
 extern void fn_800193CC(float);
 extern void fn_8002297C(void *);
-extern void fn_8003BE50(...);
+extern void fn_8003BE50(void *arg0);
 extern void *GetBMap(void);
 extern void fn_80040DA4(void *);
 extern void fn_8004496C(...);
@@ -23,11 +23,11 @@ extern void fn_80045B9C(void *);
 extern void fn_80045C68(void *);
 extern void fn_80048A3C(unsigned char, unsigned char, unsigned char, void *);
 extern void fn_80048A70(void);
-extern void fn_8004E9D8(...);
-extern void fn_80050C90(...);
+extern void fn_8004E9D8(void *arg0, int arg1);
+extern void fn_80050C90(void *arg0);
 extern void fn_800590D8(...);
 extern void GetEventProcInstance(void);
-extern void HasSkill(...);
+extern int HasSkill(void *bitset, int id);
 extern void fn_80127C48(...);
 extern void fn_8014C798(...);
 extern void fn_8014C7C0(void *, void *);
@@ -604,67 +604,25 @@ asm void fn_801A0434(...) {
     blr
 }
 
-asm void fn_801A05F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    clrlwi. r3, r3, 24
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r4
-    beq LA062C
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r31, r0, r4
-    b LA0630
-    LA062C:
-    li r31, 0x0
-    LA0630:
-    cmplwi r31, 0x0
-    beq LA0644
-    lwz r0, 0x188(r31)
-    cmplwi r0, 0x0
-    bne LA064C
-    LA0644:
-    li r3, 0x0
-    b LA06B4
-    LA064C:
-    clrlwi. r0, r30, 24
-    beq LA0670
-    addi r3, r31, 0x1bc
-    li r4, 0x9
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq LA0670
-    li r3, 0x0
-    b LA06B4
-    LA0670:
-    clrlwi. r0, r30, 24
-    bne LA0694
-    addi r3, r31, 0x1bc
-    li r4, 0x9
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne LA0694
-    li r3, 0x0
-    b LA06B4
-    LA0694:
-    mr r3, r31
-    bl fn_8003BE50
-    mr r3, r31
-    li r4, 0x0
-    bl fn_8004E9D8
-    mr r3, r31
-    bl fn_80050C90
-    li r3, 0x1
-    LA06B4:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A05F4(unsigned char arg0, unsigned char arg1) {
+    unsigned char *unit;
+
+    if (arg0 != 0) {
+        unit = UnitTable + (arg0 - 1) * 0x280;
+    } else {
+        unit = 0;
+    }
+    if (unit == 0 || *(unsigned int *)(unit + 0x188) == 0) {
+        return 0;
+    }
+    if (arg1 != 0 && (unsigned char)HasSkill(unit + 0x1bc, 9) != 0) {
+        return 0;
+    }
+    if (arg1 == 0 && (unsigned char)HasSkill(unit + 0x1bc, 9) == 0) {
+        return 0;
+    }
+    fn_8003BE50(unit);
+    fn_8004E9D8(unit, 0);
+    fn_80050C90(unit);
+    return 1;
 }

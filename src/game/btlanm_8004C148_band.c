@@ -66,7 +66,7 @@ extern void fn_8005AC24(...);
 extern void fn_8005C7E8(...);
 extern void fn_8005F780(...);
 extern void fn_80060060(void *);
-extern void fn_800609DC(...);
+extern void fn_800609DC(void *);
 extern void fn_80060F70(...);
 extern void fn_800616A0(...);
 extern void fn_80066D00(...);
@@ -2119,72 +2119,31 @@ void fn_8004DF20(void *arg0) {
     }
 }
 
-asm void fn_8004DF58(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lbz r6, 0x3(r3)
-    addi r3, r31, 0x1c
-    rlwinm. r0, r6, 0, 28, 28
-    bne L8004E02C
-    lis r4, 0x100
-    lwz r5, 0x1a0(r31)
-    addi r0, r4, 0xfc
-    and. r0, r5, r0
-    beq L8004DF98
-    li r0, 0x0
-    b L8004DFC8
-    L8004DF98:
-    andi. r0, r6, 0x22
-    clrlwi r0, r0, 24
-    cmplwi r0, 0x2
-    beq L8004DFB0
-    li r0, 0x0
-    b L8004DFC8
-    L8004DFB0:
-    lbz r0, 0x27(r31)
-    cmplwi r0, 0x0
-    bne L8004DFC4
-    li r0, 0x0
-    b L8004DFC8
-    L8004DFC4:
-    li r0, 0x1
-    L8004DFC8:
-    clrlwi. r0, r0, 24
-    beq L8004DFD4
-    bl fn_800609DC
-    L8004DFD4:
-    lwz r0, 0x1a0(r31)
-    clrlwi. r0, r0, 31
-    bne L8004E02C
-    lwz r4, 0x190(r31)
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lbz r4, 0x8(r4)
-    lbz r0, 0x11(r3)
-    cmplw r4, r0
-    bne L8004E02C
-    lhz r4, 0x0(r31)
-    lis r3, 0xb60b
-    addi r0, r3, 0x60b7
-    addi r4, r4, 0x1
-    mulhw r0, r0, r4
-    add r0, r0, r4
-    srawi r0, r0, 8
-    srwi r3, r0, 31
-    add r0, r0, r3
-    mulli r0, r0, 0x168
-    subf r0, r0, r4
-    sth r0, 0x0(r31)
-    L8004E02C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8004DF58(void *arg0) {
+    unsigned char flags = *(unsigned char *)((char *)arg0 + 3);
+    char *p = (char *)arg0 + 0x1c;
+    unsigned char shouldCall;
+    if ((flags & 8) != 0) {
+        return;
+    }
+    if ((*(unsigned int *)((char *)arg0 + 0x1a0) & 0x10000fc) != 0) {
+        shouldCall = 0;
+    } else if ((unsigned char)(flags & 0x22) != 2) {
+        shouldCall = 0;
+    } else if (*(unsigned char *)((char *)arg0 + 0x27) == 0) {
+        shouldCall = 0;
+    } else {
+        shouldCall = 1;
+    }
+    if (shouldCall) {
+        fn_800609DC(p);
+    }
+    if ((*(unsigned int *)((char *)arg0 + 0x1a0) & 1) == 0) {
+        if (*(unsigned char *)(*(char **)((char *)arg0 + 0x190) + 8) ==
+            *(unsigned char *)(BMapState + 0x11)) {
+            *(unsigned short *)arg0 = (*(unsigned short *)arg0 + 1) % 360;
+        }
+    }
 }
 
 asm void fn_8004E040(...) {

@@ -19,9 +19,9 @@ extern void ProcClearCallback(void *arg0);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
 extern void MeasureTextWidth(...);
-extern void fn_80016B7C(...);
-extern void fn_8001F85C(...);
-extern void fn_80038128(...);
+extern void *fn_80016B7C(unsigned int key);
+extern unsigned char fn_8001F85C(unsigned char *grid, unsigned char x1, unsigned char y1, unsigned char x2, unsigned char y2);
+extern unsigned char fn_80038128(void *arg0, void *arg1);
 extern int fn_8005C6A0(char *);
 extern void fn_8005C8B4(...);
 extern void fn_8006EEFC(void *, void *);
@@ -37,7 +37,7 @@ extern unsigned char lbl_8027C5A8[];
 extern unsigned char lbl_8027C5C8[];
 extern unsigned char MapGrid[];
 extern unsigned char lbl_803301A8[];
-extern int lbl_80367214;
+extern unsigned int *lbl_80367214;
 extern int lbl_80367240;
 extern double lbl_8036B208;
 extern float lbl_8036B210;
@@ -778,91 +778,49 @@ asm void fn_801B84C0(...) {
     blr
 }
 
-asm void fn_801B8550(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, MapGrid@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, MapGrid@l
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r3
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    addis r28, r4, 0x2
-    lwz r31, lbl_80367214(r0)
-    b Lb8644
-    Lb8584:
-    lbz r0, 0x8(r31)
-    cmplwi r0, 0x2
-    bne Lb8640
-    lwz r4, 0x188(r30)
-    lwz r0, 0x4(r31)
-    cmplw r4, r0
-    bne Lb8640
-    bl fn_80016B7C
-    cmplwi r30, 0x0
-    mr r29, r3
-    beq Lb85b8
-    cmplwi r29, 0x0
-    bne Lb85c0
-    Lb85b8:
-    li r0, 0x0
-    b Lb8630
-    Lb85c0:
-    mr r3, r30
-    mr r4, r29
-    bl fn_80038128
-    clrlwi r0, r3, 24
-    cmplwi r0, 0x1
-    beq Lb85e0
-    li r0, 0x0
-    b Lb8630
-    Lb85e0:
-    li r0, 0x0
-    lis r3, MapGrid@ha
-    stb r0, 0x4eea(r28)
-    addi r3, r3, MapGrid@l
-    lbz r4, 0x19e(r30)
-    lbz r5, 0x19f(r30)
-    lbz r6, 0x19e(r29)
-    lbz r7, 0x19f(r29)
-    bl fn_8001F85C
-    clrlwi. r0, r3, 24
-    bne Lb8614
-    li r0, 0x0
-    b Lb8630
-    Lb8614:
-    lwz r3, 0x190(r30)
-    lwz r0, 0x190(r29)
-    cmplw r3, r0
-    beq Lb862c
-    li r0, 0x0
-    b Lb8630
-    Lb862c:
-    li r0, 0x1
-    Lb8630:
-    clrlwi. r0, r0, 24
-    beq Lb8640
-    li r3, 0x1
-    b Lb8654
-    Lb8640:
-    addi r31, r31, 0xc
-    Lb8644:
-    lwz r3, 0x0(r31)
-    cmplwi r3, 0x0
-    bne Lb8584
-    li r3, 0x0
-    Lb8654:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_801B8550(void *arg0) {
+    void *unit;
+    unsigned char *grid;
+    unsigned int *node;
+    unsigned char found;
+
+    grid = MapGrid + 0x20000;
+    node = lbl_80367214;
+    while (*node != 0) {
+        if (((unsigned char *)node)[8] == 2 &&
+            *(unsigned int *)((char *)arg0 + 0x188) == node[1]) {
+            unit = fn_80016B7C(*node);
+            if (arg0 == 0 || unit == 0) {
+                found = 0;
+                goto test;
+            }
+            if ((unsigned char)fn_80038128(arg0, unit) != 1) {
+                found = 0;
+                goto test;
+            }
+            grid[0x4eea] = 0;
+            if ((unsigned char)fn_8001F85C(MapGrid,
+                    *(unsigned char *)((char *)arg0 + 0x19e),
+                    *(unsigned char *)((char *)arg0 + 0x19f),
+                    *(unsigned char *)((char *)unit + 0x19e),
+                    *(unsigned char *)((char *)unit + 0x19f)) == 0) {
+                found = 0;
+                goto test;
+            }
+            if (*(unsigned int *)((char *)arg0 + 0x190) !=
+                *(unsigned int *)((char *)unit + 0x190)) {
+                found = 0;
+                goto test;
+            }
+            found = 1;
+        test:
+            if (found) {
+                return 1;
+            }
+        }
+        node += 3;
+    }
+    return 0;
 }
 
 asm void fn_801B8674(...) {

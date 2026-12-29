@@ -818,85 +818,57 @@ int fn_800C0190(void* arg0) {
     return fn_800BDD08(&BMapState[0xb4], p);
 }
 
-asm void fn_800C01CC(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    li r3, 0x0
-    stw r30, 0x8(r1)
-    bl fn_80013B60
-    lis r4, BMapState@ha
-    addi r30, r4, BMapState@l
-    b LC0278
-    LC01f8:
-    lbz r0, 0xc(r3)
-    cmpwi r0, 0x6
-    bne LC0274
-    lha r4, 0x18(r3)
-    extsh. r0, r4
-    blt LC0224
-    lbz r0, 0x11(r30)
-    cmpw r4, r0
-    beq LC0224
-    li r0, 0x0
-    b LC0264
-    LC0224:
-    lha r4, 0x14(r3)
-    extsh. r0, r4
-    bne LC0238
-    li r0, 0x1
-    b LC0264
-    LC0238:
-    lha r5, 0x12(r30)
-    cmpw r4, r5
-    ble LC024c
-    li r0, 0x0
-    b LC0264
-    LC024c:
-    lha r0, 0x16(r3)
-    cmpw r0, r5
-    bge LC0260
-    li r0, 0x0
-    b LC0264
-    LC0260:
-    li r0, 0x1
-    LC0264:
-    clrlwi. r0, r0, 24
-    beq LC0274
-    li r0, 0x1
-    b LC0284
-    LC0274:
-    bl fn_80013B60
-    LC0278:
-    cmplwi r3, 0x0
-    bne LC01f8
-    li r0, 0x0
-    LC0284:
-    clrlwi. r0, r0, 24
-    bne LC0294
-    li r3, 0x0
-    b LC02bc
-    LC0294:
-    lis r3, lbl_8028D544@ha
-    mr r4, r31
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0x6
-    lis r4, fn_800C03DC@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800C03DC@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LC02bc:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800C01CC(void *arg0) {
+    void *p;
+    unsigned char *state;
+    short v18;
+    short v14;
+    short v16;
+    short limit;
+    unsigned char ok;
+    unsigned char found;
+
+    p = fn_80013B60(0);
+    state = BMapState;
+    while (p != 0) {
+        if (*((signed char *)p + 0xc) == 6) {
+            v18 = *(short *)((char *)p + 0x18);
+            if (v18 >= 0 && v18 != state[0x11]) {
+                ok = 0;
+            } else {
+                v14 = *(short *)((char *)p + 0x14);
+                if (v14 == 0) {
+                    ok = 1;
+                } else {
+                    limit = *(short *)(state + 0x12);
+                    if (v14 > limit) {
+                        ok = 0;
+                    } else {
+                        v16 = *(short *)((char *)p + 0x16);
+                        if (v16 < limit) {
+                            ok = 0;
+                        } else {
+                            ok = 1;
+                        }
+                    }
+                }
+            }
+            if (ok) {
+                found = 1;
+                goto done;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+done:
+    if (!found) {
+        return 0;
+    }
+    p = CreateProcChild(lbl_8028D544, arg0);
+    *(int *)((char *)p + 0x34) = 6;
+    *(int *)((char *)p + 0x38) = (int)fn_800C03DC;
+    return 1;
 }
 
 asm void fn_800C02D4(...) {

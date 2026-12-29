@@ -47,7 +47,7 @@ extern void fn_801673D0(...);
 extern void fn_8016758C(...);
 extern void fn_801CCEA8(...);
 extern void fn_801CDACC(...);
-extern void fn_801CDB74(...);
+extern void *fn_801CDB74(void *arg0);
 extern void fn_801CDC54(...);
 extern void fn_801CDD10(...);
 extern void fn_801CDDC8(void *arg0, char *arg1);
@@ -601,72 +601,31 @@ asm void fn_801CDACC(...) {
     blr
 }
 
-asm void fn_801CDB74(...) {
-    nofralloc
-    mr r6, r3
-    li r3, 0x0
-    addi r4, r6, 0x3c
-    b LCdb8c
-    LCdb84:
-    addi r3, r3, 0x1
-    addi r4, r4, 0x4
-    LCdb8c:
-    lwz r0, 0x0(r4)
-    cmplwi r0, 0x0
-    bne LCdb84
-    lha r5, 0x70(r6)
-    extsh r3, r3
-    cmplw r3, r5
-    bne LCdbb8
-    slwi r3, r5, 2
-    addi r3, r3, 0x3c
-    add r3, r6, r3
-    blr
-    LCdbb8:
-    slwi r0, r5, 2
-    cmplw r5, r3
-    add r4, r6, r0
-    subf r3, r5, r3
-    addi r4, r4, 0x3c
-    bge LCdc40
-    srwi. r0, r3, 3
-    mtctr r0
-    beq LCdc2c
-    LCdbdc:
-    lwz r0, 0x4(r4)
-    stw r0, 0x0(r4)
-    lwz r0, 0x8(r4)
-    stw r0, 0x4(r4)
-    lwz r0, 0xc(r4)
-    stw r0, 0x8(r4)
-    lwz r0, 0x10(r4)
-    stw r0, 0xc(r4)
-    lwz r0, 0x14(r4)
-    stw r0, 0x10(r4)
-    lwz r0, 0x18(r4)
-    stw r0, 0x14(r4)
-    lwz r0, 0x1c(r4)
-    stw r0, 0x18(r4)
-    lwz r0, 0x20(r4)
-    stw r0, 0x1c(r4)
-    addi r4, r4, 0x20
-    bdnz LCdbdc
-    andi. r3, r3, 0x7
-    beq LCdc40
-    LCdc2c:
-    mtctr r3
-    LCdc30:
-    lwz r0, 0x4(r4)
-    stw r0, 0x0(r4)
-    addi r4, r4, 0x4
-    bdnz LCdc30
-    LCdc40:
-    lha r0, 0x70(r6)
-    slwi r3, r0, 2
-    addi r3, r3, 0x3c
-    add r3, r6, r3
-    blr
+void *fn_801CDB74(void *arg0) {
+    char *base = (char *)arg0;
+    short count = 0;
+    char *p = base + 0x3c;
+    short limit;
+    int i;
+
+    while (*(void **)p != 0) {
+        count++;
+        p += 4;
+    }
+    limit = *(short *)(base + 0x70);
+
+    if ((unsigned int)count == (unsigned int)limit) {
+        return base + 0x3c + limit * 4;
+    }
+    p = base + limit * 4;
+    p += 0x3c;
+    for (i = limit; (unsigned int)i < (unsigned int)count; i++) {
+        *(void **)p = *(void **)(p + 4);
+        p += 4;
+    }
+    return base + 0x3c + *(short *)(base + 0x70) * 4;
 }
+
 
 asm void fn_801CDC54(...) {
     nofralloc
