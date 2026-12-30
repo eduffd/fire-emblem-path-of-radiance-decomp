@@ -7893,105 +7893,33 @@ asm void fn_800910D8(...) {
     blr
 }
 
-asm void fn_8009127C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    lbz r0, 0x1f(r3)
-    extsb. r0, r0
-    beq L912AC
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1bd
-    b L913A4
-    L912AC:
-    lbz r0, 0x20(r3)
-    extsb. r0, r0
-    beq L912C8
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1c4
-    b L913A4
-    L912C8:
-    lbz r0, 0x21(r3)
-    extsb. r0, r0
-    beq L912E4
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1cc
-    b L913A4
-    L912E4:
-    lbz r0, 0x22(r3)
-    extsb. r0, r0
-    beq L91300
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1d5
-    b L913A4
-    L91300:
-    lbz r0, 0x23(r3)
-    extsb. r0, r0
-    beq L9131C
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1de
-    b L913A4
-    L9131C:
-    lbz r0, 0x24(r3)
-    extsb. r0, r0
-    beq L91338
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1e8
-    b L913A4
-    L91338:
-    lbz r0, 0x25(r3)
-    extsb. r0, r0
-    beq L91354
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1f1
-    b L913A4
-    L91354:
-    lbz r0, 0x26(r3)
-    extsb. r0, r0
-    beq L91370
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x1f9
-    b L913A4
-    L91370:
-    lbz r0, 0x28(r3)
-    extsb. r0, r0
-    beq L9138C
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x202
-    b L913A4
-    L9138C:
-    lbz r0, 0x27(r3)
-    extsb. r0, r0
-    beq L913A4
-    lis r3, lbl_8026CD60@ha
-    addi r3, r3, lbl_8026CD60@l
-    addi r3, r3, 0x20c
-    L913A4:
-    bl ResolveMessageText
-    lis r4, lbl_8026CD60@ha
-    mr r5, r31
-    addi r4, r4, lbl_8026CD60@l
-    li r6, 0x1
-    addi r4, r4, 0x1ac
-    bl fn_801B79A0
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8009127C(void *arg0, int arg1) {
+    char *str = (char *)arg0;
+
+    if (*(signed char *)((char *)arg0 + 0x1f)) {
+        str = (char *)lbl_8026CD60 + 0x1bd;
+    } else if (*(signed char *)((char *)arg0 + 0x20)) {
+        str = (char *)lbl_8026CD60 + 0x1c4;
+    } else if (*(signed char *)((char *)arg0 + 0x21)) {
+        str = (char *)lbl_8026CD60 + 0x1cc;
+    } else if (*(signed char *)((char *)arg0 + 0x22)) {
+        str = (char *)lbl_8026CD60 + 0x1d5;
+    } else if (*(signed char *)((char *)arg0 + 0x23)) {
+        str = (char *)lbl_8026CD60 + 0x1de;
+    } else if (*(signed char *)((char *)arg0 + 0x24)) {
+        str = (char *)lbl_8026CD60 + 0x1e8;
+    } else if (*(signed char *)((char *)arg0 + 0x25)) {
+        str = (char *)lbl_8026CD60 + 0x1f1;
+    } else if (*(signed char *)((char *)arg0 + 0x26)) {
+        str = (char *)lbl_8026CD60 + 0x1f9;
+    } else if (*(signed char *)((char *)arg0 + 0x28)) {
+        str = (char *)lbl_8026CD60 + 0x202;
+    } else if (*(signed char *)((char *)arg0 + 0x27)) {
+        str = (char *)lbl_8026CD60 + 0x20c;
+    }
+    fn_801B79A0(ResolveMessageText(str), (int)((char *)lbl_8026CD60 + 0x1ac), arg1, 1);
 }
+
 
 asm void fn_800913D4(...) {
     nofralloc
