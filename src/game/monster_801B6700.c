@@ -25,7 +25,7 @@ extern void fn_8006D948(...);
 extern void fn_8010FF24(...);
 extern void fn_801B69FC(...);
 extern void fn_801B6DAC(void *arg0);
-extern void fn_801B7094(...);
+extern int fn_801B7094(void);
 extern void fn_801B70C8(...);
 extern void fn_801B7188(...);
 extern void fn_801B7260(...);
@@ -648,23 +648,21 @@ asm void fn_801B6F44(...) {
     blr
 }
 
-asm void fn_801B7094(...) {
-    nofralloc
-    lis r4, lbl_802CA264@ha
-    li r3, 0x0
-    addi r4, r4, lbl_802CA264@l
-    lwz r4, 0x48(r4)
-    b LB70bc
-    LB70a8:
-    lwz r0, 0x1a0(r4)
-    lwz r4, 0x184(r4)
-    rlwinm. r0, r0, 0, 16, 16
-    beq LB70bc
-    addi r3, r3, 0x1
-    LB70bc:
-    cmplwi r4, 0x0
-    bne LB70a8
-    blr
+int fn_801B7094(void) {
+    int count;
+    void *node;
+    unsigned int flags;
+
+    count = 0;
+    node = *(void **)(lbl_802CA264 + 0x48);
+    while (node != 0) {
+        flags = *(unsigned int *)((char *)node + 0x1a0);
+        node = *(void **)((char *)node + 0x184);
+        if (flags & 0x8000) {
+            count++;
+        }
+    }
+    return count;
 }
 
 asm void fn_801B70C8(...) {

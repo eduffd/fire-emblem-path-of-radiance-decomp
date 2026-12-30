@@ -12,7 +12,7 @@ extern void Prim2DLoadTexture(...);
 extern void Prim2DSetTextureObject(...);
 extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
-extern void ProcClearCallback(...);
+extern void ProcClearCallback(void* arg0);
 extern void DestroyProcInstance(...);
 extern void ResolveMessageText(...);
 extern void DrawFormattedText(...);
@@ -21,10 +21,10 @@ extern void fn_8006EDA0(...);
 extern void GetEntryByIndex(...);
 extern void OperatorDelete(...);
 extern void HeapFree(...);
-extern void StartSoundEffect(...);
+extern void StartSoundEffect(void* arg0, int arg1);
 extern void GetPaletteColor(...);
-extern void fn_801B767C(...);
-extern void fn_801B7734(...);
+extern int fn_801B767C(void* arg0);
+extern int fn_801B7734(void* arg0);
 extern void fn_801B77F0(...);
 extern unsigned char lbl_8027C5E8[];
 extern char lbl_8036825C;
@@ -82,174 +82,99 @@ asm void fn_801B88D4(...) {
     blr
 }
 
-asm void fn_801B893C(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    lbz r0, lbl_8036825C(r0)
-    lwz r4, lbl_80367240(r0)
-    extsb. r0, r0
-    lwz r31, 0x30(r3)
-    lwz r5, 0x4(r4)
-    lwz r0, 0x8(r4)
-    lwz r30, 0xc(r31)
-    xor r0, r0, r5
-    and r5, r5, r0
-    bne LB8988
-    li r4, 0x0
-    li r0, 0x1
-    stw r4, lbl_80368258(r0)
-    stb r0, lbl_8036825C(r0)
-    LB8988:
-    lwz r4, 0x0(r31)
-    cmpwi r4, 0x6
-    beq LB8B68
-    bge LB8B7C
-    cmpwi r4, 0x0
-    beq LB89A8
-    bge LB89C0
-    b LB8B7C
-    LB89A8:
-    li r3, 0x1
-    li r0, 0x0
-    stw r3, 0x0(r31)
-    stw r0, 0x4(r31)
-    stw r0, lbl_80368258(r0)
-    b LB8B7C
-    LB89C0:
-    lwz r0, 0x224(r30)
-    cmpwi r0, 0x0
-    bne LB89E0
-    li r3, 0x6
-    li r0, 0x0
-    stw r3, 0x0(r31)
-    stw r0, 0x4(r31)
-    b LB8B7C
-    LB89E0:
-    rlwinm. r0, r5, 0, 23, 23
-    bne LB89F0
-    rlwinm. r0, r5, 0, 22, 22
-    beq LB8A44
-    LB89F0:
-    mr r3, r30
-    mr r4, r31
-    li r5, 0x0
-    b LB8A14
-    LB8A00:
-    lwz r0, 0x200(r3)
-    addi r3, r3, 0x4
-    addi r5, r5, 0x1
-    stw r0, 0x10(r4)
-    addi r4, r4, 0x4
-    LB8A14:
-    lwz r0, 0x224(r30)
-    cmpw r5, r0
-    blt LB8A00
-    mr r3, r30
-    bl fn_801B7734
-    stw r3, 0x24(r31)
-    mr r3, r30
-    bl fn_801B767C
-    stw r3, 0x28(r31)
-    li r0, 0x6
-    stw r0, 0x0(r31)
-    b LB8B7C
-    LB8A44:
-    subi r6, r4, 0x1
-    slwi r0, r6, 2
-    add r5, r31, r0
-    add r3, r30, r0
-    lwz r4, 0x10(r5)
-    lwz r0, 0x200(r3)
-    cmpw r4, r0
-    blt LB8AC0
-    stw r0, 0x10(r5)
-    lwz r3, 0x4(r31)
-    addi r0, r3, 0x1
-    stw r0, 0x4(r31)
-    lwz r0, 0x4(r31)
-    cmpwi r0, 0xa
-    blt LB8B7C
-    lwz r3, 0x224(r30)
-    subi r0, r3, 0x1
-    cmpw r6, r0
-    bge LB8AAC
-    lwz r3, 0x0(r31)
-    li r0, 0x0
-    addi r3, r3, 0x1
-    stw r3, 0x0(r31)
-    stw r0, 0x4(r31)
-    stw r0, lbl_80368258(r0)
-    b LB8B7C
-    LB8AAC:
-    li r3, 0x6
-    li r0, 0x0
-    stw r3, 0x0(r31)
-    stw r0, 0x4(r31)
-    b LB8B7C
-    LB8AC0:
-    addi r0, r4, 0x7
-    mr r3, r30
-    stw r0, 0x10(r5)
-    lwz r4, 0x24(r31)
-    addi r0, r4, 0x7
-    stw r0, 0x24(r31)
-    bl fn_801B7734
-    lwz r0, 0x24(r31)
-    cmpw r0, r3
-    ble LB8AF4
-    mr r3, r30
-    bl fn_801B7734
-    stw r3, 0x24(r31)
-    LB8AF4:
-    lwz r4, 0x28(r31)
-    mr r3, r30
-    addi r0, r4, 0x7
-    stw r0, 0x28(r31)
-    bl fn_801B767C
-    lwz r0, 0x28(r31)
-    cmpw r0, r3
-    ble LB8B20
-    mr r3, r30
-    bl fn_801B767C
-    stw r3, 0x28(r31)
-    LB8B20:
-    lwz r0, lbl_80368258(r0)
-    cmpwi r0, 0x0
-    bne LB8B40
-    lis r3, lbl_8027C5E8@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027C5E8@l
-    addi r3, r3, 0x58
-    bl StartSoundEffect
-    LB8B40:
-    lwz r3, lbl_80368258(r0)
-    addi r3, r3, 0x1
-    slwi r0, r3, 30
-    stw r3, lbl_80368258(r0)
-    srwi r3, r3, 31
-    subf r0, r3, r0
-    rotlwi r0, r0, 2
-    add r0, r0, r3
-    stw r0, lbl_80368258(r0)
-    b LB8B7C
-    LB8B68:
-    rlwinm. r0, r5, 0, 23, 23
-    bne LB8B78
-    rlwinm. r0, r5, 0, 22, 22
-    beq LB8B7C
-    LB8B78:
-    bl ProcClearCallback
-    LB8B7C:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801B893C(void* arg0) {
+    void* state;
+    void* other;
+    int flags;
+    int f4;
+    int f8;
+    int mode;
+    int i;
+    char* op;
+    int v;
+    char* sp;
+    int idx;
+    int w;
+
+    f4 = *(int*)((char*)lbl_80367240 + 4);
+    f8 = *(int*)((char*)lbl_80367240 + 8);
+    flags = f4 & (f8 ^ f4);
+    state = *(void**)((char*)arg0 + 0x30);
+    other = *(void**)((char*)state + 0xc);
+    if (lbl_8036825C == 0) {
+        lbl_80368258 = 0;
+        lbl_8036825C = 1;
+    }
+    mode = *(int*)state;
+    switch (mode) {
+    case 0:
+        *(int*)state = 1;
+        *(int*)((char*)state + 4) = 0;
+        lbl_80368258 = 0;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        if (*(int*)((char*)other + 0x224) == 0) {
+            *(int*)state = 6;
+            *(int*)((char*)state + 4) = 0;
+            break;
+        }
+        if ((flags & 0x100) || (flags & 0x200)) {
+            for (i = 0; i < *(int*)((char*)other + 0x224); i++) {
+                *(int*)((char*)state + i * 4 + 0x10) = *(int*)((char*)other + i * 4 + 0x200);
+            }
+            *(int*)((char*)state + 0x24) = fn_801B7734(other);
+            *(int*)((char*)state + 0x28) = fn_801B767C(other);
+            *(int*)state = 6;
+        } else {
+            idx = mode - 1;
+            sp = (char*)state;
+            sp += idx * 4;
+            op = (char*)other;
+            op += idx * 4;
+            v = *(int*)(sp + 0x10);
+            w = *(int*)(op + 0x200);
+            if (v >= w) {
+                *(int*)(sp + 0x10) = w;
+                *(int*)((char*)state + 4) += 1;
+                if (*(int*)((char*)state + 4) < 10) {
+                    break;
+                }
+                if (idx < *(int*)((char*)other + 0x224) - 1) {
+                    *(int*)state += 1;
+                    *(int*)((char*)state + 4) = 0;
+                    lbl_80368258 = 0;
+                } else {
+                    *(int*)state = 6;
+                    *(int*)((char*)state + 4) = 0;
+                }
+            } else {
+                *(int*)(sp + 0x10) = v + 7;
+                *(int*)((char*)state + 0x24) += 7;
+                if (*(int*)((char*)state + 0x24) > fn_801B7734(other)) {
+                    *(int*)((char*)state + 0x24) = fn_801B7734(other);
+                }
+                *(int*)((char*)state + 0x28) += 7;
+                if (*(int*)((char*)state + 0x28) > fn_801B767C(other)) {
+                    *(int*)((char*)state + 0x28) = fn_801B767C(other);
+                }
+                if (lbl_80368258 == 0) {
+                    StartSoundEffect((void*)((char*)lbl_8027C5E8 + 0x58), 0x64);
+                }
+                lbl_80368258++;
+                lbl_80368258 %= 4;
+            }
+        }
+        break;
+    case 6:
+        if ((flags & 0x100) || (flags & 0x200)) {
+            ProcClearCallback(arg0);
+        }
+        break;
+    }
 }
 
 asm void fn_801B8B94(...) {
