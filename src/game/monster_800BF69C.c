@@ -11,8 +11,8 @@ extern void CreateProcInstance(void*, void*);
 extern void* FindNamedEntry(void*, void*);
 extern void* fn_80013B60(void*);
 extern void fn_800142D4(void*);
-extern void fn_8001520C(...);
-extern void BuildPhaseForceMask(...);
+extern void fn_8001520C(char*, unsigned char);
+extern void BuildPhaseForceMask(unsigned char, unsigned char*);
 extern void fn_80018AE4(void);
 extern void fn_80018AF4(void);
 extern unsigned int fn_80019E8C(void *);
@@ -20,7 +20,7 @@ extern void fn_8002846C(void*);
 extern void fn_80089650(int, int);
 extern void fn_8008A290(int, int);
 extern char* fn_800A8704(char **);
-extern void fn_800BA96C(...);
+extern int fn_800BA96C(void);
 extern void fn_800BA9BC(...);
 extern void fn_800BDBC8(void*, void*);
 extern void fn_800BDC68(void*, void*);
@@ -327,127 +327,56 @@ int fn_800BF9D8(void* arg0) {
     }
 }
 
-asm void fn_800BFB10(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r3, BattleAnimState@ha
-    stw r0, 0x14(r1)
-    addi r3, r3, BattleAnimState@l
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    bl fn_801A46BC
-    cmplwi r3, 0x0
-    bne LBfb40
-    li r3, 0x0
-    b LBfc90
-    LBfb40:
-    li r3, 0x0
-    bl fn_80013B60
-    mr r30, r3
-    b LBfbbc
-    LBfb50:
-    lbz r0, 0xc(r30)
-    cmpwi r0, 0xb
-    bne LBfbb0
-    lha r0, 0x14(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lis r4, BattleAnimState@ha
-    mr r31, r3
-    addi r3, r4, BattleAnimState@l
-    bl fn_801A46BC
-    cmplwi r3, 0x0
-    bne LBfb90
-    li r0, 0x0
-    b LBfba0
-    LBfb90:
-    lwz r0, 0x188(r3)
-    subf r0, r0, r31
-    cntlzw r0, r0
-    srwi r0, r0, 5
-    LBfba0:
-    clrlwi. r0, r0, 24
-    beq LBfbb0
-    li r0, 0x1
-    b LBfbc8
-    LBfbb0:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LBfbbc:
-    cmplwi r30, 0x0
-    bne LBfb50
-    li r0, 0x0
-    LBfbc8:
-    clrlwi. r0, r0, 24
-    beq LBfbd8
-    li r3, 0x1
-    b LBfc90
-    LBfbd8:
-    lis r3, BMapState@ha
-    addi r3, r3, BMapState@l
-    lbz r0, 0x9f(r3)
-    extrwi. r0, r0, 1, 28
-    beq LBfbf4
-    li r3, 0x0
-    b LBfc90
-    LBfbf4:
-    li r3, 0x0
-    bl fn_80013B60
-    mr r30, r3
-    b LBfc70
-    LBfc04:
-    lbz r0, 0xc(r30)
-    cmpwi r0, 0xa
-    bne LBfc64
-    lha r0, 0x14(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    bl fn_80019E8C
-    lis r4, BattleAnimState@ha
-    mr r31, r3
-    addi r3, r4, BattleAnimState@l
-    bl fn_801A46BC
-    cmplwi r3, 0x0
-    bne LBfc44
-    li r0, 0x0
-    b LBfc54
-    LBfc44:
-    lwz r0, 0x188(r3)
-    subf r0, r0, r31
-    cntlzw r0, r0
-    srwi r0, r0, 5
-    LBfc54:
-    clrlwi. r0, r0, 24
-    beq LBfc64
-    li r0, 0x1
-    b LBfc7c
-    LBfc64:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LBfc70:
-    cmplwi r30, 0x0
-    bne LBfc04
-    li r0, 0x0
-    LBfc7c:
-    clrlwi. r0, r0, 24
-    beq LBfc8c
-    li r3, 0x1
-    b LBfc90
-    LBfc8c:
-    bl fn_800BA96C
-    LBfc90:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_800BFB10(int arg0) {
+    void *p;
+    void *q;
+    unsigned int a;
+    unsigned char found;
+
+    p = fn_801A46BC((char *)BattleAnimState);
+    if (p == 0) {
+        return 0;
+    }
+    p = fn_80013B60(0);
+    while (p != 0) {
+        if (*((signed char *)p + 0xc) == 11) {
+            a = fn_80019E8C(fn_800C273C(p, (unsigned short)*(short *)((char *)p + 0x14)));
+            q = fn_801A46BC((char *)BattleAnimState);
+            found = q == 0 ? 0 : *(unsigned int *)((char *)q + 0x188) == a;
+            if ((unsigned char)found != 0) {
+                found = 1;
+                goto done;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+done:
+    if ((unsigned char)found != 0) {
+        return 1;
+    }
+    if (((BMapState[0x9f] >> 3) & 1) != 0) {
+        return 0;
+    }
+    p = fn_80013B60(0);
+    while (p != 0) {
+        if (*((signed char *)p + 0xc) == 10) {
+            a = fn_80019E8C(fn_800C273C(p, (unsigned short)*(short *)((char *)p + 0x14)));
+            q = fn_801A46BC((char *)BattleAnimState);
+            found = q == 0 ? 0 : *(unsigned int *)((char *)q + 0x188) == a;
+            if ((unsigned char)found != 0) {
+                found = 1;
+                goto done2;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+done2:
+    if ((unsigned char)found != 0) {
+        return 1;
+    }
+    return fn_800BA96C();
 }
 
 asm void fn_800BFCA8(...) {
@@ -647,115 +576,51 @@ done:
     return 1;
 }
 
-asm void fn_800C000C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    li r3, 0x0
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    bl fn_80013B60
-    lis r4, BMapState@ha
-    mr r30, r3
-    addi r4, r4, BMapState@l
-    addi r29, r4, 0xb4
-    b LC0088
-    LC0044:
-    lbz r0, 0xc(r30)
-    cmpwi r0, 0x1
-    bne LC007c
-    lha r0, 0x14(r30)
-    mr r3, r30
-    clrlwi r4, r0, 16
-    bl fn_800C273C
-    mr r4, r3
-    mr r3, r29
-    bl fn_800BDD08
-    clrlwi. r0, r3, 24
-    beq LC007c
-    li r0, 0x1
-    b LC0094
-    LC007c:
-    mr r3, r30
-    bl fn_80013B60
-    mr r30, r3
-    LC0088:
-    cmplwi r30, 0x0
-    bne LC0044
-    li r0, 0x0
-    LC0094:
-    clrlwi. r0, r0, 24
-    bne LC00a4
-    li r3, 0x0
-    b LC0174
-    LC00a4:
-    addi r4, r1, 0x8
-    li r3, 0x3
-    bl BuildPhaseForceMask
-    li r0, 0x9f
-    li r6, 0x1
-    mtctr r0
-    LC00bc:
-    clrlwi. r3, r6, 24
-    beq LC00dc
-    subi r0, r3, 0x1
-    lis r3, UnitTable@ha
-    mulli r4, r0, 0x280
-    addi r0, r3, UnitTable@l
-    add r5, r0, r4
-    b LC00e0
-    LC00dc:
-    li r5, 0x0
-    LC00e0:
-    lwz r0, 0x188(r5)
-    cmplwi r0, 0x0
-    beq LC011c
-    lwz r4, 0x190(r5)
-    addi r3, r1, 0x8
-    lbz r0, 0x8(r4)
-    lbzx r0, r3, r0
-    cmplwi r0, 0x0
-    beq LC011c
-    lwz r0, 0x1a0(r5)
-    clrrwi r0, r0, 1
-    stw r0, 0x1a0(r5)
-    lwz r0, 0x1a0(r5)
-    rlwinm r0, r0, 0, 21, 19
-    stw r0, 0x1a0(r5)
-    LC011c:
-    addi r6, r6, 0x1
-    bdnz LC00bc
-    lis r3, BMapState@ha
-    li r4, 0x0
-    addi r3, r3, BMapState@l
-    addi r3, r3, 0x94
-    bl fn_8001520C
-    lis r3, BMapState@ha
-    li r4, 0x3
-    addi r3, r3, BMapState@l
-    addi r3, r3, 0x98
-    bl fn_8001520C
-    lis r3, lbl_8028D544@ha
-    mr r4, r31
-    addi r3, r3, lbl_8028D544@l
-    bl CreateProcChild
-    li r0, 0x1
-    lis r4, fn_800C0190@ha
-    stw r0, 0x34(r3)
-    addi r0, r4, fn_800C0190@l
-    stw r0, 0x38(r3)
-    li r3, 0x1
-    LC0174:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_800C000C(void* arg0) {
+    void* p;
+    unsigned char* s;
+    short v;
+    unsigned char buf[8];
+    unsigned char found;
+    void* c;
+    int i;
+    unsigned char idx;
+    void* unit;
+    void* q;
+
+    p = fn_80013B60(0);
+    s = BMapState + 0xb4;
+    while (p != 0) {
+        if (*((signed char*)p + 0xc) == 1) {
+            v = *((short*)((char*)p + 0x14));
+            if ((unsigned char)fn_800BDD08(s, fn_800C273C(p, (unsigned short)v))) {
+                found = 1;
+                goto done;
+            }
+        }
+        p = fn_80013B60(p);
+    }
+    found = 0;
+done:
+    if (!found) { return 0; }
+    BuildPhaseForceMask(3, buf);
+    for (i = 1; i <= 0x9f; i++) {
+        idx = i;
+        unit = idx != 0 ? (void *)(UnitTable + (idx - 1) * 0x280) : 0;
+        if (*(void **)((char *)unit + 0x188) != 0) {
+            q = *(void **)((char *)unit + 0x190);
+            if (buf[*(unsigned char *)((char *)q + 8)] != 0) {
+                *(int *)((char *)unit + 0x1a0) &= ~1;
+                *(int *)((char *)unit + 0x1a0) &= ~0x800;
+            }
+        }
+    }
+    fn_8001520C((char *)BMapState + 0x94, 0);
+    fn_8001520C((char *)BMapState + 0x98, 3);
+    c = CreateProcChild(lbl_8028D544, arg0);
+    *(int *)((char *)c + 0x34) = 1;
+    *(int *)((char *)c + 0x38) = (int)fn_800C0190;
+    return 1;
 }
 
 int fn_800C0190(void* arg0) {

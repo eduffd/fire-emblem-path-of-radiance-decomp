@@ -22,7 +22,7 @@ extern void fn_800FB494(...);
 extern void fn_800FB548(...);
 extern void fn_800FB5C8(...);
 extern void fn_800FB96C(int, char, char, int, char, char, int, int, int);
-extern void fn_800FB9C0(...);
+extern void fn_800FB9C0(int, void *, signed char, signed char, int, int, int);
 extern void fn_800FCF48(...);
 extern void fn_800FDDBC(...);
 extern void fn_800FE2A0(...);
@@ -35,11 +35,11 @@ extern void fn_801014BC(void *, int, int, int, int, int, int, int);
 extern void fn_80101960(...);
 extern void fn_80101F0C(...);
 extern unsigned char fn_801021F0(void *, short *, short *);
-extern void fn_80102810(...);
-extern void fn_80102ACC(...);
+extern unsigned char fn_80102810(void *, int, void *, short *, short *);
+extern unsigned char fn_80102ACC(void *, int, void *, short *, short *);
 extern int HasSkill(void *, int);
 extern void fn_8010AD94(void *);
-extern void fn_8010AEC8(...);
+extern void fn_8010AEC8(void *, void *);
 extern int fn_8010BDE0(void *);
 
 extern unsigned char MapGrid[];
@@ -629,115 +629,48 @@ asm void fn_800F8C3C(...) {
     blr
 }
 
-asm void fn_800F8E5C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, lbl_8032B3C0@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, lbl_8032B3C0@l
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r3
-    lbz r0, 0x1(r4)
-    lwz r31, lbl_803678F8(r0)
-    rlwinm. r0, r0, 0, 30, 30
-    bne LF8fb4
-    lwz r0, 0x254(r30)
-    rlwinm. r0, r0, 0, 6, 7
-    bne LF8fb4
-    lbz r0, 0x1a5(r30)
-    extrwi. r0, r0, 3, 25
-    beq LF8eb4
-    li r0, 0x0
-    stw r0, 0x8(r4)
-    stw r0, 0xc(r4)
-    b LF8fb4
-    LF8eb4:
-    lwz r3, 0x14(r31)
-    addi r4, r1, 0xa
-    addi r5, r1, 0x8
-    bl fn_801021F0
-    clrlwi. r0, r3, 24
-    beq LF8fb4
-    lwz r3, 0x14(r31)
-    bl fn_80016BDC
-    lis r4, BMapMenuState@ha
-    mr r31, r3
-    addi r3, r4, BMapMenuState@l
-    stw r31, 0x4(r3)
-    bl fn_800BF1E8
-    clrlwi. r0, r3, 24
-    bne LF8f08
-    lis r3, lbl_8032B3C0@ha
-    li r0, 0x9
-    addi r3, r3, lbl_8032B3C0@l
-    stw r0, 0x8(r3)
-    stw r0, 0xc(r3)
-    b LF8fb4
-    LF8f08:
-    lis r3, lbl_8032B3C0@ha
-    lha r4, 0xa(r1)
-    addi r3, r3, lbl_8032B3C0@l
-    lha r5, 0x8(r1)
-    lhz r7, 0x4(r3)
-    mr r3, r30
-    li r6, 0x1
-    li r8, 0x1
-    li r9, 0x0
-    li r10, -0x1
-    bl fn_801014BC
-    lis r4, BMapMenuState@ha
-    mr r3, r30
-    addi r5, r4, BMapMenuState@l
-    lbz r4, 0xd(r5)
-    lbz r5, 0xe(r5)
-    extsb r4, r4
-    extsb r5, r5
-    bl fn_800FFB4C
-    lis r3, lbl_802EF4E0@ha
-    lbz r4, 0x19e(r31)
-    lbz r5, 0x19f(r31)
-    addi r3, r3, lbl_802EF4E0@l
-    bl fn_8002F680
-    cmplwi r3, 0x0
-    beq LF8fb4
-    lis r3, lbl_8032B3C0@ha
-    addi r6, r3, lbl_8032B3C0@l
-    lwz r0, 0x8(r6)
-    cmpwi r0, 0x4
-    beq LF8fb4
-    lha r3, 0xa(r1)
-    li r5, 0x3
-    lha r0, 0x8(r1)
-    mr r4, r31
-    stw r5, 0x8(r6)
-    extsb r5, r3
-    extsb r6, r0
-    li r3, 0x7
-    li r7, -0x1
-    li r8, 0x0
-    li r9, 0x0
-    bl fn_800FB9C0
-    LF8fb4:
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF8fd0
-    lbz r3, 0x250(r30)
-    addi r0, r3, 0x1
-    stb r0, 0x250(r30)
-    b LF8fdc
-    LF8fd0:
-    lbz r3, 0x251(r30)
-    addi r0, r3, 0x1
-    stb r0, 0x251(r30)
-    LF8fdc:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800F8E5C(void *arg0) {
+    short a;
+    short b;
+    void *g;
+    void *obj;
+
+    g = lbl_803678F8;
+    if ((*(unsigned char *)(lbl_8032B3C0 + 1) & 2) != 0 ||
+        (*(int *)((char *)arg0 + 0x254) & 0x03000000) != 0) {
+        goto increment;
+    }
+    if (((*(unsigned char *)((char *)arg0 + 0x1a5) >> 4) & 7) != 0) {
+        *(int *)(lbl_8032B3C0 + 8) = 0;
+        *(int *)(lbl_8032B3C0 + 0xc) = 0;
+        goto increment;
+    }
+    if ((unsigned char)fn_801021F0(*(void **)((char *)g + 0x14), &a, &b) == 0) {
+        goto increment;
+    }
+    obj = fn_80016BDC(*(void **)((char *)g + 0x14));
+    *(void **)(BMapMenuState + 4) = obj;
+    if ((unsigned char)fn_800BF1E8() == 0) {
+        *(int *)(lbl_8032B3C0 + 8) = 9;
+        *(int *)(lbl_8032B3C0 + 0xc) = 9;
+        goto increment;
+    }
+    fn_801014BC(arg0, a, b, 1, *(unsigned short *)(lbl_8032B3C0 + 4), 1, 0, -1);
+    fn_800FFB4C(arg0, (long long)*(signed char *)((char *)BMapMenuState + 0xd), (long long)*(signed char *)((char *)BMapMenuState + 0xe));
+    if (fn_8002F680(lbl_802EF4E0, *(unsigned char *)((char *)obj + 0x19e), *(unsigned char *)((char *)obj + 0x19f)) == 0) {
+        goto increment;
+    }
+    if (*(int *)(lbl_8032B3C0 + 8) == 4) {
+        goto increment;
+    }
+    *(int *)(lbl_8032B3C0 + 8) = 3;
+    fn_800FB9C0(7, obj, (signed char)a, (signed char)b, -1, 0, 0);
+increment:
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)((char *)arg0 + 0x250))++;
+    } else {
+        (*(unsigned char *)((char *)arg0 + 0x251))++;
+    }
 }
 
 void fn_800F8FF4(void *p) {
@@ -1188,119 +1121,46 @@ asm void fn_800F9574(...) {
     blr
 }
 
-asm void fn_800F977C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, lbl_8032B3C0@ha
-    lis r5, MapGrid@ha
-    stw r0, 0x24(r1)
-    addi r4, r4, lbl_8032B3C0@l
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    stw r28, 0x10(r1)
-    addi r28, r5, MapGrid@l
-    lbz r0, 0x1(r4)
-    lwz r31, lbl_803678F8(r0)
-    rlwinm. r0, r0, 0, 30, 30
-    bne LF98dc
-    lwz r0, 0x254(r29)
-    rlwinm. r0, r0, 0, 6, 7
-    bne LF98dc
-    lwz r0, 0x10(r31)
-    lwz r30, 0xc(r31)
-    cmpwi r0, 0x0
-    bne LF97f0
-    mr r5, r30
-    addi r6, r1, 0xa
-    addi r7, r1, 0x8
-    li r4, 0x0
-    bl fn_80102810
-    b LF9804
-    LF97f0:
-    mr r5, r30
-    addi r6, r1, 0xa
-    addi r7, r1, 0x8
-    li r4, 0x0
-    bl fn_80102ACC
-    LF9804:
-    clrlwi. r0, r3, 24
-    beq LF98c0
-    lha r0, 0x8(r1)
-    addis r5, r28, 0x1
-    lha r4, 0xa(r1)
-    mr r3, r29
-    extsb r0, r0
-    extsb r4, r4
-    slwi r0, r0, 6
-    add r0, r4, r0
-    slwi r0, r0, 1
-    add r4, r5, r0
-    lha r28, -0x7e72(r4)
-    bl CalculateMovement
-    extsb r0, r3
-    cmpw r28, r0
-    bgt LF9864
-    lwz r0, 0x4(r31)
-    lis r3, lbl_8032B3C0@ha
-    addi r3, r3, lbl_8032B3C0@l
-    li r4, 0x8
-    slwi r0, r0, 2
-    add r3, r3, r0
-    stw r4, 0x8(r3)
-    LF9864:
-    lis r3, lbl_8032B3C0@ha
-    lha r4, 0xa(r1)
-    addi r3, r3, lbl_8032B3C0@l
-    lha r5, 0x8(r1)
-    lhz r7, 0x4(r3)
-    mr r3, r29
-    li r6, 0x1
-    li r8, 0x0
-    li r9, 0x0
-    li r10, -0x1
-    bl fn_801014BC
-    lwz r0, 0x4(r31)
-    lis r3, lbl_8032B3C0@ha
-    addi r3, r3, lbl_8032B3C0@l
-    slwi r0, r0, 2
-    add r3, r3, r0
-    lwz r0, 0x8(r3)
-    cmpwi r0, 0x8
-    beq LF98dc
-    mr r3, r29
-    mr r4, r30
-    bl fn_8010AEC8
-    b LF98dc
-    LF98c0:
-    lwz r0, 0x4(r31)
-    lis r3, lbl_8032B3C0@ha
-    addi r3, r3, lbl_8032B3C0@l
-    li r4, 0x9
-    slwi r0, r0, 2
-    add r3, r3, r0
-    stw r4, 0x8(r3)
-    LF98dc:
-    lwz r0, lbl_803678F4(r0)
-    cmpwi r0, 0x0
-    bne LF98f8
-    lbz r3, 0x250(r29)
-    addi r0, r3, 0x1
-    stb r0, 0x250(r29)
-    b LF9904
-    LF98f8:
-    lbz r3, 0x251(r29)
-    addi r0, r3, 0x1
-    stb r0, 0x251(r29)
-    LF9904:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_800F977C(void *arg0) {
+    short a;
+    short b;
+    void *g;
+    void *ctx;
+    int flag;
+    unsigned char result;
+    short cell;
+    signed char move;
+    short *grid = (short *)MapGrid;
+
+    g = lbl_803678F8;
+    if ((*(unsigned char *)(lbl_8032B3C0 + 1) & 2) != 0 ||
+        (*(int *)((char *)arg0 + 0x254) & 0x03000000) != 0) {
+        goto increment;
+    }
+    flag = *(int *)((char *)g + 0x10);
+    ctx = *(void **)((char *)g + 0xc);
+    if (flag == 0) {
+        result = fn_80102810(arg0, 0, ctx, &a, &b);
+    } else {
+        result = fn_80102ACC(arg0, 0, ctx, &a, &b);
+    }
+    if (result != 0) {
+        cell = grid[0x40c7 + ((signed char)a + ((signed char)b << 6))];
+        move = CalculateMovement(arg0);
+        if (cell <= move) {
+            ((int *)((char *)lbl_8032B3C0 + 8))[*(int *)((char *)g + 4)] = 8;
+        }
+        fn_801014BC(arg0, a, b, 1, *(unsigned short *)((char *)lbl_8032B3C0 + 4), 0, 0, -1);
+        if (((int *)((char *)lbl_8032B3C0 + 8))[*(int *)((char *)g + 4)] != 8) {
+            fn_8010AEC8(arg0, ctx);
+        }
+    } else {
+        ((int *)((char *)lbl_8032B3C0 + 8))[*(int *)((char *)g + 4)] = 9;
+    }
+increment:
+    if (lbl_803678F4 == 0) {
+        (*(unsigned char *)((char *)arg0 + 0x250))++;
+    } else {
+        (*(unsigned char *)((char *)arg0 + 0x251))++;
+    }
 }

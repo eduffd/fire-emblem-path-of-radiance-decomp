@@ -10,7 +10,7 @@ extern void fn_80015610(...);
 extern void fn_80016F78(void *);
 extern void DestroyItemFlags(...);
 extern void fn_8001C76C(void *);
-extern void *GetItemFlags(void *arg0);
+extern void* GetItemFlags(void*);
 extern void fn_8001D2C8(...);
 extern void fn_8001D37C(...);
 extern void fn_8001D3FC(...);
@@ -38,7 +38,7 @@ extern void fn_8003701C(...);
 extern void fn_80037710(...);
 extern void fn_800378CC(...);
 extern void fn_80037904(...);
-extern void fn_80037C20(...);
+extern void* fn_80037C20(void*);
 extern void fn_80038128(...);
 extern void fn_8003816C(void *, unsigned char, unsigned char);
 extern void fn_800381EC(void *, int);
@@ -64,7 +64,7 @@ extern void fn_80092DC4(...);
 extern void fn_800A8978(...);
 extern void fn_800A8A88(...);
 extern void OperatorDelete(...);
-extern void HasSkill(...);
+extern unsigned char HasSkill(void*, int);
 extern void fn_80105CEC(void *, int);
 extern void fn_80105D4C(...);
 extern void fn_801A3F14(...);
@@ -86,7 +86,7 @@ extern void fn_801A8688(...);
 extern void fn_801A895C(...);
 extern void fn_801A8A28(...);
 extern void fn_801A8AF4(void *);
-extern void fn_801A8B48(...);
+extern void fn_801A8B48(char* arg0, char* arg1);
 extern void fn_801A8DA4(...);
 extern void fn_801A8F14(void *, void *);
 extern void fn_801A8F80(...);
@@ -4093,106 +4093,29 @@ void fn_801A8AF4(void *p) {
         *(short *)((char *)p + 0x2a8) = 0;
 }
 
-asm void fn_801A8B48(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r4
-    li r4, 0x35
-    stw r30, 0x8(r1)
-    mr r30, r3
-    addi r3, r30, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L801A8B84
-    lha r0, 0x2a2(r30)
-    slwi r0, r0, 1
-    sth r0, 0x2a2(r30)
-    L801A8B84:
-    addi r3, r30, 0x1bc
-    li r4, 0x3f
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L801A8BB8
-    lha r3, 0x2a2(r30)
-    srwi r0, r3, 31
-    add r0, r0, r3
-    srawi r0, r0, 1
-    sth r0, 0x2a2(r30)
-    lha r0, 0x2a8(r30)
-    slwi r0, r0, 1
-    sth r0, 0x2a8(r30)
-    L801A8BB8:
-    lbz r0, 0x1a5(r31)
-    clrlwi. r0, r0, 29
-    beq L801A8BCC
-    li r0, 0x64
-    sth r0, 0x2a2(r30)
-    L801A8BCC:
-    lwz r0, 0x28c(r31)
-    cmplwi r0, 0x0
-    beq L801A8C0C
-    addi r3, r31, 0x28c
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4000
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A8C0C
-    sth r4, 0x2a8(r30)
-    L801A8C0C:
-    mr r3, r30
-    bl fn_80037C20
-    cmplwi r3, 0x0
-    beq L801A8C58
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    beq L801A8C58
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4000
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A8C58
-    sth r4, 0x2a8(r30)
-    L801A8C58:
-    addi r3, r31, 0x1bc
-    li r4, 0x5f
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L801A8CA0
-    addi r3, r30, 0x28c
-    bl GetItemFlags
-    lwz r5, 0x0(r3)
-    li r0, 0x20
-    lwz r3, 0x4(r3)
-    li r4, 0x0
-    and r0, r5, r0
-    and r3, r3, r4
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    bne L801A8CA0
-    sth r4, 0x298(r30)
-    L801A8CA0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801A8B48(char* arg0, char* arg1) {
+    void* p;
+    if (HasSkill(arg0 + 0x1bc, 0x35))
+        *(short*)(arg0 + 0x2a2) <<= 1;
+    if (HasSkill(arg0 + 0x1bc, 0x3f)) {
+        *(short*)(arg0 + 0x2a2) /= 2;
+        *(short*)(arg0 + 0x2a8) <<= 1;
+    }
+    if (*(unsigned char*)(arg1 + 0x1a5) & 7)
+        *(short*)(arg0 + 0x2a2) = 0x64;
+    if (*(unsigned int*)(arg1 + 0x28c) != 0) {
+        if ((*(unsigned long long*)GetItemFlags(arg1 + 0x28c) & 0x4000) != 0)
+            *(short*)(arg0 + 0x2a8) = 0;
+    }
+    p = fn_80037C20(arg0);
+    if (p != 0 && *(unsigned int*)p != 0) {
+        if ((*(unsigned long long*)GetItemFlags(p) & 0x4000) != 0)
+            *(short*)(arg0 + 0x2a8) = 0;
+    }
+    if (HasSkill(arg1 + 0x1bc, 0x5f)) {
+        if ((*(unsigned long long*)GetItemFlags(arg0 + 0x28c) & 0x2000000000ULL) == 0)
+            *(short*)(arg0 + 0x298) = 0;
+    }
 }
 
 asm void fn_801A8CB8(...) {

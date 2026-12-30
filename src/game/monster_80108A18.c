@@ -1,3 +1,4 @@
+extern void* fn_80108A18(void* arg0, void* arg1, void* arg2, void* arg3);
 
 extern void EvaluateEaseCurve(...);
 extern void Prim2DSetRgbScale(...);
@@ -15,14 +16,14 @@ extern void *FindNamedData(void *);
 extern void fn_8005C8B4(...);
 extern void fn_800AA1CC(void *);
 extern void fn_800AA208(void);
-extern void DestroyString(...);
-extern void ConstructString(...);
-extern void ConcatString(...);
-extern void fn_800D75FC(...);
-extern void fn_800D764C(...);
-extern void fn_800E3F54(...);
-extern void fn_80108948(...);
-extern void fn_80108970(...);
+extern void DestroyString(void* arg0, int arg1);
+extern void ConstructString(void* arg0, void* arg1, void* arg2);
+extern void ConcatString(void* arg0, void* arg1, void* arg2);
+extern void* fn_800D75FC(void* arg0, void* arg1);
+extern void fn_800D764C(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5);
+extern void fn_800E3F54(void* arg0);
+extern void fn_80108948(void);
+extern void fn_80108970(void);
 extern void fn_8010913C(void *);
 extern void *fn_80109180(void *, void *);
 extern void fn_80109F88(void *, void *);
@@ -60,118 +61,47 @@ extern float lbl_8036A13C;
 extern double lbl_8036A120;
 extern double lbl_8036A128;
 
-asm void fn_80108A18(...) {
-    nofralloc
-    stwu r1, -0x80(r1)
-    mflr r0
-    lis r7, lbl_80273A58@ha
-    stw r0, 0x84(r1)
-    addi r0, r7, lbl_80273A58@l
-    stw r31, 0x7c(r1)
-    mr r31, r3
-    addi r3, r1, 0x58
-    stw r30, 0x78(r1)
-    mr r30, r6
-    stw r29, 0x74(r1)
-    mr r29, r5
-    addi r5, r1, 0x18
-    stw r28, 0x70(r1)
-    mr r28, r4
-    mr r4, r0
-    bl ConstructString
-    lis r4, lbl_80273A58@ha
-    addi r3, r1, 0x4c
-    addi r5, r4, lbl_80273A58@l
-    addi r4, r1, 0x58
-    addi r5, r5, 0x7
-    bl ConcatString
-    lis r4, lbl_80273A58@ha
-    addi r3, r1, 0x40
-    addi r4, r4, lbl_80273A58@l
-    addi r5, r1, 0x14
-    addi r4, r4, 0x12
-    bl ConstructString
-    mr r3, r31
-    mr r4, r28
-    mr r5, r29
-    mr r6, r30
-    addi r7, r1, 0x4c
-    addi r8, r1, 0x40
-    bl fn_800D764C
-    addi r3, r1, 0x40
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x4c
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x58
-    li r4, -0x1
-    bl DestroyString
-    lis r3, lbl_8028F350@ha
-    lis r4, lbl_80273A58@ha
-    addi r0, r3, lbl_8028F350@l
-    addi r3, r1, 0x34
-    addi r4, r4, lbl_80273A58@l
-    stw r0, 0xc(r31)
-    addi r4, r4, 0x19
-    addi r5, r1, 0x10
-    bl ConstructString
-    mr r3, r31
-    addi r4, r1, 0x34
-    bl fn_800D75FC
-    stw r3, 0x424(r31)
-    addi r3, r1, 0x34
-    li r4, -0x1
-    bl DestroyString
-    lis r4, lbl_80273A58@ha
-    addi r3, r1, 0x28
-    addi r4, r4, lbl_80273A58@l
-    addi r5, r1, 0xc
-    addi r4, r4, 0x25
-    bl ConstructString
-    mr r3, r31
-    addi r4, r1, 0x28
-    bl fn_800D75FC
-    stw r3, 0x428(r31)
-    li r4, -0x1
-    stw r3, 0x418(r31)
-    addi r3, r1, 0x28
-    bl DestroyString
-    lis r4, lbl_80273A58@ha
-    addi r3, r1, 0x1c
-    addi r4, r4, lbl_80273A58@l
-    addi r5, r1, 0x8
-    addi r4, r4, 0x2b
-    bl ConstructString
-    mr r3, r31
-    addi r4, r1, 0x1c
-    bl fn_800D75FC
-    stw r3, 0x42c(r31)
-    li r4, -0x1
-    stw r3, 0x41c(r31)
-    addi r3, r1, 0x1c
-    bl DestroyString
-    lis r3, fn_80108970@ha
-    lwz r4, 0x428(r31)
-    addi r0, r3, fn_80108970@l
-    lis r3, fn_80108948@ha
-    stw r0, 0xa4(r4)
-    addi r0, r3, fn_80108948@l
-    lwz r3, 0x42c(r31)
-    stw r0, 0xa4(r3)
-    lwz r0, 0x418(r31)
-    stw r0, 0x414(r31)
-    lwz r3, 0x414(r31)
-    bl fn_800E3F54
-    lwz r0, 0x84(r1)
-    mr r3, r31
-    lwz r31, 0x7c(r1)
-    lwz r30, 0x78(r1)
-    lwz r29, 0x74(r1)
-    lwz r28, 0x70(r1)
-    mtlr r0
-    addi r1, r1, 0x80
-    blr
+typedef struct {
+    int a;
+    int b;
+    int c;
+} TmpVec;
+
+void* fn_80108A18(void* arg0, void* arg1, void* arg2, void* arg3) {
+    TmpVec v1;
+    TmpVec v2;
+    TmpVec v3;
+    TmpVec s1;
+    TmpVec s2;
+    TmpVec s3;
+    int t1;
+    int t2;
+    int t3;
+    int t4;
+    int t5;
+
+    ConstructString(&v1, lbl_80273A58, &t1);
+    ConcatString(&v2, &v1, lbl_80273A58 + 7);
+    ConstructString(&v3, lbl_80273A58 + 0x12, &t2);
+    fn_800D764C(arg0, arg1, arg2, arg3, &v2, &v3);
+    DestroyString(&v3, -1);
+    DestroyString(&v2, -1);
+    DestroyString(&v1, -1);
+    *(void**)((char*)arg0 + 0xc) = lbl_8028F350;
+    ConstructString(&s1, lbl_80273A58 + 0x19, &t3);
+    *(void**)((char*)arg0 + 0x424) = fn_800D75FC(arg0, &s1);
+    DestroyString(&s1, -1);
+    ConstructString(&s2, lbl_80273A58 + 0x25, &t4);
+    *(void**)((char*)arg0 + 0x418) = *(void**)((char*)arg0 + 0x428) = fn_800D75FC(arg0, &s2);
+    DestroyString(&s2, -1);
+    ConstructString(&s3, lbl_80273A58 + 0x2b, &t5);
+    *(void**)((char*)arg0 + 0x41c) = *(void**)((char*)arg0 + 0x42c) = fn_800D75FC(arg0, &s3);
+    DestroyString(&s3, -1);
+    *(void**)((char*)*(void**)((char*)arg0 + 0x428) + 0xa4) = fn_80108970;
+    *(void**)((char*)*(void**)((char*)arg0 + 0x42c) + 0xa4) = fn_80108948;
+    *(void**)((char*)arg0 + 0x414) = *(void**)((char*)arg0 + 0x418);
+    fn_800E3F54(*(void**)((char*)arg0 + 0x414));
+    return arg0;
 }
 
 void fn_80108BD0(void *arg0, int arg1, int arg2, int arg3) {

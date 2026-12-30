@@ -21,10 +21,10 @@ extern void fn_801660C4(...);
 extern void fn_8017A574(void *, unsigned int);
 extern void fn_8017A5C4(void *, unsigned int);
 extern void fn_8017A5EC(void *, unsigned char);
-extern void fn_8017A950(...);
-extern void fn_8017A9B0(...);
-extern void fn_8017A9DC(...);
-extern void strcmp(...);
+extern unsigned int fn_8017A950(char *);
+extern unsigned short fn_8017A9B0(char *);
+extern unsigned char fn_8017A9DC(char *);
+extern int strcmp(const char *, const char *);
 extern char jumptable_80285680[];
 extern char jumptable_802856A4[];
 extern unsigned char lbl_8026A458[];
@@ -1825,210 +1825,82 @@ asm void fn_8003B9AC(...) {
     blr
 }
 
-asm void fn_8003BA80(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr. r31, r3
-    bne L3baa0
-    li r3, 0x0
-    b L3bbc0
-    L3baa0:
-    lis r4, lbl_8026A458@ha
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x44
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bac0
-    li r3, 0x1
-    b L3bbc0
-    L3bac0:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x49
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bae4
-    li r3, 0x2
-    b L3bbc0
-    L3bae4:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x51
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bb08
-    li r3, 0x3
-    b L3bbc0
-    L3bb08:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x56
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bb2c
-    li r3, 0x4
-    b L3bbc0
-    L3bb2c:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x5c
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bb50
-    li r3, 0x5
-    b L3bbc0
-    L3bb50:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x61
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bb74
-    li r3, 0x6
-    b L3bbc0
-    L3bb74:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x67
-    bl strcmp
-    cmpwi r3, 0x0
-    bne L3bb98
-    li r3, 0x7
-    b L3bbc0
-    L3bb98:
-    lis r4, lbl_8026A458@ha
-    mr r3, r31
-    addi r4, r4, lbl_8026A458@l
-    addi r4, r4, 0x6e
-    bl strcmp
-    neg r4, r3
-    li r0, 0x8
-    or r3, r4, r3
-    srawi r3, r3, 31
-    andc r3, r0, r3
-    L3bbc0:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_8003BA80(void *arg0) {
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x44) == 0) {
+        return 1;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x49) == 0) {
+        return 2;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x51) == 0) {
+        return 3;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x56) == 0) {
+        return 4;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x5c) == 0) {
+        return 5;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x61) == 0) {
+        return 6;
+    }
+    if (strcmp((char *)arg0, (char *)lbl_8026A458 + 0x67) == 0) {
+        return 7;
+    }
+    return strcmp((char *)arg0, (char *)lbl_8026A458 + 0x6e) ? 0 : 8;
 }
 
-asm void fn_8003BBD4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    stw r30, 0x8(r1)
-    mr r30, r4
-    li r4, 0x8
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3bd40
-    addi r3, r31, 0x1bc
-    li r4, 0xa
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L3bd40
-    mr r3, r31
-    bl fn_80091D74
-    clrlwi. r0, r3, 24
-    bne L3bd40
-    clrlwi. r0, r30, 24
-    beq L3bc48
-    addi r3, r31, 0x1bc
-    li r4, 0x9
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3bc5c
-    b L3bd40
-    L3bc48:
-    addi r3, r31, 0x1bc
-    li r4, 0x9
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3bd40
-    L3bc5c:
-    lwz r4, 0x18c(r31)
-    lwz r3, 0x1bc(r31)
-    lwz r0, 0x1c(r4)
-    andc r0, r3, r0
-    stw r0, 0x1bc(r31)
-    lwz r3, 0x1c0(r31)
-    lwz r0, 0x20(r4)
-    andc r0, r3, r0
-    stw r0, 0x1c0(r31)
-    lwz r3, 0x1c4(r31)
-    lwz r0, 0x24(r4)
-    andc r0, r3, r0
-    stw r0, 0x1c4(r31)
-    lwz r3, 0x1c8(r31)
-    lwz r0, 0x28(r4)
-    andc r0, r3, r0
-    stw r0, 0x1c8(r31)
-    lwz r3, 0x18c(r31)
-    lwz r3, 0xc(r3)
-    cmplwi r3, 0x0
-    beq L3bcb8
-    bl FindNamedEntry
-    b L3bcbc
-    L3bcb8:
-    li r3, 0x0
-    L3bcbc:
-    stw r3, 0x18c(r31)
-    addi r3, r31, 0x1bc
-    li r4, 0x9
-    lwz r6, 0x18c(r31)
-    lwz r5, 0x1bc(r31)
-    lwz r0, 0x1c(r6)
-    or r0, r5, r0
-    stw r0, 0x1bc(r31)
-    lwz r5, 0x1c0(r31)
-    lwz r0, 0x20(r6)
-    or r0, r5, r0
-    stw r0, 0x1c0(r31)
-    lwz r5, 0x1c4(r31)
-    lwz r0, 0x24(r6)
-    or r0, r5, r0
-    stw r0, 0x1c4(r31)
-    lwz r5, 0x1c8(r31)
-    lwz r0, 0x28(r6)
-    or r0, r5, r0
-    stw r0, 0x1c8(r31)
-    lwz r0, 0x1a0(r31)
-    rlwinm r0, r0, 0, 19, 17
-    stw r0, 0x1a0(r31)
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3bd30
-    li r0, 0x14
-    stb r0, 0x19c(r31)
-    b L3bd38
-    L3bd30:
-    li r0, 0x0
-    stb r0, 0x19c(r31)
-    L3bd38:
-    mr r3, r31
-    bl fn_80091CD8
-    L3bd40:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8003BBD4(char *arg0, unsigned char arg1) {
+    void *old;
+    void *p;
+    void *q;
+
+    if (!HasSkill(arg0 + 0x1bc, 8)) {
+        return;
+    }
+    if (HasSkill(arg0 + 0x1bc, 10)) {
+        return;
+    }
+    if (fn_80091D74(arg0)) {
+        return;
+    }
+    if (arg1 != 0) {
+        if (HasSkill(arg0 + 0x1bc, 9)) {
+            return;
+        }
+    } else {
+        if (!HasSkill(arg0 + 0x1bc, 9)) {
+            return;
+        }
+    }
+    old = *(void **)(arg0 + 0x18c);
+    *(unsigned int *)(arg0 + 0x1bc) &= ~*(unsigned int *)((char *)old + 0x1c);
+    *(unsigned int *)(arg0 + 0x1c0) &= ~*(unsigned int *)((char *)old + 0x20);
+    *(unsigned int *)(arg0 + 0x1c4) &= ~*(unsigned int *)((char *)old + 0x24);
+    *(unsigned int *)(arg0 + 0x1c8) &= ~*(unsigned int *)((char *)old + 0x28);
+    old = *(void **)(arg0 + 0x18c);
+    p = *(void **)((char *)old + 0xc);
+    if (p != 0) {
+        p = FindNamedEntry(p);
+    } else {
+        p = 0;
+    }
+    *(void **)(arg0 + 0x18c) = p;
+    q = *(void **)(arg0 + 0x18c);
+    *(unsigned int *)(arg0 + 0x1bc) |= *(unsigned int *)((char *)q + 0x1c);
+    *(unsigned int *)(arg0 + 0x1c0) |= *(unsigned int *)((char *)q + 0x20);
+    *(unsigned int *)(arg0 + 0x1c4) |= *(unsigned int *)((char *)q + 0x24);
+    *(unsigned int *)(arg0 + 0x1c8) |= *(unsigned int *)((char *)q + 0x28);
+    *(unsigned int *)(arg0 + 0x1a0) &= ~0x2000;
+    if (HasSkill(arg0 + 0x1bc, 9)) {
+        *(unsigned char *)(arg0 + 0x19c) = 0x14;
+    } else {
+        *(unsigned char *)(arg0 + 0x19c) = 0;
+    }
+    fn_80091CD8(arg0);
 }
 
 typedef struct SlotByte {
@@ -2076,79 +1948,36 @@ void fn_8003BD58(void *arg0) {
     }
 }
 
-asm void fn_8003BE50(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    lwz r4, 0x18c(r3)
-    lwz r3, 0x1bc(r3)
-    lwz r0, 0x1c(r4)
-    andc r0, r3, r0
-    stw r0, 0x1bc(r31)
-    lwz r3, 0x1c0(r31)
-    lwz r0, 0x20(r4)
-    andc r0, r3, r0
-    stw r0, 0x1c0(r31)
-    lwz r3, 0x1c4(r31)
-    lwz r0, 0x24(r4)
-    andc r0, r3, r0
-    stw r0, 0x1c4(r31)
-    lwz r3, 0x1c8(r31)
-    lwz r0, 0x28(r4)
-    andc r0, r3, r0
-    stw r0, 0x1c8(r31)
-    lwz r3, 0x18c(r31)
-    lwz r3, 0xc(r3)
-    cmplwi r3, 0x0
-    beq L3bec0
-    bl FindNamedEntry
-    b L3bec4
-    L3bec0:
-    li r3, 0x0
-    L3bec4:
-    stw r3, 0x18c(r31)
-    addi r3, r31, 0x1bc
-    li r4, 0x9
-    lwz r6, 0x18c(r31)
-    lwz r5, 0x1bc(r31)
-    lwz r0, 0x1c(r6)
-    or r0, r5, r0
-    stw r0, 0x1bc(r31)
-    lwz r5, 0x1c0(r31)
-    lwz r0, 0x20(r6)
-    or r0, r5, r0
-    stw r0, 0x1c0(r31)
-    lwz r5, 0x1c4(r31)
-    lwz r0, 0x24(r6)
-    or r0, r5, r0
-    stw r0, 0x1c4(r31)
-    lwz r5, 0x1c8(r31)
-    lwz r0, 0x28(r6)
-    or r0, r5, r0
-    stw r0, 0x1c8(r31)
-    lwz r0, 0x1a0(r31)
-    rlwinm r0, r0, 0, 19, 17
-    stw r0, 0x1a0(r31)
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    beq L3bf38
-    li r0, 0x14
-    stb r0, 0x19c(r31)
-    b L3bf40
-    L3bf38:
-    li r0, 0x0
-    stb r0, 0x19c(r31)
-    L3bf40:
-    mr r3, r31
-    bl fn_80091CD8
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_8003BE50(char *arg0) {
+    void *old;
+    void *p;
+    void *q;
+
+    old = *(void **)(arg0 + 0x18c);
+    *(unsigned int *)(arg0 + 0x1bc) &= ~*(unsigned int *)((char *)old + 0x1c);
+    *(unsigned int *)(arg0 + 0x1c0) &= ~*(unsigned int *)((char *)old + 0x20);
+    *(unsigned int *)(arg0 + 0x1c4) &= ~*(unsigned int *)((char *)old + 0x24);
+    *(unsigned int *)(arg0 + 0x1c8) &= ~*(unsigned int *)((char *)old + 0x28);
+    old = *(void **)(arg0 + 0x18c);
+    p = *(void **)((char *)old + 0xc);
+    if (p != 0) {
+        p = FindNamedEntry(p);
+    } else {
+        p = 0;
+    }
+    *(void **)(arg0 + 0x18c) = p;
+    q = *(void **)(arg0 + 0x18c);
+    *(unsigned int *)(arg0 + 0x1bc) |= *(unsigned int *)((char *)q + 0x1c);
+    *(unsigned int *)(arg0 + 0x1c0) |= *(unsigned int *)((char *)q + 0x20);
+    *(unsigned int *)(arg0 + 0x1c4) |= *(unsigned int *)((char *)q + 0x24);
+    *(unsigned int *)(arg0 + 0x1c8) |= *(unsigned int *)((char *)q + 0x28);
+    *(unsigned int *)(arg0 + 0x1a0) &= ~0x2000;
+    if (HasSkill(arg0 + 0x1bc, 9)) {
+        *(unsigned char *)(arg0 + 0x19c) = 0x14;
+    } else {
+        *(unsigned char *)(arg0 + 0x19c) = 0;
+    }
+    fn_80091CD8(arg0);
 }
 
 asm void fn_8003BF5C(...) {
@@ -2293,120 +2122,51 @@ asm void fn_8003C1B4(...) {
     blr
 }
 
-asm void fn_8003C21C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r5, 0x0
-    stw r0, 0x24(r1)
-    li r0, 0x10
-    stw r31, 0x1c(r1)
-    mr r31, r4
-    stw r30, 0x18(r1)
-    mr r30, r3
-    stw r29, 0x14(r1)
-    stw r5, 0x238(r3)
-    lis r3, lbl_8026A4D0@ha
-    addi r3, r3, lbl_8026A4D0@l
-    stw r5, 0x23c(r30)
-    addi r3, r3, 0x8
-    stw r5, 0x240(r30)
-    stw r5, 0x244(r30)
-    stb r5, 0x248(r30)
-    stw r5, 0x24c(r30)
-    stb r5, 0x250(r30)
-    stb r5, 0x251(r30)
-    stw r5, 0x254(r30)
-    sth r5, 0x258(r30)
-    sth r5, 0x25a(r30)
-    stw r5, 0x25c(r30)
-    stb r0, 0x260(r30)
-    bl FindNamedData
-    mr r29, r3
-    mr r3, r31
-    bl fn_8017A9DC
-    clrlslwi r0, r3, 24, 2
-    lwzx r3, r29, r0
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq L3c2b8
-    lwz r3, 0x14(r3)
-    li r0, 0x0
-    stw r3, 0x238(r30)
-    stb r0, 0x250(r30)
-    L3c2b8:
-    lis r3, lbl_8026A4D0@ha
-    addi r3, r3, lbl_8026A4D0@l
-    addi r3, r3, 0x17
-    bl FindNamedData
-    mr r29, r3
-    mr r3, r31
-    bl fn_8017A9DC
-    clrlslwi r0, r3, 24, 2
-    lwzx r3, r29, r0
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq L3c2f8
-    lwz r3, 0x14(r3)
-    li r0, 0x0
-    stw r3, 0x23c(r30)
-    stb r0, 0x251(r30)
-    L3c2f8:
-    lis r3, lbl_8026A4D0@ha
-    addi r3, r3, lbl_8026A4D0@l
-    addi r3, r3, 0x26
-    bl FindNamedData
-    mr r29, r3
-    mr r3, r31
-    bl fn_8017A9DC
-    clrlslwi r0, r3, 24, 2
-    lwzx r3, r29, r0
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq L3c330
-    lwz r0, 0x0(r3)
-    stw r0, 0x240(r30)
-    L3c330:
-    lis r3, lbl_8026A4D0@ha
-    addi r3, r3, lbl_8026A4D0@l
-    addi r3, r3, 0x36
-    bl FindNamedData
-    mr r29, r3
-    mr r3, r31
-    bl fn_8017A9DC
-    clrlslwi r0, r3, 24, 2
-    lwzx r3, r29, r0
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    beq L3c368
-    lwz r0, 0x0(r3)
-    stw r0, 0x244(r30)
-    L3c368:
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x250(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x251(r30)
-    mr r3, r31
-    bl fn_8017A950
-    stw r3, 0x254(r30)
-    mr r3, r31
-    bl fn_8017A9B0
-    sth r3, 0x258(r30)
-    mr r3, r31
-    bl fn_8017A9B0
-    sth r3, 0x25a(r30)
-    mr r3, r31
-    bl fn_8017A9DC
-    stb r3, 0x248(r30)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8003C21C(char *arg0, char *arg1) {
+    void *table;
+    void *entry;
+
+    *(unsigned int *)(arg0 + 0x238) = 0;
+    *(unsigned int *)(arg0 + 0x23c) = 0;
+    *(unsigned int *)(arg0 + 0x240) = 0;
+    *(unsigned int *)(arg0 + 0x244) = 0;
+    *(unsigned char *)(arg0 + 0x248) = 0;
+    *(unsigned int *)(arg0 + 0x24c) = 0;
+    *(unsigned char *)(arg0 + 0x250) = 0;
+    *(unsigned char *)(arg0 + 0x251) = 0;
+    *(unsigned int *)(arg0 + 0x254) = 0;
+    *(unsigned short *)(arg0 + 0x258) = 0;
+    *(unsigned short *)(arg0 + 0x25a) = 0;
+    *(unsigned int *)(arg0 + 0x25c) = 0;
+    *(unsigned char *)(arg0 + 0x260) = 0x10;
+    table = FindNamedData((char *)lbl_8026A4D0 + 8);
+    entry = FindNamedEntry(((void **)table)[fn_8017A9DC(arg1)]);
+    if (entry != 0) {
+        *(void **)(arg0 + 0x238) = *(void **)((char *)entry + 0x14);
+        *(unsigned char *)(arg0 + 0x250) = 0;
+    }
+    table = FindNamedData((char *)lbl_8026A4D0 + 0x17);
+    entry = FindNamedEntry(((void **)table)[fn_8017A9DC(arg1)]);
+    if (entry != 0) {
+        *(void **)(arg0 + 0x23c) = *(void **)((char *)entry + 0x14);
+        *(unsigned char *)(arg0 + 0x251) = 0;
+    }
+    table = FindNamedData((char *)lbl_8026A4D0 + 0x26);
+    entry = FindNamedEntry(((void **)table)[fn_8017A9DC(arg1)]);
+    if (entry != 0) {
+        *(void **)(arg0 + 0x240) = *(void **)((char *)entry + 0);
+    }
+    table = FindNamedData((char *)lbl_8026A4D0 + 0x36);
+    entry = FindNamedEntry(((void **)table)[fn_8017A9DC(arg1)]);
+    if (entry != 0) {
+        *(void **)(arg0 + 0x244) = *(void **)((char *)entry + 0);
+    }
+    *(unsigned char *)(arg0 + 0x250) = fn_8017A9DC(arg1);
+    *(unsigned char *)(arg0 + 0x251) = fn_8017A9DC(arg1);
+    *(unsigned int *)(arg0 + 0x254) = fn_8017A950(arg1);
+    *(unsigned short *)(arg0 + 0x258) = fn_8017A9B0(arg1);
+    *(unsigned short *)(arg0 + 0x25a) = fn_8017A9B0(arg1);
+    *(unsigned char *)(arg0 + 0x248) = fn_8017A9DC(arg1);
 }
 
 void fn_8003C3CC(void *arg0, void *arg1) {

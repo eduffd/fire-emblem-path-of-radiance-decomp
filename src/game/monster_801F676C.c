@@ -1080,135 +1080,53 @@ void fn_801F7838(void *arg0) {
     }
 }
 
-asm void fn_801F7880(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x0
-    li r5, 0x210
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    lwz r31, 0x30(r3)
-    mr r3, r31
-    bl memset
-    li r0, 0xff
-    lis r3, lbl_80331FB8@ha
-    sth r0, 0x8c(r31)
-    addi r3, r3, lbl_80331FB8@l
-    li r4, 0x0
-    lhz r0, 0x10(r3)
-    clrlwi. r0, r0, 31
-    beq LF78e8
-    lis r4, lbl_80280D38@ha
-    li r0, 0x0
-    addi r6, r4, lbl_80280D38@l
-    li r4, 0x1
-    addi r5, r6, 0x125
-    stw r5, 0x98(r31)
-    addi r5, r6, 0x264
-    stw r5, 0xb0(r31)
-    stb r0, 0xc8(r31)
-    LF78e8:
-    lhz r0, 0x10(r3)
-    rlwinm. r0, r0, 0, 30, 30
-    beq LF7924
-    lis r5, lbl_80280D38@ha
-    slwi r7, r4, 2
-    addi r6, r5, lbl_80280D38@l
-    addi r0, r6, 0x132
-    add r7, r31, r7
-    stw r0, 0x98(r7)
-    addi r6, r6, 0x274
-    add r5, r31, r4
-    li r0, 0x1
-    stw r6, 0xb0(r7)
-    addi r4, r4, 0x1
-    stb r0, 0xc8(r5)
-    LF7924:
-    lhz r0, 0x10(r3)
-    rlwinm. r0, r0, 0, 29, 29
-    beq LF7960
-    lis r5, lbl_80280D38@ha
-    slwi r7, r4, 2
-    addi r6, r5, lbl_80280D38@l
-    addi r0, r6, 0x13f
-    add r7, r31, r7
-    stw r0, 0x98(r7)
-    addi r6, r6, 0x284
-    add r5, r31, r4
-    li r0, 0x2
-    stw r6, 0xb0(r7)
-    addi r4, r4, 0x1
-    stb r0, 0xc8(r5)
-    LF7960:
-    lhz r5, 0x10(r3)
-    rlwinm. r0, r5, 0, 27, 27
-    bne LF7974
-    rlwinm. r0, r5, 0, 26, 26
-    beq LF79a4
-    LF7974:
-    lis r5, lbl_80280D38@ha
-    slwi r7, r4, 2
-    addi r6, r5, lbl_80280D38@l
-    addi r0, r6, 0x14c
-    add r7, r31, r7
-    stw r0, 0x98(r7)
-    addi r6, r6, 0x294
-    add r5, r31, r4
-    li r0, 0x3
-    stw r6, 0xb0(r7)
-    addi r4, r4, 0x1
-    stb r0, 0xc8(r5)
-    LF79a4:
-    lhz r0, 0x10(r3)
-    rlwinm. r0, r0, 0, 27, 27
-    beq LF79e0
-    lis r5, lbl_80280D38@ha
-    slwi r7, r4, 2
-    addi r6, r5, lbl_80280D38@l
-    addi r0, r6, 0x159
-    add r7, r31, r7
-    stw r0, 0x98(r7)
-    addi r6, r6, 0x2a4
-    add r5, r31, r4
-    li r0, 0x4
-    stw r6, 0xb0(r7)
-    addi r4, r4, 0x1
-    stb r0, 0xc8(r5)
-    LF79e0:
-    lhz r0, 0x10(r3)
-    rlwinm. r0, r0, 0, 26, 26
-    beq LF7a1c
-    lis r3, lbl_80280D38@ha
-    slwi r6, r4, 2
-    addi r5, r3, lbl_80280D38@l
-    addi r0, r5, 0x166
-    add r6, r31, r6
-    stw r0, 0x98(r6)
-    addi r5, r5, 0x2b4
-    add r3, r31, r4
-    li r0, 0x5
-    stw r5, 0xb0(r6)
-    addi r4, r4, 0x1
-    stb r0, 0xc8(r3)
-    LF7a1c:
-    stb r4, 0x94(r31)
-    li r0, -0x1
-    lis r4, lbl_80280D38@ha
-    mr r3, r31
-    stb r0, 0x8a(r31)
-    addi r4, r4, lbl_80280D38@l
-    addi r4, r4, 0x24f
-    lha r0, 0x6(r31)
-    add r5, r31, r0
-    lbz r0, 0xc8(r5)
-    stb r0, 0x89(r31)
-    bl fn_8006EEFC
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801F7880(void *arg0) {
+    unsigned char *p;
+    int count;
+    p = *(unsigned char **)((char *)arg0 + 0x30);
+    ((void *(*)(void *, int, int))memset)(p, 0, 0x210);
+    *(short *)(p + 0x8c) = 0xff;
+    count = 0;
+    if (*(unsigned short *)(lbl_80331FB8 + 0x10) & 1) {
+        *(void **)(p + 0x98) = lbl_80280D38 + 0x125;
+        *(void **)(p + 0xb0) = lbl_80280D38 + 0x264;
+        p[0xc8] = 0;
+        count++;
+    }
+    if (*(unsigned short *)(lbl_80331FB8 + 0x10) & 2) {
+        ((void **)(p + 0x98))[count] = lbl_80280D38 + 0x132;
+        ((void **)(p + 0xb0))[count] = lbl_80280D38 + 0x274;
+        p[count + 0xc8] = 1;
+        count++;
+    }
+    if (*(unsigned short *)(lbl_80331FB8 + 0x10) & 4) {
+        ((void **)(p + 0x98))[count] = lbl_80280D38 + 0x13f;
+        ((void **)(p + 0xb0))[count] = lbl_80280D38 + 0x284;
+        p[count + 0xc8] = 2;
+        count++;
+    }
+    if ((*(unsigned short *)(lbl_80331FB8 + 0x10) & 0x10) || (*(unsigned short *)(lbl_80331FB8 + 0x10) & 0x20)) {
+        ((void **)(p + 0x98))[count] = lbl_80280D38 + 0x14c;
+        ((void **)(p + 0xb0))[count] = lbl_80280D38 + 0x294;
+        p[count + 0xc8] = 3;
+        count++;
+    }
+    if (*(unsigned short *)(lbl_80331FB8 + 0x10) & 0x10) {
+        ((void **)(p + 0x98))[count] = lbl_80280D38 + 0x159;
+        ((void **)(p + 0xb0))[count] = lbl_80280D38 + 0x2a4;
+        p[count + 0xc8] = 4;
+        count++;
+    }
+    if (*(unsigned short *)(lbl_80331FB8 + 0x10) & 0x20) {
+        ((void **)(p + 0x98))[count] = lbl_80280D38 + 0x166;
+        ((void **)(p + 0xb0))[count] = lbl_80280D38 + 0x2b4;
+        p[count + 0xc8] = 5;
+        count++;
+    }
+    p[0x94] = count;
+    *(char *)(p + 0x8a) = -1;
+    p[0x89] = p[*(short *)(p + 6) + 0xc8];
+    ((void (*)(void *, void *))fn_8006EEFC)(p, lbl_80280D38 + 0x24f);
 }
 
 asm void fn_801F7A60(...) {

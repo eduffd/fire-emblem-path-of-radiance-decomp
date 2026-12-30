@@ -16,7 +16,7 @@ extern void ProcClearCallback(...);
 extern void RegisterScriptCommand(...);
 extern void fn_800152F8(...);
 extern void fn_80028640(...);
-extern void fn_800340E4(...);
+extern void fn_800340E4(void *);
 extern void fn_80059208(...);
 extern void fn_8005926C(...);
 extern void LinearInterpolate(...);
@@ -24,7 +24,7 @@ extern void fn_8005C8B4(...);
 extern void fn_8006D948(...);
 extern void fn_8010FF24(...);
 extern void fn_801B69FC(...);
-extern void fn_801B6DAC(...);
+extern void fn_801B6DAC(void *arg0);
 extern void fn_801B7094(...);
 extern void fn_801B70C8(...);
 extern void fn_801B7188(...);
@@ -413,259 +413,151 @@ asm void fn_801B69FC(...) {
     blr
 }
 
-asm void fn_801B6BE4(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r3
-    addi r3, r4, BattleAnimState@l
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    lwz r4, 0x280(r3)
-    cmplwi r4, 0x0
-    beq LB6c34
-    lwz r3, 0x190(r4)
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x0
-    beq LB6c68
-    cmplwi r0, 0x5
-    bne LB6c34
-    b LB6c68
-    LB6c34:
-    lis r3, BattleAnimState@ha
-    addi r3, r3, BattleAnimState@l
-    lwz r4, 0x560(r3)
-    cmplwi r4, 0x0
-    beq LB6c64
-    lwz r3, 0x190(r4)
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x0
-    beq LB6c68
-    cmplwi r0, 0x5
-    bne LB6c64
-    b LB6c68
-    LB6c64:
-    li r4, 0x0
-    LB6c68:
-    lis r3, BattleAnimState@ha
-    stw r4, 0x0(r30)
-    addi r3, r3, BattleAnimState@l
-    li r29, 0x0
-    addi r31, r3, 0x8a0
-    lha r28, 0x8a0(r3)
-    mr r3, r31
-    bl fn_800340E4
-    LB6c88:
-    lha r0, 0x0(r31)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r31, r0
-    cmpwi r0, 0x29
-    beq LB6cb0
-    bge LB6cb4
-    cmpwi r0, 0x0
-    beq LB6cc4
-    b LB6cb4
-    LB6cb0:
-    addi r29, r29, 0x1
-    LB6cb4:
-    lha r3, 0x0(r31)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r31)
-    b LB6c88
-    LB6cc4:
-    sth r28, 0x0(r31)
-    mr r3, r31
-    li r28, 0x0
-    stb r29, 0x8(r30)
-    lha r29, 0x0(r31)
-    bl fn_800340E4
-    LB6cdc:
-    lha r0, 0x0(r31)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r31, r0
-    cmpwi r0, 0x27
-    beq LB6d04
-    bge LB6d10
-    cmpwi r0, 0x0
-    beq LB6d20
-    b LB6d10
-    LB6d04:
-    addi r0, r3, 0x6
-    lhax r0, r31, r0
-    extsb r28, r0
-    LB6d10:
-    lha r3, 0x0(r31)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r31)
-    b LB6cdc
-    LB6d20:
-    sth r29, 0x0(r31)
-    mr r3, r31
-    li r29, 0x0
-    sth r28, 0x4(r30)
-    lha r28, 0x0(r31)
-    bl fn_800340E4
-    LB6d38:
-    lha r0, 0x0(r31)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r31, r0
-    cmpwi r0, 0x28
-    beq LB6d60
-    bge LB6d6c
-    cmpwi r0, 0x0
-    beq LB6d7c
-    b LB6d6c
-    LB6d60:
-    addi r0, r3, 0x6
-    lhax r0, r31, r0
-    extsb r29, r0
-    LB6d6c:
-    lha r3, 0x0(r31)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r31)
-    b LB6d38
-    LB6d7c:
-    sth r28, 0x0(r31)
-    addi r3, r30, 0xa
-    sth r29, 0x6(r30)
-    bl fn_801B6DAC
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+inline void *pick(unsigned char *state)
+{
+    void *p;
+    void *q;
+    unsigned char b;
+    void *r;
+    p = *(void **)((char *)state + 0x280);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x190);
+        b = *(unsigned char *)((char *)q + 8);
+        if (b == 0 || b == 5) return p;
+    }
+    p = *(void **)((char *)state + 0x560);
+    if (p != 0) {
+        q = *(void **)((char *)p + 0x190);
+        b = *(unsigned char *)((char *)q + 8);
+        if (b == 0 || b == 5) return p;
+    }
+    r = 0;
+    return r;
 }
 
-asm void fn_801B6DAC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    lis r4, BattleAnimState@ha
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    mr r29, r3
-    addi r3, r4, BattleAnimState@l
-    addi r30, r3, 0x8a0
-    lha r31, 0x8a0(r3)
-    mr r3, r30
-    bl fn_800340E4
-    li r0, 0x0
-    stb r0, 0x0(r29)
-    stb r0, 0x1(r29)
-    stb r0, 0x2(r29)
-    stb r0, 0x3(r29)
-    stb r0, 0x4(r29)
-    stb r0, 0x5(r29)
-    stb r0, 0x6(r29)
-    stb r0, 0x7(r29)
-    stb r0, 0x8(r29)
-    stb r0, 0x9(r29)
-    LB6e0c:
-    lha r0, 0x0(r30)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r30, r0
-    cmpwi r0, 0x2e
-    beq LB6eb8
-    bge LB6e50
-    cmpwi r0, 0x2a
-    beq LB6e78
-    bge LB6e40
-    cmpwi r0, 0x0
-    beq LB6f24
-    b LB6f14
-    LB6e40:
-    cmpwi r0, 0x2c
-    beq LB6e98
-    bge LB6ea8
-    b LB6e88
-    LB6e50:
-    cmpwi r0, 0x32
-    beq LB6ef8
-    bge LB6e6c
-    cmpwi r0, 0x30
-    beq LB6ed8
-    bge LB6ee8
-    b LB6ec8
-    LB6e6c:
-    cmpwi r0, 0x34
-    bge LB6f14
-    b LB6f08
-    LB6e78:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x0(r29)
-    b LB6f14
-    LB6e88:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x1(r29)
-    b LB6f14
-    LB6e98:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x2(r29)
-    b LB6f14
-    LB6ea8:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x3(r29)
-    b LB6f14
-    LB6eb8:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x4(r29)
-    b LB6f14
-    LB6ec8:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x5(r29)
-    b LB6f14
-    LB6ed8:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x6(r29)
-    b LB6f14
-    LB6ee8:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x7(r29)
-    b LB6f14
-    LB6ef8:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x9(r29)
-    b LB6f14
-    LB6f08:
-    addi r0, r3, 0x6
-    lhax r0, r30, r0
-    stb r0, 0x8(r29)
-    LB6f14:
-    lha r3, 0x0(r30)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r30)
-    b LB6e0c
-    LB6f24:
-    sth r31, 0x0(r30)
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801B6BE4(void *arg0) {
+    void *p;
+    unsigned char *s;
+    short value;
+    short saved;
+    int cmd;
+
+    p = pick(BattleAnimState);
+    *(void **)((char *)arg0 + 0) = p;
+    s = (unsigned char *)BattleAnimState + 0x8a0;
+    value = 0;
+    saved = *(short *)s;
+    fn_800340E4(s);
+    for (;;) {
+        cmd = *(unsigned char *)((char *)s + *(short *)s * 4 + 4);
+        switch (cmd) {
+        case 0:
+            goto done1;
+        case 0x29:
+            value++;
+            break;
+        }
+        *(short *)s += 1;
+    }
+done1:
+    *(short *)s = saved;
+    saved = 0;
+    *(unsigned char *)((char *)arg0 + 8) = value;
+    value = *(short *)s;
+    fn_800340E4(s);
+    for (;;) {
+        cmd = *(unsigned char *)((char *)s + *(short *)s * 4 + 4);
+        switch (cmd) {
+        case 0:
+            goto done2;
+        case 0x27:
+            saved = (signed char)*(short *)((char *)s + *(short *)s * 4 + 6);
+            break;
+        }
+        *(short *)s += 1;
+    }
+done2:
+    *(short *)s = value;
+    value = 0;
+    *(short *)((char *)arg0 + 4) = saved;
+    saved = *(short *)s;
+    fn_800340E4(s);
+    for (;;) {
+        cmd = *(unsigned char *)((char *)s + *(short *)s * 4 + 4);
+        switch (cmd) {
+        case 0:
+            goto done3;
+        case 0x28:
+            value = (signed char)*(short *)((char *)s + *(short *)s * 4 + 6);
+            break;
+        }
+        *(short *)s += 1;
+    }
+done3:
+    *(short *)s = saved;
+    *(short *)((char *)arg0 + 6) = value;
+    fn_801B6DAC((char *)arg0 + 10);
+    return;
+}
+
+void fn_801B6DAC(void *arg0) {
+    short save;
+    unsigned char *p;
+    int cmd;
+
+    p = (unsigned char *)BattleAnimState + 0x8a0;
+    save = *(short *)p;
+    fn_800340E4(p);
+    *(unsigned char *)((char *)arg0 + 0) = 0;
+    *(unsigned char *)((char *)arg0 + 1) = 0;
+    *(unsigned char *)((char *)arg0 + 2) = 0;
+    *(unsigned char *)((char *)arg0 + 3) = 0;
+    *(unsigned char *)((char *)arg0 + 4) = 0;
+    *(unsigned char *)((char *)arg0 + 5) = 0;
+    *(unsigned char *)((char *)arg0 + 6) = 0;
+    *(unsigned char *)((char *)arg0 + 7) = 0;
+    *(unsigned char *)((char *)arg0 + 8) = 0;
+    *(unsigned char *)((char *)arg0 + 9) = 0;
+    for (;;) {
+        cmd = *(unsigned char *)((char *)p + *(short *)p * 4 + 4);
+        switch (cmd) {
+        case 0:
+            goto done;
+        case 0x2a:
+            *(unsigned char *)((char *)arg0 + 0) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x2b:
+            *(unsigned char *)((char *)arg0 + 1) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x2c:
+            *(unsigned char *)((char *)arg0 + 2) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x2d:
+            *(unsigned char *)((char *)arg0 + 3) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x2e:
+            *(unsigned char *)((char *)arg0 + 4) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x2f:
+            *(unsigned char *)((char *)arg0 + 5) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x30:
+            *(unsigned char *)((char *)arg0 + 6) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x31:
+            *(unsigned char *)((char *)arg0 + 7) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x32:
+            *(unsigned char *)((char *)arg0 + 9) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        case 0x33:
+            *(unsigned char *)((char *)arg0 + 8) = *(short *)((char *)p + *(short *)p * 4 + 6);
+            break;
+        }
+        *(short *)p += 1;
+    }
+done:
+    *(short *)p = save;
 }
 
 asm void fn_801B6F44(...) {

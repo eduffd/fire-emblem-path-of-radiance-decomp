@@ -1,10 +1,11 @@
+extern void fn_801EEBC0(void* arg0);
 
 extern void FindProcInstanceByName(...);
-extern void DestroyProcInstances(...);
+extern void DestroyProcInstances(void* arg0);
 extern void ProcJumpToLabel(void *, int);
 extern void FindProcInstance(...);
 extern void ProcClearCallback(...);
-extern void DestroyProcInstance(...);
+extern void DestroyProcInstance(void* arg0);
 extern void *CreateProcChild(void *, void *);
 extern void CreateProcInstance(...);
 extern void fn_80015D54(...);
@@ -17,27 +18,27 @@ extern void BuildMenuItems(void *, void *, int);
 extern void fn_80034864(void *, void *);
 extern void fn_8003D2C4(void *);
 extern int fn_80040824(void);
-extern void GetBMap(...);
-extern void fn_8004084C(...);
-extern void fn_800408A8(...);
-extern void fn_80041254(...);
+extern void GetBMap(void);
+extern void fn_8004084C(void);
+extern void fn_800408A8(int arg0);
+extern void fn_80041254(void);
 extern void fn_80041514(...);
 extern void fn_800536B0(...);
-extern void fn_8005376C(...);
+extern void fn_8005376C(void);
 extern void fn_800537E8(...);
 extern void fn_80053C30(...);
 extern void fn_800558D8(...);
 extern void fn_80056580(...);
 extern void fn_80059208(...);
-extern void fn_8005C7E8(...);
+extern void fn_8005C7E8(void* arg0);
 extern void fn_8005C8B4(...);
 extern void fn_8005F7B0(...);
 extern void fn_8005F7E0(...);
-extern void fn_800616A0(...);
+extern void fn_800616A0(void* arg0);
 extern void fn_80068548(...);
 extern void fn_80092438(...);
 extern void fn_800A8504(...);
-extern void OperatorDelete(...);
+extern void OperatorDelete(void* arg0);
 extern void *HeapAlloc(int);
 extern void fn_800C4384(...);
 extern void FindTableRecord(...);
@@ -47,14 +48,14 @@ extern void GetStringData(...);
 extern void CompareStringRange(...);
 extern void CopyStringRange(...);
 extern void fn_800C992C(...);
-extern void DestroyString(...);
+extern void DestroyString(void* arg0, int arg1);
 extern void ConstructString(...);
 extern void fn_800C9B6C(...);
 extern void fn_800CB8A4(...);
 extern void ConcatString(...);
 extern void fn_800CBF24(...);
-extern void fn_800D5894(...);
-extern void fn_800D6374(...);
+extern void fn_800D5894(void* arg0);
+extern void fn_800D6374(void* arg0, void* arg1);
 extern void fn_800D6878(...);
 extern void fn_800E99CC(...);
 extern void fn_80105D4C(...);
@@ -78,11 +79,11 @@ extern void *fn_801A7FA4(void *);
 extern void fn_801A9CF4(void *, void *);
 extern void fn_801A9EB8(...);
 extern void fn_801B3258(...);
-extern void fn_801C4440(...);
+extern void fn_801C4440(void);
 extern void fn_801C6CBC(...);
-extern void fn_801C6DB8(...);
+extern void fn_801C6DB8(void* arg0);
 extern void fn_801C6E60(...);
-extern void fn_801C777C(...);
+extern void fn_801C777C(void);
 extern void fn_801C77A4(...);
 extern void fn_801EEDB4(...);
 extern void fn_801EEF74(...);
@@ -90,8 +91,8 @@ extern void fn_801EF39C(...);
 extern void fn_801EF6BC(...);
 extern void fn_801EFB2C(...);
 extern void fn_801EFDC8(...);
-extern void fn_801F1888(...);
-extern void fn_8022C1E8(...);
+extern void fn_801F1888(void* arg0);
+extern void fn_8022C1E8(void* arg0, void (*arg1)(void*, int), int arg2, int arg3);
 extern void fn_8022C260(...);
 extern void strlen(...);
 
@@ -1260,119 +1261,65 @@ asm void fn_801EE76C(...) {
     blr
 }
 
-asm void fn_801EEBC0(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    stw r30, 0x8(r1)
-    mr r30, r3
-    lwz r3, 0x44(r3)
-    bl DestroyProcInstance
-    lwz r3, 0x40(r30)
-    bl DestroyProcInstance
-    bl fn_801C777C
-    lwz r31, 0x48(r30)
-    lwz r0, 0xb4(r31)
-    cmplwi r0, 0x0
-    beq LEec44
-    lwz r3, 0xb8(r31)
-    bl fn_801C6DB8
-    bl fn_801C4440
-    lis r3, lbl_8029A5A0@ha
-    addi r3, r3, lbl_8029A5A0@l
-    bl DestroyProcInstances
-    lwz r3, 0xbc(r31)
-    bl fn_800616A0
-    li r0, 0x0
-    stw r0, 0xbc(r31)
-    lwz r3, 0xb8(r31)
-    bl fn_800616A0
-    li r0, 0x0
-    stw r0, 0xb8(r31)
-    lwz r3, 0xb4(r31)
-    bl fn_8005C7E8
-    li r0, 0x0
-    stw r0, 0xb4(r31)
-    LEec44:
-    lwz r31, 0x48(r30)
-    lwz r3, 0xd0(r31)
-    cmplwi r3, 0x0
-    beq LEec68
-    bl fn_800616A0
-    li r0, 0x0
-    stw r0, 0xd0(r31)
-    lwz r3, 0xcc(r31)
-    bl fn_8005C7E8
-    LEec68:
-    bl GetBMap
-    bl fn_80041254
-    li r3, 0x0
-    bl fn_800408A8
-    bl fn_8004084C
-    lwz r31, 0x48(r30)
-    addi r3, r31, 0x4
-    bl fn_801F1888
-    mr r3, r31
-    bl fn_800D5894
-    lwz r31, 0x48(r30)
-    cmplwi r31, 0x0
-    beq LEed58
-    lis r4, DestroyString@ha
-    addi r3, r31, 0x8c
-    addi r4, r4, DestroyString@l
-    li r5, 0xc
-    li r6, 0x2
-    bl fn_8022C1E8
-    lis r4, DestroyString@ha
-    addi r3, r31, 0x74
-    addi r4, r4, DestroyString@l
-    li r5, 0xc
-    li r6, 0x2
-    bl fn_8022C1E8
-    lis r4, DestroyString@ha
-    addi r3, r31, 0x5c
-    addi r4, r4, DestroyString@l
-    li r5, 0xc
-    li r6, 0x2
-    bl fn_8022C1E8
-    lis r4, DestroyString@ha
-    addi r3, r31, 0x44
-    addi r4, r4, DestroyString@l
-    li r5, 0xc
-    li r6, 0x2
-    bl fn_8022C1E8
-    lis r4, DestroyString@ha
-    addi r3, r31, 0x2c
-    addi r4, r4, DestroyString@l
-    li r5, 0xc
-    li r6, 0x2
-    bl fn_8022C1E8
-    lis r4, DestroyString@ha
-    addi r3, r31, 0x14
-    addi r4, r4, DestroyString@l
-    li r5, 0xc
-    li r6, 0x2
-    bl fn_8022C1E8
-    addic. r0, r31, 0x4
-    beq LEed50
-    addic. r0, r31, 0x4
-    beq LEed50
-    lwz r4, 0x8(r31)
-    cmplwi r4, 0x0
-    beq LEed50
-    addi r3, r31, 0x4
-    bl fn_800D6374
-    LEed50:
-    mr r3, r31
-    bl OperatorDelete
-    LEed58:
-    bl fn_8005376C
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+typedef struct {
+    unsigned char pad[4];
+    unsigned char arr4[4];
+    void* ptr8;
+    unsigned char padC[0xa8];
+    void* ptrB4;
+    void* ptrB8;
+    void* ptrBC;
+    unsigned char padC0[0xc];
+    void* ptrCC;
+    void* ptrD0;
+} ProcSub;
+
+void fn_801EEBC0(void* arg0) {
+    ProcSub* p;
+    DestroyProcInstance(*(void**)((char*)arg0 + 0x44));
+    DestroyProcInstance(*(void**)((char*)arg0 + 0x40));
+    fn_801C777C();
+    p = *(ProcSub**)((char*)arg0 + 0x48);
+    if (p->ptrB4 != 0) {
+        fn_801C6DB8(p->ptrB8);
+        fn_801C4440();
+        DestroyProcInstances(lbl_8029A5A0);
+        fn_800616A0(p->ptrBC);
+        p->ptrBC = 0;
+        fn_800616A0(p->ptrB8);
+        p->ptrB8 = 0;
+        fn_8005C7E8(p->ptrB4);
+        p->ptrB4 = 0;
+    }
+    p = *(ProcSub**)((char*)arg0 + 0x48);
+    if (p->ptrD0 != 0) {
+        fn_800616A0(p->ptrD0);
+        p->ptrD0 = 0;
+        fn_8005C7E8(p->ptrCC);
+    }
+    GetBMap();
+    fn_80041254();
+    fn_800408A8(0);
+    fn_8004084C();
+    p = *(ProcSub**)((char*)arg0 + 0x48);
+    fn_801F1888(p->arr4);
+    fn_800D5894(p);
+    p = *(ProcSub**)((char*)arg0 + 0x48);
+    if (p != 0) {
+        fn_8022C1E8((char*)p + 0x8c, DestroyString, 12, 2);
+        fn_8022C1E8((char*)p + 0x74, DestroyString, 12, 2);
+        fn_8022C1E8((char*)p + 0x5c, DestroyString, 12, 2);
+        fn_8022C1E8((char*)p + 0x44, DestroyString, 12, 2);
+        fn_8022C1E8((char*)p + 0x2c, DestroyString, 12, 2);
+        fn_8022C1E8((char*)p + 0x14, DestroyString, 12, 2);
+        if (p->arr4) {
+            if (p->arr4) {
+                if (p->ptr8 != 0) {
+                    fn_800D6374(p->arr4, p->ptr8);
+                }
+            }
+        }
+        OperatorDelete(p);
+    }
+    fn_8005376C();
 }

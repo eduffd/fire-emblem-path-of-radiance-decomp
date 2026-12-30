@@ -1,3 +1,5 @@
+extern int fn_800C4F30(void* arg0, int arg1);
+extern int fn_800C50FC(void* arg0, int arg1);
 
 extern void* OSGetArenaHi(void);
 extern void* OSGetArenaLo(void);
@@ -6,12 +8,12 @@ extern void* FindProcInstance(void*);
 extern void ProcClearCallback(void*);
 extern void* CreateProcChild(void*, void*);
 extern void* CreateProcInstance(void*, int);
-extern void fn_8005BA08(...);
+extern void fn_8005BA08(char);
 extern void fn_8005BC8C(...);
 extern void fn_8005C7A4(...);
 extern void fn_800C55B0(...);
 extern void fn_802001F8(...);
-extern void strncpy(...);
+extern void strncpy(char*, char*, int);
 
 extern char lbl_802700D8[];
 extern unsigned char lbl_8028D7A4[];
@@ -626,266 +628,83 @@ asm void fn_800C4B8C(...) {
     blr
 }
 
-asm void fn_800C4F30(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    addi r0, r4, 0x1f
-    stw r31, 0x1c(r1)
-    clrrwi r31, r0, 5
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    mr r28, r3
-    lwz r5, lbl_8036786C(r0)
-    cmplwi r5, 0x0
-    beq LC4f6c
-    subf r30, r31, r5
-    b LC4f74
-    LC4f6c:
-    lwz r0, lbl_80367864(r0)
-    subf r30, r31, r0
-    LC4f74:
-    lis r3, lbl_80320B88@ha
-    li r0, 0x2
-    addi r3, r3, lbl_80320B88@l
-    li r29, 0x0
-    mtctr r0
-    LC4f88:
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne LC4f98
-    b LC5034
-    LC4f98:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC4fac
-    b LC5034
-    LC4fac:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC4fc0
-    b LC5034
-    LC4fc0:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC4fd4
-    b LC5034
-    LC4fd4:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC4fe8
-    b LC5034
-    LC4fe8:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC4ffc
-    b LC5034
-    LC4ffc:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC5010
-    b LC5034
-    LC5010:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC5024
-    b LC5034
-    LC5024:
-    addi r3, r3, 0x4
-    addi r29, r29, 0x1
-    bdnz LC4f88
-    li r29, -0x1
-    LC5034:
-    mr r4, r28
-    addi r3, r30, 0x4
-    li r5, 0xb
-    bl strncpy
-    li r7, 0x0
-    lis r4, 0x4845
-    stb r7, 0xf(r30)
-    lis r3, lbl_80320B88@ha
-    addi r6, r30, 0x20
-    addi r5, r4, 0x4150
-    stw r7, 0x10(r30)
-    slwi r0, r29, 2
-    addi r4, r3, lbl_80320B88@l
-    extsb r3, r29
-    stw r31, 0x1c(r30)
-    stw r7, 0x14(r30)
-    stw r6, 0x18(r30)
-    stw r5, 0x0(r30)
-    lwz r5, 0x18(r30)
-    stw r7, 0xc(r5)
-    lwz r5, 0x18(r30)
-    stw r7, 0x8(r5)
-    lwz r6, 0x1c(r30)
-    lwz r5, 0x18(r30)
-    subi r6, r6, 0x20
-    stw r6, 0x10(r5)
-    stwx r30, r4, r0
-    lwzx r0, r4, r0
-    stw r0, lbl_80367870(r0)
-    bl fn_8005BA08
-    lis r3, lbl_802700D8@ha
-    mr r4, r30
-    addi r3, r3, lbl_802700D8@l
-    mr r5, r28
-    addi r3, r3, 0x106
-    srwi r6, r31, 10
-    crxor 6, 6, 6
-    bl fn_800056CC
-    lwz r0, lbl_8036786C(r0)
-    mr r3, r29
-    stw r0, 0x10(r30)
-    stw r30, lbl_8036786C(r0)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+inline int find_fmb_slot(void) {
+    int j;
+    for (j = 0; j < 16; j++) {
+        if (lbl_80320B88[j] == 0)
+            return j;
+    }
+    return -1;
 }
 
-asm void fn_800C50FC(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    addi r0, r4, 0x1f
-    stw r31, 0x1c(r1)
-    clrrwi r31, r0, 5
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    mr r28, r3
-    lwz r5, lbl_80367868(r0)
-    cmplwi r5, 0x0
-    beq LC513c
-    lwz r0, 0x1c(r5)
-    add r30, r5, r0
-    b LC5140
-    LC513c:
-    lwz r30, lbl_80367860(r0)
-    LC5140:
-    lis r3, lbl_80320B88@ha
-    li r0, 0x2
-    addi r3, r3, lbl_80320B88@l
-    li r29, 0x0
-    mtctr r0
-    LC5154:
-    lwz r0, 0x0(r3)
-    cmplwi r0, 0x0
-    bne LC5164
-    b LC5200
-    LC5164:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC5178
-    b LC5200
-    LC5178:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC518c
-    b LC5200
-    LC518c:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC51a0
-    b LC5200
-    LC51a0:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC51b4
-    b LC5200
-    LC51b4:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC51c8
-    b LC5200
-    LC51c8:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC51dc
-    b LC5200
-    LC51dc:
-    lwzu r0, 0x4(r3)
-    addi r29, r29, 0x1
-    cmplwi r0, 0x0
-    bne LC51f0
-    b LC5200
-    LC51f0:
-    addi r3, r3, 0x4
-    addi r29, r29, 0x1
-    bdnz LC5154
-    li r29, -0x1
-    LC5200:
-    mr r4, r28
-    addi r3, r30, 0x4
-    li r5, 0xb
-    bl strncpy
-    li r7, 0x0
-    lis r4, 0x4845
-    stb r7, 0xf(r30)
-    lis r3, lbl_80320B88@ha
-    addi r6, r30, 0x20
-    addi r5, r4, 0x4150
-    stw r7, 0x10(r30)
-    slwi r0, r29, 2
-    addi r4, r3, lbl_80320B88@l
-    extsb r3, r29
-    stw r31, 0x1c(r30)
-    stw r7, 0x14(r30)
-    stw r6, 0x18(r30)
-    stw r5, 0x0(r30)
-    lwz r5, 0x18(r30)
-    stw r7, 0xc(r5)
-    lwz r5, 0x18(r30)
-    stw r7, 0x8(r5)
-    lwz r6, 0x1c(r30)
-    lwz r5, 0x18(r30)
-    subi r6, r6, 0x20
-    stw r6, 0x10(r5)
-    stwx r30, r4, r0
-    lwzx r0, r4, r0
-    stw r0, lbl_80367870(r0)
-    bl fn_8005BA08
-    lis r3, lbl_802700D8@ha
-    mr r4, r30
-    addi r3, r3, lbl_802700D8@l
-    mr r5, r28
-    addi r3, r3, 0x106
-    srwi r6, r31, 10
-    crxor 6, 6, 6
-    bl fn_800056CC
-    lwz r0, lbl_80367868(r0)
-    mr r3, r29
-    stw r0, 0x10(r30)
-    stw r30, lbl_80367868(r0)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    lwz r0, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+inline int fn_800C4F30_worker(void* arg0, int arg1) {
+    char* base;
+    unsigned int aligned;
+    int i;
+    aligned = (arg1 + 0x1f) & ~0x1f;
+    if ((unsigned int)lbl_8036786C != 0) {
+        base = (char*)lbl_8036786C - aligned;
+    } else {
+        base = (char*)lbl_80367864 - aligned;
+    }
+    i = find_fmb_slot();
+found:
+    strncpy(base + 4, (char*)arg0, 0xb);
+    *(char*)(base + 0xf) = 0;
+    *(int*)(base + 0x10) = 0;
+    *(int*)(base + 0x1c) = aligned;
+    *(int*)(base + 0x14) = 0;
+    *(char**)(base + 0x18) = base + 0x20;
+    *(int*)base = 0x48454150;
+    *(int*)(*(char**)(base + 0x18) + 0xc) = 0;
+    *(int*)(*(char**)(base + 0x18) + 8) = 0;
+    *(int*)(*(char**)(base + 0x18) + 0x10) = *(int*)(base + 0x1c) - 0x20;
+    lbl_80320B88[i] = base;
+    lbl_80367870 = (int)lbl_80320B88[i];
+    fn_8005BA08((char)i);
+    fn_800056CC(lbl_802700D8 + 0x106, base, arg0, aligned >> 10);
+    *(int*)(base + 0x10) = lbl_8036786C;
+    lbl_8036786C = (int)base;
+    return i;
+}
+
+int fn_800C4F30(void* arg0, int arg1) {
+    return fn_800C4F30_worker(arg0, arg1);
+}
+
+inline int fn_800C50FC_worker(void* arg0, int arg1) {
+    char* base;
+    unsigned int aligned;
+    int i;
+    aligned = (arg1 + 0x1f) & ~0x1f;
+    if ((unsigned int)lbl_80367868 != 0) {
+        base = (char*)lbl_80367868 + *(int*)((char*)lbl_80367868 + 0x1c);
+    } else {
+        base = (char*)lbl_80367860;
+    }
+    i = find_fmb_slot();
+found:
+    strncpy(base + 4, (char*)arg0, 0xb);
+    *(char*)(base + 0xf) = 0;
+    *(int*)(base + 0x10) = 0;
+    *(int*)(base + 0x1c) = aligned;
+    *(int*)(base + 0x14) = 0;
+    *(char**)(base + 0x18) = base + 0x20;
+    *(int*)base = 0x48454150;
+    *(int*)(*(char**)(base + 0x18) + 0xc) = 0;
+    *(int*)(*(char**)(base + 0x18) + 8) = 0;
+    *(int*)(*(char**)(base + 0x18) + 0x10) = *(int*)(base + 0x1c) - 0x20;
+    lbl_80320B88[i] = base;
+    lbl_80367870 = (int)lbl_80320B88[i];
+    fn_8005BA08((char)i);
+    fn_800056CC(lbl_802700D8 + 0x106, base, arg0, aligned >> 10);
+    *(int*)(base + 0x10) = lbl_80367868;
+    lbl_80367868 = (int)base;
+    return i;
+}
+
+int fn_800C50FC(void* arg0, int arg1) {
+    return fn_800C50FC_worker(arg0, arg1);
 }
 
 asm void fn_800C52C8(...) {
