@@ -1,7 +1,7 @@
 
 extern void fn_800056A0(int arg0);
-extern void FindProcInstance(...);
-extern void CreateProcInstance(...);
+extern void* FindProcInstance(void*);
+extern void* CreateProcInstance(void*, int);
 extern void fn_80013864(void);
 extern void fn_80016180(void);
 extern void* GetBMap(void);
@@ -9,7 +9,7 @@ extern void fn_80044450(void* arg0, int arg1);
 extern void *fn_80046400(void *, void *, void *);
 extern void *fn_80046F14(void *arg0, void *arg1, void *arg2, int arg3, int arg4);
 extern void* fn_8004721C(void* arg0, void* arg1, void* arg2, int arg3, int arg4);
-extern void fn_800498A4(...);
+extern void fn_800498A4(void*, void*, unsigned char);
 extern void fn_80049B1C(void*, int);
 extern void fn_80049B78(void*, int);
 extern void fn_80049BD4(void *, int);
@@ -21,220 +21,100 @@ extern int GetEventProcInstance(void);
 extern void fn_8010FE08(unsigned char* arg0, char arg1, char arg2, int arg3);
 extern void fn_8010FEEC(unsigned char* arg0, char arg1, char arg2, int arg3, int arg4);
 extern void *fn_8010FF24(unsigned char* arg0, char arg1, char arg2, int arg3);
-extern void fn_80127C48(...);
+extern void* fn_80127C48(void);
 extern void fn_8012942C(void* arg0, int arg1);
-extern void fn_80129588(...);
-extern void fn_80129708(...);
-extern void fn_80129888(...);
-extern void fn_80129A84(...);
+extern void fn_80129588(void *, int);
+extern void fn_80129708(void *, int);
+extern void fn_80129888(void *, int);
+extern void fn_80129A84(void *, int);
 
 extern unsigned char lbl_80296FA8[];
 extern unsigned char lbl_8032BB58[];
 extern int lbl_80367110;
 
-asm void fn_8019ED7C(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    stw r30, 0x38(r1)
-    stw r29, 0x34(r1)
-    mr r29, r3
-    stw r28, 0x30(r1)
-    mr r28, r4
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9ee58
-    bl GetBMap
-    mr r4, r29
-    mr r5, r28
-    li r6, 0x800
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9edd8
-    li r3, 0x0
-    bl fn_800056A0
-    b L9ee50
-    L9edd8:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r29
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r28
-    li r6, 0x22
-    bl fn_8010FE08
-    bl GetBMap
-    mr r4, r31
-    addi r5, r1, 0x8
-    bl fn_80046400
-    mr r31, r3
-    addi r28, r1, 0x8
-    li r30, 0x0
-    b L9ee38
-    L9ee10:
-    lwz r29, 0x0(r28)
-    mr r3, r29
-    bl fn_80049D58
-    clrlwi. r0, r3, 24
-    bne L9ee30
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80049BD4
-    L9ee30:
-    addi r28, r28, 0x4
-    addi r30, r30, 0x1
-    L9ee38:
-    cmpw r30, r31
-    blt L9ee10
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    L9ee50:
-    li r3, 0x0
-    b L9eec0
-    L9ee58:
-    bl GetBMap
-    mr r4, r29
-    mr r5, r28
-    li r6, 0x800
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r28, r3
-    bne L9ee88
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9eec0
-    L9ee88:
-    bl GetEventProcInstance
-    mr r4, r3
-    mr r3, r28
-    bl fn_80129888
-    lbz r4, 0x0(r28)
-    lis r3, lbl_8032BB58@ha
-    lbz r0, 0x1(r28)
-    addi r3, r3, lbl_8032BB58@l
-    extsb r4, r4
-    li r6, 0x22
-    extsb r5, r0
-    bl fn_8010FE08
-    bl fn_80013864
-    li r3, 0x1
-    L9eec0:
-    lwz r0, 0x44(r1)
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    lwz r28, 0x30(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_8019ED7C(void *arg0, void *arg1) {
+    void *p;
+    void *entries[10];
+    int count;
+    int i;
+    void *node;
+    void **ptr;
+
+    if ((lbl_80367110 & 1) != 0) {
+        p = fn_8004721C(GetBMap(), arg0, arg1, 0x800, 0x10);
+        if (p == 0) {
+            fn_800056A0(0);
+        } else {
+            fn_8010FE08(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x22);
+            count = (int)fn_80046400(GetBMap(), p, entries);
+            ptr = entries;
+            for (i = 0; i < count; i++) {
+                node = *ptr;
+                if (!fn_80049D58(node)) {
+                    fn_80049BD4(node, 0);
+                }
+                ptr++;
+            }
+            fn_80044450(GetBMap(), 1);
+            fn_80016180();
+        }
+        return 0;
+    }
+    {
+    void *p = fn_8004721C(GetBMap(), arg0, arg1, 0x800, 0x10);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_80129888(p, GetEventProcInstance());
+    fn_8010FE08(lbl_8032BB58, *(signed char *)p, *((signed char *)p + 1), 0x22);
+    fn_80013864();
+    return 1;
+    }
 }
 
-asm void fn_8019EEE0(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    stw r30, 0x38(r1)
-    stw r29, 0x34(r1)
-    mr r29, r3
-    stw r28, 0x30(r1)
-    mr r28, r4
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9efc0
-    bl GetBMap
-    mr r4, r29
-    mr r5, r28
-    li r6, 0x800
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9ef3c
-    li r3, 0x0
-    bl fn_800056A0
-    b L9efb8
-    L9ef3c:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r29
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r28
-    li r6, 0x22
-    li r7, 0x0
-    bl fn_8010FEEC
-    bl GetBMap
-    mr r4, r31
-    addi r5, r1, 0x8
-    bl fn_80046400
-    mr r31, r3
-    addi r28, r1, 0x8
-    li r30, 0x0
-    b L9efa0
-    L9ef78:
-    lwz r29, 0x0(r28)
-    mr r3, r29
-    bl fn_80049D6C
-    clrlwi. r0, r3, 24
-    bne L9ef98
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80049C30
-    L9ef98:
-    addi r28, r28, 0x4
-    addi r30, r30, 0x1
-    L9efa0:
-    cmpw r30, r31
-    blt L9ef78
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    L9efb8:
-    li r3, 0x0
-    b L9f02c
-    L9efc0:
-    bl GetBMap
-    mr r4, r29
-    mr r5, r28
-    li r6, 0x800
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r28, r3
-    bne L9eff0
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9f02c
-    L9eff0:
-    bl GetEventProcInstance
-    mr r4, r3
-    mr r3, r28
-    bl fn_80129A84
-    lbz r4, 0x0(r28)
-    lis r3, lbl_8032BB58@ha
-    lbz r0, 0x1(r28)
-    addi r3, r3, lbl_8032BB58@l
-    extsb r4, r4
-    li r6, 0x22
-    extsb r5, r0
-    li r7, 0x0
-    bl fn_8010FEEC
-    bl fn_80013864
-    li r3, 0x1
-    L9f02c:
-    lwz r0, 0x44(r1)
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    lwz r28, 0x30(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+
+int fn_8019EEE0(void *arg0, void *arg1) {
+    void *p;
+    void *entries[10];
+    int count;
+    int i;
+    void *node;
+    void **ptr;
+
+    if ((lbl_80367110 & 1) != 0) {
+        p = fn_8004721C(GetBMap(), arg0, arg1, 0x800, 0x10);
+        if (p == 0) {
+            fn_800056A0(0);
+        } else {
+            fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x22, 0);
+            count = (int)fn_80046400(GetBMap(), p, entries);
+            ptr = entries;
+            for (i = 0; i < count; i++) {
+                node = *ptr;
+                if (!fn_80049D6C(node)) {
+                    fn_80049C30(node, 0);
+                }
+                ptr++;
+            }
+            fn_80044450(GetBMap(), 1);
+            fn_80016180();
+        }
+        return 0;
+    }
+    {
+    void *p = fn_8004721C(GetBMap(), arg0, arg1, 0x800, 0x10);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_80129A84(p, GetEventProcInstance());
+    fn_8010FEEC(lbl_8032BB58, *(signed char *)p, *((signed char *)p + 1), 0x22, 0);
+    fn_80013864();
+    return 1;
+    }
 }
+
 
 int fn_8019F04C(void *arg0, void *arg1) {
     void *entries[10];
@@ -304,273 +184,117 @@ int fn_8019F230(void* arg0, void* arg1) {
     return 1;
 }
 
-asm void fn_8019F2D0(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    stw r30, 0x38(r1)
-    mr r30, r3
-    stw r29, 0x34(r1)
-    mr r29, r4
-    stw r28, 0x30(r1)
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9f400
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x1000
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9f32c
-    li r3, 0x0
-    bl fn_800056A0
-    b L9f3f8
-    L9f32c:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x21
-    bl fn_8010FE08
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x4
-    bl fn_8010FF24
-    cmplwi r3, 0x0
-    beq L9f36c
-    lbz r0, 0x5(r3)
-    stb r0, 0x4(r3)
-    L9f36c:
-    mr r3, r31
-    li r4, 0x0
-    bl fn_80049B1C
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x800
-    li r7, 0x0
-    bl fn_80046F14
-    mr. r28, r3
-    beq L9f3e8
-    bl GetBMap
-    mr r4, r28
-    addi r5, r1, 0x8
-    bl fn_80046400
-    mr r31, r3
-    addi r28, r1, 0x8
-    li r30, 0x0
-    b L9f3e0
-    L9f3b8:
-    lwz r29, 0x0(r28)
-    mr r3, r29
-    bl fn_80049D58
-    clrlwi. r0, r3, 24
-    bne L9f3d8
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80049BD4
-    L9f3d8:
-    addi r28, r28, 0x4
-    addi r30, r30, 0x1
-    L9f3e0:
-    cmpw r30, r31
-    blt L9f3b8
-    L9f3e8:
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    L9f3f8:
-    li r3, 0x0
-    b L9f488
-    L9f400:
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x1000
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r28, r3
-    bne L9f430
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9f488
-    L9f430:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x21
-    bl fn_8010FE08
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x4
-    bl fn_8010FF24
-    cmplwi r3, 0x0
-    beq L9f470
-    lbz r0, 0x5(r3)
-    stb r0, 0x4(r3)
-    L9f470:
-    bl GetEventProcInstance
-    mr r4, r3
-    mr r3, r28
-    bl fn_80129588
-    bl fn_80013864
-    li r3, 0x1
-    L9f488:
-    lwz r0, 0x44(r1)
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    lwz r28, 0x30(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+int fn_8019F2D0(void* arg0, void* arg1) {
+    void *p;
+    void *entries[10];
+    int count;
+    int i;
+    void *node;
+    void **ptr;
+    void *q;
+    void *r;
+
+    if ((lbl_80367110 & 1) != 0) {
+        p = fn_8004721C(GetBMap(), arg0, arg1, 0x1000, 0x10);
+        if (p == 0) {
+            fn_800056A0(0);
+        } else {
+            fn_8010FE08(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x21);
+            q = fn_8010FF24(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 4);
+            if (q != 0) {
+                *(unsigned char*)((char*)q + 4) = *(unsigned char*)((char*)q + 5);
+            }
+            fn_80049B1C(p, 0);
+            r = fn_80046F14(GetBMap(), arg0, arg1, 0x800, 0);
+            if (r != 0) {
+                count = (int)fn_80046400(GetBMap(), r, entries);
+                ptr = entries;
+                for (i = 0; i < count; i++) {
+                    node = *ptr;
+                    if (!fn_80049D58(node)) {
+                        fn_80049BD4(node, 0);
+                    }
+                    ptr++;
+                }
+            }
+            fn_80044450(GetBMap(), 1);
+            fn_80016180();
+        }
+        return 0;
+    }
+    {
+    void *p = fn_8004721C(GetBMap(), arg0, arg1, 0x1000, 0x10);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_8010FE08(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x21);
+    q = fn_8010FF24(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 4);
+    if (q != 0) {
+        *(unsigned char*)((char*)q + 4) = *(unsigned char*)((char*)q + 5);
+    }
+    fn_80129588(p, GetEventProcInstance());
+    fn_80013864();
+    return 1;
+    }
 }
 
-asm void fn_8019F4A8(...) {
-    nofralloc
-    stwu r1, -0x40(r1)
-    mflr r0
-    stw r0, 0x44(r1)
-    stw r31, 0x3c(r1)
-    stw r30, 0x38(r1)
-    mr r30, r3
-    stw r29, 0x34(r1)
-    mr r29, r4
-    stw r28, 0x30(r1)
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9f5dc
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x1000
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9f504
-    li r3, 0x0
-    bl fn_800056A0
-    b L9f5d4
-    L9f504:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x21
-    li r7, 0x0
-    bl fn_8010FEEC
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x4
-    bl fn_8010FF24
-    cmplwi r3, 0x0
-    beq L9f548
-    li r0, 0x0
-    stb r0, 0x4(r3)
-    L9f548:
-    mr r3, r31
-    li r4, 0x0
-    bl fn_80049B78
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x800
-    li r7, 0x0
-    bl fn_80046F14
-    mr. r28, r3
-    beq L9f5c4
-    bl GetBMap
-    mr r4, r28
-    addi r5, r1, 0x8
-    bl fn_80046400
-    mr r31, r3
-    addi r28, r1, 0x8
-    li r30, 0x0
-    b L9f5bc
-    L9f594:
-    lwz r29, 0x0(r28)
-    mr r3, r29
-    bl fn_80049D6C
-    clrlwi. r0, r3, 24
-    bne L9f5b4
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80049C30
-    L9f5b4:
-    addi r28, r28, 0x4
-    addi r30, r30, 0x1
-    L9f5bc:
-    cmpw r30, r31
-    blt L9f594
-    L9f5c4:
-    bl GetBMap
-    li r4, 0x1
-    bl fn_80044450
-    bl fn_80016180
-    L9f5d4:
-    li r3, 0x0
-    b L9f668
-    L9f5dc:
-    bl GetBMap
-    mr r4, r30
-    mr r5, r29
-    li r6, 0x1000
-    li r7, 0x10
-    bl fn_8004721C
-    mr. r28, r3
-    bne L9f60c
-    li r3, 0x0
-    bl fn_800056A0
-    li r3, 0x0
-    b L9f668
-    L9f60c:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x21
-    li r7, 0x0
-    bl fn_8010FEEC
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r30
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x4
-    bl fn_8010FF24
-    cmplwi r3, 0x0
-    beq L9f650
-    li r0, 0x0
-    stb r0, 0x4(r3)
-    L9f650:
-    bl GetEventProcInstance
-    mr r4, r3
-    mr r3, r28
-    bl fn_80129708
-    bl fn_80013864
-    li r3, 0x1
-    L9f668:
-    lwz r0, 0x44(r1)
-    lwz r31, 0x3c(r1)
-    lwz r30, 0x38(r1)
-    lwz r29, 0x34(r1)
-    lwz r28, 0x30(r1)
-    mtlr r0
-    addi r1, r1, 0x40
-    blr
+
+int fn_8019F4A8(void* arg0, void* arg1) {
+    void *p;
+    void *entries[10];
+    int count;
+    int i;
+    void *node;
+    void **ptr;
+    void *q;
+    void *r;
+
+    if ((lbl_80367110 & 1) != 0) {
+        p = fn_8004721C(GetBMap(), arg0, arg1, 0x1000, 0x10);
+        if (p == 0) {
+            fn_800056A0(0);
+        } else {
+            fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x21, 0);
+            q = fn_8010FF24(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 4);
+            if (q != 0) {
+                *(unsigned char*)((char*)q + 4) = 0;
+            }
+            fn_80049B78(p, 0);
+            r = fn_80046F14(GetBMap(), arg0, arg1, 0x800, 0);
+            if (r != 0) {
+                count = (int)fn_80046400(GetBMap(), r, entries);
+                ptr = entries;
+                for (i = 0; i < count; i++) {
+                    node = *ptr;
+                    if (!fn_80049D6C(node)) {
+                        fn_80049C30(node, 0);
+                    }
+                    ptr++;
+                }
+            }
+            fn_80044450(GetBMap(), 1);
+            fn_80016180();
+        }
+        return 0;
+    }
+    {
+    void *p = fn_8004721C(GetBMap(), arg0, arg1, 0x1000, 0x10);
+    if (p == 0) {
+        fn_800056A0(0);
+        return 0;
+    }
+    fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x21, 0);
+    q = fn_8010FF24(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 4);
+    if (q != 0) {
+        *(unsigned char*)((char*)q + 4) = 0;
+    }
+    fn_80129708(p, GetEventProcInstance());
+    fn_80013864();
+    return 1;
+    }
 }
+
 
 int fn_8019F688(void *arg0, void *arg1) {
     void *entries[10];
@@ -668,134 +392,54 @@ int fn_8019F9B4(void* arg0, void* arg1) {
     return 1;
 }
 
-asm void fn_8019FA50(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    mr r30, r5
-    stw r29, 0x14(r1)
-    mr r29, r4
-    stw r28, 0x10(r1)
-    mr r28, r3
-    bl GetBMap
-    mr r4, r28
-    mr r5, r29
-    li r6, 0x200
-    li r7, 0x410
-    bl fn_8004721C
-    mr. r31, r3
-    bne L9faa0
-    li r3, 0x0
-    b L9fbe8
-    L9faa0:
-    cmpwi r30, 0x2
-    beq L9fb04
-    bge L9fabc
-    cmpwi r30, 0x0
-    beq L9facc
-    bge L9faec
-    b L9fb04
-    L9fabc:
-    cmpwi r30, 0x4
-    beq L9facc
-    bge L9fb04
-    b L9faec
-    L9facc:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r28
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x28
-    li r7, 0x0
-    bl fn_8010FEEC
-    b L9fb04
-    L9faec:
-    lis r3, lbl_8032BB58@ha
-    extsb r4, r28
-    addi r3, r3, lbl_8032BB58@l
-    extsb r5, r29
-    li r6, 0x28
-    bl fn_8010FE08
-    L9fb04:
-    cmpwi r30, 0x1
-    beq L9fb3c
-    bge L9fb1c
-    cmpwi r30, 0x0
-    bge L9fb28
-    b L9fb64
-    L9fb1c:
-    cmpwi r30, 0x3
-    bge L9fb64
-    b L9fb50
-    L9fb28:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9fb64
-    li r30, 0x4
-    b L9fb64
-    L9fb3c:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9fb64
-    li r30, 0x3
-    b L9fb64
-    L9fb50:
-    lwz r0, lbl_80367110(r0)
-    clrlwi. r0, r0, 31
-    beq L9fb64
-    li r3, 0x0
-    b L9fbe8
-    L9fb64:
-    cmpwi r30, 0x3
-    bge L9fb78
-    cmpwi r30, 0x0
-    bge L9fb84
-    b L9fbe4
-    L9fb78:
-    cmpwi r30, 0x5
-    bge L9fbe4
-    b L9fbd4
-    L9fb84:
-    lis r3, lbl_80296FA8@ha
-    addi r3, r3, lbl_80296FA8@l
-    bl FindProcInstance
-    cmplwi r3, 0x0
-    beq L9fba0
-    mr r4, r3
-    b L9fbc4
-    L9fba0:
-    bl fn_80127C48
-    cmplwi r3, 0x0
-    bne L9fbb0
-    bl GetEventProcInstance
-    L9fbb0:
-    lis r5, lbl_80296FA8@ha
-    mr r4, r3
-    addi r3, r5, lbl_80296FA8@l
-    bl CreateProcInstance
-    mr r4, r3
-    L9fbc4:
-    mr r3, r31
-    clrlwi r5, r30, 24
-    bl fn_800498A4
-    b L9fbe4
-    L9fbd4:
-    mr r3, r31
-    clrlwi r5, r30, 24
-    li r4, 0x0
-    bl fn_800498A4
-    L9fbe4:
-    li r3, 0x1
-    L9fbe8:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_8019FA50(void* arg0, void* arg1, int arg2) {
+    void* p;
+    void* proc;
+    unsigned int q;
+
+    p = fn_8004721C(GetBMap(), arg0, arg1, 0x200, 0x410);
+    if (p == 0) {
+        return 0;
+    }
+    switch (arg2) {
+    case 0:
+    case 4:
+        fn_8010FEEC(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x28, 0);
+        break;
+    case 1:
+    case 3:
+        fn_8010FE08(lbl_8032BB58, (signed char)arg0, (signed char)arg1, 0x28);
+        break;
+    }
+    switch (arg2) {
+    case 0:
+        if ((lbl_80367110 & 1) != 0) {
+            arg2 = 4;
+        }
+        break;
+    case 1:
+        if ((lbl_80367110 & 1) != 0) {
+            arg2 = 3;
+        }
+        break;
+    case 2:
+        if ((lbl_80367110 & 1) != 0) {
+            return 0;
+        }
+        break;
+    }
+    switch (arg2) {
+    case 0:
+    case 1:
+    case 2:
+        proc = FindProcInstance(lbl_80296FA8);
+        proc = proc != 0 ? proc : CreateProcInstance(lbl_80296FA8, (int)((q = (unsigned int)fn_80127C48()) == 0 ? (unsigned int)GetEventProcInstance() : q));
+        fn_800498A4(p, proc, (unsigned char)arg2);
+        break;
+    case 3:
+    case 4:
+        fn_800498A4(p, 0, (unsigned char)arg2);
+        break;
+    }
+    return 1;
 }

@@ -28,7 +28,7 @@ extern int fn_8010418C(void *arg0, int arg1);
 extern int fn_8010424C(unsigned char *);
 extern void *fn_80105C5C(void *, unsigned char);
 extern void fn_80130920(...);
-extern void sprintf(...);
+extern void sprintf(char *, const void *, ...);
 extern char *strcat(char *, const char *);
 
 extern unsigned char jumptable_802911C8[];
@@ -1458,113 +1458,37 @@ asm void fn_801320B8(...) {
     blr
 }
 
-asm void fn_801321F4(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    cmpwi r5, 0x3
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    stw r30, 0x8(r1)
-    lwz r30, 0x0(r4)
-    beq L32278
-    bge L32234
-    cmpwi r5, 0x1
-    beq L3224c
-    bge L32258
-    cmpwi r5, 0x0
-    bge L32244
-    b L32350
-    L32234:
-    cmpwi r5, 0x5
-    beq L322f0
-    bge L32350
-    b L322d0
-    L32244:
-    li r3, 0x0
-    b L32354
-    L3224c:
-    lwz r3, 0x18c(r30)
-    bl fn_800A8978
-    b L32354
-    L32258:
-    lbz r5, 0x19a(r30)
-    lis r4, lbl_80275AC0@ha
-    addi r4, r4, lbl_80275AC0@l
-    addi r4, r4, 0x33c
-    extsb r5, r5
-    crxor 6, 6, 6
-    bl sprintf
-    b L32350
-    L32278:
-    mr r3, r30
-    bl fn_800386B0
-    clrlwi r0, r3, 24
-    cmplwi r0, 0xff
-    bne L322a8
-    lis r4, lbl_80275AC0@ha
-    mr r3, r31
-    addi r4, r4, lbl_80275AC0@l
-    addi r4, r4, 0x340
-    crxor 6, 6, 6
-    bl sprintf
-    b L32350
-    L322a8:
-    mr r3, r30
-    bl fn_800386B0
-    lis r4, lbl_80275AC0@ha
-    clrlwi r5, r3, 24
-    addi r4, r4, lbl_80275AC0@l
-    mr r3, r31
-    addi r4, r4, 0x33c
-    crxor 6, 6, 6
-    bl sprintf
-    b L32350
-    L322d0:
-    lbz r5, 0x1a8(r30)
-    lis r4, lbl_80275AC0@ha
-    addi r4, r4, lbl_80275AC0@l
-    addi r4, r4, 0x33c
-    extsb r5, r5
-    crxor 6, 6, 6
-    bl sprintf
-    b L32350
-    L322f0:
-    mr r3, r30
-    bl CalculateMaxHp
-    lwz r4, 0x18c(r30)
-    extsb r6, r3
-    lbz r0, 0x4c(r4)
-    extsb r0, r0
-    cmpw r6, r0
-    blt L32334
-    lis r4, lbl_80275AC0@ha
-    mr r3, r31
-    addi r7, r4, lbl_80275AC0@l
-    addi r4, r7, 0x4b6
-    addi r5, r7, 0x423
-    addi r7, r7, 0x428
-    crxor 6, 6, 6
-    bl sprintf
-    b L32350
-    L32334:
-    lis r4, lbl_80275AC0@ha
-    mr r3, r31
-    addi r4, r4, lbl_80275AC0@l
-    mr r5, r6
-    addi r4, r4, 0x4bf
-    crxor 6, 6, 6
-    bl sprintf
-    L32350:
-    mr r3, r31
-    L32354:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    lwz r30, 0x8(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+unsigned char *fn_801321F4(unsigned char *arg0, void *arg1, int arg2) {
+    void *v = *(void **)arg1;
+    switch (arg2) {
+    case 0:
+        return 0;
+    case 1:
+        return (unsigned char *)fn_800A8978(*(void **)((char *)v + 0x18c));
+    case 2:
+        sprintf((char *)arg0, lbl_80275AC0 + 0x33c, *(signed char *)((char *)v + 0x19a));
+        break;
+    case 3:
+        if (fn_800386B0(v) == 0xff) {
+            sprintf((char *)arg0, lbl_80275AC0 + 0x340);
+        } else {
+            sprintf((char *)arg0, lbl_80275AC0 + 0x33c, fn_800386B0(v));
+        }
+        break;
+    case 4:
+        sprintf((char *)arg0, lbl_80275AC0 + 0x33c, *(signed char *)((char *)v + 0x1a8));
+        break;
+    case 5: {
+        int hp = CalculateMaxHp(v);
+        if (hp >= (signed char)*(unsigned char *)((char *)*(void **)((char *)v + 0x18c) + 0x4c)) {
+            sprintf((char *)arg0, lbl_80275AC0 + 0x4b6, lbl_80275AC0 + 0x423, hp, lbl_80275AC0 + 0x428);
+        } else {
+            sprintf((char *)arg0, lbl_80275AC0 + 0x4bf, hp);
+        }
+        break;
+    }
+    }
+    return arg0;
 }
 
 int fn_8013236C(void *arg0, void *arg1, int arg2) {
