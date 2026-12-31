@@ -647,24 +647,13 @@ int fn_801FBC30(int idx) {
     return base[idx];
 }
 
-asm void fn_801FBC48(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    la r3, lbl_80368410
-    stw r0, 0x14(r1)
-    lwz r0, lbl_80368410(r0)
-    cmplwi r0, 0x0
-    bne LFbc74
-    li r0, 0x0
-    stw r0, 0x0(r3)
-    stw r0, 0x4(r3)
-    bl fn_801FBC84
-    LFbc74:
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_801FBC48(void) {
+    int *p = &lbl_80368410;
+    if ((unsigned int)*p == 0) {
+        p[0] = 0;
+        p[1] = 0;
+        ((void (*)(void))fn_801FBC84)();
+    }
 }
 
 asm void fn_801FBC84(...) {

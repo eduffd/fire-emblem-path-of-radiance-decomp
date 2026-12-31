@@ -77,7 +77,7 @@ extern void fn_8005E014(void *);
 
 extern void fn_8005E070(int, void *);
 
-extern void fn_8005E12C(...);
+extern void fn_8005E12C(char *, char *, int);
 
 extern void fn_8005E594(...);
 
@@ -1841,313 +1841,179 @@ void fn_8005E0F0(void) {
     }
 }
 
-asm void fn_8005E12C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r5
-    stw r30, 0x18(r1)
-    mr r30, r4
-    mr r5, r30
-    stw r29, 0x14(r1)
-    mr r29, r3
-    stw r28, 0x10(r1)
-    lbz r0, 0x0(r4)
-    cmpwi r0, 0x2f
-    bne L8005E168
-    addi r5, r5, 0x1
-    L8005E168:
-    li r4, 0x0
-    li r0, 0x29
-    mr r3, r29
-    stw r4, 0x2c(r29)
-    mtctr r0
-    L8005E17C:
-    lbz r4, 0x0(r5)
-    extsb r0, r4
-    cmpwi r0, 0x41
-    blt L8005E19C
-    cmpwi r0, 0x5a
-    bgt L8005E19C
-    addi r0, r4, 0x20
-    stb r0, 0x0(r5)
-    L8005E19C:
-    lbz r0, 0x0(r5)
-    stb r0, 0x0(r3)
-    lbz r4, 0x0(r5)
-    extsb. r0, r4
-    beq L8005E1D0
-    lwz r0, 0x2c(r29)
-    extsb r4, r4
-    addi r3, r3, 0x1
-    addi r5, r5, 0x1
-    mulli r0, r0, 0x25
-    add r0, r4, r0
-    stw r0, 0x2c(r29)
-    bdnz L8005E17C
-    L8005E1D0:
-    mr r3, r30
-    addi r4, r29, 0x40
-    bl DVDOpen
-    lbz r3, lbl_803672E8(r0)
-    li r0, 0x0
-    stb r3, 0x29(r29)
-    sth r0, 0x32(r29)
-    sth r31, 0x30(r29)
-    bl OSGetTime
-    lis r6, 0x8000
-    li r5, 0x0
-    lwz r0, 0xf8(r6)
-    srwi r6, r0, 2
-    bl __div2i
-    stw r4, 0x34(r29)
-    lis r3, lbl_8026B330@ha
-    addi r3, r3, lbl_8026B330@l
-    mr r4, r30
-    stw r29, 0x6c(r29)
-    addi r5, r3, 0x221
-    b L8005E234
-    L8005E224:
-    extsb r0, r3
-    cmpwi r0, 0x2e
-    beq L8005E27C
-    addi r4, r4, 0x1
-    L8005E234:
-    lbz r3, 0x0(r4)
-    extsb. r0, r3
-    bne L8005E224
-    b L8005E27C
-    L8005E244:
-    lbz r0, 0x0(r5)
-    extsb r3, r3
-    extsb r0, r0
-    cmpw r3, r0
-    bne L8005E288
-    lbzu r0, 0x1(r5)
-    addi r4, r4, 0x1
-    extsb. r0, r0
-    bne L8005E27C
-    lbz r0, 0x0(r4)
-    extsb. r0, r0
-    bne L8005E27C
-    li r0, 0x1
-    b L8005E28C
-    L8005E27C:
-    lbz r3, 0x0(r4)
-    extsb. r0, r3
-    bne L8005E244
-    L8005E288:
-    li r0, 0x0
-    L8005E28C:
-    clrlwi. r0, r0, 24
-    beq L8005E2A0
-    lhz r0, 0x30(r29)
-    ori r0, r0, 0xc00
-    sth r0, 0x30(r29)
-    L8005E2A0:
-    lis r3, lbl_8026B330@ha
-    mr r4, r30
-    addi r3, r3, lbl_8026B330@l
-    addi r5, r3, 0x226
-    b L8005E2C4
-    L8005E2B4:
-    extsb r0, r3
-    cmpwi r0, 0x2e
-    beq L8005E30C
-    addi r4, r4, 0x1
-    L8005E2C4:
-    lbz r3, 0x0(r4)
-    extsb. r0, r3
-    bne L8005E2B4
-    b L8005E30C
-    L8005E2D4:
-    lbz r0, 0x0(r5)
-    extsb r3, r3
-    extsb r0, r0
-    cmpw r3, r0
-    bne L8005E318
-    lbzu r0, 0x1(r5)
-    addi r4, r4, 0x1
-    extsb. r0, r0
-    bne L8005E30C
-    lbz r0, 0x0(r4)
-    extsb. r0, r0
-    bne L8005E30C
-    li r0, 0x1
-    b L8005E31C
-    L8005E30C:
-    lbz r3, 0x0(r4)
-    extsb. r0, r3
-    bne L8005E2D4
-    L8005E318:
-    li r0, 0x0
-    L8005E31C:
-    clrlwi. r0, r0, 24
-    beq L8005E330
-    lhz r0, 0x30(r29)
-    ori r0, r0, 0x800
-    sth r0, 0x30(r29)
-    L8005E330:
-    lis r3, lbl_8026B330@ha
-    mr r4, r30
-    addi r3, r3, lbl_8026B330@l
-    addi r5, r3, 0x22b
-    b L8005E354
-    L8005E344:
-    extsb r0, r3
-    cmpwi r0, 0x2e
-    beq L8005E39C
-    addi r4, r4, 0x1
-    L8005E354:
-    lbz r3, 0x0(r4)
-    extsb. r0, r3
-    bne L8005E344
-    b L8005E39C
-    L8005E364:
-    lbz r0, 0x0(r5)
-    extsb r3, r3
-    extsb r0, r0
-    cmpw r3, r0
-    bne L8005E3A8
-    lbzu r0, 0x1(r5)
-    addi r4, r4, 0x1
-    extsb. r0, r0
-    bne L8005E39C
-    lbz r0, 0x0(r4)
-    extsb. r0, r0
-    bne L8005E39C
-    li r0, 0x1
-    b L8005E3AC
-    L8005E39C:
-    lbz r3, 0x0(r4)
-    extsb. r0, r3
-    bne L8005E364
-    L8005E3A8:
-    li r0, 0x0
-    L8005E3AC:
-    clrlwi. r0, r0, 24
-    beq L8005E3C0
-    lhz r0, 0x30(r29)
-    ori r0, r0, 0x400
-    sth r0, 0x30(r29)
-    L8005E3C0:
-    lwz r3, 0x74(r29)
-    addi r0, r3, 0x1f
-    clrrwi r0, r0, 5
-    stw r0, 0x3c(r29)
-    lhz r0, 0x30(r29)
-    andi. r0, r0, 0x410
-    beq L8005E400
-    lwz r0, 0x3c(r29)
-    lis r3, lbl_8026B330@ha
-    addi r4, r3, lbl_8026B330@l
-    li r5, 0x0
-    neg r3, r0
-    addi r4, r4, 0x5
-    bl fn_800C45B8
-    stw r3, 0x38(r29)
-    b L8005E4E8
-    L8005E400:
-    lhz r0, 0x30(r29)
-    rlwinm. r0, r0, 0, 30, 30
-    beq L8005E474
-    lbz r28, 0x29(r29)
-    lwz r4, 0x3c(r29)
-    extsb r28, r28
-    mr r3, r28
-    addi r31, r4, 0x1
-    bl fn_800C44F4
-    cmplw r3, r31
-    bge L8005E434
-    li r3, 0x0
-    b L8005E45C
-    L8005E434:
-    mr r3, r30
-    bl strlen
-    subic. r0, r3, 0xf
-    bge L8005E448
-    li r0, 0x0
-    L8005E448:
-    mr r3, r28
-    mr r4, r31
-    mr r6, r31
-    add r5, r30, r0
-    bl fn_800C4604
-    L8005E45C:
-    stw r3, 0x38(r29)
-    li r4, 0x0
-    lwz r3, 0x3c(r29)
-    lwz r0, 0x38(r29)
-    stbx r4, r3, r0
-    b L8005E4C4
-    L8005E474:
-    lbz r28, 0x29(r29)
-    lwz r31, 0x3c(r29)
-    extsb r28, r28
-    mr r3, r28
-    bl fn_800C44F4
-    cmplw r3, r31
-    bge L8005E498
-    li r3, 0x0
-    b L8005E4C0
-    L8005E498:
-    mr r3, r30
-    bl strlen
-    subic. r0, r3, 0xf
-    bge L8005E4AC
-    li r0, 0x0
-    L8005E4AC:
-    mr r3, r28
-    mr r4, r31
-    mr r6, r31
-    add r5, r30, r0
-    bl fn_800C4604
-    L8005E4C0:
-    stw r3, 0x38(r29)
-    L8005E4C4:
-    lwz r0, 0x38(r29)
-    cmplwi r0, 0x0
-    bne L8005E4E8
-    lbz r3, 0x29(r29)
-    mr r5, r30
-    lwz r4, 0x3c(r29)
-    extsb r3, r3
-    bl fn_8005E594
-    stw r3, 0x38(r29)
-    L8005E4E8:
-    lhz r0, 0x30(r29)
-    rlwinm r0, r0, 0, 22, 23
-    cmpwi r0, 0x300
-    bne L8005E51C
-    lis r3, fn_8005E070@ha
-    lwz r4, 0x38(r29)
-    addi r7, r3, fn_8005E070@l
-    lwz r5, 0x3c(r29)
-    addi r3, r29, 0x40
-    li r6, 0x0
-    li r8, 0x3
-    bl DVDReadAsyncPrio
-    b L8005E53C
-    L8005E51C:
-    lis r3, fn_8005E070@ha
-    lwz r4, 0x38(r29)
-    addi r7, r3, fn_8005E070@l
-    lwz r5, 0x3c(r29)
-    addi r3, r29, 0x40
-    li r6, 0x0
-    li r8, 0x2
-    bl DVDReadAsyncPrio
-    L8005E53C:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_8005E12C(char *arg0, char *arg1, int arg2) {
+    char *dst;
+    char *name = arg1;
+    int i;
+    void *result;
+
+    if (*arg1 == '/') {
+        name++;
+    }
+    dst = arg0;
+    *(int *)(arg0 + 0x2c) = 0;
+    for (i = 0; i < 0x29; ) {
+        if (*name >= 'A' && *name <= 'Z') {
+            *name += 0x20;
+        }
+        *(dst + i) = *name;
+        if (*name == 0) {
+            break;
+        }
+        *(int *)(arg0 + 0x2c) = *(int *)(arg0 + 0x2c) * 0x25 + *name;
+        i++;
+        name++;
+    }
+    ((void (*)(char *, void *))DVDOpen)(arg1, arg0 + 0x40);
+    *(char *)(arg0 + 0x29) = lbl_803672E8;
+    *(short *)(arg0 + 0x32) = 0;
+    *(short *)(arg0 + 0x30) = arg2;
+    *(int *)(arg0 + 0x34) = OSGetTime() / (*(unsigned int *)0x800000F8 / 4);
+    *(void **)(arg0 + 0x6c) = arg0;
+
+    {
+        char *p = arg1;
+        char *ext = (char *)lbl_8026B330 + 0x221;
+        unsigned char found;
+
+        while (*p != 0) {
+            if (*p == '.') {
+                break;
+            }
+            p++;
+        }
+        while (*p != 0) {
+            if (*p != *ext) {
+                break;
+            }
+            p++;
+            ext++;
+            if (!*ext && !*p) {
+                found = 1;
+                goto join1;
+            }
+        }
+        found = 0;
+    join1:
+        if (found) {
+            *(unsigned short *)(arg0 + 0x30) |= 0xc00;
+        }
+    }
+    {
+        char *p = arg1;
+        char *ext = (char *)lbl_8026B330 + 0x226;
+        unsigned char found;
+
+        while (*p != 0) {
+            if (*p == '.') {
+                break;
+            }
+            p++;
+        }
+        while (*p != 0) {
+            if (*p != *ext) {
+                break;
+            }
+            p++;
+            ext++;
+            if (!*ext && !*p) {
+                found = 1;
+                goto join2;
+            }
+        }
+        found = 0;
+    join2:
+        if (found) {
+            *(unsigned short *)(arg0 + 0x30) |= 0x800;
+        }
+    }
+    {
+        char *p = arg1;
+        char *ext = (char *)lbl_8026B330 + 0x22b;
+        unsigned char found;
+
+        while (*p != 0) {
+            if (*p == '.') {
+                break;
+            }
+            p++;
+        }
+        while (*p != 0) {
+            if (*p != *ext) {
+                break;
+            }
+            p++;
+            ext++;
+            if (!*ext && !*p) {
+                found = 1;
+                goto join3;
+            }
+        }
+        found = 0;
+    join3:
+        if (found) {
+            *(unsigned short *)(arg0 + 0x30) |= 0x400;
+        }
+    }
+
+    *(int *)(arg0 + 0x3c) = (*(int *)(arg0 + 0x74) + 0x1f) & ~0x1f;
+    if ((*((const unsigned short *)((char *)arg0 + 0x30)) & 0x410) != 0) {
+        *(void **)(arg0 + 0x38) =
+            ((void *(*)(int, void *, int))fn_800C45B8)(
+                -*(int *)(arg0 + 0x3c), (char *)lbl_8026B330 + 5, 0);
+    } else {
+        if ((*(unsigned short *)(arg0 + 0x30) & 2) != 0) {
+            int len;
+            int type;
+            type = *(signed char *)(arg0 + 0x29);
+            len = *(int *)(arg0 + 0x3c) + 1;
+            if (((unsigned int (*)(int))fn_800C44F4)(type) < (unsigned int)len) {
+                result = 0;
+            } else {
+                int offset = ((int (*)(char *))strlen)(arg1) - 0xf;
+
+                if (offset < 0) {
+                    offset = 0;
+                }
+                result = ((void *(*)(int, int, char *, int))fn_800C4604)(
+                    type, len, arg1 + offset, len);
+            }
+            *(void **)(arg0 + 0x38) = result;
+            *((char *)(*(void **)(arg0 + 0x38)) + *(int *)(arg0 + 0x3c)) = 0;
+        } else {
+            int type;
+            int len;
+            type = *(signed char *)(arg0 + 0x29);
+            len = *(int *)(arg0 + 0x3c);
+            if (((unsigned int (*)(int))fn_800C44F4)(type) < (unsigned int)len) {
+                result = 0;
+            } else {
+                int offset = ((int (*)(char *))strlen)(arg1) - 0xf;
+
+                if (offset < 0) {
+                    offset = 0;
+                }
+                result = ((void *(*)(int, int, char *, int))fn_800C4604)(
+                    type, len, arg1 + offset, len);
+            }
+            *(void **)(arg0 + 0x38) = result;
+        }
+        if (*(void **)(arg0 + 0x38) == 0) {
+            *(void **)(arg0 + 0x38) =
+                ((void *(*)(int, int, char *))fn_8005E594)(
+                    *(signed char *)(arg0 + 0x29),
+                    *(int *)(arg0 + 0x3c), arg1);
+        }
+    }
+    if ((*(unsigned short *)(arg0 + 0x30) & 0x300) == 0x300) {
+        ((void (*)(char *, void *, int, int, void *, int))DVDReadAsyncPrio)(
+            arg0 + 0x40, *(void **)(arg0 + 0x38),
+            *(int *)(arg0 + 0x3c), 0, fn_8005E070, 3);
+    } else {
+        ((void (*)(char *, void *, int, int, void *, int))DVDReadAsyncPrio)(
+            arg0 + 0x40, *(void **)(arg0 + 0x38),
+            *(int *)(arg0 + 0x3c), 0, fn_8005E070, 2);
+    }
 }
 
 int fn_8005E55C(void) {

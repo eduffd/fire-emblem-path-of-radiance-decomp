@@ -7,7 +7,7 @@ extern int OSCreateThread(void *, void (*)(void), void *, void *, unsigned int, 
 extern void OSReport(...);
 extern int OSResumeThread(void *);
 extern void OSYieldThread(void);
-extern void RegisterScriptCommand(...);
+extern signed char RegisterScriptCommand(void* arg0, void* arg1, signed char arg2);
 extern void fn_80016538(...);
 extern void fn_80023DC0(...);
 extern void fn_8005BB2C(...);
@@ -186,7 +186,7 @@ extern void fn_80110048(...);
 extern void fn_80110094(...);
 extern void fn_8014C6B8(...);
 extern void fn_8014C6E0(...);
-extern void fn_801B6F44(...);
+extern void fn_801B6F44(void);
 extern void fn_801E4540(...);
 extern void memcpy(...);
 extern void *memset(void *, int, unsigned int);
@@ -1093,1232 +1093,180 @@ asm void fn_800B50FC(...) {
     blr
 }
 
-asm void fn_800B5708(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAD9C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    stw r0, 0x14(r1)
-    addi r4, r3, fn_800BAD9C@l
-    li r5, 0x2
-    addi r3, r6, 0x1a3
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAE4C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800BAE4C@l
-    addi r3, r6, 0x1a9
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAB64@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BAB64@l
-    addi r3, r6, 0x1b6
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BACCC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BACCC@l
-    addi r3, r6, 0x1c0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BABFC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BABFC@l
-    addi r3, r6, 0x1ca
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAAD4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BAAD4@l
-    addi r3, r6, 0x1d8
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA9BC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BA9BC@l
-    addi r3, r6, 0x1ea
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA8F8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800BA8F8@l
-    addi r3, r6, 0x1f9
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA784@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BA784@l
-    addi r3, r6, 0x204
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA75C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800BA75C@l
-    addi r3, r6, 0x212
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA638@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BA638@l
-    addi r3, r6, 0x21d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA69C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800BA69C@l
-    addi r3, r6, 0x22a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BB0B4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BB0B4@l
-    addi r3, r6, 0x22e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BB080@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BB080@l
-    addi r3, r6, 0x235
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BB04C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BB04C@l
-    addi r3, r6, 0x23c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BB018@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BB018@l
-    addi r3, r6, 0x240
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAFE4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BAFE4@l
-    addi r3, r6, 0x244
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAEAC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BAEAC@l
-    addi r3, r6, 0x248
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAF1C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BAF1C@l
-    addi r3, r6, 0x252
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAEF8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800BAEF8@l
-    addi r3, r6, 0x25c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BAF80@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BAF80@l
-    addi r3, r6, 0x267
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA5AC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BA5AC@l
-    addi r3, r6, 0x277
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA528@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BA528@l
-    addi r3, r6, 0x281
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA4A8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800BA4A8@l
-    addi r3, r6, 0x28b
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA138@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800BA138@l
-    addi r3, r6, 0x294
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9B58@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B9B58@l
-    addi r3, r6, 0x29f
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9A9C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B9A9C@l
-    addi r3, r6, 0x2aa
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9A34@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B9A34@l
-    addi r3, r6, 0x2b6
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9C14@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x5
-    addi r4, r3, fn_800B9C14@l
-    addi r3, r6, 0x2c8
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9C38@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x6
-    addi r4, r3, fn_800B9C38@l
-    addi r3, r6, 0x2d7
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B99B8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B99B8@l
-    addi r3, r6, 0x2e0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B98B8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B98B8@l
-    addi r3, r6, 0x2f0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B983C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B983C@l
-    addi r3, r6, 0x300
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B97B8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B97B8@l
-    addi r3, r6, 0x30d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9724@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B9724@l
-    addi r3, r6, 0x31e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9630@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x6
-    addi r4, r3, fn_800B9630@l
-    addi r3, r6, 0x32f
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B95B4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B95B4@l
-    addi r3, r6, 0x33b
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9548@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B9548@l
-    addi r3, r6, 0x348
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B94CC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B94CC@l
-    addi r3, r6, 0x358
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9450@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B9450@l
-    addi r3, r6, 0x365
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B93D4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B93D4@l
-    addi r3, r6, 0x37b
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9368@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B9368@l
-    addi r3, r6, 0x389
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B92EC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B92EC@l
-    addi r3, r6, 0x39a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9258@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B9258@l
-    addi r3, r6, 0x3ae
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B91AC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x5
-    addi r4, r3, fn_800B91AC@l
-    addi r3, r6, 0x3c3
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9130@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B9130@l
-    addi r3, r6, 0x3d2
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B90C4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B90C4@l
-    addi r3, r6, 0x3e2
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA438@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800BA438@l
-    addi r3, r6, 0x3f5
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA38C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800BA38C@l
-    addi r3, r6, 0x3fd
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA298@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x6
-    addi r4, r3, fn_800BA298@l
-    addi r3, r6, 0x405
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_80108FA8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_80108FA8@l
-    addi r3, r6, 0x412
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800BA230@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800BA230@l
-    addi r3, r6, 0x41e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_8005BB2C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_8005BB2C@l
-    addi r3, r6, 0x431
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6E8C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x5
-    addi r4, r3, fn_800B6E8C@l
-    addi r3, r6, 0x439
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B9060@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B9060@l
-    addi r3, r6, 0x447
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8FFC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B8FFC@l
-    addi r3, r6, 0x454
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_8006F014@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_8006F014@l
-    addi r3, r6, 0x45b
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_8006F00C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_8006F00C@l
-    addi r3, r6, 0x468
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8E5C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B8E5C@l
-    addi r3, r6, 0x479
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8DE4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B8DE4@l
-    addi r3, r6, 0x486
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8D54@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x4
-    addi r4, r3, fn_800B8D54@l
-    addi r3, r6, 0x493
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8D34@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8D34@l
-    addi r3, r6, 0x4a0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8F98@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B8F98@l
-    addi r3, r6, 0x4ad
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8ED0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B8ED0@l
-    addi r3, r6, 0x4bc
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8EBC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8EBC@l
-    addi r3, r6, 0x4bf
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8CB0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x6
-    addi r4, r3, fn_800B8CB0@l
-    addi r3, r6, 0x4c3
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8C34@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x5
-    addi r4, r3, fn_800B8C34@l
-    addi r3, r6, 0x4cd
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8BA8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x7
-    addi r4, r3, fn_800B8BA8@l
-    addi r3, r6, 0x4db
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8B24@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x6
-    addi r4, r3, fn_800B8B24@l
-    addi r3, r6, 0x4e9
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8AFC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B8AFC@l
-    addi r3, r6, 0x4fb
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8AD8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B8AD8@l
-    addi r3, r6, 0x50c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8A5C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x5
-    addi r4, r3, fn_800B8A5C@l
-    addi r3, r6, 0x520
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8A28@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B8A28@l
-    addi r3, r6, 0x52c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8A04@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8A04@l
-    addi r3, r6, 0x531
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8974@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x5
-    addi r4, r3, fn_800B8974@l
-    addi r3, r6, 0x53a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B88E8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B88E8@l
-    addi r3, r6, 0x540
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B88C4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B88C4@l
-    addi r3, r6, 0x54a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8894@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B8894@l
-    addi r3, r6, 0x552
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8864@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B8864@l
-    addi r3, r6, 0x55a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8840@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8840@l
-    addi r3, r6, 0x561
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B87B4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B87B4@l
-    addi r3, r6, 0x569
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8790@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8790@l
-    addi r3, r6, 0x572
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B874C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B874C@l
-    addi r3, r6, 0x579
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B870C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B870C@l
-    addi r3, r6, 0x582
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B861C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B861C@l
-    addi r3, r6, 0x58d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B85EC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B85EC@l
-    addi r3, r6, 0x598
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8534@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8534@l
-    addi r3, r6, 0x5a5
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B850C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B850C@l
-    addi r3, r6, 0x5b0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B841C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B841C@l
-    addi r3, r6, 0x5ba
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8070@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B8070@l
-    addi r3, r6, 0x5c7
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7FD8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B7FD8@l
-    addi r3, r6, 0x5cf
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7F98@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B7F98@l
-    addi r3, r6, 0x5da
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7EF8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7EF8@l
-    addi r3, r6, 0x5e4
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7E60@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B7E60@l
-    addi r3, r6, 0x5ec
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7DB4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B7DB4@l
-    addi r3, r6, 0x5f6
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7D08@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B7D08@l
-    addi r3, r6, 0x601
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7C4C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B7C4C@l
-    addi r3, r6, 0x609
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7C28@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7C28@l
-    addi r3, r6, 0x611
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7C04@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7C04@l
-    addi r3, r6, 0x61c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7A80@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7A80@l
-    addi r3, r6, 0x628
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7A2C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7A2C@l
-    addi r3, r6, 0x632
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7A08@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7A08@l
-    addi r3, r6, 0x63a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B79E4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B79E4@l
-    addi r3, r6, 0x645
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B79B4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B79B4@l
-    addi r3, r6, 0x651
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7990@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7990@l
-    addi r3, r6, 0x65d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B796C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B796C@l
-    addi r3, r6, 0x66a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7948@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7948@l
-    addi r3, r6, 0x675
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7828@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7828@l
-    addi r3, r6, 0x681
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7790@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7790@l
-    addi r3, r6, 0x687
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B83A4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x6
-    addi r4, r3, fn_800B83A4@l
-    addi r3, r6, 0x68d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8340@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x3
-    addi r4, r3, fn_800B8340@l
-    addi r3, r6, 0x693
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B82D8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x4
-    addi r4, r3, fn_800B82D8@l
-    addi r3, r6, 0x69e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8298@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B8298@l
-    addi r3, r6, 0x6a9
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8250@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x4
-    addi r4, r3, fn_800B8250@l
-    addi r3, r6, 0x6b0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7938@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7938@l
-    addi r3, r6, 0x6b8
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B790C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B790C@l
-    addi r3, r6, 0x6c0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B78F0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B78F0@l
-    addi r3, r6, 0x6c7
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B78D4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B78D4@l
-    addi r3, r6, 0x6cc
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B81C0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B81C0@l
-    addi r3, r6, 0x6d3
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8198@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8198@l
-    addi r3, r6, 0x6e4
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B812C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B812C@l
-    addi r3, r6, 0x6f2
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8174@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8174@l
-    addi r3, r6, 0x700
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8150@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8150@l
-    addi r3, r6, 0x712
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B8108@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B8108@l
-    addi r3, r6, 0x723
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B76D0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B76D0@l
-    addi r3, r6, 0x733
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7658@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7658@l
-    addi r3, r6, 0x73d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_80089524@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_80089524@l
-    addi r3, r6, 0x74e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800894F8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800894F8@l
-    addi r3, r6, 0x75f
-    bl RegisterScriptCommand
-    bl fn_801B6F44
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7580@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7580@l
-    addi r3, r6, 0x76e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B74AC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B74AC@l
-    addi r3, r6, 0x778
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7410@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7410@l
-    addi r3, r6, 0x78f
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7378@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7378@l
-    addi r3, r6, 0x798
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7210@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7210@l
-    addi r3, r6, 0x7ab
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_80110094@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_80110094@l
-    addi r3, r6, 0x7bb
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_80110048@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_80110048@l
-    addi r3, r6, 0x7c4
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B72CC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B72CC@l
-    addi r3, r6, 0x7ce
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B727C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B727C@l
-    addi r3, r6, 0x7d6
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800C4384@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800C4384@l
-    addi r3, r6, 0x7dd
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800C0AF4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800C0AF4@l
-    addi r3, r6, 0x7e7
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800C0AE0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800C0AE0@l
-    addi r3, r6, 0x7f0
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800C0ACC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800C0ACC@l
-    addi r3, r6, 0x7fc
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7200@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7200@l
-    addi r3, r6, 0x807
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B719C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B719C@l
-    addi r3, r6, 0x80d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7140@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7140@l
-    addi r3, r6, 0x81d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B70EC@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B70EC@l
-    addi r3, r6, 0x822
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7098@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7098@l
-    addi r3, r6, 0x838
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7044@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B7044@l
-    addi r3, r6, 0x84b
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6DF0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B6DF0@l
-    addi r3, r6, 0x85e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6DB8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B6DB8@l
-    addi r3, r6, 0x86e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6D88@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6D88@l
-    addi r3, r6, 0x87c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6D50@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x2
-    addi r4, r3, fn_800B6D50@l
-    addi r3, r6, 0x88c
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6D20@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6D20@l
-    addi r3, r6, 0x89a
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6FE4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6FE4@l
-    addi r3, r6, 0x8aa
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6CD8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6CD8@l
-    addi r3, r6, 0x8ba
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6C6C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6C6C@l
-    addi r3, r6, 0x8c1
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6C00@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6C00@l
-    addi r3, r6, 0x8cb
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6B94@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6B94@l
-    addi r3, r6, 0x8d5
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6B20@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B6B20@l
-    addi r3, r6, 0x193
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6AE4@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6AE4@l
-    addi r3, r6, 0x8e9
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6AA8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6AA8@l
-    addi r3, r6, 0x8f4
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_80016538@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_80016538@l
-    addi r3, r6, 0x8ff
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B7250@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B7250@l
-    addi r3, r6, 0x904
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_80023DC0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_80023DC0@l
-    addi r3, r6, 0x913
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_8014C6E0@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_8014C6E0@l
-    addi r3, r6, 0x91d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_8014C6B8@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_8014C6B8@l
-    addi r3, r6, 0x922
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6F10@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B6F10@l
-    addi r3, r6, 0x927
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800EB774@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800EB774@l
-    addi r3, r6, 0x92d
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800C0750@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800C0750@l
-    addi r3, r6, 0x936
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800C068C@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800C068C@l
-    addi r3, r6, 0x943
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_801E4540@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_801E4540@l
-    addi r3, r6, 0x94f
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6E00@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x1
-    addi r4, r3, fn_800B6E00@l
-    addi r3, r6, 0x95e
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6A70@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B6A70@l
-    addi r3, r6, 0x969
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6A38@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B6A38@l
-    addi r3, r6, 0x975
-    bl RegisterScriptCommand
-    lis r4, lbl_8026ECB8@ha
-    lis r3, fn_800B6A30@ha
-    addi r6, r4, lbl_8026ECB8@l
-    li r5, 0x0
-    addi r4, r3, fn_800B6A30@l
-    addi r3, r6, 0x97f
-    bl RegisterScriptCommand
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_800B5708(void) {
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1a3, fn_800BAD9C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1a9, fn_800BAE4C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1b6, fn_800BAB64, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1c0, fn_800BACCC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1ca, fn_800BABFC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1d8, fn_800BAAD4, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1ea, fn_800BA9BC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x1f9, fn_800BA8F8, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x204, fn_800BA784, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x212, fn_800BA75C, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x21d, fn_800BA638, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x22a, fn_800BA69C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x22e, fn_800BB0B4, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x235, fn_800BB080, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x23c, fn_800BB04C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x240, fn_800BB018, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x244, fn_800BAFE4, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x248, fn_800BAEAC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x252, fn_800BAF1C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x25c, fn_800BAEF8, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x267, fn_800BAF80, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x277, fn_800BA5AC, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x281, fn_800BA528, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x28b, fn_800BA4A8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x294, fn_800BA138, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x29f, fn_800B9B58, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x2aa, fn_800B9A9C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x2b6, fn_800B9A34, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x2c8, fn_800B9C14, 0x5);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x2d7, fn_800B9C38, 0x6);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x2e0, fn_800B99B8, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x2f0, fn_800B98B8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x300, fn_800B983C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x30d, fn_800B97B8, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x31e, fn_800B9724, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x32f, fn_800B9630, 0x6);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x33b, fn_800B95B4, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x348, fn_800B9548, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x358, fn_800B94CC, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x365, fn_800B9450, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x37b, fn_800B93D4, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x389, fn_800B9368, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x39a, fn_800B92EC, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x3ae, fn_800B9258, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x3c3, fn_800B91AC, 0x5);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x3d2, fn_800B9130, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x3e2, fn_800B90C4, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x3f5, fn_800BA438, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x3fd, fn_800BA38C, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x405, fn_800BA298, 0x6);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x412, fn_80108FA8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x41e, fn_800BA230, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x431, fn_8005BB2C, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x439, fn_800B6E8C, 0x5);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x447, fn_800B9060, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x454, fn_800B8FFC, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x45b, fn_8006F014, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x468, fn_8006F00C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x479, fn_800B8E5C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x486, fn_800B8DE4, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x493, fn_800B8D54, 0x4);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4a0, fn_800B8D34, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4ad, fn_800B8F98, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4bc, fn_800B8ED0, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4bf, fn_800B8EBC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4c3, fn_800B8CB0, 0x6);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4cd, fn_800B8C34, 0x5);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4db, fn_800B8BA8, 0x7);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4e9, fn_800B8B24, 0x6);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x4fb, fn_800B8AFC, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x50c, fn_800B8AD8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x520, fn_800B8A5C, 0x5);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x52c, fn_800B8A28, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x531, fn_800B8A04, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x53a, fn_800B8974, 0x5);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x540, fn_800B88E8, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x54a, fn_800B88C4, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x552, fn_800B8894, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x55a, fn_800B8864, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x561, fn_800B8840, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x569, fn_800B87B4, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x572, fn_800B8790, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x579, fn_800B874C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x582, fn_800B870C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x58d, fn_800B861C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x598, fn_800B85EC, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5a5, fn_800B8534, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5b0, fn_800B850C, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5ba, fn_800B841C, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5c7, fn_800B8070, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5cf, fn_800B7FD8, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5da, fn_800B7F98, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5e4, fn_800B7EF8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5ec, fn_800B7E60, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x5f6, fn_800B7DB4, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x601, fn_800B7D08, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x609, fn_800B7C4C, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x611, fn_800B7C28, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x61c, fn_800B7C04, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x628, fn_800B7A80, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x632, fn_800B7A2C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x63a, fn_800B7A08, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x645, fn_800B79E4, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x651, fn_800B79B4, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x65d, fn_800B7990, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x66a, fn_800B796C, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x675, fn_800B7948, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x681, fn_800B7828, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x687, fn_800B7790, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x68d, fn_800B83A4, 0x6);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x693, fn_800B8340, 0x3);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x69e, fn_800B82D8, 0x4);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6a9, fn_800B8298, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6b0, fn_800B8250, 0x4);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6b8, fn_800B7938, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6c0, fn_800B790C, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6c7, fn_800B78F0, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6cc, fn_800B78D4, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6d3, fn_800B81C0, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6e4, fn_800B8198, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x6f2, fn_800B812C, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x700, fn_800B8174, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x712, fn_800B8150, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x723, fn_800B8108, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x733, fn_800B76D0, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x73d, fn_800B7658, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x74e, fn_80089524, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x75f, fn_800894F8, 0x0);
+    fn_801B6F44();
+    RegisterScriptCommand(lbl_8026ECB8 + 0x76e, fn_800B7580, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x778, fn_800B74AC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x78f, fn_800B7410, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x798, fn_800B7378, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7ab, fn_800B7210, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7bb, fn_80110094, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7c4, fn_80110048, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7ce, fn_800B72CC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7d6, fn_800B727C, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7dd, fn_800C4384, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7e7, fn_800C0AF4, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7f0, fn_800C0AE0, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x7fc, fn_800C0ACC, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x807, fn_800B7200, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x80d, fn_800B719C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x81d, fn_800B7140, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x822, fn_800B70EC, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x838, fn_800B7098, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x84b, fn_800B7044, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x85e, fn_800B6DF0, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x86e, fn_800B6DB8, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x87c, fn_800B6D88, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x88c, fn_800B6D50, 0x2);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x89a, fn_800B6D20, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8aa, fn_800B6FE4, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8ba, fn_800B6CD8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8c1, fn_800B6C6C, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8cb, fn_800B6C00, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8d5, fn_800B6B94, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x193, fn_800B6B20, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8e9, fn_800B6AE4, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8f4, fn_800B6AA8, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x8ff, fn_80016538, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x904, fn_800B7250, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x913, fn_80023DC0, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x91d, fn_8014C6E0, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x922, fn_8014C6B8, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x927, fn_800B6F10, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x92d, fn_800EB774, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x936, fn_800C0750, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x943, fn_800C068C, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x94f, fn_801E4540, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x95e, fn_800B6E00, 0x1);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x969, fn_800B6A70, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x975, fn_800B6A38, 0x0);
+    RegisterScriptCommand(lbl_8026ECB8 + 0x97f, fn_800B6A30, 0x0);
 }
