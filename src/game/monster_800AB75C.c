@@ -24,205 +24,69 @@ extern int lbl_80367240;
 extern int lbl_80368DC4;
 extern double lbl_80369C28;
 
-asm void fn_800AB75C(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r6, 0x0
-    stw r0, 0x24(r1)
-    li r0, 0x1
-    stw r31, 0x1c(r1)
-    mr r31, r3
-    stb r0, 0x43(r3)
-    lis r3, lbl_80312ACC@ha
-    addi r5, r3, lbl_80312ACC@l
-    lbz r4, 0x3c(r31)
-    addi r3, r1, 0x8
-    lbz r0, 0x3d(r31)
-    extsb r4, r4
-    slwi r4, r4, 7
-    extsb r0, r0
-    add r4, r5, r4
-    slwi r0, r0, 4
-    add r4, r4, r0
-    lbz r0, 0x9(r4)
-    rlwimi r0, r6, 7, 24, 24
-    stb r0, 0x9(r4)
-    lbz r4, 0x3e(r31)
-    lbz r0, 0x3f(r31)
-    extsb r4, r4
-    slwi r4, r4, 7
-    extsb r0, r0
-    add r4, r5, r4
-    slwi r0, r0, 4
-    add r4, r4, r0
-    lbz r0, 0x9(r4)
-    rlwimi r0, r6, 7, 24, 24
-    stb r0, 0x9(r4)
-    bl fn_8001C76C
-    lbz r5, 0x3c(r31)
-    lis r3, lbl_80312ACC@ha
-    lbz r0, 0x3d(r31)
-    addi r4, r3, lbl_80312ACC@l
-    extsb r5, r5
-    addi r3, r1, 0x8
-    slwi r5, r5, 7
-    extsb r0, r0
-    add r4, r4, r5
-    slwi r0, r0, 4
-    add r4, r4, r0
-    addi r4, r4, 0x4
-    bl fn_8001C4FC
-    lbz r0, 0x3c(r31)
-    lis r4, lbl_80312ACC@ha
-    lbz r3, 0x3e(r31)
-    addi r6, r4, lbl_80312ACC@l
-    lbz r4, 0x3d(r31)
-    extsb r5, r0
-    lbz r0, 0x3f(r31)
-    extsb r3, r3
-    slwi r5, r5, 7
-    extsb r4, r4
-    slwi r3, r3, 7
-    extsb r0, r0
-    add r5, r6, r5
-    slwi r4, r4, 4
-    add r5, r5, r4
-    add r3, r6, r3
-    slwi r0, r0, 4
-    add r4, r3, r0
-    addi r3, r5, 0x4
-    addi r4, r4, 0x4
-    bl fn_8001C4FC
-    lbz r4, 0x3e(r31)
-    lis r3, lbl_80312ACC@ha
-    lbz r0, 0x3f(r31)
-    addi r3, r3, lbl_80312ACC@l
-    extsb r5, r4
-    addi r4, r1, 0x8
-    slwi r5, r5, 7
-    extsb r0, r0
-    add r3, r3, r5
-    slwi r0, r0, 4
-    add r3, r3, r0
-    addi r3, r3, 0x4
-    bl fn_8001C4FC
-    mr r3, r31
-    bl fn_800ABA3C
-    lis r3, lbl_80312ACC@ha
-    li r6, 0x0
-    addi r8, r3, lbl_80312ACC@l
-    mr r4, r6
-    LAb8b8:
-    li r0, 0x2
-    mr r7, r8
-    li r5, 0x0
-    mtctr r0
-    LAb8c8:
-    cmpwi r5, 0x4
-    bge LAb8e4
-    lbz r0, 0x44(r31)
-    cmplwi r0, 0x0
-    beq LAb8e4
-    stb r4, 0xc(r7)
-    b LAb8f8
-    LAb8e4:
-    lwz r3, 0x4(r7)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    stb r0, 0xc(r7)
-    LAb8f8:
-    addi r5, r5, 0x1
-    addi r7, r7, 0x10
-    cmpwi r5, 0x4
-    bge LAb91c
-    lbz r0, 0x44(r31)
-    cmplwi r0, 0x0
-    beq LAb91c
-    stb r4, 0xc(r7)
-    b LAb930
-    LAb91c:
-    lwz r3, 0x4(r7)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    stb r0, 0xc(r7)
-    LAb930:
-    addi r5, r5, 0x1
-    addi r7, r7, 0x10
-    cmpwi r5, 0x4
-    bge LAb954
-    lbz r0, 0x44(r31)
-    cmplwi r0, 0x0
-    beq LAb954
-    stb r4, 0xc(r7)
-    b LAb968
-    LAb954:
-    lwz r3, 0x4(r7)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    stb r0, 0xc(r7)
-    LAb968:
-    addi r5, r5, 0x1
-    addi r7, r7, 0x10
-    cmpwi r5, 0x4
-    bge LAb98c
-    lbz r0, 0x44(r31)
-    cmplwi r0, 0x0
-    beq LAb98c
-    stb r4, 0xc(r7)
-    b LAb9a0
-    LAb98c:
-    lwz r3, 0x4(r7)
-    neg r0, r3
-    or r0, r0, r3
-    srwi r0, r0, 31
-    stb r0, 0xc(r7)
-    LAb9a0:
-    addi r7, r7, 0x10
-    addi r5, r5, 0x1
-    bdnz LAb8c8
-    addi r6, r6, 0x1
-    addi r8, r8, 0x80
-    cmpwi r6, 0x2
-    blt LAb8b8
-    lbz r5, 0x3e(r31)
-    lis r3, lbl_80312ACC@ha
-    lbz r4, 0x3f(r31)
-    addi r0, r3, lbl_80312ACC@l
-    extsb r3, r5
-    extsb r4, r4
-    slwi r3, r3, 7
-    add r3, r0, r3
-    slwi r0, r4, 4
-    add r3, r3, r0
-    LAb9e4:
-    cmpwi r4, 0x0
-    blt LAba04
-    lbz r0, 0xc(r3)
-    cmplwi r0, 0x0
-    bne LAba04
-    subi r3, r3, 0x10
-    subi r4, r4, 0x1
-    b LAb9e4
-    LAba04:
-    lbz r0, 0x40(r31)
-    extsb r0, r0
-    subf. r0, r0, r4
-    blt LAba1c
-    stb r5, 0x3c(r31)
-    stb r4, 0x3d(r31)
-    LAba1c:
-    addi r3, r1, 0x8
-    li r4, -0x1
-    bl DestroyItemFlags
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+typedef struct Entry {
+    unsigned char pad0[4];
+    unsigned int flags;
+    unsigned char pad1;
+    unsigned char b7:1;
+    unsigned char pad2[2];
+    unsigned char active;
+    unsigned char pad3[3];
+} Entry;
+typedef struct State {
+    int zero;
+    int row;
+    int col;
+    Entry *p;
+    Entry *base;
+} State;
+
+void fn_800AB75C(void* arg0) {
+
+    unsigned char local[8];
+    State s;
+    int c;
+    int r;
+    Entry *q;
+
+    ((unsigned char*)arg0)[0x43] = 1;
+    ((Entry*)(lbl_80312ACC + ((signed char*)arg0)[0x3c] * 0x80 + ((signed char*)arg0)[0x3d] * 0x10))->b7 = 0;
+    ((Entry*)(lbl_80312ACC + ((signed char*)arg0)[0x3e] * 0x80 + ((signed char*)arg0)[0x3f] * 0x10))->b7 = 0;
+    ((void (*)(void*))fn_8001C76C)(&local);
+    ((void (*)(void*, void*))fn_8001C4FC)(&local, lbl_80312ACC + ((signed char*)arg0)[0x3c] * 0x80 + ((signed char*)arg0)[0x3d] * 0x10 + 4);
+    ((void (*)(void*, void*))fn_8001C4FC)(lbl_80312ACC + ((signed char*)arg0)[0x3c] * 0x80 + ((signed char*)arg0)[0x3d] * 0x10 + 4, lbl_80312ACC + ((signed char*)arg0)[0x3e] * 0x80 + ((signed char*)arg0)[0x3f] * 0x10 + 4);
+    ((void (*)(void*, void*))fn_8001C4FC)(lbl_80312ACC + ((signed char*)arg0)[0x3e] * 0x80 + ((signed char*)arg0)[0x3f] * 0x10 + 4, &local);
+    ((void (*)(void*))fn_800ABA3C)(arg0);
+    s.col = 0;
+    s.row = 0;
+    s.p = 0;
+    s.base = (Entry*)lbl_80312ACC;
+    s.zero = 0;
+    for (; s.row < 2; s.row++) {
+        s.p = s.base;
+        for (s.col = 0; s.col < 8; s.col++) {
+            if (s.col < 4 && ((unsigned char*)arg0)[0x44] != 0)
+                s.p->active = s.zero;
+            else
+                s.p->active = s.p->flags != 0;
+            s.p++;
+        }
+        s.base += 8;
+    }
+    r = ((unsigned char*)arg0)[0x3e];
+    c = ((signed char*)arg0)[0x3f];
+    q = (Entry*)(lbl_80312ACC + (signed char)r * 0x80 + c * 0x10);
+    for (;;) {
+        if (c < 0) break;
+        if (q->active != 0) break;
+        q--;
+        c--;
+    }
+    if (c - ((signed char*)arg0)[0x40] >= 0) {
+        ((unsigned char*)arg0)[0x3c] = r;
+        ((unsigned char*)arg0)[0x3d] = c;
+    }
+    ((void (*)(void*, int))DestroyItemFlags)(&local, -1);
 }
 
 asm void fn_800ABA3C(...) {
