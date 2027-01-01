@@ -131,24 +131,17 @@ asm void fn_801FB428(...) {
     blr
 }
 
-asm void fn_801FB548(...) {
-    nofralloc
-    lwz r0, 0x4(r3)
-    lwz r4, 0x8(r3)
-    slwi r0, r0, 3
-    add r5, r4, r0
-    addi r0, r5, 0x7
-    subf r0, r4, r0
-    srwi r0, r0, 3
-    mtctr r0
-    cmplw r5, r4
-    ble LFb574
-    LFb570:
-    bdnz LFb570
-    LFb574:
-    li r0, 0x0
-    stw r0, 0x4(r3)
-    blr
+void fn_801FB548(void *arg0) {
+    unsigned int count;
+    unsigned char *base;
+    unsigned char *end;
+    unsigned char *p;
+    count = *(unsigned int *)((unsigned char *)arg0 + 4);
+    base = *(unsigned char **)((unsigned char *)arg0 + 8);
+    end = base + count * 8;
+    for (p = end; p > base; p -= 8) {
+    }
+    *(unsigned int *)((unsigned char *)arg0 + 4) = 0;
 }
 
 asm void fn_801FB580(...) {

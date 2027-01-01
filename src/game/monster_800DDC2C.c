@@ -586,157 +586,56 @@ asm void fn_800DDE28(...) {
     blr
 }
 
-asm void fn_800DE4F0(...) {
-    nofralloc
-    stwu r1, -0x90(r1)
-    mflr r0
-    lis r7, lbl_80271860@ha
-    stw r0, 0x94(r1)
-    addi r7, r7, lbl_80271860@l
-    stw r31, 0x8c(r1)
-    mr r31, r6
-    stw r30, 0x88(r1)
-    mr r30, r3
-    addi r3, r1, 0x5c
-    stw r29, 0x84(r1)
-    mr r29, r5
-    addi r5, r1, 0x1c
-    stw r28, 0x80(r1)
-    mr r28, r4
-    addi r4, r7, 0x40
-    bl ConstructString
-    lis r4, lbl_80271860@ha
-    addi r3, r1, 0x50
-    addi r4, r4, lbl_80271860@l
-    addi r5, r1, 0x18
-    bl ConstructString
-    mr r3, r30
-    mr r4, r28
-    mr r6, r29
-    addi r5, r1, 0x5c
-    addi r7, r1, 0x50
-    bl fn_800DFAE0
-    addi r3, r1, 0x50
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x5c
-    li r4, -0x1
-    bl DestroyString
-    lis r4, lbl_8028DFA8@ha
-    addi r3, r30, 0x58
-    addi r0, r4, lbl_8028DFA8@l
-    addi r4, r1, 0x10
-    stw r0, 0x40(r30)
-    addi r5, r1, 0x14
-    bl fn_800DEF4C
-    addi r3, r30, 0x68
-    addi r4, r1, 0x8
-    addi r5, r1, 0xc
-    bl fn_800D6878
-    li r6, 0x0
-    lis r3, lbl_80271860@ha
-    stw r6, 0x6c(r1)
-    addi r5, r3, lbl_80271860@l
-    li r0, -0x30
-    mr r4, r31
-    stw r6, 0x68(r1)
-    addi r3, r1, 0x44
-    addi r5, r5, 0x1e
-    stw r6, 0x70(r1)
-    stw r6, 0x6c(r1)
-    stw r0, 0x28(r30)
-    stb r6, 0x3c(r30)
-    bl ConcatString
-    addi r3, r1, 0x68
-    addi r4, r1, 0x44
-    li r5, 0x0
-    li r6, -0x1
-    bl CopyStringRange
-    addi r3, r1, 0x44
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x68
-    bl GetStringData
-    bl fn_8005C144
-    clrlwi r0, r3, 16
-    cmplwi r0, 0x8000
-    beq LDe62c
-    addi r3, r1, 0x68
-    bl GetStringData
-    li r4, 0x8
-    bl fn_8005C82C
-    stw r3, 0x48(r30)
-    b LDe634
-    LDe62c:
-    li r0, 0x0
-    stw r0, 0x48(r30)
-    LDe634:
-    lis r3, lbl_80271860@ha
-    mr r4, r31
-    addi r5, r3, lbl_80271860@l
-    addi r3, r1, 0x38
-    addi r5, r5, 0x23
-    bl ConcatString
-    addi r3, r1, 0x68
-    addi r4, r1, 0x38
-    li r5, 0x0
-    li r6, -0x1
-    bl CopyStringRange
-    addi r3, r1, 0x38
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x68
-    bl GetStringData
-    bl fn_80065EE8
-    lis r4, lbl_80271860@ha
-    stw r3, 0x4c(r30)
-    addi r5, r4, lbl_80271860@l
-    mr r4, r31
-    addi r3, r1, 0x2c
-    addi r5, r5, 0x26
-    bl ConcatString
-    addi r3, r1, 0x68
-    addi r4, r1, 0x2c
-    li r5, 0x0
-    li r6, -0x1
-    bl CopyStringRange
-    addi r3, r1, 0x2c
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x68
-    bl GetStringData
-    bl fn_8006CE14
-    lis r4, lbl_80271860@ha
-    stw r3, 0x50(r30)
-    addi r5, r4, lbl_80271860@l
-    mr r4, r31
-    addi r3, r1, 0x20
-    addi r5, r5, 0x2a
-    bl ConcatString
-    addi r3, r1, 0x68
-    addi r4, r1, 0x20
-    li r5, 0x0
-    li r6, -0x1
-    bl CopyStringRange
-    addi r3, r1, 0x20
-    li r4, -0x1
-    bl DestroyString
-    addi r3, r1, 0x68
-    bl GetStringData
-    bl fn_8006D948
-    stw r3, 0x54(r30)
-    addi r3, r1, 0x68
-    li r4, -0x1
-    bl DestroyString
-    lwz r0, 0x94(r1)
-    mr r3, r30
-    lwz r31, 0x8c(r1)
-    lwz r30, 0x88(r1)
-    lwz r29, 0x84(r1)
-    lwz r28, 0x80(r1)
-    mtlr r0
-    addi r1, r1, 0x90
-    blr
+Obj* fn_800DE4F0(Obj* arg0, void* arg1, void* arg2, void* arg3) {
+    int s68[3];
+    int s5c[3];
+    int s50[3];
+    int s44[3];
+    int s38[3];
+    int s2c[3];
+    int s20[3];
+    int t1c;
+    int t18;
+    int t14;
+    int t10;
+    int tC;
+    int t8;
+
+    ((void (*)(void*, void*, void*))ConstructString)(&s5c, lbl_80271860 + 0x40, &t1c);
+    ((void (*)(void*, void*, void*))ConstructString)(&s50, lbl_80271860, &t18);
+    ((void (*)(Obj*, void*, void*, void*, void*))fn_800DFAE0)(arg0, arg1, &s5c, arg2, &s50);
+    ((void (*)(void*, int))DestroyString)(&s50, -1);
+    ((void (*)(void*, int))DestroyString)(&s5c, -1);
+    arg0->vtable = lbl_8028DFA8;
+    ((void (*)(void*, void*, void*))fn_800DEF4C)(arg0->arr58, &t10, &t14);
+    ((void (*)(void*, void*, void*))fn_800D6878)(arg0->arr68, &t8, &tC);
+    s68[1] = 0;
+    s68[0] = 0;
+    s68[2] = 0;
+    s68[1] = 0;
+    *(int*)((char*)arg0 + 0x28) = -0x30;
+    *(unsigned char*)((char*)arg0 + 0x3c) = 0;
+    ((void (*)(void*, void*, void*))ConcatString)(&s44, arg3, lbl_80271860 + 0x1e);
+    ((void (*)(void*, void*, int, int))CopyStringRange)(&s68, &s44, 0, -1);
+    ((void (*)(void*, int))DestroyString)(&s44, -1);
+    if (((unsigned short (*)(void*))fn_8005C144)(((char* (*)(void*))GetStringData)(&s68)) != 0x8000)
+        arg0->ptr48 = ((void* (*)(void*, int))fn_8005C82C)(((char* (*)(void*))GetStringData)(&s68), 8);
+    else
+        arg0->ptr48 = 0;
+    ((void (*)(void*, void*, void*))ConcatString)(&s38, arg3, lbl_80271860 + 0x23);
+    ((void (*)(void*, void*, int, int))CopyStringRange)(&s68, &s38, 0, -1);
+    ((void (*)(void*, int))DestroyString)(&s38, -1);
+    arg0->ptr4c = ((void* (*)(char*))fn_80065EE8)(((char* (*)(void*))GetStringData)(&s68));
+    ((void (*)(void*, void*, void*))ConcatString)(&s2c, arg3, lbl_80271860 + 0x26);
+    ((void (*)(void*, void*, int, int))CopyStringRange)(&s68, &s2c, 0, -1);
+    ((void (*)(void*, int))DestroyString)(&s2c, -1);
+    arg0->ptr50 = ((void* (*)(char*))fn_8006CE14)(((char* (*)(void*))GetStringData)(&s68));
+    ((void (*)(void*, void*, void*))ConcatString)(&s20, arg3, lbl_80271860 + 0x2a);
+    ((void (*)(void*, void*, int, int))CopyStringRange)(&s68, &s20, 0, -1);
+    ((void (*)(void*, int))DestroyString)(&s20, -1);
+    arg0->ptr54 = ((void* (*)(char*))fn_8006D948)(((char* (*)(void*))GetStringData)(&s68));
+    ((void (*)(void*, int))DestroyString)(&s68, -1);
+    return arg0;
 }
 
 asm void fn_800DE73C(...) {

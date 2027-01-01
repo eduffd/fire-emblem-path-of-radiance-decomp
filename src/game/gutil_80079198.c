@@ -12,16 +12,16 @@ extern void Prim2DEndStateSetup(...);
 extern void Prim2DBeginStateSetup(...);
 extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
-extern void DestroyProcInstance(...);
+extern void DestroyProcInstance(void *);
 extern void fn_8000CA64(...);
-extern void CreateProcChild(...);
-extern void CreateProcInstance(...);
+extern void CreateProcChild(void *);
+extern void *CreateProcInstance(void *, int);
 extern void fn_8000CD60(...);
 extern void *FindNamedEntry(void *);
 extern void BuildMenuItems(...);
 extern void fn_8007A524(...);
 extern void fn_8007B4D8(...);
-extern void fn_8007BD30(...);
+extern void *fn_8007BD30(signed char, void *, int, int, int, int, void *);
 extern void fn_80200270(void *);
 extern void *fn_802002F0(void *);
 extern void sprintf(...);
@@ -593,164 +593,62 @@ asm void fn_8007982C(...) {
     blr
 }
 
-asm void fn_80079974(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    li r6, 0x0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    lwz r5, lbl_80367240(r0)
-    lwz r3, 0x4(r5)
-    lwz r0, 0x8(r5)
-    xor r0, r0, r3
-    and r0, r3, r0
-    rlwinm. r0, r0, 0, 21, 21
-    beq L799c0
-    lis r3, lbl_80288C90@ha
-    addi r3, r3, lbl_80288C90@l
-    bl CreateProcChild
-    li r3, 0x0
-    b L79b80
-    L799c0:
-    lis r3, 0x100
-    lwz r4, 0xc(r5)
-    addi r0, r3, 0x1
-    and. r0, r4, r0
-    beq L799fc
-    lwz r3, lbl_80367480(r0)
-    li r6, 0x1
-    cmpwi r3, 0x0
-    ble L799f0
-    subi r0, r3, 0x1
-    stw r0, lbl_80367480(r0)
-    b L799fc
-    L799f0:
-    lwz r3, lbl_8036747C(r0)
-    subi r0, r3, 0x1
-    stw r0, lbl_80367480(r0)
-    L799fc:
-    lis r3, 0x200
-    lwz r4, 0xc(r5)
-    addi r0, r3, 0x2
-    and. r0, r4, r0
-    beq L79a3c
-    lwz r3, lbl_8036747C(r0)
-    li r6, 0x1
-    lwz r4, lbl_80367480(r0)
-    subi r0, r3, 0x1
-    cmpw r4, r0
-    bge L79a34
-    addi r0, r4, 0x1
-    stw r0, lbl_80367480(r0)
-    b L79a3c
-    L79a34:
-    li r0, 0x0
-    stw r0, lbl_80367480(r0)
-    L79a3c:
-    clrlwi. r0, r6, 24
-    beq L79b7c
-    lwz r0, lbl_80367480(r0)
-    lwz r4, lbl_80367488(r0)
-    lwz r3, lbl_80367478(r0)
-    slwi r0, r0, 5
-    cmplwi r4, 0x0
-    lwzx r29, r3, r0
-    beq L79a8c
-    beq L79a8c
-    lbz r0, 0x40(r4)
-    lis r3, lbl_80312040@ha
-    addi r31, r3, lbl_80312040@l
-    slwi r30, r0, 2
-    lwzx r3, r31, r30
-    cmplwi r3, 0x0
-    beq L79a84
-    bl DestroyProcInstance
-    L79a84:
-    li r0, 0x0
-    stwx r0, r31, r30
-    L79a8c:
-    lis r3, lbl_80312040@ha
-    lwzu r0, lbl_80312040@l(r3)
-    lwz r7, lbl_80367484(r0)
-    cmplwi r0, 0x0
-    bne L79aa8
-    li r0, 0x0
-    b L79b38
-    L79aa8:
-    lwzu r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79abc
-    li r0, 0x1
-    b L79b38
-    L79abc:
-    lwzu r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79ad0
-    li r0, 0x2
-    b L79b38
-    L79ad0:
-    lwzu r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79ae4
-    li r0, 0x3
-    b L79b38
-    L79ae4:
-    lwzu r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79af8
-    li r0, 0x4
-    b L79b38
-    L79af8:
-    lwzu r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79b0c
-    li r0, 0x5
-    b L79b38
-    L79b0c:
-    lwzu r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79b20
-    li r0, 0x6
-    b L79b38
-    L79b20:
-    lwz r0, 0x4(r3)
-    cmplwi r0, 0x0
-    bne L79b34
-    li r0, 0x7
-    b L79b38
-    L79b34:
-    li r0, -0x1
-    L79b38:
-    mr r4, r29
-    extsb r3, r0
-    li r5, 0x1e0
-    li r6, 0x17c
-    li r8, 0x0
-    li r9, 0x0
-    bl fn_8007BD30
-    stw r3, lbl_80367488(r0)
-    lis r4, lbl_80288B40@ha
-    addi r0, r4, lbl_80288B40@l
-    li r4, 0x3
-    lbz r30, 0x40(r3)
-    mr r3, r0
-    bl CreateProcInstance
-    stw r30, 0x60(r3)
-    li r0, 0x8
-    stw r0, 0x64(r3)
-    L79b7c:
-    li r3, 0x0
-    L79b80:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+int fn_80079974(void) {
+    unsigned char handled = 0;
+    unsigned char kind;
+    int idx;
+    int i;
+    int sel;
+    void *item;
+    void *entry;
+    void *ret;
+    void *proc;
+    if ((*(int *)((char *)lbl_80367240 + 4) & (*(int *)((char *)lbl_80367240 + 8) ^ *(int *)((char *)lbl_80367240 + 4))) & 0x400) {
+        CreateProcChild(lbl_80288C90);
+        return 0;
+    }
+    if (*(int *)((char *)lbl_80367240 + 0xc) & 0x01000001) {
+        handled = 1;
+        if (lbl_80367480 > 0)
+            lbl_80367480 = lbl_80367480 - 1;
+        else
+            lbl_80367480 = lbl_8036747C - 1;
+    }
+    if (*(int *)((char *)lbl_80367240 + 0xc) & 0x02000002) {
+        handled = 1;
+        if (lbl_80367480 < lbl_8036747C - 1)
+            lbl_80367480 = lbl_80367480 + 1;
+        else
+            lbl_80367480 = 0;
+    }
+    if (handled) {
+        item = *(void **)((char *)lbl_80367478 + (lbl_80367480 << 5));
+        if ((unsigned int)lbl_80367488 != 0) {
+            if ((unsigned int)lbl_80367488 != 0) {
+                unsigned char slot = *(unsigned char *)((char *)lbl_80367488 + 0x40);
+                entry = &((void **)lbl_80312040)[slot];
+                if (*(void **)entry != 0)
+                    DestroyProcInstance(*(void **)entry);
+                *(void **)entry = 0;
+            }
+        }
+        sel = lbl_80367484;
+        for (i = 0; i < 8; i++) {
+            if (((void **)lbl_80312040)[i] == 0) {
+                idx = i;
+                goto done;
+            }
+        }
+        idx = -1;
+done:
+        ret = fn_8007BD30((signed char)idx, item, 0x1e0, 0x17c, sel, 0, 0);
+        lbl_80367488 = (int)ret;
+        kind = *(unsigned char *)((char *)ret + 0x40);
+        proc = CreateProcInstance(lbl_80288B40, 3);
+        *(int *)((char *)proc + 0x60) = kind;
+        *(int *)((char *)proc + 0x64) = 8;
+    }
+    return 0;
 }
 
 asm void fn_80079B9C(...) {

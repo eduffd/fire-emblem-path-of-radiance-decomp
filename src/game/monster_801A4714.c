@@ -82,7 +82,7 @@ extern void fn_801A80D8(...);
 extern void fn_801A8268(...);
 extern void fn_801A859C(void *);
 extern void fn_801A85F4(char *);
-extern void fn_801A8688(...);
+extern int fn_801A8688(char *arg0);
 extern void fn_801A895C(...);
 extern void fn_801A8A28(...);
 extern void fn_801A8AF4(void *);
@@ -2365,166 +2365,55 @@ asm void fn_801A6F34(...) {
     blr
 }
 
-asm void fn_801A6FB4(...) {
-    nofralloc
-    stwu r1, -0x30(r1)
-    mflr r0
-    lis r6, lbl_8027B640@ha
-    stw r0, 0x34(r1)
-    addi r10, r6, lbl_8027B640@l
-    li r0, -0x1
-    stw r31, 0x2c(r1)
-    mr r31, r5
-    stw r30, 0x28(r1)
-    mr r30, r3
-    stw r29, 0x24(r1)
-    lwz r8, 0x0(r10)
-    lwz r9, 0x4(r10)
-    stw r8, 0x8(r1)
-    lwz r8, 0x8(r10)
-    stw r9, 0xc(r1)
-    lbz r7, 0x19e(r4)
-    lbz r6, 0x19f(r4)
-    lwz r5, 0xc(r10)
-    stw r8, 0x10(r1)
-    stw r5, 0x14(r1)
-    stw r4, 0x8(r1)
-    stb r7, 0xc(r1)
-    stb r6, 0xd(r1)
-    stb r0, 0xe(r1)
-    bl fn_801A9EB8
-    addi r3, r30, 0x2e0
-    bl fn_801A9EB8
-    addi r3, r30, 0x5c0
-    bl fn_801A9EB8
-    addi r3, r30, 0x8a0
-    bl fn_800340F0
-    li r0, 0x0
-    lwz r4, 0x8(r1)
-    stw r0, 0xca8(r30)
-    mr r3, r30
-    stw r0, 0xcac(r30)
-    stw r0, 0xcb0(r30)
-    stw r0, 0xcb4(r30)
-    stw r0, 0xcbc(r30)
-    stw r0, 0xcc0(r30)
-    bl fn_801A9CB8
-    lbz r4, 0xc(r1)
-    mr r3, r30
-    lbz r0, 0xd(r1)
-    extsb r4, r4
-    extsb r5, r0
-    bl fn_8003816C
-    lwz r0, 0xcac(r30)
-    lwz r29, 0x10(r1)
-    ori r0, r0, 0x1
-    cmplwi r29, 0x0
-    stw r0, 0xcac(r30)
-    bne L801A70C4
-    lbz r0, 0xf(r1)
-    cmplwi r0, 0x0
-    bne L801A70B0
-    lbz r0, 0xe(r1)
-    mr r3, r30
-    lwz r4, 0xca8(r30)
-    extsb r5, r0
-    bl fn_801A981C
-    b L801A714C
-    L801A70B0:
-    lbz r0, 0xe(r1)
-    mr r3, r30
-    extsb r4, r0
-    bl fn_801A96FC
-    b L801A714C
-    L801A70C4:
-    mr r3, r30
-    mr r4, r29
-    bl fn_801A9600
-    mr r3, r29
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x1000
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A714C
-    mr r3, r30
-    bl fn_801A7FF4
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4f
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A714C
-    lwz r0, 0xcac(r30)
-    addi r3, r30, 0x2e0
-    ori r0, r0, 0x200
-    stw r0, 0xcac(r30)
-    bl fn_801A7FF4
-    bl fn_8001D580
-    L801A714C:
-    lbz r0, 0x14(r1)
-    cmplwi r0, 0x0
-    beq L801A7160
-    mr r3, r30
-    bl fn_801A94B0
-    L801A7160:
-    mr r3, r30
-    mr r4, r31
-    bl fn_801A9600
-    mr r3, r31
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x1000
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A71E8
-    mr r3, r30
-    bl fn_801A7FF4
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4f
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A71E8
-    lwz r0, 0xcac(r30)
-    addi r3, r30, 0x2e0
-    ori r0, r0, 0x200
-    stw r0, 0xcac(r30)
-    bl fn_801A7FF4
-    bl fn_8001D580
-    L801A71E8:
-    mr r3, r30
-    mr r4, r30
-    li r5, 0x0
-    li r6, 0x0
-    bl fn_801A601C
-    lwz r0, 0x34(r1)
-    lwz r31, 0x2c(r1)
-    lwz r30, 0x28(r1)
-    lwz r29, 0x24(r1)
-    mtlr r0
-    addi r1, r1, 0x30
-    blr
+void fn_801A6FB4(char *arg0, unsigned char *arg1, void *arg2) {
+    unsigned char buf[16];
+    void *v;
+    *(int *)(buf + 0) = *(int *)(lbl_8027B640 + 0);
+    *(int *)(buf + 4) = *(int *)(lbl_8027B640 + 4);
+    *(int *)(buf + 8) = *(int *)(lbl_8027B640 + 8);
+    *(int *)(buf + 12) = *(int *)(lbl_8027B640 + 12);
+    *(void **)(buf + 0) = arg1;
+    *(unsigned char *)(buf + 4) = arg1[0x19e];
+    *(unsigned char *)(buf + 5) = arg1[0x19f];
+    *(signed char *)(buf + 6) = -1;
+    fn_801A9EB8(arg0);
+    fn_801A9EB8(&arg0[0x2e0]);
+    fn_801A9EB8((char *)arg0 + 0x5c0);
+    fn_800340F0((char *)arg0 + 0x8a0);
+    *(int *)((char *)arg0 + 0xca8) = 0;
+    *(int *)((char *)arg0 + 0xcac) = 0;
+    *(int *)((char *)arg0 + 0xcb0) = 0;
+    *(int *)((char *)arg0 + 0xcb4) = 0;
+    *(int *)((char *)arg0 + 0xcbc) = 0;
+    *(int *)((char *)arg0 + 0xcc0) = 0;
+    fn_801A9CB8(arg0, *(void **)(buf + 0));
+    ((void (*)(void *, signed char, signed char))fn_8003816C)(arg0, (signed char)(*(unsigned char *)(buf + 4)), (signed char)(*(unsigned char *)(buf + 5)));
+    *(int *)((char *)arg0 + 0xcac) |= 1;
+    v = *(void **)(buf + 8);
+    if (v == 0) {
+        if (*(unsigned char *)(buf + 7) == 0) {
+            fn_801A981C(arg0, *(int *)((char *)arg0 + 0xca8), (signed char)(*(unsigned char *)(buf + 6)));
+        } else {
+            ((void (*)(void *, int))fn_801A96FC)(arg0, (signed char)(*(unsigned char *)(buf + 6)));
+        }
+    } else {
+        ((void (*)(void *, void *))fn_801A9600)(arg0, v);
+        if ((*(unsigned long long *)GetItemFlags(v) & 0x1000) != 0) {
+            if ((*(unsigned long long *)GetItemFlags(fn_801A7FF4(arg0)) & 0x4f) != 0) {
+                *(int *)((char *)arg0 + 0xcac) |= 0x200;
+                fn_8001D580(fn_801A7FF4(&arg0[0x2e0]));
+            }
+        }
+    }
+    if (*(unsigned char *)(buf + 0xc) != 0) fn_801A94B0(arg0);
+    ((void (*)(void *, void *))fn_801A9600)(arg0, arg2);
+    if ((*(unsigned long long *)GetItemFlags(arg2) & 0x1000) != 0) {
+        if ((*(unsigned long long *)GetItemFlags(fn_801A7FF4(arg0)) & 0x4f) != 0) {
+            *(int *)((char *)arg0 + 0xcac) |= 0x200;
+            fn_8001D580(fn_801A7FF4(&arg0[0x2e0]));
+        }
+    }
+    ((void (*)(void *, void *, int, int))fn_801A601C)(arg0, arg0, 0, 0);
 }
 
 asm void fn_801A7218(...) {
@@ -3001,173 +2890,55 @@ asm void fn_801A7794(...) {
     blr
 }
 
-asm void fn_801A7A68(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    mr r31, r5
-    stw r30, 0x18(r1)
-    mr r30, r4
-    stw r29, 0x14(r1)
-    mr r29, r3
-    stw r28, 0x10(r1)
-    bl fn_801A9EB8
-    addi r3, r29, 0x2e0
-    bl fn_801A9EB8
-    addi r3, r29, 0x5c0
-    bl fn_801A9EB8
-    addi r3, r29, 0x8a0
-    bl fn_800340F0
-    li r0, 0x0
-    lwz r4, 0x0(r30)
-    stw r0, 0xca8(r29)
-    mr r3, r29
-    stw r0, 0xcac(r29)
-    stw r0, 0xcb0(r29)
-    stw r0, 0xcb4(r29)
-    stw r0, 0xcbc(r29)
-    stw r0, 0xcc0(r29)
-    bl fn_801A9CB8
-    lwz r4, 0x0(r31)
-    addi r3, r29, 0x2e0
-    bl fn_801A9CB8
-    lbz r4, 0x4(r30)
-    mr r3, r29
-    lbz r0, 0x5(r30)
-    extsb r4, r4
-    extsb r5, r0
-    bl fn_8003816C
-    lbz r4, 0x4(r31)
-    addi r3, r29, 0x2e0
-    lbz r0, 0x5(r31)
-    extsb r4, r4
-    extsb r5, r0
-    bl fn_8003816C
-    lis r3, MapGrid@ha
-    li r4, 0x6
-    addi r3, r3, MapGrid@l
-    bl SetActiveMapGrid
-    lis r3, MapGrid@ha
-    lbz r4, 0x19e(r29)
-    lbz r5, 0x19f(r29)
-    addi r3, r3, MapGrid@l
-    li r6, 0x64
-    li r7, 0xf
-    bl fn_8002011C
-    lbz r0, 0x47f(r29)
-    lis r4, MapGrid@ha
-    lbz r3, 0x47e(r29)
-    addi r4, r4, MapGrid@l
-    extsb r0, r0
-    lwz r28, 0x8(r30)
-    addis r4, r4, 0x1
-    extsb r3, r3
-    slwi r0, r0, 6
-    lwz r4, 0x4190(r4)
-    add r0, r3, r0
-    cmplwi r28, 0x0
-    slwi r0, r0, 1
-    lhax r0, r4, r0
-    stw r0, 0xca8(r29)
-    bne L801A7BB4
-    lbz r0, 0x7(r30)
-    cmplwi r0, 0x0
-    bne L801A7BA0
-    lbz r0, 0x6(r30)
-    mr r3, r29
-    lwz r4, 0xca8(r29)
-    extsb r5, r0
-    bl fn_801A981C
-    b L801A7C3C
-    L801A7BA0:
-    lbz r0, 0x6(r30)
-    mr r3, r29
-    extsb r4, r0
-    bl fn_801A96FC
-    b L801A7C3C
-    L801A7BB4:
-    mr r3, r29
-    mr r4, r28
-    bl fn_801A9600
-    mr r3, r28
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x1000
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A7C3C
-    mr r3, r29
-    bl fn_801A7FF4
-    bl GetItemFlags
-    lwz r0, 0x0(r3)
-    li r4, 0x0
-    lwz r5, 0x4(r3)
-    li r3, 0x4f
-    and r0, r0, r4
-    and r3, r5, r3
-    xor r3, r3, r4
-    xor r0, r0, r4
-    or. r0, r3, r0
-    beq L801A7C3C
-    lwz r0, 0xcac(r29)
-    addi r3, r29, 0x2e0
-    ori r0, r0, 0x200
-    stw r0, 0xcac(r29)
-    bl fn_801A7FF4
-    bl fn_8001D580
-    L801A7C3C:
-    lwz r4, 0x8(r31)
-    cmplwi r4, 0x0
-    bne L801A7C80
-    lbz r0, 0x7(r31)
-    cmplwi r0, 0x0
-    bne L801A7C6C
-    lbz r0, 0x6(r31)
-    addi r3, r29, 0x2e0
-    lwz r4, 0xca8(r29)
-    extsb r5, r0
-    bl fn_801A981C
-    b L801A7C88
-    L801A7C6C:
-    lbz r0, 0x6(r31)
-    addi r3, r29, 0x2e0
-    extsb r4, r0
-    bl fn_801A96FC
-    b L801A7C88
-    L801A7C80:
-    addi r3, r29, 0x2e0
-    bl fn_801A9600
-    L801A7C88:
-    mr r4, r29
-    addi r3, r29, 0x2e0
-    bl fn_801A99E8
-    lbz r0, 0xc(r30)
-    cmplwi r0, 0x0
-    beq L801A7CA8
-    mr r3, r29
-    bl fn_801A94B0
-    L801A7CA8:
-    lbz r0, 0xc(r31)
-    cmplwi r0, 0x0
-    beq L801A7CBC
-    addi r3, r29, 0x2e0
-    bl fn_801A94B0
-    L801A7CBC:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801A7A68(char *arg0, void *__restrict arg1, void *arg2) {
+    void *v;
+    void *p;
+    fn_801A9EB8(arg0);
+    fn_801A9EB8(&arg0[0x2e0]);
+    fn_801A9EB8((char *)arg0 + 0x5c0);
+    fn_800340F0((char *)arg0 + 0x8a0);
+    *(int *)((char *)arg0 + 0xca8) = 0;
+    p = *(void **)arg1;
+    *(int *)((char *)arg0 + 0xcac) = 0;
+    *(int *)((char *)arg0 + 0xcb0) = 0;
+    *(int *)((char *)arg0 + 0xcb4) = 0;
+    *(int *)((char *)arg0 + 0xcbc) = 0;
+    *(int *)((char *)arg0 + 0xcc0) = 0;
+    fn_801A9CB8(arg0, p);
+    fn_801A9CB8(&arg0[0x2e0], *(void **)arg2);
+    ((void (*)(void *, signed char, signed char))fn_8003816C)(arg0, (signed char)((unsigned char *)arg1)[4], (signed char)((unsigned char *)arg1)[5]);
+    ((void (*)(void *, signed char, signed char))fn_8003816C)(&arg0[0x2e0], (signed char)((unsigned char *)arg2)[4], (signed char)((unsigned char *)arg2)[5]);
+    SetActiveMapGrid(MapGrid, 6);
+    fn_8002011C(MapGrid, *(unsigned char *)((char *)arg0 + 0x19e), *(unsigned char *)((char *)arg0 + 0x19f), 0x64, 0xf);
+    v = *(void **)((char *)arg1 + 8);
+    *(int *)((char *)arg0 + 0xca8) = ((short *)*(int *)(MapGrid + 0x14190))[(signed char)((unsigned char *)arg0)[0x47e] + ((signed char)((unsigned char *)arg0)[0x47f] << 6)];
+    if (v == 0) {
+        if (((unsigned char *)arg1)[7] == 0) {
+            fn_801A981C(arg0, *(int *)((char *)arg0 + 0xca8), (signed char)((unsigned char *)arg1)[6]);
+        } else {
+            ((void (*)(void *, int))fn_801A96FC)(arg0, (signed char)((unsigned char *)arg1)[6]);
+        }
+    } else {
+        ((void (*)(void *, void *))fn_801A9600)(arg0, v);
+        if ((*(unsigned long long *)GetItemFlags(v) & 0x1000) != 0) {
+            if ((*(unsigned long long *)GetItemFlags(fn_801A7FF4(arg0)) & 0x4f) != 0) {
+                *(int *)((char *)arg0 + 0xcac) |= 0x200;
+                fn_8001D580(fn_801A7FF4(&arg0[0x2e0]));
+            }
+        }
+    }
+    if (*(void **)((char *)arg2 + 8) == 0) {
+        if (((unsigned char *)arg2)[7] == 0) {
+            fn_801A981C(&arg0[0x2e0], *(int *)((char *)arg0 + 0xca8), (signed char)((unsigned char *)arg2)[6]);
+        } else {
+            ((void (*)(void *, int))fn_801A96FC)(&arg0[0x2e0], (signed char)((unsigned char *)arg2)[6]);
+        }
+    } else {
+        ((void (*)(void *, void *))fn_801A9600)(&arg0[0x2e0], *(void **)((char *)arg2 + 8));
+    }
+    ((void (*)(void *, void *))fn_801A99E8)(&arg0[0x2e0], arg0);
+    if (((unsigned char *)arg1)[0xc] != 0) fn_801A94B0(arg0);
+    if (((unsigned char *)arg2)[0xc] != 0) fn_801A94B0(&arg0[0x2e0]);
 }
 
 void fn_801A7CDC(void *p) {
@@ -3772,191 +3543,50 @@ void fn_801A85F4(char *p) {
     fn_80105CEC(p + 0x1bc, 0x33);
 }
 
-asm void fn_801A8688(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    li r4, 0x29
-    stw r0, 0x14(r1)
-    stw r31, 0xc(r1)
-    mr r31, r3
-    addi r3, r31, 0x1bc
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x41
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x4c
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x31
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x2f
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x30
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x32
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x3f
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x10
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x35
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x2b
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x2c
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x2e
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x33
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x38
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x34
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x39
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x36
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x42
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x5a
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    addi r3, r31, 0x1bc
-    li r4, 0x2d
-    bl HasSkill
-    clrlwi. r0, r3, 24
-    bne L801A8848
-    li r3, 0x0
-    b L801A8948
-    L801A8848:
-    addi r3, r31, 0x1bc
-    li r4, 0x29
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x41
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x4c
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x31
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x2f
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x30
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x32
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x3f
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x10
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x35
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x2b
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x2c
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x2e
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x33
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x38
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x34
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x39
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x36
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x42
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x5a
-    bl fn_80105CEC
-    addi r3, r31, 0x1bc
-    li r4, 0x2d
-    bl fn_80105CEC
-    li r3, 0x1
-    L801A8948:
-    lwz r0, 0x14(r1)
-    lwz r31, 0xc(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+int fn_801A8688(char *arg0) {
+    if (!(HasSkill(arg0 + 0x1bc, 0x29) ||
+        HasSkill(arg0 + 0x1bc, 0x41) ||
+        HasSkill(arg0 + 0x1bc, 0x4c) ||
+        HasSkill(arg0 + 0x1bc, 0x31) ||
+        HasSkill(arg0 + 0x1bc, 0x2f) ||
+        HasSkill(arg0 + 0x1bc, 0x30) ||
+        HasSkill(arg0 + 0x1bc, 0x32) ||
+        HasSkill(arg0 + 0x1bc, 0x3f) ||
+        HasSkill(arg0 + 0x1bc, 0x10) ||
+        HasSkill(arg0 + 0x1bc, 0x35) ||
+        HasSkill(arg0 + 0x1bc, 0x2b) ||
+        HasSkill(arg0 + 0x1bc, 0x2c) ||
+        HasSkill(arg0 + 0x1bc, 0x2e) ||
+        HasSkill(arg0 + 0x1bc, 0x33) ||
+        HasSkill(arg0 + 0x1bc, 0x38) ||
+        HasSkill(arg0 + 0x1bc, 0x34) ||
+        HasSkill(arg0 + 0x1bc, 0x39) ||
+        HasSkill(arg0 + 0x1bc, 0x36) ||
+        HasSkill(arg0 + 0x1bc, 0x42) ||
+        HasSkill(arg0 + 0x1bc, 0x5a) ||
+        HasSkill(arg0 + 0x1bc, 0x2d))) return 0;
+    fn_80105CEC(arg0 + 0x1bc, 0x29);
+    fn_80105CEC(arg0 + 0x1bc, 0x41);
+    fn_80105CEC(arg0 + 0x1bc, 0x4c);
+    fn_80105CEC(arg0 + 0x1bc, 0x31);
+    fn_80105CEC(arg0 + 0x1bc, 0x2f);
+    fn_80105CEC(arg0 + 0x1bc, 0x30);
+    fn_80105CEC(arg0 + 0x1bc, 0x32);
+    fn_80105CEC(arg0 + 0x1bc, 0x3f);
+    fn_80105CEC(arg0 + 0x1bc, 0x10);
+    fn_80105CEC(arg0 + 0x1bc, 0x35);
+    fn_80105CEC(arg0 + 0x1bc, 0x2b);
+    fn_80105CEC(arg0 + 0x1bc, 0x2c);
+    fn_80105CEC(arg0 + 0x1bc, 0x2e);
+    fn_80105CEC(arg0 + 0x1bc, 0x33);
+    fn_80105CEC(arg0 + 0x1bc, 0x38);
+    fn_80105CEC(arg0 + 0x1bc, 0x34);
+    fn_80105CEC(arg0 + 0x1bc, 0x39);
+    fn_80105CEC(arg0 + 0x1bc, 0x36);
+    fn_80105CEC(arg0 + 0x1bc, 0x42);
+    fn_80105CEC(arg0 + 0x1bc, 0x5a);
+    fn_80105CEC(arg0 + 0x1bc, 0x2d);
+    return 1;
 }
 
 asm void fn_801A895C(...) {
