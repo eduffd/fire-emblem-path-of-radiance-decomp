@@ -31,154 +31,57 @@ extern unsigned char lbl_8028DF48[];
 extern int lbl_80367240;
 extern float lbl_80369E98;
 
-asm void fn_800DC5AC(...) {
-    nofralloc
-    lbz r0, 0x114(r3)
-    lwz r7, 0x48(r3)
-    lwz r6, 0x4c(r3)
-    cmplwi r0, 0x0
-    subf r7, r7, r4
-    subf r6, r6, r5
-    beq LDc648
-    lwz r0, 0xd4(r3)
-    li r4, 0x0
-    cmpw r7, r0
-    blt LDc600
-    lwz r0, 0xdc(r3)
-    cmpw r7, r0
-    bgt LDc600
-    lwz r0, 0xd8(r3)
-    cmpw r6, r0
-    blt LDc600
-    lwz r0, 0xe0(r3)
-    cmpw r6, r0
-    bgt LDc600
-    li r4, 0x1
-    LDc600:
-    clrlwi. r0, r4, 24
-    beq LDc648
-    lwz r4, 0x108(r3)
-    subi r0, r4, 0x1
-    stw r0, 0x108(r3)
-    lwz r0, 0x108(r3)
-    cmpwi r0, 0x0
-    bge LDc628
-    li r0, 0x0
-    stw r0, 0x108(r3)
-    LDc628:
-    lwz r5, 0x64(r3)
-    lwz r4, 0x108(r3)
-    subi r5, r5, 0x20
-    lwz r0, 0xb0(r3)
-    mullw r4, r5, r4
-    divw r0, r4, r0
-    stw r0, 0x104(r3)
-    b LDc788
-    LDc648:
-    lbz r0, 0x115(r3)
-    cmplwi r0, 0x0
-    beq LDc6dc
-    lwz r0, 0xe4(r3)
-    li r4, 0x0
-    cmpw r7, r0
-    blt LDc68c
-    lwz r0, 0xec(r3)
-    cmpw r7, r0
-    bgt LDc68c
-    lwz r0, 0xe8(r3)
-    cmpw r6, r0
-    blt LDc68c
-    lwz r0, 0xf0(r3)
-    cmpw r6, r0
-    bgt LDc68c
-    li r4, 0x1
-    LDc68c:
-    clrlwi. r0, r4, 24
-    beq LDc6dc
-    lwz r4, 0x108(r3)
-    addi r0, r4, 0x1
-    stw r0, 0x108(r3)
-    lwz r4, 0x10c(r3)
-    lwz r0, 0xb0(r3)
-    lwz r5, 0x108(r3)
-    subf r0, r4, r0
-    cmpw r5, r0
-    ble LDc6bc
-    stw r0, 0x108(r3)
-    LDc6bc:
-    lwz r5, 0x64(r3)
-    lwz r4, 0x108(r3)
-    subi r5, r5, 0x20
-    lwz r0, 0xb0(r3)
-    mullw r4, r5, r4
-    divw r0, r4, r0
-    stw r0, 0x104(r3)
-    b LDc788
-    LDc6dc:
-    lwz r0, 0xf4(r3)
-    li r4, 0x0
-    cmpw r7, r0
-    blt LDc714
-    lwz r0, 0xfc(r3)
-    cmpw r7, r0
-    bgt LDc714
-    lwz r0, 0xf8(r3)
-    cmpw r6, r0
-    blt LDc714
-    lwz r0, 0x100(r3)
-    cmpw r6, r0
-    bgt LDc714
-    li r4, 0x1
-    LDc714:
-    clrlwi. r0, r4, 24
-    beq LDc788
-    lwz r0, 0x78(r3)
-    lwz r4, 0x80(r3)
-    subf r0, r0, r5
-    add r0, r4, r0
-    stw r0, 0x104(r3)
-    lwz r0, 0x104(r3)
-    lwz r5, 0xf8(r3)
-    lwz r4, 0x100(r3)
-    cmpwi r0, 0x0
-    lwz r0, 0x64(r3)
-    subf r4, r5, r4
-    subf r4, r4, r0
-    subi r4, r4, 0x20
-    bge LDc75c
-    li r0, 0x0
-    stw r0, 0x104(r3)
-    LDc75c:
-    lwz r0, 0x104(r3)
-    cmpw r0, r4
-    ble LDc76c
-    stw r4, 0x104(r3)
-    LDc76c:
-    lwz r5, 0x104(r3)
-    lwz r0, 0xb0(r3)
-    lwz r4, 0x64(r3)
-    mullw r5, r5, r0
-    subi r0, r4, 0x20
-    divw r0, r5, r0
-    stw r0, 0x108(r3)
-    LDc788:
-    lwz r4, 0x108(r3)
-    lwz r5, 0x110(r3)
-    lwz r0, 0x10c(r3)
-    subf r4, r4, r5
-    cmpw r4, r0
-    blt LDc7a8
-    subi r0, r5, 0x1
-    stw r0, 0x110(r3)
-    LDc7a8:
-    lwz r0, 0x108(r3)
-    lwz r4, 0x110(r3)
-    subf. r0, r0, r4
-    bgelr
-    addi r0, r4, 0x1
-    stw r0, 0x110(r3)
-    blr
+void fn_800DC5AC(void *arg0, int arg1, int arg2) {
+    int dx = arg1 - *(int *)((char *)arg0 + 0x48);
+    int dy = arg2 - *(int *)((char *)arg0 + 0x4c);
+    unsigned char flag;
+    int max;
+    if (*(unsigned char *)((char *)arg0 + 0x114) != 0) {
+        flag = 0;
+        if (dx >= *(int *)((char *)arg0 + 0xd4) && dx <= *(int *)((char *)arg0 + 0xdc)
+            && dy >= *(int *)((char *)arg0 + 0xd8) && dy <= *(int *)((char *)arg0 + 0xe0))
+            flag = 1;
+        if (flag) {
+            *(int *)((char *)arg0 + 0x108) -= 1;
+            if (*(int *)((char *)arg0 + 0x108) < 0)
+                *(int *)((char *)arg0 + 0x108) = 0;
+            *(int *)((char *)arg0 + 0x104) = (*(int *)((char *)arg0 + 0x64) - 32) * *(int *)((char *)arg0 + 0x108) / *(int *)((char *)arg0 + 0xb0);
+            goto tail;
+        }
+    }
+    if (*(unsigned char *)((char *)arg0 + 0x115) != 0) {
+        flag = 0;
+        if (dx >= *(int *)((char *)arg0 + 0xe4) && dx <= *(int *)((char *)arg0 + 0xec)
+            && dy >= *(int *)((char *)arg0 + 0xe8) && dy <= *(int *)((char *)arg0 + 0xf0))
+            flag = 1;
+        if (flag) {
+            *(int *)((char *)arg0 + 0x108) += 1;
+            if (*(int *)((char *)arg0 + 0x108) > *(int *)((char *)arg0 + 0xb0) - *(int *)((char *)arg0 + 0x10c))
+                *(int *)((char *)arg0 + 0x108) = *(int *)((char *)arg0 + 0xb0) - *(int *)((char *)arg0 + 0x10c);
+            *(int *)((char *)arg0 + 0x104) = (*(int *)((char *)arg0 + 0x64) - 32) * *(int *)((char *)arg0 + 0x108) / *(int *)((char *)arg0 + 0xb0);
+            goto tail;
+        }
+    }
+    flag = 0;
+    if (dx >= *(int *)((char *)arg0 + 0xf4) && dx <= *(int *)((char *)arg0 + 0xfc)
+        && dy >= *(int *)((char *)arg0 + 0xf8) && dy <= *(int *)((char *)arg0 + 0x100))
+        flag = 1;
+    if (flag) {
+        *(int *)((char *)arg0 + 0x104) = *(int *)((char *)arg0 + 0x80) + (arg2 - *(int *)((char *)arg0 + 0x78));
+        max = *(int *)((char *)arg0 + 0x64) - (*(int *)((char *)arg0 + 0x100) - *(int *)((char *)arg0 + 0xf8)) - 32;
+        if (*(int *)((char *)arg0 + 0x104) < 0)
+            *(int *)((char *)arg0 + 0x104) = 0;
+        if (*(int *)((char *)arg0 + 0x104) > max)
+            *(int *)((char *)arg0 + 0x104) = max;
+        *(int *)((char *)arg0 + 0x108) = *(int *)((char *)arg0 + 0x104) * *(int *)((char *)arg0 + 0xb0) / (*(int *)((char *)arg0 + 0x64) - 32);
+    }
+tail:
+    if (*(int *)((char *)arg0 + 0x110) - *(int *)((char *)arg0 + 0x108) >= *(int *)((char *)arg0 + 0x10c))
+        *(int *)((char *)arg0 + 0x110) -= 1;
+    if (*(int *)((char *)arg0 + 0x110) - *(int *)((char *)arg0 + 0x108) < 0)
+        *(int *)((char *)arg0 + 0x110) += 1;
 }
+
 
 asm void fn_800DC7C4(...) {
     nofralloc

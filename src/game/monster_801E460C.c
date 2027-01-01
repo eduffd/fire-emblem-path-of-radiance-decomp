@@ -73,7 +73,7 @@ extern void fn_801E87EC(...);
 extern void fn_801E8920(...);
 extern int fn_801E8B38(void *arg0, void *arg1, int arg2);
 extern void fn_801E8D34(...);
-extern void fn_801E91E8(...);
+extern int fn_801E91E8(void *arg0, void *arg1);
 extern void fn_801E9410(...);
 extern void fn_801E9E30(...);
 extern void fn_801EA018(...);
@@ -5303,168 +5303,82 @@ L801E91CC:
     blr
 }
 
-asm void fn_801E91E8(...) {
-    nofralloc
-    lha r6, 0x36(r3)
-    li r8, 0x0
-    slwi r0, r6, 27
-    srwi r5, r6, 31
-    subf r0, r5, r0
-    srawi r6, r6, 5
-    rotlwi r0, r0, 5
-    addze r6, r6
-    extsb r6, r6
-    add. r0, r0, r5
-    addi r0, r6, 0x8
-    beq L801E921C
-    addi r0, r6, 0x9
-L801E921C:
-    lbz r7, 0x0(r4)
-    extsb r5, r0
-    extsb r0, r7
-    cmpw r0, r6
-    bgt L801E9308
-    extsb. r0, r7
-    lwz r5, 0x58(r3)
-    li r0, 0x0
-    blt L801E9264
-    b L801E924C
-L801E9244:
-    lwz r5, 0x4(r5)
-    subi r7, r7, 0x1
-L801E924C:
-    extsb. r6, r7
-    bgt L801E9244
-    b L801E926C
-    b L801E9264
-L801E925C:
-    lwz r5, 0x0(r5)
-    addi r7, r7, 0x1
-L801E9264:
-    extsb. r6, r7
-    blt L801E925C
-L801E926C:
-    lbz r8, 0x0(r4)
-    extsb. r6, r8
-    blt L801E9290
-    lha r6, 0x38(r3)
-    srawi r6, r6, 5
-    addze r6, r6
-    subf r6, r6, r8
-    extsb. r6, r6
-    blt L801E92B0
-L801E9290:
-    extsb. r6, r8
-    ble L801E92DC
-    lha r6, 0x38(r3)
-    srawi r6, r6, 5
-    addze r6, r6
-    subf r6, r6, r8
-    extsb. r6, r6
-    bne L801E92DC
-L801E92B0:
-    lha r7, 0x36(r3)
-    li r0, 0x1
-    srawi r6, r7, 5
-    addze r6, r6
-    extsb r6, r6
-    subf r6, r8, r6
-    addi r6, r6, 0x1
-    extsb r6, r6
-    slwi r6, r6, 5
-    subf r6, r6, r7
-    sth r6, 0x38(r3)
-L801E92DC:
-    lwz r6, 0x8(r5)
-    lbz r6, 0x0(r6)
-    extsb. r6, r6
-    bge L801E9300
-    lbz r6, 0x0(r4)
-    lwz r5, 0x0(r5)
-    subi r6, r6, 0x1
-    stb r6, 0x0(r4)
-    b L801E926C
-L801E9300:
-    mr r8, r0
-    b L801E9408
-L801E9308:
-    cmpw r5, r0
-    bgt L801E9408
-    extsb. r0, r7
-    lwz r5, 0x58(r3)
-    li r8, 0x0
-    blt L801E9344
-    b L801E932C
-L801E9324:
-    lwz r5, 0x4(r5)
-    subi r7, r7, 0x1
-L801E932C:
-    extsb. r0, r7
-    bgt L801E9324
-    b L801E934C
-    b L801E9344
-L801E933C:
-    lwz r5, 0x0(r5)
-    addi r7, r7, 0x1
-L801E9344:
-    extsb. r0, r7
-    blt L801E933C
-L801E934C:
-    lbz r9, 0x0(r4)
-    lwz r6, 0x50(r3)
-    extsb r9, r9
-    subi r6, r6, 0x1
-    cmplw r9, r6
-    bgt L801E9380
-    lha r0, 0x38(r3)
-    srawi r0, r0, 5
-    addze r0, r0
-    subf r0, r0, r9
-    extsb r0, r0
-    cmpwi r0, 0x8
-    bgt L801E93A4
-L801E9380:
-    cmplw r9, r6
-    bge L801E93E4
-    lha r0, 0x38(r3)
-    srawi r0, r0, 5
-    addze r0, r0
-    subf r0, r0, r9
-    extsb r0, r0
-    cmpwi r0, 0x8
-    bne L801E93E4
-L801E93A4:
-    lha r7, 0x36(r3)
-    cmplw r9, r6
-    srawi r0, r7, 5
-    addze r0, r0
-    extsb r6, r0
-    addi r0, r6, 0x8
-    subf r0, r0, r9
-    extsb r6, r0
-    bge L801E93D0
-    addi r0, r6, 0x1
-    extsb r6, r0
-L801E93D0:
-    extsb r0, r6
-    li r8, 0x1
-    slwi r0, r0, 5
-    add r0, r0, r7
-    sth r0, 0x38(r3)
-L801E93E4:
-    lwz r6, 0x8(r5)
-    lbz r0, 0x0(r6)
-    extsb. r0, r0
-    bge L801E9408
-    lbz r6, 0x0(r4)
-    lwz r5, 0x4(r5)
-    addi r0, r6, 0x1
-    stb r0, 0x0(r4)
-    b L801E934C
-L801E9408:
-    mr r3, r8
-    blr
+int fn_801E91E8(void *arg0, void *arg1) {
+    signed char i;
+    int result = 0;
+    signed char *bp = (signed char *)arg1;
+    short v = *(short *)((char *)arg0 + 0x36);
+    signed char q = (signed char)(v / 32);
+    signed char lim = (signed char)((v % 32 != 0) ? (q + 9) : (q + 8));
+    void *node;
+    signed char b1;
+    signed char t;
+
+    i = *bp;
+    if (i <= q) {
+        int ret = 0;
+        node = *(void **)((char *)arg0 + 0x58);
+        if (i >= 0) {
+            while (i > 0) {
+                node = *(void **)((char *)node + 4);
+                i--;
+            }
+        } else {
+            while (i < 0) {
+                node = *(void **)node;
+                i++;
+            }
+        }
+        for (;;) {
+            b1 = *bp;
+            if ((b1 >= 0 && (signed char)(b1 - *(short *)((char *)arg0 + 0x38) / 32) < 0)
+                || (b1 > 0 && (signed char)(b1 - *(short *)((char *)arg0 + 0x38) / 32) == 0)) {
+                v = *(short *)((char *)arg0 + 0x36);
+                *(short *)((char *)arg0 + 0x38) = (short)(v - (((signed char)((signed char)(v / 32) - b1 + 1)) << 5));
+                ret = 1;
+            }
+            if (*(signed char *)(*(void **)((char *)node + 8)) >= 0)
+                break;
+            node = *(void **)node;
+            (*bp)--;
+        }
+        result = ret;
+    } else if (lim <= i) {
+        int ret = 0;
+        int b2;
+        node = *(void **)((char *)arg0 + 0x58);
+        if (i >= 0) {
+            while (i > 0) {
+                node = *(void **)((char *)node + 4);
+                i--;
+            }
+        } else {
+            while (i < 0) {
+                node = *(void **)node;
+                i++;
+            }
+        }
+        for (;;) {
+            b2 = *bp;
+            if ((b2 <= *(unsigned int *)((char *)arg0 + 0x50) - 1 && (signed char)(b2 - *(short *)((char *)arg0 + 0x38) / 32) > 8)
+                || (b2 < *(unsigned int *)((char *)arg0 + 0x50) - 1 && (signed char)(b2 - *(short *)((char *)arg0 + 0x38) / 32) == 8)) {
+                v = *(short *)((char *)arg0 + 0x36);
+                t = (signed char)(b2 - ((signed char)(v / 32) + 8));
+                if (b2 < *(unsigned int *)((char *)arg0 + 0x50) - 1)
+                    t++;
+                *(short *)((char *)arg0 + 0x38) = (short)(((short)t << 5) + v);
+                ret = 1;
+            }
+            if (*(signed char *)(*(void **)((char *)node + 8)) >= 0)
+                break;
+            node = *(void **)((char *)node + 4);
+            (*bp)++;
+        }
+        result = ret;
+    }
+    return result;
 }
+
 
 asm void fn_801E9410(...) {
     nofralloc

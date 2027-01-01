@@ -1613,21 +1613,8 @@ void fn_80164940(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int
     fn_8008AB7C((short)arg1 + ((short)arg3 >> 1), (short)arg2 + ((short)arg4 >> 1), (short)arg3, 0x18, 0x19, 0x4c, arg5);
 }
 
-asm void fn_80164994(...) {
-    nofralloc
-    stwu r1, -0x10(r1)
-    mflr r0
-    mr r3, r7
-    stw r0, 0x14(r1)
-    mr r0, r5
-    extsh r5, r4
-    mr r4, r8
-    extsh r6, r0
-    bl fn_8008D510
-    lwz r0, 0x14(r1)
-    mtlr r0
-    addi r1, r1, 0x10
-    blr
+void fn_80164994(void* arg0, int arg1, int arg2, int arg3, void* arg4, int arg5, int arg6, int arg7) {
+    ((void (*)(void*, int, short, short))fn_8008D510)(arg4, arg5, (short)arg1, (short)arg2);
 }
 
 typedef unsigned char (*TCallback)(void*, void*);

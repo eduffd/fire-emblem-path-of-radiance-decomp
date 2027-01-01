@@ -5,28 +5,28 @@ extern void ProcJumpToLabel(...);
 extern void ProcClearCallback(...);
 extern void FindNamedData(...);
 extern void fn_80015680(...);
-extern void fn_80016BDC(...);
+extern void* fn_80016BDC(void* arg0);
 extern void fn_80019DBC(...);
 extern void fn_8001B894(...);
 extern void fn_8001B940(...);
 extern void fn_8001FC24(...);
 extern void fn_8001FC40(...);
-extern void fn_8003816C(...);
-extern void fn_8003D5FC(...);
-extern void fn_8003D60C(...);
-extern void fn_8003D68C(...);
-extern void fn_8003EAE8(...);
+extern void fn_8003816C(void*, unsigned char, unsigned char);
+extern void fn_8003D5FC(void*, unsigned char);
+extern void fn_8003D60C(void*, int);
+extern void fn_8003D68C(void*, int);
+extern void fn_8003EAE8(void*, void*);
 extern void GetBMap(...);
 extern void fn_80040B1C(...);
 extern void fn_8004434C(...);
 extern void fn_8004EB14(...);
 extern void fn_8004F5EC(...);
-extern void fn_80050BCC(...);
-extern void fn_80050C90(...);
+extern void fn_80050BCC(void*, int);
+extern void fn_80050C90(void*);
 extern void fn_800AAC64(...);
 extern void fn_800C45B8(...);
 extern void fn_80107468(...);
-extern void fn_8010764C(...);
+int fn_8010764C(void* arg0);
 extern void fn_80107874(...);
 extern void fn_80107B54(...);
 extern void fn_80107D64(...);
@@ -40,6 +40,24 @@ extern unsigned char lbl_802CA264[];
 extern unsigned char MapGrid[];
 extern unsigned char BMapState[];
 extern double lbl_8036A108;
+
+typedef struct {
+    void* f0;
+    int f4;
+    unsigned char f8;
+    unsigned char f9;
+    unsigned char fA;
+    unsigned char fB;
+    unsigned char fC;
+    unsigned char fD;
+    unsigned char fE;
+    unsigned char fF;
+    int a[8];
+    unsigned char b[8];
+    int w[4];
+    int c[5];
+    unsigned char d[12];
+} Buf;
 
 asm void fn_80106728(...) {
     nofralloc
@@ -1144,160 +1162,75 @@ asm void fn_80107468(...) {
     blr
 }
 
-asm void fn_8010764C(...) {
-    nofralloc
-    stwu r1, -0x80(r1)
-    mflr r0
-    stw r0, 0x84(r1)
-    li r0, 0x0
-    addi r4, r1, 0x8
-    stw r31, 0x7c(r1)
-    stw r30, 0x78(r1)
-    mr r30, r3
-    stw r29, 0x74(r1)
-    stw r0, 0x18(r1)
-    stb r0, 0x38(r1)
-    stw r0, 0x50(r1)
-    stw r0, 0x1c(r1)
-    stb r0, 0x39(r1)
-    stw r0, 0x54(r1)
-    stw r0, 0x20(r1)
-    stb r0, 0x3a(r1)
-    stw r0, 0x58(r1)
-    stw r0, 0x24(r1)
-    stb r0, 0x3b(r1)
-    stw r0, 0x5c(r1)
-    stw r0, 0x28(r1)
-    stb r0, 0x3c(r1)
-    stw r0, 0x60(r1)
-    stw r0, 0x2c(r1)
-    stb r0, 0x3d(r1)
-    stw r0, 0x64(r1)
-    stw r0, 0x30(r1)
-    stb r0, 0x3e(r1)
-    stw r0, 0x68(r1)
-    stw r0, 0x34(r1)
-    stb r0, 0x3f(r1)
-    stw r0, 0x6c(r1)
-    lwz r31, 0x0(r3)
-    lbz r5, 0x10d(r3)
-    bl fn_80107B54
-    lwz r3, 0x8(r1)
-    bl fn_80016BDC
-    mr. r29, r3
-    bne L07760
-    lbz r0, 0x10c(r30)
-    rlwinm. r0, r0, 0, 30, 30
-    bne L07704
-    lbz r0, 0x10(r1)
-    rlwinm. r0, r0, 0, 28, 28
-    beq L07758
-    L07704:
-    lbz r4, 0x11(r1)
-    lis r3, lbl_802CA264@ha
-    addi r3, r3, lbl_802CA264@l
-    cmpwi r4, 0x4
-    lwz r29, 0x30(r3)
-    beq L0773c
-    bge L0772c
-    cmpwi r4, 0x0
-    bge L07734
-    b L0773c
-    L0772c:
-    cmpwi r4, 0x6
-    bge L0773c
-    L07734:
-    mr r3, r29
-    bl fn_8003D60C
-    L0773c:
-    mr r3, r29
-    addi r4, r1, 0x8
-    bl fn_8003EAE8
-    mr r3, r29
-    li r4, 0x5
-    bl fn_8003D60C
-    b L07760
-    L07758:
-    li r29, 0x0
-    b L07798
-    L07760:
-    lwz r3, 0x190(r29)
-    lbz r0, 0x8(r3)
-    cmplwi r0, 0x6
-    bne L07778
-    li r29, 0x0
-    b L07798
-    L07778:
-    cmplwi r0, 0x7
-    bne L07798
-    mr r3, r29
-    li r4, 0x5
-    bl fn_8003D60C
-    lbz r4, 0x6f(r1)
-    mr r3, r29
-    bl fn_8003D5FC
-    L07798:
-    lis r3, lbl_802738F8@ha
-    addi r3, r3, lbl_802738F8@l
-    addi r3, r3, 0x50
-    bl fn_80016BDC
-    cmplwi r3, 0x0
-    beq L077c8
-    cmplw r29, r3
-    bne L077c8
-    mr r3, r29
-    li r4, 0x0
-    bl fn_8003D68C
-    b L07824
-    L077c8:
-    lis r4, lbl_802CA264@ha
-    addi r4, r4, lbl_802CA264@l
-    lwz r5, 0x3c(r4)
-    b L07808
-    L077d8:
-    cmplw r3, r5
-    lwz r4, 0x184(r5)
-    beq L07804
-    lwz r0, 0x1a0(r5)
-    rlwinm. r0, r0, 0, 10, 10
-    bne L07804
-    mr r29, r5
-    mr r3, r5
-    li r4, 0x0
-    bl fn_8003D60C
-    b L07824
-    L07804:
-    mr r5, r4
-    L07808:
-    cmplwi r5, 0x0
-    bne L077d8
-    li r0, 0x0
-    li r3, 0x0
-    stw r0, 0x4(r30)
-    stb r0, 0x3c(r31)
-    b L07858
-    L07824:
-    lbz r4, 0x13(r1)
-    mr r3, r29
-    lbz r5, 0x14(r1)
-    bl fn_8003816C
-    mr r3, r29
-    bl fn_80050C90
-    mr r3, r29
-    li r4, 0x0
-    bl fn_80050BCC
-    stw r29, 0x4(r30)
-    li r3, 0x1
-    lbz r0, 0x198(r29)
-    stb r0, 0x3c(r31)
-    L07858:
-    lwz r0, 0x84(r1)
-    lwz r31, 0x7c(r1)
-    lwz r30, 0x78(r1)
-    lwz r29, 0x74(r1)
-    mtlr r0
-    addi r1, r1, 0x80
-    blr
+int fn_8010764C(void* arg0) {
+    Buf buf;
+    int i;
+    void* r29;
+    void* r31;
+    void* result;
+    void* next;
+    void* cur;
+    unsigned char kind;
+    for (i = 0; i < 8; i++) {
+        buf.a[i] = 0;
+        buf.b[i] = 0;
+        buf.c[i] = 0;
+    }
+    r31 = *(void**)arg0;
+    ((void (*)(void*, void*, unsigned char))fn_80107B54)(arg0, &buf, *(unsigned char*)((char*)arg0 + 0x10d));
+    r29 = fn_80016BDC(buf.f0);
+    if (r29 == 0) {
+        if ((*(unsigned char*)((char*)arg0 + 0x10c) & 2) || (buf.f8 & 8)) {
+            r29 = *(void**)((char*)lbl_802CA264 + 0x30);
+            switch (buf.f9) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 5:
+                fn_8003D60C(r29, buf.f9);
+                break;
+            }
+            fn_8003EAE8(r29, &buf);
+            fn_8003D60C(r29, 5);
+        } else {
+            r29 = 0;
+            goto L07798;
+        }
+    }
+    kind = *(unsigned char*)((char*)*(void**)((char*)r29 + 0x190) + 8);
+    if (kind == 6) {
+        r29 = 0;
+    } else if (kind == 7) {
+        fn_8003D60C(r29, 5);
+        fn_8003D5FC(r29, buf.d[11]);
+    }
+L07798:
+    result = fn_80016BDC(lbl_802738F8 + 0x50);
+    if (result != 0 && r29 == result) {
+        fn_8003D68C(r29, 0);
+        goto L07824;
+    }
+    cur = *(void**)((char*)lbl_802CA264 + 0x3c);
+    while (cur != 0) {
+        next = *(void**)((char*)cur + 0x184);
+        if (result != cur && (*(unsigned int*)((char*)cur + 0x1a0) & 0x200000) == 0) {
+            r29 = cur;
+            fn_8003D60C(cur, 0);
+            goto L07824;
+        }
+        cur = next;
+    }
+    *(void**)((char*)arg0 + 4) = 0;
+    *(unsigned char*)((char*)r31 + 0x3c) = 0;
+    return 0;
+L07824:
+    fn_8003816C(r29, buf.fB, buf.fC);
+    fn_80050C90(r29);
+    fn_80050BCC(r29, 0);
+    *(void**)((char*)arg0 + 4) = r29;
+    *(unsigned char*)((char*)r31 + 0x3c) = *(unsigned char*)((char*)r29 + 0x198);
+    return 1;
 }
 
 asm void fn_80107874(...) {
