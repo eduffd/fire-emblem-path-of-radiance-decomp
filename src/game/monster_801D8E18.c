@@ -3604,170 +3604,91 @@ asm void fn_801DC1C8(...) {
     blr
 }
 
-asm void fn_801DC1F0(...) {
-    nofralloc
-    stwu r1, -0x20(r1)
-    mflr r0
-    stw r0, 0x24(r1)
-    stw r31, 0x1c(r1)
-    stw r30, 0x18(r1)
-    stw r29, 0x14(r1)
-    stw r28, 0x10(r1)
-    mr r28, r3
-    lwz r3, lbl_80367240(r0)
-    lbz r0, 0x3c(r28)
-    lwz r4, 0x4(r3)
-    lwz r3, 0x8(r3)
-    cmplwi r0, 0x1
-    lwz r30, 0x30(r28)
-    xor r0, r3, r4
-    and r31, r4, r0
-    bne LC410
-    lha r3, 0x330(r30)
-    rlwinm. r0, r31, 0, 23, 23
-    li r0, 0x28
-    extrwi r3, r3, 1, 29
-    subi r4, r3, 0x1
-    subfic r3, r3, 0x1
-    nor r3, r4, r3
-    srawi r3, r3, 31
-    and r29, r0, r3
-    beq LC294
-    lbz r0, 0x14(r30)
-    extsb. r0, r0
-    bne LC278
-    lwz r3, 0x38(r28)
-    li r4, 0x64
-    bl StartSoundEffect
-    b LC28C
-    LC278:
-    lis r3, lbl_8027E258@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027E258@l
-    addi r3, r3, 0x2e4
-    bl StartSoundEffect
-    LC28C:
-    mr r3, r28
-    bl ProcClearCallback
-    LC294:
-    rlwinm. r0, r31, 0, 22, 22
-    beq LC2C0
-    lis r3, lbl_8027E258@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027E258@l
-    addi r3, r3, 0x2e4
-    bl StartSoundEffect
-    li r0, 0x1
-    mr r3, r28
-    stb r0, 0x14(r30)
-    bl ProcClearCallback
-    LC2C0:
-    lis r3, 0x100
-    addi r0, r3, 0x1
-    and. r0, r31, r0
-    beq LC364
-    lbz r0, 0x14(r30)
-    cmpwi r0, 0x1
-    bne LC2F0
-    lis r3, lbl_8027E258@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027E258@l
-    addi r3, r3, 0x328
-    bl StartSoundEffect
-    LC2F0:
-    li r6, 0x0
-    li r3, 0xc8
-    stb r6, 0x14(r30)
-    li r0, 0x4
-    lwz r4, 0x40(r28)
-    lha r5, 0x340(r30)
-    mulli r4, r4, 0x14
-    lha r8, 0x33e(r30)
-    add r5, r5, r29
-    addi r7, r4, 0x51a
-    add r7, r30, r7
-    lha r4, 0x0(r7)
-    lha r10, 0xa(r7)
-    lha r9, 0x8(r7)
-    ori r4, r4, 0x1
-    sth r4, 0x0(r7)
-    lha r4, 0x0(r7)
-    rlwinm r4, r4, 0, 31, 29
-    sth r4, 0x0(r7)
-    lha r4, 0x0(r7)
-    rlwinm r4, r4, 0, 30, 28
-    sth r4, 0x0(r7)
-    sth r3, 0x2(r7)
-    sth r9, 0xc(r7)
-    sth r10, 0xe(r7)
-    sth r8, 0x10(r7)
-    sth r5, 0x12(r7)
-    sth r6, 0x4(r7)
-    sth r0, 0x6(r7)
-    LC364:
-    lis r3, 0x200
-    addi r0, r3, 0x2
-    and. r0, r31, r0
-    beq LC434
-    lbz r0, 0x14(r30)
-    extsb. r0, r0
-    bne LC394
-    lis r3, lbl_8027E258@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027E258@l
-    addi r3, r3, 0x328
-    bl StartSoundEffect
-    LC394:
-    li r0, 0x1
-    li r4, 0xc8
-    stb r0, 0x14(r30)
-    li r3, 0x0
-    li r0, 0x4
-    lwz r5, 0x40(r28)
-    lha r6, 0x344(r30)
-    mulli r5, r5, 0x14
-    lha r8, 0x342(r30)
-    add r6, r6, r29
-    addi r7, r5, 0x51a
-    add r7, r30, r7
-    lha r5, 0x0(r7)
-    lha r10, 0xa(r7)
-    lha r9, 0x8(r7)
-    ori r5, r5, 0x1
-    sth r5, 0x0(r7)
-    lha r5, 0x0(r7)
-    rlwinm r5, r5, 0, 31, 29
-    sth r5, 0x0(r7)
-    lha r5, 0x0(r7)
-    rlwinm r5, r5, 0, 30, 28
-    sth r5, 0x0(r7)
-    sth r4, 0x2(r7)
-    sth r9, 0xc(r7)
-    sth r10, 0xe(r7)
-    sth r8, 0x10(r7)
-    sth r6, 0x12(r7)
-    sth r3, 0x4(r7)
-    sth r0, 0x6(r7)
-    b LC434
-    LC410:
-    rlwinm. r0, r31, 0, 23, 23
-    beq LC434
-    lis r3, lbl_8027E258@ha
-    li r4, 0x64
-    addi r3, r3, lbl_8027E258@l
-    addi r3, r3, 0x2d4
-    bl StartSoundEffect
-    mr r3, r28
-    bl ProcClearCallback
-    LC434:
-    lwz r0, 0x24(r1)
-    lwz r31, 0x1c(r1)
-    lwz r30, 0x18(r1)
-    lwz r29, 0x14(r1)
-    lwz r28, 0x10(r1)
-    mtlr r0
-    addi r1, r1, 0x20
-    blr
+void fn_801DC1F0(void *self) {
+    void *g = (void *)lbl_80367240;
+    unsigned char c = *(unsigned char *)((char *)self + 0x3c);
+    int f4 = *(int *)((char *)g + 4);
+    int f8 = *(int *)((char *)g + 8);
+    int m = f4 & (f8 ^ f4);
+    void *state = *(void **)((char *)self + 0x30);
+    unsigned int off;
+    if (c == 1) {
+        short v330 = *(short *)((char *)state + 0x330);
+        int b = (v330 & 4) >> 2;
+        off = (b == 1) ? 0x28 : 0;
+        if (m & 0x100) {
+            if (*(signed char *)((char *)state + 0x14) == 0)
+                ((void (*)(void *, int))StartSoundEffect)(*(void **)((char *)self + 0x38), 0x64);
+            else
+                ((void (*)(void *, int))StartSoundEffect)((char *)lbl_8027E258 + 0x2e4, 0x64);
+            ((void (*)(void *))ProcClearCallback)(self);
+        }
+        if (m & 0x200) {
+            ((void (*)(void *, int))StartSoundEffect)((char *)lbl_8027E258 + 0x2e4, 0x64);
+            *(unsigned char *)((char *)state + 0x14) = 1;
+            ((void (*)(void *))ProcClearCallback)(self);
+        }
+        if (m & 0x01000001) {
+            int v = *(unsigned char *)((char *)state + 0x14);
+            short s340;
+            short *entry;
+            short s33e;
+            short v8;
+            short va;
+            short sum;
+            if (v == 1)
+                ((void (*)(void *, int))StartSoundEffect)((char *)lbl_8027E258 + 0x328, 0x64);
+            *(unsigned char *)((char *)state + 0x14) = 0;
+            s340 = *(short *)((char *)state + 0x340);
+            s33e = *(short *)((char *)state + 0x33e);
+            sum = s340 + off;
+            entry = (short *)((char *)state + 0x51a + (*(int *)((char *)self + 0x40)) * 0x14);
+            va = *(short *)((char *)entry + 0xa);
+            v8 = *(short *)((char *)entry + 8);
+            *entry |= 1;
+            *entry &= ~2;
+            *entry &= ~4;
+            *(short *)((char *)entry + 2) = 0xc8;
+            *(short *)((char *)entry + 0xc) = v8;
+            *(short *)((char *)entry + 0xe) = va;
+            *(short *)((char *)entry + 0x10) = s33e;
+            *(short *)((char *)entry + 0x12) = sum;
+            *(short *)((char *)entry + 4) = 0;
+            *(short *)((char *)entry + 6) = 4;
+        }
+        if (m & 0x02000002) {
+            short s344;
+            short *entry;
+            short s342;
+            short v8;
+            short va;
+            short sum;
+            if (*(signed char *)((char *)state + 0x14) == 0)
+                ((void (*)(void *, int))StartSoundEffect)((char *)lbl_8027E258 + 0x328, 0x64);
+            *(unsigned char *)((char *)state + 0x14) = 1;
+            s344 = *(short *)((char *)state + 0x344);
+            s342 = *(short *)((char *)state + 0x342);
+            sum = s344 + off;
+            entry = (short *)((char *)state + 0x51a + (*(int *)((char *)self + 0x40)) * 0x14);
+            va = *(short *)((char *)entry + 0xa);
+            v8 = *(short *)((char *)entry + 8);
+            *entry |= 1;
+            *entry &= ~2;
+            *entry &= ~4;
+            *(short *)((char *)entry + 2) = 0xc8;
+            *(short *)((char *)entry + 0xc) = v8;
+            *(short *)((char *)entry + 0xe) = va;
+            *(short *)((char *)entry + 0x10) = s342;
+            *(short *)((char *)entry + 0x12) = sum;
+            *(short *)((char *)entry + 4) = 0;
+            *(short *)((char *)entry + 6) = 4;
+        }
+    } else {
+        if (m & 0x100) {
+            ((void (*)(void *, int))StartSoundEffect)((char *)lbl_8027E258 + 0x2d4, 0x64);
+            ((void (*)(void *))ProcClearCallback)(self);
+        }
+    }
 }
 
 asm void fn_801DC454(...) {

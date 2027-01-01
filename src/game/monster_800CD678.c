@@ -46,6 +46,32 @@ extern unsigned char lbl_8028DA48[];
 extern int lbl_80367884;
 extern char lbl_8036788C;
 extern float lbl_80369DC8;
+typedef struct {
+    int f00;
+    int f04;
+    int f08;
+    int f0c;
+    int f10;
+    unsigned char f14;
+    int f18;
+    int f1c;
+    int f20;
+    int f24;
+    int f28;
+    int f2c;
+    int f30;
+    int f34;
+    int f38;
+    int f3c;
+    int f40;
+    int f44;
+    int f48;
+    int f4c;
+    int f50;
+    int f54;
+} State;
+typedef void (*Fn2)(void *, void *);
+typedef void (*Fn4)(void *, void *, int, void *);
 
 asm void fn_800CD678(...) {
     nofralloc
@@ -1506,341 +1532,168 @@ asm void fn_800CE690(...) {
     blr
 }
 
-asm void fn_800CEB6C(...) {
-    nofralloc
-    lwz r5, 0x204(r3)
-    cmpwi r5, 0x0
-    beq LCeba0
-    subi r0, r5, 0x1
-    lwz r5, 0x208(r3)
-    mulli r0, r0, 0x58
-    add r5, r5, r0
-    lwz r7, 0x0(r5)
-    lwz r8, 0x4(r5)
-    lwz r9, 0x8(r5)
-    lwz r10, 0xc(r5)
-    lwz r11, 0x10(r5)
-    lbz r12, 0x14(r5)
-    LCeba0:
-    lwz r6, 0x1fc(r3)
-    lha r0, 0x0(r6)
-    slwi r5, r0, 2
-    addi r0, r5, 0x4
-    lbzx r0, r6, r0
-    cmpwi r0, 0x22
-    beq LCec7c
-    bge LCebd0
-    cmpwi r0, 0x20
-    beq LCebdc
-    bge LCec2c
-    b LCed20
-    LCebd0:
-    cmpwi r0, 0x24
-    beq LCecd0
-    b LCed20
-    LCebdc:
-    lwz r0, 0x84(r3)
-    li r5, 0x0
-    stw r0, 0x0(r4)
-    lwz r0, 0x88(r3)
-    stw r0, 0x4(r4)
-    lwz r0, 0xa8(r3)
-    stw r0, 0x8(r4)
-    lwz r0, 0xa4(r3)
-    stw r0, 0xc(r4)
-    stw r5, 0x10(r4)
-    lwz r0, 0x274(r3)
-    cmpwi r0, 0x0
-    bne LCec18
-    stb r5, 0x14(r4)
-    b LCec20
-    LCec18:
-    li r0, 0x1
-    stb r0, 0x14(r4)
-    LCec20:
-    li r0, 0x0
-    stw r0, 0x18(r4)
-    b LCed20
-    LCec2c:
-    lwz r0, 0x88(r3)
-    li r5, 0x1
-    stw r0, 0x0(r4)
-    lwz r0, 0x84(r3)
-    stw r0, 0x4(r4)
-    lwz r0, 0xa4(r3)
-    stw r0, 0x8(r4)
-    lwz r0, 0xa8(r3)
-    stw r0, 0xc(r4)
-    stw r5, 0x10(r4)
-    lwz r0, 0x274(r3)
-    cmpwi r0, 0x0
-    bne LCec68
-    stb r5, 0x14(r4)
-    b LCec70
-    LCec68:
-    li r0, 0x0
-    stb r0, 0x14(r4)
-    LCec70:
-    li r0, 0x0
-    stw r0, 0x18(r4)
-    b LCed20
-    LCec7c:
-    lwz r5, 0x8c(r3)
-    li r0, 0x2
-    stw r5, 0x0(r4)
-    lwz r5, 0x88(r3)
-    stw r5, 0x4(r4)
-    lwz r5, 0xa8(r3)
-    stw r5, 0x8(r4)
-    lwz r5, 0xa4(r3)
-    stw r5, 0xc(r4)
-    stw r0, 0x10(r4)
-    lwz r0, 0x274(r3)
-    cmpwi r0, 0x0
-    bne LCecbc
-    li r0, 0x0
-    stb r0, 0x14(r4)
-    b LCecc4
-    LCecbc:
-    li r0, 0x1
-    stb r0, 0x14(r4)
-    LCecc4:
-    li r0, 0x0
-    stw r0, 0x18(r4)
-    b LCed20
-    LCecd0:
-    stw r8, 0x0(r4)
-    cmpwi r11, 0x0
-    stw r7, 0x4(r4)
-    stw r10, 0x8(r4)
-    stw r9, 0xc(r4)
-    beq LCecf4
-    li r0, 0x0
-    stw r0, 0x10(r4)
-    b LCecfc
-    LCecf4:
-    li r0, 0x1
-    stw r0, 0x10(r4)
-    LCecfc:
-    cmplwi r12, 0x0
-    beq LCed10
-    li r0, 0x0
-    stb r0, 0x14(r4)
-    b LCed18
-    LCed10:
-    li r0, 0x1
-    stb r0, 0x14(r4)
-    LCed18:
-    li r0, 0xb
-    stw r0, 0x18(r4)
-    LCed20:
-    lwz r5, 0x1fc(r3)
-    lha r4, 0x0(r5)
-    addi r0, r4, 0x1
-    sth r0, 0x0(r5)
-    lwz r6, 0x1fc(r3)
-    lha r5, 0x0(r6)
-    slwi r4, r5, 2
-    addi r0, r4, 0x4
-    lbzx r0, r6, r0
-    cmplwi r0, 0x23
-    bne LCed54
-    addi r0, r5, 0x1
-    sth r0, 0x0(r6)
-    LCed54:
-    lwz r5, 0x1fc(r3)
-    lha r4, 0x0(r5)
-    slwi r3, r4, 2
-    addi r0, r3, 0x4
-    lbzx r0, r5, r0
-    cmplwi r0, 0x53
-    bne LCed80
-    addi r0, r4, 0x1
-    li r3, 0x1
-    sth r0, 0x0(r5)
-    blr
-    LCed80:
-    li r3, 0x0
-    blr
+unsigned char fn_800CEB6C(void *arg0, void *arg1) {
+    char *p;
+    unsigned char op;
+    int v7, v8, v9, v10, v11;
+    unsigned char v12;
+    if (*(int*)((char*)arg0 + 0x204) != 0) {
+        char *q = *(char**)((char*)arg0 + 0x208) + (*(int*)((char*)arg0 + 0x204) - 1) * 0x58;
+        v7 = *(int*)(q + 0);
+        v8 = *(int*)(q + 4);
+        v9 = *(int*)(q + 8);
+        v10 = *(int*)(q + 0xc);
+        v11 = *(int*)(q + 0x10);
+        v12 = *(unsigned char*)(q + 0x14);
+    }
+    p = *(char**)((char*)arg0 + 0x1fc);
+    op = *(unsigned char*)(p + 4 + *(short*)p * 4);
+    switch (op) {
+    case 0x20:
+        *(int*)((char*)arg1 + 0) = *(int*)((char*)arg0 + 0x84);
+        *(int*)((char*)arg1 + 4) = *(int*)((char*)arg0 + 0x88);
+        *(int*)((char*)arg1 + 8) = *(int*)((char*)arg0 + 0xa8);
+        *(int*)((char*)arg1 + 0xc) = *(int*)((char*)arg0 + 0xa4);
+        *(int*)((char*)arg1 + 0x10) = 0;
+        if (*(int*)((char*)arg0 + 0x274) == 0)
+            *(unsigned char*)((char*)arg1 + 0x14) = 0;
+        else
+            *(unsigned char*)((char*)arg1 + 0x14) = 1;
+        *(int*)((char*)arg1 + 0x18) = 0;
+        break;
+    case 0x21:
+        *(int*)((char*)arg1 + 0) = *(int*)((char*)arg0 + 0x88);
+        *(int*)((char*)arg1 + 4) = *(int*)((char*)arg0 + 0x84);
+        *(int*)((char*)arg1 + 8) = *(int*)((char*)arg0 + 0xa4);
+        *(int*)((char*)arg1 + 0xc) = *(int*)((char*)arg0 + 0xa8);
+        *(int*)((char*)arg1 + 0x10) = 1;
+        if (*(int*)((char*)arg0 + 0x274) == 0)
+            *(unsigned char*)((char*)arg1 + 0x14) = 1;
+        else
+            *(unsigned char*)((char*)arg1 + 0x14) = 0;
+        *(int*)((char*)arg1 + 0x18) = 0;
+        break;
+    case 0x22:
+        *(int*)((char*)arg1 + 0) = *(int*)((char*)arg0 + 0x8c);
+        *(int*)((char*)arg1 + 4) = *(int*)((char*)arg0 + 0x88);
+        *(int*)((char*)arg1 + 8) = *(int*)((char*)arg0 + 0xa8);
+        *(int*)((char*)arg1 + 0xc) = *(int*)((char*)arg0 + 0xa4);
+        *(int*)((char*)arg1 + 0x10) = 2;
+        if (*(int*)((char*)arg0 + 0x274) == 0)
+            *(unsigned char*)((char*)arg1 + 0x14) = 0;
+        else
+            *(unsigned char*)((char*)arg1 + 0x14) = 1;
+        *(int*)((char*)arg1 + 0x18) = 0;
+        break;
+    case 0x24:
+        *(int*)((char*)arg1 + 0) = v8;
+        *(int*)((char*)arg1 + 4) = v7;
+        *(int*)((char*)arg1 + 8) = v10;
+        *(int*)((char*)arg1 + 0xc) = v9;
+        if (v11 != 0)
+            *(int*)((char*)arg1 + 0x10) = 0;
+        else
+            *(int*)((char*)arg1 + 0x10) = 1;
+        if (v12 != 0)
+            *(unsigned char*)((char*)arg1 + 0x14) = 0;
+        else
+            *(unsigned char*)((char*)arg1 + 0x14) = 1;
+        *(int*)((char*)arg1 + 0x18) = 0xb;
+        break;
+    }
+    *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+    if (*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4) == 0x23)
+        *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+    if (*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4) == 0x53) {
+        *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+        return 1;
+    }
+    return 0;
 }
 
-asm void fn_800CED88(...) {
-    nofralloc
-    stwu r1, -0x70(r1)
-    mflr r0
-    li r4, 0x0
-    stw r0, 0x74(r1)
-    li r0, -0x1
-    stw r31, 0x6c(r1)
-    mr r31, r3
-    stw r30, 0x68(r1)
-    lwz r5, 0x84(r3)
-    li r3, 0xd
-    stw r5, 0x8(r1)
-    lwz r5, 0x88(r31)
-    stw r5, 0xc(r1)
-    lwz r5, 0xa8(r31)
-    stw r5, 0x10(r1)
-    lwz r5, 0xa4(r31)
-    stw r5, 0x14(r1)
-    stw r4, 0x18(r1)
-    stb r4, 0x1c(r1)
-    stw r3, 0x20(r1)
-    stw r4, 0x24(r1)
-    stw r4, 0x28(r1)
-    stw r4, 0x2c(r1)
-    stw r4, 0x30(r1)
-    stw r4, 0x34(r1)
-    stw r0, 0x44(r1)
-    stw r0, 0x40(r1)
-    stw r0, 0x3c(r1)
-    stw r0, 0x38(r1)
-    stw r0, 0x54(r1)
-    stw r0, 0x50(r1)
-    stw r0, 0x4c(r1)
-    stw r0, 0x48(r1)
-    stw r4, 0x58(r1)
-    stw r4, 0x5c(r1)
-    lwz r5, 0x1fc(r31)
-    lha r4, 0x0(r5)
-    slwi r3, r4, 2
-    addi r0, r3, 0x4
-    lbzx r0, r5, r0
-    cmpwi r0, 0x25
-    bne LCee4c
-    addi r0, r4, 0x1
-    sth r0, 0x0(r5)
-    lwz r4, 0x1fc(r31)
-    lha r0, 0x0(r4)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r4, r0
-    LCee4c:
-    cmpwi r0, 0x26
-    bne LCee78
-    lwz r4, 0x1fc(r31)
-    lha r3, 0x0(r4)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r4)
-    lwz r4, 0x1fc(r31)
-    lha r0, 0x0(r4)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r4, r0
-    LCee78:
-    cmpwi r0, 0x0
-    bne LCeeb0
-    li r0, 0xc
-    addi r3, r31, 0x200
-    stw r0, 0x20(r1)
-    addi r6, r1, 0x8
-    li r5, 0x1
-    lwz r0, 0x204(r31)
-    lwz r4, 0x208(r31)
-    mulli r0, r0, 0x58
-    add r4, r4, r0
-    bl fn_800D5DB0
-    li r0, 0x1
-    b LCeeb4
-    LCeeb0:
-    li r0, 0x0
-    LCeeb4:
-    clrlwi. r0, r0, 24
-    beq LCeec4
-    li r3, 0x1
-    b LCefe8
-    LCeec4:
-    mr r3, r31
-    addi r4, r1, 0x8
-    bl fn_800CEB6C
-    clrlwi. r0, r3, 24
-    beq LCeee0
-    li r3, 0x0
-    b LCefe8
-    LCeee0:
-    li r30, 0x0
-    b LCef70
-    LCeee8:
-    lwz r5, 0x1fc(r31)
-    lha r4, 0x0(r5)
-    slwi r3, r4, 2
-    addi r0, r3, 0x4
-    lbzx r0, r5, r0
-    cmpwi r0, 0x56
-    beq LCef4c
-    bge LCef14
-    cmpwi r0, 0x55
-    bge LCef20
-    b LCef6c
-    LCef14:
-    cmpwi r0, 0x58
-    bge LCef6c
-    b LCef5c
-    LCef20:
-    addi r3, r3, 0x6
-    addi r0, r4, 0x1
-    lhax r3, r5, r3
-    extsb. r3, r3
-    sth r0, 0x0(r5)
-    beq LCef70
-    lwz r4, 0x1fc(r31)
-    lha r0, 0x0(r4)
-    add r0, r3, r0
-    sth r0, 0x0(r4)
-    b LCef70
-    LCef4c:
-    mr r3, r31
-    addi r4, r1, 0x8
-    bl fn_800CE690
-    b LCef70
-    LCef5c:
-    mr r3, r31
-    addi r4, r1, 0x8
-    bl fn_800CE214
-    b LCef70
-    LCef6c:
-    li r30, 0x1
-    LCef70:
-    clrlwi. r0, r30, 24
-    beq LCeee8
-    lwz r5, 0x1fc(r31)
-    lha r4, 0x0(r5)
-    slwi r3, r4, 2
-    addi r0, r3, 0x4
-    lbzx r0, r5, r0
-    cmpwi r0, 0x27
-    bne LCefb0
-    addi r0, r4, 0x1
-    sth r0, 0x0(r5)
-    lwz r4, 0x1fc(r31)
-    lha r0, 0x0(r4)
-    slwi r3, r0, 2
-    addi r0, r3, 0x4
-    lbzx r0, r4, r0
-    LCefb0:
-    cmpwi r0, 0x28
-    bne LCefe4
-    lwz r4, 0x1fc(r31)
-    lha r0, 0x0(r4)
-    slwi r3, r0, 2
-    addi r0, r3, 0x6
-    lhax r0, r4, r0
-    extsb r0, r0
-    stw r0, 0x230(r31)
-    lwz r4, 0x1fc(r31)
-    lha r3, 0x0(r4)
-    addi r0, r3, 0x1
-    sth r0, 0x0(r4)
-    LCefe4:
-    li r3, 0x0
-    LCefe8:
-    lwz r0, 0x74(r1)
-    lwz r31, 0x6c(r1)
-    lwz r30, 0x68(r1)
-    mtlr r0
-    addi r1, r1, 0x70
-    blr
+
+unsigned char fn_800CED88(void *arg0) {
+    State sp;
+    unsigned char ret;
+    unsigned char flag;
+    int delta;
+    int op;
+    sp.f00 = *(int*)((char*)arg0 + 0x84);
+    sp.f04 = *(int*)((char*)arg0 + 0x88);
+    sp.f08 = *(int*)((char*)arg0 + 0xa8);
+    sp.f0c = *(int*)((char*)arg0 + 0xa4);
+    sp.f10 = 0;
+    sp.f14 = 0;
+    sp.f18 = 13;
+    sp.f1c = 0;
+    sp.f20 = 0;
+    sp.f24 = 0;
+    sp.f28 = 0;
+    sp.f2c = 0;
+    sp.f3c = -1;
+    sp.f38 = -1;
+    sp.f34 = -1;
+    sp.f30 = -1;
+    sp.f4c = -1;
+    sp.f48 = -1;
+    sp.f44 = -1;
+    sp.f40 = -1;
+    sp.f50 = 0;
+    sp.f54 = 0;
+    op = (int)*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+    if (op == 0x25) {
+        *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+        op = (int)*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+    }
+    if (op == 0x26) {
+        *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+        op = (int)*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+    }
+    if (op == 0) {
+        sp.f18 = 12;
+        ((Fn4)fn_800D5DB0)((char*)arg0 + 0x200, *(char**)((char*)arg0 + 0x208) + *(int*)((char*)arg0 + 0x204) * 0x58, 1, &sp);
+        ret = 1;
+    } else {
+        ret = 0;
+    }
+    if (ret != 0)
+        return 1;
+    if (fn_800CEB6C(arg0, &sp))
+        return 0;
+    flag = 0;
+    while (flag == 0) {
+        op = (int)*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+        switch (op) {
+        case 0x55:
+            delta = (signed char)*((short*)(*(char**)((char*)arg0 + 0x1fc)) + *(short*)*(char**)((char*)arg0 + 0x1fc) * 2 + 3);
+            *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+            if (delta != 0)
+                *(short*)*(int*)((char*)arg0 + 0x1fc) = delta + *(short*)*(int*)((char*)arg0 + 0x1fc);
+            break;
+        case 0x56:
+            ((Fn2)fn_800CE690)(arg0, &sp);
+            break;
+        case 0x57:
+            ((Fn2)fn_800CE214)(arg0, &sp);
+            break;
+        default:
+            flag = 1;
+            break;
+        }
+    }
+    op = (int)*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+    if (op == 0x27) {
+        *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+        op = (int)*(unsigned char*)(*(char**)((char*)arg0 + 0x1fc) + 4 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+    }
+    if (op == 0x28) {
+        delta = (signed char)*(short*)(*(char**)((char*)arg0 + 0x1fc) + 6 + *(short*)*(char**)((char*)arg0 + 0x1fc) * 4);
+        *(int*)((char*)arg0 + 0x230) = delta;
+        *(short*)*(int*)((char*)arg0 + 0x1fc) = *(short*)*(int*)((char*)arg0 + 0x1fc) + 1;
+    }
+    return 0;
 }
+
 
 asm void fn_800CF000(...) {
     nofralloc
