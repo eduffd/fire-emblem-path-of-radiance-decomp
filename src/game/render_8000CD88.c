@@ -865,596 +865,253 @@ char *fn_8000D8BC(int arg0, int arg1) {
     return p + 4;
 }
 
-asm void fn_8000D910(...) {
-    nofralloc
-    stwu r1, -0xa0(r1)
-    mflr r0
-    stw r0, 0xa4(r1)
-    clrlwi. r0, r4, 24
-    stw r31, 0x9c(r1)
-    stw r30, 0x98(r1)
-    stw r29, 0x94(r1)
-    stw r28, 0x90(r1)
-    mr r28, r3
-    bne L0dbac
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    bne L0d94c
-    mr r3, r28
-    b L0e0c4
-    L0d94c:
-    lbz r0, 0x0(r3)
-    cmpwi r0, 0x40
-    bne L0e0c4
-    addi r29, r3, 0x1
-    li r5, 0x0
-    mr r6, r29
-    b L0da40
-    L0d968:
-    extsb r0, r3
-    cmpwi r0, 0x40
-    bne L0d9d0
-    lbz r0, 0x1(r6)
-    addi r6, r6, 0x1
-    extsb r0, r0
-    cmpwi r0, 0x7b
-    beq L0d9a4
-    bge L0d9cc
-    cmpwi r0, 0x40
-    beq L0d998
-    b L0d9cc
-    L0d998:
-    addi r6, r6, 0x1
-    addi r5, r5, 0x1
-    b L0da40
-    L0d9a4:
-    lbz r0, 0x1(r6)
-    lis r3, lbl_802AED10@ha
-    addi r3, r3, lbl_802AED10@l
-    addi r6, r6, 0x3
-    extsb r4, r0
-    subi r0, r4, 0x30
-    mulli r0, r0, 0x44
-    lwzx r0, r3, r0
-    add r5, r5, r0
-    b L0da40
-    L0d9cc:
-    addi r5, r5, 0x1
-    L0d9d0:
-    lbz r0, 0x0(r6)
-    cmplwi r0, 0x81
-    blt L0d9e4
-    cmplwi r0, 0x9f
-    ble L0d9f4
-    L0d9e4:
-    cmplwi r0, 0xe0
-    blt L0da20
-    cmplwi r0, 0xfc
-    bgt L0da20
-    L0d9f4:
-    lbz r0, 0x1(r6)
-    cmplwi r0, 0x40
-    blt L0da08
-    cmplwi r0, 0x7e
-    ble L0da18
-    L0da08:
-    cmplwi r0, 0x80
-    blt L0da20
-    cmplwi r0, 0xfc
-    bgt L0da20
-    L0da18:
-    li r0, 0x1
-    b L0da24
-    L0da20:
-    li r0, 0x0
-    L0da24:
-    clrlwi. r0, r0, 24
-    beq L0da38
-    addi r5, r5, 0x2
-    addi r6, r6, 0x2
-    b L0da40
-    L0da38:
-    addi r5, r5, 0x1
-    addi r6, r6, 0x1
-    L0da40:
-    lbz r3, 0x0(r6)
-    extsb. r0, r3
-    bne L0d968
-    lis r3, lbl_802AEB10@ha
-    lwz r0, lbl_80366DA8(r0)
-    addi r3, r3, lbl_802AEB10@l
-    subf r0, r3, r0
-    subfic r0, r0, 0x200
-    cmplw r0, r5
-    bgt L0da6c
-    stw r3, lbl_80366DA8(r0)
-    L0da6c:
-    lwz r30, lbl_80366DA8(r0)
-    mr r31, r30
-    b L0db88
-    L0da78:
-    extsb r0, r3
-    cmpwi r0, 0x40
-    bne L0db00
-    lbz r0, 0x1(r29)
-    addi r29, r29, 0x1
-    extsb r0, r0
-    cmpwi r0, 0x7b
-    beq L0dabc
-    bge L0daf4
-    cmpwi r0, 0x40
-    beq L0daa8
-    b L0daf4
-    L0daa8:
-    li r0, 0x40
-    addi r29, r29, 0x1
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    b L0db88
-    L0dabc:
-    lbz r4, 0x1(r29)
-    lis r3, lbl_802AED10@ha
-    addi r0, r3, lbl_802AED10@l
-    addi r29, r29, 0x3
-    extsb r4, r4
-    mr r3, r30
-    subi r4, r4, 0x30
-    mulli r4, r4, 0x44
-    add r28, r0, r4
-    addi r4, r28, 0x4
-    bl strcpy
-    lwz r0, 0x0(r28)
-    add r30, r30, r0
-    b L0db88
-    L0daf4:
-    li r0, 0x40
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    L0db00:
-    lbz r0, 0x0(r29)
-    cmplwi r0, 0x81
-    blt L0db14
-    cmplwi r0, 0x9f
-    ble L0db24
-    L0db14:
-    cmplwi r0, 0xe0
-    blt L0db50
-    cmplwi r0, 0xfc
-    bgt L0db50
-    L0db24:
-    lbz r0, 0x1(r29)
-    cmplwi r0, 0x40
-    blt L0db38
-    cmplwi r0, 0x7e
-    ble L0db48
-    L0db38:
-    cmplwi r0, 0x80
-    blt L0db50
-    cmplwi r0, 0xfc
-    bgt L0db50
-    L0db48:
-    li r0, 0x1
-    b L0db54
-    L0db50:
-    li r0, 0x0
-    L0db54:
-    clrlwi. r0, r0, 24
-    beq L0db78
-    lbz r0, 0x0(r29)
-    stb r0, 0x0(r30)
-    lbz r0, 0x1(r29)
-    addi r29, r29, 0x2
-    stb r0, 0x1(r30)
-    addi r30, r30, 0x2
-    b L0db88
-    L0db78:
-    lbz r0, 0x0(r29)
-    addi r29, r29, 0x1
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    L0db88:
-    lbz r3, 0x0(r29)
-    extsb. r0, r3
-    bne L0da78
-    li r0, 0x0
-    mr r3, r31
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    stw r30, lbl_80366DA8(r0)
-    b L0e0c4
-    L0dbac:
-    lis r3, lbl_80267DC0@ha
-    mr r6, r28
-    addi r5, r3, lbl_80267DC0@l
-    li r4, 0x80
-    addi r3, r1, 0x8
-    crxor 6, 6, 6
-    bl snprintf
-    addi r3, r1, 0x8
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    bne L0de50
-    mr r3, r28
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    bne L0dbf0
-    mr r3, r28
-    b L0e0c4
-    L0dbf0:
-    lbz r0, 0x0(r3)
-    cmpwi r0, 0x40
-    bne L0e0c4
-    addi r31, r3, 0x1
-    li r5, 0x0
-    mr r6, r31
-    b L0dce4
-    L0dc0c:
-    extsb r0, r3
-    cmpwi r0, 0x40
-    bne L0dc74
-    lbz r0, 0x1(r6)
-    addi r6, r6, 0x1
-    extsb r0, r0
-    cmpwi r0, 0x7b
-    beq L0dc48
-    bge L0dc70
-    cmpwi r0, 0x40
-    beq L0dc3c
-    b L0dc70
-    L0dc3c:
-    addi r6, r6, 0x1
-    addi r5, r5, 0x1
-    b L0dce4
-    L0dc48:
-    lbz r0, 0x1(r6)
-    lis r3, lbl_802AED10@ha
-    addi r3, r3, lbl_802AED10@l
-    addi r6, r6, 0x3
-    extsb r4, r0
-    subi r0, r4, 0x30
-    mulli r0, r0, 0x44
-    lwzx r0, r3, r0
-    add r5, r5, r0
-    b L0dce4
-    L0dc70:
-    addi r5, r5, 0x1
-    L0dc74:
-    lbz r0, 0x0(r6)
-    cmplwi r0, 0x81
-    blt L0dc88
-    cmplwi r0, 0x9f
-    ble L0dc98
-    L0dc88:
-    cmplwi r0, 0xe0
-    blt L0dcc4
-    cmplwi r0, 0xfc
-    bgt L0dcc4
-    L0dc98:
-    lbz r0, 0x1(r6)
-    cmplwi r0, 0x40
-    blt L0dcac
-    cmplwi r0, 0x7e
-    ble L0dcbc
-    L0dcac:
-    cmplwi r0, 0x80
-    blt L0dcc4
-    cmplwi r0, 0xfc
-    bgt L0dcc4
-    L0dcbc:
-    li r0, 0x1
-    b L0dcc8
-    L0dcc4:
-    li r0, 0x0
-    L0dcc8:
-    clrlwi. r0, r0, 24
-    beq L0dcdc
-    addi r5, r5, 0x2
-    addi r6, r6, 0x2
-    b L0dce4
-    L0dcdc:
-    addi r5, r5, 0x1
-    addi r6, r6, 0x1
-    L0dce4:
-    lbz r3, 0x0(r6)
-    extsb. r0, r3
-    bne L0dc0c
-    lis r3, lbl_802AEB10@ha
-    lwz r0, lbl_80366DA8(r0)
-    addi r3, r3, lbl_802AEB10@l
-    subf r0, r3, r0
-    subfic r0, r0, 0x200
-    cmplw r0, r5
-    bgt L0dd10
-    stw r3, lbl_80366DA8(r0)
-    L0dd10:
-    lwz r30, lbl_80366DA8(r0)
-    mr r29, r30
-    b L0de2c
-    L0dd1c:
-    extsb r0, r3
-    cmpwi r0, 0x40
-    bne L0dda4
-    lbz r0, 0x1(r31)
-    addi r31, r31, 0x1
-    extsb r0, r0
-    cmpwi r0, 0x7b
-    beq L0dd60
-    bge L0dd98
-    cmpwi r0, 0x40
-    beq L0dd4c
-    b L0dd98
-    L0dd4c:
-    li r0, 0x40
-    addi r31, r31, 0x1
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    b L0de2c
-    L0dd60:
-    lbz r4, 0x1(r31)
-    lis r3, lbl_802AED10@ha
-    addi r0, r3, lbl_802AED10@l
-    addi r31, r31, 0x3
-    extsb r4, r4
-    mr r3, r30
-    subi r4, r4, 0x30
-    mulli r4, r4, 0x44
-    add r28, r0, r4
-    addi r4, r28, 0x4
-    bl strcpy
-    lwz r0, 0x0(r28)
-    add r30, r30, r0
-    b L0de2c
-    L0dd98:
-    li r0, 0x40
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    L0dda4:
-    lbz r0, 0x0(r31)
-    cmplwi r0, 0x81
-    blt L0ddb8
-    cmplwi r0, 0x9f
-    ble L0ddc8
-    L0ddb8:
-    cmplwi r0, 0xe0
-    blt L0ddf4
-    cmplwi r0, 0xfc
-    bgt L0ddf4
-    L0ddc8:
-    lbz r0, 0x1(r31)
-    cmplwi r0, 0x40
-    blt L0dddc
-    cmplwi r0, 0x7e
-    ble L0ddec
-    L0dddc:
-    cmplwi r0, 0x80
-    blt L0ddf4
-    cmplwi r0, 0xfc
-    bgt L0ddf4
-    L0ddec:
-    li r0, 0x1
-    b L0ddf8
-    L0ddf4:
-    li r0, 0x0
-    L0ddf8:
-    clrlwi. r0, r0, 24
-    beq L0de1c
-    lbz r0, 0x0(r31)
-    stb r0, 0x0(r30)
-    lbz r0, 0x1(r31)
-    addi r31, r31, 0x2
-    stb r0, 0x1(r30)
-    addi r30, r30, 0x2
-    b L0de2c
-    L0de1c:
-    lbz r0, 0x0(r31)
-    addi r31, r31, 0x1
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    L0de2c:
-    lbz r3, 0x0(r31)
-    extsb. r0, r3
-    bne L0dd1c
-    li r0, 0x0
-    mr r3, r29
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    stw r30, lbl_80366DA8(r0)
-    b L0e0c4
-    L0de50:
-    addi r3, r1, 0x8
-    bl FindNamedEntry
-    cmplwi r3, 0x0
-    bne L0de68
-    addi r3, r1, 0x8
-    b L0e0c4
-    L0de68:
-    lbz r0, 0x0(r3)
-    cmpwi r0, 0x40
-    bne L0e0c4
-    addi r31, r3, 0x1
-    li r5, 0x0
-    mr r6, r31
-    b L0df5c
-    L0de84:
-    extsb r0, r3
-    cmpwi r0, 0x40
-    bne L0deec
-    lbz r0, 0x1(r6)
-    addi r6, r6, 0x1
-    extsb r0, r0
-    cmpwi r0, 0x7b
-    beq L0dec0
-    bge L0dee8
-    cmpwi r0, 0x40
-    beq L0deb4
-    b L0dee8
-    L0deb4:
-    addi r6, r6, 0x1
-    addi r5, r5, 0x1
-    b L0df5c
-    L0dec0:
-    lbz r0, 0x1(r6)
-    lis r3, lbl_802AED10@ha
-    addi r3, r3, lbl_802AED10@l
-    addi r6, r6, 0x3
-    extsb r4, r0
-    subi r0, r4, 0x30
-    mulli r0, r0, 0x44
-    lwzx r0, r3, r0
-    add r5, r5, r0
-    b L0df5c
-    L0dee8:
-    addi r5, r5, 0x1
-    L0deec:
-    lbz r0, 0x0(r6)
-    cmplwi r0, 0x81
-    blt L0df00
-    cmplwi r0, 0x9f
-    ble L0df10
-    L0df00:
-    cmplwi r0, 0xe0
-    blt L0df3c
-    cmplwi r0, 0xfc
-    bgt L0df3c
-    L0df10:
-    lbz r0, 0x1(r6)
-    cmplwi r0, 0x40
-    blt L0df24
-    cmplwi r0, 0x7e
-    ble L0df34
-    L0df24:
-    cmplwi r0, 0x80
-    blt L0df3c
-    cmplwi r0, 0xfc
-    bgt L0df3c
-    L0df34:
-    li r0, 0x1
-    b L0df40
-    L0df3c:
-    li r0, 0x0
-    L0df40:
-    clrlwi. r0, r0, 24
-    beq L0df54
-    addi r5, r5, 0x2
-    addi r6, r6, 0x2
-    b L0df5c
-    L0df54:
-    addi r5, r5, 0x1
-    addi r6, r6, 0x1
-    L0df5c:
-    lbz r3, 0x0(r6)
-    extsb. r0, r3
-    bne L0de84
-    lis r3, lbl_802AEB10@ha
-    lwz r0, lbl_80366DA8(r0)
-    addi r3, r3, lbl_802AEB10@l
-    subf r0, r3, r0
-    subfic r0, r0, 0x200
-    cmplw r0, r5
-    bgt L0df88
-    stw r3, lbl_80366DA8(r0)
-    L0df88:
-    lwz r30, lbl_80366DA8(r0)
-    mr r29, r30
-    b L0e0a4
-    L0df94:
-    extsb r0, r3
-    cmpwi r0, 0x40
-    bne L0e01c
-    lbz r0, 0x1(r31)
-    addi r31, r31, 0x1
-    extsb r0, r0
-    cmpwi r0, 0x7b
-    beq L0dfd8
-    bge L0e010
-    cmpwi r0, 0x40
-    beq L0dfc4
-    b L0e010
-    L0dfc4:
-    li r0, 0x40
-    addi r31, r31, 0x1
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    b L0e0a4
-    L0dfd8:
-    lbz r4, 0x1(r31)
-    lis r3, lbl_802AED10@ha
-    addi r0, r3, lbl_802AED10@l
-    addi r31, r31, 0x3
-    extsb r4, r4
-    mr r3, r30
-    subi r4, r4, 0x30
-    mulli r4, r4, 0x44
-    add r28, r0, r4
-    addi r4, r28, 0x4
-    bl strcpy
-    lwz r0, 0x0(r28)
-    add r30, r30, r0
-    b L0e0a4
-    L0e010:
-    li r0, 0x40
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    L0e01c:
-    lbz r0, 0x0(r31)
-    cmplwi r0, 0x81
-    blt L0e030
-    cmplwi r0, 0x9f
-    ble L0e040
-    L0e030:
-    cmplwi r0, 0xe0
-    blt L0e06c
-    cmplwi r0, 0xfc
-    bgt L0e06c
-    L0e040:
-    lbz r0, 0x1(r31)
-    cmplwi r0, 0x40
-    blt L0e054
-    cmplwi r0, 0x7e
-    ble L0e064
-    L0e054:
-    cmplwi r0, 0x80
-    blt L0e06c
-    cmplwi r0, 0xfc
-    bgt L0e06c
-    L0e064:
-    li r0, 0x1
-    b L0e070
-    L0e06c:
-    li r0, 0x0
-    L0e070:
-    clrlwi. r0, r0, 24
-    beq L0e094
-    lbz r0, 0x0(r31)
-    stb r0, 0x0(r30)
-    lbz r0, 0x1(r31)
-    addi r31, r31, 0x2
-    stb r0, 0x1(r30)
-    addi r30, r30, 0x2
-    b L0e0a4
-    L0e094:
-    lbz r0, 0x0(r31)
-    addi r31, r31, 0x1
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    L0e0a4:
-    lbz r3, 0x0(r31)
-    extsb. r0, r3
-    bne L0df94
-    li r0, 0x0
-    mr r3, r29
-    stb r0, 0x0(r30)
-    addi r30, r30, 0x1
-    stw r30, lbl_80366DA8(r0)
-    L0e0c4:
-    lwz r0, 0xa4(r1)
-    lwz r31, 0x9c(r1)
-    lwz r30, 0x98(r1)
-    lwz r29, 0x94(r1)
-    lwz r28, 0x90(r1)
-    mtlr r0
-    addi r1, r1, 0xa0
-    blr
+char *fn_8000D910(char *arg0, int arg1) {
+    char buf[0x80];
+    char *entry;
+    char *src;
+    unsigned int count;
+    char *p;
+    char *dst;
+    char *start;
+    if ((arg1 & 0xff) == 0) {
+        entry = ((char *(*)(char *))FindNamedEntry)(arg0);
+        if (entry == 0) {
+            return arg0;
+        }
+        if (*entry == '@') {
+            src = entry + 1;
+            count = 0;
+            p = src;
+            while (*p) {
+                unsigned char ok;
+                if (*p == '@') {
+                    char c = p[1];
+                    p++;
+                    switch (c) {
+                    case '@':
+                        p++;
+                        count += 1;
+                        continue;
+                    case '{':
+                        count += *(int *)((char *)lbl_802AED10 + ((int)(signed char)p[1] - 0x30) * 0x44);
+                        p += 3;
+                        continue;
+                    default:
+                        count += 1;
+                        break;
+                    }
+                }
+                if (((*(unsigned char *)p >= 0x81 && *(unsigned char *)p <= 0x9f) || (*(unsigned char *)p >= 0xe0 && *(unsigned char *)p <= 0xfc)) && ((*((unsigned char *)p + 1) >= 0x40 && *((unsigned char *)p + 1) <= 0x7e) || (*((unsigned char *)p + 1) >= 0x80 && *((unsigned char *)p + 1) <= 0xfc))) ok = 1; else ok = 0;
+                if (ok) {
+                    count += 2;
+                    p += 2;
+                } else {
+                    count += 1;
+                    p += 1;
+                }
+            }
+            if (0x200 - (*(char **)&lbl_80366DA8 - (char *)lbl_802AEB10) <= count) {
+                *(char **)&lbl_80366DA8 = (char *)lbl_802AEB10;
+            }
+            dst = *(char **)&lbl_80366DA8;
+            start = dst;
+            while (*src) {
+                unsigned char ok;
+                if (*src == '@') {
+                    char c = src[1];
+                    src++;
+                    switch (c) {
+                    case '@':
+                        *dst++ = '@';
+                        src++;
+                        continue;
+                    case '{':
+                        entry = (char *)lbl_802AED10 + ((int)(signed char)src[1] - 0x30) * 0x44;
+                        src += 3;
+                        strcpy(dst, entry + 4);
+                        dst += *(int *)entry;
+                        continue;
+                    default:
+                        *dst++ = '@';
+                        break;
+                    }
+                }
+                if (((*(unsigned char *)src >= 0x81 && *(unsigned char *)src <= 0x9f) || (*(unsigned char *)src >= 0xe0 && *(unsigned char *)src <= 0xfc)) && ((*((unsigned char *)src + 1) >= 0x40 && *((unsigned char *)src + 1) <= 0x7e) || (*((unsigned char *)src + 1) >= 0x80 && *((unsigned char *)src + 1) <= 0xfc))) ok = 1; else ok = 0;
+                if (ok) {
+                    dst[0] = src[0];
+                    dst[1] = src[1];
+                    src += 2;
+                    dst += 2;
+                } else {
+                    *dst++ = *src++;
+                }
+            }
+            *dst++ = 0;
+            *(char **)&lbl_80366DA8 = dst;
+            return start;
+        } else goto done_entry;
+    } else {
+        snprintf(buf, 0x80, (char *)lbl_80267DC0, arg0);
+        if (((char *(*)(char *))FindNamedEntry)(buf) == 0) {
+            entry = ((char *(*)(char *))FindNamedEntry)(arg0);
+            if (entry == 0) {
+                return arg0;
+            }
+            if (*entry == '@') {
+                src = entry + 1;
+                count = 0;
+                p = src;
+                while (*p) {
+                    unsigned char ok;
+                    if (*p == '@') {
+                        char c = p[1];
+                        p++;
+                        switch (c) {
+                        case '@':
+                            p++;
+                            count += 1;
+                            continue;
+                        case '{':
+                            count += *(int *)((char *)lbl_802AED10 + ((int)(signed char)p[1] - 0x30) * 0x44);
+                            p += 3;
+                            continue;
+                        default:
+                            count += 1;
+                            break;
+                        }
+                    }
+                    if (((*(unsigned char *)p >= 0x81 && *(unsigned char *)p <= 0x9f) || (*(unsigned char *)p >= 0xe0 && *(unsigned char *)p <= 0xfc)) && ((*((unsigned char *)p + 1) >= 0x40 && *((unsigned char *)p + 1) <= 0x7e) || (*((unsigned char *)p + 1) >= 0x80 && *((unsigned char *)p + 1) <= 0xfc))) ok = 1; else ok = 0;
+                    if (ok) {
+                        count += 2;
+                        p += 2;
+                    } else {
+                        count += 1;
+                        p += 1;
+                    }
+                }
+                if (0x200 - (*(char **)&lbl_80366DA8 - (char *)lbl_802AEB10) <= count) {
+                    *(char **)&lbl_80366DA8 = (char *)lbl_802AEB10;
+                }
+                dst = *(char **)&lbl_80366DA8;
+                start = dst;
+                while (*src) {
+                    unsigned char ok;
+                    if (*src == '@') {
+                        char c = src[1];
+                        src++;
+                        switch (c) {
+                        case '@':
+                            *dst++ = '@';
+                            src++;
+                            continue;
+                        case '{':
+                            entry = (char *)lbl_802AED10 + ((int)(signed char)src[1] - 0x30) * 0x44;
+                            src += 3;
+                            strcpy(dst, entry + 4);
+                            dst += *(int *)entry;
+                            continue;
+                        default:
+                            *dst++ = '@';
+                            break;
+                        }
+                    }
+                    if (((*(unsigned char *)src >= 0x81 && *(unsigned char *)src <= 0x9f) || (*(unsigned char *)src >= 0xe0 && *(unsigned char *)src <= 0xfc)) && ((*((unsigned char *)src + 1) >= 0x40 && *((unsigned char *)src + 1) <= 0x7e) || (*((unsigned char *)src + 1) >= 0x80 && *((unsigned char *)src + 1) <= 0xfc))) ok = 1; else ok = 0;
+                    if (ok) {
+                        dst[0] = src[0];
+                        dst[1] = src[1];
+                        src += 2;
+                        dst += 2;
+                    } else {
+                        *dst++ = *src++;
+                    }
+                }
+                *dst++ = 0;
+                *(char **)&lbl_80366DA8 = dst;
+                return start;
+            } else goto done_entry;
+        } else {
+            entry = ((char *(*)(char *))FindNamedEntry)(buf);
+            if (entry == 0) {
+                return buf;
+            }
+            if (*entry == '@') {
+                src = entry + 1;
+                count = 0;
+                p = src;
+                while (*p) {
+                    unsigned char ok;
+                    if (*p == '@') {
+                        char c = p[1];
+                        p++;
+                        switch (c) {
+                        case '@':
+                            p++;
+                            count += 1;
+                            continue;
+                        case '{':
+                            count += *(int *)((char *)lbl_802AED10 + ((int)(signed char)p[1] - 0x30) * 0x44);
+                            p += 3;
+                            continue;
+                        default:
+                            count += 1;
+                            break;
+                        }
+                    }
+                    if (((*(unsigned char *)p >= 0x81 && *(unsigned char *)p <= 0x9f) || (*(unsigned char *)p >= 0xe0 && *(unsigned char *)p <= 0xfc)) && ((*((unsigned char *)p + 1) >= 0x40 && *((unsigned char *)p + 1) <= 0x7e) || (*((unsigned char *)p + 1) >= 0x80 && *((unsigned char *)p + 1) <= 0xfc))) ok = 1; else ok = 0;
+                    if (ok) {
+                        count += 2;
+                        p += 2;
+                    } else {
+                        count += 1;
+                        p += 1;
+                    }
+                }
+                if (0x200 - (*(char **)&lbl_80366DA8 - (char *)lbl_802AEB10) <= count) {
+                    *(char **)&lbl_80366DA8 = (char *)lbl_802AEB10;
+                }
+                dst = *(char **)&lbl_80366DA8;
+                start = dst;
+                while (*src) {
+                    unsigned char ok;
+                    if (*src == '@') {
+                        char c = src[1];
+                        src++;
+                        switch (c) {
+                        case '@':
+                            *dst++ = '@';
+                            src++;
+                            continue;
+                        case '{':
+                            entry = (char *)lbl_802AED10 + ((int)(signed char)src[1] - 0x30) * 0x44;
+                            src += 3;
+                            strcpy(dst, entry + 4);
+                            dst += *(int *)entry;
+                            continue;
+                        default:
+                            *dst++ = '@';
+                            break;
+                        }
+                    }
+                    if (((*(unsigned char *)src >= 0x81 && *(unsigned char *)src <= 0x9f) || (*(unsigned char *)src >= 0xe0 && *(unsigned char *)src <= 0xfc)) && ((*((unsigned char *)src + 1) >= 0x40 && *((unsigned char *)src + 1) <= 0x7e) || (*((unsigned char *)src + 1) >= 0x80 && *((unsigned char *)src + 1) <= 0xfc))) ok = 1; else ok = 0;
+                    if (ok) {
+                        dst[0] = src[0];
+                        dst[1] = src[1];
+                        src += 2;
+                        dst += 2;
+                    } else {
+                        *dst++ = *src++;
+                    }
+                }
+                *dst++ = 0;
+                *(char **)&lbl_80366DA8 = dst;
+                return start;
+            } else {
+                return entry;
+            }
+        }
+    }
+done_entry:
+    return entry;
 }
 
 asm void ResolveMessageText(...) {
